@@ -10,6 +10,12 @@ export function planBlockId(date: string, t: Pick<PlanTask, 'kind' | 'subject' |
   return `${date}:${t.kind}.${part(t.subject)}.${part(t.topic)}`
 }
 
+/** A paper's name from its id: `cse-2014-1` is "GATE CSE 2014 Set 1". */
+export function paperName(id: string): string {
+  const m = /^([a-z]+)-(\d{4})(?:-(\d+))?$/.exec(id)
+  return m ? `GATE ${m[1].toUpperCase()} ${m[2]}${m[3] ? ` Set ${m[3]}` : ''}` : id
+}
+
 export interface WeekFacts {
   /** Days in the last seven (today included) with at least one answer. */
   activeDays: number

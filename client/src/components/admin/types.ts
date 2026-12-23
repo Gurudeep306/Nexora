@@ -25,25 +25,41 @@ export interface AdminMe {
   flags: FeatureFlag[]
 }
 
+export type OverviewSeries = Record<'signups' | 'dau' | 'submissions' | 'gate' | 'aiTokens' | 'aiUsers', number[]>
+
+/** GET /api/admin/overview?days=7|30|90 (src/admin-insights.js). */
 export interface Overview {
+  range: number
+  at: number
   totals: {
     users: number
     signups7: number
     dau: number
     wau: number
-    submissions: number
-    gate_attempts: number
-    ai_tokens: number
+    /** Members active in the range, each counted once, and in the same number of days before it. */
+    active: number
+    active_before: number
     ai_users7: number
-    banned: number
+    ai_tokens7: number
     open_reports: number
     online: number | null
     errors24h: number
   }
   days: string[]
-  series: Record<'signups' | 'dau' | 'submissions' | 'gate' | 'aiTokens' | 'aiUsers', number[]>
+  previousDays: string[]
+  series: OverviewSeries
+  previous: OverviewSeries
   recentSignups: AdminUserRow[]
   online: string[] | null
+}
+
+/** GET /api/admin/overview/insights. */
+export interface Insights {
+  at: number
+  /** Newest cohort first; weeks[0] is the first full week after joining. */
+  cohorts: { from: string; to: string; joined: number; weeks: (number | null)[] }[]
+  newMembers: { days: number; joined: number; answered: number; returned: number; regular: number; week: number }
+  subjects: { subject: string; answers: number; people: number; correct: number }[]
 }
 
 export interface BanInfo {

@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "Called by a, written in main",
+  "data": {
+    "focus": "calls",
+    "links": [
+      "control",
+      "access"
+    ],
+    "fixed": true,
+    "program": [
+      "void main() {",
+      "  int x = 7;",
+      "  void b() {",
+      "    print(x);",
+      "  }",
+      "  void a() {",
+      "    int x = 3;",
+      "    b();",
+      "  }",
+      "  a();",
+      "}"
+    ]
+  }
+}

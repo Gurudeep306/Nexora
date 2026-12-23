@@ -2,6 +2,7 @@
  * Home ("Today"): the facts the page is built from, worked out from real data
  * only. Every sentence on the page comes from one of these.
  */
+import { indiaToday } from '@/gate/examSchedule'
 import type { StatsResponse } from '@/components/hub/types'
 import type { WebCluster, WebNode } from '@/components/nexus/types'
 import { progressOf } from '@/components/nexus/SubjectsHub'
@@ -48,6 +49,9 @@ export function figureFor(subject: { id: string; name: string; domain?: string }
 export interface Continue {
   /** Subject name, e.g. "Data Structures & Algorithms". */
   subject: string
+  /** Its Courses id and stream, for its picture (SubjectArt). */
+  subjectId?: string
+  stream?: string
   /** What comes next: a chapter or a skill. */
   title: string
   to: string
@@ -77,12 +81,12 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
     const of = t?.pages ?? 0
     const read = Object.keys(items).filter((k) => k.startsWith(`page:${dsa!.topic}/`) && isDone(items[k])).length
     if (t && of > 0 && read < of) {
-      dsaPick = { subject: 'Data Structures & Algorithms', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read, of }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
+      dsaPick = { subject: 'Data Structures & Algorithms', subjectId: 'dsa', stream: 'core-cs', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read, of }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
     } else if (t) {
       // Chapter finished: the next ready chapter in course order.
       const i = DSA_TOPICS.findIndex((x) => x.id === t.id)
       const nx = DSA_TOPICS.slice(i + 1).find((x) => x.load && x.pages)
-      if (nx) dsaPick = { subject: 'Data Structures & Algorithms', title: nx.title, to: `/courses/dsa/${nx.id}`, figure: 'search', page: { read: 0, of: nx.pages ?? 0 }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
+      if (nx) dsaPick = { subject: 'Data Structures & Algorithms', subjectId: 'dsa', stream: 'core-cs', title: nx.title, to: `/courses/dsa/${nx.id}`, figure: 'search', page: { read: 0, of: nx.pages ?? 0 }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
     }
   }
   // Nexus: the subject studied most recently that still has a next skill.
@@ -96,7 +100,7 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
     if (!nexusPick || days < nexusPick.days) {
       // A skill with written notes opens them in the full reader.
       const lesson = c.gate?.notes && nx.ls?.length ? `/courses/${c.gate.notes}/${nx.ls[0]}` : null
-      nexusPick = { subject: c.name, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days }
+      nexusPick = { subject: c.name, subjectId: c.id, stream: c.stream, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days }
     }
   }
   const pick = !dsaPick ? nexusPick : !nexusPick ? dsaPick : dsaPick.days <= nexusPick.days ? dsaPick : nexusPick
@@ -174,9 +178,9 @@ export function nextSteps(o: { cont: Continue | null; stats: StatsResponse | nul
   return out
 }
 
-/** Time until the next UTC midnight, when the daily challenge and question change. */
+/** Time until the next midnight in India, when the daily challenge and question change. */
 export function resetsIn(now = Date.now()): string {
-  const next = Math.ceil(now / DAY) * DAY
+  const next = Date.parse(`${indiaToday(now)}T00:00:00+05:30`) + DAY
   const m = Math.max(0, Math.round((next - now) / 60000))
   const h = Math.floor(m / 60)
   return h ? `${h} h ${String(m % 60).padStart(2, '0')} m` : `${m} m`

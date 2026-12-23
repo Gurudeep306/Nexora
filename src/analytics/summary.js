@@ -7,7 +7,7 @@
 // (04 §4.0, open question 1), so nothing is invented.
 
 const DAY = 24 * 60 * 60 * 1000;
-const IST_MS = 5.5 * 60 * 60 * 1000;
+const { IST_MS, dayOf } = require("../day");
 const PERIODS = { "4w": 28, year: 365, all: null };
 const BANDS = [
   [800, 1199],
@@ -17,8 +17,7 @@ const BANDS = [
   [2400, Infinity],
 ];
 
-const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
-const dayOf = (s) => (s ? String(s).slice(0, 10) : "");
+const isoDay = (t) => new Date(t).toISOString().slice(0, 10); // for days already written YYYY-MM-DD
 
 function parseTags(t) {
   if (Array.isArray(t)) return t.map(String).filter(Boolean);
@@ -39,7 +38,7 @@ function bandOf(rating) {
   return "Unrated";
 }
 
-/** Monday (UTC) of the week holding `day` (YYYY-MM-DD). */
+/** Monday of the week holding `day` (YYYY-MM-DD). */
 function weekOf(day) {
   const d = new Date(`${day}T00:00:00Z`);
   const back = (d.getUTCDay() + 6) % 7;
@@ -60,7 +59,7 @@ const normPeriod = (p) => (Object.hasOwn(PERIODS, p) ? p : "4w");
  */
 function summarize({ solves = [], submissions = [], activeDays = [], anyJudged } = {}, { period = "4w", today = Date.now() } = {}) {
   period = normPeriod(period);
-  const end = isoDay(today);
+  const end = dayOf(today);
   const len = PERIODS[period];
   const firstActive = [...activeDays.map(dayOf), ...solves.map((s) => dayOf(s.solvedAt))].filter(Boolean).sort()[0] || end;
   const start = len ? isoDay(new Date(`${end}T00:00:00Z`).getTime() - (len - 1) * DAY) : firstActive;
@@ -216,7 +215,7 @@ const capital = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 /** "Active 5 of the last 7 days" — days with judged work in the last `n` days. */
 function activeInLast(activeDays, n = 7, today = Date.now()) {
-  const end = isoDay(today);
+  const end = dayOf(today);
   const start = isoDay(new Date(`${end}T00:00:00Z`).getTime() - (n - 1) * DAY);
   const set = new Set(activeDays.map(dayOf).filter((d) => d >= start && d <= end));
   return { active: set.size, of: n };

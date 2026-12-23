@@ -1,0 +1,62 @@
+{
+ "kind": "pushdown",
+ "title": "Unlimited, and never used",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "(ab)*",
+   "tries": [
+    "abab",
+    "aabb",
+    "ab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "b",
+      "X",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

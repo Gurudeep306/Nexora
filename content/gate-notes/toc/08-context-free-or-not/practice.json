@@ -1,0 +1,1233 @@
+[
+ {
+  "id": "nx-toc-08-01-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these languages are context-free but **not regular**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^i b^j c^k : i + k = j\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^i b^j : i + j \\text{ is even}\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^i b^j : i \\le 5\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^i b^j c^k : 3i = j + 2k\\}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A is one balance, $i - j + k = 0$, and the score can grow without limit. So it is context-free and not regular.",
+   "B only needs the parity of the length together with the order of the blocks. States are enough, so it is regular.",
+   "In C the count of a's has a fixed limit and the b's are free. That is regular too.",
+   "D is the balance $3i - j - 2k = 0$. It needs a stack, and one stack is enough. So the answer is A and D."
+  ],
+  "concept": "A balance needs a stack only when the score can grow without limit.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The sum looks like something to balance, but “even” is only a remainder. Two states hold it."
+   },
+   {
+    "answer": "C",
+    "why": "A limit such as $i \\le 5$ is counted by states."
+   }
+  ],
+  "blocks": [
+   "fig-balance",
+   "ex-balance"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Here $m, n, k \\ge 0$. Which languages are context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{0^m 1^n 0^n 1^m 0^k\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^m b^n a^{m+n}\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^m b^n c^{2m} d^{3n}\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^m b^{2n} c^{n} d^{3m}\\}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: the arcs for $n$ lie inside the arcs for $m$, and $0^k$ is free. Nested, so context-free.",
+   "B: write $a^{m+n}$ as $a^n a^m$. Then $a^m b^n a^n a^m$ is nested, so it is context-free.",
+   "C: a pairs with c and b pairs with d. The arcs cross, and the factors 2 and 3 do not change that.",
+   "D: b with c lies inside a with d. The PDA pushes or pops more than one mark per symbol. Context-free."
+  ],
+  "concept": "Factors change how many marks are pushed, never whether the arcs cross.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The factors do not matter. a with c and b with d still cross."
+   }
+  ],
+  "blocks": [
+   "fig-arcs",
+   "ex-arcs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Let $w \\in \\{0,1\\}^*$ and $n \\ge 0$. Which one of these languages is **not** context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{w\\,c\\,w^R\\,d^n e^n\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{d^n\\,w\\,c\\,w^R\\,e^n\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{w\\,c\\,d^n\\,w^R\\,e^n\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{w\\,d^n\\,c\\,e^n\\,w^R\\}$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: first $w$ with its reverse, then $d^n$ with $e^n$. The two pairs stand side by side.",
+   "B and D: one pair encloses the other. Both are nested.",
+   "C: $w$ must be matched with $w^R$, and $d^n$ with $e^n$. But $d^n$ opens after $w$ and closes after $w^R$, so the pairs cross.",
+   "Only C is not context-free."
+  ],
+  "concept": "Treat a word and its reverse as one pair of arcs, then ask whether the pairs cross.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$d^n$ opens first and $e^n$ closes last, so it encloses $w c w^R$. Push the d's below $w$."
+   },
+   {
+    "answer": "D",
+    "why": "$d^n e^n$ sits completely inside $w$ and $w^R$. Nothing crosses."
+   }
+  ],
+  "blocks": [
+   "fig-arcs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which languages are context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^n b^n c^m : m \\ge n\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^i b^j c^k : i < j \\text{ or } j < k\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^i b^j c^k : i < j < k\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^i b^j c^k : i + j < k\\}$"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: $c^m$ with $m \\ge n$ still depends on the number $n$, which was used up on the b's. Three growing counts, so not context-free.",
+   "B: “or” is a union. Guess which of the two inequalities to check, and check only that one. Context-free.",
+   "C: $i < j$ and $j < k$ must **both** hold. The b's are needed twice, so it is not context-free.",
+   "D: $i + j < k$ is one balance. Context-free."
+  ],
+  "concept": "“Or” lets the PDA guess one condition. “And” needs both from one stack.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "An inequality does not help. The stack is empty after the b's, and $n$ is gone."
+   },
+   {
+    "answer": "C",
+    "why": "Each inequality alone is easy. Together they compare the b's twice."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "fig-balance"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many of these five languages are context-free?\n\n1. $\\{a^n b^n c^n : 0 \\le n \\le 100\\}$\n2. $\\{a^n b^m c^n : m, n \\ge 0\\}$\n3. $\\{a^n b^{2n} c^n : n \\ge 0\\}$\n4. $\\{a^i b^j c^k : i, j, k \\text{ are not all equal}\\}$\n5. $\\{a^n b^m c^m d^n e^n : m, n \\ge 0\\}$",
+  "answer": 3,
+  "solution": [
+   "1 has only 101 strings. Every finite language is regular, so it is context-free.",
+   "2 has one pair, a with c. The b's in between are not counted. Context-free.",
+   "3 ties three growing blocks to one $n$, and so does 5 with a, d and e. Neither is context-free.",
+   "4 means $i \\ne j$ or $j \\ne k$. That is a union of two context-free languages. In total: 1, 2 and 4, so **3**."
+  ],
+  "concept": "Count only the blocks that can grow and are tied to the same number.",
+  "common_wrong": [
+   {
+    "answer": "2",
+    "why": "Language 1 looks like $a^nb^nc^n$, but $n \\le 100$ makes it finite."
+   },
+   {
+    "answer": "4",
+    "why": "In 5, d and e both have to equal the a's. That is three counts, not a nested pair."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "ex-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Here $w, x, y \\in \\{0,1\\}^*$ and $c$ is a marker. Which languages are context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{w\\,c\\,w\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{w\\,c\\,w^R\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{w\\,w^R\\,w\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{x\\,c\\,y : x \\ne y\\}$"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: the marker shows the middle, but the second $w$ still needs the **bottom** of the stack first. Not context-free.",
+   "B: push $w$, then pop while reading $w^R$. Context-free, and even deterministic.",
+   "C: the first $w$ is used up on $w^R$. Nothing is left to check the last $w$. Not context-free.",
+   "D: guess a place where $x$ and $y$ differ, or check that their lengths differ. Context-free."
+  ],
+  "concept": "A marker removes the guessing. It does not turn a stack into a queue.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Knowing the middle is not the difficulty. The order of the symbols is."
+   },
+   {
+    "answer": "C",
+    "why": "$ww^R$ alone is context-free, but the third block must match as well."
+   }
+  ],
+  "blocks": [
+   "fig-copy",
+   "why-not-copy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Consider these languages.\n\n$L_1 = \\{w\\,x\\,w^R : w, x \\in \\{0,1\\}^+\\}$\n\n$L_2 = \\{w\\,w^R\\,x : w, x \\in \\{0,1\\}^+\\}$\n\nWhich statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both $L_1$ and $L_2$ are regular."
+   },
+   {
+    "l": "B",
+    "t": "$L_1$ is regular. $L_2$ is context-free but not regular."
+   },
+   {
+    "l": "C",
+    "t": "Both are context-free, and neither is regular."
+   },
+   {
+    "l": "D",
+    "t": "$L_1$ is regular. $L_2$ is not context-free."
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In $L_1$ the middle $x$ is free, so $w$ may be a single symbol. The condition becomes: length at least 3, and the first symbol equals the last.",
+   "States can check that, so $L_1$ is regular.",
+   "In $L_2$ the string must **begin** with an even palindrome $ww^R$. Its middle must be guessed and the match can be as long as we like, so it is context-free and not regular."
+  ],
+  "concept": "A free x in the middle can swallow almost all of w. A free x at the end cannot.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Look at $L_2$ and `0111100`. The only even palindrome at its front is all of `011110`, so the whole of $w$ must be matched. States cannot do that."
+   },
+   {
+    "answer": "C",
+    "why": "Try $w = $ `0` or `1` in $L_1$ first: the stack is not needed."
+   }
+  ],
+  "blocks": [
+   "fig-copy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these languages are context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^{n^2+1} : n \\ge 0\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^{3i+5j} : i, j \\ge 0\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^{2^n+3} : n \\ge 0\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^i a^j : i, j \\ge 0,\\ i \\ne j\\}$"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: the gap from $n^2 + 1$ to the next length is $2n + 1$. It keeps growing, so A is not context-free.",
+   "B: with 3 and 5 every length from 8 on can be made. All lengths from some point on means regular.",
+   "C: the gaps $2^n$ keep growing. Not context-free.",
+   "D: $i \\ne j$ with $i + j = n$ is possible for every $n \\ge 1$, for example $0 + n$. So D is $a^+$, which is regular."
+  ],
+  "concept": "Write the set of lengths first. Then look at the gaps.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Adding 1 only shifts the squares. The gaps still grow."
+   },
+   {
+    "answer": "C",
+    "why": "The lengths 4, 5, 7, 11, 19 look tame at first. Each gap is twice the one before, so no fixed step works."
+   }
+  ],
+  "blocks": [
+   "fig-lengths",
+   "trap-one-letter"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these languages is context-free but **not regular**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^p b^p : p \\text{ is prime}\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^n b^n : n \\text{ is not divisible by } 3\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^{n^2} b^n : n \\ge 0\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^m b^n : m \\text{ and } n \\text{ are even}\\}$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A and C put growing gaps on the a's. If the b's are erased, the lengths left over are the primes and the squares, so neither is context-free.",
+   "B: check $a^n b^n$ with the stack, and $n \\bmod 3$ with three states. Context-free, and not regular.",
+   "D: two remainders, one for each block. States are enough, so it is regular."
+  ],
+  "concept": "A remainder goes into the states. A prime or a square goes nowhere.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "“Even” needs two states for each block. There is nothing to compare."
+   },
+   {
+    "answer": "A",
+    "why": "$a^p b^p$ looks like $a^n b^n$, but the PDA cannot test that $p$ is prime."
+   }
+  ],
+  "blocks": [
+   "fig-lengths"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-01-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which languages are context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^i b^j : i \\cdot j = 36\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^i b^j c^k : k = i \\cdot j\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^i b^j : j = 2^i\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^i b^j c^k : k = 2i + 3j\\}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: 36 can be written as a product in only 9 ways, so there are 9 strings. Finite, so regular and context-free.",
+   "B: the c's must follow a real product of two growing counts. Not context-free.",
+   "C: $j = 2^i$ is a curve. No jump can be repeated on it, so it is not context-free.",
+   "D: multiplying by a **fixed** number is one balance: push 2 for each a and 3 for each b, pop 1 for each c. Context-free."
+  ],
+  "concept": "Times a fixed number is a balance. Times another count is not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Fixing $i = 2$ gives $k = 2j$, which is easy. But $i$ is not fixed."
+   },
+   {
+    "answer": "C",
+    "why": "Each $i$ has one $j$, but the gaps between these $j$ grow without limit."
+   }
+  ],
+  "blocks": [
+   "fig-curve",
+   "trick-fake-product"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which statement, when it is proved, shows that $L$ is **not** context-free? In every option $s \\in L$ and $\\lvert s\\rvert \\ge p$, and a cut means $s = uvxyz$ with $\\lvert vxy\\rvert \\le p$ and $\\lvert vy\\rvert \\ge 1$.",
+  "options": [
+   {
+    "l": "A",
+    "t": "There is a $p$ such that for every $s$ and every cut some $uv^ixy^iz \\notin L$."
+   },
+   {
+    "l": "B",
+    "t": "For every $p$ there are an $s$ and a cut such that some $uv^ixy^iz \\notin L$."
+   },
+   {
+    "l": "C",
+    "t": "For every $p$ there is an $s$ such that for every cut some $uv^ixy^iz \\notin L$."
+   },
+   {
+    "l": "D",
+    "t": "There are an $s$ and an $i$ such that for every $p$ and every cut $uv^ixy^iz \\notin L$."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The lemma says: there is a $p$ such that for every long $s$ there is a cut that survives every $i$.",
+   "Its opposite swaps each word: for every $p$ there is an $s$ such that for every cut some $i$ leaves $L$.",
+   "That is C. In B only one cut is beaten, and in A only one $p$. In D one $i$ would have to beat all cuts, and one $s$ all $p$."
+  ],
+  "concept": "To say the opposite, change every “there is” into “for every”, and the other way round.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The opponent makes the cut. Beating one cut of your choice proves nothing."
+   },
+   {
+    "answer": "A",
+    "why": "The opponent also chooses $p$. Your string must be ready for every $p$."
+   }
+  ],
+  "blocks": [
+   "lemma",
+   "fig-game"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "In the pumping lemma for context-free languages, $s = uvxyz$. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The window $vxy$ may lie anywhere in $s$."
+   },
+   {
+    "l": "B",
+    "t": "One of $v$ and $y$ may be empty."
+   },
+   {
+    "l": "C",
+    "t": "$x$ is never empty."
+   },
+   {
+    "l": "D",
+    "t": "A language that satisfies the lemma is context-free."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A is true: only the length of $vxy$ is limited, not its place.",
+   "B is true: $\\lvert vy\\rvert \\ge 1$ says that $v$ and $y$ are not both empty.",
+   "C is false: $x$ may be empty. For $a^nb^n$ take $v = $ `a`, $y = $ `b` and nothing between them.",
+   "D is false: the lemma goes one way only. Some languages that are not context-free also satisfy it."
+  ],
+  "concept": "The lemma is a one-way street: context-free gives pumpable, never the reverse.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Passing the test proves nothing. Only failing it proves something."
+   },
+   {
+    "answer": "C",
+    "why": "No condition of the lemma mentions the length of $x$ alone."
+   }
+  ],
+  "blocks": [
+   "lemma",
+   "trap-window"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "You want to prove that $\\{ww : w \\in \\{0,1\\}^*\\}$ is not context-free. The pumping length $p$ is given, and $p \\ge 4$. With which string does **every** cut lose?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$0^p 0^p$"
+   },
+   {
+    "l": "B",
+    "t": "$0^p 1\\, 0^p 1$"
+   },
+   {
+    "l": "C",
+    "t": "$0^p 1^p 0^p 1^p$"
+   },
+   {
+    "l": "D",
+    "t": "$(01)^p (01)^p$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: $v = 0$ and $y = 0$ next to each other adds an even number of 0s. The string stays a copy, so this cut survives.",
+   "B: take $v = 0$ just before the first 1, $x = 1$ and $y = 0$ just after it. Both copies grow together, so this cut survives.",
+   "D: take $v = 01$ and $y = 01$ next to each other. The string stays $(01)^m$ with an even $m$, which is a copy, so this cut survives.",
+   "C: a window of $p$ symbols touches at most two neighbouring blocks. Their partners in the other half do not change, so every cut loses."
+  ],
+  "concept": "Choose long blocks, so that no window reaches a symbol and its partner.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The partner of the last 0 of the first block is only a few symbols away. The window reaches both sides of the 1."
+   },
+   {
+    "answer": "A",
+    "why": "With one letter only the length counts, and an even length is always a copy."
+   }
+  ],
+  "blocks": [
+   "fig-game",
+   "why-ww"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a context-free language, $s = a^5 b^{10}$ is cut as $u = a^4$, $v = a$, $x = \\varepsilon$, $y = b^2$, $z = b^8$. What is the length of $uv^4xy^4z$?",
+  "answer": 24,
+  "solution": [
+   "$u$ and $z$ do not change: $4 + 8 = 12$ symbols.",
+   "$v^4$ has 4 symbols and $y^4$ has $4 \\cdot 2 = 8$.",
+   "In total $12 + 4 + 8 = 24$. The string is $a^8 b^{16}$."
+  ],
+  "concept": "Every extra copy adds the length of v and y once. From one copy to i copies there are i − 1 of them.",
+  "common_wrong": [
+   {
+    "answer": "27",
+    "why": "This adds four copies to $s$. But $s$ already holds one copy, so only three are new."
+   },
+   {
+    "answer": "18",
+    "why": "Only one of the two pieces was counted. They repeat together."
+   }
+  ],
+  "blocks": [
+   "lemma"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A grammar in Chomsky normal form has 4 variables. What is the smallest $n$ such that, for **every** such grammar, each parse tree of a string of length at least $n$ has a path on which a variable repeats?",
+  "answer": 9,
+  "solution": [
+   "If no variable repeats, a path has at most 4 variables.",
+   "In Chomsky normal form each step down at most doubles the width. With 4 variables on a path the width is at most $2^3 = 8$.",
+   "8 is possible without a repeat: $S \\to AA,\\ A \\to BB,\\ B \\to CC,\\ C \\to a$.",
+   "So a repeat is forced from length **9** on."
+  ],
+  "concept": "In Chomsky normal form a tree can at most double at every level, so its height limits the length of the string.",
+  "common_wrong": [
+   {
+    "answer": "16",
+    "why": "$p = 2^k$ is the safe number used in the proof, not the smallest one."
+   },
+   {
+    "answer": "8",
+    "why": "Length 8 is still possible with four different variables on every path."
+   }
+  ],
+  "blocks": [
+   "fig-tree",
+   "why-lemma"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In $S \\to 0S11 \\mid 1S0 \\mid 2$, the derivation is $S \\Rightarrow 0S11 \\Rightarrow 01S011 \\Rightarrow 012011$. The repeated variable is the $S$ of the **first** and of the **last** step. Which $v$ and $y$ does the lemma pump?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$v = $ `0`, $y = $ `11`"
+   },
+   {
+    "l": "B",
+    "t": "$v = $ `01`, $y = $ `011`"
+   },
+   {
+    "l": "C",
+    "t": "$v = $ `01`, $y = $ `110`"
+   },
+   {
+    "l": "D",
+    "t": "$v = $ `012`, $y = $ `011`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Collect everything written between the first $S$ and the last $S$.",
+   "On the left of the last $S$ stand `0`, then `1`: $v = $ `01`.",
+   "On the right stand `0`, then `11`: $y = $ `011`. The middle is $x = $ `2`."
+  ],
+  "concept": "v is what the loop writes on the left, y what it writes on the right, in the order of the string.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is only the first step. The loop runs over two steps."
+   },
+   {
+    "answer": "C",
+    "why": "The inner `0` is written first after the last $S$, so $y$ begins with `0`."
+   }
+  ],
+  "blocks": [
+   "fig-tree",
+   "ex-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A language $L$ satisfies all conditions of the pumping lemma for context-free languages, with $p = 5$. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L$ is context-free."
+   },
+   {
+    "l": "B",
+    "t": "$L$ is infinite."
+   },
+   {
+    "l": "C",
+    "t": "$L$ is not regular."
+   },
+   {
+    "l": "D",
+    "t": "None of these."
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A: some languages pass the lemma and are not context-free, such as $\\{a^ib^jc^kd^\\ell : i = 0 \\text{ or } j = k = \\ell\\}$.",
+   "B: the finite language $\\{ab\\}$ passes, because it has no string of length 5 or more.",
+   "C: every regular language is context-free, so it passes for some $p$. For example, $a^*$ passes with $p = 5$.",
+   "So nothing on the list follows: D."
+  ],
+  "concept": "The lemma can only be used to show that a language is not context-free.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This reads the lemma backwards. Context-free gives pumping, not the other way round."
+   }
+  ],
+  "blocks": [
+   "fig-passes",
+   "ex-finite"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$L_1$ and $L_2$ are any two context-free languages. Which one of these need **not** be context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(L_1 \\cup L_2)^*$"
+   },
+   {
+    "l": "B",
+    "t": "$L_1 \\cdot L_2^R$"
+   },
+   {
+    "l": "C",
+    "t": "$\\overline{L_1 \\cup L_2}$"
+   },
+   {
+    "l": "D",
+    "t": "$L_1^* \\cdot L_2$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A uses union and star, B uses reversal and concatenation, D uses star and concatenation. All are safe.",
+   "C: by De Morgan, $\\overline{L_1 \\cup L_2} = \\overline{L_1} \\cap \\overline{L_2}$. With $L_1 = L_2$ it is simply the complement of $L_1$.",
+   "The complement of a context-free language need not be context-free, so the answer is C."
+  ],
+  "concept": "Find the one complement, intersection or difference. The rest is safe.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Reversal is safe: write the right side of every rule backwards."
+   }
+  ],
+  "blocks": [
+   "closure-table",
+   "fig-safe"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$L$ and $L'$ are any two **deterministic** context-free languages, and $R$ is regular. Which are always deterministic context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\overline{L}$"
+   },
+   {
+    "l": "B",
+    "t": "$L \\cup L'$"
+   },
+   {
+    "l": "C",
+    "t": "$L \\cap L'$"
+   },
+   {
+    "l": "D",
+    "t": "$R - L$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: a deterministic PDA has one run per string, so its accepting and rejecting can be swapped. Safe.",
+   "B: take $\\{a^ib^jc^k : i \\ne j\\}$ and $\\{a^ib^jc^k : j \\ne k\\}$. If their union were deterministic, its complement would be too, and with $a^*b^*c^*$ that leaves $a^nb^nc^n$.",
+   "C: if intersection were safe, complement would make union safe too. So C fails as well.",
+   "D: $R - L = R \\cap \\overline{L}$. The complement of $L$ is deterministic, and so is its intersection with $R$. Safe."
+  ],
+  "concept": "For DCFLs, complement and a regular partner are safe. Two DCFLs together are not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Union is safe for CFLs because a CFL may guess. A deterministic PDA may not."
+   },
+   {
+    "answer": "C",
+    "why": "Two stacks would be needed at the same time."
+   }
+  ],
+  "blocks": [
+   "closure-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$L$ is any context-free language and $R$ is any regular language. Which are always context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L - R$"
+   },
+   {
+    "l": "B",
+    "t": "$R - L$"
+   },
+   {
+    "l": "C",
+    "t": "$(L \\cap R) \\cup (L - R)$"
+   },
+   {
+    "l": "D",
+    "t": "$\\overline{L \\cup R}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: $L - R = L \\cap \\overline{R}$, and $\\overline{R}$ is regular. Safe.",
+   "B: with $R = \\Sigma^*$, $R - L$ is the complement of $L$. Not safe.",
+   "C: $(L \\cap R) \\cup (L - R) = L$, which is context-free.",
+   "D: with $R = \\varnothing$ this is the complement of $L$. Not safe."
+  ],
+  "concept": "Ask which language gets the complement. The complement of R is harmless, the complement of L is not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The order matters. $L - R$ complements $R$, but $R - L$ complements $L$."
+   },
+   {
+    "answer": "D",
+    "why": "Union with $R$ is safe, but the complement comes after it."
+   }
+  ],
+  "blocks": [
+   "fig-beside",
+   "closure-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$L = \\{w \\in \\{a,b,c\\}^* : w \\text{ has equally many a's, b's and c's}\\}$. For which regular $R$ does $L \\cap R$ prove at once that $L$ is not context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$a^*b^*c^*$"
+   },
+   {
+    "l": "B",
+    "t": "$(abc)^*$"
+   },
+   {
+    "l": "C",
+    "t": "$a^*b^*$"
+   },
+   {
+    "l": "D",
+    "t": "$(a+b+c)^*$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$L \\cap R$ is context-free whenever $L$ is. So we want an $R$ that leaves a language known **not** to be context-free.",
+   "A leaves $\\{a^n b^n c^n\\}$, which is not context-free. So $L$ is not context-free.",
+   "B leaves $(abc)^*$, which is regular. C leaves only $\\varepsilon$. D is everything, so it leaves $L$ itself. None of them proves anything."
+  ],
+  "concept": "Filter down to a pattern you already know is bad.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$(abc)^*$ keeps the three counts equal by itself, so the difficulty disappears."
+   },
+   {
+    "answer": "D",
+    "why": "Then you still have to prove the same thing about $L$."
+   }
+  ],
+  "blocks": [
+   "ex-filter"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$L_1 = \\{a^i b^j : i \\ge 0,\\ j = 2i\\}$ and $L_2 = \\{a^i b^j : i + j \\le 10\\}$. How many strings are in $L_1 \\cap L_2$?",
+  "answer": 4,
+  "solution": [
+   "Put both conditions on the same string: $j = 2i$ and $i + j \\le 10$.",
+   "So $3i \\le 10$, which gives $i = 0, 1, 2, 3$.",
+   "The strings are $\\varepsilon$, `abb`, `aabbbb` and `aaabbbbbb`: **4** strings."
+  ],
+  "concept": "Write the intersection as one set with both conditions, then count.",
+  "common_wrong": [
+   {
+    "answer": "3",
+    "why": "$i = 0$ gives $\\varepsilon$. It satisfies both conditions."
+   }
+  ],
+  "blocks": [
+   "ex-overlap",
+   "fig-overlap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Over $\\{a, b, c\\}$, let $L_1$ be all strings with equally many a's and b's, and $L_2$ all strings with equally many b's and c's. The letters may come in any order.\n\nI. $L_1 \\cup L_2$\n\nII. $L_1 \\cap L_2$\n\nIII. $L_1 \\cap a^*b^*$\n\nWhich of these are context-free?",
+  "options": [
+   {
+    "l": "A",
+    "t": "III only"
+   },
+   {
+    "l": "B",
+    "t": "I and III only"
+   },
+   {
+    "l": "C",
+    "t": "I, II and III"
+   },
+   {
+    "l": "D",
+    "t": "I only"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$L_1$ and $L_2$ are one balance each, so both are context-free. Their union I is context-free.",
+   "II has equally many a's, b's and c's. With the filter $a^*b^*c^*$ it leaves $a^nb^nc^n$, so II is not context-free.",
+   "III is $\\{a^n b^n\\}$: a context-free language with a regular filter. Context-free."
+  ],
+  "concept": "One balance per stack. The intersection asks for two.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "I is a union of two context-free languages. That is always safe."
+   },
+   {
+    "answer": "C",
+    "why": "In II all three counts are tied together, in any order."
+   }
+  ],
+  "blocks": [
+   "fig-overlap",
+   "closure-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Let $L = \\{a^n b^{2n} : n \\ge 0\\}$. Which set is $\\text{init}(L)$, the set of all prefixes of strings in $L$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^i b^j : i, j \\ge 0\\}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^i b^j : j \\le 2i\\}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^i b^j : j \\ge 2i\\}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{a^i b^j : i \\le 2j\\}$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A prefix is $a^i b^j$, and we ask whether it can still be saved.",
+   "If some b's have been read, no more a's may come. Then the string must end as $a^i b^{2i}$, so $j \\le 2i$ is needed.",
+   "And $j \\le 2i$ is enough: add the $2i - j$ missing b's. So the answer is B."
+  ],
+  "concept": "Ask which ending would save the string, and when no ending can.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`abbb` can never be saved. It already has too many b's."
+   },
+   {
+    "answer": "C",
+    "why": "`a` is a prefix of `abb`, but it has $j < 2i$."
+   }
+  ],
+  "blocks": [
+   "fig-prefix",
+   "ex-prefix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true for all languages?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every subset of a context-free language is context-free."
+   },
+   {
+    "l": "B",
+    "t": "The union of 100 context-free languages is context-free."
+   },
+   {
+    "l": "C",
+    "t": "The union of infinitely many context-free languages is context-free."
+   },
+   {
+    "l": "D",
+    "t": "If $L$ is context-free and $F$ is finite, then $L - F$ is context-free."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: every language is a subset of $\\Sigma^*$, also $\\{a^nb^nc^n\\}$. False.",
+   "B: use the union rule 99 times. True.",
+   "C: take one language $\\{w\\}$ for each string $w = a^nb^nc^n$. Each is finite, but the union is not context-free. False.",
+   "D: $F$ is finite, so it is regular, and $L - F$ is safe. True."
+  ],
+  "concept": "Closure lets you combine a fixed number of languages. It says nothing about subsets or infinite unions.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "“Smaller” does not mean “simpler”. $\\Sigma^*$ is regular and contains everything."
+   },
+   {
+    "answer": "C",
+    "why": "The union rule works for two languages, and so for any fixed number. Infinitely many would need infinitely many rules."
+   }
+  ],
+  "blocks": [
+   "closure-table",
+   "fig-safe"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q09",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$L$ is context-free, and its complement is **not** context-free. Which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L$ is deterministic context-free."
+   },
+   {
+    "l": "B",
+    "t": "$L$ is context-free but not deterministic."
+   },
+   {
+    "l": "C",
+    "t": "$L$ is regular."
+   },
+   {
+    "l": "D",
+    "t": "Such a language $L$ does not exist."
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "If $L$ were deterministic, its complement would be deterministic too, and so context-free. So A is false.",
+   "If $L$ were regular, its complement would be regular. So C is false.",
+   "Such a language exists: the strings that are **not** of the form $ww$. They are context-free, and $ww$ is not. So D is false.",
+   "B is left, and it holds for every such $L$."
+  ],
+  "concept": "Complement is safe for DCFLs. So a complement that is not context-free shows that L is not deterministic.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "“Not closed under complement” means exactly that such languages exist."
+   }
+  ],
+  "blocks": [
+   "fig-deterministic",
+   "trick-complement-test"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$L = \\{a^nb^n : n \\ge 0\\}$. For which homomorphisms $h$ is $h(L)$ **regular**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$h(a) = 0,\\ h(b) = 0$"
+   },
+   {
+    "l": "B",
+    "t": "$h(a) = 0,\\ h(b) = \\varepsilon$"
+   },
+   {
+    "l": "C",
+    "t": "$h(a) = 0,\\ h(b) = 1$"
+   },
+   {
+    "l": "D",
+    "t": "$h(a) = 01,\\ h(b) = 0$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: $0^n0^n = 0^{2n}$, all even lengths. Regular.",
+   "B: $0^n$, that is $0^*$. Regular.",
+   "C: $0^n1^n$ is the same language with new names. Not regular.",
+   "D: $(01)^n0^n$. The number of `01` must still match the number of `0` at the end. Not regular."
+  ],
+  "concept": "h(L) is always context-free here. It becomes regular when there is nothing left to compare.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Both words contain a 0, but they are different words, so the two halves can still be told apart."
+   }
+  ],
+  "blocks": [
+   "fig-rename"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-08-03-q11",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$L = \\{a^nb^nc^n : n \\ge 0\\}$ and $R = c^*$. The quotient $L / R = \\{x : xy \\in L \\text{ for some } y \\in R\\}$ is",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{a^nb^n : n \\ge 0\\}$, context-free"
+   },
+   {
+    "l": "B",
+    "t": "$\\{a^nb^nc^k : k \\ge 0\\}$, context-free"
+   },
+   {
+    "l": "C",
+    "t": "$\\{a^nb^nc^k : k \\le n\\}$, not context-free"
+   },
+   {
+    "l": "D",
+    "t": "$L$ itself, not context-free"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "From $a^nb^nc^n$ we may cut off any number of c's, from none to all. So $x = a^nb^nc^k$ with $0 \\le k \\le n$.",
+   "This is the language of the pumping game with $s = a^pb^pc^p$: it is not context-free.",
+   "That does not break the rule “quotient is safe”: $L$ was not context-free to begin with."
+  ],
+  "concept": "y may be any string of R, also a short one. So cut off every possible amount.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This cuts off all the c's only. $y$ may also be shorter, even empty."
+   }
+  ],
+  "blocks": [
+   "ex-quotient"
+  ],
+  "source": "nexora"
+ }
+]

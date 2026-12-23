@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "The first size may be missing",
+  "data": {
+    "left": {
+      "name": "G1",
+      "rules": [
+        "D → int id F R ;",
+        "F → [ ] | [ num ]",
+        "R → [ num ] R | ε"
+      ]
+    },
+    "right": {
+      "name": "G2",
+      "rules": [
+        "D → int id R ;",
+        "R → [ num ] R | [ ] R | ε"
+      ]
+    },
+    "tries": [
+      "int id [ ] [ num ] ;",
+      "int id [ num ] [ ] ;",
+      "int id ;"
+    ]
+  }
+}

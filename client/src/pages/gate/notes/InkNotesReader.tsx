@@ -42,7 +42,7 @@ const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) =>
 
 const BLOCK_LABEL: Record<string, string> = {
   intuition: 'Intuition', definition: 'Definition', theorem: 'Theorem', proof: 'Proof', derivation: 'Derivation',
-  example: 'Example', check: 'Check', trick: 'Trick', trap: 'Trap', table: 'Table', summary: 'Summary', note: 'Note', aside: 'Aside',
+  example: 'Example', check: 'Check', trick: 'Trick', trap: 'Trap', table: 'Table', machine: 'Animation', strings: 'Animation', pattern: 'Animation', summary: 'Summary', note: 'Note', aside: 'Aside',
 }
 function conceptTitles(lesson: Lesson): Record<string, string> {
   const out: Record<string, string> = {}
@@ -75,8 +75,8 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   const focus = useFocusMode(prose, lesson.id)
 
   const ctx = useMemo<NotesContext>(
-    () => ({ subject, lessonId: lesson.id, practice: data.practice, viz: data.viz, pyqTopics: lesson.pyq_topics, concepts: conceptTitles(lesson) }),
-    [subject, lesson, data.practice, data.viz],
+    () => ({ subject, lessonId: lesson.id, practice: data.practice, viz: data.viz, machines: data.machines, strings: data.strings, patterns: data.patterns, regex: data.regex, pyqTopics: lesson.pyq_topics, pyqLinks: lesson.pyqLinks, concepts: conceptTitles(lesson) }),
+    [subject, lesson, data.practice, data.viz, data.machines, data.strings, data.patterns, data.regex],
   )
 
   // Reading position → the top line, time left and the saved place.
@@ -101,6 +101,7 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   const outline: OutlineEntry[] = lesson.outline.filter((h) => h.level === 2 || h.level === 3).map((h) => ({ id: domId(h.id), text: h.text, level: h.level === 3 ? 3 : 2 }))
   const active = useScrollSpy(outline.map((h) => h.id))
   const pyqCount = lesson.pyqLinks.length
+  const figures = lesson.viz.length + (lesson.machines?.length ?? 0) + (lesson.strings?.length ?? 0) + (lesson.patterns?.length ?? 0) + (lesson.regex?.length ?? 0)
 
   // Done is earned: read to the end and answer the lesson's checks (the server decides).
   const checkIds = Object.keys(data.practice)
@@ -114,7 +115,7 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
 
   const copyLink = () => {
     const url = `${location.origin}${location.pathname}${active ? `#${active}` : ''}`
-    void navigator.clipboard?.writeText(url).then(() => toast.success('Link copied'), () => toast.error("Couldn't copy the link"))
+    void navigator.clipboard?.writeText(url).then(() => toast.done('Link copied'), () => toast.error("Couldn't copy the link"))
   }
 
   const groups: RailGroup[] = (chapters ?? []).map((ch) => {
@@ -185,7 +186,7 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
       read={read}
       focus={focus.on}
       place={all.length ? `${at + 1} / ${all.length}` : undefined}
-      timeLeft={<LessonTimeLeft read={read} words={words} figures={lesson.viz.length} checks={Math.max(0, Math.min(checkIds.length, 5) - answered)} place={sectionPlace(outline, active)} />}
+      timeLeft={<LessonTimeLeft read={read} words={words} figures={figures} checks={Math.max(0, Math.min(checkIds.length, 5) - answered)} place={sectionPlace(outline, active)} />}
     >
       <LessonHead
         crumb={
@@ -194,7 +195,7 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
           </>
         }
         title={lesson.title}
-        meta={{ minutes: lesson.est_minutes, checks: lesson.practice.length, figures: lesson.viz.length, past: pyqCount }}
+        meta={{ minutes: lesson.est_minutes, checks: lesson.practice.length, figures, past: pyqCount }}
         difficulty={LEVEL[lesson.difficulty as keyof typeof LEVEL]}
         before={lesson.prerequisites.map((pr) => ({ to: NOTES_ROUTES.lesson(pr.subject, pr.id), title: pr.title }))}
         tools={tools}

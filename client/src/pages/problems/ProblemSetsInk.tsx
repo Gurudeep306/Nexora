@@ -7,6 +7,7 @@
   updated). Companies is an A–Z jump row over a dense index. "New set" is the
   one primary, only on Yours. No cards, no "Series" eyebrow.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -29,17 +30,27 @@ const col = dataColumns<SetCard>()
 
 function Progress({ solved, count }: { solved: number; count: number }) {
   const p = setProgress(solved, count)
+  const pct = Math.round(p.share * 100)
   return (
-    <span className="ips-prog">
+    <span className="ips-prog" data-started={solved > 0 ? '' : undefined} data-done={count > 0 && solved >= count ? '' : undefined}>
       <span>
         {p.text}
         <span className="sr-only"> solved</span>
       </span>
       <span className="ips-rule" aria-hidden="true">
-        <span style={{ width: `${Math.round(p.share * 100)}%` }} />
+        <span style={{ width: `${pct}%` }} />
       </span>
+      <span className="ips-pct" aria-hidden="true">{solved > 0 ? `${pct}%` : ''}</span>
     </span>
   )
+}
+
+/** A quiet tile with the set's initial (and its number, as in "B75"), so a long list scans by shape. */
+function monogram(s: SetCard): string {
+  const words = s.title.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/)
+  const num = words.slice(1).find((w) => /^\d{1,3}$/.test(w)) ?? ''
+  const second = !num && words[1] && /^\p{L}/u.test(words[1]) ? words[1][0] : ''
+  return ((words[0]?.[0] ?? '?') + (num || second)).toUpperCase()
 }
 
 function curator(s: SetCard): string {
@@ -83,17 +94,25 @@ export default function ProblemSetsInk() {
         size: 340,
         enableSorting: false,
         cell: (c) => (
-          <span className="ips-name">
-            <span className="ips-title">{c.getValue()}</span>
-            {curator(c.row.original) && <span className="ips-by">{curator(c.row.original)}</span>}
+          <span className="ips-set">
+            <span className="ips-mono" aria-hidden="true">
+              {monogram(c.row.original)}
+            </span>
+            <span className="ips-name">
+              <span className="ips-title">{c.getValue()}</span>
+              {curator(c.row.original) && <span className="ips-by">{curator(c.row.original)}</span>}
+            </span>
           </span>
         ),
       }),
       col.accessor('count', { header: 'Problems', size: 110, enableSorting: false, cell: (c) => <span className="t-num">{c.getValue().toLocaleString('en-IN')}</span> }),
       col.accessor((s) => (s.count ? s.solved / s.count : 0), { id: 'progress', header: 'Your progress', size: 200, enableSorting: false, cell: (c) => <Progress solved={c.row.original.solved} count={c.row.original.count} /> }),
-      col.accessor((s) => monthYear(s.updatedAt), { id: 'updated', header: 'Updated', size: 120, enableSorting: false, cell: (c) => <span className="ipb-quiet">{c.getValue() || '—'}</span> }),
+      // Built-in lists carry no date: the column only shows when some row has one.
+      ...(sets.some((s) => monthYear(s.updatedAt))
+        ? [col.accessor((s) => monthYear(s.updatedAt), { id: 'updated', header: 'Updated', size: 120, enableSorting: false, cell: (c) => <span className="ipb-quiet">{c.getValue() || '—'}</span> })]
+        : []),
     ],
-    [],
+    [sets],
   )
 
   const header = (
@@ -183,7 +202,7 @@ function Companies({ sets, reported, loading }: { sets: SetCard[]; reported: { c
     [sets, reported],
   )
   const letters = byLetter(all)
-  if (loading) return <p className="ipb-quiet" aria-busy="true">Loading companies…</p>
+  if (loading) return <PageLoading label="Loading companies" />
   return (
     <div>
       <nav aria-label="Jump to a letter">

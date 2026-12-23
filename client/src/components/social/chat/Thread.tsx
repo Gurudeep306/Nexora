@@ -410,7 +410,7 @@ export function Thread({
           else n.delete(m.id)
           return n
         })
-        toast.success(r.saved ? 'Saved' : 'Removed from saved')
+        toast.done(r.saved ? 'Saved' : 'Removed from saved')
       }, 'Could not save it'),
     forward: (m) => setForwarding(m),
     report: (m) => setReporting(m),

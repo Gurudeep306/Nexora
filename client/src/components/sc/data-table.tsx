@@ -15,7 +15,7 @@
   200ms), empty, no results, error with Retry, slow (old rows at half strength
   under an indeterminate rule). Keys while the table has focus: j/k (or ↓/↑)
   move the row cursor, Enter opens, x selects, ⌘C copies the row, Esc clears.
-  Phones (<640px) get a list of rows: the title column, two meta columns, "⋯".
+  Where the column is too narrow (a phone, a docked panel) it is a list of rows: the title column, two meta columns, "⋯".
 */
 import * as React from "react"
 import {
@@ -95,17 +95,35 @@ export function dataColumns<T extends RowData>() {
   return createColumnHelper<DataTableFeatures, T>()
 }
 
-const NARROW = "(max-width: 639px)"
-function useNarrow(): boolean {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia(NARROW)
-      mq.addEventListener("change", cb)
-      return () => mq.removeEventListener("change", cb)
-    },
-    () => window.matchMedia(NARROW).matches,
-    () => false
-  )
+/** A table needs at least this much room; below it the rows become a list. */
+const LIST_BELOW = 640
+/**
+ * True when the table's own column is too narrow for it. The window's width is
+ * not enough: a docked panel (Inbox, Ask) or a tablet's sidebar leaves a narrow
+ * column in a wide window, and the last columns were cut off out of reach.
+ * `resized`: the person set column widths, so a wider table is their choice.
+ */
+function useNarrow(resized: boolean): [boolean, (el: HTMLElement | null) => void] {
+  const [el, setEl] = React.useState<HTMLElement | null>(null)
+  const [narrow, setNarrow] = React.useState(() => typeof window !== "undefined" && window.innerWidth < LIST_BELOW)
+  const need = React.useRef(LIST_BELOW)
+  React.useLayoutEffect(() => {
+    if (!el) return
+    const measure = () => {
+      const room = el.clientWidth
+      if (!room) return
+      const table = el.querySelector<HTMLElement>("[data-slot='data-table-scroller'] table")
+      if (table && !resized && table.offsetWidth > room + 1) need.current = Math.max(LIST_BELOW, table.offsetWidth)
+      setNarrow(room < need.current)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    const table = el.querySelector("[data-slot='data-table-scroller'] table")
+    if (table) ro.observe(table)
+    return () => ro.disconnect()
+  }, [el, narrow, resized])
+  return [narrow, setEl]
 }
 
 function usePrefs(id: string): [TablePrefs, (next: Partial<TablePrefs>) => void] {
@@ -207,13 +225,13 @@ export function DataTable<T extends RowData>({
   height = 560,
   className, count, tools, phoneLead,
 }: DataTableProps<T>) {
-  const narrow = useNarrow()
   // Phones draw no virtual rows: a long list grows by PHONE_STEP with "Show more" instead.
   const [phoneShown, setPhoneShown] = React.useState(PHONE_STEP)
   const [prefs, setPrefs] = usePrefs(id)
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
   const [columnSizing, setColumnSizing] = React.useState<ColumnSizingState>({})
+  const [narrow, rootRef] = useNarrow(Object.keys(columnSizing).length > 0)
   const [pagination, setPagination] = React.useState<PaginationState>({ pageIndex: 0, pageSize: pageSize ?? 0 })
   const [cursor, setCursor] = React.useState(-1)
   const [copied, setCopied] = React.useState(false)
@@ -497,7 +515,7 @@ export function DataTable<T extends RowData>({
 
   if (narrow) {
     return (
-      <div data-slot="data-table" data-phone="" className={cn("flex flex-col", className)}>
+      <div ref={rootRef} data-slot="data-table" data-phone="" className={cn("flex flex-col", className)}>
         {toolbar}
         {loading && !data.length ? (
           <Delayed loading fallback={<SkeletonRows count={8} cols={1} />} />
@@ -565,7 +583,7 @@ export function DataTable<T extends RowData>({
   const padBottom = virtual && items.length ? virtualizer.getTotalSize() - items[items.length - 1].end : 0
 
   return (
-    <div data-slot="data-table" data-density={prefs.density} className={cn("flex flex-col", className)}>
+    <div ref={rootRef} data-slot="data-table" data-density={prefs.density} className={cn("flex flex-col", className)}>
       {toolbar}
       <div
         ref={scrollRef}

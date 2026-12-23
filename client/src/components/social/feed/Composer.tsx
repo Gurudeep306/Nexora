@@ -171,7 +171,7 @@ export function Composer({
   return (
     <div className={cn(!compact && 'card p-3.5 sm:p-4')}>
       <div className="flex gap-3">
-        {!compact && <Avatar seed={user?.username} avatar={user?.avatar} src={(user as { avatar_url?: string } | null)?.avatar_url} name={user?.username} size="md" className="mt-0.5 hidden sm:inline-flex" />}
+        {!quote && <Avatar seed={user?.username} avatar={user?.avatar} src={(user as { avatar_url?: string } | null)?.avatar_url} name={user?.username} size="md" className="mt-0.5 hidden sm:inline-flex" />}
         <div className="relative min-w-0 flex-1">
           <label htmlFor="composer-text" className="sr-only">
             Post text
@@ -337,48 +337,46 @@ export function Composer({
             </div>
           )}
 
-          {/* Toolbar */}
-          {expanded && (
-            <div className="mt-2 flex items-center gap-1 border-t border-border pt-2.5">
-              <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden onChange={(e) => void addImages(e.target.files).then(() => (e.target.value = ''))} />
-              <ToolButton label="Add images" disabled={images.length >= 4 || !!poll} onClick={() => fileRef.current?.click()}>
-                <ImagePlus />
-              </ToolButton>
-              <ToolButton label="Add code snippet" active={!!code} onClick={() => setCode(code ? null : { lang: 'cpp', source: '' })}>
-                <Code2 />
-              </ToolButton>
-              <ToolButton label="Ask as a doubt" active={doubt} disabled={!!poll} onClick={() => setDoubt(!doubt)}>
-                <CircleHelp />
-              </ToolButton>
-              <ToolButton label="Add poll" active={!!poll} disabled={!!images.length || doubt} onClick={() => setPoll(poll ? null : { options: ['', ''], hours: 24 })}>
-                <BarChart3 />
-              </ToolButton>
-              {!quote && <SharePicker onPick={setShare} active={!!share} />}
-              <div className="ml-auto flex items-center gap-3">
-                {body.length > 0 && (
-                  <span className={cn('flex items-center gap-1.5 text-xs tabular-nums', over ? 'text-state-error' : 'text-text-muted')} aria-live="polite">
-                    <svg viewBox="0 0 20 20" className="size-5 -rotate-90" aria-hidden="true">
-                      <circle cx="10" cy="10" r="8" fill="none" stroke="var(--color-border)" strokeWidth="2.2" />
-                      <circle
-                        cx="10"
-                        cy="10"
-                        r="8"
-                        fill="none"
-                        stroke={over ? 'var(--color-state-error)' : pct > 0.9 ? 'var(--color-state-warning)' : 'var(--color-accent-brand)'}
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeDasharray={`${pct * 50.3} 50.3`}
-                      />
-                    </svg>
-                    {MAX - body.length <= 200 && MAX - body.length}
-                  </span>
-                )}
-                <Button size="sm" onClick={() => void submit()} loading={busy} disabled={empty || over || pollInvalid || uploading > 0}>
-                  {quote ? 'Quote' : 'Post'}
-                </Button>
-              </div>
+          {/* Toolbar: always in view, so images, code, a doubt or a poll are one tap away before typing. */}
+          <div className={cn('mt-2 flex items-center gap-1 pt-2.5', expanded && 'border-t border-border')}>
+            <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden onChange={(e) => void addImages(e.target.files).then(() => (e.target.value = ''))} />
+            <ToolButton label="Add images" disabled={images.length >= 4 || !!poll} onClick={() => fileRef.current?.click()}>
+              <ImagePlus />
+            </ToolButton>
+            <ToolButton label="Add code snippet" active={!!code} onClick={() => setCode(code ? null : { lang: 'cpp', source: '' })}>
+              <Code2 />
+            </ToolButton>
+            <ToolButton label="Ask as a doubt" active={doubt} disabled={!!poll} onClick={() => setDoubt(!doubt)}>
+              <CircleHelp />
+            </ToolButton>
+            <ToolButton label="Add poll" active={!!poll} disabled={!!images.length || doubt} onClick={() => setPoll(poll ? null : { options: ['', ''], hours: 24 })}>
+              <BarChart3 />
+            </ToolButton>
+            {!quote && <SharePicker onPick={setShare} active={!!share} />}
+            <div className="ml-auto flex items-center gap-3">
+              {body.length > 0 && (
+                <span className={cn('flex items-center gap-1.5 text-xs tabular-nums', over ? 'text-state-error' : 'text-text-muted')} aria-live="polite">
+                  <svg viewBox="0 0 20 20" className="size-5 -rotate-90" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8" fill="none" stroke="var(--color-border)" strokeWidth="2.2" />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="8"
+                      fill="none"
+                      stroke={over ? 'var(--color-state-error)' : pct > 0.9 ? 'var(--color-state-warning)' : 'var(--color-accent-brand)'}
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeDasharray={`${pct * 50.3} 50.3`}
+                    />
+                  </svg>
+                  {MAX - body.length <= 200 && MAX - body.length}
+                </span>
+              )}
+              <Button size="sm" onClick={() => void submit()} loading={busy} disabled={empty || over || pollInvalid || uploading > 0}>
+                {quote ? 'Quote' : 'Post'}
+              </Button>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>
@@ -396,7 +394,7 @@ function ToolButton({ label, children, onClick, active, disabled }: { label: str
       onClick={onClick}
       className={cn(
         'grid size-9 cursor-pointer place-items-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-[18px]',
-        active ? 'bg-accent-brand/12 text-accent-brand' : 'text-accent-brand/80 hover:bg-accent-brand/10 hover:text-accent-brand',
+        active ? 'bg-accent-brand/12 text-accent-brand' : 'text-text-secondary hover:bg-bg-surface-3 hover:text-text-primary',
       )}
     >
       {children}
@@ -425,7 +423,7 @@ function SharePicker({ onPick, active }: { onPick: (s: ShareRef) => void; active
           title="Share an achievement"
           className={cn(
             'grid size-9 cursor-pointer place-items-center rounded-lg transition-colors [&_svg]:size-[18px]',
-            active ? 'bg-accent-brand/12 text-accent-brand' : 'text-accent-brand/80 hover:bg-accent-brand/10 hover:text-accent-brand',
+            active ? 'bg-accent-brand/12 text-accent-brand' : 'text-text-secondary hover:bg-bg-surface-3 hover:text-text-primary',
           )}
         >
           <Sparkles />

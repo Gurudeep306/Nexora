@@ -318,7 +318,7 @@ function ReportDialog({ v, onClose }: { v: ExplainVideo; onClose: () => void }) 
           onClick={() =>
             void explainApi
               .report(v.id, reason)
-              .then(() => (toast.success('Thanks for telling us'), onClose()))
+              .then(() => (toast.done('Thanks for telling us'), onClose()))
               .catch((e: Error) => toast.error('Could not send', e.message))
           }
         >

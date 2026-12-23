@@ -1,0 +1,24 @@
+{
+ "kind": "compiler",
+ "view": "blocks/paths",
+ "title": "Three ways, then two",
+ "data": {
+  "tries": [
+   {
+    "name": "Three ways",
+    "lines": [
+     "if k == 1 goto 5",
+     "if k == 2 goto 7",
+     "x = 3",
+     "goto 8",
+     "x = 1",
+     "goto 8",
+     "x = 2",
+     "if a < b goto 10",
+     "y = 1",
+     "print y"
+    ]
+   }
+  ]
+ }
+}

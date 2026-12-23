@@ -1,0 +1,46 @@
+{
+  "kind": "grammar",
+  "view": "tally",
+  "title": "What does each rule add?",
+  "hint": "Use a rule more often or less often. The two totals stay equal.",
+  "rules": [
+    "S → aSc | T",
+    "T → bTc | ε"
+  ],
+  "tally": {
+    "columns": [
+      {
+        "sym": "a",
+        "name": "i"
+      },
+      {
+        "sym": "b",
+        "name": "j"
+      },
+      {
+        "sym": "c",
+        "name": "k"
+      }
+    ],
+    "relation": {
+      "left": [
+        "a",
+        "b"
+      ],
+      "op": "=",
+      "right": [
+        "c"
+      ]
+    },
+    "uses": [
+      {
+        "rule": "S → aSc",
+        "n": 2
+      },
+      {
+        "rule": "T → bTc",
+        "n": 1
+      }
+    ]
+  }
+}

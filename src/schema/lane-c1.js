@@ -4,8 +4,7 @@
 // CREATE TABLE IF NOT EXISTS and ALTER TABLE ... ADD COLUMN with .catch(() => {})
 // so a second boot changes nothing. One batch may not touch two stores
 // (docs/ops/DATA_SPLIT.md): a table for another store gets its own runBatch.
-const STATEMENTS = [
-];
+const STATEMENTS = [];
 
 // The cache store (src/db-stores.js): answers kept so a retried write is not
 // done twice (src/idempotency.js, docs/redesign/02-shell.md §14). Rebuildable:
@@ -42,6 +41,15 @@ const LOG_STATEMENTS = [
     PRIMARY KEY (day, ref)
   )`],
   ["CREATE INDEX IF NOT EXISTS idx_client_errors_last ON client_errors(last_at)"],
+  ["CREATE INDEX IF NOT EXISTS idx_client_errors_ref ON client_errors(ref)"],
+  // What staff decided about a failure (src/device-errors.js): one row per
+  // issue marked resolved or ignored; no row means open.
+  [`CREATE TABLE IF NOT EXISTS client_error_states (
+    key TEXT PRIMARY KEY,
+    state TEXT NOT NULL,
+    by_user TEXT NOT NULL,
+    at INTEGER NOT NULL
+  )`],
 ];
 
 module.exports = async function laneSchema({ runBatch }) {

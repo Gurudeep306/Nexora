@@ -315,7 +315,7 @@ test('web score: concept XP plus lessons, PYQs and a quarter of DSA problem XP',
 test('weekly summary: XP since the week baseline, concepts mastered since Monday', () => {
   const now = Date.UTC(2026, 9, 22, 12); // a Thursday
   const monday = ranks.weekStart(now);
-  assert.equal(new Date(monday).getUTCDay(), 1);
+  assert.equal(new Date(monday).toISOString(), '2026-10-18T18:30:00.000Z'); // Monday 19 October, 00:00 in India
   const row = { week: ranks.weekKey(now), week_base_xp: 400 };
   const nodes = [
     { completed: true, touchedAt: monday + 3600e3 },
@@ -345,7 +345,7 @@ test('node contents: every node has a summary and 3+ topics (data and validation
   }
   const dsa = subjects.readDsaContent();
   for (const n of NEXUS_NODES) assert.ok(dsa[n.id]?.summary && dsa[n.id].topics.length >= 3, `dsa:${n.id}`);
-  assert.equal(count + NEXUS_NODES.length, 1391); // 1407 before System Design (24 nodes) was removed; +8 Operating Systems (IPC and the complete course)
+  assert.equal(count + NEXUS_NODES.length, 1393); // 1407 before System Design (24 nodes) was removed; +8 Operating Systems (IPC and the complete course); +2 Theory of Computation (strings and languages, revision)
   assert.deepEqual(subjects.dsaContentGaps(NEXUS_NODES), []);
   // The strict check rejects a node without them.
   const bad = JSON.parse(JSON.stringify(DOCS.find((d) => d.id === 'rust')));
@@ -381,7 +381,7 @@ test('one model: every radial node is exactly one subject-tree node, and back', 
   const { body: st } = await call('GET', '/api/nexus/structure');
   const radial = new Set();
   for (const c of st.clusters) for (const n of c.nodes) radial.add(`${c.id}:${n.id}`);
-  assert.equal(radial.size, 1391);
+  assert.equal(radial.size, 1393);
   const tree = new Set();
   for (const c of st.clusters) {
     const { status, body } = await call('GET', `/api/nexus?subject=${c.id}`);

@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/bridge",
+  "title": "m languages, n machines",
+  "hint": "Set both numbers. When does the code in between begin to pay?",
+  "data": {
+    "languages": 3,
+    "machines": 3
+  }
+}

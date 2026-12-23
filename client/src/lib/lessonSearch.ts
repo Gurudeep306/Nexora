@@ -8,6 +8,7 @@ import type { AiCourse, AiTopicInfo } from '@/learn/content/ai/web.gen'
 import type { SearchResult } from '@/gate/notes/types'
 import type { IconName } from '@/components/icon/names'
 import { engineeringHref } from '@/pages/engineering/href'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 /*
  * One "find a lesson" index for the whole site: every written lesson (GATE
@@ -78,7 +79,8 @@ let engLoad: Promise<EngIndex> | null = null
 function loadEngIndex(): Promise<EngIndex> {
   engLoad ??= import('@/pages/engineering/player/courseContent').then(async ({ course }) => {
     // a draft waits for the owner's approval: staff open it by its address, nobody finds it here
-    const all = course.lessons().filter((l) => !l.draft)
+    // nothing while the whole course is hidden (pages/engineering/release.ts)
+    const all = HUB_OPEN ? course.lessons().filter((l) => !l.draft) : []
     const modules = [...new Set(all.map((l) => l.module))]
     const titles = Object.assign({}, ...(await Promise.all(modules.map((m) => course.titles(m, 'en')))))
     return (engIndex = {
@@ -223,7 +225,7 @@ export function useLessonSearch(query: string, { enabled = true, limit = 6 }: { 
       // nothing written is found by its name and opens on Coming soon.
     }
     const er = Math.min(...ENGINEERING.words.map((w) => matchRank(w, q)).map((x) => (x < 0 ? 99 : x)))
-    if (er < 99) subjects.push({ r: er, h: { id: 'subject:engineering', kind: 'subject', label: ENGINEERING.label, hint: ENGINEERING.hint, to: engineeringHref() } })
+    if (HUB_OPEN && er < 99) subjects.push({ r: er, h: { id: 'subject:engineering', kind: 'subject', label: ENGINEERING.label, hint: ENGINEERING.hint, to: engineeringHref() } })
     const top = (xs: { h: LessonHit; r: number }[], n: number) => {
       const seen = new Set<string>()
       return xs

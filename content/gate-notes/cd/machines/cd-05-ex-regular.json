@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/viable",
+  "title": "The stacks as a regular expression",
+  "data": {"rules": ["S → a S b | c"], "tries": ["a a S b", "S b"]}
+}

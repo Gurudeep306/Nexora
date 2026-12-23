@@ -1,0 +1,86 @@
+{
+ "kind": "product",
+ "title": "A pair that is never reached",
+ "hint": "The table stops at three rows.",
+ "op": "minus",
+ "machines": [
+  {
+   "name": "Contains a",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "n",
+    "accept": [
+     "y"
+    ],
+    "states": [
+     {
+      "id": "n",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "n": {
+      "a": "y",
+      "b": "n"
+     },
+     "y": {
+      "a": "y",
+      "b": "y"
+     }
+    }
+   }
+  },
+  {
+   "name": "Ends in a",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "z"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "z",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "z",
+      "b": "x"
+     },
+     "z": {
+      "a": "z",
+      "b": "x"
+     }
+    }
+   }
+  }
+ ]
+}

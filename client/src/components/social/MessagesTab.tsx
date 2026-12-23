@@ -218,7 +218,7 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
       })
     }
     const onMention = (p: { conversationId: number; from: string }) => {
-      if (p.conversationId !== openId) toast.success(`${p.from} mentioned you`)
+      if (p.conversationId !== openId) toast.done(`${p.from} mentioned you`)
     }
     socket.on('chat:message', onMessage)
     socket.on('chat:typing', onTyping)
@@ -258,7 +258,9 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
   const push = usePush()
   const inkTabs = ink ? filterTabs(conversations, drafts) : []
   // A tab that empties (the last draft sent, nothing archived) falls back to All.
-  const inkFilter: Filter = ink && !inkTabs.some((t) => t.id === filter) ? 'all' : filter
+  // So does Requests once the last one is answered and its chat is open.
+  const answered = filter === 'requests' && !requests.length && conversations.some((c) => c.id === openId)
+  const inkFilter: Filter = ink && (answered || !inkTabs.some((t) => t.id === filter)) ? 'all' : filter
   const inkShown = useMemo(() => (ink ? filterChats(conversations, inkFilter, q, (c) => titleOf(c, me, people), drafts) : []), [ink, conversations, inkFilter, q, me, people, drafts])
   const shown = useMemo(() => {
     if (ink) return inkShown
@@ -308,7 +310,7 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
       patchConv(c.id, { muted })
       api
         .put(`/api/chat/conversations/${c.id}/mute`, { muted })
-        .then(() => toast.success(muted ? 'Muted' : 'Unmuted'))
+        .then(() => toast.done(muted ? 'Muted' : 'Unmuted'))
         .catch((e) => {
           patchConv(c.id, { muted: !muted })
           toast.error(e instanceof ApiError ? e.message : 'Could not change that')
@@ -417,7 +419,9 @@ export function MessagesTab({ me, socket, compact = false, nav, onOpenChange, in
                           ? 'You’re all caught up.'
                           : inkFilter === 'groups'
                             ? 'No groups yet.'
-                            : 'No chats yet. Start one.'
+                            : requests.length
+                              ? `No chats yet. ${requests.length === 1 ? 'Someone wants to message you' : `${requests.length} people want to message you`}: see Requests.`
+                              : 'No chats yet. Start one.'
                     : filter === 'requests'
                       ? 'No message requests.'
                       : q

@@ -3,11 +3,12 @@
   of facts, description lists, status as a dot and words, 24-hour trackers,
   two budget meters, plain tables, and the danger zone last.
 */
-:root[data-ui='ink'] .hli { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); padding-block-end: var(--s8); }
+:root[data-ui='ink'] .hli { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
 :root[data-ui='ink'] .hli-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; }
 :root[data-ui='ink'] .hli-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-h4) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .hli-sub { margin: 0; max-inline-size: 68ch; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .hli-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-svc-state { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
 :root[data-ui='ink'] .hli-note { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .hli-error { margin: 0; color: var(--err); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .hli-name { margin: 0; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
@@ -15,7 +16,7 @@
 :root[data-ui='ink'] .hli-failed p { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
 
 /* The strip */
-:root[data-ui='ink'] .hli-strip-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .hli-strip-row { display: flex; flex-wrap: wrap; align-items: center; padding: var(--card-pad); justify-content: space-between; gap: var(--s3); }
 :root[data-ui='ink'] .hli-strip { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin: 0; }
 :root[data-ui='ink'] .hli-strip div { display: grid; gap: 2px; }
 :root[data-ui='ink'] .hli-strip dt { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
@@ -27,6 +28,13 @@
 :root[data-ui='ink'] .hli-kv div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s3); padding-block: var(--s2); border-block-end: 1px solid var(--hair); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .hli-kv dt { color: var(--text-2); }
 :root[data-ui='ink'] .hli-kv dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+
+:root[data-ui='ink'] .hli-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--s5); }
+@media (min-width: 900px) {
+  :root[data-ui='ink'] .hli-kv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); }
+  :root[data-ui='ink'] .hli-kv-two > div:nth-last-child(2) { border-block-end: 0; }
+  :root[data-ui='ink'] .hli-pair > .hli-sec { align-content: start; }
+}
 
 /* Services */
 :root[data-ui='ink'] .hli-list { list-style: none; margin: 0; padding: 0; }
@@ -74,3 +82,15 @@
   :root[data-ui='ink'] .hli-tracker { justify-content: flex-start; }
   :root[data-ui='ink'] .hli-wide { display: none; }
 }
+
+/* Device errors */
+:root[data-ui='ink'] .hli-find { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+:root[data-ui='ink'] .hli-find .hli-ref { inline-size: 14rem; max-inline-size: 100%; }
+:root[data-ui='ink'] .hli-errors { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .hli-errors > li { padding-block: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .hli-errors > li:last-child { border: 0; padding-block-end: 0; }
+:root[data-ui='ink'] .hli-issue { display: grid; gap: 2px; color: var(--text); text-decoration: none; }
+:root[data-ui='ink'] .hli-issue-msg { overflow-wrap: anywhere; font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .hli-issue:hover .hli-issue-msg { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .hli-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s4); }
+:root[data-ui='ink'] .hli-link { color: var(--link); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: underline; text-underline-offset: 3px; }

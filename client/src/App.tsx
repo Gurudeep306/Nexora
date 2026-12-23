@@ -1,13 +1,19 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { TEACHER_LIVE } from '@/voice/teacher/available'
 import { LegacyGateRedirect } from '@/gate/LegacyGateRedirect'
-import { createBrowserRouter, createRoutesFromElements, RouterProvider, ScrollRestoration, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
-import { AppLayout } from '@/components/layout/AppLayout'
+import { createBrowserRouter, createRoutesFromElements, matchRoutes, RouterProvider, ScrollRestoration, Route, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
+import { AppLayout, loadFrame } from '@/components/layout/AppLayout'
+import { loadElement, pageLazy } from '@/lib/pageLazy'
 import { guestAllowed } from '@/pages/engineering/guest'
+import { jobsGuestAllowed } from '@/pages/jobs/guest'
 // Only signed-out visitors on the Engineering try-out pages need this frame, and it brings the
 // lesson translations with it: loaded on demand, so it stays out of every member's first load.
 const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) => ({ default: m.GuestFrame })))
-import { MarkLoader } from '@/components/brand/Logo'
+const JobsGuestFrame = pageLazy(() => import('@/pages/jobs/JobsGuestFrame').then((m) => ({ default: m.JobsGuestFrame })))
+import { BootScreen } from '@/components/page/BootScreen'
+import { PageLoading } from '@/components/page/Loading'
+import { LoadingHost } from '@/components/page/LoadingHost'
+import { openingPage } from '@/lib/pageWait'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
 import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
@@ -21,19 +27,19 @@ import { useInk } from '@/lib/ink'
 import { RouteFocus } from '@/components/shell/RouteFocus'
 import { PageTitle } from '@/components/shell/PageTitle'
 import { bindUndoNavigation } from '@/lib/undo'
-import { AdminRoute, AuthorRoute, EngineeringGalleryRoute, EngineeringPreviewRoute, EngineeringPrototypeRoute, EngineeringStudioRoute, EngineeringDesignRoute } from '@/components/admin/AdminRoute'
-import { useSite } from '@/context/SiteContext'
+import { AdminRoute, AuthorRoute, LabRoute } from '@/components/admin/AdminRoute'
+import { AiLabPage, EngineeringDesignPage, EngineeringGalleryPage, EngineeringPreviewPage, EngineeringPrototypePage, EngineeringStudioPage, KitPage, MotionLab } from '@/config/labs'
 
 const PadPage = lazy(() => import('@/pages/hand/PadPage'))
 const SnapPage = lazy(() => import('@/pages/hand/SnapPage'))
 const NotesSetupPage = lazy(() => import('@/pages/hand/NotesSetupPage'))
 // Live: study rooms and calls. The room and the tablet page are full screen.
-const LiveLobbyPage = lazy(() => import('@/pages/live/LiveLobbyPage'))
+const LiveLobbyPage = pageLazy(() => import('@/pages/live/LiveLobbyPage'))
 const LiveRoomPage = lazy(() => import('@/pages/live/LiveRoomPage'))
 const LiveDevicePage = lazy(() => import('@/pages/live/LiveDevicePage'))
 const ExplainPadPage = lazy(() => import('@/pages/explain/ExplainPadPage'))
 // Nexora Ink sign-in (docs/redesign/06 B): written beside the old pages, chosen by the switch.
-const AuthInk = lazy(pageLoaders.AuthPage)
+const AuthInk = pageLazy(pageLoaders.AuthPage)
 const ResetInk = lazy(() => import('@/pages/auth/ResetInk'))
 function AuthRoute() {
   return <AuthInk />
@@ -41,61 +47,64 @@ function AuthRoute() {
 function ResetRoute() {
   return <ResetInk />
 }
-const WelcomePage = lazy(pageLoaders.WelcomePage)
-const LandingPage = lazy(pageLoaders.LandingPage)
-const HubPage = lazy(pageLoaders.HubPage)
-const SubjectPage = lazy(pageLoaders.SubjectPage)
-const ProblemsPage = lazy(pageLoaders.ProblemsPage)
-const ProblemSetsPage = lazy(pageLoaders.ProblemSetsPage)
-const ProblemSetPage = lazy(pageLoaders.ProblemSetPage)
-const SolvePage = lazy(pageLoaders.SolvePage)
-const ContestsPage = lazy(pageLoaders.ContestsPage)
-const HostedBuilderPage = lazy(pageLoaders.HostedBuilderPage)
+const WelcomePage = pageLazy(pageLoaders.WelcomePage)
+const LandingPage = pageLazy(pageLoaders.LandingPage)
+const HubPage = pageLazy(pageLoaders.HubPage)
+const SubjectPage = pageLazy(pageLoaders.SubjectPage)
+const ProblemsPage = pageLazy(pageLoaders.ProblemsPage)
+const ProblemSetsPage = pageLazy(pageLoaders.ProblemSetsPage)
+const ProblemSetPage = pageLazy(pageLoaders.ProblemSetPage)
+const SolvePage = pageLazy(pageLoaders.SolvePage)
+const ContestsPage = pageLazy(pageLoaders.ContestsPage)
+const HostedBuilderPage = pageLazy(pageLoaders.HostedBuilderPage)
 const NewContestPage = lazy(() => pageLoaders.HostedBuilderPage().then((m) => ({ default: m.NewContestPage })))
-const HostedContestPage = lazy(pageLoaders.HostedContestPage)
-const HostedPaperPage = lazy(pageLoaders.HostedPaperPage)
-const HostedResultsPage = lazy(pageLoaders.HostedResultsPage)
-const WorkshopPage = lazy(pageLoaders.WorkshopPage)
+const HostedContestPage = pageLazy(pageLoaders.HostedContestPage)
+const HostedPaperPage = pageLazy(pageLoaders.HostedPaperPage)
+const HostedResultsPage = pageLazy(pageLoaders.HostedResultsPage)
+const WorkshopPage = pageLazy(pageLoaders.WorkshopPage)
 const WorkshopEditorPage = lazy(() => pageLoaders.WorkshopPage().then((m) => ({ default: m.WorkshopEditorPage })))
-const CoursesPage = lazy(pageLoaders.CoursesPage)
-const AnalyticsPage = lazy(pageLoaders.AnalyticsPage)
-const AchievementsPage = lazy(pageLoaders.AchievementsPage)
-const LearnTopicPage = lazy(pageLoaders.LearnTopicPage)
-const AiCoursesPage = lazy(pageLoaders.AiCoursesPage)
-const LanguagesCoursePage = lazy(pageLoaders.LanguagesCoursePage)
-const LearnPracticePage = lazy(pageLoaders.LearnPracticePage)
-const GatePage = lazy(pageLoaders.GatePage)
-const GateCbtPage = lazy(pageLoaders.GateCbtPage)
-const GateHomePage = lazy(pageLoaders.GateHomePage)
-const GateAnalyticsPage = lazy(pageLoaders.GateAnalyticsPage)
-const GatePyqsPage = lazy(pageLoaders.GatePyqsPage)
-const GateReportPage = lazy(pageLoaders.GateReportPage)
-const GateLessonsPage = lazy(pageLoaders.GateLessonsPage)
-const GateSyllabusPage = lazy(pageLoaders.GateSyllabusPage)
-const GatePlannerPage = lazy(pageLoaders.GatePlannerPage)
-const GateNotebookPage = lazy(pageLoaders.GateNotebookPage)
-const GateLeaderboardPage = lazy(pageLoaders.GateLeaderboardPage)
-const GateReviewPage = lazy(pageLoaders.GateReviewPage)
-const GateDailyPage = lazy(pageLoaders.GateDailyPage)
-const GateTestsPage = lazy(pageLoaders.GateTestsPage)
-const GateTestPage = lazy(pageLoaders.GateTestPage)
-const NotesLessonPage = lazy(pageLoaders.NotesLessonPage)
-const EngineeringPage = lazy(pageLoaders.EngineeringPage)
-const NotesFontsPage = lazy(pageLoaders.NotesFontsPage)
-const SocialPage = lazy(pageLoaders.SocialPage)
-const MessagesPage = lazy(pageLoaders.MessagesPage)
-const ExplorePage = lazy(pageLoaders.ExplorePage)
-const SocialPostPage = lazy(pageLoaders.SocialPostPage)
-const SocialTagPage = lazy(pageLoaders.SocialTagPage)
-const SubmissionsPage = lazy(pageLoaders.SubmissionsPage)
-const InboxPage = lazy(pageLoaders.InboxPage)
-const ProfilePage = lazy(pageLoaders.ProfilePage)
-const ThemeCentrePage = lazy(pageLoaders.ThemeCentrePage)
-const TeacherStudio = lazy(pageLoaders.TeacherStudio)
-const AiLabPage = lazy(pageLoaders.AiLabPage)
-const NotFoundPage = lazy(pageLoaders.NotFoundPage)
-// Nexora Ink kit gallery (docs/redesign/01 §14.5): staff only, always in Ink.
-const KitPage = lazy(pageLoaders.KitPage)
+const CoursesPage = pageLazy(pageLoaders.CoursesPage)
+const AnalyticsPage = pageLazy(pageLoaders.AnalyticsPage)
+const AchievementsPage = pageLazy(pageLoaders.AchievementsPage)
+const LearnTopicPage = pageLazy(pageLoaders.LearnTopicPage)
+const AiCoursesPage = pageLazy(pageLoaders.AiCoursesPage)
+const LanguagesCoursePage = pageLazy(pageLoaders.LanguagesCoursePage)
+const LearnPracticePage = pageLazy(pageLoaders.LearnPracticePage)
+const GatePage = pageLazy(pageLoaders.GatePage)
+const GateCbtPage = pageLazy(pageLoaders.GateCbtPage)
+const GateHomePage = pageLazy(pageLoaders.GateHomePage)
+const GateAnalyticsPage = pageLazy(pageLoaders.GateAnalyticsPage)
+const GatePyqsPage = pageLazy(pageLoaders.GatePyqsPage)
+const GateReportPage = pageLazy(pageLoaders.GateReportPage)
+const GateLessonsPage = pageLazy(pageLoaders.GateLessonsPage)
+const GateSyllabusPage = pageLazy(pageLoaders.GateSyllabusPage)
+const GatePlannerPage = pageLazy(pageLoaders.GatePlannerPage)
+const GateNotebookPage = pageLazy(pageLoaders.GateNotebookPage)
+const GateLeaderboardPage = pageLazy(pageLoaders.GateLeaderboardPage)
+const GateReviewPage = pageLazy(pageLoaders.GateReviewPage)
+const GateDailyPage = pageLazy(pageLoaders.GateDailyPage)
+const GateTestsPage = pageLazy(pageLoaders.GateTestsPage)
+const GateBuildPage = pageLazy(pageLoaders.GateBuildPage)
+const GateTestPage = pageLazy(pageLoaders.GateTestPage)
+const NotesLessonPage = pageLazy(pageLoaders.NotesLessonPage)
+const EngineeringPage = pageLazy(pageLoaders.EngineeringPage)
+const NotesFontsPage = pageLazy(pageLoaders.NotesFontsPage)
+const SocialPage = pageLazy(pageLoaders.SocialPage)
+const MessagesPage = pageLazy(pageLoaders.MessagesPage)
+const ExplorePage = pageLazy(pageLoaders.ExplorePage)
+const JobsFeedPage = pageLazy(pageLoaders.JobsFeedPage)
+const JobPage = pageLazy(pageLoaders.JobPage)
+const JobsCompaniesPage = pageLazy(pageLoaders.JobsCompaniesPage)
+const JobsCompanyPage = pageLazy(pageLoaders.JobsCompanyPage)
+const JobsTrackerPage = pageLazy(pageLoaders.JobsTrackerPage)
+const SocialPostPage = pageLazy(pageLoaders.SocialPostPage)
+const SocialTagPage = pageLazy(pageLoaders.SocialTagPage)
+const SubmissionsPage = pageLazy(pageLoaders.SubmissionsPage)
+const InboxPage = pageLazy(pageLoaders.InboxPage)
+const ProfilePage = pageLazy(pageLoaders.ProfilePage)
+const ThemeCentrePage = pageLazy(pageLoaders.ThemeCentrePage)
+const TeacherStudio = pageLazy(pageLoaders.TeacherStudio)
+const NotFoundPage = pageLazy(pageLoaders.NotFoundPage)
 // The call bar and the quick chat load only once there is a call or the chat is opened.
 const OngoingCall = lazy(() => import('@/components/live/OngoingCall').then((m) => ({ default: m.OngoingCall })))
 const QuickChat = lazy(() => import('@/components/social/chat/QuickChat').then((m) => ({ default: m.QuickChat })))
@@ -131,27 +140,6 @@ function QuickChatGate() {
   ) : null
 }
 const VizLab = import.meta.env.DEV ? lazy(() => import('@/learn/ui/VizLab')) : null
-const MotionLab = lazy(() => import('@/pages/motion/MotionLab'))
-
-/**
- * /motion-lab: the Nexora Motion gallery. Open in development; on the live
- * site for staff only (owner, 2026-12-17, OWNER-REVIEW #42), so the owner can
- * review figures on a phone. Everyone else is told plainly, and the chunk is
- * never downloaded.
- */
-function MotionLabRoute() {
-  const { status, loading, isStaff } = useSite()
-  if (import.meta.env.DEV) return <MotionLab />
-  if (loading && !status) return null
-  if (!isStaff)
-    return (
-      <main className="grid min-h-screen place-items-center p-6 text-center">
-        <p>This page is for staff.</p>
-      </main>
-    )
-  return <MotionLab />
-}
-
 /** /gate/subjects/<id>[/<node>] (older links): the subject's one page, under Courses. */
 function GateSubjectAlias() {
   const { subject = '', node } = useParams()
@@ -194,15 +182,6 @@ function LearnMoved() {
 
 const enc = encodeURIComponent
 
-function PageLoader() {
-  // The mark writing itself, on a loop, while the page arrives.
-  return (
-    <div className="grid min-h-[60vh] place-items-center py-12">
-      <MarkLoader />
-    </div>
-  )
-}
-
 /** Once a signed-in page has rendered, warm the other common page chunks. */
 function IdlePrefetch({ children }: { children: React.ReactNode }) {
   useEffect(() => idlePrefetchCommonRoutes(), [])
@@ -210,14 +189,14 @@ function IdlePrefetch({ children }: { children: React.ReactNode }) {
 }
 
 /** The Appearance tab moved to the Theme Centre; keep old links working. */
-const SettingsInk = lazy(() => import('@/pages/settings/SettingsInk'))
+const SettingsInk = pageLazy(() => import('@/pages/settings/SettingsInk'))
 
 function SettingsRoute() {
   const { search } = useLocation()
   if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to="/settings/appearance" replace />
   // One page per setting (docs/redesign/06 E0); the old one-page Settings is gone.
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoading label="Loading settings" />}>
       <SettingsInk />
     </Suspense>
   )
@@ -228,7 +207,7 @@ const DownloadPage = lazy(() => import('@/pages/download/DownloadPage'))
 /** /download: the app for Mac and Windows (06 E12). Under Nexora Ink only; otherwise the landing, whose sign-in panel offers the installers. */
 function DownloadRoute() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<BootScreen />}>
       <DownloadPage />
     </Suspense>
   )
@@ -239,7 +218,7 @@ function ThemeRoute() {
   const ink = useInk()
   if (ink)
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<PageLoading label="Loading settings" />}>
         <SettingsInk page="appearance" />
       </Suspense>
     )
@@ -247,7 +226,8 @@ function ThemeRoute() {
 }
 
 /**
-  The app's frame for members; for a visitor without an account, the
+  The app's frame for members; for a visitor without an account, Jobs
+  (pages/jobs/guest.ts) and the
   Engineering pages they may try first open in a light frame of their own
   (pages/engineering/guest.ts, PRESENTATION.md §4); every other page asks
   them to sign in.
@@ -255,12 +235,19 @@ function ThemeRoute() {
 function AppOrGuest() {
   const { user, loading } = useAuth()
   const location = useLocation()
-  if (loading) return <PageLoader />
+  if (loading) return <BootScreen />
   if (!user) {
     if (guestAllowed(location.pathname))
       return (
-        <Suspense fallback={<PageLoader />}>
+        <Suspense fallback={<BootScreen />}>
           <GuestFrame />
+        </Suspense>
+      )
+    // Jobs open to everyone (a link from the Telegram channel never asks for an account).
+    if (jobsGuestAllowed(location.pathname))
+      return (
+        <Suspense fallback={<BootScreen />}>
+          <JobsGuestFrame />
         </Suspense>
       )
     return <Navigate to="/auth" state={{ from: location }} replace />
@@ -278,7 +265,7 @@ function AppOrGuest() {
  */
 function UnknownAddress() {
   const { user, loading } = useAuth()
-  if (loading) return <PageLoader />
+  if (loading) return <BootScreen />
   return user ? (
     <IdlePrefetch>
       <AppLayout />
@@ -291,7 +278,7 @@ function UnknownAddress() {
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
   const location = useLocation()
-  if (loading) return <PageLoader />
+  if (loading) return <BootScreen />
   if (!user) return <Navigate to="/auth" state={{ from: location }} replace />
   return <IdlePrefetch>{children}</IdlePrefetch>
 }
@@ -313,6 +300,8 @@ function Root() {
       {/* Nexora Ink: focus the new page's h1 and announce it; name the page in the tab. */}
       <RouteFocus />
       <PageTitle />
+      {/* The top line and the loading screen, whenever a page or its data is on its way. */}
+      <LoadingHost />
       {/* Incoming Live calls ring on any page. */}
       <CallRinger />
       {/* A call still going while you look at another page. */}
@@ -321,7 +310,7 @@ function Root() {
       <MessageAlerts />
       {/* The quick chat panel from the top bar, beside any page. */}
       <QuickChatGate />
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<BootScreen />}>
         <Outlet />
       </Suspense>
     </SiteGate>
@@ -344,8 +333,8 @@ const router = createBrowserRouter(
       <Route path="/" element={<LandingPage />} />
       <Route path="/download" element={<DownloadRoute />} />
       {VizLab && <Route path="/viz-lab" element={<VizLab />} />}
-      <Route path="/motion-lab" element={<MotionLabRoute />} />
-      <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />
+      {MotionLab && <Route path="/motion-lab" element={import.meta.env.DEV ? <MotionLab /> : <LabRoute><MotionLab /></LabRoute>} />}
+      {KitPage && <Route path="/kit" element={<RequireAuth><KitPage /></RequireAuth>} />}
       <Route element={<AppOrGuest />}>
         <Route path="/hub" element={<HubPage />} />
         <Route path="/problems" element={<ProblemsPage />} />
@@ -412,6 +401,7 @@ const router = createBrowserRouter(
         <Route path="/gate/review" element={<GateReviewPage />} />
         <Route path="/gate/daily" element={<GateDailyPage />} />
         <Route path="/gate/tests" element={<GateTestsPage />} />
+        <Route path="/gate/tests/build" element={<GateBuildPage />} />
         <Route path="/gate/tests/:testId" element={<GateTestPage />} />
         <Route path="/gate/analytics" element={<GateAnalyticsPage />} />
         <Route path="/gate/syllabus" element={<GateSyllabusPage />} />
@@ -423,6 +413,12 @@ const router = createBrowserRouter(
         <Route path="/social" element={<SocialPage />} />
         <Route path="/messages" element={<MessagesPage />} />
         <Route path="/explore" element={<ExplorePage />} />
+        <Route path="/jobs" element={<JobsFeedPage />} />
+        <Route path="/jobs/psu" element={<Navigate to="/jobs?kind=psu,govt" replace />} />
+        <Route path="/jobs/companies" element={<JobsCompaniesPage />} />
+        <Route path="/jobs/companies/:id" element={<JobsCompanyPage />} />
+        <Route path="/jobs/tracker" element={<JobsTrackerPage />} />
+        <Route path="/jobs/:slug" element={<JobPage />} />
         <Route path="/live" element={<LiveLobbyPage />} />
         <Route path="/social/post/:id" element={<SocialPostPage />} />
         <Route path="/social/tag/:tag" element={<SocialTagPage />} />
@@ -438,17 +434,17 @@ const router = createBrowserRouter(
         <Route path="/theme" element={<ThemeRoute />} />
         {/* The teacher is off until the new one is approved (voice/teacher/available.ts). */}
         <Route path="/teacher" element={TEACHER_LIVE ? <TeacherStudio /> : <Navigate to="/settings" replace />} />
-        <Route path="/ai-lab" element={<AiLabPage />} />
+        {AiLabPage && <Route path="/ai-lab" element={<AiLabPage />} />}
         <Route path="/admin" element={<AdminRoute />} />
         <Route path="/admin/:section" element={<AdminRoute />} />
         <Route path="/admin/:section/:record" element={<AdminRoute />} />
         <Route path="/admin/problems/:id" element={<AuthorRoute />} />
-        <Route path="/engineering-prototype" element={<EngineeringPrototypeRoute />} />
-        <Route path="/engineering-gallery" element={<EngineeringGalleryRoute />} />
-        <Route path="/engineering-preview" element={<EngineeringPreviewRoute />} />
-        <Route path="/engineering-studio" element={<EngineeringStudioRoute />} />
-        <Route path="/engineering-design" element={<EngineeringDesignRoute />} />
-        <Route path="/engineering-studio/:source/:lesson" element={<EngineeringStudioRoute />} />
+        {EngineeringPrototypePage && <Route path="/engineering-prototype" element={<LabRoute><EngineeringPrototypePage /></LabRoute>} />}
+        {EngineeringGalleryPage && <Route path="/engineering-gallery" element={<LabRoute><EngineeringGalleryPage /></LabRoute>} />}
+        {EngineeringPreviewPage && <Route path="/engineering-preview" element={<LabRoute><EngineeringPreviewPage /></LabRoute>} />}
+        {EngineeringStudioPage && <Route path="/engineering-studio" element={<LabRoute><EngineeringStudioPage /></LabRoute>} />}
+        {EngineeringDesignPage && <Route path="/engineering-design" element={<LabRoute><EngineeringDesignPage /></LabRoute>} />}
+        {EngineeringStudioPage && <Route path="/engineering-studio/:source/:lesson" element={<LabRoute><EngineeringStudioPage /></LabRoute>} />}
         {/* Nexora Engineering (BLUEPRINT.md §5): one set of addresses under /engineering; Courses' address only redirects. */}
         <Route path="/engineering" element={<EngineeringPage />} />
         <Route path="/engineering/:slug" element={<EngineeringPage />} />
@@ -461,6 +457,20 @@ const router = createBrowserRouter(
     </Route>,
   ),
 )
+
+// The page this visit opens on: its frame and its parts start loading now, side
+// by side, and the app opens on them all at once (lib/pageLazy.ts).
+{
+  const matches = matchRoutes(router.routes, window.location) ?? []
+  for (const { route } of matches) {
+    if (route.element && (route.element as { type?: unknown }).type === AppOrGuest) loadFrame(window.location.pathname)
+    loadElement(route.element)
+  }
+}
+
+// The moment a page is asked for, the loading screen knows (lib/pageWait.ts): React
+// itself keeps the old page up, unchanged, until the new one's code has arrived.
+router.subscribe(({ location }) => openingPage(location.key, location.pathname + location.search))
 
 // ⌘Z returns to the page an action happened on before taking it back (lib/undo.ts).
 bindUndoNavigation(

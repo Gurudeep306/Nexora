@@ -1,0 +1,53 @@
+{
+  "title": "What has to be remembered?",
+  "kind": "owed",
+  "pairs": [
+    {
+      "name": "Around or behind",
+      "sides": [
+        {
+          "rule": "S → aSa | b",
+          "left": "a",
+          "variable": "S",
+          "right": "a",
+          "base": "b",
+          "regular": false,
+          "makes": "aⁿbaⁿ"
+        },
+        {
+          "rule": "S → aaS | b",
+          "left": "aa",
+          "variable": "S",
+          "right": "",
+          "base": "b",
+          "regular": true,
+          "makes": "(aa)*b"
+        }
+      ]
+    },
+    {
+      "name": "Brackets or a list",
+      "sides": [
+        {
+          "rule": "E → (E) | n",
+          "left": "(",
+          "variable": "E",
+          "right": ")",
+          "base": "n",
+          "regular": false,
+          "makes": "(ⁿ n )ⁿ"
+        },
+        {
+          "rule": "E → n,E | n",
+          "left": "n,",
+          "variable": "E",
+          "right": "",
+          "base": "n",
+          "regular": true,
+          "makes": "(n,)*n"
+        }
+      ]
+    }
+  ],
+  "hint": "Accent blocks are symbols that still have to come after the variable."
+}

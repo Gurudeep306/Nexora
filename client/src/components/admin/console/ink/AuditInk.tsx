@@ -16,6 +16,7 @@
   /api/admin/audit/export, unchanged. No retention line: the log keeps
   everything today. Words in ./audit.ts (tested).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Ellipsis, ListFilter, X } from '@/components/icon/lucide'
@@ -223,7 +224,7 @@ export function AuditInk() {
           </Button>
         </div>
       ) : !entries ? (
-        <p className="ali-quiet">Loading the audit log…</p>
+        <PageLoading label="Loading the audit log" />
       ) : entries.length === 0 ? (
         <div className="ali-empty" aria-live="polite">
           {filtered ? (
@@ -239,49 +240,51 @@ export function AuditInk() {
         </div>
       ) : (
         <>
-          <table className="ali-table">
-            <thead>
-              <tr>
-                <th scope="col" className="ali-c-time">
-                  Time
-                </th>
-                <th scope="col" className="ali-c-actor">
-                  Actor
-                </th>
-                <th scope="col">What happened</th>
-                <th scope="col" className="ali-c-from ali-wide">
-                  From
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((e) => (
-                <tr key={e.id} data-open={openId === e.id || undefined}>
-                  <td className="ali-c-time">
-                    <time dateTime={new Date(e.created_at).toISOString()} title={exact(e.created_at)}>
-                      {relative(e.created_at, now)}
-                      <span className="sr-only">, {exact(e.created_at)}</span>
-                    </time>
-                  </td>
-                  <td className="ali-c-actor">
-                    <span className="ali-actor">
-                      <PersonAvatar name={e.actor} size="xs" decorative />
-                      <span className="ali-actor-text">
-                        <span className="ali-name">@{e.actor}</span>
-                        {e.actor_role && <span className="ali-role">{ROLE[e.actor_role] ?? e.actor_role}</span>}
-                      </span>
-                    </span>
-                  </td>
-                  <td>
-                    <button type="button" className="ali-open" onClick={() => open(e.id)} aria-haspopup="dialog">
-                      {sentence(e)}
-                    </button>
-                  </td>
-                  <td className="ali-c-from ali-wide">{e.ip ?? '–'}</td>
+          <div className="aci-card aci-tablecard">
+            <table className="ali-table">
+              <thead>
+                <tr>
+                  <th scope="col" className="ali-c-time">
+                    Time
+                  </th>
+                  <th scope="col" className="ali-c-actor">
+                    Actor
+                  </th>
+                  <th scope="col">What happened</th>
+                  <th scope="col" className="ali-c-from ali-wide">
+                    From
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {entries.map((e) => (
+                  <tr key={e.id} data-open={openId === e.id || undefined}>
+                    <td className="ali-c-time">
+                      <time dateTime={new Date(e.created_at).toISOString()} title={exact(e.created_at)}>
+                        {relative(e.created_at, now)}
+                        <span className="sr-only">, {exact(e.created_at)}</span>
+                      </time>
+                    </td>
+                    <td className="ali-c-actor">
+                      <span className="ali-actor">
+                        <PersonAvatar name={e.actor} size="xs" decorative />
+                        <span className="ali-actor-text">
+                          <span className="ali-name">@{e.actor}</span>
+                          {e.actor_role && <span className="ali-role">{ROLE[e.actor_role] ?? e.actor_role}</span>}
+                        </span>
+                      </span>
+                    </td>
+                    <td>
+                      <button type="button" className="ali-open" onClick={() => open(e.id)} aria-haspopup="dialog">
+                        {sentence(e)}
+                      </button>
+                    </td>
+                    <td className="ali-c-from ali-wide">{e.ip ?? '–'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {next && (
             <Button variant="outline" className="ali-more" disabled={more} onClick={() => void loadMore()}>
               {more ? 'Loading…' : 'Show older'}

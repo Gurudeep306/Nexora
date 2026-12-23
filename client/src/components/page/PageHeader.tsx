@@ -63,6 +63,8 @@ export interface PageHeaderProps {
   large?: boolean
   /** The tile beside the title: the area's icon by default, another line icon, or false for none. */
   icon?: LineIconName | false
+  /** A picture to show in the tile's place, such as a subject's own drawing (SubjectArt). */
+  art?: ReactNode
   className?: string
 }
 
@@ -138,7 +140,7 @@ function MoreMenu({ menu, printable, title }: { menu?: ReactNode; printable?: bo
   )
 }
 
-export function PageHeader({ title, titleText, fact, primary, secondary, menu, tabs, printable, large, className, icon }: PageHeaderProps) {
+export function PageHeader({ title, titleText, fact, primary, secondary, menu, tabs, printable, large, className, icon, art }: PageHeaderProps) {
   const head = useRef<HTMLElement>(null)
   const { pathname, search } = useLocation()
   const glyph = icon === false ? null : (icon ?? areaOf(pathname, search)?.icon ?? null)
@@ -158,8 +160,12 @@ export function PageHeader({ title, titleText, fact, primary, secondary, menu, t
     <>
       <header ref={head} className={cn('ph', className)} data-ui="page-header" data-large={large || undefined}>
         <div className="ph-row">
-          <div className="ph-titles" data-tile={glyph ? '' : undefined}>
-            {glyph && (
+          <div className="ph-titles" data-tile={glyph || art ? '' : undefined}>
+            {art ? (
+              <span className="ph-art" aria-hidden="true">
+                {art}
+              </span>
+            ) : glyph && (
               <span className="pm-tile ph-tile" aria-hidden="true">
                 <Icon line={glyph} size={20} />
               </span>

@@ -183,7 +183,7 @@
     cursor: pointer;
   }
   .tch-btn svg { width: 0.875rem; height: 0.875rem; }
-  .tch-btn[data-on] {
+  .tch-btn:is([data-on], [data-popup-open]) {
     color: var(--color-accent-brand);
     background: color-mix(in oklab, var(--color-accent-brand) 12%, transparent);
   }

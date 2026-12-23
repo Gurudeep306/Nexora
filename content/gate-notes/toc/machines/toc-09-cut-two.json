@@ -1,0 +1,9 @@
+{
+  "kind": "turing",
+  "show": "cut",
+  "title": "Try every place to cut",
+  "hint": "Tests on both sides always halt, and there are finitely many cuts.",
+  "a": ["ab", "aba"],
+  "b": ["b", "bab"],
+  "tries": ["abab", "abba"]
+}

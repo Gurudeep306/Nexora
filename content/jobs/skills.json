@@ -1,0 +1,1549 @@
+{
+ "about": "CSE skills Jobs reads from job descriptions (docs/jobs/README.md \u00a79.3). aliases are other spellings; ambiguous names count only in a list with another skill; caseSensitive names match only as written.",
+ "groups": {
+  "lang": "Languages",
+  "web": "Web",
+  "backend": "Backend frameworks",
+  "mobile": "Mobile",
+  "data": "Data and databases",
+  "ml": "AI and ML",
+  "cloud": "Cloud and DevOps",
+  "cs": "CS foundations",
+  "security": "Security",
+  "tools": "Tools and practices",
+  "systems": "Systems",
+  "testing": "Testing"
+ },
+ "skills": [
+  {
+   "id": "python",
+   "name": "Python",
+   "group": "lang",
+   "aliases": [
+    "python3"
+   ]
+  },
+  {
+   "id": "java",
+   "name": "Java",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "javascript",
+   "name": "JavaScript",
+   "group": "lang",
+   "aliases": [
+    "javascript",
+    "js",
+    "ecmascript"
+   ]
+  },
+  {
+   "id": "typescript",
+   "name": "TypeScript",
+   "group": "lang",
+   "aliases": [
+    "ts"
+   ]
+  },
+  {
+   "id": "cpp",
+   "name": "C++",
+   "group": "lang",
+   "aliases": [
+    "cpp",
+    "c plus plus"
+   ]
+  },
+  {
+   "id": "csharp",
+   "name": "C#",
+   "group": "lang",
+   "aliases": [
+    "c sharp",
+    "csharp"
+   ]
+  },
+  {
+   "id": "kotlin",
+   "name": "Kotlin",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "scala",
+   "name": "Scala",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "php",
+   "name": "PHP",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "group": "lang",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "objective-c",
+   "name": "Objective-C",
+   "group": "lang",
+   "aliases": [
+    "objective c"
+   ]
+  },
+  {
+   "id": "dart",
+   "name": "Dart",
+   "group": "lang",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "elixir",
+   "name": "Elixir",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "erlang",
+   "name": "Erlang",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "haskell",
+   "name": "Haskell",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "clojure",
+   "name": "Clojure",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "perl",
+   "name": "Perl",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "lua",
+   "name": "Lua",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "julia",
+   "name": "Julia",
+   "group": "lang",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "matlab",
+   "name": "MATLAB",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "solidity",
+   "name": "Solidity",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "bash",
+   "name": "Bash",
+   "group": "lang",
+   "aliases": [
+    "shell scripting",
+    "shell script"
+   ]
+  },
+  {
+   "id": "powershell",
+   "name": "PowerShell",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "sql",
+   "name": "SQL",
+   "group": "lang",
+   "aliases": [],
+   "caseSensitive": true
+  },
+  {
+   "id": "verilog",
+   "name": "Verilog",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "vhdl",
+   "name": "VHDL",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "systemverilog",
+   "name": "SystemVerilog",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "assembly",
+   "name": "Assembly",
+   "group": "lang",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "cobol",
+   "name": "COBOL",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "fortran",
+   "name": "Fortran",
+   "group": "lang",
+   "aliases": []
+  },
+  {
+   "id": "go",
+   "name": "Go",
+   "group": "lang",
+   "aliases": [
+    "Golang"
+   ],
+   "ambiguous": true,
+   "caseSensitive": true
+  },
+  {
+   "id": "c",
+   "name": "C",
+   "group": "lang",
+   "aliases": [],
+   "ambiguous": true,
+   "caseSensitive": true
+  },
+  {
+   "id": "r",
+   "name": "R",
+   "group": "lang",
+   "aliases": [],
+   "ambiguous": true,
+   "caseSensitive": true
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "group": "lang",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "react",
+   "name": "React",
+   "group": "web",
+   "aliases": [
+    "react.js",
+    "reactjs"
+   ],
+   "ambiguous": true
+  },
+  {
+   "id": "nextjs",
+   "name": "Next.js",
+   "group": "web",
+   "aliases": [
+    "nextjs"
+   ]
+  },
+  {
+   "id": "angular",
+   "name": "Angular",
+   "group": "web",
+   "aliases": [
+    "angularjs"
+   ]
+  },
+  {
+   "id": "vuejs",
+   "name": "Vue.js",
+   "group": "web",
+   "aliases": [
+    "vue",
+    "vuejs"
+   ]
+  },
+  {
+   "id": "svelte",
+   "name": "Svelte",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "html",
+   "name": "HTML",
+   "group": "web",
+   "aliases": [
+    "html5"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "css",
+   "name": "CSS",
+   "group": "web",
+   "aliases": [
+    "css3"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "tailwind-css",
+   "name": "Tailwind CSS",
+   "group": "web",
+   "aliases": [
+    "tailwind"
+   ]
+  },
+  {
+   "id": "redux",
+   "name": "Redux",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "graphql",
+   "name": "GraphQL",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "rest",
+   "name": "REST",
+   "group": "web",
+   "aliases": [
+    "rest api",
+    "restful",
+    "rest apis"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "grpc",
+   "name": "gRPC",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "websockets",
+   "name": "WebSockets",
+   "group": "web",
+   "aliases": [
+    "websocket"
+   ]
+  },
+  {
+   "id": "webpack",
+   "name": "Webpack",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "vite",
+   "name": "Vite",
+   "group": "web",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "jquery",
+   "name": "jQuery",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "bootstrap",
+   "name": "Bootstrap",
+   "group": "web",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "sass",
+   "name": "Sass",
+   "group": "web",
+   "aliases": [
+    "scss"
+   ]
+  },
+  {
+   "id": "threejs",
+   "name": "Three.js",
+   "group": "web",
+   "aliases": [
+    "threejs"
+   ]
+  },
+  {
+   "id": "webgl",
+   "name": "WebGL",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "webrtc",
+   "name": "WebRTC",
+   "group": "web",
+   "aliases": []
+  },
+  {
+   "id": "web-accessibility",
+   "name": "Web Accessibility",
+   "group": "web",
+   "aliases": [
+    "accessibility",
+    "a11y",
+    "wcag"
+   ]
+  },
+  {
+   "id": "nodejs",
+   "name": "Node.js",
+   "group": "backend",
+   "aliases": [
+    "nodejs",
+    "node js"
+   ]
+  },
+  {
+   "id": "express",
+   "name": "Express",
+   "group": "backend",
+   "aliases": [
+    "express.js",
+    "expressjs"
+   ],
+   "ambiguous": true
+  },
+  {
+   "id": "nestjs",
+   "name": "NestJS",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "django",
+   "name": "Django",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "flask",
+   "name": "Flask",
+   "group": "backend",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "fastapi",
+   "name": "FastAPI",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "spring-boot",
+   "name": "Spring Boot",
+   "group": "backend",
+   "aliases": [
+    "springboot"
+   ]
+  },
+  {
+   "id": "spring",
+   "name": "Spring",
+   "group": "backend",
+   "aliases": [
+    "spring framework"
+   ],
+   "ambiguous": true
+  },
+  {
+   "id": "hibernate",
+   "name": "Hibernate",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "dotnet",
+   "name": ".NET",
+   "group": "backend",
+   "aliases": [
+    "dotnet",
+    ".net core",
+    "asp.net"
+   ]
+  },
+  {
+   "id": "ruby-on-rails",
+   "name": "Ruby on Rails",
+   "group": "backend",
+   "aliases": [
+    "rails"
+   ]
+  },
+  {
+   "id": "laravel",
+   "name": "Laravel",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "microservices",
+   "name": "Microservices",
+   "group": "backend",
+   "aliases": [
+    "micro-services",
+    "microservice"
+   ]
+  },
+  {
+   "id": "kafka",
+   "name": "Kafka",
+   "group": "backend",
+   "aliases": [
+    "apache kafka"
+   ]
+  },
+  {
+   "id": "rabbitmq",
+   "name": "RabbitMQ",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "redis",
+   "name": "Redis",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "celery",
+   "name": "Celery",
+   "group": "backend",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "elasticsearch",
+   "name": "Elasticsearch",
+   "group": "backend",
+   "aliases": [
+    "elastic search",
+    "opensearch"
+   ]
+  },
+  {
+   "id": "nginx",
+   "name": "Nginx",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "system-design",
+   "name": "System Design",
+   "group": "backend",
+   "aliases": [
+    "distributed systems",
+    "high level design",
+    "low level design",
+    "LLD",
+    "HLD"
+   ]
+  },
+  {
+   "id": "api-design",
+   "name": "API Design",
+   "group": "backend",
+   "aliases": []
+  },
+  {
+   "id": "android",
+   "name": "Android",
+   "group": "mobile",
+   "aliases": [
+    "android sdk"
+   ]
+  },
+  {
+   "id": "ios",
+   "name": "iOS",
+   "group": "mobile",
+   "aliases": []
+  },
+  {
+   "id": "swiftui",
+   "name": "SwiftUI",
+   "group": "mobile",
+   "aliases": []
+  },
+  {
+   "id": "jetpack-compose",
+   "name": "Jetpack Compose",
+   "group": "mobile",
+   "aliases": []
+  },
+  {
+   "id": "flutter",
+   "name": "Flutter",
+   "group": "mobile",
+   "aliases": []
+  },
+  {
+   "id": "react-native",
+   "name": "React Native",
+   "group": "mobile",
+   "aliases": []
+  },
+  {
+   "id": "xamarin",
+   "name": "Xamarin",
+   "group": "mobile",
+   "aliases": []
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL",
+   "group": "data",
+   "aliases": [
+    "postgres"
+   ]
+  },
+  {
+   "id": "mysql",
+   "name": "MySQL",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "mongodb",
+   "name": "MongoDB",
+   "group": "data",
+   "aliases": [
+    "mongo"
+   ]
+  },
+  {
+   "id": "cassandra",
+   "name": "Cassandra",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "dynamodb",
+   "name": "DynamoDB",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "sqlite",
+   "name": "SQLite",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "oracle-database",
+   "name": "Oracle Database",
+   "group": "data",
+   "aliases": [
+    "oracle db",
+    "pl/sql",
+    "plsql"
+   ]
+  },
+  {
+   "id": "sql-server",
+   "name": "SQL Server",
+   "group": "data",
+   "aliases": [
+    "mssql",
+    "t-sql"
+   ]
+  },
+  {
+   "id": "snowflake",
+   "name": "Snowflake",
+   "group": "data",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "bigquery",
+   "name": "BigQuery",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "redshift",
+   "name": "Redshift",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "databricks",
+   "name": "Databricks",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "apache-spark",
+   "name": "Apache Spark",
+   "group": "data",
+   "aliases": [
+    "pyspark",
+    "spark"
+   ]
+  },
+  {
+   "id": "hadoop",
+   "name": "Hadoop",
+   "group": "data",
+   "aliases": [
+    "hdfs"
+   ]
+  },
+  {
+   "id": "airflow",
+   "name": "Airflow",
+   "group": "data",
+   "aliases": [
+    "apache airflow"
+   ]
+  },
+  {
+   "id": "dbt",
+   "name": "dbt",
+   "group": "data",
+   "aliases": [],
+   "caseSensitive": true
+  },
+  {
+   "id": "etl",
+   "name": "ETL",
+   "group": "data",
+   "aliases": [
+    "ELT"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "data-warehousing",
+   "name": "Data Warehousing",
+   "group": "data",
+   "aliases": [
+    "data warehouse"
+   ]
+  },
+  {
+   "id": "data-modeling",
+   "name": "Data Modeling",
+   "group": "data",
+   "aliases": [
+    "data modelling"
+   ]
+  },
+  {
+   "id": "pandas",
+   "name": "Pandas",
+   "group": "data",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "numpy",
+   "name": "NumPy",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "tableau",
+   "name": "Tableau",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "power-bi",
+   "name": "Power BI",
+   "group": "data",
+   "aliases": [
+    "powerbi"
+   ]
+  },
+  {
+   "id": "looker",
+   "name": "Looker",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "excel",
+   "name": "Excel",
+   "group": "data",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "clickhouse",
+   "name": "ClickHouse",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "flink",
+   "name": "Flink",
+   "group": "data",
+   "aliases": [
+    "apache flink"
+   ],
+   "ambiguous": true
+  },
+  {
+   "id": "neo4j",
+   "name": "Neo4j",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "firebase",
+   "name": "Firebase",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase",
+   "group": "data",
+   "aliases": []
+  },
+  {
+   "id": "machine-learning",
+   "name": "Machine Learning",
+   "group": "ml",
+   "aliases": [
+    "ML"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "deep-learning",
+   "name": "Deep Learning",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "pytorch",
+   "name": "PyTorch",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "tensorflow",
+   "name": "TensorFlow",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "keras",
+   "name": "Keras",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "scikit-learn",
+   "name": "scikit-learn",
+   "group": "ml",
+   "aliases": [
+    "sklearn",
+    "scikit learn"
+   ]
+  },
+  {
+   "id": "nlp",
+   "name": "NLP",
+   "group": "ml",
+   "aliases": [
+    "natural language processing"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "computer-vision",
+   "name": "Computer Vision",
+   "group": "ml",
+   "aliases": [
+    "opencv"
+   ]
+  },
+  {
+   "id": "llms",
+   "name": "LLMs",
+   "group": "ml",
+   "aliases": [
+    "LLM",
+    "large language models",
+    "large language model"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "generative-ai",
+   "name": "Generative AI",
+   "group": "ml",
+   "aliases": [
+    "genai",
+    "gen ai"
+   ]
+  },
+  {
+   "id": "rag",
+   "name": "RAG",
+   "group": "ml",
+   "aliases": [
+    "retrieval augmented generation",
+    "retrieval-augmented generation"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "prompt-engineering",
+   "name": "Prompt Engineering",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "langchain",
+   "name": "LangChain",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "hugging-face",
+   "name": "Hugging Face",
+   "group": "ml",
+   "aliases": [
+    "huggingface"
+   ]
+  },
+  {
+   "id": "mlops",
+   "name": "MLOps",
+   "group": "ml",
+   "aliases": [
+    "ml ops"
+   ]
+  },
+  {
+   "id": "reinforcement-learning",
+   "name": "Reinforcement Learning",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "statistics",
+   "name": "Statistics",
+   "group": "ml",
+   "aliases": [
+    "statistical modeling",
+    "statistical modelling"
+   ]
+  },
+  {
+   "id": "xgboost",
+   "name": "XGBoost",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "cuda",
+   "name": "CUDA",
+   "group": "ml",
+   "aliases": [],
+   "caseSensitive": true
+  },
+  {
+   "id": "recommendation-systems",
+   "name": "Recommendation Systems",
+   "group": "ml",
+   "aliases": [
+    "recommender systems",
+    "recommendation system"
+   ]
+  },
+  {
+   "id": "time-series",
+   "name": "Time Series",
+   "group": "ml",
+   "aliases": []
+  },
+  {
+   "id": "vector-databases",
+   "name": "Vector Databases",
+   "group": "ml",
+   "aliases": [
+    "vector database",
+    "pinecone",
+    "faiss",
+    "milvus",
+    "weaviate"
+   ]
+  },
+  {
+   "id": "aws",
+   "name": "AWS",
+   "group": "cloud",
+   "aliases": [
+    "amazon web services",
+    "EC2",
+    "S3"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "google-cloud",
+   "name": "Google Cloud",
+   "group": "cloud",
+   "aliases": [
+    "GCP",
+    "google cloud platform"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "azure",
+   "name": "Azure",
+   "group": "cloud",
+   "aliases": [
+    "microsoft azure"
+   ]
+  },
+  {
+   "id": "docker",
+   "name": "Docker",
+   "group": "cloud",
+   "aliases": [
+    "containerization"
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes",
+   "group": "cloud",
+   "aliases": [
+    "k8s",
+    "EKS",
+    "GKE",
+    "AKS"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "terraform",
+   "name": "Terraform",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "ansible",
+   "name": "Ansible",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "helm",
+   "name": "Helm",
+   "group": "cloud",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "jenkins",
+   "name": "Jenkins",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "github-actions",
+   "name": "GitHub Actions",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "gitlab-ci",
+   "name": "GitLab CI",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "ci-cd",
+   "name": "CI/CD",
+   "group": "cloud",
+   "aliases": [
+    "continuous integration",
+    "continuous delivery",
+    "continuous deployment"
+   ]
+  },
+  {
+   "id": "linux",
+   "name": "Linux",
+   "group": "cloud",
+   "aliases": [
+    "unix"
+   ]
+  },
+  {
+   "id": "prometheus",
+   "name": "Prometheus",
+   "group": "cloud",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "grafana",
+   "name": "Grafana",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "datadog",
+   "name": "Datadog",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "observability",
+   "name": "Observability",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "serverless",
+   "name": "Serverless",
+   "group": "cloud",
+   "aliases": []
+  },
+  {
+   "id": "networking",
+   "name": "Networking",
+   "group": "cloud",
+   "aliases": [
+    "TCP/IP",
+    "DNS",
+    "load balancing"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "data-structures",
+   "name": "Data Structures",
+   "group": "cs",
+   "aliases": [
+    "data structures and algorithms",
+    "DSA"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "algorithms",
+   "name": "Algorithms",
+   "group": "cs",
+   "aliases": [
+    "algorithm design"
+   ]
+  },
+  {
+   "id": "object-oriented-programming",
+   "name": "Object-Oriented Programming",
+   "group": "cs",
+   "aliases": [
+    "OOP",
+    "OOPs",
+    "object oriented programming",
+    "object-oriented design"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "operating-systems",
+   "name": "Operating Systems",
+   "group": "cs",
+   "aliases": []
+  },
+  {
+   "id": "computer-networks",
+   "name": "Computer Networks",
+   "group": "cs",
+   "aliases": []
+  },
+  {
+   "id": "dbms",
+   "name": "DBMS",
+   "group": "cs",
+   "aliases": [
+    "database management systems",
+    "RDBMS"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "concurrency",
+   "name": "Concurrency",
+   "group": "cs",
+   "aliases": [
+    "multithreading",
+    "multi-threading",
+    "parallel programming"
+   ]
+  },
+  {
+   "id": "design-patterns",
+   "name": "Design Patterns",
+   "group": "cs",
+   "aliases": []
+  },
+  {
+   "id": "compilers",
+   "name": "Compilers",
+   "group": "cs",
+   "aliases": []
+  },
+  {
+   "id": "computer-architecture",
+   "name": "Computer Architecture",
+   "group": "cs",
+   "aliases": []
+  },
+  {
+   "id": "discrete-mathematics",
+   "name": "Discrete Mathematics",
+   "group": "cs",
+   "aliases": []
+  },
+  {
+   "id": "competitive-programming",
+   "name": "Competitive Programming",
+   "group": "cs",
+   "aliases": []
+  },
+  {
+   "id": "application-security",
+   "name": "Application Security",
+   "group": "security",
+   "aliases": [
+    "appsec",
+    "OWASP"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "penetration-testing",
+   "name": "Penetration Testing",
+   "group": "security",
+   "aliases": [
+    "pentesting",
+    "pen testing",
+    "VAPT"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "cryptography",
+   "name": "Cryptography",
+   "group": "security",
+   "aliases": [
+    "PKI"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "network-security",
+   "name": "Network Security",
+   "group": "security",
+   "aliases": [
+    "firewalls"
+   ]
+  },
+  {
+   "id": "cloud-security",
+   "name": "Cloud Security",
+   "group": "security",
+   "aliases": []
+  },
+  {
+   "id": "siem",
+   "name": "SIEM",
+   "group": "security",
+   "aliases": [
+    "splunk"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "identity-and-access-management",
+   "name": "Identity and Access Management",
+   "group": "security",
+   "aliases": [
+    "IAM",
+    "OAuth",
+    "OIDC",
+    "SAML",
+    "SSO"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "threat-modeling",
+   "name": "Threat Modeling",
+   "group": "security",
+   "aliases": [
+    "threat modelling"
+   ]
+  },
+  {
+   "id": "incident-response",
+   "name": "Incident Response",
+   "group": "security",
+   "aliases": []
+  },
+  {
+   "id": "reverse-engineering",
+   "name": "Reverse Engineering",
+   "group": "security",
+   "aliases": [
+    "malware analysis"
+   ]
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "group": "tools",
+   "aliases": [],
+   "caseSensitive": true
+  },
+  {
+   "id": "agile",
+   "name": "Agile",
+   "group": "tools",
+   "aliases": [
+    "scrum",
+    "kanban"
+   ],
+   "ambiguous": true
+  },
+  {
+   "id": "jira",
+   "name": "JIRA",
+   "group": "tools",
+   "aliases": []
+  },
+  {
+   "id": "unit-testing",
+   "name": "Unit Testing",
+   "group": "tools",
+   "aliases": [
+    "unit tests"
+   ]
+  },
+  {
+   "id": "test-driven-development",
+   "name": "Test-Driven Development",
+   "group": "tools",
+   "aliases": [
+    "TDD"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "group": "tools",
+   "aliases": []
+  },
+  {
+   "id": "blockchain",
+   "name": "Blockchain",
+   "group": "tools",
+   "aliases": [
+    "web3",
+    "ethereum",
+    "smart contracts"
+   ]
+  },
+  {
+   "id": "embedded-systems",
+   "name": "Embedded Systems",
+   "group": "systems",
+   "aliases": [
+    "embedded C",
+    "embedded software"
+   ]
+  },
+  {
+   "id": "rtos",
+   "name": "RTOS",
+   "group": "systems",
+   "aliases": [
+    "FreeRTOS"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "linux-kernel",
+   "name": "Linux Kernel",
+   "group": "systems",
+   "aliases": [
+    "kernel development",
+    "device drivers",
+    "device driver"
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "ARM",
+   "group": "systems",
+   "aliases": [],
+   "ambiguous": true,
+   "caseSensitive": true
+  },
+  {
+   "id": "fpga",
+   "name": "FPGA",
+   "group": "systems",
+   "aliases": [],
+   "caseSensitive": true
+  },
+  {
+   "id": "microcontrollers",
+   "name": "Microcontrollers",
+   "group": "systems",
+   "aliases": [
+    "microcontroller",
+    "STM32",
+    "Arduino"
+   ]
+  },
+  {
+   "id": "iot",
+   "name": "IoT",
+   "group": "systems",
+   "aliases": [
+    "internet of things"
+   ],
+   "caseSensitive": true
+  },
+  {
+   "id": "performance-optimization",
+   "name": "Performance Optimization",
+   "group": "systems",
+   "aliases": [
+    "performance tuning",
+    "profiling"
+   ]
+  },
+  {
+   "id": "low-latency",
+   "name": "Low Latency",
+   "group": "systems",
+   "aliases": [
+    "low-latency"
+   ]
+  },
+  {
+   "id": "selenium",
+   "name": "Selenium",
+   "group": "testing",
+   "aliases": []
+  },
+  {
+   "id": "cypress",
+   "name": "Cypress",
+   "group": "testing",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "playwright",
+   "name": "Playwright",
+   "group": "testing",
+   "aliases": []
+  },
+  {
+   "id": "appium",
+   "name": "Appium",
+   "group": "testing",
+   "aliases": []
+  },
+  {
+   "id": "junit",
+   "name": "JUnit",
+   "group": "testing",
+   "aliases": []
+  },
+  {
+   "id": "pytest",
+   "name": "pytest",
+   "group": "testing",
+   "aliases": []
+  },
+  {
+   "id": "jest",
+   "name": "Jest",
+   "group": "testing",
+   "aliases": [],
+   "ambiguous": true
+  },
+  {
+   "id": "testng",
+   "name": "TestNG",
+   "group": "testing",
+   "aliases": []
+  },
+  {
+   "id": "load-testing",
+   "name": "Load Testing",
+   "group": "testing",
+   "aliases": [
+    "JMeter",
+    "performance testing",
+    "k6"
+   ]
+  },
+  {
+   "id": "test-automation",
+   "name": "Test Automation",
+   "group": "testing",
+   "aliases": [
+    "automation testing"
+   ]
+  }
+ ]
+}

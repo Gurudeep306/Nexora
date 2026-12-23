@@ -89,7 +89,7 @@
   font-weight: 500;
   color: var(--color-text-secondary);
 }
-.sd [data-slot='native-select'] {
+.sd .dd-trigger {
   min-height: 44px;
   font-size: 0.9375rem;
 }

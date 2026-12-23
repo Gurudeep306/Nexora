@@ -1,0 +1,10 @@
+{
+  "title": "The same string, two conditions",
+  "hint": "The shaded band allows a difference of at most 2.",
+  "scene": "band",
+  "tries": [
+    "000111",
+    "010011",
+    "00001111"
+  ]
+}

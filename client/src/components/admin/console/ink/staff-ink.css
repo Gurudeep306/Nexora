@@ -18,9 +18,9 @@
 :root[data-ui='ink'] .sti-table th { block-size: 36px; padding: 0 var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); text-align: start; font-weight: var(--w-label); }
 :root[data-ui='ink'] .sti-table td { block-size: 56px; padding: var(--s2) var(--s3); border-block-end: 1px solid var(--hair); color: var(--text-2); vertical-align: middle; overflow-wrap: anywhere; }
 :root[data-ui='ink'] .sti-c-role { inline-size: 110px; }
-:root[data-ui='ink'] .sti-c-access { inline-size: 124px; }
+:root[data-ui='ink'] .sti-c-access { inline-size: 160px; }
 :root[data-ui='ink'] td.sti-c-access { color: var(--text); }
-:root[data-ui='ink'] .sti-c-last { inline-size: 170px; }
+:root[data-ui='ink'] .sti-c-last { inline-size: 230px; }
 :root[data-ui='ink'] .sti-c-more { inline-size: 52px; text-align: end !important; }
 :root[data-ui='ink'] .sti-member { display: flex; align-items: center; gap: var(--s3); min-inline-size: 0; }
 :root[data-ui='ink'] .sti-member-text { display: grid; min-inline-size: 0; }
@@ -50,7 +50,7 @@
 
 @media (max-width: 767.98px) {
   :root[data-ui='ink'] .sti-wide { display: none; }
-  :root[data-ui='ink'] .sti-c-role { inline-size: 90px; }
+  :root[data-ui='ink'] .sti-table .sti-c-role { inline-size: 104px; overflow-wrap: normal; }
   :root[data-ui='ink'] .sti-c-access { display: none; }
   :root[data-ui='ink'] .sti-c-more { inline-size: 48px; }
 }

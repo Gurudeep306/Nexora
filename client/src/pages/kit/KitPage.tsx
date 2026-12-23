@@ -18,7 +18,7 @@ import { Button } from '@/components/sc/button'
 import { Segmented } from '@/components/sc/segmented'
 import { Switch } from '@/components/sc/switch'
 import { Skeleton } from '@/components/sc/skeleton'
-import { NativeSelect, NativeSelectOption, NativeSelectOptGroup } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { EmptyState } from '@/components/sc/empty-state'
 import { KIT_GROUPS, KIT_SECTIONS, findSection } from './registry'
 import { KitModeContext } from './kit'
@@ -135,17 +135,17 @@ function KitGallery() {
         <header className="kit-header">
         <div className="kit-toolbar" role="toolbar" aria-label="Gallery controls">
           <div className="kit-picker">
-            <NativeSelect aria-label="Section" value={section.id} onChange={(e) => set('section', e.target.value)}>
+            <Dropdown aria-label="Section" value={section.id} onChange={(e) => set('section', e.target.value)}>
               {KIT_GROUPS.map((g) => (
-                <NativeSelectOptGroup key={g} label={g}>
+                <optgroup key={g} label={g}>
                   {KIT_SECTIONS.filter((s) => s.group === g).map((s) => (
-                    <NativeSelectOption key={s.id} value={s.id}>
+                    <option key={s.id} value={s.id}>
                       {s.title}
-                    </NativeSelectOption>
+                    </option>
                   ))}
-                </NativeSelectOptGroup>
+                </optgroup>
               ))}
-            </NativeSelect>
+            </Dropdown>
           </div>
           <Segmented
             label="Mode"

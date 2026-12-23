@@ -32,6 +32,7 @@ import { teacherReact } from '@/voice/teacher/store'
 import { resultFromVerdict } from '@/voice/teacher/reactions'
 import { agentTask, aiErrorText, plainAiText } from '@/lib/agent'
 import { useAgentContext, useAgentPageContext } from '@/context/AgentContext'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { sanitizeHtml } from '@/lib/sanitize'
 import type { ReplayEvent } from '@/components/submissions/replay'
 import {
@@ -355,7 +356,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
         const added = res?.added ?? 0
         if (added > 0) {
           problemApi.refetch()
-          toast.success(`Imported ${added} sample${added > 1 ? 's' : ''} as testcases`)
+          toast.done(`Imported ${added} sample${added > 1 ? 's' : ''} as testcases`)
         }
         return added
       } catch (e) {
@@ -473,7 +474,7 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
         { timeoutMs: 180000 },
       )
       setJudgeResult(res)
-      if (contestId && res.contest && !res.contest.counted) toast.info('Not counted in the contest', res.contest.reason)
+      if (contestId && res.contest && !res.contest.counted) toast.done('Not counted in the contest', res.contest.reason)
       if (!custom) void saveReplay(code)
       // Only what the server awarded: never a guess.
       const xp = res.xp ? res.xp.gainedXp || null : null
@@ -641,6 +642,8 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
     if (runResult) return `Run: ${runResult.verdict}${runResult.verdict !== 'OK' ? `\n${lastError}` : ''}`.slice(0, 1500)
     return undefined
   }, [judgeResult, runResult, lastError])
+  // The trail names the problem, not its address ("Cx c sum n").
+  useCrumbs(problem?.title ? [{ label: problem.title }] : null)
   useAgentPageContext({
     problemId: id,
     title: problem?.title,

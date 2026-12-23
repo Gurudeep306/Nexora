@@ -96,6 +96,38 @@
       "after": "Option D is also guaranteed: h(y) = f(y) + f(2-y) has h(0) = -2 and h(1) = 2, so by IVT h has a root in (0,1). Stored key A is also true (g(y) = f(y) - f(y+1) goes from -2 to 2). Confirm against the official GATE 2014 key whether D was also accepted.",
       "reason": "Explain why the record is flagged: two options are mathematically guaranteed.",
       "source": "independent solution (IVT); pdf p.18 (Q.47)"
+    },
+    {
+      "id": "cse-2014-1-cs-2",
+      "field": "answer",
+      "before": 0.25,
+      "after": "0.24 to 0.27",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205916/2014Key_CS_01.pdf"
+    },
+    {
+      "id": "cse-2014-1-cs-39",
+      "field": "answer",
+      "before": 148,
+      "after": "147.1 to 148.1",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205916/2014Key_CS_01.pdf"
+    },
+    {
+      "id": "cse-2014-1-cs-49",
+      "field": "answer",
+      "before": 89,
+      "after": "88.9 to 89.1",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205916/2014Key_CS_01.pdf"
+    },
+    {
+      "id": "cse-2014-1-cs-38",
+      "field": "answer",
+      "before": "C",
+      "after": "D",
+      "reason": "Official key: D (P = NP = NPC)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205916/2014Key_CS_01.pdf"
     }
   ]
 }

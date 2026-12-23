@@ -1,0 +1,47 @@
+{
+  "kind": "decide",
+  "title": "Three grammars against R = a + ab",
+  "scene": "sheet",
+  "cols": [
+    "L(G) finite?",
+    "Equal?"
+  ],
+  "rows": [
+    {
+      "name": "G₁: a, ab",
+      "cells": [
+        "+yes",
+        "+yes"
+      ],
+      "title": "G₁: a, ab",
+      "text": "Finite. List its strings and compare them with a and ab."
+    },
+    {
+      "name": "G₂: a, aa, …",
+      "cells": [
+        "-no",
+        "-no"
+      ],
+      "title": "G₂: a, aa, …",
+      "text": "Infinite, and L(R) is not. So they differ, and no list is needed."
+    },
+    {
+      "name": "G₃: a",
+      "cells": [
+        "+yes",
+        "-no"
+      ],
+      "title": "G₃: a",
+      "text": "Finite. List its strings and compare them with a and ab."
+    }
+  ],
+  "start": {
+    "title": "L(R) has two strings",
+    "text": "First ask if L(G) is finite: decidable for a CFG."
+  },
+  "end": {
+    "title": "Every case ends",
+    "text": "Either the first test says no, or two finite lists are compared.",
+    "result": "Decidable when L(R) is finite."
+  }
+}

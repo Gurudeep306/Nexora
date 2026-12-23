@@ -1,0 +1,50 @@
+{
+  "kind": "turing",
+  "show": "trio",
+  "title": "The same language before and after a repair",
+  "hint": "Both say yes exactly on the strings that start with 1.",
+  "machines": [
+    {
+      "name": "A",
+      "machine": {
+        "input": ["0", "1"],
+        "symbols": ["0", "1", "⊔"],
+        "states": [
+          { "id": "look", "means": "read the first symbol" }
+        ],
+        "start": "look",
+        "accept": ["yes"],
+        "reject": ["no"],
+        "rules": {
+          "look": {
+            "1": ["yes", "=", "S"],
+            "0": ["look", "=", "S"],
+            "⊔": ["look", "=", "S"]
+          }
+        }
+      },
+      "forever": "A reads the same cell in the same state again and again."
+    },
+    {
+      "name": "B",
+      "machine": {
+        "input": ["0", "1"],
+        "symbols": ["0", "1", "⊔"],
+        "states": [
+          { "id": "look", "means": "read the first symbol" }
+        ],
+        "start": "look",
+        "accept": ["yes"],
+        "reject": ["no"],
+        "rules": {
+          "look": {
+            "1": ["yes", "=", "S"],
+            "0": ["no", "=", "S"],
+            "⊔": ["no", "=", "S"]
+          }
+        }
+      }
+    }
+  ],
+  "tries": ["01", "10"]
+}

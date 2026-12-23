@@ -1,0 +1,61 @@
+{
+  "title": "Three steps round the ring",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Length divisible by 3",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "l0",
+            "at": [
+              0.5,
+              0
+            ]
+          },
+          {
+            "id": "l1",
+            "at": [
+              0.5,
+              2.8
+            ]
+          },
+          {
+            "id": "l2",
+            "at": [
+              0.5,
+              1.4
+            ]
+          }
+        ],
+        "start": "l0",
+        "accept": [
+          "l0"
+        ],
+        "delta": {
+          "l0": {
+            "a": "l1",
+            "b": "l1"
+          },
+          "l1": {
+            "a": "l2",
+            "b": "l2"
+          },
+          "l2": {
+            "a": "l0",
+            "b": "l0"
+          }
+        }
+      },
+      "order": [
+        "l2",
+        "l1",
+        "l0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "closure",
+  "title": "Every operation, every class",
+  "hint": "Dark cells can leave the class. Press a cell for its reason."
+}

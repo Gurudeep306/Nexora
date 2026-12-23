@@ -1,0 +1,10 @@
+{
+  "title": "A product with an empty set",
+  "hint": "Put ε into the empty field and watch the pair appear.",
+  "kind": "join",
+  "a": [],
+  "b": [
+    "",
+    "a"
+  ]
+}

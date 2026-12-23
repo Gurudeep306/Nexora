@@ -1,0 +1,6 @@
+{
+  "title": "The same string, cut in two ways",
+  "kind": "compare",
+  "left": "(ab)*a",
+  "right": "a(ba)*"
+}

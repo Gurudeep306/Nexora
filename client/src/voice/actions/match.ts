@@ -201,7 +201,7 @@ export const ACCEPT = 0.75
 const MARGIN = 0.06
 
 /** Pick the action a sentence asks for, or say it is unclear. */
-export function matchCommand(utterance: string, specs: ActionSpec[], expanded?: Map<string, Variant[]>): MatchResult {
+export function matchCommand(utterance: string, specs: ActionSpec[], expanded?: { get(id: string): Variant[] | undefined }): MatchResult {
   const heard = normalize(utterance).split(' ').filter(Boolean)
   if (!heard.length) return { best: null, candidates: [] }
   // An action that reads its own value ("answer 42.5") and finds one wins.

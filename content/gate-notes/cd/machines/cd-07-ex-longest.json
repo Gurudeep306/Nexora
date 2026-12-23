@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The longest run of 1s",
+  "hint": "Under each S: run · best.",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "S → S1 0 { S.run = 0; S.best = S1.best }",
+      "S → S1 1 { S.run = S1.run + 1; S.best = max(S1.best, S.run) }",
+      "S → ε { S.run = 0; S.best = 0 }"
+    ],
+    "tries": [
+      "11011",
+      "01101"
+    ],
+    "show": [
+      "run",
+      "best"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "One change at a time",
+ "hint": "Each step has a name. GATE asks for the name.",
+ "data": {
+  "tries": [
+   {
+    "name": "A block",
+    "lines": [
+     "n = 4 * 5",
+     "t = n + x",
+     "u = t * 2",
+     "v = n + x"
+    ]
+   }
+  ],
+  "need": [
+   "u, v",
+   "u"
+  ]
+ }
+}

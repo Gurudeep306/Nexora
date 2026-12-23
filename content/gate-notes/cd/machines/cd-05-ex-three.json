@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/count",
+  "title": "Right sides of length 3",
+  "data": {"rules": ["S → a S b | a c b"], "tries": ["a a a c b b b"]}
+}

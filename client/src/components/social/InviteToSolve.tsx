@@ -72,7 +72,7 @@ function InviteDialog({ problemId, title, onClose }: { problemId: number; title:
         note: note.trim(),
       })
       const skipped = r.skipped ?? []
-      toast.success(
+      toast.done(
         r.sent === 1 ? 'Invite sent' : `${r.sent} invites sent`,
         skipped.length ? `Not sent to ${skipped.map((s) => `@${s.username}`).join(', ')}: ${skipped[0].reason}` : 'You will see in chat who solves it, and how fast.',
       )

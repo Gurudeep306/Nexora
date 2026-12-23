@@ -1,0 +1,89 @@
+{
+  "title": "a’s, then b’s, even length",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aabb",
+    "abbb",
+    "aab",
+    "ba"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "ab"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          0,
+          1.4
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "ab",
+        "label": "ab",
+        "at": [
+          1.5,
+          1.4
+        ]
+      },
+      {
+        "id": "ba",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          3,
+          1.4
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "e",
+        "b": "ab"
+      },
+      "b": {
+        "a": "ba",
+        "b": "ab"
+      },
+      "ab": {
+        "a": "ba",
+        "b": "b"
+      },
+      "ba": {
+        "a": "ba",
+        "b": "ba"
+      }
+    }
+  }
+}

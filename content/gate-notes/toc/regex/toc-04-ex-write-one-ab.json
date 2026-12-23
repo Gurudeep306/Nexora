@@ -1,0 +1,21 @@
+{
+  "title": "One change from a to b",
+  "kind": "expression",
+  "expr": "b*a⁺b⁺a*",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "ab",
+    "bab",
+    "aba",
+    "bbaabba"
+  ],
+  "tries": [
+    "baba",
+    "abab",
+    "aabb"
+  ],
+  "means": "Four runs in a fixed order. Only the two middle runs must be there, so ab appears exactly once."
+}

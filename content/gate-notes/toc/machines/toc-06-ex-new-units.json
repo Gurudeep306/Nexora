@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "S → B appears only on the way",
+  "grammars": [
+    {
+      "name": "New unit rule",
+      "rules": [
+        "S → AB",
+        "A → aA | ε",
+        "B → bB | b"
+      ]
+    }
+  ],
+  "stages": [
+    "epsilon",
+    "unit"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The brace before the rest",
+  "data": {
+    "scheme": [
+      "S → a { print 0 } S1",
+      "S → b { print 1 }"
+    ],
+    "tries": [
+      "aab",
+      "ab"
+    ],
+    "leaves": true
+  }
+}

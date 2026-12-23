@@ -1,0 +1,6 @@
+{
+  "title": "Choose once, or choose every time",
+  "kind": "compare",
+  "left": "a*+b*",
+  "right": "(a+b)*"
+}

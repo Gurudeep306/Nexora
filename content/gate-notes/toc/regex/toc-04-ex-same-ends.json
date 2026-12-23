@@ -1,0 +1,6 @@
+{
+  "title": "Cut behind every b",
+  "kind": "compare",
+  "left": "(a*b)*",
+  "right": "ε+(a+b)*b"
+}

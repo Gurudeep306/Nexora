@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lexer/count",
+  "title": "Signs that stick together",
+  "data": {
+    "tries": [
+      "a+++b",
+      "a++ + ++b",
+      "a+ ++b"
+    ]
+  }
+}

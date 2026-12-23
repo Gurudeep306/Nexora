@@ -42,7 +42,7 @@ export function ReportDialog({
         details,
         target_user: targetUser,
       })
-      toast.success(r.duplicate ? 'Already reported' : 'Thanks — report sent', 'Moderators will take a look.')
+      toast.done(r.duplicate ? 'Already reported' : 'Thanks — report sent', 'Moderators will take a look.')
       onClose()
       setDetails('')
     } catch (e) {

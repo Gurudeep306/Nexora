@@ -31,6 +31,7 @@ const PERMISSIONS = [
   { key: "problems.manage", label: "Problems", group: "Platform", description: "Problem sources and sync, the judge self-test, any Workshop problem." },
   { key: "problems.author", label: "Write problems", group: "Platform", description: "Admin → Add a problem: write, check and publish our own coding problems." },
   { key: "gate.manage", label: "GATE", group: "Platform", description: "Manage GATE content." },
+  { key: "jobs.manage", label: "Jobs", group: "Platform", description: "Admin → Jobs: sources, companies, the review queue, reports and PSU notices." },
   { key: "early_access", label: "Early access", group: "Access", description: "May use the site while it is private." },
   { key: "staff.access", label: "Staff access", group: "Site", description: "Open Admin → Staff access: set team titles and choose which Admin sections each person below them can see or change. Owner grants only." },
 ];

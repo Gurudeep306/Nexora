@@ -37,6 +37,12 @@ test('question previews keep the maths', async () => {
   assert.equal(insight('Suppose $A=\\{a, b\\}$ and $\\Pi_1=\\{\\{a\\}, \\{b\\}\\}$.'), 'Suppose A={a, b} and Π₁={{a}, {b}}.');
   // Code marks and list markers are layout: the Home "Question of the day" preview drops them.
   assert.equal(insight('Two questions (`QuesA` and `QuesB`):\n- If the first is wrong\n2. Score $-1$'), 'Two questions (QuesA and QuesB): If the first is wrong Score -1');
+  // Code keeps every character: a C program read "c include stdio.h" with its marks stripped.
+  assert.equal(
+    insight('Consider the program:\n```c\n#include <stdio.h>\nint *p = a_b;\n```\nWhat is printed?'),
+    'Consider the program: #include <stdio.h> int *p = a_b; What is printed?',
+  );
+  assert.equal(insight('# Heading\n> quoted `x->y`'), 'Heading quoted x->y');
 });
 
 // Listen (read aloud) says maths in words instead of spelling symbols.

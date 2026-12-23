@@ -2,17 +2,25 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { ErrorState, LoadingBlock } from '@/components/ui'
 import { GateShell } from '@/gate/shell/GateShell'
 import { GATE_ROUTES, type GateTest } from '@/gate/api'
 import { CbtConsole, type CbtSection } from '@/gate/cbt/CbtConsole'
 import { fetchQuestions, loadTest, submitTest } from '@/gate/tests/testsData'
+import { splitName } from '@/gate/ink/builderRules'
+import { PaperReportPage } from '@/gate/report/PaperReport'
 import { TestResultView } from '@/gate/tests/TestResultView'
 import type { GateMeta, GateQuestion } from '@/gate/types'
 
-/** A custom test: the CBT console until submitted, then the report. */
+/** A mock you built (t_…), or the report of a whole paper you sat (pa_…). */
 export default function GateTestPage() {
   const { testId = '' } = useParams()
+  return testId.startsWith('pa_') ? <PaperReportPage key={testId} attemptId={testId} /> : <BuiltMock testId={testId} />
+}
+
+/** The CBT console until submitted, then the report. */
+function BuiltMock({ testId }: { testId: string }) {
   const navigate = useNavigate()
   const [test, setTest] = useState<GateTest | null>(null)
   const [questions, setQuestions] = useState<GateQuestion[] | null>(null)
@@ -40,6 +48,12 @@ export default function GateTestPage() {
     [meta.data],
   )
 
+  const topicName = useCallback(
+    (s: string, t: string) => splitName(meta.data?.subjects?.CSE?.[s]?.topics[t] ?? meta.data?.subjects?.DA?.[s]?.topics[t] ?? t).name,
+    [meta.data],
+  )
+
+  useCrumbs(test ? [{ label: 'Tests', to: GATE_ROUTES.tests }, { label: test.title }] : null)
   const exam = test?.config.exam
   /* Sections: GA + core like the real paper, else one per subject (≤ 6), else one. */
   const { sections, sectionOf } = useMemo(() => {
@@ -100,7 +114,7 @@ export default function GateTestPage() {
   }
 
   if (test.result) {
-    return <TestResultView test={test} questions={questions} subjectName={subjectName} />
+    return <TestResultView test={test} questions={questions} subjectName={subjectName} topicName={topicName} />
   }
 
   return (

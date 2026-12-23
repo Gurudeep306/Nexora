@@ -14,6 +14,7 @@ import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { cachedState, loadWeb } from '@/components/nexus/data'
 import type { NexusWebState } from '@/components/nexus/types'
 import { engineeringHref } from '@/pages/engineering/href'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 export type TreeLesson = { id: string; title: string; href: string; minutes?: number; pages?: number; pyq?: string[]; pyqs?: number }
 export type TreeChapter = { id: string; title: string; written: boolean; zone?: number; lessons: TreeLesson[]; at: [number, number] }
@@ -51,8 +52,20 @@ export type CourseTree = {
 /** 0..1 for every chapter, and the subject's share of lessons finished. */
 export type SubjectProgress = { chapters: Record<string, number>; done: number; started: boolean }
 
+/** The map without Nexora Engineering while that course is hidden (pages/engineering/release.ts). */
+export function visibleTree(t: CourseTree): CourseTree {
+  if (HUB_OPEN) return t
+  const out = (id: string) => id === 'engineering'
+  return {
+    ...t,
+    subjects: t.subjects.filter((s) => !out(s.id)).map((s) => ({ ...s, links: s.links.filter(([a, b]) => !out(a) && !out(b)) })),
+    links: t.links.filter(([a, b]) => !out(a) && !out(b)),
+    tracks: t.tracks?.map((k) => ({ ...k, subjects: k.subjects.filter((s) => !out(s)) })),
+  }
+}
+
 export function useCourseTree() {
-  return useApi<CourseTree>(() => api.get('/api/courses/tree'), [], { cacheKey: 'courses:tree' })
+  return useApi<CourseTree>(() => api.get<CourseTree>('/api/courses/tree').then(visibleTree), [], { cacheKey: 'courses:tree' })
 }
 
 /** Is a written lesson's href (/courses/<subject>/<lesson>, or the older /gate/notes/…)? → [subject, lesson]. */

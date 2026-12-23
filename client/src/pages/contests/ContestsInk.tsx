@@ -17,7 +17,7 @@ import { IndexTemplate } from '@/components/page/templates'
 import { Button } from '@/components/sc/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/sc/dropdown-menu'
 import { EmptyState } from '@/components/sc/empty-state'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { Icon } from '@/components/icon/Icon'
 import { ArrowUpRight, Bell, BellRing, Ellipsis, Medal, TrendingUp, Trophy } from '@/components/icon/lucide'
 import { useAuth } from '@/context/AuthContext'
@@ -434,7 +434,7 @@ export default function ContestsInk() {
           <div className="ico-toolbar">
             <label className="ico-filter">
               <span className="sr-only">Judge</span>
-              <NativeSelect
+              <Dropdown
                 value={platform}
                 onChange={(e) => {
                   const p = new URLSearchParams(params)
@@ -443,13 +443,13 @@ export default function ContestsInk() {
                   setParams(p, { replace: true })
                 }}
               >
-                <NativeSelectOption value="">All judges</NativeSelectOption>
+                <option value="">All judges</option>
                 {platforms.map((p) => (
-                  <NativeSelectOption key={p} value={p}>
+                  <option key={p} value={p}>
                     {platformLabel(p)}
-                  </NativeSelectOption>
+                  </option>
                 ))}
-              </NativeSelect>
+              </Dropdown>
             </label>
             {failed && <p className="ico-quiet">{failed}</p>}
           </div>

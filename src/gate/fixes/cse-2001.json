@@ -70,18 +70,18 @@
     {
       "id": "cse-2001-a-38",
       "field": "reviewNote",
-      "before": "Datapath labels are barely legible; answer (3 cycles, per GATE Overflow) depends on how SP reaches MAR.",
-      "after": "Stored key B (3) disputed: with an 8-bit bus the 16-bit SP needs two byte transfers into MAR (via the 8x(2:1) MUX / 8x(1:2) DEMUX), MDR <- r needs a third bus cycle, and the memory write takes 2 cycles; SP decrement is local and overlaps. Independent solution gives 5 (D). An earlier note cited GATE Overflow for 3 (not re-verifiable: site behind Cloudflare); no official 2001 key. Verify before changing the answer.",
-      "reason": "Independent solution disagrees with stored key; precise review note.",
-      "source": "Independent solution"
+      "before": "Stored key B (3) disputed: with an 8-bit bus the 16-bit SP needs two byte transfers into MAR (via the 8x(2:1) MUX / 8x(1:2) DEMUX), MDR <- r needs a third bus cycle, and the memory write takes 2 cycles; SP decrement is local and overlaps. Independent solution gives 5 (D). An earlier note cited GATE Overflow for 3 (not re-verifiable: site behind Cloudflare); no official 2001 key. Verify before changing the answer.",
+      "after": null,
+      "reason": "Key corrected; the derivation and the accepted published answer agree",
+      "source": "https://gateoverflow.in/731"
     },
     {
       "id": "cse-2001-a-38",
       "field": "needsReview",
       "before": true,
-      "after": true,
-      "reason": "Keeps the existing review flag: the independent solution (5 cycles, D) disagrees with the stored key B. Recorded so the key disagreement is explicitly flagged; the committed value is already true.",
-      "source": "Independent solution"
+      "after": false,
+      "reason": "Key corrected; the derivation and the accepted published answer agree",
+      "source": "https://gateoverflow.in/731"
     },
     {
       "id": "cse-2001-b-55-a",
@@ -331,6 +331,14 @@
       "after": "$\\Pi_{\\text{e1.name}}(\\sigma_{\\text{e1.name} = \\text{e2.name} \\,\\wedge\\, \\text{e1.regno} \\ne \\text{e2.regno}}(\\rho_{\\text{e1}}(\\text{examinee}) \\times \\rho_{\\text{e2}}(\\text{examinee})))$",
       "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
       "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-2001-a-38",
+      "field": "answer",
+      "before": "B",
+      "after": "D",
+      "reason": "SP to MAR takes 2 byte transfers on the 8-bit bus, r to MDR takes 1, the memory write takes 2: 5 cycles",
+      "source": "https://gateoverflow.in/731"
     }
   ]
 }

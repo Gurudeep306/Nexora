@@ -7,6 +7,7 @@
   no XP, no lock tiles (D26); hidden milestones are only counted until
   earned. Data: GET /api/profile/:me/milestones (src/milestones.js).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -77,7 +78,7 @@ function Card({ it }: { it: Item }) {
               <span style={{ inlineSize: `${Math.max(p ? 3 : 0, p)}%` }} />
             </span>
             <span className="msi-meta tnum">
-              {nf(it.progress)} of {nf(it.target)} · {nf(it.remaining)} more to go
+              {it.progress > 0 ? `${nf(it.progress)} of ${nf(it.target)} · ${nf(it.remaining)} more to go` : it.target === 1 ? 'Not started' : `${nf(it.target)} to go`}
             </span>
           </>
         )}
@@ -156,9 +157,7 @@ export default function MilestonesInk() {
           </button>
         </p>
       ) : !d ? (
-        <p className="msi-quiet" aria-busy="true">
-          Loading…
-        </p>
+        <PageLoading label="Loading milestones" />
       ) : !list?.length ? (
         <Illustrated
           scene="badge"
