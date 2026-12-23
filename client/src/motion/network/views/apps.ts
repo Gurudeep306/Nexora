@@ -2,4 +2,8 @@
   Nexora Motion, network: the pictures of chapter 11 (applications). The work is in
   ../app/. How to write one: docs/ui/network-figures.md.
 */
-export { views } from '../app/pictures.ts'
+import type { Views } from '../../compiler/view.ts'
+import { views as mail } from '../app/mail.ts'
+import { views as web } from '../app/pictures.ts'
+
+export const views: Views = { ...web, ...mail }

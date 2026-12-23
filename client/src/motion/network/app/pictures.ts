@@ -130,8 +130,9 @@ function zoneSteps(d: ZoneData, k: number): Lesson {
     m.calm()
     t.mark(rows[h], 'done')
   }
+  if (answer.length) t.mark(rows[hits.at(-1)!], 'active')
   if (!answer.length) m.step('No such row', `${now} has no ${type} record here. The server says so, and that is an answer too.`, { result: 'no record' })
-  else m.step('The answer', `${hits.length > 1 ? `${plural(hits.length, 'row')} are sent back together` : 'One row is sent back'}, each with its TTL.`, { result: answer.join(', ') })
+  else m.step('The answer', `${hits.length > 1 ? `${plural(hits.length, 'row')} are sent back together` : 'One row is sent back'}, and its TTL says how long it may be kept.`, { result: answer.join(', ') })
   return m.done()
 }
 

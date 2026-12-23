@@ -1428,7 +1428,8 @@
       "pitfalls": [
         "Treating MIME as a protocol for accessing mailboxes."
       ],
-      "verification": "Standard e-mail architecture: user agent → SMTP → mail server; mail server → POP3/IMAP → user agent."
+      "verification": "Standard e-mail architecture: user agent → SMTP → mail server; mail server → POP3/IMAP → user agent.",
+      "shortcut": "The first of the pair must push mail: only SMTP does that, so A and D are out. The second must pull: POP3 does, MIME is a format. B is left.\n\n- **Works when:** the options are protocols of mail programs.\n- **Fails when:** the mail is read in a browser. Then the pull is HTTP."
     },
     "cse-2019-cs-17": {
       "approach": "Each executed fork() doubles the number of processes. fork() runs for $i = 0, 2, 4, 6, 8$ — 5 times — so there are $2^5$ processes, of which one is the original parent.",

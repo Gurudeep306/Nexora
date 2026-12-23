@@ -445,5 +445,209 @@
    "fig-cache"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-04-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about email are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A program that reads mail with IMAP also sends mail with IMAP"
+   },
+   {
+    "l": "B",
+    "t": "A mail written in a browser still travels from server to server with SMTP"
+   },
+   {
+    "l": "C",
+    "t": "Several mails can be sent over one SMTP connection"
+   },
+   {
+    "l": "D",
+    "t": "MIME is a protocol that replaces SMTP for pictures"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: wrong. IMAP fetches mail; sending is SMTP also for a reader who uses IMAP.",
+   "B: right. Only the outer legs change with a browser.",
+   "C: right. One SMTP connection can carry several mails.",
+   "D: wrong. MIME is a format for the text of a mail; SMTP carries it."
+  ],
+  "concept": "SMTP pushes, POP3 and IMAP pull, MIME is only a format.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "MIME needs a protocol that carries it, and that is SMTP."
+   }
+  ],
+  "blocks": [
+   "fig-legs",
+   "trick-push-pull",
+   "ex-legs-smtp"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A POP3 mailbox X holds 6 mails, another mailbox Y holds 4. In X the client sends RETR 1, RETR 2, DELE 1, DELE 2, QUIT. In Y it sends RETR 1, DELE 1, DELE 2 and then the connection breaks. How many mails are left on the server in both boxes together?",
+  "answer": 8,
+  "solution": [
+   "X: two mails are marked and QUIT removes them: 4 left.",
+   "Y: no QUIT, so the marks are forgotten: 4 left.",
+   "Together **8**."
+  ],
+  "concept": "DELE marks, QUIT deletes.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "In Y nothing is deleted, since QUIT never came."
+   },
+   {
+    "answer": 10,
+    "why": "In X the marked mails are deleted by QUIT."
+   }
+  ],
+  "blocks": [
+   "ex-legs-pop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An attachment of 1000 bytes is encoded in Base64. How many letters does the code have? Count = signs, but no line breaks.",
+  "answer": 1336,
+  "solution": [
+   "1000/3 = 333.3, so there are 334 groups.",
+   "334 · 4 = **1336**."
+  ],
+  "concept": "Round the groups up, then multiply by 4.",
+  "common_wrong": [
+   {
+    "answer": 1333,
+    "why": "The last, short group is filled up to 4 letters."
+   },
+   {
+    "answer": 1332,
+    "why": "The last byte was forgotten."
+   }
+  ],
+  "blocks": [
+   "fig-code",
+   "trick-third"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In one FTP session a user logs in, lists two folders one after the other, downloads three files and uploads one. Every transfer ends with the closing of its connection. How many TCP connections does the session use in all?",
+  "answer": 7,
+  "solution": [
+   "Transfers: 2 listings, 3 downloads, 1 upload: 6.",
+   "One control connection: 6 + 1 = **7**."
+  ],
+  "concept": "One connection for control, one for each transfer, listings included.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The listings were forgotten. They use data connections too."
+   },
+   {
+    "answer": 6,
+    "why": "The control connection was forgotten."
+   },
+   {
+    "answer": 2,
+    "why": "This is the largest number at one moment."
+   }
+  ],
+  "blocks": [
+   "fig-session",
+   "trick-one-plus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An FTP client sends `PORT 10,0,0,7,4,210`. To which port does the server open the data connection?",
+  "answer": 1234,
+  "solution": [
+   "The last two numbers are the two bytes of the port, the high one first.",
+   "4 · 256 + 210 = **1234**."
+  ],
+  "concept": "Port = first byte · 256 + second byte.",
+  "common_wrong": [
+   {
+    "answer": 53764,
+    "why": "The two bytes were swapped: 210 · 256 + 4."
+   },
+   {
+    "answer": 4210,
+    "why": "The two numbers were written next to each other."
+   }
+  ],
+  "blocks": [
+   "ex-ftp-port"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-04-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A client uses FTP. Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In active mode the server opens the data connection"
+   },
+   {
+    "l": "B",
+    "t": "In passive mode the server opens the data connection"
+   },
+   {
+    "l": "C",
+    "t": "In both modes the client opens the control connection"
+   },
+   {
+    "l": "D",
+    "t": "A firewall that lets only outgoing connections pass is no trouble for active mode"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: right. In active mode the server connects to the port that the client named.",
+   "B: wrong. In passive mode the client opens it.",
+   "C: right. The control connection is opened by the client in both modes.",
+   "D: wrong. An active data connection comes in, and that is what the firewall stops."
+  ],
+  "concept": "The modes differ only in who opens the data connection.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The control connection goes out, but the data connection of active mode comes in."
+   }
+  ],
+  "blocks": [
+   "fig-ftp",
+   "ex-ftp-wall"
+  ],
+  "source": "nexora"
  }
 ]

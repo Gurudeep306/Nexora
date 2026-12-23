@@ -1,0 +1,65 @@
+{
+ "kind": "network",
+ "view": "apps/talk",
+ "title": "An SMTP talk",
+ "data": {
+  "talks": [
+   {
+    "name": "SMTP",
+    "actors": [
+     "client",
+     "server"
+    ],
+    "begin": [
+     "Port 25",
+     "A TCP connection is open. The side that has the mail is the client, even when it is a server itself."
+    ],
+    "lines": [
+     {
+      "from": "client",
+      "to": "server",
+      "says": "HELO a.example",
+      "title": "Say who you are",
+      "why": "A greeting with the name of the sending machine. EHLO is the newer form."
+     },
+     {
+      "from": "client",
+      "to": "server",
+      "says": "MAIL FROM",
+      "title": "From whom",
+      "why": "The address that hears about it when the mail cannot be delivered."
+     },
+     {
+      "from": "client",
+      "to": "server",
+      "says": "RCPT TO",
+      "title": "To whom",
+      "why": "One line for each reader. The server can refuse a reader before a single line of the mail is sent."
+     },
+     {
+      "from": "client",
+      "to": "server",
+      "says": "DATA",
+      "title": "Now the mail",
+      "why": "Its head with From, To and Subject, an empty line, and the text. A line with only a dot ends it."
+     },
+     {
+      "from": "server",
+      "to": "client",
+      "says": "250 OK",
+      "title": "Taken over",
+      "why": "From now on this server is responsible for the mail. The client may forget it."
+     },
+     {
+      "from": "client",
+      "to": "server",
+      "says": "QUIT",
+      "title": "Goodbye",
+      "why": "Several mails can go over one connection before this.",
+      "result": "MAIL, RCPT, DATA"
+     }
+    ]
+   }
+  ]
+ }
+}

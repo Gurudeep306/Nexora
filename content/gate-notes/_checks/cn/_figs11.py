@@ -72,6 +72,27 @@ fig("http-cache", "cache", "Hit, miss, or “has it changed?”", "Make the time
 fig("ex-cache-fresh", "cache", "One file, three times", wants=[w(0, "logo"), w(15, "logo"), w(25, "logo")], fresh=20)
 fig("ex-cache-edit", "cache", "Edited in between", wants=[w(0, "news"), w(12, "news"), w(30, "news")], edits=[w(5, "news")], fresh=20)
 
+# Email and FTP
+fig("mail-legs", "mail", "One mail, three legs", "Change how the two of them read and write. One leg never changes.")
+fig("ex-legs-web", "mail", "Browser at both ends", writers=["web"], readers=["web"])
+fig("ex-legs-pop", "pop", "Fetched, marked, and then?", "Pull the cable and look at the server again.", mails=["1", "2", "3"], commands=["RETR 1", "DELE 1", "RETR 2", "DELE 2"])
+say = lambda who, says, title, why, to=None, **more: {"from": who, "to": to or ("server" if who == "client" else "client"), "says": says, "title": title, "why": why, **more}
+fig("ex-legs-smtp", "talk", "An SMTP talk", talks=[{"name": "SMTP", "actors": ["client", "server"], "begin": ["Port 25", "A TCP connection is open. The side that has the mail is the client, even when it is a server itself."], "lines": [
+    say("client", "HELO a.example", "Say who you are", "A greeting with the name of the sending machine. EHLO is the newer form."),
+    say("client", "MAIL FROM", "From whom", "The address that hears about it when the mail cannot be delivered."),
+    say("client", "RCPT TO", "To whom", "One line for each reader. The server can refuse a reader before a single line of the mail is sent."),
+    say("client", "DATA", "Now the mail", "Its head with From, To and Subject, an empty line, and the text. A line with only a dot ends it."),
+    say("server", "250 OK", "Taken over", "From now on this server is responsible for the mail. The client may forget it."),
+    say("client", "QUIT", "Goodbye", "Several mails can go over one connection before this.", result="MAIL, RCPT, DATA")]}])
+fig("mime-base64", "base64", "Three bytes become four letters", "Type 1 to 6 characters and watch the last group.", tries=["Cat", "Hi", "Mail"])
+fig("ex-size-pad", "base64", "Four bytes, one alone", tries=["GATE"])
+fig("ex-size-exact", "base64", "Six bytes, no filling", tries=["Nexora"])
+fig("ftp-two", "ftp", "A talk and a file, apart", "Change who opens the data connection. Then add a firewall.")
+fig("ftp-count", "session", "Every transfer has its own", "Change the number of transfers.", transfers=["LIST", "RETR a.txt"], most=5)
+fig("ex-ftp-session", "session", "A list, two files, one upload", transfers=["LIST", "RETR a.txt", "RETR b.txt", "STOR c.txt"])
+fig("ex-ftp-port", "port", "Which port is 19,137?", tries=["192,168,1,10,19,137"])
+fig("ex-ftp-wall", "ftp", "Behind a home router", "Switch to passive mode.", walls=[True])
+
 
 def text(v):
     return json.dumps(v, ensure_ascii=False, indent=1) + "\n"
