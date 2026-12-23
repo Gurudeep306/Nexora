@@ -1,0 +1,17 @@
+{
+  "kind": "decide",
+  "title": "An N that always accepts 1",
+  "hint": "Change what M does on w.",
+  "scene": "assemble",
+  "m": "loops",
+  "gate": {
+    "first": "1",
+    "halts": "every string",
+    "loops": "{1}",
+    "end": {
+      "title": "",
+      "text": "M halts: every string. M loops: only 1. “Empty?” gets no both times. “Exactly one string?” gets no, then yes.",
+      "result": "“Exactly one string?” is undecidable."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "revision",
+  "show": "path",
+  "title": "Some word, or no word",
+  "hint": "Finding a word is a search that can end.",
+  "cases": [
+    "someword",
+    "noword"
+  ]
+}

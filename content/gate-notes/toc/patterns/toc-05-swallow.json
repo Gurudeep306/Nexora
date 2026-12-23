@@ -1,0 +1,11 @@
+{
+  "title": "Let the middle grow",
+  "hint": "w loses a letter at each step, and x takes it.",
+  "scene": "swallow",
+  "form": "wxwR",
+  "tries": [
+    "abbabba",
+    "abaaba",
+    "abbbab"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "matching",
+ "figure": "count",
+ "title": "Each a adds 2, each b takes 1",
+ "hint": "Run a string with one b too many.",
+ "syms": [
+  "a",
+  "b"
+ ],
+ "weights": [
+  2,
+  -1
+ ],
+ "op": "=",
+ "tries": [
+  "aabbbb",
+  "aabbb",
+  "abbb"
+ ]
+}

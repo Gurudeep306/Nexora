@@ -1,0 +1,6 @@
+{
+  "title": "Two hard languages, one easy result",
+  "hint": "Neither part is regular. Watch the result.",
+  "scene": "mix",
+  "op": "union"
+}

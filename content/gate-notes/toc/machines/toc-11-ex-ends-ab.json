@@ -1,0 +1,21 @@
+{
+  "title": "Ends with ab",
+  "hint": "3 states in the NFA, and 3 here.",
+  "tabs": [
+    "build",
+    "run"
+  ],
+  "tries": [
+    "aab",
+    "aba",
+    "abab"
+  ],
+  "family": {
+    "kind": "ends",
+    "w": "ab",
+    "alphabet": [
+      "a",
+      "b"
+    ]
+  }
+}

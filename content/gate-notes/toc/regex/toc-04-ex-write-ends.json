@@ -1,0 +1,21 @@
+{
+  "title": "Two fixed ends, free middle",
+  "kind": "expression",
+  "expr": "a(a+b)*b",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "ab",
+    "aab",
+    "abab",
+    "abbb"
+  ],
+  "tries": [
+    "abab",
+    "aba",
+    "aabb"
+  ],
+  "means": "The ends are fixed and the middle may be anything."
+}

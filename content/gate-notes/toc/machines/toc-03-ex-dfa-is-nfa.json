@@ -1,0 +1,57 @@
+{
+ "kind": "subset",
+ "title": "One state in every set",
+ "hint": "The braces hold one name each.",
+ "machines": [
+  {
+   "name": "Contains ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "0"
+     },
+     "1": {
+      "a": "1",
+      "b": "2"
+     },
+     "2": {
+      "a": "2",
+      "b": "2"
+     }
+    }
+   }
+  }
+ ]
+}

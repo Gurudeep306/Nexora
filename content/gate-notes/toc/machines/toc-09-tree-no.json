@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "tree",
+  "title": "Two dead branches are not a no",
+  "hint": "The same machine as above: it guesses where aa starts.",
+  "tries": ["aba", "abaa"]
+}

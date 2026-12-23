@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "sift",
+  "title": "Is this digit of π a 9?",
+  "hint": "Move to another digit: the run is longer, and it still ends.",
+  "what": "digit",
+  "start": 5
+}

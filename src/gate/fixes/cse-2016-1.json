@@ -284,6 +284,46 @@
       "after": null,
       "reason": "Review resolved (see needsReview fix).",
       "source": "GATE 2016 Set 1 question paper (PDF)"
+    },
+    {
+      "id": "cse-2016-1-cs-8",
+      "field": "answer",
+      "before": 3,
+      "after": "3 to 4",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205238/2016CS-1_AnsKey.pdf"
+    },
+    {
+      "id": "cse-2016-1-cs-27",
+      "field": "answer",
+      "before": 198,
+      "after": "197.9 to 198.1",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205238/2016CS-1_AnsKey.pdf"
+    },
+    {
+      "id": "cse-2016-1-cs-29",
+      "field": "answer",
+      "before": "0.33",
+      "after": "0.33 to 0.34",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205238/2016CS-1_AnsKey.pdf"
+    },
+    {
+      "id": "cse-2016-1-cs-32",
+      "field": "answer",
+      "before": "33.33",
+      "after": "33 to 34",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205238/2016CS-1_AnsKey.pdf"
+    },
+    {
+      "id": "cse-2016-1-ga-8",
+      "field": "answer",
+      "before": "A",
+      "after": "D",
+      "reason": "Official key: D",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205238/2016CS-1_AnsKey.pdf"
     }
   ]
 }

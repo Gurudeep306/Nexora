@@ -1,0 +1,10 @@
+{
+ "kind": "matching",
+ "figure": "grow",
+ "title": "The rule S → aS, again and again",
+ "hint": "Change how often the rule is used. Nothing ever appears on the right.",
+ "v": "a",
+ "y": "",
+ "x": "b",
+ "times": 2
+}

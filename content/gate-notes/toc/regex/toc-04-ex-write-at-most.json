@@ -1,0 +1,8 @@
+{
+  "title": "Two 1s that may be missing",
+  "kind": "condition",
+  "condition": {
+    "kind": "at-most",
+    "n": 2
+  }
+}

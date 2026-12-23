@@ -1,0 +1,142 @@
+{
+ "kind": "inside",
+ "title": "First and last symbol decide",
+ "hint": "The second direction fails at once, on ε.",
+ "machines": [
+  {
+   "name": "Starts and ends with a",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "s",
+    "accept": [
+     "A"
+    ],
+    "states": [
+     {
+      "id": "s",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "A",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       2.6,
+       0
+      ]
+     },
+     {
+      "id": "x",
+      "at": [
+       1.3,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "s": {
+      "a": "A",
+      "b": "x"
+     },
+     "A": {
+      "a": "A",
+      "b": "B"
+     },
+     "B": {
+      "a": "A",
+      "b": "B"
+     },
+     "x": {
+      "a": "x",
+      "b": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "As many ab as ba",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "s",
+    "accept": [
+     "s",
+     "A",
+     "Y"
+    ],
+    "states": [
+     {
+      "id": "s",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "A",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       2.6,
+       0
+      ]
+     },
+     {
+      "id": "Y",
+      "at": [
+       0.65,
+       1.3
+      ]
+     },
+     {
+      "id": "X",
+      "at": [
+       1.95,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "s": {
+      "a": "A",
+      "b": "Y"
+     },
+     "A": {
+      "a": "A",
+      "b": "B"
+     },
+     "B": {
+      "a": "A",
+      "b": "B"
+     },
+     "Y": {
+      "a": "X",
+      "b": "Y"
+     },
+     "X": {
+      "a": "X",
+      "b": "Y"
+     }
+    }
+   }
+  }
+ ]
+}
