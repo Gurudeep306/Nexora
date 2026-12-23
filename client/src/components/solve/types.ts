@@ -235,6 +235,8 @@ export interface CustomProblemDetail {
     editorial?: string | null
     /** Verified solutions keyed by language (cpp, java, python, js, c). */
     solutions?: Partial<Record<'cpp' | 'java' | 'python' | 'js' | 'c', string>>
+    /** A lesson animation of the algorithm, played under the editorial (docs/dsa/LESSON-FORMAT.md §7). */
+    viz?: { algo: string; input?: Record<string, string> } | null
   }
 }
 

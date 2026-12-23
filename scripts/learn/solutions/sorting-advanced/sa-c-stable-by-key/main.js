@@ -1,0 +1,10 @@
+const v = require('fs').readFileSync(0, 'utf8').split(/\s+/).filter(Boolean).map(Number);
+const n = v[0];
+const a = v.slice(1, 1 + n);
+let k = 0;
+for (const x of a) if (x > k) k = x;
+const start = new Int32Array(k + 2), out = new Int32Array(n);
+for (const x of a) start[x + 1]++;
+for (let x = 1; x <= k + 1; x++) start[x] += start[x - 1];
+for (let i = 0; i < n; i++) out[start[a[i]]++] = i + 1;
+console.log(Array.from(out).join(' '));

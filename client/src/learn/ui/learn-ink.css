@@ -129,3 +129,29 @@
 /* Why the option that was chosen is wrong, before the way to try again. */
 :root[data-ui='ink'] .qc-miss { margin-block: var(--s2) 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] .qc-miss p { margin: 0; }
+/* ── Lesson format 2 (docs/dsa/LESSON-FORMAT.md): the key idea and "Go deeper" ── */
+/* The key idea: a solid card in the area's tint, one sentence and a few points. */
+:root[data-ui='ink'] .nr-idea {
+  margin-block: var(--s5); padding: var(--card-pad); border-radius: var(--r-md);
+  background-color: var(--area-tint); box-shadow: var(--ui-solid);
+}
+:root[data-ui='ink'] .nr-idea .nx-aside-label { color: var(--area-text); }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-idea .nr-idea-main { margin: 0; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-idea .nr-idea-points { margin: var(--s2) 0 0; padding-inline-start: 1.2em; display: grid; gap: var(--s1); }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-idea .nr-idea-points li { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+/* Go deeper: a quiet row that folds open; the proof lives inside. */
+:root[data-ui='ink'] .nr-deeper { margin-block: var(--s5); border-radius: var(--r-md); background-color: var(--surface-2, var(--color-bg-surface)); box-shadow: var(--ui-solid); }
+:root[data-ui='ink'] .nr-deeper > summary {
+  display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--card-pad);
+  list-style: none; cursor: pointer; border-radius: var(--r-md);
+}
+:root[data-ui='ink'] .nr-deeper > summary::-webkit-details-marker { display: none; }
+:root[data-ui='ink'] .nr-deeper > summary .nx-aside-label { margin: 0; }
+:root[data-ui='ink'] .nr-deeper-title { flex: 1; min-inline-size: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .nr-deeper-chev { inline-size: 16px; block-size: 16px; color: var(--text-2); transition: transform 160ms ease; }
+:root[data-ui='ink'] .nr-deeper[open] .nr-deeper-chev { transform: rotate(90deg); }
+:root[data-ui='ink'] .nr-deeper > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .nr-deeper-body { padding: 0 var(--card-pad) var(--card-pad); }
+@media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .nr-deeper-chev { transition: none; } }
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-deeper-body > :last-child,
+:root[data-ui='ink'] :is(.rf-prose, body) .nr-deeper-body > :last-child > :last-child { margin-block-end: 0; }
