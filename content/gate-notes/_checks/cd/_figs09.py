@@ -74,7 +74,6 @@ void add(n) {
 void main() {
   int *p = new(7);
   add(3);
-  add(5);
   print(total, *p);
 }
 """),
@@ -224,7 +223,7 @@ a = null
 """)
 add("gc", "runtime/gc", "Which objects can be thrown away?", "Run the cycle with counts first, then with mark and sweep.", tries=[{"name": "A cycle", "lines": CYCLE}, {"name": "A list", "lines": CHAIN}])
 add("ex-gc-share", "runtime/gc", "Two names, one object", tries=[{"name": "This program", "lines": SHARE}])
-add("ex-gc-chain", "runtime/gc", "One arrow goes, three objects fall", tries=[{"name": "This program", "lines": CHAIN}])
+add("ex-gc-chain", "runtime/gc", "One arrow goes, a whole list falls", tries=[{"name": "This program", "lines": CHAIN}])
 add("ex-gc-half", "runtime/gc", "A cycle that is still in use", tries=[{"name": "This program", "lines": HALF}], how="mark")
 SORT = [thing("a table of 50 keywords", "known", "one", "end"), thing("i in a recursive search", "known", "many", "call"), thing("a string as long as the input", "late", "many", "free")]
 add("try-sort", "runtime/sort", "Where does each one live?", items=SORT, ask="Give each one the first place that can hold it: static, stack or heap.")
@@ -289,7 +288,7 @@ void a() { b(); c(); }
 void main() { a(); }
 """)])
 add("tree-stack", "runtime/tree", "The stack is one path of the tree", "Shaded calls are on the stack. The blue one is running.", stack=True, tries=[one("f(N)", F), one("a, b and c", ABC)], n=N(1, 4, 3))
-add("ex-stack-fact", "runtime/tree", "At the bottom of the recursion", stack=True, tries=[one("This program", FACT)], n=N(0, 4, 3))
+add("ex-stack-fact", "runtime/tree", "At the bottom of the recursion", stack=True, tries=[one("This program", FACT)], n=N(0, 4, 2))
 add("ex-stack-mutual", "runtime/tree", "Two procedures take turns", stack=True, tries=[one("This program", """
 int even(n) {
   if (n == 0) return 1;
@@ -300,7 +299,7 @@ int odd(n) {
   return even(n - 1);
 }
 void main() {
-  print(even(3));
+  print(even(2));
 }
 """)])
 add("ex-stack-wide", "runtime/tree", "Many calls, few records", stack=True, tries=[one("This program", F)], n=N(2, 4, 4))
@@ -334,7 +333,7 @@ void main() {
     part();
     if (n > 1) sort(n - 1);
   }
-  sort(2);
+  sort(1);
 }
 """
 add("links", "runtime/run", "Two links from every record", "Full line: control link, to the caller. Broken line: access link, to the text around.", focus="calls", links=["control", "access"], tries=[one("sort", QSORT), one("Four procedures", """

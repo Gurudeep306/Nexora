@@ -1,7 +1,7 @@
 {
   "kind": "compiler",
   "view": "runtime/gc",
-  "title": "One arrow goes, three objects fall",
+  "title": "One arrow goes, a whole list falls",
   "data": {
     "tries": [
       {

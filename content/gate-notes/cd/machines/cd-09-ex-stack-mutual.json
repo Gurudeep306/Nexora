@@ -17,7 +17,7 @@
           "  return even(n - 1);",
           "}",
           "void main() {",
-          "  print(even(3));",
+          "  print(even(2));",
           "}"
         ]
       }
