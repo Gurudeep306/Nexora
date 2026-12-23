@@ -693,7 +693,8 @@
       {
        "id": "intervals",
        "title": "Intervals & sweep line",
-       "href": "/courses/dsa/intervals"
+       "href": "/courses/dsa/intervals",
+       "pages": 8
       }
      ],
      "at": [
