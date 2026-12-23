@@ -170,7 +170,7 @@ function Cell({ d }: { d: DrawBlock }) {
           <text className="nm-null" x={d.w / 2} y={d.h / 2} textAnchor="middle" dominantBaseline="central">∅</text>
         )
       ) : (
-        f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={d.w / 2} y={d.h / 2} w={d.w - 12} wrap={d.wrap} />
+        f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={b.group === 'line' ? 8 : d.w / 2} y={d.h / 2} w={b.group === 'char' || b.group === 'line' ? 400 : d.w - 12} wrap={d.wrap} />
       )}
       {corner && (
         <text className="nm-corner" x={5} y={5} dominantBaseline="hanging">
@@ -361,7 +361,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
   const ink = useInkStage()
   return (
     <g transform={tf} opacity={d.opacity} data-id={b.id}>
-      <g className="nm-block" data-tone={toneAttr(ink, b.tone)}>
+      <g className="nm-block" data-text={b.group === 'char' || b.group === 'line' ? b.group : undefined} data-tone={toneAttr(ink, b.tone)}>
         {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : b.shape === 'card' ? <Card d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
@@ -661,7 +661,7 @@ function StageBody({ pic, view, label, selected, onPick, ink = false }: StagePro
         const r = ink ? R_BOX : 12
         const open = new Set(z.open ?? [])
         return (
-          <g key={z.id} className="nm-zone" data-tone={toneAttr(ink, z.tone)} opacity={z.opacity}>
+          <g key={z.id} className="nm-zone" data-piece={z.piece || undefined} data-tone={toneAttr(ink, z.tone)} opacity={z.opacity}>
             {z.venn ? (
               <VennShade z={z} shapes={L.shapes} />
             ) : open.size ? (

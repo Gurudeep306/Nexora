@@ -702,3 +702,17 @@ path.nm-zone-line { fill: none; }
 @media (prefers-reduced-motion: reduce) {
   :root[data-ui='ink'] .nm-face { transition: none; }
 }
+
+/* program text (an array with `tape` or `listing`): characters and lines without frames, and solid pieces cut out of it */
+:root[data-ui='ink'] .nm-block[data-text] .nm-face { fill: transparent; stroke: none; }
+:root[data-ui='ink'] .nm-block[data-text] .nm-value { fill: var(--fig-ink); font-size: 15px; }
+:root[data-ui='ink'] .nm-block[data-text][data-tone='muted'] .nm-value { fill: var(--fig-quiet); }
+:root[data-ui='ink'] .nm-block[data-text][data-tone='active'] .nm-value,
+:root[data-ui='ink'] .nm-block[data-text][data-tone='focus'] .nm-value { fill: var(--fig-ink); font-weight: 700; }
+:root[data-ui='ink'] .nm-block[data-text][data-tone='error'] .nm-value { fill: var(--fig-error); font-weight: 700; }
+:root[data-ui='ink'] .nm-zone[data-piece] .nm-zone-line { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: none; }
+:root[data-ui='ink'] .nm-zone[data-piece][data-tone='active'] .nm-zone-line { fill: color-mix(in oklab, var(--fig-accent) 20%, transparent); stroke: var(--fig-accent); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-zone[data-piece][data-tone='error'] .nm-zone-line { fill: color-mix(in oklab, var(--fig-error) 14%, transparent); stroke: var(--fig-error); stroke-width: var(--fig-stroke); }
+:root[data-ui='ink'] .nm-zone[data-piece][data-tone='muted'] .nm-zone-line { fill: transparent; stroke: var(--fig-faint); stroke-width: 1px; stroke-dasharray: 3 3; }
+:root[data-ui='ink'] .nm-block[data-text='line'] .nm-value { text-anchor: start; }
+:root[data-ui='ink'] .nm-block[data-text='line'] .nm-value { font-size: 14px; }

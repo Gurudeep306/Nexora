@@ -150,6 +150,12 @@ export interface Structure {
   chains?: (string | null)[]
   /** array: small cells close together (bit strings, an input tape). */
   dense?: boolean
+  /** array: a line of program text. The characters stand close together without frames, and a range is a solid piece cut out of the line (a token). */
+  tape?: boolean
+  /** array: lines of code, one under the other, each starting at the same edge and without a frame; a range is a lit line. */
+  listing?: boolean
+  /** table: nothing is pointed at, so no room is kept beside the last column (a wide table on a phone). */
+  snug?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
   /** table: column names (headers). */

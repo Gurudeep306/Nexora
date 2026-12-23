@@ -94,6 +94,8 @@ export interface Zone extends Rect {
   open?: Side[]
   /** Venn: the region to shade (set ids that are in, e.g. "AB"), drawn with the sets' circles. */
   venn?: string
+  /** A piece cut out of a line of text (`tape`). */
+  piece?: boolean
 }
 
 /** A vertical marker (a timeline's clock). */
@@ -245,7 +247,7 @@ export interface Metrics {
   /** Rows (arrays, queues, lists) whose values trade places in the run: the most places one moves in a step. */
   reach?: Record<string, number>
   /** Arrays that ever show bars, or labelled ranges, somewhere in the run (their rows keep that height throughout). */
-  tall?: Record<string, { bars: boolean; labelled: boolean; ranged: boolean }>
+  tall?: Record<string, { bars: boolean; labelled: boolean; ranged: boolean; tagged?: boolean }>
   /** Grids and timelines: the widest row heading or lane name in the run (that column keeps its width). */
   heads?: Record<string, number>
   /** Trees with a caption under some node somewhere in the run (their levels keep that spacing). */
@@ -329,6 +331,8 @@ export const PART_W = 104
 export const PART_H = 84
 export const PART_ART = 60
 const CIRCLE = 48
+/** One character of a line of text (`tape`). */
+const CHAR_W = 16
 
 export function measureLesson(lesson: Lesson): Metrics {
   return measureFrames(lesson.frames)
@@ -383,6 +387,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       t.bars ||= (s.order ?? []).some((id) => id && f.blocks[id]?.level !== undefined)
       t.labelled ||= (s.ranges ?? []).some((g) => g.label)
       t.ranged ||= !!s.ranges?.length
+      if (s.tape || s.listing) t.tagged ||= f.pointers.some((p) => p.to && f.blocks[p.to]?.of === s.id)
     }
   for (const f of lesson.frames)
     for (const s of f.structures) {
@@ -414,6 +419,8 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
         need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
       } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
+      else if (s?.tape) need = CHAR_W
+      else if (s?.listing) need = textWidth(text, 14) + 18
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
       // A variable's box is at least as wide as its name (the caption above it).
@@ -487,6 +494,8 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
+  if (s?.tape) return { w: d, h: 32 }
+  if (s?.listing) return { w: d, h: 26 }
   if (s?.dense) return { w: d, h: 34 }
   return { w: d, h: CELL }
 }
@@ -584,9 +593,44 @@ const list: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [], w: maxX, h: Math.max(maxY, y - rowGap - TAG_BAND) }
 }
 
+/** A line of program text: characters side by side without frames, wrapping like text; each range is a solid piece with a hair of room around it. */
+function tape(s: Structure, f: Frame, m: Metrics, width: number): Built {
+  const order = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const { w, h } = size(f, m, s, order[0])
+  const perRow = Math.max(1, Math.floor(width / w))
+  const rowH = h + 20 + (m.tall?.[s.id]?.tagged ? TAG_BAND : 0) + 6
+  const at = (i: number) => ({ x: (i % perRow) * w, y: Math.floor(i / perRow) * rowH })
+  const zones: Zone[] = []
+  for (const g of s.ranges ?? [])
+    for (let i = g.c0; i <= g.c1; ) {
+      const end = Math.min(g.c1, (Math.floor(i / perRow) + 1) * perRow - 1)
+      zones.push({ id: i === g.c0 ? g.id : `${g.id}~${i}`, tone: g.tone, piece: true, x: at(i).x + 1, y: at(i).y, w: (end - i + 1) * w - 2, h })
+      i = end + 1
+    }
+  return { blocks: order.map((id, i) => ({ id, ...at(i), w, h, tagSide: 'bottom', enter: [0, 0] })), trays: [], w: Math.min(order.length, perRow) * w, h: Math.ceil(order.length / perRow) * rowH, zones }
+}
+
+/** Lines of code under each other, on one edge; each range is a lit line. */
+function listing(s: Structure, f: Frame, m: Metrics): Built {
+  const order = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const { w, h } = size(f, m, s, order[0])
+  const tagged = m.tall?.[s.id]?.tagged
+  return {
+    blocks: order.map((id, i) => ({ id, x: 0, y: i * h, w, h, tagSide: tagged ? ('right' as const) : ('top' as const), enter: [-10, 0] as [number, number] })),
+    trays: [],
+    w: w + (tagged ? 70 : 0),
+    h: order.length * h + 8,
+    zones: (s.ranges ?? []).map((g) => ({ id: g.id, tone: g.tone, piece: true, x: 0, y: g.c0 * h + 1, w, h: (g.c1 - g.c0 + 1) * h - 2 })),
+  }
+}
+
 /** An array: slots in a row (wrapping on a phone), index under each. Pointers sit below. */
 const array: Builder = (s, f, m, width) => {
   const order = s.order ?? []
+  if (s.tape) return tape(s, f, m, width)
+  if (s.listing) return listing(s, f, m)
   const first = order.find((x) => x && f.blocks[x])
   if (!first && !order.length) return { blocks: [], trays: [], w: 0, h: 0 }
   let { w, h } = first ? size(f, m, s, first) : { w: CELL, h: CELL }
@@ -839,7 +883,8 @@ const table: Builder = (s, f, m) => {
   // Row pointers sit to the right of the last column.
   for (const p of out) if (!p.id.endsWith(`:${cols[cols.length - 1]}`)) p.tagSide = 'top'
   for (const p of out) if (p.tagSide === 'top') p.tagSide = 'right'
-  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: headH, w: W, h: H - headH }], w: W + 70, h: H, marks }
+  if (s.snug) for (const p of out) p.tagSide = 'top'
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: headH, w: W, h: H - headH }], w: s.snug ? W : W + 70, h: H, marks }
 }
 
 /** A grid: optional row and column headers, shaded regions on top. */

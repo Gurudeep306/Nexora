@@ -142,6 +142,11 @@ messages), `note` (an operator between structures, such as × or =), forests
 (`roots`), array `ranges`, bars (`level`) and dense cells, B-tree nodes (shape
 `keys`), dashed links and timeline `ticks`.
 
+**Program text** (opt in, on the structure `m.array` returns, as `a.s`): `tape: true` draws characters side by side
+without frames, wrapping like text, and each of its `ranges` as one solid piece (a token); `listing: true` puts lines of
+code under each other, with `ranges` as lit lines. Give their blocks `group` `'char'` or `'line'`. `snug: true` on a table
+keeps no room for row pointers, so three columns fit a phone. Helpers: `compiler/lexer/stage.ts` (`tape`, `box`, `listing`, `sheet`).
+
 **Tones mean state, never decoration**: `active` (changing now, the accent),
 `focus` (being looked at), `done` (finished or correct), `warn`, `error`,
 `muted` (ruled out). `cat1`–`cat3` only tell groups apart (K-map groups, sets).
