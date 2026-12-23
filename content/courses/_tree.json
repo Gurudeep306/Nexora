@@ -752,7 +752,8 @@
       {
        "id": "tries",
        "title": "Tries",
-       "href": "/courses/dsa/tries"
+       "href": "/courses/dsa/tries",
+       "pages": 7
       },
       {
        "id": "segment-trees",

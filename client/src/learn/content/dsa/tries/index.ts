@@ -2,6 +2,7 @@ import { assembleTopic } from '../../assemble'
 import { algorithms1 } from './algorithms1'
 import { algorithms2 } from './algorithms2'
 import { autocomplete, chapterTest, cheatsheet, insertSearch, prefixTree, wordSearch, xorTrie } from './pages'
+import { codeQuestions } from './problems'
 import { questions } from './questions'
 
 export default assembleTopic({
@@ -10,5 +11,6 @@ export default assembleTopic({
   blurb: 'Prefix trees for words, autocomplete, word search, and binary tries for maximum XOR.',
   pages: [prefixTree, insertSearch, autocomplete, wordSearch, xorTrie, cheatsheet, chapterTest],
   questions,
+  codeQuestions,
   algorithms: [...algorithms1, ...algorithms2],
 })
