@@ -19,42 +19,37 @@ const NEEDS = [
   { say: 'next in line', kind: 'Queue', cls: 'ArrayDeque', why: 'A queue hands out whoever came first.' },
 ]
 
+/** Each interface with the class you usually make, and the one for special needs. */
+const FAMILIES = [
+  ['List', 'ArrayList', 'LinkedList'],
+  ['Set', 'HashSet', 'TreeSet'],
+  ['Queue', 'ArrayDeque', ''],
+  ['Map', 'HashMap', 'TreeMap'],
+]
+
 export const family: Algorithm = {
   id: 'pl-java-col-tree',
-  title: 'Two trees, four families',
-  blurb: 'Ask what you need, and walk down to the class that gives it.',
-  legend: { active: 'here now', done: 'the way we came', found: 'the class to make' },
+  title: 'Four families, eight classes',
+  blurb: 'The interface says what you can do. The class says how it is done.',
+  legend: { found: 'the class to make' },
   inputs: [{ name: 's', label: 'You look things up', type: 'string', default: 'by key', hint: 'by key, by position, each once, next in line' }],
   random: () => ({ s: NEEDS[rint(0, 3)].say }),
   code: {},
   run: (inp) => {
     const s = String(inp.s ?? '').toLowerCase()
     const need = NEEDS.find((n) => s.includes(n.say.split(' ')[1])) ?? NEEDS[0]
+    const row = FAMILIES.findIndex((f) => f[0] === need.kind)
     return trace((t) => {
-      const T = t.tree('f', { label: 'java.util' })
-      const top = T.node('Collection')
-      const map = T.node('Map')
-      T.addRoot(top).addRoot(map)
-      const at: Record<string, [string, string]> = {}
-      for (const n of [NEEDS[1], NEEDS[2], NEEDS[3], NEEDS[0]]) {
-        const cls = T.node(n.cls)
-        let kind = map
-        if (n.kind !== 'Map') T.addChild(top, (kind = T.node(n.kind)))
-        T.addChild(kind, cls)
-        at[n.kind] = [kind, cls]
-      }
-      t.step('start', 'Two trees. On top are the interfaces: they say what you can do. At the bottom are classes you can make.')
-      const [kind, cls] = at[need.kind]
-      const root = need.kind === 'Map' ? map : top
-      t.ask({ q: `You need: ${need.say}. Which family is it?`, answer: need.kind, wrong: ['List', 'Set', 'Queue', 'Map'], why: need.why })
-      T.role(root, 'active')
-      t.step('root', root === map ? 'Pairs of key and value: that is a Map. It stands alone, and is not a Collection.' : 'Single items, not pairs. So it is a Collection, but which one?')
-      if (root !== kind) {
-        T.role(root, 'done').role(kind, 'active')
-        t.step('kind', `${need.kind}: ${need.why}`)
-      }
-      T.role(kind, 'done').role(cls, 'found')
+      const G = t.grid('f', FAMILIES.map(() => ['', '']), { rowLabels: FAMILIES.map((f) => f[0]), colLabels: ['usual', 'or'] })
+      t.step('start', 'Four interfaces: they say what you can do. List, Set and Queue are Collections. Map stands apart.')
+      t.ask({ q: `You need: ${need.say}. Which family is it?`, answer: need.kind, wrong: ['List', 'Set', 'Queue', 'Map'].filter((k) => k !== need.kind), why: need.why })
+      G.set(row, 0, FAMILIES[row][1])
+      G.role(row, 0, 'found')
+      t.step('kind', `${need.kind}: ${need.why}`)
       t.step('cls', `${need.cls} is the usual class for it. Start with this one.`)
+      G.clear()
+      FAMILIES.forEach(([, ...cells], r) => cells.forEach((c, k) => G.set(r, k, c)))
+      t.step('after', 'The Tree ones keep all sorted. (For queues, that is the PriorityQueue.)')
     })
   },
 }
@@ -152,16 +147,13 @@ export const view: Algorithm = {
     const n = num(inp.n, 9, 0, 99)
     return trace((t) => {
       const S = t.calls('s')
-      S.push('main')
-      S.object('l', 'the list', [4, 7]).far('l')
-      S.ref('xs', 'l')
+      S.object('l', 'xs, the list', [4, 7]).far('l')
       t.step('start', 'One list, and xs may change it.')
       S.object('v', 'a read-only view', { looks: '' }).aim('v', 0, 'l', 'active')
-      S.ref('view', 'v')
       t.step('view', 'The view has no items of its own. It only points at the list, and refuses every change.')
       S.clear()
       S.object('c', 'a copy', [4, 7])
-      S.ref('copy', 'c').role('copy', 'active')
+      S.put('c', 0, 4, 'active')
       t.step('copy', 'The copy has taken over the items. It cannot be changed either.')
       S.clear().append('l', n, 'active')
       t.step('add', `Now xs adds ${n}. The list itself was never locked.`)

@@ -63,7 +63,7 @@ const constructors: Page = {
   summary: 'What a constructor is for.',
   blocks: [
     { t: 'viz', algo: 'pl-java-cl-birth', caption: 'Pour 80 into a cup that holds 50.' },
-    { t: 'syntax', id: 'constructor', title: 'Same name as the class, no result' },
+    { t: 'syntax', id: 'construct', title: 'Same name as the class, no result' },
     {
       t: 'lab',
       id: 'chain',

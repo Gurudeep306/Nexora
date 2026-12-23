@@ -111,37 +111,43 @@ export const flat: Algorithm = {
   id: 'pl-java-st-flat',
   title: 'Many small lists, one stream',
   blurb: 'map gives one thing for each item. flatMap opens each list and pours it out.',
-  legend: { active: 'poured out now', dim: 'has gone' },
-  inputs: [{ name: 's', label: 'Orders, split by /', type: 'string', default: 'tea egg / milk / fig dal' }],
+  legend: { done: 'poured out now', dim: 'has gone' },
+  inputs: [{ name: 's', label: 'Orders, split by /', type: 'string', default: 'tea egg / milk / fig' }],
   random: () => {
-    const w = [...WORDS].sort(() => Math.random() - 0.5)
-    const n = [rint(1, 2), rint(1, 2), rint(1, 2)]
+    const w = [...WORDS].filter((x) => x.length < 5).sort(() => Math.random() - 0.5)
+    const n = [rint(1, 2), 1, 1]
     let k = 0
     return { s: n.map((c) => w.slice(k, (k += c)).join(' ')).join(' / ') }
   },
   code: {},
   run: (inp: Inputs) => {
-    const parsed = String(inp.s ?? '').split('/').map((p) => p.trim().split(/\s+/).filter(Boolean).map((x) => x.slice(0, 5)).slice(0, 2)).slice(0, 3)
-    const rows = parsed.some((r) => r.length) ? parsed : [['tea', 'egg'], ['milk'], ['fig', 'dal']]
+    const parsed = String(inp.s ?? '').split('/').map((p) => p.trim().split(/\s+/).filter(Boolean).map((x) => x.slice(0, 4))).slice(0, 3)
+    // The stream has room for four.
+    let room = 4
+    const cut = parsed.map((r) => {
+      const kept = r.slice(0, room)
+      room -= kept.length
+      return kept
+    })
+    const rows = cut.some((r) => r.length) ? cut : [['tea', 'egg'], ['milk'], ['fig']]
     const total = rows.flat().length
+    const cols = Math.max(2, total)
     return trace((t) => {
-      const G = t.grid('g', rows.map((r) => [r[0] ?? '', r[1] ?? '']), { label: 'orders', rowLabels: rows.map((_, i) => String(i + 1)) })
-      const O = t.array('o', rows.flat().map(() => ''), { label: 'after flatMap', index: false })
-      t.step('start', `${rows.length} orders, each with a list of its own.`)
+      const G = t.grid('g', [...rows.map((r) => Array.from({ length: cols }, (_, c) => r[c] ?? '')), Array.from({ length: cols }, () => '')], { rowLabels: [...rows.map((_, i) => String(i + 1)), 'out'] })
+      const out = rows.length
+      t.step('start', `${rows.length} order${rows.length === 1 ? '' : 's'}, each with a list of its own.`)
       t.ask({ q: 'How many items come out of flatMap?', answer: String(total), wrong: [...new Set([rows.length, total + rows.length, 1])].filter((x) => x !== total).slice(0, 2).map(String), why: 'All the words of all the lists. map would give one per order.' })
       let k = 0
       rows.forEach((r, i) => {
         G.clear()
-        O.clear()
         r.forEach((x, c) => {
           G.role(i, c, 'dim')
-          O.set(k, x)
-          O.role(k++, 'done')
+          G.set(out, k, x)
+          G.role(out, k++, 'done')
         })
         t.step('flat', r.length ? `Order ${i + 1} is opened: ${r.join(' and ')} ${r.length > 1 ? 'go' : 'goes'} out.` : `Order ${i + 1} is empty. Nothing comes out, and that is fine.`)
       })
       G.clear()
-      O.clear()
       t.step('after', `One flat stream of ${total}. The borders are gone.`)
     })
   },

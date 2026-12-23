@@ -16,9 +16,9 @@ const pack: LangPack = {
     'pl-java-col-tree': prog`
 // java.util                @start
 // interfaces you ask for:
-Collection<E>;  Map<K, V>;  // @root
+Collection<E>;  Map<K, V>;
 List<E>; Set<E>; Queue<E>;  // @kind
-// classes you make:        @cls
+// classes you make:        @cls,after
 new ArrayList<>();
 new HashSet<>();
 new ArrayDeque<>();

@@ -126,13 +126,10 @@ export const merge: Algorithm = {
     const rows = [...new Set(w)]
     const again = w.findIndex((k, i) => w.indexOf(k) < i)
     return trace((t) => {
-      const W = t.array('w', w, { label: 'words', index: false })
       const G = t.grid('m', [rows.map(() => ''), rows.map(() => '')], { label: 'count', rowLabels: ['key', 'value'] })
       const n = new Map<string, number>()
-      t.step('start', 'The map is empty.')
+      t.step('start', `The words: ${w.join(', ')}. The map is empty.`)
       w.forEach((k, i) => {
-        W.clear().ptr('w', i)
-        for (let j = 0; j < i; j++) W.role(j, 'dim')
         G.clear()
         const old = n.get(k)
         if (i === (again < 0 ? 0 : again)) t.ask({ q: `"${k}" comes${old ? ' again' : ''}. What will its value be?`, answer: String((old ?? 0) + 1), wrong: ['1', '0', String((old ?? 0) + 2)], why: old ? `${old} is there, and sum adds 1.` : 'Nothing is there yet, so the 1 itself is stored.' })
@@ -143,7 +140,6 @@ export const merge: Algorithm = {
         G.role(1, r, 'active')
         t.step('merge', old ? `"${k}" has ${old}. Integer::sum makes ${old} + 1 = ${old + 1}.` : `"${k}" is new: store 1.`)
       })
-      W.clear().ptr('w', null)
       G.clear()
       t.step('after', 'One line, no if, and never a null.')
     })
@@ -208,13 +204,13 @@ export const floor: Algorithm = {
   blurb: 'A taxi has a price from 0 km, from 5 km, and so on. floorKey finds the step you are on.',
   legend: { active: 'comparing with this key', best: 'best so far', dim: 'too large' },
   inputs: [
-    { name: 'a', label: 'Price steps, km', type: 'array', default: '0 5 10 20 40', maxLen: 7 },
+    { name: 'a', label: 'Price steps, km', type: 'array', default: '0 5 10 20', maxLen: 4 },
     { name: 'x', label: 'Your trip, km', type: 'number', default: '12', min: 0, max: 99 },
   ],
-  random: () => ({ a: [0, ...new Set(rarr(5, 2, 60))].join(' '), x: String(rint(0, 70)) }),
+  random: () => ({ a: [0, ...new Set(rarr(3, 2, 60))].join(' '), x: String(rint(0, 70)) }),
   code: {},
   run: (inp) => {
-    const keys = [...new Set(list(inp, [0, 5, 10, 20, 40], 7))].sort((p, q) => p - q)
+    const keys = [...new Set(list(inp, [0, 5, 10, 20], 4))].sort((p, q) => p - q)
     const x = num(inp.x, 12, 0, 99)
     return trace((t) => {
       const T = t.tree('m', { binary: true, label: 'fares, by km' })

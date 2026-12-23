@@ -138,14 +138,22 @@ export const heap: Algorithm = {
   title: 'poll takes the top, then the heap heals',
   blurb: 'Only one thing is sure: nobody is smaller than the one above. So the smallest is always on top.',
   legend: { active: 'sinks', compare: 'the smaller child', done: 'in place' },
-  inputs: [{ name: 'a', label: 'Added, in this order', type: 'array', default: '5 2 8 1 9 3', maxLen: 7 }],
-  random: () => ({ a: [...new Set(rarr(7, 1, 40))].join(' ') }),
+  inputs: [{ name: 'a', label: 'Added, in this order', type: 'array', default: '5 2 8 1 9', maxLen: 7 }],
+  random: () => ({ a: [...new Set(rarr(6, 1, 40))].join(' ') }),
   code: {},
   run: (inp: Inputs) => {
     const h = heapOf(list(inp.a, [5, 2, 8, 1, 9, 3], 7))
     return trace((t) => {
-      const T = t.tree('pq', { binary: true, label: 'pq' })
-      T.fromHeap(h)
+      const T = t.tree('pq', { binary: true })
+      // Drawn without its array places: those come in the fold at the foot of the page.
+      const grow = (i: number): string | null => {
+        if (i >= h.length) return null
+        const id = T.node(h[i])
+        T.setChild(id, 0, grow(2 * i + 1))
+        T.setChild(id, 1, grow(2 * i + 2))
+        return id
+      }
+      T.setRoot(grow(0))
       /** The node at place i of the heap's array. */
       const at = (i: number): string => {
         const path: number[] = []
@@ -199,28 +207,28 @@ export const topk: Algorithm = {
   blurb: 'Keep k numbers. The smallest of them stands at the door, and leaves when a larger one comes.',
   legend: { active: 'comes now', best: 'kept', removed: 'thrown out' },
   inputs: [
-    { name: 'a', label: 'Numbers', type: 'array', default: '4 9 2 7 8', maxLen: 7 },
+    { name: 'a', label: 'Numbers', type: 'array', default: '4 9 2 7 8', maxLen: 6 },
     { name: 'k', label: 'k', type: 'number', default: '2', min: 1, max: 3 },
   ],
-  random: () => ({ a: [...new Set(rarr(7, 1, 60))].slice(0, 6).join(' '), k: String(rint(2, 3)) }),
+  random: () => ({ a: [...new Set(rarr(7, 1, 60))].slice(0, 5).join(' '), k: String(rint(2, 3)) }),
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [4, 9, 2, 7, 8], 7)
+    const a = list(inp.a, [4, 9, 2, 7, 8], 6)
     const k = num(inp.k, 2, 1, 3)
     return trace((t) => {
-      const A = t.array('a', a, { label: 'numbers', index: false })
-      const G = t.grid('g', [Array.from({ length: k + 1 }, () => '')], { label: 'in the queue', colLabels: ['peek', ...Array.from({ length: k }, () => ' ')] })
+      const cols = Math.max(a.length, k + 1)
+      // Above, the numbers as they come; below, the queue, with the one that peek gives on the left.
+      const G = t.grid('g', [Array.from({ length: cols }, (_, i) => a[i] ?? ''), Array.from({ length: cols }, () => '')], { rowLabels: ['all', 'pq'] })
       let kept: number[] = []
       let asked = false
       const show = () => {
-        for (let i = 0; i <= k; i++) G.set(0, i, kept[i] ?? '')
+        for (let i = 0; i <= k; i++) G.set(1, i, kept[i] ?? '')
       }
       t.step('start', `The ${k} largest, please. The queue may hold ${k}, plus one for a moment.`)
       a.forEach((x, i) => {
-        A.clear()
-        for (let j = 0; j < i; j++) A.role(j, 'dim')
-        A.role(i, 'active')
         G.clear()
+        for (let j = 0; j < i; j++) G.role(0, j, 'dim')
+        G.role(0, i, 'active')
         kept = heapOf([...kept, x])
         if (kept.length > k && !asked) {
           asked = true
@@ -231,18 +239,18 @@ export const topk: Algorithm = {
           t.step('add', `${x} comes in. There is still room.`)
           return
         }
-        G.role(0, 0, 'removed')
+        G.role(1, 0, 'removed')
         t.step('add', `${x} comes in. One too many: ${kept[0]} is the smallest.`)
         const rest = [...kept]
         rest.shift()
         kept = heapOf([...rest].sort((p, q) => p - q))
         G.clear()
+        for (let j = 0; j <= i; j++) G.role(0, j, 'dim')
         show()
         t.step('poll', `It leaves. The smallest of the best is now ${kept[0]}.`)
       })
-      A.clear()
       G.clear()
-      kept.forEach((_, i) => G.role(0, i, 'best'))
+      kept.forEach((_, i) => G.role(1, i, 'best'))
       t.step('after', `The ${kept.length} largest. The queue never held more than ${k + 1}, however long the list is.`)
     })
   },

@@ -116,7 +116,7 @@ export const stable: Algorithm = {
     const card = a.map((x, i) => `${'ABCDE'[i]}${x}`)
     const order = a.map((_, i) => i).sort((p, q) => a[p] - a[q] || p - q)
     return trace((t) => {
-      const G = t.grid('g', [card, a.map(() => '')], { rowLabels: ['before', 'after'] })
+      const G = t.grid('g', [card, a.map(() => '')], { rowLabels: ['old', 'new'] })
       t.step('start', `${card.join(', ')}: a letter for who came when, and a number.`)
       const tie = order.findIndex((p, i) => i + 1 < order.length && a[p] === a[order[i + 1]])
       order.forEach((from, to) => {

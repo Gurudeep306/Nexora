@@ -129,26 +129,26 @@ export const shared: Algorithm = {
   id: 'pl-java-cl-static',
   title: 'One field for the whole class',
   blurb: 'Each ticket has its own number. made is static: there is one, and all share it.',
-  legend: { write: 'changed now', active: 'now' },
-  inputs: [{ name: 'k', label: 'Tickets', type: 'number', default: '3', min: 1, max: 3 }],
-  random: () => ({ k: String(rint(2, 3)) }),
+  legend: { active: 'changed now' },
+  inputs: [{ name: 'k', label: 'Tickets', type: 'number', default: '3', min: 1, max: 5 }],
+  random: () => ({ k: String(rint(2, 5)) }),
   code: {},
   run: (inp: Inputs) => {
-    const k = num(inp.k, 3, 1, 3)
+    const k = num(inp.k, 3, 1, 5)
     return trace((t) => {
-      const S = t.calls('s')
-      S.push('main')
-      S.object('c', 'class Ticket', { made: 0 })
-      t.step('start', 'The class itself has a place in memory. made is there before any ticket.')
+      const pad = (v: number | string) => [v, ...Array.from({ length: k - 1 }, () => '')]
+      const G = t.grid('g', [pad(0), pad('')], { rowLabels: ['made', 'no'] })
+      t.step('start', 'made has one place, in the class. It is there before any ticket.')
       for (let i = 1; i <= k; i++) {
-        S.clear().put('c', 'made', i)
+        G.clear().set(0, 0, i)
+        G.role(0, 0, 'active')
         t.step('count', `new Ticket(): the constructor adds 1 to the shared made. It is ${i}.`)
-        S.clear().object(`t${i}`, `ticket ${i}`, { no: i })
-        S.put(`t${i}`, 'no', i)
+        G.clear().set(1, i - 1, i)
+        G.role(1, i - 1, 'active')
         if (i === 1 && k > 1) t.ask({ q: 'After the next new: what will the first ticket’s no be?', answer: '1', wrong: ['2', '0'], why: 'no belongs to that one ticket. Only made is shared.' })
         t.step('no', `This ticket keeps ${i} as its own no.`)
       }
-      S.clear()
+      G.clear()
       t.print(String(k))
       t.step('after', `Ticket.made is ${k}. You ask the class for it, not one of the tickets.`)
     })

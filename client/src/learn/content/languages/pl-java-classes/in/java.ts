@@ -62,7 +62,7 @@ class Ticket {
       ';\n',
       ['a.drink(3);', 'a’s ml, not b’s'],
     ],
-    constructor: [
+    construct: [
       'class Cup {\n    ',
       ['private int max = 50;', 'a value written at the field'],
       '\n    private int ml;\n\n    ',
