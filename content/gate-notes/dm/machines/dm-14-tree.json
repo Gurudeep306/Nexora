@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "colouring/layers",
+  "title": "A tree is always bipartite",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Tree",
+        "graph": "ab ac bd be cf cg"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "discrete",
+  "view": "colouring/chromatic",
+  "title": "A tail costs nothing",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Triangle with a tail",
+        "graph": "ab bc ca cd de",
+        "at": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0.8,
+            0.5
+          ],
+          "d": [
+            1.6,
+            0.5
+          ],
+          "e": [
+            2.4,
+            0.5
+          ]
+        }
+      }
+    ]
+  }
+}

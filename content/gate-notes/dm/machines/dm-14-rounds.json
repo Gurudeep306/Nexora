@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "colouring/rounds",
+  "title": "Everybody plays everybody",
+  "hint": "Change the number of players and watch who rests.",
+  "rest": "last",
+  "data": {
+    "n": 6
+  }
+}

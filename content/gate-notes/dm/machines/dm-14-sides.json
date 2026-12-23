@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "colouring/sides",
+  "title": "The most edges with two sides",
+  "hint": "Change the number of vertices.",
+  "rest": "last",
+  "data": {
+    "n": 7
+  }
+}

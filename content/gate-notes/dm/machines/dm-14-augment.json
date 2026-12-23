@@ -1,0 +1,104 @@
+{
+  "kind": "discrete",
+  "view": "colouring/augment",
+  "title": "Flip a path from free to free",
+  "hint": "Thick edges are in the matching.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Path of 6",
+        "graph": "ab bc cd de ef",
+        "at": {
+          "a": [
+            0.0,
+            0
+          ],
+          "b": [
+            0.42,
+            0.5
+          ],
+          "c": [
+            0.84,
+            0
+          ],
+          "d": [
+            1.26,
+            0.5
+          ],
+          "e": [
+            1.68,
+            0
+          ],
+          "f": [
+            2.1,
+            0.5
+          ]
+        },
+        "from": "bc de"
+      },
+      {
+        "name": "Two sides",
+        "graph": "ap aq bp cq cr",
+        "at": {
+          "a": [
+            0,
+            0.0
+          ],
+          "b": [
+            0,
+            0.7
+          ],
+          "c": [
+            0,
+            1.4
+          ],
+          "p": [
+            1.7,
+            0.0
+          ],
+          "q": [
+            1.7,
+            0.7
+          ],
+          "r": [
+            1.7,
+            1.4
+          ]
+        },
+        "from": "ap cq"
+      },
+      {
+        "name": "Two paths meet",
+        "graph": "ab bc cd de cf",
+        "at": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0.8,
+            0
+          ],
+          "c": [
+            1.6,
+            0
+          ],
+          "d": [
+            2.4,
+            0
+          ],
+          "e": [
+            3.2,
+            0
+          ],
+          "f": [
+            1.6,
+            0.8
+          ]
+        },
+        "from": "bc"
+      }
+    ]
+  }
+}

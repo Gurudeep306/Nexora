@@ -1,0 +1,41 @@
+{
+  "kind": "discrete",
+  "view": "colouring/augment",
+  "title": "Through a triangle",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Triangle inside",
+        "graph": "ab bc cd de ec ef",
+        "at": {
+          "a": [
+            0,
+            0.5
+          ],
+          "b": [
+            0.75,
+            0.5
+          ],
+          "c": [
+            1.5,
+            0.5
+          ],
+          "d": [
+            2.1,
+            0
+          ],
+          "e": [
+            2.1,
+            1
+          ],
+          "f": [
+            2.85,
+            1
+          ]
+        },
+        "from": "bc de"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "discrete",
+  "view": "colouring/layers",
+  "title": "Two colours, layer by layer",
+  "hint": "d2 is vertex d with colour 2. An edge inside a layer stops the colouring.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Tangle",
+        "graph": "ad ae be bf cd cf ag"
+      },
+      {
+        "name": "Second graph",
+        "graph": "ab ac bd ce de ef dg"
+      },
+      {
+        "name": "Third graph",
+        "graph": "ab bc cd de ef fa be cg gd"
+      }
+    ]
+  }
+}

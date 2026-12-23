@@ -1,6 +1,0 @@
-{
-  "kind": "discrete",
-  "view": "colouring/paint",
-  "title": "Colour the wheel",
-  "data": { "graph": "oa ob oc od oe ab bc cd de ea", "at": { "o": [0, 0], "a": [0, -1.2], "b": [1.14, -0.37], "c": [0.71, 0.97], "d": [-0.71, 0.97], "e": [-1.14, -0.37] }, "colours": 4, "answer": "a=1,b=2,c=1,d=2,e=3,o=4", "clue": "The middle vertex touches all the others, so its colour is used once." }
-}

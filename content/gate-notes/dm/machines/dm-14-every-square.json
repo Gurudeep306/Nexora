@@ -1,0 +1,36 @@
+{
+  "kind": "discrete",
+  "view": "colouring/every",
+  "title": "All matchings of a square",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Square",
+        "graph": "ab bc cd da"
+      },
+      {
+        "name": "Path of 4",
+        "graph": "ab bc cd",
+        "at": {
+          "a": [
+            0.0,
+            0
+          ],
+          "b": [
+            0.7,
+            0.5
+          ],
+          "c": [
+            1.4,
+            0
+          ],
+          "d": [
+            2.1,
+            0.5
+          ]
+        }
+      }
+    ]
+  }
+}

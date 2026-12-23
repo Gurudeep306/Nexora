@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "colouring/layers",
+  "title": "Every piece may be turned round",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Square and path",
+        "graph": "ab bc cd da ef fg"
+      }
+    ]
+  }
+}

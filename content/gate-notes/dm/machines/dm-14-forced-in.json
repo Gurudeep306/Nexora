@@ -1,0 +1,59 @@
+{
+  "kind": "discrete",
+  "view": "colouring/covers",
+  "title": "Who is in every smallest cover?",
+  "hint": "The number beside a vertex: how many of the covers it is in.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Hub",
+        "graph": "va vb vc vd cd",
+        "at": {
+          "v": [
+            1,
+            0.6
+          ],
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1.2
+          ],
+          "c": [
+            2,
+            0
+          ],
+          "d": [
+            2,
+            1.2
+          ]
+        }
+      },
+      {
+        "name": "Path of 3",
+        "graph": "ab bc",
+        "at": {
+          "a": [
+            0.0,
+            0
+          ],
+          "b": [
+            0.7,
+            0.5
+          ],
+          "c": [
+            1.4,
+            0
+          ]
+        }
+      },
+      {
+        "name": "Triangle",
+        "graph": "ab ac bc"
+      }
+    ]
+  }
+}

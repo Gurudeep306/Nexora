@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "colouring/greedy",
+  "title": "All joined: the order does not matter",
+  "data": {
+    "graph": "ab ac ad bc bd cd",
+    "orders": [
+      "a b c d",
+      "d b a c"
+    ]
+  }
+}

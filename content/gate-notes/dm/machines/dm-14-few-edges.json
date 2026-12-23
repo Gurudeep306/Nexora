@@ -1,0 +1,30 @@
+{
+  "kind": "discrete",
+  "view": "colouring/claims",
+  "title": "Every pair of colours needs an edge",
+  "rest": "last",
+  "data": {
+    "claims": [
+      "edges",
+      "low"
+    ],
+    "graphs": [
+      [
+        "complete",
+        5
+      ],
+      [
+        "wheel",
+        5
+      ],
+      [
+        "cycle",
+        5
+      ],
+      [
+        "bipartite",
+        4
+      ]
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "discrete",
+  "view": "colouring/pieces",
+  "title": "Take out the middle",
+  "rest": "last",
+  "data": {
+    "most": 10,
+    "tries": [
+      {
+        "name": "Three arms",
+        "graph": "oa ob oc ad ae de bf bg fg ch ci hi",
+        "at": {
+          "o": [
+            0,
+            0
+          ],
+          "a": [
+            0.0,
+            -0.8
+          ],
+          "d": [
+            -0.46,
+            -1.48
+          ],
+          "e": [
+            0.46,
+            -1.48
+          ],
+          "b": [
+            0.69,
+            0.4
+          ],
+          "f": [
+            1.51,
+            0.34
+          ],
+          "g": [
+            1.05,
+            1.14
+          ],
+          "c": [
+            -0.69,
+            0.4
+          ],
+          "h": [
+            -1.05,
+            1.14
+          ],
+          "i": [
+            -1.51,
+            0.34
+          ]
+        }
+      }
+    ]
+  }
+}

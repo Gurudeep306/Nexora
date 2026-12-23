@@ -1,0 +1,23 @@
+{
+  "kind": "discrete",
+  "view": "colouring/serve",
+  "title": "Everybody served, or a group with too few",
+  "hint": "Letters pick numbers.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Everybody served",
+        "lines": [
+          "a1 a2 b1 c2 c3 d3 d4"
+        ]
+      },
+      {
+        "name": "A group too large",
+        "lines": [
+          "a1 a2 b1 b2 c1 c2 d2 d3 d4"
+        ]
+      }
+    ]
+  }
+}

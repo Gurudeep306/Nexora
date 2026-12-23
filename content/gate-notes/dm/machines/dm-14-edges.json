@@ -1,0 +1,23 @@
+{
+  "kind": "discrete",
+  "view": "colouring/edges",
+  "title": "Each colour is one matching",
+  "hint": "The edges of one colour never meet.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Fan",
+        "graph": "ab ac ad ae bc de"
+      },
+      {
+        "name": "All of 4 joined",
+        "graph": "ab ac ad bc bd cd"
+      },
+      {
+        "name": "All of 5 joined",
+        "graph": "ab ac ad ae bc bd be cd ce de"
+      }
+    ]
+  }
+}

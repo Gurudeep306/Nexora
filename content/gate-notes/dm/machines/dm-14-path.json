@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "colouring/path",
+  "title": "The last vertex decides",
+  "hint": "Change the length of the path.",
+  "rest": "last",
+  "data": {
+    "n": 6
+  }
+}

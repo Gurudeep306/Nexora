@@ -1,0 +1,44 @@
+{
+  "kind": "discrete",
+  "view": "colouring/chromatic",
+  "title": "A 5-cycle, and two vertices joined to everything",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Cycle and pair",
+        "graph": "ab bc cd de ea fa fb fc fd fe ga gb gc gd ge fg",
+        "at": {
+          "a": [
+            0.0,
+            -1.35
+          ],
+          "b": [
+            1.28,
+            -0.42
+          ],
+          "c": [
+            0.79,
+            1.09
+          ],
+          "d": [
+            -0.79,
+            1.09
+          ],
+          "e": [
+            -1.28,
+            -0.42
+          ],
+          "f": [
+            -0.43,
+            -0.57
+          ],
+          "g": [
+            0.64,
+            0.2
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "colouring/ways",
+  "title": "Round a cycle the choices depend on each other",
+  "rest": "last",
+  "data": {
+    "k": 3,
+    "tries": [
+      {
+        "name": "Cycle of 5",
+        "graph": "ab bc cd de ea"
+      },
+      {
+        "name": "Cycle of 6",
+        "graph": "ab bc cd de ef fa"
+      }
+    ]
+  }
+}

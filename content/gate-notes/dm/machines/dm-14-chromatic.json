@@ -1,0 +1,87 @@
+{
+  "kind": "discrete",
+  "view": "colouring/chromatic",
+  "title": "A clique from below, a colouring from above",
+  "hint": "The number beside a vertex is its colour.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Wheel",
+        "graph": "oa ob oc od oe ab bc cd de ea",
+        "at": {
+          "o": [
+            0,
+            0
+          ],
+          "a": [
+            0.0,
+            -1.1
+          ],
+          "b": [
+            1.05,
+            -0.34
+          ],
+          "c": [
+            0.65,
+            0.89
+          ],
+          "d": [
+            -0.65,
+            0.89
+          ],
+          "e": [
+            -1.05,
+            -0.34
+          ]
+        }
+      },
+      {
+        "name": "House",
+        "graph": "ab bc cd de ea be"
+      },
+      {
+        "name": "Cycle of 5",
+        "graph": "ab bc cd de ea"
+      },
+      {
+        "name": "Two sides",
+        "graph": "aq ar as bp br bs cp cq cs dp dq dr",
+        "at": {
+          "a": [
+            0,
+            0.0
+          ],
+          "b": [
+            0,
+            0.55
+          ],
+          "c": [
+            0,
+            1.1
+          ],
+          "d": [
+            0,
+            1.65
+          ],
+          "p": [
+            1.7,
+            0.0
+          ],
+          "q": [
+            1.7,
+            0.55
+          ],
+          "r": [
+            1.7,
+            1.1
+          ],
+          "s": [
+            1.7,
+            1.65
+          ]
+        }
+      }
+    ]
+  }
+}

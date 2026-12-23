@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "colouring/cells",
+  "title": "Four people, four jobs",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Jobs",
+        "lines": [
+          "1100",
+          "1100",
+          "1100",
+          "0111"
+        ]
+      }
+    ]
+  }
+}

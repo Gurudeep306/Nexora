@@ -1,0 +1,40 @@
+{
+  "kind": "discrete",
+  "view": "colouring/edges",
+  "title": "Two sides: the largest degree is enough",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "3 and 3",
+        "graph": "ap aq ar bp bq br cp cq cr",
+        "at": {
+          "a": [
+            0,
+            0.0
+          ],
+          "b": [
+            0,
+            0.8
+          ],
+          "c": [
+            0,
+            1.6
+          ],
+          "p": [
+            1.7,
+            0.0
+          ],
+          "q": [
+            1.7,
+            0.8
+          ],
+          "r": [
+            1.7,
+            1.6
+          ]
+        }
+      }
+    ]
+  }
+}

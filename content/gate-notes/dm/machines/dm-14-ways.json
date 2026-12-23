@@ -1,0 +1,42 @@
+{
+  "kind": "discrete",
+  "view": "colouring/ways",
+  "title": "Count the colourings",
+  "hint": "The number beside a vertex is its number of choices.",
+  "rest": "last",
+  "data": {
+    "k": 3,
+    "tries": [
+      {
+        "name": "Kite",
+        "graph": "ab bc ca cd",
+        "at": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "c": [
+            0.8,
+            0.5
+          ],
+          "d": [
+            1.6,
+            0.5
+          ]
+        }
+      },
+      {
+        "name": "Square",
+        "graph": "ab bc cd da"
+      },
+      {
+        "name": "Path of 5",
+        "graph": "ab bc cd de"
+      }
+    ]
+  }
+}

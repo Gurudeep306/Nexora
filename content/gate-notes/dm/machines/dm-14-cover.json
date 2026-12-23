@@ -1,0 +1,79 @@
+{
+  "kind": "discrete",
+  "view": "colouring/cover",
+  "title": "The two sets fill the graph",
+  "hint": "First the cover, then what is left.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Network",
+        "graph": "ab bc cd de be bf eg",
+        "at": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0.8,
+            0
+          ],
+          "c": [
+            1.6,
+            0
+          ],
+          "d": [
+            2.4,
+            0.5
+          ],
+          "e": [
+            1.6,
+            1
+          ],
+          "f": [
+            0.3,
+            0.8
+          ],
+          "g": [
+            1.0,
+            1.5
+          ]
+        }
+      },
+      {
+        "name": "Cycle of 5",
+        "graph": "ab bc cd de ea"
+      },
+      {
+        "name": "Path of 6",
+        "graph": "ab bc cd de ef",
+        "at": {
+          "a": [
+            0.0,
+            0
+          ],
+          "b": [
+            0.42,
+            0.5
+          ],
+          "c": [
+            0.84,
+            0
+          ],
+          "d": [
+            1.26,
+            0.5
+          ],
+          "e": [
+            1.68,
+            0
+          ],
+          "f": [
+            2.1,
+            0.5
+          ]
+        }
+      }
+    ]
+  }
+}

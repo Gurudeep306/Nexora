@@ -1,0 +1,47 @@
+{
+  "kind": "discrete",
+  "view": "colouring/greedy",
+  "title": "The same graph in two orders",
+  "hint": "Try the second order: the graph has only two colours.",
+  "data": {
+    "graph": "aq ar as bp br bs cp cq cs dp dq dr",
+    "at": {
+      "a": [
+        0,
+        0.0
+      ],
+      "b": [
+        0,
+        0.55
+      ],
+      "c": [
+        0,
+        1.1
+      ],
+      "d": [
+        0,
+        1.65
+      ],
+      "p": [
+        1.7,
+        0.0
+      ],
+      "q": [
+        1.7,
+        0.55
+      ],
+      "r": [
+        1.7,
+        1.1
+      ],
+      "s": [
+        1.7,
+        1.65
+      ]
+    },
+    "orders": [
+      "a p b q c r d s",
+      "a b c d p q r s"
+    ]
+  }
+}

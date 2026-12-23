@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "colouring/greedy",
+  "title": "A cycle of 6 in a bad order",
+  "data": {
+    "graph": "ab bc cd de ef fa",
+    "orders": [
+      "a d b c e f",
+      "a b c d e f"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "colouring/chromatic",
+  "title": "One chord, two answers",
+  "hint": "Try the other chord.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Short chord",
+        "graph": "ab bc cd de ef fa ac"
+      },
+      {
+        "name": "Long chord",
+        "graph": "ab bc cd de ef fa ad"
+      }
+    ]
+  }
+}

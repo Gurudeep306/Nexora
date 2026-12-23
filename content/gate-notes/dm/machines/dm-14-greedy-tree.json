@@ -1,0 +1,46 @@
+{
+  "kind": "discrete",
+  "view": "colouring/greedy",
+  "title": "A tree that gets 4 colours",
+  "data": {
+    "graph": "ab ac ad be bf cg eh",
+    "at": {
+      "a": [
+        1.2,
+        0
+      ],
+      "b": [
+        0.4,
+        0.75
+      ],
+      "c": [
+        1.35,
+        0.75
+      ],
+      "d": [
+        2.1,
+        0.75
+      ],
+      "e": [
+        0,
+        1.5
+      ],
+      "f": [
+        0.75,
+        1.5
+      ],
+      "g": [
+        1.5,
+        1.5
+      ],
+      "h": [
+        0,
+        2.25
+      ]
+    },
+    "orders": [
+      "h g f e d c b a",
+      "a b c d e f g h"
+    ]
+  }
+}

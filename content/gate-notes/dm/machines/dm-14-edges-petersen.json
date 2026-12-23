@@ -1,0 +1,57 @@
+{
+  "kind": "discrete",
+  "view": "colouring/edges",
+  "title": "Degree 3, and 4 colours",
+  "rest": "last",
+  "data": {
+    "most": 10,
+    "tries": [
+      {
+        "name": "Petersen",
+        "graph": "ab bc cd de ea af bg ch di ej fh gi hj if jg",
+        "at": {
+          "a": [
+            0.0,
+            -1.45
+          ],
+          "b": [
+            1.38,
+            -0.45
+          ],
+          "c": [
+            0.85,
+            1.17
+          ],
+          "d": [
+            -0.85,
+            1.17
+          ],
+          "e": [
+            -1.38,
+            -0.45
+          ],
+          "f": [
+            0.0,
+            -0.72
+          ],
+          "g": [
+            0.68,
+            -0.22
+          ],
+          "h": [
+            0.42,
+            0.58
+          ],
+          "i": [
+            -0.42,
+            0.58
+          ],
+          "j": [
+            -0.68,
+            -0.22
+          ]
+        }
+      }
+    ]
+  }
+}

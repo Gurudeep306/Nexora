@@ -1,0 +1,44 @@
+{
+  "kind": "discrete",
+  "view": "colouring/chromatic",
+  "title": "No four that are all joined, and still 4 colours",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Spindle",
+        "graph": "ab ac bc bd cd ae af ef eg fg dg",
+        "at": {
+          "a": [
+            0,
+            -1.5
+          ],
+          "b": [
+            -1.3,
+            -0.5
+          ],
+          "c": [
+            -0.4,
+            -0.2
+          ],
+          "d": [
+            -0.9,
+            0.9
+          ],
+          "e": [
+            0.4,
+            -0.2
+          ],
+          "f": [
+            1.3,
+            -0.5
+          ],
+          "g": [
+            0.9,
+            0.9
+          ]
+        }
+      }
+    ]
+  }
+}

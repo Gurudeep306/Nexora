@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "colouring/layers",
+  "title": "A cycle of 8 with two chords",
+  "hint": "Try the second pair of chords.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Chords ad, be",
+        "graph": "ab bc cd de ef fg gh ha ad be"
+      },
+      {
+        "name": "Chords ad, ag",
+        "graph": "ab bc cd de ef fg gh ha ad ag"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "discrete",
+  "view": "colouring/edges",
+  "title": "Three teachers, three classes",
+  "hint": "a, b, c are teachers; p, q, r are classes. A colour is a period.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Timetable",
+        "graph": "ap aq bp br cq cr cp",
+        "at": {
+          "a": [
+            0,
+            0.0
+          ],
+          "b": [
+            0,
+            0.8
+          ],
+          "c": [
+            0,
+            1.6
+          ],
+          "p": [
+            1.7,
+            0.0
+          ],
+          "q": [
+            1.7,
+            0.8
+          ],
+          "r": [
+            1.7,
+            1.6
+          ]
+        }
+      }
+    ]
+  }
+}

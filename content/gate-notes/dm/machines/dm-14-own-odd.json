@@ -1,0 +1,40 @@
+{
+  "kind": "discrete",
+  "view": "colouring/odd",
+  "title": "Find the odd cycle",
+  "data": {
+    "graph": "ab bc cd de ef fa be cg gd",
+    "at": {
+      "a": [
+        0.0,
+        -1.1
+      ],
+      "b": [
+        0.95,
+        -0.55
+      ],
+      "c": [
+        0.95,
+        0.55
+      ],
+      "d": [
+        0.0,
+        1.1
+      ],
+      "e": [
+        -0.95,
+        0.55
+      ],
+      "f": [
+        -0.95,
+        -0.55
+      ],
+      "g": [
+        1.75,
+        1.1
+      ]
+    },
+    "answer": "c>d,c>g,d>g",
+    "clue": "The hexagon has length 6, and the chord be cuts it into two cycles of 4. Look at g."
+  }
+}

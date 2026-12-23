@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "colouring/cover",
+  "title": "Only one may stay out",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "All of 5 joined",
+        "graph": "ab ac ad ae bc bd be cd ce de"
+      }
+    ]
+  }
+}

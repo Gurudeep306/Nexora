@@ -1,0 +1,39 @@
+{
+  "kind": "discrete",
+  "view": "colouring/block",
+  "title": "One vertex or five",
+  "data": {
+    "tries": [
+      {
+        "name": "Star",
+        "graph": "oa ob oc od oe",
+        "at": {
+          "o": [
+            0,
+            0
+          ],
+          "a": [
+            0.0,
+            -1.0
+          ],
+          "b": [
+            0.95,
+            -0.31
+          ],
+          "c": [
+            0.59,
+            0.81
+          ],
+          "d": [
+            -0.59,
+            0.81
+          ],
+          "e": [
+            -0.95,
+            -0.31
+          ]
+        }
+      }
+    ]
+  }
+}

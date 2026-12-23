@@ -1,0 +1,37 @@
+{
+  "kind": "discrete",
+  "view": "colouring/cells",
+  "title": "Cells against lines",
+  "hint": "Filled cells are chosen. Frames are the lines of the cover.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Lines of both kinds",
+        "lines": [
+          "1111",
+          "0010",
+          "0110",
+          "0010"
+        ]
+      },
+      {
+        "name": "4 by 4",
+        "lines": [
+          "1100",
+          "0110",
+          "0011",
+          "1001"
+        ]
+      },
+      {
+        "name": "Two rows alike",
+        "lines": [
+          "1100",
+          "1100",
+          "0111"
+        ]
+      }
+    ]
+  }
+}

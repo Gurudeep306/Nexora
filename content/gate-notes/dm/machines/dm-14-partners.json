@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "colouring/partners",
+  "title": "The first free vertex picks its partner",
+  "hint": "Two sides: every edge goes across.",
+  "rest": "last",
+  "data": {
+    "kind": "complete",
+    "n": 3
+  }
+}

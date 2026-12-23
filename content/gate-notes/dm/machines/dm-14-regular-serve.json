@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "colouring/serve",
+  "title": "Everybody has two neighbours",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Two for each",
+        "lines": [
+          "a1 a2 b2 b3 c3 c4 d4 d1"
+        ]
+      }
+    ]
+  }
+}

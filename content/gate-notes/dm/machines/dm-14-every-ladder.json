@@ -1,0 +1,41 @@
+{
+  "kind": "discrete",
+  "view": "colouring/every",
+  "title": "All perfect matchings of a ladder",
+  "rest": "last",
+  "data": {
+    "perfect": true,
+    "tries": [
+      {
+        "name": "Ladder",
+        "graph": "ab bc de ef ad be cf",
+        "at": {
+          "a": [
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.8,
+            0.0
+          ],
+          "c": [
+            1.6,
+            0.0
+          ],
+          "d": [
+            0.0,
+            0.8
+          ],
+          "e": [
+            0.8,
+            0.8
+          ],
+          "f": [
+            1.6,
+            0.8
+          ]
+        }
+      }
+    ]
+  }
+}

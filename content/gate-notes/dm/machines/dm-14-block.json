@@ -1,0 +1,57 @@
+{
+  "kind": "discrete",
+  "view": "colouring/block",
+  "title": "Choose until nobody is left",
+  "hint": "Filled: chosen. Dashed: blocked.",
+  "data": {
+    "how": "few",
+    "tries": [
+      {
+        "name": "Chain of 9",
+        "graph": "ab bc cd de ef fg gh hi",
+        "at": {
+          "a": [
+            0.0,
+            0
+          ],
+          "b": [
+            0.36,
+            0.55
+          ],
+          "c": [
+            0.72,
+            0
+          ],
+          "d": [
+            1.08,
+            0.55
+          ],
+          "e": [
+            1.44,
+            0
+          ],
+          "f": [
+            1.8,
+            0.55
+          ],
+          "g": [
+            2.16,
+            0
+          ],
+          "h": [
+            2.52,
+            0.55
+          ],
+          "i": [
+            2.88,
+            0
+          ]
+        }
+      },
+      {
+        "name": "Cycle of 7",
+        "graph": "ab bc cd de ef fg ga"
+      }
+    ]
+  }
+}

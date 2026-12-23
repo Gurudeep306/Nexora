@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "colouring/family",
+  "title": "The usual graphs, coloured",
+  "hint": "χ, the largest clique and the largest degree. Change n and watch χ.",
+  "rest": "last",
+  "data": {
+    "kind": "cycle",
+    "n": 5
+  }
+}

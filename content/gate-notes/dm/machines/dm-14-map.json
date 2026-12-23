@@ -1,0 +1,35 @@
+{
+  "kind": "discrete",
+  "view": "colouring/map",
+  "title": "From a map to a graph to four colours",
+  "hint": "Beside a vertex and in the map: the colour of the region.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Seven regions",
+        "lines": [
+          "AAAB",
+          "CDDB",
+          "CEFB",
+          "CGGG"
+        ]
+      },
+      {
+        "name": "Five regions",
+        "lines": [
+          "AABB",
+          "ACCB",
+          "DDEB"
+        ]
+      },
+      {
+        "name": "Six squares",
+        "lines": [
+          "ABC",
+          "DEF"
+        ]
+      }
+    ]
+  }
+}

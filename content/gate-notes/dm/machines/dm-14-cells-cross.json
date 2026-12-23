@@ -1,0 +1,18 @@
+{
+  "kind": "discrete",
+  "view": "colouring/cells",
+  "title": "A full row and a full column",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Row and column",
+        "lines": [
+          "1111",
+          "1000",
+          "1000"
+        ]
+      }
+    ]
+  }
+}

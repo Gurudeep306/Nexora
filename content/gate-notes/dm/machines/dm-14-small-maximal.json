@@ -1,0 +1,33 @@
+{
+  "kind": "discrete",
+  "view": "colouring/augment",
+  "title": "Maximal, but not largest",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Path of 4",
+        "graph": "ab bc cd",
+        "at": {
+          "a": [
+            0.0,
+            0
+          ],
+          "b": [
+            0.7,
+            0.5
+          ],
+          "c": [
+            1.4,
+            0
+          ],
+          "d": [
+            2.1,
+            0.5
+          ]
+        },
+        "from": "bc"
+      }
+    ]
+  }
+}

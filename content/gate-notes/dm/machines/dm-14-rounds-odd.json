@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "colouring/rounds",
+  "title": "Five teams",
+  "rest": "last",
+  "data": {
+    "n": 5
+  }
+}

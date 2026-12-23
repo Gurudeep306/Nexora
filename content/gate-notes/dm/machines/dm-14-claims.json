@@ -1,0 +1,8 @@
+{
+  "kind": "discrete",
+  "view": "colouring/claims",
+  "title": "Test the claim on four graphs",
+  "hint": "k is the chromatic number of the graph on the stage.",
+  "rest": "last",
+  "data": {}
+}

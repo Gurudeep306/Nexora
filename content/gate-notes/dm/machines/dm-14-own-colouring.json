@@ -1,0 +1,37 @@
+{
+  "kind": "discrete",
+  "view": "colouring/paint",
+  "title": "Three colours, though every degree is 4",
+  "data": {
+    "graph": "ab bc ca de ef fd ae af bd bf cd ce",
+    "at": {
+      "a": [
+        0.0,
+        -1.6
+      ],
+      "b": [
+        1.39,
+        0.8
+      ],
+      "c": [
+        -1.39,
+        0.8
+      ],
+      "d": [
+        0.0,
+        0.5
+      ],
+      "e": [
+        -0.43,
+        -0.25
+      ],
+      "f": [
+        0.43,
+        -0.25
+      ]
+    },
+    "colours": 3,
+    "answer": "a=1,b=2,c=3,d=1,e=2,f=3",
+    "clue": "Give a, b and c three colours. Each inner vertex is joined to two of them."
+  }
+}

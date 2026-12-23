@@ -1,0 +1,32 @@
+{
+  "kind": "discrete",
+  "view": "colouring/layers",
+  "title": "Three bits, two of them changed",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "All of 4 joined",
+        "graph": "ab ac ad bc bd cd",
+        "at": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1.2,
+            0
+          ],
+          "c": [
+            1.2,
+            1.2
+          ],
+          "d": [
+            0,
+            1.2
+          ]
+        }
+      }
+    ]
+  }
+}

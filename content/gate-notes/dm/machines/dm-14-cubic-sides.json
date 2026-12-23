@@ -1,0 +1,48 @@
+{
+  "kind": "discrete",
+  "view": "colouring/layers",
+  "title": "Degree 3 everywhere",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Cube",
+        "graph": "ab bc cd da ef fg gh he ae bf cg dh",
+        "at": {
+          "a": [
+            -1.2,
+            -1.2
+          ],
+          "b": [
+            1.2,
+            -1.2
+          ],
+          "c": [
+            1.2,
+            1.2
+          ],
+          "d": [
+            -1.2,
+            1.2
+          ],
+          "e": [
+            -0.5,
+            -0.5
+          ],
+          "f": [
+            0.5,
+            -0.5
+          ],
+          "g": [
+            0.5,
+            0.5
+          ],
+          "h": [
+            -0.5,
+            0.5
+          ]
+        }
+      }
+    ]
+  }
+}

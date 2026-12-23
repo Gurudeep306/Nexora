@@ -1,0 +1,40 @@
+{
+  "kind": "discrete",
+  "view": "colouring/edges",
+  "title": "One more vertex, joined to all",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "2 and 3, and s",
+        "graph": "ap aq ar bp bq br sa sb sp sq sr",
+        "at": {
+          "a": [
+            0,
+            0.4
+          ],
+          "b": [
+            0,
+            1.2
+          ],
+          "p": [
+            2.0,
+            0.0
+          ],
+          "q": [
+            2.0,
+            0.8
+          ],
+          "r": [
+            2.0,
+            1.6
+          ],
+          "s": [
+            0.55,
+            2.2
+          ]
+        }
+      }
+    ]
+  }
+}

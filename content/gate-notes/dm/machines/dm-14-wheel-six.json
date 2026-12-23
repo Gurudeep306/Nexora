@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "colouring/family",
+  "title": "Six vertices in all: the rim has five",
+  "rest": "last",
+  "data": {
+    "kinds": [
+      "wheel",
+      "cycle"
+    ],
+    "kind": "wheel",
+    "n": 5
+  }
+}

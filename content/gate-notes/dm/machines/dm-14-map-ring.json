@@ -1,0 +1,26 @@
+{
+  "kind": "discrete",
+  "view": "colouring/map",
+  "title": "One region in the middle of a ring",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Ring of five",
+        "lines": [
+          "AABB",
+          "EFFC",
+          "EDDC"
+        ]
+      },
+      {
+        "name": "Ring of four",
+        "lines": [
+          "AAB",
+          "DEB",
+          "DCC"
+        ]
+      }
+    ]
+  }
+}

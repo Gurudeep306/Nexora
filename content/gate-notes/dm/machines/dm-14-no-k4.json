@@ -1,0 +1,40 @@
+{
+  "kind": "discrete",
+  "view": "colouring/chromatic",
+  "title": "Planar, no four all joined, and 4 colours",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Wheel",
+        "graph": "oa ob oc od oe ab bc cd de ea",
+        "at": {
+          "o": [
+            0,
+            0
+          ],
+          "a": [
+            0.0,
+            -1.1
+          ],
+          "b": [
+            1.05,
+            -0.34
+          ],
+          "c": [
+            0.65,
+            0.89
+          ],
+          "d": [
+            -0.65,
+            0.89
+          ],
+          "e": [
+            -1.05,
+            -0.34
+          ]
+        }
+      }
+    ]
+  }
+}
