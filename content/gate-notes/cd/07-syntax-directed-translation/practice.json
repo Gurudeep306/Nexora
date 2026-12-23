@@ -8,7 +8,7 @@
     "solution": [
       "& stands lowest in the grammar, then @, then #: `((4 & 3) @ 5 @ 2) # 6`.",
       "`Q → R @ Q1` repeats Q at the right end, so @ groups from the right: `7 @ (5 @ 2)` is $7-(5-2)=4$.",
-      "# multiplies here: $4\\cdot 6=24$."
+      "Here # multiplies: $4\\cdot 6=24$."
     ],
     "concept": "The grammar gives the brackets, the rules give the operations",
     "common_wrong": [

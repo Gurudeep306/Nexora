@@ -5,7 +5,7 @@ chapter: syntax-directed-translation
 title: S-attributed and L-attributed
 order: 3
 prerequisites: [attributes, translation-order]
-pyq_topics: [cd/sdt]
+pyq_topics: [cd/sdt, cd/parsing]
 est_minutes: 60
 difficulty: core
 status: published

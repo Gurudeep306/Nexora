@@ -213,7 +213,7 @@ export function runLesson(d: RunData, input: string): Lesson {
     table ? `The symbol table holds ${[...names.keys()].filter((x) => !(x in (d.names ?? {}))).join(', ')}` : '',
   ].filter((x) => x && !x.endsWith('= '))
   if (mistakes.length) m.step('Refused', 'One part has the type error. Every rule above it passes the error on, so the whole input is refused.', { result: 'type error' })
-  else m.step('The result', `${end.join('. ')}.`.slice(0, 260), { result: end[0]?.slice(0, 80) })
+  else m.step('The result', end.length > 1 ? `${end.slice(1).join('. ')}.`.slice(0, 260) : 'Nothing is left to do.', { result: end[0]?.slice(0, 80) })
   return m.done()
 }
 

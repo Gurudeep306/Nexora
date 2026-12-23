@@ -171,10 +171,10 @@ Start with the rule for a single name. Then try the smallest program of each kin
 :::
 
 ::::example{#ex-fits view="row" level="easy" title="A comparison of sums" adds="int operands, bool result" depth="quick"}
-a is int, b is bool. `==` checks that both sides have the same type and gives bool. `+` needs ints and gives int. Type of `a + 1 == a`? Of `a == b`?
+a is int, b is bool. `==` checks that both sides have the same type and gives bool. `+` needs ints and gives int. Type of `a + 1 == 4`? Of `a == b`?
 
 :::step{why="+ is lower in the grammar, so it is checked first."}
-`a + 1` is int, a is int: equal types, so **bool**.
+`a + 1` is int, 4 is int: equal types, so **bool**.
 :::
 
 :::step{why="int against bool."}
@@ -224,6 +224,22 @@ It accepts wrong programs. A true option would say “accepts all correct ones�
 :::
 
 :::machine{#mv-forgot spec="cd-07-ex-forgot" depth="quick"}
+:::
+::::
+
+::::example{#ex-equivalence view="row" level="gate" title="Equal by name or by structure?" adds="two meanings of the same type" depth="quick"}
+`struct A { int x; } a;`, `struct B { int x; } b;` The rule for `=` checks that both types are equal. Is `a = b` accepted?
+
+:::step{why="Name equivalence compares the names of the types."}
+A is not B: **rejected**. C does this for structs.
+:::
+
+:::step{why="Structural equivalence compares what the types are built from."}
+Both hold one int called x: **accepted**.
+:::
+
+:::answer
+It depends on what “equal” means in the checker. Equal names always give equal structure, but not the other way round.
 :::
 ::::
 
@@ -282,7 +298,7 @@ a, b are int, x is real. Translate `a + b * x`.
 :::
 
 :::answer
-Two conversions, two real operators.
+Two conversions, two real operators. A conversion that the compiler adds is a **coercion**; one that the programmer writes is a **cast**.
 :::
 
 :::machine{#mv-mixed spec="cd-07-ex-mixed" depth="quick"}

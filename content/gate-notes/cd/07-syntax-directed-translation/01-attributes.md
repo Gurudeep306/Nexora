@@ -26,10 +26,14 @@ careful arithmetic once you can see the tree.
 :::definition{#sdd-def term="Syntax-directed definition (SDD)" depth="quick"}
 A grammar where each symbol may carry **attributes**, such as `E.val`, and each rule says how to work them out. A
 symbol that appears twice in a rule gets a number: in `E → E1 + T`, E is the parent and E1 is the child.
+
+A token has its value from the scanner, as in `num.val`.
 :::
 
 An attribute is **synthesized** when a node gets it from its children. It is **inherited** when a node gets it from
 its parent or its brothers. This lesson uses only synthesized ones: values rise from the leaves.
+
+A tree with all its values written in is an **annotated parse tree**.
 
 :::machine{#fig-idea spec="cd-07-idea" depth="quick"}
 :::
@@ -283,7 +287,7 @@ $1/2 = 2/4$
 :::
 
 :::answer
-Both give **0.5**. Without `len` the two could not be told from `1` and `10`. A zero **before** the 1 does matter: `0.01` is 0.25.
+Both give **0.5**. Without `len` they would look different, 1 and 2. A zero **before** the 1 does matter: `0.01` is 0.25.
 :::
 
 :::machine{#mv-zeros spec="cd-07-ex-zeros" depth="quick"}

@@ -212,13 +212,22 @@ def tables():
 def types():
     """The type at the root."""
     f = fig("ex-fits")
-    assert [f.value(t, "type") for t in ("a + 1 == a", "a == b")] == ["bool", "error"]
+    assert [f.value(t, "type") for t in ("a + 1 == 4", "a == b")] == ["bool", "error"]
     p = fig("ex-pass-on")
     root = p.tree("a + b + 1")
     assert p.get(root, "type") == p.get(root.kids[0], "type") == "error"
     loose, strict = fig("ex-forgot"), Scheme(["E → T1 == T2 { E.type = T1.type == T2.type ? bool : error }", *SCHEMES["ex-forgot"][1:]], {"a": "int", "b": "bool"})
     both = [(loose.value(t, "type"), strict.value(t, "type")) for t in ("a == a", "a == 1", "a == b", "b == b", "b == 1")]
     assert all(x == "bool" for x, _ in both) and ("bool", "error") in both
+
+
+@proves("ex-equivalence")
+def equivalence():
+    """All pairs from four declared structs: equal by name implies equal by structure, and A and B are equal only by structure."""
+    declared = {"A": (("x", "int"),), "B": (("x", "int"),), "C": (("x", "bool"),), "D": (("x", "int"), ("y", "int"))}
+    pairs = [(p, q) for p in declared for q in declared]
+    assert all(declared[p] == declared[q] for p, q in pairs if p == q)
+    assert [(p, q) for p, q in pairs if p < q and declared[p] == declared[q]] == [("A", "B")]
 
 
 @proves("ex-mixed", "ex-late", "ex-divide")

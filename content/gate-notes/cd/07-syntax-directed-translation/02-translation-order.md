@@ -25,6 +25,9 @@ paper, yet there are only two cases. The action stands at the end of its rule, o
 :::definition{#sdt-def term="Syntax-directed translation scheme (SDT)" depth="quick"}
 A grammar with pieces of code in braces inside the right sides. The place of a brace says **when** it runs: after
 everything written before it in that rule is finished.
+
+Printing is a **side effect**. An SDD without side effects is
+called an **attribute grammar**.
 :::
 
 :::machine{#fig-first spec="cd-07-first-print" depth="quick"}
@@ -261,7 +264,7 @@ No parser can do it on the way. Build the tree first, then walk it.
 :::
 
 :::answer
-`+ a b`, the prefix form.
+`+ a b`, the prefix form, but only from a finished tree.
 :::
 
 :::machine{#mv-prefix spec="cd-07-ex-prefix" depth="quick"}
