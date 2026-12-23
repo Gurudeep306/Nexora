@@ -10,13 +10,13 @@ export const quickselect: Page = {
   blocks: [
     {
       t: 'md',
-      md: `A school wants the **median** mark of 1,000 students, not the whole ranking. Sorting does far more work than needed. After one partition the pivot sits at its final index p. If k is left of p, the answer is in the left part, and the right part can be thrown away.`,
+      md: `A school wants the **median** of 1,000 marks, not the whole ranking. Sorting does too much work. After one partition the pivot sits at its final index p. If k is left of p, the answer is in the left part, and the right part can be thrown away.`,
     },
     {
       t: 'viz',
       algo: 'sa-quickselect',
       caption: 'Quickselect for the 4th smallest. Each partition throws one side away for good. Pause and choose the side to keep.',
-      ask: [{ at: 'partition', nth: 1, q: 'sa-q-qs-side' }],
+      ask: [{ at: 'partition', nth: 2, q: 'sa-q-qs-side' }],
     },
     {
       t: 'idea',
