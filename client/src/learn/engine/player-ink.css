@@ -117,7 +117,7 @@
    while the drawing keeps at least 45%. Only the code sets that width: variables and output change
    from step to step, and the columns must stand still. */
 @media (width >= 64rem) {
-  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) > .grid { grid-template-columns: minmax(45%, 1fr) minmax(38%, max-content); }
+  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) > .grid { grid-template-columns: minmax(max(45%, 350px), 1fr) minmax(38%, max-content); }
   :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) .viz-side > :not(.viz-code):not(:has(.viz-code)) { contain: inline-size; }
 }
 
@@ -126,6 +126,13 @@
 :root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 474px)); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding: var(--s2) var(--s3); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-note { padding: var(--s3); }
+@media (width >= 40rem) {
+  /* One line, always: beside wide code the slider gives way, not the last button. */
+  :root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { flex-wrap: nowrap; column-gap: var(--s2); }
+  :root[data-ui='ink'] .vzi[data-compact] .viz-play { margin-inline: 0; }
+  :root[data-ui='ink'] .vzi[data-compact] .vzi-scrub-box { min-inline-size: 24px; }
+  :root[data-ui='ink'] .vzi[data-compact] .vzi-count { white-space: nowrap; }
+}
 @media (width < 40rem) {
   /* The slider has its own thin row over the buttons. */
   :root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { column-gap: var(--s1); }
