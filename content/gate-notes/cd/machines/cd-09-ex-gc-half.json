@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "runtime/gc",
+  "title": "A cycle that is still in use",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "a = new",
+          "b = new",
+          "a.next = b",
+          "b.next = a",
+          "b = null",
+          "c = new",
+          "c = a",
+          "a = null"
+        ]
+      }
+    ],
+    "how": "mark"
+  }
+}

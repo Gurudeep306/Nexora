@@ -2102,7 +2102,7 @@
           "reason": "P – 4 and S – 1 are both wrong."
         }
       ],
-      "shortcut": "P–2 and S–4 are certain; only (B) and (C) remain, and \"Syntax analyzer → Parse tree\" picks (B).",
+      "shortcut": "Scanner with token (P–2) and optimizer with constant folding (S–4) leave B and C. The parser writes the **parse** tree, Q–3: B.\n\n- **Works when:** both trees are in the list.\n- **Fails when:** only one tree is in the list. Then the abstract syntax tree is the output of the parser.",
       "pitfalls": [
         "Treating parse tree and AST as interchangeable; the matching needs the parser ↔ parse tree pairing."
       ],
@@ -2881,7 +2881,7 @@
           "reason": "False statement: only L-attributed SDDs on LL grammars are guaranteed bottom-up evaluable; marker nonterminals may cause conflicts for general LR(1) grammars."
         }
       ],
-      "shortcut": "L-attributed = \"left-to-right depth-first always works\"; bottom-up evaluation is guaranteed for S-attributed SDDs and for L-attributed SDDs on LL grammars — not on every LR(1) grammar.",
+      "shortcut": "Look for the word that goes too far. B says “not always” about L-attributed, but one depth-first walk always does it: false. D says “all” for LR(1), but markers can add conflicts: false. A and C are the definitions. So B, D.\n\n- **Works when:** you know the safe pairs: S with LR, L with LL(1).\n- **Fails when:** D said LL(1) instead of LR(1). Then it would be true.",
       "pitfalls": [
         "Selecting the true statements — the question asks which are FALSE.",
         "Extending the \"LL grammar ⇒ bottom-up implementable\" result to all LR(1) grammars."
@@ -4413,7 +4413,7 @@
           "reason": "Both mistakes: swapped $S$-entries and missing $\\epsilon$-entries."
         }
       ],
-      "shortcut": "Read the given cells: $A \\to \\epsilon$ is already under $a$, so the rule sits under FOLLOW$(A)$; $A$ is followed by $a$ **and** $b$ in $AaAb$, so (3) cannot be blank — that kills (C), (D). Then $c$ only begins $A$-strings, so (1) uses $AaAb$ — that kills (B).",
+      "shortcut": "c begins only strings of A, so (1) is `S → A a A b`: B and D are out. A stands before a **and** before b in `A a A b`, so ε also goes under b: (3) is not blank, C is out. **A**.\n\n- **Works when:** the token begins strings of A and none of B, so it picks the rule of S.\n- **Fails when:** you look at the first A alone. Then b seems not to follow A, and you mark C.",
       "pitfalls": [
         "Looking only at the first $A$ in $AaAb$ (followed by $a$) and missing the second one (followed by $b$).",
         "Forgetting that a nullable leading $A$ lets $a$ itself start $AaAb$ (that is why $S \\to AaAb$ is under $a$).",
@@ -4928,7 +4928,7 @@
           "reason": "Wrong read/store operators in (1) and (6) and subtraction instead of multiplication in (3)."
         }
       ],
-      "shortcut": "(3) must be `*` (the expression has no binary minus) — that leaves (A) and (C); the index of $x$ is $i$, so (A).",
+      "shortcut": "Say `-s[i]` first: a read has the `=` in front, `=[] s i`. That leaves (A) and (C). Triple (6) is the place `x[i]`, so its arguments are x and i. That is (A).\n\n- **Works when:** each gap is judged by the line that uses it.\n- **Fails when:** you take (5) for the index because line (7) has it. (5) is the value to be stored, and i is the index.",
       "pitfalls": [
         "Mixing up `=[]` (read: $t = y[i]$) and `[]=` (write: $x[i] = \\dots$).",
         "Reading the \"$-$\" in $* -s[i]$ as a binary subtraction; it is unary minus, already triple (2)."
@@ -7718,7 +7718,7 @@
         "number": 9,
         "matchesKey": true
       },
-      "shortcut": "$\\text{GOTO}(I_0,S)$ $=$ the two kernel items $+$ everything in $I_0$ except $S'\\to\\bullet S$ (because the new kernel $S\\to S\\bullet S$ regenerates the closure of $S$): $2+(8-1)=9$.",
+      "shortcut": "Two items move over S, and one of them has S behind the dot again. That brings back all of I₀ except $S' \\to \\bullet S$. I₀ has 8 items, so $2 + 8 - 1 = 9$.\n\n- **Works when:** S is the only variable behind a moved dot.\n- **Fails when:** another variable stands there. GOTO(I₀, b) also has 2 moved items, but with A and B behind the dots: only 4 items.",
       "pitfalls": [
         "Forgetting the nested closure items $A\\to\\bullet d\\#$ and $B\\to\\bullet @$ (gives 7).",
         "Stopping at the kernel (2 items) — the dot before $S$ in $S\\to S\\bullet S$ forces a closure.",

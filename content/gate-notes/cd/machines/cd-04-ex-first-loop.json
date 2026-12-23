@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/first",
+  "title": "A left-recursive list",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "L → L ; S | S",
+          "S → id | ( L )"
+        ]
+      }
+    ]
+  }
+}

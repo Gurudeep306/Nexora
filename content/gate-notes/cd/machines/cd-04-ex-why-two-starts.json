@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/reason",
+  "title": "Two ways to make c",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A | B",
+          "A → a | c",
+          "B → b | c"
+        ]
+      }
+    ]
+  }
+}

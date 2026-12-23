@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Types that fit",
+  "data": {
+    "scheme": [
+      "E → T1 == T2 { E.type = T1.type == T2.type ? bool : error }",
+      "T → T1 + F { T.type = T1.type == int and F.type == int ? int : error }",
+      "T → F { T.type = F.type }",
+      "F → num { F.type = int }",
+      "F → id { F.type = type(id.name) }"
+    ],
+    "tries": [
+      "a + 1 == 4",
+      "a == b"
+    ],
+    "show": [
+      "type"
+    ],
+    "names": {
+      "a": "int",
+      "b": "bool"
+    }
+  }
+}

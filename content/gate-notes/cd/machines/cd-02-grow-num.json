@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "lexer/grow",
+  "title": "When does a number end?",
+  "data": {
+    "tries": [
+      "x=10;",
+      "x=1.5;"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "lr/trace",
+  "title": "The else clash before merging",
+  "data": {
+    "grammars": [
+      {
+        "name": "A dangling else",
+        "rules": [
+          "S → iSeS | iS | a"
+        ]
+      }
+    ]
+  }
+}

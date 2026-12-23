@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "lexer/fortran",
+  "title": "A comma inside brackets",
+  "data": {
+    "tries": [
+      "DO 7 J = A(1,2)",
+      "DO 7 J = A(1,2),9"
+    ]
+  }
+}

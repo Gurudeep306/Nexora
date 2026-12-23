@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/viable",
+  "title": "Deep nesting is a loop",
+  "data": {"rules": ["S → a S b | c"], "tries": ["a a a S", "a a c b"]}
+}

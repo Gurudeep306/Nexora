@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "A loop of two",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → A 0 | 1",
+          "A → S 1"
+        ]
+      }
+    ]
+  }
+}

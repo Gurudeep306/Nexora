@@ -740,7 +740,8 @@
           "reason": "DCFLs are exactly the languages of LR(1) grammars."
         }
       ],
-      "verification": "Classic example: $S\\to aAd\\mid bBd\\mid aBe\\mid bAe$, $A\\to c$, $B\\to c$ is LR(1) but its LALR(1) table has a reduce-reduce conflict on $c$."
+      "verification": "Classic example: $S\\to aAd\\mid bBd\\mid aBe\\mid bAe$, $A\\to c$, $B\\to c$ is LR(1) but its LALR(1) table has a reduce-reduce conflict on $c$.",
+      "shortcut": "Three options fall to one word each. A: merging **can** make a new reduce-reduce conflict. B: “only” the scanner is wrong, every phase may use the symbol table. C: data flow analysis serves optimisation. D is left.\n\n- **Works when:** each wrong option has one false claim that you can name.\n- **Fails when:** A says shift-reduce instead of reduce-reduce. Then A is true as well, because merging never creates that kind."
     },
     "cse-2022-cs-4": {
       "approach": "Check each claim on the smallest relations: a two-attribute schema, and $R(A,B,C)$ with $AB\\to C$, $C\\to B$ (all attributes prime but not BCNF).",
@@ -1714,10 +1715,11 @@
         "number": 5,
         "matchesKey": true
       },
+      "verification": "This is the familiar \"S → S+•R\" state of the expression grammar, which has 5 items.",
+      "shortcut": "Only the item with + behind its dot moves. Then count rules: R has 2, and R brings P with 2. 1 + 2 + 2 = **5**. The rules of S are not needed.\n\n- **Works when:** no variable behind a dot brings S back.\n- **Fails when:** the goto is on `(`. There S stands behind the dot, and its 2 rules count too: 7 items.",
       "pitfalls": [
         "Forgetting to close over $P$ after adding $R \\to \\bullet P$."
-      ],
-      "verification": "This is the familiar \"S → S+•R\" state of the expression grammar, which has 5 items."
+      ]
     },
     "cse-2022-cs-20": {
       "approach": "A disconnected graph has at least two components; edges are maximised by one isolated vertex plus a complete graph on the remaining 9.",
@@ -3892,6 +3894,7 @@
         "number": 80,
         "matchesKey": true
       },
+      "shortcut": "Brackets first: `%` is made in T, below `#`. So $20\\cdot(10/5)\\cdot((8/2)/2)=20\\cdot 2\\cdot 2=80$.\n\n- **Works when:** each unit rule only copies. `T1 % R` repeats T on the left, so 8 % 2 % 2 groups from the left.\n- **Fails when:** the rule is `T → R % T1`. Then $8/(2/2)=8$ and the answer would be 320.",
       "pitfalls": [
         "Grouping % right-to-left: $8 \\div (2 \\div 2) = 8$ would give 320.",
         "Evaluating left to right ignoring precedence."

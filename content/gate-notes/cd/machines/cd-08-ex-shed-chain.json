@@ -1,0 +1,11 @@
+{
+ "kind": "compiler",
+ "view": "code/shed",
+ "title": "Eight variables for two operators",
+ "hint": "Count the nodes before and after.",
+ "data": {
+  "tries": [
+   "a * b - c"
+  ]
+ }
+}

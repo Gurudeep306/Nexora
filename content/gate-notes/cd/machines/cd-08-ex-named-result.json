@@ -1,0 +1,25 @@
+{
+ "kind": "compiler",
+ "view": "code/count",
+ "title": "Three operators",
+ "hint": "The expression has no name for its result, so t3 is needed.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "expression",
+    "lines": [
+     "a * b - c / d"
+    ]
+   },
+   {
+    "name": "statement",
+    "lines": [
+     "t = a * b",
+     "u = c / d",
+     "x = t - u"
+    ]
+   }
+  ]
+ }
+}

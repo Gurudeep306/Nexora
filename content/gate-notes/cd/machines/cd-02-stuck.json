@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "lexer/stuck",
+  "title": "Can a token be made?",
+  "hint": "Red is a place where no token fits. A wrong word that is a good token passes.",
+  "data": {
+    "tries": [
+      "x = 5 @ y;",
+      "whle (x) y = 1;",
+      "s = \"abc;",
+      "2x = y;"
+    ]
+  }
+}

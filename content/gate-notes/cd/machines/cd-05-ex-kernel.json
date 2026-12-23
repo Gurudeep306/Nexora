@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/set",
+  "title": "The closure is written out",
+  "data": {"sets": [{"name": "With the closure", "items": ["A → a •", "S → a • B", "B → • b"]}, {"name": "As printed", "items": ["A → a •", "S → a • B"]}]}
+}

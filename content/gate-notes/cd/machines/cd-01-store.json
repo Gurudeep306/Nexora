@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/store",
+  "title": "The same names, stored in three ways",
+  "data": {
+    "names": [
+      "m",
+      "d",
+      "t",
+      "b",
+      "g",
+      "p",
+      "x"
+    ],
+    "goal": "p"
+  }
+}

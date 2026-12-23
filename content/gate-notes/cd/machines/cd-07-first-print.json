@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The same tree, now it prints",
+  "hint": "The square cells below the tree are the output, in the order in which they were printed.",
+  "data": {
+    "scheme": [
+      "E → E1 + T { print '+' }",
+      "E → T",
+      "T → id { print id.name }"
+    ],
+    "tries": [
+      "a + b"
+    ],
+    "parser": true
+  }
+}

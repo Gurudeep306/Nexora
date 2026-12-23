@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lexer/grow",
+  "title": "The same question in C",
+  "data": {
+    "tries": [
+      "a<=b;",
+      "a<b;",
+      "a<<=1;"
+    ]
+  }
+}

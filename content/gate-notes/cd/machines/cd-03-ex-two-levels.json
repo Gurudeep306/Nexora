@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/evaluate",
+  "title": "+ before *",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "+ left",
+          "* left"
+        ]
+      }
+    ],
+    "tries": [
+      "2 * 3 + 1 * 2"
+    ],
+    "tree": true
+  }
+}

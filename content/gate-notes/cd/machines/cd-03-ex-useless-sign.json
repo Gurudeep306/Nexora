@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "repair/signs",
+  "title": "A sign that proves nothing",
+  "data": {
+    "grammars": [
+      {
+        "name": "As given",
+        "rules": [
+          "S → b S | a | A",
+          "A → A c A"
+        ]
+      },
+      {
+        "name": "With an ending",
+        "rules": [
+          "S → b S | a | A",
+          "A → A c A | d"
+        ]
+      }
+    ]
+  }
+}

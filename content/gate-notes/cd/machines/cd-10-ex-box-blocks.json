@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "scope/boxes",
+  "title": "Braces are boxes too",
+  "data": {
+    "program": [
+      "void main() {",
+      "  int a = 1;",
+      "  {",
+      "    int a = 2;",
+      "    int b = a;",
+      "    {",
+      "      int b = 3;",
+      "      print(a, b);",
+      "    }",
+      "    print(a, b);",
+      "  }",
+      "  print(a);",
+      "}"
+    ],
+    "at": [
+      "b at line 8",
+      "b at line 10",
+      "a at line 12"
+    ]
+  }
+}

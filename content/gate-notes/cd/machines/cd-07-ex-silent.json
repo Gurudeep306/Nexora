@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "A rule that prints nothing",
+  "data": {
+    "scheme": [
+      "E → E1 + T { print '+' }",
+      "E → T",
+      "T → T1 * F { print '*' }",
+      "T → F",
+      "F → ( E )",
+      "F → id { print id.name }"
+    ],
+    "tries": [
+      "(a+b)*c"
+    ],
+    "parser": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/share",
+  "title": "A dot at the front",
+  "data": {"rules": ["E → E + T | T", "T → n"], "items": ["E → E + • T", "T → • n"]}
+}

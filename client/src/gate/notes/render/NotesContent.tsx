@@ -122,7 +122,8 @@ function InlineNode({ n, header }: { n: Inline; header?: boolean }) {
     case 'key':
       return <mark className="notes-key">{<Inlines nodes={n.c} />}</mark>
     case 'code':
-      return <code className="notes-code">{n.v}</code>
+      // A short piece stays on one line: `a b - c -` cut in two reads as two things.
+      return <code className={n.v.length <= 18 ? 'notes-code whitespace-nowrap' : 'notes-code'}>{n.v}</code>
     case 'im':
       return <span className="nm" dangerouslySetInnerHTML={{ __html: header ? mathLabelled(n.v) : tex(n.v, false) }} />
     case 'br':

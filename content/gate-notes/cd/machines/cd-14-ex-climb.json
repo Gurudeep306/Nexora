@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/place",
+  "title": "Climb until the clash is gone",
+  "data": {
+    "grammars": [
+      {
+        "name": "Three choices",
+        "rules": [
+          "S → x A y | x B z | w A z",
+          "A → t",
+          "B → t"
+        ]
+      }
+    ]
+  }
+}

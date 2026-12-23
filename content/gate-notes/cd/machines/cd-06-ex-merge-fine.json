@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/merge",
+  "title": "Two finished items that get along",
+  "data": {
+    "grammars": [
+      {
+        "name": "Four endings",
+        "rules": [
+          "S → aAd | aBe | bAf | bBg",
+          "A → c",
+          "B → c"
+        ]
+      }
+    ]
+  }
+}
