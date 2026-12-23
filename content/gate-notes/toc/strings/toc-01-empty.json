@@ -1,0 +1,10 @@
+{
+  "title": "Join with ∅, then with {ε}",
+  "hint": "The first set is empty. Now press {ε} beside it and compare.",
+  "kind": "join",
+  "a": [],
+  "b": [
+    "a",
+    "bb"
+  ]
+}

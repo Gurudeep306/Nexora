@@ -1,0 +1,36 @@
+{
+  "kind": "turing",
+  "show": "rings",
+  "title": "A language and its complement in different rings",
+  "hint": "The complement is easier here: one mistake is enough, and a mistake can be guessed.",
+  "drops": [
+    {
+      "title": "The copy language ww",
+      "text": "All matches cross. One stack is not enough.",
+      "items": [
+        { "label": "ww", "ring": "CSL" }
+      ]
+    },
+    {
+      "title": "Everything that is not ww",
+      "text": "Odd length, or two positions that should agree and do not. A stack machine guesses the pair.",
+      "items": [
+        { "label": "not ww", "ring": "CFL" }
+      ]
+    },
+    {
+      "title": "Three equal counts",
+      "text": "A stack can compare only two of them.",
+      "items": [
+        { "label": "aⁿbⁿcⁿ", "ring": "CSL" }
+      ]
+    },
+    {
+      "title": "Everything that is not aⁿbⁿcⁿ",
+      "text": "Wrong order, or a’s against b’s differ, or b’s against c’s differ. Guess which, then check it.",
+      "items": [
+        { "label": "not aⁿbⁿcⁿ", "ring": "CFL" }
+      ]
+    }
+  ]
+}

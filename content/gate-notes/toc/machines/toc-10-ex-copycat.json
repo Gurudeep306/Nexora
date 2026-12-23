@@ -1,0 +1,8 @@
+{
+  "kind": "decide",
+  "title": "A machine that obeys the judge",
+  "hint": "Both answers fit.",
+  "scene": "halt",
+  "says": "loops",
+  "mode": "copy"
+}

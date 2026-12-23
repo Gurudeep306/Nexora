@@ -1,3 +1,4 @@
+import { PageLoading } from '@/components/page/Loading'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { SearchInput, Select, Tabs } from '@/components/ui'
@@ -153,7 +154,7 @@ function Bank({ subject, first }: { subject: string; first: string }) {
           </button>
         </div>
       )}
-      {loading && !items.length && <p className="qb-count">Loading…</p>}
+      {loading && !items.length && <PageLoading label="Loading the questions" />}
       {page && !page.total && !loading && <p className="qb-count">Nothing matches. Try fewer words or another lesson.</p>}
     </section>
   )

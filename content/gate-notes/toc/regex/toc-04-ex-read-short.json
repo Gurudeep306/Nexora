@@ -1,0 +1,21 @@
+{
+  "title": "One symbol in two places",
+  "kind": "expression",
+  "expr": "a(a+b)*a+a",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "a",
+    "aa",
+    "aba",
+    "abba"
+  ],
+  "tries": [
+    "a",
+    "abba",
+    "ab"
+  ],
+  "means": "The first part needs two different places for its two a’s. The string a has only one place."
+}

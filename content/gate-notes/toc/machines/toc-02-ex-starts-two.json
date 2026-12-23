@@ -1,0 +1,164 @@
+{
+ "title": "Starts with ab or ba",
+ "hint": "Two paths leave the start and meet again.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "abb",
+  "bab",
+  "aab"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "ε",
+  "accept": [
+   "ok"
+  ],
+  "states": [
+   {
+    "id": "ε",
+    "at": [
+     0,
+     0.8
+    ],
+    "means": "nothing read"
+   },
+   {
+    "id": "a",
+    "at": [
+     1.3,
+     0
+    ],
+    "means": "read a, b must come"
+   },
+   {
+    "id": "b",
+    "at": [
+     1.3,
+     1.6
+    ],
+    "means": "read b, a must come"
+   },
+   {
+    "id": "ok",
+    "label": "✓",
+    "at": [
+     2.8,
+     0
+    ],
+    "means": "a good start, final"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     2.8,
+     1.6
+    ],
+    "means": "a bad start, final",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "ε": {
+    "a": "a",
+    "b": "b"
+   },
+   "a": {
+    "a": "x",
+    "b": "ok"
+   },
+   "b": {
+    "a": "ok",
+    "b": "x"
+   },
+   "ok": {
+    "a": "ok",
+    "b": "ok"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Two first symbols are fine",
+   "text": "Neither a nor b decides anything yet, but they need different second symbols.",
+   "states": [
+    "ε",
+    "a",
+    "b"
+   ],
+   "arcs": [
+    [
+     "ε",
+     "a"
+    ],
+    [
+     "ε",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "The right second symbol",
+   "text": "a then b, or b then a: a good start. From here on both are the same, so they share one state.",
+   "states": [
+    "ok"
+   ],
+   "arcs": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "ok",
+     "a"
+    ],
+    [
+     "ok",
+     "b"
+    ]
+   ],
+   "accept": [
+    "ok"
+   ]
+  },
+  {
+   "title": "The wrong one",
+   "text": "aa and bb can never be repaired. They share one dead state. Total: 5.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "a",
+     "a"
+    ],
+    [
+     "b",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  }
+ ]
+}

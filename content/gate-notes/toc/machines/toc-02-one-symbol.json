@@ -1,0 +1,21 @@
+{
+ "title": "One symbol: lengths made of blocks",
+ "hint": "A state’s name is the length read so far.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "aaaaa",
+  "aaaaaaa",
+  "aaaaaaaa"
+ ],
+ "family": {
+  "kind": "unary",
+  "blocks": [
+   3,
+   5
+  ]
+ }
+}

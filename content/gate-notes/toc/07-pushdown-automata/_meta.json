@@ -1,0 +1,4 @@
+{
+  "title": "Pushdown automata",
+  "summary": "A finite automaton with a stack: run it, read its language, design it, turn grammars into it, and know when it may not guess."
+}

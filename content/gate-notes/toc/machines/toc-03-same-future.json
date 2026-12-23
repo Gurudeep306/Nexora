@@ -1,0 +1,84 @@
+{
+ "kind": "pair",
+ "title": "Do two states have the same future?",
+ "hint": "Two tokens, one string. Pick any two states.",
+ "pair": [
+  "B",
+  "D"
+ ],
+ "machines": [
+  {
+   "name": "DFA",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "A",
+    "accept": [
+     "C",
+     "E"
+    ],
+    "states": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0.65
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       1.4,
+       0
+      ]
+     },
+     {
+      "id": "C",
+      "at": [
+       2.8,
+       0
+      ]
+     },
+     {
+      "id": "D",
+      "at": [
+       1.4,
+       1.35
+      ]
+     },
+     {
+      "id": "E",
+      "at": [
+       2.8,
+       1.35
+      ]
+     }
+    ],
+    "delta": {
+     "A": {
+      "a": "B",
+      "b": "D"
+     },
+     "B": {
+      "a": "C",
+      "b": "B"
+     },
+     "C": {
+      "a": "C",
+      "b": "E"
+     },
+     "D": {
+      "a": "E",
+      "b": "D"
+     },
+     "E": {
+      "a": "E",
+      "b": "C"
+     }
+    }
+   }
+  }
+ ]
+}

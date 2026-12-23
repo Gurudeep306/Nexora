@@ -99,7 +99,7 @@ test('no frame jumps a page to the top: scroll is restored by the router', () =>
   // Ink is the only look (13b): AppLayout hands over to InkShell, or to the admin console's own
   // frame (06 F0), and neither jumps to the top; page changes restore scroll (ScrollRestoration).
   const layout = read('components/layout/AppLayout.tsx');
-  assert.match(layout, /<AppErrorBoundary>\s*<Suspense fallback=\{null\}>\{[^}]*\? <AdminFrame \/> : <InkShell \/>\}/);
+  assert.match(layout, /<AppErrorBoundary>\s*<Suspense fallback=\{<BootScreen \/>\}>\{[^}]*\? <AdminFrame \/> : <InkShell \/>\}/);
   // The frame loads on demand, as its own chunk.
   assert.match(layout, /const InkShell = (?:lazy|pageLazy)\(\(\) => import\('@\/components\/shell\/InkShell'\)/);
   for (const f of ['components/layout/AppLayout.tsx', 'components/shell/InkShell.tsx', 'components/admin/console/ink/AdminFrame.tsx'])

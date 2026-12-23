@@ -12,6 +12,7 @@
     Ledger     tables and records            1440
     Dashboard  home and report pages         1280, 12 columns, gutter 24
 */
+import { PageWait } from '@/components/page/Loading'
 import { useState, type ReactNode } from 'react'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/sc/resizable'
 import { Segmented } from '@/components/sc/segmented'
@@ -36,6 +37,7 @@ function Rows({ n = 6, h = 40 }: { n?: number; h?: number }) {
 function Loading({ children, label = 'Loading' }: { children: ReactNode; label?: string }) {
   return (
     <div role="status" aria-label={label} aria-busy="true">
+      <PageWait />
       {children}
     </div>
   )

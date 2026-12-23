@@ -82,6 +82,7 @@ SOLUTIONS["cse-1998-a-14"] = {
     "steps": [
         {"title": "Count the input patterns", "body": "A 4-bit select value takes $2^4 = 16$ different values, $0000$ to $1111$."},
         {"title": "One input per pattern", "body": "Each select value connects a different data input to the output, so the MUX has 16 data inputs and one output: a 16:1 MUX."},
+        {"title": "Match the option", "body": "Going the other way, a $16:1$ multiplexer needs $\\log_2 16 = 4$ select bits, which is what the question gives. The answer is option (C)."},
     ],
     "answer": {"value": "(C) 16 : 1 multiplexor", "choice": ["C"], "matchesKey": True},
     "optionAnalysis": [
@@ -384,6 +385,7 @@ SOLUTIONS["cse-2020-cs-19"] = {
     "steps": [
         {"title": "Inputs to name", "body": "32 registers → a 32:1 MUX (one per bit position if the registers are wide, all sharing the same selects)."},
         {"title": "Select lines", "body": "$2^k \\ge 32 \\Rightarrow k = \\log_2 32 = 5$."},
+        {"title": "Check that 4 is not enough", "body": "$4$ select lines can name only $2^4 = 16$ registers, which is less than $32$. So the minimum is $5$."},
     ],
     "answer": {"value": "**5** select lines", "number": 5, "matchesKey": True},
     "shortcut": "Select lines $= \\lceil \\log_2(\\text{number of sources}) \\rceil$; the register width only changes how many MUXes, not how many selects.",

@@ -1,0 +1,17 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Two orders, one tree",
+  "hint": "Change the order and play again. The steps differ. The finished tree does not.",
+  "rules": [
+    "S → AB",
+    "A → aA | a",
+    "B → bB | b"
+  ],
+  "orders": true,
+  "tries": [
+    "aabb",
+    "abb",
+    "aaab"
+  ]
+}

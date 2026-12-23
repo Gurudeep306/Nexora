@@ -1,0 +1,86 @@
+{
+ "kind": "product",
+ "title": "At least one fails",
+ "hint": "Both small machines are already swapped here. Press Or.",
+ "op": "or",
+ "machines": [
+  {
+   "name": "Odd number of a’s",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "e",
+    "accept": [
+     "o"
+    ],
+    "states": [
+     {
+      "id": "e",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "o",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "e": {
+      "a": "o",
+      "b": "e"
+     },
+     "o": {
+      "a": "e",
+      "b": "o"
+     }
+    }
+   }
+  },
+  {
+   "name": "Does not end in b",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "x"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "x",
+      "b": "y"
+     },
+     "y": {
+      "a": "x",
+      "b": "y"
+     }
+    }
+   }
+  }
+ ]
+}

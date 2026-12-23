@@ -1,0 +1,24 @@
+{
+  "kind": "decide",
+  "title": "One match, one common string",
+  "scene": "twin",
+  "tiles": [
+    [
+      "ba",
+      "b"
+    ],
+    [
+      "a",
+      "aa"
+    ]
+  ],
+  "orders": [
+    {
+      "name": "1, 2",
+      "seq": [
+        0,
+        1
+      ]
+    }
+  ]
+}

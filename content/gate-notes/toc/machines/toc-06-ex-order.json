@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "A is lost in the second test",
+  "hint": "Watch when A → b disappears.",
+  "grammars": [
+    {
+      "name": "Order matters",
+      "rules": [
+        "S → AB | a",
+        "A → b",
+        "B → bB"
+      ]
+    }
+  ],
+  "stages": [
+    "useless"
+  ]
+}

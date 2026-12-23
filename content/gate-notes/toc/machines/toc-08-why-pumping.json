@@ -1,0 +1,7 @@
+{
+ "kind": "matching",
+ "figure": "tree",
+ "title": "Why the lemma holds",
+ "hint": "R stands twice on one path. The part between the two R’s can be repeated or removed.",
+ "repeat": 2
+}
