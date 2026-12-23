@@ -48,10 +48,21 @@ export interface Built {
   auto: Record<Method, Automaton>
   bad: Record<Method, Conflict[]>
 }
+/** A variable that makes no string, if there is one: its LR(1) sets stay without lookaheads. */
+function endless(g: Grammar): string | undefined {
+  const ends = new Set(g.terminals)
+  for (let n = -1; n < ends.size; ) {
+    n = ends.size
+    for (const r of g.rules) if (r.rhs.every((s) => ends.has(s))) ends.add(r.lhs)
+  }
+  return g.vars.find((v) => !ends.has(v))
+}
 /** Every table of one grammar. */
 export function build(lines: string[]): Built {
   const g = readGrammar(lines)
   if (g.rules.length > 12) throw new Error('Use at most 12 rules.')
+  const idle = endless(g)
+  if (idle) throw new Error(`${idle} never becomes a string of tokens. Give it a rule that ends.`)
   const auto = Object.fromEntries((['lr0', 'slr', 'lalr', 'lr1'] as Method[]).map((m) => [m, automaton(g, m, 60)])) as Built['auto']
   return { g, auto, bad: Object.fromEntries(Object.entries(auto).map(([m, a]) => [m, conflicts(g, a)])) as Built['bad'] }
 }

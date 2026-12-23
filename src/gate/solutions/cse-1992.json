@@ -1176,7 +1176,8 @@
       "pitfalls": [
         "Thinking LALR has more states than SLR — that is canonical LR(1), not LALR."
       ],
-      "verification": "Classic grammar $S \\to L{=}R \\mid R,\\; L \\to {*}R \\mid id,\\; R \\to L$: SLR reduces $R \\to L$ on ‘=’ (conflict), LALR does not — the reduce/error entries differ while shifts match."
+      "verification": "Classic grammar $S \\to L{=}R \\mid R,\\; L \\to {*}R \\mid id,\\; R \\to L$: SLR reduces $R \\to L$ on ‘=’ (conflict), LALR does not — the reduce/error entries differ while shifts match.",
+      "shortcut": "Same states, same moves: goto and shift are equal. Only reduces can go away, and the empty place is an error entry. So A is false and B, C, D are true.\n\n- **Works when:** both tables have the LR(0) states, as SLR(1) and LALR(1) do.\n- **Fails when:** one table is canonical LR(1). It can have more states, and then the goto part differs too."
     },
     "cse-1992-a-2-xix": {
       "approach": "Recall the closure table for CFLs: union, concatenation and star are closed (grammar constructions); intersection and complement are not.",

@@ -3728,7 +3728,8 @@
       "pitfalls": [
         "Confusing the two conflict types: merging can introduce R-R conflicts only."
       ],
-      "verification": "Standard result (Dragon book §4.7); the core argument above."
+      "verification": "Standard result (Dragon book §4.7); the core argument above.",
+      "shortcut": "Ask which action needs the lookahead. Merging changes lookaheads, and a shift does not use them. So a shift-reduce conflict of LALR(1) was in LR(1) already: option B.\n\n- **Works when:** the conflict is shift-reduce and the step is LR(1) to LALR(1).\n- **Fails when:** the conflict is reduce-reduce. Merging can create that one, so “if and only if LR(1) has it” would be false."
     },
     "cse-2008-cs-56": {
       "approach": "In slow start the congestion window grows by one MSS per ACK, which doubles it every RTT — exponential growth.",

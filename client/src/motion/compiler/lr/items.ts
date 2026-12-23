@@ -193,6 +193,7 @@ const words = (c: { shift: boolean }) => (c.shift ? 'shift-reduce' : 'reduce-red
 /** The grid of one group of twins: a row per item, a column per set, the last one for the united set. */
 function laid(M: ReturnType<typeof motion>, b: Built, p: number[], filled: boolean) {
   const { g } = b
+  if (p.length > 3) throw new Error(`Here ${p.length} sets become one. Try a grammar where at most 3 do.`)
   clearStage(M)
   const sets = p.map((i) => gathered(b.auto.lr1.states[i]))
   const rows = sets[0]

@@ -3017,7 +3017,8 @@
           "reason": "Correct: all four statements are false."
         }
       ],
-      "verification": "Merged state: $X\\to c.X,\\ c/d/\\$$ etc.; actions are only shifts on c, d and goto on X."
+      "verification": "Merged state: $X\\to c.X,\\ c/d/\\$$ etc.; actions are only shifts on c, d and goto on X.",
+      "shortcut": "Look only for a dot at the end. There is none, so nothing is reduced and no conflict of any kind can appear: 2 and 3 are false. The items match, so the sets are merged: 1 and 4 are false. Option D.\n\n- **Works when:** no item of the two sets is finished.\n- **Fails when:** one is. With `X → d•` and `Y → d•` in both sets, crossed lookaheads give a reduce-reduce conflict, and 3 would be true."
     },
     "cse-2013-cs-41": {
       "approach": "Recall the decidability table: CFG emptiness is decidable; CFG universality is not; regularity of a TM language is not (Rice); DFA–NFA equivalence is decidable.",

@@ -740,7 +740,8 @@
           "reason": "DCFLs are exactly the languages of LR(1) grammars."
         }
       ],
-      "verification": "Classic example: $S\\to aAd\\mid bBd\\mid aBe\\mid bAe$, $A\\to c$, $B\\to c$ is LR(1) but its LALR(1) table has a reduce-reduce conflict on $c$."
+      "verification": "Classic example: $S\\to aAd\\mid bBd\\mid aBe\\mid bAe$, $A\\to c$, $B\\to c$ is LR(1) but its LALR(1) table has a reduce-reduce conflict on $c$.",
+      "shortcut": "Three options fall to one word each. A: merging **can** make a new reduce-reduce conflict. B: “only” the scanner is wrong, every phase may use the symbol table. C: data flow analysis serves optimisation. D is left.\n\n- **Works when:** each wrong option has one false claim that you can name.\n- **Fails when:** A says shift-reduce instead of reduce-reduce. Then A is true as well, because merging never creates that kind."
     },
     "cse-2022-cs-4": {
       "approach": "Check each claim on the smallest relations: a two-attribute schema, and $R(A,B,C)$ with $AB\\to C$, $C\\to B$ (all attributes prime but not BCNF).",

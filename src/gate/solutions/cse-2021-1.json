@@ -839,7 +839,8 @@
       "pitfalls": [
         "Thinking ambiguous grammars cannot be parsed at all — CYK handles every CFG."
       ],
-      "verification": "Standard textbook facts (Dragon book Ex. 4.48 grammar; CYK complexity)."
+      "verification": "Standard textbook facts (Dragon book Ex. 4.48 grammar; CYK complexity).",
+      "shortcut": "$S_1$: a table without conflicts gives each string one tree, and `S → L = R | R, L → *R | id, R → L` is unambiguous but not SLR(1). True. $S_2$: say “CYK”: $O(n^3)$ for every context-free grammar. True. Option C.\n\n- **Works when:** the claim goes from “has a clean table” to “unambiguous”.\n- **Fails when:** it is turned round. “Every unambiguous grammar is SLR(1)” is false, by the same grammar."
     },
     "cse-2021-1-cs-6": {
       "approach": "Concept tested: base conversion when the two bases (3 and 16) are not powers of a common number, so there is no grouping shortcut. Read $(210)_3$ into decimal by place values, then write the value in hex by repeated division.",
