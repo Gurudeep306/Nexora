@@ -60,6 +60,7 @@ const slips: PackSlips = {
     rush,
     enough: swap(s['exact-change'], ['\tif price == 0 {\n\t\treturn true\n\t}\n\tif i == len(notes) || price < 0 {', '\tif price <= 0 {\n\t\treturn true\n\t}\n\tif i == len(notes) {']),
     'small-first': swap(rush, ['\tpaid := canPay(notes, 0, price)', '\tslices.Sort(notes)\n\tpaid := canPay(notes, 0, price)'], ['import "fmt"', 'import (\n\t"fmt"\n\t"slices"\n)']),
+    neighbours: swap(s['exact-change'], ['\tif price == 0 {\n\t\treturn true\n\t}\n\tif i == len(notes) || price < 0 {\n\t\treturn false\n\t}\n\treturn canPay(notes, i+1, price-notes[i]) || canPay(notes, i+1, price)', '\tfor from := i; from < len(notes); from++ {\n\t\tsum := 0\n\t\tfor k := from; k < len(notes); k++ {\n\t\t\tsum += notes[k]\n\t\t\tif sum == price {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t}\n\treturn false']),
   },
 }
 export default slips

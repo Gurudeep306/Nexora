@@ -50,6 +50,7 @@ const slips: PackSlips = {
     rush,
     enough: swap(s['exact-change'], ['    if (price == 0) {\n        return true;\n    }\n    if (i == (int)notes.size() || price < 0) {', '    if (price <= 0) {\n        return true;\n    }\n    if (i == (int)notes.size()) {']),
     'small-first': swap(rush, ['    bool paid = can_pay(notes, 0, price);', '    std::sort(notes.begin(), notes.end());\n    bool paid = can_pay(notes, 0, price);'], ['#include <iostream>', '#include <algorithm>\n#include <iostream>']),
+    neighbours: swap(s['exact-change'], ['    if (price == 0) {\n        return true;\n    }\n    if (i == (int)notes.size() || price < 0) {\n        return false;\n    }\n    return can_pay(notes, i + 1, price - notes[i]) || can_pay(notes, i + 1, price);', '    for (int from = i; from < (int)notes.size(); from++) {\n        int sum = 0;\n        for (int k = from; k < (int)notes.size(); k++) {\n            sum += notes[k];\n            if (sum == price) {\n                return true;\n            }\n        }\n    }\n    return false;']),
   },
 }
 export default slips

@@ -53,6 +53,7 @@ const slips: PackSlips = {
     rush,
     enough: swap(s['exact-change'], ['        if (price == 0) {\n            return true;\n        }\n        if (i == notes.size() || price < 0) {', '        if (price <= 0) {\n            return true;\n        }\n        if (i == notes.size()) {']),
     'small-first': swap(rush, ['        boolean paid = canPay(notes, 0, price);', '        Collections.sort(notes);\n        boolean paid = canPay(notes, 0, price);'], ['import java.util.ArrayList;', 'import java.util.ArrayList;\nimport java.util.Collections;']),
+    neighbours: swap(s['exact-change'], ['        if (price == 0) {\n            return true;\n        }\n        if (i == notes.size() || price < 0) {\n            return false;\n        }\n        return canPay(notes, i + 1, price - notes.get(i)) || canPay(notes, i + 1, price);', '        for (int from = i; from < notes.size(); from++) {\n            int sum = 0;\n            for (int k = from; k < notes.size(); k++) {\n                sum += notes.get(k);\n                if (sum == price) {\n                    return true;\n                }\n            }\n        }\n        return false;']),
   },
 }
 export default slips

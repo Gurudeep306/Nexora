@@ -47,6 +47,7 @@ const slips: PackSlips = {
     rush,
     enough: swap(s['exact-change'], ['    if price == 0 {\n        return true;\n    }\n    if i == notes.len() || price < 0 {', '    if price <= 0 {\n        return true;\n    }\n    if i == notes.len() {']),
     'small-first': swap(rush, ['    let paid = can_pay(&notes, 0, price);', '    notes.sort();\n    let paid = can_pay(&notes, 0, price);'], ['let notes: ', 'let mut notes: ']),
+    neighbours: swap(s['exact-change'], ['    if price == 0 {\n        return true;\n    }\n    if i == notes.len() || price < 0 {\n        return false;\n    }\n    can_pay(notes, i + 1, price - notes[i]) || can_pay(notes, i + 1, price)', '    for from in i..notes.len() {\n        let mut sum = 0;\n        for &note in &notes[from..] {\n            sum += note;\n            if sum == price {\n                return true;\n            }\n        }\n    }\n    false']),
   },
 }
 export default slips
