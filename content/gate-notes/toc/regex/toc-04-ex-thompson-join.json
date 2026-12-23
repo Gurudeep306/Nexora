@@ -1,0 +1,10 @@
+{
+  "title": "Join, then choose",
+  "kind": "thompson",
+  "expr": "a(b+a)",
+  "tries": [
+    "ab",
+    "aa",
+    "ba"
+  ]
+}

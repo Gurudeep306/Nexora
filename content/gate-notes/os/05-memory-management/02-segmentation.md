@@ -700,7 +700,7 @@ Which statement is true: (i) overlaying runs a program longer than the computer'
 :::
 
 :::answer
-(i) — overlaying is used to run a program longer than the address space of the computer (GATE 1994 option B; see the errata note: the stored key C has a missing word in the source and is false read with "address space").
+(i) — overlaying is used to run a program longer than the address space of the computer (GATE 1994 option B; option C, sometimes given as the answer, is missing a word in the source and is false when read with "address space").
 :::
 ::::
 

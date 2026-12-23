@@ -505,6 +505,7 @@ SOLUTIONS["cse-1994-a-27-a-i"] = {
     "steps": [
         {"title": "Substitute", "body": "$A * A = A \\cdot A + \\bar{A} \\cdot \\bar{A} = A + \\bar{A}$ (idempotence)."},
         {"title": "Simplify", "body": "$A + \\bar{A} = 1$ (complement law). Equivalently, XNOR of equal inputs is always 1."},
+        {"title": "Check both values", "body": "$A = 0$: $0 \\cdot 0 + 1 \\cdot 1 = 1$. $A = 1$: $1 \\cdot 1 + 0 \\cdot 0 = 1$. The blank is $1$."},
     ],
     "answer": {"value": "$A * A = 1$", "matchesKey": True},
     "shortcut": "XNOR is equality, and $A$ always equals $A$.",
@@ -615,6 +616,7 @@ SOLUTIONS["cse-2010-cs-6"] = {
     "steps": [
         {"title": "Patterns", "body": "| Term | Pattern ($PQR$) | Rows | Minterms |\n|---|---|---|---|\n| $PQ$ | $11-$ | 110, 111 | 6, 7 |\n| $Q\\overline{R}$ | $-10$ | 010, 110 | 2, 6 |\n| $P\\overline{R}$ | $1-0$ | 100, 110 | 4, 6 |"},
         {"title": "Union", "body": "$\\{6, 7\\} \\cup \\{2, 6\\} \\cup \\{4, 6\\} = \\{2, 4, 6, 7\\}$: $f = m_2 + m_4 + m_6 + m_7$."},
+        {"title": "Match the option", "body": "The list $m_2 + m_4 + m_6 + m_7$ is option (A). Quick check: $m_0$ ($000$) makes all three terms $0$, so options B and C, which contain $m_0$, are out. $m_3$ ($011$) also gives $0$, so D is out."},
     ],
     "answer": {"value": "(A) $m_2 + m_4 + m_6 + m_7$", "choice": ["A"], "matchesKey": True},
     "optionAnalysis": [

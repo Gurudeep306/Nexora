@@ -1,0 +1,35 @@
+{
+  "kind": "decide",
+  "title": "Five tiles to close",
+  "scene": "dominoes",
+  "sets": [
+    {
+      "name": "Tiles",
+      "tiles": [
+        [
+          "a",
+          "ab"
+        ],
+        [
+          "b",
+          "ca"
+        ],
+        [
+          "ca",
+          "a"
+        ],
+        [
+          "abc",
+          "c"
+        ]
+      ],
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "kind": "pushdown",
+ "title": "At most needs no guess",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbᵐ with n ≥ 1, m ≤ 3n",
+   "tries": [
+    "ab",
+    "abbb",
+    "abbbb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "r"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "q",
+     "r"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "q",
+      "XXXZ"
+     ],
+     [
+      "q",
+      "a",
+      "X",
+      "q",
+      "XXXX"
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "b",
+      "X",
+      "r",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

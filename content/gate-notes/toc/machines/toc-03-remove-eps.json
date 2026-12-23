@@ -1,0 +1,93 @@
+{
+ "kind": "remove-eps",
+ "title": "Take the ε-arrows out",
+ "hint": "Same states before and after. Each row says where one symbol can lead.",
+ "machines": [
+  {
+   "name": "One free move",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "r"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.5,
+       0
+      ]
+     },
+     {
+      "id": "r",
+      "at": [
+       0.75,
+       1.25
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": "q"
+     },
+     "q": {
+      "b": "q",
+      "ε": "r"
+     },
+     "r": {
+      "b": "p"
+     }
+    }
+   }
+  },
+  {
+   "name": "a*b*",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.5,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": "p",
+      "ε": "q"
+     },
+     "q": {
+      "b": "q"
+     }
+    }
+   }
+  }
+ ]
+}

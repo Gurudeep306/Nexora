@@ -1,0 +1,6 @@
+{
+  "title": "Any a, or the first a",
+  "kind": "compare",
+  "left": "(a+b)*a(a+b)*",
+  "right": "b*a(a+b)*"
+}

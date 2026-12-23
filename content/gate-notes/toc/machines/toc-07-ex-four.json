@@ -1,0 +1,108 @@
+{
+ "kind": "pushdown",
+ "title": "Four blocks, one equation",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁱbʲcᵏdˡ with i + j = k + l",
+   "tries": [
+    "abcd",
+    "aabccc",
+    "abbcd"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "r"
+     },
+     {
+      "id": "s"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "",
+      "q",
+      "X"
+     ],
+     [
+      "q",
+      "",
+      "",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "c",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "",
+      "",
+      "s",
+      ""
+     ],
+     [
+      "s",
+      "d",
+      "X",
+      "s",
+      ""
+     ],
+     [
+      "s",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Write the expression yourself",
+  "kind": "ask",
+  "ask": "Write an expression for the language of this machine. A missing arrow is a dead state.",
+  "answer": "expression",
+  "target": "a(a+ba)*",
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "states": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          1.5,
+          0
+        ]
+      }
+    ],
+    "start": "A",
+    "accept": [
+      "B"
+    ],
+    "delta": {
+      "A": {
+        "a": "B"
+      },
+      "B": {
+        "a": "B",
+        "b": "A"
+      }
+    }
+  },
+  "tip": "From B, what are the two ways to come back to B?"
+}

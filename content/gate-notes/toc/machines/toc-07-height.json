@@ -1,0 +1,229 @@
+{
+ "kind": "pushdown",
+ "title": "The shape names the language",
+ "hint": "Up for a push, down for a pop. Look at the slopes and at where the line touches zero.",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "height",
+ "picks": [
+  {
+   "name": "One hill",
+   "says": "aⁿbⁿ with n ≥ 1",
+   "tries": [
+    "aaabbb",
+    "aabbb",
+    "aaabb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store one X for each a"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "Z",
+      "push",
+      "XZ"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Steep hill",
+   "says": "aⁿb²ⁿ with n ≥ 1",
+   "tries": [
+    "aabbbb",
+    "aabb",
+    "abbb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store two X’s for each a"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "Z",
+      "push",
+      "XXZ"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XXX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Many hills",
+   "says": "blocks aⁿbⁿ one after another, each with its own n",
+   "tries": [
+    "aabbab",
+    "ababab",
+    "aabab",
+    ""
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "home",
+      "means": "every a so far is matched"
+     },
+     {
+      "id": "push",
+      "means": "store one X for each a"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     }
+    ],
+    "start": "home",
+    "bottom": "Z",
+    "accept": [
+     "home"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "home",
+      "a",
+      "Z",
+      "push",
+      "XZ"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "home",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

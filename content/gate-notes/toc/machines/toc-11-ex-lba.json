@@ -1,0 +1,11 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "decidable",
+  "rows": [
+    "membership",
+    "emptiness"
+  ],
+  "title": "One word, or all words",
+  "hint": "Look at the LBA column."
+}

@@ -5,6 +5,7 @@
   company and like it. On a phone: one column with Apply fixed at the bottom.
   The page publishes JobPosting structured data with the official apply link.
 */
+import { PageWait } from '@/components/page/Loading'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ErrorRow } from '@/components/page/ErrorRow'
@@ -164,6 +165,7 @@ export default function JobPage() {
     const card = cardOf(id)
     return (
       <div className="jbx jo" aria-busy="true">
+        <PageWait label="Loading the job" />
         {steps}
         {card ? (
           <header className="jo-hero">

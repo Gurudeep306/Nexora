@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "The front and the back grow alone",
+  "hint": "Type cab and see where it stops.",
+  "rules": [
+    "S → abS | Sba | c"
+  ],
+  "tries": [
+    "abcbaba",
+    "abc",
+    "ababcab"
+  ],
+  "max": 8
+}

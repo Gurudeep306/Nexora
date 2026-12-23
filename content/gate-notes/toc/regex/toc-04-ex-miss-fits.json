@@ -1,0 +1,13 @@
+{
+  "title": "Cut it into the blocks",
+  "kind": "expression",
+  "expr": "(10+11)*1",
+  "tabs": [
+    "match"
+  ],
+  "tries": [
+    "10111",
+    "101101",
+    "1111"
+  ]
+}

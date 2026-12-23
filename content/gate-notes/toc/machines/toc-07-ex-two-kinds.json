@@ -1,0 +1,78 @@
+{
+ "kind": "pushdown",
+ "title": "Two kinds of brackets",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "balanced ( ) and [ ]",
+   "tries": [
+    "([])[]",
+    "([)]",
+    "[()"
+   ],
+   "machine": {
+    "alphabet": [
+     "(",
+     ")",
+     "[",
+     "]"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "(",
+      "",
+      "p",
+      "("
+     ],
+     [
+      "p",
+      "[",
+      "",
+      "p",
+      "["
+     ],
+     [
+      "p",
+      ")",
+      "(",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "]",
+      "[",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

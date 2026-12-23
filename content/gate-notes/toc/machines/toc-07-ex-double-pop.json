@@ -1,0 +1,82 @@
+{
+ "kind": "pushdown",
+ "title": "One b takes two",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "height",
+ "picks": [
+  {
+   "says": "a²ᵐbᵐ with m ≥ 1",
+   "tries": [
+    "aab",
+    "aaaabb",
+    "aaab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "h"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "b",
+      "X",
+      "h",
+      ""
+     ],
+     [
+      "h",
+      "",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "h",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

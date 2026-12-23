@@ -107,45 +107,49 @@
         if (meta && typeof color === 'string') meta.setAttribute('content', color);
       })();
     </script>
+    <!-- The opening screen (docs/ui/loading.md): the mark writing itself, N then G,
+         ending on the vermilion full stop, over a line that keeps moving. It needs no
+         script, so it plays while the app downloads. The app draws the same screen
+         (components/page/BootScreen.tsx) until it knows who is here; --boot-at says how
+         long this one has been playing, so the hand-over cannot be seen. -->
+    <style>
+      .boot { position: fixed; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 16px; background: #f5f4f1; color: #151922; font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; }
+      [data-mode='dark'] .boot { background: #0d0e12; color: #e8e9ec; }
+      .boot svg { width: 56px; height: 56px; overflow: visible; }
+      .boot path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
+      .boot .bn { animation: boot-n 2.4s cubic-bezier(0.65, 0, 0.35, 1) var(--boot-at, 0s) infinite; }
+      .boot .bg { animation: boot-g 2.4s cubic-bezier(0.65, 0, 0.35, 1) var(--boot-at, 0s) infinite; }
+      .boot circle { fill: #ce2c1d; transform-origin: 21.4px 17.4px; animation: boot-dot 2.4s ease var(--boot-at, 0s) infinite; }
+      [data-mode='dark'] .boot circle { fill: #f75f4c; }
+      .boot .bl { position: relative; overflow: hidden; width: 112px; height: 3px; border-radius: 2px; background: color-mix(in srgb, currentColor 14%, transparent); }
+      .boot .bl::after { content: ''; position: absolute; inset: 0; width: 40%; border-radius: inherit; background: currentColor; animation: boot-line 1.3s cubic-bezier(0.45, 0, 0.55, 1) var(--boot-at, 0s) infinite; }
+      .boot .bw { display: grid; min-height: 84px; align-content: start; justify-items: center; gap: 10px; }
+      .boot .bw > * { opacity: 0; visibility: hidden; animation: boot-show .3s ease forwards; }
+      .boot .b1 { animation-delay: calc(1s + var(--boot-at, 0s)); }
+      .boot .b2 { animation-delay: calc(8s + var(--boot-at, 0s)); }
+      .boot .b3 { animation-delay: calc(15s + var(--boot-at, 0s)); color: inherit; text-underline-offset: 3px; padding: 8px; }
+      @keyframes boot-n { 0% { stroke-dashoffset: 1.05; } 25% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+      @keyframes boot-g { 0%, 30% { stroke-dashoffset: 1.05; } 60% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+      @keyframes boot-dot { 0%, 58% { transform: scale(0); } 66% { transform: scale(1.35); } 72%, 80% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1); opacity: 0; } }
+      @keyframes boot-line { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @keyframes boot-breathe { 50% { opacity: .35; } }
+      @keyframes boot-show { to { opacity: 1; visibility: visible; } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot path, .boot circle { animation: none; stroke-dashoffset: 0; transform: none; }
+        .boot .bl::after { width: 100%; animation: boot-breathe 2s ease-in-out infinite; }
+      }
+    </style>
   </head>
   <body>
     <div id="root">
-      <!-- Shown until the app renders (React replaces it): the mark writing
-           itself, N then G, ending on the vermilion full stop; light or dark. -->
-      <style>
-        .boot { position: fixed; inset: 0; display: grid; place-items: center; background: #f0eee6; color: #141413; }
-        [data-mode='dark'] .boot { background: #1a1917; color: #f0eee6; }
-        .boot svg { width: 64px; height: 64px; overflow: visible; }
-        .boot path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
-        .boot .bn { animation: boot-n 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-        .boot .bg { animation: boot-g 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-        .boot circle { fill: #ce2c1d; transform-origin: 21.4px 17.4px; animation: boot-dot 2.4s ease infinite; }
-        @keyframes boot-n { 0% { stroke-dashoffset: 1.05; } 25% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-        @keyframes boot-g { 0%, 30% { stroke-dashoffset: 1.05; } 60% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-        @keyframes boot-dot { 0%, 58% { transform: scale(0); } 66% { transform: scale(1.35); } 72%, 80% { transform: scale(1); opacity: 1; } 95%, 100% { transform: scale(1); opacity: 0; } }
-        /* Nexora Ink: blue-black ink on paper, the vermilion stop (docs/redesign/01 §4.4). */
-        [data-ui='ink'] .boot { background: #f9fafb; color: #151922; }
-        [data-ui='ink'][data-mode='dark'] .boot { background: #0d0e12; color: #e8e9ec; }
-        [data-mode='dark'] .boot circle { fill: #f75f4c; }
-        /* Under Ink the mark writes once at 48 px (N 0-380 ms, G 380-820, the stop
-           820-980) and stays still; only a load slower than 2.4 s starts the loop
-           and says "Loading" (docs/redesign/05 A2). */
-        .boot-wait { display: none; }
-        [data-ui='ink'] .boot svg { width: 48px; height: 48px; }
-        [data-ui='ink'] .boot .bn { animation: boot-w .38s cubic-bezier(0.65, 0, 0.35, 1) both, boot-n 2.4s cubic-bezier(0.65, 0, 0.35, 1) 3s infinite; }
-        [data-ui='ink'] .boot .bg { animation: boot-w .44s cubic-bezier(0.65, 0, 0.35, 1) .38s both, boot-g 2.4s cubic-bezier(0.65, 0, 0.35, 1) 3s infinite; }
-        [data-ui='ink'] .boot circle { animation: boot-s .16s ease-out .82s both, boot-dot 2.4s ease 3s infinite; }
-        [data-ui='ink'] .boot-wait { display: block; position: absolute; top: calc(50% + 40px); left: 0; right: 0; text-align: center; font: 14px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; opacity: 0; animation: boot-f .3s ease 2.4s forwards; }
-        @keyframes boot-w { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
-        @keyframes boot-s { from { transform: scale(0); } to { transform: scale(1); } }
-        @keyframes boot-f { to { opacity: 0.7; } }
-        @media (prefers-reduced-motion: reduce) { .boot path, .boot circle, [data-ui='ink'] .boot path, [data-ui='ink'] .boot circle { animation: none; stroke-dashoffset: 0; transform: none; } }
-      </style>
+      <!-- Shown until the app renders (React replaces it with the same screen). -->
       <div class="boot" role="status" aria-label="Loading NexoraGuru">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path class="bn" pathLength="1" d="M6.6 25.4V6.9L16.1 25.4"/><path class="bg" pathLength="1" d="M26 11.2C25.2 8.4 22.9 6.9 20.2 6.9H16.1V25.4H21.2C24.2 25.4 26 23.5 26 20.7V17.4H21.4"/><circle cx="21.4" cy="17.4" r="2.1"/></svg>
-        <span class="boot-wait" aria-hidden="true">Loading…</span>
+        <span class="bl" aria-hidden="true"></span>
+        <span class="bw"><span class="b1">Loading…</span><span class="b2">Taking longer than usual. Your connection may be slow.</span><a class="b3" href="">Reload the page</a></span>
       </div>
     </div>
+    <script>window.__nxBootAt = performance.now();</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

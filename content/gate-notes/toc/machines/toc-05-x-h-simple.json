@@ -1,0 +1,75 @@
+{
+  "title": "After the replacement: (001)*",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "001",
+    "001001",
+    "0011"
+  ],
+  "machine": {
+    "alphabet": [
+      "0",
+      "1"
+    ],
+    "start": "e",
+    "accept": [
+      "e"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "0",
+        "label": "0",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "1",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "00",
+        "label": "00",
+        "at": [
+          1.5,
+          1.4
+        ]
+      }
+    ],
+    "delta": {
+      "0": {
+        "0": "00",
+        "1": "1"
+      },
+      "1": {
+        "0": "1",
+        "1": "1"
+      },
+      "e": {
+        "0": "0",
+        "1": "1"
+      },
+      "00": {
+        "0": "1",
+        "1": "e"
+      }
+    }
+  }
+}
