@@ -78,7 +78,7 @@ export const questions2: Question[] = [
   {
     id: 'mst-q-par-ask', topic, page: 'connectivity', kind: 'mcq', difficulty: 'medium',
     title: 'Does it fit?',
-    prompt: 'Known so far: p0 differs from the root p6 (parity 1), and p6 is the root. The next statement is "bits 1 … 6 hold an even number of 1s". What happens?',
+    prompt: 'Known so far: p0 is the root of its group and p6 hangs under it with parity 1 (they differ). The next statement is "bits 1 … 6 hold an even number of 1s". What happens?',
     options: ['Contradiction: it says p0 = p6, but they are known to differ; the answer is 5', 'It fits: p0 and p6 are equal', 'It adds a new relation', 'It cannot be checked: p0 and p6 are in different groups'],
     answer: 0,
     explain: '"1 … 6 even" means p0 and p6 are equal. The earlier statements force p0 xor p6 = 1. So the first 5 statements fit together and the sixth breaks them.',

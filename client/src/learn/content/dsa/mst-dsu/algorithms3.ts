@@ -179,7 +179,7 @@ function add(a, b, w)                     // prefix[a−1] xor prefix[b] = w
   if rx = ry
     if par[x] xor par[y] ≠ w: return false   // @lie
     return true                           // @check
-  p[rx] ← ry; par[rx] ← par[x] xor par[y] xor w   // @join
+  p[ry] ← rx; par[ry] ← par[x] xor par[y] xor w   // @join
   return true
 k ← 0; while k < m and add(statement k): k++   // @done`,
     cpp: `for (int i = 0; i <= n; i++) { p[i] = i; par[i] = 0; }   // @start
@@ -195,7 +195,7 @@ bool add(int a, int b, int w) {
         if ((par[x] ^ par[y]) != w) return false;    // @lie
         return true;                                 // @check
     }
-    p[rx] = ry; par[rx] = par[x] ^ par[y] ^ w;       // @join
+    p[ry] = rx; par[ry] = par[x] ^ par[y] ^ w;       // @join
     return true;
 }
 int k = 0;
@@ -213,7 +213,7 @@ boolean add(int a, int b, int w) {
         if ((par[x] ^ par[y]) != w) return false;    // @lie
         return true;                                 // @check
     }
-    p[rx] = ry; par[rx] = par[x] ^ par[y] ^ w;       // @join
+    p[ry] = rx; par[ry] = par[x] ^ par[y] ^ w;       // @join
     return true;
 }
 int k = 0;
@@ -235,8 +235,8 @@ def add(a, b, w):
         if par[x] ^ par[y] != w:
             return False             # @lie
         return True                  # @check
-    p[rx] = ry
-    par[rx] = par[x] ^ par[y] ^ w    # @join
+    p[ry] = rx
+    par[ry] = par[x] ^ par[y] ^ w    # @join
     return True
 
 k = 0
@@ -255,7 +255,7 @@ function add(a, b, w) {
     if ((par[x] ^ par[y]) !== w) return false;   // @lie
     return true;                                 // @check
   }
-  p[rx] = ry; par[rx] = par[x] ^ par[y] ^ w;     // @join
+  p[ry] = rx; par[ry] = par[x] ^ par[y] ^ w;     // @join
   return true;
 }
 let k = 0;
@@ -273,7 +273,7 @@ int add(int a, int b, int w) {
         if ((par[x] ^ par[y]) != w) return 0;        // @lie
         return 1;                                    // @check
     }
-    p[rx] = ry; par[rx] = par[x] ^ par[y] ^ w;       // @join
+    p[ry] = rx; par[ry] = par[x] ^ par[y] ^ w;       // @join
     return 1;
 }
 int k = 0;
@@ -332,13 +332,13 @@ while (k < m && add(A[k], B[k], Wd[k])) k++;         // @done`,
           t.step('check', `Same group: ${x} xor ${y} = ${got}, exactly what "${say}" says. Consistent, nothing new learned.`, { says: say, k: k + 1 })
           continue
         }
-        F.parent[rx] = ry
-        par[rx] = par[x] ^ par[y] ^ w
+        F.parent[ry] = rx
+        par[ry] = par[x] ^ par[y] ^ w
         F.rebuild()
         badges()
         F.clear()
-        F.role(rx, 'new').up(rx, 'active')
-        t.step('join', `New relation: hang ${rx} under ${ry} with par[${rx}] = ${par[x]} xor ${par[y]} xor ${w} = ${par[rx]}. That one choice makes "${say}" true and keeps every older relation.`, { says: say, k: k + 1 })
+        F.role(ry, 'new').up(ry, 'active')
+        t.step('join', `New relation: hang ${ry} under ${rx} with par[${ry}] = ${par[x]} xor ${par[y]} xor ${w} = ${par[ry]}. That one choice makes "${say}" true and keeps every older relation.`, { says: say, k: k + 1 })
       }
       F.clear()
       t.step('done', `All ${st.length} statements fit together: the answer is ${st.length}.`, { says: '–', k: st.length })
