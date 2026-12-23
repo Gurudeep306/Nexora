@@ -1,0 +1,155 @@
+{
+ "kind": "pushdown",
+ "title": "Your turn: no guessing allowed",
+ "show": "fill",
+ "ask": "Finish a deterministic machine for all strings with as many a’s as b’s, in any order. It accepts in the state equal.",
+ "help": "The stack holds only the letters that are ahead. The other letter cancels one.",
+ "upto": 10,
+ "deterministic": true,
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "states": [
+   {
+    "id": "equal",
+    "means": "as many a’s as b’s so far"
+   },
+   {
+    "id": "off",
+    "means": "the stack holds the letters that are ahead"
+   }
+  ],
+  "start": "equal",
+  "bottom": "Z",
+  "accept": [
+   "equal"
+  ],
+  "by": "final",
+  "moves": [
+   [
+    "equal",
+    "a",
+    "Z",
+    "off",
+    "AZ"
+   ],
+   [
+    "equal",
+    "b",
+    "Z",
+    "off",
+    "BZ"
+   ]
+  ]
+ },
+ "slots": [
+  {
+   "at": [
+    "off",
+    "a",
+    "A"
+   ],
+   "options": [
+    {
+     "to": "off",
+     "push": ""
+    },
+    {
+     "to": "off",
+     "push": "AA"
+    },
+    {
+     "to": "off",
+     "push": "BA"
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "off",
+    "a",
+    "B"
+   ],
+   "options": [
+    {
+     "to": "off",
+     "push": "AB"
+    },
+    {
+     "to": "off",
+     "push": "BB"
+    },
+    {
+     "to": "off",
+     "push": ""
+    }
+   ],
+   "right": 2
+  },
+  {
+   "at": [
+    "off",
+    "b",
+    "A"
+   ],
+   "options": [
+    {
+     "to": "off",
+     "push": "BA"
+    },
+    {
+     "to": "off",
+     "push": ""
+    },
+    {
+     "to": "off",
+     "push": "AA"
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "off",
+    "b",
+    "B"
+   ],
+   "options": [
+    {
+     "to": "off",
+     "push": "BB"
+    },
+    {
+     "to": "off",
+     "push": ""
+    },
+    {
+     "to": "off",
+     "push": "AB"
+    }
+   ],
+   "right": 0
+  },
+  {
+   "at": [
+    "off",
+    "",
+    "Z"
+   ],
+   "options": [
+    {
+     "to": "off",
+     "push": ""
+    },
+    {
+     "to": "equal",
+     "push": "Z"
+    }
+   ],
+   "right": 1
+  }
+ ]
+}

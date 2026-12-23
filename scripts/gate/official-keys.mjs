@@ -9,8 +9,15 @@
         stored as <paper>-<cs|da>-(n − 10), as in the bank.
     node scripts/gate/official-keys.mjs check
         every stored key against the bank: type, answer (MSQ as a set,
-        NAT as a range) and marks. Exit 1 on any difference. tests/gate-render.test.js
-        runs the same check.
+        NAT as a range, alternatives joined by " or ") and marks. Exit 1 on any
+        difference. tests/gate-render.test.js runs the same check.
+    node scripts/gate/official-keys.mjs sync
+        marks every question whose answer an official key confirms with
+        answerSource "official" (the page then says "Matches the official key"),
+        and takes that mark off papers older than the published keys (2011).
+
+  Keys before 2026 were read from older layouts: their rows are { id, key },
+  with the bank's own question id and no type or marks.
 
   Where to find keys: the GATE site of each year (e.g.
   https://gate2026.iitg.ac.in/QPs-answer-keys.html). Correct a difference
@@ -35,25 +42,32 @@ export function parseKeyText(text) {
 }
 
 const sectionOf = (paper) => (paper.startsWith('da-') ? 'da' : 'cs')
-export const idOf = (paper, row) => (row.section === 'GA' ? `${paper}-ga-${row.no}` : `${paper}-${sectionOf(paper)}-${row.no - 10}`)
+export const idOf = (paper, row) => row.id ?? (row.section === 'GA' ? `${paper}-ga-${row.no}` : `${paper}-${sectionOf(paper)}-${row.no - 10}`)
 
 const range = (s) => {
-  const m = String(s).match(/(-?[\d.]+)\s*to\s*(-?[\d.]+)/i)
+  const m = String(s).match(/(-?[\d.]+)\s*(?:to|:)\s*(-?[\d.]+)/i)
   return m ? [Number(m[1]), Number(m[2])] : [Number(s), Number(s)]
 }
 const letters = (s) => String(s).toUpperCase().split(/[;,\s]+/).filter(Boolean).sort().join(';')
 
-/** Whether the bank's question agrees with an official key row. */
-export function agrees(q, row) {
-  if (!q || q.type !== row.type) return false
-  if (/^MTA$/i.test(row.key)) return /^\s*MTA\s*$/i.test(String(q.answer))
-  if (row.type === 'NAT') {
-    const [a1, a2] = range(q.answer)
-    const [b1, b2] = range(row.key)
+const alternatives = (s) => (Array.isArray(s) ? [s.join(';')] : String(s).split(/\s+or\s+/i))
+
+function sameKey(type, a, b) {
+  if (type === 'NAT') {
+    const [a1, a2] = range(a)
+    const [b1, b2] = range(b)
     return Math.abs(a1 - b1) < 1e-9 && Math.abs(a2 - b2) < 1e-9
   }
-  if (row.type === 'MSQ') return letters(q.answer) === letters(row.key)
-  return String(q.answer).trim().toUpperCase() === row.key.toUpperCase()
+  return letters(a) === letters(b)
+}
+
+/** Whether the bank's question agrees with an official key row. */
+export function agrees(q, row) {
+  if (!q || (row.type && q.type !== row.type)) return false
+  if (/^MTA$/i.test(row.key)) return /^\s*MTA\s*$/i.test(String(q.answer))
+  const mine = alternatives(q.answer)
+  const official = alternatives(row.key)
+  return mine.length === official.length && official.every((k) => mine.some((m) => sameKey(q.type, m, k)))
 }
 
 /** Every difference between the stored official keys and the bank. */
@@ -67,11 +81,36 @@ export function checkAll() {
     for (const row of rows) {
       const id = idOf(paper, row)
       const q = byId.get(id)
-      if (!agrees(q, row)) out.push(`${id}: bank ${q ? `${q.type} ${JSON.stringify(q.answer)}` : 'missing'}, official ${row.type} ${row.key}`)
-      else if (q.marks !== row.marks) out.push(`${id}: bank ${q.marks} marks, official ${row.marks}`)
+      if (!agrees(q, row)) out.push(`${id}: bank ${q ? `${q.type} ${JSON.stringify(q.answer)}` : 'missing'}, official ${row.type ?? ''} ${row.key}`)
+      else if (row.marks != null && q.marks !== row.marks) out.push(`${id}: bank ${q.marks} marks, official ${row.marks}`)
     }
   }
   return out
+}
+
+/** Marks the questions an official key confirms (answerSource). Returns how many changed. */
+export function syncSources() {
+  const file = path.join(ROOT, 'src', 'gate', 'questions.json')
+  const bank = JSON.parse(fs.readFileSync(file, 'utf8'))
+  const byId = new Map(bank.questions.map((q) => [q.id, q]))
+  let changed = 0
+  for (const f of fs.readdirSync(DIR).filter((f) => f.endsWith('.json'))) {
+    const { paper, rows } = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))
+    for (const row of rows) {
+      const q = byId.get(idOf(paper, row))
+      if (!agrees(q, row) || q.answerSource === 'official') continue
+      q.answerSource = 'official'
+      changed++
+    }
+  }
+  // GATE published no answer keys before 2011, so nothing older can match one.
+  for (const q of bank.questions) {
+    if (q.year >= 2011 || q.answerSource !== 'official') continue
+    q.answerSource = 'solved'
+    changed++
+  }
+  if (changed) fs.writeFileSync(file, JSON.stringify(bank, null, 2))
+  return changed
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -91,5 +130,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     for (const d of diffs) console.log(d)
     console.log(diffs.length ? `\n${diffs.length} difference(s).` : 'Every stored official key matches the bank.')
     process.exitCode = diffs.length ? 1 : 0
-  } else console.log('usage: official-keys.mjs import <pdf> <paperId> --source <url> | check')
+  } else if (cmd === 'sync') {
+    console.log(`${syncSources()} question(s) updated.`)
+  } else console.log('usage: official-keys.mjs import <pdf> <paperId> --source <url> | check | sync')
 }

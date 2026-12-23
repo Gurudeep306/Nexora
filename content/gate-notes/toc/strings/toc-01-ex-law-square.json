@@ -1,0 +1,20 @@
+{
+  "title": "(M ∪ N) joined with itself",
+  "hint": "Here L is M ∪ N. Count the four products on the right.",
+  "kind": "laws",
+  "laws": [
+    "overUnion"
+  ],
+  "sets": {
+    "L": [
+      "a",
+      "b"
+    ],
+    "M": [
+      "a"
+    ],
+    "N": [
+      "b"
+    ]
+  }
+}

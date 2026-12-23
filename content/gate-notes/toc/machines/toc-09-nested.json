@@ -1,0 +1,27 @@
+{
+  "kind": "turing",
+  "show": "counters",
+  "title": "One counter follows the nesting",
+  "hint": "( stands for the start of a comment, ) for its end.",
+  "machine": {
+    "input": ["(", ")"],
+    "counters": ["open comments"],
+    "start": "S",
+    "accept": ["S"],
+    "rules": {
+      "S": {
+        "(": [
+          "S",
+          [1],
+          "One level deeper."
+        ],
+        ")": [
+          "S",
+          [-1],
+          "Close the comment that was opened last."
+        ]
+      }
+    }
+  },
+  "tries": ["(()())", "(()"]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "revision",
+  "show": "path",
+  "title": "Nested or crossing",
+  "hint": "The stack gives back what came last.",
+  "cases": [
+    "nested",
+    "crossing"
+  ]
+}

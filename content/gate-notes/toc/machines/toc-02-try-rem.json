@@ -1,0 +1,13 @@
+{
+ "title": "Build it yourself: remainders",
+ "tabs": [],
+ "family": {
+  "kind": "divisible",
+  "n": 3,
+  "r": 1
+ },
+ "challenge": {
+  "ask": "Build a DFA for binary numbers that leave remainder 1 on division by 3. The empty string counts as 0.",
+  "hint": "From remainder r, reading bit b leads to (2r + b) mod 3."
+ }
+}

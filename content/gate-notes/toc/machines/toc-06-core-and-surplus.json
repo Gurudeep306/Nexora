@@ -1,0 +1,25 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "First the matched core, then the extra",
+  "hint": "Once A or B is chosen, the other side can never catch up.",
+  "rules": [
+    "S → aSb | A | B",
+    "A → aA | a",
+    "B → bB | b"
+  ],
+  "means": {
+    "S → aSb": "The core: one a and one b together.",
+    "S → A": "Choose the side with the extra: here the a’s.",
+    "S → B": "Choose the side with the extra: here the b’s.",
+    "A → aA": "One more extra a.",
+    "A → a": "The last extra a. There is at least one, so the counts differ.",
+    "B → bB": "One more extra b.",
+    "B → b": "The last extra b. There is at least one, so the counts differ."
+  },
+  "tries": [
+    "aaaab",
+    "abbb",
+    "aabb"
+  ]
+}

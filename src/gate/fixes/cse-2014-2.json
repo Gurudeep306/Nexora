@@ -156,6 +156,22 @@
       ],
       "reason": "Figure redrawn as a faithful SVG (the old SVG showed an unrelated 2-node graph); alt text no longer claims vertex labels that the paper does not have.",
       "source": "GATE 2014 Set 2 paper Q.52 figure"
+    },
+    {
+      "id": "cse-2014-2-cs-20",
+      "field": "answer",
+      "before": "99.6:99.61",
+      "after": "99.55 to 99.65",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205944/2014Key_CS_02.pdf"
+    },
+    {
+      "id": "cse-2014-2-cs-48",
+      "field": "answer",
+      "before": 0.26,
+      "after": "0.259 to 0.261",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205944/2014Key_CS_02.pdf"
     }
   ]
 }

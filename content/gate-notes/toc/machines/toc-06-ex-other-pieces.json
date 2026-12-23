@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "cyk",
+  "title": "S stands in two cells",
+  "rules": [
+    "S → AB | AX",
+    "X → SB",
+    "A → a",
+    "B → b"
+  ],
+  "tries": [
+    "aabb",
+    "aabbb"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "Cut every rule down to pairs",
+  "hint": "The new variables only spell out what the old rule said.",
+  "grammars": [
+    {
+      "name": "First",
+      "rules": [
+        "S → aSb | ab"
+      ]
+    },
+    {
+      "name": "Second",
+      "rules": [
+        "S → aSbS | aSb | abS | ab"
+      ]
+    }
+  ],
+  "stages": [
+    "cnf"
+  ]
+}

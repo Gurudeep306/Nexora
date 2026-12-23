@@ -433,9 +433,9 @@
       "id": "it-2007-cs-50",
       "field": "reviewNote",
       "before": "The automata are illegible in the low-resolution scan (edge labels unreadable). Answer A taken from the gateoverflow accepted answer.",
-      "after": "Automata P and Q are illegible in the 96-dpi scan (edge labels unreadable), so the product construction could not be redone. The option automata were redrawn from the scan; the arrow directions of the long arcs are hard to see (drawn left-to-right except option D's c-arc into r0). Answer A is from the gateoverflow accepted answer.",
-      "reason": "More precise review note after redrawing the option figures.",
-      "source": "pdf (GATE2007IT.pdf) + independent solution"
+      "after": "The arrow labels of P and Q cannot be read in the scan. They were recovered: of all labellings of the scan's arrows, exactly one gives option A as the product and agrees with the product table published with the accepted answer. The redrawn figure shows that labelling.",
+      "reason": "The product can now be worked out again.",
+      "source": "scan (arrow positions) + the published key + the product table in the accepted answer at gateoverflow.in/3492; uniqueness checked in content/gate-notes/_checks/toc/ch03_pyqs.py"
     },
     {
       "id": "it-2007-cs-58",
@@ -645,7 +645,7 @@
       "after": [
         {
           "f": "it-2007/cs-50.png",
-          "alt": "Two automata P (p0..p3) and Q (q0..q3) over {a,b,c}, every state a double circle. P: chain p0-p1-p2-p3 with arcs both ways between p1-p2 and p2-p3, an upper arc p0 to p2 and a lower arc p1 to p3. Q: chain q0-q1-q2-q3 with an upper arc q1 to q3 and a lower arc q0 to q2. The edge labels are illegible in the scan.",
+          "alt": "Two automata P (p0 to p3) and Q (q0 to q3) over {a, b, c}, every state final. P: p0 to p1 on a, p0 to p2 on b, p1 to p2 on b, p1 to p3 on a, p2 to p1 on a, p2 to p3 on b, p3 to p2 on c. Q: q0 to q1 on b, q0 to q2 on a, q1 to q2 on a, q2 to q1 on b, q2 to q3 on a, q3 to q2 on b, q3 to q1 on c.",
           "svg": "it-2007/cs-50.svg"
         },
         {
@@ -669,8 +669,8 @@
           "svg": "it-2007/cs-50-d.svg"
         }
       ],
-      "reason": "Option automata redrawn as SVG; alt texts updated to the redrawn edges.",
-      "source": "pdf (GATE2007IT.pdf) + independent solution"
+      "reason": "The arrow labels, unreadable in the scan, were recovered: with the scan's arrows, only one labelling gives the published product. Figure redrawn with them.",
+      "source": "scan (arrow positions) + the published key + the product table in the accepted answer at gateoverflow.in/3492; uniqueness checked in content/gate-notes/_checks/toc/ch03_pyqs.py"
     },
     {
       "id": "it-2007-cs-67",
@@ -1081,6 +1081,96 @@
       "after": "Tree keys are illegible in the scan and statement (ii) omits the node (the standard version names (K20, K25)). With K50 replaced by its in-order successor K60, the leaves (K70,K80) merge and K30 rotates to the root: height unchanged, (K20,K25) present, root changed ⇒ A. Using the predecessor K40 instead would make (ii) false and match no option.",
       "reason": "Independent solution on the reconstructed tree.",
       "source": "GATE2007IT.pdf scan + independent solution"
+    },
+    {
+      "id": "it-2007-cs-73",
+      "field": "options",
+      "before": [
+        {
+          "l": "A",
+          "t": "(a(ba)* + b(ab)*)(a + b)*"
+        },
+        {
+          "l": "B",
+          "t": "(a(ba)* + b(ab)*)*(a + b)*"
+        },
+        {
+          "l": "C",
+          "t": "(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)*"
+        },
+        {
+          "l": "D",
+          "t": "(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)*"
+        }
+      ],
+      "after": [
+        {
+          "l": "A",
+          "t": "$(a(ba)^* + b(ab)^*)(a + b)^*$"
+        },
+        {
+          "l": "B",
+          "t": "$(a(ba)^* + b(ab)^*)^*(a + b)^*$"
+        },
+        {
+          "l": "C",
+          "t": "$(a(ba)^*(a + bb) + b(ab)^*(b + aa))(a + b)^*$"
+        },
+        {
+          "l": "D",
+          "t": "$(a(ba)^*(a + bb) + b(ab)^*(b + aa))(a + b)^*$"
+        }
+      ],
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-71",
+      "field": "text",
+      "before": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich of the following non-deterministic finite automata recognizes the language defined by the regular expression R? Edges labeled λ denote transitions on the empty string.",
+      "after": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich of the following non-deterministic finite automata recognizes the language defined by the regular expression R? Edges labeled λ denote transitions on the empty string.",
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-72",
+      "field": "text",
+      "before": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich deterministic finite automaton accepts the language represented by the regular expression R?",
+      "after": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich deterministic finite automaton accepts the language represented by the regular expression R?",
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-73",
+      "field": "text",
+      "before": "Consider the regular expression R = (a + b)*(aa + bb)(a + b)*.\n\nWhich one of the regular expressions given below defines the same language as defined by the regular expression R?",
+      "after": "Consider the regular expression R = $(a + b)^*(aa + bb)(a + b)^*$.\n\nWhich one of the regular expressions given below defines the same language as defined by the regular expression R?",
+      "reason": "Plain asterisks were read as italics, so the stars vanished on screen; written as maths. The expression is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-46",
+      "field": "text",
+      "before": "The two grammars given below generate a language over the alphabet {x, y, z}.\n\nG1: S → x | z | xS | zS | yB\n    B → y | z | yB | zB\n\nG2: S → y | z | yS | zS | xB\n    B → y | yS\n\nWhich one of the following choices describes the properties satisfied by the strings in these languages?",
+      "after": "The two grammars given below generate a language over the alphabet {x, y, z}.\n\nG1:\n\nS → x | z | xS | zS | yB\n\nB → y | z | yB | zB\n\nG2:\n\nS → y | z | yS | zS | xB\n\nB → y | yS\n\nWhich one of the following choices describes the properties satisfied by the strings in these languages?",
+      "reason": "The rules ran together on one line on screen; each rule is written on its own line. The grammar is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-49",
+      "field": "text",
+      "before": "Consider the following grammars. Names representing terminals have been specified in capital letters.\n\nG1: stmnt → WHILE (expr) stmnt\n    stmnt → OTHER\n    expr → ID\n\nG2: stmnt → WHILE (expr) stmnt\n    stmnt → OTHER\n    expr → expr + expr\n    expr → expr * expr\n    expr → ID\n\nWhich one of the following statements is true?",
+      "after": "Consider the following grammars. Names representing terminals have been specified in capital letters.\n\nG1:\n\nstmnt → WHILE (expr) stmnt\n\nstmnt → OTHER\n\nexpr → ID\n\nG2:\n\nstmnt → WHILE (expr) stmnt\n\nstmnt → OTHER\n\nexpr → expr + expr\n\nexpr → expr \\* expr\n\nexpr → ID\n\nWhich one of the following statements is true?",
+      "reason": "The rules ran together on one line on screen; each rule is written on its own line. The grammar is unchanged.",
+      "source": "display only"
+    },
+    {
+      "id": "it-2007-cs-48",
+      "field": "text",
+      "before": "Consider the grammar given below.\n\nS → xB | yA\nA → x | xS | yAA\nB → y | yS | yBB\n\nConsider the following strings.\n(i) xxyyx\n(ii) xxyyxy\n(iii) xyxy\n(iv) yxxy\n(v) yxx\n(vi) xyx\n\nWhich of the above strings are generated by the grammar?",
+      "after": "Consider the grammar given below.\n\nS → xB | yA\n\nA → x | xS | yAA\n\nB → y | yS | yBB\n\nConsider the following strings.\n\n(i) xxyyx\n\n(ii) xxyyxy\n\n(iii) xyxy\n\n(iv) yxxy\n\n(v) yxx\n\n(vi) xyx\n\nWhich of the above strings are generated by the grammar?",
+      "reason": "Each rule on its own line: single line breaks were joined into one line on the page",
+      "source": "Layout only, wording unchanged"
     }
   ]
 }

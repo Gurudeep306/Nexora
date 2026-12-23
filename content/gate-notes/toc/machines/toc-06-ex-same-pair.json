@@ -1,0 +1,18 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "The parts no longer meet",
+  "hint": "X keeps the case without a’s and b’s, Y starts at aab.",
+  "rules": [
+    "S → XC | YC",
+    "X → aXb | ε",
+    "Y → aaYb | aab",
+    "C → cC | ε"
+  ],
+  "tries": [
+    "aabc",
+    "aabbc",
+    "cc"
+  ],
+  "max": 7
+}

@@ -151,7 +151,7 @@ o13 = {"A": "forall x ((exists z ~Be(x, z)) -> forall y Al(x, y))", "B": "forall
        "C": "forall x ((forall y Al(x, y)) -> exists z ~Be(x, z))", "D": "forall x ((exists y ~Al(x, y)) -> exists z ~Be(x, z))"}
 not_eq13 = sorted(l for l, f in o13.items() if not EQ(f, tgt13, 2))
 assert not_eq13 == ["A", "D"]                          # both, as printed (see _errata/dm.md)
-D.assert_key("cse-2013-cs-47", "D")                    # published key
+D.assert_key("cse-2013-cs-47", "MTA")                  # official key: marks to all (A and D both qualify)
 o15 = {"A": "(forall x exists y R(x, y)) <-> (exists y forall x R(x, y))",
        "B": "(forall x forall y ((exists u R(x, u)) -> S(x, y))) -> forall x exists y S(x, y)",
        "C": "(forall x exists y (P(x, y) -> R(x, y))) <-> (forall x exists y (~P(x, y) | R(x, y)))",

@@ -139,7 +139,10 @@ export interface TestConfig {
   title?: string
   exam?: 'CSE' | 'DA'
   subjects?: string[]
+  /** "os/scheduling". A subject with topics chosen here is narrowed to them; the others stay whole. */
   topics?: string[]
+  /** Past papers (the default), our own mock questions, or both. */
+  bank?: 'past' | 'mock' | 'both'
   years?: number[]
   papers?: string[]
   types?: string[]
@@ -148,10 +151,38 @@ export interface TestConfig {
   /** Prefer questions the user hasn't attempted / got wrong. */
   focus?: 'any' | 'unseen' | 'mistakes' | 'weak'
   /** The builder's "From": keeps only these questions (focus only puts them first). */
-  source?: 'all' | 'unseen' | 'mistakes' | 'weak'
+  source?: 'all' | 'unseen' | 'mistakes' | 'weak' | 'saved'
+  marksEach?: 1 | 2
+  figures?: 'with' | 'without'
+  /** Share of members right on their first answer: under 30%, 30 to 60%, over 60%. */
+  right?: 'low' | 'mid' | 'high'
+  /** Our own mock questions of this level (past questions have none). */
+  level?: 'easier' | 'medium' | 'harder'
+  /** An even share for every chosen topic. */
+  spread?: boolean
+  /** Total marks, met exactly when the questions allow it; `count` is then only what an old server uses. */
+  marks?: number
   count: number
   durationMin: number
   negativeMarking?: boolean
+}
+
+export interface TestPreview {
+  matching: number
+  oneMark: number
+  twoMark: number
+  /** Under the other filters, whatever subjects and topics are chosen. */
+  bySubject: Record<string, number>
+  byTopic: Record<string, number>
+  /** How many of our own mock questions there are, and questions with a right share. */
+  mockQuestions: number
+  rated: number
+  /** Questions each choice of a filter would leave, with the other filters as they are. */
+  byFilter: Record<'bank' | 'years' | 'types' | 'marksEach' | 'figures' | 'level' | 'right' | 'source', Record<string, number>>
+  /** What the asked marks or count would give. */
+  picked?: { questions: number; marks: number }
+  /** Marks per "subject/topic" in one draw of it; starting draws again. */
+  mix?: Record<string, number>
 }
 
 export interface GateTest {
@@ -439,7 +470,7 @@ export const gateApi = {
   createTest: (config: TestConfig) => api.post<{ ok: true; test: GateTest }>('/api/gate/tests', config),
   /** How many questions the builder's filters and source leave (count and time not needed). */
   previewTest: (config: Partial<TestConfig>) =>
-    api.post<{ ok: true; matching: number; oneMark: number; twoMark: number }>('/api/gate/tests/preview', config),
+    api.post<{ ok: true } & TestPreview>('/api/gate/tests/preview', config),
   test: (id: string) => api.get<{ ok: true; test: GateTest }>(`/api/gate/tests/${encodeURIComponent(id)}`),
   submitTest: (
     id: string,
@@ -498,6 +529,11 @@ export const GATE_ROUTES = {
   daily: '/gate/daily',
   tests: '/gate/tests',
   test: (id: string) => `/gate/tests/${id}`,
+  /** Build a mock, with any of the builder's address keys filled in. */
+  build: (keys: Record<string, string> = {}) => {
+    const q = new URLSearchParams(keys).toString()
+    return `/gate/tests/build${q ? `?${q}` : ''}`
+  },
   cbt: '/gate/cbt',
   analytics: '/gate/analytics',
   syllabus: '/gate/syllabus',

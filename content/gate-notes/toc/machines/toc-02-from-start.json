@@ -1,0 +1,25 @@
+{
+ "title": "The k-th symbol from the start",
+ "hint": "✓ and its number: the right symbol came, and how many followed it.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "bab",
+  "ba",
+  "abb",
+  "aaaa"
+ ],
+ "family": {
+  "kind": "from-start",
+  "k": 2,
+  "sym": "a",
+  "after": 1,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

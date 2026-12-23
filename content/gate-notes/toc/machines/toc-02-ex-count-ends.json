@@ -1,0 +1,20 @@
+{
+ "title": "Count the strings that end with 01",
+ "hint": "Blue number: how many strings of this length end in the state.",
+ "tabs": [
+  "count",
+  "run"
+ ],
+ "length": 6,
+ "tries": [
+  "110101"
+ ],
+ "family": {
+  "kind": "ends",
+  "w": "01",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "title": "A count that wraps round",
+ "hint": "A state’s name is the remainder.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "aabab",
+  "baab",
+  "bbb"
+ ],
+ "family": {
+  "kind": "count",
+  "of": "a",
+  "op": "mod",
+  "n": 3,
+  "r": 0,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}
