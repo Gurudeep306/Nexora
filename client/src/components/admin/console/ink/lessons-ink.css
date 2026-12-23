@@ -25,7 +25,7 @@
   :root[data-ui='ink'] .lhi-table :is(tbody, tr, th, td) { display: block; }
   :root[data-ui='ink'] .lhi-table tbody tr { padding: var(--s3) var(--card-pad); border-block-end: var(--hair-w) solid var(--hair); }
   :root[data-ui='ink'] .lhi-table tbody tr:last-child { border-block-end: 0; }
-  :root[data-ui='ink'] .aci-tablecard > .lhi-table > tbody > tr > :is(th, td) { padding: 2px 0; border: 0; }
+  :root[data-ui='ink'] .aci-tablecard > .lhi-table > tbody > tr > :is(th, td):is(:first-child, :last-child, *) { padding: 2px 0; border: 0; }
   :root[data-ui='ink'] .lhi-table td { display: flex; justify-content: space-between; gap: var(--s3); }
   :root[data-ui='ink'] .lhi-table td::before { content: attr(data-label); color: var(--text-2); }
 }

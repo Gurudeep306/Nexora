@@ -108,7 +108,8 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
       setState({ at: 'done', reply, passed })
       const ok = !reply.compileError && passed.every(Boolean)
       if (ok || !isDone(items[item])) mark(item, ok ? 'correct' : 'wrong')
-      answered('make', b.id, ok, { pick: reply.compileError ? 'compile' : slipOf(b, lang, reply)?.id })
+      // Running the program they were given is a look, not a try.
+      if (ok || code !== m.starter) answered('make', b.id, ok, { pick: reply.compileError ? 'compile' : slipOf(b, lang, reply)?.id })
     } catch (e) {
       const busy = e instanceof ApiError && (e.status === 429 || e.status === 503)
       setState({ at: 'failed', message: busy ? 'The runner is busy. Wait a moment, then run it again.' : e instanceof ApiError ? e.message : 'Could not reach the code runner. Check your connection and try again.' })

@@ -154,13 +154,14 @@ export function LessonsInk() {
   )
 }
 
-function Share({ share }: { share: number }) {
+function Share({ share, word }: { share: number; word?: string }) {
   return (
     <span className="lhi-share">
       <span className="lhi-track" aria-hidden="true">
         <span style={{ inlineSize: percent(share) }} />
       </span>
       {percent(share)}
+      {word && ` ${word}`}
     </span>
   )
 }
@@ -225,7 +226,7 @@ function PageSheet({ p, topic, title, days, onClose }: { p: PageHealth | null; t
                                 {(i.tries / i.people).toFixed(1)} tries, {i.solved} of {i.people} got there
                               </span>
                             ) : (
-                              <Share share={i.wrong / i.people} />
+                              <Share share={i.wrong / i.people} word="wrong" />
                             )}
                           </div>
                           {!i.few && i.picks.length > 0 && (
