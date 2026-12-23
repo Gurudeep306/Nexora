@@ -76,7 +76,7 @@ export function SideView({ s }: { s: Structure }) {
  * first one is followed by a sliding bar and kept in view (the panel
  * scrolls, never the page).
  */
-export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code' }: { lines: string[]; hot: Set<number>; /** Lines this step skips. */ off?: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string }) {
+export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code', room }: { lines: string[]; hot: Set<number>; /** Lines this step skips. */ off?: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string; /** Keep room for this many lines. */ room?: number }) {
   const box = useRef<HTMLDivElement>(null)
   const first = Math.min(...[...hot])
   useEffect(() => {
@@ -87,7 +87,7 @@ export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code' }: 
     el.scrollTo({ top: Math.max(0, row.offsetTop - el.clientHeight / 3), behavior: 'smooth' })
   }, [first, lang])
   return (
-    <div ref={box} tabIndex={0} role="group" aria-label={label} className="viz-code relative max-h-[360px] overflow-auto rounded-xl py-2 font-mono text-[12.5px] leading-[1.75]">
+    <div ref={box} tabIndex={0} role="group" aria-label={label} className="viz-code relative max-h-[360px] overflow-auto rounded-xl py-2 font-mono text-[12.5px] leading-[1.75]" style={room ? { minHeight: `min(360px, calc(${room} * 1lh + 1rem))` } : undefined}>
       {lines.map((line, i) => (
         <div key={i} data-line={i} className={cn('viz-code-line relative flex pr-3', hot.has(i) && 'viz-code-hot', hot.size > 0 && !hot.has(i) && 'viz-code-cold', off?.has(i) && 'viz-code-off')}>
           {off?.has(i) && <span className="sr-only">Skipped: </span>}

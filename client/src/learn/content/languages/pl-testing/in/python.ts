@@ -53,18 +53,25 @@ ending = "" if n == 1 else "s"     # @tidy3
 return f"{n} {word}{ending}"       # @done
 `,
     'pl-test-fresh': prog`
-cart = []                # @shared
+cart = []                # @shared,why
 
 def test_1():
   cart.extend([40, 20])  # @one
-  check(sum(cart), 60)
+  check(sum(cart), 60)   # @one-check
 
 def test_2():
   cart.append(5)         # @two
-  check(sum(cart), 5)    # @why
+  check(sum(cart), 5)    # @two-check
+@@ own
+def test_1():
+  cart = []              # @own,fresh
+  cart.extend([40, 20])  # @one
+  check(sum(cart), 60)   # @one-check
 
-# better: first in each test
-  cart = []              # @fresh
+def test_2():
+  cart = []              # @own,fresh
+  cart.append(5)         # @two
+  check(sum(cart), 5)    # @two-check
 `,
     'pl-test-tool': {
       code: prog`

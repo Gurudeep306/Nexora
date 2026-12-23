@@ -57,33 +57,42 @@ return to_string(n) + " "           // @done
        + word + end;                // @done
 `,
     'pl-test-fresh': prog`
-std::vector<int> cart;    // @shared
+std::vector<int> cart;    // @shared,why
 
 void test_1() {
   cart.push_back(40);     // @one
-  cart.push_back(20);
-  check(sum(cart), 60);
+  cart.push_back(20);     // @one
+  check(sum(cart), 60);   // @one-check
 }
 void test_2() {
   cart.push_back(5);      // @two
-  check(sum(cart), 5);    // @why
+  check(sum(cart), 5);    // @two-check
 }
-
-// better: first in each test
-  std::vector<int> cart;  // @fresh
+@@ own
+void test_1() {
+  std::vector<int> cart;  // @own,fresh
+  cart.push_back(40);     // @one
+  cart.push_back(20);     // @one
+  check(sum(cart), 60);   // @one-check
+}
+void test_2() {
+  std::vector<int> cart;  // @own,fresh
+  cart.push_back(5);      // @two
+  check(sum(cart), 5);    // @two-check
+}
 `,
     'pl-test-tool': {
       code: prog`
 int main() {                // @start,find
 
-  // small                     @small
-  assert(cost(100) == 40);
+  // small
+  assert(cost(100) == 40);   // @small
 
-  // edge                      @edge
-  assert(cost(500) == 40);  // @stop,report
+  // edge
+  assert(cost(500) == 40);  // @edge,stop,report
 
-  // large                     @large
-  assert(cost(3000) == 100);
+  // large
+  assert(cost(3000) == 100); // @large
 }
 `,
       words: {

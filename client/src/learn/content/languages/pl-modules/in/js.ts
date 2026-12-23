@@ -18,7 +18,22 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.mjs                           @start
+// main.mjs, all in one file   @start
+function tax(amount) {
+  return Math.floor(amount / 20)
+}
+function total(price, n) {
+  const amount = price * n
+  return amount + tax(amount)
+}
+function show(amount) {
+  console.log('to pay:', amount)
+}
+
+const amount = total({=price}, 3)
+show(amount)
+@@ total
+// main.mjs
 import { total }                   // @join
   from './prices.mjs'              // @join
 import { show }
@@ -45,7 +60,7 @@ export function show(amount) {     // @show
     'pl-mod-door': {
       code: prog`
 // prices.mjs                          @start
-function tax(amount) {              // @inner,free
+function tax(amount) {              // @inner
   return Math.floor(amount / 20)
 }
 export function total(amount) {
@@ -57,6 +72,19 @@ import { total }                    // @open
   from './prices.mjs'               // @open
 console.log(total({=price}))        // @back
 import { tax } from './prices.mjs'  // @closed
+@@ free
+// prices.mjs
+function vat(amount) {  // @free
+  return Math.floor(amount / 20)
+}
+export function total(amount) {
+  return amount + vat(amount)
+}
+
+// main.mjs
+import { total }
+  from './prices.mjs'
+console.log(total({=price}))
 `,
       words: { main: 'main.mjs', prices: 'prices.mjs', start: 'main', tax: 'tax', newTax: 'vat' },
     },
@@ -94,6 +122,20 @@ export const pay =
 
 // offers.mjs
 import { price } from './cart.mjs'  // @back,stuck
+export const offer = price / 10
+@@ move
+// main.mjs
+import { pay } from './cart.mjs'
+
+// cart.mjs
+import { offer }
+  from './offers.mjs'
+import { price } from './prices.mjs'
+export const pay =
+  () => price - offer
+
+// offers.mjs
+import { price } from './prices.mjs'
 export const offer = price / 10
 
 // prices.mjs

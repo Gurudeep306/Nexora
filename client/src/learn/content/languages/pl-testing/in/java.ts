@@ -54,21 +54,30 @@ String ending = n == 1 ? "" : "s";  // @tidy3
 return n + " " + word + ending;     // @done
 `,
     'pl-test-fresh': prog`
-static List<Integer> cart =      // @shared
-    new ArrayList<>();           // @shared
+static List<Integer> cart =      // @shared,why
+    new ArrayList<>();           // @shared,why
 
 @Test void one() {
   cart.addAll(List.of(40, 20));  // @one
-  check(sum(cart), 60);
+  check(sum(cart), 60);          // @one-check
 }
 @Test void two() {
   cart.add(5);                   // @two
-  check(sum(cart), 5);           // @why
+  check(sum(cart), 5);           // @two-check
 }
-
-// better: first in each test
-  List<Integer> cart =           // @fresh
-      new ArrayList<>();         // @fresh
+@@ own
+@Test void one() {
+  List<Integer> cart =           // @own,fresh
+      new ArrayList<>();         // @own,fresh
+  cart.addAll(List.of(40, 20));  // @one
+  check(sum(cart), 60);          // @one-check
+}
+@Test void two() {
+  List<Integer> cart =           // @own,fresh
+      new ArrayList<>();         // @own,fresh
+  cart.add(5);                   // @two
+  check(sum(cart), 5);           // @two-check
+}
 `,
     'pl-test-tool': {
       code: prog`

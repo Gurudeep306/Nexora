@@ -35,7 +35,8 @@ var ranked = new ArrayList<>( // @sort
 ranked.sort((a, b) ->         // @sort
   b.getValue() - a.getValue()); // @sort
 for (var row : ranked) {
-  print(row);                 // @print
+  print(row.getKey(),         // @print
+    row.getValue());          // @print
 }
 `,
     'pl-proj-clean': prog`
@@ -68,7 +69,8 @@ for (String line : lines) {
   }
 }
 var top = mostUsed(counts);   // @done
-print(linesOf.get(top.get(0))); // @print
+print(top.get(0),             // @print
+  linesOf.get(top.get(0)));   // @print
 `,
     'pl-proj-walk': prog`
 int r = 0, c = 0;             // @start

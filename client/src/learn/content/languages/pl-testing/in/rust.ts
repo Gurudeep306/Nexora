@@ -63,21 +63,31 @@ let ending =                      // @tidy3
 format!("{n} {word}{ending}")     // @done
 `,
     'pl-test-fresh': prog`
-static CART: Mutex<Vec<u32>> = …;  // @shared
+static CART: Mutex<Vec<u32>> = …;  // @shared,why
 
 #[test]
 fn one() {
   put(&CART, &[40, 20]);           // @one
-  assert_eq!(total(&CART), 60);
+  assert_eq!(total(&CART), 60);    // @one-check
 }
 #[test]
 fn two() {
   put(&CART, &[5]);                // @two
-  assert_eq!(total(&CART), 5);     // @why
+  assert_eq!(total(&CART), 5);     // @two-check
 }
-
-// better: first in each test
-  let mut cart = Vec::new();       // @fresh
+@@ own
+#[test]
+fn one() {
+  let mut cart = Vec::new();       // @own,fresh
+  cart.extend([40, 20]);           // @one
+  assert_eq!(sum(&cart), 60);      // @one-check
+}
+#[test]
+fn two() {
+  let mut cart = Vec::new();       // @own,fresh
+  cart.push(5);                    // @two
+  assert_eq!(sum(&cart), 5);       // @two-check
+}
 `,
     'pl-test-tool': {
       code: prog`

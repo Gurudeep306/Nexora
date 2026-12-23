@@ -53,19 +53,27 @@ const ending = n === 1 ? '' : 's'                      // @tidy3
 return ${BT}${'$'}{n} ${'$'}{word}${'$'}{ending}${BT}  // @done
 `,
     'pl-test-fresh': prog`
-const cart = []        // @shared
+const cart = []        // @shared,why
 
 test('one', () => {
   cart.push(40, 20)    // @one
-  check(sum(cart), 60)
+  check(sum(cart), 60) // @one-check
 })
 test('two', () => {
   cart.push(5)         // @two
-  check(sum(cart), 5)  // @why
+  check(sum(cart), 5)  // @two-check
 })
-
-// better: first in each test
-  const cart = []      // @fresh
+@@ own
+test('one', () => {
+  const cart = []      // @own,fresh
+  cart.push(40, 20)    // @one
+  check(sum(cart), 60) // @one-check
+})
+test('two', () => {
+  const cart = []      // @own,fresh
+  cart.push(5)         // @two
+  check(sum(cart), 5)  // @two-check
+})
 `,
     'pl-test-tool': {
       code: prog`

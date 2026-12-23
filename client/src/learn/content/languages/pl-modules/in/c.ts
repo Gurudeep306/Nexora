@@ -36,7 +36,23 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.c                              @start
+// main.c, all in one file     @start
+int tax(int amount) {
+  return amount * 5 / 100;
+}
+int total(int price, int n) {
+  int amount = price * n;
+  return amount + tax(amount);
+}
+void show(int amount) {
+  printf("to pay: %d\n", amount);
+}
+int main(void) {
+  int amount = total({=price}, 3);
+  show(amount);
+}
+@@ total
+// main.c
 #include "prices.h"                 // @join
 #include "report.h"
 int main(void) {
@@ -63,7 +79,7 @@ void show(int amount) {             // @show
     'pl-mod-door': {
       code: prog`
 // prices.c                       @start
-static int tax(int amount) {   // @inner,free
+static int tax(int amount) {   // @inner
   return amount * 5 / 100;
 }
 int total(int amount) {
@@ -74,6 +90,18 @@ int total(int amount) {
 int total(int amount);         // @open
 printf("%d\n", total({=price})); // @back
 int tax(int amount);           // @closed
+@@ free
+// prices.c
+static int vat(int amount) {  // @free
+  return amount * 5 / 100;
+}
+int total(int amount) {
+  return amount + vat(amount);
+}
+
+// main.c
+int total(int amount);
+printf("%d\n", total({=price}));
 `,
       words: { main: 'main.c', prices: 'prices.c', start: 'main', tax: 'tax', newTax: 'vat' },
     },
@@ -104,6 +132,22 @@ int pay(void) {
 
 // offers.c
 #include "cart.h"                // @back,stuck
+int offer(void) {
+  return price() / 10;
+}
+@@ move
+// main.c
+#include "cart.h"
+
+// cart.c
+#include "offers.h"
+#include "prices.h"
+int pay(void) {
+  return price() - offer();
+}
+
+// offers.c
+#include "prices.h"
 int offer(void) {
   return price() / 10;
 }

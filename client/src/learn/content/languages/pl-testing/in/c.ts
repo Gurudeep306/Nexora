@@ -60,33 +60,42 @@ sprintf(out, "%d %s%s",            // @done
         n, word, end);             // @done
 `,
     'pl-test-fresh': prog`
-struct cart cart;          // @shared
+struct cart cart;          // @shared,why
 
 void test_1(void) {
   add(&cart, 40);          // @one
-  add(&cart, 20);
-  check(total(&cart), 60);
+  add(&cart, 20);          // @one
+  check(total(&cart), 60); // @one-check
 }
 void test_2(void) {
   add(&cart, 5);           // @two
-  check(total(&cart), 5);  // @why
+  check(total(&cart), 5);  // @two-check
 }
-
-// better: first in each test
-  struct cart cart = {0};  // @fresh
+@@ own
+void test_1(void) {
+  struct cart cart = {0};  // @own,fresh
+  add(&cart, 40);          // @one
+  add(&cart, 20);          // @one
+  check(total(&cart), 60); // @one-check
+}
+void test_2(void) {
+  struct cart cart = {0};  // @own,fresh
+  add(&cart, 5);           // @two
+  check(total(&cart), 5);  // @two-check
+}
 `,
     'pl-test-tool': {
       code: prog`
 int main(void) {            // @start,find
 
-  // small                     @small
-  assert(cost(100) == 40);
+  // small
+  assert(cost(100) == 40);   // @small
 
-  // edge                      @edge
-  assert(cost(500) == 40);  // @stop,report
+  // edge
+  assert(cost(500) == 40);  // @edge,stop,report
 
-  // large                     @large
-  assert(cost(3000) == 100);
+  // large
+  assert(cost(3000) == 100); // @large
 }
 `,
       words: {

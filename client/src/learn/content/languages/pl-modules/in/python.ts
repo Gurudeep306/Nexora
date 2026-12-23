@@ -16,7 +16,19 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-# main.py                        @start
+# main.py, all in one file     @start
+def total(price, n):
+  amount = price * n
+  return amount + tax(amount)
+def tax(amount):
+  return amount * 5 // 100
+def show(amount):
+  print("to pay:", amount)
+
+amount = total({=price}, 3)
+show(amount)
+@@ total
+# main.py
 from prices import total       # @join
 from report import show
 amount = total({=price}, 3)    # @call
@@ -38,7 +50,7 @@ def show(amount):              # @show
     'pl-mod-door': {
       code: prog`
 # prices.py                 @start
-def _tax(amount):         # @inner,free
+def _tax(amount):         # @inner
   return amount * 5 // 100
 def total(amount):
   return amount + _tax(amount)
@@ -47,6 +59,16 @@ def total(amount):
 from prices import total  # @open
 print(total({=price}))    # @back
 from prices import _tax   # @closed
+@@ free
+# prices.py
+def _vat(amount):  # @free
+  return amount * 5 // 100
+def total(amount):
+  return amount + _vat(amount)
+
+# main.py
+from prices import total
+print(total({=price}))
 `,
       words: { main: 'main.py', prices: 'prices.py', start: 'main', tax: '_tax', newTax: '_vat' },
     },
@@ -80,6 +102,19 @@ def pay():
 
 # offers.py
 from cart import price    # @back,stuck
+def offer(): return price() // 10
+@@ move
+# main.py
+from cart import pay
+
+# cart.py
+from offers import offer
+from prices import price
+def pay():
+  return price() - offer()
+
+# offers.py
+from prices import price
 def offer(): return price() // 10
 
 # prices.py

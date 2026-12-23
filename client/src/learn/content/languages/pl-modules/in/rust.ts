@@ -19,7 +19,23 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.rs                        @start
+// main.rs, all in one file    @start
+fn tax(amount: i32) -> i32 {
+  amount * 5 / 100
+}
+fn total(price: i32, n: i32) -> i32 {
+  let amount = price * n;
+  amount + tax(amount)
+}
+fn show(amount: i32) {
+  println!("to pay: {amount}");
+}
+fn main() {
+  let amount = total({=price}, 3);
+  show(amount);
+}
+@@ total
+// main.rs
 mod prices;                    // @join
 mod report;
 let amount =                   // @call
@@ -46,7 +62,7 @@ pub fn show(amount: i32) {     // @show
     'pl-mod-door': {
       code: prog`
 // prices.rs                           @start
-fn tax(amount: i32) -> i32 {        // @inner,free
+fn tax(amount: i32) -> i32 {        // @inner
   amount * 5 / 100
 }
 pub fn total(amount: i32) -> i32 {
@@ -57,6 +73,18 @@ pub fn total(amount: i32) -> i32 {
 mod prices;                         // @open
 let pay = prices::total({=price});  // @back
 let t = prices::tax({=price});      // @closed
+@@ free
+// prices.rs
+fn vat(amount: i32) -> i32 {  // @free
+  amount * 5 / 100
+}
+pub fn total(amount: i32) -> i32 {
+  amount + vat(amount)
+}
+
+// main.rs
+mod prices;
+let pay = prices::total({=price});
 `,
       words: { main: 'main.rs', prices: 'prices.rs', start: 'main', tax: 'tax', newTax: 'vat' },
     },
@@ -88,6 +116,23 @@ pub fn pay() -> i32 {
 use crate::cart;               // @back,stuck
 pub fn offer() -> i32 {
   cart::price() / 10
+}
+@@ move
+// main.rs
+println!("{}", cart::pay());
+
+// cart.rs
+use crate::offers;
+use crate::prices;
+pub fn pay() -> i32 {
+  prices::price()
+    - offers::offer()
+}
+
+// offers.rs
+use crate::prices;
+pub fn offer() -> i32 {
+  prices::price() / 10
 }
 
 // prices.rs

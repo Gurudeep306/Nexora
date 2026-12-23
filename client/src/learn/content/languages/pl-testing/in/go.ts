@@ -62,19 +62,27 @@ return fmt.Sprintf("%d %s",       // @done
   n, word)                        // @done
 `,
     'pl-test-fresh': prog`
-var cart []int                // @shared
+var cart []int                // @shared,why
 
 func TestOne(t *testing.T) {
 	cart = append(cart, 40, 20)  // @one
-	check(t, sum(cart), 60)
+	check(t, sum(cart), 60)      // @one-check
 }
 func TestTwo(t *testing.T) {
 	cart = append(cart, 5)       // @two
-	check(t, sum(cart), 5)       // @why
+	check(t, sum(cart), 5)       // @two-check
 }
-
-// better: first in each test
-	var cart []int               // @fresh
+@@ own
+func TestOne(t *testing.T) {
+	var cart []int               // @own,fresh
+	cart = append(cart, 40, 20)  // @one
+	check(t, sum(cart), 60)      // @one-check
+}
+func TestTwo(t *testing.T) {
+	var cart []int               // @own,fresh
+	cart = append(cart, 5)       // @two
+	check(t, sum(cart), 5)       // @two-check
+}
 `,
     'pl-test-tool': {
       code: prog`
