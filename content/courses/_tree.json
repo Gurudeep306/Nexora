@@ -591,7 +591,8 @@
       {
        "id": "start",
        "title": "Start here",
-       "href": "/courses/dsa/start"
+       "href": "/courses/dsa/start",
+       "pages": 11
       }
      ],
      "at": [
