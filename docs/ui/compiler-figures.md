@@ -13,7 +13,12 @@ the scrubber, keys, speed, full screen, phone layout and reduced motion. Code: `
   "data": { "rules": ["E → T E'", "E' → + T E' | ε", "T → id | ( E )"], "tries": ["id + id", "id )"] } }
 ```
 
-`"rest": "last"` rests on the finished picture. What `data` holds is up to the view.
+`"rest": "last"` rests on the finished picture (reduced motion, print). What `data` holds is up to the view.
+
+A figure plays by itself from its first step when it comes on screen (`motion/inView.ts`); the shell does it, you add nothing.
+So step 1 must make sense alone, and **a playing figure never moves the page under it**. Recorder drawings (`m.table`,
+`m.list`, `m.tree`, …) already keep room for their tallest step. Your own drawing that grows (a table gaining rows, a list of
+items) goes inside `<Room most={…the tallest step…}>` from `motion/Room.tsx`.
 
 ## Adding a view
 
