@@ -65,6 +65,7 @@ const integers: Page = {
           slips: [
         { id: 'rounded', out: ['81\n', '515377520732011324194596268868618440852459487232\n', '717897987691852578422784\n'], say: 'It starts right and ends wrong: a decimal keeps only about 16 digits. Work in whole numbers from the start.' },
         { id: 'times', out: ['12\n', '300\n', '150\n'], say: 'That is 3 times n. Each round multiplies by 3 again: a power.' },
+        { id: 'cube', out: ['64\n', '1000000\n', '125000\n'], say: 'That is n times n times n. Here it is the 3 that is multiplied, n times over.' },
       ],
         },
       ],
@@ -122,6 +123,8 @@ const division: Page = {
       slips: [
         { id: 'swapped', out: ['20 8\n', '0 1\n', '45 0\n'], say: 'Both numbers are right, in the wrong order. Hours first.' },
         { id: 'all', out: ['8 500\n', '1 60\n', '0 45\n'], say: 'The hours are right. The second number is what is left after them, not all the minutes.' },
+        { id: 'slash', out: ['8.333333333333334 20\n', '1.0 0\n', '0.75 45\n'], say: 'The minutes are right. The hours should be whole: count only the full ones.', langs: ['python'] },
+        { id: 'slash-js', out: ['8.333333333333334 20\n', '1 0\n', '0.75 45\n'], say: 'The minutes are right. The hours should be whole: count only the full ones.', langs: ['js'] },
       ],
     },
     { t: 'bridge', id: 'division', title: 'Division in another language', rows: [{ id: 'whole', name: 'Whole division' }, { id: 'slash', name: 'The / sign' }, { id: 'minus', name: 'A negative number' }] },
@@ -175,6 +178,11 @@ const floats: Page = {
       slips: [
         { id: 'part', out: ['185.7\n', '43.3\n', '3.7\n'], say: 'Only c was divided by 3. The other two have to be divided too.' },
         { id: 'two', out: ['82.33\n', '23.33\n', '1.67\n'], say: 'The average is right, with one digit too many. Ask for 1 digit, not 2.' },
+        { id: 'digits', out: ['82.33333333333333\n', '23.333333333333332\n', '1.6666666666666667\n'], say: 'The average is right. Now ask for one digit after the point.', langs: ['java', 'python', 'js', 'go', 'rust'] },
+        { id: 'digits-c', out: ['82.333333\n', '23.333333\n', '1.666667\n'], say: 'The average is right. Now ask for one digit after the point.', langs: ['c'] },
+        { id: 'digits-cpp', out: ['82.3333\n', '23.3333\n', '1.66667\n'], say: 'The average is right. Now ask for one digit after the point.', langs: ['cpp'] },
+        { id: 'whole', out: ['82\n', '23\n', '2\n'], say: 'The digits after the point are gone. Keep one of them.' },
+        { id: 'cut', out: ['82.0\n', '23.0\n', '1.0\n'], say: 'The digit is always 0: a whole division threw the rest away before you printed.', langs: ['python'] },
       ],
     },
     { t: 'bridge', id: 'decimals', title: 'Decimals in another language', rows: [{ id: 'type', name: 'The type' }, { id: 'two', name: 'Show two digits' }, { id: 'near', name: 'Nearly equal?' }] },
@@ -280,6 +288,9 @@ const conversions: Page = {
       slips: [
         { id: 'early', out: ['0\n', '0\n', '100\n'], say: 'The division came first and cut everything below 1 to 0. Multiply first.' },
         { id: 'upside', out: ['133\n', '300\n', '100\n'], say: 'The other way round: that is how much the total is of the right answers.' },
+        { id: 'decimal', out: ['75.0\n', '33.333333333333336\n', '100.0\n'], say: 'The share is right. Now cut off what stands after the point.', langs: ['python'] },
+        { id: 'late', out: ['75.0\n', '33.33333333333333\n', '100.0\n'], say: 'The share is right. Now cut off what stands after the point.', langs: ['python'] },
+        { id: 'decimal-js', out: ['75\n', '33.333333333333336\n', '100\n'], say: 'The share is right. Now cut off what stands after the point.', langs: ['js'] },
       ],
     },
     {

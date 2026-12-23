@@ -22,6 +22,7 @@ export const streams: Algorithm = {
   inputs: [{ name: 'name', label: 'Typed by the user', type: 'string', default: 'Asha' }],
   code: {},
   run: (inp) => {
+    if (typeof inp.name === 'string' && !inp.name.trim()) throw new Error('Type a name first.')
     const name = str(inp, 'name', 'Asha')
     if ([...name].length > 12) throw new Error('Type a name of at most 12 characters.')
     return trace((t) => {

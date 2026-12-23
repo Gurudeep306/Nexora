@@ -197,7 +197,7 @@ export const colour: Algorithm = {
       g.clear().role(1, 3, 'done').role(2, 2, 'active')
       t.step('mask', '& 0xFF lets only the last 8 bits through: 136.')
       g.rows[3] = ['', '', '00', 0]
-      g.clear().role(1, 3, 'done').role(2, 3, 'done').role(3, 2, 'active').arrow([0, 2], [3, 2])
+      g.clear().role(1, 3, 'done').role(2, 3, 'done').role(3, 2, 'active')
       t.step('blue', 'Blue is already at the right end. Only the mask is needed.')
       g.clear().role(1, 3, 'done').role(2, 3, 'done').role(3, 3, 'done')
       t.print('255 136 0')

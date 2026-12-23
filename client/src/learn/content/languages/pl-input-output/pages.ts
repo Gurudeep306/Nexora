@@ -35,6 +35,7 @@ const streams: Page = {
       slips: [
         { id: 'space', out: ['Welcome toPune!\n', 'Welcome toNew Delhi!\n'], say: 'The space after "to" is missing.' },
         { id: 'word', out: ['Welcome to city!\n', 'Welcome to city!\n'], say: 'city stands inside the text as a word. Put its value there.' },
+        { id: 'loose', out: ['Welcome to Pune !\n', 'Welcome to New Delhi !\n'], say: 'There is a space in front of the !. It should follow the name directly.' },
       ],
     },
     {
@@ -88,6 +89,7 @@ const lines: Page = {
       slips: [
         { id: 'order', out: ['Asha, Rao\n', 'Kabir, Mehta\n'], say: 'The surname comes first.' },
         { id: 'comma', out: ['Rao , Asha\n', 'Mehta , Kabir\n'], say: 'There is a space in front of the comma. It belongs only after it.' },
+        { id: 'tight', out: ['Rao,Asha\n', 'Mehta,Kabir\n'], say: 'The order is right. The space after the comma is missing.' },
       ],
     },
     {
@@ -259,6 +261,7 @@ const fast: Page = {
         { id: 'no-flush', out: ['', ''], say: 'Nothing came out. The answer is still waiting in the box: hand it over at the end.', langs: ['java', 'go'] },
         { id: 'two', out: ['3\n', '4000000000\n'], say: 'One of the three numbers is not in the sum.' },
         { id: 'average', out: ['2\n', '2000000000\n'], say: 'That is the average. The task wants the sum.' },
+        { id: 'small', out: ['6\n', '1705032704\n'], say: 'Small numbers work. 6 billion does not fit into 32 bits, so the front of it is lost.', langs: ['c', 'cpp', 'java', 'go', 'rust'] },
       ],
     },
     {
