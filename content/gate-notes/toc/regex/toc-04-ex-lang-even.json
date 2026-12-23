@@ -1,0 +1,16 @@
+{
+  "title": "a changes the variable, b keeps it",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Grammar",
+      "rules": "S -> aA | bS | eps\nA -> aS | bA"
+    }
+  ],
+  "tries": [
+    "abab",
+    "aba",
+    "bb"
+  ],
+  "open": "run"
+}

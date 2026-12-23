@@ -1,0 +1,57 @@
+{
+ "kind": "pushdown",
+ "title": "One move for each letter",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbⁿ with n ≥ 1",
+   "tries": [
+    "aabb",
+    "ab",
+    "aab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "q"
+     }
+    ],
+    "start": "q",
+    "bottom": "S",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "q",
+      "a",
+      "S",
+      "q",
+      "SB"
+     ],
+     [
+      "q",
+      "a",
+      "S",
+      "q",
+      "B"
+     ],
+     [
+      "q",
+      "b",
+      "B",
+      "q",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

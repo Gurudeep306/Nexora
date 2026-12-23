@@ -508,7 +508,7 @@
           "reason": "Mutual inclusion proves equality."
         }
       ],
-      "shortcut": "$(r^*s^*)^*=(r+s)^*$ for any $r,s$; here $r=01,\\ s=1$.",
+      "shortcut": "Both sides are one big star, so compare only the blocks. A has the blocks `01` and 1. B makes `01` and 1, and every round of B is built from `01` and 1. The blocks are the same, so $A = B$.\n\n- **Works when:** both expressions are a star as a whole.\n- **Fails when:** the outer star is missing. $(01)^*1^*$ makes both blocks, but it loses `101`.",
       "pitfalls": [
         "Thinking the extra nesting in $B$ restricts the order of blocks; the outer star removes any ordering constraint."
       ],
@@ -571,6 +571,7 @@
           "reason": "$\\{1^n01^n\\mid n\\ge0\\}$ needs matching counts; not regular."
         }
       ],
+      "shortcut": "Write the strings out. A: 1, 10, 100, 1000 is $10^*$, a machine at a glance. B has growing gaps. C and D must match two counts. **A**.\n\n- **Works when:** the numbers are powers of the **base** in which they are written.\n- **Fails when:** the base is another one. The powers of 3 are $10^*$ in base 3, but written in binary they are not regular.",
       "pitfalls": [
         "Assuming 'powers of two' is non-regular in every encoding; the binary encoding makes it trivial."
       ],
@@ -630,6 +631,7 @@
           "reason": "True: a single tape can simulate $k$ tapes."
         }
       ],
+      "shortcut": "Find the pair that is not finite and not Turing: B, the pushdown pair. Four statements, no proof needed.\n\n- **Works when:** both machines are of the same kind and differ only in guessing.\n- **Fails when:** the stack has a fixed limit. Then both kinds of PDA accept exactly the regular languages, and the statement becomes true.",
       "pitfalls": [
         "Mixing up 'equivalent in power' with 'equally efficient': NTM vs DTM differ in time, not in power."
       ],
@@ -684,6 +686,7 @@
           "reason": "As printed, every non-empty string here ends in 0, so 1101 is not generated either; the question has two correct options."
         }
       ],
+      "shortcut": "Take the first two symbols, `11`. In C only the last bracket can make them, and behind it nothing but `00` and `11` may follow. The string goes on with `01`, so C fails.\n\n- **Works when:** the starred parts stand in a fixed order, one behind the other.\n- **Fails when:** one more star covers them all. $((10)^*(01)^*(00+11)^*)^*$ starts again after `11` and makes `1101`.",
       "pitfalls": [
         "Forgetting that the order of the factors in (c) is fixed: $(01)^*$ cannot appear after $(00+11)^*$."
       ],
@@ -1340,6 +1343,7 @@
           "reason": "Correct: $\\sum_{\\ell=1}^{n}(n-\\ell+1)=n(n+1)/2$ substrings of all non-zero lengths."
         }
       ],
+      "shortcut": "Put $n = 3$. `abc` has 3 + 2 + 1 = 6 non-empty substrings. The options give 3, 9, 8 and 6, so the answer is D.\n\n- **Works when:** all symbols may be taken as different.\n- **Fails when:** letters repeat. `aaa` has only 3 different non-empty substrings, which is option A.",
       "pitfalls": [
         "Confusing substrings (contiguous) with subsequences ($2^n$).",
         "The wording \"of different lengths\" means \"of all the various lengths\", not one per length."
@@ -2261,6 +2265,7 @@
           }
         }
       ],
+      "shortcut": "The good endings are `00` and `11`. Write down every different start of them: ε, `0`, `1`, `00`, `11`. That is 5 states.\n\n- **Works when:** the two endings finish with different symbols, as here.\n- **Fails when:** they finish with the same symbol. For `01` and `11` the list has 5 names, but only the last symbol and “at least 2 symbols” matter: 3 states.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",
@@ -2424,6 +2429,7 @@
           "reason": "True: regular sets are closed under intersection via the product automaton."
         }
       ],
+      "shortcut": "Strike A and C at once: a finite set is regular wherever it comes from. D is on the closure list. The false one is **B**, and $a^nb^n$ inside $a^*b^*$ shows it.\n\n- **Works when:** “finite” describes the set you judge.\n- **Fails when:** “finite” describes something else. “Every language over a finite alphabet is regular” is false.",
       "pitfalls": [
         "Confusing \"subset\" closure with closure under operations like intersection."
       ],
@@ -3349,6 +3355,7 @@
         "value": "$1^* + 1^k1^*\\,01^k\\,(01^k)^*$",
         "matchesKey": true
       },
+      "shortcut": "Make $01^k$ one block, so every 0 carries its 1s along. Only the front is loose: some 1s and then at least k. The answer is $1^* + 1^*1^k\\,01^k(01^k)^*$, with $1^*$ for strings without a 0.\n\n- **Works when:** exactly k 1s follow each 0. They also serve as the 1s before the next 0.\n- **Fails when:** “exactly” becomes “at least” behind the 0. The block is then $01^k1^*$. With $01^k$ you would lose `1011` for k = 1.",
       "pitfalls": [
         "Allowing $1^*$ after the last $01^k$, which would let a 0 be followed by more than $k$ ones."
       ],
@@ -3398,6 +3405,7 @@
           "body": "For remainders $r\\ne s$ the states are distinguishable: pick a suffix $w$ taking $r$ to 0; it takes $s$ to a different remainder since $x\\mapsto 2^{|w|}x+c$ is a bijection mod 5. Hence 5 states is the minimum."
         }
       ],
+      "shortcut": "Fill the table by counting. Write 0, 1, 2, 3, 4 again and again, two in each row: row 0 gets 0 1, row 1 gets 2 3, row 2 gets 4 0, row 3 gets 1 2, row 4 gets 3 4. Start and accept at 0.\n\n- **Works when:** the number is read from its first digit, in base 2: row $r$ holds $2r$ and $2r + 1$. In base $b$ write $b$ numbers in each row.\n- **Fails when:** it is read from the **last** digit first. Then each digit has another weight and this table is wrong.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",
@@ -4241,6 +4249,7 @@
         "value": "As printed: $\\{\\epsilon, 01\\}$. With the intended rule $\\delta(q_0,0,X)=\\{(q_1,X)\\}$: $L = \\{1^n0\\,1^n0 \\mid n \\ge 1\\}^*$",
         "matchesKey": true
       },
+      "shortcut": "Take the fifth rule with X on top, as it was meant. In $q_0$ each 1 is $+1$, in $q_1$ each 1 is $-1$, and a 0 changes the state. Back at $z_0$ one block $1^n01^n0$ is complete, and the next may begin.\n\n- **Works when:** you say in your answer that you corrected the rule.\n- **Fails when:** you follow the print. There, 1 then 0 has no move in $q_0$, and only $\\varepsilon$ and `01` are accepted.",
       "pitfalls": [
         "Answering $0^n1^n$: no move pushes on 0, so 0s cannot be counted.",
         "Forgetting $\\epsilon$: the $\\epsilon$-move pops $z_0$ immediately."
@@ -4271,6 +4280,7 @@
         "value": "$q_0$ pushes an $X$ per 1; the 0 moves to $q_1$, which pops an $X$ per 1; a 0 with $z_0$ exposed returns to $q_0$; popping $z_0$ by the $\\epsilon$-move accepts — so it checks blocks $1^n0\\,1^n0$ (as printed only $\\epsilon$ and $01$).",
         "matchesKey": true
       },
+      "shortcut": "Give each state one job, then one sentence for the bottom symbol. $q_0$ stores the 1s, $q_1$ matches them, a 0 switches. When $z_0$ shows, the block is done: start again or empty the stack.\n\n- **Works when:** each state only pushes or only pops.\n- **Fails when:** you copy the printed fifth rule into the story. It pushes an X on a 0, and then `1010` gets stuck.",
       "verification": "Consistent with the traces in part (a)."
     },
     "cse-1998-b-66-a": {
@@ -4297,7 +4307,8 @@
         "value": "$\\{a^ib^j \\mid i\\ne j,\\ i,j\\ge 1\\}$",
         "matchesKey": true
       },
-      "verification": "$ab$ is not derivable (every core adds an extra letter); $aab$ and $abb$ are."
+      "verification": "$ab$ is not derivable (every core adds an extra letter); $aab$ and $abb$ are.",
+      "shortcut": "Read from outside to inside. The outer rule keeps the counts equal. The centre `aAb` has extra a's, the centre `aBb` extra b's, and there is no other centre. So $i \\ne j$, both at least 1.\n\n- **Works when:** every centre must leave a surplus.\n- **Fails when:** the centre may be empty. With `A → ε` it makes `ab`, and equal counts are allowed."
     },
     "cse-1998-b-66-b": {
       "approach": "Split $L_2$ by which halves are balanced: both, only the first, or only the second. $G_1$ supplies the unbalanced half; one new non-terminal $E$ supplies $a^nb^n$.",
@@ -4326,7 +4337,8 @@
       "pitfalls": [
         "Using $S \\to EX \\mid XE$ with $X$ for all $a^kb^l$ needs extra rules for $X$ and makes the grammar ambiguous."
       ],
-      "verification": "The three cases are exhaustive for \"$i=j$ or $k=l$\", and each is generated by its production."
+      "verification": "The three cases are exhaustive for \"$i=j$ or $k=l$\", and each is generated by its production.",
+      "shortcut": "Let `E → aEb | ab` be “equal” and $S_1$ be “not equal”. “Or” has three cases: E then $S_1$, $S_1$ then E, E then E. That is 3 + 2 = 5 rules.\n\n- **Works when:** you already have one variable for equal and one for not equal.\n- **Fails when:** you use “any” in place of “not equal”. The language is right, but `abab` gets two trees."
     },
     "cse-1998-b-66-c": {
       "approach": "A language is inherently ambiguous only if every grammar for it is ambiguous; the grammar of (b) is unambiguous, so the answer is no.",
@@ -4355,7 +4367,8 @@
       "pitfalls": [
         "Confusing $L_2$ with $\\{a^ib^jc^k \\mid i=j \\text{ or } j=k\\}$, which *is* inherently ambiguous because the two conditions share the $b$ block; here the conditions involve disjoint blocks."
       ],
-      "verification": "Checked the disjointness of the three cases and the unique cut point; the stored \"Yes\" is wrong and has been flagged for review."
+      "verification": "Checked the disjointness of the three cases and the unique cut point; the stored \"Yes\" is wrong and has been flagged for review.",
+      "shortcut": "Two trees come only from strings in both parts. Cut the “or” into three separate cases: only the first pair equal, only the second, both. Each has a grammar with one tree. So the answer is no.\n\n- **Works when:** the two conditions speak about different blocks.\n- **Fails when:** they share a block, as in $i = j$ or $j = k$. Then the overlap $a^n b^n c^n$ always keeps two trees."
     },
     "cse-1998-b-67-a": {
       "approach": "Feed the TTL pulse to a single input line the 8085 can sample in software — the SID pin (read with RIM) or one bit of an 8155/8255 port — and time it by counting a fixed-length polling loop (or gate an 8155/8253 timer with it).",
@@ -4927,6 +4940,7 @@
         "value": "$L(L+D+\\epsilon)^5$ where L = letter, D = digit",
         "matchesKey": true
       },
+      "shortcut": "“Up to six” means five optional places after the first letter. Write one place as $(L+D+\\varepsilon)$ and repeat it five times, instead of adding six cases.\n\n- **Works when:** every optional place allows the same symbols.\n- **Fails when:** a later place depends on an earlier one. For a letter, then maybe a digit with maybe a letter behind it, $L(D+\\varepsilon)(L+\\varepsilon)$ is wrong: it also makes `LL`.",
       "pitfalls": [
         "Writing L(L+D)* — that allows identifiers longer than six characters."
       ],

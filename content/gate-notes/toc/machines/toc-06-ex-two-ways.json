@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Change the order, keep the tree",
+  "rules": [
+    "S → AB",
+    "A → a",
+    "B → b"
+  ],
+  "orders": true,
+  "tries": [
+    "ab"
+  ]
+}

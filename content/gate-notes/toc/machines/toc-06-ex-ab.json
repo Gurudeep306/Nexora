@@ -1,0 +1,16 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "Terminals first, then cut",
+  "grammars": [
+    {
+      "name": "aⁿbⁿ",
+      "rules": [
+        "S → aSb | ab"
+      ]
+    }
+  ],
+  "stages": [
+    "cnf"
+  ]
+}

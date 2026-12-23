@@ -46,6 +46,20 @@ export interface FigureProps {
   extraActions?: ReactNode
   /** Steps that get the long tick (predict stops, phases). Default: steps whose id starts with "phase:". */
   keySteps?: number[]
+  /** Draws the stage for a part of the library with its own drawing (automata); MotionStage when left out. It must call onSettled when a change has finished. */
+  draw?: (stage: FigureStage) => ReactNode
+  /** Play as soon as a new lesson arrives (the reader just asked for it). Never on first show. */
+  autoplay?: boolean
+  /** Pause on each step at 1×, in ms; long enough to read the sentence when left out. */
+  dwell?: number
+}
+
+export interface FigureStage {
+  step: number
+  speed: number
+  paused: boolean
+  label: string
+  onSettled: () => void
 }
 
 /** Words in the title the step names: the frame's `named` items, drawn in the accent (Ciechanowski's colour words). */
@@ -79,7 +93,7 @@ function Sentence({ text, named }: { text: string; named: string[] }) {
   )
 }
 
-export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps }: FigureProps) {
+export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps, draw, autoplay = false, dwell }: FigureProps) {
   const number = useFigureNumber(given)
   const n = lesson.frames.length
   const reduced = usePrefersReduced()
@@ -95,7 +109,9 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
     const s = Number(q.get('step'))
     return Number.isFinite(s) && s >= 1 ? Math.min(n - 1, s - 1) : 0
   }, [number, n])
-  const [step, setStep] = useState(() => Math.min(linked ?? start, n - 1))
+  const [at, setStep] = useState(() => Math.min(linked ?? start, n - 1))
+  // A new lesson can be shorter than the step on screen: this render still has to read a real frame.
+  const step = Math.min(at, n - 1)
   const [playing, setPlaying] = useState(false)
   const [played, setPlayed] = useState(false)
   const [settled, setSettled] = useState(true)
@@ -111,9 +127,10 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   const [seen, setSeen] = useState(lesson)
   if (seen !== lesson) {
     setSeen(lesson)
-    setStep(0)
-    setPlaying(false)
+    setStep(autoplay ? 0 : Math.min(start, n - 1))
+    setPlaying(autoplay && n > 1)
     setSettled(true)
+    if (autoplay) setByHand(false)
   }
 
   const go = useCallback(
@@ -142,6 +159,7 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
       document.removeEventListener('visibilitychange', vis)
     }
   }, [])
+  const settle = useCallback(() => setSettled(true), [])
   const live = playing && onScreen && !pausedAll && !reduced
 
   const frame = lesson.frames[step]
@@ -151,9 +169,9 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   // Autoplay: a dwell long enough to read the sentence (research/12 §2.8).
   useEffect(() => {
     if (!live || !settled) return
-    const id = window.setTimeout(() => (step >= n - 1 ? setPlaying(false) : go(step + 1, false)), step >= n - 1 ? 0 : dwellMs(sentence, speed))
+    const id = window.setTimeout(() => (step >= n - 1 ? setPlaying(false) : go(step + 1, false)), step >= n - 1 ? 0 : dwell ? dwell / speed : dwellMs(sentence, speed))
     return () => window.clearTimeout(id)
-  }, [live, settled, step, n, go, speed, sentence])
+  }, [live, settled, step, n, go, speed, sentence, dwell])
 
   const play = () => {
     setPlayed(true)
@@ -251,7 +269,11 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
       <div className="fig-body">
         <div className="fig-draw" hidden={hidden} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
           {hasVars && <VarsStrip vars={frame.vars} before={byHand || playing ? prev?.vars : undefined} />}
-          <MotionStage frames={lesson.frames} index={step} speed={speed} label={sentence || valueText} paused={pausedAll} onSettled={() => setSettled(true)} />
+          {draw ? (
+            draw({ step, speed, paused: pausedAll || !onScreen, label: sentence || valueText, onSettled: settle })
+          ) : (
+            <MotionStage frames={lesson.frames} index={step} speed={speed} label={sentence || valueText} paused={pausedAll} onSettled={settle} />
+          )}
         </div>
         {lesson.code && !hidden && (
           <CodePanel lang={lesson.code.lang} lines={lesson.code.lines} line={note.line} ran={prev?.note.line} numbers={/\bline \d/i.test(sentence)} accentTaken={accentTaken} />

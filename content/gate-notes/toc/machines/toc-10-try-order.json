@@ -1,0 +1,6 @@
+{
+  "kind": "decide",
+  "title": "Build N yourself",
+  "ask": "Put parts in order so that N accepts every x when M halts on w, and accepts nothing when M loops on w.",
+  "make": "order"
+}

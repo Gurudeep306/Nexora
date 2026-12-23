@@ -1,0 +1,43 @@
+{
+  "kind": "decide",
+  "title": "No change, and then a repeat",
+  "scene": "run",
+  "machine": {
+    "start": "s",
+    "states": [
+      "s",
+      "t"
+    ],
+    "delta": {
+      "s 1": [
+        "s",
+        "1",
+        "R"
+      ],
+      "s 0": [
+        "t",
+        "0",
+        "L"
+      ],
+      "t 1": [
+        "s",
+        "1",
+        "R"
+      ]
+    }
+  },
+  "input": "10",
+  "from": 0,
+  "cells": 3,
+  "steps": 3,
+  "watch": "configuration",
+  "start": {
+    "title": "Does this M ever change a symbol?",
+    "text": "Run it, and note the state and the place after every step."
+  },
+  "end": {
+    "title": "A repeat, and nothing has changed",
+    "text": "State and place came back, and the tape is still the input. So M goes round for ever.",
+    "result": "It never changes a symbol."
+  }
+}

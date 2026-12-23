@@ -1,0 +1,62 @@
+{
+  "title": "The reversal: ends in ba",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aba",
+    "ab",
+    "baba"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "ba"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "ba",
+        "label": "ba",
+        "at": [
+          1.5,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "e",
+        "b": "b"
+      },
+      "b": {
+        "a": "ba",
+        "b": "b"
+      },
+      "ba": {
+        "a": "e",
+        "b": "b"
+      }
+    }
+  }
+}

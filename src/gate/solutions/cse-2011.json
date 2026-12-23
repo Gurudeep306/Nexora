@@ -978,6 +978,7 @@
           "reason": "Same power: multiple tapes only speed computation up (at most quadratically)."
         }
       ],
+      "shortcut": "Three pairs are finite or Turing, where neither guessing nor more tapes adds a language. Only the pushdown pair is left: B.\n\n- **Works when:** the two machines of a pair have the same kind of memory.\n- **Fails when:** a pair mixes kinds of memory. DFA and DPDA are both deterministic and still differ: only the DPDA accepts $a^nb^n$.",
       "pitfalls": [
         "Mixing up efficiency with expressive power — multi-tape and nondeterministic TMs are faster, not more powerful."
       ],
@@ -2015,6 +2016,7 @@
           "reason": "If $\\Sigma^*-Q$ were regular then $Q$ would be regular too."
         }
       ],
+      "shortcut": "Take $P = \\Sigma^*$ and $Q = \\{p^nq^n\\}$, which the question allows. A becomes $Q$. B and D become the complement of $Q$. All three are not regular. What is left is **C**.\n\n- **Works when:** $P$ can be any regular language that contains $Q$.\n- **Fails when:** $P$ is finite. Then $P \\cap Q$ and $P - Q$ are finite, so A and B are always regular as well.",
       "pitfalls": [
         "Assuming a subset of a regular language is regular."
       ],
@@ -2139,6 +2141,7 @@
           "reason": "True: all three are decidable."
         }
       ],
+      "shortcut": "C says “**all** three”, so one bad language makes it false. $L_3$ ties three counts with $p = q = r$: not context-free. Stop there: C.\n\n- **Works when:** a statement says “all” and you know one that fails.\n- **Fails when:** $L_3$ only asks for a sum. With $q = p + r$ it is context-free, and then C is true.",
       "pitfalls": [
         "Thinking a PDA can match three equal counts."
       ],
@@ -2197,7 +2200,8 @@
       "pitfalls": [
         "Mixing up which operator is right associative."
       ],
-      "verification": "Fully parenthesised string of tree (B) reproduces the input order 7↓3↑4↑3↓2."
+      "verification": "Fully parenthesised string of tree (B) reproduces the input order 7↓3↑4↑3↓2.",
+      "shortcut": "Find the root first. The weakest operator is ↓ and it groups from the left, so the last ↓ is the root, with 2 on its right: B or D. Then ↑ groups from the right, so `4 ↑ 3` is lowest. Mark B.\n\n- **Works when:** you know the precedence and the side of the weakest operator.\n- **Fails when:** the weakest operator groups from the right. Then the first ↓ is the root."
     },
     "cse-2011-cs-28": {
       "approach": "Count cycles of the program-driven loop (init + 500 iterations) and divide by the DMA cost (20 + 2 cycles/byte).",
@@ -3358,6 +3362,7 @@
           "reason": "Depends on $k$, which ranges over all positive integers."
         }
       ],
+      "shortcut": "$k$ runs over all positive numbers, so it cannot be in the answer: A and D are out. Put $n = 1$: “at least one a” needs 2 states. $n + 1$ gives 2 and $2^{n+1}$ gives 4, so B.\n\n- **Works when:** $k > 0$, so $\\varepsilon$ is not in $L$ and the start needs its own state.\n- **Fails when:** $k = 0$ is allowed. Then $\\varepsilon$ is in $L$, the start joins the ring and the answer is $n$.",
       "pitfalls": [
         "Answering $n$ by forgetting that ε is excluded ($k>0$)."
       ],
@@ -3598,7 +3603,7 @@
           "reason": "`bba` is accepted ($p\\to q\\to q\\to s$), but $D$ rejects it ($p\\to q\\to r$). There is no dead state for strings that start with `bb`."
         }
       ],
-      "shortcut": "Describe the language as \"starts with a or ba\". Then test each option on `b` and `bba`. Only (A) rejects both and accepts `a` and `ba`.",
+      "shortcut": "D accepts strings that start with $a$ or $ba$. So `b` and `bba` must be rejected. B and C accept `b`, and D accepts `bba`. Only A is left.\n\n- **Works when:** one option survives the tests.\n- **Fails when:** two survive. A larger machine for the same language passes every test too, so compare the number of states as well.",
       "pitfalls": [
         "Merging $p$ and $q$ because both go to an accepting state on `a`. The suffix `ba` tells them apart.",
         "Forgetting that a complete DFA needs the dead state $r$."

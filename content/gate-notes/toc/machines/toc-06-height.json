@@ -1,0 +1,7 @@
+{
+  "kind": "grammar",
+  "view": "height",
+  "title": "What fits in a tree of height h?",
+  "hint": "Height is the number of steps down on the longest path.",
+  "n": 4
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "gates",
+  "title": "Four gates, from the strictest to the loosest",
+  "hint": "A rule goes in at gate 3 and moves on to the first gate that lets it through.",
+  "tries": ["S -> aSb | A, A -> aA | ε", "S -> aS | bA, A -> b", "S -> aSBc | abc, cB -> Bc, bB -> bb"]
+}

@@ -1,0 +1,89 @@
+{
+ "kind": "join",
+ "title": "Snap two machines together",
+ "hint": "Only ε-arrows are added. The old arrows never change.",
+ "op": "union",
+ "tries": [
+  "",
+  "b",
+  "ba",
+  "ab",
+  "baa",
+  "aaba"
+ ],
+ "machines": [
+  {
+   "name": "b*a",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.5,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "b": "p",
+      "a": "q"
+     },
+     "q": {}
+    }
+   }
+  },
+  {
+   "name": "ab*",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "t",
+    "accept": [
+     "u"
+    ],
+    "states": [
+     {
+      "id": "t",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "u",
+      "at": [
+       1.5,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "t": {
+      "a": "u"
+     },
+     "u": {
+      "b": "u"
+     }
+    }
+   }
+  }
+ ]
+}

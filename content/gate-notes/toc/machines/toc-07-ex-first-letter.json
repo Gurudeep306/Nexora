@@ -1,0 +1,110 @@
+{
+ "kind": "pushdown",
+ "title": "An “or” without a guess",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbⁿ or bⁿaⁿ",
+   "tries": [
+    "aabb",
+    "bbaa",
+    "abba"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "s"
+     },
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "s",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "s",
+      "a",
+      "Z",
+      "p",
+      "AZ"
+     ],
+     [
+      "s",
+      "b",
+      "Z",
+      "p",
+      "BZ"
+     ],
+     [
+      "p",
+      "a",
+      "A",
+      "p",
+      "AA"
+     ],
+     [
+      "p",
+      "b",
+      "B",
+      "p",
+      "BB"
+     ],
+     [
+      "p",
+      "b",
+      "A",
+      "q",
+      ""
+     ],
+     [
+      "p",
+      "a",
+      "B",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "A",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "a",
+      "B",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}
