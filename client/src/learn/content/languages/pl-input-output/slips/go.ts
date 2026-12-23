@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 const slips: PackSlips = {
   welcome: {
@@ -34,6 +36,7 @@ func main() {
 	fmt.Println("Welcome to city!")
 }
 `,
+    loose: swap(solutions.welcome, ['%s!', '%s !']),
   },
   surname: {
     order: prog`
@@ -72,6 +75,7 @@ func main() {
 	fmt.Printf("%s , %s\n", last, first)
 }
 `,
+    tight: swap(solutions.surname, ['%s, %s', '%s,%s']),
   },
   area: {
     sum: prog`
@@ -183,6 +187,7 @@ func main() {
 	out.Flush()
 }
 `,
+    small: swap(solutions.three, ['a+b+c', 'int32(a+b+c)']),
   },
 }
 export default slips

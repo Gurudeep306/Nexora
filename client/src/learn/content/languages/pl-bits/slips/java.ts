@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/java'
 
 const slips: PackSlips = {
   lamps: {
@@ -31,6 +33,7 @@ public class Main {
     }
 }
 `,
+    alone: swap(solutions.lamps, ['code + today', 'code']),
   },
   changed: {
     or: prog`
@@ -130,6 +133,7 @@ public class Main {
     }
 }
 `,
+    turn: swap(solutions['switch-off'], ['& ~8', '^ 8']),
   },
   pack: {
     mirrored: prog`

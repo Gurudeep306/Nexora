@@ -133,6 +133,7 @@ print(23 // 4)
 print(23 % 4)
 `,
       out: '5\n3\n',
+      ask: { miss: ['// drops what is after the point, and % gives the rest.', '', 'A whole division never rounds up.', 'The count of full shares comes first, then the rest.'] },
     },
     equal: {
       code: prog`
@@ -288,6 +289,7 @@ print(right / total)
   questions: {
     'pn-int-size': { answer: 3, miss: ['A Python int has no largest value.', 'A Python int has no largest value.', 'One int holds a number of any length.', ''], explain: 'A Python int grows as needed, so no special type is required.' },
     'pn-div-clock': { code: 'print((9 + 5) % 12)' },
+    'pn-div-even': { miss: ['That is true only for 0: here `/` keeps the fraction, so 4 / 2 is 2.', '', 'A remainder of a division by 2 is 0 or 1, never 2.', 'Twice any number is even, also twice 3.'] },
     'pn-op-trace': { code: 'print(20 - 2 * (3 + 4))' },
   },
 }

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 const slips: PackSlips = {
   lamps: {
@@ -17,6 +19,7 @@ const today = Number(require("fs").readFileSync(0, "utf8"));
 const code = 0b101001;
 console.log(code + today);
 `,
+    alone: swap(solutions.lamps, ['code + today', 'code']),
   },
   changed: {
     or: prog`
@@ -65,6 +68,7 @@ const lights = Number(require("fs").readFileSync(0, "utf8"));
 
 console.log(lights | 8);
 `,
+    turn: swap(solutions['switch-off'], ['& ~8', '^ 8']),
   },
   pack: {
     mirrored: prog`

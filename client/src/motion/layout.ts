@@ -243,7 +243,7 @@ export function rowLift(dx: number, w: number, h: number) {
 /** Sizes per structure, the widest any frame of the lesson needs. */
 export interface Metrics {
   /** Call stacks: the name column, every row of box widths each level has over the run, and each object's room. */
-  stacks?: Record<string, { name: number; levels: number[][][]; objects: { id: string; w: number; h: number }[] }>
+  stacks?: Record<string, { name: number; levels: number[][][]; objects: { id: string; w: number; h: number; far?: boolean; aims?: boolean }[] }>
   /** record: width of the data compartment; cell/circle: the block's width. */
   data: Record<string, number>
   /** Most slots a stack or queue ever holds in the lesson (its tray keeps that size). */
@@ -252,6 +252,8 @@ export interface Metrics {
   tmax: Record<string, number>
   /** Rows (arrays, queues, lists) whose values trade places in the run: the most places one moves in a step. */
   reach?: Record<string, number>
+  /** Structures a pointer names somewhere in the run: only these keep room for its tag. */
+  tagged?: Record<string, boolean>
   /** Arrays that ever show bars, or labelled ranges, somewhere in the run (their rows keep that height throughout). */
   tall?: Record<string, { bars: boolean; labelled: boolean; ranged: boolean }>
   /** Grids and timelines: the widest row heading or lane name in the run (that column keeps its width). */
@@ -478,13 +480,24 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       })
       for (const o of s.objects ?? []) {
         let had = g.objects.find((x) => x.id === o.id)
-        if (!had) g.objects.push((had = { id: o.id, w: 0, h: 0 }))
+        if (!had) g.objects.push((had = { id: o.id, w: 0, h: 0, far: o.far }))
         const cell = w(o.cells[0])
-        had.w = Math.max(had.w, o.cells.length * (cell + CALL.join) - CALL.join, textWidth(o.label, 12, false))
+        // An object that points on has its name beside it: the arrows leave from below.
+        had.aims ||= o.cells.some((x) => f.blocks[x]?.fields[0]?.ref)
+        const row = o.cells.length * (cell + CALL.join) - CALL.join
+        const name = textWidth(o.label, 12, false)
+        had.w = Math.max(had.w, had.aims ? row + 10 + name : Math.max(row, name))
         had.h = Math.max(had.h, 24 + (o.cells.some((x) => f.blocks[x]?.caption) ? CALL.cap : 0) + CALL.box)
       }
     }
-  return { stacks, data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
+  // A row whose values move along it keeps the room too: they pass there.
+  const tagged: Record<string, boolean> = Object.fromEntries(Object.keys(reach).map((id) => [id, true]))
+  for (const f of frames)
+    for (const p of f.pointers) {
+      const own = p.to ? f.blocks[p.to]?.of : undefined
+      if (own) tagged[own] = true
+    }
+  return { stacks, data, cap, tmax, reach, tagged, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
 }
 
 /** The call stack's sizes: a card's name, the caption over a box, the box, the padding, and the gaps between boxes, cards and object cells. */
@@ -531,6 +544,8 @@ export const refWidth = REF_W
 /* ---------------------------------------------------------------- layout */
 
 const TAG_BAND = 34
+/** Rows and tables: without a pointer anywhere in the run, they give up the room for its tag. */
+const QUIET = new Set(['array', 'grid', 'table'])
 const TITLE_H = 26
 
 interface Built {
@@ -662,7 +677,7 @@ const array: Builder = (s, f, m, width) => {
   const run = m.tall?.[s.id]
   const labelled = ranges.some((g) => g.label) || !!run?.labelled
   const below = labelled ? 50 : ranges.length || run?.ranged ? 6 : 0
-  const rowH = (bars || run?.bars ? 96 : 0) + h + 22 + TAG_BAND + 8 + below
+  const rowH = (bars || run?.bars ? 96 : 0) + h + 22 + (m.tagged && !m.tagged[s.id] ? 0 : TAG_BAND) + 8 + below
   const out: Placed[] = []
   const cellX = (i: number) => pad + (i % perRow) * (w + gap)
   const cellY = (i: number) => pad + Math.floor(i / perRow) * rowH + BAR
@@ -1491,13 +1506,18 @@ const frames: Builder = (s, f, m, width) => {
   if (!g) return { blocks: [], trays: [], w: 0, h: 0 }
   const { pad, gap, cap, box, between, join } = CALL
   const left = pad + g.name + 16
-  const objW = Math.max(0, ...g.objects.map((o) => o.w))
+  const colW = (far: boolean) => Math.max(0, ...g.objects.filter((o) => !!o.far === far).map((o) => o.w))
+  const nearW = colW(false)
+  const farW = colW(true)
+  const FAR = 56
+  const objW = nearW + (nearW && farW ? FAR : 0) + farW
   const full = (rows: number[][]) => Math.max(0, ...rows.map((r) => r.reduce((a, x) => a + x + gap, -gap)))
   // Rooms sit inside each other: every level gives up the padding on both sides.
   const inset = (k: number) => (s.rooms ? k * pad : 0)
   const natural = Math.max(left + CELL + pad, ...g.levels.map((rows, k) => left + full(rows) + pad + 2 * inset(k)))
-  const beside = !!objW && natural + 72 + objW <= width
-  const w = Math.min(natural, Math.max(left + CELL + pad, width))
+  const none = !g.levels.length
+  const beside = !none && !!objW && natural + 72 + objW <= width
+  const w = none ? 0 : Math.min(natural, Math.max(left + CELL + pad, width))
   // Boxes flow and wrap inside the card.
   const flow = (row: number[], level: number) => {
     const right = w - 2 * inset(level)
@@ -1517,7 +1537,7 @@ const frames: Builder = (s, f, m, width) => {
   // A call that never has a variable (main, waiting) needs only its name's height.
   const bare = (k: number) => !s.rooms && (g.levels[k] ?? []).every((r) => !r.length)
   const tallOf = g.levels.map((rows, k) => bare(k) ? 48 : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
-  const H = tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between)
+  const H = Math.max(0, tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between))
   const out: Placed[] = []
   const trays: Tray[] = []
   const marks: Mark[] = []
@@ -1536,6 +1556,31 @@ const frames: Builder = (s, f, m, width) => {
     if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: c.refused ? 'error' : 'muted' })
     y -= between
   })
+  // Objects that point at objects (or stand alone): two columns when they fit, then the objects they point at.
+  if (none || g.objects.some((o) => o.far || o.aims)) {
+    const cols = beside || 24 + objW <= Math.max(w, width)
+    const from = beside ? 0 : none ? 0 : H + 34
+    const start = beside ? w + 72 : none ? 0 : 24
+    const at = { near: from, far: from }
+    for (const slot of g.objects) {
+      const col = slot.far && cols ? 'far' : 'near'
+      const ox = col === 'far' && nearW ? start + nearW + FAR : start
+      const oy = at[col]
+      const o = s.objects?.find((q) => q.id === slot.id)
+      if (o) {
+        const last = o.cells.length * (size(f, m, s, o.cells[0]).w + join) - join
+        marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: slot.aims ? ox + last + 10 : ox, y: slot.aims ? oy + box / 2 + 4 : oy + slot.h - 4, anchor: 'start', sans: true, clear: true })
+        o.cells.forEach((id, i) => {
+          const z = size(f, m, s, id)
+          out.push({ id, x: ox + i * (z.w + join), y: oy, w: z.w, h: box, tagSide: 'top', enter: [0, 10] })
+        })
+      }
+      at[col] += slot.h + 22
+    }
+    const objH = g.objects.length ? Math.max(at.near, at.far) - 22 : 0
+    const objSpan = cols ? objW : Math.max(nearW, farW)
+    return { blocks: out, trays, marks, w: beside ? start + objW : Math.max(w, objW ? start + objSpan : 0), h: Math.max(H, objH) }
+  }
   // Beside the stack the first object stands level with the first call and later
   // ones above it, so each call's arrow finds its own row; the stack moves down
   // when the objects need more height. Under the stack they stand side by side
@@ -1748,10 +1793,17 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   }
   settle()
   const rects: Rect[] = [...Object.values(blocks), ...trays]
+  const kinds = new Map(f.structures.map((s) => [s.id, s.kind as string]))
   for (const l of lines) rects.push({ x: Math.min(l.x1, l.x2) - 6, y: Math.min(l.y1, l.y2) - 6, w: Math.abs(l.x2 - l.x1) + 12, h: Math.abs(l.y2 - l.y1) + 12 })
   for (const c of shapes) rects.push({ x: c.cx - c.r, y: c.cy - c.r, w: 2 * c.r, h: 2 * c.r })
   for (const p of Object.values(blocks)) {
     if (p.tagless) continue
+    const own = f.blocks[p.id]?.of ?? ''
+    if (QUIET.has(kinds.get(own) ?? '') && m.tagged && !m.tagged[own]) {
+      // Nothing points here in the whole run: only the small text under a cell and a new cell's way in need room.
+      rects.push({ x: p.x, y: p.y - 14, w: p.w, h: p.h + 14 + (f.blocks[p.id]?.under !== undefined ? 20 : 14) })
+      continue
+    }
     if (p.tagSide === 'top') rects.push({ x: p.x, y: p.y - TAG_BAND, w: p.w, h: TAG_BAND })
     if (p.tagSide === 'bottom') rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: TAG_BAND + 18 })
     if (p.tagSide === 'right') rects.push({ x: p.x + p.w, y: p.y, w: 70, h: p.h })

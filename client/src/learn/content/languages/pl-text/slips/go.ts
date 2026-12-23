@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 const slips: PackSlips = {
   twice: {
@@ -129,6 +131,8 @@ func main() {
 	fmt.Printf("\"C:%s\"\n", name)
 }
 `,
+    slash: swap(solutions.quoted, ['C:\\\\', 'C:/']),
+    two: swap(solutions.quoted, ['C:\\\\', 'C:\\\\\\\\']),
   },
   report: {
     glued: prog`

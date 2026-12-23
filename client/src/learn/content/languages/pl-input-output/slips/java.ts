@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/java'
 
 const slips: PackSlips = {
   welcome: {
@@ -25,6 +27,7 @@ public class Main {
     }
 }
 `,
+    loose: swap(solutions.welcome, ['"!"', '" !"']),
   },
   surname: {
     order: prog`
@@ -51,6 +54,7 @@ public class Main {
     }
 }
 `,
+    tight: swap(solutions.surname, ['", "', '","']),
   },
   area: {
     sum: prog`
@@ -171,6 +175,7 @@ public class Main {
     }
 }
 `,
+    small: swap(solutions.three, ['println(a + b + c)', 'println((int) (a + b + c))']),
   },
 }
 export default slips

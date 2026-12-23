@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/cpp'
 
 const slips: PackSlips = {
   twice: {
@@ -79,6 +81,8 @@ int main() {
     std::cout << "\"C:" << name << "\"\n";
 }
 `,
+    slash: swap(solutions.quoted, ['C:\\\\', 'C:/']),
+    two: swap(solutions.quoted, ['C:\\\\', 'C:\\\\\\\\']),
   },
   report: {
     glued: prog`
