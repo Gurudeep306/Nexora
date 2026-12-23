@@ -11,6 +11,7 @@ import { plInfo, type PlLang } from '../../content/languages/langs'
 import { CodeMorph, CodeText } from './Code'
 import { Inline } from '../../md'
 import { Beat, FromPack, getPack, useTopicPack } from './packs'
+import { useTarget } from './target'
 
 const ICON: Record<BridgeLabel, LucideIcon> = { same: Equal, words: ArrowLeftRight, trap: TriangleAlert, only: Star, not: CircleSlash }
 
@@ -19,20 +20,22 @@ const ICON: Record<BridgeLabel, LucideIcon> = { same: Equal, words: ArrowLeftRig
  * choosing a language turns it into that language's code, and every row says
  * what the difference is worth: same, new words, a trap, only there, not there.
  */
-export function BridgeBlock({ id, title = 'In another language', rows }: { id: string; title?: string; rows: { id: string; name: string }[] }) {
+export function BridgeBlock({ id, next, title = 'In another language', rows }: { id: string; next?: true; title?: string; rows: { id: string; name: string }[] }) {
   return (
     <FromPack pick={(p) => p.bridge[id]} title={title} height={360}>
-      {(mine, pack, topic) => <Bridge key={pack.lang} id={id} title={title} rows={rows} mine={mine} pack={pack} topic={topic} />}
+      {(mine, pack, topic) => <Bridge key={pack.lang} id={id} next={next} title={title} rows={rows} mine={mine} pack={pack} topic={topic} />}
     </FromPack>
   )
 }
 
-function Bridge({ id, title, rows, mine, pack, topic }: { id: string; title: string; rows: { id: string; name: string }[]; mine: BridgeSide; pack: LangPack; topic: string }) {
+function Bridge({ id, next, title, rows, mine, pack, topic }: { id: string; next?: true; title: string; rows: { id: string; name: string }[]; mine: BridgeSide; pack: LangPack; topic: string }) {
   const { langs } = useTopicPack()!
   const others = langs.filter((l) => l !== pack.lang)
   const vp = useViewport()
   const still = useReducedMotion()
-  const [to, setTo] = useState<PlLang>(others.find((l) => l === (pack.lang === 'python' ? 'c' : 'python')) ?? others[0] ?? pack.lang)
+  const [here, setHere] = useState<PlLang>(others.find((l) => l === (pack.lang === 'python' ? 'c' : 'python')) ?? others[0] ?? pack.lang)
+  const [picked, pick] = useTarget(pack.lang, langs)
+  const [to, setTo] = next ? [picked, pick] : [here, setHere]
   const [theirs, setTheirs] = useState<{ lang: PlLang; side: BridgeSide } | null>(null)
   const [failed, setFailed] = useState(false)
   // The first change waits until the block is in view, so it is seen.

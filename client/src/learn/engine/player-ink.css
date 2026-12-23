@@ -90,6 +90,7 @@
 :root[data-ui='ink'] .vzi .viz-play:hover { background-color: var(--text); opacity: 0.88; }
 :root[data-ui='ink'] .vzi .viz-play:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .vzi .vzi-count { color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .vzi .vzi-at { display: inline-block; text-align: end; }
 :root[data-ui='ink'] .vzi .viz-scrub {
   /* The browser's own range, tinted with the ink colour (its filled part shows how far the steps have gone). */
   -webkit-appearance: auto; appearance: auto; block-size: auto; border-radius: 0; background: none; accent-color: var(--text);
@@ -107,7 +108,7 @@
 :root[data-ui='ink'] .vzi .viz-var-changed .viz-var-name { color: var(--text); }
 :root[data-ui='ink'] .vzi .viz-var-value { color: var(--text); }
 :root[data-ui='ink'] .vzi .viz-var-was { color: var(--text-2); }
-:root[data-ui='ink'] .vzi .viz-console { border: 0; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .vzi .viz-console { border: 0; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 :root[data-ui='ink'] .vzi .viz-call { color: var(--text-2); }
 :root[data-ui='ink'] .vzi .viz-call-top { color: var(--text); box-shadow: inset 2px 0 0 var(--text); }
 :root[data-ui='ink'] .vzi .viz-call-line { color: var(--text-2); }
@@ -134,11 +135,11 @@
   :root[data-ui='ink'] .vzi[data-compact] .vzi-count { white-space: nowrap; }
 }
 @media (width < 40rem) {
-  /* The slider has its own thin row over the buttons. */
-  :root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { column-gap: var(--s1); }
+  /* The slider and the count share a thin row over the buttons, so no step number or speed can push a button to a third row. */
   :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding-block: var(--s1) var(--s2); }
-  :root[data-ui='ink'] .vzi .vzi-scrub-box { order: -1; flex-basis: 100%; block-size: 24px; }
-  :root[data-ui='ink'] .vzi .vzi-count { margin-inline-start: auto; }
+  :root[data-ui='ink'] .vzi .vzi-scrub-box { order: -2; flex-basis: 60%; block-size: 24px; }
+  :root[data-ui='ink'] .vzi[data-compact] .vzi-count { order: -1; line-height: 24px; white-space: nowrap; }
+  :root[data-ui='ink'] .vzi[data-compact] .viz-controls .vzi-speed { margin-inline-start: auto; }
   /* The page's name stands right above its first picture, so the picture's own name gives its two lines to the drawing. */
   :root[data-ui='ink'] .nr-figure:first-child:has(.vzi[data-compact]) > .nr-figure-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
   :root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(300px, calc(100svh - 538px)); }

@@ -85,7 +85,7 @@ export const split: Algorithm = {
       go(0, n)
       paint()
       t.step('after', `Sorted, with ${made} comparisons. The longer the vector, the larger the gain.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -137,7 +137,7 @@ export const byLength: Algorithm = {
       }
       if (!asked) t.ask({ q: 'Same length: what does shorter(a, b) say?', answer: 'false', wrong: ['true', 'equal'], why: 'Less means strictly less.' })
       t.step('after', 'Shortest first. Words of equal length kept their old order, as stable_sort promises.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -195,7 +195,7 @@ export const bounds: Algorithm = {
       A.clear().ptr('lo', null).ptr('hi', null).ptr('it', ans).role(ans, 'found')
       t.print(String(ans))
       t.step('after', ans === n ? `Every item is less than ${x}, so the answer is end.` : `The answer is place ${ans}, ${a[ans] === x ? `the first ${x}` : `where ${x} would go`}, after ${looks} looks.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -216,13 +216,13 @@ export const compact: Algorithm = {
       const A = t.array('v', a, { label: 'v', index: false })
       let to = 0
       A.ptr('to', 0)
-      t.step('start', 'Get rid of the odd numbers. The pointer to marks where the next one we keep will go.')
+      t.step('start', 'Get rid of the odd numbers. “to” marks where the next one we keep will go.')
       a.forEach((x, i) => {
         A.clear().ptr('to', to).ptr('from', i)
         for (let k = 0; k < to; k++) A.role(k, 'done')
         A.role(i, 'active')
         if (odd(x)) {
-          t.step('look', `${x} is odd. Skip it. The pointer to stays.`)
+          t.step('look', `${x} is odd. Skip it: “to” stays.`)
           return
         }
         t.step('look', `${x} is even. Keep it.`)
@@ -241,7 +241,7 @@ export const compact: Algorithm = {
       for (let k = a.length - 1; k >= to; k--) A.remove(k)
       A.clear().ptr('first', null)
       t.step('erase', `erase is a member of the vector, so it can cut them off. ${to} are left.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -281,7 +281,7 @@ export const fold: Algorithm = {
       S.clear()
       t.print(String(sum))
       t.step('after', `accumulate hands back ${sum}. The vector is unchanged.`)
-    })
+    }, { snug: true })
   },
 }
 

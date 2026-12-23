@@ -65,6 +65,7 @@ if (school === 1) {
 } else {
   console.log(above(speed, limit));
 }
+console.log(limit);
 `,
 }
 export default solutions

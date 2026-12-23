@@ -86,6 +86,7 @@ fn main() {
     } else {
         println!("{}", above(speed, limit));
     }
+    println!("{limit}");
 }
 `,
 }

@@ -48,8 +48,9 @@ int total_with(int price,        // @bind
 int total(int price) {
     return total_with(price, 18); // @fill
 }
-total({=a});                     // @call1,done1
-total_with({=a}, {=b});          // @call2,done2`,
+printf("%d\n", total({=a}));     // @call1,done1
+printf("%d\n",
+    total_with({=a}, {=b}));     // @call2,done2`,
   },
   syntax: {
     define: [

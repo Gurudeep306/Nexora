@@ -17,7 +17,7 @@ for (const set of ['library', 'dsa', 'languages', 'gate']) {
     const { mods, runs } = await H.loadRuns([set]);
     assert.ok(runs.length >= (set === 'gate' ? 900 : set === 'dsa' ? 150 : set === 'languages' ? 40 : 8), `only ${runs.length} ${set} runs`);
     const problems = [];
-    for (const r of runs) for (const w of [760, 330]) problems.push(...H.midframes(mods, r.frames, w, r.id, { foresight: true }));
+    for (const r of runs) for (const w of [760, 330]) problems.push(...H.midframes(mods, r.frames, w, r.id, { foresight: true, tight: r.tight }));
     assert.equal(problems.length, 0, `${problems.length} problems, first:\n${problems.slice(0, 15).join('\n')}`);
   });
 }
@@ -26,7 +26,7 @@ for (const set of ['library', 'dsa', 'languages', 'gate']) {
   test(`mid-transition, Ink grammar (03 §G5): ${set} animations stay clear at t = 0.25, 0.5, 0.75`, async () => {
     const { mods, runs } = await H.loadRuns([set]);
     const problems = [];
-    for (const r of runs) for (const w of [760, 330]) problems.push(...H.midframes(mods, r.frames, w, r.id, { foresight: true, ink: true }));
+    for (const r of runs) for (const w of [760, 330]) problems.push(...H.midframes(mods, r.frames, w, r.id, { foresight: true, ink: true, tight: r.tight }));
     assert.equal(problems.length, 0, `${problems.length} problems, first:\n${problems.slice(0, 15).join('\n')}`);
   });
 }

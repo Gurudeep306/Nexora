@@ -13,7 +13,7 @@ import type { PlLang } from '../langs'
 /** Writes wait in memory first (a buffer). */
 const collects = (lang: PlLang) => lang === 'c' || lang === 'cpp' || lang === 'java' || lang === 'python'
 const byValue = (lang: PlLang) => lang === 'c' || lang === 'go' || lang === 'rust'
-const isNum = (w: string) => /^\d{1,3}$/.test(w)
+const isNum = (w: string) => /^-?\d+$/.test(w)
 const split = (v: unknown, d: string, max: number) => {
   const ws = String(v ?? '').trim().split(/\s+/).filter(Boolean).slice(0, max)
   return ws.length ? ws.map((w) => w.slice(0, 5)) : d.split(' ')
@@ -126,9 +126,9 @@ export const shut: Algorithm = {
       L.clear()
       if (bad >= 0) {
         L.role(bad, 'removed')
-        t.step('fail', byValue(lang) ? `${words[bad]} is no number. The function returns an error, here and now.` : `${words[bad]} is no number. An error is thrown, here and now.`)
+        t.step('fail', lang === 'c' ? `${words[bad]} is no number. ok is false now, so the loop ends.` : byValue(lang) ? `${words[bad]} is no number. The function returns an error, here and now.` : `${words[bad]} is no number. An error is thrown, here and now.`)
       }
-      t.ask({ q: bad >= 0 ? 'It leaves in the middle. What is the file now?' : 'All lines are read. What is the file now?', answer: 'closed', wrong: ['still open', 'deleted'] })
+      t.ask({ q: bad >= 0 ? 'It stops in the middle. What is the file now?' : 'All lines are read. What is the file now?', answer: 'closed', wrong: ['still open', 'deleted'] })
       L.clear()
       S.set(0, 'closed')
       S.role(0, 'active')
@@ -143,18 +143,22 @@ export const shut: Algorithm = {
 
 /* ───────────── Not in the folder ───────────── */
 
-const FOLDER: Record<string, string> = { 'list.txt': 'tea', 'best.txt': '70' }
+/** best.txt is not there yet, as on every first run. */
+const FOLDER: Record<string, string> = { 'last.txt': '70', 'week.txt': '40' }
+/** The same letters in another order: a typing mistake, not a new file. */
+const letters = (s: string) => [...s.toLowerCase()].sort().join('')
 export const find: Algorithm = {
   id: 'pl-file-missing',
   title: 'Not in the folder',
   legend: { compare: 'looked at now', found: 'this is it', removed: 'not there' },
-  inputs: [{ name: 'name', label: 'file', type: 'string', default: 'bets.txt', maxLen: 8 }],
-  random: () => ({ name: ['bets.txt', 'best.txt', 'list.txt', 'lost.txt'][rint(0, 3)] }),
+  inputs: [{ name: 'name', label: 'file', type: 'string', default: 'best.txt', maxLen: 8, hint: 'try last.txt, then lats.txt' }],
+  random: () => ({ name: ['best.txt', 'last.txt', 'lats.txt', 'week.txt'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    const name = String(inp.name ?? '').trim().slice(0, 8) || 'bets.txt'
+    const name = String(inp.name ?? '').trim().slice(0, 8) || 'best.txt'
     const names = Object.keys(FOLDER)
     const at = names.indexOf(name)
+    const meant = at < 0 ? names.find((n) => letters(n) === letters(name)) : undefined
     return trace((t) => {
       const W = t.array('want', [name], { label: 'wanted', index: false })
       const F = t.array('folder', names, { label: 'in the folder', index: false })
@@ -168,16 +172,16 @@ export const find: Algorithm = {
       F.clear()
       if (at < 0) {
         W.role(0, 'removed')
-        t.ask({ q: 'It is not there. What does the program get?', answer: 'an error', wrong: ['empty text', 'list.txt'] })
+        t.ask({ q: 'It is not there. What does the program get?', answer: 'an error', wrong: ['empty text', 'last.txt'] })
         t.step('fail', 'Nothing to open: the program gets an error.')
         W.clear()
-        t.step('plan', 'It has a plan for that: start with 0.')
+        t.step('plan', meant ? 'The plan takes over: start with 0.' : 'It has a plan for that: start with 0.')
       } else {
         t.ask({ q: 'The file is there. What does the program get?', answer: 'its text', wrong: ['its name', 'an error'] })
         t.step('found', `It is opened and read: ${FOLDER[name]}.`)
       }
       t.print(at < 0 ? '0' : FOLDER[name])
-      t.step('done', at < 0 ? 'A missing file did not end the program.' : 'This time the plan was not needed.')
+      t.step('done', meant ? `But ${FOLDER[meant]} was waiting in ${meant}. A wrong letter looks just like a first run.` : at < 0 ? 'On the first run nothing is saved yet. That is no mistake.' : 'This time the plan was not needed.')
     })
   },
 }

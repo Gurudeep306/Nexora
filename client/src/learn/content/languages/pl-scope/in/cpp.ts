@@ -37,11 +37,11 @@ void tick() {
 for (int c = 0; c < {=calls}; c++)
     tick();                      // @done`,
     'pl-scope-lookup': prog`
-int x = 1, total = 7;            // @search
+int x = 1, total = 7;            // @room2
 int main() {
-    int x = 2, w = 5;            // @search
+    int x = 2, w = 5;            // @room1
     {
-        int y = 3;               // @search
+        int y = 3;               // @room0
         std::cout << {=name};    // @start,found,error
     }
 }`,
@@ -548,6 +548,7 @@ int main() {
     } else {
         std::cout << above(speed, limit) << "\n";
     }
+    std::cout << limit << "\n";
 }
 `,
       idiom: 'It works, but `school_limit` would be clearer than a second `limit`.',
@@ -582,6 +583,7 @@ int g() { int x = 2; x++; return f(); }
 int main() {
     std::cout << g() << "\n";
 }` },
+    'sc-life-gc': { answer: 2, explain: 'A vector frees its memory when its room ends. The compiler puts that in for you.' },
   },
 }
 export default pack

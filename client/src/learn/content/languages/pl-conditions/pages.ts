@@ -194,6 +194,7 @@ const shortCircuit: Page = {
       slips: [
         { id: 'above', out: ['yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'An average of exactly 40 is enough. Does your question let it through?' },
         { id: 'zero', out: ['yes\n', 'no\n', 'yes\n', 'no\n', 'yes\n'], say: 'A count of 0 gives yes here. With nobody to count there is no average, so the answer should be no.' },
+        { id: 'late', langs: ['python', 'java', 'go', 'rust'], out: ['yes\n', 'no\n', { stops: { python: 'ZeroDivisionError', java: 'ArithmeticException', go: 'divide by zero', rust: 'divide by zero' } }, 'no\n', 'yes\n'], say: 'A count of 0 stops the program: it still divides by 0. Which side of your condition runs first?' },
       ],
     },
     { t: 'bridge', id: 'guard', rows: [{ id: 'stop', name: 'Stops when settled' }, { id: 'fallback', name: 'A value to fall back on' }] },

@@ -70,6 +70,7 @@ if school == 1:
     near_school(speed)
 else:
     on_the_road(speed)
+print(limit)
 `,
 }
 export default solutions

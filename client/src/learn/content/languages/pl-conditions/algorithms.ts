@@ -111,12 +111,14 @@ export const leap: Algorithm = {
     const w = words(lang)
     const y = num(inp.y, 1900, 1, 9999)
     return trace((t) => {
-      const T = t.tree('expr', { label: `Is ${y} a leap year?` })
+      const T = t.tree('expr', { label: `Is ${y} a leap year?`, dense: true })
       const or = T.node(w.or)
       const and = T.node(w.and)
-      const d4 = T.node(`% 4 ${w.eq} 0`)
-      const d100 = T.node(`% 100 ${w.ne} 0`)
-      const d400 = T.node(`% 400 ${w.eq} 0`)
+      // JavaScript's === is one letter longer: without the spaces the tree still fits a phone.
+      const zero = (n: number, op: string) => (lang === 'js' ? `%${n}${op}0` : `%${n} ${op} 0`)
+      const d4 = T.node(zero(4, w.eq))
+      const d100 = T.node(zero(100, w.ne))
+      const d400 = T.node(zero(400, w.eq))
       T.setRoot(or)
       T.setChild(or, 0, and)
       T.setChild(or, 1, d400)
@@ -310,7 +312,7 @@ const VALUES: Record<'c' | 'cpp' | 'python' | 'js' | 'java' | 'go' | 'rust', Ver
     { v: 'true', is: true, why: 'A bool is the only thing Rust accepts.' },
     { v: '3', is: null, ask: 'count != 0', why: 'A number is refused. Ask a question about it: count != 0.' },
     { v: '""', is: null, ask: '!s.is_empty()', why: 'Text is refused. Ask: !s.is_empty().' },
-    { v: 'None', is: null, ask: 'found.is_some()', why: 'None is refused. Ask: found.is_some().' },
+    { v: 'None', is: null, ask: 'x.is_some()', why: 'None is refused. Ask: x.is_some().' },
   ],
 }
 
@@ -326,7 +328,7 @@ export const truthy: Algorithm = {
     const list = VALUES[lang as keyof typeof VALUES] ?? VALUES.python
     const strict = list.some((x) => x.is === null)
     return trace((t) => {
-      const g = t.grid('v', list.map((x) => [x.v, '']), { label: strict ? 'Used as a condition' : 'Turned into true or false', colLabels: ['value', strict ? 'result' : 'counts as'] })
+      const g = t.grid('v', list.map((x) => [x.v, '']), { label: strict ? 'Used as a condition' : 'Turned into true or false', colLabels: ['value', strict ? 'result' : 'counts as'], dense: true })
       t.step('start', strict ? 'Can these values be used as a condition?' : 'Every value here can be used as a condition. Which count as true?')
       // The value most people get wrong in this language.
       const trap = { c: '-1', cpp: '-1', python: '"0"', js: '[]' }[lang as string] ?? '3'

@@ -111,7 +111,7 @@ export interface GridState {
   roles?: Record<string, Role> // "r,c"
   rowLabels?: string[]
   colLabels?: string[]
-  /** Small cells, for digits and letters: a wide grid keeps its text readable on a phone. */
+  /** Small cells, close together: a wide grid keeps its text readable on a phone, or shares the picture with another one. */
   dense?: boolean
   /** Dependency arrows between cells — "dp[i][j] comes from these". */
   arrows?: GridArrow[]
@@ -176,6 +176,8 @@ export interface TreeState {
   label?: string
   nodes: TreeNode[]
   roots: string[]
+  /** Small nodes on levels close together, so a tree of four levels fits a phone. */
+  dense?: boolean
   /** Binary: keep left/right slots apart even when one child is missing. */
   binary?: boolean
   roles?: Record<string, Role>
@@ -302,7 +304,7 @@ export interface FramesState {
   id: string
   label?: string
   /** The first call first. */
-  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string }[]
+  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string; refused?: boolean }[]
   /** Scopes instead of calls: each is a room inside the one before it. */
   rooms?: boolean
   /** A cell with `ref` points at another object; `far` puts an object in a second column, for what others point at. */
@@ -365,6 +367,8 @@ export interface Frame {
   /** One sentence, plain language: what is happening and why. */
   note: string
   structures: Structure[]
+  /** Drawn with tight spacing (`trace(body, { snug: true })`). */
+  snug?: boolean
   /**
    * The step's line with its values filled in and worked out, first the
    * code, last the result (x = 8 + 12 → x = 20; a[j] > a[j+1] → 5 > 1 → true).

@@ -36,6 +36,11 @@ export const attempt: Page = {
       slips: [
         { id: 'stops', out: ['7 1\n', '7 0\n', '0 1\n', '-5 1\n'], say: 'It stops at the first bad word. There may be good ones after it.' },
         { id: 'counts-all', out: ['12 4\n', '7 2\n', '0 1\n', '1 4\n'], say: 'The sum is right. The second number counts every word: when should it go up?' },
+        { id: 'counts-good', out: ['12 2\n', '7 2\n', '0 0\n', '1 3\n'], say: 'The second number counts the words that are numbers. The task asks for the others.' },
+        { id: 'no-minus', out: ['12 2\n', '7 0\n', '0 1\n', '6 2\n'], say: '−5 was not taken for a number. A check for digits only does not know the minus.', langs: ['python'] },
+        { id: 'uncaught', out: [{ stops: { python: 'ValueError', java: 'NumberFormatException', cpp: 'invalid_argument', rust: 'ParseIntError' } }, '7 0\n', { stops: { python: 'ValueError', java: 'NumberFormatException', cpp: 'invalid_argument', rust: 'ParseIntError' } }, { stops: { python: 'ValueError', java: 'NumberFormatException', cpp: 'invalid_argument', rust: 'ParseIntError' } }], say: 'The first word that is no number ends the whole program. Which line can fail, and who catches that?', langs: ['python', 'java', 'cpp', 'rust'] },
+        { id: 'not-a-number', out: ['NaN 0\n', '7 0\n', 'NaN 0\n', 'NaN 0\n'], say: 'NaN means “not a number”. Number gives it for x without an error, and it spoils every sum. When should you look?', langs: ['js'] },
+        { id: 'ignored', out: ['12 0\n', '7 0\n', '0 0\n', '1 0\n'], say: 'No word was counted as bad. Atoi hands back an error beside the number: what do you do with it?', langs: ['go'] },
       ],
     },
     {
@@ -96,6 +101,8 @@ export const way: Page = {
       slips: [
         { id: 'skips', out: ['50\n', '50\n', '80\n', '0\n'], say: 'cake was left out in silence. An order with something missing should have no bill.' },
         { id: 'both', out: ['50\n', 'no bill\n50\n', '80\n', 'no bill\n0\n'], say: 'It says no bill, and then prints one. After a failure, should total still hand back a number?' },
+        { id: 'none', out: ['50\n', 'no bill\nNone\n', '80\n', 'no bill\nNone\n'], say: 'After “no bill” comes None: total printed the message and handed back nothing. Who should print it?', langs: ['python'] },
+        { id: 'uncaught', out: ['50\n', { stops: { python: 'KeyError', js: 'not on the menu', java: 'IllegalArgumentException', cpp: 'out_of_range', rust: 'not on the menu' } }, '80\n', { stops: { python: 'KeyError', js: 'not on the menu', java: 'IllegalArgumentException', cpp: 'out_of_range', rust: 'not on the menu' } }], say: 'The error went past total and past main, and the program stopped. Where should it be met?', langs: ['python', 'js', 'java', 'cpp', 'rust'] },
       ],
     },
     {
@@ -157,6 +164,7 @@ export const refuse: Page = {
       slips: [
         { id: 'negative', out: ['70\nrefused\n50\n', '0\nrefused\n', '105\n105\n95\n', 'refused\n'], say: 'Someone took −5, and now there is more than before. Which amounts make no sense?' },
         { id: 'edge', out: ['70\nrefused\n50\n', 'refused\n99\n', 'refused\nrefused\n90\n', 'refused\n'], say: 'There are 100, and somebody wants exactly 100. Is that too much?' },
+        { id: 'zero', out: ['70\nrefused\n50\n', '0\nrefused\n', 'refused\n100\n90\n', 'refused\n'], say: 'Somebody took 0 and it went through. The task refuses 0 as well: look at the edge of that check.' },
       ],
     },
     {
@@ -216,6 +224,10 @@ export const quiet: Page = {
       slips: [
         { id: 'as-zero', out: ['56 1\n', '72 0\n', '0 2\n', '25 2\n'], say: '80 and 90 can’t have an average of 56. By how many words did you divide?' },
         { id: 'zero-if-none', out: ['85 1\n', '72 0\n', '0 2\n', '50 2\n'], say: 'x and y have no average, not an average of 0. What should it say then?' },
+        { id: 'decimals', out: ['85.0 1\n', '72.5 0\n', 'no marks\n', '50.5 2\n'], say: 'The average has a decimal point. The task wants it without: which division gives whole numbers?', langs: ['python'] },
+        { id: 'half', out: ['85 1\n', '72.5 0\n', 'no marks\n', '50.5 2\n'], say: 'The average has decimals now. The task wants it without: what cuts them off?', langs: ['js'] },
+        { id: 'by-nothing', out: ['85 1\n', '72 0\n', { stops: 'by zero' }, '50 2\n'], say: 'With x and y no number was counted, and nothing can be divided by 0. What should you look at before you divide?', langs: ['python', 'java', 'go', 'rust'] },
+        { id: 'nan', out: ['85 1\n', '72 0\n', 'NaN 2\n', '50 2\n'], say: 'x and y give NaN: that is 0 divided by 0. What should you look at before you divide?', langs: ['js'] },
       ],
     },
     {

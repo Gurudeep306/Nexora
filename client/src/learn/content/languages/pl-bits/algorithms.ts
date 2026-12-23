@@ -24,21 +24,21 @@ export const row: Algorithm = {
     const n = num(inp, 'n', 13, 31)
     const b = bits(n, 5)
     return trace((t) => {
-      const g = t.grid('row', [[16, 8, 4, 2, 1], b, ['', '', '', '', '']], { rowLabels: ['worth', 'bit', 'adds'] })
+      const g = t.grid('row', [b, ['', '', '', '', '']], { rowLabels: ['bit', 'adds'], colLabels: ['16', '8', '4', '2', '1'] })
       t.step('start', `${n}, as the computer keeps it: five switches, on (1) or off (0).`)
       let sum = 0
       b.forEach((on, i) => {
         g.clear()
-        for (let k = 0; k < i; k++) g.role(1, k, b[k] ? 'done' : 'dim')
-        g.role(1, i, 'active')
+        for (let k = 0; k < i; k++) g.role(0, k, b[k] ? 'done' : 'dim')
+        g.role(0, i, 'active')
         const worth = 16 >> i
         if (i === 1) t.ask({ q: `The next bit is ${on}. What does it add?`, answer: on ? '8' : '0', wrong: ['0', '1', '8'] })
-        g.set(2, i, on ? worth : 0)
+        g.set(1, i, on ? worth : 0)
         sum += on ? worth : 0
         t.step('add', on ? `On, and worth ${worth}. So far: ${sum}.` : `Off: it adds nothing.`)
       })
       g.clear()
-      for (let k = 0; k < 5; k++) g.role(1, k, b[k] ? 'done' : 'dim')
+      for (let k = 0; k < 5; k++) g.role(0, k, b[k] ? 'done' : 'dim')
       t.print(String(n))
       t.step('print', `Together ${n}. Each place is worth twice the one to its right.`)
     })
@@ -62,8 +62,7 @@ export const combine: Algorithm = {
     const b = num(inp, 'b', 10, 15)
     return trace((t) => {
       const g = t.grid('rows', [[...bits(a, 4), a], [...bits(b, 4), b], ...[0, 1, 2].map(() => ['', '', '', '', ''])], {
-        rowLabels: ['a', 'b', 'a & b', 'a | b', 'a ^ b'],
-        colLabels: ['8', '4', '2', '1', 'value'],
+        rowLabels: ['a', 'b', 'a&b', 'a|b', 'a^b'],
       })
       t.step('start', `${a} and ${b}, bit above bit.`)
       const line = (r: number, value: number, step: string, bit: (x: number, y: number, z: number) => string, end: string) => {
@@ -190,7 +189,7 @@ export const colour: Algorithm = {
       g.clear().role(1, 2, 'active')
       t.step('red', 'Slide 16 places. Green and blue fall off, and red is left: 255.')
       g.rows[2] = ['', 'FF', '88', '']
-      g.clear().role(1, 3, 'done').role(2, 2, 'active').role(2, 1, 'dim').arrow([0, 1], [2, 2])
+      g.clear().role(1, 3, 'done').role(2, 2, 'active').role(2, 1, 'dim')
       t.step('slide', 'Green needs only 8 places. But red is still in front of it.')
       t.ask({ q: 'What takes the red away?', answer: 'A mask', wrong: ['A slide'] })
       g.rows[2] = ['', '', '88', 136]

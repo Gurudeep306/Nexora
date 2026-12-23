@@ -11,10 +11,12 @@ const slips: PackSlips = {
         }
         good++;`]),
     'from-zero': swap(s.read, ['number\\n", i)', 'number\\n", i - 1)']),
+    begins: swap(s.read, [String.raw` || *end != '\0'`, '']),
   },
   check: {
     'zero-ok': swap(s.check, ['*amount <= 0', '*amount < 0']),
     'one-reason': swap(s.check, ['"not above 0"', '"not a number"']),
+    begins: swap(s.check, [String.raw` || *end != '\0'`, '']),
   },
   save: {
     overwrites: swap(s.save, [String.raw`    for (int i = 0; i < good; i++) fprintf(f, "%s %d\n", names[i], amounts[i]);

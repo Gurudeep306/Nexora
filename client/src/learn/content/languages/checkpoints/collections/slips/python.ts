@@ -19,6 +19,7 @@ const slips: PackSlips = {
   top: {
     smallest: swap(s.top, [', reverse=True', '']),
     all: swap(s.top, ['[:3]', '']),
+    turned: swap(s.top, ['sold[item], reverse=True)', 'sold[item])[::-1]']),
   },
   seats: {
     apart: swap(s.seats, ['"." * k in input()', 'input().count(".") >= k']),
