@@ -3699,6 +3699,7 @@
           "reason": "Includes the false statement III."
         }
       ],
+      "shortcut": "One example kills III: any S-attributed definition is L-attributed, and LR parsers evaluate it. That removes C and D. II falls because recursion needs many copies of the locals. So B.\n\n- **Works when:** a statement says “no … can”: one example is enough.\n- **Fails when:** it says “every … can”. For bottom-up parsing and L-attributed definitions that is false too.",
       "pitfalls": [
         "Treating \"L-attributed\" as \"has inherited attributes\" — S-attributed definitions are a subset of L-attributed ones."
       ],

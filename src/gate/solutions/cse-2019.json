@@ -2533,6 +2533,7 @@
           "reason": "Assigns into $T$ and uses $T$ in a production where $T$ does not occur."
         }
       ],
+      "shortcut": "The type starts at T. In `D → T L` it can go only to L: $X_1=L$, $X_2=T$. In `L → L1 , id` no T exists, so B, C and D fall: A.\n\n- **Works when:** a blank may hold only a symbol of its own rule.\n- **Fails when:** the type stands behind the names, `D → L T`. Then T comes too late for L.",
       "verification": "Each rule only references symbols in its own production and every inherited value comes from the parent or a left sibling (L-attributed)."
     },
     "cse-2019-cs-37": {

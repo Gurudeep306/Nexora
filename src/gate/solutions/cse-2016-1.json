@@ -3134,6 +3134,7 @@
           "reason": "aab is derivable: S ⇒ aA ⇒ aSb ⇒ aab."
         }
       ],
+      "shortcut": "First and last number. The first complete right side is the second a, `S → a`: 2. The root is `S → aA`: 1 is last. Only 2 3 1 fits: C.\n\n- **Works when:** every action stands at the end of its rule.\n- **Fails when:** an option differs only in the middle, or says “syntax error”. Then do the reductions.",
       "pitfalls": [
         "Printing in derivation order (1 3 2) instead of reduction order."
       ],

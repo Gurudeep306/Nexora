@@ -3933,6 +3933,7 @@
         "value": "S→L1.L2: S.val = L1.val + L2.val/$2^{\\text{L2.len}}$; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.",
         "matchesKey": true
       },
+      "shortcut": "One list rule serves both sides of the point. Carry **val** and **len**: val doubles and adds, len counts. Only `S → L.L` divides: $5+5/2^3=5.625$.\n\n- **Works when:** only synthesized attributes are allowed, because len rises with val.\n- **Fails when:** you drop len: `.1` and `.001` both have val 1, but they are 0.5 and 0.125.",
       "pitfalls": [
         "Without the $len$ attribute the fraction cannot be weighted, because $.1$ and $.001$ are different values."
       ],

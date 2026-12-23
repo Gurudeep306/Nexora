@@ -4248,7 +4248,7 @@
           "reason": "65 is what you get if every ε-rule contributed 0: $10 + 50 + 0 + 5$."
         }
       ],
-      "shortcut": "Each nonterminal = (its per-letter value × number of letters) + its ε-value: $D = 2 \\times 5 - 5 = 5$, $H = 1 \\times 50 - 10 = 40$, $T = 0 \\times 500 - 5 = -5$, $U = 5$ ⇒ $45$.",
+      "shortcut": "Letters times step, plus the ε-value. M: $2\\cdot 5-5=5$. L: $1\\cdot 50-10=40$. C: none, so only its ε gives −5. K: 5. Sum $45$: A.\n\n- **Works when:** each letter adds the same number, and every chain ends in one ε.\n- **Fails when:** a rule multiplies, as in `D.val = 2 * D1.val`. Then the ε-value is multiplied too.",
       "pitfalls": [
         "Forgetting that $T$ still appears (as $\\epsilon$) and contributes $-5$ even though there is no \"C\".",
         "Adding the ε-value once per letter instead of once at the end of the chain."

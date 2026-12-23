@@ -2109,7 +2109,7 @@
           "reason": "Rule 1 is not S-attributed: $B.i$ and $A.i$ are inherited."
         }
       ],
-      "shortcut": "Child attribute on the left of \"=\" ⇒ not S. If that child reads a sibling to its **right** ⇒ not L either.",
+      "shortcut": "Read the name before each `=`. Rule 1: child A takes from B, which comes later: neither. Rule 2: child D takes from C, which comes before: L, not S. Rule 3: only the parent: both. So C.\n\n- **Works when:** all assignments of a rule are tested; one bad one is enough.\n- **Fails when:** a child takes the parent's synthesized attribute. No later child is in sight, and it is still not L.",
       "pitfalls": [
         "Calling an attribute synthesized just because it has the same name `i` everywhere; what matters is whether it is defined at the head or at a child.",
         "Forgetting that S-attributed ⊂ L-attributed, so Rule 3 is both."

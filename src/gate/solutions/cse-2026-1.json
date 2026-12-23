@@ -6738,7 +6738,7 @@
           "reason": "Both SDDs call $\\mathit{put}$ once per id with the declared type, e.g. $(\\mathit{id}_1,\\mathit{int}), (\\mathit{id}_2,\\mathit{int})$."
         }
       ],
-      "shortcut": "An attribute of the production head is synthesized; an attribute of a body symbol is inherited. SDD1 has heads D and T computing values, so it cannot be \"only inherited\"; SDD2 never sets a body attribute, so it is S-attributed.",
+      "shortcut": "Test “only” first. In SDD1, `T.type = int` is synthesized, so “only inherited” is false: C is out. SDD2 gives values only to parents: B is true. Both make a type and one or more ids, and store each id with that type: A and D.\n\n- **Works when:** an option joins two claims: one false half is enough.\n- **Fails when:** you want to confirm A or D. That needs the languages and the calls themselves.",
       "pitfalls": [
         "Accepting (C) because SDD1 is the textbook L-attributed type-declaration example — the clause \"only inherited\" makes it false.",
         "Thinking the put side effect makes SDD2 non-S-attributed: side effects that read synthesized attributes of children are allowed.",

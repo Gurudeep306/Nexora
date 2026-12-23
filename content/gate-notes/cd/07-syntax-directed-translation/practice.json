@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "nx-cd-07-01-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Find the value at the root for the input `4 & 3 @ 5 @ 2 # 6`.\n\n```\nP → P1 # Q { P.v = P1.v * Q.v }    P → Q   { P.v = Q.v }\nQ → R @ Q1 { Q.v = R.v - Q1.v }    Q → R   { Q.v = R.v }\nR → R1 & D { R.v = R1.v + D.v }    R → D   { R.v = D.v }\nD → num    { D.v = num.val }\n```",
+    "answer": 24,
+    "solution": [
+      "& stands lowest in the grammar, then @, then #: `((4 & 3) @ 5 @ 2) # 6`.",
+      "`Q → R @ Q1` repeats Q at the right end, so @ groups from the right: `7 @ (5 @ 2)` is $7-(5-2)=4$.",
+      "# multiplies here: $4\\cdot 6=24$."
+    ],
+    "concept": "The grammar gives the brackets, the rules give the operations",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "This groups @ from the left: $(7-5-2)\\cdot 6$."
+      },
+      {
+        "answer": 14,
+        "why": "This does # before @: $7-(5-2\\cdot 6)$. # is made in P, at the top, so it comes last."
+      }
+    ],
+    "blocks": [
+      "fig-root",
+      "trick-brackets"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Find M.v at the root for the input `xyxx`.\n\n```\nM → x M1 { M.v = 4 + M1.v }\nM → y M1 { M.v = 2 * M1.v }\nM → ε    { M.v = 3 }\n```",
+    "answer": 26,
+    "solution": [
+      "The innermost M is ε and has the value 3. Work from the end of the input to its start.",
+      "x: $3+4=7$. x: $7+4=11$. y: $2\\cdot 11=22$. x: $22+4=26$."
+    ],
+    "concept": "Mixed steps: walk the chain from its ε end",
+    "common_wrong": [
+      {
+        "answer": 22,
+        "why": "The letters were used from the first to the last: 7, 14, 18, 22. The tree starts at the ε, after the last letter."
+      },
+      {
+        "answer": 23,
+        "why": "The value 3 of the ε-rule was left out at the start and added at the end."
+      }
+    ],
+    "blocks": [
+      "ex-chain",
+      "trick-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In this grammar `+` multiplies and `*` adds.\n\n```\nE → E1 + T { E.v = E1.v * T.v }    E → T   { E.v = T.v }\nT → T1 * F { T.v = T1.v + F.v }    T → F   { T.v = F.v }\nF → num    { F.v = num.val }\n```\n\nWhich inputs have the value 12 at the root?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`2 + 2 * 4`"
+      },
+      {
+        "l": "B",
+        "t": "`4 + 8`"
+      },
+      {
+        "l": "C",
+        "t": "`5 * 7`"
+      },
+      {
+        "l": "D",
+        "t": "`3 * 1 + 3`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Group `*` first, then use the rules.",
+      "A: $2\\cdot(2+4)=12$. B: $4\\cdot 8=32$. C: $5+7=12$. D: $(3+1)\\cdot 3=12$.",
+      "So A, C and D."
+    ],
+    "concept": "Grouping from the grammar, arithmetic from the rules",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "This reads + as a plus. In this scheme `4 + 8` is $4\\cdot 8$."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "A and D have two operators. `*` is made in T, so its sum is finished before the product."
+      }
+    ],
+    "blocks": [
+      "ex-swapped",
+      "trick-brackets"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Digits D are 0, 1, 2, 3 with their usual values. Find X.v for the input `13.02`.\n\n```\nX → N . F  { X.v = N.v + F.v }\nN → N1 D   { N.v = 4 * N1.v + D.v }     N → D  { N.v = D.v }\nF → D F1   { F.v = (D.v + F1.v) / 4 }   F → D  { F.v = D.v / 4 }\n```",
+    "answer": 7.125,
+    "solution": [
+      "Before the point: a number in base 4, $4\\cdot 1+3=7$.",
+      "After the point the last digit is innermost: $2/4=0.5$, then $(0+0.5)/4=0.125$.",
+      "Sum: $7.125$."
+    ],
+    "concept": "Base b: multiply by b before the point, divide by b once per digit after it",
+    "common_wrong": [
+      {
+        "answer": 7.5,
+        "why": "The 0 was skipped. It adds nothing itself, but it divides the 2 once more."
+      },
+      {
+        "answer": 7.02,
+        "why": "The digits after the point were read as decimal digits."
+      }
+    ],
+    "blocks": [
+      "ex-base3",
+      "ex-halves",
+      "trick-read-number"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-01-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The bits after a point are made by the left-recursive rules `F → F1 B` and `F → B`. The second rule is\n\n`F → B { F.w = 1 / 2; F.val = B.val / 2 }`\n\nWhich rule for `F → F1 B` makes F.val the value of all the bits, so that `.101` gives 0.625?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`F.w = F1.w / 2; F.val = F1.val + B.val * F.w`"
+      },
+      {
+        "l": "B",
+        "t": "`F.w = F1.w / 2; F.val = F1.val + B.val * F1.w`"
+      },
+      {
+        "l": "C",
+        "t": "`F.w = 2 * F1.w; F.val = F1.val + B.val * F.w`"
+      },
+      {
+        "l": "D",
+        "t": "`F.w = F1.w / 2; F.val = (F1.val + B.val) * F.w`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The new bit is one place further from the point, so it is worth half as much as the last one: `F.w = F1.w / 2`.",
+      "The old bits keep their value and the new bit adds its own: `F1.val + B.val * F.w`.",
+      "Check with 101: 0.5, then $0.5+0\\cdot 0.25$, then $0.5+1\\cdot 0.125=0.625$."
+    ],
+    "concept": "A second attribute can carry the weight of the last bit",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The weight of the old last bit is used, so the second bit is worth 1/2 again: 101 gives 0.75."
+      },
+      {
+        "answer": "C",
+        "why": "The weights grow: 1/2, 1, 2. They must shrink."
+      },
+      {
+        "answer": "D",
+        "why": "The old value is multiplied again, although it was finished."
+      }
+    ],
+    "blocks": [
+      "fig-bits",
+      "ex-longest"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-01-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does S.x count at the root?\n\n```\nS → ( S1 ) S2 { S.x = S2.x + 1 }\nS → ε         { S.x = 0 }\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "All pairs of brackets"
+      },
+      {
+        "l": "B",
+        "t": "The depth of the brackets"
+      },
+      {
+        "l": "C",
+        "t": "The pairs that lie in no other pair"
+      },
+      {
+        "l": "D",
+        "t": "The pairs with nothing inside"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "S1 is the inside of the first pair, and its x is never used.",
+      "Only S2, the rest behind the pair, is counted on. So each pair that lies in no other pair adds 1.",
+      "`( ( ) ( ) ) ( )` gives 2: four pairs in all, two of them outermost."
+    ],
+    "concept": "An attribute that a rule ignores is lost",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "For all pairs the rule would be `S1.x + S2.x + 1`."
+      },
+      {
+        "answer": "B",
+        "why": "For the depth the rule would be `max(S1.x + 1, S2.x)`."
+      },
+      {
+        "answer": "D",
+        "why": "A pair with an empty inside gets no special treatment here."
+      }
+    ],
+    "blocks": [
+      "build-count",
+      "fig-own"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-01-q07",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Grammar: `E → E + T`, `E → T`, `T → T * F`, `T → F`, `F → ( E )`, `F → id`. How many reductions does a bottom-up parser make for `a * b * c + d`?",
+    "answer": 10,
+    "solution": [
+      "F: one for each name, 4.",
+      "T: the lists are a, b, c and d, with 3 and 1 items, so 4.",
+      "E: two items, 2. Together $4+4+2=10$."
+    ],
+    "concept": "One use of a rule for each item of each list",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The unit rules `T → F` and `E → T` were forgotten: 4 names and 3 operators."
+      },
+      {
+        "answer": 9,
+        "why": "One unit rule was missed. Each list has exactly one: two for T, one for E."
+      }
+    ],
+    "blocks": [
+      "trick-count-uses",
+      "ex-uses"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A bottom-up parser runs each action when it reduces. What does it print for `aaccbb`?\n\n```\nS → a S b { print 1 }    S → T { print 2 }\nT → c T   { print 3 }    T → c { print 4 }\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "4 3 2 1 1"
+      },
+      {
+        "l": "B",
+        "t": "3 4 2 1 1"
+      },
+      {
+        "l": "C",
+        "t": "1 1 2 3 4"
+      },
+      {
+        "l": "D",
+        "t": "4 3 1 2 1"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The first complete right side is the **second** c, since `T → c T` needs a T behind the first c: 4.",
+      "Then `c T` is reduced: 3. T becomes S: 2.",
+      "Each b completes one `a S b`: 1 1. Output 4 3 2 1 1."
+    ],
+    "concept": "The output is the list of reductions",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`T → c T` cannot be reduced before the inner T exists."
+      },
+      {
+        "answer": "C",
+        "why": "This is the order from the root to the leaves, as in a leftmost derivation."
+      },
+      {
+        "answer": "D",
+        "why": "T must become S before `a S b` can be reduced."
+      }
+    ],
+    "blocks": [
+      "fig-reduce",
+      "trick-last-first",
+      "ex-outside"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-02-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Every action stands at the end of its rule. What is printed for `a + b + c * d`?\n\n```\nE → T + E { print '+' }    E → T\nT → F * T { print '*' }    T → F\nF → id    { print id.name }\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a b + c d * +`"
+      },
+      {
+        "l": "B",
+        "t": "`a b c d * + +`"
+      },
+      {
+        "l": "C",
+        "t": "`a b c + + d *`"
+      },
+      {
+        "l": "D",
+        "t": "`+ a + b * c d`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "`E → T + E` repeats E at the right end, so + groups from the right: `a + (b + (c * d))`.",
+      "Postfix of that grouping: `a b c d * + +`."
+    ],
+    "concept": "Postfix of the grouping that the grammar makes",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This is the postfix form for + grouped from the left."
+      },
+      {
+        "answer": "C",
+        "why": "This multiplies last, but * is lower in the grammar than +."
+      },
+      {
+        "answer": "D",
+        "why": "Actions at the ends print an operator after its operands, not before."
+      }
+    ],
+    "blocks": [
+      "trick-postfix",
+      "fig-reduce"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Each rule prints one number when it is reduced. How many numbers are printed for `[ a , a ] , a , [ a ]`?\n\n```\nL → L , E { print 1 }    L → E     { print 2 }\nE → a     { print 3 }    E → [ L ] { print 4 }\n```",
+    "answer": 12,
+    "solution": [
+      "One number for each reduction, so count the uses of the rules.",
+      "E: four letters a and two pairs of brackets, 6.",
+      "L: one use for each item of each list. The lists have 3, 2 and 1 items, 6. Together 12."
+    ],
+    "concept": "Numbers printed = reductions = inner nodes of the tree",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "Only the outer list was counted for L: 6 + 3."
+      },
+      {
+        "answer": 6,
+        "why": "Only the rules for E were counted."
+      }
+    ],
+    "blocks": [
+      "fig-reduce",
+      "ex-list"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-02-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What does this scheme print for `a + b * c + d`?\n\n```\nE → T R\nR → + T R { print '+' }    R → ε\nT → F Q\nQ → * F { print '*' } Q    Q → ε\nF → id { print id.name }\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a b c * + d +`"
+      },
+      {
+        "l": "B",
+        "t": "`a b c * d + +`"
+      },
+      {
+        "l": "C",
+        "t": "`a b + c * d +`"
+      },
+      {
+        "l": "D",
+        "t": "`a b c d * + +`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "For *, the brace stands straight after F: `b * c` prints `b c *`.",
+      "For +, the brace stands behind the inner R. So every + waits for the rest of the input.",
+      "`a`, `b c *`, `d`, then `+ +`."
+    ],
+    "concept": "A brace behind the recursive variable runs on the way back",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This is the output if the brace for + stood before R."
+      },
+      {
+        "answer": "C",
+        "why": "* is made inside T, so its operands are only b and c."
+      },
+      {
+        "answer": "D",
+        "why": "Both * and + would then wait for the end, but the brace of * does not."
+      }
+    ],
+    "blocks": [
+      "trick-brace-place",
+      "ex-both-sides"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-02-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The scheme is `S → a { print 1 } S { print 2 } b`, `S → c { print 3 }`. Which changes leave the output the same for **every** input?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Move `{ print 2 }` behind b"
+      },
+      {
+        "l": "B",
+        "t": "Move `{ print 1 }` in front of a"
+      },
+      {
+        "l": "C",
+        "t": "Move `{ print 1 }` behind S, before `{ print 2 }`"
+      },
+      {
+        "l": "D",
+        "t": "Move `{ print 2 }` in front of S, behind `{ print 1 }`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "The output is the list of printing leaves. A change matters only if a brace jumps over something that prints.",
+      "A and B move a brace over a token. Tokens print nothing, so the order stays.",
+      "C moves it over S, and S prints: for `acb` the output changes from `1 3 2` to `3 1 2`. D changes it to `1 2 3`."
+    ],
+    "concept": "Moving a brace over a token changes nothing, over a variable it can",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Before or behind the token a makes no difference either."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Between 1 and 2 stands S, and S prints at least a 3."
+      }
+    ],
+    "blocks": [
+      "fig-inside",
+      "trick-output-grammar"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-02-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The input is in prefix form: `E → + E E`, `E → id { print id.name }`. Which rule prints the infix form with a pair of brackets round each sum, so that `+ + a b c` gives `( ( a + b ) + c )`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`E → + { print '(' } E { print '+' } E { print ')' }`"
+      },
+      {
+        "l": "B",
+        "t": "`E → + E E { print '('; print '+'; print ')' }`"
+      },
+      {
+        "l": "C",
+        "t": "`E → + { print '(' } E E { print '+'; print ')' }`"
+      },
+      {
+        "l": "D",
+        "t": "`E → + E { print '('; print '+' } E { print ')' }`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Write the wanted output as a rule: `E → ( E + E )`.",
+      "So `(` is printed before the first E, `+` between the two, and `)` after the second. The token + of the input prints nothing.",
+      "That is option A."
+    ],
+    "concept": "Write the output grammar first, then put the braces in",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Everything is printed after both operands: `a b ( + )` for one sum."
+      },
+      {
+        "answer": "C",
+        "why": "The + is printed after both operands instead of between them."
+      },
+      {
+        "answer": "D",
+        "why": "The ( is printed after the first operand."
+      }
+    ],
+    "blocks": [
+      "trick-output-grammar",
+      "trick-brace-place"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which class is `A → B C { C.i = B.s; B.j = A.s; A.s = C.s }`? Here s is synthesized, i and j are inherited.",
+    "options": [
+      {
+        "l": "A",
+        "t": "S-attributed but not L-attributed"
+      },
+      {
+        "l": "B",
+        "t": "L-attributed but not S-attributed"
+      },
+      {
+        "l": "C",
+        "t": "Both S-attributed and L-attributed"
+      },
+      {
+        "l": "D",
+        "t": "Neither S-attributed nor L-attributed"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "B and C get values, so it is not S-attributed.",
+      "`C.i = B.s` comes from an earlier brother: fine.",
+      "`B.j = A.s` uses a **synthesized** attribute of the parent. A.s is made from C.s, which comes after B. Not L-attributed."
+    ],
+    "concept": "A child may use only the inherited attributes of its parent",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`B.j = A.s` breaks the L condition. Only inherited attributes of the parent are allowed."
+      },
+      {
+        "answer": "C",
+        "why": "Two of the assignments give a value to a child, so it is not S-attributed."
+      }
+    ],
+    "blocks": [
+      "fig-classes",
+      "ex-own-result",
+      "trick-left-of-equals"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every S-attributed definition is L-attributed"
+      },
+      {
+        "l": "B",
+        "t": "An L-attributed definition may have synthesized attributes"
+      },
+      {
+        "l": "C",
+        "t": "A definition that is not L-attributed cannot be evaluated"
+      },
+      {
+        "l": "D",
+        "t": "In an L-attributed definition a child may use a synthesized attribute of an earlier brother"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: the L condition limits only inherited attributes, and an S-attributed definition has none. True.",
+      "B: L-attributed definitions may use both kinds. True.",
+      "C: `A → B C { A.s = B.s; C.i = A.s }` is not L-attributed and has the order B.s, A.s, C.i. False.",
+      "D: an earlier brother is finished, so both its kinds of attributes are known. True."
+    ],
+    "concept": "S is part of L, and not L does not mean impossible",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "An earlier brother may give any of its attributes, also a synthesized one."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C is false. What stops an evaluation is a circle in the dependency graph."
+      }
+    ],
+    "blocks": [
+      "sl-def",
+      "ex-both",
+      "ex-own-result"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`A → P Q R { P.i = A.i; Q.i = R.s; R.i = P.s + Q.s; A.s = Q.s }` is not L-attributed. Which assignment must be taken out to make it L-attributed?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`P.i = A.i`"
+      },
+      {
+        "l": "B",
+        "t": "`Q.i = R.s`"
+      },
+      {
+        "l": "C",
+        "t": "`R.i = P.s + Q.s`"
+      },
+      {
+        "l": "D",
+        "t": "`A.s = Q.s`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Look at the assignments to children: P.i, Q.i and R.i.",
+      "P.i comes from the parent's inherited attribute, R.i from the earlier brothers P and Q.",
+      "Only `Q.i = R.s` needs a brother that comes later."
+    ],
+    "concept": "Test each assignment alone",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "P and Q both stand before R, so R.i may use both."
+      },
+      {
+        "answer": "D",
+        "why": "The parent may use any attribute of any child."
+      }
+    ],
+    "blocks": [
+      "ex-three",
+      "trick-left-of-equals"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The names are read by right recursion. Choose X and Y so that each name gets the declared type.\n\n```\nD → T id R    { X; add(id.name, T.type) }\nR → , id R1   { Y; add(id.name, R.type) }\nR → ε\nT → int       { T.type = int }\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "X: `R.type = T.type`, Y: `R1.type = R.type`"
+      },
+      {
+        "l": "B",
+        "t": "X: `R.type = T.type`, Y: `R.type = R1.type`"
+      },
+      {
+        "l": "C",
+        "t": "X: `T.type = R.type`, Y: `R1.type = R.type`"
+      },
+      {
+        "l": "D",
+        "t": "X: `D.type = T.type`, Y: `R1.type = R.type`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "T knows the type first. In the first rule R has none yet: `R.type = T.type`.",
+      "In the second rule the parent R has it, and R1 needs it: `R1.type = R.type`."
+    ],
+    "concept": "The type goes from the symbol that has it to the one that needs it",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`R.type = R1.type` moves it up, but R1 has no type to give."
+      },
+      {
+        "answer": "C",
+        "why": "T makes its type itself, R has none to give."
+      },
+      {
+        "answer": "D",
+        "why": "Then R has no type in the second rule, because nobody handed it over."
+      }
+    ],
+    "blocks": [
+      "fig-declare",
+      "trick-flow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Find T.w for `float [3][2][5]`.\n\n```\nT → B C        { C.b = B.w; T.w = C.w }\nB → float      { B.w = 8 }\nC → [ num ] C1 { C1.b = C.b; C.w = num.val * C1.w }\nC → ε          { C.w = C.b }\n```",
+    "answer": 240,
+    "solution": [
+      "The base size 8 is handed down unchanged to the last C, where `C.w = 8`.",
+      "On the way back each bracket multiplies: $5\\cdot 8=40$, $2\\cdot 40=80$, $3\\cdot 80=240$."
+    ],
+    "concept": "Down with the base size, up with the product",
+    "common_wrong": [
+      {
+        "answer": 30,
+        "why": "This is the number of elements. Each one takes 8 bytes."
+      },
+      {
+        "answer": 80,
+        "why": "The sizes were added: $(3+2+5)\\cdot 8$."
+      }
+    ],
+    "blocks": [
+      "ex-array"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A dependency graph has the arrows a → b, a → c, c → d and c → e. How many evaluation orders are possible?",
+    "answer": 8,
+    "solution": [
+      "a is first: every other value needs it, directly or through c.",
+      "Of the rest, c stands before d and e, which can be in 2 orders.",
+      "b needs only a, so it can take any of the 4 places among c, d, e: $2\\cdot 4=8$."
+    ],
+    "concept": "Fix what is forced, then place the free values",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "b was given 3 places instead of 4. It may also stand last, after d and e."
+      },
+      {
+        "answer": 24,
+        "why": "This counts all orders of b, c, d, e, also those with d or e before c."
+      }
+    ],
+    "blocks": [
+      "trick-interleave",
+      "ex-diamond"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Find E.val for `9 - 4 - 2`.\n\n```\nE → num R      { R.inh = num.val; E.val = R.syn }\nR → - num R1   { R1.inh = R.inh - num.val; R.syn = R1.syn }\nR → ε          { R.syn = R.inh }\n```",
+    "answer": 3,
+    "solution": [
+      "R.inh carries the result so far: 9 at the first R.",
+      "Then $9-4=5$, then $5-2=3$ is handed down.",
+      "At ε it turns round and rises unchanged: 3."
+    ],
+    "concept": "An inherited value makes a right-recursive grammar group from the left",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The grammar is right recursive, but the rules subtract on the way **down**, before the rest is read."
+      },
+      {
+        "answer": 5,
+        "why": "The last subtraction was left out: R1.inh is set in every use of the rule."
+      }
+    ],
+    "blocks": [
+      "ex-procedure",
+      "fig-depend"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-03-q08",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Grammar: `S → x A y B`, `B → B z c`, `B → c`, `A → a`. An LR parser keeps values beside the symbols. When it is about to reduce by `B → B z c` for the first time, how many places below the top lies the value of A?",
+    "answer": 4,
+    "solution": [
+      "The stack is `x A y B z c`.",
+      "The right side `B z c` takes the 3 on top. Below them stands y, then A.",
+      "A is at `val[top - 4]`."
+    ],
+    "concept": "Count the right side, then everything that still stands between",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "This is the place just below the right side. There stands y, not A."
+      },
+      {
+        "answer": 1,
+        "why": "This is the depth for `B → c`, and only if y were not there."
+      }
+    ],
+    "blocks": [
+      "trick-below",
+      "ex-marker"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-04-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which checks are left to the semantic rules, because a context-free grammar cannot make them?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Each call of a function has as many arguments as its declaration has parameters"
+      },
+      {
+        "l": "B",
+        "t": "Each `{` has a matching `}`"
+      },
+      {
+        "l": "C",
+        "t": "No name is declared twice in one block"
+      },
+      {
+        "l": "D",
+        "t": "Each `else` belongs to an `if`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: the number of arguments must agree with a declaration far away. Not context-free.",
+      "B: brackets are pairs. A grammar checks them.",
+      "C: the same name must not occur twice, for names of any length. Not context-free.",
+      "D: `else` belongs to an `if` by the form of the statement. A grammar checks it."
+    ],
+    "concept": "Two far places that must agree on a name or a list",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Pairs that open and close are what a grammar does best."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "The number of arguments is not fixed by the form of a call. It depends on the declaration."
+      }
+    ],
+    "blocks": [
+      "trick-two-places",
+      "ex-arguments"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-04-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A type checker has these rules. The names a (int), b and c (bool) are declared, and every name gets its declared type.\n\n- `E → E1 == E2`: check that both are int; set E.type = bool\n- `E → ! E1`: check that E1 is bool; set E.type = bool\n- `E → ( E1 )`: set E.type = E1.type\n- `E → num`: set E.type = int\n\nIn this language two bools may be compared too. Which correct expressions does the checker reject?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`b == c`"
+      },
+      {
+        "l": "B",
+        "t": "`a == 1`"
+      },
+      {
+        "l": "C",
+        "t": "`!(a == 1)`"
+      },
+      {
+        "l": "D",
+        "t": "`!(b == c)`"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "The rule for `==` wants two ints. Any correct comparison of bools is rejected.",
+      "A compares two bools: rejected. D contains the same comparison: rejected.",
+      "B and C compare ints and give bool, which `!` accepts."
+    ],
+    "concept": "A checker does what its rules say",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "D contains `b == c` too. An error inside is an error of the whole."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "In C the comparison is int with int. It gives bool, and `!` wants bool."
+      }
+    ],
+    "blocks": [
+      "fig-checker",
+      "trick-tiny-program",
+      "ex-forgot"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-04-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "a is int and b is bool. `E → E1 + T` gives int if both sides are int, otherwise `error`. `E → T` copies the type. How many nodes E have the type `error` in the parse tree of `a + b + 1 + a`?",
+    "answer": 3,
+    "solution": [
+      "The sums group from the left: `((a + b) + 1) + a`.",
+      "`a + b` is an error. Each further sum has an error on its left side, so it is one too.",
+      "The E above the first a is int. So 3 of the 4 nodes E are errors."
+    ],
+    "concept": "An error travels up to the root",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Only the first mistake was counted. The nodes above it get `error` as well."
+      },
+      {
+        "answer": 4,
+        "why": "The lowest E stands for a alone, and a is int."
+      }
+    ],
+    "blocks": [
+      "ex-pass-on"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "a, b, c, d are int, x and y are real. An int operand is converted only when it meets a real one. How many conversions are needed for `a * x + b * c + y * d`?",
+    "answer": 3,
+    "solution": [
+      "`a * x`: a is converted, 1.",
+      "`b * c` is done with ints. Its result meets the real sum, so the **result** is converted, 1.",
+      "`y * d`: d is converted, 1. Together 3."
+    ],
+    "concept": "Convert as late as possible: results, not operands",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "b and c were converted one by one. The int product needs one conversion."
+      },
+      {
+        "answer": 2,
+        "why": "The product `b * c` is int and meets a real sum, so it needs a conversion too."
+      }
+    ],
+    "blocks": [
+      "trick-real-spreads",
+      "ex-late"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-07-04-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "a, b, c are int, x and y are real. Which operators of `y = a + b * c + x * a` become real operators?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The first `*`"
+      },
+      {
+        "l": "B",
+        "t": "The first `+`"
+      },
+      {
+        "l": "C",
+        "t": "The second `*`"
+      },
+      {
+        "l": "D",
+        "t": "The second `+`"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Mark the real operand inside the expression: x.",
+      "On the path from x to the root stand the second `*` and the second `+`.",
+      "`b * c` has two int operands, and so has `a + b * c`. That y is real does not change them."
+    ],
+    "concept": "Real spreads upwards from a real operand",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The real target y does not reach down into the expression."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "The sum above `x * a` has a real operand as well."
+      }
+    ],
+    "blocks": [
+      "trick-real-spreads",
+      "ex-mixed",
+      "ex-divide"
+    ],
+    "source": "nexora"
+  }
+]

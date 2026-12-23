@@ -139,6 +139,7 @@ fig("ex-arguments", "names", "Three calls, one function", {"programs": [{"name":
 CHECK = ["E → E1 + T { E.type = E1.type == int and T.type == int ? int : error }", "E → T { E.type = T.type }", "T → ! T1 { T.type = T1.type == bool ? bool : error }", "T → num { T.type = int }", "T → id { T.type = type(id.name) }"]
 LOOSE = [*CHECK[:4], "T → id { T.type = bool }"]
 IDS = {"a": "int", "b": "bool"}
+run("type", "Every node gets a type", CHECK, ["a + 1", "! b", "a + b"], "Under each node: its type. The names ask the symbol table: a is int, b is bool.", None, show=["type"], names=IDS)
 fig("checker", "own", "Where do the two sides disagree?", {"names": IDS, "show": ["type"], "schemes": [
     {"name": "! b", "lines": [*CHECK, "input: ! b"]},
     {"name": "a + ! b", "lines": [*CHECK, "input: a + ! b"]},

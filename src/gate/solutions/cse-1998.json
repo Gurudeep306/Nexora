@@ -1575,6 +1575,7 @@
           "reason": "Optimisation runs after the program is known to be type-correct."
         }
       ],
+      "shortcut": "Types are attributes, and attributes belong to grammar rules. So type checking runs in the semantic rules, during syntax-directed translation: C.\n\n- **Works when:** the check needs the type of an expression.\n- **Fails when:** the check is about form, such as a missing bracket. That is syntax analysis, B.",
       "verification": "Dragon book presents type checkers as syntax-directed definitions/translation schemes."
     },
     "cse-1998-a-28": {
@@ -5004,6 +5005,7 @@
         "value": "S→L1.L2 {S.val = L1.val + L2.val/$2^{\\text{L2.len}}$}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
         "matchesKey": true
       },
+      "shortcut": "“Only synthesized” means that L cannot be told on which side of the point it is. So L gives two answers, **val** and **len**, and `S → L.L` uses $val/2^{len}$ for the second list.\n\n- **Works when:** the same variable makes both parts.\n- **Fails when:** inherited attributes are allowed. Then a weight can be handed down, and len is not needed.",
       "pitfalls": [
         "Using an inherited position/weight attribute for the fraction — the question demands synthesized attributes only, hence the length attribute."
       ],

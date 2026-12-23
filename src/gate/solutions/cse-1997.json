@@ -4324,6 +4324,7 @@
         "value": "Synthesized attributes .code and .type: V→id {code=give-name(id); type=give-type(id)}; V→(E) copy; T→T1*V {type = i if both i else r; code = T1.code‖V.code‖(*,type)}; E→E1+T likewise with (+,type); unit rules copy; assign→LHS:=E {code = LHS.code‖E.code‖(:=,LHS.type)}.",
         "matchesKey": true
       },
+      "shortcut": "Carry two attributes up, **type** and **code**. An operator is i only if both sides are i, and its code is both sides, then the operator with that type. `:=` takes the type of the variable on its left side.\n\n- **Works when:** types come only from the operands, so all is synthesized.\n- **Fails when:** you give the inner operators the type of the target. `x := a * b` with a real x still has `(*, i)`.",
       "pitfalls": [
         "Emitting the operator before the operands (prefix) instead of after.",
         "Typing the assignment by the expression instead of the target variable."

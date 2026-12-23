@@ -3892,6 +3892,7 @@
         "number": 80,
         "matchesKey": true
       },
+      "shortcut": "Brackets first: `%` is made in T, below `#`. So $20\\cdot(10/5)\\cdot((8/2)/2)=20\\cdot 2\\cdot 2=80$.\n\n- **Works when:** each unit rule only copies. `T1 % R` repeats T on the left, so 8 % 2 % 2 groups from the left.\n- **Fails when:** the rule is `T → R % T1`. Then $8/(2/2)=8$ and the answer would be 320.",
       "pitfalls": [
         "Grouping % right-to-left: $8 \\div (2 \\div 2) = 8$ would give 320.",
         "Evaluating left to right ignoring precedence."

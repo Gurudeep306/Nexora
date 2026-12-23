@@ -4134,6 +4134,7 @@
           "reason": "Postfix of 2 * (3 + 4) as the grammar groups it."
         }
       ],
+      "shortcut": "Cross out the tokens and keep the prints: E is `F E +`, R is `E * R`. So 2, then for E `3 4 +`, then `*`: D.\n\n- **Works when:** you take the grouping from the grammar: + is made in E, below the *.\n- **Fails when:** you write postfix with school rules. That is `2 3 * 4 +`, option C.",
       "verification": "Postfix 2 3 4 + * evaluates to 2 × 7 = 14, consistent with + binding tighter in this grammar."
     },
     "cse-2006-cs-60": {
