@@ -16,6 +16,10 @@
  *   content/gate-notes/<subject>/NN-chapter/pyq-map.json   PYQ → lesson blocks it tests (optional;
  *                                                       :::pyq{id tests="a,b"} embeds count too)
  *   content/gate-notes/<subject>/viz/<name>.json        Nexora Viz scene specs
+ *   content/gate-notes/<subject>/machines/<name>.json   automata figures (:::machine; docs/ui/automata.md)
+ *   content/gate-notes/<subject>/strings/<name>.json    strings and languages (:::strings; docs/ui/strings-figures.md)
+ *   content/gate-notes/<subject>/patterns/<name>.json   regular-or-not figures (:::pattern; docs/ui/regular-figures.md)
+ *   content/gate-notes/<subject>/regex/<name>.json   regular expression figures (:::regex; docs/ui/regex-figures.md)
  *   content/gate-notes/<subject>/[NN-chapter/]_name.md  internal planning notes (_outline.md, _plan.md): skipped
  *
  * Output: src/gate/notes/<subject>.json (lesson tree, pre-parsed AST per
@@ -61,16 +65,28 @@ const BLOCKS = {
   theorem: { attrs: { name: "text" } },
   proof: { attrs: { of: "text", open: ["true", "false"] } },
   derivation: { attrs: { of: "text" } },
-  example: { attrs: { level: ["easy", "medium", "gate"], title: "text" } },
+  // view="row" folds a further example to one line that opens in place; adds="…" says what it teaches that the others do not.
+  example: { attrs: { level: ["easy", "medium", "gate"], title: "text", view: ["full", "row"], adds: "text" } },
   check: { attrs: { title: "text" } },
   // Worked-example steps: :::step{why="…"} inside :::example, then a final :::answer.
   step: { attrs: { why: "long" } },
   answer: { attrs: {} },
   trick: { attrs: { title: "text" } },
   trap: { attrs: { title: "text" } },
-  pyq: { attrs: { id: "ref", tests: "long" }, required: ["id"], leaf: true },
-  practice: { attrs: { id: "ref" }, required: ["id"], leaf: true },
+  // view="row" folds the question to one line (year, marks, title) that opens in place.
+  pyq: { attrs: { id: "ref", tests: "long", view: ["full", "row"], title: "text" }, required: ["id"], leaf: true },
+  practice: { attrs: { id: "ref", view: ["full", "row"], title: "text" }, required: ["id"], leaf: true },
   viz: { attrs: { spec: "ref", mode: ["animate", "static"], caption: "text" }, required: ["spec"], leaf: true },
+  // Automata figures (client/src/motion/automata): build, run, count or "build it yourself".
+  machine: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // Strings and languages (client/src/motion/strings).
+  strings: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // A timed test of our own questions (client/src/gate/notes/render/TimedTest.tsx): holds :::practice rows only.
+  mock: { attrs: { title: "text", minutes: "ref" }, required: ["title", "minutes"] },
+  // Regular or not (client/src/motion/regular): strings, meters, bins and the pumping game.
+  pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // Regular expression and linear grammar figures (client/src/motion/regex).
+  regex: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Interactive Live Labs (client/src/gate/notes/labs): :::lab{#id lab="gate-bench" tab="bench"}.
   // tab must be one of that lab's tabs (LAB_TABS); the check is in Compiler.directive.
   lab: { attrs: { lab: LABS, tab: "text", title: "text" }, required: ["lab"], leaf: true },
@@ -218,13 +234,13 @@ function checkFences(src, file, report) {
   Block nodes:  { t: 'h', d, id, c } | { t: 'p', c } | { t: 'ul'|'ol', start?, tight, c: li[] }
                 { t: 'li', checked?, c } | { t: 'quote', c } | { t: 'hr' } | { t: 'pre', lang, v }
                 { t: 'math', v } | { t: 'table', align, c: tr[] } | { t: 'tr', c: td[] } | { t: 'td', c }
-                { t: 'block', name, id, depth, attrs, label?, c, line }
+                { t: 'block', name, id, depth, attrs, label?, why?, c, line }   (why: a step's reason, when it has maths or code)
   Inline nodes: "text" | { t: 'em'|'strong'|'del'|'key', c } | { t: 'code', v } | { t: 'im', v }
                 { t: 'a', href, c } | { t: 'img', src, alt } | { t: 'br' }
 */
 
 class Compiler {
-  constructor({ file, src, report, katex, allowBlocks = true, headingIds = null }) {
+  constructor({ file, src, report, katex, allowBlocks = true, headingIds = null, parse = null }) {
     this.file = file;
     // A translation takes the English lesson's heading ids, in order, so links and progress work in every language.
     this.headingIds = headingIds;
@@ -234,6 +250,7 @@ class Compiler {
     this.report = report;
     this.katex = katex;
     this.allowBlocks = allowBlocks;
+    this.parse = parse;
     this.headings = [];
     this.blocks = [];
     this.ids = new Map(); // id → line
@@ -242,6 +259,10 @@ class Compiler {
     this.pyqs = [];
     this.practice = [];
     this.viz = [];
+    this.machines = [];
+    this.strings = [];
+    this.patterns = [];
+    this.regex = [];
     this.text = [];
   }
 
@@ -529,19 +550,40 @@ class Compiler {
       const answers = c.filter((x) => x.t === "block" && x.name === "answer");
       if (answers.length > 1) this.err(n, `:::example has ${answers.length} :::answer blocks (at most one)`);
       if (steps.length && answers.length !== 1) this.err(n, ":::example with steps needs a final :::answer");
-      if (answers.length && c[c.length - 1] !== answers[0]) this.err(n, ":::answer must be the last thing in its :::example");
+      const row = attrs.view === "row";
+      if (row && (!attrs.title || !attrs.level || !attrs.adds || !steps.length)) this.err(n, ':::example view="row" needs title, level, adds="what is new here" and steps');
+      // A folded example may end with the figure that shows its answer.
+      const FIGURES = ["machine", "viz", "strings", "pattern", "regex"];
+      const ending = answers.length ? c.slice(c.indexOf(answers[0]) + 1) : [];
+      if (ending.length && !(row && ending.length === 1 && FIGURES.includes(ending[0].name))) this.err(n, row ? "after its :::answer, a folded :::example takes one figure and nothing else" : ":::answer must be the last thing in its :::example");
       const firstStep = c.findIndex((x) => x.t === "block" && x.name === "step");
-      if (firstStep >= 0 && c.slice(firstStep).some((x) => !(x.t === "block" && (x.name === "step" || x.name === "answer"))))
+      if (firstStep >= 0 && c.slice(firstStep, c.length - ending.length).some((x) => !(x.t === "block" && (x.name === "step" || x.name === "answer"))))
         this.err(n, "in an :::example, put the problem first, then only :::step blocks and the :::answer");
       if (steps.length && firstStep === 0) this.err(n, ":::example needs the problem statement before its first :::step");
     }
 
+    if (name === "mock") {
+      if (!/^[1-9]\d{0,2}$/.test(attrs.minutes || "")) this.err(n, ":::mock: minutes must be a whole number");
+      if (c.length < 2 || c.some((x) => x.t !== "block" || x.name !== "practice" || x.attrs.view !== "row")) this.err(n, ':::mock holds only :::practice{view="row"} questions, at least two');
+    }
+
     const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
+    // A step's reason is written in an attribute; its maths, code and bold are compiled like any other line.
+    if (name === "step" && attrs.why && this.parse && /[$`*_\\]/.test(attrs.why)) {
+      // A reason such as "* is the strongest" starts with an operator, not with a list.
+      const [p, ...more] = this.parse(attrs.why.replace(/^[-+*#>](?=\s)/, "\\$&")).children;
+      if (p?.type === "paragraph" && !more.length) node.why = this.inlineOf(p.children);
+    }
     const blockTitle = label ? this.plain(label) : attrs.term || attrs.name || attrs.title || attrs.of || "";
     this.blocks.push({ id, name, depth, line, title: String(blockTitle).trim() });
     if (name === "pyq" && attrs.id) this.pyqs.push({ id: attrs.id, line, tests: splitList(attrs.tests) });
     if (name === "practice" && attrs.id) this.practice.push({ id: attrs.id, line });
     if (name === "viz" && attrs.spec) this.viz.push({ spec: attrs.spec, line, node });
+    if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line });
+    if (name === "strings" && attrs.spec) this.strings.push({ spec: attrs.spec, line });
+    if (name === "pattern" && attrs.spec) this.patterns.push({ spec: attrs.spec, line });
+    if (name === "regex" && attrs.spec) this.regex.push({ spec: attrs.spec, line });
+    if ((name === "pyq" || name === "practice") && attrs.view === "row" && !attrs.title) this.err(n, `:::${name} view="row" needs title="…" (what the question asks, in a few words)`);
     if (label) this.text.push(this.plain(label));
     return node;
   }
@@ -583,7 +625,7 @@ function splitFrontmatter(src) {
 
 /* ── Practice questions ──────────────────────────────────────────────── */
 
-const PRACTICE_KEYS = new Set(["id", "type", "text", "options", "answer", "solution", "concept", "common_wrong", "blocks", "source", "marks"]);
+const PRACTICE_KEYS = new Set(["id", "type", "text", "options", "answer", "solution", "concept", "common_wrong", "blocks", "source", "marks", "revise"]);
 
 function compilePractice(file, raw, list, ctx) {
   const { report, katex, subject, chapterNum } = ctx;
@@ -647,10 +689,16 @@ function compilePractice(file, raw, list, ctx) {
     });
     if (!strList(q.blocks, 20, 48) && !(Array.isArray(q.blocks) && q.blocks.length === 0)) err("blocks must be a list of lesson block ids");
 
+    // The idea is one line; its maths, code and bold are compiled like any other line.
+    const idea = isStr(q.concept, 200) && /[$`*_\\]/.test(q.concept) ? md(q.concept, "concept") : [];
+
+    if (q.revise !== undefined && !isStr(q.revise, 60)) err("revise must be the id of the lesson to open again");
+
     out.push({
       id: q.id,
       lessonNum: m[2],
       line,
+      revise: q.revise,
       blocks: Array.isArray(q.blocks) ? q.blocks : [],
       compiled: {
         id: q.id,
@@ -661,6 +709,7 @@ function compilePractice(file, raw, list, ctx) {
         answer: q.answer,
         solution: (Array.isArray(q.solution) ? q.solution : []).map((s, k) => md(String(s), `solution[${k}]`)),
         concept: q.concept,
+        ...(idea.length === 1 && idea[0].t === "p" ? { idea: idea[0].c } : {}),
         common_wrong: wrong,
         blocks: Array.isArray(q.blocks) ? q.blocks : [],
         source: "nexora",
@@ -673,10 +722,14 @@ function compilePractice(file, raw, list, ctx) {
 /* ── The build ───────────────────────────────────────────────────────── */
 
 async function loadTools() {
-  let parse, parseYaml, validateVizSpec, katex, iconNames;
+  let parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames;
   try {
     ({ parseMarkdown: parse, parseYaml } = await import(pathToFileURL(path.join(CLIENT, "scripts", "notes-parse.mjs")).href));
     ({ validateVizSpec } = await import(pathToFileURL(path.join(CLIENT, "src", "viz", "schema.ts")).href));
+    ({ figureProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "figures.ts")).href));
+    ({ stringsSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "strings", "spec.ts")).href));
+    ({ patternSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regular", "spec.ts")).href));
+    ({ regexSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regex", "spec.ts")).href));
     iconNames = new Set((await import(pathToFileURL(path.join(CLIENT, "src", "components", "icon", "names.ts")).href)).ICON_NAMES);
   } catch (e) {
     throw new Error(`cannot load the Markdown tooling (run npm ci --prefix client): ${e.message}`);
@@ -686,7 +739,7 @@ async function loadTools() {
   } catch {
     katex = null;
   }
-  return { parse, parseYaml, validateVizSpec, katex, iconNames };
+  return { parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames };
 }
 
 function loadBank(file) {
@@ -788,6 +841,22 @@ async function build(opts = {}) {
         s.vizUsed.add(v.spec);
         if (!v.node.attrs.mode) v.node.attrs.mode = "animate";
       }
+      for (const v of c.regex) {
+        if (s.regex.has(v.spec)) s.regexUsed.add(v.spec);
+        else report.error(file, v.line, `:::regex spec "${v.spec}" — no file content/gate-notes/${s.id}/regex/${v.spec}.json`);
+      }
+      for (const v of c.machines) {
+        if (s.machines.has(v.spec)) s.machinesUsed.add(v.spec);
+        else report.error(file, v.line, `:::machine spec "${v.spec}" — no file content/gate-notes/${s.id}/machines/${v.spec}.json`);
+      }
+      for (const v of c.strings) {
+        if (s.strings.has(v.spec)) s.stringsUsed.add(v.spec);
+        else report.error(file, v.line, `:::strings spec "${v.spec}" — no file content/gate-notes/${s.id}/strings/${v.spec}.json`);
+      }
+      for (const v of c.patterns) {
+        if (s.patterns.has(v.spec)) s.patternsUsed.add(v.spec);
+        else report.error(file, v.line, `:::pattern spec "${v.spec}" — no file content/gate-notes/${s.id}/patterns/${v.spec}.json`);
+      }
     }
     // Practice questions point at blocks of their own lesson.
     for (const q of s.practice) {
@@ -797,8 +866,17 @@ async function build(opts = {}) {
         continue;
       }
       for (const b of q.blocks) if (!lesson.c.ids.has(b)) report.error(q.file, q.line, `${q.id}: block "${b}" is not in ${lesson.fm.id}`);
+      if (q.revise) {
+        const again = s.lessons.find((l) => l.fm.id === q.revise);
+        if (again) q.compiled.revise = { id: again.fm.id, title: again.fm.title };
+        else report.error(q.file, q.line, `${q.id}: revise "${q.revise}" is not a lesson of ${s.id}`);
+      }
     }
     for (const name of s.viz.keys()) if (!s.vizUsed.has(name)) report.warn(path.join(s.dir, "viz", `${name}.json`), 1, "viz spec is not used by any lesson");
+    for (const name of s.regex.keys()) if (!s.regexUsed.has(name)) report.warn(path.join(s.dir, "regex", `${name}.json`), 1, "regex figure is not used by any lesson");
+    for (const name of s.machines.keys()) if (!s.machinesUsed.has(name)) report.warn(path.join(s.dir, "machines", `${name}.json`), 1, "machine is not used by any lesson");
+    for (const name of s.strings.keys()) if (!s.stringsUsed.has(name)) report.warn(path.join(s.dir, "strings", `${name}.json`), 1, "strings figure is not used by any lesson");
+    for (const name of s.patterns.keys()) if (!s.patternsUsed.has(name)) report.warn(path.join(s.dir, "patterns", `${name}.json`), 1, "pattern is not used by any lesson");
   }
 
   // PYQ coverage: every PYQ in a subject's scope → the lesson blocks that teach it.
@@ -925,6 +1003,10 @@ async function build(opts = {}) {
         pyqs: [...new Set(l.c.pyqs.map((p) => p.id))],
         practice: [...new Set(l.c.practice.map((p) => p.id))],
         viz: [...new Set(l.c.viz.map((v) => v.spec))],
+        ...(l.c.regex.length ? { regex: [...new Set(l.c.regex.map((v) => v.spec))] } : {}),
+        ...(l.c.machines.length ? { machines: [...new Set(l.c.machines.map((v) => v.spec))] } : {}),
+        ...(l.c.strings.length ? { strings: [...new Set(l.c.strings.map((v) => v.spec))] } : {}),
+        ...(l.c.patterns.length ? { patterns: [...new Set(l.c.patterns.map((v) => v.spec))] } : {}),
         body: l.body,
       };
       search.push({
@@ -941,6 +1023,14 @@ async function build(opts = {}) {
     for (const q of s.practice) practice[q.id] = q.compiled;
     const viz = {};
     for (const name of [...s.vizUsed].sort()) viz[name] = s.viz.get(name);
+    const regex = {};
+    for (const name of [...s.regexUsed].sort()) regex[name] = s.regex.get(name);
+    const machines = {};
+    for (const name of [...s.machinesUsed].sort()) machines[name] = s.machines.get(name);
+    const strings = {};
+    for (const name of [...s.stringsUsed].sort()) strings[name] = s.strings.get(name);
+    const patterns = {};
+    for (const name of [...s.patternsUsed].sort()) patterns[name] = s.patterns.get(name);
     const doc = {
       version: 1,
       subject: { id: s.id, ...s.meta, coverage: { total: coverage[s.id].total, covered: coverage[s.id].covered } },
@@ -954,6 +1044,10 @@ async function build(opts = {}) {
       lessons,
       practice,
       viz,
+      ...(Object.keys(regex).length ? { regex } : {}),
+      ...(Object.keys(machines).length ? { machines } : {}),
+      ...(Object.keys(strings).length ? { strings } : {}),
+      ...(Object.keys(patterns).length ? { patterns } : {}),
     };
     outputs.set(`${s.id}.json`, `${JSON.stringify(doc)}\n`);
     // Other languages and lecture scripts (docs/lecture/DESIGN.md).
@@ -1036,7 +1130,7 @@ function loadSubject(dir, id, ctx) {
   // Which bank PYQs this subject must teach: explicit, else the bank subject with the same id.
   const pyqScope = Array.isArray(m.pyq_scope) ? m.pyq_scope : ctx.bank.subjects.has(id) ? [id] : [];
 
-  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], pyqMap: [], viz: new Map(), vizUsed: new Set() };
+  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], pyqMap: [], viz: new Map(), vizUsed: new Set(), machines: new Map(), machinesUsed: new Set(), strings: new Map(), stringsUsed: new Set(), patterns: new Map(), patternsUsed: new Set(), regex: new Map(), regexUsed: new Set() };
 
   // Viz specs.
   for (const ent of listDir(path.join(dir, "viz"))) {
@@ -1059,8 +1153,68 @@ function loadSubject(dir, id, ctx) {
     }
   }
 
+  // Automata figures.
+  for (const ent of listDir(path.join(dir, "machines"))) {
+    const file = path.join(dir, "machines", ent.name);
+    const mm = /^([a-z0-9-]+)\.json$/.exec(ent.name);
+    if (!ent.isFile() || !mm) {
+      report.error(file, 1, "machines/ holds only <name>.json automata figures (lower-case, dashes)");
+      continue;
+    }
+    const j = readJson(file, report);
+    if (!j) continue;
+    const problems = ctx.figureProblems(j.value);
+    for (const p of problems) report.error(file, 1, `machine: ${p}`);
+    if (!problems.length) subject.machines.set(mm[1], j.value);
+  }
+
+  // Strings and languages.
+  for (const ent of listDir(path.join(dir, "strings"))) {
+    const file = path.join(dir, "strings", ent.name);
+    const mm = /^([a-z0-9-]+)\.json$/.exec(ent.name);
+    if (!ent.isFile() || !mm) {
+      report.error(file, 1, "strings/ holds only <name>.json figures (lower-case, dashes)");
+      continue;
+    }
+    const j = readJson(file, report);
+    if (!j) continue;
+    const problems = ctx.stringsSpecProblems(j.value);
+    for (const p of problems) report.error(file, 1, `strings: ${p}`);
+    if (!problems.length) subject.strings.set(mm[1], j.value);
+  }
+
+  // Regular-or-not figures.
+  for (const ent of listDir(path.join(dir, "patterns"))) {
+    const file = path.join(dir, "patterns", ent.name);
+    const pm = /^([a-z0-9-]+)\.json$/.exec(ent.name);
+    if (!ent.isFile() || !pm) {
+      report.error(file, 1, "patterns/ holds only <name>.json figures (lower-case, dashes)");
+      continue;
+    }
+    const j = readJson(file, report);
+    if (!j) continue;
+    const problems = ctx.patternSpecProblems(j.value);
+    for (const p of problems) report.error(file, 1, `pattern: ${p}`);
+    if (!problems.length) subject.patterns.set(pm[1], j.value);
+  }
+
+  // Regular expression figures.
+  for (const ent of listDir(path.join(dir, "regex"))) {
+    const file = path.join(dir, "regex", ent.name);
+    const mm = /^([a-z0-9-]+)\.json$/.exec(ent.name);
+    if (!ent.isFile() || !mm) {
+      report.error(file, 1, "regex/ holds only <name>.json figures (lower-case, dashes)");
+      continue;
+    }
+    const j = readJson(file, report);
+    if (!j) continue;
+    const problems = ctx.regexSpecProblems(j.value);
+    for (const p of problems) report.error(file, 1, `regex: ${p}`);
+    if (!problems.length) subject.regex.set(mm[1], j.value);
+  }
+
   for (const ent of listDir(dir)) {
-    if (ent.name === "_meta.json" || ent.name === "_coverage.md" || ent.name === "viz" || ent.name.startsWith(".")) continue;
+    if (ent.name === "_meta.json" || ent.name === "_coverage.md" || ent.name === "viz" || ent.name === "machines" || ent.name === "strings" || ent.name === "patterns" || ent.name === "regex" || ent.name.startsWith(".")) continue;
     if (ent.isDirectory() && (ent.name === "_i18n" || ent.name === "_lecture")) continue; // translations and lectures: scripts/gate-notes/locales.js
     if (ent.isFile() && PLANNING_FILE_RE.test(ent.name)) continue; // internal planning notes (_outline.md …): never built
     const cm = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(ent.name);
@@ -1181,7 +1335,7 @@ function loadLesson(file, ctx) {
   }
 
   checkFences(split.body, file, report);
-  const c = new Compiler({ file, src: split.body, report, katex: ctx.katex });
+  const c = new Compiler({ file, src: split.body, report, katex: ctx.katex, parse: ctx.parse });
   let tree;
   try {
     tree = ctx.parse(split.body);

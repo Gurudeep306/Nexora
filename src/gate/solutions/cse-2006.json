@@ -1118,6 +1118,7 @@
           "reason": "Correct: $L_2$ and $L_3$ need two simultaneous count comparisons."
         }
       ],
+      "shortcut": "Write $k = n + m$. $L_3$ is $0^k1^k0^k$ and $L_2$ is $0^k1^k0^m$ with $m \\le k$: both tie three counts. For $L_1$ cut the sum as $0^m0^n1^n0^m$: nested. D.\n\n- **Works when:** the parts of the sum use the same letter, so you may choose their order.\n- **Fails when:** the letters differ. In $a^nd^m1^n0^m$ the order is fixed, the pairs cross, and it is not context-free.",
       "verification": "$L_2$ needs both $\\#0_{\\text{first}}=\\#1$ and $\\#0_{\\text{last}}\\le\\#1$ (two crossing constraints on one stack); $L_3$ is the $a^kb^kc^k$ pattern; $L_1$ has an explicit CFG."
     },
     "cse-2006-cs-20": {
@@ -1748,6 +1749,7 @@
           "reason": "Regular: two modular counters, 35-state product DFA."
         }
       ],
+      "shortcut": "Start with $0^{1000}$. B: already lost after `000`. A: more than 997 zeros are lost too. D: a few symbols repair it, only remainders count. C: it needs at least 996 ones, so the count has no limit: **C**.\n\n- **Works when:** you also ask **how many** symbols the repair needs.\n- **Fails when:** you stop at “it can be repaired”. That is true for D as well, and D is regular.",
       "pitfalls": [
         "Treating (B) like (C): in (B) the bound applies to every prefix, so the counter never grows."
       ],
@@ -1802,6 +1804,7 @@
           "reason": "Correct: a 35-state remainder DFA accepts it."
         }
       ],
+      "shortcut": "Any condition on the **remainder** of a number is regular: keep the remainder, here mod 35. A machine with 35 states exists, so D, without building it.\n\n- **Works when:** the condition uses only remainders by fixed numbers. Joining several with and, or, not keeps it regular.\n- **Fails when:** two counts are compared without a remainder. “As many 0s as 1s” has no limit to remember and is not regular.",
       "verification": "$32 = 100000_2$: $32 \\bmod 5 = 2$, $32 \\bmod 7 = 4$ ✓."
     },
     "cse-2006-cs-31": {
@@ -1920,7 +1923,8 @@
       "pitfalls": [
         "Reading statement 3 about the grammar rather than its language — a DPDA accepts the language $L(G)$ regardless of ambiguity."
       ],
-      "verification": "Generated strings up to length 4: $\\epsilon, ab, ba, abab, abba, baab, baba$; $aabb$ and $bbaa$ are absent."
+      "verification": "Generated strings up to length 4: $\\epsilon, ab, ba, abab, abba, baab, baba$; $aabb$ and $bbaa$ are absent.",
+      "shortcut": "`S → SS` makes 1 true, so C is out. `aabb` has equal counts but is not made of blocks `ab` and `ba`, so 2 is false and D is out. The language is $(ab + ba)^*$, regular, so 3 is true. Mark B.\n\n- **Works when:** no rule writes on both sides of S.\n- **Fails when:** `S → aSb` is also there. Then `aabb` is generated and the language is not regular."
     },
     "cse-2006-cs-33": {
       "approach": "Use closure properties; to refute a statement, choose the extreme regular language $L_1 = \\Sigma^*$.",
@@ -1976,6 +1980,7 @@
           "reason": "True: RE languages are closed under intersection, and $L_1 \\cap L_2$ is recursive hence RE."
         }
       ],
+      "shortcut": "Put the easiest language in: $L_1 = \\Sigma^*$. Then $L_3 \\cap L_1$ is $L_3$ itself, which is not recursive. So B is false, and it is the answer.\n\n- **Works when:** you want to **break** a statement. One choice is enough.\n- **Fails when:** you use one choice to **confirm** a statement. With $L_1 = \\varnothing$ the same option B looks true.",
       "verification": "Counter-example $L_1=\\Sigma^*$ is valid since $\\Sigma^*$ is regular."
     },
     "cse-2006-cs-34": {
@@ -2042,6 +2047,7 @@
           "reason": "Correct: 9 pairwise-distinguishable states."
         }
       ],
+      "shortcut": "Blocks 3 and 5: the largest length you cannot make is $3 \\cdot 5 - 3 - 5 = 7$. Add 2: **9** states, for the lengths 0 to 8, with 8 looping.\n\n- **Works when:** the blocks have no common factor.\n- **Fails when:** they have one. For 4 and 6 the formula gives $24 - 10 + 2 = 16$, but the answer is 5.",
       "pitfalls": [
         "Building the product $3\\times5 = 15$ cyclic DFA — that recognises a different language; here the lengths become eventually all accepted."
       ],
@@ -6192,7 +6198,8 @@
           "reason": "$A$ and $B$ add at least one unmatched symbol."
         }
       ],
-      "verification": "Generated short strings from D: a, b, aa, bb, aab, abb — none with equal counts."
+      "verification": "Generated short strings from D: a, b, aa, bb, aab, abb — none with equal counts.",
+      "shortcut": "Look for one string with equal counts. A makes `ab` (a from A, b from C). B makes `ab` (`aS`, then `b`). C makes ε. D always adds at least one extra letter. Mark D.\n\n- **Works when:** the condition is $i \\ne j$, so one equal string rejects a grammar.\n- **Fails when:** a grammar makes too little. `S → aS | a` has no equal string, but it misses `b`."
     },
     "cse-2006-cs-85": {
       "approach": "Count rule applications in grammar D for $l>m$ (the case $l<m$ is symmetric): one $S$-step, $m$ uses of $C\\to aCb$, one $C\\to\\varepsilon$, and $l-m$ steps for $A$.",
@@ -6251,7 +6258,8 @@
           "reason": "One step too many (the scan prints this option as a duplicate of A; either way it is not the answer)."
         }
       ],
-      "verification": "Derived $ab^3$: $S\\Rightarrow CB\\Rightarrow aCbB\\Rightarrow abB\\Rightarrow abbB\\Rightarrow abbb$ — 5 steps $=3+2$."
+      "verification": "Derived $ab^3$: $S\\Rightarrow CB\\Rightarrow aCbB\\Rightarrow abB\\Rightarrow abbB\\Rightarrow abbb$ — 5 steps $=3+2$.",
+      "shortcut": "Count two tiny strings. `a`: S, AC, C → ε, A → a are 3 steps, so C and D are out. `abb` takes 4 steps: S → CB, C → aCb, C → ε, B → b. A gives 4, B gives 5. Mark A.\n\n- **Works when:** the options are formulas in $l$ and $m$.\n- **Fails when:** you stop at `a`. There $\\max + 2$ and $l + m + 2$ are both 3."
     }
   }
 }

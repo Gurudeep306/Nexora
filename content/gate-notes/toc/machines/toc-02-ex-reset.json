@@ -1,0 +1,52 @@
+{
+ "title": "A memory that starts again",
+ "hint": "Every b sends the finger back to the start.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "aabaaa",
+  "aaba",
+  "baa"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "E",
+  "accept": [
+   "O"
+  ],
+  "states": [
+   {
+    "id": "E",
+    "label": "even",
+    "at": [
+     0,
+     0
+    ],
+    "means": "the string ends in an even number of a’s, perhaps none"
+   },
+   {
+    "id": "O",
+    "label": "odd",
+    "at": [
+     1.6,
+     0
+    ],
+    "means": "it ends in an odd number of a’s"
+   }
+  ],
+  "delta": {
+   "E": {
+    "a": "O",
+    "b": "E"
+   },
+   "O": {
+    "a": "E",
+    "b": "E"
+   }
+  }
+ }
+}

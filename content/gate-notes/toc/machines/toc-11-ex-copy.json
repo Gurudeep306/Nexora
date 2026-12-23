@@ -1,0 +1,10 @@
+{
+  "kind": "revision",
+  "show": "path",
+  "title": "A language and its complement",
+  "hint": "The answers part at the third question.",
+  "cases": [
+    "copy",
+    "notcopy"
+  ]
+}

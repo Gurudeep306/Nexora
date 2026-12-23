@@ -1,0 +1,58 @@
+{
+  "title": "Your turn: build Prefix(L)",
+  "tabs": [],
+  "challenge": {
+    "ask": "L = (ab)*. Build the smallest DFA for Prefix(L), the set of all beginnings of strings in L.",
+    "hint": "Start with the machine for (ab)*. Which of its states can still finish?"
+  },
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "A",
+    "accept": [
+      "A",
+      "B"
+    ],
+    "states": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          1.4,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "label": "dead",
+        "at": [
+          0.7,
+          1.2
+        ],
+        "dead": true
+      }
+    ],
+    "delta": {
+      "A": {
+        "a": "B",
+        "b": "D"
+      },
+      "B": {
+        "a": "D",
+        "b": "A"
+      },
+      "D": {
+        "a": "D",
+        "b": "D"
+      }
+    }
+  }
+}

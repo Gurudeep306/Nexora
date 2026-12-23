@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Equal lengths, free letters",
+  "hint": "Only the last rule writes the middle.",
+  "rules": [
+    "S → aSa | aSb | bSa | bSb | a"
+  ],
+  "tries": [
+    "bbaab",
+    "bab",
+    "aba"
+  ]
+}

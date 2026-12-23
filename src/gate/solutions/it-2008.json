@@ -256,6 +256,7 @@
           "reason": "Accepts $1101$ (three 1s) and rejects $11$."
         }
       ],
+      "shortcut": "“Exactly” means no free part may hold a 1. A and D contain $(0+1)$, so they can add a third 1. B glues the two 1s together and loses `101`. C is left.\n\n- **Works when:** the question says “exactly” or “at most”.\n- **Fails when:** it says “at least two 1s”. Then the free parts are needed, and C would lose `111`.",
       "verification": "Checked 11, 101, 0110 (accepted) and 111, 1 (rejected) against C."
     },
     "it-2008-it-6": {
@@ -303,7 +304,8 @@
           "reason": "$2^n$ is only the worst case, not always reached."
         }
       ],
-      "verification": "Counterexamples given for B, C and D."
+      "verification": "Counterexamples given for B, C and D.",
+      "shortcut": "Take $\\Sigma^*$ drawn with 2 states: $m = 1$, which kills B and D. Take $\\{\\varepsilon, a\\}$: its minimal DFA has two accepting states, which kills C. A is left.\n\n- **Works when:** N may be **any** NFA, also a wasteful one.\n- **Fails when:** the question says N has the fewest possible states. Then $n \\le m$ is true as well, because M is itself an NFA."
     },
     "it-2008-it-7": {
       "approach": "Concept tested: **decoding single precision**. Split the 32 bits as 1 | 8 | 23, subtract the bias 127 from the exponent, restore the hidden 1 and shift the point.",
@@ -1854,7 +1856,8 @@
       "pitfalls": [
         "Confusing \"does not end with ab\" with \"does not contain ab\"."
       ],
-      "verification": "Trace \"aba\": q0→q1→q2→q1; q1 is final after swapping → accepted; \"aba\" does not end with $ab$ ✓."
+      "verification": "Trace \"aba\": q0→q1→q2→q1; q1 is final after swapping → accepted; \"aba\" does not end with $ab$ ✓.",
+      "shortcut": "The old DFA accepts `ab`, so the new one must reject it. That kills B and D. The old one rejects `aba`, so the new one accepts it. That kills C. A is left.\n\n- **Works when:** the machine is a complete DFA, so every string changes its answer.\n- **Fails when:** it is an NFA, or an arrow is missing. Then a string can be rejected before **and** after the swap."
     },
     "it-2008-it-33": {
       "approach": "$L_1=\\{a^nb^nc^k: k\\ge1\\}$ and $L_2=\\{a^ib^{2i}\\}$ are both deterministic CFLs; every $L_1$ string has a $c$ while no $L_2$ string does.",
@@ -1902,6 +1905,7 @@
           "reason": "$L_2$ is accepted by a DPDA."
         }
       ],
+      "shortcut": "Every string of $L_1$ has a c, because $k \\ge 1$. No string of $L_2$ has one. So nothing is in both, and $i = j$ makes $L_1$ non-regular: B.\n\n- **Works when:** one language forces a letter that the other never uses.\n- **Fails when:** the letter is only allowed. With $k \\ge 0$ the empty string is in both languages, and B is false.",
       "pitfalls": [
         "Overlooking that $k\\ge1$ forces a $c$ in every $L_1$ word."
       ],
@@ -1959,7 +1963,8 @@
       "pitfalls": [
         "Thinking $A\\to0A\\mid A0$ keeps the 0's balanced — the two rules are applied independently."
       ],
-      "verification": "\"0110\" $=A A$ with $A\\Rightarrow01$, $A\\Rightarrow10$ ✓; \"0010000\" from $B\\Rightarrow0B00\\Rightarrow00B0000\\Rightarrow0010000$ ✓."
+      "verification": "\"0110\" $=A A$ with $A\\Rightarrow01$, $A\\Rightarrow10$ ✓; \"0010000\" from $B\\Rightarrow0B00\\Rightarrow00B0000\\Rightarrow0010000$ ✓.",
+      "shortcut": "Take the shortest string of each choice. `AA` gives `11` at once. Only B contains `11`: the other two sets with a 1 hold exactly one 1 or need a 0 beside it, and D needs two 0's.\n\n- **Works when:** a short string of the grammar lies in one option only.\n- **Fails when:** the string lies in several options. `0100` comes from `B → 0B00` and is in all four."
     },
     "it-2008-it-35": {
       "approach": "Finite languages are regular; parity counting needs only a 4-state DFA; palindromes need unbounded memory.",
@@ -2007,6 +2012,7 @@
           "reason": "Palindromes are the only non-regular language here."
         }
       ],
+      "shortcut": "Clear the easy ones. $L_1$ has the limit 10000, so it is finite. $L_3$ needs 4 states. Every option except **D** names one of these two.\n\n- **Works when:** the options are combinations, so two verdicts are enough.\n- **Fails when:** you call palindromes non-regular without looking at the alphabet. Over one letter every string is a palindrome, and $a^*$ is regular.",
       "pitfalls": [
         "Seeing $0^m1^n$ with $m\\le n$ and calling it non-regular — the bound 10000 makes it finite."
       ],
@@ -2064,7 +2070,8 @@
       "pitfalls": [
         "Reading M1's back edge as going to q1 instead of q0."
       ],
-      "verification": "\"101\": M1 q0→q1→q0→q1 reject; M2 cannot read two consecutive 1's → reject. \"0110\": both accept."
+      "verification": "\"101\": M1 q0→q1→q0→q1 reject; M2 cannot read two consecutive 1's → reject. \"0110\": both accept.",
+      "shortcut": "Read each machine as a sentence. In both, `11` leads to an accepting state that keeps everything, and nothing shorter does. Both say “contains `11`”, so $L_1 = L_2$: A.\n\n- **Works when:** the arrow back on 0 goes to the start, so a single 1 is forgotten.\n- **Fails when:** that arrow is a loop. If $q_1$ looped on 0, $M_1$ would accept `101`, and $L_2$ would be strictly smaller."
     },
     "it-2008-it-37": {
       "approach": "Concept tested: **realising a state diagram with a JK flip-flop**. Read when the state changes, then use the JK excitation table: a change from 0 needs $J = 1$, a change from 1 needs $K = 1$, staying needs $J = 0$ (from 0) or $K = 0$ (from 1).",
@@ -5199,7 +5206,8 @@
           "reason": "\"a\" + \"abbaab\": pairs (a,b), (b,a), (b,a) are all mismatched, so A derives it."
         }
       ],
-      "verification": "Explicit derivation (Q.79): $S \\Rightarrow aS \\Rightarrow aA \\Rightarrow aaAb \\Rightarrow aabAab \\Rightarrow aabbAaab \\Rightarrow aabbaab$."
+      "verification": "Explicit derivation (Q.79): $S \\Rightarrow aS \\Rightarrow aA \\Rightarrow aaAb \\Rightarrow aabAab \\Rightarrow aabbAaab \\Rightarrow aabbaab$.",
+      "shortcut": "A keeps the counts equal, so the extra a's come from `S → aS`, all in front. Remove #a − #b a's from the front, then peel: the ends must differ every time. D leaves `abbaab`, then `bbaa`, `ba`, ε. The others fail.\n\n- **Works when:** extra letters can enter on one side only.\n- **Fails when:** `S → Sa` is allowed too. Then `aabba` is generated, although removing one a in front leaves `abba`."
     },
     "it-2008-it-79": {
       "approach": "Write the derivation of aabbaab explicitly; at each step only one production can match, so the parse tree is unique.",
@@ -5247,7 +5255,8 @@
           "reason": "Four steps cannot produce 7 terminals; each step adds at most two."
         }
       ],
-      "verification": "Terminal count: 1 from $S\\to aS$ plus 2 from each of three A-wrappings $= 7$ = length of aabbaab."
+      "verification": "Terminal count: 1 from $S\\to aS$ plus 2 from each of three A-wrappings $= 7$ = length of aabbaab.",
+      "shortcut": "Charge the steps to `aabbaab`: one extra a, one `S → A`, three pairs, one ε. That is 6. After the extra a, both ends name the next rule each time, so there is one tree. Mark A.\n\n- **Works when:** the ends leave only one rule in every step.\n- **Fails when:** two rules write the same letter. With `A → aA` added, `a` has two trees."
     },
     "it-2008-it-80": {
       "approach": "Split the physical address: word offset from block size, set bits from (cache lines ÷ associativity), the rest is tag.",

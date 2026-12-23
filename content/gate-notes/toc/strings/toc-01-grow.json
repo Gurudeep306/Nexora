@@ -1,0 +1,6 @@
+{
+  "title": "Grow only the good strings",
+  "hint": "A struck-out string breaks the rule, so nothing grows from it.",
+  "kind": "grow",
+  "start": "no11"
+}

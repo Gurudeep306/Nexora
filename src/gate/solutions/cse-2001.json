@@ -219,6 +219,7 @@
           "reason": "S1 is regular."
         }
       ],
+      "shortcut": "Look for an exponent letter that stands twice. S1: $n$ stands once, even lengths. S2: $m$ and $n$ come back in $0^{m+n}$. So only S1 is correct: **A**.\n\n- **Works when:** the blocks can be told apart because their symbols differ.\n- **Fails when:** all blocks use one symbol. $0^m0^n0^{m+n}$ is only “even length, at least 4”: regular.",
       "verification": "S2 is context-free (push for every symbol of $0^m1^n$, pop on the final block) but not regular, consistent with the pumping argument."
     },
     "cse-2001-a-5": {
@@ -278,6 +279,7 @@
           "reason": "False: closure under complement plus union would give closure under intersection."
         }
       ],
+      "shortcut": "A PDA may **guess**. So “or” is easy, while “and” and “not” are not promised, and a machine without guesses is weaker. Only B, the union, is left.\n\n- **Works when:** the statement is about all context-free languages.\n- **Fails when:** it is about deterministic ones. There “not” is safe and “or” is not.",
       "verification": "Standard closure results (Hopcroft–Ullman)."
     },
     "cse-2001-a-6": {
@@ -333,7 +335,8 @@
           "reason": "$N!$ exceeds $2^N$ for $N\\ge 4$, but no DFA needs more than $2^N$ states."
         }
       ],
-      "verification": "Matches the standard result that NFA-to-DFA blow-up is $2^N$ and tight."
+      "verification": "Matches the standard result that NFA-to-DFA blow-up is $2^N$ and tight.",
+      "shortcut": "A DFA state is a set of NFA states, so $2^N$ is the limit, and it is reached. Test the others: $N = 3$ gives $N^2 = 9 > 8$, and $N = 4$ gives $N! = 24 > 16$. $2N$ is only smaller. The answer is B.\n\n- **Works when:** you test $N = 3$ **and** $N = 4$.\n- **Fails when:** you stop at $N = 2$. There $N^2$, $2^N$ and $2N$ are all 4."
     },
     "cse-2001-a-7": {
       "approach": "A multi-word block brings neighbouring words into the cache on one miss — that is spatial locality.",
@@ -1693,6 +1696,7 @@
           "reason": "$6 \\times 8 = 48$, all distinguishable."
         }
       ],
+      "shortcut": "a's and b's are counted separately, so multiply: $6 \\cdot 8 = 48$. Do not take the lcm because 6 and 8 share a factor.\n\n- **Works when:** the counts belong to **different** symbols. A shared factor then changes nothing.\n- **Fails when:** one symbol carries both. “Number of a's divisible by 6 and by 8” is divisible by 24: 24 states, not 48.",
       "pitfalls": [
         "Adding the moduli instead of multiplying."
       ],
@@ -1747,6 +1751,7 @@
           "reason": "Only $L3$ (even-length strings of 0s) is regular."
         }
       ],
+      "shortcut": "Skip $L1$ and $L2$. $L3$ has even lengths: regular, so A is out. $L4$ has gaps that grow for ever: not regular, so B and C are out. **D**.\n\n- **Works when:** the options differ in the languages you have judged.\n- **Fails when:** you see growing gaps only at the start. Lengths 0, 1, 4, 9 and then everything from 16 on form a regular set, because the gaps settle.",
       "pitfalls": [
         "Mistaking $ww^R$ for regular because palindromes \"look simple\"."
       ],
@@ -1804,7 +1809,8 @@
       "pitfalls": [
         "Confusing \"not decidable\" with \"not even semi-decidable\" — the complement (never visits q) is the non-r.e. one."
       ],
-      "verification": "Same structure as the state-entry problem in standard texts."
+      "verification": "Same structure as the state-entry problem in standard texts.",
+      "shortcut": "Take $q$ to be a state that M enters just when it stops. Then X is halting: A falls. Run M and watch for $q$: a yes is seen, so C falls. It is a yes or no question, so D falls. B.\n\n- **Works when:** nothing limits the run.\n- **Fails when:** there is a limit. “Does M on $w$ visit $q$ within $|w|$ steps?” is decidable: run and look."
     },
     "cse-2001-a-33": {
       "approach": "Concept tested: **what an edge samples**. With hold time 0, an input that changes exactly at an edge is read as its **old** value (it was stable through the setup window before the edge). Read every flip-flop input just before each rising edge and update both flip-flops together.",
@@ -3183,6 +3189,7 @@
         "value": "5-state DFA, start $q_0$, accept $q_4$: $q_0$: a→$q_0$, b→$q_1$; $q_1$: a→$q_2$, b→$q_1$; $q_2$: a→$q_3$, b→$q_1$; $q_3$: a→$q_0$, b→$q_4$; $q_4$: a,b→$q_4$.",
         "matchesKey": true
       },
+      "shortcut": "Name the states ε, `b`, `ba`, `baa`, `baab`. An arrow on b may only land on a name that ends in b, so `ba` goes back to `b`, not to ε. From `baa` on a: `baaa` ends in neither `ba` nor `baa`, so it goes to ε.\n\n- **Works when:** a state's name is the longest useful end of the string. Take the longest name that fits.\n- **Fails when:** the match is complete. In “contains”, `baab` loops on every symbol, whatever its name ends in.",
       "pitfalls": [
         "From $q_2$ (\"ba\") on b the string ends in \"b\", so go to $q_1$, not $q_0$.",
         "From $q_3$ (\"baa\") on a no suffix of \"baaa\" is a prefix of baab, so go to $q_0$."
@@ -3287,6 +3294,7 @@
         "value": "4 states (a-parity, b-parity) $=EE,EO,OE,OO$; a toggles the first, b the second; start $EE$, accept $OO$.",
         "matchesKey": true
       },
+      "shortcut": "Draw a square. a moves left and right, b moves up and down, always both ways. Start in one corner; the accepting state is the corner **opposite**, one a and one b away.\n\n- **Works when:** both conditions are about odd or even. Two remainders make a square.\n- **Fails when:** it says “or”. The square stays, but three corners accept: all except the start.",
       "pitfalls": [
         "A 3-state answer is impossible: all four parity combinations are pairwise distinguishable."
       ],
@@ -3385,6 +3393,7 @@
         "value": "$\\delta(q_0,a,Z_0)=(q_0,XXZ_0)$; $\\delta(q_0,a,X)=(q_0,XXX)$; $\\delta(q_0,c,X)=(q_1,X)$; $\\delta(q_1,b,X)=(q_1,\\varepsilon)$; $\\delta(q_1,\\varepsilon,Z_0)=(q_f,Z_0)$; accept by final state $q_f$.",
         "matchesKey": true
       },
+      "shortcut": "Put the ratio into the push: two X’s for each a, one X off for each b. The c is the signal to change state, so nothing is guessed.\n\n- **Works when:** each a is worth a whole number of b’s.\n- **Fails when:** the ratio is a fraction, such as $a^{2n}cb^{3n}$. Two X’s per a would then accept `aacbbbb` and reject `aacbbb`.",
       "pitfalls": [
         "Defining $\\delta(q_0,c,Z_0)$ would wrongly accept $c$ ($n=0$).",
         "Extra $b$'s: in $q_f$ there are no moves, so $acbbb$ is rejected."
@@ -3419,7 +3428,8 @@
       "pitfalls": [
         "Malformed encodings are a fixed decidable set and do not affect the argument."
       ],
-      "verification": "Consistent with part (b): X is co-RE (its complement HALT is RE) but neither recursive nor RE."
+      "verification": "Consistent with part (b): X is co-RE (its complement HALT is RE) but neither recursive nor RE.",
+      "shortcut": "X is halting with **yes and no swapped**. A decider for X, followed by a swap, would decide halting. So X is undecidable.\n\n- **Works when:** you talk about deciding. A decider always answers, so its answer can be swapped.\n- **Fails when:** you swap a recogniser. Halting is partially decidable, and its swapped version X is not: silence cannot be swapped."
     },
     "cse-2001-b-55-b": {
       "approach": "Use the theorem: if a language and its complement are both partially decidable (RE), it is decidable. HALT is RE but undecidable, so its complement X cannot be RE.",
@@ -3449,7 +3459,8 @@
       "pitfalls": [
         "Just running $M$ on $w$ cannot confirm looping: the simulation never gives a \"yes, it loops\" answer in finite time."
       ],
-      "verification": "Standard classification: HALT is RE but not recursive, so its complement is co-RE, not recursive and not RE."
+      "verification": "Standard classification: HALT is RE but not recursive, so its complement is co-RE, not recursive and not RE.",
+      "shortcut": "One line: halting is partially decidable and undecidable, X is its complement, so X is **not** partially decidable. Otherwise the two recognisers in turns would decide halting.\n\n- **Works when:** the complement is known to be partially decidable.\n- **Fails when:** all you know is that a problem is undecidable. Halting is undecidable as well, and it **is** partially decidable."
     },
     "cse-2001-b-56-a": {
       "approach": "Capacity is simply the product of surfaces, tracks, sectors and sector size.",
@@ -3918,7 +3929,7 @@
         "value": "4-state Mealy machine: A (copy, last≠0), B (copy, last=0), C (complement, last≠1), D (complement, last=1); A: 0/0→B, 1/1→A; B: 0/0→C, 1/1→A; C: 0/1→C, 1/0→D; D: 0/1→C, 1/0→A",
         "matchesKey": true
       },
-      "shortcut": "State = (mode, 'one more of the same bit ends the mode'). Output = input XOR mode. Only the 'ending' bit moves you between modes.",
+      "shortcut": "Remember two yes-or-no facts: copying or complementing, and whether the last bit was the first half of the pair that ends this mode. $2 \\times 2 = 4$ states. Only the second bit of a pair changes the mode.\n\n- **Works when:** a mode ends after **two** equal bits.\n- **Fails when:** it ends after three. Then each mode has to count 0, 1 or 2 bits, and 6 states are needed.",
       "pitfalls": [
         "Switching mode before processing the completing bit (complementing the second 0 of 00): the example shows it is still copied.",
         "Using only two states (copy, complement): the machine must also remember the previous bit to recognise 00 and 11.",
@@ -5488,7 +5499,8 @@
       "pitfalls": [
         "One parse tree per split: inner S → ε is forced in every sub-derivation, so there are no more than two trees."
       ],
-      "verification": "Leftmost derivations: $S \\Rightarrow aSbS \\Rightarrow abS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ and $S \\Rightarrow aSbS \\Rightarrow abSaSbS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ differ at step 2."
+      "verification": "Leftmost derivations: $S \\Rightarrow aSbS \\Rightarrow abS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ and $S \\Rightarrow aSbS \\Rightarrow abSaSbS \\Rightarrow abaSbS \\Rightarrow ababS \\Rightarrow abab$ differ at step 2.",
+      "shortcut": "The first a needs a partner b. In `abab` the first b leaves nothing inside, the second b leaves `ba` inside. Both insides are balanced: two partners, two trees. So it is ambiguous.\n\n- **Works when:** each inside and each rest has one tree.\n- **Fails when:** a rest has two trees itself. `ababab` has 3 partners for the first a, but 5 trees."
     },
     "cse-2001-b-67-a": {
       "approach": "A violation needs P1 to pass its R2 test while P2 has not yet marked R2 busy, and P2 to pass its R1 test while P1 has not yet marked R1 busy. Write these as ordering constraints and show they form a cycle.",

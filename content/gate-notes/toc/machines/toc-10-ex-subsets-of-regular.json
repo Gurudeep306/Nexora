@@ -1,0 +1,23 @@
+{
+  "kind": "decide",
+  "title": "One subset of 0*1*, choice by choice",
+  "scene": "choices",
+  "places": [
+    "",
+    "0",
+    "1",
+    "00",
+    "01"
+  ],
+  "options": 2,
+  "endless": true,
+  "start": {
+    "title": "One subset is a row of yes or no",
+    "text": "For each string of 0*1* you may take it or leave it."
+  },
+  "end": {
+    "title": "The row never ends",
+    "text": "0*1* has infinitely many strings, so the choices never come to an end.",
+    "result": "All subsets of 0*1*: uncountable."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Your turn: replace backwards",
+  "tabs": [],
+  "challenge": {
+    "ask": "D accepts the binary strings whose number of 1s is divisible by 3. Let a → 11 and b → 1. Build the smallest DFA for the strings over a and b that land in D.",
+    "hint": "Keep the three remainders as states. What does one a add? What does one b add?"
+  },
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "r0",
+    "accept": [
+      "r0"
+    ],
+    "states": [
+      {
+        "id": "r0",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r1",
+        "at": [
+          1.6,
+          0
+        ]
+      },
+      {
+        "id": "r2",
+        "at": [
+          0.8,
+          1.3
+        ]
+      }
+    ],
+    "delta": {
+      "r0": {
+        "a": "r2",
+        "b": "r1"
+      },
+      "r1": {
+        "a": "r0",
+        "b": "r2"
+      },
+      "r2": {
+        "a": "r1",
+        "b": "r0"
+      }
+    }
+  }
+}

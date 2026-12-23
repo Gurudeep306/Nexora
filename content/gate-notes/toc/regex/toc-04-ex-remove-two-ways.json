@@ -1,0 +1,58 @@
+{
+  "title": "Two ways are a union",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Two ways to C",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              0.8,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              1.2,
+              0.7
+            ]
+          }
+        ],
+        "start": "A",
+        "accept": [
+          "C"
+        ],
+        "delta": {
+          "A": {
+            "a": "B",
+            "b": "C"
+          },
+          "B": {
+            "a": "C",
+            "b": "B"
+          },
+          "C": {}
+        }
+      },
+      "order": [
+        "B",
+        "A",
+        "C"
+      ]
+    }
+  ]
+}

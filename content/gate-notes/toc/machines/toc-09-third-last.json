@@ -1,0 +1,43 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Is the third symbol from the end a 1?",
+  "hint": "The head turns round at the first blank and counts back.",
+  "tabs": ["moves"],
+  "tries": ["01101", "11001"],
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "go", "means": "walk to the end" },
+      { "id": "1st", "means": "this is the last symbol" },
+      { "id": "2nd", "means": "this is the last but one" },
+      { "id": "3rd", "means": "this one decides" }
+    ],
+    "start": "go",
+    "accept": ["yes"],
+    "reject": ["no"],
+    "rules": {
+      "go": {
+        "0": ["go", "=", "R"],
+        "1": ["go", "=", "R"],
+        "⊔": ["1st", "=", "L"]
+      },
+      "1st": {
+        "0": ["2nd", "=", "L"],
+        "1": ["2nd", "=", "L"],
+        "⊔": ["no", "=", "S"]
+      },
+      "2nd": {
+        "0": ["3rd", "=", "L"],
+        "1": ["3rd", "=", "L"],
+        "⊔": ["no", "=", "S"]
+      },
+      "3rd": {
+        "1": ["yes", "=", "S"],
+        "0": ["no", "=", "S"],
+        "⊔": ["no", "=", "S"]
+      }
+    }
+  }
+}
