@@ -1,0 +1,85 @@
+{
+  "title": "Build the DFA of a number",
+  "hint": "D is a digit, P the point. A number is digits, and perhaps a point with digits behind it.",
+  "tabs": [],
+  "machine": {
+    "alphabet": [
+      "D",
+      "P"
+    ],
+    "start": "s",
+    "accept": [
+      "i",
+      "f"
+    ],
+    "states": [
+      {
+        "id": "s",
+        "at": [
+          0,
+          0
+        ],
+        "means": "nothing read"
+      },
+      {
+        "id": "i",
+        "at": [
+          1.3,
+          0
+        ],
+        "means": "whole number"
+      },
+      {
+        "id": "p",
+        "at": [
+          2.6,
+          0
+        ],
+        "means": "a digit is still missing"
+      },
+      {
+        "id": "f",
+        "at": [
+          3.9,
+          0
+        ],
+        "means": "number with a fraction"
+      },
+      {
+        "id": "x",
+        "at": [
+          1.95,
+          1
+        ],
+        "dead": true,
+        "means": "no number"
+      }
+    ],
+    "delta": {
+      "s": {
+        "D": "i",
+        "P": "x"
+      },
+      "i": {
+        "D": "i",
+        "P": "p"
+      },
+      "p": {
+        "D": "f",
+        "P": "x"
+      },
+      "f": {
+        "D": "f",
+        "P": "x"
+      },
+      "x": {
+        "D": "x",
+        "P": "x"
+      }
+    }
+  },
+  "challenge": {
+    "ask": "Fill in the table: 3, 42 and 4.5 are numbers; .5 and 4. are not.",
+    "hint": "After the point a digit must come. Where do you wait for it?"
+  }
+}

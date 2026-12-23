@@ -1,0 +1,8 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/ends",
+  "title": "What must be written again?",
+  "data": {
+    "change": "machine"
+  }
+}

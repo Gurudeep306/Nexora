@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lexer/buffer",
+  "title": "A name that crosses the border",
+  "data": {
+    "tries": [
+      "n=count;",
+      "ab=cdef"
+    ],
+    "half": 4
+  }
+}
