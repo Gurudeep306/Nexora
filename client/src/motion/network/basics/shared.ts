@@ -54,7 +54,7 @@ export function spaceTime(stops: Stop[], links: Link[], packets: Packet[], hops:
     id: o.id ?? 'time',
     title: o.title,
     beside: o.beside,
-    lanes: stops.map((s, i) => ({ id: s.id, name: s.name, x: i === 0 ? 0 : (x += flat ? 1 : Math.max(least, links[i - 1].prop)) })),
+    lanes: stops.map((s, i) => ({ id: s.id, name: s.name, x: i === 0 ? 0 : (x = +(x + (flat ? 1 : Math.max(least, links[i - 1].prop))).toFixed(3)) })),
     span: o.span ?? Math.max(...hops.map((h) => h.landed)),
     unit: 'ms',
     sends: hops.map((h) => ({ id: `${packets[h.packet].name}-${h.link}`, from: stops[h.link].id, to: stops[h.link + 1].id, at: h.start, tt: h.sent - h.start, tp: links[h.link].prop, name: packets[h.packet].name, tone: o.tone?.(h) })),

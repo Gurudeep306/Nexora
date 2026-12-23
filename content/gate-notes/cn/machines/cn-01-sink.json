@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "layers/sink",
+  "title": "A message is wrapped and unwrapped",
+  "hint": "Each header stays on until its twin layer on the other side takes it off.",
+  "data": {
+    "bytes": 1000
+  }
+}

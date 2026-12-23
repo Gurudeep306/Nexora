@@ -1,0 +1,26 @@
+{
+  "kind": "network",
+  "view": "layers/share",
+  "title": "Data and headers on the wire",
+  "hint": "Make the data smaller and watch what stays the same.",
+  "data": {
+    "data": 1000,
+    "headers": [
+      {
+        "name": "TCP",
+        "bytes": 20,
+        "layer": "transport"
+      },
+      {
+        "name": "IP",
+        "bytes": 20,
+        "layer": "network"
+      },
+      {
+        "name": "Eth",
+        "bytes": 18,
+        "layer": "link"
+      }
+    ]
+  }
+}

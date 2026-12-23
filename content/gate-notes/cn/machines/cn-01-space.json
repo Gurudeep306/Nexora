@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "layers/link",
+  "title": "When is it all there?",
+  "hint": "Read the arrival at the lower edge of the band.",
+  "data": {
+    "bytes": 1000,
+    "mbps": 1,
+    "km": 1000,
+    "free": [
+      "bytes",
+      "km"
+    ]
+  }
+}

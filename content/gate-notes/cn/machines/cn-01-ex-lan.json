@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/link",
+  "title": "Across a building",
+  "data": {
+    "bytes": 1250,
+    "mbps": 10,
+    "km": 0.2
+  }
+}

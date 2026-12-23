@@ -1,0 +1,20 @@
+{
+  "kind": "network",
+  "view": "layers/faster",
+  "title": "Circuit or packets?",
+  "hint": "Pick a message size. The two lines cross once.",
+  "data": {
+    "tries": [
+      100000,
+      1000000,
+      1980000,
+      3000000
+    ],
+    "mbps": 1,
+    "ms": 2,
+    "hops": 3,
+    "setup": 100,
+    "data": 10000,
+    "header": 400
+  }
+}

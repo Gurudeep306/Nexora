@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "layers/rack",
+  "title": "What rides in what",
+  "hint": "First what carries it, then what its job is.",
+  "data": {
+    "protocols": [
+      "HTTP",
+      "DNS",
+      "TCP",
+      "ICMP",
+      "BGP",
+      "PPP"
+    ]
+  }
+}

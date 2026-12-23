@@ -260,7 +260,7 @@ export const ways: Views = {
       const odds = over(users)
       const say = odds === 0 ? 'never' : odds >= 0.01 ? `${num(100 * odds, 1)}% of the time` : `about once in ${Number((1 / odds).toPrecision(2)).toLocaleString('en-US')} looks`
       const most = 60
-      const plot: PlotPanel = { kind: 'plot', id: 'odds', title: `More than ${room} talk at once`, x: { label: 'users', min: 0, max: most }, y: { label: '% of the time', min: 0, max: Math.max(1, Math.ceil(100 * over(most))) }, lines: [{ id: 'l', points: Array.from({ length: 13 }, (_, i): [number, number] => [i * 5, 100 * over(i * 5)]) }], points: [{ id: 'you', x: users, y: 100 * odds, label: `${users} users`, tone: 'now', drag: 'users' }], marks: [{ id: 'room', axis: 'x', at: room, label: 'reserved' }] }
+      const plot: PlotPanel = { kind: 'plot', id: 'odds', title: `More than ${room} talk at once`, x: { label: 'users', min: 0, max: most }, y: { label: '% of the time', min: 0, max: Math.max(1, Math.ceil(100 * over(most))) }, lines: [{ id: 'l', points: Array.from({ length: 13 }, (_, i): [number, number] => [i * 5, +(100 * over(i * 5)).toFixed(4)]) }], points: [{ id: 'you', x: users, y: +(100 * odds).toFixed(4), label: `${users} users`, tone: 'now', drag: 'users' }], marks: [{ id: 'room', axis: 'x', at: room, label: 'reserved' }] }
       const dots = (busy: number): BitsPanel => ({ kind: 'bits', id: 'slots', rows: [{ id: 's', cells: Array.from({ length: room }, (_, i) => ({ v: i < busy ? '■' : '', tone: i < busy ? ('seen' as const) : undefined })) }] })
       const mean = Math.round(users * p)
       const n = net('Reserve or share?')

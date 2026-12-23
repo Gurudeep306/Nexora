@@ -80,7 +80,7 @@ function onMap(packets: Packet[], hops: Hop[], t: number, now?: number) {
     const own = hops.filter((h) => h.packet === k)
     const last = own.at(-1)!
     const h = own.find((x) => t < x.landed)
-    const at = !h ? HOME[last.link + 1] : t <= h.start ? HOME[h.link] : ([HOME[h.link], HOME[h.link + 1], Math.min(0.95, (t - h.start) / (h.landed - h.start))] as [string, string, number])
+    const at = !h ? HOME[last.link + 1] : t <= h.start ? HOME[h.link] : ([HOME[h.link], HOME[h.link + 1], +Math.min(0.95, (t - h.start) / (h.landed - h.start)).toFixed(3)] as [string, string, number])
     return [{ id: p.name, at, name: p.name, tone: (k === now ? 'now' : 'seen') as Tone }]
   })
 }
@@ -138,11 +138,11 @@ export const timing: Views = {
     make: (_, input) => {
       const load = whole(input, 'load', 10, 95) / 100
       const wait = (i: number) => i / (1 - i)
-      const curve = (to: number) => Array.from({ length: 20 }, (_, k) => k * 0.05).filter((i) => i <= to + 1e-9).map((i): [number, number] => [i * 100, wait(i)])
+      const curve = (to: number) => Array.from({ length: 20 }, (_, k) => k * 0.05).filter((i) => i <= to + 1e-9).map((i): [number, number] => [Math.round(i * 100), +wait(i).toFixed(3)])
       const plot = (to: number, at?: number): PlotPanel => ({
         kind: 'plot', id: 'wait', title: 'Average wait, in packet times', x: { label: 'load, %', min: 0, max: 100, ticks: [0, 50, 100] }, y: { label: 'Tt', min: 0, max: 20 },
         lines: [{ id: 'w', points: curve(to) }],
-        points: at === undefined ? [] : [{ id: 'p', x: at * 100, y: wait(at), label: `${num(wait(at), 1)} Tt`, tone: 'now', drag: 'load' }],
+        points: at === undefined ? [] : [{ id: 'p', x: Math.round(at * 100), y: +wait(at).toFixed(3), label: `${num(wait(at), 1)} Tt`, tone: 'now', drag: 'load' }],
         marks: [{ id: 'full', axis: 'x', at: 100, label: 'full' }],
       })
       const n = net('Load and waiting')
@@ -235,13 +235,13 @@ export const timing: Views = {
       const [heads, pipe] = [(v: number) => (d.m * d.head) / v, (v: number) => (d.hops - 1) * v]
       const star = Math.sqrt((d.m * d.head) / (d.hops - 1))
       const [lo, hi] = [star / 3, star * 3]
-      const curve = (f: (v: number) => number): [number, number][] => Array.from({ length: 25 }, (_, i) => lo + ((hi - lo) * i) / 24).map((v) => [v, f(v)])
+      const curve = (f: (v: number) => number): [number, number][] => Array.from({ length: 25 }, (_, i) => lo + ((hi - lo) * i) / 24).map((v) => [+v.toFixed(3), +f(v).toFixed(3)])
       const top = 1.05 * (heads(lo) + pipe(lo))
       const plot = (k: number): PlotPanel => ({
         kind: 'plot', id: 'cost', x: { label: 'data in a packet, bytes', min: 0, max: Math.ceil(hi) }, y: { label: 'extra bytes', min: 0, max: Math.ceil(top) },
         lines: [{ id: 'h', name: 'headers', points: curve(heads), dash: true }, ...(k > 0 ? [{ id: 'p', name: 'pipeline', points: curve(pipe), dash: true }] : []), ...(k > 1 ? [{ id: 's', name: 'sum', points: curve((v) => heads(v) + pipe(v)), tone: 'now' as const }] : [])],
-        marks: k > 2 ? [{ id: 'star', axis: 'x', at: star, label: `best ${num(star, 1)}` }] : [],
-        points: k > 3 && x >= lo && x <= hi ? [{ id: 'you', x, y: heads(x) + pipe(x), label: `${num(cost(d.m, d.head, d.hops, x))} B`, tone: 'now' }] : [],
+        marks: k > 2 ? [{ id: 'star', axis: 'x', at: +star.toFixed(3), label: `best ${num(star, 1)}` }] : [],
+        points: k > 3 && x >= lo && x <= hi ? [{ id: 'you', x, y: +(heads(x) + pipe(x)).toFixed(3), label: `${num(cost(d.m, d.head, d.hops, x))} B`, tone: 'now' }] : [],
       })
       const f = T`T R = \left(\frac{M}{x} + h - 1\right)(x + H)`
       const n = net('The best size')

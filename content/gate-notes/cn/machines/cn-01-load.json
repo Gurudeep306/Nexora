@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "layers/load",
+  "title": "Load and waiting",
+  "hint": "Set the load. The last tenth costs more than all the rest.",
+  "data": {
+    "load": 70
+  }
+}

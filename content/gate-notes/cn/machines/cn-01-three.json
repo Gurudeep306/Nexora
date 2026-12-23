@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "layers/three",
+  "title": "All three",
+  "hint": "Distance goes across, time goes down."
+}

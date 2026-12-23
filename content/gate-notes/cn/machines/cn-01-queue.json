@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "layers/queue",
+  "title": "The queue, tick by tick",
+  "hint": "Type your own arrivals. What is left waits for the next tick.",
+  "data": {
+    "tries": [
+      "4 6 1 0 3",
+      "2 2 9 0 0 1",
+      "5 5 5 5"
+    ],
+    "out": 3,
+    "free": true
+  }
+}

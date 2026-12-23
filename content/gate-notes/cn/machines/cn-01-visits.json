@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/visits",
+  "title": "Count the visits",
+  "hint": "Hosts and routers use the network layer. Everyone uses data link.",
+  "data": {
+    "routers": 2,
+    "before": 0
+  }
+}

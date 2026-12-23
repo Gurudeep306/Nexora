@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "layers/peak",
+  "title": "Peaks or averages",
+  "hint": "The buffer pours the hill into the valley behind it.",
+  "data": {
+    "link": 60,
+    "peak": 6,
+    "on": 1,
+    "off": 3
+  }
+}

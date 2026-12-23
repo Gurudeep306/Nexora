@@ -1,0 +1,35 @@
+{
+  "kind": "network",
+  "view": "layers/job",
+  "title": "Between whom is it done?",
+  "hint": "Pick a job. How far it reaches gives the layer away.",
+  "data": {
+    "cases": [
+      {
+        "job": "Choose the next link",
+        "layer": "network",
+        "why": "The choice depends on the far host. Each router makes it again, by the IP address."
+      },
+      {
+        "job": "Find the right program",
+        "layer": "transport",
+        "why": "A host runs many processes. A port number names one of them."
+      },
+      {
+        "job": "Notice a damaged frame",
+        "layer": "link",
+        "why": "A frame lives on one link. The neighbour checks it as soon as it arrives."
+      },
+      {
+        "job": "Agree how long a bit lasts",
+        "layer": "physical",
+        "why": "Without this the receiver cannot read a single bit. It is about the signal, not about frames."
+      },
+      {
+        "job": "Say which page is wanted",
+        "layer": "app",
+        "why": "Only the two programs know what a page is. All layers below carry it as closed data."
+      }
+    ]
+  }
+}
