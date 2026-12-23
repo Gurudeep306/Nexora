@@ -120,7 +120,7 @@ function grid(c: Ctx, s: Extract<TStructure, { kind: 'grid' }>): MStructure {
     // Settled dependencies stay as quiet arrows; only the ones in play keep their words.
     c.links[id] = { id, from, to, directed: true, label: t === 'base' || t === 'muted' ? undefined : a.label, tone: t }
   })
-  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, regions: [], spaced: c.spaced.has(s.id) }
+  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, regions: [], spaced: c.spaced.has(s.id), dense: s.dense }
 }
 
 function list(c: Ctx, s: Extract<TStructure, { kind: 'list' }>): MStructure {
@@ -181,7 +181,7 @@ function tree(c: Ctx, s: Extract<TStructure, { kind: 'tree' }>): MStructure {
       walk(id)
     }
   }
-  return { id: s.id, kind: 'tree', title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
+  return { id: s.id, kind: 'tree', dense: s.dense, title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
 }
 
 /** Positions in grid units: the trace's 0–100 box, the run's layered layout, or a circle. */
