@@ -1,0 +1,11 @@
+{
+  "kind": "decide",
+  "title": "The first arrow, with both sides complemented",
+  "scene": "chain",
+  "names": [
+    "loops on w",
+    "P̅"
+  ],
+  "known": 0,
+  "fact": "not RE"
+}

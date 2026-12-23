@@ -1,0 +1,29 @@
+{
+  "title": "The same counts, another place",
+  "kind": "owed",
+  "pairs": [
+    {
+      "name": "Behind or in front",
+      "sides": [
+        {
+          "rule": "S → aSbb | ε",
+          "left": "a",
+          "variable": "S",
+          "right": "bb",
+          "base": "",
+          "regular": false,
+          "makes": "aⁿb²ⁿ"
+        },
+        {
+          "rule": "S → abbS | ε",
+          "left": "abb",
+          "variable": "S",
+          "right": "",
+          "base": "",
+          "regular": true,
+          "makes": "(abb)*"
+        }
+      ]
+    }
+  ]
+}

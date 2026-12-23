@@ -2040,6 +2040,7 @@
           "reason": "(A) and (C) are correct."
         }
       ],
+      "shortcut": "One string for each direction. `1` is in r but not in s. `0` is in t but not in s. So B and D are out. Every string of s starts with 1 and has the shape $1^*0$: A and C.\n\n- **Works when:** you want to show that one set is **not** inside another.\n- **Fails when:** the test string is in both sets. With $11^*0^*$ in place of s, `1` is in both, but r is still not inside it: take `101`.",
       "verification": "Witnesses 11 and 0 refute B and D."
     },
     "cse-1991-a-3-xiv": {
@@ -2100,6 +2101,7 @@
           "reason": "(D) is correct."
         }
       ],
+      "shortcut": "“Strongest” means the **smallest** class. Go up the ladder: regular, context-free, context-sensitive, recognizable. Regular is already true for every finite language, so stop there: **D**.\n\n- **Works when:** the question asks for the strongest claim, and the options lie on this ladder.\n- **Fails when:** the word “strongest” is missing. Then B and C are correct too, since every regular language is also context-sensitive and recognizable.",
       "verification": "Hierarchy: finite ⊂ regular ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE."
     },
     "cse-1991-a-4-i": {
@@ -2909,7 +2911,8 @@
       "pitfalls": [
         "Calling it ambiguous because the operators are 'not associative' — associativity here only means $a-(b-c) \\ne (a-b)-c$; the grammar fixes left grouping."
       ],
-      "verification": "$id - id / id$ has the single tree $E - T$ with $T = id / id$."
+      "verification": "$id - id / id$ has the single tree $E - T$ with $T = id / id$.",
+      "shortcut": "Two checks. Each operator has its own variable, and each rule repeats on one side only: so one tree. `/` is written by T, one level below E, so `/` is done before −.\n\n- **Works when:** both checks pass.\n- **Fails when:** one rule repeats on both sides. `E → E - E | T` keeps the levels but gives `id - id - id` two trees."
     },
     "cse-1991-b-10-b": {
       "approach": "List where parentheses are actually needed: a subtraction as the right operand of − or as either operand of /, and a division as the right operand of /. Give each operand position a nonterminal that admits exactly those parenthesised forms.",
@@ -3583,6 +3586,7 @@
         "value": "Such a TM has finitely many work-tape configurations, so it is equivalent to a two-way DFA, which accepts exactly the regular languages; conversely a DFA is such a TM.",
         "matchesKey": true
       },
+      "shortcut": "List what can change during a run: the state, the place of the work head, what the work tape holds. With a fixed tape that is a finite number of combinations. So the machine is a finite automaton that walks both ways, and those accept exactly the regular languages.\n\n- **Works when:** the input cannot be written on, and the size of the work tape does not depend on the input.\n- **Fails when:** the work tape may grow, even as slowly as $\\log n$. A binary counter then accepts $a^nb^n$.",
       "pitfalls": [
         "Letting the work tape grow with the input (e.g. $\\log n$ cells) — then non-regular languages such as $a^nb^n$ become accepted."
       ],
@@ -3659,7 +3663,8 @@
           }
         ],
         "caption": "NFA for 'third symbol from the right is 1'"
-      }
+      },
+      "shortcut": "“Third from the right” means the DFA must remember the last three bits: $2^3 = 8$ states. The NFA guesses the bit and counts two more: 4 states.\n\n- **Works when:** the place is counted from the **right**.\n- **Fails when:** it is counted from the left. “The third symbol is 1” needs only 5 states, because the DFA just counts to three."
     }
   }
 }

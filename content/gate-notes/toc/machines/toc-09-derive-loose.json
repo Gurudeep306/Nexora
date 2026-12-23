@@ -1,0 +1,9 @@
+{
+  "kind": "turing",
+  "show": "derive",
+  "title": "B may become b anywhere",
+  "hint": "Compare with aabbcc: both strings come out.",
+  "grammar": "S -> aSBc | aBc, cB -> Bc, B -> b",
+  "says": ["One a, one B and one c more.", "The last a, B and c: S is gone.", "B passes a c on its left.", "B becomes b, wherever it stands."],
+  "tries": ["aabcbc", "aabbcc", "ababcc"]
+}

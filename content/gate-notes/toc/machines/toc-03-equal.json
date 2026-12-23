@@ -1,0 +1,148 @@
+{
+ "kind": "equal",
+ "title": "Same language or not?",
+ "hint": "Pairs, shortest string first. One pair with different answers settles it.",
+ "machines": [
+  {
+   "name": "M",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "e",
+    "accept": [
+     "e"
+    ],
+    "states": [
+     {
+      "id": "e",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "o",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "e": {
+      "a": "o",
+      "b": "e"
+     },
+     "o": {
+      "a": "e",
+      "b": "o"
+     }
+    }
+   }
+  },
+  {
+   "name": "N1",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "0",
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "0"
+     },
+     "1": {
+      "a": "2",
+      "b": "1"
+     },
+     "2": {
+      "a": "1",
+      "b": "2"
+     }
+    }
+   }
+  },
+  {
+   "name": "N2",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "0",
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.5,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       0.75,
+       1.25
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "0"
+     },
+     "1": {
+      "a": "2",
+      "b": "1"
+     },
+     "2": {
+      "a": "0",
+      "b": "2"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "charge",
+  "title": "Which step wrote which symbol?",
+  "hint": "The number under a symbol is the step that wrote it.",
+  "rules": [
+    "S → aSb | aA",
+    "A → aA | ε"
+  ],
+  "tries": [
+    "aaaabb",
+    "aab",
+    "a"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "kind": "subset",
+ "title": "Close before the first row",
+ "hint": "The first row has two states and a ring.",
+ "machines": [
+  {
+   "name": "a*b*",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": "p",
+      "ε": "q"
+     },
+     "q": {
+      "b": "q"
+     }
+    }
+   }
+  }
+ ]
+}

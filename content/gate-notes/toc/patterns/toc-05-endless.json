@@ -1,0 +1,6 @@
+{
+  "title": "Find a useful loop",
+  "hint": "The highlighted states are the useful ones.",
+  "scene": "endless",
+  "loop": "useful"
+}

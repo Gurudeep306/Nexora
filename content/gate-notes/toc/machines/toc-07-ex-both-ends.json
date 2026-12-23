@@ -1,0 +1,69 @@
+{
+ "kind": "pushdown",
+ "title": "One machine, a range and an equation",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbᵐ with m ≤ n, by final state",
+   "tries": [
+    "aab",
+    "aabb",
+    "abb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "q"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "q",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

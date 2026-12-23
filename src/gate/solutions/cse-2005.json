@@ -2885,7 +2885,8 @@
           "reason": "$\\overline{P_2}$ is undecidable too, so reducing to it proves nothing about $P_3$."
         }
       ],
-      "verification": "Direction check: hardness flows from the left side of ≤ to the right side."
+      "verification": "Direction check: hardness flows from the left side of ≤ to the right side.",
+      "shortcut": "Keep only options where the arrow carries something: the hard problem on the **left**, or the easy one on the **right**. A has the easy one on the left. B and D have a hard one on the right. C has $P_2$ on the left: true.\n\n- **Works when:** each option is one arrow and one conclusion.\n- **Fails when:** you look only for the hard one on the left. “$P_3$ is decidable if $P_3$ is reducible to $P_1$” is also true: the easy one is on the right."
     },
     "cse-2005-cs-46": {
       "approach": "These are upper-triangular $3\\times3$ real matrices with nonzero diagonal. Check closure, associativity, identity and inverses.",
@@ -3421,6 +3422,7 @@
           "body": "$q_0$ is not final, so strings with no $a$ (e.g. $\\varepsilon$, $bbb$) are rejected although they vacuously satisfy (B). The machine actually accepts (B) $\\cap$ \\{strings with at least one $a$\\}; among the options (B) is the only one consistent with the machine, and it is the intended answer."
         }
       ],
+      "shortcut": "One string for each wrong option. `abbb` is accepted, so “exactly two” (A) is out. `abba` is rejected, so “contains abb” (C) is out. `ab` is rejected, so “no aa” (D) is out. B is left.\n\n- **Works when:** the options are sentences. Pick a string that one sentence and the machine judge differently.\n- **Fails when:** you test $\\varepsilon$ or `bb` here. The printed start state rejects them, which goes against the accepted key B too.",
       "animation": {
         "kind": "automaton",
         "states": [
@@ -3598,13 +3600,14 @@
           "reason": "Subset construction gives $D_f=N_f$; $ww^R$ shows $D_p\\subsetneq N_p$."
         }
       ],
+      "shortcut": "Settle the finite pair first. $D_f = N_f$ leaves C and D. Then $ww^R$ separates $D_p$ from $N_p$, so C goes. Mark D.\n\n- **Works when:** $\\subset$ means a proper subset, as it does here.\n- **Fails when:** the options use $\\subseteq$. Then $D_f \\subseteq N_f$ is true as well, and the first step removes nothing.",
       "verification": "Standard results: regular = NFA = DFA; DCFL ⊊ CFL."
     },
     "cse-2005-cs-55": {
       "approach": "Compute $L_1\\cap L_2$ directly: a string in both must have $\\#a=\\#b$ and $\\#b=\\#c$, giving $\\{a^nb^nc^n\\}$, the textbook non-CFL.",
       "concepts": [
         "Closure properties of CFLs",
-        "a^n b^n c^n",
+        "aⁿbⁿcⁿ",
         "Context-sensitive languages"
       ],
       "steps": [
@@ -3658,6 +3661,7 @@
           "reason": "True: $a^nb^nc^n$ is context-sensitive."
         }
       ],
+      "shortcut": "$L_1$ and $L_2$ have one pair each, so C is true, and a union is always safe, so B is true. The intersection needs both pairs: $a^nb^nc^n$. Not context-free: A is false.\n\n- **Works when:** both pairs can hold together for longer and longer strings.\n- **Fails when:** they rule each other out. $\\{a^nb^n\\} \\cap \\{a^nb^{2n}\\}$ with $n > 0$ is empty, so it is context-free.",
       "pitfalls": [
         "Assuming CFLs are closed under intersection — they are not; this pair is the standard counterexample."
       ],
@@ -3717,6 +3721,7 @@
           "reason": "$\\overline{L_2}$ is not even RE, let alone recursive."
         }
       ],
+      "shortcut": "Put a bar on each and read it off: recursive stays recursive, and RE but not recursive becomes **not RE**. A, C and D all promise something RE for $\\overline{L_2}$. Only B is left.\n\n- **Works when:** the question says “RE **but not recursive**”.\n- **Fails when:** it says only “RE”. $L_2$ may then be recursive, and nothing is certain about $\\overline{L_2}$.",
       "verification": "Concrete instance: $L_2$ = halting problem; its complement is the classic non-RE language."
     },
     "cse-2005-cs-57": {
@@ -3773,6 +3778,7 @@
           "reason": "$ww$ is not a CFL, so not a DCFL either."
         }
       ],
+      "shortcut": "Two questions for each language: reversed or repeated, marked or not? Marked and reversed is a DCFL: $L_2$, so B. Reversed without a mark needs a guess. Repeated is not even context-free.\n\n- **Works when:** $w$ can be any string over two letters.\n- **Fails when:** you let the mark rescue the copy. $w\\#w$ has a mark too, but the stack returns $w$ backwards, and it is not context-free.",
       "verification": "Pumping $0^p1^p0^p1^p\\in L_3$ with $|vxy|\\le p$ always destroys the copy structure, so $L_3$ is not CFL."
     },
     "cse-2005-cs-58": {
@@ -4279,7 +4285,7 @@
           "reason": "Decrement of 0 is all 1s, but the machine outputs 0."
         }
       ],
-      "shortcut": "The input 0 separates all four options at once: 1's complement → all 1s, increment → 1, decrement → all 1s, 2's complement → 0, and the machine outputs 0.",
+      "shortcut": "Feed it the number 0. One's complement gives all 1's, adding 1 gives 1, and subtracting 1 gives all 1's. Two's complement gives 0, and so does the machine: B.\n\n- **Works when:** the options differ on 0.\n- **Fails when:** one option is “copies the input”. It also gives 0, and it even agrees on a single 1. Then feed `11`.",
       "pitfalls": [
         "Seeing 'complement' in Q1 and choosing 1's complement: the bits up to the first 1 are copied, not complemented.",
         "Reading the number MSB first: the question states LSB first, and the rule depends on it."

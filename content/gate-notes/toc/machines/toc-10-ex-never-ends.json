@@ -1,0 +1,24 @@
+{
+  "kind": "decide",
+  "title": "Stuck after one tile",
+  "scene": "dominoes",
+  "sets": [
+    {
+      "name": "Tiles",
+      "tiles": [
+        [
+          "a",
+          "ab"
+        ],
+        [
+          "ab",
+          "b"
+        ]
+      ],
+      "seq": [
+        0
+      ],
+      "why": "The next top must begin with b, and both tops begin with a. No tile fits."
+    }
+  ]
+}

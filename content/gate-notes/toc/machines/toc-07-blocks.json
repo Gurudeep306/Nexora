@@ -1,0 +1,448 @@
+{
+ "kind": "pushdown",
+ "title": "Who pays for whom?",
+ "hint": "Find the block that equals the sum of the other two. It pays, or is paid, twice.",
+ "show": "machine",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "name": "j = i + k",
+   "says": "aⁱbʲcᵏ with j = i + k, all at least 1",
+   "tries": [
+    "abbc",
+    "aabbbc",
+    "abbcc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "a",
+      "means": "store one X for each a",
+      "label": "a’s"
+     },
+     {
+      "id": "b1",
+      "means": "pop X while there is one",
+      "label": "pay a"
+     },
+     {
+      "id": "b2",
+      "means": "store one Y for each extra b",
+      "label": "owe c"
+     },
+     {
+      "id": "c",
+      "means": "each c pops one Y",
+      "label": "c’s"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left",
+      "label": "end"
+     }
+    ],
+    "start": "a",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "a",
+      "a",
+      "",
+      "a",
+      "X"
+     ],
+     [
+      "a",
+      "b",
+      "X",
+      "b1",
+      ""
+     ],
+     [
+      "b1",
+      "b",
+      "X",
+      "b1",
+      ""
+     ],
+     [
+      "b1",
+      "b",
+      "Z",
+      "b2",
+      "YZ"
+     ],
+     [
+      "b2",
+      "b",
+      "Y",
+      "b2",
+      "YY"
+     ],
+     [
+      "b2",
+      "c",
+      "Y",
+      "c",
+      ""
+     ],
+     [
+      "c",
+      "c",
+      "Y",
+      "c",
+      ""
+     ],
+     [
+      "c",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the a’s",
+     "text": "Each a is a debt of one b.",
+     "states": [
+      "a"
+     ],
+     "moves": [
+      0
+     ]
+    },
+    {
+     "title": "The first b’s pay the a’s",
+     "text": "Pop one X for each b, until Z shows. Then no a is left unpaid.",
+     "states": [
+      "b1"
+     ],
+     "moves": [
+      1,
+      2
+     ]
+    },
+    {
+     "title": "The other b’s are new debts",
+     "text": "With Z on top, store Y for each b. Each Y is a debt of one c.",
+     "states": [
+      "b2"
+     ],
+     "moves": [
+      3,
+      4
+     ]
+    },
+    {
+     "title": "The c’s pay the Y’s",
+     "text": "Pop one Y for each c. The stack is used a second time.",
+     "states": [
+      "c"
+     ],
+     "moves": [
+      5,
+      6
+     ]
+    },
+    {
+     "title": "Accept when only Z is left",
+     "text": "Both debts are paid.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      7
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "k = i + j",
+   "says": "aⁱbʲcᵏ with k = i + j, all at least 1",
+   "tries": [
+    "abcc",
+    "aabccc",
+    "abccc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "a",
+      "means": "store one X for each a",
+      "label": "a’s"
+     },
+     {
+      "id": "b1",
+      "means": "store one more X for each b",
+      "label": "b’s"
+     },
+     {
+      "id": "c",
+      "means": "each c pops one X",
+      "label": "c’s"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left",
+      "label": "end"
+     }
+    ],
+    "start": "a",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "a",
+      "a",
+      "",
+      "a",
+      "X"
+     ],
+     [
+      "a",
+      "b",
+      "X",
+      "b1",
+      "XX"
+     ],
+     [
+      "b1",
+      "b",
+      "X",
+      "b1",
+      "XX"
+     ],
+     [
+      "b1",
+      "c",
+      "X",
+      "c",
+      ""
+     ],
+     [
+      "c",
+      "c",
+      "X",
+      "c",
+      ""
+     ],
+     [
+      "c",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the a’s",
+     "text": "Each a is a debt of one c.",
+     "states": [
+      "a"
+     ],
+     "moves": [
+      0
+     ]
+    },
+    {
+     "title": "Store the b’s on top of them",
+     "text": "Each b is a debt of one c too. So it pushes the same X.",
+     "states": [
+      "b1"
+     ],
+     "moves": [
+      1,
+      2
+     ]
+    },
+    {
+     "title": "The c’s pay for both",
+     "text": "Pop one X for each c. It does not matter which letter pushed it.",
+     "states": [
+      "c"
+     ],
+     "moves": [
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Accept when only Z is left",
+     "text": "Every debt is paid.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      5
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "i = j + k",
+   "says": "aⁱbʲcᵏ with i = j + k, all at least 1",
+   "tries": [
+    "aabc",
+    "aaabbc",
+    "abc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "a",
+      "means": "store one X for each a",
+      "label": "a’s"
+     },
+     {
+      "id": "b1",
+      "means": "each b pops one X",
+      "label": "b’s"
+     },
+     {
+      "id": "c",
+      "means": "each c pops one X",
+      "label": "c’s"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left",
+      "label": "end"
+     }
+    ],
+    "start": "a",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "a",
+      "a",
+      "",
+      "a",
+      "X"
+     ],
+     [
+      "a",
+      "b",
+      "X",
+      "b1",
+      ""
+     ],
+     [
+      "b1",
+      "b",
+      "X",
+      "b1",
+      ""
+     ],
+     [
+      "b1",
+      "c",
+      "X",
+      "c",
+      ""
+     ],
+     [
+      "c",
+      "c",
+      "X",
+      "c",
+      ""
+     ],
+     [
+      "c",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the a’s",
+     "text": "Each a is a debt of one b or one c.",
+     "states": [
+      "a"
+     ],
+     "moves": [
+      0
+     ]
+    },
+    {
+     "title": "The b’s pay first",
+     "text": "Pop one X for each b.",
+     "states": [
+      "b1"
+     ],
+     "moves": [
+      1,
+      2
+     ]
+    },
+    {
+     "title": "The c’s pay the rest",
+     "text": "Pop one X for each c, from the same stack.",
+     "states": [
+      "c"
+     ],
+     "moves": [
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Accept when only Z is left",
+     "text": "Every debt is paid.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      5
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  }
+ ]
+}

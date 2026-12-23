@@ -1458,6 +1458,7 @@
           "reason": "(I) is true: regular languages are closed under concatenation."
         }
       ],
+      "shortcut": "Take $\\varepsilon$ from $L_1$ and `b` from $L_2$. So `b` is in $L_1L_2$, and it is not of the form $a^nb^n$. (II) is false. Nothing ties the two counts, so $L_1L_2 = a^*b^*$, and (I) is true: option A.\n\n- **Works when:** each set has its own free count.\n- **Fails when:** one set ties two counts itself. $\\{a^nb^n\\}\\{b^n\\}$ still compares them, and it is not regular.",
       "pitfalls": [
         "Using the same variable $n$ in both sets does not tie the exponents together after concatenation."
       ],
@@ -1524,7 +1525,8 @@
       "pitfalls": [
         "Reading the reduction direction backwards."
       ],
-      "verification": "Explicit counter-example $\\{0\\}\\le_m\\overline{HALT}$ confirms (D) is false."
+      "verification": "Explicit counter-example $\\{0\\}\\le_m\\overline{HALT}$ confirms (D) is false.",
+      "shortcut": "Test the options with a very easy $A$, such as $\\{1\\}$. It reduces to every $B$ with a string inside and a string outside. In D, $B$ is not RE but this $A$ is. So D is false.\n\n- **Works when:** an option says that $A$ is **hard** because $B$ is.\n- **Fails when:** the option starts from a hard $A$, as B does. Then the easy $A$ is not allowed, and the statement is true."
     },
     "cse-2014-2-cs-17": {
       "approach": "Associativity is read from recursion direction: a left-recursive rule ($T\\to T*U$) makes the operator left associative; a right-recursive rule ($P\\to Q+P$) makes it right associative.",
@@ -1583,7 +1585,8 @@
       "pitfalls": [
         "The top rule $S\\to T*P$ uses $*$ once; associativity comes from the repeated (recursive) use inside $T$."
       ],
-      "verification": "Drew the parse tree of $Id*Id*Id$: the nested $*$ is on the left; for $Id+Id+Id$ the nested $+$ is on the right."
+      "verification": "Drew the parse tree of $Id*Id*Id$: the nested $*$ is on the left; for $Id+Id+Id$ the nested $+$ is on the right.",
+      "shortcut": "Look for the variable that comes back. T comes back on the left in `T * U`: * is left associative. P comes back on the right in `Q + P`: + is right associative. Mark B.\n\n- **Works when:** the left side of the rule appears again on the right.\n- **Fails when:** you read it from `S → T * P`. S does not come back there, so that rule says nothing."
     },
     "cse-2014-2-cs-18": {
       "approach": "Classify each activity as compile time or run time. Dynamic memory allocation (malloc/new, heap growth) happens only when the program runs.",
@@ -2895,7 +2898,8 @@
       "pitfalls": [
         "Simulating the strings one after another fails: $M$ may loop on the first string and accept a later one, so interleave the runs."
       ],
-      "verification": "Complement (\"accepts no string of length 2014\") is co-RE and not RE, consistent with $L$ being RE but not recursive."
+      "verification": "Complement (\"accepts no string of length 2014\") is co-RE and not RE, consistent with $L$ being RE but not recursive.",
+      "shortcut": "Two checks. It is about $L(M)$ and true for some machines only: undecidable, so A and D fall. If such a string is accepted, a run shows it: RE, so C falls. B.\n\n- **Works when:** the property says that something **is** accepted.\n- **Fails when:** it says that something is not. “Accepts **no** string of length 2014” is undecidable and not RE."
     },
     "cse-2014-2-cs-36": {
       "approach": "Relate the occurrences of 110 and 011 to the maximal runs of 1s: they differ only at the ends of the string, so $L_1$ needs finite memory; $L_2$ needs an unbounded counter.",
@@ -2947,6 +2951,7 @@
           "reason": "$L_1$ is regular."
         }
       ],
+      "shortcut": "Try two in a row. `0000` has two `000` and no `111`: $L_2$ counts without limit. Between two `110` there is always a `011`, and the other way round: $L_1$ keeps a small difference. **A**.\n\n- **Works when:** neither pattern is contained in the other.\n- **Fails when:** one contains the other. `0` can come twice without `01`, but “at least as many `0` as `01`” is true for every string: regular.",
       "pitfalls": [
         "Both definitions look like \"compare two counts\", but the two patterns in $L_1$ are tied to the same runs, so only one is truly unbounded."
       ],
