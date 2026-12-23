@@ -675,7 +675,8 @@
       {
        "id": "sorting-basic",
        "title": "Elementary sorts",
-       "href": "/courses/dsa/sorting-basic"
+       "href": "/courses/dsa/sorting-basic",
+       "pages": 8
       },
       {
        "id": "sorting-advanced",

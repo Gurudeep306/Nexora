@@ -222,7 +222,7 @@ lessons keep their old page id where the lesson still exists.
 | 10 | Prefix sums | built, in review: 7 lessons, cheatsheet, chapter test; 14 animations, 69 questions, 36 judged problems |
 | 11 | Two pointers | built, in review: 7 lessons, cheatsheet, chapter test; 15 animations, 71 questions, 39 judged problems |
 | 12 | Sliding window | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 62 questions, 40 judged problems |
-| 13 | Elementary sorts | planned |
+| 13 | Elementary sorts | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 63 questions, 35 judged problems |
 | 14 | Merge, quick and counting sort | planned |
 | 15 | Binary search | planned |
 | 16 | Intervals and sweep line | planned |
