@@ -1,10 +1,11 @@
 import { assembleTopic } from '../../assemble'
+import { algorithms1 } from './algorithms1'
 
-// Placeholder until this topic is written — see client/src/learn/AUTHORING.md.
 export default assembleTopic({
   id: 'dp-2',
   title: 'Dynamic programming II',
-  blurb: 'DP on strings (LCS, edit distance), intervals, partitions, palindromes, and game theory.',
+  blurb: 'DP on two strings (LCS, edit distance), palindromes, interval DP, partition DP, stock state machines, and game DP.',
   pages: [],
   questions: [],
+  algorithms: [...algorithms1],
 })
