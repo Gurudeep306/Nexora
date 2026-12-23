@@ -124,6 +124,12 @@ pass, `code` allowed.
 of an animation's code is cut off. Keep a line of animation code to about 28 characters (two-space steps, short names)
 and the drawing under 300 px high at 330 px wide; `first-screen.cjs` below measures it.
 
+**Text you can read.** A drawing that is too wide or too tall is scaled down, and its text with it. The floor is 11 px for a
+name or label and 12 px for a value or code in a box, at both sizes; `first-screen.cjs` fails below it and prints the drawing's
+size. On a phone that means at most about 316 wide and 330 tall. Make the drawing smaller, never the text: fewer cells,
+shorter code in a box (`println(…)`; the exact line is in the code beside it), `dense: true` for digits, `inline: true` for a
+short row that stands over another picture (its name beside it, no indexes and no pointers), or one structure less.
+
 ## Words
 
 The first time a page uses a word from `words.ts` (loop, position, capacity), it is underlined, and a tap shows its meaning in
