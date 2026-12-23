@@ -7,6 +7,7 @@
 The first block is the start; a block without an arrow out leads to the end of the program, where only the names in `end`
 are still needed. Expressions are written as in the line, `a + b`; a definition is (block, number of the line).
 """
+import glob
 import json
 import os
 import re
@@ -245,6 +246,101 @@ class Flow:
                     continue
                 todo += self.after((b, i))
         return out
+
+
+    def busy(self):
+        """Very busy expressions: backward, every path. Nothing is very busy at the end of the program."""
+        full = set(self.exprs)
+        IN, OUT = {b: set(full) for b in self.blocks}, {b: set(full) for b in self.blocks}
+        n, changed = 0, True
+        while changed:
+            changed, n = False, n + 1
+            for b in reversed(list(self.blocks)):
+                now = set.intersection(*(IN[s] for s in self.succ[b])) if self.succ[b] else set()
+                OUT[b] = set(now)
+                for x in reversed(self.blocks[b]):
+                    now -= {e for e in self.exprs if x.target in read("t = " + e).reads}
+                    now |= {x.expr} if x.expr else set()
+                changed |= now != IN[b]
+                IN[b] = now
+        self.rounds = n
+        return {b: (IN[b], OUT[b]) for b in self.blocks}
+
+    def is_busy(self, e, p):
+        """No path from p ends, or writes an operand, before it has computed e."""
+        parts, todo, seen = read("t = " + e).reads, [p], set()
+        while todo:
+            q = todo.pop()
+            if q in seen:
+                continue
+            seen.add(q)
+            b, i = q
+            if i < len(self.blocks[b]):
+                x = self.blocks[b][i]
+                if x.expr == e:
+                    continue
+                if x.target in parts:
+                    return False
+            elif not self.succ[b]:
+                return False
+            todo += self.after(q)
+        return True
+
+    def busy_by_paths(self):
+        return {b: tuple({e for e in self.exprs if self.is_busy(e, (b, i))} for i in (0, len(xs))) for b, xs in self.blocks.items()}
+
+
+def flow(rows, end=()):
+    """Rows as in the figures, the lessons and the questions: `B1: a = 1; b = a -> B2 B3`. Numbers such as d1 are left out."""
+    rows = rows.split("\n") if isinstance(rows, str) else rows
+    blocks, arrows = {}, []
+    for row in rows:
+        m = re.fullmatch(r"(\w+): ?(.*?)(?:\s*(?:->|→)\s*(.*))?", re.sub(r"\bd\d+:? |[`$]", "", row).strip())
+        if not m:
+            continue
+        blocks[m[1]] = [x for x in re.split(r"\s*[;·]\s*", m[2]) if x]
+        arrows += [f"{m[1]}-{t}" for t in re.findall(r"\w+", m[3] or "")]
+    return Flow(blocks, arrows, end)
+
+
+def drawn(name, n=0):
+    """The flow graph of a figure file."""
+    d = figure(name)
+    return flow(d["graph"] if "graph" in d else d["graphs"][n]["lines"])
+
+
+def graphs(r, n, names="abc", blocks=4):
+    """Random programs: every block can be reached, and there is a way to the end."""
+    while n:
+        names_ = [f"B{i + 1}" for i in range(blocks)]
+        rows = {b: [f"{r.choice(names)} = " + r.choice([str(r.randint(1, 3)), r.choice(names), f"{r.choice(names)} + {r.choice(names)}"]) for _ in range(r.randint(1, 3))] for b in names_}
+        arrows = {f"{b}-{r.choice(names_[1:])}" for b in names_[:-1] for _ in range(2)}
+        g = Flow(rows, sorted(arrows))
+        seen, todo = set(), ["B1"]
+        while todo:
+            b = todo.pop()
+            if b not in seen:
+                seen.add(b)
+                todo += g.succ[b]
+        if len(seen) == blocks:
+            n -= 1
+            yield g
+
+
+def tight(names):
+    return {x.replace(" ", "") for x in names}
+
+
+def asked(qid):
+    """The flow graph in the words of a practice question."""
+    with open(os.path.join(ROOT, "content/gate-notes/cd/12-data-flow-analysis/practice.json"), encoding="utf-8") as f:
+        return flow(next(q["text"] for q in json.load(f) if q["id"].endswith(qid)))
+
+
+def printed(folder):
+    """The programs that a chapter prints in code blocks, in order."""
+    text = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(ROOT, "content/gate-notes/cd", folder, "*.md"))))
+    return [flow(x) for x in re.findall(r"^```\n(.*?)^```", text, re.M | re.S)]
 
 
 def practice(folder):

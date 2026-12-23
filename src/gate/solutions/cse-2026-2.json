@@ -5605,7 +5605,7 @@
           "reason": "$OUT[B1]$ cannot be empty, and $f$ is not live after B2 (only B4 follows, which uses $d$, $e$); $a$ is dead at B3's exit because B1 redefines it."
         }
       ],
-      "shortcut": "Spot-check single variables. After B3 control goes to B1, which reads $b, c$ and then (via B2/B3) $e, f$, but overwrites $a$ first: $OUT[B3] = \\{b, c, e, f\\}$. Only option (A) has that.",
+      "shortcut": "B3 leads only to B1, so look at OUT[B3]. B1 reads b and c, and writes a. Then B2 reads e and B3 reads f. So OUT[B3] = {b, c, e, f}. Only (A) has this set.\n\n- **Works when:** one block has a single successor. Its OUT is one IN, and it separates the options.\n- **Fails when:** you stop after one round. b, c and f come round the loop.",
       "pitfalls": [
         "Thinking $e$ is dead after B3 because B3 defines it — a definition kills liveness *above* it, not below.",
         "Stopping after one pass: the back edge B3 → B1 needs a second pass to carry $b, c$ into $OUT[B3]$.",

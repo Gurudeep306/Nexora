@@ -4998,7 +4998,7 @@
           "reason": "Matches the fixed point of the backward equations."
         }
       ],
-      "shortcut": "Test $i$ alone: from the exit of B2 every path reaches `i = a + 1` before any read of $i$ ⇒ $i \\notin OUT[B2]$, which kills (C). (A) and (B) both omit $j$ at the exit of B2, although B2 → B4 → B2 reads $j$. Only (D) survives.",
+      "shortcut": "Test one name on which the options differ. j at the exit of B2: B2, B4, B2 is a path, and `j = j - 1` reads j. So j is in OUT of B2, which strikes (A) and (B). i at the exit of B2: both ways reach `i = a + 1`, a write. So i is not there, which strikes (C). Only (D) is left.\n\n- **Works when:** the options are full tables.\n- **Fails when:** you walk only towards EXIT. The loop back to B2 is what keeps j alive.",
       "pitfalls": [
         "Ignoring the back edge B4 → B2: it is what makes $i$ and $j$ live at the exit of B4.",
         "Taking $use[B2] = \\varnothing$ because B2 assigns $i$ and $j$ — the right-hand sides read them first.",

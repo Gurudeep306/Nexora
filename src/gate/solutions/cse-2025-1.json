@@ -1175,7 +1175,7 @@
           "reason": "Constant folding just evaluates constant expressions at compile time; it needs no liveness information."
         }
       ],
-      "shortcut": "Liveness has two classic uses: **register allocation** and **dead-code elimination** — only the first is offered.",
+      "shortcut": "Ask which option needs to know **whether a value is still read later**. A register can be given away only when its value is dead, so register assignment needs it: (B). Constant folding and strength reduction look at the operation itself, and calls are managed while the program runs.\n\n- **Works when:** the options name tasks of the compiler. Liveness serves register allocation and dead code elimination.\n- **Fails when:** both of these are offered. Then the question must say which one it means, or accept both.",
       "pitfalls": [
         "Confusing constant folding with constant propagation (which uses reaching definitions, still not liveness)."
       ],

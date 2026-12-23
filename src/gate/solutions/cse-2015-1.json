@@ -3728,6 +3728,7 @@
       "verification": "$a_2 = 1$ (11), $a_3 = 3$ (011, 110, 111), $a_4 = 3 + 1 + 4 = 8$; direct count of length-4 strings without \"11\" is $F = 8$, so $16 - 8 = 8$ ✓."
     },
     "cse-2015-1-cs-50": {
+      "shortcut": "First touch only. Statement 2 is `v = r + u`: it reads r and u and writes v. Afterwards `q = v + r` and block 1 follow, and they write q, p and s before reading them. So 2 allows only r and u. Statement 3 is `q = s * u`: u is read, and r is read next in block 4. Answer {r, u}.\n\n- **Works when:** two sets must hold together. Compute the smaller one, then test its members in the other.\n- **Fails when:** “live at” means after the statement. Here the question defines it as before.",
       "approach": "Run backward liveness on the 4-block CFG: $\\text{in}(B) = \\text{use}(B) \\cup (\\text{out}(B) - \\text{def}(B))$, $\\text{out}(B) = \\bigcup \\text{in}(\\text{succ})$. Blocks 2 and 3 have a single statement, so 'live at the statement' is live-in of the block.",
       "concepts": [
         "Live variable analysis",
