@@ -8,7 +8,10 @@ package main
 import "fmt"
 
 func main() {
-	apples := 7
+	// This part reads apples.
+	var apples int
+	fmt.Scan(&apples)
+
 	fmt.Println(apples)
 	apples = apples + 5
 	fmt.Println(apples)
@@ -20,9 +23,10 @@ package main
 import "fmt"
 
 func main() {
-	a := 1
-	b := 2
-	c := 3
+	// This part reads a, b and c.
+	var a, b, c int
+	fmt.Scan(&a, &b, &c)
+
 	temp := a
 	a = b
 	b = c
@@ -36,8 +40,12 @@ package main
 import "fmt"
 
 func main() {
-	price := 99.5
-	fmt.Println(price)
+	// This part reads price.
+	var price float64
+	fmt.Scan(&price)
+
+	higher := price + 0.5
+	fmt.Println(higher)
 }
 `,
   'bigger-bus': prog`
@@ -47,9 +55,13 @@ import "fmt"
 
 func main() {
 	const seats = 50
+	// This part reads buses.
+	var buses int
+	fmt.Scan(&buses)
+
 	fmt.Println(seats)
 	fmt.Println(seats * 2)
-	fmt.Println(seats * 7)
+	fmt.Println(seats * buses)
 }
 `,
   room: prog`
@@ -58,8 +70,10 @@ package main
 import "fmt"
 
 func main() {
-	length := 12
-	width := 5
+	// This part reads length and width.
+	var length, width int
+	fmt.Scan(&length, &width)
+
 	fmt.Println(length * width)
 	fmt.Println(2 * (length + width))
 }

@@ -45,7 +45,11 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    printf("Change: %d\n", 100 - (30 + 20));
+    // This part reads paid, first and second.
+    int paid, first, second;
+    scanf("%d %d %d", &paid, &first, &second);
+
+    printf("Change: %d\n", paid - (first + second));
     return 0;
 }
 `,

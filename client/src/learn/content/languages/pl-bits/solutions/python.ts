@@ -3,25 +3,34 @@ import { prog } from '../../prog'
 
 const solutions: PackSolutions = {
   lamps: prog`
-lamps = 0b100101
-print(lamps)
+# This part reads today.
+today = int(input())
+
+code = 0b100101
+print(code + today)
 `,
   changed: prog`
-before = 29
-after = 23
+# This part reads before and after.
+before, after = map(int, input().split())
+
 print(before ^ after)
 `,
   power: prog`
-print(1 << 10)
+# This part reads n.
+n = int(input())
+
+print(1 << n)
 `,
   'switch-off': prog`
-lights = 13
+# This part reads lights.
+lights = int(input())
+
 print(lights & ~8)
 `,
   pack: prog`
-r = 255
-g = 136
-b = 0
+# This part reads r, g and b.
+r, g, b = map(int, input().split())
+
 print((r << 16) | (g << 8) | b)
 `,
 }

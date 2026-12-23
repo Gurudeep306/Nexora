@@ -158,6 +158,7 @@ print("Your name?")
 name = input()
 print(f"Hello, {name}!")
 `,
+      line: 1,
       kind: 'wrong',
       shows: 'Your name?\nHello, Asha!\n',
       why: 'A judge gives the input and compares everything you print. "Your name?" was not asked for, so the answer counts as wrong.',
@@ -174,6 +175,7 @@ import sys
 name = sys.stdin.readline()
 print(f"Hello, {name}!")
 `,
+      line: 3,
       kind: 'wrong',
       shows: 'Hello, Asha Rao\n!\n',
       why: 'readline keeps the line end, so the ! landed on a new line. input() drops it.',
@@ -188,6 +190,7 @@ print(f"Hello, {name}!")
 a, b = input().split()
 print(a + b)
 `,
+      line: 1,
       kind: 'wrong',
       shows: '45\n',
       why: 'a and b are texts, so + puts them side by side. Turn both into numbers with int.',
@@ -203,6 +206,7 @@ a = 3
 b = 4
 print(a + " " + b)
 `,
+      line: 3,
       kind: 'runtime',
       shows: 'Traceback (most recent call last):\n  File "main.py", line 3, in <module>\n    print(a + " " + b)\n          ~~^~~~~\nTypeError: unsupported operand type(s) for +: \'int\' and \'str\'',
       match: 'unsupported operand',
@@ -241,6 +245,7 @@ print(a, b)
 city = input()
 print(f"{city}")
 `,
+      idiom: '`input()` for the line and an f-string for the answer, just like this.',
     },
     surname: {
       starter: prog`
@@ -248,6 +253,7 @@ first = input()
 last = input()
 print(f"{first} {last}")
 `,
+      idiom: 'Names such as `first` and `last` make the print line easy to check.',
     },
     area: {
       starter: prog`
@@ -255,21 +261,27 @@ width = 3
 height = 4
 print(width * height)
 `,
+      idiom: '`map(int, input().split())` is the line you see in every contest program.',
     },
     column: {
       starter: prog`
-print(5)
-print(50)
-print(500)
+# This part reads a, b and c.
+a, b, c = map(int, input().split())
+
+print(a)
+print(b)
+print(c)
 `,
+      idiom: 'Numbers go right and texts go left by themselves; `>` and `<` choose.',
     },
     three: {
       starter: prog`
 import sys
 
 a, b, c = map(int, sys.stdin.read().split())
-print(a + b - c)
+# print the sum the fast way
 `,
+      idiom: '`sys.stdin.read()` once, and one `print` at the end with everything joined.',
     },
   },
   questions: {

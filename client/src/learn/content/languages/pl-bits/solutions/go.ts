@@ -8,8 +8,12 @@ package main
 import "fmt"
 
 func main() {
-	lamps := 0b100101
-	fmt.Println(lamps)
+	// This part reads today.
+	var today int
+	fmt.Scan(&today)
+
+	code := 0b100101
+	fmt.Println(code + today)
 }
 `,
   changed: prog`
@@ -18,8 +22,10 @@ package main
 import "fmt"
 
 func main() {
-	before := 29
-	after := 23
+	// This part reads before and after.
+	var before, after int
+	fmt.Scan(&before, &after)
+
 	fmt.Println(before ^ after)
 }
 `,
@@ -29,7 +35,11 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println(1 << 10)
+	// This part reads n.
+	var n int
+	fmt.Scan(&n)
+
+	fmt.Println(1 << n)
 }
 `,
   'switch-off': prog`
@@ -38,7 +48,10 @@ package main
 import "fmt"
 
 func main() {
-	lights := 13
+	// This part reads lights.
+	var lights int
+	fmt.Scan(&lights)
+
 	fmt.Println(lights &^ 8)
 }
 `,
@@ -48,9 +61,10 @@ package main
 import "fmt"
 
 func main() {
-	r := 255
-	g := 136
-	b := 0
+	// This part reads r, g and b.
+	var r, g, b int
+	fmt.Scan(&r, &g, &b)
+
 	fmt.Println((r << 16) | (g << 8) | b)
 }
 `,

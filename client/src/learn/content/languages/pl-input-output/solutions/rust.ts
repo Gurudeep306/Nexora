@@ -33,9 +33,16 @@ fn main() {
 `,
   column: prog`
 fn main() {
-    println!("{:5}", 5);
-    println!("{:5}", 50);
-    println!("{:5}", 500);
+    // This part reads a, b and c.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let a: i32 = parts.next().unwrap().parse().unwrap();
+    let b: i32 = parts.next().unwrap().parse().unwrap();
+    let c: i32 = parts.next().unwrap().parse().unwrap();
+
+    println!("{:5}", a);
+    println!("{:5}", b);
+    println!("{:5}", c);
 }
 `,
   three: prog`

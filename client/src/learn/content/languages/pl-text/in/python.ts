@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-text-codes': prog`
-word = "Cab 7"   # @start,read
+word = "{=word}"   # @start,read
 print(ord(word[0]))   # @print
 `,
     'pl-text-utf8': prog`
@@ -131,7 +131,7 @@ s = "नमस्ते"
 print(len(s))
 `,
       out: '6\n',
-      ask: { options: ['18', '4', '1', '6'], answer: 3, why: 'There are 6 characters: न, म, स, a joining sign, त and a vowel sign. On screen some of them melt together.' },
+      ask: { options: ['18', '4', '1', '6'], answer: 3, miss: ['That is how many bytes it takes. Your language counts characters here.', 'On screen you see fewer shapes. Some are made of two characters.', 'It is one word, but the question is its length.', ''], why: 'There are 6 characters: न, म, स, a joining sign, त and a vowel sign. On screen some of them melt together.' },
     },
     'count-escape': {
       code: prog`
@@ -163,6 +163,7 @@ print(a < b)
       code: prog`
 print("A" + 1)
 `,
+      line: 1,
       kind: 'runtime',
       shows: 'Traceback (most recent call last):\n  File "main.py", line 1, in <module>\n    print("A" + 1)\n          ~~~~^~~\nTypeError: can only concatenate str (not "int") to str',
       match: 'can only concatenate str',
@@ -177,6 +178,7 @@ print(chr(ord("A") + 1))
       code: prog`
 print("D:\notes")
 `,
+      line: 1,
       kind: 'wrong',
       shows: 'D:\notes\n',
       why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
@@ -189,6 +191,7 @@ print("D:\\notes")
       code: prog`
 print("Total: " + 3 + 4)
 `,
+      line: 1,
       kind: 'runtime',
       shows: 'Traceback (most recent call last):\n  File "main.py", line 1, in <module>\n    print("Total: " + 3 + 4)\n          ~~~~~~~~~~^~~\nTypeError: can only concatenate str (not "int") to str',
       match: 'can only concatenate str',
@@ -204,6 +207,7 @@ s = "cat"
 s[0] = "b"
 print(s)
 `,
+      line: 2,
       kind: 'runtime',
       shows: 'Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    s[0] = "b"\n    ~^^^\nTypeError: \'str\' object does not support item assignment',
       match: 'does not support item assignment',
@@ -238,35 +242,49 @@ print(s)
   makes: {
     twice: {
       starter: prog`
-d = "7"
-print(d * 2)
+# This part reads d.
+d = input()
+
+print(ord(d) * 2)
 `,
+      idiom: '`int(d)` reads one digit or a whole number, just the same.',
     },
     room: {
       starter: prog`
-s = "नमस्ते"
+# This part reads s.
+s = input()
+
 left = 20
 print(s, left)
 `,
+      idiom: '`encode()` means UTF-8 unless you say something else.',
     },
     quoted: {
       starter: prog`
-print("C: temp")
+# This part reads name.
+name = input()
+
+print(name)
 `,
+      idiom: 'For paths, `pathlib` joins the pieces with the right sign for you.',
     },
     report: {
       starter: prog`
-name = "Asha"
-right = 37
-total = 40
-print(name, right, total)
+# This part reads name, right and total.
+name, right, total = input().split()
+
+print(f"{name}")
 `,
+      idiom: 'An f-string, just like this.',
     },
     hat: {
       starter: prog`
-s = "cat"
+# This part reads s.
+s = input()
+
 print(s)
 `,
+      idiom: '`s.replace("c", "h", 1)` works for cat only. Slicing works for every text.',
     },
   },
   questions: {
