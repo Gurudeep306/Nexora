@@ -1,0 +1,43 @@
+import { codeQ } from '../../assemble'
+
+const T = 'prefix-sums'
+
+/** Judged coding problems, one per problem in scripts/learn/problems/prefix-sums.py. */
+export const codeQuestions = [
+  codeQ(T, 'pre-c-running-sum', 'running-totals', 'Running totals', 'easy', 'Print every running total in one pass, never re-adding from the start.'),
+  codeQ(T, 'pre-c-min-start', 'running-totals', 'Smallest starting value', 'easy', 'The smallest positive start that keeps every running total at least 1.'),
+  codeQ(T, 'pre-c-recover', 'running-totals', 'Undo the running totals', 'easy', 'Get the original values back from their running totals.'),
+  codeQ(T, 'pre-c-highest', 'running-totals', 'Highest point of a hike', 'easy', 'The highest altitude reached, counting the start at 0.'),
+  codeQ(T, 'pre-c-range-sum', 'range-sum', 'Range sum queries', 'medium', 'Answer many range sums with P[r + 1] − P[l].'),
+  codeQ(T, 'pre-c-equilibrium', 'range-sum', 'Equilibrium index', 'medium', 'The first index whose left and right sums are equal.'),
+  codeQ(T, 'pre-c-left-right-diff', 'range-sum', 'Left and right sums', 'easy', 'For every index, the gap between the sums on its two sides.'),
+  codeQ(T, 'pre-c-best-k-block', 'range-sum', 'Best block of k days', 'easy', 'The largest sum of k consecutive values, each block in O(1).'),
+  codeQ(T, 'pre-c-split-three', 'range-sum', 'Three equal parts', 'medium', 'Count the ways to cut the array into three parts with equal sums.'),
+  codeQ(T, 'pre-c-circular-range', 'range-sum', 'Sums on a ring', 'medium', 'Range sums where a range may wrap past the end.'),
+  codeQ(T, 'pre-c-subarray-sum-k', 'prefix-map', 'Count subarrays with sum k', 'medium', 'Count earlier prefixes equal to P − k with a hash map.'),
+  codeQ(T, 'pre-c-longest-sum-k', 'prefix-map', 'Longest subarray with sum k', 'medium', 'Keep the first index of each prefix sum to find the longest stretch.'),
+  codeQ(T, 'pre-c-zero-sum-exists', 'prefix-map', 'Is there a zero-sum stretch?', 'easy', 'A repeated prefix sum means a stretch that adds to zero.'),
+  codeQ(T, 'pre-c-count-zero-sum', 'prefix-map', 'Count zero-sum stretches', 'medium', 'Count pairs of equal prefix sums; the answer needs 64 bits.'),
+  codeQ(T, 'pre-c-exactly-k-ones', 'prefix-map', 'Exactly k ones', 'medium', 'Subarrays with exactly k ones, counted with an array instead of a map.'),
+  codeQ(T, 'pre-c-exactly-k-odd', 'prefix-map', 'Exactly k odd numbers', 'medium', 'Turn odd into 1 and even into 0, then count sums equal to k.'),
+  codeQ(T, 'pre-c-equal-zero-one', 'balance-remainder', 'Equal zeros and ones', 'medium', 'Count 0 as −1 and find the longest stretch with balance 0.'),
+  codeQ(T, 'pre-c-divisible-k', 'balance-remainder', 'Sums divisible by k', 'medium', 'Group prefix sums by remainder; watch out for negative remainders.'),
+  codeQ(T, 'pre-c-multiple-k-exists', 'balance-remainder', 'A multiple of k, length two or more', 'medium', 'Same remainder at least two positions apart: keep the first one.'),
+  codeQ(T, 'pre-c-more-above', 'balance-remainder', 'More heavy days than light ones', 'hard', 'The longest stretch with a positive balance, using the first time it was one lower.'),
+  codeQ(T, 'pre-c-equal-abc', 'balance-remainder', 'Equal a, b and c', 'hard', 'Two differences as one key: equal keys enclose a balanced substring.'),
+  codeQ(T, 'pre-c-even-vowels', 'balance-remainder', 'Every vowel an even number of times', 'hard', 'A 5-bit parity mask; equal masks enclose a good substring.'),
+  codeQ(T, 'pre-c-remove-divisible', 'balance-remainder', 'Remove the shortest stretch', 'hard', 'Remove the shortest stretch so the rest is divisible by p: keep the latest index.'),
+  codeQ(T, 'pre-c-range-add', 'difference-arrays', 'Many range additions', 'medium', 'Mark each update at two ends, then one running sum gives the final array.'),
+  codeQ(T, 'pre-c-car-pool', 'difference-arrays', 'Car pool', 'medium', 'Passengers per stretch of road from +p and −p marks; never over c.'),
+  codeQ(T, 'pre-c-max-rooms', 'difference-arrays', 'Meeting rooms', 'medium', 'The most meetings running at once is the number of rooms.'),
+  codeQ(T, 'pre-c-covered-k', 'difference-arrays', 'Points covered k times', 'medium', 'Count the integer points that lie in at least k segments.'),
+  codeQ(T, 'pre-c-range-sum-2d', 'prefix-2d', 'Rectangle sum queries', 'medium', 'Any rectangle sum from four corners of the 2D prefix table.'),
+  codeQ(T, 'pre-c-range-add-2d', 'prefix-2d', 'Rectangle updates', 'medium', 'Add to rectangles with four marks, then a 2D running sum.'),
+  codeQ(T, 'pre-c-best-square', 'prefix-2d', 'Best k × k square', 'medium', 'Try every k × k square in O(1) each.'),
+  codeQ(T, 'pre-c-max-submatrix', 'prefix-2d', 'Maximum sum rectangle', 'hard', 'Fix two rows, squash the columns, and run Kadane on the result.'),
+  codeQ(T, 'pre-c-range-xor', 'beyond-sums', 'Range XOR queries', 'medium', 'Prefix XOR: the part before l cancels itself.'),
+  codeQ(T, 'pre-c-product-except', 'beyond-sums', 'Product of array except self', 'medium', 'Prefix and suffix products, no division, modulo 10^9 + 7.'),
+  codeQ(T, 'pre-c-char-queries', 'beyond-sums', 'Letter count queries', 'medium', 'One prefix count per letter answers how many c in s[l..r].'),
+  codeQ(T, 'pre-c-xor-k-count', 'beyond-sums', 'Subarrays with XOR k', 'medium', 'Count earlier prefix XORs equal to X XOR k.'),
+  codeQ(T, 'pre-c-gcd-except', 'beyond-sums', 'GCD of all the others', 'medium', 'A prefix gcd and a suffix gcd give everything except i.'),
+]

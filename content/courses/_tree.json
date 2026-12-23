@@ -661,37 +661,44 @@
       {
        "id": "prefix-sums",
        "title": "Prefix sums",
-       "href": "/courses/dsa/prefix-sums"
+       "href": "/courses/dsa/prefix-sums",
+       "pages": 9
       },
       {
        "id": "two-pointers",
        "title": "Two pointers",
-       "href": "/courses/dsa/two-pointers"
+       "href": "/courses/dsa/two-pointers",
+       "pages": 9
       },
       {
        "id": "sliding-window",
        "title": "Sliding window",
-       "href": "/courses/dsa/sliding-window"
+       "href": "/courses/dsa/sliding-window",
+       "pages": 8
       },
       {
        "id": "sorting-basic",
        "title": "Elementary sorts",
-       "href": "/courses/dsa/sorting-basic"
+       "href": "/courses/dsa/sorting-basic",
+       "pages": 8
       },
       {
        "id": "sorting-advanced",
        "title": "Merge, quick & counting sort",
-       "href": "/courses/dsa/sorting-advanced"
+       "href": "/courses/dsa/sorting-advanced",
+       "pages": 11
       },
       {
        "id": "binary-search",
        "title": "Binary search",
-       "href": "/courses/dsa/binary-search"
+       "href": "/courses/dsa/binary-search",
+       "pages": 10
       },
       {
        "id": "intervals",
        "title": "Intervals & sweep line",
-       "href": "/courses/dsa/intervals"
+       "href": "/courses/dsa/intervals",
+       "pages": 8
       }
      ],
      "at": [

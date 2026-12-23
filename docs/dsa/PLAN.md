@@ -219,13 +219,13 @@ lessons keep their old page id where the lesson still exists.
 | 7 | Recursion | done: 10 lessons in format 2, 15 animations, 75 quiz questions, 35 problems with solutions in 5 languages |
 | 8 | Bit manipulation | done: 10 lessons in format 2, 18 animations, 80 quiz questions, 35 problems with solutions in 5 languages |
 | 9 | Hashing | built, in review: 9 lessons, cheatsheet, chapter test; 15 animations, 80 questions, 43 judged problems |
-| 10 | Prefix sums | planned |
-| 11 | Two pointers | planned |
-| 12 | Sliding window | planned |
-| 13 | Elementary sorts | planned |
-| 14 | Merge, quick and counting sort | planned |
-| 15 | Binary search | planned |
-| 16 | Intervals and sweep line | planned |
+| 10 | Prefix sums | built, in review: 7 lessons, cheatsheet, chapter test; 14 animations, 69 questions, 36 judged problems |
+| 11 | Two pointers | built, in review: 7 lessons, cheatsheet, chapter test; 15 animations, 71 questions, 39 judged problems |
+| 12 | Sliding window | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 62 questions, 40 judged problems |
+| 13 | Elementary sorts | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 63 questions, 35 judged problems |
+| 14 | Merge, quick and counting sort | built, in review: 9 lessons, cheatsheet, chapter test; 16 animations, 82 questions, 36 judged problems |
+| 15 | Binary search | built, in review: 8 lessons, cheatsheet, chapter test; 18 animations, 83 questions, 45 judged problems |
+| 16 | Intervals and sweep line | built, in review: 6 lessons, cheatsheet, chapter test; 12 animations, 77 questions, 30 judged problems |
 | 17 | Linked lists | done: 14 lessons (13 + chapter test), 36 animations, 130 quiz questions, 48 judged problems |
 | 18 | Stacks | done: 10 lessons (9 + chapter test), 25 animations, 71 quiz questions, 36 judged problems |
 | 19 | Queues and deques | done: 9 lessons (8 + chapter test), 24 animations, 74 quiz questions, 30 judged problems |
