@@ -6,7 +6,7 @@
   Units are CSS pixels at scale 1.
 */
 import type { Block, Frame, Lesson, Side, Structure, Tone } from './model.ts'
-import { FLOW_GAP, flowGaps, flowPaths } from './flow.ts'
+import { FLOW_GAP, flowGaps, flowPaths, keepPlaces } from './flow.ts'
 
 export interface Rect {
   x: number
@@ -321,7 +321,7 @@ function cardSize(b: Block): { w: number; h: number } {
   let need = Math.max(textWidth(show(name?.value ?? ''), CARD.name, false, 600), kind ? textWidth(show(kind.value), CARD.kind, false, 500) : 0)
   for (const f of b.fields) if (f.key.startsWith('f:') || f.key.startsWith('m:')) need = Math.max(need, textWidth(show(f.value), CARD.row, true, 500))
   // Rounded up with a pixel spare, so the widest line never wraps by a fraction.
-  const w = Math.ceil(Math.max(b.group === 'block' || b.group === 'line' ? 56 : CARD.min, Math.min(CARD.max, need + 2 * CARD.padX + 1)))
+  const w = Math.ceil(Math.max(b.group === 'block' || b.group === 'line' ? 44 : CARD.min, Math.min(CARD.max, need + 2 * CARD.padX + 1)))
   return { w, h: cardRows(b, w).h }
 }
 
@@ -699,6 +699,9 @@ const queue: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: tw, h: h + 2 * pad }], w: tw, h: h + 2 * pad + TAG_BAND }
 }
 
+/** Space between neighbours of a packed tree. */
+const PACK_GAP = 8
+
 /** A tree: in-order columns for binary trees (sides kept), centred parents for others. */
 const tree: Builder = (s, f, m, width) => {
   const kids = s.children ?? {}
@@ -744,6 +747,36 @@ const tree: Builder = (s, f, m, width) => {
   const sx = Math.max(w + 6, Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
   const sy = h + (notes ? 58 : 44)
+  // Packed: a subtree is as wide as its leaves or its own root, and a parent stands over the middle of its children.
+  const mid = new Map<string, number>()
+  if (s.packed && !binary) {
+    const span = (id: string): number => {
+      const ks = (kids[id] ?? []).filter(live)
+      return Math.max(sizes.get(id)!.w, ks.reduce((x, k) => x + span(k), 0) + PACK_GAP * Math.max(0, ks.length - 1))
+    }
+    const put = (id: string, x: number) => {
+      const ks = (kids[id] ?? []).filter(live)
+      const inner = ks.reduce((n, k) => n + span(k), 0) + PACK_GAP * Math.max(0, ks.length - 1)
+      let at = x + (span(id) - inner) / 2
+      for (const k of ks) {
+        put(k, at)
+        at += span(k) + PACK_GAP
+      }
+      mid.set(id, x + span(id) / 2)
+    }
+    let x = 0
+    for (const r of roots) {
+      put(r, x)
+      x += span(r) + PACK_GAP
+    }
+    const levelsH = TAG_BAND + (levels - 1) * sy + h + 18
+    return {
+      blocks: [...mid].map(([id, c]) => ({ id, x: c - sizes.get(id)!.w / 2, y: TAG_BAND + depth.get(id)! * sy + (h - sizes.get(id)!.h) / 2, w: sizes.get(id)!.w, h: sizes.get(id)!.h, tagSide: 'top', enter: [0, -14] })),
+      trays: [],
+      w: x - PACK_GAP,
+      h: levelsH,
+    }
+  }
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
     x: col.get(id)! * sx + (w - sizes.get(id)!.w) / 2,
@@ -1419,7 +1452,9 @@ const flow: Builder = (s, f, m, width) => {
   }
   let got = place(at, 48)
   if (got.w > width) got = place(at, 28)
+  if (got.w > width) got = place(at, 14)
   if (got.w > width) got = place(Object.fromEntries(ids.map((id, i) => [id, [0, i]])), 0)
+  keepPlaces(s, got.rects)
   const out: Placed[] = ids.filter((id) => f.blocks[id]).map((id) => ({ id, ...got.rects[id], x: got.rects[id].x - got.x0, tagSide: 'top', enter: [0, -8] }))
   return { blocks: out, trays: [], w: got.w, h: got.h }
 }

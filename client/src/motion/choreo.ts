@@ -18,7 +18,7 @@
 */
 import type { Block, Field, Frame, Tone } from './model.ts'
 import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
-import { flowPaths } from './flow.ts'
+import { allPlaces, flowPaths } from './flow.ts'
 import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
 import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
 import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
@@ -163,7 +163,7 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
   }
   // Flow graphs: every arrow keeps the way worked out for the whole run (flow.ts).
   const flows = new Map<string, Path>()
-  for (const s of f.structures) if (s.kind === 'flow' && s.flow?.length) for (const [id, p] of flowPaths(Object.fromEntries((s.order ?? []).filter((x): x is string => !!x && !!rects[x]).map((x) => [x, rects[x]])), s.flow)) flows.set(id, p)
+  for (const s of f.structures) if (s.kind === 'flow' && s.flow?.length) for (const [id, p] of flowPaths(allPlaces(s, Object.fromEntries((s.order ?? []).filter((x): x is string => !!x && !!rects[x]).map((x) => [x, rects[x]]))), s.flow)) flows.set(id, p)
   // Arcs over a row stack upward so two never share a height.
   const arcs: { x0: number; x1: number; y: number }[] = []
   // Short, simple references first; long ones then find their way around them.

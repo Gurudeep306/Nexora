@@ -6,6 +6,19 @@
  "data": {
   "tries": [
    {
+    "name": "Test first",
+    "lines": [
+     "i = 0",
+     "s = 0",
+     "if i >= n goto 8",
+     "t = a[i]",
+     "s = s + t",
+     "i = i + 1",
+     "goto 3",
+     "return s"
+    ]
+   },
+   {
     "name": "Two loops",
     "lines": [
      "i = 1",
@@ -17,19 +30,6 @@
      "if j <= 5 goto 3",
      "i = i + 1",
      "if i < 5 goto 2"
-    ]
-   },
-   {
-    "name": "Test first",
-    "lines": [
-     "i = 0",
-     "s = 0",
-     "if i >= n goto 8",
-     "t = a[i]",
-     "s = s + t",
-     "i = i + 1",
-     "goto 3",
-     "return s"
     ]
    },
    {

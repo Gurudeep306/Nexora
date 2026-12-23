@@ -138,3 +138,44 @@ export function flowEdges(p: Program, blocks = basicBlocks(p)): FlowEdgeOf[] {
 
 /** Blocks that end the program: control can leave from their last line. */
 export const leaves = (p: Program, blocks = basicBlocks(p)) => blocks.filter((b) => (p.lines[b.to].falls && b.to === p.lines.length - 1) || (!p.lines[b.to].falls && p.lines[b.to].to === undefined)).map((b) => b.name)
+
+/* ------------------------------------------------ one block, line by line */
+
+/** The array and index of `a[i]`, or null. */
+export const access = (s: string): [string, string] | null => {
+  const m = s.match(/^([A-Za-z_][\w']*)\[(.+)\]$/)
+  return m ? [m[1], m[2]] : null
+}
+
+/** A block without jumps, with simple names on the left (or `a[i]`), for the pictures that work on one block. */
+export function readBlock(src: string, most = 9): Line[] {
+  const { lines } = readProgram(src.split('\n'))
+  if (lines.length > most) throw new Error(`Use at most ${most} lines.`)
+  for (const l of lines) {
+    if (l.to !== undefined || l.dst === undefined) throw new Error(`Line ${l.n} is not an assignment. One basic block has no jump inside.`)
+    if ([l.dst, ...l.args].some((x) => x.startsWith('*'))) throw new Error('Pointers are not drawn here. Use names, numbers and array elements.')
+    if (l.text.length > 18) throw new Error(`Line ${l.n} is too long to draw. Use at most 18 characters.`)
+    if ((access(l.dst) && l.op) || (l.op && l.args.some(access))) throw new Error(`Line ${l.n}: read or write an array element in a line of its own.`)
+  }
+  return lines
+}
+
+export const COMMUTES = new Set(['+', '*', '&', '|', '^'])
+const text = (dst: string, op: string, args: string[]) => (op === 'minus' ? `${dst} = -${args[0]}` : op === 'not' ? `${dst} = !${args[0]}` : op ? `${dst} = ${args[0]} ${op} ${args[1]}` : `${dst} = ${args[0]}`)
+export const lineOf = (n: number, dst: string, op: string, args: string[]): Line => ({ n, text: text(dst, op, args), falls: true, dst, op, args })
+
+export const compute = (op: string, a: number, b = 0): number =>
+  // Adding 0 turns −0 into 0.
+  0 + (op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b : op === '/' ? (b ? Math.trunc(a / b) : 0) : op === '%' ? (b ? a % b : 0) : op === '**' ? a ** b : op === '<<' ? a * 2 ** b : op === '>>' ? Math.floor(a / 2 ** b) : op === 'minus' ? -a : op === 'not' ? Number(!a) : op === '&' ? a & b : op === '|' ? a | b : op === '^' ? a ^ b : a)
+
+/** Run a block: the values of all names after it. Array elements are kept as `a[3]`. The tests use it to compare a block with its rewritten form. */
+export function runBlock(lines: Line[], start: Record<string, number>): Record<string, number> {
+  const env = { ...start }
+  const place = (s: string) => {
+    const e = access(s)
+    return e ? `${e[0]}[${value(e[1])}]` : s
+  }
+  const value = (s: string): number => (isNumber(s) ? Number(s) : (env[place(s)] ?? 0))
+  for (const l of lines) env[place(l.dst!)] = compute(l.op ?? '', value(l.args[0]), l.args[1] === undefined ? 0 : value(l.args[1]))
+  return env
+}

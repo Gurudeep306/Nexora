@@ -13,6 +13,7 @@
   Pure and free of React.
 */
 import type { Rect } from './layout.ts'
+import type { Structure } from './model.ts'
 import { orthoPath, type Path, type Pt } from './route.ts'
 
 /** [from block, to block, link id]. */
@@ -180,6 +181,23 @@ export function flowGaps(rects: Record<string, Rect>, edges: FlowEdge[]): number
     const outer = g === 0 || g === rows.n
     return outer ? (t ? 18 + TRACK * t : 0) : FLOW_GAP + TRACK * Math.max(0, t - 1)
   })
+}
+
+/**
+ * The places of a run's blocks, those that only come later too. The layout
+ * leaves them here, so an arrow goes round a block before it has appeared and
+ * keeps its way when it does.
+ */
+const places = new WeakMap<Structure, Record<string, Rect>>()
+export const keepPlaces = (s: Structure, rects: Record<string, Rect>) => void places.set(s, rects)
+export function allPlaces(s: Structure, now: Record<string, Rect>): Record<string, Rect> {
+  const all = places.get(s)
+  const [first] = Object.keys(now)
+  if (!all || !first || !all[first]) return now
+  const [dx, dy] = [now[first].x - all[first].x, now[first].y - all[first].y]
+  // While blocks move, or on a stage of another width, only what is there counts.
+  if (Object.entries(now).some(([id, r]) => !all[id] || Math.abs(r.x - all[id].x - dx) > 0.5 || Math.abs(r.y - all[id].y - dy) > 0.5)) return now
+  return Object.fromEntries(Object.entries(all).map(([id, r]) => [id, { x: r.x + dx, y: r.y + dy, w: r.w, h: r.h }]))
 }
 
 const seen = new Map<string, Map<string, Path>>()

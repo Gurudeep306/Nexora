@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "One change opens the next",
+ "data": {
+  "tries": [
+   {
+    "name": "A chain",
+    "lines": [
+     "b = 2 * 3",
+     "c = b - 6",
+     "y = c * x"
+    ]
+   }
+  ],
+  "need": [
+   "y"
+  ]
+ }
+}

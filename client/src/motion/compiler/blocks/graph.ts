@@ -151,7 +151,7 @@ export function pickLeaders(lines: string[]): Task {
   const right = [...leaders(p).keys()].map((k) => p.lines[k].n)
   const why = leaders(p)
   return {
-    ask: `Which lines are leaders? ${p.lines.map((l) => `(${l.n}) ${l.text}`).join('   ')}`,
+    ask: `Which of the ${p.lines.length} lines of the program above are leaders?`,
     clue: 'The first line, every line a jump goes to, and every line that stands right after a jump.',
     gaps: [{ key: 'leaders', label: 'Line numbers', max: 40 }],
     answer: { leaders: right.join(' ') },

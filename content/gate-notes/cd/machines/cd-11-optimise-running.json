@@ -1,0 +1,21 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "position = initial + rate * 60",
+ "data": {
+  "tries": [
+   {
+    "name": "Running example",
+    "lines": [
+     "t1 = 60",
+     "t2 = rate * t1",
+     "t3 = initial + t2",
+     "position = t3"
+    ]
+   }
+  ],
+  "need": [
+   "position"
+  ]
+ }
+}

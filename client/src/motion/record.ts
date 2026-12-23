@@ -334,7 +334,7 @@ export class Motion {
    * want `flowGraph` in compiler/draw.ts, which also places the blocks.
    */
   flow(id: string, edges: [string, string][], o: { title?: string } = {}) {
-    const s: Structure = { id, kind: 'flow', title: o.title, order: [], at: {}, flow: edges.map(([a, b]) => [`${id}:${a}`, `${id}:${b}`, `${id}:${a}>${b}`]) }
+    const s: Structure = { id, kind: 'flow', title: o.title, order: [], at: {}, flow: edges.map(([a, b], i) => [`${id}:${a}`, `${id}:${b}`, `${id}:${a}>${b}${edges.slice(0, i).some((e) => e[0] === a && e[1] === b) ? '#2' : ''}`]) }
     this.structures.push(s)
     return new FlowApi(this, s)
   }
@@ -1475,14 +1475,21 @@ export class FlowApi {
   block(name: string, lines: string[], at: [number, number]) {
     const id = this.id(name)
     this.m.addBlock({ id, of: this.s.id, shape: 'card', group: 'block', fields: [{ key: 'name', value: name }, ...lines.map((t, i) => ({ key: `f:${i}`, value: t }))] })
-    this.s.order!.push(id)
+    if (!this.s.order!.includes(id)) this.s.order!.push(id)
     this.s.at![id] = at
     return id
   }
 
-  /** Draw an arrow (it must be among the graph's edges), with its words ("yes") and tone. */
-  edge(a: string, b: string, o: { label?: string; tone?: Tone } = {}) {
-    const id = `${this.id(a)}>${b}`
+  /** Keep the place of a block that comes later in the run. */
+  reserve(name: string, at: [number, number]) {
+    this.s.order!.push(this.id(name))
+    this.s.at![this.id(name)] = at
+    return this
+  }
+
+  /** Draw an arrow (it must be among the graph's edges), with its words ("yes") and tone. `second`: the second of two between the same blocks. */
+  edge(a: string, b: string, { second, ...o }: { label?: string; tone?: Tone; second?: boolean } = {}) {
+    const id = `${this.id(a)}>${b}${second ? '#2' : ''}`
     if (!this.s.flow!.some((e) => e[2] === id)) throw new Error(`The flow graph has no arrow ${a} → ${b}`)
     this.m.link(id, this.id(a), this.id(b), o)
     return id
@@ -1573,6 +1580,14 @@ export class ListingApi {
     this.s.order = this.s.order!.filter((x) => x !== id)
     delete this.s.beside![id]
     this.m.removeBlock(id)
+    return this
+  }
+
+  /** The line goes to place `to` of the program without it. */
+  move(id: string, to: number) {
+    const rest = this.s.order!.filter((x) => x !== id)
+    rest.splice(to, 0, id)
+    this.s.order = rest
     return this
   }
 

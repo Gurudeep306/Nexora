@@ -178,6 +178,8 @@ export interface Structure {
   roots?: string[]
   /** tree: force the binary layout (left/right kept) or the general one. */
   binary?: boolean
+  /** tree: each node takes only its own width (small leaves beside a wide keyword), so a tree fits a phone. General layout only. */
+  packed?: boolean
   /** tree: colour and label of the edge parent → child, keyed "parent>child". Edges are drawn from `children`. */
   edgeStyle?: Record<string, { tone?: Tone; label?: string }>
   /** array: shaded ranges over cells (a window, the part still to sort); uses r0 = r1 = 0 and c0..c1. */
