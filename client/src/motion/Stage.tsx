@@ -217,16 +217,16 @@ function Card({ d }: { d: DrawBlock }) {
   const ink = useInkStage()
   return (
     <>
-      <Face w={d.w} h={d.h} rx={ink ? R_BOX : 10} />
+      {b.group === 'line' ? <g className="nm-line"><Face w={d.w} h={d.h} rx={R_CELL} /></g> : <Face w={d.w} h={d.h} rx={ink ? R_BOX : 10} />}
       {kind && g.kindY !== null && (
         <text className="nm-card-kind" x={d.w / 2} y={g.kindY} textAnchor="middle" dominantBaseline="central">
           {show(kind.value)}
         </text>
       )}
-      <text className="nm-card-name" x={d.w / 2} y={g.nameY} textAnchor="middle" dominantBaseline="central">
-        {show(name?.value ?? '')}
-      </text>
-      {g.rows.length > 0 && <path className="nm-card-rule" d={`M1,${(g.rows[0].y - CARD.gap).toFixed(1)}H${d.w - 1}`} />}
+      {name && <text className="nm-card-name" x={d.w / 2} y={g.nameY} textAnchor="middle" dominantBaseline="central">
+        {show(name.value)}
+      </text>}
+      {name && g.rows.length > 0 && <path className="nm-card-rule" d={`M1,${(g.rows[0].y - CARD.gap).toFixed(1)}H${d.w - 1}`} />}
       {g.rule !== null && <path className="nm-card-rule" d={`M1,${g.rule.toFixed(1)}H${d.w - 1}`} />}
       {g.rows.map((r) => (
         <g key={r.key} data-row={r.key} data-tone={toneAttr(ink, r.tone)}>

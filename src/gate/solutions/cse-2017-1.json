@@ -3149,6 +3149,7 @@
         "number": 1024,
         "matchesKey": true
       },
+      "shortcut": "After `then` and `else` the grammar allows only an expression, so the ten `if`s stand **in a row**. In a row multiply: $2^{10}$ = **1024**.\n\n- **Works when:** no `if` can stand inside another, which you read off the grammar.\n- **Fails when:** the `then` part may be a statement. Ten `if`s, each inside the one before, have only 11 paths.",
       "pitfalls": [
         "Counting 2 × 10 = 20 (adding instead of multiplying).",
         "Assuming nested ifs — the then/else parts are expressions, not statements."

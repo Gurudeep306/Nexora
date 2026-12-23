@@ -2951,6 +2951,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "“Minimum” means: put in formulas. e = d − b = (b + c) − b is the new c, and a = e + b is d. Two lines draw nothing, so 3 leaves + 3 sums = **6** nodes and 3 × 2 = **6** edges. That is A.\n\n- **Works when:** the question asks for the minimum.\n- **Fails when:** it asks only for the DAG as written. Then e and a are nodes of their own: 8 and 10, which is option B.",
       "optionAnalysis": [
         {
           "option": "A",

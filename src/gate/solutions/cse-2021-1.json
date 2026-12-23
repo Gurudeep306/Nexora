@@ -3731,6 +3731,7 @@
         "number": 6,
         "matchesKey": true
       },
+      "shortcut": "Count new values. Leaves b, c, 1: three. b + c (for a and d), then + 1 (for e and f), then e + f: three. Total **6**.\n\n- **Works when:** no operand is written between two equal lines, as here.\n- **Fails when:** b or c were written before the third line. Then d would be a new value, f too, and the count would be 8 or more.",
       "pitfalls": [
         "Creating separate nodes for d = b + c or f = d + 1, which gives 8."
       ],

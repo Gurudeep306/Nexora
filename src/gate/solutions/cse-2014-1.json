@@ -1539,6 +1539,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "`4 * 5` → `20`: the operator is gone and both operands were numbers. That is constant **folding**, so D is false. Common subexpression elimination needs the same expression **twice**.\n\n- **Works when:** one line is shown before and after.\n- **Fails when:** a name is replaced, as in `x = 4 * n` → `x = 4 * 5`. The operator is still there: propagation, not folding.",
       "optionAnalysis": [
         {
           "option": "A",

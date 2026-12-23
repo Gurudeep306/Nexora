@@ -6,6 +6,7 @@
   Units are CSS pixels at scale 1.
 */
 import type { Block, Frame, Lesson, Side, Structure, Tone } from './model.ts'
+import { FLOW_GAP, flowGaps, flowPaths, keepPlaces } from './flow.ts'
 
 export interface Rect {
   x: number
@@ -264,6 +265,8 @@ export interface Metrics {
   laneCount?: Record<string, number>
   /** Cards (classes, objects): each card's size, the largest it is anywhere in the run. */
   cards?: Record<string, { w: number; h: number }>
+  /** Listings: the widest line, and the widest words beside a line, over the run. */
+  listing?: Record<string, { w: number; note: number }>
   /** Classes: each column's width and each row's height over the run (so no card ever moves). */
   cardGrid?: Record<string, { cols: number[]; rows: number[] }>
 }
@@ -283,29 +286,32 @@ export interface CardRow {
 
 /** Where everything inside a card sits, for a card `w` wide (rows wrap, never cut). */
 export function cardRows(b: Block, w: number): { nameY: number; kindY: number | null; rows: CardRow[]; rule: number | null; h: number } {
+  // A line of a listing is a card with one row and no name; a basic block's name takes less room than a class's.
+  const line = b.group === 'line'
+  const headH = line ? 0 : b.group === 'block' ? 24 : CARD.head - 6
   const inner = Math.max(40, w - 2 * CARD.padX)
   const kind = b.fields.find((f) => f.key === 'kind')
-  let y = kind ? CARD.kindH + 6 : 6
+  let y = line ? 0 : kind ? CARD.kindH + 6 : b.group === 'block' ? 3 : 6
   const kindY = kind ? 6 + CARD.kindH / 2 + 2 : null
-  const nameY = y + (CARD.head - 6) / 2
-  y += CARD.head - 6
+  const nameY = y + headH / 2
+  y += headH
   const rows: CardRow[] = []
   const section = (prefix: string) => {
-    y += CARD.gap
+    y += line ? 3 : CARD.gap
     for (const f of b.fields)
       if (f.key.startsWith(prefix)) {
         const lines = wrapLines(show(f.value), CARD.row, inner, true, 500)
         rows.push({ key: f.key, lines, y, tone: f.tone })
         y += lines.length * CARD.rowH
       }
-    y += CARD.gap
+    y += line ? 3 : CARD.gap
   }
   const hasF = b.fields.some((f) => f.key.startsWith('f:'))
   const hasM = b.fields.some((f) => f.key.startsWith('m:'))
   if (hasF || hasM) section('f:')
   const rule = hasM ? y : null
   if (hasM) section('m:')
-  return { nameY, kindY, rows, rule, h: Math.max(y, CARD.head + (kind ? CARD.kindH : 0)) + 2 }
+  return { nameY, kindY, rows, rule, h: line ? y : Math.max(y, (b.group === 'block' ? 28 : CARD.head) + (kind ? CARD.kindH : 0)) + 2 }
 }
 
 /** A card's natural size: as wide as its widest line (within CARD.min…max), as tall as its rows. */
@@ -315,7 +321,7 @@ function cardSize(b: Block): { w: number; h: number } {
   let need = Math.max(textWidth(show(name?.value ?? ''), CARD.name, false, 600), kind ? textWidth(show(kind.value), CARD.kind, false, 500) : 0)
   for (const f of b.fields) if (f.key.startsWith('f:') || f.key.startsWith('m:')) need = Math.max(need, textWidth(show(f.value), CARD.row, true, 500))
   // Rounded up with a pixel spare, so the widest line never wraps by a fraction.
-  const w = Math.ceil(Math.max(CARD.min, Math.min(CARD.max, need + 2 * CARD.padX + 1)))
+  const w = Math.ceil(Math.max(b.group === 'block' || b.group === 'line' ? 44 : CARD.min, Math.min(CARD.max, need + 2 * CARD.padX + 1)))
   return { w, h: cardRows(b, w).h }
 }
 
@@ -458,7 +464,15 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         g.rows[r] = Math.max(g.rows[r] ?? 0, z.h)
       }
     }
-  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
+  const listing: Record<string, { w: number; note: number }> = {}
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'listing') continue
+      const g = (listing[s.id] ??= { w: 0, note: 0 })
+      for (const id of s.order ?? []) if (id && cards[id]) g.w = Math.max(g.w, cards[id].w)
+      for (const b of Object.values(s.beside ?? {})) g.note = Math.max(g.note, textWidth(b.text, 12))
+    }
+  return { data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid, listing }
 }
 
 export function blockSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number } {
@@ -711,6 +725,9 @@ const queue: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: tw, h: h + 2 * pad }], w: tw, h: h + 2 * pad + TAG_BAND }
 }
 
+/** Space between neighbours of a packed tree. */
+const PACK_GAP = 8
+
 /** A tree: in-order columns for binary trees (sides kept), centred parents for others. */
 const tree: Builder = (s, f, m, width) => {
   const kids = s.children ?? {}
@@ -756,6 +773,36 @@ const tree: Builder = (s, f, m, width) => {
   const sx = Math.max(w + (s.tight || s.dense ? 4 : 6), Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
   const sy = h + (notes ? 58 : 44) - (s.dense ? 14 : 0)
+  // Packed: a subtree is as wide as its leaves or its own root, and a parent stands over the middle of its children.
+  const mid = new Map<string, number>()
+  if (s.packed && !binary) {
+    const span = (id: string): number => {
+      const ks = (kids[id] ?? []).filter(live)
+      return Math.max(sizes.get(id)!.w, ks.reduce((x, k) => x + span(k), 0) + PACK_GAP * Math.max(0, ks.length - 1))
+    }
+    const put = (id: string, x: number) => {
+      const ks = (kids[id] ?? []).filter(live)
+      const inner = ks.reduce((n, k) => n + span(k), 0) + PACK_GAP * Math.max(0, ks.length - 1)
+      let at = x + (span(id) - inner) / 2
+      for (const k of ks) {
+        put(k, at)
+        at += span(k) + PACK_GAP
+      }
+      mid.set(id, x + span(id) / 2)
+    }
+    let x = 0
+    for (const r of roots) {
+      put(r, x)
+      x += span(r) + PACK_GAP
+    }
+    const levelsH = TAG_BAND + (levels - 1) * sy + h + 18
+    return {
+      blocks: [...mid].map(([id, c]) => ({ id, x: c - sizes.get(id)!.w / 2, y: TAG_BAND + depth.get(id)! * sy + (h - sizes.get(id)!.h) / 2, w: sizes.get(id)!.w, h: sizes.get(id)!.h, tagSide: 'top', enter: [0, -14] })),
+      trays: [],
+      w: x - PACK_GAP,
+      h: levelsH,
+    }
+  }
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
     x: col.get(id)! * sx + (w - sizes.get(id)!.w) / 2,
@@ -1399,7 +1446,87 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes }
+/**
+ * A flow graph of basic blocks: rows of cards, centred in their columns, with
+ * room between the rows for every arrow the run will draw (flow.ts). Where
+ * the columns do not fit, the blocks stand in one column in program order.
+ */
+const flow: Builder = (s, f, m, width) => {
+  const at = s.at ?? {}
+  const ids = (s.order ?? []).filter((id): id is string => !!id && !!at[id])
+  const sizes = Object.fromEntries(ids.map((id) => [id, m.cards?.[id] ?? (f.blocks[id] ? size(f, m, s, id) : { w: 56, h: 28 })]))
+  if (!ids.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const widest = Math.max(...ids.map((id) => sizes[id].w))
+  const edges = s.flow ?? []
+  /** The blocks with room for the arrows, at these places; its width counts the lanes. */
+  const place = (spot: Record<string, [number, number]>, gapX: number) => {
+    const rows = [...new Set(ids.map((id) => spot[id][1]))].sort((a, b) => a - b)
+    const tall = rows.map((r) => Math.max(...ids.filter((id) => spot[id][1] === r).map((id) => sizes[id].h)))
+    const lay = (gaps: number[]) => {
+      let y = gaps[0]
+      const top = rows.map((_, i) => {
+        const t = y
+        y += tall[i] + gaps[i + 1]
+        return t
+      })
+      return { h: y, rects: Object.fromEntries(ids.map((id) => [id, { x: spot[id][0] * (widest + gapX) - sizes[id].w / 2, y: top[rows.indexOf(spot[id][1])], w: sizes[id].w, h: sizes[id].h }])) }
+    }
+    const got = lay(flowGaps(lay(Array(rows.length + 1).fill(FLOW_GAP)).rects, edges))
+    const xs = [...Object.values(got.rects).flatMap((r) => [r.x, r.x + r.w]), ...[...flowPaths(got.rects, edges).values()].flatMap((p) => p.pts.map((q) => q[0]))]
+    return { ...got, x0: Math.min(...xs) - 4, w: Math.max(...xs) - Math.min(...xs) + 8 }
+  }
+  let got = place(at, 48)
+  if (got.w > width) got = place(at, 28)
+  if (got.w > width) got = place(at, 14)
+  // A little too wide is drawn a little smaller; only then the blocks go under each other.
+  if (got.w > width * 1.09) got = place(Object.fromEntries(ids.map((id, i) => [id, [0, i]])), 0)
+  keepPlaces(s, got.rects)
+  const out: Placed[] = ids.filter((id) => f.blocks[id]).map((id) => ({ id, ...got.rects[id], x: got.rects[id].x - got.x0, tagSide: 'top', enter: [0, -8] }))
+  return { blocks: out, trays: [], w: got.w, h: got.h }
+}
+
+/** A program as a listing: one card per line, cut into named groups as the run goes on, with a few words beside a line. */
+const listing: Builder = (s, f, m) => {
+  const ids = (s.order ?? []).filter((id): id is string => !!id && !!f.blocks[id])
+  if (!ids.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const w = m.listing?.[s.id]?.w ?? Math.max(...ids.map((id) => size(f, m, s, id).w))
+  const note = m.listing?.[s.id]?.note ?? 0
+  const pad = 5
+  const out: Placed[] = []
+  const trays: Tray[] = []
+  const marks: Mark[] = []
+  let y = 0
+  let open: Tray | null = null
+  const close = () => {
+    if (open) open.h = y + pad - open.y
+    y += pad
+  }
+  for (const id of ids) {
+    const cut = s.cuts?.find((c) => c.before === id)
+    if (cut || !open) {
+      if (open) {
+        close()
+        y += 6
+      }
+      if (cut) {
+        marks.push({ id: `${s.id}-cut-${cut.name}`, text: cut.name, x: 2, y: y + 14, anchor: 'start', sans: true })
+        y += 20
+      }
+      open = { id: `${s.id}-tray-${cut?.name ?? ''}`, x: 0, y, w: w + 2 * pad, h: 0, named: true }
+      trays.push(open)
+      y += pad
+    }
+    const h = size(f, m, s, id).h
+    out.push({ id, x: pad, y, w, h, tagSide: 'top', enter: [0, 0] })
+    const b = s.beside?.[id]
+    if (b) marks.push({ id: `${s.id}-beside-${id}`, text: b.text, x: w + 2 * pad + 8, y: y + h / 2 + 4, anchor: 'start', sans: true, tone: b.tone ?? 'muted' })
+    y += h
+  }
+  close()
+  return { blocks: out, trays, marks, w: w + 2 * pad + (note ? note + 12 : 0), h: y }
+}
+
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, flow, listing }
 
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>

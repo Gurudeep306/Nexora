@@ -1608,6 +1608,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Test each sentence on a `while` with two statements in its body. The arrow back to the test breaks A and B. The body is one node with two statements, which breaks D. **C** is left, and a `switch` with more cases confirms it.\n\n- **Works when:** exactly one sentence survives.\n- **Fails when:** a sentence is false only for some other program. “A block has at most two successors” passes the `while` and fails for a `switch`.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -2501,6 +2502,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Leaders {1, 2, 3, 10}: 4 blocks. No option has 4 nodes, so ENTRY and EXIT are meant: **6** nodes. Edges = blocks + conditional jumps + 1 = 4 + 2 + 1 = **7**. That is B.\n\n- **Works when:** no conditional jump goes to the very next line.\n- **Fails when:** one does, such as (9) `goto (10)`. Both ways out are then one edge, and the formula gives one too many.",
       "optionAnalysis": [
         {
           "option": "A",
