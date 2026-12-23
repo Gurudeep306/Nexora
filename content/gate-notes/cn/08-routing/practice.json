@@ -197,5 +197,304 @@
    "trick-arrows"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Links and costs: A–B 3, A–C 1, B–C 1, B–D 2, C–D 6, D–E 2, C–E 8. What is the cost of the shortest path from A to E?",
+  "answer": 6,
+  "solution": [
+   "C is final at 1, then B at 1 + 1 = 2.",
+   "D is 2 + 2 = 4 over B, better than 1 + 6 = 7 over C.",
+   "E is 4 + 2 = 6, better than 1 + 8 = 9."
+  ],
+  "concept": "The path with more links can be the cheaper one.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "A – C – E has fewer links, but C–E alone costs 8."
+   },
+   {
+    "answer": 7,
+    "why": "This starts with the direct link A–B of cost 3 instead of A – C – B."
+   }
+  ],
+  "blocks": [
+   "fig-dijkstra"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Links and costs: S–A 5, S–B 2, A–B 2, A–C 1, B–C 7, C–D 1, B–D 9. Dijkstra starts at S. In which order do the routers become final?",
+  "options": [
+   {
+    "l": "A",
+    "t": "S, A, B, C, D"
+   },
+   {
+    "l": "B",
+    "t": "S, B, A, C, D"
+   },
+   {
+    "l": "C",
+    "t": "S, B, C, A, D"
+   },
+   {
+    "l": "D",
+    "t": "S, B, A, D, C"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Final costs: B 2, A 2 + 2 = 4, C 4 + 1 = 5, D 5 + 1 = 6.",
+   "The order is the order of these costs."
+  ],
+  "concept": "Routers become final in the order of their final costs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This sorts by the direct links and first guesses, not by the final costs."
+   },
+   {
+    "answer": "C",
+    "why": "C is 9 over B, but A is cheaper than that and is closed first."
+   }
+  ],
+  "blocks": [
+   "trick-cost-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 2, A–C 3, C–D 1, B–D 4, D–E 2, B–E 5. In the forwarding table of A, how many of the four destinations B, C, D and E have the next hop C?",
+  "answer": 3,
+  "solution": [
+   "Costs from A: B 2, C 3, D 3 + 1 = 4 over C, E 4 + 2 = 6 over D.",
+   "The paths to C, D and E begin with A–C."
+  ],
+  "concept": "The table keeps the first router of each shortest path.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "E over B costs 7, over C and D only 6, so E counts too."
+   }
+  ],
+  "blocks": [
+   "ex-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 4, A–C 1, B–C 2, B–D 6, C–D 9, D–E 1, B–E 8. Every router sends to every other one over shortest paths. How many links are never used?",
+  "answer": 3,
+  "solution": [
+   "A–B: around it A – C – B costs 3 < 4. C–D: around it C – B – D costs 8 < 9. B–E: around it B – D – E costs 7 < 8.",
+   "The other four links beat every way around them."
+  ],
+  "concept": "A link is never used exactly when its own ends have a cheaper way.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "One of the three circles was not tested."
+   }
+  ],
+  "blocks": [
+   "trick-own-ends",
+   "fig-idle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Links and costs: A–B 3, A–C 7, C–D 2, B–D 5, B–C x. For which values of x is the link B–C **never** used?",
+  "options": [
+   {
+    "l": "A",
+    "t": "6"
+   },
+   {
+    "l": "B",
+    "t": "7"
+   },
+   {
+    "l": "C",
+    "t": "8"
+   },
+   {
+    "l": "D",
+    "t": "10"
+   }
+  ],
+  "answer": [
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Around B–C: over A 3 + 7 = 10, over D 5 + 2 = 7. The best is 7.",
+   "Never used means x > 7. At x = 7 both ways cost the same, and the link can be used."
+  ],
+  "concept": "Compare with the best way around, strictly.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "At a tie the link lies on a shortest path."
+   }
+  ],
+  "blocks": [
+   "ex-tie",
+   "ex-when-unused"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A network has 6 routers and 9 links. One router floods a packet with a sequence number: each router sends the first copy it gets on all links but the one it came by, and drops every later copy. How many copies are sent?",
+  "answer": 13,
+  "solution": [
+   "All link ends: 2 · 9 = 18.",
+   "Five routers spare the link the packet came by: 18 − 5 = 13."
+  ],
+  "concept": "One flood costs 2E − N + 1 copies.",
+  "common_wrong": [
+   {
+    "answer": 18,
+    "why": "This lets every router send back where the packet came from."
+   },
+   {
+    "answer": 9,
+    "why": "One per link holds only when there is no circle."
+   }
+  ],
+  "blocks": [
+   "fig-copies"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a connected network of 8 routers one flood, in which every router forwards the packet once and never back, costs 15 copies. How many links does the network have?",
+  "answer": 11,
+  "solution": [
+   "15 = 2E − 8 + 1, so 2E = 22.",
+   "Check: a tree has 7 links and 7 copies; 4 links more add 8 copies."
+  ],
+  "concept": "Use 2E − N + 1 backwards.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "This takes one copy per link."
+   }
+  ],
+  "blocks": [
+   "trick-tree-plus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these make sure that a flood ends in a network with circles?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Source and sequence number in the packet, remembered by the routers"
+   },
+   {
+    "l": "B",
+    "t": "Never sending a copy back on the link it came by"
+   },
+   {
+    "l": "C",
+    "t": "A hop limit in the packet"
+   },
+   {
+    "l": "D",
+    "t": "Costs on all links"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A router that recognises an old packet drops it, so each router sends once.",
+   "A hop limit ends every copy after so many links.",
+   "Not sending back does not help in a ring: two copies run round it for ever. Link costs play no part in flooding."
+  ],
+  "concept": "A flood needs a memory or a hop limit.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It stops a copy from bouncing on one link, not from circling."
+   }
+  ],
+  "blocks": [
+   "fig-flood"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Every router has exactly 4 links. A packet is flooded with hop limit 3, and no router remembers old packets. How many copies are sent in all?",
+  "answer": 52,
+  "solution": [
+   "Hop 1: 4 copies. Each copy becomes 3 in the next hop.",
+   "Hop 2: 12, hop 3: 36. 4 + 12 + 36 = 52."
+  ],
+  "concept": "Without memory the copies multiply by g − 1.",
+  "common_wrong": [
+   {
+    "answer": 84,
+    "why": "This multiplies by 4 each time: a router would also send back."
+   },
+   {
+    "answer": 36,
+    "why": "Only the last hop."
+   }
+  ],
+  "blocks": [
+   "trick-multiply"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Links: A–B, B–C, C–D, A–E, D–E, D–F. A floods a packet. What is the smallest hop limit with which the packet reaches every router?",
+  "answer": 3,
+  "solution": [
+   "From A: B and E 1 link, C and D 2 links, F 3 links."
+  ],
+  "concept": "The hop limit must reach the farthest router.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "This goes A – B – C – D – F; over E it is one link shorter."
+   }
+  ],
+  "blocks": [
+   "ex-limit-ring"
+  ],
+  "source": "nexora"
  }
 ]

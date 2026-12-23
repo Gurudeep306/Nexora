@@ -40,7 +40,7 @@ export class Stage {
   private readonly n
   private readonly net: Net
   private readonly at: Record<string, [number, number]>
-  private readonly o: { plain?: boolean; part?: 'router' | 'cloud'; id?: string }
+  private readonly o: { plain?: boolean; part?: 'router' | 'cloud'; clouds?: boolean }
   nodes: Record<string, Tone | undefined> = {}
   links: Record<string, Tone | undefined> = {}
   notes: Record<string, string | undefined> = {}
@@ -51,7 +51,7 @@ export class Stage {
   formula?: FormulaPanel
 
   /** `plain` leaves the costs out, where they play no part. */
-  constructor(title: string, net: Net, at?: NetData['at'], o: { plain?: boolean; part?: 'router' | 'cloud' } = {}) {
+  constructor(title: string, net: Net, at?: NetData['at'], o: { plain?: boolean; part?: 'router' | 'cloud'; /** Every node but the first is a cloud. */ clouds?: boolean } = {}) {
     this.n = run(title)
     this.net = net
     this.at = places(net, at)
@@ -113,7 +113,7 @@ export class Stage {
     }
     return {
       id: 'net', kind: 'map', packets: this.packets,
-      nodes: this.net.nodes.map((n) => ({ id: n, part: this.o.part ?? 'router', name: n, at: this.at[n], tone: this.nodes[n], note: this.notes[n] })),
+      nodes: this.net.nodes.map((n, i) => ({ id: n, part: this.o.part ?? (this.o.clouds && i ? 'cloud' : 'router'), name: n, at: this.at[n], tone: this.nodes[n], note: this.notes[n] })),
       links: this.net.links.map(([a, b, c]) => ({ a, b, ...link(a, b, c) })),
     }
   }

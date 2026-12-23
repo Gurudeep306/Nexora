@@ -152,7 +152,7 @@ export function changeSteps(net: Net, link: [string, string], cost: number, to: 
 }
 
 /** P – Q – R: the link to R breaks, and one of two updates leaves first. */
-export function firstSteps(speaker: 'P' | 'Q', d: NetData): NetLesson {
+export function firstSteps(speaker: 'P' | 'Q', d: NetData, chance = true): NetLesson {
   const net = readNet(['P Q', 'Q R'])
   const s = new Stage(`${speaker} speaks first`, net, { P: [0, 0], Q: [1, 0], R: [2, 0] })
   let x = dvRun(dvStart(net)).at(-1)!
@@ -178,7 +178,29 @@ export function firstSteps(speaker: 'P' | 'Q', d: NetData): NetLesson {
     say('Q', 'P', 'Q sends its vector', (c) => `Q says “R at ∞”. P had only this way, so it writes ${c} too. Both know the truth: no loop.`)
     say('P', other === 'P' ? 'Q' : 'P', 'P answers', () => 'P says “R at ∞”. Nothing false is left to believe.')
   }
-  s.calm().tex(String.raw`P(\text{loop}) = P(\text{P first}) = \now{\tfrac{1}{2}}`).step('A fair coin', 'Both send at random times with the same average rate, so each is first in half of the cases.', '0.5')
+  if (!chance) s.calm().step(speaker === 'P' ? 'A loop' : 'No loop', speaker === 'P' ? 'The old number of P came before the news of Q. That is all it takes.' : 'The news of Q came before the old number of P could be believed.', speaker === 'P' ? 'loop' : 'no loop')
+  else s.calm().tex(String.raw`P(\text{loop}) = P(\text{P first}) = \now{\tfrac{1}{2}}`).step('A fair coin', 'Both send at random times with the same average rate, so each is first in half of the cases.', '0.5')
+  return s.done(d)
+}
+
+/** Why routing has levels: a table with every network, then one row for each other area. */
+export function levelSteps(areas: number, each: number, d: NetData): NetLesson {
+  const n = areas * each
+  const name = (a: number) => `Area ${a}`
+  const all = Array.from({ length: areas }, (_, i) => i + 1)
+  const net: Net = { nodes: ['R', ...all.map(name)], links: all.map((a) => ['R', name(a), 1]) }
+  const s = new Stage(`${n} networks in ${areas} areas`, net, { R: [(Math.min(areas, 3) - 1) / 2, 0], ...Object.fromEntries(all.map((a, i) => [name(a), [i % 3, 1 + Math.floor(i / 3)] as [number, number]])) }, { plain: true, clouds: true })
+  const rows = (closed: number) => all.flatMap((a): [string, string, string][] => (a > areas - closed ? [[`${a}`, `${a}.*`, name(a)]] : Array.from({ length: each }, (_, j) => [`${a}.${j + 1}`, `${a}.${j + 1}`, name(a)])))
+  s.tabulate('flat', 'Table of R', ['Network', 'Towards'], rows(0))
+  s.node('R', 'now').step('One row for each network', `R is a router of area 1. Without levels it lists all ${n} networks, and every change anywhere reaches it.`)
+  for (let c = 1; c < areas; c++) {
+    const a = areas - c + 1
+    s.calm().link('R', name(a), 'now').tabulate('flat', 'Table of R', ['Network', 'Towards'], rows(c)).row(String(a)).tone = 'now'
+    s.step(`Area ${a} becomes one row`, `All ${each} networks of area ${a} lie in the same direction. R needs one row for them; the routers of area ${a} know the rest.`)
+  }
+  const total = each + areas - 1
+  s.calm().tex(String.raw`\text{rows} = \now{m} + (a - 1)`).step('Own area in full, the others in one row each', `With a areas of m networks: ${each} rows for area 1, and one for each of the ${areas - 1} others.`)
+  s.tex(String.raw`\text{rows} = m + (a - 1)`, String.raw`= ${each} + ${areas - 1} = \now{${total}}`).step(`${total} rows in place of ${n}`, 'The price: R no longer sees the ways inside another area, so its path there may be a little longer than the best one.', String(total))
   return s.done(d)
 }
 

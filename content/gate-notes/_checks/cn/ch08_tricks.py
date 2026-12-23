@@ -4,7 +4,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib_routing import INF, Net, walk
+from _lib_routing import INF, Net, key, walk
 from _tricks import finish, proves
 
 r = random.Random(8)
@@ -41,6 +41,218 @@ def chains():
         for x in t:
             p = walk(t, x, "Z", 40)
             assert (p[-1] == "Z") == (len(set(p)) == len(p))
+
+
+# ------------------------------------------------------------- the past questions
+SIX = Net("R1 R2 6, R1 R3 3, R2 R3 2, R2 R4 7, R3 R5 9, R4 R5 1, R4 R6 8, R5 R6 4")
+FIVE = Net("N1 N2 1, N5 N2 3, N5 N4 4, N2 N3 6, N4 N3 2")
+K4 = Net("A B, A C, A D, B C, B D, C D")
+TABLES = Net("A B, A C, B C, B D, C D, C E, D E, D F, E F")
+
+
+def link(a, b):
+    return frozenset((a, b))
+
+
+def around(g, a, b):
+    """The cheapest way between two ends without their own link."""
+    return g.but(a, b).dist()[a, b]
+
+
+def invent(n=6, more=0.4, top=9):
+    names = "ABCDEFG"[:n]
+    links = {(names[i], names[r.randrange(i)]) for i in range(1, n)} | {(a, b) for a in names for b in names if a > b and r.random() < more}
+    return Net(", ".join(f"{a} {b} {r.randint(1, top)}" for a, b in sorted(links)))
+
+
+@proves("cse-2010-cs-54")
+def own_ends():
+    """A link is unused exactly when its own ends have a cheaper way around; one pair of routers alone is another question."""
+    assert around(SIX, "R1", "R2") == 5 and around(SIX, "R4", "R6") == 5
+    for g in [SIX] + [invent() for _ in range(150)]:
+        assert g.unused() == {l for l, w in g.cost.items() if around(g, *l) < w}
+    d, best = SIX.dist(), SIX.dist()["R1", "R6"]
+    used = {l for l, w in SIX.cost.items() for a, b in (tuple(l), tuple(l)[::-1]) if d["R1", a] + w + d[b, "R6"] == best}
+    assert len(SIX.cost) - len(used) == 5, used
+
+
+@proves("cse-2010-cs-55")
+def costs_fell():
+    """After falls only, a link that drops out has its cheaper way around over a changed link; after a rise the raised one can drop out."""
+    after = SIX.but("R1", "R2", 2).but("R4", "R6", 2)
+    assert after.unused() == {link("R5", "R6")} and around(after, "R5", "R6") == 3
+    for _ in range(150):
+        g = invent()
+        l = r.choice(sorted(g.cost, key=sorted))
+        h = g.but(*l, r.randint(1, g.cost[l]))
+        assert all(l == x or around(h.but(*l), *x) >= h.cost[x] for x in h.unused() - g.unused())
+    tri = Net("A B 1, B C 1, A C 3")
+    assert tri.unused() == {link("A", "C")} and tri.but("A", "B", 5).unused() == {link("A", "B")}
+
+
+@proves("cse-2021-2-cs-45")
+def one_sum_each():
+    """The smallest sum, not the smallest report."""
+    cost, p, q = dict(X=3, Y=2, Z=5), dict(X=7, Y=6, Z=5), dict(X=4, Y=6, Z=8)
+    sums = lambda t: {n: cost[n] + t[n] for n in cost}
+    assert sums(p) == dict(X=10, Y=8, Z=10) and sums(q) == dict(X=7, Y=8, Z=13)
+    assert min(p, key=p.get) == "Z" and min(sums(p), key=sums(p).get) == "Y"
+
+
+@proves("it-2007-cs-60")
+def bounds_on_an_entry():
+    """Three bounds refuse three options."""
+    cost = dict(A=8, E=10, D=12, G=6)
+    to_b = dict(A=40, E=27, D=8, G=24)
+    refused = {"C": 16 != 0, "B": 21 > cost["A"], "D": 8 < min(cost.values()) + min(to_b.values())}
+    assert all(refused.values()) and min(cost.values()) + min(to_b.values()) == 14 and key("it-2007-cs-60") == {"A"}
+
+
+@proves("it-2005-cs-85-1")
+def count_links():
+    """The three wrong costs, and a network where more links are cheaper."""
+    d = TABLES.dist()
+    assert d["A", "D"] == d["C", "F"] == d["D", "A"] == 2
+    assert SIX.dist()["R1", "R2"] == 5 < SIX.c("R1", "R2")
+
+
+@proves("cse-2011-cs-52", "cse-2011-cs-53")
+def five_nodes():
+    """Two entries decide; N4's old word gives 10; the truth is infinite; two rounds need new vectors."""
+    d = FIVE.dist()
+    v = {a: {b: d[a, b] for b in FIVE.nodes} for a in FIVE.nodes}
+    g = FIVE.but("N2", "N3", 2)
+    v["N2"]["N3"] = v["N3"]["N2"] = 2
+    one = g.round(v)
+    assert (min(2 + 1, 2 + 8), min(2 + 3, 2 + 4)) == (one["N3"]["N1"], one["N3"]["N5"]) == (3, 5)
+    assert one["N4"] != v["N4"]
+    gone = g.but("N1", "N2")
+    one["N2"]["N1"] = INF
+    assert one["N4"]["N1"] == 8 and gone.round(one)["N3"]["N1"] == 10 and gone.dist()["N3", "N1"] == INF
+
+
+@proves("cse-2022-cs-47")
+def first_to_speak():
+    """Equal rates give 1/2, a double rate gives 2/3."""
+    for rate, want in ((1, 1 / 2), (2, 2 / 3)):
+        assert abs(sum(r.expovariate(rate) < r.expovariate(1) for _ in range(60000)) / 60000 - want) < 0.01
+
+
+@proves("it-2005-cs-85-2")
+def count_climbs():
+    """101 after 100 rounds; with 16 as infinity it ends long before."""
+    d, down = TABLES.dist(), TABLES.but("A", "B").but("A", "C")
+    v = w = {a: {b: d[a, b] for b in TABLES.nodes} for a in TABLES.nodes}
+    ended = None
+    for k in range(1, 101):
+        v, w = down.round(v), down.round(w, 16)
+        ended = ended or (w["F"]["A"] == INF and k)
+    assert v["F"]["A"] == 101 and ended == 15
+
+
+FACTS = dict(
+    RIP=dict(family="distance vector", algorithm="Bellman-Ford", carrier="UDP 520", inside=True, areas=False),
+    OSPF=dict(family="link state", algorithm="Dijkstra", carrier="IP 89", inside=True, areas=True),
+    BGP=dict(family="path vector", algorithm="policy", carrier="TCP 179", inside=False, areas=False),
+)
+
+
+@proves("it-2005-cs-29", "cse-2025-2-cs-7", "cse-2014-2-cs-23", "cse-2017-2-cs-9", "cse-2023-cs-15")
+def names_and_facts():
+    """What each family builds on, from RFC 2453, 2328 and 4271; BGP is the case where each trick stops."""
+    assert key("it-2005-cs-29") == {"B"} and key("cse-2025-2-cs-7") == {"A"} == key("cse-2014-2-cs-23")
+    true = {i for i, ok in dict(I=FACTS["RIP"]["family"] == "distance vector", II="UDP" in FACTS["RIP"]["carrier"], III="TCP" in FACTS["OSPF"]["carrier"], IV=FACTS["OSPF"]["family"] == "link state").items() if ok}
+    assert true == {"I", "II", "IV"} and key("cse-2017-2-cs-9") == {"C"}
+    o = FACTS["OSPF"]
+    assert key("cse-2023-cs-15") == {k for k, ok in dict(A=o["algorithm"] == "Bellman-Ford", B=o["algorithm"] == "Dijkstra", C=not o["inside"], D=o["areas"]).items() if not ok}
+    assert FACTS["BGP"]["family"] not in ("distance vector", "link state")
+
+
+@proves("cse-2014-1-cs-23", "it-2008-it-67")
+def options_that_fall():
+    """Which options one false statement removes."""
+    left = lambda options, false: {k for k, o in options.items() if not false & set(o.split())}
+    assert left(dict(A="S1 S2 S4", B="S2 S3", C="S1 S2 S3", D="S1 S4"), {"S2"}) == {"D"} == key("it-2008-it-67")
+    assert left(dict(A="S1 S2 S3", B="", C="S1 S2", D="S1 S3"), {"S2"}) == {"B", "D"} and key("cse-2014-1-cs-23") == {"D"}
+
+
+# ------------------------------------------------------------- lesson 2: shortest paths
+def first_hops(g, a):
+    return {t: g.hop(a, t) for t in g.nodes if t != a}
+
+
+@proves("trick-cost-order", "ex-order", "ex-twice")
+def rising_costs():
+    """Closing the cheapest open router closes them in the order of the final costs; the runs of the examples."""
+    def run(g, s):
+        cost, final, wrote = {s: 0}, [], {}
+        while len(final) < len(g.nodes):
+            u = min((x for x in cost if x not in final), key=cost.get)
+            final.append(u)
+            for v in g.adj(u):
+                if v not in final and cost[u] + g.c(u, v) < cost.get(v, INF):
+                    cost[v] = cost[u] + g.c(u, v)
+                    wrote.setdefault(v, []).append(cost[v])
+        return final, cost, wrote
+    for _ in range(200):
+        g = invent()
+        final, cost, _ = run(g, "A")
+        assert [cost[x] for x in final] == sorted(cost.values()) and all(cost[x] == g.dist()["A", x] for x in g.nodes)
+    final, cost, _ = run(Net("S A 4, S B 1, A B 2, A C 1, B C 6"), "S")
+    assert final == list("SBAC") and cost == dict(S=0, B=1, A=3, C=4)
+    final, cost, _ = run(Net("S A 2, S B 3, A C 4, B C 2"), "S")
+    assert final[2] == "B" and cost["C"] == 5
+    assert run(Net("S D 10, S A 3, A D 5, S B 4, B D 3"), "S")[2]["D"] == [10, 8, 7]
+
+
+@proves("trick-link-test")
+def difference_over_a_link():
+    """Final costs differ by at most the link; all zeros pass without being right."""
+    for _ in range(200):
+        g, d = (h := invent()), h.dist()
+        assert all(abs(d["A", x] - d["A", y]) <= w for (x, y), w in ((tuple(l), w) for l, w in g.cost.items()))
+
+
+@proves("ex-table")
+def all_by_b():
+    """Every entry of A names B."""
+    g = Net("A B 2, A C 5, B C 1, B D 7, C D 3, D E 1")
+    assert first_hops(g, "A") == {t: {"B"} for t in "BCDE"} and [g.dist()["A", t] for t in "BCDE"] == [2, 3, 6, 7]
+    assert first_hops(Net("S A 4, S B 1, A B 2, A C 1, B C 6"), "S") == {t: {"B"} for t in "ABC"}
+
+
+@proves("trick-own-ends", "ex-tie", "ex-when-unused", "ex-pair")
+def empty_links():
+    """The examples by trying every pair of routers."""
+    assert Net("A B 2, B C 3, A C 6, C D 1").unused() == {link("A", "C")}
+    assert Net("A B 2, B C 3, A C 5").unused() == set()
+    assert [x for x in range(1, 11) if link("A", "C") in Net(f"A B 2, B C 4, A C {x}").unused()] == [7, 8, 9, 10]
+    g = Net("S A 1, A T 1, S B 1, B T 2, A B 5")
+    d = g.dist()
+    used = {l for l, w in g.cost.items() for a, b in (tuple(l), tuple(l)[::-1]) if d["S", a] + w + d[b, "T"] == d["S", "T"]}
+    assert g.unused() == {link("A", "B")} and len(g.cost) - len(used) == 3
+
+
+# ------------------------------------------------------------- lesson 3: flooding
+@proves("trick-tree-plus", "ex-flood-star", "ex-flood-ring", "ex-flood-all")
+def one_flood():
+    """2E - N + 1 by walking the copies; sending back as well makes 2E."""
+    for _ in range(200):
+        g = invent(r.randint(3, 7))
+        n, e = len(g.nodes), len(g.cost)
+        assert sum(g.flood("A")) == 2 * e - n + 1 == (n - 1) + 2 * (e - n + 1) and sum(len(g.adj(x)) for x in g.nodes) == 2 * e
+    ring = Net("A B, B C, C D, D E, E F, A F")
+    assert ring.flood("A") == [2, 2, 2, 1] and sum(Net("M A, M B, M C, M D").flood("A")) == 4
+    assert sum(sum(K4.flood(x)) for x in "ABCD") == 36
+
+
+@proves("trick-multiply", "ex-limit-ring", "ex-limit-waste", "ex-flood-tail")
+def hop_limit():
+    """Copies per hop without memory, and the reach of a limit."""
+    assert K4.flood("A", False, 3) == [3, 6, 12] and sum(K4.flood("A")) == 9
+    ring = Net("A B, B C, C D, D E, E F, A F").dist()
+    assert max(ring["A", x] for x in "BCDEF") == 3
+    assert Net("A B, A C, B C, C D").flood("A", False, 3) == [2, 3, 3]
 
 
 if __name__ == "__main__":

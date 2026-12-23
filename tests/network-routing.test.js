@@ -101,9 +101,10 @@ const DATA = {
   line: { nets: [{ name: 'Line', lines: ['A B', 'B C'] }], to: 'C', lost: ['B', 'C'] },
   change: { nets: [{ name: 'Three', lines: ['X Y 4', 'Y Z 1', 'X Z 50'] }], to: 'X', link: ['X', 'Y'], costs: [1, 60] },
   trace: { nets: [{ name: 'T', lines: ['A B', 'B C', 'C D'] }], from: 'A', to: 'D', next: { A: 'B', B: 'C', C: 'B' }, ttl: 5 },
+  levels: { sizes: [[2, 5], [3, 3], [4, 3]] },
   update: { router: 'R', links: { X: 3, Y: 2, Z: 5 }, said: { X: { P: 7, Q: 4 }, Y: { P: 6, Q: 6 }, Z: { P: 5, Q: 8 } } },
 };
-const DRAWN = { trace: ['trace'], change: ['change'], update: ['update'], first: ['line'], inside: ['line'], equation: ['line'], loss: ['line', 'four', 'five', 'course'], race: ['four', 'course'] };
+const DRAWN = { levels: ['levels'], trace: ['trace'], change: ['change'], update: ['update'], first: ['line'], inside: ['line'], equation: ['line'], loss: ['line', 'four', 'five', 'course'], race: ['four', 'course'] };
 
 test('every routing figure keeps the contract: steps, reasons, one thing now, packets on real links', async () => {
   const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href);

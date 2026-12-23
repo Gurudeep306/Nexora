@@ -2,7 +2,7 @@
 import { view, type Views } from '../../compiler/view.ts'
 import { copiesSteps, dijkstraSteps, floodSteps, forwardSteps, idleSteps, mapSteps, pathSteps, raceSteps, traceSteps } from '../routing/paths.ts'
 import { netControls, netOf, type NetData } from '../routing/stage.ts'
-import { changeSteps, equationSteps, firstSteps, INSIDE, insideSteps, lossSteps, roundSteps, updateSteps, type UpdateData } from '../routing/vectors.ts'
+import { changeSteps, equationSteps, firstSteps, INSIDE, insideSteps, levelSteps, lossSteps, roundSteps, updateSteps, type UpdateData } from '../routing/vectors.ts'
 import type { Horizon } from '../rules/routing.ts'
 
 type Broken = NetData & { lost: [string, string]; /** Fix the rule in place of the three buttons. */ rule?: Horizon }
@@ -12,8 +12,8 @@ export const views: Views = {
   trace: view<NetData & { next: Record<string, string>; ttl: number }>({ make: (d) => { const { net, from, to } = netOf(d, undefined); return traceSteps(net, d.next, from, to, d.ttl, d) } }),
   dijkstra: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return dijkstraSteps(net, from, d) } }),
   idle: view<NetData>({ controls: netControls, make: (d, i) => { const { net } = netOf(d, i.net); if (net.links.length > 12) throw new Error('Use at most 12 links.'); return idleSteps(net, d) } }),
-  flood: view<NetData>({
-    controls: (d) => [...netControls(d), { kind: 'choice', key: 'memory', label: 'Old packets', options: [['once', 'Remembered'], ['ttl', 'Hop limit only']] }, { kind: 'number', key: 'ttl', label: 'Hop limit', min: 1, max: 4, value: 3 }],
+  flood: view<NetData & { /** Open with the hop limit in place of the memory. */ limit?: true }>({
+    controls: (d) => [...netControls(d), { kind: 'choice', key: 'memory', label: 'Old packets', options: ([['once', 'Remembered'], ['ttl', 'Hop limit only']] as [string, string][]).sort(() => (d.limit ? -1 : 1)) }, { kind: 'number', key: 'ttl', label: 'Hop limit', min: 1, max: 4, value: 3 }],
     make: (d, i) => { const { net, from } = netOf(d, i.net); return floodSteps(net, from, i.memory === 'once', Number(i.ttl), d) },
   }),
   copies: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return copiesSteps(net, from, d) } }),
@@ -35,7 +35,11 @@ export const views: Views = {
     controls: (d) => [{ kind: 'choice', key: 'cost', label: 'New cost', options: d.costs.map((c) => [String(c), `New cost ${c}`]) }],
     make: (d, i) => { const { net, to } = netOf(d, undefined); return changeSteps(net, d.link, Number(i.cost), to, d) },
   }),
-  first: view<NetData>({ controls: () => [{ kind: 'choice', key: 'who', label: 'Who sends first', options: [['P', 'P first'], ['Q', 'Q first']] }], make: (d, i) => firstSteps(i.who as 'P' | 'Q', d) }),
+  first: view<NetData & { /** One case only. */ who?: 'P' | 'Q' }>({ controls: (d) => d.who ? [] : [{ kind: 'choice', key: 'who', label: 'Who sends first', options: [['P', 'P first'], ['Q', 'Q first']] }], make: (d, i) => firstSteps(d.who ?? (i.who as 'P' | 'Q'), d, !d.who) }),
+  levels: view<NetData & { sizes: [areas: number, each: number][] }>({
+    controls: (d) => [{ kind: 'choice', key: 'size', label: 'Size', options: d.sizes.map(([a, m]) => [`${a} ${m}`, `${a} areas of ${m}`]) }],
+    make: (d, i) => { const [a, m] = i.size.split(' ').map(Number); return levelSteps(a, m, d) },
+  }),
   inside: view<NetData & { protocols?: string[] }>({
     controls: (d) => [{ kind: 'choice', key: 'which', label: 'Protocol', options: (d.protocols ?? Object.keys(INSIDE)).map((k) => [k, INSIDE[k].name]) }],
     make: (d, i) => insideSteps(i.which, d),
