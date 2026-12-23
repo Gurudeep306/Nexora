@@ -17,6 +17,7 @@ STRAIGHT = ["a = b + c", "d = a * 2", "e = d - b", "print e"]
 SAME_LINE = ["x = 1", "if a < b goto 3", "x = x + 1", "print x"]
 UNREACHED = ["x = 1", "goto 4", "x = 2", "print x"]
 TWO_IN_LOOP = ["i = 0", "m = a[0]", "i = i + 1", "if i >= n goto 9", "t = a[i]", "if t <= m goto 3", "m = t", "goto 3", "print m"]
+COUNTDOWN = ["n = 10", "f = 1", "if n < 2 goto 8", "f = f * n", "n = n - 1", "if n > 1 goto 4", "print n", "print f"]
 TWO_RETURNS = ["if x < 0 goto 3", "return x", "y = 0 - x", "return y"]
 # ── Programs without loops, for counting paths ──────────────────────────────
 TWO_IFS = ["if a < b goto 4", "x = 1", "goto 5", "x = 2", "if c < d goto 8", "y = 1", "goto 9", "y = 2", "print y"]
@@ -82,7 +83,7 @@ def files():
     add("cut-same", "cut", "A jump to the very next line", tries=T(To_the_next_line=SAME_LINE))
     add("cut-unreached", "cut", "A line nobody reaches", tries=T(After_a_goto=UNREACHED))
     add("cut-max", "cut", "Find the largest element", tries=T(Largest_element=TWO_IN_LOOP))
-    add("leaders", "leaders", "Name the leaders", lines=TWO_IN_LOOP)
+    add("leaders", "leaders", "Name the leaders", lines=COUNTDOWN)
     add("graph", "graph", "From blocks to a flow graph", "Only the last line of a block decides its arrows.", tries=T(Test_first=SUM, Two_loops=TWO_LOOPS, If_and_else=IF_ELSE))
     add("graph-diamond", "graph", "A branch that closes again", tries=T(If_and_else=IF_ELSE))
     add("graph-same", "graph", "Two ways to one block", tries=T(To_the_next_line=SAME_LINE))
@@ -105,11 +106,11 @@ def files():
     add("count", "count", "Count the nodes and edges", lines=["u = a + b", "v = u * c", "b = v - a", "w = a + b", "x = u * c"])
     add("rebuild", "rebuild", "Write the block back", "Children first. One line for each operator that is still needed.", tries=T(Shared=SHARED, Two_uses=TWINS), need=["x"])
     add("rebuild-copy", "rebuild", "One value, two names", tries=T(Same_sum=["x = a + b", "y = a + b"]), need=["x, y", "y"])
+    add("rebuild-running", "rebuild", "position = initial + rate * 60", tries=T(Running_example=RUNNING), need=["position"])
     add("rebuild-dead", "rebuild", "Nodes that nobody needs", tries=T(A_dead_chain=CHAIN_DEAD), need=["x", "u, x"])
     add("rebuild-busy", "rebuild", "A name that is still in use", tries=T(a_is_still_read=BUSY), need=["a, d", "d"])
     # Lesson 3
     add("optimise", "optimise", "One change at a time", "Each step has a name. GATE asks for the name.", tries=T(A_block=MANY), need=["u, v", "u"])
-    add("optimise-running", "optimise", "position = initial + rate * 60", tries=T(Running_example=RUNNING), need=["position"])
     add("optimise-two", "optimise", "Propagation, then folding", tries=T(Two_steps=PROP_FOLD), need=["b"])
     add("optimise-overwrite", "optimise", "Dead although x is needed", tries=T(Written_twice=OVERWRITE), need=["x"])
     add("optimise-stale", "optimise", "A copy that has gone stale", tries=T(y_changes=STALE_COPY), need=["w"])

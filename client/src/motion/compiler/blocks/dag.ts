@@ -251,17 +251,26 @@ export function writeBack(d: Dag, needed: string[]): { lines: Emitted[]; keep: S
     while (taken.has(t)) t = `t${++fresh}`
     return t
   }
-  order.forEach((n, k) => {
-    // A name may be written only when nobody still reads the start value it holds.
-    const busy = (x: string) => order.slice(k + 1).some((o) => o.kids.some((i) => d.nodes[i].leaf === x)) || needed.some((y) => home(y)?.leaf === x && y !== x)
+  const left = [...order]
+  while (left.length) {
+    // Ready: its children are written, and so is every earlier read or store of the same array.
+    const ready = left.filter((n) => !left.some((o) => n.kids.includes(o.id) || (o.id < n.id && o.op.includes('[') && n.op.includes('[') && o.kids[0] === n.kids[0])))
+    // A name may be written only when nobody still reads the start value it holds. A line that can take its name goes first.
+    const inUse = (n: Node) => (x: string) => left.some((o) => o !== n && o.kids.some((i) => d.nodes[i].leaf === x)) || needed.some((y) => home(y)?.leaf === x && y !== x)
+    const n = ready.find((c) => !c.names.some((x) => needed.includes(x)) || c.names.some((x) => needed.includes(x) && !inUse(c)(x))) ?? ready[0]
+    left.splice(left.indexOf(n), 1)
+    const busy = inUse(n)
     const [a, b, c] = n.kids.map((i) => called.get(i)!)
-    if (n.op === '[ ]=') return void out.push({ text: `${a}[${b}] = ${c}`, node: n.id })
+    if (n.op === '[ ]=') {
+      out.push({ text: `${a}[${b}] = ${c}`, node: n.id })
+      continue
+    }
     const wanted = n.names.filter((x) => needed.includes(x))
     const name = wanted.find((x) => !busy(x)) ?? n.names.find((x) => !needed.includes(x) && !busy(x)) ?? temp()
     called.set(n.id, name)
     out.push({ text: n.op === '=[ ]' ? `${name} = ${a}[${b}]` : n.op === 'minus' ? `${name} = -${a}` : n.op === 'not' ? `${name} = !${a}` : `${name} = ${a} ${n.op} ${b}`, node: n.id })
     for (const x of wanted) if (x !== name) late.push([x, name])
-  })
+  }
   for (const n of d.nodes) if (n.leaf && keep.has(n.id)) for (const x of n.names) if (needed.includes(x) && x !== n.leaf) late.push([x, n.leaf])
   // A copy waits until no other copy still reads the name it writes; a circle is opened with a temporary.
   const copy = (to: string, from: string) => out.push({ text: `${to} = ${from}`, node: -1 })

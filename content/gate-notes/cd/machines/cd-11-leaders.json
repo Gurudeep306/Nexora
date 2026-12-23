@@ -4,15 +4,14 @@
  "title": "Name the leaders",
  "data": {
   "lines": [
-   "i = 0",
-   "m = a[0]",
-   "i = i + 1",
-   "if i >= n goto 9",
-   "t = a[i]",
-   "if t <= m goto 3",
-   "m = t",
-   "goto 3",
-   "print m"
+   "n = 10",
+   "f = 1",
+   "if n < 2 goto 8",
+   "f = f * n",
+   "n = n - 1",
+   "if n > 1 goto 4",
+   "print n",
+   "print f"
   ]
  }
 }

@@ -3896,6 +3896,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Make the two places equal: j = i + 2, and let `a[j]` be 5. The store makes it 6. work1 reads again: 6 − 3 = 3. work2 uses the old 5: 2. So S1 is false. S2 says “always”, and an extra variable can cost a register. **A**.\n\n- **Works when:** the store writes a value different from the one read, here x + 1.\n- **Fails when:** it writes back x itself. Then both return the same, and the equal case proves nothing.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4173,6 +4174,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Find one witness for each chance. `5*i` does not change in the inner loop. `4*j` stands twice. `4*j` can become + 4. For dead code, ask whether every result is read: x and y both collect results. So **D** is false.\n\n- **Works when:** an option claims that a chance exists.\n- **Fails when:** x or y were set again after the loop without being read. Then the whole loop would be dead, and D would be true.",
       "optionAnalysis": [
         {
           "option": "A",

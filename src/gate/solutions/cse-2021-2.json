@@ -2655,6 +2655,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "After the change each line has one addition. Before the loop 3. In a turn: two lines of one branch and `i = i + 2`, so 3. 100 turns: 3 + 300 = **303**. Each field is loaded once: **2**. That is D.\n\n- **Works when:** both branches cost the same, so it does not matter which runs.\n- **Fails when:** one branch had a third line. Then you must first find how often z > i holds.",
       "optionAnalysis": [
         {
           "option": "A",
