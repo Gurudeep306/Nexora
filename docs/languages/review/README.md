@@ -8,23 +8,23 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
 | [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8` |
 | [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc`, `bd7de09b` and PR 787, `ee5ef4a9` |
-| [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d` |
+| [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d`; again at PR 791, `23d87c43`, and PR 797, `b62b7385` |
 | [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8` |
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
-| [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c` |
-| [23.md](23.md) | the six checkpoints | launch branch, `8024498d` |
-| [24.md](24.md) | the practice sets of stages 1 to 4 | PR 769, `468f5b1b` |
+| [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` |
+| [23.md](23.md) | the six checkpoints | launch branch, `8024498d`; again at `790b0fa2` and `c9a413a1` |
+| [24.md](24.md) | the practice sets of stages 1 to 4 | PR 769, `468f5b1b`; again at `17c5b5f2` |
 
 What comes next, in this order:
 
-1. Parts 5, 6 and 8 again when their fixes are in, and the same for the checkpoints and the practice sets.
+1. Part 6 again when its fixes are in. Then the last open points: modules and projects (P13 to P15).
 2. `first-screen.cjs` once more on part 7 (PR 774) after it is merged, because the player's layout changed in `f28ff06b`. Part 3 passed again after its merge (launch branch `647fe331`, 30 pages, both sizes, seven languages).
 3. The language tracks are reviewed separately, once they are written.
 
 ## Where it stands (2026-12-23)
 
-**Nineteen stops have twelve yeses: Loops, the six of Start and Values, conditions, if and patterns** once PR 787 is in the launch branch, **functions, scope, passing and recursion** once PR 791 is, **and memory, records, debugging, errors and files** once PR 774 is. All twenty-nine stops of the shared path have been read. The shared faults
-E1 to E10 and E12 ([01.md](01.md)) are fixed in the format, so line 11 is now each stop's own: some pictures still have words that are too small, and `first-screen.cjs`
+**Twenty-two of the twenty-nine stops have twelve yeses: Loops, the six of Start and Values, conditions, if and patterns** (PR 787), **functions, scope, passing, recursion and closures** (C14's fix is in PR 797, not merged yet), **testing and the next language** (PR 796, not merged yet), **and memory, records, debugging, errors and files** (PR 792). All twenty-nine stops of the shared path have been read. The shared faults
+E1 to E10, E12 and E13 ([01.md](01.md)) are fixed in the format, so line 11 is now each stop's own: some pictures still have words that are too small, and `first-screen.cjs`
 measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9.
 
 | Stop | Yes | Not yet | Not judged |
@@ -43,7 +43,7 @@ measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9
 | `pl-scope` (second look) | 1 to 12 | | |
 | `pl-passing` (second look) | 1 to 12 | | |
 | `pl-recursion` (second look) | 1 to 12 | | |
-| `pl-closures` (second look) | 1 to 9, 11, 12 | 10 | |
+| `pl-closures` (third look) | 1 to 12 | | |
 | `pl-arrays` | 1, 4 to 9, 12 | 2, 3, 10, 11 | |
 | `pl-grids` | 1, 2, 5 to 9, 12 | 3, 4, 10, 11 | |
 | `pl-strings` | 1, 3 to 9, 12 | 2, 10, 11 | |
@@ -54,21 +54,21 @@ measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9
 | `pl-debugging` (second look) | 1 to 12 | | |
 | `pl-errors` (second look) | 1 to 12 | | |
 | `pl-files` (second look) | 1 to 12 | | |
-| `pl-modules` | 1, 4 to 10, 12 | 2, 3, 11 | |
-| `pl-testing` | 4 to 6, 8 to 12 | 1, 2, 3, 7 | |
-| `pl-projects` | 1, 4, 7 to 12 | 2, 3, 5, 6 | |
-| `pl-next-language` | 1, 4, 5, 7 to 12 | 2, 3, 6 | |
+| `pl-modules` (second look) | 1 to 9, 11, 12 | 10 | |
+| `pl-testing` (second look) | 1 to 12 | | |
+| `pl-projects` (second look) | 1, 2, 4 to 9, 11, 12 | 3, 10 | |
+| `pl-next-language` (second look) | 1 to 12 | | |
 
 The checkpoints and practice sets have no animation and teach nothing new, so lines 2 and 8 don't apply to them:
 
 | | Every line that applies | Still open |
 |---|---|---|
-| Checkpoints ([23.md](23.md)) | Values | Decide and repeat, Functions, Collections, Memory and records, When things go wrong |
-| Practice sets ([24.md](24.md)) | nine of fifteen | Conditions, If, Loops, Functions, Scope, Recursion |
+| Checkpoints ([23.md](23.md)) | all six | |
+| Practice sets ([24.md](24.md)) | all fifteen | |
 
 ## What was done, and what was not
 
-This is the first look at the first ten stops. [05.md](05.md), [06.md](06.md) and [07.md](07.md) say what was done for theirs. What the later looks did is in [01.md](01.md), [03.md](03.md), [04.md](04.md) and [07.md](07.md).
+This is the first look at the first ten stops. [05.md](05.md), [06.md](06.md) and [07.md](07.md) say what was done for theirs. What the later looks did is in [01.md](01.md), [03.md](03.md), [04.md](04.md), [05.md](05.md), [07.md](07.md), [08.md](08.md), [23.md](23.md) and [24.md](24.md).
 
 Done:
 
