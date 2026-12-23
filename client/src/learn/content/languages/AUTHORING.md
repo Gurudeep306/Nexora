@@ -132,6 +132,10 @@ size. On a phone that means at most about 316 wide and 330 tall. Make the drawin
 shorter code in a box (`println(…)`; the exact line is in the code beside it), `dense: true` for digits and for a grid of short words, `inline: true` for a
 short row that stands over another picture (its name beside it, no indexes and no pointers), or one structure less.
 
+A picture with several parts, or a call stack with objects, is drawn with tight spacing: `trace((t) => { … }, { snug: true })`.
+Boxes and gaps get smaller, and no room is kept for pointer tags and indexes the run never has; the text keeps its size. Try
+it first: it was enough for two thirds of the C++ track's small pictures. Look at the arrows afterwards.
+
 ## A project: steps that go on from each other, and a review
 
 A long program is built in several makes (`pl-projects` is the example: six steps, two pages). From the second step on,

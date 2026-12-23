@@ -50,6 +50,11 @@ total, count = map(int, input().split())
 good = count == 0 or total / count >= 40
 print("yes" if good else "no")
 `,
+    late: prog`
+total, count = map(int, input().split())
+good = total / count >= 40 and count != 0
+print("yes" if good else "no")
+`,
   },
   left: {
     none: prog`

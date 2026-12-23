@@ -47,9 +47,10 @@ for (String w : words) {         // @start
     }
 }
 // hide it
-show(total / words.length);      // @hide
+out.println(total / words.length); // @hide
 // say it
-show(total / count, skipped);    // @say`,
+out.println(total / count
+    + " " + skipped);            // @say`,
   },
   syntax: {
     catch: [

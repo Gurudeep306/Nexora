@@ -137,7 +137,7 @@ func main() {
 		os.WriteFile("best.txt", []byte(old+"\n"), 0o644)
 	}
 
-	best := 0
+	best := -1 // lower than any score
 	if data, err := os.ReadFile("best.txt"); err == nil {
 		fmt.Sscan(string(data), &best)
 	}

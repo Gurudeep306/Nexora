@@ -30,9 +30,9 @@ export const gate: Algorithm = {
         'roads',
         [
           { id: 'ask', label: '>= 40?', x: 50, y: 10 },
-          { id: 'yes', label: 'pass', x: 22, y: 50 },
-          { id: 'no', label: 'fail', x: 78, y: 50 },
-          { id: 'after', label: 'done', x: 50, y: 90 },
+          { id: 'yes', label: 'pass', x: 36, y: 27 },
+          { id: 'no', label: 'fail', x: 64, y: 27 },
+          { id: 'after', label: 'done', x: 50, y: 44 },
         ],
         [
           { from: 'ask', to: 'yes', w: 'yes' },
@@ -80,7 +80,7 @@ export const ladder: Algorithm = {
     const marks = num(inp.marks, 68, 0, 100)
     return trace((t) => {
       const rows = [...LADDER.map(([b, g]) => [`>= ${b}`, '', g]), ['else', '', 'F']]
-      const g = t.grid('ladder', rows, { label: `marks is ${marks}`, colLabels: ['question', 'answer', 'grade'] })
+      const g = t.grid('ladder', rows, { label: `marks is ${marks}`, colLabels: ['question', 'answer', 'grade'], dense: true })
       t.step('start', 'Four questions and a last resort, asked from the top.', { marks })
       const finish = (i: number) => {
         for (let k = 0; k < i; k++) g.role(k, 0, 'done')
@@ -192,14 +192,14 @@ export const choose: Algorithm = {
   blurb: 'Two values stand ready. The answer picks one, and only that one is used.',
   legend: { active: 'this step', done: 'worked out' },
   inputs: [
-    { name: 'a', label: 'a', type: 'number', default: '7', min: -99, max: 99 },
-    { name: 'b', label: 'b', type: 'number', default: '12', min: -99, max: 99 },
+    { name: 'a', label: 'a', type: 'number', default: '7', min: -9, max: 99 },
+    { name: 'b', label: 'b', type: 'number', default: '12', min: -9, max: 99 },
   ],
   random: () => ({ a: String(rint(1, 20)), b: String(rint(1, 20)) }),
   code: {},
   run: (inp, lang = 'python') => {
-    const a = num(inp.a, 7, -99, 99)
-    const b = num(inp.b, 12, -99, 99)
+    const a = num(inp.a, 7, -9, 99)
+    const b = num(inp.b, 12, -9, 99)
     const yes = a > b
     const tf = lang === 'python' ? (yes ? 'True' : 'False') : lang === 'c' ? (yes ? '1' : '0') : String(yes)
     const say = (q: string, x: string | number, y: string | number) => (lang === 'python' ? `${x} if ${q} else ${y}` : lang === 'rust' ? `if ${q} { ${x} } else { ${y} }` : `${q} ? ${x} : ${y}`)
@@ -210,7 +210,8 @@ export const choose: Algorithm = {
         ? [`Start with one of the two: bigger is b, ${b}.`, `Then ask: is ${a} above ${b}?`, yes ? 'Yes, so bigger changes to a.' : 'No, so nothing changes.', `bigger is ${yes ? a : b}.`]
         : [`Which is bigger, a or b? One line asks and answers.`, `Put the values in: a is ${a}, b is ${b}.`, `Is ${a} above ${b}? ${tf}, so the ${yes ? 'yes' : 'no'} value is picked.`, `What is left is one value: ${yes ? a : b}.`]
     return trace((t) => {
-      const g = t.grid('q', lines.map(() => ['']), { label: 'From a question to a value', rowLabels: labels })
+      // Rust's line is the longest: it has the whole width, and the sentence below says which step it is.
+      const g = t.grid('q', lines.map(() => ['']), { label: 'From a question to a value', rowLabels: lang === 'rust' ? undefined : labels, dense: true })
       ;(['start', 'fill', 'answer', 'pick'] as const).forEach((id, i) => {
         if (id === 'answer') t.ask({ q: 'What will bigger be?', answer: String(yes ? a : b), wrong: [String(yes ? b : a), tf] })
         g.clear()
@@ -240,7 +241,7 @@ export const nested: Algorithm = {
     const ticket = num(inp.ticket, 1, 0, 1)
     const age = num(inp.age, 12, 0, 99)
     return trace((t) => {
-      const T = t.tree('door', { label: 'At the door' })
+      const T = t.tree('door', { label: 'At the door', dense: true })
       const q1 = T.node('ticket?')
       const q2 = T.node('18?')
       const enter = T.node('come in')

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/c'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -40,6 +42,8 @@ int main(void) {
     return 0;
 }
 `,
+    grand: swap(solutions.marks, ['    for (int p = 0', '    int sum = 0;\n    for (int p = 0'], ['        int sum = 0;\n', ''], ['        printf("%d\\n", sum);\n    }\n', '    }\n    printf("%d\\n", sum);\n']),
+    'each-mark': swap(solutions.marks, ['            sum += mark;\n        }\n        printf("%d\\n", sum);\n', '            sum += mark;\n            printf("%d\\n", sum);\n        }\n']),
   },
   add: {
     last: prog`
@@ -121,6 +125,7 @@ int main(void) {
     return 0;
 }
 `,
+    'each-time': swap(solutions.best, ['best = n;\n', 'best = n;\n        printf("%d\\n", best);\n'], ['    }\n    printf("%d\\n", best);\n', '    }\n']),
   },
   highest: {
     own: prog`
@@ -153,6 +158,8 @@ int main(void) {
     return 0;
 }
 `,
+    stuck: swap(solutions.highest, ['n > top', 'n < top']),
+    adds: swap(solutions.highest, ['if (n > top) top = n;', 'top += n;']),
   },
   limit: {
     fifty: prog`
@@ -173,6 +180,7 @@ int main(void) {
     } else {
         printf("%d\n", above(speed, limit));
     }
+    printf("%d\n", limit);
     return 0;
 }
 `,
@@ -193,9 +201,11 @@ int main(void) {
     } else {
         printf("%d\n", above(speed, limit));
     }
+    printf("%d\n", limit);
     return 0;
 }
 `,
+    leaks: swap(solutions.limit, ['int limit = 30', 'limit = 30']),
   },
 }
 export default slips

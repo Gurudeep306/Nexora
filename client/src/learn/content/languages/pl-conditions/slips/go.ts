@@ -138,6 +138,22 @@ func main() {
 	}
 }
 `,
+    late: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var total, count int
+	fmt.Scan(&total, &count)
+	good := total/count >= 40 && count != 0
+	if good {
+		fmt.Println("yes")
+	} else {
+		fmt.Println("no")
+	}
+}
+`,
   },
   left: {
     none: prog`

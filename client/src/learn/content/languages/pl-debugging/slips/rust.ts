@@ -15,14 +15,17 @@ const slips: PackSlips = {
   look: {
     'counts-all': swap(right.look, [' else {\n            run = 0;\n        }', '']),
     'last-row': swap(right.look, ['    best\n}', '    run\n}']),
+    'starts-at-one': swap(right.look, ['else {\n            run = 0;', 'else {\n            run = 1;']),
   },
   halve: {
     tenth: swap(right.halve, ['amount - amount / 10', 'amount / 10']),
     'ten-off': swap(right.halve, ['amount - amount / 10', 'amount - 10']),
+    'over-hundred': swap(right.halve, ['amount >= 100', 'amount > 100']),
   },
   tests: {
     'one-left': swap(right.tests, ['age < 65', 'age >= 18']),
     'other-left': swap(right.tests, ['age < 18', 'age < 17']),
+    'edge-64': swap(right.tests, ['age < 65', 'age < 64']),
   },
 }
 export default slips
