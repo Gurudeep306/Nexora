@@ -615,28 +615,31 @@
        "id": "arrays",
        "title": "Arrays",
        "href": "/courses/dsa/arrays",
-       "pages": 24
+       "pages": 12
       },
       {
        "id": "strings",
        "title": "Strings",
-       "href": "/courses/dsa/strings"
+       "href": "/courses/dsa/strings",
+       "pages": 9
       },
       {
        "id": "math",
        "title": "Math for DSA",
        "href": "/courses/dsa/math",
-       "pages": 16
+       "pages": 14
       },
       {
        "id": "recursion",
        "title": "Recursion",
-       "href": "/courses/dsa/recursion"
+       "href": "/courses/dsa/recursion",
+       "pages": 10
       },
       {
        "id": "bits",
        "title": "Bit manipulation",
-       "href": "/courses/dsa/bits"
+       "href": "/courses/dsa/bits",
+       "pages": 10
       }
      ],
      "at": [
@@ -652,42 +655,50 @@
       {
        "id": "hashing",
        "title": "Hashing",
-       "href": "/courses/dsa/hashing"
+       "href": "/courses/dsa/hashing",
+       "pages": 11
       },
       {
        "id": "prefix-sums",
        "title": "Prefix sums",
-       "href": "/courses/dsa/prefix-sums"
+       "href": "/courses/dsa/prefix-sums",
+       "pages": 9
       },
       {
        "id": "two-pointers",
        "title": "Two pointers",
-       "href": "/courses/dsa/two-pointers"
+       "href": "/courses/dsa/two-pointers",
+       "pages": 9
       },
       {
        "id": "sliding-window",
        "title": "Sliding window",
-       "href": "/courses/dsa/sliding-window"
+       "href": "/courses/dsa/sliding-window",
+       "pages": 8
       },
       {
        "id": "sorting-basic",
        "title": "Elementary sorts",
-       "href": "/courses/dsa/sorting-basic"
+       "href": "/courses/dsa/sorting-basic",
+       "pages": 8
       },
       {
        "id": "sorting-advanced",
        "title": "Merge, quick & counting sort",
-       "href": "/courses/dsa/sorting-advanced"
+       "href": "/courses/dsa/sorting-advanced",
+       "pages": 11
       },
       {
        "id": "binary-search",
        "title": "Binary search",
-       "href": "/courses/dsa/binary-search"
+       "href": "/courses/dsa/binary-search",
+       "pages": 10
       },
       {
        "id": "intervals",
        "title": "Intervals & sweep line",
-       "href": "/courses/dsa/intervals"
+       "href": "/courses/dsa/intervals",
+       "pages": 8
       }
      ],
      "at": [
@@ -704,22 +715,25 @@
        "id": "linked-lists",
        "title": "Linked lists",
        "href": "/courses/dsa/linked-lists",
-       "pages": 13
+       "pages": 14
       },
       {
        "id": "stacks",
        "title": "Stacks",
-       "href": "/courses/dsa/stacks"
+       "href": "/courses/dsa/stacks",
+       "pages": 10
       },
       {
        "id": "queues",
        "title": "Queues & deques",
-       "href": "/courses/dsa/queues"
+       "href": "/courses/dsa/queues",
+       "pages": 9
       },
       {
        "id": "design",
        "title": "Design problems",
-       "href": "/courses/dsa/design"
+       "href": "/courses/dsa/design",
+       "pages": 9
       }
      ],
      "at": [
@@ -735,27 +749,32 @@
       {
        "id": "binary-trees",
        "title": "Binary trees",
-       "href": "/courses/dsa/binary-trees"
+       "href": "/courses/dsa/binary-trees",
+       "pages": 14
       },
       {
        "id": "bst",
        "title": "Binary search trees",
-       "href": "/courses/dsa/bst"
+       "href": "/courses/dsa/bst",
+       "pages": 12
       },
       {
        "id": "heaps",
        "title": "Heaps & priority queues",
-       "href": "/courses/dsa/heaps"
+       "href": "/courses/dsa/heaps",
+       "pages": 11
       },
       {
        "id": "tries",
        "title": "Tries",
-       "href": "/courses/dsa/tries"
+       "href": "/courses/dsa/tries",
+       "pages": 7
       },
       {
        "id": "segment-trees",
        "title": "Segment trees, Fenwick & sparse tables",
-       "href": "/courses/dsa/segment-trees"
+       "href": "/courses/dsa/segment-trees",
+       "pages": 8
       }
      ],
      "at": [
@@ -783,17 +802,20 @@
       {
        "id": "shortest-paths",
        "title": "Shortest paths",
-       "href": "/courses/dsa/shortest-paths"
+       "href": "/courses/dsa/shortest-paths",
+       "pages": 9
       },
       {
        "id": "mst-dsu",
        "title": "MST & union-find",
-       "href": "/courses/dsa/mst-dsu"
+       "href": "/courses/dsa/mst-dsu",
+       "pages": 8
       },
       {
        "id": "advanced-graphs",
        "title": "Advanced graphs",
-       "href": "/courses/dsa/advanced-graphs"
+       "href": "/courses/dsa/advanced-graphs",
+       "pages": 9
       }
      ],
      "at": [
@@ -809,27 +831,32 @@
       {
        "id": "greedy",
        "title": "Greedy algorithms",
-       "href": "/courses/dsa/greedy"
+       "href": "/courses/dsa/greedy",
+       "pages": 9
       },
       {
        "id": "backtracking",
        "title": "Backtracking",
-       "href": "/courses/dsa/backtracking"
+       "href": "/courses/dsa/backtracking",
+       "pages": 10
       },
       {
        "id": "dp-1",
        "title": "Dynamic programming I",
-       "href": "/courses/dsa/dp-1"
+       "href": "/courses/dsa/dp-1",
+       "pages": 10
       },
       {
        "id": "dp-2",
        "title": "Dynamic programming II",
-       "href": "/courses/dsa/dp-2"
+       "href": "/courses/dsa/dp-2",
+       "pages": 9
       },
       {
        "id": "dp-3",
        "title": "Dynamic programming III",
-       "href": "/courses/dsa/dp-3"
+       "href": "/courses/dsa/dp-3",
+       "pages": 11
       }
      ],
      "at": [
@@ -845,17 +872,20 @@
       {
        "id": "string-algorithms",
        "title": "String algorithms",
-       "href": "/courses/dsa/string-algorithms"
+       "href": "/courses/dsa/string-algorithms",
+       "pages": 9
       },
       {
        "id": "advanced-ds",
        "title": "Advanced data structures",
-       "href": "/courses/dsa/advanced-ds"
+       "href": "/courses/dsa/advanced-ds",
+       "pages": 9
       },
       {
        "id": "geometry",
        "title": "Geometry",
-       "href": "/courses/dsa/geometry"
+       "href": "/courses/dsa/geometry",
+       "pages": 8
       }
      ],
      "at": [
@@ -871,12 +901,14 @@
       {
        "id": "interview",
        "title": "Interview playbook",
-       "href": "/courses/dsa/interview"
+       "href": "/courses/dsa/interview",
+       "pages": 9
       },
       {
        "id": "companies",
        "title": "Company rounds",
-       "href": "/courses/dsa/companies"
+       "href": "/courses/dsa/companies",
+       "pages": 8
       }
      ],
      "at": [

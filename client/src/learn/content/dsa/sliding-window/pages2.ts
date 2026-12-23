@@ -1,0 +1,506 @@
+import type { Page } from '../../../types'
+
+/* Sliding window, lessons 4–6 (matching windows, counting windows, window maximum), the cheatsheet and the chapter test. */
+
+export const matchWindow: Page = {
+  id: 'match-window',
+  title: 'Matching windows: anagrams and the minimum window',
+  summary: 'Compare the window’s letter counts with a target’s counts. Keep a number of letters still missing, so each step checks the match in O(1).',
+  minutes: 11,
+  blocks: [
+    {
+      t: 'md',
+      md: `A search box must find every place where the letters of "listen" appear in some order. An anagram has exactly the same letter counts, so slide a window of 6 letters and compare its counts with the word's. The trick is to compare without rescanning the alphabet every step.`,
+    },
+    {
+      t: 'viz',
+      algo: 'sw-anagram',
+      caption: 'need holds the pattern’s counts, have the window’s. Only the letter entering and the letter leaving can change the match. Pause and predict it.',
+      ask: [{ at: 'slide', nth: 2, q: 'sw-q-ana-match' }],
+    },
+    {
+      t: 'md',
+      md: `Two maps and one number:
+
+- **need**: counts of the target, built once.
+- **have**: counts in the window, updated as letters enter and leave.
+- **ok** (or **missing**): how far the window is from covering the target.
+
+A letter entering or leaving changes one count, so it can change ok by at most one. The match test is "ok equals the number of target letters": O(1).`,
+    },
+    {
+      t: 'idea',
+      md: 'Keep a **single number** that says how close the window is to a match, and update it with each count change.',
+      points: ['need: built once', 'have: one change in, one out', 'match test in O(1)'],
+    },
+    {
+      t: 'viz',
+      algo: 'sw-min-window',
+      caption: 'The minimum window: grow until missing reaches 0, then shrink while it stays 0, recording every window.',
+    },
+    {
+      t: 'code',
+      title: 'Smallest window of s containing every letter of t',
+      code: {
+        cpp: `string minWindow(const string& s, const string& t) {
+    int need[128] = {0}, missing = t.size();
+    for (char c : t) need[c]++;
+    int l = 0, bl = 0, bestLen = INT_MAX;
+    for (int r = 0; r < (int)s.size(); r++) {
+        if (need[s[r]]-- > 0) missing--;
+        while (missing == 0) {
+            if (r - l + 1 < bestLen) bestLen = r - l + 1, bl = l;
+            if (++need[s[l++]] > 0) missing++;
+        }
+    }
+    return bestLen == INT_MAX ? "" : s.substr(bl, bestLen);
+}`,
+        java: `static String minWindow(String s, String t) {
+    int[] need = new int[128];
+    int missing = t.length();
+    for (char c : t.toCharArray()) need[c]++;
+    int l = 0, bl = 0, bestLen = Integer.MAX_VALUE;
+    for (int r = 0; r < s.length(); r++) {
+        if (need[s.charAt(r)]-- > 0) missing--;
+        while (missing == 0) {
+            if (r - l + 1 < bestLen) { bestLen = r - l + 1; bl = l; }
+            if (++need[s.charAt(l++)] > 0) missing++;
+        }
+    }
+    return bestLen == Integer.MAX_VALUE ? "" : s.substring(bl, bl + bestLen);
+}`,
+        python: `def min_window(s, t):
+    need = Counter(t)
+    missing, l, best = len(t), 0, (float('inf'), 0)
+    for r, ch in enumerate(s):
+        if need[ch] > 0:
+            missing -= 1
+        need[ch] -= 1
+        while missing == 0:
+            best = min(best, (r - l + 1, l))
+            need[s[l]] += 1
+            if need[s[l]] > 0:
+                missing += 1
+            l += 1
+    size, start = best
+    return '' if size == float('inf') else s[start:start + size]`,
+        js: `function minWindow(s, t) {
+  const need = new Map();
+  for (const c of t) need.set(c, (need.get(c) ?? 0) + 1);
+  let missing = t.length, l = 0, bl = 0, bestLen = Infinity;
+  for (let r = 0; r < s.length; r++) {
+    if ((need.get(s[r]) ?? 0) > 0) missing--;
+    need.set(s[r], (need.get(s[r]) ?? 0) - 1);
+    while (missing === 0) {
+      if (r - l + 1 < bestLen) { bestLen = r - l + 1; bl = l; }
+      need.set(s[l], need.get(s[l]) + 1);
+      if (need.get(s[l]) > 0) missing++;
+      l++;
+    }
+  }
+  return bestLen === Infinity ? '' : s.slice(bl, bl + bestLen);
+}`,
+        c: `int min_window(const char *s, int n, const char *t, int *start) {
+    int need[128] = {0}, missing = strlen(t);
+    for (int i = 0; t[i]; i++) need[(int)t[i]]++;
+    int l = 0, bestLen = n + 1;
+    for (int r = 0; r < n; r++) {
+        if (need[(int)s[r]]-- > 0) missing--;
+        while (missing == 0) {
+            if (r - l + 1 < bestLen) { bestLen = r - l + 1; *start = l; }
+            if (++need[(int)s[l++]] > 0) missing++;
+        }
+    }
+    return bestLen == n + 1 ? 0 : bestLen;
+}`,
+      },
+      note: 'need[c] below 0 means the window has extra copies of c. Only a count going from 0 to 1 when a letter leaves makes it missing again.',
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'Counting missing letters, not missing kinds',
+      md: 'For t = "AAB" the window needs two As. If missing only counts kinds of letters, a window with one A looks complete. Count every copy, or compare each kind’s count with its need.',
+    },
+    { t: 'check', ids: ['sw-q-ana-size', 'sw-q-ana-cost', 'sw-q-mw-trace', 'sw-q-mw-neg', 'sw-q-mw-copies', 'sw-q-mw-order'] },
+    {
+      t: 'deeper',
+      title: 'Permutation checks, and words instead of letters',
+      blocks: [
+        {
+          t: 'md',
+          md: `**Does s contain any permutation of p?** That is the anagram search stopping at the first match: same window, same counts.
+
+**Substring with all words.** If p is a list of words of equal length w, slide windows over w different starting offsets, moving one whole word at a time, with a map from word to count. Each offset is a variable window over words.
+
+**Why the minimum window is O(n + |t|).** Building need costs |t|. After that, r crosses s once and l crosses s at most once, each step O(1).`,
+        },
+      ],
+    },
+  ],
+}
+
+export const countingWindows: Page = {
+  id: 'counting-windows',
+  title: 'Counting windows: at most k, then exactly k',
+  summary: 'To count every valid subarray, add r − l + 1 for each right end. Exactly k is at most k minus at most k − 1.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `Sometimes the question is not the best window but **how many** windows work. Listing all n(n + 1) / 2 subarrays is far too slow for n = 10⁵. The window can count them anyway, a whole batch of subarrays per step.`,
+    },
+    {
+      t: 'viz',
+      algo: 'sw-count-at-most',
+      caption: 'After each shrink, every window ending at r and starting from l to r is valid. Pause and count them.',
+      ask: [{ at: 'count', nth: 3, q: 'sw-q-count-add' }],
+    },
+    {
+      t: 'md',
+      md: `Why r − l + 1? After shrinking, a[l..r] is the **longest** valid window ending at r. The rule is monotone, so every shorter window ending at r, a[l + 1..r] down to a[r..r], is valid too, and anything starting before l is not. That is exactly r − l + 1 windows.
+
+**Exactly k** has no shrink rule: a window with too few can grow into one with too many. But at most k does, so:
+
+exactly(k) = atMost(k) − atMost(k − 1).`,
+    },
+    {
+      t: 'idea',
+      md: 'Each right end adds **r − l + 1** valid windows, and **exactly k = at most k − at most k − 1**.',
+      points: ['count, never list', 'two passes for "exactly"', 'O(n) each'],
+    },
+    {
+      t: 'viz',
+      algo: 'sw-exactly-k',
+      caption: 'Two passes of the same counter, at most k and at most k − 1, then one subtraction.',
+    },
+    {
+      t: 'code',
+      title: 'Subarrays with exactly k distinct values',
+      code: {
+        cpp: `long long atMost(const vector<int>& a, int k) {
+    unordered_map<int, int> cnt;
+    long long count = 0;
+    for (int l = 0, r = 0; r < (int)a.size(); r++) {
+        cnt[a[r]]++;
+        while ((int)cnt.size() > k) {
+            if (--cnt[a[l]] == 0) cnt.erase(a[l]);
+            l++;
+        }
+        count += r - l + 1;
+    }
+    return count;
+}
+long long exactly(const vector<int>& a, int k) { return atMost(a, k) - atMost(a, k - 1); }`,
+        java: `static long atMost(int[] a, int k) {
+    Map<Integer, Integer> cnt = new HashMap<>();
+    long count = 0;
+    for (int l = 0, r = 0; r < a.length; r++) {
+        cnt.merge(a[r], 1, Integer::sum);
+        while (cnt.size() > k) {
+            if (cnt.merge(a[l], -1, Integer::sum) == 0) cnt.remove(a[l]);
+            l++;
+        }
+        count += r - l + 1;
+    }
+    return count;
+}
+static long exactly(int[] a, int k) { return atMost(a, k) - atMost(a, k - 1); }`,
+        python: `def at_most(a, k):
+    cnt, l, count = {}, 0, 0
+    for r, x in enumerate(a):
+        cnt[x] = cnt.get(x, 0) + 1
+        while len(cnt) > k:
+            cnt[a[l]] -= 1
+            if cnt[a[l]] == 0:
+                del cnt[a[l]]
+            l += 1
+        count += r - l + 1
+    return count
+
+def exactly(a, k):
+    return at_most(a, k) - at_most(a, k - 1)`,
+        js: `function atMost(a, k) {
+  const cnt = new Map();
+  let l = 0, count = 0;
+  for (let r = 0; r < a.length; r++) {
+    cnt.set(a[r], (cnt.get(a[r]) ?? 0) + 1);
+    while (cnt.size > k) {
+      cnt.set(a[l], cnt.get(a[l]) - 1);
+      if (cnt.get(a[l]) === 0) cnt.delete(a[l]);
+      l++;
+    }
+    count += r - l + 1;
+  }
+  return count;
+}
+const exactly = (a, k) => atMost(a, k) - atMost(a, k - 1);`,
+        c: `// values in 0..MAXV−1; cnt zeroed before each call
+long long at_most(const int *a, int n, int k, int *cnt) {
+    long long count = 0;
+    int l = 0, distinct = 0;
+    for (int r = 0; r < n; r++) {
+        if (cnt[a[r]]++ == 0) distinct++;
+        while (distinct > k)
+            if (--cnt[a[l++]] == 0) distinct--;
+        count += r - l + 1;
+    }
+    return count;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'Counts overflow 32 bits',
+      md: 'n = 10⁵ allows about 5·10⁹ subarrays, more than a 32-bit int holds. Keep the count in a 64-bit integer in C++, Java and C.',
+    },
+    { t: 'check', ids: ['sw-q-count-why', 'sw-q-count-total', 'sw-q-exact-why', 'sw-q-exact-calc', 'sw-q-count-k0', 'sw-q-count-fill'] },
+    {
+      t: 'deeper',
+      title: 'Products, binary sums and "at least"',
+      blocks: [
+        {
+          t: 'md',
+          md: `**Product less than k.** With positive values the product grows as the window grows, so the same counter works: multiply on the right, divide on the left while the product is ≥ k, add r − l + 1.
+
+**Binary subarrays with sum exactly g.** Values are 0 or 1, so atMost(g) − atMost(g − 1) applies. Prefix sums with a hash map also work, and handle negatives.
+
+**At least k.** Count the complement: atLeast(k) = total − atMost(k − 1), where total = n(n + 1) / 2.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const windowMaximum: Page = {
+  id: 'window-maximum',
+  title: 'Window maximum: the monotonic deque',
+  summary: 'A maximum cannot be updated by removing one value, so keep a deque of candidates whose values decrease. The front is always the window’s maximum.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `A sum can drop the value that leaves. A **maximum** cannot: if the biggest value leaves, which one takes over? Rescanning the window costs O(k) per step. A deque of the values that could still become the maximum does it in O(1) on average.`,
+    },
+    {
+      t: 'viz',
+      algo: 'sw-deque-max',
+      caption: 'Smaller values behind a new one are popped from the back; the front leaves when it falls out of the window. Pause at the first front pop.',
+      ask: [{ at: 'pop-front', nth: 1, q: 'sw-q-dq-front' }],
+    },
+    {
+      t: 'md',
+      md: `For each new index r:
+
+1. **Pop back** while a[back] ≤ a[r]. Those values are older and not bigger, so a[r] outlives them in every future window.
+2. **Push** r at the back.
+3. **Pop front** if the front index is r − k, now outside the window.
+4. **Read** the maximum at the front once r ≥ k − 1.
+
+The deque stores indices, not values, so step 3 can tell when the front has expired.`,
+    },
+    {
+      t: 'idea',
+      md: 'A value with a **bigger value after it** can never be a window maximum again, so throw it away.',
+      points: ['deque values decrease front to back', 'front = maximum', 'each index pushed once, popped once'],
+    },
+    {
+      t: 'code',
+      title: 'Maximum of every window of size k',
+      code: {
+        cpp: `vector<int> windowMax(const vector<int>& a, int k) {
+    deque<int> dq;
+    vector<int> out;
+    for (int r = 0; r < (int)a.size(); r++) {
+        while (!dq.empty() && a[dq.back()] <= a[r]) dq.pop_back();
+        dq.push_back(r);
+        if (dq.front() == r - k) dq.pop_front();
+        if (r >= k - 1) out.push_back(a[dq.front()]);
+    }
+    return out;
+}`,
+        java: `static int[] windowMax(int[] a, int k) {
+    ArrayDeque<Integer> dq = new ArrayDeque<>();
+    int[] out = new int[a.length - k + 1];
+    for (int r = 0; r < a.length; r++) {
+        while (!dq.isEmpty() && a[dq.peekLast()] <= a[r]) dq.pollLast();
+        dq.addLast(r);
+        if (dq.peekFirst() == r - k) dq.pollFirst();
+        if (r >= k - 1) out[r - k + 1] = a[dq.peekFirst()];
+    }
+    return out;
+}`,
+        python: `def window_max(a, k):
+    dq, out = deque(), []
+    for r, x in enumerate(a):
+        while dq and a[dq[-1]] <= x:
+            dq.pop()
+        dq.append(r)
+        if dq[0] == r - k:
+            dq.popleft()
+        if r >= k - 1:
+            out.append(a[dq[0]])
+    return out`,
+        js: `function windowMax(a, k) {
+  const dq = [], out = [];
+  let head = 0;
+  for (let r = 0; r < a.length; r++) {
+    while (dq.length > head && a[dq[dq.length - 1]] <= a[r]) dq.pop();
+    dq.push(r);
+    if (dq[head] === r - k) head++;
+    if (r >= k - 1) out.push(a[dq[head]]);
+  }
+  return out;
+}`,
+        c: `int window_max(const int *a, int n, int k, int *out) {
+    int *dq = malloc(sizeof(int) * n), h = 0, t = 0, m = 0;
+    for (int r = 0; r < n; r++) {
+        while (t > h && a[dq[t - 1]] <= a[r]) t--;
+        dq[t++] = r;
+        if (dq[h] == r - k) h++;
+        if (r >= k - 1) out[m++] = a[dq[h]];
+    }
+    free(dq);
+    return m;
+}`,
+      },
+      note: 'In JavaScript, shift() on an array is O(n); a moving head index keeps the front pop O(1).',
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'Storing values instead of indices',
+      md: 'With values alone you cannot tell whether the front has left the window, and equal values become ambiguous. Store indices and read a[i] when you need the value.',
+    },
+    { t: 'check', ids: ['sw-q-dq-why-pop', 'sw-q-dq-order', 'sw-q-dq-cost', 'sw-q-dq-trace', 'sw-q-dq-min', 'sw-q-dq-heap'] },
+    {
+      t: 'deeper',
+      title: 'Minimums, heaps and the deque on prefix sums',
+      blocks: [
+        {
+          t: 'md',
+          md: `**Window minimum.** Flip the comparison: pop back while a[back] ≥ a[r]. The deque then increases from front to back.
+
+**A heap also works**, in O(n log n): push (value, index) and pop the top while its index is outside the window. The deque is faster and simpler once you trust it.
+
+**Shortest subarray with sum ≥ S, negatives allowed.** Keep a deque of prefix-sum indices with increasing values. For each j, pop the front while P[j] − P[front] ≥ S (recording lengths), and pop the back while P[back] ≥ P[j]. O(n) where the plain window fails.
+
+**Max − min ≤ limit.** Two deques, one for the maximum and one for the minimum, inside a variable window: shrink while max − min exceeds the limit.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const cheatsheet: Page = {
+  id: 'cheatsheet',
+  title: 'Cheatsheet: sliding window',
+  summary: 'Every window pattern on one page: what the window keeps, when it shrinks, and what it costs.',
+  minutes: 5,
+  blocks: [
+    {
+      t: 'md',
+      md: `| The problem says | Window |
+|---|---|
+| every block of exactly k | **fixed**: add a[r], drop a[r − k] |
+| longest with a rule | **grow**, shrink while invalid |
+| shortest reaching a goal | **grow**, shrink while still valid |
+| distinct values, repeats | **map** of counts, delete at 0 |
+| anagram, contains all of t | **need / have** with one counter |
+| count subarrays | add **r − l + 1** per r |
+| exactly k | **atMost(k) − atMost(k − 1)** |
+| max or min of each window | **monotonic deque** of indices |`,
+    },
+    {
+      t: 'complexity',
+      title: 'Costs',
+      rows: [
+        { op: 'fixed window (sum, count)', time: 'O(n)', space: 'O(1)' },
+        { op: 'variable window', time: 'O(n)', space: 'O(1)', note: 'each index in once, out once' },
+        { op: 'window with a map', time: 'O(n)', space: 'O(distinct values)' },
+        { op: 'anagrams, minimum window', time: 'O(n + m)', space: 'O(alphabet)' },
+        { op: 'count windows, exactly k', time: 'O(n)', space: 'as above', note: 'two passes for exactly' },
+        { op: 'window maximum (deque)', time: 'O(n)', space: 'O(k)' },
+      ],
+    },
+    {
+      t: 'code',
+      title: 'The variable-window skeleton',
+      code: {
+        cpp: `int l = 0;
+for (int r = 0; r < n; r++) {
+    add(a[r]);
+    while (!valid()) remove(a[l++]);
+    best = max(best, r - l + 1);      // longest; count += r - l + 1 to count
+}`,
+        java: `int l = 0;
+for (int r = 0; r < n; r++) {
+    add(a[r]);
+    while (!valid()) remove(a[l++]);
+    best = Math.max(best, r - l + 1);
+}`,
+        python: `l = 0
+for r in range(n):
+    add(a[r])
+    while not valid():
+        remove(a[l]); l += 1
+    best = max(best, r - l + 1)       # longest; count += r - l + 1 to count`,
+        js: `let l = 0;
+for (let r = 0; r < n; r++) {
+  add(a[r]);
+  while (!valid()) remove(a[l++]);
+  best = Math.max(best, r - l + 1);
+}`,
+        c: `int l = 0;
+for (int r = 0; r < n; r++) {
+    add(a[r]);
+    while (!valid()) remove(a[l++]);
+    if (r - l + 1 > best) best = r - l + 1;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'The five bugs',
+      md: '1. A window on sums with negative numbers. 2. best starting at 0 when every window can be negative. 3. Keys left in the map at count 0. 4. 32-bit counts of subarrays. 5. Values in the deque instead of indices.',
+    },
+  ],
+}
+
+export const chapterTest: Page = {
+  id: 'chapter-test',
+  title: 'Chapter test: sliding window',
+  summary: 'Twenty questions across the whole chapter. Answer without looking back, then read every explanation.',
+  minutes: 20,
+  blocks: [
+    { t: 'md', md: 'Twenty questions from every lesson of the chapter, mixed. Aim for 16 or more before moving on to sorting.' },
+    {
+      t: 'check',
+      title: 'Chapter test',
+      ids: [
+        'sw-t-fixed-sum',
+        'sw-t-fixed-cost',
+        'sw-t-ring',
+        'sw-t-minlen',
+        'sw-t-flips',
+        'sw-t-monotone',
+        'sw-t-negative',
+        'sw-t-norep',
+        'sw-t-kdistinct',
+        'sw-t-replace',
+        'sw-t-anagram',
+        'sw-t-minwindow',
+        'sw-t-count',
+        'sw-t-exactly',
+        'sw-t-deque-trace',
+        'sw-t-deque-cost',
+        'sw-t-skeleton',
+        'sw-t-order',
+        'sw-t-match',
+        'sw-t-which',
+      ],
+    },
+  ],
+}

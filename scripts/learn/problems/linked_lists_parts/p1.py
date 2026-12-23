@@ -129,7 +129,7 @@ add('ll-c-op-sim', 'A sequence of splices', _Q1_T, 'why-linked-lists', 800,
     ["1\npush_front 7\n", "4\npush_back 1\npop_front\npush_back 2\npop_back\n",
      "6\npush_front 3\npush_front 2\npush_front 1\nerase 1\nerase 1\nerase 0\n"],
     lambda: _q1_gen_ops(_q1_r.randint(1, 40)), n_rand=6,
-    large=lambda: _q1_gen_ops(15000, ends_only=True, small_vals=True))
+    large=lambda: _q1_gen_ops(15000, ends_only=True, small_vals=True), viz='ll-insert-delete')
 
 
 # ═══════════════════════════ singly-linked ═══════════════════════════
@@ -160,7 +160,7 @@ add('ll-c-bin-to-int', 'Binary number in a list', _Q1_T, 'singly-linked', 800,
     _q1_sol_bin_to_int,
     [_q1_list_input(3, [1, 0, 1]), _q1_list_input(4, [0, 0, 0, 0]), _q1_list_input(5, [1, 0, 0, 1, 0])],
     [_q1_list_input(1, [0]), _q1_list_input(1, [1]), _q1_list_input(60, [1] * 60), _q1_list_input(60, [1] + [0] * 59)],
-    lambda: (lambda n: _q1_list_input(n, [_q1_r.randint(0, 1) for _ in range(n)]))(_q1_r.randint(1, 60)), n_rand=6)
+    lambda: (lambda n: _q1_list_input(n, [_q1_r.randint(0, 1) for _ in range(n)]))(_q1_r.randint(1, 60)), n_rand=6, viz='ll-bin-to-int')
 
 
 def _q1_sol_delete_node(s):
@@ -187,7 +187,7 @@ add('ll-c-delete-node', 'Delete with no way back', _Q1_T, 'singly-linked', 1200,
     ["5 1\n4 5 1 9 3\n", "4 0\n1 2 3 4\n"],
     ["3 1\n7 7 7\n", "2 0\n5 6\n"],
     lambda: (lambda n: (lambda i: _q1_list_input(n, [_q1_r.randint(-1000, 1000) for _ in range(n)], i))(
-        _q1_r.randint(0, n - 2)))(_q1_r.randint(2, 60)), n_rand=6)
+        _q1_r.randint(0, n - 2)))(_q1_r.randint(2, 60)), n_rand=6, viz='ll-delete-node')
 
 
 def _q1_sol_design_list(s):
@@ -259,7 +259,7 @@ add('ll-c-design-list', 'Design a linked list', _Q1_T, 'singly-linked', 1300,
     _q1_sol_design_list,
     ["8\naddAtHead 1\naddAtTail 3\naddAtIndex 1 2\nget 1\nget 5\ndeleteAtIndex 1\nget 1\nget -1\n"],
     ["1\nget 0\n", "5\ndeleteAtIndex 0\naddAtIndex 5 1\nget 0\naddAtIndex -1 4\nget 0\n"],
-    lambda: _q1_gen_design(_q1_r.randint(1, 30)), n_rand=6)
+    lambda: _q1_gen_design(_q1_r.randint(1, 30)), n_rand=6, viz='ll-insert-delete')
 
 
 # ═══════════════════════════ dummy head ═══════════════════════════
@@ -284,7 +284,7 @@ add('ll-c-remove-val', 'Remove every x', _Q1_T, 'dummy-head', 900,
     ["7 6\n1 2 6 3 4 5 6\n", "3 1\n1 1 1\n", "0 5\n\n"],
     ["1 1\n1\n", "4 2\n2 2 2 2\n", "5 0\n0 1 0 2 0\n"],
     lambda: (lambda n, x: _q1_list_input(n, [_q1_r.choice([x, _q1_r.randint(-20, 20)]) for _ in range(n)], x))(
-        _q1_r.randint(0, 40), _q1_r.randint(-20, 20)), n_rand=6)
+        _q1_r.randint(0, 40), _q1_r.randint(-20, 20)), n_rand=6, viz='ll-delete-value')
 
 
 def _q1_sol_insert_sorted(s):
@@ -311,7 +311,7 @@ add('ll-c-insert-sorted', 'Insert into a sorted list', _Q1_T, 'dummy-head', 1000
     ["5 4\n1 2 3 5 8\n", "0 7\n\n", "3 0\n0 0 0\n"],
     ["4 -5\n-3 0 2 9\n", "4 100\n-3 0 2 9\n", "1 5\n5\n"],
     lambda: (lambda n, x: _q1_list_input(n, sorted(_q1_r.randint(-50, 50) for _ in range(n)), x))(
-        _q1_r.randint(0, 30), _q1_r.randint(-50, 50)), n_rand=6)
+        _q1_r.randint(0, 30), _q1_r.randint(-50, 50)), n_rand=6, viz='ll-sorted-insert')
 
 
 def _q1_sol_remove_dups2(s):
@@ -346,7 +346,7 @@ add('ll-c-remove-dups-II', 'Delete every value that repeats', _Q1_T, 'dummy-head
     _q1_sol_remove_dups2,
     ["6\n1 2 2 3 3 4\n", "5\n1 1 1 2 3\n", "0\n\n"],
     ["3\n2 2 2\n", "1\n5\n", "8\n1 1 2 2 3 3 4 4\n"],
-    lambda: _q1_list_input(_q1_r.randint(0, 40), sorted(_q1_r.randint(-30, 30) for _ in range(40))), n_rand=6)
+    lambda: _q1_list_input(_q1_r.randint(0, 40), sorted(_q1_r.randint(-30, 30) for _ in range(40))), n_rand=6, viz='ll-dedup-sorted')
 
 
 def _q1_sol_zero_sum(s):
@@ -403,7 +403,7 @@ add('ll-c-remove-zero-sum', 'Erase consecutive runs summing to zero', _Q1_T, 'du
     ["5\n5 2 -3 -3 1\n", "4\n1 2 -3 3\n", "5\n1 2 3 -3 -2\n"],
     ["0\n\n", "3\n0 0 0\n", "2\n1 -1\n", "6\n3 1 -1 -3 2 -2\n"],
     lambda: _q1_list_input(_q1_r.randint(0, 30), [_q1_r.randint(-9, 9) for _ in range(30)]), n_rand=6,
-    large=lambda: _q1_list_input(20000, [_q1_r.randint(-1000, 1000) for _ in range(20000)]))
+    large=lambda: _q1_list_input(20000, [_q1_r.randint(-1000, 1000) for _ in range(20000)]), viz='ll-zero-sum')
 
 
 # ═══════════════════════════ doubly & circular ═══════════════════════════
@@ -451,7 +451,7 @@ add('ll-c-josephus', 'Josephus ring', _Q1_T, 'doubly-circular', 1300,
     ["1\n1 1\n", "4\n1 7\n2 1000000000\n3 1\n40 1\n"],
     lambda: f"{_q1_r.randint(1, 5)}\n" + '\n'.join(
         f"{_q1_r.randint(1, 300)} {_q1_r.randint(1, 10**9)}" for _ in range(5)) + '\n', n_rand=5,
-    large=lambda: "5\n" + '\n'.join(f"100000 {_q1_r.randint(1, 10**9)}" for _ in range(5)) + '\n')
+    large=lambda: "5\n" + '\n'.join(f"100000 {_q1_r.randint(1, 10**9)}" for _ in range(5)) + '\n', viz='ll-josephus')
 
 
 def _q1_sol_josephus_k2(s):
@@ -493,7 +493,7 @@ add('ll-c-josephus-k2', 'Josephus with k = 2, n up to 10^18', _Q1_T, 'doubly-cir
     _q1_sol_josephus_k2,
     ["4\n10\n7\n1\n8\n"],
     ["2\n2\n3\n", "3\n1000000000000000000\n999999999999999999\n576460752303423488\n"],
-    lambda: f"{_q1_r.randint(1, 8)}\n" + '\n'.join(str(_q1_r.randint(1, 10**18)) for _ in range(8)) + '\n', n_rand=5)
+    lambda: f"{_q1_r.randint(1, 8)}\n" + '\n'.join(str(_q1_r.randint(1, 10**18)) for _ in range(8)) + '\n', n_rand=5, viz='ll-josephus', viz_input={'n': '10', 'k': '2'})
 
 
 def _q1_sol_insert_circular(s):
@@ -571,7 +571,7 @@ add('ll-c-insert-circular', 'Insert into a sorted circular list', _Q1_T, 'doubly
     ["2 9\n1 3\n", "2 -9\n1 3\n", "4 3\n3 3 3 3\n", "1 5\n5\n", "1 4\n5\n"],
     _q1_gen_circular_ring, n_rand=6,
     large=lambda: (lambda n: (lambda vals: (lambda r: _q1_list_input(n, vals[r:] + vals[:r], _q1_r.randint(0, 9)))(
-        _q1_r.randint(0, n - 1)))(sorted(_q1_r.randint(0, 9) for _ in range(n))))(20000))
+        _q1_r.randint(0, n - 1)))(sorted(_q1_r.randint(0, 9) for _ in range(n))))(20000), viz='ll-circular-build')
 
 
 def _q1_sol_browser(s):
@@ -631,7 +631,7 @@ add('ll-c-browser-history', 'Browser history', _Q1_T, 'doubly-circular', 1300,
     _q1_sol_browser,
     ["home\n9\nvisit a\nvisit b\nback 1\nvisit c\nforward 2\nback 2\nback 1\nforward 1\nvisit d\n"],
     ["home\n2\nback 5\nforward 5\n", "home\n3\nvisit a\nback 1\nforward 1\n"],
-    lambda: _q1_gen_browser(_q1_r.randint(1, 40)), n_rand=6)
+    lambda: _q1_gen_browser(_q1_r.randint(1, 40)), n_rand=6, viz='ll-doubly-ops')
 
 
 def _q1_sol_lru(s):
@@ -680,4 +680,4 @@ add('ll-c-lru', 'LRU cache', _Q1_T, 'doubly-circular', 1700,
     _q1_sol_lru,
     ["2\n9\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4\n"],
     ["1\n5\nput 1 1\nput 1 2\nget 1\nput 2 3\nget 1\n", "3\n2\nget 5\nput 5 7\n"],
-    lambda: _q1_gen_lru(_q1_r.randint(1, 40), _q1_r.randint(1, 5)), n_rand=6)
+    lambda: _q1_gen_lru(_q1_r.randint(1, 40), _q1_r.randint(1, 5)), n_rand=6, viz='ll-doubly-ops')

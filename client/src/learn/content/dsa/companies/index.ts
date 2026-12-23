@@ -1,10 +1,16 @@
 import { assembleTopic } from '../../assemble'
+import { algorithms } from './algorithms'
+import { serviceTests, serviceArraysStrings, productOa } from './pages1'
+import { onsiteRounds, revisionPlan, fullMocks, cheatsheet, chapterTest } from './pages2'
+import { questions } from './questions'
+import { codeQuestions } from './problems'
 
-// Placeholder until this chapter is written — see docs/dsa/PLAN.md and docs/dsa/LESSON-FORMAT.md.
 export default assembleTopic({
   id: 'companies',
   title: 'Company rounds',
   blurb: 'Service-based online tests, product-based online assessments, onsite-style rounds, a 30-day revision plan, and full mock tests.',
-  pages: [],
-  questions: [],
+  pages: [serviceTests, serviceArraysStrings, productOa, onsiteRounds, revisionPlan, fullMocks, cheatsheet, chapterTest],
+  questions,
+  codeQuestions,
+  algorithms,
 })
