@@ -67,7 +67,8 @@ export function ArrowStage({ machine, frames, view, label }: { machine: Machine;
           })}
         </svg>
       )}
-      <ul className="rx-sums">
+      {/* Room for the step with the most sums, so the page under the figure never moves. */}
+      <ul className="rx-sums" style={{ minHeight: Math.max(1, ...frames.map((f) => (f.view.k === 'arrows' ? f.view.sums.length : 0))) * 28 - 2 }}>
         {view.sums.map((s) => {
           const [way, expr] = s.split(': ')
           return (

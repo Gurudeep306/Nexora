@@ -167,7 +167,7 @@ function CutFigure({ spec }: { spec: Of<'cut'> }) {
   const [word, setWord] = useState(spec.tries[0])
   const [draft, setDraft] = useState('')
   const [error, setError] = useState('')
-  // The figure plays by itself only after the reader has asked for something.
+  // The reader asked for this run: it plays at once, even where figures do not start by themselves (../inView.ts).
   const [asked, setAsked] = useState(false)
   const id = useId()
   const frames = useMemo(() => cutFrames(word, pieces), [word, pieces])
