@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "registers/label",
+  "title": "The label of each part",
+  "hint": "The number under a node is the registers it needs. Try your own expression.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "(a + b) * (c - d)",
+      "a - (b + c) / 3",
+      "a + b * c"
+    ]
+  }
+}

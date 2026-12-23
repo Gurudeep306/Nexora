@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "lexer/fortran",
+  "title": "Words that are not reserved",
+  "data": {
+    "tries": [
+      "IF = THEN + 1",
+      "END = 4.0"
+    ]
+  }
+}

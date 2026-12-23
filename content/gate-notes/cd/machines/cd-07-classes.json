@@ -1,0 +1,35 @@
+{
+  "kind": "compiler",
+  "view": "attributes/classes",
+  "title": "S, L, both or neither?",
+  "hint": "A red arrow brings a value that is not ready yet.",
+  "rest": "last",
+  "data": {
+    "schemes": [
+      {
+        "name": "only upwards",
+        "lines": [
+          "E → E1 T { E.val = E1.val + T.val }"
+        ]
+      },
+      {
+        "name": "from the left",
+        "lines": [
+          "A → P Q { P.i = A.i; Q.i = P.s; A.s = Q.s }"
+        ]
+      },
+      {
+        "name": "from the right",
+        "lines": [
+          "A → P Q { P.i = Q.s; A.s = P.s }"
+        ]
+      },
+      {
+        "name": "from the parent’s result",
+        "lines": [
+          "A → P Q { A.s = P.s; Q.i = A.s }"
+        ]
+      }
+    ]
+  }
+}

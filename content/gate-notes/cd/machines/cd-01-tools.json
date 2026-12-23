@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/match",
+  "title": "Tools and their grammars",
+  "data": {
+    "left": [
+      "Lex",
+      "Yacc",
+      "Recursive descent"
+    ],
+    "claims": {
+      "A": [
+        "Regular expressions",
+        "LL(1) grammar",
+        "LALR(1) grammar"
+      ],
+      "B": [
+        "Regular expressions",
+        "LALR(1) grammar",
+        "LL(1) grammar"
+      ]
+    },
+    "heads": [
+      "Tool",
+      "Takes"
+    ]
+  }
+}

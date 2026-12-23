@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/tables",
+ "title": "A minus with an empty field",
+ "hint": "A unary operator leaves the second argument empty.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "x = -b * c"
+  ],
+  "form": "quads"
+ }
+}

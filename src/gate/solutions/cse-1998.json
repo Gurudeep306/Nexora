@@ -1467,7 +1467,8 @@
           "reason": "The compiler is an ordinary program loaded on demand."
         }
       ],
-      "verification": "Classic resident-monitor design keeps the loader (with the job-sequencing control) permanently in memory."
+      "verification": "Classic resident-monitor design keeps the loader (with the job-sequencing control) permanently in memory.",
+      "shortcut": "Each of the others is a program that must first be brought into memory. The loader brings them, so it must be there already: C.\n\n- **Works when:** one program is needed before every other one can start.\n- **Fails when:** the question asks what must be in memory while a program is **translated**. Then it is the compiler or the assembler."
     },
     "cse-1998-a-26": {
       "approach": "Use the known power hierarchy of LR parsers: $\\text{LR}(0)\\subset\\text{SLR}(1)\\subset\\text{LALR}(1)\\subset\\text{CLR}(1)$.",
@@ -1523,7 +1524,8 @@
       "pitfalls": [
         "LALR and SLR have the same number of states as LR(0), but LALR is still more powerful because of its lookaheads."
       ],
-      "verification": "Standard grammar $S\\to aAd\\mid bBd\\mid aBe\\mid bAe,\\;A\\to c,\\;B\\to c$ is CLR(1) but not LALR(1)."
+      "verification": "Standard grammar $S\\to aAd\\mid bBd\\mid aBe\\mid bAe,\\;A\\to c,\\;B\\to c$ is CLR(1) but not LALR(1).",
+      "shortcut": "Read “more powerful” as “knows better when to reduce”: FOLLOW, then united lookaheads, then exact ones. So SLR < LALR < canonical LR, and only C keeps this order.\n\n- **Works when:** power means the set of grammars a method takes.\n- **Fails when:** the question counts states of the parser. There SLR and LALR are equal, and D's “the same” would be half right."
     },
     "cse-1998-a-27": {
       "approach": "Type checking is a semantic check implemented by semantic actions attached to grammar rules, i.e. during syntax-directed translation.",
@@ -1575,6 +1577,7 @@
           "reason": "Optimisation runs after the program is known to be type-correct."
         }
       ],
+      "shortcut": "Types are attributes, and attributes belong to grammar rules. So type checking runs in the semantic rules, during syntax-directed translation: C.\n\n- **Works when:** the check needs the type of an expression.\n- **Fails when:** the check is about form, such as a missing bracket. That is syntax analysis, B.",
       "verification": "Dragon book presents type checkers as syntax-directed definitions/translation schemes."
     },
     "cse-1998-a-28": {
@@ -3027,6 +3030,7 @@
           "reason": "An activation tree models call history; it is not a runtime lookup structure."
         }
       ],
+      "shortcut": "“Array of pointers to activation records” is the definition of a **display**. An activation tree holds calls, not pointers, and has no use at run time.\n\n- **Works when:** the question describes the structure itself.\n- **Fails when:** it describes a pointer **inside** each record that leads to the surrounding procedure. That is the access link.",
       "verification": "Standard definition (Aho–Sethi–Ullman, run-time environments)."
     },
     "cse-1998-a-51": {
@@ -3614,9 +3618,11 @@
       },
       "pitfalls": [
         "Only removing $A \\to Ac$ and leaving $A \\to Sd$: $A \\Rightarrow Sd \\Rightarrow Aad$ is still left recursive.",
-        "Forgetting the $\\epsilon$ alternative of $A$, which becomes $A \\to A'$."
+        "Forgetting the $\\epsilon$ alternative of $A$, which becomes $A \\to A'$.",
+        "“Minimum number of rules”: the usual method gives 7 rules, and this is the accepted answer. A shorter equivalent grammar exists: $S \\to b \\mid bdT \\mid T$, $T \\to cT \\mid adT \\mid a$ has 6."
       ],
-      "verification": "Both grammars give $A = (bd\\mid\\epsilon)(c\\mid ad)^*$ and $S = Aa \\mid b$."
+      "verification": "Both grammars give $A = (bd\\mid\\epsilon)(c\\mid ad)^*$ and $S = Aa \\mid b$.",
+      "shortcut": "Cut the loop at A only. Put S into `S d`: tails `c` and `a d`, ends `b d` and ε. So `A → b d A' | A'`, `A' → c A' | a d A' | ε`: 7 rules in all.\n\n- **Works when:** you use the usual method, which is what the key does.\n- **Fails when:** “minimum” is taken literally. `S → b | b d T | T`, `T → c T | a d T | a` makes the same strings with 6 rules."
     },
     "cse-1998-a-59-a": {
       "approach": "Join the three relations so that the parlor matches (FREQUENTS–SERVES) and both the student and the ice-cream match (SERVES–LIKES, FREQUENTS–LIKES); project the student with DISTINCT.",
@@ -4732,7 +4738,8 @@
       "pitfalls": [
         "Placing log before its argument (prefix style) — in postfix the unary operator follows its operand."
       ],
-      "verification": "Evaluating the postfix with a stack: push 3, x, 1; + → x+1; log → log(x+1); * → 3·log(x+1); push a, 2; / → a/2; − → original expression."
+      "verification": "Evaluating the postfix with a stack: push 3, x, 1; + → x+1; log → log(x+1); * → 3·log(x+1); push a, 2; / → a/2; − → original expression.",
+      "shortcut": "Write the operands in order: 3, x, 1, a, 2. Now put each operator directly after its last operand: `+` after 1, then `log`, then `*`; `/` after 2, then `-`. The result is `3 x 1 + log * a 2 / -`.\n\n- **Works when:** every operator goes in as soon as its operands are complete.\n- **Fails when:** `log` is given two operands. In `3 x 1 + log *` it takes only the sum, and the 3 waits for the `*`."
     },
     "cse-1998-b-72": {
       "approach": "Last postorder element is the root; split the inorder sequence around it and recurse on each side with the matching postorder segment.",
@@ -4977,7 +4984,8 @@
       "pitfalls": [
         "Putting Y → ε under semi — it goes under FOLLOW(Y) = {end}."
       ],
-      "verification": "Parsed \"begin d semi s semi s end\": Program → begin d semi X end; X → sY; Y → semi s Y; Y → ε on end ✓."
+      "verification": "Parsed \"begin d semi s semi s end\": Program → begin d semi X end; X → sY; Y → semi s Y; Y → ε on end ✓.",
+      "shortcut": "Every right side but ε begins with a token, and all these tokens differ inside a row. So copy each rule under its first token. For `Y → ε` ask what stands after X: `end`. Five cells, done.\n\n- **Works when:** each right side begins with a token.\n- **Fails when:** a right side begins with a variable. Then its FIRST set may fill several columns."
     },
     "cse-1998-b-75": {
       "approach": "Synthesise for each L both its integer value and its length; the fractional part is $\\text{L2.val} / 2^{\\text{L2.len}}$.",
@@ -5004,6 +5012,7 @@
         "value": "S→L1.L2 {S.val = L1.val + L2.val/$2^{\\text{L2.len}}$}; S→L {S.val = L.val}; L→L1B {L.val = 2L1.val + B.val; L.len = L1.len + 1}; L→B {L.val = B.val; L.len = 1}; B→0 {B.val = 0}; B→1 {B.val = 1}",
         "matchesKey": true
       },
+      "shortcut": "“Only synthesized” means that L cannot be told on which side of the point it is. So L gives two answers, **val** and **len**, and `S → L.L` uses $val/2^{len}$ for the second list.\n\n- **Works when:** the same variable makes both parts.\n- **Fails when:** inherited attributes are allowed. Then a weight can be handed down, and len is not needed.",
       "pitfalls": [
         "Using an inherited position/weight attribute for the fraction — the question demands synthesized attributes only, hence the length attribute."
       ],

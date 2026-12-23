@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "ll/run",
+  "title": "The stack after two matches",
+  "data": {
+    "rules": [
+      "S → a S b | c"
+    ],
+    "tries": [
+      "a a c b b"
+    ],
+    "tree": false
+  }
+}

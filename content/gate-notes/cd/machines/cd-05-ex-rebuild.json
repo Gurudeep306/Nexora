@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/backwards",
+  "title": "From the rule list to the string",
+  "data": {"rules": ["S → A B", "A → a A | b", "B → c"], "tries": ["a b c"]}
+}

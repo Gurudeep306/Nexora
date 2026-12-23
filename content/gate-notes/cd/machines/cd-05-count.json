@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/count",
+  "title": "One tick for every inner node",
+  "hint": "Every inner node is a variable, and each one costs one reduction.",
+  "data": {"cases": [{"name": "Two symbols each", "rules": ["S → S a | a a"], "word": "a a a a"}, {"name": "Three symbols each", "rules": ["S → a S b | a c b"], "word": "a a c b b"}, {"name": "Unit rules", "rules": ["S → S A | A", "A → a"], "word": "a a a a"}, {"name": "An ε-rule", "rules": ["S → a S | ε"], "word": "a a a a"}]}
+}

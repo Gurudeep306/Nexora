@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "A chain of calls, no chain of access links",
+  "data": {
+    "focus": "calls",
+    "links": [
+      "control",
+      "access"
+    ],
+    "fixed": true,
+    "program": [
+      "void main() {",
+      "  int x = 5;",
+      "  void p(n) {",
+      "    if (n == 0) print(x);",
+      "    else p(n - 1);",
+      "  }",
+      "  p(2);",
+      "}"
+    ]
+  }
+}

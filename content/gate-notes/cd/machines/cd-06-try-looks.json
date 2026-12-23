@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "lr/looks",
+  "title": "Write the lookaheads",
+  "data": {
+    "rules": [
+      "S → L = R | R",
+      "L → * R | id",
+      "R → L"
+    ],
+    "read": "*"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "lr/count",
+  "title": "Nothing to unite",
+  "data": {
+    "grammars": [
+      {
+        "name": "Right recursion",
+        "rules": [
+          "S → aS | b"
+        ]
+      }
+    ]
+  }
+}

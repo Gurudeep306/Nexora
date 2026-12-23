@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The value climbs to the root",
+  "hint": "# multiplies and & subtracts here. Look which of them is lower in the tree.",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "E → E1 # T { E.val = E1.val * T.val }",
+      "E → T { E.val = T.val }",
+      "T → T1 & F { T.val = T1.val - F.val }",
+      "T → F { T.val = F.val }",
+      "F → num { F.val = num.val }"
+    ],
+    "tries": [
+      "3 # 9 & 4",
+      "9 & 4 # 3",
+      "9 & 4 & 2"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

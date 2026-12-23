@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/parse",
+  "title": "A handle with nothing in it",
+  "data": {"rules": ["S → A b", "A → a A | ε"], "tries": ["a a b"]}
+}

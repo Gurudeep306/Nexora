@@ -1,0 +1,105 @@
+{
+  "kind": "compiler",
+  "view": "ll/family",
+  "title": "True or false?",
+  "hint": "One grammar that breaks a claim is enough. No list of examples proves one.",
+  "data": {
+    "claims": [
+      {
+        "name": "No left recursion and factored: LL(1)",
+        "if": [
+          "both"
+        ],
+        "then": "ll1",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "S → A a",
+            [
+              "S → A a",
+              "A → a b | ε"
+            ]
+          ]
+        ],
+        "why": "Both are needed, and together they are still not enough. A choice that vanishes can clash with FOLLOW."
+      },
+      {
+        "name": "Regular: LL(1)",
+        "if": [
+          "regular"
+        ],
+        "then": "ll1",
+        "grammars": [
+          [
+            "a S | b",
+            [
+              "S → a S | b"
+            ]
+          ],
+          [
+            "a S | a",
+            [
+              "S → a S | a"
+            ]
+          ]
+        ],
+        "why": "The grammar matters, not the language: S → a R, R → S | ε makes the same strings and is LL(1)."
+      },
+      {
+        "name": "LL(1): only one tree",
+        "if": [
+          "ll1"
+        ],
+        "then": "one",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "a S | b",
+            [
+              "S → a S | b"
+            ]
+          ],
+          [
+            "a S a | b",
+            [
+              "S → a S a | b"
+            ]
+          ]
+        ],
+        "why": "One token fixes every rule, so there is only one leftmost derivation. The proof is in the lesson."
+      },
+      {
+        "name": "Only one tree: LL(1)",
+        "if": [
+          "one"
+        ],
+        "then": "ll1",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "S a | b",
+            [
+              "S → S a | b"
+            ]
+          ]
+        ],
+        "why": "Left recursion can give one tree for every string and still fail LL(1)."
+      }
+    ]
+  }
+}

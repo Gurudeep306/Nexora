@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "C copies the addresses",
+  "data": {
+    "focus": "passing",
+    "fixed": true,
+    "program": [
+      "void swap(p, q) {",
+      "  int t = *p;",
+      "  *p = *q;",
+      "  *q = t;",
+      "}",
+      "void main() {",
+      "  int a = 3;",
+      "  int b = 8;",
+      "  swap(&a, &b);",
+      "  print(a, b);",
+      "}"
+    ]
+  }
+}

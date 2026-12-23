@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "lr/merge",
+  "title": "Lay two sets over each other",
+  "hint": "One row for each item. The last column is the merged set.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Crossed ends",
+        "rules": [
+          "S → aAd | bBd | aBe | bAe",
+          "A → c",
+          "B → c"
+        ]
+      },
+      {
+        "name": "Two blocks",
+        "rules": [
+          "S → CC",
+          "C → cC | d"
+        ]
+      }
+    ]
+  }
+}

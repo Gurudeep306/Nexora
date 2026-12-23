@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "scope/pair",
+  "title": "A parameter and a global",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "int g = 1;",
+          "void f(x) {",
+          "  x = x + 1;",
+          "  g = g * 3;",
+          "  x = x + g;",
+          "}",
+          "void main() {",
+          "  f(g);",
+          "  print(g);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

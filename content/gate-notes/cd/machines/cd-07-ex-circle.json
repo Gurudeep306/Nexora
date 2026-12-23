@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "attributes/depend",
+  "title": "Two rules that wait for each other",
+  "data": {
+    "scheme": [
+      "S → A { A.i = A.s + 1; S.s = A.s }",
+      "A → a { A.s = A.i + 1 }"
+    ],
+    "tries": [
+      "a"
+    ]
+  }
+}

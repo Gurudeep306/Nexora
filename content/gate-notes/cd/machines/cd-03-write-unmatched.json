@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "repair/write",
+  "title": "Finish the repair",
+  "data": {
+    "ask": "M makes statements in which every if has its else. Write U: statements in which at least one if has none.",
+    "clue": "Either the first if has no else, or it has one and the open if stands behind that else.",
+    "lines": [
+      "S → M | U",
+      "M → if M else M | x",
+      "U → ?"
+    ],
+    "answer": {
+      "U": "if S | if M else U"
+    },
+    "same": [
+      "S → if S | if S else S | x"
+    ],
+    "also": [
+      "one tree"
+    ]
+  }
+}

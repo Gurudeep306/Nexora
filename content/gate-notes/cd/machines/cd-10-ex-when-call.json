@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "scope/when",
+  "title": "Which procedure is called?",
+  "data": {
+    "items": [
+      {
+        "what": "f(3), f declared",
+        "when": 1,
+        "why": "The name f leads to one procedure of the text."
+      },
+      {
+        "what": "g(3), g a parameter",
+        "when": 3,
+        "why": "g is whatever procedure the caller has handed over."
+      }
+    ]
+  }
+}

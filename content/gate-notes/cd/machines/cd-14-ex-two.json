@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "registers/label",
+  "title": "Two registers, always?",
+  "data": {
+    "tries": [
+      "(a + b) * c",
+      "(a + b) * (c - d)"
+    ]
+  }
+}

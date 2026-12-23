@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "One rule ends inside another",
+  "data": {
+    "how": "factor",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "T → id | id [ num ] | id [ num ] [ num ]"
+        ]
+      }
+    ]
+  }
+}

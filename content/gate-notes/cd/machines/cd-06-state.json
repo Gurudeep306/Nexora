@@ -1,0 +1,32 @@
+{
+  "kind": "compiler",
+  "view": "lr/state",
+  "title": "Open the doubtful state",
+  "hint": "Every item is asked: on which tokens do you act?",
+  "data": {
+    "grammars": [
+      {
+        "name": "An assignment",
+        "rules": [
+          "S → L = R | R",
+          "L → * R | id",
+          "R → L"
+        ]
+      },
+      {
+        "name": "Expressions",
+        "rules": [
+          "E → E + T | T",
+          "T → T * F | F",
+          "F → ( E ) | id"
+        ]
+      },
+      {
+        "name": "A dangling else",
+        "rules": [
+          "S → iSeS | iS | a"
+        ]
+      }
+    ]
+  }
+}
