@@ -23,7 +23,7 @@ export const dp2WordBreak: Algorithm = {
     { name: 's', label: 'Text', type: 'string', default: 'catsandog' },
     { name: 'words', label: 'Dictionary (spaces between words)', type: 'string', default: 'cat cats and sand dog og' },
   ],
-  random: () => ({ s: ['catsanddog', 'applepenapple', 'pineapple', 'catsandog'][rint(0, 3)], words: ['cat cats and sand dog', 'apple pen', 'pine apple pineapple', 'cat cats and sand dog og'][rint(0, 3)] }),
+  random: () => ({ s: ['catsanddog', 'penapple', 'pineapple', 'catsandog'][rint(0, 3)], words: ['cat cats and sand dog', 'apple pen', 'pine apple pineapple', 'cat cats and sand dog og'][rint(0, 3)] }),
   code: {
     pseudo: `
 can[0] ← true                             // @empty
@@ -79,7 +79,7 @@ return can[n];                                      // @done`,
       const S = String(s ?? '').trim()
       const W = [...new Set(String(words ?? '').trim().split(/\s+/).filter(Boolean))]
       need(/^[a-z]{1,12}$/.test(S), 'Text: 1 to 12 lowercase letters.')
-      need(W.length >= 1 && W.length <= 8 && W.every((w) => /^[a-z]{1,8}$/.test(w)), 'Dictionary: 1 to 8 words of lowercase letters.')
+      need(W.length >= 1 && W.length <= 8 && W.every((w) => /^[a-z]{1,10}$/.test(w)), 'Dictionary: 1 to 8 words of 1 to 10 lowercase letters.')
       const n = S.length
       const can = [true, ...Array(n).fill(false)] as boolean[]
       const Txt = t.array('s', [...S], { label: 'text' })
