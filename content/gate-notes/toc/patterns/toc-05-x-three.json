@@ -1,0 +1,12 @@
+{
+  "title": "Known: the three pieces",
+  "hint": "Rows are kinds of strings. A mark means: the language holds them.",
+  "scene": "follows",
+  "given": [
+    "A − B",
+    "B − A",
+    "A ∩ B"
+  ],
+  "want": "A",
+  "link": "none"
+}

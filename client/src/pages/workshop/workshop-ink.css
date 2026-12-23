@@ -31,7 +31,6 @@
 :root[data-ui='ink'] .iws-new { display: grid; gap: var(--s4); max-inline-size: 560px; min-inline-size: 0; }
 :root[data-ui='ink'] .iws-new-form { display: grid; gap: var(--s4); }
 :root[data-ui='ink'] .iws-new-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
-:root[data-ui='ink'] .iws-loading { min-block-size: 50vh; }
 
 /* The editor: outline | one part; a sticky footer. */
 :root[data-ui='ink'] .iws-builder-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-inline-size: 0; }

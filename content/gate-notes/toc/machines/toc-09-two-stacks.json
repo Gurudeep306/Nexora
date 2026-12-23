@@ -1,0 +1,78 @@
+{
+  "kind": "turing",
+  "show": "stacks",
+  "title": "One tape is two stacks",
+  "hint": "The outlined symbols are the tops. Together, the two stacks always spell the tape.",
+  "tries": [
+    "101",
+    "111",
+    "1011"
+  ],
+  "machine": {
+    "input": [
+      "0",
+      "1"
+    ],
+    "symbols": [
+      "0",
+      "1",
+      "⊔"
+    ],
+    "states": [
+      {
+        "id": "right",
+        "means": "walk right to the end of the number"
+      },
+      {
+        "id": "carry",
+        "means": "a 1 still has to be added here"
+      }
+    ],
+    "start": "right",
+    "accept": [
+      "halt"
+    ],
+    "rules": {
+      "right": {
+        "0": [
+          "right",
+          "=",
+          "R",
+          "Look for the right end. Nothing is changed on the way."
+        ],
+        "1": [
+          "right",
+          "=",
+          "R",
+          "Look for the right end. Nothing is changed on the way."
+        ],
+        "⊔": [
+          "carry",
+          "=",
+          "L",
+          "A blank: the number ended. Step back to its last digit."
+        ]
+      },
+      "carry": {
+        "1": [
+          "carry",
+          "0",
+          "L",
+          "1 + 1 = 10, so write 0 and carry the 1 to the left."
+        ],
+        "0": [
+          "halt",
+          "1",
+          "S",
+          "0 + 1 = 1. Nothing is left to carry."
+        ],
+        "⊔": [
+          "halt",
+          "1",
+          "S",
+          "All digits were 1, so the carry becomes a new first digit."
+        ]
+      }
+    }
+  }
+}

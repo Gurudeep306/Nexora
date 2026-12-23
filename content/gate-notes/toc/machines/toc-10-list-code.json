@@ -1,0 +1,11 @@
+{
+  "kind": "decide",
+  "title": "From one number back to a list of strings",
+  "hint": "x has code 2, y has code 3, z has code 4. Try the powers 36, 0, 8, or 5, 8, 0.",
+  "scene": "code",
+  "exps": [
+    4,
+    108,
+    8
+  ]
+}

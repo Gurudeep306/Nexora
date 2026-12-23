@@ -168,6 +168,37 @@ test('descriptions escaped once, twice or inside real HTML show as clean HTML, a
   assert.ok(JSON.parse(fixed.sections).length >= 1);
 });
 
+test('0–1 years ends by 1, and every opening sits in one experience band', () => {
+  const bands = [[0, 1], [1, 3], [3, 5], [5, 8], [8, 99]];
+  const at = (min, max) => bands.map(([a, b], i) => (feed.inBand(min, a, b, max) ? i : -1)).filter((i) => i >= 0);
+  for (const [min, max] of [[0, null], [0, 0], [0, 1], [1, 1]]) assert.deepEqual(at(min, max), [0], `${min}–${max}`);
+  for (const [min, max] of [[0, 2], [0, 3], [1, null], [1, 2], [1, 3], [1, 5], [2, null], [3, 5]]) assert.deepEqual(at(min, max), [1], `${min}–${max}`);
+  assert.deepEqual(at(4, 6), [2]);
+  assert.deepEqual(at(6, null), [3]);
+  assert.deepEqual(at(12, null), [4]);
+});
+
+test('Freshers holds only what someone with no experience can apply to', async () => {
+  const yes = (r) => assert.equal(feed.isFresher(r), true, JSON.stringify(r));
+  const no = (r) => assert.equal(feed.isFresher(r), false, JSON.stringify(r));
+  yes({ type: 'fulltime', level: 'entry', exp_min: 0, exp_max: 1 });
+  yes({ type: 'fulltime', level: 'junior', exp_min: 0, exp_max: 3 });
+  yes({ type: 'fulltime', level: 'entry', exp_min: null });
+  yes({ type: 'internship', level: 'internship', exp_min: null });
+  yes({ type: 'apprentice', level: null, exp_min: null });
+  no({ type: 'fulltime', level: 'entry', exp_min: 1, exp_max: null });
+  no({ type: 'fulltime', level: 'entry', exp_min: 1, exp_max: 3 });
+  no({ type: 'internship', level: 'internship', exp_min: 1, exp_max: 2 });
+  no({ type: 'fulltime', level: 'junior', exp_min: null });
+  no({ type: 'fulltime', level: null, exp_min: null });
+  no({ type: 'fulltime', level: 'senior', exp_min: 0, exp_max: 2 });
+  no({ type: 'fulltime', level: null, exp_min: 0, exp_max: 8 });
+  await feed.reload();
+  const { items, total } = await feed.search({ where: 'world', early: 'fresher' }, { limit: 100 });
+  assert.ok(total > 0);
+  for (const j of items) assert.ok(!j.exp || j.exp.min === 0, `${j.title} asks for ${j.exp?.min}`);
+});
+
 test('every filter count equals the results that filter gives (India, abroad and everywhere)', async () => {
   await feed.reload();
   for (const where of ['india', 'abroad', 'world']) {
@@ -181,6 +212,7 @@ test('every filter count equals the results that filter gives (India, abroad and
       }
     }
     for (const b of base.facets.exp) if (b.count) assert.equal((await feed.search({ where, exp_from: b.from, exp_to: b.to }, { withFacets: false })).total, b.count, `${where} · exp ${b.label}`);
+    for (const [v, n] of [['1', base.facets.early], ['fresher', base.facets.fresher]]) assert.equal((await feed.search({ where, early: v }, { withFacets: false })).total, n, `${where} · early=${v}`);
     for (const b of base.facets.posted) assert.equal((await feed.search({ where, posted: b.value }, { withFacets: false })).total, b.count, `${where} · posted ${b.label}`);
     for (const b of base.facets.closing) assert.equal((await feed.search({ where, closing: b.value }, { withFacets: false })).total, b.count, `${where} · closing ${b.label}`);
     for (const b of base.facets.ctc) assert.equal((await feed.search({ where, ctc_min: b.value }, { withFacets: false })).total, b.count, `${where} · ${b.label}`);

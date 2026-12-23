@@ -1,0 +1,105 @@
+{
+  "title": "One equation for each state",
+  "kind": "equations",
+  "loop": "ab",
+  "rest": "b",
+  "cases": [
+    {
+      "name": "Even number of a’s",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "E",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "O",
+            "at": [
+              1.5,
+              0
+            ]
+          }
+        ],
+        "start": "E",
+        "accept": [
+          "E"
+        ],
+        "delta": {
+          "E": {
+            "a": "O",
+            "b": "E"
+          },
+          "O": {
+            "a": "E",
+            "b": "O"
+          }
+        }
+      },
+      "order": [
+        "O"
+      ]
+    },
+    {
+      "name": "Contains aa",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              3,
+              0
+            ]
+          }
+        ],
+        "start": "A",
+        "accept": [
+          "C"
+        ],
+        "delta": {
+          "A": {
+            "a": "B",
+            "b": "A"
+          },
+          "B": {
+            "a": "C",
+            "b": "A"
+          },
+          "C": {
+            "a": "C",
+            "b": "C"
+          }
+        }
+      },
+      "order": [
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "hint": "X = PX + Q gives X = P*Q, as long as P cannot be empty."
+}

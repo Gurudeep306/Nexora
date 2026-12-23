@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "plane",
+  "title": "The walk starts below the line",
+  "hint": "The last rule puts the point one step to the right.",
+  "rules": [
+    "S → aS | aSb | a"
+  ],
+  "plane": {
+    "x": "a",
+    "y": "b",
+    "claim": "The last rule adds an a alone, so the point ends below the line."
+  },
+  "tries": [
+    "aaab",
+    "aab",
+    "ab"
+  ]
+}

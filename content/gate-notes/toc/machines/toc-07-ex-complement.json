@@ -1,0 +1,114 @@
+{
+ "kind": "pushdown",
+ "title": "Turn yes into no",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "every string except aⁿbᵐ with n ≥ m",
+   "tries": [
+    "abb",
+    "aba",
+    "aab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "dead"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "dead"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "a",
+      "X",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      "Z",
+      "dead",
+      "Z"
+     ],
+     [
+      "q",
+      "b",
+      "Z",
+      "dead",
+      "Z"
+     ],
+     [
+      "q",
+      "a",
+      "X",
+      "dead",
+      "X"
+     ],
+     [
+      "q",
+      "a",
+      "Z",
+      "dead",
+      "Z"
+     ],
+     [
+      "dead",
+      "a",
+      "",
+      "dead",
+      ""
+     ],
+     [
+      "dead",
+      "b",
+      "",
+      "dead",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

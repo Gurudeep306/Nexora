@@ -10,7 +10,10 @@ import { jobsGuestAllowed } from '@/pages/jobs/guest'
 // lesson translations with it: loaded on demand, so it stays out of every member's first load.
 const GuestFrame = lazy(() => import('@/pages/engineering/GuestFrame').then((m) => ({ default: m.GuestFrame })))
 const JobsGuestFrame = pageLazy(() => import('@/pages/jobs/JobsGuestFrame').then((m) => ({ default: m.JobsGuestFrame })))
-import { MarkLoader } from '@/components/brand/Logo'
+import { BootScreen } from '@/components/page/BootScreen'
+import { PageLoading } from '@/components/page/Loading'
+import { LoadingHost } from '@/components/page/LoadingHost'
+import { openingPage } from '@/lib/pageWait'
 import { useAuth } from '@/context/AuthContext'
 import { idlePrefetchCommonRoutes, pageLoaders } from '@/routes'
 import { BookmarksRoute, SavedRoute } from '@/pages/saved/SavedRoute'
@@ -81,6 +84,7 @@ const GateLeaderboardPage = pageLazy(pageLoaders.GateLeaderboardPage)
 const GateReviewPage = pageLazy(pageLoaders.GateReviewPage)
 const GateDailyPage = pageLazy(pageLoaders.GateDailyPage)
 const GateTestsPage = pageLazy(pageLoaders.GateTestsPage)
+const GateBuildPage = pageLazy(pageLoaders.GateBuildPage)
 const GateTestPage = pageLazy(pageLoaders.GateTestPage)
 const NotesLessonPage = pageLazy(pageLoaders.NotesLessonPage)
 const EngineeringPage = pageLazy(pageLoaders.EngineeringPage)
@@ -178,15 +182,6 @@ function LearnMoved() {
 
 const enc = encodeURIComponent
 
-function PageLoader() {
-  // The mark writing itself, on a loop, while the page arrives.
-  return (
-    <div className="grid min-h-[60vh] place-items-center py-12">
-      <MarkLoader />
-    </div>
-  )
-}
-
 /** Once a signed-in page has rendered, warm the other common page chunks. */
 function IdlePrefetch({ children }: { children: React.ReactNode }) {
   useEffect(() => idlePrefetchCommonRoutes(), [])
@@ -201,7 +196,7 @@ function SettingsRoute() {
   if (new URLSearchParams(search).get('tab') === 'look') return <Navigate to="/settings/appearance" replace />
   // One page per setting (docs/redesign/06 E0); the old one-page Settings is gone.
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoading label="Loading settings" />}>
       <SettingsInk />
     </Suspense>
   )
@@ -212,7 +207,7 @@ const DownloadPage = lazy(() => import('@/pages/download/DownloadPage'))
 /** /download: the app for Mac and Windows (06 E12). Under Nexora Ink only; otherwise the landing, whose sign-in panel offers the installers. */
 function DownloadRoute() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<BootScreen />}>
       <DownloadPage />
     </Suspense>
   )
@@ -223,7 +218,7 @@ function ThemeRoute() {
   const ink = useInk()
   if (ink)
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<PageLoading label="Loading settings" />}>
         <SettingsInk page="appearance" />
       </Suspense>
     )
@@ -240,18 +235,18 @@ function ThemeRoute() {
 function AppOrGuest() {
   const { user, loading } = useAuth()
   const location = useLocation()
-  if (loading) return <PageLoader />
+  if (loading) return <BootScreen />
   if (!user) {
     if (guestAllowed(location.pathname))
       return (
-        <Suspense fallback={<PageLoader />}>
+        <Suspense fallback={<BootScreen />}>
           <GuestFrame />
         </Suspense>
       )
     // Jobs open to everyone (a link from the Telegram channel never asks for an account).
     if (jobsGuestAllowed(location.pathname))
       return (
-        <Suspense fallback={<PageLoader />}>
+        <Suspense fallback={<BootScreen />}>
           <JobsGuestFrame />
         </Suspense>
       )
@@ -270,7 +265,7 @@ function AppOrGuest() {
  */
 function UnknownAddress() {
   const { user, loading } = useAuth()
-  if (loading) return <PageLoader />
+  if (loading) return <BootScreen />
   return user ? (
     <IdlePrefetch>
       <AppLayout />
@@ -283,7 +278,7 @@ function UnknownAddress() {
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
   const location = useLocation()
-  if (loading) return <PageLoader />
+  if (loading) return <BootScreen />
   if (!user) return <Navigate to="/auth" state={{ from: location }} replace />
   return <IdlePrefetch>{children}</IdlePrefetch>
 }
@@ -305,6 +300,8 @@ function Root() {
       {/* Nexora Ink: focus the new page's h1 and announce it; name the page in the tab. */}
       <RouteFocus />
       <PageTitle />
+      {/* The top line and the loading screen, whenever a page or its data is on its way. */}
+      <LoadingHost />
       {/* Incoming Live calls ring on any page. */}
       <CallRinger />
       {/* A call still going while you look at another page. */}
@@ -313,7 +310,7 @@ function Root() {
       <MessageAlerts />
       {/* The quick chat panel from the top bar, beside any page. */}
       <QuickChatGate />
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<BootScreen />}>
         <Outlet />
       </Suspense>
     </SiteGate>
@@ -404,6 +401,7 @@ const router = createBrowserRouter(
         <Route path="/gate/review" element={<GateReviewPage />} />
         <Route path="/gate/daily" element={<GateDailyPage />} />
         <Route path="/gate/tests" element={<GateTestsPage />} />
+        <Route path="/gate/tests/build" element={<GateBuildPage />} />
         <Route path="/gate/tests/:testId" element={<GateTestPage />} />
         <Route path="/gate/analytics" element={<GateAnalyticsPage />} />
         <Route path="/gate/syllabus" element={<GateSyllabusPage />} />
@@ -469,6 +467,10 @@ const router = createBrowserRouter(
     loadElement(route.element)
   }
 }
+
+// The moment a page is asked for, the loading screen knows (lib/pageWait.ts): React
+// itself keeps the old page up, unchanged, until the new one's code has arrived.
+router.subscribe(({ location }) => openingPage(location.key, location.pathname + location.search))
 
 // ⌘Z returns to the page an action happened on before taking it back (lib/undo.ts).
 bindUndoNavigation(

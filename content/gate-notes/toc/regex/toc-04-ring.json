@@ -1,0 +1,7 @@
+{
+  "title": "How many states for a grammar with only a’s?",
+  "kind": "ring",
+  "step": 2,
+  "stop": 3,
+  "hint": "Change the numbers. The count is the larger of the round and the shortest length plus 1."
+}

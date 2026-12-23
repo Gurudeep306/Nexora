@@ -1,0 +1,21 @@
+{
+ "title": "Ends with aa",
+ "hint": "The full match keeps its double ring as long as a’s come.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aaa",
+  "aab",
+  "baa"
+ ],
+ "family": {
+  "kind": "ends",
+  "w": "aa",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

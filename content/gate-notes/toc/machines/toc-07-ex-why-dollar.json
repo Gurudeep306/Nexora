@@ -1,0 +1,60 @@
+{
+ "kind": "pushdown",
+ "title": "Why a new bottom is needed",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "b, and by accident also a",
+   "tries": [
+    "a",
+    "b",
+    "ab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      "Z",
+      "q",
+      "Z"
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "q",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Which strings can it make?",
+  "kind": "expression",
+  "expr": "(0+1)*0(0+1)",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "00",
+    "01",
+    "100",
+    "1101",
+    "01001"
+  ],
+  "tries": [
+    "1101",
+    "110",
+    "0",
+    "01001"
+  ],
+  "means": "(0+1)* is anything and the last (0+1) is any one symbol. Only the fixed 0 says something: the second symbol from the end is 0.",
+  "hint": "Look for the part that is not free. It carries the meaning."
+}

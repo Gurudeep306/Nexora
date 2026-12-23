@@ -11,11 +11,15 @@
       "steps": [
         {
           "title": "First blank",
-          "body": "\"We **completely forgot** our friend's birthday\" — the degree adverb sits before the main verb. \"Forgot completely\" followed directly by the object is awkward (the adverb would normally come after the object). So the first part is *completely forgot* → A or C."
+          "body": "The adverb stands before the verb: \"we **completely forgot** our friend's birthday\". So (A) or (C)."
         },
         {
           "title": "Second blank",
-          "body": "\"We **just don't know** how to make it up to him\" expresses helplessness (*just* = simply). \"We **don't just know** how…\" would mean \"we do not merely know how\", which makes no sense here. So the second part is *just don't know* → C."
+          "body": "\"We **just don't know**\" means: we really have no idea. \"We don't just know\" would mean: we know, and even more. That makes no sense here."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -60,12 +64,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning",
-          "body": "*personnel* (noun) = staff, employees. *personal* (adjective) = belonging to an individual."
+          "title": "Two words that look alike",
+          "body": "*Personnel* is a noun: the staff of an organisation. *Personal* is an adjective: belonging to one person."
         },
         {
-          "title": "Test each sentence",
-          "body": "A jet, a diary and an aspect all need the adjective *personal*. Only \"All **personnel** are being given the day off\" uses the noun meaning staff."
+          "title": "Test the sentences",
+          "body": "A jet, a diary and an aspect of life are *personal*. The people who get the day off are *personnel*."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -108,11 +116,15 @@
       "steps": [
         {
           "title": "Bound the function",
-          "body": "For every $x$, $|x| \\ge 0$, so $f(x) = 1 - |x| \\le 1 - 0 = 1$."
+          "body": "$|x|$ is never negative, so $1 - |x|$ can never be more than $1$."
         },
         {
-          "title": "Where equality holds",
-          "body": "$|x| = 0 \\iff x = 0$, which lies in $[-1, 1]$. So the maximum is at $x = 0$ with $f(0) = 1 - 0 = 1$."
+          "title": "Where it reaches 1",
+          "body": "$|x| = 0$ only at $x = 0$, which lies in the given interval."
+        },
+        {
+          "title": "Answer",
+          "body": "The maximum is at $x = 0$ and its value is $f(0) = 1$: option (C). The options give the position first and then the value."
         }
       ],
       "answer": {
@@ -154,12 +166,16 @@
       ],
       "steps": [
         {
-          "title": "Word meanings",
-          "body": "*Fabric* and *textile* are cloth/material; *fibre* is the thread from which cloth is made; *apparel* is clothing (skirts, trousers, shirts…)."
+          "title": "What is asked",
+          "body": "One word that covers all kinds of clothes: skirts, trousers, shirts."
         },
         {
-          "title": "Choose",
-          "body": "Only *apparel* is a generic term for items of clothing."
+          "title": "Test the options",
+          "body": "*Fibre* is the thread, *fabric* and *textile* are the cloth made from it. *Apparel* means clothing."
+        },
+        {
+          "title": "Answer",
+          "body": "*Apparel*, option (D)."
         }
       ],
       "answer": {
@@ -251,12 +267,24 @@
       ],
       "steps": [
         {
-          "title": "I and II",
-          "body": "Let the terms be $a, a+d, a+2d, \\dots$. Doubling: difference $2(a+d) - 2a = 2d$, constant. Subtracting 3: difference $(a+d-3)-(a-3) = d$, constant. Both are APs."
+          "title": "Arithmetic sequence",
+          "body": "The difference between neighbours is always the same number $d$."
+        },
+        {
+          "title": "Sequence I",
+          "body": "Everything is doubled, so the difference is $2d$. Still constant."
+        },
+        {
+          "title": "Sequence II",
+          "body": "Taking away $3$ from each does not change the difference. Still $d$."
         },
         {
           "title": "III",
-          "body": "Squares: $(a+d)^2 - a^2 = 2ad + d^2$ and $(a+2d)^2 - (a+d)^2 = 2ad + 3d^2$. They differ by $2d^2 \\ne 0$ (for $d \\ne 0$). Example: 1, 2, 3 → 1, 4, 9 (differences 3, 5). Not an AP."
+          "body": "Try $1, 2, 3$: the squares $1, 4, 9$ have the differences $3$ and $5$. Not constant."
+        },
+        {
+          "title": "Answer",
+          "body": "I and II: option (B)."
         }
       ],
       "answer": {
@@ -299,12 +327,20 @@
       ],
       "steps": [
         {
-          "title": "Place the points",
-          "body": "O $= (0, 0)$. P is 2 km south of O: P $= (0, -2)$.\n\nN is 1 km southeast of O: N $= \\left(\\frac{1}{\\sqrt2}, -\\frac{1}{\\sqrt2}\\right) = (0.7071, -0.7071)$.\n\nM is 4 km north of N: M $= (0.7071, -0.7071 + 4) = (0.7071, 3.2929)$."
+          "title": "Draw it with coordinates",
+          "body": "O $= (0, 0)$ and P $= (0, -2)$. N is $1$ km to the southeast: $\\frac{1}{\\sqrt2} \\approx 0.71$ to the right and down, so N $= (0.71, -0.71)$."
         },
         {
-          "title": "Distance MP",
-          "body": "$\\Delta x = 0.7071$, $\\Delta y = 3.2929 - (-2) = 5.2929$.\n\n$MP^2 = 0.7071^2 + 5.2929^2 = 0.5 + 28.0148 = 28.5148$.\n\n$MP = \\sqrt{28.5148} \\approx 5.34$ km."
+          "title": "Point M",
+          "body": "$4$ km north of N: $(0.71, 3.29)$."
+        },
+        {
+          "title": "Distance",
+          "body": "To the side $0.71$, upwards $3.29 + 2 = 5.29$. $MP = \\sqrt{0.5 + 28.01} = \\sqrt{28.51} \\approx 5.34$ km."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). The trap is (C), which is the square of the distance."
         }
       ],
       "answer": {
@@ -350,12 +386,20 @@
       "given": "| Quantity | Value |\n|---|---|\n| $PQ$ | $r$ |\n| $PR$ | $q$ |\n| $\\angle QPS = \\angle SPR$ | $60^\\circ$ |\n| $\\angle QPR$ | $120^\\circ$ |",
       "steps": [
         {
+          "title": "Read the figure",
+          "body": "$PS$ bisects the angle at $P$, so $\\angle QPR = 120°$. The sides at $P$ are $PQ = r$ and $PR = q$."
+        },
+        {
           "title": "Split the area",
-          "body": "$\\frac12 qr\\sin120^\\circ = \\frac12 r\\cdot PS\\sin60^\\circ + \\frac12 q\\cdot PS\\sin60^\\circ$."
+          "body": "Area of $PQR$ = area of $PQS$ + area of $PSR$: $$\\tfrac12 qr\\sin 120° = \\tfrac12 r \\cdot PS \\sin 60° + \\tfrac12 q \\cdot PS \\sin 60°$$"
         },
         {
           "title": "Simplify",
-          "body": "Since $\\sin120^\\circ = \\sin60^\\circ$, cancel $\\frac12\\sin60^\\circ$ from both sides: $qr = PS\\,(r + q)$.\n\nSo $PS = \\dfrac{qr}{q + r}$."
+          "body": "$\\sin 120° = \\sin 60°$, so it cancels: $qr = PS\\,(q + r)$."
+        },
+        {
+          "title": "Answer",
+          "body": "$PS = \\dfrac{qr}{q + r}$, option (B). Only (B) and (C) have the unit of a length."
         }
       ],
       "answer": {
@@ -398,12 +442,16 @@
       ],
       "steps": [
         {
-          "title": "Inner $h(2, 5, 7, 3)$",
-          "body": "$p \\times q = 2 \\times 5 = 10$, $r \\times s = 7 \\times 3 = 21$. Since $21 > 10$, $h$ = remainder of $21 / 10 = 1$."
+          "title": "Inner function first",
+          "body": "In $h(2, 5, 7, 3)$ the products are $2 \\times 5 = 10$ and $7 \\times 3 = 21$. The second is larger, so take the remainder of $21 / 10$, which is $1$."
         },
         {
-          "title": "Outer $fg(1, 4, 6, 8)$",
-          "body": "$f = \\max(1, 4, 6, 8) = 8$, $g = \\min(1, 4, 6, 8) = 1$.\n\n$fg = f \\times g = 8 \\times 1 = 8$."
+          "title": "Outer function",
+          "body": "Now find $fg(1, 4, 6, 8) = f \\times g$."
+        },
+        {
+          "title": "Evaluate",
+          "body": "The maximum is $8$ and the minimum is $1$: $8 \\times 1 = 8$."
         }
       ],
       "answer": {
@@ -426,12 +474,20 @@
       ],
       "steps": [
         {
-          "title": "Find the errors",
-          "body": "- B: \"there **were** no needed information\" — *information* is uncountable, needs \"was\".\n- C: \"not **real** useful\" — an adverb is needed: \"really useful\".\n- D: \"would not **had** been\" — after a modal use the base form: \"would not have been\"."
+          "title": "(B)",
+          "body": "\"There were no needed information\": *information* has no plural, so it must be \"was\"."
         },
         {
-          "title": "Conclusion",
-          "body": "A (\"Since the report lacked needed information, it was of no use to them.\") is grammatically correct."
+          "title": "(C)",
+          "body": "\"Not real useful\": we need the adverb, \"really useful\"."
+        },
+        {
+          "title": "(D)",
+          "body": "\"Would not had been\": after *would* comes *have*."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A) has no mistake."
         }
       ],
       "answer": {
@@ -473,12 +529,20 @@
       ],
       "steps": [
         {
-          "title": "Match the property",
-          "body": "Atomicity = all-or-nothing execution; Consistency = a transaction takes the database from one valid state to another (respects constraints such as $x + y$ unchanged); Isolation = concurrent transactions do not interfere; Durability = committed changes survive failures."
+          "title": "What is required?",
+          "body": "A rule about the data must be kept: $x + y$ stays the same."
         },
         {
-          "title": "Apply",
-          "body": "The transfer moves 50 from $x$ to $y$, so $x + y$ is unchanged — that invariant is a consistency requirement."
+          "title": "Which property is this?",
+          "body": "Consistency: a transaction leads from one correct state to another."
+        },
+        {
+          "title": "The others",
+          "body": "Atomicity: all or nothing. Isolation: no disturbance between transactions. Durability: finished changes stay."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). Atomicity **helps** here, because a half-done transfer would break the rule, but the rule itself is consistency."
         }
       ],
       "answer": {
@@ -521,12 +585,20 @@
       ],
       "steps": [
         {
-          "title": "What $Q_1 \\le_p$ 3-SAT gives",
-          "body": "A problem reducible to a problem in NP is itself in NP. So $Q_1 \\in$ NP. Nothing says it is NP-hard."
+          "title": "Q₁ reduces to 3-SAT",
+          "body": "3-SAT is in NP, and a problem that reduces to an NP problem is also in NP. So $Q_1$ is in NP."
         },
         {
-          "title": "What 3-SAT $\\le_p Q_2$ gives",
-          "body": "Every NP problem reduces to 3-SAT, and 3-SAT reduces to $Q_2$, so $Q_2$ is NP-hard. Nothing says $Q_2 \\in$ NP."
+          "title": "3-SAT reduces to Q₂",
+          "body": "3-SAT is NP-hard, and every problem it reduces to is at least as hard. So $Q_2$ is NP-hard."
+        },
+        {
+          "title": "Match",
+          "body": "$Q_1$ in NP and $Q_2$ NP-hard: option (A)."
+        },
+        {
+          "title": "What we cannot say",
+          "body": "$Q_1$ may be easy and $Q_2$ may lie outside NP, so the other options do not follow."
         }
       ],
       "answer": {
@@ -651,12 +723,20 @@
       ],
       "steps": [
         {
-          "title": "What an SRS contains",
-          "body": "Functional requirements, non-functional requirements (performance, reliability…), external interfaces (user interface, hardware, third-party software), constraints."
+          "title": "What an SRS is for",
+          "body": "It says **what** the software must do, as agreed with the customer."
         },
         {
-          "title": "What it avoids",
-          "body": "Design specification (architecture, algorithms, data structures) is the \"how\", decided later in design. So C."
+          "title": "What belongs in it",
+          "body": "Functions, qualities such as speed and safety, the user interface, and connections to other software."
+        },
+        {
+          "title": "What does not",
+          "body": "**How** the software is built inside. That is the design, and it comes later."
+        },
+        {
+          "title": "Answer",
+          "body": "Design specification: option (C)."
         }
       ],
       "answer": {
@@ -698,12 +778,20 @@
       ],
       "steps": [
         {
+          "title": "Characteristic equation",
+          "body": "$\\lambda^2 - (\\text{trace})\\lambda + \\det = 0$."
+        },
+        {
           "title": "Trace and determinant",
-          "body": "trace $= 4 + 1 = 5$, $\\det = 4 \\cdot 1 - 5 \\cdot 2 = 4 - 10 = -6$."
+          "body": "Trace $= 4 + 1 = 5$. Determinant $= 4 \\cdot 1 - 5 \\cdot 2 = -6$."
         },
         {
           "title": "Solve",
-          "body": "$\\lambda^2 - 5\\lambda - 6 = 0 \\Rightarrow (\\lambda - 6)(\\lambda + 1) = 0 \\Rightarrow \\lambda = 6, -1$. Larger eigenvalue $= 6$."
+          "body": "$\\lambda^2 - 5\\lambda - 6 = (\\lambda - 6)(\\lambda + 1) = 0$, so $\\lambda = 6$ or $-1$."
+        },
+        {
+          "title": "Answer",
+          "body": "The larger one is **6**."
         }
       ],
       "answer": {
@@ -1183,12 +1271,20 @@
       ],
       "steps": [
         {
-          "title": "Transmission time",
-          "body": "$T_t = \\dfrac{1000 \\times 8\\text{ bits}}{10^6\\text{ bits/s}} = 8 \\times 10^{-3}$ s $= 8$ ms."
+          "title": "Efficiency of stop-and-wait",
+          "body": "The sender works for $T_t$ and then waits $2T_p$ for the acknowledgement: $\\eta = \\dfrac{T_t}{T_t + 2T_p}$."
         },
         {
-          "title": "Solve for $T_p$",
-          "body": "$0.25 = \\dfrac{8}{8 + 2T_p} \\Rightarrow 8 + 2T_p = 32 \\Rightarrow 2T_p = 24 \\Rightarrow T_p = 12$ ms."
+          "title": "Time to send a packet",
+          "body": "$1000 \\times 8 = 8000$ bits at $10^6$ bits/s take $8$ ms."
+        },
+        {
+          "title": "Put in 25%",
+          "body": "$\\dfrac14 = \\dfrac{8}{8 + 2T_p}$, so $8 + 2T_p = 32$."
+        },
+        {
+          "title": "Solve",
+          "body": "$2T_p = 24$ and $T_p = 12$ ms."
         }
       ],
       "answer": {
@@ -1211,11 +1307,15 @@
       "steps": [
         {
           "title": "Factorise",
-          "body": "$2100 = 21 \\times 100 = (3 \\times 7)(2^2 \\times 5^2) = 2^2 \\cdot 3^1 \\cdot 5^2 \\cdot 7^1$."
+          "body": "$2100 = 21 \\times 100 = (3 \\times 7)(2^2 \\times 5^2) = 2^2 \\cdot 3 \\cdot 5^2 \\cdot 7$."
         },
         {
-          "title": "Count",
-          "body": "$(2+1)(1+1)(2+1)(1+1) = 3 \\times 2 \\times 3 \\times 2 = 36$."
+          "title": "How a divisor is built",
+          "body": "Choose a power of each prime, from $0$ up to its power in $2100$: $3$ choices for $2$, $2$ for $3$, $3$ for $5$ and $2$ for $7$."
+        },
+        {
+          "title": "Multiply",
+          "body": "$3 \\times 2 \\times 3 \\times 2 = 36$ divisors."
         }
       ],
       "answer": {
@@ -1233,12 +1333,20 @@
       ],
       "steps": [
         {
-          "title": "Derive the relation",
-          "body": "Let $n_0, n_1, n_2$ be nodes with 0, 1, 2 children, $n = n_0 + n_1 + n_2$. Edges $= n - 1 = n_1 + 2n_2$. So $n_0 + n_1 + n_2 - 1 = n_1 + 2n_2 \\Rightarrow n_0 = n_2 + 1$."
+          "title": "Count nodes by children",
+          "body": "Let $n_0, n_1, n_2$ be the numbers of nodes with $0$, $1$ and $2$ children."
         },
         {
-          "title": "Apply",
-          "body": "$n_2 = n_0 - 1 = 20 - 1 = 19$."
+          "title": "Count the edges in two ways",
+          "body": "A tree has one edge fewer than nodes: $n_0 + n_1 + n_2 - 1$. Counting from the parents, it is $n_1 + 2n_2$."
+        },
+        {
+          "title": "Compare",
+          "body": "$n_0 + n_1 + n_2 - 1 = n_1 + 2n_2$ gives $n_2 = n_0 - 1$."
+        },
+        {
+          "title": "Answer",
+          "body": "$20 - 1 = 19$. Nodes with one child do not matter."
         }
       ],
       "answer": {
@@ -1362,12 +1470,20 @@
       ],
       "steps": [
         {
-          "title": "Recall the model",
-          "body": "$E = a_b(\\text{KLOC})^{b_b}$ person-months, $D = c_b(E)^{d_b}$ months (e.g. organic: $a_b = 2.4, b_b = 1.05, c_b = 2.5, d_b = 0.38$)."
+          "title": "Which comes first",
+          "body": "COCOMO starts from the size of the program. It gives the effort, and the effort then gives the development time."
+        },
+        {
+          "title": "Write the two equations",
+          "body": "$E = a_b (KLOC)^{b_b}$ in person-months and $D = c_b (E)^{d_b}$ in months."
         },
         {
           "title": "Match",
-          "body": "Option A writes exactly these, with exp($\\cdot$) meaning \"raised to the power\". So A."
+          "body": "Option (A) has $E$ from KLOC with $a_b, b_b$, and $D$ from $E$ with $c_b, d_b$. Its \"exp\" stands for \"raised to the power\"."
+        },
+        {
+          "title": "Rule out the others",
+          "body": "(B) finds the time first. (C) and (D) leave KLOC out of the effort."
         }
       ],
       "answer": {
@@ -1465,12 +1581,24 @@
       ],
       "steps": [
         {
-          "title": "Counter-examples for A, B, D",
-          "body": "- (A) In a CFG a loop has a back edge: the successor of the loop-end block is the loop header, whose code appears **earlier**. False.\n- (B) The same back edge makes a **cycle** in the CFG. False.\n- (D) A CFG node is a basic block, which can contain **many** statements. False."
+          "title": "(A)",
+          "body": "In a control flow graph a loop goes back to code that stands **earlier**. False."
         },
         {
-          "title": "Check C",
-          "body": "An AST node for a call `f(a,b,c,...)` has as many children as arguments; a CFG node ending in a `switch` has as many successors as cases. Both are fixed only by the input program, so (C) is true."
+          "title": "(B)",
+          "body": "The same loop makes a cycle in the graph. False."
+        },
+        {
+          "title": "(D)",
+          "body": "One node of the control flow graph is a basic block, which may have many statements. False."
+        },
+        {
+          "title": "(C)",
+          "body": "A call with many arguments has many children in the AST. A switch with many cases has many successors in the CFG. It depends on the program. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1724,12 +1852,20 @@
       ],
       "steps": [
         {
-          "title": "What must be done",
-          "body": "With both subtrees valid max-heaps, a single `max-heapify(root)` restores the heap: swap the root with the larger child and repeat down one path."
+          "title": "What is wrong with the tree?",
+          "body": "Only the root may be in the wrong place. Both subtrees are heaps already."
+        },
+        {
+          "title": "Repair",
+          "body": "Exchange the root with its larger child and go on downwards along **one** path."
         },
         {
           "title": "Cost",
-          "body": "The path length is the height $\\lfloor \\log_2 n \\rfloor$. In the worst case (root is the smallest key) it must sink all the way, so $\\Theta(\\log n)$ operations are needed: the bound is $\\Omega(\\log n)$."
+          "body": "The path has at most the length of the height, $\\log_2 n$. If the root holds the smallest key, it must go all the way down."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Omega(\\log n)$, option (A). Building a heap from any array would take $\\Theta(n)$."
         }
       ],
       "answer": {
@@ -1773,12 +1909,16 @@
       ],
       "steps": [
         {
-          "title": "Count elements",
-          "body": "$\\{0,1,\\ldots,10\\}$ has $10 - 0 + 1 = 11$ elements."
+          "title": "Count the elements",
+          "body": "The set runs from $0$ to $10$ and includes both ends: $10 - 0 + 1 = 11$ elements. Forgetting $0$ would give $10$."
         },
         {
-          "title": "Power set size",
-          "body": "$|\\mathcal P(S)| = 2^{11} = 2048$."
+          "title": "Subsets of an 11-element set",
+          "body": "Each element is either in or out of a subset, so there are $2$ choices, $11$ times: $2^{11}$."
+        },
+        {
+          "title": "Compute",
+          "body": "$2^{11} = 2048$."
         }
       ],
       "answer": {
@@ -1801,12 +1941,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| Task | Uses |\n|---|---|\n| P. Lexical analysis | DFA minimization (2) |\n| Q. Parsing | Production (parse) tree (4) |\n| R. Register allocation | Graph coloring of the interference graph (1) |\n| S. Expression evaluation | Post-order traversal of the expression tree (3) |"
+          "title": "Lexical analysis",
+          "body": "It uses finite automata, which are made as small as possible: P–2."
         },
         {
-          "title": "Option",
-          "body": "P-2, Q-4, R-1, S-3 is option (C)."
+          "title": "Parsing",
+          "body": "It builds the tree of the productions: Q–4."
+        },
+        {
+          "title": "Register allocation",
+          "body": "Variables that are alive at the same time need different registers. This is graph colouring: R–1."
+        },
+        {
+          "title": "Expression evaluation",
+          "body": "First the operands and then the operator: post-order, S–3."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1851,12 +2003,24 @@
       ],
       "steps": [
         {
-          "title": "Server sequence",
-          "body": "`socket()` → `bind()` (attach local address/port) → `listen()` (mark as passive, create the backlog queue) → `accept()` (block until a client connects; returns a new connected socket) → `recv()` on that socket."
+          "title": "bind",
+          "body": "Gives the socket its address and port, so that clients can find it."
         },
         {
-          "title": "Order asked",
-          "body": "bind, listen, accept, recv — option (B)."
+          "title": "listen",
+          "body": "Says that the socket waits for connections and sets up a queue for them."
+        },
+        {
+          "title": "accept",
+          "body": "Takes one connection from the queue and returns a new socket for this client."
+        },
+        {
+          "title": "recv",
+          "body": "Reads data from the new socket."
+        },
+        {
+          "title": "Answer",
+          "body": "bind, listen, accept, recv: option (B). Each call needs the one before it."
         }
       ],
       "answer": {
@@ -1903,11 +2067,19 @@
       "steps": [
         {
           "title": "Statement I",
-          "body": "Run the decider and flip its answer — it still halts on all inputs. **True.**"
+          "body": "Take the machine that decides the language and exchange yes and no. It still always stops. True."
         },
         {
-          "title": "Statements II and III",
-          "body": "For $L \\in$ NP, a deterministic TM can try every certificate of polynomial length (exponentially many, but finitely many) with the polynomial verifier and halt. So every NP language is decidable: III **true**, II **false**."
+          "title": "III",
+          "body": "For a problem in NP every possible certificate can be tried one after the other. That may take very long, but it ends. So the problem is decidable. True."
+        },
+        {
+          "title": "Statement II",
+          "body": "It says the opposite of III. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Only I and III: option (D)."
         }
       ],
       "answer": {
@@ -1939,6 +2111,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "II and III are opposites, so exactly one of them is true. NP has finitely many certificates to try, so every search ends: III is true and II is false. With I, the bar on a decidable language, the answer is D.\n\n- **Works when:** one statement is the exact negation of another.\n- **Fails when:** NP is replaced by RE. One of the two is still true, but then it is II: halting is RE and not decidable.",
       "pitfalls": [
         "Confusing \"Turing recognizable\" (not closed under complement) with \"Turing decidable\"."
       ],
@@ -1952,12 +2125,16 @@
       ],
       "steps": [
         {
-          "title": "Key observation",
-          "body": "Take the first 3 elements $x, y, z$. Their median $m$ has one element larger and one smaller among them, so $m$ is not the global max and not the global min."
+          "title": "Take any three elements",
+          "body": "They are distinct, so they can be ordered: small, middle, large."
+        },
+        {
+          "title": "Use the middle one",
+          "body": "One element of the list is smaller than it and one is larger. So it is neither the minimum nor the maximum."
         },
         {
           "title": "Cost",
-          "body": "The median of 3 needs at most 3 comparisons, independent of $n$: $\\Theta(1)$."
+          "body": "Ordering three elements takes at most $3$ comparisons, however long the list is: $\\Theta(1)$, option (D)."
         }
       ],
       "answer": {
@@ -2056,12 +2233,16 @@
       ],
       "steps": [
         {
-          "title": "Split by outcome",
-          "body": "Hit: probability $0.8$, time $5$ ns. Miss: probability $1 - 0.8 = 0.2$, time $50$ ns (total time of a missing read, as stated)."
+          "title": "Hits",
+          "body": "$80\\%$ of the requests take $5$ ns each."
         },
         {
-          "title": "Weighted average",
-          "body": "$T = 0.8 \\times 5 + 0.2 \\times 50 = 4 + 10 = 14$ ns."
+          "title": "Misses",
+          "body": "The other $20\\%$ take $50$ ns each. The question gives this as the whole time of a miss, so do not add the $5$ ns again."
+        },
+        {
+          "title": "Average",
+          "body": "$0.8 \\times 5 + 0.2 \\times 50 = 4 + 10 = 14$ ns."
         }
       ],
       "answer": {
@@ -2084,12 +2265,20 @@
       "given": "| Quantity | Value |\n|---|---|\n| Virtual address | 40 bits |\n| Page size | 8 KB = $2^{13}$ B |\n| TLB | 128 entries, 4-way, 32 sets |",
       "steps": [
         {
-          "title": "Virtual page number",
-          "body": "Offset $= \\log_2 2^{13} = 13$ bits, so VPN $= 40 - 13 = 27$ bits."
+          "title": "Page offset",
+          "body": "A page has $8$ KB $= 2^{13}$ bytes, so $13$ bits are the offset. The TLB does not use them."
         },
         {
-          "title": "Set index and tag",
-          "body": "Sets $= 128 / 4 = 32 = 2^5$ → 5 index bits. Tag $= 27 - 5 = 22$ bits."
+          "title": "Virtual page number",
+          "body": "$40 - 13 = 27$ bits."
+        },
+        {
+          "title": "Set index",
+          "body": "The TLB has $128 / 4 = 32 = 2^5$ sets, so $5$ bits of the page number choose the set."
+        },
+        {
+          "title": "Tag",
+          "body": "The other bits must be stored and compared: $27 - 5 = 22$ bits."
         }
       ],
       "answer": {
@@ -2112,12 +2301,24 @@
       ],
       "steps": [
         {
-          "title": "I and II",
-          "body": "$f(x) = x^{-1/3}$ is undefined at $x = 0$ and $|f(x)| \\to \\infty$ as $x \\to 0$. So $f$ is **not continuous** on $[-1,1]$ (I false) and **not bounded** (II true)."
+          "title": "Statement I",
+          "body": "At $x = 0$ the function has no value, and it grows without limit near it. Not continuous: false."
         },
         {
-          "title": "III — area",
-          "body": "Area $A = \\int_{-1}^{1} |x|^{-1/3}\\,dx = 2\\int_0^1 x^{-1/3}\\,dx = 2\\left[\\tfrac{3}{2}x^{2/3}\\right]_0^1 = 2 \\cdot \\tfrac{3}{2} = 3$. Nonzero and finite: III true."
+          "title": "Statement II",
+          "body": "For the same reason it is not bounded: true."
+        },
+        {
+          "title": "III",
+          "body": "From $0$ to $1$ the area is $\\left[\\frac32 x^{2/3}\\right]_0^1 = \\frac32$. The left side has the same area, below the axis. Together $3$: finite and not zero. True."
+        },
+        {
+          "title": "Answer",
+          "body": "II and III only: option (C)."
+        },
+        {
+          "title": "Take care",
+          "body": "An **area** counts both parts as positive. The integral itself would be $0$."
         }
       ],
       "answer": {
@@ -3000,12 +3201,20 @@
       ],
       "steps": [
         {
-          "title": "Find α (RTT threshold)",
-          "body": "Bandwidth $= 1048560$ bits/s $= 1048560 / 8 = 131070$ bytes/s. The pipe exceeds 65535 bytes when $\\text{RTT} > \\frac{65535}{131070} = 0.5$ s $= 500$ ms. So $\\alpha = 500$ ms."
+          "title": "When is scaling needed?",
+          "body": "The window field has $16$ bits, so at most $65535$ bytes can be on the way without it. If the sender can send more than this in one RTT, it needs scaling."
         },
         {
-          "title": "Find β (largest window)",
-          "body": "RFC 1323/7323 limits the shift count to 14, so the largest window is $65535 \\times 2^{14}$ bytes (about 1 GB)."
+          "title": "Find the RTT",
+          "body": "The bandwidth is $\\frac{1048560}{8} = 131070$ bytes per second. $\\frac{65535}{131070} = 0.5$ s, so $\\alpha = 500$ ms."
+        },
+        {
+          "title": "Largest window",
+          "body": "The scale option may shift by at most $14$ places: $\\beta = 65535 \\times 2^{14}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3092,6 +3301,7 @@
           "reason": "Both terms start with $10$ or $110$, so the shortest string $11$ is missing."
         }
       ],
+      "shortcut": "Follow the equations on the shortest way to $\\lambda$: $X_0 \\to 1X_1 \\to 11X_2 \\to 11$. A, B and D need at least three symbols. Only C makes `11`.\n\n- **Works when:** the options have different shortest strings.\n- **Fails when:** two options share it. $1(0+1)^*1$ also makes `11`, but it makes `111` too, which the equations cannot.",
       "pitfalls": [
         "Forgetting the $\\lambda$ in $X_2$, which produces the trailing 1 in $X_1$.",
         "Assuming every string contains a 0 — $11 \\in X_0$."
@@ -3108,12 +3318,24 @@
       ],
       "steps": [
         {
-          "title": "Match each algorithm",
-          "body": "| Algorithm | Paradigm |\n|---|---|\n| 1. Dijkstra | iii. Greedy — always settle the vertex with the smallest tentative distance |\n| 2. Floyd–Warshall | ii. DP — $d_k(i,j) = \\min(d_{k-1}(i,j),\\ d_{k-1}(i,k)+d_{k-1}(k,j))$ |\n| 3. Binary search | i. Divide and conquer — recurse on one half |\n| 4. Backtracking | iv. DFS — extend a partial solution as deep as possible, undo on failure |"
+          "title": "1. Dijkstra",
+          "body": "It always takes the nearest vertex next: greedy, iii."
         },
         {
-          "title": "Pick the option",
-          "body": "1-iii, 2-ii, 3-i, 4-iv is option (C)."
+          "title": "2. Floyd-Warshall",
+          "body": "It builds on results with fewer intermediate vertices: dynamic programming, ii."
+        },
+        {
+          "title": "3. Binary search",
+          "body": "One half is thrown away each time: divide and conquer, i."
+        },
+        {
+          "title": "4. Backtracking",
+          "body": "It goes as deep as possible and comes back: depth-first search, iv."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3245,12 +3467,20 @@
       ],
       "steps": [
         {
-          "title": "Line through the two points",
-          "body": "Slope $m = \\dfrac{f_b - f(x_a)}{x_b - x_a}$. The line $y = f_b + m(x - x_b)$ is zero at\n$$x_t = x_b - \\frac{f_b}{m} = x_b - \\frac{(x_b - x_a)\\,f_b}{f_b - f(x_a)}$$"
+          "title": "Idea",
+          "body": "Draw a straight line through the two points of the curve. Where it crosses zero is the next estimate."
         },
         {
-          "title": "Match the option",
-          "body": "This is exactly option (C): $x_b - (x_b - x_a) f_b / (f_b - f(x_a))$. Note the loop never computes $f_a$, so options using $f_a$ cannot be right."
+          "title": "Slope",
+          "body": "$m = \\dfrac{f_b - f(x_a)}{x_b - x_a}$."
+        },
+        {
+          "title": "Where the line is zero",
+          "body": "Start at $x_b$ and go back by $\\frac{f_b}{m}$: $x_b - \\dfrac{(x_b - x_a) f_b}{f_b - f(x_a)}$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C). (B) and (D) use $f_a$, which the program never computes."
         }
       ],
       "answer": {
@@ -3292,12 +3522,24 @@
       ],
       "steps": [
         {
-          "title": "Inclusion–exclusion",
-          "body": "$$\\#\\text{onto} = 3^4 - \\binom{3}{1}2^4 + \\binom{3}{2}1^4 - \\binom{3}{3}0^4$$"
+          "title": "Count all functions",
+          "body": "Each of the $4$ elements of $X$ can go to any of $3$ elements: $3^4 = 81$."
         },
         {
-          "title": "Evaluate",
-          "body": "$$= 81 - 3\\cdot16 + 3\\cdot1 - 0 = 81 - 48 + 3 = 36$$"
+          "title": "Remove those that miss an element",
+          "body": "Choose the element of $Y$ that is missed ($3$ ways). The functions then use only the other two: $2^4 = 16$. That is $3 \\times 16 = 48$."
+        },
+        {
+          "title": "Add back the double count",
+          "body": "A function that misses two elements sends everything to one element, and was removed twice. There are $3 \\times 1^4 = 3$ of them."
+        },
+        {
+          "title": "Total",
+          "body": "$81 - 48 + 3 = 36$."
+        },
+        {
+          "title": "Check another way",
+          "body": "Onto means one element of $Y$ gets two elements of $X$: choose the pair ($\\binom42 = 6$) and assign the three groups ($3! = 6$): $6 \\times 6 = 36$."
         }
       ],
       "answer": {
@@ -3429,12 +3671,24 @@
       ],
       "steps": [
         {
-          "title": "What each review is",
-          "body": "- **Code inspection**: formal, checklist-driven review for common error classes and **adherence to coding standards**; done after the code compiles, *before* unit testing.\n- **Code walkthrough**: informal; the author walks a few team members through the code with test cases."
+          "title": "Code inspection",
+          "body": "A formal check with a list of typical errors. It also looks at whether the coding standards are followed: (C) is true."
         },
         {
-          "title": "Pick the true statement",
-          "body": "Only (C) is consistent with these definitions."
+          "title": "(A)",
+          "body": "Inspection is done **before** unit testing. False."
+        },
+        {
+          "title": "(B)",
+          "body": "A walkthrough is less formal. The two are not the same. False."
+        },
+        {
+          "title": "(D)",
+          "body": "In a walkthrough the author leads some colleagues through the code. It is not an independent team. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3646,12 +3900,20 @@
       ],
       "steps": [
         {
-          "title": "Left recursion",
-          "body": "Elements `a[0..left_end-1]` are $\\le$ pivot and there are `left_end` of them. The $k$-th smallest is among them with the same rank: `kth_smallest(a, left_end, k)`."
+          "title": "Three cases",
+          "body": "After `partition` the pivot is at the place `left_end`. If `left_end + 1 == k`, it is the answer."
         },
         {
-          "title": "Right recursion",
-          "body": "The right part starts at `a + left_end + 1` and has $n - (\\text{left\\_end}+1)$ elements. The `left_end+1` elements before it are all smaller, so the rank becomes $k - \\text{left\\_end} - 1$:\n`kth_smallest(a+left_end+1, n-left_end-1, k-left_end-1)` → option (A)."
+          "title": "More on the left",
+          "body": "The $k$-th smallest lies in the left part, which begins at `a` and has `left_end` elements. Its number stays $k$: `(a, left_end, k)`."
+        },
+        {
+          "title": "Otherwise on the right",
+          "body": "This part begins **after** the pivot, at `a+left_end+1`, and has `n-left_end-1` elements. We have already passed `left_end+1` smaller ones: `(a+left_end+1, n-left_end-1, k-left_end-1)`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). (B) forgets to move the beginning of the array."
         }
       ],
       "answer": {
@@ -3694,12 +3956,24 @@
       ],
       "steps": [
         {
-          "title": "Classify each transaction",
-          "body": "| Txn | Commit? | Where | Action |\n|---|---|---|---|\n| T4 | yes | before checkpoint | none (already on disk) |\n| T1 | no | active at checkpoint | **undo** |\n| T2 | yes | after checkpoint | **redo** |\n| T3 | no | after checkpoint | **undo** |"
+          "title": "Rule",
+          "body": "Committed after the checkpoint: redo. Not committed at the crash: undo. Committed before the checkpoint: nothing to do, because it is already on the disk."
         },
         {
-          "title": "Lists",
-          "body": "Undo: T3, T1; Redo: T2 → option (A)."
+          "title": "Transaction T4",
+          "body": "Committed before the checkpoint: nothing."
+        },
+        {
+          "title": "Transaction T2",
+          "body": "Committed after it: redo."
+        },
+        {
+          "title": "T1 and T3",
+          "body": "Never committed: undo."
+        },
+        {
+          "title": "Answer",
+          "body": "Undo T3, T1 and redo T2: option (A)."
         }
       ],
       "answer": {
@@ -3907,12 +4181,24 @@
       ],
       "steps": [
         {
-          "title": "Key fact",
-          "body": "If edge $uv$ lies on a simple cycle, the rest of the cycle is another $u$–$v$ path, so removing $uv$ keeps the graph connected. Hence bridges are exactly the edges on no cycle."
+          "title": "Edges on a cycle",
+          "body": "If the edge lies on a cycle, we can go round the other way when it is removed. The graph stays connected, so it is no bridge. (B) is true."
         },
         {
-          "title": "Check options",
-          "body": "(B) is this fact. (A), (C), (D) are refuted by the small examples in the option analysis."
+          "title": "(A)",
+          "body": "In a tree there is only one path between two vertices, so **every** edge is a bridge. False."
+        },
+        {
+          "title": "(C)",
+          "body": "In a triangle each edge lies on a cycle, so none is a bridge. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Take a triangle and add one more vertex by a single edge. This graph has a bridge and a cycle. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -3995,6 +4281,7 @@
           "reason": "Misses $L_1$, which is regular despite the $w^R$."
         }
       ],
+      "shortcut": "$L_3$ is regular and $L_2$ is not ($m \\ne n$ joins two counts). That leaves A and D, which differ in $L_1$. There $x$ is in the middle, so $w$ shrinks to one letter: regular. **A**.\n\n- **Works when:** $x$ is free, not empty, and stands between $w$ and $w^R$.\n- **Fails when:** $x$ is missing. In $\\{ww^R\\}$ nothing can swallow the inner letters, and the language is not regular.",
       "pitfalls": [
         "Seeing $w^R$ and assuming a palindrome-like non-regular language; the free middle $x$ absorbs everything."
       ],
@@ -4090,6 +4377,7 @@
         "number": 3,
         "matchesKey": true
       },
+      "shortcut": "$(0+1)^*$ in front of a fixed string means “ends with”. That is the length of the string plus 1: $2 + 1 = 3$.\n\n- **Works when:** the star part stands **in front** of one fixed string, over the whole alphabet.\n- **Fails when:** it stands behind. $(10)(0+1)^*$ is “starts with 10”: a dead state is needed too, so 4.",
       "animation": {
         "kind": "automaton",
         "layout": "row",
@@ -4153,12 +4441,16 @@
       ],
       "steps": [
         {
-          "title": "Counts",
-          "body": "All functions $X \\to Y$: $20^2 = 400$. One-to-one: $20 \\times 19 = 380$."
+          "title": "Count all functions",
+          "body": "Each of the $2$ elements of $X$ can go to any of the $20$ elements of $Y$: $20 \\times 20 = 400$."
         },
         {
-          "title": "Probability",
-          "body": "$$\\frac{380}{400} = 0.95$$"
+          "title": "Count the one-to-one functions",
+          "body": "The first element has $20$ choices. The second must go somewhere else, so it has $19$: $20 \\times 19 = 380$."
+        },
+        {
+          "title": "Divide",
+          "body": "$\\frac{380}{400} = 0.95$. Quick check: the second element misses the first one's image with probability $\\frac{19}{20} = 0.95$."
         }
       ],
       "answer": {

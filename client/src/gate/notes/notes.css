@@ -665,8 +665,9 @@ h4.notes-h {
   background: var(--color-bg-surface-2);
 }
 
-/* Revealed on demand (answers, worked steps, solutions); see print below. */
-.notes-root [data-concealed] {
+/* Revealed on demand (answers, worked steps, solutions); see print below.
+   Tied to no wrapper: the reader, a subject's Questions tab and older pages each have their own. */
+:root [data-concealed] {
   display: none;
 }
 

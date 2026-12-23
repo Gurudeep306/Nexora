@@ -1,0 +1,107 @@
+{
+ "kind": "inside",
+ "title": "Hunt for one bad pair",
+ "hint": "Bad: the first machine accepts and the second does not.",
+ "machines": [
+  {
+   "name": "Ends with ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "z"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "z",
+      "at": [
+       2.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "y",
+      "b": "x"
+     },
+     "y": {
+      "a": "y",
+      "b": "z"
+     },
+     "z": {
+      "a": "y",
+      "b": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "Contains ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "0"
+     },
+     "1": {
+      "a": "1",
+      "b": "2"
+     },
+     "2": {
+      "a": "2",
+      "b": "2"
+     }
+    }
+   }
+  }
+ ]
+}

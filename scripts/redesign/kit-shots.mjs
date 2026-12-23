@@ -20,7 +20,8 @@
   colour), the fault that broke the research captures.
 
   Also, per section: axe (0 violations, both modes at 1280), page errors, and
-  no sideways scroll at 360. Overlay sections are opened through their
+  no sideways scroll at 360; and once per run, a lesson figure is given a shorter
+  run from its last step and the automata figures are measured at 360 px (also with --section figure). Overlay sections are opened through their
   [data-kit-open] trigger and the whole window is photographed (overlays live
   in portals outside the section).
 
@@ -263,6 +264,59 @@ async function runSetup(browser, server, setup, ids, checks) {
   await ctx.close()
 }
 
+/**
+ * A figure given a shorter run while it stands on its last step: the DFA lesson's
+ * Compare figure reads 1101, goes to the last step, then reads 110. It must draw
+ * the new run, not read a step that is gone (that took the whole page down).
+ */
+async function shrinkingFigure(browser, server, checks) {
+  const name = 'figure: a shorter run from the last step'
+  const ctx = await context(browser, server, SETUPS[0])
+  const page = await ctx.newPage()
+  const errors = []
+  page.on('pageerror', (e) => errors.push(String(e.message ?? e)))
+  try {
+    await page.goto(`${server.base}/courses/toc/dfa`, { waitUntil: 'load' })
+    const fig = page.locator('[data-block-id="fig-compare"]')
+    await fig.scrollIntoViewIfNeeded({ timeout: 30000 })
+    const steps = async () => (await fig.locator('.fig-count').innerText({ timeout: 10000 })).split('/').map(Number)
+    await fig.getByRole('button', { name: '1101', exact: true }).click()
+    await fig.getByRole('button', { name: 'Last step' }).click()
+    const [at, long] = await steps()
+    await fig.getByRole('button', { name: '110', exact: true }).click()
+    await page.waitForTimeout(300)
+    const [now, short] = await steps()
+    const ok = at === long && short < long && now <= short && errors.length === 0
+    checks.push({ kind: 'figure', name, ok, detail: ok ? '' : [`step ${at} of ${long}, then ${now} of ${short}`, ...errors].join('\n') })
+  } catch (e) {
+    checks.push({ kind: 'figure', name, ok: false, detail: [...errors, String(e?.message ?? e)].join('\n') })
+  }
+  await ctx.close()
+}
+
+/** At 360 px nothing inside a DFA lesson's automata figure is wider than the figure: the frame clips it, so the page itself never scrolls and hides the fault. */
+async function figuresFitPhone(browser, server, checks) {
+  const ctx = await context(browser, server, SETUPS.find((s) => s.narrow) ?? { ...SETUPS[0], width: 360, height: 780, narrow: true })
+  const page = await ctx.newPage()
+  for (const lesson of ['dfa', 'dfa-design']) {
+    const name = `figure: ${lesson} fits a phone`
+    try {
+      await page.goto(`${server.base}/courses/toc/${lesson}`, { waitUntil: 'load' })
+      await page.locator('.am-table').first().waitFor({ timeout: 30000 })
+      // The Compare figure shows its table of tried strings only after a run.
+      const compare = page.locator('[data-block-id="fig-compare"]')
+      if (await compare.count()) await compare.getByRole('button', { name: '1101', exact: true }).click()
+      const wide = await page.$$eval('.am', (els) =>
+        els.flatMap((el) => [...el.querySelectorAll('table, button, input, p')].filter((x) => x.getBoundingClientRect().right > el.getBoundingClientRect().right + 1).map((x) => `${x.className || x.tagName}: ${Math.round(x.getBoundingClientRect().right - el.getBoundingClientRect().right)}px too wide`)),
+      )
+      checks.push({ kind: 'figure', name, ok: wide.length === 0, detail: wide.join('\n') })
+    } catch (e) {
+      checks.push({ kind: 'figure', name, ok: false, detail: String(e?.message ?? e) })
+    }
+  }
+  await ctx.close()
+}
+
 async function main() {
   const server = flag('serve') ? await serve() : { base: arg('base', 'http://localhost:3100'), user: process.env.CRAWL_USER || 'vowner', password: process.env.CRAWL_PASS || 'secret123', stop() {} }
   const browser = await pw.chromium.launch()
@@ -273,6 +327,10 @@ async function main() {
     for (const setup of SETUPS) {
       await runSetup(browser, server, setup, ids, checks)
       process.stdout.write(`${setup.id} done\n`)
+    }
+    if (!ONLY || ONLY.includes('figure')) {
+      await shrinkingFigure(browser, server, checks)
+      await figuresFitPhone(browser, server, checks)
     }
   } finally {
     await browser.close()

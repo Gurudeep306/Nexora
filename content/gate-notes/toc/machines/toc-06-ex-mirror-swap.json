@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Each pair has one 0 and one 1",
+  "hint": "Type 0110 and see it refused.",
+  "rules": [
+    "S → 0S1 | 1S0 | ε"
+  ],
+  "tries": [
+    "0101",
+    "0011",
+    "0110"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "decide",
+  "title": "Read the answer back",
+  "hint": "Unpack the number to check your answer.",
+  "scene": "code",
+  "exps": [
+    16,
+    4,
+    0
+  ]
+}

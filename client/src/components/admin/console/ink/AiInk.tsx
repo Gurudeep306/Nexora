@@ -12,6 +12,7 @@
     Budget: tokens per person per day, empty for the server's default.
   Everything calls the existing /api/admin/ai endpoints.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useState } from 'react'
 import { Ellipsis, ExternalLink, Plus } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
@@ -56,7 +57,7 @@ export function AiInk() {
   const [budget, setBudget] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
-  if (loading && !data) return <div className="aik-ink" aria-busy="true"><div className="aik-skel" /><div className="aik-skel" /></div>
+  if (loading && !data) return <PageLoading label="Loading AI models" />
   if (error || !data)
     return (
       <div className="aik-ink">

@@ -1,0 +1,9 @@
+{
+  "title": "Nothing changes before length 4",
+  "kind": "blocks",
+  "blocks": [
+    "1",
+    "0001"
+  ],
+  "length": 7
+}

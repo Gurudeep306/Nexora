@@ -1,0 +1,46 @@
+{
+  "kind": "turing",
+  "show": "counters",
+  "title": "Two counters check aⁿbⁿcⁿ",
+  "hint": "Each b pays one stroke and earns another.",
+  "machine": {
+    "input": ["a", "b", "c"],
+    "counters": ["a’s that still need a b", "b’s that still need a c"],
+    "start": "A",
+    "accept": ["A", "C"],
+    "rules": {
+      "A": {
+        "a": [
+          "A",
+          [1, 0],
+          "One more a wants a b."
+        ],
+        "b": [
+          "B",
+          [-1, 1],
+          "It pays for an a, and now wants a c itself."
+        ]
+      },
+      "B": {
+        "b": [
+          "B",
+          [-1, 1],
+          "It pays for an a, and now wants a c itself."
+        ],
+        "c": [
+          "C",
+          [0, -1],
+          "It pays for a b."
+        ]
+      },
+      "C": {
+        "c": [
+          "C",
+          [0, -1],
+          "It pays for a b."
+        ]
+      }
+    }
+  },
+  "tries": ["aabbcc", "aabbc"]
+}
