@@ -1,0 +1,96 @@
+{
+ "kind": "pushdown",
+ "title": "Nearly equal",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbᵐ with |n − m| ≤ 1",
+   "tries": [
+    "aab",
+    "abb",
+    "aaab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "r"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ],
+     [
+      "q",
+      "b",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

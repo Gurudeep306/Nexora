@@ -1,0 +1,15 @@
+{
+  "title": "All four pairs",
+  "hint": "Try a string of odd length.",
+  "kind": "cut",
+  "pieces": [
+    "aa",
+    "ab",
+    "ba",
+    "bb"
+  ],
+  "tries": [
+    "abbaab",
+    "abb"
+  ]
+}

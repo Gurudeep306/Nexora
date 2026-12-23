@@ -1,0 +1,13 @@
+{
+  "title": "Is aa needed?",
+  "hint": "Every aa can be laid as a, then a.",
+  "kind": "cut",
+  "pieces": [
+    "a",
+    "ab"
+  ],
+  "tries": [
+    "aaab",
+    "aabaa"
+  ]
+}

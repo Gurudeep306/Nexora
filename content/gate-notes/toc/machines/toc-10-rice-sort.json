@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "Do machines with the same language stay together?",
+  "hint": "Pick a property and watch the twins.",
+  "scene": "sort",
+  "property": "length"
+}

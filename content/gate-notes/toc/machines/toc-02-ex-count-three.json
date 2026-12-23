@@ -1,0 +1,22 @@
+{
+ "title": "Three letters, no aa",
+ "hint": "An arrow labelled b, c carries each string twice.",
+ "tabs": [
+  "count",
+  "run"
+ ],
+ "length": 3,
+ "tries": [
+  "abca",
+  "caab"
+ ],
+ "family": {
+  "kind": "avoids",
+  "w": "aa",
+  "alphabet": [
+   "a",
+   "b",
+   "c"
+  ]
+ }
+}

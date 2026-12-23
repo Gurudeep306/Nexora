@@ -1,0 +1,90 @@
+{
+  "title": "One state for each list of endings",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "a",
+    "aab",
+    "ab",
+    "aa"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "a",
+      "aa",
+      "aab"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          0,
+          1.4
+        ]
+      },
+      {
+        "id": "b",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "aa",
+        "label": "aa",
+        "at": [
+          1.5,
+          1.4
+        ]
+      },
+      {
+        "id": "aab",
+        "label": "aab",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "aa",
+        "b": "b"
+      },
+      "b": {
+        "a": "b",
+        "b": "b"
+      },
+      "aa": {
+        "a": "b",
+        "b": "aab"
+      },
+      "aab": {
+        "a": "b",
+        "b": "b"
+      }
+    }
+  }
+}

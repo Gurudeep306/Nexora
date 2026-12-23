@@ -1,0 +1,11 @@
+{
+ "kind": "matching",
+ "figure": "curve",
+ "title": "The set is a wedge",
+ "hint": "Any jump with b’s from one to two times the a’s stays inside.",
+ "set": "between",
+ "step": [
+  1,
+  1
+ ]
+}

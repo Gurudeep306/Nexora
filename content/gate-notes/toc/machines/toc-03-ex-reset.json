@@ -1,0 +1,60 @@
+{
+ "kind": "merge",
+ "title": "All tokens jump to A",
+ "hint": "Compare 1 with 0.",
+ "tries": [
+  "1",
+  "0",
+  "01"
+ ],
+ "machines": [
+  {
+   "name": "With a reset",
+   "machine": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "A",
+    "accept": [],
+    "states": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "C",
+      "at": [
+       0.65,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "A": {
+      "0": "B",
+      "1": "A"
+     },
+     "B": {
+      "0": "C",
+      "1": "A"
+     },
+     "C": {
+      "0": "A",
+      "1": "A"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "title": "Exactly one a, at least two b’s",
+ "hint": "A state’s name is: a’s so far, b’s so far.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "bab",
+  "ab",
+  "abba",
+  "bbb"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "0,0",
+  "accept": [
+   "1,2"
+  ],
+  "states": [
+   {
+    "id": "0,0",
+    "at": [
+     0.0,
+     0
+    ],
+    "means": "no a, no b"
+   },
+   {
+    "id": "0,1",
+    "at": [
+     0.0,
+     1
+    ],
+    "means": "no a, one b"
+   },
+   {
+    "id": "0,2",
+    "at": [
+     0.0,
+     2
+    ],
+    "means": "no a, two or more b’s"
+   },
+   {
+    "id": "1,0",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "one a, no b"
+   },
+   {
+    "id": "1,1",
+    "at": [
+     1.5,
+     1
+    ],
+    "means": "one a, one b"
+   },
+   {
+    "id": "1,2",
+    "at": [
+     1.5,
+     2
+    ],
+    "means": "one a, two or more b’s"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     3,
+     1
+    ],
+    "dead": true,
+    "means": "a second a has been read"
+   }
+  ],
+  "delta": {
+   "0,0": {
+    "a": "1,0",
+    "b": "0,1"
+   },
+   "0,1": {
+    "a": "1,1",
+    "b": "0,2"
+   },
+   "0,2": {
+    "a": "1,2",
+    "b": "0,2"
+   },
+   "1,0": {
+    "a": "x",
+    "b": "1,1"
+   },
+   "1,1": {
+    "a": "x",
+    "b": "1,2"
+   },
+   "1,2": {
+    "a": "x",
+    "b": "1,2"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Name the live pairs",
+   "text": "For a, 0 or 1 can still be fine. For b, remember 0, 1 or “2 or more”. That is 2 · 3 = 6 pairs.",
+   "states": [
+    "0,0",
+    "0,1",
+    "0,2",
+    "1,0",
+    "1,1",
+    "1,2"
+   ]
+  },
+  {
+   "title": "b adds to the second number",
+   "text": "Each b adds one. After two b’s, more of them change nothing, so the states with 2 loop.",
+   "arcs": [
+    [
+     "0,0",
+     "b"
+    ],
+    [
+     "0,1",
+     "b"
+    ],
+    [
+     "0,2",
+     "b"
+    ],
+    [
+     "1,0",
+     "b"
+    ],
+    [
+     "1,1",
+     "b"
+    ],
+    [
+     "1,2",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "The first a is welcome",
+   "text": "One a is what the question wants, whatever the number of b’s so far.",
+   "arcs": [
+    [
+     "0,0",
+     "a"
+    ],
+    [
+     "0,1",
+     "a"
+    ],
+    [
+     "0,2",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "A second a is final",
+   "text": "“Exactly one” has an upper limit. Passing it can never be repaired, so all three arrows share one dead state.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "1,0",
+     "a"
+    ],
+    [
+     "1,1",
+     "a"
+    ],
+    [
+     "1,2",
+     "a"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Accept where both hold",
+   "text": "Only the pair 1,2 has exactly one a and at least two b’s. Count: 2 · 3 + 1 = 7 states.",
+   "accept": [
+    "1,2"
+   ]
+  }
+ ]
+}

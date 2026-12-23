@@ -1,0 +1,49 @@
+{
+  "kind": "decide",
+  "title": "A repeated configuration",
+  "hint": "A smaller machine than in the question, with the same proof.",
+  "scene": "run",
+  "machine": {
+    "start": "s",
+    "states": [
+      "s",
+      "t"
+    ],
+    "delta": {
+      "s 1": [
+        "s",
+        "1",
+        "R"
+      ],
+      "s ␣": [
+        "t",
+        "␣",
+        "L"
+      ],
+      "t 1": [
+        "t",
+        "1",
+        "L"
+      ],
+      "t ␣": [
+        "s",
+        "␣",
+        "R"
+      ]
+    }
+  },
+  "input": "1",
+  "from": -1,
+  "cells": 3,
+  "steps": 4,
+  "watch": "configuration",
+  "start": {
+    "title": "A machine that stays in 3 cells",
+    "text": "Write down the state and the place of the head after every step. The tape must be compared too."
+  },
+  "end": {
+    "title": "Seen before",
+    "text": "The same state, the same place and the same tape as at the start. So the next steps will be the same as well.",
+    "result": "It loops, and we can say so."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Remember the last two symbols",
+  "kind": "direct",
+  "expr": "(a+b)*a(a+b)",
+  "more": []
+}

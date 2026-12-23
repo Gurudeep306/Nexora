@@ -1,0 +1,91 @@
+{
+ "kind": "together",
+ "title": "Two fingers, one pair",
+ "hint": "Even number of a’s, and ends in b. Change the condition under the same run.",
+ "op": "and",
+ "tries": [
+  "abab",
+  "ab",
+  "baa"
+ ],
+ "machines": [
+  {
+   "name": "Even a’s",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "e",
+    "accept": [
+     "e"
+    ],
+    "states": [
+     {
+      "id": "e",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "o",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "e": {
+      "a": "o",
+      "b": "e"
+     },
+     "o": {
+      "a": "e",
+      "b": "o"
+     }
+    }
+   }
+  },
+  {
+   "name": "Ends in b",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "y"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "x",
+      "b": "y"
+     },
+     "y": {
+      "a": "x",
+      "b": "y"
+     }
+    }
+   }
+  }
+ ]
+}
