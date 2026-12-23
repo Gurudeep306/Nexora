@@ -565,7 +565,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
                   <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-10">
                     {roles.map((r) => (
                       <span key={r} className="vzi-legend">
-                        <span className="nm-swatch" data-tone={ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
+                        <span className="nm-swatch" data-tone={r === 'window' ? 'visited' : ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
                       </span>
                     ))}
                   </div>

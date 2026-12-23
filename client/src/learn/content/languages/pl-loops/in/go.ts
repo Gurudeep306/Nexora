@@ -21,14 +21,14 @@ fmt.Println("go!")  // @after
 count := 0              // @start
 for {
 	count++             // @body
-	n = n / 10          // @step
+	n /= 10          // @step
 	if n == 0 {         // @test
 		break
 	}
 }
 fmt.Println(count)      // @after
 `,
-      words: { before: 'count := 0', body: 'count++', step: 'n = n / 10', test: 'n > 0', after: 'Println(count)' },
+      words: { before: 'count := 0', body: 'count++', step: 'n /= 10', test: 'n == 0', after: 'Println(count)' },
     },
     'pl-loop-for': {
       code: prog`
@@ -213,7 +213,7 @@ func main() {
 	digits := 0
 	for n > 0 {
 		digits++
-		n = n / 10
+		n /= 10
 	}
 	fmt.Println("digits:", digits)
 }
@@ -232,7 +232,7 @@ func main() {
 	digits := 0
 	for {
 		digits++
-		n = n / 10
+		n /= 10
 		if n == 0 {
 			break
 		}
@@ -381,7 +381,8 @@ func main() {
 	fmt.Println("go!")
 }
 `,
-      line: [7, 8],
+      line: 8,
+      missing: true,
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',

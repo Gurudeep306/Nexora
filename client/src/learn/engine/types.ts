@@ -15,6 +15,7 @@ export type Role =
   | 'active' // the element being looked at right now
   | 'compare' // being compared
   | 'swap' // being moved / swapped
+  | 'pick' // the one to watch: the frame's single accent
   | 'write' // just written
   | 'found' // a match / answer
   | 'done' // finished, final position

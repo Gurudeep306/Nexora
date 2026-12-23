@@ -6,6 +6,7 @@
   section. Below the list, one link to the lesson's questions.
 */
 import { useEffect, type ReactNode } from 'react'
+import { isTyping } from '@/components/shell/keys/keymap'
 import { prefersReducedMotion } from '@/lib/inkMotion'
 import { visibleOutline, type OutlineEntry } from './readerLogic'
 
@@ -18,8 +19,7 @@ export function InkOutline({ items, active, after }: { items: OutlineEntry[]; ac
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return
       if (e.key !== 'j' && e.key !== 'k') return
-      const t = e.target as HTMLElement | null
-      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || t.closest('.cm-editor'))) return
+      if (isTyping(e.target)) return
       const at = h2s.findIndex((h) => h.id === active)
       const to = h2s[e.key === 'j' ? Math.min(h2s.length - 1, at + 1) : Math.max(0, at - 1)]
       if (!to) return

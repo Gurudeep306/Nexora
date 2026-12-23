@@ -26,6 +26,16 @@ while (money < goal) {
 }
 console.log(money);
 `,
+    'no-update': prog`
+const goal = Number(require("fs").readFileSync(0, "utf8"));
+
+let money = 1;
+let days = 0;
+while (money < goal) {
+  days++;
+}
+console.log(days);
+`,
   },
   table: {
     'stops-early': prog`
@@ -39,6 +49,13 @@ for (let i = 1; i <= 4; i++) {
 const n = Number(require("fs").readFileSync(0, "utf8"));
 
 for (let i = 0; i <= 4; i++) {
+  console.log(n * i);
+}
+`,
+    'six-lines': prog`
+const n = Number(require("fs").readFileSync(0, "utf8"));
+
+for (let i = 0; i <= 5; i++) {
   console.log(n * i);
 }
 `,
@@ -120,6 +137,29 @@ if (at >= 0) {
 } else {
   console.log("none");
 }
+`,
+    'none-each': prog`
+const xs = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+
+for (const [i, x] of xs.entries()) {
+  if (x < 0) {
+    console.log(i);
+    break;
+  } else {
+    console.log("none");
+  }
+}
+`,
+    'none-after': prog`
+const xs = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+
+for (const [i, x] of xs.entries()) {
+  if (x < 0) {
+    console.log(i);
+    break;
+  }
+}
+console.log("none");
 `,
   },
   streak: {

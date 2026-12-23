@@ -97,7 +97,11 @@ is a method to choose (find the largest, reverse a list), not where a picture ex
 **The reader taps the wrong line before running.** `line` in `breaks[id]` counts from 1 in `code`. Give a list when
 several lines are fair answers (a missing update: the test, or the body), the one to point at first. The fix must
 change one of them or sit right next to it. The title says what the program is for and `say` what it should print;
-neither says what is wrong.
+neither says what is wrong. When nothing is wrong and a line is missing, add `missing: true` and let `line` be the one it
+should come after.
+
+**One thing to watch.** The role `pick` gives a box the picture's single accent (the best so far, the one just found). At
+most one box a step has it; when the next one gets it, turn the old one to `done`.
 
 **Known mistakes get their own reply.** At least two `slips` for every make:
 
