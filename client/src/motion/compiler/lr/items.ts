@@ -204,12 +204,39 @@ function laid(M: ReturnType<typeof motion>, b: Built, p: number[], filled: boole
   return { G, rows, looksOf }
 }
 
+/** Two small CLR(1) sets with a finished item in common that are not twins. */
+function almost(b: Built): [number, number] | undefined {
+  const sets = b.auto.lr1.states.map((s) => gathered(s))
+  for (let i = 0; i < sets.length; i++)
+    for (let j = i + 1; j < sets.length; j++)
+      if (sets[i].length < 6 && sets[j].length < 6 && coreKey(b.auto.lr1.states[i]) !== coreKey(b.auto.lr1.states[j]) && sets[i].some((x) => x.n && done(b.g, x) && sets[j].some((y) => y.n === x.n && y.dot === x.dot))) return [i, j]
+}
+
 function unite(b: Built): Lesson {
   const { g } = b
   const M = motion({ id: 'lr-merge', eyebrow: 'CLR(1) to LALR(1)', title: 'Lay the sets over each other' })
   const { parts, states } = b.auto.lalr
   const twins = parts!.map((p, i) => ({ p, i })).filter((x) => x.p.length > 1)
   if (!twins.length) {
+    // The nearest miss: two sets that share a finished item and still differ in another one.
+    const near = almost(b)
+    if (near) {
+      const [i, j] = near
+      const have = [i, j].map((x) => gathered(b.auto.lr1.states[x]))
+      const all = [...have[0], ...have[1].filter((y) => !have[0].some((x) => x.n === y.n && x.dot === y.dot))]
+      const G = M.grid('near', all.map((x) => have.map((h) => list(h.find((y) => y.n === x.n && y.dot === x.dot)?.looks ?? []))), { title: 'Lookaheads', rowHeads: all.map((x) => core(g, x)), colHeads: [String(i), String(j)] })
+      ;[G.s.textMode, G.s.wrapMax] = ['wrap', 32]
+      const share = all.findIndex((x) => have.every((h) => h.some((y) => y.n === x.n && y.dot === x.dot)))
+      const lone = all.findIndex((x) => !have.every((h) => h.some((y) => y.n === x.n && y.dot === x.dot)))
+      const without = have[0].some((y) => y.n === all[lone].n && y.dot === all[lone].dot) ? j : i
+      G.mark(share, 0, 'focus').mark(share, 1, 'focus')
+      M.step(`States ${i} and ${j} look alike`, `Both hold ${core(g, all[share])}, with its lookaheads in the cells. Are they twins?`)
+      M.calm(false)
+      G.mark(lone, without === i ? 0 : 1, 'error')
+      M.step('One item is missing', `State ${without} has no ${core(g, all[lone])}. Twins must agree in every item, so these two stay apart.`)
+      M.calm(false)
+      clearStage(M)
+    }
     const none = new Sheet(M, 'none', ['states'])
     for (const [name, n] of [['CLR(1)', full(b)], ['LALR(1)', states.length]] as const) none.add(name, [n])
     M.step('Nothing to merge', 'No two sets have the same items. So the LALR(1) table is the CLR(1) table.')
