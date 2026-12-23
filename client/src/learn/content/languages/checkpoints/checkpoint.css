@@ -1,0 +1,91 @@
+/*
+  A checkpoint of the languages course (CheckpointPage.tsx). Tokens only; the
+  editor, results and code use the lesson blocks' own classes (ui/pl/pl-ink.css).
+*/
+:root[data-ui='ink'] .ck { container: ck / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+
+/* ── The finished program's run ── */
+:root[data-ui='ink'] .ck-run { min-inline-size: 0; margin: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
+:root[data-ui='ink'] .ck-run-cap { margin: 0 0 var(--s3); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .ck-term { padding: var(--s3) var(--s4); border-radius: var(--r-sm); background-color: var(--surface-2); overflow-x: auto; }
+:root[data-ui='ink'] .ck-term:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .ck-line { display: flex; align-items: baseline; gap: var(--s4); inline-size: max-content; min-inline-size: 100%; }
+:root[data-ui='ink'] .ck-by { flex: none; inline-size: 4rem; color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1.8 var(--font-ui); }
+:root[data-ui='ink'] .ck-line :is(kbd, samp) { padding: 0; border: 0; background: none; box-shadow: none; color: var(--text); font: var(--w-ui) var(--t-code) / 1.8 var(--font-code); white-space: pre; }
+:root[data-ui='ink'] .ck-line kbd { color: var(--link); }
+:root[data-ui='ink'] .ck-line samp > span { transition: color var(--d-panel, 200ms) ease-out; }
+:root[data-ui='ink'] .ck-line samp > [data-state='later'] { color: var(--text-2); }
+:root[data-ui='ink'] .ck-line samp > [data-state='now'] { box-shadow: inset 0 -2px 0 var(--area-solid); }
+:root[data-ui='ink'] .ck-line samp > [data-state='done'] { animation: ck-print 420ms ease-out; }
+@keyframes ck-print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* ── Steps ── */
+:root[data-ui='ink'] .ck-steps { --node: 32px; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .ck-step { position: relative; padding-block-end: var(--s2); }
+:root[data-ui='ink'] .ck-step:not(:last-child)::before {
+  content: ''; position: absolute; inset-block: calc(var(--s3) + var(--node) + 4px) calc(var(--s3) * -1 + 4px);
+  inset-inline-start: calc(var(--s2) + var(--node) / 2 - 1px); inline-size: 2px; border-radius: var(--r-full); background-color: var(--hair);
+}
+:root[data-ui='ink'] .ck-step[data-state='done']::before { background-color: var(--area-solid); }
+:root[data-ui='ink'] .ck-step-h { margin: 0; }
+:root[data-ui='ink'] .ck-step-btn {
+  display: grid; grid-template-columns: var(--node) minmax(0, 1fr) auto 16px; align-items: center; gap: 0 var(--s4); inline-size: 100%; padding: var(--s3) var(--s2);
+  border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; scroll-margin-block-start: calc(var(--topbar) + var(--s8));
+  transition: background-color var(--d-hover) var(--ease-hover);
+}
+:root[data-ui='ink'] .ck-step-btn:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .ck-step-btn:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: -2px; }
+:root[data-ui='ink'] .ck-node { position: relative; z-index: 1; display: grid; place-items: center; inline-size: var(--node); block-size: var(--node); border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .ck-step[data-state='done'] .ck-node { background-color: var(--area-tint); color: var(--area-text); }
+:root[data-ui='ink'] .ck-step[data-state='current'] .ck-node { background-color: var(--text); color: var(--bg); }
+:root[data-ui='ink'] .ck-step-title { font: var(--w-title) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .ck-step-state { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ck-chev { color: var(--text-3); transition: rotate var(--d-menu) var(--ease-move); }
+:root[data-ui='ink'] .ck-step-btn[data-panel-open] .ck-chev { rotate: 90deg; }
+:root[data-ui='ink'] .ck-step-body { padding: var(--s1) 0 var(--s4) calc(var(--s2) + var(--node) + var(--s4)); }
+:root[data-ui='ink'] .ck-after { margin: var(--s4) 0 0; }
+
+/* ── Prove it ── */
+:root[data-ui='ink'] .ck-top { margin-block-end: var(--s6); scroll-margin-block-start: calc(var(--topbar) + var(--s8)); }
+:root[data-ui='ink'] .ck-top:focus { outline: none; }
+:root[data-ui='ink'] :is(.ck-rules, .ck-result-p) { max-inline-size: 68ch; margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .ck-result { gap: var(--s3); }
+:root[data-ui='ink'] .ck-result-h { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--text); font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); }
+:root[data-ui='ink'] :is(.ck-result-i, .ck-mark)[data-tone='ok'] { color: var(--ok); }
+:root[data-ui='ink'] :is(.ck-result-i, .ck-mark)[data-tone='err'] { color: var(--err); }
+:root[data-ui='ink'] .ck-result-i { display: inline-flex; }
+:root[data-ui='ink'] .ck-qs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .ck-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
+:root[data-ui='ink'] .ck-card :is(.plb-head, .plb-say) { margin-block: 0; }
+:root[data-ui='ink'] .ck-q-h { display: flex; gap: var(--s3); margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); }
+:root[data-ui='ink'] .ck-q-n { flex: none; min-inline-size: 1.5ch; color: var(--text-2); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .ck-mark { display: inline-flex; flex: none; align-items: center; gap: var(--s1); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ck-why { display: grid; gap: var(--s2); max-inline-size: 68ch; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .ck-why p { margin: 0; }
+:root[data-ui='ink'] :is(.ck-why, .ck-card) code { font-family: var(--font-code); }
+:root[data-ui='ink'] .ck-taught { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .ck-taught a { display: inline-flex; align-items: center; gap: var(--s1); margin-inline-end: var(--s3); color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .ck-hand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-block-start: var(--s6); }
+
+@container ck (max-width: 559px) {
+  :root[data-ui='ink'] .ck-steps { --node: 28px; }
+  :root[data-ui='ink'] .ck-step-btn { gap: 0 var(--s3); }
+  :root[data-ui='ink'] .ck-step-body { padding-inline-start: 0; }
+  /* The open step uses the whole width, so the line stops above it. */
+  :root[data-ui='ink'] .ck-step:has(.ck-step-btn[data-panel-open])::before { display: none; }
+  /* A long line goes on below instead of running out of the box. */
+  :root[data-ui='ink'] .ck-line { gap: var(--s3); inline-size: auto; }
+  :root[data-ui='ink'] .ck-line :is(kbd, samp) { min-inline-size: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* To say what a program prints, all of it has to be in view: long lines go on below, indented. */
+  :root[data-ui='ink'] .ck-card .plb-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  :root[data-ui='ink'] .ck-card .plb-code .plb-line { display: block; padding-inline-start: calc(2ch + var(--s3) + 2ch); text-indent: calc(-4ch - var(--s3)); }
+  :root[data-ui='ink'] .ck-card .plb-code[data-numbers] .plb-line::before { margin-inline-end: var(--s3); text-indent: 0; }
+  :root[data-ui='ink'] .ck-card .plb-taps > div { inline-size: auto; min-inline-size: 0; }
+  :root[data-ui='ink'] .ck-card .plb-tap { white-space: pre-wrap; }
+  :root[data-ui='ink'] .ck-card .plb-tap > :last-child { min-inline-size: 0; overflow-wrap: anywhere; }
+  :root[data-ui='ink'] .ck-by { inline-size: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ui='ink'] .ck-line samp > [data-state='done'] { animation: none; }
+  :root[data-ui='ink'] :is(.ck-chev, .ck-line samp > span) { transition: none; }
+}
