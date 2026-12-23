@@ -42,6 +42,13 @@ export interface Area {
 export interface Box extends Rec {
   kids: Box[]
 }
+/** A call in an activation tree, with the calls it made. */
+export interface Call {
+  id: string
+  name: string
+  tone?: Tone
+  kids: Call[]
+}
 export interface Picture {
   areas: Area[]
   arrows: Arrow[]
@@ -51,6 +58,8 @@ export interface Picture {
   beside?: boolean
   /** In place of areas: boxes inside boxes (every step of a run, or none). */
   nest?: Box
+  /** An activation tree, with the areas beside it (every step of a run, or none; its areas have no arrows). */
+  tree?: Call
 }
 
 /** A lesson whose steps are drawn as records: one picture for each frame. */

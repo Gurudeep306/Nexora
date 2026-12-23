@@ -4,10 +4,8 @@
   compiler/records/.
 */
 import { motion } from '../../record.ts'
-import type { Tone } from '../../model.ts'
-import { parseTree } from '../draw.ts'
 import { view, type Control, type Task, type Views } from '../view.ts'
-import type { Area, Arrow, Picture, Rec, RecordLesson, Row } from '../records/picture.ts'
+import type { Area, Arrow, Call, Picture, Rec, RecordLesson, Row } from '../records/picture.ts'
 import { readProgram } from '../runtime/lang.ts'
 import { run, slotsOf, valueText, type Frame } from '../runtime/run.ts'
 import { play } from '../runtime/scene.ts'
@@ -191,48 +189,42 @@ interface TreeData {
   /** Draw the stack too, and stop at every return. */
   stack?: boolean
 }
-function tree(d: TreeData, lines: string[]) {
+function tree(d: TreeData, lines: string[]): RecordLesson {
   const p = readProgram(lines)
-  const m = motion({ id: 'runtime-tree', eyebrow: 'Runtime', title: 'The activation tree', code: { lang: 'C', lines } })
-  const T = parseTree(m, 'tree', 'Activation tree')
-  const S = d.stack ? m.stack('stack', [], { title: 'Stack' }) : null
-  const node = new Map<Frame, string>(), kids = new Map<Frame, number>()
+  const b = book('runtime-tree', 'The activation tree', lines)
+  const node = new Map<Frame, Call>()
   const calls: string[] = [], returns: string[] = []
+  let root: Call | null = null
   const paint = (stack: Frame[]) => {
-    for (const [f, id] of node) m.mark(id, (f === stack[stack.length - 1] ? 'active' : stack.includes(f) ? 'visited' : 'base') as Tone)
-    if (S) S.s.order!.forEach((id, i, all) => m.mark(id!, i === all.length - 1 ? 'active' : null))
+    const now = stack[stack.length - 1]
+    for (const [f, c] of node) c.tone = f === now ? 'now' : stack.includes(f) ? 'seen' : undefined
+    const records = stack.filter((f) => f.n).map((f): Rec => ({ id: `r${f.n}`, name: f.label, tone: f === now ? 'now' : undefined, rows: [] }))
+    return { areas: d.stack ? [{ id: 'stack', title: 'Stack', records }] : [], arrows: [], tree: root! }
   }
   run(p, {}, (e, stack) => {
     if (e.t !== 'call' && e.t !== 'return') return
-    if (calls.length > 12) throw new Error('That tree has more than 12 calls. Use a smaller number.')
     const { frame: f } = e
     const up = f.control!
     if (e.t === 'call') {
-      const id = T.node(f.label)
-      node.set(f, id)
-      if (up.n) {
-        T.attach(node.get(up)!, id, kids.get(up) ?? 0)
-        kids.set(up, (kids.get(up) ?? 0) + 1)
-      } else T.setRoot(id)
+      if (calls.length === 15) throw new Error('That tree has more than 15 calls. Use a smaller number.')
+      const c: Call = { id: `c${f.n}`, name: f.label, kids: [] }
+      node.set(f, c)
+      if (up.n) node.get(up)!.kids.push(c)
+      else root = c
       calls.push(f.label)
-      S?.push(f.label)
-      paint(stack)
-      const nth = kids.get(up) ?? 0
-      m.step(up.n ? `${up.label} calls ${f.label}` : 'main starts', up.n ? (S ? `Go down one edge, push one record. The stack is the path from main to ${f.label}: ${stack.length - 1} records.` : `A new node under its caller${nth > 1 ? `, after the ${nth - 1 === 1 ? 'earlier call' : `${nth - 1} earlier calls`}` : ''}. ${f.label} is running now.`) : 'The root of the tree is the call of main.', { line: e.line })
+      const nth = up.n ? node.get(up)!.kids.length : 0
+      const text = !up.n ? 'The root of the tree is the call of main.' : d.stack ? `Go down one edge, push one record. The stack is the path from main to ${f.label}: ${stack.length - 1} records.` : `A new node under its caller${nth > 1 ? `, after the ${nth === 2 ? 'earlier call' : `${nth - 1} earlier calls`}` : ''}. ${f.label} is running now.`
+      b.step(up.n ? `${up.label} calls ${f.label}` : 'main starts', text, paint(stack), e.line)
     } else {
       returns.push(f.label)
-      if (!S) return
+      if (!d.stack) return
       const v = e.value === null ? '' : ` ${valueText(e.value)}`
-      if (S.size > 1) S.pop()
-      paint(up.n ? stack : [...stack, f])
-      m.step(`${f.label} returns${v}`, up.n ? `Go back up one edge, pop one record. ${up.label} is running again.` : 'main is the last to return, and the stack is empty after it.', { line: e.line })
+      b.step(`${f.label} returns${v}`, up.n ? `Go back up one edge, pop one record. ${up.label} is running again.` : 'main is the last to return, and the stack is empty after it.', paint(stack.filter((x) => x !== f)), e.line)
     }
   })
-  for (const id of node.values()) m.mark(id, null)
-  const fit = (xs: string[]) => xs.join(' ')
-  const words = `Calls, each node before its children: ${fit(calls)}. Returns, each node after its children: ${fit(returns)}.`
-  m.step(`${calls.length} calls, ${calls.length} nodes`, words.length <= 260 ? words : `Calls come in preorder, each node before its children. Returns come in postorder, each node after its children.`)
-  return m.done()
+  const words = `Calls, each node before its children: ${calls.join(' ')}. Returns, each node after its children: ${returns.join(' ')}.`
+  b.step(`${calls.length} calls, ${calls.length} nodes`, words.length <= 260 ? words : `Calls come in preorder, each node before its children. Returns come in postorder, each node after its children.`, paint([]))
+  return b.done()
 }
 
 /* ── One record, field by field ──────────────────────────────────────────── */
@@ -313,12 +305,9 @@ function display(lines: string[]): RecordLesson {
       b.step(f.fn === 'main' ? 'main starts at level 1' : `${f.control!.label} calls ${f.label}`, old ? `${f.fn} is at level ${f.depth}, and d[${f.depth}] is in use for ${old.label}. The new record keeps the old value, then d[${f.depth}] leads to it.` : `${f.fn} is at level ${f.depth} of the text, so d[${f.depth}] leads to its record.`, pic(stack, { [`d${f.depth}`]: 'now', [`r${f.n}.old`]: old ? 'new' : undefined }), e.line)
     } else if (e.t === 'return') {
       const { frame: f } = e
-      const before = pic(stack, { [`d${f.depth}`]: 'now' }, f)
       d[f.depth] = saved.get(f)!
       if (f.fn === 'main') return
-      const p2 = pic(stack, { [`d${f.depth}`]: 'now' }, f)
-      void before
-      b.step(`${f.label} returns`, d[f.depth] ? `d[${f.depth}] gets its old value back, so it leads to ${d[f.depth]!.label} again.` : `d[${f.depth}] was empty before this call, and it is empty again.`, p2, e.line)
+      b.step(`${f.label} returns`, d[f.depth] ? `d[${f.depth}] gets its old value back, so it leads to ${d[f.depth]!.label} again.` : `d[${f.depth}] was empty before this call, and it is empty again.`, pic(stack, { [`d${f.depth}`]: 'now' }, f), e.line)
     } else if (e.t === 'read' && e.path.length > 1 && !e.slot.proc && e.frame.n) {
       const user = stack[stack.length - 1]
       b.step(`${user.fn} reads ${e.slot.name}`, `${e.slot.name} belongs to ${e.frame.fn}, at level ${e.frame.depth}. d[${e.frame.depth}] leads straight to it: one step. Access links would take ${e.path.length - 1}.`, pic(stack, { [`d${e.frame.depth}`]: 'now', [`r${e.frame.n}.${e.slot.name}`]: 'new' }), e.line)
@@ -338,19 +327,15 @@ interface LinksTask {
 function linksTask(d: LinksTask): Task {
   const p = readProgram(d.program)
   let got: { f: Frame; stack: string[] } | null = null
-  let stopped = 0
   run(p, {}, (e, stack) => {
-    if (e.t === 'call' && e.frame.n === d.at) {
-      got = { f: e.frame, stack: stack.filter((f) => f.n).map((f) => f.label) }
-      stopped = e.line
-    }
+    if (e.t === 'call' && e.frame.n === d.at) got = { f: e.frame, stack: stack.filter((f) => f.n).map((f) => f.label) }
   })
   if (!got) throw new Error(`The program makes fewer than ${d.at} calls.`)
   const { f, stack } = got as { f: Frame; stack: string[] }
-  void stopped
   if (new Set(stack).size < stack.length) throw new Error('Two records have the same name: give the calls different arguments.')
   const below = stack.slice(0, -1).reverse()
   return {
+    code: d.program,
     ask: `The stack holds ${stack.join(', ')}, newest last. Where do the two links of ${f.label} lead?`,
     clue: `Control link: who called it? Access link: inside which procedure is the text of ${f.fn} written?`,
     gaps: [
@@ -383,21 +368,24 @@ function stackTask(d: StackTask): Task {
     if (e.frame.n === d.at) [now, label] = [stack.length - 1, e.frame.label]
   })
   if (!now) throw new Error(`The program makes fewer than ${d.at} calls.`)
-  if (seen.filter((x) => x === label).length > 1) throw new Error(`${label} runs more than once: choose another call.`)
+  // The same call can come twice: say which one is meant.
+  const nth = seen.slice(0, d.at).filter((x) => x === label).length
+  const which = seen.filter((x) => x === label).length > 1 ? `the ${['first', 'second', 'third', 'fourth', 'fifth'][nth - 1]} ${label}` : label
   const answer = { now: String(now), most: String(most), all: String(seen.length) }
   return {
-    ask: `Draw the activation tree of the program below. Count main too.\n${d.program.join('\n')}`,
+    ask: 'Draw the activation tree of this program. Count main too.',
+    code: d.program,
     clue: 'The stack is one path of the tree, from main down to the running call. Its largest size is the number of nodes on the longest path.',
     gaps: [
       { key: 'all', label: 'Calls in all', max: 3 },
-      { key: 'now', label: `Records while ${label} runs`, max: 3 },
+      { key: 'now', label: `Records while ${which} runs`, max: 3 },
       { key: 'most', label: 'Records at most', max: 3 },
     ],
     answer,
     check: (g) => {
       const bad = (['all', 'now', 'most'] as const).find((k) => g[k].trim() !== answer[k])
       if (!bad) return { ok: true, say: 'Right.' }
-      const say = { all: 'Count one node for every call, also when the same procedure runs again.', now: `Count the nodes on the path from main to ${label}, both ends included.`, most: 'Take the longest path from main to a leaf, not all the nodes.' }[bad]
+      const say = { all: 'Count one node for every call, also when the same procedure runs again.', now: `Count the nodes on the path from main to ${which}, both ends included.`, most: 'Take the longest path from main to a leaf, not all the nodes.' }[bad]
       return { ok: false, say, show: tree({ tries: [], stack: true }, d.program) }
     },
   }

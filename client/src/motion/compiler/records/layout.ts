@@ -4,7 +4,7 @@
   stands on its lowest record, so nothing moves when a call comes or goes.
   Arrows run in lanes beside the column, the shortest ones nearest to it.
 */
-import type { Arrow, Area, Box, Picture, Rec, Tone } from './picture.ts'
+import type { Arrow, Area, Box, Call, Picture, Rec, Tone } from './picture.ts'
 
 export const HEAD = 30
 export const ROW = 22
@@ -85,8 +85,71 @@ function layoutBoxes(pics: Picture[], width: number): Laid {
   return { w: Math.ceil(w), h: Math.ceil(h) + 2, need: Math.ceil(need), steps }
 }
 
+/** An activation tree. Every call has its place from the start, so the tree never moves while it grows. */
+function layoutTree(pics: Picture[], width: number): Laid {
+  const [NODE, LEVEL, SIDE] = [26, 50, 40]
+  const at = new Map<string, { x: number; w: number }>()
+  // The whole tree: every call of every step, under its caller, in the order they came.
+  const kids = new Map<string, Call[]>()
+  const collect = (c: Call) => {
+    const all = kids.get(c.id) ?? []
+    kids.set(c.id, all)
+    for (const k of c.kids) {
+      if (!all.some((x) => x.id === k.id)) all.push(k)
+      collect(k)
+    }
+  }
+  pics.forEach((p) => collect(p.tree!))
+  let deep = 0
+  const size = (c: Call) => wide(c.name, CELL, true) + 10
+  // Widths first with no spare room, then the free width goes between the calls.
+  const place = (c: Call, x: number, gap: number, level: number): number => {
+    deep = Math.max(deep, level)
+    const mine = kids.get(c.id)!
+    let end = x
+    for (const k of mine) end = place(k, end, gap, level + 1) + gap
+    const w = size(c)
+    const span = Math.max(w, end - gap - x)
+    const [first, last] = [at.get(mine[0]?.id), at.get(mine[mine.length - 1]?.id)]
+    const mid = first && last && span > w ? (first.x + last.x) / 2 : x + span / 2
+    at.set(c.id, { x: mine.length && span === w ? x + w / 2 : mid, w })
+    return x + span
+  }
+  const root = pics[0].tree!
+  const areas = pics[0].areas.length ? layoutRecords(pics.map(({ areas, arrows }) => ({ areas, arrows })), width) : null
+  let tw = place(root, 0, 5, 1)
+  const need = Math.max(tw, areas?.need ?? 0) + 2
+  const beside = areas !== null && tw + SIDE + areas.w <= width
+  for (const gap of [18, 14, 10]) {
+    const w = place(root, 0, gap, 1)
+    if (w + (beside ? SIDE + areas.w : 0) <= width) {
+      tw = w
+      break
+    }
+    tw = place(root, 0, 5, 1)
+  }
+  const th = (deep - 1) * LEVEL + NODE + 2
+  const [dx, dy] = beside ? [tw + SIDE, 0] : [0, th + 22]
+  const steps = pics.map((p, i) => {
+    const items: Item[] = []
+    const put = (c: Call, level: number, from?: { x: number; y: number }) => {
+      const { x, w } = at.get(c.id)!
+      const y = 1 + (level - 1) * LEVEL
+      if (from) items.unshift({ id: `e:${c.id}`, k: 'path', cls: 'rc-wire', tone: c.tone, d: `M${from.x + 1} ${from.y}L${x + 1} ${y}` })
+      items.push({ id: c.id, k: 'rect', cls: 'rc-card', tone: c.tone, x: x - w / 2 + 1, y, w, h: NODE, r: 6 })
+      items.push({ id: `${c.id}:n`, k: 'text', cls: 'rc-call', tone: c.tone, x: x + 1, y: y + NODE / 2, t: c.name })
+      for (const k of c.kids) put(k, level + 1, { x, y: y + NODE })
+    }
+    put(p.tree!, 1)
+    for (const it of areas?.steps[i] ?? []) items.push(it.k === 'rect' || it.k === 'text' ? { ...it, id: `s:${it.id}`, x: it.x + dx, y: it.y + dy } : it)
+    return items
+  })
+  return { w: Math.ceil(beside ? dx + areas.w : Math.max(tw + 2, areas?.w ?? 0)), h: Math.ceil(beside ? Math.max(th, areas.h) : areas ? dy + areas.h : th), need: Math.ceil(need), steps }
+}
+
 export function layoutRecords(pics: Picture[], width: number): Laid {
   if (pics[0].nest) return layoutBoxes(pics, width)
+  if (pics[0].tree) return layoutTree(pics, width)
   const areas = new Map<string, { title?: string; heights: Map<string, number>; need: number }>()
   // The places of a stack: the n-th record from the bottom, as tall as the tallest that ever stands there.
   const slots = new Map<string, number[]>()

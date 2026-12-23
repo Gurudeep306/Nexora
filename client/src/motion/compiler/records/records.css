@@ -5,6 +5,7 @@
 text.rc { dominant-baseline: central; font: 500 12.5px var(--fig-mono); fill: var(--fig-ink); }
 text.rc-title { font: 500 12px var(--fig-sans); fill: var(--fig-index); }
 text.rc-name { font-weight: 600; font-size: 13px; }
+text.rc-call { text-anchor: middle; }
 text.rc-note { font: 500 11px var(--fig-sans); fill: var(--fig-index); text-anchor: end; }
 text.rc-var { fill: var(--fig-line); }
 text.rc-val { font-weight: 600; text-anchor: end; }
@@ -28,6 +29,7 @@ text:is(.rc-var, .rc-val):is([data-tone='now'], [data-tone='bad']) { fill: var(-
 
 .rc-wire { fill: none; stroke: var(--fig-quiet); stroke-width: 1.5px; }
 .rc-wire[data-dash] { stroke-dasharray: 4 3; }
+.rc-wire[data-tone='seen'] { stroke: var(--fig-line); }
 .rc-tip { fill: var(--fig-quiet); }
 .rc-wire[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
 .rc-tip[data-tone='now'] { fill: var(--fig-accent); }
