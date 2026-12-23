@@ -123,7 +123,7 @@ export function VizPlayer({
             title={f.hint}
             spellCheck={false}
             inputMode={f.type === 'string' ? 'text' : 'numeric'}
-            className={cn('vzi-input', f.type === 'array' ? 'w-full' : 'w-20')}
+            className={cn('vzi-input', f.type === 'array' ? 'w-full' : f.type === 'string' ? 'w-44' : 'w-20')}
           />
         </label>
       ))}

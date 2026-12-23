@@ -301,7 +301,8 @@ export interface FramesState {
   calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string }[]
   /** Scopes instead of calls: each is a room inside the one before it. */
   rooms?: boolean
-  objects: { id: string; label: string; cells: { id: string; name?: string; v: Scalar; role?: Role }[] }[]
+  /** A cell with `ref` points at another object; `far` puts an object in a second column, for what others point at. */
+  objects: { id: string; label: string; far?: boolean; cells: { id: string; name?: string; v: Scalar; ref?: string; role?: Role }[] }[]
   /** Values on their way from a caller's box to a parameter, by box id. */
   copies: { from: string; to: string; label?: string }[]
 }
