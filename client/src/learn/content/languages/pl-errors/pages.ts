@@ -190,7 +190,7 @@ export const refuse: Page = {
 export const quiet: Page = {
   id: 'quiet',
   title: 'Don’t hide it',
-  summary: 'A hidden error comes back as a wrong answer.',
+  summary: 'Hidden errors come back as wrong answers.',
   blocks: [
     { t: 'viz', algo: 'pl-err-hide', caption: 'A made-up 0 looks like a mark. A skipped one is reported.' },
     { t: 'syntax', id: 'quiet', title: 'When there is no answer' },

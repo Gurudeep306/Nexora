@@ -42,9 +42,7 @@ for (const word of words) {      // @start
   try {
     total += toNumber(word);     // @read
     count++;
-  } catch {
-    skipped++;                   // @bad
-  }
+  } catch { skipped++; }         // @bad
 }
 // hide it
 show(total / words.length);      // @hide

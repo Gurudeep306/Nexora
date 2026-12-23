@@ -178,7 +178,7 @@ export const hide: Algorithm = {
     const low = Math.floor(sum / words.length)
     const right = good.length ? String(Math.floor(sum / good.length)) : 'none'
     return trace((t) => {
-      const G = t.grid('g', [...words.map((w) => [w, '', '']), ['', '', '']], { label: 'one mark can’t be read', rowLabels: [...words.map(() => ''), 'average'], colLabels: ['word', 'hide it', 'say it'] })
+      const G = t.grid('g', [...words.map((w) => [w, '', '']), ['', '', '']], { rowLabels: [...words.map(() => ''), 'average'], colLabels: ['word', 'hide it', 'say it'] })
       t.step('start', 'Two programs read the same marks.')
       words.forEach((w, i) => {
         G.clear()
