@@ -38,7 +38,7 @@ export const push: Algorithm = {
     const x = num(inp.x, 2, 0, 99)
     return trace((t) => {
       const T = t.tree('t', { binary: true })
-      const id = h.map((v, k) => T.node(v))
+      const id = h.map((v) => T.node(v))
       id.forEach((n, k) => {
         if (k === 0) T.setRoot(n)
         else T.setChild(id[(k - 1) >> 1], (k - 1) % 2, n)
