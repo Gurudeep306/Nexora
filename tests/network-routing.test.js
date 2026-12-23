@@ -2,11 +2,12 @@
 // Routing: the engine behind the figures agrees with the lessons' Python tools, and the claims the lessons make hold.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const root = path.join(__dirname, '..');
-const engine = () => import(pathToFileURL(path.join(root, 'client/src/motion/network/routing/engine.ts')).href);
+const engine = () => import(pathToFileURL(path.join(root, 'client/src/motion/network/rules/routing.ts')).href);
 
 /** Connected networks, the same ones on every run. */
 function invented(count) {
@@ -29,7 +30,7 @@ test('the figures and the check scripts use one truth: costs, rounds, unused lin
   const py = `
 import json, sys
 sys.path.insert(0, "content/gate-notes/_checks/cn")
-from _routing import INF, Net
+from _lib_routing import INF, Net
 n = lambda x: None if x == INF else x
 out = []
 for lines in json.load(sys.stdin):
@@ -92,24 +93,55 @@ test('input a student types is read, or refused with a sentence', async () => {
   for (const [lines, say] of [[['A A 1'], /itself/], [['A B 0'], /1 to 99/], [['A B', 'B A 2'], /twice/], [['A B x'], /1 to 99/], [['7 B'], /router name/], [[], /at least one/]]) assert.throws(() => E.readNet(lines), say);
 });
 
-test('every routing figure fits a phone and a page, gives a reason for each step, and moves cleanly', async () => {
+/** Every figure file of the chapter, and the views no file uses yet with data of their own. */
+const DATA = {
+  four: { nets: [{ name: 'Four', lines: ['A B 1', 'A C 5', 'B C 2', 'C D 1'] }], from: 'A', to: 'D', lost: ['C', 'D'] },
+  five: { nets: [{ name: 'Five', lines: ['A B 2', 'A C 5', 'B C 1', 'B D 7', 'C D 3', 'D E 1'] }], from: 'A', to: 'E', lost: ['D', 'E'] },
+  course: { world: true, from: 'Home', to: 'Web', lost: ['R2', 'Web'] },
+  line: { nets: [{ name: 'Line', lines: ['A B', 'B C'] }], to: 'C', lost: ['B', 'C'] },
+  change: { nets: [{ name: 'Three', lines: ['X Y 4', 'Y Z 1', 'X Z 50'] }], to: 'X', link: ['X', 'Y'], costs: [1, 60] },
+  update: { router: 'R', links: { X: 3, Y: 2, Z: 5 }, said: { X: { P: 7, Q: 4 }, Y: { P: 6, Q: 6 }, Z: { P: 5, Q: 8 } } },
+};
+const DRAWN = { change: ['change'], update: ['update'], first: ['line'], inside: ['line'], equation: ['line'], loss: ['line', 'four', 'five', 'course'], race: ['four', 'course'] };
+
+test('every routing figure keeps the contract: steps, reasons, one thing now, packets on real links', async () => {
   const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href);
-  const { midframes, rest } = require('./helpers/motion-check');
-  const [P, S, V, L, C, R] = await Promise.all(['network/routing/pictures.ts', 'compiler/spec.ts', 'compiler/view.ts', 'layout.ts', 'choreo.ts', 'route.ts'].map(load));
-  const four = { nets: [{ name: 'Four', lines: ['A B 1', 'A C 5', 'B C 2', 'C D 1'] }], at: { A: [0, 0], B: [1.6, 0], C: [0, 1.2], D: [1.6, 1.2] }, from: 'A', to: 'D', lost: ['C', 'D'] };
-  const five = { nets: [{ name: 'Five', lines: ['A B 2', 'A C 5', 'B C 1', 'B D 7', 'C D 3', 'D E 1'] }], at: { A: [0, 0], B: [1.6, 0], C: [0, 1.2], D: [1.6, 1.2], E: [1.6, 2.4] }, from: 'A', to: 'E', lost: ['D', 'E'] };
-  const six = { nets: [{ name: 'Six', lines: ['R1 R2 6', 'R1 R3 3', 'R2 R3 2', 'R2 R4 7', 'R3 R5 9', 'R4 R5 1', 'R4 R6 8', 'R5 R6 4'] }], at: { R1: [0, 0], R2: [1.6, 0], R3: [0, 1.2], R4: [1.6, 1.2], R5: [0, 2.4], R6: [1.6, 2.4] } };
-  const line = { nets: [{ name: 'Line', lines: ['A B', 'B C'] }], to: 'C', lost: ['B', 'C'] };
-  const update = { router: 'R', links: { X: 3, Y: 2, Z: 5 }, said: { X: { P: 7, Q: 4 }, Y: { P: 6, Q: 6 }, Z: { P: 5, Q: 8 } } };
-  const three = { nets: [{ name: 'Three', lines: ['X Y 4', 'Y Z 1', 'X Z 50'] }], at: { X: [0.8, 0], Y: [0, 1], Z: [1.6, 1] }, to: 'X', link: ['X', 'Y'], costs: [1, 60] };
-  const cases = { change: [three], first: [{}], race: [{ ...four, lost: ['B', 'C'] }, { ...five, lost: ['D', 'E'] }], inside: [{}], paths: [four, five], journey: [four], rounds: [four, five], map: [four, five], loss: [line, four, five], dijkstra: [five, six], flood: [five, six], forward: [five, six], idle: [six], update: [update] };
-  assert.deepEqual(Object.keys(cases).sort(), Object.keys(P.views).sort(), 'every view is drawn here');
-  for (const [name, all] of Object.entries(cases))
-    for (const data of all)
-      for (const input of V.offered(P.views[name].controls?.(data) ?? [])) {
-        const l = P.views[name].make(data, input);
-        const bad = S.lessonProblems(l);
-        for (const w of [S.PHONE, 640]) bad.push(...rest({ L, C, R }, l.frames, w, name, { foresight: true }), ...midframes({ L, C, R }, l.frames, w, name, { foresight: true, ink: true }));
-        assert.deepEqual(bad.slice(0, 5), [], `${name} with ${JSON.stringify(input)}`);
-      }
+  const [{ views }, V] = await Promise.all([load('network/views/routing.ts'), load('compiler/view.ts')]);
+  const dir = path.join(root, 'content/gate-notes/cn/machines');
+  const files = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.startsWith('cn-08-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
+  const cases = [
+    ...Object.keys(views).flatMap((v) => (DRAWN[v] ?? ['four', 'five', 'course']).map((d) => [`${v} on ${d}`, v, DATA[d]])),
+    ...files.filter(([, s]) => s.view).map(([f, s]) => [f, s.view.split('/')[1], s.data]),
+  ];
+  for (const [f, s] of files) for (const a of s.acts ?? []) assert.ok(fs.existsSync(path.join(dir, `${a}.json`)), `${f}: no act ${a}`);
+  for (const [name, v, data] of cases)
+    for (const input of V.offered(views[v].controls?.(data) ?? [])) {
+      const l = views[v].make(data, input);
+      const at = `${name} with ${JSON.stringify(input)}`;
+      assert.ok(l.frames.length <= 14, `${at}: ${l.frames.length} steps`);
+      assert.equal(l.frames.length, l.panels.length, at);
+      l.frames.forEach(({ note }, i) => {
+        assert.ok(note.title.length <= 60 && note.text && note.text.length <= 260, `${at}, step ${i + 1}: “${note.title}” ${note.text.length}`);
+        assert.doesNotMatch(note.title + note.text, /undefined|null|NaN/, at);
+        for (const p of l.panels[i].filter((x) => x.kind === 'map')) {
+          const ids = p.nodes.map((n) => n.id);
+          assert.ok(p.nodes.filter((n) => n.tone === 'now').length <= 1, `${at}: two machines now`);
+          const linked = (a, b) => p.links.some((k) => (k.a === a && k.b === b) || (k.a === b && k.b === a));
+          assert.equal(new Set((p.packets ?? []).map((x) => x.id)).size, (p.packets ?? []).length, `${at}: a packet twice`);
+          for (const k of p.packets ?? []) {
+            if (typeof k.at === 'string') assert.ok(ids.includes(k.at) && (k.via ?? []).every((x) => linked(x, k.at)), `${at}: packet ${k.id}`);
+            else assert.ok(linked(k.at[0], k.at[1]), `${at}: packet ${k.id}`);
+          }
+        }
+      });
+    }
+});
+
+test('the big scene plays in the course network, with the numbers the acts share', async () => {
+  const E = await engine();
+  const { COURSE } = await import(pathToFileURL(path.join(root, 'client/src/motion/network/routing/stage.ts')).href);
+  const { LINKS } = await import(pathToFileURL(path.join(root, 'client/src/motion/network/world.ts')).href);
+  const id = { Home: 'home', R1: 'r1', R2: 'r2', R3: 'r3', Web: 'server' };
+  for (const [a, b] of COURSE.links) assert.ok(LINKS.some((l) => [l.a, l.b].includes(id[a]) && [l.a, l.b].includes(id[b])), `${a}–${b}`);
+  assert.equal(E.distances(COURSE, 'Home').Web, 5);
 });

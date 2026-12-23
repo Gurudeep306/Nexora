@@ -1,9 +1,15 @@
 /*
-  Routing, worked out: shortest paths, distance vectors, link state and
-  flooding on a small network. Pure rules, no drawing: the figures
-  (pictures.ts) and the lessons' numbers come from here, and
-  tests/routing-engine.test.js compares it with the second implementation in
-  content/gate-notes/_checks/cn/_routing.py.
+  Routing, worked out: plain rules on a small network, no drawing.
+
+    readNet, neighbours, without, withCost     a network, and the same one after a change
+    dijkstra, distances, pathTo, nextHops      link state: shortest paths, then the forwarding table
+    unusedLinks                                links that no shortest path needs
+    dvStart, dvSend, dvChange, dvRun, follow   distance vector: tables, rounds, a break, a packet's way
+    flood                                      copies of one packet, hop by hop
+    race                                       both methods after the same change
+    pathVector                                 BGP's way: lists of networks in place of costs
+
+  tests/network-routing.test.js compares them with _checks/cn/_lib_routing.py.
 */
 export type Link = [a: string, b: string, cost: number]
 export interface Net {
@@ -209,7 +215,7 @@ export function follow(t: Tables, from: string, to: string): { path: string[]; l
 
 export interface Hop {
   /** Copies sent in this hop. */
-  sent: { from: string; to: string; fresh: boolean }[]
+  sent: { from: string; to: string; /** The link the sender's own copy came on. */ came: string | null; fresh: boolean }[]
   /** Routers that have the packet after it, in the order they got it. */
   have: string[]
   /** Copies sent so far. */
@@ -229,7 +235,7 @@ export function flood(net: Net, from: string, o: { once: boolean; ttl?: number }
   const out: Hop[] = []
   let total = 0
   while (at.length && out.length < (o.ttl ?? INF)) {
-    const sent = at.flatMap(({ node, came }) => neighbours(net, node).filter(([to]) => to !== came).map(([to]) => ({ from: node, to, fresh: false })))
+    const sent = at.flatMap(({ node, came }) => neighbours(net, node).filter(([to]) => to !== came).map(([to]) => ({ from: node, to, came, fresh: false })))
     if (!sent.length) break
     at = []
     for (const c of sent) {

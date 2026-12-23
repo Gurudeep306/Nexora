@@ -1,4 +1,42 @@
-/* The figures of chapter 8, Routing (docs/ui/network-figures.md). */
-import type { Views } from '../../compiler/view.ts'
+/* The figures of chapter 8, Routing (docs/ui/network-figures.md). The work is in ../routing/, the rules in ../rules/routing.ts. */
+import { view, type Views } from '../../compiler/view.ts'
+import { copiesSteps, dijkstraSteps, floodSteps, forwardSteps, idleSteps, mapSteps, pathSteps, raceSteps } from '../routing/paths.ts'
+import { netControls, netOf, type NetData } from '../routing/stage.ts'
+import { changeSteps, equationSteps, firstSteps, INSIDE, insideSteps, lossSteps, roundSteps, updateSteps, type UpdateData } from '../routing/vectors.ts'
+import type { Horizon } from '../rules/routing.ts'
 
-export const views: Views = {}
+type Broken = NetData & { lost: [string, string]; /** Fix the rule in place of the three buttons. */ rule?: Horizon }
+
+export const views: Views = {
+  forward: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from, to } = netOf(d, i.net); return forwardSteps(net, from, to, d) } }),
+  dijkstra: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return dijkstraSteps(net, from, d) } }),
+  idle: view<NetData>({ controls: netControls, make: (d, i) => { const { net } = netOf(d, i.net); if (net.links.length > 12) throw new Error('Use at most 12 links.'); return idleSteps(net, d) } }),
+  flood: view<NetData>({
+    controls: (d) => [...netControls(d), { kind: 'choice', key: 'memory', label: 'Old packets', options: [['once', 'Remembered'], ['ttl', 'Hop limit only']] }, { kind: 'number', key: 'ttl', label: 'Hop limit', min: 1, max: 4, value: 3 }],
+    make: (d, i) => { const { net, from } = netOf(d, i.net); return floodSteps(net, from, i.memory === 'once', Number(i.ttl), d) },
+  }),
+  copies: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return copiesSteps(net, from, d) } }),
+  map: view<NetData>({ controls: netControls, make: (d, i) => mapSteps(netOf(d, i.net, 5).net, d) }),
+  race: view<Broken>({ make: (d) => raceSteps(netOf(d, undefined).net, d.lost, d) }),
+  paths: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return pathSteps(net, from, d) } }),
+  update: view<UpdateData>({ make: (d) => updateSteps(d) }),
+  equation: view<NetData>({ make: (d) => equationSteps(d) }),
+  rounds: view<NetData>({ controls: netControls, make: (d, i) => roundSteps(netOf(d, i.net, 5).net, d) }),
+  loss: view<Broken>({
+    controls: (d) => [...netControls(d), ...(d.rule ? [] : [{ kind: 'choice' as const, key: 'rule', label: 'What a router tells its next hop', options: [['none', 'Everything'], ['split', 'Split horizon'], ['poison', 'Poison reverse']] as [string, string][] }])],
+    make: (d, i) => {
+      const { net, to } = netOf(d, i.net)
+      const link = net.links.find((l) => d.lost.every((x) => l.includes(x))) ?? net.links.find((l) => l.includes(to))!
+      return lossSteps(net, [link[0], link[1]], to, d.rule ?? (i.rule as Horizon), 16, d)
+    },
+  }),
+  change: view<NetData & { link: [string, string]; costs: number[] }>({
+    controls: (d) => [{ kind: 'choice', key: 'cost', label: 'New cost', options: d.costs.map((c) => [String(c), `New cost ${c}`]) }],
+    make: (d, i) => { const { net, to } = netOf(d, undefined); return changeSteps(net, d.link, Number(i.cost), to, d) },
+  }),
+  first: view<NetData>({ controls: () => [{ kind: 'choice', key: 'who', label: 'Who sends first', options: [['P', 'P first'], ['Q', 'Q first']] }], make: (d, i) => firstSteps(i.who as 'P' | 'Q', d) }),
+  inside: view<NetData & { protocols?: string[] }>({
+    controls: (d) => [{ kind: 'choice', key: 'which', label: 'Protocol', options: (d.protocols ?? Object.keys(INSIDE)).map((k) => [k, INSIDE[k].name]) }],
+    make: (d, i) => insideSteps(i.which, d),
+  }),
+}

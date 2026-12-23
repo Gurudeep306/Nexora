@@ -1,6 +1,6 @@
 """Routing worked out a second way, for the proofs: all-pairs costs by Floyd-Warshall, distance vectors from the
-min-plus product, flooding by walking the copies. client/src/motion/network/routing/engine.ts does the same for the
-figures; tests/routing-engine.test.js compares the two."""
+min-plus product, flooding by walking the copies. client/src/motion/network/rules/routing.ts does the same for the
+figures; tests/network-routing.test.js compares the two."""
 import itertools
 import json
 import pathlib

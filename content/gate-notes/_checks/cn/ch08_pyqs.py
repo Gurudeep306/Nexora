@@ -4,7 +4,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _routing import INF, Net, key
+from _lib_routing import INF, Net, key
 
 # 2010 Q54, Q55: links that never carry data, before and after the unused ones become 2.
 g = Net("R1 R2 6, R1 R3 3, R2 R3 2, R2 R4 7, R3 R5 9, R4 R5 1, R4 R6 8, R5 R6 4")
@@ -85,7 +85,7 @@ wrong = {k for k, ok in dict(A=ospf["algorithm"] == "Bellman-Ford", B=ospf["algo
 assert key("cse-2023-cs-15") == wrong and key("cse-2025-2-cs-7") == {"A"} and key("it-2005-cs-29") == {"B"}
 
 # IT 2008 Q67 and 2014 set 1 Q23: messages and loops. One flood costs 2E - N + 1 copies whatever the shape, and link
-# state floods one per router; split horizon still counts up on a triangle (proved with the engine, tests/routing-engine.test.js).
+# state floods one per router; split horizon still counts up on a triangle (proved with the engine, tests/network-routing.test.js).
 for _ in range(200):
     names = "ABCDEFG"[: rnd.randint(3, 7)]
     links = {(names[i], names[rnd.randrange(i)]) for i in range(1, len(names))}
