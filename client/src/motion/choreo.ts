@@ -18,6 +18,7 @@
 */
 import type { Arc, Block, Field, Frame, Tone } from './model.ts'
 import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { allPlaces, flowPaths } from './flow.ts'
 import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
 import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
 import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeArc, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
@@ -161,6 +162,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
     const room = gx - left
     srcs.forEach((s, k) => lanes.set(`${s}>${gx}`, left + (room * (k + 1)) / (srcs.length + 1)))
   }
+  // Flow graphs: every arrow keeps the way worked out for the whole run (flow.ts).
+  const flows = new Map<string, Path>()
+  for (const s of f.structures) if (s.kind === 'flow' && s.flow?.length) for (const [id, p] of flowPaths(allPlaces(s, Object.fromEntries((s.order ?? []).filter((x): x is string => !!x && !!rects[x]).map((x) => [x, rects[x]]))), s.flow)) flows.set(id, p)
   // Arcs over a row stack upward so two never share a height.
   const arcs: { x0: number; x1: number; y: number }[] = []
   // Short, simple references first; long ones then find their way around them.
@@ -171,6 +175,12 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
     if (!ra || !rb) continue
     const ba = f.blocks[w.from]
     const bb = f.blocks[w.to]
+    const way = flows.get(w.id)
+    if (way) {
+      // Its words sit by the start, where the reader chooses between two arrows.
+      out.push({ ...w, path: way, labelAt: w.label ? pointAt(way.pts, Math.min(way.len / 2, 20)).p : undefined })
+      continue
+    }
     if (w.kind === 'ref') {
       const key = w.id.slice(w.from.length + 1)
       const cell = refCell(ba, ra, key)
@@ -198,7 +208,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       const taken0 = (incoming.get(w.to) ?? []).some((x) => x !== w && ahead(x))
       const k = same.indexOf(w)
       const shift = same.length > 1 || taken0 ? (k - (same.length - 1) / 2) * 14 + (taken0 ? 14 : 0) : 0
-      const ports = portsOf(rb, shift).filter((p) => (leftRef ? p.side !== 'left' : p.side !== 'right'))
+      // A named cell of an object has its name under it: never come in from below.
+      const named = !!bb.caption && !!bb.group?.startsWith('o:')
+      const ports = portsOf(rb, shift).filter((p) => (leftRef ? p.side !== 'left' : p.side !== 'right') && !(p.side === 'bottom' && named))
       // Leave through the right edge by default; through the top or bottom of the
       // reference compartment when the target is behind (a reversed link curls back).
       const vx = cell.x + cell.w - 13

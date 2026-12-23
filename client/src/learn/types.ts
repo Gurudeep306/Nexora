@@ -76,8 +76,12 @@ export type Block =
  */
 export interface Slip {
   id: string
-  /** What it prints for each test, in order; null for a test it never finishes. */
-  out: (string | null)[]
+  /**
+   * What it prints for each test, in order; null for a test it never finishes;
+   * `{ stops }` for a test it ends with an error, with a word its message holds
+   * (one for every language, or one for each).
+   */
+  out: (string | null | { stops: string | Partial<Record<PlLang, string>> })[]
   /** At most 25 words: what the output shows, and where to look. Never the answer. */
   say: string
   /** Only in these languages. */

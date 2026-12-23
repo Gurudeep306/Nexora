@@ -989,7 +989,8 @@
           "reason": "Symbol resolution binds external names, not load addresses."
         }
       ],
-      "verification": "Levine, *Linkers and Loaders*: relocation = assigning load addresses and adjusting code/data."
+      "verification": "Levine, *Linkers and Loaders*: relocation = assigning load addresses and adjusting code/data.",
+      "shortcut": "Addresses are assigned and then adjusted: the program is moved. Moving is relocation: C.\n\n- **Works when:** the text speaks about **adjusting** addresses.\n- **Fails when:** it speaks about finding the definition of a name. That is symbol resolution."
     },
     "cse-2001-a-18": {
       "approach": "For an unambiguous grammar each string has one parse tree, but its leftmost and rightmost derivations still expand non-terminals in different orders.",
@@ -1046,7 +1047,8 @@
           "reason": "True: an LR(k) parser yields a unique rightmost derivation, so the grammar is unambiguous."
         }
       ],
-      "verification": "The two-production example shows distinct leftmost and rightmost derivations."
+      "verification": "The two-production example shows distinct leftmost and rightmost derivations.",
+      "shortcut": "Test A on `S → A B`: leftmost replaces A first, rightmost B first. The derivations differ and the tree is the same. So A is false, and **A** is the key.\n\n- **Works when:** a statement mixes derivations with trees: “same” is true for the tree only.\n- **Fails when:** every form has at most one variable, as with `S → a S | b`. There the two derivations are the same."
     },
     "cse-2001-a-19": {
       "approach": "Running shorter jobs first completes the most jobs in any time interval, so SJF maximises throughput.",
@@ -2545,6 +2547,7 @@
           "reason": "(B) is listed."
         }
       ],
+      "shortcut": "Swap the names first: the parameters x, y, z of `func1` are the y, x, x of main. So the main y is only **read** and stays 3, and x gets 14, then 3 + 14 + 14 = 31.\n\n- **Works when:** you write main's names into the body before computing.\n- **Fails when:** you match equal names. The parameter y is main's x, and mixing them up gives the wrong pair.",
       "pitfalls": [
         "Missing that `y` and `z` are the same variable, so `z` already holds 14."
       ],
@@ -2658,6 +2661,7 @@
           "reason": "The printed value is 4."
         }
       ],
+      "shortcut": "`W(n)` is called inside `D`, so n is the local n of `D`, which is 3. It becomes 4. No option says 4, so “none of the above”.\n\n- **Works when:** the argument is a name that the caller itself declares.\n- **Fails when:** `D` does not declare n. Then the n of the main program is meant, and 11 is printed.",
       "pitfalls": [
         "Assuming dynamic scoping makes W use the global n — the argument is D's n either way."
       ],
@@ -5134,7 +5138,8 @@
         "The paper says \"start symbol B\", a misprint for E; without it E would not get \\$.",
         "+ and * are not in FOLLOW(E) — they never appear after E in any production."
       ],
-      "verification": "Derivation $E \\Rightarrow (E) \\Rightarrow (aA) \\Rightarrow (a)$ shows `)` after A; $E \\Rightarrow aA \\Rightarrow a$ shows the end marker \\$ after A."
+      "verification": "Derivation $E \\Rightarrow (E) \\Rightarrow (aA) \\Rightarrow (a)$ shows `)` after A; $E \\Rightarrow aA \\Rightarrow a$ shows the end marker \\$ after A.",
+      "shortcut": "E ends a rule of A (`A → + E`) and A ends a rule of E (`E → a A`), so their FOLLOW sets are equal: one computation gives both. `$` comes from the start and `)` from `( E )`, so both are $\\{), \\$\\}$.\n\n- **Works when:** each variable ends a rule of the other.\n- **Fails when:** only one does. With `E → a A b` in place of `a A`, b follows A but not E."
     },
     "cse-2001-b-64-b": {
       "approach": "Fill M[X, t] with X → α for each t in FIRST(α); when α can derive ε, also for each t in FOLLOW(X). Use the FIRST/FOLLOW sets of part (a).",
@@ -5219,7 +5224,8 @@
       "pitfalls": [
         "Placing A → ε under FIRST instead of FOLLOW."
       ],
-      "verification": "Parsed `(a+a)`: E→(E), E→aA, A→+E, E→aA, A→ε on `)`, then match `)` and accept on \\$."
+      "verification": "Parsed `(a+a)`: E→(E), E→aA, A→+E, E→aA, A→ε on `)`, then match `)` and accept on \\$.",
+      "shortcut": "Four rules start with a token: one cell each. `A → ε` goes under FOLLOW(A) = $\\{), \\$\\}$: two cells. Six cells in all, and none is used twice.\n\n- **Works when:** you count the cells first: 4 + 2. A table with another number is wrong.\n- **Fails when:** a right side starts with a variable. `E → A a` alone fills three columns: `+`, `*` and a."
     },
     "cse-2001-b-65": {
       "approach": "A repeat-until loop runs its body first and tests afterwards, so one label at the top of the body is enough: emit label, body code, condition code, then jump back to the label while the condition variable is 0 (false).",
@@ -5250,7 +5256,8 @@
         "Testing the condition before the body (that is a while loop).",
         "Jumping back when E is true — repeat-until loops while E is false."
       ],
-      "verification": "Traced `repeat x = x + 1 until x > 2` from x = 0: the body runs for x = 0, 1, 2, test values 0, 0, 1, exit after the third pass."
+      "verification": "Traced `repeat x = x + 1 until x > 2` from x = 0: the body runs for x = 0, 1, 2, test values 0, 0, 1, exit after the third pass.",
+      "shortcut": "Write the code for one real loop first: label, body, test, jump back when the test is 0. Then replace the body by S₁.code and the test by E.code. One label is enough, because the loop is left by falling through.\n\n- **Works when:** the test stands at the end of the loop.\n- **Fails when:** the statement is `while E do S₁`. Its test stands first, so it needs a second label after the loop, and a `goto` back."
     },
     "cse-2001-b-66-a": {
       "approach": "Apply the standard rule: $A \\to A\\alpha_1 \\mid A\\alpha_2 \\mid \\beta_1 \\mid \\beta_2$ becomes $A \\to \\beta_1 A' \\mid \\beta_2 A'$, $A' \\to \\alpha_1 A' \\mid \\alpha_2 A' \\mid \\varepsilon$.",
@@ -5278,7 +5285,8 @@
       "pitfalls": [
         "Forgetting S' → ε, which would make the grammar generate no finite strings."
       ],
-      "verification": "Derived `aba` in both: $S \\Rightarrow Sa \\Rightarrow Sba \\Rightarrow aba$ and $S \\Rightarrow aS' \\Rightarrow abS' \\Rightarrow abaS' \\Rightarrow aba$."
+      "verification": "Derived `aba` in both: $S \\Rightarrow Sa \\Rightarrow Sba \\Rightarrow aba$ and $S \\Rightarrow aS' \\Rightarrow abS' \\Rightarrow abaS' \\Rightarrow aba$.",
+      "shortcut": "Say it as a loop: ends a, b and then tails a, b, any number. So `S → a S' | b S'` and `S' → a S' | b S' | ε`.\n\n- **Works when:** no end starts with S.\n- **Fails when:** ε is forgotten in S'. `S' → a S' | b S'` never stops, and the grammar makes no string."
     },
     "cse-2001-b-66-b": {
       "approach": "abab starts with a, so the root must use S → aSbS. Split abab = a·X·b·Y where X and Y are strings of the grammar (equal numbers of a and b) and count the splits.",

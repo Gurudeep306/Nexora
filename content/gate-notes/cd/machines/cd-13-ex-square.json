@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "registers/colour",
+  "title": "Four in a ring",
+  "data": {
+    "graphs": [
+      "a-b b-c c-d d-a"
+    ],
+    "k": 2
+  }
+}

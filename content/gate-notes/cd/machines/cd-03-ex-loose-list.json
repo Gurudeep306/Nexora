@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "A list with two trees",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Loose",
+        "rules": [
+          "L → L ; L | s"
+        ]
+      },
+      {
+        "name": "Repaired",
+        "rules": [
+          "L → L ; s | s"
+        ]
+      }
+    ],
+    "tries": [
+      "s ; s ; s"
+    ]
+  }
+}

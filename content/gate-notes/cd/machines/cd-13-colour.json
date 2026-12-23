@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "registers/colour",
+  "title": "Colour with k registers",
+  "hint": "Easy nodes come off first and are coloured last. Change the number of registers.",
+  "data": {
+    "graphs": [
+      "a-b a-c b-c c-d",
+      "a-b a-c b-c b-d c-d d-e"
+    ],
+    "k": 3,
+    "most": 4
+  }
+}

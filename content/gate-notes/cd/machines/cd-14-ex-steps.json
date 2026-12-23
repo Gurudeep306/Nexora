@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "lr0/count",
+  "title": "Count the inner nodes",
+  "data": {
+    "rules": [
+      "E → E + T | T",
+      "T → n"
+    ],
+    "tries": [
+      "n + n + n"
+    ]
+  }
+}

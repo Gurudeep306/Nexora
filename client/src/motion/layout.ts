@@ -6,6 +6,7 @@
   Units are CSS pixels at scale 1.
 */
 import type { Block, Frame, Lesson, Side, Structure, Tone } from './model.ts'
+import { FLOW_GAP, flowGaps, flowPaths, keepPlaces } from './flow.ts'
 
 export interface Rect {
   x: number
@@ -96,6 +97,8 @@ export interface Zone extends Rect {
   open?: Side[]
   /** Venn: the region to shade (set ids that are in, e.g. "AB"), drawn with the sets' circles. */
   venn?: string
+  /** A piece cut out of a line of text (`tape`). */
+  piece?: boolean
 }
 
 /** A vertical marker (a timeline's clock). */
@@ -241,7 +244,7 @@ export function rowLift(dx: number, w: number, h: number) {
 /** Sizes per structure, the widest any frame of the lesson needs. */
 export interface Metrics {
   /** Call stacks: the name column, every row of box widths each level has over the run, and each object's room. */
-  stacks?: Record<string, { name: number; levels: number[][][]; objects: { id: string; w: number; h: number }[] }>
+  stacks?: Record<string, { name: number; levels: number[][][]; objects: { id: string; w: number; h: number; far?: boolean; aims?: boolean }[] }>
   /** record: width of the data compartment; cell/circle: the block's width. */
   data: Record<string, number>
   /** Most slots a stack or queue ever holds in the lesson (its tray keeps that size). */
@@ -250,8 +253,10 @@ export interface Metrics {
   tmax: Record<string, number>
   /** Rows (arrays, queues, lists) whose values trade places in the run: the most places one moves in a step. */
   reach?: Record<string, number>
+  /** Structures a pointer names somewhere in the run: only these keep room for its tag. */
+  tagged?: Record<string, boolean>
   /** Arrays that ever show bars, or labelled ranges, somewhere in the run (their rows keep that height throughout). */
-  tall?: Record<string, { bars: boolean; labelled: boolean; ranged: boolean }>
+  tall?: Record<string, { bars: boolean; labelled: boolean; ranged: boolean; tagged?: boolean }>
   /** Grids and timelines: the widest row heading or lane name in the run (that column keeps its width). */
   heads?: Record<string, number>
   /** Trees with a caption under some node somewhere in the run (their levels keep that spacing). */
@@ -270,6 +275,8 @@ export interface Metrics {
   laneCount?: Record<string, number>
   /** Cards (classes, objects): each card's size, the largest it is anywhere in the run. */
   cards?: Record<string, { w: number; h: number }>
+  /** Listings: the widest line, and the widest words beside a line, over the run. */
+  listing?: Record<string, { w: number; note: number }>
   /** Classes: each column's width and each row's height over the run (so no card ever moves). */
   cardGrid?: Record<string, { cols: number[]; rows: number[] }>
 }
@@ -289,29 +296,32 @@ export interface CardRow {
 
 /** Where everything inside a card sits, for a card `w` wide (rows wrap, never cut). */
 export function cardRows(b: Block, w: number): { nameY: number; kindY: number | null; rows: CardRow[]; rule: number | null; h: number } {
+  // A line of a listing is a card with one row and no name; a basic block's name takes less room than a class's.
+  const line = b.group === 'line'
+  const headH = line ? 0 : b.group === 'block' ? 24 : CARD.head - 6
   const inner = Math.max(40, w - 2 * CARD.padX)
   const kind = b.fields.find((f) => f.key === 'kind')
-  let y = kind ? CARD.kindH + 6 : 6
+  let y = line ? 0 : kind ? CARD.kindH + 6 : b.group === 'block' ? 3 : 6
   const kindY = kind ? 6 + CARD.kindH / 2 + 2 : null
-  const nameY = y + (CARD.head - 6) / 2
-  y += CARD.head - 6
+  const nameY = y + headH / 2
+  y += headH
   const rows: CardRow[] = []
   const section = (prefix: string) => {
-    y += CARD.gap
+    y += line ? 3 : CARD.gap
     for (const f of b.fields)
       if (f.key.startsWith(prefix)) {
         const lines = wrapLines(show(f.value), CARD.row, inner, true, 500)
         rows.push({ key: f.key, lines, y, tone: f.tone })
         y += lines.length * CARD.rowH
       }
-    y += CARD.gap
+    y += line ? 3 : CARD.gap
   }
   const hasF = b.fields.some((f) => f.key.startsWith('f:'))
   const hasM = b.fields.some((f) => f.key.startsWith('m:'))
   if (hasF || hasM) section('f:')
   const rule = hasM ? y : null
   if (hasM) section('m:')
-  return { nameY, kindY, rows, rule, h: Math.max(y, CARD.head + (kind ? CARD.kindH : 0)) + 2 }
+  return { nameY, kindY, rows, rule, h: line ? y : Math.max(y, (b.group === 'block' ? 28 : CARD.head) + (kind ? CARD.kindH : 0)) + 2 }
 }
 
 /** A card's natural size: as wide as its widest line (within CARD.min…max), as tall as its rows. */
@@ -321,7 +331,7 @@ function cardSize(b: Block): { w: number; h: number } {
   let need = Math.max(textWidth(show(name?.value ?? ''), CARD.name, false, 600), kind ? textWidth(show(kind.value), CARD.kind, false, 500) : 0)
   for (const f of b.fields) if (f.key.startsWith('f:') || f.key.startsWith('m:')) need = Math.max(need, textWidth(show(f.value), CARD.row, true, 500))
   // Rounded up with a pixel spare, so the widest line never wraps by a fraction.
-  const w = Math.ceil(Math.max(CARD.min, Math.min(CARD.max, need + 2 * CARD.padX + 1)))
+  const w = Math.ceil(Math.max(b.group === 'block' || b.group === 'line' ? 44 : CARD.min, Math.min(CARD.max, need + 2 * CARD.padX + 1)))
   return { w, h: cardRows(b, w).h }
 }
 
@@ -335,6 +345,10 @@ export const PART_W = 104
 export const PART_H = 84
 export const PART_ART = 60
 const CIRCLE = 48
+/** A node of a dense tree: small, so a whole parse tree fits a phone. */
+const DENSE_CIRCLE = 30
+/** One character of a line of text (`tape`). */
+const CHAR_W = 16
 
 export function measureLesson(lesson: Lesson): Metrics {
   return measureFrames(lesson.frames)
@@ -389,6 +403,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       t.bars ||= (s.order ?? []).some((id) => id && f.blocks[id]?.level !== undefined)
       t.labelled ||= (s.ranges ?? []).some((g) => g.label)
       t.ranged ||= !!s.ranges?.length
+      if (s.tape || s.listing) t.tagged ||= f.pointers.some((p) => p.to && f.blocks[p.to]?.of === s.id)
     }
   for (const f of lesson.frames)
     for (const s of f.structures) {
@@ -412,20 +427,23 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         need = Math.max(30, ...keys.map((k) => textWidth(k, 16) + 18))
       } else if (b.shape === 'dot') need = 16
       else if (b.shape === 'record') need = Math.max(58, tw + 30)
-      else if (b.shape === 'circle') need = Math.max(CIRCLE, tw + 20)
+      else if (b.shape === 'circle') need = s?.dense ? Math.max(DENSE_CIRCLE, textWidth(text, 14) + 10) : Math.max(CIRCLE, tw + 20)
       else if (b.shape === 'gate') need = 64
       else if (b.shape === 'part') need = Math.max(PART_W, tw + 20)
       else if (b.shape === 'bar') need = 0
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
-        need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
-      } else if (s?.kind === 'grid') need = s.dense ? Math.max(34, Math.ceil(textWidth(text, 14)) + 12) : Math.max(44, tw + 18)
+        need = Math.max(s.tight ? 44 : 52, tw + (s.tight ? 18 : 26), textWidth(head, 12, false, 600) + (s.tight ? 14 : 22))
+      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, Math.ceil(textWidth(text, 14)) + 12, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 5))
+      else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
+      else if (s?.tape) need = CHAR_W
+      else if (s?.listing) need = textWidth(text, 14) + 18
       else if (s?.kind === 'filemap' && s.dense) need = Math.max(44, tw + 12)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' || s?.kind === 'loop' ? 44 : CELL, tw + (s?.kind === 'loop' ? 14 : 24))
       // A variable's box is at least as wide as its name (the caption above it).
       if ((s?.kind === 'scope' || s?.kind === 'frames') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
-      data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
+      data[key] = Math.max(data[key] ?? 0, Math.min(need, s?.listing ? 480 : 220))
     }
   // Pipelines: a lane per request token, given when it first appears and kept
   // until it leaves; tokens alive in the same frame never share one.
@@ -477,13 +495,32 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       })
       for (const o of s.objects ?? []) {
         let had = g.objects.find((x) => x.id === o.id)
-        if (!had) g.objects.push((had = { id: o.id, w: 0, h: 0 }))
+        if (!had) g.objects.push((had = { id: o.id, w: 0, h: 0, far: o.far }))
         const cell = w(o.cells[0])
-        had.w = Math.max(had.w, o.cells.length * (cell + CALL.join) - CALL.join, textWidth(o.label, 12, false))
+        // An object that points on has its name beside it: the arrows leave from below.
+        had.aims ||= o.cells.some((x) => f.blocks[x]?.fields[0]?.ref)
+        const row = o.cells.length * (cell + CALL.join) - CALL.join
+        const name = textWidth(o.label, 12, false)
+        had.w = Math.max(had.w, had.aims ? row + 10 + name : Math.max(row, name))
         had.h = Math.max(had.h, 24 + (o.cells.some((x) => f.blocks[x]?.caption) ? CALL.cap : 0) + CALL.box)
       }
     }
-  return { stacks, data, cap, tmax, reach, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid }
+  // A row whose values move along it keeps the room too: they pass there.
+  const tagged: Record<string, boolean> = Object.fromEntries(Object.keys(reach).map((id) => [id, true]))
+  for (const f of frames)
+    for (const p of f.pointers) {
+      const own = p.to ? f.blocks[p.to]?.of : undefined
+      if (own) tagged[own] = true
+    }
+  const listing: Record<string, { w: number; note: number }> = {}
+  for (const f of lesson.frames)
+    for (const s of f.structures) {
+      if (s.kind !== 'listing') continue
+      const g = (listing[s.id] ??= { w: 0, note: 0 })
+      for (const id of s.order ?? []) if (id && cards[id]) g.w = Math.max(g.w, cards[id].w)
+      for (const b of Object.values(s.beside ?? {})) g.note = Math.max(g.note, textWidth(b.text, 12))
+    }
+  return { stacks, data, cap, tmax, reach, tagged, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid, listing }
 }
 
 /** The call stack's sizes: a card's name, the caption over a box, the box, the padding, and the gaps between boxes, cards and object cells. */
@@ -515,9 +552,11 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (s?.kind === 'table') return { w: d, h: 40 }
   if (s?.kind === 'grid') return { w: d, h: s.dense ? 31 : Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
-  if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
+  if (b.shape === 'circle') return { w: d, h: s?.dense ? Math.max(DENSE_CIRCLE, Math.min(d, 38)) : Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
+  if (s?.tape) return { w: d, h: 32 }
+  if (s?.listing) return { w: d, h: 26 }
   if (s?.dense) return { w: d, h: s.kind === 'filemap' ? 30 : 34 }
   if (s?.kind === 'frames') return { w: d, h: CALL.box }
   if (s?.kind === 'loop') return { w: d, h: b.group === 'counter' ? 38 : 34 }
@@ -530,6 +569,8 @@ export const refWidth = REF_W
 /* ---------------------------------------------------------------- layout */
 
 const TAG_BAND = 34
+/** Rows and tables: without a pointer anywhere in the run, they give up the room for its tag. */
+const QUIET = new Set(['array', 'grid', 'table'])
 const TITLE_H = 26
 
 interface Built {
@@ -617,11 +658,69 @@ const list: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [], w: maxX, h: Math.max(maxY, y - rowGap - TAG_BAND) }
 }
 
+/** A line of words: each cell fits its own text, so a long word is never cut and a long line wraps late. */
+function fittedRow(s: Structure, f: Frame, width: number) {
+  const [gap, pad, h, rowGap] = [3, 5, 32, 8]
+  const out: Placed[] = []
+  let x = pad
+  let y = pad
+  let right = 0
+  for (const id of s.order ?? []) {
+    const b = id && f.blocks[id]
+    if (!b) continue
+    const w = Math.max(24, Math.ceil(textWidth(show(b.fields.find((v) => !v.ref)?.value ?? ''), 15)) + 12)
+    if (x > pad && x + w + pad > width) {
+      x = pad
+      y += h + rowGap
+    }
+    out.push({ id, x, y, w, h, tagSide: 'bottom', enter: [0, -16] })
+    x += w + gap
+    right = Math.max(right, x - gap)
+  }
+  return { blocks: out, trays: [], w: right + pad, h: y + h + pad }
+}
+
+/** A line of program text: characters side by side without frames, wrapping like text; each range is a solid piece with a hair of room around it. */
+function tape(s: Structure, f: Frame, m: Metrics, width: number): Built {
+  const order = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const { w, h } = size(f, m, s, order[0])
+  const perRow = Math.max(1, Math.floor(width / w))
+  const rowH = h + 20 + (m.tall?.[s.id]?.tagged ? TAG_BAND : 0) + 6
+  const at = (i: number) => ({ x: (i % perRow) * w, y: Math.floor(i / perRow) * rowH })
+  const zones: Zone[] = []
+  for (const g of s.ranges ?? [])
+    for (let i = g.c0; i <= g.c1; ) {
+      const end = Math.min(g.c1, (Math.floor(i / perRow) + 1) * perRow - 1)
+      zones.push({ id: i === g.c0 ? g.id : `${g.id}~${i}`, tone: g.tone, piece: true, x: at(i).x + 1, y: at(i).y, w: (end - i + 1) * w - 2, h })
+      i = end + 1
+    }
+  return { blocks: order.map((id, i) => ({ id, ...at(i), w, h, tagSide: 'bottom', enter: [0, 0] })), trays: [], w: Math.min(order.length, perRow) * w, h: Math.ceil(order.length / perRow) * rowH, zones }
+}
+
+/** Lines of code under each other, on one edge; each range is a lit line. */
+function codeLines(s: Structure, f: Frame, m: Metrics): Built {
+  const order = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
+  if (!order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const { w, h } = size(f, m, s, order[0])
+  const tagged = m.tall?.[s.id]?.tagged
+  return {
+    blocks: order.map((id, i) => ({ id, x: 0, y: i * h, w, h, tagSide: tagged ? ('right' as const) : ('top' as const), enter: [-10, 0] as [number, number] })),
+    trays: [],
+    w: w + (tagged ? 70 : 0),
+    h: order.length * h + 8,
+    zones: (s.ranges ?? []).map((g) => ({ id: g.id, tone: g.tone, piece: true, x: 0, y: g.c0 * h + 1, w, h: (g.c1 - g.c0 + 1) * h - 2 })),
+  }
+}
+
 /** An array: slots in a row (wrapping on a phone), index under each. Pointers sit below. */
 const array: Builder = (s, f, m, width) => {
   const order = s.order ?? []
+  if (s.tape) return tape(s, f, m, width)
+  if (s.listing) return codeLines(s, f, m)
   const first = order.find((x) => x && f.blocks[x])
   if (!first && !order.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  if (s.fitted) return fittedRow(s, f, width)
   let { w, h } = first ? size(f, m, s, first) : { w: CELL, h: CELL }
   const gap = s.dense ? 3 : 8
   const pad = s.dense ? 5 : 8
@@ -637,8 +736,8 @@ const array: Builder = (s, f, m, width) => {
       h,
     }
   }
-  // Shrink cells a little before wrapping.
-  while (order.length * (w + gap) + 2 * pad > width && w > (s.dense ? 22 : 40)) {
+  // Shrink cells a little before wrapping (a column never wraps, so it keeps its words whole).
+  while (!s.vertical && order.length * (w + gap) + 2 * pad > width && w > (s.dense ? 22 : 40)) {
     w -= 2
     h = Math.max(s.dense ? 30 : 40, h - 1)
   }
@@ -646,10 +745,10 @@ const array: Builder = (s, f, m, width) => {
     // Memory-style column: index (address) on the left, pointers on the right.
     const out: Placed[] = []
     order.forEach((id, i) => {
-      if (id && f.blocks[id]) out.push({ id, x: pad + 44, y: pad + i * (h + 6), w, h, tagSide: 'right', enter: [-16, 0], capLeft: true })
+      if (id && f.blocks[id]) out.push({ id, x: pad + 44, y: pad + i * (h + 6), w, h, tagSide: s.tight ? 'top' : 'right', enter: [-16, 0], capLeft: true })
     })
     const th = 2 * pad + order.length * (h + 6) - 6
-    return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 44, y: 0, w: w + 2 * pad, h: th }], w: 44 + w + 2 * pad + 80, h: th }
+    return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 44, y: 0, w: w + 2 * pad, h: th }], w: 44 + w + 2 * pad + (s.tight ? 0 : 80), h: th }
   }
   const perRow = Math.max(1, Math.floor((width - 2 * pad + gap) / (w + gap)))
   const rows = Math.ceil(order.length / perRow)
@@ -661,7 +760,7 @@ const array: Builder = (s, f, m, width) => {
   const run = m.tall?.[s.id]
   const labelled = ranges.some((g) => g.label) || !!run?.labelled
   const below = labelled ? 50 : ranges.length || run?.ranged ? 6 : 0
-  const rowH = (bars || run?.bars ? 96 : 0) + h + 22 + TAG_BAND + 8 + below
+  const rowH = (bars || run?.bars ? 96 : 0) + h + 22 + (m.tagged && !m.tagged[s.id] ? 0 : TAG_BAND) + 8 + below
   const out: Placed[] = []
   const cellX = (i: number) => pad + (i % perRow) * (w + gap)
   const cellY = (i: number) => pad + Math.floor(i / perRow) * rowH + BAR
@@ -730,6 +829,9 @@ const queue: Builder = (s, f, m, width) => {
   return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: 0, w: tw, h: h + 2 * pad }], w: tw, h: h + 2 * pad + TAG_BAND }
 }
 
+/** Space between neighbours of a packed tree. */
+const PACK_GAP = 8
+
 /** A tree: in-order columns for binary trees (sides kept), centred parents for others. */
 const tree: Builder = (s, f, m, width) => {
   const kids = s.children ?? {}
@@ -772,9 +874,39 @@ const tree: Builder = (s, f, m, width) => {
   const h = Math.max(...[...sizes.values()].map((z) => z.h))
   const cols = Math.max(...col.values()) + 1
   const levels = Math.max(...depth.values()) + 1
-  const sx = Math.max(w + 6, Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
+  const sx = Math.max(w + (s.tight || s.dense ? 4 : 6), Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
-  const sy = h + (notes ? 58 : 44)
+  const sy = h + (notes ? 58 : 44) - (s.dense ? 14 : 0)
+  // Packed: a subtree is as wide as its leaves or its own root, and a parent stands over the middle of its children.
+  const mid = new Map<string, number>()
+  if (s.packed && !binary) {
+    const span = (id: string): number => {
+      const ks = (kids[id] ?? []).filter(live)
+      return Math.max(sizes.get(id)!.w, ks.reduce((x, k) => x + span(k), 0) + PACK_GAP * Math.max(0, ks.length - 1))
+    }
+    const put = (id: string, x: number) => {
+      const ks = (kids[id] ?? []).filter(live)
+      const inner = ks.reduce((n, k) => n + span(k), 0) + PACK_GAP * Math.max(0, ks.length - 1)
+      let at = x + (span(id) - inner) / 2
+      for (const k of ks) {
+        put(k, at)
+        at += span(k) + PACK_GAP
+      }
+      mid.set(id, x + span(id) / 2)
+    }
+    let x = 0
+    for (const r of roots) {
+      put(r, x)
+      x += span(r) + PACK_GAP
+    }
+    const levelsH = TAG_BAND + (levels - 1) * sy + h + 18
+    return {
+      blocks: [...mid].map(([id, c]) => ({ id, x: c - sizes.get(id)!.w / 2, y: TAG_BAND + depth.get(id)! * sy + (h - sizes.get(id)!.h) / 2, w: sizes.get(id)!.w, h: sizes.get(id)!.h, tagSide: 'top', enter: [0, -14] })),
+      trays: [],
+      w: x - PACK_GAP,
+      h: levelsH,
+    }
+  }
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
     x: col.get(id)! * sx + (w - sizes.get(id)!.w) / 2,
@@ -881,10 +1013,9 @@ const table: Builder = (s, f, m) => {
   )
   const marks: Mark[] = cols.map((c, k) => ({ id: `${s.id}-h${k}`, text: c, x: xs[k] + ws[k] / 2, y: 16, anchor: 'middle' }))
   const H = headH + pad * 2 + Math.max(1, rows.length) * (h + gap) - gap
-  // Row pointers sit to the right of the last column.
-  for (const p of out) if (!p.id.endsWith(`:${cols[cols.length - 1]}`)) p.tagSide = 'top'
-  for (const p of out) if (p.tagSide === 'top') p.tagSide = 'right'
-  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: headH, w: W, h: H - headH }], w: W + 70, h: H, marks }
+  // Row pointers sit to the right of the last column; a tight table has none.
+  for (const p of out) p.tagSide = s.tight ? 'top' : 'right'
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: headH, w: W, h: H - headH }], w: W + (s.tight ? 0 : 70), h: H, marks }
 }
 
 /** A grid: optional row and column headers, shaded regions on top. */
@@ -1489,13 +1620,18 @@ const frames: Builder = (s, f, m, width) => {
   if (!g) return { blocks: [], trays: [], w: 0, h: 0 }
   const { pad, gap, cap, box, between, join } = CALL
   const left = pad + g.name + 16
-  const objW = Math.max(0, ...g.objects.map((o) => o.w))
+  const colW = (far: boolean) => Math.max(0, ...g.objects.filter((o) => !!o.far === far).map((o) => o.w))
+  const nearW = colW(false)
+  const farW = colW(true)
+  const FAR = 56
+  const objW = nearW + (nearW && farW ? FAR : 0) + farW
   const full = (rows: number[][]) => Math.max(0, ...rows.map((r) => r.reduce((a, x) => a + x + gap, -gap)))
   // Rooms sit inside each other: every level gives up the padding on both sides.
   const inset = (k: number) => (s.rooms ? k * pad : 0)
   const natural = Math.max(left + CELL + pad, ...g.levels.map((rows, k) => left + full(rows) + pad + 2 * inset(k)))
-  const beside = !!objW && natural + 72 + objW <= width
-  const w = Math.min(natural, Math.max(left + CELL + pad, width))
+  const none = !g.levels.length
+  const beside = !none && !!objW && natural + 72 + objW <= width
+  const w = none ? 0 : Math.min(natural, Math.max(left + CELL + pad, width))
   // Boxes flow and wrap inside the card.
   const flow = (row: number[], level: number) => {
     const right = w - 2 * inset(level)
@@ -1515,7 +1651,7 @@ const frames: Builder = (s, f, m, width) => {
   // A call that never has a variable (main, waiting) needs only its name's height.
   const bare = (k: number) => !s.rooms && (g.levels[k] ?? []).every((r) => !r.length)
   const tallOf = g.levels.map((rows, k) => bare(k) ? 48 : (Math.max(0, ...rows.flatMap((r) => flow(r, k).map((p) => p[1]))) + 1) * (rowH + 6) - 6 + 2 * pad - 4)
-  const H = tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between)
+  const H = Math.max(0, tallOf.reduce((a, h) => a + h + between, s.rooms ? 0 : -between))
   const out: Placed[] = []
   const trays: Tray[] = []
   const marks: Mark[] = []
@@ -1534,6 +1670,31 @@ const frames: Builder = (s, f, m, width) => {
     if (under) marks.push({ id: `${s.id}-wait${k}`, text: under, x: pad + dx, y: mid + 9, anchor: 'start', sans: true, tone: 'muted' })
     y -= between
   })
+  // Objects that point at objects (or stand alone): two columns when they fit, then the objects they point at.
+  if (none || g.objects.some((o) => o.far || o.aims)) {
+    const cols = beside || 24 + objW <= Math.max(w, width)
+    const from = beside ? 0 : none ? 0 : H + 34
+    const start = beside ? w + 72 : none ? 0 : 24
+    const at = { near: from, far: from }
+    for (const slot of g.objects) {
+      const col = slot.far && cols ? 'far' : 'near'
+      const ox = col === 'far' && nearW ? start + nearW + FAR : start
+      const oy = at[col]
+      const o = s.objects?.find((q) => q.id === slot.id)
+      if (o) {
+        const last = o.cells.length * (size(f, m, s, o.cells[0]).w + join) - join
+        marks.push({ id: `${s.id}-obj-${o.id}`, text: o.label, x: slot.aims ? ox + last + 10 : ox, y: slot.aims ? oy + box / 2 + 4 : oy + slot.h - 4, anchor: 'start', sans: true, clear: true })
+        o.cells.forEach((id, i) => {
+          const z = size(f, m, s, id)
+          out.push({ id, x: ox + i * (z.w + join), y: oy, w: z.w, h: box, tagSide: 'top', enter: [0, 10] })
+        })
+      }
+      at[col] += slot.h + 22
+    }
+    const objH = g.objects.length ? Math.max(at.near, at.far) - 22 : 0
+    const objSpan = cols ? objW : Math.max(nearW, farW)
+    return { blocks: out, trays, marks, w: beside ? start + objW : Math.max(w, objW ? start + objSpan : 0), h: Math.max(H, objH) }
+  }
   // Beside the stack the first object stands level with the first call and later
   // ones above it, so each call's arrow finds its own row; the stack moves down
   // when the objects need more height. Under the stack they stand side by side
@@ -1592,7 +1753,87 @@ const note: Builder = (s) => {
   return { blocks: [], trays: [], w, h: 40, marks: [{ id: `${s.id}-t`, text: t, x: w / 2, y: 28, anchor: 'middle', big: true }], centre: true }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop, frames }
+/**
+ * A flow graph of basic blocks: rows of cards, centred in their columns, with
+ * room between the rows for every arrow the run will draw (flow.ts). Where
+ * the columns do not fit, the blocks stand in one column in program order.
+ */
+const flow: Builder = (s, f, m, width) => {
+  const at = s.at ?? {}
+  const ids = (s.order ?? []).filter((id): id is string => !!id && !!at[id])
+  const sizes = Object.fromEntries(ids.map((id) => [id, m.cards?.[id] ?? (f.blocks[id] ? size(f, m, s, id) : { w: 56, h: 28 })]))
+  if (!ids.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const widest = Math.max(...ids.map((id) => sizes[id].w))
+  const edges = s.flow ?? []
+  /** The blocks with room for the arrows, at these places; its width counts the lanes. */
+  const place = (spot: Record<string, [number, number]>, gapX: number) => {
+    const rows = [...new Set(ids.map((id) => spot[id][1]))].sort((a, b) => a - b)
+    const tall = rows.map((r) => Math.max(...ids.filter((id) => spot[id][1] === r).map((id) => sizes[id].h)))
+    const lay = (gaps: number[]) => {
+      let y = gaps[0]
+      const top = rows.map((_, i) => {
+        const t = y
+        y += tall[i] + gaps[i + 1]
+        return t
+      })
+      return { h: y, rects: Object.fromEntries(ids.map((id) => [id, { x: spot[id][0] * (widest + gapX) - sizes[id].w / 2, y: top[rows.indexOf(spot[id][1])], w: sizes[id].w, h: sizes[id].h }])) }
+    }
+    const got = lay(flowGaps(lay(Array(rows.length + 1).fill(FLOW_GAP)).rects, edges))
+    const xs = [...Object.values(got.rects).flatMap((r) => [r.x, r.x + r.w]), ...[...flowPaths(got.rects, edges).values()].flatMap((p) => p.pts.map((q) => q[0]))]
+    return { ...got, x0: Math.min(...xs) - 4, w: Math.max(...xs) - Math.min(...xs) + 8 }
+  }
+  let got = place(at, 48)
+  if (got.w > width) got = place(at, 28)
+  if (got.w > width) got = place(at, 14)
+  // A little too wide is drawn a little smaller; only then the blocks go under each other.
+  if (got.w > width * 1.09) got = place(Object.fromEntries(ids.map((id, i) => [id, [0, i]])), 0)
+  keepPlaces(s, got.rects)
+  const out: Placed[] = ids.filter((id) => f.blocks[id]).map((id) => ({ id, ...got.rects[id], x: got.rects[id].x - got.x0, tagSide: 'top', enter: [0, -8] }))
+  return { blocks: out, trays: [], w: got.w, h: got.h }
+}
+
+/** A program as a listing: one card per line, cut into named groups as the run goes on, with a few words beside a line. */
+const listing: Builder = (s, f, m) => {
+  const ids = (s.order ?? []).filter((id): id is string => !!id && !!f.blocks[id])
+  if (!ids.length) return { blocks: [], trays: [], w: 0, h: 0 }
+  const w = m.listing?.[s.id]?.w ?? Math.max(...ids.map((id) => size(f, m, s, id).w))
+  const note = m.listing?.[s.id]?.note ?? 0
+  const pad = 5
+  const out: Placed[] = []
+  const trays: Tray[] = []
+  const marks: Mark[] = []
+  let y = 0
+  let open: Tray | null = null
+  const close = () => {
+    if (open) open.h = y + pad - open.y
+    y += pad
+  }
+  for (const id of ids) {
+    const cut = s.cuts?.find((c) => c.before === id)
+    if (cut || !open) {
+      if (open) {
+        close()
+        y += 6
+      }
+      if (cut) {
+        marks.push({ id: `${s.id}-cut-${cut.name}`, text: cut.name, x: 2, y: y + 14, anchor: 'start', sans: true })
+        y += 20
+      }
+      open = { id: `${s.id}-tray-${cut?.name ?? ''}`, x: 0, y, w: w + 2 * pad, h: 0, named: true }
+      trays.push(open)
+      y += pad
+    }
+    const h = size(f, m, s, id).h
+    out.push({ id, x: pad, y, w, h, tagSide: 'top', enter: [0, 0] })
+    const b = s.beside?.[id]
+    if (b) marks.push({ id: `${s.id}-beside-${id}`, text: b.text, x: w + 2 * pad + 8, y: y + h / 2 + 4, anchor: 'start', sans: true, tone: b.tone ?? 'muted' })
+    y += h
+  }
+  close()
+  return { blocks: out, trays, marks, w: w + 2 * pad + (note ? note + 12 : 0), h: y }
+}
+
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop, frames, flow, listing }
 
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>
@@ -1746,10 +1987,17 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   }
   settle()
   const rects: Rect[] = [...Object.values(blocks), ...trays]
+  const kinds = new Map(f.structures.map((s) => [s.id, s.kind as string]))
   for (const l of lines) rects.push({ x: Math.min(l.x1, l.x2) - 6, y: Math.min(l.y1, l.y2) - 6, w: Math.abs(l.x2 - l.x1) + 12, h: Math.abs(l.y2 - l.y1) + 12 })
   for (const c of shapes) rects.push({ x: c.cx - c.r, y: c.cy - c.r, w: 2 * c.r, h: 2 * c.r })
   for (const p of Object.values(blocks)) {
     if (p.tagless) continue
+    const own = f.blocks[p.id]?.of ?? ''
+    if (QUIET.has(kinds.get(own) ?? '') && m.tagged && !m.tagged[own]) {
+      // Nothing points here in the whole run: only the small text under a cell and a new cell's way in need room.
+      rects.push({ x: p.x, y: p.y - 14, w: p.w, h: p.h + 14 + (f.blocks[p.id]?.under !== undefined ? 20 : 14) })
+      continue
+    }
     if (p.tagSide === 'top') rects.push({ x: p.x, y: p.y - TAG_BAND, w: p.w, h: TAG_BAND })
     if (p.tagSide === 'bottom') rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: TAG_BAND + 18 })
     if (p.tagSide === 'right') rects.push({ x: p.x + p.w, y: p.y, w: 70, h: p.h })

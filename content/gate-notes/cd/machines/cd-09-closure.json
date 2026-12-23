@@ -1,0 +1,45 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "A function that comes back needs its old record",
+  "hint": "next uses n, and n was in the record of make. Is that record still there?",
+  "data": {
+    "focus": "memory",
+    "tries": [
+      {
+        "name": "Returned",
+        "lines": [
+          "fn make() {",
+          "  int n = 0;",
+          "  void next() {",
+          "    n++;",
+          "    print(n);",
+          "  }",
+          "  return next;",
+          "}",
+          "void main() {",
+          "  fn f = make();",
+          "  f();",
+          "}"
+        ]
+      },
+      {
+        "name": "Used inside",
+        "lines": [
+          "fn make() {",
+          "  int n = 0;",
+          "  void next() {",
+          "    n++;",
+          "    print(n);",
+          "  }",
+          "  next();",
+          "  next();",
+          "}",
+          "void main() {",
+          "  make();",
+          "}"
+        ]
+      }
+    ]
+  }
+}

@@ -11,6 +11,9 @@ import { isAnimated, stepFrames } from './engine'
 import { SceneCanvas } from './scenes/SceneCanvas'
 import { useGateSolution, type GateSolutionState } from './useGateSolution'
 import { useTheme } from '@/context/ThemeContext'
+import { useInView } from '@/motion/inView'
+import { usePrefersReduced } from '@/motion/MotionStage'
+import { useFiguresPaused } from '@/motion/figurePrefs'
 import { loadSolutionFont } from '@/theme/fontLoaders'
 import './solution-font.css'
 import './solution-ink.css'
@@ -142,7 +145,7 @@ function SolutionV2({ q, sol }: { q: GateQuestion; sol: Solution }) {
           </div>
         )}
       </Panel>
-      {animated ? <Walkthrough sol={sol} frames={frames} /> : <StaticSteps sol={sol} frame={staticFrame} />}
+      {animated ? <Walkthrough key={q.id} sol={sol} frames={frames} /> : <StaticSteps sol={sol} frame={staticFrame} />}
       {sol.optionAnalysis && sol.optionAnalysis.length > 0 && <OptionAnalysis q={q} sol={sol} />}
       <Extras sol={sol} />
     </div>
@@ -200,29 +203,46 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
   const [playing, setPlaying] = useState(false)
   const [speedIx, setSpeedIx] = useState(1)
   const listRef = useRef<HTMLOListElement>(null)
+  // Plays by itself when it comes on screen (motion/inView.ts); once the reader takes the controls, only they move it.
+  const stageRef = useRef<HTMLDivElement>(null)
+  const { seen: inView, on: onScreen } = useInView(stageRef)
+  const reduced = usePrefersReduced()
+  const pausedAll = useFiguresPaused()
+  const [touched, setTouched] = useState(false)
   const speed = SPEEDS[speedIx]
   const frame = frames[active] ?? frames.find(Boolean) ?? null
 
   const go = useCallback((i: number) => setActive(Math.max(0, Math.min(n - 1, i))), [n])
 
   useEffect(() => {
-    if (!playing) return
+    if (touched || reduced || pausedAll || n < 2 || !inView) return
+    setActive((i) => (i >= n - 1 ? 0 : i))
+    setPlaying(true)
+  }, [inView, touched, reduced, pausedAll, n])
+
+  useEffect(() => {
+    if (!playing || !onScreen) return
     // The last step still gets its reading time, then playback stops.
     const t = window.setTimeout(() => {
       if (active >= n - 1) setPlaying(false)
       else setActive(active + 1)
     }, stepDuration(sol.steps[active].body, speed))
     return () => window.clearTimeout(t)
-  }, [playing, active, n, speed, sol.steps])
+  }, [playing, onScreen, active, n, speed, sol.steps])
 
-  // Keep the active step visible while auto-playing (wide layout only).
+  // Keep the active step visible while the reader has it playing (wide layout only); a walkthrough that started itself never scrolls the page.
   useEffect(() => {
-    if (!playing) return
+    if (!playing || !touched || !onScreen) return
     const el = listRef.current?.children[active] as HTMLElement | undefined
     if (el && el.offsetParent !== null && getComputedStyle(el).display !== 'none') el.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [active, playing])
+  }, [active, playing, touched, onScreen])
 
+  const pause = () => {
+    setTouched(true)
+    setPlaying(false)
+  }
   const togglePlay = () => {
+    setTouched(true)
     if (!playing && active >= n - 1) setActive(0)
     setPlaying((p) => !p)
   }
@@ -232,11 +252,11 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
     if (['BUTTON', 'INPUT', 'TEXTAREA', 'SELECT', 'A'].includes(tag)) return
     if (e.key === 'ArrowRight') {
       e.preventDefault()
-      setPlaying(false)
+      pause()
       go(active + 1)
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault()
-      setPlaying(false)
+      pause()
       go(active - 1)
     } else if (e.key === ' ') {
       e.preventDefault()
@@ -266,7 +286,7 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
         <div className="min-w-0 @3xl:order-2">
           <div className="@3xl:sticky @3xl:top-4">
             <div className={ink ? 'gsi-stage' : 'rounded-2xl border border-[var(--ed-line)] bg-[var(--ed-card)] p-3 sm:p-4'}>
-              <div className="min-h-[9rem]">{frame && <SceneCanvas frame={frame} frames={frames} index={frames[active] ? active : frames.findIndex(Boolean)} />}</div>
+              <div ref={stageRef} className="min-h-[9rem]">{frame && <SceneCanvas frame={frame} frames={frames} index={frames[active] ? active : frames.findIndex(Boolean)} />}</div>
             </div>
             <Controls
               n={n}
@@ -275,25 +295,32 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
               speed={speed}
               onPlay={togglePlay}
               onPrev={() => {
-                setPlaying(false)
+                pause()
                 go(active - 1)
               }}
               onNext={() => {
-                setPlaying(false)
+                pause()
                 go(active + 1)
               }}
               onRestart={() => {
+                setTouched(true)
                 setActive(0)
                 setPlaying(true)
               }}
               onSpeed={() => setSpeedIx((i) => (i + 1) % SPEEDS.length)}
               onSeek={(i) => {
-                setPlaying(false)
+                pause()
                 go(i)
               }}
             />
-            {/* Phones: the active step's explanation sits under the canvas. */}
-            <div className="mt-3 @3xl:hidden">
+            {/* Phones: the active step's explanation sits under the canvas. Every step, unseen, holds the room, so playing never moves the page under it. */}
+            <div className="mt-3 grid grid-cols-[minmax(0,1fr)] *:[grid-area:1/1] @3xl:hidden">
+              {sol.steps.map((s, i) => (
+                <div key={`room-${i}`} aria-hidden="true" inert className={cn('invisible', ink ? 'gsi-step-now' : 'p-3')}>
+                  <StepHeader i={i} title={s.title} />
+                  <Prose md={s.body} className="mt-2" />
+                </div>
+              ))}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={active} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className={ink ? 'gsi-step-now' : 'rounded-xl border border-accent-brand/40 bg-accent-brand/5 p-3'}>
                   <StepHeader i={active} title={step.title} active />
@@ -311,14 +338,14 @@ function Walkthrough({ sol, frames }: { sol: Solution; frames: (Frame | null)[] 
                 role="button"
                 tabIndex={0}
                 onClick={() => {
-                  setPlaying(false)
+                  pause()
                   go(i)
                 }}
                 onKeyDown={(e) => {
                   if (e.key !== 'Enter' && e.key !== ' ') return
                   e.preventDefault()
                   e.stopPropagation()
-                  setPlaying(false)
+                  pause()
                   go(i)
                 }}
                 aria-current={i === active ? 'step' : undefined}

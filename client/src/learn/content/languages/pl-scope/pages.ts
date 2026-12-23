@@ -98,6 +98,7 @@ export const globalsPage: Page = {
         { id: 'last', out: ['4\n', '7\n', '1\n'], say: 'Only the last number is left. Each call throws away what was there.' },
         { id: 'counts', out: ['3\n', '1\n', '4\n'], say: 'That is how many numbers there were, not their sum.' },
         { id: 'own', langs: ['c', 'cpp', 'java', 'python', 'js'], out: ['0\n', '0\n', '0\n'], say: 'The shared total never moved. add changed a total of its own.' },
+        { id: 'undeclared', langs: ['python'], out: [{ stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }], say: 'Python took total for a name of add itself, and that one has no value yet. Which word says you mean the shared one?' },
       ],
     },
     {

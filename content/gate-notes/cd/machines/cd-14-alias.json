@@ -1,0 +1,39 @@
+{
+  "kind": "compiler",
+  "view": "scope/pair",
+  "title": "The condition is gone",
+  "hint": "In the second program both parameters lead to one cell.",
+  "data": {
+    "tries": [
+      {
+        "name": "Two cells",
+        "lines": [
+          "void f(x, y) {",
+          "  x = x + 1;",
+          "  y = y + x;",
+          "}",
+          "void main() {",
+          "  int a = 2;",
+          "  int b = 5;",
+          "  f(a, b);",
+          "  print(a, b);",
+          "}"
+        ]
+      },
+      {
+        "name": "One cell",
+        "lines": [
+          "void f(x, y) {",
+          "  x = x + 1;",
+          "  y = y + x;",
+          "}",
+          "void main() {",
+          "  int a = 2;",
+          "  f(a, a);",
+          "  print(a);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

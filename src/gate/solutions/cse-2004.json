@@ -106,6 +106,7 @@
           "reason": "Correct: call by value means the changes never reach x and y."
         }
       ],
+      "shortcut": "The function receives two ints, so it can only swap copies. `&x` is an address and does not fit an `int` parameter. The reason is call by value, D.\n\n- **Works when:** the parameters are plain types, not pointers.\n- **Fails when:** the function takes `int *`. Then `swap(&x, &y)` is right.",
       "pitfalls": [
         "Thinking `&x` alone makes it call-by-reference — the callee must also dereference pointers."
       ],
@@ -559,10 +560,11 @@
           "reason": "(iv) is valid; Q t R r has no adjacent non-terminals."
         }
       ],
+      "verification": "Rule (ii) is the canonical E → E + E shape, which is the model operator-grammar production.",
+      "shortcut": "Read only the right sides. Two capitals side by side: (i). Empty: (iii). In (ii) and (iv) a small letter stands between the capitals. So (B).\n\n- **Works when:** the question says “operator grammar”.\n- **Fails when:** it says “operator precedence grammar”. `E → E + E | n` passes this test, but `+` before `+` gets two relations.",
       "pitfalls": [
         "Forgetting the ε rule, or treating a trailing terminal (r in iv) as a problem."
-      ],
-      "verification": "Rule (ii) is the canonical E → E + E shape, which is the model operator-grammar production."
+      ]
     },
     "cse-2004-cs-9": {
       "approach": "Each module is compiled separately, so a call into another file leaves an unresolved external symbol in the object file; the linker resolves it when combining the object files.",
@@ -614,9 +616,11 @@
           "reason": "The loader relocates addresses of an already linked program; static cross-module references are already resolved."
         }
       ],
-      "verification": "Compiling M1 with `cc -c` succeeds; the \"undefined reference\" error appears only at the `ld` step if M2 is missing."
+      "verification": "Compiling M1 with `cc -c` succeeds; the \"undefined reference\" error appears only at the `ld` step if M2 is missing.",
+      "shortcut": "Which stage is the first to see both files? The linker: C.\n\n- **Works when:** both modules are linked statically.\n- **Fails when:** $M_2$ is a shared library. Then the reference is resolved at load time or at run time."
     },
     "cse-2004-cs-10": {
+      "shortcut": "What is computed last stays in the register. The subtraction wants $E_1$ there, so $E_1$ goes last and $E_2$ first: option B.\n\n- **Works when:** there is one register and the second operand can be read from memory.\n- **Fails when:** the operation needs its **second** operand in the register. Then $E_1$ goes first.",
       "approach": "With one register and the left operand required in it, evaluate E2 first and park it in memory; then E1 ends in the register and SUB can use E2 straight from memory — no extra store/reload of E1.",
       "concepts": [
         "Code generation",
@@ -2530,7 +2534,8 @@
           "reason": "That is a prefix-like (not postfix) form."
         }
       ],
-      "verification": "Evaluating the postfix with a stack rebuilds (a + b·c) − d^(e^f)."
+      "verification": "Evaluating the postfix with a stack rebuilds (a + b·c) − d^(e^f).",
+      "shortcut": "The operands stay in the order a, b, c, d, e, f, and `x` is done first, so the form starts `a b c x +`. That leaves (A) and (B). `^` is right associative, so all of d, e, f come before the first `^`: (A).\n\n- **Works when:** the options keep the operands in order.\n- **Fails when:** `^` is left associative. Then `d e ^ f ^` is right, and (B) is the answer."
     },
     "cse-2004-cs-39": {
       "approach": "Standard multiplication does $n^3$ multiply-adds whatever the layout; storage order changes only constant factors (cache behaviour), not the asymptotic time complexity.",
@@ -3120,6 +3125,7 @@
           "reason": "40 is what you get by giving \\# higher precedence: $(2\\cdot3) + (5\\cdot6) + 4$."
         }
       ],
+      "shortcut": "Brackets first: `&` is lower in the grammar and adds, `#` multiplies. So $2\\cdot(3+5)\\cdot(6+4)=2\\cdot 8\\cdot 10=160$: C.\n\n- **Works when:** each unit rule only copies a value.\n- **Fails when:** you trust the symbols. `#` first, with the same operations, gives $6+30+4=40$, which is option D.",
       "pitfalls": [
         "Using the usual meaning of the symbols or swapping their precedence."
       ],

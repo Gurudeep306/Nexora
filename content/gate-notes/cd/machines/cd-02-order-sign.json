@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "lexer/order",
+  "title": "< against <=",
+  "data": {
+    "rules": [
+      {
+        "name": "<",
+        "pattern": "<"
+      },
+      {
+        "name": "<=",
+        "pattern": "<="
+      },
+      {
+        "name": "=",
+        "pattern": "="
+      }
+    ],
+    "tries": [
+      "<=",
+      "<==",
+      "<"
+    ]
+  }
+}

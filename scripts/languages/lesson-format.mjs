@@ -107,6 +107,15 @@ function changedLines(a, b) {
   return new Set([...out].sort((x, y) => x - y))
 }
 
+/** A mistake that ends in an error: the word its message holds, the same in every language or one for each. */
+export const stopWord = (want, l) => (typeof want.stops === 'string' ? want.stops : want.stops?.[l])
+export const stopped = (r, want, l) => r.status !== 0 && !!stopWord(want, l) && r.said.includes(stopWord(want, l))
+export function stopFaults(s, langs) {
+  const mine = langs.filter((l) => !s.langs || s.langs.includes(l))
+  const silent = (s.out ?? []).filter((o) => o && typeof o === 'object').flatMap((o) => mine.filter((l) => !stopWord(o, l)?.trim()))
+  return silent.length ? [`no word of the error message for ${[...new Set(silent)].join(', ')}; without one, any crash would get this reply`] : []
+}
+
 export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER }) {
   const { isNotHere, animationOf, fillInputs, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
   // The rules of the first review came after some stops had joined. A stop that has not started on them gets one
@@ -186,7 +195,8 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         for (const s of list) {
           const name = `make "${b.id}" slip "${s.id}"`
           if (s.out?.length !== b.tests.length) err(where, `${name}: ${s.out?.length ?? 0} outputs for ${b.tests.length} tests`)
-          else if (s.out.every((o, i) => o !== null && tidy(o, b.exact) === tidy(b.tests[i].output, b.exact))) err(where, `${name} passes every test: it is not a mistake`)
+          else if (s.out.every((o, i) => typeof o === 'string' && tidy(o, b.exact) === tidy(b.tests[i].output, b.exact))) err(where, `${name} passes every test: it is not a mistake`)
+          for (const p of stopFaults(s, mine)) err(where, `${name}: ${p}`)
           if (!s.say?.trim() || words(s.say) > SAY_WORDS) err(where, `${name}: its reply has ${words(s.say)} words; from 1 to ${SAY_WORDS}`)
           for (const o of list) if (o !== s && o.id === s.id) err(where, `${name} is there twice`)
           const twin = list.find((o) => o !== s && JSON.stringify(o.out) === JSON.stringify(s.out) && mine.some((l) => (!o.langs || o.langs.includes(l)) && (!s.langs || s.langs.includes(l))))
@@ -485,6 +495,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
                 if (r.refused) return `does not compile:\n${r.refused}`
                 if (want === null) return r.ended ? null : `test ${n + 1}: should never stop, but it ends`
                 if (r.ended) return `test ${n + 1}: never stops (say null for that test)`
+                if (typeof want === 'object') return stopped(r, want, l) ? null : `test ${n + 1}: should stop with ${JSON.stringify(stopWord(want, l))}, but it ${r.status ? `says:\n${r.said}` : `prints ${JSON.stringify(r.stdout.slice(0, 300))}`}`
                 if (r.status !== 0) return `test ${n + 1}: exited with ${r.status}:\n${r.said}`
                 return tidy(r.stdout, b.exact) === tidy(want, b.exact) ? null : `test ${n + 1}: prints ${JSON.stringify(r.stdout.slice(0, 300))}, not ${JSON.stringify(want)}`
               })

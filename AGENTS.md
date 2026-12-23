@@ -283,6 +283,13 @@ from a range, since test files run in parallel and a clash fails the run.
   `docs/ui-changes.md` has the full rules, the old-URL redirects and how the
   redesign was checked (axe with 0 violations, keyboard, responsiveness).
 - Animations explain an idea. They are never decoration only.
+- **An animation runs by itself when it comes on screen (owner, 2026-12-23).** At 1×, or the
+  speed the reader picked. One rule for every player, `client/src/motion/inView.ts`: start when
+  enough of the drawing shows, wait while off screen, play again on coming back, stay put once
+  the reader uses the controls, never under reduced motion or "Pause all figures". `Figure`
+  does it already, so a new figure kind needs nothing extra; a new player must use `useInView`.
+  A playing figure never moves the page under it: a drawing that grows keeps its room with
+  `motion/Room.tsx`. Check with `node scripts/site/autoplay.cjs`.
 - **The dry run** (Solve → Dry run; `docs/ui/dry-run.md`) draws the student's
   own program step by step. Variables are boxes on the stage (Nexora Motion's
   `scope` kind), each step's line is worked out by the expression lens
@@ -779,6 +786,11 @@ from a range, since test files run in parallel and a clash fails the run.
   renaming a `:::trick`, run `python3 content/gate-notes/_checks/toc/ch11_trick_page.py --write`.
   Job book, the split into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`;
   every category and its past questions: `docs/gate/toc/OUTLINE.md`.
+- **GATE Compiler Design** (`content/gate-notes/cd/`; 43 lessons, 14 chapters, 2026-12) follows the TOC course's bar. Job book
+  `docs/gate/notes-pipeline/cd.md`, outline `docs/gate/cd/OUTLINE.md`, figures `docs/ui/compiler-figures.md` (one shell,
+  one views file per chapter in `client/src/motion/compiler/views/`; the parser engine is `compiler/grammar.ts`). Figures
+  named by a `_checks/cd/_figsNN.py` are written by it, never by hand; after adding or renaming a `:::trick`, run
+  `python3 content/gate-notes/_checks/cd/ch14_trick_page.py --write`.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)
@@ -832,6 +844,9 @@ the model farm.
   `languages/keep/`) brings back up to five missed things a day; **Lesson health** (Admin, `src/learn/health.js`) shows
   staff where students go wrong, as counts, never names, and only from ten students on. Both read `learn_answers`: a
   block that asks something reports it with `useAnswered()` (`learn/ui/pl/packs.tsx`).
+  **A stage's checkpoint** (`languages/checkpoints/<stage>/`, its `README.md` says how to write one) is one program
+  built in four judged steps and *Prove it*, ten questions in two forms and two programs. No answer is typed in on trust:
+  `verify.mjs checkpoint/<stage>` runs every question, step and known mistake in every language.
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),

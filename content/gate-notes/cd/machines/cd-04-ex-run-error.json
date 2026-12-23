@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "ll/run",
+  "title": "Where the error shows",
+  "data": {
+    "rules": [
+      "S → a S b | c"
+    ],
+    "tries": [
+      "a b",
+      "a c c"
+    ]
+  }
+}

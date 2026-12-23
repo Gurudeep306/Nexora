@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/table",
+  "title": "Four cells with two actions",
+  "hint": "Two entries in one cell are a conflict.",
+  "data": {
+    "method": "lalr",
+    "grammars": [
+      {
+        "name": "Ambiguous expressions",
+        "rules": [
+          "E → E + E | E * E | id"
+        ]
+      }
+    ]
+  }
+}

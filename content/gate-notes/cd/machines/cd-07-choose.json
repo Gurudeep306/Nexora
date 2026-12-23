@@ -1,0 +1,42 @@
+{
+  "kind": "compiler",
+  "view": "attributes/choose",
+  "title": "Count the reductions",
+  "data": {
+    "ask": "Choose an action for each rule so that E.red is the number of reductions that a bottom-up parser makes.",
+    "clue": "Every use of a rule is one reduction. What do the children already know?",
+    "attr": "red",
+    "counts": "reductions",
+    "tests": [
+      "7",
+      "2 + 4",
+      "2 + 4 + 6"
+    ],
+    "rules": [
+      {
+        "of": "E → E1 + T",
+        "choices": [
+          "E.red = E1.red + T.red + 1",
+          "E.red = E1.red + T.red",
+          "E.red = E1.red + 1"
+        ]
+      },
+      {
+        "of": "E → T",
+        "choices": [
+          "E.red = T.red + 1",
+          "E.red = T.red",
+          "E.red = 1"
+        ]
+      },
+      {
+        "of": "T → num",
+        "choices": [
+          "T.red = 1",
+          "T.red = 0",
+          "T.red = num.val"
+        ]
+      }
+    ]
+  }
+}

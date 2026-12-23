@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "lr/fewer",
+  "title": "From LR(0) to SLR(1)",
+  "hint": "Row = state, column = next token. sN shifts to state N, rN reduces by rule N.",
+  "data": {
+    "from": "lr0",
+    "to": "slr",
+    "grammars": [
+      {
+        "name": "Sums to the end",
+        "rules": [
+          "E → T + E | T",
+          "T → id"
+        ]
+      },
+      {
+        "name": "An assignment",
+        "rules": [
+          "S → L = R | R",
+          "L → * R | id",
+          "R → L"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "registers/code",
+  "title": "One register",
+  "data": {
+    "tries": [
+      "((a + b) * c) - d"
+    ],
+    "machines": [
+      "right"
+    ]
+  }
+}

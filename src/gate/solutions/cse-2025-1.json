@@ -1112,7 +1112,7 @@
           "reason": "True: the lexical analyser installs identifiers in the symbol table as it creates tokens."
         }
       ],
-      "shortcut": "Code generation must know each variable's address/size — that comes from the symbol table, so it is definitely needed after parsing.",
+      "shortcut": "Code generation needs the offset of every variable, and it comes after parsing. So “not required after parsing” is false: C.\n\n- **Works when:** a statement ends the life of the table before the last phase.\n- **Fails when:** it says “not required at **run time**”. That is true for a normal compiled program.",
       "pitfalls": [
         "Rejecting (D) because the table is also filled by later phases — it is still created in lexical analysis.",
         "Thinking only the parser uses the symbol table."
@@ -1175,7 +1175,7 @@
           "reason": "Constant folding just evaluates constant expressions at compile time; it needs no liveness information."
         }
       ],
-      "shortcut": "Liveness has two classic uses: **register allocation** and **dead-code elimination** — only the first is offered.",
+      "shortcut": "Ask which option needs to know **whether a value is still read later**. A register can be given away only when its value is dead, so register assignment needs it: (B). Constant folding and strength reduction look at the operation itself, and calls are managed while the program runs.\n\n- **Works when:** the options name tasks of the compiler. Liveness serves register allocation and dead code elimination.\n- **Fails when:** both of these are offered. Then the question must say which one it means, or accept both.",
       "pitfalls": [
         "Confusing constant folding with constant propagation (which uses reaching definitions, still not liveness)."
       ],
@@ -5392,7 +5392,7 @@
           "reason": "The first FOLLOW rule puts \\$ into $\\mathit{Follow}(S)$ for the start symbol $S$."
         }
       ],
-      "shortcut": "ε lives only in FIRST; \\$ lives only in FOLLOW (starting with FOLLOW of the start symbol). So the true pair is \"ε in FIRST\" + \"\\$ in FOLLOW(S)\".",
+      "shortcut": "Each sign has one home: ε lives in FIRST, `$` in FOLLOW. A and D put them home. B and C do not. So **A and D**.\n\n- **Works when:** the statement says into which set ε or the end marker goes.\n- **Fails when:** it speaks of the parsing table. There an ε-rule does stand under `$`, though ε is in no FOLLOW set.",
       "pitfalls": [
         "Mixing up the two special symbols: putting \\$ into FIRST(S) or ε into FOLLOW(A)."
       ],
@@ -5977,7 +5977,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Count distinct leaders: first line + distinct jump targets (3) + lines after conditional jumps that exist (2) = 1 + 3 + 2 = 6.",
+      "shortcut": "Three jumps. Targets 1003, 1002, 1013; lines after them 1010, 1012 (1018 does not exist); and line 1001. One set of **6** numbers, so 6 blocks.\n\n- **Works when:** you drop a number past the last line.\n- **Fails when:** a line is both a target and the line after a jump. Adding 1 + 3 + 2 without looking would then count it twice.",
       "pitfalls": [
         "Forgetting that 1002 is a jump target (from 1011) — it splits `i = 1` and `j = 1` into separate blocks, giving 5 if missed.",
         "Making 1012 part of the block before it: it follows a conditional jump, so it starts a new block.",

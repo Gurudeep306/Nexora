@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/from-tree",
+  "title": "The last weak operator is the root",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "* left",
+          "- left"
+        ]
+      }
+    ],
+    "tries": [
+      "a - b * c - d"
+    ]
+  }
+}

@@ -33,6 +33,7 @@ const rows: Page = {
       slips: [
         { id: 'decimal', out: ['100101\n', '100106\n', '100201\n'], say: 'The computer read a hundred thousand and more. Tell it that these are bits.' },
         { id: 'reversed', out: ['41\n', '46\n', '141\n'], say: 'You read the row from the right. Take it as it stands: 100101.' },
+        { id: 'alone', out: ['37\n', '37\n', '37\n'], say: 'That is the row of bits alone. Add the number of today.' },
       ],
     },
     {
@@ -203,6 +204,7 @@ const masks: Page = {
         { id: 'ask', out: ['8\n', '0\n', '8\n'], say: 'That asks whether the 8 is on. To switch it off, flip the mask first.' },
         { id: 'minus', out: ['5\n', '-3\n', '0\n'], say: 'It fails when that light is already off. A mask leaves it off.' },
         { id: 'on', out: ['13\n', '13\n', '8\n'], say: 'That sign switches on. To switch off, use & with a flipped mask.' },
+        { id: 'turn', out: ['5\n', '13\n', '0\n'], say: '^ turns the light over. In the second test it was off, and now it is on.' },
       ],
     },
     {

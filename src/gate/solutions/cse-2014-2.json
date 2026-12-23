@@ -1637,7 +1637,8 @@
           "reason": "Inline expansion is a compile-time optimisation."
         }
       ],
-      "verification": "Each of B, C, D appears in the standard compiler-phase diagram; heap allocation does not."
+      "verification": "Each of B, C, D appears in the standard compiler-phase diagram; heap allocation does not.",
+      "shortcut": "One option holds the word **dynamic**. Dynamic means while the program runs, so it is not done by the compiler: A.\n\n- **Works when:** exactly one option needs a value that only the running program has.\n- **Fails when:** the question speaks of **static** allocation. The compiler does plan that."
     },
     "cse-2014-2-cs-19": {
       "approach": "Recall the requirements-engineering basics: the SRS states *what*, not *how*; completeness/consistency is hard to achieve; validation techniques include reviews, prototyping and test-case generation.",
@@ -2843,7 +2844,8 @@
           "reason": "Also `char` (stride 1); and $j$ stride would be 2."
         }
       ],
-      "verification": "Address of X[i][j][k] for `int X[32][32][8]` is $4(256i+8j+k)=1024i+32j+4k$, matching the code."
+      "verification": "Address of X[i][j][k] for `int X[32][32][8]` is $4(256i+8j+k)=1024i+32j+4k$, matching the code.",
+      "shortcut": "The last multiplier is 4, so the elements are int. Divide neighbours: 32 / 4 = 8 is the last size and 1024 / 32 = 32 the one before it. Only (A) ends in [32][8].\n\n- **Works when:** the array is stored row by row, as in C.\n- **Fails when:** two options differ only in the first size. `int X[4][32][8]` gives the same code, so the code cannot tell them apart."
     },
     "cse-2014-2-cs-35": {
       "approach": "Use Rice's theorem for undecidability and a dovetailing simulation to show the language is recursively enumerable.",

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 const slips: PackSlips = {
   twice: {
@@ -58,6 +60,8 @@ name = input()
 
 print(f"\"C:{name}\"")
 `,
+    slash: swap(solutions.quoted, ['C:\\\\', 'C:/']),
+    two: swap(solutions.quoted, ['C:\\\\', 'C:\\\\\\\\']),
   },
   report: {
     glued: prog`

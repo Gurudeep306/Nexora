@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "blocks/motion",
+ "title": "A line that must stay",
+ "data": {
+  "tries": [
+   {
+    "name": "It uses i",
+    "lines": [
+     "i = 0",
+     "t = i * 4",
+     "s = s + t",
+     "i = i + 1",
+     "if i < 10 goto 2"
+    ]
+   }
+  ]
+ }
+}
