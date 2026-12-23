@@ -1436,7 +1436,7 @@ const filemap: Builder = (s, f, m, width) => {
   // A few parts beside a lesson's code (`dense`) stand closer than a whole project's files.
   const [pad, gapX, gapY, head, bandGap] = s.dense ? [6, 14, 20, 25, 16] : [12, 40, 30, 50, 30]
   // Wrapped as on a phone everywhere: a wide row would be scaled down beside the code, and its text with it.
-  const room = s.dense ? Math.min(width, 300) : width
+  const room = s.dense ? Math.min(width, 284) : width
   const out: Placed[] = []
   const trays: Tray[] = []
   const marks: Mark[] = []
