@@ -17,7 +17,7 @@ export const basics: Page = {
       title: 'Up to four',
       ask: { q: 'Each call adds its n to a smaller call. What is printed?', options: ['4', '10', '24', '0'], answer: 1, miss: ['That is only the first n. The smaller calls add theirs.', '', 'That would be with ×, and here it is +.', '0 is only what the last call gives.'], why: '4 + 3 + 2 + 1 + 0 = 10. The call with 0 is the one that stops it.' },
     },
-    { t: 'breakit', id: 'basics', title: 'Four factorial' },
+    { t: 'breakit', id: 'basics', title: 'Four factorial', say: '4 times 3 times 2 times 1. It should print 24.' },
     {
       t: 'make',
       id: 'power',
@@ -29,6 +29,10 @@ export const basics: Page = {
         { input: '5 0\n', output: '1\n' },
       ],
       hints: ['How does 2 to the 10th follow from 2 to the 9th?', 'It is one more 2 to multiply with.', 'Hand back b * power(b, e - 1).'],
+      slips: [
+        { id: 'one-b', out: ['2\n', '-3\n', '1\n'], say: 'That is b itself, used once. Who multiplies the other times?' },
+        { id: 'adds', out: ['21\n', '-8\n', '1\n'], say: 'You add b each time. A power multiplies.' },
+      ],
     },
     {
       t: 'bridge',
@@ -68,7 +72,7 @@ export const thinking: Page = {
       title: 'Digits of 508',
       ask: { q: 'n % 10 is the last digit, n / 10 is everything before it. What is printed?', options: ['508', '8', '5', '13'], answer: 3, miss: ['The digits are added, not put together again.', 'That is only the last digit.', 'That is what the smaller call gives. The 8 is missing.', ''], why: '8 + the digit sum of 50. That is 8 + 0 + 5 = 13.' },
     },
-    { t: 'breakit', id: 'thinking', title: 'The same sum, again' },
+    { t: 'breakit', id: 'thinking', title: 'The same sum, again', say: 'The digits of 508 add up to 13.' },
     { t: 'arrange', id: 'gcd', title: 'Euclid in three lines', goal: 'The largest number that divides 12 and 18. Put the lines in order so the program prints 6.' },
     {
       t: 'make',
@@ -81,6 +85,10 @@ export const thinking: Page = {
         { input: '1000\n', output: '4\n' },
       ],
       hints: ['n / 10 has one digit fewer than n.', 'Who counts the digit that was cut off?', 'Hand back 1 plus what the smaller call says.'],
+      slips: [
+        { id: 'ones', out: ['1\n', '1\n', '1\n'], say: 'Only the last call counts its digit. The others pass the 1 on.' },
+        { id: 'digit-values', out: ['4\n', '1\n', '1\n'], say: 'That adds up what the digits are worth. Each digit should count as 1.' },
+      ],
     },
     {
       t: 'bridge',
@@ -120,7 +128,7 @@ export const order: Page = {
       title: 'Print after the call',
       ask: { q: 'show(3) prints only after its call. In which order do the numbers come?', options: ['3, 2, 1', '3, 3, 3', '1, 2, 3', 'only 3'], answer: 2, miss: ['That would be a print before the call.', 'Every call has an n of its own.', '', 'Each call prints, not only the first.'], why: 'Every call waits for the smaller one. The smallest finishes first.' },
     },
-    { t: 'breakit', id: 'order', title: 'Countdown' },
+    { t: 'breakit', id: 'order', title: 'Countdown', say: 'It should print 3, 2, 1.' },
     { t: 'arrange', id: 'binary', title: 'Six in binary', goal: 'n % 2 is the last binary digit of n. Put the lines in order so the program prints 110.' },
     {
       t: 'make',
@@ -133,6 +141,10 @@ export const order: Page = {
         { input: '5\n', output: '5\n4\n3\n2\n1\n2\n3\n4\n5\n' },
       ],
       hints: ['Every call but the last still knows its n when the smaller one is over.', 'What runs after the call runs on the way up.', 'Print n once more, below the call.'],
+      slips: [
+        { id: 'way-down', out: ['3\n2\n1\n', '1\n', '5\n4\n3\n2\n1\n'], say: 'The way down is there. What could each call do when the smaller one is over?' },
+        { id: 'ones-twice', out: ['3\n2\n1\n1\n2\n3\n', '1\n1\n', '5\n4\n3\n2\n1\n1\n2\n3\n4\n5\n'], say: 'The 1 is the turning point. It should stand there once.' },
+      ],
     },
     {
       t: 'bridge',
@@ -162,7 +174,7 @@ export const order: Page = {
 export const tree: Page = {
   id: 'tree',
   title: 'Two calls make a tree',
-  summary: 'Asking twice at every step soon means asking the same thing again.',
+  summary: 'Two calls at every step soon repeat old work.',
   blocks: [
     { t: 'viz', algo: 'pl-rec-fib', caption: 'Each Fibonacci number is the sum of the two before it: 0, 1, 1, 2, 3, 5.' },
     { t: 'syntax', id: 'tree', title: 'Two questions in one line' },
@@ -172,7 +184,7 @@ export const tree: Page = {
       title: 'Counting the calls',
       ask: { q: 'calls(n) counts how many calls fib(n) makes, itself included. How many for 5?', options: ['5', '9', '15', '32'], answer: 2, miss: ['Each call makes two more, so there are far more than 5.', 'That is fib(4) alone.', '', 'That is 2 × 2 × 2 × 2 × 2. The branches are not all equally long.'], why: '1 for itself, 9 for fib(4) and 5 for fib(3). It grows by about 1.6 times with each step.' },
     },
-    { t: 'breakit', id: 'tree', title: 'A function with a memory' },
+    { t: 'breakit', id: 'tree', title: 'A function with a memory', say: 'It should print 6765, worked out in 39 calls.' },
     {
       t: 'make',
       id: 'climb',
@@ -184,6 +196,10 @@ export const tree: Page = {
         { input: '10\n', output: '89\n' },
       ],
       hints: ['The first move is either one stair or two.', 'After one stair, n - 1 are left. After two, n - 2.', 'Add the ways of both: climb(n - 1) + climb(n - 2).'],
+      slips: [
+        { id: 'one-way', out: ['1\n', '1\n', '1\n'], say: 'One stair at a time gives one way only. The first move may be two stairs.' },
+        { id: 'none-left', out: ['3\n', '1\n', '55\n'], say: 'With 0 stairs left you have arrived: that is one way, not none.' },
+      ],
     },
     {
       t: 'bridge',
@@ -221,7 +237,7 @@ export const limits: Page = {
       title: 'Halving a million',
       ask: { q: 'halvings counts how often you can halve until 1 is left. What is printed for a million?', options: ['19', '1000', '500000', '999999'], answer: 0, miss: ['', 'Each step halves. It does not take 1,000 away.', 'That is only the first half.', 'That would be one step for each number. Halving is far quicker.'], why: 'Halving gets there fast. Twenty frames for a million: that is never too deep.' },
     },
-    { t: 'breakit', id: 'limits', title: 'Pairs in seven' },
+    { t: 'breakit', id: 'limits', title: 'Pairs in seven', say: 'Seven socks make three pairs. It should print 3.' },
     {
       t: 'make',
       id: 'loop',
@@ -233,6 +249,10 @@ export const limits: Page = {
         { input: '1000000\n', output: '500000500000\n' },
       ],
       hints: ['The total starts where the base case would answer.', 'Every number from 1 to n is added once.', 'Loop from 1 to n, n included, and add each number to total.'],
+      slips: [
+        { id: 'only-n', out: ['10\n', '1\n', '1000000\n'], say: 'That is n alone. The numbers before it are not added yet.' },
+        { id: 'before-n', out: ['45\n', '0\n', '499999500000\n'], say: 'The last number was left out. Does the loop reach n itself?' },
+      ],
     },
     {
       t: 'bridge',

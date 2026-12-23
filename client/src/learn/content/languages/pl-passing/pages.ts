@@ -64,8 +64,8 @@ export const valuesPage: Page = {
 
 export const referencesPage: Page = {
   id: 'references',
-  title: 'Changing the caller\'s variable',
-  summary: 'Hand over the way to a box instead of what is in it.',
+  title: 'Changing the original',
+  summary: 'Hand over the way to a box, not its value.',
   blocks: [
     { t: 'viz', algo: 'pl-pass-swap', caption: 'A copy cannot swap for you. Your language does this.' },
     { t: 'syntax', id: 'references', title: 'The parts of a swap' },
