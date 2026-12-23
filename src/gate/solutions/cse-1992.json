@@ -1111,7 +1111,8 @@
       "pitfalls": [
         "Assuming leftmost and rightmost derivations reach the same sentential forms — they reach the same **sentences**, not the same intermediate forms."
       ],
-      "verification": "Checked the example by listing every leftmost and rightmost form of $S \\to AB,\\, A \\to c,\\, B \\to b$."
+      "verification": "Checked the example by listing every leftmost and rightmost form of $S \\to AB,\\, A \\to c,\\, B \\to b$.",
+      "shortcut": "Test the smallest grammar with two variables side by side: `S → A B`, `A → c`, `B → b`. Leftmost never shows a token after A, rightmost shows b, and FOLLOW(A) is `{b}`. So (a) and (b) are true, (c) and (d) false.\n\n- **Works when:** the claims are about all grammars: one grammar kills (c) and (d).\n- **Fails when:** you test only one variable per rule, as `S → a S b | c`. There all three sets agree and (c) looks true."
     },
     "cse-1992-a-2-xiv": {
       "approach": "SLR(1) and LALR(1) are built on the same LR(0) item-set cores (LALR merges LR(1) states with equal cores), so the state machine — shifts and gotos — is identical. Only the look-aheads used for reductions differ: FOLLOW sets for SLR, propagated look-aheads for LALR.",
@@ -1176,7 +1177,8 @@
       "pitfalls": [
         "Thinking LALR has more states than SLR — that is canonical LR(1), not LALR."
       ],
-      "verification": "Classic grammar $S \\to L{=}R \\mid R,\\; L \\to {*}R \\mid id,\\; R \\to L$: SLR reduces $R \\to L$ on ‘=’ (conflict), LALR does not — the reduce/error entries differ while shifts match."
+      "verification": "Classic grammar $S \\to L{=}R \\mid R,\\; L \\to {*}R \\mid id,\\; R \\to L$: SLR reduces $R \\to L$ on ‘=’ (conflict), LALR does not — the reduce/error entries differ while shifts match.",
+      "shortcut": "Same states, same moves: goto and shift are equal. Only reduces can go away, and the empty place is an error entry. So A is false and B, C, D are true.\n\n- **Works when:** both tables have the LR(0) states, as SLR(1) and LALR(1) do.\n- **Fails when:** one table is canonical LR(1). It can have more states, and then the goto part differs too."
     },
     "cse-1992-a-2-xix": {
       "approach": "Recall the closure table for CFLs: union, concatenation and star are closed (grammar constructions); intersection and complement are not.",
@@ -2378,6 +2380,7 @@
         "value": "Call-by-value-result; incorrect if i changes inside P — the address of A[i] must be computed once at call time (e.g. j := i or a pointer) and step 4 must store z into that saved location",
         "matchesKey": true
       },
+      "shortcut": "Copy in (step 2) and store back (step 4): value-result. For the repair ask what can change between the two steps: the index i. So save the address of A[i] at the call.\n\n- **Works when:** the steps contain a store into the argument after the body.\n- **Fails when:** the argument is a plain variable. Then nothing has to be saved, because its address never changes.",
       "pitfalls": [
         "Calling it call-by-name: call-by-name would re-evaluate $A[i]$ at every use, not copy into $z$."
       ],
@@ -2426,6 +2429,7 @@
         "value": "At x: stack Test, A(outer); display d[1]=Test, d[2]=A(outer). At y: stack Test, A(outer), B, A(inner); display d[1]=Test, d[2]=A(outer), d[3]=B, d[4]=A(inner)",
         "matchesKey": true
       },
+      "shortcut": "Follow the text, not the calls: Test, then the outer A, then B, then the inner A. Each level has one entry, so the display is this list from the outside in.\n\n- **Works when:** every open procedure has a level of its own, as here.\n- **Fails when:** a procedure calls one of a lower or equal level. Then the entry is replaced, and the display is shorter than the stack.",
       "pitfalls": [
         "Taking the call at y as a recursive call of the outer A — it refers to the inner A (depth 4)."
       ],
@@ -2465,6 +2469,7 @@
         "value": "T → int {T.type := integer}; T → real {T.type := real}; L → id {L.list := [id.entry]}; L → L1 , id {L.list := L1.list + [id.entry]}; D → T L ; {for each e in L.list: addtype(e, T.type)}",
         "matchesKey": true
       },
+      "shortcut": "Rules only at the ends, and no new grammar: L cannot be told the type. So carry the names up as a **list**, and add them all at `D → T L ;`, where type and list meet.\n\n- **Works when:** the names are not needed before the list ends.\n- **Fails when:** an inherited attribute is allowed. Then `L.type = T.type` stores each name at once.",
       "pitfalls": [
         "Writing $L.in := T.type$ — that is an inherited attribute evaluated in the middle of $D \\to TL;$, which the question forbids."
       ],
@@ -2503,7 +2508,8 @@
         "Generating jumps (short-circuit code) — the question forbids partial evaluation.",
         "Grouping as $(\\ldots \\textbf{ or } a>c) \\textbf{ and } b<d$ — and binds tighter than or."
       ],
-      "verification": "Seven operators in the expression ⇒ seven quadruples, each temporary used exactly once afterwards."
+      "verification": "Seven operators in the expression ⇒ seven quadruples, each temporary used exactly once afterwards.",
+      "shortcut": "Count the operators: two `+`, `>`, `>`, `<`, `and`, `or`. So there are 7 lines, and the last one is the `or`. Now go through the source from the front and write a line whenever both operands are ready.\n\n- **Works when:** partial evaluation is not permitted.\n- **Fails when:** short circuit is allowed. Then `and` and `or` write no lines: the two sums and three comparisons with jumps are left."
     },
     "cse-1992-b-12-a": {
       "approach": "Translate structurally: statements in sequence give a chain; a parbegin fans out from the statement before it to the first statement of every branch and fans in from the last statement of every branch to the statement after parend.",

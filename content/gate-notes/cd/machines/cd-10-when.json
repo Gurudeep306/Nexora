@@ -1,0 +1,40 @@
+{
+  "kind": "compiler",
+  "view": "scope/when",
+  "title": "Early on the way, or late",
+  "hint": "Everything above the last heading is early binding.",
+  "data": {
+    "items": [
+      {
+        "what": "the word while",
+        "when": 0,
+        "why": "The meaning of the keywords is the same for every program."
+      },
+      {
+        "what": "the type of int x",
+        "when": 1,
+        "why": "The declaration says it, so the compiler can check every use of x."
+      },
+      {
+        "what": "x under static scope",
+        "when": 1,
+        "why": "The boxes of the text do not change, so each name leads to its declaration before the program runs."
+      },
+      {
+        "what": "address of a global",
+        "when": 2,
+        "why": "The place is fixed when the program is put into memory."
+      },
+      {
+        "what": "x under dynamic scope",
+        "when": 3,
+        "why": "It depends on who called, and that is known only during the run."
+      },
+      {
+        "what": "the value of x",
+        "when": 3,
+        "why": "Each assignment binds a new value."
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/table",
+  "title": "Count the filled cells",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → ( L ) | a",
+          "L → S R",
+          "R → ; S R | ε"
+        ]
+      }
+    ]
+  }
+}

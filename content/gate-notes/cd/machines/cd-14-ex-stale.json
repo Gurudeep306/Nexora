@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "blocks/dag",
+  "title": "The same text, another value",
+  "data": {
+    "tries": [
+      {
+        "name": "This block",
+        "lines": [
+          "x = a + b",
+          "a = x * c",
+          "y = a + b"
+        ]
+      }
+    ]
+  }
+}

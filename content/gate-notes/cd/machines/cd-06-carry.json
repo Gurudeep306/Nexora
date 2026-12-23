@@ -1,0 +1,30 @@
+{
+  "kind": "compiler",
+  "view": "lr/lookaheads",
+  "title": "Carry the lookahead along",
+  "hint": "The lookahead of a new item is what can come right after its variable.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two blocks",
+        "rules": [
+          "S → CC",
+          "C → cC | d"
+        ]
+      },
+      {
+        "name": "An assignment",
+        "rules": [
+          "S → L = R | R",
+          "L → * R | id",
+          "R → L"
+        ]
+      }
+    ],
+    "after": [
+      "",
+      "C",
+      "c"
+    ]
+  }
+}

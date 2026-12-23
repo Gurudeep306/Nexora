@@ -1,5 +1,5 @@
 'use strict';
-// Every Theory of Computation lesson meets the measurable part of docs/gate/toc/BENCHMARK.md.
+// Every Theory of Computation and Compiler Design lesson meets the measurable part of docs/gate/toc/BENCHMARK.md.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -11,6 +11,11 @@ test('every toc lesson meets the benchmark', async () => {
   const rows = checkCourse();
   assert.ok(rows.length >= 2);
   for (const r of rows) assert.deepEqual(r.problems, [], r.lesson);
+});
+
+test('every Compiler Design lesson meets it too', async () => {
+  const { checkCourse } = await load();
+  for (const r of checkCourse(undefined, '', 'cd')) assert.deepEqual(r.problems, [], r.lesson);
 });
 
 test('a lesson below the benchmark is caught on every count', async () => {

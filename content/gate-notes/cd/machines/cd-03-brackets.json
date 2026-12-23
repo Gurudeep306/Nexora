@@ -1,0 +1,29 @@
+{
+  "kind": "compiler",
+  "view": "repair/brackets",
+  "title": "Does this bracket change anything?",
+  "hint": "Try your own expression and your own table.",
+  "data": {
+    "tables": [
+      {
+        "name": "School",
+        "table": [
+          "* / left",
+          "+ - left"
+        ]
+      },
+      {
+        "name": "- from the right",
+        "table": [
+          "* left",
+          "- right"
+        ]
+      }
+    ],
+    "tries": [
+      "( a * b ) - ( c - d )",
+      "( a - b ) - c",
+      "a * ( b + ( c * d ) )"
+    ]
+  }
+}

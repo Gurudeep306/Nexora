@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/set",
+  "title": "Finished from the start",
+  "data": {"sets": [{"name": "The set", "items": ["A → a • A", "A → • a A", "A → •"]}]}
+}

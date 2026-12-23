@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "registers/label",
+  "title": "Which leaf may stay in memory?",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "a - b * c"
+    ],
+    "machines": [
+      "right",
+      "left"
+    ]
+  }
+}

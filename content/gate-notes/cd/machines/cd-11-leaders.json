@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "blocks/leaders",
+ "title": "Name the leaders",
+ "data": {
+  "lines": [
+   "n = 10",
+   "f = 1",
+   "if n < 2 goto 8",
+   "f = f * n",
+   "n = n - 1",
+   "if n > 1 goto 4",
+   "print n",
+   "print f"
+  ]
+ }
+}

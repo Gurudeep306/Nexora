@@ -1,0 +1,29 @@
+{
+  "kind": "compiler",
+  "view": "repair/same",
+  "title": "One string is lost",
+  "rest": "last",
+  "data": {
+    "from": {
+      "name": "Given",
+      "rules": [
+        "S → S S | a | ε"
+      ]
+    },
+    "to": [
+      {
+        "name": "Student",
+        "rules": [
+          "S → a S | a"
+        ]
+      },
+      {
+        "name": "Correct",
+        "rules": [
+          "S → a S | ε"
+        ]
+      }
+    ],
+    "rows": 4
+  }
+}

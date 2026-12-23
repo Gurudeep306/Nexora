@@ -841,6 +841,7 @@
       }
     },
     "cse-1991-a-1-xi": {
+      "shortcut": "Accesses: every operand is read once, so count the letters: 6. Registers: only first operands are loaded, so $(a + b) * c$ needs 1. In $d / e^f$, d must be loaded beside $e^f$: 2. Sides 1 and 2 give 2.\n\n- **Works when:** no value is stored on the way and each letter appears once.\n- **Fails when:** the result must be written to memory too. Then it is 7 accesses.",
       "approach": "Every variable $a\\dots f$ must be read from memory at least once, so 6 operand accesses is a lower bound; reach it by keeping all intermediates in registers and evaluating the deeper (right) subtree first, Sethi–Ullman style, which needs only 2 registers.",
       "concepts": [
         "two-address instructions",
@@ -1509,7 +1510,8 @@
           "reason": "The linker works on the compiler's output modules, not as an interface between compiler and user."
         }
       ],
-      "verification": "Standard system-software definition (link editor = linkage editor)."
+      "verification": "Standard system-software definition (link editor = linkage editor).",
+      "shortcut": "Take the definition literally: a linker joins files, so it matches **external names** with their places. Only B says that.\n\n- **Works when:** an option names something that crosses the border of a file.\n- **Fails when:** parameters are matched. For macros the preprocessor does it, and for calls the compiler."
     },
     "cse-1991-a-3-v": {
       "approach": "The 8085 multiplexes A7–A0 with D7–D0 on AD7–AD0. ALE (Address Latch Enable) is pulsed high in T1 of each machine cycle so that an external latch (e.g. 74LS373) captures the low address byte.",
@@ -1837,7 +1839,8 @@
       "pitfalls": [
         "(D) is debatable — some accept function-pointer thunks as a simulation."
       ],
-      "verification": "Each statement checked against standard compiler-text facts (Aho–Sethi–Ullman)."
+      "verification": "Each statement checked against standard compiler-text facts (Aho–Sethi–Ullman).",
+      "shortcut": "Judge each line by one example. A: `E → E + T` calls itself for ever, true. B: postfix is hard to rearrange, false. C: no recursion and no pointers means fixed storage, true. E: variant records break typing, false. So **A and C**.\n\n- **Works when:** one example against a statement is enough to strike it out.\n- **Fails when:** an example speaks **for** it. D seems true on one macro, but no general rule of C gives call by name."
     },
     "cse-1991-a-3-xi": {
       "approach": "Mark each statement true or false; the question asks for the FALSE ones.",
@@ -2874,6 +2877,7 @@
         "value": "(i) static: **a = 5, b = 10**; (ii) dynamic: **a = 1, b = 2**",
         "matchesKey": true
       },
+      "shortcut": "P declares nothing, so its two stores go to other variables. Static: to the globals, giving 5 and 10. Dynamic: to the a and b of the caller Q, which die with Q, so the globals keep 1 and 2.\n\n- **Works when:** the print is in the main program and shows only the globals.\n- **Fails when:** the print is inside Q. Then the dynamic rule shows 5 and 10 there.",
       "pitfalls": [
         "Swapping the two cases: with dynamic scope P modifies Q's locals, not the globals."
       ],
@@ -2946,7 +2950,8 @@
         "Writing $F \\to id \\mid (E - T) \\mid (T / F)$ while keeping $E \\to T$ and $T \\to F$: it still derives $(id/id)$ and $id-(id/id)$.",
         "Removing $(T/F)$ entirely: then $id/(id/id)$ can no longer be written."
       ],
-      "verification": "Checked every operand position: each derivable parenthesised group changes the parse if removed, and every expression tree is derivable with its minimum parentheses (root −: E−T; root /: T/F)."
+      "verification": "Checked every operand position: each derivable parenthesised group changes the parse if removed, and every expression tree is derivable with its minimum parentheses (root −: E−T; root /: T/F).",
+      "shortcut": "For each place ask what may stand there without brackets, and write brackets only around the rest. Left of −: everything. Right of − and left of `/`: no difference, so `( E - T )`. Right of `/`: also no quotient, so `( T / F )`.\n\n- **Works when:** all operators group from the left.\n- **Fails when:** − groups from the right. Then the left of − needs `( E - T )` and the right does not."
     },
     "cse-1991-b-10-c": {
       "approach": "Apply the standard rule $A \\to A\\alpha \\mid \\beta \\;\\Rightarrow\\; A \\to \\beta A',\\ A' \\to \\alpha A' \\mid \\varepsilon$ to each immediately left-recursive nonterminal of the grammar from (b); F is not left-recursive.",
@@ -2974,7 +2979,8 @@
       "pitfalls": [
         "Converting the original grammar of the question instead of the one from (b)."
       ],
-      "verification": "For the original grammar the same rule gives the familiar $E \\to TE'$, $E' \\to -TE' \\mid \\varepsilon$, $T \\to FT'$, $T' \\to /FT' \\mid \\varepsilon$; here the only change is that the $\\beta$ parts come from (b)."
+      "verification": "For the original grammar the same rule gives the familiar $E \\to TE'$, $E' \\to -TE' \\mid \\varepsilon$, $T \\to FT'$, $T' \\to /FT' \\mid \\varepsilon$; here the only change is that the $\\beta$ parts come from (b).",
+      "shortcut": "Look only for rules that start with their own variable: `E → E - T` and `T → T / F`. For each, the ends come first and the tail goes into a new variable. F stays, because all its rules start with a token.\n\n- **Works when:** you start from the grammar of part (b). Its ends for E are `T / F` and `id`.\n- **Fails when:** you use the grammar of the question. Its end for E is `T`, and the needless brackets come back."
     },
     "cse-1991-b-11-a": {
       "approach": "Mutual exclusion depends only on the flags: a process enters only after setting its own flag and then seeing both other flags false. Order the last 'flag := true' and the final successful check of two processes and get a cycle.",

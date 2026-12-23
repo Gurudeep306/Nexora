@@ -4145,7 +4145,7 @@
         "number": 13,
         "matchesKey": true
       },
-      "shortcut": "$9$ chunks, plus one extra token for every chunk that starts with a digit and contains a letter ($23mm$, $7z$, $14A$, $8H$): $9 + 4 = 13$.",
+      "shortcut": "There are 9 chunks. Four of them start with a digit and contain a letter: `23mm`, `7z`, `14A`, `8H`. $9 + 4 = 13$.\n\n- **Works when:** a number is digits only, and a name may contain digits.\n- **Fails when:** a name is letters only. Then `x1` and `zz5` are cut in two as well.",
       "pitfalls": [
         "Splitting $x1$ or $zz5$ — an $id$ may contain digits after its first letter.",
         "Treating $23mm$ as one token or as an error — longest match gives $number$ then $id$.",
@@ -4911,7 +4911,7 @@
           "reason": "Exactly $I_0, I_2, I_3, I_6, I_9$ have a complete item next to a shift on a terminal."
         }
       ],
-      "shortcut": "Each of $A \\to aA \\mid \\epsilon$ and $C \\to cC \\mid \\epsilon$ gives two conflicting states (the one where the non-terminal is first expected, and the one after shifting its terminal, which re-closes over the $\\epsilon$-item): $2 + 2 = 4$. $B \\to bB \\mid b$ gives one more (after shifting $b$, both $B \\to b\\cdot$ and $B \\to \\cdot b\\ldots$ are present): $4 + 1 = 5$.",
+      "shortcut": "Each of `A → aA | ε` and `C → cC | ε` clashes in two sets: where the variable is first awaited, and after its token. That is 4. In `B → bB | b` one right side begins the other: 1 more, after b. **5**.\n\n- **Works when:** the table is LR(0), and each ε-rule stands beside a rule that starts with a token.\n- **Fails when:** the table is SLR(1). It reduces only on FOLLOW, and this grammar then has no conflict.",
       "pitfalls": [
         "Counting conflicts per ACTION-table cell instead of per state. The options are small numbers, and the standard count is per state: one state = one conflict.",
         "Using FOLLOW sets (that is SLR(1)); in LR(0) a reduce item reduces on every terminal, so FOLLOW does not remove anything.",
@@ -5605,7 +5605,7 @@
           "reason": "$OUT[B1]$ cannot be empty, and $f$ is not live after B2 (only B4 follows, which uses $d$, $e$); $a$ is dead at B3's exit because B1 redefines it."
         }
       ],
-      "shortcut": "Spot-check single variables. After B3 control goes to B1, which reads $b, c$ and then (via B2/B3) $e, f$, but overwrites $a$ first: $OUT[B3] = \\{b, c, e, f\\}$. Only option (A) has that.",
+      "shortcut": "B3 leads only to B1, so look at OUT[B3]. B1 reads b and c, and writes a. Then B2 reads e and B3 reads f. So OUT[B3] = {b, c, e, f}. Only (A) has this set.\n\n- **Works when:** one block has a single successor. Its OUT is one IN, and it separates the options.\n- **Fails when:** you stop after one round. b, c and f come round the loop.",
       "pitfalls": [
         "Thinking $e$ is dead after B3 because B3 defines it — a definition kills liveness *above* it, not below.",
         "Stopping after one pass: the back edge B3 → B1 needs a second pass to carry $b, c$ into $OUT[B3]$.",

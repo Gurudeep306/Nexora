@@ -978,6 +978,7 @@
           "reason": "Recursive calls push onto the same runtime stack."
         }
       ],
+      "shortcut": "Take a recursive function: main may be 1, 2 or 1000 records away. That refutes A, and B says exactly this. Visibility follows the text, which refutes C.\n\n- **Works when:** the question is about C, where the stack follows the calls.\n- **Fails when:** “visibility” and “being on the stack” are mixed up. A variable of a caller is on the stack and still not visible.",
       "verification": "A recursive factorial(5) called from main has 4 records between the deepest call and main."
     },
     "cse-2002-a-18": {
@@ -1030,6 +1031,7 @@
           "reason": "Correct among the options: an exception skips value-result's copy-back."
         }
       ],
+      "shortcut": "“Do not differ” and “in all cases” fall to one program each. A loop alone creates no second name for a cell. What is left is “**may** differ”.\n\n- **Works when:** options are extreme: one example against each is enough.\n- **Fails when:** aliasing is offered as an option. It is the classical reason, and it would be the better answer.",
       "pitfalls": [
         "Aliasing (the same variable passed twice, or a global also passed as a parameter) is the other classical source of difference, but it is not offered as an option."
       ],

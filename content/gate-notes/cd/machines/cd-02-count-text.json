@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "lexer/count",
+  "title": "Text in quotes",
+  "data": {
+    "tries": [
+      "printf(\"%d;\\n\", x);",
+      "c = ';';"
+    ]
+  }
+}

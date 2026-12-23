@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Not left recursive, still two trees",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Before",
+        "rules": [
+          "E → E + E | id"
+        ]
+      },
+      {
+        "name": "After",
+        "rules": [
+          "E → id E'",
+          "E' → + E E' | ε"
+        ]
+      }
+    ],
+    "tries": [
+      "id + id + id"
+    ]
+  }
+}

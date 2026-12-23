@@ -1,0 +1,42 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/linking",
+  "title": "Nobody defines it",
+  "data": {
+    "files": [
+      {
+        "name": "main.o",
+        "defines": {
+          "main": 0
+        },
+        "code": [
+          {
+            "op": "CALL",
+            "ref": "fro"
+          },
+          {
+            "op": "HALT"
+          }
+        ]
+      },
+      {
+        "name": "sq.o",
+        "defines": {
+          "sq": 0
+        },
+        "code": [
+          {
+            "op": "MUL",
+            "arg": "R1"
+          },
+          {
+            "op": "RET"
+          }
+        ]
+      }
+    ],
+    "bases": [
+      0
+    ]
+  }
+}

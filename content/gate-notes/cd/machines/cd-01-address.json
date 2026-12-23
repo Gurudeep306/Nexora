@@ -1,0 +1,53 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/address",
+  "title": "Where is the function?",
+  "data": {
+    "files": [
+      {
+        "name": "a.o",
+        "defines": {
+          "main": 0
+        },
+        "code": [
+          {
+            "op": "CALL",
+            "ref": "g"
+          },
+          {
+            "op": "NOP"
+          },
+          {
+            "op": "NOP"
+          },
+          {
+            "op": "HALT"
+          }
+        ]
+      },
+      {
+        "name": "b.o",
+        "defines": {
+          "f": 0,
+          "g": 2
+        },
+        "code": [
+          {
+            "op": "ADD"
+          },
+          {
+            "op": "RET"
+          },
+          {
+            "op": "SUB"
+          },
+          {
+            "op": "RET"
+          }
+        ]
+      }
+    ],
+    "base": 300,
+    "name": "g"
+  }
+}
