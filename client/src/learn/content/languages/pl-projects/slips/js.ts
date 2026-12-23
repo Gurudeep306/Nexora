@@ -1,0 +1,79 @@
+import type { PackSlips } from '../../pack'
+import { swap } from '../../swap'
+import right from '../solutions/js'
+
+const slips: PackSlips = {
+  total: {
+    count: swap(right.total, ['expenses.reduce((sum, [, amount]) => sum + amount, 0)', 'expenses.length']),
+    last: swap(right.total, ['expenses.reduce((sum, [, amount]) => sum + amount, 0)', 'expenses.at(-1)[1]']),
+  },
+  refuse: {
+    counted: swap(right.refuse, ['amount)\n    continue\n', 'amount)\n']),
+    zero: swap(right.refuse, ['amount < 1', 'amount < 0']),
+  },
+  undo: {
+    oldest: swap(right.undo, ['expenses.pop()', 'expenses.shift()']),
+    all: swap(right.undo, ['expenses.pop()', 'expenses.length = 0']),
+  },
+  groups: {
+    rows: swap(right.groups, ['of byCategory(expenses)', 'of expenses']),
+    newest: swap(right.groups, ['(sums.get(category) ?? 0) + amount', 'amount']),
+  },
+  order: {
+    small: swap(right.order, ['b[1] - a[1]', 'a[1] - b[1]']),
+    equal: swap(right.order, ['(a, b) => b[1] - a[1])', '(a, b) => a[1] - b[1]).reverse()']),
+  },
+  limits: {
+    at: swap(right.limits, ['limits.get(category) ?? sum', 'limits.get(category) ?? sum + 1'], ['over > 0', 'over >= 0']),
+    first: swap(right.limits, ['    limits.set', '    if (!limits.has(category)) limits.set']),
+  },
+  count: {
+    spaces: swap(right.count, ['line.split(/\\s+/).filter((word) => word !== \'\').length', "line.split(' ').length"]),
+    empty: swap(right.count, ['.split(\'\\n\')\n', '.split(\'\\n\').filter((line) => line !== \'\')\n']),
+  },
+  clean: {
+    case: swap(right.clean, ["word.toLowerCase().replace(/[^a-z]/g, '')", "word.replace(/[^a-z]/gi, '')"]),
+    dash: swap(right.clean, [".filter((word) => word !== '')", '']),
+  },
+  top: {
+    reverse: swap(right.top, ['byName(a, b))', 'byName(b, a))']),
+    all: swap(right.top, ['names.slice(0, TOP)', 'names']),
+  },
+  ignore: {
+    gone: swap(right.ignore, ['    words++', '    if (ignored.includes(word)) continue\n    words++']),
+    titled: swap(right.ignore, ['lines.shift()', 'lines[0]']),
+  },
+  where: {
+    twice: swap(right.where, ['new Set()', '[]'], ['.add(i + 1)', '.push(i + 1)']),
+    zero: swap(right.where, ['.add(i + 1)', '.add(i)']),
+  },
+  lengths: {
+    different: swap(right.lengths, ['    lengths.set(', '    if (counts.get(word) === 1) lengths.set(']),
+    gaps: swap(right.lengths, ['of [...lengths.keys()].sort((a, b) => a - b)', 'of Array.from({ length: Math.max(...lengths.keys()) }, (_, i) => i + 1)'], ['lengths.get(length)))', 'lengths.get(length) ?? 0))']),
+  },
+  place: {
+    turned: swap(right.place, ['r + 1, c + 1', 'c + 1, r + 1']),
+    zero: swap(right.place, ["'at', r + 1, c + 1", "'at', r, c"]),
+  },
+  walk: {
+    through: swap(right.walk, ['  if (!canEnter(grid, r + down, c + right)) continue\n', '']),
+    stops: swap(right.walk, [') continue', ') break']),
+  },
+  coins: {
+    again: swap(right.coins, ['  grid[r][c] = \'.\'\n', '']),
+    floor: swap(right.coins, ["  if (grid[r][c] === 'o') coins++", '  coins++']),
+  },
+  door: {
+    open: swap(right.door, ['return hasKey', 'return true']),
+    wall: swap(right.door, ['return hasKey', 'return false']),
+  },
+  lamp: {
+    bumps: swap(right.lamp, ['  if (!canEnter', '  steps++\n  if (!canEnter'], ['  c += right\n  steps++\n', '  c += right\n']),
+    last: swap(right.lamp, ["  if (grid[r][c] === 'X') {", '  if (steps === oil) {\n    end = \'dark\'\n    break\n  }\n  if (grid[r][c] === \'X\') {']),
+  },
+  draw: {
+    trail: swap(right.draw, ['grid[r][c] = \'.\'\nlet', 'let']),
+    hidden: swap(right.draw, ['grid[r][c] = \'@\'\n', '']),
+  },
+}
+export default slips

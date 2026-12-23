@@ -7,8 +7,8 @@ import { api } from '@/lib/api'
   progress.ts still says what is done; this says how it went the first time.
 */
 
-/** `ask`: the animation's question. `page`: the page itself, opened (not ok), then read to its end (ok). */
-export type AnswerKind = 'page' | 'ask' | 'lab' | 'break' | 'arrange' | 'make' | 'q'
+/** `ask`: the animation's question. `page`: the page itself, opened (not ok), then read to its end (ok). `move`: a program moved to another language, ok when every piece was called right. */
+export type AnswerKind = 'page' | 'ask' | 'lab' | 'break' | 'arrange' | 'make' | 'move' | 'q'
 
 export interface Answer {
   lang: string

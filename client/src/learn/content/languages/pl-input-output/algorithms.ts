@@ -56,7 +56,7 @@ export const lines: Algorithm = {
     trace((t) => {
       const keeps = KEEPS.includes(lang)
       const text = [...'Pune\nGoa\n']
-      const a = t.array('input', text.map(shown), { label: 'The input, waiting', index: false, dense: true })
+      const a = t.array('input', text.map(shown), { label: 'input', inline: true })
       const v = t.grid('vars', [[''], ['']], { rowLabels: ['a', 'b'] })
       const taken = (n: number) => {
         a.clear()

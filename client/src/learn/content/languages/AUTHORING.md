@@ -129,12 +129,48 @@ and the drawing under 300 px high at 330 px wide; `first-screen.cjs` below measu
 **Text you can read.** A drawing that is too wide or too tall is scaled down, and its text with it. The floor is 11 px for a
 name or label and 12 px for a value or code in a box, at both sizes; `first-screen.cjs` fails below it and prints the drawing's
 size. On a phone that means at most about 316 wide and 330 tall. Make the drawing smaller, never the text: fewer cells,
-shorter code in a box (`println(…)`; the exact line is in the code beside it), `dense: true` for digits, `inline: true` for a
+shorter code in a box (`println(…)`; the exact line is in the code beside it), `dense: true` for digits and for a grid of short words, `inline: true` for a
 short row that stands over another picture (its name beside it, no indexes and no pointers), or one structure less.
 
 A picture with several parts, or a call stack with objects, is drawn with tight spacing: `trace((t) => { … }, { snug: true })`.
 Boxes and gaps get smaller, and no room is kept for pointer tags and indexes the run never has; the text keeps its size. Try
 it first: it was enough for two thirds of the C++ track's small pictures. Look at the arrows afterwards.
+
+## A project: steps that go on from each other, and a review
+
+A long program is built in several makes (`pl-projects` is the example: six steps, two pages). From the second step on,
+the make says which one it follows: `from: 'total'`. Its editor then opens with the student's own program that passed
+that step, kept on the device for each language, or with `starter` for those who skipped it. Make the starter the
+finished step before (`done.total`, with `import done from '../solutions/go'`), so nothing is written twice.
+
+`review` ends a project: `{ t: 'review', id, title, make: 'limits', points: [{ id: 'names', ask: 'Does every name say what it holds?' }] }`.
+It first shows what can be counted in the student's own program of that last step (longest part, lines said twice, names
+of one letter: `learn/ownCode.ts`; facts, never a mark), then each point with a piece of code before and after:
+
+```ts
+reviews: { tracker: { names: { before: '…', after: '…' } } }
+```
+
+`after` stands once, word for word, in the solution of `make`. The checker puts `before` in its place and runs every
+test: the worse way must work just as well, or the point would be about a mistake and not about style.
+
+## Moving on: a program that changes language
+
+The last stop of the path teaches how to learn the next language. Its parts share one choice of language (`ui/pl/target.tsx`), kept on the device.
+
+`move` turns a whole program into another language, piece by piece: `{ t: 'move', id, title, say, pieces: [{ id: 'copy', name: 'a second name', ask: true }] }`. With `ask`, the reader first says whether the piece does the same there. The checker wants `ask` on every piece that is a trap between any two languages. In a pack:
+
+```ts
+moves: { marks: { pieces: { copy: { code: '…', look: 'let b=a', means: 'shares', note: '…' }, first: { code: '…', look: 'print', says: 'first 9' } }, out: 'first 9\n' } }
+```
+
+- Write it word for word, the way a beginner would. Don't make it agree: a line that does something else is the point.
+- `look` and `means` work as in a bridge. `says` is the line this piece prints, from the real run. Two languages that say something else there make a trap, whatever the words.
+- The pieces joined are one program. The checker runs it and compares it with `out`.
+
+`translate: true` on a `make`: the reader's own solution stands beside it, and the editor is in the next language, with that language's starter, tests and known mistakes. The task names what to print, never how it is written in one language.
+
+`next: true` on a `bridge`: it opens in the picked language.
 
 ## Words
 

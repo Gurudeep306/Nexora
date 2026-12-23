@@ -31,17 +31,15 @@ export const pipeline: Algorithm = {
     const { file, tool, made, vm } = TOOL[lang] ?? TOOL.python!
     const checksNames = COMPILED.includes(lang)
     const the = vm === 'JVM' ? 'The JVM' : vm
-    const stops: [string, string][] = [['your text', file], ['translate', tool], ['the result', made], ...(vm ? [['carry it out', vm] as [string, string]] : []), ['do the work', 'CPU']]
+    const stops: [string, string][] = [['your text', file], ['translate', tool], ['the result', made], ['run by', vm ?? 'CPU']]
     return trace((t) => {
-      const g = t.grid('path', stops.map((s) => [s[1]]), { rowLabels: stops.map((s) => s[0]) })
+      const g = t.grid('path', stops.map((s) => [s[1]]), { rowLabels: stops.map((s, i) => `${i + 1} ${s[0]}`) })
       let at = -1
       const next = (step: string, note: string) => {
-        at++
+        // The CPU works through the pretend computer: both stand in the last row.
+        at = Math.min(at + 1, stops.length - 1)
         g.clear()
-        for (let i = 0; i < at; i++) {
-          g.role(i, 0, 'done')
-          g.arrow([i, 0], [i + 1, 0])
-        }
+        for (let i = 0; i < at; i++) g.role(i, 0, 'done')
         g.role(at, 0, 'active')
         t.step(step, note)
       }

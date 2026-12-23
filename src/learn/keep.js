@@ -23,7 +23,7 @@ const PER_STOP = 2;
 const MAX_ROWS = 20000;
 
 /** What can be answered. `ask` is the animation's question; `page` is the page itself: opened, then read to its end. */
-const KINDS = ["page", "ask", "lab", "break", "arrange", "make", "q"];
+const KINDS = ["page", "ask", "lab", "break", "arrange", "make", "move", "q"];
 /** The ones short enough to come back, and the same every time (an `ask` follows the reader's input; a `make` takes minutes). */
 const COMES_BACK = ["q", "lab", "break", "arrange"];
 
