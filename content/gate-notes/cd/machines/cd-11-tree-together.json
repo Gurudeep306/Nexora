@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "blocks/tree",
+ "title": "Three statements, one block",
+ "data": {
+  "tries": [
+   {
+    "name": "No branch",
+    "lines": [
+     "x = 1;",
+     "y = 2;",
+     "z = x;"
+    ]
+   }
+  ]
+ }
+}

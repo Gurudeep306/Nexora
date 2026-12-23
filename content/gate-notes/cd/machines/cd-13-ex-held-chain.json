@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "registers/bars",
+  "title": "One register",
+  "data": {
+    "programs": [
+      {
+        "name": "Code",
+        "lines": [
+          "a = 1",
+          "b = a + 2",
+          "c = b * 3",
+          "d = c - 4",
+          "return d"
+        ]
+      }
+    ]
+  }
+}

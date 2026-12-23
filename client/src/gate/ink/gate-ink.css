@@ -6,6 +6,10 @@
 */
 
 :root[data-ui='ink'] .gfi { display: block; }
+/* A GATE page's body runs the full width of the GATE bar and the title above it, so nothing sits to the
+   left with an empty band on the right (owner, 2026-12-20). */
+:root[data-ui='ink'] .gfi-body > :is(.tsi, .rvi, .rpi, .lbi, .gdi) { max-inline-size: none; }
+:root[data-ui='ink'] .gfi-body > * { margin-inline: auto; }
 
 /* Section row: paper menu left, countdown right; 48px; no primary here. */
 :root[data-ui='ink'] .gfi-row {

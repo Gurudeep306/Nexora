@@ -489,7 +489,7 @@ export function NodeContent({
         onAddToReview={async () => {
           try {
             const r = await api.post<{ ok: boolean; added: number }>(`/api/nexus/review/${subject}/${node.id}`)
-            toast.success('Added to your Review deck', `${r.added} question${r.added === 1 ? '' : 's'} due today`)
+            toast.done('Added to your Review deck', `${r.added} question${r.added === 1 ? '' : 's'} due today`)
           } catch {
             toast.error('Could not add to the Review deck')
           }

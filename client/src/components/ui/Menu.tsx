@@ -1,32 +1,59 @@
-import type { ComponentProps, ReactNode } from 'react'
-import { DropdownMenu as DM, Popover as PO } from 'radix-ui'
+import { isValidElement, type ComponentProps, type ReactElement, type ReactNode, type Ref } from 'react'
+import { Popover as PO } from 'radix-ui'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from '@/components/sc/dropdown-menu'
 import { cn } from '@/lib/utils'
 
-/* ── Dropdown menu (Radix) ── */
+/* ── Dropdown menu: the older names, drawn by the site's dropdown pack ──
+   (components/sc/dropdown-menu.tsx on Base UI; look and phone sheet from
+   styles/ink-kit.css and styles/ink-dropdown.css). Callers keep Radix's
+   shape: MenuTrigger asChild, MenuItem onSelect/icon/shortcut/danger. */
 
-export const Menu = DM.Root
-export const MenuTrigger = DM.Trigger
-export const MenuGroup = DM.Group
+export function Menu({ modal, open, defaultOpen, onOpenChange, children }: { modal?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; children?: ReactNode }) {
+  return (
+    <DropdownMenu modal={modal} open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange ? (o) => onOpenChange(o) : undefined}>
+      {children}
+    </DropdownMenu>
+  )
+}
+
+export function MenuTrigger({ asChild, children, ref, ...props }: { asChild?: boolean; children?: ReactNode; ref?: Ref<HTMLElement> } & Omit<ComponentProps<'button'>, 'ref' | 'children'>) {
+  if (asChild && isValidElement(children)) return <DropdownMenuTrigger ref={ref as Ref<HTMLButtonElement>} {...(props as object)} render={children as ReactElement<Record<string, unknown>>} />
+  return (
+    <DropdownMenuTrigger ref={ref as Ref<HTMLButtonElement>} {...(props as object)}>
+      {children}
+    </DropdownMenuTrigger>
+  )
+}
+
+export function MenuGroup({ children }: { children?: ReactNode }) {
+  return <DropdownMenuGroup>{children}</DropdownMenuGroup>
+}
 
 export function MenuContent({
   className,
   align = 'end',
-  sideOffset = 8,
-  ...props
-}: ComponentProps<typeof DM.Content>) {
+  side = 'bottom',
+  sideOffset = 6,
+  children,
+}: {
+  className?: string
+  align?: 'start' | 'center' | 'end'
+  side?: 'top' | 'bottom' | 'left' | 'right'
+  sideOffset?: number
+  children?: ReactNode
+}) {
   return (
-    <DM.Portal>
-      <DM.Content
-        align={align}
-        sideOffset={sideOffset}
-        collisionPadding={8}
-        className={cn(
-          'pop-surface z-[1100] min-w-52 origin-[var(--radix-dropdown-menu-content-transform-origin)] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto overscroll-contain p-1.5 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:duration-200 data-[state=open]:ease-out',
-          className,
-        )}
-        {...props}
-      />
-    </DM.Portal>
+    <DropdownMenuContent align={align} side={side} sideOffset={sideOffset} data-dropdown="" className={cn('dd-menu', className)}>
+      {children}
+    </DropdownMenuContent>
   )
 }
 
@@ -35,36 +62,44 @@ export function MenuItem({
   icon,
   shortcut,
   danger,
+  disabled,
+  onSelect,
   children,
-  ...props
-}: ComponentProps<typeof DM.Item> & { icon?: ReactNode; shortcut?: ReactNode; danger?: boolean }) {
+}: {
+  className?: string
+  icon?: ReactNode
+  shortcut?: ReactNode
+  danger?: boolean
+  disabled?: boolean
+  onSelect?: () => void
+  children?: ReactNode
+}) {
   return (
-    <DM.Item
-      className={cn(
-        'flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-text-secondary outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-40 data-[highlighted]:bg-foreground/10 data-[highlighted]:text-foreground [&_svg]:size-4 [&_svg]:shrink-0',
-        danger && 'data-[highlighted]:bg-destructive/15 data-[highlighted]:text-destructive',
-        className,
+    <DropdownMenuItem className={cn('dd-item', className)} variant={danger ? 'destructive' : 'default'} disabled={disabled} onClick={onSelect}>
+      {icon && (
+        <span className="dd-icon" aria-hidden="true">
+          {icon}
+        </span>
       )}
-      {...props}
-    >
-      {icon}
-      <span className="flex-1">{children}</span>
-      {shortcut && <span className="text-[11px] text-text-secondary">{shortcut}</span>}
-    </DM.Item>
+      <span className="dd-text">
+        <span className="dd-label">{children}</span>
+      </span>
+      {shortcut != null && <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>}
+    </DropdownMenuItem>
   )
 }
 
-export function MenuLabel({ className, ...props }: ComponentProps<typeof DM.Label>) {
+/** A quiet heading inside a menu (no group needed). */
+export function MenuLabel({ className, children }: { className?: string; children?: ReactNode }) {
   return (
-    <DM.Label
-      className={cn('px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-text-secondary', className)}
-      {...props}
-    />
+    <div role="presentation" data-slot="dropdown-menu-label" className={cn('px-1.5 py-1 text-xs font-medium text-ui-muted-foreground', className)}>
+      {children}
+    </div>
   )
 }
 
-export function MenuSeparator({ className, ...props }: ComponentProps<typeof DM.Separator>) {
-  return <DM.Separator className={cn('-mx-1.5 my-1.5 h-px bg-foreground/10', className)} {...props} />
+export function MenuSeparator({ className }: { className?: string }) {
+  return <DropdownMenuSeparator className={className} />
 }
 
 /* ── Popover (Radix) ── */

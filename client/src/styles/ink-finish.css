@@ -24,11 +24,11 @@
   --shadow-raise: 0 0 0 2px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px rgb(0 0 0 / 0.45);
 }
 :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) {
-  --r-sm: 10px;
-  --r-md: 16px;
+  --r-sm: 8px;
+  --r-md: 12px;
 }
 
-/* 2. Cards take --r-md (16px above); no card sets its own larger corner (00-decisions §4). */
+/* 2. Cards take --r-md (12px above; it was 16px until the owner found the boxes too big, 2026-12-20); no card sets its own larger corner (00-decisions §4). */
 
 /* 3. Buttons: pills. The quiet ones are outlined (2px), the main one is solid. */
 :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) [data-slot='button']:not([data-variant='link']) {
@@ -164,7 +164,7 @@
 
 /* 10. Lists sit on a card, like everything else (the sweep, 2026-12-18): a list of rows straight on
    the page read as unfinished next to the carded pages. Rows keep their hairlines inside. */
-:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.pqi-table, .tsi-rows, .tpl-body > .lk-index, .lc-unit > .lk-index) {
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.pqi-table, .tpl-body > .lk-index, .lc-unit > .lk-index) {
   padding: var(--s1) var(--s4);
   border-radius: var(--r-md);
   background-color: var(--surface-1);
@@ -180,4 +180,4 @@
 :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table :is(th, td):first-child { padding-inline-start: var(--s4); }
 :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table :is(th, td):last-child { padding-inline-end: var(--s4); }
 :root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) .lsi-table tr:last-child > :is(th, td) { box-shadow: none; }
-:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.tsi-rows, .tpl-body > .lk-index, .lc-unit > .lk-index) > li:last-child { box-shadow: none; }
+:root[data-ui='ink']:is([data-shell-sidebar], [data-shell-admin]) :is(.tpl-body > .lk-index, .lc-unit > .lk-index) > li:last-child { box-shadow: none; }

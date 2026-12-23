@@ -17,6 +17,8 @@ const sitemap = require("../sitemap");
 const fs = require("fs");
 const path = require("path");
 const { errorCount } = require("../authz/access");
+const insights = require("../admin-insights");
+const deviceErrors = require("../device-errors");
 const content = require("../authz/content");
 const dbStats = require("../db-stats");
 const { sharedCache } = require("../shared-cache");
@@ -384,6 +386,26 @@ function createAdminRouter(deps) {
     }),
   );
 
+  // What needs someone now, for the console's bell and sidebar counts. Each
+  // number only for staff who may open the section it belongs to.
+  const attentionCache = sharedCache({ name: "admin-attention", ttlMs: 30 * 1000, tables: ["reports"] });
+  router.get(
+    "/api/admin/attention",
+    h(async (req, res) => {
+      const [reports, errors] = await Promise.all([
+        P.can(req, "content.moderate")
+          ? attentionCache.get("reports", async () => Number((await get("SELECT COUNT(*) AS c FROM reports WHERE status = 'open'"))?.c || 0))
+          : null,
+        P.can(req, "analytics.view") ? attentionCache.get("errors", () => deviceErrors.openCount({ all })) : null,
+      ]);
+      const seesServer = P.can(req, "analytics.view");
+      // A month projected from the first minutes after a restart means nothing.
+      const budget = seesServer && process.uptime() > 3600 ? dbStats.snapshot({ top: 1 }).projection : null;
+      res.set("Cache-Control", "no-store");
+      res.json({ ok: true, reports, deviceErrors: errors, serverErrors: seesServer ? errorCount() : null, database: budget ? { warning: !!budget.warning, share: Math.max(budget.share.reads, budget.share.writes) } : null });
+    }),
+  );
+
   /* ═════════════ Site map (src/sitemap.js) ═════════════ */
 
   const REPO = "https://github.com/Gurudeep306/Nexora";
@@ -600,54 +622,29 @@ function createAdminRouter(deps) {
   router.get(
     "/api/admin/overview",
     requirePerm("analytics.view"),
-    h(async (_req, res) => {
-      const since30 = day(29);
-      const since30Iso = `${since30}T00:00:00.000Z`;
-      const since30Ms = Date.parse(since30Iso);
-      const [totals, signups, dau, subs, gate, ai, recent] = await Promise.all([
-        get(
-          `SELECT
-            (SELECT COUNT(*) FROM users) AS users,
-            (SELECT COUNT(*) FROM users WHERE created_at >= ?) AS signups7,
-            (SELECT COUNT(*) FROM user_daily_active WHERE day = ?) AS dau,
-            (SELECT COUNT(DISTINCT username) FROM user_daily_active WHERE day >= ?) AS wau,
-            (SELECT COUNT(*) FROM submissions) AS submissions,
-            (SELECT COUNT(*) FROM gate_attempts) AS gate_attempts,
-            (SELECT COALESCE(SUM(tokens), 0) FROM ai_usage) AS ai_tokens,
-            (SELECT COUNT(DISTINCT username) FROM ai_usage WHERE day >= ?) AS ai_users7,
-            (SELECT COUNT(DISTINCT username) FROM user_bans WHERE lifted_at IS NULL
-               AND (expires_at IS NULL OR expires_at > CAST(strftime('%s','now') AS INTEGER) * 1000)) AS banned,
-            (SELECT COUNT(*) FROM reports WHERE status = 'open') AS open_reports`,
-          [`${day(6)}T00:00:00.000Z`, day(0), day(6), day(6)],
-        ),
-        all("SELECT substr(created_at, 1, 10) AS d, COUNT(*) AS c FROM users WHERE created_at >= ? GROUP BY d", [since30Iso]),
-        all("SELECT day AS d, COUNT(*) AS c FROM user_daily_active WHERE day >= ? GROUP BY day", [since30]),
-        all("SELECT substr(submitted_at, 1, 10) AS d, COUNT(*) AS c FROM submissions WHERE submitted_at >= ? GROUP BY d", [since30Iso]),
-        all("SELECT date(created_at / 1000, 'unixepoch') AS d, COUNT(*) AS c FROM gate_attempts WHERE created_at >= ? GROUP BY d", [since30Ms]),
-        all("SELECT day AS d, SUM(tokens) AS c, COUNT(DISTINCT username) AS u FROM ai_usage WHERE day >= ? GROUP BY day", [since30]),
-        all("SELECT username, display_name, avatar, avatar_url, role, verified, created_at FROM users ORDER BY created_at DESC LIMIT 8"),
+    h(async (req, res) => {
+      // The heavy counts are shared for a minute (src/admin-insights.js); what needs someone now is read fresh.
+      const [o, reports] = await Promise.all([
+        insights.overview({ all, get }, { days: req.query.days }),
+        get("SELECT COUNT(*) AS c FROM reports WHERE status = 'open'"),
       ]);
-      const days = Array.from({ length: 30 }, (_, i) => day(29 - i));
-      const series = (rows, key = "c") => {
-        const m = new Map(rows.map((r) => [r.d, Number(r[key]) || 0]));
-        return days.map((d) => m.get(d) || 0);
-      };
       const online = realtime?.online?.() || null;
       res.json({
         ok: true,
-        totals: { ...totals, online: online ? online.length : null, errors24h: errorCount() },
-        days,
-        series: {
-          signups: series(signups),
-          dau: series(dau),
-          submissions: series(subs),
-          gate: series(gate),
-          aiTokens: series(ai),
-          aiUsers: series(ai, "u"),
-        },
-        recentSignups: recent.map((u) => ({ ...u, role: P.effectiveRole(u.username, u.role) })),
+        ...o,
+        totals: { ...o.totals, open_reports: Number(reports?.c || 0), online: online ? online.length : null, errors24h: errorCount() },
+        recentSignups: o.recentSignups.map((u) => ({ ...u, role: P.effectiveRole(u.username, u.role) })),
         online: online ? online.slice(0, 50) : null,
       });
+    }),
+  );
+
+  // Do new members come back, what they do, and the subjects practised (kept for ten minutes).
+  router.get(
+    "/api/admin/overview/insights",
+    requirePerm("analytics.view"),
+    h(async (_req, res) => {
+      res.json({ ok: true, ...(await insights.insights({ all, get })) });
     }),
   );
 
@@ -686,6 +683,10 @@ function createAdminRouter(deps) {
       where.push(role === "member" ? "(u.role IS NULL OR u.role = 'member')" : "u.role = ?");
       if (role !== "member") args.push(role);
     }
+    if (role === "staff") {
+      where.push("(u.role IN ('admin', 'moderator') OR u.username = ? COLLATE NOCASE)");
+      args.push(P.ownerUsername() || "");
+    }
     const status = String(req.query.status || "");
     if (status === "banned") where.push(ACTIVE_BAN_EXISTS);
     if (status === "active") where.push(`NOT ${ACTIVE_BAN_EXISTS}`);
@@ -713,6 +714,12 @@ function createAdminRouter(deps) {
     if (seen) {
       where.push("u.last_seen >= ?");
       args.push(new Date(Date.now() - seen * 86400000).toISOString());
+    }
+    // Away for this many days or more (or never seen).
+    const away = intIn(req.query.away, 0, 3650, 0);
+    if (away) {
+      where.push("(u.last_seen IS NULL OR u.last_seen < ?)");
+      args.push(new Date(Date.now() - away * 86400000).toISOString());
     }
     return { where, args, order };
   }
@@ -2360,6 +2367,55 @@ function createAdminRouter(deps) {
     }),
   );
 
+  // What broke on members' devices (src/client-errors.js): the page's reference (NG-…), the route,
+  // the message and the stack. ?ref=NG-… finds one reference; ?days= (1–30, default 7).
+  router.get(
+    "/api/admin/client-errors",
+    requirePerm("analytics.view"),
+    h(async (req, res) => {
+      const { listClientErrors } = require("../client-errors");
+      res.json({ ok: true, ...(await listClientErrors({ all }, { days: req.query.days, ref: req.query.ref })) });
+    }),
+  );
+
+  // The same reports as a list of issues with a state (src/device-errors.js).
+  router.get(
+    "/api/admin/client-errors/issues",
+    requirePerm("analytics.view"),
+    h(async (req, res) => {
+      res.json({ ok: true, ...(await deviceErrors.listIssues({ all }, { days: req.query.days })) });
+    }),
+  );
+  router.get(
+    "/api/admin/client-errors/find",
+    requirePerm("analytics.view"),
+    h(async (req, res) => {
+      res.json({ ok: true, issue: await deviceErrors.findRef({ all }, req.query.ref) });
+    }),
+  );
+  router.get(
+    "/api/admin/client-errors/detail",
+    requirePerm("analytics.view"),
+    h(async (req, res) => {
+      const text = (v) => (typeof v === "string" ? v : "");
+      const issue = { kind: text(req.query.kind), route: text(req.query.route), message: text(req.query.message) };
+      if (!issue.kind || !issue.route || !issue.message) bad("kind, route and message are required");
+      res.json({ ok: true, ...(await deviceErrors.issueDetail({ all }, issue)) });
+    }),
+  );
+  router.put(
+    "/api/admin/client-errors/state",
+    requirePerm("analytics.view"),
+    h(async (req, res) => {
+      const { kind, route, message, state } = req.body || {};
+      const key = await deviceErrors.setState({ run }, { kind, route, message, state }, req.access.username);
+      if (!key) bad("kind, route, message and a state (open, resolved or ignored) are required");
+      attentionCache.clear();
+      await audit(req, `error.${state === "open" ? "reopen" : state === "resolved" ? "resolve" : "ignore"}`, { targetType: "site", target: route, after: { message } });
+      res.json({ ok: true, key, state });
+    }),
+  );
+
   // The services behind the site, checked now, with each one's last 24 hours (src/service-checks.js).
   router.get(
     "/api/admin/system/services",
@@ -2401,7 +2457,7 @@ function createAdminRouter(deps) {
            FROM users u ${whereSql} ORDER BY ${order} LIMIT 50000`,
         args,
       );
-      const filtered = Object.keys(req.query).some((k) => ["q", "role", "status", "joined", "active", "seen"].includes(k) && req.query[k]);
+      const filtered = Object.keys(req.query).some((k) => ["q", "role", "status", "joined", "active", "seen", "away"].includes(k) && req.query[k]);
       const head = ["username", "display_name", "email", "role", "verified", "joined", "last_seen"];
       const lines = [head.join(",")].concat(
         rows.map((r) => [r.username, r.display_name, r.email, r.role || "member", r.verified ? "yes" : "no", r.created_at, r.last_seen].map(csvCell).join(",")),

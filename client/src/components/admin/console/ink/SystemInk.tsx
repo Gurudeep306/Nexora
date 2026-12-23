@@ -7,6 +7,8 @@
                latency, and a 24-hour tracker (GET /api/admin/system/services)
     Database   the free plan's budget as two meters, the "projected from" caveat,
                and the top queries in a disclosure table
+    Device errors the newest open failures and the NG-… reference finder;
+               the whole list is its own section (./ErrorsInk.tsx)
     Real users p75 INP, LCP and CLS for 7 days per device and per route, and the
                slowest interactions (GET /api/admin/vitals)
     Danger     owner only: Sign everyone out, after typing the phrase
@@ -14,13 +16,17 @@
   Export users lives in Users only. Words in ./system.ts (tested).
 */
 import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { RefreshCw } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
+import { Input } from '@/components/sc/input'
 import { ConfirmDialog } from '@/components/sc/confirm-dialog'
 import { useApi } from '@/hooks/useApi'
 import { api, ApiError } from '@/lib/api'
 import type { AdminMe, DbStats } from '../../types'
+import { adminPath } from '../addresses'
+import { inView, refOf, type Issue } from './errors'
 import {
   SIGNOUT_SERVER,
   SIGNOUT_TYPED,
@@ -87,7 +93,7 @@ export function SystemInk({ me }: { me: AdminMe }) {
         <p className="hli-quiet">Reading the server…</p>
       ) : (
         <>
-          <div className="hli-strip-row">
+          <div className="hli-strip-row aci-card">
             <dl className="hli-strip">
               {stripFacts(s, clock).map((f) => (
                 <div key={f.label}>
@@ -102,37 +108,47 @@ export function SystemInk({ me }: { me: AdminMe }) {
               <Icon icon={RefreshCw} size={16} /> Refresh
             </Button>
           </div>
-          <section className="hli-sec" aria-labelledby="hli-server">
-            <h2 id="hli-server" className="hli-h">
-              Server
-            </h2>
-            <dl className="hli-kv">
-              {(
-                [
-                  ['Version', s.commit ?? 'Local build'],
-                  ['Mode', s.env],
-                  ['Node.js', s.node],
-                  ['Machine', s.platform],
-                  ['App heap', `${n(s.memory.heapUsedMb)} of ${n(s.memory.heapTotalMb)} MB`],
-                  ['Machine memory', `${n(s.memory.totalMb - s.memory.freeMb)} of ${n(s.memory.totalMb)} MB in use`],
-                  ['Load 1 / 5 / 15 min', s.load.join(' / ')],
-                  ['Accounts', s.users === null ? 'Unknown' : n(s.users)],
-                ] as const
-              ).map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
         </>
       )}
+      <DeviceErrors />
       <Services />
-      <Budget />
-      <RealUsers />
+      <div className="hli-pair">
+        <RealUsers />
+        <Budget />
+      </div>
+      {s && <Facts s={s} />}
       {me.isOwner && <Danger onDone={() => void sys.refetch()} />}
     </div>
+  )
+}
+
+/** The machine and the version it runs. */
+function Facts({ s }: { s: SystemInfo }) {
+  return (
+    <section className="hli-sec" aria-labelledby="hli-server">
+      <h2 id="hli-server" className="hli-h">
+        Server
+      </h2>
+      <dl className="hli-kv hli-kv-two">
+        {(
+          [
+            ['Version', s.commit ?? 'Local build'],
+            ['Mode', s.env],
+            ['Node.js', s.node],
+            ['Machine', s.platform],
+            ['App heap', `${n(s.memory.heapUsedMb)} of ${n(s.memory.heapTotalMb)} MB`],
+            ['Machine memory', `${n(s.memory.totalMb - s.memory.freeMb)} of ${n(s.memory.totalMb)} MB in use`],
+            ['Load 1 / 5 / 15 min', s.load.join(' / ')],
+            ['Accounts', s.users === null ? 'Unknown' : n(s.users)],
+          ] as const
+        ).map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   )
 }
 
@@ -259,6 +275,64 @@ function Vital({ metric, m }: { metric: Metric; m: Measure }) {
       <span className="tnum">{vitalText(metric, m)}</span>
       {m.n > 0 && <Dot tone={r.tone}>{r.word}</Dot>}
     </span>
+  )
+}
+
+/** The newest open failures and the reference finder; the whole list is its own section (ErrorsInk). */
+function DeviceErrors() {
+  const navigate = useNavigate()
+  const [find, setFind] = useState('')
+  const { data, error, refetch } = useApi(() => api.get<{ days: number; issues: Issue[] }>('/api/admin/client-errors/issues', { query: { days: 7 } }), [], { cacheKey: 'admin:errors:7' })
+  const open = (data?.issues ?? []).filter((i) => inView(i, 'open'))
+  const all = adminPath('errors')
+  return (
+    <section className="hli-sec" aria-labelledby="hli-errors">
+      <div className="hli-sec-head">
+        <h2 id="hli-errors" className="hli-h">
+          Device errors
+        </h2>
+        <Link to={all} className="hli-link">
+          {open.length > 0 ? `All ${n(open.length)} open errors` : 'All device errors'}
+        </Link>
+      </div>
+      <p className="hli-sub">Pages that broke on members' devices in the last 7 days. A member's reference (NG-…) finds their report.</p>
+      <form
+        className="hli-find"
+        onSubmit={(e) => {
+          e.preventDefault()
+          const v = find.trim()
+          if (v) navigate(`${all}?${refOf(v) ? 'ref' : 'q'}=${encodeURIComponent(refOf(v) ?? v)}`)
+        }}
+      >
+        <label htmlFor="hli-ref" className="sr-only">
+          Reference
+        </label>
+        <Input id="hli-ref" className="hli-ref" value={find} onChange={(e) => setFind(e.target.value)} placeholder="NG-…" spellCheck={false} autoComplete="off" />
+        <Button type="submit" variant="outline">
+          Find
+        </Button>
+      </form>
+      {error && !data ? (
+        <Failed what="Device errors" onRetry={() => void refetch()} />
+      ) : !data ? (
+        <p className="hli-quiet">Loading…</p>
+      ) : open.length === 0 ? (
+        <p className="hli-quiet">No open errors in the last 7 days.</p>
+      ) : (
+        <ul className="hli-errors">
+          {open.slice(0, 4).map((e) => (
+            <li key={e.key}>
+              <Link to={`${all}?issue=${e.key}`} className="hli-issue">
+                <span className="hli-issue-msg">{e.message}</span>
+                <span className="hli-note tnum">
+                  <code className="hli-sql">{e.route}</code> · {n(e.times)} {e.times === 1 ? 'time' : 'times'} · last {clock(new Date(e.lastAt).toISOString())}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }
 

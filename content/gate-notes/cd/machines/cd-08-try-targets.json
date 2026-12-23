@@ -1,0 +1,10 @@
+{
+ "kind": "compiler",
+ "view": "code/ask-targets",
+ "title": "Send every jump home",
+ "hint": "A wrong target is answered with the right code running.",
+ "data": {
+  "program": "while (i < n) { if (a > b) s = s + a; else s = s + b; i = i + 1; }",
+  "values": "i=0 n=2 a=1 b=2 s=0"
+ }
+}

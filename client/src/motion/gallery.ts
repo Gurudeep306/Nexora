@@ -141,4 +141,36 @@ export const KIND_EXAMPLES: KindExample[] = [
       return m.done()
     },
   },
+  {
+    id: 'ex-flow',
+    kind: 'flow',
+    title: 'A loop with one block',
+    lesson: () => {
+      const m = motion({ id: 'ex-flow', eyebrow: 'Flow graph', title: 'A loop with one block' })
+      const G = m.flow('G', [['B1', 'B2'], ['B2', 'B2'], ['B2', 'B3']])
+      G.block('B1', ['i = 0'], [0, 0])
+      G.block('B2', ['i = i + 1', 'if i < 5 goto B2'], [0, 1])
+      G.block('B3', ['print i'], [0, 2])
+      G.edge('B1', 'B2')
+      G.edge('B2', 'B3', { label: 'no' })
+      m.step('Control falls from block to block.')
+      G.edge('B2', 'B2', { label: 'yes', tone: 'active' })
+      m.step('The jump goes back to its own block.')
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-listing',
+    kind: 'listing',
+    title: 'Cut a program into blocks',
+    lesson: () => {
+      const m = motion({ id: 'ex-listing', eyebrow: 'Basic blocks', title: 'Cut a program into blocks' })
+      const L = m.listing('L', ['i = 0', 'i = i + 1', 'if i < 5 goto 2', 'print i'])
+      m.step('A program, line by line.')
+      for (const k of [0, 1, 3]) m.mark(L.at(k), 'group1')
+      ;[0, 1, 3].forEach((k, i) => L.cut(L.at(k), `B${i + 1}`))
+      m.step('Cut in front of every leader.')
+      return m.done()
+    },
+  },
 ]

@@ -137,6 +137,13 @@ from a range, since test files run in parallel and a clash fails the run.
   new style under `:root[data-ui='ink']`. The rules below about the Dock,
   box materials, `FeatureFx`, the Field Journal kit and the old landing
   files describe the old look still in the code; don't build on them.
+- **The builders' pages are off the website (owner, 2026-12-21).** The AI lab
+  (`/ai-lab`), the kit gallery (`/kit`), the Motion lab (`/motion-lab`) and the
+  Engineering studio, design, preview, gallery and prototype
+  (`/engineering-<name>`) have no menu item, search result or address on the live site, for staff too.
+  Their code stays: `LABS_OPEN` in `client/src/config/labs.ts` opens them in
+  `npm run client:dev` and in a build made with `VITE_LABS=1` (the browser
+  checks in CI). Never link to them from a page (`tests/labs-off-site.test.js`).
 - **The premium polish (owner's brief, 2026-12-18: rich and premium, not
   plain).** Plan, audit and the three lanes' prompts:
   `docs/redesign/polish/PROMPTS.md`; research notes per page in
@@ -208,6 +215,12 @@ from a range, since test files run in parallel and a clash fails the run.
   panel, voice teacher, mic, quick chat, call bar) load as their own chunks
   (`lib/idle.ts`, `layout/palette.ts`); import `openCommandPalette` from
   `layout/palette`, never the palette itself.
+- **No unnecessary waiting (owner, 2026-12-20; `docs/ops/SPEED.md`).** Load a
+  page with `pageLazy()` (`lib/pageLazy.ts`), never `React.lazy`; list it in
+  `PAGE_MODULES` (`client/route-preload.ts`) so its files download together;
+  add its address-only first call to `DATA` (`src/route-preload.js`), written
+  exactly as the page asks for it. The Jobs list sorts once per index: any new
+  search option must be part of its cache key.
 - **Research first, use real published code (owner's strict rule).** Never
   design a part from your own taste or memory. For every part, look up the
   best current sources on the web (shadcn/ui blocks, prompt-kit, coss ui,
@@ -221,9 +234,44 @@ from a range, since test files run in parallel and a clash fails the run.
   `client/src/styles/nexora-ui.css`) because the older code already uses
   `accent` and `secondary` with other meanings. What to fix next per page:
   `docs/ui/audit-2026-12.md`.
+- **A wait never looks stuck (owner, 2026-12-22; `docs/ui/loading.md`).** One loading
+  picture for the whole site: `<PageLoading label="…" />` where a page's content will
+  be, `<PageWait label="…" />` inside a page-size skeleton; opening a page and the top
+  line are handled for you (`components/page/LoadingHost.tsx`). Never a blank area, a
+  bare "Loading…" line or `Suspense fallback={null}` around a page's own part, and
+  never a minimum time on screen (`tests/page-wait.test.js`).
+- **Every dropdown uses the dropdown pack** (`components/sc/dropdown.tsx`,
+  rules in `dropdown-rules.ts`, styles `styles/ink-dropdown.css`, gallery
+  `/kit?section=dropdowns`; owner's ask, 2026-12-20): `Dropdown` to choose a
+  value (takes `<option>` children or `options` with icon, description, hint
+  and group; `onChange` gives `e.target.value`; a search field above 12
+  options), `ActionMenu`/`MoreMenu` for actions from data, `PickMenu` for a
+  toolbar picker. The old `components/ui` `Select` and `Menu*` names are thin
+  wrappers over it. Never write a plain `<select>` or a hand-built menu;
+  `tests/dropdown-pack.test.js` lists the few places a native list stays
+  (full-screen players and the live call's stage).
+- **No button may seem dead (2026-12-21).** `useToast().success/info` are silent, so an
+  action whose result shows nowhere on the page (a link copied, a report sent, added to a
+  set) answers with `toast.done(…)`; if the page shows the result, say nothing. Lay a page
+  out by its own width (`@container`, `ResizeObserver`), not the window's: a docked Inbox or
+  Ask panel leaves ~520 px in a 1280 px window. Check both with the panel open
+  (`tests/quiet-buttons.test.js`).
+- **A day is India's (2026-12-21).** Every YYYY-MM-DD the site stores or compares
+  (activity, streaks, review due, the daily question, leaderboard weeks) runs from midnight
+  to midnight IST. Use `src/day.js` on the server (`dayOf`, `addDays`, `dayStart`, and
+  `IST_SQL` inside SQL's `date()`) and `indiaToday()` (`gate/examSchedule.ts`) in the
+  browser, never `new Date().toISOString().slice(0, 10)`: that is the UTC day, which turns
+  at 5:30 am in India (`tests/india-day.test.js`).
 - Grids that hold one column on phones need `grid-template-columns:
   minmax(0, 1fr)`; an auto column grows to its widest child and makes the
   page scroll sideways.
+- **No page sits to one side (owner, 2026-12-20).** A page column with a max
+  width is centred: the shell gives every block put straight in the frame
+  `margin-inline: auto`, and a body under a full-width bar (GATE, Community)
+  fills that bar's width. Never give a page column a max width that leaves it
+  at the left with an empty band on the right; after layout changes run
+  `node scripts/site/left-shift.cjs` (local server, signed in as the owner;
+  research `docs/redesign/polish/research/left-shift.md`).
 - Use the site's design tokens, not raw colours: `bg-bg-app`, `bg-bg-surface`,
   `text-text-primary`, `text-text-secondary`, `text-text-muted`,
   `accent-brand`, `state-success`, `state-warning`, `state-error` and
@@ -235,6 +283,13 @@ from a range, since test files run in parallel and a clash fails the run.
   `docs/ui-changes.md` has the full rules, the old-URL redirects and how the
   redesign was checked (axe with 0 violations, keyboard, responsiveness).
 - Animations explain an idea. They are never decoration only.
+- **An animation runs by itself when it comes on screen (owner, 2026-12-23).** At 1×, or the
+  speed the reader picked. One rule for every player, `client/src/motion/inView.ts`: start when
+  enough of the drawing shows, wait while off screen, play again on coming back, stay put once
+  the reader uses the controls, never under reduced motion or "Pause all figures". `Figure`
+  does it already, so a new figure kind needs nothing extra; a new player must use `useInView`.
+  A playing figure never moves the page under it: a drawing that grows keeps its room with
+  `motion/Room.tsx`. Check with `node scripts/site/autoplay.cjs`.
 - **The dry run** (Solve → Dry run; `docs/ui/dry-run.md`) draws the student's
   own program step by step. Variables are boxes on the stage (Nexora Motion's
   `scope` kind), each step's line is worked out by the expression lens
@@ -242,7 +297,7 @@ from a range, since test files run in parallel and a clash fails the run.
   its own picture in every language. A new structure needs a fixture in
   `tests/fixtures/dryrun-structures/` and its expectation in
   `tests/dryrun-structures.test.js`. No step may have an empty stage.
-- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab`: open in dev, staff only on the live site). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar. Under Nexora Ink the library draws the figure grammar (`motion/grammar.ts`, 03 §G): states `current`/`compared`/`visited`/`named`/…, at most one current, two compared, one named and one fault per frame (a ratchet in `tests/fixtures/motion-state-limits.json`; a new animation must keep the limits), and `MotionPlayer` becomes the frameless `Figure` shell.
+- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab`: open in dev, off the live site). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar. Under Nexora Ink the library draws the figure grammar (`motion/grammar.ts`, 03 §G): states `current`/`compared`/`visited`/`named`/…, at most one current, two compared, one named and one fault per frame (a ratchet in `tests/fixtures/motion-state-limits.json`; a new animation must keep the limits), and `MotionPlayer` becomes the frameless `Figure` shell.
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one
     line of ink with a shared stem, and a vermilion full stop where the pen stops
@@ -299,6 +354,22 @@ from a range, since test files run in parallel and a clash fails the run.
   `tests/signin-live.test.js`. Every number and line must stay true
   (3,987 GATE questions from 54 papers, 1991–2026; 66 subjects; 30+ judge
   languages, all from `lib/siteCounts`): check before changing.
+- **Welcome** (`/welcome`, `pages/welcome/InkWelcome.tsx`, `welcome.css`, rules
+  in `welcomeData.ts`; owner, 2026-12-20: the way in must read as one flow). It
+  opens after sign-up in the sign-in page's own frame (`AuthFrame wide`), with
+  four named steps on a progress bar: Goal (`focus`, `gate_year`, and the GATE
+  paper store), Pace (`daily_goal`, the setting Home counts and Settings →
+  Learning offers), Profile (name, a Studio picture or a photo) and Plan (the
+  answers read back with Change, and the first lesson). Owner, 2026-12-21: the
+  coloured cards did not read premium, so choices are calm and neutral (coss
+  ui's radio cards, MIT): reasons in one stacked list with a radio at the end,
+  the daily goal as number tiles, the chosen one raised with an ink ring; no
+  colour per answer. They are Base UI radios; the number keys pick one.
+  Sign-in and sign-up put the way to the other form in a band across the
+  card's foot (Stripe's sign-in). Sign-up adds a "Did you mean …?" email
+  check and a strength meter (`pages/auth/signupChecks.ts`, tested by
+  `tests/signup-checks.test.js`); the meter never says a password is safe,
+  because only the server checks leaked ones.
 - **Forgot password** (`src/password-reset.js`, `src/email.js`, routes in
   `src/routes/auth.js` and `src/routes/admin.js`): a reset link carries a
   random token (only its hash is stored), works once, expires (30 minutes by
@@ -311,16 +382,31 @@ from a range, since test files run in parallel and a clash fails the run.
   `/reset/<token>` and the reset APIs pass private mode. Tests:
   `tests/password-reset.test.js`.
 - **Profile** (`pages/ink/ProfileInk.tsx`, `profile-ink.css`; research
-  `docs/redesign/polish/research/profile.md`, owner's ask 2026-12-18): in the
-  landing's Brilliant look, with coloured tiles and moving parts allowed here.
-  The picture wears an animated frame (`components/profile/frames.tsx`, list in
-  `frameIds.ts` and `FRAMES` in `src/routes/social.js`, column
-  `social_profiles.frame`, default comet), and the default cover ("auto") is
-  one of the live "Ideas" covers (`coverIdeas.ts`, tested in
-  `tests/cover-frames.test.js`) that runs a real algorithm and says so. The
-  picture set is in `client/public/avatars/` (`lib/avatar.ts` and
-  `src/avatar-set.js` must list the same ids; credits
-  `docs/brand/avatars/CREDITS.md`).
+  `docs/redesign/polish/research/profile.md`). Owner's ask, 2026-12-20, which
+  replaces the colourful 2026-12-18 version: "most premium, with no fancy
+  things", and useful. Laid out like GitHub's profile: the member in a side
+  column (a still picture, name, bio, followers, facts, the level as one thin
+  bar), the sections under underline tabs. Neutral cards, colour only for state
+  and links; no cover, no animated frame, no coloured tiles. An empty section is
+  left out on someone else's profile; your own shows a short "Set up your
+  profile" list until each step is done. Edit profile no longer offers covers,
+  frames or accents (the saved columns stay; `components/profile/covers.tsx`,
+  `frames.tsx` and the cover files are now unused by the page). The picture
+  set is in `client/public/avatars/` (`lib/avatar.ts` and `src/avatar-set.js`
+  must list the same ids; credits `docs/brand/avatars/CREDITS.md`). The picker
+  offers one group, **Studio** (32 black line portraits, Notionists, CC0), which
+  is also everyone's default; older groups are `retired` (hidden, still valid).
+- **The sidebar** (`components/shell/Sidebar*.tsx`, owner's ask 2026-12-20 "way more premium,
+  better features"; plan `docs/redesign/02-shell.md` §3, research
+  `docs/redesign/polish/research/sidebar.md`): areas fold their own pages open under them
+  (`AREA_PAGES` in `nav.ts`; never repeat the area's own address; GATE's list must equal the
+  GATE bar's after Home, `tests/shell-nav.test.js`), the rail shows them in a flyout, the
+  marker glides (`SidebarGlide.tsx`), and Customize sidebar keeps `hiddenAreas`, `badges` and
+  `showToday` in `ui_shell` (client `shellStore.ts` and server `src/ui-shell.js` must agree).
+- **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
+  inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
+  corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New
+  cards use `var(--card-pad)`, never `--s5`/`--s6` padding or a larger corner.
 - **The Field Journal kit** carries the landing look into the app (the
   Field Journal *theme* itself was retired in 2026-11; Himalaya is now the
   default): the shared `ed-*` classes in `styles/journal.css`, kit
@@ -476,6 +562,22 @@ from a range, since test files run in parallel and a clash fails the run.
   Lessons (`/gate/lessons`), Leaderboard. Pages inside a section light its tab instead of
   having one (`also` in `gate/shell/nav.ts`): practice → Past questions, the
   full mock → Tests, analytics → Report, the daily question → Home.
+- **Mocks by subject and topic** (owner, 2026-12-22; GATE → Tests → Build a mock,
+  the page `/gate/tests/build`, `pages/gate/ink/GateBuildInk.tsx`, never a side sheet: owner, rules in `builderRules.ts`, picking in `src/routes/gate-me.js`):
+  every question has a subject and a topic of it, ids from `subjects.CSE` in
+  `src/gate/questions.json`. Our own mock questions are one file per mock in `src/gate/mocks/`
+  (its README has the shape), never in `questions.json`: `bank.questions` and `bank.papers` are past
+  papers only, mocks are `bank.mockQuestions` / `bank.mockPapers` (`mock: true`), and `byId` finds both.
+  A label for a question uses `paperLabel`, which never calls a mock question a past one.
+- **Predicted GATE 2027 mocks** (owner, 2026-12-22; GATE → Tests → Predicted mocks, `pages/gate/ink/PredictedMocks.tsx`,
+  guide `docs/gate/PREDICTED.md`): three best predictions (`pred-2027-1..3`, `kind: "best"`, copied in by `best.mjs`)
+  and 100 full mocks (`pred-2027-m001…`, `kind: "mock"`). Never edit a mock file by hand: correct its question pattern in
+  `scripts/gate/predicted/families/` and run `node --no-warnings scripts/gate/predicted/build.mjs 100 --c`. A whole paper
+  is found with `findPaper` (`src/routes/gate.js`), past or mock. Always called predicted: never promise questions or a score.
+- **One report for every mock** (owner, 2026-12-22; `client/src/gate/report/`, research
+  `docs/redesign/polish/research/gate-mock-screens.md`): built tests (`t_…`) and whole papers (`pa_…`) both open
+  `/gate/tests/<id>`; add to `MockReport.tsx`, never a second report. The exam console (`gate/cbt/CbtConsole.tsx`,
+  `cbt-*` classes) is shared with hosted contests. Screenshot it at 360 px after any change to its top bar or footer.
 - **Question bank and related questions** (`src/gate/notes-bank.js`,
   `gate/notes/QuestionBank.tsx`, `RelatedQuestions.tsx`): a notes subject's
   page has a Questions tab (`?view=questions`, `&q=` searches, ids too) with
@@ -619,15 +721,26 @@ from a range, since test files run in parallel and a clash fails the run.
   share per student.
   The only voice file allowed to reach paid-capable hosts, behind free caps
   (`tests/voice-zero-spend.test.js`). Design: `docs/voice/STEP1_EARS_DESIGN.md`.
-- **Admin console** (`/admin`, `pages/AdminPage.tsx`, `components/admin/console/`):
-  laid out after Shadcn Admin (MIT): a grouped sidebar that folds to icons
-  (`[`), a top bar with breadcrumbs and a ⌘K jump to any section, a Dashboard
-  of stat cards and charts, Users as a table with row selection and bulk
+- **Admin console** (`/admin`, `pages/AdminPage.tsx`, `components/admin/console/ink/`;
+  research `docs/redesign/polish/research/admin-premium.md`): a grouped sidebar
+  that folds to icons (`[`), ⌘K (sections, members, settings, an `NG-…`
+  reference), a bell of what needs someone (`GET /api/admin/attention`,
+  `attentionRules.ts`), `?` for the keys. Sections are listed once in `SECTIONS`
+  and **each loads on its own** (the `load` map): never import a section
+  directly into the page. One width for every section; a part of a page is a
+  card (`cards-ink.css`: `aci-card`, `aci-tablecard`, `aci-strip`, one search
+  field), so a section's own CSS says only what is its own, under its own
+  class prefix. **Dashboard** (`src/admin-insights.js`): 7, 30 or 90 days
+  against the same time before, weekly retention, new members, subjects;
+  answers are cached (1 and 10 minutes) and hold no names. **Device errors**
+  (`/admin/errors`, `src/device-errors.js`): crashes on members' devices grouped
+  into issues; Mark as fixed, Ignore; a fixed one that is reported again comes
+  back by itself; also at the top of Server health. **Users**: views as tabs
+  (`VIEWS` in `users.ts`, own ones saved on the device), row selection and bulk
   actions (each calls the same per-user endpoint, so guards and the audit log
-  still apply) and CSV export (`GET /api/admin/export/users`, formulas
-  defused, audited), and Server health (`GET /api/admin/system`; the owner
-  can sign everyone out with a typed confirmation). Sections are listed once
-  in `SECTIONS` in `AdminPage.tsx`.
+  still apply), CSV export (audited, formulas defused); a member opens in
+  `MemberSheet.tsx`. The owner can sign everyone out in Server health with a
+  typed confirmation.
 - **AI models** are chosen in Admin → AI models (`src/ai/settings.js`): any
   OpenAI-compatible provider, keys sealed at rest, a model per slot and per
   feature. The GROQ_* environment applies when nothing is chosen.
@@ -647,6 +760,8 @@ from a range, since test files run in parallel and a clash fails the run.
   literal dollar (the parser end marker) as `\$`, blanks as `\_\_\_`. A key of
   `MTA` means marks to all (dropped, or no option is correct): everyone gets the
   marks. Correct a question through `src/gate/fixes/<paper>.json`, one entry per field.
+  Official keys from 2011 on (not 2015) are in `src/gate/official-keys/`; after changing an
+  answer run `node scripts/gate/official-keys.mjs check`, then `sync`.
 - **Knowledge base** (`docs/kb/README.md`): every subject is one store with two
   views, the complete course and the GATE course. GATE means the official
   syllabus (`content/syllabus/<exam>.json`); a Nexus concept that teaches an
@@ -659,6 +774,23 @@ from a range, since test files run in parallel and a clash fails the run.
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
   bar. The reference notes PDFs are third-party: they live in a private repo,
   never in this one.
+- **GATE Theory of Computation** (`content/gate-notes/toc/`; 42 lessons, 2026-12) is short and to the
+  point, not a notes-style course: every topic is taught by its categories of problems, each with one
+  animated figure. Every chapter meets `docs/gate/toc/BENCHMARK.md`, partly measured by
+  `node scripts/gate-notes/toc-benchmark.mjs` (also a test). Automata are drawn with `:::machine`
+  (`docs/ui/automata.md`), regular expressions and linear grammars with `:::regex`
+  (`docs/ui/regex-figures.md`), strings and languages with `:::strings` (`docs/ui/strings-figures.md`);
+  answers and state counts are worked out by `_checks/toc/`, never typed. Other machines and tables are
+  `:::machine` files with a `kind`, one guide each in `docs/ui/` (`constructions`, `grammars`, `pushdown`,
+  `turing`, `decide`, `revision-figures`). `:::mock` is a timed test any notes subject can use. After adding or
+  renaming a `:::trick`, run `python3 content/gate-notes/_checks/toc/ch11_trick_page.py --write`.
+  Job book, the split into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`;
+  every category and its past questions: `docs/gate/toc/OUTLINE.md`.
+- **GATE Compiler Design** (`content/gate-notes/cd/`; 43 lessons, 14 chapters, 2026-12) follows the TOC course's bar. Job book
+  `docs/gate/notes-pipeline/cd.md`, outline `docs/gate/cd/OUTLINE.md`, figures `docs/ui/compiler-figures.md` (one shell,
+  one views file per chapter in `client/src/motion/compiler/views/`; the parser engine is `compiler/grammar.ts`). Figures
+  named by a `_checks/cd/_figsNN.py` are written by it, never by hand; after adding or renaming a `:::trick`, run
+  `python3 content/gate-notes/_checks/cd/ch14_trick_page.py --write`.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)
@@ -693,6 +825,57 @@ the model farm.
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). Written so far:
   `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+- **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
+  column, filter pills with counts, rows with highlights), each opening on
+  its own page (the description in reading order, Apply in a side panel),
+  companies with a hiring timeline, a tracker, PSU and government notices
+  (staff publish each) and Admin → Jobs. Server `src/jobs/*`,
+  `src/routes/jobs.js`; client `client/src/pages/jobs/`; content
+  `content/jobs/`. Job data lives in a local file on the server (store
+  `jobs`, never Turso; `docs/jobs/research/fetching.md`), technical roles
+  only (owner's decision 2026-12-21: job families in `src/jobs/families.js`),
+  read by a queue with per-system limits and kept clean by `src/jobs/upkeep.js`
+  (expired closed, old deleted, suspicious flagged for Admin → Jobs → Check).
+  New openings can post themselves to the owner's Telegram channel
+  (`src/jobs/telegram.js`, Admin → Jobs → Telegram; token sealed, filters,
+  per-tick and per-day limits, never twice, never an old backlog), each as a
+  picture card (`src/jobs/tgcard.js`) with its details; staff also pick any
+  job and send it now or on a schedule (also from a job's own page), and
+  closed jobs' posts say Closed. A chat assistant on its own free key
+  (`src/jobs/tgagent.js`, Telegram tools only, Confirm cards) is the core of
+  Admin → Jobs → Telegram and a round button on every Jobs page for staff;
+  it can also fetch, find a company's board and import links. Admin → Jobs →
+  Import links reads links from CSV, Excel, PDF, Word or text
+  (`src/jobs/importer.js`; companies' own job pages only). Experience, level
+  and pay readers were checked on 10,611 live openings
+  (`tests/jobs-accuracy.test.js`); never guess a unit or a number.
+  When a reader in `normalize.js` improves, raise `READER_VERSION`
+  (`pipeline.js`): stored openings are read again quietly. Companies are added
+  in `content/jobs/companies-overrides.json` (then
+  `node scripts/jobs/build-companies.mjs`), with `verify: true` until the live
+  server has read them; one feed per job system per company.
+  Freshers come first (owner, 2026-12-21): the feed's Early career switch
+  (`early=1`, `isEarly` in `src/jobs/feed.js`) and "Early career first" order.
+  Freshers (`early=fresher`, `isFresher`; owner, 2026-12-22) holds only what
+  someone with no experience can apply to, and "0–1 years" ends by 1: never
+  let 1+, 0–2 or 1–3 years into either band again (`inBand`).
+  The feed index is rebuilt in slices, at most every 90 s; never rebuild it
+  in one synchronous pass or after every fetch (it blocked the live server
+  for seconds). Jobs pages are open to visitors without an
+  account, even in private mode (`client/src/pages/jobs/guest.ts`, the same
+  list in `src/authz/access.js`, `tests/jobs-guest.test.js`).
+  What a member keeps (saved searches and followed companies with alerts, the
+  skills they know, next steps and reminders) is `src/jobs/member.js`; seen and
+  hidden openings stay on the device (`pages/jobs/device.ts`).
+  Suggestions while typing, on `/jobs` and in ⌘K, come from `src/jobs/suggest.js`.
+  A statement may not join a jobs table with a core one (trackers, reports,
+  hand-added rows live in core): match rows with `src/jobs/keys.js`.
+  Progress and what is left: `docs/jobs/README.md` §19. Its
+  data quality rules (§5.8) are binding: nothing guessed, every fact sourced,
+  only sources whose terms allow it. Locally, `DB_PATH=… node
+  scripts/jobs/dev-seed.cjs` fills sample openings from made-up `.example`
+  companies; never seed real company names with invented jobs. In a build
+  container use `NODE_USE_ENV_PROXY=1 JOBS_VIA_PROXY=1` for live fetches.
 - **AI courses (planned, not built):** the plan, agent rules, notation, the
   200-topic curriculum and the verified sources are in `docs/ai-courses/`
   (start with its README). Any agent working on AI content follows
@@ -710,8 +893,13 @@ the model farm.
   `pages/engineering/hub/`: the live panel on the visitor's own request, the
   path of all 17 modules from `content/engineering/curriculum.json`, built by
   `scripts/engineering/build-curriculum.mjs` from `CURRICULUM.md`), module
-  pages, interview practice and labs, open to everyone (`release.ts`) with a
-  menu item and a Dock pin; visitors without an account may try the hub, the
+  pages, interview practice and labs (**hidden since 2026-12-21**, owner's
+  call while few lessons are published: `HUB_OPEN = false` in
+  `pages/engineering/release.ts` takes it out of the menu, Home, ⌘K, Explore,
+  search and the Courses map and shows "coming soon" to everyone but staff;
+  set it to true to bring it all back; its browser checks run in
+  `.github/workflows/engineering-browser.yml`, beside CI, so a deploy never
+  waits for them); visitors without an account may try the hub, the
   labs and lessons 00-00 and 00-01 (`guest.ts`, the same list in
   `src/authz/access.js`), and their device progress joins their account on
   sign-in, graded again (`POST /api/engineering/me/join`), the progress API (`src/routes/engineering.js`, done

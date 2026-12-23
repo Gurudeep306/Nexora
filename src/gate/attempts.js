@@ -11,12 +11,10 @@
 const { all, runBatch } = require("../db");
 const { invalidateNexusUser } = require("../nexus/user-cache");
 const { readReviewSettings } = require("./review-settings");
+const { DAY_MS, addDays, dayOf: isoDay } = require("../day");
 
-const DAY_MS = 86400000;
 const MAX_RESPONSE_CHARS = 2000;
 
-const isoDay = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
-const addDays = (day, n) => isoDay(Date.parse(`${day}T00:00:00Z`) + Math.round(n) * DAY_MS);
 
 const EASE_MIN = 1.3;
 const EASE_MAX = 3.0;
@@ -132,7 +130,7 @@ async function recordAttempts(username, entries, opts = {}) {
     delta.set(e.q.id, d);
     const timeMs = Math.max(0, Math.min(Math.round(Number(e.timeMs) || 0), 3 * 3600 * 1000));
     attemptRows.push([
-      username, e.q.id, e.q.paper || null, e.q.exam || null, Number(e.q.year) || null,
+      username, e.q.id, e.q.paper || null, e.q.exam || null, (!e.q.mock && Number(e.q.year)) || null, // a mock has no exam year
       e.q.subject || null, e.q.topic || null, e.q.type || null,
       responseJson(revealed ? null : e.response), outcome, marks, timeMs, e.mode, e.testId || null, now, recall,
     ]);

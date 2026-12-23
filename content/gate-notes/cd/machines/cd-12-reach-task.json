@@ -1,0 +1,10 @@
+{
+ "kind": "compiler",
+ "view": "flow/sets",
+ "title": "Your turn: three reaching sets",
+ "data": {
+  "kind": "reach",
+  "graph": ["B1: x = 1; y = 2 -> B2 B3", "B2: x = y -> B4", "B3: y = x; y = y + 1 -> B4", "B4: z = x + y"],
+  "gaps": ["OUT B2", "OUT B3", "IN B4"]
+ }
+}

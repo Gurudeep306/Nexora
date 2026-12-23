@@ -7,6 +7,8 @@
   rightShare). Each dot strip puts you (dot) against the members' median
   (tick) when 30 or more members answered that subject.
 */
+import { PageLoading } from '@/components/page/Loading'
+import { indiaToday } from '@/gate/examSchedule'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, XAxis, YAxis } from 'recharts'
@@ -116,7 +118,7 @@ export default function GateReportInk() {
     if (top?.stat) parts.push(`You're strongest in ${top.name} (${pct(top.right ?? 0)} over ${top.stat.attempted} answers).`)
     const n = next.weak[0]
     if (n) parts.push(`The most marks are waiting in ${topicName(n.subject, n.topic)}: ${pct(n.weight)} of past questions, you're at ${pct(n.accuracy ?? 0)}.`)
-    if (!parts.length) parts.push(`${answered} answers so far. Subjects are judged after ${MIN_SUBJECT} answers each.`)
+    if (!parts.length) parts.push(`${answered} ${answered === 1 ? 'answer' : 'answers'} so far. Subjects are judged after ${MIN_SUBJECT} answers each.`)
     return parts.join(' ')
   })()
   const practiseFirst = next.weak[0] ?? next.unstarted[0]
@@ -171,7 +173,7 @@ export default function GateReportInk() {
   if (!s)
     return (
       <GateFrame {...header}>
-        <p className="rpi-quiet">Loading your report…</p>
+        <PageLoading label="Loading your report" />
       </GateFrame>
     )
   if (!answered)
@@ -389,7 +391,7 @@ function Charts({ s, subjects }: { s: NonNullable<ReturnType<typeof useGateSumma
 
   // Answers per week, the last 12 weeks.
   const weeks = useMemo(() => {
-    const end = Date.parse(`${iso(today)}T00:00:00Z`)
+    const end = Date.parse(`${indiaToday(today)}T00:00:00Z`)
     const monday = end - ((new Date(end).getUTCDay() + 6) % 7) * 86_400_000
     return Array.from({ length: 12 }, (_, k) => {
       const from = monday - (11 - k) * 7 * 86_400_000

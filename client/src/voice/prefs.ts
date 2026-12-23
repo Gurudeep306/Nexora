@@ -8,6 +8,7 @@
 */
 import { useCallback, useEffect, useSyncExternalStore } from 'react'
 import { api } from '@/lib/api'
+import { getSettingsOnce } from '@/lib/settingsOnce'
 import { voiceById } from './voices'
 import { cleanName, OLD_NAMES, RENAMED, setTeacherNames, TEACHERS, type TeacherId } from './teacher/teachers'
 export type { TeacherId }
@@ -168,8 +169,7 @@ export function useVoicePrefs(username: string | null | undefined) {
   useEffect(() => {
     if (!username) return
     let cancelled = false
-    api
-      .get<{ settings?: Record<string, string> }>('/api/settings')
+    getSettingsOnce()
       .then((r) => {
         if (cancelled) return
         const raw = r.settings?.[KEY]

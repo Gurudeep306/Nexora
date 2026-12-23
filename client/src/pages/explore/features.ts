@@ -5,6 +5,7 @@
   Numbers come from lib/siteCounts, never typed in.
 */
 import { gateQuestions, SITE_COUNTS } from '@/lib/siteCounts'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 const allGate = SITE_COUNTS.gate.all
 
@@ -37,7 +38,7 @@ export interface FeatureGroup {
   items: Feature[]
 }
 
-export const FEATURE_GROUPS: FeatureGroup[] = [
+const ALL_GROUPS: FeatureGroup[] = [
   {
     id: 'learn',
     title: 'Learn',
@@ -87,6 +88,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'question-bank', name: 'Question bank', what: 'Every worked example, practice question and past GATE question of a subject, searchable in one place.', where: 'A subject page → Questions (Operating Systems, Digital Logic…)', to: '/courses/os?view=questions', icon: 'search', tags: 'examples pyq search database' },
       { id: 'related-questions', name: 'Related questions', what: 'Under every question: worked examples, practice and past GATE questions on the same idea.', where: 'Under any question → Related questions', to: '/gate/practice', icon: 'route', tags: 'similar linked pyq examples' },
       { id: 'gate-tests', name: 'Timed tests', what: 'Mock papers in an exam console like the real one — even answer by voice.', where: 'GATE → Tests', to: '/gate/tests', icon: 'timer', tags: 'cbt mock exam', syn: 'mock test exam cbt' },
+      { id: 'gate-predicted-mocks', name: 'Predicted GATE 2027 mocks', what: 'Three best predictions and 100 full mocks for GATE CSE, written from the patterns of past papers, with a step-by-step solution for every question.', where: 'GATE → Tests → Predicted mocks', to: '/gate/tests#predicted', icon: 'target', tags: 'full length mock 2027 prediction cse', syn: 'predicted paper expected questions full mock' },
+      { id: 'gate-subject-mock', name: 'Mock by subject or topic', what: 'A timed mock of only the subjects and topics you choose, for as many marks as you want, with filters for type, marks, years and your mistakes.', where: 'GATE → Tests → Build a mock', to: '/gate/tests/build', icon: 'target', tags: 'custom test sectional filters os dbms marks', syn: 'subject wise topic wise mock test' },
       { id: 'gate-review', name: 'Review queue', what: 'Spaced repetition brings back what you are about to forget.', where: 'GATE → Review', to: '/gate/review', icon: 'clock', syn: 'spaced repetition flashcards revise revision', account: true },
       { id: 'gate-daily', name: 'Daily question', what: 'One question a day to keep the streak.', where: 'GATE → Daily', to: '/gate/daily', icon: 'calendar' },
       { id: 'handwritten', name: 'Handwritten solutions', what: 'Write on a tablet or snap your paper with a phone — no sign-in on the device.', where: 'Under any GATE practice question', to: '/gate/practice', icon: 'image', tags: 'tablet phone paper' },
@@ -105,6 +108,17 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       { id: 'invite', name: 'Invite to a call', what: 'Friends online get a ring; others get the link. Share by WhatsApp, Telegram or QR.', where: 'In a room → Invite', to: '/live', icon: 'user-plus', account: true },
       { id: 'community', name: 'Community', what: 'Posts, friends, solve rooms and the leaderboard.', where: 'Community', to: '/social', icon: 'social' },
       { id: 'doubts', name: 'Doubts', what: 'Ask a question for everyone to answer; you mark the reply that solved it, and it shows as Solved. Open doubts are one tap away for anyone who wants to help.', where: 'Community → Feed → Doubts', to: '/social?tab=feed&view=doubts', icon: 'social', tags: 'doubt question ask answer solved help', syn: 'doubt sawal question puchho', account: true },
+    ],
+  },
+  {
+    id: 'career',
+    title: 'Jobs',
+    line: 'Real CSE openings from company job feeds, checked every hour.',
+    items: [
+      { id: 'jobs', name: 'Jobs', what: 'Internships, apprenticeships, fresher and experienced roles in India, remote and abroad, with a Freshers view for people with no experience, read from the companies’ own job feeds. Filter by type, experience, city, pay and more; each opening has its full description and the official Apply link.', where: 'Jobs in the sidebar', to: '/jobs', icon: 'jobs', tags: 'jobs internship apprentice fresher placement career openings hiring', syn: 'naukri job internship placement company vacancy' },
+      { id: 'jobs-companies', name: 'Companies hiring', what: 'Every company we read, with its open CSE roles and a hiring timeline of the months it opened them. Follow one to hear when it posts a new opening.', where: 'Jobs → Companies', to: '/jobs/companies', icon: 'jobs', tags: 'companies hiring timeline', syn: 'company list hiring kaun' },
+      { id: 'jobs-alerts', name: 'Job alerts', what: 'Save a search such as internships in Pune, or say which skills you know, and hear about new openings that match, as they come or in a Monday summary.', where: 'Jobs → Save search', to: '/jobs', icon: 'jobs', tags: 'job alert saved search notify skills match', syn: 'naukri alert nayi job batao', account: true },
+      { id: 'jobs-tracker', name: 'Application tracker', what: 'Save openings and follow each one from applied to offer, as a list or a board, with your notes, the next step and a reminder on its day. Export it as a spreadsheet.', where: 'Jobs → My tracker', to: '/jobs/tracker', icon: 'jobs', tags: 'tracker applied interview offer', syn: 'application track status', account: true },
     ],
   },
   {
@@ -153,3 +167,6 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
 ]
+
+/** Every group, without How Software Works while that course is hidden (pages/engineering/release.ts). */
+export const FEATURE_GROUPS: FeatureGroup[] = HUB_OPEN ? ALL_GROUPS : ALL_GROUPS.map((g) => ({ ...g, items: g.items.filter((f) => !f.id.startsWith('engineering')) }))

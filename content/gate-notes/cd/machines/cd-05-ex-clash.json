@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/fill",
+  "title": "Two relations in one cell",
+  "rest": "last",
+  "data": {"rules": ["E → E + E | n"]}
+}

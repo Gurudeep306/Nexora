@@ -88,3 +88,4 @@ docs/voice/tests/asr/results/
 
 # Picture rigs write here; approved pictures live under tests/
 /out/
+data/jobs-logos/

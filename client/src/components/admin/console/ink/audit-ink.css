@@ -55,5 +55,6 @@
   :root[data-ui='ink'] .ali-wide { display: none; }
   :root[data-ui='ink'] .ali-c-time { inline-size: 84px; }
   :root[data-ui='ink'] .ali-c-actor { inline-size: 40px; }
+  :root[data-ui='ink'] th.ali-c-actor { font-size: 0; }
   :root[data-ui='ink'] .ali-actor-text { display: none; }
 }

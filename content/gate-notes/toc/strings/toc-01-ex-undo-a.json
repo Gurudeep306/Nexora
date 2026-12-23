@@ -1,0 +1,12 @@
+{
+  "title": "Undo the join",
+  "hint": "Each string of the product starts with the one a.",
+  "kind": "join",
+  "a": [
+    "a"
+  ],
+  "b": [
+    "",
+    "b"
+  ]
+}

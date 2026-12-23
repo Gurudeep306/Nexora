@@ -101,7 +101,7 @@ export function VoiceInk() {
         autoOrder: extra.autoOrder ?? data.autoOrder,
       })
       setData(r)
-      if (done) toast.success(done)
+      if (done) toast.done(done)
       return r
     } catch (e) {
       toast.error('Could not save that', errText(e, 'Try again.'))
@@ -112,7 +112,7 @@ export function VoiceInk() {
     setBusy(`test:${id}${keyId ? `~${keyId}` : ''}`)
     try {
       const r = await api.post<{ ok: boolean; ms?: number; error?: string }>('/api/admin/voice-stt/test', { id, keyId })
-      if (r.ok) toast.success('It works', `Answered in ${((r.ms ?? 0) / 1000).toFixed(1)} s.`)
+      if (r.ok) toast.done('It works', `Answered in ${((r.ms ?? 0) / 1000).toFixed(1)} s.`)
       else toast.error('It didn’t work', r.error)
       refetch()
     } catch (e) {
@@ -645,7 +645,7 @@ function NaturalVoice() {
       })
       setDraft(null)
       refetch()
-      toast.success('Natural voice saved')
+      toast.done('Natural voice saved')
     } catch (e) {
       toast.error('Could not save that', errText(e, 'Try again.'))
     } finally {

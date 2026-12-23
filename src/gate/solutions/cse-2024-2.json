@@ -996,6 +996,10 @@
         {
           "title": "Check",
           "body": "The sentence forbids exactly one situation: a student above 50% getting a fail grade, $q \\wedge p$. $q \\to \\neg p$ is false exactly when $q$ = T and $p$ = T."
+        },
+        {
+          "title": "Match the option",
+          "body": "$q \\to \\neg p$ is option (A). Its contrapositive $p \\to \\neg q$ says the same thing: if a fail grade can be given, the student did not score above 50%. None of the other options is equivalent to it."
         }
       ],
       "answer": {
@@ -2098,7 +2102,7 @@
           "reason": "P – 4 and S – 1 are both wrong."
         }
       ],
-      "shortcut": "P–2 and S–4 are certain; only (B) and (C) remain, and \"Syntax analyzer → Parse tree\" picks (B).",
+      "shortcut": "Scanner with token (P–2) and optimizer with constant folding (S–4) leave B and C. The parser writes the **parse** tree, Q–3: B.\n\n- **Works when:** both trees are in the list.\n- **Fails when:** only one tree is in the list. Then the abstract syntax tree is the output of the parser.",
       "pitfalls": [
         "Treating parse tree and AST as interchangeable; the matching needs the parser ↔ parse tree pairing."
       ],
@@ -2239,7 +2243,7 @@
           "reason": "Every string starts with $0$, so $1$ is missing; also $0$ itself is generated but rejected."
         }
       ],
-      "shortcut": "Test $\\varepsilon$, $1$, $111$: the DFA gives reject, accept, accept. Only (A) agrees on all three — (B) accepts ε, (D) rejects 1, (C) rejects 111.",
+      "shortcut": "Run $\\varepsilon$, `1` and `111` on the DFA: no, yes, yes. B makes $\\varepsilon$, D cannot make `1`, and C cannot make `111`. A is left.\n\n- **Works when:** one option is sure to be right.\n- **Fails when:** you accept an expression because it passes. $0^*1(0+11)^*$ gives the same three answers, but it loses `1101`.",
       "pitfalls": [
         "Forgetting that the DFA is over $\\{0, 1\\}$ with 0-loops on **both** states, so 0s may appear anywhere.",
         "Checking only strings that an option *generates* — also check strings in $L$ that it misses."
@@ -2877,7 +2881,7 @@
           "reason": "False statement: only L-attributed SDDs on LL grammars are guaranteed bottom-up evaluable; marker nonterminals may cause conflicts for general LR(1) grammars."
         }
       ],
-      "shortcut": "L-attributed = \"left-to-right depth-first always works\"; bottom-up evaluation is guaranteed for S-attributed SDDs and for L-attributed SDDs on LL grammars — not on every LR(1) grammar.",
+      "shortcut": "Look for the word that goes too far. B says “not always” about L-attributed, but one depth-first walk always does it: false. D says “all” for LR(1), but markers can add conflicts: false. A and C are the definitions. So B, D.\n\n- **Works when:** you know the safe pairs: S with LR, L with LL(1).\n- **Fails when:** D said LL(1) instead of LR(1). Then it would be true.",
       "pitfalls": [
         "Selecting the true statements — the question asks which are FALSE.",
         "Extending the \"LL grammar ⇒ bottom-up implementable\" result to all LR(1) grammars."
@@ -4409,7 +4413,7 @@
           "reason": "Both mistakes: swapped $S$-entries and missing $\\epsilon$-entries."
         }
       ],
-      "shortcut": "Read the given cells: $A \\to \\epsilon$ is already under $a$, so the rule sits under FOLLOW$(A)$; $A$ is followed by $a$ **and** $b$ in $AaAb$, so (3) cannot be blank — that kills (C), (D). Then $c$ only begins $A$-strings, so (1) uses $AaAb$ — that kills (B).",
+      "shortcut": "c begins only strings of A, so (1) is `S → A a A b`: B and D are out. A stands before a **and** before b in `A a A b`, so ε also goes under b: (3) is not blank, C is out. **A**.\n\n- **Works when:** the token begins strings of A and none of B, so it picks the rule of S.\n- **Fails when:** you look at the first A alone. Then b seems not to follow A, and you mark C.",
       "pitfalls": [
         "Looking only at the first $A$ in $AaAb$ (followed by $a$) and missing the second one (followed by $b$).",
         "Forgetting that a nullable leading $A$ lets $a$ itself start $AaAb$ (that is why $S \\to AaAb$ is under $a$).",
@@ -4480,7 +4484,7 @@
           }
         },
         {
-          "title": "Upper branch: (00)* and 0(00)*(11)*",
+          "title": "Upper branch: (00)\\* and 0(00)\\*(11)\\*",
           "body": "Between 2 and 3 every $0$ toggles the state: after an **even** number of 0s we are in 2 (accept), after an **odd** number in 3, whose $\\epsilon$-move reaches 5 (accept). From 5, $1$ goes to 4 and $1$ returns to 5, so 5 accepts after any $(11)^*$.\n\nUpper branch: $(00)^* \\;+\\; 0(00)^*(11)^*$. (After even 0s we sit in 2, which has no 1-move.)",
           "scene": {
             "current": [
@@ -4506,7 +4510,7 @@
           }
         },
         {
-          "title": "Lower branch: 1(11)*",
+          "title": "Lower branch: 1(11)\\*",
           "body": "From 4, $1$ reaches 5 (accept), and every further $11$ goes $5 \\to 4 \\to 5$. Lower branch: $1(11)^*$ — an **odd** number of 1s and no 0s.",
           "scene": {
             "current": [
@@ -4587,7 +4591,7 @@
           "reason": "Rejects $\\epsilon$ (accepted at state 2) and $00011$; it allows only a single $0$ before the $11$ pairs."
         }
       ],
-      "shortcut": "Test three strings: $\\epsilon$ (kills D), $0$ (kills A), $11$ (kills C).",
+      "shortcut": "Run $\\varepsilon$, `0` and `11`: yes, yes, no. D cannot make $\\varepsilon$, A cannot make `0`, and C makes `11`. B is left.\n\n- **Works when:** you follow the $\\varepsilon$-arrows before the first symbol and after each one.\n- **Fails when:** you accept an expression because it passes. $0^*+1(11)^*$ gives the same three answers, but it loses `011`.",
       "pitfalls": [
         "Ignoring the $\\epsilon$-edge $3 \\to 5$, which makes odd numbers of 0s acceptable (and allows $11$ pairs after them).",
         "Thinking the run can go back from 5 to the 0-loop — there is no such edge, so 0s can never follow 1s.",
@@ -4924,7 +4928,7 @@
           "reason": "Wrong read/store operators in (1) and (6) and subtraction instead of multiplication in (3)."
         }
       ],
-      "shortcut": "(3) must be `*` (the expression has no binary minus) — that leaves (A) and (C); the index of $x$ is $i$, so (A).",
+      "shortcut": "Say `-s[i]` first: a read has the `=` in front, `=[] s i`. That leaves (A) and (C). Triple (6) is the place `x[i]`, so its arguments are x and i. That is (A).\n\n- **Works when:** each gap is judged by the line that uses it.\n- **Fails when:** you take (5) for the index because line (7) has it. (5) is the value to be stored, and i is the index.",
       "pitfalls": [
         "Mixing up `=[]` (read: $t = y[i]$) and `[]=` (write: $x[i] = \\dots$).",
         "Reading the \"$-$\" in $* -s[i]$ as a binary subtraction; it is unary minus, already triple (2)."
@@ -6026,7 +6030,7 @@
           "reason": "Holds only when $n_b = 1$; $w = c$ gives $1 \\ne 0$."
         }
       ],
-      "shortcut": "Try the shortest words $c$ and $acbc$: both have $n_c = n_b + 1$ and $n_a = n_b$, which kills (A) and (D) at once; (C) is the S-count invariant and (B) follows from it.",
+      "shortcut": "Let S stand for its shortest string, `c`, and check #c − #b in each rule: `ac` gives 1, `acbc` gives 1, `c` gives 1. So C is always true. `c` itself kills A and D. `S → aSbS` writes an a with every b, so #a ≥ #b = #c − 1: B is true.\n\n- **Works when:** all rules give the same value.\n- **Fails when:** they differ. #a − #b is 1 for `ac` and 0 for `acbc`, so only $\\ge$ holds.",
       "pitfalls": [
         "Assuming every word has an $a$ — $w = c$ uses no $a$-rule.",
         "Reading (B) as $n_a > n_c$; the \"$-2$\" makes it always true."
@@ -7405,7 +7409,7 @@
         "number": 15,
         "matchesKey": true
       },
-      "shortcut": "Exactly half of the $2^n$ strings of each length $n\\ge1$ have odd parity of $a$: $\\frac{2+4+8+16}{2}=15$.",
+      "shortcut": "$L_1$ is “an odd number of a's”. Exchange the first symbol of a string and odd becomes even, so exactly half of the strings of each length count: $1+2+4+8 = 15$.\n\n- **Works when:** the alphabet has two symbols and the length is at least 1.\n- **Fails when:** there is a third symbol. Over $\\{a,b,c\\}$ only 1 of the 3 strings of length 1 has an odd number of a's.",
       "pitfalls": [
         "Reading $L_1$ as \"odd length\" or \"exactly one $a$\": strings with 3 $a$'s such as $aaab$ are in $L_1$ too.",
         "Counting $\\varepsilon$ — it has zero (even) $a$'s, so it is not in $L_1$."
@@ -7714,7 +7718,7 @@
         "number": 9,
         "matchesKey": true
       },
-      "shortcut": "$\\text{GOTO}(I_0,S)$ $=$ the two kernel items $+$ everything in $I_0$ except $S'\\to\\bullet S$ (because the new kernel $S\\to S\\bullet S$ regenerates the closure of $S$): $2+(8-1)=9$.",
+      "shortcut": "Two items move over S, and one of them has S behind the dot again. That brings back all of I₀ except $S' \\to \\bullet S$. I₀ has 8 items, so $2 + 8 - 1 = 9$.\n\n- **Works when:** S is the only variable behind a moved dot.\n- **Fails when:** another variable stands there. GOTO(I₀, b) also has 2 moved items, but with A and B behind the dots: only 4 items.",
       "pitfalls": [
         "Forgetting the nested closure items $A\\to\\bullet d\\#$ and $B\\to\\bullet @$ (gives 7).",
         "Stopping at the kernel (2 items) — the dot before $S$ in $S\\to S\\bullet S$ forces a closure.",

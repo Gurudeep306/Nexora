@@ -10,7 +10,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexRowSkeleton, StateGlyph, readingLine, useRowKeys } from '@/components/learn-kit'
 import type { ForgePath, ForgeTopicStatus } from '@/components/learn/types'
@@ -183,11 +183,11 @@ function PathPage({ path, signedIn, onChanged }: { path: ForgePath; signedIn: bo
                         </span>
                         <span className="cp-topic-facts t-num">{[t.difficulty, t.time].filter(Boolean).join(' · ')}</span>
                         {signedIn && (
-                          <NativeSelect aria-label={`Status of ${t.title}`} value={st} onChange={(e) => void save(t.id, e.target.value as ForgeTopicStatus)} className="cp-topic-status">
-                            <NativeSelectOption value="not-started">Not started</NativeSelectOption>
-                            <NativeSelectOption value="in-progress">In progress</NativeSelectOption>
-                            <NativeSelectOption value="completed">Done</NativeSelectOption>
-                          </NativeSelect>
+                          <Dropdown aria-label={`Status of ${t.title}`} value={st} onChange={(e) => void save(t.id, e.target.value as ForgeTopicStatus)} className="cp-topic-status">
+                            <option value="not-started">Not started</option>
+                            <option value="in-progress">In progress</option>
+                            <option value="completed">Done</option>
+                          </Dropdown>
                         )}
                       </li>
                     )

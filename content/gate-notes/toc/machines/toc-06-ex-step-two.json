@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Two more each time",
+  "hint": "Try an even number of a’s: S is left with nothing to do.",
+  "rules": [
+    "S → aaS | a"
+  ],
+  "tries": [
+    "aaaaa",
+    "aaa",
+    "aaaa"
+  ]
+}

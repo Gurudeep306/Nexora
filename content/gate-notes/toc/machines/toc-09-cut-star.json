@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "cut",
+  "title": "How far can the word be cut?",
+  "hint": "A place is good when the word up to there is made of pieces of A.",
+  "a": ["ab", "aba"],
+  "tries": ["abaab", "abba"]
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "lexer/order",
+  "title": "Two rules, one text",
+  "hint": "Change which rule is listed first, and try if and iffy.",
+  "data": {
+    "rules": [
+      {
+        "name": "if",
+        "pattern": "if"
+      },
+      {
+        "name": "id",
+        "pattern": "letter(letter|digit)*"
+      }
+    ],
+    "tries": [
+      "if",
+      "iffy",
+      "i"
+    ]
+  }
+}

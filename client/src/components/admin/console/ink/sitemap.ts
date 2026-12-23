@@ -49,7 +49,7 @@ export const AREAS: { title: string; ids: string[] }[] = [
   { title: 'Community', ids: ['social', 'live', 'explain', 'profiles'] },
   { title: 'Your space', ids: ['hub', 'explore', 'inbox', 'analytics', 'achievements', 'bookmarks', 'ai_tutor', 'voice', 'settings'] },
   { title: 'Outside the app', ids: ['landing', 'download', 'auth'] },
-  { title: 'Admin', ids: ['admin', 'staff_pages'] },
+  { title: 'Admin', ids: ['admin'] },
 ]
 
 /** How open a mode is: a part inside another can't be more open than it. */

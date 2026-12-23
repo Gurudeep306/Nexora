@@ -49,6 +49,7 @@
     "cheerio": "^1.0.0-rc.12",
     "compression": "^1.8.2",
     "cors": "^2.8.5",
+    "domutils": "file:vendor/domutils",
     "dotenv": "^17.4.1",
     "express": "^4.22.3",
     "express-rate-limit": "^8.7.6",
@@ -84,6 +85,13 @@
     "ajv": "8.20.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "simple-icons": "16.41.0",
     "sqlite3": "^6.0.1"
+  },
+  "overrides": {
+    "domutils": "$domutils",
+    "parse5": "^8.1.1",
+    "parse5-htmlparser2-tree-adapter": "^8.0.2",
+    "parse5-parser-stream": "^8.1.1"
   }
 }

@@ -96,18 +96,18 @@
     {
       "id": "cse-2012-cs-9",
       "field": "needsReview",
-      "before": false,
-      "after": true,
-      "reason": "Stored key B ignores the endpoint minimum.",
-      "source": "GATE 2012 CS question paper (booklet A)"
+      "before": true,
+      "after": false,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
     },
     {
       "id": "cse-2012-cs-9",
       "field": "reviewNote",
-      "before": null,
-      "after": "Stored key B (one minimum at 3π/2). On the closed interval [π/4, 7π/4], sin x is increasing at x = π/4 (cos(π/4) > 0), so π/4 is a local (endpoint) minimum as well; the solution proves D (two, at π/4 and 3π/2), which is the widely reported GATE 2012 answer. Needs confirmation against the official key before changing the answer.",
-      "reason": "Explain the disagreement.",
-      "source": "GATE 2012 CS question paper (booklet A)"
+      "before": "Stored key B (one minimum at 3π/2). On the closed interval [π/4, 7π/4], sin x is increasing at x = π/4 (cos(π/4) > 0), so π/4 is a local (endpoint) minimum as well; the solution proves D (two, at π/4 and 3π/2), which is the widely reported GATE 2012 answer. Needs confirmation against the official key before changing the answer.",
+      "after": null,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
     },
     {
       "id": "cse-2012-cs-22",
@@ -235,6 +235,160 @@
       "after": "verbal",
       "reason": "Inference from a passage is verbal reasoning, not quantitative",
       "source": "GATE 2012 CS question paper (PDF)"
+    },
+    {
+      "id": "cse-2012-cs-9",
+      "field": "answer",
+      "before": "B",
+      "after": "D",
+      "reason": "Official key: D (booklet code A)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-15",
+      "field": "answer",
+      "before": "B",
+      "after": "C",
+      "reason": "Official key: C (booklet code A). Standard SQL supports B; the solution explains both",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-15",
+      "field": "needsReview",
+      "before": false,
+      "after": true,
+      "reason": "The official key and standard SQL disagree",
+      "source": "ISO SQL: HAVING without GROUP BY; official key https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-15",
+      "field": "reviewNote",
+      "before": null,
+      "after": "The official GATE 2012 key is C (Q and R), and it is kept. In standard SQL the correct pair is P and S (option B): HAVING without GROUP BY treats the whole table as one group, and grouped columns need not be selected.",
+      "reason": "Explains the kept key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-3",
+      "field": "answer",
+      "before": "C",
+      "after": "MTA",
+      "reason": "Official key: marks to all (booklet code A)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-29",
+      "field": "answer",
+      "before": "D",
+      "after": "MTA",
+      "reason": "Official key: marks to all (booklet code A)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-29",
+      "field": "needsReview",
+      "before": true,
+      "after": false,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-29",
+      "field": "reviewNote",
+      "before": "Answer depends on edge case (one-edge tree); many solutions give B, official key not verified.",
+      "after": null,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-38",
+      "field": "answer",
+      "before": "C",
+      "after": "MTA",
+      "reason": "Official key: marks to all (booklet code A)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-38",
+      "field": "needsReview",
+      "before": true,
+      "after": false,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-38",
+      "field": "reviewNote",
+      "before": "Strict undirected count is 45 (not an option); 90 counts directed cycles and is the option matching the official key as far as I recall.",
+      "after": null,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-39",
+      "field": "answer",
+      "before": "B",
+      "after": "MTA",
+      "reason": "Official key: marks to all (booklet code A)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-45",
+      "field": "answer",
+      "before": "C",
+      "after": "MTA",
+      "reason": "Official key: marks to all (booklet code A)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-ga-60",
+      "field": "answer",
+      "before": "A",
+      "after": "MTA",
+      "reason": "Official key: marks to all (booklet code A)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-53",
+      "field": "options",
+      "before": [
+        {
+          "l": "A",
+          "t": "E1: S → aAbB, A → S\nE2: S → bAaB, B → S\nE3: B → S"
+        },
+        {
+          "l": "B",
+          "t": "E1: S → aAbB, S → ε\nE2: S → bAaB, S → ε\nE3: S → ε"
+        },
+        {
+          "l": "C",
+          "t": "E1: S → aAbB, S → ε\nE2: S → bAaB, S → ε\nE3: B → S"
+        },
+        {
+          "l": "D",
+          "t": "E1: A → S, S → ε\nE2: B → S, S → ε\nE3: B → S"
+        }
+      ],
+      "after": [
+        {
+          "l": "A",
+          "t": "E1: S → aAbB, A → S\n\nE2: S → bAaB, B → S\n\nE3: B → S"
+        },
+        {
+          "l": "B",
+          "t": "E1: S → aAbB, S → ε\n\nE2: S → bAaB, S → ε\n\nE3: S → ε"
+        },
+        {
+          "l": "C",
+          "t": "E1: S → aAbB, S → ε\n\nE2: S → bAaB, S → ε\n\nE3: B → S"
+        },
+        {
+          "l": "D",
+          "t": "E1: A → S, S → ε\n\nE2: B → S, S → ε\n\nE3: B → S"
+        }
+      ],
+      "reason": "Single line breaks are joined when shown, so E1, E2 and E3 ran together; each is now its own line. The words are unchanged.",
+      "source": "rendering, GATE 2012 paper Q53"
     }
   ]
 }

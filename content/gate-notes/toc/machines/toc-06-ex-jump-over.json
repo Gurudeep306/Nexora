@@ -1,0 +1,20 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Pairs, then extra c’s, then b’s",
+  "hint": "From the outside in: three jobs, three variables.",
+  "rules": [
+    "S → aSc | T",
+    "T → Tc | B",
+    "B → bB | ε"
+  ],
+  "means": {
+    "S → aSc": "One a with its c.",
+    "T → Tc": "A c without an a."
+  },
+  "tries": [
+    "abbccc",
+    "bcc",
+    "aabc"
+  ]
+}

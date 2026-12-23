@@ -1,5 +1,6 @@
 import type { IconOrBrand } from '@/components/icon/names'
 import { apiUrl } from '@/lib/api'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 export interface NavItem {
   to: string
@@ -32,7 +33,7 @@ export const NAV_SECTIONS: NavSection[] = [
     title: 'Grow',
     items: [
       { to: '/courses', label: 'Courses', icon: 'learn' },
-      { to: '/engineering', label: 'How Software Works', icon: 'route' },
+      ...(HUB_OPEN ? [{ to: '/engineering', label: 'How Software Works', icon: 'route' as const }] : []),
       { to: '/gate', label: 'GATE', icon: 'gate' },
       { to: '/courses?view=ranks', label: 'Ranks', icon: 'nexus' },
       { to: '/analytics', label: 'Analytics', icon: 'analytics' },

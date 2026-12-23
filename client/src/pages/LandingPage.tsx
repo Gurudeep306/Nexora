@@ -4,11 +4,13 @@
   finish. Nexora Ink is the only look (phase 13b): the page is
   pages/landing/LandingInk.tsx, loaded as its own chunk.
 */
-import { lazy, Suspense } from 'react'
+import { BootScreen } from '@/components/page/BootScreen'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { OAUTH_KEY, useAuth } from '@/context/AuthContext'
 
-const LandingInk = lazy(() => import('@/pages/landing/LandingInk'))
+const LandingInk = pageLazy(() => import('@/pages/landing/LandingInk'), { withParent: true })
 
 export default function LandingPage() {
   const { user, loading, oauthPending } = useAuth()
@@ -24,7 +26,7 @@ export default function LandingPage() {
   }
   if (!preview && (oauthPending || oauthReturn)) return <Navigate to="/auth" replace />
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<BootScreen />}>
       <LandingInk />
     </Suspense>
   )

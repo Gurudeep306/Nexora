@@ -26,6 +26,7 @@ import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexTemplate } from '@/components/page/templates'
 import { ReadingLine } from '@/components/learn-kit'
 import { AreaTile, Section, StatCard } from '@/components/ink/premium'
+import { SubjectArt, hueFor } from '@/components/ink/SubjectArt'
 import { Icon } from '@/components/icon/Icon'
 import type { AreaHue } from '@/components/ink/areas'
 import type { PlatformContest } from '@/components/contests/types'
@@ -65,6 +66,7 @@ import { activeLine, dateLine, daysToExam, dayKey, headline, lastWeekSum, LAUNCH
 import { WeekGrid } from './WeekGrid'
 import { HomeSkeleton } from './HomeSkeleton'
 import './home.css'
+import { HUB_OPEN } from '@/pages/engineering/release'
 
 type Stats = StatsResponse & { fetchedAt?: number }
 type LiveRoom = { code: string; title: string; kind?: 'room' | 'lecture'; people?: number }
@@ -79,12 +81,12 @@ const TODAY_LOOK: Record<TodayRow['id'], { area: AreaHue; icon: LucideIcon }> = 
 
 /** Staff only: the admin console's main places, one tap each (owner, 2026-12-19: "give me proper options for admin"). */
 const ADMIN_LINKS: { to: string; title: string; line: string; icon: LucideIcon; owner?: boolean }[] = [
-  { to: '/admin', title: 'Dashboard', line: 'Members and what needs you', icon: LayoutDashboard },
+  { to: '/admin', title: 'Dashboard', line: 'Members and to-dos', icon: LayoutDashboard },
   { to: '/admin/users', title: 'Users', line: 'Roles, bans, reset links', icon: Users },
   { to: '/admin/moderation', title: 'Moderation', line: 'Reports to review', icon: Flag },
   { to: '/admin/announcements', title: 'Announcements', line: 'A note to everyone', icon: Megaphone },
   { to: '/admin/site', title: 'Site settings', line: 'Features, email, access', icon: Settings, owner: true },
-  { to: '/admin/sitemap', title: 'Site map', line: 'Pages and who sees them', icon: MapIcon, owner: true },
+  { to: '/admin/sitemap', title: 'Site map', line: 'Who sees each page', icon: MapIcon, owner: true },
   { to: '/admin/system', title: 'Server health', line: 'Uptime and errors', icon: Activity },
   { to: '/admin/audit', title: 'Audit log', line: 'Every staff action', icon: ScrollText },
 ]
@@ -256,7 +258,7 @@ export default function InkHome() {
             area="progress"
             to="/profile"
           />
-          <StatCard label="Problems solved" value={stats?.solved ?? 0} note="per week, last 8 weeks" trend={solvedWeeks} trendLabel={`Problems solved per week, last 8 weeks: ${solvedWeeks.join(', ')}`} icon={Code} area="practice" to="/submissions" />
+          <StatCard label="Problems solved" value={stats?.solved ?? 0} note="per week" trend={solvedWeeks} trendLabel={`Problems solved per week, last 8 weeks: ${solvedWeeks.join(', ')}`} icon={Code} area="practice" to="/submissions" />
           <StatCard label="Lesson pages read" value={weekPages} note="this week" trend={pagesWeeks} trendLabel={`Lesson pages read per week, last 8 weeks: ${pagesWeeks.join(', ')}`} icon={BookOpen} area="learn" to="/courses" />
         </div>
       </section>
@@ -265,14 +267,20 @@ export default function InkHome() {
         <section aria-labelledby="home-continue-h" className="home-continue-wrap" data-area="learn">
           <div className="pm-card home-continue">
             <div className="home-continue-top">
-              <AreaTile icon={BookOpen} area="learn" />
+              {/* The subject's own picture when there is one to continue (or DSA to start); else the area's tile. */}
+              {cont?.subjectId || (!cont && first) ? (
+                <SubjectArt id={cont?.subjectId ?? 'dsa'} hue={hueFor(cont?.stream ?? 'core-cs')} size={40} className="home-art" />
+              ) : (
+                <AreaTile icon={BookOpen} area="learn" />
+              )}
               <h2 id="home-continue-h" className="home-h2">
                 {cont ? 'Continue learning' : 'Start here'}
               </h2>
               {target && (
-                <kbd className="home-kbd" aria-label="Press c to continue">
-                  c
-                </kbd>
+                <span className="home-kbd" aria-label="Press C to continue">
+                  <kbd>C</kbd>
+                  <span aria-hidden="true">to continue</span>
+                </span>
               )}
             </div>
             {cont ? (
@@ -357,7 +365,7 @@ export default function InkHome() {
 
       <Section id="home-all" title="Everything on NexoraGuru" line="Every part of the site, one tap away." action={<Link to="/explore" className="home-link">All features →</Link>}>
         <ul className="pm-grid home-launch" data-cols="4">
-          {LAUNCH.map((t) => (
+          {LAUNCH.filter((t) => HUB_OPEN || t.id !== 'engineering').map((t) => (
             <li key={t.id}>
               <Link to={t.to} className="pm-card home-tile" data-area={t.area}>
                 <AreaTile icon={LAUNCH_ICON[t.id] ?? Compass} area={t.area} />

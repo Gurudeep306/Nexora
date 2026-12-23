@@ -1,0 +1,41 @@
+{
+  "title": "Three states against four",
+  "hint": "Press Find a difference: here three symbols are enough.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aaa",
+    "aabaa"
+  ],
+  "compare": {
+    "left": {
+      "name": "Number of a’s divisible by 3",
+      "family": {
+        "kind": "count",
+        "of": "a",
+        "op": "mod",
+        "n": 3,
+        "r": 0,
+        "alphabet": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "right": {
+      "name": "Number of a’s divisible by 4",
+      "family": {
+        "kind": "count",
+        "of": "a",
+        "op": "mod",
+        "n": 4,
+        "r": 0,
+        "alphabet": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  }
+}

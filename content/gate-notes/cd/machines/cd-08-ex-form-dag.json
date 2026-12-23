@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "code/forms",
+ "title": "The tree and the DAG of one expression",
+ "hint": "Compare the number of nodes in Tree and in DAG.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "a * b + a * b",
+   "a + a * b"
+  ],
+  "form": "dag"
+ }
+}

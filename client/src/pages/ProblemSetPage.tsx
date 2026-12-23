@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { Suspense, useMemo, useState } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { useInk } from '@/lib/ink'
 import { IndexTemplate as InkIndexTemplate } from '@/components/page/templates'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -397,7 +398,7 @@ function AddProblemsDialog({ setId, series, have, onClose, onAdded }: { setId: s
   )
 }
 
-const ProblemSetInk = lazy(() => import('./problems/ProblemSetInk'))
+const ProblemSetInk = pageLazy(() => import('./problems/ProblemSetInk'), { withParent: true })
 
 /** One problem set: Nexora Ink (04 §2.2) or today's look, by the site switch. */
 export default function ProblemSetPage() {

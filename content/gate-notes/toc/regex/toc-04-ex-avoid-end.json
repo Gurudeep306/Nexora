@@ -1,0 +1,62 @@
+{
+  "title": "No dead state after the swap",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Not ab at the end",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "N",
+            "at": [
+              0.4,
+              0
+            ]
+          },
+          {
+            "id": "A",
+            "at": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              1.4,
+              0.7
+            ]
+          }
+        ],
+        "start": "N",
+        "accept": [
+          "N",
+          "A"
+        ],
+        "delta": {
+          "N": {
+            "a": "A",
+            "b": "N"
+          },
+          "A": {
+            "a": "A",
+            "b": "B"
+          },
+          "B": {
+            "a": "A",
+            "b": "N"
+          }
+        }
+      },
+      "order": [
+        "B",
+        "A",
+        "N"
+      ]
+    }
+  ]
+}

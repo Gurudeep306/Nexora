@@ -1,0 +1,12 @@
+{
+  "title": "Pieces of one kind",
+  "hint": "Add a second piece and try aab again.",
+  "kind": "cut",
+  "pieces": [
+    "ab"
+  ],
+  "tries": [
+    "abab",
+    "aab"
+  ]
+}

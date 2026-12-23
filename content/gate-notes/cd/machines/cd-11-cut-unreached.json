@@ -1,0 +1,18 @@
+{
+ "kind": "compiler",
+ "view": "blocks/cut",
+ "title": "A line nobody reaches",
+ "data": {
+  "tries": [
+   {
+    "name": "After a goto",
+    "lines": [
+     "x = 1",
+     "goto 4",
+     "x = 2",
+     "print x"
+    ]
+   }
+  ]
+ }
+}

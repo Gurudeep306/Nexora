@@ -1,6 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAgentPageContext } from '@/context/AgentContext'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import { topicBase } from '../content/courses'
 import { useTopic } from './useTopic'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -9,7 +11,7 @@ import { PageSkeleton } from '@/components/page/Skeletons'
 import './learn-ink.css'
 
 // The lesson through the one reader frame (03-learn §E), in its own chunk.
-const InkTopicReader = lazy(() => import('./InkTopicReader'))
+const InkTopicReader = pageLazy(() => import('./InkTopicReader'), { withParent: true })
 
 /**
  * A topic, read page by page, in the one reader frame: the lesson list, the
@@ -29,6 +31,9 @@ export default function TopicPage() {
   )
 
   const base = topicBase(topicId ?? '')
+  // The trail names the topic and the page ("Your first Python… › Python as a calculator"), not the
+  // address ("F python › Values").
+  useCrumbs(topic && page ? [{ label: topic.title, to: base }, { label: page.title }] : null)
   if (!entry) return <Navigate to="/courses" replace />
   if (!entry.load) return <BeingWritten title={entry.title} blurb={entry.blurb} back={base} />
   if (error) return <ErrorRow message={`Couldn't open this chapter: ${error}`} onRetry={() => window.location.reload()} className="lbi-page" />

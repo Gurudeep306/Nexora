@@ -1,0 +1,161 @@
+{
+ "title": "Length exactly 1 or 3",
+ "hint": "A state’s name is the length so far.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "a",
+  "ab",
+  "aba"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "0",
+  "accept": [
+   "1",
+   "3"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "length 0"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.2,
+     0
+    ],
+    "means": "length 1"
+   },
+   {
+    "id": "2",
+    "at": [
+     2.4,
+     0
+    ],
+    "means": "length 2"
+   },
+   {
+    "id": "3",
+    "at": [
+     3.6,
+     0
+    ],
+    "means": "length 3"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     4.8,
+     0
+    ],
+    "means": "length 4 or more",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "0": {
+    "a": "1",
+    "b": "1"
+   },
+   "1": {
+    "a": "2",
+    "b": "2"
+   },
+   "2": {
+    "a": "3",
+    "b": "3"
+   },
+   "3": {
+    "a": "x",
+    "b": "x"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "One path for both lengths",
+   "text": "Every string walks the same way, so the shorter length lies on the path of the longer one.",
+   "states": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "arcs": [
+    [
+     "0",
+     "a"
+    ],
+    [
+     "0",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "1",
+     "b"
+    ],
+    [
+     "2",
+     "a"
+    ],
+    [
+     "2",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Too long",
+   "text": "After 3 nothing can be accepted.",
+   "states": [
+    "x"
+   ],
+   "arcs": [
+    [
+     "3",
+     "a"
+    ],
+    [
+     "3",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Two double rings",
+   "text": "Accept at 1 and at 3. The count is the one for “exactly 3”: 3 + 2 = 5.",
+   "accept": [
+    "1",
+    "3"
+   ]
+  }
+ ]
+}

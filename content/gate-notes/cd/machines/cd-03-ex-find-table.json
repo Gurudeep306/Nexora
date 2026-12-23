@@ -1,0 +1,41 @@
+{
+  "kind": "compiler",
+  "view": "repair/evaluate",
+  "title": "Four tables, one line",
+  "data": {
+    "tables": [
+      {
+        "name": "I",
+        "table": [
+          "* left",
+          "- left"
+        ]
+      },
+      {
+        "name": "II",
+        "table": [
+          "* left",
+          "- right"
+        ]
+      },
+      {
+        "name": "III",
+        "table": [
+          "- left",
+          "* left"
+        ]
+      },
+      {
+        "name": "IV",
+        "table": [
+          "- right",
+          "* left"
+        ]
+      }
+    ],
+    "tries": [
+      "9 - 4 - 1 * 2"
+    ],
+    "tree": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "decide",
+  "title": "Be the judge H",
+  "ask": "Three machines run on their own code. Say halts or loops for each, then press Check.",
+  "make": "judge"
+}

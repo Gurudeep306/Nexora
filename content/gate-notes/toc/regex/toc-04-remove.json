@@ -1,0 +1,118 @@
+{
+  "title": "Remove the states one at a time",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "One accepting state",
+      "machine": {
+        "alphabet": [
+          "0",
+          "1"
+        ],
+        "states": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              3,
+              0
+            ]
+          }
+        ],
+        "start": "A",
+        "accept": [
+          "C"
+        ],
+        "delta": {
+          "A": {
+            "0": "A",
+            "1": "B"
+          },
+          "B": {
+            "0": "C",
+            "1": "B"
+          },
+          "C": {
+            "0": "A",
+            "1": "B"
+          }
+        }
+      },
+      "order": [
+        "C",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "Two, and a dead state",
+      "machine": {
+        "alphabet": [
+          "0",
+          "1"
+        ],
+        "states": [
+          {
+            "id": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              3,
+              0
+            ],
+            "dead": true
+          }
+        ],
+        "start": "A",
+        "accept": [
+          "A",
+          "B"
+        ],
+        "delta": {
+          "A": {
+            "0": "A",
+            "1": "B"
+          },
+          "B": {
+            "0": "A",
+            "1": "D"
+          },
+          "D": {
+            "0": "D",
+            "1": "D"
+          }
+        }
+      },
+      "order": [
+        "B",
+        "A"
+      ]
+    }
+  ],
+  "hint": "For every way in and every way out: in, loop star, out."
+}

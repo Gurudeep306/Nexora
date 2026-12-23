@@ -10,12 +10,16 @@
       ],
       "steps": [
         {
-          "title": "Find the rule",
-          "body": "R→U, O→R, A→D, D→G: every letter moves **+3** places in the alphabet."
+          "title": "Compare the letters",
+          "body": "R → U, O → R, A → D, D → G. Every letter moves $3$ places forward."
         },
         {
-          "title": "Apply it to SWAN",
-          "body": "S+3 = V, W+3 = Z, A+3 = D, N+3 = Q, so SWAN → **VZDQ**."
+          "title": "Apply the same shift",
+          "body": "S → V, W → Z, A → D, N → Q."
+        },
+        {
+          "title": "Answer",
+          "body": "SWAN becomes **VZDQ**, option (B)."
         }
       ],
       "answer": {
@@ -112,12 +116,16 @@
       ],
       "steps": [
         {
-          "title": "Read the logic",
-          "body": "Students focused only on the syllabus close their minds to things **unrelated** to exam requirements."
+          "title": "Read the sentence",
+          "body": "The students care only about the exam. So they close their minds to things that do **not** belong to it."
         },
         {
-          "title": "Pick the word",
-          "body": "*Extraneous* means \"irrelevant or unrelated to the subject\" and takes the preposition *to*: \"anything **extraneous** to the requirements of the exam\"."
+          "title": "Test the words",
+          "body": "\"extraneous to\" means not belonging to the subject: it fits. \"related\" and \"useful\" say the opposite. \"outside\" is not used with \"to\" in this way."
+        },
+        {
+          "title": "Answer",
+          "body": "extraneous: option (B)."
         }
       ],
       "answer": {
@@ -213,12 +221,16 @@
       ],
       "steps": [
         {
-          "title": "Slope",
-          "body": "$$m=\\frac{39-29}{3-(-2)}=\\frac{10}{5}=2$$"
+          "title": "Find the slope",
+          "body": "A linear function changes by the same amount for every unit of $x$: $$m = \\frac{39 - 29}{3 - (-2)} = \\frac{10}{5} = 2$$"
         },
         {
-          "title": "Extend to x = 5",
-          "body": "$$f(5)=f(3)+m(5-3)=39+2\\times 2=43$$"
+          "title": "Move from x = 3 to x = 5",
+          "body": "That is $2$ units, so $f$ grows by $2 \\times 2 = 4$: $$f(5) = 39 + 4 = 43$$"
+        },
+        {
+          "title": "Check with the equation of the line",
+          "body": "$f(x) = 2x + 33$ gives $f(-2) = 29$, $f(3) = 39$ and $f(5) = 43$, option (C)."
         }
       ],
       "answer": {
@@ -260,12 +272,16 @@
       ],
       "steps": [
         {
-          "title": "Read the claim",
-          "body": "\"Alexander turned towards India **since** he had conquered Persia\" states that conquering Persia was the cause/precondition of turning to India."
+          "title": "What \"since\" says here",
+          "body": "Conquering Persia was the reason why he turned to India."
         },
         {
-          "title": "Infer only what is stated",
-          "body": "If Persia was the reason, then had he not conquered Persia he would not have turned to India: option **A**. B, C and D add facts (ambition, army control, kingdom borders) that the sentence never mentions."
+          "title": "What follows",
+          "body": "Without this reason he would not have turned to India: option (A)."
+        },
+        {
+          "title": "The others",
+          "body": "His ambition (B), his control of the army (C) and the borders (D) are not mentioned in the sentence."
         }
       ],
       "answer": {
@@ -308,12 +324,20 @@
       "given": "| Condition | Meaning |\n|---|---|\n| C1 | S has a portfolio ⇒ U has none |\n| C2 | R gets Home, Finance or nothing |\n| C3 | S gets Power or Telecom ⇒ Q gets the other one |\n| C4 | P has a portfolio ⇒ T has one |",
       "steps": [
         {
-          "title": "Eliminate A, C, D",
-          "body": "(A) R-Defense breaks C2. (C) S and U both get portfolios, breaking C1. (D) R-Telecom breaks C2."
+          "title": "Number the conditions",
+          "body": "$1$: if S has a portfolio, U has none. $2$: R takes only Home or Finance. $3$: if S has Power or Telecom, Q has the other. $4$: if P has a portfolio, T has one."
         },
         {
-          "title": "Verify B",
-          "body": "R-Home (C2 ✓); S-Power with Q-Telecom (C3 ✓); U gets nothing (C1 ✓); P-Defense with T-Finance (C4 ✓). **B** is valid."
+          "title": "Remove what breaks a rule",
+          "body": "(A) R has Defense: breaks $2$. (C) S and U both have one: breaks $1$. (D) R has Telecom: breaks $2$."
+        },
+        {
+          "title": "Check (B)",
+          "body": "R has Home. S has Power and Q has Telecom. U has none. P has Defense and T has Finance. All four conditions hold."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -408,12 +432,24 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "- (i) False: \"success at the highest level will continue to elude him\" — he is **not yet** successful.\n- (ii) Valid: lack of temperament is why he is unlikely to reach the highest order; critics say he must address it.\n- (iii) Valid: \"throwing away his wicket ... after working hard to lay a strong foundation\" = failing to convert good starts.\n- (iv) False: he already has all the technical skills; the problem is temperament."
+          "title": "(i)",
+          "body": "\"Success at the highest level will continue to elude him\": he has **not** reached it. False."
         },
         {
-          "title": "Combine",
-          "body": "Valid statements: (ii) and (iii) → option **B**."
+          "title": "(ii)",
+          "body": "The lack of temperament is the reason why he is unlikely to get to the top. True."
+        },
+        {
+          "title": "(iii)",
+          "body": "He works hard for a good start and then throws his wicket away. So he does not make use of good starts. True."
+        },
+        {
+          "title": "(iv)",
+          "body": "He has all the technical skills. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(ii) and (iii): option (B)."
         }
       ],
       "answer": {
@@ -456,12 +492,16 @@
       "given": "| Year | 2000 | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 |\n|---|---|---|---|---|---|---|---|---|\n| Exports | 50 | 60 | 70 | 60 | 70 | 70 | 100 | 110 |\n| Imports | 40 | 50 | 60 | 70 | 80 | 90 | 120 | 120 |",
       "steps": [
         {
-          "title": "Year-on-year increases",
-          "body": "| Year | Exports % | Imports % | Sum % |\n|---|---|---|---|\n| 2001 | 10/50 = 20.0 | 10/40 = 25.0 | 45.0 |\n| 2002 | 10/60 = 16.7 | 10/50 = 20.0 | 36.7 |\n| 2003 | −10/70 = −14.3 | 10/60 = 16.7 | 2.4 |\n| 2004 | 10/60 = 16.7 | 10/70 = 14.3 | 31.0 |\n| 2005 | 0/70 = 0 | 10/80 = 12.5 | 12.5 |\n| 2006 | 30/70 = 42.9 | 30/90 = 33.3 | **76.2** |\n| 2007 | 10/100 = 10.0 | 0/120 = 0 | 10.0 |"
+          "title": "How to count",
+          "body": "For each year: the increase divided by the value of the year **before**, once for exports and once for imports, then the sum."
         },
         {
-          "title": "Pick the maximum",
-          "body": "The largest combined increase is in **2006** (about 76.2%)."
+          "title": "The years",
+          "body": "- 2001: $20.0 + 25.0 = 45.0$\n- 2002: $16.7 + 20.0 = 36.7$\n- 2003: $-14.3 + 16.7 = 2.4$\n- 2004: $16.7 + 14.3 = 31.0$\n- 2005: $0 + 12.5 = 12.5$\n- 2006: $\\frac{30}{70} + \\frac{30}{90}$, or $42.9 + 33.3 = 76.2$\n- 2007: $10.0 + 0 = 10.0$"
+        },
+        {
+          "title": "Answer",
+          "body": "**2006**. In the picture this is also where both bars jump the most."
         }
       ],
       "answer": {
@@ -481,12 +521,20 @@
       ],
       "steps": [
         {
-          "title": "Running vs Ready",
-          "body": "With $n$ CPUs at most $n$ processes are **Running**. A Ready process is one waiting for a CPU; the ready queue has no limit tied to $n$."
+          "title": "Two different states",
+          "body": "A **running** process has a CPU. A **ready** process could run but has no CPU yet."
         },
         {
-          "title": "Conclusion",
-          "body": "The maximum number of Ready processes is limited only by memory/OS tables, so it is **independent of $n$**."
+          "title": "What n limits",
+          "body": "At most $n$ processes can be running."
+        },
+        {
+          "title": "The ready queue",
+          "body": "Any number of processes may wait, as many as the memory allows."
+        },
+        {
+          "title": "Answer",
+          "body": "Independent of $n$: option (D)."
         }
       ],
       "answer": {
@@ -587,12 +635,24 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the condition",
-          "body": "`P1.capacity >= ALL (SELECT P2.capacity FROM Cinema P2)` keeps a row only if its capacity is at least every capacity, i.e. equal to the maximum. Ties are all returned."
+          "title": "What we need",
+          "body": "The capacity must be at least as large as **every** capacity in the table."
         },
         {
-          "title": "Why the others fail",
-          "body": "- `>= ANY` is true for every row (each row is ≥ the minimum, or at least itself).\n- `> ALL (SELECT max(...))` needs capacity strictly greater than the max: no row qualifies.\n- `> ANY (SELECT max(...))` is the same as `> max`: again empty."
+          "title": "(A)",
+          "body": "`>= ALL` says exactly this. If two theaters share the maximum, both are found."
+        },
+        {
+          "title": "(B)",
+          "body": "`>= ANY`: at least as large as some capacity. This is true for every row, because each is as large as itself."
+        },
+        {
+          "title": "(C) and (D)",
+          "body": "Greater than the maximum: no row can be."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -688,12 +748,16 @@
       ],
       "steps": [
         {
-          "title": "Reduce to counts",
-          "body": "Let $a,b,c$ be the number of 1s, 2s, 3s. The digits in non-decreasing order are then fixed, so we need the number of solutions of $a+b+c=4$, $a,b,c\\ge0$."
+          "title": "Turn the numbers into counts",
+          "body": "Once we know how many 1s, 2s and 3s are used, the non-decreasing order is fixed. So count the choices of $a + b + c = 4$ with $a, b, c \\ge 0$."
         },
         {
           "title": "Stars and bars",
-          "body": "$$\\binom{4+3-1}{3-1}=\\binom{6}{2}=15$$"
+          "body": "$$\\binom{4 + 3 - 1}{3 - 1} = \\binom62 = 15$$"
+        },
+        {
+          "title": "Check by listing",
+          "body": "One digit only: $3$. Two different digits: $3$ pairs with $3$ splits each, $9$. All three digits: $3$. Total $15$."
         }
       ],
       "answer": {
@@ -715,12 +779,20 @@
       ],
       "steps": [
         {
-          "title": "Transmission time of the minimum frame",
-          "body": "$$T=\\frac{1250\\times 8\\text{ bits}}{10^8\\text{ bps}}=\\frac{10^4}{10^8}=10^{-4}\\text{ s}$$"
+          "title": "Rule for CSMA/CD",
+          "body": "The smallest frame must take at least as long to send as a signal takes to go to the far end and back."
         },
         {
-          "title": "Equate to round-trip time",
-          "body": "$$T=\\frac{2d}{v}\\Rightarrow v=\\frac{2\\times 1\\text{ km}}{10^{-4}\\text{ s}}=20000\\text{ km/s}$$"
+          "title": "Time to send the frame",
+          "body": "$1250 \\times 8 = 10^4$ bits at $10^8$ bps take $10^{-4}$ s."
+        },
+        {
+          "title": "Round trip",
+          "body": "It covers $2$ km in $10^{-4}$ s."
+        },
+        {
+          "title": "Speed",
+          "body": "$\\dfrac{2}{10^{-4}} = 20000$ km/s, option (D). Forgetting the return trip gives $10000$."
         }
       ],
       "answer": {
@@ -889,12 +961,16 @@
       ],
       "steps": [
         {
-          "title": "What is needed",
-          "body": "W1 is opened locally, so relative links like `2.html` would resolve against the local folder. We need every relative URL resolved against `http://www.yourname.com/`."
+          "title": "The problem",
+          "body": "W1 now lies on the local machine. A link like `2.html` would be looked for there, but the file is on the server."
         },
         {
-          "title": "The base element",
-          "body": "`<base href=\"http://www.yourname.com/\">` in the head does exactly this: `2.html` becomes `http://www.yourname.com/2.html`. So the answer is **B**."
+          "title": "The solution",
+          "body": "Tell the browser from where to count relative addresses. The HTML element for this is `base`: with `http://www.yourname.com/` the link `2.html` becomes `http://www.yourname.com/2.html`."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The element `a` only makes a single link, and `base` has no \"range\"."
         }
       ],
       "answer": {
@@ -1160,7 +1236,7 @@
           "reason": "71 = 142 / 2; no division by 2 occurs."
         }
       ],
-      "shortcut": "Convert to infix: (10 + 5) * (60 / 6) − 8 = 15 × 10 − 8 = 142.",
+      "shortcut": "Group it by eye: (10 + 5) · (60 / 6) − 8. The last digit of 150 − 8 is 2, and only 142 ends in 2.\n\n- **Works when:** exactly one option has the right last digit.\n- **Fails when:** two options end in the same digit. With 152 also offered, you need the full value, 142.",
       "verification": "Infix conversion gives the same value 142.",
       "animation": {
         "kind": "stack",
@@ -1404,12 +1480,20 @@
       ],
       "steps": [
         {
-          "title": "Field widths",
-          "body": "Address $= 20$ bits. Offset $= \\log_2 16 = 4$ bits; line $= \\log_2 2^{12} = 12$ bits; tag $= 20 - 12 - 4 = 4$ bits."
+          "title": "Address size",
+          "body": "$2^{20}$ bytes: $20$ bits, or five hex digits."
         },
         {
-          "title": "Read the hex digits",
-          "body": "$(E201F)_{16}$: 5 hex digits = 20 bits, one digit per 4 bits.\n\n| Tag (4) | Line (12) | Offset (4) |\n|---|---|---|\n| E | 201 | F |"
+          "title": "Split",
+          "body": "The offset has $4$ bits (block of $16$). The line has $12$ bits ($2^{12}$ lines). The tag has the other $4$ bits."
+        },
+        {
+          "title": "Read the digits",
+          "body": "Each hex digit is $4$ bits. In $E201F$ the tag is $E$, the line is $201$ and the offset is $F$."
+        },
+        {
+          "title": "Answer",
+          "body": "$E$, $201$: option (A)."
         }
       ],
       "answer": {
@@ -1454,12 +1538,24 @@
       ],
       "steps": [
         {
+          "title": "What to solve",
+          "body": "An eigenvector $v$ for the eigenvalue $1$ satisfies $(A - I)v = 0$."
+        },
+        {
           "title": "Form A − I",
           "body": "$$A - I = \\begin{bmatrix}0&-1&2\\\\0&0&0\\\\1&2&0\\end{bmatrix}$$"
         },
         {
           "title": "Solve",
-          "body": "Row 1: $-y + 2z = 0 \\Rightarrow y = 2z$.\n\nRow 3: $x + 2y = 0 \\Rightarrow x = -2y = -4z$.\n\nWith $z = 1$: $v = (-4, 2, 1)$, so eigenvectors are $\\alpha(-4,2,1)$, $\\alpha \\ne 0$."
+          "body": "Row 1: $-y + 2z = 0$, so $y = 2z$. Row 3: $x + 2y = 0$, so $x = -2y = -4z$."
+        },
+        {
+          "title": "Answer",
+          "body": "With $z = 1$ the vector is $(-4, 2, 1)$, and every non-zero multiple works too: option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$A v$: $-4 - 2 + 2 = -4$, then $2$, then $-4 + 4 + 1 = 1$. We get $v$ back."
         }
       ],
       "answer": {
@@ -1505,12 +1601,16 @@
       ],
       "steps": [
         {
-          "title": "Power ordering",
-          "body": "Grammars handled: SLR ⊂ LALR ⊂ canonical LR(1)."
+          "title": "Order by power",
+          "body": "Every SLR grammar is LALR, and every LALR grammar is canonical LR(1). So canonical LR handles the most grammars."
         },
         {
-          "title": "Ease of implementation",
-          "body": "SLR is easiest (LR(0) automaton + FOLLOW); canonical LR is the most powerful. Pair: (SLR, canonical LR)."
+          "title": "Order by effort",
+          "body": "SLR uses the small LR(0) automaton and FOLLOW sets, so it is the easiest to build. Canonical LR has many more states."
+        },
+        {
+          "title": "Answer",
+          "body": "Easiest, then most powerful: SLR, canonical LR. Option (C)."
         }
       ],
       "answer": {
@@ -1545,7 +1645,8 @@
       "pitfalls": [
         "Confusing \"most practical\" (LALR, used by yacc) with \"most powerful\"."
       ],
-      "verification": "Standard hierarchy SLR(1) ⊂ LALR(1) ⊂ LR(1)."
+      "verification": "Standard hierarchy SLR(1) ⊂ LALR(1) ⊂ LR(1).",
+      "shortcut": "Easy and powerful sit at the two ends of one line: SLR, LALR, canonical LR. The easiest is the first and the most powerful is the last: option C.\n\n- **Works when:** the question asks for the ends of the line.\n- **Fails when:** it asks which is used most in practice. That is LALR, the middle: small tables, nearly all the power."
     },
     "cse-2015-3-cs-17": {
       "approach": "Load factor is elements per slot: $\\alpha = n/m$.",
@@ -1555,12 +1656,16 @@
       ],
       "steps": [
         {
-          "title": "Apply the formula",
-          "body": "$\\alpha = \\dfrac{n}{m} = \\dfrac{2000}{25} = 80$."
+          "title": "Definition",
+          "body": "The load factor is the average number of elements per slot: $\\alpha = \\frac{n}{m}$, with $n$ elements and $m$ slots."
         },
         {
-          "title": "Interpretation",
-          "body": "With chaining, each slot holds 80 elements on average."
+          "title": "Compute",
+          "body": "$$\\alpha = \\frac{2000}{25} = 80$$"
+        },
+        {
+          "title": "What it tells you",
+          "body": "Since $\\alpha > 1$, the table must use chaining: each slot holds a list of $80$ elements on average."
         }
       ],
       "answer": {
@@ -1622,6 +1727,7 @@
           }
         }
       ],
+      "shortcut": "A complement costs nothing. “Contains 0011” takes $4 + 1 = 5$ states. Swap the accepting states and the count stays 5.\n\n- **Works when:** the machine is a **complete** DFA, dead state included.\n- **Fails when:** a dead state was left out. “Starts with 01” looks like 3 states, but its complement needs 4, because the dead state now accepts.",
       "animation": {
         "kind": "automaton",
         "layout": "row",
@@ -2066,12 +2172,16 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "$X \\to Y$ is trivial $\\iff Y \\subseteq X$ (it holds in every relation)."
+          "title": "What trivial means",
+          "body": "$X \\to Y$ is trivial when $Y$ is a part of $X$. It is then true in every table."
         },
         {
-          "title": "Check",
-          "body": "$\\{P,S\\} \\to \\{S\\}$: $\\{S\\} \\subseteq \\{P,S\\}$ ✓ trivial. The others have RHS attributes ($T$, $Q$) outside the LHS."
+          "title": "Test the options",
+          "body": "(A) $S, T$ are not in $\\{P, R\\}$. (B) $T$ is not in $\\{P, R\\}$. (D) $Q$ is not in $\\{P, S, U\\}$. In (C), $S$ is in $\\{P, S\\}$."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\{P, S\\} \\to \\{S\\}$: option (C)."
         }
       ],
       "answer": {
@@ -2148,12 +2258,20 @@
       ],
       "steps": [
         {
-          "title": "Statement by statement",
-          "body": "I — true: data flows both ways on one connection.\n\nII — false: the SACK option (RFC 2018) exists.\n\nIII — false: TCP does not preserve message boundaries; it is a byte stream."
+          "title": "Statement I",
+          "body": "Both sides can send at the same time on one connection. True."
         },
         {
-          "title": "Conclusion",
-          "body": "I is true while II and III are false, so only statement I is correct."
+          "title": "Statement II",
+          "body": "TCP has an option called SACK, with which the receiver says exactly which pieces arrived. False."
+        },
+        {
+          "title": "III",
+          "body": "TCP sends a stream of **bytes**. It does not keep the borders between messages. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Only I: option (A)."
         }
       ],
       "answer": {
@@ -2199,12 +2317,24 @@
       ],
       "steps": [
         {
-          "title": "Prove D",
-          "body": "$Y' \\setminus X' = Y' \\cap (X')' = Y' \\cap X = X \\cap Y' = X \\setminus Y$. True for all $X, Y$."
+          "title": "(A)",
+          "body": "For $X = \\emptyset$ the sizes are $0$ and $6$. False."
         },
         {
-          "title": "Refute others",
-          "body": "A: $X = \\emptyset$ gives $|X| = 0$, $|X'| = 6$.\n\nB: two disjoint 5-element sets need $5 + 5 = 10 > 6$ elements.\n\nC: fails e.g. for $|X| = 1$ (the conjunction must hold for every pair)."
+          "title": "(B)",
+          "body": "Two sets of $5$ elements with nothing in common need $10$ elements, but $S$ has $6$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "It claims something about **all** $X$ and $Y$, for example that every $X$ has $2$ elements. False."
+        },
+        {
+          "title": "(D)",
+          "body": "$X \\setminus Y$ is what is in $X$ and not in $Y$. $Y' \\setminus X'$ is what is not in $Y$ and not outside $X$. That is the same. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2365,12 +2495,20 @@
       ],
       "steps": [
         {
-          "title": "Derivation",
-          "body": "Nodes $n = n_0 + n_1 + n_2$; edges $n - 1 = n_1 + 2n_2$. Subtracting: $n_0 = n_2 + 1$."
+          "title": "Name the node types",
+          "body": "Let $n_0$, $n_1$, $n_2$ be the numbers of nodes with $0$, $1$ and $2$ children. The total is $n = n_0 + n_1 + n_2$."
+        },
+        {
+          "title": "Count the edges in two ways",
+          "body": "Every node except the root has one edge to its parent: $n - 1$ edges. Every node also has one edge to each child: $n_1 + 2n_2$ edges."
+        },
+        {
+          "title": "Put them together",
+          "body": "$$n_0 + n_1 + n_2 - 1 = n_1 + 2n_2 \\Rightarrow n_0 = n_2 + 1$$"
         },
         {
           "title": "Apply",
-          "body": "$n_2 = 200 - 1 = 199$."
+          "body": "$200 = n_2 + 1$, so $n_2 = 199$."
         }
       ],
       "answer": {
@@ -2561,12 +2699,20 @@
       ],
       "steps": [
         {
-          "title": "Check S1",
-          "body": "Segment 1: $Y[i] = X[0][i] = 0 + i = i$. Segment 2: $Y[i] = X[i][0] = i + 0 = i$. Same ⇒ S1 true."
+          "title": "Statement S1",
+          "body": "$X[0][i] = 0 + i = i$ and $X[i][0] = i + 0 = i$. Both segments put the same values into Y. True."
         },
         {
-          "title": "Check S2 and S3",
-          "body": "Row-major: address of $X[i][j] = \\text{base} + (i n + j)\\,s$.\n\nSegment 1 walks row 0: offsets $0,1,\\dots,n-1$ ⇒ contiguous (S2 true).\n\nSegment 2 walks column 0: offsets $0, n, 2n, \\dots$ ⇒ gaps of $n-1 \\ge 1$ elements (S3 false)."
+          "title": "Statement S2",
+          "body": "C stores a matrix row by row. Segment 1 reads row $0$, whose elements lie side by side. True."
+        },
+        {
+          "title": "Statement S3",
+          "body": "Segment 2 reads column $0$. From one element to the next we jump over a whole row. Not contiguous: false."
+        },
+        {
+          "title": "Answer",
+          "body": "Only S1 and S2: option (C)."
         }
       ],
       "answer": {
@@ -2656,7 +2802,8 @@
       "pitfalls": [
         "Thinking LR(1)'s extra power fixes ambiguity — no deterministic parser can."
       ],
-      "verification": "Every LL(1) and LR(1) grammar is unambiguous; G is not."
+      "verification": "Every LL(1) and LR(1) grammar is unambiguous; G is not.",
+      "shortcut": "c is a choice of F **and** of H. So c has two parse trees, and no LL or LR parser can take an ambiguous grammar: **D**.\n\n- **Works when:** two choices of one variable lead to the same whole string.\n- **Fails when:** they only start alike. `S → F x | H y` with the same F and H is not LL(1), but it is LR(1)."
     },
     "cse-2015-3-cs-32": {
       "approach": "Nested matches (outer $a^m \\dots b^m$, inner $b^n a^n$) fit a stack; crossed matches ($a^m b^n a^m b^n$) do not.",
@@ -2707,6 +2854,7 @@
           "reason": "Misses $L_1$, which is context-free."
         }
       ],
+      "shortcut": "Look for the crossing pair. $L_2$ has a, b, a, b with $m, n, m, n$: `( [ ) ]`, so it is out. $L_1$ is `( [ ] )` and $L_3$ has only one pair. B.\n\n- **Works when:** the blocks can be told apart, as here where a and b take turns.\n- **Fails when:** all blocks use one letter. $a^ma^na^ma^n$ shows the same pattern, but it is every even length from 4: regular.",
       "pitfalls": [
         "Treating $L_2$ like $L_1$ — the order of matched blocks matters."
       ],
@@ -3168,12 +3316,16 @@
       ],
       "steps": [
         {
-          "title": "Simplify Y under the condition",
-          "body": "With $X_3=0$: $Y=X_1X_2\\oplus0=X_1X_2$."
+          "title": "Use the given condition",
+          "body": "$X_3 = 0$, and XOR with $0$ changes nothing. So $Y = X_1 X_2$."
         },
         {
-          "title": "Compute the probability",
-          "body": "$X_1X_2=1$ only when both are 1: $\\Pr=\\tfrac12\\cdot\\tfrac12=\\tfrac14$. As $X_1,X_2$ are independent of $X_3$,\n$$\\Pr[Y=0\\mid X_3=0]=1-\\tfrac14=\\tfrac34=0.75$$"
+          "title": "When is Y equal to 1",
+          "body": "Only when both $X_1$ and $X_2$ are $1$: $\\frac12 \\times \\frac12 = \\frac14$. Knowing $X_3$ does not change this, since the variables are independent."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\Pr[Y = 0 \\mid X_3 = 0] = 1 - \\frac14 = 0.75$."
         }
       ],
       "answer": {
@@ -3195,12 +3347,24 @@
       ],
       "steps": [
         {
-          "title": "Mask the last octet",
-          "body": "Host bits $=32-27=5$, so the mask's last octet is $11100000_2=224$.\n$$144=10010000_2,\\quad 10010000_2\\wedge11100000_2=10000000_2=128$$\nSo 200.10.11.144 lies in the /27 block that starts at **.128** (144 is not a multiple of 32)."
+          "title": "How big is a block?",
+          "body": "/27 leaves $32 - 27 = 5$ bits for hosts: $2^5 = 32$ addresses in each block. The blocks begin at $0, 32, 64, 96, 128, 160, \\dots$"
         },
         {
-          "title": "Broadcast and last host",
-          "body": "Block $=128\\ldots128+31=159$. Broadcast $=200.10.11.159$, so the last assignable host is $200.10.11.158$.\n\nFourth octet $=\\mathbf{158}$."
+          "title": "Which block?",
+          "body": "$144$ lies between $128$ and $160$. So the block goes from $128$ to $159$."
+        },
+        {
+          "title": "The last host",
+          "body": "$159$ is the broadcast address (all host bits $1$). The one before it is the last for a host."
+        },
+        {
+          "title": "Answer",
+          "body": "$158$."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Beginning to count at $144$. The network starts at a multiple of $32$, and $144$ is none."
         }
       ],
       "answer": {
@@ -3222,7 +3386,7 @@
               {
                 "bits": "100",
                 "label": "subnet",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "10000",
@@ -3237,7 +3401,7 @@
               {
                 "bits": "111",
                 "label": "/27 part",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "00000",
@@ -3268,7 +3432,7 @@
               },
               {
                 "bits": "11110",
-                "tone": "warning"
+                "tone": "cat2"
               }
             ],
             "value": ".158"
@@ -3285,15 +3449,15 @@
       ],
       "steps": [
         {
-          "title": "Set up the recurrence",
-          "body": "Each call to `get(n)` with $n\\ge1$ counts itself and makes calls `get(n-1)` and `get(n-3)`. A call with $n<1$ still counts as one invocation but returns immediately:\n$$T(n)=1+T(n-1)+T(n-3)\\ (n\\ge1),\\qquad T(0)=T(-1)=T(-2)=1$$",
+          "title": "Count the calls",
+          "body": "Let $T(n)$ be the number of calls that begin with get(n). It counts itself and then the two others: $T(n) = 1 + T(n-1) + T(n-3)$. For $n < 1$ it is $1$, because this call returns at once but still counts.",
           "scene": {
             "reveal": 3
           }
         },
         {
-          "title": "Fill the table",
-          "body": "- $T(1)=1+T(0)+T(-2)=1+1+1=3$\n- $T(2)=1+T(1)+T(-1)=1+3+1=5$\n- $T(3)=1+T(2)+T(0)=1+5+1=7$\n- $T(4)=1+T(3)+T(1)=1+7+3=11$\n- $T(5)=1+T(4)+T(2)=1+11+5=17$\n- $T(6)=1+T(5)+T(3)=1+17+7=25$",
+          "title": "Go upwards",
+          "body": "- $T(1) = 1 + 1 + 1 = 3$\n- $T(2) = 1 + 3 + 1 = 5$\n- $T(3) = 1 + 5 + 1 = 7$\n- $T(4) = 1 + 7 + 3 = 11$\n- $T(5) = 1 + 11 + 5 = 17$\n- $T(6) = 1 + 17 + 7 = 25$",
           "scene": {
             "reveal": 9,
             "hl": [
@@ -3304,6 +3468,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$25$, option (B). The call from `main` is included."
         }
       ],
       "answer": {
@@ -3381,12 +3549,16 @@
       ],
       "steps": [
         {
-          "title": "MST stays the same",
-          "body": "Any spanning tree has $n-1=99$ edges, so each tree's weight grows by the same $99\\times5=495$; the minimum tree remains minimum."
+          "title": "Edges in a spanning tree",
+          "body": "Every spanning tree of a graph with $100$ vertices has $99$ edges."
+        },
+        {
+          "title": "Effect of the change",
+          "body": "Each edge grows by $5$, so **every** spanning tree grows by the same $99 \\times 5 = 495$. The order of the trees does not change, and the old minimum is still the minimum."
         },
         {
           "title": "New weight",
-          "body": "$$500+99\\times5=500+495=995$$"
+          "body": "$500 + 495 = 995$. The $300$ edges of the graph do not matter."
         }
       ],
       "answer": {
@@ -3410,11 +3582,19 @@
       "steps": [
         {
           "title": "Reflexive?",
-          "body": "$((p,q),(p,q))\\in R$ needs $p-q=q-p$, i.e. $p=q$. For $(1,2)$: $1-2=-1\\ne1=2-1$. **Not reflexive.**"
+          "body": "$(p, q)$ must be related to itself: $p - q = q - p$. This holds only if $p = q$. For $(1, 2)$ it fails, so $R$ is not reflexive."
         },
         {
           "title": "Symmetric?",
-          "body": "If $((p,q),(r,s))\\in R$ then $p-s=q-r$. For $((r,s),(p,q))$ we need $r-q=s-p$, which is the same equation multiplied by $-1$ and rearranged ($p-s=q-r\\iff r-q=s-p$). **Symmetric.**"
+          "body": "We know $p - s = q - r$. For the other direction we need $r - q = s - p$. That is the same equation with both sides multiplied by $-1$. So $R$ is symmetric."
+        },
+        {
+          "title": "Answer",
+          "body": "Not reflexive but symmetric: option (C)."
+        },
+        {
+          "title": "A simpler form",
+          "body": "The condition is $p + r = q + s$. Exchanging the two pairs gives $r + p = s + q$, the same thing."
         }
       ],
       "answer": {
@@ -3456,12 +3636,20 @@
       ],
       "steps": [
         {
-          "title": "Range of g",
-          "body": "$\\sin n$ for integers is dense in $[-1,1]$, so for infinitely many $n$, $g(n)=n^{1+\\sin n}$ is close to $n^0$ and for infinitely many it is close to $n^2$."
+          "title": "Look at the exponent",
+          "body": "$\\sin n$ moves between $-1$ and $1$. So $g(n)$ is sometimes near $n^0 = 1$ and sometimes near $n^2$, again and again for larger $n$."
         },
         {
-          "title": "Check both statements",
-          "body": "- I. $f=O(g)$ fails: when $\\sin n\\approx-1$, $g(n)\\approx1$ while $f(n)=n$.\n- II. $f=\\Omega(g)$ fails: when $\\sin n\\approx1$, $g(n)\\approx n^2\\gg n$.\n\nNeither holds."
+          "title": "Statement I",
+          "body": "It needs $n \\le c \\cdot g(n)$ from some point on. It fails whenever $g(n)$ is near $1$."
+        },
+        {
+          "title": "Statement II",
+          "body": "It needs $n \\ge c \\cdot g(n)$ from some point on. It fails whenever $g(n)$ is near $n^2$."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither: option (D). Some functions cannot be compared."
         }
       ],
       "answer": {
@@ -3693,12 +3881,20 @@
       ],
       "steps": [
         {
-          "title": "Inequality",
-          "body": "$$8p+12(p-1)\\le1024\\;\\Rightarrow\\;20p\\le1036\\;\\Rightarrow\\;p\\le51.8$$"
+          "title": "What a non-leaf node holds",
+          "body": "$p$ block pointers and $p - 1$ keys. Record pointers are only in the leaves, so the $10$ bytes are not used."
         },
         {
-          "title": "Keys",
-          "body": "$p=51$ block pointers, so keys $=p-1=50$. Check: $51\\cdot8+50\\cdot12=408+600=1008\\le1024$."
+          "title": "Fit it in the block",
+          "body": "$8p + 12(p - 1) \\le 1024$, so $20p \\le 1036$ and $p \\le 51.8$."
+        },
+        {
+          "title": "Convert to keys",
+          "body": "$p = 51$ pointers go with $50$ keys."
+        },
+        {
+          "title": "Check",
+          "body": "$51 \\times 8 + 50 \\times 12 = 1008 \\le 1024$. One more key and pointer would need $1028$."
         }
       ],
       "answer": {
@@ -3720,12 +3916,24 @@
       ],
       "steps": [
         {
-          "title": "Reads and writes",
-          "body": "| Instr | Writes | Reads |\n|---|---|---|\n| $I_1$ | R1 | R2, R3 |\n| $I_2$ | R7 | R1, R3 |\n| $I_3$ | R4 | R1, R5 |\n| $I_4$ | R3 | R2, R4 |\n| $I_5$ | R7 | R8, R9 |"
+          "title": "What each writes and reads",
+          "body": "- $I_1$: writes R1, reads R2, R3\n- $I_2$: writes R7, reads R1, R3\n- $I_3$: writes R4, reads R1, R5\n- $I_4$: writes R3, reads R2, R4\n- $I_5$: writes R7, reads R8, R9"
         },
         {
-          "title": "Check statements",
-          "body": "- S1: $I_5$ writes R7, which $I_2$ also *writes*; $I_2$ does not read R7 → output (WAW) dependence, not anti. **False.**\n- S2: $I_2$ reads R3, $I_4$ later writes R3 → WAR. **True.**\n- S3: in an in-order pipeline reads happen early (ID) and writes late (WB), so WAR usually causes no stall; it is removable by renaming. **False.**"
+          "title": "Statement S1",
+          "body": "$I_2$ and $I_5$ both **write** R7. This is an output dependence, not an anti dependence. False."
+        },
+        {
+          "title": "Statement S2",
+          "body": "$I_2$ reads R3, and later $I_4$ writes it. \"Read, then written\" is an anti dependence. True."
+        },
+        {
+          "title": "Statement S3",
+          "body": "In a normal pipeline registers are read early and written late. So an anti dependence causes no waiting. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Only S2: option (B)."
         }
       ],
       "answer": {
@@ -3826,15 +4034,19 @@
       ],
       "steps": [
         {
+          "title": "What the code computes",
+          "body": "It squares $z$ at each step and multiplies by $a$ when the bit is $1$. This is fast calculation of a power modulo $n$."
+        },
+        {
           "title": "Trace",
-          "body": "Start $z=1$.\n- $i=0$: $z=1^2\\bmod8=1$; $c[0]=1$ → $z=2$.\n- $i=1$: $z=4$; $c[1]=0$.\n- $i=2$: $z=16\\bmod8=0$; $c[2]=1$ → $z=0$.\n- $i=3$: $z=0$; $c[3]=1$ → $z=0$.",
+          "body": "Start with $z = 1$. Bit $1$: $z = 1$, then $\\times 2 = 2$. Bit $0$: $z = 4$. Bit $1$: $z = 16 \\bmod 8 = 0$, and it stays $0$. Bit $1$: $z = 0$.",
           "scene": {
             "reveal": 12
           }
         },
         {
-          "title": "Result",
-          "body": "Output $z=0$. Check: $2^{11}=2048=256\\times8$, so $2^{11}\\bmod8=0$."
+          "title": "Check",
+          "body": "The bits $1011$ mean $11$, and $2^{11} = 2048 = 256 \\times 8$, so the remainder is **0**."
         }
       ],
       "answer": {
@@ -3893,12 +4105,20 @@
       ],
       "steps": [
         {
-          "title": "Ordinates",
-          "body": "$v_0..v_{10}=0,10,18,25,29,32,20,11,5,2,0$ at $t=0,2,\\ldots,20$."
+          "title": "Set up",
+          "body": "The distance is the integral of the velocity from $0$ to $20$ minutes. The step is $h = 2$, and $v = 0$ at $t = 0$ because the bike starts from rest. This gives $11$ values: $0, 10, 18, 25, 29, 32, 20, 11, 5, 2, 0$."
         },
         {
-          "title": "Apply the rule",
-          "body": "Ends: $v_0+v_{10}=0$.\nOdd: $10+25+32+11+2=80$, $\\times4=320$.\nEven interior: $18+29+20+5=72$, $\\times2=144$.\n$$D=\\frac h3(0+320+144)=\\frac23\\times464=309.33\\text{ km}$$"
+          "title": "Simpson's rule",
+          "body": "$\\dfrac h3\\big[\\text{ends} + 4(\\text{odd places}) + 2(\\text{even places})\\big]$."
+        },
+        {
+          "title": "The three sums",
+          "body": "Ends: $0$. Odd places: $10 + 25 + 32 + 11 + 2 = 80$. Even places: $18 + 29 + 20 + 5 = 72$."
+        },
+        {
+          "title": "Compute",
+          "body": "$\\dfrac23(0 + 320 + 144) = \\dfrac23 \\times 464 = 309.33$ km."
         }
       ],
       "answer": {
@@ -3999,11 +4219,23 @@
       "steps": [
         {
           "title": "Policy I",
-          "body": "All-or-nothing acquisition at start: a process never holds some resources while waiting for others → no hold-and-wait."
+          "body": "A process gets everything at the beginning or keeps nothing. It never holds something while it waits."
         },
         {
-          "title": "Policies II, III, IV",
-          "body": "Requests in strictly increasing (II, IV) or strictly decreasing (III) order of resource numbers: in a cycle of waits some process would have to request a lower-numbered (resp. higher) resource than one it holds, which is disallowed → no circular wait. Direction does not matter, only consistency."
+          "title": "Policy II",
+          "body": "Always asking in rising order. In a circle someone would have to ask for a smaller number: impossible."
+        },
+        {
+          "title": "III",
+          "body": "The same with falling order. The direction plays no role, as long as all follow it."
+        },
+        {
+          "title": "Policy IV",
+          "body": "A rising order as well, only a little stricter."
+        },
+        {
+          "title": "Answer",
+          "body": "Each of the four prevents deadlock: option (D)."
         }
       ],
       "answer": {
@@ -4045,12 +4277,28 @@
       ],
       "steps": [
         {
-          "title": "Reductions",
-          "body": "$L_1\\le_pL_2$, $L_3\\le_pL_2$, $L_2\\le_pL_4$, so also $L_1,L_3\\le_pL_4$ by transitivity."
+          "title": "Reading a reduction",
+          "body": "\"$X$ is reducible to $Y$\" means: $Y$ is at least as hard as $X$. If $Y$ is easy, so is $X$."
         },
         {
-          "title": "Statements",
-          "body": "- I. $L_4\\in P\\Rightarrow L_2\\in P$. **True.**\n- II. $L_1$ or $L_3\\in P$ says nothing about the harder $L_2$. **False.**\n- III. $L_1$ and $L_3$ are unrelated to each other. **False.**\n- IV. $L_4\\in P\\Rightarrow L_2\\in P\\Rightarrow L_1,L_3\\in P$. **True.**"
+          "title": "The order",
+          "body": "$L_1$ and $L_3$ reduce to $L_2$, and $L_2$ to $L_4$."
+        },
+        {
+          "title": "I and IV",
+          "body": "If $L_4$ is in P, everything below it is too: $L_2$, and then $L_1$ and $L_3$. Both true."
+        },
+        {
+          "title": "Statement II",
+          "body": "$L_1$ or $L_3$ being easy says nothing about the harder $L_2$. False."
+        },
+        {
+          "title": "III",
+          "body": "$L_1$ and $L_3$ have nothing to do with each other. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -4093,8 +4341,16 @@
       ],
       "steps": [
         {
-          "title": "Call values",
-          "body": "- `f1()` → local 25, `++` → **26**.\n- `f2()` → static 50 → **51**.\n- `f3()` → global $10\\times10=$ **100**.\n- `f2()` again → static 51 → **52**.",
+          "title": "Function f1",
+          "body": "It uses its own local `x`, which starts at $25$ on each call: it returns $26$."
+        },
+        {
+          "title": "Function f2",
+          "body": "Its `x` is static, so it keeps its value between calls. The first call returns $51$ and the second returns $52$."
+        },
+        {
+          "title": "Function f3",
+          "body": "It has no local `x`, so it uses the global one: $10 \\times 10 = 100$.",
           "scene": {
             "line": 6,
             "vars": {
@@ -4106,8 +4362,8 @@
           }
         },
         {
-          "title": "Sum",
-          "body": "$x=1+(26+51+100+52)=1+229=230$.",
+          "title": "Add in main",
+          "body": "`main` has its own `x = 1`: $1 + 26 + 51 + 100 + 52 = 230$. The two calls of `f2` give the same total in either order.",
           "scene": {
             "line": 7,
             "vars": {

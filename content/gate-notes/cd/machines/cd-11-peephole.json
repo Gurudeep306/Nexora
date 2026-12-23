@@ -1,0 +1,32 @@
+{
+ "kind": "compiler",
+ "view": "blocks/peephole",
+ "title": "A small window over the code",
+ "data": {
+  "tries": [
+   {
+    "name": "Leftovers",
+    "lines": [
+     "x = y",
+     "y = x",
+     "goto L1",
+     "z = 1",
+     "L1: goto L2",
+     "w = 0",
+     "L2: x = x + 0",
+     "print x"
+    ]
+   },
+   {
+    "name": "Jump to a jump",
+    "lines": [
+     "if a < b goto L1",
+     "x = 1",
+     "goto L2",
+     "L1: goto L2",
+     "L2: print x"
+    ]
+   }
+  ]
+ }
+}

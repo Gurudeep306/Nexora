@@ -1,11 +1,13 @@
 /** Contests: one look (Nexora Ink, lane P-B): ./contests/ContestsInk.tsx. */
-import { lazy, Suspense } from 'react'
+import { PageLoading } from '@/components/page/Loading'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 
-const Ink = lazy(() => import('./contests/ContestsInk'))
+const Ink = pageLazy(() => import('./contests/ContestsInk'), { withParent: true })
 
 export default function ContestsPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoading />}>
       <Ink />
     </Suspense>
   )

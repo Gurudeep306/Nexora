@@ -1,7 +1,7 @@
 /*
   GATE past questions: the one place to find any past-year question.
 
-    a search field, and four shortcuts (not tried, got wrong, saved, due)
+    a search field, and the saved views (not tried, got wrong, saved, due)
     three ways in, one at a time:
       By subject  every subject, its topics on demand, with how you are doing
       By paper    every paper by year, how much of it you have done, practise
@@ -13,11 +13,11 @@
   work, too early to tell). Numbers come from the question bank (counts) and
   the student's own summary and progress; nothing is guessed.
 */
+import { PageLoading } from '@/components/page/Loading'
+import { indiaToday } from '@/gate/examSchedule'
 import { SubjectArt } from '@/components/ink/SubjectArt'
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
-import { Icon } from '@/components/icon/Icon'
 import { SearchInput } from '@/components/ui'
 import { GATE_ROUTES } from '@/gate/api'
 import { GateShell } from '@/gate/shell/GateShell'
@@ -25,13 +25,11 @@ import { GATE_EXAMS, bankExams, useGateExam } from '@/gate/shell/examStore'
 import { useGateMeta, useGateSummary, useTopicCounts } from '@/gate/shell/useGateData'
 import { practiceLink, testLink } from '@/gate/shell/links'
 import { useSubjects } from '@/gate/insights/subjects'
-import { Segmented } from '@/gate/insights/ui'
 import { fmtTime } from '@/gate/insights/format'
-import { MIN_SUBJECT, MIN_TOPIC, STANDING_LABEL, paperOf, progressByPaper, reasonOf, rightShare, standingOf, type Standing } from '@/gate/insights/report'
+import { paperOf, progressByPaper, rightShare } from '@/gate/insights/report'
 import { useGateProgress } from '@/gate/progress'
 import type { GatePaper } from '@/gate/types'
 import '@/gate/insights/pyqs.css'
-import { useInk } from '@/lib/ink'
 import { Segmented as InkSegmented } from '@/components/sc/segmented'
 import './ink/pyqs-ink.css'
 
@@ -45,155 +43,6 @@ const WAYS: { id: Way; label: string }[] = [
 const n = (x: number) => x.toLocaleString('en-IN')
 
 /** A small word for how you are doing, coloured only by state. */
-function StandingTag({ standing }: { standing: Standing }) {
-  return (
-    <span className="pq-tag" data-standing={standing}>
-      {STANDING_LABEL[standing]}
-    </span>
-  )
-}
-
-/** Accuracy as a short bar; empty until tried. */
-function AccuracyBar({ value, label }: { value: number | null; label: string }) {
-  return (
-    <span className="pq-bar" role="img" aria-label={label}>
-      <span style={{ width: `${Math.round((value ?? 0) * 100)}%` }} data-empty={value === null || undefined} />
-    </span>
-  )
-}
-
-/* ── shortcuts ─────────────────────────────────────────────────────────── */
-
-function Shortcuts() {
-  const progress = useGateProgress()
-  const [exam] = useGateExam()
-  const meta = useGateMeta()
-  const counts = useMemo(() => {
-    // Count only this exam's questions (CSE and IT, or DA), like the lists the links open.
-    const exams = bankExams(exam)
-    const paperIds = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam)).map((p) => p.id)
-    let wrong = 0
-    let saved = 0
-    let due = 0
-    let tried = 0
-    const today = new Date().toISOString().slice(0, 10)
-    for (const [id, p] of Object.entries(progress)) {
-      if (!paperOf(id, paperIds)) continue
-      if (p.attempts) tried++
-      if (p.outcome === 'wrong' || p.outcome === 'revealed' || p.outcome === 'partial') wrong++
-      if (p.bookmarked) saved++
-      if (p.review?.due && p.review.due <= today) due++
-    }
-    return { wrong, saved, due, tried }
-  }, [progress, meta.data, exam])
-  const items: { label: string; hint: string; to: string; count?: number; icon: 'sparkles' | 'x' | 'bookmark' | 'brain' }[] = [
-    { label: 'Not tried yet', hint: 'Fresh questions only', to: practiceLink({ exam, status: 'unseen' }), icon: 'sparkles' },
-    { label: 'Got wrong', hint: 'Fix your mistakes', to: practiceLink({ exam, status: 'wrong' }), count: counts.wrong, icon: 'x' },
-    { label: 'Saved', hint: 'Your bookmarks', to: practiceLink({ exam, status: 'bookmarked' }), count: counts.saved, icon: 'bookmark' },
-    { label: 'Due for review', hint: 'Spaced repetition', to: GATE_ROUTES.review, count: counts.due, icon: 'brain' },
-  ]
-  return (
-    <ul className="pq-shortcuts" aria-label="Shortcuts">
-      {items.map((it) => (
-        <li key={it.label}>
-          <Link to={it.to} className="pq-shortcut ui-solid">
-            <Icon name={it.icon} className="size-4 shrink-0 text-text-muted" />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[14px] font-medium text-text-primary">{it.label}</span>
-              <span className="block text-[12.5px] text-text-muted">{it.hint}</span>
-            </span>
-            {it.count !== undefined && <span className="pq-count tabular-nums">{n(it.count)}</span>}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/* ── by subject ────────────────────────────────────────────────────────── */
-
-function BySubject() {
-  const [exam] = useGateExam()
-  const { list } = useSubjects(exam)
-  const facets = useTopicCounts(exam)
-  const summary = useGateSummary()
-  const [open, setOpen] = useState<string | null>(null)
-  const subjStat = useMemo(() => new Map((summary.data?.bySubject ?? []).map((s) => [s.subject, s])), [summary.data])
-  const topicStat = useMemo(() => new Map((summary.data?.byTopic ?? []).map((t) => [`${t.subject}/${t.topic}`, t])), [summary.data])
-
-  const subjects = list.filter((s) => (facets.data?.subject[s.id] ?? 0) > 0 || !facets.data)
-  if (!subjects.length) return <p className="pq-empty">Loading subjects…</p>
-
-  return (
-    <ul className="pq-list" aria-label="Subjects">
-      {subjects.map((s) => {
-        const count = facets.data?.subject[s.id] ?? 0
-        const st = subjStat.get(s.id)
-        const standing = standingOf(st, MIN_SUBJECT)
-        const isOpen = open === s.id
-        const topics = s.topics
-          .map((t) => ({ ...t, count: facets.data?.topic[`${s.id}/${t.id}`] ?? 0, stat: topicStat.get(`${s.id}/${t.id}`) }))
-          .filter((t) => t.count > 0)
-          .sort((a, b) => b.count - a.count)
-        const panel = `pq-topics-${s.id}`
-        return (
-          <li key={s.id} className="pq-row ui-solid" data-open={isOpen || undefined}>
-            <div className="pq-row-main">
-              <button type="button" className="pq-toggle" aria-expanded={isOpen} aria-controls={panel} onClick={() => setOpen(isOpen ? null : s.id)}>
-                <ChevronRight className="pq-chev size-4 shrink-0 text-text-muted" aria-hidden="true" />
-                <span className="min-w-0">
-                  <span className="block truncate text-[15px] font-medium text-text-primary">{s.name}</span>
-                  <span className="block text-[12.5px] text-text-muted">
-                    {n(count)} questions · {topics.length} topics
-                  </span>
-                </span>
-              </button>
-              <div className="pq-standing">
-                <AccuracyBar value={st && st.attempted ? rightShare(st) : null} label={st?.attempted ? `${Math.round(rightShare(st) * 100)}% right` : 'Not tried yet'} />
-                <span className="pq-standing-text">
-                  <StandingTag standing={standing} />
-                  <span className="text-[12.5px] text-text-muted">{reasonOf(st, MIN_SUBJECT, fmtTime, st?.avgTimeMs)}</span>
-                </span>
-              </div>
-              <div className="pq-actions">
-                <Link to={practiceLink({ exam, subject: s.id })} className="gbtn" data-variant="secondary">
-                  Practise
-                </Link>
-                <Link to={testLink({ exam, subject: s.id, preset: 'sectional' })} className="gbtn" data-variant="ghost">
-                  Test
-                </Link>
-              </div>
-            </div>
-            {isOpen && (
-              <ul id={panel} className="pq-topics" aria-label={`${s.name} topics`}>
-                {topics.map((t) => {
-                  const ts = t.stat
-                  const tStanding = standingOf(ts, MIN_TOPIC)
-                  return (
-                    <li key={t.id} className="pq-topic">
-                      <Link to={practiceLink({ exam, subject: s.id, topic: t.id })} className="pq-topic-name">
-                        <span className="truncate">{t.name}</span>
-                        <span className="text-[12.5px] text-text-muted tabular-nums">{n(t.count)}</span>
-                      </Link>
-                      <span className="pq-topic-stat">
-                        <StandingTag standing={tStanding} />
-                        <span className="hidden text-[12.5px] text-text-muted sm:inline">{reasonOf(ts, MIN_TOPIC, fmtTime)}</span>
-                      </span>
-                      <Link to={testLink({ exam, subject: s.id, topic: t.id, count: 10, durationMin: 30 })} className="pq-topic-test" aria-label={`A 10-question test on ${t.name}`}>
-                        10-Q test
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
 /* ── by paper ──────────────────────────────────────────────────────────── */
 
 function decadeOf(y: number) {
@@ -218,7 +67,7 @@ function ByPaper() {
     return [...m.entries()]
   }, [papers])
 
-  if (!papers.length) return <p className="pq-empty">Loading papers…</p>
+  if (!papers.length) return <PageLoading label="Loading papers" />
   const years = papers.map((p) => p.year)
   const other = GATE_EXAMS.find((x) => x.id !== exam)!
   const otherYears = (meta.data?.papers ?? []).filter((p) => bankExams(other.id).includes(p.exam)).map((p) => p.year)
@@ -332,9 +181,9 @@ function ByKind() {
 
 /* ── page ──────────────────────────────────────────────────────────────── */
 
-/** Nexora Ink (04 §3.2) or today's look, by the site switch. */
+/** Past questions (Nexora Ink, 04 §3.2; the old look was deleted in phase 13b). */
 export default function GatePyqsPage() {
-  return useInk() ? <GatePyqsInk /> : <GatePyqsOld />
+  return <GatePyqsInk />
 }
 
 /* ── Nexora Ink: the library ─────────────────────────────────────────── */
@@ -344,7 +193,7 @@ function InkViews({ total }: { total: number | undefined }) {
   const progress = useGateProgress()
   const [exam] = useGateExam()
   const meta = useGateMeta()
-  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const [today] = useState(() => indiaToday())
   const c = useMemo(() => {
     const exams = bankExams(exam)
     const paperIds = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam)).map((p) => p.id)
@@ -386,7 +235,7 @@ function InkSubjects() {
   const summary = useGateSummary()
   const stat = useMemo(() => new Map((summary.data?.bySubject ?? []).map((s) => [s.subject, s])), [summary.data])
   const subjects = list.filter((s) => (facets.data?.subject[s.id] ?? 0) > 0 || !facets.data)
-  if (!subjects.length) return <p className="pqi-quiet">Loading subjects…</p>
+  if (!subjects.length) return <PageLoading label="Loading subjects" />
   return (
     // One row per subject, as on Courses and GATE Lessons (the sweep, 2026-12-19).
     <ul className="pqr-list" aria-label="Past questions by subject">
@@ -460,58 +309,6 @@ function GatePyqsInk() {
         <section aria-label="Browse past questions" className="pqi-browse">
           <InkSegmented label="Browse by" value={way} options={WAYS.map((w) => ({ value: w.id, label: w.label }))} onValueChange={(v) => setParams((p) => (v === 'subject' ? p.delete('by') : p.set('by', v), p), { replace: true })} />
           {way === 'subject' && <InkSubjects />}
-          {way === 'paper' && <ByPaper />}
-          {way === 'kind' && <ByKind />}
-        </section>
-      </div>
-    </GateShell>
-  )
-}
-
-function GatePyqsOld() {
-  const [params, setParams] = useSearchParams()
-  const navigate = useNavigate()
-  const [exam] = useGateExam()
-  const facets = useTopicCounts(exam)
-  const meta = useGateMeta()
-  const way: Way = params.get('by') === 'paper' ? 'paper' : params.get('by') === 'kind' ? 'kind' : 'subject'
-  const [q, setQ] = useState('')
-
-  const exams = bankExams(exam)
-  const papers = (meta.data?.papers ?? []).filter((p) => exams.includes(p.exam))
-  const years = papers.map((p) => p.year)
-  const total = facets.data?.total
-  const subtitle =
-    total && years.length
-      ? `${n(total)} questions from ${papers.length} GATE ${exam === 'DA' ? 'DA' : 'CSE and IT'} papers, ${Math.min(...years)}–${Math.max(...years)}. Pick a way in.`
-      : 'Every past GATE question, with checked solutions. Pick a way in.'
-
-  const search = (e: FormEvent) => {
-    e.preventDefault()
-    const v = q.trim()
-    if (v) navigate(practiceLink({ exam, q: v }))
-  }
-
-  return (
-    <GateShell title="Past questions" subtitle={subtitle}>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
-        <form onSubmit={search} role="search" className="max-w-xl">
-          <label htmlFor="pq-search" className="sr-only">
-            Search past questions
-          </label>
-          <SearchInput id="pq-search" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search by words, a topic or a question number" />
-        </form>
-
-        <Shortcuts />
-
-        <section aria-label="Browse past questions" className="grid grid-cols-[minmax(0,1fr)] gap-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Segmented label="Browse by" value={way} options={WAYS} onChange={(v) => setParams((p) => (v === 'subject' ? p.delete('by') : p.set('by', v), p), { replace: true })} />
-            <Link to={practiceLink({ exam })} className="gp-link text-[13px] font-medium">
-              All questions, newest first →
-            </Link>
-          </div>
-          {way === 'subject' && <BySubject />}
           {way === 'paper' && <ByPaper />}
           {way === 'kind' && <ByKind />}
         </section>

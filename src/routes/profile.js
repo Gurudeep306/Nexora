@@ -14,6 +14,7 @@
 const express = require("express");
 const { me } = require("../context");
 const { errMessage } = require("../http-error");
+const { IST_SQL } = require("../day");
 const { can, hasAnyAdminPerm } = require("../authz/permissions");
 const view = require("../profile/view");
 const milestones = require("../milestones");
@@ -82,7 +83,7 @@ function createProfileRouter({ all, get, run, requireAuthenticatedUser, isTruste
   }
 
   const activityRows = (username) =>
-    all("SELECT date, problems_solved, problems_attempted FROM daily_activity WHERE username = ? AND date >= date('now', '-380 days')", [username]);
+    all(`SELECT date, problems_solved, problems_attempted FROM daily_activity WHERE username = ? AND date >= date('now', ${IST_SQL}, '-380 days')`, [username]);
 
   /** Pins as titled rows; ones gone or no longer shown to this viewer are dropped. */
   async function resolvePins(pins, owner, own) {

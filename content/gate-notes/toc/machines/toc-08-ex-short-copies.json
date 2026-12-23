@@ -1,0 +1,21 @@
+{
+ "kind": "matching",
+ "figure": "mirror",
+ "title": "A copy compared by a stack",
+ "hint": "The stack gives the wrong symbol first. For a fixed length the states can remember the word.",
+ "tries": {
+  "reverse": [
+   "abbbba",
+   "abbabb"
+  ],
+  "copy": [
+   "abbabb",
+   "aabaab"
+  ],
+  "differ": [
+   "abbabb",
+   "abbaba"
+  ]
+ },
+ "start": "copy"
+}

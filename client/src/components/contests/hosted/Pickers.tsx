@@ -110,8 +110,8 @@ export function AddToContest({ open, onClose, kind, refId, title }: { open: bool
     setBusy(c.id)
     try {
       const r = await api.post<{ added: boolean; reason?: string }>(`/api/hosted/${c.id}/items`, { kind, ref: refId })
-      if (r.added) toast.success('Added', `“${title}” is in ${c.title}.`)
-      else toast.info(r.reason || 'Already there')
+      if (r.added) toast.done('Added', `“${title}” is in ${c.title}.`)
+      else toast.done(r.reason || 'Already there')
       onClose()
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not add it')

@@ -1,0 +1,38 @@
+{
+  "kind": "grammar",
+  "view": "order",
+  "title": "Which operator is done first?",
+  "hint": "d is any digit. The same string, three grammars, three values.",
+  "max": 7,
+  "tries": [
+    "8-2*3-1",
+    "8-3-2",
+    "2*3-1"
+  ],
+  "grammars": [
+    {
+      "name": "Usual",
+      "rules": [
+        "E → E-T | T",
+        "T → T*F | F",
+        "F → d"
+      ]
+    },
+    {
+      "name": "− from the right",
+      "rules": [
+        "E → T-E | T",
+        "T → T*F | F",
+        "F → d"
+      ]
+    },
+    {
+      "name": "− before *",
+      "rules": [
+        "E → E*T | T",
+        "T → T-F | F",
+        "F → d"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "closure",
+  "rows": [
+    "intersection",
+    "with_regular"
+  ],
+  "title": "Two kinds of meeting",
+  "hint": "Compare the two rows in the CFL column."
+}

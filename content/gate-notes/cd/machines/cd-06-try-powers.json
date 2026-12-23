@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lr/powers",
+  "title": "Which methods take it?",
+  "data": {
+    "rules": [
+      "S → Ax | By",
+      "A → aA | a",
+      "B → aB | a"
+    ]
+  }
+}

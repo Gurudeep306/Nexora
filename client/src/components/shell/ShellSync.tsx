@@ -9,6 +9,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { api } from '@/lib/api'
+import { getSettingsOnce } from '@/lib/settingsOnce'
 import { useAuth } from '@/context/AuthContext'
 import { planShellMigration } from './migrateDock'
 import { ACCOUNT_SETTING, DEFAULT_ACCOUNT, RECENT_KEY, loadAccount, noteRecent, sanitizeAccount, useShell, writeRecent } from './shellStore'
@@ -43,8 +44,7 @@ export function ShellSync() {
       return
     }
     let cancelled = false
-    api
-      .get<{ settings?: Record<string, string> }>('/api/settings')
+    getSettingsOnce()
       .then((r) => {
         if (cancelled) return
         const raw = r.settings?.[ACCOUNT_SETTING]

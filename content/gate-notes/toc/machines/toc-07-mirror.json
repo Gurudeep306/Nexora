@@ -1,0 +1,528 @@
+{
+ "kind": "pushdown",
+ "title": "Four mirrors, one changed move",
+ "hint": "Only the step from push to pop differs. Under Run, each column is one guess.",
+ "show": "machine",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "view": "branches",
+ "guess": "it guesses that the middle is here",
+ "longest": 8,
+ "picks": [
+  {
+   "name": "Marked: w c wᴿ",
+   "tries": [
+    "abcba",
+    "abcab",
+    "c"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store the first half"
+     },
+     {
+      "id": "pop",
+      "means": "match the second half against the stack"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "",
+      "push",
+      "a"
+     ],
+     [
+      "push",
+      "b",
+      "",
+      "push",
+      "b"
+     ],
+     [
+      "push",
+      "c",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "a",
+      "a",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "b",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the first half",
+     "text": "Read a letter and push it. What was read last is on top, so the stack now holds the first half backwards.",
+     "states": [
+      "push"
+     ],
+     "moves": [
+      0,
+      1
+     ]
+    },
+    {
+     "title": "Read the marker",
+     "text": "The letter c is the middle. It is read and not stored. No guess is needed.",
+     "states": [
+      "pop"
+     ],
+     "moves": [
+      2
+     ]
+    },
+    {
+     "title": "Match the second half",
+     "text": "A letter must equal the top, and pops it. Any other letter has no move, so that branch dies.",
+     "moves": [
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Accept when only Z is left",
+     "text": "Z on top means every stored letter found its partner.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      5
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Even length",
+   "tries": [
+    "abba",
+    "abab",
+    "bb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store the first half"
+     },
+     {
+      "id": "pop",
+      "means": "match the second half against the stack"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "",
+      "push",
+      "a"
+     ],
+     [
+      "push",
+      "b",
+      "",
+      "push",
+      "b"
+     ],
+     [
+      "push",
+      "",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "a",
+      "a",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "b",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the first half",
+     "text": "Read a letter and push it. What was read last is on top, so the stack now holds the first half backwards.",
+     "states": [
+      "push"
+     ],
+     "moves": [
+      0,
+      1
+     ]
+    },
+    {
+     "title": "Guess the middle, read nothing",
+     "text": "The middle lies between two letters. So this move reads nothing, and it is open after every letter.",
+     "states": [
+      "pop"
+     ],
+     "moves": [
+      2
+     ]
+    },
+    {
+     "title": "Match the second half",
+     "text": "A letter must equal the top, and pops it. Any other letter has no move, so that branch dies.",
+     "moves": [
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Accept when only Z is left",
+     "text": "Z on top means every stored letter found its partner.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      5
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Odd length",
+   "tries": [
+    "ababa",
+    "abba",
+    "b"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store the first half"
+     },
+     {
+      "id": "pop",
+      "means": "match the second half against the stack"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "",
+      "push",
+      "a"
+     ],
+     [
+      "push",
+      "b",
+      "",
+      "push",
+      "b"
+     ],
+     [
+      "push",
+      "a",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "push",
+      "b",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "a",
+      "a",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "b",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the first half",
+     "text": "Read a letter and push it. What was read last is on top, so the stack now holds the first half backwards.",
+     "states": [
+      "push"
+     ],
+     "moves": [
+      0,
+      1
+     ]
+    },
+    {
+     "title": "Guess the middle letter",
+     "text": "The middle letter has no partner. So read it and do not store it. It can be a or b, so this takes two moves.",
+     "states": [
+      "pop"
+     ],
+     "moves": [
+      2,
+      3
+     ]
+    },
+    {
+     "title": "Match the second half",
+     "text": "A letter must equal the top, and pops it. Any other letter has no move, so that branch dies.",
+     "moves": [
+      4,
+      5
+     ]
+    },
+    {
+     "title": "Accept when only Z is left",
+     "text": "Z on top means every stored letter found its partner.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      6
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Any length",
+   "tries": [
+    "ababa",
+    "abba",
+    "abb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store the first half"
+     },
+     {
+      "id": "pop",
+      "means": "match the second half against the stack"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "",
+      "push",
+      "a"
+     ],
+     [
+      "push",
+      "b",
+      "",
+      "push",
+      "b"
+     ],
+     [
+      "push",
+      "",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "push",
+      "a",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "push",
+      "b",
+      "",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "a",
+      "a",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "b",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Store the first half",
+     "text": "Read a letter and push it. What was read last is on top, so the stack now holds the first half backwards.",
+     "states": [
+      "push"
+     ],
+     "moves": [
+      0,
+      1
+     ]
+    },
+    {
+     "title": "Allow both kinds of middle",
+     "text": "Keep all three moves: read nothing for an even length, or read one letter for an odd length.",
+     "states": [
+      "pop"
+     ],
+     "moves": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "title": "Match the second half",
+     "text": "A letter must equal the top, and pops it. Any other letter has no move, so that branch dies.",
+     "moves": [
+      5,
+      6
+     ]
+    },
+    {
+     "title": "Accept when only Z is left",
+     "text": "Z on top means every stored letter found its partner.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      7
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  }
+ ]
+}

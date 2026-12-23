@@ -1,0 +1,16 @@
+/*
+  Inter's rupee sign on its own (1.5 kB). Fontsource keeps ₹ in the "latin-ext"
+  file, so one salary on a page downloaded all 130 kB of it. The last face
+  declared for a character wins, so this must be imported after Inter's own
+  file (main.tsx). Cut from the same file, all weights and sizes kept:
+    pyftsubset node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2 \
+      --unicodes=U+20B9 --flavor=woff2 --layout-features='*' --output-file=src/assets/fonts/inter-rupee.woff2
+*/
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/fonts/inter-rupee.woff2') format('woff2-variations');
+  unicode-range: U+20B9;
+}

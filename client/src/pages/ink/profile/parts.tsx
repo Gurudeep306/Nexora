@@ -1,7 +1,6 @@
 /*
   The profile's parts (research: docs/redesign/polish/research/profile.md).
-  The level ring follows Magic UI's animated circular progress bar (MIT):
-  two circles, the progress drawn with a dash offset. The year heatmap is
+  The year heatmap is
   react-activity-calendar (MIT); the rating graph is Recharts (MIT) inside
   the kit's ChartFrame, so every chart has its table.
 */
@@ -10,73 +9,23 @@ import { Link } from 'react-router-dom'
 import { ActivityCalendar } from 'react-activity-calendar'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ChartFrame } from '@/components/sc/chart-frame'
-import { Icon } from '@/components/icon/Icon'
-import { Trophy, type LucideIcon } from '@/components/icon/lucide'
 import { Segmented } from '@/components/sc/segmented'
 import type { Showcase } from '@/components/social/feed/types'
-import { dayText, iso, yearDays, type Series } from './data'
+import { dayText, firstMonday, heatFit, iso, yearDays, type Series } from './data'
 
 const nf = (n: number) => n.toLocaleString('en-IN')
 
-/* ── Level ring ───────────────────────────────────────────────────────────── */
-
-/** A ring around the avatar: how far into the current level (0–1). */
-export function LevelRing({ share, size, children, label }: { share: number | null; size: number; children: ReactNode; label?: string }) {
-  const stroke = 4
-  const r = (size - stroke) / 2
-  const c = 2 * Math.PI * r
-  const p = share == null ? 0 : Math.max(0, Math.min(1, share))
-  return (
-    <span className="pfx-ring" style={{ inlineSize: size, blockSize: size }}>
-      {share != null && (
-        <svg className="pfx-ring-svg" viewBox={`0 0 ${size} ${size}`} width={size} height={size} role="img" aria-label={label}>
-          <circle cx={size / 2} cy={size / 2} r={r} className="pfx-ring-track" strokeWidth={stroke} fill="none" />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            className="pfx-ring-fill"
-            strokeWidth={stroke}
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={c}
-            strokeDashoffset={c * (1 - p)}
-            transform={`rotate(-90 ${size / 2} ${size / 2})`}
-          />
-        </svg>
-      )}
-      <span className="pfx-ring-inner">{children}</span>
-    </span>
-  )
-}
-
 /* ── Key numbers ──────────────────────────────────────────────────────────── */
 
-export type Tone = 'jade' | 'orange' | 'blue' | 'violet' | 'pink' | 'amber' | 'cyan'
-
-/** A key number on its own coloured tile: an icon, the label, the number, a line under it and an optional picture. */
-export function Kpi({ label, value, sub, children, tone, icon }: { label: string; value: ReactNode; sub?: ReactNode; children?: ReactNode; tone: Tone; icon: LucideIcon }) {
+/** One key number in the stats strip: the label, the number, a line under it and an optional picture. Neutral: no tile colour. */
+export function Stat({ label, value, sub, children }: { label: string; value: ReactNode; sub?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="pfx-kpi" data-tone={tone}>
-      <div className="pfx-kpi-top">
-        <span className="pfx-kpi-icon" aria-hidden="true">
-          <Icon icon={icon} size={20} />
-        </span>
-        <p className="pfx-kpi-label">{label}</p>
-      </div>
-      <p className="pfx-kpi-value tnum">{value}</p>
-      {sub && <p className="pfx-kpi-sub tnum">{sub}</p>}
+    <div className="pfx-stat">
+      <p className="pfx-stat-label">{label}</p>
+      <p className="pfx-stat-value tnum">{value}</p>
+      {sub && <p className="pfx-stat-sub tnum">{sub}</p>}
       {children}
     </div>
-  )
-}
-
-/** A section heading's small coloured icon. */
-export function HeadIcon({ icon, tone }: { icon: LucideIcon; tone: Tone }) {
-  return (
-    <span className="pfx-h-icon" data-tone={tone} aria-hidden="true">
-      <Icon icon={icon} size={16} />
-    </span>
   )
 }
 
@@ -155,15 +104,20 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export function YearHeatmap({ heat, small }: { heat: NonNullable<Showcase['heatmap']>; small: boolean }) {
   const { days, facts } = useMemo(() => yearDays(heat), [heat])
-  // Start at today's end of the year (the library draws after mount, so wait a frame).
+  // The grid fits its box: squares shrink to fit the whole year, and where even
+  // the smallest squares can't (a phone), it shows the latest weeks that fit.
+  // A scrolled grid cut its first month name in half ("r" for Mar).
   const scroller = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(0)
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      // The library keeps its own scroll box inside ours; move whichever one scrolls.
-      for (const el of [scroller.current, scroller.current?.querySelector<HTMLElement>('.react-activity-calendar__scroll-container')]) if (el) el.scrollLeft = el.scrollWidth
-    })
-    return () => cancelAnimationFrame(id)
-  }, [days, small])
+    const el = scroller.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const fit = useMemo(() => heatFit(width, days.length), [width, days.length])
+  const shown = useMemo(() => (fit.weeks ? days.slice(firstMonday(days, fit.weeks)) : days), [days, fit.weeks])
   const months = useMemo(() => {
     const m = new Map<string, { label: string; count: number; active: number }>()
     for (const d of days) {
@@ -184,11 +138,11 @@ export function YearHeatmap({ heat, small }: { heat: NonNullable<Showcase['heatm
       {/* The grid scrolls inside its own box on phones (never the page) and starts at today's end. */}
       <div className="pfx-heat-scroll" aria-hidden="true" ref={scroller}>
         <ActivityCalendar
-          data={days}
+          data={shown}
           maxLevel={4}
           theme={{ light: RAMP, dark: RAMP }}
-          blockSize={small ? 11 : 13}
-          blockMargin={small ? 3 : 4}
+          blockSize={width ? fit.block : small ? 11 : 13}
+          blockMargin={width ? fit.margin : small ? 3 : 4}
           blockRadius={3}
           fontSize={12}
           weekStart={1}
@@ -238,7 +192,6 @@ export function RatingGraph({ series, own }: { series: Series[]; own: boolean })
     return (
       <section className="pfx-card pfx-empty-card" aria-labelledby="pfx-rating-h">
         <h2 id="pfx-rating-h" className="pfx-h">
-          <HeadIcon icon={Trophy} tone="blue" />
           Contest rating
         </h2>
         <p className="pfx-quiet">{own ? 'No rated contests yet. Your graph starts with your first contest that has two or more players.' : 'No rated contests yet.'}</p>

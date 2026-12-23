@@ -10,6 +10,7 @@
 "use strict";
 
 const { all, get, run } = require("./db");
+const { dayOf } = require("./day");
 const email = require("./email");
 
 const DAILY_CAP = Number(process.env.DIGEST_DAILY_CAP) || 80;
@@ -113,7 +114,7 @@ async function runDigest({ now = new Date(), send = email.sendEmail, configured 
     const user = await get("SELECT username, email FROM users WHERE username = ?", [s.username]);
     if (!user || !EMAIL_RE.test(String(user.email || ""))) continue;
     if (await banned(s.username)) continue;
-    const rows = await rowsFor(s.username, utcDay);
+    const rows = await rowsFor(s.username, dayOf(now));
     // Marked first, so a failure or a crash never sends twice in a day.
     await run("INSERT OR IGNORE INTO email_digest_log(username, day, sent_at) VALUES(?,?,?)", [s.username, clock.day, now.getTime()]);
     if (!rows.length) continue;

@@ -1,0 +1,8 @@
+{
+  "title": "Bring the lost pieces back",
+  "hint": "Without the last L* the right side has no string that ends in a.",
+  "kind": "laws",
+  "laws": [
+    "tail"
+  ]
+}

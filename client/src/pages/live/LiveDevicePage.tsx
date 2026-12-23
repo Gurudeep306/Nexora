@@ -11,7 +11,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { Camera, MonitorUp, PenLine, RefreshCw, Square, Users, X } from 'lucide-react'
-import { MarkLoader } from '@/components/brand/Logo'
+import { LoadingMark } from '@/components/page/Loading'
 import { cn } from '@/lib/utils'
 import { liveApi } from '@/live/api'
 import { LiveSession, useLive } from '@/live/session'
@@ -292,7 +292,7 @@ function Msg({ title, text, busy }: { title: string; text?: string; busy?: boole
   return (
     <main className="lv-shell lv-end">
       <div className="lv-end-card">
-        {busy ? <MarkLoader label={title} /> : <h1 className="lv-end-title">{title}</h1>}
+        {busy ? <LoadingMark label={title} /> : <h1 className="lv-end-title">{title}</h1>}
         {text && <p className="lv-end-text">{text}</p>}
       </div>
     </main>

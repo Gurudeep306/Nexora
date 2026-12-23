@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" role="img" aria-label="Circuit of 2-to-1 multiplexers" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Circuit of 2-to-1 multiplexers</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<path d="M80,65 L130,82 V138 L80,155 Z"/><text x="92" y="95" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">0</text><text x="92" y="135" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">1</text><text x="112" y="115" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">M1</text><path d="M46,90 L80,90"/><text x="34" y="95" fill="currentColor" stroke="none" text-anchor="middle" >S</text><path d="M46,130 L80,130"/><text x="34" y="135" fill="currentColor" stroke="none" text-anchor="middle" >P'</text><path d="M105,146 L105,168"/><text x="105" y="184" fill="currentColor" stroke="none" text-anchor="middle" >R</text>
+<path d="M240,15 L290,32 V88 L240,105 Z"/><text x="252" y="45" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">0</text><text x="252" y="85" fill="currentColor" stroke="none" text-anchor="middle" font-size="14">1</text><text x="272" y="65" fill="currentColor" stroke="none" text-anchor="middle" font-size="13">M2</text><path d="M206,40 L240,40"/><text x="194" y="45" fill="currentColor" stroke="none" text-anchor="middle" >Q</text><path d="M206,80 L240,80"/><text x="194" y="85" fill="currentColor" stroke="none" text-anchor="middle" >0</text>
+<path d="M130,110 L265,110 L265,96"/>
+<path d="M290,60 L335,60"/>
+<text x="350" y="65" fill="currentColor" stroke="none" text-anchor="middle" >F</text>
+</svg>

@@ -54,7 +54,7 @@ function readSet(key: string): Set<string> {
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  const { user, refresh: refreshAuth } = useAuth()
+  const { user, loading: authLoading, refresh: refreshAuth } = useAuth()
   const socket = useSocket()
   const toast = useToast()
   const [status, setStatus] = useState<SiteStatus | null>(null)
@@ -98,9 +98,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const username = user?.username ?? null
+  // Asked once who is here is known, not before and then again. (The first answer
+  // is already on its way, lib/boot.ts, so this waits for nothing.)
   useEffect(() => {
-    void refresh()
-  }, [refresh, username])
+    if (!authLoading) void refresh()
+  }, [refresh, username, authLoading])
 
   // Any API call answered with site_private / account_banned / feature_disabled.
   const pending = useRef(false)
@@ -127,7 +129,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     if (!socket) return
     const onUpdate = () => void refresh()
     const onBroadcast = (a: Announcement) => {
-      toast.info(a.title || 'Announcement', a.body)
+      toast.done(a.title || 'Announcement', a.body)
       void refresh()
     }
     socket.on('site:update', onUpdate)

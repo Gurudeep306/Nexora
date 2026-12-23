@@ -28,14 +28,16 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/sc/dropdown-menu'
+import { TabsNav, TabsNavLink } from '@/components/sc/tabs'
 import { SearchInput } from '@/components/ui'
 import { BulkBar } from '@/components/ink/BulkBar'
 import { useApi } from '@/hooks/useApi'
 import { api, ApiError } from '@/lib/api'
 import { formatNumber } from '@/lib/utils'
 import type { AdminMe, AdminUserRow } from '../../types'
-import { FILTER_FIELDS, activeFilters, bulkSummary, filtersFrom, queryString, seenLabel, statusOf, toQuery, type FilterField, type Sort, type UserFilters } from './users'
+import { FILTER_FIELDS, MAX_VIEWS, VIEWS, VIEWS_KEY, activeFilters, bulkSummary, filtersFrom, queryString, readViews, seenLabel, statusOf, toQuery, viewQuery, type FilterField, type Sort, type UserFilters, type UserView } from './users'
 import './users-ink.css'
+import { Dropdown } from '@/components/sc/dropdown'
 
 const PAGE = 25
 const ROLE_WORD: Record<string, string> = { owner: 'Owner', admin: 'Admin', moderator: 'Moderator', teacher: 'Teacher', member: 'Member' }
@@ -52,6 +54,14 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
   const anchor = useRef<number | null>(null)
   const [exporting, setExporting] = useState(false)
   const [suspending, setSuspending] = useState(false)
+  const [naming, setNaming] = useState(false)
+  const [saved, setSaved] = useState<UserView[]>(() => {
+    try {
+      return readViews(localStorage.getItem(VIEWS_KEY))
+    } catch {
+      return []
+    }
+  })
   const [note, setNote] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const search = useRef<HTMLInputElement>(null)
@@ -83,6 +93,25 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
   const rows = useMemo(() => data?.users ?? [], [data])
   const chips = activeFilters(filters)
   const filtered = chips.length > 0 || !!filters.q
+
+  const views = [...VIEWS, ...saved]
+  const now = viewQuery(filters)
+  const view = views.find((v) => v.query === now)
+  const own = saved.find((v) => v.query === now)
+  const keepViews = (list: UserView[]) => {
+    setSaved(list)
+    try {
+      localStorage.setItem(VIEWS_KEY, JSON.stringify(list))
+    } catch {
+      /* storage is off: the view lasts until the page closes */
+    }
+  }
+  const openView = (v: UserView) => {
+    const f = filtersFrom(new URLSearchParams(v.query))
+    setQ(f.q)
+    setPicked(new Set())
+    patch({ ...f, sort: filters.sort })
+  }
 
   const toggle = (u: string) =>
     setPicked((p) => {
@@ -167,6 +196,22 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
 
   return (
     <div className="usr">
+      <TabsNav label="Views" className="usr-views">
+        {views.map((v) => (
+          <TabsNavLink
+            key={`${v.name}?${v.query}`}
+            current={v === view}
+            href={`?${v.query}`}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return
+              e.preventDefault()
+              openView(v)
+            }}
+          >
+            {v.name}
+          </TabsNavLink>
+        ))}
+      </TabsNav>
       <div className="usr-bar">
         <div className="usr-search">
           <SearchInput ref={search} value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Search name, username or email…" aria-label="Search members" aria-keyshortcuts="/" />
@@ -217,6 +262,7 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={() => setExporting(true)}>Export CSV…</DropdownMenuItem>
+            {own && <DropdownMenuItem onClick={() => keepViews(saved.filter((v) => v !== own))}>Remove the view “{own.name}”</DropdownMenuItem>}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -234,10 +280,17 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
             </li>
           ))}
           <li>
-            <button type="button" className="usr-clear" onClick={() => patch({ role: '', status: '', joined: '', seen: '' })}>
+            <button type="button" className="usr-clear" onClick={() => patch({ role: '', status: '', joined: '', seen: '', away: '' })}>
               Clear filters
             </button>
           </li>
+          {!view && saved.length < MAX_VIEWS && (
+            <li>
+              <button type="button" className="usr-clear" onClick={() => setNaming(true)}>
+                Save as a view…
+              </button>
+            </li>
+          )}
         </ul>
       )}
 
@@ -255,7 +308,7 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
           </button>
         </p>
       ) : (
-        <div className="usr-tablewrap">
+        <div className="usr-tablewrap aci-card aci-tablecard">
           <table className="usr-table" aria-busy={loading}>
             <caption className="sr-only">Members{filtered ? ', filtered' : ''}. Sorted by {SORT_LABEL[filters.sort].toLowerCase()}.</caption>
             <thead>
@@ -406,6 +459,15 @@ export function UsersInk({ onOpenUser, revision, me, onChanged }: { onOpenUser: 
         )}
       </BulkBar>
 
+      <NameViewDialog
+        open={naming}
+        onOpenChange={setNaming}
+        taken={views.map((v) => v.name.toLowerCase())}
+        onSave={(name) => {
+          keepViews([...saved, { name, query: now }])
+          setNaming(false)
+        }}
+      />
       <ExportDialog open={exporting} onOpenChange={setExporting} filters={filters} total={total} />
       <SuspendDialog
         open={suspending}
@@ -430,6 +492,47 @@ function SortHead({ label, sort, current, onSort, className }: { label: string; 
         {on && <Icon icon={sort === 'name' ? ChevronUp : ChevronDown} size={16} />}
       </button>
     </th>
+  )
+}
+
+function NameViewDialog({ open, onOpenChange, taken, onSave }: { open: boolean; onOpenChange: (o: boolean) => void; taken: string[]; onSave: (name: string) => void }) {
+  const [name, setName] = useState('')
+  const clean = name.trim()
+  const used = taken.includes(clean.toLowerCase())
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent size="sm">
+        <DialogTitle>Save this view</DialogTitle>
+        <DialogDescription>It becomes a tab above the table, on this device.</DialogDescription>
+        <form
+          className="usr-form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (!clean || used) return
+            onSave(clean)
+            setName('')
+          }}
+        >
+          <label className="usr-field">
+            <span>Name</span>
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} required aria-invalid={used || undefined} aria-describedby={used ? 'usr-view-used' : undefined} />
+          </label>
+          {used && (
+            <p id="usr-view-used" className="usr-note" role="alert">
+              There is already a view with this name.
+            </p>
+          )}
+          <DialogFooter>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="primary" disabled={!clean || used}>
+              Save view
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   )
 }
 
@@ -486,11 +589,11 @@ function SuspendDialog({ open, onOpenChange, count, onSuspend }: { open: boolean
         >
           <label className="usr-field">
             <span>For</span>
-            <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+            <Dropdown value={days} onChange={(e) => setDays(Number(e.target.value))}>
               <option value={1}>1 day</option>
               <option value={7}>7 days</option>
               <option value={30}>30 days</option>
-            </select>
+            </Dropdown>
           </label>
           <label className="usr-field">
             <span>Reason (they see this)</span>

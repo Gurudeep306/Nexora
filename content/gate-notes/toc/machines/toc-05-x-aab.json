@@ -1,0 +1,127 @@
+{
+  "title": "As many aab as baa",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aabaa",
+    "baab",
+    "aab",
+    "baa"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "a",
+      "b",
+      "aa",
+      "ba"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          1.5,
+          1.4
+        ]
+      },
+      {
+        "id": "aa",
+        "label": "aa",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "ba",
+        "label": "ba",
+        "at": [
+          0,
+          1.4
+        ]
+      },
+      {
+        "id": "aab",
+        "label": "aab",
+        "at": [
+          4.5,
+          0
+        ]
+      },
+      {
+        "id": "baa",
+        "label": "baa",
+        "at": [
+          0,
+          2.8
+        ]
+      },
+      {
+        "id": "aaba",
+        "label": "aaba",
+        "at": [
+          3,
+          1.4
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "aa",
+        "b": "b"
+      },
+      "b": {
+        "a": "ba",
+        "b": "b"
+      },
+      "aa": {
+        "a": "aa",
+        "b": "aab"
+      },
+      "ba": {
+        "a": "baa",
+        "b": "b"
+      },
+      "aab": {
+        "a": "aaba",
+        "b": "aab"
+      },
+      "baa": {
+        "a": "baa",
+        "b": "b"
+      },
+      "aaba": {
+        "a": "aa",
+        "b": "aab"
+      }
+    }
+  }
+}

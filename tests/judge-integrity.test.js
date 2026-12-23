@@ -5,6 +5,7 @@
 const { freePort } = require('./helpers/free-port');
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { dayOf } = require('../src/day');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -95,7 +96,7 @@ test.before(async () => {
     dailyP = add('9001F', 1500);
     db.prepare('INSERT OR REPLACE INTO cf_dataset_tests(id, tests, exact, fetched_at) VALUES(?,?,1,?)').run('9001/F', JSON.stringify([{ input: '21', output: '42' }]), Date.now());
     db.prepare("INSERT INTO daily_challenges(date, problem_rowid, difficulty, bonus_xp) VALUES(?,?,'easy',50)")
-      .run(new Date().toISOString().slice(0, 10), dailyP);
+      .run(dayOf(), dailyP);
   });
   alice = await signup(A);
   bob = await signup(B);
@@ -197,7 +198,7 @@ test("today's daily challenge adds its bonus once, on the solve that solves it",
   // A problem solved before it became today's challenge: re-solving it earns nothing.
   const before = xpOf(A, stored);
   withDb((db) => db.prepare("INSERT OR IGNORE INTO daily_challenges(date, problem_rowid, difficulty, bonus_xp) VALUES(?,?,'medium',50)")
-    .run(new Date().toISOString().slice(0, 10), stored));
+    .run(dayOf(), stored));
   assert.equal((await call('POST', '/api/judge', alice, { problem_id: stored, language: 'javascript', code: DOUBLE })).body.verdict, 'AC');
   assert.equal(xpOf(A, stored), before, 'no bonus for re-solving an already solved problem');
 });

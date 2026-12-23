@@ -7,16 +7,18 @@
   past questions and the earned finish. Study state lives in
   src/gate/notes/progress.ts.
 */
-import { Suspense, lazy } from 'react'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { Link, useParams } from 'react-router-dom'
 import { useLesson, useSubjectTree } from '@/gate/notes/api'
 import { useNotesLang } from '@/gate/notes/lang'
 import { EmptyState } from '@/components/sc/empty-state'
 import { Button } from '@/components/sc/button'
 import { PageSkeleton } from '@/components/page/Skeletons'
+import { useCrumbs } from '@/components/shell/crumbsStore'
 import '@/learn/ui/learn-ink.css'
 
-const InkNotesReader = lazy(() => import('./InkNotesReader'))
+const InkNotesReader = pageLazy(() => import('./InkNotesReader'), { withParent: true })
 
 export default function NotesLessonPage() {
   const { subject = '', lesson = '' } = useParams()
@@ -24,6 +26,10 @@ export default function NotesLessonPage() {
   const r = useLesson(subject, lesson, lang)
   const tree = useSubjectTree(subject)
   const data = r.data && r.data.lesson.id === lesson ? r.data : null
+  // The trail names the subject and the lesson in full ("Operating Systems › Process states, the PCB and
+  // context switching"), not the address ("OS › Process states").
+  const subjectName = tree.data?.subject?.title
+  useCrumbs(data ? [...(subjectName ? [{ label: subjectName, to: `/courses/${encodeURIComponent(subject)}` }] : []), { label: data.lesson.title }] : null)
 
   if (r.error && !data) {
     const missing = /404|unknown/i.test(r.error)

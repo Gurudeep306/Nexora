@@ -1,0 +1,44 @@
+{
+ "kind": "compiler",
+ "view": "blocks/paths",
+ "title": "Count the paths",
+ "hint": "Where arrows meet, add.",
+ "data": {
+  "tries": [
+   {
+    "name": "Two ifs in a row",
+    "lines": [
+     "if a < b goto 4",
+     "x = 1",
+     "goto 5",
+     "x = 2",
+     "if c < d goto 8",
+     "y = 1",
+     "goto 9",
+     "y = 2",
+     "print y"
+    ]
+   },
+   {
+    "name": "One inside the other",
+    "lines": [
+     "if a < b goto 6",
+     "if c < d goto 5",
+     "x = 1",
+     "goto 7",
+     "x = 2",
+     "x = 3",
+     "print x"
+    ]
+   },
+   {
+    "name": "No else",
+    "lines": [
+     "if a < b goto 3",
+     "x = 1",
+     "print x"
+    ]
+   }
+  ]
+ }
+}

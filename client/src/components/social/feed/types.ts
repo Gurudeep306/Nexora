@@ -98,6 +98,7 @@ export type NotificationType =
   | 'room_invite'
   | 'missed_call'
   | 'reminder'
+  | 'job_alert'
 
 export interface NotificationGroup {
   id: number

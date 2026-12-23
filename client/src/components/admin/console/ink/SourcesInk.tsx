@@ -14,6 +14,7 @@
   their current parts in their tabs for now. API: /api/problem-sources*
   (unchanged). Words in ./sources.ts (tested). No toasts for errors (D36).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Ellipsis, ExternalLink } from '@/components/icon/lucide'
@@ -154,7 +155,7 @@ function SourcesTable() {
     }
   }
 
-  if (loading && !data) return <p className="spi-quiet">Loading the sources…</p>
+  if (loading && !data) return <PageLoading label="Loading the sources" />
   if (error || !data)
     return (
       <div className="spi-failed" role="alert">
@@ -178,97 +179,99 @@ function SourcesTable() {
           {syncingAll ? `Syncing all · ${toGo.length} to go` : 'Sync all'}
         </Button>
       </div>
-      <table className="spi-table">
-        <thead>
-          <tr>
-            <th scope="col">Judge</th>
-            <th scope="col" className="spi-statcol">
-              Status
-            </th>
-            <th scope="col" className="spi-num spi-wide">
-              Problems
-            </th>
-            <th scope="col" className="spi-num spi-wide">
-              Statements
-            </th>
-            <th scope="col" className="spi-wide">
-              Last sync
-            </th>
-            <th scope="col" className="spi-on">
-              On
-            </th>
-            <th scope="col" className="spi-more">
-              <span className="sr-only">More</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {sources.map((s) => {
-            const st = busy === `test:${s.id}` ? { tone: 'off' as Tone, text: 'Testing…' } : sourceStatus(s, now)
-            return (
-              <tr key={s.id} data-off={!s.enabled || undefined}>
-                <th scope="row">
-                  <button type="button" className="spi-open" onClick={() => setOpen(s.id)} aria-haspopup="dialog">
-                    {s.label}
-                  </button>
-                  {s.label !== s.name && <span className="spi-meta"> {s.name}</span>}
-                  {s.kind !== 'stdin' && <span className="spi-meta spi-block">{KIND_LABEL[s.kind]}</span>}
-                  {/* Phones: the status sits under the name (its own column is hidden). */}
-                  <span className="spi-phone">
+      <div className="aci-card aci-tablecard">
+        <table className="spi-table">
+          <thead>
+            <tr>
+              <th scope="col">Judge</th>
+              <th scope="col" className="spi-statcol">
+                Status
+              </th>
+              <th scope="col" className="spi-num spi-wide">
+                Problems
+              </th>
+              <th scope="col" className="spi-num spi-wide">
+                Statements
+              </th>
+              <th scope="col" className="spi-wide">
+                Last sync
+              </th>
+              <th scope="col" className="spi-on">
+                On
+              </th>
+              <th scope="col" className="spi-more">
+                <span className="sr-only">More</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {sources.map((s) => {
+              const st = busy === `test:${s.id}` ? { tone: 'off' as Tone, text: 'Testing…' } : sourceStatus(s, now)
+              return (
+                <tr key={s.id} data-off={!s.enabled || undefined}>
+                  <th scope="row">
+                    <button type="button" className="spi-open" onClick={() => setOpen(s.id)} aria-haspopup="dialog">
+                      {s.label}
+                    </button>
+                    {s.label !== s.name && <span className="spi-meta"> {s.name}</span>}
+                    {s.kind !== 'stdin' && <span className="spi-meta spi-block">{KIND_LABEL[s.kind]}</span>}
+                    {/* Phones: the status sits under the name (its own column is hidden). */}
+                    <span className="spi-phone">
+                      <Dot tone={st.tone}>{st.text}</Dot>
+                      {s.lastError && !s.running && (
+                        <button type="button" className="spi-link spi-block" onClick={() => setOpen(s.id)}>
+                          View log
+                        </button>
+                      )}
+                    </span>
+                    {rowError?.id === s.id && (
+                      <span className="spi-error spi-block" role="alert">
+                        {rowError.text}
+                      </span>
+                    )}
+                  </th>
+                  <td className="spi-statcol">
                     <Dot tone={st.tone}>{st.text}</Dot>
                     {s.lastError && !s.running && (
                       <button type="button" className="spi-link spi-block" onClick={() => setOpen(s.id)}>
                         View log
                       </button>
                     )}
-                  </span>
-                  {rowError?.id === s.id && (
-                    <span className="spi-error spi-block" role="alert">
-                      {rowError.text}
-                    </span>
-                  )}
-                </th>
-                <td className="spi-statcol">
-                  <Dot tone={st.tone}>{st.text}</Dot>
-                  {s.lastError && !s.running && (
-                    <button type="button" className="spi-link spi-block" onClick={() => setOpen(s.id)}>
-                      View log
-                    </button>
-                  )}
-                </td>
-                <td className="spi-num spi-wide">{num(s.problems)}</td>
-                <td className="spi-num spi-wide">{num(s.statements)}</td>
-                <td className="spi-wide">{s.lastSync ? agoText(s.lastSync, now) : '–'}</td>
-                <td className="spi-on">
-                  <Switch
-                    checked={s.enabled}
-                    aria-label={`Show ${s.label} problems`}
-                    disabled={busy === `save:${s.id}`}
-                    onCheckedChange={(v) => void save(s.id, { enabled: v }, v ? `${s.label} is on` : `${s.label} is off`)}
-                  />
-                </td>
-                <td className="spi-more">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`More for ${s.label}`} />}>
-                      <Icon icon={Ellipsis} size={16} />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem disabled={!!s.running || !!busy} onClick={() => void startSync(s)}>
-                        Sync now
-                      </DropdownMenuItem>
-                      <DropdownMenuItem disabled={!!s.running || !!busy} onClick={() => void runTest(s)}>
-                        Test connection
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={() => setOpen(s.id)}>Details…</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+                  </td>
+                  <td className="spi-num spi-wide">{num(s.problems)}</td>
+                  <td className="spi-num spi-wide">{num(s.statements)}</td>
+                  <td className="spi-wide">{s.lastSync ? agoText(s.lastSync, now) : '–'}</td>
+                  <td className="spi-on">
+                    <Switch
+                      checked={s.enabled}
+                      aria-label={`Show ${s.label} problems`}
+                      disabled={busy === `save:${s.id}`}
+                      onCheckedChange={(v) => void save(s.id, { enabled: v }, v ? `${s.label} is on` : `${s.label} is off`)}
+                    />
+                  </td>
+                  <td className="spi-more">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={`More for ${s.label}`} />}>
+                        <Icon icon={Ellipsis} size={16} />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem disabled={!!s.running || !!busy} onClick={() => void startSync(s)}>
+                          Sync now
+                        </DropdownMenuItem>
+                        <DropdownMenuItem disabled={!!s.running || !!busy} onClick={() => void runTest(s)}>
+                          Test connection
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={() => setOpen(s.id)}>Details…</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
       <SourceSheet
         source={current}
         now={now}

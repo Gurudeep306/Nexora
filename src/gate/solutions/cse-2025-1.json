@@ -1112,7 +1112,7 @@
           "reason": "True: the lexical analyser installs identifiers in the symbol table as it creates tokens."
         }
       ],
-      "shortcut": "Code generation must know each variable's address/size — that comes from the symbol table, so it is definitely needed after parsing.",
+      "shortcut": "Code generation needs the offset of every variable, and it comes after parsing. So “not required after parsing” is false: C.\n\n- **Works when:** a statement ends the life of the table before the last phase.\n- **Fails when:** it says “not required at **run time**”. That is true for a normal compiled program.",
       "pitfalls": [
         "Rejecting (D) because the table is also filled by later phases — it is still created in lexical analysis.",
         "Thinking only the parser uses the symbol table."
@@ -1175,7 +1175,7 @@
           "reason": "Constant folding just evaluates constant expressions at compile time; it needs no liveness information."
         }
       ],
-      "shortcut": "Liveness has two classic uses: **register allocation** and **dead-code elimination** — only the first is offered.",
+      "shortcut": "Ask which option needs to know **whether a value is still read later**. A register can be given away only when its value is dead, so register assignment needs it: (B). Constant folding and strength reduction look at the operation itself, and calls are managed while the program runs.\n\n- **Works when:** the options name tasks of the compiler. Liveness serves register allocation and dead code elimination.\n- **Fails when:** both of these are offered. Then the question must say which one it means, or accept both.",
       "pitfalls": [
         "Confusing constant folding with constant propagation (which uses reaching definitions, still not liveness)."
       ],
@@ -2123,7 +2123,8 @@
             }
           }
         ]
-      }
+      },
+      "shortcut": "Put in the shortest A and B: `aab` and `abb`. C has neither, and D has neither. One more b gives `aabb`. It is $a^2b^2$, so A has it, and B does not. Mark A.\n\n- **Works when:** the options already differ on strings of length 4 or less.\n- **Fails when:** you stop after the shortest strings. A and B both contain `aab` and `abb`. Only `aabb` tells them apart."
     },
     "cse-2025-1-cs-10": {
       "approach": "Divide by $2^n$: with $U(n) = T(n)/2^n$ the recurrence becomes $U(n) = U(n-1) + n$, a plain sum. This gives the exact closed form, so the $\\Theta$ bound is immediate.",
@@ -3332,7 +3333,7 @@
           "reason": "False statement: the subset-construction DFA has $\\le 2^n$ states, so not every DFA has $> 2^n$ states."
         }
       ],
-      "shortcut": "Subset construction ⇒ some DFA has $\\le 2^n$ states, so (C) is true and its negation-like claim (D) is false; \"may have fewer\" claims are always possible because the given NFA need not be minimal.",
+      "shortcut": "Read the small words. “May” needs one example, and a wasteful NFA for $\\Sigma^*$ gives it for A and B. C is the subset construction, and it breaks “every” in D. So D is false.\n\n- **Works when:** the claim says *may* or *there exists*.\n- **Fails when:** it says *must*. “$L$ must have an NFA with fewer than $n$ states” is false, because the given NFA may be the smallest.",
       "pitfalls": [
         "Reading the question as \"which are TRUE\" — it asks for the FALSE ones.",
         "Thinking (B) is false because \"DFAs are bigger than NFAs\": the blow-up is only an upper bound; a DFA can be smaller than a non-minimal NFA.",
@@ -3504,7 +3505,7 @@
         "number": 195,
         "matchesKey": true
       },
-      "shortcut": "\"At least one\" ⇒ complement. $3^n - 3 \\cdot 2^{n-1}$ with $n = 5$: $243 - 48 = 195$.",
+      "shortcut": "“At least one” is everything minus none. With no equal neighbours, the first symbol has 3 choices and each later one has 2: $3 \\cdot 2^4 = 48$. So $3^5 - 48 = 195$.\n\n- **Works when:** every equal pair counts: `aa`, `bb` and `cc`.\n- **Fails when:** only one pair counts. For “at least one `aa`” a later symbol may still be `b` after `b`, and the answer is 79.",
       "pitfalls": [
         "Counting the 4 adjacent positions × 3 doubled letters × $3^3$ fillers $= 324$: this over-counts strings with several equal pairs (e.g. \"aaaaa\").",
         "Using $2^5$ instead of $3 \\cdot 2^4$ for the complement (the first symbol has 3 choices, not 2)."
@@ -5216,7 +5217,7 @@
           "reason": "$L_2$ is regular: any $a^k\\beta a^k$ is $a\\beta'a$, and every $a\\beta a$ is in $L_2$."
         }
       ],
-      "shortcut": "When $\\alpha$ ranges over a one-letter alphabet, $\\alpha\\beta\\alpha$ shrinks to $\\alpha=$ single letter → regular. Over $\\{a,b\\}$ a string like $ab^m\\,ab^n$ forces $\\alpha = ab^n$, so a DFA would need to compare $m$ with $n$ → not regular.",
+      "shortcut": "Shrink $\\alpha$ to one letter. In $L_2$ this always works: the string starts and ends with a, length at least 3. In $L_1$ it fails for `abbab`, where $\\alpha = ab$ is needed. So **C**.\n\n- **Works when:** shrinking works for **every** string of the language.\n- **Fails when:** you reject everything over two letters. $\\alpha\\beta\\alpha^R$ over $\\{a,b\\}$ does shrink, because first and last letter are equal: regular.",
       "pitfalls": [
         "Assuming \"first letter = last letter\" describes $L_1$; it misses strings such as $abbab$ with different end letters.",
         "Thinking $L_2$ needs counting because both $\\alpha$'s must match — the $\\beta$ in the middle absorbs the extra $a$'s."
@@ -5333,7 +5334,7 @@
           "reason": "$L_2$ is context-free — it is $a^m (b^n c^n) c^m$, generated by a simple grammar."
         }
       ],
-      "shortcut": "\"Sum\" constraints like $c^{m+n}$ after $a^m b^n$ nest (CFL). Here $L_1$ additionally ties $a$ to $b$ **and** $c$ to $a$ — like $a^m b^m c^m$ with an inequality — two uses of one counter ⇒ not CFL.",
+      "shortcut": "In $L_1$ the letter $n$ appears only in $c^{m+n}$. So it says just “more c's than a's”, on top of $a^mb^m$: three counts tied together, not context-free. In $L_2$ the sum is one balance: context-free. C.\n\n- **Works when:** the extra letter appears in no other block.\n- **Fails when:** it does appear elsewhere. In $L_2$ $n$ also counts the b's, so $c^{m+n}$ is a real sum and is fine.",
       "pitfalls": [
         "Thinking $L_1$ is \"easier\" than $L_2$ because it has fewer free variables; the extra equality $\\#a=\\#b$ is what breaks context-freeness.",
         "Choosing a pumping string where $n$ is large (e.g. $a^pb^pc^{2p}$): pumping the $c$s down then stays in the language — use the tight $c^{p+1}$."
@@ -5391,7 +5392,7 @@
           "reason": "The first FOLLOW rule puts \\$ into $\\mathit{Follow}(S)$ for the start symbol $S$."
         }
       ],
-      "shortcut": "ε lives only in FIRST; \\$ lives only in FOLLOW (starting with FOLLOW of the start symbol). So the true pair is \"ε in FIRST\" + \"\\$ in FOLLOW(S)\".",
+      "shortcut": "Each sign has one home: ε lives in FIRST, `$` in FOLLOW. A and D put them home. B and C do not. So **A and D**.\n\n- **Works when:** the statement says into which set ε or the end marker goes.\n- **Fails when:** it speaks of the parsing table. There an ε-rule does stand under `$`, though ε is in no FOLLOW set.",
       "pitfalls": [
         "Mixing up the two special symbols: putting \\$ into FIRST(S) or ε into FOLLOW(A)."
       ],
@@ -5760,7 +5761,7 @@
           "reason": "$b$ has no $aba$ yet is rejected; $abab$ contains $aba$ yet is accepted."
         }
       ],
-      "shortcut": "A \"contains pattern\" DFA has a final state that loops to itself on both symbols. Here the final state has outgoing edges to $q_2$ and $q_1$, so it is an \"ends with\" DFA — for the spelled path $bab$.",
+      "shortcut": "Arrows leave the accepting state, so it cannot mean “contains” (B). The shortest accepted string is `bab`, so look at C. $\\varepsilon$ is rejected although it has zero b's and no aba, so A and D are out. Only C.\n\n- **Works when:** there is one accepting state and you can see whether it loops on every symbol.\n- **Fails when:** the accepting state does loop on every symbol. Then the pattern, once found, stays found: “contains”, not “ends with”.",
       "pitfalls": [
         "Choosing (B) because the forward path spells $bab$: \"contains\" would need the final state to be a trap that never leaves."
       ],
@@ -5976,7 +5977,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Count distinct leaders: first line + distinct jump targets (3) + lines after conditional jumps that exist (2) = 1 + 3 + 2 = 6.",
+      "shortcut": "Three jumps. Targets 1003, 1002, 1013; lines after them 1010, 1012 (1018 does not exist); and line 1001. One set of **6** numbers, so 6 blocks.\n\n- **Works when:** you drop a number past the last line.\n- **Fails when:** a line is both a target and the line after a jump. Adding 1 + 3 + 2 without looking would then count it twice.",
       "pitfalls": [
         "Forgetting that 1002 is a jump target (from 1011) — it splits `i = 1` and `j = 1` into separate blocks, giving 5 if missed.",
         "Making 1012 part of the block before it: it follows a conditional jump, so it starts a new block.",
@@ -6886,7 +6887,7 @@
         "number": 5,
         "matchesKey": true
       },
-      "shortcut": "Merge the identical rows first ($B = E$, $D = H$); then $A \\to (F, B)$ and $C \\to (F, E = B)$ are identical too. Five rows remain, and their output rows plus one round of refinement show no further merge: 5. (Identical-row merging happens to finish this table; it is not a complete method in general.)",
+      "shortcut": "Merge equal rows: B = E and D = H. After renaming, A and C are equal too. Five rows are left. Their outputs are 00, 00, 10, 11, 01, and only A and B could still merge. On 0 they go to F and D, which differ: 5.\n\n- **Works when:** you also check the rows that are left.\n- **Fails when:** you stop when no rows are equal. In a table where two states lead to each other, they can still be equivalent.",
       "pitfalls": [
         "Counting the blocks of $P_0$ (4): two of those states are not equivalent ($A$ and $B$ differ on the input string 0 1: outputs 0, 1 from $A$ and 0, 0 from $B$).",
         "Merging $B = E$ and $D = H$ and stopping (6): after those merges $A$ and $C$ have identical rows as well.",

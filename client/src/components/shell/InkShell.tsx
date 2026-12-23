@@ -18,7 +18,8 @@ import { PrintFooter } from './PrintFooter'
 import { useTrailRecorder } from '@/lib/backNav'
 import { PageErrorBoundary } from './feedback/PageError'
 import { openShortcuts } from '@/components/layout/ShortcutsDialog'
-import { RouteProgress } from '@/components/layout/RouteProgress'
+import { PageLoading } from '@/components/page/Loading'
+import { InPage } from '@/lib/inPage'
 import { DockSync } from '@/components/layout/DockSync'
 import { openPaletteWithQuery, paletteIsMounted, queuePalette } from '@/components/layout/palette'
 import { LookSync } from '@/components/look/LookSync'
@@ -34,6 +35,7 @@ import { prefersReducedMotion } from '@/lib/inkMotion'
 import { ShellSync } from './ShellSync'
 import { PageTitle } from './PageTitle'
 import { Sidebar } from './Sidebar'
+import { CustomizeHost } from './CustomizeHost'
 import { TopBar } from './TopBar'
 import { PhoneTopBar } from './PhoneTopBar'
 import { CallCapsule } from './call/CallCapsule'
@@ -105,6 +107,14 @@ export function InkShell() {
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [panelParam, paletteParam, keysParam])
+  // The Inbox as a phone or tablet sheet covers the whole page, so it is never brought back on a new
+  // page or a reload (a remembered sheet trapped people in the Inbox; owner, 2026-12-20). Docked or
+  // floating beside the page it stays remembered. ?panel=inbox still opens it.
+  const sheetMode = usePanelMode() === 'sheet'
+  useEffect(() => {
+    if (sheetMode && !panelParam && getShell().device.rightPanel === 'inbox') setDevice({ rightPanel: null })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, sheetMode])
   const setYouOpen = useCallback(
     (open: boolean) =>
       setParams(
@@ -314,9 +324,9 @@ export function InkShell() {
       <LookSync />
       <DockSync />
       <ShellSync />
+      <CustomizeHost />
       <PageTitle />
       <GlobalActions />
-      <RouteProgress />
       {idle && (
         <Suspense fallback={null}>
           <Palette />
@@ -350,7 +360,10 @@ export function InkShell() {
           {phone && focus !== 'exam' && <CallCapsule phone />}
           {phone && focus !== 'exam' && <ConnectionChip phone />}
           <main id="main-content" tabIndex={-1} className="ink-main" data-focus={focus}>
-            {page}
+            {/* Kept outside the page's key: moving on keeps the old page up, and only a first visit shows this. */}
+            <InPage value={true}>
+              <Suspense fallback={<PageLoading />}>{page}</Suspense>
+            </InPage>
             <PrintFooter />
           </main>
         </div>

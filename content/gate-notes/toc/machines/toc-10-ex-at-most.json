@@ -1,0 +1,18 @@
+{
+  "kind": "decide",
+  "title": "At most 3 strings?",
+  "scene": "grow",
+  "strings": [
+    "1",
+    "00",
+    "010",
+    "11"
+  ],
+  "test": "at most",
+  "n": 3,
+  "end": {
+    "title": "Now the no is final",
+    "text": "More strings can never bring the yes back. So the no can be seen, and the yes cannot.",
+    "result": "“At least 4” is RE. “At most 3” is not."
+  }
+}

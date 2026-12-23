@@ -26,6 +26,7 @@ const path = require("path");
 const rateLimit = require("express-rate-limit");
 const { notHiddenSql } = require("../members/hidden");
 const { errMessage } = require("../http-error");
+const { dayOf, addDays } = require("../day");
 const { getSessionUser } = require("../middleware/auth");
 const { can } = require("../authz/permissions");
 const content = require("../authz/content");
@@ -1756,7 +1757,7 @@ function createSocialRouter(deps) {
       // Followers-only to a stranger, or a "Private profile" (src/routes/profile.js): the locked answer.
       if (!(await canSee(req, user.username)) || (await hiddenFromViewer({ get }, req, user.username))) return res.json({ ok: true, locked: true });
       const u = user.username;
-      const since = new Date(Date.now() - 371 * DAY).toISOString().slice(0, 10);
+      const since = addDays(dayOf(), -371);
       // This user's progress is read ONCE (by index) and joined with the
       // in-memory problem catalog for the totals, difficulty split, topics
       // and recent solves (was four passes over progress + a lookup per row).

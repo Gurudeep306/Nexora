@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApiError } from '@/lib/api'
+import { useWait } from '@/lib/useWait'
 
 interface ApiState<T> {
   data: T | null
@@ -15,13 +16,23 @@ interface ApiState<T> {
  * changes — and are dropped after MAX_AGE_MS.
  */
 const MAX_AGE_MS = 10 * 60 * 1000
-const cache = new Map<string, { data: unknown; at: number }>()
+const cache = new Map<string, { data: unknown; at: number; warmed?: boolean }>()
 const inflight = new Map<string, Promise<unknown>>()
 let scope: string | null = null
+// Before the app knows who is here, a page's first data may already be loading with this
+// visitor's own session: it belongs to whoever that turns out to be, so it is kept.
+let scopeKnown = false
+let changes = 0 // times the visitor changed after that
 
 /** Call when the signed-in user changes; drops every cached response. */
 export function setApiCacheScope(next: string | null) {
+  if (!scopeKnown) {
+    scopeKnown = true
+    scope = next
+    return
+  }
   if (next === scope) return
+  changes++
   scope = next
   cache.clear()
   inflight.clear()
@@ -54,15 +65,23 @@ export function writeApiCache<T>(key: string, data: T | null): void {
   watchers.get(key)?.forEach((w) => w(data))
 }
 
+/** Is the visitor still the one who was here when this request began? */
+function ownerCheck(): () => boolean {
+  const known = scopeKnown
+  const owner = scope
+  const turn = changes
+  return () => (known ? owner === scope : turn === changes)
+}
+
 /** Run fetcher once per key at a time (shared by prefetch and mounted hooks). */
 function fetchShared<T>(key: string | undefined, fetcher: () => Promise<T>): Promise<T> {
   if (!key) return fetcher()
   const pending = inflight.get(key)
   if (pending) return pending as Promise<T>
-  const owner = scope
+  const mine = ownerCheck()
   const p = fetcher().then(
     (data) => {
-      if (owner === scope) cache.set(key, { data, at: Date.now() })
+      if (mine()) cache.set(key, { data, at: Date.now() })
       if (inflight.get(key) === p) inflight.delete(key)
       return data
     },
@@ -82,7 +101,23 @@ function fetchShared<T>(key: string | undefined, fetcher: () => Promise<T>): Pro
 export function prefetchApi<T>(key: string, fetcher: () => Promise<T>): void {
   const hit = cache.get(key)
   if ((hit && Date.now() - hit.at < 30_000) || inflight.has(key)) return
-  fetchShared(key, fetcher).catch(() => {})
+  const mine = ownerCheck()
+  fetchShared(key, fetcher).then(
+    () => {
+      const now = cache.get(key)
+      if (now && mine()) now.warmed = true
+    },
+    () => {},
+  )
+}
+
+/** Data a prefetch loaded moments ago: the first page to show it does not ask for it again. */
+const WARM_MS = 20_000
+function takeWarm(key: string | undefined): boolean {
+  const hit = key ? cache.get(key) : undefined
+  if (!hit?.warmed) return false
+  hit.warmed = false
+  return Date.now() - hit.at < WARM_MS
 }
 
 export function useApi<T>(
@@ -122,6 +157,7 @@ export function useApi<T>(
       if (silent && cached !== null) {
         // Show what we have; revalidate quietly.
         setState({ data: cached, loading: false, error: null })
+        if (takeWarm(key)) return
       } else {
         setState((s) => ({ ...s, loading: true, error: null }))
       }
@@ -181,6 +217,9 @@ export function useApi<T>(
       return { ...previous, data }
     })
   }, [])
+
+  // The page has nothing to show for this call yet: the top line runs (docs/ui/loading.md).
+  useWait(state.loading && state.data === null)
 
   return { ...state, refetch, setData }
 }

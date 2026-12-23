@@ -1,0 +1,43 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Two names for one cell",
+  "hint": "Every arrow from a parameter ends at the one cell it names.",
+  "data": {
+    "focus": "passing",
+    "passing": "reference",
+    "tries": [
+      {
+        "name": "Swap",
+        "lines": [
+          "void swap(x, y) {",
+          "  int t = x;",
+          "  x = y;",
+          "  y = t;",
+          "}",
+          "void main() {",
+          "  int a = 3;",
+          "  int b = 8;",
+          "  swap(a, b);",
+          "  print(a, b);",
+          "}"
+        ]
+      },
+      {
+        "name": "A global",
+        "lines": [
+          "int g = 2;",
+          "void f(x) {",
+          "  x = x * 5;",
+          "  g = g + 1;",
+          "  print(x);",
+          "}",
+          "void main() {",
+          "  f(g);",
+          "  print(g);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

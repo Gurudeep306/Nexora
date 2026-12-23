@@ -1,6 +1,6 @@
 /*
-  The phone top bar (docs/redesign/02-shell.md §4, phone): on deep pages a
-  "‹ Parent" back link (useSmartBack, as BackButton: the page you came from,
+  The phone top bar (docs/redesign/02-shell.md §4, phone): on every page but
+  Home (owner, 2026-12-20: no page without a way back) a "‹ Parent" back link (useSmartBack, as BackButton: the page you came from,
   else one level up) with the page title beside it, else the area name as the
   title; on the right Search (⌘K as a full sheet), Ask, Admin for staff, the bell, the timer
   while a block runs (minutes only), and the avatar that opens the You sheet.
@@ -33,7 +33,8 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
   // second arrow beside it (owner, 2026-12-19).
   const { pathname, search } = useLocation()
   const inChat = pathname === '/social' && /[?&]c=/.test(search)
-  const deep = trail.length > 1 && !inChat
+  // Every page but Home has a way back: the page you came from, else one level up (owner, 2026-12-20).
+  const deep = !inChat && !!back.target
   const title = trail[trail.length - 1]?.label ?? 'NexoraGuru'
   // The place's name shows only when it fits whole beside the title (about 11 letters at 360 px);
   // otherwise the arrow alone, named by aria-label, so the title is never cut to one letter.
@@ -43,7 +44,7 @@ export function PhoneTopBar({ onOpenYou, youRef }: { onOpenYou: () => void; youR
 
   return (
     <header className="tb tb-phone" data-ui="ink-topbar">
-      {deep && back.target && (
+      {deep && (
         <button type="button" className="tb-back" onClick={back.go} aria-label={back.label}>
           <Icon icon={ChevronLeft} size={20} />
           {showPlace && <span className="tb-back-label">{place}</span>}
