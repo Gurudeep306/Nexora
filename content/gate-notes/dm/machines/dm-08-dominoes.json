@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/pairs",
+ "title": "Dominoes with 0 to 6",
+ "hint": "Seven numbers, called 1 to 7 here.",
+ "rest": "last",
+ "data": {
+  "k": 7,
+  "same": "yes"
+ }
+}

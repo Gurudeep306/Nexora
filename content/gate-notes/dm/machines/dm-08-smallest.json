@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/smallest",
+ "title": "Everyone is equally likely",
+ "hint": "The numbers in the circles are elements, not values.",
+ "data": {
+  "a": "1 2",
+  "b": "2 3",
+  "n": 4
+ }
+}

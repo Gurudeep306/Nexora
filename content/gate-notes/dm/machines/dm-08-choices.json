@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "counting/choices",
+ "title": "A tree of choices",
+ "hint": "Every end of the tree is one way.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "a b | x y z",
+   "0 1 | 0 1 | 0 1",
+   "− w hw | − w hw"
+  ]
+ }
+}

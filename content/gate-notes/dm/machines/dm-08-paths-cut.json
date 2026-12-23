@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/paths",
+ "title": "One step closed",
+ "data": {
+  "w": 3,
+  "h": 4,
+  "tries": [
+   "cut 1,2-2,2",
+   "close 2,2"
+  ]
+ }
+}

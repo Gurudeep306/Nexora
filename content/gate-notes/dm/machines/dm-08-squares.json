@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/divisors",
+ "title": "The square divisors of 144",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "144",
+   "3600"
+  ],
+  "which": "square"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/near",
+ "title": "Apart: use the gaps",
+ "data": {
+  "all": "ABCDE",
+  "group": "ACE",
+  "how": "apart"
+ }
+}

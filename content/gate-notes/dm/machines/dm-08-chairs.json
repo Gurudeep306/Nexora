@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/chairs",
+ "title": "Your turn: chairs round a table",
+ "data": {
+  "n": 7,
+  "k": 3,
+  "answer": "1,3,5"
+ }
+}

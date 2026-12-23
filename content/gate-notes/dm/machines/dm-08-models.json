@@ -1,0 +1,71 @@
+{
+ "kind": "discrete",
+ "view": "counting/ask",
+ "title": "Your turn: which count is it?",
+ "data": {
+  "ask": "Four balls go into two boxes, and a box may stay empty. How many ways are there?",
+  "clue": "First ask: do the balls have names? Then: do the boxes have names?",
+  "gaps": [
+   {
+    "key": "a",
+    "label": "different balls, different boxes",
+    "options": [
+     "3",
+     "5",
+     "8",
+     "16"
+    ]
+   },
+   {
+    "key": "b",
+    "label": "alike balls, different boxes",
+    "options": [
+     "3",
+     "5",
+     "8",
+     "16"
+    ]
+   },
+   {
+    "key": "c",
+    "label": "different balls, alike boxes",
+    "options": [
+     "3",
+     "5",
+     "8",
+     "16"
+    ]
+   },
+   {
+    "key": "d",
+    "label": "alike balls, alike boxes",
+    "options": [
+     "3",
+     "5",
+     "8",
+     "16"
+    ]
+   }
+  ],
+  "answer": {
+   "a": "16",
+   "b": "5",
+   "c": "8",
+   "d": "3"
+  },
+  "right": "Right: 2⁴, then 0 to 4 balls in the first box, then half of 16, then the sums 4, 3+1 and 2+2.",
+  "wrong": "Watch the names being taken off.",
+  "show": {
+   "view": "forget",
+   "data": {
+    "n": 4,
+    "k": 2,
+    "which": "balls"
+   },
+   "input": {
+    "w": "balls",
+    "n": "4"
+   }
+  }
+ }
+}

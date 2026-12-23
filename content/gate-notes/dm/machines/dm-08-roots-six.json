@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "counting/roots",
+ "title": "Six keys, root by root",
+ "rest": "last",
+ "data": {
+  "n": 6
+ }
+}

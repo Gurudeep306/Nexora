@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/serve",
+ "title": "Nobody has anything yet",
+ "rest": "last",
+ "data": {
+  "n": 5,
+  "k": 3,
+  "need": 3
+ }
+}

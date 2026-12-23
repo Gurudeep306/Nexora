@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "counting/substrings",
+ "title": "Choose a start and an end",
+ "hint": "The cells are numbered in the order they are found.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "abcd",
+   "abab",
+   "gate26"
+  ]
+ }
+}

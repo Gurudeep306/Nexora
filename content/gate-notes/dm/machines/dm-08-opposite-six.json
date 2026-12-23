@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/opposite",
+ "title": "Too many to list",
+ "hint": "The table grows one letter at a time.",
+ "data": {
+  "k": 3,
+  "n": 6,
+  "pattern": "equal"
+ }
+}

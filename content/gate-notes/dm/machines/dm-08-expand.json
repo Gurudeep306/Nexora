@@ -1,0 +1,16 @@
+{
+ "kind": "discrete",
+ "view": "counting/choices",
+ "title": "Take x or y from each bracket",
+ "hint": "Each end of the tree is one term.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "x y | x y | x y"
+  ],
+  "keep": {
+   "of": "x",
+   "n": 2
+  }
+ }
+}

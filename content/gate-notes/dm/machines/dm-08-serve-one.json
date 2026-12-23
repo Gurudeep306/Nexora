@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/serve",
+ "title": "Only one box is still empty",
+ "rest": "last",
+ "data": {
+  "n": 3,
+  "k": 3,
+  "need": 1
+ }
+}

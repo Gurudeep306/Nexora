@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/turn",
+ "title": "Rows become columns",
+ "data": {
+  "tries": [
+   "4 2 1",
+   "3 3",
+   "5 1 1"
+  ]
+ }
+}

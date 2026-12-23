@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/shapes",
+ "title": "Two boxes",
+ "rest": "last",
+ "data": {
+  "n": 5,
+  "k": 2
+ }
+}

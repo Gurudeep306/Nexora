@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/order",
+ "title": "One before two others",
+ "data": {
+  "n": 5,
+  "tries": [
+   "a<bc",
+   "a<b a<c b<d"
+  ]
+ }
+}

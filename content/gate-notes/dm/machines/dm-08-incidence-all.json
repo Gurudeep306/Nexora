@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/incidence",
+ "title": "All subsets of {1, 2, 3}",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "- 1 2 3 12 13 23 123"
+  ]
+ }
+}

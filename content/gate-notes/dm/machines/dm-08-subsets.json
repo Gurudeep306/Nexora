@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "counting/subsets",
+ "title": "First in order, then not",
+ "data": {
+  "n": 4,
+  "r": 2
+ }
+}

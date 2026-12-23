@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/route",
+ "title": "One path, one string",
+ "data": {
+  "tries": [
+   "XXYXY",
+   "YYXXX"
+  ]
+ }
+}

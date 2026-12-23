@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/triangle",
+ "title": "Named things in groups",
+ "hint": "Row n, column k holds S(n, k).",
+ "rest": "last",
+ "data": {
+  "of": "S",
+  "n": 5,
+  "k": 3
+ }
+}

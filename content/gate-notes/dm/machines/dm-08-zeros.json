@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/layers",
+ "title": "Zeros at the end of 60!",
+ "hint": "The small numbers count the fives.",
+ "rest": "last",
+ "data": {
+  "n": 60,
+  "p": "5",
+  "most": 130,
+  "zeros": true
+ }
+}

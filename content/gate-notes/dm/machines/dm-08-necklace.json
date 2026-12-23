@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/circle",
+ "title": "Four beads on a ring",
+ "data": {
+  "tries": [
+   "ABCD",
+   "ABCDE"
+  ],
+  "flip": "yes"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "kind": "discrete",
+ "view": "counting/kinds",
+ "title": "Kind by kind",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "3 2 4"
+  ],
+  "people": 2,
+  "names": [
+   "pens",
+   "books",
+   "caps"
+  ]
+ }
+}

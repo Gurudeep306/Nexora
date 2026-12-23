@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/opposite",
+ "title": "Only two strings escape",
+ "data": {
+  "k": 2,
+  "n": 4,
+  "pattern": "equal"
+ }
+}

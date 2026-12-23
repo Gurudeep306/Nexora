@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "counting/alike",
+ "title": "Marks fade, rows fall together",
+ "hint": "Small numbers tell the copies apart.",
+ "data": {
+  "tries": [
+   "AAB",
+   "AABC",
+   "BANANA",
+   "AABB"
+  ]
+ }
+}

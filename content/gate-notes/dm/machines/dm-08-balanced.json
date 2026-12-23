@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "counting/balanced",
+ "title": "Brackets that match",
+ "hint": "Pale strings are bad.",
+ "rest": "last",
+ "data": {
+  "pair": [
+   "(",
+   ")"
+  ],
+  "n": 3
+ }
+}

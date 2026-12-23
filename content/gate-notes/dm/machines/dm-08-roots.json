@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "counting/roots",
+ "title": "The root splits the keys",
+ "rest": "last",
+ "data": {
+  "n": 4
+ }
+}

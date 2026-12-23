@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/circle",
+ "title": "Five people round a table",
+ "data": {
+  "tries": [
+   "ABCDE"
+  ]
+ }
+}

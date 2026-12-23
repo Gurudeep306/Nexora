@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/triangle",
+ "title": "Pascal's triangle",
+ "hint": "Row n, column k holds C(n, k).",
+ "rest": "last",
+ "data": {
+  "n": 5,
+  "k": 2
+ }
+}

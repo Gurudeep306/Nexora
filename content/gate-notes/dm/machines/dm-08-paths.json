@@ -1,0 +1,16 @@
+{
+ "kind": "discrete",
+ "view": "counting/paths",
+ "title": "How many paths reach each point?",
+ "hint": "y grows from row to row. Close a point and watch the numbers change.",
+ "data": {
+  "w": 3,
+  "h": 3,
+  "tries": [
+   "free",
+   "close 1,2",
+   "via 2,1",
+   "cut 1,1-2,1"
+  ]
+ }
+}

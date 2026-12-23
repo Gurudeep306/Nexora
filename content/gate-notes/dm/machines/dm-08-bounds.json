@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "counting/bounds",
+ "title": "First what must be there",
+ "rest": "last",
+ "data": {
+  "n": 9,
+  "tries": [
+   "1+ 2+ 0+",
+   "0+ 0+ 0-3",
+   "1+ 1+ 1+ 1+"
+  ]
+ }
+}

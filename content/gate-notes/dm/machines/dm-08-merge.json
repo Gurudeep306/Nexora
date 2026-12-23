@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/merge",
+ "title": "Choose, and sorting does the rest",
+ "data": {
+  "n": 7,
+  "tries": [
+   "2 5 6",
+   "1 2",
+   "7"
+  ]
+ }
+}

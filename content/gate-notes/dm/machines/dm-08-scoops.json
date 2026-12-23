@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/bars",
+ "title": "Three scoops, four flavours",
+ "data": {
+  "tries": [
+   "2 0 1 0"
+  ],
+  "what": "orders"
+ }
+}

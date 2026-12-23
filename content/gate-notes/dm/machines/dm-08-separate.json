@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/order",
+ "title": "All of one side first",
+ "data": {
+  "n": 6,
+  "tries": [
+   "ab|cd",
+   "ab<cd"
+  ]
+ }
+}

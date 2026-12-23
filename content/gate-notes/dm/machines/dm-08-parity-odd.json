@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/parity",
+ "title": "Three rows, four columns, all odd",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "101 011",
+   "10 01"
+  ],
+  "want": "odd"
+ }
+}

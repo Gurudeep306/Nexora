@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/groups",
+ "title": "Alone, or in a group",
+ "hint": "A bar separates two groups.",
+ "rest": "last",
+ "data": {
+  "n": 4,
+  "k": 2
+ }
+}

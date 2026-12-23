@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/near",
+ "title": "Together: glue them",
+ "data": {
+  "all": "ABCDE",
+  "group": "BC",
+  "how": "together"
+ }
+}

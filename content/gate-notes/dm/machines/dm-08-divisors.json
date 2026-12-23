@@ -1,0 +1,15 @@
+{
+ "kind": "discrete",
+ "view": "counting/divisors",
+ "title": "Every cell is a divisor",
+ "hint": "One axis for each prime.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "72",
+   "360",
+   "2100",
+   "36"
+  ]
+ }
+}

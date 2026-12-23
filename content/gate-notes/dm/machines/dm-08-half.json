@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/order",
+ "title": "a before b",
+ "data": {
+  "n": 6,
+  "tries": [
+   "a<b"
+  ]
+ }
+}

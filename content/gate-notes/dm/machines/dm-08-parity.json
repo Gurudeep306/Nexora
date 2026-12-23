@@ -1,0 +1,15 @@
+{
+ "kind": "discrete",
+ "view": "counting/parity",
+ "title": "Fill freely, then obey",
+ "hint": "The last row and the last column have no choice.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "101 111 010",
+   "000 000 000",
+   "1101 0110"
+  ],
+  "want": "even"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/forget",
+ "title": "Take the names off",
+ "hint": "A bar is the wall between two boxes.",
+ "data": {
+  "n": 3,
+  "k": 2,
+  "which": "balls"
+ }
+}

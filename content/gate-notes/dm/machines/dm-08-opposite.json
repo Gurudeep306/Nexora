@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/opposite",
+ "title": "Everything minus the others",
+ "hint": "Pale strings do not have the pattern.",
+ "data": {
+  "k": 3,
+  "n": 3,
+  "pattern": "equal"
+ }
+}

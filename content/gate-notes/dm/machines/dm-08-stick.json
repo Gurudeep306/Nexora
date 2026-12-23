@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/triangle",
+ "title": "A column added up",
+ "rest": "last",
+ "data": {
+  "n": 6,
+  "k": 2,
+  "show": "stick"
+ }
+}

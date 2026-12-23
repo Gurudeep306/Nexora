@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/digits",
+ "title": "Even numbers with four digits",
+ "rest": "last",
+ "data": {
+  "len": 4,
+  "ends": "even",
+  "repeat": "yes"
+ }
+}

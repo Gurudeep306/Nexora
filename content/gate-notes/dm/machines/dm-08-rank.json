@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/rank",
+ "title": "Skip whole blocks of words",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "GATE",
+   "BANANA",
+   "CAB"
+  ]
+ }
+}

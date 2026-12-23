@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/circle",
+ "title": "One circle read as rows",
+ "hint": "The ring shows where reading starts.",
+ "data": {
+  "tries": [
+   "ABCD",
+   "ABC",
+   "ABCDE"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "counting/toggle",
+ "title": "Put 1 in, or take it out",
+ "rest": "last",
+ "data": {
+  "n": 3
+ }
+}

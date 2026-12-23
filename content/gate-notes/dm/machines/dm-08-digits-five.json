@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/digits",
+ "title": "Multiples of 5 with four different digits",
+ "rest": "last",
+ "data": {
+  "len": 4,
+  "ends": "five",
+  "repeat": "no"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/shapes",
+ "title": "Six balls, three boxes",
+ "hint": "One row for each box.",
+ "rest": "last",
+ "data": {
+  "n": 6,
+  "k": 3
+ }
+}

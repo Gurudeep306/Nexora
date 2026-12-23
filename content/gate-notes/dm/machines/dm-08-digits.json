@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/digits",
+ "title": "Which place first?",
+ "hint": "The numbers in the cells are choices, not digits.",
+ "rest": "last",
+ "data": {
+  "len": 3,
+  "ends": "odd",
+  "repeat": "no"
+ }
+}

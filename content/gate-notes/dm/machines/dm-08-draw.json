@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/draw",
+ "title": "Your turn: draw a path",
+ "data": {
+  "w": 3,
+  "h": 3,
+  "cut": "1,1-2,1",
+  "answer": "00>01,01>02,02>12,12>22,22>32,32>33"
+ }
+}

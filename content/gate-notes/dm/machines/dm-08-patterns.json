@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/patterns",
+ "title": "Sort by repeat counts",
+ "rest": "last",
+ "data": {
+  "n": 5,
+  "size": 3,
+  "ask": "all"
+ }
+}

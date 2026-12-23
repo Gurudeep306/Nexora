@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/substrings",
+ "title": "Places and texts",
+ "hint": "Pale cells repeat a text.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "aabb",
+   "aaaa"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/bounds",
+ "title": "Nobody goes without",
+ "rest": "last",
+ "data": {
+  "n": 7,
+  "tries": [
+   "1+ 1+ 1+"
+  ]
+ }
+}

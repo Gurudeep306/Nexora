@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/layers",
+ "title": "Count the threes in layers",
+ "hint": "The small numbers count the threes.",
+ "rest": "last",
+ "data": {
+  "n": 27,
+  "p": "3",
+  "most": 60
+ }
+}

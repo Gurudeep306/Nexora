@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/layers",
+ "title": "The threes in 20!",
+ "rest": "last",
+ "data": {
+  "n": 20,
+  "p": "3",
+  "most": 60
+ }
+}

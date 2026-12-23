@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "counting/gaps",
+ "title": "Length 7 with three ones",
+ "data": {
+  "zeros": 4,
+  "ones": 3
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "counting/subsets",
+ "title": "Pairs out of five",
+ "data": {
+  "n": 5,
+  "r": 2
+ }
+}

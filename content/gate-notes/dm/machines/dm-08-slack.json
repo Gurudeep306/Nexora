@@ -1,0 +1,17 @@
+{
+ "kind": "discrete",
+ "view": "counting/bars",
+ "title": "A box for what is not used",
+ "data": {
+  "tries": [
+   "1 1 0 2"
+  ],
+  "names": [
+   "x",
+   "y",
+   "z",
+   "unused"
+  ],
+  "what": "solutions"
+ }
+}

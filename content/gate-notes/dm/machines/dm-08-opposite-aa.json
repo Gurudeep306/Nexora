@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/opposite",
+ "title": "Binary strings with aa",
+ "data": {
+  "k": 2,
+  "n": 5,
+  "pattern": "aa"
+ }
+}

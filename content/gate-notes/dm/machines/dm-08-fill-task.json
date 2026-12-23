@@ -1,0 +1,58 @@
+{
+ "kind": "discrete",
+ "view": "counting/ask",
+ "title": "Your turn: choices for each place",
+ "data": {
+  "ask": "Numbers with 4 digits, all different, that are odd. How many choices has each place, if you fill the last place first, then the first, then the two between?",
+  "clue": "Which digits may stand last? Which two digits are out for the first place?",
+  "gaps": [
+   {
+    "key": "last",
+    "label": "last digit",
+    "max": 2
+   },
+   {
+    "key": "first",
+    "label": "first digit",
+    "max": 2
+   },
+   {
+    "key": "second",
+    "label": "second digit",
+    "max": 2
+   },
+   {
+    "key": "third",
+    "label": "third digit",
+    "max": 2
+   },
+   {
+    "key": "all",
+    "label": "numbers in all",
+    "max": 5
+   }
+  ],
+  "answer": {
+   "last": "5",
+   "first": "8",
+   "second": "8",
+   "third": "7",
+   "all": "2240"
+  },
+  "right": "Right: 5 × 8 × 8 × 7 = 2240. The first digit loses 0 and the last digit, the second digit gets 0 back.",
+  "wrong": "Watch the row being filled.",
+  "show": {
+   "view": "digits",
+   "data": {
+    "len": 4,
+    "ends": "odd",
+    "repeat": "no"
+   },
+   "input": {
+    "len": "4",
+    "ends": "odd",
+    "repeat": "no"
+   }
+  }
+ }
+}

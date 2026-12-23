@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/bounds",
+ "title": "One box takes at most three",
+ "rest": "last",
+ "data": {
+  "n": 8,
+  "tries": [
+   "0+ 0+ 0-3"
+  ]
+ }
+}

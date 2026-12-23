@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "counting/alike",
+ "title": "The letters of LEVEL",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "LEVEL",
+   "MISSISSIPPI"
+  ]
+ }
+}

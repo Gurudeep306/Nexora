@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "counting/gaps",
+ "title": "Ones in the gaps",
+ "hint": "An underscore is a gap that stays empty.",
+ "data": {
+  "zeros": 4,
+  "ones": 2
+ }
+}

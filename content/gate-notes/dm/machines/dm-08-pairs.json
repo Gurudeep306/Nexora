@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "counting/pairs",
+ "title": "Fold the square",
+ "hint": "Pale cells are not counted.",
+ "rest": "last",
+ "data": {
+  "k": 4,
+  "same": "yes"
+ }
+}

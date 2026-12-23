@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "counting/mirror",
+ "title": "Mirror up to the first bad place",
+ "hint": "0 climbs, 1 falls.",
+ "data": {
+  "tries": [
+   "011001",
+   "010011",
+   "10",
+   "01110010"
+  ]
+ }
+}

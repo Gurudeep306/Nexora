@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/choices",
+ "title": "No two equal neighbours",
+ "hint": "Two of three letters are left at every step.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "a b c | a b c | a b c"
+  ],
+  "rule": "next"
+ }
+}

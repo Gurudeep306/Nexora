@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "counting/order",
+ "title": "Only the special ones matter",
+ "hint": "The dots are the other elements.",
+ "data": {
+  "n": 6,
+  "tries": [
+   "a<b",
+   "a<b<c",
+   "a<bc"
+  ]
+ }
+}

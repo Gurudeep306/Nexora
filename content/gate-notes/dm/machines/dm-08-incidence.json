@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "counting/incidence",
+ "title": "Add by rows, add by columns",
+ "hint": "A 1 means: this element is in this set.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "123 124 134 25",
+   "12 23 13"
+  ]
+ }
+}
