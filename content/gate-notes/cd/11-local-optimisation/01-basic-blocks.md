@@ -420,8 +420,8 @@ cases. One of them breaks each false sentence.
 ::::example{#ex-tree level="medium" title="True or false?" depth="quick"}
 “A node of a flow graph has at most two successors.” True?
 
-:::step{why="Look for a program with more, such as a switch."}
-Its block can go to each case, or past them all.
+:::step{why="One program with more ways out is enough."}
+A `switch` can go to each case, or past them all.
 :::
 
 :::answer
