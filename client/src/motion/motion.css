@@ -723,6 +723,7 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-room { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: center; width: 100%; min-width: 0; }
 :root[data-ui='ink'] .nm-room > * { grid-area: 1 / 1; min-width: 0; max-width: 100%; }
 :root[data-ui='ink'] .nm-room > .nm-room-most { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; visibility: hidden; pointer-events: none; }
+:root[data-ui='ink'] .nm-room[data-fill], :root[data-ui='ink'] .nm-room[data-fill] > .nm-room-most { justify-items: stretch; }
 @media print { :root[data-ui='ink'] .nm-room > .nm-room-most { display: none; } }
 /* A listing: lines of code stand quietly in their group's frame; only a line with a state has an outline. */
 :root[data-ui='ink'] .nm-block[data-tone='base'] .nm-line .nm-face,

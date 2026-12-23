@@ -20,6 +20,7 @@ import type { Lesson } from './model.ts'
 import { MotionStage, usePrefersReduced } from './MotionStage.tsx'
 import { Scrubber } from './Scrubber.tsx'
 import { CodePanel, VarsStrip } from './CodePanel.tsx'
+import { Room } from './Room.tsx'
 import { dwellMs } from './grammar.ts'
 import { useInView } from './inView.ts'
 import { MORE_SPEEDS, SPEEDS, setFigureSpeed, setFiguresPaused, useFigureSpeed, useFiguresPaused } from './figurePrefs.ts'
@@ -275,7 +276,12 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   const named = namedWords(lesson, step)
   const accentTaken = named.length > 0
   const prev = step > 0 ? lesson.frames[step - 1] : undefined
-  const hasVars = lesson.frames.some((f) => Object.keys(f.vars).length > 0)
+  // The step with the longest row of variables: it holds the height, so the row never pushes the drawing down.
+  const mostVars = useMemo(() => {
+    const size = (v: Record<string, string | number>) => Object.entries(v).reduce((a, [k, x]) => a + k.length + String(x).length + 3, 0)
+    return lesson.frames.reduce((a, f) => (size(f.vars) > size(a) ? f.vars : a), lesson.frames[0]?.vars ?? {})
+  }, [lesson])
+  const hasVars = Object.keys(mostVars).length > 0
   const valueText = `Step ${step + 1} of ${n}: ${note.title}`
   const title = caption ?? lesson.title
   // The step sentence keeps room for the longest one, so a figure playing by itself never moves the page under it.
@@ -298,7 +304,11 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
       {inputs}
       <div className="fig-body">
         <div ref={drawing} className="fig-draw" hidden={hidden} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
-          {hasVars && <VarsStrip vars={frame.vars} before={byHand || playing ? prev?.vars : undefined} />}
+          {hasVars && (
+            <Room fill most={<VarsStrip vars={mostVars} />}>
+              <VarsStrip vars={frame.vars} before={byHand || playing ? prev?.vars : undefined} />
+            </Room>
+          )}
           {draw ? (
             draw({ step, speed, paused: pausedAll || !onScreen, label: sentence || valueText, onSettled: settle })
           ) : (
