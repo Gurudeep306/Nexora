@@ -40,10 +40,10 @@ export const make: Algorithm = {
         if (i === (hit > 0 ? hit : s.length - 1) && i > 0)
           t.ask({ q: `Now a call with ${k}. Is a new function written?`, answer: again ? 'No' : 'Yes', wrong: [again ? 'Yes' : 'No'], why: again ? `larger<${k}> is there already.` : `There is none for ${k} yet.` })
         if (again) {
-          F.role(k, 'found').use(`c${i}`, k)
+          F.role(k, 'found').link(`c${i}`, k)
           t.step('again', `larger<${k}> exists. The call uses it.`)
         } else {
-          F.role(`c${i}`, null).put(k, `larger<${k}>`, 'made', 'new').use(`c${i}`, k)
+          F.role(`c${i}`, null).put(k, `larger<${k}>`, 'made', 'new').link(`c${i}`, k)
           t.step('new', `T is ${k}. The compiler writes larger<${k}>, with ${k} in place of every T.`)
         }
       })

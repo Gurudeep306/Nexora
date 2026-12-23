@@ -10,56 +10,61 @@
  * Needs the site running here (npm run dev, npm run client:dev) and an
  * account: LOOK_USER and LOOK_PASS.
  *
- *   LOOK_USER=me LOOK_PASS=… node scripts/languages/first-screen.cjs pl-loops [--shots=/tmp/shots]
+ *   LOOK_USER=me LOOK_PASS=… node scripts/languages/first-screen.cjs pl-loops [pl-if …] [--shots=/tmp/shots]
+ *   … first-screen.cjs --all   # every topic in the lesson format
  */
 const { chromium } = require('playwright')
 const fs = require('node:fs')
 const path = require('node:path')
 
 const BASE = process.env.LOOK_BASE || 'http://localhost:5173'
-const topic = process.argv[2]
+const root = path.join(__dirname, '../../client/src/learn/content/languages')
 const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8)
-const dir = path.join(__dirname, '../../client/src/learn/content/languages', topic || '')
-if (!topic || !fs.existsSync(path.join(dir, 'in'))) {
-  console.error('Name a topic in the lesson format: node scripts/languages/first-screen.cjs pl-loops')
+const hasFormat = (t) => fs.existsSync(path.join(root, t, 'in'))
+const topics = process.argv.includes('--all') ? fs.readdirSync(root).filter(hasFormat) : process.argv.slice(2).filter((a) => !a.startsWith('--'))
+if (!topics.length || !topics.every(hasFormat)) {
+  console.error('Name topics in the lesson format: node scripts/languages/first-screen.cjs pl-loops')
   process.exit(1)
 }
 if (shots) fs.mkdirSync(shots, { recursive: true })
-// A page is the only object with a summary; its id is the line above.
-const pages = [...fs.readFileSync(path.join(dir, 'pages.ts'), 'utf8').matchAll(/id: '([\w-]+)',\s*title: (?:'(?:[^'\\]|\\.)*'|"[^"]*"|`[^`]*`),\s*summary:/g)].map((m) => m[1])
-const langs = fs.readdirSync(path.join(dir, 'in')).map((f) => f.replace(/\.ts$/, ''))
+// A page is the only object with a summary; its id is the line above. A long topic keeps its pages in several files.
+const pagesOf = (topic) =>
+  fs
+    .readdirSync(path.join(root, topic))
+    .filter((f) => /^pages\w*\.ts$/.test(f))
+    .flatMap((f) => [...fs.readFileSync(path.join(root, topic, f), 'utf8').matchAll(/id: '([\w-]+)',\s*title: (?:'(?:[^'\\]|\\.)*'|"[^"]*"|`[^`]*`),\s*summary:/g)].map((m) => m[1]))
+const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) => f.replace(/\.ts$/, ''))
 
 ;(async () => {
   const browser = await chromium.launch()
   let bad = 0
-  // One sign-in and one set of cookies for the whole run: the server allows ten sign-ins in fifteen minutes.
-  const context = await browser.newContext({ reducedMotion: 'reduce' })
+  // One sign-in for the whole run: the server allows ten sign-ins in fifteen minutes.
+  const door = await browser.newContext()
   if (!process.env.LOOK_USER) console.log('LOOK_USER is not set: a private site shows its sign-in page instead of the lesson.')
   else {
-    const answer = await context.request.post(`${BASE}/api/user/login`, { data: { username: process.env.LOOK_USER, password: process.env.LOOK_PASS } })
+    const answer = await door.request.post(`${BASE}/api/user/login`, { data: { username: process.env.LOOK_USER, password: process.env.LOOK_PASS } })
     if (!answer.ok()) {
       console.error(`Could not sign in (${answer.status()}): ${(await answer.text()).slice(0, 200)}`)
       process.exit(1)
     }
   }
-  const jobs = [
-    [1280, 800],
-    [390, 844],
-  ].flatMap((size) => pages.map((p) => ({ size, p })))
-  const look = async ({ size: [width, height], p }) => {
+  const storageState = await door.storageState()
+  const jobs = topics.flatMap((topic) => pagesOf(topic).flatMap((p) => [[1280, 800], [390, 844]].map((size) => ({ topic, size, p }))))
+  const count = jobs.length / 2
+  const look = async ({ topic, size: [width, height], p }) => {
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', storageState })
     const page = await context.newPage()
-    await page.setViewportSize({ width, height })
     await page.addInitScript(() => {
       const l = new URL(location.href).searchParams.get('look')
       if (l) localStorage.setItem('nexora:pl:lang', l)
     })
-    for (const lang of langs) {
+    for (const lang of langsOf(topic)) {
       await page.goto(`${BASE}/learn/languages/${topic}/${p}?look=${lang}`, { waitUntil: 'domcontentloaded' })
       try {
         await page.locator('.viz-player .viz-controls').first().waitFor({ timeout: 30000 })
       } catch {
         bad++
-        console.log(`  ✗ ${p} [${lang}] ${width}×${height}: no animation opened. The page says: ${(await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 160)}`)
+        console.log(`  ✗ ${topic}/${p} [${lang}] ${width}×${height}: no animation opened. The page says: ${(await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 160)}`)
         continue
       }
       await page.waitForTimeout(700)
@@ -90,11 +95,11 @@ const langs = fs.readdirSync(path.join(dir, 'in')).map((f) => f.replace(/\.ts$/,
       })
       for (const s of said) {
         bad++
-        console.log(`  ✗ ${p} [${lang}] ${width}×${height}: ${s}`)
+        console.log(`  ✗ ${topic}/${p} [${lang}] ${width}×${height}: ${s}`)
       }
       if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
     }
-    await page.close()
+    await context.close()
   }
   await Promise.all(
     Array.from({ length: 5 }, async () => {
@@ -102,6 +107,6 @@ const langs = fs.readdirSync(path.join(dir, 'in')).map((f) => f.replace(/\.ts$/,
     }),
   )
   await browser.close()
-  console.log(bad ? `✗ ${bad} to fix` : `✓ ${pages.length} pages in ${langs.length} languages fit at both sizes`)
+  console.log(bad ? `✗ ${bad} to fix` : `✓ ${count} pages fit at both sizes, in every language`)
   process.exit(bad ? 1 : 0)
 })()

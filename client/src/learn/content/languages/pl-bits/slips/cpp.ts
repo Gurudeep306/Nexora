@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/cpp'
 
 const slips: PackSlips = {
   lamps: {
@@ -27,6 +29,7 @@ int main() {
     std::cout << code + today << "\n";
 }
 `,
+    alone: swap(solutions.lamps, ['code + today', 'code']),
   },
   changed: {
     or: prog`
@@ -110,6 +113,7 @@ int main() {
     std::cout << (lights | 8) << "\n";
 }
 `,
+    turn: swap(solutions['switch-off'], ['& ~8', '^ 8']),
   },
   pack: {
     mirrored: prog`

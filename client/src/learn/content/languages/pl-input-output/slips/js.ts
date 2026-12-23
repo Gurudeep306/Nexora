@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { BT, prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 const slips: PackSlips = {
   welcome: {
@@ -13,6 +15,7 @@ const lines = require("fs").readFileSync(0, "utf8").split("\n");
 const city = lines[0];
 console.log("Welcome to city!");
 `,
+    loose: swap(solutions.welcome, ['{city}!', '{city} !']),
   },
   surname: {
     order: prog`
@@ -27,6 +30,7 @@ const first = lines[0];
 const last = lines[1];
 console.log(${BT}${'$'}{last} , ${'$'}{first}${BT});
 `,
+    tight: swap(solutions.surname, ['}, ', '},']),
   },
   area: {
     sum: prog`

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/c'
 
 const slips: PackSlips = {
   century: {
@@ -93,6 +95,8 @@ int main(void) {
     return 0;
 }
 `,
+    'digits-c': swap(solutions.average, ['"%.1f\\n"', '"%f\\n"']),
+    whole: swap(solutions.average, ['%.1f', '%.0f']),
   },
   'two-orders': {
     books: prog`
