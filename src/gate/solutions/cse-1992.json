@@ -2948,6 +2948,7 @@
         "value": "Proved by involution pairing: non-identity elements pair with inverses, leaving at least one element of order 2",
         "matchesKey": true
       },
+      "shortcut": "Pair each element with its inverse. The pairs $x \\ne x^{-1}$ hold an even number of elements, and $|G|$ is even. So the number of elements with $x = x^{-1}$ is even. $e$ is one of them, so there is another.\n\n- **Works when:** $|G|$ is even.\n- **Fails when:** $|G|$ is odd. Then $e$ is the only one, because an element of order 2 needs $2 \\mid |G|$.",
       "pitfalls": [
         "Using Cauchy's theorem without proof — valid but the pairing argument is what is expected."
       ],

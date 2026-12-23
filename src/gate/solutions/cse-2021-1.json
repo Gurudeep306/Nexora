@@ -2681,6 +2681,7 @@
           "reason": "H is always cyclic."
         }
       ],
+      "shortcut": "$|H|$ divides 6 and is not 1 or 6, so it is 2 or 3. Both are primes, so $H$ is always cyclic. $G$ can be $S_3$, which is not even abelian. The answer is B.\n\n- **Works when:** each possible size of $H$ is a prime.\n- **Fails when:** $|H|$ can be 4. Then $H$ may be the Klein group, which is not cyclic.",
       "verification": "Subgroups of S3: three of order 2 and one of order 3 (A3), all cyclic; S3 itself is not."
     },
     "cse-2021-1-cs-35": {

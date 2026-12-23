@@ -206,6 +206,7 @@
         "value": "e.g. $a \\circ b = a$ (left projection); $a \\circ b = b$ also works",
         "matchesKey": true
       },
+      "shortcut": "Keep “take the first” ready: $a \\circ b = a$. Both bracketings of $a, b, c$ give $a$, while $1 \\circ 2 = 1$ and $2 \\circ 1 = 2$.\n\n- **Works when:** an example of associative without commutative is wanted, on any set with two elements.\n- **Fails when:** the operation must have an identity as well. Then use strings under joining or matrices under multiplication.",
       "pitfalls": [
         "Choosing subtraction: it is not closed on $\\mathbb{N}$ and not associative.",
         "Choosing exponentiation $a^b$: non-commutative but not associative."
@@ -1393,6 +1394,7 @@
           "reason": "$(\\mathbb{Z},+)$ is abelian of infinite order."
         }
       ],
+      "shortcut": "$(gh)^2 = ghgh$, and in an abelian group the middle can be swapped: $g^2h^2$. So C. The integers under + refuse the others: 1 is not its own inverse, $1 \\ne 1 + 1$, and the group is infinite.\n\n- **Works when:** the options speak about every abelian group: one example refuses each.\n- **Fails when:** the group is known to be special, for example the Klein group, where A is true.",
       "verification": "In fact $(gh)^2=g^2h^2$ for all $g,h$ is *equivalent* to abelian (cancel $g$ on the left and $h$ on the right to get $hg=gh$)."
     },
     "cse-1994-a-11": {
@@ -3257,6 +3259,7 @@
         "value": "Yes — the ring is commutative ($ab+ba=0$ and $x=-x$ give $ab=ba$).",
         "matchesKey": true
       },
+      "shortcut": "Square a sum. $(a + b)^2 = a + b$ gives $ab + ba = 0$. With $b = a$ this is $a + a = 0$, so $x = -x$ for every $x$. Hence $ab = -ba = ba$: commutative.\n\n- **Works when:** $x^2 = x$ holds for **every** element.\n- **Fails when:** it holds only for some. The $2 \\times 2$ matrices contain such elements and do not commute.",
       "pitfalls": [
         "Assuming a multiplicative identity — the proof does not need one."
       ],

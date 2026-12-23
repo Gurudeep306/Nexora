@@ -1,0 +1,1183 @@
+[
+ {
+  "id": "nx-dm-07-01-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "On the integers 0, 1, 2, … let x ∘ y = |x − y|. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "∘ is commutative."
+   },
+   {
+    "l": "B",
+    "t": "∘ is associative."
+   },
+   {
+    "l": "C",
+    "t": "0 is the identity."
+   },
+   {
+    "l": "D",
+    "t": "Some element has no inverse."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "|x − y| = |y − x|, so it is commutative.",
+   "1, 1, 2: (1 ∘ 1) ∘ 2 = 2, but 1 ∘ (1 ∘ 2) = 0. Not associative.",
+   "0 ∘ x = x ∘ 0 = x, so 0 is the identity. And x ∘ x = 0, so each element is its own inverse."
+  ],
+  "concept": "Test each law by itself. An identity and inverses can exist without associativity.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Commutative does not give associative: 1, 1, 2 gives 2 and 0."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "0 changes nothing: |0 − x| = x for x ≥ 0."
+   }
+  ],
+  "blocks": [
+   "trick-small-numbers",
+   "ex-laws-average"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A set has 4 elements, and e is one of them. How many **commutative** operations on it have e as the identity?",
+  "answer": 4096,
+  "solution": [
+   "The row and the column of e are forced.",
+   "The other 3 × 3 cells are symmetric: 3 on the diagonal and 3 on one side are free.",
+   "Each free cell takes any of 4 values: 4⁶ = 4096."
+  ],
+  "concept": "Count the free cells. The number of values is raised to that power.",
+  "common_wrong": [
+   {
+    "answer": 262144,
+    "why": "This is 4⁹: it forgets that the table must be symmetric."
+   },
+   {
+    "answer": 1048576,
+    "why": "This is 4¹⁰: all commutative operations, without fixing e."
+   }
+  ],
+  "blocks": [
+   "ex-laws-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "On the integers let x ∘ y = x + y − 7. What is the inverse of 10?",
+  "answer": 4,
+  "solution": [
+   "x + e − 7 = x gives e = 7.",
+   "10 + y − 7 = 7 gives y = 4."
+  ],
+  "concept": "First the identity, then solve x ∘ y = e.",
+  "common_wrong": [
+   {
+    "answer": -3,
+    "why": "This solves 10 ∘ y = 0. The identity is 7, not 0."
+   },
+   {
+    "answer": -10,
+    "why": "−10 is the inverse under ordinary +."
+   }
+  ],
+  "blocks": [
+   "trick-solve-e",
+   "ex-identity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are monoids but **not** groups?",
+  "options": [
+   {
+    "l": "A",
+    "t": "positive integers with lcm"
+   },
+   {
+    "l": "B",
+    "t": "0, 1, 2, … with +"
+   },
+   {
+    "l": "C",
+    "t": "integers with −"
+   },
+   {
+    "l": "D",
+    "t": "{1, 2, 4} with × mod 7"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "lcm on the positive integers: associative, identity 1, and lcm(2, y) = 1 never happens. A monoid.",
+   "0, 1, 2, … under +: identity 0, and 1 has no inverse. A monoid.",
+   "The integers under − are not associative: no semigroup.",
+   "1, 2, 4 under × mod 7: 2 × 4 = 1, so every element has an inverse. A group."
+  ],
+  "concept": "Associative, identity, then look for one element that cannot be undone.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "1, 2, 4 mod 7 is even a group: 2 and 4 undo each other."
+   },
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "lcm has the identity 1 and is associative too."
+   }
+  ],
+  "blocks": [
+   "trick-undo",
+   "ex-ladder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "F is the set of all functions from {1, 2, 3} to the integers, with (f · g)(n) = f(n) × g(n). What is (F, ·)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "an abelian group"
+   },
+   {
+    "l": "B",
+    "t": "an abelian monoid, not a group"
+   },
+   {
+    "l": "C",
+    "t": "a semigroup without identity"
+   },
+   {
+    "l": "D",
+    "t": "a monoid that is not commutative"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each point is worked out alone, so F copies the integers under ×.",
+   "They are commutative and associative with identity 1, so F has the constant function 1.",
+   "2 has no inverse among the integers, so the constant function 2 has none."
+  ],
+  "concept": "Point by point, the numbers decide.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The constant function 2 cannot be undone inside the integers."
+   },
+   {
+    "answer": "D",
+    "why": "f(n) × g(n) = g(n) × f(n). The order would matter only for f(g(n))."
+   }
+  ],
+  "blocks": [
+   "trick-pointwise"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two operations on {p, q, r}:\n\n| ⊕ | p | q | r |\n|---|---|---|---|\n| **p** | p | q | r |\n| **q** | q | r | p |\n| **r** | r | p | q |\n\n| ⊗ | p | q | r |\n|---|---|---|---|\n| **p** | p | p | p |\n| **q** | p | q | r |\n| **r** | p | r | q |\n\nHow many pairs (x, y) satisfy both (q ⊗ x) ⊕ (r ⊗ y) = q and x ⊗ y = r?",
+  "answer": 1,
+  "solution": [
+   "q is the identity of ⊗, so q ⊗ x = x. And r ⊗ y is p, r, q for y = p, q, r.",
+   "x ⊕ (r ⊗ y) = q holds for (q, p), (r, q) and (p, r).",
+   "x ⊗ y is p, r and p for them. Only (r, q) passes."
+  ],
+  "concept": "Let the first equation filter, then test the rest.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This counts the pairs with x ⊗ y = r and never tests the first equation."
+   },
+   {
+    "answer": 3,
+    "why": "This stops after the first equation."
+   }
+  ],
+  "blocks": [
+   "trick-filter",
+   "trick-identity-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-01-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In a semigroup, ab = ba for two particular elements a and b. Which statements must be true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(ab)² = a²b²"
+   },
+   {
+    "l": "B",
+    "t": "ab² = b²a"
+   },
+   {
+    "l": "C",
+    "t": "ac = ca for every element c"
+   },
+   {
+    "l": "D",
+    "t": "aba = a²b"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(ab)(ab) = a(ba)b = a(ab)b = a²b².",
+   "ab² = (ab)b = (ba)b = b(ab) = b(ba) = b²a.",
+   "Nothing is said about other elements c, so ac = ca need not hold.",
+   "aba = a(ba) = a(ab) = a²b."
+  ],
+  "concept": "Use the given fact where the two letters stand side by side.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "C speaks about every element. The fact is given only for a and b."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "b passes a one step at a time, so b² does too."
+   }
+  ],
+  "blocks": [
+   "ex-proof-square",
+   "trick-own-powers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are groups?",
+  "options": [
+   {
+    "l": "A",
+    "t": "{1, 5, 7, 11} under × mod 12"
+   },
+   {
+    "l": "B",
+    "t": "{1, 2, …, 7} under × mod 8"
+   },
+   {
+    "l": "C",
+    "t": "rational numbers except 0 under ×"
+   },
+   {
+    "l": "D",
+    "t": "odd integers under +"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "1, 5, 7, 11 are all numbers without a common factor with 12, so they form a group.",
+   "In 1 to 7 mod 8 we get 2 × 4 = 0, which is outside.",
+   "1/q undoes q, and 0 is left out. A group.",
+   "3 + 5 = 8 is even: not closed."
+  ],
+  "concept": "Check closure first, then look for the element without an inverse.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "8 is not prime: 2 × 4 = 0 leaves the set."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Odd plus odd is even, and 0 is missing too."
+   }
+  ],
+  "blocks": [
+   "trick-coprime-set",
+   "trick-no-inverse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The rational numbers except −1 form a group under x ∘ y = x + y + xy. Solve 4 ∘ x = 19.",
+  "answer": 3,
+  "solution": [
+   "Add 1 on both sides: (1 + 4)(1 + x) = 20.",
+   "1 + x = 4, so x = 3."
+  ],
+  "concept": "The hidden product turns the equation into a multiplication.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "This is 19 − 4: it treats ∘ as +."
+   },
+   {
+    "answer": 4,
+    "why": "This is 1 + x. Take 1 away again."
+   }
+  ],
+  "blocks": [
+   "ex-gates"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the inverse of 11 under multiplication modulo 26?",
+  "answer": 19,
+  "solution": [
+   "Count 1, 27, 53, 79, 105, 131, 157, 183, 209.",
+   "209 = 11 × 19, so the inverse is 19."
+  ],
+  "concept": "Add n until a divides.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "11 × 7 = 77 = 25 = −1 mod 26. The sign is missing: −7 = 19."
+   },
+   {
+    "answer": 15,
+    "why": "15 = −11 undoes 11 under addition."
+   }
+  ],
+  "blocks": [
+   "trick-add-n",
+   "trick-negative"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A group {e, a, b, c} has the identity e, and b ∘ b = a and a ∘ a = e. What is the row of c, in the order e, a, b, c?",
+  "options": [
+   {
+    "l": "A",
+    "t": "c b a e"
+   },
+   {
+    "l": "B",
+    "t": "c b e a"
+   },
+   {
+    "l": "C",
+    "t": "c e a b"
+   },
+   {
+    "l": "D",
+    "t": "c a e b"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "b² = a and b⁴ = a² = e, so b generates the group and c = b³.",
+   "c ∘ e = c, c ∘ a = b⁵ = b, c ∘ b = b⁴ = e, c ∘ c = b⁶ = b² = a."
+  ],
+  "concept": "Write every element as a power of one of them.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is the row for the Klein group, where every square is e. Here b ∘ b = a."
+   },
+   {
+    "answer": "C",
+    "why": "c ∘ a = e would make c the inverse of a. But a is its own inverse."
+   }
+  ],
+  "blocks": [
+   "trick-follow-one",
+   "ex-complete"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which conditions force a group G to be abelian?",
+  "options": [
+   {
+    "l": "A",
+    "t": "|G| = 5"
+   },
+   {
+    "l": "B",
+    "t": "(ab)⁻¹ = a⁻¹b⁻¹ for all a, b"
+   },
+   {
+    "l": "C",
+    "t": "|G| = 8"
+   },
+   {
+    "l": "D",
+    "t": "every proper subgroup of G is abelian"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "5 is prime, so G is generated by one element.",
+   "(ab)⁻¹ = b⁻¹a⁻¹ always. If it is also a⁻¹b⁻¹, all inverses commute, and every element is an inverse.",
+   "The moves of a square form a group of 8 that is not abelian.",
+   "All proper subgroups of S₃ have 1, 2 or 3 elements and are abelian, but S₃ is not."
+  ],
+  "concept": "Refuse with S₃ or the square, prove with letters.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "S₃ refuses D: its proper subgroups are all cyclic."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Order 8 has two groups that are not abelian."
+   }
+  ],
+  "blocks": [
+   "trick-test-groups",
+   "ex-abelian-inverse",
+   "ex-abelian-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In S₃, how many ordered pairs (x, y) satisfy xy = yx? (x = y is allowed.)",
+  "answer": 18,
+  "solution": [
+   "e commutes with all 6.",
+   "A turn commutes with e and the two turns: 3 each, for 2 turns.",
+   "A flip commutes with e and itself: 2 each, for 3 flips.",
+   "6 + 6 + 6 = 18."
+  ],
+  "concept": "Count, for each element, how many commute with it.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "That would make S₃ abelian."
+   },
+   {
+    "answer": 11,
+    "why": "This counts only the pairs with e. Each element also commutes with itself, and the two turns with each other."
+   }
+  ],
+  "blocks": [
+   "ex-abelian-mirror",
+   "ex-gates-moves"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many elements of ℤ₂ × ℤ₆ × ℤ₉ are **not** their own inverse?",
+  "answer": 104,
+  "solution": [
+   "Own inverses: 2 × 2 × 1 = 4, since 2 and 6 are even and 9 is odd.",
+   "The group has 2 × 6 × 9 = 108 elements.",
+   "108 − 4 = 104."
+  ],
+  "concept": "Count the own inverses and take them away.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "This counts the elements that are their own inverse."
+   },
+   {
+    "answer": 105,
+    "why": "This leaves the identity out. It is its own inverse too."
+   }
+  ],
+  "blocks": [
+   "trick-even-factors",
+   "ex-own"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-02-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many x in {1, 2, …, 14} satisfy x × x = 1 mod 15?",
+  "answer": 4,
+  "solution": [
+   "x² − 1 = (x − 1)(x + 1) must be a multiple of 3 and of 5.",
+   "x = ±1 mod 3 and x = ±1 mod 5 give 1, 4, 11, 14.",
+   "1, 16, 121 and 196 are all 1 mod 15."
+  ],
+  "concept": "Under × mod n the number of own inverses is not simply 2.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "1 and 14 are not the only ones: 4² = 16 = 1."
+   },
+   {
+    "answer": 8,
+    "why": "This is the size of the whole group ℤ₁₅*. 2² = 4 is not 1."
+   }
+  ],
+  "blocks": [
+   "ex-own-units"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many elements of ℤ₃₀, under addition, have order 10?",
+  "answer": 4,
+  "solution": [
+   "30 ÷ gcd(a, 30) = 10 means gcd(a, 30) = 3.",
+   "a = 3, 9, 21, 27.",
+   "That is φ(10) = 4."
+  ],
+  "concept": "A cyclic group has φ(d) elements of order d.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is φ(30), the number of generators. They have order 30."
+   },
+   {
+    "answer": 10,
+    "why": "The subgroup of 10 elements also holds elements of order 1, 2 and 5."
+   }
+  ],
+  "blocks": [
+   "ex-generators-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the order of 18 in ℤ₄₈ under addition?",
+  "answer": 8,
+  "solution": [
+   "gcd(18, 48) = 6.",
+   "48 ÷ 6 = 8. Check: 8 × 18 = 144 = 3 × 48."
+  ],
+  "concept": "|a| = n ÷ gcd(a, n).",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This is the gcd, not the order."
+   },
+   {
+    "answer": 48,
+    "why": "18 shares a factor with 48, so it is no generator."
+   }
+  ],
+  "blocks": [
+   "ex-generators",
+   "ex-generators-eight"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many non-isomorphic abelian groups of order 400 are there?",
+  "answer": 10,
+  "solution": [
+   "400 = 2⁴ × 5².",
+   "Exponent 4 splits in 5 ways, exponent 2 in 2 ways.",
+   "5 × 2 = 10."
+  ],
+  "concept": "Split each exponent and multiply.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "4 × 2 multiplies the exponents. Count the ways to split them."
+   },
+   {
+    "answer": 7,
+    "why": "The choices for 2 and for 5 are free of each other, so multiply and do not add."
+   }
+  ],
+  "blocks": [
+   "trick-split-exponents",
+   "ex-groups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-03-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which pairs of groups are isomorphic?",
+  "options": [
+   {
+    "l": "A",
+    "t": "ℤ₁₂ and ℤ₃ × ℤ₄"
+   },
+   {
+    "l": "B",
+    "t": "ℤ₁₂ and ℤ₂ × ℤ₆"
+   },
+   {
+    "l": "C",
+    "t": "ℤ₅* and ℤ₄"
+   },
+   {
+    "l": "D",
+    "t": "ℤ₈* and ℤ₄"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "gcd(3, 4) = 1, so ℤ₃ × ℤ₄ is cyclic of order 12.",
+   "ℤ₂ × ℤ₆ has no element of order 12, as lcm(2, 6) = 6.",
+   "2 generates ℤ₅*, which has 4 elements: it is ℤ₄.",
+   "Every square in ℤ₈* is 1, so it has no element of order 4."
+  ],
+  "concept": "Compare the largest orders.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "ℤ₂ × ℤ₆ has 12 elements but no generator."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "ℤ₈* is the Klein group."
+   }
+  ],
+  "blocks": [
+   "trick-compare-orders",
+   "ex-groups-units",
+   "ex-groups-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Every element of a group is a product of x's and y's, and x² = y² = (xy)⁵ = e. What is the maximum number of elements?",
+  "answer": 10,
+  "solution": [
+   "Words must alternate, since xx and yy vanish.",
+   "This is the group of moves of a polygon with 5 corners: 5 turns and 5 flips.",
+   "2 × 5 = 10."
+  ],
+  "concept": "Two own inverses with (xy)ᵐ = e give at most 2m.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "xy = yx follows only when (xy)² = e."
+   },
+   {
+    "answer": 20,
+    "why": "2 × 2 × 5 multiplies all three orders. xy is made of x and y already."
+   }
+  ],
+  "blocks": [
+   "trick-two-flips",
+   "ex-words-square"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "G has 75 elements and L is a proper subgroup with at least 16 elements. What is |L|?",
+  "answer": 25,
+  "solution": [
+   "Divisors of 75: 1, 3, 5, 15, 25, 75.",
+   "At least 16 and not 75: only 25."
+  ],
+  "concept": "Lagrange first, then the limits.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "15 is below 16."
+   },
+   {
+    "answer": 37,
+    "why": "Half of 75 is no whole number. The size must divide 75."
+   }
+  ],
+  "blocks": [
+   "ex-sizes-limit",
+   "trick-smallest-prime"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-04-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "G is any group with 21 elements. Which statements are always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every proper subgroup is cyclic."
+   },
+   {
+    "l": "B",
+    "t": "G is cyclic."
+   },
+   {
+    "l": "C",
+    "t": "G may have an element of order 6."
+   },
+   {
+    "l": "D",
+    "t": "Two different subgroups with 7 elements share only e."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A proper subgroup has 1, 3 or 7 elements. 1 is trivial, 3 and 7 are primes: cyclic.",
+   "There is a group of 21 elements that is not abelian, so G need not be cyclic.",
+   "6 does not divide 21.",
+   "The common part of two different subgroups of 7 elements is smaller than 7 and divides 7, so it is {e}."
+  ],
+  "concept": "Sizes divide, and a prime size means cyclic.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The maps x ↦ ax + b mod 7 with a in {1, 2, 4} form a group of 21 that is not abelian."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "D follows from Lagrange inside a subgroup of 7."
+   }
+  ],
+  "blocks": [
+   "trick-prime-order",
+   "ex-sizes-coprime"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "H is the subgroup of ℤ₃₀ generated by 12. How many cosets has H?",
+  "answer": 6,
+  "solution": [
+   "The order of 12 is 30 ÷ gcd(12, 30) = 30 ÷ 6 = 5.",
+   "So |H| = 5, and H = {0, 6, 12, 18, 24}.",
+   "30 ÷ 5 = 6 cosets."
+  ],
+  "concept": "Order of the generator, then divide.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This is the size of H, not the number of cosets."
+   },
+   {
+    "answer": 12,
+    "why": "The number of cosets is gcd(12, 30) = 6, not 12."
+   }
+  ],
+  "blocks": [
+   "trick-index",
+   "ex-cosets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-04-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are subgroups of ℤ₁₈ under addition?",
+  "options": [
+   {
+    "l": "A",
+    "t": "{0, 6, 12}"
+   },
+   {
+    "l": "B",
+    "t": "{0, 3, 6, 9}"
+   },
+   {
+    "l": "C",
+    "t": "{0, 9}"
+   },
+   {
+    "l": "D",
+    "t": "{0, 2, 4, …, 16}"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "{0, 6, 12}: the multiples of 6.",
+   "3 + 9 = 12 is missing in {0, 3, 6, 9}. And 4 does not divide 18.",
+   "9 + 9 = 0.",
+   "The even numbers: 9 elements."
+  ],
+  "concept": "Closed is enough in a finite group. The size must divide.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "{0, 3, 6, 9} is a subgroup of ℤ₁₂, but not of ℤ₁₈."
+   },
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "{0, 9} is closed: 9 + 9 = 18 = 0."
+   }
+  ],
+  "blocks": [
+   "trick-finite-closed",
+   "ex-subgroup-odd"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-04-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "H is a subgroup of G. Which relations on G are equivalence relations for **every** G and H?",
+  "options": [
+   {
+    "l": "A",
+    "t": "a ~ b when ab⁻¹ ∈ H"
+   },
+   {
+    "l": "B",
+    "t": "a ~ b when ab = ba"
+   },
+   {
+    "l": "C",
+    "t": "a ~ b when a and b have the same order"
+   },
+   {
+    "l": "D",
+    "t": "a ~ b when ab = e"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "ab⁻¹ ∈ H says that a and b lie in the same right coset.",
+   "Commuting is not transitive: in S₃ everything commutes with e.",
+   "“The same order” compares one value.",
+   "ab = e fails for a = b when a² ≠ e."
+  ],
+  "concept": "“The same value” or “the same coset” always works.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "r and e commute, e and a flip commute, but r and the flip do not."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "Cosets of either side never overlap and cover G."
+   }
+  ],
+  "blocks": [
+   "trick-same-value",
+   "trick-put-equal",
+   "ex-relation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The group {±1, ±i, ±j, ±k} has i² = j² = k² = −1, ij = k and ji = −k. Into how many classes does a = g⁻¹bg sort it?",
+  "answer": 5,
+  "solution": [
+   "1 and −1 commute with everything: two classes with one element.",
+   "j⁻¹ij = −i, so i and −i are together. The same holds for j and for k.",
+   "1 + 1 + 2 + 2 + 2 = 8: five classes."
+  ],
+  "concept": "Elements that commute with everything stand alone.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is right only for an abelian group. Here ij ≠ ji."
+   },
+   {
+    "answer": 3,
+    "why": "The orders 1, 2 and 4 give three groups, but i and j are not conjugate."
+   }
+  ],
+  "blocks": [
+   "ex-relation-moves",
+   "ex-relation-abelian"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is 7²⁰²⁷ mod 11?",
+  "answer": 6,
+  "solution": [
+   "11 is prime, so 7¹⁰ = 1 and 2027 leaves 7.",
+   "7² = 49 = 5, 7⁴ = 25 = 3, 7⁶ = 15 = 4.",
+   "7⁷ = 4 × 7 = 28 = 6."
+  ],
+  "concept": "Cut the exponent mod p − 1.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This is 7³: the exponent was reduced mod 11, which leaves 3. Reduce it mod 10."
+   }
+  ],
+  "blocks": [
+   "trick-fermat",
+   "ex-powers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-05-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is 2⁷⁰ mod 24?",
+  "answer": 16,
+  "solution": [
+   "2, 4, 8, 16, 8, 16, …",
+   "2 and 24 share a factor, so 1 never comes. From 2³ on, the powers go 8, 16, 8, 16.",
+   "Odd exponents give 8 and even ones 16. 70 is even."
+  ],
+  "concept": "Find where the round starts, then use the remainder.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "8 belongs to the odd exponents."
+   },
+   {
+    "answer": 4,
+    "why": "4 comes only once, before the round starts."
+   }
+  ],
+  "blocks": [
+   "ex-powers-tail"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest positive integer p with 5ᵖ mod 13 = 1?",
+  "answer": 4,
+  "solution": [
+   "p divides 12.",
+   "5² = 25 = −1 mod 13.",
+   "So 5⁴ = 1, and 5¹, 5², 5³ = 5, 12, 8 are not 1."
+  ],
+  "concept": "Look for −1: the order is twice that exponent.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "Fermat gives 5¹² = 1, but it need not be the smallest."
+   },
+   {
+    "answer": 2,
+    "why": "5² is −1, not 1."
+   }
+  ],
+  "blocks": [
+   "trick-minus-one",
+   "ex-powers-smallest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-05-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are fields under the usual + and × (modulo n for ℤₙ)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "ℤ₁₁"
+   },
+   {
+    "l": "B",
+    "t": "ℤ₉"
+   },
+   {
+    "l": "C",
+    "t": "{a + b√5 : a, b rational}"
+   },
+   {
+    "l": "D",
+    "t": "the integers"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "11 is prime.",
+   "3 × 3 = 0 in ℤ₉.",
+   "1/(a + b√5) = (a − b√5)/(a² − 5b²), and a² = 5b² only for 0.",
+   "2 has no inverse among the integers."
+  ],
+  "concept": "Prime modulus, or an inverse of the same form.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A field with 9 elements exists, but it is not ℤ₉."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "The conjugate gives an inverse of the same form with rational a and b."
+   }
+  ],
+  "blocks": [
+   "trick-prime-field",
+   "ex-fields-root"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-07-05-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many zero divisors has ℤ₁₂? (0 itself is not counted.)",
+  "answer": 7,
+  "solution": [
+   "a is a zero divisor when it shares a factor with 12.",
+   "1, 5, 7, 11 share none.",
+   "11 − 4 = 7: they are 2, 3, 4, 6, 8, 9, 10."
+  ],
+  "concept": "In ℤₙ each element except 0 either has an inverse or is a zero divisor.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "This counts the elements with an inverse."
+   },
+   {
+    "answer": 8,
+    "why": "0 is counted here."
+   }
+  ],
+  "blocks": [
+   "trick-prime-field"
+  ],
+  "source": "nexora"
+ }
+]

@@ -747,6 +747,7 @@
           "reason": "$4\\times8=32\\equiv2$ and $7\\times14=98\\equiv8 \\pmod{15}$."
         }
       ],
+      "shortcut": "$4 \\times 4 = 16 = 1$ mod 15, so 4 is its own inverse. Only C begins with 4. Check: $7 \\times 13 = 91 = 6 \\times 15 + 1$.\n\n- **Works when:** one inverse already decides between the options.\n- **Fails when:** two options agree in it. Then count 1, 16, 31, 46, 61, 76, 91 up to a multiple of 7.",
       "pitfalls": [
         "Forgetting that an element can be its own inverse (4·4 = 16 ≡ 1)."
       ],
@@ -2944,6 +2945,7 @@
           "reason": "H is closed and associative, so it is at least a semigroup."
         }
       ],
+      "shortcut": "The determinant is $abc \\ne 0$, so each matrix has an inverse. Upper triangular matrices stay upper triangular when multiplied and when inverted. Matrix multiplication is associative. The answer is A.\n\n- **Works when:** the diagonal has no 0.\n- **Fails when:** a 0 on the diagonal is allowed. Then the identity is still inside, but some matrix has no inverse: a monoid.",
       "verification": "Example: $a=b=c=1, f=1, d=e=0$ has inverse with $f=-1$ — still in $H$."
     },
     "cse-2005-cs-47": {

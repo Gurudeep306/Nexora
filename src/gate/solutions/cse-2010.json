@@ -739,6 +739,7 @@
           "reason": "A field is a ring too — fails."
         }
       ],
+      "shortcut": "Only one operation is given. A ring, an integral domain and a field need two, so B, C and D are out. The exponents of $\\omega$ add mod 3, so it is a group: A.\n\n- **Works when:** a structure has one operation.\n- **Fails when:** two operations are given. Then each must be tested, and distributivity too.",
       "verification": "The Cayley table is a Latin square, isomorphic to $(\\mathbb{Z}_3,+)$."
     },
     "cse-2010-cs-5": {

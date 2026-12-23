@@ -318,6 +318,7 @@
           "reason": "C is false, so 'both' is false."
         }
       ],
+      "shortcut": "Hunt the failure. A: $(-1)(-1) = 1$ is not negative. C: the zero matrix has no inverse, so D is out too. B is left (matrices of one fixed size).\n\n- **Works when:** exactly one option survives.\n- **Fails when:** matrices are **added**. Then all matrices of one size do form a group.",
       "verification": "Each axiom checked; only B passes all four."
     },
     "cse-2002-a-7": {

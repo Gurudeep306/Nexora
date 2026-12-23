@@ -164,6 +164,7 @@
           "reason": "True: $\\gcd(8,10)\\neq1$, no inverse."
         }
       ],
+      "shortcut": "An inverse mod 10 exists exactly when the number shares no factor with 10. 2 and 8 share the factor 2. 3 does not: $3 \\times 7 = 21 = 1$. So C is the false reason.\n\n- **Works when:** the inverse is itself in the set, as 7 is here.\n- **Fails when:** the partner is missing. Then the number has an inverse mod $n$ but none in the set.",
       "pitfalls": [
         "The question asks for the false reason, not the true one."
       ],

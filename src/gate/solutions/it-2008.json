@@ -1535,6 +1535,7 @@
           "reason": "Both the reals and the Gaussian rationals are subfields."
         }
       ],
+      "shortcut": "Add two and invert one. S3: $1 + 1 = 2$ is outside. S1: the real numbers are a field. S2: $\\frac{1}{a + ib} = \\frac{a - ib}{a^2 + b^2}$ is rational again. The answer is D.\n\n- **Works when:** a set is refused by one sum or one inverse.\n- **Fails when:** both are inside by luck. To accept a set, show it with letters, as for S2.",
       "pitfalls": [
         "Forgetting to check closure under inverses for S2 — it does hold after rationalising the denominator."
       ],

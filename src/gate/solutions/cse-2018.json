@@ -1606,6 +1606,7 @@
         "number": 42,
         "matchesKey": true
       },
+      "shortcut": "84 is even, so the largest proper divisor is $84 / 2 = 42$.\n\n- **Works when:** the question asks for the largest **possible** size.\n- **Fails when:** the group is given. $A_4$ is even too, with 12 elements, and its largest proper subgroup has 4, not 6.",
       "pitfalls": [
         "Answering 83: a subgroup order must divide the group order.",
         "Thinking every group of order 84 has a subgroup of order 42. The question asks for the largest *possible* size, which $\\mathbb{Z}_{84}$ reaches."

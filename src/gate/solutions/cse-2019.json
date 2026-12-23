@@ -1089,6 +1089,7 @@
           "reason": "$R_1$ is an equivalence relation."
         }
       ],
+      "shortcut": "Put $a = b$. $R_2$ needs $a = a^{-1}$, which is false for 1 in $\\mathbb{Z}_3$: out. $R_1$ holds with $g = e$, and the changes can be undone and joined. The answer is B.\n\n- **Works when:** a relation fails the reflexive test.\n- **Fails when:** it passes. “$a$ and $b$ commute” is reflexive and symmetric but not transitive.",
       "verification": "Counter-example $\\mathbb{Z}_3$ shows $R_2$ fails; the three properties of $R_1$ each verified with an explicit $g$."
     },
     "cse-2019-cs-11": {
@@ -1582,6 +1583,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "$3^2 = 9 = -1$ mod 5, so $3^4 = 1$. $51 = 12 \\cdot 4 + 3$, and $3^3 = 27 = 2$.\n\n- **Works when:** a small power is −1 or 1.\n- **Fails when:** the base shares a factor with the modulus. Then no power is 1, and you must look where the round starts.",
       "pitfalls": [
         "Reducing the exponent mod 5 instead of mod 4."
       ],

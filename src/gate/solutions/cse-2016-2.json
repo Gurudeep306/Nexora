@@ -1946,7 +1946,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "Fermat gives exponent mod 16 ($99\\equiv3$): $13^3=2197=17\\cdot129+4$.",
+      "shortcut": "17 is prime, so the exponent counts mod 16: $99 = 6 \\cdot 16 + 3$. And $13 = -4$, so $13^3 = -64 = 4$ mod 17, since $-64 + 68 = 4$.\n\n- **Works when:** the modulus is prime and does not divide the base.\n- **Fails when:** the modulus is not prime. Then $n - 1$ is the wrong length: $2^{11}$ mod 12 is 8, not 1.",
       "verification": "Fermat route: $13^{99}\\equiv13^{3}\\pmod{17}$ and $2197-2193=4$."
     },
     "cse-2016-2-cs-30": {

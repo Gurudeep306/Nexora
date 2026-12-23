@@ -4173,6 +4173,7 @@
         "value": "$a*(a*a) = (a*a)*a$, so $a$ and $a*a$ commute and therefore $a*a = a$.",
         "matchesKey": true
       },
+      "shortcut": "One letter always commutes with its own powers: $a * (a * a) = (a * a) * a$. Here two **different** elements never commute. So $a$ and $a * a$ are the same element.\n\n- **Works when:** the given fact is “different elements do not commute”.\n- **Fails when:** two letters occur. Then you must first show that the two products commute.",
       "verification": "Only associativity and $(\\ast)$ were used."
     },
     "cse-1998-b-64-b": {
@@ -4199,6 +4200,7 @@
         "value": "With $x = a*b*a$: $a*x = x = x*a$ (using $a*a=a$), so $x = a$.",
         "matchesKey": true
       },
+      "shortcut": "Show that $x = a * b * a$ commutes with $a$. By (a), $a * x = a * a * b * a = x$ and $x * a = a * b * a * a = x$. They commute, so they are equal: $x = a$.\n\n- **Works when:** the word begins and ends with $a$, so an extra $a$ is swallowed.\n- **Fails when:** it does not. For $a * b$ alone, $a * b * a$ is $a$ and not $a * b$.",
       "verification": "Both products reduce to $a*b*a$ in one use of (a)."
     },
     "cse-1998-b-64-c": {
@@ -4229,6 +4231,7 @@
         "value": "$(a*b*c)*(a*c) = a*b*(c*a*c) = a*b*c$ and $(a*c)*(a*b*c) = (a*c*a)*b*c = a*b*c$, so they commute and $a*b*c = a*c$.",
         "matchesKey": true
       },
+      "shortcut": "Compare $y = a * b * c$ with $z = a * c$. By (b), $y * z = a * b * (c * a * c) = y$ and $z * y = (a * c * a) * b * c = y$. They commute, so $y = z$.\n\n- **Works when:** the middle letters can be swallowed by $x * w * x = x$.\n- **Fails when:** the outer letters are swapped: $a * c$ and $c * a$ stay different when $a \\ne c$.",
       "verification": "Each product uses (b) once and associativity only."
     },
     "cse-1998-b-65-a": {

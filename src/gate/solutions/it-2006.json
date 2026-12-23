@@ -101,6 +101,7 @@
           "reason": "Operations 1 and 2 do have identities."
         }
       ],
+      "shortcut": "Solve $f(x, z) = x$. In 1, $x + z - 3 = x$ gives $z = 3$. For max the smallest natural number works. $x^z = x$ gives $z = 1$, but $1^x = 1$ from the other side. So 1 and 2: the answer is A.\n\n- **Works when:** the solution $z$ is the same for every $x$.\n- **Fails when:** you test one side only. For $x^y$ the 1 on the right looks like an identity.",
       "pitfalls": [
         "Accepting $z=1$ for $x^y$ after checking only one side: $1^a=1$."
       ],

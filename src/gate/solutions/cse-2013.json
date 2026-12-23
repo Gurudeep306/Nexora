@@ -579,6 +579,7 @@
           "reason": "It is commutative."
         }
       ],
+      "shortcut": "Commutative is seen at once: $x^2 + y^2 = y^2 + x^2$. For the brackets try 1, 1, 2: $(1 \\oplus 1) \\oplus 2 = 8$ and $1 \\oplus (1 \\oplus 2) = 26$. The answer is A.\n\n- **Works when:** a law is false and three small numbers show it.\n- **Fails when:** you try only 0 and 1: for 0, 0, 1 both sides are 1.",
       "pitfalls": [
         "Testing associativity only with zeros, where both sides happen to agree."
       ],

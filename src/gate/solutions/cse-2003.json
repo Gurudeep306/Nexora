@@ -2339,6 +2339,7 @@
           "reason": "(a, c) fails the second equation (gives b)."
         }
       ],
+      "shortcut": "$a$ is the identity of ×, so $a \\times x = x$ and $a \\times y = y$. The first equation becomes $x + y = c$: only $(a, c)$, $(b, c)$ and $(c, b)$. Put these three into the second: $(b, c)$ and $(c, b)$ pass. The answer is C, 2.\n\n- **Works when:** one element copies the headings in its row and column.\n- **Fails when:** you take out common factors as in school. These tables need not distribute, so look up each product.",
       "pitfalls": [
         "The operations are not commutative ($a+c=c$ but $c+a=a$) — always read row = left operand."
       ],

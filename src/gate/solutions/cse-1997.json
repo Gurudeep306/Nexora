@@ -884,6 +884,7 @@
           "reason": "It is only a commutative semigroup. Correct."
         }
       ],
+      "shortcut": "An identity for max must be the smallest element. The integers have none, so there is no monoid and no group. The answer is D.\n\n- **Works when:** the set has no smallest element.\n- **Fails when:** the set starts somewhere: on $\\{0, 1, 2, \\dots\\}$ max has the identity 0 and gives a monoid.",
       "pitfalls": [
         "On $\\mathbb N=\\{0,1,\\dots\\}$, max *would* be a monoid with identity 0 — the set matters."
       ],

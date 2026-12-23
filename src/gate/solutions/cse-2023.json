@@ -7346,7 +7346,7 @@
           "reason": "$A \\Delta A = \\emptyset$, the identity."
         }
       ],
-      "shortcut": "Identify each subset with its characteristic bit-vector: $\\Delta$ becomes bitwise XOR on $\\{0,1\\}^{\\lvert X \\rvert}$, a group in which $0$ is the identity and every vector is its own inverse.",
+      "shortcut": "Read a subset as a row of bits. Then $\\Delta$ is XOR: ∅ is the row of zeros, and $A \\Delta A = \\emptyset$, so each set is its own inverse. A and D.\n\n- **Works when:** the operation is “in exactly one of the two”.\n- **Fails when:** it is ∪ or ∩. Those have an identity but no inverses, so they give a monoid.",
       "pitfalls": [
         "Taking $X$ as the identity (that is the identity for $\\cap$, not $\\Delta$), which leads to option C.",
         "Doubting associativity because $\\Delta$ is defined with set differences; the XOR view settles it."

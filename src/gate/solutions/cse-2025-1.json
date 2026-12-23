@@ -5581,7 +5581,7 @@
           "reason": "It is a monoid, but it is commutative, so \"non-Abelian\" is false."
         }
       ],
-      "shortcut": "$(\\mathcal F,\\odot)$ inherits everything from $(\\mathbb{N}_0, +)$ pointwise, and $(\\mathbb{N}_0,+)$ is the classic commutative monoid without inverses.",
+      "shortcut": "The functions are added point by point, so they copy the values. $\\{0, 1, 2, \\dots\\}$ under + is commutative, has 0, and 1 has no negative. So $(\\mathcal{F}, \\odot)$ is an Abelian monoid and no group: only B.\n\n- **Works when:** each value $f_1(n)$ meets only $f_2(n)$.\n- **Fails when:** the functions are composed. Then the order matters: a non-Abelian monoid.",
       "pitfalls": [
         "Forgetting that 0 is in $A$ and concluding there is no identity (then it would only be a semigroup).",
         "Calling it a group by thinking of integers instead of non-negative integers."

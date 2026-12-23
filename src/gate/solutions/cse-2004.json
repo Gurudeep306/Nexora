@@ -5057,7 +5057,7 @@
           "reason": "Matches $a^{3+k \\bmod 4}$."
         }
       ],
-      "shortcut": "Each row of a group table is a permutation and $c\\cdot a$ must be $e$ (since $a\\cdot c = e$ and inverses commute) — only D has $e$ in the second slot.",
+      "shortcut": "$a \\cdot a = b$ and $a \\cdot b = c$, so $b = a^2$, $c = a^3$ and $a^4 = e$. Add exponents: $c \\cdot e = c$, $c \\cdot a = a^4 = e$, $c \\cdot b = a^5 = a$, $c \\cdot c = a^6 = b$. The row is c e a b: D.\n\n- **Works when:** one element's powers reach the whole group.\n- **Fails when:** $a \\cdot a = e$. Then use “each element once in every row and column”.",
       "verification": "Row c is a permutation of {e,a,b,c} and agrees with column c of row a (c·a = a·c = e in an abelian group)."
     },
     "cse-2004-cs-73": {

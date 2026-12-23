@@ -3751,6 +3751,7 @@
         "value": "(a) $p*q=p*(p*p)=(p*p)*p=q*p$. (b) $q*q=(p*p)*q=p*(p*q)$, which is $p*p=q$ if $p*q=p$ and $p*q=q$ if $p*q=q$; so $q*q=q$.",
         "matchesKey": true
       },
+      "shortcut": "(a) Write $q$ as $p * p$: both sides are $p * p * p$. (b) $q * q = p * (p * q)$. If $p * q = q$, this is $p * q = q$. If $p * q = p$, it is $p * p = q$.\n\n- **Works when:** everything is a power of one element and the set has two elements.\n- **Fails when:** the set is larger: then $q * q$ can be a third element.",
       "pitfalls": [
         "Assuming commutativity — a semigroup need not be commutative; (a) must be derived."
       ],

@@ -7548,7 +7548,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "Self-inverse elements = identity + elements of order 2. $Z_2\\times Z_3\\times Z_4\\cong Z_3\\times(Z_2\\times Z_4)$; the 2-part $Z_2\\times Z_4$ has $2\\cdot2=4$ solutions of $2g=0$.",
+      "shortcut": "$2x = 0$ has two solutions in $\\mathbb{Z}_n$ for even $n$ and one for odd $n$. So $2 \\cdot 1 \\cdot 2 = 4$.\n\n- **Works when:** each part is $\\mathbb{Z}_n$ under addition.\n- **Fails when:** the question asks for elements of **order 2**. The identity is not one of them, so that is 3.",
       "pitfalls": [
         "Forgetting the identity $(0,0,0)$ — it is its own inverse (answer 3 is wrong).",
         "Counting $1$ in $Z_4$ as self-inverse: $1+1=2\\ne0$ in $Z_4$; its inverse is 3."

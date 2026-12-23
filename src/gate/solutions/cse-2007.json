@@ -1331,6 +1331,7 @@
           "reason": "Overcounts."
         }
       ],
+      "shortcut": "$4 = 2^2$. The exponent 2 can be split as 2 or 1 + 1, so there are two: $\\mathbb{Z}_4$ and $\\mathbb{Z}_2 \\times \\mathbb{Z}_2$. The answer is A.\n\n- **Works when:** abelian groups are counted: split each exponent and multiply.\n- **Fails when:** all groups are counted. Order 8 has 3 abelian groups but 5 groups.",
       "verification": "Every group of order $p^2$ is Abelian, and there are exactly two of order 4."
     },
     "cse-2007-cs-22": {

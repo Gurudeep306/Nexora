@@ -2453,6 +2453,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "Non-singular means that the inverse exists, and $\\det(AB) = \\det A \\cdot \\det B \\ne 0$ keeps the set closed. So it is a group. Matrices do not commute in general: D.\n\n- **Works when:** the matrices are at least 2 × 2.\n- **Fails when:** the matrices are 1 × 1. Those are the non-zero numbers, and they commute.",
       "verification": "This is $GL_n(\\mathbb R)$, the standard non-abelian group for $n \\ge 2$."
     },
     "cse-1995-a-43": {
@@ -4697,6 +4698,7 @@
         "value": "$G_1 \\cap G_2$ is a subgroup: it contains $e$, and $a,b \\in G_1\\cap G_2 \\Rightarrow ab^{-1} \\in G_1$ and $\\in G_2$.",
         "matchesKey": true
       },
+      "shortcut": "Use the one-step test: not empty, and $ab^{-1}$ stays inside. $e$ is in both. If $a, b$ are in both, then $ab^{-1}$ is in $G_1$ and in $G_2$, so in both.\n\n- **Works when:** the condition is “in all of them”, for any number of subgroups.\n- **Fails when:** the condition is “in one of them”: a union is not closed in general.",
       "pitfalls": [
         "Forgetting to show the set is non-empty."
       ],
@@ -4730,6 +4732,7 @@
         "value": "No. E.g. 2ℤ ∪ 3ℤ in (ℤ,+): 2 + 3 = 5 is not in the union. It is a subgroup only when one of G₁, G₂ contains the other.",
         "matchesKey": true
       },
+      "shortcut": "No. Take multiples of 2 and multiples of 3 in the integers under +. $2 + 3 = 5$ is in neither.\n\n- **Works when:** neither subgroup lies inside the other: then the union always fails.\n- **Fails when:** one lies inside the other, as the multiples of 4 inside those of 2. Then the union is the larger one.",
       "pitfalls": [
         "Answering \"never\" — it is a subgroup when one contains the other (e.g. G₁ = G₂)."
       ],

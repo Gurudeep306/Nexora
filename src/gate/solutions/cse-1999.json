@@ -3417,6 +3417,7 @@
         "value": "The map h ↦ ah is a bijection H → aH (injective by left cancellation).",
         "matchesKey": true
       },
+      "shortcut": "Map $h$ to $ah$. If $ah_1 = ah_2$, put $a^{-1}$ in front: $h_1 = h_2$. So no two results are equal, and $aH$ has as many elements as $H$.\n\n- **Works when:** $a$ has an inverse, so it can be cancelled.\n- **Fails when:** the structure is only a monoid. Under × mod 6 the element 2 sends 1 and 4 to the same result.",
       "verification": "In $\\mathbb Z_6$ with $H=\\{0,3\\}$, $1+H=\\{1,4\\}$ has 2 elements, the same as $H$."
     },
     "cse-1999-b-52-b": {
@@ -3444,6 +3445,7 @@
         "value": "If x = ah₁ = bh₂ then a = bh₂h₁⁻¹ ∈ bH, so aH ⊆ bH and symmetrically bH ⊆ aH.",
         "matchesKey": true
       },
+      "shortcut": "Suppose one element is in both: $ah_1 = bh_2$. Then $a = b(h_2h_1^{-1})$ lies in $bH$, so $aH$ lies in $bH$. By symmetry they are equal. So one common element makes them the same.\n\n- **Works when:** both are left cosets of the same $H$.\n- **Fails when:** you compare a left with a right coset, or cosets of two subgroups. Those can overlap in a part.",
       "verification": "In $\\mathbb Z_6$ with $H=\\{0,3\\}$, the cosets $\\{0,3\\},\\{1,4\\},\\{2,5\\}$ are pairwise disjoint."
     },
     "cse-1999-b-52-c": {
@@ -3475,6 +3477,7 @@
         "value": "The cosets partition G into k blocks each of size |H|, so |G| = k|H|.",
         "matchesKey": true
       },
+      "shortcut": "Say it in three words: **equal, disjoint, covering**. Each $aH$ has $|H|$ elements, two of them do not overlap, and $a \\in aH$. So $|G| = k|H|$.\n\n- **Works when:** $G$ is finite.\n- **Fails when:** you read it backwards: a divisor of $|G|$ need not be the size of a subgroup.",
       "verification": "In $\\mathbb Z_6$ with $|H|=2$: $k=3$ cosets and $6=3\\cdot 2$."
     },
     "cse-1999-b-53-a": {

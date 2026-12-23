@@ -224,7 +224,8 @@
           "C"
         ],
         "matchesKey": true
-      }
+      },
+      "shortcut": "For multiplication look for 0. The rational numbers contain it, and 0 has no inverse. So C is false. D leaves 0 out, and A and B use addition.\n\n- **Works when:** the operation is × on a number set.\n- **Fails when:** 0 is left out but inverses still fail: the integers without 0 are no group under ×."
     },
     "cse-1996-a-5": {
       "approach": "Use the complement: P(at least one 6) = 1 − P(no 6 on either die).",
@@ -2002,6 +2003,7 @@
           "reason": "True: the one-step subgroup criterion."
         }
       ],
+      "shortcut": "Joining never makes a string shorter, so no string except $\\varepsilon$ has an inverse. C is the false one. The others are standard facts: permutations, $\\mathbb{Z}_p^*$ and the one-step subgroup test.\n\n- **Works when:** an operation only makes things longer or larger.\n- **Fails when:** the option says monoid. Strings under joining are one.",
       "verification": "Identity of $\\Sigma^*$ is $\\varepsilon$ and length only grows under concatenation, so no inverses exist."
     },
     "cse-1996-a-30": {

@@ -1100,6 +1100,7 @@
           "reason": "Correct — 3 is a primitive root mod 17."
         }
       ],
+      "shortcut": "The smallest exponent divides $17 - 1 = 16$, so A and C are out. $3^2 = 9$, $3^4 = 81 = 13 = -4$, $3^8 = 16 = -1$. So 8 fails, and 16 is left: D.\n\n- **Works when:** the modulus is prime, so only divisors of $p - 1$ can be right.\n- **Fails when:** you stop at “16 works by Fermat” without testing 8. For the base 2 the answer is 8.",
       "verification": "$3^{16}=(3^8)^2\\equiv(-1)^2=1$."
     },
     "it-2007-cs-17": {

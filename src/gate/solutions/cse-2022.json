@@ -1655,6 +1655,7 @@
           "reason": "False: commutativity is inherited by every subgroup."
         }
       ],
+      "shortcut": "A: $xyxy = xxyy$, cancel both ends: $yx = xy$. B: $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$. C: $\\{e, a\\}$ commutes. D: the elements of a subgroup are elements of $G$, so they commute too: false. The answer is A, B, C.\n\n- **Works when:** the condition holds for **all** elements.\n- **Fails when:** it holds for one pair, or it says $(xy)^3 = x^3y^3$. Then $G$ need not be commutative.",
       "verification": "Matches the official key A, B, C."
     },
     "cse-2022-cs-18": {

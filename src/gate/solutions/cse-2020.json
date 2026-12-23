@@ -1882,6 +1882,7 @@
         "number": 7,
         "matchesKey": true
       },
+      "shortcut": "Divide by the smallest prime factor: $35 = 5 \\times 7$ and $35 / 5 = 7$.\n\n- **Works when:** the question asks for the largest **possible** size.\n- **Fails when:** it asks for a size that every such group has. $A_4$ has 12 elements and no subgroup of 6.",
       "pitfalls": [
         "Answering 34 or 17 (orders that do not divide 35)."
       ],
