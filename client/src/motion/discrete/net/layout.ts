@@ -100,6 +100,8 @@ export function frameNets(pics: NetPicture[], width: number): NetFrame {
           const o = e.a === n.id ? e.b : e.b === n.id ? e.a : null
           const [u, v] = [at.get(n.id), o === null ? undefined : at.get(o)]
           if (u && v && o !== n.id) dirs.push([v[0] - u[0], v[1] - u[1]])
+          // A loop stands outside its dot, away from the middle of the drawing; the tag goes elsewhere.
+          if (u && o === n.id) dirs.push(Math.hypot(u[0] - mid[0], u[1] - mid[1]) ? [u[0] - mid[0], u[1] - mid[1]] : [0, -1])
         }
       }
       const out: Pt = [n.at[0] - mid[0], n.at[1] - mid[1]]
