@@ -1,0 +1,21 @@
+{
+ "kind": "compiler",
+ "view": "code/place",
+ "title": "One constant, two products",
+ "hint": "Move the element: the address is always 980 + 16i + 4j.",
+ "rest": "last",
+ "data": {
+  "rows": 3,
+  "cols": 4,
+  "bytes": 4,
+  "base": 1000,
+  "low": [
+   1,
+   1
+  ],
+  "at": [
+   3,
+   2
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "matching",
+ "figure": "prefix",
+ "title": "Can it still be saved?",
+ "hint": "u is a prefix when some ending carries it into the language.",
+ "language": "equal",
+ "tries": [
+  "abb",
+  "aab",
+  "ba",
+  "abab"
+ ]
+}

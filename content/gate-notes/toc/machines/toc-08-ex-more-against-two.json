@@ -1,0 +1,22 @@
+{
+ "kind": "matching",
+ "figure": "count",
+ "title": "Zeros add 1, all others take 1",
+ "hint": "The counter must end above 0. Try to find a string that ends exactly at 0.",
+ "syms": [
+  "0",
+  "1",
+  "2"
+ ],
+ "weights": [
+  1,
+  -1,
+  -1
+ ],
+ "op": ">",
+ "tries": [
+  "00012",
+  "00112",
+  "000122"
+ ]
+}

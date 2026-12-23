@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "A unit rule that changes the value",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.val = E1.val + T.val }",
+      "E → T { E.val = 2 * T.val }",
+      "T → num { T.val = num.val }"
+    ],
+    "tries": [
+      "2 + 3 + 4"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "code/forms",
+ "title": "One expression in five forms",
+ "hint": "Ask of each form: could you write the program again from it alone?",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "(a + b) * -(a + b)",
+   "a * b + c"
+  ],
+  "form": "tree"
+ }
+}

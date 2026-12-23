@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/first",
+  "title": "Two variables that start with each other",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A a | b",
+          "A → S c | d"
+        ]
+      }
+    ]
+  }
+}

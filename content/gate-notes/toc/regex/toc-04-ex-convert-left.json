@@ -1,0 +1,20 @@
+{
+  "title": "The string grows at its end",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Left-linear",
+      "rules": "S -> Sa | b"
+    },
+    {
+      "name": "Right-linear",
+      "rules": "S -> bA\nA -> aA | eps"
+    }
+  ],
+  "tries": [
+    "baa",
+    "ba",
+    "bab"
+  ],
+  "open": "build"
+}

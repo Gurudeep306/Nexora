@@ -68,6 +68,16 @@ const freePort = () =>
     ]
     for (const s of shots) {
       const ctx = await browser.newContext({ viewport: s.viewport, colorScheme: s.scheme, deviceScaleFactor: 1, reducedMotion: flag('play') ? 'no-preference' : 'reduce' })
+      // The site's first paint reads the mode from the device; the account's saved look would
+      // switch it back (LookSync), so hide that from the page, as the site crawl does.
+      await ctx.addInitScript((m) => localStorage.setItem('nexora:appearance', m), s.scheme)
+      await ctx.route('**/api/settings', async (route) => {
+        if (route.request().method() !== 'GET') return route.continue()
+        const res = await route.fetch()
+        const body = await res.json().catch(() => null)
+        if (body?.settings) delete body.settings.ui_look
+        return route.fulfill({ response: res, json: body ?? {} })
+      })
       await ctx.request.post(`${base}/api/user/login`, { data: { username: user, password } })
       const page = await ctx.newPage()
       const errors = []

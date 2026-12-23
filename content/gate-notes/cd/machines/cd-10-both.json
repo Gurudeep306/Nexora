@@ -1,0 +1,34 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Scope rule and passing rule",
+  "hint": "Change one rule at a time. Two choices give up to ten different runs.",
+  "data": {
+    "focus": "passing",
+    "choose": [
+      "scoping",
+      "passing"
+    ],
+    "tries": [
+      {
+        "name": "p and q",
+        "lines": [
+          "int x = 1;",
+          "void q(z) {",
+          "  z = z + x;",
+          "  print(z);",
+          "}",
+          "void p(y) {",
+          "  int x = 5;",
+          "  q(y);",
+          "  print(x);",
+          "}",
+          "void main() {",
+          "  p(x);",
+          "  print(x);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

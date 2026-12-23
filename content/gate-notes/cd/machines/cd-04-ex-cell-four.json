@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/table",
+  "title": "The whole table, to compare",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → x A y | B",
+          "A → z A | ε",
+          "B → w S | ε"
+        ]
+      }
+    ]
+  }
+}

@@ -20,7 +20,9 @@ import type { Lesson } from './model.ts'
 import { MotionStage, usePrefersReduced } from './MotionStage.tsx'
 import { Scrubber } from './Scrubber.tsx'
 import { CodePanel, VarsStrip } from './CodePanel.tsx'
+import { Room } from './Room.tsx'
 import { dwellMs } from './grammar.ts'
+import { useInView } from './inView.ts'
 import { MORE_SPEEDS, SPEEDS, setFigureSpeed, setFiguresPaused, useFigureSpeed, useFiguresPaused } from './figurePrefs.ts'
 import { Icon } from '@/components/icon/Icon'
 import { ChevronLeft, ChevronRight, Ellipsis, Pause, Play, SkipForward } from '@/components/icon/lucide'
@@ -37,7 +39,7 @@ export interface FigureProps {
   number?: string
   /** The caption; the lesson's title when left out. Its first sentence is the figure's title. */
   caption?: ReactNode
-  /** Start on this step (0-based). */
+  /** The step it rests on when it does not play by itself (0-based): reduced motion, Pause all figures, print. */
   start?: number
   width?: FigureWidth
   /** A row above the caption (a maker's inputs and Run). */
@@ -46,6 +48,22 @@ export interface FigureProps {
   extraActions?: ReactNode
   /** Steps that get the long tick (predict stops, phases). Default: steps whose id starts with "phase:". */
   keySteps?: number[]
+  /** Draws the stage for a part of the library with its own drawing (automata); MotionStage when left out. It must call onSettled when a change has finished. */
+  draw?: (stage: FigureStage) => ReactNode
+  /** The reader asked for this lesson: play it as soon as it arrives, even where figures do not start by themselves. */
+  autoplay?: boolean
+  /** Start by itself when it comes on screen (inView.ts). Off for a figure opened on a chosen step. */
+  playInView?: boolean
+  /** Pause on each step at 1×, in ms; long enough to read the sentence when left out. */
+  dwell?: number
+}
+
+export interface FigureStage {
+  step: number
+  speed: number
+  paused: boolean
+  label: string
+  onSettled: () => void
 }
 
 /** Words in the title the step names: the frame's `named` items, drawn in the accent (Ciechanowski's colour words). */
@@ -79,13 +97,14 @@ function Sentence({ text, named }: { text: string; named: string[] }) {
   )
 }
 
-export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps }: FigureProps) {
+export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps, draw, autoplay = false, playInView = true, dwell }: FigureProps) {
   const number = useFigureNumber(given)
   const n = lesson.frames.length
   const reduced = usePrefersReduced()
   const pausedAll = useFiguresPaused()
   const speed = useFigureSpeed()
   const ref = useRef<HTMLElement>(null)
+  const drawing = useRef<HTMLDivElement>(null)
 
   // Deep link: ?fig=3.2&step=14 opens paused at that step and scrolls the figure into view (03 §G2).
   const linked = useMemo(() => {
@@ -95,13 +114,20 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
     const s = Number(q.get('step'))
     return Number.isFinite(s) && s >= 1 ? Math.min(n - 1, s - 1) : 0
   }, [number, n])
-  const [step, setStep] = useState(() => Math.min(linked ?? start, n - 1))
+  // It plays by itself when it comes on screen, from its first step, unless the reader said otherwise.
+  const auto = playInView && linked === null && n > 1 && !reduced && !pausedAll
+  const [at, setStep] = useState(() => (auto ? 0 : Math.min(linked ?? start, n - 1)))
+  // A new lesson can be shorter than the step on screen: this render still has to read a real frame.
+  const step = Math.min(at, n - 1)
   const [playing, setPlaying] = useState(false)
   const [played, setPlayed] = useState(false)
   const [settled, setSettled] = useState(true)
   const [hidden, setHidden] = useState(false)
   const [byHand, setByHand] = useState(false)
-  const [onScreen, setOnScreen] = useState(true)
+  // Once the reader uses the controls, only the controls move it (until a new lesson arrives).
+  const [touched, setTouched] = useState(false)
+  const [away, setAway] = useState(false)
+  const { seen: inView, on: onScreen } = useInView(drawing)
 
   useEffect(() => {
     if (linked !== null) ref.current?.scrollIntoView({ block: 'center' })
@@ -111,16 +137,21 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   const [seen, setSeen] = useState(lesson)
   if (seen !== lesson) {
     setSeen(lesson)
-    setStep(0)
-    setPlaying(false)
+    setStep(autoplay || auto ? 0 : Math.min(start, n - 1))
+    setPlaying((autoplay || auto) && n > 1)
     setSettled(true)
+    setTouched(false)
+    if (autoplay || auto) setByHand(false)
   }
 
   const go = useCallback(
     (to: number, hand = true) => {
       const t = Math.max(0, Math.min(n - 1, to))
       setByHand(hand)
-      if (hand) setPlaying(false)
+      if (hand) {
+        setPlaying(false)
+        setTouched(true)
+      }
       setStep((s) => {
         if (t !== s) setSettled(false)
         return t
@@ -129,20 +160,31 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
     [n],
   )
 
-  // Pauses when off screen and when the tab is hidden (03 §G2).
+  // Comes on screen: play, from the start again if it had finished.
+  const lastStep = useRef(false)
   useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver((es) => setOnScreen(es.some((e) => e.isIntersecting)))
-    io.observe(el)
-    const vis = () => document.hidden && setPlaying(false)
+    lastStep.current = step >= n - 1
+  }, [step, n])
+  useEffect(() => {
+    if (!inView || !auto || touched) return
+    if (lastStep.current) go(0, false)
+    setPlayed(true)
+    setPlaying(true)
+  }, [inView, auto, touched, go])
+
+  // Waits while off screen and while the tab is hidden (03 §G2); a printed page shows the resting step.
+  useEffect(() => {
+    const vis = () => setAway(document.hidden)
+    const print = () => !touched && setStep(Math.min(linked ?? start, n - 1))
     document.addEventListener('visibilitychange', vis)
+    window.addEventListener('beforeprint', print)
     return () => {
-      io.disconnect()
       document.removeEventListener('visibilitychange', vis)
+      window.removeEventListener('beforeprint', print)
     }
-  }, [])
-  const live = playing && onScreen && !pausedAll && !reduced
+  }, [touched, linked, start, n])
+  const settle = useCallback(() => setSettled(true), [])
+  const live = playing && onScreen && !away && !pausedAll && !reduced
 
   const frame = lesson.frames[step]
   const note = frame.note
@@ -151,12 +193,13 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   // Autoplay: a dwell long enough to read the sentence (research/12 §2.8).
   useEffect(() => {
     if (!live || !settled) return
-    const id = window.setTimeout(() => (step >= n - 1 ? setPlaying(false) : go(step + 1, false)), step >= n - 1 ? 0 : dwellMs(sentence, speed))
+    const id = window.setTimeout(() => (step >= n - 1 ? setPlaying(false) : go(step + 1, false)), step >= n - 1 ? 0 : dwell ? dwell / speed : dwellMs(sentence, speed))
     return () => window.clearTimeout(id)
-  }, [live, settled, step, n, go, speed, sentence])
+  }, [live, settled, step, n, go, speed, sentence, dwell])
 
   const play = () => {
     setPlayed(true)
+    setTouched(true)
     if (playing) return setPlaying(false)
     if (step >= n - 1) go(0, false)
     setByHand(false)
@@ -195,6 +238,7 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
     else if (k === 'f' || k === 'F') fullScreen()
     else if (k === 'Escape') {
       setPlaying(false)
+      setTouched(true)
       ref.current?.blur()
     } else return
     e.preventDefault()
@@ -232,9 +276,19 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   const named = namedWords(lesson, step)
   const accentTaken = named.length > 0
   const prev = step > 0 ? lesson.frames[step - 1] : undefined
-  const hasVars = lesson.frames.some((f) => Object.keys(f.vars).length > 0)
+  // The step with the longest row of variables: it holds the height, so the row never pushes the drawing down.
+  const mostVars = useMemo(() => {
+    const size = (v: Record<string, string | number>) => Object.entries(v).reduce((a, [k, x]) => a + k.length + String(x).length + 3, 0)
+    return lesson.frames.reduce((a, f) => (size(f.vars) > size(a) ? f.vars : a), lesson.frames[0]?.vars ?? {})
+  }, [lesson])
+  const hasVars = Object.keys(mostVars).length > 0
   const valueText = `Step ${step + 1} of ${n}: ${note.title}`
   const title = caption ?? lesson.title
+  // The step sentence keeps room for the longest one, so a figure playing by itself never moves the page under it.
+  const room = useMemo(() => {
+    const all = lesson.frames.map((f, i) => [`Step ${i + 1} ·`, f.note.title, f.note.text, f.note.result].filter(Boolean).join(' '))
+    return all.reduce((a, b) => (b.length > a.length ? b : a), '')
+  }, [lesson])
 
   return (
     <figure
@@ -249,9 +303,17 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
     >
       {inputs}
       <div className="fig-body">
-        <div className="fig-draw" hidden={hidden} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
-          {hasVars && <VarsStrip vars={frame.vars} before={byHand || playing ? prev?.vars : undefined} />}
-          <MotionStage frames={lesson.frames} index={step} speed={speed} label={sentence || valueText} paused={pausedAll} onSettled={() => setSettled(true)} />
+        <div ref={drawing} className="fig-draw" hidden={hidden} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
+          {hasVars && (
+            <Room fill most={<VarsStrip vars={mostVars} />}>
+              <VarsStrip vars={frame.vars} before={byHand || playing ? prev?.vars : undefined} />
+            </Room>
+          )}
+          {draw ? (
+            draw({ step, speed, paused: pausedAll || !onScreen, label: sentence || valueText, onSettled: settle })
+          ) : (
+            <MotionStage frames={lesson.frames} index={step} speed={speed} label={sentence || valueText} paused={pausedAll} onSettled={settle} />
+          )}
         </div>
         {lesson.code && !hidden && (
           <CodePanel lang={lesson.code.lang} lines={lesson.code.lines} line={note.line} ran={prev?.note.line} numbers={/\bline \d/i.test(sentence)} accentTaken={accentTaken} />
@@ -309,7 +371,8 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
         </div>
         {extraActions}
       </div>
-      <p className="fig-step" aria-live={byHand ? 'polite' : 'off'}>
+      <p className="fig-step" data-room={room} aria-live={byHand ? 'polite' : 'off'}>
+        <span>
         <span className="fig-step-n">Step {step + 1} ·</span> <Sentence text={note.text && !/[.!?:…]$/.test(note.title) ? `${note.title}.` : note.title} named={named} />
         {note.text && (
           <>
@@ -320,6 +383,7 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
           </>
         )}
         {note.result && <span className="fig-step-result"> {note.result}</span>}
+        </span>
       </p>
     </figure>
   )

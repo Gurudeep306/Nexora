@@ -1,0 +1,38 @@
+{
+  "kind": "compiler",
+  "view": "repair/assemble",
+  "title": "A small language, rule by rule",
+  "hint": "Type your own program with id = e ; { } while.",
+  "data": {
+    "stages": [
+      {
+        "title": "The simplest statement",
+        "why": "Start with what contains nothing else. e stands for any expression.",
+        "rules": [
+          "S → id = e ;"
+        ]
+      },
+      {
+        "title": "A list of statements",
+        "why": "One variable for the list. It comes back on one side only.",
+        "rules": [
+          "S → id = e ; | { L }",
+          "L → L S | S"
+        ]
+      },
+      {
+        "title": "The loop",
+        "why": "The body is one statement. A block is a statement too, so it needs no rule of its own.",
+        "rules": [
+          "S → id = e ; | { L } | while e S"
+        ]
+      }
+    ],
+    "tries": [
+      "while e { id = e ; id = e ; }",
+      "{ id = e ; }",
+      "while e while e id = e ;",
+      "{ }"
+    ]
+  }
+}

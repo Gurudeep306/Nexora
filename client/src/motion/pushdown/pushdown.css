@@ -1,0 +1,144 @@
+/*
+  Nexora Motion, pushdown (docs/ui/pushdown.md). Controls, tape and states
+  come from automata.css; this file adds the stack and the pictures made from
+  it. The figure grammar's ink and accent only; green and red for a verdict.
+*/
+.pd-stage { gap: 16px; }
+.pd-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; max-width: 100%; }
+.pd-row[data-side] { flex-wrap: nowrap; gap: 24px; }
+.pd-move { font-size: 12px; dominant-baseline: central; }
+.pd-seg { flex-wrap: wrap; }
+.pd .am-bar > .am-field { font-size: 14px; color: var(--text-2); }
+
+/* the stack: an open tray */
+.pd-stack { display: grid; justify-items: center; gap: 6px; width: 76px; flex: none; }
+.pd-tray { position: relative; width: 62px; border: solid var(--fig-quiet); border-width: 0 1.5px 1.5px; border-radius: 0 0 7px 7px; }
+.pd-cell { position: absolute; left: 3px; right: 3px; display: grid; place-items: center; border-radius: 4px; background: var(--surface-3); color: var(--fig-ink); font: 600 13px/1 var(--fig-mono); }
+.pd-cell[data-bottom] { background: transparent; box-shadow: inset 0 0 0 1px var(--fig-faint); color: var(--text-3); }
+.pd-cell[data-hot] { background: var(--fig-accent); color: var(--fig-on-ink); box-shadow: none; }
+.pd-empty { position: absolute; inset: auto 0 6px; text-align: center; font: 500 12px var(--fig-sans); color: var(--text-3); }
+.pd-empty[data-verdict='accept'] { color: var(--ok); font-weight: 600; }
+.pd-stack-name { font: 500 13px var(--fig-sans); color: var(--text-3); }
+
+/* the height of the stack over the letters */
+.pd-plot { display: grid; gap: 4px; min-width: 0; }
+.pd-plot svg { display: block; max-width: 100%; }
+.pd .pd-plot .pd-plot-head { display: flex; justify-content: space-between; gap: 12px; margin: 0; min-height: 20px; font: 500 13px/20px var(--fig-sans); color: var(--text-3); }
+.pd-grid { stroke: var(--fig-wash); stroke-width: 1; }
+.pd-grid[data-zero] { stroke: var(--fig-quiet); }
+.pd-tick { font: 500 11px var(--fig-mono); fill: var(--text-3); text-anchor: end; dominant-baseline: central; }
+.pd-line { fill: none; stroke: var(--fig-line); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.pd-area { fill: var(--fig-wash); }
+.pd-dot { fill: var(--fig-accent); }
+.pd-letter { font: 600 14px var(--fig-mono); fill: var(--fig-ink); text-anchor: middle; dominant-baseline: central; }
+.pd-letter[data-read] { fill: var(--text-3); }
+
+/* every branch, a column each */
+.pd-lanes { display: grid; justify-content: center; }
+.pd-lane { display: grid; justify-items: center; gap: 3px; padding: 0 2px; transition: opacity 200ms; }
+.pd-lane[data-is='none'] { opacity: 0; }
+.pd-tray-s { width: 100%; max-width: 44px; border-radius: 0 0 5px 5px; }
+.pd-tray-s .pd-cell { left: 2px; right: 2px; font-size: 11px; border-radius: 3px; }
+.pd-lane-state { min-height: 16px; font: 600 12px/16px var(--fig-mono); color: var(--text-2); }
+.pd-lane-mark { min-height: 18px; font: 600 12px/18px var(--fig-sans); }
+.pd-lane[data-is='stuck'] .pd-tray { border-color: var(--err); }
+.pd-lane[data-is='stuck'] .pd-lane-mark { color: var(--err); }
+.pd-lane[data-is='dead'] .pd-tray { border-color: var(--fig-faint); border-style: dashed; }
+.pd-lane[data-is='dead'] .pd-cell { background: transparent; color: transparent; }
+.pd-lane[data-is='dead'] .pd-lane-state { color: var(--text-3); }
+.pd-lane[data-is='yes'] .pd-tray { border-color: var(--ok); }
+.pd-lane[data-is='yes'] .pd-lane-mark { color: var(--ok); }
+
+/* a signal against a guess */
+.pd-pair { width: 100%; }
+.pd-alive { font-weight: 500; color: var(--fig-accent); }
+.pd-minitape { display: flex; justify-content: center; gap: 2px; }
+.pd-minitape span { display: grid; place-items: center; width: 22px; height: 26px; border-radius: 4px; background: var(--surface-3); font: 600 13px var(--fig-mono); color: var(--fig-ink); }
+.pd-minitape span[data-read] { background: transparent; color: var(--text-3); }
+.pd-minitape span[data-next] { box-shadow: inset 0 -3px 0 var(--fig-accent); }
+
+/* counting */
+.pd-count { display: grid; gap: 4px; }
+.pd-count-row { display: grid; grid-template-columns: 52px auto 68px; align-items: center; gap: 12px; opacity: 0; transition: opacity 220ms; }
+.pd-count-row[data-shown] { opacity: 1; }
+.pd-count-m { font: 500 13px var(--fig-mono); color: var(--text-3); }
+.pd-count-row[data-now] .pd-count-m { color: var(--fig-accent); font-weight: 700; }
+.pd-count-cells { display: flex; gap: 2px; }
+.pd-count-cells span { display: grid; place-items: center; width: min(26px, calc((100cqi - 150px) / var(--n))); height: 24px; border-radius: 3px; background: var(--surface-3); font: 600 13px var(--fig-mono); color: var(--fig-ink); }
+.pd-count-cells span[data-b] { background: transparent; box-shadow: inset 0 0 0 1px var(--fig-faint); }
+.pd-count-v { font: 500 13px var(--fig-sans); color: var(--text-3); }
+.pd-count-row[data-ok] .pd-count-v { color: var(--ok); font-weight: 600; }
+.pd .pd-stage .pd-total { margin: 0; font: 500 14px var(--fig-sans); color: var(--text-2); }
+.pd-total b { font-family: var(--fig-mono); color: var(--text); }
+
+/* a grammar as a machine */
+.pd-grammar { display: grid; grid-template-columns: auto minmax(150px, auto) auto; align-items: start; justify-content: center; gap: 16px 44px; max-width: 100%; }
+.pd .pd-stage .pd-small { margin: 0 0 4px; font: 500 13px/20px var(--fig-sans); color: var(--text-3); }
+.pd-rules, .pd-forms, .pd-wallrules { display: grid; align-content: start; justify-items: start; gap: 4px; min-width: 0; }
+.pd-rule { padding: 2px 8px; margin-left: -8px; border-radius: 6px; font: 500 14px/20px var(--fig-mono); color: var(--text-2); white-space: nowrap; }
+.pd-rule[data-hot] { background: var(--fig-wash); color: var(--fig-accent); font-weight: 700; }
+.pd-form { position: relative; padding-left: 22px; font: 500 15px/24px var(--fig-mono); color: var(--text-3); white-space: nowrap; }
+.pd-form i { position: absolute; left: 0; font-style: normal; color: var(--text-3); }
+.pd-form b { font-weight: 500; }
+.pd-form[data-now] b { font-weight: 700; color: var(--fig-ink); }
+
+/* a run as a wall of bricks */
+.pd-brick rect { fill: var(--surface-3); stroke: transparent; stroke-width: 1.5; transition: fill 200ms, stroke 200ms; }
+.pd-brick text { font: 600 13px var(--fig-mono); fill: var(--text-3); text-anchor: middle; dominant-baseline: central; }
+.pd-brick[data-known] rect { fill: var(--surface-1); stroke: var(--fig-line); }
+.pd-brick[data-known] text { fill: var(--fig-ink); }
+.pd-brick[data-now] rect { fill: var(--fig-accent); stroke: var(--fig-accent); }
+.pd-brick[data-now] text { fill: var(--fig-on-ink); }
+
+/* which machines gain from guessing */
+.pd-power { display: grid; gap: 14px; width: min(100%, 560px); }
+.pd-power-head, .pd-power-row { display: grid; grid-template-columns: 8.5em 1fr 24px 1.25fr; align-items: center; gap: 12px; }
+.pd-power-head { font: 500 13px var(--fig-sans); color: var(--text-3); }
+.pd-power-row { opacity: 0.18; transition: opacity 240ms; }
+.pd-power-row[data-shown] { opacity: 1; }
+.pd-power-name { font: 600 14px/20px var(--fig-sans); color: var(--text); }
+.pd-power-row b { text-align: center; font: 600 17px var(--fig-sans); color: var(--fig-ink); }
+.pd-power-row[data-now] b { color: var(--fig-accent); }
+.pd-bar { height: 30px; border-radius: 5px; background: var(--fig-line); opacity: 0.55; }
+.pd-bar-n { width: 72%; }
+.pd-power-row[data-gap] .pd-bar-n { position: relative; width: 72%; overflow: visible; }
+.pd-power-row[data-gap] .pd-bar-n i { position: absolute; left: calc(100% + 3px); top: 0; width: calc(38.9% - 3px); height: 100%; display: grid; place-items: center; border-radius: 5px; box-shadow: inset 0 0 0 2px var(--fig-accent); font: 700 13px var(--fig-mono); font-style: normal; color: var(--fig-accent); }
+
+/* classes inside classes */
+.pd-rings { width: min(100%, 560px); }
+.pd-ring { padding: 0 10px 10px; border-radius: 10px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--fig-line); transition: opacity 240ms, box-shadow 200ms; }
+.pd-ring:not([data-shown]) { box-shadow: none; background: none; }
+.pd-ring:not([data-shown]) > .pd-ring-band { opacity: 0; }
+.pd-ring[data-now] { box-shadow: inset 0 0 0 2px var(--fig-accent); }
+.pd-ring-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; min-height: 46px; padding: 6px 4px; }
+.pd-ring-name { font: 600 14px/20px var(--fig-sans); color: var(--text); }
+.pd-ring-name i { display: block; font: 500 13px/18px var(--fig-sans); font-style: normal; color: var(--text-3); }
+.pd-lang { padding: 3px 9px; border-radius: 6px; background: var(--surface-3); font: 600 13px/20px var(--fig-mono); color: var(--fig-ink); }
+.pd-lang[data-pick] { background: var(--fig-ink); color: var(--fig-on-ink); }
+.pd-lang[data-home] { background: var(--fig-accent); }
+
+/* finish it yourself */
+.pd-make { grid-template-columns: auto minmax(0, 1fr); }
+.pd-cellbtn { width: auto; min-width: 132px; padding: 0 12px; font-family: var(--fig-sans); font-weight: 500; font-size: 14px; }
+.pd-table thead th:last-child { text-align: start; }
+.pd-rules-input { width: 11em; }
+
+@container (max-width: 560px) {
+  .pd-make { grid-template-columns: minmax(0, 1fr); }
+  .pd-table { width: 100%; border-spacing: 2px 4px; }
+  .pd .pd-make .pd-table :is(th, td) { padding-inline: 3px; }
+  .pd-cellbtn { min-width: 0; width: 100%; height: auto; min-height: 40px; padding: 4px 6px; line-height: 1.25; }
+  .pd-grammar { grid-template-columns: minmax(0, 1fr) auto; gap: 14px 20px; }
+  .pd-rules { grid-column: 1 / -1; grid-auto-flow: row; display: flex; flex-wrap: wrap; gap: 4px 12px; padding-left: 8px; }
+  .pd-rules .pd-small { flex-basis: 100%; margin-left: -8px; }
+  .pd-power-head, .pd-power-row { grid-template-columns: 1fr 20px 1.25fr; gap: 4px 8px; }
+  .pd-power-head > :first-child { display: none; }
+  .pd-power-name { grid-column: 1 / -1; }
+  .pd-count-row { gap: 8px; }
+}
+@media (pointer: coarse) {
+  .pd-cellbtn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd * { transition: none !important; }
+}

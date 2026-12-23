@@ -254,6 +254,7 @@ SOLUTIONS["cse-2024-2-cs-2"] = {
     "steps": [
         {"title": "Hypothesis and conclusion", "body": "'B when A' is $A \\to B$. The condition is $q$ (scores > 50%); the conclusion is 'fail grade cannot be given', $\\neg p$. So the formula is $q \\to \\neg p$."},
         {"title": "Check", "body": "The sentence forbids exactly one situation: a student above 50% getting a fail grade, $q \\wedge p$. $q \\to \\neg p$ is false exactly when $q$ = T and $p$ = T."},
+        {"title": "Match the option", "body": "$q \\to \\neg p$ is option (A). Its contrapositive $p \\to \\neg q$ says the same thing: if a fail grade can be given, the student did not score above 50%. None of the other options is equivalent to it."},
     ],
     "answer": {"value": "$q \\to \\neg p$", "choice": ["A"], "matchesKey": True},
     "optionAnalysis": [

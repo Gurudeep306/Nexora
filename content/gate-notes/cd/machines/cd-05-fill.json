@@ -1,0 +1,8 @@
+{
+  "kind": "compiler",
+  "view": "lr0/fill",
+  "title": "Fill the table from the rules",
+  "hint": "First the two sets, then one pair of neighbours at a time.",
+  "rest": "last",
+  "data": {"grammars": [{"name": "Sums and products", "rules": ["E → E + T | T", "T → T * F | F", "F → n"]}, {"name": "Brackets", "rules": ["S → ( S ) | n"]}]}
+}

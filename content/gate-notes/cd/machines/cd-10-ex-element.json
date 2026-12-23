@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Which element gets the value back?",
+  "data": {
+    "focus": "passing",
+    "choose": [
+      "passing"
+    ],
+    "passing": "result",
+    "compare": "passing",
+    "fixed": true,
+    "program": [
+      "int i = 1;",
+      "int A[4] = {5, 6, 7, 8};",
+      "void p(x) {",
+      "  i = 3;",
+      "  x = 0;",
+      "}",
+      "void main() {",
+      "  p(A[i]);",
+      "  print(A[1], A[3]);",
+      "}"
+    ]
+  }
+}

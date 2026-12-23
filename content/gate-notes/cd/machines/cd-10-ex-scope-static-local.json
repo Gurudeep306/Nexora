@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Two called a, two called b, four cells",
+  "data": {
+    "focus": "names",
+    "fixed": true,
+    "program": [
+      "int b;",
+      "void next() {",
+      "  static int a = 5;",
+      "  int b = 1;",
+      "  a += b;",
+      "  b++;",
+      "  print(a, b);",
+      "}",
+      "void main() {",
+      "  static int a = 3;",
+      "  next();",
+      "  a += 1;",
+      "  next();",
+      "  print(a, b);",
+      "}"
+    ]
+  }
+}

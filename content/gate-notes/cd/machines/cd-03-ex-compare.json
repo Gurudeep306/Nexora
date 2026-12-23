@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "A comparison takes two sides, once",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "C → E < E | E",
+          "E → E + T | T",
+          "T → id"
+        ]
+      }
+    ],
+    "tries": [
+      "id + id < id",
+      "id < id < id"
+    ]
+  }
+}

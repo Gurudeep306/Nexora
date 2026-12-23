@@ -1,0 +1,10 @@
+{
+  "title": "Strike what both make",
+  "kind": "count",
+  "parts": [
+    "a*b*",
+    "b*a*"
+  ],
+  "length": 3,
+  "goal": "in"
+}

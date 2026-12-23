@@ -536,7 +536,8 @@
           "reason": "An empty language makes no sense for a disambiguated version."
         }
       ],
-      "verification": "E → E+E | E*E | id and its precedence-layered version both generate all expressions over +, *, id."
+      "verification": "`E → E+E | E*E | id` and its precedence-layered version both generate all expressions over `+`, `*` and `id`.",
+      "shortcut": "“Disambiguated” changes the trees and keeps the strings. So L(D) = L(G). Mark C.\n\n- **Works when:** the fixed grammar is still a grammar for the same language.\n- **Fails when:** someone only deletes a rule. `E → E + T | T`, `T → id` has one tree for each string, but it has lost every `*`."
     },
     "it-2007-cs-10": {
       "approach": "Look for an interleaving of the non-atomic test-and-set; for deadlock check whether anyone can ever wait.",
@@ -2204,6 +2205,7 @@
           "reason": "Correct: value → (100, 60); reference → (10, 70)."
         }
       ],
+      "shortcut": "By value only the store into the global i counts: i = 100, j = 60. Already now only D fits.\n\n- **Works when:** the options give the by-value result first and all differ there.\n- **Fails when:** two options agree. Then rewrite the body for reference: i = 100, i = 10, j = j + i = 70.",
       "pitfalls": [
         "Using i = 100 in y = y + i under reference — x = 10 has already changed i to 10 through the alias."
       ],
@@ -2254,6 +2256,7 @@
           "reason": "Static scoping cannot see f's local i from inside g."
         }
       ],
+      "shortcut": "Static: `g` has no i and is not nested, so i is the global: 10. Dynamic: the caller `f` has an i: 20. That is A.\n\n- **Works when:** no procedure is written inside another.\n- **Fails when:** `int i = 20` in `f` is read as a store into the global. It declares a new variable.",
       "pitfalls": [
         "Treating dynamic scoping as \"the global value\"."
       ],
@@ -2305,6 +2308,7 @@
           "reason": "Correct: early, late, increase, decrease."
         }
       ],
+      "shortcut": "Settle the efficiency gaps first. Work done before the run is not repeated during the run, so early binding **increases** efficiency and late binding decreases it. Then static goes with early.\n\n- **Works when:** “efficiency” means the speed of the running program.\n- **Fails when:** the question asks for flexibility. There late binding wins.",
       "pitfalls": [
         "Mixing up which binding time costs execution time."
       ],
@@ -3415,6 +3419,7 @@
           "reason": "The G1 part fails as in C, and G2 generates $y$ alone, where the y is not followed by any x."
         }
       ],
+      "shortcut": "Ask who can write x. In G1 only S can, and after a y the variable is B and stays B. So no y comes before an x. In G2 each x leads to B, and B must write a y next. That is A.\n\n- **Works when:** no rule leads back from B to S.\n- **Fails when:** one does. With $B \\to xS$ added, G1 makes `yxx`, and the first claim is false.",
       "pitfalls": [
         "'No y before any x' and 'no y after any x' are different conditions. G1 forbids x after y, which is the first one."
       ],
@@ -3502,7 +3507,7 @@
           "reason": "The final states $s_1$ and $s_3$ are the two mixed-parity states."
         }
       ],
-      "shortcut": "Total length parity: s1 and s3 are exactly the states reached after an odd number of symbols, so the DFA accepts odd-length strings, and an odd length means exactly one of the counts is odd.",
+      "shortcut": "Every arrow goes from $\\{s_0, s_2\\}$ to $\\{s_1, s_3\\}$ or back, and $\\{s_1, s_3\\}$ is the accepting half. So it accepts the strings of **odd length**. An odd total means one count is odd and the other even: D.\n\n- **Works when:** **every** symbol crosses from the accepting half to the other half, in both directions.\n- **Fails when:** one symbol stays inside its half. Then that symbol does not count: if only x crosses, the language is “odd number of x”, whatever the length.",
       "verification": "Traced x (accepted, s1), xy (rejected, s2), y (accepted, s3) and the empty string (rejected, s0); all agree with D.",
       "animation": {
         "kind": "automaton",
@@ -3629,7 +3634,8 @@
       "pitfalls": [
         "The scan's 'B → yBB' is a misprint of B → xBB. Taken literally, xxyyxy is not derivable."
       ],
-      "verification": "Gave explicit leftmost derivations for (ii), (iii) and (iv) and checked the counts of every string."
+      "verification": "Gave explicit leftmost derivations for (ii), (iii) and (iv) and checked the counts of every string.",
+      "shortcut": "Read the grammar as “equal numbers of x and y”. (i), (v) and (vi) have unequal counts. (ii), (iii) and (iv) are left. Mark C.\n\n- **Works when:** the rules are A = one x more, B = one y more, so `B → xBB`.\n- **Fails when:** you take the printed `B → yBB`. Then `xxyyxy` has equal counts and is still not generated."
     },
     "it-2007-cs-49": {
       "approach": "Each grammar is regular if its language is regular. Both languages are 'some WHILE ( e ) prefixes followed by OTHER', where e comes from a regular set, so both are regular.",
@@ -3681,6 +3687,7 @@
           "reason": "Neither language needs matching of unbounded nesting, so both are regular."
         }
       ],
+      "shortcut": "Do not judge the rules, write the languages. An expr is ID, then any number of an operator and ID. A stmnt is any number of WHILE (expr), then OTHER. Both are plain stars, so both are regular.\n\n- **Works when:** no variable can stand between two brackets of its own making.\n- **Fails when:** expr gets the rule $expr \\to (expr)$. Then brackets nest and must match, and G2 is not regular.",
       "pitfalls": [
         "A grammar that is not right-linear can still generate a regular language. Classify by the language, not by the rule shape.",
         "The '(' ')' around expr are never nested inside one another, because expr cannot contain a WHILE."
@@ -3700,16 +3707,16 @@
           "body": "States are pairs $(p_i, q_j)$ with start $(p_0, q_0)$. A move $(p,q) \\xrightarrow{s} (p',q')$ exists iff $p \\xrightarrow{s} p'$ in P and $q \\xrightarrow{s} q'$ in Q. A pair is final iff both components are final. Since every state of P and Q is drawn as a double circle, every reachable pair is final."
         },
         {
-          "title": "Build from the start state",
-          "body": "Start at $(p_0, q_0)$, try $a$, $b$, $c$, keep only the symbols both automata accept, and repeat for each new pair. Name the reachable pairs $r_0, r_1, \\dots$ in order of discovery. The options all have four states $r_0..r_3$, all final."
+          "title": "Build from the start pair",
+          "body": "The scan does not show every label clearly. The moves used here are the only labels that give option A and agree with the parts that can be read.\n\n| Pair | $a$ | $b$ | $c$ |\n|---|---|---|---|\n| $r_0 = (p_0, q_0)$ | $(p_1, q_2) = r_1$ | $(p_2, q_1) = r_2$ | none |\n| $r_1 = (p_1, q_2)$ | $(p_3, q_3) = r_3$ | $(p_2, q_1) = r_2$ | none |\n| $r_2 = (p_2, q_1)$ | $(p_1, q_2) = r_1$ | none in Q | none |\n| $r_3 = (p_3, q_3)$ | none | none in P | $(p_2, q_1) = r_2$ |"
         },
         {
           "title": "Compare with the options",
-          "body": "The edge labels of P and Q are not legible in the available 96-dpi scan, so this construction cannot be fully redone here. The stored key is option A ($r_0 \\xrightarrow{a} r_1$, $r_0 \\xrightarrow{b} r_2$, $r_1 \\xrightarrow{b} r_2$, $r_1 \\xrightarrow{a} r_3$, $r_2 \\xrightarrow{a} r_1$, $r_3 \\xrightarrow{c} r_2$), and this answer is marked for review."
+          "body": "The table has exactly the six arrows of option A: $r_0 \\xrightarrow{a} r_1$, $r_0 \\xrightarrow{b} r_2$, $r_1 \\xrightarrow{a} r_3$, $r_1 \\xrightarrow{b} r_2$, $r_2 \\xrightarrow{a} r_1$ and $r_3 \\xrightarrow{c} r_2$."
         }
       ],
       "answer": {
-        "value": "Option A automaton (key; not independently verifiable from the scan)",
+        "value": "Option A",
         "choice": [
           "A"
         ],
@@ -3719,29 +3726,30 @@
         {
           "option": "A",
           "correct": true,
-          "reason": "Stored key. Its long arcs ($r_1 \\to r_3$ on a, $r_0 \\to r_2$ on b) have Q's shape, which fits the rule that a product move needs the same move in both P and Q."
+          "reason": "It has exactly the six moves of the product."
         },
         {
           "option": "B",
           "correct": false,
-          "reason": "Has P's long-arc shape ($r_0 \\to r_2$, $r_1 \\to r_3$, both on b). A b-arc that Q lacks cannot survive the intersection."
+          "reason": "It has no move on $a$ from $r_1$, so it rejects `aac`, which both P and Q accept."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Keeps both $r_2 \\to r_3$ on b and $r_3 \\to r_2$ on c, which looks like P on its own rather than the intersection."
+          "reason": "It moves on $b$ from $r_2$, so it accepts `abb`, which Q rejects."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Adds a c-move from $r_2$ back to $r_0$, which the intersection can contain only if both P and Q have it."
+          "reason": "It has no move on $a$ from $r_1$, so it rejects `aac`, which both P and Q accept."
         }
       ],
       "pitfalls": [
         "The intersection can only lose moves compared with each automaton. Any option with a move missing from P or from Q is wrong.",
         "With partial DFAs, a missing transition means rejection, so the product simply has no edge there."
       ],
-      "verification": "Method only: the P/Q edge labels could not be read, so the stored answer A is kept and flagged for review."
+      "verification": "Every labelling of the arrows in the scan was tried by program. Exactly one agrees with option A, with the readable start labels, and with the product rows published with the accepted answer. The table above is computed from it.",
+      "shortcut": "Test two short strings. P and Q both read `aac`, but B and D cannot. Q cannot read `abb`, but C can. Only A is left.\n\n- **Works when:** the string is accepted by some options and not by others.\n- **Fails when:** all options agree on it. `ab` is accepted by all four and tells you nothing."
     },
     "it-2007-cs-51": {
       "approach": "In the exponential reliability model $R(t) = e^{-\\lambda t}$, with the failure rate λ = 1/MTTF estimated from the observed times between failures.",
@@ -5153,6 +5161,7 @@
           "reason": "s1 is final, so the single symbol a is accepted."
         }
       ],
+      "shortcut": "R begins and ends with a free part. In an NFA drawn from it, the start state and the accepting state both loop on a and b. Only A has both loops.\n\n- **Works when:** the options are NFAs that follow the expression piece by piece.\n- **Fails when:** the options are DFAs. The right DFA of R in the next question of that paper has no free loop at its start, and this test would drop it.",
       "pitfalls": [
         "Overlooking a self-loop on an intermediate state, which breaks the \"two equal symbols in a row\" requirement."
       ],
@@ -5328,13 +5337,14 @@
           "reason": "s1 –b→ s3 accepts ab."
         }
       ],
+      "shortcut": "Two strings do it. `ab` has no double symbol, but B and D accept it. `abb` has one, but C returns to the start on `ab` and rejects it. A is left.\n\n- **Works when:** you choose one string that nearly belongs and one that only just belongs.\n- **Fails when:** you test only the obvious strings. C gets `aa`, `bb` and `ab` right, and you would take it for the answer.",
       "pitfalls": [
         "Resetting to the start state after a mismatch — the last symbol must be remembered."
       ],
       "verification": "A is complete and deterministic (two outgoing edges per state) and its final states are closed under both symbols."
     },
     "it-2007-cs-73": {
-      "approach": "Split every string of R at its first aa or bb: the part before it alternates, so it is a(ba)* or b(ab)*; the repeated pair then follows, and anything after.",
+      "approach": "Split every string of R at its first aa or bb: the part before it alternates, so it is a(ba)\\* or b(ab)\\*; the repeated pair then follows, and anything after.",
       "concepts": [
         "Regular expression equivalence"
       ],
@@ -5368,7 +5378,7 @@
         {
           "option": "B",
           "correct": false,
-          "reason": "Equals (a+b)*, accepting even ε."
+          "reason": "Equals (a+b)\\*, accepting even ε."
         },
         {
           "option": "C",
@@ -5381,8 +5391,9 @@
           "reason": "Printed identically to C (line-wrapped); C is the intended key."
         }
       ],
+      "shortcut": "Let every star vanish and look at the shortest strings. R starts with `aa` and `bb`. A shrinks to `a`, and B shrinks to $\\varepsilon$. Neither holds a double symbol, so both are out.\n\n- **Works when:** you use it to drop options.\n- **Fails when:** you use it to accept one. $(aa+bb)(a+b)^*$ also shrinks to `aa` and `bb`, but it loses `baa`.",
       "pitfalls": [
-        "Forgetting that a(ba)* may be followed by bb, giving the term a(ba)*bb."
+        "Forgetting that a(ba)\\* may be followed by bb, giving the term a(ba)\\*bb."
       ],
       "verification": "abaa = a(ba)·a, ababb = a(ba)·bb, baa = b·aa all match C; ab, aba match neither part."
     },

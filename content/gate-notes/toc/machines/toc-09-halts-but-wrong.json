@@ -1,0 +1,54 @@
+{
+  "kind": "turing",
+  "show": "trio",
+  "title": "Both halt on every input, one of them decides",
+  "hint": "The question is the same for both: is the length even?",
+  "machines": [
+    {
+      "name": "A",
+      "machine": {
+        "input": ["0", "1"],
+        "symbols": ["0", "1", "⊔"],
+        "states": [
+          { "id": "go", "means": "walk to the end" }
+        ],
+        "start": "go",
+        "accept": ["yes"],
+        "rules": {
+          "go": {
+            "0": ["go", "=", "R"],
+            "1": ["go", "=", "R"],
+            "⊔": ["yes", "=", "S"]
+          }
+        }
+      }
+    },
+    {
+      "name": "B",
+      "machine": {
+        "input": ["0", "1"],
+        "symbols": ["0", "1", "⊔"],
+        "states": [
+          { "id": "even", "means": "an even number of symbols so far" },
+          { "id": "odd", "means": "an odd number of symbols so far" }
+        ],
+        "start": "even",
+        "accept": ["yes"],
+        "reject": ["no"],
+        "rules": {
+          "even": {
+            "0": ["odd", "=", "R"],
+            "1": ["odd", "=", "R"],
+            "⊔": ["yes", "=", "S"]
+          },
+          "odd": {
+            "0": ["even", "=", "R"],
+            "1": ["even", "=", "R"],
+            "⊔": ["no", "=", "S"]
+          }
+        }
+      }
+    }
+  ],
+  "tries": ["011", "01"]
+}

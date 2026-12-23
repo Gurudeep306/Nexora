@@ -1,0 +1,29 @@
+{
+  "kind": "grammar",
+  "view": "order",
+  "title": "Three levels, two directions",
+  "max": 9,
+  "tries": [
+    "9-2*1+2-1",
+    "8-3-1"
+  ],
+  "grammars": [
+    {
+      "name": "This grammar",
+      "rules": [
+        "E → T-E | T",
+        "T → T*F | F",
+        "F → P+F | P",
+        "P → d"
+      ]
+    },
+    {
+      "name": "Usual",
+      "rules": [
+        "E → E-T | E+T | T",
+        "T → T*F | F",
+        "F → d"
+      ]
+    }
+  ]
+}

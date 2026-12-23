@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "runtime/place",
+  "title": "A big array can still be static",
+  "data": {
+    "items": [
+      {
+        "name": "global A[100]",
+        "size": "known",
+        "copies": "one",
+        "dies": "end"
+      },
+      {
+        "name": "static local calls",
+        "size": "known",
+        "copies": "one",
+        "dies": "end"
+      }
+    ]
+  }
+}

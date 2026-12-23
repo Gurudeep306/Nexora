@@ -1,0 +1,23 @@
+{
+ "title": "Length 1, 4, 7, …",
+ "hint": "The ring is the one for “divisible by 3”.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "abab",
+  "abb",
+  "a"
+ ],
+ "family": {
+  "kind": "count",
+  "op": "mod",
+  "n": 3,
+  "r": 1,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

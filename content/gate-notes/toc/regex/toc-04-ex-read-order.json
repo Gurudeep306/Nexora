@@ -1,0 +1,22 @@
+{
+  "title": "First the a’s, then the b’s",
+  "kind": "expression",
+  "expr": "a*b*",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "",
+    "aa",
+    "b",
+    "ab",
+    "aabb"
+  ],
+  "tries": [
+    "aab",
+    "aba",
+    "bb"
+  ],
+  "means": "Two stars in a fixed order. Once a b is written, no a can follow."
+}

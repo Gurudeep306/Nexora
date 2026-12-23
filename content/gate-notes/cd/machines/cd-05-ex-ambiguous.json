@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/scan",
+  "title": "An ambiguous grammar",
+  "data": {"rules": ["E → E + E | n"]}
+}

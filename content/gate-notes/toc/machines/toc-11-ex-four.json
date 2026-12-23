@@ -1,0 +1,18 @@
+{
+  "title": "Binary numbers divisible by n",
+  "hint": "Set n to 8, then to 6. Does the size follow the last bits?",
+  "tabs": [
+    "build",
+    "run"
+  ],
+  "vary": true,
+  "tries": [
+    "100",
+    "110",
+    ""
+  ],
+  "family": {
+    "kind": "divisible",
+    "n": 4
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "matching",
+ "figure": "curve",
+ "title": "A true curve for comparison",
+ "hint": "For j = 2ⁱ no jump works. The language of the question is a straight line instead.",
+ "set": "power",
+ "step": [
+  1,
+  1
+ ]
+}

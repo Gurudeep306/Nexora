@@ -1,0 +1,87 @@
+{
+ "kind": "pushdown",
+ "title": "Same length, any letters",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "w c x with |w| = |x|",
+   "tries": [
+    "abcbb",
+    "aca",
+    "abca"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "m"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "b",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "c",
+      "",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "a",
+      "X",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "b",
+      "X",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

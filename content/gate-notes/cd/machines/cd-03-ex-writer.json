@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/ladder",
+  "title": "Three operators, three writers",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → S # A | A",
+          "A → B @ A | B",
+          "B → B ! | id"
+        ]
+      }
+    ]
+  }
+}

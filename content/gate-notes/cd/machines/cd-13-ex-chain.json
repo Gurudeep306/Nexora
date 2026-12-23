@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "registers/label",
+  "title": "A chain",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "((a + b) * c) - d"
+    ]
+  }
+}

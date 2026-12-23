@@ -1,0 +1,44 @@
+{
+  "kind": "compiler",
+  "view": "ll/table",
+  "title": "The table fills rule by rule",
+  "hint": "A cell holds the number of a rule. An empty cell is an error.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Sums",
+        "lines": [
+          "E → T E'",
+          "E' → + T E' | ε",
+          "T → id | ( E )"
+        ]
+      },
+      {
+        "name": "A cell with two rules",
+        "lines": [
+          "S → i S R | a",
+          "R → e S | ε"
+        ]
+      },
+      {
+        "name": "Lists",
+        "lines": [
+          "S → ( L ) | a",
+          "L → S R",
+          "R → ; S R | ε"
+        ]
+      },
+      {
+        "name": "Expressions",
+        "lines": [
+          "E → T E'",
+          "E' → + T E' | ε",
+          "T → F T'",
+          "T' → * F T' | ε",
+          "F → ( E ) | id"
+        ]
+      }
+    ]
+  }
+}

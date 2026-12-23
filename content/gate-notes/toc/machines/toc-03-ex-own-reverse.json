@@ -1,0 +1,51 @@
+{
+ "kind": "reverse",
+ "title": "Nothing changes",
+ "hint": "Compare the two pictures.",
+ "tries": [
+  "aab",
+  "aba",
+  "ab"
+ ],
+ "machines": [
+  {
+   "name": "even number of a’s",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "e",
+    "accept": [
+     "e"
+    ],
+    "states": [
+     {
+      "id": "e",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "o",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "e": {
+      "a": "o",
+      "b": "e"
+     },
+     "o": {
+      "a": "e",
+      "b": "o"
+     }
+    }
+   }
+  }
+ ]
+}
