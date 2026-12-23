@@ -818,7 +818,8 @@
       {
        "id": "dp-1",
        "title": "Dynamic programming I",
-       "href": "/courses/dsa/dp-1"
+       "href": "/courses/dsa/dp-1",
+       "pages": 10
       },
       {
        "id": "dp-2",
