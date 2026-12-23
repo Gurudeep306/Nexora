@@ -11,9 +11,11 @@ const slips: PackSlips = {
   again: {
     stuck: swap(s.again, [READ, ''], ['	found := false\n', READ.replace(/^\t/gm, '') + '	found := false\n']),
     silent: swap(s.again, [String.raw`			fmt.Printf("%d: correct\n", guess)` + '\n', '']),
+    'goes-on': swap(s.again, ['	found := false\n	for !found {', '	for {'], ['		fmt.Scan(&guess)\n', '		if _, err := fmt.Scan(&guess); err != nil {\n			break\n		}\n'], ['			found = true\n', '']),
   },
   seven: {
     six: swap(s.seven, ['used < 7', 'used < 6']),
+    eight: swap(s.seven, ['used < 7', 'used < 8']),
     late: swap(s.seven, ['if found {', 'if used < 7 {']),
     'one-tries': swap(s.seven, ['		if used == 1 {\n			word = "try"\n		}\n', '']),
   },

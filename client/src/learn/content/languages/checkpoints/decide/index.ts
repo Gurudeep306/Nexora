@@ -4,7 +4,7 @@ import type { Checkpoint } from '../shape'
 const GAMES: [number, number[]][] = [
   [42, [50, 35, 42]],
   [7, [7]],
-  [90, [10, 20, 30, 40, 50, 60, 70]],
+  [90, [10, 20, 30, 40, 50, 60, 70, 80]],
   [90, [50, 75, 88, 94, 91, 89, 90]],
   // One more line after the correct guess, and the right guess one round too late.
   [42, [50, 42, 10]],
@@ -26,6 +26,7 @@ const end = ([secret, guesses]: [number, number[]]) => (guesses.at(-1) !== secre
 const FOUND = GAMES.filter(([secret, guesses]) => guesses.includes(secret))
 const SEVEN = GAMES.map((g) => played(g))
 const SIX = GAMES.map((g) => played(g, 6))
+const EIGHT = GAMES.map((g) => played(g, 8))
 const bar = (away: number) => Math.min(Math.abs(away), 20)
 
 const checkpoint: Checkpoint = {
@@ -66,6 +67,7 @@ const checkpoint: Checkpoint = {
       slips: [
         { id: 'stuck', out: FOUND.map((g) => (g[1][0] === g[0] ? answers(g) : null)), say: 'It answers the first guess for ever. Where does your loop read the next one?' },
         { id: 'silent', out: FOUND.map((g) => answers(played(g, Infinity)).replace(/\d+: correct\n/, '')), say: 'It stops without a word when the guess is right. The correct one gets an answer too.' },
+        { id: 'goes-on', out: FOUND.map((g) => answers(g)), say: 'The guess was right, and the program went on asking. What should end the loop?' },
       ],
     },
     {
@@ -76,6 +78,7 @@ const checkpoint: Checkpoint = {
       hints: ['Count the guesses. The loop goes on while two things are true.', 'After the loop there are two endings: found, or not found.', 'One try is a `try`, more are `tries`. That is one more small choice.'],
       slips: [
         { id: 'six', out: SIX.map((g) => answers(g) + end(g)), say: 'Your friend gets only six guesses. Count what the first and the last round do.' },
+        { id: 'eight', out: EIGHT.map((g) => answers(g) + end(g)), say: 'It lets your friend guess an eighth time. What is your count when the eighth round begins?' },
         { id: 'late', out: SEVEN.map((g) => answers(g) + (g[1].length === 7 ? out(g[0]) : end(g))), say: 'Right on the seventh guess still wins. Ask whether it was found, not how many tries were used.' },
         { id: 'one-tries', out: SEVEN.map((g) => answers(g) + end(g).replace('1 try!', '1 tries!')), say: 'Almost: it says "1 tries".' },
       ],
