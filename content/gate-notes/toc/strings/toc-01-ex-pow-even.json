@@ -1,0 +1,10 @@
+{
+  "title": "All even lengths",
+  "hint": "Even plus even is even.",
+  "kind": "powers",
+  "lengths": {
+    "first": 2,
+    "every": 2,
+    "eps": true
+  }
+}

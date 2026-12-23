@@ -1819,6 +1819,7 @@
         "number": 3,
         "matchesKey": true
       },
+      "shortcut": "All strings of length 2 fit. At length 3 test the alternating strings first, because fixed orders break there. `aba` is $a \\cdot ba$. In `bab`, the last b would need an a behind it. So 3.\n\n- **Works when:** you have checked all shorter lengths, and one alternating string fails.\n- **Fails when:** both alternating strings fit. For $a^*(ba)^*b^*$ `aba` and `bab` are made, and the gap is `baa`. Alternating strings alone would send you on to a longer length.",
       "pitfalls": [
         "Missing that $ba$ is in the language via $(ba)^*$ or $b^*a^*$."
       ],
@@ -1849,7 +1850,7 @@
         }
       ],
       "answer": {
-        "value": "2^(Σ*) is uncountable and Σ* is countable",
+        "value": "$2^{\\Sigma^*}$ is uncountable and $\\Sigma^*$ is countable",
         "choice": [
           "C"
         ],
@@ -1880,7 +1881,8 @@
       "pitfalls": [
         "Confusing infinite with uncountable: $\\Sigma^*$ is infinite but countable."
       ],
-      "verification": "Standard results: enumeration by length, and diagonalisation."
+      "verification": "Standard results: enumeration by length, and diagonalisation.",
+      "shortcut": "The power set is always the bigger one. $\\Sigma^*$ can be listed, so $2^{\\Sigma^*}$ is one size larger and cannot. The only option that says so is C.\n\n- **Works when:** the set is countably infinite.\n- **Fails when:** the set is finite. The power set of $\\{a,b\\}$ has 4 members, so it is countable too."
     },
     "cse-2014-3-cs-17": {
       "approach": "Intermediate code separates the front end from the back end, so a machine-independent optimiser written for the IR can be reused across source languages and target machines.",
@@ -3100,7 +3102,8 @@
       "pitfalls": [
         "Equivalence and universality ($L(G)=\\Sigma^*$) of CFGs are also undecidable, but finiteness is decidable."
       ],
-      "verification": "Standard table of CFL decision properties: membership, emptiness, finiteness decidable; ambiguity undecidable."
+      "verification": "Standard table of CFL decision properties: membership, emptiness, finiteness decidable; ambiguity undecidable.",
+      "shortcut": "For one CFG three things are decidable: **membership, empty, finite**. B, C and D are exactly these. So the odd one out is A.\n\n- **Works when:** there is one grammar and one plain question about it.\n- **Fails when:** two grammars share the word. “Is $L(G_1) \\cap L(G_2)$ empty?” says empty, and is undecidable."
     },
     "cse-2014-3-cs-36": {
       "approach": "Ask whether a DPDA can know when to switch from pushing to popping. With an explicit marker (block of 1s, or the centre symbol c) it can; for $ww^r$ the middle must be guessed, which needs nondeterminism.",
@@ -3156,6 +3159,7 @@
           "reason": "Wrong — $ww^r$ is not a DCFL."
         }
       ],
+      "shortcut": "Strike $L_3$ first: a mirror without a mark needs a guess. That kills D. $L_1$ changes letter in the middle and $L_2$ has a c, so both have a signal. Mark C.\n\n- **Works when:** $w$ is over at least two letters.\n- **Fails when:** $w$ has one letter only. Then $ww^R$ is just “even length”, which is regular and so deterministic.",
       "pitfalls": [
         "Confusing $wcw^r$ (marked palindrome, DCFL) with $ww^r$ (unmarked, non-deterministic CFL)."
       ],

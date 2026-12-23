@@ -1,0 +1,69 @@
+{
+ "kind": "pushdown",
+ "title": "When the order does matter",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "balanced brackets",
+   "tries": [
+    "(())()",
+    "())(",
+    "(()"
+   ],
+   "machine": {
+    "alphabet": [
+     "(",
+     ")"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "(",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "(",
+      "X",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      ")",
+      "X",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

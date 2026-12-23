@@ -1,0 +1,16 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "aSb without its S is ab",
+  "grammars": [
+    {
+      "name": "Start vanishes",
+      "rules": [
+        "S → aSb | ε"
+      ]
+    }
+  ],
+  "stages": [
+    "epsilon"
+  ]
+}

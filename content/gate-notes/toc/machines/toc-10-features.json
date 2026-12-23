@@ -1,0 +1,11 @@
+{
+  "kind": "decide",
+  "title": "Which part of a language makes halting hard?",
+  "hint": "Add a part to the language, or take one out.",
+  "scene": "features",
+  "on": [
+    "if",
+    "for",
+    "call"
+  ]
+}

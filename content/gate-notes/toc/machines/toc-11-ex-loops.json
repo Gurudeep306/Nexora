@@ -1,0 +1,12 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "decidable",
+  "rows": [
+    "emptiness",
+    "finiteness",
+    "universality"
+  ],
+  "title": "Three questions about a grammar",
+  "hint": "The CFG column says yes, yes, no."
+}

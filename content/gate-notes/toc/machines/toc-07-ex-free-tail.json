@@ -1,0 +1,80 @@
+{
+ "kind": "pushdown",
+ "title": "A block that is free",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbⁿcᵏ",
+   "tries": [
+    "aabbc",
+    "cccc",
+    "aabc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "r"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "r"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "r",
+      "Z"
+     ],
+     [
+      "r",
+      "c",
+      "Z",
+      "r",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

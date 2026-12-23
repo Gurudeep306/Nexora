@@ -1,0 +1,10 @@
+{
+ "kind": "matching",
+ "figure": "deterministic",
+ "title": "The mark decides the job",
+ "hint": "Compare the mark at the front with the mark at the end.",
+ "ops": [
+  "reverse",
+  "union"
+ ]
+}

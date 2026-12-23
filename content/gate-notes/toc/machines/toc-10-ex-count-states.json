@@ -1,0 +1,61 @@
+{
+  "kind": "decide",
+  "title": "N at work: write 011, go back, start M",
+  "scene": "run",
+  "machine": {
+    "start": "w₁",
+    "states": [
+      "w₁",
+      "w₂",
+      "w₃",
+      "back",
+      "s"
+    ],
+    "delta": {
+      "w₁ ␣": [
+        "w₂",
+        "0",
+        "R"
+      ],
+      "w₂ ␣": [
+        "w₃",
+        "1",
+        "R"
+      ],
+      "w₃ ␣": [
+        "back",
+        "1",
+        "L"
+      ],
+      "back 0": [
+        "back",
+        "0",
+        "L"
+      ],
+      "back 1": [
+        "back",
+        "1",
+        "L"
+      ],
+      "back ␣": [
+        "s",
+        "␣",
+        "R"
+      ]
+    }
+  },
+  "input": "",
+  "from": -1,
+  "cells": 5,
+  "steps": 6,
+  "watch": "stop",
+  "start": {
+    "title": "A blank tape, and N in its first state",
+    "text": "Three states write 011. One state goes back. Then comes s, the start state of M."
+  },
+  "end": {
+    "title": "Now N is M on 011",
+    "text": "The head is on the first symbol and the state is s. Four states were added.",
+    "result": "3 + 1 states, and those of M."
+  }
+}

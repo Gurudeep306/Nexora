@@ -1,0 +1,29 @@
+{
+  "kind": "grammar",
+  "view": "order",
+  "title": "+ and − wait in one line",
+  "max": 7,
+  "tries": [
+    "9-4+2*3",
+    "8-3+2"
+  ],
+  "grammars": [
+    {
+      "name": "One level",
+      "rules": [
+        "E → E-T | E+T | T",
+        "T → T*F | F",
+        "F → d"
+      ]
+    },
+    {
+      "name": "+ before −",
+      "rules": [
+        "E → E-P | P",
+        "P → P+T | T",
+        "T → T*F | F",
+        "F → d"
+      ]
+    }
+  ]
+}

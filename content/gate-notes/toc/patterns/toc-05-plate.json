@@ -1,0 +1,6 @@
+{
+  "title": "The result never moves",
+  "hint": "Filled strings are in the set. All strings up to length 4 are shown.",
+  "scene": "plate",
+  "op": "union"
+}

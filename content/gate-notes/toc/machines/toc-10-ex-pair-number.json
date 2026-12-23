@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "Walking to the pair (3, 2)",
+  "scene": "pairs",
+  "a": 3,
+  "b": 2
+}

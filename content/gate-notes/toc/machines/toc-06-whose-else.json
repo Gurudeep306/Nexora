@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "Whose else is it?",
+  "hint": "Read i as “if”, e as “else” and x as any statement: if if x else x.",
+  "rules": [
+    "S → iS | iSeS | x"
+  ],
+  "tries": [
+    "iixex",
+    "ixex",
+    "iix"
+  ],
+  "max": 7
+}

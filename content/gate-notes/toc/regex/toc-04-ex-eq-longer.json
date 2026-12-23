@@ -1,0 +1,58 @@
+{
+  "title": "The loop is a whole trip",
+  "kind": "equations",
+  "loop": "ab",
+  "rest": "b",
+  "cases": [
+    {
+      "name": "A trip through Y",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "X",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "Y",
+            "at": [
+              0,
+              1.5
+            ]
+          },
+          {
+            "id": "F",
+            "at": [
+              1.6,
+              0
+            ]
+          }
+        ],
+        "start": "X",
+        "accept": [
+          "F"
+        ],
+        "delta": {
+          "X": {
+            "a": "Y",
+            "b": "F"
+          },
+          "Y": {
+            "b": "X"
+          },
+          "F": {}
+        }
+      },
+      "order": [
+        "F",
+        "Y"
+      ]
+    }
+  ]
+}

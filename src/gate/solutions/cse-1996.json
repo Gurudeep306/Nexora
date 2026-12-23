@@ -441,6 +441,7 @@
           "reason": "(iii) contains $\\varepsilon$, (iv) does not."
         }
       ],
+      "shortcut": "There is only one symbol, so a string is just a length. (i) even or odd, (ii) even, (iii) every length, (iv) odd. (i) and (iii) agree: C.\n\n- **Works when:** the alphabet has one symbol.\n- **Fails when:** there are two symbols. $(ab)^*$ and $(ba)^*$ have the same lengths, but they are different languages.",
       "verification": "Any $0^n$: if n even take $(00)^{n/2}\\varepsilon$, if odd take $(00)^{(n-1)/2}0$ — so (i) ⊇ $0^*$.",
       "answer": {
         "value": "(i) and (iii)",
@@ -501,7 +502,8 @@
           "D"
         ],
         "matchesKey": true
-      }
+      },
+      "shortcut": "Look for the statement that calls something **easy** hard. D has regular grammars, which are finite automata in another form. Their equality is decidable, so D is false.\n\n- **Works when:** both sides are regular.\n- **Fails when:** only one side is. “Is a CFG equal to a regular grammar?” is undecidable, because the regular one may generate all strings."
     },
     "cse-1996-a-10": {
       "approach": "Languages needing unbounded counting are not regular; $a^mb^n$ with independent exponents needs no counting.",
@@ -549,6 +551,7 @@
           "reason": "Correct: equals $aa^*bb^*$."
         }
       ],
+      "shortcut": "Three options compare the two counts: “equal”, the same $n$, “more than”. D has two separate letters $m$ and $n$. So **D**.\n\n- **Works when:** neither count has a limit.\n- **Fails when:** one count is limited. “At most 5 b’s, and more a’s than b’s” compares too, but the machine counts only up to 6: regular.",
       "verification": "A 3-state DFA (read a+, then b+) accepts D.",
       "answer": {
         "value": "D",
@@ -2213,6 +2216,7 @@
           "reason": "CFLs are closed under union."
         }
       ],
+      "shortcut": "The list has no complement and no difference. So only an intersection can be unsafe, and concatenation and union are out: B.\n\n- **Works when:** the intersection is of two context-free languages.\n- **Fails when:** one partner is regular. $L_1 \\cap R$ is always context-free, which is what the misprinted option was meant to say.",
       "pitfalls": [
         "The scan prints options B and C identically; the question mentions R, so C is meant to be $L_1\\cap R$."
       ],
@@ -2271,6 +2275,7 @@
           "reason": "B is correct."
         }
       ],
+      "shortcut": "Test one short string. `01` is a prefix of itself, and its counts are equal, so A and C are out. Any start can be repaired by adding the missing symbols, so every string is in: B.\n\n- **Works when:** the letters may come in any order.\n- **Fails when:** the blocks have a fixed order. For $\\{0^n1^n\\}$ the start `10` can never be repaired, so B would be wrong.",
       "verification": "Example: $u=0001$ extends with $v=11$ to $000111\\in L$."
     },
     "cse-1996-a-35": {
@@ -2326,7 +2331,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Only two ifs exist for one else to bind to, giving exactly two trees."
+      "verification": "Only two ifs exist for one else to bind to, giving exactly two trees.",
+      "shortcut": "Count ifs and elses. With two ifs and one else, the else can join either if: exactly two trees. D says this. In B there is no else, so there is one tree. Mark D.\n\n- **Works when:** there is one else and it comes after both ifs.\n- **Fails when:** every if has its else. Two ifs with two elses at the end have one tree."
     },
     "cse-1996-a-36": {
       "approach": "Check which positions break the max-heap property; only 70 (the last element) is out of place, so sift it up and count swaps.",
@@ -3582,7 +3588,7 @@
           "reason": "1 would need every output row to be equal; $D$'s row (11) differs from the others (01)."
         }
       ],
-      "shortcut": "Only $D$ has a different output row, so the question is which states lead to $D$: on input 0, $A$ goes to $D$ while $B$ and $C$ go to $A$. That splits $A$ off, and $B$, $C$ have nothing left to separate them: 3.",
+      "shortcut": "Only D has a different output row, so ask who goes to D. On 0, A does, while B and C go to A. That separates A. Nothing separates B and C: 3 states, B.\n\n- **Works when:** you ask again after every split.\n- **Fails when:** you count only the output rows. There are 2 of them, and 2 is one of the wrong options.",
       "pitfalls": [
         "Looking for identical rows and answering 4: $B$ goes to $A, C$ and $C$ to $A, B$, different rows but equivalent states.",
         "Stopping at $P_0$ (answer 2): the first grouping by outputs is not yet the equivalence.",
@@ -4107,7 +4113,7 @@
           "body": "$A\\to\\varepsilon$ and $B\\to\\varepsilon$, so A and B are nullable. C and S are not (C must derive d)."
         },
         {
-          "title": "Expand $S\to ABAC$",
+          "title": "Expand $S\\to ABAC$",
           "body": "Drop any subset of the three nullable positions $A_1,B,A_2$:\n- none: $ABAC$\n- $A_1$: $BAC$; $B$: $AAC$; $A_2$: $ABC$\n- $A_1,B$ or $B,A_2$: $AC$; $A_1,A_2$: $BC$\n- all three: $C$\n\nThen $A\\to aA\\mid a$, $B\\to bB\\mid b$."
         },
         {
@@ -4127,7 +4133,8 @@
         "Removing ε-rules creates the unit rule $S\\to C$; it must be replaced by $S\\to d$.",
         "Dropping $A_1,B$ and dropping $B,A_2$ both give $AC$ — list it once."
       ],
-      "verification": "$L(G)=a^*b^*a^*d$; G' generates the same strings, e.g. $d$ via $S\\to d$ and $ad$ via $S\\to AC$."
+      "verification": "$L(G)=a^*b^*a^*d$; G' generates the same strings, e.g. $d$ via $S\\to d$ and $ad$ via $S\\to AC$.",
+      "shortcut": "A (twice) and B can vanish: 2 · 2 · 2 = 8 versions of `ABAC`. Subtract 1, because `AC` appears twice. `C` alone is a unit rule, so write `d`. S has 7 right sides.\n\n- **Works when:** you compare the versions and write equal ones once.\n- **Fails when:** all variables differ. `S → ABEC`, with E also vanishing, keeps all 8."
     },
     "cse-1996-b-60": {
       "approach": "Concatenation: ε-move from every final state of $M_1$ to the start of $M_2$ and make $M_1$'s finals non-final. Star: add ε-moves from $M_2$'s final states back to $M_1$'s start. Because $\\varepsilon\\in L_1L_2$ already, no new start state is needed.",
@@ -4159,7 +4166,8 @@
         "Keeping A final in (a) happens to be harmless here (ε ∈ L₂, so L₁ ⊆ L₁L₂), but the general construction makes the finals of $M_1$ non-final.",
         "Do not add ε from E — it is not a final state."
       ],
-      "verification": "Trace \"01ab\": A–0→B–1→A, ε→C, a→C, b→D (final) ✓. \"0\" stays in B and is rejected ✓."
+      "verification": "Trace \"01ab\": A–0→B–1→A, ε→C, a→C, b→D (final) ✓. \"0\" stays in B and is rejected ✓.",
+      "shortcut": "Ask where $\\varepsilon$ stands. For (a), one ε-arrow A to C is enough, and only C and D stay accepting. $\\varepsilon$ is accepted already, so for (b) no new state is needed: add ε-arrows from C and D back to A.\n\n- **Works when:** $\\varepsilon$ is already in the language to be repeated.\n- **Fails when:** it is not. Take $b^*a$: arrows back to the start still reject $\\varepsilon$, and the star must accept it. Then a new start is needed."
     },
     "cse-1996-b-61": {
       "approach": "An even palindrome $ww^R$ is accepted by pushing the first half and popping on matches. On reading a symbol equal to the top, the PDA must nondeterministically either keep pushing (still in the first half) or guess the middle and start matching in $q_2$.",
@@ -4190,6 +4198,7 @@
         "value": "(3) $\\delta(q_1,a,a)=\\{(q_1,aa),(q_2,\\varepsilon)\\}$; (4) $\\delta(q_1,b,b)=\\{(q_1,bb),(q_2,\\varepsilon)\\}$.",
         "matchesKey": true
       },
+      "shortcut": "Two equal letters meet in only two ways: still storing, or just past the middle. So each pair of blanks is “push it” and “pop it, go to $q_2$”: $(q_1, aa), (q_2, \\varepsilon)$, and the same with b.\n\n- **Works when:** the palindromes are **even**, so the middle lies between two equal letters.\n- **Fails when:** odd palindromes are wanted. Then the middle letter is read without a pop: $(q_2, a)$ keeps the stack.",
       "pitfalls": [
         "Top of stack is at the right: pushing a on a gives \"aa\", popping gives ε.",
         "The specification as printed lacks push moves for $\\delta(q_1,a,b)$ and $\\delta(q_1,b,a)$ (e.g. $(q_1,ba)$, $(q_1,ab)$); without them \"abba\" is rejected."
