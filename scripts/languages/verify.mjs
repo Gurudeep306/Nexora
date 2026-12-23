@@ -267,6 +267,8 @@ try {
         const [id, stage] = f.startsWith(course) ? f.slice(course.length).split('/') : []
         const name = ids.has(id) ? id : id === 'checkpoints' && stages.includes(stage) ? `checkpoint/${stage}` : undefined
         if (name && !only.includes(name)) only.push(name)
+        // Their shared shape changed: every checkpoint.
+        if (id === 'checkpoints' && /^(shape|load)\.ts$/.test(stage)) only.push(...stages.map((s) => `checkpoint/${s}`).filter((s) => !only.includes(s)))
       }
       if (!only.length) {
         console.log('No topic changed: checking every topic without running its programs.')

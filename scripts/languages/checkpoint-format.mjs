@@ -133,7 +133,7 @@ export function checkCheckpoint({ C, stops, c, packs, solutions, slips, langs, s
       const answers = [0, 1].map((form) => {
         const a = ask(q, own, form)
         const at = `${where} form ${form + 1}`
-        for (const text of [a.q, a.code, a.why, ...(a.options ?? []), ...(a.miss ?? [])]) if (/\{=|undefined/.test(text)) err(at, `${l} has an empty gap: ${JSON.stringify(text)}`)
+        for (const text of [a.q, a.code, a.why, ...(a.options ?? []), ...(a.miss ?? []), ...Object.values(a.wrong ?? {})]) if (/\{=|undefined/.test(text)) err(at, `${l} has an empty gap: ${JSON.stringify(text)}`)
         if (!a.why.trim()) err(at, `${l} has no reason`)
         // The gaps are filled in both parts, so they are put together from the parts.
         const parts = own && ['top', 'code'].map((k) => ask(q, { ...own, top: undefined, code: own[k] ?? '' }, form).code)

@@ -153,6 +153,16 @@ const checkpoint: Checkpoint = {
       ],
     },
     {
+      id: 'skip',
+      stop: 'pl-loops',
+      kind: 'type',
+      q: 'What does it print?',
+      forms: [
+        { with: { m: 6 }, out: '9', wrong: { '21': 'Even numbers are skipped: `continue` goes straight to the next round.', '16': '7 is above 6, so the loop is left before 7 is added.', '25': 'At 7 the `break` ends the whole loop. 9 is never reached.' }, why: '1, 3 and 5 are added. The even ones are skipped, and at 7 the loop is left.' },
+        { with: { m: 4 }, out: '4', wrong: { '10': 'Even numbers are skipped: `continue` goes straight to the next round.', '9': '5 is above 4, so the loop is left before 5 is added.', '25': 'At 5 the `break` ends the whole loop. 7 and 9 are never reached.' }, why: '1 and 3 are added. The even ones are skipped, and at 5 the loop is left.' },
+      ],
+    },
+    {
       id: 'two-ifs',
       stop: 'pl-if',
       kind: 'type',
@@ -170,16 +180,6 @@ const checkpoint: Checkpoint = {
       forms: [
         { with: { a: -5, b: -2, c: -9 }, want: '-2' },
         { with: { a: -8, b: -11, c: -3 }, want: '-3' },
-      ],
-    },
-    {
-      id: 'skip',
-      stop: 'pl-loops',
-      kind: 'type',
-      q: 'What does it print?',
-      forms: [
-        { with: { m: 6 }, out: '9', wrong: { '21': 'Even numbers are skipped: `continue` goes straight to the next round.', '16': '7 is above 6, so the loop is left before 7 is added.', '25': 'At 7 the `break` ends the whole loop. 9 is never reached.' }, why: '1, 3 and 5 are added. The even ones are skipped, and at 7 the loop is left.' },
-        { with: { m: 4 }, out: '4', wrong: { '10': 'Even numbers are skipped: `continue` goes straight to the next round.', '9': '5 is above 4, so the loop is left before 5 is added.', '25': 'At 5 the `break` ends the whole loop. 7 and 9 are never reached.' }, why: '1 and 3 are added. The even ones are skipped, and at 5 the loop is left.' },
       ],
     },
   ],

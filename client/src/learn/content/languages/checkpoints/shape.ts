@@ -1,4 +1,4 @@
-import { fillInputs, type PackMake } from '../pack'
+import { fillInputs, type PackMake } from '../pack.ts'
 import type { PlLang } from '../langs'
 import type { Slip } from '../../../types'
 
@@ -134,7 +134,7 @@ export function ask(q: ProveQuestion, own: QuestionCode | undefined, form: 0 | 1
     code: fill(code),
     stdin: f.stdin,
     why: fill(own?.why ?? f.why ?? ''),
-    ...(q.kind === 'type' && { out: f.out, wrong: f.wrong }),
+    ...(q.kind === 'type' && { out: f.out, wrong: Object.fromEntries(Object.entries(f.wrong).map(([typed, reply]) => [typed, fill(reply)])) }),
     ...(q.kind === 'pick' && { options: f.options.map(fill), answer: f.answer, miss: f.miss.map(fill) }),
     ...(q.kind === 'line' && { want: f.want, lines: [own?.line ?? []].flat() }),
   }

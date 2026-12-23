@@ -73,7 +73,16 @@
   :root[data-ui='ink'] .ck-step-body { padding-inline-start: 0; }
   /* The open step uses the whole width, so the line stops above it. */
   :root[data-ui='ink'] .ck-step:has(.ck-step-btn[data-panel-open])::before { display: none; }
-  :root[data-ui='ink'] .ck-line { gap: var(--s3); }
+  /* A long line goes on below instead of running out of the box. */
+  :root[data-ui='ink'] .ck-line { gap: var(--s3); inline-size: auto; }
+  :root[data-ui='ink'] .ck-line :is(kbd, samp) { min-inline-size: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* To say what a program prints, all of it has to be in view: long lines go on below, indented. */
+  :root[data-ui='ink'] .ck-card .plb-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  :root[data-ui='ink'] .ck-card .plb-code .plb-line { display: block; padding-inline-start: calc(2ch + var(--s3) + 2ch); text-indent: calc(-4ch - var(--s3)); }
+  :root[data-ui='ink'] .ck-card .plb-code[data-numbers] .plb-line::before { margin-inline-end: var(--s3); text-indent: 0; }
+  :root[data-ui='ink'] .ck-card .plb-taps > div { inline-size: auto; min-inline-size: 0; }
+  :root[data-ui='ink'] .ck-card .plb-tap { white-space: pre-wrap; }
+  :root[data-ui='ink'] .ck-card .plb-tap > :last-child { min-inline-size: 0; overflow-wrap: anywhere; }
   :root[data-ui='ink'] .ck-by { inline-size: 3.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {

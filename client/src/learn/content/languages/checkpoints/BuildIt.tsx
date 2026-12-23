@@ -128,7 +128,7 @@ function Step({ c, pack, n }: { c: Checkpoint; pack: CheckPack; n: number }) {
   )
 }
 
-/** The finished program in a terminal: what is typed, what is printed, and which step prints it. */
+/** The finished program in a terminal: what is typed, what is printed, and which steps print it. */
 function RunFigure({ run, use, done, now }: { run: RunLine[]; use: string; done: boolean[]; now: number | null }) {
   const state = (step: number) => (done[step - 1] ? 'done' : now === step - 1 ? 'now' : 'later')
   return (
@@ -143,7 +143,7 @@ function RunFigure({ run, use, done, now }: { run: RunLine[]; use: string; done:
             </div>
           ) : (
             <div key={i} className="ck-line">
-              <span className="ck-by">{`step ${l.out[l.out.length - 1][1]}`}</span>
+              <span className="ck-by">{`step ${l.out.map(([, step]) => step).join(', ')}`}</span>
               <samp>
                 {l.out.map(([text, step], k) => (
                   <span key={k} data-state={state(step)}>
