@@ -6,9 +6,9 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-io-streams': prog`
-Scanner in =   // @start
-  new Scanner(System.in);   // @start
-String name = in.nextLine();   // @read
+Scanner in =
+  new Scanner(System.in);
+String name = in.nextLine();   // @start,read
 System.out.println(   // @write
   "Hello, " + name + "!");   // @write
 `,

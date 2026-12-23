@@ -39,6 +39,7 @@ const idea: Page = {
         { id: 'replace', out: ['7\n5\n', '0\n5\n', '95\n5\n'], say: 'That puts 5 in place of the old number. The old number has to be in the sum.' },
         { id: 'early', out: ['12\n12\n', '5\n5\n', '100\n100\n'], say: 'Both lines show the new number. Print once before the change, and once after it.' },
         { id: 'lost', out: ['7\n7\n', '0\n0\n', '95\n95\n'], say: 'The sum was worked out and thrown away. Store it back in apples.', langs: ['c', 'cpp', 'python', 'js'] },
+        { id: 'one-line', out: ['12\n', '5\n', '100\n'], say: 'Only the new number is there. Print the old one first, before you change it.' },
       ],
     },
     { t: 'bridge', id: 'idea', title: 'Variables in another language', rows: [{ id: 'make', name: 'Make it' }, { id: 'change', name: 'Change it' }, { id: 'show', name: 'Print it' }] },
@@ -92,6 +93,7 @@ const declare: Page = {
       slips: [
         { id: 'lost', out: ['2 3 2\n', '8 9 8\n', '0 2 0\n'], say: 'The first value is lost: a was overwritten before you kept it. Save it first.' },
         { id: 'right', out: ['3 1 2\n', '9 7 8\n', '2 5 0\n'], say: 'They went round to the right. Move every value one place to the left.' },
+        { id: 'ends', out: ['3 2 1\n', '9 8 7\n', '2 0 5\n'], say: 'The first and the last changed places. The middle one has to move too.' },
       ],
     },
     { t: 'bridge', id: 'declare', title: 'Short forms in another language', rows: [{ id: 'add', name: 'Add to it' }, { id: 'one', name: 'Add one' }, { id: 'empty', name: 'No value yet' }] },

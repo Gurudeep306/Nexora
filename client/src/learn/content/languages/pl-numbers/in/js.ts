@@ -136,6 +136,7 @@ console.log(Math.trunc(23 / 4));
 console.log(23 % 4);
 `,
       out: '5\n3\n',
+      ask: { miss: ['`Math.trunc` drops what is after the point, and % gives the rest.', '', 'A whole division never rounds up.', 'The count of full shares comes first, then the rest.'] },
     },
     equal: {
       code: prog`
@@ -305,6 +306,7 @@ console.log(right / total);
   questions: {
     'pn-int-size': { answer: 3, miss: ['An ordinary number counts exactly up to 9 quadrillion.', 'An ordinary number has plenty of room for it.', 'One number is enough.', ''], explain: '8 billion is far below the 9 quadrillion that an ordinary number counts exactly.' },
     'pn-div-clock': { code: 'console.log((9 + 5) % 12);' },
+    'pn-div-even': { miss: ['That is true only for 0: here `/` keeps the fraction, so 4 / 2 is 2.', '', 'A remainder of a division by 2 is 0 or 1, never 2.', 'Twice any number is even, also twice 3.'] },
     'pn-op-trace': { code: 'console.log(20 - 2 * (3 + 4));' },
   },
 }

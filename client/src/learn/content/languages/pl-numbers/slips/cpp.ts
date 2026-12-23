@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/cpp'
 
 const slips: PackSlips = {
   century: {
@@ -88,6 +90,8 @@ int main() {
     std::cout << std::fixed << std::setprecision(2) << (a + b + c) / 3 << "\n";
 }
 `,
+    'digits-cpp': swap(solutions.average, ['std::fixed << std::setprecision(1) << ', ''], ['#include <iomanip>\n', '']),
+    whole: swap(solutions.average, ['setprecision(1)', 'setprecision(0)']),
   },
   'two-orders': {
     books: prog`

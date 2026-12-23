@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/rust'
 
 const slips: PackSlips = {
   century: {
@@ -68,6 +70,8 @@ fn main() {
     println!("{:.2}", (a + b + c) / 3.0);
 }
 `,
+    digits: swap(solutions.average, ['{:.1}', '{}']),
+    whole: swap(solutions.average, ['{:.1}', '{:.0}']),
   },
   'two-orders': {
     books: prog`

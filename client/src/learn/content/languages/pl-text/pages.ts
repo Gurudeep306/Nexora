@@ -138,6 +138,8 @@ const literals: Page = {
       slips: [
         { id: 'bare', out: ['C:\\temp\n', 'C:\\notes\n', 'C:\\new\n'], say: 'The path is right. The quotes around it are missing.' },
         { id: 'joined', out: ['"C:temp"\n', '"C:notes"\n', '"C:new"\n'], say: 'The backslash is gone. To see one, type two.' },
+        { id: 'slash', out: ['"C:/temp"\n', '"C:/notes"\n', '"C:/new"\n'], say: 'That is the other slash. The path needs a backslash, and one alone does something special.' },
+        { id: 'two', out: ['"C:\\\\temp"\n', '"C:\\\\notes"\n', '"C:\\\\new"\n'], say: 'Two backslashes come out, and one is wanted. How many do you type to see one?' },
       ],
     },
     {
