@@ -1,0 +1,56 @@
+{
+  "title": "Your turn: ten in a row",
+  "task": "sort",
+  "items": [
+    {
+      "text": "aⁿbᵐ with n + m even",
+      "regular": true,
+      "why": "Two remainders by 2 are enough."
+    },
+    {
+      "text": "aⁿbᵐ with n > m",
+      "regular": false,
+      "why": "The machine must know how many a’s are still ahead, without limit."
+    },
+    {
+      "text": "aⁿbⁿ with n not equal to 5",
+      "regular": false,
+      "why": "Adding or removing one string never changes the answer, and aⁿbⁿ is not regular."
+    },
+    {
+      "text": "Strings over {a, b} with as many ab’s as ba’s",
+      "regular": true,
+      "why": "ab and ba take turns. It is enough to compare the first and the last letter."
+    },
+    {
+      "text": "Equally many a’s and b’s, at most 100 of each",
+      "regular": true,
+      "why": "At most 100 of each: a finite language."
+    },
+    {
+      "text": "w c wᴿ with w over {a, b}",
+      "regular": false,
+      "why": "c marks the middle, so nothing can swallow w. All of w must be remembered."
+    },
+    {
+      "text": "x w wᴿ y over {a, b}, where x and y may be empty but w may not",
+      "regular": true,
+      "why": "Shrink w to one letter: the string contains aa or bb."
+    },
+    {
+      "text": "0ⁿ with n divisible by 6 or by 10",
+      "regular": true,
+      "why": "A union of two rings."
+    },
+    {
+      "text": "0ⁿ with n = k³",
+      "regular": false,
+      "why": "The gaps between cubes keep growing, so no loop fits."
+    },
+    {
+      "text": "Binary numbers that leave remainder 3 by 7",
+      "regular": true,
+      "why": "Seven remainders, seven states."
+    }
+  ]
+}

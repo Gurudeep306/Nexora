@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "charge",
+  "title": "Three pairs and one join",
+  "hint": "S → SS writes nothing, but it is a step.",
+  "rules": [
+    "S → SS | aSb | ab"
+  ],
+  "tries": [
+    "abaabb",
+    "abab",
+    "aabb"
+  ]
+}

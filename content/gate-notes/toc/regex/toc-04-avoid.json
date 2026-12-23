@@ -1,0 +1,132 @@
+{
+  "title": "From a DFA with swapped states to an expression",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "No abb",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "no a",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "a",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "ab",
+            "at": [
+              3,
+              0
+            ]
+          },
+          {
+            "id": "abb",
+            "at": [
+              4.5,
+              0
+            ],
+            "dead": true
+          }
+        ],
+        "start": "no a",
+        "accept": [
+          "no a",
+          "a",
+          "ab"
+        ],
+        "delta": {
+          "no a": {
+            "a": "a",
+            "b": "no a"
+          },
+          "a": {
+            "a": "a",
+            "b": "ab"
+          },
+          "ab": {
+            "a": "a",
+            "b": "abb"
+          },
+          "abb": {
+            "a": "abb",
+            "b": "abb"
+          }
+        }
+      },
+      "order": [
+        "ab",
+        "a",
+        "no a"
+      ]
+    },
+    {
+      "name": "No ab",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "no a",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "a",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "ab",
+            "at": [
+              3,
+              0
+            ],
+            "dead": true
+          }
+        ],
+        "start": "no a",
+        "accept": [
+          "no a",
+          "a"
+        ],
+        "delta": {
+          "no a": {
+            "a": "a",
+            "b": "no a"
+          },
+          "a": {
+            "a": "a",
+            "b": "ab"
+          },
+          "ab": {
+            "a": "ab",
+            "b": "ab"
+          }
+        }
+      },
+      "order": [
+        "a",
+        "no a"
+      ]
+    }
+  ],
+  "hint": "After the swap, the state that found the word is dead, so it is left out."
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Accept aⁿbⁿcⁿ: cross off one of each in every round",
+  "hint": "After every round the number of X, Y and Z is the same.",
+  "tabs": ["changes", "moves"],
+  "tries": ["aabbcc", "aabbc", "abcabc"],
+  "rounds": true,
+  "machine": {
+    "input": ["a", "b", "c"],
+    "symbols": ["a", "b", "c", "X", "Y", "Z", "⊔"],
+    "states": [
+      { "id": "mark", "means": "the next a must be crossed off" },
+      { "id": "find b", "means": "an a is crossed off, a b must pay for it" },
+      { "id": "find c", "means": "a and b are crossed off, a c must pay for them" },
+      { "id": "back", "means": "walk back to the last X" },
+      { "id": "check", "means": "no a is left, so no b and no c may be left" }
+    ],
+    "start": "mark",
+    "accept": ["yes"],
+    "rules": {
+      "mark": {
+        "a": ["find b", "X", "R", "Cross off one a. One b and one c must pay for it."],
+        "Y": ["check", "=", "R", "No a is left. Now make sure that no b and no c is left."],
+        "⊔": ["yes", "=", "S", "The tape is empty, and 0 = 0 = 0."]
+      },
+      "find b": {
+        "a": ["find b", "=", "R"],
+        "Y": ["find b", "=", "R"],
+        "b": ["find c", "Y", "R", "The first b that is left pays for the a."]
+      },
+      "find c": {
+        "b": ["find c", "=", "R"],
+        "Z": ["find c", "=", "R"],
+        "c": ["back", "Z", "L", "The first c that is left pays too. Round complete: go back."]
+      },
+      "back": {
+        "a": ["back", "=", "L"],
+        "b": ["back", "=", "L"],
+        "Y": ["back", "=", "L"],
+        "Z": ["back", "=", "L"],
+        "X": ["mark", "=", "R", "The last X. The next cell starts a new round."]
+      },
+      "check": {
+        "Y": ["check", "=", "R"],
+        "Z": ["check", "=", "R"],
+        "⊔": ["yes", "=", "S", "Only crossed-off symbols: the three counts were equal."]
+      }
+    }
+  }
+}

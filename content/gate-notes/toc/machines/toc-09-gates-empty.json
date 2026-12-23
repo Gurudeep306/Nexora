@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "gates",
+  "title": "A rule that makes ε",
+  "hint": "The gate of type 1 stays closed for S → ε, because S is on a right side.",
+  "tries": ["S -> aSb | ε", "S -> A | ε, A -> aAb | ab"]
+}

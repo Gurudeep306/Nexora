@@ -1,0 +1,20 @@
+{
+ "title": "Contains 10",
+ "hint": "The states ε and 1 hold every string without 10.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "0011",
+  "0110"
+ ],
+ "family": {
+  "kind": "contains",
+  "w": "10",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

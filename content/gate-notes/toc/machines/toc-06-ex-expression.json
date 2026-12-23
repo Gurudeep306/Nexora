@@ -1,0 +1,16 @@
+{
+  "kind": "grammar",
+  "view": "charge",
+  "title": "Three steps only change the level",
+  "hint": "E → T and T → F write nothing.",
+  "rules": [
+    "E → E+T | T",
+    "T → T*F | F",
+    "F → i"
+  ],
+  "tries": [
+    "i+i*i",
+    "i*i",
+    "i"
+  ]
+}

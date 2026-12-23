@@ -1,0 +1,6 @@
+{
+  "title": "Let only one shape through",
+  "hint": "Filled strings are in the set. 19 short strings are shown.",
+  "scene": "sieve",
+  "hard": "equal"
+}

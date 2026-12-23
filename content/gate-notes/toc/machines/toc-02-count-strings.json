@@ -1,0 +1,21 @@
+{
+ "title": "Count the strings with no 11",
+ "hint": "Blue number: how many strings of this length end in the state.",
+ "tabs": [
+  "count",
+  "run"
+ ],
+ "length": 6,
+ "tries": [
+  "10101",
+  "0110"
+ ],
+ "family": {
+  "kind": "avoids",
+  "w": "11",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "A ⊕ B cannot hide B",
+  "hint": "Read R for A and N for B.",
+  "scene": "follows",
+  "given": [
+    "A",
+    "A ⊕ B"
+  ],
+  "want": "B",
+  "link": "none"
+}

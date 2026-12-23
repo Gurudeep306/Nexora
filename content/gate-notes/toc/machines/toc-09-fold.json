@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "fold",
+  "title": "Two endless sides on one",
+  "hint": "A column of the lower tape holds two cells of the upper one.",
+  "goal": -3
+}

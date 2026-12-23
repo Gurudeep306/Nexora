@@ -1617,6 +1617,7 @@
           "reason": "RE is closed under union."
         }
       ],
+      "shortcut": "Turn each minus into a bar. $L_2 - L_1$ puts the bar on the recursive language: safe. $L_1 - L_3$ puts it on a language that is only RE: not safe. So B. Unions and intersections of RE languages are safe.\n\n- **Works when:** the barred language is RE and **not recursive**.\n- **Fails when:** you look at the first language instead. In A the first one is not recursive, and the difference is still RE.",
       "verification": "If both $L$ and $\\overline L$ were RE, $L$ would be recursive — contradiction for $L_3$."
     },
     "cse-2010-cs-18": {
@@ -3350,7 +3351,7 @@
         }
       ],
       "answer": {
-        "value": "0*(10*10*)*",
+        "value": "$0^*(10^*10^*)^*$",
         "choice": [
           "B"
         ],
@@ -3378,6 +3379,7 @@
           "reason": "Requires ≥ 2 ones; misses ε and 0."
         }
       ],
+      "shortcut": "Try the string with 0s at every possible place, `0110110`, and then $\\varepsilon$. A must end in 1, and C allows no 0 between two pairs, so the first string drops both. D cannot make $\\varepsilon$. B is left.\n\n- **Works when:** the condition says nothing about the other symbol.\n- **Fails when:** it does. For “empty, or an even number of 1s and ending in 1”, A is the right answer, and `0110110` would drop it.",
       "verification": "B generates 0110 as 0·(1 1 0) and 1001 as (1 00 1); every block adds exactly two 1s, so strings with an odd number of 1s (1, 0111) are impossible."
     },
     "cse-2010-cs-40": {
@@ -3433,7 +3435,7 @@
           "reason": "Every language compares just two counts linearly — a one-stack PDA suffices."
         }
       ],
-      "shortcut": "For 0^i1^j, any condition of the form i (=, ≠, <, >) a·j + b is context-free: a PDA pushes per 0 and pops a per 1.",
+      "shortcut": "Look at the conditions only. Each language has **one** condition on $i$ and $j$ with fixed factors, and $=$ or $\\ne$ makes no difference. So all four are context-free: D, without building a PDA.\n\n- **Works when:** there is one condition, and the counts are only added or multiplied by fixed numbers.\n- **Fails when:** a count is squared. $\\{0^i1^j : i = j^2\\}$ also has one condition, but it is not context-free.",
       "verification": "PDA for L4: push each 0; for each 1 pop two; accept unless the stack empties exactly at the end of input with no extra 1s."
     },
     "cse-2010-cs-41": {
@@ -3486,7 +3488,8 @@
           "reason": "Exponential states are never needed; n + 1 suffice."
         }
       ],
-      "verification": "w = 0: substrings {ε, 0} need 2 = n + 1 states."
+      "verification": "w = 0: substrings {ε, 0} need 2 = n + 1 states.",
+      "shortcut": "Put in $w = 0$, so $n = 1$. The substrings are $\\varepsilon$ and `0`, which need 2 states. The options give 0, 1, 2 and 1. Only $n + 1$ fits: C.\n\n- **Works when:** the options give different numbers for that $n$.\n- **Fails when:** two options meet. At $n = 3$ both $n + 1$ and $2^{n-1}$ give 4, so this test alone could not decide."
     },
     "cse-2010-cs-42": {
       "approach": "Draw the precedence graph from conflicting pairs (same item, different transactions, at least one write) in schedule order and topologically sort it.",

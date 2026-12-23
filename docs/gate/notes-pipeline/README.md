@@ -9,7 +9,7 @@ The four subjects to build now, in this order:
 | Order | Subject | Key | PYQs | Notes state today | Subject file |
 |---|---|---|---|---|---|
 | 1 | Discrete Mathematics | `dm` | 392 | Outline done (8 ch, 33 lessons); Ch 1 published; Ch 2 has a plan only | [`dm.md`](dm.md) |
-| 2 | Theory of Computation | `toc` | 306 | Outline done (11 ch, 38 lessons), built in parallel parts | [`toc.md`](toc.md) |
+| 2 | Theory of Computation | `toc` | 306 | Outline done (11 ch, 42 lessons), built in parallel parts | [`toc.md`](toc.md) |
 | 3 | Compiler Design | `cd` | 214 | Nothing yet | [`cd.md`](cd.md) |
 | 4 | Computer Organisation & Architecture | `coa` | 272 | Nothing yet | [`coa.md`](coa.md) |
 

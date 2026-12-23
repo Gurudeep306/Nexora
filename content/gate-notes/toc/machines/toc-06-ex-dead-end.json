@@ -1,0 +1,17 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "A never finishes",
+  "grammars": [
+    {
+      "name": "Dead end",
+      "rules": [
+        "S → aA | b",
+        "A → aA"
+      ]
+    }
+  ],
+  "stages": [
+    "useless"
+  ]
+}

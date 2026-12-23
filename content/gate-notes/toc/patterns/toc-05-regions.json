@@ -1,0 +1,5 @@
+{
+  "title": "Shade the result",
+  "hint": "Each step shades one combination of P and Q. Type a string to see where it falls.",
+  "scene": "regions"
+}

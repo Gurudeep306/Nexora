@@ -1,0 +1,14 @@
+{
+  "title": "One product",
+  "hint": "Take a out of the second set. Does the product change?",
+  "kind": "join",
+  "a": [
+    "",
+    "a"
+  ],
+  "b": [
+    "",
+    "a",
+    "aa"
+  ]
+}

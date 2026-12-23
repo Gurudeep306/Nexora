@@ -1,0 +1,61 @@
+{
+ "kind": "sets",
+ "title": "The sets come back",
+ "hint": "Try long strings. How many different sets can you find?",
+ "tries": [
+  "01101",
+  "0001",
+  "110110"
+ ],
+ "machines": [
+  {
+   "name": "Ends with 01",
+   "machine": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "p",
+    "accept": [
+     "r"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "r",
+      "at": [
+       2.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "0": [
+       "p",
+       "q"
+      ],
+      "1": "p"
+     },
+     "q": {
+      "1": "r"
+     },
+     "r": {}
+    }
+   }
+  }
+ ]
+}

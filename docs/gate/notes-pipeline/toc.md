@@ -78,7 +78,7 @@ Full proofs go in `depth="deep"` blocks, so they are there without being in the 
 - Use only questions in `src/gate/questions.json`, by id. **Never type a year, a question or a key from
   memory**, and never invent one. If a question seems to be missing, report it.
 - Every PYQ in your part is embedded once with `:::pyq{id="…" tests="…"}`, in the category the outline
-  gives it. Moving one to a better category is fine: change the outline in the same pull request.
+  gives it. Moving one to a better category is fine: change the outline on the same branch.
 - **Work out every key again** in your check script, before you rely on it. In the bank 47 `toc` keys
   are marked official and 259 are marked solved. `_checks/toc/bank_keys.py` already recomputes 29 that a
   program can count or build; all 29 agree.
@@ -94,13 +94,15 @@ Full proofs go in `depth="deep"` blocks, so they are there without being in the 
 | `cse-2005-cs-53` | The figure's start state is not accepting, so option B is right only for strings with an `a` |
 | `it-2005-cs-38` | Published keys differ (A or D) |
 | `it-2007-cs-48` | The scan prints `yBB`; the key needs `xBB` |
-| `it-2007-cs-50` | The machines P and Q cannot be read, so the key cannot be derived again |
+| `it-2007-cs-50` | Some labels of P and Q cannot be read; worked out by program in `ch03_pyqs.py`, key A holds |
 | `cse-2008-cs-49` | Option A has one row printed wrongly |
 
 - A key you can show is wrong goes in `content/gate-notes/_errata/toc-NN.md` (NN = your chapter) with the
   proof. Do not edit `questions.json` or `src/gate/fixes/`.
-- Compiler Design holds questions on ambiguity and parse trees too. They stay there; link them, don't
-  embed them.
+- Other subjects in the bank hold questions a TOC student must be able to answer: ambiguity and parse trees
+  under Compiler Design, state machines under Digital Logic, countable sets under Discrete Maths. They keep
+  their subject in the bank, and are **not** counted in the 306. Embed one as an extra `:::pyq` row when your
+  chapter teaches the idea it tests; leave out those that need parsing (LL, LR) or circuits.
 
 ## The parts
 
@@ -109,7 +111,7 @@ Each part is one session, one branch and one folder. No two parts share a lesson
 | Part | Folder | Lessons | Categories | PYQs | Drawing it adds first |
 |---|---|---|---|---|---|
 | **Benchmark** | `02-finite-automata` | 2 | 14 | 33 | `client/src/motion/automata/`, `:::machine`, `toclib.py` |
-| **A** NFA and the smallest DFA | `03-nfa-and-minimisation` | 6 | 21 | 34 | none: subset table, pair grid and group splits use what exists |
+| **A** NFA and the smallest DFA | `03-nfa-and-minimisation` | 6 | 26 | 34 | none: subset table, pair grid and group splits use what exists |
 | **B** Regular expressions | `04-regular-expressions` | 4 | 14 | 40 | none: arrows labelled with expressions |
 | **C** Regular or not? | `05-regular-or-not` | 4 | 15 | 35 | none: the split string x y z, bins |
 | **D** Context-free grammars | `06-context-free-grammars` | 4 | 15 | 36 | derivation with its parse tree; CYK triangle |
@@ -117,15 +119,24 @@ Each part is one session, one branch and one folder. No two parts share a lesson
 | **F** Context-free or not? | `08-context-free-or-not` | 3 | 11 | 33 | matching arcs over a string (nested, crossing) |
 | **G** Turing machines and classes | `09-turing-machines` | 4 | 15 | 27 | a two-way tape with blanks; nested class regions |
 | **H** Undecidability | `10-undecidability` | 6 | 13 | 34 | reduction boxes; the diagonal table |
-| **I** Start and finish | `01-foundations`, `11-revision` | 2 | 8 | 5 | none; also joins the subject together (below) |
+| **I** Start and finish | `01-foundations`, `11-revision` | 2 | 8 | 5 | `client/src/motion/strings/`, `:::strings`; also joins the subject together (below) |
 
 ### When each part can start
 
-1. **Benchmark first.** The others start once it is merged and the owner has approved it.
-2. **A to H and Part I's `01-foundations` can then all run together.** None needs another's files.
-3. **Part I finishes last**, after A to H are merged.
+1. **A to H and Part I's `01-foundations` all run together**, each branch started from the benchmark's
+   work. None needs another's files.
+2. **Part I finishes last**, once A to H are on the shared branch.
 
-If fewer sessions run at once, start with A, B, C, D (145 PYQs), then E, F, G, H (123 PYQs).
+### How the subject goes live: all at once
+
+The owner's rule (2026-12-22): lessons are merged together, as the entire subject. So:
+
+- **No chapter merges to `main` alone**, the benchmark included. Merging to `main` deploys the live site.
+- **The shared branch is `claude/project-thread-30tcgo`.** One session looks after it. When your chapter
+  is finished and its checks pass, push your own branch and report it ready; that session merges it in.
+- **Conflicts in shared files are settled once, on the shared branch**, and the generated files are
+  built again there. Commit them on your own branch only if your checks need them.
+- **The whole subject merges to `main` in one go** when all 11 chapters are in and checked together.
 
 ### Rules that keep the parts apart
 
@@ -138,23 +149,22 @@ files named `toc-NN-…` in `toc/machines/` and `toc/viz/`; your drawing folder
 
 | File | Rule |
 |---|---|
-| `client/src/motion/automata/`, the `:::machine` block, `_checks/toc/toclib.py`, `BENCHMARK.md`, `toc/_meta.json` | Frozen after the benchmark. If one needs a change, make it a separate small pull request that lands first |
-| `client/src/motion/model.ts`, `layout.ts`, `MotionStage.tsx`, `scripts/build-gate-notes.js`, `client/src/gate/notes/labs/index.ts` | D, E, F, G and H may need to add lines here for a new drawing or lab. Put the drawing in your own folder, add only the lines that register it, and send it as **your first pull request**, before any lesson. On a conflict keep both sides |
+| `client/src/motion/automata/`, the `:::machine` block, `_checks/toc/toclib.py`, `BENCHMARK.md`, `toc/_meta.json` | Frozen after the benchmark. If one needs a change, make it a separate small commit and report it, so it reaches the shared branch and the other parts first |
+| `client/src/motion/model.ts`, `layout.ts`, `MotionStage.tsx`, `scripts/build-gate-notes.js`, `client/src/gate/notes/labs/index.ts` | D, E, F, G and H may need to add lines here for a new drawing or lab. Put the drawing in your own folder, add only the lines that register it, and make it **your first commit**, before any lesson. On a conflict keep both sides |
 | `src/gate/solutions/<paper>.json` | One paper's questions belong to several parts. Edit only your own question ids; never reformat the file |
 | `docs/gate/toc/OUTLINE.md` | Edit only your own chapter's section and its row in the chapter table |
 | `content/nexus/toc.json`, `AGENTS.md`, this file | Part I only |
-| `src/gate/notes/*.json`, `toc/_coverage.md`, `content/courses/_tree.json`, `client/src/lib/site-counts.json` | Built by scripts. Merge the latest `main`, run the script again, commit the result. Never merge them by hand |
+| `src/gate/notes/*.json`, `toc/_coverage.md`, `content/courses/_tree.json`, `client/src/lib/site-counts.json` | Built by scripts. Run the script again after merging, commit the result. Never merge them by hand |
 
 - **Links between parts:** `lesson:<id>` fails the build until that lesson exists. Name an unfinished
   lesson in plain words; Part I turns those into links at the end.
 - **Lesson ids are fixed** in the outline, because progress and links are stored by id.
-- **Merging to `main` deploys the live site**, so parts merge one at a time, each after the owner's yes.
 
 ### Part I: joining it together
 
-After A to H are merged: turn plain names into links; link every lesson to its concept in
+Once A to H are on the shared branch: turn plain names into links; link every lesson to its concept in
 `content/nexus/toc.json` and set `notesSubject` and `syllabus` there; write the revision lesson; check
-that `_coverage.md` says 306 of 306; read all 38 lessons in order as a student would, and list anything
+that `_coverage.md` says 306 of 306; read all 42 lessons in order as a student would, and list anything
 below the benchmark; then mark the subject complete.
 
 ## Live Labs
