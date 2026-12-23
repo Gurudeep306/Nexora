@@ -114,7 +114,6 @@ fig("ex-factor-list", "repair", "One start, three endings", {"how": "factor", "g
 fig("ex-factor-if", "factor", "The if statement", {"grammars": [G("Grammar", "S → if S | if S else S | x")], "tries": ["if x else x", "if x"]}, FOLD)
 fig("ex-factor-eps", "repair", "One rule ends inside another", {"how": "factor", "grammars": [G("Grammar", "T → id | id [ num ] | id [ num ] [ num ]")]})
 fig("ex-factor-hidden", "repair", "The start is hidden in a variable", {"how": "factor", "grammars": [G("After putting A in", "S → a c b | d b | a e"), G("As given", "S → A b | a e", "A → a c | d")]})
-fig("ex-factor-still", "promise", "Factored, and still ambiguous", {"grammars": [G("If and else", "S → if S | if S else S | x")], "how": "factor"})
 
 fig("promise", "promise", "What does a repair promise?", {"grammars": [G("E → E + E", "E → E + E | id"), G("List", "L → L , id | id"), G("With ε", "S → a S b | ε"), G("Unit", "S → A | b", "A → a A | c")], "how": "recursion"}, "Choose a repair and a grammar, or write your own.")
 fig("ex-claims-three", "promise", "Six questions before and after", {"grammars": [G("Grammar", "S → A S | b", "A → a | ε")], "how": "eps"})

@@ -45,7 +45,7 @@ Take a short one and cut it: which piece belongs to which variable of the first 
 proof. One leftmost and one rightmost derivation prove nothing: they can draw the same tree.
 
 ::::example{#ex-declaration level="easy" title="Two roads to one declaration" depth="quick"}
-`D → T id | int id`, `T → int | float`. Which string has two parse trees?
+`D → T id |⁠ int id`, `T → int |⁠ float`. Which string has two parse trees?
 
 :::step{why="Only the two rules of D give a choice for the same tokens."}
 Compare `T id` with `int id`.
@@ -65,18 +65,18 @@ Write the first rule over the string and mark where its tokens can match. Keep t
 
 - **Works when:** every piece has one tree. Then trees = cuts.
 - **Fails when:** a piece has two trees itself: multiply.
-- **Example:** `S → a S b S | b S a S | ε` on `b a b a`: the first S is ε or `a b`. Two cuts, two trees.
+- **Example:** `S → a S b S |⁠ b S a S |⁠ ε` on `b a b a`: the first S is ε or `a b`. Two cuts, two trees.
 :::
 :::trick{#trick-two-empty title="Two neighbours that can both vanish" depth="quick"}
 Two variables side by side can both become ε and both make the token `t`. Then `t` alone has two trees: it belongs to the first or to the second.
 
 - **Works when:** both can make the same token and ε.
-- **Fails when:** they share no token. `S → A B`, `A → a A | ε`, `B → b B | ε` has one tree for every string.
-- **Example:** `S → A A`, `A → a | ε`: the string `a` has two trees.
+- **Fails when:** they share no token. `S → A B`, `A → a A |⁠ ε`, `B → b B |⁠ ε` has one tree for every string.
+- **Example:** `S → A A`, `A → a |⁠ ε`: the string `a` has two trees.
 :::
 
 ::::example{#ex-count-cuts view="row" level="easy" title="In front first, or behind first" adds="two recursive rules whose order is free" depth="quick"}
-`S → a S | S b | ε`. What is the shortest string with two parse trees?
+`S → a S |⁠ S b |⁠ ε`. What is the shortest string with two parse trees?
 
 :::step{why="ε needs S → ε, a needs one use of aS, and b one use of Sb."}
 `ε`, `a` and `b` have one tree each.
@@ -95,7 +95,7 @@ Two variables side by side can both become ε and both make the token `t`. Then 
 ::::
 
 ::::example{#ex-first-token view="row" level="easy" title="Every rule has its own first token" adds="how to argue that a grammar has one tree for each string" depth="quick"}
-`S → a S b S | c`. Is it ambiguous?
+`S → a S b S |⁠ c`. Is it ambiguous?
 
 :::step{why="One rule starts with a and the other with c."}
 The next token of the string names the rule for every S.
@@ -114,7 +114,7 @@ Two different leftmost derivations cannot exist.
 ::::
 
 ::::example{#ex-second-home view="row" level="medium" title="One b, two owners" adds="the dangling else without its keywords" depth="quick"}
-`S → a S | a S b S | c`. How many trees has `a a c b c`?
+`S → a S |⁠ a S b S |⁠ c`. How many trees has `a a c b c`?
 
 :::step{why="The first token is a, and two rules start with a."}
 Try both rules for the first `a`.
@@ -137,7 +137,7 @@ Try both rules for the first `a`.
 ::::
 
 ::::example{#ex-index view="row" level="medium" title="What does the index belong to?" adds="an operator written behind its operand" depth="quick"}
-`E → E + E | E [ E ] | id`. How many trees has `id + id [ id ]`?
+`E → E + E |⁠ E [ E ] |⁠ id`. How many trees has `id + id [ id ]`?
 
 :::step{why="The index can be written last, around the whole sum."}
 `E → E [ E ]` at the top: it means `(id + id)[id]`.
@@ -156,7 +156,7 @@ Try both rules for the first `a`.
 ::::
 
 ::::example{#ex-arguments view="row" level="gate" title="A harmless list with five trees" adds="ambiguity in a list, where the value does not change" depth="quick"}
-`L → L , L | id`. How many trees has a list of four names? Does it matter?
+`L → L , L |⁠ id`. How many trees has a list of four names? Does it matter?
 
 :::step{why="Any of the three commas can be at the top. It leaves lists of 1 and 3, 2 and 2, or 3 and 1."}
 $1 \cdot 2 + 1 \cdot 1 + 2 \cdot 1 = 5$
@@ -167,7 +167,7 @@ The list means the same each time, but a parser still meets a choice at every co
 :::
 
 :::answer
-**5** trees. The grammar is ambiguous, so it is not LL(1) and not LR(1). `L → L , id | id` repairs it.
+**5** trees. The grammar is ambiguous, so it is not LL(1) and not LR(1). `L → L , id |⁠ id` repairs it.
 :::
 
 :::machine{#mv-arguments spec="cd-03-ex-arguments" depth="quick"}
@@ -202,7 +202,7 @@ Do not list strings for every option. Look at where a variable **comes back**. T
 grammar away:
 
 1. It comes back at both ends of one rule: `S → S S`, `E → E + E`.
-2. It comes back at the left end in one rule and at the right end in another: `S → a S | S b`.
+2. It comes back at the left end in one rule and at the right end in another: `S → a S |⁠ S b`.
 3. It can turn back into itself: `A → B`, `B → A`.
 
 :::machine{#fig-signs spec="cd-03-signs" depth="quick"}
@@ -212,7 +212,7 @@ grammar away:
 finish as a string of tokens. No sign means “not decided yet”.
 
 ::::example{#ex-lists level="medium" title="Three grammars for one list" depth="quick"}
-Which are ambiguous? I: `S → S ; S | x`. II: `S → x ; S | x`. III: `S → S ; x | x ; S | x`.
+Which are ambiguous? I: `S → S ; S |⁠ x`. II: `S → x ; S |⁠ x`. III: `S → S ; x |⁠ x ; S |⁠ x`.
 
 :::step{why="S stands at both ends of one rule."}
 I is ambiguous: `x ; x ; x` can be cut at either semicolon.
@@ -235,19 +235,19 @@ III is ambiguous: `x ; x` comes from both long rules.
 Cover the middle of every rule. Does its own variable show at both ends, in one rule or in two? Then mark “ambiguous”.
 
 - **Works when:** the variable is useful.
-- **Fails when:** it never finishes. In `S → a | A`, `A → A b A` the sign is there, but A makes no string and `a` has one tree.
-- **Example:** `S → S a S | b`: S at both ends, so `b a b a b` has two trees.
+- **Fails when:** it never finishes. In `S → a |⁠ A`, `A → A b A` the sign is there, but A makes no string and `a` has one tree.
+- **Example:** `S → S a S |⁠ b`: S at both ends, so `b a b a b` has two trees.
 :::
 :::trick{#trick-chain title="No sign: test the shortest strings and a chain" depth="quick"}
 Test the two shortest strings, and one that uses the longest rule twice.
 
 - **Works when:** one of them has two trees: a proof.
-- **Fails when:** all have one tree. In `S → a a S | a a a S | b` the first double is `a a a a a b`.
-- **Example:** `S → A B`, `A → a | a b`, `B → b c | c`: `a b c` has two trees.
+- **Fails when:** all have one tree. In `S → a a S |⁠ a a a S |⁠ b` the first double is `a a a a a b`.
+- **Example:** `S → A B`, `A → a |⁠ a b`, `B → b c |⁠ c`: `a b c` has two trees.
 :::
 
 ::::example{#ex-across-rules view="row" level="easy" title="Left in one rule, right in another" adds="the second sign, and its shortest witness" depth="quick"}
-Is `S → 0 S | S 1 | 0 1` ambiguous? Give a string.
+Is `S → 0 S |⁠ S 1 |⁠ 0 1` ambiguous? Give a string.
 
 :::step{why="0 S grows at the right end of the rule, S 1 at the left end."}
 The sign is there, and S is useful because of `0 1`.
@@ -266,7 +266,7 @@ The sign is there, and S is useful because of `0 1`.
 ::::
 
 ::::example{#ex-useless-sign view="row" level="medium" title="The sign on a useless variable" adds="when the sign proves nothing" depth="quick"}
-`S → b S | a | A`, `A → A c A`. Is it ambiguous? What if `A → d` is added?
+`S → b S |⁠ a |⁠ A`, `A → A c A`. Is it ambiguous? What if `A → d` is added?
 
 :::step{why="Each A leaves two new A's and there is no rule to stop."}
 A never becomes a string. So no parse tree uses A.
@@ -289,7 +289,7 @@ No, and then yes. This is why the 1999 question below answers “not enough info
 ::::
 
 ::::example{#ex-spread-sign view="row" level="medium" title="The sign spread over two variables" adds="following the ends through another variable" depth="quick"}
-Is `E → T + E | T`, `T → T * E | id` ambiguous?
+Is `E → T + E |⁠ T`, `T → T * E |⁠ id` ambiguous?
 
 :::step{why="T → T * E starts with T and ends with E, and E → T turns that E into T."}
 Follow the ends of `T * E`: T on the left, and T on the right through E.
@@ -300,7 +300,7 @@ Test a chain of three: `id * id * id`.
 :::
 
 :::answer
-**Yes.** Either `*` can be at the top. `T → T * id | id` closes the way back.
+**Yes.** Either `*` can be at the top. `T → T * id |⁠ id` closes the way back.
 :::
 
 :::machine{#mv-spread-sign spec="cd-03-ex-spread-sign" depth="quick"}
@@ -308,7 +308,7 @@ Test a chain of three: `id * id * id`.
 ::::
 
 ::::example{#ex-no-sign view="row" level="gate" title="No recursion, two trees" adds="an ambiguous grammar with no sign at all" depth="quick"}
-Is `S → A B`, `A → a | a b`, `B → b c | c` ambiguous?
+Is `S → A B`, `A → a |⁠ a b`, `B → b c |⁠ c` ambiguous?
 
 :::step{why="Nothing is recursive, so there is no sign. The language is finite, so list it."}
 Four pairs: `a·bc`, `a·c`, `ab·bc`, `ab·c`.
@@ -351,11 +351,11 @@ meanings.
 `else` only a **matched** statement may stand, one in which every if already has its else.
 
 :::definition{#def-matched term="Matched and open statements" depth="quick"}
-`S → M | U`. Matched: `M → if M else M | x`. Open: `U → if S | if M else U`.
+`S → M |⁠ U`. Matched: `M → if M else M |⁠ x`. Open: `U → if S |⁠ if M else U`.
 :::
 
 ::::example{#ex-count-readings level="gate" title="Three ifs, two elses" depth="quick"}
-`S → if S | if S else S | x`. How many parse trees has `if if if x else x else x`?
+`S → if S |⁠ if S else S |⁠ x`. How many parse trees has `if if if x else x else x`?
 
 :::step{why="Both elses stand after all three ifs, so each can reach every if."}
 Two of the three ifs get an else.
@@ -382,7 +382,7 @@ Look only at the part between `if` and `else`. Can it **end** with an if that ha
 
 - **Works when:** you follow every rule that ends with a statement.
 - **Fails when:** you check only the `if` rules. `while S` ends with a statement too.
-- **Example:** `if M else S` with `M → if M else M | x` is safe. `if S else S` is not.
+- **Example:** `if M else S` with `M → if M else M |⁠ x` is safe. `if S else S` is not.
 :::
 
 ::::example{#ex-else-if view="row" level="easy" title="An else-if chain" adds="ifs and elses that leave no choice" depth="quick"}
@@ -424,7 +424,7 @@ In **one** of three readings. A real compiler takes the nearest if, c, so nothin
 ::::
 
 ::::example{#ex-while-between view="row" level="medium" title="A while between two ifs" adds="another statement that can stay open at its end" depth="quick"}
-`S → while S | if S | if S else S | x`. How many trees has `if while if x else x`?
+`S → while S |⁠ if S |⁠ if S else S |⁠ x`. How many trees has `if while if x else x`?
 
 :::step{why="The body of the while is the last thing in it, so the while ends where its body ends."}
 An else after the body can belong to the inner if.
@@ -443,7 +443,7 @@ Both readings use the same tokens.
 ::::
 
 ::::example{#ex-end-if view="row" level="gate" title="Change the language instead" adds="a cure that changes the syntax, not only the grammar" depth="quick"}
-`S → if S fi | if S else S fi | x`. Is it ambiguous? Is it a repair of the old grammar?
+`S → if S fi |⁠ if S else S fi |⁠ x`. Is it ambiguous? Is it a repair of the old grammar?
 
 :::step{why="Each if is closed by its own fi, as an opening bracket by a closing one."}
 The parser always knows to which if an else belongs. One tree for each string.
@@ -481,7 +481,7 @@ A repair removes trees, never strings.
 **Rule:** L(repaired) = L(given), with one tree for each string.
 
 ::::example{#ex-is-repair level="medium" title="Which one is a repair?" depth="quick"}
-Repair `S → a S | S a | a`. Is I: `S → a S | a` right? Is II: `S → a a S | a`?
+Repair `S → a S |⁠ S a |⁠ a`. Is I: `S → a S |⁠ a` right? Is II: `S → a a S |⁠ a`?
 
 :::step{why="I adds one a at a time. The number of a's fixes the tree."}
 I makes the same strings with one tree each.
@@ -500,8 +500,8 @@ Only **I**. II has one tree per string too, but for another language.
 Given two grammars and “equivalent?”: compare the shortest string, the next one, and a chain with three operators or items.
 
 - **Works when:** one grammar misses a string.
-- **Fails when:** they part later. `E → id - id - id | id - id | id` stops there.
-- **Example:** `L → L ; s | s` and `L → s ; L | ε`: `s` is in the first only.
+- **Fails when:** they part later. `E → id - id - id |⁠ id - id |⁠ id` stops there.
+- **Example:** `L → L ; s |⁠ s` and `L → s ; L |⁠ ε`: `s` is in the first only.
 :::
 
 :::trap{#trap-generator title="A parser generator can choose for you" depth="quick"}
@@ -509,7 +509,7 @@ With a line such as `%left '+'` Yacc picks one tree. The **grammar** stays ambig
 :::
 
 ::::example{#ex-lost-empty view="row" level="easy" title="The empty string is lost" adds="ε as the string that goes missing" depth="quick"}
-`S → S S | a | ε`. A student writes `S → a S | a`. Is it a repair?
+`S → S S |⁠ a |⁠ ε`. A student writes `S → a S |⁠ a`. Is it a repair?
 
 :::step{why="The given grammar has S → ε."}
 Shortest string first: ε is in the language.
@@ -520,7 +520,7 @@ The new grammar cannot make ε.
 :::
 
 :::answer
-**No.** `S → a S | ε` is right: any number of a's, one tree each.
+**No.** `S → a S |⁠ ε` is right: any number of a's, one tree each.
 :::
 
 :::machine{#mv-lost-empty spec="cd-03-ex-lost-empty" depth="quick"}
@@ -528,18 +528,18 @@ The new grammar cannot make ε.
 ::::
 
 ::::example{#ex-nested-pairs view="row" level="medium" title="Pairs, repaired" adds="repairing S → S S with one rule" depth="quick"}
-Repair `S → S S | a S b | ε`.
+Repair `S → S S |⁠ a S b |⁠ ε`.
 
 :::step{why="S → S S lets a row of pairs be grouped in any way."}
 See what a string is: a row of pairs `a … b`, with pairs inside.
 :::
 
 :::step{why="Name the first pair, then the rest of the row. Now nothing is left to choose."}
-`S → a S b S | ε`
+`S → a S b S |⁠ ε`
 :::
 
 :::answer
-`S → a S b S | ε`. For `a b a b` the first a must close at the first b.
+`S → a S b S |⁠ ε`. For `a b a b` the first a must close at the first b.
 :::
 
 :::machine{#mv-nested-pairs spec="cd-03-ex-nested-pairs" depth="quick"}
@@ -547,7 +547,7 @@ See what a string is: a row of pairs `a … b`, with pairs inside.
 ::::
 
 ::::example{#ex-two-repairs view="row" level="gate" title="Two repairs, two meanings" adds="equal languages with different values" depth="quick"}
-`E → E - E | N`. I: `E → E - N | N`. II: `E → N - E | N`. Which are repairs? What is `7 - 3 - 1`?
+`E → E - E |⁠ N`. I: `E → E - N |⁠ N`. II: `E → N - E |⁠ N`. Which are repairs? What is `7 - 3 - 1`?
 
 :::step{why="Both make one or more numbers with minus signs between them, with one tree each."}
 Both are repairs: L(I) = L(II) = L(G).

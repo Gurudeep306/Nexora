@@ -44,7 +44,7 @@ Two questions, and no tree is needed.
 `A → B op A` is right associative, `A → A op A` fixes nothing.
 
 ::::example{#ex-value-of level="medium" title="A value from the rules" depth="quick"}
-`E → T - E | T`, `T → T + F | F`, and F is a number. What is `9 - 2 + 1 - 4`?
+`E → T - E |⁠ T`, `T → T + F |⁠ F`, and F is a number. What is `9 - 2 + 1 - 4`?
 
 :::step{why="E is the start and writes −. T is one step farther and writes +."}
 `+` is done before `-`: `9 - 3 - 4`.
@@ -64,7 +64,7 @@ Write each operator beside the variable that writes it. Same variable: same leve
 
 - **Works when:** a variable returns to an earlier one only inside a bracket.
 - **Fails when:** it returns without a bracket. With `F → E` added, all levels fall together.
-- **Example:** `S → S # A | A`, `A → B @ A | B`: `@` before `#`.
+- **Example:** `S → S # A |⁠ A`, `A → B @ A |⁠ B`: `@` before `#`.
 :::
 :::trick{#trick-side title="Cover the operator, look at the sides" depth="quick"}
 In the rule, compare the two neighbours of the operator with the left side. The neighbour that is the **same variable** shows the grouping.
@@ -75,7 +75,7 @@ In the rule, compare the two neighbours of the operator with the left side. The 
 :::
 
 ::::example{#ex-writer view="row" level="easy" title="Three operators, three writers" adds="an operator with one operand, written behind it" depth="quick"}
-`S → S # A | A`, `A → B @ A | B`, `B → B ! | id`. Order the operators and give their sides.
+`S → S # A |⁠ A`, `A → B @ A |⁠ B`, `B → B ! |⁠ id`. Order the operators and give their sides.
 
 :::step{why="S writes #, A writes @, B writes !."}
 B is farthest from the start: `!` first, then `@`, then `#`.
@@ -94,7 +94,7 @@ B is farthest from the start: `!` first, then `@`, then `#`.
 ::::
 
 ::::example{#ex-power view="row" level="easy" title="A power groups from the right" adds="a right associative operator with a value" depth="quick"}
-`T → F ^ T | F`, F is a number and `^` is “to the power of”. What is `2 ^ 3 ^ 2`?
+`T → F ^ T |⁠ F`, F is a number and `^` is “to the power of”. What is `2 ^ 3 ^ 2`?
 
 :::step{why="T comes back on the right of ^."}
 The right part is one unit: $3^2 = 9$.
@@ -113,7 +113,7 @@ $2^9 = 512$
 ::::
 
 ::::example{#ex-shared-level view="row" level="medium" title="Two operators on one level" adds="equal precedence, settled by the side" depth="quick"}
-`E → E + T | E - T | T`, T is a number. What is `8 - 3 + 2`?
+`E → E + T |⁠ E - T |⁠ T`, T is a number. What is `8 - 3 + 2`?
 
 :::step{why="E writes both + and −."}
 They have the same precedence.
@@ -132,7 +132,7 @@ Work from the left: $(8 - 3) + 2$.
 ::::
 
 ::::example{#ex-sign view="row" level="medium" title="A minus in front" adds="a sign with one operand against a power" depth="quick"}
-`F → - F | P`, `P → id ^ F | id`. What does `- a ^ b` mean?
+`F → - F |⁠ P`, `P → id ^ F |⁠ id`. What does `- a ^ b` mean?
 
 :::step{why="F writes the sign, P writes the power, and P is farther from the start."}
 The power is done first.
@@ -151,7 +151,7 @@ $-(a^b)$, as in mathematics and in Python.
 ::::
 
 ::::example{#ex-two-sides view="row" level="gate" title="One level, two sides" adds="a level that repeats on both sides" depth="quick"}
-`E → E + T | T - E | T`, `T → id`. Which operator is stronger?
+`E → E + T |⁠ T - E |⁠ T`, `T → id`. Which operator is stronger?
 
 :::step{why="E writes both operators, so they share a level."}
 Neither has higher precedence.
@@ -476,26 +476,26 @@ Each level of the table becomes one variable, and it comes back on one side.
 :::machine{#fig-levels spec="cd-03-levels" depth="quick"}
 :::
 
-**Rule:** weakest level at the start. Left associative: `A → A op B | B`. Right associative:
-`A → B op A | B`. The last variable writes `( E )` and `id`.
+**Rule:** weakest level at the start. Left associative: `A → A op B |⁠ B`. Right associative:
+`A → B op A |⁠ B`. The last variable writes `( E )` and `id`.
 
 ::::example{#ex-write-table level="gate" title="Three levels, two sides" depth="quick"}
 Write a grammar: `#` weakest and left, `&` stronger and left, `^` strongest and right.
 
 :::step{why="# is weakest, so the start variable writes it, and it repeats on the left."}
-`E → E # T | T`
+`E → E # T |⁠ T`
 :::
 
 :::step{why="& is next, also on the left."}
-`T → T & P | P`
+`T → T & P |⁠ P`
 :::
 
 :::step{why="^ repeats on the right, so P stands behind it."}
-`P → F ^ P | F`
+`P → F ^ P |⁠ F`
 :::
 
 :::answer
-These three, and `F → ( E ) | id` for the operands.
+These three, and `F → ( E ) |⁠ id` for the operands.
 :::
 ::::
 
@@ -503,30 +503,30 @@ These three, and `F → ( E ) | id` for the operands.
 Write the operators from weakest to strongest, one variable for each line. Put the variable of the line on the side of its associativity.
 
 - **Works when:** every operator is left or right associative.
-- **Fails when:** an operator must not be repeated. For `a < b` once use `C → E < E | E`: no C comes back.
-- **Example:** `+` left, `*` right: `E → E + T | T`, `T → F * T | F`.
+- **Fails when:** an operator must not be repeated. For `a < b` once use `C → E < E |⁠ E`: no C comes back.
+- **Example:** `+` left, `*` right: `E → E + T |⁠ T`, `T → F * T |⁠ F`.
 :::
 :::trick{#trick-two-tests title="Two strings test any repaired grammar" depth="quick"}
 Try `id + id * id` and `id + id + id`. The first tests the levels, the second the side.
 
 - **Works when:** each has one tree and it means what the table says.
 - **Fails when:** two operators share a level. Then test `id - id + id` as well.
-- **Example:** `E → E + E | T`, `T → T * F | F` passes the first and fails the second.
+- **Example:** `E → E + E |⁠ T`, `T → T * F |⁠ F` passes the first and fails the second.
 :::
 
 ::::example{#ex-other-way view="row" level="easy" title="* from the right" adds="one level that turns its side" depth="quick"}
 `*` is stronger and **right** associative, `+` is left associative. Write the rules of E and T.
 
 :::step{why="+ is weakest and left associative."}
-`E → E + T | T`
+`E → E + T |⁠ T`
 :::
 
 :::step{why="For * the variable T must come back on the right."}
-`T → F * T | F`
+`T → F * T |⁠ F`
 :::
 
 :::answer
-`E → E + T | T`, `T → F * T | F`, `F → id`.
+`E → E + T |⁠ T`, `T → F * T |⁠ F`, `F → id`.
 :::
 
 :::machine{#mv-other-way spec="cd-03-ex-other-way" depth="quick"}
@@ -534,10 +534,10 @@ Try `id + id * id` and `id + id + id`. The first tests the levels, the second th
 ::::
 
 ::::example{#ex-brackets-in view="row" level="easy" title="Where does the bracket go?" adds="the way back to the start" depth="quick"}
-In `E → E + T | T`, `T → T * F | F` add brackets. Which variable gets the rule, and what stands inside?
+In `E → E + T |⁠ T`, `T → T * F |⁠ F` add brackets. Which variable gets the rule, and what stands inside?
 
 :::step{why="A bracket is one unit for every operator around it, like id."}
-The strongest variable gets it: `F → ( … ) | id`.
+The strongest variable gets it: `F → ( … ) |⁠ id`.
 :::
 
 :::step{why="Inside a bracket any expression is allowed, a weak operator too."}
@@ -545,7 +545,7 @@ Inside stands the start variable: `( E )`.
 :::
 
 :::answer
-`F → ( E ) | id`. This way back to E does not disturb the levels, because the bracket closes it.
+`F → ( E ) |⁠ id`. This way back to E does not disturb the levels, because the bracket closes it.
 :::
 
 :::machine{#mv-brackets-in spec="cd-03-ex-brackets-in" depth="quick"}
@@ -556,11 +556,11 @@ Inside stands the start variable: `( E )`.
 `^` strongest and right. `*` and `/` share a level, `+` and `-` share the weakest, both left. How many variables and rules do you need?
 
 :::step{why="Operators of one level go into the same variable, one rule for each."}
-`E → E + T | E - T | T` and `T → T * P | T / P | P`
+`E → E + T |⁠ E - T |⁠ T` and `T → T * P |⁠ T / P |⁠ P`
 :::
 
 :::step{why="^ repeats on the right."}
-`P → F ^ P | F`, and `F → ( E ) | id`
+`P → F ^ P |⁠ F`, and `F → ( E ) |⁠ id`
 :::
 
 :::answer
@@ -579,11 +579,11 @@ Start with C.
 :::
 
 :::step{why="If C came back on either side, a second < would be possible."}
-Both sides are the next level: `C → E < E | E`.
+Both sides are the next level: `C → E < E |⁠ E`.
 :::
 
 :::answer
-`C → E < E | E`, `E → E + T | T`, `T → id`. Such an operator is called **non-associative**.
+`C → E < E |⁠ E`, `E → E + T |⁠ T`, `T → id`. Such an operator is called **non-associative**.
 :::
 
 :::machine{#mv-compare spec="cd-03-ex-compare" depth="quick"}
