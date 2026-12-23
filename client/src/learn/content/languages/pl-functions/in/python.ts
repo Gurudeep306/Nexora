@@ -343,9 +343,9 @@ def square(x):
     },
     minutes: {
       lines: [
-        'def split(all):',
-        '    minutes = {{all // 60|all % 60}}',
-        '    seconds = all % 60',
+        'def split(time):',
+        '    minutes = {{time // 60|time % 60}}',
+        '    seconds = time % 60',
         '    return {{minutes, seconds|seconds, minutes}}',
         'm, s = split(130)',
         'print(m, s)',

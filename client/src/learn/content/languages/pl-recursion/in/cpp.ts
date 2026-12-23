@@ -135,16 +135,16 @@ void steps(int n) {
     },
     tree: {
       code: prog`
-std::map<int, long long> memo;
+std::vector<long long> memo(91);
 
 long long fib(int n) {
     if (n < 2) return n;
-    if (memo.contains(n)) return memo[n];
+    if (memo[n] != 0) return memo[n];
     return memo[n] = fib(n - 1) + fib(n - 2);
 }`,
       rows: {
-        keep: { code: 'std::map<int, long long> memo;', look: 'std::map' },
-        seen: { code: 'memo.contains(n)', look: 'memo.contains(n)' },
+        keep: { code: 'std::vector<long long> memo(91);', look: 'list', note: 'It starts full of zeros.' },
+        seen: { code: 'if (memo[n] != 0)', look: 'memo[n]' },
       },
     },
     limits: {
@@ -337,15 +337,15 @@ int main() {
     tree: {
       code: prog`
 #include <iostream>
-#include <map>
+#include <vector>
 
 int calls = 0;
 
 int fib(int n) {
-    std::map<int, int> memo;
+    std::vector<int> memo(21);
     calls++;
     if (n < 2) return n;
-    if (memo.contains(n)) return memo[n];
+    if (memo[n] != 0) return memo[n];
     memo[n] = fib(n - 1) + fib(n - 2);
     return memo[n];
 }
@@ -361,15 +361,15 @@ int main() {
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
 #include <iostream>
-#include <map>
+#include <vector>
 
 int calls = 0;
-std::map<int, int> memo;
+std::vector<int> memo(21);
 
 int fib(int n) {
     calls++;
     if (n < 2) return n;
-    if (memo.contains(n)) return memo[n];
+    if (memo[n] != 0) return memo[n];
     memo[n] = fib(n - 1) + fib(n - 2);
     return memo[n];
 }

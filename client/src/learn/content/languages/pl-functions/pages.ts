@@ -34,6 +34,10 @@ export const define: Page = {
       slips: [
         { id: 'square', out: ['9\n', '4\n', '0\n', '100\n'], say: 'n times n is a square. A cube has one side more.' },
         { id: 'times-three', out: ['9\n', '-6\n', '0\n', '30\n'], say: 'That is three times n: n + n + n. The task multiplies.' },
+        { id: 'prints', langs: ['python'], out: ['27\nNone\n', '-8\nNone\n', '0\nNone\n', '1000\nNone\n'], say: 'The number is right, but cube prints it itself. None is what the caller got. Hand the value back instead.' },
+        { id: 'logs', langs: ['js'], out: ['27\nundefined\n', '-8\nundefined\n', '0\nundefined\n', '1000\nundefined\n'], say: 'The number is right, but cube prints it itself. undefined is what the caller got. Hand the value back instead.' },
+        { id: 'none', langs: ['python'], out: ['None\n', 'None\n', 'None\n', 'None\n'], say: 'None means that nothing came back. The number is worked out, but who hands it over?' },
+        { id: 'undefined', langs: ['js'], out: ['undefined\n', 'undefined\n', 'undefined\n', 'undefined\n'], say: 'undefined means that nothing came back. The number is worked out, but who hands it over?' },
       ],
     },
     {
@@ -108,6 +112,7 @@ export const params: Page = {
       slips: [
         { id: 'as-given', out: ['9 4\n', '4 9\n', '-1 -5\n', '7 7\n'], say: 'The numbers come back as they went in. When must they change places?' },
         { id: 'always-swaps', out: ['4 9\n', '9 4\n', '-5 -1\n', '7 7\n'], say: 'Now 4 9 comes back as 9 4. They were in order already.' },
+        { id: 'sign', out: ['4 9\n', '4 9\n', '-1 -5\n', '7 7\n'], say: 'Only the pair below zero is wrong. Which is smaller, -5 or -1?' },
       ],
     },
     {
@@ -165,6 +170,7 @@ export const callStack: Page = {
       slips: [
         { id: 'first-two', out: ['9\n', '2\n', '-5\n'], say: 'Only the first two numbers were compared. Who looks at the others?' },
         { id: 'first-three', out: ['9\n', '3\n', '-2\n'], say: 'The fourth number has not been looked at yet.' },
+        { id: 'last-two', out: ['4\n', '8\n', '-2\n'], say: 'Only the last two numbers were compared. Who looks at the first two?' },
       ],
     },
     {
@@ -213,6 +219,7 @@ export const overloading: Page = {
       slips: [
         { id: 'side', out: ['4\n', '15\n', '10\n'], say: 'The side comes back, not the area.' },
         { id: 'around', out: ['16\n', '15\n', '40\n'], say: '4 times the side is the way around the square. For side 4 that happens to be 16 too.' },
+        { id: 'twice', out: ['8\n', '15\n', '20\n'], say: 'For side 4 you get 8: that is 4 and 4 added. How many small squares lie in it?' },
       ],
     },
     {
@@ -272,6 +279,8 @@ export const defaultsPage: Page = {
         { id: 'rupees', out: ['118\n', '105\n', '200\n', '68\n'], say: 'You add 18 rupees, not 18 percent. For a price of 100 that looks the same.' },
         { id: 'tax-only', out: ['18\n', '5\n', '0\n', '9\n'], say: 'That is the tax. The customer pays the price as well.' },
         { id: 'zero', langs: ['python', 'js'], out: ['118\n', '105\n', '236\n', '59\n'], say: 'A percent of 0 turned into 18. `or` and `||` take 0 for nothing.' },
+        { id: 'decimal', langs: ['python'], out: ['118.0\n', '105.0\n', '200.0\n', '59.0\n'], say: 'Every price has a .0 behind it. In Python `/` always gives a decimal number.' },
+        { id: 'early', out: ['118\n', '105\n', '200\n', '50\n'], say: 'The price of 50 pays no tax at all. When you divide first, the fraction is dropped too early.' },
       ],
     },
     {

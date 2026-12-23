@@ -144,8 +144,8 @@ long long fib(int n) {
     return memo[n];
 }`,
       rows: {
-        keep: { code: 'long long memo[91];', look: 'array', note: 'Outside every function it starts full of zeros.' },
-        seen: { code: 'if (memo[n])', look: 'if (memo[n])' },
+        keep: { code: 'long long memo[91];', look: 'list', note: 'Outside every function it starts full of zeros.' },
+        seen: { code: 'if (memo[n])', look: 'memo[n]' },
       },
     },
     limits: {

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -32,6 +34,7 @@ def apply_times(f, n, x):
 n, x = map(int, input().split())
 print(apply_times(add_three, n, x))
 `,
+    lost: swap(solutions.times, ['        x = f(x)', '        f(x)']),
   },
   big: {
     zero: prog`
@@ -58,6 +61,8 @@ def count_if(xs, test):
 xs = [int(word) for word in input().split()]
 print(count_if(xs, lambda k: k >= 10))
 `,
+    small: swap(solutions.big, ['k > 10', 'k < 10']),
+    sum: swap(solutions.big, ['count += 1', 'count += x']),
   },
   running: {
     echo: prog`
@@ -91,6 +96,7 @@ add = make_total()
 for word in input().split():
     print(add(int(word)))
 `,
+    undeclared: swap(solutions.running, ['        nonlocal total\n', '']),
   },
   table: {
     last: prog`
@@ -109,6 +115,8 @@ for k in range(3):
 for times in all_times:
     print(times(x))
 `,
+    'two-only': swap(solutions.table, ['range(1, 4)', 'range(1, 3)']),
+    plus: swap(solutions.table, ['n * k', 'n + k']),
   },
   evens: {
     all: prog`
@@ -121,6 +129,8 @@ xs = [int(word) for word in input().split()]
 squares = [x for x in xs if x % 2 == 0]
 print(sum(squares))
 `,
+    odd: swap(solutions.evens, ['x % 2 == 0', 'x % 2 != 0']),
+    'how-many': swap(solutions.evens, ['sum(squares)', 'len(squares)']),
   },
 }
 export default slips

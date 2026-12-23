@@ -78,6 +78,7 @@ int main() {
     } else {
         std::cout << above(speed, limit) << "\n";
     }
+    std::cout << limit << "\n";
 }
 `,
 }

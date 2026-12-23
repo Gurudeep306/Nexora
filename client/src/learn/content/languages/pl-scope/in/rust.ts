@@ -550,6 +550,7 @@ fn main() {
     } else {
         println!("{}", above(speed, limit));
     }
+    println!("{limit}");
 }
 `,
       idiom: 'Shadowing with `let` is everyday Rust.',

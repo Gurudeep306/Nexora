@@ -622,6 +622,7 @@ func main() {
 	} else {
 		fmt.Println(above(speed, limit))
 	}
+	fmt.Println(limit)
 }
 `,
       idiom: 'It works, but `schoolLimit` would be clearer than a second `limit`.',

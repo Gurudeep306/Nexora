@@ -145,21 +145,21 @@ func steps(n int) {
     },
     tree: {
       code: prog`
-var memo = map[int]int{}
+var memo [91]int
 
 func fib(n int) int {
 	if n < 2 {
 		return n
 	}
-	if answer, ok := memo[n]; ok {
-		return answer
+	if memo[n] != 0 {
+		return memo[n]
 	}
 	memo[n] = fib(n-1) + fib(n-2)
 	return memo[n]
 }`,
       rows: {
-        keep: { code: 'map[int]int{}', look: 'map[int]int' },
-        seen: { code: 'answer, ok := memo[n]', look: 'answer, ok' },
+        keep: { code: 'var memo [91]int', look: 'list', note: 'It starts full of zeros.' },
+        seen: { code: 'if memo[n] != 0', look: 'memo[n]' },
       },
     },
     limits: {
@@ -402,13 +402,13 @@ import "fmt"
 var calls = 0
 
 func fib(n int) int {
-	memo := map[int]int{}
+	memo := [21]int{}
 	calls++
 	if n < 2 {
 		return n
 	}
-	if answer, ok := memo[n]; ok {
-		return answer
+	if memo[n] != 0 {
+		return memo[n]
 	}
 	memo[n] = fib(n-1) + fib(n-2)
 	return memo[n]
@@ -429,15 +429,15 @@ package main
 import "fmt"
 
 var calls = 0
-var memo = map[int]int{}
+var memo [21]int
 
 func fib(n int) int {
 	calls++
 	if n < 2 {
 		return n
 	}
-	if answer, ok := memo[n]; ok {
-		return answer
+	if memo[n] != 0 {
+		return memo[n]
 	}
 	memo[n] = fib(n-1) + fib(n-2)
 	return memo[n]

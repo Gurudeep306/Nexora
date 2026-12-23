@@ -137,18 +137,17 @@ static void steps(int n) {
     },
     tree: {
       code: prog`
-static Map<Integer, Long> memo = new HashMap<>();
+static long[] memo = new long[91];
 
 static long fib(int n) {
     if (n < 2) return n;
-    if (memo.containsKey(n)) return memo.get(n);
-    long answer = fib(n - 1) + fib(n - 2);
-    memo.put(n, answer);
-    return answer;
+    if (memo[n] != 0) return memo[n];
+    memo[n] = fib(n - 1) + fib(n - 2);
+    return memo[n];
 }`,
       rows: {
-        keep: { code: 'new HashMap<>()', look: 'HashMap' },
-        seen: { code: 'memo.containsKey(n)', look: 'memo.containsKey(n)' },
+        keep: { code: 'new long[91]', look: 'list', note: 'It starts full of zeros.' },
+        seen: { code: 'if (memo[n] != 0)', look: 'memo[n]' },
       },
     },
     limits: {

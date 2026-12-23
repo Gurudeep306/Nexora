@@ -4,6 +4,9 @@ import type { Page } from '@/learn/types'
  * Recursion: the words every language shares. The code is in in/<language>.ts.
  */
 
+/** What each language says when a recursion never ends. */
+const TOO_DEEP = { java: 'StackOverflowError', python: 'RecursionError', js: 'call stack', go: 'stack overflow' }
+
 export const basics: Page = {
   id: 'basics',
   title: 'A function that calls itself',
@@ -32,6 +35,9 @@ export const basics: Page = {
       slips: [
         { id: 'one-b', out: ['2\n', '-3\n', '1\n'], say: 'That is b itself, used once. Who multiplies the other times?' },
         { id: 'adds', out: ['21\n', '-8\n', '1\n'], say: 'You add b each time. A power multiplies.' },
+        { id: 'times', out: ['20\n', '-9\n', '1\n'], say: '2 times 10 is 20. A power uses b as a factor again and again.' },
+        { id: 'zero', out: ['0\n', '0\n', '0\n'], say: 'Every answer is 0. The last call hands back 0, and anything times 0 is 0.' },
+        { id: 'never-smaller', langs: ['java', 'python', 'js', 'go'], out: [{ stops: TOO_DEEP }, { stops: TOO_DEEP }, '1\n'], say: 'The stack is full: every call asks for the same power again. What has to get smaller?' },
       ],
     },
     {
@@ -88,6 +94,7 @@ export const thinking: Page = {
       slips: [
         { id: 'ones', out: ['1\n', '1\n', '1\n'], say: 'Only the last call counts its digit. The others pass the 1 on.' },
         { id: 'digit-values', out: ['4\n', '1\n', '1\n'], say: 'That adds up what the digits are worth. Each digit should count as 1.' },
+        { id: 'one-short', out: ['4\n', '0\n', '3\n'], say: 'Always one short: 7 has no digits at all. What should the last call hand back?' },
       ],
     },
     {
@@ -144,6 +151,8 @@ export const order: Page = {
       slips: [
         { id: 'way-down', out: ['3\n2\n1\n', '1\n', '5\n4\n3\n2\n1\n'], say: 'The way down is there. What could each call do when the smaller one is over?' },
         { id: 'ones-twice', out: ['3\n2\n1\n1\n2\n3\n', '1\n1\n', '5\n4\n3\n2\n1\n1\n2\n3\n4\n5\n'], say: 'The 1 is the turning point. It should stand there once.' },
+        { id: 'side-by-side', out: ['3\n3\n2\n2\n1\n', '1\n', '5\n5\n4\n4\n3\n3\n2\n2\n1\n'], say: 'Each number stands twice, side by side. A line above the call still belongs to the way down.' },
+        { id: 'one-behind', out: ['3\n2\n1\n1\n2\n', '1\n', '5\n4\n3\n2\n1\n1\n2\n3\n4\n'], say: 'The way back is one number behind. What is n in the call that goes on?' },
       ],
     },
     {
@@ -199,6 +208,7 @@ export const tree: Page = {
       slips: [
         { id: 'one-way', out: ['1\n', '1\n', '1\n'], say: 'One stair at a time gives one way only. The first move may be two stairs.' },
         { id: 'none-left', out: ['3\n', '1\n', '55\n'], say: 'With 0 stairs left you have arrived: that is one way, not none.' },
+        { id: 'plus-one', out: ['4\n', '1\n', '10\n'], say: 'One more way for each stair. But after a first move of two, there may be many ways to go on.' },
       ],
     },
     {
@@ -252,6 +262,8 @@ export const limits: Page = {
       slips: [
         { id: 'only-n', out: ['10\n', '1\n', '1000000\n'], say: 'That is n alone. The numbers before it are not added yet.' },
         { id: 'before-n', out: ['45\n', '0\n', '499999500000\n'], say: 'The last number was left out. Does the loop reach n itself?' },
+        { id: 'n-each-time', out: ['100\n', '1\n', '1000000000000\n'], say: '10 was added ten times. Which number belongs to this round?' },
+        { id: 'first-round', out: ['1\n', '1\n', '1\n'], say: 'Only the first round ran. Where does the function hand its total back?' },
       ],
     },
     {

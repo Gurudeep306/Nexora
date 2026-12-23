@@ -472,6 +472,7 @@ if (school === 1) {
 } else {
   console.log(above(speed, limit));
 }
+console.log(limit);
 `,
       idiom: 'ESLint has the rule `no-shadow` for this. A second name is clearer.',
     },

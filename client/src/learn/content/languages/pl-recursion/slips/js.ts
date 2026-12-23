@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -22,6 +24,9 @@ function power(b, e) {
 const [b, e] = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
 console.log(power(b, e));
 `,
+    times: swap(solutions.power, ['b * power(b, e - 1)', 'b * e']),
+    zero: swap(solutions.power, ['return 1;', 'return 0;']),
+    'never-smaller': swap(solutions.power, ['b, e - 1', 'b, e']),
   },
   digits: {
     ones: prog`
@@ -40,6 +45,7 @@ function digits(n) {
 
 console.log(digits(Number(require("fs").readFileSync(0, "utf8"))));
 `,
+    'one-short': swap(solutions.digits, ['(n < 10) return 1', '(n < 10) return 0']),
   },
   there: {
     'way-down': prog`
@@ -61,6 +67,8 @@ function thereAndBack(n) {
 
 thereAndBack(Number(require("fs").readFileSync(0, "utf8")));
 `,
+    'side-by-side': swap(solutions.there, ['thereAndBack(n - 1);\n  console.log(n);', 'console.log(n);\n  thereAndBack(n - 1);']),
+    'one-behind': swap(solutions.there, ['thereAndBack(n - 1);\n  console.log(n);', 'thereAndBack(n - 1);\n  console.log(n - 1);']),
   },
   climb: {
     'one-way': prog`
@@ -79,6 +87,7 @@ function climb(n) {
 
 console.log(climb(Number(require("fs").readFileSync(0, "utf8"))));
 `,
+    'plus-one': swap(solutions.climb, ['climb(n - 1) + climb(n - 2)', 'climb(n - 1) + 1']),
   },
   loop: {
     'only-n': prog`
@@ -101,6 +110,8 @@ function upTo(n) {
 
 console.log(upTo(Number(require("fs").readFileSync(0, "utf8"))));
 `,
+    'n-each-time': swap(solutions.loop, ['total += k', 'total += n']),
+    'first-round': swap(solutions.loop, ['k++) total += k;', 'k++) { total += k; return total; }']),
   },
 }
 export default slips

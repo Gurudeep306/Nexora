@@ -548,6 +548,7 @@ int main() {
     } else {
         std::cout << above(speed, limit) << "\n";
     }
+    std::cout << limit << "\n";
 }
 `,
       idiom: 'It works, but `school_limit` would be clearer than a second `limit`.',

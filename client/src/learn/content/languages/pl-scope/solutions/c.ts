@@ -82,6 +82,7 @@ int main(void) {
     } else {
         printf("%d\n", above(speed, limit));
     }
+    printf("%d\n", limit);
     return 0;
 }
 `,
