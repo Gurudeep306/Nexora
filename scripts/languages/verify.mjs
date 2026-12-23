@@ -186,7 +186,12 @@ async function runProgram(lang, code, stdin, timeout) {
   totals.runs++
   const b = await build(lang, code)
   if (b.error) return { refused: b.error, stdout: '', said: b.error }
-  const r = await slot(() => exec(TOOLS[lang].run, b.dir, { input: stdin ?? '', timeout }))
+  // Every run gets a folder of its own (hard links to what was built): programs that write files must not meet each other's.
+  const dir = path.join(tmp, `run-${++made}`)
+  fs.mkdirSync(dir)
+  for (const f of fs.readdirSync(b.dir)) fs.linkSync(path.join(b.dir, f), path.join(dir, f))
+  const r = await slot(() => exec(TOOLS[lang].run, dir, { input: stdin ?? '', timeout }))
+  fs.rmSync(dir, { recursive: true, force: true })
   return { ...r, noise: b.noise, layout: b.layout, said: quiet(r.stderr) }
 }
 /** A project (pack.ts, PackProject): its files in a fresh folder, then its commands in order. No network. */
