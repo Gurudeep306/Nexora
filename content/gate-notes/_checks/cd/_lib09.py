@@ -508,6 +508,84 @@ def a_stack_is_enough(program, **k):
     return not run(program, **k).gone
 
 
+class Objects:
+    """Lines such as a = new, a = b, a = null, a.next = b: what is reached, and what each collector frees."""
+
+    def __init__(self, lines, counting=False):
+        self.vars, self.next, self.freed, self.after = {}, {}, [], []
+        for line in lines.split("\n") if isinstance(lines, str) else lines:
+            to, what = [x.strip() for x in line.split("=")]
+            if what == "new":
+                value = len(self.next) + 1
+                self.next[value] = None
+            else:
+                value = None if what == "null" else self.vars[what]
+            if "." in to:
+                self.next[self.vars[to.split(".")[0]]] = value
+            else:
+                self.vars[to] = value
+            while counting and (dead := [o for o in self.next if o not in self.freed and not self.count(o)]):
+                self.freed.append(dead[0])
+            self.after.append((self.garbage(), list(self.freed)))
+
+    def count(self, o):
+        """The arrows into an object: from variables and from objects that are still there."""
+        return sum(v == o for v in self.vars.values()) + sum(v == o for k, v in self.next.items() if k not in self.freed)
+
+    def garbage(self):
+        """The objects no variable leads to: what mark and sweep frees."""
+        reached = set()
+        for o in self.vars.values():
+            while o and o not in reached:
+                reached.add(o)
+                o = self.next[o]
+        return sorted(set(self.next) - reached)
+
+
+class Display:
+    """Runs the calls of a program with a display that is saved and restored, and keeps it at every call."""
+
+    def __init__(self, r):
+        self.d, self.saved, self.at, open_ = {}, {}, [], []
+        for c in r.calls:
+            while open_ and open_[-1] is not c.caller:
+                self.back(open_.pop())
+            self.saved[c] = self.d.get(c.level)
+            self.d[c.level] = c
+            open_.append(c)
+            self.at.append(dict(self.d))
+        self.end = []
+        while open_:
+            self.back(open_.pop())
+            self.end.append(dict(self.d))
+
+    def back(self, c):
+        self.d[c.level] = self.saved[c]
+
+
+def nested(rng, size=6):
+    """A program of nested procedures that call one another at random. Every call is legal; n counts down."""
+    parent = {"main": None}
+    for i in range(1, size):
+        parent[f"p{i}"] = rng.choice(list(parent))
+    kids = lambda p: [k for k in parent if parent[k] == p]
+
+    def seen(p):
+        found = []
+        while p:
+            found += kids(p)
+            p = parent[p]
+        return found
+
+    def write(p):
+        inner = " ".join(write(k) for k in kids(p))
+        calls = " ".join(f"{rng.choice(seen(p))}(n - 1);" for _ in range(rng.randint(1, 2)))
+        if p == "main":
+            return f"void main() {{ int n = 5; {inner} {calls} }}"
+        return f"void {p}(n) {{ {inner} if (n > 0) {{ {calls} }} }}"
+    return write("main")
+
+
 # ── The lessons and the question bank ──
 
 def _read(*path):
