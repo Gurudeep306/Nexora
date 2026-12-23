@@ -179,11 +179,11 @@ export const tok: Algorithm = {
   title: 'Where do the commas go?',
   blurb: 'strtok writes an end mark over each comma, and points to the piece before it.',
   legend: { active: 'the piece found now', write: 'was a comma', dim: 'handed out before' },
-  inputs: [{ name: 's', label: 'Text', type: 'string', default: 'a,tea,ok', hint: 'at most 8 characters, with commas' }],
-  random: () => ({ s: pick(['a,tea,ok', 'a,b,c', 'red,blue', '10,20,30']) }),
+  inputs: [{ name: 's', label: 'Text', type: 'string', default: 'tea,ok', hint: 'at most 7 characters, with commas' }],
+  random: () => ({ s: pick(['tea,ok', 'a,b,c', 'red,pen', '10,20,3']) }),
   code: {},
   run: (inp) => {
-    const s = String(inp.s ?? '').replace(/["\\\s]/g, '').replace(/^,+|,+$/g, '').replace(/,+/g, ',').slice(0, 8).replace(/,$/, '') || 'a,tea,ok'
+    const s = String(inp.s ?? '').replace(/["\\\s]/g, '').replace(/^,+|,+$/g, '').replace(/,+/g, ',').slice(0, 7).replace(/,$/, '') || 'tea,ok'
     const parts = s.split(',')
     return trace((t) => {
       const S = t.array('s', cells(s), { label: 's', dense: true, index: false })
