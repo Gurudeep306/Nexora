@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/moves",
+  "title": "Signs and powers",
+  "rest": "last",
+  "data": {
+    "moves": [
+      [
+        "sign",
+        "add"
+      ]
+    ]
+  }
+}

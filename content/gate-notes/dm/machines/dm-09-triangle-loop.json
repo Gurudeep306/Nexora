@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/triangle",
+  "title": "Two loops, counted both ways",
+  "rest": "last",
+  "data": {
+    "kind": "count",
+    "n": 4
+  }
+}

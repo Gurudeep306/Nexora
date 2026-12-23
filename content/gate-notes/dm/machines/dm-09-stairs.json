@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/stairs",
+  "title": "Two staircases make a rectangle",
+  "rest": "last",
+  "data": {
+    "n": 4
+  }
+}

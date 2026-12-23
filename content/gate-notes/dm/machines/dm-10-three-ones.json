@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/endings",
+  "title": "No three 1s in a row",
+  "rest": "last",
+  "data": {
+    "n": 4,
+    "bad": "111"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/telescope",
+  "title": "Differences of squares",
+  "rest": "last",
+  "data": {
+    "kind": "squares",
+    "n": 4
+  }
+}

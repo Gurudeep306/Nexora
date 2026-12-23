@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/mesh",
+  "title": "Two sizes without a common factor",
+  "hint": "Rows: remainder by the first number. Columns: remainder by the second.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "3 5",
+      "4 5"
+    ]
+  }
+}

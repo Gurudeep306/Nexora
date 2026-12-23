@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/fibonacciRows",
+  "title": "Every fifth number",
+  "rest": "last",
+  "data": {
+    "by": 5
+  }
+}

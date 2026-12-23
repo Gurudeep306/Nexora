@@ -1,0 +1,7 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/cubes",
+  "title": "Cubes fill a square",
+  "rest": "last",
+  "data": {}
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/ontoSum",
+  "title": "The signed sum",
+  "rest": "last",
+  "data": {
+    "n": 5,
+    "k": 3
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/oddEven",
+  "title": "The even one is ahead by one",
+  "rest": "last",
+  "data": {
+    "n": 4
+  }
+}

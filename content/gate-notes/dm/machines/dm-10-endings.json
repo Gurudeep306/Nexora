@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/endings",
+  "title": "Good strings, sorted by their ending",
+  "rest": "last",
+  "data": {
+    "n": 4,
+    "bad": "11"
+  }
+}

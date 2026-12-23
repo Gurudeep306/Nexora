@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/square",
+  "title": "Odd numbers wrap round a square",
+  "hint": "Each cell shows which odd number it came with.",
+  "rest": "last",
+  "data": {
+    "n": 5
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/floors",
+  "title": "Divisible by 4 or 6",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "100: 4 6",
+      "100: 4 9"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/telescope",
+  "title": "A partner two rows away",
+  "rest": "last",
+  "data": {
+    "kind": "two",
+    "n": 5
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/overlap",
+  "title": "The smallest and the largest overlap",
+  "hint": "One unit is one person out of ten.",
+  "rest": "last",
+  "data": {
+    "sizes": [
+      7,
+      6
+    ]
+  }
+}

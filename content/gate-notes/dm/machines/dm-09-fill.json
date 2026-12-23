@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/groups",
+  "title": "From the middle outwards",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "30 25 20, 10 8 7, 3, 60"
+    ],
+    "see": "fill",
+    "names": {
+      "A": "C",
+      "B": "Java",
+      "C": "Python"
+    }
+  }
+}

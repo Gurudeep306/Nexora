@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/steps",
+  "title": "Equal values stand together",
+  "rest": "last",
+  "data": {
+    "of": "log",
+    "k": 4
+  }
+}

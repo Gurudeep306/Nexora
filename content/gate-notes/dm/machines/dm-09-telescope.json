@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/telescope",
+  "title": "The middle cancels",
+  "rest": "last",
+  "data": {
+    "kind": "near",
+    "n": 5
+  }
+}

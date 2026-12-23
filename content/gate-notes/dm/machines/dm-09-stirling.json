@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/stirling",
+  "title": "Groups first, names later",
+  "rest": "last",
+  "data": {
+    "n": 5,
+    "k": 4
+  }
+}

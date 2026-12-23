@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/blocks",
+  "title": "The same pattern again and again",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "200: 3 5",
+      "100: 2 3 5"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/triangle",
+  "title": "k · 2ᵏ by columns",
+  "rest": "last",
+  "data": {
+    "kind": "powers",
+    "n": 4
+  }
+}

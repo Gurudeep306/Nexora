@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/unlucky",
+  "title": "Some kinds run out",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "blue 9, red 2, green 7",
+      "red 4, blue 4"
+    ],
+    "goal": 4,
+    "most": 4
+  }
+}

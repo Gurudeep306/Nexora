@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/endings",
+  "title": "Three letters, no two a's together",
+  "rest": "last",
+  "data": {
+    "n": 3,
+    "bad": "aa",
+    "abc": "abc"
+  }
+}

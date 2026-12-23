@@ -1,0 +1,22 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/moves",
+  "title": "The row and the closed form change together",
+  "rest": "last",
+  "data": {
+    "moves": [
+      [
+        "shift",
+        "spread"
+      ],
+      [
+        "add",
+        "shift"
+      ],
+      [
+        "times",
+        "spread"
+      ]
+    ]
+  }
+}

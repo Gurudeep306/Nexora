@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/least",
+  "title": "The oldest one is the smallest",
+  "rest": "last",
+  "data": {
+    "back": 3
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/fromRoots",
+  "title": "The way back",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "4, -1",
+      "3, 3",
+      "1, 2, 3"
+    ]
+  }
+}

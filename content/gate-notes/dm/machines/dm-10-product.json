@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/product",
+  "title": "Equal powers stand on a diagonal",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "1 1 1 1, 1 1 1 1",
+      "1 2 4 8, 1 1 1 1",
+      "1 -1, 1 1 1 1"
+    ]
+  }
+}

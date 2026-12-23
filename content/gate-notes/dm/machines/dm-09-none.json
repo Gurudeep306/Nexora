@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/floors",
+  "title": "Divisible by none",
+  "rest": "last",
+  "data": {
+    "want": "none",
+    "tries": [
+      "200: 3 5",
+      "1000: 2 5 7"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/fill",
+  "title": "One below the goal in every box",
+  "rest": "last",
+  "data": {
+    "kinds": 4,
+    "goal": 3
+  }
+}

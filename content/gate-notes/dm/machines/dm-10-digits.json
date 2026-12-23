@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/digits",
+  "title": "One digit, one use of the rule",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "44",
+      "31",
+      "64",
+      "100"
+    ]
+  }
+}

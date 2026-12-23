@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/pairs",
+  "title": "One divides another",
+  "rest": "last",
+  "data": {
+    "rule": "divide",
+    "n": 5,
+    "tries": [
+      "6 7 8 9 10 4",
+      "6 7 8 9 10"
+    ]
+  }
+}

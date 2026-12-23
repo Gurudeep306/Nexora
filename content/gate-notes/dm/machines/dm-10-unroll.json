@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/unroll",
+  "title": "Put the rule into itself",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "a + 2n; 1",
+      "2a + 3; 1",
+      "a + 5; 2"
+    ],
+    "n": 4
+  }
+}

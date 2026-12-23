@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/exactly",
+  "title": "Exactly two, at least two",
+  "hint": "Red regions are counted wrongly at this step.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "30 25 20, 10 8 7, 3"
+    ]
+  }
+}

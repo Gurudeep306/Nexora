@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/overlap",
+  "title": "Three groups that must overlap",
+  "hint": "One unit is one person out of ten.",
+  "rest": "last",
+  "data": {
+    "sizes": [
+      8,
+      7,
+      9
+    ]
+  }
+}

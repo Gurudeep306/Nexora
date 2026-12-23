@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/holding",
+  "title": "Strings that hold 11",
+  "rest": "last",
+  "data": {
+    "n": 4,
+    "k": 2
+  }
+}

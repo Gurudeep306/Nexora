@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/groups",
+  "title": "Two groups",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "18 12, 5, 30"
+    ],
+    "names": {
+      "A": "Tea",
+      "B": "Coffee"
+    }
+  }
+}

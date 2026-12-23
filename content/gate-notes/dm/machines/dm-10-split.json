@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/split",
+  "title": "Two simple fractions",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "1 0; 2 3",
+      "0 1; 1 4"
+    ]
+  }
+}

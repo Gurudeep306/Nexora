@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/roots",
+  "title": "From the rule to the formula",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "7, -12; 2, 7",
+      "4, -4; 1, 6",
+      "1, 2; 2, 1",
+      "1, 1; 0, 1"
+    ]
+  }
+}

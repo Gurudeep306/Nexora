@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/forced",
+  "title": "A line on the right side",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "3a + 4n; 2"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/forced",
+  "title": "The guess that needs an extra n",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "2a + 2^n; 3",
+      "a + 2n; 1"
+    ]
+  }
+}

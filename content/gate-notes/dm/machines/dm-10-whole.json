@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/whole",
+  "title": "Everything cancels but the beginning",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "3a + 2; 1",
+      "2a; 5",
+      "a + 4; 3"
+    ]
+  }
+}

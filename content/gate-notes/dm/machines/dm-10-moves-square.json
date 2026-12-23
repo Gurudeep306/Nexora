@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/moves",
+  "title": "Squares, by multiplying with n twice",
+  "rest": "last",
+  "data": {
+    "moves": [
+      [
+        "times",
+        "times"
+      ]
+    ]
+  }
+}

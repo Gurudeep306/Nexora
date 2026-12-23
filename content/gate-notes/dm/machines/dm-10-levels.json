@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/levels",
+  "title": "Count the calls of each size",
+  "rest": "last",
+  "data": {
+    "c": 2,
+    "k": 4,
+    "add": 3
+  }
+}

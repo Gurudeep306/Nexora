@@ -1,0 +1,7 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/hanoi",
+  "title": "Three pegs",
+  "rest": "last",
+  "data": {}
+}

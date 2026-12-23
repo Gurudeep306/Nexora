@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/avoid",
+  "title": "Your turn: no two add up to 11",
+  "data": {
+    "n": 5,
+    "rule": "sum"
+  }
+}

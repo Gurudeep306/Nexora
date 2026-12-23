@@ -1,0 +1,38 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/gaps",
+  "title": "Your turn: read a closed form",
+  "data": {
+    "ask": "A(x) = (1 + 2x)/(1 − x)². Write its first three coefficients and the one of x¹⁰.",
+    "clue": "1/(1 − x)² is 1, 2, 3, … Add twice the same row, moved one place on.",
+    "gaps": [
+      {
+        "label": "x⁰",
+        "answer": 1,
+        "hint": "Put x = 0 into A(x)."
+      },
+      {
+        "label": "x¹",
+        "answer": 4,
+        "hint": "2 from the row itself and 2 · 1 from the moved one."
+      },
+      {
+        "label": "x²",
+        "answer": 7,
+        "hint": "3 from the row itself and 2 · 2 from the moved one."
+      },
+      {
+        "label": "x¹⁰",
+        "answer": 31,
+        "hint": "11 from the row itself and 2 · 10 from the moved one."
+      }
+    ],
+    "right": "Right: 1, 4, 7, … The coefficient of xⁿ is 3n + 1.",
+    "show": {
+      "view": "over",
+      "input": {
+        "t": "1 2; 2"
+      }
+    }
+  }
+}

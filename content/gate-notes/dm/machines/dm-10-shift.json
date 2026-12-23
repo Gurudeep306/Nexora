@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/shift",
+  "title": "Subtract the value that stands still",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "3a - 4; 5",
+      "2a + 5; 1"
+    ]
+  }
+}

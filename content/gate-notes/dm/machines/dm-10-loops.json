@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/loops",
+  "title": "Read the rule from the loop",
+  "rest": "last",
+  "data": {
+    "start": 2
+  }
+}

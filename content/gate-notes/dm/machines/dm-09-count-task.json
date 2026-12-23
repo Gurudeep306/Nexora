@@ -1,0 +1,38 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/gaps",
+  "title": "Your turn: divisible by 6 or 8",
+  "data": {
+    "ask": "How many numbers from 1 to 200 are divisible by 6 or 8?",
+    "clue": "Both divide a number exactly when their lcm does.",
+    "gaps": [
+      {
+        "label": "By 6",
+        "answer": 33,
+        "hint": "Divide 200 by 6 and round down."
+      },
+      {
+        "label": "By 8",
+        "answer": 25,
+        "hint": "Divide 200 by 8 and round down."
+      },
+      {
+        "label": "By both",
+        "answer": 8,
+        "hint": "The lcm of 6 and 8 is 24, not 48."
+      },
+      {
+        "label": "By 6 or 8",
+        "answer": 50,
+        "hint": "Add the first two and subtract the third."
+      }
+    ],
+    "right": "Right: 33 + 25 − 8 = 50.",
+    "show": {
+      "view": "floors",
+      "input": {
+        "t": "200: 6 8"
+      }
+    }
+  }
+}

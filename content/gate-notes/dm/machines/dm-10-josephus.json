@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/josephus",
+  "title": "Every second one leaves",
+  "rest": "last",
+  "data": {
+    "n": 9
+  }
+}

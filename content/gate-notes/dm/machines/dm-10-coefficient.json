@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/coefficient",
+  "title": "One power from each factor",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "2+ 1+ 0+ = 7",
+      "0+ 0+ 0+ = 4",
+      "3+ 3+ = 5"
+    ]
+  }
+}

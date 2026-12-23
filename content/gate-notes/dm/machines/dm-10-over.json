@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/over",
+  "title": "A sum over a power",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "2 3; 2",
+      "1 1; 3",
+      "1 0 -1; 2"
+    ]
+  }
+}

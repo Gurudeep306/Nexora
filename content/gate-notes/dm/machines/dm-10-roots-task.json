@@ -1,0 +1,33 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/gaps",
+  "title": "Your turn: roots and weights",
+  "data": {
+    "ask": "Solve a(n) = 7a(n − 1) − 10a(n − 2) with a(0) = 1 and a(1) = 8, as A·2ⁿ + B·sⁿ.",
+    "clue": "The roots have sum 7 and product 10.",
+    "gaps": [
+      {
+        "label": "s",
+        "answer": 5,
+        "hint": "One root is 2, and the two add up to 7."
+      },
+      {
+        "label": "A",
+        "answer": -1,
+        "hint": "A + B = 1 and 2A + 5B = 8."
+      },
+      {
+        "label": "B",
+        "answer": 2,
+        "hint": "A + B = 1 and 2A + 5B = 8."
+      }
+    ],
+    "right": "Right: a(n) = 2 · 5ⁿ − 2ⁿ. Check: 2 · 25 − 4 = 46 = 7 · 8 − 10 · 1.",
+    "show": {
+      "view": "roots",
+      "input": {
+        "t": "7, -10; 1, 8"
+      }
+    }
+  }
+}

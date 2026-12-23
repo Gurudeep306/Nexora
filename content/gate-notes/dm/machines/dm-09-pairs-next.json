@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/pairs",
+  "title": "Neighbours share no factor",
+  "rest": "last",
+  "data": {
+    "rule": "next",
+    "n": 5,
+    "tries": [
+      "1 3 6 8 10 9",
+      "2 4 6 8 10"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/unlucky",
+  "title": "One of every kind",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "pens 5, books 8, keys 3"
+    ],
+    "want": "every",
+    "goal": 1,
+    "most": 5
+  }
+}

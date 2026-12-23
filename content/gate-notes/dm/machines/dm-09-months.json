@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/fill",
+  "title": "Six kinds, two alike",
+  "rest": "last",
+  "data": {
+    "kinds": 6,
+    "goal": 2
+  }
+}

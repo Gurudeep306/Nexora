@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/groups",
+  "title": "Every region counted once",
+  "hint": "The marks say how often a region has been counted so far.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "20 15 12, 6 5 4, 2, 40",
+      "18 12, 5, 30"
+    ]
+  }
+}

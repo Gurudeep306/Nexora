@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/friends",
+  "title": "Two with equally many friends",
+  "hint": "The number beside a person counts their friends.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "ab bc cd bd",
+      "ab bc cd de ea ac",
+      "ab bc ac d"
+    ]
+  }
+}

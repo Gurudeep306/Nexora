@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/totient",
+  "title": "The share that stays multiplies",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "36",
+      "30",
+      "25"
+    ]
+  }
+}

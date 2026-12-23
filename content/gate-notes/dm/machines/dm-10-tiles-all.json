@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/tiles",
+  "title": "Every size is allowed",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "4: 1 2 3 4",
+      "3: 1 2 3"
+    ]
+  }
+}

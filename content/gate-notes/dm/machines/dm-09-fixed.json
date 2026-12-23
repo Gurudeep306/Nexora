@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/fixed",
+  "title": "Sorted by how many are in place",
+  "rest": "last",
+  "data": {
+    "n": 4
+  }
+}

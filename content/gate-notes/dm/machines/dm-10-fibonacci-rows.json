@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/fibonacciRows",
+  "title": "The remainders come back",
+  "rest": "last",
+  "data": {
+    "by": 2
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/closedWord",
+  "title": "Two equal letters in four places",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "DATA",
+      "BOOK"
+    ]
+  }
+}

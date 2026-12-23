@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/turned",
+  "title": "Three turned copies",
+  "rest": "last",
+  "data": {
+    "n": 4
+  }
+}

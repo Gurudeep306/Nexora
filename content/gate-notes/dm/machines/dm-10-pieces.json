@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/pieces",
+  "title": "Cut the sequence into known ones",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "5n + 2",
+      "3^n - 1",
+      "n^2 + 1"
+    ]
+  }
+}

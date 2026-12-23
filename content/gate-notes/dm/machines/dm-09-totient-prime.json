@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/totient",
+  "title": "One prime, taken twice",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "27",
+      "13"
+    ]
+  }
+}

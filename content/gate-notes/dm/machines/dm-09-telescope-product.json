@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/telescope",
+  "title": "A product that telescopes",
+  "rest": "last",
+  "data": {
+    "kind": "product",
+    "n": 5
+  }
+}

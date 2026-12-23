@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/nobody",
+  "title": "One closed place for each",
+  "hint": "A cross is a closed place.",
+  "rest": "last",
+  "data": {
+    "n": 5
+  }
+}

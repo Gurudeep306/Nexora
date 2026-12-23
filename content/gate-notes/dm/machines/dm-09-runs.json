@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/runs",
+  "title": "Two equal remainders cut out a run",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "4 7 5 6 3",
+      "3 8 2 9",
+      "1 1 1 1 1 1"
+    ]
+  }
+}

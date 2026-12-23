@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/closedWord",
+  "title": "Equal letters first",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "LEVEL",
+      "NOON",
+      "ERROR"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/calls",
+  "title": "The calls of a recursive function",
+  "hint": "Each node is one call.",
+  "rest": "last",
+  "data": {
+    "n": 4,
+    "back": [
+      1,
+      2
+    ]
+  }
+}

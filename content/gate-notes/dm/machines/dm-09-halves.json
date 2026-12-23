@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/halves",
+  "title": "Groups that double",
+  "rest": "last",
+  "data": {
+    "n": 4
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/triangle",
+  "title": "A sum of sums",
+  "rest": "last",
+  "data": {
+    "kind": "second",
+    "n": 4
+  }
+}

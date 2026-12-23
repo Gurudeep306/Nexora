@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/ends",
+  "title": "First and last, again and again",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "5 8 11 14 17",
+      "20 16 12 8"
+    ]
+  }
+}

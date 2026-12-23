@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/telescope",
+  "title": "Differences of factorials",
+  "rest": "last",
+  "data": {
+    "kind": "factorials",
+    "n": 4
+  }
+}

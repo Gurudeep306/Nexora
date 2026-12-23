@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/digits",
+  "title": "Counting the 1s",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "53",
+      "96"
+    ],
+    "rule": "ones"
+  }
+}

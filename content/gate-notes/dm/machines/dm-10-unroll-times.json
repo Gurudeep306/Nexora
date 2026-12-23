@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/unroll",
+  "title": "A factor in front",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "2a + 3; 1"
+    ],
+    "n": 4
+  }
+}

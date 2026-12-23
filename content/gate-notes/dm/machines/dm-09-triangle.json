@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/triangle",
+  "title": "Rows, then columns",
+  "rest": "last",
+  "data": {
+    "kind": "harmonic",
+    "n": 4
+  }
+}

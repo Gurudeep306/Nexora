@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/floors",
+  "title": "Divisible by 6, 10 or 15",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "1000: 6 10 15",
+      "1000: 2 3 7"
+    ]
+  }
+}

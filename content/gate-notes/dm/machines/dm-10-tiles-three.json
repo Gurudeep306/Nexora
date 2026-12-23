@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/tiles",
+  "title": "Tiles of 1 and 3",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "6: 1 3",
+      "5: 1 3"
+    ]
+  }
+}

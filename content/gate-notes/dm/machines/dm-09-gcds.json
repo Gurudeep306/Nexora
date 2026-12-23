@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/gcds",
+  "title": "Sorted by gcd",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "12",
+      "18",
+      "7"
+    ]
+  }
+}

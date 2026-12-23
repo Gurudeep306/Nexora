@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/roots",
+  "title": "One root, twice",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "6, -9; 2, 9"
+    ]
+  }
+}

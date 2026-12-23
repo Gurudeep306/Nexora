@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "recurrences/matched",
+  "title": "Any forbidden pattern",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "101",
+      "10",
+      "011"
+    ]
+  }
+}

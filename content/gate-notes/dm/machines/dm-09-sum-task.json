@@ -1,0 +1,33 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/gaps",
+  "title": "Your turn: 1 + 3 + 5 + … + 99",
+  "data": {
+    "ask": "Work out 1 + 3 + 5 + … + 99, and then 2 + 4 + … + 100, without adding the numbers one by one.",
+    "clue": "How many odd numbers are there up to 99?",
+    "gaps": [
+      {
+        "label": "Number of terms",
+        "answer": 50,
+        "hint": "The k-th odd number is 2k − 1, so 99 = 2k − 1."
+      },
+      {
+        "label": "Odd sum",
+        "answer": 2500,
+        "hint": "k odd numbers fill a square of side k."
+      },
+      {
+        "label": "Even sum",
+        "answer": 2550,
+        "hint": "Each even number is one more than the odd number before it."
+      }
+    ],
+    "right": "Right: 50² = 2500, and 50 pairs that differ by 1 give 2550.",
+    "show": {
+      "view": "square",
+      "input": {
+        "n": "5"
+      }
+    }
+  }
+}

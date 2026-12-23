@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "inclusion/unlucky",
+  "title": "One special kind",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "black 8, white 6, grey 4"
+    ],
+    "want": "first",
+    "goal": 2,
+    "most": 5
+  }
+}
