@@ -34,9 +34,13 @@ const pack: LangPack = {
 next, stop := iter.Pull(
 	slices.Values(xs)) // @start
 defer stop()
-x, ok := next()     // @next
-// for _, x := range xs asks
-// until ok is false   @done
+for {
+	x, ok := next() // @next
+	if !ok {
+		break       // @done
+	}
+	fmt.Println(x)
+}
 `,
     'pl-it-zip': prog`
 n := min(len(a), len(b)) // @start
@@ -50,8 +54,8 @@ fmt.Println(n)      // @stop
     'pl-it-ride': prog`
 total := 0          // @start
 for _, x := range xs {
-	if x%2 == 0 {
-		continue    // @filter
+	if x%2 == 0 {   // @filter
+		continue    // @skip
 	}
 	s := x * x      // @map
 	total += s      // @reduce
@@ -59,24 +63,31 @@ for _, x := range xs {
 fmt.Println(total)  // @after
 `,
     'pl-it-lazy': prog`
-for _, n := range nums { // @start
-	if n%2 == 0 {
-		continue    // @filter
+for _, n := range nums { // @start,none
+	if n%2 == 0 {   // @filter
+		continue    // @skip
 	}
 	s := n * n      // @map
-	if s > limit {
-		break       // @find,none
+	if s > limit {  // @look
+		fmt.Println(s) // @find
+		break
 	}
 }
 `,
     'pl-it-gen': prog`
 func fib(yield func(int) bool) {
-	a, b := 0, 1    // @start
+	a, b := 0, 1
 	for yield(a) {  // @yield
 		a, b = b, a+b // @resume
 	}
 }
-// break: yield says false  @stop
+
+next, stop := iter.Pull(fib) // @start
+for range k {
+	x, _ := next()
+	fmt.Println(x)
+}
+stop()              // @stop
 `,
   },
   syntax: {

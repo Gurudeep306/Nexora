@@ -44,30 +44,34 @@ printf("%d\n", i);      // @stop
     'pl-it-ride': prog`
 int total = 0;          // @start
 for (int i = 0; i < n; i++) {
-    if (xs[i] % 2 == 0)
-        continue;       // @filter
+    if (xs[i] % 2 == 0) // @filter
+        continue;       // @skip
     int s = xs[i] * xs[i]; // @map
     total += s;         // @reduce
 }
 printf("%d\n", total);  // @after
 `,
     'pl-it-lazy': prog`
-for (int n = 1; n <= 8; n++) { // @start
-    if (n % 2 == 0)
-        continue;       // @filter
+for (int n = 1; n <= 8; n++) { // @start,none
+    if (n % 2 == 0)     // @filter
+        continue;       // @skip
     int s = n * n;      // @map
-    if (s > limit)
-        break;          // @find,none
+    if (s > limit) {    // @look
+        printf("%d\n", s); // @find
+        break;
+    }
 }
 `,
     'pl-it-gen': prog`
-struct fib f = {0, 1};  // @start
 long fib_next(struct fib *f) {
     long now = f->a;
     f->a = f->b;
     f->b += now;
     return now;         // @yield
 }
+struct fib f = {0, 1};  // @start
+for (int i = 0; i < k; i++)
+    printf("%ld\n", fib_next(&f));
 // nobody calls it again   @stop
 `,
   },

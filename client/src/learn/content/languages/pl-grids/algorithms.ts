@@ -73,9 +73,9 @@ export const line: Algorithm = {
     const r = num(inp.r, 1, 0, 1)
     const c = num(inp.c, 2, 0, 2)
     return trace((t) => {
-      const G = t.grid('g', g, { label: 'g', rowLabels: labels('r', 2), colLabels: labels('c', 3) })
+      const G = t.grid('g', g, { label: 'g', rowLabels: labels('r', 2), colLabels: labels('c', 3), dense: true })
       if (oneLine(lang)) {
-        const M = t.array('memory', Array.from({ length: 6 }, () => ''), { label: 'in memory' })
+        const M = t.array('memory', Array.from({ length: 6 }, () => ''), { label: 'in memory', dense: true })
         for (let k = 0; k < 6; k++) M.role(k, 'dim')
         t.step('start', 'Two rows, and one line of memory.')
         g.forEach((row, k) => {
@@ -83,30 +83,33 @@ export const line: Algorithm = {
             M.set(k * 3 + j, v)
             M.role(k * 3 + j, null)
           })
-          M.range([{ from: k * 3, to: k * 3 + 2, role: 'window' as const, label: `row ${k}` }])
+          M.range([{ from: k * 3, to: k * 3 + 2, role: 'window' as const }])
           t.step('row', k ? 'Row 1 follows right behind it.' : 'Row 0 goes in first.')
         })
         t.ask({ q: `At which position of the line is g[${r}][${c}]?`, answer: String(r * 3 + c), wrong: [String(r * 2 + c + (r ? 0 : 1)), String(r * 3 + c + 1 + (r ? 0 : 1))] })
-        M.range(r ? [{ from: 0, to: r * 3 - 1, role: 'window' as const, label: r === 1 ? 'skip 1 row' : `skip ${r} rows` }] : [])
+        M.range(r ? [{ from: 0, to: r * 3 - 1, role: 'window' as const }] : [])
         t.step('where', `Where is g[${r}][${c}]? Skip ${r} row${r === 1 ? '' : 's'} of 3, then ${c} more: ${r} × 3 + ${c} = ${r * 3 + c}.`, { r, c })
         G.role(r, c, 'compare')
-        M.ptr('here', r * 3 + c).role(r * 3 + c, 'active')
+        M.role(r * 3 + c, 'active')
         t.print(String(g[r][c]))
         t.step('item', `Position ${r * 3 + c} of the line holds ${g[r][c]}. One sum, whatever the size.`, { r, c })
         return
       }
-      const L = t.array('rows', ['→', '→'], { label: 'g in memory' })
-      t.step('start', 'g is a list with two items. Each item is an arrow to a row.')
+      // Each row lies at its own address, and g holds the two addresses.
+      const AT = [5000, 2400]
+      const L = t.array('rows', AT, { label: 'g', inline: true })
+      t.step('start', 'In memory, g is a list with two items. Each item says where a row is.')
       const rows = g.map((row, k) => {
-        const R = t.array(`row${k}`, row, { address: { base: k ? 2400 : 5000, size: lang === 'java' ? 4 : 8 } })
-        t.step('row', k ? 'Row 1 is another list, somewhere else in memory. It could even have another length.' : 'Row 0 is a list of its own.')
+        const R = t.array(`row${k}`, row, { label: `at ${AT[k]}`, inline: true })
+        t.step('row', k ? 'Row 1 is another list, somewhere else in memory: at 2400. It could even have another length.' : 'Row 0 is a list of its own, at address 5000.')
         return R
       })
       t.ask({ q: `How many steps lead to g[${r}][${c}]?`, answer: 'Two', wrong: ['One', `${r * 3 + c + 3}`] })
       L.role(r, 'active')
-      t.step('where', `Where is g[${r}][${c}]? Follow the arrow in g[${r}] to its row.`, { r, c })
+      t.step('where', `Where is g[${r}][${c}]? g[${r}] holds ${AT[r]}. Go to that address.`, { r, c })
       L.clear()
-      rows[r].ptr('here', c).role(c, 'active')
+      G.role(r, c, 'compare')
+      rows[r].role(c, 'active')
       t.print(String(g[r][c]))
       t.step('item', `Then position ${c} of that row: ${g[r][c]}. Two steps, whatever the size.`, { r, c })
     })
@@ -155,6 +158,7 @@ export const walk: Algorithm = {
       t.ask({ q: 'How often will it change rows, column by column?', answer: `${2 * C - 1} times`, wrong: ['Once', `${C} times`] })
       go('byCol', [...cells].sort((a, b) => a[1] - b[1] || a[0] - b[0]), 'Now columns on the outside: go down, then one to the right.')
       G.clear()
+      t.print(String(sum))
       t.step('after', `Both sums are ${rowSum}. But by columns the walk changed rows ${counts[1]} times, not ${counts[0] === 1 ? 'once' : counts[0]}. In a big grid, each change can mean a slow trip to memory.`, { sum, 'row changes': hops })
     })
   },

@@ -42,8 +42,8 @@ for name := range marks {
 	names = append(names, name)
 }
 slices.Sort(names)      // @sort
-for _, name := range names {  // @after
-	fmt.Println(name, marks[name])
+for _, name := range names { // @after
+	fmt.Println(name)
 }
 `,
     'pl-map-get': prog`

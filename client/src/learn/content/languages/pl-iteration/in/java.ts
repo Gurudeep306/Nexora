@@ -43,17 +43,18 @@ System.out.println(n);   // @stop
 `,
     'pl-it-ride': prog`
 int total = xs.stream()  // @start
-    .filter(x -> x % 2 == 1) // @filter
+    .filter(x -> x % 2 == 1) // @filter,skip
     .mapToInt(x -> x * x)  // @map
     .sum();              // @reduce
 System.out.println(total); // @after
 `,
     'pl-it-lazy': prog`
 nums.stream()            // @start
-    .filter(n -> n % 2 == 1) // @filter
+    .filter(n -> n % 2 == 1) // @filter,skip
     .map(n -> n * n)     // @map
-    .filter(s -> s > limit)
-    .findFirst();        // @find,none
+    .filter(s -> s > limit) // @look
+    .findFirst()         // @find,none
+    .ifPresent(System.out::println);
 `,
     'pl-it-gen': prog`
 long[] s = {0, 1};       // @start
@@ -63,6 +64,9 @@ LongSupplier next = () -> {
     s[1] += now;
     return now;          // @yield
 };
+for (int i = 0; i < k; i++)
+    System.out.println(
+        next.getAsLong());
 // nobody calls it again    @stop
 `,
   },

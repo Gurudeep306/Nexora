@@ -32,7 +32,8 @@ export const index: Algorithm = {
   code: {},
   run: (inp, lang) => {
     const a = list(inp, [3, 1, 4, 1, 5], 8)
-    const i = num(inp.i, 3, 0, a.length - 1)
+    const i = num(inp.i, 3, -999, 999)
+    if (i < 0 || i >= a.length) throw new Error(`Position ${i} doesn’t exist here. Try 0${a.length > 1 ? ` to ${a.length - 1}` : ''}.`)
     const size = sizeIn(lang)
     const base = 1000
     return trace((t) => {
@@ -74,22 +75,21 @@ export const bounds: Algorithm = {
     const size = sizeIn(lang)
     const unchecked = lang === 'c' || lang === 'cpp'
     return trace((t) => {
-      const M = t.array('memory', ['?', ...a, '?'], { index: false, address: { base: 1000 - size, size } })
-      M.range([{ from: 1, to: n, role: 'window', label: 'a' }])
-      t.step('start', 'a has 5 items. Around it lies memory that is not part of a.')
+      const M = t.grid('memory', [['?', ...a, '?']], { label: 'a, and the memory around it', colLabels: Array.from({ length: n + 2 }, (_, k) => String(k - 1)), dense: true })
+      M.role(0, 0, 'dim').role(0, n + 1, 'dim')
+      t.step('start', `a has 5 items${unchecked ? ', from address 1000 on' : ''}. Around it lies memory that is not part of a.`)
       const inside = i >= 0 && i < n
       const read = (at: number, note: string) => {
         t.ask({ q: `What does a[${i}] give here?`, answer: String(a[at]), wrong: ['3', '4', '5', '1'].filter((v) => v !== String(a[at])).slice(0, 2) })
-        M.ptr(`a[${i}]`, at + 1).role(at + 1, 'active')
+        M.role(0, at + 1, 'active')
         t.print(String(a[at]))
         t.step('read', note, { i })
       }
       if (unchecked) {
-        M.ptr(`a[${i}]`, i + 1)
         t.step('where', `The sum works for any number: 1000 + ${i} × ${size} = ${1000 + i * size}.`, { i })
         if (inside) return read(i, `That is inside a: the value is ${a[i]}.`)
         t.ask({ q: `There is no item ${i}. What comes out?`, answer: 'Anything', wrong: ['An error', 'Always 0'] })
-        M.role(i + 1, 'removed')
+        M.role(0, i + 1, 'removed')
         t.print('?')
         t.step('read', 'Nobody checks. You get whatever lies there: a strange number, or a crash. The language promises nothing.', { i })
         return
@@ -101,7 +101,7 @@ export const bounds: Algorithm = {
       t.step('ask', inside ? `Is there a position ${i}? Yes.` : `Is there a position ${i}? No: they go from 0 to 4.`, { i })
       if (inside) return read(i, `Read it: ${a[i]}.`)
       t.ask({ q: `There is no item ${i}. What happens?`, answer: lang === 'js' ? 'It goes on' : 'It stops', wrong: [lang === 'js' ? 'It stops' : 'It goes on', 'It gives 0'] })
-      M.ptr(`a[${i}]`, i + 1).role(i + 1, 'removed')
+      M.role(0, i + 1, 'removed')
       if (lang === 'js') {
         t.print('undefined')
         t.step('stop', 'No error. The answer is undefined, and the program carries on with it.', { i })
@@ -114,6 +114,16 @@ export const bounds: Algorithm = {
 }
 
 /* ───────────── Inserting shifts everything after it ───────────── */
+
+/** What the last line of each language's code prints. C's code prints nothing. */
+const SHOWN: Record<string, (xs: number[]) => string> = {
+  cpp: (xs) => String(xs.length),
+  java: (xs) => `[${xs.join(', ')}]`,
+  python: (xs) => `[${xs.join(', ')}]`,
+  js: (xs) => xs.join(' '),
+  go: (xs) => `[${xs.join(' ')}]`,
+  rust: (xs) => `[${xs.join(', ')}]`,
+}
 
 export const insert: Algorithm = {
   id: 'pl-arr-insert',
@@ -129,12 +139,13 @@ export const insert: Algorithm = {
     return { a: rarr(n, 1, 50).join(' '), at: String(rint(0, n)) }
   },
   code: {},
-  run: (inp) => {
+  run: (inp, lang) => {
     const a = list(inp, [10, 20, 30, 40], 7)
     const n = a.length
-    const at = num(inp.at, 1, 0, n)
+    const at = num(inp.at, 1, -999, 999)
+    if (at < 0 || at > n) throw new Error(`Position ${at} is not in this list. Try 0 to ${n}.`)
     return trace((t) => {
-      const A = t.array('xs', [...a, ''], { label: 'xs' })
+      const A = t.array('xs', [...a, ''], { label: 'xs', dense: true })
       const paint = (hot?: number, gap?: number) => {
         A.clear()
         for (let k = 0; k < at; k++) A.role(k, 'done')
@@ -157,6 +168,9 @@ export const insert: Algorithm = {
       t.step('put', `Position ${at} is free. Put 15 in it.`, { moved })
       paint()
       A.ptr('here', null)
+      const all = [...a.slice(0, at), 15, ...a.slice(at)]
+      const said = SHOWN[lang ?? '']?.(all)
+      if (said) t.print(said)
       t.step('after', moved ? `${items(moved)} moved for one new one. In a long list, the front is the slowest place to insert.` : 'At the end, nothing moved. Adding there is cheap.', { moved })
     })
   },
@@ -185,7 +199,7 @@ export const grow: Algorithm = {
       let blocks = 0
       const block = (label?: string) => {
         blocks++
-        return t.array(`block${blocks}`, Array.from({ length: cap }, () => ''), { label, address: { base: 1000 * blocks, size } })
+        return t.array(`block${blocks}`, Array.from({ length: cap }, () => ''), { label, dense: true, index: false, address: { base: 1000 * blocks, size } })
       }
       let A = block('xs')
       /** The free places are drawn as empty dashed ones. */
@@ -223,6 +237,7 @@ export const grow: Algorithm = {
         t.step('push', `Add ${x} in the next free place.`, vars())
       }
       paint()
+      t.print(String(n))
       t.step('after', copied ? `${items(n)} added, ${copied} copied. The bigger the list, the rarer the moves.` : `${items(n)} added, and nothing had to move yet.`, vars())
     })
   },

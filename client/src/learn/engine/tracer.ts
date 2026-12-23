@@ -198,8 +198,8 @@ export class TGrid {
   arrows: GridArrow[] = []
   id: string
   rows: Scalar[][]
-  opts: { label?: string; rowLabels?: string[]; colLabels?: string[] }
-  constructor(id: string, rows: Scalar[][], opts: { label?: string; rowLabels?: string[]; colLabels?: string[] } = {}) {
+  opts: { label?: string; rowLabels?: string[]; colLabels?: string[]; dense?: boolean }
+  constructor(id: string, rows: Scalar[][], opts: { label?: string; rowLabels?: string[]; colLabels?: string[]; dense?: boolean } = {}) {
     this.id = id
     this.rows = rows
     this.opts = opts
@@ -236,6 +236,7 @@ export class TGrid {
       roles: { ...this.roles },
       rowLabels: this.opts.rowLabels,
       colLabels: this.opts.colLabels,
+      dense: this.opts.dense,
       arrows: this.arrows.map((a) => ({ ...a, from: [...a.from] as [number, number], to: [...a.to] as [number, number] })),
     }
   }

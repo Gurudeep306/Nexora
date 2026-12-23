@@ -41,16 +41,17 @@ println!("{}", pairs.len()); // @stop
 `,
     'pl-it-ride': prog`
 let total: i32 = xs.iter() // @start
-    .filter(|x| *x % 2 == 1) // @filter
+    .filter(|x| *x % 2 == 1) // @filter,skip
     .map(|x| x * x)        // @map
     .sum();                // @reduce
 println!("{total}");       // @after
 `,
     'pl-it-lazy': prog`
-nums.iter()                // @start
-    .filter(|n| *n % 2 == 1) // @filter
+let found = nums.iter()    // @start
+    .filter(|n| *n % 2 == 1) // @filter,skip
     .map(|n| n * n)        // @map
-    .find(|s| *s > limit); // @find,none
+    .find(|s| *s > limit); // @look,find,none
+println!("{found:?}");
 `,
     'pl-it-gen': prog`
 let (mut a, mut b) = (0, 1); // @start
@@ -60,6 +61,9 @@ let fib = from_fn(move || {
     b += now;
     Some(now)              // @yield
 });
+for x in fib.take(k) {
+    println!("{x}");
+}
 // nobody asks again          @stop
 `,
   },

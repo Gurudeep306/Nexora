@@ -73,36 +73,34 @@ export const zip: Algorithm = {
   ],
   random: () => pick([{ a: 'asha ravi meena', b: '91 78 85 60' }, { a: 'tom ann bob eve', b: '5 9' }, { a: 'x y z', b: '1 2 3' }, { a: 'solo', b: '7 8 9' }]),
   code: {},
-  run: (inp) => {
+  run: (inp, lang) => {
     const typed = (typeof inp.a === 'string' ? inp.a : '').split(/[\s,]+/).filter(Boolean).slice(0, 5).map((w) => w.slice(0, 6))
     const a = typed.length ? typed : ['asha', 'ravi', 'meena']
     const b = nums(inp, 'b', [91, 78, 85, 60], 5, -99, 999)
     const n = Math.min(a.length, b.length)
+    const long = Math.max(a.length, b.length)
+    const places = Array.from({ length: long }, (_, i) => i)
     return trace((t) => {
-      const A = t.array('a', a, { label: 'names' })
-      const B = t.array('b', b, { label: 'marks' })
-      const P = t.array('pairs', [], { label: 'pairs', index: false })
+      // One grid, so the same position stands under itself; a place without an item is empty.
+      const G = t.grid('lists', [places.map((i) => a[i] ?? ''), places.map((i) => b[i] ?? '')], { rowLabels: ['names', 'marks'], colLabels: places.map(String), dense: true })
+      const P = t.array('pairs', [], { label: 'pairs', index: false, dense: true })
       t.step('start', 'Two lists that belong together. Walk them with one position.')
       for (let i = 0; i < n; i++) {
-        A.clear()
-        B.clear()
+        G.clear()
         P.clear()
         if (i === n - 1) {
-          const long = Math.max(a.length, b.length)
           t.ask({ q: `One list has ${a.length}, the other ${b.length}. How many pairs?`, answer: String(n), wrong: long > n ? [String(long), String(n - 1)] : [String(n - 1), String(n * 2)] })
         }
-        A.role(i, 'compare')
-        B.role(i, 'compare')
+        G.role(0, i, 'compare').role(1, i, 'compare')
         P.push(`${a[i]} ${b[i]}`)
         P.role(i, 'new')
+        if (lang === 'c') t.print(`${a[i]} ${b[i]}`)
         t.step('pair', `Position ${i}: ${a[i]} and ${b[i]} become one pair.`, { i })
       }
-      A.clear()
-      B.clear()
+      G.clear()
       P.clear()
-      const long = a.length > b.length ? A : B
-      const left = Math.abs(a.length - b.length)
-      for (let k = n; k < n + left; k++) long.role(k, 'dim')
+      const left = long - n
+      for (let k = n; k < long; k++) G.role(0, k, 'dim').role(1, k, 'dim')
       t.print(String(n))
       t.step('stop', left ? `One list is over, so the walk is over. ${many(left, 'item')} left out, and nobody complains.` : 'Both lists end together. Everybody has a partner.', { pairs: n })
     })
@@ -126,8 +124,8 @@ export const ride: Algorithm = {
     const n = xs.length
     const odd = xs.map((x) => x % 2 === 1)
     return trace((t) => {
-      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { label: 'the line', rowLabels: ROWS })
-      const S = t.array('total', [0], { label: 'total', index: false })
+      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { rowLabels: ROWS, dense: true })
+      const S = t.array('total', [0], { label: 'total', inline: true })
       const rest = () => {
         for (let c = 0; c < n; c++) for (let r = 0; r < 3; r++) G.role(r, c, G.rows[r][c] === '' || (r === 0 && gone[c]) ? 'dim' : null)
         S.clear()
@@ -147,7 +145,7 @@ export const ride: Algorithm = {
         } else {
           G.role(0, c, 'removed')
           gone[c] = true
-          t.step('filter', `${xs[c]} is even. For ${xs[c]}, the ride ends here.`, { x: xs[c], total })
+          t.step('skip', `${xs[c]} is even. For ${xs[c]}, the ride ends here.`, { x: xs[c], total })
         }
       }
       const map = (c: number) => {
@@ -190,6 +188,9 @@ export const ride: Algorithm = {
 
 /* ───────────── The same line, lazy and eager ───────────── */
 
+/** What is printed when no square fits. The other languages print nothing at all. */
+const NOTHING: Record<string, string> = { js: 'undefined', rust: 'None' }
+
 export const lazy: Algorithm = {
   id: 'pl-it-lazy',
   title: 'Everything, or just enough',
@@ -206,7 +207,7 @@ export const lazy: Algorithm = {
     const limit = num(inp.limit, 5, 0, 64)
     const xs = Array.from({ length: 8 }, (_, i) => i + 1)
     return trace((t) => {
-      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { label: eager ? 'eager: station by station' : 'lazy: number by number', rowLabels: ['numbers', 'odd only', 'squared'] })
+      const G = t.grid('line', [xs, xs.map(() => ''), xs.map(() => '')], { label: eager ? 'eager: station by station' : 'lazy: number by number', rowLabels: ['numbers', 'odd', 'squared'], dense: true })
       let work = 0
       let seen = 0
       const rest = () => {
@@ -236,7 +237,7 @@ export const lazy: Algorithm = {
           rest()
           if (x % 2 === 0) {
             G.role(0, x - 1, 'removed')
-            t.step('filter', `${x} is even. Take the next number.`, { work })
+            t.step('skip', `${x} is even. Take the next number.`, { work })
             continue
           }
           G.set(1, x - 1, x)
@@ -249,17 +250,17 @@ export const lazy: Algorithm = {
         if (x * x > limit) {
           const spared = eager ? 0 : 8 - x
           t.ask({ q: `${x * x} is the answer. How many numbers were never touched?`, answer: spared ? String(spared) : 'None', wrong: [spared ? 'None' : String(8 - x || 4), spared === 4 ? '3' : '4'] })
-          t.print(String(x * x))
+          t.print(lang === 'rust' ? `Some(${x * x})` : String(x * x))
           const never = 8 - x
           t.step('find', eager ? `${x * x} is above ${limit}. Found, after ${work} pieces of work. Most of them were for nothing.` : `${x * x} is above ${limit}. Stop, after ${work} pieces of work.${never ? ` ${never === 1 ? 'One number was' : `${never} numbers were`} never touched.` : ''}`, { work })
           return
         }
-        t.step('find', `${x * x} is not above ${limit}. ${eager ? 'Look at the next square.' : 'Only now, take the next number.'}`, { work })
+        t.step('look', `${x * x} is not above ${limit}. ${eager ? 'Look at the next square.' : 'Only now, take the next number.'}`, { work })
       }
       t.ask({ q: 'All 8 numbers are through. What is the answer?', answer: 'None', wrong: ['64', '49'] })
       rest()
-      t.print('none')
-      t.step('none', `None of these squares is odd and above ${limit}.`, { work })
+      if (NOTHING[lang ?? '']) t.print(NOTHING[lang ?? ''])
+      t.step('none', `None of these squares is odd and above ${limit}.${NOTHING[lang ?? ''] ? '' : ' So nothing is printed.'}`, { work })
     })
   },
 }
@@ -280,8 +281,8 @@ export const gen: Algorithm = {
     return trace((t) => {
       let a = 0
       let b = 1
-      const S = t.array('state', [a, b], { label: pauses ? 'inside the paused function: a, b' : 'what it remembers: a, b', index: false })
-      const O = t.array('taken', [], { label: 'taken by the program', index: false })
+      const S = t.array('state', [a, b], { label: pauses ? 'inside the paused function: a, b' : 'what it remembers: a, b', index: false, dense: true })
+      const O = t.array('taken', [], { label: 'taken by the program', index: false, dense: true })
       t.step('start', 'It is ready, and nothing has happened yet. It waits.', { asked: 0 })
       for (let i = 0; i < k; i++) {
         if (pauses && i) {

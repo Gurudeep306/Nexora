@@ -1,4 +1,5 @@
 import { trace } from '../../../engine/tracer'
+import type { TGrid, Tracer } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 
@@ -20,6 +21,33 @@ const words = (v: unknown, d: string[], max: number, len = 6) => {
 const bucketOf = (w: string) => w.length % M
 const why = (w: string) => `"${w}" has ${w.length} letter${w.length === 1 ? '' : 's'}${w.length >= M ? `, and ${w.length} mod ${M} is ${bucketOf(w)}` : ''}`
 
+/** The five buckets as five rows: the keys of a bucket stand side by side, and a free place is empty. */
+class Buckets {
+  keys: string[][] = Array.from({ length: M }, () => [])
+  g: TGrid
+  constructor(t: Tracer, id: string, all: string[]) {
+    const wide = Math.max(2, ...Array.from({ length: M }, (_, b) => new Set(all.filter((w) => bucketOf(w) === b)).size))
+    this.g = t.grid(id, Array.from({ length: M }, () => Array.from({ length: wide }, () => '')), { label: 'five buckets', rowLabels: Array.from({ length: M }, (_, b) => String(b)), dense: true })
+    this.clear()
+  }
+  /** Every free place is drawn dimmed. */
+  clear() {
+    this.g.clear()
+    this.g.rows.forEach((row, b) => row.forEach((v, i) => this.g.role(b, i, v === '' ? 'dim' : null)))
+  }
+  open(b: number) {
+    this.clear()
+    this.g.rows[b].forEach((_, i) => this.g.role(b, i, 'active'))
+  }
+  put(w: string, shown = w) {
+    const b = bucketOf(w)
+    let i = this.keys[b].indexOf(w)
+    if (i < 0) i = this.keys[b].push(w) - 1
+    this.g.set(b, i, shown)
+    return i
+  }
+}
+
 /* ───────────── A key goes to its bucket ───────────── */
 
 export const put: Algorithm = {
@@ -33,30 +61,27 @@ export const put: Algorithm = {
   run: (inp) => {
     const ws = words(inp.ws, ['tom', 'ravi', 'meena', 'asha', 'ravi'], 6)
     return trace((t) => {
-      const H = t.hash('m', M, { label: 'the map: 5 buckets' })
+      const H = new Buckets(t, 'm', ws)
       t.step('start', 'An empty map. Count a key’s letters: that is its bucket.')
       const seen = new Set<string>()
       ws.forEach((w, k) => {
         const b = bucketOf(w)
         const value = (k + 1) * 10
-        H.clear()
-        H.role(b, null, 'active')
+        H.open(b)
         t.step('hash', `${why(w)}. Go straight to bucket ${b}.`, { key: w, bucket: b })
         if (k === ws.length - 1) {
           const keys = new Set(ws).size
           t.ask({ q: `How many keys, once "${w}" is in?`, answer: String(keys), wrong: [String(keys === seen.size ? keys + 1 : keys - 1), String(keys + 2)] })
         }
-        const at = H.buckets[b].findIndex((c) => String(c.v).startsWith(`${w}:`))
+        const i = H.put(w, `${w}: ${value}`)
         H.clear()
-        if (at >= 0) {
-          H.set(b, at, `${w}: ${value}`)
-          H.role(b, at, 'write')
+        if (seen.has(w)) {
+          H.g.role(b, i, 'write')
           t.step('put', `"${w}" is already here. A key is kept once, so only its value changes.`, { key: w, bucket: b, keys: seen.size })
           return
         }
         seen.add(w)
-        const i = H.insert(b, `${w}: ${value}`)
-        H.role(b, i, 'new')
+        H.g.role(b, i, 'new')
         t.step('put', i ? `Another key lives here already: a collision. "${w}" goes in beside it.` : `The bucket is empty. "${w}" moves in with its value.`, { key: w, bucket: b, keys: seen.size })
       })
       H.clear()
@@ -73,16 +98,16 @@ export const setAdd: Algorithm = {
   title: 'One of each',
   blurb: 'Put everything in. What is there already stays out.',
   legend: { active: 'going in', compare: 'already there', new: 'new' },
-  inputs: [{ name: 'xs', label: 'numbers (up to 7)', type: 'array', default: '3, 1, 3, 2, 1' }],
+  inputs: [{ name: 'xs', label: 'numbers (up to 7)', type: 'array', default: '3, 1, 3, 2, 1', maxLen: 7, min: 0, max: 99 }],
   random: () => ({ xs: pick(['3, 1, 3, 2, 1', '5, 5, 5', '1, 2, 3, 4', '7, 2, 7, 2, 9, 7']) }),
   code: {},
   run: (inp) => {
     const raw = Array.isArray(inp.xs) ? inp.xs : [3, 1, 3, 2, 1]
-    const xs = raw.map(Number).filter(Number.isFinite).map((x) => Math.trunc(Math.max(-99, Math.min(99, x)))).slice(0, 7)
+    const xs = raw.map(Number).filter(Number.isFinite).map((x) => Math.trunc(Math.max(0, Math.min(99, x)))).slice(0, 7)
     if (!xs.length) xs.push(3, 1, 3, 2, 1)
     return trace((t) => {
-      const X = t.array('xs', xs, { label: 'xs', index: false })
-      const S = t.array('seen', [], { label: 'the set', index: false })
+      const X = t.array('xs', xs, { label: 'xs', index: false, dense: true })
+      const S = t.array('seen', [], { label: 'the set', index: false, dense: true })
       t.step('start', 'Some numbers, and an empty set.', { size: 0 })
       const seen: number[] = []
       const repeat = xs.findIndex((x, i) => xs.indexOf(x) < i)
@@ -124,10 +149,13 @@ export const count: Algorithm = {
   random: () => ({ word: pick(['banana', 'level', 'coffee', 'abc', 'zzz']) }),
   code: {},
   run: (inp) => {
-    const word = [...words(inp.word, ['banana'], 1, 7)[0]]
+    const typed = (typeof inp.word === 'string' ? inp.word : '').trim()
+    if (!typed) throw new Error('Type a word first.')
+    if (!/^[A-Za-z]{1,7}$/.test(typed)) throw new Error('Type one word of 1 to 7 English letters.')
+    const word = [...typed]
     return trace((t) => {
-      const W = t.array('word', word, { label: 'word', index: false })
-      const K = t.array('count', [], { label: 'count', index: false })
+      const W = t.array('word', word, { label: 'word', index: false, dense: true })
+      const K = t.array('count', [], { label: 'count', index: false, dense: true })
       t.step('start', 'No key yet. Take the letters one by one.')
       const n = new Map<string, number>()
       word.forEach((c, i) => {
@@ -173,8 +201,8 @@ export const ordered: Algorithm = {
         t.ask({ q: 'Which key will come out first?', answer: low, wrong: [...ws.filter((w) => w !== low).slice(0, 2), ...(ws.length === 1 ? ['None'] : [])] })
       }
       if (!tree) {
-        const A = t.array('keys', ws, { label: 'the keys, as they came', index: false })
-        const S = t.array('sorted', [], { label: 'sorted', index: false })
+        const A = t.array('keys', ws, { label: 'the keys, as they came', index: false, dense: true })
+        const S = t.array('sorted', [], { label: 'sorted', index: false, dense: true })
         t.step('start', lang === 'c' || lang === 'go' ? 'The map gives no order you can use. So take its keys and sort them.' : 'The map keeps the order of arrival. So sort the keys.')
         first()
         const left = ws.map((w, i) => ({ w, i })).sort((a, b) => (a.w < b.w ? -1 : 1))
@@ -185,8 +213,8 @@ export const ordered: Algorithm = {
           t.step('sort', k ? `Of those that are left, "${w}" is the smallest.` : `"${w}" is the smallest. It goes first.`)
         })
         A.clear()
-        t.print(left.map((x) => x.w).join(' '))
-        t.step('after', 'Now walk the sorted keys and look each one up. The map itself has not changed.')
+        for (const { w } of left) t.print(w)
+        t.step('after', 'Now walk the sorted keys, one on each line. The map itself has not changed.')
         return
       }
       const T = t.tree('m', { label: 'the keys', binary: true })
@@ -222,13 +250,13 @@ export const ordered: Algorithm = {
         visit(T.left(id))
         order.push(String(T.v(id)))
         T.role(id, 'active')
+        t.print(String(T.v(id)))
         t.step('walk', `Everything smaller is done. Next is "${String(T.v(id))}".`, { printed: order.length })
         T.role(id, 'done')
         visit(T.right(id))
       }
       first()
       visit(T.root)
-      t.print(order.join(' '))
       t.step('after', lang === 'rust' ? 'Left to right, the keys are sorted. A BTreeMap keeps several keys in each place, but the idea is this one.' : 'Left to right, the keys are sorted. The library also keeps the tree flat, so no path gets long.')
     })
   },
@@ -256,30 +284,31 @@ export const get: Algorithm = {
     const ws = [...new Set(words(inp.ws, ['tom', 'ravi', 'meena', 'asha'], 6))]
     const q = words(inp.q, ['asha'], 1)[0]
     return trace((t) => {
-      const H = t.hash('m', M, { label: 'the map: 5 buckets' })
-      for (const w of ws) H.insert(bucketOf(w), w)
+      const H = new Buckets(t, 'm', ws)
+      for (const w of ws) H.put(w)
+      H.clear()
       t.step('start', `Is "${q}" in this map?`)
       const b = bucketOf(q)
-      H.role(b, null, 'active')
+      H.open(b)
       t.step('hash', `First question: which bucket? ${why(q)}. The other four are never opened.`, { bucket: b })
-      const here = H.buckets[b].map((c) => String(c.v))
+      const here = H.keys[b]
       const asked = here.includes(q) ? here.indexOf(q) + 1 : here.length
       t.ask({ q: `How many keys will it compare?`, answer: String(asked), wrong: [...new Set([ws.length, asked + 1, 0])].filter((x) => x !== asked).slice(0, 2).map(String) })
-      for (let i = 0; i < H.buckets[b].length; i++) {
+      for (let i = 0; i < here.length; i++) {
         H.clear()
-        const k = String(H.buckets[b][i].v)
+        const k = here[i]
         if (k === q) {
-          H.role(b, i, 'found')
+          H.g.role(b, i, 'found')
           t.print('yes')
           t.step('equal', `Second question: is "${k}" equal to "${q}"? Yes. Found.`, { bucket: b })
           return
         }
-        H.role(b, i, 'compare')
+        H.g.role(b, i, 'compare')
         t.step('equal', `Second question: is "${k}" equal to "${q}"? No. Same bucket, another key.`, { bucket: b })
       }
       H.clear()
       t.print('no')
-      t.step('missing', `Nothing${H.buckets[b].length ? ' more' : ''} in bucket ${b}. So "${q}" is not in the map at all.`, { bucket: b })
+      t.step('missing', `Nothing${here.length ? ' more' : ''} in bucket ${b}. So "${q}" is not in the map at all.`, { bucket: b })
     })
   },
 }

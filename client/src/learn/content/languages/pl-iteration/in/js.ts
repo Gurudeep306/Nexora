@@ -21,10 +21,12 @@ const pack: LangPack = {
   animations: {
     'pl-it-next': prog`
 const it = xs.values();     // @start
-const { value, done }
-  = it.next();              // @next
-// for (const x of xs) asks
-// until done is true          @done
+while (true) {
+  const r = it.next();      // @next
+  if (r.done) break;        // @done
+  console.log(r.value);
+}
+// for (const x of xs) does the same
 `,
     'pl-it-zip': prog`
 const n = Math.min(a.length,
@@ -37,7 +39,7 @@ console.log(pairs.length);  // @stop
 `,
     'pl-it-ride': prog`
 const total = xs             // @start
-  .filter((x) => x % 2 === 1) // @filter
+  .filter((x) => x % 2 === 1) // @filter,skip
   .map((x) => x * x)         // @map
   .reduce((t, x) => t + x, 0); // @reduce
 console.log(total);          // @after
@@ -46,19 +48,24 @@ console.log(total);          // @after
 const mode = "{=mode}";    // @start
 const it = mode === "eager"
   ? nums : nums.values();
-it.filter((n) => n % 2 === 1) // @filter
+const s = it
+  .filter((n) => n % 2 === 1) // @filter,skip
   .map((n) => n * n)         // @map
-  .find((s) => s > limit);   // @find,none
+  .find((s) => s > limit);   // @look,find,none
+console.log(s);
 `,
     'pl-it-gen': prog`
 function* fib() {
-  let [a, b] = [0, 1];     // @start
+  let [a, b] = [0, 1];
   while (true) {
     yield a;               // @yield
     [a, b] = [b, a + b];   // @resume
   }
 }
-// the program stops asking   @stop
+const it = fib();          // @start
+for (let i = 0; i < k; i++)
+  console.log(it.next().value);
+// nobody asks again          @stop
 `,
   },
   syntax: {

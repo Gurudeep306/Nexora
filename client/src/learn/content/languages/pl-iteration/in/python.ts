@@ -8,9 +8,13 @@ const pack: LangPack = {
   animations: {
     'pl-it-next': prog`
 it = iter(xs)            # @start
-x = next(it)             # @next
-# for x in xs does the same,
-# until StopIteration      @done
+try:
+    while True:
+        x = next(it)     # @next
+        print(x)
+except StopIteration:    # @done
+    pass
+# for x in xs: does the same
 `,
     'pl-it-zip': prog`
 pairs = []                      # @start
@@ -22,25 +26,31 @@ print(len(pairs))               # @stop
 total = sum(        # @start,reduce
     x * x           # @map
     for x in xs
-    if x % 2 == 1   # @filter
+    if x % 2 == 1   # @filter,skip
 )
 print(total)        # @after
 `,
     'pl-it-lazy': prog`
 nums = range(1, 9)      # @start
 odd = (n for n in nums
-       if n % 2 == 1)    # @filter
+       if n % 2 == 1)   # @filter,skip
 sq = (n * n for n in odd)  # @map
-next(s for s in sq
-     if s > limit)       # @find,none
+for s in sq:            # @none
+    if s > limit:       # @look
+        print(s)        # @find
+        break
 `,
     'pl-it-gen': prog`
 def fib():
-    a, b = 0, 1          # @start
+    a, b = 0, 1
     while True:
         yield a          # @yield
         a, b = b, a + b  # @resume
-# the program stops asking @stop
+
+it = fib()               # @start
+for _ in range(k):
+    print(next(it))
+# nobody asks again        @stop
 `,
   },
   syntax: {

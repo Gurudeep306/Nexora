@@ -42,7 +42,7 @@ std::cout << n;         // @stop
 `,
     'pl-it-ride': prog`
 auto line = xs          // @start
-    | views::filter(odd)    // @filter
+    | views::filter(odd)    // @filter,skip
     | views::transform(sq); // @map
 int total = 0;
 for (int s : line)
@@ -51,10 +51,13 @@ std::cout << total;     // @after
 `,
     'pl-it-lazy': prog`
 auto line = nums        // @start
-    | views::filter(odd)    // @filter
+    | views::filter(odd)    // @filter,skip
     | views::transform(sq); // @map
-for (int s : line)
-    if (s > limit) break; // @find,none
+for (int s : line)      // @none
+    if (s > limit) {    // @look
+        std::cout << s; // @find
+        break;
+    }
 `,
     'pl-it-gen': prog`
 auto next = [a = 0L,
@@ -64,6 +67,8 @@ auto next = [a = 0L,
     b += now;
     return now;         // @yield
 };
+for (int i = 0; i < k; i++)
+    std::cout << next() << "\n";
 // nobody calls it again   @stop
 `,
   },

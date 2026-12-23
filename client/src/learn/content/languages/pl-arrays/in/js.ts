@@ -17,7 +17,7 @@ console.log(a[i]);           // @ask,read,stop
     'pl-arr-insert': prog`
 // xs: the list in the picture   @start
 xs.splice(at, 0, 15);        // @shift,put
-console.log(xs);             // @after
+console.log(xs.join(" "));   // @after
 `,
     'pl-arr-grow': prog`
 const xs = [];               // @start

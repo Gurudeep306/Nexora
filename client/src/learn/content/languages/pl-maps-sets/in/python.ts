@@ -26,8 +26,9 @@ for c in word:
 `,
     'pl-map-tree': prog`
 # marks: name → mark   @start
-for name in sorted(marks):    # @sort
-    print(name, marks[name])  # @after
+names = sorted(marks)  # @sort
+for name in names:     # @after
+    print(name)
 `,
     'pl-map-get': prog`
 # hash(key) → bucket    @start,hash

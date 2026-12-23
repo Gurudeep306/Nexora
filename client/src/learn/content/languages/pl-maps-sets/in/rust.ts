@@ -41,8 +41,8 @@ for c in word.chars() {
     'pl-map-tree': prog`
 let mut m = BTreeMap::new(); // @start
 m.insert(name, mark);        // @put
-for (k, v) in &m {
-    println!("{k} {v}");     // @walk
+for name in m.keys() {
+    println!("{name}");      // @walk
 }
 // a to z, without a sort       @after
 `,
