@@ -188,7 +188,6 @@ export const names: Algorithm = {
         const a = t.array(step, [...text].map((c) => (c === ' ' ? '␣' : c)), { label: 'The name, letter by letter', dense: true, index: false })
         ;[...text].forEach((_c, i) => (bad === -1 ? a.role(i, 'found') : i < bad ? a.role(i, 'done') : null))
         if (bad >= 0) a.role(bad, 'removed')
-        if (bad === -2) a.opts.label = 'A word the language keeps for itself'
         t.step(step, note)
         t.drop(a)
       }
@@ -196,7 +195,9 @@ export const names: Algorithm = {
       t.ask({ q: 'Can a name be 2nd_score?', answer: 'No', wrong: ['Yes', 'Only in capitals'] })
       show('digit', '2nd_score', 0, 'A name can\'t start with a digit: it looks like a number.')
       show('space', 'best score', 4, 'A space ends the name. The computer sees two words.')
-      show('kept', 'return', -2, 'Some words belong to the language, such as return, if and for.')
+      // The whole word is refused, not one letter of it: a single box.
+      t.array('kept', ['return'], { label: 'A word the language keeps for itself', index: false }).role(0, 'removed')
+      t.step('kept', 'Some words belong to the language, such as return, if and for.')
     }),
 }
 

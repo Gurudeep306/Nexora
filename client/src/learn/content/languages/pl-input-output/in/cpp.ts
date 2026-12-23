@@ -6,8 +6,8 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-io-streams': prog`
-std::string name;   // @start
-std::getline(std::cin, name);   // @read
+std::string name;
+std::getline(std::cin, name);   // @start,read
 std::cout << "Hello, "   // @write
   << name << "!\n";   // @write
 `,

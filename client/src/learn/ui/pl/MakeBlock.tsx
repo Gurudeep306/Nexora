@@ -66,9 +66,9 @@ export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(to
       const v = await judge(b, code, lang)
       setState({ at: 'done', ...v })
       if (v.all || !isDone(items[item])) mark(item, v.all ? 'correct' : 'wrong')
-      if (v.all) onPass?.(code)
       // Running the program they were given is a look, not a try.
       if (v.all || code !== m.starter) answered('make', b.id, v.all, { pick: v.reply.compileError ? 'compile' : slipOf(b, lang, v.reply)?.id })
+      if (v.all) onPass?.(code)
     } catch (e) {
       setState({ at: 'failed', message: (e as Error).message })
     }

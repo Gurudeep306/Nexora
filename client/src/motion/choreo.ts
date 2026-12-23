@@ -198,7 +198,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       const taken0 = (incoming.get(w.to) ?? []).some((x) => x !== w && ahead(x))
       const k = same.indexOf(w)
       const shift = same.length > 1 || taken0 ? (k - (same.length - 1) / 2) * 14 + (taken0 ? 14 : 0) : 0
-      const ports = portsOf(rb, shift).filter((p) => (leftRef ? p.side !== 'left' : p.side !== 'right'))
+      // A named cell of an object has its name under it: never come in from below.
+      const named = !!bb.caption && !!bb.group?.startsWith('o:')
+      const ports = portsOf(rb, shift).filter((p) => (leftRef ? p.side !== 'left' : p.side !== 'right') && !(p.side === 'bottom' && named))
       // Leave through the right edge by default; through the top or bottom of the
       // reference compartment when the target is behind (a reversed link curls back).
       const vx = cell.x + cell.w - 13
