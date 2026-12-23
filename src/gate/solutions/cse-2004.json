@@ -560,10 +560,11 @@
           "reason": "(iv) is valid; Q t R r has no adjacent non-terminals."
         }
       ],
+      "verification": "Rule (ii) is the canonical E → E + E shape, which is the model operator-grammar production.",
+      "shortcut": "Read only the right sides. Two capitals side by side: (i). Empty: (iii). In (ii) and (iv) a small letter stands between the capitals. So (B).\n\n- **Works when:** the question says “operator grammar”.\n- **Fails when:** it says “operator precedence grammar”. `E → E + E | n` passes this test, but `+` before `+` gets two relations.",
       "pitfalls": [
         "Forgetting the ε rule, or treating a trailing terminal (r in iv) as a problem."
-      ],
-      "verification": "Rule (ii) is the canonical E → E + E shape, which is the model operator-grammar production."
+      ]
     },
     "cse-2004-cs-9": {
       "approach": "Each module is compiled separately, so a call into another file leaves an unresolved external symbol in the object file; the linker resolves it when combining the object files.",

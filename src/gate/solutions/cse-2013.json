@@ -1103,10 +1103,11 @@
           "reason": "$2n$ exceeds even the $2n-1$ bound for grammars with such productions."
         }
       ],
+      "verification": "With $S \\to Sa \\mid aa$, the string $a^n$ ($n \\ge 2$) needs one reduction $aa \\to S$ and then $n-2$ reductions $Sa \\to S$: total $1 + (n-2) = n-1$, matching the bound.",
+      "shortcut": "Try it with 3 tokens. `S → S a | a a` reads `a a a` with 2 reductions. The options give 1.5, **2**, 5 and 6, and more than 2 is impossible because each reduction removes a symbol.\n\n- **Works when:** the options are formulas in $n$ and a small case is easy.\n- **Fails when:** you test only $n = 2$. Then $n/2$ and $n - 1$ both give 1.",
       "pitfalls": [
         "Counting the reductions $A \\to a$ for each token — the question rules them out."
-      ],
-      "verification": "With $S \\to Sa \\mid aa$, the string $a^n$ ($n \\ge 2$) needs one reduction $aa \\to S$ and then $n-2$ reductions $Sa \\to S$: total $1 + (n-2) = n-1$, matching the bound."
+      ]
     },
     "cse-2013-cs-10": {
       "approach": "Priority grows with waiting time; the running process stops waiting, so at each T-boundary the longest-waiting process is picked — this rotates through processes like round-robin with quantum T.",

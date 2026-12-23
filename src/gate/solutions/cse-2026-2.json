@@ -4911,7 +4911,7 @@
           "reason": "Exactly $I_0, I_2, I_3, I_6, I_9$ have a complete item next to a shift on a terminal."
         }
       ],
-      "shortcut": "Each of $A \\to aA \\mid \\epsilon$ and $C \\to cC \\mid \\epsilon$ gives two conflicting states (the one where the non-terminal is first expected, and the one after shifting its terminal, which re-closes over the $\\epsilon$-item): $2 + 2 = 4$. $B \\to bB \\mid b$ gives one more (after shifting $b$, both $B \\to b\\cdot$ and $B \\to \\cdot b\\ldots$ are present): $4 + 1 = 5$.",
+      "shortcut": "Each of `A → aA | ε` and `C → cC | ε` clashes in two sets: where the variable is first awaited, and after its token. That is 4. In `B → bB | b` one right side begins the other: 1 more, after b. **5**.\n\n- **Works when:** the table is LR(0), and each ε-rule stands beside a rule that starts with a token.\n- **Fails when:** the table is SLR(1). It reduces only on FOLLOW, and this grammar then has no conflict.",
       "pitfalls": [
         "Counting conflicts per ACTION-table cell instead of per state. The options are small numbers, and the standard count is per state: one state = one conflict.",
         "Using FOLLOW sets (that is SLR(1)); in LR(0) a reduce item reduces on every terminal, so FOLLOW does not remove anything.",

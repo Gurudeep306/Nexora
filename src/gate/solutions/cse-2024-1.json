@@ -2796,7 +2796,7 @@
           "reason": "Bottom-up: LR parsing is shift-reduce parsing driven by an LR table (reverse rightmost derivation)."
         }
       ],
-      "shortcut": "Second letter tells the derivation: L**L** = leftmost (top-down), L**R** = rightmost in reverse (bottom-up); shift-reduce is the umbrella name for the LR family.",
+      "shortcut": "Read the letter before the bracket. LL ends in L: leftmost, top-down. LR ends in R: bottom-up. Then the two words: shift-**reduce** goes up from the tokens, **predictive** guesses a rule from the top. So (A) and (D).\n\n- **Works when:** the name ends in LL or LR, or contains reduce or predict.\n- **Fails when:** the name says neither. Operator precedence is bottom-up, recursive descent is top-down.",
       "pitfalls": [
         "Treating \"predictive\" as a bottom-up term because it uses a parsing table — LR parsers use tables too, but predictive parsers are top-down."
       ],

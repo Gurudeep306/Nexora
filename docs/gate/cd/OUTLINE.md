@@ -25,7 +25,7 @@ problem category. `content/gate-notes/_checks/cd/outline_pyq_assignment.py` fail
 | 2 | Lexical analysis | `02-lexical-analysis` | Part A | 2 | 8 | 9 | 3 |
 | 3 | Grammars a parser can use | `03-grammars-for-parsing` | Part B | 4 | 16 | 27 | 8 |
 | 4 | Top-down parsing | `04-top-down-parsing` | Part C | 4 | 12 | 29 | 8 |
-| 5 | Bottom-up parsing | `05-bottom-up-parsing` | Part D | 4 | 12 | 15 | 8 |
+| 5 | Bottom-up parsing | `05-bottom-up-parsing` | Part D | 4 | 13 | 15 | 8 |
 | 6 | SLR, LALR and CLR | `06-lr-parsers` | Part E | 3 | 10 | 14 | 4 |
 | 7 | Syntax-directed translation | `07-syntax-directed-translation` | Part F | 4 | 12 | 25 | 10 |
 | 8 | Intermediate code | `08-intermediate-code` | Part G | 4 | 12 | 14 | 5 |
@@ -35,7 +35,7 @@ problem category. `content/gate-notes/_checks/cd/outline_pyq_assignment.py` fail
 | 12 | Data-flow analysis | `12-data-flow-analysis` | Part J | 3 | 9 | 6 | 5 |
 | 13 | Registers and code generation | `13-registers` | Part J | 2 | 6 | 8 | 1 |
 | 14 | Revision | `14-revision` | Part K | 2 | 3 | 0 | 0 |
-| | **Total** | | | **43** | **132** | **214** | **69** |
+| | **Total** | | | **43** | **133** | **214** | **69** |
 
 ## Chapter 1: The compiler, end to end
 
@@ -309,6 +309,7 @@ problem category. `content/gate-notes/_checks/cd/outline_pyq_assignment.py` fail
 |---|---|---|
 | Is this an operator grammar? | Each right side is scanned for two variables that touch, or nothing at all | `cse-2004-cs-8` |
 | Parse with the relations | Between neighbouring terminals the relation appears; the first ⋗ closes the handle back to the last ⋖ | — |
+| Fill the relation table | LEADING and TRAILING first, then one pair of neighbours at a time puts its sign into the table; a cell with two signs is the end of the method | — |
 
 ## Chapter 6: SLR, LALR and CLR
 

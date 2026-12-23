@@ -4281,11 +4281,12 @@
         "number": 8,
         "matchesKey": true
       },
+      "verification": "Seven S-productions, each once with the dot at the start, plus the kernel item S → <•S> = 8.",
+      "shortcut": "Only `S → < S >` moves over `<`, and S stands behind its dot. So the size is 1 + the 7 rules of S = **8**. The second `<` gives the same set again.\n\n- **Works when:** S is the only variable behind a moved dot, and one item moves.\n- **Fails when:** several items move. GOTO(I₀, S) has 4 moved items and 7 from the closure: 11.",
       "pitfalls": [
         "Including S′ → •S — it is in I0 only, not in the GOTO sets.",
         "Forgetting S → •<S> itself in the closure."
-      ],
-      "verification": "Seven S-productions, each once with the dot at the start, plus the kernel item S → <•S> = 8."
+      ]
     },
     "cse-2021-2-cs-52": {
       "approach": "Concept tested: **a function defined by conditions**. Each condition fills a region of the map; fill them all, notice the cells no condition reaches, and minimise with those cells as don't-cares.",

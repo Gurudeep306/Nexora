@@ -1175,10 +1175,11 @@
           "reason": "False. The stack always holds a viable prefix, even the empty one at the start."
         }
       ],
+      "verification": "This matches the definition used for LR parsing: the set of viable prefixes is a regular language recognised by the LR(0) automaton, and the parser stack always spells a string in that set. The official GATE key is C.",
+      "shortcut": "Run the smallest grammar, `S → a`. The stack is ε, then `a`, then `S`. Each is a viable prefix, from the bottom to the top, so (A), (B) and (D) fall. (C) is left.\n\n- **Works when:** a statement must hold at every moment: one small run can strike it.\n- **Fails when:** you take any beginning of the **input** for a viable prefix. With `S → A b`, `A → a` the string `a b` is never on the stack.",
       "pitfalls": [
         "Reading \"viable prefix\" as a symbol position on the stack. It is a property of the whole stack string read from the bottom."
-      ],
-      "verification": "This matches the definition used for LR parsing: the set of viable prefixes is a regular language recognised by the LR(0) automaton, and the parser stack always spells a string in that set. The official GATE key is C."
+      ]
     },
     "cse-2015-1-cs-14": {
       "approach": "Concept tested: **the equivalent forms of the biconditional**. $p \\leftrightarrow q$ is true exactly when $p$ and $q$ agree; the option true when they differ is XOR, its negation.",
