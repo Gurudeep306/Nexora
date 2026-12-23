@@ -199,7 +199,7 @@ export const cheatsheet: Page = {
     },
     {
       t: 'md',
-      md: '**Pattern practice.** Prefix sums, two pointers and sliding windows each get their own chapter in Level 2. Until those chapters are published, their array lessons are folded below, and their problems are in the list.',
+      md: '**Pattern practice.** Prefix sums, two pointers and sliding windows each have their own chapter in Level 2: [Prefix sums](/courses/dsa/prefix-sums), [Two pointers](/courses/dsa/two-pointers) and [Sliding window](/courses/dsa/sliding-window). Learn them there. The short array versions are folded below for review, and their problems stay in this list.',
     },
     fold('Prefix sums', prefixSums),
     fold('Prefix sums with a hash map', prefixHashing),
