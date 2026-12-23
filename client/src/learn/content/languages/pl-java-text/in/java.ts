@@ -133,7 +133,7 @@ while (m.find()) {          // @find
   },
   arrange: {
     spaced: arrange(['var sb = new StringBuilder();', 'for (char c : word.toCharArray()) {', "    if ({{!sb.isEmpty()|sb.isEmpty()}}) sb.append('-');", '    sb.{{append(c)|insert(0, c)}};', '}', 'System.out.println(sb);'], 't-e-a\n', { first: 'String word = "tea";' }),
-    pin: arrange(['String shape = "{{[A-Z][A-Z]|[a-z][a-z]}}\\\\d{4}";', 'if ({{code.matches(shape)|code.equals(shape)}}) {', '    System.out.println("ok");', '}'], 'ok\n', { first: 'String code = "KA1234";' }),
+    pin: arrange(['String shape = "{{[A-Z][A-Z]|[a-z][a-z]}}\\\\d{4}";', 'boolean fits = {{code.matches(shape)|code.equals(shape)}};', 'System.out.println(fits ? "ok" : "no");'], 'ok\n', { first: 'String code = "KA1234";' }),
   },
   makes: {
     quit: {

@@ -174,7 +174,7 @@ export const part: Algorithm = {
     return trace((t) => {
       const A = t.array('xs', [10, 20, 30, 40, 50], { label: 'xs' })
       t.step('start', 'Five items.')
-      A.range([{ from, to: to - 1, label: 'part' }])
+      A.range([{ from, to: to - 1, role: 'window', label: 'part' }])
       t.step('cut', `part shows positions ${from} to ${to - 1}. Position ${to} is left out, as always in Java.`)
       A.set(from, 99)
       A.role(from, 'active')
