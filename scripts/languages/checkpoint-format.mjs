@@ -15,7 +15,7 @@ const GO_PACKAGES = ['bufio', 'cmp', 'errors', 'fmt', 'maps', 'math', 'os', 'sli
 /** A question shows only the lines that matter; this is the complete program around them. */
 export const FRAME = {
   c: (top, code) => `#include <math.h>\n#include <stdbool.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n${top}int main(void) {\n${indent(code, '    ')}\n    return 0;\n}\n`,
-  cpp: (top, code) => `#include <algorithm>\n#include <fstream>\n#include <functional>\n#include <iomanip>\n#include <iostream>\n#include <map>\n#include <numeric>\n#include <set>\n#include <string>\n#include <unordered_map>\n#include <unordered_set>\n#include <vector>\n\n${top}int main() {\n${indent(code, '    ')}\n}\n`,
+  cpp: (top, code) => `#include <algorithm>\n#include <fstream>\n#include <functional>\n#include <iomanip>\n#include <iostream>\n#include <map>\n#include <numeric>\n#include <set>\n#include <stdexcept>\n#include <string>\n#include <unordered_map>\n#include <unordered_set>\n#include <vector>\n\n${top}int main() {\n${indent(code, '    ')}\n}\n`,
   java: (top, code) => `import java.io.*;\nimport java.nio.file.*;\nimport java.util.*;\nimport java.util.function.*;\nimport java.util.stream.*;\n\npublic class Main {\n${indent(top, '    ')}    public static void main(String[] args) throws IOException {\n${indent(code, '        ')}\n    }\n}\n`,
   python: (top, code) => {
     const all = top + code
