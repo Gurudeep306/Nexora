@@ -95,7 +95,7 @@ export const questions: Question[] = [
     difficulty: 'medium',
     title: 'Ranking students',
     prompt: 'Two lists hold names and marks in the same order. Put the steps in order to print a ranked list, best mark first, numbered from 1.',
-    items: ['Pair each name with its mark (zip)', 'Sort the pairs by mark, largest first', 'Go through the pairs with a counter starting at 1 (enumerate)', 'Print the counter, the name and the mark'],
+    items: ['Pair names and marks', 'Sort by mark, best first', 'Number them from 1', 'Print each line'],
     explain: 'Pair first, so each name travels with its mark through the sort; number them while printing, so the ranks follow the sorted order.',
   },
   /* ── Filter, map, reduce ── */
