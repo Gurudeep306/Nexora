@@ -641,7 +641,7 @@ const array: Builder = (s, f, m, width) => {
     // Memory-style column: index (address) on the left, pointers on the right.
     const out: Placed[] = []
     order.forEach((id, i) => {
-      if (id && f.blocks[id]) out.push({ id, x: pad + 44, y: pad + i * (h + 6), w, h, tagSide: 'right', enter: [-16, 0], capLeft: true })
+      if (id && f.blocks[id]) out.push({ id, x: pad + 44, y: pad + i * (h + 6), w, h, tagSide: s.tight ? 'top' : 'right', enter: [-16, 0], capLeft: true })
     })
     const th = 2 * pad + order.length * (h + 6) - 6
     return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 44, y: 0, w: w + 2 * pad, h: th }], w: 44 + w + 2 * pad + (s.tight ? 0 : 80), h: th }
