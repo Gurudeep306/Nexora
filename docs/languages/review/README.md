@@ -11,6 +11,14 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d` |
 | [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8` |
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
+| [08.md](08.md) | modules and testing: **not finished**, no verdict yet | launch branch, `c0242293` |
+
+**Paused by the owner on 2026-12-23.** What comes next, in this order:
+
+1. Finish [08.md](08.md) and send it to the part 8 thread.
+2. First look at the checkpoints (part 23, on the launch branch) and the practice sets (part 24, PR 769).
+3. Part 4 again, line 11 only, when its pictures reach the text floor. Parts 5 and 6 again when their fixes are in.
+4. `first-screen.cjs` once more on part 3 (PR 771) and part 7 (PR 774) after they are merged, because the player's layout changed in `f28ff06b`.
 
 ## Where it stands (2026-12-23)
 
