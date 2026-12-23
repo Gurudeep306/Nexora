@@ -33,8 +33,8 @@ const numbers: Page = {
       title: 'Move it: numbers',
       task: 'The first line has two numbers: print the whole part of their division, then the exact result with one digit after the point. The second line has an hour and a shift: print the new hour, 0 to 23.',
       tests: [
-        { input: '7 2\n1 -2\n', output: 'each 3\nexact 3.5\nclock 23\n' },
-        { input: '8 5\n22 5\n', output: 'each 1\nexact 1.6\nclock 3\n' },
+        { input: '7 2\n1 -26\n', output: 'each 3\nexact 3.5\nclock 23\n' },
+        { input: '8 5\n22 29\n', output: 'each 1\nexact 1.6\nclock 3\n' },
         { input: '6 3\n5 -5\n', output: 'each 2\nexact 2.0\nclock 0\n' },
       ],
       hints: ['Look at the table above: what does `/` give in the new language?', 'For the clock: is the rest below 0 there? Then add 24 and take the rest again.', 'One digit after the point is a matter of printing.'],

@@ -40,6 +40,7 @@ const slips: PackSlips = {
     all: swap(right.top, ['    names.truncate(TOP);\n', ''], ['const TOP: usize = 3;\n\n', '']),
   },
   ignore: {
+    late: swap(right.ignore, ['.filter(|word| !ignored.contains(word))', ''], ['names.truncate(TOP);\n', 'names.truncate(TOP);\n    names.retain(|word| !ignored.contains(word));\n']),
     gone: swap(right.ignore, ['            words += 1;', '            if ignored.contains(&word) {\n                continue;\n            }\n            words += 1;']),
     titled: swap(right.ignore, ['&lines.remove(0)', '&lines[0]'], ['let mut lines:', 'let lines:']),
   },
@@ -64,6 +65,7 @@ const slips: PackSlips = {
     floor: swap(right.coins, ['        if next == \'o\' {\n            coins += 1;\n        }', '        coins += 1;']),
   },
   door: {
+    once: swap(right.door, ['            has_key = true;\n        }\n', "            has_key = true;\n        }\n        if next == 'D' {\n            has_key = false;\n        }\n"]),
     open: swap(right.door, ['return has_key;', 'return true;']),
     wall: swap(right.door, ['return has_key;', 'return false;']),
   },

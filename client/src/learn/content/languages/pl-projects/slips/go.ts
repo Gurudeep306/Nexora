@@ -40,6 +40,7 @@ const slips: PackSlips = {
     all: swap(right.top, ['names[:min(top, len(names))]', 'names']),
   },
   ignore: {
+    late: swap(right.ignore, ['\t\tif !ignored[word] {\n\t\t\tnames = append(names, word)\n\t\t}\n', '\t\tnames = append(names, word)\n'], ['\treturn names[:min(top, len(names))]\n', '\tleft := []string{}\n\tfor _, word := range names[:min(top, len(names))] {\n\t\tif !ignored[word] {\n\t\t\tleft = append(left, word)\n\t\t}\n\t}\n\treturn left\n']),
     gone: swap(right.ignore, ['\t\t\twords++', '\t\t\tif ignored[word] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\twords++']),
     titled: swap(right.ignore, ['\tfor in.Scan() {', '\tlines++\n\tfor word := range ignored {\n\t\twords++\n\t\tcounts[word]++\n\t}\n\tfor in.Scan() {']),
   },
@@ -64,6 +65,7 @@ const slips: PackSlips = {
     floor: swap(right.coins, ['\t\tif grid[r][c] == \'o\' {\n\t\t\tcoins++\n\t\t}', '\t\tcoins++']),
   },
   door: {
+    once: swap(right.door, ['\t\t\thasKey = true\n\t\t}\n', "\t\t\thasKey = true\n\t\t}\n\t\tif grid[r][c] == 'D' {\n\t\t\thasKey = false\n\t\t}\n"]),
     open: swap(right.door, ['return hasKey', 'return true']),
     wall: swap(right.door, ['return hasKey', 'return false']),
   },

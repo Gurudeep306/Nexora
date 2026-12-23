@@ -40,6 +40,7 @@ const slips: PackSlips = {
     all: swap(right.top, ['names.slice(0, TOP)', 'names']),
   },
   ignore: {
+    late: swap(right.ignore, ['.filter((word) => !ignored.includes(word))', ''], ['names.slice(0, TOP)', 'names.slice(0, TOP).filter((word) => !ignored.includes(word))']),
     gone: swap(right.ignore, ['    words++', '    if (ignored.includes(word)) continue\n    words++']),
     titled: swap(right.ignore, ['lines.shift()', 'lines[0]']),
   },
@@ -48,6 +49,7 @@ const slips: PackSlips = {
     zero: swap(right.where, ['.add(i + 1)', '.add(i)']),
   },
   lengths: {
+    astext: swap(right.lengths, ['.sort((a, b) => a - b)', '.sort()']),
     different: swap(right.lengths, ['    lengths.set(', '    if (counts.get(word) === 1) lengths.set(']),
     gaps: swap(right.lengths, ['of [...lengths.keys()].sort((a, b) => a - b)', 'of Array.from({ length: Math.max(...lengths.keys()) }, (_, i) => i + 1)'], ['lengths.get(length)))', 'lengths.get(length) ?? 0))']),
   },
@@ -64,6 +66,7 @@ const slips: PackSlips = {
     floor: swap(right.coins, ["  if (grid[r][c] === 'o') coins++", '  coins++']),
   },
   door: {
+    once: swap(right.door, ["if (grid[r][c] === 'k') hasKey = true\n", "if (grid[r][c] === 'k') hasKey = true\n  if (grid[r][c] === 'D') hasKey = false\n"]),
     open: swap(right.door, ['return hasKey', 'return true']),
     wall: swap(right.door, ['return hasKey', 'return false']),
   },

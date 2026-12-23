@@ -40,6 +40,7 @@ const slips: PackSlips = {
     all: swap(right.top, ['ranked[:TOP]', 'ranked']),
   },
   ignore: {
+    late: swap(right.ignore, ['[word for word in counts if word not in ignored]', 'list(counts)'], ['return ranked[:TOP]', 'return [word for word in ranked[:TOP] if word not in ignored]']),
     gone: swap(right.ignore, ['        counts[word] = counts.get(word, 0) + 1', '        if word not in ignored:\n            counts[word] = counts.get(word, 0) + 1']),
     titled: swap(right.ignore, ['lines.pop(0)', 'lines[0]']),
   },
@@ -64,6 +65,7 @@ const slips: PackSlips = {
     floor: swap(right.coins, ['    if grid[r][c] == "o":\n        coins += 1', '    coins += 1']),
   },
   door: {
+    once: swap(right.door, ['        has_key = True\n', '        has_key = True\n    if grid[r][c] == "D":\n        has_key = False\n']),
     open: swap(right.door, ['return has_key', 'return True']),
     wall: swap(right.door, ['return has_key', 'return False']),
   },

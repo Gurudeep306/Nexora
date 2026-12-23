@@ -40,6 +40,7 @@ const slips: PackSlips = {
     all: swap(right.top, ['    if (names.size() > TOP) names.resize(TOP);\n', ''], ['const size_t TOP = 3;\n', '']),
   },
   ignore: {
+    late: swap(right.ignore, ['if (!ignored.count(word)) names', 'names'], ['names.resize(TOP);\n', 'names.resize(TOP);\n    std::erase_if(names, [&](const auto& word) { return ignored.count(word) > 0; });\n']),
     gone: swap(right.ignore, ['            words++;', '            if (ignored.count(word)) continue;\n            words++;']),
     titled: swap(right.ignore, ['    const std::set<std::string> ignored(first.begin(), first.end());', '    const std::set<std::string> ignored(first.begin(), first.end());\n    lines++;\n    for (const std::string& word : first) {\n        words++;\n        counts[word]++;\n    }']),
   },
@@ -64,6 +65,7 @@ const slips: PackSlips = {
     floor: swap(right.coins, ["        if (grid[r][c] == 'o') coins++;", '        coins++;']),
   },
   door: {
+    once: swap(right.door, ["if (grid[r][c] == 'k') has_key = true;\n", "if (grid[r][c] == 'k') has_key = true;\n        if (grid[r][c] == 'D') has_key = false;\n"]),
     open: swap(right.door, ['return has_key', 'return true || has_key']),
     wall: swap(right.door, ['return has_key', 'return false && has_key']),
   },

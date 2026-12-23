@@ -40,6 +40,7 @@ const slips: PackSlips = {
     all: swap(right.top, ['n < TOP && n < size', 'n < size'], ['#define TOP 3\n', '']),
   },
   ignore: {
+    late: swap(right.ignore, ['    for (int i = 0; i < ignored_count; i++) {\n        int at = find(different, size, ignored[i]);\n        if (at < size) counts[at] = 0; // never one of the most used\n    }\n', ''], ['        printf("%s %d\\n", different[best], counts[best]);', '        if (find(ignored, ignored_count, different[best]) == ignored_count) printf("%s %d\\n", different[best], counts[best]);']),
     gone: swap(right.ignore, ['            words++;\n', '            if (find(ignored, ignored_count, word) < ignored_count) continue;\n            words++;\n']),
     titled: swap(right.ignore, ['fgets(line, sizeof line, stdin);\n    for', 'fgets(line, sizeof line, stdin);\n    lines++;\n    for'], ['        strcpy(ignored[ignored_count++], word);', '        strcpy(ignored[ignored_count++], word);\n        strcpy(different[size], word);\n        counts[size++] = 1;\n        words++;']),
   },
@@ -64,6 +65,7 @@ const slips: PackSlips = {
     floor: swap(right.coins, ["        if (grid[r][c] == 'o') coins++;", '        coins++;']),
   },
   door: {
+    once: swap(right.door, ["if (grid[r][c] == 'k') has_key = true;\n", "if (grid[r][c] == 'k') has_key = true;\n        if (grid[r][c] == 'D') has_key = false;\n"]),
     open: swap(right.door, ['return has_key', 'return true || has_key']),
     wall: swap(right.door, ['return has_key', 'return false && has_key']),
   },

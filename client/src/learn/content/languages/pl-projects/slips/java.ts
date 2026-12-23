@@ -40,6 +40,7 @@ const slips: PackSlips = {
     all: swap(right.top, ['names.subList(0, Math.min(TOP, names.size()))', 'names']),
   },
   ignore: {
+    late: swap(right.ignore, ['        names.removeAll(ignored);\n', ''], ['        return names.subList(0, Math.min(TOP, names.size()));', '        List<String> best = new ArrayList<>(names.subList(0, Math.min(TOP, names.size())));\n        best.removeAll(ignored);\n        return best;']),
     gone: swap(right.ignore, ['                words++;', '                if (ignored.contains(word)) continue;\n                words++;']),
     titled: swap(right.ignore, ['        while (in.hasNextLine())', '        lines++;\n        for (String word : ignored) {\n            words++;\n            counts.merge(word, 1, Integer::sum);\n        }\n        while (in.hasNextLine())']),
   },
@@ -64,6 +65,7 @@ const slips: PackSlips = {
     floor: swap(right.coins, ["            if (grid[r][c] == 'o') coins++;", '            coins++;']),
   },
   door: {
+    once: swap(right.door, ["if (grid[r][c] == 'k') hasKey = true;\n", "if (grid[r][c] == 'k') hasKey = true;\n            if (grid[r][c] == 'D') hasKey = false;\n"]),
     open: swap(right.door, ['return hasKey', 'return true']),
     wall: swap(right.door, ['return hasKey', 'return false']),
   },
