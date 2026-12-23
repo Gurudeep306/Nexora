@@ -120,7 +120,7 @@ function grid(c: Ctx, s: Extract<TStructure, { kind: 'grid' }>): MStructure {
     // Settled dependencies stay as quiet arrows; only the ones in play keep their words.
     c.links[id] = { id, from, to, directed: true, label: t === 'base' || t === 'muted' ? undefined : a.label, tone: t }
   })
-  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, dense: s.dense, regions: [], spaced: c.spaced.has(s.id) }
+  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, dense: s.dense, tight: s.dense, regions: [], spaced: c.spaced.has(s.id) }
 }
 
 function list(c: Ctx, s: Extract<TStructure, { kind: 'list' }>): MStructure {
