@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "Which definitions reach here?",
+ "hint": "Choose a graph or change a block.",
+ "data": {
+  "kind": "reach",
+  "graphs": [
+   {
+    "name": "A loop",
+    "lines": ["B1: i = 0; s = 1 -> B2", "B2: s = s * 2; i = i + 1 -> B2 B3", "B3: print s"]
+   },
+   {
+    "name": "A side path",
+    "lines": ["B1: a = 1; b = 2 -> B2 B3", "B2: a = b -> B3", "B3: c = a + b"]
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/brackets",
+  "title": "Brackets around everything",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "* left",
+          "+ left"
+        ]
+      }
+    ],
+    "tries": [
+      "( ( a * b ) + c )"
+    ]
+  }
+}

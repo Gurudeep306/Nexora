@@ -1,0 +1,40 @@
+{
+  "kind": "compiler",
+  "view": "lr/place",
+  "title": "Walk through the tests",
+  "hint": "G stops at the first LR method that takes the grammar.",
+  "data": {
+    "grammars": [
+      {
+        "name": "An assignment",
+        "rules": [
+          "S → L = R | R",
+          "L → * R | id",
+          "R → L"
+        ]
+      },
+      {
+        "name": "Crossed ends",
+        "rules": [
+          "S → aAd | bBd | aBe | bAe",
+          "A → c",
+          "B → c"
+        ]
+      },
+      {
+        "name": "Two empty rules",
+        "rules": [
+          "S → AaAb | BbBa",
+          "A → ε",
+          "B → ε"
+        ]
+      },
+      {
+        "name": "A dangling else",
+        "rules": [
+          "S → iSeS | iS | a"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,914 @@
+[
+ {
+  "id": "nx-cd-05-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A bottom-up parser reads `n - n` with the grammar\n\n`E → E - T | T`\n\n`T → n`\n\nIn which order do the handles appear?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`n`, `T`, `n`, `E - T`"
+   },
+   {
+    "l": "B",
+    "t": "`n`, `n`, `T`, `E - T`"
+   },
+   {
+    "l": "C",
+    "t": "`n`, `n`, `T - T`"
+   },
+   {
+    "l": "D",
+    "t": "`n`, `E`, `n`, `E - T`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The first `n` becomes T. Only an E can stand before the minus, so T becomes E.",
+   "After `E -` the second `n` is shifted and becomes T.",
+   "Now `E - T` is complete and becomes E. The handles are `n`, `T`, `n`, `E - T`."
+  ],
+  "concept": "A single variable can be a handle too, when it is the whole right side of a rule.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The second `n` is not on the stack yet when the first T is reduced."
+   },
+   {
+    "answer": "C",
+    "why": "`T - T` is no right side. The first T must become E before the minus is shifted."
+   },
+   {
+    "answer": "D",
+    "why": "`E` alone is not the right side of any rule."
+   }
+  ],
+  "blocks": [
+   "ex-handles",
+   "trick-right-side"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-01-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Grammar:\n\n`E → E + T | T`\n\n`T → T * n | n`\n\nDuring a bottom-up parse, stack and unread input together are `E + T * n`. What is the handle of this line?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`n`, by `T → n`"
+   },
+   {
+    "l": "B",
+    "t": "`E + T`, by `E → E + T`"
+   },
+   {
+    "l": "C",
+    "t": "`T * n`, by `T → T * n`"
+   },
+   {
+    "l": "D",
+    "t": "`T`, by `E → T`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Try each matching right side and look at what would be left.",
+   "`E + T` leaves `E * n`, and no rule has `E *`. `T` alone leaves `E + E * n`, and `n` alone leaves `E + T * T`. No rule fits any of them.",
+   "`T * n` leaves `E + T`, which becomes E. So the handle is `T * n`."
+  ],
+  "concept": "A right side is the handle only if the line that is left can still become the start symbol.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It matches, but `E * n` is left and no rule has a `*` after E."
+   },
+   {
+    "answer": "A",
+    "why": "This n belongs to `T * n`. Only the first n of a product becomes T by itself."
+   }
+  ],
+  "blocks": [
+   "trap-match",
+   "ex-look"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Grammar:\n\n`S → ( L ) | n`\n\n`L → L , S | S`\n\nHow many reductions does a bottom-up parser make on the string `( n , ( n , n ) )`?",
+  "answer": 9,
+  "solution": [
+   "`S → n` is used once for each n: 3. `S → ( L )` is used once for each pair of brackets: 2.",
+   "`L → L , S` is used once for each comma: 2.",
+   "`L → S` leaves no token. It starts each list once, and there are 2 lists. In all 3 + 2 + 2 + 2 = 9."
+  ],
+  "concept": "Count each rule by the token it writes, and find another reason for a rule that writes none.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "The unit rule `L → S` was forgotten. It is used once in every list."
+   },
+   {
+    "answer": 8,
+    "why": "This is the bound $n - 1$ for 9 tokens. It does not hold here, because the grammar has a unit rule."
+   }
+  ],
+  "blocks": [
+   "trick-token-count",
+   "ex-unit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Every right side of a grammar has at least 3 symbols. What is the largest number of reductions that a bottom-up parser can make on a string of 20 tokens?",
+  "answer": 9,
+  "solution": [
+   "A reduction replaces at least 3 symbols by one, so the line loses at least 2 symbols.",
+   "In all it must lose 20 − 1 = 19 symbols.",
+   "So there are at most 19 ÷ 2, rounded down, which is 9 reductions. Eight right sides of length 3 and one of length 4 reach it."
+  ],
+  "concept": "Divide the symbols that must disappear by the smallest loss of one reduction.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "This is the bound when right sides may have 2 symbols."
+   },
+   {
+    "answer": 10,
+    "why": "Rounded up. Ten reductions would remove at least 20 symbols, one more than there is to remove."
+   }
+  ],
+  "blocks": [
+   "proof-bound",
+   "trick-same-length"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A bottom-up parser reduced by these rules, in this order: `B → b`, `A → a B`, `C → c`, `S → A C`. Take the derivation that it found. Which line stands there after two steps from S?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`a B C`"
+   },
+   {
+    "l": "B",
+    "t": "`A c`"
+   },
+   {
+    "l": "C",
+    "t": "`a B c`"
+   },
+   {
+    "l": "D",
+    "t": "`A C`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Read the reductions from the last to the first: `S → A C`, `C → c`, `A → a B`, `B → b`.",
+   "`S ⇒ A C ⇒ A c`. After two steps the line is `A c`."
+  ],
+  "concept": "The reductions, read backwards, are a rightmost derivation.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is the leftmost derivation: it replaced A before C."
+   },
+   {
+    "answer": "C",
+    "why": "That is the line after three steps."
+   }
+  ],
+  "blocks": [
+   "trick-reverse-list",
+   "ex-rebuild"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true for every LR parser?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It builds the parse tree from the leaves to the root."
+   },
+   {
+    "l": "B",
+    "t": "Its reductions, read backwards, are a rightmost derivation."
+   },
+   {
+    "l": "C",
+    "t": "It needs a grammar without left recursion."
+   },
+   {
+    "l": "D",
+    "t": "The handle can lie below other symbols on the stack."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The reductions join finished pieces, so the parse tree grows from the leaves to the root: A is true.",
+   "Read backwards, the reductions are a rightmost derivation: B is true.",
+   "Left recursion is welcome in bottom-up parsing, and it even keeps the stack low: C is false.",
+   "A buried handle would be a mistake; the handle always ends at the top of the stack: D is false."
+  ],
+  "concept": "Bottom-up: leaves first, rightmost derivation in reverse, handle on top.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is a condition of LL(1) and of recursive descent, the top-down methods."
+   }
+  ],
+  "blocks": [
+   "fig-backwards",
+   "ex-left"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-01-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Grammar: `L → L , n | n`\n\nWhich of these can be the whole content of the stack during a correct shift-reduce parse?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`L ,`"
+   },
+   {
+    "l": "B",
+    "t": "`n ,`"
+   },
+   {
+    "l": "C",
+    "t": "`L , n`"
+   },
+   {
+    "l": "D",
+    "t": "`L , L`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "`L ,` can still grow to `L , n`, and `L , n` is a complete handle. Both are viable prefixes.",
+   "In `n ,` the n had to be reduced to L before the comma was shifted.",
+   "In `L , L` the second L fits no rule: after the comma only n can come."
+  ],
+  "concept": "A stack is possible if it ends with a handle, or can still grow into one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`n ,` is the start of a correct string, but it goes past the end of the handle n."
+   }
+  ],
+  "blocks": [
+   "trick-inside",
+   "ex-too-far"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Grammar: `S → A B c`, `A → a`, `B → b`\n\nHow many different viable prefixes does it have? Count ε and `S` too.",
+  "answer": 7,
+  "solution": [
+   "The only string is `a b c`, so follow its one parse.",
+   "The stack holds ε, `a`, `A`, `A b`, `A B`, `A B c`, `S`, one after another.",
+   "These are 7 different contents."
+  ],
+  "concept": "When the language is finite, write down the stack after every move.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "These are the beginnings of the string `a b c`. The stack also holds variables, and never `a b`."
+   },
+   {
+    "answer": 5,
+    "why": "ε before the first shift and S after the last reduction were forgotten."
+   }
+  ],
+  "blocks": [
+   "ex-finite"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Grammar, already with `S' → S`:\n\n`S → a A`\n\n`A → B c | d`\n\n`B → C | e`\n\n`C → f`\n\nHow many LR(0) items has GOTO(I₀, `a`)?",
+  "answer": 6,
+  "solution": [
+   "Only `S → • a A` has `a` behind its dot. Moved: `S → a • A`.",
+   "A adds `A → • B c` and `A → • d`. B adds `B → • C` and `B → • e`. C adds `C → • f`.",
+   "1 + 2 + 2 + 1 = 6."
+  ],
+  "concept": "Go on with the closure until no new variable stands behind a dot.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The closure stopped after the rules of A. B now stands behind a dot too."
+   },
+   {
+    "answer": 5,
+    "why": "The rule of C was forgotten: C is behind the dot in `B → • C`."
+   }
+  ],
+  "blocks": [
+   "trick-count-rules",
+   "trap-goto-closure"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Grammar, already with `S' → S`:\n\n`S → a S b | a B`\n\n`B → c B | c`\n\nHow many LR(0) items has GOTO(I₀, `a`)?",
+  "answer": 6,
+  "solution": [
+   "Both rules of S have `a` behind the dot in I₀. Moved: `S → a • S b` and `S → a • B`.",
+   "S stands behind a dot: add its 2 rules. B stands behind a dot: add its 2 rules.",
+   "2 + 2 + 2 = 6."
+  ],
+  "concept": "First count how many items move, then the rules of each variable behind a dot.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Only one item was moved. Both rules of S start with `a`."
+   },
+   {
+    "answer": 4,
+    "why": "The rules of one of the two variables are missing."
+   }
+  ],
+  "blocks": [
+   "ex-both-move",
+   "trick-count-rules"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Grammar, already with `S' → S`:\n\n`S → ( L ) | x`\n\n`L → S L | ε`\n\nHow many LR(0) items has GOTO(GOTO(I₀, `(`), S)?",
+  "answer": 5,
+  "solution": [
+   "GOTO(I₀, `(`) = `S → ( • L )`, `L → • S L`, `L → •`, `S → • ( L )`, `S → • x`.",
+   "S stands behind the dot only in `L → • S L`. Moved: `L → S • L`.",
+   "L adds `L → • S L` and `L → •`; then S adds `S → • ( L )` and `S → • x`. In all 1 + 2 + 2 = 5."
+  ],
+  "concept": "Do the gotos one after another, each with its own closure, and count the ε-item.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "`L → •` was forgotten. An ε-rule has one item, and it counts."
+   },
+   {
+    "answer": 1,
+    "why": "The closure after the second goto was forgotten."
+   }
+  ],
+  "blocks": [
+   "ex-eps-item",
+   "ex-again"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Grammar, already with `S' → S`:\n\n`S → A b | a c`\n\n`A → a`\n\nWhich pairs of LR(0) items are together in some set of the canonical collection?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`S → a • c` and `A → a •`"
+   },
+   {
+    "l": "B",
+    "t": "`S → A • b` and `A → a •`"
+   },
+   {
+    "l": "C",
+    "t": "`S → • A b` and `A → • a`"
+   },
+   {
+    "l": "D",
+    "t": "`S → a c •` and `S → A b •`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "I₀ = `S' → • S`, `S → • A b`, `S → • a c`, `A → • a`. So C is true.",
+   "In I₀ two items have `a` behind the dot. Both move: `S → a • c` and `A → a •`. So A is true.",
+   "`S → A • b` is entered by A, and `A → a •` by `a`. `S → a c •` is entered by `c`, and `S → A b •` by `b`. So B and D are false."
+  ],
+  "concept": "Moved items of one set have the same symbol before the dot.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The two dots have different symbols before them, A and a."
+   },
+   {
+    "answer": "D",
+    "why": "Both are finished, but they are reached by different symbols."
+   }
+  ],
+  "blocks": [
+   "trick-before-dot",
+   "ex-front"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Grammar:\n\n`S → A B`\n\n`A → a A | b`\n\n`B → c`\n\nHow many sets has the LR(0) automaton, after `S' → S` is added? Count the start set and the accepting set.",
+  "answer": 8,
+  "solution": [
+   "In no set two items have the same symbol behind the dot, so each place of a dot has its own set.",
+   "The right sides have 2 + 2 + 1 + 1 = 6 symbols.",
+   "2 + 6 = 8 sets."
+  ],
+  "concept": "Without shared moves: 2 + all symbols of the right sides.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The start set and the set of `S' → S •` were not counted."
+   },
+   {
+    "answer": 7,
+    "why": "One of the two extra sets, start or accept, is missing."
+   }
+  ],
+  "blocks": [
+   "trick-lengths",
+   "ex-seven"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-02-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true for the LR(0) automaton of every grammar?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All arrows into one set carry the same symbol."
+   },
+   {
+    "l": "B",
+    "t": "A set has at most one finished item."
+   },
+   {
+    "l": "C",
+    "t": "The arrows on variables give the GOTO part of the table."
+   },
+   {
+    "l": "D",
+    "t": "For a rule `A → ε` there is an arrow labelled ε."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "All moved items of a set have the same symbol before the dot, and that is the symbol of every arrow into it: A is true.",
+   "A set can have two finished items, for example after `a` in `S → A c | B d`, `A → a`, `B → a`: B is false.",
+   "The arrows on variables are used after a reduction, and the GOTO part of the table lists them: C is true.",
+   "`A → •` has nothing behind its dot, so it moves nowhere: D is false."
+  ],
+  "concept": "Arrows carry grammar symbols; ε is not one of them.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It would mean that reduce-reduce conflicts cannot exist."
+   }
+  ],
+  "blocks": [
+   "ex-eps-state",
+   "trick-before-dot"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-03-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A set of LR(0) items is\n\n`A → a •`\n\n`B → a • B`\n\n`B → • a B`\n\n`B → •`\n\nWhich conflicts does it have in an LR(0) parser?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Only shift-reduce"
+   },
+   {
+    "l": "B",
+    "t": "Only reduce-reduce"
+   },
+   {
+    "l": "C",
+    "t": "Shift-reduce and reduce-reduce"
+   },
+   {
+    "l": "D",
+    "t": "None"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "`A → a •` and `B → •` are finished. Both reduce on every token: a reduce-reduce conflict.",
+   "`B → • a B` has the token `a` behind its dot, so there is a shift on `a` beside the reductions: a shift-reduce conflict.",
+   "It has both kinds."
+  ],
+  "concept": "An item `B → •` is finished, although its dot stands at the front.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`B → •` was not seen as a finished item, so one reduction is missing."
+   },
+   {
+    "answer": "B",
+    "why": "The shift on `a` in `B → • a B` was missed."
+   }
+  ],
+  "blocks": [
+   "ex-eps-set",
+   "fig-set"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Grammar:\n\n`S → L R`\n\n`L → x L | ε`\n\n`R → y R | y`\n\nHow many shift-reduce conflicts are in the LR(0) ACTION table?",
+  "answer": 3,
+  "solution": [
+   "L may be empty or start with `x`. It is awaited in I₀ and after `x`: 2 conflicts, both on `x`.",
+   "`y` is the beginning of `y R`. After `y`: `R → y •` beside `R → • y R` and `R → • y`: 1 conflict, on `y`.",
+   "After L only shifts on `y` are possible. In all 3."
+  ],
+  "concept": "One conflict for each set that waits for a variable with an ε-rule, one for a right side that begins another.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The conflict of `R → y •` was missed, or the one after `x`."
+   },
+   {
+    "answer": 4,
+    "why": "In the set after L nothing is finished: `R → y R | y` has no ε-rule."
+   }
+  ],
+  "blocks": [
+   "trick-eps-beside",
+   "trick-begins-another"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these grammars are LR(0)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`S → S a | b`"
+   },
+   {
+    "l": "B",
+    "t": "`S → a S | a`"
+   },
+   {
+    "l": "C",
+    "t": "`S → S a | ε`"
+   },
+   {
+    "l": "D",
+    "t": "`S → a S | ε`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: after S a token `a` is shifted, and `S → b •` is alone in its set. No conflict.",
+   "B: after `a` the item `S → a •` is finished beside `S → • a S`. Shift-reduce.",
+   "C: I₀ holds `S' → • S`, `S → • S a` and `S → •`. No token stands behind a dot, so the reduction is alone.",
+   "D: I₀ holds `S → •` beside `S → • a S`. Shift-reduce on `a`."
+  ],
+  "concept": "An ε-rule is harmless when no token stands behind a dot in the same set.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It makes the same strings as C, but here the parser must know where the string ends before it can use `S → ε`."
+   }
+  ],
+  "blocks": [
+   "ex-left-eps",
+   "ex-common-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An LR parser for `S → a S | b` has GOTO(0, S) = 1 and GOTO(2, S) = 4. Its stack of states is `0 2 2 4`, with the top at the right end. It now reduces by `S → a S`. What is the stack after this move?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0 2 4`"
+   },
+   {
+    "l": "B",
+    "t": "`0 2 1`"
+   },
+   {
+    "l": "C",
+    "t": "`0 2 2 4`"
+   },
+   {
+    "l": "D",
+    "t": "`0 4`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The right side `a S` has 2 symbols, so pop 2 states: 4 and 2.",
+   "State 2 is now on top.",
+   "Push GOTO(2, S) = 4. The stack is `0 2 4`."
+  ],
+  "concept": "Pop one state for each symbol, then use the state you now see.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "GOTO was read from state 0. After two pops state 2 is on top."
+   },
+   {
+    "answer": "C",
+    "why": "Only one state was popped before GOTO."
+   }
+  ],
+  "blocks": [
+   "trick-pop",
+   "ex-run"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An LR(0) parser for `S → ( S ) | a` reads `( ( a ) )`. How many shift and reduce moves does it make in all, before it accepts?",
+  "answer": 8,
+  "solution": [
+   "Every token is shifted once: 5 shifts.",
+   "`S → a` is used once and `S → ( S )` once for each pair of brackets: 3 reductions.",
+   "5 + 3 = 8."
+  ],
+  "concept": "Shifts = tokens, reductions = inner nodes of the parse tree.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "Accept was counted too."
+   },
+   {
+    "answer": 5,
+    "why": "Only the shifts were counted."
+   }
+  ],
+  "blocks": [
+   "ex-short-run",
+   "fig-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-04-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are operator grammars?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`S → a S b S | c`"
+   },
+   {
+    "l": "B",
+    "t": "`S → A B`, `A → a`, `B → b`"
+   },
+   {
+    "l": "C",
+    "t": "`E → E - E | - E | n`"
+   },
+   {
+    "l": "D",
+    "t": "`S → a S | ε`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: between the two S of `a S b S` stands `b`. Allowed.",
+   "B: in `A B` two variables touch.",
+   "C: `E - E`, `- E` and `n` have no two variables side by side. Allowed.",
+   "D: `S → ε` is forbidden."
+  ],
+  "concept": "No ε, no two variables side by side. Nothing else is asked.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The other rule looks fine, but one ε-rule is enough to break the condition."
+   }
+  ],
+  "blocks": [
+   "trick-two-capitals",
+   "fig-operator"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-04-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Grammar:\n\n`E → E - T | T`\n\n`T → F ^ T | F`\n\n`F → n`\n\nIn `n - n ^ n ^ n - n` number the operators 1, 2, 3, 4 from the left. In which order does the parser reduce them?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2, 3, 1, 4"
+   },
+   {
+    "l": "B",
+    "t": "3, 2, 1, 4"
+   },
+   {
+    "l": "C",
+    "t": "3, 2, 4, 1"
+   },
+   {
+    "l": "D",
+    "t": "1, 2, 3, 4"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`- ⋖ ^` and `^ ⋖ ^`: operators 1 and 2 must wait.",
+   "`^ ⋗ -`: at operator 4 the handle closes at 3, then 2 is done.",
+   "`- ⋗ -`: now 1 is done before 4 is shifted, and 4 is last."
+  ],
+  "concept": "The first ⋗ closes the nearest handle; ⋖ makes an operator wait.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This treats `^` as left associative. In `T → F ^ T` it is right associative."
+   },
+   {
+    "answer": "C",
+    "why": "Operator 4 is shifted only after 1 is finished, because `- ⋗ -`."
+   }
+  ],
+  "blocks": [
+   "ex-power",
+   "trick-who-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A parser uses these precedence relations:\n\n`- ⋖ -`, `- ⋗ *`, `* ⋖ -`, `* ⋗ *`\n\nWhat is the value of `20 - 8 - 2 * 3`?",
+  "answer": 42,
+  "solution": [
+   "The first minus is ⋖ the second one, so it waits.",
+   "The second minus is ⋗ `*`, so `8 - 2 = 6` is done first.",
+   "Then the first minus is also ⋗ `*`: `20 - 6 = 14`. At last `14 * 3 = 42`."
+  ],
+  "concept": "Follow the given relations, even when they are not the usual ones.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "These are the usual rules: product first, minus from the left."
+   },
+   {
+    "answer": 30,
+    "why": "The minus was taken as left associative: `(20 - 8 - 2) * 3`."
+   },
+   {
+    "answer": 18,
+    "why": "The product was done first: `20 - (8 - 6)`."
+   }
+  ],
+  "blocks": [
+   "ex-value"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Grammar:\n\n`E → E + T | T`\n\n`T → F ^ T | F`\n\n`F → ( E ) | n`\n\nWhich relations hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`^ ⋖ ^`"
+   },
+   {
+    "l": "B",
+    "t": "`+ ⋗ ^`"
+   },
+   {
+    "l": "C",
+    "t": "`) ⋗ ^`"
+   },
+   {
+    "l": "D",
+    "t": "`( ⋗ +`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "`^` stands before T, and `^` is in LEADING(T): `^ ⋖ ^`. A is true.",
+   "`+` stands before T, and `^` is in LEADING(T): `+ ⋖ ^`. B is false.",
+   "`)` is in TRAILING(F), and F stands before `^`: `) ⋗ ^`. C is true.",
+   "`(` stands before E, and `+` is in LEADING(E): `( ⋖ +`. D is false."
+  ],
+  "concept": "Token before variable: ⋖ to LEADING. Variable before token: ⋗ from TRAILING.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The bracket cannot be finished when a plus inside it comes."
+   }
+  ],
+  "blocks": [
+   "fig-fill",
+   "trick-side"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-05-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Grammar:\n\n`S → A a B | b`\n\n`A → c A | d`\n\n`B → e B | e`\n\nHow many tokens are in LEADING(S)?",
+  "answer": 4,
+  "solution": [
+   "From `A a B`: `a`, because only one variable stands before it. From `b`: `b`.",
+   "The rule begins with A, so all of LEADING(A) = { `c`, `d` } comes in too.",
+   "LEADING(S) = { `a`, `b`, `c`, `d` }: 4 tokens."
+  ],
+  "concept": "LEADING looks past one variable at the start of a right side.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is FIRST(S) = { `b`, `c`, `d` }. LEADING also has the `a` behind the A."
+   },
+   {
+    "answer": 5,
+    "why": "`e` belongs to B, which stands after a token."
+   }
+  ],
+  "blocks": [
+   "ex-leading"
+  ],
+  "source": "nexora"
+ }
+]

@@ -1,0 +1,32 @@
+{
+  "kind": "compiler",
+  "view": "lr/ladder",
+  "title": "Repair the grammar, not the parser",
+  "data": {
+    "methods": [
+      "lr0",
+      "slr",
+      "lalr",
+      "lr1"
+    ],
+    "grammars": [
+      {
+        "name": "1",
+        "rules": [
+          "E → E + E | E * E | id"
+        ],
+        "why": "Two trees for id + id + id: some cell must hold two actions."
+      },
+      {
+        "name": "2",
+        "rules": [
+          "E → E + T | T",
+          "T → T * F | F",
+          "F → ( E ) | id"
+        ],
+        "why": "Precedence is in the rules now, so each input has one tree."
+      }
+    ],
+    "last": "A stronger method does not help an ambiguous grammar. A better grammar does."
+  }
+}

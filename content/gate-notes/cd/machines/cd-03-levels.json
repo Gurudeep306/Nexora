@@ -1,0 +1,32 @@
+{
+  "kind": "compiler",
+  "view": "repair/levels",
+  "title": "From a table to a grammar",
+  "hint": "Write your own table. Each level gets its own variable.",
+  "data": {
+    "tables": [
+      {
+        "name": "+ and *",
+        "table": [
+          "* left",
+          "+ left"
+        ]
+      },
+      {
+        "name": "Four operators",
+        "table": [
+          "* / left",
+          "+ - left"
+        ]
+      },
+      {
+        "name": "With a power",
+        "table": [
+          "^ right",
+          "* left",
+          "+ left"
+        ]
+      }
+    ]
+  }
+}

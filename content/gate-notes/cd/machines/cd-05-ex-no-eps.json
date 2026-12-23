@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/operator",
+  "title": "The ε-rule is gone",
+  "data": {"grammars": [{"name": "Before", "rules": ["L → n T", "T → , n T | ε"]}, {"name": "After", "rules": ["L → n T | n", "T → , n T | , n"]}]}
+}

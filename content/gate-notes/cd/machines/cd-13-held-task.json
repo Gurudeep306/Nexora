@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "registers/held",
+  "title": "How many are held?",
+  "data": {
+    "lines": [
+      "a = 1",
+      "b = a + 1",
+      "c = a + b",
+      "d = a * b",
+      "return c + d"
+    ]
+  }
+}

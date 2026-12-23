@@ -1,0 +1,50 @@
+{
+  "kind": "compiler",
+  "view": "attributes/own",
+  "title": "Where do the two sides disagree?",
+  "hint": "a is declared int and b is declared bool.",
+  "data": {
+    "names": {
+      "a": "int",
+      "b": "bool"
+    },
+    "show": [
+      "type"
+    ],
+    "schemes": [
+      {
+        "name": "! b",
+        "lines": [
+          "E → E1 + T { E.type = E1.type == int and T.type == int ? int : error }",
+          "E → T { E.type = T.type }",
+          "T → ! T1 { T.type = T1.type == bool ? bool : error }",
+          "T → num { T.type = int }",
+          "T → id { T.type = type(id.name) }",
+          "input: ! b"
+        ]
+      },
+      {
+        "name": "a + ! b",
+        "lines": [
+          "E → E1 + T { E.type = E1.type == int and T.type == int ? int : error }",
+          "E → T { E.type = T.type }",
+          "T → ! T1 { T.type = T1.type == bool ? bool : error }",
+          "T → num { T.type = int }",
+          "T → id { T.type = type(id.name) }",
+          "input: a + ! b"
+        ]
+      },
+      {
+        "name": "every name is bool",
+        "lines": [
+          "E → E1 + T { E.type = E1.type == int and T.type == int ? int : error }",
+          "E → T { E.type = T.type }",
+          "T → ! T1 { T.type = T1.type == bool ? bool : error }",
+          "T → num { T.type = int }",
+          "T → id { T.type = bool }",
+          "input: a + 1"
+        ]
+      }
+    ]
+  }
+}

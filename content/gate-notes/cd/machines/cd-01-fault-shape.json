@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/fault",
+  "title": "All words good, order bad",
+  "data": {
+    "tries": [
+      "int x x = 5;",
+      "int x = ;",
+      "if (1 { }"
+    ]
+  }
+}

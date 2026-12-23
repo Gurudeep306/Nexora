@@ -240,7 +240,8 @@
       "pitfalls": [
         "Assuming DO, READ and GO TO are reserved words — in FORTRAN they are not."
       ],
-      "verification": "Each valid name has at most 6 alphanumeric characters and begins with a letter, as FORTRAN 77 requires."
+      "verification": "Each valid name has at most 6 alphanumeric characters and begins with a letter, as FORTRAN 77 requires.",
+      "shortcut": "Strike the blanks and read each start as one name: `DO13I=1`, `READ=15.0` and `GOTO3=10` are assignments. `DIM***7` has two operators in a row. So A, C and D.\n\n- **Works when:** one = sign follows a run of letters and digits that begins with a letter.\n- **Fails when:** a comma follows outside brackets. `DO 13 I = 1, 9` is a loop, no assignment."
     },
     "cse-1993-a-1-5": {
       "approach": "At $x=\\pi$ the function jumps, so the Fourier series converges to the average $\\tfrac12[f(\\pi^-)+f(-\\pi^+)]=\\pi/2$; substituting $x=\\pi$ leaves only the odd-$n$ cosine terms.",
@@ -3540,7 +3541,8 @@
         "Putting ';' after the last statement — the example has none before end, so ';' is a separator, not a terminator.",
         "Using $L\\to S\\{;S\\}$ or $S^*$, which the question forbids."
       ],
-      "verification": "Yield of the tree reads: for j := 2 to 10 do begin x := expr1 ; y := expr2 end — exactly the given statement."
+      "verification": "Yield of the tree reads: for j := 2 to 10 do begin x := expr1 ; y := expr2 end — exactly the given statement.",
+      "shortcut": "One rule for each of the three statements, and a list for the block. The example has no `;` before `end`, so `;` stands between: `L → L ; S | S`. The body of the loop is one S.\n\n- **Works when:** the loop has no closing word of its own.\n- **Fails when:** the loop ends with a word, as in `repeat … until`. Then a list L stands inside directly."
     },
     "cse-1993-ii-c-26": {
       "approach": "x is a var (call-by-reference) parameter and y is a value parameter. So the caller pushes the address of a and the value of b; inside P, x needs one extra indirection.",
@@ -3571,6 +3573,7 @@
         "value": "(a) The address of a and the value of b are pushed. (b) y is addressed directly at its stack offset; x is addressed indirectly through the address stored at its offset (one extra level of indirection).",
         "matchesKey": true
       },
+      "shortcut": "`var` means reference, so the **address** goes on the stack. Without `var` the **value** goes on the stack. The address needs one more memory access in the body.\n\n- **Works when:** the language marks reference parameters, as Pascal does.\n- **Fails when:** the argument for the `var` parameter is an expression. Pascal refuses it, since an expression has no address.",
       "pitfalls": [
         "Saying both are pushed by value — the var keyword makes x a reference parameter."
       ],

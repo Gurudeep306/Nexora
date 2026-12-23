@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "repair/else",
+  "title": "An else-if chain",
+  "data": {
+    "tries": [
+      "if x else if x else x",
+      "if x else if x"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "compiler",
+  "view": "revision/spot",
+  "title": "The same question in two dresses",
+  "hint": "Switch between the two and compare the first move.",
+  "data": {
+    "questions": [
+      {
+        "name": "One expression",
+        "lines": [
+          "(a + b) * (c - d)",
+          "minimum number of registers"
+        ],
+        "sign": 4,
+        "why": "One expression and no jump.",
+        "ask": "It asks for registers",
+        "move": "Label the tree. All four names are still in memory."
+      },
+      {
+        "name": "Four lines",
+        "lines": [
+          "t1 = a + b",
+          "t2 = c - d",
+          "t3 = t1 * t2",
+          "return t3",
+          "minimum number of registers"
+        ],
+        "sign": 4,
+        "why": "Straight lines and no jump.",
+        "ask": "It asks for registers",
+        "move": "Count what is held at one moment. All four names sit in registers from the start."
+      }
+    ]
+  }
+}

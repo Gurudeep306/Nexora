@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "blocks/tree",
+ "title": "A switch with two cases",
+ "data": {
+  "tries": [
+   {
+    "name": "Switch",
+    "lines": [
+     "switch (k) {",
+     "  case 1: x = 1; break;",
+     "  case 2: x = 2; break;",
+     "}",
+     "y = x;"
+    ]
+   }
+  ]
+ }
+}

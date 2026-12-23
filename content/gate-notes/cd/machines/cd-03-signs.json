@@ -1,0 +1,35 @@
+{
+  "kind": "compiler",
+  "view": "repair/signs",
+  "title": "The sign, then the proof",
+  "hint": "Try your own grammar: it looks for the sign and for the shortest string with two trees.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two rules",
+        "rules": [
+          "S → a S | S b | c"
+        ]
+      },
+      {
+        "name": "Both ends",
+        "rules": [
+          "S → S + S | id"
+        ]
+      },
+      {
+        "name": "No sign",
+        "rules": [
+          "S → a S b S | c"
+        ]
+      },
+      {
+        "name": "Useless",
+        "rules": [
+          "S → a | A",
+          "A → A b A"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "registers/move",
+  "title": "Move a line",
+  "hint": "The number beside a line counts the values held after it.",
+  "data": {
+    "programs": [
+      {
+        "name": "Code",
+        "lines": [
+          "b = 5",
+          "a = 1",
+          "c = a + 3",
+          "d = a * c",
+          "return b + d"
+        ]
+      }
+    ],
+    "moves": [
+      "1 to 4",
+      "2 to 4",
+      "1 to 2"
+    ],
+    "k": 2
+  }
+}

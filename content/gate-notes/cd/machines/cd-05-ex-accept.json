@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/set",
+  "title": "Accept is not a reduction",
+  "data": {"sets": [{"name": "The set", "items": ["S' → E •", "E → E • + T"]}]}
+}

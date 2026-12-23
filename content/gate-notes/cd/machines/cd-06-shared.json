@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "lr/fewer",
+  "title": "The SLR(1) table under the LALR(1) table",
+  "hint": "The shifts never move. Watch the reduces.",
+  "data": {
+    "from": "slr",
+    "to": "lalr",
+    "grammars": [
+      {
+        "name": "An assignment",
+        "rules": [
+          "S → L = R | R",
+          "L → * R | id",
+          "R → L"
+        ]
+      },
+      {
+        "name": "Two empty rules",
+        "rules": [
+          "S → AaAb | BbBa",
+          "A → ε",
+          "B → ε"
+        ]
+      }
+    ]
+  }
+}

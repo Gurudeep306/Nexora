@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "runtime/record",
+  "title": "One activation record, field by field",
+  "hint": "Watch which side writes each field: main or add.",
+  "data": {
+    "x": 3,
+    "y": 4
+  }
+}

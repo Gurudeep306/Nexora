@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "At the bottom of the recursion",
+  "data": {
+    "stack": true,
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "int fact(n) {",
+          "  if (n == 0) return 1;",
+          "  return n * fact(n - 1);",
+          "}",
+          "void main() {",
+          "  print(fact(N));",
+          "}"
+        ]
+      }
+    ],
+    "n": {
+      "label": "N",
+      "min": 0,
+      "max": 4,
+      "value": 2
+    }
+  }
+}

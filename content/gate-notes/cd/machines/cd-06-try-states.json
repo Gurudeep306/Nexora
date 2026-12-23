@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "lr/states",
+  "title": "How many states?",
+  "data": {
+    "rules": [
+      "S → aSa | b"
+    ]
+  }
+}

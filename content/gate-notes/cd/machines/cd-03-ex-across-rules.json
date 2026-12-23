@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "repair/signs",
+  "title": "Left in one rule, right in another",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → 0 S | S 1 | 0 1"
+        ]
+      }
+    ]
+  }
+}

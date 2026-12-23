@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "blocks/graph",
+ "title": "A branch that closes again",
+ "data": {
+  "tries": [
+   {
+    "name": "If and else",
+    "lines": [
+     "if a < b goto 4",
+     "m = a",
+     "goto 5",
+     "m = b",
+     "print m"
+    ]
+   }
+  ]
+ }
+}
