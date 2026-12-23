@@ -6,7 +6,7 @@
  "data": {
   "graphs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["B1: x = a + b -> B2 B3", "B2: a = 1 -> B4", "B3: y = a + b -> B4", "B4: z = a + b"]
    }
   ]

@@ -6,7 +6,7 @@
   "asks": ["k after B2", "a before B2"],
   "graphs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["B1: k = 0 -> B2", "B2: a = k + 2; k = a * 3 -> B2 B3", "B3: print a"]
    }
   ]

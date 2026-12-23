@@ -83,6 +83,7 @@ export const views: Views = {
     task: (d) => {
       const g = readGraph(d.graph)
       const s = solve(g, d.kind)
+      const name = (gap: string) => gap.replace(' ', '[') + ']'
       const right = (gap: string) => {
         const [side, b] = gap.split(' ')
         return (side === 'IN' ? s.IN : s.OUT)[b].map(tight)
@@ -91,14 +92,14 @@ export const views: Views = {
       return {
         ask: `${SHAPE[d.kind].name} of the program above: type each set, such as ${d.kind === 'live' ? 'a, b' : d.kind === 'reach' ? 'd1, d2' : 'a+b, c*2'}, or none.`,
         clue: d.kind === 'live' ? 'Start at the last block. OUT collects the IN of the blocks after it. Then remove what the block writes and add what it reads first.' : 'Start at the first block. IN keeps what arrives on every arrow.',
-        gaps: d.gaps.map((k) => ({ key: k, label: k.replace(' ', '[') + ']', max: 40 })),
+        gaps: d.gaps.map((k) => ({ key: k, label: name(k), max: 40 })),
         answer: Object.fromEntries(d.gaps.map((k) => [k, right(k).join(', ') || 'none'])),
         check: (given) => {
           const bad = d.gaps.find((k) => read(given[k]).sort().join() !== [...right(k)].sort().join())
           if (!bad) return { ok: true, say: 'Right. All sets are final.' }
           const got = read(given[bad])
           const more = got.filter((x) => !right(bad).includes(x))
-          return { ok: false, say: more.length ? `${bad}: ${and(more)} should not be there. Watch the sets move.` : `${bad}: ${and(right(bad).filter((x) => !got.includes(x)))} is missing. Watch the sets move.`, show: rounds(g, d.kind) }
+          return { ok: false, say: more.length ? `${name(bad)}: ${and(more)} should not be there. Watch the sets move.` : `${name(bad)}: ${and(right(bad).filter((x) => !got.includes(x)))} is missing. Watch the sets move.`, show: rounds(g, d.kind) }
         },
       }
     },

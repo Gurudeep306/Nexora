@@ -7,7 +7,7 @@ order: 2
 prerequisites: [liveness]
 pyq_topics: [cd/icg, cd/optimization]
 est_minutes: 40
-difficulty: intermediate
+difficulty: core
 status: published
 needs_review: false
 sources:

@@ -6,7 +6,7 @@
   "kind": "avail",
   "graphs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["B1: p = q * r; q = p - s; r = q * r; t = p - s -> B2", "B2: u = p - s"]
    }
   ]

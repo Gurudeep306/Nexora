@@ -6,7 +6,7 @@
   "kind": "live",
   "graphs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["B1: a = b + c; d = a * e; b = 2 -> B2", "B2: x = a + b"]
    }
   ]

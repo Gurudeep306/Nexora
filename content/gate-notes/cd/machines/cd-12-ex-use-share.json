@@ -5,7 +5,7 @@
  "data": {
   "programs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["a = 1", "b = a + 1", "c = 3", "return b * c"]
    }
   ]

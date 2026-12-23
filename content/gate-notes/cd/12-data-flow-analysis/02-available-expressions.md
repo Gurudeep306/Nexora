@@ -7,7 +7,7 @@ order: 2
 prerequisites: [liveness]
 pyq_topics: [cd/optimization]
 est_minutes: 40
-difficulty: intermediate
+difficulty: core
 status: published
 needs_review: false
 sources:
@@ -64,9 +64,9 @@ Redundant: `e + f` in B2 and B4, `b * c` in B3.
 Your turn:
 
 ```
-B1: a = b + c; d = b * e   → B2, B3
-B2: c = a + 1              → B4
-B3: x = b + c              → B4
+B1: a = b + c; d = b * e → B2 B3
+B2: c = a + 1            → B4
+B3: x = b + c            → B4
 B4: y = b * e; z = b + c
 ```
 

@@ -7,7 +7,7 @@ order: 1
 prerequisites: []
 pyq_topics: [cd/optimization]
 est_minutes: 50
-difficulty: intermediate
+difficulty: core
 status: published
 needs_review: false
 sources:
@@ -181,7 +181,7 @@ B4: e = b * d
 :::trick{#trick-one-name title="Test one name, not whole sets" depth="quick"}
 With four options, find a name on which they **differ**, and ask only for that name: is it live there? Each answer strikes out options.
 
-- **Works when:** the options are full tables..
+- **Works when:** the options are full tables.
 - **Fails when:** the question asks for a number or for your own sets. Then compute them.
 - **Example:** two options differ in j after B2. Follow j from B2: a read comes first, so strike the option without j.
 :::

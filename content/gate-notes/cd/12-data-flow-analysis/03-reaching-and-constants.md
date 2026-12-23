@@ -7,7 +7,7 @@ order: 3
 prerequisites: [available-expressions]
 pyq_topics: [cd/optimization]
 est_minutes: 45
-difficulty: intermediate
+difficulty: core
 status: published
 needs_review: false
 sources:
@@ -58,13 +58,13 @@ x in d4 can come from **d1 or d2**. In d3 it can only come from d1.
 :::
 ::::
 
-Your turn:
+Your turn. Number the six writes d1 to d6 from the top:
 
 ```
-B1: d1: x = 1; d2: y = 2       → B2, B3
-B2: d3: x = y                  → B4
-B3: d4: y = x; d5: y = y + 1   → B4
-B4: d6: z = x + y
+B1: x = 1; y = 2     → B2 B3
+B2: x = y            → B4
+B3: y = x; y = y + 1 → B4
+B4: z = x + y
 ```
 
 :::machine{#fig-reach-task spec="cd-12-reach-task" depth="quick"}

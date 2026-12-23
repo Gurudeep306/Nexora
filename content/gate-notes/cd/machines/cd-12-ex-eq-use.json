@@ -6,7 +6,7 @@
   "eq": "D",
   "programs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["a = b", "c = a", "live: c"]
    }
   ]

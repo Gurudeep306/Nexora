@@ -6,7 +6,7 @@
   "kind": "busy",
   "graphs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["B1: x = 1 -> B2 B3", "B2: y = a * b -> B4", "B3: z = a * b; a = 2 -> B4", "B4: w = a"]
    }
   ]

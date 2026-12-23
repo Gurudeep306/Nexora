@@ -2,12 +2,12 @@
  "kind": "compiler",
  "view": "flow/follow",
  "title": "Can a*b be reused?",
- "hint": "A bright arrow carries the old value, a dim one does not.",
+ "hint": "A bold arrow carries the old value, a thin one does not.",
  "data": {
   "asks": ["a*b"],
   "graphs": [
    {
-    "name": "g",
+    "name": "Example",
     "lines": ["B1: x = a * b -> B2 B3", "B2: y = a * b -> B4", "B3: a = 5 -> B4", "B4: z = a * b"]
    }
   ]

@@ -7,7 +7,7 @@ order: 1
 prerequisites: []
 pyq_topics: [cd/icg, cd/optimization]
 est_minutes: 35
-difficulty: intermediate
+difficulty: core
 status: published
 needs_review: false
 sources:
