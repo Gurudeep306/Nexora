@@ -302,7 +302,16 @@ void main() {
   print(even(2));
 }
 """)])
-add("ex-stack-wide", "runtime/tree", "Many calls, few records", stack=True, tries=[one("This program", F)], n=N(2, 4, 4))
+add("ex-stack-tail", "runtime/tree", "Nothing left to do after the call", stack=True, tries=[one("This program", """
+int sum(n, s) {
+  if (n == 0) return s;
+  return sum(n - 1, s + n);
+}
+void main() {
+  print(sum(2, 0));
+}
+""")])
+add("ex-stack-wide", "runtime/tree", "Many calls, few records", stack=True, tries=[one("This program", F)], n=N(2, 4, 3))
 add("try-count", "runtime/count", "Count the calls and the records", program=program("""
 void c() { }
 void b(n) {
@@ -459,7 +468,8 @@ void main() {
   void c() { }
   void a(n) {
     void b() {
-      if (n > 1) a(n - 1);
+      if (n > 1)
+        a(n - 1);
       else c();
     }
     b();

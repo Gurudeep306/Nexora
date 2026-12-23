@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "Nothing left to do after the call",
+  "data": {
+    "stack": true,
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "int sum(n, s) {",
+          "  if (n == 0) return s;",
+          "  return sum(n - 1, s + n);",
+          "}",
+          "void main() {",
+          "  print(sum(2, 0));",
+          "}"
+        ]
+      }
+    ]
+  }
+}

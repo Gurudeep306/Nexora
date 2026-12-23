@@ -224,6 +224,8 @@ Keep a pile of values for each name. A declaration adds one, the return takes it
 - **Example:** in `middle` the pile of x is 1, 2. `show` reads 2. After the return the top is 1 again.
 :::
 
+Books call the two ways to build it **deep access** (search the callers at each use) and **shallow access** (keep the piles). Both give the same output.
+
 ::::example{#ex-two level="medium" title="A store under both rules" depth="quick"}
 The second program of the figure: `middle` has x = 2 and calls `change`, which runs `x = x + 10`.
 

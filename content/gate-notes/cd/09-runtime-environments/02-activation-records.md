@@ -42,6 +42,22 @@ Globals and `static` locals are not there: they live in static memory. The code 
 It exists once, however many calls are open.
 :::
 
+::::example{#ex-offset view="row" level="medium" title="Where is y in the record?" adds="a local has a fixed distance from the frame pointer, whatever its address" depth="quick"}
+A record begins with a control link and a return address of 4 bytes each. Then come `int x`, `int A[5]` and `int y`, 4 bytes for each `int`. How far is `y` from the start, and `A[2]`?
+
+:::step{why="The compiler lays the fields one after another, so it can add up the sizes before the run."}
+x at 8, A at 12, y at $12 + 5 \cdot 4 = 32$.
+:::
+
+:::step{why="An element is found from the start of its array."}
+A[2] at $12 + 2 \cdot 4 = 20$.
+:::
+
+:::answer
+**32** and **20**. The distances are fixed early. The running program adds them to the **frame pointer**, which leads to the record of the running call.
+:::
+::::
+
 ## Draw the activation tree
 
 **Spot it:** “activation tree”, “how many times is f called?”, “the sequence of calls and returns”.
@@ -210,7 +226,7 @@ Find the running call in the tree and go from parent to parent until main. Those
 C(4) = 9, and main makes **10** calls.
 :::
 
-:::step{why="The first argument falls by 1 at each step, so the left edge of the tree is the longest path."}
+:::step{why="The first argument falls by 1 at each step, so the chain of first calls is the longest path."}
 main, f(4), f(3), f(2), f(1): 5 nodes.
 :::
 
@@ -274,7 +290,7 @@ With main **4 records**, two of them of `even`. Recursion through a second proce
 ::::
 
 ::::example{#ex-stack-bytes view="row" level="gate" title="How many bytes at most?" adds="memory follows the longest path, time follows the number of nodes" depth="quick"}
-Each record of `f` takes 40 bytes and main takes 60. How many bytes of stack does `f(4)` need?
+Each record of `f` takes 40 bytes and main takes 60. How many bytes of stack does `f(3)` need?
 
 ```c
 int f(n) {
@@ -282,19 +298,48 @@ int f(n) {
   return f(n - 1) + f(n - 2);
 }
 void main() {
-  print(f(4));
+  print(f(3));
 }
 ```
 
 :::step{why="Only the calls of one path are in memory together."}
-The longest path holds f(4), f(3), f(2), f(1): four records of `f`.
+The longest path holds f(3), f(2), f(1): three records of `f`.
 :::
 
 :::answer
-$4 \cdot 40 + 60 = 220$ bytes. Counting all nine calls would give 420, a tempting wrong answer.
+$3 \cdot 40 + 60 = 180$ bytes. Counting all five calls would give 260, a tempting wrong answer.
 :::
 
 :::machine{#fig-stack-wide spec="cd-09-ex-stack-wide" depth="quick"}
+:::
+::::
+
+::::example{#ex-stack-tail view="row" level="gate" title="When the last act is the call" adds="a tail call can reuse the record, so recursion need not grow the stack" depth="quick"}
+`sum(n, s)` returns `sum(n - 1, s + n)` and does nothing afterwards. `fact(n)` returns `n * fact(n - 1)`. Which one can run in a stack of fixed size?
+
+```c
+int sum(n, s) {
+  if (n == 0) return s;
+  return sum(n - 1, s + n);
+}
+void main() {
+  print(sum(2, 0));
+}
+```
+
+:::step{why="After the inner call, sum only hands the result on. Its n and s are never used again."}
+The inner call may **overwrite** the record of the outer one: n = 1 and s = 2, then n = 0 and s = 3.
+:::
+
+:::step{why="fact must still multiply by its own n after the inner call."}
+Its records have to wait, so they pile up.
+:::
+
+:::answer
+**sum**, if the compiler reuses the record: 2 records instead of 4. This is a **tail call**. The output is 3 either way.
+:::
+
+:::machine{#fig-stack-tail spec="cd-09-ex-stack-tail" depth="quick"}
 :::
 ::::
 

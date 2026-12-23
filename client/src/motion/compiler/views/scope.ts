@@ -175,7 +175,7 @@ export function regions(p: Program): Region {
       }
       if (s.k === 'let') r.own.push([s.name, s.line])
       else if (s.k === 'fn') inner(s.fn.name, s.fn.body, s.fn.params.map((x) => [x.name, s.line]))
-      else if (s.k === 'block') inner(`block, line ${s.line}`, s.body, [])
+      else if (s.k === 'block') inner(`block of line ${s.line}`, s.body, [])
       else if (s.k === 'if') [s.then, s.other].forEach((b) => walk(b, r))
       else if (s.k === 'while') walk(s.body, r)
     }
@@ -204,6 +204,8 @@ export function visible(p: Program, line: number) {
   return out
 }
 
+/** A box in a sentence: `f`, or `the block of line 6`. */
+const theBox = (r: Region) => (r.name.startsWith('block of') ? `the ${r.name}` : r.name)
 const inWords = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 
 function boxes(lines: string[], ask: string): RecordLesson {
@@ -230,7 +232,7 @@ function boxes(lines: string[], ask: string): RecordLesson {
     pictures.push(structuredClone({ areas: [], arrows: [], nest: draw(root) }))
   }
   tone.set(start.id, 'now')
-  step(`Line ${line} is in ${start.name}`, `Find the smallest box around line ${line}. The search starts there and only goes outwards.`)
+  step(`Line ${line} is in ${theBox(start)}`, `Find the smallest box around line ${line}. The search starts there and only goes outwards.`)
   let found: { r: Region; at: number } | null = null
   const usable: string[] = [], hidden: string[] = []
   for (let r: Region | null = start; r; r = r.up) {
@@ -242,7 +244,7 @@ function boxes(lines: string[], ask: string): RecordLesson {
           found = { r, at: r.own[i][1] }
           tone.set(`${r.id}.${i}`, 'now')
           tone.set(r.id, 'new')
-          step(`${want} is the one of line ${found.at}`, `${r.up ? `${r.name} declares` : 'The globals have'} ${want}, and this is the first box that has it. The search stops here.`, found.at)
+          step(`${want} is the one of line ${found.at}`, `${r.up ? `${theBox(r).replace(/^the /, 'The ')} declares` : 'The globals have'} ${want}, and this is the first box that has it. The search stops here.`, found.at)
           continue
         }
         tone.set(`${r.id}.${i}`, 'gone')
@@ -252,7 +254,7 @@ function boxes(lines: string[], ask: string): RecordLesson {
       }
       if (!found) {
         const late = r.own.find(([name]) => name === want)
-        step(`No ${want} in ${r.name}`, `${late ? `Its ${want} is declared on line ${late[1]}, after line ${line}. ` : ''}${r.up ? `Go one box out, to ${r.up.name}.` : 'There is no box further out.'}`)
+        step(`No ${want} in ${theBox(r)}`, `${late ? `Its ${want} is declared on line ${late[1]}, after line ${line}. ` : ''}${r.up ? `Go one box out, to ${theBox(r.up)}.` : 'There is no box further out.'}`)
       }
     } else {
       const here = r.own.map(([name, l], i) => ({ name, l, i })).filter((x) => x.l <= line)

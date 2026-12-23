@@ -90,6 +90,38 @@ It prints **8 3**. The pointers are passed by value, and the cells they lead to 
 :::
 ::::
 
+::::example{#ex-shared-object view="row" level="medium" title="Objects in Java and Python" adds="a copied reference reaches the same object, but cannot move the caller's variable" depth="quick"}
+Java and Python pass a copy of the **arrow** to an object. This program does the same with a pointer. What does it print?
+
+```c
+void change(p) {
+  *p = 9;
+  p = new(5);
+  print(*p);
+}
+void main() {
+  int *a = new(1);
+  change(a);
+  print(*a);
+}
+```
+
+:::step{why="Both arrows lead to the same object."}
+`*p = 9` is seen by main as well.
+:::
+
+:::step{why="p is only a copy of a."}
+`p = new(5)` turns the copy to a new object. The arrow of main stays.
+:::
+
+:::answer
+**5**, then **9**. So this is call by value, not by reference: by reference main would print 5 too.
+:::
+
+:::machine{#fig-shared-object spec="cd-10-ex-shared-object" depth="quick"}
+:::
+::::
+
 ::::example{#ex-only-out view="row" level="medium" title="Only at the end" adds="call by result: nothing goes in, the last value comes out" depth="quick"}
 A parameter is not given any value at the call. The body stores into it, and at the return that value is copied into the
 argument. Which rule is this?
@@ -442,7 +474,7 @@ exception, reference has already changed the variable and value-result has not.
 **Spot it:** “call by name”, “call by need”, “lazy evaluation”.
 
 By **name** the argument travels as text, and each use works it out again with the values of that moment. By **need** the
-first use works it out, and the value is kept.
+first use works it out, and the value is kept. The piece of code that works it out is called a **thunk**.
 
 :::machine{#fig-name spec="cd-10-name" depth="quick"}
 :::

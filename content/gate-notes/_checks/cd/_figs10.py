@@ -220,6 +220,19 @@ void main() {
 }
 """
 add("ex-c-pointer", "scope/run", "C copies the addresses", focus="passing", fixed=True, program=program(POINTER))
+SHARED = """
+void change(p) {
+  *p = 9;
+  p = new(5);
+  print(*p);
+}
+void main() {
+  int *a = new(1);
+  change(a);
+  print(*a);
+}
+"""
+add("ex-shared-object", "runtime/run", "The arrow is copied, the object is not", focus="memory", areas=True, fixed=True, program=program(SHARED))
 ELEMENT = """
 int i = 1;
 int A[4] = {5, 6, 7, 8};

@@ -142,6 +142,12 @@ def copy_and_store_back():
     assert out("int i = 1; void main() { int A[4] = {5, 6, 7, 8}; int x = A[i]; i = 3; x = 0; A[i] = x; print(A[1], A[3]); }") == "6 0"
 
 
+@proves("ex-shared-object")
+def a_copy_of_the_arrow():
+    """The object changes for both, the variable of the caller stays. By reference the caller's arrow moves too."""
+    assert ways(prog("ex-shared-object"), "value", "reference") == ["5, 9", "5, 5"]
+
+
 @proves("ex-pointer", "ex-swap", "ex-temp", "ex-same", "cse-2004-cs-2", "cse-2006-cs-56")
 def reference_examples():
     """What the programs print by reference and by value."""

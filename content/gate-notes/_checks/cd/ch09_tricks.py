@@ -160,8 +160,30 @@ def deepest_moments():
         assert run(prog("ex-stack-fact", N=n)).most == n + 2
     m = run(prog("ex-stack-mutual"))
     assert m.stack(4) == ["main", "even(2)", "odd(1)", "even(0)"] and m.most == 4
-    f = run(prog("ex-stack-wide", N=4))
-    assert (f.most - 1) * 40 + 60 == 220 and (len(f.calls) - 1) * 40 + 60 == 420
+    f = run(prog("ex-stack-wide", N=3))
+    assert (f.most - 1) * 40 + 60 == 180 and (len(f.calls) - 1) * 40 + 60 == 260
+
+
+@proves("ex-stack-tail")
+def one_record_for_a_tail_call():
+    """Four records as written; one record overwritten in a loop gives the same result for every n. fact needs its n afterwards."""
+    text = prog("ex-stack-tail")
+    assert out(text) == "3" and run(text).most == 4
+    reuse = "int sum(n, s) { while (n > 0) { s = s + n; n = n - 1; } return s; } void main() { print(sum(2, 0)); }"
+    for n in range(9):
+        a, b = text.replace("sum(2", f"sum({n}"), reuse.replace("sum(2", f"sum({n}")
+        assert out(a) == out(b) and run(a).most == n + 2 and run(b).most == 2
+    wrong = "int fact(n) { while (n > 0) n = n - 1; return 1 * n; } void main() { print(fact(3)); }"
+    assert out(wrong) != out(prog("ex-stack-fact", N=3))
+
+
+@proves("ex-offset")
+def distances_in_a_record():
+    """The sizes in front of each field added up."""
+    at, start = {}, 0
+    for name, size in [("control link", 4), ("return address", 4), ("x", 4), ("A", 5 * 4), ("y", 4)]:
+        at[name], start = start, start + size
+    assert (at["x"], at["A"], at["y"], at["A"] + 2 * 4) == (8, 12, 32, 20)
 
 
 # ── Lesson 3 ────────────────────────────────────────────────────────────────
