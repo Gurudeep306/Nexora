@@ -9,15 +9,17 @@ const pack: LangPack = {
 int age = 19;   // @make
 int copy = age;   // @copy
 age = 30;   // @change
-std::cout << age << " " << copy << "\n";   // @print
+std::cout << age << " "   // @print
+  << copy << "\n";   // @print
 `,
     'pl-var-swap': prog`
-int a = 5;   // @start
-int b = 9;
+int a = {=a};   // @start
+int b = {=b};
 int temp = a;   // @save
 a = b;   // @move
 b = temp;   // @back
-std::cout << a << " " << b << "\n";   // @print
+std::cout << a << " "   // @print
+  << b << "\n";   // @print
 `,
     'pl-var-types': prog`
 int age = 19;   // @age
@@ -35,6 +37,7 @@ std::cout << SEATS << "\n";   // @end
 int best_score = 92;   // @good
 int 2nd_score = 85;   // @digit
 int best score = 92;   // @space
+int return = 90;   // @kept
 `,
   },
   syntax: {
@@ -166,22 +169,22 @@ int main() {
 #include <iostream>
 
 int main() {
-    const int PRICE = 40;
+    const int PRICE = 50;
     std::cout << PRICE * 2 << "\n";
     std::cout << PRICE * 5 << "\n";
 }
 `,
-      out: '80\n200\n',
+      out: '100\n250\n',
     },
     capitals: {
       code: prog`
 #include <iostream>
 
 int main() {
-    const int MAX = 100;
-    int max = 64;
-    std::cout << max << "\n";
-    std::cout << MAX << "\n";
+    const int SCORE = 100;
+    int score = 64;
+    std::cout << score << "\n";
+    std::cout << SCORE << "\n";
 }
 `,
       out: '64\n100\n',
@@ -197,6 +200,7 @@ int main() {
     std::cout << "age" << "\n";
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: 'age\n',
       why: 'In quotes, age is just three letters. Without quotes it means the value.',
@@ -222,6 +226,7 @@ int main() {
     std::cout << a << " " << b << "\n";
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: '9 9\n',
       why: 'The first line overwrites a, so its 5 is gone. The second line copies 9 back into b. Save one value first.',
@@ -248,6 +253,7 @@ int main() {
     std::cout << age + 1 << "\n";
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'main.cpp:4:15: error: invalid conversion from ‘const char*’ to ‘int’ [-fpermissive]\n    4 |     int age = "19";\n      |               ^~~~\n      |               |\n      |               const char*',
       match: 'invalid conversion',
@@ -272,6 +278,7 @@ int main() {
     std::cout << SEATS << "\n";
 }
 `,
+      line: 5,
       kind: 'compile',
       shows: 'main.cpp:5:11: error: assignment of read-only variable ‘SEATS’\n    5 |     SEATS = 80;\n      |     ~~~~~~^~~~',
       match: 'read-only variable',
@@ -286,28 +293,29 @@ int main() {
 `,
       out: '72\n',
     },
-    space: {
+    kept: {
       code: prog`
 #include <iostream>
 
 int main() {
-    int best score = 92;
-    std::cout << best << "\n";
+    int return = 90;
+    std::cout << return * 2 << "\n";
 }
 `,
+      line: [4, 5],
       kind: 'compile',
-      shows: 'main.cpp:4:14: error: expected initializer before ‘score’\n    4 |     int best score = 92;\n      |              ^~~~~',
-      match: 'expected',
-      why: 'A space ends a name, so score is an extra word nobody expected. Write best_score.',
+      shows: 'main.cpp:4:9: error: expected unqualified-id before ‘return’\n    4 |     int return = 90;\n      |         ^~~~~~',
+      match: 'before ‘return’',
+      why: 'return is one of the language\'s own words, so it can\'t be a name. Write return_fare.',
       fix: prog`
 #include <iostream>
 
 int main() {
-    int best_score = 92;
-    std::cout << best_score << "\n";
+    int return_fare = 90;
+    std::cout << return_fare * 2 << "\n";
 }
 `,
-      out: '92\n',
+      out: '180\n',
     },
   },
   arrange: {
@@ -339,34 +347,45 @@ int main() {
 #include <iostream>
 
 int main() {
-    int apples = 7;
+    // This part reads apples.
+    int apples;
+    std::cin >> apples;
+
     std::cout << apples << "\n";
-    // your code here
+    // add 5 to apples, then print it again
 }
 `,
+      idiom: '`apples += 5` says the same, shorter. Most programmers write it that way.',
     },
     rotate: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int a = 1;
-    int b = 2;
-    int c = 3;
+    // This part reads a, b and c.
+    int a, b, c;
+    std::cin >> a >> b >> c;
+
     // your code here
     std::cout << a << " " << b << " " << c << "\n";
 }
 `,
+      idiom: '`std::rotate` does this for a whole list. For three variables, this is what people write.',
     },
     'half-rupee': {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int price = 99;
+    // This part reads price.
+    double price;
+    std::cin >> price;
+
+    // your code here
     std::cout << price << "\n";
 }
 `,
+      idiom: '`double` is the usual decimal type; `auto higher = price + 0.5;` lets the compiler choose it.',
     },
     'bigger-bus': {
       starter: prog`
@@ -374,23 +393,31 @@ int main() {
 
 int main() {
     const int SEATS = 40;
+    // This part reads buses.
+    int buses;
+    std::cin >> buses;
+
     std::cout << SEATS << "\n";
     std::cout << SEATS * 2 << "\n";
-    std::cout << SEATS * 7 << "\n";
+    std::cout << SEATS * buses << "\n";
 }
 `,
+      idiom: '`constexpr int seats = 50;` is the modern form for a number known before the program runs.',
     },
     room: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    int length = 12;
-    int width = 5;
+    // This part reads length and width.
+    int length, width;
+    std::cin >> length >> width;
+
     std::cout << length * width << "\n";
     // your code here
 }
 `,
+      idiom: 'In a longer program, give the result a name too: `perimeter` says more than the sum does.',
     },
   },
   questions: {

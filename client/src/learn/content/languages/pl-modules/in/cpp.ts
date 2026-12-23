@@ -34,78 +34,85 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.cpp                                @start
-#include "prices.hpp"                   // @join
+// main.cpp                         @start
+#include "prices.hpp"            // @join
 #include "report.hpp"
 int main() {
-    int amount = prices::total(price, 3);  // @call
-    report::show(amount);               // @print
+  int amount =                   // @call
+    prices::total({=price}, 3);  // @call
+  report::show(amount);          // @print
 }
 
 // prices.cpp
-int prices::total(int price, int quantity) {  // @total
-    int amount = price * quantity;
-    return amount + tax(amount);        // @add
+int prices::total(int price,     // @total
+                  int n) {       // @total
+  int amount = price * n;
+  return amount + tax(amount);   // @add
 }
-static int tax(int amount) {            // @tax
-    return amount * 5 / 100;            // @later
+static int tax(int amount) {     // @tax
+  return amount * 5 / 100;       // @later
 }
 
 // report.cpp
-void report::show(int amount) {         // @show
-    std::cout << "to pay: " << amount << "\n";
+void report::show(int amount) {  // @show
+  std::cout << "to pay: "
+            << amount << "\n";
 }
 `,
       words: { main: 'main.cpp', prices: 'prices.cpp', report: 'report.cpp', start: 'main' },
     },
     'pl-mod-door': {
       code: prog`
-// prices.cpp                              @start
-static int tax(int amount) {            // @inner,free
-    return amount * 5 / 100;
+// prices.cpp                             @start
+static int tax(int amount) {           // @inner,free
+  return amount * 5 / 100;
 }
 int prices::total(int amount) {
-    return amount + tax(amount);
+  return amount + tax(amount);
 }
 
 // main.cpp
-#include "prices.hpp"                   // @open
-std::cout << prices::total(price);      // @back
-std::cout << tax(price);                // @closed
+#include "prices.hpp"                  // @open
+int pay = prices::total({=price});  // @back
+int t = tax({=price});            // @closed
 `,
       words: { main: 'main.cpp', prices: 'prices.cpp', start: 'main', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
-// two files: main.cpp and prices.cpp      @start
-g++ -c main.cpp                         // @one
-g++ -c prices.cpp                       // @two
-g++ main.o prices.o -o shop             // @join
+// main.cpp and prices.cpp      @start
+g++ -c main.cpp              // @one
+g++ -c prices.cpp            // @two
+g++ main.o prices.o -o shop  // @join
 
-// prices.cpp was changed                  @change
-g++ -c prices.cpp                       // @again
-g++ main.o prices.o -o shop             // @done
+// prices.cpp was changed       @change
+g++ -c prices.cpp            // @again
+g++ main.o prices.o -o shop  // @done
 `,
       words: { main: 'main.cpp', prices: 'prices.cpp', mainOut: 'main.o', pricesOut: 'prices.o', exe: 'shop', total: 'total', hole: 'It has a gap: where is total?', join: 'The linker joins them and fills the gap.' },
     },
     'pl-mod-circle': {
       code: prog`
 // main.cpp
-#include "cart.hpp"                     // @start
+#include "cart.hpp"          // @start
 
 // cart.cpp
-#include "offers.hpp"                   // @there
-int price() { return 200; }             // @look
-int pay() { return price() - offer(); }
+#include "offers.hpp"        // @there
+int price() { return 200; }  // @look
+int pay() {
+  return price() - offer();
+}
 
 // offers.cpp
-#include "cart.hpp"                     // @back,stuck
-int offer() { return price() / 10; }
+#include "cart.hpp"          // @back,stuck
+int offer() {
+  return price() / 10;
+}
 
 // prices.cpp
-int price() { return 200; }             // @move,done
+int price() { return 200; }  // @move,done
 `,
-      words: { main: 'main.cpp', cart: 'cart.cpp', offers: 'offers.cpp', prices: 'prices.cpp', stuck: 'It builds, but neither file can be used, tested or understood without the other.' },
+      words: { main: 'main.cpp', cart: 'cart.cpp', offers: 'offers.cpp', prices: 'prices.cpp', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {

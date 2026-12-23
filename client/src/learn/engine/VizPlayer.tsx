@@ -66,6 +66,7 @@ export function VizPlayer({
   initial,
   syncTo,
   own,
+  onAnswer,
 }: {
   algo: Algorithm
   className?: string
@@ -74,6 +75,8 @@ export function VizPlayer({
   syncTo?: number | null
   /** The languages course: the reader's language and this animation's code in it. The steps are recorded for that language, and there are no code tabs. */
   own?: { lang: PlLang; code: string; words: Record<string, string> }
+  /** The question the animation stops for was answered. */
+  onAnswer?: (right: boolean) => void
 }) {
   const defaults = useMemo(() => Object.fromEntries(algo.inputs.map((f) => [f.name, initial?.[f.name] ?? f.default])), [algo, initial])
   const [draft, setDraft] = useState<Record<string, string>>(defaults)
@@ -181,6 +184,7 @@ export function VizPlayer({
       resetKey={applied}
       syncTo={syncTo}
       className={className}
+      onAnswer={onAnswer}
       after={
         (own ? algo.inputs.length > 0 : frames.length > 0) ? (
           <>

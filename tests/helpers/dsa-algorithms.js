@@ -90,4 +90,4 @@ function defaults(algo) {
   return out;
 }
 
-module.exports = { loadAlgorithms, loadLanguageRuns, defaults };
+module.exports = { hook, loadAlgorithms, loadLanguageRuns, defaults };

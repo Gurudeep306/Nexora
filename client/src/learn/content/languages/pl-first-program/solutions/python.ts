@@ -22,7 +22,10 @@ print("Marks saved")
 print("Goodbye")
 `,
   'fix-change': prog`
-print("Change:", 100 - (30 + 20))
+# This part reads paid, first and second.
+paid, first, second = map(int, input().split())
+
+print("Change:", paid - (first + second))
 `,
 }
 export default solutions

@@ -3,25 +3,34 @@ import { prog } from '../../prog'
 
 const solutions: PackSolutions = {
   lamps: prog`
-const lamps = 0b100101;
-console.log(lamps);
+// This part reads today.
+const today = Number(require("fs").readFileSync(0, "utf8"));
+
+const code = 0b100101;
+console.log(code + today);
 `,
   changed: prog`
-const before = 29;
-const after = 23;
+// This part reads before and after.
+const [before, after] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log(before ^ after);
 `,
   power: prog`
-console.log(1 << 10);
+// This part reads n.
+const n = Number(require("fs").readFileSync(0, "utf8"));
+
+console.log(1 << n);
 `,
   'switch-off': prog`
-const lights = 13;
+// This part reads lights.
+const lights = Number(require("fs").readFileSync(0, "utf8"));
+
 console.log(lights & ~8);
 `,
   pack: prog`
-const r = 255;
-const g = 136;
-const b = 0;
+// This part reads r, g and b.
+const [r, g, b] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
 console.log((r << 16) | (g << 8) | b);
 `,
 }

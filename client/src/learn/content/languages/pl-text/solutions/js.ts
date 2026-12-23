@@ -3,25 +3,34 @@ import { BT, prog } from '../../prog'
 
 const solutions: PackSolutions = {
   twice: prog`
-const d = "7";
+// This part reads d.
+const d = require("fs").readFileSync(0, "utf8").trim();
+
 console.log(Number(d) * 2);
 `,
   room: prog`
-const s = "नमस्ते";
+// This part reads s.
+const s = require("fs").readFileSync(0, "utf8").trim();
+
 const left = 20 - new TextEncoder().encode(s).length;
 console.log(s, left);
 `,
   quoted: prog`
-console.log("\"C:\\temp\"");
+// This part reads name.
+const name = require("fs").readFileSync(0, "utf8").trim();
+
+console.log(${BT}"C:\\${'$'}{name}"${BT});
 `,
   report: prog`
-const name = "Asha";
-const right = 37;
-const total = 40;
+// This part reads name, right and total.
+const [name, right, total] = require("fs").readFileSync(0, "utf8").trim().split(" ");
+
 console.log(${BT}${'$'}{name} scored ${'$'}{right} of ${'$'}{total}${BT});
 `,
   hat: prog`
-const s = "cat";
+// This part reads s.
+const s = require("fs").readFileSync(0, "utf8").trim();
+
 console.log("h" + s.slice(1));
 `,
 }

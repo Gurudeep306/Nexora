@@ -6432,6 +6432,8 @@ app.get(
 );
 
 app.use(createLearnRouter({ get, all, run }));
+app.use(require("./learn/keep").createKeepRouter({ get, all, run }));
+app.use(require("./learn/health").createHealthRouter({ get, all, run }));
 app.use(require("./routes/today").createTodayRouter({ all }));
 
 // GATE CSE / IT / DA past-year question bank

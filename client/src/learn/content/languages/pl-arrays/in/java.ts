@@ -20,7 +20,8 @@ xs.add(at, 15);                   // @shift,put
 System.out.println(xs);           // @after
 `,
     'pl-arr-grow': prog`
-var xs = new ArrayList<Integer>(4); // @start
+List<Integer> xs =
+    new ArrayList<>(4);            // @start
 for (int x = 1; x <= n; x++) {
     // full? a bigger block          @full,bigger,copy,free
     xs.add(x);                    // @push

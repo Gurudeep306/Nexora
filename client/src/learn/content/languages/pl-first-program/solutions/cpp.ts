@@ -41,7 +41,11 @@ int main() {
 #include <iostream>
 
 int main() {
-    std::cout << "Change: " << 100 - (30 + 20) << "\n";
+    // This part reads paid, first and second.
+    int paid, first, second;
+    std::cin >> paid >> first >> second;
+
+    std::cout << "Change: " << paid - (first + second) << "\n";
 }
 `,
 }

@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const fixed: Page = {
   id: 'fixed',
   title: 'A row of numbered places',
-  summary: 'One name for many values. Each has a position, and positions start at 0.',
+  summary: 'One name, many values. Positions start at 0.',
   blocks: [
     { t: 'viz', algo: 'pl-arr-index', caption: 'Side by side, all the same size. One sum finds any item.' },
     { t: 'syntax', id: 'fixed', title: 'Make it, change it, read it' },
@@ -19,7 +19,7 @@ const fixed: Page = {
       ask: {
         q: 'a is 3, 1, 4, 1, 5. The program puts 9 in a[2]. What does a hold now?',
         options: ['3 9 4 1 5', '3 1 9 1 5', '3 1 9 4 1 5', '9 1 4 1 5'],
-        answer: 1,
+        answer: 1, miss: ['That is a[1], the second place. Counting starts at 0.', '', 'Writing replaces the 4. It does not push it along.', 'That is a[0], the first place.'],
         why: 'Position 2 is the third place, because counting starts at 0. The 4 is replaced and nothing moves.',
       },
     },
@@ -86,7 +86,7 @@ const fixed: Page = {
 const boundsPage: Page = {
   id: 'bounds',
   title: 'One step past the end',
-  summary: 'Five items have positions 0 to 4. What happens at 5?',
+  summary: 'Five items: 0 to 4. What happens at 5?',
   blocks: [
     { t: 'viz', algo: 'pl-arr-bounds', caption: 'Try 4, then −1.' },
     { t: 'syntax', id: 'safe', title: 'Look before you read' },
@@ -98,7 +98,7 @@ const boundsPage: Page = {
       ask: {
         q: 'There are 5 items and the input is 5. What does it print?',
         options: ['the last item', 'no item 5', 'an error message'],
-        answer: 1,
+        answer: 1, miss: ['The last item is at position 4.', '', 'The test stops the bad read before it happens.'],
         why: '5 is not below 5, so the program never tries to read. The last item is at position 4.',
       },
     },
@@ -159,7 +159,7 @@ Compilers can often prove a position is safe, in a for-each loop for example, an
 const lists: Page = {
   id: 'lists',
   title: 'Lists that grow',
-  summary: 'Add, insert, remove. The end is cheap, the front is not.',
+  summary: 'The end is cheap, the front is not.',
   blocks: [
     { t: 'viz', algo: 'pl-arr-insert', caption: 'Everything after the new item makes room. Try inserting at 4.' },
     { t: 'syntax', id: 'ops', title: 'Five things to do with a list' },
@@ -170,7 +170,7 @@ const lists: Page = {
       ask: {
         q: 'Start with 10, 20, 30. Insert 15 at position 1, remove the first, add 40 at the end. What is left?',
         options: ['10 15 20 30 40', '15 20 30 40', '20 15 30 40', '15 10 20 30'],
-        answer: 1,
+        answer: 1, miss: ['The 10 was removed.', '', '15 goes to position 1, in front of the 20.', 'The 10 is removed, and 40 is still to come.'],
         why: '10 15 20 30, then 15 20 30, then 15 20 30 40.',
       },
     },
@@ -232,7 +232,7 @@ So a loop that removes the first item again and again gets slow quickly: 100,000
 const growth: Page = {
   id: 'growth',
   title: 'A full list moves house',
-  summary: 'A list keeps spare room. When it runs out, it moves to a bigger block.',
+  summary: 'When a list runs out of room, it moves.',
   blocks: [
     { t: 'viz', algo: 'pl-arr-grow', caption: '**Length** is how many items there are. **Capacity** is how many fit.' },
     { t: 'syntax', id: 'reserve', title: 'Ask for the room first' },
@@ -243,7 +243,7 @@ const growth: Page = {
       ask: {
         q: 'The list starts with no room and doubles each time it is full: 1, 2, 4, 8, 16. Ten items are added. How many copies are made on the way?',
         options: ['10', '15', '45', '100'],
-        answer: 1,
+        answer: 1, miss: ['That counts the ten items going in, not the old ones moving.', '', 'That would be a move for every single item. Doubling makes moves rare.', 'That is ten times ten. No move copies more than 8.'],
         why: '1 + 2 + 4 + 8 = 15. Fewer than two for each item added.',
       },
     },
@@ -304,6 +304,21 @@ With one more place each time, the copies are 1 + 2 + 3 + … + (n − 1), about
           ],
         },
         { t: 'door', topic: 'pl-dynamic-memory', langs: ['c', 'cpp'], say: 'How a program asks for a block and gives it back:' },
+      ],
+    },
+    {
+      t: 'deeper',
+      title: 'Our sources for arrays and lists',
+      blocks: [
+        {
+          t: 'md',
+          md: `Explained in our own words, from:
+
+- Thomas Cormen, Charles Leiserson, Ronald Rivest and Clifford Stein, *Introduction to Algorithms*, 3rd edition, section 17.4: tables that grow.
+- Brian Kernighan and Dennis Ritchie, *The C Programming Language*, 2nd edition, sections 1.6 and 5.3: arrays, and pointers into them.
+- Joshua Bloch, *Effective Java*, 3rd edition, item 28: prefer lists to arrays.
+- The official pages: [Python](https://docs.python.org/3/tutorial/datastructures.html), [Java](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections), [C](https://en.cppreference.com/c/language/array), [C++](https://en.cppreference.com/cpp/container/vector), [Go](https://go.dev/blog/slices-intro), [Rust](https://doc.rust-lang.org/book/ch08-01-vectors.html).`,
+        },
       ],
     },
   ],

@@ -57,6 +57,7 @@ export const blocks: Algorithm = {
       }
       R.clear()
       if (!flat) R.pop()
+      t.ask({ q: 'The loop is over. What is left?', answer: flat ? 'all three' : 'only total', wrong: flat ? ['only total', 'total and i'] : ['total and i', 'all three'] })
       t.print(String(total))
       R.role('total', 'active')
       t.step('done', flat ? 'The loop is over, but i and square are still here.' : 'The loop closes and takes i with it. Only total is left.')
@@ -88,6 +89,7 @@ export const globals: Algorithm = {
       const sell = (price: number, first: boolean) => {
         R.clear().push('sell', { price }).role('price', 'active')
         t.step('call', first ? `sell opens its own room, with price ${price}.` : `A new call, a new room: price is ${price}.`)
+        if (!first) t.ask({ q: `${till} is ${sum}. What will it be now?`, answer: String(sum + price), wrong: [String(price), String(sum), String(sum + price + 1)] })
         sum += price
         R.clear().set(till, sum, 1).role(till, 'active', 1)
         t.step('add', `sell changes the shared ${till}: ${sum}.`)
@@ -130,6 +132,7 @@ export const shadow: Algorithm = {
       t.step('use', 'In here, x means the nearest one. The outer x is hidden, not changed.')
       R.clear().note(undefined, 1).pop()
       t.step('leave', 'The inner room closes and its x is gone.')
+      t.ask({ q: 'What is x out here?', answer: String(o), wrong: [String(i), 'nothing', String(o + 1)] })
       R.role('x', 'active')
       t.print(String(o))
       t.step('after', `Out here x is what it always was: ${o}.`)
@@ -157,6 +160,7 @@ export const life: Algorithm = {
       for (let c = 1; c <= calls; c++) {
         S.clear().push('tick', { fresh: 0 }).role('fresh', 'active')
         t.step('call', c === 1 ? 'The call brings a frame, and in it a new fresh at 0.' : `Call ${c}: again a new fresh, again at 0.`)
+        if (c === 2 || calls === 1) t.ask({ q: `Both go up by 1. fresh and ${kept}?`, answer: `1 and ${c}`, wrong: c === 1 ? ['0 and 1', '1 and 0'] : ['2 and 2', '1 and 1'] })
         S.clear().set('fresh', 1).put('kept', kept, c, 'active')
         t.step('inc', `Both go up by 1. fresh is 1, ${kept} is ${c}.`)
         S.clear().pop()
@@ -203,9 +207,12 @@ export const lookup: Algorithm = {
       const R = t.rooms('rooms', `Where is ${name}?`)
       for (const [room, vars] of rooms) R.push(room, vars)
       t.step('start', `The innermost room uses ${name}. The search starts right there.`)
+      const has = (vars: Record<string, number | string>) => Object.keys(vars).find((k) => k === name || (lang === 'rust' && k === name.toUpperCase() && k === 'TOTAL'))
+      const at = [...rooms].reverse().find(([, vars]) => has(vars))?.[0] ?? 'no room'
+      t.ask({ q: `Which room will give us ${name}?`, answer: at, wrong: [...rooms.slice(-3).map(([room]) => room), 'no room'].filter((x) => x !== at).slice(0, 2) })
       for (let up = 0; up < rooms.length; up++) {
         const [room, vars] = rooms[rooms.length - 1 - up]
-        const hit = Object.keys(vars).find((k) => k === name || (lang === 'rust' && k === name.toUpperCase() && k === 'TOTAL'))
+        const hit = has(vars)
         R.clear()
         if (hit) {
           R.role(hit, 'active', up).note('found', up)

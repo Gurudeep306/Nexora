@@ -6,7 +6,11 @@ const solutions: PackSolutions = {
 #include <iostream>
 
 int main() {
-    long long seconds = 36500LL * 24 * 60 * 60;
+    // This part reads days.
+    int days;
+    std::cin >> days;
+
+    long long seconds = static_cast<long long>(days) * 24 * 60 * 60;
     std::cout << seconds << "\n";
 }
 `,
@@ -14,18 +18,22 @@ int main() {
 #include <iostream>
 
 int main() {
-    int minutes = 500;
+    // This part reads minutes.
+    int minutes;
+    std::cin >> minutes;
+
     std::cout << minutes / 60 << " " << minutes % 60 << "\n";
 }
 `,
   average: prog`
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 
 int main() {
-    double a = 70.0;
-    double b = 85.0;
-    double c = 92.0;
+    // This part reads a, b and c.
+    double a, b, c;
+    std::cin >> a >> b >> c;
+
     std::cout << std::fixed << std::setprecision(1) << (a + b + c) / 3 << "\n";
 }
 `,
@@ -33,8 +41,10 @@ int main() {
 #include <iostream>
 
 int main() {
-    int price = 40;
-    int delivery = 25;
+    // This part reads price and delivery.
+    int price, delivery;
+    std::cin >> price >> delivery;
+
     std::cout << (price * 3 + delivery) * 2 << "\n";
 }
 `,
@@ -42,8 +52,10 @@ int main() {
 #include <iostream>
 
 int main() {
-    int right = 45;
-    int total = 60;
+    // This part reads right and total.
+    int right, total;
+    std::cin >> right >> total;
+
     std::cout << right * 100 / total << "\n";
 }
 `,

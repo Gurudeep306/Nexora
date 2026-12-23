@@ -6,7 +6,11 @@ const solutions: PackSolutions = {
 #include <stdio.h>
 
 int main(void) {
-    long long seconds = 36500LL * 24 * 60 * 60;
+    // This part reads days.
+    int days;
+    scanf("%d", &days);
+
+    long long seconds = (long long) days * 24 * 60 * 60;
     printf("%lld\n", seconds);
     return 0;
 }
@@ -15,7 +19,10 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int minutes = 500;
+    // This part reads minutes.
+    int minutes;
+    scanf("%d", &minutes);
+
     printf("%d %d\n", minutes / 60, minutes % 60);
     return 0;
 }
@@ -24,9 +31,10 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    double a = 70.0;
-    double b = 85.0;
-    double c = 92.0;
+    // This part reads a, b and c.
+    double a, b, c;
+    scanf("%lf %lf %lf", &a, &b, &c);
+
     printf("%.1f\n", (a + b + c) / 3);
     return 0;
 }
@@ -35,8 +43,10 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int price = 40;
-    int delivery = 25;
+    // This part reads price and delivery.
+    int price, delivery;
+    scanf("%d %d", &price, &delivery);
+
     printf("%d\n", (price * 3 + delivery) * 2);
     return 0;
 }
@@ -45,8 +55,10 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int right = 45;
-    int total = 60;
+    // This part reads right and total.
+    int right, total;
+    scanf("%d %d", &right, &total);
+
     printf("%d\n", right * 100 / total);
     return 0;
 }

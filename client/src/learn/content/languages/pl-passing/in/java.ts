@@ -6,11 +6,11 @@ const pack: LangPack = {
   animations: {
     'pl-pass-copy': prog`
 static int grow(int n) {
-    n += add;                    // @change
+    n += {=add};                 // @change
     return n;                    // @give
 }
 // in main
-int x = start;                   // @start
+int x = {=x};                    // @start
 grow(x);                         // @call1,ret1
 x = grow(x);                     // @call2,ret2`,
     'pl-pass-swap': prog`
@@ -267,6 +267,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: [3, 9],
       shows: 'sale: 40\nto pay: 80\n',
       why: 'halfOff changed its own price. The two only share a name.',
       fix: prog`
@@ -302,6 +303,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: [2, 11],
       shows: 'inside: 2 1\noutside: 1 2\n',
       why: 'swap got two copies and swapped those.',
       fix: prog`
@@ -321,7 +323,7 @@ public class Main {
 `,
       out: 'outside: 2 1\n',
     },
-    sharing: {
+    queue: {
       code: prog`
 import java.util.Arrays;
 
@@ -339,6 +341,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 5,
       shows: 'smallest: 10\nfirst in line: 10\n',
       why: 'sort works on the shared array. Finding the smallest also shuffled the caller\'s queue.',
       fix: prog`
@@ -376,6 +379,7 @@ public class Main {
 }
 `,
       kind: 'runtime',
+      line: 5,
       shows: 'Exception in thread "main" java.lang.UnsupportedOperationException',
       match: 'UnsupportedOperationException',
       why: 'A list from List.of never changes. It guards the caller, but only when the line runs.',
@@ -394,7 +398,7 @@ public class Main {
 `,
       out: '3\n',
     },
-    strings: {
+    upper: {
       code: prog`
 public class Main {
     public static void main(String[] args) {
@@ -405,6 +409,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: 'hi\n',
       why: 'toUpperCase makes a new text and hands it back. Nobody stored it.',
       fix: prog`
@@ -480,6 +485,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`x = grow(grow(grow(x)));` works too, but three lines read better.',
     },
     swap: {
       starter: prog`
@@ -499,6 +505,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Often a small `record Pair(int a, int b)` goes back instead of an array going in.',
     },
     raise: {
       starter: prog`
@@ -525,6 +532,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`Arrays.setAll(xs, i -> xs[i] + k)` does it in one line.',
     },
     middle: {
       starter: prog`
@@ -548,6 +556,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`Arrays.stream(xs).sorted().toArray()` makes a sorted copy in one go.',
     },
     cheer: {
       starter: prog`
@@ -567,6 +576,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`word + "!".repeat(n)` adds them all at once.',
     },
   },
   questions: {

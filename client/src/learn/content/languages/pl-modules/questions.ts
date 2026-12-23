@@ -13,6 +13,7 @@ export const questions: Question[] = [
     prompt: 'A 900-line program works. What is the best reason to split it into files?',
     options: ['It runs faster', 'It uses less memory', 'A change is easier to find, and touches less', 'Long files are not allowed'],
     answer: 2,
+    miss: ['The same instructions run, whatever file they came from.', 'The finished program holds the same code either way.', '', 'They are allowed. They are only hard to work in.'],
     explain: 'The computer does the same work either way. Files are for the people who read and change the code.',
   },
   {
@@ -25,6 +26,7 @@ export const questions: Question[] = [
     prompt: '`total` and `tax` are in the prices file, and `total` calls `tax`. The main file calls only `total`. What must main import?',
     options: ['total', 'tax', 'both', 'nothing'],
     answer: 0,
+    miss: ['', 'main never writes `tax`. Only `total` does, in its own file.', 'Only `total` is written in main.', '`total` lives in another file, so main has to ask for it.'],
     explain: 'A file imports the names it uses itself. How `total` gets its answer is the business of the prices file.',
   },
   {
@@ -49,6 +51,7 @@ export const questions: Question[] = [
     prompt: 'What do you gain by keeping a helper function closed?',
     options: ['Nobody can read its code', 'It runs faster', 'You can change or remove it without breaking other files', 'It takes less space'],
     answer: 2,
+    miss: ['Closed is not secret: anyone can open the file.', 'The same code runs, open or closed.', '', 'It takes just as much space.'],
     explain: 'Anyone can still open the file and read it. Closed means that no other file depends on it.',
   },
   {
@@ -61,6 +64,7 @@ export const questions: Question[] = [
     prompt: 'You write a helper function in the prices module, and nothing in your code says who may use it. What can other files do?',
     options: ['Use it from anywhere', 'Use it only from the same folder', 'Not use it at all'],
     answer: 0,
+    miss: ['', 'You would have to say so. Nothing here closes it.', 'You would have to close it yourself.'],
     explain: 'What you get for saying nothing differs from language to language.',
   },
   {
@@ -84,6 +88,7 @@ export const questions: Question[] = [
     prompt: 'Deep inside main, one line calls `totl` instead of `total`. That line runs only on Sundays. When do you find out?',
     options: ['When you build, before anything runs', 'On the first Sunday', 'When main starts', 'Never'],
     answer: 0,
+    miss: ['', 'A build checks lines that run only on Sundays too.', 'No program was made, so main never starts.', 'The build stops at that name.'],
     explain: 'Every name is checked while the program is built, whether its line ever runs or not.',
   },
   {
@@ -96,6 +101,7 @@ export const questions: Question[] = [
     prompt: 'The prices module prints `hi` while it is being set up. main and report both import it, and main imports report. How often is `hi` printed?',
     options: ['Never', 'Once', 'Twice', 'Three times'],
     answer: 1,
+    miss: ['It has to be set up before anyone can use it.', '', 'The second import gets the module that is already there.', 'Two files import it, and only the first import runs it.'],
     explain: 'The first import sets the module up. Every later import gets the one that is already there.',
   },
   {
@@ -108,6 +114,7 @@ export const questions: Question[] = [
     prompt: 'You get this message. What went wrong?',
     options: ['The code of `total` has a typing mistake in it', 'The file that holds `total` was not found', 'The program crashed inside `total`', '`total` gave back nothing'],
     answer: 1,
+    miss: ['Then the message would point at a line inside the function.', '', 'Nothing ran yet, so nothing crashed.', 'Nothing ran yet, so nothing was given back.'],
     explain: 'The message names a file or module that could not be found. Check its name, its folder, and where you started from.',
   },
   {
@@ -132,6 +139,7 @@ export const questions: Question[] = [
     prompt: 'You open a project you have never seen. Which file tells you which outside packages it uses?',
     options: ['go.mod', 'main.go', 'README.md', '.gitignore'],
     answer: 0,
+    miss: ['', 'That is where the program starts. It may use packages without saying their version.', 'It is written for people, and may be out of date.', 'It says which files Git should leave alone.'],
     explain: 'It says what the project is called and which outside packages it uses.',
   },
   {
@@ -144,6 +152,7 @@ export const questions: Question[] = [
     prompt: 'A project says "any version 2 of this package". It works for you and fails for your friend, who installed it today. What prevents this?',
     options: ['Deleting the list of packages', 'Sharing the lock file, which names exact versions', 'Copying your whole computer', 'Using fewer files'],
     answer: 1,
+    miss: ['Then nobody knows which packages are needed.', '', 'That would work, but one small file does the same.', 'The number of files has nothing to do with versions.'],
     explain: 'Your friend got a newer version 2 than you have. A lock file writes down the exact versions, so both of you install the same ones.',
   },
 ]

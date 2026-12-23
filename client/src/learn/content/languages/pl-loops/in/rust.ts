@@ -14,7 +14,7 @@ while n > 0 {           // @test,stop
 }
 println!("go!");    // @after
 `,
-      words: { before: 'let mut n = {n};', test: 'n > 0', body: 'println!(…, n)', step: 'n -= 1;', after: 'println!("go!")' },
+      words: { before: 'n = {n}', test: 'n > 0', body: 'println!(…, n)', step: 'n -= 1;', after: 'println!("go!")' },
     },
     'pl-loop-do': {
       code: prog`
@@ -28,7 +28,7 @@ loop {
 }
 println!("{count}");    // @after
 `,
-      words: { before: 'let mut count = 0;', body: 'count += 1;', step: 'n /= 10;', test: 'n == 0', after: 'println!("{count}")' },
+      words: { before: 'count = 0', body: 'count += 1;', step: 'n /= 10;', test: 'n == 0', after: 'println!(…)' },
     },
     'pl-loop-for': {
       code: prog`

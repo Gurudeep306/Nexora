@@ -29,16 +29,17 @@ def make_counter(count):         # @make
         return count
     return next_value            # @back
 
+a = make_counter({=start})
 a()                              # @call1
 a()                              # @call2
-b = make_counter(start)          # @second
+b = make_counter({=start})       # @second
 b()                              # @call3,done`,
     'pl-fn-binding': prog`
 n = first                        # @start
 def show():                      # @make
     return n                     # @call
 
-n = later                        # @change
+n = {=m}                         # @change
 print(show())                    # @done`,
     'pl-fn-pipeline': prog`
 even = [x for x in xs if x%2 == 0] # @start,filter
@@ -243,17 +244,17 @@ print(twice(add_three, 4))
     },
     lambdas: {
       code: prog`
-twice = lambda k: return k * 2
-print(twice(4))
+numbers = [4]
+print(*map(lambda k: return k * 2, numbers))
 `,
       kind: 'compile',
-      line: 1,
+      line: 2,
       shows: 'SyntaxError: invalid syntax',
       match: 'invalid syntax',
       why: 'A lambda is one expression, and its value goes back by itself. return is not allowed in it.',
       fix: prog`
-twice = lambda k: k * 2
-print(twice(4))
+numbers = [4]
+print(*map(lambda k: k * 2, numbers))
 `,
       out: '8\n',
     },

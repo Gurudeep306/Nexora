@@ -12,9 +12,11 @@ const y = square(a) + square(b); // @start,call,ret,add
 console.log(y);                  // @done`,
     'pl-fn-args': prog`
 function divide(total, size) {   // @bind
-  return [Math.trunc(total / size), total % size]; // @work,pack
+  const r = total % size;        // @work2
+  const q = (total - r) / size;  // @work1
+  return [q, r];                 // @pack
 }
-const [q, r] = divide(a, b);     // @start,call,unpack
+const [q, r] = divide({=a}, {=b}); // @start,call,unpack
 console.log(q, r);               // @done`,
     'pl-fn-stack': prog`
 function max2(a, b) {
@@ -34,11 +36,14 @@ function area(w, h) {            // @two
 }
 console.log(area(args));         // @call,stop`,
     'pl-fn-default': prog`
-function total(price, percent = 18) { // @bind,fill
-  return price + Math.trunc((price * percent) / 100); // @work
+function total(price,            // @bind
+               percent = 18) {   // @fill
+  const tax = price * percent;   // @work
+  return price
+    + Math.trunc(tax / 100);
 }
-console.log(total(a));           // @call1,done1
-console.log(total(a, b));        // @call2,done2`,
+total({=a});                     // @call1,done1
+total({=a}, {=b});               // @call2,done2`,
   },
   syntax: {
     define: [
@@ -239,6 +244,7 @@ function square(x) {
 console.log(square(7));
 `,
       kind: 'wrong',
+      line: 2,
       shows: 'undefined\n',
       why: '49 is worked out, then thrown away. A function without return gives undefined.',
       fix: prog`
@@ -252,25 +258,24 @@ console.log(square(7));
     },
     params: {
       code: prog`
-function divide(total, size) {
-  return [Math.trunc(total / size), total % size];
+function quotient(total, size) {
+  return Math.trunc(total / size);
 }
 
-const [q, r] = divide(17);
-console.log(q, r);
+console.log(quotient(17));
 `,
       kind: 'wrong',
-      shows: 'NaN NaN\n',
+      line: 5,
+      shows: 'NaN\n',
       why: 'No error: size is undefined, and 17 / undefined is NaN, "not a number".',
       fix: prog`
-function divide(total, size) {
-  return [Math.trunc(total / size), total % size];
+function quotient(total, size) {
+  return Math.trunc(total / size);
 }
 
-const [q, r] = divide(17, 5);
-console.log(q, r);
+console.log(quotient(17, 5));
 `,
-      out: '3 2\n',
+      out: '3\n',
     },
     overloading: {
       code: prog`
@@ -285,6 +290,7 @@ function area(w, h) {
 console.log(area(4));
 `,
       kind: 'wrong',
+      line: [1, 5, 9],
       shows: 'NaN\n',
       why: 'The second area replaced the first. h is undefined, so 4 * h is NaN.',
       fix: prog`
@@ -309,6 +315,7 @@ function greet(name, greeting = "Hello") {
 greet("Asha", null);
 `,
       kind: 'wrong',
+      line: 5,
       shows: 'null Asha\n',
       why: 'null counts as a value. Only a missing or undefined argument gets the default.',
       fix: prog`
@@ -338,6 +345,18 @@ function square(x) {
       ],
       out: '25\n',
     },
+    minutes: {
+      lines: [
+        'function split(all) {',
+        '  const seconds = all % 60;',
+        '  const minutes = {{(all - seconds) / 60|all - seconds}};',
+        '  return [{{minutes, seconds|seconds, minutes}}];',
+        '}',
+        'const [m, s] = split(130);',
+        'console.log(m, s);',
+      ],
+      out: '2 10\n',
+    },
   },
   makes: {
     cube: {
@@ -350,6 +369,7 @@ function cube(n) {
 const n = Number(require("fs").readFileSync(0, "utf8"));
 console.log(cube(n));
 `,
+      idiom: 'JavaScript has a sign for powers: `n ** 3`.',
     },
     order: {
       starter: prog`
@@ -362,6 +382,7 @@ const [a, b] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Num
 const [low, high] = order(a, b);
 console.log(low, high);
 `,
+      idiom: '`return [Math.min(a, b), Math.max(a, b)];` in one line.',
     },
     total: {
       starter: prog`
@@ -374,6 +395,39 @@ const numbers = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Nu
 if (numbers.length === 1) console.log(total(numbers[0]));
 else console.log(total(numbers[0], numbers[1]));
 `,
+      idiom: '`percent = 18` in the definition is all it takes.',
+    },
+    four: {
+      starter: prog`
+function max2(a, b) {
+  return a > b ? a : b;
+}
+
+function max4(a, b, c, d) {
+  // only call max2 in here
+  return max2(a, b);
+}
+
+const [a, b, c, d] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+console.log(max4(a, b, c, d));
+`,
+      idiom: '`Math.max(a, b, c, d)` takes as many as you like.',
+    },
+    area: {
+      starter: prog`
+function areaRect(w, h) {
+  return w * h;
+}
+
+function areaSquare(side) {
+  return side;
+}
+
+const sizes = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+if (sizes.length === 2) console.log(areaRect(sizes[0], sizes[1]));
+else console.log(areaSquare(sizes[0]));
+`,
+      idiom: 'Many would write one function with a default: `function area(w, h = w)`.',
     },
   },
   questions: {
@@ -389,7 +443,7 @@ console.log(x + y);` },
     'fn-def-void': { answer: 1, explain: 'A JavaScript function always hands something back. Without return it is undefined.' },
     'fn-def-c': { explain: 'A function declaration is hoisted: it is ready before the first line runs. An arrow function in a const is not.' },
     'fn-ovl-which': { answer: 1, explain: 'The name area now means the two-parameter function. h is undefined, so the answer is NaN, with no error.' },
-    'fn-par-two': { options: ['`const low, high = order(9, 4);`', '`const [low, high] = order(9, 4);`', '`const (low, high) = order(9, 4);`'], answer: 1, explain: 'Square brackets on the left take the array apart: low is 4, high is 9.' },
+    'fn-par-two': { options: ['`const low, high = order(9, 4);`', '`const [low, high] = order(9, 4);`', '`const (low, high) = order(9, 4);`'], answer: 1, miss: ['That makes low without a value.', '', 'Round brackets are not allowed here.'], explain: 'Square brackets on the left take the array apart: low is 4, high is 9.' },
   },
 }
 export default pack

@@ -120,6 +120,7 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-cmd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-cmd code { padding: 0; border: 0; box-shadow: none; background: none; color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-code); overflow-wrap: anywhere; }
 :root[data-ui='ink'] .plb-cmd > svg { flex: none; align-self: center; color: var(--err); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-run .plb-out { max-block-size: 420px; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-out[data-points] { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
 
 /* ── Break it: tap the wrong line ── */

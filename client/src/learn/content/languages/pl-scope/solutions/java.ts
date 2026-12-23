@@ -53,5 +53,46 @@ public class Main {
     }
 }
 `,
+  marks: prog`
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int pupils = in.nextInt();
+        for (int p = 0; p < pupils; p++) {
+            int sum = 0;
+            for (int k = 0; k < 3; k++) {
+                int mark = in.nextInt();
+                sum += mark;
+            }
+            System.out.println(sum);
+        }
+    }
+}
+`,
+  limit: prog`
+import java.util.Scanner;
+
+public class Main {
+    static int limit = 50;
+
+    static int above(int speed, int allowed) {
+        return speed > allowed ? speed - allowed : 0;
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int speed = in.nextInt();
+        int school = in.nextInt();
+        if (school == 1) {
+            int limit = 30;
+            System.out.println(above(speed, limit));
+        } else {
+            System.out.println(above(speed, limit));
+        }
+    }
+}
+`,
 }
 export default solutions

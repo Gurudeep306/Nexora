@@ -14,13 +14,14 @@ import { BreakItBlock } from './BreakItBlock'
 import { ProjectBlock } from './ProjectBlock'
 import { ArrangeBlock } from './ArrangeBlock'
 import { MakeBlock } from './MakeBlock'
-import { Beat, FromPack, useTopicPack } from './packs'
+import { Beat, FromPack, useAnswered, useTopicPack } from './packs'
 import './pl-ink.css'
 
 type PlBlock = Extract<Block, { t: 'syntax' | 'bridge' | 'breakit' | 'project' | 'arrange' | 'make' | 'deeper' | 'door' } | { t: 'lab'; id: string }>
 
 /** The languages course's lesson blocks (docs/languages/PLAN.md §5). `render` draws the blocks inside a fold. */
 export default function PlBlockView({ b, render }: { b: PlBlock; render: (b: Block, i: number) => ReactNode }) {
+  const answered = useAnswered()
   switch (b.t) {
     case 'syntax':
       return <SyntaxBlock id={b.id} title={b.title} />
@@ -48,13 +49,16 @@ export default function PlBlockView({ b, render }: { b: PlBlock; render: (b: Blo
     case 'lab':
       return (
         <FromPack pick={(p) => p.labs[b.id]} title={b.title} height={260}>
-          {(lab, pack) => (
+          {(lab, pack) => {
+            const ask = { ...b.ask, ...lab.ask }
+            return (
             <Beat title={b.title} kind="lab">
               <div className="plb-card">
-                <InkLabBlock key={pack.lang} code={{ [pack.lang]: lab.code.trimEnd() }} out={{ [pack.lang]: lab.out }} stdin={b.stdin} ask={{ ...b.ask, ...lab.ask }} />
+                <InkLabBlock key={pack.lang} code={{ [pack.lang]: lab.code.trimEnd() }} out={{ [pack.lang]: lab.out }} stdin={b.stdin} ask={ask} onGuess={(i) => answered('lab', b.id, i === ask.answer, { pick: String(i) })} />
               </div>
             </Beat>
-          )}
+            )
+          }}
         </FromPack>
       )
   }

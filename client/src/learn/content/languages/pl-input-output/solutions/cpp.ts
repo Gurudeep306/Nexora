@@ -38,9 +38,13 @@ int main() {
 #include <iostream>
 
 int main() {
-    std::cout << std::setw(5) << 5 << "\n";
-    std::cout << std::setw(5) << 50 << "\n";
-    std::cout << std::setw(5) << 500 << "\n";
+    // This part reads a, b and c.
+    int a, b, c;
+    std::cin >> a >> b >> c;
+
+    std::cout << std::setw(5) << a << "\n";
+    std::cout << std::setw(5) << b << "\n";
+    std::cout << std::setw(5) << c << "\n";
 }
 `,
   three: prog`

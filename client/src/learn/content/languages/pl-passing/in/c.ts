@@ -6,10 +6,10 @@ const pack: LangPack = {
   animations: {
     'pl-pass-copy': prog`
 int grow(int n) {
-    n += add;                    // @change
+    n += {=add};                 // @change
     return n;                    // @give
 }
-int x = start;                   // @start
+int x = {=x};                    // @start
 grow(x);                         // @call1,ret1
 x = grow(x);                     // @call2,ret2`,
     'pl-pass-swap': prog`
@@ -282,6 +282,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [4, 10],
       shows: 'sale: 40\nto pay: 80\n',
       why: 'half_off changed its own price. The two only share a name.',
       fix: prog`
@@ -319,6 +320,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [3, 12],
       shows: 'inside: 2 1\noutside: 1 2\n',
       why: 'swap got two copies and swapped those.',
       fix: prog`
@@ -339,7 +341,7 @@ int main(void) {
 `,
       out: 'outside: 2 1\n',
     },
-    sharing: {
+    double: {
       code: prog`
 #include <stdio.h>
 
@@ -360,6 +362,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: 'double: 60\nfirst price: 20\n',
       why: 'Working out the sum also doubled the caller\'s prices.',
       fix: prog`
@@ -398,6 +401,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: 4,
       shows: "error: assignment of read-only location '*xs'",
       match: 'assignment of read-only location',
       why: 'const promises the caller that nothing is written. The compiler holds you to it.',
@@ -416,7 +420,7 @@ int main(void) {
 `,
       out: '3\n',
     },
-    strings: {
+    bye: {
       code: prog`
 #include <stdio.h>
 
@@ -433,6 +437,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [3, 4],
       shows: 'bye\nhi\n',
       why: 's = "bye" points s at another text. The letters of word were never touched.',
       fix: prog`
@@ -519,6 +524,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'gcc can warn when a result is thrown away: mark `grow` with `[[nodiscard]]` (C23).',
     },
     swap: {
       starter: prog`
@@ -537,6 +543,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Three lines and a helper: C programmers write exactly this.',
     },
     raise: {
       starter: prog`
@@ -557,6 +564,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'The pointer and the length always travel together in C.',
     },
     middle: {
       starter: prog`
@@ -582,6 +590,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`const int *xs` in the first line tells every caller that the list is safe.',
     },
     cheer: {
       starter: prog`
@@ -602,6 +611,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Pass the size along in real programs, so `shout` can stop when the row is full.',
     },
   },
   questions: {
