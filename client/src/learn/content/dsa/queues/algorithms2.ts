@@ -309,7 +309,7 @@ export const queDeque: Algorithm = {
     const ops: string[] = []
     let size = 0
     for (let i = 0; i < 9; i++) {
-      if (size === 0 || Math.random() < 0.55) {
+      if (size === 0 || (size < 8 && Math.random() < 0.55)) {
         ops.push(`${Math.random() < 0.5 ? 'pushFront' : 'pushBack'} ${rint(1, 30)}`)
         size++
       } else {
