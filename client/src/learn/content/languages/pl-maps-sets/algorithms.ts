@@ -13,10 +13,13 @@ import { rint } from '../../../algorithms/util'
 /** A toy hash that can be checked by eye: how many letters the key has. */
 const M = 5
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
-const words = (v: unknown, d: string[], max: number, len = 6) => {
-  const raw = typeof v === 'string' ? v : Array.isArray(v) ? v.join(' ') : ''
-  const ws = raw.split(/[\s,]+/).map((w) => w.toLowerCase().replace(/[^a-z]/g, '').slice(0, len)).filter(Boolean).slice(0, max)
-  return ws.length ? ws : d
+/** The words as they were typed. What the picture can't show gets a sentence, never a quiet change. */
+const words = (v: unknown, max: number) => {
+  const ws = String(v ?? '').split(/[\s,]+/).filter(Boolean)
+  if (!ws.length) throw new Error(max === 1 ? 'Type a word first.' : 'Type a few words first.')
+  if (ws.length > max) throw new Error(max === 1 ? 'Type one word only.' : `Type at most ${max} words.`)
+  if (ws.some((w) => !/^[A-Za-z]{1,6}$/.test(w))) throw new Error('Use words of 1 to 6 English letters.')
+  return ws
 }
 const bucketOf = (w: string) => w.length % M
 const why = (w: string) => `"${w}" has ${w.length} letter${w.length === 1 ? '' : 's'}${w.length >= M ? `, and ${w.length} mod ${M} is ${bucketOf(w)}` : ''}`
@@ -37,7 +40,7 @@ class Buckets {
   }
   open(b: number) {
     this.clear()
-    this.g.rows[b].forEach((_, i) => this.g.role(b, i, 'active'))
+    this.g.rows[b].forEach((_, i) => this.g.role(b, i, 'window'))
   }
   put(w: string, shown = w) {
     const b = bucketOf(w)
@@ -54,12 +57,12 @@ export const put: Algorithm = {
   id: 'pl-map-put',
   title: 'Every key has its bucket',
   blurb: 'A sum on the key itself says where it lives. Here: count its letters.',
-  legend: { active: 'the bucket', new: 'a new key', write: 'a new value' },
+  legend: { window: 'the bucket', new: 'a new key', write: 'a new value' },
   inputs: [{ name: 'ws', label: 'keys (up to 6)', type: 'string', default: 'tom ravi meena asha ravi' }],
   random: () => ({ ws: pick(['tom ravi meena asha ravi', 'red blue green pink', 'a bb ccc dd a', 'tea milk tea cocoa']) }),
   code: {},
   run: (inp) => {
-    const ws = words(inp.ws, ['tom', 'ravi', 'meena', 'asha', 'ravi'], 6)
+    const ws = words(inp.ws, 6)
     return trace((t) => {
       const H = new Buckets(t, 'm', ws)
       t.step('start', 'An empty map. Count a key’s letters: that is its bucket.')
@@ -193,7 +196,7 @@ export const ordered: Algorithm = {
   random: () => ({ ws: pick(['meena asha ravi divya', 'mango apple pear kiwi', 'dog cat emu ant fox', 'd b f a c e']) }),
   code: {},
   run: (inp, lang) => {
-    const ws = [...new Set(words(inp.ws, ['meena', 'asha', 'ravi', 'divya'], 6, 6))]
+    const ws = [...new Set(words(inp.ws, 6))]
     const tree = lang === 'java' || lang === 'cpp' || lang === 'rust'
     return trace((t) => {
       const first = () => {
@@ -268,7 +271,7 @@ export const get: Algorithm = {
   id: 'pl-map-get',
   title: 'Two questions for every key',
   blurb: 'Which bucket? And then: is it really you?',
-  legend: { active: 'the bucket', compare: 'another key', found: 'equal: this is it' },
+  legend: { window: 'the bucket', compare: 'another key', found: 'equal: this is it' },
   inputs: [
     { name: 'ws', label: 'keys in the map (up to 6)', type: 'string', default: 'tom ravi meena asha' },
     { name: 'q', label: 'look up', type: 'string', default: 'asha' },
@@ -281,8 +284,8 @@ export const get: Algorithm = {
   ]),
   code: {},
   run: (inp) => {
-    const ws = [...new Set(words(inp.ws, ['tom', 'ravi', 'meena', 'asha'], 6))]
-    const q = words(inp.q, ['asha'], 1)[0]
+    const ws = [...new Set(words(inp.ws, 6))]
+    const q = words(inp.q, 1)[0]
     return trace((t) => {
       const H = new Buckets(t, 'm', ws)
       for (const w of ws) H.put(w)

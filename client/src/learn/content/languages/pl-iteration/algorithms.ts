@@ -12,10 +12,11 @@ import { rint } from '../../../algorithms/util'
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
 const num = (v: unknown, d: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : d)))
-const nums = (inp: Inputs, name: string, d: number[], max: number, lo: number, hi: number) => {
-  const v = inp[name]
-  const xs = Array.isArray(v) ? (v as number[]).filter((x) => Number.isFinite(x)).slice(0, max).map((x) => num(x, 0, lo, hi)) : []
-  return xs.length ? xs : d
+/** The list as it was typed; how many and how large is checked by the player (maxLen, min, max). */
+const nums = (inp: Inputs, name: string) => {
+  const xs = inp[name] as number[]
+  if (xs.some((x) => !Number.isInteger(x))) throw new Error('Use whole numbers here.')
+  return xs
 }
 const many = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one : more}`
 
@@ -36,11 +37,11 @@ export const next: Algorithm = {
   title: 'One item at a time',
   blurb: 'An iterator remembers where it is. That is all it does.',
   legend: { active: 'handed out now', done: 'handed out before' },
-  inputs: [{ name: 'xs', label: 'list (up to 6)', type: 'array', default: '10 20 30', maxLen: 6 }],
+  inputs: [{ name: 'xs', label: 'list (up to 6)', type: 'array', default: '10 20 30', maxLen: 6, min: -999, max: 9999 }],
   random: () => ({ xs: pick(['10 20 30', '7', '4 8 15 16 23', '5 5']) }),
   code: {},
   run: (inp, lang = 'python') => {
-    const xs = nums(inp, 'xs', [10, 20, 30], 6, -999, 9999)
+    const xs = nums(inp, 'xs')
     const n = xs.length
     return trace((t) => {
       const A = t.array('xs', xs, { label: 'xs', index: false })
@@ -69,14 +70,16 @@ export const zip: Algorithm = {
   legend: { compare: 'the same position', new: 'the new pair', dim: 'nobody to pair with' },
   inputs: [
     { name: 'a', label: 'names (up to 5)', type: 'string', default: 'asha ravi meena' },
-    { name: 'b', label: 'marks (up to 5)', type: 'array', default: '91 78 85 60', maxLen: 5 },
+    { name: 'b', label: 'marks (up to 5)', type: 'array', default: '91 78 85 60', maxLen: 5, min: -99, max: 999 },
   ],
   random: () => pick([{ a: 'asha ravi meena', b: '91 78 85 60' }, { a: 'tom ann bob eve', b: '5 9' }, { a: 'x y z', b: '1 2 3' }, { a: 'solo', b: '7 8 9' }]),
   code: {},
   run: (inp, lang) => {
-    const typed = (typeof inp.a === 'string' ? inp.a : '').split(/[\s,]+/).filter(Boolean).slice(0, 5).map((w) => w.slice(0, 6))
-    const a = typed.length ? typed : ['asha', 'ravi', 'meena']
-    const b = nums(inp, 'b', [91, 78, 85, 60], 5, -99, 999)
+    const a = String(inp.a ?? '').split(/[\s,]+/).filter(Boolean)
+    if (!a.length) throw new Error('Type at least one name.')
+    if (a.length > 5) throw new Error('Type at most 5 names.')
+    if (a.some((w) => [...w].length > 6)) throw new Error('Keep each name to 6 letters.')
+    const b = nums(inp, 'b')
     const n = Math.min(a.length, b.length)
     const long = Math.max(a.length, b.length)
     const places = Array.from({ length: long }, (_, i) => i)
@@ -120,7 +123,7 @@ export const ride: Algorithm = {
   random: () => ({ xs: pick(['3 4 1 2 5', '2 4 6', '1 3 5', '7 0 9 8']) }),
   code: {},
   run: (inp, lang) => {
-    const xs = nums(inp, 'xs', [3, 4, 1, 2, 5], 6, 0, 20)
+    const xs = nums(inp, 'xs')
     const n = xs.length
     const odd = xs.map((x) => x % 2 === 1)
     return trace((t) => {
@@ -203,7 +206,9 @@ export const lazy: Algorithm = {
   random: () => ({ mode: pick(['lazy', 'eager']), limit: String(pick([0, 5, 20, 40, 60])) }),
   code: {},
   run: (inp, lang) => {
-    const eager = String(inp.mode ?? '').trim().toLowerCase().startsWith('e')
+    const mode = String(inp.mode ?? '').trim().toLowerCase()
+    if (mode !== 'lazy' && mode !== 'eager') throw new Error('Type lazy or eager.')
+    const eager = mode === 'eager'
     const limit = num(inp.limit, 5, 0, 64)
     const xs = Array.from({ length: 8 }, (_, i) => i + 1)
     return trace((t) => {

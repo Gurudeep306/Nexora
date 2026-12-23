@@ -136,7 +136,7 @@ export const insert: Algorithm = {
   ],
   random: () => {
     const n = rint(3, 6)
-    return { a: rarr(n, 1, 50).join(' '), at: String(rint(0, n)) }
+    return { a: rarr(n, 1, 50).join(' '), at: String(rint(0, 3)) }
   },
   code: {},
   run: (inp, lang) => {

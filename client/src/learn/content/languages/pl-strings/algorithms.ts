@@ -11,9 +11,13 @@ import { rint } from '../../../algorithms/util'
 
 const shown = (ch: string) => (ch === ' ' ? '␣' : ch)
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
-const str = (v: unknown, d: string, max: number) => {
-  const s = typeof v === 'string' ? [...v].slice(0, max).join('') : ''
-  return s.length ? s : d
+/** The text as it was typed. What the picture can't show gets a sentence, never a quiet change. */
+const str = (v: unknown, what: string, max: number, min = 1) => {
+  const s = String(v ?? '')
+  if (!s) throw new Error(`Type ${what} first.`)
+  if (!/^[ -~]+$/.test(s)) throw new Error('Use plain English letters, digits and signs here.')
+  if (s.length > max || s.length < min) throw new Error(`Type ${what} of ${min} to ${max} characters.`)
+  return s
 }
 const num = (v: unknown, d: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
@@ -37,7 +41,7 @@ export const find: Algorithm = {
   blurb: 'Try the word at every start until all its letters fit.',
   legend: { window: 'tried here', removed: 'does not fit' },
   inputs: [
-    { name: 'text', label: 'text (up to 10 letters)', type: 'string', default: 'bad bands' },
+    { name: 'text', label: 'text (up to 10 characters)', type: 'string', default: 'bad bands' },
     { name: 'pat', label: 'look for (up to 4)', type: 'string', default: 'band' },
   ],
   random: () =>
@@ -49,8 +53,8 @@ export const find: Algorithm = {
     ]),
   code: {},
   run: (inp, lang) => {
-    const text = [...str(inp.text, 'bad bands', 10)]
-    const pat = [...str(inp.pat, 'band', 4)]
+    const text = [...str(inp.text, 'a text', 10)]
+    const pat = [...str(inp.pat, 'a word to look for', 4)]
     const n = text.length
     const m = pat.length
     return trace((t) => {
@@ -145,7 +149,7 @@ export const split: Algorithm = {
   random: () => pick([{ s: 'ana,7,,Goa' }, { s: 'a,b,c' }, { s: ',x,' }, { s: 'no commas' }]),
   code: {},
   run: (inp) => {
-    const s = [...str(inp.s, 'ana,7,,Goa', 10)]
+    const s = [...str(inp.s, 'a text', 10)]
     const n = s.length
     return trace((t) => {
       const A = t.array('s', s.map(shown), { label: 'text', dense: true })
@@ -192,8 +196,7 @@ export const build: Algorithm = {
   random: () => ({ word: pick(['code', 'tree', 'apple', 'loop', 'at']) }),
   code: {},
   run: (inp, lang) => {
-    let word = [...str(inp.word, 'code', 5)]
-    if (word.length < 2) word = [...'code']
+    const word = [...str(inp.word, 'a word', 5, 2)]
     const n = word.length
     return trace((t) => {
       const G = t.grid('pile', word.map(() => word.map(() => '')), { label: 'first way', rowLabels: word.map((_, k) => `s ${k + 1}`), dense: true })
