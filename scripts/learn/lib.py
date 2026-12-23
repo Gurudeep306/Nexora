@@ -72,7 +72,7 @@ def _read(path):
         return None
 
 
-def add(slug, title, topic, page, rating, tags, statement, inp, outp, solve, samples, edge, rand, n_rand=7, large=None):
+def add(slug, title, topic, page, rating, tags, statement, inp, outp, solve, samples, edge, rand, n_rand=7, large=None, viz=None, viz_input=None):
     """
     slug       unique id, '<topic-prefix>-c-<name>' (e.g. 'll-c-reverse')
     page       id of the lesson page this problem practises
@@ -83,6 +83,9 @@ def add(slug, title, topic, page, rating, tags, statement, inp, outp, solve, sam
     edge       hand-written edge-case inputs (hidden tests)
     rand       fn() -> input_str, called n_rand times
     large      optional fn() -> one big input (performance test)
+    viz        optional id of a lesson animation that explains the algorithm; the
+               Solve page's Solution tab plays it under the editorial
+    viz_input  optional {input name: text} for that animation (default: its own)
     """
     assert slug not in _slugs, f'duplicate slug {slug}'
     _slugs.add(slug)
@@ -106,4 +109,5 @@ def add(slug, title, topic, page, rating, tags, statement, inp, outp, solve, sam
         'tests': tests, 'time_limit': '2 seconds', 'memory_limit': '256 MB',
         'editorial': _read(os.path.join(folder, 'editorial.md')),
         'solutions': solutions,
+        **({'viz': {'algo': viz, **({'input': viz_input} if viz_input else {})}} if viz else {}),
     })

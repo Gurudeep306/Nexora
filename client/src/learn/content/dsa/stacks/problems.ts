@@ -1,0 +1,43 @@
+import { codeQ } from '../../assemble'
+
+const T = 'stacks'
+
+/** Judged coding problems for every stacks lesson (scripts/learn/problems/stacks.py). */
+export const codeQuestions = [
+  codeQ(T, 'stk-c-ops', 'lifo', 'Stack operations', 'easy', 'A dynamic array used only at its end: push appends, pop and top read the last cell after an empty check.'),
+  codeQ(T, 'stk-c-backspace', 'lifo', 'Typing with backspace', 'easy', 'Replay each line on a stack: letters push, # pops if possible; compare what is left.'),
+  codeQ(T, 'stk-c-two-stacks', 'lifo', 'Two stacks in one array', 'medium', 'Grow stack 1 from the left and stack 2 from the right; the array is full only when t1 + 1 = t2.'),
+  codeQ(T, 'stk-c-validate-seq', 'lifo', 'Could this pop order happen?', 'medium', 'Push in order and pop whenever the top is the next value wanted; the order works exactly when everything comes off.'),
+  codeQ(T, 'stk-c-valid', 'brackets', 'Balanced brackets', 'easy', 'Push openers; a closer must match the top; the stack must end empty.'),
+  codeQ(T, 'stk-c-min-add', 'brackets', 'Fewest brackets to add', 'easy', 'One bracket kind needs only a counter: count the ) that find nothing open, plus the ( left open.'),
+  codeQ(T, 'stk-c-longest-valid', 'brackets', 'Longest balanced stretch', 'medium', 'Push indices over a wall of -1; an unmatched ) becomes the new wall; each match measures i - top.'),
+  codeQ(T, 'stk-c-score', 'brackets', 'Score of brackets', 'medium', 'A stack of running sums: ( starts a level, ) turns its sum v into max(2v, 1) and adds it below.'),
+  codeQ(T, 'stk-c-remove-invalid', 'brackets', 'Delete the brackets that do not match', 'medium', 'Match with a stack of indices; delete every ) that found nothing and every ( left at the end.'),
+  codeQ(T, 'stk-c-postfix', 'expressions', 'Evaluate postfix', 'easy', 'Numbers push; an operator pops the right operand, then the left one, and pushes the result.'),
+  codeQ(T, 'stk-c-prefix', 'expressions', 'Evaluate prefix', 'medium', 'Scan from the right; now the top is the LEFT operand.'),
+  codeQ(T, 'stk-c-to-postfix', 'expressions', 'Infix to postfix', 'medium', 'Shunting-yard: pop stronger operators (and equal ones, except for ^) before pushing a new one.'),
+  codeQ(T, 'stk-c-calc', 'expressions', 'A calculator with brackets', 'hard', 'Two stacks, numbers and operators; reduce whenever the waiting operator is at least as strong.'),
+  codeQ(T, 'stk-c-nge', 'monotonic-stack', 'Next greater element', 'easy', 'Indices waiting on a falling stack; a new value answers every smaller one on top.'),
+  codeQ(T, 'stk-c-prev-smaller', 'monotonic-stack', 'Previous smaller element', 'easy', 'Pop everything at least as big as the new value; then the top is the answer.'),
+  codeQ(T, 'stk-c-nge-circular', 'monotonic-stack', 'Next greater in a circle', 'medium', 'Two laps with i = k mod n, pushing only in the first.'),
+  codeQ(T, 'stk-c-visible', 'monotonic-stack', 'How many people can you see?', 'hard', 'From the right: every shorter person popped is seen, plus the first taller one.'),
+  codeQ(T, 'stk-c-span', 'nge-variants', 'Stock span', 'medium', 'Pop days with price at most today; the span is the distance to the day left on top.'),
+  codeQ(T, 'stk-c-temps', 'nge-variants', 'Days until warmer', 'medium', 'Next greater element, written as a distance.'),
+  codeQ(T, 'stk-c-sum-min', 'nge-variants', 'Sum of subarray minimums', 'hard', 'Contribution: a[i] x left x right from two monotonic passes, strict on one side only.'),
+  codeQ(T, 'stk-c-car-fleet', 'nge-variants', 'Car fleets', 'medium', 'Sort by position from the front; a car needing more time than the fleet ahead starts a new fleet.'),
+  codeQ(T, 'stk-c-histogram', 'histogram', 'Largest rectangle in a histogram', 'hard', 'Measure each bar when it is popped: the popper is the right wall, the bar under it the left wall.'),
+  codeQ(T, 'stk-c-maximal-rect', 'histogram', 'Largest block of ones', 'hard', 'Each row turns the grid into a histogram of ones standing above it.'),
+  codeQ(T, 'stk-c-rain', 'histogram', 'Trapping rain water', 'medium', 'Each pop fills one layer between the nearest taller walls.'),
+  codeQ(T, 'stk-c-ranges', 'histogram', 'Sum of subarray ranges', 'hard', 'Sum of maximums minus sum of minimums, both by contribution.'),
+  codeQ(T, 'stk-c-min-stack', 'min-stack', 'Min stack', 'medium', 'Store (value, minimum so far) in every cell.'),
+  codeQ(T, 'stk-c-max-stack', 'min-stack', 'Max stack with popMax', 'hard', 'A stack and a heap of ids with lazy deletion.'),
+  codeQ(T, 'stk-c-freq-stack', 'min-stack', 'Most frequent first', 'hard', 'One stack per frequency level; pop from the highest level.'),
+  codeQ(T, 'stk-c-remove-k', 'stack-simulations', 'Remove k digits', 'medium', 'While deletions are left, pop bigger digits before a smaller one; trim the end; strip zeros.'),
+  codeQ(T, 'stk-c-asteroids', 'stack-simulations', 'Asteroid collisions', 'medium', 'A left-mover fights the right-movers on top until it loses, ties or flies away.'),
+  codeQ(T, 'stk-c-decode', 'stack-simulations', 'Decode a string', 'medium', 'At [ save the count and the text so far; at ] repeat the inside and glue it back.'),
+  codeQ(T, 'stk-c-path', 'stack-simulations', 'Simplify a file path', 'medium', 'Names push, .. pops, . and empty parts are skipped.'),
+  codeQ(T, 'stk-c-adjacent', 'stack-simulations', 'Remove k equal neighbours', 'medium', 'A stack of (letter, count) runs; a run that reaches k disappears.'),
+  codeQ(T, 'stk-c-smallest-subseq', 'stack-simulations', 'Smallest word with every letter once', 'hard', 'Remove-k-digits greedy, popping a letter only if it appears again later.'),
+  codeQ(T, 'stk-c-132', 'stack-simulations', 'The 1-3-2 pattern', 'hard', 'From the right, keep the largest popped value as the best "2".'),
+  codeQ(T, 'stk-c-exclusive-time', 'stack-simulations', 'Exclusive time of functions', 'medium', 'Charge each stretch between log lines to the function on top; ends count their own unit.'),
+]

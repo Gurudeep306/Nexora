@@ -111,6 +111,8 @@ export interface GridState {
   roles?: Record<string, Role> // "r,c"
   rowLabels?: string[]
   colLabels?: string[]
+  /** Low rows, close together: a table that shares the picture with another one. */
+  dense?: boolean
   /** Dependency arrows between cells — "dp[i][j] comes from these". */
   arrows?: GridArrow[]
 }

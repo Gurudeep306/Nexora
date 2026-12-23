@@ -70,7 +70,7 @@ export const edges: Algorithm = {
     const limit = num(inp.limit, 500, 3, 9000)
     const at = [-2, -1, 0, 1, 2].map((d) => limit + d)
     return trace((t) => {
-      const G = t.grid('both', [at.map(() => ''), at.map(() => '')], { rowLabels: ['up to', 'below'], colLabels: at.map(String) })
+      const G = t.grid('both', [at.map(() => ''), at.map(() => '')], { rowLabels: ['up to', 'below'], colLabels: at.map(String), dense: true })
       t.step('start', `One version says "up to ${limit}", the other "below ${limit}". Do they ever disagree?`, { limit })
       at.forEach((w, c) => {
         G.keep('removed')
@@ -153,8 +153,8 @@ export const fresh: Algorithm = {
     const order = num(inp.first, 1, 1, 2) === 1 ? two : [two[1], two[0]]
     const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
     return trace((t) => {
-      let C = t.array('cart', [], { label: 'one cart for both', capacity: 3, index: false })
-      const G = t.grid('results', two.map(() => ['', '']), { rowLabels: two.map((x) => `${x.name}: wants ${sum(x.put)}`), colLabels: ['shared', 'own'] })
+      let C = t.array('cart', [], { label: 'one cart for both', inline: true })
+      const G = t.grid('results', two.map(() => ['', '']), { rowLabels: two.map((x) => `${x.name}: wants ${sum(x.put)}`), colLabels: ['shared', 'own'], dense: true })
       t.step('shared', 'Two tests, and one cart that both of them use.')
       let inCart: number[] = []
       const run = (x: (typeof two)[number], col: number, ask: boolean) => {
@@ -180,7 +180,7 @@ export const fresh: Algorithm = {
       t.step('why', `Nothing is wrong with ${order[1].name}. It only ran second.`)
       order.forEach((x, i) => {
         t.drop(C)
-        C = t.array(`own${i}`, [], { label: `a new cart for ${x.name}`, capacity: 3, index: false })
+        C = t.array(`own${i}`, [], { label: `a new cart for ${x.name}`, inline: true })
         inCart = []
         run(x, 1, false)
       })
@@ -215,10 +215,10 @@ export const tool: Algorithm = {
         F.link('run', id, { role: 'active' }).link(id, 'cost', { role: 'active' })
       }
       run('small')
-      F.text('small', `${w.small}: ok`)
+      F.text('small', `${w.small} ✓`)
       t.step('small', `It runs ${w.small}. ${w.cost}(100) gives 40, as it should.`)
       run('edge', 'small')
-      F.text('edge', `${w.edge}: FAIL`).role('edge', 'removed')
+      F.text('edge', `${w.edge} ✗`).role('edge', 'removed')
       t.step('edge', `${w.cost}(500) gives 70, not 40. ${w.edge} fails.`)
       t.ask({ q: `Does ${w.large} still run?`, answer: stops ? 'No' : 'Yes', wrong: [stops ? 'Yes' : 'No'], why: w.why })
       if (stops) {
@@ -226,7 +226,7 @@ export const tool: Algorithm = {
         t.step('stop', w.why ?? 'The program ends at the first failure.')
       } else {
         run('large', 'edge')
-        F.text('large', `${w.large}: ok`).role('edge', 'removed')
+        F.text('large', `${w.large} ✓`).role('edge', 'removed')
         t.step('large', `Yes. A failure ends only its own test, so ${w.large} runs and passes.`)
       }
       F.clear().unlink('run', 'large').unlink('large', 'cost').role('edge', 'removed')

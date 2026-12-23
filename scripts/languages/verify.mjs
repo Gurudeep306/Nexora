@@ -26,6 +26,7 @@
  *   node scripts/languages/verify.mjs pl-variables    # one topic
  *   node scripts/languages/verify.mjs checkpoint/values   # one stage's checkpoint (checkpoint-format.mjs)
  *   node scripts/languages/verify.mjs --since=<ref>   # topics changed since a commit (all, when the format changed)
+ *   node scripts/languages/verify.mjs --shard=1/4     # every 4th of what would be checked, starting at the 1st (CI runs the shards side by side)
  *   node scripts/languages/verify.mjs --shape         # shape only, no compilers
  *   node scripts/languages/verify.mjs --lang=go       # run one language only
  *   node scripts/languages/verify.mjs --strict        # before the launch: what is still owed is an error
@@ -46,6 +47,11 @@ const strict = args.includes('--strict')
 const onlyLang = args.find((a) => a.startsWith('--lang='))?.slice(7)
 const since = args.find((a) => a.startsWith('--since='))?.slice(8)
 const only = args.filter((a) => !a.startsWith('--'))
+const [shard, shards] = (args.find((a) => a.startsWith('--shard='))?.slice(8) ?? '1/1').split('/').map(Number)
+if (!(shard >= 1 && shard <= shards)) throw new Error('--shard is i/n, with i from 1 to n')
+let dealt = 0
+/** Topics and checkpoints are dealt out like cards, so together the shards check every one. */
+const mine = () => dealt++ % shards === shard - 1
 
 const ALL = ['c', 'cpp', 'java', 'python', 'js', 'go', 'rust']
 const TIMEOUT = 60_000
@@ -307,6 +313,7 @@ try {
         if (only.length && !since) err(info.id, 'not written yet (its meta.ts is missing or says ready: false)')
         continue
       }
+      if (!mine()) continue
       const T = info.id
       totals.topics++
       const topic = await entry.load()
@@ -416,6 +423,7 @@ try {
   for (const stage of stages) {
     const C = `checkpoint/${stage}`
     if (only.length && !only.includes(C) && !only.includes(stage)) continue
+    if (!mine()) continue
     const unit = PL_CURRICULUM.find((u) => u.id === stage)
     if (!unit) {
       err(C, 'no stage of the path has this name')

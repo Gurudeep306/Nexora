@@ -1,0 +1,528 @@
+import type { Page } from '../../../types'
+
+/* Recursion, lesson format 2 (docs/dsa/LESSON-FORMAT.md), lessons 1–4. */
+
+/* ───────────────────────── 1. The call stack ───────────────────────── */
+
+export const callStack: Page = {
+  id: 'call-stack',
+  title: 'The call stack',
+  summary: 'A function that calls itself: every call gets its own frame, and the frames pile up until one can answer.',
+  minutes: 8,
+  blocks: [
+    {
+      t: 'md',
+      md: 'You ask a friend in the queue ahead how many people stand in front. They ask the person ahead of them, and so on. The front person says “zero”, and the answers come back, each one adding 1. That is recursion.',
+    },
+    {
+      t: 'viz',
+      algo: 'rec-fact-stack',
+      caption: 'Each call waits on the stack until the call above it returns.',
+      ask: [{ at: 'call', nth: 2, q: 'rec-q-ask-fact-depth' }],
+    },
+    {
+      t: 'md',
+      md: 'A **recursive** function calls itself on a smaller input. Every call gets a **stack frame** holding its own parameters, local variables and the place to resume. A call that must wait for another keeps its frame on the **call stack**. The newest call finishes first: last in, first out. When the base case answers, the frames return one by one, each finishing its own work.',
+    },
+    {
+      t: 'idea',
+      md: '**Every call has its own frame; the last call made is the first to finish.**',
+      points: ['Code before the recursive call runs on the way down', 'Code after it runs on the way back up, in reverse', 'Stack depth = the longest chain of waiting calls'],
+    },
+    {
+      t: 'viz',
+      algo: 'rec-up-down',
+      caption: 'One print before the call, one after it.',
+      ask: [{ at: 'down', nth: 2, q: 'rec-q-ask-up-down' }],
+    },
+    {
+      t: 'code',
+      title: 'Factorial, and printing on the way down and up',
+      code: {
+        cpp: `long long fact(int n) {
+    if (n <= 1) return 1;          // base case: answers at once
+    return n * fact(n - 1);        // waits for the smaller call
+}
+
+void downUp(int n) {
+    if (n == 0) return;
+    cout << n << ' ';              // on the way down
+    downUp(n - 1);
+    cout << n << ' ';              // on the way back up
+}`,
+        java: `static long fact(int n) {
+    if (n <= 1) return 1;          // base case: answers at once
+    return n * fact(n - 1);        // waits for the smaller call
+}
+
+static void downUp(int n) {
+    if (n == 0) return;
+    System.out.print(n + " ");     // on the way down
+    downUp(n - 1);
+    System.out.print(n + " ");     // on the way back up
+}`,
+        python: `def fact(n):
+    if n <= 1:
+        return 1                   # base case: answers at once
+    return n * fact(n - 1)         # waits for the smaller call
+
+
+def down_up(n):
+    if n == 0:
+        return
+    print(n, end=' ')              # on the way down
+    down_up(n - 1)
+    print(n, end=' ')              # on the way back up`,
+        js: `function fact(n) {
+  if (n <= 1) return 1;            // base case: answers at once
+  return n * fact(n - 1);          // waits for the smaller call
+}
+
+function downUp(n, out = []) {
+  if (n === 0) return out;
+  out.push(n);                     // on the way down
+  downUp(n - 1, out);
+  out.push(n);                     // on the way back up
+  return out;
+}`,
+        c: `long long fact(int n) {
+    if (n <= 1) return 1;          /* base case: answers at once */
+    return n * fact(n - 1);        /* waits for the smaller call */
+}
+
+void down_up(int n) {
+    if (n == 0) return;
+    printf("%d ", n);              /* on the way down */
+    down_up(n - 1);
+    printf("%d ", n);              /* on the way back up */
+}`,
+      },
+    },
+    {
+      t: 'complexity',
+      title: 'What recursion costs',
+      rows: [
+        { op: 'Time', time: 'calls × work per call', note: 'fact: n calls, O(1) each' },
+        { op: 'Stack space', time: 'O(deepest chain)', note: 'fact: n frames' },
+        { op: 'Default stack limit', time: '≈ 1–8 MB', note: 'Python: about 1000 calls' },
+      ],
+    },
+    { t: 'check', title: 'Check yourself', ids: ['rec-q-cs-order', 'rec-q-cs-depth', 'rec-q-cs-overflow', 'rec-q-cs-frame', 'rec-q-cs-print'] },
+    {
+      t: 'deeper',
+      title: 'What a frame really is',
+      blocks: [
+        {
+          t: 'md',
+          md: 'When a function is called, the machine pushes a block of memory onto the stack: the arguments, room for the local variables, and the **return address**, the instruction in the caller to continue from. A `return` pops that block and jumps back. Recursion needs nothing special: a call to yourself is pushed like any other call, so each active call has its own copy of `n`.',
+        },
+        {
+          t: 'md',
+          md: 'The stack is small and fixed when the program starts: often 8 MB on Linux, 1 MB for a Windows thread, and Python stops at about 1000 frames to protect itself. A frame takes tens to hundreds of bytes, so tens of thousands of nested calls can be fine in C++ and fatal in Python. When the input decides the depth (a list nested a million times), lesson 8 shows how to replace the call stack with your own.',
+        },
+        {
+          t: 'md',
+          md: '**Mutual recursion.** Two functions can call each other: `isEven(n) = n == 0 || isOdd(n − 1)`, `isOdd(n) = n != 0 && isEven(n − 1)`. The stack does not care which function a frame belongs to; the same rules apply. Recursive-descent parsers are built this way, one function per grammar rule.',
+        },
+      ],
+    },
+  ],
+}
+
+/* ───────────────────────── 2. Base case and trust ───────────────────────── */
+
+export const baseCase: Page = {
+  id: 'base-case',
+  title: 'Base case and trust',
+  summary: 'Write the smallest case directly, assume the smaller call is right, and let induction prove the rest.',
+  minutes: 9,
+  blocks: [
+    {
+      t: 'md',
+      md: 'Do not trace every call in your head. Write two things: the answer for the smallest input, and how to build a bigger answer from a slightly smaller one. Then trust it, the way a proof by induction does.',
+    },
+    {
+      t: 'viz',
+      algo: 'rec-sum-trust',
+      caption: 'sum(i) = a[i] + sum(i + 1). Only the empty suffix is answered directly.',
+      ask: [{ at: 'base', nth: 1, q: 'rec-q-ask-sum-trust' }],
+    },
+    {
+      t: 'md',
+      md: 'Every recursive function needs three things. A **base case** answered without recursion, such as the empty array having sum 0. A **step** that turns the problem into a smaller one of the same kind. And **progress**: every chain of calls must reach the base case. If the step is right whenever the smaller call is right, and the base case is right, then every call is right. That is induction.',
+    },
+    {
+      t: 'idea',
+      md: '**Base case + a step that trusts the smaller call + guaranteed progress.**',
+      points: ['Define what the function returns in words first', 'Check the smallest inputs: 0, 1, empty', 'Make sure every argument shrinks toward the base'],
+    },
+    {
+      t: 'viz',
+      algo: 'rec-hanoi',
+      caption: 'Move n − 1 disks away, move the largest, move them back. Trust does all the planning.',
+      ask: [{ at: 'move', nth: 1, q: 'rec-q-ask-hanoi' }],
+    },
+    {
+      t: 'code',
+      title: 'Sum of an array, and the Tower of Hanoi',
+      code: {
+        cpp: `long long sum(const vector<long long>& a, int i) {
+    if (i == (int)a.size()) return 0;      // base: nothing left
+    return a[i] + sum(a, i + 1);           // trust the rest
+}
+
+void hanoi(int n, char from, char via, char to) {
+    if (n == 0) return;                    // base: no disks
+    hanoi(n - 1, from, to, via);           // clear the way
+    cout << from << ' ' << to << '\\n';     // move the largest
+    hanoi(n - 1, via, from, to);           // bring them back on top
+}`,
+        java: `static long sum(long[] a, int i) {
+    if (i == a.length) return 0;           // base: nothing left
+    return a[i] + sum(a, i + 1);           // trust the rest
+}
+
+static void hanoi(int n, char from, char via, char to) {
+    if (n == 0) return;                    // base: no disks
+    hanoi(n - 1, from, to, via);           // clear the way
+    System.out.println(from + " " + to);   // move the largest
+    hanoi(n - 1, via, from, to);           // bring them back on top
+}`,
+        python: `def total(a, i=0):
+    if i == len(a):
+        return 0                           # base: nothing left
+    return a[i] + total(a, i + 1)          # trust the rest
+
+
+def hanoi(n, src, via, dst):
+    if n == 0:
+        return                             # base: no disks
+    hanoi(n - 1, src, dst, via)            # clear the way
+    print(src, dst)                        # move the largest
+    hanoi(n - 1, via, src, dst)            # bring them back on top`,
+        js: `function sum(a, i = 0) {
+  if (i === a.length) return 0;            // base: nothing left
+  return a[i] + sum(a, i + 1);             // trust the rest
+}
+
+function hanoi(n, from, via, to, out = []) {
+  if (n === 0) return out;                 // base: no disks
+  hanoi(n - 1, from, to, via, out);        // clear the way
+  out.push(from + ' ' + to);               // move the largest
+  hanoi(n - 1, via, from, to, out);        // bring them back on top
+  return out;
+}`,
+        c: `long long sum(const long long *a, int n, int i) {
+    if (i == n) return 0;                  /* base: nothing left */
+    return a[i] + sum(a, n, i + 1);        /* trust the rest */
+}
+
+void hanoi(int n, char from, char via, char to) {
+    if (n == 0) return;                    /* base: no disks */
+    hanoi(n - 1, from, to, via);           /* clear the way */
+    printf("%c %c\\n", from, to);           /* move the largest */
+    hanoi(n - 1, via, from, to);           /* bring them back on top */
+}`,
+      },
+    },
+    { t: 'check', title: 'Check yourself', ids: ['rec-q-bc-trust', 'rec-q-bc-progress', 'rec-q-bc-hanoi-10', 'rec-q-bc-digits', 'rec-q-bc-fill-power'] },
+    {
+      t: 'deeper',
+      title: 'Why trust is a proof',
+      blocks: [
+        {
+          t: 'md',
+          md: 'Claim: `sum(i)` returns a[i] + … + a[n−1] for every i from n down to 0. **Base:** sum(n) returns 0, the sum of nothing. **Step:** if sum(i + 1) is right, then a[i] + sum(i + 1) is the sum from i. By induction on n − i, every call is right. You never traced a call, yet you proved them all.',
+        },
+        {
+          t: 'md',
+          md: '**Hanoi is optimal.** The largest disk must move at least once, and when it moves the other n − 1 disks must all be on the third peg. Getting them there takes at least M(n − 1) moves, and putting them back on top takes at least M(n − 1) more. So M(n) ≥ 2M(n − 1) + 1, and the recursion achieves exactly that: M(n) = 2ⁿ − 1.',
+        },
+        {
+          t: 'md',
+          md: '**Choosing the base case.** Pick the smallest input the step cannot reduce further. For strings it is usually the empty string; for numbers 0 or 1; for ranges an empty range (lo > hi). A base case that is too large (stopping at n = 2) is fine if it is answered correctly; one that some inputs skip past (stopping at n = 0 while stepping by 2) never stops.',
+        },
+      ],
+    },
+  ],
+}
+
+/* ───────────────────────── 3. The recursion tree ───────────────────────── */
+
+export const recursionTree: Page = {
+  id: 'recursion-tree',
+  title: 'The recursion tree',
+  summary: 'Draw one node per call: the number of nodes is the running time, the height is the stack space.',
+  minutes: 9,
+  blocks: [
+    {
+      t: 'md',
+      md: 'fib(n) = fib(n − 1) + fib(n − 2) is two lines long, yet fib(50) takes minutes. Draw every call as a node and you see why: the tree doubles almost every level.',
+    },
+    {
+      t: 'viz',
+      algo: 'rec-fib-tree',
+      caption: 'One node per call. The same small values appear again and again.',
+      ask: [{ at: 'call', nth: 2, q: 'rec-q-ask-fib-calls' }],
+    },
+    {
+      t: 'md',
+      md: 'A function that makes **b** calls per level, **d** levels deep, has up to bᵈ leaves. Time is the total work over all nodes; stack space is only the tree’s **height**, because just one root-to-leaf path is active at a time. The same tree shape shows up when you list choices: take or skip each item gives 2ⁿ subsets, choosing the next item from those left gives n! orderings.',
+    },
+    {
+      t: 'idea',
+      md: '**Time = nodes of the recursion tree; space = its height.**',
+      points: ['b calls per node, depth d: about bᵈ nodes', 'Subsets: 2ⁿ leaves; orderings: n! leaves', 'Repeated nodes are wasted work: lesson 7 removes them'],
+    },
+    {
+      t: 'viz',
+      algo: 'rec-subsets',
+      caption: 'Take or skip each letter. Every leaf is one subset.',
+      ask: [{ at: 'take', nth: 2, q: 'rec-q-ask-subsets' }],
+    },
+    {
+      t: 'code',
+      title: 'Every subset and every ordering',
+      code: {
+        cpp: `void subsets(const string& s, int i, string& cur, vector<string>& out) {
+    if (i == (int)s.size()) { out.push_back(cur); return; }
+    cur.push_back(s[i]); subsets(s, i + 1, cur, out);   // take s[i]
+    cur.pop_back();      subsets(s, i + 1, cur, out);   // skip s[i]
+}
+
+void orders(const string& s, vector<bool>& used, string& cur, vector<string>& out) {
+    if (cur.size() == s.size()) { out.push_back(cur); return; }
+    for (size_t i = 0; i < s.size(); i++) if (!used[i]) {
+        used[i] = true; cur.push_back(s[i]);
+        orders(s, used, cur, out);
+        cur.pop_back(); used[i] = false;                // undo the choice
+    }
+}`,
+        java: `static void subsets(String s, int i, StringBuilder cur, List<String> out) {
+    if (i == s.length()) { out.add(cur.toString()); return; }
+    cur.append(s.charAt(i)); subsets(s, i + 1, cur, out);   // take
+    cur.setLength(cur.length() - 1); subsets(s, i + 1, cur, out);   // skip
+}
+
+static void orders(String s, boolean[] used, StringBuilder cur, List<String> out) {
+    if (cur.length() == s.length()) { out.add(cur.toString()); return; }
+    for (int i = 0; i < s.length(); i++) if (!used[i]) {
+        used[i] = true; cur.append(s.charAt(i));
+        orders(s, used, cur, out);
+        cur.setLength(cur.length() - 1); used[i] = false;   // undo
+    }
+}`,
+        python: `def subsets(s, i=0, cur='', out=None):
+    out = [] if out is None else out
+    if i == len(s):
+        out.append(cur)
+        return out
+    subsets(s, i + 1, cur + s[i], out)     # take s[i]
+    subsets(s, i + 1, cur, out)            # skip s[i]
+    return out
+
+
+def orders(s, used=None, cur='', out=None):
+    used = used or [False] * len(s)
+    out = [] if out is None else out
+    if len(cur) == len(s):
+        out.append(cur)
+        return out
+    for i, ch in enumerate(s):
+        if not used[i]:
+            used[i] = True
+            orders(s, used, cur + ch, out)
+            used[i] = False                # undo the choice
+    return out`,
+        js: `function subsets(s, i = 0, cur = '', out = []) {
+  if (i === s.length) { out.push(cur); return out; }
+  subsets(s, i + 1, cur + s[i], out);    // take s[i]
+  subsets(s, i + 1, cur, out);           // skip s[i]
+  return out;
+}
+
+function orders(s, used = new Array(s.length).fill(false), cur = '', out = []) {
+  if (cur.length === s.length) { out.push(cur); return out; }
+  for (let i = 0; i < s.length; i++) if (!used[i]) {
+    used[i] = true;
+    orders(s, used, cur + s[i], out);
+    used[i] = false;                     // undo the choice
+  }
+  return out;
+}`,
+        c: `/* prints every subset of s[i..], with cur[0..len) taken so far */
+void subsets(const char *s, int n, int i, char *cur, int len) {
+    if (i == n) { cur[len] = '\\0'; puts(cur); return; }
+    cur[len] = s[i]; subsets(s, n, i + 1, cur, len + 1);   /* take */
+    subsets(s, n, i + 1, cur, len);                         /* skip */
+}
+
+void orders(const char *s, int n, int *used, char *cur, int len) {
+    if (len == n) { cur[len] = '\\0'; puts(cur); return; }
+    for (int i = 0; i < n; i++) if (!used[i]) {
+        used[i] = 1; cur[len] = s[i];
+        orders(s, n, used, cur, len + 1);
+        used[i] = 0;                                        /* undo */
+    }
+}`,
+      },
+    },
+    {
+      t: 'complexity',
+      title: 'Common recursion trees',
+      rows: [
+        { op: 'One call, n − 1 (factorial, sum)', time: 'O(n)', space: 'O(n)' },
+        { op: 'Two calls, n − 1 and n − 2 (plain fib)', time: 'O(1.618ⁿ)', space: 'O(n)' },
+        { op: 'Take or skip each of n items', time: 'O(2ⁿ · n)', space: 'O(n)' },
+        { op: 'Every ordering of n items', time: 'O(n! · n)', space: 'O(n)' },
+      ],
+    },
+    { t: 'check', title: 'Check yourself', ids: ['rec-q-tree-double', 'rec-q-tree-perm', 'rec-q-tree-space', 'rec-q-tree-repeat'] },
+    {
+      t: 'deeper',
+      title: 'Orderings: choose, recurse, undo',
+      blocks: [
+        {
+          t: 'md',
+          md: 'For orderings, every level chooses one unused item for the next place. After the recursive call returns, the choice is **undone** so the next item can be tried. This choose–recurse–undo pattern is **backtracking**, and it solves N-Queens, Sudoku and word searches (the Backtracking chapter goes much further).',
+        },
+        { t: 'viz', algo: 'rec-permutations', caption: 'n choices, then n − 1, …: n! leaves.' },
+        {
+          t: 'md',
+          md: '**Counting the fib tree.** calls(n) = 1 + calls(n − 1) + calls(n − 2) with calls(0) = calls(1) = 1 solves to 2·fib(n + 1) − 1. fib grows like φⁿ/√5 with φ ≈ 1.618, so fib(50) makes about 4·10¹⁰ calls. The tree has only n + 1 different labels, though: fib(0) to fib(n). That gap is the whole case for memoisation.',
+        },
+      ],
+    },
+  ],
+}
+
+/* ───────────────────────── 4. Recursion on arrays and strings ───────────────────────── */
+
+export const arraysStrings: Page = {
+  id: 'arrays-strings',
+  title: 'Recursion on arrays and strings',
+  summary: 'Shrink a range from one end, from both ends, or by half, passing indices instead of copies.',
+  minutes: 9,
+  blocks: [
+    {
+      t: 'md',
+      md: 'Most recursion on arrays and strings shrinks a range [i, j]. Take one element off the front, one off each end, or throw half away. The rest is the same problem, smaller.',
+    },
+    {
+      t: 'viz',
+      algo: 'rec-reverse',
+      caption: 'Swap the two ends; the middle is a smaller reverse.',
+      ask: [{ at: 'swap', nth: 1, q: 'rec-q-ask-reverse' }],
+    },
+    {
+      t: 'md',
+      md: 'Pass **indices**, not slices: `rev(s, i + 1, j − 1)` costs O(1) per call, but `rev(s[1:-1])` copies the string every time and turns O(n) into O(n²). Three shapes cover most problems. **One end:** sum, is-sorted, replace pi. **Both ends:** reverse, palindrome. **Halving:** binary search keeps only the half that can hold the answer, so it needs only O(log n) calls.',
+    },
+    {
+      t: 'idea',
+      md: '**Shrink a range [lo, hi] and pass the indices, never a copy.**',
+      points: ['One end: f(i) uses f(i + 1)', 'Both ends: f(i, j) uses f(i + 1, j − 1)', 'Halving: f(lo, hi) uses one half, O(log n) calls'],
+    },
+    {
+      t: 'viz',
+      algo: 'rec-binary-search',
+      caption: 'Each call keeps only the half that can hold x.',
+      ask: [{ at: 'call', nth: 1, q: 'rec-q-ask-bsearch' }],
+    },
+    {
+      t: 'code',
+      title: 'Palindrome check and binary search, with indices',
+      code: {
+        cpp: `bool pal(const string& s, int i, int j) {
+    if (i >= j) return true;                 // 0 or 1 letters
+    if (s[i] != s[j]) return false;
+    return pal(s, i + 1, j - 1);             // both ends shrink
+}
+
+int find(const vector<int>& a, int lo, int hi, int x) {
+    if (lo > hi) return -1;                  // empty range
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == x) return mid;
+    return x < a[mid] ? find(a, lo, mid - 1, x) : find(a, mid + 1, hi, x);
+}`,
+        java: `static boolean pal(String s, int i, int j) {
+    if (i >= j) return true;                 // 0 or 1 letters
+    if (s.charAt(i) != s.charAt(j)) return false;
+    return pal(s, i + 1, j - 1);             // both ends shrink
+}
+
+static int find(int[] a, int lo, int hi, int x) {
+    if (lo > hi) return -1;                  // empty range
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == x) return mid;
+    return x < a[mid] ? find(a, lo, mid - 1, x) : find(a, mid + 1, hi, x);
+}`,
+        python: `def pal(s, i, j):
+    if i >= j:
+        return True                          # 0 or 1 letters
+    if s[i] != s[j]:
+        return False
+    return pal(s, i + 1, j - 1)              # both ends shrink
+
+
+def find(a, lo, hi, x):
+    if lo > hi:
+        return -1                            # empty range
+    mid = (lo + hi) // 2
+    if a[mid] == x:
+        return mid
+    return find(a, lo, mid - 1, x) if x < a[mid] else find(a, mid + 1, hi, x)`,
+        js: `function pal(s, i, j) {
+  if (i >= j) return true;                   // 0 or 1 letters
+  if (s[i] !== s[j]) return false;
+  return pal(s, i + 1, j - 1);               // both ends shrink
+}
+
+function find(a, lo, hi, x) {
+  if (lo > hi) return -1;                    // empty range
+  const mid = (lo + hi) >> 1;
+  if (a[mid] === x) return mid;
+  return x < a[mid] ? find(a, lo, mid - 1, x) : find(a, mid + 1, hi, x);
+}`,
+        c: `int pal(const char *s, int i, int j) {
+    if (i >= j) return 1;                    /* 0 or 1 letters */
+    if (s[i] != s[j]) return 0;
+    return pal(s, i + 1, j - 1);             /* both ends shrink */
+}
+
+int find(const int *a, int lo, int hi, int x) {
+    if (lo > hi) return -1;                  /* empty range */
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == x) return mid;
+    return x < a[mid] ? find(a, lo, mid - 1, x) : find(a, mid + 1, hi, x);
+}`,
+      },
+    },
+    {
+      t: 'complexity',
+      title: 'Shapes of range recursion',
+      rows: [
+        { op: 'One end (sum, is-sorted)', time: 'O(n)', space: 'O(n) stack' },
+        { op: 'Both ends (reverse, palindrome)', time: 'O(n)', space: 'O(n/2) stack' },
+        { op: 'Halving (binary search)', time: 'O(log n)', space: 'O(log n) stack' },
+        { op: 'Slicing a copy at every call', time: 'O(n²)', note: 'avoid it' },
+      ],
+    },
+    { t: 'check', title: 'Check yourself', ids: ['rec-q-as-copy', 'rec-q-as-bs-max', 'rec-q-as-pal', 'rec-q-as-pi'] },
+    {
+      t: 'deeper',
+      title: 'Palindromes, and when to stop recursing',
+      blocks: [
+        { t: 'viz', algo: 'rec-palindrome', caption: 'Compare the ends; the middle decides the rest.' },
+        {
+          t: 'md',
+          md: 'Every one of these functions is also easy to write as a loop, and in production code the loop is usually better: no stack limit, no call overhead. Recursion earns its place when the shape of the problem branches (trees, subsets, divide and conquer) or when the recursive version is much clearer. Seeing the simple cases recursively first is what makes the branching ones feel natural.',
+        },
+        {
+          t: 'md',
+          md: '**Strings in Java, Python and JavaScript cannot change.** To reverse in place, turn the string into a character array or list, recurse on it, then join it back. `s = s + c` inside a recursion builds a new string at every level, the same O(n²) trap as slicing.',
+        },
+      ],
+    },
+  ],
+}

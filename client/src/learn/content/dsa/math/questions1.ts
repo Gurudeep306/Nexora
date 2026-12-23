@@ -182,7 +182,7 @@ long long lcmAll(const vector<long long>& v) {
 
   // ── Extended Euclid
   {
-    id: 'math-q-ext-backsub', topic: T, page: 'extended-euclid', kind: 'array', difficulty: 'medium',
+    id: 'math-q-ext-backsub', topic: T, page: 'modular-inverse', kind: 'array', difficulty: 'medium',
     title: 'Back-substitute',
     prompt: 'Euclid on $(87, 33)$: $87 = 2\\cdot33 + 21$, $33 = 1\\cdot21 + 12$, $21 = 1\\cdot12 + 9$, $12 = 1\\cdot9 + 3$, $9 = 3\\cdot3 + 0$.\n\nBack-substitution (equivalently, the recursive `extGcd(87, 33)`) produces $87x + 33y = 3$. Enter $x, y$.',
     answer: [-3, 8],
@@ -190,7 +190,7 @@ long long lcmAll(const vector<long long>& v) {
     explain: 'Substitute upwards, always eliminating the smallest number: $3 = 12 - 9 = 12 - (21 - 12) = 2\\cdot12 - 21 = 2(33 - 21) - 21 = 2\\cdot33 - 3\\cdot21 = 2\\cdot33 - 3(87 - 2\\cdot33) = -3\\cdot87 + 8\\cdot33$. Check: $-261 + 264 = 3$. ✓ Other pairs such as $(8, -21)$ also satisfy the equation (add $(b/g, -a/g) = (11, -29)$), but back-substitution gives the small one with $|x| \\le b/g$, $|y| \\le a/g$.',
   },
   {
-    id: 'math-q-ext-solvable', topic: T, page: 'extended-euclid', kind: 'multi', difficulty: 'easy',
+    id: 'math-q-ext-solvable', topic: T, page: 'modular-inverse', kind: 'multi', difficulty: 'easy',
     title: 'Which equations have integer solutions?',
     prompt: 'Select every equation that has a solution in integers $x, y$.',
     options: ['$6x + 9y = 21$', '$6x + 9y = 20$', '$12x + 18y = 6$', '$14x + 21y = 10$', '$7x + 11y = 1$', '$15x + 25y = -35$'],
@@ -198,7 +198,7 @@ long long lcmAll(const vector<long long>& v) {
     explain: '$ax + by = c$ is solvable iff $\\gcd(a, b) \\mid c$. $\\gcd(6, 9) = 3$ divides 21 but not 20. $\\gcd(12, 18) = 6 \\mid 6$. $\\gcd(14, 21) = 7 \\nmid 10$. $\\gcd(7, 11) = 1$ divides everything. $\\gcd(15, 25) = 5 \\mid -35$ (negative targets are fine). The "only if" is one line: the gcd divides $a$ and $b$, hence every $ax + by$.',
   },
   {
-    id: 'math-q-ext-general', topic: T, page: 'extended-euclid', kind: 'mcq', difficulty: 'medium',
+    id: 'math-q-ext-general', topic: T, page: 'modular-inverse', kind: 'mcq', difficulty: 'medium',
     title: 'All solutions',
     prompt: '$(x, y) = (4, 1)$ solves $6x + 15y = 39$. Which formula gives **every** integer solution ($k \\in \\mathbb Z$)?',
     options: [
@@ -211,7 +211,7 @@ long long lcmAll(const vector<long long>& v) {
     explain: 'With $g = \\gcd(6, 15) = 3$, the step is $(b/g, -a/g) = (5, -2)$: $6(4 + 5k) + 15(1 - 2k) = 39 + 30k - 30k$. ✓ Option 1 steps by $(b, -a)$: every point it gives is a solution, but it skips $g - 1 = 2$ of every 3 (e.g. $(9, -1)$). Option 3 has the wrong sign: $x$ and $y$ must move in opposite directions when $a, b > 0$. Option 4 is not even a solution for $k = 1$: $42 - 30 = 12$.',
   },
   {
-    id: 'math-q-ext-count', topic: T, page: 'extended-euclid', kind: 'numeric', difficulty: 'hard',
+    id: 'math-q-ext-count', topic: T, page: 'modular-inverse', kind: 'numeric', difficulty: 'hard',
     title: 'Non-negative solutions',
     prompt: 'How many pairs of **non-negative** integers $(x, y)$ satisfy $7x + 4y = 100$?',
     answer: 4,
@@ -219,7 +219,7 @@ long long lcmAll(const vector<long long>& v) {
     explain: '$\\gcd(7, 4) = 1$. One solution is $(0, 25)$, so $x = 4k$, $y = 25 - 7k$. $x \\ge 0 \\iff k \\ge 0$; $y \\ge 0 \\iff k \\le \\lfloor 25/7 \\rfloor = 3$. So $k \\in \\{0, 1, 2, 3\\}$: $(0, 25), (4, 18), (8, 11), (12, 4)$. Stepping $x$ by 1 instead of $b/g = 4$ would invent non-solutions; forgetting $k = 0$ (an endpoint) gives 3.',
   },
   {
-    id: 'math-q-ext-row', topic: T, page: 'extended-euclid', kind: 'array', difficulty: 'medium',
+    id: 'math-q-ext-row', topic: T, page: 'modular-inverse', kind: 'array', difficulty: 'medium',
     title: 'Next row of the table',
     prompt: 'The iterative extended-Euclid table for $(a, b) = (161, 28)$ so far:\n\n| $i$ | $r_i$ | $s_i$ | $t_i$ |\n|---|---|---|---|\n| 1 | 28 | 0 | 1 |\n| 2 | 21 | 1 | −5 |\n\nEnter row 3 as $r_3, s_3, t_3$.',
     answer: [7, -1, 6],
@@ -227,7 +227,7 @@ long long lcmAll(const vector<long long>& v) {
     explain: '$q_2 = \\lfloor 28/21 \\rfloor = 1$, and the same update applies to all three columns: $r_3 = 28 - 1\\cdot21 = 7$, $s_3 = 0 - 1\\cdot1 = -1$, $t_3 = 1 - 1\\cdot(-5) = 6$. Check the invariant $r = sa + tb$: $-161 + 168 = 7$. ✓ The next row has $r_4 = 0$, so $\\gcd = 7 = 161\\cdot(-1) + 28\\cdot 6$. A common slip is subtracting row $i$ from row $i - 1$ in $r$ but adding in $s$, $t$; the invariant check catches it immediately.',
   },
   {
-    id: 'math-q-ext-fill', topic: T, page: 'extended-euclid', kind: 'fill', difficulty: 'medium',
+    id: 'math-q-ext-fill', topic: T, page: 'modular-inverse', kind: 'fill', difficulty: 'medium',
     title: 'Recursive extended Euclid',
     prompt: 'Complete the recursive extended Euclid so that `a*x + b*y == g` on return ($a, b \\ge 0$).',
     lang: 'cpp',
@@ -244,7 +244,7 @@ long long extGcd(long long a, long long b, long long& x, long long& y) {
     explain: 'Base case: $a\\cdot1 + 0\\cdot0 = a = \\gcd(a, 0)$. The child guarantees $b x_1 + (a \\bmod b) y_1 = g$; substituting $a \\bmod b = a - \\lfloor a/b \\rfloor b$ and regrouping gives $a y_1 + b(x_1 - \\lfloor a/b \\rfloor y_1) = g$. So $x$ takes the child’s **$y_1$** (not $x_1$: the roles shift because the child’s first argument is $b$), and $y = x_1 - \\lfloor a/b \\rfloor y_1$.',
   },
   {
-    id: 'math-q-ext-inverse', topic: T, page: 'extended-euclid', kind: 'numeric', difficulty: 'medium',
+    id: 'math-q-ext-inverse', topic: T, page: 'modular-inverse', kind: 'numeric', difficulty: 'medium',
     title: 'Inverse modulo a composite',
     prompt: 'Find the inverse of $17$ modulo $60$: the $x \\in [0, 60)$ with $17x \\equiv 1 \\pmod{60}$.',
     answer: 53,

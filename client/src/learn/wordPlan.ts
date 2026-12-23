@@ -16,7 +16,7 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 function sentences(blocks: Block[]): string[] {
   return blocks.flatMap((b) => {
     if (b.t === 'viz') return b.caption ? [b.caption] : []
-    if (b.t === 'breakit' || b.t === 'project' || b.t === 'door') return b.say ? [b.say] : []
+    if (b.t === 'breakit' || b.t === 'move' || b.t === 'project' || b.t === 'door') return b.say ? [b.say] : []
     if (b.t === 'arrange') return [b.goal]
     if (b.t === 'make') return [b.task]
     return b.t === 'only' ? sentences(b.blocks) : []
