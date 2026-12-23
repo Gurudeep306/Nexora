@@ -33,7 +33,7 @@ export interface View<D = Record<string, unknown>> {
   /** What is wrong with a file's data, before anything is run ([] when it is good). */
   problems?: (data: D) => string[]
   controls?: (data: D) => Control[]
-  /** The steps for one input. Throws an Error with a plain sentence for input it cannot take. */
+  /** The steps for one input; a RecordLesson (records/picture.ts) is drawn as activation records. Throws an Error with a plain sentence for input it cannot take. */
   make?: (data: D, input: Input) => Lesson
   /** In place of `make`: a task. */
   task?: (data: D) => Task

@@ -4,9 +4,10 @@
   and controls below, or a task with its answer. Only the chapter's own views
   are loaded.
 */
-import { use, useId, useMemo, useState } from 'react'
-import { Figure } from '../Figure.tsx'
+import { lazy, Suspense, use, useId, useMemo, useState } from 'react'
+import { Figure, type FigureProps } from '../Figure.tsx'
 import type { Lesson } from '../model.ts'
+import { isRecords } from './records/picture.ts'
 import { firstInput, type CompilerSpec, type Control, type Input, type Task, type View, type Views } from './view.ts'
 import '../automata/automata.css'
 import './compiler.css'
@@ -16,6 +17,21 @@ const loaded = new Map<string, Promise<{ views: Views }>>()
 function load(file: string) {
   if (!loaded.has(file)) loaded.set(file, FILES[`./views/${file}.ts`]())
   return loaded.get(file)!
+}
+
+// Only the figures of chapters 9 and 10 draw activation records.
+const RecordStage = lazy(() => import('./records/RecordStage.tsx').then((m) => ({ default: m.RecordStage })))
+
+/** The library's figure; a lesson that carries record pictures is drawn by its own stage. */
+function Played(props: Omit<FigureProps, 'draw'>) {
+  const { lesson } = props
+  const draw: FigureProps['draw'] = (s) =>
+    isRecords(lesson) && (
+      <Suspense fallback={<div className="am-stage" style={{ minHeight: 160 }} />}>
+        <RecordStage pictures={lesson.pictures} stage={s} />
+      </Suspense>
+    )
+  return <Figure {...props} draw={isRecords(lesson) ? draw : undefined} />
 }
 
 export function CompilerFigure({ spec }: { spec: CompilerSpec }) {
@@ -54,7 +70,7 @@ function Shown({ spec, view }: { spec: CompilerSpec; view: View }) {
           ))}
         </div>
       )}
-      <Figure lesson={lesson} caption={spec.hint ?? ''} width="wide" start={spec.rest === 'last' ? lesson.frames.length - 1 : 0} autoplay={asked} />
+      <Played lesson={lesson} caption={spec.hint ?? ''} width="wide" start={spec.rest === 'last' ? lesson.frames.length - 1 : 0} autoplay={asked} />
     </>
   )
 }
@@ -200,7 +216,7 @@ function Asked({ task, title, hint }: { task: Task; title: string; hint?: string
       <p className="cp-say" role="status" data-ok={said?.ok}>
         {said?.say}
       </p>
-      {said?.show && <Figure lesson={said.show} caption="" width="wide" />}
+      {said?.show && <Played lesson={said.show} caption="" width="wide" />}
       {hint && <p className="cp-say">{hint}</p>}
     </section>
   )

@@ -1,0 +1,35 @@
+/* Nexora Motion, compiler: activation records. The figure grammar's ink and one accent (motion.css --fig-*); red only for a mistake. */
+[data-play] > .rc { transition: transform var(--rc-ms) cubic-bezier(0.2, 0, 0.1, 1), height var(--rc-ms) cubic-bezier(0.2, 0, 0.1, 1), fill 200ms, stroke 200ms; animation: rc-in var(--rc-ms) cubic-bezier(0, 0, 0.3, 1); }
+@keyframes rc-in { from { opacity: 0; } }
+
+text.rc { dominant-baseline: central; font: 500 12.5px var(--fig-mono); fill: var(--fig-ink); }
+text.rc-title { font: 500 12px var(--fig-sans); fill: var(--fig-index); }
+text.rc-name { font-weight: 600; font-size: 13px; }
+text.rc-note { font: 500 11px var(--fig-sans); fill: var(--fig-index); text-anchor: end; }
+text.rc-var { fill: var(--fig-line); }
+text.rc-val { font-weight: 600; text-anchor: end; }
+text.rc-print { font-weight: 600; text-anchor: middle; }
+
+.rc-card { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+.rc-card[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.rc-card[data-tone='seen'] { fill: var(--fig-wash); }
+.rc-card[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.rc-card[data-tone='gone'] { stroke: var(--fig-faint); stroke-dasharray: 4 3; }
+text.rc[data-tone='gone'] { fill: var(--fig-index); }
+
+.rc-row { fill: var(--fig-wash); }
+.rc-row[data-tone='now'] { fill: var(--fig-accent); }
+.rc-row[data-tone='bad'] { fill: var(--err); }
+.rc-row[data-tone='gone'] { fill: none; }
+text:is(.rc-var, .rc-val):is([data-tone='now'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+
+.rc-out { fill: var(--fig-wash); }
+.rc-out[data-tone='new'] { fill: var(--fig-faint); }
+
+.rc-wire { fill: none; stroke: var(--fig-quiet); stroke-width: 1.5px; }
+.rc-wire[data-dash] { stroke-dasharray: 4 3; }
+.rc-tip { fill: var(--fig-quiet); }
+.rc-wire[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.rc-tip[data-tone='now'] { fill: var(--fig-accent); }
+.rc-wire[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.rc-tip[data-tone='bad'] { fill: var(--err); }
