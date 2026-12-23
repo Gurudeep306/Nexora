@@ -286,6 +286,21 @@ Read all lines into a list first, and you need room for all of them.`,
         },
       ],
     },
+    {
+      t: 'deeper',
+      title: 'Our sources for iteration',
+      blocks: [
+        {
+          t: 'md',
+          md: `Explained in our own words, from:
+
+- Harold Abelson and Gerald Jay Sussman, *Structure and Interpretation of Computer Programs*, 2nd edition, section 3.5: lists that are made as you go.
+- Luciano Ramalho, *Fluent Python*, 2nd edition, chapter 17: iterators and generators.
+- Joshua Bloch, *Effective Java*, 3rd edition, item 45: when a stream helps, and when a loop is clearer.
+- The official pages: [Python](https://docs.python.org/3/howto/functional.html), [Java](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators), [C++](https://cppreference.com/cpp/ranges), [Go](https://go.dev/blog/range-functions), [Rust](https://doc.rust-lang.org/book/ch13-02-iterators.html).`,
+        },
+      ],
+    },
   ],
 }
 

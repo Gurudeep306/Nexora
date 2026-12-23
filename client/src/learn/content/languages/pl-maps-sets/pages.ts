@@ -343,6 +343,21 @@ The other way round is fine: two different keys may share a hash. That is only a
         },
       ],
     },
+    {
+      t: 'deeper',
+      title: 'Our sources for maps and sets',
+      blocks: [
+        {
+          t: 'md',
+          md: `Explained in our own words, from:
+
+- Robert Sedgewick and Kevin Wayne, *Algorithms*, 4th edition, sections 3.2 and 3.4: sorted maps, and hash tables.
+- Brian Kernighan and Dennis Ritchie, *The C Programming Language*, 2nd edition, section 6.6: a table of your own, as in C.
+- Joshua Bloch, *Effective Java*, 3rd edition, item 11: \`equals\` and \`hashCode\`.
+- The official pages: [Python](https://docs.python.org/3/tutorial/datastructures.html), [Java](https://docs.oracle.com/javase/tutorial/collections/interfaces/map.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections), [C++](https://en.cppreference.com/cpp/container/unordered_map), [Go](https://go.dev/blog/maps), [Rust](https://doc.rust-lang.org/book/ch08-03-hash-maps.html).`,
+        },
+      ],
+    },
   ],
 }
 

@@ -306,6 +306,21 @@ With one more place each time, the copies are 1 + 2 + 3 + … + (n − 1), about
         { t: 'door', topic: 'pl-dynamic-memory', langs: ['c', 'cpp'], say: 'How a program asks for a block and gives it back:' },
       ],
     },
+    {
+      t: 'deeper',
+      title: 'Our sources for arrays and lists',
+      blocks: [
+        {
+          t: 'md',
+          md: `Explained in our own words, from:
+
+- Thomas Cormen, Charles Leiserson, Ronald Rivest and Clifford Stein, *Introduction to Algorithms*, 3rd edition, section 17.4: tables that grow.
+- Brian Kernighan and Dennis Ritchie, *The C Programming Language*, 2nd edition, sections 1.6 and 5.3: arrays, and pointers into them.
+- Joshua Bloch, *Effective Java*, 3rd edition, item 28: prefer lists to arrays.
+- The official pages: [Python](https://docs.python.org/3/tutorial/datastructures.html), [Java](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections), [C](https://en.cppreference.com/c/language/array), [C++](https://en.cppreference.com/cpp/container/vector), [Go](https://go.dev/blog/slices-intro), [Rust](https://doc.rust-lang.org/book/ch08-01-vectors.html).`,
+        },
+      ],
+    },
   ],
 }
 

@@ -195,6 +195,20 @@ So put the row loop outside and the column loop inside, unless the problem needs
         },
       ],
     },
+    {
+      t: 'deeper',
+      title: 'Our sources for grids',
+      blocks: [
+        {
+          t: 'md',
+          md: `Explained in our own words, from:
+
+- Randal Bryant and David O’Hallaron, *Computer Systems: A Programmer’s Perspective*, 3rd edition, sections 3.8, 6.2 and 6.5: how a grid lies in memory, and code that suits the cache.
+- Brian Kernighan and Dennis Ritchie, *The C Programming Language*, 2nd edition, sections 5.7 and 5.9: grids, and lists of rows.
+- The official pages: [Python](https://docs.python.org/3/tutorial/datastructures.html), [Java](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections), [C](https://en.cppreference.com/c/language/array), [C++](https://en.cppreference.com/cpp/language/array), [Go](https://go.dev/doc/effective_go), [Rust](https://doc.rust-lang.org/std/primitive.array.html).`,
+        },
+      ],
+    },
   ],
 }
 

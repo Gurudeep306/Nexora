@@ -45,7 +45,7 @@ System.out.println(sb);              // @after
 int n = 0;                            // @start
 for (var c : text.toCharArray()) {
     if (c < '0' || c > '9') {         // @bad
-        return;    // not a number
+        return; // no number
     }
     n = n * 10 + (c - '0');           // @digit
 }

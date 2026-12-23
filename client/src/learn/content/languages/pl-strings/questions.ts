@@ -47,7 +47,7 @@ export const questions: Question[] = [
     kind: 'array',
     difficulty: 'hard',
     title: 'Matches that overlap',
-    prompt: 'You look for “aa” in “aaaa”, and go on **one** place after the start of each match. Which positions do you find? Write them with commas.',
+    prompt: 'You look for “aa” in “aaaa”, and go on **one** place after the start of each match. Which positions do you find?',
     answer: [0, 1, 2],
     explain: 'At 0, 1 and 2 there are two a’s in a row. Go on after the **end** of each match, and you find only 0 and 2.',
   },
@@ -194,7 +194,7 @@ export const questions: Question[] = [
     difficulty: 'easy',
     title: 'Build, then use',
     prompt: 'Put the steps in order to make “1, 4, 9” with a builder.',
-    items: ['Make an empty builder', 'For each number: add a comma and a space, unless it is the first', 'Still in the loop: add the square', 'After the loop: turn it into a text and print it'],
+    items: ['Make an empty builder', 'In the loop: a comma, but not before the first', 'Add the square', 'Print the text'],
     explain: 'The comma goes in front of every number but the first, so none is left over at the end.',
   },
 
