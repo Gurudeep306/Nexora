@@ -29,7 +29,7 @@ export const pause: Algorithm = {
     return trace((t) => {
       const S = t.calls('s')
       S.push('main', { g: '·', x: '–' })
-      S.object('g', 'the generator', { n: n0, state: 'not started' }).far('g')
+      S.object('g', 'the generator', { n: n0, state: 'new' })
       S.ref('g', 'g')
       t.step('make', `down(${n0}) runs nothing at all. It only makes a generator.`)
       let n = n0
@@ -38,7 +38,7 @@ export const pause: Algorithm = {
         S.put('g', 'state', 'running', 'active')
         t.step(n === n0 ? 'first' : 'wake', n === n0 ? 'next(g) starts it. It runs up to the first yield.' : `next(g) wakes it up. It goes on behind the yield: n becomes ${n}.`)
         S.clear()
-        S.put('g', 'state', 'asleep', 'dim').set('x', n, 'done')
+        S.put('g', 'state', 'asleep', 'dim').set('x', n).role('x', 'done')
         t.print(String(n))
         t.step('yield', `yield hands out ${n}, and the function falls asleep right there. n is kept.`)
         n--
@@ -48,7 +48,7 @@ export const pause: Algorithm = {
       S.clear()
       S.put('g', 'state', 'finished', 'dim')
       t.print('StopIteration')
-      t.step('end', 'The loop is over, and so is the function: StopIteration. A for loop ends there quietly.')
+      t.step('end', 'The loop is over, and so is the function: StopIteration. A for loop just stops.')
     })
   },
 }
@@ -102,43 +102,42 @@ export const pipe: Algorithm = {
   blurb: 'In a chain of generators, the last one pulls. Each value goes all the way before the next one starts.',
   legend: { active: 'on its way', removed: 'dropped', done: 'arrived' },
   inputs: [
-    { name: 'a', label: 'Lines', type: 'array', default: '4 -1 7 9 5', maxLen: 6 },
+    { name: 'a', label: 'Lines', type: 'array', default: '4 -1 7 9', maxLen: 5 },
     { name: 'k', label: 'How many are wanted', type: 'number', default: '2', min: 1, max: 4 },
   ],
-  random: () => ({ a: Array.from({ length: 5 }, () => rint(-4, 9) || 3).join(' '), k: String(rint(1, 3)) }),
+  random: () => ({ a: Array.from({ length: 4 }, () => rint(-4, 9) || 3).join(' '), k: String(rint(1, 3)) }),
   code: {},
   run: (inp) => {
-    const a = list(inp.a, [4, -1, 7, 9, 5], 6)
+    const a = list(inp.a, [4, -1, 7, 9], 5)
     const k = num(inp.k, 2, 1, 4)
     return trace((t) => {
-      const A = t.array('a', a, { label: 'numbers', index: false })
-      const O = t.array('o', [], { label: `taken, at most ${k}`, index: false, capacity: k })
+      const G = t.grid('g', [a, a.map(() => '')] as (string | number)[][], { rowLabels: ['a', 'taken'] })
+      const out: number[] = []
       t.step('build', 'Three steps are put together. Nothing has run yet.')
       let used = 0
       let asked = false
-      for (let i = 0; i < a.length && O.length < k; i++) {
-        A.clear()
-        O.clear()
-        for (let j = 0; j < i; j++) A.role(j, 'dim')
+      for (let i = 0; i < a.length && out.length < k; i++) {
+        G.clear()
+        for (let j = 0; j < i; j++) G.role(0, j, 'dim')
         used++
         const good = a[i] > 0
-        A.role(i, good ? 'active' : 'removed')
+        G.role(0, i, good ? 'active' : 'removed')
         if (good) {
-          O.push(a[i] * 10)
-          O.role(O.length - 1, 'done')
+          out.push(a[i] * 10)
+          G.set(1, i, a[i] * 10)
+          G.role(1, i, 'done')
         }
         t.step(good ? 'pass' : 'drop', good ? `${a[i]} is pulled through all the steps: positive, times 10, taken.` : `${a[i]} is not positive, so it falls out. The next one is pulled.`)
-        if (!asked && O.length === k) {
+        if (!asked && out.length === k) {
           asked = true
           const rest = a.length - used
           t.ask({ q: 'Enough were taken. How many numbers are never looked at?', answer: String(rest), wrong: [String(rest + 1), rest === 0 ? '2' : '0'], why: 'Nobody pulls any more, so nothing further is done.' })
         }
       }
-      A.clear()
-      O.clear()
-      for (let j = 0; j < used; j++) A.role(j, 'dim')
-      t.print(O.values().join(' ') || 'nothing')
-      t.step('after', `${used} of ${a.length} were looked at. With lists, every step would have gone through all of them.`)
+      G.clear()
+      for (let j = 0; j < used; j++) G.role(0, j, 'dim')
+      t.print(out.join(' ') || 'nothing')
+      t.step('after', `${used} of ${a.length} were looked at. With lists, it would have been all of them.`)
     })
   },
 }
@@ -179,7 +178,6 @@ export const from: Algorithm = {
         }
       })
       const out: number[] = []
-      const O = t.array('o', [], { label: 'given out', index: false, capacity: a.length })
       t.step('start', `walk(${a[0]}) starts at the top. Smaller numbers are on the left.`)
       let asked = false
       const paint = (v: number) => {
@@ -189,7 +187,6 @@ export const from: Algorithm = {
       }
       const walk = (v: number) => {
         const { l, r } = kids[v]
-        O.clear()
         if (l !== undefined) {
           paint(v)
           if (!asked) {
@@ -198,12 +195,9 @@ export const from: Algorithm = {
           }
           t.step('left', `At ${v}: first yield from everything on the left.`)
           walk(l)
-          O.clear()
         }
         paint(v)
         out.push(v)
-        O.push(v)
-        O.role(out.length - 1, 'done')
         t.step('self', `Now ${v} itself is given out.`)
         if (r !== undefined) walk(r)
       }
@@ -213,7 +207,6 @@ export const from: Algorithm = {
       }
       walk(a[0])
       T.clear()
-      O.clear()
       t.print(out.join(' '))
       t.step('after', 'Sorted, out of a tree, with one short function.')
     })

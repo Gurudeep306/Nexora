@@ -102,7 +102,7 @@ export const tasks: Algorithm = {
       const at = Math.max(0, tie)
       order.forEach((e, k) => {
         if (k === at && order.length > 1) {
-          const other = order.filter((o, j) => j > k).slice(0, 2).map((o) => o.name)
+          const other = order.filter((_, j) => j > k).slice(0, 2).map((o) => o.name)
           t.ask({ q: tie >= 0 ? `Two tasks have priority ${e.x}. Which one leaves now?` : 'Which task leaves now?', answer: e.name, wrong: other, why: tie >= 0 ? 'The priorities are equal, so the running number decides.' : 'The smallest priority number is on top.' })
         }
         G.keep('dim')
@@ -172,7 +172,7 @@ export const drawers: Algorithm = {
   id: 'pl-py-heap-grade',
   title: 'From a mark to a grade',
   blurb: 'Four limits make five drawers. bisect says how many limits the mark has reached.',
-  legend: { compare: 'reached', found: 'the grade' },
+  legend: { done: 'reached', found: 'the grade' },
   inputs: [{ name: 'm', label: 'Marks', type: 'array', default: '72 60 95', maxLen: 4 }],
   random: () => ({ m: [rint(20, 99), [40, 60, 75, 90][rint(0, 3)], rint(20, 99)].join(' ') }),
   code: {},
@@ -181,17 +181,15 @@ export const drawers: Algorithm = {
     const cuts = [40, 60, 75, 90]
     const names = ['F', 'D', 'C', 'B', 'A']
     return trace((t) => {
-      const C = t.array('c', cuts, { label: 'limits', index: false })
-      const N = t.array('n', names, { label: 'grades' })
-      t.step('start', 'The limits are sorted, and there is one grade more than there are limits.')
+      const G = t.grid('g', [['', ...cuts], names] as (string | number)[][], { rowLabels: ['from', 'grade'], colLabels: names.map((_, i) => String(i)) })
+      t.step('start', 'The limits are sorted. There is one grade more than limits.')
       const edge = Math.max(0, ms.findIndex((m) => cuts.includes(m)))
       ms.forEach((m, k) => {
         const i = cuts.filter((c) => c <= m).length
         if (k === edge) t.ask({ q: `The mark is ${m}. Which grade?`, answer: names[i], wrong: [names[i - 1] ?? 'D', names[i + 1] ?? 'C'], why: cuts.includes(m) ? `${m} is exactly on a limit. bisect_right counts it as reached.` : `${i} limit${i === 1 ? ' is' : 's are'} reached.` })
-        C.clear()
-        N.clear()
-        C.range(i ? [{ from: 0, to: i - 1, role: 'compare', label: `reached: ${i}` }] : [])
-        N.role(i, 'found')
+        G.clear()
+        for (let c = 1; c <= i; c++) G.role(0, c, 'done')
+        G.role(1, i, 'found')
         t.print(names[i])
         t.step('mark', `${m} has reached ${i} of the limits. grades[${i}] is ${names[i]}.`, { mark: m, i })
       })

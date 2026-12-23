@@ -4,7 +4,7 @@ import type { Page } from '@/learn/types'
 
 const duck: Page = {
   id: 'duck',
-  title: 'What can you do? Not: what are you?',
+  title: 'What can you do?',
   summary: 'Any object with the right methods will do.',
   blocks: [
     { t: 'viz', algo: 'pl-py-pro-duck', caption: 'The class is never asked for.' },
@@ -122,8 +122,8 @@ Read more: [abc](https://docs.python.org/3/library/abc.html), [collections.abc](
 
 const proto: Page = {
   id: 'protocol',
-  title: 'Protocol: duck typing with a check',
-  summary: 'Write down what you need. Classes fit without signing up.',
+  title: 'Protocol: ducks, checked',
+  summary: 'Say what you need. Classes just fit.',
   blocks: [
     { t: 'viz', algo: 'pl-py-pro-proto', caption: 'Change int to None and look at Door again.' },
     { t: 'syntax', id: 'proto', title: 'A list of what is needed' },

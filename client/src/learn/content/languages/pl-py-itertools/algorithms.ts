@@ -60,7 +60,7 @@ export const pairs: Algorithm = {
   id: 'pl-py-itt-pairs',
   title: 'Every pair, once',
   blurb: 'combinations takes the first of a pair, then only partners that stand further right.',
-  legend: { compare: 'this pair', dim: 'has met everyone' },
+  legend: { active: 'this pair' },
   inputs: [{ name: 'w', label: 'Players', type: 'string', default: 'ABCD', hint: '2 to 4 letters' }],
   random: () => ({ w: 'ABCD'.slice(0, rint(3, 4)) }),
   code: {},
@@ -70,22 +70,19 @@ export const pairs: Algorithm = {
     const n = w.length
     const total = (n * (n - 1)) / 2
     return trace((t) => {
-      const A = t.array('a', w, { label: 'players', index: false })
-      const O = t.array('o', [], { label: 'matches', index: false, capacity: total })
+      const G = t.grid('g', [...w].map(() => [...w].map(() => '')), { rowLabels: [...w], colLabels: [...w], label: 'who plays whom' })
       t.step('start', `${n} players. Each should play each other once.`)
-      let k = 0
       for (let i = 0; i < n; i++)
         for (let j = i + 1; j < n; j++) {
-          A.clear()
-          for (let d = 0; d < i; d++) A.role(d, 'dim')
-          A.role(i, 'compare').role(j, 'compare')
-          O.push(w[i] + w[j])
-          k++
+          G.clear()
+          G.set(i, j, w[i] + w[j])
+          G.role(i, j, 'active')
+          t.print(w[i] + w[j])
           t.step('pair', j === i + 1 && i ? `${w[i - 1]} has met everyone. Now ${w[i]}, with ${w[j]}.` : `${w[i]} with ${w[j]}.`)
           if (i === 0 && j === n - 1 && n > 2) t.ask({ q: `${w[0]} is through. How many pairs start with ${w[1]}?`, answer: String(n - 2), wrong: [String(n - 1), String(n)], why: `${w[1]}${w[0]} would be the match ${w[0]}${w[1]} again, so only partners to the right count.` })
           else if (n === 2) t.ask({ q: `Does ${w[1]}${w[0]} come, too?`, answer: 'No', wrong: ['Yes'], why: 'It is the same match.' })
         }
-      A.clear()
+      G.clear()
       t.step('after', `${total} match${total === 1 ? '' : 'es'}: ${n} · ${n - 1} / 2.`)
     })
   },
@@ -108,22 +105,18 @@ export const runs: Algorithm = {
     const kinds = new Set(w).size
     return trace((t) => {
       const A = t.array('a', w, { label: 'the text', index: false })
-      const O = t.array('o', [], { label: 'groups', index: false, dense: true, capacity: all.length })
       t.step('start', 'groupby reads from left to right.')
       all.forEach((g, n) => {
         A.clear()
         A.role(g.to, 'compare')
         if (g.to + 1 < w.length) A.role(g.to + 1, 'compare')
-        O.clear()
-        O.push(`${g.k}${g.to - g.from + 1}`)
-        O.role(n, 'active')
+        A.range(all.slice(0, n + 1).map((x) => ({ from: x.from, to: x.to, role: 'window' as const, label: `${x.k}${x.to - x.from + 1}` })))
         t.print(`${g.k} ${g.to - g.from + 1}`)
         const size = g.to - g.from + 1
         t.step('group', `${size === 1 ? `One ${g.k}` : `${size} times ${g.k}`}. ${g.to + 1 < w.length ? `Then comes ${w[g.to + 1]}, so the group ends.` : 'Then the text is over.'}`)
         if (n === 0) t.ask({ q: `How many groups will "${w.join('')}" have?`, answer: String(all.length), wrong: [String(kinds), String(w.length), String(all.length + 1)].filter((x) => x !== String(all.length)), why: 'Each change starts a new group, even for a letter that came before.' })
       })
       A.clear()
-      O.clear()
       t.step('after', all.length > kinds ? `${all.length} groups for ${kinds} letters. For one group per letter, sort first.` : 'Equal letters stood together, so each has one group.')
     })
   },
@@ -136,11 +129,11 @@ export const cached: Algorithm = {
   title: 'Never work out the same thing twice',
   blurb: 'cache keeps each answer. A second call with the same number does not run the function.',
   legend: { active: 'called now', done: 'worked out', pick: 'from the cache' },
-  inputs: [{ name: 'n', label: 'fib of', type: 'number', default: '4', min: 2, max: 5 }],
+  inputs: [{ name: 'n', label: 'fib of', type: 'number', default: '3', min: 2, max: 5 }],
   random: () => ({ n: String(rint(3, 4)) }),
   code: {},
   run: (inp) => {
-    const n = num(inp.n, 4, 2, 5)
+    const n = num(inp.n, 3, 2, 5)
     const f = [0, 1, 1, 2, 3, 5]
     const plain = [1, 1, 3, 5, 9, 15]
     return trace((t) => {
@@ -177,7 +170,7 @@ export const cached: Algorithm = {
       }
       go(root, n)
       t.print(String(f[n]))
-      t.step('after', `The function ran ${worked} times. Without the cache it would be ${plain[n]}. For fib(30): 31 and 2,692,537.`)
+      t.step('after', `Ran ${worked} times, not ${plain[n]}. For fib(30): 31 times, not 2,692,537.`)
     })
   },
 }

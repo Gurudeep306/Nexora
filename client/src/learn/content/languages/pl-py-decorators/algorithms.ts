@@ -26,7 +26,7 @@ export const wrap: Algorithm = {
     return trace((t) => {
       const S = t.calls('s')
       S.push('main')
-      S.object('h', 'def hello', { gives: `'${w}'` }).ref('hello', 'h')
+      S.object('h', 'def hello', { gives: `'${w}'` }).far('h').ref('hello', 'h')
       t.step('def', 'First, def makes the function as always. The name hello points to it.')
       S.clear()
       S.push('loud').ref('f', 'h').role('f', 'active')
@@ -42,12 +42,12 @@ export const wrap: Algorithm = {
       t.ask({ q: 'What runs first when you write hello()?', answer: 'wrapper', wrong: ['The old hello', 'loud'], why: 'The name points to wrapper now. loud was done long ago.' })
       S.clear()
       S.push('wrapper')
-      S.push('hello (old)').gives(`'${w}'`, 'done')
+      S.set('s', `'${w}'`).role('s', 'active')
       t.step('inner', `hello() runs wrapper, and wrapper calls f, the old one: '${w}'.`)
-      S.pop()
+      S.clear()
       S.gives(`'${w.toUpperCase()}!'`, 'done')
       t.print(`${w.toUpperCase()}!`)
-      t.step('after', `wrapper makes ${w.toUpperCase()}! out of it. Nobody who calls hello had to change anything.`)
+      t.step('after', `wrapper makes ${w.toUpperCase()}! out of it. No call had to change.`)
     })
   },
 }
@@ -70,7 +70,6 @@ export const args: Algorithm = {
     const n = num(inp.n, 3, 0, 99)
     return trace((t) => {
       const S = t.calls('s')
-      S.push('main')
       t.step('start', 'The wrapper does not know which function it will get, nor which arguments.')
       S.push('wrapper', { args: `(${a},)`, kwargs: `{'n': ${n}}` })
       S.role('args', 'active')
@@ -81,14 +80,13 @@ export const args: Algorithm = {
       t.ask({ q: 'It calls f(*args, **kwargs). What does total get?', answer: `${a} and n=${n}`, wrong: ['A tuple and a dict', `Only ${a}`], why: 'The stars unpack them again, exactly as they came.' })
       S.push('total', { price: a, n })
       S.role('price', 'done')
-      t.step('unpack', `The stars take both apart again. total gets ${a} and ${n}, as if nobody stood between.`)
+      t.step('unpack', `The stars take both apart again. total gets ${a} and ${n}.`)
       S.clear()
       S.gives(a * n, 'done')
       t.step('result', `total gives ${a} · ${n} = ${a * n}.`)
       S.pop()
       S.gives(a * n, 'done')
       t.step('back', 'The wrapper must hand it on with return. Forget it, and None comes out.')
-      S.pop()
       S.clear()
       t.print(String(a * n))
       t.step('after', 'This pattern fits every function there is.')
@@ -109,8 +107,7 @@ export const params: Algorithm = {
   run: (inp) => {
     const k = num(inp.k, 3, 1, 4)
     return trace((t) => {
-      const G = t.grid('g', [[`n = ${k}`, ''], ['f = knock', ''], ['no arguments', '']], { rowLabels: ['repeat', 'deco', 'wrapper'], colLabels: ['gets', 'gives'] })
-      const O = t.array('o', [], { label: 'printed', index: false, capacity: k })
+      const G = t.grid('g', [[`n = ${k}`, ''], ['f = knock', ''], ['–', '']], { rowLabels: ['repeat', 'deco', 'wrapper'], colLabels: ['gets', 'gives'] })
       G.role(0, 0, 'active')
       t.step('one', `@repeat(${k}) is a normal call first. repeat gets the number, not the function.`)
       G.clear()
@@ -121,18 +118,15 @@ export const params: Algorithm = {
       G.role(1, 0, 'active')
       t.ask({ q: 'What does deco give back?', answer: 'wrapper', wrong: ['knock', `${k}`], why: 'As every decorator: a new function that takes the place of the old one.' })
       G.set(1, 1, 'wrapper')
-      t.step('three', 'deco gets the function knock, and gives back wrapper. The name knock points to it.')
+      t.step('three', 'deco gets the function knock, and gives back wrapper, which takes its name.')
       for (let i = 0; i < k; i++) {
         G.clear()
-        O.clear()
-        G.role(2, 0, 'dim')
-        O.push('knock')
-        O.role(i, 'active')
+        G.set(2, 1, `knock ${i + 1}×`)
+        G.role(2, 1, 'active')
         t.print('knock')
         t.step('run', i ? `Time ${i + 1} of ${k}.` : `knock() runs wrapper. It knows f and n, and calls f. Time 1 of ${k}.`)
       }
       G.clear()
-      O.clear()
       t.step('after', 'Three functions inside each other: the setting, the function, the call.')
     })
   },
@@ -146,7 +140,7 @@ export const stack: Algorithm = {
   blurb: 'The decorator closest to the function goes on first. The top one ends up outside.',
   legend: { window: 'wrapped so far', write: 'put on now' },
   inputs: [
-    { name: 'o', label: 'Order, top first', type: 'text', default: 'bold star', hint: 'bold star or star bold' },
+    { name: 'o', label: 'Order, top first', type: 'string', default: 'bold star', hint: 'bold star or star bold' },
     { name: 'w', label: 'Word', type: 'string', default: 'tea', hint: 'up to 6 letters' },
   ],
   random: () => ({ o: ['bold star', 'star bold'][rint(0, 1)], w: ['tea', 'bus', 'moon'][rint(0, 2)] }),

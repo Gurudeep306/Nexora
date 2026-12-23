@@ -81,11 +81,11 @@ export const gather: Algorithm = {
   title: 'The sum, or the longest?',
   blurb: 'One await after the other adds up. gather lets the waits run side by side.',
   legend: { active: 'this second', done: 'waited', dim: 'not started' },
-  inputs: [{ name: 'd', label: 'Three waits, in seconds', type: 'array', default: '2 1 3', maxLen: 3 }],
-  random: () => ({ d: [[1, 3, 2], [2, 2, 1], [1, 1, 3], [3, 1, 1], [2, 1, 2]][rint(0, 4)].join(' ') }),
+  inputs: [{ name: 'd', label: 'Three waits, in seconds', type: 'array', default: '1 1 3', maxLen: 3 }],
+  random: () => ({ d: [[1, 2, 2], [2, 2, 1], [1, 1, 3], [3, 1, 1], [2, 1, 2]][rint(0, 4)].join(' ') }),
   code: {},
   run: (inp) => {
-    const d = nums(inp.d, [2, 1, 3], 3, 1, 3)
+    const d = nums(inp.d, [1, 1, 3], 3, 1, 3)
     const sum = d[0] + d[1] + d[2]
     const max = Math.max(...d)
     return trace((t) => {
@@ -96,7 +96,7 @@ export const gather: Algorithm = {
       d.forEach((x, i) => {
         G.clear()
         for (let c = at; c < at + x; c++) {
-          G.set(i, c, 'wait')
+          G.set(i, c, '●')
           G.role(i, c, 'done')
         }
         at += x
@@ -107,7 +107,7 @@ export const gather: Algorithm = {
       G.clear()
       d.forEach((x, i) => {
         for (let c = 0; c < W; c++) {
-          G.set(i, c, c < x ? 'wait' : '')
+          G.set(i, c, c < x ? '●' : '')
           if (c < x) G.role(i, c, 'done')
         }
       })
@@ -124,10 +124,10 @@ export const race: Algorithm = {
   id: 'pl-py-asy-race',
   title: 'Two add one, and one is lost',
   blurb: 'n += 1 is three steps: read, add, write. The other thread may come in between.',
-  legend: { active: 'runs now', dim: 'paused', write: 'written' },
+  legend: { active: 'runs now', dim: 'paused', done: 'written' },
   inputs: [
     { name: 'n', label: 'n is', type: 'number', default: '5', min: 0, max: 99 },
-    { name: 'l', label: 'With a lock', type: 'text', default: 'no', hint: 'yes or no' },
+    { name: 'l', label: 'With a lock', type: 'string', default: 'no', hint: 'yes or no' },
   ],
   random: () => ({ n: String(rint(0, 50)), l: ['yes', 'no'][rint(0, 1)] }),
   code: {},
@@ -135,11 +135,9 @@ export const race: Algorithm = {
     const n = num(inp.n, 5, 0, 99)
     const lock = /^\s*y/i.test(String(inp.l ?? ''))
     return trace((t) => {
-      const G = t.grid('g', [['', ''], ['', '']], { rowLabels: ['thread 1', 'thread 2'], colLabels: ['has read', 'does'] })
-      const N = t.array('n', [n], { label: 'n', index: false })
+      const G = t.grid('g', [['', ''], ['', ''], [n, '']], { rowLabels: ['thread 1', 'thread 2', 'n'], colLabels: ['value', 'does'] })
       const act = (r: number, read: string | null, does: string, other?: string) => {
         G.clear()
-        N.clear()
         if (read !== null) G.set(r, 0, read)
         G.set(r, 1, does)
         if (other !== undefined) {
@@ -148,36 +146,36 @@ export const race: Algorithm = {
         }
         G.role(r, 1, 'active')
       }
+      const writeN = (v: number) => {
+        G.set(2, 0, v)
+        G.role(2, 0, 'done')
+      }
       t.step('start', `n is ${n}. Two threads each want to add 1.${lock ? ' There is a lock.' : ''}`)
       act(0, String(n), 'reads')
       t.step('read', `Thread 1 ${lock ? 'takes the lock and ' : ''}reads n: ${n}.`)
       if (lock) {
-        act(1, null, 'wants the lock', 'paused')
+        act(1, null, 'waits', 'paused')
         t.step('blocked', 'Now the computer switches to thread 2. The lock is taken, so it has to wait.')
         t.ask({ q: 'What will n be at the end?', answer: String(n + 2), wrong: [String(n + 1)], why: 'Thread 2 can read only when thread 1 has written.' })
         act(0, null, 'writes', 'waits')
-        N.set(0, n + 1)
-        N.clear()
+        writeN(n + 1)
         t.step('write', `Thread 1 writes ${n + 1}, and gives the lock back.`)
         act(1, String(n + 1), 'reads', 'done')
         t.step('read', `Only now thread 2 gets it, and reads ${n + 1}.`)
         act(1, null, 'writes', 'done')
-        N.set(0, n + 2)
-        N.clear()
+        writeN(n + 2)
         t.step('write', `It writes ${n + 2}.`)
       } else {
         act(1, String(n), 'reads', 'paused')
         t.step('read', `The computer switches just now! Thread 2 reads n as well: still ${n}.`)
         act(1, null, 'writes', 'paused')
-        N.set(0, n + 1)
-        N.clear()
+        writeN(n + 1)
         t.step('write', `Thread 2 adds 1 and writes ${n + 1}.`)
         t.ask({ q: `Thread 1 goes on. It has read ${n}. What does it write?`, answer: String(n + 1), wrong: [String(n + 2)], why: 'It does not look at n again. It works with what it has read.' })
         act(0, null, 'writes', 'done')
         t.step('write', `Thread 1 goes on with its old ${n}, and also writes ${n + 1}.`)
       }
       G.clear()
-      N.clear()
       t.print(String(lock ? n + 2 : n + 1))
       t.step('after', lock ? 'Both steps have counted. With a lock, nobody comes in between.' : `Added twice, and only one arrived. It happens seldom, so it is hard to find.`)
     })
@@ -191,14 +189,14 @@ export const gil: Algorithm = {
   title: 'Two threads, one key',
   blurb: 'To run Python code, a thread needs the one key, the GIL. While waiting, it gives the key away.',
   legend: { active: 'has the key', dim: 'without the key', done: 'waits outside, needs none' },
-  inputs: [{ name: 'w', label: 'The work', type: 'text', default: 'sums', hint: 'sums or waiting' }],
+  inputs: [{ name: 'w', label: 'The work', type: 'string', default: 'sums', hint: 'sums or waiting' }],
   random: () => ({ w: ['sums', 'waiting'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
     const io = /^\s*w/i.test(String(inp.w ?? ''))
     return trace((t) => {
       const W = 4
-      const G = t.grid('g', [Array(W).fill(''), Array(W).fill('')] as string[][], { rowLabels: ['thread 1', 'thread 2'], colLabels: ['1', '2', '3', '4'], label: 'seconds' })
+      const G = t.grid('g', [Array(W).fill(''), Array(W).fill('')] as string[][], { rowLabels: ['T1', 'T2'], colLabels: ['1', '2', '3', '4'], label: 'seconds' })
       t.step('start', io ? 'Two threads, each waiting 2 s for the network.' : 'Two threads. Each has 2 seconds of sums to do.')
       if (io) {
         t.ask({ q: 'How long do both take together?', answer: '2 s', wrong: ['4 s'], why: 'Whoever waits gives the key away. So both wait at the same time.' })

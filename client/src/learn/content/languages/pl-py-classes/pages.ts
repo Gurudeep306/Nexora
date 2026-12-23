@@ -4,8 +4,8 @@ import type { Page } from '@/learn/types'
 
 const self: Page = {
   id: 'self',
-  title: 'A class, its objects, and self',
-  summary: 'Data and the functions that work on it, in one place.',
+  title: 'A class and self',
+  summary: 'Data and its functions, in one place.',
   blocks: [
     { t: 'viz', algo: 'pl-py-cls-self', caption: 'Follow the arrow of self.' },
     { t: 'syntax', id: 'class', title: 'Your own type' },
@@ -117,8 +117,8 @@ Read more: [Class and Instance Variables](https://docs.python.org/3/tutorial/cla
 
 const kinds: Page = {
   id: 'kinds',
-  title: 'More than one way to make an object',
-  summary: 'classmethod and staticmethod, and when to use them.',
+  title: 'Other ways to make one',
+  summary: 'classmethod and staticmethod.',
   blocks: [
     { t: 'viz', algo: 'pl-py-cls-kinds', caption: 'Python has only one __init__ per class. This is the way around it.' },
     { t: 'syntax', id: 'three', title: 'Three kinds' },

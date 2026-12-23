@@ -111,7 +111,7 @@ export const groups: Algorithm = {
   id: 'pl-py-txt-groups',
   title: 'Brackets cut out the parts',
   blurb: 'Each pair of brackets in a pattern remembers what it matched.',
-  legend: { window: 'this group', active: 'put in its place' },
+  legend: { window: 'this group' },
   inputs: [{ name: 's', label: 'Date', type: 'string', default: '2026-12-23', hint: 'year-month-day' }],
   random: () => ({ s: `20${rint(10, 40)}-${String(rint(1, 12)).padStart(2, '0')}-${rint(10, 28)}` }),
   code: {},
@@ -120,7 +120,6 @@ export const groups: Algorithm = {
     const p = s.split('-')
     return trace((t) => {
       const A = t.array('s', [...s], { label: 'the text', dense: true, index: false })
-      const O = t.array('o', ['', '', ''], { label: 'the new text', index: false })
       t.step('start', 'The whole text fits the pattern: four digits, two, and two.')
       ;[[0, 3], [5, 6], [8, 9]].forEach(([from, to], k) => {
         A.range([{ from, to, role: 'window', label: `group ${k + 1}` }])
@@ -130,14 +129,11 @@ export const groups: Algorithm = {
       const from = [[8, 9], [5, 6], [0, 3]]
       ;[2, 1, 0].forEach((g, k) => {
         A.range([{ from: from[k][0], to: from[k][1], role: 'window', label: `group ${g + 1}` }])
-        O.clear().set(k, p[g] + (k < 2 ? '/' : ''))
-        O.role(k, 'active')
-        t.step('put', `\\${g + 1} is replaced by group ${g + 1}: ${p[g]}.`)
+        t.step('put', `\\${g + 1} is group ${g + 1}. The new text so far: ${[2, 1, 0].slice(0, k + 1).map((x) => p[x]).join('/')}`)
       })
       A.range([])
-      O.clear()
       t.print(`${p[2]}/${p[1]}/${p[0]}`)
-      t.step('after', 'The same parts in a new order. Without groups you would cut and count by hand.')
+      t.step('after', 'The same parts in a new order. No cutting and counting by hand.')
     })
   },
 }

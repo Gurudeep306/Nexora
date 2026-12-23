@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const lazy: Page = {
   id: 'lazy',
   title: 'Values on demand',
-  summary: 'count, cycle, chain and islice make nothing until someone asks.',
+  summary: 'Nothing is made until someone asks.',
   blocks: [
     { t: 'viz', algo: 'pl-py-itt-lazy', caption: 'Without islice, list would never come back.' },
     { t: 'syntax', id: 'lazy', title: 'Four small machines' },
@@ -61,7 +61,7 @@ Read more: [itertools](https://docs.python.org/3/library/itertools.html), with a
 const combos: Page = {
   id: 'combos',
   title: 'All pairs, all orders',
-  summary: 'combinations, permutations and product replace loops inside loops.',
+  summary: 'No more loops inside loops.',
   blocks: [
     { t: 'viz', algo: 'pl-py-itt-pairs', caption: 'Watch the partners: always to the right.' },
     { t: 'syntax', id: 'three', title: 'Which one?' },
@@ -118,7 +118,7 @@ Read more: [combinatoric iterators](https://docs.python.org/3/library/itertools.
 const groups: Page = {
   id: 'groups',
   title: 'groupby: equal neighbours',
-  summary: 'Cuts a row into groups, wherever something changes.',
+  summary: 'A new group wherever it changes.',
   blocks: [
     { t: 'viz', algo: 'pl-py-itt-runs', caption: 'The a comes back at the end. What does that mean for the groups?' },
     { t: 'syntax', id: 'groupby', title: 'A key and its items' },
@@ -172,8 +172,8 @@ Read more: [groupby](https://docs.python.org/3/library/itertools.html#itertools.
 
 const cache: Page = {
   id: 'cache',
-  title: 'functools: remember the answer',
-  summary: 'One line above a function, and it never works out the same thing twice.',
+  title: 'functools: remember it',
+  summary: 'One line, and nothing is worked out twice.',
   blocks: [
     { t: 'viz', algo: 'pl-py-itt-cache', caption: 'fib(0) is 0, fib(1) is 1. Every other one is the sum of the two before it.' },
     { t: 'syntax', id: 'tools', title: 'Three from functools' },

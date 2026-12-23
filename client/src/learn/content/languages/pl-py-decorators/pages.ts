@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const wrap: Page = {
   id: 'wrap',
   title: 'What the @ does',
-  summary: 'It gives a function a coat, and the coat gets the name.',
+  summary: 'The function gets a coat.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dec-wrap', caption: 'Follow the arrow of the name hello.' },
     { t: 'syntax', id: 'at', title: 'The long and the short way' },
@@ -63,7 +63,7 @@ Read more: [Function definitions](https://docs.python.org/3/reference/compound_s
 const args: Page = {
   id: 'args',
   title: 'A coat that fits everyone',
-  summary: '*args, **kwargs, return, wraps: the four things to remember.',
+  summary: '*args, **kwargs, return and wraps.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dec-args', caption: 'Packed at the door, unpacked behind it.' },
     { t: 'syntax', id: 'pattern', title: 'The pattern to copy' },

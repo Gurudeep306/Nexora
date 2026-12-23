@@ -19,7 +19,7 @@ export const duck: Algorithm = {
   title: 'Can you speak?',
   blurb: 'Python does not ask what an object is. It asks only whether the method is there.',
   legend: { active: 'asked now', found: 'has it', removed: 'does not have it' },
-  inputs: [{ name: 'a', label: 'Things', type: 'text', default: 'Duck Robot Stone', hint: 'Duck, Robot, Radio or Stone' }],
+  inputs: [{ name: 'a', label: 'Things', type: 'string', default: 'Duck Robot Stone', hint: 'Duck, Robot, Radio or Stone' }],
   random: () => ({ a: ['Duck Robot Stone', 'Radio Duck Stone', 'Robot Stone Duck', 'Duck Radio Robot'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
@@ -44,7 +44,7 @@ export const duck: Algorithm = {
         if (!says[x]) break
       }
       G.clear()
-      t.step('after', 'If it walks like a duck and quacks like a duck, it is good enough. Duck typing.')
+      t.step('after', 'What walks and quacks like a duck is good enough: duck typing.')
     })
   },
 }
@@ -56,7 +56,7 @@ export const abc: Algorithm = {
   title: 'Nothing half finished',
   blurb: 'An abstract class lists what a child must have. If something is missing, no object is made.',
   legend: { active: 'checked now', found: 'written', removed: 'missing', done: 'given by the parent' },
-  inputs: [{ name: 'm', label: 'Methods of the child', type: 'text', default: 'pay', hint: 'pay, refund or both' }],
+  inputs: [{ name: 'm', label: 'Methods of the child', type: 'string', default: 'pay', hint: 'pay, refund or both' }],
   random: () => ({ m: ['pay', 'pay refund', 'refund', 'pay refund'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
@@ -97,18 +97,18 @@ export const proto: Algorithm = {
   title: 'The shape decides',
   blurb: 'A Protocol says what is needed. A class fits if it has it, without knowing the Protocol.',
   legend: { active: 'compared now', found: 'fits', removed: 'does not fit' },
-  inputs: [{ name: 'r', label: 'close returns', type: 'text', default: 'int', hint: 'None or int' }],
+  inputs: [{ name: 'r', label: 'close returns', type: 'string', default: 'int', hint: 'None or int' }],
   random: () => ({ r: ['None', 'int'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
     const r = pick(inp.r, ['none', 'int'], 'int') === 'none' ? 'None' : 'int'
     return trace((t) => {
       const rows = [
-        { n: 'File', c: 'close() → None', ok: true, why: 'File has close, and it gives None back. It fits.' },
-        { n: 'Door', c: `close() → ${r}`, ok: r === 'None', why: r === 'None' ? 'Door has it, too. It fits, though it is no file.' : 'Door has a close, but it gives back an int. That does not fit.' },
-        { n: 'Song', c: 'play()', ok: false, why: 'Song has no close at all.' },
+        { n: 'File', c: 'None', ok: true, why: 'File has close, and it gives None back. It fits.' },
+        { n: 'Door', c: r, ok: r === 'None', why: r === 'None' ? 'Door has it, too. It fits, though it is no file.' : 'Door has a close, but it gives back an int. That does not fit.' },
+        { n: 'Song', c: 'no close', ok: false, why: 'Song has no close at all.' },
       ]
-      const G = t.grid('g', rows.map((x) => [x.c, '?']), { rowLabels: rows.map((x) => x.n), colLabels: ['what it has', 'fits?'], label: 'Closes needs: close() → None' })
+      const G = t.grid('g', rows.map((x) => [x.c, '?']), { rowLabels: rows.map((x) => x.n), colLabels: ['close gives', 'fits?'] })
       t.step('start', 'No class here says that it belongs to Closes. None even knows it.')
       rows.forEach((x, i) => {
         if (i === 1) t.ask({ q: 'Door is no file. May it go into shut?', answer: r === 'None' ? 'Yes' : 'No', wrong: [r === 'None' ? 'No' : 'Yes'], why: x.why })
@@ -119,7 +119,7 @@ export const proto: Algorithm = {
         t.step('check', x.why)
       })
       G.clear()
-      t.step('after', 'The type checker does all this before the program runs. Python itself does not check it.')
+      t.step('after', 'The type checker does this before the program runs. Python does not.')
     })
   },
 }

@@ -27,7 +27,7 @@ export const show: Algorithm = {
     const r = num(inp.r, 50, 1, 999)
     const has = String(inp.s ?? '').trim().toLowerCase() === 'yes'
     return trace((t) => {
-      const G = t.grid('g', [['–', '–'], ['–', '–'], ['–', '–']], { rowLabels: ['print(m)', 'repr(m)', 'print([m])'], colLabels: ['__str__', '__repr__'] })
+      const G = t.grid('g', [['–', '–'], ['–', '–'], ['–', '–']], { rowLabels: ['print', 'repr', 'in a list'], colLabels: ['__str__', '__repr__'] })
       const R = `Money(${r})`
       const row = (i: number, str: boolean) => {
         G.clear()
@@ -63,8 +63,8 @@ export const hash: Algorithm = {
   blurb: 'A set uses __hash__ to choose the drawer, and __eq__ to compare inside it.',
   legend: { window: 'the drawer', compare: 'compared', active: 'put in', found: 'found' },
   inputs: [
-    { name: 'a', label: 'In the set', type: 'array', default: '12 7 5', maxLen: 3 },
-    { name: 'x', label: 'Looked for', type: 'number', default: '12', min: 0, max: 99 },
+    { name: 'a', label: 'In the set', type: 'array', default: '12 7 9', maxLen: 3 },
+    { name: 'x', label: 'Looked for', type: 'number', default: '9', min: 0, max: 99 },
   ],
   random: () => {
     const a = [rint(1, 9), rint(10, 40), rint(41, 90)]
@@ -74,13 +74,13 @@ export const hash: Algorithm = {
   run: (inp) => {
     const got = (Array.isArray(inp.a) ? (inp.a as number[]) : []).map((v) => num(v, 1, 0, 99))
     const a = [...new Set(got)].slice(0, 3)
-    if (a.length < 2) a.splice(0, 9, 12, 7, 5)
-    const x = num(inp.x, 12, 0, 99)
-    const M = 5
+    if (a.length < 2) a.splice(0, 9, 12, 7, 9)
+    const x = num(inp.x, 9, 0, 99)
+    const M = 3
     return trace((t) => {
       const G = t.grid('g', Array.from({ length: M }, () => ['', '', '']), { rowLabels: Array.from({ length: M }, (_, i) => `drawer ${i}`), label: 'inside the set' })
       const len = Array(M).fill(0) as number[]
-      t.step('start', 'A set has drawers. This small one has five.')
+      t.step('start', 'A set has drawers. This small one has three.')
       a.forEach((v) => {
         const d = v % M
         G.clear()
@@ -114,7 +114,7 @@ export const plus: Algorithm = {
   blurb: 'First the left side is asked. If it does not know how, the right side is asked with __radd__.',
   legend: { active: 'asked now', compare: 'the other value', done: 'answer', dim: 'does not know' },
   inputs: [
-    { name: 'm', label: 'Money', type: 'number', default: '30', min: 0, max: 999 },
+    { name: 'm', label: 'Rs', type: 'number', default: '30', min: 0, max: 999 },
     { name: 'n', label: 'Plain number', type: 'number', default: '5', min: 0, max: 999 },
   ],
   random: () => ({ m: String(rint(10, 99)), n: String(rint(1, 20)) }),
@@ -123,28 +123,31 @@ export const plus: Algorithm = {
     const m = num(inp.m, 30, 0, 999)
     const n = num(inp.n, 5, 0, 999)
     return trace((t) => {
-      const A = t.array('e', [`Money(${m})`, '+', String(n)], { label: 'the expression', index: false })
-      A.role(0, 'active').role(2, 'compare')
-      t.step('left', 'Python asks the left side: Money has __add__, and it knows numbers.')
-      A.clear()
-      const R = t.array('r', [`Money(${m + n})`], { label: 'result', index: false })
-      R.role(0, 'done')
-      t.step('sum', `__add__ gives back a new Money(${m + n}). The old one does not change.`)
-      R.set(0, ' ')
-      R.clear()
-      A.set(0, String(n))
-      A.set(2, `Money(${m})`)
-      A.role(0, 'active').role(2, 'compare')
-      t.step('int', `Now the other way round. ${n} is asked first: int.__add__ does not know Money.`)
-      A.clear().role(0, 'dim')
-      t.ask({ q: 'int says NotImplemented. What now?', answer: 'Money is asked', wrong: ['A TypeError at once', 'The number is made Money'], why: 'Only if both sides do not know is there a TypeError.' })
-      A.role(2, 'active')
-      t.step('right', `So the right side is asked: Money.__radd__(${n}).`)
-      A.clear()
-      R.set(0, `Money(${n + m})`)
-      R.role(0, 'done')
-      t.step('answer', `It says Money(${n + m}).`)
-      R.clear()
+      const G = t.grid('e', [[`Rs(${m})`, '+', String(n)], ['', '', '']], { rowLabels: ['ask', 'result'] })
+      G.role(0, 0, 'active')
+      G.role(0, 2, 'compare')
+      t.step('left', 'Python asks the left side: Rs has __add__, and it knows numbers.')
+      G.clear()
+      G.set(1, 0, `Rs(${m + n})`)
+      G.role(1, 0, 'done')
+      t.step('sum', `__add__ gives back a new Rs(${m + n}). The old one does not change.`)
+      G.clear()
+      G.set(1, 0, '')
+      G.set(0, 0, String(n))
+      G.set(0, 2, `Rs(${m})`)
+      G.role(0, 0, 'active')
+      G.role(0, 2, 'compare')
+      t.step('int', `The other way round: ${n} is asked first. int does not know Rs.`)
+      G.clear()
+      G.role(0, 0, 'dim')
+      t.ask({ q: 'int says NotImplemented. What now?', answer: 'Rs is asked', wrong: ['A TypeError at once', 'The number is made Rs'], why: 'Only if both sides do not know is there a TypeError.' })
+      G.role(0, 2, 'active')
+      t.step('right', `So the right side is asked: Rs.__radd__(${n}).`)
+      G.clear()
+      G.set(1, 0, `Rs(${n + m})`)
+      G.role(1, 0, 'done')
+      t.step('answer', `It says Rs(${n + m}).`)
+      G.clear()
       t.step('after', 'sum starts with 0 + the first one. That is why it needs __radd__.')
     })
   },

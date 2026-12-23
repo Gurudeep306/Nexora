@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const ends: Page = {
   id: 'ends',
   title: 'deque: two open ends',
-  summary: 'A list is slow at the front. A deque is fast at both ends.',
+  summary: 'Fast at both ends.',
   blocks: [
     { t: 'viz', algo: 'pl-py-col-front', caption: 'Say it "deck". Count the moves, then think of a million people.' },
     { t: 'syntax', id: 'deque', title: 'Left and right' },
@@ -117,8 +117,8 @@ Read more: [deque recipes](https://docs.python.org/3/library/collections.html#de
 
 const counter: Page = {
   id: 'counter',
-  title: 'Counter: counting in one line',
-  summary: 'A dict that counts, and says 0 for what it never saw.',
+  title: 'Counter: count in one go',
+  summary: 'A dict that counts, and starts at 0.',
   blocks: [
     { t: 'viz', algo: 'pl-py-col-counter', caption: 'The loop from Maps and sets, ready made.' },
     { t: 'syntax', id: 'count', title: 'Count, then ask' },
@@ -174,8 +174,8 @@ Read more: [collections.Counter](https://docs.python.org/3/library/collections.h
 
 const defaults: Page = {
   id: 'defaults',
-  title: 'defaultdict: the first value is made for you',
-  summary: 'Grouping without asking whether the key exists.',
+  title: 'defaultdict: no first time',
+  summary: 'Group, and never ask for the key.',
   blocks: [
     { t: 'viz', algo: 'pl-py-col-default', caption: 'You hand over `list`, the function itself, without brackets.' },
     { t: 'syntax', id: 'factory', title: 'What to make for a new key' },

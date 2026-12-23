@@ -68,7 +68,7 @@ Read more: [format specification](https://docs.python.org/3/library/string.html#
 const search: Page = {
   id: 'search',
   title: 'Finding a pattern',
-  summary: 'Not a fixed word, but a description: some digits, then a letter.',
+  summary: 'Some digits, then a letter.',
   blocks: [
     { t: 'viz', algo: 'pl-py-txt-search', caption: 'Try a text without any digit.' },
     { t: 'syntax', id: 'pattern', title: 'The words of a pattern' },
@@ -126,7 +126,7 @@ Read more: [re](https://docs.python.org/3/library/re.html) and the [Regular Expr
 const groups: Page = {
   id: 'groups',
   title: 'Cutting out and replacing',
-  summary: 'Groups pick out the parts, sub puts new text in.',
+  summary: 'Groups pick out, sub puts in.',
   blocks: [
     { t: 'viz', algo: 'pl-py-txt-groups', caption: 'From the way computers write a date to the way we do.' },
     { t: 'syntax', id: 'sub', title: 'Groups with names' },
@@ -187,7 +187,7 @@ Read more: [re.sub](https://docs.python.org/3/library/re.html#re.sub). Beazley a
 const dates: Page = {
   id: 'dates',
   title: 'Dates and times',
-  summary: 'Read them, count with them, and write them the way people do.',
+  summary: 'Read them, count on, write them.',
   blocks: [
     { t: 'viz', algo: 'pl-py-txt-days', caption: '2028 is a leap year. Try 2027, too.' },
     { t: 'syntax', id: 'datetime', title: 'In, count, out' },

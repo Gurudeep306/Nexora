@@ -21,7 +21,7 @@ export const readers: Algorithm = {
   title: 'Two readers of one line',
   blurb: 'The checker reads the hints and never runs the program. Python runs the program and never reads the hints.',
   legend: { active: 'reads now', found: 'fine', removed: 'complains' },
-  inputs: [{ name: 'x', label: 'Call it with', type: 'text', default: '"ab"', hint: '"ab" or 21' }],
+  inputs: [{ name: 'x', label: 'Call it with', type: 'string', default: '"ab"', hint: '"ab" or 21' }],
   random: () => ({ x: ['"ab"', '21', '7', '"no"'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
@@ -30,7 +30,7 @@ export const readers: Algorithm = {
     const x = isNum ? raw : `"${(raw.replace(/[^a-z]/gi, '') || 'ab').slice(0, 4)}"`
     const out = isNum ? String(Number(raw) * 2) : x.slice(1, -1).repeat(2)
     return trace((t) => {
-      const G = t.grid('g', [['–', '–'], ['–', '–']], { rowLabels: ['mypy', 'Python'], colLabels: ['n: int', `double(${x})`], label: 'what each one does' })
+      const G = t.grid('g', [['–', '–'], ['–', '–']], { rowLabels: ['mypy', 'Python'], colLabels: ['the hint', 'the call'], label: 'what each one does' })
       t.step('start', 'The function wants an int and says so. Two programs will read this file.')
       G.set(0, 0, 'reads')
       G.role(0, 0, 'active')
@@ -40,7 +40,7 @@ export const readers: Algorithm = {
       G.role(0, 1, isNum ? 'found' : 'removed')
       t.step('check', isNum ? `${x} is an int. Nothing to complain about.` : `${x} is a str, and an int is wanted. It complains, before anything has run.`)
       G.clear()
-      G.set(1, 0, 'passes over')
+      G.set(1, 0, 'skips')
       G.role(1, 0, 'active')
       t.step('skip', 'Now Python. It keeps the hint as a note, and checks nothing.')
       t.ask({ q: `What does Python print for double(${x})?`, answer: out, wrong: isNum ? ['TypeError'] : ['TypeError', 'Nothing'], why: isNum ? 'Two times the number.' : `A text times 2 is allowed, so there is no error: ${out}.` })
@@ -60,7 +60,7 @@ export const narrow: Algorithm = {
   title: 'What is left after the if',
   blurb: 'The checker follows your ifs and knows on each line which types are still possible.',
   legend: { active: 'line read now', done: 'possible', dim: 'ruled out' },
-  inputs: [{ name: 'k', label: 'Look for', type: 'text', default: 'om', hint: 'asha, om or zoya' }],
+  inputs: [{ name: 'k', label: 'Look for', type: 'string', default: 'om', hint: 'asha, om or zoya' }],
   random: () => ({ k: ['asha', 'om', 'zoya'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
@@ -97,29 +97,29 @@ export const generic: Algorithm = {
   run: (inp) => {
     const n = num(inp.n, 7, 0, 99)
     return trace((t) => {
-      const G = t.grid('g', [['T', 'list[T]', 'T']], { colLabels: ['T is', 'xs', 'gives back'], rowLabels: ['last'], label: 'for the checker' })
-      t.step('start', 'last takes a list of something, and gives back one of the same something: T.')
+      const G = t.grid('g', [['?'], ['list[T]'], ['T']], { rowLabels: ['T is', 'xs', 'gives back'] })
+      t.step('start', 'last takes a list of T, and gives back one T. Which type T is, is open.')
       G.set(0, 0, 'int')
-      G.set(0, 1, 'list[int]')
+      G.set(1, 0, 'list[int]')
       G.role(0, 0, 'active')
       t.step('fill', `last([${n}, 8]): the list has ints. So T is int, for this call.`)
       G.clear()
-      G.set(0, 2, 'int')
-      G.role(0, 2, 'done')
+      G.set(2, 0, 'int')
+      G.role(2, 0, 'done')
       t.step('back', 'So an int comes back, and a + 1 is fine.')
       G.clear()
       G.set(0, 0, 'str')
-      G.set(0, 1, 'list[str]')
-      G.set(0, 2, 'T')
+      G.set(1, 0, 'list[str]')
+      G.set(2, 0, 'T')
       G.role(0, 0, 'active')
       t.step('again', 'last(["om"]): now T is str. The same function, another type.')
       t.ask({ q: 'b = last(["om"]). Does the checker allow b + 1?', answer: 'No', wrong: ['Yes'], why: 'T is str for this call, so b is a str, and str + int does not work.' })
       G.clear()
-      G.set(0, 2, 'str')
-      G.role(0, 2, 'done')
+      G.set(2, 0, 'str')
+      G.role(2, 0, 'done')
       t.step('str', 'b is a str. The checker allows b.upper(), and refuses b + 1.')
       G.clear()
-      t.step('after', 'With list and object instead, this knowledge would be lost at the return.')
+      t.step('after', 'So the checker still knows the type after the call.')
     })
   },
 }

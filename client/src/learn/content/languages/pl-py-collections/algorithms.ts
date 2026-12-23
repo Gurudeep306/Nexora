@@ -69,8 +69,8 @@ export const windowed: Algorithm = {
     const a = list(inp.a, [4, 8, 6, 2, 9], 5)
     const k = num(inp.k, 3, 1, 4)
     return trace((t) => {
-      const A = t.array('a', a, { label: 'readings', index: false })
-      const W = t.array('w', [], { label: `last (maxlen ${k})`, index: false, capacity: k })
+      const A = t.array('a', a, { label: 'readings', index: false, dense: true })
+      const W = t.array('w', [], { label: `last (maxlen ${k})`, index: false, dense: true, capacity: k })
       t.step('start', `Readings come in one by one. last has room for ${k}.`)
       a.forEach((x, i) => {
         A.clear().role(i, 'compare')

@@ -59,7 +59,7 @@ Read more: [Inheritance](https://docs.python.org/3/tutorial/classes.html#inherit
 
 const sup: Page = {
   id: 'super',
-  title: 'super(): not instead, but as well',
+  title: 'super(): add to it',
   summary: 'Add to what the parent does.',
   blocks: [
     { t: 'viz', algo: 'pl-py-inh-super', caption: 'Two methods, one object.' },
@@ -115,8 +115,8 @@ Read more: [super](https://docs.python.org/3/library/functions.html#super). Rama
 
 const mro: Page = {
   id: 'order',
-  title: 'Two parents: who comes first?',
-  summary: 'Python makes one line out of the family tree.',
+  title: 'Two parents: who is first?',
+  summary: 'Python puts the family in one line.',
   blocks: [
     { t: 'viz', algo: 'pl-py-inh-mro', caption: 'B does not even know C, and still hands over to it.' },
     { t: 'syntax', id: 'two', title: 'Several parents' },
@@ -171,7 +171,7 @@ Read more: [The Python 2.3 Method Resolution Order](https://docs.python.org/3/ho
 const has: Page = {
   id: 'has',
   title: 'Is a, or has a?',
-  summary: 'Often it is better to keep an object than to be one.',
+  summary: 'Better to keep an object than to be one.',
   blocks: [
     { t: 'viz', algo: 'pl-py-inh-has', caption: 'Look at the arrow from the car to the engine.' },
     { t: 'syntax', id: 'ask', title: 'Ask what something is' },

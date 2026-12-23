@@ -4,8 +4,8 @@ import type { Page } from '@/learn/types'
 
 const hints: Page = {
   id: 'hints',
-  title: 'Notes that a program can read',
-  summary: 'Hints change nothing when it runs. A checker reads them before.',
+  title: 'Hints: notes on types',
+  summary: 'Hints for people, and for a checker.',
   blocks: [
     { t: 'viz', algo: 'pl-py-typ-two', caption: 'Two programs read the same file.' },
     { t: 'syntax', id: 'hints', title: 'After a colon, after an arrow' },

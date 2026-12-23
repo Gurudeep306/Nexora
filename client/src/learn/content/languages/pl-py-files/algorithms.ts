@@ -63,28 +63,32 @@ export const modes: Algorithm = {
     if (!m.length) m = ['w', 'a', 'w']
     const texts = ['tea', 'bus', 'pen', 'egg']
     return trace((t) => {
-      const M = t.array('m', m, { label: 'mode', index: false })
-      const F = t.array('f', [], { label: 'lines in the file', index: false, capacity: m.length })
+      const G = t.grid('g', m.map((c) => [c, '']), { colLabels: ['mode', 'in the file'] })
       t.step('start', 'There is no file yet. Both w and a make one if it is missing.')
       const at = Math.max(m.indexOf('w', 1), 0)
+      let f: string[] = []
+      const show = (i: number, role: 'active' | 'removed') => {
+        G.clear()
+        G.role(i, 0, 'compare')
+        G.set(i, 1, f.join(' ') || 'empty')
+        G.role(i, 1, role)
+      }
       m.forEach((c, i) => {
-        M.clear().role(i, 'compare')
-        F.clear()
-        if (i === at && i > 0) t.ask({ q: `The file has ${F.length} line${F.length === 1 ? '' : 's'}. After "w" and one line?`, answer: '1 line', wrong: [`${F.length + 1} lines`, `${F.length + 2} lines`], why: 'w empties the file at the moment of opening, even before you write.' })
-        else if (at === 0 && i === m.length - 1 && i > 0) t.ask({ q: 'Open with "a" and write one line. How many now?', answer: `${F.length + 1} lines`, wrong: ['1 line'], why: 'a keeps what is there and writes behind it.' })
-        if (c === 'w' && F.length) {
-          const had = F.length
-          while (F.length) F.remove(0)
+        if (i === at && i > 0) t.ask({ q: `The file has ${f.length} line${f.length === 1 ? '' : 's'}. After "w" and one line?`, answer: '1 line', wrong: [`${f.length + 1} lines`, `${f.length + 2} lines`], why: 'w empties the file at the moment of opening, even before you write.' })
+        else if (at === 0 && i === m.length - 1 && i > 0) t.ask({ q: 'Open with "a" and write one line. How many now?', answer: `${f.length + 1} lines`, wrong: ['1 line'], why: 'a keeps what is there and writes behind it.' })
+        if (c === 'w' && f.length) {
+          const had = f.length
+          f = []
+          show(i, 'removed')
           t.step('wipe', `open(…, "w") wipes out ${had === 1 ? 'the old line' : `the ${had} old lines`} at once.`)
         }
-        F.push(texts[i])
-        F.role(F.length - 1, 'active')
+        f.push(texts[i])
+        show(i, 'active')
         t.step('write', c === 'w' ? `Then ${texts[i]} is written, as the first line.` : `"a" keeps the old text. ${texts[i]} goes to the end.`)
       })
-      M.clear()
-      F.clear()
-      t.print(F.values().join(' '))
-      t.step('after', `What is left: ${F.values().join(', ')}. To keep a diary, use a.`)
+      G.clear()
+      t.print(f.join(' '))
+      t.step('after', `What is left: ${f.join(', ')}. To keep a diary, use a.`)
     })
   },
 }
@@ -98,14 +102,14 @@ export const json: Algorithm = {
   legend: { active: 'turned now', compare: 'came from here', found: 'came back changed' },
   inputs: [
     { name: 'w', label: 'Name', type: 'string', default: 'Asha', hint: 'up to 6 letters' },
-    { name: 'a', label: 'Marks, a tuple', type: 'array', default: '80 91', maxLen: 2 },
+    { name: 'a', label: 'Marks out of 10', type: 'array', default: '8 9', maxLen: 2 },
   ],
-  random: () => ({ w: ['Asha', 'Ravi', 'Zoya'][rint(0, 2)], a: `${rint(40, 99)} ${rint(40, 99)}` }),
+  random: () => ({ w: ['Asha', 'Ravi', 'Zoya'][rint(0, 2)], a: `${rint(1, 9)} ${rint(1, 9)}` }),
   code: {},
   run: (inp) => {
     const w = String(inp.w ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || 'Asha'
-    const got = Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]).slice(0, 2) : [80, 91]
-    const a = got.length === 2 ? got : [got[0], 91]
+    const got = Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]).slice(0, 2) : [8, 9]
+    const a = got.length === 2 ? got : [got[0], 9]
     const rows = [
       { k: 'name', py: `'${w}'`, js: `"${w}"`, back: `'${w}'`, say: 'Text gets double quotes. JSON knows no others.' },
       { k: 'ok', py: 'True', js: 'true', back: 'True', say: 'True is written small.' },
@@ -135,7 +139,7 @@ export const quotes: Algorithm = {
   id: 'pl-py-fil-csv',
   title: 'Not every comma cuts',
   blurb: 'In a CSV file, a comma between quotes belongs to the text.',
-  legend: { compare: 'the comma', active: 'one field', window: 'inside quotes' },
+  legend: { compare: 'the comma', window: 'inside quotes' },
   inputs: [{ name: 's', label: 'Line', type: 'string', default: 'Om,"Goa, IN",9', hint: 'up to 14 characters' }],
   random: () => ({ s: ['Om,"Goa, IN",9', 'pen,"A, B",5', 'a,b,"c,d"', 'tea,milk,20'][rint(0, 3)] }),
   code: {},
@@ -157,28 +161,22 @@ export const quotes: Algorithm = {
     const commas = c.flatMap((x, i) => (x === ',' ? [i] : []))
     return trace((t) => {
       const A = t.array('s', c.map((x) => (x === ' ' ? '␣' : x)), { label: 'one line of the file', dense: true, index: false })
-      const F = t.array('f', [], { label: 'fields', index: false, capacity: fields.length })
       t.step('start', 'csv.reader goes through the line and looks for commas.')
       A.range(zones)
       let k = 0
       const inside = commas.find((i) => inq[i])
       for (const i of commas) {
         A.clear().role(i, 'compare')
-        F.clear()
         if (i === (inside ?? commas[0])) t.ask({ q: inside === undefined ? 'Does this comma cut?' : 'This comma stands between quotes. Does it cut?', answer: inside === undefined ? 'Yes' : 'No', wrong: [inside === undefined ? 'No' : 'Yes'], why: inside === undefined ? 'It stands outside of all quotes.' : 'Between quotes, a comma is part of the text.' })
         if (inq[i]) t.step('keep', 'This comma stands between quotes. It is part of the text, so no cut.')
         else {
-          F.push(fields[k++].trim() || '␣')
-          F.role(k - 1, 'active')
+          t.print(fields[k++].trim() || '(empty)')
           t.step('cut', `A comma outside of quotes. The field ${k === 1 ? 'before it' : 'since the last cut'} is ${fields[k - 1] || 'empty'}.`)
         }
       }
       A.clear()
-      F.clear()
-      F.push(fields[k].trim() || '␣')
-      F.role(k, 'active')
-      t.print(String(fields.length))
-      t.step('end', `The line is over: ${fields.length} fields.${naive === fields.length ? '' : ` split(",") would make ${naive} pieces out of it.`}`)
+      t.print(fields[k].trim() || '(empty)')
+      t.step('end', `${fields.length} fields.${naive === fields.length ? '' : ` split(",") would make ${naive} pieces.`}`)
     })
   },
 }

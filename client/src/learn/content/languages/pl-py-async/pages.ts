@@ -122,7 +122,7 @@ Read more: [Task Groups](https://docs.python.org/3/library/asyncio-task.html#tas
 
 const threads: Page = {
   id: 'threads',
-  title: 'Threads: somebody may come in between',
+  title: 'Threads get in the way',
   summary: 'The computer switches whenever it likes.',
   blocks: [
     { t: 'viz', algo: 'pl-py-asy-race', caption: 'Play it with a lock as well: write yes.' },

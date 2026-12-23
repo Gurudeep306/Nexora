@@ -29,16 +29,15 @@ export const self: Algorithm = {
     const n = [word(inp.p, 'Moti'), word(inp.q, 'Raja')]
     return trace((t) => {
       const S = t.calls('s')
-      S.push('main')
       n.forEach((x, i) => {
         const v = 'ab'[i]
-        S.object(v, 'a Dog', { name: '·', food: '·' })
+        S.object(v, `${v}, a Dog`, { name: '·', food: '·' })
+        if (i) S.far(v)
         S.push('__init__').ref('self', v).role('self', 'active')
         t.step('new', i ? 'Again: a new, empty object, and self is this new one.' : 'Dog(…) makes an empty object. __init__ gets it as self.')
         S.clear().put(v, 'name', x).put(v, 'food', 0, 'dim')
         t.step('init', `self.name = name writes ${x} into the object. food starts at 0.`)
         S.pop().clear()
-        S.ref(v, v)
         if (!i) t.step('named', 'The object is ready, and the name a points to it.')
       })
       t.step('both', 'Two objects of one class, each with its own name and food.')
@@ -49,7 +48,7 @@ export const self: Algorithm = {
       t.step('eat', `self.food += 1 changes ${n[1]} only.`)
       S.pop().clear()
       t.print('0 1')
-      t.step('after', `${n[0]} has had nothing. One method for all, but each call works on one object.`)
+      t.step('after', `${n[0]} has had nothing. One method for all, one object per call.`)
     })
   },
 }
@@ -115,25 +114,24 @@ export const kinds: Algorithm = {
     const [h, mi] = s.split(':').map(Number)
     return trace((t) => {
       const S = t.calls('s')
-      S.push('main', { text: s }).object('C', 'the class Time', ['…']).far('C')
+      S.object('o', 't, a Time', { h: '·', m: '·' })
       t.step('start', `We have a text, ${s}, and want a Time.`)
-      S.push('from_text', {}).ref('cls', 'C').set('text', s).role('cls', 'active')
+      S.push('from_text', { cls: 'Time', text: s }).role('cls', 'active')
       t.step('cls', 'Time.from_text(…): no object yet, so the class itself goes in, as cls.')
       S.clear().set('h', h).set('m', mi)
       t.step('split', `The text is cut: ${h} and ${mi}.`)
-      S.object('o', 'a Time', { h, m: mi })
       S.clear()
+      S.put('o', 'h', h, 'done').put('o', 'm', mi, 'done')
       S.givesRef('o')
       t.step('make', 'cls(h, m) is Time(h, m): now an object is made, and handed back.')
-      S.pop('t').clear()
-      S.ref('t', 'o')
+      S.pop().clear()
       t.ask({ q: 'Then t.minutes(). What goes in first?', answer: 'The object t', wrong: ['The class Time', 'Nothing'], why: 'minutes is a normal method, so it gets the object as self.' })
       S.push('minutes').ref('self', 'o').role('self', 'active')
       S.gives(h * 60 + mi, 'dim')
       t.print(String(h * 60 + mi))
       t.step('self', `A normal method: self is the object, and it gives ${h} · 60 + ${mi} = ${h * 60 + mi}.`)
       S.pop().clear()
-      t.step('after', 'So one class can have several ways to make an object: from numbers, from a text, from now.')
+      t.step('after', 'So one class can have several ways to make an object.')
     })
   },
 }
@@ -155,7 +153,7 @@ export const hidden: Algorithm = {
       S.push('main').object('o', 'a Card', { _owner: '·', _Card__pin: '·' })
       S.push('__init__').ref('self', 'o')
       S.put('o', '_owner', "'Om'")
-      t.step('one', 'self._owner is stored just like that. One underscore is only a request: please keep out.')
+      t.step('one', 'self._owner is stored just like that. One underscore only asks: keep out.')
       S.clear().put('o', '_Card__pin', p)
       t.step('two', 'self.__pin is stored as _Card__pin. Python puts the name of the class in front.')
       S.pop().clear().ref('c', 'o')

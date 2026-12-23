@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const show: Page = {
   id: 'show',
   title: 'An object that shows itself',
-  summary: 'From <Money object at 0x7f…> to something you can read.',
+  summary: 'Text that you can read.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dun-show', caption: 'Try it with __str__ as well: write yes.' },
     { t: 'syntax', id: 'both', title: 'One for people, one for programmers' },
@@ -60,7 +60,7 @@ Read more: [__repr__](https://docs.python.org/3/reference/datamodel.html#object.
 
 const equal: Page = {
   id: 'equal',
-  title: 'When are two objects equal?',
+  title: 'When are two equal?',
   summary: '__eq__, and why __hash__ comes with it.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dun-hash', caption: 'First the drawer, then the comparison.' },
@@ -123,7 +123,7 @@ Read more: [__hash__](https://docs.python.org/3/reference/datamodel.html#object.
 const maths: Page = {
   id: 'maths',
   title: 'Your own + and <',
-  summary: 'Operators are only methods with a short way to write them.',
+  summary: 'Operators are only methods.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dun-plus', caption: 'Left first, then right.' },
     { t: 'syntax', id: 'ops', title: 'One sign, one method' },
@@ -181,8 +181,8 @@ Read more: [Emulating numeric types](https://docs.python.org/3/reference/datamod
 
 const collection: Page = {
   id: 'collection',
-  title: 'An object that behaves like a list',
-  summary: 'Give it four small methods, and for, len, in and [ ] just work.',
+  title: 'Behave like a list',
+  summary: 'Four small methods, and for just works.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dun-iter', caption: 'Python asks. Your class answers.' },
     { t: 'syntax', id: 'box', title: 'Hand the question on' },

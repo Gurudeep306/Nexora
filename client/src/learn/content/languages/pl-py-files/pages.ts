@@ -4,8 +4,8 @@ import type { Page } from '@/learn/types'
 
 const paths: Page = {
   id: 'paths',
-  title: 'pathlib: a path that knows itself',
-  summary: 'Join folders with /, and ask for the name or the ending.',
+  title: 'pathlib: smart paths',
+  summary: 'Join with /, ask for the ending.',
   blocks: [
     { t: 'viz', algo: 'pl-py-fil-path', caption: 'No cutting at slashes and points by hand.' },
     { t: 'syntax', id: 'path', title: 'Build, look, read' },
@@ -65,8 +65,8 @@ Read more: [pathlib](https://docs.python.org/3/library/pathlib.html). Slatkin, *
 
 const text: Page = {
   id: 'text',
-  title: 'Writing without losing anything',
-  summary: 'One letter decides between adding and wiping out.',
+  title: 'Write, and lose nothing',
+  summary: 'One letter: add, or wipe out.',
   blocks: [
     { t: 'viz', algo: 'pl-py-fil-modes', caption: 'Each letter opens the file once and writes one line.' },
     { t: 'syntax', id: 'open', title: 'Always say which encoding' },
@@ -178,7 +178,7 @@ Read more: [json](https://docs.python.org/3/library/json.html), [json.org](https
 const csv: Page = {
   id: 'csv',
   title: 'CSV: tables as text',
-  summary: 'One line per row, commas between. And some commas that are not.',
+  summary: 'One line per row, commas between.',
   blocks: [
     { t: 'viz', algo: 'pl-py-fil-csv', caption: 'The grey part stands between quotes.' },
     { t: 'syntax', id: 'csv', title: 'Rows as dicts' },

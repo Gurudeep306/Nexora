@@ -17,7 +17,7 @@ export const up: Algorithm = {
   title: 'Up, until somebody has it',
   blurb: 'A method is looked for in the class of the object, then in the parent, then further up.',
   legend: { active: 'looked at now', found: 'found', dim: 'not here' },
-  inputs: [{ name: 'm', label: 'Method', type: 'text', default: 'sleep', hint: 'bark, eat, sleep or fly' }],
+  inputs: [{ name: 'm', label: 'Method', type: 'string', default: 'sleep', hint: 'bark, eat, sleep or fly' }],
   random: () => ({ m: ['bark', 'eat', 'sleep', 'fly'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
@@ -73,7 +73,7 @@ export const sup: Algorithm = {
     const s = String(inp.s ?? '').replace(/[^a-z]/gi, '').slice(0, 7) || 'maths'
     return trace((t) => {
       const S = t.calls('s')
-      S.push('main').object('o', 'a Teacher', { name: '·', subject: '·' })
+      S.object('o', 'a Teacher', { name: '·', subject: '·' })
       S.push('Teacher.__init__').ref('self', 'o').role('self', 'active')
       t.step('call', 'Teacher(…) makes one object and calls the __init__ of Teacher.')
       S.clear()
@@ -86,7 +86,6 @@ export const sup: Algorithm = {
       S.put('o', 'subject', s)
       t.step('own', `Back in Teacher, which adds what is its own: ${s}.`)
       S.pop().clear()
-      S.ref('t', 'o')
       t.step('after', 'One object, filled by two __init__ methods.')
     })
   },
@@ -99,7 +98,7 @@ export const mro: Algorithm = {
   title: 'Two parents, one line',
   blurb: 'Python puts all the classes in one line. super() means the next one in that line.',
   legend: { active: 'runs now', done: 'has called super()', compare: 'next in line' },
-  inputs: [{ name: 'c', label: 'Start with', type: 'text', default: 'D', hint: 'D, B or C' }],
+  inputs: [{ name: 'c', label: 'Start with', type: 'string', default: 'D', hint: 'D, B or C' }],
   random: () => ({ c: ['D', 'D', 'B', 'C'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
@@ -108,23 +107,19 @@ export const mro: Algorithm = {
     const line = c === 'D' ? ['D', 'B', 'C', 'A'] : [c, 'A']
     return trace((t) => {
       const A = t.array('m', line, { label: `${c}.__mro__`, index: false })
-      const P = t.array('p', [], { label: 'printed', index: false, capacity: line.length })
       t.step('start', c === 'D' ? 'D has two parents, B and C. Both come from A.' : `${c} has one parent, A.`)
       t.step('line', `The line: ${line.join(', ')}. A child always stands before its parents.`)
       line.forEach((x, i) => {
         A.clear()
-        P.clear()
         for (let k = 0; k < i; k++) A.role(k, 'done')
         A.role(i, 'active')
         if (i + 1 < line.length) A.role(i + 1, 'compare')
-        P.push(x)
+        t.print(x)
         if (i === 1 && c === 'D') t.ask({ q: 'We are in B. Its parent is A. Where does super() go?', answer: 'To C', wrong: ['To A', 'Back to D'], why: 'super() means the next in the line of this object, and that is C.' })
         else if (i === 0 && c !== 'D') t.ask({ q: `Where does super() in ${c} go for this object?`, answer: 'To A', wrong: ['To D', 'To object'], why: `In the line of ${c}, A comes next.` })
         t.step('run', i + 1 < line.length ? `${x} prints its letter. super() goes on to ${line[i + 1]}.` : 'A is the last one with this method, so it does not call super().')
       })
       A.clear()
-      P.clear()
-      t.print(line.join(' '))
       t.step('after', 'Each class had its turn exactly once, A too.')
     })
   },
@@ -144,22 +139,19 @@ export const has: Algorithm = {
     const k = num(inp.k, 75, 10, 500)
     return trace((t) => {
       const S = t.calls('s')
-      S.push('main')
-      S.object('e', 'an Engine', { kw: k, on: 'False' })
-      S.ref('e', 'e')
+      S.object('e', 'e, an Engine', { kw: k, on: 'False' })
       t.step('engine', `An engine with ${k} kW. It can start by itself.`)
-      S.object('c', 'a Car', { engine: '·' }).aim('c', 'engine', 'e').clear()
-      S.ref('c', 'c')
+      S.object('c', 'c, a Car', { engine: '·' }).aim('c', 'engine', 'e').far('e')
       t.step('car', 'The car gets the engine and keeps it in self.engine.')
-      S.push('Car.start').ref('self', 'c').role('self', 'active')
-      t.step('start', 'c.start(): self is the car.')
+      S.clear()
+      S.aim('c', 'engine', 'e', 'active')
+      t.step('start', 'c.start() is told: start. The car looks into its own self.engine.')
       t.ask({ q: 'Next is self.engine.start(). What is self in there?', answer: 'The engine', wrong: ['The car', 'Both'], why: 'What stands before the last dot goes in: self.engine.' })
       S.clear()
-      S.push('Engine.start').ref('self', 'e').put('e', 'on', 'True')
-      t.step('pass', 'The car passes the work on. In here, self is the engine.')
-      S.pop()
-      S.pop().clear()
-      S.put('c', 'engine', 'Motor(150)')
+      S.put('e', 'on', 'True')
+      t.step('pass', 'The car passes the work on. In there, self is the engine, and it runs.')
+      S.clear()
+      S.put('c', 'engine', 'Motor')
       t.step('swap', 'And tomorrow another one can go in. The class Car stays as it is.')
     })
   },

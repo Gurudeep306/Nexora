@@ -115,7 +115,7 @@ Read more: [Descriptor Guide](https://docs.python.org/3/howto/descriptor.html). 
 
 const data: Page = {
   id: 'dataclass',
-  title: 'dataclass: say what is in it, get the rest',
+  title: 'dataclass: name the fields',
   summary: 'No more writing self.x = x five times.',
   blocks: [
     { t: 'viz', algo: 'pl-py-dat-made', caption: 'Two fields, three methods.' },

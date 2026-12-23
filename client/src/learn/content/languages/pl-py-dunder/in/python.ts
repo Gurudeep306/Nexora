@@ -34,16 +34,16 @@ for x in [{=a}]:
 print(P({=x}) in s)       # @after
 `,
     'pl-py-dun-plus': prog`
-class Money:
+class Rs:
     def __add__(self, o):   # @left
-        return Money(self.r
+        return Rs(self.r
                      + int(o)) # @sum
     def __radd__(self, o):  # @right
         return self + o     # @answer
     # __init__, __int__ …
 
-Money({=m}) + {=n}          # @left
-{=n} + Money({=m})          # @int
+Rs({=m}) + {=n}          # @left
+{=n} + Rs({=m})          # @int
 # sum(…) starts with 0   @after
 `,
     'pl-py-dun-iter': prog`

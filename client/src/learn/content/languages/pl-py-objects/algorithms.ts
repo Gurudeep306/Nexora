@@ -51,7 +51,7 @@ export const copies: Algorithm = {
   blurb: 'copy makes a new list with the old contents. Lists inside are still shared.',
   legend: { active: 'new', write: 'changed' },
   inputs: [
-    { name: 'k', label: 'Kind of copy', type: 'text', default: 'copy', hint: 'copy or deepcopy' },
+    { name: 'k', label: 'Kind of copy', type: 'string', default: 'copy', hint: 'copy or deepcopy' },
     { name: 'x', label: 'New mark', type: 'number', default: '99', min: 0, max: 100 },
   ],
   random: () => ({ k: ['copy', 'deepcopy'][rint(0, 1)], x: String(rint(50, 100)) }),
@@ -61,14 +61,11 @@ export const copies: Algorithm = {
     const x = num(inp.x, 99, 0, 100)
     return trace((t) => {
       const S = t.calls('s')
-      S.push('main')
-      S.object('a', 'a list', ["'om'", '·']).object('m', 'marks', [70, 80]).aim('a', 1, 'm').ref('a', 'a').clear()
+      S.object('a', 'a', ["'om'", '·']).object('m', 'marks', [70, 80]).far('m').aim('a', 1, 'm').clear()
       t.step('start', 'A list with a name and, inside, a list of marks.')
-      S.object('b', 'a list', ["'om'", '·'])
-      if (deep) S.object('n', 'marks', [70, 80]).aim('b', 1, 'n')
+      S.object('b', 'b', ["'om'", '·'])
+      if (deep) S.object('n', 'marks', [70, 80]).far('n').aim('b', 1, 'n')
       else S.aim('b', 1, 'm')
-      S.ref('b', 'b').clear()
-      S.role('b', 'active')
       t.step('copy', deep ? 'deepcopy copies everything, the inner list as well.' : 'copy makes a new outer list. But it points to the same marks.')
       t.ask({ q: `b[1][0] = ${x}. Does a change, too?`, answer: deep ? 'No' : 'Yes', wrong: [deep ? 'Yes' : 'No'], why: deep ? 'b has marks of its own.' : 'There is only one list of marks.' })
       S.clear()
@@ -91,7 +88,7 @@ export const count: Algorithm = {
   title: 'Gone when nobody points to it',
   blurb: 'Every object counts how many point to it. At 0, it is removed at once.',
   legend: { active: 'now', dim: 'removed' },
-  inputs: [{ name: 'o', label: 'What goes first', type: 'text', default: 'a', hint: 'a or b' }],
+  inputs: [{ name: 'o', label: 'What goes first', type: 'string', default: 'a', hint: 'a or b' }],
   random: () => ({ o: ['a', 'b'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
@@ -103,7 +100,7 @@ export const count: Algorithm = {
       const point = (n: string, to: boolean) => {
         V[n] = to ? 'f' : ''
         if (to) S.ref(n, 'f')
-        else S.set(n, 'None', 'active')
+        else S.set(n, 'None').role(n, 'active')
       }
       S.push('main').object('f', 'a Film', { count: 1 })
       point('a', true)

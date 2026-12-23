@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const door: Page = {
   id: 'door',
   title: 'Whatever happens, tidy up',
-  summary: '__enter__ on the way in, __exit__ on every way out.',
+  summary: 'One way in, one way out.',
   blocks: [
     { t: 'viz', algo: 'pl-py-wit-door', caption: 'Play it once with an error, once without.' },
     { t: 'syntax', id: 'two', title: 'Two methods make a door' },
@@ -68,7 +68,7 @@ Read more: [The with statement](https://docs.python.org/3/reference/compound_stm
 
 const errors: Page = {
   id: 'errors',
-  title: 'What to do with the error',
+  title: 'What about the error?',
   summary: 'True stops it. Anything else lets it go on.',
   blocks: [
     { t: 'viz', algo: 'pl-py-wit-error', caption: 'One word decides: True or False.' },
@@ -123,7 +123,7 @@ Read more: [__exit__](https://docs.python.org/3/reference/datamodel.html#object.
 
 const halves: Page = {
   id: 'halves',
-  title: 'A door made from a generator',
+  title: 'A door from a generator',
   summary: 'One function, one yield, no class.',
   blocks: [
     { t: 'viz', algo: 'pl-py-wit-halves', caption: 'You know this sleep from generators.' },

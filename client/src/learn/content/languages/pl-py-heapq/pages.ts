@@ -4,7 +4,7 @@ import type { Page } from '@/learn/types'
 
 const heap: Page = {
   id: 'heap',
-  title: 'heapq: the smallest is always in front',
+  title: 'heapq: smallest in front',
   summary: 'A plain list, kept in just enough order.',
   blocks: [
     { t: 'viz', algo: 'pl-py-heap-push', caption: 'The number under a node is its place in the list.' },
@@ -62,7 +62,7 @@ Read more: [heapq](https://docs.python.org/3/library/heapq.html), with the theor
 const priority: Page = {
   id: 'priority',
   title: 'A queue with priorities',
-  summary: 'Put a tuple in: first how urgent, then a number, then the thing.',
+  summary: 'Tuples: how urgent, a number, the thing.',
   blocks: [
     { t: 'viz', algo: 'pl-py-heap-tasks', caption: '1 is the most urgent.' },
     { t: 'syntax', id: 'tuple', title: 'Three parts, compared in order' },
@@ -115,8 +115,8 @@ Read more: [Priority queue notes](https://docs.python.org/3/library/heapq.html#p
 
 const bisect: Page = {
   id: 'bisect',
-  title: 'bisect: halve instead of search',
-  summary: 'In a sorted list, twenty looks are enough for a million items.',
+  title: 'bisect: halve, not search',
+  summary: 'Twenty looks for a million items.',
   blocks: [
     { t: 'viz', algo: 'pl-py-heap-bisect', caption: 'Each look throws half of the rest away.' },
     { t: 'syntax', id: 'sides', title: 'In front of the equal ones, or behind' },
@@ -172,7 +172,7 @@ Read more: [bisect](https://docs.python.org/3/library/bisect.html). Ramalho, *Fl
 const ranges: Page = {
   id: 'ranges',
   title: 'Drawers with limits',
-  summary: 'Grades, slabs, sizes: which range does a number fall into?',
+  summary: 'Grades, slabs, sizes: which range?',
   blocks: [
     { t: 'viz', algo: 'pl-py-heap-grade', caption: 'Put a mark exactly on a limit and see what happens.' },
     { t: 'syntax', id: 'table', title: 'A table instead of elif' },
