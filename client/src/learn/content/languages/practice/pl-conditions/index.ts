@@ -15,6 +15,7 @@ const set: PracticeSet = {
         { input: '20\n', output: 'no\n' },
         { input: '12\n', output: 'no\n' },
         { input: '23\n', output: 'no\n' },
+        { input: '16\n', output: 'yes\n' },
       ],
       hints: [
         'Start with the morning alone: which two questions must both have the answer yes?',
@@ -22,8 +23,9 @@ const set: PracticeSet = {
         'Test the edges by hand: 6 is open, 10 is not.',
       ],
       slips: [
-        { id: 'closing', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'no\n', 'no\n'], say: "At 10 and at 20 the pool closes. Those two hours don't belong to it any more." },
-        { id: 'both', out: ['no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'No hour is in the morning and in the evening. One of them is enough.' },
+        { id: 'closing', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'no\n', 'no\n', 'yes\n'], say: "At 10 and at 20 the pool closes. Those two hours don't belong to it any more." },
+        { id: 'both', out: ['no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'No hour is in the morning and in the evening. One of them is enough.' },
+        { id: 'opening', out: ['no\n', 'no\n', 'yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'At 6 and at 16 the pool opens. Those two hours belong to it already.' },
       ],
     },
     {
@@ -47,6 +49,7 @@ const set: PracticeSet = {
       slips: [
         { id: 'loose', out: ['yes\n', 'yes\n', 'no\n', 'yes\n', 'no\n', 'yes\n'], say: 'A tall child of 3 may ride here. "And" goes before "or", so the age belongs to only one part.' },
         { id: 'edge', out: ['yes\n', 'yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: '"120 or more" and "never under 4": children right on the edge may ride.' },
+        { id: 'only-tall', out: ['yes\n', 'yes\n', 'no\n', 'no\n', 'yes\n', 'yes\n'], say: 'A child of 3 may ride here, because a parent comes along. "And" goes before "or", so the age counts only for tall children.' },
       ],
     },
     {
@@ -70,6 +73,7 @@ const set: PracticeSet = {
       slips: [
         { id: 'enough', out: ['yes\n', 'yes\n', 'no\n', 'no\n', 'no\n'], say: 'Enough for one each is not the question. With 13 for 4 children, one sweet is left.' },
         { id: 'turned', out: ['no\n', 'yes\n', 'no\n', 'no\n', 'yes\n'], say: 'The other way round: yes should mean that nothing is left over.' },
+        { id: 'late', langs: ['python', 'java', 'go', 'rust'], out: ['yes\n', 'no\n', { stops: { python: 'ZeroDivisionError', java: 'ArithmeticException', go: 'divide by zero', rust: 'divisor of zero' } }, 'yes\n', 'no\n'], say: 'With 0 children the program stops: it still divides by 0. Which side of your condition runs first?' },
       ],
     },
     {
@@ -84,6 +88,7 @@ const set: PracticeSet = {
         { input: '9 17 12 13\n', output: 'yes\n' },
         { input: '12 13 9 17\n', output: 'yes\n' },
         { input: '10 12 9 10\n', output: 'no\n' },
+        { input: '9 11 9 12\n', output: 'yes\n' },
       ],
       hints: [
         'Draw both as bars on a line. When do they **not** overlap? There are only two ways.',
@@ -91,8 +96,9 @@ const set: PracticeSet = {
         'They overlap when each one starts before the other one ends.',
       ],
       slips: [
-        { id: 'touching', out: ['yes\n', 'yes\n', 'no\n', 'yes\n', 'yes\n', 'yes\n'], say: 'One ends at 10, the other starts at 10. That is just in time, not an overlap.' },
-        { id: 'one-way', out: ['yes\n', 'no\n', 'no\n', 'yes\n', 'no\n', 'no\n'], say: 'You only asked whether the second starts during the first. The first can also start during the second.' },
+        { id: 'touching', out: ['yes\n', 'yes\n', 'no\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n'], say: 'One ends at 10, the other starts at 10. That is just in time, not an overlap.' },
+        { id: 'one-way', out: ['yes\n', 'no\n', 'no\n', 'yes\n', 'no\n', 'no\n', 'yes\n'], say: 'You only asked whether the second starts during the first. The first can also start during the second.' },
+        { id: 'together', out: ['yes\n', 'no\n', 'no\n', 'yes\n', 'yes\n', 'no\n', 'no\n'], say: 'When both start at 9, neither starts during the other. They still overlap.' },
       ],
     },
   ],

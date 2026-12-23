@@ -18,6 +18,8 @@ const slips: PackSlips = {
   'runner-up': {
     highest: swap(s['runner-up'], ['    if score < highest and (not found or score > second):', '    if not found or score > second:']),
     'from-zero': swap(s['runner-up'], ['    if score < highest and (not found or score > second):', '    if score < highest and score > second:']),
+    'not-kept': swap(s['runner-up'], ['highest = scores[0]\nfor score in scores:\n    if score > highest:\n        highest = score\nsecond = 0\nfound = False\nfor score in scores:\n    if score < highest and (not found or score > second):', 'highest = scores[0]\nsecond = 0\nfound = False\nfor score in scores:\n    if score > highest:\n        highest = score\n    elif score < highest and (not found or score > second):']),
+    places: swap(s['runner-up'], ['found = False', 'found = False\nskipped = False'], ['    if score < highest and (not found or score > second):', '    if score == highest and not skipped:\n        skipped = True\n    elif not found or score > second:']),
   },
 }
 export default slips

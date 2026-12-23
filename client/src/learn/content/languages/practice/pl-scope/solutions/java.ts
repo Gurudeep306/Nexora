@@ -73,7 +73,7 @@ public class Main {
         while (in.hasNextInt()) km.add(in.nextInt());
 
         int best = 0;
-        int most = 0;
+        int most = -1;
         for (int week = 0; week < weeks; week++) {
             int sum = 0;
             for (int day = 0; day < 4; day++) {

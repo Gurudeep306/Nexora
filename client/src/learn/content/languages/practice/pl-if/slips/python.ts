@@ -14,6 +14,7 @@ const slips: PackSlips = {
   'last-bus': {
     hundred: swap(s['last-bus'], ['left = 21 * 60 + 30 - (hour * 60 + minute)', 'left = 2130 - (hour * 100 + minute)']),
     zero: swap(s['last-bus'], ['if left > 0:', 'if left >= 0:']),
+    'hour-only': swap(s['last-bus'], ['if left > 0:', 'if hour <= 21 and left != 0:']),
   },
   'ride-home': {
     'every-km': swap(s['ride-home'], ['if km > 4:\n    taxi += 12 * (km - 4)', 'taxi += 12 * km']),

@@ -14,10 +14,13 @@ const slips: PackSlips = {
   primes: {
     'one-too': swap(s.primes, ['fn is_prime(k: i32) -> bool {\n    if k < 2 {\n        return false;\n    }', 'fn is_prime(k: i32) -> bool {']),
     odd: swap(s.primes, ['    for d in 2..k {\n        if k % d == 0 {\n            return false;\n        }', '    if k > 2 && k % 2 == 0 {\n        return false;']),
+    border: swap(s.primes, ['        if k % d == 0 {', '        if d * d < k && k % d == 0 {']),
   },
   'day-number': {
     'no-leap': swap(s['day-number'], ['    if month == 2 {\n        if is_leap(year) {\n            return 29;\n        }', '    if month == 2 {']),
     'this-month': swap(s['day-number'], ['    for m in 1..month {', '    for m in 1..=month {']),
+    'every-four': swap(s['day-number'], ['    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0', '    year % 4 == 0']),
+    'no-400': swap(s['day-number'], ['    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0', '    year % 4 == 0 && year % 100 != 0']),
   },
 }
 export default slips

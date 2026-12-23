@@ -56,6 +56,7 @@ const set: PracticeSet = {
         { input: '3\n4 4 4 4 1 2 3 4 0 0 0 9\n', output: '1 16\n' },
         { input: '2\n1 1 1 1 2 2 0 0\n', output: '1 4\n' },
         { input: '1\n0 6 0 0\n', output: '1 6\n' },
+        { input: '1\n0 0 0 0\n', output: '1 0\n' },
       ],
       hints: [
         'Two loops: the outer one goes through the weeks, the inner one through 4 days.',
@@ -63,8 +64,9 @@ const set: PracticeSet = {
         'Day `day` of week `week` stands at position `week * 4 + day`, when both count from 0.',
       ],
       slips: [
-        { id: 'carried', out: ['2 47\n', '3 35\n', '2 8\n', '1 6\n'], say: 'The second week starts with the km of the first. Where is your sum made?' },
-        { id: 'from-zero', out: ['1 31\n', '0 16\n', '0 4\n', '0 6\n'], say: 'The km are right, but the first week is number 1, not 0.' },
+        { id: 'carried', out: ['2 47\n', '3 35\n', '2 8\n', '1 6\n', '1 0\n'], say: 'The second week starts with the km of the first. Where is your sum made?' },
+        { id: 'from-zero', out: ['1 31\n', '0 16\n', '0 4\n', '0 6\n', '0 0\n'], say: 'The km are right, but the first week is number 1, not 0.' },
+        { id: 'no-run', out: ['2 31\n', '1 16\n', '1 4\n', '1 6\n', '0 0\n'], say: 'There is no week 0. When nobody ran at all, the first week is still the best one, with 0 km.' },
       ],
     },
     {

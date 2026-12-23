@@ -15,6 +15,7 @@ const slips: PackSlips = {
   'best-week': {
     carried: swap(s['best-week'], ['for week in range(weeks):\n    sum = 0', 'sum = 0\nfor week in range(weeks):']),
     'from-zero': swap(s['best-week'], ['        best = week + 1', '        best = week']),
+    'no-run': swap(s['best-week'], ['most = -1', 'most = 0']),
   },
   bell: {
     press: swap(s.bell, ['if now - last < 5:\n        return False\n    last = now\n    return True', 'gap = now - last\n    last = now\n    return gap >= 5']),

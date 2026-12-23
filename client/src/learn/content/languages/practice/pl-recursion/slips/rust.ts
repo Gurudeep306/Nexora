@@ -3,21 +3,8 @@ import { prog } from '../../../prog'
 import { swap } from '../../../swap'
 import s from '../solutions/rust'
 
-const slips: PackSlips = {
-  rounds: {
-    'one-more': swap(s.rounds, ['        return 0;', '        return 1;']),
-    'odd-one': swap(s.rounds, ['    1 + rounds((n + 1) / 2)', '    1 + rounds(n / 2)']),
-  },
-  brackets: {
-    'open-only': swap(s.brackets, ['    draw(n - 1);\n    print!(")");', '    draw(n - 1);']),
-    'side-by-side': swap(s.brackets, ['    draw(n - 1);\n    print!(")");', '    print!(")");\n    draw(n - 1);']),
-  },
-  mirror: {
-    'ends-only': swap(s.mirror, [' && same(&word[1..last])', '']),
-    turned: swap(s.mirror, ['"yes" } else { "no"', '"no" } else { "yes"']),
-  },
-  'exact-change': {
-    rush: prog`
+/** Each note that fits is taken, in the order they come. */
+const rush = prog`
 fn can_pay(notes: &[i32], i: usize, price: i32) -> bool {
     if price == 0 {
         return true;
@@ -41,8 +28,25 @@ fn main() {
     let paid = can_pay(&notes, 0, price);
     println!("{}", if paid { "yes" } else { "no" });
 }
-`,
+`
+
+const slips: PackSlips = {
+  rounds: {
+    'one-more': swap(s.rounds, ['        return 0;', '        return 1;']),
+    'odd-one': swap(s.rounds, ['    1 + rounds((n + 1) / 2)', '    1 + rounds(n / 2)']),
+  },
+  brackets: {
+    'open-only': swap(s.brackets, ['    draw(n - 1);\n    print!(")");', '    draw(n - 1);']),
+    'side-by-side': swap(s.brackets, ['    draw(n - 1);\n    print!(")");', '    print!(")");\n    draw(n - 1);']),
+  },
+  mirror: {
+    'ends-only': swap(s.mirror, [' && same(&word[1..last])', '']),
+    turned: swap(s.mirror, ['"yes" } else { "no"', '"no" } else { "yes"']),
+  },
+  'exact-change': {
+    rush,
     enough: swap(s['exact-change'], ['    if price == 0 {\n        return true;\n    }\n    if i == notes.len() || price < 0 {', '    if price <= 0 {\n        return true;\n    }\n    if i == notes.len() {']),
+    'small-first': swap(rush, ['    let paid = can_pay(&notes, 0, price);', '    notes.sort();\n    let paid = can_pay(&notes, 0, price);'], ['let notes: ', 'let mut notes: ']),
   },
 }
 export default slips

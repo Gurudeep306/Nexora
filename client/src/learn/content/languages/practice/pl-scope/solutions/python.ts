@@ -44,7 +44,7 @@ weeks = int(input())
 km = [int(word) for word in input().split()]
 
 best = 0
-most = 0
+most = -1
 for week in range(weeks):
     sum = 0
     for day in range(4):

@@ -78,6 +78,7 @@ const set: PracticeSet = {
         { input: '60\n50 30 30\n', output: 'yes\n' },
         { input: '30\n20 20 20\n', output: 'no\n' },
         { input: '15\n5 5 5\n', output: 'yes\n' },
+        { input: '50\n30 20 10\n', output: 'yes\n' },
       ],
       hints: [
         'Look at one note only. There are two choices: you pay with it, or you leave it.',
@@ -85,8 +86,9 @@ const set: PracticeSet = {
         'Two cases need no call: the price is down to 0, or no note is left.',
       ],
       slips: [
-        { id: 'rush', out: ['yes\n', 'no\n', 'no\n', 'no\n', 'yes\n'], say: 'You took each note that fits. With 50, 30, 30 for 60, the 50 has to stay in the pocket.' },
-        { id: 'enough', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n'], say: "There is enough money, but it doesn't fit exactly. Nobody gives change here." },
+        { id: 'rush', out: ['yes\n', 'no\n', 'no\n', 'no\n', 'yes\n', 'yes\n'], say: 'You took each note that fits. With 50, 30, 30 for 60, the 50 has to stay in the pocket.' },
+        { id: 'enough', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n'], say: "There is enough money, but it doesn't fit exactly. Nobody gives change here." },
+        { id: 'small-first', out: ['yes\n', 'no\n', 'yes\n', 'no\n', 'yes\n', 'no\n'], say: 'Smallest first does not help. For 50 it takes the 10 and the 20, and the 30 no longer fits.' },
       ],
     },
   ],

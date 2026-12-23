@@ -81,7 +81,7 @@ func main() {
 	}
 
 	best := 0
-	most := 0
+	most := -1
 	for week := 0; week < weeks; week++ {
 		sum := 0
 		for day := 0; day < 4; day++ {

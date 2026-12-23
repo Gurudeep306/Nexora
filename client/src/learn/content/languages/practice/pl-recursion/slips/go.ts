@@ -3,21 +3,8 @@ import { prog } from '../../../prog'
 import { swap } from '../../../swap'
 import s from '../solutions/go'
 
-const slips: PackSlips = {
-  rounds: {
-    'one-more': swap(s.rounds, ['\t\treturn 0', '\t\treturn 1']),
-    'odd-one': swap(s.rounds, ['\treturn 1 + rounds((n+1)/2)', '\treturn 1 + rounds(n/2)']),
-  },
-  brackets: {
-    'open-only': swap(s.brackets, ['\tdraw(n - 1)\n\tfmt.Print(")")', '\tdraw(n - 1)']),
-    'side-by-side': swap(s.brackets, ['\tdraw(n - 1)\n\tfmt.Print(")")', '\tfmt.Print(")")\n\tdraw(n - 1)']),
-  },
-  mirror: {
-    'ends-only': swap(s.mirror, [' && same(word[1:last])', '']),
-    turned: swap(s.mirror, ['if same', 'if !same']),
-  },
-  'exact-change': {
-    rush: prog`
+/** Each note that fits is taken, in the order they come. */
+const rush = prog`
 package main
 
 import "fmt"
@@ -54,8 +41,25 @@ func main() {
 		fmt.Println("no")
 	}
 }
-`,
+`
+
+const slips: PackSlips = {
+  rounds: {
+    'one-more': swap(s.rounds, ['\t\treturn 0', '\t\treturn 1']),
+    'odd-one': swap(s.rounds, ['\treturn 1 + rounds((n+1)/2)', '\treturn 1 + rounds(n/2)']),
+  },
+  brackets: {
+    'open-only': swap(s.brackets, ['\tdraw(n - 1)\n\tfmt.Print(")")', '\tdraw(n - 1)']),
+    'side-by-side': swap(s.brackets, ['\tdraw(n - 1)\n\tfmt.Print(")")', '\tfmt.Print(")")\n\tdraw(n - 1)']),
+  },
+  mirror: {
+    'ends-only': swap(s.mirror, [' && same(word[1:last])', '']),
+    turned: swap(s.mirror, ['if same', 'if !same']),
+  },
+  'exact-change': {
+    rush,
     enough: swap(s['exact-change'], ['\tif price == 0 {\n\t\treturn true\n\t}\n\tif i == len(notes) || price < 0 {', '\tif price <= 0 {\n\t\treturn true\n\t}\n\tif i == len(notes) {']),
+    'small-first': swap(rush, ['\tpaid := canPay(notes, 0, price)', '\tslices.Sort(notes)\n\tpaid := canPay(notes, 0, price)'], ['import "fmt"', 'import (\n\t"fmt"\n\t"slices"\n)']),
   },
 }
 export default slips

@@ -86,6 +86,8 @@ const set: PracticeSet = {
       slips: [
         { id: 'highest', out: ['90\n', '50\n', '8\n', '-2\n', '4\n'], say: 'That is the winner. The runner-up has to be below the highest score.' },
         { id: 'from-zero', out: ['72\n', 'none\n', '3\n', 'none\n', 'none\n'], say: 'Scores can be below 0 in this quiz. Start from the first one you find, not from 0.' },
+        { id: 'not-kept', out: ['58\n', 'none\n', '3\n', '-9\n', 'none\n'], say: 'Whenever a new highest score comes, the old one falls to second place. Yours is lost there.' },
+        { id: 'places', out: ['90\n', '50\n', '3\n', '-5\n', 'none\n'], say: 'Two equal scores took first and second place here. They share one place, so look for a score below them.' },
       ],
     },
   ],

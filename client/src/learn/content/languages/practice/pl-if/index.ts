@@ -37,6 +37,9 @@ const set: PracticeSet = {
         { input: '8\n', output: '31\n' },
         { input: '13\n', output: 'no such month\n' },
         { input: '0\n', output: 'no such month\n' },
+        { input: '4\n', output: '30\n' },
+        { input: '6\n', output: '30\n' },
+        { input: '9\n', output: '30\n' },
       ],
       hints: [
         'Which months have 30 days? There are only four: 4, 6, 9 and 11.',
@@ -44,8 +47,8 @@ const set: PracticeSet = {
         'All that is left has 31 days.',
       ],
       slips: [
-        { id: 'any-number', out: ['28\n', '30\n', '31\n', '31\n', '31\n', '31\n'], say: '13 and 0 are no months. Ask for them before the rest gets 31.' },
-        { id: 'odd-even', out: ['28\n', '31\n', '30\n', '30\n', 'no such month\n', 'no such month\n'], say: "It doesn't go odd, even all year. July and August both have 31 days." },
+        { id: 'any-number', out: ['28\n', '30\n', '31\n', '31\n', '31\n', '31\n', '30\n', '30\n', '30\n'], say: '13 and 0 are no months. Ask for them before the rest gets 31.' },
+        { id: 'odd-even', out: ['28\n', '31\n', '30\n', '30\n', 'no such month\n', 'no such month\n', '30\n', '30\n', '31\n'], say: "It doesn't go odd, even all year. July and August both have 31 days." },
       ],
     },
     {
@@ -60,6 +63,7 @@ const set: PracticeSet = {
         { input: '21 30\n', output: 'now\n' },
         { input: '22 5\n', output: 'gone\n' },
         { input: '6 0\n', output: '930\n' },
+        { input: '21 45\n', output: 'gone\n' },
       ],
       hints: [
         'Turn both times into minutes since midnight. 21:30 is 21 times 60, plus 30.',
@@ -67,8 +71,9 @@ const set: PracticeSet = {
         'Above 0, exactly 0, below 0: a chain with three parts.',
       ],
       slips: [
-        { id: 'hundred', out: ['20\n', '85\n', 'now\n', 'gone\n', '1530\n'], say: 'An hour has 60 minutes, not 100. From 20:45 to 21:30 it is not 85.' },
-        { id: 'zero', out: ['20\n', '45\n', '0\n', 'gone\n', '930\n'], say: 'At 21:30 the word `now` is wanted, not a 0.' },
+        { id: 'hundred', out: ['20\n', '85\n', 'now\n', 'gone\n', '1530\n', 'gone\n'], say: 'An hour has 60 minutes, not 100. From 20:45 to 21:30 it is not 85.' },
+        { id: 'zero', out: ['20\n', '45\n', '0\n', 'gone\n', '930\n', 'gone\n'], say: 'At 21:30 the word `now` is wanted, not a 0.' },
+        { id: 'hour-only', out: ['20\n', '45\n', 'now\n', 'gone\n', '930\n', '-15\n'], say: 'At 21:45 the hour is still 21, but the bus has left. A number below 0 means the same as `gone`.' },
       ],
     },
     {

@@ -44,7 +44,7 @@ console.log(inside);
 const [weeks, ...km] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
 
 let best = 0;
-let most = 0;
+let most = -1;
 for (let week = 0; week < weeks; week++) {
   let sum = 0;
   for (let day = 0; day < 4; day++) {

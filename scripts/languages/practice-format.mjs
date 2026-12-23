@@ -5,6 +5,8 @@
  * that builds and does not pass yet, and known mistakes that print exactly
  * what the page says.
  */
+import { stopFaults, stopped, stopWord } from './lesson-format.mjs'
+
 const SAY_WORDS = 25
 const IDIOM_WORDS = 20
 const TASK_WORDS = 45
@@ -45,7 +47,8 @@ export function checkPractice({ S, topic, before, taken, set, packs, solutions, 
     for (const s of p.slips) {
       const name = `slip "${s.id}"`
       if (s.out.length !== p.tests.length) err(where, `${name}: ${s.out.length} outputs for ${p.tests.length} tests`)
-      if (s.out.every((o, i) => o !== null && tidy(o, p.exact) === tidy(p.tests[i]?.output ?? '', p.exact))) err(where, `${name} passes every test`)
+      if (s.out.every((o, i) => typeof o === 'string' && tidy(o, p.exact) === tidy(p.tests[i]?.output ?? '', p.exact))) err(where, `${name} passes every test`)
+      for (const f of stopFaults(s, langs)) err(where, `${name}: ${f}`)
       if (!s.say?.trim() || words(s.say) > SAY_WORDS) err(where, `${name}: its reply has ${words(s.say)} words; from 1 to ${SAY_WORDS}`)
       if (p.slips.some((o) => o !== s && (o.id === s.id || JSON.stringify(o.out) === JSON.stringify(s.out)) && have.some((l) => (!o.langs || o.langs.includes(l)) && (!s.langs || s.langs.includes(l))))) err(where, `${name} has a twin`)
     }
@@ -89,6 +92,7 @@ export function checkPractice({ S, topic, before, taken, set, packs, solutions, 
             const r = await runProgram(l, mine[s.id], t.input, s.out[i] === null ? FOREVER : undefined)
             if (r.refused) return `does not compile:\n${r.refused}`
             if (s.out[i] === null) return r.ended ? null : `test ${i + 1}: should never stop, but it ends`
+            if (s.out[i] && typeof s.out[i] === 'object') return stopped(r, s.out[i], l) ? null : `test ${i + 1}: should stop with ${JSON.stringify(stopWord(s.out[i], l))}, but it ${r.ended ? 'never stops' : r.status ? `says:\n${r.said}` : `prints ${JSON.stringify(r.stdout.slice(0, 300))}`}`
             if (r.ended || r.status !== 0) return `test ${i + 1}: ${r.ended ? 'never stops' : `exited with ${r.status}:\n${r.said}`}`
             return tidy(r.stdout, p.exact) === tidy(s.out[i], p.exact) ? null : `test ${i + 1}: prints ${JSON.stringify(r.stdout.slice(0, 400))}, not ${JSON.stringify(s.out[i])}`
           }),

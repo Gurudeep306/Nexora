@@ -65,6 +65,7 @@ const set: PracticeSet = {
       slips: [
         { id: 'one-too', out: ['5\n', '1\n', '2\n', '11\n'], say: '1 is no prime. A prime is above 1.' },
         { id: 'odd', out: ['5\n', '0\n', '1\n', '15\n'], say: 'Your test only looks for a 2. But 9 and 15 are odd, and still no primes.' },
+        { id: 'border', out: ['6\n', '0\n', '1\n', '13\n'], say: '4, 9 and 25 were counted too. 9 is 3 times 3, so the search must try the 3 as well.' },
       ],
     },
     {
@@ -78,6 +79,7 @@ const set: PracticeSet = {
         { input: '1 3 2026\n', output: '60\n' },
         { input: '31 12 2024\n', output: '366\n' },
         { input: '1 3 1900\n', output: '60\n' },
+        { input: '1 3 2000\n', output: '61\n' },
       ],
       hints: [
         'One function for the leap year, one for the days in a month. The second can call the first.',
@@ -85,8 +87,10 @@ const set: PracticeSet = {
         'A leap year divides by 4, but not by 100, unless it divides by 400.',
       ],
       slips: [
-        { id: 'no-leap', out: ['1\n', '60\n', '60\n', '365\n', '60\n'], say: 'February has 29 days in a leap year. 2024 is one.' },
-        { id: 'this-month', out: ['32\n', '92\n', '91\n', '397\n', '91\n'], say: 'You added the whole month of the date as well. Only the months before it are over.' },
+        { id: 'no-leap', out: ['1\n', '60\n', '60\n', '365\n', '60\n', '60\n'], say: 'February has 29 days in a leap year. 2024 is one.' },
+        { id: 'this-month', out: ['32\n', '92\n', '91\n', '397\n', '91\n', '92\n'], say: 'You added the whole month of the date as well. Only the months before it are over.' },
+        { id: 'every-four', out: ['1\n', '61\n', '60\n', '366\n', '61\n', '61\n'], say: '1900 was no leap year, although it divides by 4. The full hundreds have a rule of their own.' },
+        { id: 'no-400', out: ['1\n', '61\n', '60\n', '366\n', '60\n', '60\n'], say: '2000 was a leap year, although it divides by 100. There is one more rule, for 400.' },
       ],
     },
   ],

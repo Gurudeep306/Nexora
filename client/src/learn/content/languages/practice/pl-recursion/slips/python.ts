@@ -2,6 +2,9 @@ import type { PackSlips } from '../../../pack'
 import { swap } from '../../../swap'
 import s from '../solutions/python'
 
+/** Each note that fits is taken, in the order they come. */
+const rush = swap(s['exact-change'], ['    if i == len(notes) or price < 0:\n        return False\n    return can_pay(notes, i + 1, price - notes[i]) or can_pay(notes, i + 1, price)', '    if i == len(notes):\n        return False\n    if notes[i] <= price:\n        return can_pay(notes, i + 1, price - notes[i])\n    return can_pay(notes, i + 1, price)'])
+
 const slips: PackSlips = {
   rounds: {
     'one-more': swap(s.rounds, ['        return 0', '        return 1']),
@@ -16,8 +19,9 @@ const slips: PackSlips = {
     turned: swap(s.mirror, ['"yes" if same(word) else "no"', '"no" if same(word) else "yes"']),
   },
   'exact-change': {
-    rush: swap(s['exact-change'], ['    if i == len(notes) or price < 0:\n        return False\n    return can_pay(notes, i + 1, price - notes[i]) or can_pay(notes, i + 1, price)', '    if i == len(notes):\n        return False\n    if notes[i] <= price:\n        return can_pay(notes, i + 1, price - notes[i])\n    return can_pay(notes, i + 1, price)']),
+    rush,
     enough: swap(s['exact-change'], ['    if price == 0:\n        return True\n    if i == len(notes) or price < 0:', '    if price <= 0:\n        return True\n    if i == len(notes):']),
+    'small-first': swap(rush, ['paid = can_pay(notes, 0, price)', 'notes.sort()\npaid = can_pay(notes, 0, price)']),
   },
 }
 export default slips

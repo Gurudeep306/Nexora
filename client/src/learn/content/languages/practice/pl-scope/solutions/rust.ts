@@ -56,7 +56,7 @@ fn main() {
     let km: Vec<i32> = parts.map(|word| word.parse().unwrap()).collect();
 
     let mut best = 0;
-    let mut most = 0;
+    let mut most = -1;
     for week in 0..weeks {
         let mut sum = 0;
         for day in 0..4 {
