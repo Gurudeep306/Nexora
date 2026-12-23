@@ -897,12 +897,14 @@
       {
        "id": "interview",
        "title": "Interview playbook",
-       "href": "/courses/dsa/interview"
+       "href": "/courses/dsa/interview",
+       "pages": 9
       },
       {
        "id": "companies",
        "title": "Company rounds",
-       "href": "/courses/dsa/companies"
+       "href": "/courses/dsa/companies",
+       "pages": 8
       }
      ],
      "at": [

@@ -248,8 +248,8 @@ lessons keep their old page id where the lesson still exists.
 | 36 | String algorithms | done (format 2: 7 lessons, cheatsheet, chapter test; 14 animations; 67 questions; 30 problems) |
 | 37 | Advanced data structures | done (format 2: 7 lessons, cheatsheet, chapter test; 13 animations; 58 questions; 25 problems) |
 | 38 | Geometry | done (format 2: 6 lessons, cheatsheet, chapter test; 12 animations; 52 questions; 20 problems) |
-| 39 | Interview playbook | planned |
-| 40 | Company rounds | planned |
+| 39 | Interview playbook | done: 9 pages, 13 animations, 64 questions, 60 judged problems |
+| 40 | Company rounds | done: 8 pages, 7 animations, 52 questions, 80 judged problems |
 | 41 | Whole-course pass | planned |
 
 ## Sources consulted for the structure
