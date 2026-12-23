@@ -1,0 +1,86 @@
+{
+ "kind": "pushdown",
+ "title": "Not twice as many",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbᵐ with m ≠ 2n",
+   "tries": [
+    "ab",
+    "abbb",
+    "abb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "X",
+      "f",
+      "X"
+     ],
+     [
+      "q",
+      "b",
+      "Z",
+      "f",
+      "Z"
+     ],
+     [
+      "f",
+      "b",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

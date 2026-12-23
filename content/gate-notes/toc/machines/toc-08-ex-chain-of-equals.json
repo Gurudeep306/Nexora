@@ -1,0 +1,22 @@
+{
+ "kind": "matching",
+ "figure": "pairs",
+ "title": "a, c and d hang together",
+ "hint": "Remove one of the two conditions.",
+ "syms": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "pairs": [
+  [
+   0,
+   2
+  ],
+  [
+   2,
+   3
+  ]
+ ]
+}

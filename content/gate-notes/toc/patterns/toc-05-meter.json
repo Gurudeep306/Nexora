@@ -1,0 +1,12 @@
+{
+  "title": "The memory meter",
+  "hint": "The shaded band is all the machine can store.",
+  "scene": "meter",
+  "meter": "owed",
+  "room": 3,
+  "tries": [
+    "aaabbb",
+    "aabb",
+    "aaaaaabb"
+  ]
+}

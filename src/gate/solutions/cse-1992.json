@@ -121,12 +121,20 @@
       ],
       "steps": [
         {
-          "title": "Where state is kept",
-          "body": "Many microprocessors (e.g. NMOS designs like the 8085) use dynamic circuits: internal registers and latches hold bits as charge on tiny gate/node capacitances instead of in static flip-flops."
+          "title": "Where the bits are kept",
+          "body": "Many of these processors use **dynamic** circuits. A bit is a small electric charge, not a switch that holds itself."
         },
         {
-          "title": "Why a lower limit",
-          "body": "That charge leaks through junctions in a few milliseconds or less. The clock periodically re-drives (refreshes) these nodes; if the clock is slower than the specified minimum, charge decays between edges and stored bits are lost."
+          "title": "The problem",
+          "body": "The charge leaks away in a short time. Each clock pulse refreshes it."
+        },
+        {
+          "title": "Answer",
+          "body": "**... they use dynamic circuits that store information as charge, and this charge is lost if the clock is too slow.**"
+        },
+        {
+          "title": "Remark",
+          "body": "A processor built only from static circuits can even be stopped completely."
         }
       ],
       "answer": {
@@ -146,12 +154,20 @@
       ],
       "steps": [
         {
-          "title": "Without prefetch",
-          "body": "Each instruction is fetched from (slow) memory and only then executed, so the CPU idles during every fetch."
+          "title": "Without the buffer",
+          "body": "Fetch, execute, fetch, execute. During each fetch from the slow memory the processor waits."
         },
         {
-          "title": "With a prefetch queue",
-          "body": "While the execution unit works on the current instruction, the bus unit fills the buffer with the next instructions (e.g. the 8086 6-byte queue). The next instruction is usually already on-chip, so fetch time is hidden behind execution time."
+          "title": "With the buffer",
+          "body": "While one instruction is executed, the bus brings the next ones. They are already in the processor when they are needed."
+        },
+        {
+          "title": "Answer",
+          "body": "**... the fetching of the next instructions overlaps with the execution of the current one, so the CPU need not wait for the memory.**"
+        },
+        {
+          "title": "Limit",
+          "body": "After a jump the buffer holds the wrong instructions and must be filled again."
         }
       ],
       "answer": {
@@ -171,12 +187,20 @@
       ],
       "steps": [
         {
-          "title": "Remaining work",
-          "body": "Sorting ($O(m\\log m)$) is skipped. For each of the $m$ edges do two FINDs and at most one UNION ($n-1$ unions in total)."
+          "title": "What is left after sorting",
+          "body": "For each edge we ask whether its two ends are already connected, and join the parts if not."
+        },
+        {
+          "title": "Operations",
+          "body": "At most $2m$ FINDs and $n - 1$ UNIONs."
         },
         {
           "title": "Cost",
-          "body": "With union by rank and path compression, $O(m)$ operations on $n$ elements cost $O(m\\,\\alpha(m,n))$, where $\\alpha$ is the inverse Ackermann function ($\\le4$ in practice). So the time is $O(m\\,\\alpha(m,n))$, effectively $O(m)$."
+          "body": "With path compression and union by rank: $O(m\\,\\alpha(m, n))$. The function $\\alpha$ is at most $4$ for all sizes that occur."
+        },
+        {
+          "title": "Answer",
+          "body": "$O(m\\,\\alpha(m, n))$, practically $O(m)$. Without sorted edges the sorting would cost most: $O(m \\log m)$."
         }
       ],
       "answer": {
@@ -197,12 +221,20 @@
       ],
       "steps": [
         {
-          "title": "Sequence",
-          "body": "Transmitter places data and raises *data valid* (strobe). Receiver latches it and raises *data accepted* (acknowledge). Transmitter removes data/strobe; receiver drops acknowledge. Only then is the next item sent."
+          "title": "The problem",
+          "body": "The sender does not know whether the receiver has already taken the last item."
         },
         {
-          "title": "Why reliable",
-          "body": "Because each item gets an explicit acknowledgement, the sender never overwrites unread data and adapts to the speed of the receiver."
+          "title": "The sequence",
+          "body": "The sender puts out the data and signals \"data valid\". The receiver takes them and signals \"accepted\". Only then does the sender take its signal back and send the next item."
+        },
+        {
+          "title": "Answer",
+          "body": "**... the receiver sends back an acknowledgement, and the transmitter waits for it before it sends the next item.**"
+        },
+        {
+          "title": "Advantage",
+          "body": "No item is overwritten, and a fast sender fits itself to a slow receiver."
         }
       ],
       "answer": {
@@ -253,12 +285,16 @@
       ],
       "steps": [
         {
-          "title": "What pass one does",
-          "body": "Pass one advances the location counter by the length of each statement and enters every label with its address in the symbol table."
+          "title": "What pass one must know",
+          "body": "The length of each statement, so that every label gets the right address."
         },
         {
-          "title": "Why expand there",
-          "body": "A macro call stands for an unknown number of statements, possibly containing labels. Until it is expanded, pass one cannot advance the location counter correctly or define those labels, so all later addresses would be wrong. Hence expansion must happen in pass one."
+          "title": "The problem with macros",
+          "body": "A macro call stands for several statements, and there may be labels among them. Before it is expanded, nobody knows how long it is."
+        },
+        {
+          "title": "Answer",
+          "body": "**... the statements and labels that come out of it must be known in pass one, so that the addresses and the symbol table are correct.**"
         }
       ],
       "answer": {
@@ -278,12 +314,20 @@
       ],
       "steps": [
         {
-          "title": "Role",
-          "body": "LC is initialised (by ORG/START) and incremented by each instruction or data length. Its current value is the address of the statement being processed."
+          "title": "What it is",
+          "body": "A counter in the assembler that holds the address of the instruction or data that is being processed."
         },
         {
-          "title": "Use",
-          "body": "When a label is encountered, it is entered in the symbol table with the current LC value; generated code and data are placed at LC addresses."
+          "title": "How it moves",
+          "body": "It grows by the length of each instruction or data item."
+        },
+        {
+          "title": "What it is for",
+          "body": "When a label appears, the assembler writes the label and the counter value into the symbol table. So it knows the address of every label."
+        },
+        {
+          "title": "Answer",
+          "body": "To keep track of addresses, so that they can be given to labels and to the generated code."
         }
       ],
       "answer": {
@@ -303,12 +347,20 @@
       ],
       "steps": [
         {
-          "title": "Face count bound",
-          "body": "Each face has at least 3 edges on its boundary and each edge borders at most 2 faces: $3f\\le2e$."
+          "title": "Relate faces and edges",
+          "body": "In a simple graph every face has at least $3$ edges, and each edge lies on at most two faces: $3f \\le 2e$."
         },
         {
-          "title": "Combine with Euler",
-          "body": "$n-e+f=2\\Rightarrow f=2-n+e$. Then $3(2-n+e)\\le2e\\Rightarrow e\\le3n-6$ (for $n\\ge3$). Triangulations attain it."
+          "title": "Euler's formula",
+          "body": "$n - e + f = 2$, so $f = 2 - n + e$."
+        },
+        {
+          "title": "Combine",
+          "body": "$3(2 - n + e) \\le 2e$ gives $e \\le 3n - 6$, for $n \\ge 3$."
+        },
+        {
+          "title": "Check",
+          "body": "A triangle has $n = 3$ and $3 = 3 \\cdot 3 - 6$ edges, so the limit can be reached."
         }
       ],
       "answer": {
@@ -502,12 +554,20 @@
       ],
       "steps": [
         {
-          "title": "What PCHL gives",
-          "body": "An indirect jump: PC $\\leftarrow$ HL, where HL can be computed (e.g. table base + 2·index, then load the stored address)."
+          "title": "What PCHL does",
+          "body": "It jumps to the address that stands in HL. This address can be **calculated** before."
         },
         {
-          "title": "Match to constructs",
-          "body": "A **case** statement selects one of many targets by a value, implemented as a jump table indexed by that value followed by PCHL. If-then-else and while need only conditional jumps to fixed targets; a call must also push a return address, which PCHL does not do."
+          "title": "case",
+          "body": "One of many places is chosen by a value. Put all addresses in a table, take the right one into HL, and jump. This is exactly what PCHL is good for."
+        },
+        {
+          "title": "The others",
+          "body": "*if* and *while* jump to fixed places, so a normal conditional jump is enough. A *call* must also save the return address, which PCHL does not do."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -553,12 +613,20 @@
       ],
       "steps": [
         {
-          "title": "Comparison sorts",
-          "body": "Heapsort, quicksort and mergesort are comparison-based: $\\Omega(n\\log n)$ in the worst case."
+          "title": "Methods that compare",
+          "body": "Heapsort, quicksort and mergesort need at least about $n \\log n$ comparisons. They cannot be $O(n)$."
         },
         {
-          "title": "Radix sort in base $n$",
-          "body": "Write each key minus 1 (range $0..n^3-1$) in base $n$: exactly 3 digits. Each pass is a counting sort over $n$ digit values: $O(n+n)=O(n)$. Total $3\\cdot O(n)=O(n)$."
+          "title": "Radix sort",
+          "body": "Write each number in base $n$. A number up to $n^3$ has about $3$ digits."
+        },
+        {
+          "title": "Cost",
+          "body": "One counting sort for each digit takes $O(n + n) = O(n)$. Three of them are still $O(n)$."
+        },
+        {
+          "title": "Answer",
+          "body": "Radix sort: option (D). (Subtract $1$ first, so that $n^3$ also fits in $3$ digits.)"
         }
       ],
       "answer": {
@@ -604,12 +672,20 @@
       ],
       "steps": [
         {
+          "title": "The problem",
+          "body": "In asynchronous transmission no clock is sent. The receiver must find out by itself when a character begins."
+        },
+        {
           "title": "Start bit",
-          "body": "The idle line is 1; the 1→0 start-bit edge lets the receiver align its sampling clock to the character (sample at bit centres)."
+          "body": "The line rests at $1$. The change to $0$ tells the receiver to start timing."
         },
         {
           "title": "Stop bit",
-          "body": "Returns the line to 1, giving a guaranteed edge for the next start bit. Both serve **synchronization** of each character."
+          "body": "It brings the line back to $1$, so that the next start can be seen."
+        },
+        {
+          "title": "Answer",
+          "body": "Synchronization: option (C). Error detection is the job of the parity bit."
         }
       ],
       "answer": {
@@ -655,12 +731,16 @@
       ],
       "steps": [
         {
-          "title": "NP-hard ones",
-          "body": "Hamiltonian circuit, 0/1 knapsack (decision version) and graph colouring ($k\\ge3$) are NP-complete, hence NP-hard."
+          "title": "Three hard problems",
+          "body": "Hamiltonian circuit, 0/1 knapsack and graph colouring are well-known NP-complete problems (as yes/no questions). So they are NP-hard."
         },
         {
-          "title": "Polynomial one",
-          "body": "Biconnected components are found by one DFS computing discovery times and low values (Hopcroft–Tarjan) in $O(V+E)$. A problem in P is not NP-hard unless $P=NP$."
+          "title": "The easy one",
+          "body": "Bi-connected components are found with one depth first search in $O(V + E)$ time."
+        },
+        {
+          "title": "Answer",
+          "body": "(C). (This assumes $P \\ne NP$, as usual.)"
         }
       ],
       "answer": {
@@ -765,11 +845,19 @@
       "steps": [
         {
           "title": "Up to 4 vertices",
-          "body": "Every graph on $\\le4$ vertices is a subgraph of $K_4$, which is planar."
+          "body": "Even with all edges ($K_4$) the graph can be drawn without crossings. So a non-planar graph needs at least $5$ vertices."
         },
         {
-          "title": "5 vertices",
-          "body": "Planar on 5 vertices allows $e\\le3\\cdot5-6=9$ edges, and $K_5$ minus an edge (9 edges) is planar. So the only non-planar 5-vertex graph is $K_5$: 5 vertices, $\\binom52=10$ edges."
+          "title": "On 5 vertices",
+          "body": "A planar graph has at most $3 \\times 5 - 6 = 9$ edges. $K_5$ has $10$ edges, so it is not planar."
+        },
+        {
+          "title": "Is 9 edges enough?",
+          "body": "No. $K_5$ without one edge is planar."
+        },
+        {
+          "title": "Answer",
+          "body": "$10$ edges and $5$ vertices: option (C). Option (A) is $K_{3,3}$, which has fewer edges but one more vertex."
         }
       ],
       "answer": {
@@ -814,12 +902,16 @@
       ],
       "steps": [
         {
-          "title": "Net change",
-          "body": "$S=7-20+15=2$."
+          "title": "What each operation does",
+          "body": "A completed P (wait) lowers the count by $1$. A V (signal) raises it by $1$. The order does not change the final value."
         },
         {
-          "title": "Interpretation",
-          "body": "The value is positive, so 2 more P operations can proceed without blocking."
+          "title": "Net effect",
+          "body": "$$7 - 20 + 15 = 2$$ This is option (B)."
+        },
+        {
+          "title": "What 2 means",
+          "body": "Two more P operations can finish now without blocking."
         }
       ],
       "answer": {
@@ -919,12 +1011,16 @@
       ],
       "steps": [
         {
-          "title": "What spooling needs",
-          "body": "A slow device that can serve only one job at a time, while many jobs produce data for it. Jobs write to a disk spool area and a spooler process feeds the device sequentially."
+          "title": "What spooling is for",
+          "body": "A slow device can serve only one job at a time, but many jobs want to use it. They write to the disk first, and the device takes one after the other."
         },
         {
-          "title": "Match the options",
-          "body": "A line printer shared by many jobs fits exactly: each job’s output is spooled to disk and printed in turn. A terminal is interactive and the paging disk is used directly by the VM system, so neither is spooled."
+          "title": "Printer",
+          "body": "Exactly this case: option (C)."
+        },
+        {
+          "title": "The others",
+          "body": "At a terminal a person is waiting for an answer. The disk for virtual memory is itself fast and is used directly."
         }
       ],
       "answer": {
@@ -1027,11 +1123,23 @@
       "steps": [
         {
           "title": "Same states",
-          "body": "LALR(1) states = LR(1) states merged by core = the LR(0) collection used by SLR(1). Same states and same transitions, so **shift** entries and the **goto** part are identical."
+          "body": "Both tables use the same states and the same arrows between them."
         },
         {
-          "title": "Different reduce look-aheads",
-          "body": "SLR puts reduce $A \\to \\alpha$ on every terminal in $\\text{FOLLOW}(A)$; LALR only on its look-ahead set, which is a subset of $\\text{FOLLOW}(A)$. So some reduce entries in SLR are blank (error) in LALR: **reduce** and **error** entries may differ."
+          "title": "(A) and (B)",
+          "body": "So the shift entries and the goto part are the same. (B) is true, (A) is false."
+        },
+        {
+          "title": "(C)",
+          "body": "SLR reduces for every sign in FOLLOW. LALR uses more exact lookaheads and reduces less often. So these entries may differ. True."
+        },
+        {
+          "title": "(D)",
+          "body": "Where LALR does not reduce, there is an error entry instead. So these may differ too. True."
+        },
+        {
+          "title": "Answer",
+          "body": "(B), (C) and (D)."
         }
       ],
       "answer": {
@@ -1077,12 +1185,24 @@
       ],
       "steps": [
         {
-          "title": "Closed operations",
-          "body": "- Union: $S \\to S_1 \\mid S_2$.\n- Kleene star: $S \\to S S_1 \\mid \\varepsilon$."
+          "title": "Union",
+          "body": "$S \\to S_1 \\mid S_2$: (A) is right."
         },
         {
-          "title": "Not closed",
-          "body": "Intersection: $\\{a^nb^nc^m\\} \\cap \\{a^mb^nc^n\\} = \\{a^nb^nc^n\\}$, which is not context-free. Complement: $L_1 \\cap L_2 = \\overline{\\overline{L_1} \\cup \\overline{L_2}}$, so closure under complement plus union would give closure under intersection — contradiction."
+          "title": "Kleene closure",
+          "body": "$S \\to S S_1 \\mid \\varepsilon$: (D) is right."
+        },
+        {
+          "title": "Intersection",
+          "body": "$\\{a^n b^n c^m\\} \\cap \\{a^m b^n c^n\\} = \\{a^n b^n c^n\\}$ is not context-free: (C) is wrong."
+        },
+        {
+          "title": "Complement",
+          "body": "With complement and union we could build the intersection. So (B) is wrong too."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (D)."
         }
       ],
       "answer": {
@@ -1115,6 +1235,7 @@
           "reason": "$S \\to S S_1 \\mid \\varepsilon$."
         }
       ],
+      "shortcut": "Ask: can one new grammar rule do it? Union: $S \\to S_1 \\mid S_2$. Star: $S \\to S_1S \\mid \\varepsilon$. No rule can say “both” or “not”. So A and D.\n\n- **Works when:** the operation joins whole strings, one after the other or one instead of the other.\n- **Fails when:** one partner is regular. No single rule gives $L \\cap R$, but it is always context-free.",
       "verification": "$a^nb^nc^n$ fails the pumping lemma for CFLs, confirming the intersection counterexample."
     },
     "cse-1992-a-2-xv": {
@@ -1237,19 +1358,31 @@
       "verification": "Truth tables over $a, b, c$: (b) is T on all 8 rows; (a), (c), (d) each have a false row."
     },
     "cse-1992-a-2-xvii": {
-      "approach": "Read (a) and (b) as the standard identities $(r^*)^* = r^*$ and $(r^*s^*)^* = (r+s)^*$ (the scan lost the outer star), then test each with small strings.",
+      "approach": "Test each identity with small strings, taking $r = a$ and $s = b$. One string that is on one side only is enough to reject it.",
       "concepts": [
         "Regular expression identities",
         "Kleene star"
       ],
       "steps": [
         {
-          "title": "(a) and (b) are true",
-          "body": "- $(r^*)^* = r^*$: concatenating strings of $r^*$ gives a string of $r^*$.\n- $(r^*s^*)^* = (r+s)^*$: $r^*s^* \\supseteq \\{r, s\\}$, so its star contains every string over $r, s$; conversely every piece is in $(r+s)^*$."
+          "title": "(A)",
+          "body": "Repeating a repetition gives nothing new. True."
         },
         {
-          "title": "(c) and (d) are false",
-          "body": "Take $r = a$, $s = b$. The string $ab$ is in $(a+b)^*$ and in $a^*b^*$ but not in $a^* + b^*$, so (c) and (d) both fail. Also $ba \\in (a+b)^*$ but $ba \\notin a^*b^*$, which is why (b) needs the outer star."
+          "title": "(B)",
+          "body": "$r^* s^*$ contains $r$ alone and $s$ alone. Repeated, they give every mixture. True."
+        },
+        {
+          "title": "(C)",
+          "body": "The word $rs$ is on the left, but on the right there are only words of one kind. False."
+        },
+        {
+          "title": "(D)",
+          "body": "Again the word $rs$ is on the left and not on the right. False."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (B)."
         }
       ],
       "answer": {
@@ -1282,6 +1415,7 @@
           "reason": "$ab \\in a^*b^*$ but $ab \\notin a^* + b^*$."
         }
       ],
+      "shortcut": "Put r = a and s = b, and try `ab` and `ba`. $r^*+s^*$ makes neither, so C and D fail. The outer star in B gives both orders, and A is a star of a star.\n\n- **Works when:** r and s are replaced by two **different** symbols.\n- **Fails when:** you choose r = s = a. Then D says $a^*a^* = a^*+a^*$, which is true, and you would tick a false identity.",
       "pitfalls": [
         "Taking (b) literally: $r^*s^* \\ne (r+s)^*$ because $ba$ is missing."
       ],
@@ -1295,12 +1429,20 @@
       ],
       "steps": [
         {
-          "title": "Grow to $l$ variables",
-          "body": "Start with $1$ symbol ($S$). Each $A \\to BC$ step increases the length by $1$, so reaching $l$ symbols takes $l - 1$ steps."
+          "title": "Rules in Chomsky normal form",
+          "body": "Each rule is either $A \\to BC$ (one symbol becomes two) or $A \\to a$ (a variable becomes a letter)."
         },
         {
-          "title": "Turn them into terminals",
-          "body": "Each of the $l$ variables needs one $A \\to a$ step: $l$ steps.\n$$(l - 1) + l = 2l - 1$$"
+          "title": "Steps that make the string longer",
+          "body": "We start with one symbol and need $l$. Each $A \\to BC$ step adds one, so $l - 1$ steps."
+        },
+        {
+          "title": "Steps that make letters",
+          "body": "Each of the $l$ variables becomes a letter once: $l$ steps."
+        },
+        {
+          "title": "Total",
+          "body": "$(l - 1) + l = 2l - 1$, option (C). For $l = 1$ it is $1$ step, $S \\to a$."
         }
       ],
       "answer": {
@@ -1332,7 +1474,8 @@
           "reason": "$l$ counts only the terminal rules."
         }
       ],
-      "verification": "$l = 1$: $S \\to a$ is $1 = 2(1) - 1$ step. $l = 2$: $S \\to AB \\to aB \\to ab$ is $3 = 2(2) - 1$ steps."
+      "verification": "$l = 1$: $S \\to a$ is $1 = 2(1) - 1$ step. $l = 2$: $S \\to AB \\to aB \\to ab$ is $3 = 2(2) - 1$ steps.",
+      "shortcut": "Put $l = 2$: one split and two terminals are 3 steps. Only $2l - 1$ gives 3. Mark C.\n\n- **Works when:** the options are formulas in $l$.\n- **Fails when:** you test only $l = 1$. Then $2l - 1$ and $l$ both give 1."
     },
     "cse-1992-a-2-xx": {
       "approach": "Recall which machine classes lose power when made deterministic: finite automata and Turing machines do not; pushdown automata do.",
@@ -1343,12 +1486,20 @@
       ],
       "steps": [
         {
-          "title": "NFA and NTM",
-          "body": "NFA → DFA by the subset construction (at most $2^n$ states). An NTM is simulated by a DTM that explores its computation tree breadth-first, accepting the same language."
+          "title": "Finite automaton",
+          "body": "Take sets of states as the new states. Every NFA has an equal DFA: (A) is true."
         },
         {
-          "title": "NPDA",
-          "body": "$\\{ww^R\\}$ is accepted by an NPDA (guess the middle) but by no DPDA, since a DPDA cannot know where the middle is. Deterministic CFLs are a proper subset of CFLs."
+          "title": "Turing machine",
+          "body": "A normal machine can try all choices of the other one step by step. True: (C)."
+        },
+        {
+          "title": "Pushdown automaton",
+          "body": "For $ww^R$ (a word and then its reverse) the machine must guess the middle. A deterministic one cannot. False: (B)."
+        },
+        {
+          "title": "Answer",
+          "body": "(A) and (C)."
         }
       ],
       "answer": {
@@ -1381,6 +1532,7 @@
           "reason": "The statement holds for (a) and (c)."
         }
       ],
+      "shortcut": "Ask what holds all the guesses at once. A state can (finite automaton), a tape can (Turing machine), one stack cannot. Mark A and C.\n\n- **Works when:** the question is only about which languages are accepted.\n- **Fails when:** it asks about size. For “the third letter from the end is a”, 4 NFA states become 8 DFA states, although the language is the same.",
       "verification": "Matches the standard hierarchy: DFA = NFA, DPDA ⊊ NPDA, DTM = NTM."
     },
     "cse-1992-a-3-i": {
@@ -1391,12 +1543,20 @@
       ],
       "steps": [
         {
-          "title": "Trace M1 0",
-          "body": "$X = 0$: \\`.IF EQ\\` is true → expands \\`M1 1\\`. Now $X = 1$: \\`.IF EQ\\` false, \\`.IF NE\\` true → emits \\`.WORD 1\\` and stops. M1 always terminates (at most one recursive level)."
+          "title": "What to look for",
+          "body": "A macro that calls itself, and nothing changes on the way."
         },
         {
-          "title": "Trace M2 0",
-          "body": "$X = 0$: \\`.IF EQ\\` true → expands \\`M2 X\\` with the **same** $X = 0$, which again takes the same branch → \\`M2 0\\` → … forever. Any call with a non-zero argument just emits \\`.WORD X+1\\`."
+          "title": "M1 with 0",
+          "body": "The condition \"X is $0$\" holds, so it calls `M1 1`. Now X is not $0$, it writes a word and ends."
+        },
+        {
+          "title": "M2 with 0",
+          "body": "The condition holds, so it calls `M2 X` with the **same** X, which is still $0$. This goes on without end."
+        },
+        {
+          "title": "Answer",
+          "body": "**M2**, for example with the call `M2 0`. With any other argument M2 ends."
         }
       ],
       "answer": {
@@ -1416,12 +1576,16 @@
       ],
       "steps": [
         {
-          "title": "Pass 1 work",
-          "body": "Scans the source, advances the location counter, enters labels in the symbol table and literals in the literal table, assigning them addresses. So (b) literals → pass 1, and (d) the addresses of local symbols are determined in pass 1."
+          "title": "First pass",
+          "body": "It finds out the addresses. Names of the program get theirs (d), and constants go into the literal table (b)."
         },
         {
-          "title": "Pass 2 work",
-          "body": "Re-reads the source, looks every symbol up, assembles the object code and prints the listing (which shows the object code). So (a) → pass 2 and (c) → pass 2."
+          "title": "Second pass",
+          "body": "With all addresses known, it makes the code (a) and prints the listing (c)."
+        },
+        {
+          "title": "Answer",
+          "body": "**(a) 2, (b) 1, (c) 2, (d) 1.**"
         }
       ],
       "answer": {
@@ -1441,12 +1605,16 @@
       ],
       "steps": [
         {
-          "title": "Per component",
-          "body": "Component $i$ is a tree with $n_i$ vertices, so it has $n_i - 1$ edges, where $n_1 + \\dots + n_p = n$."
+          "title": "One component",
+          "body": "Each component of a forest is a tree, and a tree with $n_i$ vertices has $n_i - 1$ edges."
         },
         {
-          "title": "Sum",
-          "body": "$$\\sum_{i=1}^{p}(n_i - 1) = n - p$$"
+          "title": "Add all components",
+          "body": "The vertex counts add up to $n$ and there are $p$ components: $$\\sum_{i=1}^{p}(n_i - 1) = n - p$$"
+        },
+        {
+          "title": "Check",
+          "body": "One tree ($p = 1$) has $n - 1$ edges, as expected."
         }
       ],
       "answer": {
@@ -1553,12 +1721,20 @@
       ],
       "steps": [
         {
-          "title": "Example",
-          "body": "Reference string $1,2,3,4,1,2,5,1,2,3,4,5$ under FIFO: $9$ faults with $3$ frames but $10$ faults with $4$ frames."
+          "title": "Answer",
+          "body": "**FIFO** (first in, first out). The effect is called Belady's anomaly."
         },
         {
-          "title": "Why not LRU / OPT",
-          "body": "LRU and optimal are stack algorithms: the pages held with k frames are always a subset of those held with k+1 frames, so faults can never increase."
+          "title": "Example",
+          "body": "For the string $1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5$ FIFO has $9$ faults with $3$ frames and $10$ with $4$ frames."
+        },
+        {
+          "title": "Why it can happen",
+          "body": "FIFO removes the oldest page even if it is in use. The pages kept with $4$ frames need not include those kept with $3$."
+        },
+        {
+          "title": "Why not LRU",
+          "body": "With LRU (and the optimal method) the larger memory always holds everything the smaller one holds, so faults never increase."
         }
       ],
       "answer": {
@@ -2303,12 +2479,20 @@
       ],
       "steps": [
         {
-          "title": "Parse",
-          "body": "Precedence: $+$ above relational ops, relational above **and**, **and** above **or**:\n$$\\big((a+b) > (c+d)\\big)\\ \\textbf{or}\\ \\big((a>c)\\ \\textbf{and}\\ (b<d)\\big)$$"
+          "title": "Precedence",
+          "body": "First $+$, then the comparisons, then **and**, and **or** last: $((a+b) > (c+d))$ or $((a > c)$ and $(b < d))$."
         },
         {
-          "title": "Quadruples",
-          "body": "| # | op | arg1 | arg2 | result |\n|---|---|---|---|---|\n| 1 | + | a | b | t1 |\n| 2 | + | c | d | t2 |\n| 3 | > | t1 | t2 | t3 |\n| 4 | > | a | c | t4 |\n| 5 | $\\lt$ | b | d | t5 |\n| 6 | and | t4 | t5 | t6 |\n| 7 | or | t3 | t6 | t7 |"
+          "title": "Code",
+          "body": "```\nt1 = a + b\nt2 = c + d\nt3 = t1 > t2\nt4 = a > c\nt5 = b < d\nt6 = t4 and t5\nt7 = t3 or t6\n```"
+        },
+        {
+          "title": "As quadruples",
+          "body": "(+, a, b, t1), (+, c, d, t2), (>, t1, t2, t3), (>, a, c, t4), ($\\lt$, b, d, t5), (and, t4, t5, t6), (or, t3, t6, t7)."
+        },
+        {
+          "title": "Partial evaluation",
+          "body": "It is not permitted. So everything is calculated, even if t3 is already true."
         }
       ],
       "answer": {
@@ -2704,12 +2888,20 @@
       ],
       "steps": [
         {
+          "title": "Plan",
+          "body": "First find the snacks that Rama likes. Then find the hotels that serve at least one of them."
+        },
+        {
           "title": "Rama's snacks",
           "body": "$R_1 = \\pi_{SNACKS}\\big(\\sigma_{CUSTOMER = 'Rama'}(LIKES)\\big)$"
         },
         {
-          "title": "Hotels serving them",
-          "body": "$$\\pi_{HOTEL}\\big(SERVES \\bowtie R_1\\big) = \\pi_{HOTEL}\\Big(SERVES \\bowtie \\pi_{SNACKS}\\big(\\sigma_{CUSTOMER='Rama'}(LIKES)\\big)\\Big)$$\nThe join is on the common attribute SNACKS."
+          "title": "Hotels",
+          "body": "Join with SERVES on SNACKS and keep the hotel: $$\\pi_{HOTEL}(SERVES \\bowtie R_1)$$"
+        },
+        {
+          "title": "In one line",
+          "body": "$$\\pi_{HOTEL}\\Big(SERVES \\bowtie \\pi_{SNACKS}\\big(\\sigma_{CUSTOMER = 'Rama'}(LIKES)\\big)\\Big)$$"
         }
       ],
       "answer": {
@@ -2730,12 +2922,20 @@
       ],
       "steps": [
         {
-          "title": "Partition G",
-          "body": "Let $A = \\{x \\in G : x = x^{-1}\\}$ (equivalently $x^2 = e$) and $B = G - A$. For $x \\in B$, $x^{-1} \\in B$ and $x^{-1} \\ne x$, and $(x^{-1})^{-1} = x$, so $B$ splits into disjoint pairs $\\{x, x^{-1}\\}$ — $|B|$ is even."
+          "title": "Two kinds of elements",
+          "body": "Those that are their own inverse ($x^2 = e$), and all others."
+        },
+        {
+          "title": "The others come in pairs",
+          "body": "If $x \\ne x^{-1}$, then $x$ and $x^{-1}$ form a pair, and different pairs have no element in common. So their number is even."
         },
         {
           "title": "Count",
-          "body": "$|A| = |G| - |B|$ = even − even = even. $e \\in A$ since $e^2 = e$, so $|A| \\ge 1$, hence $|A| \\ge 2$: there is $a \\in A$ with $a \\ne e$ and $a^2 = e$. $\\blacksquare$"
+          "body": "$G$ has an even number of elements. So the number of those with $x^2 = e$ is even too."
+        },
+        {
+          "title": "Result",
+          "body": "$e$ is one of them. An even number that is not $0$ is at least $2$. So there is another $a \\ne e$ with $a^2 = e$."
         }
       ],
       "answer": {
@@ -2756,12 +2956,20 @@
       ],
       "steps": [
         {
-          "title": "Lattice",
-          "body": "$\\{1,2,3,4,6,8,12,24\\}$ are exactly the divisors of 24. For divisors $a, b$ of 24, $\\gcd(a,b)$ and $\\operatorname{lcm}(a,b)$ also divide 24 (closure). Both are commutative, associative, idempotent and satisfy absorption ($\\operatorname{lcm}(a, \\gcd(a,b)) = a$), so $(D_{24}, \\operatorname{lcm}, \\gcd)$ is a **lattice** (join = lcm, meet = gcd under divisibility)."
+          "title": "The set",
+          "body": "These are all divisors of $24$. GCD and LCM of two divisors are divisors again."
         },
         {
-          "title": "Not a group, ring or field",
-          "body": "Identity for lcm is 1, but $\\operatorname{lcm}(2, x) = 1$ has no solution — no inverses, so not a group. A ring needs an abelian group under its first operation, so it is not a ring and hence not a field."
+          "title": "What a lattice needs",
+          "body": "Any two elements have a largest common lower bound (GCD) and a smallest common upper bound (LCM). This holds here."
+        },
+        {
+          "title": "Why not a group?",
+          "body": "For LCM the neutral element is $1$. But LCM$(2, x) = 1$ has no solution, so there is no inverse. Without a group there is no ring and no field either."
+        },
+        {
+          "title": "Answer",
+          "body": "**(iv) lattice.**"
         }
       ],
       "answer": {
@@ -2863,12 +3071,20 @@
       ],
       "steps": [
         {
-          "title": "Equivalence",
-          "body": "- Reflexive: $a - a = 0 = 0\\cdot n$.\n- Symmetric: $a - b = kn \\Rightarrow b - a = (-k)n$.\n- Transitive: $a - b = kn,\\ b - c = ln \\Rightarrow a - c = (k+l)n$."
+          "title": "Reflexive",
+          "body": "$a - a = 0 = 0 \\cdot n$."
+        },
+        {
+          "title": "Symmetric",
+          "body": "If $a - b = kn$, then $b - a = (-k)n$."
+        },
+        {
+          "title": "Transitive",
+          "body": "If $a - b = kn$ and $b - c = ln$, then $a - c = (k + l)n$. So $R$ is an equivalence relation."
         },
         {
           "title": "Classes for n = 5",
-          "body": "Every integer is $5k + r$ with $r \\in \\{0,1,2,3,4\\}$, and two integers are related iff they have the same $r$:\n$[r] = \\{\\ldots, r-10, r-5, r, r+5, r+10, \\ldots\\}$ for $r = 0,1,2,3,4$ — five classes, e.g. $[0] = \\{\\ldots,-5,0,5,10,\\ldots\\}$, $[1] = \\{\\ldots,-4,1,6,\\ldots\\}$."
+          "body": "Two numbers are related exactly when they leave the same rest modulo $5$. There are **five classes**:\n- $[0] = \\{\\dots, -5, 0, 5, 10, \\dots\\}$\n- $[1] = \\{\\dots, -4, 1, 6, 11, \\dots\\}$\n- $[2] = \\{\\dots, -3, 2, 7, 12, \\dots\\}$\n- $[3] = \\{\\dots, -2, 3, 8, 13, \\dots\\}$\n- $[4] = \\{\\dots, -1, 4, 9, 14, \\dots\\}$"
         }
       ],
       "answer": {
@@ -2902,6 +3118,7 @@
         "value": "(i) true; (ii) true; (iii) false",
         "matchesKey": true
       },
+      "shortcut": "Use (ii) to settle (iii). The gaps between primes grow without limit, so (ii) is true. But that language is the union of the single strings $\\{0^2\\}, \\{0^3\\}, \\{0^5\\}, \\ldots$, so (iii) is false. For (i) run both deciders one after the other: true.\n\n- **Works when:** you know one language that is not regular.\n- **Fails when:** you carry (i) over to infinitely many languages. An infinite union of recursive languages can be undecidable, again by single strings.",
       "pitfalls": [
         "Generalising finite-union closure to infinite unions.",
         "In (ii) choosing $i = 0$ or $2$ — that need not give a composite length."

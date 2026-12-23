@@ -103,11 +103,19 @@
       "steps": [
         {
           "title": "Low-order interleaving",
-          "body": "With $2^m$ modules, module $=$ address $\\bmod 2^m$ (the lowest $m$ bits). Words $0,1,2,3,\\dots$ go to modules $0,1,2,3,\\dots$ — consecutive words in **consecutive modules**, enabling pipelined/parallel access."
+          "body": "The **last** bits of the address choose the module. They change from each word to the next, so neighbouring words lie in different modules."
         },
         {
           "title": "High-order interleaving",
-          "body": "Module $=$ the top $m$ address bits. Module 0 holds addresses $0 \\dots N-1$, module 1 the next block, so consecutive words stay **within the same module**."
+          "body": "The **first** bits choose the module. They stay the same for a long time, so neighbouring words lie in the same module."
+        },
+        {
+          "title": "Answer",
+          "body": "**Low-order**, then **high-order**."
+        },
+        {
+          "title": "Use",
+          "body": "Low-order makes reading a block fast, because the modules work at the same time."
         }
       ],
       "answer": {
@@ -161,11 +169,15 @@
       "steps": [
         {
           "title": "What the 8087 needs",
-          "body": "The 8087 tracks the 8086 instruction queue via **QS0, QS1** and requests the bus via **$\\overline{RQ}/\\overline{GT}$**. It also relies on the 8288 bus controller for bus commands."
+          "body": "It must see what the 8086 has in its instruction queue (pins QS0, QS1), and it must be able to ask for the bus ($\\overline{RQ}/\\overline{GT}$)."
         },
         {
-          "title": "Which mode supplies them",
-          "body": "Those pins exist only when $MN/\\overline{MX} = 0$, i.e. **maximum mode** (multiprocessor configuration). In minimum mode the same pins carry ALE, $\\overline{INTA}$, HOLD/HLDA instead."
+          "title": "When are these pins there?",
+          "body": "Only in **maximum mode**, which is made for several processors. In minimum mode the same pins have other jobs."
+        },
+        {
+          "title": "Answer",
+          "body": "**... in maximum mode.**"
         }
       ],
       "answer": {
@@ -471,12 +483,16 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "A comparison sort must distinguish $5! = 120$ orderings, and a binary decision tree of height $h$ has at most $2^h$ leaves. $2^6 = 64 < 120 \\le 128 = 2^7$, so $h \\ge \\lceil\\log_2 120\\rceil = 7$."
+          "title": "At least how many?",
+          "body": "$5$ elements have $5! = 120$ orders. $6$ comparisons can tell only $2^6 = 64$ cases apart. $7$ can do $128$. So at least $7$."
         },
         {
-          "title": "Achievability",
-          "body": "Merge-insertion: compare $(a,b)$, $(c,d)$ (2), compare the winners (3) giving chain $a<b<d$ with $c<d$; insert $e$ into $a<b<d$ by binary search (2 more ⇒ 5); insert $c$ into the elements below $d$ (at most 3 items) with 2 comparisons ⇒ **7** total."
+          "title": "Seven are enough",
+          "body": "- Compare $a, b$ and $c, d$, then the two larger ones: $3$ comparisons. Say $a < b < d$ and $c < d$\n- Put $e$ into $a < b < d$ by halving: $2$ more\n- $c$ is smaller than $d$. Put it among the at most three elements below $d$: $2$ more"
+        },
+        {
+          "title": "Answer",
+          "body": "$7$."
         }
       ],
       "answer": {
@@ -497,8 +513,12 @@
       ],
       "steps": [
         {
-          "title": "Read leaf depths",
-          "body": "| Leaf weights | Depth |\n|---|---|\n| 15 | 1 |\n| 9, 10 | 3 |\n| 2, 4, 5, 7 | 4 |",
+          "title": "What is asked",
+          "body": "The weighted external path length is the sum over all leaves of (weight $\\times$ depth), with the root at depth $0$."
+        },
+        {
+          "title": "Read the depths from the figure",
+          "body": "Leaf $15$ is at depth $1$. Leaves $9$ and $10$ are at depth $3$. Leaves $2, 4, 5, 7$ are at depth $4$.",
           "scene": {
             "root": {
               "id": "r",
@@ -583,7 +603,7 @@
         },
         {
           "title": "Multiply and add",
-          "body": "$$15\\cdot1 + (9+10)\\cdot3 + (2+4+5+7)\\cdot4 = 15 + 57 + 72 = 144$$",
+          "body": "$$15 \\cdot 1 + (9 + 10) \\cdot 3 + (2 + 4 + 5 + 7) \\cdot 4 = 15 + 57 + 72 = 144$$",
           "scene": {
             "root": {
               "id": "r",
@@ -753,15 +773,15 @@
       ],
       "steps": [
         {
-          "title": "Recurrence",
-          "body": "$C(0) = C(1) = 1$ and for $n \\ge 2$:\n$$C(n) = 1 + C(n-1) + C(n-2)$$",
+          "title": "Count the calls",
+          "body": "Let $C(n)$ be the calls made for `fib(n)`. For $n = 0$ and $n = 1$ there is just one call. Otherwise there is the call itself and all calls of its two parts: $$C(n) = 1 + C(n-1) + C(n-2)$$",
           "scene": {
             "reveal": 2
           }
         },
         {
-          "title": "Tabulate up to 7",
-          "body": "$C(2) = 1+1+1 = 3$, $C(3) = 1+3+1 = 5$, $C(4) = 1+5+3 = 9$, $C(5) = 1+9+5 = 15$, $C(6) = 1+15+9 = 25$, $C(7) = 1+25+15 = 41$.",
+          "title": "Work upwards",
+          "body": "$C(2) = 1 + 1 + 1 = 3$, $C(3) = 1 + 3 + 1 = 5$, $C(4) = 1 + 5 + 3 = 9$, $C(5) = 1 + 9 + 5 = 15$, $C(6) = 1 + 15 + 9 = 25$, $C(7) = 1 + 25 + 15 = 41$.",
           "scene": {
             "reveal": 8,
             "hl": [
@@ -772,6 +792,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Answer",
+          "body": "`fib` is called **41** times, although the value of `fib(7)` is only $21$."
         }
       ],
       "answer": {
@@ -856,12 +880,20 @@
       ],
       "steps": [
         {
-          "title": "What the construct builds",
-          "body": "`begin S1; S2 end` composes in **series**; `parbegin S1; S2 parend` composes in **parallel**. Nesting these gives only series–parallel structures."
+          "title": "What the two constructs can do",
+          "body": "One after the other (begin/end), or side by side (parbegin/parend). They can be put into each other."
         },
         {
-          "title": "Consequence",
-          "body": "A precedence graph is implementable with parbegin/parend alone iff it is **properly nested (series–parallel)**. Graphs like $S_1\\to S_3$, $S_1\\to S_4$, $S_2\\to S_4$ (an \"N\" shape) are not, and need fork/join or semaphores."
+          "title": "What comes out",
+          "body": "Only graphs that are made of \"one after the other\" and \"side by side\", with proper nesting."
+        },
+        {
+          "title": "Answer",
+          "body": "**A series-parallel (properly nested) graph.**"
+        },
+        {
+          "title": "A graph that does not work",
+          "body": "$S_1 \\to S_3$, $S_1 \\to S_4$, $S_2 \\to S_4$. Here $S_4$ waits for both, but $S_3$ only for $S_1$. This needs semaphores or fork and join."
         }
       ],
       "answer": {
@@ -881,12 +913,20 @@
       ],
       "steps": [
         {
-          "title": "Residues are balanced",
-          "body": "$1..300$ contains 100 numbers $\\equiv 0$, 100 $\\equiv 1$ and 100 $\\equiv 2 \\pmod 3$."
+          "title": "Look at remainders",
+          "body": "From $1$ to $300$ there are $100$ numbers with remainder $0$, $100$ with remainder $1$ and $100$ with remainder $2$ when divided by $3$."
         },
         {
-          "title": "Choose i, j, then k",
-          "body": "$i$: 300 choices, $j$: 300 choices. For $i+j+k \\equiv 0$, $k \\equiv -(i+j) \\pmod 3$ — exactly 100 choices.\n$$300 \\times 300 \\times 100 = 9\\,000\\,000$$"
+          "title": "Choose i and j freely",
+          "body": "$300 \\times 300$ ways."
+        },
+        {
+          "title": "Choose k",
+          "body": "Its remainder is now fixed, so that the sum is divisible by $3$. There are $100$ such numbers, whatever $i$ and $j$ are."
+        },
+        {
+          "title": "Multiply",
+          "body": "$300 \\times 300 \\times 100 = 9{,}000{,}000$."
         }
       ],
       "answer": {
@@ -908,12 +948,16 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "For each $x$, let $h(x)$ = number of elements in the longest chain whose maximum is $x$; $1 \\le h(x) \\le n$. Put $A_t = \\{x : h(x) = t\\}$."
+          "title": "Give each element a level",
+          "body": "The level of $x$ is the length of the longest chain that ends at $x$. It is between $1$ and $n$."
         },
         {
-          "title": "Each level is an antichain",
-          "body": "If $x < y$ then any chain ending at $x$ extends by $y$, so $h(y) > h(x)$. Hence two comparable elements never share a level: each $A_t$ is an antichain, and $A_1, \\dots, A_n$ form a **disjoint union (partition)** of the poset."
+          "title": "Elements of the same level",
+          "body": "If $x < y$, the chain up to $x$ can be made longer by $y$. So $y$ has a higher level. Two elements of the same level are therefore never comparable: each level is an antichain."
+        },
+        {
+          "title": "Answer",
+          "body": "**Disjoint union (partition)** of $n$ antichains."
         }
       ],
       "answer": {
@@ -934,12 +978,24 @@
       ],
       "steps": [
         {
-          "title": "Why one big component",
-          "body": "If components have sizes $p \\ge q \\ge 2$ (both complete), moving one vertex from the smaller to the larger changes edges by $p - (q-1) \\ge 1 > 0$. So the optimum has one component of size $n-k+1$ and $k-1$ singletons."
+          "title": "Idea",
+          "body": "Edges exist only inside components. A big group has many more pairs than several small ones."
+        },
+        {
+          "title": "Why uneven is best",
+          "body": "Move a vertex from a small complete group to a larger one. It loses a few edges and gains more."
+        },
+        {
+          "title": "Best shape",
+          "body": "$k - 1$ components with one vertex each. The other $n - k + 1$ vertices form one complete graph."
         },
         {
           "title": "Count",
-          "body": "$$\\binom{n-k+1}{2} = \\frac{(n-k+1)(n-k)}{2}$$"
+          "body": "$\\binom{n-k+1}{2} = \\dfrac{(n-k)(n-k+1)}{2}$."
+        },
+        {
+          "title": "Check",
+          "body": "$k = 1$ gives $\\frac{n(n-1)}{2}$, and $k = n$ gives $0$."
         }
       ],
       "answer": {
@@ -961,12 +1017,24 @@
       ],
       "steps": [
         {
-          "title": "Identify each",
-          "body": "| Standard | What it is | Match |\n|---|---|---|\n| IEEE 488 | General Purpose Interface Bus for test instruments | R |\n| IEEE 796 | Intel **Multibus** backplane | S |\n| IEEE 696 | S-100 system bus linking CPU and other boards | Q |\n| RS-232-C | serial link to a single device (terminal, modem) | P |"
+          "title": "A. IEEE 488",
+          "body": "The bus for measuring instruments (also called GPIB): R."
         },
         {
-          "title": "Result",
-          "body": "Reading the match column top to bottom: A–R, B–S, C–Q, D–P (each List II item used once)."
+          "title": "B. IEEE 796",
+          "body": "The Multibus: S."
+        },
+        {
+          "title": "C. IEEE 696",
+          "body": "The S-100 bus, which connects a computer with other devices and CPUs: Q."
+        },
+        {
+          "title": "D. RS232-C",
+          "body": "A serial line to one single device, such as a modem: P."
+        },
+        {
+          "title": "Answer",
+          "body": "**A–R, B–S, C–Q, D–P.**"
         }
       ],
       "answer": {
@@ -986,12 +1054,24 @@
       ],
       "steps": [
         {
-          "title": "Pin functions",
-          "body": "| Pin | Function | Match |\n|---|---|---|\n| $\\overline{RQ}/\\overline{GT}$ | request/grant of the local bus by another master in **maximum mode** | R |\n| $\\overline{LOCK}$ | processor keeps the bus across consecutive cycles (LOCK prefix) | P |\n| HOLD | bus request from a DMA device in **minimum mode** | S |\n| READY | slow memory/I-O extends the cycle with wait states | Q |"
+          "title": "A. RQ/GT",
+          "body": "In maximum mode others ask for the bus with this line: R."
         },
         {
-          "title": "Result",
-          "body": "Reading the match column top to bottom: A–R, B–P, C–S, D–Q (each List II item used once)."
+          "title": "B. LOCK",
+          "body": "The processor keeps the bus for itself over several cycles: P."
+        },
+        {
+          "title": "C. HOLD",
+          "body": "In minimum mode others ask for the bus with this line: S."
+        },
+        {
+          "title": "D. READY",
+          "body": "A slow memory or device makes the cycle longer: Q."
+        },
+        {
+          "title": "Answer",
+          "body": "**A–R, B–P, C–S, D–Q.**"
         }
       ],
       "answer": {
@@ -1013,12 +1093,24 @@
       ],
       "steps": [
         {
-          "title": "Match",
-          "body": "| List I | Reason | List II |\n|---|---|---|\n| Buddy system | splits/merges power-of-two blocks | R. Memory allocation |\n| Interpretation | types bound and checked while executing | P. Run-time type specification |\n| Virtual memory | implemented via segmentation (or paging) | Q. Segmentation |\n| Pointer type | heap objects can become unreachable | S. Garbage collection |"
+          "title": "A. Buddy system",
+          "body": "It gives out memory in blocks whose sizes are powers of two: R."
         },
         {
-          "title": "Result",
-          "body": "Reading the match column top to bottom: A–R, B–P, C–Q, D–S (each List II item used once)."
+          "title": "B. Interpretation",
+          "body": "The types are only looked at while the program runs: P."
+        },
+        {
+          "title": "C. Virtual memory",
+          "body": "Segmentation is one way to build it: Q."
+        },
+        {
+          "title": "D. Pointer type",
+          "body": "Objects to which no pointer shows any more must be collected: S."
+        },
+        {
+          "title": "Answer",
+          "body": "**A–R, B–P, C–Q, D–S.**"
         }
       ],
       "answer": {
@@ -1243,12 +1335,20 @@
       ],
       "steps": [
         {
-          "title": "Address width sets the space",
-          "body": "With a $k$-bit address register the CPU can name only $2^k$ distinct locations, so the total virtual address space is bounded by the length of the MAR (address bits)."
+          "title": "What is an address space?",
+          "body": "All addresses that a program can name."
         },
         {
-          "title": "Why not main/secondary memory",
-          "body": "Virtual memory exists precisely so the address space can exceed main memory (C is wrong). Secondary storage limits how much of the space can actually be backed, but the *size of the address space* itself is fixed by the address length; hence \"all of the above\" also fails."
+          "title": "What limits it?",
+          "body": "The number of bits of an address, that is, the length of the address register MAR: $k$ bits give $2^k$ addresses."
+        },
+        {
+          "title": "The others",
+          "body": "The main memory may be much smaller. That is the whole idea of virtual memory. The disk limits how much can be **used**, not how much can be named."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -1359,12 +1459,20 @@
       ],
       "steps": [
         {
-          "title": "Job of a link editor",
-          "body": "Each object module has a table of external references and of global definitions. The link editor matches every external name used in one program with its location in another program and relocates addresses, producing one load module."
+          "title": "Why it is needed",
+          "body": "A large program is made of parts that are compiled separately. One part may call a name that is defined in another part."
         },
         {
-          "title": "Conclusion",
-          "body": "That is exactly (B)."
+          "title": "What the link editor does",
+          "body": "It matches each such external name with its place in the other part, and joins the parts into one program."
+        },
+        {
+          "title": "Answer",
+          "body": "(B)."
+        },
+        {
+          "title": "The others",
+          "body": "Matching macro parameters is the job of the macro processor. (D) and (E) only play with the word \"link\"."
         }
       ],
       "answer": {
@@ -1412,12 +1520,20 @@
       ],
       "steps": [
         {
-          "title": "Multiplexed bus",
-          "body": "In T1 the pins AD7–AD0 carry the low byte of the address; in T2–T3 the same pins carry data."
+          "title": "Shared pins",
+          "body": "In the 8085 the pins AD7–AD0 first carry the low half of the address and then the data."
         },
         {
-          "title": "Role of ALE",
-          "body": "ALE goes high during T1; its falling edge latches AD7–AD0 into an external latch, which then holds A7–A0 for the rest of the machine cycle. Hence (C)."
+          "title": "The problem",
+          "body": "The memory needs the address during the whole cycle, so it must be stored before the data comes."
+        },
+        {
+          "title": "What ALE does",
+          "body": "It goes high while the address is on the pins. When it falls, an external latch stores the $8$ bits."
+        },
+        {
+          "title": "Answer",
+          "body": "(C). The outputs of I/O instructions, chip selects and TRAP have nothing to do with it."
         }
       ],
       "answer": {
@@ -1924,6 +2040,7 @@
           "reason": "(A) and (C) are correct."
         }
       ],
+      "shortcut": "One string for each direction. `1` is in r but not in s. `0` is in t but not in s. So B and D are out. Every string of s starts with 1 and has the shape $1^*0$: A and C.\n\n- **Works when:** you want to show that one set is **not** inside another.\n- **Fails when:** the test string is in both sets. With $11^*0^*$ in place of s, `1` is in both, but r is still not inside it: take `101`.",
       "verification": "Witnesses 11 and 0 refute B and D."
     },
     "cse-1991-a-3-xiv": {
@@ -1934,12 +2051,20 @@
       ],
       "steps": [
         {
-          "title": "Finite ⇒ regular",
-          "body": "A finite language $\\{w_1,\\dots,w_k\\}$ equals the regular expression $w_1 + w_2 + \\dots + w_k$."
+          "title": "Finite languages are regular",
+          "body": "List all the words with \"or\" between them: $w_1 + w_2 + \\dots + w_k$. That is a regular expression."
         },
         {
-          "title": "Strongest",
-          "body": "Regular implies context-sensitive and Turing-recognisable, so (B) and (C) are weaker; (A) is false since every regular language is decidable. Answer (D)."
+          "title": "Which statement is strongest?",
+          "body": "Every regular language is also context-sensitive and Turing-recognizable. So (B) and (C) are true but say less."
+        },
+        {
+          "title": "Test (A)",
+          "body": "False: every regular language is decidable."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1976,6 +2101,7 @@
           "reason": "(D) is correct."
         }
       ],
+      "shortcut": "“Strongest” means the **smallest** class. Go up the ladder: regular, context-free, context-sensitive, recognizable. Regular is already true for every finite language, so stop there: **D**.\n\n- **Works when:** the question asks for the strongest claim, and the options lie on this ladder.\n- **Fails when:** the word “strongest” is missing. Then B and C are correct too, since every regular language is also context-sensitive and recognizable.",
       "verification": "Hierarchy: finite ⊂ regular ⊂ CFL ⊂ CSL ⊂ recursive ⊂ RE."
     },
     "cse-1991-a-4-i": {
@@ -1986,12 +2112,16 @@
       ],
       "steps": [
         {
-          "title": "Observe",
-          "body": "The `if` assigns `true` exactly when `x > 5` is true and `false` otherwise — i.e. $y$ takes the value of the condition itself."
+          "title": "See what the if does",
+          "body": "It gives `y` the value `true` when `x > 5` is true, and `false` when it is false."
         },
         {
-          "title": "Single assignment",
-          "body": "```pascal\ny := x > 5;\n```"
+          "title": "Notice the shortcut",
+          "body": "So `y` always gets the value of the condition itself, and the condition is already a Boolean value."
+        },
+        {
+          "title": "Write it",
+          "body": "`y := x > 5`"
         }
       ],
       "answer": {
@@ -2008,12 +2138,16 @@
       ],
       "steps": [
         {
-          "title": "Semantics",
-          "body": "`repeat` is a post-test loop: S, test B, S, test B, … until B is true. `while` is a pre-test loop."
+          "title": "How repeat works",
+          "body": "`repeat S until B` runs S first and tests B afterwards. It stops when B becomes **true**, so S runs at least once."
         },
         {
-          "title": "Equivalent",
-          "body": "```pascal\nbegin\n  S;\n  while not B do S\nend\n```"
+          "title": "How while works",
+          "body": "`while C do S` tests first and goes on while C is true. So the condition must be reversed: C is `not B`."
+        },
+        {
+          "title": "Force the first run",
+          "body": "Write S once before the loop:\n```pascal\nbegin\n  S;\n  while not B do S\nend\n```"
         }
       ],
       "answer": {
@@ -2720,12 +2854,20 @@
       ],
       "steps": [
         {
+          "title": "Which a and b does P change?",
+          "body": "P has no variables of its own with these names. So we must look outside."
+        },
+        {
           "title": "Static scope",
-          "body": "P is declared at the outer level, so its free names $a, b$ are the globals. Main sets $a=1, b=2$, Q calls P, P sets the globals to $a=5, b=10$. Output: **a = 5, b = 10**."
+          "body": "\"Outside\" means where P is **written**: the main program. The global variables become $5$ and $10$."
         },
         {
           "title": "Dynamic scope",
-          "body": "When P runs, the call chain is main → Q → P; the nearest declarations of $a, b$ on that chain are Q's locals. P assigns $5, 10$ to Q's locals, which vanish when Q returns. The globals keep $a=1, b=2$. Output: **a = 1, b = 2**."
+          "body": "\"Outside\" means who has **called** P: that is Q, with its own $a$ and $b$. These are changed and vanish when Q ends. The global ones stay $1$ and $2$."
+        },
+        {
+          "title": "Answer",
+          "body": "**(i) a = 5, b = 10. (ii) a = 1, b = 2.**"
         }
       ],
       "answer": {
@@ -2746,12 +2888,20 @@
       ],
       "steps": [
         {
-          "title": "Why it is unambiguous",
-          "body": "$E$ derives $T - T - \\cdots - T$ and the only way to build it is $E \\to E - T$ repeatedly, splitting at the **last** top-level $-$. Likewise $T$ derives $F / F / \\cdots / F$ split at the last top-level $/$, and $F$ is either $id$ or a parenthesised $E$. Each split is forced, so every string has exactly one parse tree."
+          "title": "Is it unambiguous?",
+          "body": "$E \\to E - T$ grows only to the left. So a chain of minus signs can be split only at the last one. The same holds for $T \\to T / F$. There is never a choice: **yes**."
         },
         {
           "title": "Precedence",
-          "body": "A $T$ (a chain of $/$) is an operand of $-$, never the reverse without parentheses, so in $id - id / id$ the $/$ is evaluated first: **/ has higher precedence than −**. Both are left-associative ($E \\to E - T$, $T \\to T / F$)."
+          "body": "A minus joins whole $T$s, and a division stands inside a $T$, so deeper in the tree. It is calculated first."
+        },
+        {
+          "title": "Answer",
+          "body": "**Unambiguous, and / has higher precedence than −.** Both are grouped from the left."
+        },
+        {
+          "title": "Example",
+          "body": "$a - b / c$ is $a - (b / c)$, and $a - b - c$ is $(a - b) - c$."
         }
       ],
       "answer": {
@@ -2761,7 +2911,8 @@
       "pitfalls": [
         "Calling it ambiguous because the operators are 'not associative' — associativity here only means $a-(b-c) \\ne (a-b)-c$; the grammar fixes left grouping."
       ],
-      "verification": "$id - id / id$ has the single tree $E - T$ with $T = id / id$."
+      "verification": "$id - id / id$ has the single tree $E - T$ with $T = id / id$.",
+      "shortcut": "Two checks. Each operator has its own variable, and each rule repeats on one side only: so one tree. `/` is written by T, one level below E, so `/` is done before −.\n\n- **Works when:** both checks pass.\n- **Fails when:** one rule repeats on both sides. `E → E - E | T` keeps the levels but gives `id - id - id` two trees."
     },
     "cse-1991-b-10-b": {
       "approach": "List where parentheses are actually needed: a subtraction as the right operand of − or as either operand of /, and a division as the right operand of /. Give each operand position a nonterminal that admits exactly those parenthesised forms.",
@@ -2833,12 +2984,20 @@
       ],
       "steps": [
         {
-          "title": "What a process does just before entering",
-          "body": "Let $s_i$ be the moment $P_i$ last executes $flag[i] := true$ and $c_i$ the moment its while-test finds $flag[j]$ and $flag[k]$ both false; $s_i < c_i$, and $flag[i]$ stays true from $s_i$ until $P_i$ leaves the CS."
+          "title": "What every process does before it goes in",
+          "body": "It sets its own flag to true, and **then** it sees that both other flags are false. Its flag stays true until it leaves."
         },
         {
-          "title": "Two processes cannot both be inside",
-          "body": "Suppose $P_i$ and $P_j$ are both in the CS. $P_i$ saw $flag[j]$ false at $c_i$, so $c_i < s_j$. $P_j$ saw $flag[i]$ false at $c_j$, so $c_j < s_i$. Then\n\n$$s_i < c_i < s_j < c_j < s_i$$\n\na contradiction. The same argument holds for any pair."
+          "title": "Suppose two are inside",
+          "body": "$P_i$ saw flag[j] false, so $P_j$ set its flag only later. $P_j$ saw flag[i] false, so $P_i$ set its flag only later."
+        },
+        {
+          "title": "A contradiction",
+          "body": "$P_i$ sets, $P_i$ looks, $P_j$ sets, $P_j$ looks, $P_i$ sets: $P_i$ would have to set its flag after itself. Impossible."
+        },
+        {
+          "title": "Answer",
+          "body": "**Yes**, mutual exclusion is guaranteed. The same holds for every pair of the three."
         }
       ],
       "answer": {
@@ -2888,12 +3047,20 @@
       ],
       "steps": [
         {
-          "title": "(i) Parts from a Delhi supplier to a Delhi project",
-          "body": "```sql\nSELECT DISTINCT X.PCODE\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\n  AND  X.PRCODE = P.PRCODE\n  AND  S.CITY = 'DELHI'\n  AND  P.CITY = 'DELHI';\n```"
+          "title": "Which tables?",
+          "body": "SPPR joins the three things. The city of the supplier is in SUPPLIER and that of the project in PROJECTS."
         },
         {
-          "title": "(ii) <supplier city, part, project city>, cities different",
-          "body": "```sql\nSELECT DISTINCT S.CITY, X.PCODE, P.CITY\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\n  AND  X.PRCODE = P.PRCODE\n  AND  S.CITY <> P.CITY;\n```"
+          "title": "(i) Both in Delhi",
+          "body": "```sql\nSELECT DISTINCT X.PCODE\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\nAND    X.PRCODE = P.PRCODE\nAND    S.CITY = 'DELHI'\nAND    P.CITY = 'DELHI';\n```"
+        },
+        {
+          "title": "(ii) Two different cities",
+          "body": "```sql\nSELECT DISTINCT S.CITY, X.PCODE, P.CITY\nFROM   SPPR X, SUPPLIER S, PROJECTS P\nWHERE  X.SCODE = S.SCODE\nAND    X.PRCODE = P.PRCODE\nAND    S.CITY <> P.CITY;\n```"
+        },
+        {
+          "title": "Remark",
+          "body": "PART also has a city, but the question does not ask about it. DISTINCT prints each result once."
         }
       ],
       "answer": {
@@ -2916,12 +3083,20 @@
       ],
       "steps": [
         {
-          "title": "(i) Suppliers of both PR1 and PR2",
-          "body": "$$\\pi_{SCODE}(\\sigma_{PRCODE='PR1'}(SPPR)) \\cap \\pi_{SCODE}(\\sigma_{PRCODE='PR2'}(SPPR))$$\n\n(The paper prints 'PB2'; it is project PR2.)"
+          "title": "(i) Both projects",
+          "body": "Find the suppliers of PR1 and those of PR2, and take what is in both:\n$$\\pi_{SCODE}(\\sigma_{PRCODE='PR1'}(SPPR)) \\cap \\pi_{SCODE}(\\sigma_{PRCODE='PR2'}(SPPR))$$"
         },
         {
-          "title": "(ii) The CITY trap",
-          "body": "SUPPLIER and PROJECTS both have an attribute named CITY. In $SUPPLIER \\bowtie SPPR \\bowtie PROJECTS$ the second natural join matches on PRCODE **and** CITY, keeping only same-city pairs — the opposite of what is asked. Rename first:\n\n$$S \\leftarrow \\rho_{(SCODE,\\,SNAME,\\,SCITY)}(SUPPLIER), \\quad P \\leftarrow \\rho_{(PRCODE,\\,PRNAME,\\,PCITY)}(PROJECTS)$$\n\n$$\\pi_{PRCODE}\\big(\\sigma_{SCITY \\ne PCITY}(S \\bowtie SPPR \\bowtie P)\\big)$$"
+          "title": "Common mistake in (i)",
+          "body": "One selection with \"PR1 **and** PR2\". No single row can have both values."
+        },
+        {
+          "title": "(ii) The trap",
+          "body": "SUPPLIER and PROJECTS both have an attribute CITY. A natural join would only keep pairs from the **same** city. So we rename them first: $S$ has SCITY, $P$ has PCITY."
+        },
+        {
+          "title": "(ii) Expression",
+          "body": "$$\\pi_{PRCODE}\\big(\\sigma_{SCITY \\ne PCITY}(S \\bowtie SPPR \\bowtie P)\\big)$$\nwith $S = \\rho_{(SCODE, SNAME, SCITY)}(SUPPLIER)$ and $P = \\rho_{(PRCODE, PRNAME, PCITY)}(PROJECTS)$."
         }
       ],
       "answer": {
@@ -2974,11 +3149,19 @@
       "steps": [
         {
           "title": "Shape",
-          "body": "Levels 0–2 are full (1; 5, 18; 7, 13, 25, 20) and the last level 11, 9, 15, 17, 27 is filled from the left: the tree is complete."
+          "body": "All levels are full except the last, and the last one is filled from the left. So the tree is complete."
         },
         {
           "title": "Order",
-          "body": "Each parent is smaller than its children: $1<5,18$; $5<7,13$; $18<25,20$; $7<11,9$; $13<15,17$; $25<27$. Hence it is a **min-heap** (the smallest key at the root)."
+          "body": "Every parent is smaller than its children: $1 < 5, 18$, then $5 < 7, 13$ and $18 < 25, 20$, then $7 < 11, 9$, $13 < 15, 17$ and $25 < 27$."
+        },
+        {
+          "title": "Answer",
+          "body": "Complete, and every parent is smaller: a **min-heap**."
+        },
+        {
+          "title": "Not a search tree",
+          "body": "In a search tree $5$ and $18$ could not both be larger than the root and stand on two sides of it."
         }
       ],
       "answer": {
@@ -3353,12 +3536,20 @@
       ],
       "steps": [
         {
-          "title": "Possible degrees",
-          "body": "In a simple graph with $n \\ge 2$ vertices each degree lies in $\\{0, 1, \\ldots, n-1\\}$ — $n$ values."
+          "title": "Which degrees are possible?",
+          "body": "In a simple graph with $n$ vertices a degree is one of $0, 1, \\dots, n - 1$. That is $n$ values."
         },
         {
-          "title": "0 and n − 1 exclude each other",
-          "body": "A vertex of degree $n-1$ is adjacent to every other vertex, so no vertex can have degree 0. Hence the degrees fit into $\\{0,\\ldots,n-2\\}$ or $\\{1,\\ldots,n-1\\}$ — only $n-1$ values for $n$ vertices. By pigeonhole two vertices share a degree."
+          "title": "Two of them exclude each other",
+          "body": "A vertex with degree $n - 1$ is joined to all others. Then nobody has degree $0$."
+        },
+        {
+          "title": "Count again",
+          "body": "So at most $n - 1$ different degrees appear in one graph."
+        },
+        {
+          "title": "Pigeonhole",
+          "body": "$n$ vertices share at most $n - 1$ values. At least two vertices have the same degree."
         }
       ],
       "answer": {
@@ -3395,6 +3586,7 @@
         "value": "Such a TM has finitely many work-tape configurations, so it is equivalent to a two-way DFA, which accepts exactly the regular languages; conversely a DFA is such a TM.",
         "matchesKey": true
       },
+      "shortcut": "List what can change during a run: the state, the place of the work head, what the work tape holds. With a fixed tape that is a finite number of combinations. So the machine is a finite automaton that walks both ways, and those accept exactly the regular languages.\n\n- **Works when:** the input cannot be written on, and the size of the work tape does not depend on the input.\n- **Fails when:** the work tape may grow, even as slowly as $\\log n$. A binary counter then accepts $a^nb^n$.",
       "pitfalls": [
         "Letting the work tape grow with the input (e.g. $\\log n$ cells) — then non-regular languages such as $a^nb^n$ become accepted."
       ],
@@ -3471,7 +3663,8 @@
           }
         ],
         "caption": "NFA for 'third symbol from the right is 1'"
-      }
+      },
+      "shortcut": "“Third from the right” means the DFA must remember the last three bits: $2^3 = 8$ states. The NFA guesses the bit and counts two more: 4 states.\n\n- **Works when:** the place is counted from the **right**.\n- **Fails when:** it is counted from the left. “The third symbol is 1” needs only 5 states, because the DFA just counts to three."
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "kind": "decide",
+  "title": "Two recognisers in turns make a decider",
+  "hint": "Change the truth about M, and the step at which its recogniser answers.",
+  "scene": "turns",
+  "truth": "halts",
+  "need": 3
+}

@@ -1,0 +1,115 @@
+{
+ "kind": "pushdown",
+ "title": "An “and” that works",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁱbⁱcᵏdᵏ",
+   "tries": [
+    "abccdd",
+    "aabbcd",
+    "abcdd"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "states": [
+     {
+      "id": "a"
+     },
+     {
+      "id": "b"
+     },
+     {
+      "id": "c"
+     },
+     {
+      "id": "d"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "a",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "a",
+      "a",
+      "Z",
+      "a",
+      "XZ"
+     ],
+     [
+      "a",
+      "a",
+      "X",
+      "a",
+      "XX"
+     ],
+     [
+      "a",
+      "b",
+      "X",
+      "b",
+      ""
+     ],
+     [
+      "b",
+      "b",
+      "X",
+      "b",
+      ""
+     ],
+     [
+      "b",
+      "c",
+      "Z",
+      "c",
+      "XZ"
+     ],
+     [
+      "c",
+      "c",
+      "X",
+      "c",
+      "XX"
+     ],
+     [
+      "c",
+      "d",
+      "X",
+      "d",
+      ""
+     ],
+     [
+      "d",
+      "d",
+      "X",
+      "d",
+      ""
+     ],
+     [
+      "d",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

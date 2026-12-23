@@ -1,0 +1,24 @@
+{
+  "kind": "grammar",
+  "view": "loops",
+  "title": "Clean first, then look for loops",
+  "hint": "The second grammar gives B a way to end.",
+  "grammars": [
+    {
+      "name": "B never ends",
+      "rules": [
+        "S → aAb | c",
+        "A → SB",
+        "B → bB"
+      ]
+    },
+    {
+      "name": "B can end",
+      "rules": [
+        "S → aAb | c",
+        "A → SB",
+        "B → bB | b"
+      ]
+    }
+  ]
+}

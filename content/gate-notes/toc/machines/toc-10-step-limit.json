@@ -1,0 +1,8 @@
+{
+  "kind": "decide",
+  "title": "Why a step limit makes it decidable",
+  "hint": "Change M, or the number of steps k.",
+  "scene": "limit",
+  "m": "one",
+  "k": 2
+}

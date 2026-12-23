@@ -1,0 +1,81 @@
+{
+ "kind": "change",
+ "title": "Twice the language",
+ "hint": "Switch between the two languages.",
+ "how": "twice",
+ "w": "a",
+ "machines": [
+  {
+   "name": "a⁺",
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "start": "0",
+    "accept": [
+     "1"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1"
+     },
+     "1": {
+      "a": "1"
+     }
+    }
+   }
+  },
+  {
+   "name": "even length",
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "start": "0",
+    "accept": [
+     "0"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1"
+     },
+     "1": {
+      "a": "0"
+     }
+    }
+   }
+  }
+ ]
+}

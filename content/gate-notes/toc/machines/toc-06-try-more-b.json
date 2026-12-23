@@ -1,0 +1,11 @@
+{
+  "kind": "grammar",
+  "view": "write",
+  "title": "Write it yourself: more b’s than a’s",
+  "ask": "Write a grammar for all strings of a’s followed by b’s with more b’s than a’s: b, abb, bb, aabbb, …",
+  "clue": "Build the matched core first. Put at least one extra b where the core ends.",
+  "rules": [
+    "S → aSb | B",
+    "B → bB | b"
+  ]
+}

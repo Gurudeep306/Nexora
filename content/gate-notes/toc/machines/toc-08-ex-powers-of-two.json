@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "lengths",
+ "title": "The gaps double each time",
+ "hint": "No step from 1 to 8 works.",
+ "set": "powers",
+ "step": 4
+}

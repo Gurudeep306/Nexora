@@ -1,0 +1,16 @@
+{
+  "title": "LM and ML",
+  "hint": "Change L to ab and look again.",
+  "kind": "laws",
+  "laws": [
+    "order"
+  ],
+  "sets": {
+    "L": [
+      "a"
+    ],
+    "M": [
+      "aa"
+    ]
+  }
+}

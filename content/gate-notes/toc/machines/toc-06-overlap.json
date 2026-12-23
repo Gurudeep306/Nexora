@@ -1,0 +1,11 @@
+{
+  "kind": "grammar",
+  "view": "overlap",
+  "title": "The overlap no grammar can avoid",
+  "hint": "Red symbols have no partner in that reading.",
+  "counts": [
+    2,
+    2,
+    2
+  ]
+}

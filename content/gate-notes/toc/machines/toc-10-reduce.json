@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "What a known fact gives you through A ≤ B",
+  "hint": "Pick the fact you know. Four of the six tell you something.",
+  "scene": "reduce",
+  "fact": "A undecidable"
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "matching",
+ "figure": "deterministic",
+ "title": "One run for each string",
+ "hint": "Then open “With guesses” and see why the swap fails there.",
+ "ops": [
+  "swap",
+  "guess"
+ ]
+}
