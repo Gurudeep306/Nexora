@@ -336,6 +336,28 @@ function designScene(protocol: 'gbn' | 'sr', text: string): NetLesson {
   return n.done()
 }
 
+/* ------------------------------------------------------------ piggybacking */
+
+/** R1 sends at 0. R2 has data of its own ready at `ready`; its ACK waits for that data, but no longer than `patience` ms. */
+function piggyScene(ready: number, patience: number): NetLesson {
+  const [tt, tp] = [FRAME / (LINK.mbps * 1000), LINK.ms]
+  const got = tt + tp
+  const n = net('An ACK that rides home')
+  const rides = ready <= got + patience
+  const leaves = rides ? Math.max(ready, got) : got + patience
+  const end = leaves + (rides ? tt : 0) + tp
+  const span = Math.max(end, ready + tt + tp) * 1.06
+  const f: Send = { id: 'f', from: 'r1', to: 'r2', at: 0, tt, tp, name: 'data 0', layer: 'link', tone: 'done' }
+  const home: Send = rides ? { id: 'h', from: 'r2', to: 'r1', at: leaves, tt, tp, name: 'data 0, ACK 1', layer: 'link', tone: 'now' } : { id: 'h', from: 'r2', to: 'r1', at: leaves, tt: 0, tp, name: 'ACK 1', tone: 'now' }
+  const show = (now: number, sends: Send[], braces: Brace[] = []): TimePanel => ({ id: 'time', kind: 'time', lanes: lanes(), span, unit: 'ms', now, sends, braces })
+  const wait: Brace = { id: 'w', lane: 'r2', from: got, to: leaves, label: 'ACK waits', side: 'right', tone: 'now' }
+  n.step('Both sides have data to send', `R1's frame is complete at R2 after ${tidy(got)} ms. An ACK of its own would cost a whole frame with header, CRC and flags, only to carry one number.`, [map([{ id: 'f', at: 'r2', name: 'data 0', tone: 'now' }]), show(got, [{ ...f, tone: 'now' }])])
+  n.step(leaves > got ? 'R2 waits a moment' : 'R2 has data ready', leaves > got ? 'It starts a short timer. If data for R1 turns up before it runs out, the ACK can go along in its header.' : 'Its own frame is waiting to go. The ACK number is written into its header.', [map([]), show(leaves, [f], leaves > got ? [wait] : [])])
+  n.step(rides ? 'The ACK rides on the data' : 'The timer sends the ACK alone', rides ? 'Each data frame has two numbers: its own, and the next one its sender waits for. This is piggybacking.' : `No data came within ${patience} ms. Waiting longer would let the timer of R1 run out, and R1 would send again for nothing.`, [map([{ id: 'h', at: ['r2', 'r1', 1], name: rides ? 'data, ACK' : 'ACK', tone: 'now' }]), show(end, [f, home], leaves > got ? [{ ...wait, tone: 'done' }] : [])])
+  n.step('What it costs', rides ? `The ACK is back at ${tidy(end)} ms: the data frame that carries it takes ${tidy(tt)} ms to send. A cycle is then 2 Tt + 2 Tp, plus any wait.` : `The ACK is back at ${tidy(end)} ms, ${tidy(leaves - got)} ms later than without the wait. Piggybacking pays only when data flows both ways.`, [map([]), show(end, [f, { ...home, tone: 'done' }], [{ id: 'c', lane: 'r1', from: 0, to: end, label: `${tidy(end)} ms`, side: 'left', tone: 'now' }])], { result: `${tidy(end)} ms` })
+  return n.done()
+}
+
 /* ------------------------------------------------- three protocols at once */
 
 function threeScene(frames: number, window: number, lost: number[]): NetLesson {
@@ -395,6 +417,10 @@ export const views: Views = {
   design: view<Design>({
     controls: (d) => [{ kind: 'lines', key: 'q', label: 'The numbers of the question', tries: d.tries.map((t) => ({ name: t.name, lines: FIELDS.map(([k, name]) => `${name}: ${t[k]}`) })), max: 120 }],
     make: (d, i) => designScene(d.protocol, i.q),
+  }),
+  piggy: view<{ ready: number; patience: number }>({
+    controls: (d) => [num('ready', 'R2 has data at, ms', 0, 40, d.ready), num('patience', 'ACK waits at most, ms', 0, 20, d.patience)],
+    make: (_, i) => piggyScene(Number(i.ready), Number(i.patience)),
   }),
   three: view<{ frames: number; window: number; lost: string[] }>({
     controls: (d) => [loss('lost', 'Lose these sendings', d.lost)],

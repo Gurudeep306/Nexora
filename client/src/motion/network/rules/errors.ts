@@ -6,7 +6,8 @@
 
   Exports: stuff, unstuff, lastOut, runLimit, byteStuff; distance, closest;
   twoWay, badLines; checksum; divide, crc, crcPasses, flip, polynomial;
-  checkBits, group, hammingEncode, hammingCheck; waveform, character.
+  checkBits, group, hammingEncode, hammingCheck; waveform, moves,
+  character; missed.
 */
 
 export const isBits = (s: string) => /^[01]+$/.test(s)
@@ -181,16 +182,38 @@ export function hammingCheck(word: string): { groups: Group[]; place: number; re
 
 // ---------------------------------------------------------- bits on the wire
 
-/** The level in each half of each bit cell, +1 or -1. Manchester as in 802.3: a 0 falls, a 1 rises in the middle;
-    `thomas` turns that round, as GATE 2007 IT does. Differential: always a move in the middle, one at the start for a 0. */
-export function waveform(bits: string, code: 'manchester' | 'thomas' | 'differential' | 'nrz', before: 1 | -1 = 1): [number, number][] {
+export type LineCode = 'nrz' | 'nrzi' | 'rz' | 'ami' | 'manchester' | 'thomas' | 'differential'
+/** The level in each half of each bit cell: +1, 0 or -1. NRZ: 1 high, 0 low. NRZ-I: a move at the start for a 1. RZ: + or -, then
+    back to 0. AMI: 0 is no voltage, 1s take turns. Manchester as in 802.3: a 1 rises in the middle, a 0 falls; `thomas` turns that
+    round, as GATE 2007 IT does. Differential: always a move in the middle, one at the start for a 0. */
+export function waveform(bits: string, code: LineCode, before: 1 | -1 = 1): [number, number][] {
   let last: number = before
   return [...bits].map((b) => {
-    if (code === 'nrz') return b === '1' ? [1, 1] : [-1, -1]
-    const first = code === 'manchester' ? (b === '1' ? -1 : 1) : code === 'thomas' ? (b === '1' ? 1 : -1) : b === '0' ? -last : last
+    const one = b === '1'
+    if (code === 'nrz') return one ? [1, 1] : [-1, -1]
+    if (code === 'rz') return [one ? 1 : -1, 0]
+    if (code === 'nrzi' || code === 'ami') {
+      if (one) last = -last
+      return code === 'ami' && !one ? [0, 0] : [last, last]
+    }
+    const first = code === 'manchester' ? (one ? -1 : 1) : code === 'thomas' ? (one ? 1 : -1) : one ? last : -last
     last = -first
     return [first, last]
   })
+}
+/** Times, in bit cells, at which the level changes; the first cell starts from `before`. */
+export function moves(wave: [number, number][]): number[] {
+  const flat = wave.flat()
+  return flat.flatMap((v, i) => (i && v !== flat[i - 1] ? [i / 2] : []))
+}
+
+/** Which errors a generator misses: the share of all error patterns of a kind, over a frame of n bits, tried one by one. */
+export function missed(generator: string, n: number) {
+  const slip = (all: string[]) => ({ all: all.length, missed: all.filter((e) => crcPasses(e, generator)).length })
+  const every = Array.from({ length: 2 ** n - 1 }, (_, i) => (i + 1).toString(2).padStart(n, '0'))
+  const burst = (len: number) => every.filter((e) => e.lastIndexOf('1') - e.indexOf('1') + 1 === len)
+  const r = generator.length - 1
+  return { one: slip(every.filter((e) => ones(e) === 1)), two: slip(every.filter((e) => ones(e) === 2)), odd: slip(every.filter((e) => ones(e) % 2 === 1)), short: slip(every.filter((e) => e.lastIndexOf('1') - e.indexOf('1') < r)), next: slip(burst(r + 1)), long: n > r + 1 ? slip(burst(r + 2)) : { all: 0, missed: 0 } }
 }
 
 /** One character on an asynchronous line, in the order it is sent. */
