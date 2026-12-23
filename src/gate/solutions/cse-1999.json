@@ -160,6 +160,7 @@
           "reason": "Correct: the count is $\\binom{n+1}{k}$, which is not listed."
         }
       ],
+      "shortcut": "Put $n = 1$ and $k = 1$. The strings are `01` and `10`: 2. Options A, B and C give 0, 1 and 0, so the answer is D. The real count is ${}^{n+1}C_k$, one gap more than the zeros.\n\n- **Works when:** $n$ counts the **zeros**.\n- **Fails when:** $n$ is the whole length. Then only $n - k$ symbols are zeros, and the count is ${}^{n-k+1}C_k$.",
       "pitfalls": [
         "Forgetting the slots at the two ends."
       ],
@@ -214,6 +215,7 @@
           "reason": "Wrong because C is correct."
         }
       ],
+      "shortcut": "Put $n = 1$. For $(0+1)$ you need a start, an accepting state and a dead state: 3. The options give 1, 2 and 3, so it is $n + 2$.\n\n- **Works when:** the options are formulas that give different values at the small case.\n- **Fails when:** two options agree there. $2n + 1$ is also 3 at $n = 1$; then try $n = 2$, where the true value is 4.",
       "pitfalls": [
         "Dropping the trap state — GATE counts complete DFAs."
       ],
@@ -275,7 +277,8 @@
           "reason": "Fails on complement."
         }
       ],
-      "verification": "The counterexample a^n b^n c^n confirms intersection fails."
+      "shortcut": "Cross out every option that names intersection or complement. A, C and D go in one look: B.\n\n- **Works when:** the class is context-free.\n- **Fails when:** the class is regular. Regular languages are closed under all four operations, so every option would be right.",
+      "verification": "The counterexample $a^nb^nc^n$ confirms intersection fails."
     },
     "cse-1999-a-6": {
       "approach": "Every PDA accepting by final state can be converted to one accepting by empty stack and vice versa, so the classes coincide (both are the CFLs).",
@@ -326,6 +329,7 @@
           "reason": "Wrong because A holds."
         }
       ],
+      "shortcut": "“The set of **all** languages” means: compare the two kinds, not one machine. Each kind can be rebuilt as the other, so the sets are equal. Mark A.\n\n- **Works when:** the PDAs may guess.\n- **Fails when:** they are deterministic. By empty stack a DPDA cannot accept $a^*$, so there $L_E$ is smaller than $L_D$.",
       "pitfalls": [
         "For deterministic PDAs empty-stack acceptance is weaker (prefix-free languages), but the question refers to PDAs in general."
       ],
@@ -1876,6 +1880,7 @@
           "reason": "True statement: regular sets are closed under complement."
         }
       ],
+      "shortcut": "In $L_1 - L_2$ only the **second** language gets a bar. Here that is the regular one, so the result is context-free and A is false. C puts the bar on the CFL: not promised, false. So A and C.\n\n- **Works when:** the regular language is taken away.\n- **Fails when:** the order is $L_2 - L_1$. Then the bar is on the CFL, and the result need not be context-free.",
       "pitfalls": [
         "The question asks for the **false** statements."
       ],
@@ -1934,7 +1939,8 @@
           "reason": "if-then-else is harmless, and arbitrary goto (v) is missing."
         }
       ],
-      "verification": "The remaining constructs form a LOOP-like language in which every program halts."
+      "verification": "The remaining constructs form a LOOP-like language in which every program halts.",
+      "shortcut": "Cross out every option with a harmless construct. A has the fixed for loop and if, C has the non-recursive call, D has if. Only B is left: arbitrary goto, recursion, repeat.\n\n- **Works when:** each option lists what must be left out.\n- **Fails when:** the question asks what is enough to leave out. Then (iii), (v), (vii), (viii) together would also do, although if is harmless."
     },
     "cse-1999-a-31": {
       "approach": "Draw the precedence (conflict) graph; a cycle means not conflict-serialisable. Then check view equivalence against both serial orders, and recall that 2PL only yields conflict-serialisable schedules.",
@@ -2566,7 +2572,8 @@
           "reason": "(C) describes the situation."
         }
       ],
-      "verification": "Built the two parse trees for $aba$ in $S\\to Sa\\mid aS\\mid b$, and checked that $S\\to SaS$ derives no terminal string."
+      "verification": "Built the two parse trees for $aba$ in $S\\to Sa\\mid aS\\mid b$, and checked that $S\\to SaS$ derives no terminal string.",
+      "shortcut": "The sign “comes back on the left and on the right” gives two trees only if the variable is useful. The question does not say so. Mark C.\n\n- **Works when:** nothing is said about useless variables.\n- **Fails when:** it says that every variable is useful. Then the grammar is ambiguous, and A is right."
     },
     "cse-1999-a-41": {
       "approach": "Concept tested: **how many half and full adders an n-bit ripple adder needs**. Without a carry in, the least significant column adds only two bits (a half adder suffices) and every other column adds two bits plus a carry (a full adder).",
@@ -3791,6 +3798,7 @@
         "value": "No.",
         "matchesKey": true
       },
+      "shortcut": "Take $A = \\Sigma^*$. Then $A \\cup B = \\Sigma^*$ whatever $B$ is, for example $B = \\{a^nb^n\\}$. The answer is **no**.\n\n- **Works when:** $A$ is allowed to cover $B$.\n- **Fails when:** the question adds $A \\cap B = \\varnothing$. Then $B = (A \\cup B) - A$, a difference of regular languages, and the answer turns into yes.",
       "pitfalls": [
         "Closure under union goes one way only: regular ∪ regular is regular. The converse does not hold."
       ],
@@ -3829,7 +3837,8 @@
       "pitfalls": [
         "A DFA must be complete before its final states are swapped, otherwise the complement is wrong."
       ],
-      "verification": "Equivalent formulation: $L_1\\subsetneq L_2$ iff $L_1\\subseteq L_2$ and $L_1\\neq L_2$. The second condition is exactly the non-emptiness of $L_2\\setminus L_1$."
+      "verification": "Equivalent formulation: $L_1\\subsetneq L_2$ iff $L_1\\subseteq L_2$ and $L_1\\neq L_2$. The second condition is exactly the non-emptiness of $L_2\\setminus L_1$.",
+      "shortcut": "Build **one** product and read both answers from it. No reachable pair may be (accept, reject). At least one must be (reject, accept). Together they say: contained, and strictly.\n\n- **Works when:** both machines are complete DFAs.\n- **Fails when:** $M_2$ has a missing arrow. The pair then disappears instead of showing (accept, reject). Add the dead state first."
     },
     "cse-1999-b-55": {
       "approach": "Use the CFL pumping lemma with $s=0^p1^pc0^p1^p$. A pumped window $vwx$ has length at most $p$, so it cannot change both copies consistently.",
@@ -3859,6 +3868,7 @@
         "value": "Pump $s = 0^p1^pc0^p1^p$ with the CFL pumping lemma.",
         "matchesKey": true
       },
+      "shortcut": "Give $x$ **two** blocks: $s = 0^p1^pc0^p1^p$. Then take $i = 0$ every time. Losing symbols on one side makes the sides unequal. Around c, only 1s are lost on the left and only 0s on the right.\n\n- **Works when:** the end of $x$ and its start are different letters.\n- **Fails when:** $x$ has one block. $0^pc0^p$ survives: $v$ and $y$ take one 0 from each side of c, and the copy stays a copy.",
       "pitfalls": [
         "Choosing $0^pc0^p$ fails, because it can be pumped symmetrically around $c$. The $1^p$ blocks are what defeat the straddling case."
       ],
@@ -3956,7 +3966,8 @@
         "value": "HALTS always terminates; if it says TRUE then f f terminates so not(f f) terminates, otherwise FUNNY returns TRUE immediately.",
         "matchesKey": true
       },
-      "verification": "Both branches are covered and each one terminates."
+      "verification": "Both branches are covered and each one terminates.",
+      "shortcut": "Look at the only call that could run for ever: $f\\,f$. It stands behind the test HALTS($f\\,f$), so it runs only when it is known to end. The other branch returns TRUE at once. So FUNNY always ends.\n\n- **Works when:** the test asks about exactly the call it protects.\n- **Fails when:** they differ. IF HALTS($f\\,f$) THEN not($f\\,g$) can still loop, because nobody tested $f\\,g$."
     },
     "cse-1999-b-58-b": {
       "approach": "Use diagonalization: apply FUNNY to itself. By (a) the call halts, and then its own definition makes it equal its own negation.",
@@ -3987,7 +3998,8 @@
         "value": "Consider FUNNY(FUNNY): since it halts, HALTS(FUNNY FUNNY) = TRUE, so FUNNY(FUNNY) = not(FUNNY(FUNNY)) — a contradiction.",
         "matchesKey": true
       },
-      "verification": "The only assumption used, besides the definition of FUNNY, was that HALTS exists. So that assumption is false."
+      "verification": "The only assumption used, besides the definition of FUNNY, was that HALTS exists. So that assumption is false.",
+      "shortcut": "Put FUNNY in for $f$ and call the value $v$. By part (a) the call ends, so the THEN branch is taken, and it says $v = \\text{not } v$. No truth value does that. So HALTS cannot exist.\n\n- **Works when:** the branch that is taken returns the opposite of the value itself.\n- **Fails when:** the *not* is missing. Then the line only says $v = v$, and there is no contradiction."
     },
     "cse-1999-b-59-a": {
       "approach": "Write the recurrence. The recursion runs $n$ levels deep, and each level does a constant amount of control work plus a call to B. That constant work dominates.",

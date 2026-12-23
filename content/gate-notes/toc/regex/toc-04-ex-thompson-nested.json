@@ -1,0 +1,10 @@
+{
+  "title": "The construction copies what you write",
+  "kind": "thompson",
+  "expr": "(a*+b)*",
+  "tries": [
+    "",
+    "ab",
+    "bba"
+  ]
+}

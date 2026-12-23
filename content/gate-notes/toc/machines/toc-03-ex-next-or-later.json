@@ -1,0 +1,120 @@
+{
+ "kind": "versus",
+ "title": "The same language over {a, b}",
+ "hint": "Press “Find a difference”. There is none.",
+ "tries": [
+  "aab",
+  "bba",
+  "abba"
+ ],
+ "machines": [
+  {
+   "name": "M: contains ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": [
+       "0",
+       "1"
+      ],
+      "b": "0"
+     },
+     "1": {
+      "b": "2"
+     },
+     "2": {
+      "a": "2",
+      "b": "2"
+     }
+    }
+   }
+  },
+  {
+   "name": "N: an a, later a b",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": [
+       "0",
+       "1"
+      ],
+      "b": "0"
+     },
+     "1": {
+      "a": "1",
+      "b": [
+       "1",
+       "2"
+      ]
+     },
+     "2": {
+      "a": "2",
+      "b": "2"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "loops",
+  "title": "Five ways, four strings",
+  "grammars": [
+    {
+      "name": "Finite",
+      "rules": [
+        "S → AB | b",
+        "A → a | ab",
+        "B → b | bb"
+      ]
+    }
+  ]
+}

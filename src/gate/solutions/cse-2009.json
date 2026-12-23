@@ -728,7 +728,8 @@
           "reason": "Even-length palindromes are never produced — all derived lengths are odd."
         }
       ],
-      "verification": "Derivation of $abbba$: $S \\Rightarrow aSa \\Rightarrow abSba \\Rightarrow abbba$."
+      "verification": "Derivation of $abbba$: $S \\Rightarrow aSa \\Rightarrow abSba \\Rightarrow abbba$.",
+      "shortcut": "Look only at the length. Every round adds two symbols, and the end `a` or `b` adds one. So the length is always odd, and it is a palindrome. Mark B.\n\n- **Works when:** every repeating rule adds an even number and every ending rule an odd number.\n- **Fails when:** `S → ε` is also there. Then `aa` appears, and the answer becomes A, all palindromes."
     },
     "cse-2009-cs-13": {
       "approach": "Bellman–Ford relaxes edges reachable from the source; its extra V-th pass detects only negative cycles that the source can reach.",
@@ -894,6 +895,7 @@
           "reason": "$1$ begins and ends with 1 but has no 0, so it is not matched."
         }
       ],
+      "shortcut": "Let the three free parts vanish. `00` is left, so two 0s are the minimum, and the free parts may add anything. That is “at least two 0s”. `010` shows that the 0s need not touch.\n\n- **Works when:** the free parts hold every symbol of the alphabet.\n- **Fails when:** they do not. $1^*01^*01^*$ has the same shortest string `00`, but it means exactly two 0s.",
       "verification": "Counter-examples above rule out A, B, D."
     },
     "cse-2009-cs-16": {
@@ -955,6 +957,7 @@
           "reason": "False (the answer) — $\\{ww^R\\}$ needs nondeterminism."
         }
       ],
+      "shortcut": "Do not test the four statements in order. Look for “nondeterministic PDA to deterministic PDA”: it is always the false one. Mark D.\n\n- **Works when:** the arrow goes from nondeterministic to deterministic.\n- **Fails when:** the arrow is turned round. Every deterministic PDA is already a PDA, so that statement is true.",
       "verification": "Known hierarchy: DCFL ⊊ CFL."
     },
     "cse-2009-cs-17": {
@@ -1706,7 +1709,7 @@
           "reason": "Any 6-bit string that first reaches 10 and then ends with 1 (for example 000101) works; the question asks for the minimum, and 101 already does it in 3."
         }
       ],
-      "shortcut": "Look at the target arc first: only 10 –1/1 → 01 works. Reaching 10 from 00 takes 2 inputs (1, 0), so the answer is 2 + 1 = 3.",
+      "shortcut": "Work back from the target. State 01 is entered with output 1 only from 10, on input 1. The quickest way from 00 to 10 is `1`, then `0`. So `101` works, with length 3: A.\n\n- **Works when:** you use only arrows with the **right output**.\n- **Fails when:** you look at the state alone. 01 is reached from 00 after one symbol, but with output 0.",
       "pitfalls": [
         "Answering 1: input 1 from 00 does reach 01, but with output 0.",
         "Mixing up the present-state and next-state columns of the long table: the result has two arcs for some (state, input) and none for others, so count one arc per (state, input) before searching.",
@@ -3482,10 +3485,11 @@
           "reason": "It is context-free."
         }
       ],
+      "shortcut": "In $L_2$ no a may follow the c. So $a^nb^n$ must be empty, and $a^mb^mc$ is left. One pair, no limit: context-free but not regular, C.\n\n- **Works when:** the part you remove shares no exponent with the rest.\n- **Fails when:** it does. In $a^mb^nca^nb^m$ an empty end forces $m = n = 0$, and only the string `c` is left: regular.",
       "pitfalls": [
         "Do not assume the intersection keeps both blocks; $L_2$ kills the trailing $a^n b^n$."
       ],
-      "verification": "CFL ∩ regular is CFL; the result is an a^m b^m language, the textbook non-regular CFL."
+      "verification": "CFL ∩ regular is CFL; the result is an $a^mb^m$ language, the textbook non-regular CFL."
     },
     "cse-2009-cs-41": {
       "approach": "Read off what each state remembers about the suffix read so far: q0 = \"does not end in 0\", q1 = \"ends in exactly one 0\", q2 = \"ends in 00\". The accepting state is q2, so the language is strings ending with 00; then kill the other options with one-string counterexamples.",
@@ -3543,6 +3547,7 @@
           }
         }
       ],
+      "shortcut": "Test `0`, `00` and `001`. `0` is rejected, so A and B are out. `00` is accepted but `001` is not, so “contain 00” is out. C is left.\n\n- **Works when:** the answer must be one of the options. Each short string removes some of them.\n- **Fails when:** you stop at `00`. Options C and D both fit so far; only a symbol **after** the pattern separates them.",
       "animation": {
         "kind": "automaton",
         "layout": "row",

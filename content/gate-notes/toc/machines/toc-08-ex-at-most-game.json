@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "pump",
+ "title": "Sometimes twice, sometimes zero times",
+ "hint": "Watch the window on a and b: writing the pieces twice would not help there.",
+ "languages": [
+  "atmost"
+ ]
+}

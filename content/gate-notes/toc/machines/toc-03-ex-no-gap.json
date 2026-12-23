@@ -1,0 +1,46 @@
+{
+ "kind": "subset",
+ "title": "Two rows",
+ "hint": "Both rows go to the same places.",
+ "machines": [
+  {
+   "name": "Ends with a",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": [
+       "p",
+       "q"
+      ],
+      "b": "p"
+     },
+     "q": {}
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "kind": "pushdown",
+ "title": "The first 1 is the signal",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "0ⁿ1ⁿ with n ≥ 1",
+   "tries": [
+    "0011",
+    "01",
+    "0010"
+   ],
+   "machine": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "0",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "0",
+      "X",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "1",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "1",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

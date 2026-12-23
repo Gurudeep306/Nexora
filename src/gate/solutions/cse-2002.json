@@ -369,6 +369,7 @@
           "reason": "Every regular language is recursive, but that is far too loose."
         }
       ],
+      "shortcut": "10 is a fixed number, so the stack has finitely many contents and can live in the states. That is a finite automaton: **regular**. The other options are true too, but “best described” wants the smallest class.\n\n- **Works when:** the limit is the same for every input.\n- **Fails when:** the limit grows with the input. With room for half the input plus one, the machine still accepts $a^nb^n$.",
       "verification": "$a^nb^n$ needs an unbounded stack and is not accepted with a 10-item limit, consistent with regularity."
     },
     "cse-2002-a-8": {
@@ -1781,7 +1782,7 @@
           "reason": "Option A is true."
         }
       ],
-      "shortcut": "Notice that B and C have identical rows: the machine only remembers the previous bit. With a 1-bit memory and a 2-bit output that counts 0, 1, 2, 'sum of the last two bits' is the natural reading.",
+      "shortcut": "B and C have the same row, so the machine remembers only the last bit. Then two-bit inputs are enough. `11` ends with output 10, so B is false. `10` ends with 01, so C is false. All four fit the sum: A.\n\n- **Works when:** twin states show that only one bit is kept.\n- **Fails when:** more is kept. A machine that adds the last **three** bits looks the same on every two-bit input.",
       "pitfalls": [
         "Reading the 2-bit output 10 as 'ten' or as two separate signals instead of the binary number 2.",
         "Thinking B and C mean different things: they are equivalent states (same outputs, same next states)."
@@ -2282,6 +2283,7 @@
           "reason": "Five states is not minimal."
         }
       ],
+      "shortcut": "Only the remainder of the length matters: 0, 1 or 2. Three states in a ring. No dead state, because more symbols can always repair the length.\n\n- **Works when:** length 0 is allowed, as here: 0 is divisible by 3.\n- **Fails when:** the length must also be positive. Then the start cannot be the accepting 0 any more: 4 states.",
       "verification": "Myhill–Nerode: the classes are the three residues of |x| mod 3."
     },
     "cse-2002-a-39": {
@@ -2342,6 +2344,7 @@
           "reason": "CFLs are not closed under complement (e.g. complement of $\\{ww\\}$ is CFL but $\\{ww\\}$ is not)."
         }
       ],
+      "shortcut": "Learn who survives a bar: regular, deterministic context-free, context-sensitive and recursive do. Context-free and RE do not. That kills B and D. A says all that C says and more, so mark A.\n\n- **Works when:** the option speaks about **every** language of the class.\n- **Fails when:** the option is weaker but still true, like C. In a question with several right answers you would have to mark it too.",
       "pitfalls": [
         "Choosing (C) — it is trivially implied by (A), and the intended single answer is (A)."
       ],
@@ -2562,6 +2565,7 @@
           "reason": "A linear-bounded automaton suffices; no full Turing machine is needed."
         }
       ],
+      "shortcut": "Ask for the hardest rule of the language: a name must be declared before use. That is the pattern $wcw$, which is not context-free, so A and C are out. A compiler always answers, with memory that fits the program, so D says too much. Mark B.\n\n- **Works when:** the question is about the **whole** language, with all its rules.\n- **Fails when:** it asks about the grammar or the parser of C. Those are context-free.",
       "pitfalls": [
         "Confusing \"C has a CFG for parsing\" with \"the language of valid C programs is a CFL\"."
       ],
@@ -3998,7 +4002,8 @@
         "value": "Ignore (erase) $w$, write $x$ on the tape and simulate $M'$ on $x$",
         "matchesKey": true
       },
-      "verification": "This is the standard reduction from HALT; the map $\\langle M',x\\rangle\\mapsto M$ is computable since it only writes out a fixed program around $M'$ and $x$."
+      "verification": "This is the standard reduction from HALT; the map $\\langle M',x\\rangle\\mapsto M$ is computable since it only writes out a fixed program around $M'$ and $x$.",
+      "shortcut": "Read the words “**irrespective of the input**”. They tell you that M must not care about $w$. So the first step is: ignore $w$ and run $M'$ on $x$.\n\n- **Works when:** the property treats all inputs alike.\n- **Fails when:** the property compares inputs, as in “accepts a language that is not regular”. If M forgets $w$, it accepts everything or nothing, and both are regular."
     },
     "cse-2002-b-62-b": {
       "approach": "If the simulation finishes, output 1 and halt; if it never finishes, $M$ never halts.",
@@ -4032,7 +4037,8 @@
       "pitfalls": [
         "Outputting $M'$’s own result — it must be 1 regardless of what $M'$ outputs."
       ],
-      "verification": "Both directions: $M'$ halts on $x$ ⇒ $M$ outputs 1 on all $w$; $M'$ loops on $x$ ⇒ $M$ halts on no $w$."
+      "verification": "Both directions: $M'$ halts on $x$ ⇒ $M$ outputs 1 on all $w$; $M'$ loops on $x$ ⇒ $M$ halts on no $w$.",
+      "shortcut": "Copy the last words of the property. It says “halts and **outputs a 1**”, so after the simulation has stopped, M outputs a 1 and halts.\n\n- **Works when:** M gets the property by doing this after the simulation.\n- **Fails when:** the property is a “never”. For “M never outputs a 1” M still outputs a 1 at the end, and now it has the property exactly when $M'$ **loops**."
     },
     "cse-2002-b-62-c": {
       "approach": "Reduce HALT $\\le$ L: from $\\langle M',x\\rangle$ build $M$ that ignores its own input $w$, runs $M'$ on the hard-wired $x$, and prints 1 if that run halts. Then $M$'s behaviour is the same on every $w$, and it is \"halt and output 1\" exactly when $M'$ halts on $x$.",
@@ -4063,7 +4069,8 @@
         "Letting $M$ actually use $w$ — then its behaviour can depend on the input and the \"irrespective of input\" property breaks.",
         "Reducing in the wrong direction (L to HALT proves nothing about L)."
       ],
-      "verification": "Checked both cases: halting run gives output 1 for all $w$; non-halting run gives no output for any $w$."
+      "verification": "Checked both cases: halting run gives output 1 for all $w$; non-halting run gives no output for any $w$.",
+      "shortcut": "Write the two cases as two lines. $M'$ halts on $x$: M outputs 1 on every $w$. $M'$ loops on $x$: M outputs 1 on no $w$. Opposite answers, so “exactly when” is proved.\n\n- **Works when:** you check both lines.\n- **Fails when:** you check only the first. A machine that prints 1 at once also outputs 1 when $M'$ halts, but it does so when $M'$ loops too, and proves nothing."
     },
     "cse-2002-b-63-a-i": {
       "approach": "Take the roll numbers that appear in INTERVIEW, subtract those that appear in OFFER, then join with STUDENT to pick up the names.",
@@ -4884,7 +4891,8 @@
       "pitfalls": [
         "Adding a self-loop on q3 — that would accept strings like abba."
       ],
-      "verification": "Accepted strings are exactly those whose last three symbols are a, b, b."
+      "verification": "Accepted strings are exactly those whose last three symbols are a, b, b.",
+      "shortcut": "Draw the pattern as a plain chain, $a$, $b$, $b$, and put one loop on $a, b$ at the **start**. Three arrows give 4 states, exactly the number allowed.\n\n- **Works when:** the pattern must come at the **end** of the string.\n- **Fails when:** the pattern must come at the beginning, as in $abb(a|b)^*$. Then the loop belongs on the last state, and a loop on the start is wrong."
     },
     "cse-2002-b-69-b": {
       "approach": "Each DFA state records the longest suffix of the input that is a prefix of $abb$ ($\\varepsilon$, $a$, $ab$, $abb$). On each symbol move to the longest such suffix — same as subset construction on the NFA.",
@@ -5053,7 +5061,8 @@
         "Sending $q_2\\xrightarrow{a}$ to $q_0$ — loses the fresh $a$ (would reject $ababb$).",
         "Sending $q_3\\xrightarrow{b}$ to $q_2$ — $\\ldots abbb$ does not end in $ab$."
       ],
-      "verification": "Subset construction from the NFA gives exactly the four reachable subsets $\\{q_0\\},\\{q_0,q_1\\},\\{q_0,q_2\\},\\{q_0,q_3\\}$."
+      "verification": "Subset construction from the NFA gives exactly the four reachable subsets $\\{q_0\\},\\{q_0,q_1\\},\\{q_0,q_2\\},\\{q_0,q_3\\}$.",
+      "shortcut": "Name each state by how much of $abb$ has just been read: nothing, $a$, $ab$, $abb$. As $a$ is only the **first** letter, every $a$ goes to state “$a$”. A $b$ moves one step on, or back to nothing.\n\n- **Works when:** the first letter of the pattern does not come again inside it.\n- **Fails when:** it does. For the pattern $aba$, reading $a$ after $ab$ completes the pattern and does not go to “$a$”."
     },
     "cse-2002-b-70-a": {
       "approach": "The root production is either $E\\to E+E$ or $E\\to E*E$; each choice forces the rest of the tree, giving exactly two parse trees.",
@@ -5194,7 +5203,8 @@
       "pitfalls": [
         "Writing the leaves as $id$ only — the question asks for the trees of $i+j*k$ (each leaf is $id$ with lexeme $i$, $j$, $k$)."
       ],
-      "verification": "Two distinct leftmost derivations confirm the grammar is ambiguous for this string."
+      "verification": "Two distinct leftmost derivations confirm the grammar is ambiguous for this string.",
+      "shortcut": "Any operator may stand at the top. There are two, + and *, and each cuts the string into parts with one tree. So draw exactly two trees.\n\n- **Works when:** there are at most two operators.\n- **Fails when:** there are three. `i + j * k + l` has 3 tops, but 5 trees."
     },
     "cse-2002-b-70-b": {
       "approach": "Precedence is encoded by grammar levels (higher-precedence operators derived deeper). Here both operators come from the same non-terminal at the same level.",
@@ -5227,7 +5237,8 @@
       "pitfalls": [
         "Answering \"* is higher\" from arithmetic convention — the grammar itself does not enforce it."
       ],
-      "verification": "Both parse trees from part (a) are valid, so neither operator is forced to bind tighter."
+      "verification": "Both parse trees from part (a) are valid, so neither operator is forced to bind tighter.",
+      "shortcut": "See which variable writes each operator. Both come from E, so they stand on the same level, and the grammar gives neither one precedence.\n\n- **Works when:** you compare the variables on the left sides.\n- **Fails when:** you go by the order of the rules on paper. Writing `E → E * E` first changes nothing."
     },
     "cse-2002-b-70-c": {
       "approach": "Stratify the grammar: one non-terminal per precedence level, with left recursion for left associativity. The result is unambiguous and LALR(1).",
@@ -5257,7 +5268,8 @@
       "pitfalls": [
         "Right-recursive rules ($E\\to T+E$) are also unambiguous but make $+$ right-associative."
       ],
-      "verification": "The LALR(1) table for the layered grammar has no conflicts (standard expression grammar)."
+      "verification": "The LALR(1) table for the layered grammar has no conflicts (standard expression grammar).",
+      "shortcut": "Use one variable per level, the weakest operator at the start, and repeat on the left only: `E → E + T | T`, `T → T * F | F`, `F → id`.\n\n- **Works when:** both operators group from the left.\n- **Fails when:** you add levels and keep `E → E + E | T`. Then `id + id + id` still has two trees."
     }
   }
 }

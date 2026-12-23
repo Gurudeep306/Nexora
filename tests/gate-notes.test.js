@@ -101,6 +101,20 @@ test('a valid scratch lesson builds with no errors', async () => {
   assert.ok(!('sources' in lesson));
 });
 
+test("a step's reason shows its maths, code and bold instead of the raw signs", async () => {
+  const example = (why) => LESSON + `\n::::example{title="T"}\nProblem.\n\n:::step{why="${why}"}\nDo it.\n:::\n\n:::answer\nDone.\n:::\n::::\n`;
+  const stepOf = async (why) => {
+    const r = await build({ content: scratch(example(why)) });
+    assert.deepEqual(r.errors, []);
+    return JSON.parse(r.outputs.get('tst.json')).lessons.alpha.body.find((n) => n.name === 'example').c.find((n) => n.name === 'step');
+  };
+  const rich = await stepOf('Here $x = 1$ and `ab` are **both** needed.');
+  assert.deepEqual(rich.why.filter((n) => n.t).map((n) => n.t), ['im', 'code', 'strong']);
+  assert.ok(!JSON.stringify(rich.why).includes('$'));
+  assert.equal((await stepOf('Plain words.')).why, undefined);
+  assert.equal((await stepOf('+ is written by T.')).why, undefined, 'an operator at the start is no list');
+});
+
 test('internal planning notes (_outline.md, _plan.md) are skipped; other stray files still fail', async () => {
   const r = await build({ content: scratch(LESSON, { '_outline.md': '# map', '01-basics/_plan.md': '# plan' }) });
   assert.deepEqual(r.errors, []);

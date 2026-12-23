@@ -1235,6 +1235,7 @@
           "reason": "$S \\to S S_1 \\mid \\varepsilon$."
         }
       ],
+      "shortcut": "Ask: can one new grammar rule do it? Union: $S \\to S_1 \\mid S_2$. Star: $S \\to S_1S \\mid \\varepsilon$. No rule can say “both” or “not”. So A and D.\n\n- **Works when:** the operation joins whole strings, one after the other or one instead of the other.\n- **Fails when:** one partner is regular. No single rule gives $L \\cap R$, but it is always context-free.",
       "verification": "$a^nb^nc^n$ fails the pumping lemma for CFLs, confirming the intersection counterexample."
     },
     "cse-1992-a-2-xv": {
@@ -1414,6 +1415,7 @@
           "reason": "$ab \\in a^*b^*$ but $ab \\notin a^* + b^*$."
         }
       ],
+      "shortcut": "Put r = a and s = b, and try `ab` and `ba`. $r^*+s^*$ makes neither, so C and D fail. The outer star in B gives both orders, and A is a star of a star.\n\n- **Works when:** r and s are replaced by two **different** symbols.\n- **Fails when:** you choose r = s = a. Then D says $a^*a^* = a^*+a^*$, which is true, and you would tick a false identity.",
       "pitfalls": [
         "Taking (b) literally: $r^*s^* \\ne (r+s)^*$ because $ba$ is missing."
       ],
@@ -1472,7 +1474,8 @@
           "reason": "$l$ counts only the terminal rules."
         }
       ],
-      "verification": "$l = 1$: $S \\to a$ is $1 = 2(1) - 1$ step. $l = 2$: $S \\to AB \\to aB \\to ab$ is $3 = 2(2) - 1$ steps."
+      "verification": "$l = 1$: $S \\to a$ is $1 = 2(1) - 1$ step. $l = 2$: $S \\to AB \\to aB \\to ab$ is $3 = 2(2) - 1$ steps.",
+      "shortcut": "Put $l = 2$: one split and two terminals are 3 steps. Only $2l - 1$ gives 3. Mark C.\n\n- **Works when:** the options are formulas in $l$.\n- **Fails when:** you test only $l = 1$. Then $2l - 1$ and $l$ both give 1."
     },
     "cse-1992-a-2-xx": {
       "approach": "Recall which machine classes lose power when made deterministic: finite automata and Turing machines do not; pushdown automata do.",
@@ -1529,6 +1532,7 @@
           "reason": "The statement holds for (a) and (c)."
         }
       ],
+      "shortcut": "Ask what holds all the guesses at once. A state can (finite automaton), a tape can (Turing machine), one stack cannot. Mark A and C.\n\n- **Works when:** the question is only about which languages are accepted.\n- **Fails when:** it asks about size. For “the third letter from the end is a”, 4 NFA states become 8 DFA states, although the language is the same.",
       "verification": "Matches the standard hierarchy: DFA = NFA, DPDA ⊊ NPDA, DTM = NTM."
     },
     "cse-1992-a-3-i": {
@@ -3114,6 +3118,7 @@
         "value": "(i) true; (ii) true; (iii) false",
         "matchesKey": true
       },
+      "shortcut": "Use (ii) to settle (iii). The gaps between primes grow without limit, so (ii) is true. But that language is the union of the single strings $\\{0^2\\}, \\{0^3\\}, \\{0^5\\}, \\ldots$, so (iii) is false. For (i) run both deciders one after the other: true.\n\n- **Works when:** you know one language that is not regular.\n- **Fails when:** you carry (i) over to infinitely many languages. An infinite union of recursive languages can be undecidable, again by single strings.",
       "pitfalls": [
         "Generalising finite-union closure to infinite unions.",
         "In (ii) choosing $i = 0$ or $2$ — that need not give a composite length."

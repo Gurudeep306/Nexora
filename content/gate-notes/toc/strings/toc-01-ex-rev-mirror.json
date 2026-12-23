@@ -1,0 +1,6 @@
+{
+  "title": "Strings that are their own reversal",
+  "hint": "ab and ba are missing, but each is the reversal of the other.",
+  "kind": "language",
+  "reading": "mirror"
+}

@@ -1,0 +1,44 @@
+/*
+  A timed test of our own questions in a notes lesson (TimedTest.tsx). One
+  filled strip that stays in view while the clock runs; the questions under it
+  are the lesson's ordinary folded rows.
+*/
+.tt { font-family: var(--font-ui); color: var(--text-2); }
+.tt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 16px; border-radius: 12px; background: var(--surface-3); }
+.tt[data-phase='running'] .tt-head { position: sticky; top: var(--tt-top, 56px); z-index: 3; }
+:root[data-ui='ink'] .rf-prose .tt .tt-title { display: grid; flex: 1 1 200px; gap: 2px; margin: 0; font: 400 14px/20px var(--font-ui); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.tt-title:focus { outline: none; }
+.tt-title b { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); }
+.tt[data-phase='done'] .tt-title span { font-size: 16px; font-weight: 600; color: var(--text); }
+.tt-clock { font: 600 22px/28px var(--font-ui); color: var(--text); font-variant-numeric: tabular-nums; }
+.tt-clock[data-late] { color: var(--err); }
+.tt-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tt-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--surface-1); color: var(--text); font: 500 14px var(--font-ui); cursor: pointer; }
+.tt-main { background: var(--primary); color: var(--on-primary); }
+.tt :is(button, a):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .rf-prose .tt .tt-numbers { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .rf-prose .tt .tt-numbers li { margin: 0; padding: 0; }
+.tt-numbers li::before { content: none !important; }
+.tt-numbers button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: var(--surface-1); color: var(--text-2); font: 500 14px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+.tt-numbers button[data-state='answered'] { background: var(--text); color: var(--bg); font-weight: 600; }
+.tt-numbers button[data-state='right'] { background: color-mix(in srgb, var(--ok) 18%, var(--surface-1)); color: var(--ok); font-weight: 600; }
+.tt-numbers button[data-state='wrong'] { background: color-mix(in srgb, var(--err) 18%, var(--surface-1)); color: var(--err); font-weight: 600; }
+:root[data-ui='ink'] .rf-prose .tt :is(.tt-note, .tt-result p) { margin: 12px 0; font: 400 14px/21px var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .rf-prose .tt .tt-again { margin-bottom: 4px; font-weight: 600; color: var(--text); }
+:root[data-ui='ink'] .rf-prose .tt .tt-result ul { margin: 0 0 16px; padding: 0; list-style: none; }
+:root[data-ui='ink'] .rf-prose .tt .tt-result li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0; padding: 8px 0; border-top: 1px solid var(--hair); font: 400 15px/22px var(--font-ui); }
+.tt-result li::before { content: none !important; }
+.tt-result li span { font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.tt .nb-qrow { scroll-margin-top: 220px; }
+.tt .nb-qrow:first-of-type { border-top: 0; }
+:root[data-ui='ink'] .rf-prose .tt .qc-actions .qc-hint { margin: 0; }
+
+@media (max-width: 639px) {
+  .tt-head { padding: 12px; gap: 10px 14px; }
+  .tt[data-phase='running'] .tt-title span { display: none; }
+  .tt[data-phase='running'] .tt-title { flex-basis: 80px; }
+  .tt-numbers button { width: 30px; height: 30px; }
+}
+@media (pointer: coarse) {
+  .tt-btn { min-height: 44px; }
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "Building a machine whose language is the answer",
+  "hint": "Change what M does on w and watch L(N) change.",
+  "scene": "assemble",
+  "m": "halts"
+}

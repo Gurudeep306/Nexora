@@ -1,0 +1,49 @@
+{
+  "kind": "decide",
+  "title": "An LBA that goes round",
+  "scene": "run",
+  "machine": {
+    "start": "p",
+    "states": [
+      "p",
+      "q",
+      "r"
+    ],
+    "delta": {
+      "p 0": [
+        "p",
+        "0",
+        "R"
+      ],
+      "p 1": [
+        "q",
+        "1",
+        "R"
+      ],
+      "q 1": [
+        "p",
+        "1",
+        "L"
+      ],
+      "q 0": [
+        "r",
+        "0",
+        "R"
+      ]
+    }
+  },
+  "input": "0110",
+  "from": 0,
+  "cells": 4,
+  "steps": 3,
+  "watch": "configuration",
+  "start": {
+    "title": "3 states, 4 cells, input 0110",
+    "text": "The machine may use only the cells of its input."
+  },
+  "end": {
+    "title": "Seen before, after 3 steps",
+    "text": "This one repeats early. Whatever the LBA does, 192 steps are enough to find a repeat.",
+    "result": "It loops, so 0110 is not accepted."
+  }
+}

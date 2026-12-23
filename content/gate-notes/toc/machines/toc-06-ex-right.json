@@ -1,0 +1,25 @@
+{
+  "kind": "grammar",
+  "view": "order",
+  "title": "The recursion pulls to its side",
+  "hint": "Switch the grammar and compare the trees.",
+  "max": 7,
+  "tries": [
+    "9-5-2",
+    "8-4-2-1"
+  ],
+  "grammars": [
+    {
+      "name": "E on the right",
+      "rules": [
+        "E → d-E | d"
+      ]
+    },
+    {
+      "name": "E on the left",
+      "rules": [
+        "E → E-d | d"
+      ]
+    }
+  ]
+}

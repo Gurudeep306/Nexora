@@ -1,0 +1,100 @@
+{
+ "kind": "product",
+ "title": "Four pairs of eight",
+ "hint": "Press And: no ring at all.",
+ "op": "and",
+ "machines": [
+  {
+   "name": "Ring of 2",
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "start": "0",
+    "accept": [
+     "0"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1"
+     },
+     "1": {
+      "a": "0"
+     }
+    }
+   }
+  },
+  {
+   "name": "Ring of 4",
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "start": "0",
+    "accept": [
+     "3"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     },
+     {
+      "id": "3",
+      "at": [
+       1.3,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1"
+     },
+     "1": {
+      "a": "2"
+     },
+     "2": {
+      "a": "3"
+     },
+     "3": {
+      "a": "0"
+     }
+    }
+   }
+  }
+ ]
+}

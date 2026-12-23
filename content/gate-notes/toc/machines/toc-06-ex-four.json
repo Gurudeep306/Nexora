@@ -1,0 +1,21 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "The first block that runs out decides",
+  "hint": "Try more d’s than a’s, then more a’s than d’s.",
+  "rules": [
+    "S → aSd | X | Y",
+    "X → bXd | Z",
+    "Y → aYc | Z",
+    "Z → bZc | ε"
+  ],
+  "means": {
+    "S → X": "No a’s left: the b’s pay for the other d’s.",
+    "S → Y": "No d’s left: the a’s pay for c’s."
+  },
+  "tries": [
+    "abbcdd",
+    "aabccd",
+    "abcc"
+  ]
+}
