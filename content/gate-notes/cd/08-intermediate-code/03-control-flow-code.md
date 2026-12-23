@@ -530,4 +530,4 @@ Lines 100 to 104, and the next list is {103}. It is filled with 105 when the nex
 - `or` fills the false list of its first part, `and` the true list, `not` swaps the two.
 :::
 
-Next: giving every value its own name, which makes the code easy to improve.
+Next: [giving every value its own name](lesson:ssa), which makes the code easy to improve.

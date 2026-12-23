@@ -62,7 +62,7 @@ operator order (`grammars.md`), regular expressions (`regex-figures.md`), stacks
 ## What the build refuses
 
 `npm run notes:build` runs the figure on everything it offers and refuses: a picture wider than a phone's folded example
-(238 px, scaled by at most 9%), a step without a reason, a title over 60 or a reason over 260 characters, more than 40
+(238 px, scaled by at most 9%), a word cut to "e…" (use `fitted` in place of `dense`), a step without a reason, a title over 60 or a reason over 260 characters, more than 40
 steps, a task that refuses its own answer or accepts a second one. `tests/compiler-figures.test.js` also checks every
 move: no box through a box, no arrow through a box.
 

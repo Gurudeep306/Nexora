@@ -5,7 +5,7 @@
   fit a phone, a step without a reason, or a task whose own answer is wrong.
 */
 import { wiresOf, routeWires, tagRect, tagSpots } from '../choreo.ts'
-import { layoutRun, measureFrames, union } from '../layout.ts'
+import { layoutRun, measureFrames, textWidth, union } from '../layout.ts'
 import type { Lesson } from '../model.ts'
 import { layoutRecords } from './records/layout.ts'
 import { isRecords } from './records/picture.ts'
@@ -52,6 +52,21 @@ export function widthOf(l: Lesson, width: number): number {
   ).w
 }
 
+/** Texts the stage would cut to "e…": too long for their box even at 11 px. The array option `fitted` gives each word its own width. */
+export function cutTexts(l: Lesson, width: number): string[] {
+  const lays = layoutRun(l.frames, measureFrames(l.frames), width - 4, { foresight: true })
+  const out = new Set<string>()
+  l.frames.forEach((f, i) => {
+    for (const p of Object.values(lays[i].blocks)) {
+      const b = f.blocks[p.id]
+      if (!b || p.wrap || b.fields.length !== 1 || !['cell', 'circle'].includes(b.shape)) continue
+      const text = String(b.fields[0].value ?? '')
+      if (textWidth(text, 11) > p.w - 11) out.add(text)
+    }
+  })
+  return [...out]
+}
+
 export function lessonProblems(l: Lesson): string[] {
   const out: string[] = []
   if (l.frames.length > STEPS) out.push(`${l.frames.length} steps; at most ${STEPS}`)
@@ -63,6 +78,7 @@ export function lessonProblems(l: Lesson): string[] {
   for (const w of [PHONE, 640]) {
     const need = isRecords(l) ? layoutRecords(l.pictures, w).need : Math.round(widthOf(l, w))
     if (need > w * SCALE) out.push(`the picture is ${need} px wide on a ${w} px stage; at most ${Math.round(w * SCALE)}`)
+    if (!isRecords(l)) for (const t of cutTexts(l, w)) out.push(`“${t}” is cut short on a ${w} px stage`)
   }
   return out
 }

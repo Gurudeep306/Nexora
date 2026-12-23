@@ -4,7 +4,7 @@ subject: cd
 chapter: intermediate-code
 title: Syntax trees and postfix
 order: 1
-prerequisites: []
+prerequisites: [precedence]
 pyq_topics: [cd/icg, cd/sdt]
 est_minutes: 35
 difficulty: core
@@ -478,4 +478,4 @@ form, and no bracket is needed to tell them apart. The strength of the operators
 - Working it out: the top of the stack is the **second** operand.
 :::
 
-Next: the same trees written as lines with one operator each, called three-address code.
+Next: the same trees written as lines with one operator each, called [three-address code](lesson:three-address-code).

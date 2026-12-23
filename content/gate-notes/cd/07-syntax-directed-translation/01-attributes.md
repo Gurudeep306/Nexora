@@ -4,7 +4,7 @@ subject: cd
 chapter: syntax-directed-translation
 title: Attributes on a parse tree
 order: 1
-prerequisites: []
+prerequisites: [shift-reduce]
 pyq_topics: [cd/sdt]
 est_minutes: 50
 difficulty: core

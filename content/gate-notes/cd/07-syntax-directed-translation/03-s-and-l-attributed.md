@@ -45,8 +45,8 @@ inherited, so look where the value comes from.
 :::machine{#fig-classes spec="cd-07-classes" depth="quick"}
 :::
 
-**Rule:** one inherited attribute and it is not S-attributed. One child that needs a later brother, itself or the
-parent's synthesized attribute, and it is not L-attributed.
+**Rule:** one inherited attribute and it is not S-attributed. One child that needs a later brother, the parent's
+synthesized attribute or its own result, and it is not L-attributed.
 
 ::::example{#ex-judge level="medium" title="Judge three assignments" depth="quick"}
 `A → B C D { C.i = B.s; B.i = A.i; A.s = D.s + C.i }`. Which class?

@@ -4,7 +4,7 @@ subject: cd
 chapter: lr-parsers
 title: "Which parsers accept this grammar?"
 order: 3
-prerequisites: [clr-lalr]
+prerequisites: [clr-lalr, is-it-ll1]
 pyq_topics: [cd/parsing]
 est_minutes: 45
 difficulty: advanced

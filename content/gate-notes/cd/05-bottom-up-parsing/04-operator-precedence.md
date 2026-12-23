@@ -4,7 +4,7 @@ subject: cd
 chapter: bottom-up-parsing
 title: Operator precedence parsing
 order: 4
-prerequisites: [shift-reduce]
+prerequisites: [shift-reduce, precedence]
 pyq_topics: [cd/parsing]
 est_minutes: 25
 difficulty: core
@@ -373,4 +373,4 @@ A small grammar with a power operator. Decide for each pair.
 - Two relations in one cell: not an operator precedence grammar.
 :::
 
-Next chapter: SLR(1), LALR(1) and CLR(1) parsers, which remove most LR(0) conflicts by looking at the next token.
+Next: [SLR(1)](lesson:slr), which removes most LR(0) conflicts by looking at the next token.

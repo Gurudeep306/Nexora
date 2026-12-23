@@ -4,7 +4,7 @@ subject: cd
 chapter: bottom-up-parsing
 title: Shift, reduce and the handle
 order: 1
-prerequisites: []
+prerequisites: [ambiguity]
 pyq_topics: [cd/parsing]
 est_minutes: 30
 difficulty: core

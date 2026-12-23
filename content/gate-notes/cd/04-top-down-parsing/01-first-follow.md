@@ -4,7 +4,7 @@ subject: cd
 chapter: top-down-parsing
 title: FIRST and FOLLOW
 order: 1
-prerequisites: []
+prerequisites: [grammar-repair]
 pyq_topics: [cd/parsing]
 est_minutes: 40
 difficulty: core

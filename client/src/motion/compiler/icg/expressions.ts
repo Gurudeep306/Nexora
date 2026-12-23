@@ -35,7 +35,7 @@ export function form(text: string, kind: string): Lesson {
   } else if (kind === 'postfix') {
     const out = postfix(root)
     const a = m.array('postfix', out.map(word), { title: 'Postfix', index: false })
-    a.s.dense = true
+    a.s.fitted = true
     m.step('Operands first, then the operator', 'No brackets and no rules of strength are needed: the place of each operator says what it works on.')
     const first = out.findIndex((x) => x in USUAL || x === 'uminus' || x === 'not')
     if (first > 0) {

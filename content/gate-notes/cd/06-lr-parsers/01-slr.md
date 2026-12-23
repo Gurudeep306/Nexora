@@ -4,7 +4,7 @@ subject: cd
 chapter: lr-parsers
 title: "SLR(1): reduce only on FOLLOW"
 order: 1
-prerequisites: []
+prerequisites: [lr0-conflicts, first-follow]
 pyq_topics: [cd/parsing]
 est_minutes: 30
 difficulty: core
