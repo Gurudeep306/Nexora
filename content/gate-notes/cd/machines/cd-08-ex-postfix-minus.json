@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/postfix",
+ "title": "A unary minus in postfix",
+ "hint": "The unary minus waits like any operator, but it takes one operand.",
+ "data": {
+  "tries": [
+   "a * - b",
+   "- a + b",
+   "- (a + b)"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/evaluate",
+ "title": "Work out a postfix form",
+ "hint": "The top of the stack is the second operand.",
+ "data": {
+  "tries": [
+   "8 3 2 * -",
+   "7 2 - 3 -",
+   "2 3 2 ^ ^"
+  ]
+ }
+}

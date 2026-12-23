@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "code/tables",
+ "title": "Three tables for one program",
+ "hint": "Two lines change places at the end. Which tables survive it?",
+ "data": {
+  "tries": [
+   "(a + b) - c * d",
+   "a * b + a * b"
+  ],
+  "swap": [
+   0,
+   1
+  ],
+  "form": "triples"
+ }
+}

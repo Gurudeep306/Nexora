@@ -1,0 +1,26 @@
+{
+ "kind": "compiler",
+ "view": "code/ssa",
+ "title": "Every write is a new name",
+ "hint": "Read the right side first, then make the new name.",
+ "data": {
+  "programs": [
+   {
+    "name": "four lines",
+    "lines": [
+     "x = a + b",
+     "y = x * c",
+     "x = y - a",
+     "y = x + y"
+    ]
+   },
+   {
+    "name": "reads itself",
+    "lines": [
+     "s = s + a",
+     "s = s * s"
+    ]
+   }
+  ]
+ }
+}

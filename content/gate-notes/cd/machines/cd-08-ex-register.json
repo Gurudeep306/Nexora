@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/register",
+ "title": "One register",
+ "hint": "Three lines for each operator, two for the assignment.",
+ "data": {
+  "tries": [
+   "x = a + (b + c)",
+   "x = a + b + c"
+  ],
+  "keep": true
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "compiler",
+ "view": "code/ssa",
+ "title": "A line that reads what it writes",
+ "hint": "The right side takes the old version, the left side a new one.",
+ "data": {
+  "programs": [
+   {
+    "name": "counter",
+    "lines": [
+     "i = i + 1",
+     "i = i + 1"
+    ]
+   },
+   {
+    "name": "swap",
+    "lines": [
+     "t = a",
+     "a = b",
+     "b = t"
+    ]
+   }
+  ]
+ }
+}

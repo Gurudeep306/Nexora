@@ -1,0 +1,15 @@
+{
+ "kind": "compiler",
+ "view": "code/place",
+ "title": "Skip rows, then skip columns",
+ "hint": "Move the element and change how the array is stored.",
+ "data": {
+  "rows": 3,
+  "cols": 4,
+  "bytes": 4,
+  "at": [
+   2,
+   1
+  ]
+ }
+}

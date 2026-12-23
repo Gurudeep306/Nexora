@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/walk",
+ "title": "Postfix and prefix from one tree",
+ "hint": "Change the order: the operands stay, the operators move.",
+ "data": {
+  "tries": [
+   "a * b - c / d",
+   "a - (b + c)"
+  ],
+  "order": "prefix"
+ }
+}

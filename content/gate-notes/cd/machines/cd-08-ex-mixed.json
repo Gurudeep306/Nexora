@@ -1,0 +1,15 @@
+{
+ "kind": "compiler",
+ "view": "code/condition",
+ "title": "Arithmetic, then comparison, then logic",
+ "hint": "Every operator gives one line.",
+ "data": {
+  "tries": [
+   "a + b > c and d < e"
+  ],
+  "values": [
+   "a=1 b=2 c=2 d=5 e=3"
+  ],
+  "mode": "full"
+ }
+}

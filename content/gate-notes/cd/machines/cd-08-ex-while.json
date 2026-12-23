@@ -1,0 +1,29 @@
+{
+ "kind": "compiler",
+ "view": "code/statement",
+ "title": "Write it, then run it",
+ "hint": "Switch to Run it and watch the jumps.",
+ "data": {
+  "programs": [
+   {
+    "name": "while",
+    "lines": [
+     "while (i < n) {",
+     "  s = s + i;",
+     "  i = i + 1;",
+     "}"
+    ]
+   },
+   {
+    "name": "if in while",
+    "lines": [
+     "while (a > b) {",
+     "  if (a > c) a = a - c;",
+     "  else a = a - 1;",
+     "}"
+    ]
+   }
+  ],
+  "values": "i=1 n=3 s=0 a=5 b=1 c=3"
+ }
+}

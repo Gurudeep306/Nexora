@@ -1,0 +1,18 @@
+{
+ "kind": "compiler",
+ "view": "code/ssa",
+ "title": "A value nobody reads",
+ "hint": "One name on the left never appears on a right side.",
+ "data": {
+  "programs": [
+   {
+    "name": "block",
+    "lines": [
+     "x = a + b",
+     "x = c * d",
+     "y = x + a"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "code/place",
+ "title": "The same element by columns",
+ "hint": "By columns, the row length is not used.",
+ "data": {
+  "rows": 3,
+  "cols": 4,
+  "bytes": 2,
+  "base": 100,
+  "at": [
+   1,
+   2
+  ],
+  "order": "column"
+ }
+}

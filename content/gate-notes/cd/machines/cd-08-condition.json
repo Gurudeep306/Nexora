@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "code/condition",
+ "title": "Every part, or stop early",
+ "hint": "Compare how many comparisons run in the two ways.",
+ "data": {
+  "tries": [
+   "a < b or c < d and e < f",
+   "a < b and c < d"
+  ],
+  "values": [
+   "a=1 b=2 c=5 d=3 e=1 f=4",
+   "a=3 b=2 c=1 d=3 e=1 f=4"
+  ],
+  "mode": "full"
+ }
+}

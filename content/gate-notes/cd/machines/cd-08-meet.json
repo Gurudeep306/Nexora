@@ -1,0 +1,16 @@
+{
+ "kind": "compiler",
+ "view": "code/meet",
+ "title": "φ takes the edge that was used",
+ "hint": "Change the way of the test.",
+ "data": {
+  "test": "if a > b",
+  "yes": "m1 = a",
+  "no": "m2 = b",
+  "phi": "m3 = φ",
+  "from": [
+   "m1",
+   "m2"
+  ]
+ }
+}

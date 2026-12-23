@@ -1,0 +1,39 @@
+{
+ "kind": "compiler",
+ "view": "code/postfix",
+ "title": "Plus is stronger than times here",
+ "hint": "In this language + binds tighter than *, and * tighter than -.",
+ "data": {
+  "tries": [
+   "a * b + c",
+   "a - b * c + d"
+  ],
+  "strength": [
+   [
+    [
+     "^"
+    ],
+    "R"
+   ],
+   [
+    [
+     "+"
+    ],
+    "L"
+   ],
+   [
+    [
+     "*",
+     "/"
+    ],
+    "L"
+   ],
+   [
+    [
+     "-"
+    ],
+    "L"
+   ]
+  ]
+ }
+}

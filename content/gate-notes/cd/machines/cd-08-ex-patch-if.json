@@ -1,0 +1,12 @@
+{
+ "kind": "compiler",
+ "view": "code/backpatch",
+ "title": "The body gives true its place",
+ "hint": "The false list waits until the statement is over.",
+ "data": {
+  "tries": [
+   "a < b and c < d"
+  ],
+  "use": "if"
+ }
+}

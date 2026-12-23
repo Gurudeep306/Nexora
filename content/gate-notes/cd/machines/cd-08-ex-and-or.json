@@ -1,0 +1,23 @@
+{
+ "kind": "compiler",
+ "view": "code/statement",
+ "title": "Tests with and, or",
+ "hint": "Each comparison is one jump.",
+ "data": {
+  "programs": [
+   {
+    "name": "and",
+    "lines": [
+     "if (a < b and c < d) x = 1;"
+    ]
+   },
+   {
+    "name": "or",
+    "lines": [
+     "if (a < b or c < d) x = 1;"
+    ]
+   }
+  ],
+  "values": "a=1 b=2 c=4 d=3 x=0"
+ }
+}

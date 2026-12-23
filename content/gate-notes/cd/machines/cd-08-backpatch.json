@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "code/backpatch",
+ "title": "Blanks that are filled later",
+ "hint": "Each list holds the lines that still need the same target.",
+ "data": {
+  "tries": [
+   "a < b or c < d and e < f",
+   "a < b and c < d",
+   "not a < b"
+  ],
+  "use": "alone"
+ }
+}

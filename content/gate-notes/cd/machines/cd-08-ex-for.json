@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "code/statement",
+ "title": "A for loop, unfolded",
+ "hint": "Find the step of the loop in the code: it stands after the body.",
+ "data": {
+  "programs": [
+   {
+    "name": "for",
+    "lines": [
+     "for (i = 0; i < n; i = i + 1)",
+     "  s = s + i;"
+    ]
+   }
+  ],
+  "values": "n=2 s=0",
+  "mode": "write"
+ }
+}

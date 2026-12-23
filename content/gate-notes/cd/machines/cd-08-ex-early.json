@@ -1,0 +1,16 @@
+{
+ "kind": "compiler",
+ "view": "code/condition",
+ "title": "The first part decides",
+ "hint": "Change the values so that every comparison is needed.",
+ "data": {
+  "tries": [
+   "a < b and c < d and e < f"
+  ],
+  "values": [
+   "a=2 b=1 c=1 d=2 e=1 f=2",
+   "a=1 b=2 c=1 d=2 e=1 f=2"
+  ],
+  "mode": "short"
+ }
+}
