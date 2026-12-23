@@ -21,7 +21,7 @@ export function DecideFigure({ spec }: { spec: DecideSpec }) {
 function Shown({ title, hint, first }: { title: string; hint?: string; first: Scene }) {
   const [scene, setScene] = useState(first)
   const [pick, setPick] = useState(0)
-  // Nothing plays before the student has asked for a case.
+  // The student asked for this case: it plays at once, even where figures do not start by themselves (../inView.ts).
   const [asked, setAsked] = useState(false)
   const frames = useMemo(() => framesOf(scene, pick), [scene, pick])
   const lesson = useMemo(() => asLesson(title, frames), [title, frames])

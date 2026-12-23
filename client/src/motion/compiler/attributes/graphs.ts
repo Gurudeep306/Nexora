@@ -69,7 +69,8 @@ export function classLesson(lines: string[]): Lesson {
   for (const j of judged)
     if (s.prods.indexOf(j.prod) === on && j.stmt.k === 'set')
       for (const r of stmtRefs(j.stmt)) {
-        const [a, b]: string[] = [r.who, j.stmt.to.who]
+        const a: string = r.who
+        const b: string = j.stmt.to.who
         const link: string = `${a}>${b}`
         if (a !== b && m.links[link]?.tone !== 'error') m.link(link, `p${on}:${a}`, `p${on}:${b}`, { tone: j.bad?.ref === r || (j.bad && j.bad.ref.who === a) ? 'error' : 'base' })
       }

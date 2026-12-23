@@ -283,6 +283,13 @@ from a range, since test files run in parallel and a clash fails the run.
   `docs/ui-changes.md` has the full rules, the old-URL redirects and how the
   redesign was checked (axe with 0 violations, keyboard, responsiveness).
 - Animations explain an idea. They are never decoration only.
+- **An animation runs by itself when it comes on screen (owner, 2026-12-23).** At 1×, or the
+  speed the reader picked. One rule for every player, `client/src/motion/inView.ts`: start when
+  enough of the drawing shows, wait while off screen, play again on coming back, stay put once
+  the reader uses the controls, never under reduced motion or "Pause all figures". `Figure`
+  does it already, so a new figure kind needs nothing extra; a new player must use `useInView`.
+  A playing figure never moves the page under it: a drawing that grows keeps its room with
+  `motion/Room.tsx`. Check with `node scripts/site/autoplay.cjs`.
 - **The dry run** (Solve → Dry run; `docs/ui/dry-run.md`) draws the student's
   own program step by step. Variables are boxes on the stage (Nexora Motion's
   `scope` kind), each step's line is worked out by the expression lens
