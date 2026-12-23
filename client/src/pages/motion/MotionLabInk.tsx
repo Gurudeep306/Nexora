@@ -54,6 +54,8 @@ const KIND_NOTES: Record<string, string> = {
   grid: 'Square cells with shared faint lines; walls in line ink; a path is a 2px ink line through the centres.',
   timeline: 'Gantt bars abut with square corners and the name inside; the running bar is ink; a 1px "now" line.',
   circuit: 'ANSI distinctive shapes; a wire carrying 1 is 2px ink, 0 is faint; values in mono 10 at the pins.',
+  space: 'Distance across, time down, both to scale. A frame is a slanted band (height Tt, slope Tp), hatched where two collide; a step moves the clock line. Guide: docs/ui/space-and-ring.md.',
+  ring: 'Stations around one cable; a frame is an arc whose length is its share of the ring; bit ticks show the ring latency.',
   axis: 'A 1px axis, ticks in mono 11, marks 1.5px; intervals as wash with open or closed ends.',
   venn: '1.25px outlines; regions shaded by wash steps with labels, never hues.',
   sequence: 'Participants as text headers over a hairline; lifelines dotted; the message being sent is drawn in ink, arrived ones settle to line ink.',
