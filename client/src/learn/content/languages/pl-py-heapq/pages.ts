@@ -87,12 +87,13 @@ const priority: Page = {
       tests: [
         { input: 'add 2 ravi\nadd 1 asha\nadd 2 kabir\nnext\nnext\nnext\n', output: 'asha\nravi\nkabir\n' },
         { input: 'next\nadd 3 zoya\nadd 3 anil\nnext\nnext\n', output: 'nobody\nzoya\nanil\n' },
-        { input: 'add 5 a\nnext\nadd 9 b\nadd 1 c\nnext\n', output: 'a\nc\n' },
+        { input: 'add 5 a\nnext\nadd 10 b\nadd 9 c\nnext\n', output: 'a\nc\n' },
       ],
       hints: ['Push `(p, number, name)`, with p as an int.', 'The number grows by one with each person: `itertools.count()` or a variable.', '`p, number, name = heapq.heappop(heap)`, but only if the heap is not empty.'],
       slips: [
         { id: 'by-name', out: ['asha\nkabir\nravi\n', 'nobody\nanil\nzoya\n', 'a\nc\n'], say: 'Among equals, the alphabet decided. Put something between priority and name.' },
         { id: 'least', out: ['ravi\nkabir\nasha\n', 'nobody\nzoya\nanil\n', 'a\nb\n'], say: 'The least urgent goes in first. A smaller number should come out earlier.' },
+        { id: 'as-text', out: ['asha\nravi\nkabir\n', 'nobody\nzoya\nanil\n', 'a\nb\n'], say: '10 went in before 9. As texts, "10" is smaller than "9". Turn the priority into a number.' },
       ],
     },
     { t: 'check', ids: ['hp-pr-order', 'hp-pr-why', 'hp-pr-change'] },

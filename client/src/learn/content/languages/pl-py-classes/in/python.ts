@@ -52,7 +52,7 @@ class Card:
 
 c = Card()
 print(c._owner)      # @look
-print(c.__pin)       # @fail
+print(hasattr(c, "__pin")) # @fail
 print(c._Card__pin)  # @still
 `,
   },
@@ -302,7 +302,7 @@ print(asha.age)
       idiom: 'Many write `_numbers = itertools.count(1)` in the class and `next(self._numbers)` in `__init__`.',
     },
     clock: {
-      starter: 'class Time:\n    def __init__(self, h, m):\n        self.h = h\n        self.m = m\n\n    @classmethod\n    def from_text(cls, text):\n        return cls(0, 0)  # your code here\n\n    def plus(self, minutes):\n        return self  # your code here\n\n    def text(self):\n        return f"{self.h}:{self.m}"\n\nstart, minutes = input().split()\nt = Time.from_text(start)\nprint(t.text(), t.plus(int(minutes)).text())\n',
+      starter: 'class Time:\n    def __init__(self, h, m):\n        self.h = h\n        self.m = m\n\n    @classmethod\n    def from_text(cls, text):\n        return cls(0, 0)  # your code here\n\n    def plus(self, minutes):\n        return self  # your code here\n\n    def text(self):\n        return f"{self.h}:{self.m}"\n\nstart, minutes = input().split()\nt = Time.from_text(start)\nlater = t.plus(int(minutes))\nprint(t.text(), later.text())\n',
       idiom: 'plus gives a new object and leaves the old one alone, as texts, numbers and dates do.',
     },
     lock: {

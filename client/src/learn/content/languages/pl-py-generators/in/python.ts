@@ -12,8 +12,10 @@ def down(n):
         n -= 1       # @wake
 
 g = down({=n})       # @make
-x = next(g)          # @first,wake
-# … until it is over   @end
+while True:
+    x = next(g)      # @first,wake
+    print(x)         # @yield
+# StopIteration ends it   @end
 `,
     'pl-py-gen-once': prog`
 a = [{=a}]

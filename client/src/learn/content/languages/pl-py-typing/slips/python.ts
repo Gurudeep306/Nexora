@@ -11,6 +11,7 @@ const slips: PackSlips = {
   longest: {
     last: swap(s.longest, ['max(fits,', 'max(reversed(fits),']),
     below: swap(s.longest, ['len(w) <= limit', 'len(w) < limit']),
+    'nothing-fits': swap(s.longest, [', default=None', '']),
   },
   group: {
     'only-last': swap(s.group, ['groups.setdefault(key(x), []).append(x)', 'groups[key(x)] = [x]']),

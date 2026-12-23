@@ -28,9 +28,9 @@ class Film:
 
 a = Film()               # @one
 b = a                    # @two
-# first {=o}, then the other
-first = None             # @less
-second = None            # @zero
+{=o} = None                 # @less
+# now the other one, too
+a = b = None             # @zero
 # just let go   @after
 `,
     'pl-py-obj-ring': prog`

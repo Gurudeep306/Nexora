@@ -1,15 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { whole, wholes } from '../own'
 
 /*
  * heapq and bisect: a list that keeps its smallest in front, tasks that leave
  * by priority, halving a sorted list, and a number that finds its drawer.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const list = (v: unknown, d: number[], max: number) => (Array.isArray(v) && v.length ? (v as number[]).slice(0, max) : d)
 
 /* ───────────── Pushing into a heap ───────────── */
 
@@ -34,8 +31,8 @@ export const push: Algorithm = {
   random: () => ({ a: rarr(rint(3, 6), 1, 60).join(' '), x: String(rint(1, 60)) }),
   code: {},
   run: (inp) => {
-    const h = heapOf(list(inp.a, [3, 7, 5], 6))
-    const x = num(inp.x, 2, 0, 99)
+    const h = heapOf(wholes(inp.a, 1, 6))
+    const x = whole(inp.x, 0, 99)
     return trace((t) => {
       const T = t.tree('t', { binary: true })
       const id = h.map((v) => T.node(v))
@@ -87,7 +84,7 @@ export const tasks: Algorithm = {
   random: () => ({ p: Array.from({ length: 4 }, () => rint(1, 3)).join(' ') }),
   code: {},
   run: (inp) => {
-    const p = list(inp.p, [2, 1, 3, 1], 4).map((x) => num(x, 1, 0, 9))
+    const p = wholes(inp.p, 4, 4, 0, 9)
     const all = p.map((x, i) => ({ x, i, name: TASKS[i] }))
     const order = [...all].sort((a, b) => a.x - b.x || a.i - b.i)
     return trace((t) => {
@@ -133,8 +130,9 @@ export const halve: Algorithm = {
   },
   code: {},
   run: (inp) => {
-    const a = [...list(inp.a, [10, 20, 20, 30, 40, 50, 70], 8)].sort((p, q) => p - q)
-    const x = num(inp.x, 20, 0, 99)
+    const a = wholes(inp.a, 1, 8)
+    if (a.some((v, i) => i && a[i - 1] > v)) throw new Error('Halving needs a sorted list. Type the smallest first.')
+    const x = whole(inp.x, 0, 99)
     const n = a.length
     const ans = a.filter((v) => v < x).length
     return trace((t) => {
@@ -177,7 +175,7 @@ export const drawers: Algorithm = {
   random: () => ({ m: [rint(20, 99), [40, 60, 75, 90][rint(0, 3)], rint(20, 99)].join(' ') }),
   code: {},
   run: (inp) => {
-    const ms = list(inp.m, [72, 60, 95], 4).map((x) => num(x, 50, 0, 100))
+    const ms = wholes(inp.m, 1, 4, 0, 100)
     const cuts = [40, 60, 75, 90]
     const names = ['F', 'D', 'C', 'B', 'A']
     return trace((t) => {

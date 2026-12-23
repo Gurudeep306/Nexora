@@ -61,7 +61,8 @@ class Time:
 
 start, minutes = input().split()
 t = Time.from_text(start)
-print(t.text(), t.plus(int(minutes)).text())
+later = t.plus(int(minutes))
+print(t.text(), later.text())
 `,
   lock: prog`
 class Lock:

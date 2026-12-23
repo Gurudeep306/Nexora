@@ -217,6 +217,7 @@ const dates: Page = {
       slips: [
         { id: 'backwards', out: ['-45 Saturday\n', '-2 Wednesday\n'], say: 'Minus days: you took the later one away from the earlier one.' },
         { id: 'todays-day', out: ['45 Wednesday\n', '2 Monday\n'], say: 'The days are right. The weekday is that of today, not of the exam.' },
+        { id: 'month-first', out: [{ stops: 'ValueError' }, { stops: 'ValueError' }], say: 'The date does not fit your pattern. The day comes first here, then the month: compare %d and %m.' },
       ],
     },
     { t: 'check', ids: ['tx-da-codes', 'tx-da-week', 'tx-da-change'] },

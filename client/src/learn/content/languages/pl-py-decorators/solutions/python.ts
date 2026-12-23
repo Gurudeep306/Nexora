@@ -23,6 +23,7 @@ for name in input().split():
         f()
     else:
         print("unknown")
+hello()
 `,
   cache: prog`
 from functools import wraps

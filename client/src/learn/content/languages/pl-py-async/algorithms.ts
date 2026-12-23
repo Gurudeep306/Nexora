@@ -1,18 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, whole, wholes } from '../own'
 
 /*
  * Doing several things at once: one worker that never waits, three waits that
  * overlap, two threads that lose a step, and why sums need processes.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const nums = (v: unknown, d: number[], n: number, lo: number, hi: number) => {
-  const a = (Array.isArray(v) ? (v as number[]) : []).map((x) => num(x, 1, lo, hi)).slice(0, n)
-  return a.length === n ? a : d
-}
 
 /* ───────────── The event loop ───────────── */
 
@@ -28,9 +22,9 @@ export const loop: Algorithm = {
   random: () => ({ a: String(rint(3, 5)), b: String(rint(1, 2)) }),
   code: {},
   run: (inp) => {
-    const a = num(inp.a, 3, 1, 5)
-    let b = num(inp.b, 1, 1, 5)
-    if (a === b) b = a === 1 ? 2 : a - 1
+    const a = whole(inp.a, 1, 5)
+    const b = whole(inp.b, 1, 5)
+    if (a === b) throw new Error('Type two different times, so that one is ready first.')
     const n = ['tea', 'toast']
     const d = [a, b]
     const first = a < b ? 0 : 1
@@ -85,7 +79,7 @@ export const gather: Algorithm = {
   random: () => ({ d: [[1, 2, 2], [2, 2, 1], [1, 1, 3], [3, 1, 1], [2, 1, 2]][rint(0, 4)].join(' ') }),
   code: {},
   run: (inp) => {
-    const d = nums(inp.d, [1, 1, 3], 3, 1, 3)
+    const d = wholes(inp.d, 3, 3, 1, 3)
     const sum = d[0] + d[1] + d[2]
     const max = Math.max(...d)
     return trace((t) => {
@@ -102,7 +96,6 @@ export const gather: Algorithm = {
         at += x
         t.step('one', i ? `${'ABC'[i]} starts only now, and waits until second ${at}.` : `A first. Everybody else waits for it.`)
       })
-      t.print(`${sum} s`)
       t.ask({ q: 'All three with gather. How long?', answer: `${max} s`, wrong: [...new Set([sum, d[0] === max ? sum - 1 : d[0]])].filter((x) => x !== max).map((x) => `${x} s`), why: 'All of them wait at the same time. The longest one decides.' })
       G.clear()
       d.forEach((x, i) => {
@@ -111,7 +104,6 @@ export const gather: Algorithm = {
           if (c < x) G.role(i, c, 'done')
         }
       })
-      t.print(`${max} s`)
       t.step('all', `gather starts all at once. After ${max} s all is there.`)
       t.step('after', `${sum} s became ${max} s. With a hundred it matters far more.`)
     })
@@ -132,8 +124,8 @@ export const race: Algorithm = {
   random: () => ({ n: String(rint(0, 50)), l: ['yes', 'no'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
-    const n = num(inp.n, 5, 0, 99)
-    const lock = /^\s*y/i.test(String(inp.l ?? ''))
+    const n = whole(inp.n, 0, 99)
+    const lock = oneOf(inp.l, ['yes', 'no']) === 'yes'
     return trace((t) => {
       const G = t.grid('g', [['', ''], ['', ''], [n, '']], { rowLabels: ['thread 1', 'thread 2', 'n'], colLabels: ['value', 'does'] })
       const act = (r: number, read: string | null, does: string, other?: string) => {
@@ -193,7 +185,7 @@ export const gil: Algorithm = {
   random: () => ({ w: ['sums', 'waiting'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
-    const io = /^\s*w/i.test(String(inp.w ?? ''))
+    const io = oneOf(inp.w, ['sums', 'waiting']) === 'waiting'
     return trace((t) => {
       const W = 4
       const G = t.grid('g', [Array(W).fill(''), Array(W).fill('')] as string[][], { rowLabels: ['T1', 'T2'], colLabels: ['1', '2', '3', '4'], label: 'seconds' })
@@ -209,8 +201,7 @@ export const gil: Algorithm = {
           t.step('io', c ? 'After 2 s both have their answer.' : 'Both have sent their question and given the key away. They wait side by side.')
         }
         G.clear()
-        t.print('2 s')
-        t.step('after', 'For waiting, threads help. So does async.')
+        t.step('after', '2 s in all, not 4. For waiting, threads help. So does async.')
       } else {
         t.ask({ q: 'The computer has 8 cores. How long do both take?', answer: '4 s', wrong: ['2 s'], why: 'Only the thread with the key runs Python code. They take turns.' })
         for (let c = 0; c < W; c++) {
@@ -222,8 +213,7 @@ export const gil: Algorithm = {
           t.step('cpu', c ? `The key changes hands. Now thread ${(c % 2) + 1} does its sums.` : 'Thread 1 has the key. Thread 2 stands still, though cores are free.')
         }
         G.clear()
-        t.print('4 s')
-        t.step('after', 'No gain at all. Two processes have a key each, and need 2 s.')
+        t.step('after', '4 s in all, so no gain. Two processes have a key each, and need 2 s.')
       }
     })
   },

@@ -1,15 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, typed, whole } from '../own'
 
 /*
  * Decorators: a name that points to a wrapper, arguments that travel through it,
  * the extra call with parameters, and two of them on one function.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const word = (v: unknown, d: string) => String(v ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || d
+const word = (v: unknown) => typed(v, /^[a-z]{1,6}$/i, 'Type a word of 1 to 6 English letters.')
 
 /* ───────────── The name moves ───────────── */
 
@@ -22,7 +21,7 @@ export const wrap: Algorithm = {
   random: () => ({ w: ['hi', 'namo', 'hey'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const w = word(inp.w, 'hi')
+    const w = word(inp.w)
     return trace((t) => {
       const S = t.calls('s')
       S.push('main')
@@ -66,8 +65,8 @@ export const args: Algorithm = {
   random: () => ({ a: String(rint(1, 20) * 5), n: String(rint(1, 9)) }),
   code: {},
   run: (inp) => {
-    const a = num(inp.a, 20, 0, 999)
-    const n = num(inp.n, 3, 0, 99)
+    const a = whole(inp.a, 0, 999)
+    const n = whole(inp.n, 0, 99)
     return trace((t) => {
       const S = t.calls('s')
       t.step('start', 'The wrapper cannot know which arguments will come.')
@@ -105,7 +104,7 @@ export const params: Algorithm = {
   random: () => ({ k: String(rint(2, 4)) }),
   code: {},
   run: (inp) => {
-    const k = num(inp.k, 3, 1, 4)
+    const k = whole(inp.k, 1, 4)
     return trace((t) => {
       const G = t.grid('g', [[`n = ${k}`, ''], ['f = knock', ''], ['–', '']], { rowLabels: ['repeat', 'deco', 'wrapper'], colLabels: ['gets', 'gives'] })
       G.role(0, 0, 'active')
@@ -140,15 +139,16 @@ export const stack: Algorithm = {
   blurb: 'The decorator closest to the function goes on first. The top one ends up outside.',
   legend: { window: 'wrapped so far', write: 'put on now' },
   inputs: [
-    { name: 'o', label: 'Order, top first', type: 'string', default: 'bold star', hint: 'bold star or star bold' },
+    { name: 'o', label: 'On top', type: 'string', default: 'bold', hint: 'bold or star' },
+    { name: 'u', label: 'Below it', type: 'string', default: 'star', hint: 'star or bold' },
     { name: 'w', label: 'Word', type: 'string', default: 'tea', hint: 'up to 6 letters' },
   ],
-  random: () => ({ o: ['bold star', 'star bold'][rint(0, 1)], w: ['tea', 'bus', 'moon'][rint(0, 2)] }),
+  random: () => ({ ...[{ o: 'bold', u: 'star' }, { o: 'star', u: 'bold' }][rint(0, 1)], w: ['tea', 'bus', 'moon'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const top = /^\s*star/i.test(String(inp.o ?? '')) ? 'star' : 'bold'
-    const low = top === 'star' ? 'bold' : 'star'
-    const w = word(inp.w, 'tea')
+    const top = oneOf(inp.o, ['bold', 'star'])
+    const low = oneOf(inp.u, ['bold', 'star'])
+    const w = word(inp.w)
     const f: Record<string, (s: string[]) => string[]> = { bold: (s) => ['<b>', ...s, '</b>'], star: (s) => ['*', ...s, '*'] }
     const one = f[low]([w])
     const two = f[top](one)
@@ -160,7 +160,7 @@ export const stack: Algorithm = {
       A.clear()
       A.range([{ from: 1, to: 3, role: 'window', label: low }])
       t.step('low', `First the lower one, @${low}, wraps the function: ${one.join('')}.`)
-      t.ask({ q: `Now @${top} on top. What comes out?`, answer: two.join(''), wrong: [f[low](f[top]([w])).join('')], why: 'The top one wraps what is already wrapped.' })
+      t.ask({ q: `Now @${top} on top. What comes out?`, answer: two.join(''), wrong: [f[low](f[top]([w])).join(''), f[top]([w]).join('')], why: 'The top one wraps what is already wrapped.' })
       A.set(0, two[0])
       A.set(4, two[4])
       A.clear()

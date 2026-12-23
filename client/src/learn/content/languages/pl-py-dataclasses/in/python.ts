@@ -29,8 +29,12 @@ class Temp:
             raise ValueError(v) # @refuse
         self._c = v      # @store
 
-for v in [{=a}]:         # @start
-    t.c = v              # @in
+t = Temp()               # @start
+for v in [{=a}]:
+    try:
+        t.c = v          # @in
+    except ValueError:
+        print("refused") # @refuse
 # same way to write it   @after
 `,
     'pl-py-dat-made': prog`

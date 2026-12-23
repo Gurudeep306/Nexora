@@ -7,12 +7,12 @@ const pack: LangPack = {
   animations: {
     'pl-py-inh-up': prog`
 class Animal:
-    def eat(self): …
-    def sleep(self): …
+    def eat(self): ...
+    def sleep(self): ...
 
 class Dog(Animal):   # @start
-    def bark(self): …
-    def eat(self): …
+    def bark(self): ...
+    def eat(self): ...
 
 d = Dog()
 d.{=m}()             # @look,found
@@ -40,15 +40,20 @@ class B(A):
         print("B")
         super().go()      # @run
 class C(A):
-    def go(self): …  # as in B
+    def go(self):
+        print("C")
+        super().go()
 class D(B, C):       # @start,line
-    def go(self): …  # as in B
+    def go(self):
+        print("D")
+        super().go()
 
 {=c}().go()          # @run
 # once each   @after
 `,
     'pl-py-inh-has': prog`
 class Engine:
+    # __init__ keeps self.kw
     def start(self):      # @pass
         self.on = True
 

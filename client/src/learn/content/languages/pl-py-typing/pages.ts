@@ -100,6 +100,7 @@ const none: Page = {
       slips: [
         { id: 'last', out: ['rice 4\n', 'none fits\n', 'bun 3\n'], say: 'If several have the same length, the first one counts.' },
         { id: 'below', out: ['tea 3\n', 'none fits\n', 'none fits\n'], say: 'At most 4 letters: a word with exactly 4 is allowed.' },
+        { id: 'nothing-fits', out: ['milk 4\n', { stops: 'ValueError' }, 'tea 3\n'], say: 'With limit 2 no word is left, and max of nothing is an error. What should the function give back then?' },
       ],
     },
     { t: 'check', ids: ['ty-no-write', 'ty-no-narrow', 'ty-no-list'] },

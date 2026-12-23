@@ -150,6 +150,7 @@ const kinds: Page = {
       slips: [
         { id: 'past-midnight', out: ['9:05 10:05\n', '23:50 24:05\n', '0:00 24:01\n'], say: 'There is no 24:05. After midnight the hours start again at 0.' },
         { id: 'one-digit', out: ['9:5 10:5\n', '23:50 0:5\n', '0:0 0:1\n'], say: '9:5 should be 9:05. The minutes need two digits.' },
+        { id: 'changes-itself', out: ['10:05 10:05\n', '0:05 0:05\n', '0:01 0:01\n'], say: 'The first time has changed as well. plus should leave self alone and make a new Time.' },
       ],
     },
     { t: 'check', ids: ['cl-ki-first', 'cl-ki-known', 'cl-ki-static'] },

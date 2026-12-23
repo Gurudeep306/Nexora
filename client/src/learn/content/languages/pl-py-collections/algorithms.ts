@@ -1,19 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { typed, whole, wholes } from '../own'
 
 /*
  * The collections module: a queue whose front is cheap, a window that forgets,
  * a dict that counts, and a dict that makes its own first value.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const list = (v: unknown, d: number[], max: number) => (Array.isArray(v) && v.length ? (v as number[]).slice(0, max) : d)
-const wordsOf = (v: unknown, d: string, max: number) => {
-  const w = String(v ?? '').toLowerCase().split(/[^a-z]+/).filter(Boolean).slice(0, max)
-  return w.length ? w : d.split(' ')
-}
 
 /* ───────────── The front of a list, the front of a deque ───────────── */
 
@@ -26,7 +19,7 @@ export const front: Algorithm = {
   random: () => ({ a: rarr(rint(3, 6), 1, 99).join(' ') }),
   code: {},
   run: (inp) => {
-    const a = list(inp.a, [7, 3, 9, 5], 6)
+    const a = wholes(inp.a, 1, 6)
     const n = a.length
     return trace((t) => {
       const L = t.array('L', a, { label: 'list', index: false })
@@ -66,8 +59,8 @@ export const windowed: Algorithm = {
   random: () => ({ a: rarr(rint(4, 5), 1, 30).join(' '), k: String(rint(2, 4)) }),
   code: {},
   run: (inp) => {
-    const a = list(inp.a, [4, 8, 6, 2, 9], 5)
-    const k = num(inp.k, 3, 1, 4)
+    const a = wholes(inp.a, 1, 5)
+    const k = whole(inp.k, 1, 4)
     return trace((t) => {
       const A = t.array('a', a, { label: 'readings', index: false, dense: true })
       const W = t.array('w', [], { label: `last (maxlen ${k})`, index: false, dense: true, capacity: k })
@@ -103,8 +96,7 @@ export const tally: Algorithm = {
   random: () => ({ w: ['banana', 'pepper', 'mississip', 'kokum', 'pappu', 'level'][rint(0, 5)] }),
   code: {},
   run: (inp) => {
-    let w = String(inp.w ?? '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 9)
-    if (!w) w = 'banana'
+    const w = typed(inp.w, /^[a-z]{1,9}$/i, 'Type one word of 1 to 9 English letters.')
     const kinds = [...new Set(w)]
     const c: Record<string, number> = {}
     return trace((t) => {
@@ -140,11 +132,11 @@ export const groups: Algorithm = {
   title: 'The key is not there yet',
   blurb: 'A defaultdict calls its function for a missing key, and keeps what it gets.',
   legend: { active: 'now', dim: 'no such key yet' },
-  inputs: [{ name: 'w', label: 'Words', type: 'string', default: 'apple bus ant', hint: 'two to four words' }],
+  inputs: [{ name: 'w', label: 'Words', type: 'string', default: 'apple bus ant', hint: 'up to four words' }],
   random: () => ({ w: ['apple bus ant', 'cat dog cow', 'pen pan bat bee', 'sun moon star'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    const w = wordsOf(inp.w, 'apple bus ant', 4).map((x) => x.slice(0, 6))
+    const w = typed(inp.w, /^[a-z]{1,6}(\s+[a-z]{1,6}){0,3}$/i, 'Type 1 to 4 words of up to 6 English letters.').split(/\s+/)
     const keys = [...new Set(w.map((x) => x[0]))]
     return trace((t) => {
       const S = t.calls('s')

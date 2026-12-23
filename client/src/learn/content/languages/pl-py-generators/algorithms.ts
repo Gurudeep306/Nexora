@@ -1,18 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { whole, wholes } from '../own'
 
 /*
  * Generators: a call that stops halfway and goes on later, a tap that runs dry,
  * a chain in which one value travels at a time, and one that hands on to another.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const list = (v: unknown, d: number[], n: number) => {
-  const a = (Array.isArray(v) ? (v as number[]) : []).map((x) => num(x, 0, -99, 99)).slice(0, n)
-  return a.length ? a : d
-}
 
 /* ───────────── A call that waits ───────────── */
 
@@ -25,7 +19,7 @@ export const pause: Algorithm = {
   random: () => ({ n: String(rint(2, 4)) }),
   code: {},
   run: (inp) => {
-    const n0 = num(inp.n, 3, 1, 4)
+    const n0 = whole(inp.n, 1, 4)
     return trace((t) => {
       const S = t.calls('s')
       S.push('main', { g: '·', x: '–' })
@@ -64,7 +58,7 @@ export const dry: Algorithm = {
   random: () => ({ a: [rint(1, 9), rint(1, 9), rint(1, 9)].join(' ') }),
   code: {},
   run: (inp) => {
-    const a = list(inp.a, [2, 3, 4], 4)
+    const a = wholes(inp.a, 1, 4, -99, 99)
     const sq = a.map((x) => x * x)
     const sum = sq.reduce((p, c) => p + c, 0)
     return trace((t) => {
@@ -108,8 +102,8 @@ export const pipe: Algorithm = {
   random: () => ({ a: Array.from({ length: 4 }, () => rint(-4, 9) || 3).join(' '), k: String(rint(1, 3)) }),
   code: {},
   run: (inp) => {
-    const a = list(inp.a, [4, -1, 7, 9], 5)
-    const k = num(inp.k, 2, 1, 4)
+    const a = wholes(inp.a, 1, 5, -99, 99)
+    const k = whole(inp.k, 1, 4)
     return trace((t) => {
       const G = t.grid('g', [a, a.map(() => '')] as (string | number)[][], { rowLabels: ['a', 'taken'] })
       const out: number[] = []
@@ -136,7 +130,7 @@ export const pipe: Algorithm = {
       }
       G.clear()
       for (let j = 0; j < used; j++) G.role(0, j, 'dim')
-      t.print(out.join(' ') || 'nothing')
+      t.print(out.join(' '))
       t.step('after', `${used} of ${a.length} were looked at. With lists, it would have been all of them.`)
     })
   },
@@ -153,7 +147,8 @@ export const from: Algorithm = {
   random: () => ({ a: [rint(4, 6), rint(1, 3), rint(7, 9)].join(' ') }),
   code: {},
   run: (inp) => {
-    const a = [...new Set(list(inp.a, [5, 3, 8], 5))]
+    const a = wholes(inp.a, 1, 5, -99, 99)
+    if (new Set(a).size < a.length) throw new Error('Type different numbers: this tree holds each one only once.')
     return trace((t) => {
       const T = t.tree('t', { binary: true, label: 'the tree' })
       const id: Record<number, string> = {}

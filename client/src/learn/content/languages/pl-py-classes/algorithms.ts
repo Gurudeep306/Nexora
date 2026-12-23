@@ -1,15 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { typed, whole } from '../own'
 
 /*
  * Classes: self is the object in front of the dot, a name is looked up in the
  * object and then in the class, three kinds of methods, and hidden names.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const word = (v: unknown, d: string) => String(v ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || d
+const word = (v: unknown) => typed(v, /^[a-z]{1,6}$/i, 'Type a name of 1 to 6 English letters.')
 const NAMES = ['Moti', 'Sheru', 'Raja', 'Tiger']
 
 /* ───────────── self ───────────── */
@@ -26,7 +25,7 @@ export const self: Algorithm = {
   random: () => ({ p: NAMES[rint(0, 1)], q: NAMES[rint(2, 3)] }),
   code: {},
   run: (inp) => {
-    const n = [word(inp.p, 'Moti'), word(inp.q, 'Raja')]
+    const n = [word(inp.p), word(inp.q)]
     return trace((t) => {
       const S = t.calls('s')
       n.forEach((x, i) => {
@@ -64,7 +63,7 @@ export const lookup: Algorithm = {
   random: () => ({ w: String([2, 3, 6, 8][rint(0, 3)]) }),
   code: {},
   run: (inp) => {
-    const w = num(inp.w, 3, 0, 9)
+    const w = whole(inp.w, 0, 9)
     return trace((t) => {
       const S = t.calls('s')
       S.object('a', 'a', { wheels: '–' }).object('b', 'b', { wheels: '–' }).object('c', 'the class Car', { wheels: 4 }).far('c')
@@ -108,9 +107,7 @@ export const kinds: Algorithm = {
   random: () => ({ s: `${rint(0, 23)}:${String(rint(0, 59)).padStart(2, '0')}` }),
   code: {},
   run: (inp) => {
-    const m = String(inp.s ?? '').trim().match(/^(\d{1,2}):(\d{1,2})$/)
-    const ok = m && +m[1] < 24 && +m[2] < 60
-    const s = ok ? m![0] : '9:05'
+    const s = typed(inp.s, /^([01]?\d|2[0-3]):[0-5]\d$/, 'Type a time like 9:05.')
     const [h, mi] = s.split(':').map(Number)
     return trace((t) => {
       const S = t.calls('s')
@@ -147,7 +144,7 @@ export const hidden: Algorithm = {
   random: () => ({ p: String(rint(1000, 9999)) }),
   code: {},
   run: (inp) => {
-    const p = num(inp.p, 42, 0, 9999)
+    const p = whole(inp.p, 0, 9999)
     return trace((t) => {
       const S = t.calls('s')
       S.push('main').object('o', 'a Card', { _owner: '·', _Card__pin: '·' })
@@ -163,8 +160,8 @@ export const hidden: Algorithm = {
       t.ask({ q: 'And c.__pin from outside?', answer: 'AttributeError', wrong: [String(p), 'None'], why: 'Outside the class nothing is put in front, and there is no name __pin.' })
       S.clear()
       S.put('o', '_Card__pin', p, 'dim')
-      t.print('AttributeError')
-      t.step('fail', 'c.__pin from outside: there is no such name in the object.')
+      t.print('False')
+      t.step('fail', 'c.__pin from outside: no such name in the object. Reading it is an AttributeError.')
       S.clear().put('o', '_Card__pin', p, 'active')
       t.print(String(p))
       t.step('still', `c._Card__pin gives ${p}. So it is no lock. It only avoids accidents.`)

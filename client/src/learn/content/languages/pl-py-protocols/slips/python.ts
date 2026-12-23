@@ -15,6 +15,7 @@ const slips: PackSlips = {
   discounts: {
     'below-zero': swap(s.discounts, ['max(0, price - self.r)', 'price - self.r']),
     'from-start': swap(s.discounts, ['price = int(input())', 'start = price = int(input())'], ['price = d.apply(price)', 'price = d.apply(start)']),
+    'rounds-price': swap(s.discounts, ['price - price * self.p // 100', 'price * (100 - self.p) // 100']),
   },
 }
 export default slips

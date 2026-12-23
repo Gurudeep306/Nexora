@@ -36,6 +36,7 @@ const prop: Page = {
       slips: [
         { id: 'last', out: ['0 0\n80.0 80\n85.5 91\n80.3 70\n', '0 0\n50.0 50\n'], say: 'best shows the last mark, not the highest.' },
         { id: 'no-round', out: ['0 0\n80.0 80\n85.5 91\n80.33333333333333 91\n', '0 0\n50.0 50\n'], say: 'One decimal, please: round(…, 1).' },
+        { id: 'no-marks', out: [{ stops: 'ZeroDivisionError' }, { stops: 'ZeroDivisionError' }], say: 'At the start there are no marks, and you divide by 0. Ask for that case first.' },
       ],
     },
     { t: 'check', ids: ['da-pr-when', 'da-pr-call', 'da-pr-write'] },
@@ -206,6 +207,7 @@ const fields: Page = {
       slips: [
         { id: 'every-step', out: ['Pos(x=1, y=1) 5\n', 'Pos(x=0, y=0) 5\n'], say: 'The robot has come back to a place, and you counted it twice. Use a set.' },
         { id: 'no-start', out: ['Pos(x=1, y=1) 3\n', 'Pos(x=0, y=0) 4\n'], say: 'The start is missing. Put it into the set before the first step.' },
+        { id: 'in-place', out: [{ stops: 'FrozenInstanceError' }, { stops: 'FrozenInstanceError' }], say: 'A frozen object cannot be changed. step should make a new Pos and give it back.' },
       ],
     },
     { t: 'check', ids: ['da-fi-factory', 'da-fi-frozen', 'da-fi-post'] },

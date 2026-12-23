@@ -15,6 +15,7 @@ const slips: PackSlips = {
   clock: {
     'past-midnight': swap(s.clock, [' % 1440', '']),
     'one-digit': swap(s.clock, ['{self.m:02d}', '{self.m}']),
+    'changes-itself': swap(s.clock, ['return Time(total // 60, total % 60)', 'self.h, self.m = total // 60, total % 60\n        return self']),
   },
   lock: {
     'never-back': swap(s.lock, ['            self._wrong = 0\n            return "open"', '            return "open"']),

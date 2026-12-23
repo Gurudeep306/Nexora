@@ -12,7 +12,8 @@ class Money:
     def __repr__(self):
         return (f"Money("
                 f"{self.r})")
-    # __str__ : {=s}
+    def {=s}(self):
+        return f"₹{self.r}"
 
 m = Money({=r})   # @start
 print(m)          # @print
@@ -48,7 +49,8 @@ Rs({=m}) + {=n}          # @left
 `,
     'pl-py-dun-iter': prog`
 class Playlist:
-    # __init__ keeps _songs @start
+    # __init__ keeps _songs,
+    # here {=a} @start
     def __len__(self):       # @len
         return len(self._songs)
     def __getitem__(self, i): # @item

@@ -19,15 +19,16 @@ async def main():
 asyncio.run(main())       # @after
 `,
     'pl-py-asy-gather': prog`
-# waits: {=d} seconds
-await load("A")          # @start,one
-await load("B")
-await load("C")
+async def main():
+    # waits: {=d} seconds
+    await load("A")      # @start,one
+    await load("B")
+    await load("C")
 
-await asyncio.gather(    # @all
-    load("A"),
-    load("B"),
-    load("C"))           # @after
+    await asyncio.gather( # @all
+        load("A"),
+        load("B"),
+        load("C"))       # @after
 `,
     'pl-py-asy-race': prog`
 n = {=n}           # @start
@@ -39,11 +40,15 @@ def add():  # in two threads
     x = x + 1
     n = x          # @write
 
+ts = [Thread(target=add)
+      for _ in range(2)]
+for t in ts: t.start()
+for t in ts: t.join()
 print(n)           # @after
 `,
     'pl-py-asy-gil': prog`
 def work():        # {=w}
-    …              # @cpu,io
+    ...            # @cpu,io
 
 t1 = Thread(target=work) # @start
 t2 = Thread(target=work)

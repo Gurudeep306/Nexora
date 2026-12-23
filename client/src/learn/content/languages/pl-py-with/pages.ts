@@ -36,6 +36,7 @@ const door: Page = {
       slips: [
         { id: 'never', out: ['ok 50\nundone 0\nok 10\n', 'undone 10\nok 0\n'], say: 'The 50 that was already taken is gone. Bring the old balance back.' },
         { id: 'always', out: ['ok 100\nundone 100\nok 100\n', 'undone 10\nok 10\n'], say: 'The balance goes back even when all went well. Look at kind first.' },
+        { id: 'swallows', out: ['ok 50\nok 50\nok 60\n', 'ok 10\nok 0\n'], say: 'The balance is right, but the program says ok. __exit__ gave back something true, and that stops the error.' },
       ],
     },
     { t: 'check', ids: ['wi-do-order', 'wi-do-known', 'wi-do-as'] },

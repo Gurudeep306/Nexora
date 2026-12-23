@@ -1,14 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { typed, whole, wholes } from '../own'
 
 /*
  * Properties and dataclasses: an attribute that is worked out, a setter that
  * checks, what @dataclass writes for you, and a default that must not be shared.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── Worked out when asked ───────────── */
 
@@ -24,8 +22,8 @@ export const prop: Algorithm = {
   random: () => ({ w: String(rint(2, 9)), k: String(rint(10, 20)) }),
   code: {},
   run: (inp) => {
-    const w = num(inp.w, 4, 1, 99)
-    const k = num(inp.k, 10, 1, 99)
+    const w = whole(inp.w, 1, 99)
+    const k = whole(inp.k, 1, 99)
     const h = 3
     return trace((t) => {
       const S = t.calls('s')
@@ -59,8 +57,7 @@ export const setter: Algorithm = {
   random: () => ({ a: [rint(-20, 45), -rint(280, 400), rint(0, 45)].join(' ') }),
   code: {},
   run: (inp) => {
-    let a = (Array.isArray(inp.a) ? (inp.a as number[]) : []).map((v) => num(v, 0, -999, 999)).slice(0, 4)
-    if (!a.length) a = [25, -300, 40]
+    const a = wholes(inp.a, 1, 4)
     const bad = a.findIndex((v) => v < -273)
     const at = bad < 0 ? a.length - 1 : bad
     return trace((t) => {
@@ -76,7 +73,7 @@ export const setter: Algorithm = {
         if (i === at) t.ask({ q: `What happens with ${v}?`, answer: v < -273 ? 'It is refused' : 'It is stored in _c', wrong: v < -273 ? ['It is stored in _c', '−273 is stored'] : ['It is refused'], why: v < -273 ? 'The check raises a ValueError, before anything is stored.' : 'It passes the check.' })
         if (v < -273) {
           A.role(i, 'removed')
-          t.print('ValueError')
+          t.print('refused')
           t.step('refuse', `${v} is too cold: ValueError. The old value stays.`)
         } else {
           S.put('t', '_c', v)
@@ -85,7 +82,7 @@ export const setter: Algorithm = {
       })
       A.clear()
       S.clear()
-      t.step('after', 'From outside it is still t.c = 25. No code had to change for the check.')
+      t.step('after', 'From outside it is still t.c = v. No code had to change for the check.')
     })
   },
 }
@@ -104,8 +101,8 @@ export const made: Algorithm = {
   random: () => ({ n: ['pen', 'cup', 'lamp'][rint(0, 2)], p: String(rint(1, 50) * 5) }),
   code: {},
   run: (inp) => {
-    const n = String(inp.n ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || 'pen'
-    const p = num(inp.p, 10, 0, 999)
+    const n = typed(inp.n, /^[a-z]{1,6}$/i, 'Type a name of 1 to 6 English letters.')
+    const p = whole(inp.p, 0, 999)
     return trace((t) => {
       const G = t.grid('g', [['name', ''], ['price', ''], ['', '']], { colLabels: ['fields', 'methods'] })
       G.role(0, 0, 'active')
@@ -145,7 +142,7 @@ export const factory: Algorithm = {
   random: () => ({ x: ['milk', 'rice', 'soap'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const x = String(inp.x ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || 'milk'
+    const x = typed(inp.x, /^[a-z]{1,6}$/i, 'Type a word of 1 to 6 English letters.')
     return trace((t) => {
       const S = t.calls('s')
       S.push('main')

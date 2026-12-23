@@ -153,6 +153,7 @@ const json: Page = {
       slips: [
         { id: 'as-zero', out: ['47.0\n', '16.7\n'], say: 'A missing mark was counted as 0. Leave those students out, also when you divide.' },
         { id: 'no-zero', out: ['70.5\n', '50.0\n'], say: 'The student with 0 marks has vanished. 0 counts as false, but it is a mark.' },
+        { id: 'no-key', out: [{ stops: 'KeyError' }, '25.0\n'], say: 'KeyError: ravi has no mark at all, not even null. Which dict method asks for a key that may be missing?' },
       ],
     },
     { t: 'check', ids: ['fi-js-names', 'fi-js-cannot', 'fi-js-quotes'] },
@@ -208,6 +209,7 @@ const csv: Page = {
       slips: [
         { id: 'glued', out: ['Goa 300\nPune 105\n', 'Agra 78\n'], say: '10 and 5 gave 105: they were glued together as texts. Turn the amount into a number first.' },
         { id: 'count', out: ['Goa 1\nPune 2\n', 'Agra 2\n'], say: 'That is how many sales each city has. Add up the amounts instead.' },
+        { id: 'by-split', out: [{ stops: 'ValueError' }, { stops: 'ValueError' }], say: 'split(",") also cuts inside the quotes, and the columns can stand in any order. Let the csv module read the rows.' },
       ],
     },
     { t: 'check', ids: ['fi-cs-fields', 'fi-cs-newline', 'fi-cs-which'] },

@@ -14,13 +14,15 @@ heapq.heappush(a, {=x}) # @push,look,swap,stop
 #   while the parent    # @look,stop
 #   is larger:
 #     change places     # @swap
-print(a[0])             # @after
+# a[0] is the smallest   @after
 `,
     'pl-py-heap-tasks': prog`
+p = [{=p}]
+w = "tea exam game bus".split()
 heap = []
-for i, w in enumerate(tasks):
+for i in range(4):
     heapq.heappush(heap,
-        (p[i], i, w))     # @push
+        (p[i], i, w[i]))  # @push
 
 while heap:
     _, _, name = \
@@ -43,7 +45,7 @@ def bisect_left(a, x):
 limits = [40, 60, 75, 90]  # @start
 grades = "FDCBA"           # @start
 
-for mark in marks:
+for mark in [{=m}]:
     i = bisect(limits, mark) # @mark
     print(grades[i])         # @mark
 # the table did it   @after

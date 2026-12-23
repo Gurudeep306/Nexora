@@ -11,6 +11,7 @@ const slips: PackSlips = {
   average: {
     'all-time': swap(s.average, ['deque(maxlen=k)', 'deque()']),
     waits: swap(s.average, ['    print(max(last))', '    if len(last) == k:\n        print(max(last))']),
+    'as-text': swap(s.average, ['last.append(int(x))', 'last.append(x)']),
   },
   basket: {
     'as-sets': swap(s.basket, ['need - have', 'Counter({x: n for x, n in need.items() if x not in have})']),

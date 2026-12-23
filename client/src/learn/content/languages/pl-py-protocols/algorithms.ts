@@ -1,16 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, typed } from '../own'
 
 /*
  * Interfaces: only the method counts, an abstract class that refuses too early
  * objects, and the check that needs no parent at all.
  */
-
-const pick = (v: unknown, all: string[], d: string) => {
-  const x = String(v ?? '').trim().toLowerCase()
-  return all.includes(x) ? x : d
-}
 
 /* ───────────── Only the method counts ───────────── */
 
@@ -19,15 +15,14 @@ export const duck: Algorithm = {
   title: 'Can you speak?',
   blurb: 'Python does not ask what an object is. It asks only whether the method is there.',
   legend: { active: 'asked now', found: 'has it', removed: 'does not have it' },
-  inputs: [{ name: 'a', label: 'Things', type: 'string', default: 'Duck Robot Stone', hint: 'Duck, Robot, Radio or Stone' }],
-  random: () => ({ a: ['Duck Robot Stone', 'Radio Duck Stone', 'Robot Stone Duck', 'Duck Radio Robot'][rint(0, 3)] }),
+  inputs: [{ name: 'a', label: 'Things', type: 'string', default: 'Duck, Robot, Stone', hint: 'Duck, Robot, Radio or Stone' }],
+  random: () => ({ a: ['Duck, Robot, Stone', 'Radio, Duck, Stone', 'Robot, Stone, Duck', 'Duck, Radio, Robot'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
     const says: Record<string, string> = { Duck: 'Quack', Robot: 'Beep', Radio: 'Lala', Stone: '' }
-    let a = String(inp.a ?? '').split(/[\s,]+/).map((x) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).filter((x) => x in says).slice(0, 4)
-    if (!a.length) a = ['Duck', 'Robot', 'Stone']
+    const a = typed(inp.a, /^(Duck|Robot|Radio|Stone)(,\s*(Duck|Robot|Radio|Stone)){0,3}$/, 'Type up to 4 of Duck, Robot, Radio and Stone, with commas.').split(/,\s*/)
     return trace((t) => {
-      const G = t.grid('g', a.map((x) => [x, says[x] ? 'yes' : 'no', '']), { colLabels: ['class', 'speak?', 'result'], label: 'three classes with no common parent' })
+      const G = t.grid('g', a.map((x) => [x, says[x] ? 'yes' : 'no', '']), { colLabels: ['class', 'speak?', 'result'], label: 'classes with no common parent' })
       t.step('start', 'These classes have nothing to do with each other.')
       const at = a.findIndex((x, i) => i > 0 && x !== 'Duck')
       for (let i = 0; i < a.length; i++) {
@@ -40,7 +35,7 @@ export const duck: Algorithm = {
         G.set(i, 2, says[x] || 'error')
         G.role(i, 1, says[x] ? 'found' : 'removed')
         t.print(says[x] || 'AttributeError')
-        t.step(says[x] ? 'yes' : 'no', says[x] ? `It is there, so it runs: ${says[x]}.` : `A ${x} has no speak: AttributeError. The program would stop here.`)
+        t.step(says[x] ? 'yes' : 'no', says[x] ? `It is there, so it runs: ${says[x]}.` : `A ${x} has no speak: AttributeError. The program stops here.`)
         if (!says[x]) break
       }
       G.clear()
@@ -61,7 +56,7 @@ export const abc: Algorithm = {
   code: {},
   run: (inp) => {
     const need = ['pay', 'refund']
-    const got = String(inp.m ?? '').toLowerCase().split(/[\s,]+/).filter((x) => need.includes(x))
+    const got = typed(inp.m, /^(pay|refund|pay,? refund|refund,? pay)$/, 'Type pay, refund or pay refund.').split(/,?\s+/)
     const miss = need.filter((x) => !got.includes(x))
     return trace((t) => {
       const G = t.grid('g', [['must', '–'], ['must', '–'], ['written', 'inherited']], { rowLabels: ['pay', 'refund', 'receipt'], colLabels: ['Payment', 'Upi'] })
@@ -81,7 +76,6 @@ export const abc: Algorithm = {
         t.step('refuse', `Upi() stops with an error that names ${miss.join(' and ')}. Not later, when somebody needs it.`)
       } else {
         G.role(2, 1, 'done')
-        t.print('ok')
         t.step('make', 'Everything is there. The object is made, and it has receipt for free.')
       }
       G.clear()
@@ -101,7 +95,7 @@ export const proto: Algorithm = {
   random: () => ({ r: ['None', 'int'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
-    const r = pick(inp.r, ['none', 'int'], 'int') === 'none' ? 'None' : 'int'
+    const r = oneOf(inp.r, ['None', 'int'])
     return trace((t) => {
       const rows = [
         { n: 'File', c: 'None', ok: true, why: 'File has close, and it gives None back. It fits.' },

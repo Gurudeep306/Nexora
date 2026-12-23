@@ -204,6 +204,7 @@ const cache: Page = {
       slips: [
         { id: 'one-behind', out: ['2\n', '5\n', '12586269025\n'], say: 'One step behind: 2 stairs can be climbed in two ways. Check your smallest cases.' },
         { id: 'no-order', out: ['2\n', '3\n', '26\n'], say: '1+2 and 2+1 are two different ways. You counted them as one.' },
+        { id: 'slow', out: ['3\n', '8\n', null], say: 'Right, but it never finishes for 50. The same numbers are worked out again and again. What keeps an answer?' },
       ],
     },
     { t: 'check', ids: ['it-ca-when', 'it-ca-key', 'it-ca-partial'] },

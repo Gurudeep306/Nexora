@@ -7,10 +7,10 @@ const pack: LangPack = {
   animations: {
     'pl-py-pro-duck': prog`
 # no common parent   @start
-things = "{=a}"
+kinds = [{=a}]
 
-for name in things.split():
-    x = classes[name]()  # @ask
+for kind in kinds:
+    x = kind()           # @ask
     print(x.speak())     # @yes,no
 
 # the method is enough   @after
@@ -18,24 +18,24 @@ for name in things.split():
     'pl-py-pro-abc': prog`
 class Payment(ABC):
     @abstractmethod
-    def pay(self, n): …  # @start
+    def pay(self, n): ...  # @start
     @abstractmethod
-    def refund(self, n): … # @start
-    def receipt(self): …
+    def refund(self, n): ... # @start
+    def receipt(self): ...
 
 class Upi(Payment):      # @check
-    # has: {=m}
-    …
+    # it writes: {=m}
+    ...
 
 u = Upi()                # @refuse,make
 # checked when it is made   @after
 `,
     'pl-py-pro-proto': prog`
 class Closes(Protocol):  # @start
-    def close(self) -> None: …
+    def close(self) -> None: ...
 
 class Door:              # @check
-    def close(self) -> {=r}: …
+    def close(self) -> {=r}: ...
 
 def shut(x: Closes):
     x.close()

@@ -1,14 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, typed, whole } from '../own'
 
 /*
  * Inheritance: the way up to a method, what super() does, the order with two
  * parents, and an object that has another one inside instead.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── The way up ───────────── */
 
@@ -21,9 +19,7 @@ export const up: Algorithm = {
   random: () => ({ m: ['bark', 'eat', 'sleep', 'fly'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    const all = ['bark', 'eat', 'sleep', 'fly']
-    const got = String(inp.m ?? '').trim().toLowerCase()
-    const m = all.includes(got) ? got : 'sleep'
+    const m = oneOf(inp.m, ['bark', 'eat', 'sleep', 'fly'])
     const cls = [
       { n: 'Dog', has: ['bark', 'eat'] },
       { n: 'Animal', has: ['eat', 'sleep'] },
@@ -49,7 +45,7 @@ export const up: Algorithm = {
         }
       }
       G.clear()
-      t.print(at < 0 ? 'AttributeError' : `${cls[at].n}: ${m}`)
+      if (at < 0) t.print('AttributeError')
       t.step('after', at < 0 ? 'The top is reached: AttributeError.' : 'self is still the same dog, wherever the method was found.')
     })
   },
@@ -69,8 +65,8 @@ export const sup: Algorithm = {
   random: () => ({ n: ['Asha', 'Ravi', 'Zoya'][rint(0, 2)], s: ['maths', 'physics', 'art'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const n = String(inp.n ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || 'Asha'
-    const s = String(inp.s ?? '').replace(/[^a-z]/gi, '').slice(0, 7) || 'maths'
+    const n = typed(inp.n, /^[a-z]{1,6}$/i, 'Type a name of 1 to 6 English letters.')
+    const s = typed(inp.s, /^[a-z]{1,7}$/i, 'Type a subject of 1 to 7 English letters.')
     return trace((t) => {
       const S = t.calls('s')
       S.object('o', 'a Teacher', { name: '·', subject: '·' })
@@ -102,8 +98,7 @@ export const mro: Algorithm = {
   random: () => ({ c: ['D', 'D', 'B', 'C'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    const got = String(inp.c ?? '').trim().toUpperCase()
-    const c = got === 'B' || got === 'C' ? got : 'D'
+    const c = oneOf(inp.c, ['D', 'B', 'C'])
     const line = c === 'D' ? ['D', 'B', 'C', 'A'] : [c, 'A']
     return trace((t) => {
       const A = t.array('m', line, { label: `${c}.__mro__`, index: false })
@@ -136,7 +131,7 @@ export const has: Algorithm = {
   random: () => ({ k: String(rint(4, 20) * 10) }),
   code: {},
   run: (inp) => {
-    const k = num(inp.k, 75, 10, 500)
+    const k = whole(inp.k, 10, 500)
     return trace((t) => {
       const S = t.calls('s')
       S.object('e', 'e, an Engine', { kw: k, on: 'False' })

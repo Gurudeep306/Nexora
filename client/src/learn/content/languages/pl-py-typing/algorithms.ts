@@ -1,18 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, typed, whole } from '../own'
 
 /*
  * Type hints: who reads them and when, how None gets out of the way, and one
  * letter that stands for the same type everywhere.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const oneOf = (v: unknown, all: string[], d: string) => {
-  const x = String(v ?? '').trim()
-  return all.includes(x) ? x : d
-}
 
 /* ───────────── Two readers ───────────── */
 
@@ -25,10 +19,9 @@ export const readers: Algorithm = {
   random: () => ({ x: ['"ab"', '21', '7', '"no"'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    const raw = String(inp.x ?? '').trim()
-    const isNum = /^-?\d{1,4}$/.test(raw)
-    const x = isNum ? raw : `"${(raw.replace(/[^a-z]/gi, '') || 'ab').slice(0, 4)}"`
-    const out = isNum ? String(Number(raw) * 2) : x.slice(1, -1).repeat(2)
+    const x = typed(inp.x, /^(-?[1-9]\d{0,3}|0|"[a-z]{1,4}")$/i, 'Type a number like 21, or a short text in quotes, like "ab".')
+    const isNum = !x.startsWith('"')
+    const out = isNum ? String(Number(x) * 2) : x.slice(1, -1).repeat(2)
     return trace((t) => {
       const G = t.grid('g', [['–', '–'], ['–', '–']], { rowLabels: ['mypy', 'Python'], colLabels: ['the hint', 'the call'], label: 'what each one does' })
       t.step('start', 'The function wants an int and says so. Two programs will read this file.')
@@ -64,7 +57,7 @@ export const narrow: Algorithm = {
   random: () => ({ k: ['asha', 'om', 'zoya'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const k = oneOf(inp.k, ['asha', 'om', 'zoya'], 'om')
+    const k = oneOf(inp.k, ['asha', 'om', 'zoya'])
     const age: Record<string, number> = { asha: 19, zoya: 21 }
     return trace((t) => {
       const T = t.array('t', ['int', 'None'], { label: 'the type of a, for the checker', index: false })
@@ -95,7 +88,7 @@ export const generic: Algorithm = {
   random: () => ({ n: String(rint(1, 99)) }),
   code: {},
   run: (inp) => {
-    const n = num(inp.n, 7, 0, 99)
+    const n = whole(inp.n, 0, 99)
     return trace((t) => {
       const G = t.grid('g', [['?'], ['list[T]'], ['T']], { rowLabels: ['T is', 'xs', 'gives back'] })
       t.step('start', 'last takes a list of T, and gives back one T. Which type T is, is open.')

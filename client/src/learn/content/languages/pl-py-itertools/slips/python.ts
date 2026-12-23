@@ -31,6 +31,7 @@ print(" ".join(out))
 n = int(input())
 print(n // 2 + 1)
 `,
+    slow: swap(s.stairs, ['@cache\n', '']),
   },
 }
 export default slips

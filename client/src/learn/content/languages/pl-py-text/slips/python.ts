@@ -23,6 +23,7 @@ print(sum(int(w) for w in text.split() if w.isdigit()))
   exam: {
     backwards: swap(s.exam, ['exam - today', 'today - exam']),
     'todays-day': swap(s.exam, ['{exam:%A}', '{today:%A}']),
+    'month-first': s.exam.replaceAll('%d-%m-%Y', '%m-%d-%Y'),
   },
 }
 export default slips

@@ -1,15 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { typed, whole } from '../own'
 
 /*
  * itertools and functools: numbers made on demand, every pair once, runs of
  * equal items, and calls that are answered from memory.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const letters = (v: unknown, d: string, max: number) => String(v ?? '').replace(/[^a-z0-9]/gi, '').slice(0, max) || d
 
 /* ───────────── On demand ───────────── */
 
@@ -26,9 +23,9 @@ export const demand: Algorithm = {
   random: () => ({ a: String(rint(0, 20)), s: String(rint(1, 10)), n: String(rint(2, 4)) }),
   code: {},
   run: (inp) => {
-    const a = num(inp.a, 5, 0, 50)
-    const s = num(inp.s, 5, 1, 20)
-    const n = num(inp.n, 3, 1, 4)
+    const a = whole(inp.a, 0, 50)
+    const s = whole(inp.s, 1, 20)
+    const n = whole(inp.n, 1, 4)
     return trace((t) => {
       const S = t.calls('s')
       S.object('c', 'count', { next: a }).object('i', 'islice', { left: n })
@@ -65,8 +62,7 @@ export const pairs: Algorithm = {
   random: () => ({ w: 'ABCD'.slice(0, rint(3, 4)) }),
   code: {},
   run: (inp) => {
-    let w = [...new Set(letters(inp.w, 'ABCD', 4))]
-    if (w.length < 2) w = ['A', 'B', 'C', 'D']
+    const w = [...typed(inp.w, /^(?:([a-z0-9])(?!.*\1)){2,4}$/i, 'Type 2 to 4 different letters.')]
     const n = w.length
     const total = (n * (n - 1)) / 2
     return trace((t) => {
@@ -99,7 +95,7 @@ export const runs: Algorithm = {
   random: () => ({ w: Array.from({ length: rint(5, 6) }, () => 'ab'[rint(0, 1)]).join('') }),
   code: {},
   run: (inp) => {
-    const w = [...letters(inp.w, 'aabba', 6)]
+    const w = [...typed(inp.w, /^[a-z0-9]{1,6}$/i, 'Type 1 to 6 letters, without spaces.')]
     const all: { k: string; from: number; to: number }[] = []
     w.forEach((c, i) => (all.length && all[all.length - 1].k === c ? (all[all.length - 1].to = i) : all.push({ k: c, from: i, to: i })))
     const kinds = new Set(w).size
@@ -133,7 +129,7 @@ export const cached: Algorithm = {
   random: () => ({ n: String(rint(3, 4)) }),
   code: {},
   run: (inp) => {
-    const n = num(inp.n, 3, 2, 5)
+    const n = whole(inp.n, 2, 5)
     const f = [0, 1, 1, 2, 3, 5]
     const plain = [1, 1, 3, 5, 9, 15]
     return trace((t) => {

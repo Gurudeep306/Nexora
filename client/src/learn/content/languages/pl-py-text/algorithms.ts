@@ -1,14 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { typed, whole } from '../own'
 
 /*
  * Text, patterns and dates: a number that is dressed for its field, a pattern
  * that walks along a text, its groups, and days that run over the month's end.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── A number in its field ───────────── */
 
@@ -21,27 +19,34 @@ export const field: Algorithm = {
   random: () => ({ x: String([1234.5, 99.999, 7, 48210.25, 0.5][rint(0, 4)]) }),
   code: {},
   run: (inp) => {
-    const v = Number(String(inp.x ?? '').trim())
-    const x = Number.isFinite(v) && String(inp.x ?? '').trim() ? Math.max(0, Math.min(99999, v)) : 1234.5
-    const two = x.toFixed(2)
+    const text = typed(inp.x, /^(0|[1-9]\d{0,4})(\.\d{1,3})?$/, 'Type a number below 100000, with at most 3 decimals.')
+    const x = Number(text)
+    // Python writes a float with its point, also when nothing stands behind it.
+    const plain = text.includes('.') && Number.isInteger(x) ? `${x}.0` : String(x)
+    // Exactly in the middle, Python rounds to the even digit: 0.125 becomes 0.12.
+    const tie = Number.isInteger(x * 8) && !Number.isInteger(x * 4)
+    const two = (tie ? (Math.floor(x * 100) + (Math.floor(x * 100) % 2)) / 100 : x).toFixed(2)
     const [w, d] = two.split('.')
     const comma = `${w.replace(/\B(?=(\d{3})+$)/g, ',')}.${d}`
     const full = comma.padStart(10, ' ')
     return trace((t) => {
       const show = (s: string) => [...s].map((c) => (c === ' ' ? '␣' : c))
-      let A = t.array('a', show(String(x)), { label: 'the text', index: false, dense: true, capacity: 10 })
+      let A = t.array('a', show(plain), { label: 'the text', index: false, dense: true, capacity: 10 })
       const put = (s: string) => {
         const next = t.array('a', show(s), { label: 'the text', index: false, dense: true, capacity: 10 })
         t.drop(A)
         A = next
       }
-      t.step('plain', `Without wishes, x is printed as it is: ${x}.`)
+      t.print(plain)
+      t.step('plain', `Without wishes, x is printed as it is: ${plain}.`)
       put(two)
       A.range([{ from: two.length - 3, to: two.length - 1, role: 'window' }])
+      t.print(two)
       t.step('point', `.2f: always two digits after the point. ${Number(two) === x ? 'Nothing is lost here.' : 'It is rounded, only for printing.'}`)
       put(comma)
       const at = comma.indexOf(',')
       if (at >= 0) A.range([{ from: at, to: at, role: 'window' }])
+      t.print(comma)
       t.step('comma', at >= 0 ? 'The comma: groups of three digits, counted from the point.' : 'The comma: groups of three digits. This number is too small for one.')
       const gap = 10 - comma.length
       t.ask({ q: `The field is 10 wide. How many spaces come in front?`, answer: String(gap), wrong: [String(gap + 1), String(gap + 3), '10'].filter((o) => o !== String(gap)), why: `The text has ${comma.length} characters: the point${at >= 0 ? ' and the comma count' : ' counts'}, too.` })
@@ -66,7 +71,7 @@ export const search: Algorithm = {
   random: () => ({ s: ['bus 42b', 'room7', 'no digits', 'a1b22', 'gate 603'][rint(0, 4)] }),
   code: {},
   run: (inp) => {
-    const s = (String(inp.s ?? '').replace(/["\\]/g, '').slice(0, 10) || 'bus 42b').split('')
+    const s = [...typed(inp.s, /^[ !#-[\]-~]{1,10}$/, 'Type 1 to 10 plain characters, without quotes.')]
     const digit = (c?: string) => !!c && /[0-9]/.test(c)
     return trace((t) => {
       const A = t.array('s', s.map((c) => (c === ' ' ? '␣' : c)), { label: 'the text', dense: true })
@@ -116,7 +121,7 @@ export const groups: Algorithm = {
   random: () => ({ s: `20${rint(10, 40)}-${String(rint(1, 12)).padStart(2, '0')}-${rint(10, 28)}` }),
   code: {},
   run: (inp) => {
-    const s = /^\d{4}-\d\d-\d\d$/.test(String(inp.s ?? '').trim()) ? String(inp.s).trim() : '2026-12-23'
+    const s = typed(inp.s, /^\d{4}-\d\d-\d\d$/, 'Type a date like 2026-12-23.')
     const p = s.split('-')
     return trace((t) => {
       const A = t.array('s', [...s], { label: 'the text', dense: true, index: false })
@@ -155,13 +160,11 @@ export const days: Algorithm = {
   random: () => ({ s: ['2028-02-26', '2027-02-26', '2026-12-29', '2026-04-28'][rint(0, 3)], n: String(rint(3, 6)) }),
   code: {},
   run: (inp) => {
-    const m = String(inp.s ?? '').trim().match(/^(\d{4})-(\d\d?)-(\d\d?)$/)
-    let d0 = new Date(Date.UTC(2028, 1, 26))
-    if (m && +m[1] > 1900 && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31) {
-      const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))
-      if (d.getUTCMonth() === +m[2] - 1) d0 = d
-    }
-    const n = num(inp.n, 5, 1, 6)
+    const say = 'Type a real date, like 2028-02-26.'
+    const s = typed(inp.s, /^(19|20)\d\d-\d\d-\d\d$/, say)
+    const d0 = new Date(`${s}T00:00:00Z`)
+    if (Number.isNaN(d0.getTime()) || d0.toISOString().slice(0, 10) !== s) throw new Error(say)
+    const n = whole(inp.n, 1, 6)
     const at = (k: number) => new Date(d0.getTime() + k * 864e5)
     const all = Array.from({ length: n + 1 }, (_, k) => at(k))
     const turn = all.findIndex((d) => d.getUTCMonth() !== d0.getUTCMonth())

@@ -49,12 +49,11 @@ def knock():
 knock()                  # @after
 `,
     'pl-py-dec-stack': prog`
-def bold(f): …  # <b> … </b>
-def star(f): …  # * … *
+# bold puts on <b> … </b>
+# star puts on * … *
 
-# from the top: {=o}
-@top                  # @top
-@below                # @low
+@{=o}                  # @top
+@{=u}                # @low
 def word():           # @start
     return "{=w}"
 
@@ -330,7 +329,7 @@ print(square(2), square(-3))
   },
   makes: {
     register: {
-      starter: 'commands = {}\n\ndef command(f):\n    return f  # your code here\n\n@command\ndef hello():\n    print("namaste")\n\n@command\ndef bye():\n    print("see you")\n\nfor name in input().split():\n    print(name)  # and here\n',
+      starter: 'commands = {}\n\ndef command(f):\n    return f  # your code here\n\n@command\ndef hello():\n    print("namaste")\n\n@command\ndef bye():\n    print("see you")\n\nfor name in input().split():\n    print(name)  # and here\nhello()\n',
       idiom: 'A new command is one function with one line above it. Nobody has to add it to a list.',
     },
     cache: {

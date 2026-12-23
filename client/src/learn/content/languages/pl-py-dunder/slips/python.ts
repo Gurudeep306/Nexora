@@ -15,6 +15,7 @@ const slips: PackSlips = {
   fraction: {
     'not-lowest': swap(s.fraction, ['g = gcd(top, bottom)', 'g = 1']),
     'by-top': swap(s.fraction, ['self.top * other.bottom < other.top * self.bottom', 'self.bottom < other.bottom']),
+    'by-bottom': swap(s.fraction, ['self.top * other.bottom < other.top * self.bottom', 'self.bottom > other.bottom']),
   },
   matrix: {
     'read-stores': swap(s.matrix, ['self._cells.get(key, 0)', 'self._cells.setdefault(key, 0)']),

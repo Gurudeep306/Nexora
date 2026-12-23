@@ -7,6 +7,7 @@ const slips: PackSlips = {
   undo: {
     never: swap(s.undo, ['            self.account.balance = self.old\n', '            pass\n']),
     always: swap(s.undo, ['        if kind is not None:\n            self.account.balance = self.old', '        self.account.balance = self.old']),
+    swallows: swap(s.undo, ['            self.account.balance = self.old', '            self.account.balance = self.old\n        return True']),
   },
   report: {
     'stops-all': swap(s.report, ['return kind in (ValueError, ZeroDivisionError)', 'return True']),

@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { typed, wholes } from '../own'
 
 /*
  * Files, JSON and CSV: a path in its parts, what each way of opening does to
@@ -18,8 +19,7 @@ export const parts: Algorithm = {
   random: () => ({ p: ['data/2026/marks.csv', 'photos/goa.jpg', 'src/shop/main.py'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    let p = String(inp.p ?? '').split('/').map((x) => x.replace(/[^\w.-]/g, '').slice(0, 12)).filter((x) => x && x !== '.' && x !== '..').slice(-3)
-    if (p.length < 2 || !/^[^.]+.*\.\w+$/.test(p[p.length - 1])) p = ['data', '2026', 'marks.csv']
+    const p = typed(inp.p, /^([\w-]{1,12}\/){1,2}[\w-]{1,8}\.\w{1,4}$/, 'Type one or two folders and a file, like data/2026/marks.csv.').split('/')
     const file = p[p.length - 1]
     const dot = file.lastIndexOf('.')
     const n = p.length
@@ -59,8 +59,7 @@ export const modes: Algorithm = {
   random: () => ({ m: ['w a w', 'a a w', 'w w a', 'w a a'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    let m = [...String(inp.m ?? '').toLowerCase()].filter((c) => c === 'w' || c === 'a').slice(0, 4)
-    if (!m.length) m = ['w', 'a', 'w']
+    const m = typed(inp.m, /^[wa](\s+[wa]){0,3}$/, 'Type w or a, up to 4 of them, with spaces.').split(/\s+/)
     const texts = ['tea', 'bus', 'pen', 'egg']
     return trace((t) => {
       const G = t.grid('g', m.map((c) => [c, '']), { colLabels: ['mode', 'in the file'] })
@@ -87,7 +86,7 @@ export const modes: Algorithm = {
         t.step('write', c === 'w' ? `Then ${texts[i]} is written, as the first line.` : `"a" keeps the old text. ${texts[i]} goes to the end.`)
       })
       G.clear()
-      t.print(f.join(' '))
+      f.forEach((x) => t.print(x))
       t.step('after', `What is left: ${f.join(', ')}. To keep a diary, use a.`)
     })
   },
@@ -107,9 +106,8 @@ export const json: Algorithm = {
   random: () => ({ w: ['Asha', 'Ravi', 'Zoya'][rint(0, 2)], a: `${rint(1, 9)} ${rint(1, 9)}` }),
   code: {},
   run: (inp) => {
-    const w = String(inp.w ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || 'Asha'
-    const got = Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]).slice(0, 2) : [8, 9]
-    const a = got.length === 2 ? got : [got[0], 9]
+    const w = typed(inp.w, /^[a-z]{1,6}$/i, 'Type a name of 1 to 6 English letters.')
+    const a = wholes(inp.a, 2, 2, 0, 10)
     const rows = [
       { k: 'name', py: `'${w}'`, js: `"${w}"`, back: `'${w}'`, say: 'Text gets double quotes. JSON knows no others.' },
       { k: 'ok', py: 'True', js: 'true', back: 'True', say: 'True is written small.' },
@@ -144,8 +142,7 @@ export const quotes: Algorithm = {
   random: () => ({ s: ['Om,"Goa, IN",9', 'pen,"A, B",5', 'a,b,"c,d"', 'tea,milk,20'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    let s = String(inp.s ?? '').replace(/[\\']/g, '').slice(0, 14)
-    if (!s.includes(',') || (s.match(/"/g) ?? []).length % 2) s = 'Om,"Goa, IN",9'
+    const s = typed(inp.s, /^(?=.{1,14}$)("[^"]+"|[^",]+)(,("[^"]+"|[^",]+))+$/, 'Type up to 14 characters: fields with commas between them, and quotes only around a whole field.')
     const c = [...s]
     const inq: boolean[] = []
     let q = false
@@ -170,12 +167,12 @@ export const quotes: Algorithm = {
         if (i === (inside ?? commas[0])) t.ask({ q: inside === undefined ? 'Does this comma cut?' : 'This comma stands between quotes. Does it cut?', answer: inside === undefined ? 'Yes' : 'No', wrong: [inside === undefined ? 'No' : 'Yes'], why: inside === undefined ? 'It stands outside of all quotes.' : 'Between quotes, a comma is part of the text.' })
         if (inq[i]) t.step('keep', 'This comma stands between quotes. It is part of the text, so no cut.')
         else {
-          t.print(fields[k++].trim() || '(empty)')
-          t.step('cut', `A comma outside of quotes. The field ${k === 1 ? 'before it' : 'since the last cut'} is ${fields[k - 1] || 'empty'}.`)
+          k++
+          t.step('cut', `A comma outside of quotes. The field ${k === 1 ? 'before it' : 'since the last cut'} is ${fields[k - 1]}.`)
         }
       }
       A.clear()
-      t.print(fields[k].trim() || '(empty)')
+      fields.forEach((x) => t.print(x))
       t.step('end', `${fields.length} fields.${naive === fields.length ? '' : ` split(",") would make ${naive} pieces.`}`)
     })
   },

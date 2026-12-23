@@ -1,14 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, typed, whole, wholes } from '../own'
 
 /*
  * Special methods: which one print asks for, how a set finds an object, who
  * answers a + b, and how a for loop talks to an object.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── str or repr? ───────────── */
 
@@ -19,13 +17,13 @@ export const show: Algorithm = {
   legend: { active: 'answers', dim: 'missing' },
   inputs: [
     { name: 'r', label: 'Rupees', type: 'number', default: '50', min: 1, max: 999 },
-    { name: 's', label: 'Has __str__', type: 'string', default: 'no', hint: 'yes or no' },
+    { name: 's', label: 'Second method', type: 'string', default: 'text', hint: '__str__ or text' },
   ],
-  random: () => ({ r: String(rint(1, 99) * 10), s: ['yes', 'no'][rint(0, 1)] }),
+  random: () => ({ r: String(rint(1, 99) * 10), s: ['__str__', 'text'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
-    const r = num(inp.r, 50, 1, 999)
-    const has = String(inp.s ?? '').trim().toLowerCase() === 'yes'
+    const r = whole(inp.r, 1, 999)
+    const has = oneOf(inp.s, ['__str__', 'text']) === '__str__'
     return trace((t) => {
       const G = t.grid('g', [['–', '–'], ['–', '–'], ['–', '–']], { rowLabels: ['print', 'repr', 'in a list'], colLabels: ['__str__', '__repr__'] })
       const R = `Money(${r})`
@@ -40,7 +38,7 @@ export const show: Algorithm = {
         G.role(i, 1, 'active')
         return R
       }
-      t.step('start', `m = Money(${r}). ${has ? 'The class has both methods.' : 'The class has __repr__, but no __str__.'}`)
+      t.step('start', `m = Money(${r}). ${has ? 'The class has __str__ and __repr__.' : 'It has __repr__, but no __str__: text is only a name like any other.'}`)
       t.ask({ q: 'What will print(m) show?', answer: has ? `₹${r}` : R, wrong: [has ? R : `₹${r}`, '<Money object at 0x…>'], why: has ? 'print asks __str__ first.' : 'With no __str__, __repr__ steps in.' })
       t.print(row(0, true))
       t.step('print', has ? 'print asks for __str__, the text for people.' : 'print asks for __str__. There is none, so __repr__ answers.')
@@ -72,10 +70,9 @@ export const hash: Algorithm = {
   },
   code: {},
   run: (inp) => {
-    const got = (Array.isArray(inp.a) ? (inp.a as number[]) : []).map((v) => num(v, 1, 0, 99))
-    const a = [...new Set(got)].slice(0, 3)
-    if (a.length < 2) a.splice(0, 9, 12, 7, 9)
-    const x = num(inp.x, 9, 0, 99)
+    const a = wholes(inp.a, 2, 3, 0, 99)
+    if (new Set(a).size < a.length) throw new Error('Type different numbers: a set keeps each one only once.')
+    const x = whole(inp.x, 0, 99)
     const M = 3
     return trace((t) => {
       const G = t.grid('g', Array.from({ length: M }, () => ['', '', '']), { rowLabels: Array.from({ length: M }, (_, i) => `drawer ${i}`), label: 'inside the set' })
@@ -101,7 +98,7 @@ export const hash: Algorithm = {
         t.step('eq', `P(${v}) == P(${x})? __eq__ says ${hit ? 'True. Found.' : 'False.'}`)
       }
       t.print(hit ? 'True' : 'False')
-      t.step('after', hit ? 'Without __hash__ it would look in another drawer and never find it.' : `Nothing equal in drawer ${d}, so it is not in the set. No other drawer is opened.`)
+      t.step('after', hit ? 'With __eq__ alone, Python takes __hash__ away, and s.add would be a TypeError.' : `Nothing equal in drawer ${d}, so it is not in the set. No other drawer is opened.`)
     })
   },
 }
@@ -120,8 +117,8 @@ export const plus: Algorithm = {
   random: () => ({ m: String(rint(10, 99)), n: String(rint(1, 20)) }),
   code: {},
   run: (inp) => {
-    const m = num(inp.m, 30, 0, 999)
-    const n = num(inp.n, 5, 0, 999)
+    const m = whole(inp.m, 0, 999)
+    const n = whole(inp.n, 0, 999)
     return trace((t) => {
       const G = t.grid('e', [[`Rs(${m})`, '+', String(n)], ['', '', '']], { rowLabels: ['ask', 'result'] })
       G.role(0, 0, 'active')
@@ -160,12 +157,11 @@ export const seq: Algorithm = {
   title: 'What a for loop asks',
   blurb: 'len, [ ], in and for each ask one special method.',
   legend: { active: 'handed out', done: 'had its turn', compare: 'asked for' },
-  inputs: [{ name: 'a', label: 'Songs', type: 'string', default: 'Lahar Safar Umeed', hint: 'up to 4 words' }],
+  inputs: [{ name: 'a', label: 'Songs', type: 'string', default: 'Lahar Safar Umeed', hint: '2 to 4 words' }],
   random: () => ({ a: ['Lahar Safar Umeed', 'Roja Kajra', 'Dil Dhun Raat Megh'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    let a = String(inp.a ?? '').trim().split(/\s+/).map((w) => w.replace(/[^a-z]/gi, '').slice(0, 7)).filter(Boolean).slice(0, 4)
-    if (a.length < 2) a = ['Lahar', 'Safar', 'Umeed']
+    const a = typed(inp.a, /^[a-z]{1,7}(\s+[a-z]{1,7}){1,3}$/i, 'Type 2 to 4 words of up to 7 English letters.').split(/\s+/)
     return trace((t) => {
       const A = t.array('s', a, { label: 'p._songs' })
       t.step('start', 'p is a Playlist. The list is kept inside of it.')

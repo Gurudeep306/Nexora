@@ -87,12 +87,13 @@ const window: Page = {
       tests: [
         { input: '3\n30 28 27 25 26\n', output: '30\n30\n30\n28\n27\n' },
         { input: '1\n5 2 8\n', output: '5\n2\n8\n' },
-        { input: '2\n9 1 1 4\n', output: '9\n9\n1\n4\n' },
+        { input: '2\n9 10 1 4\n', output: '9\n10\n10\n4\n' },
       ],
       hints: ['`last = deque(maxlen=k)`', 'Append each reading, then look at the whole window.', '`max(last)` works on a deque as on a list.'],
       slips: [
-        { id: 'all-time', out: ['30\n30\n30\n30\n30\n', '5\n5\n8\n', '9\n9\n9\n9\n'], say: 'This is the largest of all so far. Old readings never leave your window.' },
-        { id: 'waits', out: ['30\n28\n27\n', '5\n2\n8\n', '9\n1\n4\n'], say: 'The first readings have no answer. Print one even while the window is still filling.' },
+        { id: 'all-time', out: ['30\n30\n30\n30\n30\n', '5\n5\n8\n', '9\n10\n10\n10\n'], say: 'This is the largest of all so far. Old readings never leave your window.' },
+        { id: 'waits', out: ['30\n28\n27\n', '5\n2\n8\n', '10\n10\n4\n'], say: 'The first readings have no answer. Print one even while the window is still filling.' },
+        { id: 'as-text', out: ['30\n30\n30\n28\n27\n', '5\n2\n8\n', '9\n9\n10\n4\n'], say: 'The window is right, but 9 counts as larger than 10. Texts are compared letter by letter. Make numbers first.' },
       ],
     },
     { t: 'check', ids: ['col-wi-full', 'col-wi-left', 'col-wi-tail'] },

@@ -20,6 +20,7 @@ print(cost)
   doctor: {
     'by-name': swap(s.doctor, ['next(numbers), name', 'name, name']),
     least: swap(s.doctor, ['(int(p),', '(-int(p),']),
+    'as-text': swap(s.doctor, ['(int(p),', '(p,']),
   },
   budget: {
     'both-left': swap(s.budget, ['bisect_right(prices, high)', 'bisect_left(prices, high)']),

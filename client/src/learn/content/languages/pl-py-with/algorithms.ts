@@ -1,16 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, typed } from '../own'
 
 /*
  * with: the door that always closes, what __exit__ does with an error, and a
  * generator cut in two halves by one yield.
  */
-
-const pick = (v: unknown, all: string[], d: string) => {
-  const x = String(v ?? '').trim().toLowerCase()
-  return all.includes(x) ? x : d
-}
 
 /* ───────────── In, body, out ───────────── */
 
@@ -23,7 +19,7 @@ export const door: Algorithm = {
   random: () => ({ e: ['yes', 'no'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
-    const bad = pick(inp.e, ['yes', 'no'], 'yes') === 'yes'
+    const bad = oneOf(inp.e, ['yes', 'no']) === 'yes'
     return trace((t) => {
       const G = t.grid('a', [[''], [''], [''], ['']], { rowLabels: ['__enter__', 'step 1', 'step 2', '__exit__'] })
       const run = (r: number, text: string, role: 'active' | 'removed' = 'active') => {
@@ -70,8 +66,8 @@ export const swallow: Algorithm = {
   random: () => ({ e: ['KeyError', 'ValueError', 'none'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const got = pick(inp.e, ['keyerror', 'valueerror', 'none'], 'keyerror')
-    const e = { keyerror: 'KeyError', valueerror: 'ValueError', none: 'None' }[got] as string
+    const got = oneOf(inp.e, ['KeyError', 'ValueError', 'none'])
+    const e = got === 'none' ? 'None' : got
     const yes = e === 'KeyError'
     return trace((t) => {
       const G = t.grid('g', [['–'], ['–'], ['–']], { rowLabels: ['block', '__exit__ gets', 'it answers'], label: 'with Ignore(KeyError)' })
@@ -106,7 +102,7 @@ export const halves: Algorithm = {
   random: () => ({ t: ['h1', 'b', 'p', 'li'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    const g = String(inp.t ?? '').replace(/[^a-z0-9]/gi, '').slice(0, 4) || 'h1'
+    const g = typed(inp.t, /^[a-z][a-z0-9]{0,3}$/i, 'Type a tag of 1 to 4 letters or digits, like h1.')
     return trace((t) => {
       const G = t.grid('g', [['before', ''], ['yield', 'the block'], ['after', '']], { colLabels: ['tag', 'with'] })
       t.step('start', 'The generator has two halves, with a yield between them.')

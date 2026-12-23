@@ -16,7 +16,7 @@ d.popleft()         # @left,after
     'pl-py-col-window': prog`
 last = deque(maxlen={=k})   # @start
 
-for x in readings:
+for x in [{=a}]:
     last.append(x)     # @push
     print(sum(last))   # @push
 # the rest is gone   @after
@@ -25,19 +25,17 @@ for x in readings:
 word = "{=w}"            # @start
 c = Counter(word)        # @count
 
-letter, n = \
-    c.most_common(1)[0]  # @top
-print(letter, n)         # @top
+top = c.most_common(1)   # @top
+print(*top[0])           # @top
 `,
     'pl-py-col-default': prog`
 groups = defaultdict(list) # @start
 
 words = "{=w}"
 for w in words.split():
-    groups[w[0]]           # @make
-        .append(w)         # @add
-
-print(dict(groups))        # @after
+    g = groups[w[0]]       # @make
+    g.append(w)            # @add
+# no if for a new key   @after
 `,
   },
   syntax: {

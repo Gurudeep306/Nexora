@@ -6,7 +6,8 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-py-fil-path': prog`
-# "{=p}"
+s = "{=p}"
+first, *rest = s.split("/")
 p = Path(first)       # @start
 for part in rest:
     p = p / part      # @join
@@ -19,13 +20,15 @@ print(p.parent)       # @parent
 `,
     'pl-py-fil-modes': prog`
 modes = "{=m}".split()    # @start
+xs = "tea bus pen egg".split()
 
 for m, x in zip(modes, xs):
     with open("list.txt",
               m) as f:   # @wipe
         f.write(x + "\n") # @write
 
-# read it again   @after
+with open("list.txt") as f:
+    print(f.read(), end="") # @after
 `,
     'pl-py-fil-json': prog`
 d = {"name": "{=w}",
@@ -43,7 +46,7 @@ back = json.loads(s)  # @load
 rows = csv.reader(f)  # @start
 
 for row in rows:      # @cut,keep
-    print(len(row))   # @end
+    print(*row, sep="\n") # @end
 `,
   },
   syntax: {

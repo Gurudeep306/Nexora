@@ -1,14 +1,12 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, typed, whole } from '../own'
 
 /*
  * How objects live: names that point, copies that go only one level deep, a
  * count of the names, and two objects that keep each other alive.
  */
-
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── Names point ───────────── */
 
@@ -21,7 +19,7 @@ export const names: Algorithm = {
   random: () => ({ x: String(rint(1, 99)) }),
   code: {},
   run: (inp) => {
-    const x = num(inp.x, 9, 0, 99)
+    const x = whole(inp.x, 0, 99)
     return trace((t) => {
       const S = t.calls('s')
       S.push('main').object('l', 'a list', [1, 2, ' ']).ref('a', 'l').role('a', 'active')
@@ -57,8 +55,8 @@ export const copies: Algorithm = {
   random: () => ({ k: ['copy', 'deepcopy'][rint(0, 1)], x: String(rint(50, 100)) }),
   code: {},
   run: (inp) => {
-    const deep = /^\s*deep/i.test(String(inp.k ?? ''))
-    const x = num(inp.x, 99, 0, 100)
+    const deep = oneOf(inp.k, ['copy', 'deepcopy']) === 'deepcopy'
+    const x = whole(inp.x, 0, 100)
     return trace((t) => {
       const S = t.calls('s')
       S.object('a', 'a', ["'om'", '·']).object('m', 'marks', [70, 80]).far('m').aim('a', 1, 'm').clear()
@@ -92,7 +90,7 @@ export const count: Algorithm = {
   random: () => ({ o: ['a', 'b'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
-    const one = /^\s*b/i.test(String(inp.o ?? '')) ? 'b' : 'a'
+    const one = oneOf(inp.o, ['a', 'b'])
     const two = one === 'a' ? 'b' : 'a'
     return trace((t) => {
       const S = t.calls('s')
@@ -142,9 +140,9 @@ export const ring: Algorithm = {
   random: () => ({ p: ['Asha', 'Zoya'][rint(0, 1)], q: ['Ravi', 'Om'][rint(0, 1)] }),
   code: {},
   run: (inp) => {
-    const w = (v: unknown, d: string) => String(v ?? '').replace(/[^a-z]/gi, '').slice(0, 6) || d
-    const p = w(inp.p, 'Asha')
-    const q = w(inp.q, 'Ravi')
+    const w = (v: unknown) => typed(v, /^[a-z]{1,6}$/i, 'Type a name of 1 to 6 English letters.')
+    const p = w(inp.p)
+    const q = w(inp.q)
     return trace((t) => {
       const S = t.calls('s')
       S.push('main')

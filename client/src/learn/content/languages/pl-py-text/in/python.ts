@@ -10,7 +10,7 @@ x = {=x}
 print(f"{x}")          # @plain
 print(f"{x:.2f}")      # @point
 print(f"{x:,.2f}")     # @comma
-print(f"{x:>10,.2f}")  # @pad
+print(f"|{x:>10,.2f}|") # @pad
 # in a column   @after
 `,
     'pl-py-txt-search': prog`

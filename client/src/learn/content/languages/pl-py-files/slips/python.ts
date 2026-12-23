@@ -1,4 +1,5 @@
 import type { PackSlips } from '../../pack'
+import { prog } from '../../prog'
 import { swap } from '../../swap'
 import s from '../solutions/python'
 
@@ -15,10 +16,23 @@ const slips: PackSlips = {
   class: {
     'as-zero': swap(s.class, ['s["mark"] for s in students if s.get("mark") is not None', 's.get("mark") or 0 for s in students']),
     'no-zero': swap(s.class, ['if s.get("mark") is not None', 'if s.get("mark")']),
+    'no-key': swap(s.class, ['s.get("mark") is not None', 's["mark"] is not None']),
   },
   'by-city': {
     glued: swap(s['by-city'], ['defaultdict(int)', 'defaultdict(str)'], ['int(row["amount"])', 'row["amount"]']),
     count: swap(s['by-city'], ['int(row["amount"])', '1']),
+    'by-split': prog`
+import sys
+from collections import defaultdict
+
+total = defaultdict(int)
+next(sys.stdin)
+for line in sys.stdin:
+    cells = line.strip().split(",")
+    total[cells[1]] += int(cells[2])
+for city, amount in sorted(total.items()):
+    print(city, amount)
+`,
   },
 }
 export default slips
