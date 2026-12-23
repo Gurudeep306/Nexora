@@ -1,0 +1,131 @@
+{
+ "title": "1, 4, 6, 8, …",
+ "hint": "A tail first, then a ring of two.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aaaa",
+  "aaa",
+  "a"
+ ],
+ "machine": {
+  "alphabet": [
+   "a"
+  ],
+  "start": "0",
+  "accept": [
+   "1",
+   "4"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "length 0"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.2,
+     0
+    ],
+    "means": "length 1"
+   },
+   {
+    "id": "2",
+    "at": [
+     2.4,
+     0
+    ],
+    "means": "length 2"
+   },
+   {
+    "id": "3",
+    "at": [
+     3.6,
+     0
+    ],
+    "means": "length 3, 5, 7, …"
+   },
+   {
+    "id": "4",
+    "at": [
+     4.8,
+     0
+    ],
+    "means": "length 4, 6, 8, …"
+   }
+  ],
+  "delta": {
+   "0": {
+    "a": "1"
+   },
+   "1": {
+    "a": "2"
+   },
+   "2": {
+    "a": "3"
+   },
+   "3": {
+    "a": "4"
+   },
+   "4": {
+    "a": "3"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Write the verdicts",
+   "text": "Lengths 0 to 7: no yes no no yes no yes no. From 3 on it repeats: no yes, no yes.",
+   "states": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "title": "Walk the tail",
+   "text": "One state per length, as long as the verdicts are still irregular.",
+   "arcs": [
+    [
+     "0",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "2",
+     "a"
+    ],
+    [
+     "3",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "Bend back to 3, not to 2",
+   "text": "After 4 comes “no, yes, no, yes”, which is what 3 sees. 2 sees “no, no”. Total: 5 states.",
+   "arcs": [
+    [
+     "4",
+     "a"
+    ]
+   ],
+   "accept": [
+    "1",
+    "4"
+   ]
+  }
+ ]
+}

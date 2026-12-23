@@ -1,0 +1,8 @@
+{
+  "title": "Write the grammar yourself",
+  "kind": "ask",
+  "ask": "Write a right-linear or left-linear grammar for all strings of a’s and b’s that start with a and have even length.",
+  "answer": "grammar",
+  "target": "S -> aA\nA -> aB | bB | a | b\nB -> aA | bA",
+  "tip": "S makes the first a. Then let one variable mean “odd so far” and one “even so far”."
+}

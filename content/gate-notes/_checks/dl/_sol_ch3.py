@@ -445,6 +445,7 @@ SOLUTIONS["cse-2025-2-cs-33"] = {
     "steps": [
         {"title": "Read the map", "body": "Rows $wx$, columns $yz$: rows 1 and 4 read 1 0 0 1, rows 2 and 3 read 0 1 1 0. 1s: $m_0, m_2, m_8, m_{10}$ (corners) and $m_5, m_7, m_{13}, m_{15}$ (centre).", "scene": {"groups": [grp("x'z'", W, "accent"), grp("xz", W, "success")]}},
         {"title": "Option by option", "body": "(A) the four corner minterms written out plus $xz$: same set. (B) has $w\\overline{x}yz = m_{11}$ (a 0) and lacks $m_8, m_{10}$. (C) has $w\\overline{x}\\,\\overline{y}z = m_9$ (a 0) and lacks $m_2, m_{10}$. (D) $\\overline{x}\\,\\overline{z} + xz$ is the minimal form."},
+        {"title": "Conclude", "body": "(A) and (D) give exactly the eight 1s of the map, so both represent $F$. (B) and (C) do not. The answer is (A) and (D)."},
     ],
     "answer": {"value": "(A) and (D)", "choice": ["A", "D"], "matchesKey": True},
     "optionAnalysis": [
@@ -465,6 +466,7 @@ SOLUTIONS["cse-2026-2-cs-30"] = {
     "steps": [
         {"title": "Binary patterns", "body": "0–3 are $00{-}{-}$ and 8–11 are $10{-}{-}$: in all eight, $B = 0$; $A$, $C$, $D$ take every combination."},
         {"title": "On the map", "body": "Rows $AB = 00$ (top) and $10$ (bottom) are neighbours across the top/bottom border: an octet. $2^3$ cells keep $4 - 3 = 1$ literal: $\\overline{B}$.", "scene": {"groups": [grp("B'", ABCD, "accent")]}},
+        {"title": "Match the option", "body": "$F = \\overline{B}$, written $B'$ in the options: option (B). Check: $m_4$ ($0100$) has $B = 1$ and is not in the list, as expected."},
     ],
     "answer": {"value": "(B) $B'$", "choice": ["B"], "matchesKey": True},
     "optionAnalysis": [
@@ -699,6 +701,7 @@ SOLUTIONS["cse-2012-cs-30"] = {
     "steps": [
         {"title": "Read the 1s", "body": "In $(a, b, c, d)$: $m_0$, $m_8$ (row 00), $m_9$ (row 01, column 10), $m_2$ (row 10, column 00). Xs: $m_4$, $m_{12}$, $m_1$, $m_{10}$.", "scene": {"groups": []}},
         {"title": "Loops", "body": "Corners with $X_{10}$: $\\overline{b}\\,\\overline{d}$ ($m_0, m_2, m_8, X_{10}$). $m_9$ needs $\\overline{b}\\,\\overline{c}$ ($m_0, X_1, m_8, m_9$). Both are essential ($m_2$ only in the first, $m_9$ only in the second).", "scene": {"groups": [grp("b'd'", CDAB_l, "accent"), grp("b'c'", CDAB_l, "success")]}},
+        {"title": "Write the answer", "body": "The two loops cover all four 1s ($m_0, m_2, m_8, m_9$) and touch no 0. So the minimal form is $\\overline{b}\\,\\overline{d} + \\overline{b}\\,\\overline{c}$: option (B)."},
     ],
     "answer": {"value": "(B) $\\overline{b}\\,\\overline{d} + \\overline{b}\\,\\overline{c}$", "choice": ["B"], "matchesKey": True},
     "optionAnalysis": [
@@ -720,6 +723,7 @@ SOLUTIONS["cse-2014-3-cs-7"] = {
     "steps": [
         {"title": "Plot", "body": "Over $(P, Q, R, S)$: 1s at $m_0$, $m_5$, $m_{10}$, $m_{15}$; Xs at $m_2$, $m_7$, $m_8$, $m_{13}$.", "scene": {"groups": []}},
         {"title": "Loop", "body": "Corners $m_0, X_2, X_8, m_{10}$: $\\overline{Q}\\,\\overline{S}$. Centre $m_5, X_7, X_{13}, m_{15}$: $QS$.", "scene": {"groups": [grp("Q'S'", PQRS, "accent"), grp("QS", PQRS, "success")]}},
+        {"title": "Write the answer", "body": "The two groups of four cover every 1 ($m_0, m_{10}$ in the first, $m_5, m_{15}$ in the second). So $F = \\overline{Q}\\,\\overline{S} + QS$: option (B)."},
     ],
     "answer": {"value": "(B) $\\overline{Q}\\,\\overline{S} + QS$", "choice": ["B"], "matchesKey": True},
     "optionAnalysis": [

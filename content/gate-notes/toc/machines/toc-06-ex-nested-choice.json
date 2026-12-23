@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "Three in a row: two ways",
+  "hint": "Each row of three parts has two groupings.",
+  "rules": [
+    "S → SS | (S) | ()"
+  ],
+  "tries": [
+    "()()()",
+    "(())()"
+  ],
+  "max": 8
+}

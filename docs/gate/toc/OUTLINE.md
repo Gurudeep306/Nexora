@@ -18,18 +18,18 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 ## Chapters
 | # | Chapter | Folder | Built by | Lessons | Categories | PYQs | 2016 or later |
 |---|---|---|---|---|---|---|---|
-| 1 | Strings and languages | `01-foundations` | Part I | 1 | 5 | 5 | 1 |
-| 2 | Deterministic finite automata | `02-finite-automata` | Benchmark | 2 | 14 | 33 | 10 |
-| 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 21 | 34 | 8 |
+| 1 | Strings and languages | `01-foundations` | Part I | 2 | 10 | 5 | 1 |
+| 2 | Deterministic finite automata | `02-finite-automata` | Benchmark | 2 | 17 | 33 | 10 |
+| 3 | Nondeterminism and the smallest DFA | `03-nfa-and-minimisation` | Part A | 6 | 26 | 34 | 8 |
 | 4 | Regular expressions | `04-regular-expressions` | Part B | 4 | 14 | 40 | 10 |
-| 5 | Regular or not? | `05-regular-or-not` | Part C | 4 | 15 | 35 | 9 |
-| 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 15 | 36 | 10 |
-| 7 | Pushdown automata | `07-pushdown-automata` | Part E | 3 | 10 | 29 | 5 |
-| 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 11 | 33 | 14 |
+| 5 | Regular or not? | `05-regular-or-not` | Part C | 5 | 20 | 35 | 9 |
+| 6 | Context-free grammars | `06-context-free-grammars` | Part D | 4 | 19 | 36 | 10 |
+| 7 | Pushdown automata | `07-pushdown-automata` | Part E | 4 | 17 | 29 | 5 |
+| 8 | Context-free or not? | `08-context-free-or-not` | Part F | 3 | 15 | 33 | 14 |
 | 9 | Turing machines and language classes | `09-turing-machines` | Part G | 4 | 15 | 27 | 7 |
-| 10 | Undecidability | `10-undecidability` | Part H | 6 | 13 | 34 | 11 |
-| 11 | Revision | `11-revision` | Part I | 1 | 3 | 0 | 0 |
-| | **Total** | | | **38** | **136** | **306** | **85** |
+| 10 | Undecidability | `10-undecidability` | Part H | 6 | 16 | 34 | 11 |
+| 11 | Revision | `11-revision` | Part I | 2 | 5 | 0 | 0 |
+| | **Total** | | | **42** | **174** | **306** | **85** |
 
 ## Chapter 1: Strings and languages
 
@@ -39,9 +39,9 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 - Goal: Read any language written in set notation and compute with it: length, substrings, concatenation, powers, star, ∅ against {ε}.
 - Needs first: none
 - `pyq_topics`: toc/regular
-- Lab: none (small checks only)
+- Lab: none; the figures are `:::strings` (`docs/ui/strings-figures.md`), each open to the student's own input
 - Traps: ∅* = {ε}; L⁰ = {ε}, even for L = ∅; L⁺ contains ε exactly when L does.
-- PYQs: 5
+- PYQs: 4
 
 | Category | The animation | PYQs |
 |---|---|---|
@@ -49,7 +49,28 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | ∅, {ε} and what concatenation does to them | Two trays of strings are multiplied pair by pair; with ∅ no pair forms, with {ε} every string comes back unchanged | `cse-2013-cs-8` |
 | Concatenation does not match counts | aⁿ and bⁿ drawn as two independent dials; turning them separately shows aabbb is in L₁L₂ | `cse-2014-2-cs-15` |
 | Is this string in L*? | The string is cut left to right into tiles from L; a dead cut backs up and tries the next tile, and a wrong option gets stuck | `cse-2012-cs-25` |
+
+### toc-01-02-language-laws · Powers, laws and counting
+
+- Scope: GATE; counting is GATE support
+- Goal: Decide which claims about all languages are true, reverse an expression, and make the four counts GATE asks for.
+- Needs first: strings-languages
+- `pyq_topics`: toc/regular
+- Lab: none; the figures are `:::strings`
+- Traps: (L₁L₂)* is not L₁*L₂*; joining does not spread over ∩; 2x fits "no 111" until length 3.
+- PYQs: 1
+
+Related past questions from Discrete Maths, embedded and not counted: cse-1998-a-23 (in toc-01-01), cse-2003-cs-7,
+cse-2016-1-cs-2, cse-2015-1-cs-49, cse-2025-1-cs-20, cse-1999-a-3.
+
+| Category | The animation | PYQs |
+|---|---|---|
 | L⁰, L¹, L², … and when they stop growing | Lengths light up on a number line power by power until two rows are equal | **`cse-2018-cs-52`** |
+| Read a language backwards | (LM)ᴿ worked out one operation at a time on the student's own sets, next to the wrong order | — |
+| True for every language? | Both sides of six claims, and the shortest string that is on one side only | — |
+| Count subsequences and languages | Every symbol is kept or left; a repeated letter gives the same string twice | — |
+| Count strings that avoid a pattern | Only good strings grow; a bad one is struck out and nothing follows it | — |
+| No equal neighbours, and at least one pair | The same growth over three letters: every string has two good followers | — |
 
 ## Chapter 2: Deterministic finite automata
 
@@ -68,6 +89,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Run a given string | The tape head reads one symbol, the arrow lights, the state moves; accept or reject at the end | `it-2006-cs-3` |
 | Say in words what a DFA accepts | Each state gets a memory label (“just read ba”) as sample strings pass through; the labels add up to the language | `cse-2004-cs-86` `cse-2005-cs-53` `it-2007-cs-47` `cse-2009-cs-41` **`cse-2025-1-cs-40`** |
 | Count accepted strings of a fixed length | A number sits on every state (how many strings end here); each step pushes the counts along the arrows | `cse-2003-cs-50` **`cse-2021-2-cs-17`** |
+| How many DFAs are possible | One machine is built choice by choice; the count multiplies at every arrow and every ring | — |
 | Compare the languages of two machines | Both machines run on the same string side by side; the first string that splits them is kept as the witness | **`cse-2026-2-cs-37`** |
 
 ### toc-02-02-dfa-design · Design a minimal DFA: every category
@@ -84,11 +106,13 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Starts with a given string | The chain for the prefix is laid state by state; any wrong symbol drops to the dead state | — |
 | Ends with a given string | After each symbol the machine keeps the longest suffix that is still a prefix of the pattern; the fall-back arrows appear one by one | `cse-1998-a-40` `cse-2015-2-cs-53` **`cse-2021-1-cs-38`** |
+| The first and the last symbol together | One branch per first symbol; inside it only the latest symbol moves | — |
 | Contains a substring | Same matching chain, but the last state locks; complementing it afterwards keeps the state count | `cse-2001-b-53-a` `cse-2015-3-cs-18` |
 | Avoids a substring or a run | The “contains” machine is built, then its accepting and other states swap: the locked state becomes the trap | `cse-1993-ii-c-27` `cse-2000-b-7-a` `cse-2012-cs-46` **`cse-2023-cs-53`** |
 | A given symbol at the k-th place from the left | A counter chain walks to position k, tests it, then checks the length that remains | **`cse-2017-2-cs-25`** |
 | Conditions on length: exactly, at least, divisible | A chain for “exactly n” and a ring for “divisible by n”, morphing from one to the other | `cse-1999-a-4` `cse-2002-a-38` **`cse-2016-2-cs-16`** |
 | Counts of two symbols, each modulo something | A grid of states: one symbol moves along the row, the other down the column, both wrapping round; accepting cells are shaded for and / or / but not | `cse-1997-b-65` `cse-2001-a-30` `cse-2001-b-53-b` `cse-2007-cs-29` **`cse-2020-cs-51`** |
+| Counts with a limit: exactly, at least, at most | Two counts walk down and across; passing an upper limit drops into one shared dead state | — |
 | A binary number modulo n | The value r becomes (2r + b) mod n; the arithmetic is shown on the arrow as it is drawn | `cse-1998-a-57` `cse-2006-cs-30` |
 | One-letter alphabets: lengths that can be made | A number line where reachable lengths light up; the line curls into a tail and a loop once the pattern repeats | `cse-2006-cs-34` `cse-2011-cs-42` |
 | A running value (product mod 7, composed functions) | Each symbol turns a dial to the next value; only the values the dial can reach become states | **`cse-2019-cs-48`** **`cse-2025-2-cs-50`** |
@@ -128,6 +152,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | ε-closure and δ̂ on a string | The set floods along ε-arrows, then moves on a symbol, then floods again | **`cse-2017-2-cs-39`** |
 | The language (or complement) of a small ε-NFA | Every ε-loop is walked once to show it reads nothing; the accepted strings are listed as they appear | `cse-2012-cs-12` |
 | Union, concatenation and star by adding ε-arrows | Two machines slide together; the new ε-arrows are drawn one by one and tested with a string | `cse-1996-b-60` |
+| Remove the ε-arrows | For each state and symbol: slide, read, slide; the new arrow is drawn beside the old machine | — |
 
 ### toc-03-03-subset-construction · NFA to DFA, and how many states it can cost
 
@@ -143,6 +168,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Do the conversion | The table of subsets grows row by row while the new DFA draws itself beside it; unreachable subsets never appear | `cse-2002-b-69-b` |
 | k-th symbol from the end | A window of the last k symbols slides: 2ᵏ different windows, so 2ᵏ states, against k + 1 for the NFA | `cse-1991-b-17-b` **`cse-2017-1-cs-22`** |
+| Read a machine backwards | Every arrow turns round, start and ring change over, and the reverse is determinised | — |
 | What must be true of the sizes n and m | A slider for m from 1 to 2ⁿ; each claim in the options is shown true, or beaten by a real pair of machines | `cse-2001-a-6` `it-2008-it-6` **`cse-2018-cs-6`** **`cse-2025-1-cs-18`** **`cse-2026-1-cs-16`** |
 
 ### toc-03-04-product-and-complement · Product, complement and comparing two DFAs
@@ -160,6 +186,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Build the product machine | Two machines run together; the pair of states moves on a grid, and shading the accepting cells changes ∩ into ∪ into − | `it-2007-cs-50` `cse-2008-cs-49` `cse-2015-1-cs-52` |
 | Complement by swapping states | The accepting rings move to the other states; the same string flips its verdict | `it-2008-it-32` |
 | Is L(M₁) inside L(M₂)? | The product is searched for one bad pair (accepts in M₁, not in M₂); the path to it is the counterexample | `cse-1999-b-54-b` |
+| Do two DFAs accept the same language? | Pairs are walked, shortest string first, until one pair gives different answers or none are left | — |
 
 ### toc-03-05-minimise-dfa · Minimise a DFA
 
@@ -175,13 +202,14 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Minimise a given DFA | Unreachable states fade; the groups split round by round with the symbol that splits them; then the states merge | `cse-2007-cs-75` `cse-2011-cs-45` `cse-2013-cs-33` |
 | Are these two states distinguishable? | Two tokens start at the two states and read the same string until exactly one of them accepts | **`cse-2024-1-cs-40`** |
+| The table of pairs | The triangle of boxes is marked round by round; the boxes left empty merge | — |
 | What the minimal size tells you about L | Languages with a 2-state machine are laid out; complementing keeps the size, removing one string can change it | `cse-2000-a-2-8` **`cse-2021-2-cs-9`** |
-| Minimise a machine with outputs (older papers) | The first split is by output row, then refinement as usual | `cse-1997-b-70-a` `cse-1997-b-70-b` |
+| Minimise a machine that writes output | The first split is by output row, then refinement as usual | `cse-1997-b-70-a` `cse-1997-b-70-b` |
 
 ### toc-03-06-machines-with-output · Moore and Mealy machines
 
 - Scope: GATE, low priority
-- Goal: Read a machine that writes output, and convert between the two kinds. Short lesson: not named in the syllabus and not asked under TOC since 1997.
+- Goal: Read a machine that writes output, and convert between the two kinds. Not named in the TOC syllabus; asked under Digital Logic, last in 2025.
 - Needs first: dfa
 - `pyq_topics`: toc/regular
 - Traps: A Moore machine writes one more symbol than a Mealy machine (the start state’s output).
@@ -190,8 +218,12 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Category | The animation | PYQs |
 |---|---|---|
 | Add two numbers of any length | Two bit strings feed in from the right; the only memory is the carry, shown as the state | `cse-1994-a-3-3` |
+| What does this machine do? | One string is followed while each state is named by what it remembers | — |
 | Shortest input that forces a state | Every possible start state gets a token; the inputs merge the tokens into one | `cse-1995-a-48` |
 | Moore to Mealy and back | Output labels slide from states to arrows, and a state splits when two outputs meet on it | — |
+
+Asked under Digital Logic and embedded here as well, not counted above: `cse-1996-a-48` and `cse-2025-1-cs-49` in
+lesson 5; `cse-2001-b-59-a`, `cse-2002-a-30`, `cse-2005-cs-63`, `cse-2009-cs-27` and `cse-2021-2-cs-28` in lesson 6.
 
 ## Chapter 4: Regular expressions
 
@@ -311,6 +343,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Prove a language is not regular | You pick the string, the opponent cuts x y z, y repeats and the counts break; every legal cut is tried | — |
 | Smallest value that works as a pumping length | For a union of two unary loops, a candidate length is tested with the longest string that cannot be pumped | **`cse-2019-cs-15`** |
 | What satisfying the lemma does not prove | A non-regular language survives every round of the game | `it-2005-cs-40` |
+| Empty, finite or infinite? | Useless states are crossed out; a loop that is left means infinite, so a length from n to 2n − 1 is accepted | — |
 
 ### toc-05-04-myhill-nerode · Myhill–Nerode: states are classes of strings
 
@@ -325,6 +358,22 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Name the equivalence classes | Strings drop into bins; a test ending separates two strings, and a new bin opens | `it-2006-cs-29` |
 | Prove non-regularity with infinitely many classes | ε, a, aa, aaa… each get their own bin because bⁿ separates them | — |
+
+### toc-05-05-regular-shortcuts · Shortcuts: simplify, combine, rename
+
+- Scope: GATE
+- Goal: Turn a language that looks new into a known one with a single extra step.
+- Needs first: closure-regular, is-it-regular
+- `pyq_topics`: toc/regular
+- Traps: A regular result proves nothing about the parts; never reason backwards from h(L).
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Make it simpler first | A regular sieve lets one shape through; what falls through is aⁿbⁿ | — |
+| Two non-regular languages can give a regular one | Two hard languages side by side; their union, intersection, product or star fills up to an easy one | — |
+| The star of one letter | Sums of block lengths light up on a line until no gap is left; the tail and loop of the DFA are read off | — |
+| Replace letters, cut off endings | The machine is edited: arrows become paths, arrows are redrawn, accepting states change | — |
 
 ## Chapter 6: Context-free grammars
 
@@ -345,6 +394,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Recursive in the middle, yet regular | The rule grows both ends, but with the same letter: only the length matters | `cse-2000-a-1-5` **`cse-2023-cs-29`** |
 | Which of these strings is generated? | A derivation is searched top down; a wrong option breaks a count that every rule keeps | `it-2006-cs-4` `cse-2007-cs-78` `it-2007-cs-48` `it-2008-it-78` **`cse-2017-1-cs-34`** |
 | Which count relations always hold? | A balance sheet per rule: (#a, #b) added by each rule; the totals stay on one side of a line | **`cse-2024-2-cs-42`** **`cse-2026-1-cs-42`** |
+| Three blocks: who is paired with whom? | Arcs join each symbol to its partner; they nest or stand side by side, and never cross | — |
 | Write a grammar for a condition | aⁱbʲ with i ≠ j: the matched core forms first, then the surplus is added on one side only | `cse-1998-b-66-b` `cse-2006-cs-84` |
 | Number of steps in a derivation | A step counter runs beside the derivation; each step is charged to the symbol it creates | `cse-2006-cs-85` |
 
@@ -363,6 +413,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | How many parse trees? | The top split point moves along the string; each split multiplies the counts of its two sides | `it-2005-cs-83-1` `it-2005-cs-83-2` `cse-2007-cs-79` `it-2008-it-79` |
 | Smallest string with two trees | Two trees for bcde grow side by side and differ at the marked node | `cse-1997-a-55-b` |
 | Is this grammar ambiguous? What else is true of it? | SS splits in two ways: the two trees overlay; then the same language is given a deterministic machine | `cse-2003-cs-51` `cse-2006-cs-32` |
+| Which operator is done first? | Only operators and digits of the parse tree are drawn; the values are worked out from the bottom up | — |
 | Inherent ambiguity | {aⁱbʲcᵏ : i = j or j = k}: the strings aⁿbⁿcⁿ sit in the overlap and always get two trees | `cse-1998-b-66-c` |
 
 ### toc-06-03-normal-forms · Simplify a grammar, CNF and GNF
@@ -379,7 +430,12 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Remove ε-rules and unit rules | Nullable variables light up; each rule splits into its versions with and without them | `cse-1996-b-59` |
 | Length of a derivation in CNF | The binary tree on n leaves: n − 1 branch steps and n leaf steps are counted | `cse-1992-a-2-xviii` `cse-1994-b-42` **`cse-2024-1-cs-49`** |
+| Longest string in a tree of height h | Every level doubles, and the last one only writes: 2ʰ⁻¹ against h | — |
 | Convert to CNF (and what GNF is) | Long rules are cut into pairs with new variables; GNF is shown as a form, not a drill | — |
+| Empty, finite or infinite? | Useless rules go first; then arrows show who calls whom, and a loop that writes something is lit | — |
+
+The lessons of this chapter also embed 19 past questions on grammars that the bank files under Compiler Design
+(operator order, counting trees, ambiguity, ε-rules). They are not part of the 306.
 
 ### toc-06-04-cyk · CYK: does the grammar generate this string?
 
@@ -397,26 +453,44 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 
 ## Chapter 7: Pushdown automata
 
-### toc-07-01-pda · Read, run and design a PDA
+### toc-07-01-pda · Read and run a PDA
 
 - Scope: GATE
-- Goal: Follow the stack, name the language, and design a machine for a matching condition.
+- Goal: Follow the stack, name the language, and count its strings.
 - Needs first: grammars
 - `pyq_topics`: toc/cfg, toc/regular
 - Lab: pda-lab, tab run
 - Traps: An ε-move can fire at any time; accepting by final state still needs the whole input read.
-- PYQs: 15
+- PYQs: 11
 
 | Category | The animation | PYQs |
 |---|---|---|
 | Run a string, or complete it | The input tape, state and stack move together; for a palindrome machine the middle is guessed on a branch | `it-2004-it-40` `cse-2015-1-cs-51` |
 | Which language does it accept? | The stack height is plotted while the string is read: up on a, down on b; the shape names the language | `cse-1998-b-65-a` `cse-1998-b-65-b` `it-2006-cs-33` **`cse-2016-1-cs-43`** **`cse-2023-cs-30`** |
-| Complete the missing moves, or design one | n ≤ m ≤ 2n: each 0 pushes one or two markers, and the two branches show the range of m | `cse-1996-b-61` `cse-2000-b-8-a` `cse-2000-b-8-b` `cse-2001-b-54` |
 | Final state against empty stack | One machine gets a new bottom marker and turns into the other kind and back | `cse-1999-a-6` `it-2005-cs-38` |
 | Count accepted strings of a length | The push count n slides from 1 to its limit; each value gives one string | **`cse-2021-1-cs-51`** |
 | A stack with a limit | The ten-cell stack is unfolded into finitely many states: it is a finite automaton | `cse-2002-a-7` |
 
-### toc-07-02-cfg-and-pda · Grammars and PDAs are the same power
+### toc-07-02-pda-design · Design a PDA, pattern by pattern
+
+- Scope: GATE
+- Goal: Say what one stack symbol means, and write the machine for any of six patterns.
+- Needs first: pda
+- `pyq_topics`: toc/cfg
+- Lab: pda-lab, tab run
+- Traps: “Or” is a guess, “and” is not; one ≠ is two endings.
+- PYQs: 4
+
+| Category | The animation | PYQs |
+|---|---|---|
+| What one letter is worth | n ≤ m ≤ 2n: each 0 pushes one or two markers, and the branches show the range of m | `cse-2000-b-8-b` `cse-2001-b-54` |
+| Mirrors | Four mirrors (marked, even, odd, any) from one machine: only the arrow to the pop state changes | `cse-1996-b-61` `cse-2000-b-8-a` |
+| Equal, more, fewer or different | One matching machine with four endings, chosen by what is left on top | — |
+| Letters in any order | The stack keeps only the lead of the letter that is ahead | — |
+| Three blocks, one equation | j = i + k, k = i + j, i = j + k: the block that is the sum settles with both others | — |
+| Two rules joined by “or” | The first move bets on one rule; each branch checks only that one | — |
+
+### toc-07-03-cfg-and-pda · Grammars and PDAs are the same power
 
 - Scope: GATE
 - Goal: Turn any CFG into a PDA and understand the way back.
@@ -431,7 +505,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | CFG to PDA | The leftmost derivation plays on the left while the stack rewrites its top variable on the right | — |
 | PDA to CFG (the idea) | A run from p to q that empties one symbol becomes one variable [p, X, q] | — |
 
-### toc-07-03-dpda · Deterministic PDAs
+### toc-07-04-dpda · Deterministic PDAs
 
 - Scope: GATE
 - Goal: Say which languages are deterministic context-free, and where nondeterminism really adds power.
@@ -443,7 +517,9 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Category | The animation | PYQs |
 |---|---|---|
 | Does nondeterminism add power? | Four pairs of machines side by side (finite, PDA, Turing, multi-tape); only the PDA pair has a gap, held open by wwᴿ | `cse-1992-a-2-xx` `cse-1994-a-16` `cse-1998-a-11` `it-2004-it-9` `cse-2005-cs-54` `cse-2009-cs-16` `cse-2011-cs-8` **`cse-2025-2-cs-14`** |
-| Which of these is deterministic? | wcwᴿ has a signal at the middle; wwᴿ has none, and the machine must guess at every letter | `cse-1997-a-46` `cse-2005-cs-57` `it-2006-cs-31` `cse-2007-cs-30` `cse-2014-3-cs-36` **`cse-2020-cs-10`** |
+| Which of these is deterministic? | wcwᴿ has a signal at the middle; wwᴿ has none, and the machine must guess at every letter | `cse-1997-a-46` `cse-2005-cs-57` `it-2006-cs-31` `cse-2007-cs-30` `cse-2014-3-cs-36` |
+| Between regular and context-free | Five classes, one inside the other (regular, LL, DCFL = LR, unambiguous, context-free), each with a language that stands in no smaller one; the reader places more languages | **`cse-2020-cs-10`** |
+| Empty stack without guessing | A DPDA that empties its stack after one a cannot read a second; an end mark repairs it | — |
 
 ## Chapter 8: Context-free or not?
 
@@ -463,6 +539,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Three counts at once | The stack is emptied by the second block; nothing is left to check the third | `cse-2006-cs-19` `cse-2011-cs-26` **`cse-2016-2-cs-43`** **`cse-2025-1-cs-35`** |
 | Copy, reverse, and their complements | ww reads the stack in the wrong order; “not a copy” needs only one mismatch, which a PDA can guess | **`cse-2020-cs-32`** **`cse-2022-cs-38`** |
 | Lengths that are primes or squares | Accepted lengths on a number line: the gaps never settle into a repeating pattern | `cse-2008-cs-9` **`cse-2017-2-cs-40`** |
+| A square, a power or a product of counts | A grid of i and j: a jump that repeats for ever stays on a line and leaves every curve | — |
 
 ### toc-08-02-cfl-pumping · Pumping lemma for context-free languages
 
@@ -470,7 +547,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 - Goal: Prove that a language is not context-free.
 - Needs first: is-it-context-free, normal-forms
 - `pyq_topics`: toc/pumping
-- Lab: pumping-game, tab cfl
+- Lab: none. The figure itself has “Cut it yourself” (`docs/ui/matching.md`)
 - Traps: vxy is short but can sit anywhere, so every position is a case.
 - PYQs: 1
 
@@ -478,6 +555,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Play the game with u v x y z | The window vxy slides along the string and never reaches all the parts that must match; v and y repeat and one count is left behind | `cse-1999-b-55` |
 | Why it holds | A tall parse tree repeats a variable on one path; the lower tree is pasted into the upper | — |
+| When a language passes the lemma | One harmless symbol repeats and the string stays in, although the language is not context-free | — |
 
 ### toc-08-03-closure-cfl · Closure of context-free and deterministic languages
 
@@ -491,9 +569,11 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Category | The animation | PYQs |
 |---|---|---|
 | Which operations are safe? | Union and star are built as grammars in front of you; for ∩ two stacks are needed, and only one is there | `cse-1992-a-2-xix` `cse-1999-a-5` `cse-2001-a-5` **`cse-2017-2-cs-4`** **`cse-2021-1-cs-1`** |
+| Deterministic languages | One run for each string, so yes and no can be swapped; union and reversal need a guess | — |
 | With a regular language: ∩ R and − R | A PDA and a DFA run in step: one stack, one more finite part | `cse-1996-a-33` `cse-1999-a-29` `it-2005-cs-4` `it-2006-cs-32` **`cse-2021-2-cs-12`** |
 | Work out this intersection or union | Two sets of exponent conditions overlap; the strings that survive are listed and named | `cse-2005-cs-55` `cse-2009-cs-40` **`cse-2017-1-cs-37`** **`cse-2017-1-cs-38`** |
 | Prefixes of a context-free language | Every string can be extended until the counts are equal: init(L) is everything | `cse-1996-a-34` |
+| Rename letters, or cut off an end | A homomorphism rewrites the rules of the grammar; a quotient cuts endings off | — |
 
 ## Chapter 9: Turing machines and language classes
 
@@ -577,6 +657,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | Which of these sets is countable? | Strings are listed by length; the diagonal builds a language that differs from every row | `cse-1997-a-19` `cse-2014-3-cs-16` **`cse-2019-cs-34`** |
 | Numbers that encode strings and machines | The number is split into prime powers and each exponent is decoded; an impossible exponent stops it | `cse-2003-cs-39` |
+| Fractions, finite subsets, functions | Pairs of numbers are put in one list by their sum; one row of choices, ending or endless | related, from other subjects: CSE 2018 Q27, CSE 1994 A3.9 |
 
 ### toc-10-02-halting · The halting problem
 
@@ -607,6 +688,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | What follows from A ≤ B? | An arrow from A to B: “easy” flows back along it, “hard” flows forward; the four statements are tested on it | `cse-2005-cs-45` `cse-2014-2-cs-16` **`cse-2016-1-cs-44`** |
 | Build the machine for a reduction | A new machine is assembled around M and w: ignore the input, run M on w, then act | `cse-2002-b-62-a` `cse-2002-b-62-b` `cse-2002-b-62-c` |
 | Does M ever enter state q? | Halting is rewired as entering a marked state; simulation answers yes but never no | `cse-2001-a-32` |
+| Halting on the blank tape | The input is moved inside the machine, letter by letter, and the tape starts empty | related, from other subjects: CSE 2003 Q52 |
 
 ### toc-10-04-rice · Rice’s theorem and the step-limit trap
 
@@ -634,6 +716,7 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 | Category | The animation | PYQs |
 |---|---|---|
 | Membership, emptiness, finiteness, equality and the rest, for each class | The table fills cell by cell, each with its algorithm or its reduction; then one row is hidden and you fill it | `cse-1996-a-9` `cse-1997-a-45` `cse-2000-a-2-9` `cse-2007-cs-6` `cse-2008-cs-10` `cse-2012-cs-24` `cse-2013-cs-41` `cse-2014-3-cs-35` **`cse-2016-1-cs-17`** **`cse-2017-2-cs-41`** **`cse-2018-cs-36`** **`cse-2021-1-cs-12`** **`cse-2025-2-cs-15`** |
+| A regex beside the grammar, and the machines in between | Two boxes per question: the grammar inside or outside the regular set; then linear bounded and deterministic machines | — |
 
 ### toc-10-06-post-correspondence · Post’s correspondence problem
 
@@ -663,4 +746,17 @@ problem category. `content/gate-notes/_checks/toc/outline_pyq_assignment.py` fai
 |---|---|---|
 | The full closure table | Hide any cell and fill it from its reason | — |
 | Which class? One decision path for every language | A language walks through the questions: finite? bounded memory? one stack? halts? | — |
+| The decidability table: seven questions, six kinds of machine | Column by column, or from memory; each example shows only the rows it needs | — |
 | Three mixed tests of our own (10 questions each, GATE timing) | none | — |
+
+### toc-11-02-toc-tricks · Every trick on one page
+
+- Scope: GATE
+- Goal: Say every trick of the subject and the case where it breaks, then sit a test where tricks fail. The tables are written by `_checks/toc/ch11_trick_page.py --write`.
+- Needs first: toc-revision
+- `pyq_topics`: none
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| When a trick fails | The machine for “the k-th symbol from the end is a”: change k and count the states | — |

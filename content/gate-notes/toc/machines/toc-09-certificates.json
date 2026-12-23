@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "subsets",
+  "title": "An NP problem is decided by trying every certificate",
+  "hint": "Change the wanted sum. The run always ends, with yes or with no.",
+  "goal": 9
+}

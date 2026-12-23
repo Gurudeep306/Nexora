@@ -1,0 +1,168 @@
+{
+ "kind": "reverse",
+ "title": "Read the machine backwards",
+ "hint": "Every arrow turns round. Watch how many states the reverse needs.",
+ "tries": [
+  "aba",
+  "bba",
+  "aab",
+  "b"
+ ],
+ "machines": [
+  {
+   "name": "third symbol is a",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "3"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     },
+     {
+      "id": "3",
+      "at": [
+       3.9,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "1"
+     },
+     "1": {
+      "a": "2",
+      "b": "2"
+     },
+     "2": {
+      "a": "3"
+     },
+     "3": {
+      "a": "3",
+      "b": "3"
+     }
+    }
+   }
+  },
+  {
+   "name": "starts with ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1"
+     },
+     "1": {
+      "b": "2"
+     },
+     "2": {
+      "a": "2",
+      "b": "2"
+     }
+    }
+   }
+  },
+  {
+   "name": "a⁺ or one b",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "q",
+     "r"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0,
+       0.65
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.4,
+       0
+      ]
+     },
+     {
+      "id": "r",
+      "at": [
+       1.4,
+       1.35
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": "q",
+      "b": "r"
+     },
+     "q": {
+      "a": "q"
+     },
+     "r": {}
+    }
+   }
+  }
+ ]
+}

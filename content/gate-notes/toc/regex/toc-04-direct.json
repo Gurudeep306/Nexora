@@ -1,0 +1,11 @@
+{
+  "title": "Straight to the smallest DFA",
+  "kind": "direct",
+  "expr": "(a+b)*ab",
+  "more": [
+    "(ab)*a",
+    "a*b*",
+    "(ab+ba)*"
+  ],
+  "hint": "Two prefixes share a state exactly when the same strings may follow them."
+}

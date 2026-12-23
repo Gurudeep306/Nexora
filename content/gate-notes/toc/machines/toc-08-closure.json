@@ -1,0 +1,13 @@
+{
+ "kind": "matching",
+ "figure": "closure",
+ "title": "Which operations are safe?",
+ "hint": "Safe means: the result is always context-free, whatever the two languages are.",
+ "ops": [
+  "union",
+  "concat",
+  "star",
+  "meet",
+  "complement"
+ ]
+}

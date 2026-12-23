@@ -474,6 +474,9 @@
     display: inline-flex;
     align-self: center;
   }
+  .qc-verdict-mark:empty {
+    display: none;
+  }
   .qc-verdict[data-tone='right'] .qc-verdict-mark {
     color: var(--qc-right);
   }

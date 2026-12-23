@@ -1,0 +1,24 @@
+{
+  "kind": "turing",
+  "show": "make",
+  "title": "Build it: flip every bit",
+  "ask": "Fill the table so that every 0 becomes 1, every 1 becomes 0, and the machine then halts.",
+  "clue": "One state is enough. What should happen on the first blank?",
+  "upTo": 6,
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "flip", "means": "turn over the bit under the head" }
+    ],
+    "start": "flip",
+    "accept": ["halt"],
+    "rules": {
+      "flip": {
+        "0": ["flip", "1", "R"],
+        "1": ["flip", "0", "R"],
+        "⊔": ["halt", "=", "S"]
+      }
+    }
+  }
+}

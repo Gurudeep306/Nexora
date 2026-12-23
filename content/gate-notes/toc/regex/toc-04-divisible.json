@@ -1,0 +1,105 @@
+{
+  "title": "From remainders to an expression",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Divisible by 3",
+      "machine": {
+        "alphabet": [
+          "0",
+          "1"
+        ],
+        "states": [
+          {
+            "id": "0",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "1",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "2",
+            "at": [
+              3,
+              0
+            ]
+          }
+        ],
+        "start": "0",
+        "accept": [
+          "0"
+        ],
+        "delta": {
+          "0": {
+            "0": "0",
+            "1": "1"
+          },
+          "1": {
+            "0": "2",
+            "1": "0"
+          },
+          "2": {
+            "0": "1",
+            "1": "2"
+          }
+        }
+      },
+      "order": [
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Divisible by 2",
+      "machine": {
+        "alphabet": [
+          "0",
+          "1"
+        ],
+        "states": [
+          {
+            "id": "0",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "1",
+            "at": [
+              1.5,
+              0
+            ]
+          }
+        ],
+        "start": "0",
+        "accept": [
+          "0"
+        ],
+        "delta": {
+          "0": {
+            "0": "0",
+            "1": "1"
+          },
+          "1": {
+            "0": "0",
+            "1": "1"
+          }
+        }
+      },
+      "order": [
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "hint": "Each state is a remainder. Choose which one goes first and compare the answers."
+}

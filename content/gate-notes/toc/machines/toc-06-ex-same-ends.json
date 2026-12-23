@@ -1,0 +1,16 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Fix the ends, free the middle",
+  "hint": "Do not forget the strings a and b.",
+  "rules": [
+    "S → aXa | bXb | a | b",
+    "X → aX | bX | ε"
+  ],
+  "tries": [
+    "abba",
+    "bab",
+    "a",
+    "ab"
+  ]
+}

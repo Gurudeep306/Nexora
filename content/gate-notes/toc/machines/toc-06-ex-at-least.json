@@ -1,0 +1,42 @@
+{
+  "kind": "grammar",
+  "view": "tally",
+  "title": "T can only add to one side",
+  "hint": "Use T → aT more often: the left side grows, the right side does not.",
+  "rules": [
+    "S → aaSb | T",
+    "T → aT | ε"
+  ],
+  "tally": {
+    "columns": [
+      {
+        "sym": "a",
+        "name": "i"
+      },
+      {
+        "sym": "b",
+        "name": "j"
+      }
+    ],
+    "relation": {
+      "left": [
+        "a"
+      ],
+      "op": "≥",
+      "right": [
+        "b",
+        "b"
+      ]
+    },
+    "uses": [
+      {
+        "rule": "S → aaSb",
+        "n": 2
+      },
+      {
+        "rule": "T → aT",
+        "n": 1
+      }
+    ]
+  }
+}

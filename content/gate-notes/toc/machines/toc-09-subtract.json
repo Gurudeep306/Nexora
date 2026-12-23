@@ -1,0 +1,46 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Strokes on the left minus strokes on the right",
+  "hint": "Each round erases one stroke at each end.",
+  "tabs": ["changes", "moves"],
+  "tries": ["1111#11", "1#111"],
+  "computes": true,
+  "machine": {
+    "input": ["1", "#"],
+    "symbols": ["1", "#", "⊔"],
+    "states": [
+      { "id": "right", "means": "walk to the right end" },
+      { "id": "take", "means": "erase the last stroke" },
+      { "id": "left", "means": "walk to the left end" },
+      { "id": "pay", "means": "erase the first stroke" },
+      { "id": "wipe", "means": "the left number is used up, erase the rest" }
+    ],
+    "start": "right",
+    "accept": ["halt"],
+    "rules": {
+      "right": {
+        "1": ["right", "=", "R"],
+        "#": ["right", "=", "R"],
+        "⊔": ["take", "=", "L"]
+      },
+      "take": {
+        "1": ["left", "⊔", "L", "One stroke less on the right."],
+        "#": ["halt", "⊔", "L", "The right number is used up. What is left is the answer."]
+      },
+      "left": {
+        "1": ["left", "=", "L"],
+        "#": ["left", "=", "L"],
+        "⊔": ["pay", "=", "R"]
+      },
+      "pay": {
+        "1": ["right", "⊔", "R", "And one stroke less on the left."],
+        "#": ["wipe", "⊔", "R", "The left number is used up first."]
+      },
+      "wipe": {
+        "1": ["wipe", "⊔", "R"],
+        "⊔": ["halt", "=", "S"]
+      }
+    }
+  }
+}

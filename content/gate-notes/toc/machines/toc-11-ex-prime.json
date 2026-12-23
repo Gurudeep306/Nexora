@@ -1,0 +1,10 @@
+{
+  "kind": "revision",
+  "show": "path",
+  "title": "One letter only",
+  "hint": "Over one letter the second and third questions add nothing.",
+  "cases": [
+    "even",
+    "prime"
+  ]
+}

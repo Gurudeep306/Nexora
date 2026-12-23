@@ -1,0 +1,9 @@
+{
+  "kind": "turing",
+  "show": "climb",
+  "title": "A regular and an RE language",
+  "hint": "Change the classes and the operation, and watch where the result lands.",
+  "op": "union",
+  "a": "REG",
+  "b": "RE"
+}
