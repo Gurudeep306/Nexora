@@ -43,7 +43,8 @@ T sum_above(
 // tried with {=s}   @after
 `,
     'pl-cpp-tem-power': prog`
-constexpr int power(int b, int e) {
+constexpr
+int power(int b, int e) {
   if (e == 0) return 1;       // @base
   return b * power(b, e - 1); // @call,back
 }
