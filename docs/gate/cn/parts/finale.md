@@ -88,8 +88,17 @@ Checked on the bytes by `content/gate-notes/_checks/cn/journey_headers.py`.
 
 ## The order of work
 
+The journey's rules are ready: `client/src/motion/network/journey/engine.ts` (`journey()` gives every frame as bytes with
+its headers read back, `changed()` what a hop rewrote, `nat` the table at that moment). `app/web.ts` beside it runs the
+fetching of a page message by message for `http-timing`.
+
 1. Scenes 1, 6, 9 and 14 need only the journey model, so they come first.
 2. Every other scene is built when its part's rules are on the shared branch. Until then it does not appear in the line
    of time; a scene never pretends.
-3. A test runs the TypeScript journey against `_libjourney.py` frame by frame, and checks that each item of
+3. `tests/network-journey.test.js` holds the journey against `_libjourney.py`, byte for byte. Still to write: a test that each item of
    `content/syllabus/gate-cs.json` under `cn` has a scene.
+
+Models of other parts that scenes 5, 12 and 13 can follow: `_lib_mac.py` (medium access) and `transfer()` in
+`_lib_transport.py` (one download, every segment, number and window), both in `content/gate-notes/_checks/cn/` on their
+parts' branches. Scenes 4, 10 and 11 wait for the figure code of their parts (routing has
+`client/src/motion/network/routing/engine.ts` on its branch).
