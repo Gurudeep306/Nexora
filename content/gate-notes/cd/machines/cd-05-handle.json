@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/parse",
+  "title": "The handle before every reduction",
+  "hint": "The frame is the handle. Everything after it is still plain input.",
+  "data": {"rules": ["E → E + T | T", "T → n"], "tries": ["n + n", "n + n + n", "n +", "+ n"]}
+}
