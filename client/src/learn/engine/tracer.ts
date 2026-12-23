@@ -408,15 +408,17 @@ export class TTree {
   id: string
   label?: string
   binary: boolean
+  dense: boolean
   nodes = new Map<string, TreeNode>()
   roots: string[] = []
   roles: Record<string, Role> = {}
   edgeRoles: Record<string, Role> = {}
   pointers: Record<string, string | null> = {}
-  constructor(id: string, opts: { label?: string; binary?: boolean } = {}) {
+  constructor(id: string, opts: { label?: string; binary?: boolean; dense?: boolean } = {}) {
     this.id = id
     this.label = opts.label
     this.binary = !!opts.binary
+    this.dense = !!opts.dense
   }
   /** Create a node (detached until linked as a child or made a root). Returns its id. */
   node(v: Scalar, note?: string) {
@@ -561,6 +563,7 @@ export class TTree {
       id: this.id,
       label: this.label,
       binary: this.binary,
+      ...(this.dense ? { dense: true } : {}),
       nodes: [...this.nodes.values()].map((n) => ({ ...n, children: [...n.children], ...(n.edgeLabels ? { edgeLabels: [...n.edgeLabels] } : {}) })),
       roots: [...this.roots],
       roles: { ...this.roles },
@@ -867,7 +870,12 @@ export class TCalls {
     this.s.calls.push({ id: nextId(), name, vars: Object.entries(vars).map(([n, v]) => ({ id: nextId(), name: n, v })) })
     return this
   }
-  /** Rooms: a word under a room's name ("not here"), 0 being the innermost room. */
+  /** A call that finds no room: drawn as a dashed card that never became a frame. */
+  refuse(name: string, note?: string) {
+    this.s.calls.push({ id: nextId(), name, vars: [], note, refused: true })
+    return this
+  }
+  /** A word under a room's or a call's name ("not here"), 0 being the innermost one. An empty word hides a call's "waiting". */
   note(text: string | undefined, up = 0) {
     const c = this.call(up)
     if (c) c.note = text
@@ -1201,8 +1209,12 @@ export class TraceLimit extends Error {
   }
 }
 
-/** Run an algorithm body, turning the frame cap into a friendly final frame. */
-export function trace(body: (t: Tracer) => void): Frame[] {
+/**
+ * Run an algorithm body, turning the frame cap into a friendly final frame.
+ * `snug` draws it with tight spacing, for a picture with several parts whose
+ * text would shrink on a phone.
+ */
+export function trace(body: (t: Tracer) => void, opts: { snug?: boolean } = {}): Frame[] {
   const t = new Tracer()
   try {
     body(t)
@@ -1210,5 +1222,6 @@ export function trace(body: (t: Tracer) => void): Frame[] {
     if (!(e instanceof TraceLimit)) throw e
     t.frames.push({ step: '', note: 'The input is large, so the animation stops here. Try a smaller input to see every step.', structures: t.frames.at(-1)?.structures ?? [] })
   }
+  if (opts.snug) for (const f of t.frames) f.snug = true
   return t.frames
 }

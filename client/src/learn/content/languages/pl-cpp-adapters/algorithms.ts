@@ -66,7 +66,7 @@ export const brackets: Algorithm = {
       S.clear()
       t.print(S.length ? 'no' : 'yes')
       t.step('after', S.length ? 'The text is over, and something is still open.' : 'The stack is empty: every bracket found its partner.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -115,7 +115,7 @@ export const turns: Algorithm = {
         }
       }
       t.step('after', 'The queue is empty. Nobody waited for ever.', { time })
-    })
+    }, { snug: true })
   },
 }
 
@@ -194,7 +194,7 @@ export const heap: Algorithm = {
       }
       T.clear()
       t.step('after', `${a[0]} is on top. push and pop walk one path only, not the whole tree.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -246,7 +246,7 @@ export const keep: Algorithm = {
       P.clear()
       t.print(String(P.get(0)))
       t.step('after', `Left are the best ${P.length}, and the smallest of them, ${P.get(0)}, is on top.`)
-    })
+    }, { snug: true })
   },
 }
 

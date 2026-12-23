@@ -41,8 +41,9 @@ fn total(price: i32,             // @bind
     let p = percent.unwrap_or(18); // @fill
     price + price * p / 100      // @work
 }
-total({=a}, None);               // @call1,done1
-total({=a}, Some({=b}));         // @call2,done2`,
+println!("{}", total({=a}, None)); // @call1,done1
+println!("{}",
+    total({=a}, Some({=b})));    // @call2,done2`,
   },
   syntax: {
     define: [

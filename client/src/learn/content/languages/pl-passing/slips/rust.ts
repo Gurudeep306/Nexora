@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/rust'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -34,6 +36,7 @@ fn main() {
     println!("{x}");
 }
 `,
+    twice: swap(solutions.thrice, ['    x = grow(x);\n    x = grow(x);\n    x = grow(x);', '    x = grow(x);\n    x = grow(x);']),
   },
   swap: {
     'second-twice': prog`
@@ -66,6 +69,7 @@ fn main() {
     println!("{a} {b}");
 }
 `,
+    unchanged: swap(solutions.swap, ['p: &mut i32, q: &mut i32', 'mut p: i32, mut q: i32'], ['let old = *p', 'let old = p'], ['*p = *q', 'p = q'], ['*q = old', 'q = old'], ['swap(&mut a, &mut b)', 'swap(a, b)']),
   },
   raise: {
     first: prog`
@@ -101,6 +105,8 @@ fn main() {
     println!("{}", words.join(" "));
 }
 `,
+    'at-the-end': swap(solutions.raise, ['    for x in xs {\n        *x += k;\n    }', '    xs.push(k);']),
+    'not-last': swap(solutions.raise, ['    for x in xs {\n        *x += k;', '    for i in 0..xs.len() - 1 {\n        xs[i] += k;']),
   },
   middle: {
     sorted: prog`
@@ -165,6 +171,7 @@ fn main() {
     println!("{word}");
 }
 `,
+    'one-more': swap(solutions.cheer, ['0..n', '0..=n']),
   },
 }
 export default slips

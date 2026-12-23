@@ -67,6 +67,7 @@ const checkpoint: Checkpoint = {
       slips: [
         { id: 'at-once', out: under(heavy, ['Waiting 1, on the way 0, delivered 2\n', 'Waiting 0, on the way 0, delivered 1\n', 'Waiting 0, on the way 0, delivered 3\n']), say: 'One scan and it is delivered? The first scan only puts it on the way.' },
         { id: 'around', out: [scans[0], scans[1], heavy[2] + 'Waiting 1, on the way 2, delivered 0\n'], say: 'Dev’s parcel was scanned three times, and now it is waiting again. What comes after delivered?' },
+        { id: 'copy', out: under(heavy, ['Waiting 3, on the way 0, delivered 0\n', 'Waiting 1, on the way 0, delivered 0\n', 'Waiting 3, on the way 0, delivered 0\n']), say: 'No parcel has moved. Something was scanned, but was it the parcel in the list, or a copy of it?', langs: ['c', 'cpp', 'go'] },
       ],
     },
     {
@@ -203,15 +204,16 @@ const checkpoint: Checkpoint = {
     {
       id: 'credit',
       title: 'Who still owes?',
-      task: 'A shop writes down credit: a name and an amount, below 0 when something is paid back. Print each person **once**, in the order they first appear, with what they owe. Leave out those who owe 0.',
+      task: 'A shop writes down credit: a name and an amount, below 0 when something is paid back. Print each person **once**, in the order they first appear, with what they owe. Leave out those who owe 0. Nobody pays back more than they owe.',
       tests: [
         { input: '4\nAsha 50\nRavi 20\nAsha -30\nMeena 10\n', output: 'Asha 20\nRavi 20\nMeena 10\n' },
         { input: '3\nAsha 50\nRavi 20\nAsha -50\n', output: 'Ravi 20\n' },
         { input: '2\nZoya 15\nZoya 15\n', output: 'Zoya 30\n' },
+        { input: '4\nAsha 50\nRavi 20\nAsha -50\nAsha 10\n', output: 'Asha 10\nRavi 20\n' },
       ],
       slips: [
-        { id: 'zero-too', out: ['Asha 20\nRavi 20\nMeena 10\n', 'Asha 0\nRavi 20\n', 'Zoya 30\n'], say: 'Asha has paid everything back. She should not be on the list any more.' },
-        { id: 'every-line', out: ['Asha 50\nRavi 20\nAsha -30\nMeena 10\n', 'Asha 50\nRavi 20\nAsha -50\n', 'Zoya 15\nZoya 15\n'], say: 'Asha is there twice. Before you add someone, look whether they are in the book already.' },
+        { id: 'zero-too', out: ['Asha 20\nRavi 20\nMeena 10\n', 'Asha 0\nRavi 20\n', 'Zoya 30\n', 'Asha 10\nRavi 20\n'], say: 'Asha has paid everything back. She should not be on the list any more.' },
+        { id: 'every-line', out: ['Asha 50\nRavi 20\nAsha -30\nMeena 10\n', 'Asha 50\nRavi 20\nAsha -50\n', 'Zoya 15\nZoya 15\n', 'Asha 50\nRavi 20\nAsha -50\nAsha 10\n'], say: 'Asha is there twice. Before you add someone, look whether they are in the book already.' },
       ],
       stops: ['pl-structs'],
     },

@@ -19,6 +19,7 @@ const slips: PackSlips = {
   top: {
     smallest: swap(s.top, ['sold.get(b) - sold.get(a)', 'sold.get(a) - sold.get(b)']),
     all: swap(s.top, [' && i < 3', '']),
+    turned: swap(s.top, ['sold.get(b) - sold.get(a));\n', 'sold.get(a) - sold.get(b));\n        java.util.Collections.reverse(names);\n']),
   },
   seats: {
     apart: swap(s.seats, ['row.contains(".".repeat(k))', 'row.replace("#", "").length() >= k']),

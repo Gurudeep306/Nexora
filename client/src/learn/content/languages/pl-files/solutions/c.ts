@@ -4,6 +4,7 @@ import type { PackSolutions } from '../../pack'
 const solutions: PackSolutions = {
   save: prog`
 #include <stdio.h>
+#include <string.h>
 
 int main(void) {
     int count;
@@ -21,8 +22,7 @@ int main(void) {
     f = fopen("list.txt", "r");
     while (fgets(word, sizeof word, f)) {
         number++;
-        word[sizeof word - 1] = '\0';
-        for (char *p = word; *p; p++) if (*p == '\n') *p = '\0';
+        word[strcspn(word, "\n")] = '\0';
         printf("%d %s\n", number, word);
     }
     fclose(f);
@@ -103,10 +103,10 @@ int main(void) {
         fclose(f);
     }
 
-    int best = 0;
+    int best = -1;              // lower than any score
     f = fopen("best.txt", "r");
     if (f != NULL) {
-        if (fscanf(f, "%d", &best) != 1) best = 0;
+        if (fscanf(f, "%d", &best) != 1) best = -1;
         fclose(f);
     }
     if (score > best) {

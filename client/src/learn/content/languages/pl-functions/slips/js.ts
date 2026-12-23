@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -20,6 +22,8 @@ function cube(n) {
 const n = Number(require("fs").readFileSync(0, "utf8"));
 console.log(cube(n));
 `,
+    logs: swap(solutions.cube, ['return n * n * n;', 'console.log(n * n * n);']),
+    undefined: swap(solutions.cube, ['return n * n * n;', 'n * n * n;']),
   },
   order: {
     'as-given': prog`
@@ -42,6 +46,7 @@ const [a, b] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Num
 const [low, high] = order(a, b);
 console.log(low, high);
 `,
+    sign: swap(solutions.order, ['a < b', 'a * a < b * b']),
   },
   four: {
     'first-two': prog`
@@ -69,6 +74,7 @@ function max4(a, b, c, d) {
 const [a, b, c, d] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
 console.log(max4(a, b, c, d));
 `,
+    'last-two': swap(solutions.four, ['max2(max2(a, b), max2(c, d))', 'max2(c, d)']),
   },
   area: {
     side: prog`
@@ -97,6 +103,7 @@ const sizes = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Numb
 if (sizes.length === 2) console.log(areaRect(sizes[0], sizes[1]));
 else console.log(areaSquare(sizes[0]));
 `,
+    twice: swap(solutions.area, ['areaRect(side, side)', '2 * side']),
   },
   total: {
     rupees: prog`
@@ -127,6 +134,7 @@ const numbers = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Nu
 if (numbers.length === 1) console.log(total(numbers[0]));
 else console.log(total(numbers[0], numbers[1]));
 `,
+    early: swap(solutions.total, ['Math.trunc((price * percent) / 100)', 'Math.trunc(price / 100) * percent']),
   },
 }
 export default slips
