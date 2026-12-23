@@ -2,6 +2,7 @@
   "kind": "compiler",
   "view": "attributes/classes",
   "title": "Three children",
+  "rest": "last",
   "data": {
     "schemes": [
       {

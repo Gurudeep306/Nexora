@@ -370,7 +370,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
         </text>
       )}
       {b.under !== undefined && (
-        <text className="nm-caption" x={capLeft ? -20 : cx} y={capLeft ? cy : d.h + 16} textAnchor="middle" dominantBaseline={capLeft ? 'central' : undefined}>
+        <text className={b.group === 'valued' ? 'nm-caption nm-on-wire' : 'nm-caption'} x={capLeft ? -20 : cx} y={capLeft ? cy : d.h + 16} textAnchor="middle" dominantBaseline={capLeft ? 'central' : undefined}>
           {b.under}
         </text>
       )}

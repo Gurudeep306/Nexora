@@ -702,3 +702,6 @@ path.nm-zone-line { fill: none; }
 @media (prefers-reduced-motion: reduce) {
   :root[data-ui='ink'] .nm-face { transition: none; }
 }
+
+/* A value under a tree node (group 'valued') stands on the edge to its children: clear the line behind it. */
+:root[data-ui='ink'] .nm-on-wire { fill: var(--fig-ink); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }

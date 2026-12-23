@@ -3,6 +3,7 @@
   "view": "attributes/classes",
   "title": "S, L, both or neither?",
   "hint": "A red arrow brings a value that is not ready yet.",
+  "rest": "last",
   "data": {
     "schemes": [
       {

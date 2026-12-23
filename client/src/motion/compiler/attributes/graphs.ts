@@ -65,7 +65,14 @@ export function classLesson(lines: string[]): Lesson {
             : `It sets ${stmt.to.who}, a child, so S is lost. ${j.bad!.why}, so L is lost too.`,
     )
   }
-  for (const l of Object.keys(m.links)) m.unlink(l)
+  // The last production once more, with all its arrows.
+  for (const j of judged)
+    if (s.prods.indexOf(j.prod) === on && j.stmt.k === 'set')
+      for (const r of stmtRefs(j.stmt)) {
+        const [a, b]: string[] = [r.who, j.stmt.to.who]
+        const link: string = `${a}>${b}`
+        if (a !== b && m.links[link]?.tone !== 'error') m.link(link, `p${on}:${a}`, `p${on}:${b}`, { tone: j.bad?.ref === r || (j.bad && j.bad.ref.who === a) ? 'error' : 'base' })
+      }
   m.calm(false)
   const name = S ? 'S-attributed and L-attributed' : L ? 'L-attributed, not S-attributed' : 'neither S- nor L-attributed'
   m.step('Verdict', S ? 'Every rule sets the parent, so the definition is S-attributed. Then it is L-attributed as well.' : L ? 'Some rule sets a child, so it is not S-attributed. No rule reads anything that comes later, so it is L-attributed.' : 'One rule that breaks L is enough. It also sets a child, so S is lost as well.', { result: name })
@@ -116,7 +123,7 @@ export function dependLesson(lines: string[], input: string): Lesson {
   const g = m.graph('g', {}, [], { directed: true })
   g.s.dense = true
   for (const [k, p] of Object.entries(at)) {
-    m.addBlock({ id: k, of: 'g', shape: 'circle', fields: [{ key: 'v', value: label(k) }] })
+    m.addBlock({ id: k, of: 'g', shape: 'circle', group: 'valued', fields: [{ key: 'v', value: label(k) }] })
     g.s.at![k] = p
   }
   m.step('The attributes of this tree', 'One node for each attribute, on the level of its tree node. No arrows yet.')

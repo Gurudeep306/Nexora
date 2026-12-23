@@ -56,7 +56,7 @@ export interface Block {
   /** Caption under the block (array index, tree height…). */
   under?: string
   tone: Tone
-  /** Blocks of a structure share a size per group (a table column, a gate kind). */
+  /** Blocks of a structure share a size per group (a table column, a gate kind). 'valued': a tree node whose `under` is a value to read, drawn clear of the edge it stands on. */
   group?: string
   /** State machines: an accepting state (double ring). */
   ring?: boolean

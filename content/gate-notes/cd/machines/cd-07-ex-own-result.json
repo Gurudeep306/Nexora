@@ -2,6 +2,7 @@
   "kind": "compiler",
   "view": "attributes/classes",
   "title": "Neither, and still computable",
+  "rest": "last",
   "data": {
     "schemes": [
       {

@@ -35,12 +35,15 @@ function plant(m: ReturnType<typeof motion>, root: Node) {
   tree.s.dense = true
   const id = (n: Node) => `n${n.id}`
   const put = (n: Node) => {
-    tree.node(n.text ?? n.sym, id(n))
+    m.block(tree.node(n.text ?? n.sym, id(n))).group = 'valued'
     n.kids.forEach((k, i) => {
       put(k)
       tree.attach(id(n), id(k), i)
     })
-    if (n.prod && !n.kids.length) tree.attach(id(n), tree.node(EPS, `${id(n)}e`), 0)
+    if (n.prod && !n.kids.length) {
+      tree.attach(id(n), tree.node(EPS, `${id(n)}e`), 0)
+      m.block(`${id(n)}e`).group = 'valued'
+    }
   }
   put(root)
   tree.setRoot(id(root))
@@ -75,7 +78,6 @@ export function runLesson(d: RunData, input: string): Lesson {
   const label = (n: Node) => {
     m.block(id(n)).under = under({ ...n, at: known.get(n.id)! }, shown)
   }
-  for (const n of every(root)) if (!n.prod) label(n)
 
   // Actions inside a rule become leaves: the parse tree with its actions.
   const squares = new Map<string, string>()

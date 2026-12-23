@@ -2,6 +2,7 @@
   "kind": "compiler",
   "view": "attributes/classes",
   "title": "From one brother to the next",
+  "rest": "last",
   "data": {
     "schemes": [
       {

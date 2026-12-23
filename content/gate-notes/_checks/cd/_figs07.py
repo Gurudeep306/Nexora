@@ -72,7 +72,7 @@ run("ex-uses", "Every use of a rule counts one", ["E → E1 + T { E.red = E1.red
 # ── Lesson 2: actions that print ─────────────────────────────────────────────
 POST = ["E → E1 + T { print '+' }", "E → T", "T → T1 * F { print '*' }", "T → F", "F → ( E )", "F → id { print id.name }"]
 run("first-print", "The same tree, now it prints", ["E → E1 + T { print '+' }", "E → T", "T → id { print id.name }"], ["a + b"], "The square cells below the tree are the output, in the order in which they were printed.", None, parser=True)
-run("reduce", "Every reduction may print", POST, ["a + b * c", "a * b + c", "a * b * c"], "Dark nodes are reduced already. “stack” is what the parser holds.", None, parser=True)
+run("reduce", "Every reduction may print", POST, ["a + b * c", "a * b + c", "a * b * c"], "Dashed nodes are not reduced yet. “stack” is what the parser holds.", None, parser=True)
 run("ex-outside", "Right recursion", ["S → a S1 { print 1 }", "S → b { print 2 }"], ["aab", "aaab"], None, None, parser=True)
 run("ex-leftside", "Left recursion", ["S → S1 a { print 1 }", "S → b { print 2 }"], ["baa", "baaa"], None, None, parser=True)
 run("ex-silent", "A rule that prints nothing", ["E → E1 + T { print '+' }", "E → T", "T → T1 * F { print '*' }", "T → F", "F → ( E )", "F → id { print id.name }"], ["(a+b)*c"], None, None, parser=True)
@@ -92,11 +92,11 @@ CLASSES = {
     "from the right": ["A → P Q { P.i = Q.s; A.s = P.s }"],
     "from the parent’s result": ["A → P Q { A.s = P.s; Q.i = A.s }"],
 }
-fig("classes", "classes", "S, L, both or neither?", {"schemes": [{"name": k, "lines": v} for k, v in CLASSES.items()]}, "A red arrow brings a value that is not ready yet.", None)
+fig("classes", "classes", "S, L, both or neither?", {"schemes": [{"name": k, "lines": v} for k, v in CLASSES.items()]}, "A red arrow brings a value that is not ready yet.", "last")
 
 
 def classes(name, title, lines):
-    fig(name, "classes", title, {"schemes": [{"name": "this definition", "lines": lines}]})
+    fig(name, "classes", title, {"schemes": [{"name": "this definition", "lines": lines}]}, None, "last")
 
 
 classes("ex-both", "Every arrow goes up", ["E → E1 + T { E.val = E1.val + T.val }", "E → T { E.val = T.val }", "T → num { T.val = num.val }"])

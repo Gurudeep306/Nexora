@@ -2,7 +2,7 @@
   "kind": "compiler",
   "view": "attributes/run",
   "title": "Every reduction may print",
-  "hint": "Dark nodes are reduced already. “stack” is what the parser holds.",
+  "hint": "Dashed nodes are not reduced yet. “stack” is what the parser holds.",
   "data": {
     "scheme": [
       "E → E1 + T { print '+' }",
