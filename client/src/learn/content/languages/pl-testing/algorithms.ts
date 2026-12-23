@@ -212,7 +212,7 @@ export const tool: Algorithm = {
       const run = (id: string, before?: string) => {
         F.clear()
         if (before) F.unuse('run', before).unuse(before, 'cost')
-        F.use('run', id, { role: 'active' }).use(id, 'cost', { role: 'active' })
+        F.touch('run', id, { role: 'active' }).touch(id, 'cost', { role: 'active' })
       }
       run('small')
       F.text('small', `${w.small}: ok`)
