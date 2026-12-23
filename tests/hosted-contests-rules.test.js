@@ -155,3 +155,15 @@ test('a window contest extends and ends by moving its closing time', async () =>
   v = await call('GET', `/api/hosted/${id}`, host);
   assert.equal(v.body.contest.phase, 'ended');
 });
+
+test('pressing New contest again opens the same empty draft', async () => {
+  const a = await call('POST', '/api/hosted', host, { title: 'Untitled contest' });
+  const b = await call('POST', '/api/hosted', host, { title: 'Untitled contest' });
+  assert.equal(a.status, 200, JSON.stringify(a.body));
+  assert.equal(b.body.id, a.body.id);
+  assert.equal(b.body.code, a.body.code);
+  // Once it has a name it is a real draft, so the next one is new.
+  await call('PUT', `/api/hosted/${a.body.id}`, host, { title: 'Week 2 test' });
+  const c = await call('POST', '/api/hosted', host, { title: 'Untitled contest' });
+  assert.notEqual(c.body.id, a.body.id);
+});

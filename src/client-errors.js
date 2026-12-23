@@ -104,4 +104,47 @@ function createClientErrorsRouter({ get, run }) {
   return router;
 }
 
-module.exports = { createClientErrorsRouter, cleanReport, uaFamily };
+/**
+ * The reports for Admin → Server health: the latest of the last `days` days,
+ * newest first, each with its stack, and the same failure (route, kind and
+ * message) counted together. `ref` finds one reference (NG-…) on any day.
+ */
+async function listClientErrors({ all }, { days = 7, ref = "", limit = 100 } = {}) {
+  const d = Math.min(30, Math.max(1, Math.floor(Number(days)) || 7));
+  const since = Date.now() - d * 86_400_000;
+  const one = typeof ref === "string" && /^NG-[A-Z0-9]{4,12}$/.test(ref.trim().toUpperCase()) ? ref.trim().toUpperCase() : "";
+  const rows = one
+    ? await all(
+        "SELECT ref, kind, route, message, stack, build, ua, n, first_at, last_at FROM client_errors WHERE ref = ? ORDER BY last_at DESC LIMIT 5",
+        [one],
+      )
+    : await all(
+        `SELECT ref, kind, route, message, stack, build, ua, n, first_at, last_at FROM client_errors
+         WHERE last_at >= ? AND kind <> 'link' ORDER BY last_at DESC LIMIT ?`,
+        [since, Math.min(500, Math.max(1, Number(limit) || 100))],
+      );
+  const groups = new Map();
+  for (const r of rows) {
+    const key = `${r.kind}\u0000${r.route}\u0000${r.message}`;
+    const g = groups.get(key);
+    if (g) {
+      g.times += Number(r.n) || 1;
+      g.refs.push(r.ref);
+    } else {
+      groups.set(key, {
+        kind: r.kind,
+        route: r.route,
+        message: r.message,
+        stack: r.stack,
+        build: r.build,
+        ua: r.ua,
+        times: Number(r.n) || 1,
+        refs: [r.ref],
+        lastAt: Number(r.last_at),
+      });
+    }
+  }
+  return { days: d, errors: [...groups.values()] };
+}
+
+module.exports = { createClientErrorsRouter, cleanReport, uaFamily, listClientErrors };

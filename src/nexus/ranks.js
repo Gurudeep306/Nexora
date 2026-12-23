@@ -29,6 +29,7 @@
  */
 
 const { notHiddenSql } = require("../members/hidden");
+const { dayOf, addDays, dayStart, mondayOf } = require("../day");
 
 const TIERS = ["Novice", "Apprentice", "Adept", "Expert", "Master"];
 const TIER_AT = [0, 15, 35, 60, 80];
@@ -145,11 +146,9 @@ function webLevel(xp, names, floor = 1) {
   };
 }
 
-/** Monday 00:00 UTC of the week holding `ms`. */
+/** Monday 00:00 in India of the week holding `ms`. */
 function weekStart(ms = Date.now()) {
-  const d = new Date(ms);
-  const day = (d.getUTCDay() + 6) % 7;
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day);
+  return dayStart(mondayOf(dayOf(ms)));
 }
 
 /**
@@ -168,11 +167,9 @@ function webLevels(names) {
   return WEB_XP.map((xp, i) => ({ ...(names[i] || {}), level: i + 1, xp, minProblems: 0 }));
 }
 
-/** ISO week key, e.g. "2026-W43" (weeks start Monday, UTC). */
+/** ISO week key, e.g. "2026-W43" (weeks start Monday, India's day). */
 function weekKey(ms = Date.now()) {
-  const d = new Date(ms);
-  const day = (d.getUTCDay() + 6) % 7;
-  const thursday = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day + 3));
+  const thursday = new Date(`${addDays(mondayOf(dayOf(ms)), 3)}T00:00:00Z`);
   // The week holding a year's first Thursday is its week 1.
   const week = 1 + Math.floor((thursday - Date.UTC(thursday.getUTCFullYear(), 0, 1)) / (7 * 86400000));
   return `${thursday.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
@@ -201,7 +198,7 @@ async function saveScore({ get, run }, last, username, score, level, now = Date.
     [username, score.xp, score.solved, level, subjectsJson, week, Math.min(base, score.xp), now],
   );
   // One progress snapshot per day (the subject page's history sparkline).
-  const day = new Date(now).toISOString().slice(0, 10);
+  const day = dayOf(now);
   await run(
     `INSERT INTO nexus_history(username, day, web_xp, subjects) VALUES(?,?,?,?)
      ON CONFLICT(username, day) DO UPDATE SET web_xp=excluded.web_xp, subjects=excluded.subjects`,

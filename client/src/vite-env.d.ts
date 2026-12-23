@@ -6,6 +6,8 @@ interface ImportMetaEnv {
   /** Browser Sentry DSN. Unset = the Sentry SDK is left out of the bundle. */
   readonly VITE_SENTRY_DSN?: string
   readonly VITE_SENTRY_ENVIRONMENT?: string
+  /** '1' keeps the builders' own pages in a production build (src/config/labs.ts); CI's browser checks only. */
+  readonly VITE_LABS?: string
 }
 
 interface ImportMeta {

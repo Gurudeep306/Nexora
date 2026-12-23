@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "snapshots",
+  "title": "A fixed work tape is only a few states",
+  "hint": "Each state of the automaton is one possible content of the work tape.",
+  "tries": ["aabaa", "abab"],
+  "cells": 2
+}

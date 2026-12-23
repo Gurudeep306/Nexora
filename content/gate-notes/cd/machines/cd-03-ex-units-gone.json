@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "Unit rules removed",
+  "rest": "last",
+  "data": {
+    "how": "unit",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "E → E + T | T",
+          "T → T * F | F",
+          "F → id"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "The same machine, started one step later",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "a",
+    "ab",
+    "aab",
+    "bab"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "a"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "e"
+      },
+      "a": {
+        "a": "e",
+        "b": "a"
+      }
+    }
+  }
+}

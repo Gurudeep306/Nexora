@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { liveApi, type LiveRoom } from '../api'
 import { cameraTrack, listDevices, loadPrefs, micTrack, savePrefs, type Prefs } from '../devices'
 import { Meter } from '../levels'
+import { Dropdown } from '@/components/sc/dropdown'
 
 export type JoinChoice = { mic: boolean; cam: boolean; micTrack: MediaStreamTrack | null; camTrack: MediaStreamTrack | null }
 
@@ -182,23 +183,23 @@ export function PreJoin({ room, onJoin, busy }: { room: LiveRoom; onJoin: (c: Jo
           </p>
         )}
         <div className="lv-pre-devices">
-          <select className="lv-select" value={prefs.mic} onChange={(e) => choose('mic', e.target.value)} aria-label="Microphone">
+          <Dropdown value={prefs.mic} onChange={(e) => choose('mic', e.target.value)} aria-label="Microphone">
             <option value="">Default microphone</option>
             {devices?.mics.map((d) => (
               <option key={d.deviceId} value={d.deviceId}>
                 {d.label || 'Microphone'}
               </option>
             ))}
-          </select>
+          </Dropdown>
           {!voice && (
-            <select className="lv-select" value={prefs.cam} onChange={(e) => choose('cam', e.target.value)} aria-label="Camera">
+            <Dropdown value={prefs.cam} onChange={(e) => choose('cam', e.target.value)} aria-label="Camera">
               <option value="">Default camera</option>
               {devices?.cams.map((d) => (
                 <option key={d.deviceId} value={d.deviceId}>
                   {d.label || 'Camera'}
                 </option>
               ))}
-            </select>
+            </Dropdown>
           )}
         </div>
       </div>

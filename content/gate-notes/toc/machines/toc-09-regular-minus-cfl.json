@@ -1,0 +1,9 @@
+{
+  "kind": "turing",
+  "show": "climb",
+  "title": "Regular minus context-free",
+  "hint": "Then try it the other way round: context-free minus regular.",
+  "op": "difference",
+  "a": "REG",
+  "b": "CFL"
+}

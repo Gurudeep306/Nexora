@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "Count the new rules",
+  "rest": "last",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "E → E + T | E - T | T",
+          "T → T * F | F",
+          "F → ( E ) | id"
+        ]
+      }
+    ]
+  }
+}

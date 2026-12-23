@@ -1,7 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronLeft, ChevronRight, FileText, LayoutGrid, Maximize, Minimize, Send, User, X } from 'lucide-react'
+import { Bookmark, Calculator, Check, ChevronLeft, ChevronRight, CircleHelp, Clock, Delete, FileText, LayoutGrid, LogOut, type LucideIcon, Maximize, Minimize, User, X } from '@/components/icon/lucide'
+import { Button } from '@/components/sc/button'
 import { cn } from '@/lib/utils'
+import { ErrorRow } from '@/components/page/ErrorRow'
+import { PageLoading } from '@/components/page/Loading'
 import { Markdown } from '@/learn/md'
 import { setTeacher } from '@/voice/teacher/store'
 import { useAgentPageContext } from '@/context/AgentContext'
@@ -14,7 +17,7 @@ import { ConfirmDialog, Modal } from '@/components/ui'
 import { Icon } from '@/components/icon/Icon'
 import { GateCalculator } from '../GateCalculator'
 import { ReconstructedDiagram } from '../ReconstructedDiagram'
-import type { GateQuestion } from '../types'
+import { TYPE_LABEL, type GateQuestion } from '../types'
 
 /*
  * The TCS iON-style CBT console shared by the official mock (/gate/cbt/:paper)
@@ -27,7 +30,6 @@ import type { GateQuestion } from '../types'
  * without saving discards the change. Grading is the caller's job (onSubmit).
  */
 
-import { useInk } from '@/lib/ink'
 import { readLook, writeLook, type CbtLook } from './classic'
 import './cbt-ink.css'
 import { STATUS_LABEL, SUBMIT_COLUMNS, cbtOptions, countStatuses, clearCbtSaved, formatHms, hasValue, loadSaved, logChange, type CbtResponse, type CbtSection, type LogEntry, type QuestionStatus, type Saved } from './cbtCore'
@@ -36,37 +38,15 @@ export type { CbtResponse, CbtSection, QuestionStatus, Saved as CbtSaved } from 
 
 /* ── Palette status chip (shape + colour, like TCS iON) ─────────────────── */
 
-const SHAPE: Record<QuestionStatus, string> = {
-  answered: '[clip-path:polygon(0_0,100%_0,100%_68%,50%_100%,0_68%)]',
-  'not-answered': '[clip-path:polygon(50%_0,100%_32%,100%_100%,0_100%,0_32%)]',
-  'marked-for-review': 'rounded-full',
-  'answered-marked': 'rounded-full',
-  'not-visited': 'rounded-md',
-}
-const FILL: Record<QuestionStatus, string> = {
-  answered: 'bg-state-success text-bg-app',
-  'not-answered': 'bg-state-error text-bg-app',
-  'marked-for-review': 'bg-state-info text-bg-app',
-  'answered-marked': 'bg-state-info text-bg-app',
-  'not-visited': 'bg-bg-surface-3 text-text-secondary border border-border',
-}
-/** Under Nexora Ink, the console's look (Calm or Classic); null under today's look. */
-const LookContext = createContext<CbtLook | null>(null)
+const LookContext = createContext<CbtLook>('calm')
 
+/** Drawn by cbt-ink.css in the chosen look (04 §3.5.3). */
 export function StatusChip({ status, children, className }: { status: QuestionStatus; children: ReactNode; className?: string }) {
   const look = useContext(LookContext)
-  // Nexora Ink (04 §3.5.3): the chip is drawn by cbt-ink.css in the chosen look.
-  if (look)
-    return (
-      <span className={cn('cbt-chip', className)} data-status={status} data-look={look}>
-        {children}
-        {status === 'answered-marked' && <span className="cbt-chip-tick" aria-hidden="true" />}
-      </span>
-    )
   return (
-    <span className={cn('relative inline-flex items-center justify-center font-mono text-[12px] font-semibold tabular-nums', SHAPE[status], FILL[status], className)}>
+    <span className={cn('cbt-chip', className)} data-status={status} data-look={look}>
       {children}
-      {status === 'answered-marked' && <span className="absolute right-0 bottom-0 size-2 rounded-full bg-state-success ring-2 ring-bg-surface" aria-hidden="true" />}
+      {status === 'answered-marked' && <span className="cbt-chip-tick" aria-hidden="true" />}
     </span>
   )
 }
@@ -120,13 +100,11 @@ export function CbtConsole({
   onMirror,
 }: CbtConsoleProps) {
   const { user } = useAuth()
-  const ink = useInk()
   const [look, setLookState] = useState<CbtLook>(() => readLook(kind))
   const setLook = (l: CbtLook) => {
     setLookState(l)
     writeLook(kind, l)
   }
-  const inkLook = ink ? look : null
   const [phase, setPhase] = useState<'instructions' | 'exam' | 'done'>('instructions')
   const [agreed, setAgreed] = useState(false)
   const [resume, setResume] = useState<Saved | null>(() => (resumeFrom !== undefined ? resumeFrom : loadSaved(storageKey)))
@@ -399,10 +377,7 @@ export function CbtConsole({
 
   if (phase === 'done') {
     return (
-      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3" role="status">
-        <div className="size-8 animate-spin rounded-full border-2 border-accent-brand border-t-transparent" />
-        <p className="text-[14px] text-text-muted">Preparing your report…</p>
-      </div>
+      <PageLoading label="Preparing your report" />
     )
   }
 
@@ -410,47 +385,46 @@ export function CbtConsole({
 
   if (phase === 'instructions') {
     return createPortal(
-      <LookContext.Provider value={inkLook}>
-      <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary" data-cbt data-look={inkLook ?? undefined}>
-        <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-bg-surface px-4 sm:px-6">
-          <button type="button" onClick={onExit} className="rounded-lg p-1.5 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary" aria-label={exitLabel}>
-            <ChevronLeft className="size-5" />
-          </button>
-          <h1 className="min-w-0 truncate text-[15px] font-semibold">{title}</h1>
-          <span className="ml-auto inline-flex items-center gap-2 text-[13px] text-text-secondary">
-            <span className="flex size-7 items-center justify-center rounded-full bg-bg-surface-3">
-              <User className="size-4" />
+      <LookContext.Provider value={look}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="cbt" data-cbt data-look={look}>
+        <header className="cbt-top">
+          <Button variant="ghost" size="icon" onClick={onExit} aria-label={exitLabel} title={exitLabel}>
+            <Icon icon={ChevronLeft} size={20} />
+          </Button>
+          <h1 className="cbt-title">{title}</h1>
+          <span className="cbt-who">
+            <span className="cbt-face" aria-hidden="true">
+              <Icon icon={User} size={16} />
             </span>
-            <span className="hidden sm:inline">{candidate}</span>
+            <span className="cbt-who-name">{candidate}</span>
           </span>
-        </div>
-        <div className="flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:px-6">
-            <div>
-              <h2 className="font-display text-xl font-semibold">General instructions</h2>
-              <p className="mt-1 text-[13.5px] text-text-muted">Please read the instructions carefully.</p>
+        </header>
+        <div className="cbt-scroll" tabIndex={0} role="group" aria-label="Instructions">
+          <div className="cbt-brief">
+            <div className="cbt-brief-main">
+              <h2 className="cbt-brief-h">General instructions</h2>
+              <dl className="cbt-facts">
+                {[
+                  ['Time', durationMinutes >= 60 && durationMinutes % 60 === 0 ? `${durationMinutes / 60} ${durationMinutes === 60 ? 'hour' : 'hours'}` : `${durationMinutes} min`],
+                  ['Questions', String(questions.length)],
+                  ['Marks', String(totalMarks)],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd className="tnum">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {intro && <div className="cbt-intro">{intro}</div>}
+              <InstructionsBody durationMinutes={durationMinutes} totalQuestions={questions.length} totalMarks={totalMarks} sections={sections} negativeMarking={negativeMarking} />
             </div>
-            <div className="grid grid-cols-3 gap-3 text-center">
-              {[
-                ['Duration', `${durationMinutes} min`],
-                ['Questions', String(questions.length)],
-                ['Marks', String(totalMarks)],
-              ].map(([k, v]) => (
-                <div key={k} className="card !p-3">
-                  <div className="text-[12px] text-text-muted">{k}</div>
-                  <div className="mt-0.5 font-mono text-lg font-semibold">{v}</div>
-                </div>
-              ))}
-            </div>
-            {intro}
-            <InstructionsBody durationMinutes={durationMinutes} totalQuestions={questions.length} totalMarks={totalMarks} sections={sections} negativeMarking={negativeMarking} />
-            {ink && (
+            <div className="cbt-start">
               <fieldset className="cbt-looks">
-                <legend>The palette's look</legend>
+                <legend>Colours of the question list</legend>
                 {(
                   [
-                    ['classic', 'Classic', 'The real GATE exam colours and shapes.'],
-                    ['calm', 'Calm', 'Each status by its shape, in ink.'],
+                    ['classic', 'Classic', 'As in the real GATE exam'],
+                    ['calm', 'Calm', 'Shapes in one ink'],
                   ] as const
                 ).map(([id, name, hint]) => (
                   <label key={id} className="cbt-look">
@@ -460,39 +434,36 @@ export function CbtConsole({
                       <span className="cbt-look-hint">{hint}</span>
                     </span>
                     <span className="cbt-look-chips" aria-hidden="true">
-                      {(['answered', 'not-answered', 'marked-for-review', 'answered-marked', 'not-visited'] as QuestionStatus[]).map((st, i) => (
+                      {(['answered', 'not-answered', 'marked-for-review'] as QuestionStatus[]).map((st, i) => (
                         <span key={st} className="cbt-chip" data-status={st} data-look={id}>
                           {i + 1}
-                          {st === 'answered-marked' && <span className="cbt-chip-tick" />}
                         </span>
                       ))}
                     </span>
                   </label>
                 ))}
               </fieldset>
-            )}
-            <label className="flex items-start gap-2.5 rounded-xl ui-solid bg-bg-surface p-3 text-[13.5px]">
-              <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-accent-brand)]" />
-              <span>I have read and understood the instructions. I agree that the answer key and solutions are shown only after I submit.</span>
-            </label>
-            <div className="flex flex-wrap items-center justify-end gap-2 pb-10">
+              <label className="cbt-agree">
+                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+                <span>I have read the instructions. Answers and solutions open only after I submit.</span>
+              </label>
               {resume && (
-                <button type="button" disabled={!agreed} onClick={() => begin(resume)} className="btn-secondary !px-4 !py-2 disabled:opacity-50">
-                  Resume attempt ({formatHms(resume.timeRemaining)} left)
-                </button>
+                <Button size="lg" disabled={!agreed} onClick={() => begin(resume)}>
+                  Resume · {formatHms(resume.timeRemaining)} left
+                </Button>
               )}
-              <button
-                type="button"
+              <Button
+                size="lg"
+                variant={resume ? 'secondary' : 'primary'}
                 disabled={!agreed}
                 onClick={() => {
                   clearCbtSaved(storageKey)
                   setResume(null)
                   begin(null)
                 }}
-                className="btn-primary !px-5 !py-2 disabled:opacity-50"
               >
                 {resume ? 'Start over' : 'I am ready to begin'}
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -509,146 +480,133 @@ export function CbtConsole({
   const negFor = (q: GateQuestion) => (negativeMarking && q.type === 'MCQ' ? `−${((q.marks ?? 1) / 3).toFixed(2)}` : '−0')
 
   const palette = (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
-        <span className="flex size-8 items-center justify-center rounded-full bg-bg-surface-3 text-text-secondary">
-          <User className="size-4" />
+    <div className="cbt-pal">
+      <div className="cbt-pal-who">
+        <span className="cbt-face" aria-hidden="true">
+          <Icon icon={User} size={16} />
         </span>
-        <span className="min-w-0 truncate text-[13px] font-medium">{candidate}</span>
-        <button type="button" onClick={() => setPaletteOpen(false)} className="ml-auto rounded-lg p-1 text-text-muted hover:text-text-primary lg:hidden" aria-label="Close palette">
-          <X className="size-5" />
-        </button>
+        <span className="cbt-who-name">{candidate}</span>
+        <Button variant="ghost" size="icon-sm" className="cbt-pal-close" onClick={() => setPaletteOpen(false)} aria-label="Close palette">
+          <Icon icon={X} size={16} />
+        </Button>
       </div>
-      <div className="grid grid-cols-2 gap-x-2 gap-y-2 border-b border-border p-3 text-[11.5px] text-text-secondary">
+      <ul className="cbt-pal-key">
         {(['answered', 'not-answered', 'not-visited', 'marked-for-review', 'answered-marked'] as QuestionStatus[]).map((s) => (
-          <div key={s} className={cn('flex items-center gap-2', s === 'answered-marked' && 'col-span-2')}>
-            <StatusChip status={s} className="h-6 w-7 shrink-0 text-[11px]">
-              {counts[s]}
-            </StatusChip>
-            <span>{STATUS_LABEL[s]}</span>
-          </div>
+          <li key={s}>
+            <StatusChip status={s}>{counts[s]}</StatusChip>
+            <span>
+              {STATUS_LABEL[s]}
+              {s === 'answered-marked' && <span className="cbt-quiet"> (counted)</span>}
+            </span>
+          </li>
         ))}
-        <p className="col-span-2 text-[11px] text-text-muted">Answered &amp; marked for review questions are evaluated.</p>
-      </div>
-      <div className="flex-1 overflow-y-auto p-3">
-        <div className="mb-2 text-[12px] font-semibold text-text-primary">{secLabel(activeSectionId)}</div>
-        <div className="grid grid-cols-5 gap-2">
+      </ul>
+      <div className="cbt-pal-list" tabIndex={0} role="group" aria-label="Questions">
+        <h2 className="cbt-pal-h">{secLabel(activeSectionId)}</h2>
+        <div className="cbt-pal-grid">
           {questions.map((q, idx) => {
             if (sectionOf(q) !== activeSectionId) return null
             const s = statusMap[q.id] || 'not-visited'
             const cur = idx === currentIndex
             return (
-              <button key={q.id} type="button" onClick={() => jumpToQuestion(idx)} aria-label={`Question ${idx + 1}: ${STATUS_LABEL[s]}`} aria-current={cur ? 'true' : undefined} className="relative flex flex-col items-center">
-                <StatusChip status={s} className="h-9 w-full">
-                  {idx + 1}
-                </StatusChip>
-                <span className={cn('cbt-cur mt-0.5 h-0.5 w-5 rounded-full', cur ? 'bg-accent-brand' : 'bg-transparent')} data-on={cur || undefined} />
+              <button key={q.id} type="button" className="cbt-pal-q" onClick={() => jumpToQuestion(idx)} aria-label={`Question ${idx + 1}: ${STATUS_LABEL[s]}`} aria-current={cur ? 'true' : undefined}>
+                <StatusChip status={s}>{idx + 1}</StatusChip>
+                <span className="cbt-cur" data-on={cur || undefined} />
               </button>
             )
           })}
         </div>
       </div>
-      <div className="border-t border-border p-3 lg:pr-16">
-        <button type="button" onClick={() => setShowSubmit(true)} className="cbt-submit btn-primary inline-flex w-full items-center justify-center gap-2 !py-2.5">
-          <Send className="size-4" /> Submit
-        </button>
+      <div className="cbt-pal-foot">
+        <Button variant="ghost" className="cbt-pal-help" onClick={() => { setPaletteOpen(false); setShowInstructions(true) }}>
+          Instructions
+        </Button>
+        <Button variant="secondary" size="lg" className="cbt-submit" onClick={() => setShowSubmit(true)}>
+          Submit
+        </Button>
       </div>
     </div>
   )
 
-  const toolBtn = 'inline-flex h-9 items-center gap-1.5 rounded-lg ui-solid bg-bg-surface px-2.5 text-[12.5px] text-text-secondary hover:bg-bg-surface-2 hover:text-text-primary'
+  const tool = (label: string, icon: LucideIcon, run: () => void, extra: { pressed?: boolean; className?: string; words?: boolean } = {}) => (
+    <Button variant="ghost" className={cn('cbt-tool', extra.className)} onClick={run} aria-pressed={extra.pressed} aria-label={label} title={label}>
+      <Icon icon={icon} size={16} />
+      {extra.words !== false && <span className="cbt-tool-word">{label}</span>}
+    </Button>
+  )
+  const kindWord = currentQuestion ? (TYPE_LABEL[currentQuestion.type] ?? currentQuestion.type) : ''
 
   return createPortal(
-    <LookContext.Provider value={inkLook}>
-    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[100] flex flex-col bg-bg-app text-text-primary" data-cbt data-look={inkLook ?? undefined}>
-      {/* Header */}
-      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-bg-surface px-2 sm:px-4">
-        <button type="button" onClick={() => setShowExit(true)} className="rounded-lg p-1.5 text-text-muted hover:bg-bg-surface-2 hover:text-text-primary" aria-label="Leave" title="Leave">
-          <Icon name="logout" className="size-4.5 -scale-x-100" />
-        </button>
-        <h1 className="hidden min-w-0 truncate text-[14px] font-semibold md:block">{title}</h1>
-        <div className="ml-auto flex items-center gap-1.5">
+    <LookContext.Provider value={look}>
+    <div role="dialog" aria-modal="true" aria-label={title} className="cbt" data-cbt data-look={look}>
+      <header className="cbt-top">
+        <Button variant="ghost" size="icon" onClick={() => setShowExit(true)} aria-label="Leave" title="Leave">
+          <Icon icon={LogOut} size={16} className="cbt-leave" />
+        </Button>
+        <h1 className="cbt-title cbt-title-exam">{title}</h1>
+        <div className="cbt-tools">
           <VoiceButton layer="top" />
-          <button type="button" onClick={() => setShowCalc((s) => !s)} className={toolBtn} aria-pressed={showCalc} title="Calculator">
-            <Icon name="calculator" className="size-4" />
-            <span className="hidden sm:inline">Calculator</span>
-          </button>
-          <button type="button" onClick={() => setShowPaper(true)} className={toolBtn} title="Question paper">
-            <FileText className="size-4" />
-            <span className="hidden sm:inline">Question paper</span>
-          </button>
-          <button type="button" onClick={() => setShowInstructions(true)} className={toolBtn} title="Instructions">
-            <Icon name="help" className="size-4" />
-            <span className="hidden xl:inline">Instructions</span>
-          </button>
-          <button type="button" onClick={toggleFullscreen} className={cn(toolBtn, 'hidden sm:inline-flex')} title={isFullscreen ? 'Exit full screen' : 'Full screen'}>
-            {isFullscreen ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
-          </button>
-          <div
-            className={cn(
-              'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-[13.5px] font-semibold tabular-nums',
-              isUrgent ? 'border-state-error/60 bg-state-error/10 text-state-error' : 'border-border bg-bg-surface-2 text-text-primary',
-            )}
-            role="timer"
-            aria-label={`Time left ${formatHms(timeRemaining)}`}
-          >
-            <Icon name="clock" className="size-4" />
-            <span className="hidden text-[11.5px] font-normal text-text-muted sm:inline">Time left</span>
-            {formatHms(timeRemaining)}
-          </div>
-          <button type="button" onClick={() => setPaletteOpen(true)} className={cn(toolBtn, 'lg:hidden')} aria-label="Question palette">
-            <LayoutGrid className="size-4" />
-          </button>
+          {tool('Calculator', Calculator, () => setShowCalc((s) => !s), { pressed: showCalc })}
+          {tool('Question paper', FileText, () => setShowPaper(true))}
+          {tool('Instructions', CircleHelp, () => setShowInstructions(true), { className: 'cbt-wide' })}
+          {tool(isFullscreen ? 'Exit full screen' : 'Full screen', isFullscreen ? Minimize : Maximize, () => void toggleFullscreen(), { className: 'cbt-wide', words: false })}
         </div>
-      </div>
+        <div className="cbt-clock tnum" data-urgent={isUrgent || undefined} role="timer" aria-label={`Time left ${formatHms(timeRemaining)}`}>
+          <Icon icon={Clock} size={16} />
+          <span className="cbt-clock-word">Time left</span>
+          <span className="cbt-clock-num">{formatHms(timeRemaining)}</span>
+        </div>
+        <Button variant="secondary" size="icon" className="cbt-narrow" onClick={() => setPaletteOpen(true)} aria-label="Question palette" title="All questions">
+          <Icon icon={LayoutGrid} size={16} />
+        </Button>
+      </header>
 
-      {/* Sections */}
-      <nav className="flex h-11 shrink-0 items-center gap-1 overflow-x-auto border-b border-border bg-bg-surface px-2 sm:px-4" aria-label="Sections">
+      <nav className="cbt-secs" aria-label="Sections">
         {sections.map((sec) => {
           const qs = bySection.get(sec.id) ?? []
           const done = qs.filter((q) => ['answered', 'answered-marked'].includes(statusMap[q.id])).length
-          const active = activeSectionId === sec.id
           return (
             <button
               key={sec.id}
               type="button"
+              className="cbt-sec"
+              aria-current={activeSectionId === sec.id ? 'true' : undefined}
               onClick={() => {
                 const first = questions.findIndex((q) => sectionOf(q) === sec.id)
                 if (first !== -1) jumpToQuestion(first)
               }}
-              aria-current={active ? 'true' : undefined}
-              className={cn(
-                'inline-flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-[13px] transition-colors',
-                active ? 'bg-bg-surface-3 font-semibold text-text-primary shadow-[inset_0_-2px_0_var(--color-text-primary)]' : 'text-text-secondary hover:bg-bg-surface-2 hover:text-text-primary',
-              )}
             >
               {sec.title}
-              <span className="font-mono text-[11.5px] text-text-secondary">
+              <span className="cbt-quiet tnum">
                 {done}/{sec.count}
               </span>
             </button>
           )
         })}
       </nav>
+      {/* How far through the paper you are: answered questions out of all of them. */}
+      <div className="cbt-through" aria-hidden="true">
+        <span style={{ inlineSize: `${((counts.answered + counts['answered-marked']) / Math.max(1, questions.length)) * 100}%` }} />
+      </div>
 
-      <div className="flex min-h-0 flex-1">
-        {/* Question pane */}
-        <div className="flex min-w-0 flex-1 flex-col">
+      <div className="cbt-body">
+        <div className="cbt-pane">
           {currentQuestion && (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2 sm:px-6">
-                <span className="text-[14px] font-semibold">Question {qNo}</span>
-                <span className="flex items-center gap-3 text-[12px] text-text-muted">
-                  <span>{currentQuestion.type === 'MSQ' ? 'Multiple select' : currentQuestion.type === 'NAT' ? 'Numerical answer' : currentQuestion.type === 'MCQ' ? 'Multiple choice' : currentQuestion.type}</span>
-                  <span>
-                    Marks <span className="font-mono text-state-success">+{currentQuestion.marks ?? 1}</span> <span className="font-mono text-state-error">{negFor(currentQuestion)}</span>
-                  </span>
+              <div className="cbt-qhead">
+                <h2 className="cbt-qno tnum">
+                  Question {qNo} <span className="cbt-quiet">of {questions.length}</span>
+                </h2>
+                <span className="cbt-qmeta tnum">
+                  <span>{kindWord}</span>
+                  <span className="cbt-plus" aria-label={`${currentQuestion.marks ?? 1} marks if right`}>+{currentQuestion.marks ?? 1}</span>
+                  {negativeMarking && currentQuestion.type === 'MCQ' ? <span className="cbt-minus" aria-label={`${negFor(currentQuestion)} if wrong`}>{negFor(currentQuestion)}</span> : <span>No negative</span>}
                 </span>
               </div>
 
-              <div ref={scrollRef} className="flex-1 overflow-y-auto">
-                <div className="mx-auto max-w-3xl space-y-5 px-4 py-5 sm:px-6">
-                  <div className="text-[15px] leading-relaxed">
+              <div ref={scrollRef} className="cbt-scroll" tabIndex={0} role="group" aria-label={`Question ${qNo}`}>
+                <div className="cbt-q">
+                  <div className="cbt-stem">
                     <Markdown md={currentQuestion.text} />
                   </div>
                   {currentQuestion.figures?.length > 0 && <ReconstructedDiagram figures={currentQuestion.figures} />}
@@ -656,34 +614,18 @@ export function CbtConsole({
                   {currentQuestion.type === 'NAT' ? (
                     <NatPad key={currentQuestion.id} value={typeof draft === 'string' ? draft : ''} onChange={(v) => setDraft(v)} />
                   ) : opts.length > 0 ? (
-                    <div className="space-y-2" role={currentQuestion.type === 'MSQ' ? 'group' : 'radiogroup'} aria-label="Options">
-                      {opts.map((o) => {
-                        const sel = currentQuestion.type === 'MSQ' ? Array.isArray(draft) && draft.includes(o.l) : draft === o.l
+                    <div className="cbt-opts" role={currentQuestion.type === 'MSQ' ? 'group' : 'radiogroup'} aria-label="Options">
+                      {currentQuestion.type === 'MSQ' && <p className="cbt-quiet cbt-hint">Select every option that is true.</p>}
+                      {opts.map((o, i) => {
+                        const multi = currentQuestion.type === 'MSQ'
+                        const sel = multi ? Array.isArray(draft) && draft.includes(o.l) : draft === o.l
                         return (
-                          <button
-                            key={o.l}
-                            type="button"
-                            data-opt={o.l}
-                            role={currentQuestion.type === 'MSQ' ? 'checkbox' : 'radio'}
-                            aria-checked={sel}
-                            onClick={() => selectOption(o.l)}
-                            className={cn(
-                              'flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors',
-                              sel ? 'border-accent-brand bg-accent-brand/10' : 'border-border bg-bg-surface hover:bg-bg-surface-2',
-                            )}
-                          >
-                            <span
-                              className={cn(
-                                'mt-px flex size-5 shrink-0 items-center justify-center border-2',
-                                currentQuestion.type === 'MSQ' ? 'rounded' : 'rounded-full',
-                                sel ? 'border-accent-brand bg-accent-brand' : 'border-border-strong',
-                              )}
-                              aria-hidden="true"
-                            >
-                              {sel && <span className={cn('bg-on-accent-brand', currentQuestion.type === 'MSQ' ? 'size-2 rounded-[2px]' : 'size-2 rounded-full')} />}
+                          <button key={o.l} type="button" className="cbt-opt" data-opt={o.l} data-multi={multi || undefined} role={multi ? 'checkbox' : 'radio'} aria-checked={sel} onClick={() => selectOption(o.l)}>
+                            <span className="cbt-letter" aria-hidden="true">
+                              {multi && sel ? <Icon icon={Check} size={16} /> : o.l.length === 1 ? o.l : i + 1}
                             </span>
-                            <span className="w-5 shrink-0 font-mono text-[13px] font-semibold text-text-secondary">{o.l.length === 1 ? `${o.l}.` : ''}</span>
-                            <span className="min-w-0 flex-1 text-[14.5px]">
+                            <span className="sr-only">{o.l.length === 1 ? `${o.l}. ` : ''}</span>
+                            <span className="cbt-opt-text">
                               <Markdown md={o.t} className="[&_p]:!m-0" />
                             </span>
                           </button>
@@ -691,49 +633,47 @@ export function CbtConsole({
                       })}
                     </div>
                   ) : (
-                    <label className="block max-w-xl space-y-1.5">
-                      <span className="text-[12px] text-text-muted">Your answer (compared loosely with the key)</span>
+                    <label className="cbt-long">
+                      <span className="cbt-quiet">Your answer (compared loosely with the key)</span>
                       <textarea
                         value={typeof draft === 'string' ? draft : ''}
                         onChange={(e) => setDraft(e.target.value)}
                         rows={3}
-                        className="w-full rounded-xl border border-border-input bg-bg-field px-3 py-2 text-[14px] text-text-primary outline-none focus:border-accent-brand"
                       />
                     </label>
                   )}
                 </div>
               </div>
 
-              <footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-border bg-bg-surface px-3 py-2 sm:px-6">
-                <button type="button" onClick={() => commit(true)} className="btn-secondary inline-flex items-center gap-1.5 !px-3 !py-2 !text-[13px]">
-                  <Icon name="bookmark" className="size-3.5" />
-                  <span className="sm:hidden">Review</span>
-                  <span className="hidden sm:inline">Mark for review &amp; next</span>
-                </button>
-                <button type="button" onClick={clearResponse} className="btn-secondary !px-3 !py-2 !text-[13px]">
-                  Clear <span className="hidden sm:inline">response</span>
-                </button>
-                <div className="ml-auto flex items-center gap-2">
-                  <button type="button" onClick={() => jumpToQuestion(currentIndex - 1)} disabled={currentIndex === 0} className="btn-secondary !px-2.5 !py-2 disabled:opacity-40" aria-label="Previous question">
-                    <ChevronLeft className="size-4" />
-                  </button>
-                  <button type="button" onClick={() => commit(false)} className="btn-primary inline-flex items-center gap-1 !px-4 !py-2 !text-[13px]">
-                    Save &amp; next <ChevronRight className="size-4" />
-                  </button>
-                </div>
+              <footer className="cbt-foot">
+                <Button variant="secondary" size="lg" onClick={() => commit(true)}>
+                  <Icon icon={Bookmark} size={16} />
+                  <span className="cbt-narrow-word">Review</span>
+                  <span className="cbt-wide-word">Mark for review &amp; next</span>
+                </Button>
+                <Button variant="ghost" size="lg" onClick={clearResponse}>
+                  Clear <span className="cbt-wide-word">response</span>
+                </Button>
+                <span className="cbt-foot-gap" />
+                <Button variant="secondary" size="icon-lg" onClick={() => jumpToQuestion(currentIndex - 1)} disabled={currentIndex === 0} aria-label="Previous question" title="Previous question">
+                  <Icon icon={ChevronLeft} size={16} />
+                </Button>
+                <Button size="lg" className="cbt-save" onClick={() => commit(false)}>
+                  Save &amp; next <Icon icon={ChevronRight} size={16} />
+                </Button>
               </footer>
             </>
           )}
         </div>
 
         {/* Palette: side column on wide screens, drawer on small ones */}
-        <aside className="hidden w-72 shrink-0 border-l border-border bg-bg-surface lg:block xl:w-80">{palette}</aside>
+        <aside className="cbt-side">{palette}</aside>
       </div>
 
       {paletteOpen && (
-        <div className="fixed inset-0 z-[120] lg:hidden" role="dialog" aria-modal="true" aria-label="Question palette">
-          <button type="button" className="absolute inset-0 bg-bg-app/60 backdrop-blur-[2px]" onClick={() => setPaletteOpen(false)} aria-label="Close palette" />
-          <div className="absolute inset-y-0 right-0 w-[min(88vw,340px)] border-l border-border bg-bg-surface">{palette}</div>
+        <div className="cbt-drawer" role="dialog" aria-modal="true" aria-label="Question palette">
+          <button type="button" className="cbt-drawer-off" onClick={() => setPaletteOpen(false)} aria-label="Close palette" tabIndex={-1} />
+          <div className="cbt-drawer-in">{palette}</div>
         </div>
       )}
 
@@ -742,7 +682,7 @@ export function CbtConsole({
       <Modal open={showPaper} onClose={() => setShowPaper(false)} title="Question paper" description={title} size="xl">
         <div className="space-y-6">
           {questions.map((q, i) => (
-            <section key={q.id} className="space-y-2 border-b border-border pb-5 last:border-0">
+            <section key={q.id} className="cbt-sheet-q">
               <div className="flex items-center justify-between text-[12.5px]">
                 <button
                   type="button"
@@ -755,7 +695,7 @@ export function CbtConsole({
                   Question {i + 1}
                 </button>
                 <span className="text-text-muted">
-                  {secLabel(sectionOf(q))} · {q.type} · {q.marks ?? 1} mark{q.marks === 1 ? '' : 's'}
+                  {TYPE_LABEL[q.type] ?? q.type} · {q.marks ?? 1} mark{q.marks === 1 ? '' : 's'}
                 </span>
               </div>
               <Markdown md={q.text} className="text-[14px]" />
@@ -764,7 +704,7 @@ export function CbtConsole({
                 <ol className="space-y-1">
                   {cbtOptions(q).map((o) => (
                     <li key={o.l} className="flex gap-2 text-[13.5px] text-text-secondary">
-                      <span className="shrink-0 font-mono font-semibold">({o.l})</span>
+                      <span className="cbt-sheet-letter">({o.l})</span>
                       <Markdown md={o.t} className="min-w-0 flex-1 [&_p]:!m-0" />
                     </li>
                   ))}
@@ -781,46 +721,52 @@ export function CbtConsole({
 
       <Modal open={showSubmit} onClose={() => setShowSubmit(false)} title="Submit the exam?" description="Once submitted you can’t change your responses." size="md">
         <div className="space-y-4">
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13px]">
+          <div className="cbt-sum-wrap" tabIndex={0} role="group" aria-label="Your answers by section">
+            <table className="cbt-sum">
               <thead>
-                <tr className="text-left text-[11.5px] text-text-muted">
-                  <th className="py-1.5 pr-2 font-medium">Section</th>
-                  {SUBMIT_COLUMNS.map((col) => (
-                    <th key={col.status} className="px-1 py-1.5 text-center font-medium">
-                      {col.label}
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">Status</span>
+                  </th>
+                  {sections.map((sec) => (
+                    <th key={sec.id} scope="col">
+                      {sec.title}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="font-mono">
-                {sections.map((sec) => {
-                  const c = countsFor(bySection.get(sec.id) ?? [])
-                  return (
-                    <tr key={sec.id} className="border-t border-border">
-                      <td className="py-2 pr-2 font-sans">{sec.title}</td>
-                      {SUBMIT_COLUMNS.map((col) => (
-                        <td key={col.status} className="text-center">
-                          {c[col.status]}
-                        </td>
-                      ))}
-                    </tr>
-                  )
-                })}
+              <tbody>
+                {SUBMIT_COLUMNS.map((row) => (
+                  <tr key={row.status}>
+                    <th scope="row">
+                      <span className="cbt-sum-row">
+                        <span className="cbt-sum-chip" aria-hidden="true">
+                          <StatusChip status={row.status}>{''}</StatusChip>
+                        </span>
+                        {row.label}
+                      </span>
+                    </th>
+                    {sections.map((sec) => (
+                      <td key={sec.id} className="tnum">
+                        {countsFor(bySection.get(sec.id) ?? [])[row.status]}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-          <p className="text-[12.5px] text-text-muted">Questions answered and marked for review are evaluated.</p>
+          <p className="cbt-quiet">Answers marked for review are counted too.</p>
           {hasValue(draft) && currentQuestion && !hasValue(responses[currentQuestion.id]) && (
-            <p className="rounded-lg border border-state-warning/40 bg-state-warning/10 px-3 py-2 text-[12.5px] text-text-primary">The response on question {qNo} isn’t saved yet and won’t be evaluated.</p>
+            <p className="cbt-warn">Your answer to question {qNo} is not saved yet, so it won't count.</p>
           )}
-          <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowSubmit(false)} className="btn-secondary !px-4 !py-2 !text-[13px]">
+          <div className="cbt-sum-go">
+            <Button variant="secondary" onClick={() => setShowSubmit(false)}>
               Keep working
-            </button>
-            <button type="button" onClick={handleSubmitExam} disabled={isSubmitting} className="btn-primary !px-4 !py-2 !text-[13px]">
-              {isSubmitting ? 'Evaluating…' : 'Yes, submit'}
-            </button>
+            </Button>
+            <Button onClick={handleSubmitExam} loading={isSubmitting}>
+              Yes, submit
+            </Button>
           </div>
         </div>
       </Modal>
@@ -838,17 +784,8 @@ export function CbtConsole({
       />
 
       {(isSubmitting || submitError) && (
-        <div className="fixed inset-x-0 bottom-4 z-[130] mx-auto w-fit max-w-[92vw] rounded-xl ui-solid bg-bg-surface px-4 py-2.5 text-[13px]" role="status">
-          {isSubmitting ? (
-            'Evaluating your responses…'
-          ) : (
-            <span className="flex items-center gap-3">
-              <span className="text-state-error">{submitError}</span>
-              <button type="button" className="font-semibold text-text-primary underline underline-offset-2" onClick={handleSubmitExam}>
-                Retry
-              </button>
-            </span>
-          )}
+        <div className="cbt-note" role="status">
+          {isSubmitting ? 'Marking your answers…' : <ErrorRow compact message={submitError ?? ''} onRetry={handleSubmitExam} />}
         </div>
       )}
     </div>
@@ -873,10 +810,10 @@ function InstructionsBody({
   negativeMarking: boolean
 }) {
   return (
-    <div className="space-y-4 text-[13.5px] leading-relaxed text-text-secondary">
+    <div className="cbt-rules">
       <section>
-        <h3 className="mb-1.5 text-[14px] font-semibold text-text-primary">The paper</h3>
-        <ul className="list-disc space-y-1 pl-5">
+        <h3>The paper</h3>
+        <ul>
           <li>
             {durationMinutes} minutes, {totalQuestions} questions, {totalMarks} marks. The clock at the top right counts down; the exam is submitted automatically at zero.
           </li>
@@ -888,25 +825,25 @@ function InstructionsBody({
         </ul>
       </section>
       <section>
-        <h3 className="mb-1.5 text-[14px] font-semibold text-text-primary">Answering</h3>
-        <ul className="list-disc space-y-1 pl-5">
+        <h3>Answering</h3>
+        <ul>
           <li>
-            <strong className="text-text-primary">Save &amp; next</strong> saves the response and opens the next question. A response that isn’t saved is discarded when you move to another question.
+            <strong>Save &amp; next</strong> saves the response and opens the next question. A response that isn’t saved is discarded when you move to another question.
           </li>
           <li>
-            <strong className="text-text-primary">Mark for review &amp; next</strong> saves the response and flags the question. Answered questions that are marked for review are evaluated.
+            <strong>Mark for review &amp; next</strong> saves the response and flags the question. Answered questions that are marked for review are evaluated.
           </li>
           <li>
-            <strong className="text-text-primary">Clear response</strong> removes the saved answer. Numerical answers are typed with the on-screen keypad or the keyboard.
+            <strong>Clear response</strong> removes the saved answer. Numerical answers are typed with the on-screen keypad or the keyboard.
           </li>
         </ul>
       </section>
       <section>
-        <h3 className="mb-1.5 text-[14px] font-semibold text-text-primary">Question palette</h3>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <h3>Question palette</h3>
+        <div className="cbt-rules-key">
           {(['not-visited', 'not-answered', 'answered', 'marked-for-review', 'answered-marked'] as QuestionStatus[]).map((s, i) => (
-            <div key={s} className="flex items-center gap-2">
-              <StatusChip status={s} className="h-7 w-8 shrink-0">
+            <div key={s}>
+              <StatusChip status={s}>
                 {i + 1}
               </StatusChip>
               <span>{STATUS_LABEL[s]}</span>
@@ -915,15 +852,15 @@ function InstructionsBody({
         </div>
       </section>
       <section>
-        <h3 className="mb-1.5 text-[14px] font-semibold text-text-primary">Marking</h3>
-        <ul className="list-disc space-y-1 pl-5">
+        <h3>Marking</h3>
+        <ul>
           {negativeMarking ? (
-            <li>MCQ: a wrong answer costs 1/3 of the question’s marks (−0.33 for 1 mark, −0.67 for 2 marks).</li>
+            <li>Multiple choice (MCQ): a wrong answer costs 1/3 of the question’s marks (−0.33 for 1 mark, −0.67 for 2 marks).</li>
           ) : (
-            <li>MCQ: no negative marking in this test.</li>
+            <li>Multiple choice (MCQ): no negative marking in this test.</li>
           )}
-          <li>MSQ: all correct options and no wrong ones for credit; no partial or negative marks.</li>
-          <li>NAT: no negative marks; answers within the key’s range are correct.</li>
+          <li>Multiple select (MSQ): marks only for every right option and no wrong one. No part marks, no negative marks.</li>
+          <li>Numerical answers: no negative marks. Any value in the key’s range is right.</li>
         </ul>
       </section>
     </div>
@@ -939,32 +876,15 @@ export function NatPad({ value, onChange }: { value: string; onChange: (v: strin
     else onChange(value + k)
   }
   return (
-    <div className="max-w-xs space-y-2">
-      <label className="block text-[12px] text-text-muted" htmlFor="nat-input">
+    <div className="cbt-nat">
+      <label className="cbt-quiet" htmlFor="nat-input">
         Your answer
       </label>
-      <input
-        id="nat-input"
-        value={value}
-        inputMode="decimal"
-        autoComplete="off"
-        onChange={(e) => onChange(e.target.value.replace(/[^0-9.-]/g, ''))}
-        className="w-full rounded-xl border border-border-input bg-bg-field px-3 py-2 font-mono text-[16px] text-text-primary outline-none focus:border-accent-brand"
-      />
-      <div className="grid grid-cols-4 gap-1.5 font-mono text-[14px]">
+      <input id="nat-input" className="cbt-nat-in tnum" value={value} inputMode="decimal" autoComplete="off" onChange={(e) => onChange(e.target.value.replace(/[^0-9.-]/g, ''))} />
+      <div className="cbt-keys tnum">
         {['7', '8', '9', '⌫', '4', '5', '6', '-', '1', '2', '3', 'Clear', '0', '.'].map((k) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => press(k)}
-            aria-label={k === '⌫' ? 'Backspace' : k === '-' ? 'Toggle sign' : k}
-            className={cn(
-              'h-10 rounded-lg border border-border transition-colors',
-              k === 'Clear' ? 'col-span-1 text-[12px] text-text-secondary hover:bg-bg-surface-3' : 'bg-bg-surface hover:bg-bg-surface-2',
-              k === '0' && 'col-span-2',
-            )}
-          >
-            {k}
+          <button key={k} type="button" className="cbt-key" data-wide={k === '0' || undefined} data-quiet={k === 'Clear' || k === '⌫' || undefined} onClick={() => press(k)} aria-label={k === '⌫' ? 'Backspace' : k === '-' ? 'Toggle sign' : k}>
+            {k === '⌫' ? <Icon icon={Delete} size={16} /> : k === '-' ? '±' : k}
           </button>
         ))}
       </div>

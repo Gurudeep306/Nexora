@@ -1,0 +1,25 @@
+{
+ "kind": "compiler",
+ "view": "code/count",
+ "title": "Written here, or came in",
+ "hint": "Two rows of names. The question says which rows to count.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "a block",
+    "lines": [
+     "x = a + b",
+     "y = x * c",
+     "x = y - a"
+    ]
+   },
+   {
+    "name": "an expression",
+    "lines": [
+     "a * b + c / d - e"
+    ]
+   }
+  ]
+ }
+}

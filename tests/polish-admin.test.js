@@ -6,19 +6,20 @@ const path = require('node:path')
 
 const read = (p) => fs.readFileSync(path.join(__dirname, '..', 'client', 'src', p), 'utf8')
 
-test('the dashboard says what its numbers are: "last 30 days" counts are the 30-day sums', () => {
+test('the dashboard says what its numbers are: every total is the sum or count of the chosen days', () => {
   const s = read('components/admin/console/ink/DashboardInk.tsx')
-  assert.match(s, /label: 'Code judged', value: sum\(data\.series\.submissions\), foot: 'last 30 days'/)
-  assert.match(s, /label: 'GATE answers', value: sum\(data\.series\.gate\), foot: 'last 30 days'/)
-  assert.doesNotMatch(s, /t\.submissions/, 'the all-time count is never shown as 30 days')
-  // Every card is a toggle for the chart, and its sparkline can't take focus.
-  assert.match(s, /aria-pressed=\{pick === m\.id\}/)
-  // The sparkline is the kit's plain SVG with no label, so it is hidden from screen readers and holds no focusable part.
-  assert.match(s, /<Sparkline values=\{m\.series\} width=\{\d+\} height=\{\d+\} \/>/)
-  // Find a member opens Users with the search filled.
-  assert.match(s, /\$\{adminPath\('users'\)\}\?q=\$\{encodeURIComponent\(v\)\}/)
+  assert.match(s, /value: sum\(d\.series\[k\]\), before: sum\(d\.previous\[k\]\)/)
+  assert.match(s, /label: 'Active members', \.\.\.of\('dau'\), value: d\.totals\.active, before: d\.totals\.active_before/, 'a person active on two days counts once')
+  assert.doesNotMatch(s, /t\.submissions/, 'the all-time count is never shown as a period')
   const css = read('components/admin/console/ink/dashboard-ink.css')
   assert.match(css, /\.adi \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/, 'the column never grows past a phone')
+  assert.match(css, /\.adi-scroll \{ position: relative; overflow-x: auto; \}/, 'the retention table scrolls inside its card, not the page')
+})
+
+test('every admin section loads on its own', () => {
+  const page = read('pages/AdminPage.tsx')
+  assert.doesNotMatch(page, /^import \{ \w+Ink \} from '@\/components\/admin\/console\/ink\//m)
+  assert.match(page, /id: 'errors'/)
 })
 
 test('on phones the Live comparison is one card per service, and runners and sources show their status under the name', () => {

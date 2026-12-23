@@ -1,0 +1,54 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Accept palindromes: compare the two ends",
+  "hint": "The state remembers one symbol. That is all the memory it needs.",
+  "tabs": ["changes", "moves"],
+  "tries": ["abba", "aba", "abab"],
+  "rounds": true,
+  "table": false,
+  "machine": {
+    "input": ["a", "b"],
+    "symbols": ["a", "b", "⊔"],
+    "states": [
+      { "id": "first", "means": "read and erase the first symbol" },
+      { "id": "had a", "means": "the first symbol was a, walk to the end" },
+      { "id": "had b", "means": "the first symbol was b, walk to the end" },
+      { "id": "want a", "means": "the last symbol must be a" },
+      { "id": "want b", "means": "the last symbol must be b" },
+      { "id": "back", "means": "walk back to the first symbol" }
+    ],
+    "start": "first",
+    "accept": ["yes"],
+    "rules": {
+      "first": {
+        "a": ["had a", "⊔", "R", "Erase the first a and remember it in the state."],
+        "b": ["had b", "⊔", "R", "Erase the first b and remember it in the state."],
+        "⊔": ["yes", "=", "S", "Nothing is left, so every pair matched."]
+      },
+      "had a": {
+        "a": ["had a", "=", "R"],
+        "b": ["had a", "=", "R"],
+        "⊔": ["want a", "=", "L"]
+      },
+      "had b": {
+        "a": ["had b", "=", "R"],
+        "b": ["had b", "=", "R"],
+        "⊔": ["want b", "=", "L"]
+      },
+      "want a": {
+        "a": ["back", "⊔", "L", "The last symbol matches the first. Erase it."],
+        "⊔": ["yes", "=", "S", "The a was alone in the middle, and it matches itself."]
+      },
+      "want b": {
+        "b": ["back", "⊔", "L", "The last symbol matches the first. Erase it."],
+        "⊔": ["yes", "=", "S", "The b was alone in the middle, and it matches itself."]
+      },
+      "back": {
+        "a": ["back", "=", "L"],
+        "b": ["back", "=", "L"],
+        "⊔": ["first", "=", "R"]
+      }
+    }
+  }
+}

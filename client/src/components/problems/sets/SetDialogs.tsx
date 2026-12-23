@@ -39,7 +39,7 @@ export function NewSetDialog({ onClose, problemId, onMade }: { onClose: () => vo
     setBusy(true)
     try {
       const r = await api.post<{ id: string }>('/api/problem-sets', { title, description, visibility: shared ? 'public' : 'private', problemIds: problemId ? [problemId] : [] })
-      toast.success('Set made', problemId ? 'This problem is in it.' : 'Add problems from Problems or the Solve page.')
+      toast.done('Set made', problemId ? 'This problem is in it.' : 'Add problems from Problems or the Solve page.')
       onMade?.()
       onClose()
       if (!problemId) navigate(setPath(r.id))
@@ -89,8 +89,8 @@ export function AddToSetDialog({ problemId, title, onClose }: { problemId: numbe
     setBusy(s.id)
     try {
       const r = await api.post<{ added: number; reason?: string }>(`/api/problem-sets/${s.id}/items`, { problemId })
-      if (r.added) toast.success('Added', `“${title}” is in ${s.title}.`)
-      else toast.info(r.reason || 'It is already in this set')
+      if (r.added) toast.done('Added', `“${title}” is in ${s.title}.`)
+      else toast.done(r.reason || 'It is already in this set')
       sets.setData((cur) => (cur ? { ...cur, sets: cur.sets.map((x) => (x.id === s.id ? { ...x, has: true } : x)) } : cur))
     } catch (e) {
       toast.error("Couldn't add it", errText(e))
@@ -155,7 +155,7 @@ export function AskedAtDialog({ problemId, title, onClose }: { problemId: number
     setBusy(true)
     try {
       const r = await api.post<{ company: string }>(`/api/problems/${problemId}/asked`, { company, year: year ? Number(year) : undefined })
-      toast.success('Thanks', `Saved: you were asked this at ${r.company}.`)
+      toast.done('Thanks', `Saved: you were asked this at ${r.company}.`)
       setCompany('')
       setYear('')
       asked.refetch()

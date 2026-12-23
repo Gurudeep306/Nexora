@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "lexer/longest",
+  "title": "Three rules over one alphabet",
+  "data": {
+    "rules": [
+      {
+        "name": "T1",
+        "pattern": "a(b|c)*"
+      },
+      {
+        "name": "T2",
+        "pattern": "b*c"
+      },
+      {
+        "name": "T3",
+        "pattern": "(a|b)*a"
+      }
+    ],
+    "tries": [
+      "abcbbc",
+      "bbabc"
+    ]
+  }
+}

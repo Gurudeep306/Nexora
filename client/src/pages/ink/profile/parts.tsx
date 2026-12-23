@@ -11,7 +11,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { ChartFrame } from '@/components/sc/chart-frame'
 import { Segmented } from '@/components/sc/segmented'
 import type { Showcase } from '@/components/social/feed/types'
-import { dayText, iso, yearDays, type Series } from './data'
+import { dayText, firstMonday, heatFit, iso, yearDays, type Series } from './data'
 
 const nf = (n: number) => n.toLocaleString('en-IN')
 
@@ -104,15 +104,20 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export function YearHeatmap({ heat, small }: { heat: NonNullable<Showcase['heatmap']>; small: boolean }) {
   const { days, facts } = useMemo(() => yearDays(heat), [heat])
-  // Start at today's end of the year (the library draws after mount, so wait a frame).
+  // The grid fits its box: squares shrink to fit the whole year, and where even
+  // the smallest squares can't (a phone), it shows the latest weeks that fit.
+  // A scrolled grid cut its first month name in half ("r" for Mar).
   const scroller = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(0)
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      // The library keeps its own scroll box inside ours; move whichever one scrolls.
-      for (const el of [scroller.current, scroller.current?.querySelector<HTMLElement>('.react-activity-calendar__scroll-container')]) if (el) el.scrollLeft = el.scrollWidth
-    })
-    return () => cancelAnimationFrame(id)
-  }, [days, small])
+    const el = scroller.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const fit = useMemo(() => heatFit(width, days.length), [width, days.length])
+  const shown = useMemo(() => (fit.weeks ? days.slice(firstMonday(days, fit.weeks)) : days), [days, fit.weeks])
   const months = useMemo(() => {
     const m = new Map<string, { label: string; count: number; active: number }>()
     for (const d of days) {
@@ -133,11 +138,11 @@ export function YearHeatmap({ heat, small }: { heat: NonNullable<Showcase['heatm
       {/* The grid scrolls inside its own box on phones (never the page) and starts at today's end. */}
       <div className="pfx-heat-scroll" aria-hidden="true" ref={scroller}>
         <ActivityCalendar
-          data={days}
+          data={shown}
           maxLevel={4}
           theme={{ light: RAMP, dark: RAMP }}
-          blockSize={small ? 11 : 13}
-          blockMargin={small ? 3 : 4}
+          blockSize={width ? fit.block : small ? 11 : 13}
+          blockMargin={width ? fit.margin : small ? 3 : 4}
           blockRadius={3}
           fontSize={12}
           weekStart={1}

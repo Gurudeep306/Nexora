@@ -12,6 +12,7 @@
     Budget: tokens per person per day, empty for the server's default.
   Everything calls the existing /api/admin/ai endpoints.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useState } from 'react'
 import { Ellipsis, ExternalLink, Plus } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
@@ -56,7 +57,7 @@ export function AiInk() {
   const [budget, setBudget] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
-  if (loading && !data) return <div className="aik-ink" aria-busy="true"><div className="aik-skel" /><div className="aik-skel" /></div>
+  if (loading && !data) return <PageLoading label="Loading AI models" />
   if (error || !data)
     return (
       <div className="aik-ink">
@@ -73,7 +74,7 @@ export function AiInk() {
     try {
       const r = await fn()
       setData(r)
-      if (done) toast.success(done)
+      if (done) toast.done(done)
       return r
     } catch (e) {
       toast.error('Could not save that', e instanceof ApiError ? e.message : undefined)
@@ -115,7 +116,7 @@ export function AiInk() {
       )}
 
       {data.today && (
-        <dl className="aik-today" aria-label="Today">
+        <dl className="aik-today aci-card aci-strip" aria-label="Today">
           <div>
             <dt>Tokens today</dt>
             <dd className="tnum">{formatTokens(data.today.tokens)}</dd>
@@ -324,7 +325,7 @@ export function AiInk() {
         onSaved={(r, p) => {
           setData(r)
           setAdding(false)
-          if (p?.test?.ok) toast.success(`${p.name} connected`, `${p.models.length} models found`)
+          if (p?.test?.ok) toast.done(`${p.name} connected`, `${p.models.length} models found`)
           else toast.error(`${p?.name ?? 'Provider'} saved, but it didn't answer`, p?.test?.error ?? undefined)
         }}
       />

@@ -1,0 +1,33 @@
+{
+  "kind": "decide",
+  "title": "A match laid twice",
+  "scene": "twin",
+  "tiles": [
+    [
+      "b",
+      "ba"
+    ],
+    [
+      "ab",
+      "b"
+    ]
+  ],
+  "orders": [
+    {
+      "name": "1, 2",
+      "seq": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "1, 2, 1, 2",
+      "seq": [
+        0,
+        1,
+        0,
+        1
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ const COPY: Record<AiErrorKind, { title: string; body: string; icon: typeof Tria
     icon: PlugZap,
     tone: 'info',
   },
-  budget: { title: 'Daily AI budget used', body: 'Today’s AI allowance is used up. It resets at midnight UTC.', icon: Wallet, tone: 'warn' },
+  budget: { title: 'Daily AI budget used', body: 'Today’s AI allowance is used up. It resets at 5:30 am, India time.', icon: Wallet, tone: 'warn' },
   rate: { title: 'Slow down a little', body: 'Too many AI requests in a short time. Wait a moment, then try again.', icon: Clock, tone: 'warn' },
   auth: { title: 'Sign in to use AI', body: 'Your session has ended. Sign in again to keep going.', icon: KeyRound, tone: 'warn' },
   network: { title: 'Connection lost', body: 'Couldn’t reach the AI. Check your connection and try again.', icon: WifiOff, tone: 'error' },

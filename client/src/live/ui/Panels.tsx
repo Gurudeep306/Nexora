@@ -298,7 +298,7 @@ export function TabletPanel({ session, s }: { session: LiveSession; s: LiveState
 
   const card = useMemo(() => (link ? handQrCard(link.url, { title: 'Scan with your iPad', sub: `Works for 6 hours · ${s.room?.title ?? ''}`.slice(0, 48), colors }) : null), [link, colors, s.room?.title])
   const screenUrl = link ? `${link.url}?share=screen` : null
-  const copy = (u: string) => void navigator.clipboard?.writeText(u).then(() => toast.success('Link copied', 'Open it on your tablet.'))
+  const copy = (u: string) => void navigator.clipboard?.writeText(u).then(() => toast.done('Link copied', 'Open it on your tablet.'))
 
   return (
     <div className="lv-panel-body lv-tablet">

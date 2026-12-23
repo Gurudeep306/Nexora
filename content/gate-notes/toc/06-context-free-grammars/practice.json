@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "nx-toc-06-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which language does this grammar generate?\n\n```\nS → aSc | B\nB → bB | b\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^n b^m c^n \\mid n \\ge 0,\\ m \\ge 1\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^n b^m c^n \\mid n \\ge 1,\\ m \\ge 1\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^n b^m c^n \\mid n, m \\ge 0\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^n b^m c^k \\mid n, k \\ge 0,\\ m \\ge 1\\}$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "B is free: one or more b's.",
+      "`S → aSc` is nested: it adds one a and one c together, any number of times, even 0.",
+      "The middle is always B, so there is at least one b. The language is $a^n b^m c^n$ with $n \\ge 0$ and $m \\ge 1$."
+    ],
+    "concept": "Name the shape of the innermost variable first, then the nest around it.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`b` is generated with `S → B` at once, so $n = 0$ is allowed."
+      },
+      {
+        "answer": "C",
+        "why": "ε is not generated: B makes at least one b."
+      },
+      {
+        "answer": "D",
+        "why": "One use of `S → aSc` writes both an a and a c, so their numbers are always equal."
+      }
+    ],
+    "blocks": [
+      "shapes",
+      "trap-eps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L$ is the language of this grammar over $\\{a, b, c\\}$.\n\n```\nS → aSa | bSb | c\n```\n\nWhich statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every string in $L$ has odd length"
+      },
+      {
+        "l": "B",
+        "t": "`abcba` is in $L$"
+      },
+      {
+        "l": "C",
+        "t": "$L$ is the set of all palindromes of odd length over $\\{a, b, c\\}$"
+      },
+      {
+        "l": "D",
+        "t": "The shortest string in $L$ is `c`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Each nested step adds the same symbol at both ends. The last step puts one c in the centre.",
+      "So $L$ is every $w c w^R$ with $w \\in \\{a, b\\}^*$. The length is $2|w| + 1$, always odd, and the shortest string is `c`.",
+      "`abcba` is $w = ab$ with c in the centre. `aba` is an odd palindrome with no c, so C is false."
+    ],
+    "concept": "The rule that ends a nest decides what stands in the centre.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "`aba` and `ccc` are odd palindromes, but the centre must be the only c."
+      }
+    ],
+    "blocks": [
+      "shapes",
+      "trap-eps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "This grammar generates strings of the form $a^i b^j c^k$. Which condition describes them exactly?\n\n```\nS → aSc | X\nX → bXcc | ε\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "$k = i + j$"
+      },
+      {
+        "l": "B",
+        "t": "$k = i + 2j$"
+      },
+      {
+        "l": "C",
+        "t": "$k = 2i + j$"
+      },
+      {
+        "l": "D",
+        "t": "$k \\ge i + j$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Let $x$ be the uses of `S → aSc` and $y$ the uses of `X → bXcc`.",
+      "Then $i = x$, $j = y$ and $k = x + 2y$. The other two rules write nothing.",
+      "Remove the counters: $k = i + 2j$. Both counters are free, so nothing else is required."
+    ],
+    "concept": "One counter for each rule, then remove the counters.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "One use of `X → bXcc` adds two c's for one b. Try `bcc`."
+      },
+      {
+        "answer": "C",
+        "why": "This gives two c's to each a. But `ac` is generated."
+      }
+    ],
+    "blocks": [
+      "fig-exponents",
+      "ex-exponents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many different strings with **exactly five b's** does this grammar generate?\n\n```\nS → aSb | aaSb | ε\n```",
+    "answer": 6,
+    "solution": [
+      "Let $x$ and $y$ be the uses of the first and second rule. Every string is $a^i b^j$ with $j = x + y$ and $i = x + 2y$.",
+      "With $j = 5$: $i = 5 + y$, and $y$ can be 0, 1, 2, 3, 4 or 5.",
+      "The string depends only on $i$ and $j$, so there are 6 strings: 5 to 10 a's."
+    ],
+    "concept": "The order of the uses does not change the string. Only the counts matter.",
+    "common_wrong": [
+      {
+        "answer": 32,
+        "why": "That counts the $2^5$ orders of the two rules. Different orders give the same string."
+      }
+    ],
+    "blocks": [
+      "ex-exponents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars generate a **regular** language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → aSa | a`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aSb | ab`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aSb | aS | Sb | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → aSa | bSb | ε`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A has only one letter, so its language is regular: odd numbers of a's.",
+      "B is $a^n b^n$. The two ends must be compared, so it is not regular.",
+      "In C each end can also grow alone, so the pair rule adds nothing. The language is $a^* b^*$.",
+      "D makes $w w^R$. The right end must repeat the left end, so it is not regular."
+    ],
+    "concept": "A nested rule matters only when the two ends have to be compared.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`S → ab` and `S → aSb` always add one a and one b together."
+      },
+      {
+        "answer": "D",
+        "why": "Two letters at the ends must be the same, step after step."
+      }
+    ],
+    "blocks": [
+      "fig-ends",
+      "ex-regular"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many states has the minimal complete DFA for the language of this grammar, over the alphabet $\\{0\\}$?\n\n```\nS → 0S00 | 0\n```",
+    "answer": 3,
+    "solution": [
+      "Only one letter, so only the length matters.",
+      "The last step writes one 0, and every other step adds three. The lengths are 1, 4, 7, …",
+      "So a string is in the language when its length leaves remainder 1 on division by 3. The DFA keeps the remainder: 3 states."
+    ],
+    "concept": "One letter: turn the grammar into lengths, then design a counter.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "No extra start state is needed. Remainder 0 is the start and does not accept."
+      }
+    ],
+    "blocks": [
+      "fig-ends"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which string is generated by this grammar?\n\n```\nS → aSbS | aS | ε\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`abba`"
+      },
+      {
+        "l": "B",
+        "t": "`aababb`"
+      },
+      {
+        "l": "C",
+        "t": "`aabbb`"
+      },
+      {
+        "l": "D",
+        "t": "`babaa`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Every rule that writes a b writes an a before it. So while you read from the left, the b's never lead.",
+      "`abba` has 2 b's after 1 a, `aabbb` has 3 b's after 2 a's, and `babaa` starts with b. All three fail.",
+      "`aababb` is a, then `abab`, then b. The outer pair is `aSb` and its S makes `ab` twice, each with `aSbS`."
+    ],
+    "concept": "Find what every start of a string must satisfy, then test the options.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The count is fine, but after `abb` the b's are ahead."
+      },
+      {
+        "answer": "C",
+        "why": "Three b's need three earlier a's."
+      }
+    ],
+    "blocks": [
+      "fig-search",
+      "fig-plane"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which strings are generated by this grammar?\n\n```\nS → aSSb | c\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`accb`"
+      },
+      {
+        "l": "B",
+        "t": "`acccb`"
+      },
+      {
+        "l": "C",
+        "t": "`aaccbcb`"
+      },
+      {
+        "l": "D",
+        "t": "`acaccbb`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Every a must be followed by exactly two S's and then its b.",
+      "`accb`: both S's are c. `aaccbcb`: the first S is `accb`, the second is c. `acaccbb`: the first is c, the second is `accb`.",
+      "`acccb` has three pieces between a and b, and two are needed. Count: one use of the long rule gives 2 c's, not 3."
+    ],
+    "concept": "Turn the rule into a sentence about each symbol, then read the string with it.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "With one a there is one use of `S → aSSb`, so there are exactly 2 c's."
+      }
+    ],
+    "blocks": [
+      "fig-search",
+      "ex-peel"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q09",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L$ is the language of this grammar.\n\n```\nS → aSbb | SS | a\n```\n\nWhich statements are true for **every** string $w$ in $L$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$n_b(w)$ is even"
+      },
+      {
+        "l": "B",
+        "t": "$2\\,n_a(w) > n_b(w)$"
+      },
+      {
+        "l": "C",
+        "t": "$n_a(w) \\ge n_b(w)$"
+      },
+      {
+        "l": "D",
+        "t": "$w$ starts with a"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Let $x$ be the uses of `S → aSbb` and $y$ the uses of `S → SS`. There are $y + 1$ S's at the end, and each writes one a.",
+      "So $n_b = 2x$ and $n_a = x + y + 1$. A is true, and $2 n_a = 2x + 2y + 2 > n_b$, so B is true.",
+      "Take $x = 3$, $y = 0$: `aaaabbbbbb` has 4 a's and 6 b's, so C is false.",
+      "The first symbol always comes from a rule that writes a first, so D is true."
+    ],
+    "concept": "Write both counts with the numbers of uses. One string is enough to break a claim.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It holds for `a` and `aabb`, but not for `aaabbbb`."
+      }
+    ],
+    "blocks": [
+      "ex-counts"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q10",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A string made by this grammar has exactly five a's. What is the largest number of b's it can have?\n\n```\nS → SbS | SbbS | a\n```",
+    "answer": 8,
+    "solution": [
+      "Each S ends as one a, so five a's need five S's at the end.",
+      "Going from one S to five takes 4 uses of the first two rules.",
+      "Each use adds one or two b's. The most is $4 \\cdot 2 = 8$."
+    ],
+    "concept": "Follow the number of S's: it fixes how often the growing rules are used.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "Two b's for each a. But the b's stand between the a's, and five a's have only 4 gaps."
+      }
+    ],
+    "blocks": [
+      "ex-counts"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q11",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which grammar generates exactly $\\{a^i b^j \\mid i \\ge 2j\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → aaSb | aS | ε`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aaSb | a | ε`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aSb | aS | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → aaSb | Sa | ε`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The core must carry two a's for each b: `S → aaSb`. This removes C, which makes `ab`.",
+      "The surplus is any number of a's, and all a's come before the b's: `S → aS`.",
+      "B allows only one extra a, so it misses `aa`. D can put an a after a b: `aaba`."
+    ],
+    "concept": "Core with the smallest ratio, then a free surplus on the correct side.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`aa` needs $i = 2$, $j = 0$, and this grammar cannot make it."
+      },
+      {
+        "answer": "D",
+        "why": "`S → Sa → aaSba → aaba` is not of the form $a^i b^j$."
+      }
+    ],
+    "blocks": [
+      "fig-core",
+      "ex-write"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many steps has the derivation of $a^4 c^3 b^4$ in this grammar?\n\n```\nS → aSb | T\nT → cT | c\n```",
+    "answer": 8,
+    "solution": [
+      "Four uses of `S → aSb` write the four pairs.",
+      "One use of `S → T` writes nothing, but it is a step.",
+      "Three steps write the c's: two `T → cT` and one `T → c`. Together $4 + 1 + 3 = 8$."
+    ],
+    "concept": "Add the uses of every rule, also of the rules that write nothing.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The unit rule `S → T` was forgotten."
+      },
+      {
+        "answer": 11,
+        "why": "That is the length of the string. One use of `S → aSb` writes two symbols."
+      }
+    ],
+    "blocks": [
+      "ex-steps",
+      "fig-steps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q13",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which grammar generates $\\{a^i b^j c^k \\mid j = i + k,\\ i, k \\ge 0\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → XY`, `X → aXb | ε`, `Y → bYc | ε`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aSc | X`, `X → bXc | ε`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aSb | X`, `X → bXc | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → aSbSc | ε`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The b's are the sum, and they stand between the a's and the c's. The left b's pair with the a's, the right b's with the c's.",
+      "Two nests side by side: `X → aXb | ε` and `Y → bYc | ε`, joined by `S → XY`.",
+      "Check with `abbc`: X makes `ab`, Y makes `bc`."
+    ],
+    "concept": "When the sum is in the middle, the two nests stand side by side.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "There the c's are the sum: it makes `ac`, which has no b."
+      },
+      {
+        "answer": "C",
+        "why": "The inner nest sits between a and b, so it makes `abcb`. That is not even of the form a…b…c."
+      }
+    ],
+    "blocks": [
+      "fig-blocks3",
+      "ex-blocks3"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many different strings of length 8 does this grammar generate?\n\n```\nS → aSc | X\nX → aXb | ε\n```",
+    "answer": 5,
+    "solution": [
+      "Let $x$ be the uses of `S → aSc` and $y$ the uses of `X → aXb`. The string is $a^{x+y} b^y c^x$.",
+      "Its length is $2x + 2y = 8$, so $x + y = 4$.",
+      "$x$ can be 0, 1, 2, 3 or 4, and each gives another string: 5 strings."
+    ],
+    "concept": "Count the ways to share the uses between the two nests.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "$x = 0$ is allowed too: `aaaabbbb`."
+      },
+      {
+        "answer": 9,
+        "why": "Every use of a rule writes two symbols, so there are 4 uses, not 8."
+      }
+    ],
+    "blocks": [
+      "fig-blocks3",
+      "ex-exponents"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-01-q15",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars generate $\\{a^i b^j \\mid i > j \\ge 0\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → aSb | A`, `A → aA | a`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aS | aSb | a`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aS | aSb | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → AC`, `A → aA | a`, `C → aCb | ε`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: an equal core with at least one extra a in the centre.",
+      "B: every use adds one a and at most one b, and the last a has no partner. So $i > j$, and every such pair can be reached.",
+      "C ends with ε, so it makes ε and `ab`, where the counts are equal.",
+      "D: at least one free a, then an equal core."
+    ],
+    "concept": "For “more than”, the surplus must write at least one symbol.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "ε has $i = j = 0$, which is not allowed."
+      }
+    ],
+    "blocks": [
+      "ex-write",
+      "trick-surplus"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many parse trees has the string `id*id+id*id*id` in this grammar?\n\n```\nE → E+E | E*E | id\n```",
+    "answer": 14,
+    "solution": [
+      "No rule gives one operator a higher rank than the other. So the names of the operators do not matter, only their number.",
+      "There are 4 operators and no brackets.",
+      "By the top operator: $1 \\cdot 5 + 1 \\cdot 2 + 2 \\cdot 1 + 5 \\cdot 1 = 14$."
+    ],
+    "concept": "With no brackets and no ranks, the count is the Catalan number of the operators.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That is true with the usual ranks of arithmetic. This grammar does not contain them."
+      },
+      {
+        "answer": 5,
+        "why": "That is the count for 3 operators."
+      }
+    ],
+    "blocks": [
+      "fig-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "How many parse trees has the string `(id-id)-id-id` in this grammar?\n\n```\nE → E-E | (E) | id\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "2"
+      },
+      {
+        "l": "C",
+        "t": "4"
+      },
+      {
+        "l": "D",
+        "t": "5"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The bracket is one operand, because only `E → (E)` writes brackets.",
+      "Outside there are 3 operands and 2 free operators: 2 trees.",
+      "Inside there is 1 operator: 1 tree. Together $2 \\cdot 1 = 2$."
+    ],
+    "concept": "A bracket is one operand. Multiply its own count by the count outside.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "That treats all three operators as free. The one in the bracket cannot be at the top."
+      }
+    ],
+    "blocks": [
+      "brackets",
+      "fig-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is the shortest string with two parse trees in this grammar?\n\n```\nS → aS | aaS | b\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`b`"
+      },
+      {
+        "l": "B",
+        "t": "`ab`"
+      },
+      {
+        "l": "C",
+        "t": "`aab`"
+      },
+      {
+        "l": "D",
+        "t": "`aaab`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The b is made in one way. So look at the a's: two choices must make the same piece.",
+      "`aa` comes from `aS` twice, or from `aaS` once.",
+      "Finish with b: `aab`. The strings `b` and `ab` have one tree each."
+    ],
+    "concept": "Find one piece that two choices can make, then finish it cheaply.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "It has 3 trees, but `aab` is shorter and already has 2."
+      }
+    ],
+    "blocks": [
+      "ex-smallest"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If a grammar $G$ is ambiguous, then no unambiguous grammar generates $L(G)$"
+      },
+      {
+        "l": "B",
+        "t": "A string with two different leftmost derivations proves that the grammar is ambiguous"
+      },
+      {
+        "l": "C",
+        "t": "A string whose leftmost and rightmost derivations differ proves that the grammar is ambiguous"
+      },
+      {
+        "l": "D",
+        "t": "A grammar can be ambiguous although its language is regular"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "B is the definition: two leftmost derivations are two parse trees.",
+      "C is false: `S → AB`, `A → a`, `B → b` makes `ab` with one tree, and yet the two orders differ.",
+      "A is false and D is true: `S → aS | Sa | a` is ambiguous, its language is $a^+$, and `S → aS | a` makes it with one tree each."
+    ],
+    "concept": "Ambiguity belongs to the grammar. Compare derivations of the same kind.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Only an inherently ambiguous language has this property."
+      },
+      {
+        "answer": "C",
+        "why": "Two orders can draw the same tree."
+      }
+    ],
+    "blocks": [
+      "trap-orders",
+      "ex-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of these grammars is **unambiguous**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → SS | a`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aS | aSb | ε`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aSb | T`, `T → aT | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → aS | Sa | b`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A: `aaa` can be cut in two ways. B: `aab` starts with `aS` or with `aSb`. D: `aba` uses the left rule or the right rule first.",
+      "C makes the matched core first, and only then the extra a's. After `S → T` no b can follow.",
+      "So the string fixes every step: one `S → aSb` for each b, then one `T → aT` for each extra a."
+    ],
+    "concept": "Give each part of the string its own place in the derivation.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It makes the same language as C, but the extra a can come before or after the pair."
+      }
+    ],
+    "blocks": [
+      "ex-both",
+      "fig-blocks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "For which of these languages does an **unambiguous** grammar exist?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$a^* b^*$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^i b^j c^k \\mid i = j \\text{ or } j = k\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{w w^R \\mid w \\in \\{a, b\\}^*\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^i b^j \\mid i \\ne j\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is regular, and a regular language is never inherently ambiguous.",
+      "C: in `S → aSa | bSb | ε` the outer symbol fixes each step. One tree for each string.",
+      "D: `S → aSb | A | B` with free A and B. The larger count fixes the choice, so there is one tree.",
+      "B is the standard inherently ambiguous language. Its two parts overlap in $a^n b^n c^n$."
+    ],
+    "concept": "One grammar with one tree per string is enough to say “no, not inherently ambiguous”.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Every grammar for it gives some string $a^n b^n c^n$ two trees."
+      }
+    ],
+    "blocks": [
+      "inherent",
+      "fig-overlap",
+      "ex-inherent"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "F is a digit in this grammar. What is the value of `9-4-2*2`?\n\n```\nE → T-E | T\nT → F*T | F\n```",
+    "answer": 9,
+    "solution": [
+      "T is one level deeper than E, so * is done first: $2 * 2 = 4$.",
+      "`E → T-E` repeats on the right, so − groups from the right: $9 - (4 - 4)$.",
+      "$9 - 0 = 9$."
+    ],
+    "concept": "Deeper is earlier. Repeating on the right groups from the right.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That groups − from the left: $(9 - 4) - 4$."
+      },
+      {
+        "answer": 14,
+        "why": "That does − before *: $(9 - (4 - 2)) * 2$. Here * is deeper, so it comes first."
+      }
+    ],
+    "blocks": [
+      "fig-operators",
+      "ex-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`E → E+E | E*E | id` is ambiguous. Which grammar generates the same language with one tree for every string, does * before +, and groups both from the left?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`E → E+T | T`, `T → T*F | F`, `F → id`"
+      },
+      {
+        "l": "B",
+        "t": "`E → E*T | T`, `T → T+F | F`, `F → id`"
+      },
+      {
+        "l": "C",
+        "t": "`E → T+E | T`, `T → F*T | F`, `F → id`"
+      },
+      {
+        "l": "D",
+        "t": "`E → E+E | T`, `T → T*T | id`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "* must be deeper than +, so it is written by T and not by E. That removes B.",
+      "Both must repeat on the left. That removes C.",
+      "D has the levels but repeats on both sides, so `id+id+id` still has two trees. A is left."
+    ],
+    "concept": "One variable per operator, the weakest first, each repeating on one side.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It does + before *."
+      },
+      {
+        "answer": "C",
+        "why": "It has one tree for each string, but groups from the right."
+      },
+      {
+        "answer": "D",
+        "why": "The levels are right, but it is still ambiguous."
+      }
+    ],
+    "blocks": [
+      "fig-operators"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-02-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`S → AB`, `A → aA | a`, `B → bB | b`. The string `aabb` has one parse tree. How many different derivations does it have, when any variable may be replaced in any step?",
+    "answer": 6,
+    "solution": [
+      "The first step is `S → AB`. After that, A needs 2 steps and B needs 2 steps.",
+      "The two A steps come in a fixed order, and so do the two B steps. Only the mixing is free.",
+      "Choose which 2 of the 4 steps belong to A: $\\binom{4}{2} = 6$."
+    ],
+    "concept": "One tree, many orders. Only one of them is leftmost.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That is the number of trees, and of leftmost derivations."
+      },
+      {
+        "answer": 2,
+        "why": "Leftmost and rightmost are only two of the orders."
+      }
+    ],
+    "blocks": [
+      "fig-orders",
+      "amb-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The ε-rules are removed from this grammar. How many **different** right sides does S have then? Do not remove unit rules.\n\n```\nS → XXYc\nX → aX | ε\nY → bY | ε\n```",
+    "answer": 6,
+    "solution": [
+      "X and Y can vanish, so each of the three places can stay or go: $2^3 = 8$ versions.",
+      "The versions are XXYc, XXc, XYc, XYc, Xc, Xc, Yc and c.",
+      "XYc and Xc appear twice. So 6 different right sides are left."
+    ],
+    "concept": "Write every version, then write equal ones once.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "The two X's look the same, so leaving out one or the other gives the same right side."
+      },
+      {
+        "answer": 7,
+        "why": "`c` counts as well, but XYc and Xc are both repeated."
+      }
+    ],
+    "blocks": [
+      "ex-epsilon",
+      "fig-simplify"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The unit rules are removed from this grammar. Which rules does S have then?\n\n```\nS → A | aS\nA → B | b\nB → cB | c\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → aS | b | cB | c`"
+      },
+      {
+        "l": "B",
+        "t": "`S → aS | b`"
+      },
+      {
+        "l": "C",
+        "t": "`S → aS | b | c`"
+      },
+      {
+        "l": "D",
+        "t": "`S → aS | cB | c`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "From S, unit rules lead to A, and from A to B.",
+      "S keeps its own `aS` and takes every right side of A and B that is not a unit rule.",
+      "From A: b. From B: cB and c. So `S → aS | b | cB | c`."
+    ],
+    "concept": "Follow the unit rules to the end of the chain, and copy what is found on the way.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The chain does not stop at A: `A → B` leads on to B."
+      },
+      {
+        "answer": "C",
+        "why": "`B → cB` is not a unit rule, so it is copied too."
+      }
+    ],
+    "blocks": [
+      "fig-simplify"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A derivation in a grammar in Chomsky normal form takes 23 steps. How long is the string it makes?",
+    "answer": 12,
+    "solution": [
+      "A string of length $n$ takes $2n - 1$ steps.",
+      "$2n - 1 = 23$ gives $n = 12$.",
+      "Check: 11 splits and 12 terminals make 23."
+    ],
+    "concept": "In CNF the length fixes the number of steps, and the steps fix the length.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "That is the number of splits `A → BC`."
+      },
+      {
+        "answer": 23,
+        "why": "One step for each symbol is the rule for Greibach form."
+      }
+    ],
+    "blocks": [
+      "fig-cnf-tree",
+      "ex-length"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$G$ is a grammar in Chomsky normal form, and $w \\in L(G)$ has length 8. Which statements are true for **every** derivation of $w$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It has exactly 15 steps"
+      },
+      {
+        "l": "B",
+        "t": "Exactly 7 steps use a rule of the form `A → BC`"
+      },
+      {
+        "l": "C",
+        "t": "Its parse tree always has the same height"
+      },
+      {
+        "l": "D",
+        "t": "It uses each variable of $G$ at least once"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "$2 \\cdot 8 - 1 = 15$ steps: 7 splits and 8 steps that write a terminal. So A and B are true.",
+      "The tree can lean to one side or be balanced, so the height is not fixed. C is false.",
+      "The grammar may have variables that $w$ does not need. D is false."
+    ],
+    "concept": "CNF fixes the number of nodes, not the shape.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "With `S → SS | a`, the string of eight a's has a balanced tree and a leaning one."
+      }
+    ],
+    "blocks": [
+      "fig-cnf-tree"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "This grammar is converted to Chomsky normal form: each terminal inside a longer right side gets its own variable, and long right sides are cut into pairs. How many rules has the result?\n\n```\nS → aSbS | c\n```",
+    "answer": 6,
+    "solution": [
+      "`S → c` already fits: 1 rule.",
+      "Two terminals need a variable: `A → a` and `B → b`. That is 2 more.",
+      "`S → ASBS` has 4 symbols, so it becomes 3 rules: `S → AX`, `X → SY`, `Y → BS`.",
+      "Together $1 + 2 + 3 = 6$."
+    ],
+    "concept": "A right side of k symbols becomes k − 1 rules.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "The rule `S → c` stays and is counted too."
+      },
+      {
+        "answer": 7,
+        "why": "Four symbols need 3 rules, not 4."
+      }
+    ],
+    "blocks": [
+      "ex-cnf",
+      "fig-to-cnf"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which rules are allowed in Greibach normal form?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`A → aBC`"
+      },
+      {
+        "l": "B",
+        "t": "`A → BC`"
+      },
+      {
+        "l": "C",
+        "t": "`A → a`"
+      },
+      {
+        "l": "D",
+        "t": "`A → aBb`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Greibach form: one terminal first, then only variables, and possibly none.",
+      "`A → aBC` and `A → a` fit.",
+      "`A → BC` starts with a variable. `A → aBb` has a second terminal. Neither fits."
+    ],
+    "concept": "CNF: two variables or one terminal. GNF: one terminal, then variables.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the form of Chomsky, not of Greibach."
+      },
+      {
+        "answer": "D",
+        "why": "Only the first symbol may be a terminal."
+      }
+    ],
+    "blocks": [
+      "fig-gnf"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A grammar in Chomsky normal form generates a string of length 100. What is the smallest possible height of its parse tree? The height is the number of steps down on the longest path from S to a terminal.",
+    "answer": 8,
+    "solution": [
+      "A tree of height $h$ holds at most $2^{h-1}$ symbols.",
+      "$2^6 = 64 < 100 \\le 128 = 2^7$, so $h - 1 = 7$.",
+      "The height is at least 8."
+    ],
+    "concept": "The next power of 2, plus one step for the terminals.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The last step, from a variable to a terminal, does not double. It still counts."
+      },
+      {
+        "answer": 100,
+        "why": "That is the largest possible height, of the thinnest tree."
+      }
+    ],
+    "blocks": [
+      "fig-height",
+      "ex-height"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The parse tree of a string in a CNF grammar has height 6, counted in steps down from S to a terminal. Which lengths are possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "5"
+      },
+      {
+        "l": "B",
+        "t": "6"
+      },
+      {
+        "l": "C",
+        "t": "32"
+      },
+      {
+        "l": "D",
+        "t": "33"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "The thinnest tree adds one symbol per level: length 6.",
+      "The fullest tree doubles 5 times and then writes: $2^5 = 32$.",
+      "So 6 to 32 are possible. 5 is too short and 33 too long."
+    ],
+    "concept": "Height h holds from h to 2 to the power h − 1 symbols.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A path of 6 steps passes 5 splits, and each leaves another symbol at the side."
+      },
+      {
+        "answer": "D",
+        "why": "Only 5 levels can double."
+      }
+    ],
+    "blocks": [
+      "fig-height"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q09",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars generate an infinite language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → aA`, `A → bS | c`"
+      },
+      {
+        "l": "B",
+        "t": "`S → AB | a`, `A → aA`, `B → b`"
+      },
+      {
+        "l": "C",
+        "t": "`S → A | a`, `A → S | b`"
+      },
+      {
+        "l": "D",
+        "t": "`S → AB`, `A → a | ε`, `B → bS | c`"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: S leads to A and A leads to S, writing a and b on the way. Infinite.",
+      "B: A never ends, so it is useless. Only `a` is left.",
+      "C: S and A lead to each other but write nothing. The language is `a` and `b`.",
+      "D: S leads to B and B leads to S, writing b. Infinite."
+    ],
+    "concept": "The loop must be useful and must write something.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The loop at A is real, but no string ever comes out of it."
+      },
+      {
+        "answer": "C",
+        "why": "Going round gives the same form again."
+      }
+    ],
+    "blocks": [
+      "fig-loops",
+      "ex-loops"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-03-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many different strings does this grammar generate?\n\n```\nS → AB\nA → a | ab\nB → c | bc\n```",
+    "answer": 3,
+    "solution": [
+      "No variable comes back, so the language is finite.",
+      "The four choices give `ac`, `abc`, `abc` and `abbc`.",
+      "`abc` appears twice, so there are 3 different strings."
+    ],
+    "concept": "List the choices, then remove equal strings.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "`a` with `bc` and `ab` with `c` are the same string."
+      }
+    ],
+    "blocks": [
+      "fig-loops"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-04-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The CYK table is filled for the string `aabb` with this grammar. Which variables are in the cell of the piece `abb` (positions 2 to 4)?\n\n```\nS → AX | AB\nX → SB\nA → a\nB → b\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only S"
+      },
+      {
+        "l": "B",
+        "t": "Only X"
+      },
+      {
+        "l": "C",
+        "t": "S and X"
+      },
+      {
+        "l": "D",
+        "t": "None"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The bottom row is A, A, B, B. For length 2, only `ab` in the middle has a variable: S.",
+      "`abb` has two cuts. a·bb gives nothing, because the cell of `bb` is empty.",
+      "ab·b gives the pair SB, a right side of X. So the cell holds only X."
+    ],
+    "concept": "Try both cuts, and look for each pair on a right side.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "S needs AX or AB. The cut a·bb would need `bb` to be made by X or B."
+      },
+      {
+        "answer": "D",
+        "why": "The cut a·bb fails, but the cut ab·b works."
+      }
+    ],
+    "blocks": [
+      "ex-cell",
+      "trap-cuts"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-04-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many cells has the CYK table for a string of length 6?",
+    "answer": 21,
+    "solution": [
+      "There is one cell for every piece of the string.",
+      "Six pieces of length 1, five of length 2, and so on, down to one of length 6.",
+      "$6 + 5 + 4 + 3 + 2 + 1 = 21$."
+    ],
+    "concept": "One cell for each piece: n(n + 1)/2.",
+    "common_wrong": [
+      {
+        "answer": 36,
+        "why": "That is the full square. Only the pieces that start before they end are needed."
+      },
+      {
+        "answer": 15,
+        "why": "The bottom row of 6 single symbols was left out."
+      }
+    ],
+    "blocks": [
+      "fig-cyk"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A CYK table is filled for a string of length 5. How many cuts are tried in all cells together?",
+    "answer": 20,
+    "solution": [
+      "A piece of length $\\ell$ has $\\ell - 1$ cuts, and there are $6 - \\ell$ pieces of that length.",
+      "Length 2: $4 \\cdot 1$. Length 3: $3 \\cdot 2$. Length 4: $2 \\cdot 3$. Length 5: $1 \\cdot 4$.",
+      "$4 + 6 + 6 + 4 = 20$, and the formula agrees: $\\frac{125 - 5}{6} = 20$."
+    ],
+    "concept": "Pieces of a length, times the cuts of that length.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That is the number of cells above the bottom row. Longer pieces have more than one cut."
+      }
+    ],
+    "blocks": [
+      "fig-cyk"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The CYK table is filled for the string `abab` with this grammar. How many cells, the bottom row included, hold at least one variable?\n\n```\nS → AB | SS\nA → a\nB → b\n```",
+    "answer": 7,
+    "solution": [
+      "Bottom row: A, B, A, B. All 4 cells hold a variable.",
+      "Length 2: `ab`, `ba`, `ab`. AB is a right side and BA is not, so 2 cells.",
+      "Length 3: `aba` needs SA or a pair with `ba`, and `bab` needs BS or a pair with `ba`. Neither is a right side, so 0 cells.",
+      "Length 4: ab·ab gives SS, so S. Together $4 + 2 + 0 + 1 = 7$."
+    ],
+    "concept": "An empty cell also tells you something: every pair that needs it fails.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That is the number of all cells. Three of them stay empty."
+      },
+      {
+        "answer": 6,
+        "why": "The top cell is not empty: the cut in the middle gives SS."
+      }
+    ],
+    "blocks": [
+      "ex-cell",
+      "trap-cuts"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-04-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "For the string `xyz` these cells are already filled:\n\n| Piece | Variables |\n|:-:|:-:|\n| x | A |\n| y | B, C |\n| z | C |\n| xy | S |\n| yz | A |\n\nThe rules with two variables are `S → AB | SC`, `A → BC`, `C → AA`. Which variables are in the cell of `xyz`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Only S"
+      },
+      {
+        "l": "B",
+        "t": "Only C"
+      },
+      {
+        "l": "C",
+        "t": "S and C"
+      },
+      {
+        "l": "D",
+        "t": "None"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Cut x·yz: the pair AA. It is a right side of C.",
+      "Cut xy·z: the pair SC. It is a right side of S.",
+      "Both cuts add their variable, so the cell holds S and C."
+    ],
+    "concept": "A cell collects the variables of every cut.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The cut x·yz was not tried. It adds C."
+      },
+      {
+        "answer": "B",
+        "why": "The cut xy·z was not tried. It adds S."
+      }
+    ],
+    "blocks": [
+      "trap-cuts",
+      "ex-cell"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-06-04-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about the CYK algorithm are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "For a fixed grammar it takes $O(n^3)$ time on a string of length $n$"
+      },
+      {
+        "l": "B",
+        "t": "It works only for unambiguous grammars"
+      },
+      {
+        "l": "C",
+        "t": "The usual version needs the grammar in Chomsky normal form"
+      },
+      {
+        "l": "D",
+        "t": "A cell is filled only after the cells of all its shorter pieces"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "There are about $n^2 / 2$ cells and at most $n - 1$ cuts in each, so the time is $O(n^3)$.",
+      "The rules `A → BC` are why every longer piece is one left part and one right part.",
+      "B is false. A cell only records which variables can make the piece. More than one tree does no harm."
+    ],
+    "concept": "Cells times cuts, for any grammar in CNF.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "An ambiguous grammar may fill a cell in two ways. The set in the cell is the same."
+      }
+    ],
+    "blocks": [
+      "fig-cyk",
+      "trap-cuts"
+    ],
+    "source": "nexora"
+  }
+]

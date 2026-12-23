@@ -1,3 +1,4 @@
+import { indiaToday } from '@/gate/examSchedule'
 import { api } from '@/lib/api'
 
 export interface SubmissionRow {
@@ -55,7 +56,7 @@ export async function fetchSubmissionHistory(): Promise<SubmissionRow[]> {
     if (typeof r.id === 'number') byId.set(r.id, { ...r })
   }
 
-  const today = new Date().toISOString().slice(0, 10)
+  const today = indiaToday()
   const dates = Array.from(new Set([...(perf.heatmap ?? []).map((h) => h.date), today]))
     .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
     .sort((a, b) => b.localeCompare(a))

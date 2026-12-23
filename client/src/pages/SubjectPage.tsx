@@ -4,10 +4,11 @@
   (docs/redesign/03-learn.md §D, §F; premium polish in
   docs/redesign/polish/research/subject-pages.md), loaded as its own chunk.
 */
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { pageLazy } from '@/lib/pageLazy'
 import { SubjectSkeleton } from './subject/SubjectSkeleton'
 
-const InkSubject = lazy(() => import('./subject/InkSubject'))
+const InkSubject = pageLazy(() => import('./subject/InkSubject'), { withParent: true })
 
 export default function SubjectPage() {
   return (

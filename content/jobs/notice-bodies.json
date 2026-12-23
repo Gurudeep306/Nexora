@@ -1,0 +1,25 @@
+{
+  "_about": "PSU and government bodies whose recruitment notices Jobs watches (docs/jobs/README.md §6). page: the body's own page that lists its notices; domain: the body's own domain (a notice or PDF elsewhere is never published by itself). Written 2026-12-20 from the bodies' public sites; the build container could not reach them, so each starts as verify:true and is shown to staff as 'waiting for its first read' until a fetch from the real server succeeds. Staff fix a moved page in Admin → Jobs → Notices.",
+  "bodies": [
+    { "id": "isro", "name": "ISRO", "kind": "govt", "domain": "isro.gov.in", "page": "https://www.isro.gov.in/Careers.html", "via": "ICRB Scientist/Engineer 'SC' (Computer Science)", "verify": true },
+    { "id": "drdo", "name": "DRDO", "kind": "govt", "domain": "drdo.gov.in", "page": "https://www.drdo.gov.in/drdo/careers", "via": "RAC Scientist 'B', CEPTAM", "verify": true },
+    { "id": "barc", "name": "BARC", "kind": "govt", "domain": "barc.gov.in", "page": "https://www.barc.gov.in/careers/", "via": "OCES/DGFS", "verify": true },
+    { "id": "nic", "name": "National Informatics Centre", "kind": "govt", "domain": "nic.in", "page": "https://www.nic.in/recruitment/", "via": "Scientist 'B' through GATE", "verify": true },
+    { "id": "cdac", "name": "C-DAC", "kind": "govt", "domain": "cdac.in", "page": "https://www.cdac.in/index.aspx?id=current_jobs", "via": "Project Engineer, Scientist", "verify": true },
+    { "id": "cdot", "name": "C-DOT", "kind": "govt", "domain": "cdot.in", "page": "https://www.cdot.in/cdotweb/web/careers.php", "via": "Research Engineer", "verify": true },
+    { "id": "ntpc", "name": "NTPC", "kind": "psu", "domain": "ntpc.co.in", "page": "https://careers.ntpc.co.in/", "via": "Engineering Executive Trainee through GATE", "verify": true },
+    { "id": "powergrid", "name": "POWERGRID", "kind": "psu", "domain": "powergrid.in", "page": "https://www.powergrid.in/en/job-opportunities", "via": "Executive Trainee through GATE", "verify": true },
+    { "id": "iocl", "name": "Indian Oil (IOCL)", "kind": "psu", "domain": "iocl.com", "page": "https://iocl.com/latest-job-opening", "via": "Engineers/Officers through GATE", "verify": true },
+    { "id": "ongc", "name": "ONGC", "kind": "psu", "domain": "ongcindia.com", "page": "https://ongcindia.com/web/eng/careers/recruitment-notice", "via": "Graduate Trainees through GATE", "verify": true },
+    { "id": "gail", "name": "GAIL", "kind": "psu", "domain": "gailonline.com", "page": "https://gailonline.com/CRApplyingGail.html", "via": "Executive Trainee (IT) through GATE", "verify": true },
+    { "id": "hpcl", "name": "HPCL", "kind": "psu", "domain": "hindustanpetroleum.com", "page": "https://www.hindustanpetroleum.com/job-openings", "via": "Officers", "verify": true },
+    { "id": "bhel", "name": "BHEL", "kind": "psu", "domain": "bhel.com", "page": "https://careers.bhel.in/", "via": "Engineer Trainee", "verify": true },
+    { "id": "bel", "name": "Bharat Electronics (BEL)", "kind": "psu", "domain": "bel-india.in", "page": "https://bel-india.in/job-notifications/", "via": "Probationary Engineer (Computer Science)", "verify": true },
+    { "id": "ecil", "name": "ECIL", "kind": "psu", "domain": "ecil.co.in", "page": "https://www.ecil.co.in/jobs.html", "via": "Graduate Engineer Trainee (CSE)", "verify": true },
+    { "id": "npcil", "name": "NPCIL", "kind": "psu", "domain": "npcilcareers.co.in", "page": "https://www.npcilcareers.co.in/", "via": "Executive Trainee through GATE", "verify": true },
+    { "id": "aai", "name": "Airports Authority of India", "kind": "psu", "domain": "aai.aero", "page": "https://www.aai.aero/en/careers/recruitment", "via": "Junior Executive (Information Technology) through GATE", "verify": true },
+    { "id": "cris", "name": "CRIS (Railways)", "kind": "govt", "domain": "cris.org.in", "page": "https://cris.org.in/crisweb/Careers/careers.html", "via": "Assistant Software Engineer through GATE", "verify": true },
+    { "id": "sbi", "name": "State Bank of India", "kind": "govt", "domain": "sbi.co.in", "page": "https://sbi.co.in/web/careers/current-openings", "via": "Specialist Officer (IT)", "verify": true },
+    { "id": "rbi", "name": "Reserve Bank of India", "kind": "govt", "domain": "rbi.org.in", "page": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx", "via": "IT posts", "verify": true }
+  ]
+}

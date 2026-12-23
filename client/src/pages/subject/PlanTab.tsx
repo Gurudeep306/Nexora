@@ -4,6 +4,7 @@
   the exam. "Export to calendar" writes an .ics file on the device. The GATE
   planner owns the date and the reordering: "Change date" opens it.
 */
+import { indiaToday } from '@/gate/examSchedule'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
@@ -36,7 +37,7 @@ export function PlanTab({
   signedIn: boolean
 }) {
   const navigate = useNavigate()
-  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const [today] = useState(() => indiaToday())
   const names = useMemo(() => Object.fromEntries(nodes.map((n) => [n.id, n.name])), [nodes])
   const plan = useMemo(() => {
     const minutes = Object.fromEntries(Object.entries(insights?.nodes ?? {}).map(([id, x]) => [id, x.min]))

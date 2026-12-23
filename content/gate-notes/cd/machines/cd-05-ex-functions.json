@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/numbers",
+  "title": "Two numbers for each terminal",
+  "rest": "last",
+  "data": {"rules": ["E → E + T | T", "T → T * F | F", "F → n"]}
+}

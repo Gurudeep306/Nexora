@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "lexer/count",
+  "title": "The scanner cuts and counts",
+  "hint": "Every solid piece is one token. Type your own line of C.",
+  "data": {
+    "tries": [
+      "max = a[i] + 10;",
+      "if (x <= 10) y++;",
+      "s = \"a + b\"; /* text */"
+    ]
+  }
+}

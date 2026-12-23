@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Check, Copy, Link2, Loader2, Plus, Trash2, X } from 'lucide-react'
 import { Avatar, Button, Modal, SearchInput, useToast } from '@/components/ui'
-import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/Menu'
+import { ActionMenu } from '@/components/sc/dropdown'
 import { useApi } from '@/hooks/useApi'
 import { api, ApiError } from '@/lib/api'
 import { cn } from '@/lib/utils'
@@ -260,7 +260,7 @@ export function ForwardDialog({ message, onClose, conversations, me, people }: {
               setBusy(true)
               try {
                 await api.post(`/api/chat/messages/${message.id}/forward`, { conversationIds: picked })
-                toast.success(picked.length === 1 ? 'Forwarded' : `Forwarded to ${picked.length} conversations`)
+                toast.done(picked.length === 1 ? 'Forwarded' : `Forwarded to ${picked.length} conversations`)
                 setPicked([])
                 onClose()
               } catch (e) {
@@ -294,7 +294,7 @@ export function ReportDialog({ message, onClose }: { message: Message | null; on
           if (!message || !reason) return
           try {
             const r = await api.post<{ duplicate: boolean }>(`/api/chat/messages/${message.id}/report`, { reason, details })
-            toast.success(r.duplicate ? 'You already reported it' : 'Reported. Thank you.')
+            toast.done(r.duplicate ? 'You already reported it' : 'Reported. Thank you.')
             setReason('')
             setDetails('')
             onClose()
@@ -482,7 +482,7 @@ export function InfoBody({
   const act = async (fn: () => Promise<unknown>, ok?: string) => {
     try {
       await fn()
-      if (ok) toast.success(ok)
+      if (ok) toast.done(ok)
       onChanged()
     } catch (e) {
       toast.error(err(e, 'Could not do that'))
@@ -579,21 +579,20 @@ export function InfoBody({
                     <span className="block text-[12px] text-text-muted">{m.invited ? 'Invited' : ROLE_LABEL[m.role]}</span>
                   </span>
                   {m.username !== me && (conv.role === 'owner' || (conv.role === 'admin' && m.role === 'member')) && (
-                    <Menu>
-                      <MenuTrigger asChild>
+                    <ActionMenu
+                      trigger={
                         <button type="button" className="ai-btn ml-auto" aria-label={`Change ${m.username}`}>
                           Change
                         </button>
-                      </MenuTrigger>
-                      <MenuContent>
-                        {conv.role === 'owner' && m.role !== 'admin' && <MenuItem onSelect={() => void act(() => api.put(`/api/chat/conversations/${conv.id}/members/${m.username}`, { role: 'admin' }))}>Make admin</MenuItem>}
-                        {conv.role === 'owner' && m.role === 'admin' && <MenuItem onSelect={() => void act(() => api.put(`/api/chat/conversations/${conv.id}/members/${m.username}`, { role: 'member' }))}>Make member</MenuItem>}
-                        {conv.role === 'owner' && <MenuItem onSelect={() => void act(() => api.put(`/api/chat/conversations/${conv.id}/members/${m.username}`, { role: 'owner' }), 'They are the owner now')}>Make owner</MenuItem>}
-                        <MenuItem className="text-state-error" onSelect={() => void act(() => api.delete(`/api/chat/conversations/${conv.id}/members/${m.username}`))}>
-                          Remove from the group
-                        </MenuItem>
-                      </MenuContent>
-                    </Menu>
+                      }
+                      items={[
+                        conv.role === 'owner' && m.role !== 'admin' && { key: 'admin', label: 'Make admin', onSelect: () => void act(() => api.put(`/api/chat/conversations/${conv.id}/members/${m.username}`, { role: 'admin' })) },
+                        conv.role === 'owner' && m.role === 'admin' && { key: 'member', label: 'Make member', onSelect: () => void act(() => api.put(`/api/chat/conversations/${conv.id}/members/${m.username}`, { role: 'member' })) },
+                        conv.role === 'owner' && { key: 'owner', label: 'Make owner', onSelect: () => void act(() => api.put(`/api/chat/conversations/${conv.id}/members/${m.username}`, { role: 'owner' }), 'They are the owner now') },
+                        { kind: 'separator', key: 'sep' },
+                        { key: 'remove', label: 'Remove from the group', danger: true, onSelect: () => void act(() => api.delete(`/api/chat/conversations/${conv.id}/members/${m.username}`)) },
+                      ]}
+                    />
                   )}
                 </li>
               ))}

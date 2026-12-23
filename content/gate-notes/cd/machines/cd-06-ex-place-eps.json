@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/place",
+  "title": "LL(1), and what else?",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two empty rules",
+        "rules": [
+          "S → AaAb | BbBa",
+          "A → ε",
+          "B → ε"
+        ]
+      }
+    ]
+  }
+}

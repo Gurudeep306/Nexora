@@ -94,6 +94,73 @@ test('bad reports are refused and long ones cut', async () => {
   assert.equal(big.status, 413, 'body over 6 kB refused');
 });
 
+test('admins read the reports in Server health: grouped by failure, found by reference, never for members', async () => {
+  const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15';
+  for (const ref of ['NG-GRP001', 'NG-GRP002']) {
+    assert.equal((await send({ ref, route: '/gate', message: 'TypeError: undefined is not an object', stack: 'at GateHomeInk', build: 'b1', kind: 'page' }, ua)).status, 204);
+  }
+  assert.ok([401, 403, 404].includes((await fetch(`${base}/api/admin/client-errors`)).status), 'signed out: refused');
+
+  const origin = { 'content-type': 'application/json', Origin: base };
+  const reg = await fetch(`${base}/api/user/register`, { method: 'POST', headers: origin, body: JSON.stringify({ username: 'owner1', password: 'owner-pass-123' }) });
+  assert.ok(reg.ok, `owner account: ${reg.status}`);
+  const cookie = reg.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+  const list = await (await fetch(`${base}/api/admin/client-errors`, { headers: { cookie } })).json();
+  assert.equal(list.ok, true);
+  const gate = list.errors.find((e) => e.route === '/gate' && e.message.startsWith('TypeError: undefined'));
+  assert.ok(gate, 'the failure is listed');
+  assert.equal(gate.times, 2, 'the same failure counted together');
+  assert.deepEqual([...gate.refs].sort(), ['NG-GRP001', 'NG-GRP002']);
+  assert.equal(gate.ua, 'Safari 18');
+  assert.equal(gate.stack, 'at GateHomeInk');
+  assert.ok(!list.errors.some((e) => e.kind === 'link'), 'broken-link reports are not crashes');
+
+  const one = await (await fetch(`${base}/api/admin/client-errors?ref=ng-grp002`, { headers: { cookie } })).json();
+  assert.equal(one.errors.length, 1);
+  assert.deepEqual(one.errors[0].refs, ['NG-GRP002'], 'a reference finds its own report');
+});
+
+test('an issue is marked fixed, comes back when it is reported again, and a reference finds it', async () => {
+  const origin = { 'content-type': 'application/json', Origin: base };
+  const login = async (username, password) => {
+    const r = await fetch(`${base}/api/user/login`, { method: 'POST', headers: origin, body: JSON.stringify({ username, password }) });
+    assert.ok(r.ok, `sign in: ${r.status}`);
+    return r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+  };
+  const cookie = await login('owner1', 'owner-pass-123');
+  const get = async (p) => (await fetch(`${base}/api/admin${p}`, { headers: { cookie } })).json();
+  const put = (body, headers = { ...origin, cookie }) => fetch(`${base}/api/admin/client-errors/state`, { method: 'PUT', headers, body: JSON.stringify(body) });
+  const issueOf = async () => (await get('/client-errors/issues?days=7')).issues.find((i) => i.route === '/gate');
+
+  const first = await issueOf();
+  assert.equal(first.state, 'open');
+  assert.equal(first.times, 2);
+  assert.equal(first.reports, 2);
+  assert.equal(first.trend.length, 7);
+  assert.equal(first.trend.at(-1), 2);
+  const open = (await get('/attention')).deviceErrors;
+
+  const issue = { kind: first.kind, route: first.route, message: first.message };
+  assert.equal((await put({ ...issue, state: 'resolved' })).status, 200);
+  assert.equal((await issueOf()).state, 'resolved');
+  assert.equal((await issueOf()).by, 'owner1');
+  assert.equal((await get('/attention')).deviceErrors, open - 1, 'the bell follows at once');
+
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal((await send({ ref: 'NG-GRP003', ...issue })).status, 204);
+  assert.equal((await issueOf()).state, 'back', 'a fixed error that is reported again opens itself');
+
+  const found = await get('/client-errors/find?ref=ng-grp003');
+  assert.equal(found.issue.route, '/gate');
+  assert.equal(found.issue.state, 'back');
+  assert.equal((await get('/client-errors/find?ref=NG-NOPE99')).issue, null);
+
+  assert.equal((await put({ ...issue, state: 'nonsense' })).status, 400);
+  assert.ok([401, 403, 404].includes((await put({ ...issue, state: 'ignored' }, origin)).status), 'signed out: refused');
+  assert.ok([401, 403, 404].includes((await fetch(`${base}/api/admin/client-errors/issues`)).status));
+  assert.ok([401, 403, 404].includes((await fetch(`${base}/api/admin/attention`)).status));
+});
+
 test('it is rate limited per device', async () => {
   let limited = false;
   for (let i = 0; i < 25; i++) {
@@ -101,4 +168,10 @@ test('it is rate limited per device', async () => {
     if (r.status === 429) limited = true;
   }
   assert.ok(limited, 'more than 20 a minute gets 429');
+});
+
+test('a build file that is not there is a 404, never the page', async () => {
+  const r = await fetch(`${base}/assets/GateHomePage-0ld0ld.js`);
+  assert.equal(r.status, 404);
+  assert.match(r.headers.get('content-type') ?? '', /text\/plain/);
 });

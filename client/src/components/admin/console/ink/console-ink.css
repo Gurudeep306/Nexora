@@ -60,27 +60,18 @@
 :root[data-ui='ink'] .aci-statusdot[data-state='private'] { background-color: var(--text-3); }
 :root[data-ui='ink'] .aci-statusdot[data-state='maintenance'] { background-color: var(--warn); }
 
-:root[data-ui='ink'] .aci-find {
-  flex: none; display: flex; align-items: center; gap: var(--s2);
-  margin: 0 var(--s3) var(--s2); block-size: 36px; padding-inline: var(--s3);
-  border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2);
-  font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); cursor: pointer;
-}
-:root[data-ui='ink'] .aci-find:hover { color: var(--text); }
-:root[data-ui='ink'] .aci[data-folded]:not([data-peek]) .aci-side .aci-find { justify-content: center; margin-inline: var(--s2); padding: 0; }
-:root[data-ui='ink'] .aci-find-text { flex: 1; text-align: start; }
 :root[data-ui='ink'] .aci-kbd {
-  font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); color: var(--text-3);
-  padding: 2px 5px; border-radius: var(--r-xs); background-color: var(--surface-1);
+  font: var(--w-ui) var(--t-cap) / 1 var(--font-ui); color: var(--text-2);
+  padding: 3px 6px; border-radius: var(--r-xs); background-color: var(--surface-2);
 }
 
-/* Only the groups scroll; header, Find and the footer stay put. */
+/* Only the groups scroll; the header and the footer stay put. */
 :root[data-ui='ink'] .aci-groups {
   flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain;
   padding: 0 var(--s3) var(--s3);
 }
 :root[data-ui='ink'] .aci-group-label {
-  margin: var(--s3) 0 var(--s1); padding-inline: var(--s2);
+  margin: 14px 0 2px; padding-inline: var(--s2);
   font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); color: var(--text-3);
 }
 :root[data-ui='ink'] .aci-group-gap { margin: var(--s2) var(--s2); border: 0; block-size: 1px; background-color: var(--hair); }
@@ -90,42 +81,19 @@
 
 :root[data-ui='ink'] .aci-item {
   position: relative; display: flex; align-items: center; gap: 10px;
-  block-size: 36px; padding-inline: 6px var(--s2); border-radius: var(--r-sm);
-  color: var(--text-2); text-decoration: none; font: var(--w-ui) var(--t-sm) / 1 var(--font-ui);
+  block-size: 30px; padding-inline: var(--s2); border-radius: var(--r-sm);
+  color: var(--text-2); text-decoration: none; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
   transition: background-color var(--d-hover) var(--ease-hover);
 }
 :root[data-ui='ink'] .aci-item:hover { background-color: var(--hover); color: var(--text); }
-/* Each section's glyph on a tile in its group's colour; the open one is tinted and its tile raised. */
-:root[data-ui='ink'] .aci-tile {
-  display: inline-grid; place-items: center; flex: none; inline-size: 24px; block-size: 24px; border-radius: 7px;
-  background-color: var(--area-tint); color: var(--area-text);
-}
-:root[data-ui='ink'] .aci-tile .aci-item-icon { color: inherit; }
-:root[data-ui='ink'] .aci-item[aria-current='page'] { background-color: var(--area-tint); color: var(--text); font-weight: var(--w-label); }
-:root[data-ui='ink'] .aci-item[aria-current='page'] .aci-tile { background-color: var(--surface-1); box-shadow: var(--shadow-1); }
-:root[data-ui='ink'][data-mode='light'] .aci-item[aria-current='page'] .aci-tile { background-color: #fff; }
-/* The pen line at the edge in the group's colour, ending in the stop (01 §3; drawn once per move). */
-:root[data-ui='ink'] .aci-item[aria-current='page']::before {
-  content: ''; position: absolute; inset-inline-start: calc(-1 * var(--s3)); inset-block: 7px;
-  inline-size: 3px; border-start-end-radius: 2px; border-end-end-radius: 2px; background-color: var(--area-solid);
-  transform-origin: top; animation: aci-pen 240ms var(--ease-enter) backwards;
-}
-:root[data-ui='ink'] .aci-item[aria-current='page']::after {
-  content: ''; position: absolute; inset-inline-start: calc(-1 * var(--s3) - 0.75px); inset-block-end: calc(7px - var(--stop-size) - 1.5px);
-  inline-size: var(--stop-size); block-size: var(--stop-size); border-radius: var(--r-full); background-color: var(--stop);
-  animation: aci-stop 160ms var(--ease-enter) 200ms backwards;
-}
-@keyframes aci-pen { from { transform: scaleY(0); } }
-@keyframes aci-stop { from { transform: scale(0); } }
-@media (prefers-reduced-motion: reduce) {
-  :root[data-ui='ink'] .aci-item[aria-current='page']::before,
-  :root[data-ui='ink'] .aci-item[aria-current='page']::after { animation: none; }
-}
-:root[data-ui='ink'][data-reduce-motion='on'] .aci-item[aria-current='page']::before,
-:root[data-ui='ink'][data-reduce-motion='on'] .aci-item[aria-current='page']::after { animation: none; }
+/* Quiet glyphs; the open section takes its group's colour and a solid ground. */
+:root[data-ui='ink'] .aci-item-icon { flex: none; color: var(--text-3); }
+:root[data-ui='ink'] .aci-item:hover .aci-item-icon { color: var(--text-2); }
+:root[data-ui='ink'] .aci-item[aria-current='page'] { background-color: var(--surface-2); color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'][data-mode='light'] .aci-item[aria-current='page'] { background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .aci-item[aria-current='page'] .aci-item-icon { color: var(--area-text); }
 @media (forced-colors: active) {
-  :root[data-ui='ink'] .aci-item[aria-current='page']::before { background-color: CanvasText; }
-  :root[data-ui='ink'] .aci-item[aria-current='page']::after { background-color: Highlight; }
+  :root[data-ui='ink'] .aci-item[aria-current='page'] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 :root[data-ui='ink'] .aci-item-label { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root[data-ui='ink'] .aci-count {
@@ -203,23 +171,21 @@
   :root[data-ui='ink'] .aci-icon { inline-size: var(--touch); block-size: var(--touch); }
 }
 :root[data-ui='ink'] .aci-bell-n {
-  position: absolute; inset-block-start: 2px; inset-inline-end: 0; min-inline-size: 16px; block-size: 16px; padding-inline: 4px;
+  position: absolute; inset-block-start: 1px; inset-inline-end: 0; min-inline-size: 16px; block-size: 16px; padding-inline: 4px;
   border-radius: var(--r-full); background-color: var(--text); color: var(--bg);
-  font: var(--w-label) 10px / 16px var(--font-ui); font-variant-numeric: tabular-nums; text-align: center;
+  font: var(--w-label) 11px / 16px var(--font-ui); font-variant-numeric: tabular-nums; text-align: center;
 }
 
 :root[data-ui='ink'] .aci-page {
-  --aci-w: 1080px;
+  --aci-w: 1160px;
   inline-size: 100%; max-inline-size: calc(var(--aci-w) + 2 * var(--s6)); margin-inline: auto;
   padding: var(--s6) var(--s6) var(--s10);
   outline: none;
 }
-:root[data-ui='ink'] .aci-page[data-width='small'] { --aci-w: 720px; }
-:root[data-ui='ink'] .aci-page[data-width='full'] { --aci-w: 100%; max-inline-size: none; }
 @media (max-width: 639px) {
   :root[data-ui='ink'] .aci-page { padding: var(--s4) var(--s4) calc(56px + var(--s8)); }
 }
-:root[data-ui='ink'] .aci-pagehead { display: flex; align-items: flex-start; gap: var(--s4); margin-block-end: var(--s6); }
+:root[data-ui='ink'] .aci-pagehead { display: flex; align-items: flex-start; gap: var(--s4); margin-block-end: var(--s5); }
 :root[data-ui='ink'] .aci-pagehead-text { flex: 1; min-inline-size: 0; }
 :root[data-ui='ink'] .aci-title { margin: 0; font: var(--w-title) var(--t-h1) / var(--lh-h1) var(--font-ui); letter-spacing: var(--track-h1); color: var(--text); }
 :root[data-ui='ink'] .aci-sentence { margin: var(--s1) 0 0; max-inline-size: 90ch; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text-2); }
@@ -260,5 +226,27 @@
   :root[data-ui='ink'] .aci-editor-top, :root[data-ui='ink'] .aci-editor-main { padding-inline: var(--s4); }
 }
 /* In the folded rail the list's padding is narrower: the pen line still sits on the edge. */
-:root[data-ui='ink'] .aci[data-folded]:not([data-peek]) .aci-side .aci-item[aria-current='page']::before { inset-inline-start: calc(-1 * var(--s2)); }
-:root[data-ui='ink'] .aci[data-folded]:not([data-peek]) .aci-side .aci-item[aria-current='page']::after { inset-inline-start: calc(-1 * var(--s2) - 0.75px); }
+
+/* The bell: what needs someone now, each line a way there. */
+:root[data-ui='ink'] .aci-alerts { inline-size: 340px; max-inline-size: calc(100vw - 24px); padding: var(--s2); gap: 2px; }
+:root[data-ui='ink'] .aci-alerts-h { margin: 0; padding: var(--s1) var(--s2); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aci-alerts-none { display: flex; align-items: center; gap: var(--s2); margin: 0; padding: var(--s2); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aci-alerts-none svg { color: var(--ok); }
+:root[data-ui='ink'] .aci-alerts ul { display: grid; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .aci-alerts li button {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s3); inline-size: 100%; padding: var(--s2); border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--text); text-align: start; cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .aci-alerts li button:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .aci-alerts li button > svg { color: var(--text-2); }
+
+/* The shortcut list (?). */
+:root[data-ui='ink'] .aci-keys { display: grid; gap: var(--s4); }
+:root[data-ui='ink'] .aci-keys h3 { margin: 0 0 var(--s1); color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aci-keys dl { margin: 0; }
+:root[data-ui='ink'] .aci-keys dl > div { display: flex; align-items: center; justify-content: space-between; min-block-size: 32px; color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .aci-keys dd { display: flex; gap: 4px; margin: 0; }
+
+/* A section's file on its way. */
+/* ⌘K has one field, focused from the start: its caret is the focus mark. */
+:root[data-ui='ink'] [data-slot='command-input-wrapper'] [data-slot='command-input']:focus-visible { outline: none; box-shadow: none; }

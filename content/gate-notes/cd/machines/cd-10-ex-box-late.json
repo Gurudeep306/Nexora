@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "scope/boxes",
+  "title": "Before and after the declaration",
+  "data": {
+    "program": [
+      "int x = 1;",
+      "void f() {",
+      "  print(x);",
+      "  int x = 2;",
+      "  print(x);",
+      "}",
+      "void main() {",
+      "  f();",
+      "}"
+    ],
+    "at": [
+      "x at line 3",
+      "x at line 5"
+    ]
+  }
+}

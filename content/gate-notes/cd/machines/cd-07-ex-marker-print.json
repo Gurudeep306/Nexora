@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "A marker carries the action",
+  "data": {
+    "scheme": [
+      "S → a M S1 { print 2 }",
+      "S → b { print 3 }",
+      "M → ε { print 1 }"
+    ],
+    "tries": [
+      "aab",
+      "ab"
+    ],
+    "parser": true
+  }
+}

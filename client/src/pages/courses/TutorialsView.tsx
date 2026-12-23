@@ -12,7 +12,7 @@ import { useApi } from '@/hooks/useApi'
 import { api } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { Segmented } from '@/components/sc/segmented'
-import { NativeSelect, NativeSelectOption } from '@/components/sc/native-select'
+import { Dropdown } from '@/components/sc/dropdown'
 import { ErrorRow } from '@/components/page/ErrorRow'
 import { IndexRow, IndexRowSkeleton, useRowKeys } from '@/components/learn-kit'
 import { TutorialReader } from '@/components/learn/TutorialReader'
@@ -70,14 +70,14 @@ export default function TutorialsView() {
   return (
     <div className="cx-tut">
       <div className="cx-filters">
-        <NativeSelect aria-label="Category" value={category} onChange={(e) => set('cat', e.target.value === 'all' ? null : e.target.value)}>
-          <NativeSelectOption value="all">All categories</NativeSelectOption>
+        <Dropdown aria-label="Category" value={category} onChange={(e) => set('cat', e.target.value === 'all' ? null : e.target.value)}>
+          <option value="all">All categories</option>
           {groups.map((g) => (
-            <NativeSelectOption key={g.id} value={g.id}>
+            <option key={g.id} value={g.id}>
               {g.label}
-            </NativeSelectOption>
+            </option>
           ))}
-        </NativeSelect>
+        </Dropdown>
         {user && <Segmented label="Show tutorials" size="sm" value={done} onValueChange={(v: DoneFilter) => set('done', v === 'all' ? null : v)} options={DONE_FILTERS} />}
       </div>
       {res.loading && !res.data ? (

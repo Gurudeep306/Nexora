@@ -63,7 +63,6 @@ export function SourceTopics() {
     try {
       const r = await api.post<{ job: Job }>('/api/problem-sources/topics/backfill', { all, ai })
       setJob(r.job)
-      toast.success(all ? 'Finding topics for every problem' : 'Finding topics for new problems', 'Corrections made by staff are kept.')
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not start')
     } finally {
@@ -191,7 +190,7 @@ function Correct() {
     try {
       await api.put(`/api/problem-sources/topics/${pick.id}`, { topics: ids })
       setCurrent(await api.get<ProblemTopics>(`/api/problems/${pick.id}/topics`))
-      toast.success('Topics saved', 'Kept for good: the pipeline will not change them.')
+      toast.done('Topics saved', 'Kept for good: the pipeline will not change them.')
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not save')
     } finally {
@@ -204,7 +203,7 @@ function Correct() {
     try {
       await api.delete(`/api/problem-sources/topics/${pick.id}/lock`)
       setCurrent(await api.get<ProblemTopics>(`/api/problems/${pick.id}/topics`))
-      toast.success('Back to automatic')
+      toast.done('Back to automatic')
     } catch (e) {
       toast.error(e instanceof ApiError ? e.message : 'Could not change it')
     } finally {

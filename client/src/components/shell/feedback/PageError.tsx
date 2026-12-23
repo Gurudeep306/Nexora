@@ -4,7 +4,7 @@
   with one way to recover and one reference to report. "Try again" re-renders
   the page without a reload; "Reload page" reloads. A chunk that no longer
   exists after a deploy (an old tab) says "NexoraGuru was updated" instead,
-  and reloads once by itself if the person has been idle for 10 s.
+  and reloads to the new version by itself (at most once in two minutes).
 
   Each failure is reported once to POST /api/client-errors (anonymous, small,
   no page content): the reference, the path without its query, the message,
@@ -21,7 +21,25 @@ import { TriangleAlert, Copy, Check } from '@/components/icon/lucide'
 
 
 const CHUNK_RELOAD_KEY = 'nexora:chunk-reload'
-const IDLE_RELOAD_MS = 10_000
+/** At most one automatic reload in this long, so a build that is really broken never loops. */
+const RELOAD_GAP_MS = 120_000
+
+/**
+ * An open tab asked for a file of an older version of the site (the site was
+ * updated since it loaded). Reload once by itself, unless it already did so
+ * in the last two minutes; true when it reloads.
+ */
+export function reloadForNewVersion(now = Date.now()): boolean {
+  try {
+    const last = Number(sessionStorage.getItem(CHUNK_RELOAD_KEY)) || 0
+    if (now - last < RELOAD_GAP_MS) return false
+    sessionStorage.setItem(CHUNK_RELOAD_KEY, String(now))
+  } catch {
+    return false // no storage: never reload by itself, the block's button stays
+  }
+  location.reload()
+  return true
+}
 
 export function newRef(): string {
   const r = Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[^A-Z0-9]/g, 'X')
@@ -30,11 +48,11 @@ export function newRef(): string {
 
 export function isChunkError(error: unknown): boolean {
   const m = error instanceof Error ? `${error.name} ${error.message}` : String(error)
-  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|ChunkLoadError|Loading chunk [\w-]+ failed/i.test(m)
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|ChunkLoadError|Loading chunk [\w-]+ failed|Unable to preload CSS|is not a valid JavaScript MIME type/i.test(m)
 }
 
 const sent = new Set<string>()
-export function reportError(ref: string, error: unknown, kind: 'page' | 'app' | 'chunk' | 'panel') {
+export function reportError(ref: string, error: unknown, kind: 'page' | 'app' | 'chunk' | 'panel', componentStack?: string | null) {
   if (sent.has(ref)) return
   sent.add(ref)
   const e = error instanceof Error ? error : new Error(String(error))
@@ -43,7 +61,8 @@ export function reportError(ref: string, error: unknown, kind: 'page' | 'app' | 
     kind,
     route: location.pathname,
     message: `${e.name}: ${e.message}`.slice(0, 300),
-    stack: (e.stack ?? '').slice(0, 2048),
+    // The error's own stack, then which components it broke in (the minified stack alone rarely says).
+    stack: `${(e.stack ?? '').slice(0, componentStack ? 1400 : 2048)}${componentStack ? `\n-- in --${componentStack.slice(0, 600)}` : ''}`.slice(0, 2048),
     build: typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : '',
   })
   try {
@@ -92,37 +111,9 @@ export function ErrorBlock({ refId, chunk, onRetry, app = false }: { refId: stri
   const offline = useOffline()
   const head = useRef<HTMLHeadingElement>(null) // the page's one h1 while it is broken
   useEffect(() => head.current?.focus(), [])
-  // An old tab after a deploy: reload once by itself if the person is not doing anything.
+  // An old tab after a deploy: the page just opened is on the new version, so reload to it at once.
   useEffect(() => {
-    if (!chunk) return
-    let done = false
-    try {
-      done = sessionStorage.getItem(CHUNK_RELOAD_KEY) === '1'
-    } catch {
-      /* no storage: never auto-reload */
-      done = true
-    }
-    if (done) return
-    let t = setTimeout(go, IDLE_RELOAD_MS)
-    function go() {
-      try {
-        sessionStorage.setItem(CHUNK_RELOAD_KEY, '1')
-      } catch {
-        return
-      }
-      location.reload()
-    }
-    const busy = () => {
-      clearTimeout(t)
-      t = setTimeout(go, IDLE_RELOAD_MS)
-    }
-    window.addEventListener('pointerdown', busy)
-    window.addEventListener('keydown', busy)
-    return () => {
-      clearTimeout(t)
-      window.removeEventListener('pointerdown', busy)
-      window.removeEventListener('keydown', busy)
-    }
+    if (chunk) reloadForNewVersion()
   }, [chunk])
   // Offline: "Try again" happens by itself when the connection is back.
   useEffect(() => {
@@ -186,7 +177,7 @@ export class PageErrorBoundary extends Component<{ children: ReactNode; kind?: '
   componentDidCatch(error: Error, info: ErrorInfo) {
     const ref = this.state.ref ?? newRef()
     console.error(`[page error ${ref}]`, error, info.componentStack)
-    reportError(ref, error, isChunkError(error) ? 'chunk' : (this.props.kind ?? 'page'))
+    reportError(ref, error, isChunkError(error) ? 'chunk' : (this.props.kind ?? 'page'), info.componentStack)
   }
 
   retry = () => this.setState((s) => ({ error: null, ref: null, attempt: s.attempt + 1 }))
@@ -213,7 +204,7 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, State> 
   componentDidCatch(error: Error, info: ErrorInfo) {
     const ref = this.state.ref ?? newRef()
     console.error(`[app error ${ref}]`, error, info.componentStack)
-    reportError(ref, error, isChunkError(error) ? 'chunk' : 'app')
+    reportError(ref, error, isChunkError(error) ? 'chunk' : 'app', info.componentStack)
   }
 
   render() {

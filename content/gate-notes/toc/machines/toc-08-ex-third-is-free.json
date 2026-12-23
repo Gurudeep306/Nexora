@@ -1,0 +1,22 @@
+{
+ "kind": "matching",
+ "figure": "count",
+ "title": "c changes nothing",
+ "hint": "The c’s are not counted at all.",
+ "syms": [
+  "a",
+  "b",
+  "c"
+ ],
+ "weights": [
+  1,
+  -1,
+  0
+ ],
+ "op": "=",
+ "tries": [
+  "aabbccc",
+  "aabcc",
+  "aabb"
+ ]
+}

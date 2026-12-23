@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "blocks/rebuild",
+ "title": "One value, two names",
+ "data": {
+  "tries": [
+   {
+    "name": "Same sum",
+    "lines": [
+     "x = a + b",
+     "y = a + b"
+    ]
+   }
+  ],
+  "need": [
+   "x, y",
+   "y"
+  ]
+ }
+}

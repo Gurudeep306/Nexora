@@ -1,0 +1,935 @@
+[
+ {
+  "id": "nx-cd-08-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of the following are intermediate representations of a source program?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A directed acyclic graph of an expression"
+   },
+   {
+    "l": "B",
+    "t": "The postfix form of an expression"
+   },
+   {
+    "l": "C",
+    "t": "The LL(1) parsing table"
+   },
+   {
+    "l": "D",
+    "t": "A list of quadruples"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Ask of each one if the program can be written again from it.",
+   "A DAG, a postfix form and quadruples hold every operator with its operands.",
+   "The LL(1) parsing table is made from the grammar. It is the same for every program."
+  ],
+  "concept": "An intermediate form holds the program itself.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The parser uses the table, but no operator of your program is in it."
+   },
+   {
+    "answer": "D",
+    "why": "Quadruples are three-address code stored in a table. A table can hold a program."
+   }
+  ],
+  "blocks": [
+   "fig-forms",
+   "ex-judge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A team has front ends for 4 languages and back ends for 3 machines, all joined by one intermediate form. It adds one new language for all three machines. How many new parts does it have to write?",
+  "answer": 1,
+  "solution": [
+   "A front end translates a language into the common form.",
+   "All three back ends already read that form, so none of them changes.",
+   "One new front end is enough."
+  ],
+  "concept": "With a common form, languages and machines are added one part at a time.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the number of new compilers without a common form: one for each machine."
+   },
+   {
+    "answer": 4,
+    "why": "The three back ends are there already. Only the front end is new."
+   }
+  ],
+  "blocks": [
+   "ex-front-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many nodes does the syntax tree of `-(a + b) * (c - -d)` have?",
+  "answer": 9,
+  "solution": [
+   "Operators: the unary minus before the bracket, `+`, `*`, the binary minus, and the unary minus before d. That is 5.",
+   "Operands: a, b, c, d. That is 4.",
+   "$5 + 4 = 9$. The brackets get no node."
+  ],
+  "concept": "One node for each operator and each operand.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "The 4 brackets were counted. They leave no node."
+   },
+   {
+    "answer": 7,
+    "why": "The two unary minus signs are operators too."
+   }
+  ],
+  "blocks": [
+   "fig-shed",
+   "trick-tokens"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`^` is right associative and stronger than `*`, which is stronger than `+` and `-`. The operators `*`, `+`, `-` are left associative. Which operator is at the root of the syntax tree of `a - b * c + d ^ e ^ f - (g + h)`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The first `-`"
+   },
+   {
+    "l": "B",
+    "t": "The `+` between c and d"
+   },
+   {
+    "l": "C",
+    "t": "The `+` in the brackets"
+   },
+   {
+    "l": "D",
+    "t": "The second `-`"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Skip the bracket. The weakest operators outside it are the first `-`, the first `+` and the second `-`.",
+   "They are left associative, so the one nearest the end is done last.",
+   "That is the second `-`, with `(g + h)` as its second child."
+  ],
+  "concept": "The operator done last is the root.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The first `-` is done first among the three, so it is far below the root."
+   },
+   {
+    "answer": "C",
+    "why": "The bracket is done before the operator in front of it."
+   },
+   {
+    "answer": "B",
+    "why": "The `+` is done before the second `-`."
+   }
+  ],
+  "blocks": [
+   "trick-last",
+   "ex-draw"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "With the usual strength of the operators, and `^` right associative, the postfix form of `a * (b - c) ^ d / e` is",
+  "options": [
+   {
+    "l": "A",
+    "t": "`a b c - d ^ e / *`"
+   },
+   {
+    "l": "B",
+    "t": "`a b c - * d ^ e /`"
+   },
+   {
+    "l": "C",
+    "t": "`a b c - d ^ * e /`"
+   },
+   {
+    "l": "D",
+    "t": "`a b * c d ^ - e /`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The bracket first: `b c -`.",
+   "`^` is the strongest: `b c - d ^`.",
+   "`*` and `/` are equally strong and left associative, so `*` is done first: `a b c - d ^ *`, and then `e /`."
+  ],
+  "concept": "Stronger first, then from the front for equal strength.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Here the division is done before the product: that is a * ((b - c) ^ d / e)."
+   },
+   {
+    "answer": "B",
+    "why": "Here the product is done before the power."
+   },
+   {
+    "answer": "D",
+    "why": "The brackets were lost: this starts with a * b."
+   }
+  ],
+  "blocks": [
+   "fig-postfix",
+   "ex-wait"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-01-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the value of the postfix expression `9 3 4 * 2 - 5 / -`?",
+  "answer": 7,
+  "solution": [
+   "`3 4 *` gives 12, and `2 -` gives 10.",
+   "`5 /` gives 2.",
+   "The last `-` has 9 below and 2 on top: $9 - 2 = 7$."
+  ],
+  "concept": "The top of the stack is the second operand.",
+  "common_wrong": [
+   {
+    "answer": -7,
+    "why": "The operands of the last minus were exchanged: 2 - 9."
+   },
+   {
+    "answer": 10,
+    "why": "That is the value after `2 -`. The division and the last minus are still to come."
+   }
+  ],
+  "blocks": [
+   "ex-evaluate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-01-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The postfix form of an expression is `a b + c d e * - /`. Its prefix form is",
+  "options": [
+   {
+    "l": "A",
+    "t": "`/ - * e d c + b a`"
+   },
+   {
+    "l": "B",
+    "t": "`/ + a b - c * d e`"
+   },
+   {
+    "l": "C",
+    "t": "`/ + a b - * d e c`"
+   },
+   {
+    "l": "D",
+    "t": "`/ - c * d e + a b`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Read the tree back with a stack: `a b +` is one value, and `d e *` is another.",
+   "`c d e * -` is `c - d * e`. The `/` joins the two: `(a + b) / (c - d * e)`.",
+   "Prefix writes each operator before its operands: `/ + a b - c * d e`."
+  ],
+  "concept": "Rebuild the tree, then write the operator first.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is the postfix form read from the end. It exchanges the operands."
+   },
+   {
+    "answer": "C",
+    "why": "The minus has c first and the product second."
+   },
+   {
+    "answer": "D",
+    "why": "The operands have to stay in the order a, b, c, d, e."
+   }
+  ],
+  "blocks": [
+   "ex-postfix-prefix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The statement `x = (a + b) * (a - b) / -c` is translated by the usual rules: one new temporary for each operator, and a copy for the assignment. How many three-address lines are written?",
+  "answer": 6,
+  "solution": [
+   "Operators: `+`, `-`, `*`, the unary minus, `/`. That is 5 lines.",
+   "The assignment copies the last temporary into x: 1 more line.",
+   "$5 + 1 = 6$"
+  ],
+  "concept": "One line for each operator and one for the assignment.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The copy into x was forgotten."
+   },
+   {
+    "answer": 4,
+    "why": "The unary minus is an operator with its own line."
+   }
+  ],
+  "blocks": [
+   "fig-translate",
+   "trick-count-lines"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The usual rules translate `x = a * b + (c - d) * e`, working from the front, with t1, t2, t3, … as new temporaries. What does t3 hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "c - d"
+   },
+   {
+    "l": "B",
+    "t": "the whole sum"
+   },
+   {
+    "l": "C",
+    "t": "(c - d) * e"
+   },
+   {
+    "l": "D",
+    "t": "a * b"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "`a * b` is complete first: t1.",
+   "Then the second operand of `+` is worked out: `c - d` is t2, and `t2 * e` is t3.",
+   "The `+` comes last: t4 = t1 + t3."
+  ],
+  "concept": "An operator gets its number when both its operands are done.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is t2. The product a * b came before it."
+   },
+   {
+    "answer": "B",
+    "why": "That is t4. Both products have to be ready first."
+   },
+   {
+    "answer": "D",
+    "why": "That is t1, the first operator with both operands ready."
+   }
+  ],
+  "blocks": [
+   "trick-number",
+   "fig-translate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-02-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "An optimizer often moves lines of code to other places. Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Quadruples can be moved without changing other lines."
+   },
+   {
+    "l": "B",
+    "t": "Triples can be moved without changing other lines."
+   },
+   {
+    "l": "C",
+    "t": "With indirect triples, only the list of the order has to change."
+   },
+   {
+    "l": "D",
+    "t": "Indirect triples have a fourth field for the name of the result."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Quadruples store a name for each result, so other lines still find it after a move.",
+   "A triple is found by its number, and a move changes numbers.",
+   "Indirect triples keep the triples in place and move only entries of the list."
+  ],
+  "concept": "Names and lists survive a move. Line numbers do not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Moving a triple changes its number, and every line that points at it is then wrong."
+   },
+   {
+    "answer": "D",
+    "why": "Indirect triples are triples: no field for the result."
+   }
+  ],
+  "blocks": [
+   "fig-tables",
+   "ex-move"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many triples does the statement `a[i] = b[j] * c + -d` need?",
+  "answer": 6,
+  "solution": [
+   "Read: `=[] b j`. Then `*`, the unary minus, and `+`. That is 4.",
+   "The store takes two: `[]= a i` for the place, and `=` for the value.",
+   "$4 + 2 = 6$"
+  ],
+  "concept": "Reading an element takes one triple, storing into one takes two.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The store was counted as one triple. A triple has no room for a, i and the value."
+   },
+   {
+    "answer": 4,
+    "why": "Neither triple of the store was counted, or the read was forgotten."
+   }
+  ],
+  "blocks": [
+   "ex-indexed",
+   "trick-brackets-equal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`char Y[6][7][9][2]` is stored row by row, 1 byte for each element. The code for `Y[i][j][k][m]` multiplies i by which number?",
+  "answer": 126,
+  "solution": [
+   "One step in i skips all elements with that i.",
+   "These are $7 \\times 9 \\times 2 = 126$ elements.",
+   "Each takes 1 byte, so the multiplier is 126. The 6 is not used."
+  ],
+  "concept": "An index is multiplied by the bytes it skips.",
+  "common_wrong": [
+   {
+    "answer": 756,
+    "why": "The first size 6 was multiplied in too. It never appears."
+   },
+   {
+    "answer": 18,
+    "why": "That is the multiplier of j."
+   }
+  ],
+  "blocks": [
+   "ex-access"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-02-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A compiler writes `t1 = i * 96`, `t2 = j * 8`, `t3 = t1 + t2`, `t4 = A[t3]` for the reference `A[i][j]`. int takes 4 bytes, double takes 8, and arrays are stored row by row. Which declarations fit?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`int A[10][24]`"
+   },
+   {
+    "l": "B",
+    "t": "`double A[10][12]`"
+   },
+   {
+    "l": "C",
+    "t": "`double A[12][10]`"
+   },
+   {
+    "l": "D",
+    "t": "`double A[50][12]`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The last index has the multiplier 8, so an element takes 8 bytes: double.",
+   "One row takes 96 bytes: $96 / 8 = 12$ elements.",
+   "So it is `double A[?][12]`, with any first size."
+  ],
+  "concept": "The last multiplier is the element size. The quotient is the next size.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "With 4-byte elements j would be multiplied by 4."
+   },
+   {
+    "answer": "C",
+    "why": "Here a row has 10 elements: i would be multiplied by 80."
+   }
+  ],
+  "blocks": [
+   "ex-sizes",
+   "trick-divide"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many three-address lines are needed for `a + b < c or not d > e and f == g` if every part is calculated and each operator takes one line?",
+  "answer": 7,
+  "solution": [
+   "Arithmetic: `+`. Comparisons: `<`, `>`, `==`. That is 4.",
+   "Logic: `not`, `and`, `or`. That is 3.",
+   "$4 + 3 = 7$, and the last line is the `or`."
+  ],
+  "concept": "Without short circuit every operator is a line.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "One operator was missed, most often the `not` or the `+`."
+   },
+   {
+    "answer": 3,
+    "why": "Only the comparisons were counted."
+   }
+  ],
+  "blocks": [
+   "ex-full",
+   "trick-all-operators"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`L1: S; if a < b goto L1` is the code of which statement? S and the names mean the same in every option.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`while (a < b) S`"
+   },
+   {
+    "l": "B",
+    "t": "`do S while (a < b)`"
+   },
+   {
+    "l": "C",
+    "t": "`repeat S until (a < b)`"
+   },
+   {
+    "l": "D",
+    "t": "`if (a < b) S`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "S stands before the test, so it runs at least once. That leaves the two loops with the test at the end.",
+   "The code goes back when a < b is **true**.",
+   "`do … while` goes back on true. `repeat … until` goes back on false."
+  ],
+  "concept": "The position of the test, then the direction of the jump.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A while tests before the first run of S."
+   },
+   {
+    "answer": "C",
+    "why": "Until stops when a < b is true. It would go back on a >= b."
+   },
+   {
+    "answer": "D",
+    "why": "An if has no jump back."
+   }
+  ],
+  "blocks": [
+   "fig-shapes",
+   "ex-repeat"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The loop\n\n```\nwhile (x > 0) {\n  if (x > y) x = x - y;\n  else x = x - 1;\n}\n```\n\nhas the code\n\n```\nL1: if x <= 0 goto L4\n    if x <= y goto P\n    x = x - y\n    goto Q\nL2: x = x - 1\nL3: goto L1\nL4: next\n```\n\nWhat are P and Q?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P = L2, Q = L3"
+   },
+   {
+    "l": "B",
+    "t": "P = L3, Q = L2"
+   },
+   {
+    "l": "C",
+    "t": "P = L2, Q = L4"
+   },
+   {
+    "l": "D",
+    "t": "P = L1, Q = L3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "P is taken when x > y is false: the else part, L2.",
+   "Q is reached after the first branch. It has to jump over the else part, to L3.",
+   "L3 goes back to the test. So P = L2 and Q = L3."
+  ],
+  "concept": "The false exit goes to the else part. The first branch jumps over it.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The two are exchanged: a true test would then run both branches."
+   },
+   {
+    "answer": "C",
+    "why": "Jumping to L4 leaves the loop after one turn."
+   },
+   {
+    "answer": "D",
+    "why": "P = L1 repeats the test with the same x for ever."
+   }
+  ],
+  "blocks": [
+   "ex-while",
+   "try-targets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`a < b and (c < d or e < f)` is translated with backpatching from line 100 on. Each comparison writes `if … goto _` and then `goto _`. What is the sum of the line numbers on the **false list** of the whole expression?",
+  "answer": 206,
+  "solution": [
+   "The lines: a < b at 100 and 101, c < d at 102 and 103, e < f at 104 and 105.",
+   "For the `or`, the false list {103} of c < d is filled with 104. Its own false list is {105}.",
+   "For the `and`, the false lists are joined: {101, 105}. The sum is 206."
+  ],
+  "concept": "`or` fills the false list of its first part, `and` joins the false lists.",
+  "common_wrong": [
+   {
+    "answer": 309,
+    "why": "Line 103 was kept. It was filled with 104 by the `or`."
+   },
+   {
+    "answer": 105,
+    "why": "The false exit 101 of a < b was forgotten."
+   }
+  ],
+  "blocks": [
+   "ex-lists",
+   "fig-backpatch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-03-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about backpatching are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The jump back at the end of a while loop has to wait on a list."
+   },
+   {
+    "l": "B",
+    "t": "All jumps on one list get the same target."
+   },
+   {
+    "l": "C",
+    "t": "It makes code for conditions and loops in one pass."
+   },
+   {
+    "l": "D",
+    "t": "The operator `not` writes one extra jump."
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The blanks belong to jumps forward. A jump back has its target at once.",
+   "A list holds jumps that all go to the same place, so one call fills them all.",
+   "The code is written once and only its blanks are filled. No second pass over the source is needed."
+  ],
+  "concept": "Write a blank, keep it on a list, fill the list once.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The start of a loop is already written when the jump back is written."
+   },
+   {
+    "answer": "D",
+    "why": "`not` only exchanges the two lists."
+   }
+  ],
+  "blocks": [
+   "fig-backpatch",
+   "ex-patch-not"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which one is a static single assignment form of `x = a + b; y = x * x; x = y - a; y = x + y`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`x1 = a + b; y1 = x1 * x1; x2 = y1 - a; y2 = x1 + y1`"
+   },
+   {
+    "l": "B",
+    "t": "`x1 = a + b; y1 = x1 * x1; x2 = y1 - a; y1 = x2 + y1`"
+   },
+   {
+    "l": "C",
+    "t": "`x5 = a + b; y3 = x5 * x5; x2 = y3 - a; y9 = x2 + y3`"
+   },
+   {
+    "l": "D",
+    "t": "`x1 = a + b; y1 = x1 * x1; x2 = y1 - a; y2 = x2 + y2`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Strike options that write a name twice: B writes y1 twice.",
+   "Follow the reads. Line 4 reads the newest x, which is the x of line 3, and the y of line 2.",
+   "Only C does this. Its numbers do not start at 1, and that does not matter."
+  ],
+  "concept": "Different names before =, and each read takes the nearest write.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The last line reads x1. The newest x is x2."
+   },
+   {
+    "answer": "B",
+    "why": "y1 is written twice."
+   },
+   {
+    "answer": "D",
+    "why": "The last line reads y2, the name that it is only now making."
+   }
+  ],
+  "blocks": [
+   "fig-rename",
+   "trick-two-looks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-04-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true of every program in SSA form?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No name stands before `=` in two lines."
+   },
+   {
+    "l": "B",
+    "t": "No name changes its value while the program runs."
+   },
+   {
+    "l": "C",
+    "t": "There is at least one φ."
+   },
+   {
+    "l": "D",
+    "t": "Inside one block, equal right sides without φ give equal values, if they read no memory."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "Each name is written in one line, by definition.",
+   "That line can stand in a loop and run many times, with a new value each time.",
+   "φ is needed only where different writes meet. A single block needs none."
+  ],
+  "concept": "Static: count the lines, not the runs.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A line in a loop runs again and again, so its name takes many values."
+   },
+   {
+    "answer": "C",
+    "why": "Code without a meeting point has no φ."
+   }
+  ],
+  "blocks": [
+   "ssa-def",
+   "ex-phi-turns"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many names in total does the SSA form of this code need?\n\n```\na = b + c;\nd = a * e;\na = d - b;\nc = a + d;\nd = c * f;\n```",
+  "answer": 9,
+  "solution": [
+   "5 assignments: a1, d1, a2, c1, d2.",
+   "Read before any write above them: b, c, e, f. The c in line 1 comes in from before.",
+   "$5 + 4 = 9$"
+  ],
+  "concept": "Assignments plus variables that come in.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "c was left out because it is written later. Its old value is a name too."
+   },
+   {
+    "answer": 5,
+    "why": "Only the new names were counted. The question asks for all."
+   },
+   {
+    "answer": 6,
+    "why": "These are the different variables of the source code, not of the SSA form."
+   }
+  ],
+  "blocks": [
+   "ex-total",
+   "trick-left-right",
+   "ex-came-in"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Equal parts of an expression may be calculated once. What is the least number of temporaries in SSA form for `(a + b) * c - (a + b) * c / d`? Do not rewrite it by algebra.",
+  "answer": 4,
+  "solution": [
+   "The expression has 6 operators, but `(a + b) * c` appears twice.",
+   "`t1 = a + b`, `t2 = t1 * c`, `t3 = t2 / d`, `t4 = t2 - t3`",
+   "4 different operator nodes in the DAG, 4 names."
+  ],
+  "concept": "One name for each different operator node.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is one for each operator, with the repeated part calculated twice."
+   },
+   {
+    "answer": 5,
+    "why": "Only `a + b` was shared. The product with c is equal too."
+   }
+  ],
+  "blocks": [
+   "trick-operators",
+   "proof-ssa"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many φ are needed at the point where the two branches of this code meet?\n\n```\nx = 1;  y = 2;  z = 3;\nif (a > b) {\n  x = y;\n  z = 4;\n} else\n  x = z;\nr = x + y + z;\n```",
+  "answer": 2,
+  "solution": [
+   "x is written in both branches: two different writes, φ.",
+   "z is written in one branch only. Along the other edge its first value arrives: φ.",
+   "y has one write for both edges: no φ. Total 2."
+  ],
+  "concept": "φ for each variable that arrives with two different writes.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "z was left out because one branch does not write it. That branch still brings the old z."
+   },
+   {
+    "answer": 3,
+    "why": "y is read in a branch, but never written there."
+   }
+  ],
+  "blocks": [
+   "ex-phi-if",
+   "trick-walk-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-08-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is s2 when L is reached?\n\n```\n   i1 = 1\n   s1 = 0\nH: i2 = φ(i1, i3)\n   s2 = φ(s1, s3)\n   if i2 > 4 goto L\n   s3 = s2 + i2\n   i3 = i2 + 1\n   goto H\nL: next\n```",
+  "answer": 10,
+  "solution": [
+   "The body runs for i2 = 1, 2, 3, 4.",
+   "s3 takes the values 1, 3, 6, 10.",
+   "At the head s2 takes the last s3 = 10, i2 is 5, and the loop is left."
+  ],
+  "concept": "φ takes the value of the edge that was just used.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The turn with i2 = 4 was left out. 4 > 4 is false."
+   },
+   {
+    "answer": 0,
+    "why": "φ takes s1 only the first time the head is reached."
+   }
+  ],
+  "blocks": [
+   "ex-phi-turns",
+   "ex-phi-loop"
+  ],
+  "source": "nexora"
+ }
+]

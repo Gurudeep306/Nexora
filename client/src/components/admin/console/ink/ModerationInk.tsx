@@ -35,6 +35,7 @@ import { ago } from '../../format'
 import type { AdminMe, Report } from '../../types'
 import { STATUSES, insightLines, modChips, modFiltersFrom, modParams, nextAfter, reasonLabel, reportedBy, type AuthorRecord, type ModFilters } from './moderation'
 import './moderation-ink.css'
+import { Dropdown } from '@/components/sc/dropdown'
 
 interface ReportContext {
   reports: { id: number; reporter: string; reason: string; details: string; status: string; created_at: number }[]
@@ -122,7 +123,7 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
   const restore = async (r: Report) => {
     try {
       await api.post('/api/admin/content/restore', { content_type: r.content_type, content_id: r.content_id })
-      toast.success('Content restored')
+      toast.done('Content restored')
       refetch()
       onChanged?.()
     } catch (e) {
@@ -214,8 +215,8 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
         )}
       </div>
 
-      <div className="mod-split">
-        <section className="mod-list" aria-label="Reports">
+      <div className="mod-split aci-card">
+        <section className="mod-list" aria-label="Report queue">
           {error ? (
             <div className="mod-msg">
               <p>Couldn&rsquo;t load reports. {error}</p>
@@ -310,14 +311,14 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
                     Keep content (dismiss report)
                   </Button>
                   {current.target_user && (
-                    <>
+                    <span className="mod-actions-who">
                       <Button variant="ghost" size="sm" onClick={() => setWarning(true)}>
                         Warn author…
                       </Button>
                       <Button variant="ghost" size="sm" onClick={() => setSuspending(true)}>
                         Suspend author…
                       </Button>
-                    </>
+                    </span>
                   )}
                 </div>
               ) : (
@@ -384,7 +385,7 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
             onConfirm={async (reason) => {
               try {
                 await api.post(`/api/admin/users/${enc(current.target_user!)}/warn`, { reason })
-                toast.success(`Warned @${current.target_user}`)
+                toast.done(`Warned @${current.target_user}`)
                 setWarning(false)
                 ctx.refetch()
               } catch (e) {
@@ -402,7 +403,7 @@ export function ModerationInk({ me, onOpenUser, onChanged }: { me: AdminMe; onOp
             onConfirm={async (reason, days) => {
               try {
                 await api.post(`/api/admin/users/${enc(current.target_user!)}/ban`, { kind: 'suspend', hours: (days ?? 7) * 24, reason })
-                toast.success(`Suspended @${current.target_user}`)
+                toast.done(`Suspended @${current.target_user}`)
                 setSuspending(false)
                 ctx.refetch()
               } catch (e) {
@@ -507,11 +508,11 @@ function ReasonDialog({
           {withDays && (
             <label className="mod-field">
               <span>For</span>
-              <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+              <Dropdown value={days} onChange={(e) => setDays(Number(e.target.value))}>
                 <option value={1}>1 day</option>
                 <option value={7}>7 days</option>
                 <option value={30}>30 days</option>
-              </select>
+              </Dropdown>
             </label>
           )}
           <label className="mod-field">

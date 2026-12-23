@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Grouping from the right",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "T → F - T1 { T.val = F.val - T1.val }",
+      "T → F { T.val = F.val }",
+      "F → num { F.val = num.val }"
+    ],
+    "tries": [
+      "9 - 4 - 2"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Cut it into pieces",
+  "hint": "A red cross marks a place that can never work. It is tried only once.",
+  "kind": "cut",
+  "pieces": [
+    "a",
+    "ab",
+    "ba"
+  ],
+  "tries": [
+    "abab",
+    "aabba",
+    "bab"
+  ]
+}

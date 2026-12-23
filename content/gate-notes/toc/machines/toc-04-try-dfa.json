@@ -1,0 +1,57 @@
+{
+  "title": "Build a DFA for (0+10)*",
+  "tabs": [],
+  "hint": "Read 0 and 10 as blocks.",
+  "machine": {
+    "alphabet": [
+      "0",
+      "1"
+    ],
+    "states": [
+      {
+        "id": "A",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          1.4,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "at": [
+          2.8,
+          0
+        ],
+        "dead": true
+      }
+    ],
+    "start": "A",
+    "accept": [
+      "A"
+    ],
+    "delta": {
+      "A": {
+        "0": "A",
+        "1": "B"
+      },
+      "B": {
+        "0": "A",
+        "1": "D"
+      },
+      "D": {
+        "0": "D",
+        "1": "D"
+      }
+    }
+  },
+  "challenge": {
+    "ask": "Build the smallest DFA for (0+10)*.",
+    "hint": "After a 1, only one symbol keeps the string alive."
+  }
+}

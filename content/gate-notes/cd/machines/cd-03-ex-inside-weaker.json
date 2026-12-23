@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/brackets",
+  "title": "Pair by pair",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "* left",
+          "+ left"
+        ]
+      }
+    ],
+    "tries": [
+      "( a + b ) * ( c * d )"
+    ]
+  }
+}

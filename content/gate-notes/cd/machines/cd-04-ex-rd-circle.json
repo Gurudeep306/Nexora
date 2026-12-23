@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "ll/functions",
+  "title": "Two functions in a circle",
+  "data": {
+    "rules": [
+      "A → B a",
+      "B → A b | c"
+    ],
+    "tries": [
+      "c a"
+    ],
+    "tree": false
+  }
+}

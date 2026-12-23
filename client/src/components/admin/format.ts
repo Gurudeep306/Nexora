@@ -4,7 +4,7 @@ export function when(ts: number | string | null | undefined): string {
   if (ts == null || ts === '') return '—'
   const d = new Date(typeof ts === 'number' ? ts : ts)
   if (Number.isNaN(d.getTime())) return '—'
-  return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+  return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
 }
 
 export function ago(ts: number | string | null | undefined): string {
@@ -22,13 +22,5 @@ export function ago(ts: number | string | null | undefined): string {
   if (s < 3600) return `${Math.round(s / 60)}m ago`
   if (s < 86400) return `${Math.round(s / 3600)}h ago`
   if (s < 86400 * 30) return `${Math.round(s / 86400)}d ago`
-  return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-}
-
-/** Percentage change of the last `n` days against the `n` before. */
-export function delta(series: number[], n = 7): number | null {
-  const cur = series.slice(-n).reduce((s, v) => s + v, 0)
-  const prev = series.slice(-2 * n, -n).reduce((s, v) => s + v, 0)
-  if (!prev) return cur ? null : 0
-  return Math.round(((cur - prev) / prev) * 100)
+  return new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 }

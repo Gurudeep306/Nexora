@@ -182,7 +182,7 @@ function Overview({ d, onRefresh }: { d: LiveState; onRefresh: () => void }) {
           </Button>
         )}
       </div>
-      <div className="lvk-statrow">
+      <div className="lvk-statrow aci-card aci-strip">
         <dl className="lvk-stats">
           <div>
             <dt>Rooms open</dt>

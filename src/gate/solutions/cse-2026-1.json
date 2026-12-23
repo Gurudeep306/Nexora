@@ -2959,7 +2959,7 @@
           "reason": "Every context-free language is decidable (CYK); undecidability does not arise for a fixed CFG."
         }
       ],
-      "shortcut": "An unrestricted $bS$ next to $aSbS$ lets a stray $b$ be absorbed either inside $S_1$ or inside $S_2$ — try the shortest such string, $abb$.",
+      "shortcut": "Ask which b is the partner of the first a. In `abb` either b can be: two trees, so A and B are true. In `abab` the second b would leave `ba` inside, and that a has no b: one tree, so one rightmost derivation. C is true, D false.\n\n- **Works when:** you count trees, or leftmost or rightmost derivations.\n- **Fails when:** steps may come in any order. `abab` then has more than one derivation.",
       "pitfalls": [
         "Confusing \"ambiguity of a grammar is undecidable in general\" with \"the language is undecidable\" — (D) is about the language.",
         "Assuming that an ambiguous grammar makes every string ambiguous; $abab$ is not."
@@ -3124,7 +3124,7 @@
           "reason": "$128 = 2^7 > 2^6$ — would need a 7-state NFA."
         }
       ],
-      "shortcut": "Minimal DFA states $\\le 2^{\\#\\text{NFA states}} = 64$. Pick the options above 64.",
+      "shortcut": "Compute one number: $2^6 = 64$. Everything above it is impossible, so B (65) and D (128).\n\n- **Works when:** the question asks about the **minimal** DFA.\n- **Fails when:** it says only “an equivalent DFA”. Then 65 and 128 are possible too, because useless states can always be added.",
       "pitfalls": [
         "Using $2^n - 1$ (excluding the dead state) or $2^{n+1}$ as the bound; the bound is $2^n$ including the empty set.",
         "Thinking a small DFA (1 state) is impossible for a 6-state NFA — the NFA need not be minimal."
@@ -3251,7 +3251,7 @@
           "reason": "Half right: S3 is semantic, but S1 is caught by the lexer (the parser never gets a complete token stream), so it is not classed as syntactic."
         }
       ],
-      "shortcut": "Unterminated literal / illegal character ⇒ lexical; misplaced or missing tokens ⇒ syntax; type mismatch / undeclared name ⇒ semantic. S1 lexical, S2 fine, S3 semantic ⇒ (C).",
+      "shortcut": "S1 has one quote only: lexical. S2 has two quotes, and its `;` is inside: fine. S3 stores a string in an `int *`: semantic. That is C.\n\n- **Works when:** you count the quotes before anything else.\n- **Fails when:** a quote follows a backslash. In `\"ab\\\";` there are two quote signs, and the string is still open.",
       "pitfalls": [
         "Reading `/* Statement S1 */` in S1 as a comment — it is swallowed by the open string literal.",
         "Thinking `\"Hello;\"` in S2 is odd because of the `;` inside — characters inside quotes are just data.",
@@ -3351,7 +3351,7 @@
           "reason": "Left-recursive grammars such as $E \\to E+T \\mid T$ are SLR(1) but not LL(1), so LL(1) is not more powerful."
         }
       ],
-      "shortcut": "LL(1) ⇒ no backtracking, no left recursion, no common prefixes, and it is weaker than (not stronger than) the LR family on grammars like $E \\to E+T$. Only (C) survives.",
+      "shortcut": "One token decides, so there is no backtracking: A is out. Left recursion and common starts both make a clash, so B is out and **C** is true. `S → S a | b` is SLR(1) and not LL(1), so D is out.\n\n- **Works when:** the statement says what LL(1) **must** be.\n- **Fails when:** you turn it round. Left-factored grammars need not be LL(1): `S → S a | b` is left factored.",
       "pitfalls": [
         "Confusing \"must be left-recursive\" with \"must not be left-recursive\" — read (B) carefully.",
         "Assuming top-down parsers always backtrack: only general recursive descent does; LL(1) is deterministic.",
@@ -5292,7 +5292,7 @@
           "reason": "$g*k$ is computed in both B2 and B3 with $g, k$ untouched; nothing else is available on all paths."
         }
       ],
-      "shortcut": "For each expression in B4/B5 ask two questions: is it computed on *both* branches, and are its operands untouched afterwards? $g*k$: yes/yes. $b+i$: yes/no ($b$ changes in B3). $c+m$: no (missing in B2).",
+      "shortcut": "Two questions for each expression: on every path? operands untouched? $g*k$ is in B2 and in B3, and nobody writes g or k: redundant in B4. $b+i$: B3 writes b, so not in B4. $c+m$: B2 does not compute it, so not in B5. Hence B4 {g*k} and B5 {}, option (D).\n\n- **Works when:** you take one expression at a time and list the names each block writes.\n- **Fails when:** you read the text from top to bottom. B2 and B3 are two paths, not one after the other.",
       "pitfalls": [
         "Treating $c+m$ as available because B3 computes it: availability needs **all** paths (meet = intersection).",
         "Missing that $b = c+m$ in B3 kills $b+i$ from B1.",
@@ -6362,7 +6362,7 @@
           "reason": "$L_1 = \\{a^n b^n c^n\\}$ with $L_2 = \\varnothing$ satisfies the hypotheses but is not context-free."
         }
       ],
-      "shortcut": "Plug in $L_2 = \\varnothing$ immediately: any statement about $L_1$ (or $L_1 \\cup L_2 = L_1$) becomes \"every language is …\", which is false.",
+      "shortcut": "Put $L_2 = \\varnothing$. Both given facts hold for **every** $L_1$. So A, B and D would say something about all languages, and they are false. C is true because regular languages are context-free: **C**.\n\n- **Works when:** the extreme set makes every given fact true for free.\n- **Fails when:** the given fact is that $L_1 \\cup L_2$ is regular. With $\\varnothing$ this forces $L_1$ to be regular, and A wrongly looks true. Use $\\Sigma^*$ there.",
       "pitfalls": [
         "Arguing $L_1 = (L_1 \\cap L_2) \\cup (L_1 \\setminus L_2)$ is regular: $L_1 \\setminus L_2$ is unrestricted.",
         "Picking $L_1 = \\{a^nb^n\\}$ to refute D: it is context-free; a non-CFL such as $\\{a^nb^nc^n\\}$ is needed."
@@ -6442,7 +6442,7 @@
           "reason": "$2n_2 - n_1 \\ge 3$, so $n_1 \\le 2n_2$ holds (strictly)."
         }
       ],
-      "shortcut": "Shortest string: $A \\Rightarrow b\\,ab\\,abaa$, $B \\Rightarrow ab$, giving $s = aba\\,bababaa\\,ab\\,bababaa\\,bba$ with $n_1 = 12$, $n_2 = 10$: consistent with $n_2 < n_1 < 2n_2$; the invariants show it holds for all strings.",
+      "shortcut": "Weigh each rule without its variables. For #a − #b: S gives 0, the A rules give 1 and 1, B gives 0. So the sum is always above 0: B true, A false. For 2·#b − #a: 3, 0, 1, 1. Also above 0: D true, C false.\n\n- **Works when:** no rule has a weight below 0.\n- **Fails when:** one rule pulls the other way. Add `B → b`, and #a − #b can fall below 0. Then A is true.",
       "pitfalls": [
         "Testing one string and concluding \"for every\" statements: use per-production invariants instead.",
         "Forgetting that every $A$-derivation must end with $bBabaa$ (the only non-recursive alternative)."
@@ -6738,7 +6738,7 @@
           "reason": "Both SDDs call $\\mathit{put}$ once per id with the declared type, e.g. $(\\mathit{id}_1,\\mathit{int}), (\\mathit{id}_2,\\mathit{int})$."
         }
       ],
-      "shortcut": "An attribute of the production head is synthesized; an attribute of a body symbol is inherited. SDD1 has heads D and T computing values, so it cannot be \"only inherited\"; SDD2 never sets a body attribute, so it is S-attributed.",
+      "shortcut": "Test “only” first. In SDD1, `T.type = int` is synthesized, so “only inherited” is false: C is out. SDD2 gives values only to parents: B is true. Both make a type and one or more ids, and store each id with that type: A and D.\n\n- **Works when:** an option joins two claims: one false half is enough.\n- **Fails when:** you want to confirm A or D. That needs the languages and the calls themselves.",
       "pitfalls": [
         "Accepting (C) because SDD1 is the textbook L-attributed type-declaration example — the clause \"only inherited\" makes it false.",
         "Thinking the put side effect makes SDD2 non-S-attributed: side effects that read synthesized attributes of children are allowed.",

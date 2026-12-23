@@ -1,0 +1,7 @@
+{
+  "title": "Edit the machine, get the language",
+  "hint": "Double rings accept. Missing arrows go to the dead state.",
+  "scene": "edit",
+  "source": "abstar-ab",
+  "op": "prefix"
+}

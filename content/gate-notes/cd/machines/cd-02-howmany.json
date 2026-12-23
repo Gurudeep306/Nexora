@@ -1,0 +1,9 @@
+{
+  "kind": "compiler",
+  "view": "lexer/howmany",
+  "title": "Count them yourself",
+  "data": {
+    "line": "x = &y->next[2]; // go",
+    "clue": "A comment gives nothing. An arrow -> is one operator."
+  }
+}

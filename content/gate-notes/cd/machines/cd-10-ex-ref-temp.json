@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "An expression gets a cell without a name",
+  "data": {
+    "focus": "passing",
+    "passing": "reference",
+    "fixed": true,
+    "program": [
+      "void addone(x) {",
+      "  x = x + 1;",
+      "  print(x);",
+      "}",
+      "void main() {",
+      "  int a = 4;",
+      "  addone(a * 2);",
+      "  print(a);",
+      "}"
+    ]
+  }
+}

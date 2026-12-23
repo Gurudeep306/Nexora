@@ -1,0 +1,8 @@
+{
+  "kind": "decide",
+  "title": "All pairs of numbers in one list",
+  "hint": "Choose a pair and see when it gets its number.",
+  "scene": "pairs",
+  "a": 2,
+  "b": 1
+}

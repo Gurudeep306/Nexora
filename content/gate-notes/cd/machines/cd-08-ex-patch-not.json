@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/backpatch",
+ "title": "not writes nothing",
+ "hint": "Only the two lists change places.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "not (a < b or c < d)"
+  ],
+  "use": "alone"
+ }
+}

@@ -1,0 +1,596 @@
+[
+ {
+  "id": "nx-cd-09-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these must be placed on the heap?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A local array `buf[n]`, where `n` is a parameter"
+   },
+   {
+    "l": "B",
+    "t": "The nodes of a linked list that a procedure builds and returns"
+   },
+   {
+    "l": "C",
+    "t": "The parameter `n` of a recursive function"
+   },
+   {
+    "l": "D",
+    "t": "A string of any length, read by one procedure and used later by others"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: the size is known at the call, and the array dies with the call. The stack is enough.",
+   "B: the nodes must still be there after the procedure that made them has returned. Heap.",
+   "C: every call needs its own `n`, and each `n` dies with its call. Stack.",
+   "D: the length is not known early, so static memory cannot hold it, and it outlives the procedure that read it. Heap."
+  ],
+  "concept": "Ask whether the data can still be needed after its call has returned.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A size that is unknown at compile time rules out static memory only. The record can be made at the call, when `n` is known."
+   },
+   {
+    "answer": "C",
+    "why": "Recursion needs a stack of records, not a heap."
+   }
+  ],
+  "blocks": [
+   "trick-when-dies"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What does this program print?\n\n```c\nint f(n) {\n  static int c = 1;\n  int d = 1;\n  c += n;\n  d += n;\n  return c + d;\n}\nvoid main() {\n  print(f(2) + f(3));\n}\n```",
+  "answer": 16,
+  "solution": [
+   "`c` is static: one cell, set to 1 once, before the run. `d` is made again for each call and starts at 1.",
+   "`f(2)`: c = 3, d = 3, returns 6.",
+   "`f(3)`: c = 3 + 3 = 6, d = 4, returns 10.",
+   "6 + 10 = 16."
+  ],
+  "concept": "A static local keeps its value from one call to the next. An ordinary local starts again.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "This starts `c` at 1 again in the second call. The line `static int c = 1` works once for the whole run."
+   },
+   {
+    "answer": 18,
+    "why": "This keeps `d` as well. `d` lies in the record, and the record of the first call is gone."
+   }
+  ],
+  "blocks": [
+   "fig-areas",
+   "ex-global-array"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Consider a language in which every variable has a size that is known at compile time. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If it allows recursion, the locals cannot all be placed in static memory"
+   },
+   {
+    "l": "B",
+    "t": "If it allows nested procedures, the records must be on a heap"
+   },
+   {
+    "l": "C",
+    "t": "If it allows nested procedures but no recursion, static memory is enough"
+   },
+   {
+    "l": "D",
+    "t": "If it allows recursion, the records must be on a heap"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: two calls of one procedure can be open at the same time, and each needs its own locals. One fixed place is not enough.",
+   "B: a nested procedure finds the variables around it through access links into the stack. No heap.",
+   "C: without recursion there is never more than one record of a procedure, so each can have a fixed place, nested or not.",
+   "D: each record dies when its call returns, in reverse order of the calls. That is a stack."
+  ],
+  "concept": "Test each claim on the smallest program that uses only that feature.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Nesting needs access links or a display, and both work on a stack."
+   },
+   {
+    "answer": "D",
+    "why": "A heap would work too, but “needs” asks whether a stack is enough. It is."
+   }
+  ],
+  "blocks": [
+   "trick-one-program",
+   "ex-no-recursion"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-01-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`new` makes an object on the heap. Call the objects 1, 2 and 3 in the order in which they are made.\n\n```c\na = new\nb = new\nc = new\na.next = c\nc.next = a\nb.next = a\nb = null\na = null\n```\n\nWhich objects are garbage at the end?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Object 1"
+   },
+   {
+    "l": "B",
+    "t": "Object 2"
+   },
+   {
+    "l": "C",
+    "t": "Object 3"
+   },
+   {
+    "l": "D",
+    "t": "None of them"
+   }
+  ],
+  "answer": [
+   "B"
+  ],
+  "solution": [
+   "The only variable that still leads to an object is `c`, and it leads to 3.",
+   "From 3 the arrow leads to 1, and from 1 back to 3. Both are in use.",
+   "2 has an arrow to 1, but nothing leads to 2 since `b = null`. So 2 is garbage."
+  ],
+  "concept": "Start at the variables and follow the arrows. What you never meet is garbage.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "No variable leads to 1 directly, but `c` leads to 3 and 3 leads to 1."
+   },
+   {
+    "answer": "D",
+    "why": "Object 2 still has an arrow going out. That does not keep it alive; only an arrow coming in from something in use would."
+   }
+  ],
+  "blocks": [
+   "trick-reachable",
+   "ex-gc-half"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`new` makes an object on the heap.\n\n```c\na = new\nb = new\nc = new\na.next = b\nb.next = c\nc.next = b\nb = null\nc = null\na = null\n```\n\nThe memory is managed by reference counting alone. How many objects that can no longer be reached stay in memory for ever?",
+  "answer": 2,
+  "solution": [
+   "Before the last line the counts are 1 for the first object, 2 for the second (from the first and from the third) and 1 for the third.",
+   "`a = null` brings the first to 0. It is freed and its arrow goes, so the count of the second falls to 1.",
+   "The second and the third lead to each other. Both counts are 1, no variable reaches them, and counting never frees them: 2 objects."
+  ],
+  "concept": "Reference counting never frees a cycle.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The first object is not part of the cycle. Its count falls to 0 and it is freed."
+   },
+   {
+    "answer": 0,
+    "why": "Mark and sweep would free all three. Counting looks only at the counts, and in a cycle they stay above 0."
+   }
+  ],
+  "blocks": [
+   "trick-reachable",
+   "fig-gc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In which order do the calls **return**?\n\n```c\nvoid r() { }\nvoid q() { r(); }\nvoid p() {\n  q();\n  r();\n}\nvoid main() {\n  p();\n  r();\n}\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "r, q, r, p, r, main"
+   },
+   {
+    "l": "B",
+    "t": "main, p, q, r, r, r"
+   },
+   {
+    "l": "C",
+    "t": "r, q, r, r, p, main"
+   },
+   {
+    "l": "D",
+    "t": "r, r, q, p, r, main"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Tree: main has the children p and r. p has the children q and r. q has the child r.",
+   "Returns are postorder, each node after its children: r (of q), q, r (of p), p, r (of main), main."
+  ],
+  "concept": "Returns are the postorder of the activation tree.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This is the order of the calls: preorder."
+   },
+   {
+    "answer": "C",
+    "why": "`p` returns before `main` calls its own `r`."
+   }
+  ],
+  "blocks": [
+   "fig-tree",
+   "ex-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many times is `g` called when this program runs?\n\n```c\nint g(n) {\n  if (n <= 0) return 0;\n  return g(n - 1) + g(n - 3);\n}\nvoid main() {\n  print(g(5));\n}\n```",
+  "answer": 17,
+  "solution": [
+   "Let C(n) be the number of calls caused by `g(n)`, itself included. For n ≤ 0 it is 1.",
+   "For n > 0: C(n) = 1 + C(n − 1) + C(n − 3).",
+   "C(1) = 1 + 1 + 1 = 3, C(2) = 1 + 3 + 1 = 5, C(3) = 1 + 5 + 1 = 7.",
+   "C(4) = 1 + 7 + C(1) = 11, and C(5) = 1 + 11 + C(2) = 17."
+  ],
+  "concept": "Write the number of calls the way the function is written.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "The first call, `g(5)` itself, counts too."
+   },
+   {
+    "answer": 18,
+    "why": "This counts `main` as well. The question asks only for calls of `g`."
+   }
+  ],
+  "blocks": [
+   "trick-count-calls",
+   "ex-tree-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "```c\nint f(n) {\n  if (n < 2) return n;\n  return f(n - 1) + f(n - 2);\n}\nvoid main() {\n  print(f(4));\n}\n```\n\nOperands are worked out from the first to the last. Which records are on the stack, oldest first, while `f(0)` runs for the **second** time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "main, f(4), f(3), f(2), f(0)"
+   },
+   {
+    "l": "B",
+    "t": "main, f(4), f(2), f(0)"
+   },
+   {
+    "l": "C",
+    "t": "main, f(4), f(2), f(1), f(0)"
+   },
+   {
+    "l": "D",
+    "t": "main, f(2), f(0)"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`f(0)` is called by `f(2)`, and `f(2)` runs twice: first inside `f(3)`, then directly under `f(4)`.",
+   "The second `f(0)` belongs to the second `f(2)`. By then `f(3)` has returned.",
+   "Path from the root: main, f(4), f(2), f(0)."
+  ],
+  "concept": "The stack is the path in the tree from main to the running call.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is the stack at the **first** `f(0)`."
+   },
+   {
+    "answer": "C",
+    "why": "`f(1)` returned before `f(0)` was called. It is a brother, not an ancestor."
+   }
+  ],
+  "blocks": [
+   "trick-path",
+   "fig-tree-stack"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the largest number of activation records on the stack at one time, with the record of `main`? Division drops the fraction.\n\n```c\nvoid h(n) {\n  if (n > 1) {\n    h(n / 2);\n    h(n - 2);\n  }\n}\nvoid main() {\n  h(9);\n}\n```",
+  "answer": 6,
+  "solution": [
+   "The stack holds one path of the tree, so look for the longest path.",
+   "n − 2 falls more slowly than n / 2: h(9), h(7), h(5), h(3), h(1) is the longest chain, 5 records.",
+   "With `main`: 6."
+  ],
+  "concept": "Follow the argument that shrinks most slowly.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The record of `main` is on the stack too."
+   },
+   {
+    "answer": 4,
+    "why": "This follows n / 2: h(9), h(4), h(2), h(1). The other call goes deeper."
+   }
+  ],
+  "blocks": [
+   "trick-path",
+   "ex-stack"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-02-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements hold for every program that ends normally?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The number of records on the stack is never larger than the number of nodes of the activation tree"
+   },
+   {
+    "l": "B",
+    "t": "If a call x returned before a call y started, neither is an ancestor of the other"
+   },
+   {
+    "l": "C",
+    "t": "The call that starts last is the call that returns last"
+   },
+   {
+    "l": "D",
+    "t": "Two records of one procedure on the stack at the same time mean direct or indirect recursion"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: the stack is one path of the tree, so it can never hold more records than the tree has nodes.",
+   "B: an ancestor returns after everything below it. A call that has already returned cannot be above a later one, and the later one cannot be above it either.",
+   "C: the last call to **start** is a leaf at the end of the tree. The last to **return** is always main.",
+   "D: a second record of the same procedure on one path means that it was called before it had returned, directly or through others."
+  ],
+  "concept": "Translate each sentence into ancestors, preorder and postorder.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Take main calling only `f`: `f` starts last, but main returns last."
+   }
+  ],
+  "blocks": [
+   "trick-path",
+   "ex-tree-orders"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "```c\nvoid main() {\n  void a(n) {\n    void b() {\n      c();\n    }\n    if (n > 0) b();\n  }\n  void c() {\n    a(0);\n  }\n  a(1);\n}\n```\n\nThe calls are main → a → b → c → a. Where do the links of the **last** record lead?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Control link: c. Access link: main"
+   },
+   {
+    "l": "B",
+    "t": "Control link: c. Access link: c"
+   },
+   {
+    "l": "C",
+    "t": "Control link: main. Access link: c"
+   },
+   {
+    "l": "D",
+    "t": "Control link: c. Access link: the first a"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Control link: to the caller, and `c` made the call.",
+   "Access link: `a` is written inside `main`, so to the record of `main`.",
+   "The older record of `a` plays no part."
+  ],
+  "concept": "Control link from the calls, access link from the text.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The access link asks where `a` is written, not who called it."
+   },
+   {
+    "answer": "C",
+    "why": "These are swapped: `main` did not make this call."
+   },
+   {
+    "answer": "D",
+    "why": "The access link never leads to an older copy of the same procedure, unless it is written inside itself, and that is impossible."
+   }
+  ],
+  "blocks": [
+   "trick-indent",
+   "ex-links"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A procedure at nesting level 5 calls a procedure at nesting level 2. How many access links are followed, starting from the caller's record, to find the record that the new access link leads to?",
+  "answer": 4,
+  "solution": [
+   "The called procedure is written inside a procedure of level 1, so the new link must lead to a record of level 1.",
+   "Each access link goes out by one level: 5 → 4 → 3 → 2 → 1.",
+   "That is 5 − 2 + 1 = 4 links."
+  ],
+  "concept": "The caller follows m − k + 1 links.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the count for reaching a **variable** of level 2. The new access link leads one level further out."
+   }
+  ],
+  "blocks": [
+   "trick-hops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Procedures are never passed as arguments. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A language without nested procedures needs no access links"
+   },
+   {
+    "l": "B",
+    "t": "The access link and the control link of a record never lead to the same record"
+   },
+   {
+    "l": "C",
+    "t": "If a procedure calls itself directly, both records have access links to the same record"
+   },
+   {
+    "l": "D",
+    "t": "The access link always leads to the record directly below"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: without nesting, a name is a local or a global. Neither needs a link.",
+   "B: when a procedure calls one that is written directly inside it, both links lead to the caller.",
+   "C: every copy is written in the same place, and between the two calls no new record of the surrounding procedure has come.",
+   "D: that is the control link. The access link can skip many records."
+  ],
+  "concept": "The access link depends on the text, the control link on the calls.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`main` calls a procedure written in `main`: both links lead to `main`."
+   },
+   {
+    "answer": "D",
+    "why": "A procedure called by its brother has an access link that skips the brother."
+   }
+  ],
+  "blocks": [
+   "trick-indent",
+   "ex-links-recursive"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```c\nvoid main() {\n  void a() {\n    void b() { }\n    void c() {\n      void d() { }\n      d();\n    }\n    c();\n    b();\n  }\n  void e() {\n    void f() { }\n    f();\n    a();\n  }\n  e();\n}\n```\n\n`main` has level 1. How many entries does the display need?",
+  "answer": 4,
+  "solution": [
+   "Write the level beside each procedure: main 1, a 2, b 3, c 3, d 4, e 2, f 3.",
+   "The largest level is 4, so `d[1]` to `d[4]`."
+  ],
+  "concept": "The size of the display is the deepest nesting in the text.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This is the largest number of records on the stack: main, e, a, c, d. The display does not hold `e` any more when `a` runs."
+   },
+   {
+    "answer": 7,
+    "why": "This is the number of procedures. Procedures of the same level share an entry."
+   }
+  ],
+  "blocks": [
+   "trick-display-size"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-09-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`q` is written inside `p`, and `p` is written inside `main` (level 1). The calls are\n\nmain → p → q → p → q\n\nwith no returns so far. Call the records main, p1, q1, p2, q2. What does `d[2]` hold, and which old value has the record of q2 saved?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`d[2]` = p1, saved: q1"
+   },
+   {
+    "l": "B",
+    "t": "`d[2]` = p2, saved: p1"
+   },
+   {
+    "l": "C",
+    "t": "`d[2]` = p2, saved: q1"
+   },
+   {
+    "l": "D",
+    "t": "`d[2]` = q1, saved: p2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "p1 sets `d[2]`, q1 sets `d[3]`.",
+   "p2 saves p1 and sets `d[2]` = p2.",
+   "q2 has level 3. It saves the old `d[3]`, which is q1, and sets `d[3]` = q2."
+  ],
+  "concept": "A new record saves the entry of its own level, and only that one.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`d[2]` was replaced when p2 was called."
+   },
+   {
+    "answer": "B",
+    "why": "q2 has level 3, so it saves `d[3]`, not `d[2]`."
+   }
+  ],
+  "blocks": [
+   "fig-display",
+   "trick-display-chain"
+  ],
+  "source": "nexora"
+ }
+]

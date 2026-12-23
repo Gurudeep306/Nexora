@@ -1,0 +1,5 @@
+{
+  "title": "Choose once, and the other symbol is gone",
+  "kind": "miss",
+  "expr": "a*+b*"
+}

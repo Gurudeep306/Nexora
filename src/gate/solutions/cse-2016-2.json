@@ -64,12 +64,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the underlined phrase",
-          "body": "To **cope with** the difficult, seamer-friendly wickets = to *manage / endure* those hard conditions."
+          "title": "Meaning in the sentence",
+          "body": "To *cope with* difficult wickets is to manage in spite of them."
         },
         {
-          "title": "Match the phrasal verb",
-          "body": "**Put up with** means to tolerate or endure something unpleasant, which is the same sense. The answer is **A**."
+          "title": "Test the options",
+          "body": "*Put up with* means to bear something unpleasant: closest. *Put down to* means to give as the reason. *Put in with* and *put up against* do not fit this sense."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -111,12 +115,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of each word",
-          "body": "| Word | Meaning |\n|---|---|\n| mock | make fun of |\n| deride | ridicule, treat with contempt |\n| praise | express approval or admiration |\n| jeer | shout mocking remarks |"
+          "title": "Meaning of the words",
+          "body": "*Mock*, *deride* and *jeer* all mean to laugh at somebody in an unkind way."
         },
         {
-          "title": "Pick the odd one",
-          "body": "mock, deride and jeer all express scorn; **praise** expresses approval. The answer is **C**."
+          "title": "The odd one",
+          "body": "*Praise* means to say something good about somebody."
+        },
+        {
+          "title": "Answer",
+          "body": "praise: option (C)."
         }
       ],
       "answer": {
@@ -158,12 +166,16 @@
       ],
       "steps": [
         {
-          "title": "Jumps between letters",
-          "body": "| Option | Letters (positions) | Jumps |\n|---|---|---|\n| A | C A D B E (3, 1, 4, 2, 5) | −2, +3, −2, +3 |\n| B | J H K I L (10, 8, 11, 9, 12) | −2, +3, −2, +3 |\n| C | X V Y W Z (24, 22, 25, 23, 26) | −2, +3, −2, +3 |\n| D | O N P M Q (15, 14, 16, 13, 17) | −1, +2, −3, +4 |"
+          "title": "Turn letters into numbers",
+          "body": "Use A = 1, B = 2, and so on. For example, CADBE is 3, 1, 4, 2, 5. Then look at how far each letter is from the one before it."
         },
         {
-          "title": "Odd one",
-          "body": "A, B and C all follow $-2, +3, -2, +3$; **ONPMQ** follows $-1, +2, -3, +4$. The answer is **D**."
+          "title": "Look at the steps between the letters",
+          "body": "- CADBE: $-2, +3, -2, +3$\n- JHKIL: $-2, +3, -2, +3$\n- XVYWZ: $-2, +3, -2, +3$\n- ONPMQ: $-1, +2, -3, +4$"
+        },
+        {
+          "title": "Answer",
+          "body": "Only the last one has a different pattern: option (D)."
         }
       ],
       "answer": {
@@ -206,12 +218,20 @@
       ],
       "steps": [
         {
-          "title": "Simplify the denominator",
-          "body": "$$\\alpha^{-n}+\\beta^{-n} = \\frac{1}{\\alpha^n}+\\frac{1}{\\beta^n} = \\frac{\\beta^n+\\alpha^n}{\\alpha^n\\beta^n} = \\frac{\\alpha^n+\\beta^n}{(\\alpha\\beta)^n}$$"
+          "title": "Work on the bottom",
+          "body": "$\\alpha^{-n} + \\beta^{-n} = \\dfrac{1}{\\alpha^n} + \\dfrac{1}{\\beta^n} = \\dfrac{\\alpha^n + \\beta^n}{(\\alpha\\beta)^n}$."
         },
         {
           "title": "Divide",
-          "body": "$$\\frac{\\alpha^n+\\beta^n}{\\alpha^{-n}+\\beta^{-n}} = (\\alpha^n+\\beta^n)\\cdot\\frac{(\\alpha\\beta)^n}{\\alpha^n+\\beta^n} = (\\alpha\\beta)^n = 4^n$$\nThe answer is **B**."
+          "body": "The sum $\\alpha^n + \\beta^n$ is above and below and cancels. What is left is $(\\alpha\\beta)^n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$4^n$, option (B)."
+        },
+        {
+          "title": "Check",
+          "body": "$\\alpha = \\beta = 2$, $n = 1$: $\\frac{4}{1} = 4$."
         }
       ],
       "answer": {
@@ -355,12 +375,20 @@
       ],
       "steps": [
         {
-          "title": "What the premise says",
-          "body": "*All hill-stations have a lake* means every hill-station has **at least one** lake. It sets no upper limit."
+          "title": "What the sentence says",
+          "body": "Every hill-station has a lake, so **at least one**. It does not say \"exactly one\"."
         },
         {
-          "title": "Check (i) and (ii)",
-          "body": "- (i) Ooty having two lakes is consistent with being a hill-station (two ≥ one), so 'Ooty is not a hill-station' does not follow.\n- (ii) 'No hill-station can have more than one lake' would need an upper limit the premise never states.\n\nNeither follows: answer **D**."
+          "title": "(i)",
+          "body": "Two lakes are allowed. So Ooty may be a hill-station. It does not follow."
+        },
+        {
+          "title": "(ii)",
+          "body": "An upper limit is never mentioned. It does not follow."
+        },
+        {
+          "title": "Answer",
+          "body": "Neither: option (D)."
         }
       ],
       "answer": {
@@ -405,12 +433,16 @@
       ],
       "steps": [
         {
-          "title": "Count the grid lines",
-          "body": "2 rows → $2+1 = 3$ horizontal lines; 4 columns → $4+1 = 5$ vertical lines."
+          "title": "What fixes a rectangle",
+          "body": "Every rectangle in the grid is made by choosing two horizontal lines and two vertical lines."
+        },
+        {
+          "title": "Count the lines",
+          "body": "$2$ rows have $3$ horizontal lines and $4$ columns have $5$ vertical lines."
         },
         {
           "title": "Choose two of each",
-          "body": "$$\\binom{3}{2}\\times\\binom{5}{2} = 3 \\times 10 = 30$$\nThe answer is **C**."
+          "body": "$\\binom32 \\times \\binom52 = 3 \\times 10 = 30$, option (C)."
         }
       ],
       "answer": {
@@ -453,12 +485,20 @@
       ],
       "steps": [
         {
-          "title": "Read the graph",
-          "body": "The line rises from $(-3,-2)$ to the peak $(1, 2)$ (slope $\\frac{2-(-2)}{1-(-3)} = 1$), then falls to $(3, 0)$ (slope $\\frac{0-2}{3-1} = -1$). An inverted V with vertex $(h,k) = (1,2)$ and slopes $\\pm1$ is $k - |x-h|$."
+          "title": "Shape",
+          "body": "The graph rises and then falls: a roof. So the absolute value has a minus sign, and (B) and (D) are out."
         },
         {
-          "title": "Check option C at plotted points",
-          "body": "$f(x) = 2-|x-1|$: $f(1) = 2$, $f(3) = 2-2 = 0$, $f(-1) = 2-2 = 0$, $f(0) = 2-1 = 1$, $f(-3) = 2-4 = -2$. All match the graph, so the answer is **C**."
+          "title": "Peak",
+          "body": "It is at $x = 1$ with the height $2$. (A) has the height $1$ there, (C) has $2$."
+        },
+        {
+          "title": "Check",
+          "body": "(C) at $x = 3$: $2 - 2 = 0$. At $x = -3$: $2 - 4 = -2$. Both fit the graph."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -654,12 +694,16 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Four Colour Theorem: the vertices of any planar graph can be properly coloured with **4** colours."
+          "title": "Always enough",
+          "body": "The four colour theorem says that every planar graph can be coloured with $4$ colours."
         },
         {
-          "title": "Fewer colours do not always suffice",
-          "body": "$K_4$ is planar (draw one vertex inside a triangle) and its 4 vertices are mutually adjacent, so it needs 4 colours. Hence 3 colours are not sufficient for every planar graph; the minimum is **4**."
+          "title": "Is 3 enough?",
+          "body": "No. Draw a triangle, put a fourth vertex inside and join it to all three corners. All four vertices are neighbours of each other, so $4$ colours are needed. This graph ($K_4$) is planar."
+        },
+        {
+          "title": "Answer",
+          "body": "$4$."
         }
       ],
       "answer": {
@@ -732,12 +776,16 @@
       ],
       "steps": [
         {
-          "title": "Set up",
-          "body": "Let $L$ = 'lasts more than 100 hours'. Equal stock means $P(T_1) = P(T_2) = 0.5$; $P(L \\mid T_1) = 0.7$, $P(L \\mid T_2) = 0.4$."
+          "title": "Two ways to choose a bulb",
+          "body": "The shop has equally many of both types, so each type has probability $0.5$."
         },
         {
-          "title": "Total probability",
-          "body": "$$P(L) = P(L\\mid T_1)P(T_1) + P(L\\mid T_2)P(T_2) = 0.7 \\times 0.5 + 0.4 \\times 0.5 = 0.35 + 0.20 = 0.55$$"
+          "title": "Long life in each case",
+          "body": "Type 1: $0.5 \\times 0.7 = 0.35$. Type 2: $0.5 \\times 0.4 = 0.20$."
+        },
+        {
+          "title": "Add",
+          "body": "$0.35 + 0.20 = 0.55$. It lies halfway between $0.4$ and $0.7$, as it should."
         }
       ],
       "answer": {
@@ -755,12 +803,16 @@
       ],
       "steps": [
         {
-          "title": "det A",
-          "body": "$\\det A = 1 \\times 2 \\times 4 = 8$."
+          "title": "Determinant of A",
+          "body": "It is the product of the eigenvalues: $\\det A = 1 \\times 2 \\times 4 = 8$."
         },
         {
-          "title": "det of (A⁻¹)ᵀ",
-          "body": "$\\det\\big((A^{-1})^T\\big) = \\det(A^{-1}) = \\frac{1}{\\det A} = \\frac{1}{8} = 0.125$."
+          "title": "Invert",
+          "body": "$\\det(A^{-1}) = \\frac{1}{\\det A} = \\frac{1}{8}$, because $\\det A \\cdot \\det A^{-1} = \\det I = 1$."
+        },
+        {
+          "title": "Transpose",
+          "body": "Transposing does not change a determinant. So $\\det\\big((A^{-1})^T\\big) = \\frac{1}{8} = 0.125$."
         }
       ],
       "answer": {
@@ -902,11 +954,15 @@
       ],
       "steps": [
         {
-          "title": "Opcode and register fields",
-          "body": "Opcode: $\\lceil \\log_2 40 \\rceil = 6$ bits ($2^5 = 32 < 40 \\le 64 = 2^6$).\nRegister: $\\lceil \\log_2 24 \\rceil = 5$ bits ($16 < 24 \\le 32$); two operands → $2 \\times 5 = 10$ bits."
+          "title": "Opcode",
+          "body": "$40$ instructions need $6$ bits, because $2^5 = 32$ is too few and $2^6 = 64$ is enough."
         },
         {
-          "title": "Immediate field",
+          "title": "Registers",
+          "body": "$24$ registers need $5$ bits ($2^4 = 16 < 24 \\le 32$). Two operands use $10$ bits."
+        },
+        {
+          "title": "Immediate",
           "body": "$32 - 6 - 10 = 16$ bits."
         }
       ],
@@ -925,12 +981,16 @@
       ],
       "steps": [
         {
-          "title": "Nodes visited before level 4",
-          "body": "Levels 0–3 hold at most $1 + 2 + 4 + 8 = 15$ nodes, all visited before any depth-4 node."
+          "title": "What comes before t",
+          "body": "BFS visits all vertices at distances $0, 1, 2, 3$ before any vertex at distance $4$."
         },
         {
-          "title": "Position within level 4",
-          "body": "Level 4 holds at most $2^4 = 16$ nodes; if $t$ is the last of them, $n = 15 + 16 = 31$."
+          "title": "Make these levels full",
+          "body": "A binary tree has at most $1 + 2 + 4 + 8 = 15$ vertices there."
+        },
+        {
+          "title": "Make t the last on its level",
+          "body": "The level at distance $4$ has at most $16$ vertices, and $t$ may be the last one: $15 + 16 = 31$."
         }
       ],
       "answer": {
@@ -951,12 +1011,16 @@
       ],
       "steps": [
         {
-          "title": "Inside f(&i, j)",
-          "body": "`p = &i`, `m = 10` (copy of `j`).\n- `m = m + 5` → `m = 15` (only the local copy changes).\n- `*p = *p + m` → `i = 5 + 15 = 20`."
+          "title": "What the call passes",
+          "body": "`p` gets the address of `i`, so `f` can change `i`. `m` gets a copy of the value of `j`, so `j` cannot change."
+        },
+        {
+          "title": "Inside f",
+          "body": "`m = 10 + 5 = 15`. Then `*p = *p + m` makes `i = 5 + 15 = 20`."
         },
         {
           "title": "Back in main",
-          "body": "`i = 20`, `j = 10` (unchanged), so `printf` prints $20 + 10 = 30$."
+          "body": "`i = 20` and `j = 10`, so it prints $20 + 10 = 30$."
         }
       ],
       "answer": {
@@ -1037,12 +1101,20 @@
       ],
       "steps": [
         {
-          "title": "The recurrence",
-          "body": "$d^{(k)}_{ij}=\\min\\left(d^{(k-1)}_{ij},\\ d^{(k-1)}_{ik}+d^{(k-1)}_{kj}\\right)$: the best path using intermediates $\\{1,\\dots,k\\}$ is built from best paths using $\\{1,\\dots,k-1\\}$."
+          "title": "The idea",
+          "body": "Allow one more vertex as a stop in each round: $d_{ij} = \\min(d_{ij},\\ d_{ik} + d_{kj})$."
         },
         {
-          "title": "Classify it",
-          "body": "Subproblem answers are stored and reused $\\Theta(n)$ times each, filled bottom-up in $\\Theta(n^3)$ — this is **dynamic programming**, option **(C)**."
+          "title": "What this is",
+          "body": "The best results for fewer stops are stored and used to build the next ones. That is dynamic programming."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "Compare",
+          "body": "Dijkstra is greedy, and merge sort is divide and conquer."
         }
       ],
       "answer": {
@@ -1086,12 +1158,16 @@
       "given": "| Operation | Count | Cost each | Total |\n|---|---|---|---|\n| delete (pointer given) | $\\Theta(N)$ | $O(1)$ | $O(N)$ |\n| insert | $O(\\log N)$ | $O(N)$ | $O(N\\log N)$ |\n| find | $O(\\log N)$ | $O(N)$ | $O(N\\log N)$ |\n| decrease-key (pointer given) | $\\Theta(N)$ | $O(N)$ | $O(N^2)$ |",
       "steps": [
         {
-          "title": "Per-operation cost",
-          "body": "- **delete** with a pointer: relink prev/next, $O(1)$.\n- **insert** into a sorted list: walk to the position, $O(N)$ (no binary search on a list).\n- **find**: linear scan, $O(N)$.\n- **decrease-key** with a pointer: the key shrinks, so the node may have to move left past up to $N$ nodes to keep the list sorted, $O(N)$."
+          "title": "Cost of each operation",
+          "body": "- delete with a pointer: $O(1)$\n- insert: look for the place, $O(N)$\n- find: go through the list, $O(N)$\n- decrease-key: the smaller key may have to move far to the left, $O(N)$"
         },
         {
-          "title": "Add up",
-          "body": "$$O(N)\\cdot 1+O(\\log N)\\cdot O(N)+O(\\log N)\\cdot O(N)+\\Theta(N)\\cdot O(N)=O(N)+O(N\\log N)+O(N^2)=O(N^2).$$ Option **(C)**."
+          "title": "Multiply by the number",
+          "body": "- delete: $N \\cdot 1 = N$\n- insert and find: $\\log N \\cdot N$ each\n- decrease-key: $N \\cdot N = N^2$"
+        },
+        {
+          "title": "Answer",
+          "body": "The largest counts: $O(N^2)$, option (C). A binary search does not help, because in a list we cannot jump to the middle."
         }
       ],
       "answer": {
@@ -1137,12 +1213,20 @@
       ],
       "steps": [
         {
-          "title": "Simplify",
-          "body": "$(0+1)^*(0+1)(0+1)^*$ requires one symbol in the middle with anything around it, so it is $(0+1)^+$: all **non-empty** strings over $\\{0,1\\}$."
+          "title": "Read the expression",
+          "body": "Something, then **one letter**, then something. So: every word with at least one letter."
         },
         {
-          "title": "Build and minimise the DFA",
-          "body": "State $q_0$ (start, non-accepting, \"nothing read\") goes to $q_1$ on 0 or 1; $q_1$ (accepting) loops on 0,1. $\\varepsilon$ is rejected and every other string accepted, so $q_0\\not\\equiv q_1$ — they cannot merge, and one state cannot do it. Minimum = **2**."
+          "title": "How many states?",
+          "body": "One for \"nothing read yet\" (does not accept) and one for \"something read\" (accepts and stays)."
+        },
+        {
+          "title": "Can it be one state?",
+          "body": "No. A single state would accept either everything or nothing."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$."
         }
       ],
       "answer": {
@@ -1150,6 +1234,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "Count the factors without a star: one $(0+1)$. So the language is “length at least 1”: $1 + 1 = 2$ states.\n\n- **Works when:** **every** factor is the whole alphabet, with or without a star.\n- **Fails when:** a factor is a single symbol. $(0+1)^*1(0+1)$ has two factors without a star, but it asks for the second symbol from the end: 4 states, not 3.",
       "pitfalls": [
         "Counting the three factors of the expression as three states.",
         "Forgetting that the language excludes $\\varepsilon$, so the start state cannot accept."
@@ -1165,12 +1250,20 @@
       ],
       "steps": [
         {
-          "title": "Identify the languages",
-          "body": "$S_1\\to aS_1b\\mid\\varepsilon$ gives $L_1=\\{a^nb^n: n\\ge 0\\}$. $S_2\\to abS_2\\mid\\varepsilon$ gives $L_2=\\{(ab)^n: n\\ge0\\}=(ab)^*$."
+          "title": "Language L1",
+          "body": "Each step puts one $a$ in front and one $b$ behind: $a^n b^n$. An automaton would have to count. Not regular, so $P$ is false."
         },
         {
-          "title": "Decide regularity",
-          "body": "$L_1$: pump $a^pb^p$ — any $y$ inside the first $p$ symbols is all $a$'s, so $xy^2z$ has more $a$'s than $b$'s. Not regular, **P false**. $L_2=(ab)^*$ is a regular expression (also a right-linear grammar), **Q true**. Option **(C)**."
+          "title": "Language L2",
+          "body": "Each step puts an $ab$ in front: $(ab)^*$. This is a regular expression, so $Q$ is true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "What makes the difference",
+          "body": "In $L_1$ the variable stands in the **middle**, in $L_2$ at the end."
         }
       ],
       "answer": {
@@ -1202,6 +1295,7 @@
           "reason": "$L_2=(ab)^*$ is regular; the grammar is right-linear."
         }
       ],
+      "shortcut": "Look behind the variable. In $S_1 \\to aS_1b$ a b piles up for each a, and must match it: not regular. In $S_2 \\to abS_2$ nothing stands behind: $(ab)^*$, regular. So C.\n\n- **Works when:** the symbols in front and behind are different.\n- **Fails when:** they are equal. $S \\to aSa \\mid \\varepsilon$ also piles up symbols, but it makes $(aa)^*$, which is regular.",
       "verification": "$S_2\\to abS_2$ is right-linear, which always generates a regular language."
     },
     "cse-2016-2-cs-18": {
@@ -1254,6 +1348,7 @@
           "reason": "Exactly I, II and III hold."
         }
       ],
+      "shortcut": "Take the larger class and doubt it only at a danger. IV puts a bar over a CFL and still claims context-free: false. I and II have a bar over a recursive language, or climb to recursive: true. III is regular ∩ CFL: true. So D.\n\n- **Works when:** you replace a barred CFL by “recursive” first.\n- **Fails when:** $L_2$ is a **deterministic** CFL. Its bar is safe, and IV would be true.",
       "pitfalls": [
         "Confusing \"complement of a CFL is not always CFL\" with \"not decidable\" — it is always recursive."
       ],
@@ -1266,12 +1361,24 @@
       ],
       "steps": [
         {
-          "title": "Front-end phases",
-          "body": "- **Lexical analysis** — tokens are specified by **regular expressions** (iii).\n- **Top-down parsing** — traces a **leftmost derivation** (i)."
+          "title": "Lexical analysis",
+          "body": "Tokens are described by regular expressions: P–iii."
         },
         {
-          "title": "Later phases and the option",
-          "body": "- **Semantic analysis** — performs **type checking** (ii).\n- **Runtime environment** — manages **activation records** (iv).\n\nP–iii, Q–i, R–ii, S–iv → option **(B)**."
+          "title": "Top down parsing",
+          "body": "It follows a leftmost derivation: Q–i."
+        },
+        {
+          "title": "Semantic analysis",
+          "body": "It checks the types: R–ii."
+        },
+        {
+          "title": "Runtime environment",
+          "body": "It manages the activation records of the calls: S–iv."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1303,7 +1410,8 @@
           "reason": "Lexical analysis is not about activation records; runtime environments are not regular expressions."
         }
       ],
-      "verification": "Only (B) has Q–i and R–ii together with P–iii."
+      "verification": "Only (B) has Q–i and R–ii together with P–iii.",
+      "shortcut": "Runtime environments go with activation records, S–iv. That leaves B and C. Lexical analysis goes with regular expressions, P–iii: B.\n\n- **Works when:** two sure pairs name a single option.\n- **Fails when:** the item is bottom-up parsing. It goes with the **rightmost** derivation in reverse, not with the leftmost one."
     },
     "cse-2016-2-cs-20": {
       "approach": "Increasing frames can increase faults (Belady’s anomaly) only for algorithms that are not stack algorithms; FIFO is the classic one.",
@@ -1313,12 +1421,20 @@
       ],
       "steps": [
         {
-          "title": "Stack algorithms are safe",
-          "body": "LRU and OPT are **stack algorithms**: the set of pages held with $k$ frames is always a subset of those held with $k+1$ frames, so faults can never rise with more frames."
+          "title": "What is asked",
+          "body": "A method that can get **worse** with more memory. This is called Belady's anomaly."
         },
         {
-          "title": "FIFO shows the anomaly",
-          "body": "On $1,2,3,4,1,2,5,1,2,3,4,5$ FIFO gives **9** faults with 3 frames but **10** with 4 frames. Option **(D)**."
+          "title": "LRU and OPT",
+          "body": "With $k + 1$ frames they always hold all the pages that they would hold with $k$ frames. So more frames never give more faults."
+        },
+        {
+          "title": "FIFO",
+          "body": "It looks only at the time of loading. For $1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5$ it has $9$ faults with $3$ frames and $10$ with $4$."
+        },
+        {
+          "title": "Answer",
+          "body": "FIFO: option (D)."
         }
       ],
       "answer": {
@@ -1359,12 +1475,16 @@
       ],
       "steps": [
         {
-          "title": "How the height changes",
-          "body": "Insertions split full nodes and push a key **up**; only when the root splits is a new root created, deepening every leaf by one together. Deletions merge nodes and remove a level only at the root."
+          "title": "What balanced means",
+          "body": "Every leaf is equally far from the root."
         },
         {
-          "title": "Conclusion",
-          "body": "Height changes only at the root, hence all root-to-leaf paths have **equal** length → option **(A)**."
+          "title": "Why it stays so",
+          "body": "When a node is full, it is split and a key goes **up**. The tree gets higher only when the root is split, and then all leaves get one level deeper together."
+        },
+        {
+          "title": "Answer",
+          "body": "All paths from the root to the leaves have equal length: option (A). (B) describes trees like AVL, where the heights may differ a little."
         }
       ],
       "answer": {
@@ -1407,12 +1527,16 @@
       ],
       "steps": [
         {
-          "title": "What the edges mean",
-          "body": "A conflict edge $T_i\\to T_j$ says some operation of $T_i$ conflicts with and comes before one of $T_j$, so $T_i$ must come first in any equivalent serial order."
+          "title": "What an edge says",
+          "body": "$T_i \\to T_j$: something in $T_i$ came before a conflicting action in $T_j$. So $T_i$ must come first in the serial schedule."
         },
         {
-          "title": "Order the vertices",
-          "body": "$S$ serializable ⇒ graph is acyclic ⇒ a topological order exists and puts every $T_i$ before each $T_j$ it points to. Option **(A)**."
+          "title": "Which order respects all edges?",
+          "body": "A topological order. It exists because the schedule is serializable and so the graph has no cycle."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A). Depth-first or breadth-first order may put a vertex before one that must come earlier."
         }
       ],
       "answer": {
@@ -1454,12 +1578,16 @@
       ],
       "steps": [
         {
-          "title": "Signing",
-          "body": "Anarkali signs with her **private** key: $\\sigma=\\text{Sign}(K^{-}_{A},\\ h(m))$; only she can produce it."
+          "title": "How Anarkali signs",
+          "body": "She uses her **private** key, which nobody else has. That is what makes the signature hers."
         },
         {
-          "title": "Verifying",
-          "body": "Salim checks $\\text{Verify}(K^{+}_{A},\\ \\sigma)=h(m)$ — he needs **Anarkali's public key**. Option **(A)**."
+          "title": "How Salim checks",
+          "body": "What was done with a private key is checked with the matching **public** key. Everyone can have it."
+        },
+        {
+          "title": "Answer",
+          "body": "Anarkali's public key: option (A). Salim's own keys would be used for sending him secret messages, not for checking signatures."
         }
       ],
       "answer": {
@@ -1501,12 +1629,24 @@
       ],
       "steps": [
         {
-          "title": "Test each statement",
-          "body": "- (A) A station keeps sensing while sending — that is how it detects collisions. False.\n- (B) The jam signal tells all stations a collision occurred; padding is done by the PAD field. False.\n- (C) On detecting a collision the station aborts, sends a jam signal and backs off. False."
+          "title": "(A)",
+          "body": "A station goes on listening while it sends. This is how it notices a collision. False."
         },
         {
-          "title": "Check D",
-          "body": "(D) After the $n$-th collision a wait of $K\\cdot 51.2\\,\\mu s$ with $K\\in\\{0,\\dots,2^{\\min(n,10)}-1\\}$ is chosen at random; the growing range makes repeat collisions less likely. **True** → **(D)**."
+          "title": "(B)",
+          "body": "The jamming signal tells everybody that there was a collision. Filling up short frames is something else. False."
+        },
+        {
+          "title": "(C)",
+          "body": "It stops sending as soon as it notices the collision. False."
+        },
+        {
+          "title": "(D)",
+          "body": "After each collision the time is chosen by chance from a range twice as large. So the same collision becomes less likely. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -1549,12 +1689,24 @@
       ],
       "steps": [
         {
-          "title": "Name resolution first",
-          "body": "After a restart the DNS cache is empty, so the host first sends a **DNS query** for the server's IP address."
+          "title": "What the host knows",
+          "body": "Only the name of the server. After a restart the DNS cache is empty."
         },
         {
-          "title": "Connect, then request",
-          "body": "1. With the IP, open a TCP connection: **TCP SYN** (three-way handshake).\n2. On the established connection send the **HTTP GET**.\n\nOption **(C)**."
+          "title": "First",
+          "body": "Ask for the IP address: DNS query."
+        },
+        {
+          "title": "Second",
+          "body": "Open a connection to this address: TCP SYN."
+        },
+        {
+          "title": "Third",
+          "body": "Ask for the page over the connection: HTTP GET."
+        },
+        {
+          "title": "Answer",
+          "body": "DNS query, TCP SYN, HTTP GET: option (C). Each step needs the result of the one before."
         }
       ],
       "answer": {
@@ -1601,11 +1753,19 @@
       "steps": [
         {
           "title": "P: reflexive",
-          "body": "$(a,b)R(a,b)$ since $a\\le a$. **P true.**"
+          "body": "$(a, b)\\,R\\,(a, b)$ needs $a \\le a$ or $b \\le b$. Both are true, so $P$ is true."
         },
         {
-          "title": "Q: transitive? — counterexample",
-          "body": "$(3,2)R(1,3)$ because $2\\le 3$; $(1,3)R(2,1)$ because $1\\le 2$. But $(3,2)R(2,1)$ needs $3\\le 2$ or $2\\le 1$ — both false. **Q false.** Option **(B)**."
+          "title": "Q: how it could fail",
+          "body": "The rule says \"or\", so two steps can use different coordinates. Look for such a case."
+        },
+        {
+          "title": "Counterexample",
+          "body": "$(3, 2)\\,R\\,(1, 3)$ because $2 \\le 3$. $(1, 3)\\,R\\,(2, 1)$ because $1 \\le 2$. But $(3, 2)\\,R\\,(2, 1)$ needs $3 \\le 2$ or $2 \\le 1$, and both are false."
+        },
+        {
+          "title": "Answer",
+          "body": "$P$ is true and $Q$ is false: option (B)."
         }
       ],
       "answer": {
@@ -1706,12 +1866,24 @@
       ],
       "steps": [
         {
-          "title": "Degree sum",
-          "body": "Sum of all degrees $=2|E|$ is even. Vertices in $S$ contribute $9\\times 3=27$ (odd)."
+          "title": "Make a graph",
+          "body": "The compounds are vertices, and an edge means that two react. The sum of all degrees is even."
         },
         {
-          "title": "Parity of the rest",
-          "body": "So $\\sum_{v\\in U\\setminus S}\\deg v=\\text{even}-27=\\text{odd}$. An odd sum needs at least one odd term ⇒ **II always true**. I and III are not forced (the 14 vertices may have a mix of parities, e.g. one odd and the rest even, or three odd). Option **(B)**."
+          "title": "The part from S",
+          "body": "$9 \\times 3 = 27$, which is odd."
+        },
+        {
+          "title": "The rest",
+          "body": "So the degrees outside $S$ must have an odd sum. That needs at least one odd number: II is always true."
+        },
+        {
+          "title": "I and III",
+          "body": "Not all must be odd: one odd and the others even is possible. And not all can be even. Neither is always true."
+        },
+        {
+          "title": "Answer",
+          "body": "Only II: option (B)."
         }
       ],
       "answer": {
@@ -1753,12 +1925,20 @@
       ],
       "steps": [
         {
-          "title": "Find the cycle",
-          "body": "$13\\equiv-4$. $(-4)^2=16\\equiv-1$, so $(-4)^4\\equiv 1\\pmod{17}$."
+          "title": "Use a smaller number",
+          "body": "$13 \\equiv 13 - 17 = -4 \\pmod{17}$."
+        },
+        {
+          "title": "Find when the powers repeat",
+          "body": "$(-4)^2 = 16 \\equiv -1$, so $(-4)^4 \\equiv 1$. The powers repeat every $4$."
         },
         {
           "title": "Reduce the exponent",
-          "body": "$99=4\\cdot 24+3$, so $13^{99}\\equiv(-4)^3=-64$. $-64+4\\cdot17=-64+68=4$. Answer **4**."
+          "body": "$99 = 4 \\times 24 + 3$, so $13^{99} \\equiv (-4)^3 = -64$."
+        },
+        {
+          "title": "Bring it into range",
+          "body": "$-64 + 68 = 4$. The answer is **4**."
         }
       ],
       "answer": {
@@ -1947,12 +2127,24 @@
       ],
       "steps": [
         {
-          "title": "Field widths",
-          "body": "Opcode: $\\lceil\\log_2 12\\rceil=4$ bits. Each register id: $\\log_2 64=6$ bits, three of them $=18$. Immediate $=12$. Total $=4+18+12=34$ bits."
+          "title": "Opcode",
+          "body": "$12$ instructions need $4$ bits ($2^3 = 8 < 12 \\le 16$)."
         },
         {
-          "title": "Byte-align and multiply",
-          "body": "$\\lceil 34/8\\rceil=5$ bytes per instruction, so $100\\times5=$ **500** bytes."
+          "title": "Registers",
+          "body": "$64 = 2^6$ registers need $6$ bits each. There are three: $18$ bits."
+        },
+        {
+          "title": "Whole instruction",
+          "body": "$4 + 18 + 12 = 34$ bits."
+        },
+        {
+          "title": "Align to bytes",
+          "body": "$34$ bits do not fit in $4$ bytes ($32$ bits), so each instruction takes $5$ bytes."
+        },
+        {
+          "title": "Program",
+          "body": "$100 \\times 5 = 500$ bytes."
         }
       ],
       "answer": {
@@ -1973,12 +2165,20 @@
       ],
       "steps": [
         {
-          "title": "Index + offset",
-          "body": "Let block $=2^b$ bytes. Sets $=\\dfrac{2^{19}}{8\\cdot 2^b}=2^{16-b}$ ⇒ index $=16-b$, offset $=b$, so index + offset $=16$ bits for **any** block size."
+          "title": "The block size is not given",
+          "body": "Call it $2^b$ bytes, so the offset has $b$ bits."
+        },
+        {
+          "title": "Sets",
+          "body": "The cache has $512$ KB $= 2^{19}$ bytes in $8$ ways: $\\dfrac{2^{19}}{2^3 \\cdot 2^b} = 2^{16-b}$ sets, so the index has $16 - b$ bits."
+        },
+        {
+          "title": "Add index and offset",
+          "body": "$(16 - b) + b = 16$ bits. The unknown $b$ cancels."
         },
         {
           "title": "Tag",
-          "body": "Tag $=40-16=$ **24** bits."
+          "body": "$40 - 16 = 24$ bits."
         }
       ],
       "answer": {
@@ -2028,18 +2228,22 @@
       ],
       "steps": [
         {
-          "title": "Upper bound",
-          "body": "Heap order: every ancestor of 9 holds a smaller key. Only $1,\\dots,8$ are smaller, so 9 has at most 8 ancestors ⇒ depth $\\le 8$.",
+          "title": "What limits the depth?",
+          "body": "All nodes above $9$ hold smaller numbers. There are only $8$ of them, so $9$ can be at depth $8$ at most.",
           "scene": {
             "caption": "Ancestors of 9 must come from {1,…,8}"
           }
         },
         {
-          "title": "It is achievable",
-          "body": "$1023=2^{10}-1$ nodes ⇒ a perfect tree with depths $0..9$. Place $1,2,\\dots,8$ down one path and 9 as the child of 8 (depth 8); fill every other slot with $10,\\dots,1023$ in heap order. All heap conditions hold. Maximum depth = **8**.",
+          "title": "Is it possible?",
+          "body": "$1023 = 2^{10} - 1$, so the heap has the depths $0$ to $9$. Put $1, 2, \\dots, 8$ one below the other, then $9$. All larger numbers fill the other places.",
           "scene": {
             "caption": "1→2→…→8→9: 9 sits at depth 8"
           }
+        },
+        {
+          "title": "Answer",
+          "body": "$8$."
         }
       ],
       "answer": {
@@ -2384,11 +2588,11 @@
       "steps": [
         {
           "title": "What f computes",
-          "body": "`f(p, n)` = `max(f(p+1, n-1), p[0]-p[1])`, base value 0 when `n <= 1`. Unrolling, $f = \\max(0, a_0-a_1, a_1-a_2, a_2-a_3, a_3-a_4)$."
+          "body": "It takes `p[0] - p[1]`, compares it with the result for the rest of the array and returns the larger. With one element left it returns $0$."
         },
         {
           "title": "Adjacent differences",
-          "body": "For $a = \\{3,5,2,6,4\\}$:\n\n- $3-5 = -2$\n- $5-2 = 3$\n- $2-6 = -4$\n- $6-4 = 2$\n\n$\\max(0, -2, 3, -4, 2) = 3$.",
+          "body": "$3 - 5 = -2$, $5 - 2 = 3$, $2 - 6 = -4$, $6 - 4 = 2$.",
           "scene": {
             "hl": [
               {
@@ -2401,6 +2605,14 @@
             ],
             "caption": "Largest drop: 5 − 2 = 3"
           }
+        },
+        {
+          "title": "Take the maximum",
+          "body": "$\\max(-2, 3, -4, 2, 0) = 3$. The program prints $3$."
+        },
+        {
+          "title": "Remark",
+          "body": "It is the biggest drop from one element to the next, here from $5$ to $2$."
         }
       ],
       "answer": {
@@ -2523,12 +2735,20 @@
       ],
       "steps": [
         {
-          "title": "Count calls on the worst path",
-          "body": "Every path starts with one call. Then:\n\n- left branch: 1 more call → 2 in total;\n- right branch: 2 calls, then either Return (3 total) or 1 call down and, at the last decision, either Return (4) or 1 more call (5).\n\nWorst case: $1 + 2 + 1 + 1 = 5$ calls on $n/2$."
+          "title": "Worst way through the chart",
+          "body": "Count the calls of $A(n/2)$ on the longest path: $1$ at the start, $2$ in the right branch, then $1$, and at the last decision $1$ more. Together $5$."
         },
         {
-          "title": "Solve the recurrence",
-          "body": "$$T(n) = 5\\,T(n/2) + O(1)$$\n\nWith $a = 5$, $b = 2$: $n^{\\log_2 5}$ dominates $O(1)$, so $T(n) = \\Theta(n^{\\log_2 5})$.\n\n$\\alpha = \\log_2 5 = \\dfrac{\\ln 5}{\\ln 2} = \\dfrac{1.6094}{0.6931} \\approx 2.32$."
+          "title": "Recurrence",
+          "body": "$T(n) = 5\\,T(n/2) + O(1)$."
+        },
+        {
+          "title": "Solve",
+          "body": "$n^{\\log_2 5}$ is much larger than the constant, so it decides: $\\alpha = \\log_2 5 = \\frac{1.6094}{0.6931} \\approx 2.32$."
+        },
+        {
+          "title": "Answer",
+          "body": "$2.32$. The left branch, with only $2$ calls, does not matter for the worst case."
         }
       ],
       "answer": {
@@ -2549,12 +2769,20 @@
       ],
       "steps": [
         {
-          "title": "Shape of the tree",
-          "body": "A tree with 7 nodes and height 6 has one node per level — a chain. The root (first inserted) must have all other keys on one side of it at each level, so each inserted key is the smallest or largest of the keys not yet inserted."
+          "title": "What height 6 means",
+          "body": "$7$ nodes and $7$ levels: one node on each level. The tree is a chain."
         },
         {
-          "title": "Count the sequences",
-          "body": "For the first 6 insertions there are 2 choices each (current min or max); the last key is forced.\n\n$$2^{6} = 64$$"
+          "title": "What this means for the insertions",
+          "body": "All later keys must lie on **one** side of the key just inserted. So each key must be the smallest or the largest of those that are left."
+        },
+        {
+          "title": "Count",
+          "body": "$2$ choices for each of the first six keys, and $1$ for the last: $2^6 = 64$."
+        },
+        {
+          "title": "Check with 3 keys",
+          "body": "The rule gives $4$: $123$, $132$, $312$, $321$. The orders $213$ and $231$ give height $1$. Correct."
         }
       ],
       "answer": {
@@ -2575,12 +2803,20 @@
       ],
       "steps": [
         {
-          "title": "Record every entry",
-          "body": "Scan all lists: for entry $[v]$ in the list of $u$, store a pointer to it in $T[u][v]$ (an $n \\times n$ table; memory is not a constraint, and it need not be initialised — or use a hash map / radix-bucket the $2m$ pairs). Cost $\\Theta(n + m)$."
+          "title": "First pass",
+          "body": "Go through all lists. For the entry $v$ in the list of $u$ write a pointer to it into a table at the place $(u, v)$. Memory does not matter here."
         },
         {
-          "title": "Link twins",
-          "body": "Scan again: for entry $[v]$ in list $u$, set its twin pointer to $T[v][u]$. Each lookup is $O(1)$, so this pass is $\\Theta(n + m)$. Every list must be visited at least once, so $\\Omega(n + m)$ is also a lower bound."
+          "title": "Second pass",
+          "body": "Go through all lists again. For the entry $v$ in the list of $u$ take the pointer at the place $(v, u)$: this is the twin."
+        },
+        {
+          "title": "Cost",
+          "body": "Each pass visits $n$ lists and $2m$ entries: $\\Theta(n + m)$. Faster is not possible, because every entry must get its pointer."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The table need not be cleared first, because only places that were written are read."
         }
       ],
       "answer": {
@@ -2625,12 +2861,20 @@
       ],
       "steps": [
         {
-          "title": "Statement I is false",
-          "body": "An NFA can have missing transitions. Take one state $q_0$ (start and accepting) with only the transition $q_0 \\xrightarrow{a} q_0$ over $\\Sigma = \\{a, b\\}$. Every state accepts, but $b$ is rejected (the run dies), so $L = a^* \\ne \\Sigma^*$."
+          "title": "Statement I",
+          "body": "An NFA may have no arrow for a letter. Take one accepting state with a loop only for $a$. Every state accepts, but the word $b$ is not accepted. False."
         },
         {
-          "title": "Statement II is true",
-          "body": "Take $A = \\emptyset$ (regular). For every language $B$, $A \\cap B = \\emptyset$, which is regular. So such an $A$ exists."
+          "title": "Statement II",
+          "body": "We only have to find **one** such $A$. Take the empty language: $\\emptyset \\cap B = \\emptyset$ is always regular. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Only II: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "For a DFA statement I would be true, because there every letter has an arrow."
         }
       ],
       "answer": {
@@ -2665,7 +2909,8 @@
       "pitfalls": [
         "Treating the NFA as complete like a DFA — only a complete automaton with all states accepting accepts $\\Sigma^*$."
       ],
-      "verification": "Any finite $A$ also works for II, since $A \\cap B \\subseteq A$ is finite and hence regular."
+      "verification": "Any finite $A$ also works for II, since $A \\cap B \\subseteq A$ is finite and hence regular.",
+      "shortcut": "Look for the smallest example. One accepting state with no arrow on $b$ rejects `b`, so I is false. For II take $A = \\varnothing$: every intersection is $\\varnothing$, which is regular. The answer is B.\n\n- **Works when:** a claim about **all** machines needs one bad case, and “there exists” needs one good case.\n- **Fails when:** every state has an arrow on every symbol. Then statement I is true."
     },
     "cse-2016-2-cs-43": {
       "approach": "L1 needs one stack comparison (c-count = a-count + b-count), so it is context-free; L2 needs two independent equalities (a = b and c = 2a), which a single stack cannot check.",
@@ -2675,12 +2920,20 @@
       ],
       "steps": [
         {
-          "title": "L1 is context-free",
-          "body": "Push a symbol for each $a$ and each $b$, then pop one per $c$; accept on empty stack. Grammar: $S \\to aSc \\mid aTc$, $T \\to bTc \\mid bc$ (gives $n, m \\ge 1$)."
+          "title": "Language L1",
+          "body": "Push one sign for each $a$ and each $b$. For each $c$ take one away. At the end the stack must be empty. Context-free."
         },
         {
-          "title": "L2 is not context-free",
-          "body": "Pump $s = a^p b^p c^{2p}$ with $s = uvwxy$, $|vwx| \\le p$, $|vx| \\ge 1$. The window $vwx$ touches at most two adjacent blocks, so pumping changes at most two of the three counts and breaks either $\\#a = \\#b$ or $\\#c = 2\\#a$ (or the $a^*b^*c^*$ order). Hence $L_2$ is not a CFL."
+          "title": "Language L2",
+          "body": "Here $a$ must also be compared with $b$, and then with $c$ once more. After the first comparison the stack is empty, and the number is lost. Not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "$L_2$ is the part of $L_1$ with $n = m$. A part of a context-free language can be harder than the whole."
         }
       ],
       "answer": {
@@ -2712,6 +2965,7 @@
           "reason": "$L_1$ has a simple PDA/grammar."
         }
       ],
+      "shortcut": "Count the letters in the exponents. $L_1$ has two, $n$ and $m$, and $c^{n+m}$ adds them: one balance. $L_2$ has one letter for three growing blocks: not context-free. B.\n\n- **Works when:** every block grows with the letter.\n- **Fails when:** a block has a fixed length. $a^nb^5c^n$ has one letter and three blocks, but it is context-free.",
       "pitfalls": [
         "Thinking the extra $c$s make $L_1$ non-CFL; the $c$s match $a$s and $b$s in nested (LIFO) order."
       ],
@@ -2725,12 +2979,20 @@
       ],
       "steps": [
         {
-          "title": "L1 and L2 are decidable",
-          "body": "In 2016 steps M reads at most the first 2016 cells. So M's behaviour for 2016 steps on any input is identical to its behaviour on one of the finitely many strings of length ≤ 2016 (padded by blanks). Simulate M for 2016 steps on each of them:\n\n- $L_1$: accept if some run lasts ≥ 2016 steps.\n- $L_2$: accept if every run does.\n\nBoth simulations always halt, so $L_1$ and $L_2$ are recursive."
+          "title": "Why 2016 steps are harmless",
+          "body": "In $2016$ steps the machine sees at most $2016$ letters. So only words up to this length need to be tested, and there are finitely many."
         },
         {
-          "title": "L3 is undecidable",
-          "body": "“M accepts ε” is a non-trivial property of $L(M)$ (some TMs accept ε, some do not). By Rice's theorem $L_3$ is not recursive (it is r.e. only)."
+          "title": "L1 and L2",
+          "body": "Let $M$ run on each of these words for $2016$ steps. $L_1$: does it last that long on **some** word? $L_2$: on **all**? This always comes to an end. Recursive."
+        },
+        {
+          "title": "Language L3",
+          "body": "\"Does $M$ accept the empty word?\" is a question about the language of $M$. By Rice's theorem it is undecidable. Not recursive."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -2765,7 +3027,8 @@
       "pitfalls": [
         "Applying Rice's theorem to $L_1$/$L_2$ — they are properties of the machine's running time, not of the language $L(M)$."
       ],
-      "verification": "Reduction check: halting on ε reduces to $L_3$ (build M that runs the given machine then accepts), confirming undecidability."
+      "verification": "Reduction check: halting on ε reduces to $L_3$ (build M that runs the given machine then accepts), confirming undecidability.",
+      "shortcut": "With a step limit, “some input” and “all inputs” go **together**. So $L_1$ and $L_2$ are on the same side, and A and B fall. $L_3$ has no limit: undecidable, so D falls. C.\n\n- **Works when:** both conditions have the same step limit.\n- **Fails when:** the limit is gone. “Halts on some input” is RE, and “halts on all inputs” is not: they part."
     },
     "cse-2016-2-cs-45": {
       "approach": "Look for a derivation A ⇒⁺ Aα in each grammar, including indirect cycles through other non-terminals and ε-productions.",
@@ -2775,12 +3038,28 @@
       ],
       "steps": [
         {
-          "title": "Direct left recursion",
-          "body": "(A) has $A \\to Aa$: the non-terminal $A$ is its own leftmost symbol — directly left-recursive."
+          "title": "What to look for",
+          "body": "A variable that can reach itself at the **left** end, directly or through others."
         },
         {
-          "title": "Indirect cycles",
-          "body": "- (B) $S \\to Ab \\mid Bb \\mid c$, $A \\to Bd \\mid \\varepsilon$, $B \\to e$: leftmost symbols lead $S \\to A \\to B \\to e$; no non-terminal can reach itself on the left. **Free of left recursion.**\n- (C) $S \\to Aa$, $A \\to Sc$: $S \\Rightarrow Aa \\Rightarrow Sca$ — indirect.\n- (D) $A \\to Bd$, $B \\to Ae$: $A \\Rightarrow Bd \\Rightarrow Aed$ — indirect."
+          "title": "(A)",
+          "body": "$A \\to Aa$: directly."
+        },
+        {
+          "title": "(C)",
+          "body": "$S \\to Aa$ and $A \\to Sc$: $S$ comes back to $S$."
+        },
+        {
+          "title": "(D)",
+          "body": "$A \\to Bd$ and $B \\to Ae$: $A$ comes back to $A$."
+        },
+        {
+          "title": "(B)",
+          "body": "$S$ leads to $A$ and $B$, $A$ leads to $B$, and $B$ only to $e$. Nothing comes back."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -2815,7 +3094,8 @@
       "pitfalls": [
         "Only checking for direct left recursion $X \\to X\\alpha$ and missing indirect cycles."
       ],
-      "verification": "Built the “leftmost non-terminal” graph for each grammar; only B is acyclic."
+      "verification": "Built the “leftmost non-terminal” graph for each grammar; only B is acyclic.",
+      "shortcut": "Throw out `A → Aa` at once: option A. Then follow only first symbols. C: S, A, S. D: A, B, A. In B every path ends at `B → e`. Mark B.\n\n- **Works when:** you also look behind a variable that can become ε. In B, `A → ε` leaves `S → b`, a token.\n- **Fails when:** that check is skipped. `S → A S b | c`, `A → a | ε` shows no loop in its first symbols and is still left recursive."
     },
     "cse-2016-2-cs-46": {
       "approach": "Derive int a[10][3]; (tokens: int id [ num ] [ num ] ;) in each grammar and check that neither grammar allows zero dimensions or malformed brackets.",
@@ -2826,11 +3106,19 @@
       "steps": [
         {
           "title": "Grammar G1",
-          "body": "$D \\Rightarrow$ int $L$; $\\Rightarrow$ int id [ $E$ ; $\\Rightarrow$ int id [ num ] [ $E$ ; $\\Rightarrow$ int id [ num ] [ num ] ;\n\n$L \\to$ id [ $E$ supplies the first `[`, and each $E$ closes it with `num ]`, optionally opening the next with `[`. So G1 generates exactly id followed by one or more `[num]`."
+          "body": "$L$ writes `id [`. Then $E$ writes `num ]` and either ends or begins the next `[`. So: id and one or more `[num]`. For example `int id [ num ] [ num ] ;`."
         },
         {
           "title": "Grammar G2",
-          "body": "$D \\Rightarrow$ int $L$; $\\Rightarrow$ int id $E$ ; $\\Rightarrow$ int id $E$ [ num ] ; $\\Rightarrow$ int id [ num ] [ num ] ;\n\n$E \\to E$ [num] $\\mid$ [num] is left-recursive but generates $([\\text{num}])^+$ — one or more dimensions."
+          "body": "$L$ writes `id`. $E$ writes `[num]` and can put more of them behind. Again one or more."
+        },
+        {
+          "title": "The least number",
+          "body": "In both grammars at least one `[num]` must come. This fits with \"at least one dimension\"."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (A)."
         }
       ],
       "answer": {
@@ -2865,7 +3153,8 @@
       "pitfalls": [
         "Rejecting G2 because it is left-recursive — that matters for top-down parsing, not for the language generated."
       ],
-      "verification": "Both grammars also derive the 1-D case int id [ num ] ; and cannot derive a declaration with zero dimensions."
+      "verification": "Both grammars also derive the 1-D case int id [ num ] ; and cannot derive a declaration with zero dimensions.",
+      "shortcut": "Ask what one more E adds. In G1 it adds `[ num ]` at the end, in G2 also. Then test the smallest case, one dimension: both make `int id [ num ] ;`. So both are right. Mark A.\n\n- **Works when:** each repeating rule adds exactly one dimension.\n- **Fails when:** E can vanish. With `E → ε` in G2, `int id ;` has no dimension, and G2 is wrong."
     },
     "cse-2016-2-cs-47": {
       "approach": "Simulate preemptive SRTF, re-deciding at every arrival, then TAT = completion − arrival.",
@@ -3040,12 +3329,20 @@
       ],
       "steps": [
         {
-          "title": "Condition for blocking",
-          "body": "With initial value $S_0$, at most $S_0 + 12$ P operations can complete (each V supplies one). At least one P remains blocked iff\n\n$$20 > S_0 + 12 \\iff S_0 < 8$$"
+          "title": "How many P can get through?",
+          "body": "The start value $S_0$ and one more for each of the $12$ V operations: $S_0 + 12$."
         },
         {
-          "title": "Largest value",
-          "body": "$S_0 = 7$: $7 + 12 = 19 < 20$, so one P stays blocked. $S_0 = 8$: $8 + 12 = 20$, so each of the 20 P operations is eventually matched by an initial unit or a V, and none remains blocked. Answer: **7**."
+          "title": "When does one stay blocked?",
+          "body": "When this is less than $20$: $S_0 + 12 < 20$, so $S_0 < 8$."
+        },
+        {
+          "title": "Answer",
+          "body": "The largest value is $7$."
+        },
+        {
+          "title": "Check",
+          "body": "With $7$: $19$ of the $20$ get through, one stays. With $8$: all $20$ get through."
         }
       ],
       "answer": {
@@ -3066,12 +3363,20 @@
       ],
       "steps": [
         {
-          "title": "Miss-rate threshold",
-          "body": "With miss rate $m$:\n\n$$T = 10m + 1(1 - m) = 1 + 9m < 6 \\Rightarrow m < \\frac{5}{9} \\approx 55.6\\%$$"
+          "title": "Average time",
+          "body": "With miss rate $m$: $10m + 1(1 - m) = 1 + 9m$ ms."
         },
         {
-          "title": "Read the graph",
-          "body": "- 10 MB: $m = 80\\%$, $T = 1 + 9(0.8) = 8.2$ ms ✗\n- 20 MB: $m = 60\\%$, $T = 1 + 9(0.6) = 6.4$ ms ✗\n- 30 MB: $m = 40\\%$, $T = 1 + 9(0.4) = 4.6$ ms ✓\n\nSmallest size: **30 MB**."
+          "title": "Condition",
+          "body": "$1 + 9m < 6$ means $m < \\frac59$, about $55.6\\%$."
+        },
+        {
+          "title": "Read the figure",
+          "body": "$10$ MB: $80\\%$, too much. $20$ MB: $60\\%$, still too much ($6.4$ ms). $30$ MB: $40\\%$, which gives $4.6$ ms."
+        },
+        {
+          "title": "Answer",
+          "body": "$30$ MB."
         }
       ],
       "answer": {
@@ -3093,12 +3398,20 @@
       ],
       "steps": [
         {
-          "title": "No dirty reads",
-          "body": "Reads: $r_2(X)$ and $r_1(X)$ occur before any write on $X$; $r_2(Y)$, $r_1(Y)$ — nobody writes $Y$. No transaction reads uncommitted data, so the schedule is recoverable and cascadeless: aborting $T_1$ forces no other abort."
+          "title": "Does anyone read an uncommitted value?",
+          "body": "X is read twice, but both times **before** anybody writes it. Y is never written. So no."
         },
         {
-          "title": "Not strict",
-          "body": "$w_2(X)$ overwrites $X$ after $w_1(X)$ while $T_1$ is still active (it aborts only later). A strict schedule forbids reading **or writing** an item until the last writer commits/aborts, so $S$ is not strict."
+          "title": "What follows",
+          "body": "Nobody depends on the other. If $T_1$ aborts, $T_2$ need not abort too. There is no cascading abort, and the schedule is recoverable."
+        },
+        {
+          "title": "Strict?",
+          "body": "$w_2(X)$ writes over the value of $w_1(X)$ while $T_1$ is still running. This is not allowed in a strict schedule."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -3144,12 +3457,20 @@
       ],
       "steps": [
         {
-          "title": "total",
-          "body": "| name | capacity |\n|---|---|\n| Ajmer | 20 |\n| Bikaner | $10+10+20 = 40$ |\n| Churu | $10+20 = 30$ |\n| Dungargarh | 10 |"
+          "title": "First table: total",
+          "body": "The sum for each district: Ajmer $20$, Bikaner $10 + 10 + 20 = 40$, Churu $10 + 20 = 30$, Dungargarh $10$."
         },
         {
-          "title": "total_avg and filter",
-          "body": "Average of the totals $= \\dfrac{20 + 40 + 30 + 10}{4} = \\dfrac{100}{4} = 25$.\n\nTotals $\\ge 25$: Bikaner (40), Churu (30) → **2** tuples."
+          "title": "Second table: the average",
+          "body": "$\\dfrac{20 + 40 + 30 + 10}{4} = 25$. It is the average of the four **totals**, not of the seven rows."
+        },
+        {
+          "title": "Final query",
+          "body": "Districts whose total is at least $25$: Bikaner and Churu."
+        },
+        {
+          "title": "Answer",
+          "body": "$2$ tuples."
         }
       ],
       "answer": {
@@ -3170,12 +3491,20 @@
       ],
       "steps": [
         {
-          "title": "Condition",
-          "body": "$$\\frac{L}{B} \\ge 2T_p \\Rightarrow L_{min} = 2 T_p B$$"
+          "title": "Why there is a minimum size",
+          "body": "In CSMA/CD the sender must still be sending when news of a collision comes back. In the worst case that takes a full round trip, $2T_p$."
         },
         {
-          "title": "Compute",
-          "body": "$L_{min} = 2 \\times 40\\times10^{-6} \\times 20\\times10^{6} = 1600$ bits $= \\dfrac{1600}{8} = 200$ bytes."
+          "title": "Round trip",
+          "body": "$2 \\times 40\\ \\mu s = 80\\ \\mu s$."
+        },
+        {
+          "title": "Bits sent in that time",
+          "body": "$80 \\times 10^{-6} \\times 20 \\times 10^6 = 1600$ bits."
+        },
+        {
+          "title": "Convert to bytes",
+          "body": "$1600 / 8 = 200$ bytes."
         }
       ],
       "answer": {
@@ -3197,11 +3526,19 @@
       "steps": [
         {
           "title": "Statement I",
-          "body": "True — in the 2.4 GHz band, channels 1, 6 and 11 do not overlap (5 GHz has many more)."
+          "body": "In the $2.4$ GHz band the channels $1$, $6$ and $11$ do not overlap. True."
         },
         {
-          "title": "Statements II and III",
-          "body": "- II: False — wireless stations cannot detect collisions; RTS/CTS reserves the medium (collision **avoidance**, also handles hidden terminals).\n- III: True — every unicast frame is acknowledged (stop-and-wait ACK); broadcast frames are not."
+          "title": "Statement II",
+          "body": "A wireless station cannot hear a collision while it is sending. RTS and CTS reserve the channel to **avoid** collisions, not to detect them. False."
+        },
+        {
+          "title": "III",
+          "body": "The receiver confirms each unicast frame. True."
+        },
+        {
+          "title": "Answer",
+          "body": "I and III only: option (B)."
         }
       ],
       "answer": {

@@ -1,0 +1,57 @@
+{
+ "about": "Where Nexora teaches a skill (docs/jobs/README.md §9.4). Only places with published lessons; a skill with none has no link. Checked by tests/jobs-member.test.js.",
+ "learn": {
+  "data-structures": {
+   "label": "DSA course",
+   "to": "/courses/dsa"
+  },
+  "algorithms": {
+   "label": "DSA course",
+   "to": "/courses/dsa"
+  },
+  "competitive-programming": {
+   "label": "DSA course",
+   "to": "/courses/dsa"
+  },
+  "operating-systems": {
+   "label": "Operating Systems lessons",
+   "to": "/courses/os"
+  },
+  "concurrency": {
+   "label": "Operating Systems lessons",
+   "to": "/courses/os"
+  },
+  "linux-kernel": {
+   "label": "Operating Systems lessons",
+   "to": "/courses/os"
+  },
+  "c": {
+   "label": "Languages course",
+   "to": "/learn/languages"
+  },
+  "cpp": {
+   "label": "Languages course",
+   "to": "/learn/languages"
+  },
+  "java": {
+   "label": "Languages course",
+   "to": "/learn/languages"
+  },
+  "python": {
+   "label": "Languages course",
+   "to": "/learn/languages"
+  },
+  "javascript": {
+   "label": "Languages course",
+   "to": "/learn/languages"
+  },
+  "go": {
+   "label": "Languages course",
+   "to": "/learn/languages"
+  },
+  "rust": {
+   "label": "Languages course",
+   "to": "/learn/languages"
+  }
+ }
+}

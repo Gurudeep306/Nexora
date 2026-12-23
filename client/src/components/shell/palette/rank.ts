@@ -14,7 +14,7 @@
   At most 8 rows show; a group with more ends in a "More in … (n)" row.
 */
 
-export type Source = 'page-action' | 'place' | 'recent' | 'lesson' | 'problem' | 'gate' | 'person' | 'action'
+export type Source = 'page-action' | 'place' | 'recent' | 'lesson' | 'problem' | 'gate' | 'person' | 'action' | 'job'
 
 export const WEIGHT: Record<Source, number> = {
   'page-action': 1.3,
@@ -24,6 +24,7 @@ export const WEIGHT: Record<Source, number> = {
   problem: 0.95,
   gate: 0.95,
   person: 0.9,
+  job: 0.92,
   action: 0.9,
 }
 

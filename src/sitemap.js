@@ -44,10 +44,10 @@ const PARTS = [
   { id: "gate", label: "GATE CSE", pages: "^/gate(/|$)", api: "^/api/gate(/|$)", flag: "gate", href: "/gate", files: ["client/src/pages/GatePage.tsx", "client/src/pages/gate/GateHomePage.tsx", "client/src/gate/", "src/routes/gate.js", "src/routes/gate-me.js", "src/routes/gate-papers.js", "src/gate/"] },
   { id: "gate.pyqs", parent: "gate", label: "Past questions", pages: "^/gate/pyqs(/|$)", href: "/gate/pyqs", files: ["client/src/pages/gate/GatePyqsPage.tsx", "client/src/gate/insights/pyqs.css"] },
   { id: "gate.lessons", parent: "gate", label: "Lessons by paper", pages: "^/gate/lessons(/|$)", href: "/gate/lessons", note: "The chosen paper's subjects with progress and the next lesson; its Map view is the Courses map cut to that paper.", files: ["client/src/pages/gate/GateLessonsPage.tsx", "client/src/components/courses/subsetTree.ts", "content/courses/tracks.json"] },
-  { id: "gate.report", parent: "gate", label: "Your report", pages: "^/gate/report(/|$)", href: "/gate/report", files: ["client/src/pages/gate/GateReportPage.tsx", "client/src/gate/insights/report.ts", "client/src/gate/insights/report.css"] },
+  { id: "gate.report", parent: "gate", label: "Your report", pages: "^/gate/report(/|$)", href: "/gate/report", files: ["client/src/pages/gate/GateReportPage.tsx", "client/src/gate/insights/report.ts", "client/src/pages/gate/ink/GateReportInk.tsx"] },
   { id: "gate.practice", parent: "gate", label: "Practice", pages: "^/gate/(practice|subjects)(/|$)", href: "/gate/practice", files: ["client/src/gate/practice/", "client/src/gate/QuestionView.tsx"] },
   { id: "gate.hand", parent: "gate", label: "Handwritten working", pages: "^/(pad|snap|notes-setup)(/|$)", api: "^/api/hand(/|$)", href: "/notes-setup", note: "Solutions written on a tablet, snapped with a phone or sent from iPad Notes. /pad and /snap open from a one-time link without signing in.", files: ["client/src/pages/hand/", "client/src/components/hand/", "src/routes/hand.js"] },
-  { id: "gate.tests", parent: "gate", label: "Mock tests", pages: "^/gate/(tests|cbt)(/|$)", api: "^/api/gate/tests(/|$)", href: "/gate/tests", files: ["client/src/pages/gate/GateTestsPage.tsx", "client/src/pages/gate/GateTestPage.tsx", "client/src/pages/GateCbtPage.tsx", "client/src/gate/cbt/"] },
+  { id: "gate.tests", parent: "gate", label: "Mock tests", pages: "^/gate/(tests|cbt)(/|$)", api: "^/api/gate/tests(/|$)", href: "/gate/tests", files: ["client/src/pages/gate/GateTestsPage.tsx", "client/src/pages/gate/GateBuildPage.tsx", "client/src/pages/gate/GateTestPage.tsx", "client/src/pages/GateCbtPage.tsx", "client/src/gate/cbt/"] },
   { id: "gate.review", parent: "gate", label: "Review queue", pages: "^/gate/review(/|$)", href: "/gate/review", files: ["client/src/pages/gate/GateReviewPage.tsx"] },
   { id: "gate.daily", parent: "gate", label: "Daily question", pages: "^/gate/daily(/|$)", api: "^/api/gate/daily(/|$)", href: "/gate/daily", files: ["client/src/pages/gate/GateDailyPage.tsx"] },
   { id: "gate.leaderboard", parent: "gate", label: "Leaderboard", pages: "^/gate/leaderboard(/|$)", api: "^/api/gate/leaderboard(/|$)", href: "/gate/leaderboard", files: ["client/src/pages/gate/GateLeaderboardPage.tsx"] },
@@ -87,7 +87,6 @@ const PARTS = [
   // Always on: sign-in, settings, the look and Admin can't be switched off here.
   { id: "settings", label: "Settings and Appearance", pages: "^/(settings|theme)(/|$)", core: true, href: "/settings", files: ["client/src/pages/settings/", "client/src/pages/ThemeCentrePage.tsx", "client/src/components/account/", "client/src/components/look/"] },
   { id: "auth", label: "Sign-in, sign-up and password reset", pages: "^/(auth|welcome|reset)(/|$)", core: true, href: "/auth", note: "Sign in (/auth), a reset link (/reset/<token>) and the first-run welcome. Open while the site is in private mode.", files: ["client/src/pages/auth/AuthInk.tsx", "client/src/pages/auth/ResetInk.tsx", "client/src/pages/WelcomePage.tsx", "src/routes/auth.js", "src/password-reset.js"] },
-  { id: "staff_pages", label: "Staff pages", pages: "^/(kit|motion-lab|engineering-(studio|design|preview|gallery|prototype))(/|$)", core: true, href: "/kit", note: "The kit gallery, the animation gallery and the Engineering studios. Staff permissions guard them; this map does not.", files: ["client/src/pages/kit/", "client/src/motion/", "client/src/components/admin/AdminRoute.tsx"] },
   { id: "admin", label: "Admin", pages: "^/admin(/|$)", core: true, href: "/admin", note: "In the sidebar for every staff member. Each section below is open to staff with its permission (Admin → Staff access), or to the owner alone.", files: ["client/src/pages/AdminPage.tsx", "client/src/components/admin/", "src/routes/admin.js", "src/authz/"] },
 ];
 
@@ -165,7 +164,7 @@ PARTS.push(...subjectParts());
    (hidden). ──────────────────────────────────────────────────────────── */
 const ADMIN_FILES = {
   overview: ["client/src/components/admin/console/ink/DashboardInk.tsx"],
-  users: ["client/src/components/admin/console/ink/UsersInk.tsx", "client/src/components/admin/UserDrawer.tsx"],
+  users: ["client/src/components/admin/console/ink/UsersInk.tsx", "client/src/components/admin/console/ink/MemberSheet.tsx"],
   staff: ["client/src/components/admin/console/ink/StaffInk.tsx", "src/authz/sections.js"],
   moderation: ["client/src/components/admin/console/ink/ModerationInk.tsx", "src/authz/content.js"],
   site: ["client/src/components/admin/console/ink/SettingsInk.tsx", "src/authz/site-settings.js"],
@@ -179,6 +178,7 @@ const ADMIN_FILES = {
   live: ["client/src/components/admin/console/ink/LiveInk.tsx", "src/live/config.js"],
   voice: ["client/src/components/admin/console/ink/VoiceInk.tsx", "src/voice/stt.js"],
   system: ["client/src/components/admin/console/ink/SystemInk.tsx"],
+  errors: ["client/src/components/admin/console/ink/ErrorsInk.tsx", "src/device-errors.js", "src/client-errors.js"],
 };
 // The names the console shows (client/src/pages/AdminPage.tsx), where they differ from src/authz/sections.js.
 const ADMIN_LABEL = { overview: "Dashboard", site: "Settings", authored: "Authored problems" };
@@ -186,6 +186,7 @@ const ADMIN_NOTE = {
   overview: "The status board: what needs you first, the key numbers and the last 30 days.",
   live: "How study rooms and calls connect, and the monthly video limit.",
   voice: "Speech-to-text services for Indian speech, used in turn within their free limits.",
+  errors: "Pages that broke on members' devices: find one reference, then mark each failure fixed or ignored.",
   system: "The server and database right now; signing everyone out is the owner's alone.",
 };
 // /admin/<section> ("site" is /admin/settings); the Dashboard is /admin itself.
@@ -199,6 +200,7 @@ const ADMIN_SLUG = (id) => (id === "overview" ? "/?(\\?(?![^#]*section=)|$)" : `
     // Sections the console has that src/authz/sections.js does not list (their routes need site.settings, ai.manage or analytics.view).
     { id: "live", label: "Live", paths: [/^\/api\/admin\/live(\/|$)/] },
     { id: "voice", label: "Voice recognition", paths: [/^\/api\/admin\/voice-(stt|tts)(\/|$)/] },
+    { id: "errors", label: "Device errors", paths: [/^\/api\/admin\/client-errors(\/|$)/] },
     { id: "system", label: "Server health", paths: [/^\/api\/admin\/system(\/|$)/] },
   ];
   for (const sec of list) {

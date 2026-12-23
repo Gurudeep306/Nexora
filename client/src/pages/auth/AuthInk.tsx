@@ -18,6 +18,7 @@ import { passkeysAvailable, signInWithPasskey, startConditional } from '@/lib/pa
 import { Icon } from '@/components/icon/Icon'
 import { Check, Eye, EyeOff } from '@/components/icon/lucide'
 import { AuthFrame, AuthTitle, Countdown, FormError, Note, PrimaryButton, Signature, useSecondsLeft, clock } from '@/components/auth/ink/AuthFrame'
+import { emailTypo, passwordScore, SCORE_WORDS } from './signupChecks'
 import { forgetAccount, GitHubIcon, GoogleIcon, readAccount, readLast, rememberUser, safeNext, writeLast, type Provider, type Remembered } from './shared'
 
 type Step = 'account' | 'password' | 'signup' | 'oauthUsername' | 'forgot' | 'forgotSent' | 'paused'
@@ -72,6 +73,29 @@ function Hint({ id, tone, children }: { id?: string; tone?: 'ok' | 'err'; childr
       {children}
     </p>
   )
+}
+
+/** Four bars and a word under a new password; the server still checks it against leaked passwords. */
+function StrengthMeter({ password }: { password: string }) {
+  const score = passwordScore(password, MIN_PASSWORD)
+  return (
+    <div className="ai-meter" data-score={score}>
+      <span className="ai-meter-bars" aria-hidden="true">
+        {[1, 2, 3, 4].map((i) => (
+          <span key={i} data-on={i <= score || undefined} />
+        ))}
+      </span>
+      <span className="ai-meter-word" aria-live="polite">
+        {score === 0 ? `${MIN_PASSWORD - password.length} more character${MIN_PASSWORD - password.length === 1 ? '' : 's'}` : SCORE_WORDS[score]}
+        {score > 0 && score < 3 && <span className="ai-meter-tip"> · a longer phrase is stronger</span>}
+      </span>
+    </div>
+  )
+}
+
+/** The card's foot: the way to the other form, in a quiet band across the card's bottom edge (Stripe's sign-in). */
+function CardFoot({ children }: { children: ReactNode }) {
+  return <p className="ai-cardfoot">{children}</p>
 }
 
 function EyeButton({ shown, onToggle }: { shown: boolean; onToggle: () => void }) {
@@ -419,14 +443,12 @@ export default function AuthInk() {
     )
   } else if (step === 'signup' || step === 'oauthUsername') {
     const oauthStep = step === 'oauthUsername'
+    const typo = emailTypo(email)
     const viaName = oauthPending?.provider === 'google' ? 'Google' : 'GitHub'
     const closed = !oauthStep && signupsClosed
     const nameHint =
       availability === 'free' ? (
-        <Hint tone="ok">
-          <Icon icon={Check} size={16} />
-          {name} is free
-        </Hint>
+        <span className="sr-only">{name} is free</span>
       ) : availability === 'taken' ? (
         <Hint tone="err">
           {name} is taken.
@@ -474,13 +496,27 @@ export default function AuthInk() {
             <form className={`ai-form${!oauthStep && showProviders ? '' : ' ai-stack'}`} onSubmit={submitSignup} noValidate>
               <Field id="new-username" label="Username" lineRef={firstLine} invalid={availability === 'taken' || error?.field === 'account'} hint={<div aria-live="polite">{fieldError('account') ?? nameHint}</div>}>
                 <input ref={accountRef} id="new-username" name="username" className="ai-input" value={account} onChange={(e) => setAccount(e.target.value.replace(/\s/g, ''))} autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={20} aria-invalid={availability === 'taken' || availability === 'invalid' || undefined} />
+                {availability === 'free' && (
+                  <span className="ai-free" title={`${name} is free`} aria-hidden="true">
+                    <Icon icon={Check} size={16} />
+                    Available
+                  </span>
+                )}
               </Field>
               {!oauthStep && (
                 <>
-                  <Field id="new-email" label="Email" aside={<span className="ai-aside" id="new-email-note">For resets only, never shown</span>} invalid={error?.field === 'email'} hint={fieldError('email')}>
+                  <Field id="new-email" label="Email" aside={<span className="ai-aside" id="new-email-note">For resets only, never shown</span>} invalid={error?.field === 'email'} hint={fieldError('email') ?? (typo && (
+                    <Hint>
+                      Did you mean{' '}
+                      <button type="button" className="ai-link" onClick={() => setEmail(typo)}>
+                        {typo}
+                      </button>
+                      ?
+                    </Hint>
+                  ))}>
                     <input id="new-email" name="email" type="email" className="ai-input" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} aria-describedby="new-email-note" />
                   </Field>
-                  <Field id="new-password" label="Password" aside={<span className="ai-aside" id="new-password-note">{MIN_PASSWORD} or more characters</span>} invalid={error?.field === 'password'} hint={fieldError('password')}>
+                  <Field id="new-password" label="Password" aside={<span className="ai-aside" id="new-password-note">{MIN_PASSWORD} or more characters</span>} invalid={error?.field === 'password'} hint={fieldError('password') ?? (password && <StrengthMeter password={password} />)}>
                     <input ref={passwordRef} id="new-password" name="password" type={showPw ? 'text' : 'password'} className="ai-input" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" aria-describedby="new-password-note" maxLength={200} {...{ passwordrules: `minlength: ${MIN_PASSWORD}; maxlength: 200;` }} aria-invalid={error?.field === 'password' || undefined} />
                     <EyeButton shown={showPw} onToggle={() => setShowPw((v) => !v)} />
                   </Field>
@@ -493,20 +529,20 @@ export default function AuthInk() {
               </PrimaryButton>
               {offlineLine}
             </form>
-            <div className="ai-links">
-              {oauthStep ? (
+            {oauthStep ? (
+              <div className="ai-links">
                 <button type="button" className="ai-link" onClick={() => void api.post('/api/auth/logout').then(() => window.location.reload())}>
                   Use a different account
                 </button>
-              ) : (
-                <span>
-                  Already have an account?{' '}
-                  <button type="button" className="ai-link" onClick={() => go('account')}>
-                    Sign in
-                  </button>
-                </span>
-              )}
-            </div>
+              </div>
+            ) : (
+              <CardFoot>
+                Already have an account?{' '}
+                <button type="button" className="ai-link ai-link-strong" onClick={() => go('account')}>
+                  Sign in
+                </button>
+              </CardFoot>
+            )}
           </>
         )}
       </div>
@@ -669,12 +705,15 @@ export default function AuthInk() {
               Use another account
             </button>
           )}
-          {!signupsClosed && (
-            <button type="button" className="ai-link" onClick={() => go('signup')}>
+        </div>
+        {!signupsClosed && (
+          <CardFoot>
+            New to NexoraGuru?{' '}
+            <button type="button" className="ai-link ai-link-strong" onClick={() => go('signup')}>
               Create an account
             </button>
-          )}
-        </div>
+          </CardFoot>
+        )}
       </div>
     )
   }

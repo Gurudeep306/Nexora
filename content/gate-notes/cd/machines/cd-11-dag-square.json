@@ -1,0 +1,16 @@
+{
+ "kind": "compiler",
+ "view": "blocks/dag",
+ "title": "Two edges to one child",
+ "data": {
+  "tries": [
+   {
+    "name": "A square",
+    "lines": [
+     "x = a * a",
+     "y = x + a"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "lr/fewer",
+  "title": "Nothing to take away",
+  "data": {
+    "from": "slr",
+    "to": "lalr",
+    "grammars": [
+      {
+        "name": "Left recursive sums",
+        "rules": [
+          "E → E + T | T",
+          "T → id"
+        ]
+      }
+    ]
+  }
+}

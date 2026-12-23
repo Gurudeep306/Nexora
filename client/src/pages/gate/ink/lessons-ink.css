@@ -31,7 +31,7 @@
 :root[data-ui='ink'] .lsi-soon { justify-self: start; display: inline-block; padding: 1px 10px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
 
 /* One row per subject (the sweep, 2026-12-19), the same shape as the Courses shelf. */
-:root[data-ui='ink'] .lsr-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-inline-size: 960px; }
+:root[data-ui='ink'] .lsr-list { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-inline-size: none; } /* fills the GATE bar's width (no left shift, 2026-12-20) */
 :root[data-ui='ink'] .lsr {
   display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: var(--s4);
   min-block-size: 84px; padding: var(--s3) var(--s5); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1);

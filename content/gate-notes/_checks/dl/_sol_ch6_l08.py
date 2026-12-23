@@ -39,7 +39,7 @@ SOLUTIONS["cse-1996-a-48"] = {
         opt("C", False, "2 is the number of blocks of $P_0$; stopping there merges $A$ with $B$ and $C$, but the input string 0 0 gives 0, 1 from $A$ and 0, 0 from $B$."),
         opt("D", False, "1 would need every output row to be equal; $D$'s row (11) differs from the others (01)."),
     ],
-    "shortcut": "Only $D$ has a different output row, so the question is which states lead to $D$: on input 0, $A$ goes to $D$ while $B$ and $C$ go to $A$. That splits $A$ off, and $B$, $C$ have nothing left to separate them: 3.",
+    "shortcut": "Only D has a different output row, so ask who goes to D. On 0, A does, while B and C go to A. That separates A. Nothing separates B and C: 3 states, B.\n\n- **Works when:** you ask again after every split.\n- **Fails when:** you count only the output rows. There are 2 of them, and 2 is one of the wrong options.",
     "pitfalls": [
         "Looking for identical rows and answering 4: $B$ goes to $A, C$ and $C$ to $A, B$, different rows but equivalent states.",
         "Stopping at $P_0$ (answer 2): the first grouping by outputs is not yet the equivalence.",
@@ -92,7 +92,7 @@ SOLUTIONS["cse-2025-1-cs-49"] = {
         {"title": "Cross-check with the implication table", "body": "Of the 28 pairs, 21 are crossed in pass 0 (different output rows). Pass 1 crosses $A$–$B$, $A$–$E$, $B$–$C$, $C$–$E$ (each implies $D$–$F$, whose output rows 10 and 11 differ). $A$–$C$ (implies $B$–$E$), $B$–$E$ and $D$–$H$ (identical rows) survive: the same 5 classes."},
     ],
     "answer": {"value": "5", "number": 5, "matchesKey": True},
-    "shortcut": "Merge the identical rows first ($B = E$, $D = H$); then $A \\to (F, B)$ and $C \\to (F, E = B)$ are identical too. Five rows remain, and their output rows plus one round of refinement show no further merge: 5. (Identical-row merging happens to finish this table; it is not a complete method in general.)",
+    "shortcut": "Merge equal rows: B = E and D = H. After renaming, A and C are equal too. Five rows are left. Their outputs are 00, 00, 10, 11, 01, and only A and B could still merge. On 0 they go to F and D, which differ: 5.\n\n- **Works when:** you also check the rows that are left.\n- **Fails when:** you stop when no rows are equal. In a table where two states lead to each other, they can still be equivalent.",
     "pitfalls": [
         "Counting the blocks of $P_0$ (4): two of those states are not equivalent ($A$ and $B$ differ on the input string 0 1: outputs 0, 1 from $A$ and 0, 0 from $B$).",
         "Merging $B = E$ and $D = H$ and stopping (6): after those merges $A$ and $C$ have identical rows as well.",

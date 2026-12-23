@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/state",
+  "title": "Two finished items, one state",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two short rules",
+        "rules": [
+          "S → aAb | aBc",
+          "A → d",
+          "B → d"
+        ]
+      }
+    ]
+  }
+}

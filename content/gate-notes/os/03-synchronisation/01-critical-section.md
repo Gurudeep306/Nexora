@@ -576,7 +576,7 @@ Six distinct values: {2, 3, 4, 5, 6, 7}. The extreme loads are 1 (nothing stored
 ::::example{#ex-num-4 level="gate" title="Two threads, two variables" depth="standard"}
 a = 0, b = 0. T1: a = a + 1; b = b + 1. T2: a = 2 * a; b = 2 * b. Statements atomic. Which (a, b) pairs are possible?
 
-:::step{why="Each variable is independent. For a: T1's statement turns 0 into 1 and T2's turns whatever it reads into double. If T2 reads before T1 stores, 2*0 = 0, then T1 makes it 1; if after, 2*1 = 2. So a ∈ {1, 2}."}
+:::step{why="Each variable is independent. For a: T1's statement turns 0 into 1 and T2's turns whatever it reads into double. If T2 reads before T1 stores, 2 × 0 = 0, then T1 makes it 1; if after, 2 × 1 = 2. So a ∈ {1, 2}."}
 Same for b: b ∈ {1, 2}, independently of a.
 :::
 

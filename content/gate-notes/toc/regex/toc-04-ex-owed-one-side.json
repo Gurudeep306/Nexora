@@ -1,0 +1,29 @@
+{
+  "title": "In front, or around",
+  "kind": "owed",
+  "pairs": [
+    {
+      "name": "In front or around",
+      "sides": [
+        {
+          "rule": "S → abS | ε",
+          "left": "ab",
+          "variable": "S",
+          "right": "",
+          "base": "",
+          "regular": true,
+          "makes": "(ab)*"
+        },
+        {
+          "rule": "S → aSb | ε",
+          "left": "a",
+          "variable": "S",
+          "right": "b",
+          "base": "",
+          "regular": false,
+          "makes": "aⁿbⁿ"
+        }
+      ]
+    }
+  ]
+}

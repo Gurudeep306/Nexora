@@ -1,0 +1,75 @@
+/*
+  Nexora Motion, decide (docs/ui/decide.md): the boards of the undecidability
+  chapter. Boxes are filled, as everywhere on the site; a line round a box
+  means only "this step is about it". The controls are the automata's.
+*/
+.dc-box rect { fill: var(--surface-3); stroke: transparent; stroke-width: 2; transition: fill 200ms, stroke 200ms; }
+.dc-box text { font-family: var(--fig-sans); font-weight: 600; fill: var(--fig-ink); dominant-baseline: central; transition: fill 200ms; }
+.dc-box text[data-mono], .dc-text[data-mono] { font-family: var(--fig-mono); }
+.dc-box[data-look='frame'] rect { fill: var(--fig-wash); }
+.dc-box[data-look='frame'] text { fill: var(--text-2); }
+.dc-box[data-tone='quiet'] text { fill: var(--text-3); }
+.dc-box[data-tone='strong'] rect { stroke: var(--fig-ink); }
+.dc-box[data-tone='now'] rect { fill: var(--fig-ink); }
+.dc-box[data-tone='now'] text { fill: var(--fig-on-ink); }
+.dc-box[data-tone='hot'] rect { fill: var(--fig-accent); }
+.dc-box[data-tone='hot'] text { fill: var(--fig-on-ink); }
+.dc-box[data-tone='ok'] rect { fill: color-mix(in oklab, var(--ok) 14%, var(--surface-1)); }
+.dc-box[data-tone='ok'] text { fill: var(--ok); }
+.dc-box[data-tone='bad'] rect { fill: color-mix(in oklab, var(--err) 12%, var(--surface-1)); }
+.dc-box[data-tone='bad'] text { fill: var(--err); }
+.dc-box[data-tone='ghost'] rect { fill: transparent; stroke: var(--fig-faint); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.dc-box[data-tone='ghost'] text { fill: var(--text-3); }
+
+.dc-text { font-family: var(--fig-sans); fill: var(--text-2); dominant-baseline: central; }
+.dc-text[data-tone='strong'], .dc-text[data-tone='now'] { fill: var(--fig-ink); }
+.dc-text[data-tone='hot'] { fill: var(--fig-accent); }
+.dc-text[data-tone='ok'] { fill: var(--ok); }
+.dc-text[data-tone='bad'] { fill: var(--err); }
+
+.dc-wire path { fill: none; stroke: var(--fig-quiet); stroke-width: 1.5; stroke-linejoin: round; transition: stroke 180ms; }
+.dc-wire polygon { fill: var(--fig-line); }
+.dc-wire[data-tone='hot'] path { stroke: var(--fig-accent); stroke-width: 2.5; }
+.dc-wire[data-tone='hot'] polygon { fill: var(--fig-accent); }
+.dc-wire[data-tone='bad'] path { stroke: var(--err); stroke-width: 2; }
+.dc-wire[data-tone='bad'] polygon { fill: var(--err); }
+
+/* the reader's own case */
+.dc-picks { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.dc-picks .am-try { font-family: var(--fig-sans); }
+/* too long for one line: the label goes above the choices, and no choice is squeezed */
+.dc-choice { flex-wrap: wrap; max-width: 100%; }
+.dc-label { font-size: 14px; color: var(--text-2); }
+
+/* make it yourself */
+.dc-grid { border-collapse: separate; border-spacing: 4px; max-width: 100%; font-size: 14px; }
+.dc-grid th { padding: 4px 6px; font-weight: 500; color: var(--text-3); text-align: center; overflow-wrap: normal; }
+.dc-grid tbody th { text-align: start; font-weight: 550; color: var(--text); overflow-wrap: normal; }
+.dc-grid td { padding: 0; }
+.dc-grid .am-cellbtn { width: 100%; min-width: 48px; padding: 0 8px; font: 600 13px/1.2 var(--fig-sans); }
+.dc-grid .am-cellbtn[data-say='good'] { background: color-mix(in oklab, var(--ok) 14%, var(--surface-1)); color: var(--ok); }
+.dc-grid .am-cellbtn[data-say='bad'] { background: color-mix(in oklab, var(--err) 12%, var(--surface-1)); color: var(--err); }
+.dc-grid .am-cellbtn[data-wrong] { box-shadow: 0 0 0 2px var(--fig-ink); }
+.dc-grid tr[data-out] :is(td, th) { padding-top: 10px; }
+.dc-out { display: grid; place-items: center; height: 40px; font: 600 14px var(--fig-mono); color: var(--fig-accent); }
+.dc-order { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; max-width: 340px; }
+.dc-order li { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 0 12px; border-radius: 8px; background: var(--surface-3); font-size: 15px; font-weight: 550; color: var(--text); }
+.dc-order li[data-empty] { font-weight: 400; color: var(--text-3); }
+.dc-order b { font: 600 13px var(--fig-mono); color: var(--text-3); }
+.dc-tile { display: inline-grid; min-width: 56px; padding: 6px 10px; border: 0; border-radius: 8px; background: var(--surface-3); font: 600 15px/24px var(--fig-mono); color: var(--text); text-align: center; cursor: pointer; }
+.dc-tile b { font-weight: 600; }
+.dc-tile b ~ b { border-top: 1px solid var(--fig-faint); }
+.dc-rows { display: grid; gap: 4px; min-height: 68px; overflow-x: auto; }
+.dc-row { display: flex; align-items: center; gap: 2px; }
+.dc-row > span:first-child { flex: 0 0 60px; font-size: 13px; color: var(--text-3); }
+.dc-row i { display: grid; place-items: center; flex: 0 0 24px; height: 30px; border-radius: 4px; background: var(--surface-3); font: 600 14px var(--fig-mono); color: var(--text); }
+.dc-row i[data-bad] { background: color-mix(in oklab, var(--err) 12%, var(--surface-1)); color: var(--err); }
+:root[data-ui='ink'] .rf-prose .dc-grid { display: table; margin: 0; border-collapse: separate; border-spacing: 4px; }
+/* the reader pads every table cell; here that made a table wider than a phone */
+:root[data-ui='ink'] .rf-prose .dc-grid :is(th, td) { padding: 0; border: 0; box-shadow: none; }
+:root[data-ui='ink'] .rf-prose .dc-grid th { padding: 4px 6px; }
+:root[data-ui='ink'] .rf-prose .dc-grid tr[data-out] :is(td, th) { padding-top: 10px; }
+:root[data-ui='ink'] .rf-prose .dc-order li { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .dc-stage * { transition: none !important; }
+}

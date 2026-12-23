@@ -1,0 +1,51 @@
+/* Admin → Device errors: one toolbar, link tabs, a card of rows, a side sheet. */
+:root[data-ui='ink'] .eri { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+:root[data-ui='ink'] .eri-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+:root[data-ui='ink'] .eri-line { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .eri-link { padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+:root[data-ui='ink'] .eri-msg { display: grid; justify-items: start; gap: var(--s3); padding: var(--s6) var(--card-pad); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .eri-msg p { margin: 0; }
+:root[data-ui='ink'] .eri-skel { block-size: 320px; }
+:root[data-ui='ink'] .eri-list { margin: 0; padding: 0; list-style: none; overflow: hidden; }
+:root[data-ui='ink'] .eri-list > li + li { box-shadow: inset 0 1px 0 var(--hair); }
+:root[data-ui='ink'] .eri-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto 84px 76px; align-items: center; gap: var(--s4); inline-size: 100%; padding: var(--s3) var(--card-pad);
+  border: 0; background: none; color: inherit; text-align: start; cursor: pointer; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui);
+}
+:root[data-ui='ink'] .eri-row:hover { background-color: var(--hover); }
+:root[data-ui='ink'] .eri-row:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; border-radius: var(--r-sm); }
+:root[data-ui='ink'] .eri-glyph { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2); }
+:root[data-ui='ink'] .eri-main { display: grid; gap: 2px; min-inline-size: 0; }
+:root[data-ui='ink'] .eri-msgline { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .eri-meta { display: flex; flex-wrap: wrap; gap: 0 var(--s3); min-inline-size: 0; color: var(--text-2); }
+:root[data-ui='ink'] .eri-meta code { overflow-wrap: anywhere; color: var(--text); font: var(--w-ui) 0.92em / var(--lh-sm) var(--font-code); }
+:root[data-ui='ink'] .eri-back { color: var(--err); font-weight: var(--w-label); }
+:root[data-ui='ink'] .eri-ok { color: var(--ok); }
+:root[data-ui='ink'] .eri-bars { display: inline-flex; align-items: flex-end; gap: 2px; block-size: 28px; }
+:root[data-ui='ink'] .eri-bars > span { inline-size: 6px; border-radius: 2px 2px 0 0; background-color: var(--text-2); }
+:root[data-ui='ink'] .eri-bars > span:nth-last-child(n + 15) { display: none; }
+:root[data-ui='ink'] .eri-bars > span[data-none] { block-size: 2px; border-radius: 1px; background-color: var(--hair); }
+:root[data-ui='ink'] .eri-n { color: var(--text); text-align: end; white-space: nowrap; }
+:root[data-ui='ink'] :is(.eri-unit, .eri-when) { color: var(--text-2); white-space: nowrap; }
+:root[data-ui='ink'] .eri-when { text-align: end; }
+@media (max-width: 767.98px) {
+  :root[data-ui='ink'] .eri-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s3); }
+  :root[data-ui='ink'] :is(.eri-glyph, .eri-bars) { display: none; }
+  :root[data-ui='ink'] .eri-main { grid-column: 1 / -1; }
+  :root[data-ui='ink'] .eri-msgline { white-space: normal; overflow-wrap: anywhere; }
+  :root[data-ui='ink'] .eri-n { text-align: start; }
+}
+
+/* The sheet. */
+:root[data-ui='ink'] .eri-title { overflow-wrap: anywhere; }
+:root[data-ui='ink'] .eri-sheet { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s5); }
+:root[data-ui='ink'] .eri-acts { display: flex; flex-wrap: wrap; gap: var(--s2); }
+:root[data-ui='ink'] .eri-kv { display: grid; margin: 0; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .eri-kv div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--s3); padding-block: var(--s2); border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .eri-kv dt { color: var(--text-2); }
+:root[data-ui='ink'] .eri-kv dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+:root[data-ui='ink'] .eri-h { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .eri-stack { overflow: auto; max-block-size: 20rem; margin: 0; padding: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-ui) var(--t-cap) / var(--lh-sm) var(--font-code); white-space: pre; }
+:root[data-ui='ink'] .eri-refs { display: grid; margin: 0; padding: 0; list-style: none; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .eri-refs li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s3); padding-block: 6px; border-block-end: 1px solid var(--hair); color: var(--text-2); }
+:root[data-ui='ink'] .eri-refs code { color: var(--text); font-family: var(--font-code); }

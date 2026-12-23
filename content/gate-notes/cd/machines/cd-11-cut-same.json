@@ -1,0 +1,18 @@
+{
+ "kind": "compiler",
+ "view": "blocks/cut",
+ "title": "A jump to the very next line",
+ "data": {
+  "tries": [
+   {
+    "name": "To the next line",
+    "lines": [
+     "x = 1",
+     "if a < b goto 3",
+     "x = x + 1",
+     "print x"
+    ]
+   }
+  ]
+ }
+}

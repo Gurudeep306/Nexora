@@ -1,0 +1,728 @@
+[
+ {
+  "id": "nx-cd-06-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Consider the grammar\n\n`S → AB`\n\n`A → a`\n\n`B → b | ε`\n\nHow many reduce entries does its SLR(1) table have? Do not count the accept.",
+  "answer": 5,
+  "solution": [
+   "FOLLOW(S) = `{$}`. After an A comes `b`, or the end of the input when B is empty: FOLLOW(A) = `{b, $}`. FOLLOW(B) = `{$}`.",
+   "Every rule is finished in exactly one state. `B → ε` is finished in the state after A.",
+   "The entries are 1 for `S → AB`, 2 for `A → a`, 1 for `B → b` and 1 for `B → ε`: 5 in all."
+  ],
+  "concept": "One finished item gives one reduce entry for each token of FOLLOW of its left side.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "FOLLOW(A) also holds the end of the input, because B can be empty."
+   },
+   {
+    "answer": 12,
+    "why": "This is the LR(0) table: 4 finished items times 3 columns."
+   }
+  ],
+  "blocks": [
+   "ex-entries",
+   "trick-count-follow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A grammar has an LR(0) table with one conflict. Its SLR(1) table is made from it. Which statements are always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both tables have the same number of states"
+   },
+   {
+    "l": "B",
+    "t": "Every shift entry of the LR(0) table is still there"
+   },
+   {
+    "l": "C",
+    "t": "Some cell gets an action that it did not have before"
+   },
+   {
+    "l": "D",
+    "t": "The conflict disappears"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "SLR(1) uses the LR(0) states and the moves between them. So A and B are true.",
+   "The only change is that a reduce leaves the columns outside FOLLOW. No cell gets anything new, so C is false.",
+   "The conflict stays if its token is in FOLLOW. `S → L = R | R`, `L → * R | id`, `R → L` keeps one, so D is false."
+  ],
+  "concept": "From LR(0) to SLR(1) only reduces can go away.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "SLR(1) removes entries. It never writes a new one."
+   },
+   {
+    "answer": "D",
+    "why": "FOLLOW may hold the very token of the conflict."
+   }
+  ],
+  "blocks": [
+   "fig-fewer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-01-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Consider the grammar\n\n`S → id | V = E`\n\n`V → id`\n\n`E → V | n`\n\nThe parser has read one `id`. What does the SLR(1) table hold in this state?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Two reduces under `$`, one reduce under `=`"
+   },
+   {
+    "l": "B",
+    "t": "One reduce under `$`, one reduce under `=`"
+   },
+   {
+    "l": "C",
+    "t": "A shift and a reduce under `=`"
+   },
+   {
+    "l": "D",
+    "t": "One reduce under `$` and a shift under `=`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "After `id` the state holds `S → id •` and `V → id •`. Both are finished and nothing can be shifted.",
+   "FOLLOW(S) = `{$}`. V stands before `=`, and E can be a V at the end of the input: FOLLOW(V) = `{=, $}`.",
+   "So under `=` stands one reduce, and under `$` stand two: a reduce-reduce conflict."
+  ],
+  "concept": "Two finished items in one state clash on every token that both FOLLOW sets hold.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`E → V` puts the end of the input into FOLLOW(V) as well."
+   },
+   {
+    "answer": "C",
+    "why": "The `=` is shifted only after `id` was reduced to V."
+   }
+  ],
+  "blocks": [
+   "fig-state",
+   "ex-two"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these grammars are SLR(1)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`S → aS | a`"
+   },
+   {
+    "l": "B",
+    "t": "`S → aSa | a`"
+   },
+   {
+    "l": "C",
+    "t": "`S → Sa | a`"
+   },
+   {
+    "l": "D",
+    "t": "`S → Ab | ab`, `A → a`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: after `a` the state holds `S → a • S` and `S → a •`, and it shifts `a`. FOLLOW(S) = `{$}`, so nothing clashes.",
+   "B: FOLLOW(S) = `{a, $}`. After `a` the parser may shift `a` or reduce by `S → a`: a conflict.",
+   "C: a finished item always stands alone, so the grammar is even LR(0).",
+   "D: after `a` it can reduce by `A → a` on `b` or shift `b`. The string `ab` has two trees, so no method helps."
+  ],
+  "concept": "Look for a shift token that is in FOLLOW of a finished item of the same state.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The S inside is followed by a, the same token that starts a new S."
+   },
+   {
+    "answer": "D",
+    "why": "FOLLOW(A) = `{b}`, and `S → a • b` waits for `b` too."
+   }
+  ],
+  "blocks": [
+   "fig-state",
+   "trick-suffix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Consider the grammar\n\n`E → E + E | - E | id`\n\nHow many cells of its SLR(1) table hold two actions?",
+  "answer": 2,
+  "solution": [
+   "FOLLOW(E) = `{+, $}`. The `-` is not in it, because no E stands before a `-`.",
+   "Two states mix a finished item with `E → E • + E`: the state after `E + E` and the state after `- E`.",
+   "In both, `+` can be shifted and is in FOLLOW(E). One cell each: 2."
+  ],
+  "concept": "Find every state with a finished item and a dot before a token, then test that token in FOLLOW.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "After `- E` there is a choice as well: `- E + E` can be grouped in two ways."
+   },
+   {
+    "answer": 4,
+    "why": "Only the token `+` is a problem. A `-` can never follow a finished E."
+   }
+  ],
+  "blocks": [
+   "fig-state",
+   "ex-times"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-02-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Consider the grammar\n\n`S → ABc`\n\n`A → a | Aa`\n\n`B → b | ε`\n\nWhat is the lookahead set of `A → • a` in the first state of the CLR(1) parser?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`{b, c}`"
+   },
+   {
+    "l": "B",
+    "t": "`{a, b, c}`"
+   },
+   {
+    "l": "C",
+    "t": "`{a, b, c, $}`"
+   },
+   {
+    "l": "D",
+    "t": "`{b}`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In `S → • ABc, $` the rest after A is `Bc`. B can be empty, so it starts with `b` or `c`.",
+   "In `A → • Aa` the rest after A is `a`. So the rules of A get `a` as well.",
+   "Together: `{a, b, c}`. The end of the input is not there, because the `c` never vanishes."
+  ],
+  "concept": "The new lookaheads are what the rest of the item can start with, over all items that want this variable.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The left recursive rule adds `a`."
+   },
+   {
+    "answer": "C",
+    "why": "`$` is handed on only when everything behind A can vanish."
+   },
+   {
+    "answer": "D",
+    "why": "B can be empty, and then `c` follows A."
+   }
+  ],
+  "blocks": [
+   "ex-looks",
+   "ex-vanish",
+   "trick-cover"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The SLR(1) parser of `S → aSb | ab` has 6 states. How many states has its CLR(1) parser?",
+  "answer": 10,
+  "solution": [
+   "Outside, an S is followed by the end of the input. Inside `a … b` it is followed by `b`.",
+   "State 0 and the accepting state exist only outside: 2 states.",
+   "The states after `a`, `aS`, `aSb` and `ab` have a version with `$` and one with `b`: $4 \\times 2 = 8$. In all 10."
+  ],
+  "concept": "A state is doubled when its items can be entered with two different lookaheads.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is the LALR(1) number. CLR(1) keeps the versions apart."
+   },
+   {
+    "answer": 12,
+    "why": "State 0 and the accepting state have no second version."
+   }
+  ],
+  "blocks": [
+   "ex-states",
+   "trick-two-places"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Two sets of LR(1) items:\n\n| Set 1 | Set 2 |\n|---|---|\n| `P → x •`, lookaheads `p`, `q` | `P → x •`, lookahead `r` |\n| `Q → x •`, lookahead `s` | `Q → x •`, lookaheads `q`, `t` |\n\nWhat happens when the LALR(1) parser is built?",
+  "options": [
+   {
+    "l": "A",
+    "t": "They are not merged, because the lookaheads differ"
+   },
+   {
+    "l": "B",
+    "t": "They are merged without a conflict"
+   },
+   {
+    "l": "C",
+    "t": "They are merged, with a reduce-reduce conflict on `q`"
+   },
+   {
+    "l": "D",
+    "t": "They are merged, with a reduce-reduce conflict on `r` and `s`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The items without lookaheads are the same, so the sets are merged.",
+   "United, `P → x •` has `{p, q, r}` and `Q → x •` has `{q, s, t}`.",
+   "Both hold `q`: a reduce-reduce conflict that neither set had alone."
+  ],
+  "concept": "Unite row by row, then look for a token that stands in two rows of finished items.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Different lookaheads are the reason to merge, not a reason against it."
+   },
+   {
+    "answer": "D",
+    "why": "`r` belongs only to P and `s` only to Q, before and after merging."
+   }
+  ],
+  "blocks": [
+   "ex-cross",
+   "fig-merge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The CLR(1) table of a grammar has no conflict. Its LALR(1) table has one. Which statements must be true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The conflict is reduce-reduce"
+   },
+   {
+    "l": "B",
+    "t": "The grammar is not SLR(1)"
+   },
+   {
+    "l": "C",
+    "t": "The CLR(1) table has more states than the LALR(1) table"
+   },
+   {
+    "l": "D",
+    "t": "The grammar is ambiguous"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Merging cannot create a shift-reduce conflict, because a shift does not depend on lookaheads. So A is true.",
+   "Every SLR(1) grammar is LALR(1). This one is not LALR(1), so B is true.",
+   "The conflict came from merging, so at least two states became one. C is true.",
+   "A conflict-free CLR(1) table gives each string one tree. So the grammar is unambiguous and D is false."
+  ],
+  "concept": "A conflict that only merging makes is reduce-reduce and needs at least one pair of twins.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Being CLR(1) already proves that the grammar is unambiguous."
+   }
+  ],
+  "blocks": [
+   "trick-who-asks",
+   "fig-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$n_S$, $n_L$ and $n_C$ are the numbers of states of the SLR(1), LALR(1) and CLR(1) parsers of one grammar. Which statements are always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$n_S = n_L$"
+   },
+   {
+    "l": "B",
+    "t": "$n_L < n_C$"
+   },
+   {
+    "l": "C",
+    "t": "If $n_L = n_C$, the LALR(1) and CLR(1) tables are the same up to the names of the states"
+   },
+   {
+    "l": "D",
+    "t": "If the SLR(1) table has a shift-reduce conflict, the CLR(1) table has one too"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Merging leaves one state for each LR(0) set, so A is true.",
+   "In `S → aS | b` all three have 5 states, so B is false.",
+   "If no two CLR(1) states share a core, nothing is merged and nothing changes. C is true.",
+   "`S → L = R | R`, `L → * R | id`, `R → L` has a shift-reduce conflict in SLR(1) and none in CLR(1). D is false."
+  ],
+  "concept": "Merging changes a table only when there are twins, and SLR(1) conflicts may come from a wide FOLLOW.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The numbers can be equal. The safe relation is $n_L \\le n_C$."
+   },
+   {
+    "answer": "D",
+    "why": "This holds from LALR(1) to CLR(1), not from SLR(1)."
+   }
+  ],
+  "blocks": [
+   "trick-equal-first",
+   "trick-who-asks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-03-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Consider the grammar\n\n`S → Ax | By`\n\n`A → Aa | a`\n\n`B → Ba | a`\n\nWhich statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is SLR(1)"
+   },
+   {
+    "l": "B",
+    "t": "It is LALR(1), not SLR(1)"
+   },
+   {
+    "l": "C",
+    "t": "It is CLR(1), not LALR(1)"
+   },
+   {
+    "l": "D",
+    "t": "It is not CLR(1)"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "After the first `a` the state holds `A → a •` and `B → a •`.",
+   "In `S → • Ax` and `A → • Aa` the A stands before `x` and `a`. In the same way B stands before `y` and `a`.",
+   "Both reduces have the lookahead `a`: a reduce-reduce conflict even in CLR(1). The deciding `x` or `y` is too far away."
+  ],
+  "concept": "If the real lookaheads of one state meet, no method with one token helps.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "FOLLOW(A) = `{a, x}` and FOLLOW(B) = `{a, y}` share `a`."
+   },
+   {
+    "answer": "C",
+    "why": "The clash is in the CLR(1) state itself, before any merging."
+   }
+  ],
+  "blocks": [
+   "trick-real-look",
+   "ex-place-k2"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-03-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Consider the grammar\n\n`S → aAc | aBd | bAd | bBc`\n\n`A → e`\n\n`B → e`\n\nWhich statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is SLR(1)"
+   },
+   {
+    "l": "B",
+    "t": "It is LALR(1), not SLR(1)"
+   },
+   {
+    "l": "C",
+    "t": "It is CLR(1), not LALR(1)"
+   },
+   {
+    "l": "D",
+    "t": "It is not CLR(1)"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "After `ae` both items are finished: A on `c`, B on `d`. After `be`: A on `d`, B on `c`. Each state is fine, so the grammar is CLR(1).",
+   "The two states have the same items. LALR(1) merges them, and both items reduce on `c` and on `d`.",
+   "So it is not LALR(1), and then not SLR(1) either."
+  ],
+  "concept": "Crossed lookaheads in two states with the same items are the sign of “CLR(1) only”.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Look for twins: the state after `be` has the same two items."
+   },
+   {
+    "answer": "D",
+    "why": "With the first token on the stack, the two states are kept apart in CLR(1)."
+   }
+  ],
+  "blocks": [
+   "trick-real-look",
+   "fig-place"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every LR(0) grammar is SLR(1)"
+   },
+   {
+    "l": "B",
+    "t": "Every LL(1) grammar is LALR(1)"
+   },
+   {
+    "l": "C",
+    "t": "Every LL(1) grammar is CLR(1)"
+   },
+   {
+    "l": "D",
+    "t": "Every unambiguous grammar is CLR(1)"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: SLR(1) only removes reduces from the LR(0) table. If that had no conflict, none appears.",
+   "B: `S → (X | E] | F)`, `X → E) | F]`, `E → A`, `F → A`, `A → ε` is LL(1), and merging gives it a reduce-reduce conflict.",
+   "C is true: a CLR(1) parser has seen more than the LL(1) parser when it must decide.",
+   "D: `S → Aab | Bac`, `A → d`, `B → d` is unambiguous and needs two tokens of lookahead."
+  ],
+  "concept": "LL(1) lies inside CLR(1) only, and every method takes only some of the unambiguous grammars.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Many books say so. One counterexample is enough."
+   },
+   {
+    "answer": "D",
+    "why": "The way round that holds: every CLR(1) grammar is unambiguous."
+   }
+  ],
+  "blocks": [
+   "trick-three-witnesses",
+   "fig-apart"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The LALR(1) table of a grammar $G$ has no conflict. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$G$ is SLR(1)"
+   },
+   {
+    "l": "B",
+    "t": "$G$ is LL(1)"
+   },
+   {
+    "l": "C",
+    "t": "$G$ is CLR(1) and unambiguous"
+   },
+   {
+    "l": "D",
+    "t": "The language of $G$ is regular"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "LALR(1) grammars lie inside the CLR(1) grammars.",
+   "A table without conflicts gives each string one run, so one parse tree.",
+   "A and B fail for `S → L = R | R`, `L → * R | id`, `R → L`. D fails for `S → aSb | c`."
+  ],
+  "concept": "A clean table of a weaker method proves membership in every stronger class.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The arrow goes the other way: SLR(1) implies LALR(1)."
+   },
+   {
+    "answer": "B",
+    "why": "Left recursion is no problem for LALR(1), and it is never LL(1)."
+   }
+  ],
+  "blocks": [
+   "fig-borders",
+   "ex-claims"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-03-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "For one grammar the SLR(1) and the LALR(1) table are compared cell by cell. Which of these can be found?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A cell with a reduce in SLR(1) and an error in LALR(1)"
+   },
+   {
+    "l": "B",
+    "t": "A cell with an error in SLR(1) and a reduce in LALR(1)"
+   },
+   {
+    "l": "C",
+    "t": "A cell with a shift and a reduce in SLR(1) and only the shift in LALR(1)"
+   },
+   {
+    "l": "D",
+    "t": "A goto entry that differs"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "LALR(1) reduces on a part of FOLLOW. So a reduce can go away, and never appears: A yes, B no.",
+   "C happens in `S → L = R | R`, `L → * R | id`, `R → L` after one L, under `=`.",
+   "The states and the moves between them are the same, so D is impossible."
+  ],
+  "concept": "From SLR(1) to LALR(1) reduces can only leave.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Every real lookahead is in FOLLOW, so SLR(1) reduces there too."
+   }
+  ],
+  "blocks": [
+   "fig-shared",
+   "trick-only-reduces"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The rules `E → E + E | E × E | number` are given to Yacc with no precedence. It settles each conflict in its usual way. What is the value of `2 × 1 + 3 × 2 + 1`?",
+  "answer": 20,
+  "solution": [
+   "The default is shift. So every operator waits until everything behind it has been worked out.",
+   "The grouping is `2 × (1 + (3 × (2 + 1)))`.",
+   "$2 + 1 = 3$, $3 \\times 3 = 9$, $1 + 9 = 10$, $2 \\times 10 = 20$."
+  ],
+  "concept": "With the default shift, equal rank and right grouping: work from the end.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "This is the usual order of × before +. The grammar does not say that."
+   },
+   {
+    "answer": 11,
+    "why": "This groups from the left: $((2 \\times 1 + 3) \\times 2) + 1$. The default shift groups from the right."
+   }
+  ],
+  "blocks": [
+   "trick-from-end",
+   "ex-yacc-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-06-03-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Yacc is given `S → iSeS | iS | a`, where `i` stands for “if … then” and `e` for “else”. No precedence is declared. How does the parser read `iiaea`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It reports a syntax error"
+   },
+   {
+    "l": "B",
+    "t": "The `e` belongs to the first `i`"
+   },
+   {
+    "l": "C",
+    "t": "The `e` belongs to the second `i`"
+   },
+   {
+    "l": "D",
+    "t": "It gives both parse trees"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "After `iiS` the next token is `e`. The parser may reduce by `S → iS` or shift the `e`.",
+   "The default is shift. So the `e` joins the `i` nearest to it, the second one.",
+   "This is also what C and Java want, so the default is left as it is."
+  ],
+  "concept": "Shift before reduce gives an else to the nearest open if.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That would need the reduce by `S → iS` first."
+   },
+   {
+    "answer": "D",
+    "why": "A Yacc table has one action in each cell in the end, so there is one tree."
+   }
+  ],
+  "blocks": ["fig-yacc", "trick-stack-against-next"],
+  "source": "nexora"
+ }
+]
