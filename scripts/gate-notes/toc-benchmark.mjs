@@ -2,10 +2,13 @@
 /*
   The part of the Theory of Computation benchmark a program can measure
   (docs/gate/toc/BENCHMARK.md). Every lesson of every chapter is held to the
-  same numbers; the rest of the benchmark is read by a person.
+  same numbers; the rest of the benchmark is read by a person. Compiler Design
+  (docs/gate/cd/BENCHMARK.md) is held to them too.
 
     node scripts/gate-notes/toc-benchmark.mjs            # every toc lesson
     node scripts/gate-notes/toc-benchmark.mjs 06         # one chapter
+    node scripts/gate-notes/toc-benchmark.mjs cd         # every Compiler Design lesson
+    node scripts/gate-notes/toc-benchmark.mjs cd 04      # one chapter of it
 */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -133,19 +136,19 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts } 
   return out
 }
 
-/** Every toc lesson with its problems. */
-export function checkCourse(root = ROOT, only = '') {
+/** Every lesson of a subject with its problems. */
+export function checkCourse(root = ROOT, only = '', subject = 'toc') {
   const bank = JSON.parse(fs.readFileSync(path.join(root, 'src/gate/questions.json'), 'utf8'))
   const years = Object.fromEntries((Array.isArray(bank) ? bank : bank.questions).map((q) => [q.id, q.year]))
   const solutions = path.join(root, 'src/gate/solutions')
   const shortcuts = Object.fromEntries(fs.readdirSync(solutions).filter((f) => f.endsWith('.json')).flatMap((f) => Object.entries(JSON.parse(fs.readFileSync(path.join(solutions, f), 'utf8')).solutions).map(([id, x]) => [id, x.shortcut])))
-  const dir = path.join(root, 'content/gate-notes/toc')
+  const dir = path.join(root, 'content/gate-notes', subject)
   const out = []
   for (const ch of fs.readdirSync(dir).filter((d) => /^\d\d-/.test(d) && d.startsWith(only)).sort()) {
     const file = path.join(dir, ch, 'practice.json')
     const all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : []
     for (const f of fs.readdirSync(path.join(dir, ch)).filter((x) => /^\d\d-.*\.md$/.test(x)).sort()) {
-      const practice = all.filter((q) => q.id.startsWith(`nx-toc-${ch.slice(0, 2)}-${f.slice(0, 2)}-`))
+      const practice = all.filter((q) => q.id.startsWith(`nx-${subject}-${ch.slice(0, 2)}-${f.slice(0, 2)}-`))
       out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts }) })
     }
   }
@@ -153,7 +156,8 @@ export function checkCourse(root = ROOT, only = '') {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const rows = checkCourse(ROOT, process.argv[2])
+  const [a = '', b = ''] = process.argv.slice(2)
+  const rows = /^\d*$/.test(a) ? checkCourse(ROOT, a) : checkCourse(ROOT, b, a)
   for (const r of rows) {
     console.log(`${r.problems.length ? '✗' : '✓'} ${r.lesson}`)
     for (const p of r.problems) console.log(`    ${p}`)

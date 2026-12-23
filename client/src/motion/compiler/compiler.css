@@ -1,0 +1,16 @@
+/* Nexora Motion, compiler: only what the shared controls (automata.css) do not have. The drawing is motion.css. */
+.cp { min-width: 0; }
+.cp .cp-name { font-family: var(--fig-sans); }
+.cp .cp-seg { flex-wrap: wrap; }
+.cp-own { flex-basis: 100%; display: grid; gap: 8px; justify-items: start; }
+.am-run .cp-lines { width: 100%; max-width: 34em; height: auto; padding: 8px 12px; line-height: 1.6; resize: vertical; }
+.cp-task { display: grid; gap: 14px; padding: var(--card-pad); border-radius: var(--r-md); background: var(--surface-1); box-shadow: var(--shadow-1); }
+.cp-ask { margin: 0; font-weight: 600; color: var(--text); }
+.cp-gap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.cp-gap-name { min-width: 5.5em; font: 500 14px var(--fig-mono); color: var(--text-2); }
+.cp-gap .am-try { background: var(--surface-2); }
+.cp-gap .am-try[aria-pressed='true'] { background: var(--text); color: var(--surface-1); }
+.cp-say { margin: 0; color: var(--text-2); }
+.cp-say:empty { display: none; }
+.cp-say[data-ok='true'] { color: var(--ok); }
+.cp-say[data-ok='false'] { color: var(--err); }

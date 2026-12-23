@@ -779,6 +779,9 @@ from a range, since test files run in parallel and a clash fails the run.
   renaming a `:::trick`, run `python3 content/gate-notes/_checks/toc/ch11_trick_page.py --write`.
   Job book, the split into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`;
   every category and its past questions: `docs/gate/toc/OUTLINE.md`.
+- **GATE Compiler Design** (`content/gate-notes/cd/`, being built in parallel parts) follows the TOC course's bar. Job book
+  `docs/gate/notes-pipeline/cd.md`, outline `docs/gate/cd/OUTLINE.md`, figures `docs/ui/compiler-figures.md` (one shell,
+  one views file per chapter in `client/src/motion/compiler/views/`; the parser engine is `compiler/grammar.ts`).
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

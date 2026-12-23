@@ -1,0 +1,62 @@
+# Compiler Design figures
+
+One shell for every chapter. You write a function from data to steps; the shell gives the reader's input, tasks, Play,
+the scrubber, keys, speed, full screen, phone layout and reduced motion. Code: `client/src/motion/compiler/`.
+
+## A figure file
+
+`content/gate-notes/cd/machines/cd-NN-name.json`, shown with `:::machine{#fig-name spec="cd-NN-name" depth="quick"}`:
+
+```json
+{ "kind": "compiler", "view": "ll/run", "title": "Stack, input and tree",
+  "hint": "The top of the stack and the next token decide every move.",
+  "data": { "rules": ["E → T E'", "E' → + T E' | ε", "T → id | ( E )"], "tries": ["id + id", "id )"] } }
+```
+
+`"rest": "last"` rests on the finished picture. What `data` holds is up to the view.
+
+## Adding a view
+
+Each chapter has one file in `compiler/views/`, which only its own part edits:
+
+| File | Chapter | File | Chapter |
+|---|---|---|---|
+| `pipeline.ts` | 1 | `code.ts` | 8 |
+| `lexer.ts` | 2 | `runtime.ts` | 9 |
+| `repair.ts` | 3 | `scope.ts` | 10 |
+| `ll.ts` | 4 | `blocks.ts` | 11 |
+| `lr0.ts` | 5 | `flow.ts` | 12 |
+| `lr.ts` | 6 | `registers.ts` | 13 |
+| `attributes.ts` | 7 | | |
+
+When a file passes about 400 lines, move the work to `compiler/<chapter>/` and keep the table of views in it. `views.ll.run`
+and `views.ll.cell` are the examples to copy. A view has:
+
+- `controls(data)`: what the reader can change. `text` (one line), `lines` (a grammar or a program), `choice`, `number`.
+- `make(data, input)`: the steps, written with the recorder (`motion/record.ts`, `docs/ui/motion-library.md`):
+  `m.table`, `m.grid`, `m.stack`, `m.array`, `m.tree`, `m.graph`, `m.scope`, `m.timeline`, `m.list`, … then
+  `m.step(title, reason)`. Pass `code` to `motion()` and `line` to `step` for a program with its current line lit.
+  Throw an `Error` with a plain sentence for input it cannot take; the reader sees that sentence.
+- or `task(data)`: something the reader makes, with gaps to choose or type, and an exact check. When a wrong answer can be
+  shown, return `show`, a Lesson of the case that breaks it. A lesson needs at least one task.
+- `problems(data)`: refuse bad data early, if `make` would not.
+
+A chapter that needs a drawing the recorder does not have adds its own kind, as in `docs/gate/toc/BENCHMARK.md` §9.
+
+**Reuse before you write:** `grammar.ts` (FIRST, FOLLOW, LL(1), items, automata, conflicts, both parser runs), `draw.ts`
+(`parseTree`: always use it for a tree, a plain `m.tree` lays out two-child nodes as a search tree), and the figures of the
+TOC course, which work in any subject: automata and NFAs (`automata.md`, `constructions.md`), derivations, two trees,
+operator order (`grammars.md`), regular expressions (`regex-figures.md`), stacks (`pushdown.md`).
+
+## What the build refuses
+
+`npm run notes:build` runs the figure on everything it offers and refuses: a picture wider than a phone's folded example
+(238 px, scaled by at most 9%), a step without a reason, a title over 60 or a reason over 260 characters, more than 40
+steps, a task that refuses its own answer or accepts a second one. `tests/compiler-figures.test.js` also checks every
+move: no box through a box, no arrow through a box.
+
+Room on a phone is about 4 boxes in a row or 4 leaves in a tree. For a wide table show the columns in use, set the
+structure's `textMode: 'wrap'` and `wrapMax`, or turn it (rules as rows). The reader's own input may be wider; it is
+scaled down, so limit its length in `make`.
+
+Look at a figure while you write it: `npm run client:dev`, then `/viz-lab?machine=cd/cd-04-run`.
