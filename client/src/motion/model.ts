@@ -148,7 +148,7 @@ export interface Structure {
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]
-  /** array: small cells close together (bit strings, an input tape). */
+  /** array: small cells close together (bit strings, an input tape). grid: small cells, for a wide table of single symbols on a phone. */
   dense?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean

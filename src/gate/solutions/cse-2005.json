@@ -806,7 +806,8 @@
       "pitfalls": [
         "The question has two true defects; answer the one the classic theory names (left recursion) unless told otherwise."
       ],
-      "verification": "Both defects verified directly; the record is flagged for review because (a) is also a true statement."
+      "verification": "Both defects verified directly; the record is flagged for review because (a) is also a true statement.",
+      "shortcut": "Read the first symbol: `A → A A` begins with A itself. A predictive parser would call `A()` again without reading. **B**.\n\n- **Works when:** the question asks what stops a **predictive** parser.\n- **Fails when:** it asks why no parser at all can work, not even LR(1). Then the reason is ambiguity, which is also true here."
     },
     "cse-2005-cs-15": {
       "approach": "Concept tested: **redundant inputs**. Write the output algebraically, $f = \\overline{\\overline{X\\bar Y} \\cdot YZ}$, simplify with De Morgan, and see which variable survives.",

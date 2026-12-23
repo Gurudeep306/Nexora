@@ -1519,7 +1519,8 @@
         "Adding $ to FOLLOW(B): $ is only in FOLLOW(S), and S always ends with a.",
         "Missing d by looking only at FOLLOW(A)."
       ],
-      "verification": "Possible strings: a, ba, da, bda — after B (b or ε) the next symbol is always d or a."
+      "verification": "Possible strings: a, ba, da, bda — after B (b or ε) the next symbol is always d or a.",
+      "shortcut": "After B stands D, and after `B D` always stands a. So the followers are what D starts with, and a: d and a. Their indices are 1 and 3, written in descending order: **31**.\n\n- **Works when:** a token closes every place where the variable stands.\n- **Fails when:** that token is missing. With `S → A` as the first rule, `$` takes the place of a, and the answer is 10."
     },
     "cse-2019-cs-20": {
       "approach": "The worst position for the pivot is an extreme of the array (partition of size 0 and n−1), which happens exactly when the smallest or largest element is chosen.",

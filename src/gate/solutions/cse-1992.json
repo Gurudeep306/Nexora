@@ -1111,7 +1111,8 @@
       "pitfalls": [
         "Assuming leftmost and rightmost derivations reach the same sentential forms — they reach the same **sentences**, not the same intermediate forms."
       ],
-      "verification": "Checked the example by listing every leftmost and rightmost form of $S \\to AB,\\, A \\to c,\\, B \\to b$."
+      "verification": "Checked the example by listing every leftmost and rightmost form of $S \\to AB,\\, A \\to c,\\, B \\to b$.",
+      "shortcut": "Test the smallest grammar with two variables side by side: `S → A B`, `A → c`, `B → b`. Leftmost never shows a token after A, rightmost shows b, and FOLLOW(A) is `{b}`. So (a) and (b) are true, (c) and (d) false.\n\n- **Works when:** the claims are about all grammars: one grammar kills (c) and (d).\n- **Fails when:** you test only one variable per rule, as `S → a S b | c`. There all three sets agree and (c) looks true."
     },
     "cse-1992-a-2-xiv": {
       "approach": "SLR(1) and LALR(1) are built on the same LR(0) item-set cores (LALR merges LR(1) states with equal cores), so the state machine — shifts and gotos — is identical. Only the look-aheads used for reductions differ: FOLLOW sets for SLR, propagated look-aheads for LALR.",

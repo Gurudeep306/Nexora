@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/first",
+  "title": "A grammar that makes only ε",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A B",
+          "A → ε",
+          "B → ε"
+        ]
+      }
+    ]
+  }
+}

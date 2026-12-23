@@ -5202,7 +5202,7 @@
           "reason": "Two parse trees: `if b then if b then a else a` for G1, `if b then if b then c else if b then c else c` for G2."
         }
       ],
-      "shortcut": "Both grammars have two $S$-alternatives that can begin with `if`, so neither is LL(1) — that settles (A), (B), (C). For (D), remember that the correct matched/unmatched grammar needs the then-part *and* the else-part of a matched statement to be matched; G2 allows an unmatched else-part.",
+      "shortcut": "Both grammars have two choices of S that can start with `if`. So neither is LL(1): C is true, A and B false. For D, look at the part before `else`: G2 lets an unmatched `if` stand after `else`, so the next `else` can belong to either. **C and D**.\n\n- **Works when:** two choices share a first token: that settles LL(1).\n- **Fails when:** you use it for D as well. A common start says nothing about ambiguity: `S → a b | a c` is unambiguous.",
       "pitfalls": [
         "Assuming G2 is the textbook unambiguous dangling-else fix — the else-branch of $M$ is $S$, not $M$.",
         "Thinking left factoring G1 makes it unambiguous — it remains ambiguous."

@@ -1837,7 +1837,8 @@
       "pitfalls": [
         "(D) is debatable — some accept function-pointer thunks as a simulation."
       ],
-      "verification": "Each statement checked against standard compiler-text facts (Aho–Sethi–Ullman)."
+      "verification": "Each statement checked against standard compiler-text facts (Aho–Sethi–Ullman).",
+      "shortcut": "Judge each line by one example. A: `E → E + T` calls itself for ever, true. B: postfix is hard to rearrange, false. C: no recursion and no pointers means fixed storage, true. E: variant records break typing, false. So **A and C**.\n\n- **Works when:** one example against a statement is enough to strike it out.\n- **Fails when:** an example speaks **for** it. D seems true on one macro, but no general rule of C gives call by name."
     },
     "cse-1991-a-3-xi": {
       "approach": "Mark each statement true or false; the question asks for the FALSE ones.",

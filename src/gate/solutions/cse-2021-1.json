@@ -2450,7 +2450,8 @@
           "reason": "① and ③, ④ are all non-blank."
         }
       ],
-      "verification": "Parse \"caf$\" (S ⇒ Rf ⇒ caTRf ⇒ caRf ⇒ caf): with S on c we need ①, and T on lookahead f/$ or c needs T → ε — consistent with (A)."
+      "verification": "Parse \"caf$\" (S ⇒ Rf ⇒ caTRf ⇒ caRf ⇒ caf): with S on c we need ①, and T on lookahead f/$ or c needs T → ε — consistent with (A).",
+      "shortcut": "`T → ε` goes under all of FOLLOW(T). T ends `S → d a T`, so `$` is in: ④ is ε, D is out. In `c a T R` the c of R follows T: ③ is ε, C is out. `R f` starts with c: ① is `S → R f`. **A**.\n\n- **Works when:** you ask only about the numbered cells.\n- **Fails when:** you stop at the neighbour of T. R can vanish, so f follows T too, as the printed cell shows."
     },
     "cse-2021-1-cs-32": {
       "approach": "Draw the precedence graph from conflicting pairs (same item, different transactions, at least one write); the schedule is conflict serializable iff the graph is acyclic.",

@@ -1,27 +1,34 @@
 /*
   Nexora Motion, compiler: the pictures of chapter 4 (Part C). `run` and `cell`
   are the two examples the other chapters can copy: a figure that runs the
-  reader's own input, and a task with an exact check.
+  reader's own input, and a task with an exact check. The others are in ../ll/:
+  sets.ts (FIRST and FOLLOW), table.ts (the table and the LL(1) test) and
+  descent.ts (functions, and top-down against bottom-up).
 */
 import { motion } from '../../record.ts'
 import type { Lesson } from '../../model.ts'
 import { cut, END, EPS, ll1Table, llRun, readGrammar, ruleText, starts, vanishes, type Grammar } from '../grammar.ts'
 import { parseTree } from '../draw.ts'
 import { view, type Views } from '../view.ts'
+import { descentViews } from '../ll/descent.ts'
+import { setViews } from '../ll/sets.ts'
+import { tableViews } from '../ll/table.ts'
 
 interface Run {
   rules: string[]
   tries: string[]
+  /** Leave the tree out: for a longer input, where only the stack matters. */
+  tree?: false
 }
 
 /** The predictive parser on one input: the stack, the input and the tree it builds. */
-function run(g: Grammar, word: string[]): Lesson {
+function run(g: Grammar, word: string[], withTree: boolean): Lesson {
   const m = motion({ id: 'll-run', eyebrow: 'LL(1)', title: 'Run the predictive parser' })
   const input = m.array('input', [...word, END], { title: 'Input', index: false })
   const stack = m.stack('stack', [END, g.start])
-  const tree = parseTree(m, 'tree', 'Parse tree')
-  const root = tree.node(g.start)
-  tree.setRoot(root)
+  const tree = withTree ? parseTree(m, 'tree', 'Parse tree') : null
+  const root = tree?.node(g.start) ?? null
+  tree?.setRoot(root)
   // The tree node of each symbol on the stack, top first.
   let open: (string | null)[] = [root, null]
   let read = 0
@@ -43,7 +50,7 @@ function run(g: Grammar, word: string[]): Lesson {
     }
     if (row.action === 'match') {
       m.mark(input.at(read)!, 'done')
-      m.mark(open[0]!, 'done')
+      if (open[0]) m.mark(open[0], 'done')
       stack.pop()
       open = open.slice(1)
       m.point('next', input.at(++read))
@@ -51,15 +58,16 @@ function run(g: Grammar, word: string[]): Lesson {
       continue
     }
     const { lhs, rhs } = g.rules[row.action - 1]
-    const node = open[0]!
+    const node = open[0]
     stack.pop()
     for (const s of [...rhs].reverse()) m.mark(stack.push(s), 'active')
     const kids = (rhs.length ? rhs : [EPS]).map((s, i) => {
+      if (!tree || !node) return null
       const k = tree.node(s)
       tree.attach(node, k, i)
       return k
     })
-    m.mark(node, 'focus')
+    if (node) m.mark(node, 'focus')
     open = [...(rhs.length ? kids : []), ...open.slice(1)]
     const rule = g.rules[row.action - 1]
     const why = starts(g, rhs).has(t) ? `${rhs.join(' ')} can start with ${t}` : `${rhs.join(' ') || EPS} can vanish, and ${t} is in FOLLOW(${lhs})`
@@ -77,6 +85,9 @@ interface Cell {
 const EMPTY = 'empty (an error)'
 
 export const views: Views = {
+  ...setViews,
+  ...tableViews,
+  ...descentViews,
   run: view<Run>({
     controls: (d) => [{ kind: 'text', key: 'word', label: 'Your own tokens', tries: d.tries, max: 14 }],
     make: (d, i) => {
@@ -85,7 +96,7 @@ export const views: Views = {
       const odd = word.find((t) => !g.terminals.includes(t))
       if (odd) throw new Error(`${odd} is not a token here. Use ${g.terminals.join(' ')}.`)
       if (word.length > 7) throw new Error('Use at most 7 tokens.')
-      return run(g, word)
+      return run(g, word, d.tree !== false)
     },
   }),
   cell: view<Cell>({

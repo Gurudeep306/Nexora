@@ -4078,7 +4078,8 @@
           "reason": "$F \\to id$ belongs to row $F$, not row $S$."
         }
       ],
-      "verification": "Parsing \"id $\": S → FR, F → id, then R sees $ and uses R → ε — accepted."
+      "verification": "Parsing \"id $\": S → FR, F → id, then R sees $ and uses R → ε — accepted.",
+      "shortcut": "`M[S, id]` can hold only a rule of **S**: D is out. `M[R, $]` cannot hold `* S`, because its token is `*`: C is out. R ends S, so `$` follows R and ε goes there: **A**, not B.\n\n- **Works when:** you check the row first: a cell in row S holds rules of S only.\n- **Fails when:** the row is right in every option. Then only FIRST and FOLLOW decide, as between A and B here."
     },
     "cse-2006-cs-59": {
       "approach": "Build the parse tree that the grammar gives for 2 * 3 + 4 and execute the embedded actions in left-to-right (depth-first) order. Note `+` binds tighter here: E → F + E sits below R → * E.",

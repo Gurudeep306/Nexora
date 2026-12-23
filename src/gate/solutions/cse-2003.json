@@ -938,7 +938,8 @@
           "reason": "No mechanical transformation always succeeds."
         }
       ],
-      "verification": "`S → aS | a` after factoring is LL(1), but the dangling-else grammar stays non-LL(1) after both transformations because it is ambiguous."
+      "verification": "`S → aS | a` after factoring is LL(1), but the dangling-else grammar stays non-LL(1) after both transformations because it is ambiguous.",
+      "shortcut": "“Arbitrary CFG” includes ambiguous grammars and languages with no LL(1) grammar at all. No fixed repair helps there: **D**.\n\n- **Works when:** the question says **suffices** and **arbitrary**.\n- **Fails when:** it asks what is **necessary**. Then no left recursion and left factoring are both right."
     },
     "cse-2003-cs-17": {
       "approach": "SLR uses the LR(0) item collection; LALR merges LR(1) states with identical cores, which gives exactly the LR(0) collection again.",
@@ -3634,7 +3635,8 @@
           "reason": "Correct: the conflict at $M[S',e]$ is the classic dangling-else ambiguity."
         }
       ],
-      "verification": "This conflict is exactly why the grammar is not LL(1); parsers resolve it by choosing $S'\\to eS$ (else binds to the nearest if)."
+      "verification": "This conflict is exactly why the grammar is not LL(1); parsers resolve it by choosing $S'\\to eS$ (else binds to the nearest if).",
+      "shortcut": "This is if with an optional else, an ambiguous grammar. So some cell must hold two rules, and only one option shows a cell with two: **D**.\n\n- **Works when:** you recognise if-then-else with an ε-choice for the else-part.\n- **Fails when:** the else-part closes with its own token. `S → i E t S S' f` is not ambiguous, and `M[S', e]` holds one rule."
     },
     "cse-2003-cs-57": {
       "approach": "Check the LL(1) condition directly: the only nonterminal with alternatives, $C$, has disjoint FIRST sets $\\{c\\}$ and $\\{d\\}$ and no $\\varepsilon$.",
@@ -3686,7 +3688,8 @@
           "reason": "False: it is LALR(1) too — merging the LR(1) states of this grammar creates no conflict."
         }
       ],
-      "verification": "Parsing $cdd$ top-down: $S\\Rightarrow CC$, lookahead $c$ picks $C\\to cC$, then $d$ picks $C\\to d$, then $d$ picks $C\\to d$ — never a choice."
+      "verification": "Parsing $cdd$ top-down: $S\\Rightarrow CC$, lookahead $c$ picks $C\\to cC$, then $d$ picks $C\\to d$, then $d$ picks $C\\to d$ — never a choice.",
+      "shortcut": "S has one rule. The two choices of C start with different tokens. That is LL(1) at sight: **A**. The other options all say “not LL(1)” or need more work, so stop here.\n\n- **Works when:** every choice starts with its own token and none is ε.\n- **Fails when:** a choice can vanish. `C → c C | ε` with `S → C C` is not LL(1), although c and ε look different."
     },
     "cse-2003-cs-58": {
       "approach": "Run the scheme left to right: each `T` prints its number when reduced, and the `+` action sits after the second operand, so the output is postfix.",

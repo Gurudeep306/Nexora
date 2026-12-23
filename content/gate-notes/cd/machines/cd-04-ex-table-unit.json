@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "ll/table",
+  "title": "A rule that vanishes without ε in it",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A d",
+          "A → B C",
+          "B → b | ε",
+          "C → c | ε"
+        ]
+      }
+    ]
+  }
+}

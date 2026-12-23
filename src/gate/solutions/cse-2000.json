@@ -616,7 +616,8 @@
           "reason": "That is what bottom-up (LR) parsers do."
         }
       ],
-      "verification": "The second \"L\" in LL(1) stands for leftmost derivation."
+      "verification": "The second \"L\" in LL(1) stands for leftmost derivation.",
+      "shortcut": "Top-down starts at the root, so nothing is “in reverse”: B and D are out. The input is read from the first token, so the first variable must be replaced first: leftmost, **A**.\n\n- **Works when:** the input is read from its first token to its last.\n- **Fails when:** the question asks for a **bottom-up** parser. There the answer is rightmost, in reverse."
     },
     "cse-2000-a-1-2": {
       "approach": "The matrix is antisymmetric: $v[j,i] = -v[i,j]$, so entries cancel in pairs and the diagonal is zero.",

@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "ll/pairs",
+  "title": "The same token, two steps away",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A x | B y",
+          "A → a A | c",
+          "B → b B | c"
+        ]
+      }
+    ]
+  }
+}

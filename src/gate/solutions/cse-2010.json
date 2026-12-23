@@ -3320,7 +3320,8 @@
           "reason": "It is both."
         }
       ],
-      "verification": "LL(1) table row S: a → aSa, b → bS, c → c; no cell has two entries."
+      "verification": "LL(1) table row S: a → aSa, b → bS, c → c; no cell has two entries.",
+      "shortcut": "Three choices, three different first tokens: LL(1). Every LL(1) grammar is LR(1), so both hold: **C**. Option A can be struck out in any question of this kind.\n\n- **Works when:** no choice is ε.\n- **Fails when:** c is replaced by ε. `S → a S a | b S | ε` clashes on a, because a also follows S."
     },
     "cse-2010-cs-39": {
       "approach": "Test each expression for the two failure modes: missing some even-1 strings, or generating odd-1 strings.",

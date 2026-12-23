@@ -5392,7 +5392,7 @@
           "reason": "The first FOLLOW rule puts \\$ into $\\mathit{Follow}(S)$ for the start symbol $S$."
         }
       ],
-      "shortcut": "ε lives only in FIRST; \\$ lives only in FOLLOW (starting with FOLLOW of the start symbol). So the true pair is \"ε in FIRST\" + \"\\$ in FOLLOW(S)\".",
+      "shortcut": "Each sign has one home: ε lives in FIRST, `$` in FOLLOW. A and D put them home. B and C do not. So **A and D**.\n\n- **Works when:** the statement says into which set ε or the end marker goes.\n- **Fails when:** it speaks of the parsing table. There an ε-rule does stand under `$`, though ε is in no FOLLOW set.",
       "pitfalls": [
         "Mixing up the two special symbols: putting \\$ into FIRST(S) or ε into FOLLOW(A)."
       ],

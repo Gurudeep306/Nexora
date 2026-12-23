@@ -1173,7 +1173,8 @@
           "reason": "Bottom-up (a restricted LR)."
         }
       ],
-      "verification": "LL/recursive-descent = top-down; all shift-reduce families = bottom-up."
+      "verification": "LL/recursive-descent = top-down; all shift-reduce families = bottom-up.",
+      "shortcut": "Strike out every name with LR in it: C and D. Operator precedence shifts and reduces, so it is bottom-up too. **A** is left.\n\n- **Works when:** the options are names of parsers.\n- **Fails when:** you take the first letter for the kind of parser. LR and LL both begin with L, and that L is only the reading direction."
     },
     "cse-2007-cs-19": {
       "approach": "Manchester encoding has a transition in the middle of every bit, so each bit uses two signal elements.",
@@ -3539,7 +3540,8 @@
           "reason": "Every production has a single non-terminal on the left — the grammar is context-free."
         }
       ],
-      "verification": "Built FIRST/FOLLOW: $\\text{FIRST}(S_1)\\cap\\text{FOLLOW}(S_1)=\\{e\\}\\neq\\varnothing$, confirming the conflict that the ambiguity causes."
+      "verification": "Built FIRST/FOLLOW: $\\text{FIRST}(S_1)\\cap\\text{FOLLOW}(S_1)=\\{e\\}\\neq\\varnothing$, confirming the conflict that the ambiguity causes.",
+      "shortcut": "No rule starts with its own variable, so A is out. Right recursion does no harm, so B is out. Every printed grammar of this shape is context-free, so D is out. **C** is left, and if with an optional else is the classic ambiguous grammar.\n\n- **Works when:** the question tells you that the grammar is not LL(1).\n- **Fails when:** you conclude “ambiguous” whenever the quick checks fail. `S → A a`, `A → a b | ε` is unambiguous and not LL(1)."
     },
     "cse-2007-cs-53": {
       "approach": "Give a regular grammar that is not LL(1) to kill P; for Q, note every regular language is deterministic context-free, and every DCFL has an LR(1) grammar.",
@@ -3599,7 +3601,8 @@
       "pitfalls": [
         "Confusing \"every regular *grammar*\" (false) with \"every regular *language* has an LL(1) grammar\" (true)."
       ],
-      "verification": "Left-factoring $S\\to aS\\mid a$ into $S\\to aS'$, $S'\\to S\\mid\\varepsilon$ gives an LL(1) grammar for the same set — so the set is fine, but the given grammar is not."
+      "verification": "Left-factoring $S\\to aS\\mid a$ into $S\\to aS'$, $S'\\to S\\mid\\varepsilon$ gives an LL(1) grammar for the same set — so the set is fine, but the given grammar is not.",
+      "shortcut": "P: try `S → a S | a`. It is regular and both choices start with a, so P is false. Q: a DFA reads without guessing, so its grammar is LR(1). **C**.\n\n- **Works when:** one statement speaks of **grammars** and the other of **sets**.\n- **Fails when:** you treat both alike. “Every regular **set** has an LL(1) grammar” is true, although P is false."
     },
     "cse-2007-cs-54": {
       "approach": "Evaluate the deepest subexpression first so that each result stays in a register: compute $t_3=e-(c+d)$ in R1, $t_1$ in R2, combine with a register-register SUB, and store once. Only loads of the first operand and the final store need MOV.",
