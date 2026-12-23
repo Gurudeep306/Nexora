@@ -26,9 +26,14 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 function places(net: Net, at: NetData['at'] = {}): Record<string, [number, number]> {
   return Object.fromEntries(net.nodes.map((n, i) => [n, net.nodes.every((x) => at[x]) ? at[n] : [(i % 2) * 1.6 + (Math.floor(i / 2) % 2) * 0.4, Math.floor(i / 2)]]))
 }
-function draw(m: Motion, net: Net, at?: NetData['at'], title = 'Network'): GraphApi {
-  const unit = net.links.every((l) => l[2] === 1)
-  return m.graph('net', places(net, at), net.links.map(([a, b, c]) => (unit ? [a, b] : [a, b, c])), { title })
+/** `plain` leaves the costs out, where they play no part. */
+function draw(m: Motion, net: Net, at?: NetData['at'], plain = false): GraphApi {
+  const unit = plain || net.links.every((l) => l[2] === 1)
+  return m.graph('net', places(net, at), net.links.map(([a, b, c]) => (unit ? [a, b] : [a, b, c])), { title: 'Network' })
+}
+/** The answer stands out: these links strong, the others faint. ('done' is the library's faint "been there", never an answer.) */
+function answer(g: GraphApi, net: Net, links: [string, string][]) {
+  for (const [a, b] of net.links) g.markEdge(a, b, links.some((l) => l.includes(a) && l.includes(b)) ? 'focus' : 'muted')
 }
 /** Everything calm, finished colours too. */
 function rest(m: Motion, g: GraphApi, net: Net) {
@@ -58,12 +63,12 @@ export function dijkstraSteps(net: Net, from: string, at?: NetData['at'], m = mo
     rest(m, g, net)
     if (p.prev[p.node]) tree.push([p.prev[p.node]!, p.node])
     for (const n of done) m.mark(n, 'done')
-    for (const [a, b] of tree) g.markEdge(a, b, 'done')
+    for (const [a, b] of tree) g.markEdge(a, b, 'focus')
     m.mark(p.node, 'active')
     t.mark(row[p.node], 'done')
     for (const n of done) t.mark(row[n], 'done')
     for (const x of p.tried) if (x.better) {
-      g.markEdge(p.node, x.to, 'focus')
+      g.markEdge(p.node, x.to, 'active')
       t.set(row[x.to], 'Cost', x.via).set(row[x.to], 'Via', p.node).mark(row[x.to], 'focus')
     }
     done.push(p.node)
@@ -71,8 +76,7 @@ export function dijkstraSteps(net: Net, from: string, at?: NetData['at'], m = mo
     m.step(`${p.node} is final at ${p.cost}`, `${p.node === from ? 'Start here.' : 'No open router is cheaper.'} ${said.length ? `Try its links. ${said.join('. ')}.${p.tried.length > 3 ? ' The others go the same way.' : ''}` : 'It has no open neighbour.'}`)
   }
   rest(m, g, net)
-  for (const [a, b] of tree) g.markEdge(a, b, 'done')
-  for (const n of done) m.mark(n, 'done')
+  answer(g, net, tree)
   m.step('The shortest path tree', `The marked links are all that ${from} uses. Its forwarding table keeps only the first router of each path.`)
   return m.done()
 }
@@ -102,9 +106,12 @@ export function updateSteps(d: UpdateData): Lesson {
     const all = via.map((v) => d.said[v][x] + d.links[v])
     const best = Math.min(...all)
     const c = all.indexOf(best)
-    t.mark(r, c, 'focus').set(r, via.length, best).mark(r, via.length, 'done')
+    t.mark(r, c, 'focus').set(r, via.length, best).mark(r, via.length, 'active')
     m.step(`${x}: ${best} through ${via[c]}`, `The smallest of ${list(all.map(String))} is ${best}, so the next hop is ${via[c]}.`)
   })
+  m.calm(false)
+  dests.forEach((_, r) => t.mark(r, via.length, 'focus'))
+  m.step('The new table', `${dests.map((x, r) => `${x}: ${t.get(r, via.length)}`).join(', ')}. The old table plays no part: only the links and the vectors count.`)
   return m.done()
 }
 
@@ -148,7 +155,6 @@ export function roundSteps(net: Net, at?: NetData['at']): Lesson {
     m.step(`Round ${k + 1}: ${changed.length} ${changed.length === 1 ? 'entry changes' : 'entries change'}`, `For example ${r} to ${d}: the link to ${next} plus what ${next} said, ${neighbours(net, r).find((x) => x[0] === next)![1]} + ${show(run[k].table[next!][d].cost)} = ${cost}.`)
   })
   rest(m, pic, net)
-  m.mark(net.nodes, 'done')
   m.step('One more round changes nothing', `The tables are stable after ${run.length - 1} ${run.length === 2 ? 'round' : 'rounds'}. No router ever saw the whole map.`)
   return m.done()
 }
@@ -202,7 +208,7 @@ export function lossSteps(net: Net, lost: [string, string], to: string, horizon:
 
 export function floodSteps(net: Net, from: string, once: boolean, ttl: number, at?: NetData['at']): Lesson {
   const m = motion({ id: 'route-flood', eyebrow: 'Flooding', title: `${from} floods one packet` })
-  const pic = draw(m, net, at)
+  const pic = draw(m, net, at, true)
   const run = flood(net, from, { once, ttl: once ? undefined : ttl })
   m.mark(from, 'done')
   m.set({ copies: 0 })
@@ -220,7 +226,6 @@ export function floodSteps(net: Net, from: string, once: boolean, ttl: number, a
     m.step(`Hop ${k + 1}: ${h.sent.length} ${h.sent.length === 1 ? 'copy' : 'copies'}`, `${fresh.length ? `New: ${list(fresh)}.` : 'Nobody new.'} ${again ? `${again} ${again === 1 ? 'copy reaches' : 'copies reach'} a router that has the packet${once ? ' and stops there' : ', and it is sent on again'}.` : 'No copy is wasted.'}`)
   })
   rest(m, pic, net)
-  for (const n of have) m.mark(n, 'done')
   const [E, N] = [net.links.length, net.nodes.length]
   m.step(`${run.at(-1)!.total} copies in all`, once ? `The formula says 2E − N + 1 = 2·${E} − ${N} + 1 = ${2 * E - N + 1}. Each router but ${from} spares one link: the one the packet came on.` : `Without a memory of old packets the copies stop only when their hop count runs out.`)
   return m.done()
@@ -252,7 +257,6 @@ export function mapSteps(net: Net, at?: NetData['at']): Lesson {
     m.step(`Flood, hop ${k}`, `${count} packets reach a router that did not have them. They are passed on unchanged: nobody adds or guesses anything.`)
   }
   rest(m, pic, net)
-  n.forEach((_, i) => n.forEach((_, j) => g.mark(i, j, 'done')))
   m.step('The same map everywhere', `All rows are full. Now each router runs Dijkstra on this map, with itself as the start.`)
   return m.done()
 }
@@ -276,7 +280,7 @@ export function forwardSteps(net: Net, from: string, to: string, at?: NetData['a
   const seen: [string, string][] = []
   while (here !== to) {
     rest(m, pic, net)
-    for (const e of seen) pic.markEdge(...e, 'done')
+    for (const e of seen) pic.markEdge(...e, 'focus')
     const next = nextHops(net, here)[to]!
     table(here).forEach((v, i) => t.set(ids[i], 'Next hop', v))
     t.mark(look, 'active')
@@ -287,9 +291,8 @@ export function forwardSteps(net: Net, from: string, to: string, at?: NetData['a
     m.point('packet', here, 'active')
   }
   rest(m, pic, net)
-  for (const e of seen) pic.markEdge(...e, 'done')
+  answer(pic, net, seen)
   table(to).forEach((v, i) => t.set(ids[i], 'Next hop', v))
-  m.mark(to, 'done')
   m.step('Delivered', `${[from, ...seen.map((e) => e[1])].join(' → ')}, cost ${distances(net, from)[to]}. ${seen.length} ${seen.length === 1 ? 'lookup' : 'lookups'}, one in each router on the way.`)
   return m.done()
 }

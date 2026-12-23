@@ -91,3 +91,24 @@ test('input a student types is read, or refused with a sentence', async () => {
   assert.deepEqual(E.readNet([' B A 4 ', 'B C']), { nodes: ['A', 'B', 'C'], links: [['B', 'A', 4], ['B', 'C', 1]] });
   for (const [lines, say] of [[['A A 1'], /itself/], [['A B 0'], /1 to 99/], [['A B', 'B A 2'], /twice/], [['A B x'], /1 to 99/], [['7 B'], /router name/], [[], /at least one/]]) assert.throws(() => E.readNet(lines), say);
 });
+
+test('every routing figure fits a phone and a page, gives a reason for each step, and moves cleanly', async () => {
+  const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href);
+  const { midframes, rest } = require('./helpers/motion-check');
+  const [P, S, V, L, C, R] = await Promise.all(['network/routing/pictures.ts', 'compiler/spec.ts', 'compiler/view.ts', 'layout.ts', 'choreo.ts', 'route.ts'].map(load));
+  const four = { nets: [{ name: 'Four', lines: ['A B 1', 'A C 5', 'B C 2', 'C D 1'] }], at: { A: [0, 0], B: [1.6, 0], C: [0, 1.2], D: [1.6, 1.2] }, from: 'A', to: 'D', lost: ['C', 'D'] };
+  const five = { nets: [{ name: 'Five', lines: ['A B 2', 'A C 5', 'B C 1', 'B D 7', 'C D 3', 'D E 1'] }], at: { A: [0, 0], B: [1.6, 0], C: [0, 1.2], D: [1.6, 1.2], E: [1.6, 2.4] }, from: 'A', to: 'E', lost: ['D', 'E'] };
+  const six = { nets: [{ name: 'Six', lines: ['R1 R2 6', 'R1 R3 3', 'R2 R3 2', 'R2 R4 7', 'R3 R5 9', 'R4 R5 1', 'R4 R6 8', 'R5 R6 4'] }], at: { R1: [0, 0], R2: [1.6, 0], R3: [0, 1.2], R4: [1.6, 1.2], R5: [0, 2.4], R6: [1.6, 2.4] } };
+  const line = { nets: [{ name: 'Line', lines: ['A B', 'B C'] }], to: 'C', lost: ['B', 'C'] };
+  const update = { router: 'R', links: { X: 3, Y: 2, Z: 5 }, said: { X: { P: 7, Q: 4 }, Y: { P: 6, Q: 6 }, Z: { P: 5, Q: 8 } } };
+  const cases = { journey: [four], rounds: [four, five], map: [four, five], loss: [line, four, five], dijkstra: [five, six], flood: [five, six], forward: [five, six], idle: [six], update: [update] };
+  assert.deepEqual(Object.keys(cases).sort(), Object.keys(P.views).sort(), 'every view is drawn here');
+  for (const [name, all] of Object.entries(cases))
+    for (const data of all)
+      for (const input of V.offered(P.views[name].controls?.(data) ?? [])) {
+        const l = P.views[name].make(data, input);
+        const bad = S.lessonProblems(l);
+        for (const w of [S.PHONE, 640]) bad.push(...rest({ L, C, R }, l.frames, w, name, { foresight: true }), ...midframes({ L, C, R }, l.frames, w, name, { foresight: true, ink: true }));
+        assert.deepEqual(bad.slice(0, 5), [], `${name} with ${JSON.stringify(input)}`);
+      }
+});
