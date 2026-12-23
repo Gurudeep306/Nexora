@@ -1,0 +1,627 @@
+import type { Page } from '../../../types'
+
+/* Dynamic programming III, lessons 6–9 (DP on DAGs and the three speed-ups), the cheatsheet and the chapter test. */
+
+export const dagDp: Page = {
+  id: 'dag-dp',
+  title: 'DP on DAGs',
+  summary: 'Every DP is a walk over a directed acyclic graph of states. On a real DAG, topological order is the fill order.',
+  minutes: 13,
+  blocks: [
+    {
+      t: 'md',
+      md: 'A course plan: each subject takes some weeks, and some subjects need others first. What is the longest chain of prerequisites? In a graph with cycles, longest path is NP-hard. With no cycles, it is one pass.',
+    },
+    {
+      t: 'viz',
+      algo: 'dp3-dag-longest',
+      caption: 'Nodes are visited in topological order; each pushes its best value along its outgoing edges.',
+      ask: [{ at: 'push', nth: 3, q: 'dp3-q-dag-d' }],
+    },
+    {
+      t: 'md',
+      md: 'Topological order puts every edge forward. So when a node\'s turn comes, every edge into it has already been pushed, and its value is **final**. Pushing along edges (forward) and pulling over incoming edges (backward) give the same answer.',
+    },
+    {
+      t: 'md',
+      md: 'You don\'t have to sort first. A memoised search ways(u) recurses into u\'s successors: no cycle means the recursion always ends, and memo makes each node one real call. The recursion itself finishes nodes in reverse topological order.',
+    },
+    {
+      t: 'viz',
+      algo: 'dp3-dag-count',
+      caption: 'A memo hit answers at once; each node is solved once, after all its successors.',
+      ask: [{ at: 'finish', nth: 4, q: 'dp3-q-dag-count' }],
+    },
+    {
+      t: 'idea',
+      md: '**States are nodes, choices are edges.** Any DP whose states never lead back to themselves is a DAG, and its fill order is a topological order.',
+      points: ['Longest or shortest path: max or min over incoming edges', 'Counting paths: sum over incoming edges', 'Cycles? Then it is a shortest-path problem (Dijkstra, Bellman–Ford), not plain DP'],
+    },
+    {
+      t: 'code',
+      title: 'Longest path in a DAG (Kahn order, then push)',
+      code: {
+        cpp: `long long longestPath(int n, const vector<vector<pair<int,int>>>& adj) {
+    vector<int> indeg(n, 0), order;
+    for (int u = 0; u < n; u++) for (auto [v, w] : adj[u]) indeg[v]++;
+    for (int u = 0; u < n; u++) if (!indeg[u]) order.push_back(u);
+    for (size_t k = 0; k < order.size(); k++)
+        for (auto [v, w] : adj[order[k]]) if (--indeg[v] == 0) order.push_back(v);
+    vector<long long> best(n, 0);                    // a path may start anywhere
+    for (int u : order)
+        for (auto [v, w] : adj[u]) best[v] = max(best[v], best[u] + w);
+    return *max_element(best.begin(), best.end());
+}`,
+        java: `long longestPath(int n, List<List<int[]>> adj) {
+    int[] indeg = new int[n], order = new int[n]; int cnt = 0;
+    for (int u = 0; u < n; u++) for (int[] e : adj.get(u)) indeg[e[0]]++;
+    for (int u = 0; u < n; u++) if (indeg[u] == 0) order[cnt++] = u;
+    for (int k = 0; k < cnt; k++)
+        for (int[] e : adj.get(order[k])) if (--indeg[e[0]] == 0) order[cnt++] = e[0];
+    long[] best = new long[n];                       // a path may start anywhere
+    for (int k = 0; k < n; k++)
+        for (int[] e : adj.get(order[k])) best[e[0]] = Math.max(best[e[0]], best[order[k]] + e[1]);
+    long ans = 0;
+    for (long b : best) ans = Math.max(ans, b);
+    return ans;
+}`,
+        python: `def longest_path(n, adj):                         # adj[u] = [(v, w), ...]
+    indeg = [0] * n
+    for u in range(n):
+        for v, w in adj[u]: indeg[v] += 1
+    order = [u for u in range(n) if indeg[u] == 0]
+    for u in order:                                  # the list grows as we go
+        for v, w in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0: order.append(v)
+    best = [0] * n                                   # a path may start anywhere
+    for u in order:
+        for v, w in adj[u]:
+            best[v] = max(best[v], best[u] + w)
+    return max(best)`,
+        js: `function longestPath(n, adj) {                     // adj[u] = [[v, w], ...]
+  const indeg = new Array(n).fill(0);
+  for (let u = 0; u < n; u++) for (const [v] of adj[u]) indeg[v]++;
+  const order = [];
+  for (let u = 0; u < n; u++) if (!indeg[u]) order.push(u);
+  for (let k = 0; k < order.length; k++)
+    for (const [v] of adj[order[k]]) if (--indeg[v] === 0) order.push(v);
+  const best = new Array(n).fill(0);                 // a path may start anywhere
+  for (const u of order)
+    for (const [v, w] of adj[u]) best[v] = Math.max(best[v], best[u] + w);
+  return Math.max(...best);
+}`,
+        c: `/* edges in CSR form: from u to to[e] with weight w[e], e in start[u] .. start[u + 1] - 1 */
+long long longest_path(int n, const int *start, const int *to, const int *w,
+                       int *indeg, int *order, long long *best) {
+    int cnt = 0;
+    for (int u = 0; u < n; u++) indeg[u] = 0, best[u] = 0;
+    for (int e = 0; e < start[n]; e++) indeg[to[e]]++;
+    for (int u = 0; u < n; u++) if (!indeg[u]) order[cnt++] = u;
+    for (int k = 0; k < cnt; k++)
+        for (int e = start[order[k]]; e < start[order[k] + 1]; e++)
+            if (--indeg[to[e]] == 0) order[cnt++] = to[e];
+    long long ans = 0;
+    for (int k = 0; k < n; k++) {
+        int u = order[k];
+        for (int e = start[u]; e < start[u + 1]; e++)
+            if (best[u] + w[e] > best[to[e]]) best[to[e]] = best[u] + w[e];
+        if (best[u] > ans) ans = best[u];
+    }
+    return ans;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      md: 'Counting paths overflows fast: a ladder of 64 diamonds has 2⁶⁴ paths. Problems ask for the count modulo 10⁹ + 7; reduce after every addition.',
+    },
+    { t: 'check', ids: ['dp3-q-dag-why', 'dp3-q-dag-cycle', 'dp3-q-dag-memo', 'dp3-q-dag-states', 'dp3-q-dag-order'] },
+    {
+      t: 'deeper',
+      title: 'Every DP is a DAG',
+      blocks: [
+        {
+          t: 'md',
+          md: 'Draw one node per state and an edge from each state to the states it reads. A well-defined recurrence never reads itself, so the graph is acyclic, and "fill order" means "a topological order of this graph". Grid DP fills row by row, interval DP by length, bitmask DP by increasing mask: all three are topological orders. This is also why memoised recursion always works: the recursion is a depth-first search of the state DAG.',
+        },
+        {
+          t: 'complexity',
+          rows: [
+            { op: 'Topological order (Kahn)', time: 'O(V + E)', space: 'O(V)', note: 'also detects a cycle' },
+            { op: 'Longest / shortest path in a DAG', time: 'O(V + E)', space: 'O(V)', note: 'negative weights are fine' },
+            { op: 'Count paths', time: 'O(V + E)', space: 'O(V)', note: 'modulo a prime' },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+export const monotonicQueueDp: Page = {
+  id: 'monotonic-queue-dp',
+  title: 'Monotonic queue optimisation',
+  summary: 'When dp[i] takes the best of the last k values, a deque of falling values gives it in O(1), so O(n · k) becomes O(n).',
+  minutes: 13,
+  blocks: [
+    {
+      t: 'md',
+      md: 'A board of squares with points, some negative. You start on the first, end on the last, and may jump 1 to k squares at a time. The best score on square i is its points plus the best score among the k squares before it.',
+    },
+    {
+      t: 'viz',
+      algo: 'dp3-mono-queue',
+      caption: 'The deque holds candidate squares, best first; old ones leave at the front, beaten ones at the back.',
+      ask: [{ at: 'push', nth: 4, q: 'dp3-q-mq-score' }],
+    },
+    {
+      t: 'md',
+      md: 'Why may a beaten square leave? If j < i and score[j] ≤ score[i], then i stays in the window **longer** than j and is at least as good. So j can never be the answer again. The deque keeps only squares that might still win, so their scores fall from front to back, and the front is the maximum.',
+    },
+    {
+      t: 'idea',
+      md: '**A sliding-window maximum inside a DP.** dp[i] = cost(i) + best of dp over a window that only slides right.',
+      points: ['Pop the front while it is outside the window', 'Read the front: the best in the window', 'Pop the back while it is no better than the new value, then push'],
+    },
+    {
+      t: 'code',
+      title: 'dp[i] = a[i] + max(dp[i − k .. i − 1])',
+      code: {
+        cpp: `long long bestScore(const vector<int>& a, int k) {
+    int n = a.size();
+    vector<long long> dp(n);
+    deque<int> dq;
+    dp[0] = a[0]; dq.push_back(0);
+    for (int i = 1; i < n; i++) {
+        while (dq.front() < i - k) dq.pop_front();            // left the window
+        dp[i] = a[i] + dp[dq.front()];
+        while (!dq.empty() && dp[dq.back()] <= dp[i]) dq.pop_back();   // beaten
+        dq.push_back(i);
+    }
+    return dp[n - 1];
+}`,
+        java: `long bestScore(int[] a, int k) {
+    int n = a.length;
+    long[] dp = new long[n];
+    int[] dq = new int[n]; int h = 0, t = 0;
+    dp[0] = a[0]; dq[t++] = 0;
+    for (int i = 1; i < n; i++) {
+        while (dq[h] < i - k) h++;                            // left the window
+        dp[i] = a[i] + dp[dq[h]];
+        while (t > h && dp[dq[t - 1]] <= dp[i]) t--;          // beaten
+        dq[t++] = i;
+    }
+    return dp[n - 1];
+}`,
+        python: `from collections import deque
+def best_score(a, k):
+    n = len(a)
+    dp = [0] * n
+    dp[0] = a[0]; dq = deque([0])
+    for i in range(1, n):
+        while dq[0] < i - k: dq.popleft()            # left the window
+        dp[i] = a[i] + dp[dq[0]]
+        while dq and dp[dq[-1]] <= dp[i]: dq.pop()   # beaten
+        dq.append(i)
+    return dp[n - 1]`,
+        js: `function bestScore(a, k) {
+  const n = a.length, dp = new Array(n), dq = new Int32Array(n);
+  let h = 0, t = 0;
+  dp[0] = a[0]; dq[t++] = 0;
+  for (let i = 1; i < n; i++) {
+    while (dq[h] < i - k) h++;                              // left the window
+    dp[i] = a[i] + dp[dq[h]];
+    while (t > h && dp[dq[t - 1]] <= dp[i]) t--;            // beaten
+    dq[t++] = i;
+  }
+  return dp[n - 1];
+}`,
+        c: `long long best_score(const int *a, int n, int k, long long *dp, int *dq) {
+    int h = 0, t = 0;
+    dp[0] = a[0]; dq[t++] = 0;
+    for (int i = 1; i < n; i++) {
+        while (dq[h] < i - k) h++;                            /* left the window */
+        dp[i] = a[i] + dp[dq[h]];
+        while (t > h && dp[dq[t - 1]] <= dp[i]) t--;          /* beaten */
+        dq[t++] = i;
+    }
+    return dp[n - 1];
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      md: 'Store **indices** in the deque, not values: you need the index to know when a square has left the window. And read the front only after removing the old squares.',
+    },
+    { t: 'check', ids: ['dp3-q-mq-why', 'dp3-q-mq-order', 'dp3-q-mq-cost', 'dp3-q-mq-when', 'dp3-q-mq-fill'] },
+    {
+      t: 'deeper',
+      title: 'Bounded knapsack and other windows',
+      blocks: [
+        {
+          t: 'md',
+          md: 'Bounded knapsack (item of weight w, value v, at most c copies) looks like dp[x] = max over t ≤ c of old[x − t·w] + t·v. Split the capacities by their remainder mod w; within one remainder class, write x = r + q·w and the expression becomes old[r + p·w] − p·v + q·v over p in [q − c, q]: a sliding window maximum. So the whole item costs O(W) instead of O(W · c). The window may also move by more than one step or have both ends move: it only needs both ends to move right.',
+        },
+        {
+          t: 'complexity',
+          rows: [
+            { op: 'Window maximum DP', time: 'O(n)', space: 'O(k)', note: 'each index pushed and popped once' },
+            { op: 'Bounded knapsack, one item', time: 'O(W)', space: 'O(W)', note: 'one deque per remainder mod w' },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+export const divideConquerDp: Page = {
+  id: 'divide-conquer-dp',
+  title: 'Divide and conquer optimisation',
+  summary: 'When the best split point only moves right as i grows, compute the middle i first and let its split bound both halves: O(n²) per row becomes O(n log n).',
+  minutes: 14,
+  blocks: [
+    {
+      t: 'md',
+      md: 'Split an array into g groups, in order, to make the sum of (group total)² as small as possible. The plain DP tries every start j of the last group for every i: O(g · n²). For n = 10⁴ and g = 100 that is 10¹⁰.',
+    },
+    {
+      t: 'viz',
+      algo: 'dp3-divide-conquer',
+      caption: 'Each row is solved middle first; the best j found there splits the search range for the two halves.',
+      ask: [{ at: 'mid', nth: 4, q: 'dp3-q-dc-opt' }],
+    },
+    {
+      t: 'md',
+      md: 'Let **opt(i)** be the best start of the last group for prefix i. If opt(i) ≤ opt(i + 1) for every i, then solve i = mid first, scanning j in [optLo, optHi]. The left half needs only j ≤ opt(mid), the right half j ≥ opt(mid). Each level of the recursion scans about n values of j in total, and there are log n levels.',
+    },
+    {
+      t: 'idea',
+      md: '**Monotone split points.** dp[g][i] = min over j of dp[g − 1][j] + C(j, i), with opt(i) never moving left.',
+      points: ['Holds when C satisfies the quadrangle inequality (true for squared sums)', 'One row costs O(n log n) instead of O(n²)', 'Rows (group counts) are filled one after another'],
+    },
+    {
+      t: 'code',
+      title: 'One row by divide and conquer',
+      code: {
+        cpp: `// prev = dp[g - 1], cur = dp[g]; cost(j, i) = cost of the group a[j..i-1]
+void solve(int lo, int hi, int optLo, int optHi) {
+    if (lo > hi) return;
+    int mid = (lo + hi) / 2, opt = optLo;
+    long long best = LLONG_MAX;
+    for (int j = optLo; j <= min(mid - 1, optHi); j++) {
+        long long c = prev[j] + cost(j, mid);
+        if (c < best) { best = c; opt = j; }
+    }
+    cur[mid] = best;
+    solve(lo, mid - 1, optLo, opt);
+    solve(mid + 1, hi, opt, optHi);
+}`,
+        java: `// prev = dp[g - 1], cur = dp[g]; cost(j, i) = cost of the group a[j..i-1]
+void solve(int lo, int hi, int optLo, int optHi) {
+    if (lo > hi) return;
+    int mid = (lo + hi) / 2, opt = optLo;
+    long best = Long.MAX_VALUE;
+    for (int j = optLo; j <= Math.min(mid - 1, optHi); j++) {
+        long c = prev[j] + cost(j, mid);
+        if (c < best) { best = c; opt = j; }
+    }
+    cur[mid] = best;
+    solve(lo, mid - 1, optLo, opt);
+    solve(mid + 1, hi, opt, optHi);
+}`,
+        python: `# prev = dp[g - 1], cur = dp[g]; cost(j, i) = cost of the group a[j..i-1]
+def solve(lo, hi, opt_lo, opt_hi):
+    if lo > hi: return
+    mid = (lo + hi) // 2
+    best, opt = float('inf'), opt_lo
+    for j in range(opt_lo, min(mid - 1, opt_hi) + 1):
+        c = prev[j] + cost(j, mid)
+        if c < best: best, opt = c, j
+    cur[mid] = best
+    solve(lo, mid - 1, opt_lo, opt)
+    solve(mid + 1, hi, opt, opt_hi)`,
+        js: `// prev = dp[g - 1], cur = dp[g]; cost(j, i) = cost of the group a[j..i-1]
+function solve(lo, hi, optLo, optHi) {
+  if (lo > hi) return;
+  const mid = (lo + hi) >> 1;
+  let best = Infinity, opt = optLo;
+  for (let j = optLo; j <= Math.min(mid - 1, optHi); j++) {
+    const c = prev[j] + cost(j, mid);
+    if (c < best) { best = c; opt = j; }
+  }
+  cur[mid] = best;
+  solve(lo, mid - 1, optLo, opt);
+  solve(mid + 1, hi, opt, optHi);
+}`,
+        c: `/* prev = dp[g - 1], cur = dp[g]; cost(j, i) = cost of the group a[j..i-1] */
+void solve(int lo, int hi, int optLo, int optHi) {
+    if (lo > hi) return;
+    int mid = (lo + hi) / 2, opt = optLo;
+    long long best = LLONG_MAX;
+    int top = mid - 1 < optHi ? mid - 1 : optHi;
+    for (int j = optLo; j <= top; j++) {
+        long long c = prev[j] + cost(j, mid);
+        if (c < best) { best = c; opt = j; }
+    }
+    cur[mid] = best;
+    solve(lo, mid - 1, optLo, opt);
+    solve(mid + 1, hi, opt, optHi);
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      md: 'Check that opt really is monotone before using this. A quick test: run the plain O(n²) DP on random small inputs and assert opt(i) ≤ opt(i + 1). If it fails, the fast version silently returns wrong answers.',
+    },
+    { t: 'check', ids: ['dp3-q-dc-cond', 'dp3-q-dc-cost', 'dp3-q-dc-ranges', 'dp3-q-dc-apply', 'dp3-q-dc-fill'] },
+    {
+      t: 'deeper',
+      title: 'The quadrangle inequality, and Knuth\'s version',
+      blocks: [
+        {
+          t: 'md',
+          md: 'C satisfies the quadrangle inequality if C(a, c) + C(b, d) ≤ C(a, d) + C(b, c) for all a ≤ b ≤ c ≤ d: crossing intervals cost no more than nested ones. Then opt is monotone. For C(j, i) = (S[i] − S[j])² it holds, since the difference of the two sides is 2(S[b] − S[a])(S[d] − S[c]) ≥ 0 for non-negative numbers. Knuth\'s optimisation uses the same condition for interval DP, with opt[i][j − 1] ≤ opt[i][j] ≤ opt[i + 1][j], and turns O(n³) into O(n²).',
+        },
+        {
+          t: 'complexity',
+          rows: [
+            { op: 'Plain partition DP', time: 'O(g · n²)', space: 'O(n)', note: 'two rows' },
+            { op: 'Divide and conquer', time: 'O(g · n log n)', space: 'O(n)', note: 'opt monotone in i' },
+            { op: 'Knuth (interval DP)', time: 'O(n²)', space: 'O(n²)', note: 'opt monotone in both ends' },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+export const convexHullTrick: Page = {
+  id: 'convex-hull-trick',
+  title: 'Convex hull trick',
+  summary: 'When dp[i] = min over j of (a value from j) × (a value from i) + more, each j is a line and each i a point. Keep only the lower envelope.',
+  minutes: 15,
+  blocks: [
+    {
+      t: 'md',
+      md: 'A frog hops along stones of increasing height. Jumping from stone j to stone i costs (h_i − h_j)² + C. The plain DP looks at every earlier stone: O(n²), too slow for 2 · 10⁵ stones. Expand the square and look at what depends on j.',
+    },
+    {
+      t: 'md',
+      md: 'dp[i] = h_i² + C + min over j of ( **−2h_j** · h_i + **dp[j] + h_j²** ). For each j, the bracket is a line y = m·x + b with slope m = −2h_j and intercept b = dp[j] + h_j². Each i asks: which line is lowest at x = h_i?',
+    },
+    {
+      t: 'viz',
+      algo: 'dp3-cht-envelope',
+      caption: 'Scanning x left to right, the lowest line changes only to smaller slopes, and some lines never win.',
+      ask: [{ at: 'x', nth: 2, q: 'dp3-q-cht-low' }],
+    },
+    {
+      t: 'md',
+      md: 'Here slopes fall as j grows (heights rise) and queries x rise. So keep the hull in a deque: drop the front line when the next one is lower at the current x (x never goes back), and before adding a line, drop the back line if it can no longer be lowest anywhere.',
+    },
+    {
+      t: 'viz',
+      algo: 'dp3-cht-run',
+      caption: 'The hull keeps only lines that win somewhere; each line enters once and leaves at most once.',
+      ask: [{ at: 'push', nth: 2, q: 'dp3-q-cht-dp' }],
+    },
+    {
+      t: 'idea',
+      md: '**Lines and points.** A transition min over j of (m_j · x_i + b_j) is a lower envelope query. With sorted slopes and sorted queries, the deque makes it O(1) amortised.',
+      points: ['Line j: slope from j, intercept from dp[j]', 'Middle line is useless if the outer two meet before it matters', 'Unsorted queries: binary search the hull (O(log n)) or a Li Chao tree'],
+    },
+    {
+      t: 'code',
+      title: 'Frog with cost (h_i − h_j)² + C',
+      code: {
+        cpp: `long long frog(const vector<long long>& h, long long C) {
+    int n = h.size();
+    vector<long long> dp(n), M(n), B(n);
+    auto val = [&](int j, long long x) { return M[j] * x + B[j]; };
+    auto bad = [&](int a, int b, int c) {            // b never lowest between a and c
+        return (__int128)(B[c] - B[a]) * (M[a] - M[b]) <= (__int128)(B[b] - B[a]) * (M[a] - M[c]); };
+    vector<int> hull; int head = 0;
+    dp[0] = 0; M[0] = -2 * h[0]; B[0] = h[0] * h[0]; hull.push_back(0);
+    for (int i = 1; i < n; i++) {
+        while (head + 1 < (int)hull.size() && val(hull[head + 1], h[i]) <= val(hull[head], h[i])) head++;
+        dp[i] = h[i] * h[i] + C + val(hull[head], h[i]);
+        M[i] = -2 * h[i]; B[i] = dp[i] + h[i] * h[i];
+        while ((int)hull.size() - head >= 2 && bad(hull[hull.size() - 2], hull.back(), i)) hull.pop_back();
+        hull.push_back(i);
+    }
+    return dp[n - 1];
+}`,
+        java: `// a·b ≤ c·d exactly, with 128-bit products
+static boolean leq(long a, long b, long c, long d) {
+    long h1 = Math.multiplyHigh(a, b), h2 = Math.multiplyHigh(c, d);
+    return h1 != h2 ? h1 < h2 : Long.compareUnsigned(a * b, c * d) <= 0;
+}
+long frog(long[] h, long C) {
+    int n = h.length;
+    long[] dp = new long[n], M = new long[n], B = new long[n];
+    int[] hull = new int[n]; int head = 0, sz = 0;
+    M[0] = -2 * h[0]; B[0] = h[0] * h[0]; hull[sz++] = 0;
+    for (int i = 1; i < n; i++) {
+        while (head + 1 < sz && M[hull[head + 1]] * h[i] + B[hull[head + 1]] <= M[hull[head]] * h[i] + B[hull[head]]) head++;
+        dp[i] = h[i] * h[i] + C + M[hull[head]] * h[i] + B[hull[head]];
+        M[i] = -2 * h[i]; B[i] = dp[i] + h[i] * h[i];
+        while (sz - head >= 2) {                     // is the back line never lowest?
+            int a = hull[sz - 2], b = hull[sz - 1];
+            if (leq(B[i] - B[a], M[a] - M[b], B[b] - B[a], M[a] - M[i])) sz--;
+            else break;
+        }
+        hull[sz++] = i;
+    }
+    return dp[n - 1];
+}`,
+        python: `def frog(h, C):
+    n = len(h)
+    dp, M, B = [0] * n, [0] * n, [0] * n
+    val = lambda j, x: M[j] * x + B[j]
+    def bad(a, b, c):                                # b never lowest between a and c
+        return (B[c] - B[a]) * (M[a] - M[b]) <= (B[b] - B[a]) * (M[a] - M[c])
+    M[0], B[0] = -2 * h[0], h[0] * h[0]
+    hull, head = [0], 0
+    for i in range(1, n):
+        while head + 1 < len(hull) and val(hull[head + 1], h[i]) <= val(hull[head], h[i]):
+            head += 1
+        dp[i] = h[i] * h[i] + C + val(hull[head], h[i])
+        M[i], B[i] = -2 * h[i], dp[i] + h[i] * h[i]
+        while len(hull) - head >= 2 and bad(hull[-2], hull[-1], i):
+            hull.pop()
+        hull.append(i)
+    return dp[n - 1]`,
+        js: `function frog(h, C) {                              // h: BigInt heights, C: BigInt
+  const n = h.length, dp = new Array(n), M = new Array(n), B = new Array(n);
+  const val = (j, x) => M[j] * x + B[j];
+  const bad = (a, b, c) => (B[c] - B[a]) * (M[a] - M[b]) <= (B[b] - B[a]) * (M[a] - M[c]);
+  dp[0] = 0n; M[0] = -2n * h[0]; B[0] = h[0] * h[0];
+  const hull = [0]; let head = 0;
+  for (let i = 1; i < n; i++) {
+    while (head + 1 < hull.length && val(hull[head + 1], h[i]) <= val(hull[head], h[i])) head++;
+    dp[i] = h[i] * h[i] + C + val(hull[head], h[i]);
+    M[i] = -2n * h[i]; B[i] = dp[i] + h[i] * h[i];
+    while (hull.length - head >= 2 && bad(hull[hull.length - 2], hull[hull.length - 1], i)) hull.pop();
+    hull.push(i);
+  }
+  return dp[n - 1];
+}`,
+        c: `long long frog(const long long *h, int n, long long C, long long *dp, long long *M, long long *B, int *hull) {
+    int head = 0, sz = 0;
+    dp[0] = 0; M[0] = -2 * h[0]; B[0] = h[0] * h[0]; hull[sz++] = 0;
+    for (int i = 1; i < n; i++) {
+        while (head + 1 < sz && M[hull[head + 1]] * h[i] + B[hull[head + 1]] <= M[hull[head]] * h[i] + B[hull[head]]) head++;
+        dp[i] = h[i] * h[i] + C + M[hull[head]] * h[i] + B[hull[head]];
+        M[i] = -2 * h[i]; B[i] = dp[i] + h[i] * h[i];
+        while (sz - head >= 2) {                     /* is the back line never lowest? */
+            int a = hull[sz - 2], b = hull[sz - 1];
+            if ((__int128)(B[i] - B[a]) * (M[a] - M[b]) <= (__int128)(B[b] - B[a]) * (M[a] - M[i])) sz--;
+            else break;
+        }
+        hull[sz++] = i;
+    }
+    return dp[n - 1];
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      md: 'The "useless line" test multiplies two differences of intercepts and slopes, which can pass 10¹⁸. Use 128-bit integers (`__int128` in C and C++), BigInt or BigInteger, or compare with care. A wrong pop here gives wrong answers on only a few large tests.',
+    },
+    { t: 'check', ids: ['dp3-q-cht-line', 'dp3-q-cht-useless', 'dp3-q-cht-sorted', 'dp3-q-cht-cost', 'dp3-q-cht-fill'] },
+    {
+      t: 'deeper',
+      title: 'When the useless test is right, and Li Chao trees',
+      blocks: [
+        {
+          t: 'md',
+          md: 'Lines a, b, c with falling slopes. Line b is lowest somewhere only if it beats a before c beats a. Lines a and b meet at x = (b_b − b_a)/(m_a − m_b); a and c at (b_c − b_a)/(m_a − m_c). b is useless when the second is ≤ the first; cross-multiplying (both denominators are positive) gives the test in the code. If queries come in any order, binary search the hull for the segment containing x. If lines come in any slope order too, a Li Chao segment tree inserts a line and answers a minimum in O(log X) each.',
+        },
+        {
+          t: 'complexity',
+          rows: [
+            { op: 'Sorted slopes, sorted queries', time: 'O(n)', space: 'O(n)', note: 'deque' },
+            { op: 'Sorted slopes, any queries', time: 'O(n log n)', space: 'O(n)', note: 'binary search on the hull' },
+            { op: 'Any order', time: 'O(n log X)', space: 'O(X) or O(n log X)', note: 'Li Chao tree' },
+          ],
+        },
+      ],
+    },
+  ],
+}
+
+export const cheatsheet: Page = {
+  id: 'cheatsheet',
+  title: 'DP III cheatsheet',
+  summary: 'Every state and every speed-up of the chapter on one page, with when to use it and what it costs.',
+  minutes: 8,
+  blocks: [
+    {
+      t: 'md',
+      md: '**Unusual states**\n\n| Shape | State | Order | Cost |\n|---|---|---|---|\n| Bitmask | best[mask][last] | increasing mask | O(2ⁿ · n²) |\n| Subsets of subsets | best[mask] over submasks | increasing mask | O(3ⁿ) |\n| Sum over subsets | F[mask] | bit by bit | O(n · 2ⁿ) |\n| Digit DP | (place, tight, property) | left to right | O(L · states · 10) |\n| Tree | dp[node][flag] | post-order | O(n) |\n| Rerooting | down + up | post-order, then pre-order | O(n) |\n| DAG | dp[node] | topological | O(V + E) |',
+    },
+    {
+      t: 'md',
+      md: '**Faster transitions**\n\n| Transition looks like | Condition | Tool | Cost |\n|---|---|---|---|\n| max of dp over the last k | window slides right | monotonic deque | O(n) |\n| min over j of dp[j] + C(j, i) | opt(i) never moves left | divide and conquer | O(n log n) per row |\n| min over j of m_j · x_i + b_j | sorted slopes, sorted x | convex hull deque | O(n) |\n| same, any order | none | Li Chao tree | O(n log X) |',
+    },
+    {
+      t: 'steps',
+      title: 'Which one is it?',
+      items: [
+        { title: 'n ≤ 20 and "every item once"', md: 'A bitmask of used items, plus where you are.' },
+        { title: 'Count numbers in [A, B]', md: 'Digit DP on B, minus digit DP on A − 1.' },
+        { title: 'A tree, answer per subtree', md: 'Post-order DP; per root too: reroot.' },
+        { title: 'O(n²) DP that is too slow', md: 'Window? Deque. Monotone split? Divide and conquer. A product of i and j terms? Lines.' },
+      ],
+    },
+    {
+      t: 'code',
+      title: 'Bit tricks used in this chapter',
+      code: {
+        cpp: `bool has = (S >> i) & 1;                 // is i in S
+int add = S | (1 << i), del = S & ~(1 << i);
+int low = S & -S;                         // lowest set bit as a number
+int idx = __builtin_ctz(S);               // its index (S > 0)
+int cnt = __builtin_popcount(S);          // size of S
+for (int sub = S; sub > 0; sub = (sub - 1) & S) { /* every non-empty subset */ }`,
+        java: `boolean has = ((S >> i) & 1) == 1;       // is i in S
+int add = S | (1 << i), del = S & ~(1 << i);
+int low = S & -S;                         // lowest set bit as a number
+int idx = Integer.numberOfTrailingZeros(S);   // its index (S > 0)
+int cnt = Integer.bitCount(S);            // size of S
+for (int sub = S; sub > 0; sub = (sub - 1) & S) { /* every non-empty subset */ }`,
+        python: `has = (S >> i) & 1                        # is i in S
+add, dele = S | (1 << i), S & ~(1 << i)
+low = S & -S                              # lowest set bit as a number
+idx = low.bit_length() - 1                # its index (S > 0)
+cnt = bin(S).count('1')                   # size of S (S.bit_count() in 3.10+)
+sub = S
+while sub:                                # every non-empty subset
+    sub = (sub - 1) & S`,
+        js: `const has = (S >> i) & 1;                 // is i in S
+const add = S | (1 << i), del = S & ~(1 << i);
+const low = S & -S;                       // lowest set bit as a number
+const idx = 31 - Math.clz32(low);         // its index (S > 0)
+let cnt = 0; for (let x = S; x; x &= x - 1) cnt++;   // size of S
+for (let sub = S; sub > 0; sub = (sub - 1) & S) { /* every non-empty subset */ }`,
+        c: `int has = (S >> i) & 1;                   /* is i in S */
+int add = S | (1 << i), del = S & ~(1 << i);
+int low = S & -S;                         /* lowest set bit as a number */
+int idx = __builtin_ctz(S);               /* its index (S > 0) */
+int cnt = __builtin_popcount(S);          /* size of S */
+for (int sub = S; sub > 0; sub = (sub - 1) & S) { /* every non-empty subset */ }`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      md: 'Write the slow DP first and keep it. Every speed-up in this chapter is easy to get subtly wrong, and comparing the fast version against the slow one on a thousand random small inputs finds the mistake in seconds.',
+    },
+  ],
+}
+
+export const chapterTest: Page = {
+  id: 'chapter-test',
+  title: 'Chapter test: DP III',
+  summary: 'Twenty questions from the whole chapter, mixed kinds.',
+  minutes: 25,
+  blocks: [
+    {
+      t: 'md',
+      md: 'Answer without looking back. Each explanation names the lesson to revisit.',
+    },
+    {
+      t: 'check',
+      title: 'Dynamic programming III: chapter test',
+      ids: [
+        'dp3-t-bm-size', 'dp3-t-tsp', 'dp3-t-assign', 'dp3-t-sub', 'dp3-t-sos', 'dp3-t-digit', 'dp3-t-digit-range', 'dp3-t-tight',
+        'dp3-t-tree', 'dp3-t-tree-state', 'dp3-t-diam', 'dp3-t-reroot', 'dp3-t-reroot-max', 'dp3-t-dag', 'dp3-t-dag-cycle', 'dp3-t-mq',
+        'dp3-t-dc', 'dp3-t-cht-line', 'dp3-t-cht-cost', 'dp3-t-match',
+      ],
+    },
+  ],
+}
