@@ -371,9 +371,10 @@ class Graph:
         tris = sum(1 for u, v, w in itertools.combinations(self.vertices, 3)
                    if self.has_edge(u, v) and self.has_edge(v, w) and self.has_edge(u, w))
         c4 = 0
-        for u, v, w, x in itertools.combinations(self.vertices, 4):
-            if (self.has_edge(u, v) and self.has_edge(v, w) and self.has_edge(w, x) and self.has_edge(x, u)
-                    and not self.has_edge(u, w) and not self.has_edge(v, x)):
+        for four in itertools.combinations(self.vertices, 4):
+            # An induced 4-cycle: four edges, every degree 2. (Not one fixed order round the cycle: that depends on the names.)
+            inside = [sum(self.has_edge(v, w) for w in four if w != v) for v in four]
+            if inside == [2, 2, 2, 2]:
                 c4 += 1
         return {"n": self.n(), "m": self.m(), "degrees": deg, "triangles": tris, "c4": c4}
 
