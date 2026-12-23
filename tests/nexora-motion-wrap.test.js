@@ -74,7 +74,7 @@ for (const set of ['library', 'dsa', 'languages', 'gate']) {
     for (const r of runs) {
       const fr = P.pseudoFrames(r.frames);
       for (const w of [760, 330]) {
-        const lays = H.layOut(mods, fr, w, { wrap: true, foresight: true });
+        const lays = H.layOut(mods, fr, w, { wrap: true, foresight: true, tight: r.tight });
         problems.push(...H.rest(mods, fr, w, r.id, { lays }), ...H.stability(mods, fr, w, r.id, { lays }), ...H.midframes(mods, fr, w, r.id, { lays }));
         // Labels too, for every figure but one: math-pascal-table (two labelled
         // arrows into every cell of a dense table) cannot fit labels 40% longer

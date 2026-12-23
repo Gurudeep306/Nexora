@@ -253,7 +253,7 @@ export interface Metrics {
   tmax: Record<string, number>
   /** Rows (arrays, queues, lists) whose values trade places in the run: the most places one moves in a step. */
   reach?: Record<string, number>
-  /** Structures a pointer names somewhere in the run: only these keep room for its tag. */
+  /** Tight pictures only: structures a pointer names somewhere in the run; the others keep no room for a tag. */
   tagged?: Record<string, boolean>
   /** Arrays that ever show bars, or labelled ranges, somewhere in the run (their rows keep that height throughout). */
   tall?: Record<string, { bars: boolean; labelled: boolean; ranged: boolean; tagged?: boolean }>
@@ -355,7 +355,7 @@ export function measureLesson(lesson: Lesson): Metrics {
 }
 
 /** Sizes shared by every frame (a block keeps its width through the lesson). */
-export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): Metrics {
+export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: boolean } = {}): Metrics {
   const lesson = { frames }
   const data: Record<string, number> = {}
   const lines: Record<string, number> = {}
@@ -506,12 +506,15 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       }
     }
   // A row whose values move along it keeps the room too: they pass there.
-  const tagged: Record<string, boolean> = Object.fromEntries(Object.keys(reach).map((id) => [id, true]))
-  for (const f of frames)
-    for (const p of f.pointers) {
-      const own = p.to ? f.blocks[p.to]?.of : undefined
-      if (own) tagged[own] = true
-    }
+  let tagged: Record<string, boolean> | undefined
+  if (opts.tight) {
+    tagged = Object.fromEntries(Object.keys(reach).map((id) => [id, true]))
+    for (const f of frames)
+      for (const p of f.pointers) {
+        const own = p.to ? f.blocks[p.to]?.of : undefined
+        if (own) tagged[own] = true
+      }
+  }
   const listing: Record<string, { w: number; note: number }> = {}
   for (const f of lesson.frames)
     for (const s of f.structures) {
@@ -569,7 +572,7 @@ export const refWidth = REF_W
 /* ---------------------------------------------------------------- layout */
 
 const TAG_BAND = 34
-/** Rows and tables: without a pointer anywhere in the run, they give up the room for its tag. */
+/** Rows and tables: in a tight picture, without a pointer anywhere in the run, they give up the room for its tag. */
 const QUIET = new Set(['array', 'grid', 'table'])
 const TITLE_H = 26
 
