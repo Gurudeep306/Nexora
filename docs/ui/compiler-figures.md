@@ -65,3 +65,27 @@ structure's `textMode: 'wrap'` and `wrapMax`, or turn it (rules as rows). The re
 scaled down, so limit its length in `make`.
 
 Look at a figure while you write it: `npm run client:dev`, then `/viz-lab?machine=cd/cd-04-run`.
+
+## Semantic rules (chapter 7)
+
+`attributes.ts` draws any grammar with rules in braces. A scheme is a list of lines such as
+`E → E1 + T { E.val = E1.val + T.val }`; actions are `print '+'`, `print id.name` and `add(id.name, L.type)`, and `type(id.name)`
+asks the symbol table. The whole notation is at the top of `compiler/attributes/scheme.ts`. The figure parses the input itself,
+so the reader can type another one.
+
+| View | Data | Shows |
+|---|---|---|
+| `attributes/run` | `scheme`, `tries`; `show` (attributes under the nodes), `names` (types of names), `parser` (reductions and the stack), `leaves` (actions as leaves), `tell`, `plain` | the tree being evaluated, the output, the symbol table |
+| `attributes/own` | `schemes`: `{name, show, lines}`, the last line `input: …` | the same for rules the reader writes |
+| `attributes/stack` | `scheme`, `show`, `tries` | values beside the symbols on the parser's stack |
+| `attributes/classes` | `schemes`: `{name, lines}` | an arrow for each read; S-attributed, L-attributed or neither |
+| `attributes/depend` | `scheme`, `tries` | the dependency graph over one tree, evaluated in order |
+| `attributes/orders` | `nodes`: place of each, `arrows` | the evaluation orders of a graph, counted |
+| `attributes/names` | `programs`: `{name, lines}` | a small program against the grammar, then against the symbol table |
+| `attributes/choose` | `ask`, `clue`, `attr`, `counts`, `tests`, `rules`: `{of, choices}` | a task: pick an action for each rule |
+
+All `cd-07-*.json` files are written by `_checks/cd/_figs07.py --write`, never by hand. `tests/compiler-attributes.test.js` compares
+the engine with `_checks/cd/_lib07.py`.
+
+Two options of the recorder came with this chapter: `dense: true` on a tree draws smaller circles closer together, for trees of
+five and more leaves on a phone, and the group `'valued'` puts a clear background behind the values that stand on edges.

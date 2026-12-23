@@ -114,7 +114,7 @@ class Reader {
     const ref = /^(\w+'*)\s*\.\s*(\w+)$/.exec(t)
     if (ref) return { k: 'ref', ref: { who: ref[1], attr: ref[2] } }
     if (this.peek() === '(') return { k: 'call', fn: t, of: this.args() }
-    return { k: 'lit', v: t }
+    return { k: 'lit', v: t === 'true' ? true : t === 'false' ? false : t }
   }
   args(): Expr[] {
     this.eat('(')
