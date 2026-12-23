@@ -142,6 +142,24 @@ reviews: { tracker: { names: { before: '…', after: '…' } } }
 `after` stands once, word for word, in the solution of `make`. The checker puts `before` in its place and runs every
 test: the worse way must work just as well, or the point would be about a mistake and not about style.
 
+## Moving on: a program that changes language
+
+The last stop of the path teaches how to learn the next language. Its parts share one choice of language (`ui/pl/target.tsx`), kept on the device.
+
+`move` turns a whole program into another language, piece by piece: `{ t: 'move', id, title, say, pieces: [{ id: 'copy', name: 'a second name', ask: true }] }`. With `ask`, the reader first says whether the piece does the same there. The checker wants `ask` on every piece that is a trap between any two languages. In a pack:
+
+```ts
+moves: { marks: { pieces: { copy: { code: '…', look: 'let b=a', means: 'shares', note: '…' }, first: { code: '…', look: 'print', says: 'first 9' } }, out: 'first 9\n' } }
+```
+
+- Write it word for word, the way a beginner would. Don't make it agree: a line that does something else is the point.
+- `look` and `means` work as in a bridge. `says` is the line this piece prints, from the real run. Two languages that say something else there make a trap, whatever the words.
+- The pieces joined are one program. The checker runs it and compares it with `out`.
+
+`translate: true` on a `make`: the reader's own solution stands beside it, and the editor is in the next language, with that language's starter, tests and known mistakes. The task names what to print, never how it is written in one language.
+
+`next: true` on a `bridge`: it opens in the picked language.
+
 ## Words
 
 The first time a page uses a word from `words.ts` (loop, position, capacity), it is underlined, and a tap shows its meaning in

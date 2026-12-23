@@ -1,19 +1,20 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Lightbulb, X } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { api, ApiError } from '@/lib/api'
 import { parseDiagnostics } from '@/lib/diagnostics'
 import { loadSolutions } from '../../content/languages/registry'
-import type { PackMake } from '../../content/languages/pack'
+import { isNotHere, type PackMake } from '../../content/languages/pack'
 import { plInfo, type PlLang } from '../../content/languages/langs'
 import { isDone, mark, qKey, useProgress } from '../../progress'
 import { Inline } from '../../md'
 import type { Block, Slip } from '../../types'
 import { CodeText } from './Code'
 import { Done } from './ArrangeBlock'
-import { Beat, FromPack } from './packs'
+import { Beat, FromPack, getPack, useTopicPack } from './packs'
 import { savePassed, usePassed } from './passed'
+import { TargetPick, useTarget } from './target'
 
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 
@@ -30,10 +31,69 @@ interface JudgeReply {
  * student asks to see it. The draft stays on this device.
  */
 export function MakeBlock(b: Make) {
+  if (b.translate) return <Translate b={b} />
   return (
     <FromPack pick={(p) => p.makes[b.id]} title={b.title} height={420}>
       {(m, pack, topic) => <MakeTask key={pack.lang} b={b} m={m} lang={pack.lang} topic={topic} />}
     </FromPack>
+  )
+}
+
+/** The same task in the reader's next language: their own language's program to read, an editor for the other one. */
+function Translate({ b }: { b: Make }) {
+  return (
+    <FromPack pick={(p) => p.makes[b.id]} title={b.title} height={420}>
+      {(_, pack, topic) => <TranslateTask key={pack.lang} b={b} mine={pack.lang} topic={topic} />}
+    </FromPack>
+  )
+}
+
+function TranslateTask({ b, mine, topic }: { b: Make; mine: PlLang; topic: string }) {
+  const { langs } = useTopicPack()!
+  const [to, pick] = useTarget(mine, langs)
+  const [got, setGot] = useState<{ to: PlLang; m: PackMake; source: string } | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
+  useEffect(() => {
+    let live = true
+    Promise.all([getPack(topic, to), loadSolutions(topic, mine)]).then(
+      ([p, own]) => {
+        const m = p.makes[b.id]
+        if (!live || !m || isNotHere(m)) return
+        setFailed(false)
+        setGot({ to, m, source: own[b.id] })
+      },
+      () => live && setFailed(true),
+    )
+    return () => {
+      live = false
+    }
+  }, [topic, to, mine, b.id, tries])
+  const head = (
+    <>
+      <TargetPick mine={mine} langs={langs} to={to} pick={pick} />
+      {got && (
+        <figure className="plb-side">
+          <figcaption>Your {plInfo(mine).label} program</figcaption>
+          <CodeText code={got.source} lang={mine} />
+        </figure>
+      )}
+    </>
+  )
+  if (got?.to === to) return <MakeTask key={to} b={b} m={got.m} lang={to} topic={topic} head={head} />
+  return (
+    <Beat title={b.title} say={<Inline text={b.task} />} kind="make">
+      {failed ? (
+        <p className="plb-quiet" role="alert">
+          {plInfo(to).label} did not load.{' '}
+          <button type="button" className="plb-link" onClick={() => setTries((n) => n + 1)}>
+            Try again
+          </button>
+        </p>
+      ) : (
+        <div className="plb-wait" style={{ blockSize: 420 }} aria-busy="true" aria-label={`Loading ${plInfo(to).label}`} />
+      )}
+    </Beat>
   )
 }
 
@@ -80,7 +140,7 @@ function slipOf(b: Make, lang: PlLang, reply: JudgeReply): Slip | undefined {
 
 type State = { at: 'idle' } | { at: 'running' } | { at: 'failed'; message: string } | { at: 'done'; reply: JudgeReply; passed: boolean[] }
 
-function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; topic: string }) {
+function MakeTask({ b, m, lang, topic, head }: { b: Make; m: PackMake; lang: PlLang; topic: string; head?: ReactNode }) {
   const { items } = useProgress()
   const item = qKey(`${topic}/${b.id}`)
   const key = draftKey(topic, b.id, lang)
@@ -139,6 +199,7 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
   return (
     <Beat title={b.title} say={<Inline text={b.task} />} kind="make" aside={isDone(items[item]) ? <Done /> : undefined}>
       <div className="plb-card">
+        {head}
         <dl className="plb-example">
           {b.tests[0].input && (
             <div>

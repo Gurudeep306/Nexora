@@ -168,6 +168,21 @@
 :root[data-ui='ink'] .plb-leave { visibility: hidden; }
 :root[data-ui='ink'] .plb-editor:focus-within + .plb-leave { visibility: visible; }
 
+/* Move: a program in pieces, the one being turned lifted out, the ones still to come quiet */
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-pieces { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; padding: var(--s2) 0; border-radius: var(--r-sm); background-color: var(--surface-2); list-style: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-piece { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2); margin: 0; padding-inline-end: var(--s3); }
+:root[data-ui='ink'] .plb-piece::marker { content: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-piece .plb-code { padding-block: 2px; background: none; }
+:root[data-ui='ink'] .plb-piece[data-state='now'] { background-color: var(--surface-3); box-shadow: inset 3px 0 0 var(--text); }
+:root[data-ui='ink'] .plb-move-now { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-move-now > :is(.plb-say, .plb-strong) { margin: 0; }
+
+@media (max-width: 767.98px) {
+  /* The code needs the room: the sign stays, its word is read aloud, and the line under the program says it. */
+  :root[data-ui='ink'] .plb-piece > .plb-chip { grid-area: auto; }
+  :root[data-ui='ink'] .plb-piece .plb-chip-word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
 /* Review: what can be counted in the student's program, then before and after */
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-facts { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin: 0; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-facts dt { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
