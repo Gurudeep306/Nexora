@@ -48,9 +48,9 @@ for (int i = 0; i < {=k}; i++)
 System.out.println(light);  // @after
 `,
     'pl-java-re-sealed': prog`
-sealed interface Shape
+sealed interface Shape      // @start
   permits {=s}
-  {}                        // @start
+  {}
 int area = switch (shape) {
   case Circle c -> …;
   case Square q -> …;       // @case
