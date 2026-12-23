@@ -208,7 +208,7 @@ for n in range(2, N + 1):
 
   // ── Number patterns
   {
-    id: 'math-q-pat-isqrt-float', topic: T, page: 'number-patterns', kind: 'mcq', difficulty: 'medium',
+    id: 'math-q-pat-isqrt-float', topic: T, page: 'divisibility', kind: 'mcq', difficulty: 'medium',
     title: 'Floating-point square root',
     prompt: 'For $n = 999\\,999\\,999\\,999\\,999\\,999$, what does `(long long) sqrt(n)` (double precision) return, and why?',
     options: [
@@ -221,7 +221,7 @@ for n in range(2, N + 1):
     explain: 'A double has a 53-bit mantissa, so $n$ is not representable and converts to exactly $10^{18}$; `sqrt` then returns exactly $10^9$, one more than $\\lfloor \\sqrt n \\rfloor = 999\\,999\\,999$. Fitting in a `long long` says nothing about fitting in a double, and `sqrt` rounds to nearest, not down. Use binary search with `mid <= n / mid` or integer Newton instead.',
   },
   {
-    id: 'math-q-pat-mod16', topic: T, page: 'number-patterns', kind: 'multi', difficulty: 'easy',
+    id: 'math-q-pat-mod16', topic: T, page: 'divisibility', kind: 'multi', difficulty: 'easy',
     title: 'Squares mod 16',
     prompt: 'The fast rejection test looks at `n & 15`. For which residues of $n \\bmod 16$ **might** $n$ be a perfect square? Select all.',
     options: ['0', '1', '2', '4', '8', '9', '12', '15'],
@@ -229,7 +229,7 @@ for n in range(2, N + 1):
     explain: 'Squares are $\\equiv 0, 1, 4, 9 \\pmod{16}$: even numbers $2m$ give $4m^2 \\equiv 0$ or $4$; odd numbers give $(2m+1)^2 = 4m(m+1) + 1 \\equiv 1$ or $9$ because $m(m+1)$ is even. Residues 8 and 12 are multiples of 4 that no square reaches mod 16, and 2 and 15 never occur either. Only 4 of 16 residues survive, so 75% of non-squares are rejected instantly.',
   },
   {
-    id: 'math-q-pat-base-neg2', topic: T, page: 'number-patterns', kind: 'text', difficulty: 'medium',
+    id: 'math-q-pat-base-neg2', topic: T, page: 'divisibility', kind: 'text', difficulty: 'medium',
     title: '7 in base −2',
     prompt: 'Write $7$ in base $-2$ (digits 0 and 1, most significant first).',
     accept: ['11011', '11011_(-2)'],
@@ -237,7 +237,7 @@ for n in range(2, N + 1):
     explain: 'Repeated division with the remainder forced into $[0, 2)$: $7 = -2 \\cdot (-3) + 1$; $-3 = -2 \\cdot 2 + 1$ (truncation gives remainder $-1$, so add 2 and bump the quotient); $2 = -2 \\cdot (-1) + 0$; $-1 = -2 \\cdot 1 + 1$; $1 = -2 \\cdot 0 + 1$. Remainders, least significant first: 1, 1, 0, 1, 1, so $11011_{(-2)} = 16 - 8 + 0 - 2 + 1 = 7$. The ordinary binary $111$ means $4 - 2 + 1 = 3$ in base $-2$.',
   },
   {
-    id: 'math-q-pat-floor-sum', topic: T, page: 'number-patterns', kind: 'numeric', difficulty: 'easy',
+    id: 'math-q-pat-floor-sum', topic: T, page: 'divisibility', kind: 'numeric', difficulty: 'easy',
     title: 'Σ ⌊20/i⌋',
     prompt: 'Compute $\\sum_{i=1}^{20} \\lfloor 20/i \\rfloor$ — equivalently, the total number of divisors of $1, 2, \\dots, 20$.',
     answer: 66,
@@ -245,14 +245,14 @@ for n in range(2, N + 1):
     explain: 'By blocks: $20 + 10 + 6 + 5 + 4 + 3$ (for $i = 1..6$) $= 48$, then quotient 2 for $i = 7..10$ ($4 \\cdot 2 = 8$) and quotient 1 for $i = 11..20$ ($10 \\cdot 1 = 10$). Total $48 + 8 + 10 = 66$. Each term $\\lfloor 20/i \\rfloor$ counts the multiples of $i$ up to 20, i.e. how many $k \\le 20$ have $i$ as a divisor — so summing over $i$ counts all divisors.',
   },
   {
-    id: 'math-q-pat-blocks', topic: T, page: 'number-patterns', kind: 'array', difficulty: 'medium',
+    id: 'math-q-pat-blocks', topic: T, page: 'divisibility', kind: 'array', difficulty: 'medium',
     title: 'The quotient blocks of 20',
     prompt: 'Run the block loop `l = 1; while l <= n: q = n / l; r = n / q; …; l = r + 1` for $n = 20$. List the quotient **q** of each block, in order.',
     answer: [20, 10, 6, 5, 4, 3, 2, 1],
     explain: 'Blocks $[l, r]$: $[1,1]$ q=20, $[2,2]$ q=10, $[3,3]$ q=6, $[4,4]$ q=5, $[5,5]$ q=4, $[6,6]$ q=3, $[7,10]$ q=2, $[11,20]$ q=1. Eight blocks — within the bound $2\\sqrt{20} \\approx 8.9$. Small $l$ gives single-cell blocks with large quotients; the wide blocks come at the end. Note 7, 8, 9 never appear as quotients — they are skipped, not listed.',
   },
   {
-    id: 'math-q-pat-block-end', topic: T, page: 'number-patterns', kind: 'numeric', difficulty: 'easy',
+    id: 'math-q-pat-block-end', topic: T, page: 'divisibility', kind: 'numeric', difficulty: 'easy',
     title: 'Where does the block end?',
     prompt: 'For $n = 100$, the block starting at $l = 13$ has quotient $q = \\lfloor 100/13 \\rfloor$. What is its last index $r$?',
     answer: 14,
@@ -260,7 +260,7 @@ for n in range(2, N + 1):
     explain: '$q = \\lfloor 100/13 \\rfloor = 7$, and $r = \\lfloor n/q \\rfloor = \\lfloor 100/7 \\rfloor = 14$. Check: $\\lfloor 100/14 \\rfloor = 7$ but $\\lfloor 100/15 \\rfloor = 6$. The indices with quotient $\\ge q$ are exactly $1..\\lfloor n/q \\rfloor$. Writing $r = n/l$ (giving 7) confuses the quotient with the index.',
   },
   {
-    id: 'math-q-pat-gcd-sum', topic: T, page: 'number-patterns', kind: 'numeric', difficulty: 'medium',
+    id: 'math-q-pat-gcd-sum', topic: T, page: 'divisibility', kind: 'numeric', difficulty: 'medium',
     title: 'Σ gcd(i, 12)',
     prompt: 'Compute $\\sum_{i=1}^{12} \\gcd(i, 12)$ using $\\sum_{g \\mid n} g \\cdot \\varphi(n/g)$.',
     answer: 40,
@@ -268,7 +268,7 @@ for n in range(2, N + 1):
     explain: 'Divisors $g$ of 12 with $\\varphi(12/g)$: $1\\cdot\\varphi(12) + 2\\varphi(6) + 3\\varphi(4) + 4\\varphi(3) + 6\\varphi(2) + 12\\varphi(1) = 4 + 4 + 6 + 8 + 6 + 12 = 40$. Directly: gcds are $1,2,3,4,1,6,1,4,3,2,1,12$, total 40. ✓ The count of $i$ with $\\gcd(i, 12) = g$ is $\\varphi(12/g)$, not $\\varphi(g)$: the $i = gj$ with $\\gcd(j, 12/g) = 1$ are counted by $\\varphi$ of the **cofactor**.',
   },
   {
-    id: 'math-q-pat-overflow-fill', topic: T, page: 'number-patterns', kind: 'fill', difficulty: 'medium',
+    id: 'math-q-pat-overflow-fill', topic: T, page: 'divisibility', kind: 'fill', difficulty: 'medium',
     title: 'Overflow-safe comparisons',
     prompt: 'Fill in the division-based tests so that neither function ever computes a product that could overflow.',
     lang: 'cpp',
@@ -285,14 +285,14 @@ bool fits(long long mid, long long n) {
     explain: 'For positive integers $a \\cdot b > c \\iff a > \\lfloor c/b \\rfloor$: if $a \\le \\lfloor c/b \\rfloor$ then $ab \\le c$, and if $a \\ge \\lfloor c/b \\rfloor + 1$ then $ab > c$ by the definition of the floor. Integer division is exactly that floor and cannot overflow. The isqrt predicate is the same fact with $a = b = $ mid and $c = n$. Writing `a * b > c` overflows for 64-bit inputs, and `c / b` with floating point loses exactness.',
   },
   {
-    id: 'math-q-pat-mul-array', topic: T, page: 'number-patterns', kind: 'array', difficulty: 'medium',
+    id: 'math-q-pat-mul-array', topic: T, page: 'divisibility', kind: 'array', difficulty: 'medium',
     title: 'Multiply strings before the carry sweep',
     prompt: 'Schoolbook multiplication of `"47"` × `"386"` adds every `a[i] * b[j]` into `res[i + j + 1]` of a 5-cell array (index 0 most significant) **without carrying**. What is `res` before the carry sweep?',
     answer: [0, 12, 53, 80, 42],
     explain: '$a = [4, 7]$, $b = [3, 8, 6]$. res[1] += 4·3 = 12; res[2] += 4·8 + 7·3 = 32 + 21 = 53; res[3] += 4·6 + 7·8 = 24 + 56 = 80; res[4] += 7·6 = 42; res[0] stays 0. Sweeping carries from the right: 42 → 2 carry 4; 84 → 4 carry 8; 61 → 1 carry 6; 18 → 8 carry 1; 1. Result 18142 = 47 · 386. ✓ Cells may hold multi-digit values until the single final sweep.',
   },
   {
-    id: 'math-q-pat-digit9', topic: T, page: 'number-patterns', kind: 'numeric', difficulty: 'easy',
+    id: 'math-q-pat-digit9', topic: T, page: 'divisibility', kind: 'numeric', difficulty: 'easy',
     title: 'Digital root',
     prompt: 'What is the digital root of $98765$ (repeat the digit sum until one digit remains)?',
     answer: 8,

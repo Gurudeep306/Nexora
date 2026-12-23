@@ -8,7 +8,15 @@ export type CalloutKind = 'note' | 'tip' | 'warn' | 'insight' | 'interview' | 'p
 
 export type Block =
   | { t: 'md'; md: string }
-  | { t: 'viz'; algo: string; initial?: Record<string, string>; caption?: string }
+  /**
+   * An animation. `ask` pauses it on the nth frame with step id `at` (1-based,
+   * default 1) and asks quiz question `q` before it plays on (docs/dsa/LESSON-FORMAT.md §2).
+   */
+  | { t: 'viz'; algo: string; initial?: Record<string, string>; caption?: string; ask?: { at: string; nth?: number; q: string }[] }
+  /** The one thing to remember: a sentence (inline Markdown) and up to three short points. */
+  | { t: 'idea'; md: string; points?: string[] }
+  /** A closed "Go deeper" fold: proofs, derivations, edge cases, variants, details, history, sources. */
+  | { t: 'deeper'; title: string; blocks: Block[] }
   | { t: 'code'; title?: string; code: Partial<Record<Lang, string>>; note?: string }
   | { t: 'callout'; kind: CalloutKind; title?: string; md: string }
   | { t: 'complexity'; title?: string; rows: { op: string; time: string; space?: string; note?: string }[] }
@@ -60,8 +68,6 @@ export type Block =
   | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; /** Reading input is not taught yet at this stop, so the task has none. */ noInput?: true; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
   /** A way into another stop or a track's chapter, for readers of these languages; hidden until that topic is written. */
   | { t: 'door'; topic: string; langs?: PlLang[]; say: string }
-  /** A closed fold with the longer story: derivations, details, history, sources. */
-  | { t: 'deeper'; title: string; blocks: Block[] }
   /** Books and chapters to read alongside (ids from docs/ai-courses/sources/books.json). */
   | { t: 'readmore'; items: { book: string; where: string; why: string }[] }
 
@@ -107,7 +113,7 @@ export interface Topic {
 export interface TopicMeta {
   ready: boolean
   pages: number
-  /** Languages course: 2 for the second lesson format, which turns its checks on (content/languages/AUTHORING.md). */
+  /** 2: the second lesson format, which turns its checks on (DSA: docs/dsa/LESSON-FORMAT.md; languages: content/languages/AUTHORING.md). */
   format?: 2
 }
 

@@ -379,14 +379,14 @@ ListNode intersect(ListNode headA, ListNode headB) {
         if (p) L.role(p, 'active')
         if (q) L.role(q, 'compare')
         const note = (who: string, id: string | null, own: string, other: string) =>
-          id ? `${who} → ${L.v(id)}` : `${who} hit the end and switched to ${other}'s head (${L.v(own)}) — the switch is what cancels the length difference`
-        t.step('loop', `Step ${steps}: ${note('p', p, headB, 'A')} | ${note('q', q, headA, 'B')}. p's full route is a+c then b+c; q's is b+c then a+c — equal totals, so they meet inside the shared tail (or both end at null).`, { aLen: av.length, bLen: bv.length, shared: cv.length, steps })
+          id ? `${who} → ${L.v(id)}` : `${who} fell off the end (null); next step it jumps to ${other}'s head (${L.v(own)}) — the switch is what cancels the length difference`
+        t.step('loop', `Step ${steps}: ${note('p', p, headB, 'B')} | ${note('q', q, headA, 'A')}. p's full route is a+c then b+c; q's is b+c then a+c — equal totals, so they meet inside the shared tail (or both end at null).`, { aLen: av.length, bLen: bv.length, shared: cv.length, steps })
       }
       L.clear()
       sharedIds.forEach((id) => L.role(id, 'window'))
       if (p) {
         L.role(p, 'found')
-        t.step('done', `p = q at ${L.v(p)} — the intersection node. Both pointers travelled a + c + b + c and c nodes overlap, so they arrive together.`, { aLen: av.length, bLen: bv.length, shared: cv.length, steps })
+        t.step('done', `p = q at ${L.v(p)} — the intersection node. p walked a + c, then b; q walked b + c, then a: the same number of steps, so they reach the first shared node together.`, { aLen: av.length, bLen: bv.length, shared: cv.length, steps })
       } else {
         t.step('done', `p = q = null: both fell off the ends together after a + b nodes each — no intersection. The same loop answers "no" without any special case.`, { aLen: av.length, bLen: bv.length, shared: cv.length, steps })
       }

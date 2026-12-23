@@ -1,0 +1,42 @@
+import { codeQ } from '../../assemble'
+
+const T = 'dp-3'
+
+/** Judged coding problems — one per problem in scripts/learn/problems/dp-3.py. */
+export const codeQuestions = [
+  codeQ(T, 'dp3-c-tsp', 'bitmask-dp', 'Shortest round trip', 'hard', 'Visit every city once and come back, as cheaply as possible.'),
+  codeQ(T, 'dp3-c-assign', 'bitmask-dp', 'One job each', 'medium', 'Give each person one job so the total cost is smallest.'),
+  codeQ(T, 'dp3-c-pairs', 'bitmask-dp', 'Study partners', 'hard', 'Pair everyone up at the lowest total cost.'),
+  codeQ(T, 'dp3-c-hamilton', 'bitmask-dp', 'Visit every city once', 'hard', 'Count the routes from city 1 to city n that visit every city once.'),
+  codeQ(T, 'dp3-c-lift', 'bitmask-dp', 'Fewest lift trips', 'hard', 'Send everyone up in a lift with a weight limit in the fewest trips.'),
+  codeQ(T, 'dp3-c-tiling', 'bitmask-dp', 'Domino tilings', 'hard', 'Count the ways to cover a board with dominoes, column by column.'),
+  codeQ(T, 'dp3-c-submasks', 'subset-dp', 'All subsets of a mask', 'easy', 'List every subset of a bit mask, largest first.'),
+  codeQ(T, 'dp3-c-groups', 'subset-dp', 'Groups of friends', 'hard', 'Split students into the fewest groups where everyone knows everyone.'),
+  codeQ(T, 'dp3-c-inside', 'subset-dp', 'Numbers inside numbers', 'hard', 'For each number, count the list numbers whose bits fit inside it.'),
+  codeQ(T, 'dp3-c-compatible', 'subset-dp', 'No bit in common', 'hard', 'For each number, the largest list number with no shared bit.'),
+  codeQ(T, 'dp3-c-digit-sum', 'digit-dp', 'Numbers with a digit sum', 'hard', 'Count numbers in a range up to 10^18 with a given digit sum.'),
+  codeQ(T, 'dp3-c-norepeat', 'digit-dp', 'No twin digits', 'hard', 'Count numbers in a range with no two equal neighbouring digits.'),
+  codeQ(T, 'dp3-c-summod', 'digit-dp', 'Digit sum divisible by k', 'medium', 'Count numbers in a range whose digit sum is a multiple of k.'),
+  codeQ(T, 'dp3-c-count-digit', 'digit-dp', 'How many times a digit is written', 'medium', 'Count how often a digit appears when writing 1 to N.'),
+  codeQ(T, 'dp3-c-nonzero', 'digit-dp', 'Exactly K non-zero digits', 'hard', 'Count numbers up to a 100-digit N with exactly K non-zero digits.'),
+  codeQ(T, 'dp3-c-party', 'tree-dp', 'The office party', 'medium', 'Invite guests for the most fun when nobody comes with their boss.'),
+  codeQ(T, 'dp3-c-diameter', 'tree-dp', 'Longest path in a tree', 'medium', 'The most edges on a path between two nodes.'),
+  codeQ(T, 'dp3-c-cover', 'tree-dp', 'Guards on every road', 'medium', 'The fewest guards so that every path of a tree is watched.'),
+  codeQ(T, 'dp3-c-matching', 'tree-dp', 'Pairs of neighbours', 'hard', 'The most edges with no shared end.'),
+  codeQ(T, 'dp3-c-colourings', 'tree-dp', 'Black and white nodes', 'medium', 'Count the paintings with no two black neighbours.'),
+  codeQ(T, 'dp3-c-chosen-k', 'tree-dp', 'Pick k connected rooms', 'hard', 'Open exactly k rooms connected to the entrance for the most value.'),
+  codeQ(T, 'dp3-c-distances', 'rerooting', 'Total distance from every node', 'hard', 'For every node, the sum of its distances to all others.'),
+  codeQ(T, 'dp3-c-farthest', 'rerooting', 'Farthest node from every node', 'hard', 'For every node, the distance to the node farthest from it.'),
+  codeQ(T, 'dp3-c-capital', 'rerooting', 'Choose the capital', 'hard', 'Find the cities that need the fewest roads turned around.'),
+  codeQ(T, 'dp3-c-dag-longest', 'dag-dp', 'Longest chain of tasks', 'medium', 'The longest weighted chain in a graph with no cycles.'),
+  codeQ(T, 'dp3-c-dag-count', 'dag-dp', 'Count the routes', 'medium', 'Count the ways from level 1 to level n along one-way teleports.'),
+  codeQ(T, 'dp3-c-dag-route', 'dag-dp', 'Longest flight route', 'hard', 'Print the route from city 1 to city n that visits the most cities.'),
+  codeQ(T, 'dp3-c-jump', 'monotonic-queue-dp', 'Jumps of at most k', 'medium', 'Jump along a row for the highest score, at most k squares at a time.'),
+  codeQ(T, 'dp3-c-subseq', 'monotonic-queue-dp', 'Close-together picks', 'hard', 'Pick numbers at most k apart for the largest sum.'),
+  codeQ(T, 'dp3-c-towers', 'monotonic-queue-dp', 'Watchtowers on a wall', 'hard', 'Every k sections need a tower; pay as little as possible.'),
+  codeQ(T, 'dp3-c-bounded', 'monotonic-queue-dp', 'Knapsack with limited copies', 'hard', 'A knapsack where each item has a limited number of copies.'),
+  codeQ(T, 'dp3-c-squares', 'divide-conquer-dp', 'Even work days', 'hard', 'Split tasks into g days to make the sum of squared day loads smallest.'),
+  codeQ(T, 'dp3-c-post', 'divide-conquer-dp', 'Post offices on a road', 'hard', 'Place k offices to make the total distance to villages smallest.'),
+  codeQ(T, 'dp3-c-frog', 'convex-hull-trick', 'Frog on rising stones', 'hard', 'Jump across stones paying the squared height difference plus C.'),
+  codeQ(T, 'dp3-c-commando', 'convex-hull-trick', 'Squads in a line', 'hard', 'Split soldiers into squads to make the total fighting value largest.'),
+]

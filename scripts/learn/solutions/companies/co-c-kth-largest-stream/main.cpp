@@ -1,0 +1,16 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n, k; cin >> n >> k;
+    priority_queue<long long, vector<long long>, greater<long long>> h;   // the k largest so far
+    string out;
+    for (int i = 0; i < n; i++) {
+        long long x; cin >> x;
+        h.push(x);
+        if ((int)h.size() > k) h.pop();                  // drop the smallest
+        out += to_string((int)h.size() == k ? h.top() : -1) + "\n";
+    }
+    cout << out;
+}

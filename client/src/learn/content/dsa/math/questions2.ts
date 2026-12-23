@@ -5,7 +5,7 @@ const T = 'math'
 export const questions2: Question[] = [
   // ── Sieves
   {
-    id: 'math-q-sieve-start', topic: T, page: 'sieve', kind: 'mcq', difficulty: 'easy',
+    id: 'math-q-sieve-start', topic: T, page: 'primes', kind: 'mcq', difficulty: 'easy',
     title: 'Why start at p²?',
     prompt: 'In the Sieve of Eratosthenes, prime $p$ starts crossing at $p^2$ instead of $2p$. Why is that safe?',
     options: [
@@ -19,7 +19,7 @@ export const questions2: Question[] = [
     explain: 'A multiple $pk$ with $2 \\le k < p$ has a prime factor $q \\le k < p$, and the smaller prime $q$ was processed earlier and crossed $pk$ already. So starting at $p^2$ loses nothing. Numbers between $2p$ and $p^2$ are certainly not all prime (e.g. $3p$ for $p = 5$ is 15). Starting at $2p$ would never cross $p$ itself (that starts at $1\\cdot p$), and the argument holds for every prime, odd or even.',
   },
   {
-    id: 'math-q-sieve-cross-count', topic: T, page: 'sieve', kind: 'numeric', difficulty: 'medium',
+    id: 'math-q-sieve-cross-count', topic: T, page: 'primes', kind: 'numeric', difficulty: 'medium',
     title: 'Count the cross-outs',
     prompt: 'Run the Sieve of Eratosthenes on $n = 30$, where each prime $p$ with $p^2 \\le n$ crosses $p^2, p^2 + p, \\dots \\le 30$. How many cross-out **writes** happen in total (counting a number crossed twice as two writes)?',
     answer: 24,
@@ -27,7 +27,7 @@ export const questions2: Question[] = [
     explain: 'Prime 2 crosses $4, 6, \\dots, 30$: 14 writes. Prime 3 crosses $9, 12, \\dots, 30$: 8 writes. Prime 5 crosses $25, 30$: 2 writes. Total $14 + 8 + 2 = 24$. There are only 19 composites in $2..30$ — the extra 5 writes are repeats like 12, 18, 24, 30 (crossed by 2 and 3) and 30 again by 5. Those repeats are exactly what makes Eratosthenes $n\\log\\log n$ rather than linear. Counting from $2p$ instead of $p^2$, or including 7 (since $49 > 30$ it crosses nothing), gives a wrong total.',
   },
   {
-    id: 'math-q-sieve-spf-array', topic: T, page: 'sieve', kind: 'array', difficulty: 'medium',
+    id: 'math-q-sieve-spf-array', topic: T, page: 'primes', kind: 'array', difficulty: 'medium',
     title: 'Fill the SPF table',
     prompt: 'Build the smallest-prime-factor table for $n = 20$. Give $\\text{spf}[2], \\text{spf}[3], \\dots, \\text{spf}[20]$ in order (19 values).',
     answer: [2, 3, 2, 5, 2, 7, 2, 3, 2, 11, 2, 13, 2, 3, 2, 17, 2, 19, 2],
@@ -35,7 +35,7 @@ export const questions2: Question[] = [
     explain: 'Each prime writes itself only into empty cells, in increasing order, so the first writer is the smallest prime factor. Every even number gets 2. Odd composites: 9 and 15 get 3. Primes (3, 5, 7, 11, 13, 17, 19) get themselves. A common slip is writing the **largest** prime factor (e.g. 5 for 15) — that would happen if later primes overwrote taken cells.',
   },
   {
-    id: 'math-q-sieve-linear-pair', topic: T, page: 'sieve', kind: 'text', difficulty: 'medium',
+    id: 'math-q-sieve-linear-pair', topic: T, page: 'primes', kind: 'text', difficulty: 'medium',
     title: 'Who writes 63?',
     prompt: 'In the linear (Euler) sieve every composite $m$ is written exactly once, by the pair $(i, p)$ with $m = i\\cdot p$. Which pair writes $\\text{lp}[63]$? Answer as `i, p`.',
     accept: ['21, 3', '21,3', '(21, 3)', '(21,3)', 'i=21, p=3', 'i = 21, p = 3', '21 3', 'i=21,p=3'],
@@ -44,7 +44,7 @@ export const questions2: Question[] = [
     explain: 'The writer is $p = \\text{lp}(63) = 3$ and $i = 63/3 = 21$. It passes the test $p \\le \\text{lp}(i)$ since $\\text{lp}(21) = 3$. The other factorisation, $i = 9, p = 7$, is rejected: at $i = 9$ the loop stops once $p > \\text{lp}(9) = 3$, so 7 never pairs with 9. That stopping rule is what makes each composite written exactly once.',
   },
   {
-    id: 'math-q-sieve-segment-start', topic: T, page: 'sieve', kind: 'numeric', difficulty: 'medium',
+    id: 'math-q-sieve-segment-start', topic: T, page: 'primes', kind: 'numeric', difficulty: 'medium',
     title: 'Where does 7 start?',
     prompt: 'A segmented sieve processes the window $[L, R] = [20, 60]$. At which number does base prime $p = 7$ start crossing?',
     answer: 49,
@@ -52,7 +52,7 @@ export const questions2: Question[] = [
     explain: 'The first multiple of 7 that is $\\ge 20$ is $\\lceil 20/7\\rceil\\cdot7 = 21$, but the start is $\\max(p^2, 21) = \\max(49, 21) = 49$. Starting at 21 would not be wrong here (21, 28, 35, 42 are composite and get crossed by 2, 3 or 5 anyway), but the $p^2$ floor matters in general: it guarantees $p$ itself is never crossed when it lies inside the window (try $L = 1$). Answering 21 forgets the max; 14 forgets the window.',
   },
   {
-    id: 'math-q-sieve-fill', topic: T, page: 'sieve', kind: 'fill', difficulty: 'easy',
+    id: 'math-q-sieve-fill', topic: T, page: 'primes', kind: 'fill', difficulty: 'easy',
     title: 'Complete Eratosthenes',
     prompt: 'Fill in the loop bounds of the classic sieve (use `p` and `n`).',
     lang: 'python',
@@ -70,7 +70,7 @@ while [[0]]:
     explain: 'The outer loop stops at $\\sqrt n$ — every composite $\\le n$ has a prime factor $\\le \\sqrt n$. Note `<=`, not `<`: with $n = 49$, `p * p < n` would never cross 49. Crossing starts at $p^2$ because smaller multiples were already crossed by smaller primes, and steps by $p$ to visit every multiple.',
   },
   {
-    id: 'math-q-sieve-memory', topic: T, page: 'sieve', kind: 'numeric', difficulty: 'medium',
+    id: 'math-q-sieve-memory', topic: T, page: 'primes', kind: 'numeric', difficulty: 'medium',
     title: 'Memory for 10⁹',
     prompt: 'You sieve up to $n = 10^9$ storing **one bit per odd number** only. About how many megabytes ($10^6$ bytes) does the sieve array take?',
     answer: 62.5,
@@ -79,7 +79,7 @@ while [[0]]:
     explain: 'There are $n/2 = 5\\cdot10^8$ odd numbers, at one bit each: $5\\cdot10^8 / 8 = 6.25\\cdot10^7$ bytes $= 62.5$ MB. One **byte** per number would be 1000 MB; one bit per number (not odd-only) 125 MB; one byte per odd number 500 MB. Odd-only halves both memory and work because 2 is the only even prime.',
   },
   {
-    id: 'math-q-sieve-match', topic: T, page: 'sieve', kind: 'match', difficulty: 'medium',
+    id: 'math-q-sieve-match', topic: T, page: 'primes', kind: 'match', difficulty: 'medium',
     title: 'Pick the sieve',
     prompt: 'Match each task with the right tool.',
     left: [

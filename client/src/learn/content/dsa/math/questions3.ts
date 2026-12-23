@@ -89,7 +89,7 @@ for i in range(N, 0, -1):
 
   // ── Chinese Remainder Theorem
   {
-    id: 'math-q-crt-solve', topic: T, page: 'crt', kind: 'numeric', difficulty: 'medium',
+    id: 'math-q-crt-solve', topic: T, page: 'modular-inverse', kind: 'numeric', difficulty: 'medium',
     title: 'Solve a small system',
     prompt: 'Find the smallest $x \\ge 0$ with $x \\equiv 2 \\pmod 3$, $x \\equiv 3 \\pmod 4$, $x \\equiv 1 \\pmod 5$.',
     answer: 11,
@@ -97,7 +97,7 @@ for i in range(N, 0, -1):
     explain: 'Merge $x \\equiv 2 \\pmod 3$ with $x \\equiv 3 \\pmod 4$: among $2, 5, 8, 11$ the one $\\equiv 3 \\pmod 4$ is $11$, so $x \\equiv 11 \\pmod{12}$. Then among $11, 23, 35, 47, 59$ the one $\\equiv 1 \\pmod 5$ is $11$ itself. Answer $x \\equiv 11 \\pmod{60}$; check $11 = 3\\cdot3+2 = 2\\cdot4+3 = 2\\cdot5+1$. The moduli are pairwise coprime, so the solution is unique modulo $60$.',
   },
   {
-    id: 'math-q-crt-consistent', topic: T, page: 'crt', kind: 'multi', difficulty: 'medium',
+    id: 'math-q-crt-consistent', topic: T, page: 'modular-inverse', kind: 'multi', difficulty: 'medium',
     title: 'Which systems are solvable?',
     prompt: 'Select every system that has a solution.',
     options: [
@@ -113,14 +113,14 @@ for i in range(N, 0, -1):
     explain: 'Apply the gcd test. (1) $g = 2 \\mid 2$ ✓. (2) $g = 2 \\nmid 1$ ✗ — odd vs even. (3) $g = 3 \\nmid 2$ ✗. (4) $g = 2 \\mid 6$ ✓ (e.g. $x = 38$). (5) $g = 4 \\nmid 2$ ✗ — a multiple of $8$ plus $2$ is never a multiple of $4$. (6) $7$ and $9$ are coprime, so CRT guarantees a solution. Non-coprime moduli are not automatically inconsistent; only the gcd test decides.',
   },
   {
-    id: 'math-q-crt-period', topic: T, page: 'crt', kind: 'numeric', difficulty: 'medium',
+    id: 'math-q-crt-period', topic: T, page: 'modular-inverse', kind: 'numeric', difficulty: 'medium',
     title: 'Modulus of the merged answer',
     prompt: 'The system $x \\equiv 5 \\pmod{12}$, $x \\equiv 11 \\pmod{18}$ is solvable. Its solution is unique modulo what number?',
     answer: 36,
     explain: '$g = \\gcd(12, 18) = 6$ divides $11 - 5 = 6$, so a solution exists ($x = 29$). Two solutions differ by a common multiple of $12$ and $18$, so the answer is unique modulo $\\operatorname{lcm}(12, 18) = \\frac{12 \\cdot 18}{6} = 36$ — not $12 \\cdot 18 = 216$, which is the modulus only when the moduli are coprime.',
   },
   {
-    id: 'math-q-crt-unique', topic: T, page: 'crt', kind: 'mcq', difficulty: 'easy',
+    id: 'math-q-crt-unique', topic: T, page: 'modular-inverse', kind: 'mcq', difficulty: 'easy',
     title: 'How many solutions in a range?',
     prompt: 'How many integers $x$ in $[0, 1000)$ satisfy $x \\equiv 2 \\pmod 3$, $x \\equiv 3 \\pmod 5$, $x \\equiv 2 \\pmod 7$?',
     options: ['$1$', '$9$', '$10$', '$105$'],
@@ -128,14 +128,14 @@ for i in range(N, 0, -1):
     explain: 'The moduli are pairwise coprime, so the solution is unique modulo $M = 105$: $x \\equiv 23$. The solutions in range are $23, 128, 233, \\dots, 968$ — that is $\\lfloor (999 - 23)/105 \\rfloor + 1 = 10$. "1" confuses unique modulo $M$ with unique overall; $105$ confuses the period with the count.',
   },
   {
-    id: 'math-q-crt-construct', topic: T, page: 'crt', kind: 'numeric', difficulty: 'hard',
+    id: 'math-q-crt-construct', topic: T, page: 'modular-inverse', kind: 'numeric', difficulty: 'hard',
     title: 'A basis vector',
     prompt: 'For moduli $4, 5, 9$ ($M = 180$), the constructive formula uses $M_3 y_3$ with $M_3 = M / 9$ and $y_3 = M_3^{-1} \\bmod 9$. What is $M_3 y_3$? (It is $\\equiv 1 \\pmod 9$ and $\\equiv 0$ modulo $4$ and $5$.)',
     answer: 100,
     explain: '$M_3 = 180 / 9 = 20$, and $20 \\equiv 2 \\pmod 9$, whose inverse is $5$ ($2 \\cdot 5 = 10 \\equiv 1$). So $M_3 y_3 = 100$. Check: $100 = 11 \\cdot 9 + 1$, and $100$ is divisible by $4$ and $5$. Answering $20$ forgets $y_3$: $20$ is $\\equiv 0$ mod $4$ and $5$ but $\\equiv 2$, not $1$, mod $9$.',
   },
   {
-    id: 'math-q-crt-overflow', topic: T, page: 'crt', kind: 'mcq', difficulty: 'medium',
+    id: 'math-q-crt-overflow', topic: T, page: 'modular-inverse', kind: 'mcq', difficulty: 'medium',
     title: 'Where CRT overflows',
     prompt: 'Merging congruences with moduli near $10^{9}$ into a running $(r, M)$ with 64-bit integers, answers are below $10^{18}$. Which statement is right?',
     options: [
@@ -148,7 +148,7 @@ for i in range(N, 0, -1):
     explain: 'Intermediate products can be far larger than the answer: $k < m_i / g$ and $M$ may already be near the final lcm, so $M \\cdot k$ can reach about $10^{27}$. Fixes: `__int128`, `BigInteger`/`BigInt`, or Garner, which keeps every number below $m_j^2$. The gcd never exceeds its inputs, and primality of the moduli does not shrink the products.',
   },
   {
-    id: 'math-q-crt-calendar', topic: T, page: 'crt', kind: 'numeric', difficulty: 'hard',
+    id: 'math-q-crt-calendar', topic: T, page: 'modular-inverse', kind: 'numeric', difficulty: 'hard',
     title: 'When do all three jobs run?',
     prompt: 'Job A runs on days $\\equiv 2 \\pmod 6$, job B on days $\\equiv 5 \\pmod 9$, job C on days $\\equiv 8 \\pmod{10}$. What is the first day $\\ge 0$ on which all three run?',
     answer: 68,
@@ -156,7 +156,7 @@ for i in range(N, 0, -1):
     explain: 'A with B: $g = 3 \\mid 5 - 2$ ✓. $x = 2 + 6k$, $6k \\equiv 3 \\pmod 9 \\Rightarrow 2k \\equiv 1 \\pmod 3 \\Rightarrow k = 2$, $x \\equiv 14 \\pmod{18}$. With C: $g = 2 \\mid 8 - 14$ ✓. $x = 14 + 18k$, $18k \\equiv -6 \\pmod{10} \\Rightarrow 9k \\equiv -3 \\equiv 2 \\pmod 5 \\Rightarrow 4k \\equiv 2 \\Rightarrow k = 3$, $x = 68$, unique modulo $\\operatorname{lcm}(6, 9, 10) = 90$. Check: $68 = 66 + 2 = 63 + 5 = 60 + 8$.',
   },
   {
-    id: 'math-q-crt-text', topic: T, page: 'crt', kind: 'text', difficulty: 'easy',
+    id: 'math-q-crt-text', topic: T, page: 'modular-inverse', kind: 'text', difficulty: 'easy',
     title: 'Mixed radix',
     prompt: 'Which algorithm writes the CRT solution as $c_1 + c_2 m_1 + c_3 m_1 m_2 + \\cdots$ so that no intermediate number exceeds $m_j^2$? (One word, a person\'s name.)',
     accept: ['Garner', "Garner's", "Garner's algorithm", 'Garner algorithm'],

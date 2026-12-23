@@ -235,7 +235,7 @@ def _q3_gen_crt2(T=None):
     return _q3_qlines(q)
 
 
-add('math-c-crt-two', 'Two congruences', 'math', 'crt', 1500, ['math', 'chinese remainder theorem', 'extended gcd'],
+add('math-c-crt-two', 'Two congruences', 'math', 'modular-inverse', 1500, ['math', 'chinese remainder theorem', 'extended gcd'],
     '<p>For each query find the smallest non-negative x with x ≡ a<sub>1</sub> (mod m<sub>1</sub>) and x ≡ a<sub>2</sub> (mod m<sub>2</sub>), or print <code>-1</code> if no such x exists.</p>'
     '<p>The moduli are <b>not</b> necessarily coprime. A solution exists exactly when g = gcd(m<sub>1</sub>, m<sub>2</sub>) divides a<sub>2</sub> − a<sub>1</sub>, and then it is unique modulo lcm(m<sub>1</sub>, m<sub>2</sub>) — which can reach 10<sup>18</sup>, so trying candidates one by one is hopeless.</p>',
     '<p>First line T (1 ≤ T ≤ 10<sup>5</sup>). Next T lines: a<sub>1</sub> m<sub>1</sub> a<sub>2</sub> m<sub>2</sub> (1 ≤ m<sub>i</sub> ≤ 10<sup>9</sup>, 0 ≤ a<sub>i</sub> &lt; m<sub>i</sub>).</p>',
@@ -306,7 +306,7 @@ def _q3_gen_crtn(n=None, small=False, bad=None):
 
 _q3_check(_q3_sol_crtn, _q3_brute_crtn, lambda: _q3_gen_crtn(_q3_rnd.randint(1, 5), small=True), rounds=300)
 
-add('math-c-crt-many', 'A system of congruences', 'math', 'crt', 1800, ['math', 'chinese remainder theorem', 'number theory'],
+add('math-c-crt-many', 'A system of congruences', 'math', 'modular-inverse', 1800, ['math', 'chinese remainder theorem', 'number theory'],
     '<p>Find the smallest non-negative integer x satisfying all n congruences x ≡ a<sub>i</sub> (mod m<sub>i</sub>), or print <code>-1</code> if the system has no solution.</p>'
     '<p>The moduli are arbitrary — they may share factors, repeat, or equal 1. Merge the congruences one at a time: two congruences collapse into a single one modulo their lcm, or prove the system inconsistent. It is guaranteed that the lcm of <b>all</b> moduli is at most 10<sup>18</sup>, so every intermediate modulus fits in a signed 64-bit integer — but products like M·k must be arranged carefully.</p>',
     '<p>First line n (1 ≤ n ≤ 10<sup>4</sup>). Next n lines: a<sub>i</sub> m<sub>i</sub> (1 ≤ m<sub>i</sub> ≤ 10<sup>9</sup>, 0 ≤ a<sub>i</sub> &lt; m<sub>i</sub>). lcm(m<sub>1</sub>, …, m<sub>n</sub>) ≤ 10<sup>18</sup>.</p>',
