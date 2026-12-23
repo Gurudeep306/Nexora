@@ -1,8 +1,13 @@
 /*
   ARP, DHCP and ICMP as plain functions: who sends what to whom, and why. No drawing and no React, so the lessons,
   the end-to-end journey and the tests run the same code. Facts: RFC 826 (ARP), 2131 (DHCP), 792 and 1122 (ICMP).
+
+  nextHop                                               near or far: whose MAC address is needed
+  arpRequest arpReply arpReceive arpBytes               ARP
+  dhcpExchange leaseState                               DHCP
+  ICMP icmpSilence sendAlong traceroute pathMtu         ICMP, ping, traceroute
 */
-import { networkOf, parseIp } from './ipv4.ts'
+import { networkOf, parseIp } from './ip.ts'
 
 export const BROADCAST_MAC = 'ff:ff:ff:ff:ff:ff'
 export const NO_MAC = '00:00:00:00:00:00'

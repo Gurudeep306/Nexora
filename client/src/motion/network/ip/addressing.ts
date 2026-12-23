@@ -1,40 +1,51 @@
 /*
   The addressing pictures: a 32-bit address with a movable mask edge, the line of addresses with its aligned blocks, and
-  the ruler that cuts a datagram every 8 bytes. A lesson here is a Lesson of the library whose steps carry a picture of
-  their own; IpStage.tsx draws them. Every number comes from ipv4.ts. No React: the notes build loads this in Node.
+  the ruler that cuts a datagram every 8 bytes. Every number comes from ../rules/ip.ts.
 */
-import type { Lesson } from '../../model.ts'
+import { net as run, type Bar, type BitsPanel, type Cell, type LinePanel, type NetLesson, type Panel, type TablePanel, type Tone } from '../picture.ts'
 import {
   blockSize, broadcastOf, cover, fragment, holds, ipBits, lookUp, maskOf, networkOf, parseBlock, parseIp, pieceOffset, pieceTotal, reassembly, showBlock, showIp, usableHosts,
   type Block, type Piece, type Route,
-} from './ipv4.ts'
+} from '../rules/ip.ts'
 
-export interface BitRow {
+interface Row {
   name: string
   bits: string
   dotted: string
-  /** Bits lit in this step, as [from, to). */
+  /** Bits this step is about, as [from, to). */
   lit?: [number, number]
-  /** Its host bits have not been worked out yet. */
-  empty?: boolean
 }
-export type BarTone = 'base' | 'now' | 'quiet' | 'good' | 'bad' | 'gap'
-export interface Bar { id: string; from: number; to: number; label: string; /** Stands in where the label has no room. */ tag?: string; tone: BarTone }
-export interface BarRow { name: string; bars: Bar[] }
-export interface Sheet { head: string[]; rows: { cells: string[]; now?: boolean }[] }
-export type IpPicture =
-  | { kind: 'bits'; rows: BitRow[]; edge: number | null; /** The first bit in which two addresses differ. */ differ?: number }
-  | { kind: 'bars'; max: number; ticks: { at: number; label: string }[]; rows: BarRow[]; pointer?: { at: number; label: string }; sheet?: Sheet }
+interface Sheet { head: string[]; rows: { cells: string[]; now?: boolean }[] }
+/** What a step shows, before it becomes panels. */
+type Shown =
+  | { kind: 'bits'; rows: Row[]; edge: number | null; /** The first bit in which two addresses differ. */ differ?: number }
+  | { kind: 'bars'; max: number; ticks: { at: number; label: string }[]; rows: { name: string; bars: Bar[] }[]; pointer?: { at: number; label: string }; sheet?: Sheet }
 
-export interface IpLesson extends Lesson { ip: IpPicture[] }
-export const isIpLesson = (l: Lesson): l is IpLesson => 'ip' in l
+function panels(p: Shown): Panel[] {
+  if (p.kind === 'bars') {
+    const line: LinePanel = { id: 'line', kind: 'line', max: p.max, ticks: p.ticks, rows: p.rows.map((r) => ({ id: r.name, ...r })), pointer: p.pointer }
+    const table = (s: Sheet): TablePanel => ({ id: 'sheet', kind: 'table', cols: s.head, rows: s.rows.map((r, i) => ({ id: `${i}`, cells: r.cells, tone: r.now ? 'now' : undefined })) })
+    return p.sheet ? [line, table(p.sheet)] : [line]
+  }
+  const cells = (r: Row): Cell[] => [...r.bits].map((v, i) => ({ v, tone: i === p.differ ? 'bad' : r.lit && i >= r.lit[0] && i < r.lit[1] ? 'now' : undefined }))
+  const top = p.rows[0].name
+  const bits: BitsPanel = {
+    id: 'bits', kind: 'bits', group: 8, wrap: 16,
+    rows: p.rows.map((r) => ({ id: r.name, name: r.dotted ? `${r.name}: ${r.dotted}` : r.name, cells: cells(r) })),
+    ranges: p.edge === null ? [] : [{ id: 'net', row: top, from: 0, to: p.edge - 1, label: 'network' }, { id: 'host', row: top, from: p.edge, to: 31, label: 'host' }],
+  }
+  return [bits]
+}
 
-interface Step { title: string; text: string; result?: string; pic: IpPicture }
-const lesson = (id: string, title: string, steps: Step[]): IpLesson => ({
-  id, eyebrow: 'Networks', title,
-  frames: steps.map(({ title, text, result }) => ({ structures: [], blocks: {}, links: {}, pointers: [], vars: {}, note: { title, text, result } })),
-  ip: steps.map((s) => s.pic),
-})
+interface Step { title: string; text: string; result?: string; pic: Shown }
+/** The build refuses a figure with more steps. */
+export const MOST_STEPS = 14
+function lesson(title: string, steps: Step[]): NetLesson {
+  if (steps.length > MOST_STEPS) throw new Error('That takes too many steps to follow. Choose a smaller case.')
+  const l = run(title)
+  for (const s of steps) l.step(s.title, s.text, panels(s.pic), s.result ? { result: s.result } : {})
+  return l.done()
+}
 const n = (x: number) => x.toLocaleString('en-US')
 const count = (x: number, one: string) => `${n(x)} ${one}${x === 1 ? '' : 's'}`
 const ORDINAL = ['first', 'second', 'third', 'fourth']
@@ -44,18 +55,18 @@ const octetOf = (length: number) => Math.max(0, Math.ceil(length / 8) - 1)
 /* ── The address and its mask ── */
 
 /** Network, broadcast and hosts of one address. */
-export function maskLesson(text: string, length: number): IpLesson {
+export function maskLesson(text: string, length: number): NetLesson {
   const a = parseIp(text)
   if (length < 1 || length > 30) throw new Error('Choose a prefix length from 1 to 30.')
   const [net, cast, host] = [networkOf(a, length), broadcastOf(a, length), 32 - length]
-  const row = (name: string, x: number, lit?: [number, number]): BitRow => ({ name, bits: ipBits(x), dotted: showIp(x), lit })
-  const later = (name: string): BitRow => ({ name, bits: ' '.repeat(32), dotted: '', empty: true })
+  const row = (name: string, x: number, lit?: [number, number]): Row => ({ name, bits: ipBits(x), dotted: showIp(x), lit })
+  const later = (name: string): Row => ({ name, bits: '', dotted: '' })
   const names = ['Address', 'Mask', 'Network', 'Broadcast']
-  const pic = (rows: BitRow[], edge: number | null): IpPicture => ({ kind: 'bits', rows: names.map((x, i) => rows[i] ?? later(x)), edge })
+  const pic = (rows: Row[], edge: number | null): Shown => ({ kind: 'bits', rows: names.map((x, i) => rows[i] ?? later(x)), edge })
   const A = row('Address', a), M = row('Mask', maskOf(length)), N = row('Network', net)
   const k = octetOf(length), size = 2 ** (8 * (k + 1) - length)
   const octet = (a >>> (8 * (3 - k))) & 255
-  return lesson('ip-mask', 'Network, broadcast and hosts', [
+  return lesson('Network, broadcast and hosts', [
     { title: 'Write the address in bits', text: 'Each of the four numbers is 8 bits, so an address has 32.', pic: pic([A], null) },
     { title: `/${length} puts the edge after bit ${length}`, text: `${count(length, 'bit')} for the network, ${count(host, 'bit')} for the host. The mask has a 1 for every network bit.`, pic: pic([A, { ...M, lit: [0, length] }], length) },
     { title: 'Clear the host bits', text: `AND keeps a bit where the mask is 1 and clears it where the mask is 0. By hand: in the ${ORDINAL[k]} octet, the multiple of ${size} at or below ${octet} is ${octet - (octet % size)}.`, pic: pic([A, M, { ...N, lit: [length, 32] }], length) },
@@ -65,15 +76,15 @@ export function maskLesson(text: string, length: number): IpLesson {
 }
 
 /** Do two addresses share a network? */
-export function sameLesson(first: string, second: string, length: number): IpLesson {
+export function sameLesson(first: string, second: string, length: number): NetLesson {
   const [a, b] = [parseIp(first), parseIp(second)]
   if (a === b) throw new Error('Give two different addresses.')
   const [x, y] = [ipBits(a), ipBits(b)]
   const differ = [...x].findIndex((c, i) => c !== y[i])
   const same = differ >= length
-  const rows = (lit?: [number, number]): BitRow[] => [{ name: 'One', bits: x, dotted: showIp(a), lit }, { name: 'Other', bits: y, dotted: showIp(b), lit }]
-  const pic = (edge: number | null, d?: number, lit?: [number, number]): IpPicture => ({ kind: 'bits', rows: rows(lit), edge, differ: d })
-  return lesson('ip-same', 'Same network or not', [
+  const rows = (lit?: [number, number]): Row[] => [{ name: 'One', bits: x, dotted: showIp(a), lit }, { name: 'Other', bits: y, dotted: showIp(b), lit }]
+  const pic = (edge: number | null, d?: number, lit?: [number, number]): Shown => ({ kind: 'bits', rows: rows(lit), edge, differ: d })
+  return lesson('Same network or not', [
     { title: 'Write one under the other', text: 'Read from the front. Where do they stop being the same?', pic: pic(null) },
     { title: `They first differ in bit ${differ + 1}`, text: `The first ${count(differ, 'bit')} agree. So every mask up to /${differ} puts them in one network, and no longer one does.`, pic: pic(null, differ) },
     { title: `Now the edge of /${length}`, text: same ? `The edge comes before the first difference. Only host bits differ.` : `The edge comes after the first difference. A network bit differs.`, result: same ? `the same network, ${showIp(networkOf(a, length))}/${length}` : `two networks, ${showIp(networkOf(a, length))} and ${showIp(networkOf(b, length))}`, pic: pic(length, differ, [0, length]) },
@@ -97,7 +108,7 @@ function ticksOf(from: number, size: number, step: number, length: number) {
 }
 
 /** May this block be given out? Valid only on a multiple of its size, and inside the provider's block. */
-export function alignLesson(provider: string, asked: string): IpLesson {
+export function alignLesson(provider: string, asked: string): NetLesson {
   const P = parseBlock(provider)
   const [address, len] = asked.split('/')
   const length = Number(len)
@@ -113,16 +124,16 @@ export function alignLesson(provider: string, asked: string): IpLesson {
   const value = (a >>> (8 * (3 - k))) & 255
   const cut = (x: number) => Math.min(max, Math.max(0, x - from))
   const theirs = { from: cut(P.first), to: cut(P.first + blockSize(P)) }
-  const home: Bar[] = theirs.to > theirs.from ? [{ id: 'provider', ...theirs, label: provider, tag: 'yours', tone: 'quiet' }] : []
-  const slot = (hot: boolean): Bar[] => Array.from({ length: slots }, (_, i) => ({ id: `slot${i}`, from: i * size, to: (i + 1) * size, label: '', tone: hot && from + i * size < a + size && a < from + (i + 1) * size ? 'now' : 'base' }))
-  const ask = (tone: BarTone): Bar[] => [{ id: 'asked', from: a - from, to: Math.min(max, a - from + size), label: `/${length}`, tone }]
-  const pic = (s: Bar[], q: Bar[]): IpPicture => ({ kind: 'bars', max, ticks: ticksOf(from, max, size * Math.max(1, slots / 8), length), rows: [{ name: 'Provider', bars: home }, { name: 'Places', bars: s }, { name: 'Asked for', bars: q }] })
+  const home: Bar[] = theirs.to > theirs.from ? [{ id: 'provider', ...theirs, label: provider, tag: 'yours', tone: 'seen' }] : []
+  const slot = (hot: boolean): Bar[] => Array.from({ length: slots }, (_, i) => ({ id: `slot${i}`, from: i * size, to: (i + 1) * size, label: '', tone: hot && from + i * size < a + size && a < from + (i + 1) * size ? 'now' : undefined }))
+  const ask = (tone: Tone | undefined): Bar[] => [{ id: 'asked', from: a - from, to: Math.min(max, a - from + size), label: `/${length}`, tone }]
+  const pic = (s: Bar[], q: Bar[]): Shown => ({ kind: 'bars', max, ticks: ticksOf(from, max, size * Math.max(1, slots / 8), length), rows: [{ name: 'Provider', bars: home }, { name: 'Places', bars: s }, { name: 'Asked for', bars: q }] })
   const ok = valid && inside
-  return lesson('ip-align', 'Where a block may start', [
+  return lesson('Where a block may start', [
     { title: `How big is a /${length}?`, text: `${count(32 - length, 'host bit')}: 2^${32 - length} = ${n(size)} addresses. In the ${ORDINAL[k]} octet that is ${count(step, 'step')}.`, pic: pic([], []) },
     { title: `It may start at multiples of ${step}`, text: `The host bits of the first address are all 0. So in the ${ORDINAL[k]} octet only multiples of ${step} are possible. These are the places.`, pic: pic(slot(false), []) },
     { title: valid ? `${value} is a multiple of ${step}` : `${value} is not a multiple of ${step}`, text: valid ? 'The block fills exactly one place.' : `The block lies across two places, so ${asked} has host bits set. The place that holds this address starts at ${showIp(start)}.`, pic: pic(slot(true), ask(valid ? 'now' : 'bad')) },
-    { title: ok ? 'It can be given out' : valid ? 'It is not the provider’s to give' : 'This block does not exist', text: ok ? `A real block, and it lies inside ${provider}.` : valid ? `The block is real, but it lies outside ${provider}.` : 'Check this before anything else: most wrong options fall here.', result: ok ? 'valid' : 'not possible', pic: pic(slot(false), ask(ok ? 'good' : 'bad')) },
+    { title: ok ? 'It can be given out' : valid ? 'It is not the provider’s to give' : 'This block does not exist', text: ok ? `A real block, and it lies inside ${provider}.` : valid ? `The block is real, but it lies outside ${provider}.` : 'Check this before anything else: most wrong options fall here.', result: ok ? 'valid' : 'not possible', pic: pic(slot(false), ask(ok ? 'done' : 'bad')) },
   ])
 }
 
@@ -139,7 +150,7 @@ export function readNeeds(lines: string): Need[] {
 }
 
 /** Subnets of different sizes on one line, in the order the reader chose. */
-export function shareLesson(whole: string, needs: Need[], order: 'largest' | 'smallest'): IpLesson {
+export function shareLesson(whole: string, needs: Need[], order: 'largest' | 'smallest'): NetLesson {
   const W = parseBlock(whole), max = blockSize(W)
   const sorted = [...needs].sort((a, b) => (order === 'largest' ? b.hosts - a.hosts : a.hosts - b.hosts))
   const ends = Math.max(...needs.map((x) => 32 - Math.ceil(Math.log2(x.hosts + 2))))
@@ -147,8 +158,8 @@ export function shareLesson(whole: string, needs: Need[], order: 'largest' | 'sm
   const ticks = ticksOf(W.first, max, eighth, 32 - Math.log2(eighth))
   const bars: Bar[] = []
   const rows: { cells: string[]; now?: boolean }[] = []
-  const pic = (): IpPicture => ({
-    kind: 'bars', max, ticks, rows: [{ name: 'Whole', bars: [{ id: 'whole', from: 0, to: max, label: whole, tone: 'quiet' }] }, { name: 'Given out', bars: bars.map((b) => ({ ...b })) }],
+  const pic = (): Shown => ({
+    kind: 'bars', max, ticks, rows: [{ name: 'Whole', bars: [{ id: 'whole', from: 0, to: max, label: whole, tone: 'seen' }] }, { name: 'Given out', bars: bars.map((b) => ({ ...b })) }],
     sheet: { head: ['Subnet', 'Hosts', 'Block'], rows: rows.map((r) => ({ ...r })) },
   })
   const steps: Step[] = [{ title: `${n(max)} addresses to share`, text: `${order === 'largest' ? 'Place the largest need first.' : 'Now try the smallest need first and watch what it leaves.'} Each need is rounded up to a power of two.`, pic: pic() }]
@@ -156,14 +167,14 @@ export function shareLesson(whole: string, needs: Need[], order: 'largest' | 'sm
   for (const x of sorted) {
     const size = 2 ** Math.ceil(Math.log2(x.hosts + 2))
     const start = Math.ceil(free / size) * size
-    bars.forEach((b) => (b.tone = b.tone === 'gap' ? 'gap' : 'base'))
+    bars.forEach((b) => (b.tone = b.tone === 'gone' ? 'gone' : undefined))
     rows.forEach((r) => (r.now = false))
     if (start + size > max) {
       fits = false
       steps.push({ title: `${x.name} finds no room`, text: `It needs ${n(size)} addresses from a multiple of ${n(size)}. The next one is ${n(start)}, and the line ends at ${n(max)}.`, result: 'the plan fails', pic: pic() })
       break
     }
-    if (start > free) bars.push({ id: `gap${free}`, from: free, to: start, label: 'unused', tag: '·', tone: 'gap' })
+    if (start > free) bars.push({ id: `gap${free}`, from: free, to: start, label: 'unused', tag: '·', tone: 'gone' })
     bars.push({ id: x.name, from: start, to: start + size, label: x.name, tag: x.name[0], tone: 'now' })
     const block = { first: W.first + start, length: 32 - Math.log2(size) }
     rows.push({ cells: [x.name, n(x.hosts), showBlock(block)], now: true })
@@ -171,16 +182,16 @@ export function shareLesson(whole: string, needs: Need[], order: 'largest' | 'sm
     free = start + size
   }
   if (fits) {
-    bars.forEach((b) => (b.tone = b.tone === 'gap' ? 'gap' : 'good'))
+    bars.forEach((b) => (b.tone = b.tone === 'gone' ? 'gone' : 'done'))
     rows.forEach((r) => (r.now = false))
-    const lost = bars.filter((b) => b.tone === 'gap').reduce((s, b) => s + b.to - b.from, 0)
+    const lost = bars.filter((b) => b.tone === 'gone').reduce((s, b) => s + b.to - b.from, 0)
     steps.push({ title: lost ? 'It fits, with holes' : 'No hole anywhere', text: lost ? `${n(lost)} addresses lie between the blocks. With the largest first there would be none.` : 'Each block already placed is a multiple of every later size. So the next free address is always a good start.', result: `${n(max - free)} addresses left at the end, longest prefix /${ends}`, pic: pic() })
   }
-  return lesson('ip-share', 'Subnets of different sizes', steps)
+  return lesson('Subnets of different sizes', steps)
 }
 
 /** Joins blocks two by two until no pair is left. */
-export function joinLesson(texts: string[]): IpLesson {
+export function joinLesson(texts: string[]): NetLesson {
   if (texts.length < 2 || texts.length > 8) throw new Error('Give 2 to 8 blocks, one on each line.')
   const given = texts.map(parseBlock).sort((a, b) => a.first - b.first || a.length - b.length)
   const W = around(given), max = blockSize(W)
@@ -189,12 +200,16 @@ export function joinLesson(texts: string[]): IpLesson {
   const eighth = Math.max(blockSize({ first: 0, length: small }), max / 8)
   const name = (b: Block) => showBlock(b)
   const label = (b: Block) => `${(b.first >>> (8 * (3 - octetOf(small)))) & 255}/${b.length}`
-  const bar = (b: Block, tone: BarTone): Bar => ({ id: name(b), from: b.first - W.first, to: at(b).to - W.first, label: label(b), tag: '', tone })
+  const bar = (b: Block, tone: Tone | undefined): Bar => ({ id: name(b), from: b.first - W.first, to: at(b).to - W.first, label: label(b), tag: '', tone })
   let now = given
-  const first = given.map((b) => bar(b, 'base'))
-  const pic = (hot: string[] = [], tone: BarTone = 'now'): IpPicture => ({
+  // A block that lies in another one is drawn a row lower, under the block that holds it.
+  const inside = (b: Block, among: Block[]) => among.filter((c) => c !== b && c.length < b.length && holds(c, b.first)).length
+  const deep = Math.max(...given.map((b) => inside(b, given)))
+  const dropped = new Set<string>()
+  const givenRows = () => Array.from({ length: deep + 1 }, (_, d) => ({ name: d ? `Inside${d > 1 ? ` (${d})` : ''}` : 'Given', bars: given.filter((b) => inside(b, given) === d).map((b) => bar(b, dropped.has(name(b)) ? 'gone' : undefined)) }))
+  const pic = (hot: string[] = [], tone: Tone = 'now'): Shown => ({
     kind: 'bars', max, ticks: ticksOf(W.first, max, eighth, small),
-    rows: [{ name: 'Given', bars: first }, { name: 'Now', bars: now.map((b) => bar(b, hot.includes(name(b)) ? tone : 'base')) }],
+    rows: [...givenRows(), { name: 'Now', bars: now.filter((b) => !inside(b, now)).map((b) => bar(b, hot.includes(name(b)) ? tone : undefined)) }],
     sheet: { head: ['Routes in the table now'], rows: given.map((_, i) => ({ cells: [now[i] ? name(now[i]) : ''], now: !!now[i] && hot.includes(name(now[i])) })) },
   })
   const steps: Step[] = [{ title: `${given.length} routes`, text: 'Two neighbours of one size can become one route. But the joined block must be a real block too.', pic: pic() }]
@@ -204,6 +219,7 @@ export function joinLesson(texts: string[]): IpLesson {
     if (inner >= 0) {
       const b = now[inner]
       now = now.filter((_, i) => i !== inner)
+      dropped.add(name(b))
       steps.push({ title: `${label(b)} is not needed`, text: `${name(b)} lies inside a larger block that is already here.`, pic: pic() })
       continue
     }
@@ -220,8 +236,8 @@ export function joinLesson(texts: string[]): IpLesson {
       steps.push({ title: `${label(bad[0])} and ${label(bad[1])} do not join`, text: `They are neighbours of one size. But a block of ${n(2 * blockSize(bad[0]))} cannot start at ${showIp(bad[0].first)}: this is no multiple of ${n(2 * blockSize(bad[0]))}.`, pic: pic(bad.map(name), 'bad') })
     } else break
   }
-  steps.push({ title: now.length === 1 ? 'One route is left' : `${now.length} routes are left`, text: 'No pair is left that makes a real block. Fewer routes cannot hold exactly these addresses.', result: now.map(name).join(', '), pic: pic(now.map(name), 'good') })
-  return lesson('ip-join', 'Joining routes', steps)
+  steps.push({ title: now.length === 1 ? 'One route is left' : `${now.length} routes are left`, text: 'No pair is left that makes a real block. Fewer routes cannot hold exactly these addresses.', result: now.map(name).join(', '), pic: pic(now.map(name), 'done') })
+  return lesson('Joining routes', steps)
 }
 
 /** "10.1.1.0/24 R1" per line; "default R3" is 0.0.0.0/0. */
@@ -237,7 +253,7 @@ export function readRoutes(lines: string): Route[] {
 }
 
 /** Longest prefix match, seen as bars over the line of addresses; then what each route really owns. */
-export function routeLesson(routes: Route[], address: string): IpLesson {
+export function routeLesson(routes: Route[], address: string): NetLesson {
   const a = parseIp(address)
   const long = [...routes].sort((x, y) => y.block.length - x.block.length)
   const { winner } = lookUp(long, a)
@@ -251,7 +267,7 @@ export function routeLesson(routes: Route[], address: string): IpLesson {
   const inside = borders.slice(1).findIndex((b, i) => a >= borders[i] && a < b)
   const pointer = { at: inside >= 0 ? inside + 0.5 : a < borders[0] ? 0.25 : max - 0.25, label: address }
   const name = (r: Route) => (r.block.length ? showBlock(r.block) : 'default')
-  const bar = (r: Route, i: number, tone: BarTone): BarRow => ({ name: r.hop, bars: [{ id: `r${i}`, from: r.block.length ? spot(r.block.first) : 0, to: r.block.length ? spot(at(r.block).to) : max, label: `/${r.block.length}`, tag: '', tone }] })
+  const bar = (r: Route, i: number, tone: Tone | undefined): { name: string; bars: Bar[] } => ({ name: r.hop, bars: [{ id: `r${i}`, from: r.block.length ? spot(r.block.first) : 0, to: r.block.length ? spot(at(r.block).to) : max, label: `/${r.block.length}`, tag: '', tone }] })
   const owner = borders.slice(1).map((_, i) => lookUp(long, borders[i]).winner)
   const own = long.map((r, i) => (r.block.length ? borders.slice(1).reduce((s, b, j) => s + (owner[j] === i ? b - borders[j] : 0), 0) : null))
   const seen: Bar[] = []
@@ -259,11 +275,11 @@ export function routeLesson(routes: Route[], address: string): IpLesson {
     const last = seen.at(-1)
     if (o < 0) return
     if (last && last.label === long[o].hop && last.to === i) last.to = i + 1
-    else seen.push({ id: `o${i}`, from: i, to: i + 1, label: long[o].hop, tag: '', tone: 'base' })
+    else seen.push({ id: `o${i}`, from: i, to: i + 1, label: long[o].hop, tag: '', tone: undefined })
   })
-  const pic = (upto: number, end = false): IpPicture => ({
+  const pic = (upto: number, end = false): Shown => ({
     kind: 'bars', max, ticks: [],
-    rows: [...long.map((r, i) => bar(r, i, i > upto ? 'base' : i === winner ? 'good' : i === upto ? 'now' : 'quiet')), { name: 'Goes to', bars: end ? seen : [] }],
+    rows: [...long.map((r, i) => bar(r, i, i > upto ? undefined : i === winner ? 'done' : i === upto ? 'now' : 'seen')), { name: 'Goes to', bars: end ? seen : [] }],
     pointer: upto >= 0 ? pointer : undefined,
     sheet: { head: ['Route', 'To', 'Holds it?', 'Owns'], rows: long.map((r, i) => ({ cells: [name(r), r.hop, i > upto ? '' : holds(r.block, a) ? 'yes' : 'no', end ? (own[i] === null ? 'the rest' : n(own[i]!)) : ''], now: i === upto && !end })) },
   })
@@ -275,23 +291,23 @@ export function routeLesson(routes: Route[], address: string): IpLesson {
   }
   if (winner < 0) steps.push({ title: 'No route matches', text: 'There is no default route, so the router drops the packet and sends ICMP type 3, network unreachable.', result: 'dropped', pic: pic(long.length - 1) })
   steps.push({ title: 'Look from above', text: 'At each place only the topmost bar counts. So a route owns its block without the longer blocks inside it.', result: winner < 0 ? undefined : `${address} goes to ${long[winner].hop}`, pic: pic(winner < 0 ? long.length - 1 : winner, true) })
-  return lesson('ip-route', 'Longest prefix match', steps)
+  return lesson('Longest prefix match', steps)
 }
 
 /** A range of addresses as the fewest blocks. */
-export function rangeLesson(first: string, last: string): IpLesson {
+export function rangeLesson(first: string, last: string): NetLesson {
   const [a, z] = [parseIp(first), parseIp(last)]
   if (z < a) throw new Error('The last address must not come before the first.')
   const blocks = cover(a, z)
   const W = around(blocks), max = blockSize(W)
   if (max > 4096 * 256 || blocks.length > 9) throw new Error('Choose a shorter range, or one that starts at a rounder address.')
   const eighth = Math.max(1, max / 8)
-  const pic = (upto: number, end = false): IpPicture => ({
+  const pic = (upto: number, end = false): Shown => ({
     kind: 'bars', max, ticks: ticksOf(W.first, max, eighth, 32 - Math.log2(eighth)),
-    rows: [{ name: 'Range', bars: [{ id: 'range', from: a - W.first, to: z + 1 - W.first, label: count(z - a + 1, 'address').replace('addresss', 'addresses'), tag: '', tone: 'quiet' }] }, { name: 'Blocks', bars: blocks.slice(0, upto).map((b, i) => ({ id: showBlock(b), from: b.first - W.first, to: at(b).to - W.first, label: `/${b.length}`, tag: '', tone: end ? 'good' : i === upto - 1 ? 'now' : 'base' })) }],
+    rows: [{ name: 'Range', bars: [{ id: 'range', from: a - W.first, to: z + 1 - W.first, label: count(z - a + 1, 'address').replace('addresss', 'addresses'), tag: '', tone: 'seen' }] }, { name: 'Blocks', bars: blocks.slice(0, upto).map((b, i) => ({ id: showBlock(b), from: b.first - W.first, to: at(b).to - W.first, label: `/${b.length}`, tag: '', tone: end ? 'done' : i === upto - 1 ? 'now' : undefined })) }],
     sheet: { head: ['Block', 'Addresses'], rows: blocks.slice(0, upto).map((b, i) => ({ cells: [showBlock(b), n(blockSize(b))], now: !end && i === upto - 1 })) },
   })
-  return lesson('ip-range', 'A range as blocks', [
+  return lesson('A range as blocks', [
     { title: 'Start at the first address', text: 'Take the largest block that may start here and does not go past the end. Then do the same again behind it.', pic: pic(0) },
     ...blocks.map((b, i): Step => {
       const wall = b.length > 0 && b.first % (2 * blockSize(b)) !== 0
@@ -307,7 +323,7 @@ export function rangeLesson(first: string, last: string): IpLesson {
 export const PIECES = 12
 const LETTERS = 'ABCDEFGHIJKL'
 
-function pieceBars(ps: Piece[], tone: (i: number) => BarTone): Bar[] {
+function pieceBars(ps: Piece[], tone: (i: number) => Tone | undefined): Bar[] {
   return ps.map((p, i) => ({ id: `p${p.start}`, from: p.start, to: p.start + p.data, label: n(p.data), tag: LETTERS[i], tone: tone(i) }))
 }
 const sheetOf = (ps: Piece[], from: number): Sheet => ({
@@ -316,7 +332,7 @@ const sheetOf = (ps: Piece[], from: number): Sheet => ({
 })
 
 /** Cuts a datagram for each link of a path. */
-export function cutLesson(total: number, mtus: number[], header = 20): IpLesson {
+export function cutLesson(total: number, mtus: number[], header = 20): NetLesson {
   if (!Number.isInteger(total) || total <= header || total > 65535) throw new Error(`Choose a datagram of ${header + 1} to 65,535 bytes.`)
   const data = total - header
   const whole: Piece = { start: 0, data, more: false, header }
@@ -324,9 +340,9 @@ export function cutLesson(total: number, mtus: number[], header = 20): IpLesson 
   const done: Piece[][] = [[whole]]
   const quarter = Math.ceil(data / 4 / 8) * 8
   const ticks = [0, 1, 2, 3].map((i) => i * quarter).filter((x) => x < data).map((x) => ({ at: x, label: n(x) }))
-  const pic = (sheetFrom: number, now: Piece[] = [], from = 0): IpPicture => {
+  const pic = (sheetFrom: number, now: Piece[] = [], from = 0): Shown => {
     const rows = [...done, ...(now.length ? [now] : [])]
-    return { kind: 'bars', max: data, ticks, rows: names.map((name, r) => ({ name, bars: rows[r] ? pieceBars(rows[r], (i) => (r === 0 ? 'quiet' : r === rows.length - 1 && now.length && i >= from ? 'now' : 'base')) : [] })), sheet: rows.length > 1 ? sheetOf(rows.at(-1)!, sheetFrom) : { head: sheetOf([], 0).head, rows: [] } }
+    return { kind: 'bars', max: data, ticks, rows: names.map((name, r) => ({ name, bars: rows[r] ? pieceBars(rows[r], (i) => (r === 0 ? 'seen' : r === rows.length - 1 && now.length && i >= from ? 'now' : undefined)) : [] })), sheet: rows.length > 1 ? sheetOf(rows.at(-1)!, sheetFrom) : { head: sheetOf([], 0).head, rows: [] } }
   }
   const steps: Step[] = [{ title: `${n(total)} bytes: ${header} of header, ${n(data)} of data`, text: 'Only the data is cut. Each piece gets a header of its own.', pic: pic(0) }]
   mtus.forEach((mtu, l) => {
@@ -363,11 +379,11 @@ export function cutLesson(total: number, mtus: number[], header = 20): IpLesson 
   const end = done.at(-1)!, extra = (end.length - 1) * header
   const last = end.at(-1)!
   steps.push({ title: 'Check the sum', text: end.length > 1 ? `Last offset × 8 + its data: ${n(last.start)} + ${n(last.data)} = ${n(data)}. The extra headers cost ${n(extra)} bytes.` : 'One datagram, as it was sent.', result: count(end.length, 'fragment'), pic: pic(99) })
-  return lesson('ip-cut', 'Cutting a datagram', steps)
+  return lesson('Cutting a datagram', steps)
 }
 
 /** Pieces reach the target out of order; one may be missing. */
-export function joinPiecesLesson(total: number, mtu: number, lost: boolean, header = 20): IpLesson {
+export function joinPiecesLesson(total: number, mtu: number, lost: boolean, header = 20): NetLesson {
   const data = total - header
   const ps = fragment({ start: 0, data, more: false, header }, mtu)
   if (ps.length < 3 || ps.length > 8) throw new Error('Choose numbers that make 3 to 8 pieces.')
@@ -377,21 +393,21 @@ export function joinPiecesLesson(total: number, mtu: number, lost: boolean, head
   const come = lost ? order.filter((p) => p !== ps[1]) : order
   const quarter = Math.ceil(data / 4 / 8) * 8
   const ticks = [0, 1, 2, 3].map((i) => i * quarter).map((x) => ({ at: x, label: n(x) }))
-  const pic = (here: Piece[], tone: (p: Piece) => BarTone, gone = false): IpPicture => ({
+  const pic = (here: Piece[], tone: (p: Piece) => Tone | undefined, gone = false): Shown => ({
     kind: 'bars', max: data, ticks,
-    rows: [{ name: 'Sent', bars: pieceBars(ps, () => 'quiet') }, { name: 'At the target', bars: [
-      ...reassembly(here).holes.filter(() => !gone).map(([from, to]) => ({ id: `hole${from}`, from, to, label: 'hole', tag: '', tone: 'gap' as const })),
+    rows: [{ name: 'Sent', bars: pieceBars(ps, () => 'seen') }, { name: 'At the target', bars: [
+      ...reassembly(here).holes.filter(() => !gone).map(([from, to]) => ({ id: `hole${from}`, from, to, label: 'hole', tag: '', tone: 'gone' as const })),
       ...(gone ? [] : here.map((p) => ({ id: `p${p.start}`, from: p.start, to: p.start + p.data, label: n(p.data), tag: LETTERS[ps.indexOf(p)], tone: tone(p) }))),
     ] }],
     sheet: { head: ['Arrived', 'MF', 'Offset', 'Bytes'], rows: here.map((p) => ({ cells: [LETTERS[ps.indexOf(p)], p.more ? '1' : '0', n(pieceOffset(p)), `${n(p.start)} to ${n(p.start + p.data - 1)}`], now: tone(p) === 'now' })) },
   })
-  const steps: Step[] = [{ title: 'The pieces take different roads', text: 'No router waits for the others, so they may arrive in any order. The target puts together what has the same source, target, protocol and identification.', pic: pic([], () => 'base') }]
+  const steps: Step[] = [{ title: 'The pieces take different roads', text: 'No router waits for the others, so they may arrive in any order. The target puts together what has the same source, target, protocol and identification.', pic: pic([], () => undefined) }]
   come.forEach((p, i) => {
     const here = come.slice(0, i + 1), { holes, complete } = reassembly(here)
     const place = `Offset ${n(pieceOffset(p))} × 8 = ${n(p.start)}: that is its place.`
-    steps.push({ title: `${LETTERS[ps.indexOf(p)]} arrives`, text: `${place} ${p.more ? '' : `MF is 0, so the data ends here: ${n(p.start)} + ${n(p.data)} = ${n(data)} bytes in all. `}${complete ? 'No hole is left.' : `${count(holes.length, 'hole')} left.`}`, pic: pic(here, (x) => (x === p ? 'now' : 'base')) })
+    steps.push({ title: `${LETTERS[ps.indexOf(p)]} arrives`, text: `${place} ${p.more ? '' : `MF is 0, so the data ends here: ${n(p.start)} + ${n(p.data)} = ${n(data)} bytes in all. `}${complete ? 'No hole is left.' : `${count(holes.length, 'hole')} left.`}`, pic: pic(here, (x) => (x === p ? 'now' : undefined)) })
   })
   if (lost) steps.push({ title: 'The timer runs out', text: `${LETTERS[1]} was lost. The target cannot ask for it, so it throws the others away and sends ICMP type 11, code 1. Only TCP, at the source, sends the data again: all of it.`, result: 'the whole datagram is lost', pic: pic(come, () => 'bad', false) })
-  else steps.push({ title: 'The datagram is whole', text: 'Only the target did this. The routers on the way passed each piece on and kept nothing.', result: `${n(data)} bytes go up to TCP or UDP`, pic: pic(come, () => 'good') })
-  return lesson('ip-gather', 'Putting the pieces together', steps)
+  else steps.push({ title: 'The datagram is whole', text: 'Only the target did this. The routers on the way passed each piece on and kept nothing.', result: `${n(data)} bytes go up to TCP or UDP`, pic: pic(come, () => 'done') })
+  return lesson('Putting the pieces together', steps)
 }

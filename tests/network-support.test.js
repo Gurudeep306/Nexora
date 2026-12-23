@@ -2,7 +2,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 
-const load = () => import('../client/src/motion/network/ip/support.ts')
+const load = () => import('../client/src/motion/network/rules/support.ts')
 const laptop = { name: 'Laptop', ip: '192.168.1.10', mac: '02:00:00:00:00:0a', length: 24, gateway: '192.168.1.1' }
 const phone = { name: 'Phone', ip: '192.168.1.11', mac: '02:00:00:00:00:0b' }
 const router = { name: 'Home router', ip: '192.168.1.1', mac: '02:00:00:00:01:01' }

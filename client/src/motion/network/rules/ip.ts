@@ -2,6 +2,13 @@
   IPv4 as plain functions: addresses, blocks, forwarding, fragments, the header checksum and NAT. No drawing and no
   React, so the lessons, the end-to-end journey and the tests run the same code. Bad input throws an Error with a
   plain sentence the reader sees. tests/network-ip.test.js compares this file with _checks/cn/_lib_ip.py.
+
+  parseIp showIp ipBits maskOf maskLength networkOf broadcastOf usableHosts   one address
+  parseBlock showBlock blockSize holds cover aggregate planSubnets            blocks
+  lookUp                                                                      longest prefix match
+  fragment fragmentAlong reassembly pieceTotal pieceOffset                    fragments
+  onesSum headerWords checksumAfter                                           the header
+  natOut natIn                                                                NAT with ports
 */
 
 // Addresses and blocks. An address is a number from 0 to 2^32 - 1; >>> 0 keeps it from turning negative.

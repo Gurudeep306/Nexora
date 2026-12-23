@@ -5,7 +5,7 @@ const path = require('node:path')
 const { execFileSync } = require('node:child_process')
 
 const ROOT = path.join(__dirname, '..')
-const load = () => import('../client/src/motion/network/ip/ipv4.ts')
+const load = () => import('../client/src/motion/network/rules/ip.ts')
 
 const PYTHON = `
 import json, random, sys

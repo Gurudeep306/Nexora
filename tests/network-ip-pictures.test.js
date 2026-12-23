@@ -3,45 +3,57 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 
+const rules = () => import('../client/src/motion/network/rules/ip.ts')
 const load = (f) => import(`../client/src/motion/network/ip/${f}.ts`)
+
+/** The panel with this id on a step; the last step when none is given. */
+const panel = (l, kind, i = -1) => l.panels.at(i).find((p) => p.kind === kind)
+const text = (row) => row.cells.map((c) => c.v).join('')
 
 /** What must hold for any lesson of these pictures. */
 function sound(l, at) {
-  assert.equal(l.ip.length, l.frames.length, at)
-  assert.ok(l.frames.length >= 2 && l.frames.length <= 40, `${at}: ${l.frames.length} steps`)
+  assert.equal(l.panels.length, l.frames.length, at)
+  assert.ok(l.frames.length >= 2 && l.frames.length <= 14, `${at}: ${l.frames.length} steps`)
   for (const { note } of l.frames) {
     assert.ok(note.title && note.title.length <= 60, `${at}: title “${note.title}”`)
     assert.ok(note.text && note.text.length <= 260, `${at}: “${note.title}” has ${note.text?.length} characters`)
     assert.doesNotMatch(`${note.title} ${note.text} ${note.result ?? ''}`, /undefined|NaN|Infinity/, at)
   }
-  const rows = (p) => (p.kind === 'bits' ? p.rows : p.rows).map((r) => r.name).join()
-  for (const p of l.ip) {
-    assert.equal(rows(p), rows(l.ip[0]), `${at}: a row appears or goes, so the page would move`)
-    if (p.kind === 'bits') continue
-    for (const r of p.rows) {
-      const bars = [...r.bars].sort((a, b) => a.from - b.from)
-      assert.equal(new Set(bars.map((b) => b.id)).size, bars.length, `${at}: two bars with one id`)
-      bars.forEach((b, i) => {
-        assert.ok(b.from >= 0 && b.to <= p.max && b.from < b.to, `${at}: ${b.id} leaves the line`)
-        if (i) assert.ok(b.from >= bars[i - 1].to, `${at}: ${bars[i - 1].id} and ${b.id} overlap`)
-      })
+  const shape = (ps) => ps.map((p) => `${p.id}:${p.kind}:${p.kind === 'line' || p.kind === 'bits' || p.kind === 'table' ? p.rows.map((r) => r.id).join() : ''}`).join(' ')
+  for (const ps of l.panels) {
+    assert.equal(shape(ps), shape(l.panels[0]), `${at}: a panel or row appears or goes, so the page would move`)
+    for (const p of ps) {
+      if (p.kind === 'table') for (const r of p.rows) assert.equal(r.cells.length, p.cols.length, at)
+      if (p.kind === 'map') {
+        const ids = new Set(p.nodes.map((n) => n.id))
+        assert.equal(ids.size, p.nodes.length, at)
+        for (const k of p.packets ?? []) for (const x of [Array.isArray(k.at) ? k.at.slice(0, 2) : k.at, k.via ?? []].flat()) assert.ok(ids.has(x), `${at}: ${k.id} is at ${x}`)
+      }
+      if (p.kind !== 'line') continue
+      for (const r of p.rows) {
+        const bars = [...r.bars].sort((a, b) => a.from - b.from)
+        assert.equal(new Set(bars.map((b) => b.id)).size, bars.length, `${at}: two bars with one id`)
+        bars.forEach((b, i) => {
+          assert.ok(b.from >= 0 && b.to <= p.max && b.from < b.to, `${at}: ${b.id} leaves the line`)
+          if (i) assert.ok(b.from >= bars[i - 1].to, `${at}: ${bars[i - 1].id} and ${b.id} overlap`)
+        })
+      }
     }
-    for (const r of p.sheet?.rows ?? []) assert.equal(r.cells.length, p.sheet.head.length, at)
   }
 }
 const random = (seed) => () => (seed = (seed * 48271) % 2147483647) / 2147483647
 
 test('the mask and same-network figures are right for every edge', async () => {
-  const [P, I] = await Promise.all([load('pictures'), load('ipv4')])
+  const [P, I] = await Promise.all([load('addressing'), rules()])
   const r = random(5)
   const ip = () => I.showIp(Math.floor(r() * 2 ** 32))
   for (let length = 1; length <= 30; length++) {
     const [a, b] = [ip(), I.showIp((I.parseIp(ip()) & 0xffff) >>> 0)]
     const l = P.maskLesson(a, length)
     sound(l, `${a}/${length}`)
-    const rows = l.ip.at(-1).rows
-    assert.equal(rows[2].dotted, I.showIp(I.networkOf(I.parseIp(a), length)))
-    assert.equal(rows[3].bits, rows[2].bits.slice(0, length) + '1'.repeat(32 - length))
+    const rows = panel(l, 'bits').rows
+    assert.equal(text(rows[2]), I.ipBits(I.networkOf(I.parseIp(a), length)))
+    assert.equal(text(rows[3]), text(rows[2]).slice(0, length) + '1'.repeat(32 - length))
     for (const c of [b, I.showIp((I.parseIp(a) ^ 5) >>> 0)]) {
       const s = P.sameLesson(a, c, length)
       sound(s, `${a} ${c} /${length}`)
@@ -51,7 +63,7 @@ test('the mask and same-network figures are right for every edge', async () => {
 })
 
 test('blocks: valid or not, shared, joined, and ranges', async () => {
-  const [P, I] = await Promise.all([load('pictures'), load('ipv4')])
+  const [P, I] = await Promise.all([load('addressing'), rules()])
   const said = (block) => {
     const l = P.alignLesson('202.61.0.0/17', block)
     sound(l, block)
@@ -66,8 +78,8 @@ test('blocks: valid or not, shared, joined, and ranges', async () => {
   const worst = P.shareLesson('198.51.100.0/24', needs, 'smallest')
   sound(best, 'largest first')
   sound(worst, 'smallest first')
-  assert.deepEqual(best.ip.at(-1).sheet.rows.map((x) => x.cells[2]), ['198.51.100.0/25', '198.51.100.128/26', '198.51.100.192/27', '198.51.100.224/30'])
-  assert.ok(!best.ip.at(-1).rows[1].bars.some((b) => b.tone === 'gap') && worst.ip.at(-1).rows[1].bars.some((b) => b.tone === 'gap'))
+  assert.deepEqual(panel(best, 'table').rows.map((x) => x.cells[2]), ['198.51.100.0/25', '198.51.100.128/26', '198.51.100.192/27', '198.51.100.224/30'])
+  assert.ok(!panel(best, 'line').rows[1].bars.some((b) => b.tone === 'gone') && panel(worst, 'line').rows[1].bars.some((b) => b.tone === 'gone'))
 
   const r = random(9)
   for (let i = 0; i < 300; i++) {
@@ -86,7 +98,7 @@ test('blocks: valid or not, shared, joined, and ranges', async () => {
 })
 
 test('routes: the winner and what each route owns, by counting every address', async () => {
-  const [P, I] = await Promise.all([load('pictures'), load('ipv4')])
+  const [P, I] = await Promise.all([load('addressing'), rules()])
   const r = random(21)
   for (let i = 0; i < 60; i++) {
     const table = [...new Set(Array.from({ length: 2 + Math.floor(r() * 5) }, () => {
@@ -106,12 +118,12 @@ test('routes: the winner and what each route owns, by counting every address', a
       const x = I.lookUp(routes, I.parseIp('10.1.0.0') + a).winner
       if (x >= 0) owns[routes[x].hop] = (owns[routes[x].hop] ?? 0) + 1
     }
-    for (const { cells } of l.ip.at(-1).sheet.rows) if (cells[0] !== 'default') assert.equal(cells[3], (owns[cells[1]] ?? 0).toLocaleString('en-US'), table.join('; '))
+    for (const { cells } of panel(l, 'table').rows) if (cells[0] !== 'default') assert.equal(cells[3], (owns[cells[1]] ?? 0).toLocaleString('en-US'), table.join('; '))
   }
 })
 
 test('cutting and joining: the table is what the routers send', async () => {
-  const [P, I] = await Promise.all([load('pictures'), load('ipv4')])
+  const [P, I] = await Promise.all([load('addressing'), rules()])
   let drawn = 0
   for (let total = 21; total < 9000; total += 97)
     for (const mtus of [[576], [1500], [1400, 700], [1006, 1500, 576]]) {
@@ -122,7 +134,7 @@ test('cutting and joining: the table is what the routers send', async () => {
       }
       const l = P.cutLesson(total, mtus)
       sound(l, `${total} over ${mtus}`)
-      const cells = l.ip.at(-1).sheet.rows.map((x) => x.cells.slice(1).map((c) => Number(c.replace(/,/g, ''))))
+      const cells = panel(l, 'table').rows.map((x) => x.cells.slice(1).map((c) => Number(c.replace(/,/g, ''))))
       assert.deepEqual(cells, pieces.map((p) => [I.pieceTotal(p), Number(p.more), I.pieceOffset(p)]))
       drawn++
     }
