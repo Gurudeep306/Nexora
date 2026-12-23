@@ -9,6 +9,10 @@ All 54 past questions (PYQs) of this part are placed below once. Their keys are 
 `content/gate-notes/_checks/cn/link_pyqs.py`; the protocols there are run event by event, so a formula is never checked
 against itself.
 
+**Lessons, slugs and question places are those of [`OUTLINE.md`](../OUTLINE.md), chapters 2 and 3.** The table and numbers below are this
+part's first plan; its derivations, traps and figures are used inside those lessons (serial lines = `bits-on-the-wire`, parity = part of
+`hamming-distance`).
+
 **Scope:** error detection is named in the syllabus, and error correction and Hamming codes are asked under it. The course base
 confirms how the 2027 syllabus words framing and link-level flow control and gives each lesson its mark (“GATE 2027” or “GATE
 support”). Sliding windows stay a full topic either way: they were asked twice in 2026, and TCP needs them.
@@ -213,11 +217,11 @@ RFC 1662 (byte and bit stuffing in PPP). Page and section numbers are added to a
 
 ## The engines, for the scenes and for the finale
 
-Plain TypeScript functions with no drawing, in `client/src/motion/network/link/`; `tests/network-link.test.js` checks them against
-brute force, the formulas and the Python twin (`_checks/cn/_liblink.py`).
+Plain TypeScript functions with no drawing, in `client/src/motion/network/rules/`; `tests/network-link-rules.test.js` checks them against
+brute force, the formulas and the Python twin (`_checks/cn/_lib_link.py`).
 
 | File | Holds |
 |---|---|
-| `codes.ts` | `stuff`, `unstuff`, `byteStuff`; `distance`, `closest`; `twoWay`, `badLines`; `checksum`; `divide`, `crc`, `crcPasses`; `hammingEncode`, `hammingCheck`; `waveform`, `character`. Those with a procedure return its steps |
-| `arq.ts` | `run(setup)`: Stop-and-Wait, Go-Back-N and Selective Repeat as one machine. It returns every sending with the times of its first and last bit, what each end does, both windows at each moment, and what was delivered. Any sending can be lost. Ends see only numbers modulo $2^k$, so a window that is too large fails by itself |
-| `arq.ts` | `cycle`, `efficiency`, `windowFor`, `bitsFor` (the formulas) and `measured` (the same share, read off a run) |
+| `errors.ts` | `stuff`, `unstuff`, `byteStuff`; `distance`, `closest`; `twoWay`, `badLines`; `checksum`; `divide`, `crc`, `crcPasses`; `hammingEncode`, `hammingCheck`; `waveform`, `character`. Those with a procedure return its steps |
+| `window.ts` | `run(setup)`: Stop-and-Wait, Go-Back-N and Selective Repeat as one machine. It returns every sending with the times of its first and last bit, what each end does, both windows at each moment, and what was delivered. Any sending can be lost. Ends see only numbers modulo $2^k$, so a window that is too large fails by itself |
+| `window.ts` | `cycle`, `efficiency`, `windowFor`, `bitsFor` (the formulas) and `measured` (the same share, read off a run) |

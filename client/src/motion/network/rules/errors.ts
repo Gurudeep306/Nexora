@@ -2,10 +2,13 @@
   Computer Networks, one link: framing and codes. Pure rules, no drawing: each
   function returns the steps a figure shows, and the lessons' numbers come from
   the same steps. Bits are strings of 0 and 1. The Python twin is
-  content/gate-notes/_checks/cn/_liblink.py; tests/network-link.test.js compares them.
+  content/gate-notes/_checks/cn/_lib_link.py; tests/network-link.test.js compares them.
+
+  Exports: stuff, unstuff, lastOut, runLimit, byteStuff; distance, closest;
+  twoWay, badLines; checksum; divide, crc, crcPasses, flip, polynomial;
+  checkBits, group, hammingEncode, hammingCheck; waveform, character.
 */
 
-const mod = (a: number, n: number) => ((a % n) + n) % n
 export const isBits = (s: string) => /^[01]+$/.test(s)
 const ones = (s: string) => [...s].filter((b) => b === '1').length
 
@@ -197,5 +200,3 @@ export const character = (data: string, o: { start: number; parity: 'none' | 'ev
   parity: o.parity === 'none' ? '' : String((ones(data) + (o.parity === 'odd' ? 1 : 0)) % 2),
   stop: '1'.repeat(o.stop),
 })
-
-export { mod }

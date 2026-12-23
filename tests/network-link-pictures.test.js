@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { views } from '../client/src/motion/network/link/pictures.ts'
-import * as C from '../client/src/motion/network/link/codes.ts'
+import * as C from '../client/src/motion/network/rules/errors.ts'
 import { lessonProblems, PHONE } from '../client/src/motion/compiler/spec.ts'
 import * as L from '../client/src/motion/layout.ts'
 import * as Ch from '../client/src/motion/choreo.ts'

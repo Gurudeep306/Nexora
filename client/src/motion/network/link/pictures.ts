@@ -2,7 +2,7 @@
   One link, zoomed in to the bits: stuffing, distance, parity, checksum, CRC and
   the Hamming code. Each picture is a View of the compiler figures' shell
   (docs/ui/compiler-figures.md): it takes what the reader set and returns the
-  steps, written with the recorder. Every number comes from codes.ts.
+  steps, written with the recorder. Every number comes from rules/errors.ts.
 */
 import type { Lesson } from '../../model.ts'
 import { motion } from '../../record.ts'
@@ -10,7 +10,7 @@ import { box, paint, plural, tape, unbox } from '../../compiler/lexer/stage.ts'
 import { view, type Control, type Views } from '../../compiler/view.ts'
 import {
   badLines, checkBits, checksum, crc, distance, divide, flip, hammingCheck, hammingEncode, isBits, lastOut, polynomial, runLimit, stuff, twoWay, unstuff,
-} from './codes.ts'
+} from '../rules/errors.ts'
 
 const bitsOf = (text: string, what: string, most: number, least = 1) => {
   const s = text.replace(/\s+/g, '')

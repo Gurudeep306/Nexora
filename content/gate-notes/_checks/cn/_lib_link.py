@@ -167,7 +167,7 @@ def busy(window, tt, tp, ack=0, frames=400):
 def go_back_n(frames, window, lost, tt=1, tp=1):
     """Every transmission of a Go-Back-N sender as (frame, lost?). lost(k) tells whether the k-th one is lost.
     The timer of the oldest frame runs from the end of its last sending for one round trip; then the window goes again.
-    Written as a loop over the sender's turns, not over events, so that it shares nothing with arq.ts."""
+    Written as a loop over the sender's turns, not over events, so that it shares nothing with rules/window.ts."""
     tt, tp, sent, now = F(tt), F(tp), [], F(0)
     heard = []          # (time at the sender, everything before this frame has arrived)
     want = base = nxt = 0

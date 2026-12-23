@@ -2,13 +2,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import * as C from '../client/src/motion/network/link/codes.ts'
-import * as A from '../client/src/motion/network/link/arq.ts'
+import * as C from '../client/src/motion/network/rules/errors.ts'
+import * as A from '../client/src/motion/network/rules/window.ts'
 
 let seed = 7
 const rnd = (n) => (seed = (seed * 48271) % 2147483647) % n
 const bits = (n) => Array.from({ length: n }, () => rnd(2)).join('')
-const twin = (code) => JSON.parse(execFileSync('python3', ['-B', '-c', `import json,sys\nsys.path.insert(0,'content/gate-notes/_checks/cn')\nfrom _liblink import *\nd=json.load(sys.stdin)\nprint(json.dumps(${code.py}))`], { cwd: new URL('..', import.meta.url).pathname, input: JSON.stringify(code.data) }).toString())
+const twin = (code) => JSON.parse(execFileSync('python3', ['-B', '-c', `import json,sys\nsys.path.insert(0,'content/gate-notes/_checks/cn')\nfrom _lib_link import *\nd=json.load(sys.stdin)\nprint(json.dumps(${code.py}))`], { cwd: new URL('..', import.meta.url).pathname, input: JSON.stringify(code.data) }).toString())
 
 test('bit stuffing: no flag inside, and the receiver gets the data back', () => {
   for (const flag of ['01111110', '0111', '01110', '011111']) {

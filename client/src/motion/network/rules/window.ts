@@ -4,8 +4,12 @@
   its number modulo `numbers`, so a window that is too large goes wrong here for
   the same reason as on a real link. No drawing: a scene draws `sendings`,
   `notes` and `windows` against one clock. Times are in any one unit.
+
+  Exports: run (every sending, note and window of a run), cycle, efficiency,
+  windowFor, bitsFor (the formulas), measured (the efficiency read off a run).
 */
-import { mod } from './codes.ts'
+
+const mod = (a: number, n: number) => ((a % n) + n) % n
 
 export interface Setup {
   protocol: 'gbn' | 'sr'

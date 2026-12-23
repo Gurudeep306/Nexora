@@ -1,14 +1,14 @@
 /*
-  One link, the protocols: both windows of a run (arq.ts), the ring of sequence
+  One link, the protocols: both windows of a run (rules/window.ts), the ring of sequence
   numbers, the pipe being filled, and the time of one cycle. Views of the
   compiler figures' shell, as in pictures.ts. The space-time drawing of the same
-  runs is the shared piece of the course and reads arq.ts too.
+  runs is the shared piece of the course and reads rules/window.ts too.
 */
 import type { Lesson, Tone } from '../../model.ts'
 import { motion, type ArrayApi } from '../../record.ts'
 import { plural } from '../../compiler/lexer/stage.ts'
 import { view, type Control, type Views } from '../../compiler/view.ts'
-import { efficiency, run, type Note, type Setup } from './arq.ts'
+import { efficiency, run, type Note, type Setup } from '../rules/window.ts'
 
 const list = (xs: (string | number)[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
 const counts = (text: string) => {

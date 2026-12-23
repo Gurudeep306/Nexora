@@ -4,7 +4,7 @@ import json
 import os
 import re
 
-from _liblink import *  # noqa: F403
+from _lib_link import *  # noqa: F403
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 with open(os.path.join(ROOT, "src/gate/questions.json"), encoding="utf-8") as f:
