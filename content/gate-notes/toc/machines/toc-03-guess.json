@@ -1,0 +1,13 @@
+{
+ "kind": "guess",
+ "title": "Wait, guess, check",
+ "hint": "Change the question or the pattern. The plan stays the same three moves.",
+ "alphabet": [
+  "0",
+  "1"
+ ],
+ "guess": {
+  "goal": "ends",
+  "w": "011"
+ }
+}

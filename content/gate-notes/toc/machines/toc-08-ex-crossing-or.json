@@ -1,0 +1,18 @@
+{
+ "kind": "matching",
+ "figure": "pairs",
+ "title": "One of the two pairs",
+ "hint": "Only the first condition is drawn. The other guess would draw b = d alone.",
+ "syms": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "pairs": [
+  [
+   0,
+   2
+  ]
+ ]
+}

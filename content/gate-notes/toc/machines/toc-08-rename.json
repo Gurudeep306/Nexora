@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "rename",
+ "title": "Replace the letters in the grammar",
+ "hint": "Choose what each letter becomes. ε erases it.",
+ "a": "0",
+ "b": "01"
+}

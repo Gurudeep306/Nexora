@@ -1,0 +1,59 @@
+{
+  "title": "A long string must repeat a state",
+  "hint": "Three states, so any three symbols visit some state twice.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "abab",
+    "aab",
+    "ababab"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "P",
+    "accept": [
+      "R"
+    ],
+    "states": [
+      {
+        "id": "P",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Q",
+        "at": [
+          1.4,
+          0
+        ]
+      },
+      {
+        "id": "R",
+        "at": [
+          2.8,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "P": {
+        "a": "Q",
+        "b": "P"
+      },
+      "Q": {
+        "a": "Q",
+        "b": "R"
+      },
+      "R": {
+        "a": "Q",
+        "b": "P"
+      }
+    }
+  }
+}

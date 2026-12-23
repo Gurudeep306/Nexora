@@ -1,0 +1,160 @@
+{
+ "title": "Multiples of 3 that start with 1",
+ "hint": "The numbers are remainders mod 3.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "110",
+  "011",
+  "1001"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "S",
+  "accept": [
+   "0"
+  ],
+  "states": [
+   {
+    "id": "S",
+    "label": "ε",
+    "at": [
+     0,
+     0
+    ],
+    "means": "nothing read"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "remainder 1"
+   },
+   {
+    "id": "0",
+    "at": [
+     3,
+     0
+    ],
+    "means": "remainder 0"
+   },
+   {
+    "id": "2",
+    "at": [
+     2.25,
+     1.4
+    ],
+    "means": "remainder 2"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     0,
+     1.4
+    ],
+    "means": "a leading 0",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "S": {
+    "0": "x",
+    "1": "1"
+   },
+   "0": {
+    "0": "0",
+    "1": "1"
+   },
+   "1": {
+    "0": "2",
+    "1": "0"
+   },
+   "2": {
+    "0": "1",
+    "1": "2"
+   },
+   "x": {
+    "0": "x",
+    "1": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "The first bit must be 1",
+   "text": "A leading 0 is final. A leading 1 gives remainder 1.",
+   "states": [
+    "S",
+    "x",
+    "1"
+   ],
+   "arcs": [
+    [
+     "S",
+     "0"
+    ],
+    [
+     "S",
+     "1"
+    ],
+    [
+     "x",
+     "0"
+    ],
+    [
+     "x",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "Then the usual ring",
+   "text": "New remainder: 2 · r + bit, mod 3.",
+   "states": [
+    "0",
+    "2"
+   ],
+   "arcs": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "Accept remainder 0",
+   "text": "The start may not be shared with it: ε is rejected and 0 may not come first. Total: 3 + 2 = 5.",
+   "accept": [
+    "0"
+   ]
+  }
+ ]
+}

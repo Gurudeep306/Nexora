@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "pump",
+ "title": "Each block one longer than the one before",
+ "hint": "The string stands on the edge: every block has exactly one symbol more.",
+ "languages": [
+  "climb"
+ ]
+}

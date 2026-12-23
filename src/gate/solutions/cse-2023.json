@@ -1981,7 +1981,7 @@
           "reason": "Too small: after the first $1$ every block must begin with $11$, so $10$ and $100$ (both accepted by $\\mathcal{A}$) are missing. It is a subset of $1(0+11)^*$, not equal to it."
         }
       ],
-      "shortcut": "Ignore the dead state $r$, note the entry symbol $1$ into $p$, and list the loops at $p$: $0$ and $11$. Answer $1(0+11)^*$. If unsure, test $10$: only (C) contains it.",
+      "shortcut": "Cross out the dead state r. The machine enters p on 1, and at p there are only two round trips: 0, and `11` through q. So $1(0+11)^*$.\n\n- **Works when:** every trip comes back to the only accepting state.\n- **Fails when:** a state on the trip accepts too. If q accepted, `11` would be in the language, and $1(0+11)^*$ loses it. You would add $(\\varepsilon+1)$ at the end.",
       "pitfalls": [
         "Forgetting that $q \\xrightarrow{0} r$ is fatal and writing something like $1(0+1)^*$ — after a single $1$ from $p$, the next symbol **must** be $1$.",
         "Picking (A) or (D) because they contain $0$ and $11$ — they fix the order of $0$s relative to $11$, while the DFA lets them interleave freely.",
@@ -3036,7 +3036,7 @@
           "reason": "Accepts letter (letter digit)$^*$ only — rejects \"ab\" and \"a1\"."
         }
       ],
-      "shortcut": "Probe with \"1\" and \"a1b\": \"1\" kills (A); \"a1b\" kills (B) and (D). Only (C) is left.",
+      "shortcut": "Probe with a digit alone and with letter, digit, letter. A accepts the digit alone. B and D cannot read a letter after a letter and a digit. Only C is left.\n\n- **Works when:** names may mix letters and digits in any order after the first letter.\n- **Fails when:** the digits must come last, as in $\\text{letter}\\,\\text{letter}^*\\text{digit}^*$. Then letter, digit, letter must be **rejected**, and the probe would drop the right machine.",
       "pitfalls": [
         "Reading (B) as (letter $\\mid$ digit)$^*$: two separate loops give letter$^*$ $\\cup$ digit$^*$, not their interleaving.",
         "Forgetting that an $\\epsilon$-edge into a final state makes the source's $\\epsilon$-closure accepting — that is why (A) accepts $\\epsilon$."
@@ -3426,7 +3426,7 @@
           "reason": "Run both recognisers sequentially (or in parallel); accept iff both accept — a recogniser for the intersection."
         }
       ],
-      "shortcut": "Of REG, CFL, REC, RE only CFL is not closed under intersection (it is closed under intersection with a regular language, though).",
+      "shortcut": "Of regular, CFL, recursive and RE, only the CFLs break under ∩. So strike out B and mark the other three.\n\n- **Works when:** **both** languages are only known to be context-free. $a^nb^nc^m$ and $a^mb^nc^n$ meet in $a^nb^nc^n$.\n- **Fails when:** one of the two is regular. A CFL ∩ a regular language is context-free.",
       "pitfalls": [
         "Mixing up \"CFL ∩ regular is CFL\" (true) with \"CFL ∩ CFL is CFL\" (false).",
         "Thinking RE fails because the machines may loop — sequential simulation is fine for intersection (it is complement that fails for RE)."
@@ -5396,7 +5396,7 @@
           "reason": "$S \\to aSb$ looks like $a^nb^n$, but X freely adds extra $a$'s and $b$'s, so the counts need not match; the language $a^*(a+b)b^*$ is regular."
         }
       ],
-      "shortcut": "G can output $ab$, $aab$, $abb$, … with any counts, but never $ba$ and never $\\varepsilon$. Only (B) excludes exactly those.",
+      "shortcut": "X alone already adds a's in front and b's behind. `S → aSb` does nothing new, so drop it. X makes a's, then b's, but never `ba` and never ε. A and C contain `ba`. Mark B.\n\n- **Works when:** the inner variable can already grow freely on the same two sides.\n- **Fails when:** the inner variable is fixed. With `X → a | b` the ends are tied, and D, not regular, is right.",
       "pitfalls": [
         "Seeing $S \\to aSb$ and concluding \"not regular\" — a grammar with a non-regular-looking rule can still generate a regular language.",
         "Forgetting that X always ends in a terminal, so $\\varepsilon \\notin L(G)$.",
@@ -5605,7 +5605,7 @@
           "reason": "Contains $\\epsilon$ and $b^n$ (rejected) and misses accepted strings with both letters such as $aab$."
         }
       ],
-      "shortcut": "Test $\\epsilon$: the PDA starts in $s$ with $\\bot$ and has no $\\epsilon$-move on $\\bot$ there, so $\\epsilon$ is rejected. Options B, C and D all contain $\\epsilon$ ($m = n = 0$), so only A survives.",
+      "shortcut": "Test $\\varepsilon$. In $s$ with $\\bot$ on top there is no $\\varepsilon$-move, so $\\varepsilon$ is rejected. B, C and D all contain $\\varepsilon$. Only A is left.\n\n- **Works when:** the options disagree about $\\varepsilon$.\n- **Fails when:** an $\\varepsilon$-move could pop $\\bot$ at the start. Then $\\varepsilon$ is accepted and three options remain: test `b` and `aab` next.",
       "pitfalls": [
         "Assuming acceptance by final state: there are no final states; the stack must be emptied, and only $q$ can pop $\\bot$.",
         "Treating it like the textbook $a^n b^n$ PDA: here the move into $q$ itself consumes an $A$, so one extra $a$ is required.",
@@ -9806,7 +9806,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "\"No $k$ consecutive 1s\" needs $k$ accepting states (trailing-ones count $0\\dots k-1$) plus one dead state: $k+1=4$ for $k=3$.",
+      "shortcut": "“No three in a row” is “at most 2 in a row”. That is $2 + 2 = 4$: runs of 0, 1 and 2, and the dead state.\n\n- **Works when:** the limit is on **one** symbol. At most $k$ in a row takes $k + 2$ states.\n- **Fails when:** both symbols are limited. “Neither 000 nor 111” needs a run length for each symbol: 6 states, not 4.",
       "pitfalls": [
         "Answering 3 by dropping the dead state — a DFA's transition function must be total, so the trap state counts.",
         "Building a \"contains 111\" DFA and forgetting to complement the accepting states."

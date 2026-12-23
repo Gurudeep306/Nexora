@@ -1,0 +1,18 @@
+{
+  "kind": "turing",
+  "show": "derive",
+  "title": "Derive aⁿbⁿcⁿ with rules that see their neighbours",
+  "hint": "Capital letters are variables. The outlined part is replaced next.",
+  "grammar": "S -> aSBc | abc, cB -> Bc, bB -> bb",
+  "says": [
+    "One more a on the left. One more B and c on the right, still in the wrong order.",
+    "The middle is done. The first b stands where it belongs.",
+    "B may pass a c. This sorts the letters.",
+    "B becomes b only beside a b, so it waits until it is in place."
+  ],
+  "tries": [
+    "aabbcc",
+    "aaabbbccc",
+    "aabbc"
+  ]
+}

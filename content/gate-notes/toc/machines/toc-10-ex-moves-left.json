@@ -1,0 +1,54 @@
+{
+  "kind": "decide",
+  "title": "Only right moves, and then a repeat",
+  "scene": "run",
+  "machine": {
+    "start": "s",
+    "states": [
+      "s",
+      "a",
+      "b"
+    ],
+    "delta": {
+      "s 1": [
+        "s",
+        "1",
+        "R"
+      ],
+      "s 0": [
+        "s",
+        "0",
+        "R"
+      ],
+      "s ␣": [
+        "a",
+        "␣",
+        "R"
+      ],
+      "a ␣": [
+        "b",
+        "␣",
+        "R"
+      ],
+      "b ␣": [
+        "a",
+        "␣",
+        "R"
+      ]
+    }
+  },
+  "input": "10",
+  "from": 0,
+  "cells": 6,
+  "steps": 5,
+  "watch": "state",
+  "start": {
+    "title": "Does this M ever move left on 10?",
+    "text": "It has 3 states. Watch the state once the head is past the input."
+  },
+  "end": {
+    "title": "State a, on a blank, for the second time",
+    "text": "Only blanks lie ahead, and M reads the first of them in the same state again. It goes on like this for ever.",
+    "result": "It never moves left."
+  }
+}

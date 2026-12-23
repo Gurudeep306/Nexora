@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "The centre makes the difference",
+  "hint": "Both strings use the nest once. Only the centre changes.",
+  "rules": [
+    "S → aSb | aa | bb"
+  ],
+  "means": {
+    "S → aSb": "One a and one b: the difference stays.",
+    "S → aa": "Two more a’s than b’s.",
+    "S → bb": "Two more b’s than a’s."
+  },
+  "tries": [
+    "aaab",
+    "abbb",
+    "aabb"
+  ]
+}

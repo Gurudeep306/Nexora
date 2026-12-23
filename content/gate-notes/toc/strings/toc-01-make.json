@@ -1,0 +1,10 @@
+{
+  "title": "Make the pieces yourself",
+  "kind": "make",
+  "ask": "Write a set L so that L* is every string of a and b in which each b comes straight after an a.",
+  "clue": "What is the shortest string that has a b in it? What is the shortest without one?",
+  "want": [
+    "a",
+    "ab"
+  ]
+}

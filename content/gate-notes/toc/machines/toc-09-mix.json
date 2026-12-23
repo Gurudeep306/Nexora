@@ -1,0 +1,10 @@
+{
+  "kind": "turing",
+  "show": "climb",
+  "title": "Climb to the smallest class that is certain",
+  "hint": "Change the operation and the classes. The figure works out every combination.",
+  "op": "union",
+  "a": "CFL",
+  "b": "RE",
+  "notA": true
+}

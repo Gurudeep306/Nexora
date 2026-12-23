@@ -199,17 +199,18 @@ SOLUTIONS["cse-2013-cs-47"] = {
     "steps": [
         {"title": "Translate the options", "body": "A: ¬Q → P ≡ Q ∨ P. B: Q → ¬P ≡ ¬P ∨ ¬Q. C: P → ¬Q ≡ ¬P ∨ ¬Q. D: ¬P → ¬Q ≡ P ∨ ¬Q (all under ∀x)."},
         {"title": "Compare with the target", "body": "B and C are equivalent to it. A and D are not."},
-        {"title": "Key", "body": "The question asks for the one NOT equivalent; as printed both A and D qualify. The published key is D (the bank keeps D)."},
+        {"title": "Which one to choose", "body": "The question asks for the one that is NOT equivalent. As printed both A and D qualify, so the official key gave marks to all."},
     ],
-    "answer": {"value": "D (published key; A is also not equivalent as printed)", "choice": ["D"], "matchesKey": True},
+    "answer": {"value": "**(D)** as intended; as printed, (A) is also not equivalent", "choice": ["D"], "matchesKey": False,
+               "keyNote": "The official key gave **marks to all** for this question. As printed, both A and D are not equivalent to the formula, so there are two right options."},
     "optionAnalysis": [
-        opt("A", False, "As printed it is also NOT equivalent (it says ∀x(P ∨ Q)), but the published key is D; the question was flawed in having two such options."),
+        opt("A", False, "As printed it is also NOT equivalent: it says ∀x(P ∨ Q). The question was flawed in having two such options."),
         opt("B", False, "Equivalent: Q → ¬P is ¬P ∨ ¬Q."),
         opt("C", False, "Equivalent: P → ¬Q is ¬P ∨ ¬Q."),
-        opt("D", True, "NOT equivalent: ¬P → ¬Q is P ∨ ¬Q (published key)."),
+        opt("D", True, "NOT equivalent: ¬P → ¬Q is P ∨ ¬Q. This is the intended answer."),
     ],
     "shortcut": "Reduce every option to a disjunction of ±P, ±Q and compare with ¬P ∨ ¬Q.",
-    "pitfalls": ["Forgetting that ∃y¬α is ¬∀y α.", "Missing that two options are non-equivalent; in the exam, mark the published key D."],
+    "pitfalls": ["Forgetting that ∃y¬α is ¬∀y α.", "Missing that two options are non-equivalent, which is why everyone got the marks."],
     "verification": "With P, Q as 0-ary stand-ins under ∀x, truth tables confirm B ≡ C ≡ target and A, D ≢ target. Recorded in _errata/dm.md (B-notes).",
 }
 
@@ -325,6 +326,7 @@ SOLUTIONS["cse-2025-2-cs-5"] = {
     "steps": [
         {"title": "Option A", "body": "P(0) and P(x) ⇒ P(x + 1): every n is reached from 0 in n steps, so ∀x P(x). True for every P."},
         {"title": "B, C, D fail", "body": "B: P = {0}. C: P = {0, …, 1000}. D: P = {1000, 1001, …}. Each meets its hypothesis but not ∀x P(x)."},
+        {"title": "Conclude", "body": "Option A is the principle of mathematical induction: a base case at $0$ and a step that goes up reach every natural number. The other three leave some numbers unreached. The answer is option (A)."},
     ],
     "answer": {"value": "A", "choice": ["A"], "matchesKey": True},
     "optionAnalysis": [

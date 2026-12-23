@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "tracks",
+  "title": "Two tapes on one tape",
+  "hint": "Dots mark the two heads. The bar is the one real head.",
+  "tries": ["abba", "ab", "babab"]
+}

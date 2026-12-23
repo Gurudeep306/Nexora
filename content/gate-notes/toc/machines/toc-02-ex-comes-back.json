@@ -1,0 +1,141 @@
+{
+ "title": "The first symbol comes back",
+ "hint": "Each branch waits for one symbol.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "abba",
+  "abb",
+  "bab"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "ε",
+  "accept": [
+   "ok"
+  ],
+  "states": [
+   {
+    "id": "ε",
+    "at": [
+     0,
+     0.8
+    ],
+    "means": "nothing read"
+   },
+   {
+    "id": "a",
+    "label": "wait a",
+    "at": [
+     1.4,
+     0
+    ],
+    "means": "first was a, waiting for another a"
+   },
+   {
+    "id": "b",
+    "label": "wait b",
+    "at": [
+     1.4,
+     1.6
+    ],
+    "means": "first was b, waiting for another b"
+   },
+   {
+    "id": "ok",
+    "label": "✓",
+    "at": [
+     2.8,
+     0.8
+    ],
+    "means": "it came back, final"
+   }
+  ],
+  "delta": {
+   "ε": {
+    "a": "a",
+    "b": "b"
+   },
+   "a": {
+    "a": "ok",
+    "b": "a"
+   },
+   "b": {
+    "a": "b",
+    "b": "ok"
+   },
+   "ok": {
+    "a": "ok",
+    "b": "ok"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Remember the first symbol",
+   "text": "One branch for a and one for b, because they wait for different things.",
+   "states": [
+    "ε",
+    "a",
+    "b"
+   ],
+   "arcs": [
+    [
+     "ε",
+     "a"
+    ],
+    [
+     "ε",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Wait",
+   "text": "The other symbol changes nothing.",
+   "arcs": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "It came back",
+   "text": "Once it has, the first symbol may be forgotten. The branches meet in one state. Total: 4, not 5.",
+   "states": [
+    "ok"
+   ],
+   "arcs": [
+    [
+     "a",
+     "a"
+    ],
+    [
+     "b",
+     "b"
+    ],
+    [
+     "ok",
+     "a"
+    ],
+    [
+     "ok",
+     "b"
+    ]
+   ],
+   "accept": [
+    "ok"
+   ]
+  }
+ ]
+}

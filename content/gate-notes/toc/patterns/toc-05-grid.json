@@ -1,0 +1,6 @@
+{
+  "title": "A row for every string",
+  "hint": "Rows are strings, columns are endings. Equal rows share a bin.",
+  "scene": "grid",
+  "language": "anbn"
+}

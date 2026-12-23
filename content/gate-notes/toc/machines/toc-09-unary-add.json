@@ -1,0 +1,80 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Two numbers in strokes",
+  "hint": "A number n is written as n ones. Watch the number of ones.",
+  "tabs": [
+    "changes",
+    "moves"
+  ],
+  "tries": [
+    "11+111",
+    "1+1",
+    "111+"
+  ],
+  "computes": true,
+  "machine": {
+    "input": [
+      "1",
+      "+"
+    ],
+    "symbols": [
+      "1",
+      "+",
+      "⊔"
+    ],
+    "states": [
+      {
+        "id": "join",
+        "means": "walk to the plus sign"
+      },
+      {
+        "id": "end",
+        "means": "walk to the end of the second number"
+      },
+      {
+        "id": "trim",
+        "means": "one stroke too many, so erase the last one"
+      }
+    ],
+    "start": "join",
+    "accept": [
+      "halt"
+    ],
+    "rules": {
+      "join": {
+        "1": [
+          "join",
+          "=",
+          "R"
+        ],
+        "+": [
+          "end",
+          "1",
+          "R",
+          "The plus sign becomes a stroke. Now both numbers are one block."
+        ]
+      },
+      "end": {
+        "1": [
+          "end",
+          "=",
+          "R"
+        ],
+        "⊔": [
+          "trim",
+          "=",
+          "L"
+        ]
+      },
+      "trim": {
+        "1": [
+          "halt",
+          "⊔",
+          "S",
+          "The extra stroke is gone."
+        ]
+      }
+    }
+  }
+}

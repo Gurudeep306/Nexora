@@ -1,0 +1,100 @@
+{
+ "kind": "pushdown",
+ "title": "One a more, in any order",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "one a more than b’s",
+   "tries": [
+    "aba",
+    "baa",
+    "ab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "r"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "AZ"
+     ],
+     [
+      "p",
+      "a",
+      "A",
+      "p",
+      "AA"
+     ],
+     [
+      "p",
+      "a",
+      "B",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      "Z",
+      "p",
+      "BZ"
+     ],
+     [
+      "p",
+      "b",
+      "B",
+      "p",
+      "BB"
+     ],
+     [
+      "p",
+      "b",
+      "A",
+      "p",
+      ""
+     ],
+     [
+      "p",
+      "",
+      "A",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

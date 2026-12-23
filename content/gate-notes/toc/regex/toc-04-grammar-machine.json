@@ -1,0 +1,21 @@
+{
+  "title": "Rules are arrows",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Right-linear",
+      "rules": "S -> bS | aA\nA -> aA | b"
+    },
+    {
+      "name": "Left-linear",
+      "rules": "S -> Ab\nA -> Aa | Ba\nB -> Bb | eps"
+    }
+  ],
+  "tries": [
+    "ab",
+    "bbaab",
+    "ba",
+    "abb"
+  ],
+  "hint": "Both grammars make the same strings. Only the direction of building differs."
+}

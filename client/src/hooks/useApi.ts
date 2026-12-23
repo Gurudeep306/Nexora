@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApiError } from '@/lib/api'
+import { useWait } from '@/lib/useWait'
 
 interface ApiState<T> {
   data: T | null
@@ -216,6 +217,9 @@ export function useApi<T>(
       return { ...previous, data }
     })
   }, [])
+
+  // The page has nothing to show for this call yet: the top line runs (docs/ui/loading.md).
+  useWait(state.loading && state.data === null)
 
   return { ...state, refetch, setData }
 }
