@@ -54,7 +54,7 @@ export const travel: Algorithm = {
   id: 'pl-java-ex-travel',
   title: 'Up, until someone catches it',
   blurb: 'main calls load, load calls read. In read, something goes wrong.',
-  legend: { active: 'the exception is here', found: 'caught', visited: 'over' },
+  legend: { active: 'the exception is here', found: 'caught', dim: 'over' },
   inputs: [{ name: 's', label: 'catch is in', type: 'string', default: 'main', hint: 'main, load, read or none' }],
   random: () => ({ s: ['main', 'load', 'read', 'none'][rint(0, 3)] }),
   code: {},
@@ -68,13 +68,13 @@ export const travel: Algorithm = {
       t.ask({ q: 'Who will catch it?', answer: at < 0 ? 'Nobody' : CALLS[at], wrong: ['main', 'read', 'Nobody'].filter((x) => x !== (at < 0 ? 'Nobody' : CALLS[at])).slice(0, 2), why: at < 0 ? 'Nobody has a catch.' : 'It goes up to the nearest catch.' })
       for (let i = 2; i > at; i--) {
         G.clear()
-        for (let k = i; k < 3; k++) G.role(k, 0, 'visited')
+        for (let k = i; k < 3; k++) G.role(k, 0, 'dim')
         if (i > 0) G.role(i - 1, 0, 'active')
         t.step('up', i > 0 ? `No catch in ${CALLS[i]}: it ends at once. On to ${CALLS[i - 1]}.` : 'None in main either. The program ends with a stack trace.')
       }
       if (at >= 0) {
         G.clear()
-        for (let k = at + 1; k < 3; k++) G.role(k, 0, 'visited')
+        for (let k = at + 1; k < 3; k++) G.role(k, 0, 'dim')
         G.role(at, 1, 'found')
         t.step('catch', `${CALLS[at]} catches it. From here, all goes on as usual.`)
       }
@@ -124,7 +124,7 @@ export const lastly: Algorithm = {
   id: 'pl-java-ex-finally',
   title: 'finally always gets its turn',
   blurb: 'Whichever way you leave try, you have to pass through finally.',
-  legend: { active: 'runs now', removed: 'thrown here', visited: 'skipped' },
+  legend: { active: 'runs now', removed: 'thrown here', dim: 'skipped' },
   inputs: [{ name: 's', label: 'work()', type: 'string', default: 'throws IOException', hint: 'is fine, throws IOException, or throws another' }],
   random: () => ({ s: ['is fine', 'throws IOException', 'throws another'][rint(0, 2)] }),
   code: {},
@@ -133,18 +133,18 @@ export const lastly: Algorithm = {
     const how = /io/i.test(s) ? 'caught' : /other/i.test(s) ? 'lost' : 'fine'
     return trace((t) => {
       const G = t.grid('g', [['work()', ''], ['catch', ''], ['finally', ''], ['next()', '']])
-      const put = (r: number, v: string, role: 'active' | 'removed' | 'visited' = 'active') => {
-        G.keep('visited').set(r, 1, v)
+      const put = (r: number, v: string, role: 'active' | 'removed' | 'dim' = 'active') => {
+        G.keep('dim').set(r, 1, v)
         G.role(r, 1, role)
       }
       put(0, how === 'fine' ? 'runs' : 'throws', how === 'fine' ? 'active' : 'removed')
       t.step('work', how === 'fine' ? 'work() ends well.' : how === 'caught' ? 'work() throws an IOException.' : 'work() throws, but not an IOException.')
-      put(1, how === 'caught' ? 'runs' : 'skipped', how === 'caught' ? 'active' : 'visited')
+      put(1, how === 'caught' ? 'runs' : 'skipped', how === 'caught' ? 'active' : 'dim')
       t.step('catch', how === 'caught' ? 'It fits: the catch runs.' : how === 'fine' ? 'Nothing to catch.' : 'It does not fit.')
       t.ask({ q: how === 'lost' ? 'Does finally run now?' : 'Will next() run in the end?', answer: 'Yes', wrong: ['No'], why: how === 'lost' ? 'finally runs, caught or not.' : 'After finally, all goes on as usual.' })
       put(2, 'runs')
       t.step('finally', 'finally runs.')
-      put(3, how === 'lost' ? 'skipped' : 'runs', how === 'lost' ? 'visited' : 'active')
+      put(3, how === 'lost' ? 'skipped' : 'runs', how === 'lost' ? 'dim' : 'active')
       t.step('next', how === 'lost' ? 'The exception is still on its way up. next() never runs.' : 'And on it goes.')
     })
   },

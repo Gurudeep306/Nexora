@@ -150,7 +150,7 @@ export const marks: Algorithm = {
       if (dead.length) {
         for (const x of dead) {
           for (const [a, b] of e) if (a === x || b === x) G.removeEdge(a, b)
-          G.role(x, 'visited')
+          G.role(x, 'dim')
           G.note(x, 'free')
         }
         t.step('sweep', `Sweep: ${dead.join(' and ')} ${dead.length > 1 ? 'were' : 'was'} never reached. The memory is free again.`)
