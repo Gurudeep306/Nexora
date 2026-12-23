@@ -73,19 +73,24 @@ function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; ban
 }
 
 /** A lesson figure: the animation on a figure spread, numbered, with its caption. */
-function Figure({ b, syncTo }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null }) {
+function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null; bank?: Map<string, Question> }) {
   const algo = getAlgorithm(b.algo)
   const t = useTopicPack()
   const answered = useAnswered()
   const own = t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
   if (!algo) return <p className="text-state-error">Missing animation: {b.algo}</p>
+  // Pause and predict: each question stops the animation; a right answer plays on.
+  const ask = b.ask
+    ?.map((a) => ({ a, q: bank.get(a.q) }))
+    .filter((x): x is { a: (typeof x)['a']; q: Question } => !!x.q)
+    .map(({ a, q }) => ({ at: a.at, nth: a.nth, render: (resume: () => void) => <LocalQuestion q={q} titleAs="h4" onResult={(ok) => ok && resume()} /> }))
   return (
     <figure className="nr-figure">
       <figcaption className="nr-figure-label">
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} own={own} onAnswer={own && ((ok) => answered('ask', b.algo, ok))} />}
+      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={own && ((ok) => answered('ask', b.algo, ok))} />}
       {b.caption && <p className="nr-figure-caption"><Inline text={b.caption} /></p>}
     </figure>
   )
@@ -134,13 +139,52 @@ function PlBlock({ b, bank }: { b: ComponentProps<typeof PlBlockView>['b']; bank
   )
 }
 
+/** The closed "Go deeper" fold. A languages lesson draws it with the course's own blocks. */
+function Deeper({ b, bank }: { b: Extract<Block, { t: 'deeper' }>; bank: Map<string, Question> }) {
+  if (useTopicPack()) return <PlBlock b={b} bank={bank} />
+  return (
+    <details className="nr-deeper">
+      <summary>
+        <span className="nx-aside-label">Go deeper</span>
+        <span className="nr-deeper-title">{b.title}</span>
+        <ChevronRight className="nr-deeper-chev" aria-hidden="true" />
+      </summary>
+      <div className="nr-deeper-body">
+        {b.blocks.map((x, i) => (
+          <LessonBlock key={i} b={x} bank={bank} />
+        ))}
+      </div>
+    </details>
+  )
+}
+
 /** Renders one lesson block. */
 export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question> }) {
   switch (b.t) {
     case 'md':
       return <Markdown md={b.md} />
     case 'viz':
-      return <Figure b={b} />
+      return <Figure b={b} bank={bank} />
+    case 'idea':
+      return (
+        <section className="nr-idea" aria-label="Key idea">
+          <span className="nx-aside-label">Key idea</span>
+          <p className="nr-idea-main">
+            <Inline text={b.md} />
+          </p>
+          {b.points && b.points.length > 0 && (
+            <ul className="nr-idea-points">
+              {b.points.map((p, i) => (
+                <li key={i}>
+                  <Inline text={p} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )
+    case 'deeper':
+      return <Deeper b={b} bank={bank} />
     case 'stage':
       return (
         <figure className="m-0 space-y-2" data-wide>
@@ -251,7 +295,6 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
     case 'arrange':
     case 'make':
     case 'door':
-    case 'deeper':
       return <PlBlock b={b} bank={bank} />
     case 'readmore':
       return (

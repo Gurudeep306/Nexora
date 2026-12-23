@@ -83,7 +83,7 @@ add('ll-c-reverse', 'Reverse the list', _Q2_T, 'reversal', 800,
     ["5\n1 2 3 4 5\n", "2\n2 1\n", "0\n\n"],
     ["1\n42\n", "6\n-1 -1 0 0 1 1\n"],
     lambda: _q2_list_input(_q2_r.randint(0, 40), [_q2_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6,
-    large=lambda: _q2_list_input(20000, [_q2_r.randint(0, 99) for _ in range(20000)]))
+    large=lambda: _q2_list_input(20000, [_q2_r.randint(0, 99) for _ in range(20000)]), viz='ll-reverse-iter')
 
 
 def _q2_sol_reverse_between(s):
@@ -129,7 +129,7 @@ add('ll-c-reverse-between', 'Reverse positions m to n', _Q2_T, 'reversal', 1200,
     ["3 1 2\n3 5 7\n", "3 2 3\n3 5 7\n", "4 2 2\n1 2 3 4\n"],
     lambda: (lambda n: (lambda m: (lambda nn: _q2_list_input(n, [_q2_r.randint(-10**6, 10**6) for _ in range(n)], f"{m} {nn}"))(
         _q2_r.randint(m, n)))(_q2_r.randint(1, n)))(_q2_r.randint(1, 40)), n_rand=6,
-    large=lambda: _q2_list_input(20000, [_q2_r.randint(0, 9) for _ in range(20000)], f"5000 15000"))
+    large=lambda: _q2_list_input(20000, [_q2_r.randint(0, 9) for _ in range(20000)], f"5000 15000"), viz='ll-reverse-range')
 
 
 def _q2_sol_reverse_kgroup(s):
@@ -187,7 +187,7 @@ add('ll-c-reverse-kgroup', 'Reverse in k-groups', _Q2_T, 'reversal', 1700,
     ["1 1\n9\n", "6 6\n1 2 3 4 5 6\n", "7 7\n1 2 3 4 5 6 7\n"],
     lambda: (lambda n, k: _q2_list_input(n, [_q2_r.randint(-10**6, 10**6) for _ in range(n)], k))(
         _q2_r.randint(1, 40), _q2_r.randint(1, 8)), n_rand=6,
-    large=lambda: _q2_list_input(20000, [_q2_r.randint(0, 9) for _ in range(20000)], 3))
+    large=lambda: _q2_list_input(20000, [_q2_r.randint(0, 9) for _ in range(20000)], 3), viz='ll-reverse-k-group')
 
 
 # ═══════════════════════════ fast/slow ═══════════════════════════
@@ -212,7 +212,7 @@ add('ll-c-middle', 'The middle, one pass', _Q2_T, 'fast-slow-pointers', 800,
     _q2_sol_middle,
     ["5\n1 2 3 4 5\n", "6\n1 2 3 4 5 6\n", "1\n42\n"],
     ["2\n7 8\n", "4\n-1 0 0 1\n"],
-    lambda: _q2_list_input(_q2_r.randint(1, 40), [_q2_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6)
+    lambda: _q2_list_input(_q2_r.randint(1, 40), [_q2_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6, viz='ll-middle')
 
 
 def _q2_sol_nth_from_end(s):
@@ -235,7 +235,7 @@ add('ll-c-nth-from-end', 'nth from the end, one pass', _Q2_T, 'fast-slow-pointer
     ["5 2\n1 2 3 4 5\n", "1 1\n7\n", "6 6\n4 5 6 7 8 9\n"],
     ["3 3\n1 2 3\n", "3 1\n1 2 3\n"],
     lambda: (lambda L: _q2_list_input(L, [_q2_r.randint(-10**6, 10**6) for _ in range(L)], _q2_r.randint(1, L)))(
-        _q2_r.randint(1, 40)), n_rand=6)
+        _q2_r.randint(1, 40)), n_rand=6, viz='ll-nth-from-end')
 
 
 def _q2_sol_remove_nth(s):
@@ -274,7 +274,7 @@ add('ll-c-remove-nth', 'Delete nth from the end, one pass', _Q2_T, 'fast-slow-po
     ["5 2\n1 2 3 4 5\n", "1 1\n7\n", "5 5\n1 2 3 4 5\n"],
     ["2 1\n1 2\n", "2 2\n1 2\n", "3 3\n9 9 9\n"],
     lambda: (lambda L: _q2_list_input(L, [_q2_r.randint(-10**6, 10**6) for _ in range(L)], _q2_r.randint(1, L)))(
-        _q2_r.randint(1, 40)), n_rand=6)
+        _q2_r.randint(1, 40)), n_rand=6, viz='ll-nth-from-end')
 
 
 # ═══════════════════════════ cycles ═══════════════════════════
@@ -363,7 +363,7 @@ add('ll-c-cycle-entrance', 'Where does the cycle start?', _Q2_T, 'cycle-detectio
     ["4 1\n3 2 0 -4\n", "2 0\n1 2\n", "1 -1\n1\n"],
     ["3 -1\n1 2 3\n", "5 4\n1 2 3 4 5\n", "5 0\n1 1 1 1 1\n", "2 -1\n7 7\n"],
     lambda: _q2_gen_cycle(_q2_r.randint(1, 40)), n_rand=7,
-    large=lambda: f"20000 10000\n" + ' '.join(str(_q2_r.randint(0, 9)) for _ in range(20000)) + '\n')
+    large=lambda: f"20000 10000\n" + ' '.join(str(_q2_r.randint(0, 9)) for _ in range(20000)) + '\n', viz='ll-cycle-start')
 
 
 def _q2_sol_cycle_length(s):
@@ -398,7 +398,7 @@ add('ll-c-cycle-length', 'How long is the cycle?', _Q2_T, 'cycle-detection', 120
     _q2_sol_cycle_length,
     ["4 1\n3 2 0 -4\n", "2 0\n1 2\n", "1 -1\n1\n"],
     ["5 0\n1 2 3 4 5\n", "5 4\n1 2 3 4 5\n", "3 -1\n1 2 3\n"],
-    lambda: _q2_gen_cycle(_q2_r.randint(1, 40)), n_rand=7)
+    lambda: _q2_gen_cycle(_q2_r.randint(1, 40)), n_rand=7, viz='ll-floyd')
 
 
 def _q2_sol_happy(s):
@@ -448,7 +448,7 @@ add('ll-c-happy-number', 'The cycle you cannot see', _Q2_T, 'cycle-detection', 1
     _q2_sol_happy,
     ["3\n19\n2\n7\n"],
     ["4\n1\n4\n10\n999999999\n"],
-    lambda: f"{_q2_r.randint(1, 20)}\n" + '\n'.join(str(_q2_r.randint(1, 10**9)) for _ in range(20)) + '\n', n_rand=5)
+    lambda: f"{_q2_r.randint(1, 20)}\n" + '\n'.join(str(_q2_r.randint(1, 10**9)) for _ in range(20)) + '\n', n_rand=5, viz='ll-happy')
 
 
 # ═══════════════════════════ palindrome & halves ═══════════════════════════
@@ -471,7 +471,7 @@ add('ll-c-palindrome', 'Is it a palindrome? (restore after)', _Q2_T, 'palindrome
     _q2_sol_palindrome,
     ["5\n1 2 3 2 1\n", "4\n1 2 2 1\n", "3\n1 2 3\n"],
     ["0\n\n", "1\n5\n", "2\n1 2\n", "6\n1 2 9 8 2 1\n"],
-    lambda: _q2_list_input(_q2_r.randint(0, 40), [_q2_r.randint(0, 3) for _ in range(40)]), n_rand=7)
+    lambda: _q2_list_input(_q2_r.randint(0, 40), [_q2_r.randint(0, 3) for _ in range(40)]), n_rand=7, viz='ll-palindrome')
 
 
 def _q2_sol_split_halves(s):
@@ -492,4 +492,4 @@ add('ll-c-split-halves', 'Cut the list in half', _Q2_T, 'palindrome-halves', 800
     _q2_sol_split_halves,
     ["5\n1 2 3 4 5\n", "6\n1 2 3 4 5 6\n", "1\n9\n"],
     ["2\n1 2\n", "3\n1 2 3\n"],
-    lambda: _q2_list_input(_q2_r.randint(1, 40), [_q2_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6)
+    lambda: _q2_list_input(_q2_r.randint(1, 40), [_q2_r.randint(-10**6, 10**6) for _ in range(40)]), n_rand=6, viz='ll-middle')

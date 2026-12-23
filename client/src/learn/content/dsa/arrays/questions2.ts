@@ -6,7 +6,7 @@ const T = 'arrays'
 export const questions2: Question[] = [
   // ── Memory and cache
   {
-    id: 'arr-q-stack-overflow', topic: T, page: 'memory-and-cache', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-stack-overflow', topic: T, page: 'what-is-an-array', kind: 'mcq', difficulty: 'medium',
     title: 'The crash before main does anything',
     prompt: 'A C++ solution declares `int dp[3000][3000];` **inside** `main` and crashes immediately with a segmentation fault, before any output. Why?',
     options: [
@@ -19,28 +19,28 @@ export const questions2: Question[] = [
     explain: '3000 × 3000 × 4 bytes ≈ 36 MB of automatic (stack) storage overflows the stack. Declare it globally, make it static, or use a vector. Uninitialised values do not crash by themselves, and there is no 65 536 limit.',
   },
   {
-    id: 'arr-q-cache-line-ints', topic: T, page: 'memory-and-cache', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-cache-line-ints', topic: T, page: 'what-is-an-array', kind: 'numeric', difficulty: 'easy',
     title: 'One cache line',
     prompt: 'A cache line is 64 bytes. How many 8-byte `double` values arrive with a single line fetch?',
     answer: 8,
     explain: '64 / 8 = 8. That is why a sequential scan of doubles misses roughly once every 8 elements (once every 16 for 4-byte ints).',
   },
   {
-    id: 'arr-q-row-misses', topic: T, page: 'memory-and-cache', kind: 'numeric', difficulty: 'medium',
+    id: 'arr-q-row-misses', topic: T, page: 'what-is-an-array', kind: 'numeric', difficulty: 'medium',
     title: 'Misses in row order',
     prompt: 'A row-major 8 × 32 matrix of 4-byte ints starts at the beginning of a cache line. Lines are 64 bytes. Summing it in **row order** with a cold cache, how many cache misses occur?',
     answer: 16,
     explain: 'A line holds 16 ints. The matrix has 256 ints in 256 / 16 = 16 consecutive lines, and row order touches each line once, in sequence: 16 misses.',
   },
   {
-    id: 'arr-q-col-misses', topic: T, page: 'memory-and-cache', kind: 'numeric', difficulty: 'hard',
+    id: 'arr-q-col-misses', topic: T, page: 'what-is-an-array', kind: 'numeric', difficulty: 'hard',
     title: 'Misses in column order',
     prompt: 'Same 8 × 32 int matrix and 64-byte lines, but the cache holds only **4 lines** (least-recently-used eviction). Summing in **column order** (r is the inner loop), how many misses occur?',
     answer: 256,
     explain: 'Each column touches 8 rows, which live in 8 different lines. Only 4 fit, so by the time the next column revisits row 0’s line, it has been evicted (LRU cycles through 8 lines with 4 slots). Every one of the 256 accesses misses — 16× the row-order count.',
   },
   {
-    id: 'arr-q-boxed', topic: T, page: 'memory-and-cache', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-boxed', topic: T, page: 'what-is-an-array', kind: 'mcq', difficulty: 'medium',
     title: 'int[] vs ArrayList<Integer>',
     prompt: 'Summing ten million numbers in Java is several times faster with `int[]` than with `ArrayList<Integer>`. What is the main reason?',
     options: [
@@ -53,7 +53,7 @@ export const questions2: Question[] = [
     explain: 'ArrayList.get is O(1), but each element is a pointer to a boxed Integer elsewhere on the heap — poor locality plus unboxing. Java arrays always live on the heap, so "stack" is wrong.',
   },
   {
-    id: 'arr-q-static-meaning', topic: T, page: 'memory-and-cache', kind: 'multi', difficulty: 'easy',
+    id: 'arr-q-static-meaning', topic: T, page: 'what-is-an-array', kind: 'multi', difficulty: 'easy',
     title: 'Fixed size once created',
     prompt: 'Which of these have a capacity that is **fixed once created** (they cannot grow in place)? Select all.',
     options: ['Java `int[]`', 'C++ `std::vector<int>`', 'Python `list`', 'JavaScript `Int32Array`', 'C++ `std::array<int, 8>`'],
@@ -61,7 +61,7 @@ export const questions2: Question[] = [
     explain: 'Java arrays, typed arrays and std::array are fixed-size. vector and list are dynamic arrays that reallocate as they grow.',
   },
   {
-    id: 'arr-q-soa', topic: T, page: 'memory-and-cache', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-soa', topic: T, page: 'what-is-an-array', kind: 'mcq', difficulty: 'medium',
     title: 'Struct of arrays',
     prompt: 'A simulation stores 1 000 000 particles as an array of `{x, y, z, vx, vy, vz, mass, id}` (8 fields). A hot loop reads only `x`. Rewriting storage as eight separate arrays (one per field) speeds the loop up mainly because…',
     options: [
@@ -91,14 +91,14 @@ export const questions2: Question[] = [
 
   // ── Sorted search
   {
-    id: 'arr-q-bs-rounds', topic: T, page: 'sorted-search', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-bs-rounds', topic: T, page: 'searching', kind: 'numeric', difficulty: 'easy',
     title: 'Worst-case rounds',
     prompt: 'Binary search on a sorted array of 1000 elements. At most how many elements does it compare with x (worst case)?',
     answer: 10,
     explain: '⌊log₂ 1000⌋ + 1 = 9 + 1 = 10: the range sizes go 1000, ≤ 500, ≤ 250, …, and it takes 10 halvings to reach 0.',
   },
   {
-    id: 'arr-q-bs-invariant', topic: T, page: 'sorted-search', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-bs-invariant', topic: T, page: 'searching', kind: 'mcq', difficulty: 'medium',
     title: 'The invariant',
     prompt: 'Which statement is the loop invariant that proves binary search correct?',
     options: [
@@ -111,14 +111,14 @@ export const questions2: Question[] = [
     explain: 'We only discard indices proven unable to hold x, so x (if present) is always inside [lo, hi]. When the range is empty, x is absent. The first option fails whenever x is absent or outside the array’s range.',
   },
   {
-    id: 'arr-q-bs-trace', topic: T, page: 'sorted-search', kind: 'array', difficulty: 'medium',
+    id: 'arr-q-bs-trace', topic: T, page: 'searching', kind: 'array', difficulty: 'medium',
     title: 'Which middles?',
     prompt: 'Binary search (closed range, `mid = (lo + hi) // 2`) looks for **10** in `[1, 4, 7, 10, 13, 16, 19, 22, 25]`. List the **indices** of mid in the order they are examined.',
     answer: [4, 1, 2, 3],
     explain: 'lo=0,hi=8 → mid 4 (13 > 10) → hi=3. mid 1 (4 < 10) → lo=2. mid 2 (7 < 10) → lo=3. mid 3 (10) → found.',
   },
   {
-    id: 'arr-q-bs-overflow', topic: T, page: 'sorted-search', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-bs-overflow', topic: T, page: 'searching', kind: 'mcq', difficulty: 'medium',
     title: 'A famous bug',
     prompt: 'In Java with `int lo, hi` both around 1.5 × 10⁹, which computation of the midpoint is correct?',
     options: ['(lo + hi) / 2', 'lo + (hi - lo) / 2', '(lo + hi) % 2', 'hi / 2 + lo'],
@@ -126,7 +126,7 @@ export const questions2: Question[] = [
     explain: 'lo + hi overflows past 2³¹ − 1 and becomes negative. lo + (hi − lo)/2 never exceeds hi. ((lo + hi) >>> 1 also works in Java and JS.) hi/2 + lo is simply the wrong point.',
   },
   {
-    id: 'arr-q-bs-infinite', topic: T, page: 'sorted-search', kind: 'mcq', difficulty: 'hard',
+    id: 'arr-q-bs-infinite', topic: T, page: 'searching', kind: 'mcq', difficulty: 'hard',
     title: 'Stuck forever',
     prompt: 'A variant uses `while (lo < hi) { mid = (lo + hi) / 2; if (a[mid] < x) lo = mid; else hi = mid; }`. On which situation does it loop forever?',
     options: ['When x is smaller than every element', 'When hi = lo + 1 and a[lo] < x', 'When the array has one element', 'Never'],
@@ -134,7 +134,7 @@ export const questions2: Question[] = [
     explain: 'With hi = lo + 1, mid = lo. If a[lo] < x, it sets lo = mid = lo — no progress, forever. The fix is lo = mid + 1 (mid is already known to be too small).',
   },
   {
-    id: 'arr-q-sort-then-search', topic: T, page: 'sorted-search', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-sort-then-search', topic: T, page: 'searching', kind: 'mcq', difficulty: 'medium',
     title: 'Sort first?',
     prompt: 'An unsorted array has n = 10⁶ values. You must answer q = 10⁵ "is x present?" queries, and you need no ordering information. Which is the best plan?',
     options: [
@@ -147,7 +147,7 @@ export const questions2: Question[] = [
     explain: 'n·q = 10¹¹ is hopeless. Sorting once (~2·10⁷ steps) plus 10⁵ × 20 comparisons is tiny; a hash set is also fine. Binary search on unsorted data gives wrong answers.',
   },
   {
-    id: 'arr-q-early-exit', topic: T, page: 'sorted-search', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-early-exit', topic: T, page: 'searching', kind: 'numeric', difficulty: 'easy',
     title: 'Early exit',
     prompt: 'The early-exit linear search scans `[1, 3, 5, 7, 9, 11, 13]` for **10**, stopping at the first element greater than 10. How many elements does it look at, including the one that stops it?',
     answer: 6,
@@ -156,28 +156,28 @@ export const questions2: Question[] = [
 
   // ── Amortized analysis
   {
-    id: 'arr-q-am-total', topic: T, page: 'amortized-analysis', kind: 'numeric', difficulty: 'medium',
+    id: 'arr-q-am-total', topic: T, page: 'dynamic-arrays', kind: 'numeric', difficulty: 'medium',
     title: 'Exact total cost',
     prompt: 'A dynamic array starts with capacity 1 and doubles when full. A write costs 1 and each element copied during a resize costs 1. What is the total cost of **9** pushes?',
     answer: 24,
     explain: 'Resizes happen on the pushes that find size 1, 2, 4, 8: copies 1 + 2 + 4 + 8 = 15. Writes: 9. Total 24 — under the 3n = 27 bound.',
   },
   {
-    id: 'arr-q-am-potential', topic: T, page: 'amortized-analysis', kind: 'numeric', difficulty: 'easy',
+    id: 'arr-q-am-potential', topic: T, page: 'dynamic-arrays', kind: 'numeric', difficulty: 'easy',
     title: 'Evaluate the potential',
     prompt: 'With Φ = 2·size − cap, what is Φ for a dynamic array holding 6 elements with capacity 8?',
     answer: 4,
     explain: '2·6 − 8 = 4. Two more pushes raise it to 8 = cap, which is exactly what the next resize (copying 8 elements) will spend.',
   },
   {
-    id: 'arr-q-am-resize-cost', topic: T, page: 'amortized-analysis', kind: 'numeric', difficulty: 'medium',
+    id: 'arr-q-am-resize-cost', topic: T, page: 'dynamic-arrays', kind: 'numeric', difficulty: 'medium',
     title: 'One expensive push',
     prompt: 'The array holds 16 elements in capacity 16. What is the **actual** cost of the next push (copies + the write)?',
     answer: 17,
     explain: '16 copies into the new 32-slot buffer plus 1 write. Its amortized cost is still 3: Φ drops from 16 to 2, and 17 + (2 − 16) = 3.',
   },
   {
-    id: 'arr-q-am-factor', topic: T, page: 'amortized-analysis', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-am-factor', topic: T, page: 'dynamic-arrays', kind: 'mcq', difficulty: 'medium',
     title: 'Growth factor 1.5',
     prompt: 'A dynamic array grows by a factor 1.5 instead of 2. Roughly how many element copies per push does it do in the long run?',
     options: ['About 1.5', 'About 2', 'About 3', 'About log n'],
@@ -185,7 +185,7 @@ export const questions2: Question[] = [
     explain: 'Copies form the geometric series n(1 + 1/α + 1/α² + …) = n·α/(α − 1) = n·1.5/0.5 = 3n. Still O(1) per push, in exchange for wasting at most a third of the buffer instead of half.',
   },
   {
-    id: 'arr-q-am-additive', topic: T, page: 'amortized-analysis', kind: 'mcq', difficulty: 'medium',
+    id: 'arr-q-am-additive', topic: T, page: 'dynamic-arrays', kind: 'mcq', difficulty: 'medium',
     title: 'Grow by 1000 each time',
     prompt: 'A buffer grows by a constant 1000 slots whenever it is full. What is the total cost of n pushes?',
     options: ['Θ(n)', 'Θ(n log n)', 'Θ(n²)', 'Θ(n / 1000)'],
@@ -193,7 +193,7 @@ export const questions2: Question[] = [
     explain: 'Resizes at 1000, 2000, 3000, … copy 1000 + 2000 + … ≈ n²/2000 elements: Θ(n²). The constant 1000 only shrinks the constant factor.',
   },
   {
-    id: 'arr-q-am-thrash', topic: T, page: 'amortized-analysis', kind: 'mcq', difficulty: 'hard',
+    id: 'arr-q-am-thrash', topic: T, page: 'dynamic-arrays', kind: 'mcq', difficulty: 'hard',
     title: 'Why not shrink at half?',
     prompt: 'A dynamic array doubles when full and halves when it becomes half full. Starting from size = capacity = n, what does the sequence push, pop, push, pop, … cost?',
     options: ['O(1) per operation', 'O(log n) per operation', 'Θ(n) per operation — every operation resizes', 'It cannot happen: halving never triggers'],
@@ -201,14 +201,14 @@ export const questions2: Question[] = [
     explain: 'push: full → double to 2n, copy n. pop: size n = half of 2n → halve, copy n. Now full again; repeat. Every operation copies n elements. Shrinking at a quarter fixes it.',
   },
   {
-    id: 'arr-q-am-quarter', topic: T, page: 'amortized-analysis', kind: 'numeric', difficulty: 'medium',
+    id: 'arr-q-am-quarter', topic: T, page: 'dynamic-arrays', kind: 'numeric', difficulty: 'medium',
     title: 'Distance to the next shrink',
     prompt: 'With the quarter rule (halve when size ≤ cap/4), an array has just resized to capacity 64 and holds 32 elements. How many consecutive pops are needed until a pop triggers a shrink (count that pop)?',
     answer: 16,
     explain: 'A shrink happens when size ≤ 64/4 = 16. Going from 32 to 16 takes 16 pops; the 16th triggers it. A grow would need 32 pushes. Either way at least cap/4 cheap operations come first.',
   },
   {
-    id: 'arr-q-am-vs-avg', topic: T, page: 'amortized-analysis', kind: 'multi', difficulty: 'hard',
+    id: 'arr-q-am-vs-avg', topic: T, page: 'dynamic-arrays', kind: 'multi', difficulty: 'hard',
     title: 'What "O(1) amortized" promises',
     prompt: 'push_back is O(1) amortized. Which statements are true? Select all.',
     options: [
