@@ -14,9 +14,9 @@ gcc main.c -o hello   # @compile,emit
 #include <stdio.h>
 
 int main(void) {   // @start
-    printf("NexoraGuru Express\n");   // @s1
-    printf("From: Pune\n");   // @s2
-    printf("To: Mumbai\n");   // @s3
+    printf("Train 12\n");   // @s1
+    printf("Pune\n");   // @s2
+    printf("Goa\n");   // @s3
     return 0;
 }   // @end
 `,
@@ -31,14 +31,9 @@ int main(void) {   // @start
 }
 `,
     'pl-skip-comments': prog`
-#include <stdio.h>
-
-int main(void) {   // @start
-    printf("Pune\n");   // @s1
-    // printf("Lonavala\n"); @s2
-    printf("Mumbai\n");  // last stop @s3,note
-    return 0;
-}
+printf("Pune\n");   // @start,s1
+// printf("Agra\n"); @s2
+printf("Goa\n");  // end @s3,note
 `,
     'pl-three-gates': prog`
 printf("Hello\n);   // @quote
@@ -219,6 +214,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
       kind: 'compile',
       shows: 'main.c: In function ‘main’:\nmain.c:5:5: warning: implicit declaration of function ‘prinft’; did you mean ‘printf’? [-Wimplicit-function-declaration]\n    5 |     prinft("end\\n");\n      |     ^~~~~~\n      |     printf\nld: in function `main\':\nmain.c:(.text+0x2b): undefined reference to `prinft\'',
       match: 'prinft',
@@ -243,6 +239,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'main.c:4:12: error: missing terminating " character\n    4 |     printf("From: Pune\\n);\n      |            ^~~~~~~~~~~~~~~',
       match: 'missing terminating',
@@ -266,6 +263,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'main.c:4:23: error: expected ‘)’ before ‘go’\n    4 |     printf("She said "go"\\n");\n      |           ~           ^~\n      |                       )',
       match: 'expected',
@@ -290,6 +288,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'main.c:4:21: error: expected ‘;’ before ‘printf’\n    4 |     printf("Pune\\n")\n      |                     ^\n      |                     ;\n    5 |     printf("Mumbai\\n");\n      |     ~~~~~~',
       match: 'expected',
@@ -315,6 +314,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
       kind: 'compile',
       shows: 'main.c:5:20: error: ‘totl’ undeclared (first use in this function); did you mean ‘total’?\n    5 |     printf("%d\\n", totl);\n      |                    ^~~~\n      |                    total',
       match: 'totl',
@@ -356,7 +356,8 @@ int main(void) {
     },
   },
   makes: {
-    'two-lines': { starter: prog`
+    'two-lines': {
+      starter: prog`
 #include <stdio.h>
 
 int main(void) {
@@ -364,16 +365,22 @@ int main(void) {
     // your code here
     return 0;
 }
-` },
-    board: { starter: prog`
+`,
+      idiom: 'One `printf` for each line of output, each ending in `\\n`.',
+    },
+    board: {
+      starter: prog`
 #include <stdio.h>
 
 int main(void) {
     // your code here
     return 0;
 }
-` },
-    'marks-table': { starter: prog`
+`,
+      idiom: 'Several texts next to each other in one `printf` are joined, so a whole board can be one call.',
+    },
+    'marks-table': {
+      starter: prog`
 #include <stdio.h>
 
 int main(void) {
@@ -381,8 +388,11 @@ int main(void) {
     // your code here
     return 0;
 }
-` },
-    quiet: { starter: prog`
+`,
+      idiom: 'Programmers write `\\t` and never a real tab in a text: nobody can see a real one.',
+    },
+    quiet: {
+      starter: prog`
 #include <stdio.h>
 
 int main(void) {
@@ -391,21 +401,30 @@ int main(void) {
     printf("Goodbye\n");
     return 0;
 }
-` },
-    'fix-change': { starter: prog`
+`,
+      idiom: 'Switch a line off while you test. Before you share the program, delete it.',
+    },
+    'fix-change': {
+      starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    printf("Change: %d\n", 100 - 30 + 20);
+    // This part reads paid, first and second.
+    int paid, first, second;
+    scanf("%d %d %d", &paid, &first, &second);
+
+    printf("Change: %d\n", paid - first + second);
     return 0;
 }
-` },
+`,
+      idiom: '`paid - first - second` is right too. Choose the one that reads like your thought.',
+    },
   },
   questions: {
     'pf-runs-when': { answer: 0, explain: 'Every name is checked before the program starts, whether or not its line would run.' },
     'pf-anat-main': { answer: 0, explain: 'The program starts at main, wherever main is in the file.' },
     'pf-print-end': { code: 'printf("A");\nprintf("B\\n");\nprintf("C\\n");' },
-    'pf-layout-inside': { code: 'printf("5 // 2\\n");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
+    'pf-layout-inside': { code: 'printf("5 // 2\\n");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], answer: 0, miss: ['', 'Nothing is cut off: the mark is inside the quotes.', 'Nothing is worked out: it is a text.', 'Any character may stand between quotes, this mark too.'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
     'pf-err-line': { code: 'main.c:17:9: error: expected ‘;’' },
   },
 }

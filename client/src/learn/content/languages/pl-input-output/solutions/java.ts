@@ -38,11 +38,19 @@ public class Main {
 }
 `,
   column: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.printf("%5d%n", 5);
-        System.out.printf("%5d%n", 50);
-        System.out.printf("%5d%n", 500);
+        // This part reads a, b and c.
+        Scanner in = new Scanner(System.in);
+        int a = in.nextInt();
+        int b = in.nextInt();
+        int c = in.nextInt();
+
+        System.out.printf("%5d%n", a);
+        System.out.printf("%5d%n", b);
+        System.out.printf("%5d%n", c);
     }
 }
 `,
@@ -55,11 +63,11 @@ import java.util.StringTokenizer;
 public class Main {
     public static void main(String[] args) throws java.io.IOException {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
-        PrintWriter out = new PrintWriter(System.out);
         StringTokenizer st = new StringTokenizer(in.readLine());
         long a = Long.parseLong(st.nextToken());
         long b = Long.parseLong(st.nextToken());
         long c = Long.parseLong(st.nextToken());
+        PrintWriter out = new PrintWriter(System.out);
         out.println(a + b + c);
         out.flush();
     }

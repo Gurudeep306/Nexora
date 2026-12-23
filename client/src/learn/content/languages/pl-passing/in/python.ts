@@ -6,10 +6,10 @@ const pack: LangPack = {
   animations: {
     'pl-pass-copy': prog`
 def grow(n):
-    n = n + add                  # @change
+    n = n + {=add}               # @change
     return n                     # @give
 
-x = start                        # @start
+x = {=x}                         # @start
 grow(x)                          # @call1,ret1
 x = grow(x)                      # @call2,ret2`,
     'pl-pass-swap': prog`
@@ -225,6 +225,7 @@ half_off(price)
 print("to pay:", price)
 `,
       kind: 'wrong',
+      line: [2, 7],
       shows: 'sale: 40\nto pay: 80\n',
       why: 'half_off changed its own price. The two only share a name.',
       fix: prog`
@@ -250,6 +251,7 @@ swap(a, b)
 print("outside:", a, b)
 `,
       kind: 'wrong',
+      line: [1, 7],
       shows: 'inside: 2 1\noutside: 1 2\n',
       why: 'swap changed its own two names. The caller\'s names still lead to the old numbers.',
       fix: prog`
@@ -263,7 +265,7 @@ print("outside:", a, b)
 `,
       out: 'outside: 2 1\n',
     },
-    sharing: {
+    double: {
       code: prog`
 def double_sum(xs):
     for i in range(len(xs)):
@@ -276,6 +278,7 @@ print("double:", double_sum(prices))
 print("first price:", prices[0])
 `,
       kind: 'wrong',
+      line: 3,
       shows: 'double: 60\nfirst price: 20\n',
       why: 'Working out the sum also doubled the caller\'s prices.',
       fix: prog`
@@ -300,6 +303,7 @@ nums = (3, 1, 2)              # a tuple
 print(first(nums))
 `,
       kind: 'runtime',
+      line: 2,
       shows: "TypeError: 'tuple' object does not support item assignment",
       match: 'does not support item assignment',
       why: 'A tuple cannot change. It guards the caller, but only when the line runs.',
@@ -313,13 +317,14 @@ print(first(nums))
 `,
       out: '3\n',
     },
-    strings: {
+    upper: {
       code: prog`
 word = "hi"
 word.upper()
 print(word)
 `,
       kind: 'wrong',
+      line: 2,
       shows: 'hi\n',
       why: 'upper makes a new text and hands it back. Nobody stored it.',
       fix: prog`
@@ -368,6 +373,7 @@ grow(x)
 grow(x)
 print(x)
 `,
+      idiom: 'A loop does it: `for _ in range(3): x = grow(x)`.',
     },
     swap: {
       starter: prog`
@@ -381,6 +387,7 @@ a, b = map(int, input().split())
 a, b = swapped(a, b)
 print(a, b)
 `,
+      idiom: '`a, b = b, a` needs no function at all.',
     },
     raise: {
       starter: prog`
@@ -394,6 +401,7 @@ xs = [int(word) for word in input().split()]
 raise_all(xs, k)
 print(*xs)
 `,
+      idiom: 'Many would build a new list instead: `[x + k for x in xs]`.',
     },
     middle: {
       starter: prog`
@@ -406,6 +414,7 @@ xs = [int(word) for word in input().split()]
 print(middle(xs))
 print(*xs)
 `,
+      idiom: '`sorted(xs)` makes a new list, `xs.sort()` changes yours. `statistics.median` is ready-made.',
     },
     cheer: {
       starter: prog`
@@ -414,10 +423,11 @@ def shout(s):
 
 
 word, n = input().split()
-for i in range(int(n)):
+for _ in range(int(n)):
     shout(word)
 print(word)
 `,
+      idiom: '`word + "!" * n` adds them all at once.',
     },
   },
   questions: {

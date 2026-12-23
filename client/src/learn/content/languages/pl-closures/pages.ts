@@ -15,7 +15,7 @@ export const values: Page = {
       t: 'lab',
       id: 'values',
       title: 'Two functions in a list',
-      ask: { q: 'The loop takes each function and calls it with 5. What is printed?', options: ['10, then 10', '25, then 10', '10, then 25', 'the two names'], answer: 2, why: 'The first one doubles, the second one squares. They are called in the order of the list.' },
+      ask: { q: 'The loop takes each function and calls it with 5. What is printed?', options: ['10, then 10', '25, then 10', '10, then 25', 'the two names'], answer: 2, miss: ['Only the first one doubles. The second squares.', 'The list says doubled first.', '', 'f is called, so you see what it gives back.'], why: 'The first one doubles, the second one squares. They are called in the order of the list.' },
     },
     { t: 'breakit', id: 'values', title: 'Seven and three', say: 'It should print 10.' },
     {
@@ -70,7 +70,7 @@ export const lambdas: Page = {
       t: 'lab',
       id: 'lambdas',
       title: 'Sorted by what?',
-      ask: { q: 'The small function gives sort the length of a word. What is printed?', options: ['fig pear banana', 'banana fig pear', 'pear fig banana', 'banana pear fig'], answer: 0, why: '3, 4 and 6 letters. sort does the moving; your function says what counts.' },
+      ask: { q: 'The small function gives sort the length of a word. What is printed?', options: ['fig pear banana', 'banana fig pear', 'pear fig banana', 'banana pear fig'], answer: 0, miss: ['', 'The letters are not compared, only the lengths. And short comes first.', 'fig has 3 letters, pear has 4.', 'That would be from long to short.'], why: '3, 4 and 6 letters. sort does the moving; your function says what counts.' },
     },
     { t: 'breakit', id: 'lambdas', title: 'Double four', say: 'It should print 8.' },
     {
@@ -104,7 +104,7 @@ export const lambdas: Page = {
       title: 'When a name is better',
       blocks: [
         { t: 'md', md: 'A name explains. If the function is longer than a line or two, or needed in two places, give it one.' },
-        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'PEP 8 says it outright: don\'t write `f = lambda x: 2 * x`. If it gets a name anyway, `def` is the better way, and error messages then show that name.' }] },
+        { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'PEP 8 says it outright: don\'t write `f = lambda x: 2 * x`. If it gets a name anyway, `def` is the better way, and error messages then show that name. A lambda that only calls another function isn\'t needed either: `key=len` does the same as `key=lambda word: len(word)`.' }] },
         { t: 'only', langs: ['js'], blocks: [{ t: 'md', md: 'To hand back an object from an arrow function, wrap it: `(x) => ({ value: x })`. Without the round brackets, the braces are read as a body.' }] },
         { t: 'only', langs: ['java'], blocks: [{ t: 'md', md: 'If a lambda only calls one method, a method reference is often clearer: `String::length` for `s -> s.length()`.' }] },
         { t: 'only', langs: ['cpp'], blocks: [{ t: 'md', md: 'Behind each lambda the compiler makes a small class of its own, with a call operator. So `auto` is the only way to write its type.' }] },
@@ -128,7 +128,7 @@ export const capture: Page = {
       t: 'lab',
       id: 'capture',
       title: 'Two at once',
-      ask: { q: 'a counts twice, then b counts once. What is printed?', options: ['1, 2, 3', '1, 2, 1', '1, 1, 1', '0, 1, 0'], answer: 1, why: 'Each counter carries a count of its own. b knows nothing of a.' },
+      ask: { q: 'a counts twice, then b counts once. What is printed?', options: ['1, 2, 3', '1, 2, 1', '1, 1, 1', '0, 1, 0'], answer: 1, miss: ['b does not go on where a stopped.', '', 'a remembers its count from one call to the next.', 'The count goes up before it is handed back.'], why: 'Each counter carries a count of its own. b knows nothing of a.' },
     },
     { t: 'breakit', id: 'capture', title: 'Counting to two', say: 'It should print 1, then 2.' },
     { t: 'arrange', id: 'adder', title: 'Add five', goal: 'Make a function that adds 5, then use it on 10. The program should print 15.' },
@@ -186,7 +186,7 @@ export const binding: Page = {
       t: 'lab',
       id: 'binding',
       title: 'Made in a loop',
-      ask: { q: 'Each round makes something that remembers k. They are used after the loop. What is printed?', options: ['2, 2, 2', '3, 3, 3', '0, 0, 0', '0, 1, 2'], answer: 3, why: 'Each one keeps the k of its own round. The next program shows how easily that goes wrong.' },
+      ask: { q: 'Each round makes something that remembers k. They are used after the loop. What is printed?', options: ['2, 2, 2', '3, 3, 3', '0, 0, 0', '0, 1, 2'], answer: 3, miss: ['That happens when all share one k. Here each has its own.', 'That happens when all share one k and look after the loop.', 'k moves on in every round.', ''], why: 'Each one keeps the k of its own round. The next program shows how easily that goes wrong.' },
     },
     { t: 'breakit', id: 'binding', title: 'Three that remember', say: 'It should print 0, 1 and 2.' },
     {
@@ -244,7 +244,7 @@ export const higher: Page = {
       t: 'lab',
       id: 'higher',
       title: 'In one go',
-      ask: { q: 'The list is 1, 2, 3, 4. Even ones, squared, added up: what is printed?', options: ['6', '20', '30', '36'], answer: 1, why: '2 and 4 are kept. 4 + 16 = 20.' },
+      ask: { q: 'The list is 1, 2, 3, 4. Even ones, squared, added up: what is printed?', options: ['6', '20', '30', '36'], answer: 1, miss: ['2 + 4 is 6, but they are squared first.', '', 'That is the sum of all four squares.', 'That is the sum squared. Here each number is squared first.'], why: '2 and 4 are kept. 4 + 16 = 20.' },
     },
     { t: 'breakit', id: 'higher', title: 'Down to one number', say: 'It should print 4.' },
     { t: 'arrange', id: 'pipe', title: 'Odd ones, times ten', goal: 'From 1, 2, 3, 4, keep the odd numbers and print each times ten: 10, then 30.' },

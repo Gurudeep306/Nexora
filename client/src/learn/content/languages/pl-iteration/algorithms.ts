@@ -53,7 +53,7 @@ export const next: Algorithm = {
         t.print(String(x))
         t.step('next', `“Next?” Here is ${x}. ${i + 1 < n ? 'The iterator moves on.' : 'That was the last one.'}`, { x, asked: i + 1 })
       })
-      t.ask({ q: 'Every item is out. How often will it have asked “next?” in the end?', answer: many(n + 1, 'time'), wrong: [many(n, 'time'), many(n + 2, 'time')] })
+      t.ask({ q: 'How often will it have asked “next?” in the end?', answer: String(n + 1), wrong: [String(n), String(n + 2)] })
       A.role(n - 1, 'done')
       t.step('done', `“Next?” Nothing is left: ${NO_MORE[lang]}. The loop ends. ${many(n, 'item')}, ${n + 1} questions.`, { asked: n + 1 })
     })
@@ -89,7 +89,7 @@ export const zip: Algorithm = {
         P.clear()
         if (i === n - 1) {
           const long = Math.max(a.length, b.length)
-          t.ask({ q: `One list has ${a.length}, the other ${b.length}. How many pairs will there be?`, answer: String(n), wrong: long > n ? [String(long), String(n - 1)] : [String(n - 1), String(n * 2)] })
+          t.ask({ q: `One list has ${a.length}, the other ${b.length}. How many pairs?`, answer: String(n), wrong: long > n ? [String(long), String(n - 1)] : [String(n - 1), String(n * 2)] })
         }
         A.role(i, 'compare')
         B.role(i, 'compare')
@@ -137,8 +137,8 @@ export const ride: Algorithm = {
       const filter = (c: number) => {
         rest()
         if (c === n - 1) {
-          const say = ['All the way to the total', 'It stops at the first station', 'It is squared, but not added']
-          t.ask({ q: `${xs[c]} is the last one in. How far does it get?`, answer: say[odd[c] ? 0 : 1], wrong: [say[odd[c] ? 1 : 0], say[2]] })
+          const say = ['The end', 'The filter', 'The square']
+          t.ask({ q: `${xs[c]} comes last. How far does it get?`, answer: say[odd[c] ? 0 : 1], wrong: [say[odd[c] ? 1 : 0], say[2]] })
         }
         if (odd[c]) {
           G.set(1, c, xs[c])
@@ -165,7 +165,7 @@ export const ride: Algorithm = {
         t.step('reduce', `${was} + ${xs[c] ** 2} = ${total}. Many values become one.`, { x: xs[c], total })
       }
       rest()
-      t.step('start', lang === 'js' ? 'Three stations. In JavaScript, each one finishes the whole list first.' : 'Three stations. The numbers go through one by one.', { total })
+      t.step('start', lang === 'js' ? 'Each station does the whole list first.' : 'Three stations, one number at a time.', { total })
       const all = xs.map((_, c) => c)
       if (lang === 'js') {
         all.forEach(filter)
@@ -201,7 +201,7 @@ export const lazy: Algorithm = {
   ],
   random: () => ({ mode: pick(['lazy', 'eager']), limit: String(pick([0, 5, 20, 40, 60])) }),
   code: {},
-  run: (inp) => {
+  run: (inp, lang) => {
     const eager = String(inp.mode ?? '').trim().toLowerCase().startsWith('e')
     const limit = num(inp.limit, 5, 0, 64)
     const xs = Array.from({ length: 8 }, (_, i) => i + 1)
@@ -213,7 +213,9 @@ export const lazy: Algorithm = {
         for (let c = 0; c < 8; c++) for (let r = 0; r < 3; r++) G.role(r, c, r === 0 ? (c < seen ? null : 'dim') : G.rows[r][c] === '' ? 'dim' : null)
       }
       rest()
-      t.step('start', `Wanted: the first odd square above ${limit}. Count the work.`, { work })
+      // Only JavaScript has both ways in its code: the other six show the lazy line, so say that this is a what-if.
+      const start = eager && lang !== 'js' ? 'What if each step made its whole list first? The code here never does: it is lazy.' : `Wanted: the first odd square above ${limit}. Count the work.`
+      t.step('start', start, { work })
       if (eager) {
         seen = 8
         work += 8
@@ -246,7 +248,7 @@ export const lazy: Algorithm = {
         work++
         if (x * x > limit) {
           const spared = eager ? 0 : 8 - x
-          t.ask({ q: `${x * x} is the answer. How many of the 8 numbers were never touched?`, answer: spared ? String(spared) : 'None', wrong: [spared ? 'None' : String(8 - x || 4), spared === 4 ? '3' : '4'] })
+          t.ask({ q: `${x * x} is the answer. How many numbers were never touched?`, answer: spared ? String(spared) : 'None', wrong: [spared ? 'None' : String(8 - x || 4), spared === 4 ? '3' : '4'] })
           t.print(String(x * x))
           const never = 8 - x
           t.step('find', eager ? `${x * x} is above ${limit}. Found, after ${work} pieces of work. Most of them were for nothing.` : `${x * x} is above ${limit}. Stop, after ${work} pieces of work.${never ? ` ${never === 1 ? 'One number was' : `${never} numbers were`} never touched.` : ''}`, { work })
@@ -254,7 +256,7 @@ export const lazy: Algorithm = {
         }
         t.step('find', `${x * x} is not above ${limit}. ${eager ? 'Look at the next square.' : 'Only now, take the next number.'}`, { work })
       }
-      t.ask({ q: 'All 8 numbers are through. What is the answer?', answer: 'There is none', wrong: ['64', '49'] })
+      t.ask({ q: 'All 8 numbers are through. What is the answer?', answer: 'None', wrong: ['64', '49'] })
       rest()
       t.print('none')
       t.step('none', `None of these squares is odd and above ${limit}.`, { work })
@@ -307,7 +309,7 @@ export const gen: Algorithm = {
         }
         t.step('yield', pauses ? `It hands out ${given} and stops right there. a and b stay as they are.` : `Asked: it hands out ${given}. It keeps ${a} and ${b} for the next time.`, { asked: i + 1 })
       }
-      t.ask({ q: `It gave ${many(k, 'number')}, and nobody asks again. What does it do now?`, answer: 'Nothing. It waits', wrong: ['It works out the rest', 'It starts from the beginning'] })
+      t.ask({ q: 'Nobody asks again. What does it do now?', answer: 'It waits', wrong: ['It goes on', 'It restarts'] })
       O.clear()
       t.step('stop', k ? `Nobody asks any more, so nothing more is worked out. ${many(k, 'question')}, ${many(k, 'number')}.` : 'Nobody asked, so not one number was worked out.', { asked: k })
     })

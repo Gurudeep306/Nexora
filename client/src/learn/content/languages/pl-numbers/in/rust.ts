@@ -12,16 +12,16 @@ n = n.wrapping_add(1);   // @two
 println!("{}", n);   // @print
 `,
     'pl-num-share': prog`
-let sweets = 17;   // @start
-let bags = sweets / 5;   // @group,bags
-let left = sweets % 5;   // @left
+let sweets = {=sweets};   // @start
+let bags = sweets / {=bag};   // @group,bags
+let left = sweets % {=bag};   // @left
 println!("{} {}", bags, left);   // @print
 `,
     'pl-num-stored': prog`
 let a = 0.1;   // @a
 let b = 0.2;   // @b
-let sum = a + b;   // @sum
-println!("{}", sum == 0.3);   // @want,compare
+let total = a + b;   // @sum
+println!("{}", total == 0.3);   // @want,compare
 `,
     'pl-num-order': prog`
 println!("{}", 2 + 3 * 4);   // @plain,times,plus
@@ -178,6 +178,7 @@ fn main() {
     println!("{}", a * a);
 }
 `,
+      line: [2, 3],
       kind: 'compile',
       shows: 'error: this arithmetic operation will overflow\n --> main.rs:3:20\n  |\n3 |     println!("{}", a * a);\n  |                    ^^^^^ attempt to compute `50000_i32 * 50000_i32`, which would overflow\n  |\n  = note: `#[deny(arithmetic_overflow)]` on by default',
       match: 'this arithmetic operation will overflow',
@@ -196,6 +197,7 @@ fn main() {
     println!("{}", 7 / 2);
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: '3\n',
       why: 'Both numbers are whole, so the answer is whole too, and .5 is thrown away. Give the numbers a decimal point.',
@@ -213,6 +215,7 @@ fn main() {
     println!("{}", price * 3.0);
 }
 `,
+      line: [2, 3],
       kind: 'wrong',
       shows: '3.3000000000000003\n',
       why: '1.1 can\'t be stored exactly, and multiplying makes the tiny error visible. Count money in paise, as whole numbers.',
@@ -230,6 +233,7 @@ fn main() {
     println!("{}", 5 ^ 2);
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: '7\n',
       why: '^ looks like a power sign, but it combines bits. To square a number, multiply it by itself.',
@@ -243,17 +247,18 @@ fn main() {
     late: {
       code: prog`
 fn main() {
-    let sum = 145;
-    println!("{}", (sum / 2) as f64);
+    let total = 145;
+    println!("{}", (total / 2) as f64);
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '72\n',
       why: 'The whole division ran first and had already lost the .5. Convert first, then divide.',
       fix: prog`
 fn main() {
-    let sum = 145;
-    println!("{}", sum as f64 / 2.0);
+    let total = 145;
+    println!("{}", total as f64 / 2.0);
 }
 `,
       out: '72.5\n',
@@ -286,46 +291,70 @@ fn main() {
     century: {
       starter: prog`
 fn main() {
-    let seconds: i32 = 365 * 24 * 60 * 60;
+    // This part reads days.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let days: i32 = text.trim().parse().unwrap();
+
+    let seconds = days * 24 * 60 * 60;
     println!("{}", seconds);
 }
 `,
+      idiom: '`i64::from(days)` widens too, and it compiles only when nothing can be lost.',
     },
     hours: {
       starter: prog`
 fn main() {
-    let minutes = 500;
+    // This part reads minutes.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let minutes: i32 = text.trim().parse().unwrap();
+
     println!("{}", minutes);
 }
 `,
+      idiom: '`/` and `%` for a sum like this; `std::time::Duration` when a program is full of times.',
     },
     average: {
       starter: prog`
 fn main() {
-    let a = 70.0;
-    let b = 85.0;
-    let c = 92.0;
+    // This part reads a, b and c.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let a: f64 = parts.next().unwrap().parse().unwrap();
+    let b: f64 = parts.next().unwrap().parse().unwrap();
+    let c: f64 = parts.next().unwrap().parse().unwrap();
+
     println!("{}", a + b + c);
 }
 `,
+      idiom: 'Round only when you print. Keep the full value for every sum that follows.',
     },
     'two-orders': {
       starter: prog`
 fn main() {
-    let price = 40;
-    let delivery = 25;
+    // This part reads price and delivery.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let price: i32 = parts.next().unwrap().parse().unwrap();
+    let delivery: i32 = parts.next().unwrap().parse().unwrap();
+
     println!("{}", price * 3 + delivery * 2);
 }
 `,
+      idiom: 'Give the order a name first, `order = price * 3 + delivery`, then print `order * 2`. No brackets needed.',
     },
     percent: {
       starter: prog`
 fn main() {
-    let right = 45;
-    let total = 60;
+    // This part reads right and total.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let right: i32 = parts.next().unwrap().parse().unwrap();
+    let total: i32 = parts.next().unwrap().parse().unwrap();
+
     println!("{}", right / total);
 }
 `,
+      idiom: 'Multiplying first is the usual trick: no decimal type needed.',
     },
   },
   questions: {

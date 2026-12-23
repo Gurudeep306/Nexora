@@ -184,6 +184,8 @@ export interface FramePlayerProps {
   className?: string
   /** Scene Voice "what if…": re-run on a changed input (VizPlayer supplies it). */
   onWhatIf?: (input: WhatIf) => { say: string } | { error: string }
+  /** The question the animation stops for was answered. */
+  onAnswer?: (right: boolean) => void
 }
 
 const GUESS_STOP = new Set(['the', 'a', 'an', 'is', 'it', 'will', 'to', 'of', 'and', 'then', 'so', 'now', 'next', 'hoga', 'hogi', 'ho', 'ga', 'ki', 'ka', 'ke', 'se', 'aur', 'phir', 'woh', 'yeh', 'i', 'think', 'we', 'karenge', 'karega', 'karegi', 'jayega', 'jayegi', 'wala', 'wali', 'with', 'at', 'in', 'on'])
@@ -204,7 +206,7 @@ function guessScore(guess: string, frame: Frame): number {
   return hit / said.length
 }
 
-export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, compact, className, onWhatIf }: FramePlayerProps) {
+export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, compact, className, onWhatIf, onAnswer }: FramePlayerProps) {
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
   // One speed shared with every lesson animation (viz/speed.ts).
@@ -317,6 +319,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   }
   const answer = (i: number) => {
     setPicked(i)
+    if (ask) onAnswer?.(i === ask.answer)
     setAsked(true)
     setAsking(false)
     setTouched(true)

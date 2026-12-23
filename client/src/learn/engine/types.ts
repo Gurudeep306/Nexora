@@ -58,6 +58,8 @@ export interface ArrayState {
   capacity?: number
   /** Narrow cells for short values (bits, digits), so a long row fits the stage without wrapping. */
   dense?: boolean
+  /** One short row with its name beside it: no indexes, no pointers, ranges or bars. For a row that stands over another picture. */
+  inline?: boolean
   /** false: no positions under the cells (one box that stands for a variable). */
   index?: boolean
   roles?: Record<number, Role>

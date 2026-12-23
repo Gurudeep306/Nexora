@@ -25,6 +25,7 @@ export const questions: Question[] = [
     prompt: '`age` holds 19. What does the computer do first on this line?',
     options: ['It works out age + 1, which is 20', 'It empties age', 'It checks whether both sides are equal', 'It stores 1 in age'],
     answer: 0,
+    miss: ['', 'The old value is needed for the sum, so it stays until the end.', 'That would be a question. A single = gives an order.', '1 is only a part of the sum. The whole sum is stored.'],
     explain: 'The right side comes first, with the old value: 19 + 1. Then 20 is stored under the name on the left.',
   },
   {
@@ -48,6 +49,7 @@ export const questions: Question[] = [
     prompt: 'In maths, x = x + 1 is impossible. Why does it work in a program?',
     options: ['The computer ignores the second x', 'x stands for two different variables', 'It works only when x is 0', '`=` means "store this here", not "is equal to"'],
     answer: 3,
+    miss: ['It needs both: one to read from, one to store in.', 'It is one variable, read first and written after.', 'It works with any number: 5 becomes 6.', ''],
     explain: 'It is an instruction: work out the right side with the old value, then store the result.',
   },
   {
@@ -72,6 +74,7 @@ export const questions: Question[] = [
     prompt: '`age` holds 19. Later, the same variable is given the text "old". Is that allowed in your language?',
     options: ['Yes: a name can hold any type', 'No: a variable keeps the type it was made with'],
     answer: 1,
+    miss: ['In your language the type belongs to the variable, and it stays.', ''],
     explain: 'It depends on whether types belong to variables or to values.',
   },
   {
@@ -84,6 +87,7 @@ export const questions: Question[] = [
     prompt: 'A program uses the number 72 in six places, always for the seats on a bus. What does a constant give you?',
     options: ['A program that always runs faster', 'One place to change it, and a name that explains it', 'A number that takes no memory', 'Nothing, if you remember what 72 means'],
     answer: 1,
+    miss: ['The speed is the same. The gain is for the reader.', '', 'It still has to be stored somewhere, like any number.', 'You may. The next reader, or you in a year, may not.'],
     explain: 'You change one line, not six, and the reader sees "seats", not a bare 72.',
   },
   {
@@ -96,6 +100,7 @@ export const questions: Question[] = [
     prompt: 'Which of these should be a constant?',
     options: ['A player\'s score', 'The time now', 'Days in a week', 'The number of people online'],
     answer: 2,
+    miss: ['A score goes up during the game.', 'The time changes every second.', '', 'People come and go while the program runs.'],
     explain: 'It has one value that stays true for the whole program. The others change while it runs.',
   },
   {
@@ -108,6 +113,7 @@ export const questions: Question[] = [
     prompt: 'Which name is allowed?',
     options: ['2nd_place', 'total marks', 'total-marks', 'total2'],
     answer: 3,
+    miss: ['A name can\'t begin with a digit.', 'The space cuts it into two names.', 'It reads as total minus marks.', ''],
     explain: 'A digit can\'t come first, a space ends the name, and - means minus. A digit later on is fine.',
   },
   {
@@ -120,6 +126,7 @@ export const questions: Question[] = [
     prompt: 'A variable holds how many minutes a film lasts. Which name is best?',
     options: ['`m`', '`data`', '`minutes`', '`the_number_of_minutes_that_the_film_lasts`'],
     answer: 2,
+    miss: ['Short, but a reader can\'t tell what m is.', 'Everything is data. It says nothing.', '', 'True, but slow to read each time it comes up.'],
     explain: 'It says what the number is and in which unit, and it is quick to read.',
   },
   {
@@ -132,6 +139,7 @@ export const questions: Question[] = [
     prompt: '`price` is 50. Then `total` is set to `price * 2`. After that, `price` becomes 60. What is `total` now?',
     options: ['120', '50', 'An error', '100'],
     answer: 3,
+    miss: ['total was worked out before price changed, and nobody worked it out again.', 'That is the first price. total is twice that.', 'Changing price is allowed, and total is not touched.', ''],
     explain: 'total got the value 100 when its line ran. A variable keeps its value until a line stores a new one in it.',
   },
   {
@@ -144,6 +152,7 @@ export const questions: Question[] = [
     prompt: 'A line uses `score`, but the line that makes `score` comes after it. What goes wrong?',
     options: ['score doesn\'t exist yet at that moment', 'Nothing: the computer looks ahead', 'score is 0', 'The two lines swap places'],
     answer: 0,
+    miss: ['', 'It does not use lines that have not run yet.', 'Nobody gave it a value, not even 0.', 'Lines run in the order they stand.'],
     explain: 'Lines run from top to bottom. When the first line needs score, it doesn\'t exist yet.',
   },
   {
@@ -156,6 +165,7 @@ export const questions: Question[] = [
     prompt: 'How should a program store the phone number 0987654321?',
     options: ['As a whole number', 'As text', 'As a decimal number', 'As true or false'],
     answer: 1,
+    miss: ['As a number it loses the 0 in front.', '', 'It loses the 0 in front, and there is nothing to round.', 'It has ten digits, not two answers.'],
     explain: 'You never add phone numbers, and a number would lose the 0 in front.',
   },
   {
@@ -168,6 +178,7 @@ export const questions: Question[] = [
     prompt: 'You make a constant for the seats on a bus. Later, by mistake, a line changes it. Why is an error good news?',
     options: ['It makes the program faster', 'It changes the value for you', 'It shows the mistake at once, where it is', 'It isn\'t: errors are always bad news'],
     answer: 2,
+    miss: ['An error stops the program. It doesn\'t speed it up.', 'It changes nothing. It points at the line.', '', 'A wrong number that nobody notices is worse.'],
     explain: 'The mistake shows up on its own line. Without the constant, you would search for it in a wrong result.',
   },
   {
@@ -180,6 +191,7 @@ export const questions: Question[] = [
     prompt: 'A program has a variable `total`, and a line uses `Total`. What does the computer see?',
     options: ['The same variable', 'Two different names', 'A spelling it corrects', 'A constant'],
     answer: 1,
+    miss: ['T and t are different characters, so the names differ.', '', 'It never corrects a spelling.', 'A capital letter alone does not make a constant.'],
     explain: 'Capital and small letters are different characters, so these are two names.',
   },
 ]

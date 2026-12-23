@@ -14,7 +14,7 @@ while (n > 0) {         // @test,stop
 }
 printf("go!\n");    // @after
 `,
-      words: { before: 'int n = {n};', test: 'n > 0', body: 'printf(…, n);', step: 'n--;', after: 'printf("go!")' },
+      words: { before: 'int n = {n}', test: 'n > 0', body: 'printf(…, n);', step: 'n--;', after: 'printf("go!")' },
     },
     'pl-loop-do': {
       code: prog`
@@ -25,7 +25,7 @@ do {
 } while (n > 0);        // @test
 printf("%d\n", count);  // @after
 `,
-      words: { before: 'int count = 0;', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'printf(…, count)' },
+      words: { before: 'int count = 0', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'printf(…)' },
     },
     'pl-loop-for': {
       code: prog`
@@ -57,7 +57,7 @@ for (int i = 0; i < n; i++) {   // @next
 }
 printf("%d\n", total);          // @after
 `,
-      words: { before: 'int total = 0;', next: 'v = values[i]', look: 'if (v …)', add: 'total += v;', after: 'printf(…, total)' },
+      words: { before: 'int total = 0', next: 'v = values[i]', look: 'if (v …)', add: 'total += v;', after: 'printf(…)' },
     },
     'pl-loop-grid': prog`
 for (int r = 0; r < 3; r++) {     // @start,row

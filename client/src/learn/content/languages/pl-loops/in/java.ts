@@ -14,7 +14,7 @@ while (n > 0) {              // @test,stop
 }
 System.out.println("go!");   // @after
 `,
-      words: { before: 'int n = {n};', test: 'n > 0', body: 'println(n)', step: 'n--;', after: 'println("go!")' },
+      words: { before: 'int n = {n}', test: 'n > 0', body: 'println(n)', step: 'n--;', after: 'println("go!")' },
     },
     'pl-loop-do': {
       code: prog`
@@ -25,7 +25,7 @@ do {
 } while (n > 0);             // @test
 System.out.println(count);   // @after
 `,
-      words: { before: 'int count = 0;', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'println(count)' },
+      words: { before: 'int count = 0', body: 'count++;', step: 'n /= 10;', test: 'n > 0', after: 'println(…)' },
     },
     'pl-loop-for': {
       code: prog`
@@ -55,7 +55,7 @@ for (int v : values) {       // @next
 }
 System.out.println(total);   // @after
 `,
-      words: { before: 'int total = 0;', next: 'int v : values', look: 'if (v …)', add: 'total += v;', after: 'println(total)' },
+      words: { before: 'int total = 0', next: 'int v : values', look: 'if (v …)', add: 'total += v;', after: 'println(…)' },
     },
     'pl-loop-grid': prog`
 for (int r = 0; r < 3; r++) {     // @start,row

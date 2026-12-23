@@ -39,5 +39,37 @@ highest.top = 0
 for word in input().split():
     print(highest(int(word)))
 `,
+  marks: prog`
+pupils = int(input())
+for _ in range(pupils):
+    total = 0
+    for word in input().split():
+        mark = int(word)
+        total += mark
+    print(total)
+`,
+  limit: prog`
+limit = 50
+
+
+def above(speed, allowed):
+    return max(speed - allowed, 0)
+
+
+def near_school(speed):
+    limit = 30
+    print(above(speed, limit))
+
+
+def on_the_road(speed):
+    print(above(speed, limit))
+
+
+speed, school = map(int, input().split())
+if school == 1:
+    near_school(speed)
+else:
+    on_the_road(speed)
+`,
 }
 export default solutions

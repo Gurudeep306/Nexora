@@ -31,7 +31,7 @@ println!("{}", g[r][c]);       // @row,item
 let g = [[7, 2, 9],            // @start,row
          [4, 8, 1]];
 println!("{}", g[r][c]);       // @where,item
-// a Vec<Vec<i32>> keeps each row apart
+// Vec<Vec<i32>>: rows apart
 `,
     'pl-grid-walk': prog`
 let mut sum = 0;               // @byRowStart

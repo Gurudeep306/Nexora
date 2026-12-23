@@ -12,35 +12,43 @@ int y = square(a) + square(b);   // @start,call,ret,add
 System.out.println(y);           // @done`,
     'pl-fn-args': prog`
 record Parts(int q, int r) {}
-static Parts divide(int total, int size) { // @bind
-    return new Parts(total / size, total % size); // @work,pack
+
+static Parts divide(             // @bind
+        int total, int size) {
+    return new Parts(            // @pack
+        total / size,            // @work1
+        total % size);           // @work2
 }
-Parts p = divide(a, b);          // @start,call,unpack
-System.out.println(p.q() + " " + p.r()); // @done`,
+Parts p = divide({=a}, {=b});    // @start,call,unpack
+System.out.println(              // @done
+    p.q() + " " + p.r());`,
     'pl-fn-stack': prog`
 static int max2(int a, int b) {
     return a > b ? a : b;        // @m2,ret2
 }
-static int max3(int a, int b, int c) {
+static int max3(
+        int a, int b, int c) {
     int first = max2(a, b);      // @m3,got1
     return max2(first, c);       // @got2
 }
-System.out.println(max3(a, b, c)); // @start,done`,
+int answer = max3(a, b, c);      // @start,done`,
     'pl-fn-overload': prog`
-static int area(int side) { … }     // @one
-static int area(int w, int h) { … } // @two
-static double area(double r) { … }  // @three
+int area(int side) { … }         // @one
+int area(int w, int h) { … }     // @two
+double area(double r) { … }      // @three
 
 area(args);                      // @start,count,types,pick,error`,
     'pl-fn-default': prog`
-static int total(int price, int percent) { // @bind
-    return price + price * percent / 100;  // @work
+static int total(int price,      // @bind
+                 int percent) {
+    return price                 // @work
+        + price * percent / 100;
 }
 static int total(int price) {
     return total(price, 18);     // @fill
 }
-System.out.println(total(a));    // @call1,done1
-System.out.println(total(a, b)); // @call2,done2`,
+total({=a});                     // @call1,done1
+total({=a}, {=b});               // @call2,done2`,
   },
   syntax: {
     define: [
@@ -279,6 +287,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: 4,
       shows: 'Main.java:4: error: missing return statement\n    }\n    ^',
       match: 'missing return statement',
       why: 'The method promises an int but never hands one back.',
@@ -309,6 +318,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: 7,
       shows: 'Main.java:7: error: method quotient in class Main cannot be applied to given types;\n  required: int,int\n  found:    int',
       match: 'cannot be applied to given types',
       why: 'Two parameters need two arguments. The compiler counts them.',
@@ -328,40 +338,42 @@ public class Main {
     overloading: {
       code: prog`
 public class Main {
-    static int half(int n) {
-        return n / 2;
+    static int area(int side) {
+        return side * side;
     }
 
-    static double half(int n) {
-        return n / 2.0;
+    static double area(int radius) {
+        return 3.14159 * radius * radius;
     }
 
     public static void main(String[] args) {
-        System.out.println(half(5));
+        System.out.println(area(4));
+        System.out.println(area(1));
     }
 }
 `,
       kind: 'compile',
-      shows: 'Main.java:6: error: method half(int) is already defined in class Main',
+      line: [6, 12],
+      shows: 'Main.java:6: error: method area(int) is already defined in class Main',
       match: 'is already defined',
-      why: 'half(5) fits both. The result type never helps to choose.',
+      why: 'area(4) fits both. The result type never helps to choose.',
       fix: prog`
 public class Main {
-    static int half(int n) {
-        return n / 2;
+    static int area(int side) {
+        return side * side;
     }
 
-    static double exactHalf(int n) {
-        return n / 2.0;
+    static double circleArea(int radius) {
+        return 3.14159 * radius * radius;
     }
 
     public static void main(String[] args) {
-        System.out.println(half(5));
-        System.out.println(exactHalf(5));
+        System.out.println(area(4));
+        System.out.println(circleArea(1));
     }
 }
 `,
-      out: '2\n2.5\n',
+      out: '16\n3.14159\n',
     },
     defaults: {
       code: prog`
@@ -376,6 +388,7 @@ public class Main {
 }
 `,
       kind: 'compile',
+      line: [2, 4],
       shows: "Main.java:2: error: ',', ')', or '[' expected",
       match: 'expected',
       why: 'Java has no default values. A shorter overload does the job.',
@@ -421,6 +434,28 @@ public class Main {
 `,
       out: '25\n',
     },
+    minutes: {
+      before: prog`
+public class Main {
+    record Time(int minutes, int seconds) {}
+`,
+      lines: [
+        '    static Time split(int all) {',
+        '        int minutes = {{all / 60|all % 60}};',
+        '        int seconds = all % 60;',
+        '        return new Time({{minutes, seconds|seconds, minutes}});',
+        '    }',
+      ],
+      free: [[1, 2]],
+      after: prog`
+    public static void main(String[] args) {
+        Time t = split(130);
+        System.out.println(t.minutes() + " " + t.seconds());
+    }
+}
+`,
+      out: '2 10\n',
+    },
   },
   makes: {
     cube: {
@@ -439,6 +474,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'For whole numbers people multiply. `Math.pow` gives a `double`.',
     },
     order: {
       starter: prog`
@@ -459,6 +495,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`new Pair(Math.min(a, b), Math.max(a, b))` says it in one line.',
     },
     total: {
       starter: prog`
@@ -483,6 +520,52 @@ public class Main {
     }
 }
 `,
+      idiom: 'The short overload calls the full one, so the sum stands in one place.',
+    },
+    four: {
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    static int max2(int a, int b) {
+        return a > b ? a : b;
+    }
+
+    static int max4(int a, int b, int c, int d) {
+        // only call max2 in here
+        return max2(a, b);
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.println(max4(in.nextInt(), in.nextInt(), in.nextInt(), in.nextInt()));
+    }
+}
+`,
+      idiom: '`Math.max` takes two, so people nest it just like you did.',
+    },
+    area: {
+      starter: prog`
+import java.util.Scanner;
+
+public class Main {
+    static int area(int w, int h) {
+        return w * h;
+    }
+
+    static int area(int side) {
+        return side;
+    }
+
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int w = in.nextInt();
+        if (in.hasNextInt()) System.out.println(area(w, in.nextInt()));
+        else System.out.println(area(w));
+    }
+}
+`,
+      idiom: 'Short overloads that call the long one are everyday Java.',
     },
   },
   questions: {
@@ -499,7 +582,7 @@ public static void main(String[] args) {
 }` },
     'fn-ovl-which': { answer: 0, explain: 'One argument fits only the one-parameter version, so that one runs.' },
     'fn-dflt-how': { answer: 1, explain: 'Java has no default values. The short overload passes the usual value to the full one.' },
-    'fn-par-two': { options: ['`int low, high = order(9, 4);`', '`int[] p = order(9, 4);`', '`Pair p = order(9, 4);`'], answer: 2, explain: 'The method hands back one record. p.low() is 4 and p.high() is 9.' },
+    'fn-par-two': { options: ['`int low, high = order(9, 4);`', '`int[] p = order(9, 4);`', '`Pair p = order(9, 4);`'], answer: 2, miss: ['That makes low without a value, and a Pair does not fit into an int.', 'A Pair is not an array.', ''], explain: 'The method hands back one record. p.low() is 4 and p.high() is 9.' },
   },
 }
 export default pack

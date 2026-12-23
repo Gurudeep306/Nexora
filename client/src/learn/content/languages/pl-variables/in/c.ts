@@ -12,8 +12,8 @@ age = 30;   // @change
 printf("%d %d\n", age, copy);   // @print
 `,
     'pl-var-swap': prog`
-int a = 5;   // @start
-int b = 9;
+int a = {=a};   // @start
+int b = {=b};
 int temp = a;   // @save
 a = b;   // @move
 b = temp;   // @back
@@ -35,6 +35,7 @@ printf("%d\n", SEATS);   // @end
 int best_score = 92;   // @good
 int 2nd_score = 85;   // @digit
 int best score = 92;   // @space
+int return = 90;   // @kept
 `,
   },
   syntax: {
@@ -169,23 +170,23 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    const int PRICE = 40;
+    const int PRICE = 50;
     printf("%d\n", PRICE * 2);
     printf("%d\n", PRICE * 5);
     return 0;
 }
 `,
-      out: '80\n200\n',
+      out: '100\n250\n',
     },
     capitals: {
       code: prog`
 #include <stdio.h>
 
 int main(void) {
-    const int MAX = 100;
-    int max = 64;
-    printf("%d\n", max);
-    printf("%d\n", MAX);
+    const int SCORE = 100;
+    int score = 64;
+    printf("%d\n", score);
+    printf("%d\n", SCORE);
     return 0;
 }
 `,
@@ -203,6 +204,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: 'age\n',
       why: 'In quotes, age is just three letters. Without quotes it means the value.',
@@ -230,6 +232,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: '9 9\n',
       why: 'The first line overwrites a, so its 5 is gone. The second line copies 9 back into b. Save one value first.',
@@ -258,6 +261,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [4, 5],
       kind: 'wrong',
       shows: '99\n',
       why: 'An int has no room for .5, so C drops it without a word. Use double for decimals.',
@@ -283,6 +287,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
       kind: 'compile',
       shows: 'main.c:5:11: error: assignment of read-only variable ‘SEATS’\n    5 |     SEATS = 80;\n      |           ^',
       match: 'read-only variable',
@@ -298,30 +303,31 @@ int main(void) {
 `,
       out: '72\n',
     },
-    space: {
+    kept: {
       code: prog`
 #include <stdio.h>
 
 int main(void) {
-    int best score = 92;
-    printf("%d\n", best);
+    int return = 90;
+    printf("%d\n", return * 2);
     return 0;
 }
 `,
+      line: [4, 5],
       kind: 'compile',
-      shows: 'main.c:4:14: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘score’\n    4 |     int best score = 92;\n      |              ^~~~~',
-      match: 'expected',
-      why: 'A space ends a name, so score is an extra word nobody expected. Write best_score.',
+      shows: 'main.c:4:9: error: expected identifier or ‘(’ before ‘return’\n    4 |     int return = 90;\n      |         ^~~~~~',
+      match: 'before ‘return’',
+      why: 'return is one of the language\'s own words, so it can\'t be a name. Write return_fare.',
       fix: prog`
 #include <stdio.h>
 
 int main(void) {
-    int best_score = 92;
-    printf("%d\n", best_score);
+    int return_fare = 90;
+    printf("%d\n", return_fare * 2);
     return 0;
 }
 `,
-      out: '92\n',
+      out: '180\n',
     },
   },
   arrange: {
@@ -353,37 +359,48 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    int apples = 7;
+    // This part reads apples.
+    int apples;
+    scanf("%d", &apples);
+
     printf("%d\n", apples);
-    // your code here
+    // add 5 to apples, then print it again
     return 0;
 }
 `,
+      idiom: '`apples += 5` says the same, shorter. Most programmers write it that way.',
     },
     rotate: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int a = 1;
-    int b = 2;
-    int c = 3;
+    // This part reads a, b and c.
+    int a, b, c;
+    scanf("%d %d %d", &a, &b, &c);
+
     // your code here
     printf("%d %d %d\n", a, b, c);
     return 0;
 }
 `,
+      idiom: 'Exactly this: C has no shorter way. The name `temp` tells everyone what it is for.',
     },
     'half-rupee': {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int price = 99;
-    printf("%d\n", price);
+    // This part reads price.
+    double price;
+    scanf("%lf", &price);
+
+    // your code here
+    printf("%.1f\n", price);
     return 0;
 }
 `,
+      idiom: '`double` is the usual decimal type. The older `float` keeps only about 7 digits.',
     },
     'bigger-bus': {
       starter: prog`
@@ -391,25 +408,33 @@ int main(void) {
 
 int main(void) {
     const int SEATS = 40;
+    // This part reads buses.
+    int buses;
+    scanf("%d", &buses);
+
     printf("%d\n", SEATS);
     printf("%d\n", SEATS * 2);
-    printf("%d\n", SEATS * 7);
+    printf("%d\n", SEATS * buses);
     return 0;
 }
 `,
+      idiom: 'Constants are written in capitals, near the top of the file, where people look for them.',
     },
     room: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    int length = 12;
-    int width = 5;
+    // This part reads length and width.
+    int length, width;
+    scanf("%d %d", &length, &width);
+
     printf("%d\n", length * width);
     // your code here
     return 0;
 }
 `,
+      idiom: 'In a longer program, give the result a name too: `perimeter` says more than the sum does.',
     },
   },
   questions: {

@@ -36,78 +36,82 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.c                                @start
-#include "prices.h"                   // @join
+// main.c                              @start
+#include "prices.h"                 // @join
 #include "report.h"
 int main(void) {
-    int amount = total(price, 3);     // @call
-    show(amount);                     // @print
+  int amount = total({=price}, 3);  // @call
+  show(amount);                     // @print
 }
 
 // prices.c
-int total(int price, int quantity) {  // @total
-    int amount = price * quantity;
-    return amount + tax(amount);      // @add
+int total(int price, int n) {       // @total
+  int amount = price * n;
+  return amount + tax(amount);      // @add
 }
-static int tax(int amount) {          // @tax
-    return amount * 5 / 100;          // @later
+static int tax(int amount) {        // @tax
+  return amount * 5 / 100;          // @later
 }
 
 // report.c
-void show(int amount) {               // @show
-    printf("to pay: %d\n", amount);
+void show(int amount) {             // @show
+  printf("to pay: %d\n", amount);
 }
 `,
       words: { main: 'main.c', prices: 'prices.c', report: 'report.c', start: 'main' },
     },
     'pl-mod-door': {
       code: prog`
-// prices.c                              @start
-static int tax(int amount) {          // @inner,free
-    return amount * 5 / 100;
+// prices.c                       @start
+static int tax(int amount) {   // @inner,free
+  return amount * 5 / 100;
 }
 int total(int amount) {
-    return amount + tax(amount);
+  return amount + tax(amount);
 }
 
 // main.c
-int total(int amount);                // @open
-printf("%d\n", total(price));         // @back
-int tax(int amount);                  // @closed
+int total(int amount);         // @open
+printf("%d\n", total({=price})); // @back
+int tax(int amount);           // @closed
 `,
       words: { main: 'main.c', prices: 'prices.c', start: 'main', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
-// two files: main.c and prices.c        @start
-gcc -c main.c                         // @one
-gcc -c prices.c                       // @two
-gcc main.o prices.o -o shop           // @join
+// two files: main.c and prices.c     @start
+gcc -c main.c                      // @one
+gcc -c prices.c                    // @two
+gcc main.o prices.o -o shop        // @join
 
-// prices.c was changed                  @change
-gcc -c prices.c                       // @again
-gcc main.o prices.o -o shop           // @done
+// prices.c was changed               @change
+gcc -c prices.c                    // @again
+gcc main.o prices.o -o shop        // @done
 `,
       words: { main: 'main.c', prices: 'prices.c', mainOut: 'main.o', pricesOut: 'prices.o', exe: 'shop', total: 'total', hole: 'It has a gap: where is total?', join: 'The linker joins them and fills the gap.' },
     },
     'pl-mod-circle': {
       code: prog`
 // main.c
-#include "cart.h"                     // @start
+#include "cart.h"                // @start
 
 // cart.c
-#include "offers.h"                   // @there
-int price(void) { return 200; }       // @look
-int pay(void) { return price() - offer(); }
+#include "offers.h"              // @there
+int price(void) { return 200; }  // @look
+int pay(void) {
+  return price() - offer();
+}
 
 // offers.c
-#include "cart.h"                     // @back,stuck
-int offer(void) { return price() / 10; }
+#include "cart.h"                // @back,stuck
+int offer(void) {
+  return price() / 10;
+}
 
 // prices.c
-int price(void) { return 200; }       // @move,done
+int price(void) { return 200; }  // @move,done
 `,
-      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', stuck: 'It builds, but neither file can be used, tested or understood without the other.' },
+      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {
@@ -229,7 +233,7 @@ int main(void) {
 }
 `,
       out: 'main starts\nready\n',
-      ask: { answer: 1, why: 'Nothing you write runs before main in C. set_up is higher in the file, but it runs only when it is called.' },
+      ask: { answer: 1, miss: ['set_up is only made there. Nobody has called it yet.', ''], why: 'Nothing you write runs before main in C. set_up is higher in the file, but it runs only when it is called.' },
     },
     users: {
       code: prog`
@@ -443,9 +447,9 @@ void show(int price, int quantity) {
   questions: {
     'md-names-default': { explain: 'C is open unless you write `static`. Another file only has to declare the function first.' },
     'md-build-late': { explain: 'The compiler or, at the latest, the linker finds no `totl`. No program is made.' },
-    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], explain: 'prices.c is compiled once, into prices.o, and the linker puts it in once. Both callers jump to the same code.' },
-    'md-build-link': { code: 'undefined reference to `total\'', explain: 'The compiler knew what `total` looks like. The linker then looked for its code in the files it was given. prices.c was not one of them.' },
-    'md-lay-list': { prompt: 'Your C project uses CMake. Which file says what it is built from?', options: ['CMakeLists.txt', 'main.c', 'README.md', '.gitignore'], explain: 'C itself has no such list. CMakeLists.txt names the files and the libraries the project is built from.' },
+    'md-build-once': { prompt: 'main and report both use `total` from the prices module. How many copies of its code are in the finished program?', options: ['None', 'One', 'Two', 'Three'], miss: ['Then nobody could call it.', '', 'Two callers are not two copies: both jump to the same code.', 'There are two callers, and one copy for both.'], explain: 'prices.c is compiled once, into prices.o, and the linker puts it in once. Both callers jump to the same code.' },
+    'md-build-link': { code: 'undefined reference to `total\'', miss: ['Then the compiler would have stopped earlier, with a line number.', '', 'Nothing ran yet, so nothing crashed.', 'Nothing ran yet, so nothing was given back.'], explain: 'The compiler knew what `total` looks like. The linker then looked for its code in the files it was given. prices.c was not one of them.' },
+    'md-lay-list': { prompt: 'Your C project uses CMake. Which file says what it is built from?', options: ['CMakeLists.txt', 'main.c', 'README.md', '.gitignore'], miss: ['', 'That is where the program starts. It does not say how it is built.', 'It is written for people, and may be out of date.', 'It says which files Git should leave alone.'], explain: 'C itself has no such list. CMakeLists.txt names the files and the libraries the project is built from.' },
   },
 }
 export default pack

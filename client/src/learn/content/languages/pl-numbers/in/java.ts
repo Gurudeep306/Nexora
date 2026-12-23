@@ -12,16 +12,17 @@ n = n + 1;   // @two
 System.out.println(n);   // @print
 `,
     'pl-num-share': prog`
-int sweets = 17;   // @start
-int bags = sweets / 5;   // @group,bags
-int left = sweets % 5;   // @left
-System.out.println(bags + " " + left);   // @print
+int sweets = {=sweets};   // @start
+int bags = sweets / {=bag};   // @group,bags
+int left = sweets % {=bag};   // @left
+System.out.println(   // @print
+  bags + " " + left);   // @print
 `,
     'pl-num-stored': prog`
 double a = 0.1;   // @a
 double b = 0.2;   // @b
-double sum = a + b;   // @sum
-System.out.println(sum == 0.3);   // @want,compare
+double total = a + b;   // @sum
+System.out.println(total == 0.3);   // @want,compare
 `,
     'pl-num-order': prog`
 System.out.println(2 + 3 * 4);   // @plain,times,plus
@@ -190,6 +191,7 @@ public class Main {
     }
 }
 `,
+      line: [3, 4],
       kind: 'wrong',
       shows: '-1794967296\n',
       why: 'The answer, 2500000000, doesn\'t fit in an int, so it rolled over. Use long.',
@@ -211,6 +213,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '3\n',
       why: 'Both numbers are whole, so the answer is whole too, and .5 is thrown away. Give the numbers a decimal point.',
@@ -232,6 +235,7 @@ public class Main {
     }
 }
 `,
+      line: [3, 4],
       kind: 'wrong',
       shows: '3.3000000000000003\n',
       why: '1.1 can\'t be stored exactly, and multiplying makes the tiny error visible. Count money in paise, as whole numbers.',
@@ -253,6 +257,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '7\n',
       why: '^ looks like a power sign, but it combines bits. To square a number, multiply it by itself.',
@@ -269,19 +274,20 @@ public class Main {
       code: prog`
 public class Main {
     public static void main(String[] args) {
-        int sum = 145;
-        System.out.println((double) (sum / 2));
+        int total = 145;
+        System.out.println((double) (total / 2));
     }
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '72.0\n',
       why: 'The whole division ran first and had already lost the .5. Convert first, then divide.',
       fix: prog`
 public class Main {
     public static void main(String[] args) {
-        int sum = 145;
-        System.out.println((double) sum / 2);
+        int total = 145;
+        System.out.println((double) total / 2);
     }
 }
 `,
@@ -314,57 +320,88 @@ public class Main {
   makes: {
     century: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int seconds = 365 * 24 * 60 * 60;
+        // This part reads days.
+        Scanner in = new Scanner(System.in);
+        int days = in.nextInt();
+
+        int seconds = days * 24 * 60 * 60;
         System.out.println(seconds);
     }
 }
 `,
+      idiom: 'Times are kept in a `long` everywhere in Java: `System.currentTimeMillis()` returns one.',
     },
     hours: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int minutes = 500;
+        // This part reads minutes.
+        Scanner in = new Scanner(System.in);
+        int minutes = in.nextInt();
+
         System.out.println(minutes);
     }
 }
 `,
+      idiom: '`/` and `%` for a sum like this; `Duration.ofMinutes(500)` when a program is full of times.',
     },
     average: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        double a = 70.0;
-        double b = 85.0;
-        double c = 92.0;
+        // This part reads a, b and c.
+        Scanner in = new Scanner(System.in);
+        double a = in.nextDouble();
+        double b = in.nextDouble();
+        double c = in.nextDouble();
+
         System.out.println(a + b + c);
     }
 }
 `,
+      idiom: 'Round only when you print. Keep the full value for every sum that follows.',
     },
     'two-orders': {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int price = 40;
-        int delivery = 25;
+        // This part reads price and delivery.
+        Scanner in = new Scanner(System.in);
+        int price = in.nextInt();
+        int delivery = in.nextInt();
+
         System.out.println(price * 3 + delivery * 2);
     }
 }
 `,
+      idiom: 'Give the order a name first, `order = price * 3 + delivery`, then print `order * 2`. No brackets needed.',
     },
     percent: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int right = 45;
-        int total = 60;
+        // This part reads right and total.
+        Scanner in = new Scanner(System.in);
+        int right = in.nextInt();
+        int total = in.nextInt();
+
         System.out.println(right / total);
     }
 }
 `,
+      idiom: 'To print the sign too, type it twice: `printf("%d%%%n", p)`.',
     },
   },
   questions: {

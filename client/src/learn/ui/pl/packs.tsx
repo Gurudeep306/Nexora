@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { loadPack, packLangs } from '../../content/languages/registry'
 import { isNotHere, type LangPack, type NotHere } from '../../content/languages/pack'
 import { Inline } from '../../md'
+import { useAuth } from '@/context/AuthContext'
+import { sendAnswer, type AnswerKind, type Saved } from '../../answers'
 import { plInfo, usePlLang, type PlLang } from '../../content/languages/langs'
 
 /*
@@ -32,11 +34,16 @@ export interface TopicPack {
   pack: LangPack | null
   failed: boolean
   retry: () => void
+  /** The page the blocks stand on; missing in the question bank. */
+  page?: string
+  /** Set in Keep it, which brings single blocks back: told of every answer, and what became of it. */
+  onKept?: Kept
 }
+export type Kept = (ok: boolean, saved: Promise<Saved | null>) => void
 const Ctx = createContext<TopicPack | null>(null)
 
 /** Around a topic's blocks; does nothing for a topic without packs. */
-export function PackProvider({ topic, children }: { topic: string; children: ReactNode }) {
+export function PackProvider({ topic, page, onKept, children }: { topic: string; page?: string; onKept?: Kept; children: ReactNode }) {
   const langs = packLangs(topic)
   const chosen = usePlLang()
   const lang = langs.includes(chosen) ? chosen : langs[0]
@@ -59,11 +66,23 @@ export function PackProvider({ topic, children }: { topic: string; children: Rea
     }
   }, [topic, lang, tries])
   if (!langs.length) return <>{children}</>
-  return <Ctx.Provider value={{ topic, langs, pack, failed, retry: () => setTries((n) => n + 1) }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ topic, langs, pack, failed, retry: () => setTries((n) => n + 1), page, onKept }}>{children}</Ctx.Provider>
 }
 
 /** The pack on screen, or null outside the new format. */
 export const useTopicPack = () => useContext(Ctx)
+
+/** Saves how something on this page went, for a signed-in reader of a topic with packs. `page` is only for a question outside its page. */
+export function useAnswered(): (kind: AnswerKind, item: string, ok: boolean, more?: { pick?: string; page?: string }) => void {
+  const t = useContext(Ctx)
+  const { user } = useAuth()
+  return (kind, item, ok, more) => {
+    const page = t?.page ?? more?.page
+    if (!t?.pack || !page || !user) return
+    const saved = sendAnswer({ lang: t.pack.lang, topic: t.topic, page, kind, item, ok, pick: ok ? undefined : more?.pick, keep: t.onKept ? true : undefined })
+    t.onKept?.(ok, saved)
+  }
+}
 
 /**
  * One entry of the pack for a block: draws `children` with it, its title

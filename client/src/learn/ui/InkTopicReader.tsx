@@ -28,6 +28,7 @@ import { courseOfTopic, isAiTopic, topicBase } from '../content/courses'
 import { isPlTopic, nextPlTopic, plTopicLangs } from '../content/languages/registry'
 import { usePlLang } from '../content/languages/langs'
 import { PackProvider } from './pl/packs'
+import { PageSeen } from './pl/PageSeen'
 import { CourseWords } from './pl/Words'
 import { PlLangMenu } from './PlLangPicker'
 import { Stuck, WhatYouNeed, WhereNext } from './AiWeb'
@@ -149,7 +150,8 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
 
       <div ref={prose} className="rf-prose nx-read nx-lesson nr-prose" data-agent-content>
         {ai && pageIndex === 0 && <WhatYouNeed topicId={topic.id} />}
-        <PackProvider topic={topic.id}>
+        <PackProvider topic={topic.id} page={page.id}>
+          <PageSeen key={page.id} end={end} />
           <CourseWords blocks={page.blocks} on={pl}>
           {groupFigures(page.blocks).map((g, i) =>
             g.kind === 'scrolly' ? <ScrollyFigure key={i} viz={g.viz} steps={g.steps} /> : <LessonBlock key={i} b={g.b} bank={bank} />,

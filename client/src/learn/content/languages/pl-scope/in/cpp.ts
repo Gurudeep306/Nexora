@@ -6,41 +6,43 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 int total = 0;                   // @start
-for (int i = 1; i <= n; i++) {   // @loop
+for (int i = 1; i <= {=n}; i++) { // @loop
     int square = i * i;          // @square
     total += square;             // @add
 }                                // @close
-std::cout << total << "\n";           // @done`,
+std::cout << total << "\n";      // @done`,
     'pl-scope-global': prog`
 int till = 0;                    // @start
 void sell(int price) {           // @call
     till += price;               // @add
 }
-sell(a);                         // @sale1
-sell(b);                         // @sale2
-std::cout << till << "\n";            // @done`,
+sell({=a});                      // @sale1
+sell({=b});                      // @sale2
+std::cout << till << "\n";       // @done`,
     'pl-scope-shadow': prog`
-int x = outer;                   // @outer
+int x = {=outer};                // @outer
 {
-    int x = inner;               // @inner
-    std::cout << x << "\n";           // @use
+    int x = {=inner};            // @inner
+    std::cout << x << "\n";      // @use
 }                                // @leave
-std::cout << x << "\n";               // @after`,
+std::cout << x << "\n";          // @after`,
     'pl-scope-life': prog`
 void tick() {
     int fresh = 0;               // @call
     static int kept = 0;         // @start
     fresh++; kept++;             // @inc
-    std::cout << fresh << " " << kept << "\n";
+    std::cout << fresh << " "
+              << kept << "\n";
 }                                // @ret
-for (int c = 0; c < calls; c++) tick(); // @done`,
+for (int c = 0; c < {=calls}; c++)
+    tick();                      // @done`,
     'pl-scope-lookup': prog`
 int x = 1, total = 7;            // @search
 int main() {
     int x = 2, w = 5;            // @search
     {
         int y = 3;               // @search
-        std::cout << name << "\n";    // @start,found,error
+        std::cout << {=name};    // @start,found,error
     }
 }`,
   },
@@ -271,6 +273,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: [5, 8],
       shows: "error: 'square' was not declared in this scope",
       match: 'was not declared in this scope',
       why: 'square ended at the closing brace. The last line asks for a name that no longer exists.',
@@ -304,8 +307,9 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: [3, 6, 11],
       shows: '***\n',
-      why: 'Three rows were wanted. Both loops count with the same shared i, so row leaves it at 3 and main stops.',
+      why: 'Both loops count with the same shared i, so row leaves it at 3 and main stops.',
       fix: prog`
 #include <iostream>
 
@@ -334,6 +338,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: 'new best 9\nbest 0\n',
       why: 'The word int makes a second best. It gets the 9 and is gone at the brace.',
       fix: prog`
@@ -366,6 +371,7 @@ int main() {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '1\n1\n',
       why: 'last is a local, so every call starts it at 0 again.',
       fix: prog`
@@ -394,6 +400,7 @@ int main() {
 }
 `,
       kind: 'compile',
+      line: 5,
       shows: "error: 'price' was not declared in this scope",
       match: 'was not declared in this scope',
       why: 'A name begins at the line that makes it. One line higher it is unknown.',
@@ -430,6 +437,25 @@ int main() {`,
 `,
       out: '18\n',
     },
+    tickets: {
+      before: prog`
+#include <iostream>
+`,
+      lines: [
+        'int next_ticket() {',
+        '    static int last = {{0|1}};',
+        '    {{last++|last = 1}};',
+        '    return last;',
+        '}',
+      ],
+      free: [[0, 1]],
+      after: prog`
+int main() {
+    for (int i = 0; i < 3; i++) std::cout << next_ticket() << "\n";
+}
+`,
+      out: '1\n2\n3\n',
+    },
   },
   makes: {
     add: {
@@ -449,6 +475,7 @@ int main() {
     std::cout << total << "\n";
 }
 `,
+      idiom: 'A class with a private total is the usual C++ answer.',
     },
     best: {
       starter: prog`
@@ -464,6 +491,7 @@ int main() {
     std::cout << best << "\n";
 }
 `,
+      idiom: '`std::max(best, n)` saves the `if`: `best = std::max(best, n);`.',
     },
     highest: {
       starter: prog`
@@ -479,6 +507,50 @@ int main() {
     while (std::cin >> n) std::cout << highest(n) << "\n";
 }
 `,
+      idiom: 'An object with its own `top` is safer, and you can have two of them.',
+    },
+    marks: {
+      starter: prog`
+#include <iostream>
+
+int main() {
+    int pupils;
+    std::cin >> pupils;
+    int sum = 0;
+    for (int p = 0; p < pupils; p++) {
+        for (int k = 0; k < 3; k++) {
+            int mark;
+            std::cin >> mark;
+            sum += mark;
+        }
+        std::cout << sum << "\n";
+    }
+}
+`,
+      idiom: '`std::array` and `std::accumulate` would do it, but the block-local `int sum` is just as common.',
+    },
+    limit: {
+      starter: prog`
+#include <iostream>
+
+int limit = 50;
+
+int above(int speed, int allowed) {
+    return speed > allowed ? speed - allowed : 0;
+}
+
+int main() {
+    int speed, school;
+    std::cin >> speed >> school;
+    if (school == 1) {
+        // in this room the limit is 30
+        std::cout << above(speed, limit) << "\n";
+    } else {
+        std::cout << above(speed, limit) << "\n";
+    }
+}
+`,
+      idiom: 'It works, but `school_limit` would be clearer than a second `limit`.',
     },
   },
   questions: {
@@ -489,7 +561,7 @@ int x = 1;
     x += 10;
 }
 std::cout << x << "\n";` },
-    'sc-sh-rust': { options: ['`best = 9;`', '`int best = 9;`', '`static int best = 9;`'], answer: 0, explain: 'No type in front, so it is the variable that already exists.' },
+    'sc-sh-rust': { options: ['`best = 9;`', '`int best = 9;`', '`static int best = 9;`'], answer: 0, miss: ['', 'int makes a new best, which hides the outer one.', 'That makes a new best too. This one only lives longer.'], explain: 'No type in front, so it is the variable that already exists.' },
     'sc-life-dangle': {
       code: prog`
 int *make() {
@@ -498,7 +570,7 @@ int *make() {
 }`,
       prompt: 'What is wrong with this function?',
       options: ['Nothing', 'It hands back the address of a local that is gone after the return', 'value has no type', 'A pointer cannot be returned'],
-      answer: 1,
+      answer: 1, miss: ['Ask who owns value, and what happens to it at the end.', '', 'It has one: int.', 'It can. The question is what it points at.'],
       explain: 'The frame of make is gone, and value with it. Return 42 itself instead of its address.',
     },
     'sc-look-lexical': { code: prog`

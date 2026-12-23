@@ -11,7 +11,7 @@ func power(b, e int) int {
 	if e == 0 {
 		return 1
 	}
-	return b * power(b, e - 1)
+	return b * power(b, e-1)
 }
 
 func main() {
@@ -29,7 +29,7 @@ func digits(n int) int {
 	if n < 10 {
 		return 1
 	}
-	return 1 + digits(n / 10)
+	return 1 + digits(n/10)
 }
 
 func main() {
@@ -67,7 +67,7 @@ func climb(n int) int {
 	if n <= 1 {
 		return 1
 	}
-	return climb(n - 1) + climb(n - 2)
+	return climb(n-1) + climb(n-2)
 }
 
 func main() {

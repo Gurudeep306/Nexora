@@ -31,14 +31,15 @@ fn make_counter(mut count: i32)  // @make
     }
 }
 // in main
+let mut a = make_counter({=start});
 a();                             // @call1
 a();                             // @call2
-let mut b = make_counter(start); // @second
+let mut b = make_counter({=start}); // @second
 b();                             // @call3,done`,
     'pl-fn-binding': prog`
 let mut n = first;               // @start
 let show = move || n;            // @make
-n = later;                       // @change
+n = {=m};                        // @change
 println!("{}", show());          // @call,done`,
     'pl-fn-pipeline': prog`
 let total = xs.iter()            // @start
