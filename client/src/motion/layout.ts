@@ -434,7 +434,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
         need = Math.max(s.tight ? 44 : 52, tw + (s.tight ? 18 : 26), textWidth(head, 12, false, 600) + (s.tight ? 14 : 22))
-      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, Math.ceil(textWidth(text, 14)) + 12, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 5))
+      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, s.tight ? Math.ceil(textWidth(text, 14)) + 12 : tw + 10, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 5))
       else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
       else if (s?.tape) need = CHAR_W
       else if (s?.listing) need = textWidth(text, 14) + 18
@@ -553,7 +553,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   // Chips (a message's words on the wire) and request tokens are pills.
   if (b.group === 'chip' || b.group === 'token') return { w: d, h: PILL_H }
   if (s?.kind === 'table') return { w: d, h: 40 }
-  if (s?.kind === 'grid') return { w: d, h: s.dense ? 31 : Math.max(44, Math.min(d, 52)) }
+  if (s?.kind === 'grid') return { w: d, h: s.dense ? (s.tight ? 31 : 34) : Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
   if (b.shape === 'circle') return { w: d, h: s?.dense ? Math.max(DENSE_CIRCLE, Math.min(d, 38)) : Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
@@ -1029,13 +1029,14 @@ const grid: Builder = (s, f, m) => {
   const { w, h } = size(f, m, s, any)
   // Arrows between cells (a DP table's dependencies) need room to show.
   const gap = Math.max(gridGap(s, f), m.gaps?.[s.id] ?? 0)
-  const pad = s.dense ? 1 : 6
+  const close = s.dense && s.tight
+  const pad = close ? 1 : 6
   const left = s.rows?.length ? Math.max(m.heads?.[s.id] ?? 0, ...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
   const top = s.colHeads?.length ? 24 : 0
   const out: Placed[] = []
   cells.forEach((row, r) =>
     row.forEach((id, c) => {
-      if (id && f.blocks[id]) out.push({ id, x: left + pad + c * (w + gap), y: top + pad + r * (h + gap), w, h, tagSide: 'bottom', tagless: s.dense, enter: [0, 8] })
+      if (id && f.blocks[id]) out.push({ id, x: left + pad + c * (w + gap), y: top + pad + r * (h + gap), w, h, tagSide: 'bottom', tagless: close, enter: [0, 8] })
     }),
   )
   const nc = Math.max(...cells.map((r) => r.length))
