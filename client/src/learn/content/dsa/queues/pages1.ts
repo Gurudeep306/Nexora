@@ -1,0 +1,488 @@
+import type { Page } from '../../../types'
+
+/* ═══════════════════════════════ 1. First in, first out ═══════════════════════════════ */
+
+export const fifo: Page = {
+  id: 'fifo',
+  title: 'First in, first out',
+  summary: 'The queue: join at the back, leave from the front. An array with two indices, the trap of shift(), and the first problems a queue solves.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        People at a ticket counter join at the back and are served from the front. Whoever came first leaves first. That rule, **first in, first out**, is a queue. Printers, network buffers and the breadth-first search of the graphs chapter all run on it.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-ops',
+      ask: [{ at: 'enq', nth: 4, q: 'que-q-ask-five' }],
+      caption: 'Cells head … tail − 1 are the queue. Enqueue writes at tail; dequeue reads at head. Both indices only move right.',
+    },
+    {
+      t: 'idea',
+      md: '**A queue touches two ends: add at the back, remove at the front.** Two indices make both O(1); nothing ever shifts.',
+      points: ['enqueue: a[tail++] = x', 'dequeue: return a[head++]', 'size = tail − head; empty when head = tail'],
+    },
+    {
+      t: 'code',
+      title: 'A queue in each language',
+      code: {
+        cpp: `queue<int> q;            // or deque<int>
+q.push(4);               // enqueue
+int x = q.front();       // read the front
+q.pop();                 // dequeue (returns nothing)
+bool e = q.empty();`,
+        java: `ArrayDeque<Integer> q = new ArrayDeque<>();
+q.addLast(4);            // enqueue
+int x = q.peekFirst();   // read the front
+q.pollFirst();           // dequeue
+boolean e = q.isEmpty();`,
+        python: `from collections import deque
+q = deque()
+q.append(4)              # enqueue
+x = q[0]                 # read the front
+q.popleft()              # dequeue, O(1)
+empty = not q            # never list.pop(0): O(n)`,
+        js: `// No built-in queue: shift() is O(n). Keep a head index.
+const q = []; let head = 0;
+q.push(4);               // enqueue
+const x = q[head];       // read the front
+head++;                  // dequeue
+const empty = head === q.length;`,
+        c: `int a[MAXQ], head = 0, tail = 0;
+a[tail++] = 4;           /* enqueue */
+int x = a[head];         /* read the front */
+head++;                  /* dequeue */
+int empty = head == tail;`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## When old things stop mattering
+
+        A queue is the right tool when items arrive in order and **expire in the same order**. Requests older than 3000 ms leave from the front; the newest join at the back.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-recent',
+      caption: 'Times only grow, so the expired ones are always at the front. Each request enters once and leaves once.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## Order, plus a cleanup rule
+
+        The first unique letter of a stream: keep letters in arrival order, and drop a repeated letter only when it reaches the front.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-first-unique',
+      caption: 'Only the front is ever cleaned. A repeat in the middle waits until it gets there.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## Level by level
+
+        Take x from the front, add its children at the back: the queue visits a tree level by level. Here it lists binary numbers in order; in the graphs chapter it becomes breadth-first search.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-binary',
+      caption: 'Shorter strings come out first, and x0 before x1: exactly the order 1, 2, 3, …',
+    },
+    {
+      t: 'md',
+      md: `
+        ## Going round in a circle
+
+        Pass the parcel: each pass sends the front child to the back. After k − 1 passes the front child is out.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-hot-potato',
+      caption: 'Rotating a queue keeps the circle’s order. With a huge k, rotate (k − 1) mod size times instead.',
+    },
+    {
+      t: 'check',
+      ids: ['que-q-ask-five', 'que-q-fifo-trace', 'que-q-shift', 'que-q-size', 'que-q-recent', 'que-q-unique', 'que-q-binary', 'que-q-potato'],
+    },
+    {
+      t: 'deeper',
+      title: 'Queues in real systems, and the Josephus formula',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **Where queues live.** A keyboard buffer, a print spooler, the packets waiting at a router, the tasks of a thread pool, the event loop of JavaScript: each serves the oldest item first, so nobody starves.
+
+            **Fair and bounded.** FIFO is fair: an item waits for exactly the items in front of it. Real queues are also bounded: when the buffer is full, a router drops packets (tail drop) and a producer blocks. The next lesson builds that fixed-size queue.
+
+            **Unbounded growth.** The two-index array wastes the cells before head. That is fine when the total number of enqueues is known (as in most contest problems), but a long-running queue needs the circular buffer, or a linked list with a tail pointer (the linked lists chapter).
+
+            **Josephus.** Pass the parcel with k fixed is the Josephus problem. The winner satisfies J(1) = 0 and J(n) = (J(n − 1) + k) mod n (0-indexed), an O(n) recurrence with no queue at all. The queue is still the right way to print the whole leaving order; a Fenwick tree makes that O(n log n) for very large n.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 2. The circular buffer ═══════════════════════════════ */
+
+export const circularBuffer: Page = {
+  id: 'circular-buffer',
+  title: 'The circular buffer',
+  summary: 'A fixed array reused forever: indices wrap with mod k, and a size counter tells full from empty. Moving averages and a circle of petrol pumps.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        The two-index queue keeps moving right and leaves dead cells behind. A buffer that runs for days cannot do that. Bend the array into a ring: **after the last cell comes cell 0**. Four cells then hold a queue of up to four values forever.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-circular',
+      ask: [{ at: 'enq', nth: 4, q: 'que-q-ask-wrap' }],
+      caption: 'The back is (head + size) mod k. When it passes the end it wraps into cells freed at the start.',
+    },
+    {
+      t: 'idea',
+      md: '**Store head and size, and compute every position with mod k.** With only head and tail, a full ring and an empty ring both have head = tail.',
+      points: ['back = (head + size) mod k', 'dequeue: head = (head + 1) mod k', 'full: size = k; empty: size = 0'],
+    },
+    {
+      t: 'code',
+      title: 'A circular queue of capacity k',
+      code: {
+        cpp: `struct Ring {
+    vector<int> a; int head = 0, size = 0;
+    Ring(int k) : a(k) {}
+    bool push(int x) {
+        if (size == (int)a.size()) return false;      // full
+        a[(head + size++) % a.size()] = x; return true;
+    }
+    int pop() { int x = a[head]; head = (head + 1) % a.size(); size--; return x; }
+};`,
+        java: `class Ring {
+    int[] a; int head = 0, size = 0;
+    Ring(int k) { a = new int[k]; }
+    boolean push(int x) {
+        if (size == a.length) return false;           // full
+        a[(head + size++) % a.length] = x; return true;
+    }
+    int pop() { int x = a[head]; head = (head + 1) % a.length; size--; return x; }
+}`,
+        python: `class Ring:
+    def __init__(self, k):
+        self.a, self.head, self.size = [0] * k, 0, 0
+    def push(self, x):
+        if self.size == len(self.a): return False      # full
+        self.a[(self.head + self.size) % len(self.a)] = x
+        self.size += 1; return True
+    def pop(self):
+        x = self.a[self.head]
+        self.head = (self.head + 1) % len(self.a); self.size -= 1
+        return x`,
+        js: `class Ring {
+  constructor(k) { this.a = new Array(k); this.head = 0; this.size = 0; }
+  push(x) {
+    if (this.size === this.a.length) return false;    // full
+    this.a[(this.head + this.size++) % this.a.length] = x; return true;
+  }
+  pop() {
+    const x = this.a[this.head];
+    this.head = (this.head + 1) % this.a.length; this.size--; return x;
+  }
+}`,
+        c: `int a[K], head = 0, size = 0;
+int push(int x) {
+    if (size == K) return 0;                          /* full */
+    a[(head + size++) % K] = x; return 1;
+}
+int pop(void) { int x = a[head]; head = (head + 1) % K; size--; return x; }`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## A window that slides
+
+        A moving average of the last k numbers is a ring of k cells plus a running total: the newest number overwrites the oldest one, and the total changes by both. O(1) per number.
+
+        ## A circle of pumps
+
+        A truck drives round a ring of petrol pumps. Where can it start without running dry?
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-tour',
+      caption: 'The pumps since the start form a queue. When the tank goes negative, none of them can be the start: empty it and begin after the failure.',
+    },
+    {
+      t: 'check',
+      ids: ['que-q-ask-wrap', 'que-q-full-empty', 'que-q-mod-neg', 'que-q-ring-trace', 'que-q-moving', 'que-q-tour', 'que-q-tour-total'],
+    },
+    {
+      t: 'deeper',
+      title: 'Ring buffers in hardware and in lock-free code',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **The one-empty-cell trick.** Instead of a size counter, many libraries keep head and tail and leave one cell unused: empty is head = tail, full is (tail + 1) mod k = head. It costs a cell and saves a variable that both ends would otherwise write.
+
+            **Power-of-two sizes.** With k = 2ᵐ, i mod k is i & (k − 1), a single instruction. Linux's kfifo and many network drivers let head and tail grow without bound and mask them only when indexing: size = tail − head works even after the counters overflow.
+
+            **One producer, one consumer.** If only one thread enqueues and one thread dequeues, the producer writes only tail and the consumer writes only head. With the right memory ordering, the ring needs no lock at all. Audio buffers, logging pipelines and the LMAX Disruptor are built this way.
+
+            **Overwrite instead of FULL.** A log or a "last k readings" buffer often overwrites the oldest value when full: enqueue moves head on as well. That is exactly the moving-average window.
+
+            **Why the petrol-pump greedy is right.** If the tank first goes negative at pump i starting from s, every pump j between s and i arrives at i with less fuel than the run from s had at j, and that was ≥ 0. So all of s … i fail, and the scan can restart at i + 1. It never needs to look back, which is why the whole circle takes one pass.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 3. Queues from stacks ═══════════════════════════════ */
+
+export const queueFromStacks: Page = {
+  id: 'queue-from-stacks',
+  title: 'Queues from stacks, stacks from queues',
+  summary: 'Two stacks make a queue with O(1) amortised operations; one queue makes a stack by rotating. Plus reversing and interleaving a queue.',
+  minutes: 11,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        A classic interview question: you have only stacks. Build a queue. A stack reverses order; reverse twice and the order is back. So values go into an **in** stack, and when needed they are poured into an **out** stack, where the oldest lands on top.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-two-stacks',
+      ask: [{ at: 'enq', nth: 4, q: 'que-q-ask-pours' }],
+      caption: 'Pour only when out is empty. Then everything in out is older than everything in in, and the order never mixes.',
+    },
+    {
+      t: 'idea',
+      md: '**Each value is pushed once, poured once and popped once.** One dequeue can cost O(n), but the total over any sequence is O(1) per operation: amortised.',
+      points: ['enqueue: push onto in', 'dequeue: if out is empty, pour all of in; pop out', 'never pour while out still holds values'],
+    },
+    {
+      t: 'code',
+      title: 'Queue from two stacks',
+      code: {
+        cpp: `stack<int> in, out;
+void enqueue(int x) { in.push(x); }
+int dequeue() {
+    if (out.empty())
+        while (!in.empty()) { out.push(in.top()); in.pop(); }
+    int x = out.top(); out.pop(); return x;
+}`,
+        java: `ArrayDeque<Integer> in = new ArrayDeque<>(), out = new ArrayDeque<>();
+void enqueue(int x) { in.push(x); }
+int dequeue() {
+    if (out.isEmpty())
+        while (!in.isEmpty()) out.push(in.pop());
+    return out.pop();
+}`,
+        python: `inn, out = [], []
+def enqueue(x): inn.append(x)
+def dequeue():
+    if not out:
+        while inn: out.append(inn.pop())
+    return out.pop()`,
+        js: `const inn = [], out = [];
+const enqueue = (x) => inn.push(x);
+function dequeue() {
+  if (!out.length) while (inn.length) out.push(inn.pop());
+  return out.pop();
+}`,
+        c: `int in[MAXQ], out[MAXQ], ni = 0, no = 0;
+void enqueue(int x) { in[ni++] = x; }
+int dequeue(void) {
+    if (no == 0) while (ni) out[no++] = in[--ni];
+    return out[--no];
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## The other way round
+
+        With one queue, make a stack: after enqueuing x, rotate every older value from the front to the back. x reaches the front, the top.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-stack-from-queue',
+      caption: 'Push pays O(n) to rotate; pop is O(1). Paying at pop time instead works too.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## A stack as a reversing tool
+
+        To reverse the first k values of a queue, pass them through a stack and back, then rotate the other n − k behind them.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-reverse-k',
+      caption: 'After the stack, the reversed block sits at the back. n − k rotations move the rest behind it.',
+    },
+    {
+      t: 'check',
+      ids: ['que-q-ask-pours', 'que-q-amortised', 'que-q-pour-early', 'que-q-worst-single', 'que-q-rotate-count', 'que-q-reverse-k', 'que-q-interleave'],
+    },
+    {
+      t: 'deeper',
+      title: 'The potential argument, and a real-time queue',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **Amortised by potential.** Let Φ = 2 × (size of in). An enqueue costs 1 and raises Φ by 2: amortised 3. A dequeue that pours m values costs about 2m + 1 and lowers Φ by 2m: amortised about 1. Φ starts at 0 and never goes negative, so any sequence of q operations costs at most 3q.
+
+            **Where it is used.** Purely functional languages have no mutable arrays, so their standard queue is exactly this pair of lists (the "banker's queue"). Okasaki's real-time queue goes further and spreads the reversal over later operations, so even the worst single operation is O(1).
+
+            **Interleaving halves.** Move the first half into a second queue; then alternate: one from that queue, then rotate one of the main queue. Each value moves at most twice: O(n).
+
+            **Which way to pay.** In the one-queue stack, push O(n) / pop O(1) suits push-rarely-pop-often loads; the other choice suits the opposite. With two queues you can also swap their names after each push, but one queue is enough.
+          `,
+        },
+      ],
+    },
+  ],
+}
+
+/* ═══════════════════════════════ 4. The deque ═══════════════════════════════ */
+
+export const deque: Page = {
+  id: 'deque',
+  title: 'The deque: both ends',
+  summary: 'A double-ended queue: push and pop at the front and at the back, all O(1). Palindromes, a greedy order, the reveal trick and 0-1 BFS.',
+  minutes: 12,
+  blocks: [
+    {
+      t: 'md',
+      md: `
+        A queue adds at the back and removes at the front. A **deque** (double-ended queue, said "deck") does both at both ends. On a circular array the front can step back as easily as the back steps forward.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-deque',
+      caption: 'pushFront moves head one cell back (wrapping). Nothing in the middle ever moves.',
+    },
+    {
+      t: 'idea',
+      md: '**A deque is a stack at either end and a queue from end to end.** Use it when a problem needs to look at, or remove, the oldest and the newest item.',
+      points: ['pushFront: head = (head − 1 + k) mod k', 'popBack: size − 1; the back is (head + size − 1) mod k', 'C++ deque, Java ArrayDeque, Python collections.deque'],
+    },
+    {
+      t: 'code',
+      title: 'The deque in each language',
+      code: {
+        cpp: `deque<int> d;
+d.push_front(1); d.push_back(2);
+int f = d.front(), b = d.back();
+d.pop_front(); d.pop_back();`,
+        java: `ArrayDeque<Integer> d = new ArrayDeque<>();
+d.addFirst(1); d.addLast(2);
+int f = d.peekFirst(), b = d.peekLast();
+d.pollFirst(); d.pollLast();`,
+        python: `from collections import deque
+d = deque()
+d.appendleft(1); d.append(2)
+f, b = d[0], d[-1]
+d.popleft(); d.pop()`,
+        js: `// No built-in deque: a ring buffer (lesson 2) with
+// pushFront: head = (head - 1 + k) % k; a[head] = x; size++
+// popBack:   size--; x = a[(head + size) % k]
+// Or, when the total is known, an array of 2n cells filled from the middle.`,
+        c: `/* a ring of K cells */
+void push_front(int x) { head = (head - 1 + K) % K; a[head] = x; size++; }
+void push_back(int x)  { a[(head + size++) % K] = x; }
+int pop_front(void) { int x = a[head]; head = (head + 1) % K; size--; return x; }
+int pop_back(void)  { return a[(head + --size) % K]; }`,
+      },
+    },
+    {
+      t: 'md',
+      md: `
+        ## Front or back?
+
+        Numbers arrive one at a time; each goes to the front or the back. To make the final sequence as small as possible, put a number in front only when it beats the current front.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-deque-min',
+      ask: [{ at: 'front', nth: 2, q: 'que-q-ask-dequemin' }],
+      caption: 'A number placed at the front now stays ahead of everything already there, so only the front decides.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## Replay on positions
+
+        Arrange a deck so the reveal-then-move-to-bottom process shows the cards sorted. Do not search: run the process on positions and fill them with the sorted cards.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-reveal',
+      caption: 'The process only moves positions. Whatever it reveals first gets the smallest card.',
+    },
+    {
+      t: 'md',
+      md: `
+        ## 0-1 BFS
+
+        Steps cost 0 (open cell) or 1 (break a wall). A free step goes to the **front**, a paid one to the **back**. The deque stays sorted, so it replaces Dijkstra's heap.
+      `,
+    },
+    {
+      t: 'viz',
+      algo: 'que-zero-one',
+      caption: 'The deque only ever holds distances d and d + 1, in order. The front is always a smallest one.',
+    },
+    {
+      t: 'check',
+      ids: ['que-q-ask-dequemin', 'que-q-deque-ops', 'que-q-palindrome', 'que-q-reveal', 'que-q-zero-one', 'que-q-zero-one-why', 'que-q-deque-which'],
+    },
+    {
+      t: 'deeper',
+      title: 'How real deques are built, and why 0-1 BFS is correct',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+            **Inside the libraries.** Java's ArrayDeque is a power-of-two ring that doubles when full. Python's deque is a doubly linked list of 64-slot blocks, so it never copies on growth. C++'s std::deque is an array of pointers to fixed blocks, so push_front and push_back are O(1) and indexing d[i] is still O(1), but elements are not contiguous.
+
+            **Why 0-1 BFS works.** Claim: the deque's distances never decrease from front to back and differ by at most 1. Popping u with distance d, a free neighbour gets d and goes to the front (≤ every distance there), a paid one gets d + 1 and goes to the back (≥ every distance there, since all are ≤ d + 1). So the front is always a minimum, exactly what Dijkstra would pick, without a heap: O(V + E).
+
+            **Palindromes.** Comparing front and back and popping both is the two-pointer scan written with a deque. The deque version is handy when characters arrive as a stream and you want to process both ends as they become known.
+
+            **The reveal trick, reversed.** You can also build the deck backwards: take the sorted cards largest first; for each, move the bottom card to the top, then put the new card on top. That is the reveal process run in reverse on a deque.
+          `,
+        },
+      ],
+    },
+  ],
+}

@@ -228,7 +228,7 @@ lessons keep their old page id where the lesson still exists.
 | 16 | Intervals and sweep line | planned |
 | 17 | Linked lists | planned (old version live) |
 | 18 | Stacks | done: 10 lessons (9 + chapter test), 25 animations, 71 quiz questions, 36 judged problems |
-| 19 | Queues and deques | planned |
+| 19 | Queues and deques | done: 9 lessons (8 + chapter test), 24 animations, 74 quiz questions, 30 judged problems |
 | 20 | Design problems | done: 9 lessons (8 + chapter test), 23 animations, 71 quiz questions, 30 judged problems |
 | 21 | Binary trees | planned |
 | 22 | Binary search trees | planned |

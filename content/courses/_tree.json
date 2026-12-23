@@ -714,7 +714,8 @@
       {
        "id": "queues",
        "title": "Queues & deques",
-       "href": "/courses/dsa/queues"
+       "href": "/courses/dsa/queues",
+       "pages": 9
       },
       {
        "id": "design",
