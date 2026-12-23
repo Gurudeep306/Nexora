@@ -43,11 +43,12 @@ export const copy: Algorithm = {
       t.step('start', `The caller has a box x with ${x} in it.`)
       const go = (call: string, first: boolean) => {
         S.clear().push('grow', { n: x }).copy('x', 'n').role('n', 'active')
-        t.step(call, first ? 'The value is copied into n. Two boxes now, with nothing between them.' : 'The same call again, with a new copy.')
+        t.step(call, first ? 'The value is copied into n. That is a second box.' : 'The same call again, with a new copy.')
         S.clear().set('n', x + add).role('n', 'active')
         t.step('change', `grow changes its own box: n is ${x + add}. x is still ${x}.`)
       }
       go('call1', true)
+      t.ask({ q: 'grow is over. What is x now?', answer: String(x), wrong: [String(x + add), String(add), String(x - 1)] })
       S.clear().pop()
       t.step('ret1', `The frame is gone, and nobody kept the ${x + add}. x never moved.`)
       go('call2', false)
@@ -81,7 +82,7 @@ export const swap: Algorithm = {
         S.push(home(lang), { a, b })
         t.step('start', 'The goal: one function that swaps a and b.')
         S.push('swap', {}).refTo('p', 'a').refTo('q', 'b')
-        t.step('call', `No numbers are copied. p and q are ${word(lang)}s: they lead to the caller's own boxes.`)
+        t.step('call', `p and q are ${word(lang)}s: they lead to the caller's own boxes.`)
         S.set('old', a).role('old', 'active')
         t.step('keep', `Follow p and keep what is there: ${a}.`)
         S.clear().set('a', b, 1).role('a', 'active', 1)
@@ -91,7 +92,7 @@ export const swap: Algorithm = {
         S.clear().pop()
       } else if (lang === 'java') {
         S.push('main', {}).object('pair', 'array', [a, b]).ref('pair', 'pair')
-        t.step('start', 'Java copies numbers, so a function cannot reach a and b. Put both in an array.')
+        t.step('start', 'The array holds both numbers.')
         S.push('swap', {}).ref('xs', 'pair')
         t.step('call', 'xs leads to the same array as pair.')
         S.set('old', a).role('old', 'active')
@@ -103,7 +104,7 @@ export const swap: Algorithm = {
         S.clear().pop()
       } else {
         S.push(home(lang), { a, b })
-        t.step('start', 'A function here cannot reach a and b. It can hand two values back.')
+        t.step('start', 'swapped will hand two values back.')
         S.push('swapped', { p: a, q: b }).copy('a', 'p').copy('b', 'q')
         t.step('call', 'p and q are two new boxes, filled from a and b.')
         S.clear().gives(`${b}, ${a}`)
@@ -114,6 +115,7 @@ export const swap: Algorithm = {
         t.step('second', `And the second one in b: ${a}.`)
         S.clear()
       }
+      t.ask({ q: 'What does the caller print?', answer: `${b} ${a}`, wrong: [`${a} ${b}`, `${b} ${b}`, `${a} ${a + 1}`, `${a + 1} ${a}`] })
       t.print(`${b} ${a}`)
       t.step('done', reaches(lang) ? 'swap is gone, and the caller sees the change.' : lang === 'java' ? 'swap is gone. The array it changed is still there.' : 'Swapped, because the caller stored what came back.')
     })
@@ -152,6 +154,7 @@ function shared(t: T, S: TCalls, xs: number[], lang: PlLang) {
   const grow = lang === 'go'
   S.clear().object('two', grow ? 'a new, longer list' : 'another list', grow ? [9, ...xs.slice(1), 4] : [0]).ref('xs', 'two')
   t.step('point', grow ? 'There was no room for a 4, so append made a new list. Only xs leads to it.' : 'Now xs is pointed at another list. nums is not asked.')
+  t.ask({ q: 'What does nums show now?', answer: [9, ...xs.slice(1)].join(' '), wrong: [xs.join(' '), grow ? [9, ...xs.slice(1), 4].join(' ') : '0', 'nothing'] })
   S.pop().drop('two')
   t.print([9, ...xs.slice(1)].join(' '))
   t.step('done', `The caller sees the 9, and nothing of the ${grow ? '4' : 'other list'}.`)
@@ -164,6 +167,7 @@ function copied(t: T, S: TCalls, xs: number[]) {
   t.step('call', `A plain parameter copies every number: ${xs.length} here.`)
   S.put('two', 0, 9, 'active')
   t.step('put', 'The 9 goes into the copy.')
+  t.ask({ q: 'What does nums show now?', answer: xs.join(' '), wrong: [[9, ...xs.slice(1)].join(' '), 'nothing', '0'] })
   S.clear().pop().drop('two')
   t.step('ret', 'The copy is thrown away. nums never changed.')
   S.push('kept', {}).ref('xs', 'one')
@@ -182,6 +186,7 @@ function given(t: T, S: TCalls) {
   t.step('call', '&mut lends the list. xs may change it, and must give it back.')
   S.put('one', 0, 9, 'active')
   t.step('put', 'The 9 goes into the one list there is.')
+  t.ask({ q: 'Who owns the list after the call?', answer: 'nums', wrong: ['xs', 'nobody'] })
   S.clear().pop()
   t.step('ret', 'The loan is over. nums owns the list as before, with the 9 in it.')
   S.set('nums', 'moved').push('take', {}).ref('xs', 'one')
@@ -206,6 +211,7 @@ export const lend: Algorithm = {
       const S = t.calls('calls', 'Call stack')
       S.push(home(lang), {}).object('one', 'the list', xs).ref('nums', 'one')
       t.step('start', 'total only has to read the numbers.')
+      t.ask({ q: 'How many numbers will be copied?', answer: 'none', wrong: ['all of them', 'only the first'] })
       S.push('total', {}).ref('xs', 'one').set('sum', 0)
       t.step('call', guarded ? 'One arrow goes over, however long the list. The type says: read only.' : 'One arrow goes over, however long the list is.')
       let sum = 0
@@ -252,6 +258,7 @@ export const text: Algorithm = {
         t.step('call', 's leads to the caller\'s own letters.')
         S.put('one', w.length + 1, '\\0').clear().put('one', w.length, '!', 'active')
         t.step('add', 'strcat writes over the \\0 and puts a new one behind.')
+        t.ask({ q: 'What does the caller print?', answer: `${w}!`, wrong: [w, `${w}!!`] })
         S.clear().pop()
         t.print(`${w}!`)
         t.step('done', 'The caller\'s text is longer now. C is the exception here.')
@@ -270,6 +277,7 @@ export const text: Algorithm = {
         S.object('two', 'a new text', [`${w}!`]).put('two', 0, `${w}!`, 'active').ref('s', 'two')
         t.step('add', lang === 'rust' ? 'format! builds a new text. The borrowed one stays as it is.' : 'A text never changes here. + builds a new one, and s now leads to that.')
       }
+      t.ask({ q: 'What does the caller print?', answer: w, wrong: [`${w}!`, 'nothing'] })
       S.clear().pop().drop('two')
       t.print(w)
       t.step('done', `word is still ${w}. To keep the new text, hand it back.`)

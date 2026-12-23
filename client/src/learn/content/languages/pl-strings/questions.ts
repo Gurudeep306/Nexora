@@ -37,6 +37,7 @@ export const questions: Question[] = [
     prompt: 'A search gives you position 0. What does that mean?',
     options: ['It was not found', 'The text begins with it', 'The text is empty', 'It was found zero times'],
     answer: 1,
+    miss: ['“Not found” has a value of its own, such as −1. 0 is a real position.', '', 'In an empty text there would be nothing to find.', 'The answer is a place, not a count.'],
     explain: '0 is the first position. A test like “greater than 0” misses exactly this case.',
   },
   {
@@ -46,7 +47,7 @@ export const questions: Question[] = [
     kind: 'array',
     difficulty: 'hard',
     title: 'Matches that overlap',
-    prompt: 'You look for “aa” in “aaaa”, and go on **one** place after the start of each match. Which positions do you find? Write them with commas.',
+    prompt: 'You look for “aa” in “aaaa”, and go on **one** place after the start of each match. Which positions do you find?',
     answer: [0, 1, 2],
     explain: 'At 0, 1 and 2 there are two a’s in a row. Go on after the **end** of each match, and you find only 0 and 2.',
   },
@@ -84,6 +85,7 @@ export const questions: Question[] = [
     prompt: 'You take `s` from 0 to 4, and then from 4 to the end. What happens to the character at 4?',
     options: ['It is in both pieces', 'It is in neither piece', 'It is only in the first', 'It is only in the second'],
     answer: 3,
+    miss: ['Then putting the pieces together would show it twice.', 'Then one character would be lost. The second piece starts with it.', 'The end is left out, so the first piece stops before 4.', ''],
     explain: 'The first piece stops before 4 and the second starts at 4. Put them together and you have `s` again.',
   },
   {
@@ -131,6 +133,7 @@ export const questions: Question[] = [
     prompt: 'Someone types a line with extra spaces between the words. What should you cut at?',
     options: ['Every single space', 'Every run of spaces', 'The first space', 'Every second space'],
     answer: 1,
+    miss: ['Two spaces side by side would then give an empty word.', '', 'Then everything after the first word stays in one piece.', 'Nobody knows how many spaces come together, so this cuts at random.'],
     explain: 'Cutting at every single space leaves empty words between them. The “into words” tools treat a whole run of spaces as one gap.',
   },
   {
@@ -157,6 +160,7 @@ export const questions: Question[] = [
     prompt: 'Why use a builder instead of making a new text in every step of a long loop?',
     options: ['The old letters are not copied again in every step', 'The + operator can’t join numbers', 'A text can hold only 255 characters', 'A builder sorts the pieces'],
     answer: 0,
+    miss: ['', 'It can’t in some languages, but that is not the reason. A builder is about speed.', 'A text can be millions of letters long.', 'A builder keeps the pieces in the order you add them.'],
     explain: 'A new text needs all its letters copied in, old ones too. A builder has free places and only adds.',
   },
   {
@@ -190,7 +194,7 @@ export const questions: Question[] = [
     difficulty: 'easy',
     title: 'Build, then use',
     prompt: 'Put the steps in order to make “1, 4, 9” with a builder.',
-    items: ['Make an empty builder', 'For each number: add a comma and a space, unless it is the first', 'Still in the loop: add the square', 'After the loop: turn it into a text and print it'],
+    items: ['Make an empty builder', 'In the loop: a comma, but not before the first', 'Add the square', 'Print the text'],
     explain: 'The comma goes in front of every number but the first, so none is left over at the end.',
   },
 
@@ -239,6 +243,7 @@ export const questions: Question[] = [
     prompt: 'You want “ Asha Rao ” to become `asha-rao`. When must the spaces at the ends come off?',
     options: ['Before you replace spaces with dashes', 'After you replace spaces with dashes', 'It makes no difference'],
     answer: 0,
+    miss: ['', 'By then the outer spaces are dashes, and trimming takes off only spaces.', 'Try it with “ a ”: one order gives a, the other -a-.'],
     explain: 'If you replace first, the spaces at the ends are already dashes, and trimming leaves them alone.',
   },
 ]

@@ -16,9 +16,12 @@ width, height = map(int, input().split())
 print(width * height)
 `,
   column: prog`
-print(f"{5:5}")
-print(f"{50:5}")
-print(f"{500:5}")
+# This part reads a, b and c.
+a, b, c = map(int, input().split())
+
+print(f"{a:5}")
+print(f"{b:5}")
+print(f"{c:5}")
 `,
   three: prog`
 import sys

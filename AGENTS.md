@@ -819,15 +819,19 @@ the model farm.
   `in/` folder are in the old format and keep working (old spec
   `docs/languages/README.md`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
-  course labs"; a lab that compiles with warnings fails). Written so far:
-  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-bits`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  course labs"; a lab that compiles with warnings fails). `scripts/languages/first-screen.cjs <topic>`
+  opens every page: picture, sentence and buttons on the first screen, text in pictures never under 11 px. Every folder with
+  an `in/` is in the new format (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
   Its home (`pages/learn-ink/InkLanguages.tsx`, a page per language beside it)
   reads the path from the registry. "Your next language" compares 44 small jobs
   (`pages/learn-ink/languages/compare-data.ts`): never type a result there
   unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
   runs them all and writes the fixture its test reads.
   A language's cheat sheet (`?view=sheet`) is made from the lessons' syntax cards; never write one by hand.
-  Checkpoints and the Keep it card show on the home when their files exist (`languages/parts.ts`).
+  Checkpoints show on the home when their files exist (`languages/parts.ts`). **Keep it** (`src/learn/keep.js`, card
+  `languages/keep/`) brings back up to five missed things a day; **Lesson health** (Admin, `src/learn/health.js`) shows
+  staff where students go wrong, as counts, never names, and only from ten students on. Both read `learn_answers`: a
+  block that asks something reports it with `useAnswered()` (`learn/ui/pl/packs.tsx`).
   **A stage's checkpoint** (`languages/checkpoints/<stage>/`, its `README.md` says how to write one) is one program
   built in four judged steps and *Prove it*, ten questions in two forms and two programs. No answer is typed in on trust:
   `verify.mjs checkpoint/<stage>` runs every question, step and known mistake in every language.

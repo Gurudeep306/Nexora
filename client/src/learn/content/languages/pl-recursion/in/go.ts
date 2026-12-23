@@ -13,7 +13,7 @@ func fact(n int) int {
 	return n * rest              // @give
 }
 // in main
-fmt.Println(fact(n))             // @start,done`,
+fmt.Println(fact({=n}))          // @start,done`,
     'pl-rec-sum': prog`
 func total(xs []int) int {
 	if len(xs) == 0 {
@@ -34,7 +34,7 @@ func steps(n int) {
 	fmt.Println("up", n)         // @after
 }
 // in main
-steps(n)                         // @start,done`,
+steps({=n})                      // @start,done`,
     'pl-rec-fib': prog`
 func fib(n int) int {
 	if n < 2 {
@@ -44,7 +44,7 @@ func fib(n int) int {
 		fib(n-2)                 // @ret
 }
 // in main
-fmt.Println(fib(n))              // @start,done`,
+fmt.Println(fib({=n}))           // @start,done`,
     'pl-rec-depth': prog`
 func upTo(n int) int {
 	if n == 0 {
@@ -54,7 +54,7 @@ func upTo(n int) int {
 }
 
 total := 0                       // @loop
-for k := 1; k <= n; k++ {
+for k := 1; k <= {=n}; k++ {
 	total += k                   // @add
 }
 fmt.Println(total)               // @done`,
@@ -291,6 +291,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 7,
       shows: '0\n',
       why: 'The last call answers 0, and every call above it multiplies by that. A base case must be the true answer for the smallest problem.',
       fix: prog`
@@ -330,6 +331,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [9, 10],
       shows: '8\n',
       why: 'The inner call did hand back an answer, and nobody took it. Its result has to be added.',
       fix: prog`
@@ -341,7 +343,7 @@ func digitSum(n int) int {
 	if n < 10 {
 		return n
 	}
-	return n % 10 + digitSum(n / 10)
+	return n%10 + digitSum(n/10)
 }
 
 func main() {
@@ -369,6 +371,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [9, 10],
       shows: '1\n2\n3\n',
       why: 'Printing waits until the smaller countdown is over. Print first, then call.',
       fix: prog`
@@ -417,6 +420,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 8,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
@@ -464,6 +468,7 @@ func main() {
 }
 `,
       kind: 'runtime',
+      line: 6,
       shows: 'runtime: goroutine stack exceeds 1000000000-byte limit\nfatal error: stack overflow',
       match: 'stack overflow',
       why: '7, 5, 3, 1, −1 and on: it jumps over 0. A base case has to catch every way down.',
@@ -551,6 +556,7 @@ func main() {
 	fmt.Println(power(b, e))
 }
 `,
+      idiom: '`math.Pow` works in `float64`. For ints, a small function like this is normal.',
     },
     digits: {
       starter: prog`
@@ -571,6 +577,7 @@ func main() {
 	fmt.Println(digits(n))
 }
 `,
+      idiom: '`len(strconv.Itoa(n))` is the short way.',
     },
     there: {
       starter: prog`
@@ -592,6 +599,7 @@ func main() {
 	thereAndBack(n)
 }
 `,
+      idiom: 'Go people would write two loops. For trees they do it just like this.',
     },
     climb: {
       starter: prog`
@@ -612,6 +620,7 @@ func main() {
 	fmt.Println(climb(n))
 }
 `,
+      idiom: '`a, b = b, a+b` in a loop answers at once, even for large n.',
     },
     loop: {
       starter: prog`
@@ -632,6 +641,7 @@ func main() {
 	fmt.Println(upTo(n))
 }
 `,
+      idiom: '`n * (n + 1) / 2` needs no loop at all.',
     },
   },
   questions: {

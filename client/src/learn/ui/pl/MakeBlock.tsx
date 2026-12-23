@@ -11,7 +11,7 @@ import { Inline } from '../../md'
 import { CodeText } from './Code'
 import { Done } from './ArrangeBlock'
 import { draftKey, judge, readDraft, slipOf, writeDraft, type JudgeReply, type Make, type Verdict } from './judge'
-import { Beat, FromPack } from './packs'
+import { Beat, FromPack, useAnswered } from './packs'
 
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 
@@ -45,6 +45,7 @@ interface TaskProps {
 
 export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(topic, lang), bare, onPass }: TaskProps) {
   const { items } = useProgress()
+  const answered = useAnswered()
   const item = qKey(`${topic}/${b.id}`)
   const key = draftKey(topic, b.id, lang)
   const [code, setCode] = useState(() => readDraft(key) ?? m.starter)
@@ -65,6 +66,8 @@ export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(to
       const v = await judge(b, code, lang)
       setState({ at: 'done', ...v })
       if (v.all || !isDone(items[item])) mark(item, v.all ? 'correct' : 'wrong')
+      // Running the program they were given is a look, not a try.
+      if (v.all || code !== m.starter) answered('make', b.id, v.all, { pick: v.reply.compileError ? 'compile' : slipOf(b, lang, v.reply)?.id })
       if (v.all) onPass?.(code)
     } catch (e) {
       setState({ at: 'failed', message: (e as Error).message })

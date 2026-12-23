@@ -25,16 +25,17 @@ int odd = count_if(xs, n, is_odd); // @start
 printf("%d\n", odd);             // @done`,
     'pl-fn-closure': prog`
 counter make_counter(int start) {
-    counter c = {start};  // @make
+    counter c = {start};         // @make
     return c;                    // @back
 }
 int next(counter *c) {
     return ++c->count;
 }
 // in main
+counter a = make_counter({=start});
 next(&a);                        // @call1
 next(&a);                        // @call2
-counter b = make_counter(start); // @second
+counter b = make_counter({=start}); // @second
 next(&b);                        // @call3,done`,
     'pl-fn-binding': prog`
 struct note { int n; };
@@ -44,7 +45,7 @@ int show(struct note s) {
 // in main
 int n = first;                   // @start
 struct note s = {n};             // @make
-n = later;                       // @change
+n = {=m};                        // @change
 printf("%d\n", show(s));         // @done`,
     'pl-fn-pipeline': prog`
 int total = 0;                   // @start

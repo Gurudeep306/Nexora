@@ -13,7 +13,8 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-map-put': prog`
-std::unordered_map<std::string, int> m; // @start
+std::unordered_map<std::string,
+                   int> m;    // @start
 for (const auto& key : keys) {
     // hash(key) → bucket        @hash
     m[key] = value;           // @put
@@ -28,7 +29,8 @@ for (int x : xs) {
 std::cout << seen.size();     // @after
 `,
     'pl-map-count': prog`
-std::unordered_map<char, int> count; // @start
+std::unordered_map<char, int>
+    count;                    // @start
 for (char c : word) {
     count[c]++;               // @count
 }

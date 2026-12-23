@@ -40,5 +40,41 @@ fn main() {
     println!("{}", total(numbers[0], numbers.get(1).copied()));
 }
 `,
+  four: prog`
+fn max2(a: i32, b: i32) -> i32 {
+    if a > b { a } else { b }
+}
+
+fn max4(a: i32, b: i32, c: i32, d: i32) -> i32 {
+    max2(max2(a, b), max2(c, d))
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let n: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    println!("{}", max4(n[0], n[1], n[2], n[3]));
+}
+`,
+  area: prog`
+fn area_rect(w: i32, h: i32) -> i32 {
+    w * h
+}
+
+fn area_square(side: i32) -> i32 {
+    area_rect(side, side)
+}
+
+fn main() {
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line).unwrap();
+    let sizes: Vec<i32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    if sizes.len() == 2 {
+        println!("{}", area_rect(sizes[0], sizes[1]));
+    } else {
+        println!("{}", area_square(sizes[0]));
+    }
+}
+`,
 }
 export default solutions

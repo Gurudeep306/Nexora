@@ -180,6 +180,8 @@ export interface Structure {
   chains?: (string | null)[]
   /** array: small cells close together (bit strings, an input tape). */
   dense?: boolean
+  /** array: one short row with its name beside it, and no room kept for indexes or tags. */
+  inline?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
   /** table: column names (headers). */
@@ -253,7 +255,11 @@ export interface Structure {
   ends?: [string, string]
   /** loop: the counter's block, and the blocks for what runs before and after the loop. */
   centre?: string
+  /** loop: the counter's name, written at its left. */
+  centreName?: string
   gates?: [before: string, after: string]
+  /** loop: which pass this is ("pass 2"), written over the ring. */
+  pass?: string
   /** loop: what each station does ("test", "body"), written inside the ring beside it. */
   jobs?: Record<string, string>
   /** frames: the calls, the first one first; `gives` is the box of the value being handed back. */

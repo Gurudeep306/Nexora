@@ -6,7 +6,7 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 total = 0                        # @start
-for i in range(1, n + 1):        # @loop
+for i in range(1, {=n} + 1):     # @loop
     square = i * i               # @square
     total += square              # @add
 print(total)                     # @done`,
@@ -17,14 +17,14 @@ def sell(price):                 # @call
     global till
     till += price                # @add
 
-sell(a)                          # @sale1
-sell(b)                          # @sale2
+sell({=a})                       # @sale1
+sell({=b})                       # @sale2
 print(till)                      # @done`,
     'pl-scope-shadow': prog`
-x = outer                        # @outer
+x = {=outer}                     # @outer
 
 def show():
-    x = inner                    # @inner
+    x = {=inner}                 # @inner
     print(x)                     # @use
 
 show()                           # @leave
@@ -37,15 +37,16 @@ def tick():
     print(fresh, tick.kept)      # @ret
 
 tick.kept = 0                    # @start
-for _ in range(calls): tick()    # @done`,
+for _ in range({=calls}):
+    tick()                       # @done`,
     'pl-scope-lookup': prog`
-x = 1; total = 7                 # @search
+x, total = 1, 7                  # @search
 
 def outer():
-    x = 2; w = 5                 # @search
+    x, w = 2, 5                  # @search
     def inner():
         y = 3                    # @search
-        print(name)              # @start,found,error
+        print({=name})           # @start,found,error
     inner()`,
   },
   syntax: {
@@ -171,7 +172,7 @@ for i in range(10, 12):       # the same i, used again
 print(total)
 `,
       out: '35\n',
-      ask: { options: ['35', '14', '21', '38'], why: 'The second loop simply gives i new values. total is never reset: 14 + 10 + 11 = 35.' },
+      ask: { options: ['35', '14', '21', '38'], miss: ['', 'That is after the first loop only.', 'That is what the second loop adds. total already held 14.', 'total never starts again, but nothing else is added either.'], why: 'The second loop simply gives i new values. total is never reset: 14 + 10 + 11 = 35.' },
     },
     globals: {
       code: prog`
@@ -256,55 +257,74 @@ g()
   breaks: {
     blocks: {
       code: prog`
-age = 15
-if age >= 18:
-    ticket = "adult"
+def show():
+    for i in range(1, 4):
+        square = i * i
+        print(square)
 
-print(ticket)
+
+show()
+print("last:", square)
 `,
       kind: 'runtime',
-      shows: "NameError: name 'ticket' is not defined",
-      match: "name 'ticket' is not defined",
-      why: 'The if did not run, so ticket was never made. A name exists only after its line has run.',
+      line: [3, 8],
+      shows: "1\n4\n9\nNameError: name \'square\' is not defined",
+      match: "name 'square' is not defined",
+      why: 'square belongs to the function show. When show ends, its room closes and square is gone.',
       fix: prog`
-age = 15
-ticket = "child"
-if age >= 18:
-    ticket = "adult"
+def show():
+    for i in range(1, 4):
+        square = i * i
+        print(square)
+    return square
 
-print(ticket)
+
+last = show()
+print("last:", last)
 `,
-      out: 'child\n',
+      out: '1\n4\n9\nlast: 9\n',
     },
     globals: {
       code: prog`
-calls = 0
+i = 0
 
 
-def hello():
-    calls += 1
-    print("hello", calls)
+def row():
+    global i
+    line = ""
+    i = 0
+    while i < 3:
+        line += "*"
+        i += 1
+    print(line)
 
 
-hello()
+while i < 3:
+    row()
+    i += 1
 `,
-      kind: 'runtime',
-      shows: "UnboundLocalError: cannot access local variable 'calls' where it is not associated with a value",
-      match: 'UnboundLocalError',
-      why: 'hello assigns to calls, so calls is local in all of hello, and it has no value yet.',
+      kind: 'wrong',
+      line: 5,
+      shows: '***\n',
+      why: 'Both loops count with the same shared i, so row leaves it at 3 and the outer loop stops.',
       fix: prog`
-calls = 0
+i = 0
 
 
-def hello():
-    global calls
-    calls += 1
-    print("hello", calls)
+def row():
+    line = ""
+    i = 0
+    while i < 3:
+        line += "*"
+        i += 1
+    print(line)
 
 
-hello()
+while i < 3:
+    row()
+    i += 1
 `,
-      out: 'hello 1\n',
+      out: '***\n***\n***\n',
     },
     shadowing: {
       code: prog`
@@ -321,6 +341,7 @@ report(9)
 print("best", best)
 `,
       kind: 'wrong',
+      line: 5,
       shows: 'new best 9\nbest 0\n',
       why: 'The assignment makes a best that belongs to report. It gets the 9 and goes with the call.',
       fix: prog`
@@ -351,6 +372,7 @@ print(next_ticket())
 print(next_ticket())
 `,
       kind: 'wrong',
+      line: 2,
       shows: '1\n1\n',
       why: 'last is a local, so every call starts it at 0 again.',
       fix: prog`
@@ -378,6 +400,7 @@ def show():
 show()
 `,
       kind: 'runtime',
+      line: [5, 6],
       shows: "UnboundLocalError: cannot access local variable 'price' where it is not associated with a value",
       match: 'UnboundLocalError',
       why: 'The second line of show makes price local in the whole function. The first line then finds it empty.',
@@ -407,6 +430,20 @@ show()
       ],
       out: '18\n',
     },
+    tickets: {
+      lines: [
+        'last = {{0|1}}',
+        'def next_ticket():',
+        '    global last',
+        '    {{last += 1|last = 1}}',
+        '    return last',
+      ],
+      after: prog`
+for _ in range(3):
+    print(next_ticket())
+`,
+      out: '1\n2\n3\n',
+    },
   },
   makes: {
     add: {
@@ -423,6 +460,7 @@ for word in input().split():
     add(int(word))
 print(total)
 `,
+      idiom: 'Most Python programs skip the global: `total = sum(numbers)`.',
     },
     best: {
       starter: prog`
@@ -439,6 +477,7 @@ for word in input().split():
     look(int(word))
 print(best)
 `,
+      idiom: '`max(numbers)` does the whole job.',
     },
     highest: {
       starter: prog`
@@ -450,6 +489,45 @@ def highest(n):
 for word in input().split():
     print(highest(int(word)))
 `,
+      idiom: 'The next stop but two, Closures, does this without a global.',
+    },
+    marks: {
+      starter: prog`
+pupils = int(input())
+total = 0
+for _ in range(pupils):
+    for word in input().split():
+        mark = int(word)
+        total += mark
+    print(total)
+`,
+      idiom: '`print(sum(map(int, input().split())))` does a whole line at once.',
+    },
+    limit: {
+      starter: prog`
+limit = 50
+
+
+def above(speed, allowed):
+    return max(speed - allowed, 0)
+
+
+def near_school(speed):
+    # in this room the limit is 30
+    print(above(speed, limit))
+
+
+def on_the_road(speed):
+    print(above(speed, limit))
+
+
+speed, school = map(int, input().split())
+if school == 1:
+    near_school(speed)
+else:
+    on_the_road(speed)
+`,
+      idiom: 'Pylint warns about such a name: `redefined-outer-name`.',
     },
   },
   questions: {
@@ -465,7 +543,7 @@ def f():
 f()
 print(x)` },
     'sc-sh-java': { answer: 2, explain: 'An if makes no room in Python. There is one x in the function, and it gets the new value.' },
-    'sc-sh-rust': { prompt: 'You wanted a function to change the outer best. What must stand in the function?', options: ['`global best`, then `best = 9`', '`best = 9` alone', '`new best = 9`'], answer: 0, explain: 'The global line says that no new best is wanted.' },
+    'sc-sh-rust': { prompt: 'You wanted a function to change the outer best. What must stand in the function?', options: ['`global best`, then `best = 9`', '`best = 9` alone', '`new best = 9`'], answer: 0, miss: ['', 'That makes a best of its own inside the function.', 'Python has no word new.'], explain: 'The global line says that no new best is wanted.' },
     'sc-look-start': { answer: 1, explain: 'The later assignment makes n local in the whole function. Reading it early raises UnboundLocalError.' },
     'sc-look-lexical': { code: prog`
 x = 1

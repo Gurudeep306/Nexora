@@ -18,9 +18,12 @@ const [width, height] = require("fs").readFileSync(0, "utf8").split(" ").map(Num
 console.log(width * height);
 `,
   column: prog`
-console.log(String(5).padStart(5));
-console.log(String(50).padStart(5));
-console.log(String(500).padStart(5));
+// This part reads a, b and c.
+const [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
+console.log(String(a).padStart(5));
+console.log(String(b).padStart(5));
+console.log(String(c).padStart(5));
 `,
   three: prog`
 const [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);

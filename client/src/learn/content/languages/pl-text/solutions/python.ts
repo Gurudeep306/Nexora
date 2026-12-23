@@ -3,25 +3,34 @@ import { prog } from '../../prog'
 
 const solutions: PackSolutions = {
   twice: prog`
-d = "7"
+# This part reads d.
+d = input()
+
 print(int(d) * 2)
 `,
   room: prog`
-s = "नमस्ते"
+# This part reads s.
+s = input()
+
 left = 20 - len(s.encode())
 print(s, left)
 `,
   quoted: prog`
-print("\"C:\\temp\"")
+# This part reads name.
+name = input()
+
+print(f"\"C:\\{name}\"")
 `,
   report: prog`
-name = "Asha"
-right = 37
-total = 40
+# This part reads name, right and total.
+name, right, total = input().split()
+
 print(f"{name} scored {right} of {total}")
 `,
   hat: prog`
-s = "cat"
+# This part reads s.
+s = input()
+
 print("h" + s[1:])
 `,
 }

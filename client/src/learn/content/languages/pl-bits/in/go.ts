@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-bit-row': prog`
-n := 13   // @start,worth,add
+n := {=n}   // @start,worth,add
 fmt.Println(n)   // @print
 `,
     'pl-bit-combine': prog`
-a := 12   // @start
-b := 10   // @start
+a := {=a}   // @start
+b := {=b}   // @start
 fmt.Println(a & b)   // @and
 fmt.Println(a | b)   // @or
 fmt.Println(a ^ b)   // @xor
@@ -201,6 +201,7 @@ func main() {
 	fmt.Println(seat)
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '8\n',
       why: 'A 0 in front switches to base 8, where 10 means eight. Leave the 0 out.',
@@ -231,6 +232,7 @@ func main() {
 	fmt.Println(p)
 }
 `,
+      line: [7, 8],
       kind: 'wrong',
       shows: '5\n',
       why: 'Adding 2 to a row that already has it carries over into the next switch. | leaves a switch that is on alone.',
@@ -259,6 +261,7 @@ func main() {
 	fmt.Println(color >> 8)
 }
 `,
+      line: 7,
       kind: 'wrong',
       shows: '2580\n',
       why: 'Red is still there, in front of green. & 0xFF keeps only the last 8 bits.',
@@ -305,10 +308,15 @@ package main
 import "fmt"
 
 func main() {
-	lamps := 100101
-	fmt.Println(lamps)
+	// This part reads today.
+	var today int
+	fmt.Scan(&today)
+
+	code := 100101
+	fmt.Println(code + today)
 }
 `,
+      idiom: 'Long rows get a separator: `0b10_0101`.',
     },
     changed: {
       starter: prog`
@@ -317,11 +325,14 @@ package main
 import "fmt"
 
 func main() {
-	before := 29
-	after := 23
+	// This part reads before and after.
+	var before, after int
+	fmt.Scan(&before, &after)
+
 	fmt.Println(before & after)
 }
 `,
+      idiom: '`^` is the usual way to ask what changed. An answer of 0 means: nothing.',
     },
     power: {
       starter: prog`
@@ -330,9 +341,14 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println(1 << 5)
+	// This part reads n.
+	var n int
+	fmt.Scan(&n)
+
+	fmt.Println(n)
 }
 `,
+      idiom: '`1 << n` is the usual way: Go has no power sign.',
     },
     'switch-off': {
       starter: prog`
@@ -341,10 +357,14 @@ package main
 import "fmt"
 
 func main() {
-	lights := 13
+	// This part reads lights.
+	var lights int
+	fmt.Scan(&lights)
+
 	fmt.Println(lights)
 }
 `,
+      idiom: 'Go has a sign of its own for this: `&^`, "and not".',
     },
     pack: {
       starter: prog`
@@ -353,12 +373,14 @@ package main
 import "fmt"
 
 func main() {
-	r := 255
-	g := 136
-	b := 0
-	fmt.Println(r + g + b)
+	// This part reads r, g and b.
+	var r, g, b int
+	fmt.Scan(&r, &g, &b)
+
+	fmt.Println(r | g | b)
 }
 `,
+      idiom: 'To see the parts again, print in hex: `%06X` shows FF8800.',
     },
   },
   questions: {

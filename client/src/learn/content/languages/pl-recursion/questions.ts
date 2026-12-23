@@ -14,6 +14,7 @@ export const questions: Question[] = [
     prompt: 'What is the part of a recursive function that answers directly, without calling itself, called?',
     options: ['The recursive case', 'The base case', 'The return type', 'The stack frame'],
     answer: 1,
+    miss: ['That is the part that does call itself.', '', 'That says what kind of value comes back.', 'That is the room one call takes in memory.'],
     explain: 'The base case answers the smallest problems directly. Without it, or if the calls never reach it, the function never stops calling itself.',
   },
   {
@@ -48,6 +49,7 @@ export const questions: Question[] = [
     prompt: 'A function stops when n is exactly 0 and otherwise calls itself with n − 1. Somebody calls it with −1. What happens?',
     options: ['It hands back 0', 'It hands back −1', 'The calls pile up until the stack is full', 'It is skipped'],
     answer: 2,
+    miss: ['Only n = 0 gives that, and n never gets there.', 'Nothing hands n back.', '', 'Every call runs. That is the trouble.'],
     explain: 'n goes −1, −2, −3 and never meets 0. A test like n <= 0 would catch it.',
   },
 
@@ -62,6 +64,7 @@ export const questions: Question[] = [
     prompt: 'You are writing `count(xs)`, the number of items in a list, recursively. Assume `count(rest)` already works for the list without its first item. What should the recursive case return?',
     options: ['count(rest)', '1 + count(rest)', 'xs[0] + count(rest)', 'count(rest) * 2'],
     answer: 1,
+    miss: ['Then the first item is not counted.', '', 'That adds the item itself. You want to count it.', 'That would double at every step.'],
     explain: 'The full list has one more item than the rest: 1 + count(rest). With "an empty list has 0 items" as the base case, that is the whole function.',
   },
   {
@@ -85,6 +88,7 @@ export const questions: Question[] = [
     prompt: '`rev(s)` turns a text around. The rest is everything but the first letter. What belongs in the recursive step?',
     options: ['first + rev(rest)', 'rev(rest) + first', 'rev(rest) + rev(first)', 'rest + first'],
     answer: 1,
+    miss: ['That puts everything back where it was.', '', 'rev(first) is just first. The call is not needed.', 'That moves one letter and turns nothing around.'],
     explain: 'rev(rest) is the rest backwards. The first letter has to come last. `rest + first` only moves one letter.',
   },
   {
@@ -97,6 +101,7 @@ export const questions: Question[] = [
     prompt: 'You write the step for a list of 5 items. What may you take for granted?',
     options: ['The function works for shorter lists', 'The function works for longer lists', 'The list is sorted', 'Nothing: you must follow every call'],
     answer: 0,
+    miss: ['', 'A longer list would never come to an end.', 'Nobody said so, and it does not matter.', 'Following every call is what you may leave out.'],
     explain: 'If the smallest case is right, and each step is right whenever the smaller call is, then all of it is right.',
   },
 
@@ -127,6 +132,7 @@ export const questions: Question[] = [
       'Recursive functions always run backwards',
     ],
     answer: 1,
+    miss: ['The order is the one you wrote.', '', 'Nothing is ever sorted there.', 'Work before the call runs forwards.'],
     explain: 'A call cannot continue until the call it made returns. So the last call made is the first to reach its after-work, and the first call made is the last.',
   },
   {
@@ -150,6 +156,7 @@ export const questions: Question[] = [
     prompt: 'In which one is the call the very last thing that happens?',
     options: ['return n * f(n - 1)', 'return f(n - 1, total * n)', 'return 1 + f(rest)', 'r = f(n - 1), print n, return r'],
     answer: 1,
+    miss: ['The multiplication is still to do.', '', 'The addition is still to do.', 'The print is still to do.'],
     explain: 'The total travels along, and the answer comes back unchanged. In the others something still waits: a multiplication, an addition, a print.',
   },
 
@@ -175,6 +182,7 @@ export const questions: Question[] = [
     prompt: 'A recursive function makes two recursive calls each time it does not hit the base case. What shape do its calls form?',
     options: ['A line', 'A tree, each call branching into two', 'A circle', 'A single frame'],
     answer: 1,
+    miss: ['That is what one call each would give.', '', 'Nothing leads back to the start.', 'Every call has a frame of its own.'],
     explain: 'One recursive call per call gives a line (like factorial). Two give a branching tree, which can grow very fast.',
   },
   {
@@ -199,6 +207,7 @@ export const questions: Question[] = [
     prompt: 'A recursive function should remember its answers. Where must they be kept?',
     options: ['In a new list made inside each call', 'In a place all calls share', 'In the parameter n', 'Nowhere: the stack keeps them'],
     answer: 1,
+    miss: ['That list is gone when the call ends.', '', 'n only says what is asked.', 'Its frames are gone when the calls end.'],
     explain: 'What a call makes for itself is gone when it ends. All calls have to reach the same place.',
   },
 
@@ -213,6 +222,7 @@ export const questions: Question[] = [
     prompt: 'Your recursion never reaches its base case. How does it end, in your language?',
     options: ['The program is stopped, and nothing in it can prevent that', 'With an error that the program could catch', 'It hands back a wrong number', 'It never ends'],
     answer: 1,
+    miss: ['In your language it is an error, and a program may catch it.', 'Your language does not make it an error you can catch.', 'It never gets as far as handing anything back.', 'Memory is not endless.'],
     explain: 'The stack is full at some point. Then the language, or the system, steps in.',
   },
   {
@@ -230,6 +240,7 @@ export const questions: Question[] = [
       'The compiler limits recursion to 1,000 calls',
     ],
     answer: 1,
+    miss: ['Slow is not the same as full.', '', 'A loop has variables too. It only needs them once.', 'Some languages have such a limit, but not all, and the reason is the memory.'],
     explain: 'All million calls are still waiting when the deepest one runs, so a million frames exist at once. A loop has one frame and just updates its variables.',
   },
   {

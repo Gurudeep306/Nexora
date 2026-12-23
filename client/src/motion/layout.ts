@@ -20,6 +20,8 @@ export interface Placed extends Rect {
   wrap?: number
   /** Where pointer tags sit for this block. */
   tagSide: 'top' | 'bottom' | 'right'
+  /** No pointer tag ever sits here, so the picture keeps no room for one. */
+  tagless?: boolean
   /** How this block arrives and leaves (stack drops in, queue slides in). */
   enter: [number, number]
   /** The block's `under` caption sits to its left (hash buckets) instead of under it. */
@@ -419,9 +421,9 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
       } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
-      else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
+      else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' || s?.kind === 'loop' ? 44 : CELL, tw + (s?.kind === 'loop' ? 14 : 24))
       // A variable's box is at least as wide as its name (the caption above it).
-      if ((s?.kind === 'scope' || s?.kind === 'loop' || s?.kind === 'frames') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
+      if ((s?.kind === 'scope' || s?.kind === 'frames') && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
       data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
     }
   // Pipelines: a lane per request token, given when it first appears and kept
@@ -517,7 +519,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (s?.kind === 'hash') return { w: d, h: 46 }
   if (s?.dense) return { w: d, h: 34 }
   if (s?.kind === 'frames') return { w: d, h: CALL.box }
-  if (s?.kind === 'loop' && b.group !== 'counter') return { w: d, h: 42 }
+  if (s?.kind === 'loop') return { w: d, h: b.group === 'counter' ? 38 : 34 }
   return { w: d, h: CELL }
 }
 
@@ -622,6 +624,18 @@ const array: Builder = (s, f, m, width) => {
   let { w, h } = first ? size(f, m, s, first) : { w: CELL, h: CELL }
   const gap = s.dense ? 3 : 8
   const pad = s.dense ? 5 : 8
+  if (s.inline) {
+    // Its name stands beside the cells, so the row takes one line of the picture.
+    const name = s.title ? textWidth(s.title, 12, false) + 12 : 0
+    while (name + order.length * (w + gap) > width && w > 24) w -= 1
+    return {
+      blocks: order.flatMap((id, i) => (id && f.blocks[id] ? [{ id, x: name + i * (w + gap), y: 0, w, h, tagSide: 'bottom' as const, tagless: true, enter: [0, -10] as [number, number] }] : [])),
+      trays: [],
+      marks: s.title ? [{ id: `${s.id}-name`, text: s.title, x: 0, y: h / 2 + 4, anchor: 'start', sans: true }] : [],
+      w: name + order.length * (w + gap) - gap,
+      h,
+    }
+  }
   // Shrink cells a little before wrapping.
   while (order.length * (w + gap) + 2 * pad > width && w > (s.dense ? 22 : 40)) {
     w -= 2
@@ -1399,46 +1413,68 @@ const scope: Builder = (s, f, m, width) => {
 
 /**
  * A loop as a ring: the stations clockwise from the top, the counter in the
- * middle, what runs before and after the loop above the ring. One
- * size for the whole run.
+ * middle, what runs before and after the loop above the ring with the pass
+ * between them. Kept small on purpose: a ring with a row of values over it
+ * still has readable text on a phone. One size for the whole run.
  */
 const loop: Builder = (s, f, m, width) => {
   const ids = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
   if (!ids.length) return { blocks: [], trays: [], w: 0, h: 0 }
-  const st = size(f, m, s, ids[0])
+  // Every station is as wide as its own code needs, so a long line widens only its own box.
+  // It holds the word for its job too, with room for the arrow that lands beside that word.
+  const st = ids.map((id) => {
+    const z = size(f, m, s, id)
+    return { ...z, w: Math.max(z.w, s.jobs?.[id] ? textWidth(s.jobs[id], 12, false) + 54 : 0) }
+  })
+  const H = st[0].h
   const mid = s.centre && f.blocks[s.centre] ? size(f, m, s, s.centre) : { w: 0, h: 0 }
   const gates = (s.gates ?? []).filter((id) => f.blocks[id])
-  const gate = gates.length ? size(f, m, s, gates[0]) : { w: 0, h: 0 }
+  const gate = gates.map((id) => size(f, m, s, id))
   const four = ids.length > 3
   const NAME = 18
-  // Two stations side by side, with an arrow (or the counter) between them; wider apart where there is room, so the ring looks round.
-  const room = Math.max(46, Math.min(96, width - 2 * st.w - 16))
-  const across = ids.length < 3 ? st.w + 2 * 62 : 2 * st.w + (four && mid.w ? Math.max(room, mid.w + 2 * 22) : room)
-  const w = Math.max(across, 2 * gate.w + 56)
+  // A labelled way out of the first station ("false") needs an arrow long enough to be seen around its label.
+  const JOIN = Object.values(f.links).some((l) => l.from === ids[0] && l.label && s.gates?.includes(l.to)) ? 44 : 28
+  // The two stations beside each other, left then right (a ring of two has none).
+  const pair = four ? [st[3], st[1]] : ids.length === 3 ? [st[2], st[1]] : [{ w: 0 }, { w: 0 }]
+  const sides = pair[0].w + pair[1].w
+  // An arrow (or the counter) runs between them; wider apart where there is room, so the ring looks round.
+  const room = Math.max(38, Math.min(96, width - sides - 32))
+  const across = ids.length < 3 ? Math.max(...st.map((z) => z.w)) + 2 * 62 : sides + (four && mid.w ? Math.max(room, mid.w + 2 * 22) : room)
+  const pass = s.pass ? textWidth(s.pass, 12, false) : 0
+  const w = Math.max(across, gate.reduce((a, z) => a + z.w, 0) + Math.max(38, pass + 8))
   const cx = w / 2
-  const top = gates.length ? gate.h + 36 : TAG_BAND
-  // Down the middle: the first station and its job, the counter with its name and old value, then the last row.
-  const inner = NAME + 26 + mid.h + 18 + NAME
-  const low = top + st.h + (four ? inner + 34 : inner)
-  const midY = top + st.h + NAME + 26
+  const top = gate.length ? gate[0].h + JOIN : pass ? 22 : 0
+  // Down the middle: the first station and its job, the counter with its old value, then the last row.
+  const inner = NAME + 10 + mid.h + 18 + NAME
+  const low = top + H + (four ? inner + 34 : inner)
+  const midY = top + H + NAME + 10
+  const beside = midY + mid.h / 2 - H / 2
+  const left = cx - across / 2
+  const right = cx + across / 2
   const place: [number, number][] = four
-    ? [[cx - st.w / 2, top], [cx + across / 2 - st.w, midY + mid.h / 2 - st.h / 2], [cx - st.w / 2, low], [cx - across / 2, midY + mid.h / 2 - st.h / 2]]
+    ? [[cx - st[0].w / 2, top], [right - st[1].w, beside], [cx - st[2].w / 2, low], [left, beside]]
     : ids.length === 3
-      ? [[cx - st.w / 2, top], [cx + across / 2 - st.w, low], [cx - across / 2, low]]
-      : [[cx - st.w / 2, top], [cx - st.w / 2, low]]
+      ? [[cx - st[0].w / 2, top], [right - st[1].w, low], [left, low]]
+      : [[cx - st[0].w / 2, top], [cx - (st[1]?.w ?? 0) / 2, low]]
+  // A labelled shortcut back from the right station (continue) runs up beside the counter, which makes way for its word.
+  const back = ids.length === 3 ? Object.values(f.links).find((l) => l.from === ids[1] && l.to === ids[0] && l.label) : undefined
+  const word = back ? (place[1][0] + st[1].w * 0.16 + place[0][0] + st[0].w * 0.9) / 2 - textWidth(back.label!, 12) / 2 - 12 : Infinity
+  const mx = Math.max(cx - 36, Math.min(cx, word - mid.w / 2))
   const out: Placed[] = []
   const marks: Mark[] = []
   ids.forEach((id, i) => {
     const [x, y] = place[i] ?? place[0]
     const last = y === low
-    out.push({ id, x, y, w: st.w, h: st.h, tagSide: last ? 'bottom' : 'top', enter: [0, 0] })
+    out.push({ id, x, y, w: st[i].w, h: H, tagSide: last ? 'bottom' : 'top', tagless: true, enter: [0, 0] })
     const job = s.jobs?.[id]
     // Under the top and side stations, over the bottom ones: inside the ring, where no arrow runs.
-    if (job) marks.push({ id: `${id}-job`, text: job, x: x + st.w / 2, y: last ? y - 8 : y + st.h + 15, anchor: 'middle', sans: true, clear: true })
+    if (job) marks.push({ id: `${id}-job`, text: job, x: x + st[i].w / 2, y: last ? y - 8 : y + H + 15, anchor: 'middle', sans: true, clear: true })
   })
-  if (s.centre && mid.w) out.push({ id: s.centre, x: cx - mid.w / 2, y: midY, w: mid.w, h: mid.h, tagSide: 'bottom', enter: [0, 0] })
-  gates.forEach((id, i) => out.push({ id, x: i ? w - gate.w : 0, y: 0, w: gate.w, h: gate.h, tagSide: 'top', enter: [0, 0] }))
-  return { blocks: out, trays: [], marks, w, h: low + st.h + TAG_BAND }
+  if (s.centre && mid.w) out.push({ id: s.centre, x: mx - mid.w / 2, y: midY, w: mid.w, h: mid.h, tagSide: 'bottom', tagless: true, enter: [0, 0] })
+  if (s.centreName && mid.w) marks.push({ id: `${s.id}-centre`, text: s.centreName, x: mx - mid.w / 2 - 8, y: midY + mid.h / 2 + 4, anchor: 'end', sans: true, clear: true })
+  if (s.pass) marks.push({ id: `${s.id}-pass`, text: s.pass, x: gate.length > 1 ? (gate[0].w + w - gate[1].w) / 2 : cx, y: gate.length ? gate[0].h / 2 + 4 : 12, anchor: 'middle', sans: true })
+  gates.forEach((id, i) => out.push({ id, x: i ? w - gate[i].w : 0, y: 0, w: gate[i].w, h: gate[i].h, tagSide: 'top', tagless: true, enter: [0, 0] }))
+  return { blocks: out, trays: [], marks, w, h: low + H }
 }
 
 /**
@@ -1578,7 +1614,7 @@ export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
       const built = BUILDERS[s.kind](s, f, m, width)
       if (!built.blocks.length && !built.trays.length && !built.marks?.length && !built.lines?.length) continue
       here.add(s.id)
-      const head = s.title ? TITLE_H : 0
+      const head = s.title && !s.inline ? TITLE_H : 0
       const had = size.get(s.id)
       size.set(s.id, { w: Math.max(had?.w ?? 0, built.w), h: Math.max(had?.h ?? 0, built.h + head) })
       let at = order.indexOf(s.id)
@@ -1678,7 +1714,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   for (const s of f.structures) {
     const built = BUILDERS[s.kind](s, f, m, width)
     if (!built.blocks.length && !built.trays.length && !built.marks?.length && !built.lines?.length) continue
-    const head = s.title ? TITLE_H : 0
+    const head = s.title && !s.inline ? TITLE_H : 0
     const slot = slots?.get(s.id)
     if (slot) {
       // Fixed for the run: the slot's corner, and its row's height for centring.
@@ -1692,7 +1728,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
       y += rowH + gapY
       rowH = 0
     }
-    if (s.title) titles.push({ id: s.id, text: s.title, x, y: y + 14 })
+    if (s.title && head) titles.push({ id: s.id, text: s.title, x, y: y + 14 })
     const wrapAt = wraps(s, m) ? wrapSize(s) : undefined
     for (const b of built.blocks) blocks[b.id] = { ...b, x: b.x + x, y: b.y + y + head, ...(wrapAt ? { wrap: wrapAt } : {}) }
     for (const t of built.trays) trays.push({ ...t, x: t.x + x, y: t.y + y + head })
@@ -1713,6 +1749,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   for (const l of lines) rects.push({ x: Math.min(l.x1, l.x2) - 6, y: Math.min(l.y1, l.y2) - 6, w: Math.abs(l.x2 - l.x1) + 12, h: Math.abs(l.y2 - l.y1) + 12 })
   for (const c of shapes) rects.push({ x: c.cx - c.r, y: c.cy - c.r, w: 2 * c.r, h: 2 * c.r })
   for (const p of Object.values(blocks)) {
+    if (p.tagless) continue
     if (p.tagSide === 'top') rects.push({ x: p.x, y: p.y - TAG_BAND, w: p.w, h: TAG_BAND })
     if (p.tagSide === 'bottom') rects.push({ x: p.x, y: p.y + p.h, w: p.w, h: TAG_BAND + 18 })
     if (p.tagSide === 'right') rects.push({ x: p.x + p.w, y: p.y, w: 70, h: p.h })
