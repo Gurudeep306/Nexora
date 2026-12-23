@@ -782,7 +782,8 @@
       {
        "id": "shortest-paths",
        "title": "Shortest paths",
-       "href": "/courses/dsa/shortest-paths"
+       "href": "/courses/dsa/shortest-paths",
+       "pages": 9
       },
       {
        "id": "mst-dsu",
