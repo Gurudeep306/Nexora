@@ -861,12 +861,14 @@
       {
        "id": "advanced-ds",
        "title": "Advanced data structures",
-       "href": "/courses/dsa/advanced-ds"
+       "href": "/courses/dsa/advanced-ds",
+       "pages": 9
       },
       {
        "id": "geometry",
        "title": "Geometry",
-       "href": "/courses/dsa/geometry"
+       "href": "/courses/dsa/geometry",
+       "pages": 8
       }
      ],
      "at": [
