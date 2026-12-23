@@ -40,7 +40,7 @@ place, asks for a new temporary, and writes **one** line.
 **Rule:** one line and one temporary for each operator. The `=` adds one line that copies, and no temporary.
 
 ::::example{#ex-position level="medium" title="The statement from chapter 1" depth="quick"}
-Translate `position = initial + rate * 60`. All three variables are real, and 60 is an integer.
+It went through [every phase](lesson:phases). Translate `position = initial + rate * 60`. All three variables are real, and 60 is an integer.
 
 :::step{why="The operands of * have different types, so the integer is converted first."}
 `t1 = inttoreal 60`

@@ -34,8 +34,8 @@ problem category. `content/gate-notes/_checks/cd/outline_pyq_assignment.py` fail
 | 11 | Basic blocks and local optimisation | `11-local-optimisation` | Part I | 3 | 10 | 11 | 5 |
 | 12 | Data-flow analysis | `12-data-flow-analysis` | Part J | 3 | 9 | 6 | 5 |
 | 13 | Registers and code generation | `13-registers` | Part J | 2 | 6 | 8 | 1 |
-| 14 | Revision | `14-revision` | Part K | 2 | 3 | 0 | 0 |
-| | **Total** | | | **43** | **133** | **214** | **69** |
+| 14 | Revision | `14-revision` | Part K | 2 | 7 | 0 | 0 |
+| | **Total** | | | **43** | **137** | **214** | **69** |
 
 ## Chapter 1: The compiler, end to end
 
@@ -694,29 +694,31 @@ problem category. `content/gate-notes/_checks/cd/outline_pyq_assignment.py` fail
 
 ## Chapter 14: Revision
 
-### cd-14-01-all-in-one · The whole subject on one page
+### cd-14-01-cd-revision · The whole subject on one page
 
 - Scope: GATE
-- Goal: Recall every rule, table and trick, and find the lesson behind it.
+- Goal: Name the topic of a question at sight, make its first move, and carry one grammar, one block and one program through every method.
 - Needs first: all
-- `pyq_topics`: cd/parsing
-- Traps: Written last, from the finished lessons.
+- `pyq_topics`: none
 - PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which chapter is this question from? | A question's key words are matched to its category and its fastest first move | — |
-| Every trick in one place | Built by script from the tricks of all lessons, as `toc` does with `ch11_trick_page.py` | — |
+| What does the question show? | Six signs in a fixed order; the first yes names the topic and the first move | — |
+| One grammar, five methods | Five grammars, one on each border between LL(1), LR(0), SLR(1), LALR(1) and CLR(1) | — |
+| One block, every count | The same block counted three ways: DAG nodes, SSA names, registers | — |
+| One program, every rule | One program under all five passing rules | — |
+| Two mixed tests | Three questions to name; then `:::mock` tests 1 and 2, 27 minutes each | — |
 
-### cd-14-02-mock-tests · Timed tests
+### cd-14-02-cd-tricks · Every trick on one page
 
 - Scope: GATE
-- Goal: Sit GATE-like tests on the whole subject.
-- Needs first: all
-- `pyq_topics`: cd/parsing
-- Traps: Uses `:::mock`, with questions of our own.
+- Goal: Recall every trick with its condition, and see what happens when the condition is gone.
+- Needs first: `cd-revision`
+- `pyq_topics`: none
 - PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Two timed tests | `:::mock` blocks, one of easy to medium and one of GATE level, with a report by category | — |
+| Every trick in one place | Written by `_checks/cd/ch14_trick_page.py` from the lessons | — |
+| When a trick fails | Two passing rules on two cells, then on one; then test 3 | — |

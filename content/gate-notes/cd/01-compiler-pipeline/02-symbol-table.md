@@ -261,3 +261,5 @@ No. The outer x is 1 when the block ends, and the 2 goes with the inner x.
 - List: up to $n$ looks. Balanced search tree: about $\log_2 n$. Hash table: about 1.
 - One table for each open block. Search from the inside outwards, and stop at the first hit.
 :::
+
+Next: [assembler, linker, loader](lesson:after-the-compiler).

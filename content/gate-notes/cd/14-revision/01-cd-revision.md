@@ -4,7 +4,7 @@ subject: cd
 chapter: revision
 title: "The whole subject on one page"
 order: 1
-prerequisites: [parser-power, attributes, scoping, block-dag, liveness, register-allocation]
+prerequisites: [tokens, parser-power, attributes, scoping, block-dag, liveness, register-allocation]
 pyq_topics: []
 est_minutes: 100
 difficulty: core
@@ -44,6 +44,8 @@ grammar, one block of code and one program through the whole subject. Spend the 
 :::table{#first-code title="The question is about a program" depth="quick"}
 | The question says | First move |
 |:--|:--|
+| how many tokens? | [cut from the front, as long as possible](lesson:tokens) |
+| which phase finds it? | [ask what that phase can see](lesson:phases) |
 | postfix, quadruples, triples | [find what is done last](lesson:trees-and-postfix) |
 | address of an array element | [multiply by what is skipped](lesson:three-address-code) |
 | fewest names in SSA | [count lines and outside names](lesson:ssa) |

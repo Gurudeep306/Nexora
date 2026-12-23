@@ -532,3 +532,5 @@ Old C allows undeclared functions, so our key is “no compilation error”.
 - Error: not a token, lexical. Bad order, syntax. Unknown name or wrong type, semantic. Nobody defines the function, linker.
 - A misspelt keyword is a good name to the scanner.
 :::
+
+Next: [the symbol table](lesson:symbol-table), which every phase reads.

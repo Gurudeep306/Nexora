@@ -10,7 +10,7 @@ The four subjects to build now, in this order:
 |---|---|---|---|---|---|
 | 1 | Discrete Mathematics | `dm` | 392 | Outline done (8 ch, 33 lessons); Ch 1 published; Ch 2 has a plan only | [`dm.md`](dm.md) |
 | 2 | Theory of Computation | `toc` | 306 | Outline done (11 ch, 42 lessons), built in parallel parts | [`toc.md`](toc.md) |
-| 3 | Compiler Design | `cd` | 214 | Outline and shared tools done (14 ch, 43 lessons), built in parallel parts | [`cd.md`](cd.md) |
+| 3 | Compiler Design | `cd` | 214 | Published (14 ch, 43 lessons, 2026-12) | [`cd.md`](cd.md) |
 | 4 | Computer Organisation & Architecture | `coa` | 272 | Nothing yet | [`coa.md`](coa.md) |
 
 The rules for animations and Live Labs are in [`animations.md`](animations.md).

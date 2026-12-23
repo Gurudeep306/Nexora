@@ -202,3 +202,5 @@ Translate the same source with the cross compiler. The result runs on ARM and ma
 - Loader: brings the program into memory and moves its addresses (relocation).
 - Run time: `malloc`, activation records, values.
 :::
+
+Next: [cut a program into tokens](lesson:tokens).

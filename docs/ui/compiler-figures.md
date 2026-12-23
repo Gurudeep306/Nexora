@@ -32,7 +32,7 @@ Each chapter has one file in `compiler/views/`, which only its own part edits:
 | `ll.ts` | 4 | `blocks.ts` | 11 |
 | `lr0.ts` | 5 | `flow.ts` | 12 |
 | `lr.ts` | 6 | `registers.ts` | 13 |
-| `attributes.ts` | 7 | | |
+| `attributes.ts` | 7 | `revision.ts` | 14 |
 
 When a file passes about 400 lines, move the work to `compiler/<chapter>/` and keep the table of views in it. `views.ll.run`
 and `views.ll.cell` are the examples to copy. A view has:

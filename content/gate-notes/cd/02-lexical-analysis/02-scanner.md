@@ -434,3 +434,5 @@ $\lceil 10\,000 / 4096 \rceil = 3$
 - Tokens are regular: pattern, NFA, DFA. Brackets belong to the parser.
 - Two halves, filled in turn. A sentinel saves nearly half of the tests.
 :::
+
+Next: [grammars, and strings with two trees](lesson:ambiguity).

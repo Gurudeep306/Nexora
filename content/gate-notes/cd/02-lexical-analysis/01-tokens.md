@@ -406,3 +406,5 @@ No loop. The first name is `DO7J`.
 - Lexical error: strange character, open quote, open comment. A misspelt word is a good name.
 - FORTRAN: strike the blanks, then look for a comma outside brackets.
 :::
+
+Next: [how a scanner is built](lesson:scanner).
