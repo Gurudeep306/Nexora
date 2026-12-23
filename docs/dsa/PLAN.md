@@ -218,7 +218,7 @@ lessons keep their old page id where the lesson still exists.
 | 6 | Math for DSA | planned (old version live) |
 | 7 | Recursion | planned |
 | 8 | Bit manipulation | planned |
-| 9 | Hashing | planned |
+| 9 | Hashing | built, in review: 9 lessons, cheatsheet, chapter test; 15 animations, 80 questions, 43 judged problems |
 | 10 | Prefix sums | planned |
 | 11 | Two pointers | planned |
 | 12 | Sliding window | planned |
