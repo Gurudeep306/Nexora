@@ -608,7 +608,7 @@
        "id": "complexity",
        "title": "Complexity & Big-O",
        "href": "/courses/dsa/complexity",
-       "pages": 23
+       "pages": 11
       },
       {
        "id": "arrays",
@@ -703,7 +703,7 @@
        "id": "linked-lists",
        "title": "Linked lists",
        "href": "/courses/dsa/linked-lists",
-       "pages": 13
+       "pages": 14
       },
       {
        "id": "stacks",
@@ -787,7 +787,8 @@
       {
        "id": "shortest-paths",
        "title": "Shortest paths",
-       "href": "/courses/dsa/shortest-paths"
+       "href": "/courses/dsa/shortest-paths",
+       "pages": 9
       },
       {
        "id": "mst-dsu",
@@ -813,7 +814,8 @@
       {
        "id": "greedy",
        "title": "Greedy algorithms",
-       "href": "/courses/dsa/greedy"
+       "href": "/courses/dsa/greedy",
+       "pages": 9
       },
       {
        "id": "backtracking",
@@ -849,7 +851,8 @@
       {
        "id": "string-algorithms",
        "title": "String algorithms",
-       "href": "/courses/dsa/string-algorithms"
+       "href": "/courses/dsa/string-algorithms",
+       "pages": 9
       },
       {
        "id": "advanced-ds",
