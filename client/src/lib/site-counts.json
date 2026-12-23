@@ -25,17 +25,18 @@
   },
   "courses": {
     "subjects": 66,
-    "ready": 6,
+    "ready": 7,
     "readyIds": [
       "dsa",
       "dl",
       "os",
       "toc",
+      "cd",
       "dm",
       "engineering"
     ],
-    "chapters": 38,
-    "lessons": 167,
+    "chapters": 52,
+    "lessons": 210,
     "scope": "written lessons on the Courses map (src/routes/courses.js serves the same)"
   },
   "judge": {

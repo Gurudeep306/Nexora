@@ -1,0 +1,23 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "IN and OUT, from the end",
+ "hint": "Choose a graph or change a block, and the sets are worked out again.",
+ "data": {
+  "kind": "live",
+  "graphs": [
+   {
+    "name": "A loop",
+    "lines": ["B1: i = 0; s = 0 -> B2", "B2: t = i * 4; s = s + t -> B3", "B3: i = i + 1; if i < n -> B2 B4", "B4: print s"]
+   },
+   {
+    "name": "No loop",
+    "lines": ["B1: a = 1; b = a -> B2 B3", "B2: a = b + 2 -> B4", "B3: b = c -> B4", "B4: d = a + b"]
+   },
+   {
+    "name": "A block that repeats",
+    "lines": ["B1: x = 1; y = 9 -> B2", "B2: z = x + y; x = z -> B2 B3", "B3: print z"]
+   }
+  ]
+ }
+}

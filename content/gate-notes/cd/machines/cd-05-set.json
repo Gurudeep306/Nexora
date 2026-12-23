@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/set",
+  "title": "Ask every item",
+  "hint": "Write items with one dot each. Capital letters are variables.",
+  "data": {"sets": [{"name": "One of each", "items": ["E → T •", "T → T • * F"]}, {"name": "Two finished", "items": ["A → x •", "B → x •"]}, {"name": "All at once", "items": ["A → x •", "B → x •", "A → x • y"]}, {"name": "Only shifts", "items": ["S → a • b", "S → a • c"]}]}
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "attributes/names",
+  "title": "Three calls, one function",
+  "data": {
+    "programs": [
+      {
+        "name": "three calls",
+        "lines": [
+          "int f(int, bool)",
+          "f(1, true)",
+          "f(1)",
+          "f(true, 1)"
+        ]
+      }
+    ]
+  }
+}

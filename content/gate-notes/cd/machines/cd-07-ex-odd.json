@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Odd or even",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "S → S1 0 { S.odd = S1.odd }",
+      "S → S1 1 { S.odd = S1.odd != true }",
+      "S → ε { S.odd = false }"
+    ],
+    "tries": [
+      "1011",
+      "110"
+    ],
+    "show": [
+      "odd"
+    ]
+  }
+}

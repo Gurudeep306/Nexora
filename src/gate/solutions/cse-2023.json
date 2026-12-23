@@ -1058,7 +1058,7 @@
           "reason": "Swaps the roles: it accepts S3 (false) and rejects S2 (true)."
         }
       ],
-      "shortcut": "Front-end ↔ source language; back-end ↔ target machine. S3 pairs the back-end with the source language, so it is the odd one out.",
+      "shortcut": "Front end: source language. Back end: target machine. S3 ties the back end to the source language, so it is false: B.\n\n- **Works when:** a statement says what an end of the compiler depends on.\n- **Fails when:** it says “every phase of the front end is independent of the source language”. The front end is independent of the **machine** only.",
       "pitfalls": [
         "Mixing up the two dependencies: the front-end is the language-dependent part, the back-end the machine-dependent part."
       ],
@@ -4756,7 +4756,7 @@
           "reason": "Flattens the recursion: the second f3 and the f1 are called by f2(1), not by f2(2), which has only two children."
         }
       ],
-      "shortcut": "Count activations: main 1, f1 2 (from main and from f2(1)), f2 2, f3 3 ⇒ 8 nodes. Only tree (A) has 8 nodes — (B) has 6, (C) 5, (D) 7.",
+      "shortcut": "Count the calls: main 1, `f1` 2, `f2` 2, `f3` 3, so the tree has **8 nodes**. Only A has 8; B has 6, C has 5 and D has 7.\n\n- **Works when:** the options have different numbers of nodes.\n- **Fails when:** two options have the same number. Then compare the children of one node: `f2(2)` calls `f3` and `f2(1)`, nothing else.",
       "pitfalls": [
         "Forgetting that f2 calls f3 first on **every** activation, including the recursive one.",
         "Merging repeated calls into one node — an activation tree has a separate node per call (f3 appears 3 times).",
@@ -4998,7 +4998,7 @@
           "reason": "Matches the fixed point of the backward equations."
         }
       ],
-      "shortcut": "Test $i$ alone: from the exit of B2 every path reaches `i = a + 1` before any read of $i$ ⇒ $i \\notin OUT[B2]$, which kills (C). (A) and (B) both omit $j$ at the exit of B2, although B2 → B4 → B2 reads $j$. Only (D) survives.",
+      "shortcut": "Test one name on which the options differ. j at the exit of B2: B2, B4, B2 is a path, and `j = j - 1` reads j. So j is in OUT of B2, which strikes (A) and (B). i at the exit of B2: both ways reach `i = a + 1`, a write. So i is not there, which strikes (C). Only (D) is left.\n\n- **Works when:** the options are full tables.\n- **Fails when:** you walk only towards EXIT. The loop back to B2 is what keeps j alive.",
       "pitfalls": [
         "Ignoring the back edge B4 → B2: it is what makes $i$ and $j$ live at the exit of B4.",
         "Taking $use[B2] = \\varnothing$ because B2 assigns $i$ and $j$ — the right-hand sides read them first.",
@@ -9379,7 +9379,7 @@
         "number": 2.375,
         "matchesKey": true
       },
-      "shortcut": "The scheme converts a binary number \"integer#fraction\" to decimal: $10.011_2=2+\\tfrac14+\\tfrac18=2.375$.",
+      "shortcut": "Read the number. `2 I1.val + B.val` is binary before the #, and halving once per bit is binary after it: `10.011` $=2+\\frac14+\\frac18=2.375$.\n\n- **Works when:** I grows at its end and F at its front, as here.\n- **Fails when:** the recursion is on the other side: `F → F1 B` with the same halving would read the bits after # in reverse, as .110, and give 2.75.",
       "pitfalls": [
         "Evaluating $F$ left-to-right like $I$: $F$ is right-recursive, so the innermost (rightmost) bit is halved most — each step is $\\tfrac12(\\text{bit}+\\text{rest})$.",
         "Forgetting the $\\tfrac12$ in $F\\to B$, which would give $F=0.75$ and $N=2.75$."

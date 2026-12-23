@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "lr/lookaheads",
+  "title": "Left recursion adds a lookahead later",
+  "data": {
+    "grammars": [
+      {
+        "name": "Left recursive sums",
+        "rules": [
+          "E → E + T | T",
+          "T → id"
+        ]
+      }
+    ],
+    "after": [
+      ""
+    ]
+  }
+}

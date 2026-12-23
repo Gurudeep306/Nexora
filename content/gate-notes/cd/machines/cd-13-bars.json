@@ -1,0 +1,33 @@
+{
+  "kind": "compiler",
+  "view": "registers/bars",
+  "title": "Live ranges as bars",
+  "hint": "A bar runs from the line that writes a value to the last line that reads it. Write your own lines too.",
+  "data": {
+    "programs": [
+      {
+        "name": "Seven lines",
+        "lines": [
+          "a = 1",
+          "b = 2",
+          "c = a + b",
+          "d = a * c",
+          "e = c - d",
+          "f = d + e",
+          "return f"
+        ]
+      },
+      {
+        "name": "Hold one to the end",
+        "lines": [
+          "k = 9",
+          "a = 1",
+          "b = a + 2",
+          "c = a * b",
+          "d = c + k",
+          "return d"
+        ]
+      }
+    ]
+  }
+}

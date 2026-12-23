@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "The swap that works, and the one that does not",
+  "data": {
+    "focus": "passing",
+    "passing": "reference",
+    "choose": [
+      "passing"
+    ],
+    "fixed": true,
+    "program": [
+      "void swap(x, y) {",
+      "  int t = x;",
+      "  x = y;",
+      "  y = t;",
+      "}",
+      "void main() {",
+      "  int a = 3;",
+      "  int b = 8;",
+      "  swap(a, b);",
+      "  print(a, b);",
+      "}"
+    ]
+  }
+}

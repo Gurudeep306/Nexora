@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "blocks/reduce",
+ "title": "A multiplication becomes an addition",
+ "data": {
+  "tries": [
+   {
+    "name": "Steps of 1",
+    "lines": [
+     "i = 0",
+     "t = 4 * i",
+     "x = a[t]",
+     "s = s + x",
+     "i = i + 1",
+     "if i < n goto 2"
+    ]
+   }
+  ]
+ }
+}

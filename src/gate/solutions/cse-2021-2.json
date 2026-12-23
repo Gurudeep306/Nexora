@@ -758,7 +758,8 @@
       "pitfalls": [
         "Real compilers merge parsing with typedef lookup (the \"lexer hack\"), which makes the error look syntactic, but in the textbook seven-phase model it is semantic."
       ],
-      "verification": "The official GATE key is (C)."
+      "verification": "The official GATE key is (C).",
+      "shortcut": "Put `id` for every name: `id id;` is the form of a declaration. The parser accepts it, so an unknown type name is a semantic error: C.\n\n- **Works when:** an unknown word stands where a **type name** may stand.\n- **Fails when:** it stands where no name may stand. `int Integer x;` is a syntax error."
     },
     "cse-2021-2-cs-4": {
       "approach": "Concept tested: **the smallest normalised number**. Normalised values need an exponent field from 1 to 254; the smallest is field 1 with fraction 0, i.e. $1.0 \\times 2^{-126}$.",
@@ -1495,7 +1496,8 @@
       "pitfalls": [
         "Thinking “anything the compiler builds” is an IR — the symbol table is an auxiliary data structure."
       ],
-      "verification": "You can regenerate code from 3AC, an AST or a CFG of 3AC blocks, but not from a symbol table alone."
+      "verification": "You can regenerate code from 3AC, an AST or a CFG of 3AC blocks, but not from a symbol table alone.",
+      "shortcut": "Try `a - b` and `b - a` on each option. The three-address code, the tree and the flow graph differ. The symbol table is a, b both times, so it is not a form of the program: (D).\n\n- **Works when:** the options are structures of a compiler.\n- **Fails when:** the question asks which of them the compiler **uses**. It uses all four."
     },
     "cse-2021-2-cs-14": {
       "approach": "Check each statement against the definitions: turnaround = completion − arrival (contains waiting), scheduling goals, what RR needs to know, and how preemption is triggered.",
@@ -2655,6 +2657,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "After the change each line has one addition. Before the loop 3. In a turn: two lines of one branch and `i = i + 2`, so 3. 100 turns: 3 + 300 = **303**. Each field is loaded once: **2**. That is D.\n\n- **Works when:** both branches cost the same, so it does not matter which runs.\n- **Fails when:** one branch had a third line. Then you must first find how often z > i holds.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3164,6 +3167,7 @@
       "verification": "Same argument in $\\mathbb{R}^2$: at most 2 perpendicular non-zero vectors, e.g. (1,0) and (0,1)."
     },
     "cse-2021-2-cs-38": {
+      "shortcut": "No gap, no change. Nothing runs between $S_1$ and $S_2$, so the place after $S_1$ is the place before $S_2$: OUT($S_1$) = IN($S_2$), option (A). To refute (C), let $S_2$ write b, needed later: b is in OUT($S_2$) and not in OUT($S_1$).\n\n- **Works when:** $S_2$ is the only statement that can follow $S_1$.\n- **Fails when:** $S_1$ has several successors. Then OUT is the union of their INs.",
       "approach": "Use the backward data-flow equations of liveness: OUT of a statement is the union of IN over its successors. Inside a basic block, S1 has exactly one successor, S2.",
       "concepts": [
         "Liveness analysis",
@@ -4280,11 +4284,12 @@
         "number": 8,
         "matchesKey": true
       },
+      "verification": "Seven S-productions, each once with the dot at the start, plus the kernel item S → <•S> = 8.",
+      "shortcut": "Only `S → < S >` moves over `<`, and S stands behind its dot. So the size is 1 + the 7 rules of S = **8**. The second `<` gives the same set again.\n\n- **Works when:** S is the only variable behind a moved dot, and one item moves.\n- **Fails when:** several items move. GOTO(I₀, S) has 4 moved items and 7 from the closure: 11.",
       "pitfalls": [
         "Including S′ → •S — it is in I0 only, not in the GOTO sets.",
         "Forgetting S → •<S> itself in the closure."
-      ],
-      "verification": "Seven S-productions, each once with the dot at the start, plus the kernel item S → <•S> = 8."
+      ]
     },
     "cse-2021-2-cs-52": {
       "approach": "Concept tested: **a function defined by conditions**. Each condition fills a region of the map; fill them all, notice the cells no condition reaches, and minimise with those cells as don't-cares.",

@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/inside",
+  "title": "Every call gets its own record",
+  "data": {
+    "show": [
+      "runtime"
+    ]
+  }
+}

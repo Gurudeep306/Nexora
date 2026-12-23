@@ -1,0 +1,451 @@
+[
+ {
+  "id": "nx-cd-10-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Static scope is used.\n\n```c\nint a = 1, b = 2;\nvoid p(c) {\n  int b = 3;\n  void q() {\n    int a = 4;\n    print(a, b, c);\n  }\n  q();\n}\nvoid main() {\n  p(5);\n}\n```\n\nWhich variables does the `print` on line 6 use?",
+  "options": [
+   {
+    "l": "A",
+    "t": "a of q, b of p, c of p"
+   },
+   {
+    "l": "B",
+    "t": "a of q, the global b, c of p"
+   },
+   {
+    "l": "C",
+    "t": "the global a, the global b, c of p"
+   },
+   {
+    "l": "D",
+    "t": "a of q, b of p, and c cannot be used there"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The smallest box around line 6 is `q`. It declares a.",
+   "One box out is `p`: it declares b and has the parameter c.",
+   "The global a and b are hidden. The output is 4 3 5."
+  ],
+  "concept": "Collect names from the inner box outwards. The first one of each name wins.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`p` has a b of its own, and its box is nearer than the globals."
+   },
+   {
+    "answer": "C",
+    "why": "This starts outside. An inner declaration hides an outer one, not the other way round."
+   }
+  ],
+  "blocks": [
+   "trick-cross-out",
+   "fig-boxes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What does this C program print?\n\n```c\nvoid main() {\n  int s = 0;\n  int x = 1;\n  {\n    int x = 2;\n    s += x;\n    {\n      int x = 3;\n      s += x;\n    }\n    s += x;\n  }\n  s += x;\n  print(s);\n}\n```",
+  "answer": 8,
+  "solution": [
+   "s is declared once, so every block adds to the same s.",
+   "The four additions use x = 2, 3, 2 and 1.",
+   "2 + 3 + 2 + 1 = 8."
+  ],
+  "concept": "At a closing brace the hidden variable is seen again.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "This keeps 3 after the inner block has ended. That x is gone at the brace."
+   },
+   {
+    "answer": 4,
+    "why": "This uses the outer x everywhere. Each block hides it with its own."
+   }
+  ],
+  "blocks": [
+   "ex-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-01-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "```c\nint x = 1;\nvoid f() {\n  print(x);\n  x = x + 1;\n}\nvoid g() {\n  int x = 5;\n  f();\n  print(x);\n}\nvoid main() {\n  g();\n  f();\n}\n```\n\nWhat is printed under static and under dynamic scope?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Static: 1 5 2. Dynamic: 5 5 1"
+   },
+   {
+    "l": "B",
+    "t": "Static: 5 6 1. Dynamic: 1 5 2"
+   },
+   {
+    "l": "C",
+    "t": "Static: 1 5 2. Dynamic: 5 6 1"
+   },
+   {
+    "l": "D",
+    "t": "Static: 1 5 2. Dynamic: 5 6 2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Static: `f` always means the global x. It prints 1 and makes it 2. `g` prints its own 5. The last `f` prints 2.",
+   "Dynamic: called from `g`, `f` means the x of `g`. It prints 5 and makes it 6, and `g` prints 6. The last `f` finds the global, still 1."
+  ],
+  "concept": "A store looks for its name just like a read.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Under dynamic scope the store in `f` changes the x of `g`, so `g` prints 6."
+   },
+   {
+    "answer": "B",
+    "why": "These are swapped."
+   },
+   {
+    "answer": "D",
+    "why": "Under dynamic scope the global never changes here: the only store before the last `f` went to the x of `g`."
+   }
+  ],
+  "blocks": [
+   "ex-two",
+   "trick-pile"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "```c\nint r = 0;\nvoid a() {\n  int x = 10;\n  void b() {\n    r = r + x;\n  }\n  void c() {\n    int x = 100;\n    b();\n  }\n  c();\n  b();\n}\nvoid main() {\n  a();\n  print(r);\n}\n```\n\nLet S be the output under static scope and D the output under dynamic scope. What is D − S?",
+  "answer": 90,
+  "solution": [
+   "Static: `b` is written in `a`, so x is always the x of `a`. r = 10 + 10 = 20.",
+   "Dynamic: first `b` is called by `c`, whose x is 100. Then it is called by `a`, whose x is 10. r = 110.",
+   "110 − 20 = 90."
+  ],
+  "concept": "In a nested program static scope can end between the globals and the caller.",
+  "common_wrong": [
+   {
+    "answer": 180,
+    "why": "This lets both calls of `b` see 100. After `c` has returned, its x is gone."
+   },
+   {
+    "answer": 100,
+    "why": "This is only the difference between the two values of x in one call, with r counted wrongly."
+   }
+  ],
+  "blocks": [
+   "trick-pile",
+   "fig-boxes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-01-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these bindings can be made before the program runs?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The type of a variable declared as `int x`"
+   },
+   {
+    "l": "B",
+    "t": "The variable that a free name means under dynamic scope"
+   },
+   {
+    "l": "C",
+    "t": "The value that a variable gets from the input"
+   },
+   {
+    "l": "D",
+    "t": "The place of a local `int` inside its activation record in C"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: the declaration `int x` fixes the type for every run.",
+   "B: it depends on the callers, and they are known only during the run.",
+   "C: the input is there only during the run.",
+   "D: the compiler lays out the record, so the distance from its start is fixed."
+  ],
+  "concept": "If two runs can disagree, the binding is late.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "With **static** scope this would be early. Dynamic scope makes it late."
+   },
+   {
+    "answer": "D",
+    "why": "The address of the variable is late, but its place inside the record is not."
+   }
+  ],
+  "blocks": [
+   "trick-two-runs",
+   "ex-binding"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Three implementations of a call `f(a)`:\n\n- P: the address of `a` is put in the record, and every use goes through it.\n- Q: the value of `a` is put in the record, and the last value of the parameter is stored into `a` at the return.\n- R: the callee gets a small piece of code that works out the argument, and runs it at every use.\n\nWhich rules are these?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P reference, Q value, R name"
+   },
+   {
+    "l": "B",
+    "t": "P reference, Q value-result, R name"
+   },
+   {
+    "l": "C",
+    "t": "P reference, Q value-result, R need"
+   },
+   {
+    "l": "D",
+    "t": "P value-result, Q reference, R name"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "P has no copy and nothing to store back: reference.",
+   "Q copies in and stores back: value-result.",
+   "R works the argument out again each time: name. By need would keep the first result."
+  ],
+  "concept": "Is there a copy? Is something stored back? Is the text kept?",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "By value nothing is stored back at the return."
+   },
+   {
+    "answer": "C",
+    "why": "By need the code runs only at the first use."
+   }
+  ],
+  "blocks": [
+   "trick-two-questions",
+   "fig-five"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "All parameters are passed by reference. What does this program print?\n\n```c\nvoid f(x, y, z) {\n  y = y + x;\n  z = z + y;\n  x = x + z;\n}\nvoid main() {\n  int a = 1;\n  int b = 2;\n  f(a, b, a);\n  print(a + b);\n}\n```",
+  "answer": 11,
+  "solution": [
+   "x and z are both names for a, and y is a name for b.",
+   "Rewritten: `b = b + a`, `a = a + b`, `a = a + a`.",
+   "b = 3, a = 1 + 3 = 4, a = 8. The sum is 11."
+  ],
+  "concept": "Write the caller's variables into the body, then run it.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "This is the result by value-result: x, y, z are three cells until the return."
+   },
+   {
+    "answer": 3,
+    "why": "This is call by value: main's variables do not change."
+   }
+  ],
+  "blocks": [
+   "trick-rename",
+   "ex-same"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "```c\nvoid f(x, y) {\n  x = x + 1;\n  y = y * x;\n}\nvoid main() {\n  int a = 3;\n  f(a, a);\n  print(a);\n}\n```\n\nWhat is printed by reference, and what by value-result, when copies go back from the first parameter to the last?",
+  "options": [
+   {
+    "l": "A",
+    "t": "16 and 12"
+   },
+   {
+    "l": "B",
+    "t": "12 and 16"
+   },
+   {
+    "l": "C",
+    "t": "16 and 4"
+   },
+   {
+    "l": "D",
+    "t": "12 and 12"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Reference: x and y are both a. a = 4, then a = 4 · 4 = 16.",
+   "Value-result: x = 3 + 1 = 4 and y = 3 · 4 = 12, in two separate cells.",
+   "At the return a = 4, then a = 12."
+  ],
+  "concept": "With an alias, trace the two rules apart. The last copy back wins.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "These are swapped."
+   },
+   {
+    "answer": "C",
+    "why": "4 is stored back first and is then overwritten by the copy of y."
+   },
+   {
+    "answer": "D",
+    "why": "The same variable is passed twice, so the rules can differ."
+   }
+  ],
+  "blocks": [
+   "trick-last-copy",
+   "fig-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "```c\nint i = 2;\nvoid f(x) {\n  i = i + 3;\n  print(x);\n  i = 1;\n  print(x);\n}\nvoid main() {\n  f(i * i);\n}\n```\n\nWhat is printed by value, by need and by name?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Value 4 4, need 4 4, name 25 1"
+   },
+   {
+    "l": "B",
+    "t": "Value 4 4, need 25 1, name 25 25"
+   },
+   {
+    "l": "C",
+    "t": "Value 25 25, need 25 25, name 25 1"
+   },
+   {
+    "l": "D",
+    "t": "Value 4 4, need 25 25, name 25 1"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Value: 2 · 2 is worked out before the body starts: 4 4.",
+   "Need: the first use comes after i = 5, so 25 is worked out and kept: 25 25.",
+   "Name: 25 at the first use. At the second use i is 1: 25 1."
+  ],
+  "concept": "Value works it out at the call, need at the first use, name at every use.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "By need the argument is not worked out at the call, but at the first use, when i is already 5."
+   },
+   {
+    "answer": "B",
+    "why": "Need keeps the first result, so its two outputs are equal. Need and name are swapped here."
+   },
+   {
+    "answer": "C",
+    "why": "By value the change of i cannot reach the copy."
+   }
+  ],
+  "blocks": [
+   "trick-freeze",
+   "ex-name"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Scope is dynamic and parameters are passed by reference.\n\n```c\nint a = 2;\nvoid g(x) {\n  x = x + a;\n}\nvoid f(y) {\n  int a = 5;\n  g(y);\n  g(a);\n  print(a);\n}\nvoid main() {\n  f(a);\n  print(a);\n}\n```\n\nWhat is the sum of the two printed numbers?",
+  "answer": 17,
+  "solution": [
+   "`f(a)` is called in main, so y is the global a.",
+   "`g(y)`: x is the global a. The free a in `g` is looked up in the callers, and `f` has one: 5. The global becomes 2 + 5 = 7.",
+   "`g(a)`: x is the a of `f`, and so is the free a: 5 + 5 = 10.",
+   "Printed: 10 and 7. The sum is 17."
+  ],
+  "concept": "Arguments are found in the caller. Free names in the body need the scope rule.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "This is static scope: the free a in `g` is then the global, and the output is 9 and 4."
+   },
+   {
+    "answer": 12,
+    "why": "This leaves the global a unchanged. It is passed by reference, so `g(y)` changes it."
+   }
+  ],
+  "blocks": [
+   "trick-box-then-cell",
+   "ex-both"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-10-02-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "```c\nint a = 1;\nvoid f(x) {\n  int a = 10;\n  print(x);\n  a = 20;\n  print(x);\n}\nvoid main() {\n  f(a + 1);\n}\n```\n\nScope is **dynamic**. What is printed by name, and what by need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Name 2 2, need 2 2"
+   },
+   {
+    "l": "B",
+    "t": "Name 11 21, need 11 11"
+   },
+   {
+    "l": "C",
+    "t": "Name 11 21, need 2 2"
+   },
+   {
+    "l": "D",
+    "t": "Name 11 21, need 11 21"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Under dynamic scope the text a + 1 is worked out inside `f`, and there the newest a is the local one.",
+   "Name: 10 + 1 = 11, then 20 + 1 = 21.",
+   "Need: 11 at the first use, and it is kept."
+  ],
+  "concept": "By name under dynamic scope, the callee's locals capture the names of the argument.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is static scope, where the argument means the global a."
+   },
+   {
+    "answer": "D",
+    "why": "By need the first result is kept, so the second output cannot change."
+   }
+  ],
+  "blocks": [
+   "ex-both-name",
+   "trick-freeze"
+  ],
+  "source": "nexora"
+ }
+]

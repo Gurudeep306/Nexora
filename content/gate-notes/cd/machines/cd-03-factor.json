@@ -1,0 +1,26 @@
+{
+  "kind": "compiler",
+  "view": "repair/factor",
+  "title": "Write the common start once",
+  "hint": "Write your own rules, and a string for them.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Assign or call",
+        "rules": [
+          "S → id = id | id ( id )"
+        ]
+      },
+      {
+        "name": "Two rounds",
+        "rules": [
+          "S → id = id | id ( ) | id ( id )"
+        ]
+      }
+    ],
+    "tries": [
+      "id = id",
+      "id ( id )"
+    ]
+  }
+}

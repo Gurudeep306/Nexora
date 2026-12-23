@@ -1,0 +1,39 @@
+{
+  "kind": "compiler",
+  "view": "ll/fit",
+  "title": "Two holes at once",
+  "data": {
+    "rules": [
+      "S → (1) | c",
+      "A → a A | (2)"
+    ],
+    "sets": [
+      [
+        "FIRST(S)",
+        "a b c"
+      ],
+      [
+        "FIRST(A)",
+        "a b"
+      ],
+      [
+        "FOLLOW(A)",
+        "$ c"
+      ]
+    ],
+    "options": {
+      "A": [
+        "A S",
+        "ε"
+      ],
+      "B": [
+        "A c",
+        "b"
+      ],
+      "C": [
+        "A | A c",
+        "b"
+      ]
+    }
+  }
+}

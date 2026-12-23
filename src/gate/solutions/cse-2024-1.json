@@ -2796,7 +2796,7 @@
           "reason": "Bottom-up: LR parsing is shift-reduce parsing driven by an LR table (reverse rightmost derivation)."
         }
       ],
-      "shortcut": "Second letter tells the derivation: L**L** = leftmost (top-down), L**R** = rightmost in reverse (bottom-up); shift-reduce is the umbrella name for the LR family.",
+      "shortcut": "Read the letter before the bracket. LL ends in L: leftmost, top-down. LR ends in R: bottom-up. Then the two words: shift-**reduce** goes up from the tokens, **predictive** guesses a rule from the top. So (A) and (D).\n\n- **Works when:** the name ends in LL or LR, or contains reduce or predict.\n- **Fails when:** the name says neither. Operator precedence is bottom-up, recursive descent is top-down.",
       "pitfalls": [
         "Treating \"predictive\" as a bottom-up term because it uses a parsing table — LR parsers use tables too, but predictive parsers are top-down."
       ],
@@ -4248,7 +4248,7 @@
           "reason": "65 is what you get if every ε-rule contributed 0: $10 + 50 + 0 + 5$."
         }
       ],
-      "shortcut": "Each nonterminal = (its per-letter value × number of letters) + its ε-value: $D = 2 \\times 5 - 5 = 5$, $H = 1 \\times 50 - 10 = 40$, $T = 0 \\times 500 - 5 = -5$, $U = 5$ ⇒ $45$.",
+      "shortcut": "Letters times step, plus the ε-value. M: $2\\cdot 5-5=5$. L: $1\\cdot 50-10=40$. C: none, so only its ε gives −5. K: 5. Sum $45$: A.\n\n- **Works when:** each letter adds the same number, and every chain ends in one ε.\n- **Fails when:** a rule multiplies, as in `D.val = 2 * D1.val`. Then the ε-value is multiplied too.",
       "pitfalls": [
         "Forgetting that $T$ still appears (as $\\epsilon$) and contributes $-5$ even though there is no \"C\".",
         "Adding the ε-value once per letter instead of once at the end of the chain."
@@ -4417,7 +4417,7 @@
           "reason": "$T \\to cT$ gives FIRST(T) $= \\{a, b, c\\}$ — no $\\epsilon$ and an extra $c$."
         }
       ],
-      "shortcut": "$\\epsilon \\in$ FIRST(T) forces (2) $= T \\to \\epsilon$ (kills C, D); $c \\in$ FIRST(S) needs $S \\to Rf$ (kills B).",
+      "shortcut": "ε is in FIRST(T), and no printed rule of T can vanish, so (2) is `T → ε`: C and D are out. c is in FIRST(S), and `f R` starts only with f: B is out. **A**.\n\n- **Works when:** each hole is tested against its own FIRST set, which needs no other work.\n- **Fails when:** two options have the same first symbols. `R f` and `R f R` start alike, and only FOLLOW(R) separates them.",
       "pitfalls": [
         "Forgetting that a nullable $R$ in $S \\to Rf$ lets $f$ into FIRST(S).",
         "Taking FOLLOW(T) only from $S \\to daT$ and missing the $c$ contributed by $R \\to cTR$."
@@ -4635,7 +4635,7 @@
           "reason": "Leaders L1, L3, L4, L10, L11, L13, L15 ⇒ 7 blocks; L4–L9 has 6 instructions."
         }
       ],
-      "shortcut": "3 jumps ⇒ up to 3 targets + 3 fall-through leaders + L1 = 7 leaders (all distinct here). The longest straight run without a leader or a jump inside is L4…L9 = 6.",
+      "shortcut": "Read only the jumps. Targets 11, 4, 3; lines after them 10, 13, 15; and line 1. One set: {1, 3, 4, 10, 11, 13, 15}, so **7** blocks. Write 16 behind them: the gaps are 2, 1, 6, 1, 2, 2, 1, so the largest block has **6** lines. That is D.\n\n- **Works when:** every line has its number, and the set holds each number once.\n- **Fails when:** you skip the 16. If the last block were the longest, you would miss it.",
       "pitfalls": [
         "Forgetting rule 3 — the instruction right after a conditional jump starts a new block.",
         "Ending a block before the jump instead of including the jump as its last instruction.",

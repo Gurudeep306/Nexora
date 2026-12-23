@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "code/statement",
+ "title": "The labels of a while loop",
+ "hint": "L1 is begin, L2 is S.next.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "while",
+    "lines": [
+     "while (a < b) a = a + c;"
+    ]
+   }
+  ],
+  "values": "a=0 b=2 c=1",
+  "mode": "run"
+ }
+}
