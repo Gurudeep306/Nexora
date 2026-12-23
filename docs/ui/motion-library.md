@@ -182,6 +182,10 @@ structure the same rule holds: wrapped array rows, grid and timeline heading
 columns, tree level spacing and grid gaps keep what the run needs anywhere.
 Use `layoutFrame` alone only for a single picture.
 
+A frame with `snug: true` (`trace(body, { snug: true })` in a lesson) is laid out with tight spacing: smaller boxes and
+gaps, and room for pointer tags and captions only where the run has any. Use it when a picture with several parts is scaled
+down on a phone and its text falls under 11 px. Runs without it are laid out as before.
+
 ## Between the pictures
 
 The choreography keeps every box clear while it moves (VISUALS.md §1, change

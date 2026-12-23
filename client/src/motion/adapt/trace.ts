@@ -48,6 +48,8 @@ export const SIDE_KINDS = new Set<TStructure['kind']>(['vars', 'output', 'calls'
 export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage)
 
 interface Ctx {
+  /** Tight spacing: each file's boxes are only as wide as that file needs. */
+  snug: boolean
   blocks: Record<string, Block>
   links: Record<string, Link>
   pointers: Pointer[]
@@ -361,7 +363,7 @@ function files(c: Ctx, s: Extract<TStructure, { kind: 'files' }>): MStructure {
   const order = s.parts.map((p) => {
     const id = bid(s.id, p.id)
     place[id] = p.file
-    c.blocks[id] = { id, of: s.id, shape: 'cell', group: 'file', fields: [{ key: 'v', value: p.text }], tone: tone(p.role) }
+    c.blocks[id] = { id, of: s.id, shape: 'cell', group: c.snug ? `file:${p.file}` : 'file', fields: [{ key: 'v', value: p.text }], tone: tone(p.role) }
     return id
   })
   for (const u of s.uses) {
@@ -403,7 +405,7 @@ function scope(c: Ctx, s: Extract<TStructure, { kind: 'vars' }>): MStructure {
 
 /** One trace frame as a Motion frame (stage structures only). */
 export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new Set<string>(), layouts = new Map<string, GraphPositions>()): MFrame {
-  const c: Ctx = { blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
+  const c: Ctx = { snug: !!f.snug, blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
   const structures: MStructure[] = []
   // The variables come first on the stage (where the line's effect shows), then the data.
   for (const s of f.structures) if (s.kind === 'vars' && s.onStage) structures.push(scope(c, s))
@@ -449,7 +451,8 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
         break
     }
   }
-  return { structures, blocks: c.blocks, links: c.links, pointers: c.pointers, vars: {}, note: { title: f.note } }
+  if (f.snug) for (const b of Object.values(c.blocks)) if (b.shape === 'record') b.narrow = true
+  return { structures, blocks: c.blocks, links: c.links, pointers: c.pointers, vars: {}, note: { title: f.note }, ...(f.snug ? { snug: true } : {}) }
 }
 
 /** A whole trace as Motion frames; bars share one scale per array for the whole run. */

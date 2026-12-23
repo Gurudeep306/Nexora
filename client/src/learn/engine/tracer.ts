@@ -1128,8 +1128,12 @@ export class TraceLimit extends Error {
   }
 }
 
-/** Run an algorithm body, turning the frame cap into a friendly final frame. */
-export function trace(body: (t: Tracer) => void): Frame[] {
+/**
+ * Run an algorithm body, turning the frame cap into a friendly final frame.
+ * `snug` draws it with tight spacing, for a picture with several parts whose
+ * text would shrink on a phone.
+ */
+export function trace(body: (t: Tracer) => void, opts: { snug?: boolean } = {}): Frame[] {
   const t = new Tracer()
   try {
     body(t)
@@ -1137,5 +1141,6 @@ export function trace(body: (t: Tracer) => void): Frame[] {
     if (!(e instanceof TraceLimit)) throw e
     t.frames.push({ step: '', note: 'The input is large, so the animation stops here. Try a smaller input to see every step.', structures: t.frames.at(-1)?.structures ?? [] })
   }
+  if (opts.snug) for (const f of t.frames) f.snug = true
   return t.frames
 }
