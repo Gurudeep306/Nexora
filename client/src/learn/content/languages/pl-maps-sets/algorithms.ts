@@ -57,7 +57,7 @@ export const put: Algorithm = {
         seen.add(w)
         const i = H.insert(b, `${w}: ${value}`)
         H.role(b, i, 'new')
-        t.step('put', i ? `Another key lives here already: a **collision**. "${w}" goes in beside it.` : `The bucket is empty. "${w}" moves in with its value.`, { key: w, bucket: b, keys: seen.size })
+        t.step('put', i ? `Another key lives here already: a collision. "${w}" goes in beside it.` : `The bucket is empty. "${w}" moves in with its value.`, { key: w, bucket: b, keys: seen.size })
       })
       H.clear()
       t.print(String(seen.size))
@@ -83,7 +83,7 @@ export const setAdd: Algorithm = {
     return trace((t) => {
       const X = t.array('xs', xs, { label: 'xs', index: false })
       const S = t.array('seen', [], { label: 'the set', index: false })
-      t.step('start', 'Numbers on top. Below, an empty set.', { size: 0 })
+      t.step('start', 'Some numbers, and an empty set.', { size: 0 })
       const seen: number[] = []
       const repeat = xs.findIndex((x, i) => xs.indexOf(x) < i)
       const askAt = repeat < 0 ? xs.length - 1 : repeat

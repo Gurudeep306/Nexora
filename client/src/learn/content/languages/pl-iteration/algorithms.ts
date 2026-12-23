@@ -201,7 +201,7 @@ export const lazy: Algorithm = {
   ],
   random: () => ({ mode: pick(['lazy', 'eager']), limit: String(pick([0, 5, 20, 40, 60])) }),
   code: {},
-  run: (inp) => {
+  run: (inp, lang) => {
     const eager = String(inp.mode ?? '').trim().toLowerCase().startsWith('e')
     const limit = num(inp.limit, 5, 0, 64)
     const xs = Array.from({ length: 8 }, (_, i) => i + 1)
@@ -213,7 +213,9 @@ export const lazy: Algorithm = {
         for (let c = 0; c < 8; c++) for (let r = 0; r < 3; r++) G.role(r, c, r === 0 ? (c < seen ? null : 'dim') : G.rows[r][c] === '' ? 'dim' : null)
       }
       rest()
-      t.step('start', `Wanted: the first odd square above ${limit}. Count the work.`, { work })
+      // Only JavaScript has both ways in its code: the other six show the lazy line, so say that this is a what-if.
+      const start = eager && lang !== 'js' ? 'What if each step made its whole list first? The code here never does: it is lazy.' : `Wanted: the first odd square above ${limit}. Count the work.`
+      t.step('start', start, { work })
       if (eager) {
         seen = 8
         work += 8
