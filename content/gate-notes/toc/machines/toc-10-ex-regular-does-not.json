@@ -1,0 +1,61 @@
+{
+  "kind": "decide",
+  "title": "The function does all the work",
+  "scene": "sheet",
+  "cols": [
+    "f(w)",
+    "w is 0ⁿ1ⁿ",
+    "f(w) is in {1}"
+  ],
+  "rows": [
+    {
+      "name": "01",
+      "cells": [
+        "1",
+        "+yes",
+        "+yes"
+      ],
+      "title": "w = 01",
+      "text": "f reads the whole string and counts. The two answers agree."
+    },
+    {
+      "name": "010",
+      "cells": [
+        "0",
+        "-no",
+        "-no"
+      ],
+      "title": "w = 010",
+      "text": "f reads the whole string and counts. The two answers agree."
+    },
+    {
+      "name": "0011",
+      "cells": [
+        "1",
+        "+yes",
+        "+yes"
+      ],
+      "title": "w = 0011",
+      "text": "f reads the whole string and counts. The two answers agree."
+    },
+    {
+      "name": "0111",
+      "cells": [
+        "0",
+        "-no",
+        "-no"
+      ],
+      "title": "w = 0111",
+      "text": "f reads the whole string and counts. The two answers agree."
+    }
+  ],
+  "start": {
+    "title": "Compare the two questions",
+    "text": "The left one is hard for a finite automaton. The right one is not."
+  },
+  "end": {
+    "title": "The two columns always agree",
+    "text": "So 0ⁿ1ⁿ ≤ {1}. The right side is regular and the left is not.",
+    "result": "Regular does not come back."
+  }
+}

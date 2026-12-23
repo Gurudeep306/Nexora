@@ -9,7 +9,7 @@ const { recordAttempts, reviewState } = require("../gate/attempts");
 const { DAY_MS, IST_SQL, addDays, dayOf: isoDay, dayStart: startOfDay } = require("../day");
 const { sharedCache } = require("../shared-cache");
 const { rankBoard, LEADERBOARD_MIN_ANSWERS, CONSISTENT_DAYS, BOARDS, SCOPES, PERIODS } = require("../gate/leaderboard");
-const { questionCommunity, membersMedians } = require("../gate/community");
+const { questionCommunity, membersMedians, rightShareMap } = require("../gate/community");
 const { parseReviewSettings, readReviewSettings, writeReviewSettings } = require("../gate/review-settings");
 const { invalidateNexusUser } = require("../nexus/user-cache");
 
@@ -292,6 +292,13 @@ const subjectStat = (subject, a) => ({
 /* ── Tests ── */
 const TEST_ID_RE = /^t_[0-9a-f]{16}$/;
 const ONE_MARK_SHARE = 30 / 65; // a real GATE paper: 30 one-mark + 35 two-mark questions
+const ONE_MARK_MARKS = 30 / 100; // …so 30 of its 100 marks are one-mark questions
+const SOURCES = ["all", "unseen", "mistakes", "weak", "saved"];
+const BANKS = ["past", "mock", "both"];
+/** The level (1 to 5) we give our own mock questions; past questions have none. */
+const LEVELS = { easier: [1, 2], medium: [3, 3], harder: [4, 5] };
+/** Share of members right on their first answer, as three bands. */
+const RIGHT_BANDS = { low: (s) => s < 0.3, mid: (s) => s >= 0.3 && s <= 0.6, high: (s) => s > 0.6 };
 
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
@@ -345,14 +352,44 @@ function parseTestConfig(body, opts = {}) {
   // The builder's "From" (04 §3.4): unlike focus (which only puts those
   // questions first), a source keeps only them.
   if (body.source !== undefined && body.source !== null) {
-    if (!["all", "unseen", "mistakes", "weak"].includes(body.source)) return { error: "source must be all, unseen, mistakes or weak" };
+    if (!SOURCES.includes(body.source)) return { error: `source must be one of ${SOURCES.join(", ")}` };
     if (body.source !== "all") config.source = body.source;
   }
-  if (opts.preview) return { config };
+  // Past papers (the default), our own mock questions, or both.
+  if (body.bank !== undefined && body.bank !== null) {
+    if (!BANKS.includes(body.bank)) return { error: `bank must be one of ${BANKS.join(", ")}` };
+    if (body.bank !== "past") config.bank = body.bank;
+  }
+  if (body.marksEach !== undefined && body.marksEach !== null) {
+    if (body.marksEach !== 1 && body.marksEach !== 2) return { error: "marksEach must be 1 or 2" };
+    config.marksEach = body.marksEach;
+  }
+  if (body.figures !== undefined && body.figures !== null) {
+    if (body.figures !== "with" && body.figures !== "without") return { error: "figures must be with or without" };
+    config.figures = body.figures;
+  }
+  if (body.right !== undefined && body.right !== null) {
+    if (!Object.hasOwn(RIGHT_BANDS, body.right)) return { error: "right must be low, mid or high" };
+    config.right = body.right;
+  }
+  if (body.level !== undefined && body.level !== null) {
+    if (!Object.hasOwn(LEVELS, body.level)) return { error: "level must be easier, medium or harder" };
+    config.level = body.level;
+  }
+  if (body.spread !== undefined && body.spread !== null) {
+    if (typeof body.spread !== "boolean") return { error: "spread must be a boolean" };
+    if (body.spread) config.spread = true;
+  }
+  // The size: total marks when given, else a number of questions.
+  if (body.marks !== undefined && body.marks !== null) {
+    if (!Number.isFinite(body.marks)) return { error: "marks must be a number" };
+    config.marks = Math.min(100, Math.max(5, Math.round(body.marks)));
+  }
   const count = Number(body.count);
+  if (config.marks === undefined && Number.isFinite(count)) config.count = Math.min(100, Math.max(5, Math.round(count)));
+  if (opts.preview) return { config };
   const duration = Number(body.durationMin);
-  if (!Number.isFinite(count) || !Number.isFinite(duration)) return { error: "count and durationMin are required numbers" };
-  config.count = Math.min(100, Math.max(5, Math.round(count)));
+  if ((config.marks === undefined && config.count === undefined) || !Number.isFinite(duration)) return { error: "count (or marks) and durationMin are required numbers" };
   config.durationMin = Math.min(240, Math.max(5, Math.round(duration)));
   if (body.negativeMarking !== undefined && body.negativeMarking !== null) {
     if (typeof body.negativeMarking !== "boolean") return { error: "negativeMarking must be a boolean" };
@@ -375,6 +412,7 @@ function focusTier(focus, qstate) {
       return s && (s.outcome === "wrong" || s.outcome === "revealed" || s.outcome === "partial") ? 0 : 1;
     };
   }
+  if (focus === "saved") return (q) => (qstate.get(q.id)?.saved ? 0 : 1);
   if (focus === "weak") {
     const topics = new Map(); // subject/topic → { n, c }
     for (const [id, s] of qstate) {
@@ -394,63 +432,210 @@ function focusTier(focus, qstate) {
   return () => 0;
 }
 
-/* Questions that pass a test config's filters (and its source, if any). */
-function matchingPool(config, qstate, diffMap) {
-  const { bank } = bankViews();
-  const has = (list, v) => !list || list.includes(v);
-  const pool = bank.questions.filter((q) => {
-    if (q.type === "DESC" || q.answer === null || q.answer === undefined) return false;
-    if (config.exam && (q.exam === "DA" ? "DA" : "CSE") !== config.exam) return false;
-    if (!has(config.subjects, q.subject)) return false;
-    if (config.topics && !config.topics.includes(q.topic) && !config.topics.includes(`${q.subject}/${q.topic}`)) return false;
-    if (!has(config.years, q.year)) return false;
-    if (!has(config.papers, q.paper)) return false;
-    if (!has(config.types, q.type)) return false;
-    if (config.difficulty) {
-      const d = diffMap.get(q.id) ?? 3;
-      if (d < config.difficulty[0] || d > config.difficulty[1]) return false;
-    }
-    return true;
-  });
-  if (!config.source) return pool;
-  const tierOf = focusTier(config.source, qstate);
-  return pool.filter((q) => tierOf(q) === 0);
+/**
+ * Whether a question is in the chosen subjects and topics. A chosen subject
+ * counts whole unless some of its own topics ("os/scheduling") are chosen
+ * too; then only those. A bare topic id narrows whatever subjects are chosen.
+ * With nothing chosen, everything still in the syllabus (a chosen past paper,
+ * or your own mistakes and saved questions, keep their older ones).
+ */
+function inScope(config) {
+  const { subjects, topics } = config;
+  if (!subjects && !topics) {
+    const older = !!config.papers || config.source === "mistakes" || config.source === "saved";
+    return (q) => older || q.subject !== "legacy";
+  }
+  const full = new Set((topics || []).filter((t) => t.includes("/")));
+  const bare = new Set((topics || []).filter((t) => !t.includes("/")));
+  const narrowed = new Set([...full].map((t) => t.split("/")[0]));
+  return (q) => {
+    if (full.has(`${q.subject}/${q.topic}`)) return true;
+    if (bare.size) return bare.has(q.topic) && (!subjects || subjects.includes(q.subject));
+    return !!subjects && subjects.includes(q.subject) && !narrowed.has(q.subject);
+  };
 }
 
-/* Pick questions: filters (and source) → focus tiers → GATE-like 1-mark / 2-mark balance. */
-function pickQuestions(config, qstate, diffMap) {
-  const pool = matchingPool(config, qstate, diffMap);
-  // Focus: 0 = preferred, 1 = acceptable filler (a source already narrowed the pool).
-  const tierOf = focusTier(config.focus || "any", qstate);
-  const tiered = shuffle(pool).map((q) => [tierOf(q), q]);
-  tiered.sort((a, b) => a[0] - b[0]);
 
-  const target = Math.min(config.count, tiered.length);
-  const oneQuota = Math.round(target * ONE_MARK_SHARE);
-  const twoQuota = target - oneQuota;
-  const chosen = [];
-  const used = new Set();
-  let ones = 0;
-  let twos = 0;
-  // Pass 1 keeps the mark balance; pass 2 fills whatever is left.
-  for (const [, q] of tiered) {
-    if (chosen.length >= target) break;
-    const m = questionMarks(q);
-    if (m === 1 && ones < oneQuota) ones++;
-    else if (m !== 1 && twos < twoQuota) twos++;
-    else continue;
-    chosen.push(q);
-    used.add(q.id);
+/**
+ * A test config's filters, one test each, so a question can be counted under
+ * all of them (matchingPool) or under all but one (filterCounts).
+ */
+function filterTests(config, qstate, diffMap, shares = new Map()) {
+  const has = (list, v) => !list || list.includes(v);
+  const tierOf = config.source ? focusTier(config.source, qstate) : null;
+  return {
+    // Not a choice of the builder's: gradable, this exam, these papers.
+    base: (q) => {
+      if (q.type === "DESC" || q.answer === null || q.answer === undefined) return false;
+      if (config.exam && (q.exam === "DA" ? "DA" : "CSE") !== config.exam) return false;
+      if (!has(config.papers, q.paper)) return false;
+      if (config.marks && ![1, 2].includes(questionMarks(q))) return false; // so the marks add up exactly
+      if (!config.difficulty) return true;
+      const d = diffMap.get(q.id) ?? 3;
+      return d >= config.difficulty[0] && d <= config.difficulty[1];
+    },
+    scope: inScope(config),
+    bank: (q) => config.bank === "both" || !!q.mock === (config.bank === "mock"),
+    years: (q) => !!q.mock || has(config.years, q.year), // a mock has no exam year
+    types: (q) => has(config.types, q.type),
+    marksEach: (q) => !config.marksEach || questionMarks(q) === config.marksEach,
+    figures: (q) => !config.figures || (config.figures === "with") === (q.figures || []).length > 0,
+    level: (q) => !config.level || inLevel(q, config.level),
+    right: (q) => !config.right || (shares.has(q.id) && RIGHT_BANDS[config.right](shares.get(q.id))),
+    source: (q) => !tierOf || tierOf(q) === 0,
+  };
+}
+const inLevel = (q, level) => !!q.mock && q.level >= LEVELS[level][0] && q.level <= LEVELS[level][1];
+
+/* Questions that pass a test config's filters (and its source, if any). */
+function matchingPool(config, qstate, diffMap, shares = new Map()) {
+  const { bank } = bankViews();
+  const tests = Object.values(filterTests(config, qstate, diffMap, shares));
+  return [...bank.questions, ...(config.bank === "mock" || config.bank === "both" ? bank.mockQuestions : [])].filter((q) => tests.every((t) => t(q)));
+}
+
+/**
+ * How many questions each choice of each filter would leave, with the other
+ * filters as they are: the numbers beside the builder's choices.
+ */
+function filterCounts(config, qstate, diffMap, shares = new Map()) {
+  const { bank } = bankViews();
+  const { base, ...tests } = filterTests(config, qstate, diffMap, shares);
+  const names = Object.keys(tests);
+  const tiers = ["unseen", "mistakes", "weak", "saved"].map((s) => [s, focusTier(s, qstate)]);
+  const everywhere = !config.subjects && !config.topics;
+  const out = {
+    subject: {},
+    topic: {},
+    bank: { both: 0, past: 0, mock: 0 },
+    years: {},
+    types: { MCQ: 0, MSQ: 0, NAT: 0 },
+    marksEach: { any: 0, 1: 0, 2: 0 },
+    figures: { any: 0, with: 0, without: 0 },
+    level: { any: 0, easier: 0, medium: 0, harder: 0 },
+    right: { any: 0, low: 0, mid: 0, high: 0 },
+    source: { all: 0, unseen: 0, mistakes: 0, weak: 0, saved: 0 },
+  };
+  const add = (tally, k) => { tally[k] = (tally[k] || 0) + 1; };
+  for (const q of [...bank.questions, ...bank.mockQuestions]) {
+    if (!base(q)) continue;
+    // The one filter it fails, if it fails only one.
+    let failed = null;
+    let more = false;
+    for (const n of names) {
+      if (tests[n](q)) continue;
+      if (failed) { more = true; break; }
+      failed = n;
+    }
+    // Your own mistakes and saved questions keep the ones no longer in the syllabus (inScope).
+    if (failed === "scope" && everywhere) {
+      for (const [s, tier] of tiers) if ((s === "mistakes" || s === "saved") && !more && tier(q) === 0) add(out.source, s);
+      continue;
+    }
+    if (more) continue;
+    const counts = (n) => failed === null || failed === n;
+    if (counts("scope")) {
+      add(out.subject, q.subject);
+      if (q.topic) add(out.topic, `${q.subject}/${q.topic}`);
+    }
+    if (counts("bank")) { add(out.bank, "both"); add(out.bank, q.mock ? "mock" : "past"); }
+    if (counts("years") && !q.mock) add(out.years, q.year);
+    if (counts("types")) add(out.types, q.type);
+    if (counts("marksEach")) { add(out.marksEach, "any"); add(out.marksEach, questionMarks(q)); }
+    if (counts("figures")) { add(out.figures, "any"); add(out.figures, (q.figures || []).length ? "with" : "without"); }
+    if (counts("level")) { add(out.level, "any"); for (const l of Object.keys(LEVELS)) if (inLevel(q, l)) add(out.level, l); }
+    if (counts("right")) {
+      add(out.right, "any");
+      if (shares.has(q.id)) for (const b of Object.keys(RIGHT_BANDS)) if (RIGHT_BANDS[b](shares.get(q.id))) add(out.right, b);
+    }
+    if (counts("source")) { add(out.source, "all"); for (const [s, tier] of tiers) if (tier(q) === 0) add(out.source, s); }
   }
-  for (const [, q] of tiered) {
-    if (chosen.length >= target) break;
-    if (!used.has(q.id)) {
-      chosen.push(q);
-      used.add(q.id);
+  return out;
+}
+
+/** From an ordered list, about 30/65 one-mark questions; short of a kind, the other fills in. */
+function takeCount(list, count) {
+  const target = Math.min(count, list.length);
+  const oneQuota = Math.round(target * ONE_MARK_SHARE);
+  let ones = 0;
+  const chosen = new Set();
+  for (const q of list) {
+    if (chosen.size >= target) break;
+    if (questionMarks(q) === 1 ? ones >= oneQuota : chosen.size - ones >= target - oneQuota) continue;
+    if (questionMarks(q) === 1) ones++;
+    chosen.add(q);
+  }
+  for (const q of list) {
+    if (chosen.size >= target) break;
+    chosen.add(q);
+  }
+  return [...chosen];
+}
+
+/**
+ * From an ordered list of 1- and 2-mark questions, exactly `marks` marks
+ * whenever the list allows it, about 30% of them in one-mark questions as in
+ * a real paper.
+ */
+function takeMarks(list, marks) {
+  let oneQuota = Math.round(marks * ONE_MARK_MARKS);
+  if ((marks - oneQuota) % 2) oneQuota += oneQuota > 0 ? -1 : 1;
+  const quota = { 1: oneQuota, 2: (marks - oneQuota) / 2 };
+  const chosen = new Set();
+  let left = marks;
+  const take = (q) => {
+    chosen.add(q);
+    left -= questionMarks(q);
+  };
+  for (const q of list) if (quota[questionMarks(q)]-- > 0) take(q);
+  for (const q of list) if (left >= questionMarks(q) && !chosen.has(q)) take(q);
+  if (left === 1) {
+    // Only two-mark questions remain: one of them replaces a one-mark question.
+    const two = list.find((q) => questionMarks(q) === 2 && !chosen.has(q));
+    const one = [...chosen].reverse().find((q) => questionMarks(q) === 1);
+    if (two && one) {
+      chosen.delete(one);
+      chosen.add(two);
     }
   }
-  // Present GA first, then by subject, like a paper.
-  chosen.sort((a, b) => (a.section === "ga" ? 0 : 1) - (b.section === "ga" ? 0 : 1) || String(a.subject).localeCompare(String(b.subject)));
+  return [...chosen];
+}
+
+const marksOf = (list) => list.reduce((a, q) => a + questionMarks(q), 0);
+
+/* Pick questions: filters (and source) → focus tiers → GATE-like 1-mark / 2-mark balance. */
+function pickQuestions(config, qstate, diffMap, shares) {
+  const pool = shuffle(matchingPool(config, qstate, diffMap, shares));
+  // Focus: 0 = preferred, 1 = acceptable filler (a source already narrowed the pool).
+  const tierOf = focusTier(config.focus || "any", qstate);
+  // Spread: every topic gives its first question, then every topic its second, …
+  const seen = new Map();
+  const turn = (q) => {
+    if (!config.spread) return 0;
+    const k = `${tierOf(q)}|${q.subject}/${q.topic}|${questionMarks(q)}`;
+    seen.set(k, (seen.get(k) || 0) + 1);
+    return seen.get(k);
+  };
+  const ordered = pool
+    .map((q) => [tierOf(q), turn(q), q])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map(([, , q]) => q);
+
+  let chosen = null;
+  if (!config.subjects && !config.topics && (config.marks === 100 || config.count === 65)) {
+    // A whole paper: aptitude 15 marks (10 questions), the subjects 85 (55).
+    const usable = ordered.filter((q) => [1, 2].includes(questionMarks(q)));
+    const paper = [...takeMarks(usable.filter((q) => q.section === "ga"), 15), ...takeMarks(usable.filter((q) => q.section !== "ga"), 85)];
+    if (marksOf(paper) === 100 && (config.marks || paper.length === 65)) chosen = paper;
+  }
+  if (!chosen) chosen = config.marks ? takeMarks(ordered, config.marks) : takeCount(ordered, config.count);
+  // GA first, then by subject, one-mark questions before two-mark, like a paper.
+  chosen.sort(
+    (a, b) =>
+      (a.section === "ga" ? 0 : 1) - (b.section === "ga" ? 0 : 1) ||
+      String(a.subject).localeCompare(String(b.subject)) ||
+      questionMarks(a) - questionMarks(b),
+  );
   return chosen;
 }
 
@@ -1204,36 +1389,52 @@ function createGateMeRouter() {
   }));
 
   /* Custom / sectional tests. */
-  async function testInputs(u, config) {
-    const needState = (config.focus && config.focus !== "any") || !!config.source;
-    const [stateRows, diffMap] = await Promise.all([
-      needState ? all("SELECT question_id, outcome, attempts, correct FROM gate_qstate WHERE username=?", [u]) : [],
+  async function testInputs(u, config, counting = false) {
+    const needState = counting || (config.focus && config.focus !== "any") || !!config.source;
+    const [stateRows, diffMap, shares] = await Promise.all([
+      needState ? all("SELECT question_id, outcome, attempts, correct, bookmarked FROM gate_qstate WHERE username=?", [u]) : [],
       config.difficulty ? difficultyMap() : new Map(),
+      rightShareMap().catch(() => new Map()), // without them only the "right" filter is empty
     ]);
-    const qstate = new Map(stateRows.map((r) => [r.question_id, { outcome: r.outcome, attempts: Number(r.attempts) || 0, correct: Number(r.correct) || 0 }]));
-    return { qstate, diffMap };
+    const qstate = new Map(stateRows.map((r) => [r.question_id, { outcome: r.outcome, attempts: Number(r.attempts) || 0, correct: Number(r.correct) || 0, saved: !!Number(r.bookmarked) }]));
+    return { qstate, diffMap, shares };
   }
 
-  /* The builder's live line ("from 312 matching"): how many questions the
-     filters and source leave, without making a test. */
+  /* The builder's live numbers, without making a test: how many questions the
+     filters leave ("from 312 matching"), how many each subject and topic has
+     under the other filters, and what the asked size would give. */
   router.post("/api/gate/tests/preview", auth, attemptLimit, wrap(async (req, res) => {
     const { config, error } = parseTestConfig(req.body, { preview: true });
     if (error) return fail(res, 400, error);
-    const { qstate, diffMap } = await testInputs(user(req), config);
-    const pool = matchingPool(config, qstate, diffMap);
-    let one = 0;
-    for (const q of pool) if (questionMarks(q) === 1) one++;
-    res.json({ ok: true, matching: pool.length, oneMark: one, twoMark: pool.length - one });
+    const { bank } = bankViews();
+    const { qstate, diffMap, shares } = await testInputs(user(req), config, true);
+    const pool = matchingPool(config, qstate, diffMap, shares);
+    const one = pool.filter((q) => questionMarks(q) === 1).length;
+    const { subject: bySubject, topic: byTopic, ...byFilter } = filterCounts(config, qstate, diffMap, shares);
+    const out = { ok: true, matching: pool.length, oneMark: one, twoMark: pool.length - one, bySubject, byTopic, byFilter };
+    // What the page may offer: our mocks once there are any, the "members got
+    // it right" bands once some questions have enough answers.
+    out.mockQuestions = config.exam === "DA" ? 0 : bank.mockQuestions.length;
+    out.rated = shares.size;
+    if (config.marks || config.count) {
+      const picked = pickQuestions(config, qstate, diffMap, shares);
+      out.picked = { questions: picked.length, marks: marksOf(picked) };
+      // One draw's marks per subject and topic: what the mix will be like (starting draws again).
+      out.mix = {};
+      for (const q of picked) out.mix[`${q.subject}/${q.topic || ""}`] = (out.mix[`${q.subject}/${q.topic || ""}`] || 0) + questionMarks(q);
+    }
+    res.json(out);
   }));
 
   router.post("/api/gate/tests", auth, testLimit, wrap(async (req, res) => {
     const u = user(req);
     const { config, error } = parseTestConfig(req.body);
     if (error) return fail(res, 400, error);
-    const { qstate, diffMap } = await testInputs(u, config);
-    const chosen = pickQuestions(config, qstate, diffMap);
+    const { qstate, diffMap, shares } = await testInputs(u, config);
+    const chosen = pickQuestions(config, qstate, diffMap, shares);
     if (!chosen.length) return fail(res, 400, "No questions match these filters");
     const ids = chosen.map((q) => q.id);
+    if (config.marks) config.count = ids.length;
     const id = `t_${crypto.randomBytes(8).toString("hex")}`;
     const title = config.title || `Custom test · ${ids.length} questions`;
     const createdAt = Date.now();
@@ -1458,4 +1659,4 @@ function createGateMeRouter() {
   return router;
 }
 
-module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig, parsePlan, matchingPool, dailyQuestionId };
+module.exports = { createGateMeRouter, difficultyOf, streakFromDays, pickQuestions, parseTestConfig, parsePlan, matchingPool, filterCounts, dailyQuestionId };

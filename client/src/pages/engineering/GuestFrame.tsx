@@ -5,6 +5,7 @@
   One line under it says where their progress is kept until then. No Dock,
   no menus: the rest of the site needs an account.
 */
+import { InPage } from '@/lib/inPage'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { LogoMark } from '@/components/brand/Logo'
 import { Button } from '@/components/sc/button'
@@ -27,7 +28,9 @@ export function GuestFrame() {
       </header>
       <main>
         <p className="mx-auto w-full max-w-6xl px-4 text-[13px] text-text-muted">{t('eng.ui.guest.kept')}</p>
-        <Outlet />
+        <InPage value={true}>
+          <Outlet />
+        </InPage>
       </main>
     </div>
   )

@@ -1,0 +1,56 @@
+{
+  "kind": "decide",
+  "title": "Steps before the machine halts",
+  "scene": "sheet",
+  "cols": [
+    "N₁",
+    "N₂"
+  ],
+  "rows": [
+    {
+      "name": "ε",
+      "cells": [
+        "+3",
+        "1"
+      ],
+      "title": "Input ε",
+      "text": "N₁ ignores the input and always takes 3 steps. N₂ reads to the first blank: 1."
+    },
+    {
+      "name": "0",
+      "cells": [
+        "+3",
+        "2"
+      ],
+      "title": "Input 0",
+      "text": "N₁ ignores the input and always takes 3 steps. N₂ reads to the first blank: 2."
+    },
+    {
+      "name": "00",
+      "cells": [
+        "+3",
+        "3"
+      ],
+      "title": "Input 00",
+      "text": "N₁ ignores the input and always takes 3 steps. N₂ reads to the first blank: 3."
+    },
+    {
+      "name": "000",
+      "cells": [
+        "+3",
+        "4"
+      ],
+      "title": "Input 000",
+      "text": "N₁ ignores the input and always takes 3 steps. N₂ reads to the first blank: 4."
+    }
+  ],
+  "start": {
+    "title": "Two machines that halt on every input",
+    "text": "Is there one number of steps that is enough for all inputs?"
+  },
+  "end": {
+    "title": "One number for N₁, none for N₂",
+    "text": "N₁ has k = 3. For N₂ a longer input always needs more. Both halt on every input, and (b) tells them apart.",
+    "result": "(b) is yes for N₁ and no for N₂."
+  }
+}

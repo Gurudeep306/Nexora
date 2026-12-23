@@ -1,0 +1,20 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "ε, unit, then CNF",
+  "hint": "Names of new variables do not matter.",
+  "grammars": [
+    {
+      "name": "With ε",
+      "rules": [
+        "S → aAb",
+        "A → cA | ε"
+      ]
+    }
+  ],
+  "stages": [
+    "epsilon",
+    "unit",
+    "cnf"
+  ]
+}

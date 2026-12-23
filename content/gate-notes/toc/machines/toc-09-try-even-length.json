@@ -1,0 +1,33 @@
+{
+  "kind": "turing",
+  "show": "make",
+  "title": "Build it: a decider for even length",
+  "ask": "Fill the table so that the machine says yes when the input has an even number of symbols, and no when it is odd.",
+  "clue": "Which symbol is read does not matter. What must the state remember?",
+  "upTo": 6,
+  "decides": true,
+  "readOnly": true,
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "even", "means": "an even number of symbols so far" },
+      { "id": "odd", "means": "an odd number of symbols so far" }
+    ],
+    "start": "even",
+    "accept": ["yes"],
+    "reject": ["no"],
+    "rules": {
+      "even": {
+        "0": ["odd", "=", "R"],
+        "1": ["odd", "=", "R"],
+        "⊔": ["yes", "=", "S"]
+      },
+      "odd": {
+        "0": ["even", "=", "R"],
+        "1": ["even", "=", "R"],
+        "⊔": ["no", "=", "S"]
+      }
+    }
+  }
+}

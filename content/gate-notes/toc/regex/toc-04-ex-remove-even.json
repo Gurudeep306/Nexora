@@ -1,0 +1,49 @@
+{
+  "title": "Join parallel arrows first",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Even length",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "A",
+            "at": [
+              0.0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              1.5,
+              0
+            ]
+          }
+        ],
+        "start": "A",
+        "accept": [
+          "A"
+        ],
+        "delta": {
+          "A": {
+            "a": "B",
+            "b": "B"
+          },
+          "B": {
+            "a": "A",
+            "b": "A"
+          }
+        }
+      },
+      "order": [
+        "B",
+        "A"
+      ]
+    }
+  ]
+}

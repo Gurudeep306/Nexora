@@ -1,0 +1,8 @@
+{
+  "kind": "decide",
+  "title": "The same proof, for printing",
+  "hint": "Both answers fail.",
+  "scene": "halt",
+  "says": "halts",
+  "mode": "print"
+}

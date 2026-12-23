@@ -1,0 +1,126 @@
+{
+ "kind": "pushdown",
+ "title": "The mark comes too late",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "branches",
+ "longest": 8,
+ "picks": [
+  {
+   "says": "aⁿbⁿc or aⁿb²ⁿd",
+   "tries": [
+    "aabbc",
+    "abbd",
+    "abbc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "states": [
+     {
+      "id": "s"
+     },
+     {
+      "id": "o"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     },
+     {
+      "id": "t"
+     },
+     {
+      "id": "r"
+     }
+    ],
+    "start": "s",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "s",
+      "a",
+      "Z",
+      "o",
+      "XZ"
+     ],
+     [
+      "o",
+      "a",
+      "X",
+      "o",
+      "XX"
+     ],
+     [
+      "o",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "c",
+      "Z",
+      "f",
+      "Z"
+     ],
+     [
+      "s",
+      "a",
+      "Z",
+      "t",
+      "XXZ"
+     ],
+     [
+      "t",
+      "a",
+      "X",
+      "t",
+      "XXX"
+     ],
+     [
+      "t",
+      "b",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "b",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "d",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

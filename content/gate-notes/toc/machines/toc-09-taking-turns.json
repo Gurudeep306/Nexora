@@ -1,0 +1,14 @@
+{
+  "kind": "turing",
+  "show": "turns",
+  "title": "From a yes-machine to a printer",
+  "hint": "A string is printed in the round in which its copy says yes.",
+  "rows": [
+    { "label": "ε" },
+    { "label": "a", "yes": 2 },
+    { "label": "b", "yes": 4 },
+    { "label": "aa", "yes": 1 }
+  ],
+  "until": "all",
+  "done": "Printed in this order: a, aa, b. Every string of L comes at some time."
+}

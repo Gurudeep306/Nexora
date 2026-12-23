@@ -1,0 +1,10 @@
+{
+ "kind": "substrings",
+ "title": "All substrings of one string",
+ "hint": "Type your own w, up to four symbols.",
+ "alphabet": [
+  "0",
+  "1"
+ ],
+ "w": "0110"
+}

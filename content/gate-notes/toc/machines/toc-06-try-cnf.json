@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "write",
+  "title": "Write it yourself: a grammar in CNF",
+  "ask": "Write a grammar in Chomsky normal form for ab, abab, ababab, …",
+  "clue": "A pair of variables makes one ab. Let another variable hold the pair when more must follow.",
+  "rules": [
+    "S → AB | XS",
+    "X → AB",
+    "A → a",
+    "B → b"
+  ],
+  "also": "cnf"
+}

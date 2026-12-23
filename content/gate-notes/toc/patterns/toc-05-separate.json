@@ -1,0 +1,31 @@
+{
+  "title": "Your turn: separate the pair",
+  "task": "separate",
+  "rounds": [
+    {
+      "language": "even-a",
+      "u": "a",
+      "v": "ab"
+    },
+    {
+      "language": "ends-ab",
+      "u": "",
+      "v": "a"
+    },
+    {
+      "language": "length-3",
+      "u": "a",
+      "v": "bb"
+    },
+    {
+      "language": "anbn",
+      "u": "aa",
+      "v": "aaa"
+    },
+    {
+      "language": "ends-ab",
+      "u": "b",
+      "v": "abb"
+    }
+  ]
+}

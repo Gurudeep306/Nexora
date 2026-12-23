@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Any two ends will do",
+  "hint": "The strings show no pattern except an even length.",
+  "rules": [
+    "S → 0S0 | 0S1 | 1S0 | 1S1 | ε"
+  ],
+  "tries": [
+    "0110",
+    "0100",
+    "010"
+  ]
+}

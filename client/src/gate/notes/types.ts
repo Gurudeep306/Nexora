@@ -4,6 +4,10 @@
   AST: nothing is HTML except KaTeX output, which the reader renders itself.
 */
 import type { VizSpec } from '@/viz/schema'
+import type { FigureSpec } from '@/motion/figures'
+import type { StringsSpec } from '@/motion/strings/spec'
+import type { PatternSpec } from '@/motion/regular/spec'
+import type { RegexSpec } from '@/motion/regex/spec'
 
 export type NotesColor =
   | 'accent'
@@ -45,6 +49,11 @@ export type BlockName =
   | 'pyq'
   | 'practice'
   | 'viz'
+  | 'machine'
+  | 'strings'
+  | 'mock'
+  | 'pattern'
+  | 'regex'
   | 'lab'
   | 'table'
   | 'summary'
@@ -58,6 +67,8 @@ export interface DirectiveNode {
   depth: Depth
   attrs: Record<string, string>
   label?: Inline[]
+  /** A step's reason, compiled, when it holds maths, code or bold (else read attrs.why). */
+  why?: Inline[]
   c: Node[]
   line: number
 }
@@ -134,8 +145,12 @@ export interface PracticeQuestion {
   answer: string | string[] | number | [number, number]
   solution: Node[][]
   concept: string
+  /** The concept compiled, when it holds maths, code or bold. */
+  idea?: Inline[]
   common_wrong: { answer: string | string[] | number; why: Node[] }[]
   blocks: string[]
+  /** The lesson to open again when this question of a mixed test goes wrong. */
+  revise?: { id: string; title: string }
   source: 'nexora'
 }
 
@@ -161,6 +176,14 @@ export interface Lesson {
   pyqs: string[]
   practice: string[]
   viz: string[]
+  /** Automata figures (:::machine). */
+  machines?: string[]
+  /** Strings and languages (:::strings). */
+  strings?: string[]
+  /** Regular-or-not figures (:::pattern). */
+  patterns?: string[]
+  /** Regular expression figures (:::regex). */
+  regex?: string[]
   body: Node[]
 }
 
@@ -170,6 +193,10 @@ export interface LessonPayload {
   chapter: { id: string; n: number; title: string }
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
+  machines?: Record<string, FigureSpec>
+  strings?: Record<string, StringsSpec>
+  patterns?: Record<string, PatternSpec>
+  regex?: Record<string, RegexSpec>
   prev: { id: string; title: string; chapter: string } | null
   next: { id: string; title: string; chapter: string } | null
   /** The language this payload is in, the languages the lesson can be read in, and those with a lecture (docs/lecture/DESIGN.md). */

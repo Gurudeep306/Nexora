@@ -46,7 +46,7 @@ export function QuestionStatsPanel({ q, revealed, myTimeMs, className }: { q: Ga
     <section className={cn('border-t border-[var(--ed-line)] pt-5', className)} aria-label="Community stats">
       <div className="mb-4 flex items-baseline gap-3">
         <h3 className="ed-label ed-muted m-0">From everyone</h3>
-        {s && s.users > 0 && <span className="ed-mono ed-muted ml-auto text-[12px]">{s.users.toLocaleString()} solver{s.users === 1 ? '' : 's'}</span>}
+        {s && s.users > 0 && <span className="tabular-nums ed-muted ml-auto text-[12px]">{s.users.toLocaleString()} solver{s.users === 1 ? '' : 's'}</span>}
       </div>
 
       {res.loading && !s ? (
@@ -68,7 +68,7 @@ export function QuestionStatsPanel({ q, revealed, myTimeMs, className }: { q: Ga
               <dt className="ed-caption ed-muted">Average time</dt>
               <dd className="m-0 mt-1">
                 <span className="ed-serif text-[1.5rem] leading-none text-text-primary tabular-nums">{fmtDuration(s.avgTimeMs)}</span>
-                {myTimeMs != null && s.avgTimeMs != null && revealed && <span className="ed-mono ed-muted ml-2 text-[11px]">you {fmtDuration(myTimeMs)}</span>}
+                {myTimeMs != null && s.avgTimeMs != null && revealed && <span className="tabular-nums ed-muted ml-2 text-[11px]">you {fmtDuration(myTimeMs)}</span>}
               </dd>
             </div>
             <div>
@@ -93,14 +93,14 @@ export function QuestionStatsPanel({ q, revealed, myTimeMs, className }: { q: Ga
                   <ul className="m-0 grid list-none gap-2 p-0">
                     {shares.map(({ o, pct, key }) => (
                       <li key={o.l} className="flex items-center gap-3">
-                        <span className={cn('ed-mono w-8 shrink-0 text-[12px]', key ? 'text-state-success' : 'ed-ink-2')}>
+                        <span className={cn('tabular-nums w-8 shrink-0 text-[12px]', key ? 'text-state-success' : 'ed-ink-2')}>
                           {o.l.length <= 2 ? o.l : o.l.slice(0, 1)}
                           {key && <span className="sr-only"> (correct)</span>}
                         </span>
                         <span className="relative h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[var(--ed-oat)]">
                           <span className={cn('absolute inset-y-0 left-0 rounded-full', key ? 'bg-state-success' : 'bg-[var(--ed-ink-2)]')} style={{ width: `${pct}%` }} />
                         </span>
-                        <span className="ed-mono ed-muted w-10 shrink-0 text-right text-[12px] tabular-nums">{pct}%</span>
+                        <span className="tabular-nums ed-muted w-10 shrink-0 text-right text-[12px] tabular-nums">{pct}%</span>
                       </li>
                     ))}
                   </ul>

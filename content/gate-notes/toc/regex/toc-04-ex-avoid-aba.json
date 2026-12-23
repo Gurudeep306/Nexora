@@ -1,0 +1,75 @@
+{
+  "title": "A single b is dangerous",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "No aba",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "N",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "A",
+            "at": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              0.8,
+              0.7
+            ]
+          },
+          {
+            "id": "D",
+            "at": [
+              0,
+              1.8
+            ],
+            "dead": true
+          }
+        ],
+        "start": "N",
+        "accept": [
+          "N",
+          "A",
+          "B"
+        ],
+        "delta": {
+          "N": {
+            "a": "A",
+            "b": "N"
+          },
+          "A": {
+            "a": "A",
+            "b": "B"
+          },
+          "B": {
+            "a": "D",
+            "b": "N"
+          },
+          "D": {
+            "a": "D",
+            "b": "D"
+          }
+        }
+      },
+      "order": [
+        "B",
+        "A",
+        "N"
+      ]
+    }
+  ]
+}

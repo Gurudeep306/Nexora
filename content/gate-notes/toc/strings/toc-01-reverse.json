@@ -1,0 +1,10 @@
+{
+  "title": "Backwards, half by half",
+  "hint": "Pick a claim, change L and M, and see if you can break it.",
+  "kind": "laws",
+  "laws": [
+    "reverse",
+    "reverseSame",
+    "reverseStar"
+  ]
+}

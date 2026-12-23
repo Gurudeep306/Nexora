@@ -6,6 +6,7 @@
   the company as a saved search, so a new opening reaches the Inbox. "Usually opens in …" is said only from two years or more of
   our own data; before that the page shows just the months we have.
 */
+import { PageWait } from '@/components/page/Loading'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowUpRight, Bell, BellRing } from '@/components/icon/lucide'
@@ -170,6 +171,7 @@ export default function JobsCompanyPage() {
   if (!d.data || !c) {
     return (
       <div className="jbx jb-page" aria-busy="true">
+        <PageWait label="Loading the company" />
         <BoxSkeleton className="h-28" />
         <RowsSkeleton rows={6} className="pt-6" />
       </div>

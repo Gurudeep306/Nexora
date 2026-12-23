@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "charge",
+  "title": "n pairs and n + 1 empty steps",
+  "hint": "Compare aabb with abab: the same number of steps.",
+  "rules": [
+    "S → aSbS | ε"
+  ],
+  "tries": [
+    "aabbab",
+    "aabb",
+    "abab"
+  ]
+}

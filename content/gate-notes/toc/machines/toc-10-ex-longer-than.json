@@ -1,0 +1,61 @@
+{
+  "kind": "decide",
+  "title": "Cutting a CFL with a regular language",
+  "scene": "sheet",
+  "cols": [
+    "In L(G)",
+    "Longer than 100",
+    "In both"
+  ],
+  "rows": [
+    {
+      "name": "length 99",
+      "cells": [
+        "-no",
+        "-no",
+        "no"
+      ],
+      "title": "Strings of length 99",
+      "text": "Here L(G) is aⁿbⁿ, so it has one string of each even length."
+    },
+    {
+      "name": "length 100",
+      "cells": [
+        "+yes",
+        "-no",
+        "no"
+      ],
+      "title": "Strings of length 100",
+      "text": "Here L(G) is aⁿbⁿ, so it has one string of each even length."
+    },
+    {
+      "name": "length 101",
+      "cells": [
+        "-no",
+        "+yes",
+        "no"
+      ],
+      "title": "Strings of length 101",
+      "text": "Here L(G) is aⁿbⁿ, so it has one string of each even length."
+    },
+    {
+      "name": "length 102",
+      "cells": [
+        "+yes",
+        "+yes",
+        "*yes"
+      ],
+      "title": "Strings of length 102",
+      "text": "Here L(G) is aⁿbⁿ, so it has one string of each even length."
+    }
+  ],
+  "start": {
+    "title": "Say L(G) = aⁿbⁿ",
+    "text": "The cut keeps the strings that are in both languages."
+  },
+  "end": {
+    "title": "The cut is a CFL, and it is not empty",
+    "text": "A PDA can follow G on its stack and count to 101 in its states. Then test emptiness.",
+    "result": "Decidable for every G."
+  }
+}

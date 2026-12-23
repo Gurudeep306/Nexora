@@ -1,0 +1,301 @@
+{
+ "kind": "pushdown",
+ "title": "Turn one way of accepting into the other",
+ "hint": "$ is a new bottom marker. The old machine never touches it.",
+ "show": "machine",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "name": "Final state → empty stack",
+   "tries": [
+    "aabb",
+    "ab",
+    "aab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "new",
+      "means": "put the old Z above the new bottom $"
+     },
+     {
+      "id": "push",
+      "means": "store one X for each a"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     },
+     {
+      "id": "end",
+      "means": "the old machine accepts here"
+     },
+     {
+      "id": "drain",
+      "means": "throw away whatever is left"
+     }
+    ],
+    "start": "new",
+    "bottom": "$",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "new",
+      "",
+      "$",
+      "push",
+      "Z$"
+     ],
+     [
+      "push",
+      "a",
+      "Z",
+      "push",
+      "XZ"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ],
+     [
+      "end",
+      "",
+      "",
+      "drain",
+      ""
+     ],
+     [
+      "drain",
+      "",
+      "Z",
+      "drain",
+      ""
+     ],
+     [
+      "drain",
+      "",
+      "$",
+      "drain",
+      ""
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Take the old machine",
+     "text": "It accepts aⁿbⁿ in the state end, with Z still on the stack.",
+     "states": [
+      "push",
+      "pop",
+      "end"
+     ],
+     "moves": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "title": "Put a new bottom under it",
+     "text": "The new start state places Z above $. If the old machine ever empties its own stack without accepting, $ remains, so nothing is accepted by accident.",
+     "states": [
+      "new"
+     ],
+     "moves": [
+      0
+     ]
+    },
+    {
+     "title": "Leave the accepting state for drain",
+     "text": "This move reads nothing. If letters are still unread, the branch dies, because drain cannot read.",
+     "states": [
+      "drain"
+     ],
+     "moves": [
+      6
+     ]
+    },
+    {
+     "title": "Drain the stack",
+     "text": "Pop everything, $ included. An empty stack now means: the old machine accepted.",
+     "moves": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Empty stack → final state",
+   "tries": [
+    "aabb",
+    "ab",
+    "aab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "new",
+      "means": "put the old Z above the new bottom $"
+     },
+     {
+      "id": "push",
+      "means": "store one X for each a"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     },
+     {
+      "id": "end",
+      "means": "the old stack is empty"
+     }
+    ],
+    "start": "new",
+    "bottom": "$",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "new",
+      "",
+      "$",
+      "push",
+      "Z$"
+     ],
+     [
+      "push",
+      "a",
+      "Z",
+      "push",
+      "XZ"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "pop",
+      ""
+     ],
+     [
+      "push",
+      "",
+      "$",
+      "end",
+      "$"
+     ],
+     [
+      "pop",
+      "",
+      "$",
+      "end",
+      "$"
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "title": "Take the old machine",
+     "text": "It accepts aⁿbⁿ by popping Z at the end. It has no accepting state.",
+     "states": [
+      "push",
+      "pop"
+     ],
+     "moves": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "title": "Put a new bottom under it",
+     "text": "The new start state places Z above $. Now an “empty” old stack can be seen: $ is on top.",
+     "states": [
+      "new"
+     ],
+     "moves": [
+      0
+     ]
+    },
+    {
+     "title": "When $ shows, accept",
+     "text": "From every old state, $ on top means the old stack is empty. Go to a new accepting state without reading.",
+     "states": [
+      "end"
+     ],
+     "moves": [
+      6,
+      7
+     ],
+     "accept": [
+      "end"
+     ]
+    }
+   ]
+  }
+ ]
+}

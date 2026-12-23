@@ -1,0 +1,12 @@
+{
+ "kind": "matching",
+ "figure": "loose",
+ "title": "Try to win against this language",
+ "hint": "Choose any string of L. The opponent always has the same good cut.",
+ "tries": [
+  "abbccdd",
+  "aabcd",
+  "bbccccd",
+  "abcdd"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "kind": "convert",
+ "title": "The output moves into the state",
+ "hint": "Each state has one output, so nothing splits.",
+ "tries": [
+  "0110",
+  "10",
+  "111"
+ ],
+ "writer": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "Z",
+  "states": [
+   {
+    "id": "Z",
+    "at": [
+     0.0,
+     0
+    ]
+   },
+   {
+    "id": "O",
+    "at": [
+     1.6,
+     0
+    ]
+   }
+  ],
+  "next": {
+   "Z": {
+    "0": "Z",
+    "1": "O"
+   },
+   "O": {
+    "0": "Z",
+    "1": "O"
+   }
+  },
+  "out": {
+   "Z": {
+    "0": "0",
+    "1": "1"
+   },
+   "O": {
+    "0": "0",
+    "1": "1"
+   }
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "turing",
+  "show": "trio",
+  "title": "One language, three machines: strings that contain a 1",
+  "hint": "All three accept the same strings. They differ only on the strings outside the language.",
+  "machines": [
+    {
+      "name": "A",
+      "machine": {
+        "input": ["0", "1"],
+        "symbols": ["0", "1", "⊔"],
+        "states": [
+          { "id": "scan", "means": "no 1 so far" }
+        ],
+        "start": "scan",
+        "accept": ["yes"],
+        "reject": ["no"],
+        "rules": {
+          "scan": {
+            "0": ["scan", "=", "R"],
+            "1": ["yes", "=", "S"],
+            "⊔": ["no", "=", "S"]
+          }
+        }
+      }
+    },
+    {
+      "name": "B",
+      "forever": "B walks right over blanks for ever.",
+      "machine": {
+        "input": ["0", "1"],
+        "symbols": ["0", "1", "⊔"],
+        "states": [
+          { "id": "scan", "means": "no 1 so far" }
+        ],
+        "start": "scan",
+        "accept": ["yes"],
+        "rules": {
+          "scan": {
+            "0": ["scan", "=", "R"],
+            "⊔": ["scan", "=", "R"],
+            "1": ["yes", "=", "S"]
+          }
+        }
+      }
+    },
+    {
+      "name": "C",
+      "forever": "C swings between the last two cells for ever.",
+      "machine": {
+        "input": ["0", "1"],
+        "symbols": ["0", "1", "⊔"],
+        "states": [
+          { "id": "scan", "means": "no 1 so far" },
+          { "id": "back", "means": "one step back" }
+        ],
+        "start": "scan",
+        "accept": ["yes"],
+        "rules": {
+          "scan": {
+            "0": ["scan", "=", "R"],
+            "1": ["yes", "=", "S"],
+            "⊔": ["back", "=", "L"]
+          },
+          "back": {
+            "0": ["scan", "=", "R"],
+            "⊔": ["scan", "=", "R"]
+          }
+        }
+      }
+    }
+  ],
+  "tries": ["000", "001", ""]
+}

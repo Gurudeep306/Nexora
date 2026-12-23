@@ -1,0 +1,28 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "Rules that never help",
+  "hint": "A ringed variable has passed the test.",
+  "grammars": [
+    {
+      "name": "First",
+      "rules": [
+        "S → AB | a",
+        "A → aA",
+        "B → b",
+        "C → c"
+      ]
+    },
+    {
+      "name": "Second",
+      "rules": [
+        "S → aS | D | b",
+        "D → DE",
+        "E → e"
+      ]
+    }
+  ],
+  "stages": [
+    "useless"
+  ]
+}

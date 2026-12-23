@@ -1,0 +1,17 @@
+{
+  "title": "Two loops: try other lengths",
+  "scene": "lengths",
+  "loops": [
+    {
+      "letter": "a",
+      "first": 3,
+      "loop": 5
+    },
+    {
+      "letter": "b",
+      "first": 1,
+      "loop": 2
+    }
+  ],
+  "p": 4
+}

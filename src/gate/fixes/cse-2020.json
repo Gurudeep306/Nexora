@@ -162,6 +162,46 @@
       ],
       "reason": "Redrew the schedule and option figures as faithful two-row schedule tables (previous SVGs were generic placeholder boxes) and made the alt text describe each table cell by cell.",
       "source": "GATE CS 2020 question paper, Q37 (page 13)"
+    },
+    {
+      "id": "cse-2020-cs-43",
+      "field": "answer",
+      "before": 2.16,
+      "after": "2.15 to 2.18",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005204916/GATE-CS-2020-Official-Keys.pdf"
+    },
+    {
+      "id": "cse-2020-cs-53",
+      "field": "answer",
+      "before": 155,
+      "after": "154.5 to 155.5",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005204916/GATE-CS-2020-Official-Keys.pdf"
+    },
+    {
+      "id": "cse-2020-ga-1",
+      "field": "answer",
+      "before": "B",
+      "after": "D",
+      "reason": "Official key: D (within, for)",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005204916/GATE-CS-2020-Official-Keys.pdf"
+    },
+    {
+      "id": "cse-2020-ga-1",
+      "field": "needsReview",
+      "before": true,
+      "after": false,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005204916/GATE-CS-2020-Official-Keys.pdf"
+    },
+    {
+      "id": "cse-2020-ga-1",
+      "field": "reviewNote",
+      "before": "Grammatical choice between 'for, since' and 'for, in' is debatable; B is the commonly accepted key.",
+      "after": null,
+      "reason": "Settled by the official key",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005204916/GATE-CS-2020-Official-Keys.pdf"
     }
   ]
 }
