@@ -1453,7 +1453,8 @@ const flow: Builder = (s, f, m, width) => {
   let got = place(at, 48)
   if (got.w > width) got = place(at, 28)
   if (got.w > width) got = place(at, 14)
-  if (got.w > width) got = place(Object.fromEntries(ids.map((id, i) => [id, [0, i]])), 0)
+  // A little too wide is drawn a little smaller; only then the blocks go under each other.
+  if (got.w > width * 1.09) got = place(Object.fromEntries(ids.map((id, i) => [id, [0, i]])), 0)
   keepPlaces(s, got.rects)
   const out: Placed[] = ids.filter((id) => f.blocks[id]).map((id) => ({ id, ...got.rects[id], x: got.rects[id].x - got.x0, tagSide: 'top', enter: [0, -8] }))
   return { blocks: out, trays: [], w: got.w, h: got.h }

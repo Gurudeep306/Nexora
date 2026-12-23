@@ -28,12 +28,12 @@ save, and what happens in a loop. Each has a test that takes seconds. The names 
 
 | Before → after | What changed | Name |
 |---|---|---|
-| `x = 4 * 5` → `x = 20` | two numbers became one | constant folding |
-| `t = n + x` → `t = 20 + x` | a name became its number | constant propagation |
-| `t = b + x` → `t = a + x` | a name became the name it copies | copy propagation |
-| `v = n + x` → `v = t` | an operation became a name | common subexpression elimination |
-| `y = x * 1` → `y = x` | a law of algebra | algebraic simplification |
-| `u = t * 2` → `u = t + t` | a cheaper operator | strength reduction |
+| `4 * 5` → `20` | two numbers became one | constant folding |
+| `n + x` → `20 + x` | a name became its number | constant propagation |
+| `b + x` → `a + x` | a name became the name it copies | copy propagation |
+| `n + x` → `t` | an operation became a name | common subexpression elimination |
+| `x * 1` → `x` | a law of algebra | algebraic simplification |
+| `t * 2` → `t + t` | a cheaper operator | strength reduction |
 | the line is gone | nobody reads its value | dead code elimination |
 
 :::machine{#fig-optimise spec="cd-11-optimise" depth="quick"}
