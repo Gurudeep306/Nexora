@@ -325,41 +325,48 @@ export const sbUnstable: Algorithm = {
   },
   code: {
     pseudo: `
-function selectionSort(cards)          // by number only
+function selectionSort(cards)          // by number only   // @start
   for i ← 0 to n − 2
     m ← index of the smallest number in cards[i..]
+    if m = i: nothing moves                          // @keep
     swap cards[i], cards[m]   // may jump over an equal card  // @swap
   // equal numbers may have changed order              // @done`,
     cpp: `
-for (int i = 0; i + 1 < n; i++) {
+for (int i = 0; i + 1 < n; i++) {                      // @start
     int m = i;
     for (int j = i + 1; j < n; j++) if (num[j] < num[m]) m = j;
+    if (m == i) continue;                              // @keep
     swap(card[i], card[m]);   // may jump over an equal card // @swap
 }
 // equal numbers may have changed order               // @done`,
     java: `
-for (int i = 0; i + 1 < n; i++) {
+for (int i = 0; i + 1 < n; i++) {                      // @start
     int m = i;
     for (int j = i + 1; j < n; j++) if (num[j] < num[m]) m = j;
+    if (m == i) continue;                              // @keep
     swap(card, i, m);         // may jump over an equal card // @swap
 }
 // equal numbers may have changed order               // @done`,
     python: `
-for i in range(n - 1):
+for i in range(n - 1):                                # @start
     m = min(range(i, n), key=lambda j: num[j])
+    if m == i:
+        continue                                      # @keep
     card[i], card[m] = card[m], card[i]  # may jump over an equal card  # @swap
 # equal numbers may have changed order               # @done`,
     js: `
-for (let i = 0; i + 1 < n; i++) {
+for (let i = 0; i + 1 < n; i++) {                      // @start
   let m = i;
   for (let j = i + 1; j < n; j++) if (num[j] < num[m]) m = j;
+  if (m === i) continue;                               // @keep
   [card[i], card[m]] = [card[m], card[i]];  // may jump over an equal card // @swap
 }
 // equal numbers may have changed order               // @done`,
     c: `
-for (int i = 0; i + 1 < n; i++) {
+for (int i = 0; i + 1 < n; i++) {                      // @start
     int m = i;
     for (int j = i + 1; j < n; j++) if (num[j] < num[m]) m = j;
+    if (m == i) continue;                              // @keep
     swap_cards(&card[i], &card[m]);  // may jump over an equal card // @swap
 }
 // equal numbers may have changed order               // @done`,
@@ -369,10 +376,16 @@ for (int i = 0; i + 1 < n; i++) {
       const cards: Scalar[] = tagged(nums(arr, 2, 8, 0, 9))
       const n = cards.length
       const A = t.array('a', cards, { label: 'cards' })
+      t.step('start', `Sort the cards by number with selection sort. The letters mark the original order of equal numbers: ${cards.join(' ')}.`, { n })
       for (let i = 0; i + 1 < n; i++) {
         let m = i
         for (let j = i + 1; j < n; j++) if (keyOf(cards[j]) < keyOf(cards[m])) m = j
-        if (m === i) continue
+        if (m === i) {
+          A.clear().role(i, 'compare')
+          for (let d = 0; d < i; d++) A.role(d, 'done')
+          t.step('keep', `${cards[i]} is already the smallest card left and already at position ${i}: nothing moves.`, { i })
+          continue
+        }
         const jumped = cards.slice(i + 1, m).filter((c) => keyOf(c) === keyOf(cards[i]))
         ;[cards[i], cards[m]] = [cards[m], cards[i]]
         A.swap(i, m)
