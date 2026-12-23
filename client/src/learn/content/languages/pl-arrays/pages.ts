@@ -55,7 +55,7 @@ const fixed: Page = {
         { id: 'copy', name: 'A second name' },
       ],
     },
-    { t: 'check', ids: ['ar-fix-index', 'ar-fix-last', 'ar-fix-addr', 'ar-fix-copy'] },
+    { t: 'check', ids: ['ar-fix-index', 'ar-fix-last', 'ar-fix-addr', 'ar-fix-second'] },
     {
       t: 'deeper',
       title: 'What is really in the boxes',
@@ -135,7 +135,7 @@ const boundsPage: Page = {
         { id: 'checked', name: 'Ask, then read' },
       ],
     },
-    { t: 'check', ids: ['ar-bnd-js', 'ar-bnd-inside', 'ar-bnd-test', 'ar-bnd-next'] },
+    { t: 'check', ids: ['ar-bnd-three', 'ar-bnd-inside', 'ar-bnd-test', 'ar-bnd-next'] },
     {
       t: 'deeper',
       title: 'Why some languages don’t check',
@@ -212,7 +212,7 @@ const lists: Page = {
         { id: 'value', name: 'Remove the value 7' },
       ],
     },
-    { t: 'check', ids: ['ar-lst-follow', 'ar-lst-cost', 'ar-lst-moves', 'ar-lst-match'] },
+    { t: 'check', ids: ['ar-lst-follow', 'ar-lst-cost', 'ar-lst-moves', 'ar-lst-add'] },
     {
       t: 'deeper',
       title: 'What each one costs',

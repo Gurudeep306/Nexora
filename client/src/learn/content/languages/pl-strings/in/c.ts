@@ -384,5 +384,11 @@ printf("%d\n", n);                 // @after
     squeeze: { idiom: 'With two positions, one to read and one to write, it even works inside s itself.', starter: main(`${read}\n    // your code here\n`) },
     double: { idiom: '`strtol` with an end pointer can say where it stopped. `atoi` can’t.', starter: main(`${read}\n    // your code here\n`, NUM) },
   },
+  questions: {
+    'st-sea-none': { code: 'strstr(s, "dog")', options: ['-1', 'The end of s', 'NULL'], answer: 2, miss: ['strstr gives an address, not a position.', 'Then you could not tell it from a real place.', ''], explain: 'strstr gives the address where it starts, or NULL. Test for NULL before you use it.' },
+    'st-spl-end': { code: 'char s[] = "a,b,";\nint n = 0;\nchar *p = strtok(s, ",");\nwhile (p != NULL) {\n    n++;\n    p = strtok(NULL, ",");\n}\nprintf("%d\\n", n);', answer: 2, explain: 'strtok never gives an empty field. It skips them all, not only the one at the end.' },
+    'st-bld-place': { code: 'char s[] = "jo";\ns[0] = \'J\';', answer: 0, miss: ['', 'The text is a block of letters, and you may write into it.', 'Nothing is wrong here. The letters may be changed.'], explain: 's is an array of your own. With `char *s = "jo"` the same line is undefined, and mostly a crash.' },
+    'st-prs-abc': { code: 'strtol("abc", &end, 10)', options: ['It gives 0, and end points at the a', 'It stops the program', 'It gives -1'], answer: 0, miss: ['', 'C goes on. It is up to you to look.', 'A −1 could be a real number in the text.'], explain: '`end` shows where the number stopped. If it still points at the start, there was no number.' },
+  },
 }
 export default pack

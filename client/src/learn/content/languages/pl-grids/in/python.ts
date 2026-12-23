@@ -223,5 +223,8 @@ print(total)
     reshape: { idiom: '`print(*xs[i:i + width])` prints a whole row, for i in steps of width.', starter: 'width, *xs = [int(w) for w in input().split()]\n\n# your code here: print(x, end=" ") stays on the line\n' },
     peak: { idiom: '`max(cells, key=…)` over all (r, c) finds it too, and keeps the first of equal ones.', starter: `${read}\n# your code here\n` },
   },
+  questions: {
+    'gr-mem-lies': { code: 'g = [[1, 2, 3], [4, 5, 6]]' },
+  },
 }
 export default pack

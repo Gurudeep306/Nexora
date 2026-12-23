@@ -323,5 +323,11 @@ console.log(Number(a) + Number(b));
     squeeze: { idiom: '`s.replace(/(.)\\1+/g, "$1")` does it with a pattern.', starter: `${read}\n// your code here\n` },
     double: { idiom: '`Number` wants the whole text. `parseInt("12x")` happily gives 12.', starter: `${read}\n// your code here\n` },
   },
+  questions: {
+    'st-sea-none': { code: 's.indexOf("dog")', options: ['0', '-1', 'undefined'], answer: 1, miss: ['0 is a real position: the text would begin with dog.', '', 'indexOf always gives a number.'], explain: '−1 is no position, so it can say “not there”. If you only want yes or no, write `s.includes("dog")`.' },
+    'st-spl-end': { code: '"a,b,".split(",").length' },
+    'st-bld-place': { code: 'let s = "jo";\ns[0] = "J";', answer: 1, miss: ['A text can’t be changed here, not even one letter.', '', 'You might wish for one. In a plain script, no error comes.'], explain: 'JavaScript ignores the line. Make a new text: `"J" + s.slice(1)`.' },
+    'st-prs-abc': { code: 'Number("abc")', options: ['It gives 0', 'It stops with an error', 'It gives NaN'], answer: 2, miss: ['That is what an empty text gives, not this one.', 'The program goes on, and the mistake travels with it.', ''], explain: 'NaN means “not a number”. Everything you count with it is NaN too, so test with `Number.isNaN`.' },
+  },
 }
 export default pack

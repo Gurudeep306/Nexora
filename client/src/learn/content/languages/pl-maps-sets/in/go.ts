@@ -410,5 +410,13 @@ if _, ok := m[key]; ok {
     'word-count': { idiom: '`slices.Sorted(maps.Keys(count))` gives the sorted keys in one line.', starter: main('\tvar w string\n\tfor {\n\t\tif _, err := fmt.Scan(&w); err != nil {\n\t\t\tbreak\n\t\t}\n\t\t// your code here\n\t}\n') },
     walk: { idiom: 'An array like `[2]int` can be a key. A slice can’t.', starter: main('\tvar moves string\n\tfmt.Scan(&moves)\n\n\t// your code here\n') },
   },
+  questions: {
+    'ms-map-none': { code: 'm["john"]', prompt: 'john is not in `m`, a `map[string]int`. What does this do?', options: ['It stops with a panic', 'It gives 0 and says nothing', 'It gives nil'], answer: 1, miss: ['Only writing into a nil map does that. Reading is always fine.', '', 'The values are numbers, and the zero value of a number is 0.'], explain: 'Is it a real 0 or a missing key? `v, ok := m["john"]` tells you.' },
+    'ms-set-ask': { prompt: 'Go has no set. `s` is a `map[int]bool` instead. Which one asks whether 7 is in it?', options: ['s[7]', 's.contains(7)', '7 in s'], answer: 0, miss: ['', 'A map has no such method.', 'Go has no in.'], explain: 'A number that is not there reads as false, so this is already the answer.' },
+    'ms-cnt-walk': { prompt: 'A `map[string]int` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'Go starts each walk at a random place, so that nobody relies on an order.' },
+    'ms-cnt-more': { options: ['count[w] = 1', 'count[w]++', 'count.add(w)'], answer: 1, miss: ['That starts again at 1 every time.', '', 'A map has no such method.'], explain: 'A missing key reads as 0, so the first time gives 1.' },
+    'ms-ord-way': { options: ['slices.Sort(m)', 'for k := range m', 'slices.Sorted(maps.Keys(m))'], answer: 2, miss: ['Sort wants a slice, not a map.', 'That walks the keys in a random order.', ''], explain: 'Go has no sorted map. Take the keys out and sort them.' },
+    'ms-key-twice': { code: 's := map[[2]int]bool{}\ns[[2]int{1, 2}] = true\ns[[2]int{1, 2}] = true\nfmt.Println(len(s))', explain: 'Arrays are compared by what is in them. The two are equal, so there is one key.' },
+  },
 }
 export default pack

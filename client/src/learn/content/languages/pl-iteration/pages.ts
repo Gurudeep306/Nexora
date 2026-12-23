@@ -50,7 +50,7 @@ const protocol: Page = {
         { id: 'each', name: 'All of it, in short' },
       ],
     },
-    { t: 'check', ids: ['it-pro-asks', 'it-pro-used', 'it-pro-match', 'it-pro-end'] },
+    { t: 'check', ids: ['it-pro-asks', 'it-pro-used', 'it-pro-over', 'it-pro-two'] },
     {
       t: 'deeper',
       title: 'Why it is built this way',
@@ -111,7 +111,7 @@ const combine: Page = {
         { id: 'back', name: 'Walk backwards' },
       ],
     },
-    { t: 'check', ids: ['it-cmb-zip', 'it-cmb-enum', 'it-cmb-js', 'it-cmb-order'] },
+    { t: 'check', ids: ['it-cmb-zip', 'it-cmb-place', 'it-cmb-stable', 'it-cmb-order'] },
   ],
 }
 
@@ -160,7 +160,7 @@ const comprehensions: Page = {
         { id: 'collect', name: 'A new list out of it' },
       ],
     },
-    { t: 'check', ids: ['it-ride-sum', 'it-ride-empty', 'it-com-out', 'it-com-rust'] },
+    { t: 'check', ids: ['it-ride-sum', 'it-ride-empty', 'it-com-read', 'it-com-which'] },
     {
       t: 'deeper',
       title: 'Line or loop?',
@@ -222,7 +222,7 @@ const pipelines: Page = {
         { id: 'take', name: 'Only the first 3' },
       ],
     },
-    { t: 'check', ids: ['it-pip-count', 'it-pip-which', 'it-pip-java', 'it-pip-endless'] },
+    { t: 'check', ids: ['it-pip-count', 'it-pip-first', 'it-pip-asks', 'it-pip-endless'] },
     {
       t: 'deeper',
       title: 'The price of being lazy',
@@ -283,7 +283,7 @@ const generators: Page = {
         { id: 'end', name: 'Say “no more”' },
       ],
     },
-    { t: 'check', ids: ['it-gen-call', 'it-gen-take', 'it-gen-out', 'it-gen-who'] },
+    { t: 'check', ids: ['it-gen-call', 'it-gen-take', 'it-gen-rounds', 'it-gen-keep'] },
     {
       t: 'deeper',
       title: 'A file bigger than your memory',

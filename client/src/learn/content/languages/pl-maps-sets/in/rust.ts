@@ -390,5 +390,13 @@ fn main() {
     'word-count': { idiom: '`BTreeMap` keeps its keys sorted. `HashMap` is faster, without an order to rely on.', starter: main(`${READ}    for w in text.split_whitespace() {\n        // your code here\n        println!("{w}");\n    }\n`) },
     walk: { idiom: 'A tuple of numbers can be a key at once: it has `Eq` and `Hash`.', starter: main(`${READ}    let moves = text.trim();\n\n    // your code here\n    println!("{moves}");\n`) },
   },
+  questions: {
+    'ms-map-none': { code: 'm.get("john")', options: ['It gives None', 'It stops with a panic', 'It gives 0'], answer: 0, miss: ['', 'That is what `m["john"]` does.', 'Rust never makes up a value for you.'], explain: 'You get an Option: `Some(value)` or `None`.' },
+    'ms-set-ask': { options: ['s.has(&7)', 's.contains(&7)', 's[7]'], answer: 1, miss: ['A HashSet has no has.', '', 'A set has no positions, so there is nothing to look up with [ ].'], explain: '`contains` only borrows the number, hence the `&`.' },
+    'ms-cnt-walk': { prompt: 'A `HashMap` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'The hash holds a secret random number, so the order differs from run to run.' },
+    'ms-cnt-more': { options: ['count.insert(w, 1)', 'count[w] += 1', '*count.entry(w).or_insert(0) += 1'], answer: 2, miss: ['That starts again at 1 every time.', 'With [ ] you may only read from a HashMap. It does not compile.', ''], explain: '`or_insert(0)` puts in a 0 when the key is not there, and gives you its place.' },
+    'ms-ord-way': { options: ['A BTreeMap', 'A HashMap', 'm.sort()'], answer: 0, miss: ['', 'Its order differs from run to run.', 'A map has no sort. One of the two kinds does not need it.'], explain: 'A BTreeMap keeps its keys sorted all the time.' },
+    'ms-key-twice': { code: 'let s = HashSet::from([(1, 2), (1, 2)]);\nprintln!("{}", s.len());', explain: 'Tuples are compared by what is in them. The two are equal, so one stays.' },
+  },
 }
 export default pack

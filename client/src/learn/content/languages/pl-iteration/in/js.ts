@@ -132,7 +132,7 @@ for (let i = 0; i < k; i++)
       rows: {
         index: { code: 'for (const [i, x] of xs.entries())', look: 'entries' },
         zip: { code: 'a.map((x, i) => [x, b[i]])', look: 'one position', means: 'yours', note: 'If b is shorter, you get `undefined`.' },
-        sort: { code: 'xs.toSorted((a, b) => b - a)', look: 'toSorted', means: 'new', note: '`sort` changes the list itself. Without a rule both compare texts.' },
+        sort: { code: 'xs.toSorted((a, b) => b - a)', look: 'toSorted', means: 'new', note: '`sort` changes the list itself. Without a rule both compare texts, so 10 comes before 9.' },
         back: { code: 'xs.toReversed()', look: 'toReversed', note: '`reverse()` turns the list itself round.' },
       },
     },
@@ -355,6 +355,15 @@ console.log("done");
     sale: { idiom: '`filter`, `map` and `reduce` in a row are everyday JavaScript, each on its own line.', starter: `${READ}const prices = words.map(Number);\n\n// your code here\nconsole.log(prices.join(" "));\n` },
     mirror: { idiom: '`filter` and `take` on iterators are new. For older browsers, write the loop.', starter: `${READ}const [n, k] = words.map(Number);\n\n// your code here: [...String(x)].reverse().join("") turns a number round\nconsole.log(n);\n` },
     turns: { idiom: '`function*` is both: a generator and something `for…of` can walk.', starter: `${READ}const [a, b] = words.map(Number);\n\n// Start one sequence at a and one at b.\nfunction* steps(x) {\n  yield x;\n}\n\n// your code here\nconsole.log(steps(a).next().value);\n` },
+  },
+  questions: {
+    'it-pro-used': { code: 'const it = [1, 2, 3].values();\nlet a = 0, b = 0;\nfor (const x of it) a += x;\nfor (const x of it) b += x;\nconsole.log(a, b);' },
+    'it-pro-over': { options: ['next() gives null', 'next() gives done: true', 'next() throws an error'], answer: 1, miss: ['next always gives a box with value and done.', '', 'You may go on asking. The answer stays the same.'], explain: 'The box says two things: the value, and whether it is over.' },
+    'it-com-read': { code: 'const xs = [0, 1, 2, 3, 4]\n  .filter((x) => x % 2 === 1)\n  .map((x) => x * 10);\nconsole.log(xs.join(" "));' },
+    'it-pip-first': { code: 'const line = [1, 2, 3, 4]\n  .filter((x) => x % 2 === 1)\n  .map((x) => x * x);\nconsole.log(line[0]);', answer: 1, miss: ['An array does not wait. filter goes over all of it first.', '', 'filter had to look at 2 and 4 too, to throw them out.'], explain: 'On an array, each station does the whole list first. On `[1, 2, 3, 4].values()` the same words are lazy.' },
+    'it-pip-asks': { code: 'const line = [1, 2, 3].map((x) => {\n  console.log(x);\n  return x;\n});', answer: 0, miss: ['', 'map on an array never stops half way.', 'That would be true of a lazy line. map on an array runs at once.'], explain: 'Array methods are eager. With `[1, 2, 3].values().map(…)` nothing would be printed.' },
+    'it-gen-call': { code: 'function* g() {\n  console.log("hi");\n  yield 1;\n}\n\nconst x = g();', explain: 'Calling a generator function runs none of its body. `x.next()` would print hi.' },
+    'it-gen-take': { code: 'function* count() {\n  let n = 1;\n  while (true) yield n++;\n}\nconsole.log([...count().take(3)].join(" "));' },
   },
 }
 export default pack

@@ -58,7 +58,7 @@ const search: Page = {
         { id: 'last', name: 'The last place' },
       ],
     },
-    { t: 'check', ids: ['st-sea-first', 'st-sea-minus', 'st-sea-zero', 'st-sea-next'] },
+    { t: 'check', ids: ['st-sea-first', 'st-sea-none', 'st-sea-zero', 'st-sea-next'] },
     {
       t: 'deeper',
       title: 'What is one position?',
@@ -291,7 +291,7 @@ const split: Page = {
         { id: 'join', name: 'Join with commas' },
       ],
     },
-    { t: 'check', ids: ['st-spl-count', 'st-spl-back', 'st-spl-words', 'st-spl-only'] },
+    { t: 'check', ids: ['st-spl-count', 'st-spl-back', 'st-spl-words', 'st-spl-end'] },
     {
       t: 'deeper',
       title: 'When a plain cut is not enough',
@@ -378,7 +378,7 @@ const build: Page = {
         { id: 'reverse', name: 'Backwards' },
       ],
     },
-    { t: 'check', ids: ['st-bld-why', 'st-bld-cost', 'st-bld-mut', 'st-bld-order'] },
+    { t: 'check', ids: ['st-bld-why', 'st-bld-cost', 'st-bld-place', 'st-bld-order'] },
     {
       t: 'deeper',
       title: 'How bad is it really?',
@@ -492,7 +492,7 @@ const parse: Page = {
         { id: 'bad', name: 'Given “12x”' },
       ],
     },
-    { t: 'check', ids: ['st-prs-step', 'st-prs-join', 'st-prs-match', 'st-prs-order'] },
+    { t: 'check', ids: ['st-prs-step', 'st-prs-join', 'st-prs-abc', 'st-prs-order'] },
     {
       t: 'deeper',
       title: 'A number that does not fit',

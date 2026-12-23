@@ -123,7 +123,7 @@ const memory: Page = {
         { id: 'back', name: 'Back to the row' },
       ],
     },
-    { t: 'check', ids: ['gr-mem-pos', 'gr-mem-back', 'gr-mem-kinds', 'gr-mem-col'] },
+    { t: 'check', ids: ['gr-mem-pos', 'gr-mem-back', 'gr-mem-lies', 'gr-mem-col'] },
     {
       t: 'deeper',
       title: 'When one line is worth it',

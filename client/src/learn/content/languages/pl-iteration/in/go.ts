@@ -437,5 +437,14 @@ stop()              // @stop
     mirror: { idiom: '`for x := n + 1; found < k; x++` stops by the count, not by x. Perfectly normal.', starter: main([], '\tvar n, k int\n\tfmt.Scan(&n, &k)\n\n\t// your code here\n\tfmt.Println(n)\n') },
     turns: { idiom: '`iter.Pull` turns a sequence into a function you call. Always `defer` its stop.', starter: main(['iter'], '\tvar a, b int\n\tfmt.Scan(&a, &b)\n\n\t// your code here\n\tfor x := range steps(a) {\n\t\tfmt.Println(x)\n\t}\n', '// Start one sequence at a and one at b.\nfunc steps(x int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tyield(x)\n\t}\n}\n\n') },
   },
+  questions: {
+    'it-pro-used': { code: 'next, stop := iter.Pull(slices.Values([]int{1, 2, 3}))\ndefer stop()\na, b := 0, 0\nfor x, ok := next(); ok; x, ok = next() {\n\ta += x\n}\nfor x, ok := next(); ok; x, ok = next() {\n\tb += x\n}\nfmt.Println(a, b)' },
+    'it-pro-over': { options: ['x is nil', 'The program panics', 'ok is false'], answer: 2, miss: ['A number is never nil. At the end x is 0, and that could be an item.', 'You may go on asking. The answer stays the same.', ''], explain: '`x, ok := next()` gives the item, and whether there was one.' },
+    'it-com-read': { code: 'for x := range 5 {\n\tif x%2 == 0 {\n\t\tcontinue\n\t}\n\tfmt.Print(x*10, " ")\n}', explain: 'range 5 is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
+    'it-pip-first': { code: 'for _, x := range []int{1, 2, 3, 4} {\n\tif x%2 == 0 {\n\t\tcontinue\n\t}\n\tfmt.Println(x * x)\n}', explain: 'A plain loop takes one number all the way before it takes the next. Lazy lines work the same way.' },
+    'it-pip-asks': { code: 'line := func(yield func(int) bool) {\n\tfor _, x := range []int{1, 2, 3} {\n\t\tfmt.Println(x)\n\t\tif !yield(x) {\n\t\t\treturn\n\t\t}\n\t}\n}\n_ = line', explain: '`line` is only a function here, and nobody calls it. `for range line` would print 1, 2 and 3.' },
+    'it-gen-call': { code: 'g := func(yield func(int) bool) {\n\tfmt.Println("hi")\n\tyield(1)\n}\nnext, stop := iter.Pull(g)\ndefer stop()\n_ = next', explain: 'iter.Pull only gets it ready. The first `next()` would print hi.' },
+    'it-gen-take': { code: 'count := func(yield func(int) bool) {\n\tfor n := 1; yield(n); n++ {\n\t}\n}\nfor n := range count {\n\tif n > 3 {\n\t\tbreak\n\t}\n\tfmt.Print(n, " ")\n}', explain: 'The numbers never end. At 4 the loop breaks, and count stops too.' },
+  },
 }
 export default pack

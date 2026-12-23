@@ -426,5 +426,14 @@ long fib_next(struct fib f) {
     mirror: { idiom: '`for (…; found < k; x++)` stops by the count, not by x. That is quite normal.', starter: main('    int n, k;\n    if (scanf("%d %d", &n, &k) != 2) return 1;\n\n    // your code here\n    printf("%d\\n", n);\n') },
     turns: { idiom: 'State behind a pointer, one function to move it on: `strtok_r` and many others work so.', starter: main('    int a, b;\n    if (scanf("%d %d", &a, &b) != 2) return 1;\n\n    // your code here\n    printf("%d\\n", next(&a));\n', '', '// Hands out *x and moves it on. 0 can mean: it is over.\nint next(int *x) {\n    return *x;\n}\n\n') },
   },
+  questions: {
+    'it-pro-used': { code: 'int xs[] = {1, 2, 3};\nint *it = xs, *end = xs + 3;\nint a = 0, b = 0;\nwhile (it != end) a += *it++;\nwhile (it != end) b += *it++;\nprintf("%d %d\\n", a, b);', explain: 'The first loop walks the pointer to the end. The second finds it there, and adds nothing.' },
+    'it-pro-over': { options: ['*it is 0', 'it == NULL', 'it == xs + n'], answer: 2, miss: ['Only a text ends with a zero. A row of numbers does not.', 'The pointer just walks on. It never turns into NULL.', ''], explain: '`xs + n` is one past the last item. You may compare with it, but not read from it.' },
+    'it-com-read': { code: 'for (int x = 0; x < 5; x++) {\n    if (x % 2 == 0) continue;\n    printf("%d ", x * 10);\n}' },
+    'it-pip-first': { code: 'for (int x = 1; x <= 4; x++) {\n    if (x % 2 == 0) continue;\n    printf("%d\\n", x * x);\n}', explain: 'A plain loop takes one number all the way before it takes the next. Lazy lines work the same way.' },
+    'it-pip-asks': { code: 'int out[3];\nfor (int i = 0; i < 3; i++) {\n    int x = i + 1;\n    printf("%d\\n", x);\n    out[i] = x;\n}', answer: 0, miss: ['', 'Nothing stops the loop after the first round.', 'C has no lazy lines. A loop runs where it stands.'], explain: 'The loop runs at once, although nobody ever looks into `out`. A lazy line would have waited.' },
+    'it-gen-call': { code: 'int g(void) {\n    printf("hi\\n");\n    return 1;\n}\n\nint main(void) {\n    int (*x)(void) = g;\n    return 0;\n}', explain: 'x only holds the address of the function. `x()` would call it and print hi.' },
+    'it-gen-take': { code: 'for (int n = 1; ; n++) {\n    if (n > 3) break;\n    printf("%d ", n);\n}' },
+  },
 }
 export default pack

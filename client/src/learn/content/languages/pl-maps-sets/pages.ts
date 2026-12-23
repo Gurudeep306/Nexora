@@ -59,7 +59,7 @@ const maps: Page = {
         { id: 'remove', name: 'Remove' },
       ],
     },
-    { t: 'check', ids: ['ms-map-same', 'ms-map-missing', 'ms-map-cost', 'ms-map-collide'] },
+    { t: 'check', ids: ['ms-map-same', 'ms-map-none', 'ms-map-cost', 'ms-map-collide'] },
     {
       t: 'deeper',
       title: 'When the buckets fill up',
@@ -133,7 +133,7 @@ const sets: Page = {
         { id: 'both', name: 'In both sets' },
       ],
     },
-    { t: 'check', ids: ['ms-set-size', 'ms-set-ops', 'ms-set-again', 'ms-set-go'] },
+    { t: 'check', ids: ['ms-set-size', 'ms-set-ops', 'ms-set-again', 'ms-set-ask'] },
     {
       t: 'deeper',
       title: 'Two sets together',
@@ -193,7 +193,7 @@ const counting: Page = {
         { id: 'group', name: 'A list for each key' },
       ],
     },
-    { t: 'check', ids: ['ms-cnt-result', 'ms-cnt-order', 'ms-cnt-keys', 'ms-cnt-match'] },
+    { t: 'check', ids: ['ms-cnt-result', 'ms-cnt-walk', 'ms-cnt-keys', 'ms-cnt-more'] },
     {
       t: 'deeper',
       title: 'Grouping: the value is a list',
@@ -253,7 +253,7 @@ const orderedPage: Page = {
         { id: 'plain', name: 'The everyday map' },
       ],
     },
-    { t: 'check', ids: ['ms-ord-print', 'ms-ord-py', 'ms-ord-cost', 'ms-ord-which'] },
+    { t: 'check', ids: ['ms-ord-print', 'ms-ord-way', 'ms-ord-cost', 'ms-ord-when'] },
     {
       t: 'deeper',
       title: 'Which one should you take?',
@@ -316,7 +316,7 @@ const keys: Page = {
         { id: 'equal', name: 'Two equal lists' },
       ],
     },
-    { t: 'check', ids: ['ms-key-rule', 'ms-key-js', 'ms-key-changed', 'ms-key-sum'] },
+    { t: 'check', ids: ['ms-key-rule', 'ms-key-twice', 'ms-key-changed', 'ms-key-sum'] },
     {
       t: 'deeper',
       title: 'Two rules for a key',

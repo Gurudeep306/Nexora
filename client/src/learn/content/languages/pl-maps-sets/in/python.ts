@@ -343,5 +343,10 @@ print(len(seen))
     'word-count': { idiom: '`Counter(words)` counts, and `sorted(count.items())` gives the pairs in order.', starter: 'words = input().split()\n\n# your code here\n' },
     walk: { idiom: 'A tuple can be a key. A list can’t, because it might change later.', starter: 'moves = input()\n\n# your code here\n' },
   },
+  questions: {
+    'ms-map-none': { code: 'm["john"]' },
+    'ms-cnt-walk': { prompt: 'A `dict` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', answer: 0, miss: ['', 'That is the alphabet. Nobody has sorted the keys.', 'The language promises an order here.'], explain: 'A dict keeps the order in which keys came first. That is a promise since Python 3.7.' },
+    'ms-key-twice': { code: 's = {(1, 2), (1, 2)}\nprint(len(s))', explain: 'Tuples are compared by what is in them. The two are equal, so one stays.' },
+  },
 }
 export default pack
