@@ -266,7 +266,10 @@ function map(c: Ctx, s: Extract<TStructure, { kind: 'map' }>): MStructure {
   const columns = ['key', 'value']
   const rows = s.entries.map((e) => {
     const t = tone(s.roles?.[e.id])
-    c.blocks[`${s.id}:${e.id}:key`] = cell(`${s.id}:${e.id}:key`, s.id, e.k, t, { group: 'col0' })
+    // An entry is one thing: its value carries the state, its key is outlined at most
+    // (one current and one fault per frame, 03 §G6).
+    const k: Tone = t === 'active' ? 'focus' : t === 'error' || t === 'warn' ? 'base' : t
+    c.blocks[`${s.id}:${e.id}:key`] = cell(`${s.id}:${e.id}:key`, s.id, e.k, k, { group: 'col0' })
     c.blocks[`${s.id}:${e.id}:value`] = cell(`${s.id}:${e.id}:value`, s.id, e.v, t, { group: 'col1' })
     return e.id
   })
@@ -285,7 +288,10 @@ function scope(c: Ctx, s: Extract<TStructure, { kind: 'vars' }>): MStructure {
   const order = Object.entries(s.vars).map(([name, v]) => {
     const id = `${s.id}/${name}`
     const was = s.prev && name in s.prev ? s.prev[name] : undefined
-    const t: Tone = changed.has(name) ? 'active' : read.has(name) ? 'focus' : 'base'
+    // The grammar allows one current and two compared per frame: one changed name is the
+    // current, two are compared, more (a line that reads several values) are a quiet wash.
+    const hit: Tone = changed.size === 1 ? 'active' : changed.size === 2 ? 'focus' : 'visited'
+    const t: Tone = changed.has(name) ? hit : read.has(name) && changed.size < 2 ? 'focus' : 'base'
     c.blocks[id] = {
       id,
       of: s.id,
@@ -301,6 +307,9 @@ function scope(c: Ctx, s: Extract<TStructure, { kind: 'vars' }>): MStructure {
   })
   return { id: s.id, kind: 'scope', title: s.label ?? 'Variables', order }
 }
+
+/** The id of the variables drawn on the stage in this frame, if any. */
+const scopeOf = (f: TFrame) => f.structures.find((s) => s.kind === 'vars' && s.onStage)?.id
 
 /** One trace frame as a Motion frame (stage structures only). */
 export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new Set<string>(), layouts = new Map<string, GraphPositions>()): MFrame {
@@ -340,6 +349,13 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
         structures.push(map(c, s))
         break
     }
+  }
+  // A variable box on the stage gives way to the data: when the data already has the
+  // frame's current item, a changed variable is outlined instead (one current per frame).
+  const lit = Object.values(c.blocks).filter((b) => b.tone === 'active')
+  if (lit.length > 1) {
+    const compared = Object.values(c.blocks).filter((b) => b.tone === 'focus').length
+    for (const b of lit) if (b.of && b.of === scopeOf(f)) b.tone = compared < 2 ? 'focus' : 'visited'
   }
   return { structures, blocks: c.blocks, links: c.links, pointers: c.pointers, vars: {}, note: { title: f.note } }
 }

@@ -120,7 +120,19 @@ function splitBlanks(code: string): (string | number)[] {
  * same flow — answer, check, see right/wrong with the reasoning — and is
  * saved to the learner's progress. Coding questions hand off to the editor.
  */
-export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?: number; /** Heading level of the title, to fit the page's outline. */ titleAs?: 'h2' | 'h3' | 'h4' }) {
+export function QuestionCard({
+  q,
+  index,
+  titleAs = 'h4',
+  onResult,
+}: {
+  q: Question
+  index?: number
+  /** Heading level of the title, to fit the page's outline. */
+  titleAs?: 'h2' | 'h3' | 'h4'
+  /** Told each time the learner checks an answer (a paused animation goes on after a right one). */
+  onResult?: (ok: boolean) => void
+}) {
   const { items } = useProgress()
   const key = q.kind === 'code' ? codeKey(q.slug) : qKey(q.id)
   const state = items[key]
@@ -177,6 +189,7 @@ export function QuestionCard({ q, index, titleAs = 'h4' }: { q: Question; index?
     setResult(ok)
     setTries((t) => t + 1)
     mark(key, ok ? 'correct' : 'wrong')
+    onResult?.(ok)
   }
 
   const reset = () => {

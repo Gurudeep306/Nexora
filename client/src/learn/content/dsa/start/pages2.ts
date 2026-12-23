@@ -1,0 +1,590 @@
+import type { Page } from '../../../types'
+
+/* Start here, lessons 6–9, the cheatsheet and the chapter test. */
+
+export const firstJudgedProblem: Page = {
+  id: 'first-judged-problem',
+  title: 'Your first judged problem',
+  summary: 'What happens when you press Submit, what each verdict means, and the overflow trap in a + b.',
+  minutes: 8,
+  blocks: [
+    {
+      t: 'md',
+      md: `Add two numbers. Easy, until one test sends 2,000,000,000 and 2,000,000,000. Press play and watch what the judge does with your program.`,
+    },
+    {
+      t: 'viz',
+      algo: 'st-judge',
+      ask: [{ at: 'run', nth: 4, q: 'st-q-judge-int' }],
+      caption: 'The judge runs your program once per test and compares its output with the expected answer. Type long instead of int and run it again.',
+    },
+    {
+      t: 'idea',
+      md: 'The judge runs your program on **hidden tests** and compares the output text exactly.',
+      points: ['One wrong test means Wrong Answer', 'The samples only show the format', 'Too slow on one test means Time Limit Exceeded'],
+    },
+    {
+      t: 'complexity',
+      title: 'Verdicts and what to check',
+      rows: [
+        { op: 'Accepted (AC)', time: 'done', note: 'every test matched' },
+        { op: 'Wrong Answer (WA)', time: 'logic', note: 'edge cases, overflow, output format' },
+        { op: 'Time Limit (TLE)', time: 'speed', note: 'a better algorithm, faster input' },
+        { op: 'Runtime Error (RE)', time: 'crash', note: 'index out of range, division by zero, deep recursion' },
+        { op: 'Compilation Error (CE)', time: 'build', note: 'the right language, class Main in Java' },
+      ],
+    },
+    {
+      t: 'code',
+      title: 'a + b, safe for big numbers',
+      code: {
+        cpp: `#include <iostream>
+using namespace std;
+
+int main() {
+    long long a, b;          // 64 bits: no overflow up to about 9.2e18
+    cin >> a >> b;
+    cout << a + b << "\\n";
+}`,
+        java: `import java.util.Scanner;
+
+public class Main {          // the class must be called Main
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long a = sc.nextLong(), b = sc.nextLong();
+        System.out.println(a + b);
+    }
+}`,
+        python: `a, b = map(int, input().split())   # Python ints never overflow
+print(a + b)`,
+        js: `// BigInt is exact for any size; plain numbers are exact only up to 2^53
+const [a, b] = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(BigInt);
+console.log((a + b).toString());`,
+        c: `#include <stdio.h>
+
+int main(void) {
+    long long a, b;
+    scanf("%lld %lld", &a, &b);
+    printf("%lld\\n", a + b);
+    return 0;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'Overflow is silent',
+      md: 'In C, C++ and Java an int that goes past 2,147,483,647 wraps around to a negative number with no error. If values or answers can pass about 2·10⁹, use 64 bits.',
+    },
+    { t: 'check', ids: ['st-q-verdicts', 'st-q-int-max', 'st-q-long-fit', 'st-q-crash-verdict', 'st-q-sample-pass'] },
+    {
+      t: 'deeper',
+      title: 'Why the number wraps around',
+      blocks: [
+        {
+          t: 'md',
+          md: `A 32-bit int stores numbers from $-2^{31}$ to $2^{31} - 1$. The hardware adds as if on a clock with $2^{32}$ positions: going past the top comes back in at the bottom. So $2\\cdot10^9 + 2\\cdot10^9 = 4\\cdot10^9$ becomes $4\\cdot10^9 - 2^{32} = -294{,}967{,}296$.
+
+In C and C++ signed overflow is formally *undefined behaviour*: the compiler may assume it never happens, which can break code in stranger ways than a wrong number. Java defines the wrap-around. Either way the fix is the same: pick a type large enough for the biggest possible value **before** you write the code.
+
+JavaScript numbers are 64-bit floating point: whole numbers are exact up to $2^{53} \\approx 9\\cdot10^{15}$. Past that, use \`BigInt\`.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const toolkit: Page = {
+  id: 'toolkit',
+  title: 'The toolkit in your language',
+  summary: 'The three tools you will use in almost every problem: a growable list, sorting, and a hash map.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `You will rarely build a list or a sort by hand. Every language gives you a **growable list**, a **sort** and a **map**. Learn their names in your language once, and most problems get shorter.`,
+    },
+    {
+      t: 'viz',
+      algo: 'st-push-sort',
+      ask: [{ at: 'push', nth: 3, q: 'st-q-capacity' }],
+      caption: 'The faint slots are room reserved behind the scenes. When it runs out, the list doubles its room, so appending stays fast.',
+    },
+    {
+      t: 'viz',
+      algo: 'st-word-count',
+      ask: [{ at: 'read', nth: 5, q: 'st-q-word-to' }],
+      caption: 'A map links each key to a value. Here each word is a key and its count is the value.',
+    },
+    {
+      t: 'idea',
+      md: 'A growable list, a sort and a hash map solve a huge share of problems.',
+      points: ['Append: O(1) on average', 'Sort: O(n log n)', 'Map lookup: O(1) on average (hash), O(log n) if sorted'],
+    },
+    {
+      t: 'code',
+      title: 'List, sort and map: count each value, print in sorted order',
+      code: {
+        cpp: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n; cin >> n;
+    vector<int> v;                       // growable list
+    for (int i = 0; i < n; i++) { int x; cin >> x; v.push_back(x); }
+    sort(v.begin(), v.end());            // sort
+    map<int, int> cnt;                   // sorted map (unordered_map: hash)
+    for (int x : v) cnt[x]++;
+    for (auto& [x, c] : cnt) cout << x << " " << c << "\\n";
+}`,
+        java: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<Integer> v = new ArrayList<>();     // growable list
+        for (int i = 0; i < n; i++) v.add(sc.nextInt());
+        Collections.sort(v);                          // sort
+        TreeMap<Integer, Integer> cnt = new TreeMap<>();   // sorted map (HashMap: hash)
+        for (int x : v) cnt.merge(x, 1, Integer::sum);
+        StringBuilder sb = new StringBuilder();
+        cnt.forEach((x, c) -> sb.append(x).append(' ').append(c).append('\\n'));
+        System.out.print(sb);
+    }
+}`,
+        python: `import sys
+data = sys.stdin.read().split()
+n = int(data[0])
+v = [int(x) for x in data[1:1 + n]]    # list
+v.sort()                               # sort
+cnt = {}                               # dict: a hash map
+for x in v:
+    cnt[x] = cnt.get(x, 0) + 1
+for x in sorted(cnt):
+    print(x, cnt[x])`,
+        js: `const d = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);
+const n = d[0];
+const v = d.slice(1, 1 + n);           // array
+v.sort((x, y) => x - y);               // sort numbers: always pass a compare function
+const cnt = new Map();                 // hash map
+for (const x of v) cnt.set(x, (cnt.get(x) ?? 0) + 1);
+const out = [];
+for (const [x, c] of [...cnt].sort((p, q) => p[0] - q[0])) out.push(x + ' ' + c);
+console.log(out.join('\\n'));`,
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+/* C has no built-in list or map: sort, then count runs of equal values. */
+static int cmp(const void *p, const void *q) {
+    int x = *(const int *)p, y = *(const int *)q;
+    return (x > y) - (x < y);
+}
+
+int main(void) {
+    int n; scanf("%d", &n);
+    int *v = malloc(n * sizeof(int));
+    for (int i = 0; i < n; i++) scanf("%d", &v[i]);
+    qsort(v, n, sizeof(int), cmp);
+    for (int i = 0; i < n; ) {
+        int j = i;
+        while (j < n && v[j] == v[i]) j++;
+        printf("%d %d\\n", v[i], j - i);
+        i = j;
+    }
+    free(v);
+    return 0;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'The JavaScript sort',
+      md: '`[10, 9, 1].sort()` gives `[1, 10, 9]`: without a compare function JavaScript sorts as text. Write `a.sort((x, y) => x - y)`.',
+    },
+    { t: 'check', ids: ['st-q-append-names', 'st-q-js-sort', 'st-q-map-cost', 'st-q-sorted-keys'] },
+    {
+      t: 'deeper',
+      title: 'The names in every language',
+      blocks: [
+        {
+          t: 'compare',
+          title: 'Everyday tools',
+          rows: [
+            { aspect: 'Growable list', cells: { cpp: '`vector<T>`', java: '`ArrayList<T>`', python: '`list`', js: '`Array`', c: 'array + `realloc`' } },
+            { aspect: 'Append', cells: { cpp: '`v.push_back(x)`', java: '`v.add(x)`', python: '`v.append(x)`', js: '`v.push(x)`', c: '`v[n++] = x`' } },
+            { aspect: 'Sort', cells: { cpp: '`sort(v.begin(), v.end())`', java: '`Collections.sort(v)`', python: '`v.sort()`', js: '`v.sort((a, b) => a - b)`', c: '`qsort(v, n, size, cmp)`' } },
+            { aspect: 'Hash map', cells: { cpp: '`unordered_map<K, V>`', java: '`HashMap<K, V>`', python: '`dict`', js: '`Map`', c: 'none built in' } },
+            { aspect: 'Sorted map', cells: { cpp: '`map<K, V>`', java: '`TreeMap<K, V>`', python: '`sorted(d)` when needed', js: 'sort the keys', c: 'none built in' } },
+            { aspect: 'Set', cells: { cpp: '`unordered_set`, `set`', java: '`HashSet`, `TreeSet`', python: '`set`', js: '`Set`', c: 'none built in' } },
+          ],
+        },
+        {
+          t: 'md',
+          md: `**Why append is O(1) on average.** When the list doubles from room $k$ to $2k$ it copies $k$ values. Over $n$ appends the copies add up to at most $1 + 2 + 4 + \\dots < 2n$, so each append costs a constant amount on average. The Arrays chapter proves this properly (it is called *amortised* cost).`,
+        },
+      ],
+    },
+  ],
+}
+
+export const loopsAndPatterns: Page = {
+  id: 'loops-and-patterns',
+  title: 'Loops and patterns',
+  summary: 'Nested loops, drawn on a screen: triangles and pyramids, and how to find the formula for each row.',
+  minutes: 9,
+  blocks: [
+    {
+      t: 'md',
+      md: `Print a triangle of stars: one on the first row, two on the second, up to n. Pattern questions open many campus coding tests, and they train the most important loop skill: **what does row i need?**`,
+    },
+    {
+      t: 'viz',
+      algo: 'st-triangle',
+      ask: [{ at: 'row', nth: 3, q: 'st-q-tri-total' }],
+      caption: 'The outer loop picks the row; the inner loop prints that row. Watch how far the inner loop goes on each row.',
+    },
+    {
+      t: 'idea',
+      md: 'For any pattern, write **what row i contains** as a formula in i and n, then loop over rows and print exactly that.',
+      points: ['Triangle: i stars', 'Pyramid: n − i spaces, then 2i − 1 stars', 'Check the formula on row 1 and row n'],
+    },
+    {
+      t: 'viz',
+      algo: 'st-pyramid',
+      ask: [{ at: 'row', nth: 4, q: 'st-q-pyr-row' }],
+      caption: 'Faded dots are spaces. Each row is one space shorter on the left and two stars wider.',
+    },
+    {
+      t: 'code',
+      title: 'The pyramid',
+      code: {
+        cpp: `#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int n; cin >> n;
+    for (int i = 1; i <= n; i++)
+        cout << string(n - i, ' ') << string(2 * i - 1, '*') << "\\n";
+}`,
+        java: `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        int n = new Scanner(System.in).nextInt();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= n; i++)
+            sb.append(" ".repeat(n - i)).append("*".repeat(2 * i - 1)).append('\\n');
+        System.out.print(sb);
+    }
+}`,
+        python: `n = int(input())
+for i in range(1, n + 1):
+    print(' ' * (n - i) + '*' * (2 * i - 1))`,
+        js: `const n = Number(require('fs').readFileSync(0, 'utf8').trim());
+const out = [];
+for (let i = 1; i <= n; i++) out.push(' '.repeat(n - i) + '*'.repeat(2 * i - 1));
+console.log(out.join('\\n'));`,
+        c: `#include <stdio.h>
+
+int main(void) {
+    int n; scanf("%d", &n);
+    for (int i = 1; i <= n; i++) {
+        for (int s = 0; s < n - i; s++) putchar(' ');
+        for (int k = 0; k < 2 * i - 1; k++) putchar('*');
+        putchar('\\n');
+    }
+    return 0;
+}`,
+      },
+    },
+    { t: 'check', ids: ['st-q-pyr-spaces', 'st-q-nested-count', 'st-q-inverted-fill', 'st-q-pattern-predict'] },
+    {
+      t: 'deeper',
+      title: 'Finding the formula for any pattern',
+      blocks: [
+        {
+          t: 'steps',
+          title: 'Four steps',
+          items: [
+            { title: 'Draw rows 1, 2, 3 and n', md: 'Count spaces and symbols on each.' },
+            { title: 'Look for a straight line', md: 'If a count grows by the same amount each row, it is a·i + b. Two rows give a and b.' },
+            { title: 'Split the row into parts', md: 'Spaces, then stars, then perhaps spaces and stars again.' },
+            { title: 'Check row 1 and row n', md: 'Most pattern bugs are off by one at an end.' },
+          ],
+        },
+        {
+          t: 'md',
+          md: `**Why the pyramid's numbers work.** The last row is $2n - 1$ wide, so every row is centred in that width. Row $i$ has $2i - 1$ stars, leaving $(2n - 1) - (2i - 1) = 2(n - i)$ columns, $n - i$ on each side. We print only the left ones; trailing spaces are invisible and judges ignore them.
+
+The total work is the number of characters printed: about $n^2$, so pattern programs are $O(n^2)$.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const howToPractise: Page = {
+  id: 'how-to-practise',
+  title: 'How to practise',
+  summary: 'A routine for any new problem: understand, examples, brute force, improve, code, test.',
+  minutes: 9,
+  blocks: [
+    {
+      t: 'md',
+      md: `How many pairs of numbers add up to k? Don't look for the clever trick first. Write the obvious answer, see why it is slow, then make it fast. Watch both.`,
+    },
+    {
+      t: 'viz',
+      algo: 'st-pairs-brute',
+      ask: [{ at: 'pair', q: 'st-q-brute-pairs' }],
+      caption: 'Every pair is tried. The counter under the array is the work done.',
+    },
+    {
+      t: 'viz',
+      algo: 'st-pairs-fast',
+      ask: [{ at: 'left', nth: 1, q: 'st-q-why-inward' }],
+      caption: 'After sorting, each step rules out one number for good. Compare the step count with the brute force.',
+    },
+    {
+      t: 'idea',
+      md: 'Solve every problem the same way: **understand, examples, brute force, improve, code, test.**',
+      points: ['A brute force is a correct answer to check against', 'Ask what the brute force repeats, and remove it', 'Constraints tell you how fast you must be'],
+    },
+    {
+      t: 'code',
+      title: 'Count pairs that add up to k (sort and two pointers)',
+      code: {
+        cpp: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n; long long k; cin >> n >> k;
+    vector<long long> a(n);
+    for (auto& x : a) cin >> x;
+    sort(a.begin(), a.end());
+    long long count = 0;
+    int l = 0, r = n - 1;
+    while (l < r) {
+        long long s = a[l] + a[r];
+        if (s < k) l++;
+        else if (s > k) r--;
+        else if (a[l] == a[r]) { long long m = r - l + 1; count += m * (m - 1) / 2; break; }
+        else {
+            long long cl = 1, cr = 1;
+            while (l + 1 < r && a[l + 1] == a[l]) { l++; cl++; }
+            while (r - 1 > l && a[r - 1] == a[r]) { r--; cr++; }
+            count += cl * cr; l++; r--;
+        }
+    }
+    cout << count << "\\n";
+}`,
+        java: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt(); long k = sc.nextLong();
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) a[i] = sc.nextLong();
+        Arrays.sort(a);
+        long count = 0;
+        int l = 0, r = n - 1;
+        while (l < r) {
+            long s = a[l] + a[r];
+            if (s < k) l++;
+            else if (s > k) r--;
+            else if (a[l] == a[r]) { long m = r - l + 1; count += m * (m - 1) / 2; break; }
+            else {
+                long cl = 1, cr = 1;
+                while (l + 1 < r && a[l + 1] == a[l]) { l++; cl++; }
+                while (r - 1 > l && a[r - 1] == a[r]) { r--; cr++; }
+                count += cl * cr; l++; r--;
+            }
+        }
+        System.out.println(count);
+    }
+}`,
+        python: `import sys
+d = sys.stdin.read().split()
+n, k = int(d[0]), int(d[1])
+a = sorted(map(int, d[2:2 + n]))
+count, l, r = 0, 0, n - 1
+while l < r:
+    s = a[l] + a[r]
+    if s < k: l += 1
+    elif s > k: r -= 1
+    elif a[l] == a[r]:
+        m = r - l + 1; count += m * (m - 1) // 2; break
+    else:
+        cl = cr = 1
+        while l + 1 < r and a[l + 1] == a[l]: l += 1; cl += 1
+        while r - 1 > l and a[r - 1] == a[r]: r -= 1; cr += 1
+        count += cl * cr; l += 1; r -= 1
+print(count)`,
+        js: `const d = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);
+const n = d[0], k = d[1];
+const a = d.slice(2, 2 + n).sort((x, y) => x - y);
+let count = 0, l = 0, r = n - 1;
+while (l < r) {
+  const s = a[l] + a[r];
+  if (s < k) l++;
+  else if (s > k) r--;
+  else if (a[l] === a[r]) { const m = r - l + 1; count += m * (m - 1) / 2; break; }
+  else {
+    let cl = 1, cr = 1;
+    while (l + 1 < r && a[l + 1] === a[l]) { l++; cl++; }
+    while (r - 1 > l && a[r - 1] === a[r]) { r--; cr++; }
+    count += cl * cr; l++; r--;
+  }
+}
+console.log(String(count));`,
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+static int cmp(const void *p, const void *q) {
+    long long x = *(const long long *)p, y = *(const long long *)q;
+    return (x > y) - (x < y);
+}
+
+int main(void) {
+    int n; long long k; scanf("%d %lld", &n, &k);
+    long long *a = malloc(n * sizeof(long long));
+    for (int i = 0; i < n; i++) scanf("%lld", &a[i]);
+    qsort(a, n, sizeof(long long), cmp);
+    long long count = 0;
+    int l = 0, r = n - 1;
+    while (l < r) {
+        long long s = a[l] + a[r];
+        if (s < k) l++;
+        else if (s > k) r--;
+        else if (a[l] == a[r]) { long long m = r - l + 1; count += m * (m - 1) / 2; break; }
+        else {
+            long long cl = 1, cr = 1;
+            while (l + 1 < r && a[l + 1] == a[l]) { l++; cl++; }
+            while (r - 1 > l && a[r - 1] == a[r]) { r--; cr++; }
+            count += cl * cr; l++; r--;
+        }
+    }
+    printf("%lld\\n", count);
+    free(a);
+    return 0;
+}`,
+      },
+    },
+    {
+      t: 'steps',
+      title: 'When you are stuck',
+      items: [
+        { title: 'Twenty minutes, honestly', md: 'Examples by hand, a brute force, then what it repeats.' },
+        { title: 'Take one hint', md: 'Open the first section of the solution only, then try again.' },
+        { title: 'Read, then close it', md: 'Understand the idea, close the solution, write the code yourself.' },
+        { title: 'Solve it again later', md: 'Come back in three days and solve it from a blank page.' },
+      ],
+    },
+    { t: 'check', ids: ['st-q-routine', 'st-q-stuck', 'st-q-brute-big', 'st-q-review'] },
+    {
+      t: 'deeper',
+      title: 'Why the two pointers never miss a pair',
+      blocks: [
+        {
+          t: 'md',
+          md: `Sort the numbers. Keep $l$ and $r$ with this promise: **every pair not yet counted lies inside $[l, r]$**.
+
+- If $a_l + a_r < k$: every partner of $a_l$ inside the range is at most $a_r$, so every sum with $a_l$ is less than $k$. $a_l$ is in no pair: drop it ($l$ + 1).
+- If $a_l + a_r > k$: by the same argument $a_r$ is in no pair: drop it ($r$ − 1).
+- If $a_l + a_r = k$: count every copy of $a_l$ times every copy of $a_r$ (or $\\binom{m}{2}$ when they are the same value), then drop both runs.
+
+Each step drops at least one number, so the walk takes at most $n$ steps. With the sort, the total is $O(n \\log n)$ instead of $O(n^2)$.`,
+        },
+        {
+          t: 'md',
+          md: `**The practice ladder.** Each chapter's problems climb four rungs: warm-up, core, interview classics and challenge. Do every warm-up and core problem; aim for most classics; treat challenges as stretch goals. Mix in a few problems from earlier chapters each week, because interviews never tell you which chapter a question is from.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const cheatsheet: Page = {
+  id: 'cheatsheet',
+  title: 'Cheatsheet: Start here',
+  summary: 'Everything from this level on one page.',
+  minutes: 4,
+  blocks: [
+    {
+      t: 'md',
+      md: `The whole level on one page. Come back to it before your first contest or test.`,
+    },
+    {
+      t: 'complexity',
+      title: 'Read a problem',
+      rows: [
+        { op: 'n ≤ 20', time: 'O(2ⁿ)', note: 'try all subsets' },
+        { op: 'n ≤ 5,000', time: 'O(n²)', note: 'every pair' },
+        { op: 'n ≤ 2·10⁵', time: 'O(n log n)', note: 'sort, or a smarter pass' },
+        { op: 'values or sums past 2·10⁹', time: '64-bit', note: 'long long, long; BigInt in JS past 9·10¹⁵' },
+        { op: 'output', time: 'exact text', note: 'nothing extra, right capitals' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The routine',
+      items: [
+        { title: 'Understand', md: 'Restate it; note input, output, constraints.' },
+        { title: 'Examples', md: 'Two by hand, plus one edge case.' },
+        { title: 'Brute force', md: 'The obvious correct answer.' },
+        { title: 'Improve', md: 'What does it repeat? Sort, a map, or halving often removes it.' },
+        { title: 'Code and test', md: 'Samples, then edges: n = 1, equal values, negatives, the largest values.' },
+      ],
+    },
+    {
+      t: 'complexity',
+      title: 'Bugs to look for first',
+      rows: [
+        { op: 'Starting value', time: 'max/min', note: 'start at a[0], not 0' },
+        { op: 'Loop bounds', time: 'off by one', note: 'check the first and last turn' },
+        { op: 'Overflow', time: 'silent', note: 'int stops at 2,147,483,647' },
+        { op: 'Negative remainder', time: '-3 % 2 = -1', note: 'test odd with != 0' },
+        { op: 'Many test cases', time: 'leftovers', note: 'reset variables per case' },
+        { op: 'JS sort', time: 'as text', note: 'pass (a, b) => a - b' },
+      ],
+    },
+  ],
+}
+
+export const chapterTest: Page = {
+  id: 'chapter-test',
+  title: 'Chapter test: Start here',
+  summary: 'Fifteen mixed questions on the whole level. Aim for 12 or more before moving on.',
+  minutes: 15,
+  blocks: [
+    {
+      t: 'md',
+      md: `Fifteen questions from the whole level, mixed up. Answer without scrolling back. If you get 12 or more right, you are ready for Foundations.`,
+    },
+    {
+      t: 'check',
+      title: 'Chapter test',
+      ids: [
+        'st-q-t-trace',
+        'st-q-t-double-odd',
+        'st-q-halving-64',
+        'st-q-t-tle',
+        'st-q-trace-while',
+        'st-q-t-digits',
+        'st-q-match-n',
+        'st-q-t-pyramid',
+        'st-q-odd-negative',
+        'st-q-t-submit',
+        'st-q-long-fit',
+        'st-q-t-testcases',
+        'st-q-js-sort',
+        'st-q-why-inward',
+        'st-q-t-algo-multi',
+      ],
+    },
+  ],
+}

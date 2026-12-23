@@ -1,0 +1,513 @@
+import type { Page } from '../../../types'
+
+/* Hashing, lessons 6–11: the patterns, the pitfalls, the cheatsheet and the test. */
+
+export const frequency: Page = {
+  id: 'frequency',
+  title: 'Frequency counting',
+  summary: 'Count how often each value appears in one pass, then answer questions from the counts: anagrams, first unique, most frequent.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `"Which letter appears only once?" "Are these two words made of the same letters?" "Which roll number was entered most often?" All three are answered the same way: **count first, then read the counts.**`,
+    },
+    {
+      t: 'viz',
+      algo: 'hash-freq',
+      caption: 'Pass 1 fills the counts. Pass 2 walks the word in order and stops at the first count of 1.',
+      ask: [{ at: 'check', nth: 2, q: 'hash-q-first-unique' }],
+    },
+    {
+      t: 'idea',
+      md: '**Build a count map in one pass, then answer from it.** Two O(n) passes beat one O(n²) nested loop.',
+      points: ['Letters only? An array of 26 counts is the fastest map', 'Compare two counts to test anagrams', 'Keep the original order in a second pass'],
+    },
+    {
+      t: 'viz',
+      algo: 'hash-anagram',
+      caption: 'One count map, +1 for s and −1 for t. Anagrams cancel out to all zeros.',
+    },
+    {
+      t: 'code',
+      title: 'Count, then read',
+      code: {
+        cpp: `unordered_map<long long, int> freq;
+for (long long x : a) freq[x]++;
+long long best = a[0];
+for (auto& [x, c] : freq)
+    if (c > freq[best] || (c == freq[best] && x < best)) best = x;   // most frequent, smallest on ties`,
+        java: `Map<Long, Integer> freq = new HashMap<>();
+for (long x : a) freq.merge(x, 1, Integer::sum);
+long best = a[0];
+for (Map.Entry<Long, Integer> e : freq.entrySet()) {
+    int c = e.getValue(), cb = freq.get(best);
+    if (c > cb || (c == cb && e.getKey() < best)) best = e.getKey();
+}`,
+        python: `from collections import Counter
+freq = Counter(a)
+best = min(freq, key=lambda x: (-freq[x], x))   # most frequent, smallest on ties`,
+        js: `const freq = new Map();
+for (const x of a) freq.set(x, (freq.get(x) ?? 0) + 1);
+let best = a[0];
+for (const [x, c] of freq) {
+  const cb = freq.get(best);
+  if (c > cb || (c === cb && x < best)) best = x;
+}`,
+        c: `/* values 0..MAXV: counts in an array */
+static int freq[MAXV + 1];
+for (int i = 0; i < n; i++) freq[a[i]]++;
+int best = a[0];
+for (int x = 0; x <= MAXV; x++)
+    if (freq[x] > freq[best]) best = x;     /* x rises, so ties keep the smallest */`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'interview',
+      md: 'Asked "top k frequent"? Count first, then either sort the (value, count) pairs, use a heap of size k, or bucket the values by count (counts are at most n): O(n).',
+    },
+    { t: 'check', ids: ['hash-q-anagram-trace', 'hash-q-array26', 'hash-q-ransom', 'hash-q-topk-bucket'] },
+    {
+      t: 'deeper',
+      title: 'Bucket by count, and why two passes are enough',
+      blocks: [
+        {
+          t: 'md',
+          md: `**Top k in O(n).** After counting, every count is between 1 and n. Make n + 1 lists and put each value in list[count]. Walk the lists from n down to 1 and take values until you have k. Each value is placed and read once: O(n) after counting, beating sorting's O(n log n).
+
+**First unique.** Pass 1 makes the counts exact for the whole string; pass 2 checks positions in order, so the first position with count 1 is the answer. One pass cannot do it alone: a letter that looks unique at position 3 may repeat at position 300.
+
+**Anagram with one map.** After +1 for s and −1 for t, each count equals (times in s) − (times in t). All zeros means equal multisets of letters, which is exactly the definition of an anagram. If the lengths differ, return early.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const twoSum: Page = {
+  id: 'two-sum',
+  title: 'The two-sum family',
+  summary: 'For each value, look up the partner it needs among the values already seen: pairs, counts of pairs, differences and XORs in one pass.',
+  minutes: 12,
+  blocks: [
+    {
+      t: 'md',
+      md: `Find two marks in a list that add up to exactly 21. Trying every pair works, but 10⁵ marks means 5 × 10⁹ pairs. The trick: when you are at value x, you know **exactly** which partner you need: 21 − x.`,
+    },
+    {
+      t: 'viz',
+      algo: 'hash-two-sum-naive',
+      caption: 'First the slow way: every pair, one by one. Read the meter when the pair is found.',
+    },
+    {
+      t: 'viz',
+      algo: 'hash-two-sum',
+      caption: 'Now one pass: ask the map for target − x, then remember x. The same answer with one lookup per value.',
+      ask: [{ at: 'need', nth: 8, q: 'hash-q-two-sum-need' }],
+    },
+    {
+      t: 'idea',
+      md: '**Look for the partner, not the pair.** At each x, ask the map for target − x among the values already seen, then add x.',
+      points: ['Look up before you insert: x never pairs with itself', 'Store an index to return positions, a count to count pairs', 'Works for any "x op y = k" you can solve for y'],
+    },
+    {
+      t: 'code',
+      title: 'Count the pairs with a[i] + a[j] = k',
+      code: {
+        cpp: `long long countPairs(const vector<long long>& a, long long k) {
+    unordered_map<long long, long long> seen;
+    long long pairs = 0;
+    for (long long x : a) {
+        auto it = seen.find(k - x);
+        if (it != seen.end()) pairs += it->second;   // partners seen before x
+        seen[x]++;
+    }
+    return pairs;
+}`,
+        java: `static long countPairs(long[] a, long k) {
+    Map<Long, Long> seen = new HashMap<>();
+    long pairs = 0;
+    for (long x : a) {
+        pairs += seen.getOrDefault(k - x, 0L);
+        seen.merge(x, 1L, Long::sum);
+    }
+    return pairs;
+}`,
+        python: `def count_pairs(a, k):
+    seen, pairs = {}, 0
+    for x in a:
+        pairs += seen.get(k - x, 0)
+        seen[x] = seen.get(x, 0) + 1
+    return pairs`,
+        js: `function countPairs(a, k) {
+  const seen = new Map(); let pairs = 0;
+  for (const x of a) {
+    pairs += seen.get(k - x) ?? 0;
+    seen.set(x, (seen.get(x) ?? 0) + 1);
+  }
+  return pairs;
+}`,
+        c: `/* values in 0..MAXV, so an array of counts is the map */
+long long count_pairs(const int *a, int n, long long k) {
+    static long long seen[MAXV + 1]; long long pairs = 0;
+    for (int i = 0; i < n; i++) {
+        long long need = k - a[i];
+        if (need >= 0 && need <= MAXV) pairs += seen[need];
+        seen[a[i]]++;
+    }
+    return pairs;
+}`,
+      },
+    },
+    {
+      t: 'viz',
+      algo: 'hash-pair-count',
+      caption: 'Counting instead of finding: every earlier copy of the partner makes one more pair.',
+    },
+    { t: 'check', ids: ['hash-q-twosum-self', 'hash-q-pairs-trace', 'hash-q-diff-partner', 'hash-q-xor-partner', 'hash-q-twosum-sorted'] },
+    {
+      t: 'deeper',
+      title: 'Why one pass finds every pair, and the variants',
+      blocks: [
+        {
+          t: 'md',
+          md: `**Correctness.** Take any pair i < j with a[i] + a[j] = k. When the loop reaches j, index i has already been added to the map, and a[j] looks up exactly k − a[j] = a[i]. So the pair is found at j. Because the lookup happens before inserting a[j], no value is paired with itself, and each pair is counted once (at its larger index).
+
+**Variants, all "solve for the partner":**
+
+| Condition | Partner of x |
+|---|---|
+| x + y = k | k − x |
+| y − x = k (or \\|x − y\\| = k) | x + k and x − k |
+| x XOR y = k | x XOR k |
+| (x + y) mod k = 0 | (k − x mod k) mod k |
+| A + B + C + D = 0 | count all A + B sums, look up −(C + D) |
+
+The last one is "meet in the middle": n² sums of the first two arrays in a map, then n² lookups, O(n²) instead of O(n⁴).
+
+**Sorted input?** Two pointers (next chapter) finds a pair in O(n) with O(1) memory. Hashing wins on unsorted input and when you need original indices.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const grouping: Page = {
+  id: 'grouping',
+  title: 'Grouping by a key',
+  summary: 'Design a key that is equal exactly for the things that belong together, then let a map collect each group.',
+  minutes: 11,
+  blocks: [
+    {
+      t: 'md',
+      md: `"eat", "tea" and "ate" belong together; "tan" does not. Comparing every word with every other is slow. Instead give each word a **label** that all its anagrams share. Then a map does the grouping for you.`,
+    },
+    {
+      t: 'viz',
+      algo: 'hash-group',
+      caption: 'The key of a word is its letters in sorted order. Watch three different words get the same key.',
+      ask: [{ at: 'key', nth: 4, q: 'hash-q-group-size' }],
+    },
+    {
+      t: 'idea',
+      md: '**Same key ⇔ same group.** Design the key, and the map does the grouping in one pass.',
+      points: ['Anagrams: sorted letters, or the 26 letter counts', 'Same shape: first-occurrence pattern ("abb" → 0,1,1)', 'Points on a line: the reduced slope'],
+    },
+    {
+      t: 'code',
+      title: 'Group anagrams',
+      code: {
+        cpp: `vector<vector<string>> groupAnagrams(const vector<string>& words) {
+    unordered_map<string, vector<string>> groups;
+    for (const string& w : words) {
+        string key = w;
+        sort(key.begin(), key.end());
+        groups[key].push_back(w);
+    }
+    vector<vector<string>> out;
+    for (auto& [key, g] : groups) out.push_back(move(g));
+    return out;
+}`,
+        java: `static List<List<String>> groupAnagrams(String[] words) {
+    Map<String, List<String>> groups = new HashMap<>();
+    for (String w : words) {
+        char[] c = w.toCharArray();
+        Arrays.sort(c);
+        groups.computeIfAbsent(new String(c), k -> new ArrayList<>()).add(w);
+    }
+    return new ArrayList<>(groups.values());
+}`,
+        python: `from collections import defaultdict
+def group_anagrams(words):
+    groups = defaultdict(list)
+    for w in words:
+        groups[''.join(sorted(w))].append(w)
+    return list(groups.values())`,
+        js: `function groupAnagrams(words) {
+  const groups = new Map();
+  for (const w of words) {
+    const key = [...w].sort().join('');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(w);
+  }
+  return [...groups.values()];
+}`,
+        c: `/* C: compute each word's key, then sort the words by key; equal keys end up adjacent */
+typedef struct { char key[32], word[32]; } Item;
+int by_char(const void *a, const void *b) { return *(const char*)a - *(const char*)b; }
+int by_key(const void *a, const void *b) {
+    const Item *x = a, *y = b; int c = strcmp(x->key, y->key);
+    return c ? c : strcmp(x->word, y->word);
+}
+void group(Item *it, int n) {
+    for (int i = 0; i < n; i++) {
+        strcpy(it[i].key, it[i].word);
+        qsort(it[i].key, strlen(it[i].key), 1, by_char);
+    }
+    qsort(it, n, sizeof(Item), by_key);   /* now print a new line whenever the key changes */
+}`,
+      },
+    },
+    {
+      t: 'viz',
+      algo: 'hash-isomorphic',
+      caption: 'A one-to-one match needs two maps: s → t and t → s. Try s = badc, t = baba to see the second map catch a clash.',
+    },
+    { t: 'check', ids: ['hash-q-key-design', 'hash-q-count-key', 'hash-q-shape-key', 'hash-q-two-maps'] },
+    {
+      t: 'deeper',
+      title: 'Choosing keys well',
+      blocks: [
+        {
+          t: 'md',
+          md: `A grouping key must be **canonical**: two items get equal keys if and only if they belong together.
+
+- **Anagrams.** Sorted letters cost O(L log L) per word. The count key (26 numbers, joined as "1#0#2#…") costs O(L + 26) and wins for long words.
+- **Same shape (isomorphic).** Number the letters in the order they first appear and write each position's number: "paper" → 0,1,0,2,3 and "title" → 0,1,0,2,3. Equal patterns mean the strings can be mapped one-to-one.
+- **Shifted strings** ("abc", "bcd", "xyz"): the differences between neighbours, mod 26.
+- **Slopes.** For points (x₁, y₁), (x₂, y₂), use (dy/g, dx/g) with g = gcd(|dy|, |dx|) and a fixed sign (dx > 0, or dx = 0 and dy = 1). Never a floating-point slope: 1/3 and 0.333… may hash differently.
+
+**Composite keys.** Join parts with a separator that cannot occur inside a part: ("1", "23") and ("12", "3") both become "123" without one. Use a tuple, a pair, or "1#23".`,
+        },
+      ],
+    },
+  ],
+}
+
+export const pitfalls: Page = {
+  id: 'pitfalls',
+  title: 'Hashing pitfalls: bad keys and anti-hash tests',
+  summary: 'O(1) is an average. Keys that all collide make every operation O(n); know how it happens and how to defend.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `Your hash map solution passed every sample, then timed out on test 37. Nothing was wrong with your logic. Someone chose keys that all land in **one bucket**. Here is what that does.`,
+    },
+    {
+      t: 'viz',
+      algo: 'hash-attack',
+      caption: 'Every key is a multiple of 7, and m = 7: all go to bucket 0. Switch the input to "mixed" to compare.',
+      ask: [{ at: 'hash', nth: 8, q: 'hash-q-attack-cmps' }],
+    },
+    {
+      t: 'idea',
+      md: 'O(1) is an **average over keys you did not choose**. Keys that all collide make each operation O(n) and n operations O(n²).',
+      points: ['Contest judges build such keys on purpose', 'Defend with a randomly seeded hash', 'Or use an ordered map: O(log n) guaranteed'],
+    },
+    {
+      t: 'code',
+      title: 'A seeded hash that adversarial tests cannot predict',
+      code: {
+        cpp: `struct SplitMix {               // a well-known 64-bit mixer, seeded at run time
+    static uint64_t mix(uint64_t x) {
+        x += 0x9e3779b97f4a7c15ULL;
+        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+        x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+        return x ^ (x >> 31);
+    }
+    size_t operator()(uint64_t x) const {
+        static const uint64_t SEED = chrono::steady_clock::now().time_since_epoch().count();
+        return mix(x + SEED);
+    }
+};
+unordered_map<long long, int, SplitMix> safe;`,
+        java: `// Java's HashMap turns a long chain into a balanced tree (since Java 8),
+// so the worst case is O(log n), not O(n). Keys must be Comparable for that.
+// Extra safety: mix the key with a random salt.
+static final long SALT = new java.util.Random().nextLong();
+static long key(long x) { return x ^ SALT; }
+Map<Long, Integer> m = new HashMap<>();
+m.merge(key(x), 1, Integer::sum);`,
+        python: `# Python salts str and bytes hashes at start-up, but hash(int) == int,
+# so integer keys can be attacked. A random XOR salt fixes it:
+import random
+SALT = random.getrandbits(62)
+count = {}
+for x in a:
+    k = x ^ SALT
+    count[k] = count.get(k, 0) + 1`,
+        js: `// V8 seeds its string hashes randomly; integer keys in a Map are
+// hashed too. If keys come from an attacker, prefer string keys or a salt.
+const SALT = Math.floor(Math.random() * 2 ** 30);
+const key = (x) => x ^ SALT;        // for 32-bit integers`,
+        c: `/* Your own table: mix the key before taking the bucket. */
+#include <stdint.h>
+static uint64_t seed;                         /* set from time(NULL) at start */
+static inline uint64_t mix(uint64_t x) {
+    x += seed + 0x9e3779b97f4a7c15ULL;
+    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+    return x ^ (x >> 31);
+}
+int bucket_of(long long k, int m) { return (int)(mix((uint64_t)k) % (uint64_t)m); }`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'Other ways keys go wrong',
+      md: 'Floating-point keys (0.1 + 0.2 ≠ 0.3), keys built by gluing parts with no separator ("1"+"23" = "12"+"3"), and changing an object after using it as a key (its bucket no longer matches).',
+    },
+    { t: 'check', ids: ['hash-q-worst-total', 'hash-q-defend', 'hash-q-glue', 'hash-q-mutable-key'] },
+    {
+      t: 'deeper',
+      title: 'How anti-hash tests work, and universal hashing',
+      blocks: [
+        {
+          t: 'md',
+          md: `**The attack.** GCC's \`unordered_map\` uses \`hash(x) = x\` for integers and a prime number of buckets from a fixed list. If the attacker knows the bucket count m the table will have, every multiple of m lands in bucket 0. Inserting n such keys costs 1 + 2 + … + n ≈ n²/2 comparisons: about 2 × 10¹⁰ for n = 2 × 10⁵. The same idea attacks Python's \`dict\` with integer keys (hash(x) = x) and any fixed, public hash.
+
+**The defence: randomness the attacker cannot see.** Choose the hash function at random when the program starts. Then no fixed set of keys is bad for most choices.
+
+**Universal hashing (Carter and Wegman).** A family H of functions is universal if for any two different keys x ≠ y, at most |H|/m functions in H make them collide. Pick h at random from H; then for any fixed keys the expected chain length is at most 1 + n/m, whatever the keys. One universal family: $h_{a,b}(x) = ((a x + b) \\bmod p) \\bmod m$ with p a prime larger than any key, a ∈ [1, p−1], b ∈ [0, p−1] random.
+
+**Java's tree bins.** Since Java 8, a bucket with more than 8 entries becomes a red-black tree, so the worst case is O(log n) per operation when keys are \`Comparable\`.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const cheatsheet: Page = {
+  id: 'cheatsheet',
+  title: 'Cheatsheet: hashing',
+  summary: 'Every hashing pattern on one page: when to reach for a set or a map, the templates, and the costs.',
+  minutes: 6,
+  blocks: [
+    {
+      t: 'md',
+      md: `| The problem says | Reach for |
+|---|---|
+| "is there a duplicate", "seen before", "distinct" | a **set** |
+| "how many times", "most / least frequent", "anagram" | a **count map** |
+| "two values that add / differ / XOR to k" | a map of seen values, look up the **partner** |
+| "group", "same pattern", "classify" | a map from a **canonical key** to a list |
+| "longest consecutive run" | a set, start only where x − 1 is missing |
+| "subarray with sum k" | prefix sum + map (next chapter) |
+| hostile keys, or sorted order needed | a seeded hash, or a tree map |`,
+    },
+    {
+      t: 'complexity',
+      title: 'Costs',
+      rows: [
+        { op: 'set / map insert, find, delete', time: 'O(1) average', note: 'O(n) worst; O(log n) with a tree map' },
+        { op: 'count n values', time: 'O(n)', space: 'O(distinct values)' },
+        { op: 'two-sum, pair count', time: 'O(n)', space: 'O(n)' },
+        { op: 'group n words of length L', time: 'O(n · L log L)', note: 'O(n · L) with a count key' },
+        { op: 'rehash during n inserts', time: 'O(n) total', note: 'doubling: under 3n writes' },
+      ],
+    },
+    {
+      t: 'code',
+      title: 'The two templates',
+      code: {
+        cpp: `// seen-set
+unordered_set<long long> seen;
+for (long long x : a) { if (seen.count(x)) { /* repeat */ } seen.insert(x); }
+// partner lookup (two-sum family)
+unordered_map<long long, int> pos;
+for (int j = 0; j < n; j++) {
+    auto it = pos.find(k - a[j]);
+    if (it != pos.end()) { /* pair (it->second, j) */ }
+    pos.emplace(a[j], j);
+}`,
+        java: `Set<Long> seen = new HashSet<>();
+for (long x : a) { if (!seen.add(x)) { /* repeat */ } }
+Map<Long, Integer> pos = new HashMap<>();
+for (int j = 0; j < n; j++) {
+    Integer i = pos.get(k - a[j]);
+    if (i != null) { /* pair (i, j) */ }
+    pos.putIfAbsent(a[j], j);
+}`,
+        python: `seen = set()
+for x in a:
+    if x in seen: pass        # repeat
+    seen.add(x)
+pos = {}
+for j, x in enumerate(a):
+    if k - x in pos: pass     # pair (pos[k - x], j)
+    pos.setdefault(x, j)`,
+        js: `const seen = new Set();
+for (const x of a) { if (seen.has(x)) { /* repeat */ } seen.add(x); }
+const pos = new Map();
+a.forEach((x, j) => {
+  if (pos.has(k - x)) { /* pair (pos.get(k - x), j) */ }
+  if (!pos.has(x)) pos.set(x, j);
+});`,
+        c: `/* small values: arrays are perfect hash tables */
+static char seen[MAXV + 1];
+for (int i = 0; i < n; i++) { if (seen[a[i]]) { /* repeat */ } seen[a[i]] = 1; }
+static int pos[MAXV + 1];            /* index + 1, 0 = unseen */
+for (int j = 0; j < n; j++) {
+    long long need = k - a[j];
+    if (need >= 0 && need <= MAXV && pos[need]) { /* pair (pos[need] - 1, j) */ }
+    if (!pos[a[j]]) pos[a[j]] = j + 1;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'The five bugs',
+      md: '1. Inserting before looking up (x pairs with itself). 2. Negative `%`. 3. `map[key]` in C++ creates the key; use `find` or `count` to test. 4. Keys glued without a separator. 5. Unseeded integer hashes on judge tests.',
+    },
+  ],
+}
+
+export const chapterTest: Page = {
+  id: 'chapter-test',
+  title: 'Chapter test: hashing',
+  summary: 'Twenty questions across the whole chapter. Answer without looking back, then read every explanation.',
+  minutes: 20,
+  blocks: [
+    { t: 'md', md: 'Twenty questions from every lesson of the chapter, mixed. Aim for 16 or more before moving on to prefix sums.' },
+    {
+      t: 'check',
+      title: 'Chapter test',
+      ids: [
+        'hash-t-bucket',
+        'hash-t-collide',
+        'hash-t-string',
+        'hash-t-chain-len',
+        'hash-t-delete-oa',
+        'hash-t-probe-seq',
+        'hash-t-load',
+        'hash-t-amortised',
+        'hash-t-which-ds',
+        'hash-t-tree-vs-hash',
+        'hash-t-freq-order',
+        'hash-t-anagram-fill',
+        'hash-t-pairs',
+        'hash-t-diff-k',
+        'hash-t-four-sum',
+        'hash-t-group-key',
+        'hash-t-match',
+        'hash-t-attack',
+        'hash-t-bug',
+        'hash-t-order-steps',
+      ],
+    },
+  ],
+}
