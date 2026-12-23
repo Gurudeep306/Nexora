@@ -157,7 +157,7 @@ export const till: Algorithm = {
       A.clear()
       B.clear()
       t.print(`${left} left`)
-      t.step('done', 'Every refusal left balance as it was.')
+      t.step('done', takes.reduce((a, b) => a + b, 0) + left === 100 ? 'Nobody had to be refused.' : 'Every refusal left balance as it was.')
     })
   },
 }
@@ -190,7 +190,7 @@ export const hide: Algorithm = {
       })
       G.clear()
       G.set(words.length, 1, low)
-      if (good.length < words.length) t.ask({ q: 'The first program counted a 0. What average does it get?', answer: String(low), wrong: [right, '0'] })
+      if (good.length < words.length) t.ask({ q: 'The first program counted a 0. What average does it get?', answer: String(low), wrong: [right, String(right === String(low + 10) ? low + 5 : low + 10)] })
       t.step('hide', good.length < words.length ? `${low}. It looks like an answer, and nobody will ask.` : `${low}. Nothing had to be hidden.`)
       G.set(words.length, 2, right)
       G.role(words.length, 2, 'active')

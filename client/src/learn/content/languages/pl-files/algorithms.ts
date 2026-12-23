@@ -78,7 +78,7 @@ export const read: Algorithm = {
   inputs: [{ name: 'prices', label: 'lines', type: 'array', default: '20 30 5', maxLen: 3, min: 0, max: 99 }],
   random: () => ({ prices: [rint(5, 60), rint(5, 60), rint(5, 60)].join(' ') }),
   code: {},
-  run: (inp) => {
+  run: (inp, lang = 'python') => {
     const raw = Array.isArray(inp.prices) ? inp.prices.slice(0, 3).map(Number).filter(Number.isFinite) : []
     const prices = raw.length ? raw : [20, 30, 5]
     return trace((t) => {
@@ -96,7 +96,7 @@ export const read: Algorithm = {
       t.ask({ q: 'The last line is read. What does one more read find?', answer: 'the end', wrong: ['a blank', 'line 1'] })
       t.step('end', 'Nothing is left. That is how the loop knows to stop.')
       t.print(String(total))
-      t.step('done', `Only one line was in memory at a time.`)
+      t.step('done', lang === 'js' ? 'split needed the whole text in memory. For small files that is fine.' : 'Only one line was in memory at a time.')
     })
   },
 }
