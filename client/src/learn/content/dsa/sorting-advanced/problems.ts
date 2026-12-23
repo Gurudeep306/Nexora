@@ -1,0 +1,43 @@
+import { codeQ } from '../../assemble'
+
+const T = 'sorting-advanced'
+
+/** Judged coding problems, one per problem in scripts/learn/problems/sorting-advanced.py. */
+export const codeQuestions = [
+  codeQ(T, 'sa-c-merge-two', 'merge-sort', 'Merge two sorted lists', 'easy', 'Merge two sorted lists by always taking the smaller front.'),
+  codeQ(T, 'sa-c-bottom-up', 'merge-sort', 'Bottom-up merge sort, round by round', 'medium', 'Print the array after every round of bottom-up merge sort.'),
+  codeQ(T, 'sa-c-merge-comparisons', 'merge-sort', 'Comparisons made by merge sort', 'medium', 'Count the comparisons a top-down merge sort makes on the input.'),
+  codeQ(T, 'sa-c-sorted-squares', 'merge-sort', 'Squares of a sorted array', 'easy', 'Squares of a sorted array in order, merging from both ends in O(n).'),
+  codeQ(T, 'sa-c-common-sorted', 'merge-sort', 'Common values of two sorted lists', 'easy', 'Values two sorted lists share, with repeats, by walking both together.'),
+  codeQ(T, 'sa-c-median-two', 'merge-sort', 'Median of two sorted lists', 'easy', 'The median of two sorted lists by merging up to the middle.'),
+  codeQ(T, 'sa-c-inversions', 'inversions', 'Count the inversions', 'medium', 'Count pairs out of order in O(n log n) while merge sorting.'),
+  codeQ(T, 'sa-c-reverse-pairs', 'inversions', 'Pairs more than double', 'hard', 'Count pairs i < j with a[i] > 2·a[j]: count, then merge.'),
+  codeQ(T, 'sa-c-smaller-after', 'inversions', 'Smaller values to the right', 'hard', 'For each value, how many smaller values lie to its right.'),
+  codeQ(T, 'sa-c-rank-distance', 'inversions', 'How different are two rankings?', 'medium', 'How many pairs two rankings order differently: inversions after renaming.'),
+  codeQ(T, 'sa-c-inversion-parity', 'inversions', 'Even or odd?', 'medium', 'Is the inversion count even or odd? Count cycles in O(n).'),
+  codeQ(T, 'sa-c-partition', 'quick-sort', 'One Lomuto partition', 'easy', 'Run one Lomuto partition and print where the pivot lands.'),
+  codeQ(T, 'sa-c-quick-comparisons', 'quick-sort', 'Comparisons made by quick sort', 'medium', 'Count the comparisons quick sort with a last-value pivot makes.'),
+  codeQ(T, 'sa-c-hoare', 'quick-sort', 'One Hoare partition', 'medium', 'Run one Hoare partition with two pointers from both ends.'),
+  codeQ(T, 'sa-c-dutch-flag', 'quick-sort', 'Sort the 0s, 1s and 2s', 'easy', 'Sort 0s, 1s and 2s in one pass with a three-way partition.'),
+  codeQ(T, 'sa-c-final-position', 'quick-sort', 'Where will it land?', 'easy', 'Where a value lands after a stable sort, without sorting.'),
+  codeQ(T, 'sa-c-three-way', 'pivots', 'Three-way partition', 'medium', 'Dijkstra\'s three-way partition into <, = and > zones.'),
+  codeQ(T, 'sa-c-quick-depth', 'pivots', 'How deep does quick sort go?', 'medium', 'How deep quick sort\'s recursion goes with a last-value pivot.'),
+  codeQ(T, 'sa-c-kth-largest', 'quickselect', 'The k-th largest', 'easy', 'The k-th largest value with quickselect, O(n) on average.'),
+  codeQ(T, 'sa-c-k-closest', 'quickselect', 'The k closest points', 'medium', 'The k points closest to the origin, by squared distance.'),
+  codeQ(T, 'sa-c-equalize', 'quickselect', 'Make all values equal', 'medium', 'Fewest ±1 moves to make all values equal: move them to the median.'),
+  codeQ(T, 'sa-c-kth-distinct', 'quickselect', 'The k-th smallest distinct value', 'easy', 'The k-th smallest value when repeats count once.'),
+  codeQ(T, 'sa-c-mark-counts', 'counting-sort', 'Marks and how many got them', 'easy', 'Count marks from 0 to 100 with 101 counters, no comparisons.'),
+  codeQ(T, 'sa-c-stable-by-key', 'counting-sort', 'Sort records by a small key', 'easy', 'Counting sort that moves whole records and keeps ties in order.'),
+  codeQ(T, 'sa-c-h-index', 'counting-sort', 'The h-index', 'medium', 'The h-index in O(n) by counting citations capped at n.'),
+  codeQ(T, 'sa-c-frequency-sort', 'counting-sort', 'Sort letters by how often they appear', 'easy', 'Rearrange letters by how often they appear: count 26, sort 26.'),
+  codeQ(T, 'sa-c-radix-passes', 'radix-sort', 'Radix sort, pass by pass', 'medium', 'Print the array after every stable digit pass of radix sort.'),
+  codeQ(T, 'sa-c-sort-codes', 'radix-sort', 'Sort fixed-length codes', 'easy', 'Sort fixed-length codes with LSD radix sort on characters.'),
+  codeQ(T, 'sa-c-max-gap', 'radix-sort', 'Largest gap after sorting', 'medium', 'The largest gap between sorted neighbours, in O(n) with buckets.'),
+  codeQ(T, 'sa-c-comparison-bound', 'lower-bound', 'The fewest comparisons', 'medium', 'The fewest comparisons any comparison sort needs: the smallest h with 2^h ≥ n!.'),
+  codeQ(T, 'sa-c-compress', 'sorting-tool', 'Replace values by their ranks', 'easy', 'Replace values by their ranks among the distinct values.'),
+  codeQ(T, 'sa-c-min-max-pair', 'sorting-tool', 'Pairs with the smallest largest sum', 'easy', 'Pair values so the largest pair sum is smallest: sort, pair the ends.'),
+  codeQ(T, 'sa-c-boats', 'sorting-tool', 'Boats for everyone', 'medium', 'Fewest two-person boats: the heaviest goes with the lightest if they fit.'),
+  codeQ(T, 'sa-c-largest-number', 'sorting-tool', 'The largest number', 'medium', 'Arrange numbers into the largest number with a concatenation comparator.'),
+  codeQ(T, 'sa-c-pairs-at-most', 'sorting-tool', 'Pairs with sum at most K', 'medium', 'Count pairs with sum at most K: sort, then two pointers.'),
+  codeQ(T, 'sa-c-sort-indices', 'sorting-tool', 'Sort the positions', 'easy', 'Print positions ordered by their values, ties by position.'),
+]

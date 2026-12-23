@@ -209,7 +209,7 @@ int hoare(int *a, int lo, int hi) {
     trace((t) => {
       const a = [...nums(arr, 2, 9, 0, 99)]
       const n = a.length
-      const A = t.array('a', a, { label: 'a', bars: true })
+      const A = t.array('a', a, { label: 'a' })
       const p = a[0]
       let i = -1
       let j = n

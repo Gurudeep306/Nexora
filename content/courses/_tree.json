@@ -681,7 +681,8 @@
       {
        "id": "sorting-advanced",
        "title": "Merge, quick & counting sort",
-       "href": "/courses/dsa/sorting-advanced"
+       "href": "/courses/dsa/sorting-advanced",
+       "pages": 11
       },
       {
        "id": "binary-search",

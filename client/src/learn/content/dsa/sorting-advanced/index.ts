@@ -3,6 +3,7 @@ import { algorithms } from './algorithms'
 import { inversions, mergeSort, pivots, quickSort } from './pages1'
 import { countingSort, lowerBound, quickselect, radixSort } from './pages2'
 import { chapterTest, cheatsheet, sortingTool } from './pages3'
+import { codeQuestions } from './problems'
 import { questions } from './questions'
 
 export default assembleTopic({
@@ -12,4 +13,5 @@ export default assembleTopic({
   pages: [mergeSort, inversions, quickSort, pivots, quickselect, countingSort, radixSort, lowerBound, sortingTool, cheatsheet, chapterTest],
   questions,
   algorithms,
+  codeQuestions,
 })
