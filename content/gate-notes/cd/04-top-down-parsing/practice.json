@@ -448,19 +448,19 @@
     "options": [
       {
         "l": "A",
-        "t": "`FOLLOW(B) = {), ;, $}`"
+        "t": "`FOLLOW(B)` holds `)` and `;` and `$`"
       },
       {
         "l": "B",
-        "t": "`FOLLOW(B) = {), ;}`"
+        "t": "`FOLLOW(B)` holds `)` and `;`, and nothing else"
       },
       {
         "l": "C",
-        "t": "`FOLLOW(B) = {), ;, ]}`"
+        "t": "`FOLLOW(B)` holds `)` and `;` and `]`"
       },
       {
         "l": "D",
-        "t": "`FIRST(B) = {[, ), ;}`"
+        "t": "`FIRST(B)` holds `[` and `)` and `;`"
       }
     ],
     "answer": "B",

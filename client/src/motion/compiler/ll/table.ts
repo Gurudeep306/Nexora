@@ -34,7 +34,7 @@ export function tableRun(g: Grammar): Lesson {
         clash.push(T.at(row, col))
       }
     }
-    const why = [by.size ? `${rhsText(r)} ${g.vars.includes(r.rhs[0]) ? 'can start' : r.rhs.length > 1 ? 'starts' : 'begins and ends'} with ${list(by)}, so rule ${n + 1} goes there.` : '', gone ? `${r.rhs.length ? 'It' : 'ε'} ${r.rhs.length ? 'can vanish' : 'starts with nothing'}, so it also goes under FOLLOW(${r.lhs}) = ${setText(g.follow[r.lhs])}.`.replace('so it also goes', by.size ? 'so it also goes' : 'so it goes') : '', twice.length ? `The cell under ${list(twice)} now holds two rules.` : ''].filter(Boolean)
+    const why = [by.size ? (g.vars.includes(r.rhs[0]) ? `${rhsText(r)} can start with ${list(by)}, so rule ${n + 1} goes there.` : `The first symbol is the token ${r.rhs[0]}, and rule ${n + 1} goes in its column.`) : '', gone ? `${r.rhs.length ? 'It' : 'ε'} ${r.rhs.length ? 'can vanish' : 'starts with nothing'}, so it also goes under FOLLOW(${r.lhs}) = ${setText(g.follow[r.lhs])}.`.replace('so it also goes', by.size ? 'so it also goes' : 'so it goes') : '', twice.length ? `The cell under ${list(twice)} now holds two rules.` : ''].filter(Boolean)
     m.step(`Rule ${n + 1}: ${ruleText(r)}`.slice(0, 60), short(why))
   }
   m.calm(false)
@@ -47,12 +47,13 @@ export function tableRun(g: Grammar): Lesson {
 /** One cell: every alternative of the variable is asked whether it may stand there. */
 export function cellRun(g: Grammar, v: string, t: string): Lesson {
   const m = motion({ id: 'll-ask', eyebrow: 'LL(1)', title: `The cell M[${v}, ${t}]` })
-  const R = rulesGrid(m, g)
+  const R = rulesGrid(m, g, { numbers: true })
   const C = cells(m, 'cell', [['?']], { title: 'The asked cell', rowHeads: [v], colHeads: [t] })
   const mine = g.rules.flatMap((r, n) => (r.lhs === v ? [n] : []))
   mine.forEach((n) => R.row(n, 'focus'))
   m.step(`Only the rules of ${v}`, `The row ${v} can hold only the ${mine.length} ${mine.length > 1 ? 'rules' : 'rule'} of ${v}. Ask each: can you put ${t} at the front?`)
   const got: string[] = []
+  const numbers: number[] = []
   for (const n of mine) {
     const r = g.rules[n]
     m.calm()
@@ -61,8 +62,9 @@ export function cellRun(g: Grammar, v: string, t: string): Lesson {
     const yes = by.has(t) || (gone && g.follow[v].has(t))
     if (yes) {
       got.push(rhsText(r))
+      numbers.push(n + 1)
       R.row(n, 'done')
-      C.set(0, 0, got.length > 1 ? '2' : '1').mark(0, 0, got.length > 1 ? 'error' : 'active')
+      C.set(0, 0, numbers.join(',')).mark(0, 0, got.length > 1 ? 'error' : 'active')
     } else R.row(n, 'muted')
     const why = by.has(t)
       ? `It can start with ${list(by)}, and ${t} is there.`
@@ -72,8 +74,8 @@ export function cellRun(g: Grammar, v: string, t: string): Lesson {
     m.step(`${rhsText(r)}: ${yes ? 'yes' : 'no'}`.slice(0, 60), why)
   }
   m.calm()
-  C.set(0, 0, String(got.length)).mark(0, 0, got.length > 1 ? 'error' : got.length ? 'done' : null)
-  const text = got.length > 1 ? 'Two rules want the cell: this grammar is not LL(1).' : got.length ? 'Exactly one rule may stand here, so the parser uses it.' : `No rule fits: with ${v} on top and ${t} next, the input is wrong.`
+  C.set(0, 0, numbers.join(',')).mark(0, 0, got.length > 1 ? 'error' : got.length ? 'done' : null)
+  const text = got.length > 1 ? `Rules ${numbers.join(' and ')} want the cell: this grammar is not LL(1).` : got.length ? `Only rule ${numbers[0]} fits, so the parser uses it.` : `No rule fits: with ${v} on top and ${t} next, the input is wrong.`
   m.step(got.length > 1 ? 'Two rules in one cell' : got.length ? `M[${v}, ${t}] = ${v} → ${got[0]}`.slice(0, 60) : `M[${v}, ${t}] is empty`, text)
   return m.done()
 }

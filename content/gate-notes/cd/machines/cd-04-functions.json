@@ -5,12 +5,12 @@
   "hint": "The stack of open calls is the way from the root to where you are in the tree.",
   "data": {
     "rules": [
-      "S → a S b | A",
+      "S → a A b",
       "A → c A | d"
     ],
     "tries": [
+      "a d b",
       "a c d b",
-      "d",
       "a d"
     ]
   }

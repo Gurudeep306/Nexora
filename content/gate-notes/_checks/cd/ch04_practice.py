@@ -51,7 +51,7 @@ g = printed(P["02-q03"]["text"])
 got["02-q03"] = where("02-q03", lambda t: "A → ε" in cell(g, "A", t[5:-1]))
 g = inline("S → id B ; | ( id B ), B → [ id ] B | ε")  # a grammar with exactly this row
 assert g.is_a("ll1") and {t: cell(g, "B", t) for a, t in g.ll1_table() if a == "B"} == {"[": ["B → [ id ] B"], ")": ["B → ε"], ";": ["B → ε"]}
-got["02-q04"] = where("02-q04", lambda t: as_set(t.split(" = ")[1]) == (g.follow("B") if "FOLLOW" in t else g.first("B")))
+got["02-q04"] = where("02-q04", lambda t: set(t.split(" holds ")[1].split(", ")[0].split(" and ")) == (g.follow("B") if "FOLLOW" in t else g.first("B")))
 g = printed(P["02-q05"]["text"])
 stack = next(s for s, r, _ in g.ll_parse("(())") if len(r) == 3)
 got["02-q05"] = where("02-q05", lambda t: tuple(t.split()) == stack)

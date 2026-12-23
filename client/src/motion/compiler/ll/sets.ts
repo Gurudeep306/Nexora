@@ -37,10 +37,12 @@ export function firstRun(g: Grammar): Lesson {
     const at = rhs[Math.min(i, rhs.length - 1)]
     const why = !skipped.length
       ? g.vars.includes(at)
-        ? `${rhsText(g.rules[n])} starts with ${at}, so FIRST(${at}) joins.`
+        ? `${rhs.length > 1 ? `${rhsText(g.rules[n])} starts with ${at}, so` : `${ruleText(g.rules[n])}:`} FIRST(${at}) joins.`
         : `${ruleText(g.rules[n])} ${rhs.length > 1 ? 'starts with' : 'gives'} ${at}.`
       : i === rhs.length
-        ? `In ${rhsText(g.rules[n])} everything can vanish, so ${skipped.length > 1 ? 'all of them count' : `FIRST(${at}) joins`} and ε joins too.`
+        ? skipped.length > 1
+          ? `In ${rhsText(g.rules[n])} everything can vanish, so all of them count and ε joins too.`
+          : `${ruleText(g.rules[n])}, and ${at} can vanish: FIRST(${at}) joins, with ε.`
         : `In ${rhsText(g.rules[n])}, ${list(skipped)} can vanish, so look at ${at} as well.`
     return { gives, seen: Math.min(i + 1, rhs.length), why }
   }
@@ -65,7 +67,7 @@ export function firstRun(g: Grammar): Lesson {
       }
       if (!added.length) continue
       more = true
-      m.step(`FIRST(${v}) gets ${added.join(' ')}`.slice(0, 60), short(why))
+      m.step(`FIRST(${v}) gets ${added.join(', ')}`.slice(0, 60), short(why))
     }
   }
   m.calm(false)
@@ -107,7 +109,7 @@ export function followRun(g: Grammar): Lesson {
         const why = [`In ${ruleText(g.rules[n])}:`]
         if (near.length) why.push(g.vars.includes(rest[0]) ? `after ${b} comes ${rest.join(' ')}, which can start with ${list(near)}.` : `right after ${b} comes the token ${rest[0]}.`)
         if (far.length) why.push(rest.length ? `${rest.join(' ')} can vanish, so what follows ${lhs} follows ${b}: ${list(far)}.` : `${b} is the last symbol, so what follows ${lhs} follows ${b}: ${list(far)}.`)
-        m.step(`FOLLOW(${b}) gets ${[...near, ...far].join(' ')}`.slice(0, 60), short(why))
+        m.step(`FOLLOW(${b}) gets ${[...near, ...far].join(', ')}`.slice(0, 60), short(why))
       }
   }
   m.calm(false)
@@ -270,11 +272,17 @@ export function misfit(g: Grammar, sets: Fit['sets']): { name: string; extra: st
 }
 const saysMisfit = (x: NonNullable<ReturnType<typeof misfit>>) => [x.missing.length ? `${x.name} should hold ${list(x.missing)}, and it does not` : '', x.extra.length ? `${x.missing.length ? 'it gets' : `${x.name} gets`} ${list(x.extra)}, which is not in the given set` : ''].filter(Boolean).join('; ') + '.'
 
+/** One sign per hole, so that a rule with a hole can be read as a grammar. */
+const HOLES = '①②③'
+
 function fitRun(d: Fit): Lesson {
   const m = motion({ id: 'll-fit', eyebrow: 'FIRST and FOLLOW', title: 'Which rules fit the sets?' })
   const columns = [...new Set(d.sets.flatMap(([, s]) => s.split(' ')))].sort((a, b) => Number(a === EPS || a === END) - Number(b === EPS || b === END) || (a < b ? -1 : 1))
   const S = setsGrid(m, 'given', 'Given sets', d.sets.map(([n]) => n), columns)
   for (const [n, s] of d.sets) for (const t of s.split(' ')) S.add(n, t, null)
+  const blank = readGrammar(fill(d.rules, [...HOLES]))
+  const H = rulesGrid(m, blank, { id: 'holes', title: 'Rules with holes' })
+  blank.rules.forEach((rule, n) => rule.rhs.forEach((x, i) => HOLES.includes(x) && H.G.set(n, i, `(${HOLES.indexOf(x) + 1})`).mark(n, i, 'focus')))
   m.step('The sets are given', 'Put each option into the holes and compute one set at a time. The FIRST sets come first: they need no other set.')
   for (const [name, with_] of Object.entries(d.options)) {
     const g = readGrammar(fill(d.rules, with_))

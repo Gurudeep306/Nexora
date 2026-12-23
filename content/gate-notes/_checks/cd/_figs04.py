@@ -103,7 +103,7 @@ fig("ex-run-height", "run", "How high does the stack get?", rules=["S → a S b 
 fig("ex-run-moves", "run", "Count the moves", rules=["S → a S | b"], tries=["a a a b", "a b"])
 
 # ── Lesson 3: is it LL(1)? ──────────────────────────────────────────────────
-fig("pairs", "pairs", "The choices, side by side", "Blue comes from the start of a choice, the paler mark from FOLLOW.", True,
+fig("pairs", "pairs", "The choices, side by side", "Filled cells come from the start of a choice, outlined cells from FOLLOW.", True,
     tries=tries(Sums=SMALL, Same_first_symbol=["S → A x | B y", "A → a", "B → a | b"], Clash_with_FOLLOW=["S → A a", "A → a b | ε"]))
 own("ex-pair-distinct", "pairs", "Each choice has its own token", ["S → a S A | b | c A", "A → d A | e"])
 own("ex-pair-mirror", "pairs", "One letter decides", ["S → a S a | ε"])
@@ -136,14 +136,14 @@ fig("ex-claim-need", "family", "Which way does the arrow point?", claims=[
     {"name": "Left factored: LL(1)", "if": ["factored"], "then": "ll1", "grammars": [["a S b | ε", ["S → a S b | ε"]], ["S a | b", ["S → S a | b"]]], "why": "Factoring removes one trouble only. Here left recursion is still there."}])
 
 # ── Lesson 4: recursive descent ─────────────────────────────────────────────
-fig("functions", "functions", "The functions call each other", "The stack of open calls is the way from the root to where you are in the tree.", rules=["S → a S b | A", "A → c A | d"], tries=["a c d b", "d", "a d"])
+fig("functions", "functions", "The functions call each other", "The stack of open calls is the way from the root to where you are in the tree.", rules=["S → a A b", "A → c A | d"], tries=["a d b", "a c d b", "a d"])
 fig("ex-rd-loop", "functions", "A function that calls itself first", rules=["E → E + T | T", "T → id"], tries=["id + id", "id"])
 fig("ex-rd-eps", "functions", "A function that returns at once", rules=["S → A b", "A → a A | ε"], tries=["a b", "b"])
 fig("ex-rd-depth", "functions", "One more call for every a", rules=["L → a L | b"], tries=["a a a b", "b"])
 fig("ex-rd-first-line", "functions", "The first line wins", rules=["S → a b | a c"], tries=["a b", "a c"])
 fig("ex-rd-circle", "functions", "Two functions in a circle", rules=["A → B a", "B → A b | c"], tries=["c a"], tree=False)
 fig("try-depth", "depth", "Count without running", rules=["S → a S | B", "B → b B | c"], word="a a b c")
-fig("order", "order", "One tree, two orders", "The numbers show when each inner node is made.", rules=["S → A B", "A → a A | b", "B → c"], tries=["a b c", "b c"])
+fig("order", "order", "One tree, two orders", "The small number in a node shows when it is made.", rules=["S → A B", "A → a A | b", "B → c"], tries=["a b c", "b c"])
 fig("ex-order-third", "order", "Which rule comes second?", rules=["S → a S B | c", "B → b"], tries=["a c b"])
 fig("ex-order-same", "order", "One long line", rules=["S → a S | b"], tries=["a a b"])
 fig("ex-order-list", "order", "A list of rules in some order", rules=["S → A S | b", "A → a"], tries=["a a b", "a b"])

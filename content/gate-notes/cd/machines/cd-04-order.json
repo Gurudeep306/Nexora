@@ -2,7 +2,7 @@
   "kind": "compiler",
   "view": "ll/order",
   "title": "One tree, two orders",
-  "hint": "The numbers show when each inner node is made.",
+  "hint": "The small number in a node shows when it is made.",
   "data": {
     "rules": [
       "S → A B",

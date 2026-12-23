@@ -2,7 +2,7 @@
   "kind": "compiler",
   "view": "ll/pairs",
   "title": "The choices, side by side",
-  "hint": "Blue comes from the start of a choice, the paler mark from FOLLOW.",
+  "hint": "Filled cells come from the start of a choice, outlined cells from FOLLOW.",
   "rest": "last",
   "data": {
     "tries": [

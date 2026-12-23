@@ -202,7 +202,7 @@ export function orderRun(g: Grammar, word: string[], way: string): Lesson {
   let form = way === 'down' ? [g.start] : [...word]
   if (way === 'down') m.mark(inner[0].id, 'done')
   else for (const id of Object.keys(m.blocks)) if (!inner.some((n) => n.id === id)) m.mark(id, 'done')
-  m.step(way === 'down' ? `Start with ${g.start}` : 'Start with the tokens', way === 'down' ? 'Only the root is known. The parser must guess which rule to use, and the next token is its only help.' : 'Only the leaves are known. The parser looks for a right side that is already complete.')
+  m.step(way === 'down' ? `Start with ${g.start}` : 'Start with the tokens', way === 'down' ? 'Only the root is known. The parser must choose which rule to use, and the next token is its only help.' : 'Only the leaves are known. The parser looks for a right side that is already complete.')
   for (const [k, n] of order.entries()) {
     const r = g.rules[n.rule]
     for (const x of Object.values(m.blocks)) if (x.tone !== 'muted') x.tone = 'done'
@@ -215,7 +215,7 @@ export function orderRun(g: Grammar, word: string[], way: string): Lesson {
       form = row
     }
     m.mark(n.id, 'active')
-    m.block(n.id).under = String(k + 1)
+    m.block(n.id).fields[0].value = `${r.lhs}${[...String(k + 1)].map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join('')}`
     m.step(`${k + 1}. ${way === 'down' ? ruleText(r) : `${rhsText(r)} becomes ${r.lhs}`}`.slice(0, 60), way === 'down' ? `Replace the first variable. The form is now ${form.join(' ') || EPS}.` : `The right side is complete, so put ${r.lhs} above it. The form is now ${form.join(' ')}.`)
   }
   for (const x of Object.values(m.blocks)) x.tone = 'done'
