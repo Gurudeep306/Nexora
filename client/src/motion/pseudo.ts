@@ -61,6 +61,9 @@ export function pseudoFrames(frames: Frame[]): Frame[] {
       if (s.kind === 'grid') s.rows = trs(s.rows)
       for (const g2 of s.ranges ?? []) g2.label = tr(g2.label)
       for (const g2 of s.regions ?? []) g2.label = tr(g2.label)
+      for (const x of [...(s.space?.signals ?? []), ...(s.space?.spans ?? []), ...(s.space?.moments ?? []), ...(s.ring?.arcs ?? [])]) x.label = tr(x.label)
+      for (const x of s.space?.states ?? []) x.text = pseudo(x.text)
+      if (s.ring?.centre) s.ring.centre = s.ring.centre.map(pseudo)
       for (const e of Object.values(s.edgeStyle ?? {})) e.label = tr(e.label)
     }
     for (const p of g.pointers) p.label = tr(p.label)
