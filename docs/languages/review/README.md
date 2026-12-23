@@ -13,9 +13,8 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 ## Where it stands (2026-12-23)
 
 **No stop has twelve yeses yet, so none can launch.** All fifteen stops that were read are in the
-second format now, with nine to eleven of twelve. **Line 11 is open for every stop, because of shared faults** ([01.md](01.md)): some pictures shrink until
-their words can't be read (E10), and Enter in the code box takes a word from the list (E12, fixed, waiting to be merged). The Loops thread reports E1 to E9 as fixed on the
-launch branch; they get another look together with E10. Numbers in the tables are the lines of the quality bar, PLAN §9.
+second format now, with nine to eleven of twelve. **Line 11 is open for every stop, because of shared faults** ([01.md](01.md)): pictures whose
+words are too small (E10) and the code box (E12). The Loops thread reports E1 to E12 as fixed on the launch branch. They get another look there, and line 11 is judged after it. Numbers in the tables are the lines of the quality bar, PLAN §9.
 
 | Stop | Yes | Not yet | Not judged |
 |---|---|---|---|
