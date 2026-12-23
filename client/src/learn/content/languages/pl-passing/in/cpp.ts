@@ -11,7 +11,8 @@ int grow(int n) {
 }
 int x = {=x};                    // @start
 grow(x);                         // @call1,ret1
-x = grow(x);                     // @call2,ret2`,
+x = grow(x);                     // @call2,ret2
+std::cout << x;                  // @done`,
     'pl-pass-swap': prog`
 void swap(int& p, int& q) {      // @call
     int old = p;                 // @keep
@@ -28,7 +29,8 @@ void kept(std::vector<int>& xs) { // @call2
     xs[0] = 9;                   // @put2
 }
 lost(nums);                      // @start,ret
-kept(nums);                      // @done`,
+kept(nums);                      // @call2
+std::cout << nums[0];            // @done`,
     'pl-pass-lend': prog`
 int total(                       // @call
     const std::vector<int>& xs) {
@@ -37,7 +39,7 @@ int total(                       // @call
     // xs[0] = 0;  refused       // @write
     return sum;                  // @give
 }
-int sum = total(nums);           // @start,done`,
+std::cout << total(nums);        // @start,done`,
     'pl-pass-string': prog`
 void shout(std::string s) {      // @call
     s += "!";                    // @add

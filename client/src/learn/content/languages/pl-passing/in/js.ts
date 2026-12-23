@@ -11,7 +11,8 @@ function grow(n) {
 }
 let x = {=x};                    // @start
 grow(x);                         // @call1,ret1
-x = grow(x);                     // @call2,ret2`,
+x = grow(x);                     // @call2,ret2
+console.log(x);                  // @done`,
     'pl-pass-swap': prog`
 function swapped(p, q) {         // @call
   return [q, p];                 // @give

@@ -37,11 +37,11 @@ void tick(void) {
 for (int c = 0; c < {=calls}; c++)
     tick();                      // @done`,
     'pl-scope-lookup': prog`
-int x = 1, total = 7;            // @search
+int x = 1, total = 7;            // @room2
 int main(void) {
-    int x = 2, w = 5;            // @search
+    int x = 2, w = 5;            // @room1
     {
-        int y = 3;               // @search
+        int y = 3;               // @room0
         printf("%d", {=name});   // @start,found,error
     }
 }`,
@@ -569,6 +569,7 @@ int main(void) {
     } else {
         printf("%d\n", above(speed, limit));
     }
+    printf("%d\n", limit);
     return 0;
 }
 `,
@@ -604,6 +605,7 @@ int g(void) { int x = 2; x++; return f(); }
 int main(void) {
     printf("%d\n", g());
 }` },
+    'sc-life-gc': { answer: 1, miss: ['Nothing in C looks for unused data.', '', 'Only the pointer goes with the room. The list it points to stays.'], explain: 'What was made with malloc stays until you call free.' },
   },
 }
 export default pack

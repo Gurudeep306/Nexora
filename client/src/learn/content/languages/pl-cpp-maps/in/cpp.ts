@@ -15,7 +15,8 @@ else
     std::cout << "not there";  // @miss
 `,
     'pl-cpp-map-count': prog`
-std::map<std::string, int> freq; // @start
+std::map<std::string, int>
+    freq;                        // @start
 for (const auto& w : words)
     freq[w]++;                   // @add
 for (const auto& [k, n] : freq)  // @after

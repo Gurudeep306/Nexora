@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -40,6 +42,9 @@ func main() {
 	fmt.Println(power(b, e))
 }
 `,
+    times: swap(solutions.power, ['b * power(b, e-1)', 'b * e']),
+    zero: swap(solutions.power, ['return 1\n', 'return 0\n']),
+    'never-smaller': swap(solutions.power, ['b, e-1', 'b, e']),
   },
   digits: {
     ones: prog`
@@ -78,6 +83,7 @@ func main() {
 	fmt.Println(digits(n))
 }
 `,
+    'one-short': swap(solutions.digits, ['return 1\n	}', 'return 0\n	}']),
   },
   there: {
     'way-down': prog`
@@ -119,6 +125,8 @@ func main() {
 	thereAndBack(n)
 }
 `,
+    'side-by-side': swap(solutions.there, ['thereAndBack(n - 1)\n	fmt.Println(n)', 'fmt.Println(n)\n	thereAndBack(n - 1)']),
+    'one-behind': swap(solutions.there, ['thereAndBack(n - 1)\n	fmt.Println(n)', 'thereAndBack(n - 1)\n	fmt.Println(n - 1)']),
   },
   climb: {
     'one-way': prog`
@@ -157,6 +165,7 @@ func main() {
 	fmt.Println(climb(n))
 }
 `,
+    'plus-one': swap(solutions.climb, ['climb(n-1) + climb(n-2)', 'climb(n-1) + 1']),
   },
   loop: {
     'only-n': prog`
@@ -197,6 +206,8 @@ func main() {
 	fmt.Println(upTo(n))
 }
 `,
+    'n-each-time': swap(solutions.loop, ['total += k', 'total += n']),
+    'first-round': swap(solutions.loop, ['		total += k\n', '		total += k\n		return total\n']),
   },
 }
 export default slips

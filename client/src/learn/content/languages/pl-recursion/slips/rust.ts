@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/rust'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -34,6 +36,8 @@ fn main() {
     println!("{}", power(nums[0], nums[1]));
 }
 `,
+    times: swap(solutions.power, ['b * power(b, e - 1)', 'b * e']),
+    zero: swap(solutions.power, ['return 1;', 'return 0;']),
   },
   digits: {
     ones: prog`
@@ -64,6 +68,7 @@ fn main() {
     println!("{}", digits(line.trim().parse().unwrap()));
 }
 `,
+    'one-short': swap(solutions.digits, ['return 1;', 'return 0;']),
   },
   there: {
     'way-down': prog`
@@ -97,6 +102,8 @@ fn main() {
     there_and_back(line.trim().parse().unwrap());
 }
 `,
+    'side-by-side': swap(solutions.there, ['there_and_back(n - 1);\n    println!("{n}");', 'println!("{n}");\n    there_and_back(n - 1);']),
+    'one-behind': swap(solutions.there, ['there_and_back(n - 1);\n    println!("{n}");', 'there_and_back(n - 1);\n    println!("{}", n - 1);']),
   },
   climb: {
     'one-way': prog`
@@ -127,6 +134,7 @@ fn main() {
     println!("{}", climb(line.trim().parse().unwrap()));
 }
 `,
+    'plus-one': swap(solutions.climb, ['climb(n - 1) + climb(n - 2)', 'climb(n - 1) + 1']),
   },
   loop: {
     'only-n': prog`
@@ -159,6 +167,8 @@ fn main() {
     println!("{}", up_to(line.trim().parse().unwrap()));
 }
 `,
+    'n-each-time': swap(solutions.loop, ['total += k', 'total += n']),
+    'first-round': swap(solutions.loop, ['        total += k;\n', '        total += k;\n        return total;\n']),
   },
 }
 export default slips

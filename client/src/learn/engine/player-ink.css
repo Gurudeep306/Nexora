@@ -107,7 +107,7 @@
 :root[data-ui='ink'] .vzi .viz-var-changed .viz-var-name { color: var(--text); }
 :root[data-ui='ink'] .vzi .viz-var-value { color: var(--text); }
 :root[data-ui='ink'] .vzi .viz-var-was { color: var(--text-2); }
-:root[data-ui='ink'] .vzi .viz-console { border: 0; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .vzi .viz-console { border: 0; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 :root[data-ui='ink'] .vzi .viz-call { color: var(--text-2); }
 :root[data-ui='ink'] .vzi .viz-call-top { color: var(--text); box-shadow: inset 2px 0 0 var(--text); }
 :root[data-ui='ink'] .vzi .viz-call-line { color: var(--text-2); }
@@ -135,7 +135,6 @@
 }
 @media (width < 40rem) {
   /* The slider has its own thin row over the buttons. */
-  :root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { column-gap: var(--s1); }
   :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding-block: var(--s1) var(--s2); }
   :root[data-ui='ink'] .vzi .vzi-scrub-box { order: -1; flex-basis: 100%; block-size: 24px; }
   :root[data-ui='ink'] .vzi .vzi-count { margin-inline-start: auto; }

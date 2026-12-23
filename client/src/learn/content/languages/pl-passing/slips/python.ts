@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -26,6 +28,7 @@ grow(x)
 grow(x)
 print(x)
 `,
+    twice: swap(solutions.thrice, ['x = grow(x)\nx = grow(x)\nx = grow(x)', 'x = grow(x)\nx = grow(x)']),
   },
   swap: {
     'second-twice': prog`
@@ -50,6 +53,7 @@ a, b = map(int, input().split())
 a, b = swapped(a, b)
 print(a, b)
 `,
+    unchanged: swap(solutions.swap, ['a, b = swapped(a, b)', 'swapped(a, b)']),
   },
   raise: {
     copies: prog`
@@ -74,6 +78,8 @@ xs = [int(word) for word in input().split()]
 raise_all(xs, k)
 print(*xs)
 `,
+    'at-the-end': swap(solutions.raise, ['    for i in range(len(xs)):\n        xs[i] += k', '    xs.append(k)']),
+    'not-last': swap(solutions.raise, ['range(len(xs))', 'range(len(xs) - 1)']),
   },
   middle: {
     sorted: prog`
@@ -117,6 +123,7 @@ word, n = input().split()
 word = shout(word)
 print(word)
 `,
+    'one-more': swap(solutions.cheer, ['range(int(n))', 'range(int(n) + 1)']),
   },
 }
 export default slips

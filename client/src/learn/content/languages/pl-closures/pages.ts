@@ -32,6 +32,7 @@ export const values: Page = {
       slips: [
         { id: 'once', out: ['7\n', '7\n', '4\n'], say: 'f ran one time, whatever n says. What makes a line run again?' },
         { id: 'one-more', out: ['13\n', '10\n', '19\n'], say: 'One call too many, even when n is 0. Look at where your loop ends.' },
+        { id: 'lost', out: ['4\n', '7\n', '1\n'], say: 'x comes out as it went in. f hands a new number back each time, and nobody keeps it.' },
       ],
     },
     {
@@ -87,6 +88,8 @@ export const lambdas: Page = {
       slips: [
         { id: 'zero', out: ['4\n', '2\n', '1\n'], say: 'Every number above 0 counts. Which small function decides that?' },
         { id: 'ten-too', out: ['2\n', '2\n', '0\n'], say: 'The second test has a 10 in it. Is 10 more than 10?' },
+        { id: 'small', out: ['2\n', '0\n', '1\n'], say: 'You count the small ones. Which way does the sign point?' },
+        { id: 'sum', langs: ['c', 'python', 'js', 'go', 'rust'], out: ['42\n', '11\n', '0\n'], say: 'Those numbers are added up. The task asks how many there are.' },
       ],
     },
     {
@@ -146,6 +149,7 @@ export const capture: Page = {
       slips: [
         { id: 'echo', out: ['5\n3\n2\n', '7\n', '1\n1\n1\n1\n'], say: 'You get the same numbers back. The function adds, but it does not remember.' },
         { id: 'behind', out: ['0\n5\n8\n', '0\n', '0\n1\n2\n3\n'], say: 'Every line is one step behind. Which comes first: adding, or handing back?' },
+        { id: 'undeclared', langs: ['python'], out: [{ stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }], say: 'Python took total for a name of add itself, and that one has no value yet. Which word says you mean the one around it?' },
       ],
     },
     {
@@ -204,6 +208,8 @@ export const binding: Page = {
         { id: 'after', langs: ['c', 'cpp', 'js', 'go'], out: ['20\n20\n20\n', '4\n4\n4\n', '48\n48\n48\n'], say: 'All three multiply by 4, the k that ended the loop. They share one variable.' },
         { id: 'last', langs: ['java', 'python', 'rust'], out: ['15\n15\n15\n', '3\n3\n3\n', '36\n36\n36\n'], say: 'All three multiply by 3, the last round\'s number. They share one variable.' },
         { id: 'from-zero', out: ['0\n5\n10\n', '0\n1\n2\n', '0\n12\n24\n'], say: 'Each has its own number now. But which number does the first one have?' },
+        { id: 'two-only', out: ['5\n10\n', '1\n2\n', '12\n24\n'], say: 'There are two functions, and the task wants three. Which number does your loop leave out?' },
+        { id: 'plus', out: ['6\n7\n8\n', '2\n3\n4\n', '13\n14\n15\n'], say: '5 became 6, 7 and 8: k was added. What does three times mean?' },
       ],
     },
     {
@@ -262,6 +268,8 @@ export const higher: Page = {
       slips: [
         { id: 'all', out: ['30\n', '74\n', '25\n'], say: 'The odd numbers are in the sum too. Which step should have kept them out?' },
         { id: 'plain', out: ['6\n', '0\n', '-4\n'], say: 'The right numbers got through, but nobody squared them.' },
+        { id: 'odd', out: ['10\n', '74\n', '9\n'], say: 'Those are the odd ones, squared and added. Turn the test round.' },
+        { id: 'how-many', out: ['2\n', '0\n', '1\n'], say: 'That is how many even numbers there are. Their squares should be added up.' },
       ],
     },
     {

@@ -129,18 +129,17 @@ function steps(n) {
     },
     tree: {
       code: prog`
-const memo = new Map();
+const memo = [];
 
 function fib(n) {
   if (n < 2) return n;
-  if (memo.has(n)) return memo.get(n);
-  const answer = fib(n - 1) + fib(n - 2);
-  memo.set(n, answer);
-  return answer;
+  if (memo[n]) return memo[n];
+  memo[n] = fib(n - 1) + fib(n - 2);
+  return memo[n];
 }`,
       rows: {
-        keep: { code: 'new Map()', look: 'new Map()' },
-        seen: { code: 'memo.has(n)', look: 'memo.has(n)' },
+        keep: { code: 'const memo = [];', look: 'list', note: 'It grows as answers come in.' },
+        seen: { code: 'if (memo[n])', look: 'memo[n]' },
       },
     },
     limits: {
@@ -291,11 +290,12 @@ countdown(3);
 let calls = 0;
 
 function fib(n) {
-  const memo = new Map();
+  const memo = [];
   calls++;
   if (n < 2) return n;
-  if (!memo.has(n)) memo.set(n, fib(n - 1) + fib(n - 2));
-  return memo.get(n);
+  if (memo[n]) return memo[n];
+  memo[n] = fib(n - 1) + fib(n - 2);
+  return memo[n];
 }
 
 console.log(fib(20));
@@ -307,13 +307,14 @@ console.log(calls, "calls");
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
 let calls = 0;
-const memo = new Map();
+const memo = [];
 
 function fib(n) {
   calls++;
   if (n < 2) return n;
-  if (!memo.has(n)) memo.set(n, fib(n - 1) + fib(n - 2));
-  return memo.get(n);
+  if (memo[n]) return memo[n];
+  memo[n] = fib(n - 1) + fib(n - 2);
+  return memo[n];
 }
 
 console.log(fib(20));
@@ -449,6 +450,8 @@ function f(n) {
   return 2 + f(n - 1);
 }` },
     'rc-lim-python': { answer: 1, explain: 'JavaScript throws a `RangeError`: Maximum call stack size exceeded.' },
+    'rc-lim-match': { code: prog`
+RangeError: Maximum call stack size exceeded` },
   },
 }
 export default pack
