@@ -378,7 +378,8 @@ int main() {
     std::cout << s.size() << "\n";
 }
 `,
-      line: [4, 5, 6, 9],
+      line: [5, 4],
+      missing: true,
       kind: 'compile',
       shows: 'error: no match for ‘operator<’ (operand types are ‘const Point’ and ‘const Point’)',
       match: 'no match for ‘operator<’',

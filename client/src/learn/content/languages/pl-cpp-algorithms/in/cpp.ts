@@ -315,7 +315,8 @@ int main() {
     std::cout << "\n";
 }
 `,
-      line: [8, 9],
+      line: 8,
+      missing: true,
       kind: 'wrong',
       shows: 'removed 2: 5 8 2 0 2 \n',
       why: 'The zeros are gone, but the vector is as long as before. The last two are leftovers. erase cuts them off.',

@@ -79,7 +79,7 @@ export const race: Algorithm = {
     const order: number[] = []
     for (const w of [...turns(inp.s), 0, 0, 0, 1, 1, 1]) if (order.filter((x) => x === w).length < 3) order.push(w)
     return trace((t) => {
-      const N = t.array('n', [0], { label: 'n, shared by both' })
+      const N = t.array('n', [0], { label: 'n, shared by both', index: false })
       const G = t.grid('g', [['', '', ''], ['', '', '']], { rowLabels: ['A', 'B'], colLabels: ['read', 'add', 'write'] })
       t.step('start', 'Two threads, one n++ each. Each step is one small move of the machine.')
       order.forEach((w, i) => {
@@ -130,7 +130,7 @@ export const lock: Algorithm = {
     let tries = 0
     const queue = [...turns(inp.s).slice(0, 6), 0, 0, 0, 1, 1, 1, 0, 0, 0]
     return trace((t) => {
-      const M = t.array('m', ['free', 0], { label: 'the mutex, and n' })
+      const M = t.array('m', ['free', 0], { label: 'the mutex, and n', index: false })
       const G = t.grid('g', [['', '', ''], ['', '', '']], { rowLabels: ['A', 'B'], colLabels: ['lock', 'n++', 'unlock'] })
       t.step('start', 'The mutex is free. Whoever wants to touch n has to lock it first.')
       const waited = [false, false]

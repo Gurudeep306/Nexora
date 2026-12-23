@@ -7,7 +7,7 @@ const functions: Page = {
   title: 'One text, many types',
   summary: 'The compiler writes the rest for you.',
   blocks: [
-    { t: 'viz', algo: 'pl-cpp-tem-make', caption: 'Add char at the end. What changes on the right side?' },
+    { t: 'viz', algo: 'pl-cpp-tem-make', caption: 'Add char at the end. What does the compiler write then?' },
     { t: 'syntax', id: 'function', title: 'T stands for a type' },
     {
       t: 'lab',

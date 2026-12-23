@@ -280,7 +280,8 @@ int main() {
     std::cout << (a == b ? "same" : "different") << "\n";
 }
 `,
-      line: [4, 9],
+      line: [4, 3],
+      missing: true,
       kind: 'compile',
       shows: 'main.cpp:9:21: error: no match for ‘operator==’ (operand types are ‘Point’ and ‘Point’)',
       match: 'no match for ‘operator==’',
