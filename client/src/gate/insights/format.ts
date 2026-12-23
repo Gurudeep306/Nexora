@@ -105,6 +105,8 @@ export function snippet(text: string | undefined, max = 140): string {
     .replace(/^[ \t]*>[ \t]?/gm, '')
     // List markers at the start of a line are layout, not words.
     .replace(/^[ \t]*(?:[-+]|\d+[.)])[ \t]+/gm, '')
+    // A matrix has no one-line form; its raw rows ("1 & 2 & 3") only confuse.
+    .replace(/\\begin\{([a-zA-Z]*(?:matrix|array)|cases|aligned)\*?\}[\s\S]*?\\end\{\1\*?\}/g, '[…]')
     // Braces from maths are real (a set); park them while stray markup braces go.
     .replace(/\$\$?([^$]*)\$\$?/g, (_, tex: string) =>
       texToPlain(tex)

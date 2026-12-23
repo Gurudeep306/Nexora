@@ -1,0 +1,22 @@
+{
+ "kind": "matching",
+ "figure": "pairs",
+ "title": "Arcs side by side",
+ "hint": "Now move the second pair and watch the arcs.",
+ "syms": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "pairs": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ]
+ ]
+}

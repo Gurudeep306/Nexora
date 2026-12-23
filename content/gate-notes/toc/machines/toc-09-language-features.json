@@ -1,0 +1,50 @@
+{
+  "kind": "turing",
+  "show": "rings",
+  "title": "What a compiler checks, and the class it needs",
+  "hint": "The filled chip is the new one in each step.",
+  "drops": [
+    {
+      "title": "Names, numbers, keywords",
+      "text": "A scanner reads them left to right and remembers only a few facts. A finite automaton is enough.",
+      "items": [
+        { "label": "identifiers", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "Matching brackets",
+      "text": "Every opening bracket waits for its partner, the latest one first. That is a stack, and no guess is needed.",
+      "items": [
+        { "label": "( ) { } nesting", "ring": "DCFL" }
+      ]
+    },
+    {
+      "title": "Declared before use",
+      "text": "The same name must appear twice, far apart: the pattern wcw. A stack gives the first copy back in reverse, so it fails.",
+      "items": [
+        { "label": "declare … use: wcw", "ring": "CSL" }
+      ]
+    },
+    {
+      "title": "Number of parameters",
+      "text": "Two declarations, then two calls: aⁿbᵐcⁿdᵐ. The two matches cross, and one stack cannot follow both.",
+      "items": [
+        { "label": "parameters: aⁿbᵐcⁿdᵐ", "ring": "CSL" }
+      ]
+    },
+    {
+      "title": "Will this program halt?",
+      "text": "Run it and wait. If it halts you will see it, and if not you may wait for ever. No compiler can check this.",
+      "items": [
+        { "label": "program halts", "ring": "RE" }
+      ]
+    },
+    {
+      "title": "Will it run for ever?",
+      "text": "The opposite question is worse. Not even a yes can be confirmed by waiting.",
+      "items": [
+        { "label": "program never halts", "ring": "ALL" }
+      ]
+    }
+  ]
+}

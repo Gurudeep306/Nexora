@@ -1,0 +1,10 @@
+{
+  "kind": "revision",
+  "show": "path",
+  "title": "With and without a marker",
+  "hint": "One letter in the middle changes the class.",
+  "cases": [
+    "marked",
+    "mirror"
+  ]
+}

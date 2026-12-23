@@ -1,0 +1,60 @@
+{
+  "kind": "decide",
+  "title": "A function that no program in the list computes",
+  "scene": "flip",
+  "words": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "rows": [
+    {
+      "name": "P₀ = 0",
+      "cells": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "P₁ = n",
+      "cells": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "P₂ = n²",
+      "cells": [
+        "0",
+        "1",
+        "4",
+        "9"
+      ]
+    },
+    {
+      "name": "P₃ = 2ⁿ",
+      "cells": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ]
+    }
+  ],
+  "out": "f",
+  "rule": "next",
+  "start": {
+    "title": "The programs of S in a list",
+    "text": "Each row is a program that always ends. The columns are its inputs, the entries its answers."
+  },
+  "end": {
+    "title": "f is not in the list",
+    "text": "f is easy to compute: find program number n, run it on n, add 1. Yet no program of S does it.",
+    "result": "S misses a function that always answers."
+  }
+}

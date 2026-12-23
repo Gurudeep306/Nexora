@@ -4,7 +4,7 @@ import { api } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
 import { cn } from '@/lib/utils'
 import { gateApi, GATE_ROUTES } from '../api'
-import { snippet } from '../answers'
+import { snippet } from '../insights/format'
 import { useGateProgress } from '../progress'
 import { OutcomeDot } from '../QuestionView'
 import { TYPE_SHORT, type GateList, type GateQuestion } from '../types'
@@ -63,7 +63,7 @@ export function SimilarStrip({ q, className }: { q: GateQuestion; className?: st
               >
                 <span className="flex items-center gap-1.5 text-[11.5px] text-text-muted">
                   <span className="font-semibold text-text-primary tabular-nums">
-                    {x.exam} {x.year}
+                    {x.mock ? 'Nexora mock' : `${x.exam} ${x.year}`}
                     {x.set ? ` · Set ${x.set}` : ''}
                   </span>
                   <span>{TYPE_SHORT[x.type]}</span>

@@ -1,0 +1,6 @@
+{
+  "title": "Keep it or leave it",
+  "hint": "A subsequence may skip symbols. Try a string with a repeated letter.",
+  "kind": "choose",
+  "word": "abcd"
+}

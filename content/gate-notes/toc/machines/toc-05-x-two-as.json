@@ -1,0 +1,77 @@
+{
+  "title": "At most two a’s",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "bab",
+    "aabb",
+    "abaa"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "a",
+      "aa"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "aa",
+        "label": "aa",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "aaa",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          3,
+          1.4
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "e"
+      },
+      "a": {
+        "a": "aa",
+        "b": "a"
+      },
+      "aa": {
+        "a": "aaa",
+        "b": "aa"
+      },
+      "aaa": {
+        "a": "aaa",
+        "b": "aaa"
+      }
+    }
+  }
+}

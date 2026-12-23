@@ -1,0 +1,163 @@
+{
+ "kind": "minimise",
+ "title": "Split until nothing splits",
+ "hint": "The number beside a state is its group. Groups only ever split, never join.",
+ "machines": [
+  {
+   "name": "Six states",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "A",
+    "accept": [
+     "D",
+     "E"
+    ],
+    "states": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       1.4,
+       0
+      ]
+     },
+     {
+      "id": "C",
+      "at": [
+       0,
+       1.35
+      ]
+     },
+     {
+      "id": "D",
+      "at": [
+       2.8,
+       0
+      ]
+     },
+     {
+      "id": "E",
+      "at": [
+       1.4,
+       1.35
+      ]
+     },
+     {
+      "id": "F",
+      "at": [
+       2.8,
+       1.35
+      ]
+     }
+    ],
+    "delta": {
+     "A": {
+      "a": "B",
+      "b": "C"
+     },
+     "B": {
+      "a": "B",
+      "b": "D"
+     },
+     "C": {
+      "a": "B",
+      "b": "E"
+     },
+     "D": {
+      "a": "D",
+      "b": "D"
+     },
+     "E": {
+      "a": "D",
+      "b": "E"
+     },
+     "F": {
+      "a": "C",
+      "b": "D"
+     }
+    }
+   }
+  },
+  {
+   "name": "A chain",
+   "machine": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "A",
+    "accept": [
+     "C"
+    ],
+    "states": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       1.4,
+       0
+      ]
+     },
+     {
+      "id": "C",
+      "at": [
+       2.8,
+       0
+      ]
+     },
+     {
+      "id": "D",
+      "at": [
+       0,
+       1.35
+      ]
+     },
+     {
+      "id": "E",
+      "at": [
+       1.4,
+       1.35
+      ]
+     }
+    ],
+    "delta": {
+     "A": {
+      "0": "B",
+      "1": "D"
+     },
+     "B": {
+      "0": "B",
+      "1": "C"
+     },
+     "C": {
+      "0": "B",
+      "1": "D"
+     },
+     "D": {
+      "0": "E",
+      "1": "D"
+     },
+     "E": {
+      "0": "E",
+      "1": "C"
+     }
+    }
+   }
+  }
+ ]
+}

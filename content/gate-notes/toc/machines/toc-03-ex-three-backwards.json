@@ -1,0 +1,62 @@
+{
+ "kind": "reverse",
+ "title": "A machine that looks the same both ways",
+ "hint": "6 is 110, and backwards 011 is 3.",
+ "tries": [
+  "110",
+  "1001",
+  "10"
+ ],
+ "machines": [
+  {
+   "name": "divisible by 3",
+   "machine": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "0",
+    "accept": [
+     "0"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "0": "0",
+      "1": "1"
+     },
+     "1": {
+      "0": "2",
+      "1": "0"
+     },
+     "2": {
+      "0": "1",
+      "1": "2"
+     }
+    }
+   }
+  }
+ ]
+}

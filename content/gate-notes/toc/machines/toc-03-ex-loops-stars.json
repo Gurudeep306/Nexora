@@ -1,0 +1,51 @@
+{
+ "kind": "sets",
+ "title": "Loop, arrow, loop",
+ "hint": "The set dies when an a comes after a b.",
+ "tries": [
+  "aab",
+  "aba",
+  "bb",
+  "aa"
+ ],
+ "machines": [
+  {
+   "name": "a*b⁺",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "s",
+    "accept": [
+     "t"
+    ],
+    "states": [
+     {
+      "id": "s",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "t",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "s": {
+      "a": "s",
+      "b": "t"
+     },
+     "t": {
+      "b": "t"
+     }
+    }
+   }
+  }
+ ]
+}

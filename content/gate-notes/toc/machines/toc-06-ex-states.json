@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "S waits for the first a",
+  "hint": "The variable plays the part of a state.",
+  "rules": [
+    "S → bS | aX",
+    "X → aX | bX | ε"
+  ],
+  "means": {
+    "S → bS": "Still no a.",
+    "S → aX": "The first a. From now on anything goes."
+  },
+  "tries": [
+    "bbab",
+    "a",
+    "bb"
+  ]
+}

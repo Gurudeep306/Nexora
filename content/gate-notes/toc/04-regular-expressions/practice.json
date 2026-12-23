@@ -1,0 +1,1223 @@
+[
+  {
+    "id": "nx-toc-04-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which language over $\\{a,b\\}$ does $(b+ab)^*(a+\\varepsilon)$ describe?",
+    "options": [
+      {
+        "l": "A",
+        "t": "All strings without `aa`"
+      },
+      {
+        "l": "B",
+        "t": "All strings without `bb`"
+      },
+      {
+        "l": "C",
+        "t": "All strings with exactly one a"
+      },
+      {
+        "l": "D",
+        "t": "All strings that end with b"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "In the star, every a brings its own b. The one free a can stand only at the very end.",
+      "So an a is always followed by b, unless it is the last symbol. Two a's can never touch.",
+      "Test the other options: `bb` and `a` are both made, so B and D fail. `b` is made and has no a, so C fails."
+    ],
+    "concept": "Ask what each block of the star forces, then read the loose part at the end.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`bb` is two rounds of the block b."
+      },
+      {
+        "answer": "D",
+        "why": "`a` is made by taking no round at all."
+      }
+    ],
+    "blocks": [
+      "ex-read",
+      "fig-read"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which expression describes exactly the binary strings in which every 1 is directly followed by a 0?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(10)^*0^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(0^*10)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$(0+10)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$(1^*0)^*$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Cut before each 1. The only blocks are a lone 0, and a 1 with its 0: `10`.",
+      "The blocks come in any order, so choose in every round: $(0+10)^*$.",
+      "The others lose a string or make a wrong one: A misses `010`, B misses `0`, and D makes `110`."
+    ],
+    "concept": "One piece for each kind of block, a union inside, the star outside.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "It fixes an order: every `10` before every lone 0. So `010` is lost."
+      },
+      {
+        "answer": "D",
+        "why": "It only forces a 0 at the end. `110` has a 1 followed by 1."
+      }
+    ],
+    "blocks": [
+      "ex-write",
+      "fig-write",
+      "trap-lost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which expressions describe all strings over $\\{a,b\\}$ of even length?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$((a+b)(a+b))^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(aa+ab+ba+bb)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$(aa+bb)^*(ab+ba)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$((a+b)^*(a+b)^*)^*$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Even length means: cut into pairs, and each pair is free. That is $((a+b)(a+b))^*$.",
+      "Multiply the pair out and you get $aa+ab+ba+bb$, so B is the same.",
+      "C fixes an order. It cannot make `abaa`.",
+      "D has two stars inside, so one round can have any length. It makes `a`."
+    ],
+    "concept": "A star over a block of fixed length counts the length.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "C needs all equal pairs before all mixed pairs, so `abaa` is lost."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "D makes `a`: the first inner star makes a and the second makes nothing."
+      }
+    ],
+    "blocks": [
+      "fig-write",
+      "ex-write"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which expression is equivalent to $(a+ba)^*$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(a^*ba)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$a^*(baa^*)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$a^*(ba)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$(a^*ba)^*a^*b^*$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$(a+ba)^*$ makes the strings in which every b is directly followed by a.",
+      "B: first some a's, then blocks `baa…a`. Any string with that property can be cut in this way, so B is equal.",
+      "A misses `a`. C misses `baa`, because a lone a cannot follow `ba`. D makes `b`."
+    ],
+    "concept": "Describe one side in words, then test the other side with the shortest strings.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$a^*(ba)^*$ fixes the order: all lone a's first. `baa` is lost."
+      },
+      {
+        "answer": "D",
+        "why": "The last $b^*$ allows a b with nothing behind it."
+      }
+    ],
+    "blocks": [
+      "fig-same",
+      "ex-same"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the length of the shortest string over $\\{a,b\\}$ that is NOT in the language of $(b+ab)^*a^*(b+ba)^*$?",
+    "answer": 5,
+    "solution": [
+      "In the first part an a is always followed by b. In the last part an a always stands behind a b.",
+      "So two a's can touch only in the middle part $a^*$, or where the parts meet. That gives one run of a's with length 2 or more, not two such runs.",
+      "To miss, a string needs two separate runs of at least two a's. The shortest is `aabaa`.",
+      "Its length is 5."
+    ],
+    "concept": "Find what the expression can do only once. The shortest miss asks for it twice.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Every string of length 3 is made, also `aba`: `ab` from the first part, then a."
+      },
+      {
+        "answer": 4,
+        "why": "All 16 strings of length 4 have at most one run of two or more a's, so all are made."
+      }
+    ],
+    "blocks": [
+      "fig-miss",
+      "ex-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length at most 4 are NOT in the language of $0^*1^*0^*$?",
+    "answer": 6,
+    "solution": [
+      "A string is made exactly when all its 1s stand together. So count the strings with a 0 between two 1s.",
+      "Length 3 or less: only `101`.",
+      "Length 4: `0101`, `1010`, `1001`, `1011` and `1101`.",
+      "Total: $1 + 5 = 6$."
+    ],
+    "concept": "Turn “not in the language” into a pattern, then count that pattern length by length.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "That counts length 4 alone and forgets `101`."
+      },
+      {
+        "answer": 25,
+        "why": "That is the number of strings that do match: $31 - 6$."
+      }
+    ],
+    "blocks": [
+      "fig-count",
+      "ex-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many strings of length exactly 6 does $(0+10)^*$ make?",
+    "answer": 13,
+    "solution": [
+      "Each string is cut into blocks of length 1 and 2 in only one way, because a 1 always starts a `10`.",
+      "Let $f(n)$ be the number for length $n$. The last block is `0` or `10`, so $f(n) = f(n-1) + f(n-2)$.",
+      "$f(0) = 1$ and $f(1) = 1$. Then 2, 3, 5, 8, 13.",
+      "$f(6) = 13$."
+    ],
+    "concept": "If every string has only one cut into blocks, count the cuts.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "That is $f(5)$. The list starts at length 0."
+      },
+      {
+        "answer": 21,
+        "why": "That is the number of strings of length 6 without `11`. Those may also end in 1."
+      }
+    ],
+    "blocks": [
+      "ex-count",
+      "fig-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which expression makes the same strings as $\\varnothing^*(\\varepsilon + a)^* + \\varnothing b$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\varnothing$"
+      },
+      {
+        "l": "B",
+        "t": "$a^*$"
+      },
+      {
+        "l": "C",
+        "t": "$a^*+b$"
+      },
+      {
+        "l": "D",
+        "t": "$aa^*$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$\\varnothing^* = \\varepsilon$, because zero rounds are always allowed. So the first factor vanishes.",
+      "$(\\varepsilon+a)^* = a^*$, because zero rounds already make $\\varepsilon$.",
+      "$\\varnothing b = \\varnothing$, and $\\varnothing$ adds nothing to the union. What is left is $a^*$."
+    ],
+    "concept": "∅ kills a concatenation and vanishes from a union, but its star is ε.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$\\varnothing^*$ is not empty. It makes $\\varepsilon$."
+      },
+      {
+        "answer": "C",
+        "why": "$\\varnothing b$ makes no string at all, not even `b`."
+      }
+    ],
+    "blocks": [
+      "fig-shorten",
+      "ex-shorten"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q09",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many binary strings of length 7 have no two 1s next to each other?",
+    "answer": 34,
+    "solution": [
+      "The expression is $(0+10)^*(\\varepsilon+1)$: the star part, or the star part and one last 1.",
+      "For $(0+10)^*$ the last block is 0 or 10, so $f(n) = f(n-1) + f(n-2)$: 1, 1, 2, 3, 5, 8, 13, 21 for lengths 0 to 7.",
+      "Without the last 1 there are $f(7) = 21$ strings, and with it $f(6) = 13$. No string is in both groups. $21 + 13 = 34$."
+    ],
+    "concept": "Split by the loose end, then look back from the last block.",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "These are only the strings that end with 0. The ones that end with 1 are missing."
+      },
+      {
+        "answer": 55,
+        "why": "That is the count for length 8."
+      }
+    ],
+    "blocks": [
+      "fig-blocks",
+      "ex-blocks",
+      "patterns"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-01-q10",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many strings over $\\{a,b\\}$ of length at most 4 are made by both $a^*b^*$ and $b^*a^*$?",
+    "answer": 9,
+    "solution": [
+      "$a^*b^*$ puts every a in front, and $b^*a^*$ puts every b in front.",
+      "A string with both symbols cannot do both. So the common strings use one symbol only, or none.",
+      "$\\varepsilon$, four strings of a's and four strings of b's: $1 + 4 + 4 = 9$."
+    ],
+    "concept": "The overlap of two ordered stars is the empty string and the strings of one symbol.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "$\\varepsilon$ is made by both too."
+      },
+      {
+        "answer": 10,
+        "why": "$\\varepsilon$ was counted twice, once for each symbol."
+      }
+    ],
+    "blocks": [
+      "fig-count",
+      "ex-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Thompson’s construction, with concatenation sharing one state, is used on $(a+b)^*ab$. How many states does the NFA have?",
+    "answer": 10,
+    "solution": [
+      "$a$ and $b$: 2 states each, so 4.",
+      "The union adds 2: 6. The star adds 2: 8.",
+      "Joining $a$ adds $2-1$ and joining $b$ adds $2-1$: $8 + 1 + 1 = 10$."
+    ],
+    "concept": "Count from the inside: 2 for a symbol, 2 for a union, 2 for a star, minus 1 for each joining.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "That keeps both states at each joining."
+      },
+      {
+        "answer": 3,
+        "why": "That is the smallest DFA, a different question."
+      }
+    ],
+    "blocks": [
+      "ex-thompson",
+      "fig-thompson"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In Thompson’s NFA for $a^*b$, the $\\varepsilon$-arrow that goes **back** to the start of the a-part is deleted. Which language is left?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$a^*b$"
+      },
+      {
+        "l": "B",
+        "t": "$aa^*b$"
+      },
+      {
+        "l": "C",
+        "t": "$ab$"
+      },
+      {
+        "l": "D",
+        "t": "$(\\varepsilon+a)b$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "The arrow back is the only way to read a second a.",
+      "The arrow past is still there, so reading no a is allowed.",
+      "So a comes zero times or once, and then b: $(\\varepsilon+a)b$."
+    ],
+    "concept": "Back means again. Past means not at all.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is what you get when the arrow **past** is deleted instead."
+      },
+      {
+        "answer": "A",
+        "why": "No arrow leads back, so `aab` cannot be read."
+      }
+    ],
+    "blocks": [
+      "trap-star",
+      "fig-thompson"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "P is the start state and R is the only accepting state of this NFA.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → P | P, Q | P |\n| Q | none | R |\n| **R** (accepts) | none | none |\n\nWhich expression describes its language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(a+b)^*ab(a+b)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$a^*ab$"
+      },
+      {
+        "l": "C",
+        "t": "$(a+b)^*ab$"
+      },
+      {
+        "l": "D",
+        "t": "$ab(a+b)^*$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "P reads anything and stays: $(a+b)^*$.",
+      "To leave, it reads a into Q, then b into R. Nothing leaves R, so the string must end there.",
+      "The language is $(a+b)^*ab$. Test: `ab` is accepted and `aba` is not, which removes A. `bab` is accepted, which removes B and D."
+    ],
+    "concept": "Loops become stars. The path without loops is the fixed part.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "R has no arrows, so nothing may follow `ab`."
+      },
+      {
+        "answer": "B",
+        "why": "P can also read b at the start."
+      }
+    ],
+    "blocks": [
+      "ex-which",
+      "fig-which"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many states does the smallest complete DFA for $a(a+b)^*b$ have?",
+    "answer": 4,
+    "solution": [
+      "The first symbol decides: b can never be repaired, so it needs a dead state.",
+      "After the first a, remember only the latest symbol: a, or b.",
+      "States: start, latest is a, latest is b (accepting), dead. That is 4."
+    ],
+    "concept": "Ask what each prefix can still become, not how the expression is written.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The dead state for strings that begin with b is missing."
+      }
+    ],
+    "blocks": [
+      "ex-which",
+      "try-dfa"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these strings are accepted by an NFA built for $(ab+a)^*b$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`b`"
+      },
+      {
+        "l": "B",
+        "t": "`ba`"
+      },
+      {
+        "l": "C",
+        "t": "`ababb`"
+      },
+      {
+        "l": "D",
+        "t": "`aabb`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The machine reads blocks `ab` and `a`, then one last b.",
+      "A: `b` is no block and the last b. C: `ab` `ab` `b`. D: `a` `ab` `b`.",
+      "B: `ba` ends in a, but the last symbol must be b. Rejected."
+    ],
+    "concept": "Cut the string into the blocks of the star, with the fixed end last.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "`aabb` works too: `a`, `ab`, then the last b."
+      }
+    ],
+    "blocks": [
+      "fig-thompson",
+      "ex-which"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many states does the smallest complete DFA for $ab(a+b)^* + ba(a+b)^*$ have?",
+    "answer": 5,
+    "solution": [
+      "Start: the whole expression may still come.",
+      "After a: only $b(a+b)^*$. After b: only $a(a+b)^*$. These are two different answers.",
+      "After `ab` or `ba` anything may come: $(a+b)^*$. After `aa` or `bb` nothing can.",
+      "Five answers: the start, after a, after b, anything, nothing."
+    ],
+    "concept": "Count the different answers to “what may still come?”, and do not forget “nothing”.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The dead state for `aa` and `bb` is missing."
+      },
+      {
+        "answer": 6,
+        "why": "After `ab` and after `ba` the same strings may follow, so they share one state."
+      }
+    ],
+    "blocks": [
+      "fig-direct",
+      "ex-direct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-02-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In the smallest DFA for $(a+b)^*ab(a+b)^*$, which strings lead to the same state as `bba`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a`"
+      },
+      {
+        "l": "B",
+        "t": "`b`"
+      },
+      {
+        "l": "C",
+        "t": "`aa`"
+      },
+      {
+        "l": "D",
+        "t": "`ab`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "After `bba` a b finishes the pattern: either a b comes next, or the pattern is still ahead.",
+      "The same is true after every string that ends in a and does not contain `ab` yet: `a` and `aa`.",
+      "`b` leaves the start answer. `ab` has found the pattern, so anything may follow."
+    ],
+    "concept": "Two strings share a state exactly when the same strings may follow them.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "After `b` the string b does not finish the pattern. After `bba` it does."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "`aa` also waits for a b."
+      }
+    ],
+    "blocks": [
+      "fig-direct",
+      "ex-direct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-03-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "P is the start state and R is the only accepting state.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → P | Q | P |\n| Q | Q | R |\n| **R** (accepts) | Q | P |\n\nWhich expression describes the language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$b^*aa^*b$"
+      },
+      {
+        "l": "B",
+        "t": "$(a+b)^*ab$"
+      },
+      {
+        "l": "C",
+        "t": "$(a+b)^*ab(a+b)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$a(a+b)^*b$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Each state remembers the end of the string: P nothing useful, Q ends in a, R ends in ab.",
+      "So the language is all strings that end with `ab`: $(a+b)^*ab$.",
+      "Check by removing states: Q has the loop a and leads to R on b, and R leads back. All of it folds into the same language.",
+      "A cannot make `abbab`. C also makes `aba`. D misses `bab`."
+    ],
+    "concept": "Before removing states, ask what each state remembers. Often you can write the answer down.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "After the first a it cannot go back over a lone b. `abbab` is lost."
+      },
+      {
+        "answer": "D",
+        "why": "The machine loops on b at the start, so `bab` is accepted."
+      }
+    ],
+    "blocks": [
+      "fig-remove",
+      "ex-remove"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "X is the start state. X and Y accept.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → **X** (accepts) | Y | X |\n| **Y** (accepts) | Z | Y |\n| Z | X | Z |\n\nWhich expressions describe the language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(b+ab^*ab^*a)^*(\\varepsilon+ab^*)$"
+      },
+      {
+        "l": "B",
+        "t": "$(b+ab^*ab^*a)^*ab^*$"
+      },
+      {
+        "l": "C",
+        "t": "$b^*(ab^*ab^*ab^*)^*(\\varepsilon+ab^*)$"
+      },
+      {
+        "l": "D",
+        "t": "$(b^*ab^*ab^*a)^*(\\varepsilon+ab^*)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The states count the a's modulo 3. The string is accepted when the remainder is 0 or 1.",
+      "A full round is $ab^*ab^*a$, and b loops at X. Then stop at X, or read one more a and some b's: $(b+ab^*ab^*a)^*(\\varepsilon+ab^*)$. That is A.",
+      "C cuts the string at the a's: b's in front, groups of three, then at most one more a. It is the same language.",
+      "B forces the extra a, so it misses $\\varepsilon$. D misses `b`, because b's need an a around them."
+    ],
+    "concept": "With two accepting states, the last factor is a choice of where to stop.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "B always ends with an extra a. It cannot make $\\varepsilon$."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "D has no way to make the string `b`."
+      }
+    ],
+    "blocks": [
+      "fig-remove",
+      "trap-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$X = 0X + 1Y$ and $Y = 0Y + 1X + \\varepsilon$. What is $X$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(0+10^*1)^*10^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(0+10^*1)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$(0+1)^*10^*$"
+      },
+      {
+        "l": "D",
+        "t": "$0^*10^*$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Y stands on both sides of its own equation: $Y = 0^*(1X + \\varepsilon) = 0^*1X + 0^*$.",
+      "Put it into X: $X = 0X + 10^*1X + 10^* = (0 + 10^*1)X + 10^*$.",
+      "Arden's rule gives $X = (0 + 10^*1)^*10^*$. These are the strings with an odd number of 1s."
+    ],
+    "concept": "Solve the equation of the later state first, substitute, and use the rule again.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The last factor $10^*$ is lost, so this is the language of even counts."
+      },
+      {
+        "answer": "D",
+        "why": "The loop $10^*1$ at X is missing."
+      }
+    ],
+    "blocks": [
+      "ex-equations",
+      "fig-equations"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-03-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which expression describes the binary strings whose value leaves remainder **1** on division by 3? Leading 0s are allowed.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(0+1(01^*0)^*1)^*1$"
+      },
+      {
+        "l": "B",
+        "t": "$(0+1(01^*0)^*1)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$0^*1(01^*0)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$(0+1(01^*0)^*1)^*1(01^*0)^*$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Remainder machine: 0 goes to 0 on 0 and to 1 on 1. 1 goes to 2 on 0 and to 0 on 1. 2 goes to 1 on 0 and to 2 on 1.",
+      "Go round the start state as often as you like: $(0+1(01^*0)^*1)^*$.",
+      "Then leave for state 1 and move only between 1 and 2: $1(01^*0)^*$.",
+      "Together: $(0+1(01^*0)^*1)^*1(01^*0)^*$. Test: 1 is `1`, 4 is `100` and 7 is `111`."
+    ],
+    "concept": "Loops at the start, then the way to the accepting state with its own loops.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is remainder 0: every trip comes back."
+      },
+      {
+        "answer": "C",
+        "why": "It cannot make 7, which is `111`."
+      }
+    ],
+    "blocks": [
+      "fig-divisible",
+      "ex-divisible"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-03-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "$\\varepsilon$ counts as 0, and leading 0s are allowed. Which expressions describe exactly the binary numbers divisible by 4?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\varepsilon+0+(0+1)^*00$"
+      },
+      {
+        "l": "B",
+        "t": "$\\varepsilon+(0+1)^*00$"
+      },
+      {
+        "l": "C",
+        "t": "$0^*+(0+1)^*00$"
+      },
+      {
+        "l": "D",
+        "t": "$(0+1)^*0+\\varepsilon$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A number is divisible by 4 when its last two bits are 00. The short strings $\\varepsilon$ and `0` also have value 0.",
+      "A lists the three cases: $\\varepsilon$, `0`, or anything followed by `00`.",
+      "C: $0^*$ holds $\\varepsilon$ and `0`, and the second part holds the rest. Same language.",
+      "B misses `0`. D makes `10`, which is 2."
+    ],
+    "concept": "A power of 2 looks only at the last bits. Then check the strings that are too short.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "B cannot make the single symbol `0`."
+      }
+    ],
+    "blocks": [
+      "fig-divisible",
+      "ex-divisible"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-03-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which expression describes all strings over $\\{a,b\\}$ that contain neither `aa` nor `bb`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(ab)^*(\\varepsilon+a)$"
+      },
+      {
+        "l": "B",
+        "t": "$(ab+ba)^*(\\varepsilon+a+b)$"
+      },
+      {
+        "l": "C",
+        "t": "$(\\varepsilon+b)(ab)^*(\\varepsilon+a)$"
+      },
+      {
+        "l": "D",
+        "t": "$(ab)^*+(ba)^*$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The symbols must alternate. The DFA remembers only the latest symbol, and both dead ends go.",
+      "An alternating string is a run of `ab`, perhaps with one loose b in front and one loose a behind.",
+      "That is $(\\varepsilon+b)(ab)^*(\\varepsilon+a)$. It makes $\\varepsilon$, `a`, `b`, `ab` and `ba`.",
+      "A misses `ba`. B makes `abba`. D misses `a`."
+    ],
+    "concept": "For “neither … nor”, build the DFA, swap, and read off what is left.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "It starts with a whenever it is not empty, so `b` and `ba` are lost."
+      },
+      {
+        "answer": "B",
+        "why": "`ab` then `ba` puts two b's together."
+      }
+    ],
+    "blocks": [
+      "fig-avoid",
+      "ex-avoid"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A DFA has start state P. $\\delta(P,a)=Q$, $\\delta(P,b)=P$, $\\delta(Q,a)=Q$, $\\delta(Q,b)=P$. Only Q accepts. Which grammar with start symbol P generates its language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$P \\to aQ \\mid bP \\mid \\varepsilon,\\; Q \\to aQ \\mid bP$"
+      },
+      {
+        "l": "B",
+        "t": "$P \\to aQ \\mid bP,\\; Q \\to aQ \\mid bP \\mid \\varepsilon$"
+      },
+      {
+        "l": "C",
+        "t": "$P \\to bQ \\mid aP,\\; Q \\to bQ \\mid aP \\mid \\varepsilon$"
+      },
+      {
+        "l": "D",
+        "t": "$P \\to aQ \\mid bP,\\; Q \\to aP \\mid bQ \\mid \\varepsilon$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Each arrow is one rule: $P \\to aQ \\mid bP$ and $Q \\to aQ \\mid bP$.",
+      "Q accepts, so add $Q \\to \\varepsilon$.",
+      "A stops in P instead, C has the arrows of a and b exchanged, and D sends Q to P on a."
+    ],
+    "concept": "From, symbol, to. Only accepting states get an ε-rule.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$P \\to \\varepsilon$ makes the start accept, so $\\varepsilon$ is generated."
+      }
+    ],
+    "blocks": [
+      "ex-convert",
+      "fig-machine"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-04-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$S \\to aS \\mid bA$, $\\;A \\to aB$, $\\;B \\to aB \\mid bA \\mid \\varepsilon$. Which strings does the grammar make?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Strings that end with `ba`"
+      },
+      {
+        "l": "B",
+        "t": "Strings in which every b is directly followed by a"
+      },
+      {
+        "l": "C",
+        "t": "Strings with at least one b, and an a directly behind every b"
+      },
+      {
+        "l": "D",
+        "t": "Strings with at least two b's"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A means: a b was just written. Its only rule writes a, so every b is directly followed by an a.",
+      "S has no rule that stops, and it leaves only by writing b. So there is at least one b.",
+      "The language is $a^*ba(a+ba)^*$: at least one b, and an a directly behind every b.",
+      "`ba` is the shortest string. It has only one b, so D is wrong. `baa` ends in `aa`, so A is wrong too."
+    ],
+    "concept": "Give each variable a meaning, then ask which variable may stop.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`a` has no b, and S cannot stop without writing one."
+      }
+    ],
+    "blocks": [
+      "ex-language",
+      "fig-language"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$S \\to aaS \\mid aaaaa$. How many states does the smallest complete DFA for this language have?",
+    "answer": 6,
+    "solution": [
+      "Each round adds 2, and the exit adds 5. The lengths are 5, 7, 9, and so on.",
+      "So $k = 2$ and $r = 5$.",
+      "$\\max(2, 5+1) = 6$: a chain for lengths 0 to 5, with an arrow from 5 back to 4."
+    ],
+    "concept": "A long shortest string needs a chain before the ring.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Two states accept every odd length, so also `a` and `aaa`."
+      },
+      {
+        "answer": 7,
+        "why": "No seventh state is needed: length 6 behaves like length 4."
+      }
+    ],
+    "blocks": [
+      "fig-ring",
+      "ex-ring"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-04-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which grammars generate a regular language?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$S \\to aSa \\mid a$"
+      },
+      {
+        "l": "B",
+        "t": "$S \\to aSb \\mid ab$"
+      },
+      {
+        "l": "C",
+        "t": "$S \\to Sab \\mid b$"
+      },
+      {
+        "l": "D",
+        "t": "$S \\to SS \\mid a \\mid b$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: both sides add the same symbol, so the language is $a(aa)^*$, all odd lengths. Regular.",
+      "B: $a^nb^n$ with $n \\ge 1$. The b's behind the variable must match the a's. Not regular.",
+      "C: the variable stands at the left in every rule. Left-linear, so regular: $b(ab)^*$.",
+      "D is not linear, but it makes every non-empty string: $(a+b)(a+b)^*$. Regular."
+    ],
+    "concept": "Linear on one side proves regular. For any other shape, write the language down first.",
+    "common_wrong": [
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "The shape of a rule never proves “not regular”. Write down the languages of A and D."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "D joins two free strings, and every non-empty string can be split like that."
+      }
+    ],
+    "blocks": [
+      "fig-owed",
+      "ex-regular"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-04-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$S \\to 0A \\mid \\varepsilon$ and $A \\to S1$. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every rule is linear, so the language is regular"
+      },
+      {
+        "l": "B",
+        "t": "The language is $0^*1^*$"
+      },
+      {
+        "l": "C",
+        "t": "The language is $(01)^*$"
+      },
+      {
+        "l": "D",
+        "t": "The language is $\\{0^n1^n \\mid n \\ge 0\\}$, which is not regular"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Put A into S: $S \\to 0S1 \\mid \\varepsilon$.",
+      "That is $0^n1^n$, which is not regular.",
+      "$S \\to 0A$ is right-linear and $A \\to S1$ is left-linear. The mix breaks the promise, although each rule looks regular alone."
+    ],
+    "concept": "Every rule must use the same side. One rule of the other kind is enough to lose the promise.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The rule for regular grammars asks for one side in the whole grammar, not in each rule."
+      },
+      {
+        "answer": "B",
+        "why": "The order is fixed and the counts must match. `001` is not made."
+      }
+    ],
+    "blocks": [
+      "trap-mix",
+      "fig-owed"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-04-04-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$S \\to S0 \\mid A1$, $\\;A \\to A1 \\mid \\varepsilon$. Which right-linear grammar makes the same strings?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$S \\to 1S \\mid 1A,\\; A \\to 0A \\mid \\varepsilon$"
+      },
+      {
+        "l": "B",
+        "t": "$S \\to 0S \\mid 1A,\\; A \\to 1A \\mid \\varepsilon$"
+      },
+      {
+        "l": "C",
+        "t": "$S \\to 1S \\mid 0A,\\; A \\to 0A \\mid \\varepsilon$"
+      },
+      {
+        "l": "D",
+        "t": "$S \\to 1A,\\; A \\to 0A \\mid \\varepsilon$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Left-linear: the last symbols are written first. S writes 0s at the end, then one 1, and A writes more 1s in front.",
+      "So the language is $1^*10^*$: at least one 1, then any number of 0s.",
+      "A does the same from the front: 1s, one last 1, then 0s.",
+      "B only turns every rule around, and that reverses the strings: $0^*11^*$."
+    ],
+    "concept": "Turning each rule around reverses the language. Go through the machine instead.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`01` is made by B, but not by the given grammar."
+      },
+      {
+        "answer": "D",
+        "why": "`11` is made by the given grammar, but not by D."
+      }
+    ],
+    "blocks": [
+      "ex-turn",
+      "fig-machine"
+    ],
+    "source": "nexora"
+  }
+]

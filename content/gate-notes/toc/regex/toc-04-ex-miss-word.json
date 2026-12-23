@@ -1,0 +1,5 @@
+{
+  "title": "How long can a run of a’s get?",
+  "kind": "miss",
+  "expr": "(b+ab+aab)*(ε+a+aa)"
+}

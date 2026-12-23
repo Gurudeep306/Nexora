@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" role="img" aria-label="Directed graph with edges E→A, D→E, A→F, B→E, D→C, A→D, G→C, A→C, G→F, B→A" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Directed graph with edges E→A, D→E, A→F, B→E, D→C, A→D, G→C, A→C, G→F, B→A</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="166.6" y1="231.9" x2="224.4" y2="57.1" marker-end="url(#ah)"/>
+<line x1="281" y1="249" x2="179" y2="249" marker-end="url(#ah)"/>
+<line x1="216.3" y1="51.7" x2="87.7" y2="162.3" marker-end="url(#ah)"/>
+<line x1="341.4" y1="92.8" x2="174.6" y2="237.2" marker-end="url(#ah)"/>
+<line x1="312.6" y1="237.2" x2="372.4" y2="185.8" marker-end="url(#ah)"/>
+<line x1="235.6" y1="57.1" x2="293.4" y2="231.9" marker-end="url(#ah)"/>
+<line x1="122.1" y1="86.7" x2="368.9" y2="168.3" marker-end="url(#ah)"/>
+<line x1="243.7" y1="51.7" x2="372.3" y2="162.3" marker-end="url(#ah)"/>
+<line x1="99.3" y1="98.1" x2="79.7" y2="156.9" marker-end="url(#ah)"/>
+<line x1="337.9" y1="75.4" x2="247.1" y2="45.6" marker-end="url(#ah)"/>
+<circle cx="230" cy="40" r="18"/>
+<text x="230" y="45" fill="currentColor" stroke="none" text-anchor="middle" >A</text>
+<circle cx="355" cy="81" r="18"/>
+<text x="355" y="86" fill="currentColor" stroke="none" text-anchor="middle" >B</text>
+<circle cx="386" cy="174" r="18"/>
+<text x="386" y="179" fill="currentColor" stroke="none" text-anchor="middle" >C</text>
+<circle cx="299" cy="249" r="18"/>
+<text x="299" y="254" fill="currentColor" stroke="none" text-anchor="middle" >D</text>
+<circle cx="161" cy="249" r="18"/>
+<text x="161" y="254" fill="currentColor" stroke="none" text-anchor="middle" >E</text>
+<circle cx="74" cy="174" r="18"/>
+<text x="74" y="179" fill="currentColor" stroke="none" text-anchor="middle" >F</text>
+<circle cx="105" cy="81" r="18"/>
+<text x="105" y="86" fill="currentColor" stroke="none" text-anchor="middle" >G</text>
+</svg>

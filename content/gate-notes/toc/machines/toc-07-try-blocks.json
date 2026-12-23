@@ -1,0 +1,153 @@
+{
+ "kind": "pushdown",
+ "title": "Your turn: the a’s pay for both",
+ "show": "fill",
+ "ask": "Finish the machine for aⁱbʲcᵏ with i = j + k and j, k ≥ 1. It accepts in the state end.",
+ "help": "Every b and every c takes one X away.",
+ "upto": 7,
+ "deterministic": true,
+ "machine": {
+  "alphabet": [
+   "a",
+   "b",
+   "c"
+  ],
+  "states": [
+   {
+    "id": "a",
+    "means": "store one X for each a",
+    "label": "a’s"
+   },
+   {
+    "id": "b1",
+    "means": "each b pops one X",
+    "label": "b’s"
+   },
+   {
+    "id": "c",
+    "means": "each c pops one X",
+    "label": "c’s"
+   },
+   {
+    "id": "end",
+    "means": "only Z is left",
+    "label": "end"
+   }
+  ],
+  "start": "a",
+  "bottom": "Z",
+  "accept": [
+   "end"
+  ],
+  "by": "final",
+  "moves": [
+   [
+    "a",
+    "a",
+    "",
+    "a",
+    "X"
+   ]
+  ]
+ },
+ "slots": [
+  {
+   "at": [
+    "a",
+    "b",
+    "X"
+   ],
+   "options": [
+    {
+     "to": "b1",
+     "push": "XX"
+    },
+    {
+     "to": "b1",
+     "push": ""
+    },
+    {
+     "to": "c",
+     "push": ""
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "b1",
+    "b",
+    "X"
+   ],
+   "options": [
+    {
+     "to": "b1",
+     "push": ""
+    },
+    {
+     "to": "b1",
+     "push": "X"
+    }
+   ],
+   "right": 0
+  },
+  {
+   "at": [
+    "b1",
+    "c",
+    "X"
+   ],
+   "options": [
+    {
+     "to": "c",
+     "push": "X"
+    },
+    {
+     "to": "b1",
+     "push": ""
+    },
+    {
+     "to": "c",
+     "push": ""
+    }
+   ],
+   "right": 2
+  },
+  {
+   "at": [
+    "c",
+    "c",
+    "X"
+   ],
+   "options": [
+    {
+     "to": "c",
+     "push": ""
+    },
+    {
+     "to": "end",
+     "push": ""
+    }
+   ],
+   "right": 0
+  },
+  {
+   "at": [
+    "c",
+    "",
+    "Z"
+   ],
+   "options": [
+    {
+     "to": "end",
+     "push": "Z"
+    },
+    {
+     "to": "b1",
+     "push": "Z"
+    }
+   ],
+   "right": 0
+  }
+ ]
+}

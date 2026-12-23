@@ -1,0 +1,12 @@
+{
+ "kind": "matching",
+ "figure": "deterministic",
+ "title": "What a PDA without guesses can do",
+ "hint": "Look at each operation. One run for each string is good for complement and bad for union.",
+ "ops": [
+  "swap",
+  "guess",
+  "union",
+  "reverse"
+ ]
+}
