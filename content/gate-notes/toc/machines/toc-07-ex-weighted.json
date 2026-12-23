@@ -1,0 +1,90 @@
+{
+ "kind": "pushdown",
+ "title": "Different prices",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁱbʲcᵏ with k = 2i + j",
+   "tries": [
+    "abccc",
+    "aabccccc",
+    "abcc"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b",
+     "c"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "r"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "b",
+      "X",
+      "q",
+      "XX"
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      "XX"
+     ],
+     [
+      "q",
+      "c",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "c",
+      "X",
+      "r",
+      ""
+     ],
+     [
+      "r",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "grammar",
+  "view": "nests",
+  "title": "Who is paired with whom?",
+  "hint": "One arc is one use of a rule. The arcs nest or stand side by side.",
+  "counts": [
+    1,
+    2
+  ],
+  "grammars": [
+    {
+      "name": "c = a + b",
+      "rules": [
+        "S → aSc | X",
+        "X → bXc | ε"
+      ],
+      "relation": {
+        "left": [
+          "a",
+          "b"
+        ],
+        "right": [
+          "c"
+        ]
+      }
+    },
+    {
+      "name": "b = a + c",
+      "rules": [
+        "S → XY",
+        "X → aXb | ε",
+        "Y → bYc | ε"
+      ],
+      "relation": {
+        "left": [
+          "a",
+          "c"
+        ],
+        "right": [
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "a = b + c",
+      "rules": [
+        "S → aSc | X",
+        "X → aXb | ε"
+      ],
+      "relation": {
+        "left": [
+          "b",
+          "c"
+        ],
+        "right": [
+          "a"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "grammar",
+  "view": "overlap",
+  "title": "Both readings at once",
+  "hint": "Set all three counts equal, then change one.",
+  "counts": [
+    3,
+    3,
+    3
+  ]
+}

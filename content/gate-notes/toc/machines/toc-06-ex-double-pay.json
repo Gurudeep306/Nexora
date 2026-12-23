@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Two c’s for each a",
+  "hint": "The outer rule writes three symbols.",
+  "rules": [
+    "S → aScc | X",
+    "X → bXc | ε"
+  ],
+  "means": {
+    "S → aScc": "One a and its two c’s.",
+    "X → bXc": "One b and its one c, inside."
+  },
+  "tries": [
+    "abbcccc",
+    "abccc",
+    "abcc"
+  ]
+}

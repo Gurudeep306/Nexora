@@ -1,0 +1,14 @@
+{
+ "kind": "matching",
+ "figure": "three",
+ "title": "One stack, three counts",
+ "hint": "Whichever pair the stack checks, the third block goes past unchecked.",
+ "check": "ab",
+ "tries": [
+  "aabbcc",
+  "aabbc",
+  "aabbccc",
+  "abbbcc",
+  "aabcc"
+ ]
+}

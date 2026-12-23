@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 250" role="img" aria-label="Graph of N(S) against S made of three straight parts" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Arial, Helvetica, sans-serif" font-size="16">
+<title>Graph of N(S) against S made of three straight parts</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="currentColor" stroke="none"/></marker></defs>
+<line x1="50" y1="210" x2="412" y2="210" marker-end="url(#ah)"/>
+<line x1="50" y1="225" x2="50" y2="16" marker-end="url(#ah)"/>
+<line x1="138" y1="206" x2="138" y2="214"/><text x="138" y="231" fill="currentColor" stroke="none" text-anchor="middle" >40</text>
+<line x1="226" y1="206" x2="226" y2="214"/><text x="226" y="231" fill="currentColor" stroke="none" text-anchor="middle" >80</text>
+<line x1="46" y1="146" x2="54" y2="146"/><text x="32" y="151" fill="currentColor" stroke="none" text-anchor="middle" >40</text>
+<text x="404" y="238" fill="currentColor" stroke="none" text-anchor="middle" >S</text>
+<text x="84" y="24" fill="currentColor" stroke="none" text-anchor="middle" >N(S)</text>
+<text x="38" y="226" fill="currentColor" stroke="none" text-anchor="middle" >0</text>
+
+<line x1="226" y1="210" x2="226" y2="146" stroke-dasharray="4 4" stroke-width="1"/><line x1="50" y1="146" x2="226" y2="146" stroke-dasharray="4 4" stroke-width="1"/>
+<polyline stroke-width="2.6" points="50,210 138,210 226,146 314,210"/>
+</svg>

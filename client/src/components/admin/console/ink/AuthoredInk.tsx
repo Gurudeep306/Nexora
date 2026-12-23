@@ -7,6 +7,7 @@
   solution passes every test (src/authoring.js); the list only reports it.
   Words in ./authored.ts (tested).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Code } from '@/components/icon/lucide'
@@ -71,7 +72,7 @@ export function AuthoredInk() {
           </Button>
         </div>
       ) : !data ? (
-        <p className="aup-quiet">Loading authored problems…</p>
+        <PageLoading label="Loading authored problems" />
       ) : list.length === 0 ? (
         <div className="aup-empty aci-card">
           <Icon icon={Code} size={20} />

@@ -1,0 +1,10 @@
+{
+  "kind": "decide",
+  "title": "Three powers, one of them broken",
+  "scene": "code",
+  "exps": [
+    8,
+    6,
+    4
+  ]
+}

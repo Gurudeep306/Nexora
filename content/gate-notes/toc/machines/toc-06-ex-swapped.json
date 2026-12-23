@@ -1,0 +1,28 @@
+{
+  "kind": "grammar",
+  "view": "order",
+  "title": "The deeper operator goes first",
+  "max": 7,
+  "tries": [
+    "2*3+4*2",
+    "2+3*4"
+  ],
+  "grammars": [
+    {
+      "name": "+ first",
+      "rules": [
+        "E → E*T | T",
+        "T → T+F | F",
+        "F → d"
+      ]
+    },
+    {
+      "name": "* first",
+      "rules": [
+        "E → E+T | T",
+        "T → T*F | F",
+        "F → d"
+      ]
+    }
+  ]
+}

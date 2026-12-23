@@ -1,0 +1,106 @@
+{
+ "kind": "writes",
+ "title": "Overlap or not",
+ "hint": "Switch between the two machines on the same string.",
+ "tries": [
+  "1111",
+  "0110",
+  "11011"
+ ],
+ "writers": [
+  {
+   "name": "Matches may overlap",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "Z",
+    "states": [
+     {
+      "id": "Z",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "O",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "next": {
+     "Z": {
+      "0": "Z",
+      "1": "O"
+     },
+     "O": {
+      "0": "Z",
+      "1": "O"
+     }
+    },
+    "out": {
+     "Z": {
+      "0": "0",
+      "1": "0"
+     },
+     "O": {
+      "0": "0",
+      "1": "1"
+     }
+    }
+   },
+   "says": "O means “the last bit was 1”. After a match the machine stays in O, so one 1 can belong to two matches."
+  },
+  {
+   "name": "Matches are separate",
+   "writer": {
+    "alphabet": [
+     "0",
+     "1"
+    ],
+    "start": "Z",
+    "states": [
+     {
+      "id": "Z",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "O",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "next": {
+     "Z": {
+      "0": "Z",
+      "1": "O"
+     },
+     "O": {
+      "0": "Z",
+      "1": "Z"
+     }
+    },
+    "out": {
+     "Z": {
+      "0": "0",
+      "1": "0"
+     },
+     "O": {
+      "0": "0",
+      "1": "1"
+     }
+    }
+   },
+   "says": "O means “one 1 that is not used yet”. After a match the machine goes back to Z, so every 1 is used once."
+  }
+ ]
+}

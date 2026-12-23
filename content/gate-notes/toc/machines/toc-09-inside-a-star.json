@@ -1,0 +1,43 @@
+{
+  "kind": "turing",
+  "show": "rings",
+  "title": "Every one of these is a subset of a*",
+  "hint": "Smaller sets, larger classes.",
+  "drops": [
+    {
+      "title": "Start with a*",
+      "text": "All strings of a’s. One state is enough.",
+      "items": [
+        { "label": "a*", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "Leave some out: even length",
+      "text": "A subset that is still regular.",
+      "items": [
+        { "label": "(aa)*", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "Keep only prime lengths",
+      "text": "The gaps between primes never settle into a pattern, so a stack does not help either.",
+      "items": [
+        { "label": "aᵖ, p prime", "ring": "CSL" }
+      ]
+    },
+    {
+      "title": "Keep aⁿ if program number n halts",
+      "text": "Run it and wait: a yes is seen, a no is not.",
+      "items": [
+        { "label": "aⁿ, program n halts", "ring": "RE" }
+      ]
+    },
+    {
+      "title": "Keep aⁿ if program number n never halts",
+      "text": "Nothing is ever seen when the answer is yes.",
+      "items": [
+        { "label": "aⁿ, program n never halts", "ring": "ALL" }
+      ]
+    }
+  ]
+}

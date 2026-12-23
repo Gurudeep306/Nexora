@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "rename",
+ "title": "h(a) = 01 and h(b) = 1",
+ "hint": "Follow aabb through the change.",
+ "a": "01",
+ "b": "1"
+}

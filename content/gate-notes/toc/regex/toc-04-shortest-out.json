@@ -1,0 +1,6 @@
+{
+  "title": "The shortest string it cannot make",
+  "kind": "miss",
+  "expr": "0*1*0*1*",
+  "hint": "Go length by length and stop at the first gap."
+}

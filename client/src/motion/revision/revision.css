@@ -1,0 +1,73 @@
+/*
+  Nexora Motion, revision (docs/ui/revision-figures.md): the closure and
+  decidability tables, and the path from a language to its class. Figure grammar
+  ink and accent (motion.css --fig-*), controls from automata.css.
+*/
+.rv { container-type: inline-size; }
+.rv-stage, .rv-recall { display: grid; gap: 14px; min-width: 0; font-family: var(--fig-sans); color: var(--text-2); }
+.rv-recall { padding-top: 14px; }
+
+/* the tables */
+:root[data-ui='ink'] .rv .rv-table { width: 100%; max-width: 620px; justify-self: center; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+:root[data-ui='ink'] .rv .rv-table :is(th, td) { padding: 0; border: 0; background: none; font-weight: 500; }
+:root[data-ui='ink'] .rv .rv-table tr > :first-child { width: 27%; text-align: start; }
+:root[data-ui='ink'] .rv .rv-table thead th { height: 30px; text-align: center; font: 600 13px/1 var(--fig-sans); color: var(--text-3); }
+:root[data-ui='ink'] .rv .rv-table thead th[data-new] { color: var(--fig-accent); }
+:root[data-ui='ink'] .rv .rv-table abbr { text-decoration: none; }
+:root[data-ui='ink'] .rv .rv-table tbody tr { border-top: 1px solid var(--hair); }
+:root[data-ui='ink'] .rv .rv-table tbody th { color: var(--text); white-space: nowrap; }
+:root[data-ui='ink'] .rv .rv-table tbody td { text-align: center; }
+.rv-cell { width: calc(100% - 4px); height: 30px; margin: 2px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--text-3); font: 500 13px var(--fig-sans); cursor: pointer; }
+.rv-cell[data-no] { background: var(--fig-ink); color: var(--fig-on-ink); font-weight: 600; }
+.rv-cell:hover:not([data-no]) { background: var(--surface-3); }
+.rv-cell[data-mark='right'] { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); font-weight: 600; }
+.rv-cell[data-mark='wrong'] { background: color-mix(in srgb, var(--err) 16%, transparent); color: var(--err); font-weight: 600; }
+.rv-cell[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--fig-paper), 0 0 0 4px var(--fig-accent); }
+:root[data-ui='ink'] .rv .rv-reason { min-height: 66px; margin: 0; font-size: 14px; line-height: 22px; color: var(--text-2); }
+.rv-reason b { font-weight: 600; color: var(--text); }
+.rv-answer { align-content: start; min-height: 128px; gap: 10px; }
+.rv-answer .am-actions { align-self: end; }
+.rv .rv-answer .am-btn { min-width: 72px; margin-top: 0; }
+.rv-answer:not([data-ok]) b, .rv-answer strong { font-weight: 600; color: var(--text); }
+:root[data-ui='ink'] .rv .rv-score { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 36px; margin: 0; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* the path */
+.rv-cases { margin: 14px 0 0; gap: 4px; }
+:root[data-ui='ink'] .rv .am-language { margin: 10px 0 14px; min-height: 45px; }
+:root[data-ui='ink'] .rv .rv-path { display: grid; width: 100%; max-width: 620px; justify-self: center; margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .rv .rv-path > li { display: grid; grid-template-columns: minmax(0, 1fr) 40px 156px; align-items: center; gap: 12px; min-height: 44px; margin: 0; padding: 6px 10px; border-top: 1px solid var(--hair); border-radius: 0; font-size: 15px; line-height: 21px; }
+.rv-path > li:first-child { border-top: 0 !important; }
+.rv-ask { color: var(--text); }
+[data-state='wait'] > .rv-ask { color: var(--text-3); }
+.rv-says { font: 600 14px var(--fig-sans); text-align: center; color: var(--text-3); }
+.rv-class { justify-self: start; padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 500; line-height: 18px; color: var(--text-3); }
+[data-state='no'] > .rv-class { text-decoration: line-through; }
+[data-state='yes'] > .rv-class { background: var(--fig-ink); color: var(--fig-on-ink); font-weight: 600; }
+[data-state='yes'] > .rv-says { color: var(--fig-accent); }
+.rv-path [data-state='asking'] > .rv-ask { font-weight: 600; }
+
+/* the change into a step */
+@keyframes rv-in { from { opacity: 0; } }
+.rv-table[data-moving] .rv-cell[data-new] { animation: rv-in 200ms ease-out both; animation-delay: calc(var(--wait) * 400ms); }
+.rv-path[data-moving] [data-new] > :is(.rv-says, .rv-class) { animation: rv-in 320ms ease-out both; }
+
+@container (max-width: 560px) {
+  :root[data-ui='ink'] .rv .rv-table { font-size: 13px; }
+  :root[data-ui='ink'] .rv .rv-table tr > :first-child { width: 33%; }
+  :root[data-ui='ink'] .rv .rv-table thead th { font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .rv-cell { width: calc(100% - 2px); margin: 2px 1px; font-size: 12px; white-space: nowrap; }
+  :root[data-ui='ink'] .rv .rv-path > li { grid-template-columns: minmax(0, 1fr) 30px; gap: 0 8px; padding-inline: 0; }
+  .rv-class { grid-column: 1; margin-inline-start: -8px; padding-block: 1px; }
+  .rv-says { grid-column: 2; grid-row: 1 / 3; }
+}
+@container (max-width: 270px) {
+  :root[data-ui='ink'] .rv .rv-table thead th { font-size: 10px; }
+  :root[data-ui='ink'] .rv .rv-table tr > :first-child { width: 30%; }
+}
+
+@media (pointer: coarse) {
+  .rv-cell { height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv * { animation: none !important; }
+}

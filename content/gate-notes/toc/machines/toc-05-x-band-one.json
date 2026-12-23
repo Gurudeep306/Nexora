@@ -1,0 +1,77 @@
+{
+  "title": "Three differences and a dead state",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "abba",
+    "abab",
+    "aa"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "a",
+      "b"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          0,
+          1.4
+        ]
+      },
+      {
+        "id": "aa",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          1.5,
+          1.4
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "aa",
+        "b": "e"
+      },
+      "b": {
+        "a": "e",
+        "b": "aa"
+      },
+      "aa": {
+        "a": "aa",
+        "b": "aa"
+      }
+    }
+  }
+}

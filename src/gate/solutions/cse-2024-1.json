@@ -2526,7 +2526,7 @@
           "reason": "True: complement and union both preserve regularity."
         }
       ],
-      "shortcut": "\"Regular op non-regular\" can go either way (pick $\\phi$ or $\\Sigma^*$ to break it); \"complement of non-regular\" is always non-regular because complement is an involution that preserves regularity.",
+      "shortcut": "Break options with $\\varnothing$ and $\\Sigma^*$. A: $L_1 = \\varnothing$, $L_2 = \\Sigma^*$. B: $L_1 = \\Sigma^*$. C holds because complement works both ways, D by closure: **C and D**.\n\n- **Works when:** $L_1$ and $L_2$ may be any regular languages.\n- **Fails when:** $L_1$ is known to be finite. Then B is true: adding finitely many strings cannot repair $L_3$.",
       "pitfalls": [
         "Reading $L_1 \\cap \\overline{L_2} = \\phi$ as equality — it is only containment.",
         "Assuming \"regular ∪ non-regular is non-regular\" — true for some pairs, not always."
@@ -3608,7 +3608,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Bracket by precedence from the lowest operator down: $\\big((3+1)+5\\big) \\ast 2 \\;/\\; \\Big(\\big((7+2) - (4 - (7 - 6))\\big) \\,/\\, 2\\Big) = 18 / (6/2) = 6$.",
+      "shortcut": "Replace level by level. +: 9 ∗ 2 / 9 − 4 − 7 − 6 / 2. −, from the right: 9 − (4 − (7 − 6)) = 6. ∗: 18 / 6 / 2. /, from the right: 18 / (6 / 2) = 6.\n\n- **Works when:** every operator has its own level.\n- **Fails when:** you divide from the left out of habit. 18 / 6 / 2 would be 1.5.",
       "pitfalls": [
         "Evaluating $/$ left to right: $(18 / 6) / 2 = 3 / 2 = 1$ (integer division) — wrong, $/$ is right-associative here.",
         "Evaluating $-$ left to right: $((9 - 4) - 7) - 6 = -8$.",
@@ -6081,7 +6081,7 @@
           "reason": "Not selected — the statement is TRUE: equal counts give difference $0 \\equiv 0 \\pmod 3$, which is exactly acceptance."
         }
       ],
-      "shortcut": "Read the DFA as a counter of $n_0 - n_1 \\bmod 3$: residues are 1:0, 2:1, 3:2, 4:2, 5:1. Equal residue ⇔ equivalent. So 3≡4 and 2≡5 (B, C false), 2≢4 (A true), and $n_0 = n_1$ ⇒ residue 0 ⇒ accepted (D true).",
+      "shortcut": "Write $n_0 - n_1 \\bmod 3$ on the states: 1 has 0, 2 and 5 have 1, 3 and 4 have 2. Equal numbers cannot be told apart, so B and C are false. $n_0 = n_1$ gives 0, which accepts, so D is true.\n\n- **Works when:** **every** arrow on 0 adds 1 and every arrow on 1 takes 1 away.\n- **Fails when:** one arrow breaks this. If 5 went to 4 on 1, states 2 and 5 would be distinguishable.",
       "pitfalls": [
         "Answering with the TRUE statements (A, D) — the question asks which are FALSE.",
         "Thinking 3 and 4 differ because they are in different \"branches\" of the drawing; equivalence depends only on future behaviour.",
@@ -7490,7 +7490,7 @@
         "number": 179,
         "matchesKey": true
       },
-      "shortcut": "Any CNF derivation of a string of length $n \\ge 1$ takes exactly $2n - 1$ steps: $2 \\times 90 - 1 = 179$.",
+      "shortcut": "Only the length counts: 30 + 30 + 30 = 90, so $2 \\cdot 90 - 1 = 179$. The 10 variables and the 3 letters are there to distract.\n\n- **Works when:** the grammar is in Chomsky normal form and $w$ is not empty.\n- **Fails when:** the form is Greibach. Every step writes one symbol, so 90 symbols take 90 steps.",
       "pitfalls": [
         "Using $\\lvert w \\rvert = 30$ instead of $90$ (it is $a^{30}b^{30}c^{30}$, length $90$) → 59.",
         "Counting only the $n-1$ binary steps (89) or only the leaves (90).",
@@ -7607,7 +7607,7 @@
         "number": 44,
         "matchesKey": true
       },
-      "shortcut": "Total strings of length ≤ 5: $2^6 - 1 = 63$. $\\lvert r \\cup s \\rvert = 11 + 10 - 2 = 19$ (11 in $r$, 10 in $s$, overlap $\\{0, 1\\}$). $63 - 19 = 44$.",
+      "shortcut": "Count by shape. r has $\\varepsilon$ and two strings for each length: 11. s has two for each length from 1, but `0` and `1` are already in r, so only 8 are new. $63 - 11 - 8 = 44$.\n\n- **Works when:** you know exactly which strings the two shapes share.\n- **Fails when:** one set lies inside the other. With $s = 0^*1^* + 1^*0^*$ all of r is shared, not only `0` and `1`, and you must subtract s alone.",
       "pitfalls": [
         "Forgetting ε (it is in $r$ via $0^*$) — gives 63 − 18 = 45.",
         "Double-subtracting the strings \"0\" and \"1\", which lie in both $r$ and $s$ — gives 42.",

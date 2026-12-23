@@ -1,0 +1,13 @@
+{
+  "title": "Lengths 0, 2, 4 and lengths 0, 3",
+  "hint": "Over one letter only the length counts. Which one is missing?",
+  "kind": "join",
+  "a": [
+    "",
+    "aa"
+  ],
+  "b": [
+    "",
+    "aaa"
+  ]
+}

@@ -174,12 +174,14 @@ function addRows(rows, readers, out) {
       seen: Date.parse(r.first_seen) || 0,
       closes: Date.parse(r.closes_at || '') || 0, // 0: no last date
       early: false,
+      fresher: false,
       step: 0,
       // Kept small: with every role there are tens of thousands of rows in a
       // 1 GB server's memory (docs/jobs/research/fetching.md §3).
       search: `${String(r.search_text || '')} ${readers.lower.get(company.id)}`,
     };
     row.early = isEarly(row);
+    row.fresher = isFresher(row);
     row.step = earlyStep(row);
     out.push(row);
   }
@@ -243,9 +245,11 @@ function parseFilters(q = {}) {
     posted: numOr(q.posted), // days
     closing: numOr(q.closing), // days
     source: q.source === 'own' ? 'own' : 'all',
-    // Early career only (owner, 2026-12-21: freshers first): internships,
-    // apprenticeships, entry roles and anything asking a year or less.
-    early: q.early === '1',
+    // Who it is for. '1': early career (owner, 2026-12-21: freshers first):
+    // internships, apprenticeships, entry roles and anything asking a year or
+    // less. 'fresher': only what someone with no experience at all can apply to
+    // (owner, 2026-12-22).
+    early: q.early === '1' || q.early === 'fresher' ? q.early : '',
     // Best match: the member's own skills, sent by the page (src/jobs/member.js).
     have: q.sort === 'match' ? list(q.have) : [],
     sort: ['early', 'new', 'pay', 'closing', 'relevance', 'exp', 'match'].includes(q.sort) ? q.sort : q.q ? 'relevance' : 'early',
@@ -253,9 +257,19 @@ function parseFilters(q = {}) {
   return f;
 }
 
-/** Is a minimum of `min` years in the band from..to? The first band includes its start; later ones start just above it. */
-// The fresher band also needs the range to end soon: "1–4 years" is not 0–1.
-const inBand = (min, from, to, max = null) => (from <= 0 ? min <= to && (max == null || max <= to + 2) : min > from && min <= to);
+/**
+ * Is an opening asking for `min` (to `max`) years in the band from..to? "0–1
+ * years" means what it says: it starts at 0 and ends by 1. "1+", "0–2" and
+ * "1–3 years" are in the next band, "1–3 years" (owner, 2026-12-22: 0–1 showed
+ * openings asking for 1, 2 and 3). Later bands go by the least asked and start
+ * just above the one before, so every opening sits in exactly one band.
+ */
+const upToOne = (min, max) => (max == null ? min === 0 : min <= 1 && max <= 1);
+const inBand = (min, from, to, max = null) => {
+  if (from <= 0) return to <= 1 ? upToOne(min, max) : min <= to;
+  if (from <= 1) return min <= to && !upToOne(min, max);
+  return min > from && min <= to;
+};
 
 // One test per filter, so a facet can be counted with every filter except its own.
 // A filter nobody chose passes every row: activeTests() leaves it out.
@@ -276,9 +290,7 @@ const TESTS = {
   company: (r, f) => !f.company.length || f.company.includes(r.company_id),
   kind: (r, f) => !f.kind.length || f.kind.includes(String(r.company.kind || '')),
   skills: (r, f) => !f.skills.length || f.skills.every((s) => r.skills.some((x) => x.id === s)),
-  // Experience bands sort each opening by the least experience it asks for, so
-  // every opening sits in one band and "Fresher" means "asks for a year or
-  // less". Choosing a band shows only openings that state experience.
+  // Choosing a band shows only openings that state experience.
   exp: (r, f) => {
     if (f.expFrom == null && f.expTo == null) return !f.expStated || r.exp_min != null;
     return r.exp_min != null && inBand(r.exp_min, f.expFrom ?? 0, f.expTo ?? 99, r.exp_max);
@@ -295,7 +307,7 @@ const TESTS = {
   posted: (r, f) => f.posted == null || r.when >= Date.now() - f.posted * 86400e3,
   closing: (r, f) => f.closing == null || closesWithin(r, f.closing, Date.now()),
   source: (r, f) => f.source === 'all' || r.tier <= 2,
-  early: (r, f) => !f.early || r.early,
+  early: (r, f) => !f.early || (f.early === 'fresher' ? r.fresher : r.early),
 };
 const closesWithin = (r, days, now) => r.closes >= now && r.closes > 0 && r.closes <= now + days * 86400e3;
 
@@ -317,7 +329,7 @@ const CHOSEN = {
   posted: (f) => f.posted != null,
   closing: (f) => f.closing != null,
   source: (f) => f.source !== 'all',
-  early: (f) => f.early,
+  early: (f) => !!f.early,
 };
 /** The filters that can reject a row, as [name, test]. The text search runs last: it is the dearest. */
 function activeTests(f) {
@@ -425,6 +437,20 @@ function isEarly(r) {
 }
 
 /**
+ * Can someone with no experience at all apply? Years stated by the employer
+ * decide: the range must start at 0 (and end by 3, so "0–8 years" is not a
+ * fresher role). With no years stated: internships, apprenticeships and roles
+ * the employer calls entry level, graduate or trainee. Anything asking for a
+ * year or more is out, an internship too.
+ */
+function isFresher(r) {
+  if (SENIOR_LEVELS.has(r.level) || r.level === 'mid') return false;
+  const student = r.type === 'internship' || r.type === 'apprentice' || r.level === 'internship';
+  if (r.exp_min != null) return r.exp_min === 0 && (student || r.exp_max == null || r.exp_max <= 3);
+  return student || r.level === 'entry';
+}
+
+/**
  * Which filters reject each row, in one pass: a row that fails none counts
  * everywhere; one that fails exactly one filter still counts in that filter's
  * own options (disjunctive counts); the rest count nowhere. Rows keep the
@@ -482,8 +508,8 @@ function facets(idx, f, split) {
   out.country = byCount(tally(sub('country'), (r) => r.countries), (v) => v, 60);
   const expRows = sub('exp');
   out.exp = [
-    { value: '0-1', label: 'Fresher (0–1 years)', from: 0, to: 1 },
-    { value: '1-3', label: '2–3 years', from: 1, to: 3 },
+    { value: '0-1', label: '0–1 years', from: 0, to: 1 },
+    { value: '1-3', label: '1–3 years', from: 1, to: 3 },
     { value: '3-5', label: '4–5 years', from: 3, to: 5 },
     { value: '5-8', label: '6–8 years', from: 5, to: 8 },
     { value: '8-99', label: '9+ years', from: 8, to: 99 },
@@ -495,6 +521,7 @@ function facets(idx, f, split) {
   out.posted = [1, 3, 7, 14, 30].map((d) => ({ value: d, label: d === 1 ? 'Last 24 hours' : `Last ${d} days`, count: tallyIf(sub('posted'), (r) => r.when >= now - d * 86400e3) }));
   out.closing = [3, 7, 14, 30].map((d) => ({ value: d, label: `Closing in ${d} days`, count: tallyIf(sub('closing'), (r) => closesWithin(r, d, now)) }));
   out.early = tallyIf(sub('early'), (r) => r.early);
+  out.fresher = tallyIf(sub('early'), (r) => r.fresher);
   const srcRows = sub('source');
   out.source = [{ value: 'all', label: 'All sources', count: tallyIf(srcRows, () => true) }, { value: 'own', label: "Company's own site only", count: tallyIf(srcRows, (r) => r.tier <= 2) }];
   return out;
@@ -629,4 +656,4 @@ const warm = () => search({}).then(() => {});
 /** Rebuild the index now and wait for it (tests, and right after staff publish). */
 const reload = () => load();
 
-module.exports = { isEarly, similar, once, warm, index, invalidate, reload, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };
+module.exports = { isEarly, isFresher, inBand, similar, once, warm, index, invalidate, reload, search, parseFilters, matches, card, payText, LEVEL_LABELS, TYPE_LABELS, WORKPLACE_LABELS };

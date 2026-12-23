@@ -1,0 +1,46 @@
+{
+ "kind": "pushdown",
+ "title": "Matching, then a free block",
+ "show": "rings",
+ "rings": [
+  {
+   "name": "Regular",
+   "also": "a DFA is enough",
+   "witness": "a*b*",
+   "why": "A finite memory is enough. The witness only needs to know whether a b has been seen."
+  },
+  {
+   "name": "Has an LL(k) grammar",
+   "also": "the next k letters pick the rule",
+   "witness": "aⁿbⁿ",
+   "why": "S → aSb | ε is LL(1): the next letter alone picks the rule. The language is not regular, so this class is larger."
+  },
+  {
+   "name": "Deterministic context-free",
+   "also": "DPDA = LR(k) grammar",
+   "witness": "aⁿ or aⁿbⁿ",
+   "why": "A DPDA stores the a’s and pops if b’s come. But an LL parser must pick a rule at the first a, before it knows whether b’s will come. No fixed k is enough."
+  },
+  {
+   "name": "Has an unambiguous grammar",
+   "also": "one parse tree per string",
+   "witness": "wwᴿ",
+   "why": "S → aSa | bSb | ε gives every string one tree. But a machine that reads from the left must guess the middle."
+  },
+  {
+   "name": "Context-free",
+   "also": "any PDA, any grammar",
+   "witness": "i = j or j = k",
+   "why": "For aⁱbʲcᵏ with i = j or j = k, both rules cover aⁿbⁿcⁿ. In every grammar, some of these strings have two trees."
+  }
+ ],
+ "picks": [
+  {
+   "name": "aⁿbⁿcᵐ",
+   "why": [
+    "aⁿbⁿ needs counting.",
+    "S → AC, A → aAb | ε, C → cC | ε. The next letter picks the rule, so it is LL(1)."
+   ]
+  }
+ ]
+}

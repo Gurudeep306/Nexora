@@ -1,0 +1,74 @@
+{
+  "kind": "turing",
+  "show": "make",
+  "title": "Build it: read only, but both ways",
+  "ask": "This machine cannot write. Fill the table so that it says yes exactly when the last symbol is a, and no otherwise.",
+  "clue": "Walk to the first blank, take one step back, and look. Do not forget the empty string.",
+  "upTo": 7,
+  "decides": true,
+  "readOnly": true,
+  "machine": {
+    "input": [
+      "a",
+      "b"
+    ],
+    "symbols": [
+      "a",
+      "b",
+      "⊔"
+    ],
+    "states": [
+      {
+        "id": "walk",
+        "means": "walk right to the end"
+      },
+      {
+        "id": "look",
+        "means": "standing on the last symbol"
+      }
+    ],
+    "start": "walk",
+    "accept": [
+      "yes"
+    ],
+    "reject": [
+      "no"
+    ],
+    "rules": {
+      "walk": {
+        "a": [
+          "walk",
+          "=",
+          "R"
+        ],
+        "b": [
+          "walk",
+          "=",
+          "R"
+        ],
+        "⊔": [
+          "look",
+          "=",
+          "L"
+        ]
+      },
+      "look": {
+        "a": [
+          "yes",
+          "=",
+          "S"
+        ],
+        "b": [
+          "no",
+          "=",
+          "S"
+        ],
+        "⊔": [
+          "no",
+          "=",
+          "S"
+        ]
+      }
+    }
+  }
+}

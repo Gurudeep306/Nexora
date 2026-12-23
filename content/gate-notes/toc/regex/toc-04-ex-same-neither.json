@@ -1,0 +1,6 @@
+{
+  "title": "One witness for each side",
+  "kind": "compare",
+  "left": "a*b*",
+  "right": "b*a*"
+}

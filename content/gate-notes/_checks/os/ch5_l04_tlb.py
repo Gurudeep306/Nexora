@@ -99,7 +99,7 @@ assert M.emat_tlb(10, 80, 0.6) == 122 and key("cse-2014-3-cs-33") == "122"
 assert M.tlb_tag_bits(40, 13, 128, 4) == 22 and key("cse-2015-2-cs-25") == "22"
 assert key("cse-2018-cs-10") == "B" and "(X - M) / (D - M)" in BANK["cse-2018-cs-10"]["options"][1]["t"]
 assert key("cse-2019-cs-33") == "B"
-assert abs(M.emat_tlb_fault_dirty(20, 100, 0.95, 0.10, 0.20, 5000, 5000) - 155) < 1e-9 and key("cse-2020-cs-53") == "155"
+assert abs(M.emat_tlb_fault_dirty(20, 100, 0.95, 0.10, 0.20, 5000, 5000) - 155) < 1e-9 and key("cse-2020-cs-53") == "154.5 to 155.5"  # official range
 # IT 2007: derived root ~0.0191; the paper's option A prints 0.194 (decimal misprint of 0.0194) —
 # recorded in content/gate-notes/_errata/os.md; the stored key A is kept.
 assert key("it-2007-cs-58") == "A" and 0.018 < p_it07 < 0.020
