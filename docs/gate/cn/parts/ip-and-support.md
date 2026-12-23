@@ -53,7 +53,7 @@ panel shows at a time, with the packet first. Under reduced motion each step is 
 What the student may change: the target address, the data size, the MTU of the narrow link, the starting TTL and DF.
 Every step is worked out live from these, with a test against `_lib_ip.py`.
 
-The rules are written: `client/src/motion/network/ip.ts` (addresses, blocks, longest prefix match, fragments and reassembly,
+The rules are written: `client/src/motion/network/ip/ipv4.ts` (addresses, blocks, longest prefix match, fragments and reassembly,
 checksum, NAT), plain functions without any drawing, so the end-to-end journey can run the same code.
 `tests/network-ip.test.js` compares them with the proofs on 400 random cases of each kind. The file moves if the base chooses another folder.
 
