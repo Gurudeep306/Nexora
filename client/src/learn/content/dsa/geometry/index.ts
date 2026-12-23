@@ -1,10 +1,12 @@
 import { assembleTopic } from '../../assemble'
+import { algorithms1 } from './algorithms1'
 
-// Placeholder until this chapter is written — see docs/dsa/PLAN.md and docs/dsa/LESSON-FORMAT.md.
+// Being written: see docs/dsa/PLAN.md and docs/dsa/LESSON-FORMAT.md.
 export default assembleTopic({
   id: 'geometry',
   title: 'Geometry',
   blurb: 'Points and vectors, cross product and orientation, segment intersection, polygon area, point in polygon, convex hull and closest pair.',
   pages: [],
   questions: [],
+  algorithms: [...algorithms1],
 })
