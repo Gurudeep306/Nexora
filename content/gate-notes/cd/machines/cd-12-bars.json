@@ -1,0 +1,18 @@
+{
+ "kind": "compiler",
+ "view": "registers/bars",
+ "title": "Live ranges as bars",
+ "hint": "Two bars that never overlap can share a register.",
+ "data": {
+  "programs": [
+   {
+    "name": "Five lines",
+    "lines": ["a = 1", "b = a + 2", "c = b * b", "d = c + b", "return d"]
+   },
+   {
+    "name": "Two that share",
+    "lines": ["p = 4", "q = p * p", "r = q + 1", "return r"]
+   }
+  ]
+ }
+}

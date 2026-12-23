@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "ll/run",
+  "title": "How high does the stack get?",
+  "data": {
+    "rules": [
+      "S → a S b S | ε"
+    ],
+    "tries": [
+      "a b a b",
+      "a a b b"
+    ],
+    "tree": false
+  }
+}

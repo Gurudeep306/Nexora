@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "A call with or without arguments",
+  "data": {
+    "left": {
+      "name": "G1",
+      "rules": [
+        "C → id ( A )",
+        "A → L | ε",
+        "L → L , id | id"
+      ]
+    },
+    "right": {
+      "name": "G2",
+      "rules": [
+        "C → id ( A )",
+        "A → A , id | ε"
+      ]
+    },
+    "tries": [
+      "id ( id , id )",
+      "id ( )",
+      "id ( , id )"
+    ]
+  }
+}

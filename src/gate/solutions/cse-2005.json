@@ -806,7 +806,8 @@
       "pitfalls": [
         "The question has two true defects; answer the one the classic theory names (left recursion) unless told otherwise."
       ],
-      "verification": "Both defects verified directly; the record is flagged for review because (a) is also a true statement."
+      "verification": "Both defects verified directly; the record is flagged for review because (a) is also a true statement.",
+      "shortcut": "Read the first symbol: `A → A A` begins with A itself. A predictive parser would call `A()` again without reading. **B**.\n\n- **Works when:** the question asks what stops a **predictive** parser.\n- **Fails when:** it asks why no parser at all can work, not even LR(1). Then the reason is ambiguity, which is also true here."
     },
     "cse-2005-cs-15": {
       "approach": "Concept tested: **redundant inputs**. Write the output algebraically, $f = \\overline{\\overline{X\\bar Y} \\cdot YZ}$, simplify with De Morgan, and see which variable survives.",
@@ -1972,7 +1973,8 @@
       "pitfalls": [
         "If foo were defined in another translation unit, it would compile (with a warning) and give garbage — but here it is in the same file."
       ],
-      "verification": "gcc reports \"error: conflicting types for 'foo'\" for this exact program."
+      "verification": "gcc reports \"error: conflicting types for 'foo'\" for this exact program.",
+      "shortcut": "Without line 1, old C assumes that `foo` returns `int`. The definition says `double`: conflicting types in one file, a compiler error, D.\n\n- **Works when:** call and definition stand in the **same file** and the result is not `int`.\n- **Fails when:** the definition stands in another file. Then an old compiler sees no clash, and the program gives a wrong result."
     },
     "cse-2005-cs-33": {
       "approach": "An inorder traversal of any BST lists its keys in increasing order, so the answer is just the sorted key list. (Rebuilding the tree from the postorder confirms it is a valid BST.)",
@@ -3936,10 +3938,11 @@
           "reason": "Matches the reductions $E\\to n$, $E\\to E+n$, $E\\to E\\times n$."
         }
       ],
+      "verification": "Each handle is the right side of a production and its reduction leads back to E, i.e., a valid rightmost derivation.",
+      "shortcut": "A handle is always the whole right side of a rule. `E + n × n`, `E + E × n` and `n + n` are not right sides here, so strike (A), (B) and (C).\n\n- **Works when:** every wrong list holds such a string.\n- **Fails when:** a string is a right side but not the handle at this place. In `E + n` the n also matches a rule, and still the handle is the whole `E + n`.",
       "pitfalls": [
         "Applying usual precedence (× before +): this grammar gives + and × equal precedence, left-associative."
-      ],
-      "verification": "Each handle is the right side of a production and its reduction leads back to E, i.e., a valid rightmost derivation."
+      ]
     },
     "cse-2005-cs-60": {
       "approach": "SLR(1) and LALR(1) always have the same number of states as the LR(0) collection; canonical LR(1) splits states by lookahead. Build both collections for $S\\to(S)\\mid a$ and count.",
@@ -4050,7 +4053,7 @@
           "reason": "$n_3\\ge n_2$ fails: $6<10$; in general CLR has at least as many states as LALR."
         }
       ],
-      "shortcut": "Always n(SLR) = n(LALR) ≤ n(CLR); only B or C can be right, and nesting of parentheses forces lookahead splitting.",
+      "shortcut": "Strike every option that separates $n_1$ and $n_3$: SLR(1) and LALR(1) have equal numbers. That leaves B and C. The $S$ stands at the end of the input and also before a bracket, so CLR(1) splits states: B.\n\n- **Works when:** the variable is used in two places that end differently.\n- **Fails when:** there is only one ending. For `S → aS | b` nothing is split and all three are equal, option C.",
       "verification": "Every LALR state is a merge of CLR states with identical cores; merging the 4 pairs reduces 10 → 6."
     },
     "cse-2005-cs-61": {
@@ -4111,7 +4114,8 @@
         "Treating fro as a broken for-loop: the compiler never knows it was meant to be 'for'.",
         "Confusing link errors (undefined symbol) with compilation errors."
       ],
-      "verification": "Compiling the program with gcc -c -std=c89 produces an object file (warning only); linking fails with 'undefined reference to fro'."
+      "verification": "Compiling the program with gcc -c -std=c89 produces an object file (warning only); linking fails with 'undefined reference to fro'.",
+      "shortcut": "Read `fro` as any name, say `f`. `f(I=0, I<N, I++);` is a call with three arguments, so nothing is wrong: A.\n\n- **Works when:** the misspelt word is followed by brackets with **commas**.\n- **Fails when:** semicolons stand inside the brackets, as in `fro(I=0; I<N; I++)`. No call looks like that: a syntax error."
     },
     "cse-2005-cs-62": {
       "approach": "Concept tested: **a D flip-flop delays its input by one clock**. Write the output of period $i + 1$ as the D input of period $i$: $Y_{i+1} = A_i X_i + \\overline{X_i}\\,\\overline{Y_i}$, then evaluate period by period with the given X.",
@@ -5803,7 +5807,8 @@
           "reason": "Reduce is yacc's default only for reduce-reduce conflicts (earlier rule), not shift-reduce."
         }
       ],
-      "verification": "Running yacc/bison on this grammar reports \"4 shift/reduce conflicts\" and the y.output file shows them resolved as shift."
+      "verification": "Running yacc/bison on this grammar reports \"4 shift/reduce conflicts\" and the y.output file shows them resolved as shift.",
+      "shortcut": "Stand after `E + E` with `×` coming next. One rule is finished and one operator can be shifted: shift-reduce. Yacc's default is shift: option C.\n\n- **Works when:** every rule has the form `E → E op E` and no precedence is declared.\n- **Fails when:** two rules are finished at once. That is reduce-reduce, and Yacc takes the rule written first."
     },
     "cse-2005-cs-83b": {
       "approach": "Always shifting means the parser keeps reading operators before reducing, so the rightmost operator is applied first: both operators get equal precedence and right associativity.",
@@ -5861,7 +5866,8 @@
       "pitfalls": [
         "The reprint prints \"evaluated to Y\" for 9 and \"evaluated 107\" for 7."
       ],
-      "verification": "1 + 2 × 3 under the same rule gives 1 + (2 × 3) = 7, consistent with pure right grouping (not × higher precedence, since 3 × 2 + 1 ≠ 7)."
+      "verification": "1 + 2 × 3 under the same rule gives 1 + (2 × 3) = 7, consistent with pure right grouping (not × higher precedence, since 3 × 2 + 1 ≠ 7).",
+      "shortcut": "With the default shift, work from the end: `3 × (2 + 1)` = 9. Only B and D give 9. Every conflict went the same way, so no operator ranks higher: B.\n\n- **Works when:** every conflict is settled by shift.\n- **Fails when:** precedence is declared. With `×` higher the parser reduces `3 × 2` first and the value is 7."
     },
     "cse-2005-cs-84a": {
       "approach": "Unit-time jobs with deadlines: the greedy exchange-optimal algorithm takes jobs in decreasing profit and puts each in the latest free slot before its deadline.",

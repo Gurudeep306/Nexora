@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "From the output to the input",
+  "data": {
+    "scheme": [
+      "S → a A { print 1 }",
+      "S → b { print 2 }",
+      "A → S c { print 3 }"
+    ],
+    "tries": [
+      "aabcc",
+      "abc"
+    ],
+    "parser": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "runtime/one",
+  "title": "Recursion with one record, and with many",
+  "hint": "Run it with one record first. Then give each call its own.",
+  "data": {
+    "max": 4,
+    "value": 3
+  }
+}

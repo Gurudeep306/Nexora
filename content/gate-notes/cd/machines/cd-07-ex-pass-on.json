@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The error travels up",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.type = E1.type == int and T.type == int ? int : error }",
+      "E → T { E.type = T.type }",
+      "T → num { T.type = int }",
+      "T → id { T.type = type(id.name) }"
+    ],
+    "tries": [
+      "a + b + 1",
+      "a + c"
+    ],
+    "show": [
+      "type"
+    ],
+    "names": {
+      "a": "int",
+      "b": "bool"
+    }
+  }
+}

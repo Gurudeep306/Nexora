@@ -154,6 +154,48 @@
       "after": "Proved by induction: base case $n=5$: $32 > 25$. Inductive step: $2^{k+1} = 2\\cdot 2^k > 2k^2 > (k+1)^2$ for $k \\ge 5$.",
       "reason": "Maths in the answer was written without $…$, so superscripts and subscripts showed as raw LaTeX.",
       "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-1995-a-46",
+      "field": "options",
+      "before": [
+        {
+          "l": "A",
+          "t": "AB+CD+*F/D+E*"
+        },
+        {
+          "l": "B",
+          "t": "ABCD+*F/DE*++"
+        },
+        {
+          "l": "C",
+          "t": "A*B+CD/F*DE++"
+        },
+        {
+          "l": "D",
+          "t": "A+*BCD/F*DE++"
+        }
+      ],
+      "after": [
+        {
+          "l": "A",
+          "t": "`AB+CD+*F/D+E*`"
+        },
+        {
+          "l": "B",
+          "t": "`ABCD+*F/DE*++`"
+        },
+        {
+          "l": "C",
+          "t": "`A*B+CD/F*DE++`"
+        },
+        {
+          "l": "D",
+          "t": "`A+*BCD/F*DE++`"
+        }
+      ],
+      "reason": "A plain * was read as the start of italics, so stars vanished from the options; each option is now written as code. The words are unchanged.",
+      "source": "rendering, GATE 1995 paper Q46"
     }
   ]
 }

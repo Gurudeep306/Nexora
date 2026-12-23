@@ -995,7 +995,8 @@
           "reason": "True: activation records on the stack hold parameters."
         }
       ],
-      "verification": "Matches the standard phase diagram (Dragon book, Ch. 1)."
+      "verification": "Matches the standard phase diagram (Dragon book, Ch. 1).",
+      "shortcut": "Types are checked on the tree, and the parser builds the tree. So “before parsing” is wrong at sight: B.\n\n- **Works when:** a statement puts two phases in an order.\n- **Fails when:** it says that the phases overlap in time. A one-pass compiler checks types **while** it parses, but still not before."
     },
     "cse-2018-cs-9": {
       "approach": "Interrupts are serviced only at instruction boundaries; then the state is saved, control jumps to the ISR, and on return the state is restored.",
@@ -2881,7 +2882,8 @@
       "pitfalls": [
         "Treating the optional leading symbol as mandatory: $T_3$ matches `bbaac` by skipping $c?$."
       ],
-      "verification": "Concatenating the two lexemes `bbaac`+`abc` reproduces the input exactly."
+      "verification": "Concatenating the two lexemes `bbaac`+`abc` reproduces the input exactly.",
+      "shortcut": "$T_3$ must end with c and accepts every a and b before it. From the start it reads `bbaac`, then `abc`. No other pattern reaches so far: $T_3T_3$, D.\n\n- **Works when:** one pattern reaches the next separating letter and the others die before it.\n- **Fails when:** two patterns reach the same place. Then the lengths are equal, and the order of the rules decides."
     },
     "cse-2018-cs-38": {
       "approach": "In a parse tree the operator deeper in the tree binds tighter (higher precedence); a chain of the same operator growing on the left side means left associativity, growing on the right side means right associativity.",

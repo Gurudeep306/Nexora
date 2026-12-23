@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "lr/lookaheads",
+  "title": "goto keeps the lookahead",
+  "data": {
+    "grammars": [
+      {
+        "name": "a S b",
+        "rules": [
+          "S → aSb | c"
+        ]
+      }
+    ],
+    "after": [
+      "a",
+      "aa"
+    ]
+  }
+}

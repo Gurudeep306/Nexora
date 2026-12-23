@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "repair/same",
+  "title": "Pairs, repaired",
+  "rest": "last",
+  "data": {
+    "from": {
+      "name": "Given",
+      "rules": [
+        "S → S S | a S b | ε"
+      ]
+    },
+    "to": [
+      {
+        "name": "Repaired",
+        "rules": [
+          "S → a S b S | ε"
+        ]
+      }
+    ],
+    "rows": 5
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "compiler",
+  "view": "lr/ladder",
+  "title": "Neither is inside the other",
+  "data": {
+    "methods": [
+      "ll1",
+      "slr"
+    ],
+    "grammars": [
+      {
+        "name": "1",
+        "rules": [
+          "S → Sa | b"
+        ],
+        "why": "Left recursive, so it is not LL(1)."
+      },
+      {
+        "name": "2",
+        "rules": [
+          "S → AaAb | BbBa",
+          "A → ε",
+          "B → ε"
+        ],
+        "why": "In state 0 two empty rules are finished, both on a and b."
+      }
+    ],
+    "last": "Each method has a grammar that the other refuses, so neither is more powerful."
+  }
+}

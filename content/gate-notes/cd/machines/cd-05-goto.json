@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/goto",
+  "title": "Move the dot, then close the set",
+  "hint": "Over the line are the items that moved, under it the ones the closure added.",
+  "data": {"grammars": [{"name": "Expressions", "rules": ["E → E + T | T", "T → T * F | F", "F → ( E ) | n"]}, {"name": "Blocks", "rules": ["S → { L } | s", "L → L S | ε"]}, {"name": "Sums", "rules": ["E → E + T | T", "T → n"]}], "paths": ["(", "( E", "E", "T", "{"]}
+}

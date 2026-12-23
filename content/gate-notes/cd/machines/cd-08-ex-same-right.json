@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "code/ssa",
+ "title": "Equal text, equal value",
+ "hint": "Compare line 1 with 3, and line 2 with 4, before and after.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "block",
+    "lines": [
+     "a = b + c",
+     "b = a - d",
+     "c = b + c",
+     "d = a - d"
+    ]
+   }
+  ]
+ }
+}
