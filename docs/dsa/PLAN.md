@@ -240,7 +240,7 @@ lessons keep their old page id where the lesson still exists.
 | 28 | Shortest paths | planned |
 | 29 | Union-find and MST | planned |
 | 30 | Advanced graphs | planned |
-| 31 | Greedy | planned |
+| 31 | Greedy | done: 9 lessons, 18 animations, 64 quiz questions, 42 judged problems |
 | 32 | Backtracking | planned |
 | 33 | DP I | planned |
 | 34 | DP II | planned |
