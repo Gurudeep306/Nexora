@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "A while does not close anything",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → while S | if S | if S else S | x"
+        ]
+      }
+    ],
+    "tries": [
+      "if while if x else x"
+    ]
+  }
+}

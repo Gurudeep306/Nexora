@@ -1,0 +1,35 @@
+{
+  "kind": "compiler",
+  "view": "repair/same",
+  "title": "The strings stay, the trees go",
+  "rest": "last",
+  "data": {
+    "from": {
+      "name": "Given",
+      "rules": [
+        "E → E - E | id"
+      ]
+    },
+    "to": [
+      {
+        "name": "From the left",
+        "rules": [
+          "E → E - id | id"
+        ]
+      },
+      {
+        "name": "From the right",
+        "rules": [
+          "E → id - E | id"
+        ]
+      },
+      {
+        "name": "Too short",
+        "rules": [
+          "E → id - id | id"
+        ]
+      }
+    ],
+    "rows": 4
+  }
+}

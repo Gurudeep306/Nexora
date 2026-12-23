@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/backwards",
+  "title": "The run, read backwards",
+  "hint": "First the parser reduces. Then the same lines are read from the last one to the first.",
+  "data": {"rules": ["S → A B", "A → a", "B → b c"], "tries": ["a b c"]}
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "repair/write",
+  "title": "Write the levels yourself",
+  "data": {
+    "ask": "^ is stronger than - . - groups from the left and ^ from the right. Write the rules of E and T.",
+    "clue": "E writes the weaker operator and comes back on the left. T writes ^ and comes back on the right.",
+    "lines": [
+      "E → ?",
+      "T → ?",
+      "F → id"
+    ],
+    "answer": {
+      "E": "E - T | T",
+      "T": "F ^ T | F"
+    },
+    "also": [
+      "one tree",
+      "same meaning"
+    ]
+  }
+}

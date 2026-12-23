@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "scope/all",
+  "title": "Nobody writes anything",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "int g = 4;",
+          "void f(x) {",
+          "  print(x + 1);",
+          "  print(x * 2);",
+          "}",
+          "void main() {",
+          "  f(g + 1);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

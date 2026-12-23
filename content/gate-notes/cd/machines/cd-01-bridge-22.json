@@ -1,0 +1,9 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/bridge",
+  "title": "Two languages, two machines",
+  "data": {
+    "languages": 2,
+    "machines": 2
+  }
+}

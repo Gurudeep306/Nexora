@@ -50,6 +50,18 @@ for word in input().split():
     add(int(word))
 print(total)
 `,
+    undeclared: prog`
+total = 0
+
+
+def add(n):
+    total += n
+
+
+for word in input().split():
+    add(int(word))
+print(total)
+`,
     own: prog`
 total = 0
 

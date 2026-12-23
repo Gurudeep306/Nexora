@@ -1,0 +1,50 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "One program, two rules",
+  "hint": "Switch the scope rule and look where the missing name is found.",
+  "data": {
+    "focus": "names",
+    "choose": [
+      "scoping"
+    ],
+    "compare": "scoping",
+    "tries": [
+      {
+        "name": "Read x",
+        "lines": [
+          "int x = 1;",
+          "void show() {",
+          "  print(x);",
+          "}",
+          "void middle() {",
+          "  int x = 2;",
+          "  show();",
+          "}",
+          "void main() {",
+          "  show();",
+          "  middle();",
+          "}"
+        ]
+      },
+      {
+        "name": "Change x",
+        "lines": [
+          "int x = 1;",
+          "void change() {",
+          "  x = x + 10;",
+          "}",
+          "void middle() {",
+          "  int x = 2;",
+          "  change();",
+          "  print(x);",
+          "}",
+          "void main() {",
+          "  middle();",
+          "  print(x);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

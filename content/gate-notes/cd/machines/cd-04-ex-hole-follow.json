@@ -1,0 +1,33 @@
+{
+  "kind": "compiler",
+  "view": "ll/fit",
+  "title": "Equal FIRST sets, different FOLLOW sets",
+  "data": {
+    "rules": [
+      "S → (1)",
+      "A → a | ε"
+    ],
+    "sets": [
+      [
+        "FIRST(S)",
+        "a b"
+      ],
+      [
+        "FIRST(A)",
+        "a ε"
+      ],
+      [
+        "FOLLOW(A)",
+        "b"
+      ]
+    ],
+    "options": {
+      "A": [
+        "b A | a"
+      ],
+      "B": [
+        "A b"
+      ]
+    }
+  }
+}

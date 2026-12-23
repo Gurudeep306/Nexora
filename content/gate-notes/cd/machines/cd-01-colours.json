@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/inside",
+  "title": "Registers as colours",
+  "data": {
+    "show": [
+      "registers"
+    ]
+  }
+}

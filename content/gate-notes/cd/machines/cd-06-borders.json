@@ -1,0 +1,57 @@
+{
+  "kind": "compiler",
+  "view": "lr/ladder",
+  "title": "A grammar on every border",
+  "hint": "Each row is one grammar. ✓ means that the method takes it.",
+  "data": {
+    "methods": [
+      "lr0",
+      "slr",
+      "lalr",
+      "lr1"
+    ],
+    "grammars": [
+      {
+        "name": "1",
+        "rules": [
+          "S → (S) | a"
+        ],
+        "why": "A finished item always stands alone."
+      },
+      {
+        "name": "2",
+        "rules": [
+          "E → T + E | T",
+          "T → id"
+        ],
+        "why": "After T it needs one look: + or the end."
+      },
+      {
+        "name": "3",
+        "rules": [
+          "S → L = R | R",
+          "L → * R | id",
+          "R → L"
+        ],
+        "why": "FOLLOW(R) is too wide, the real lookahead is not."
+      },
+      {
+        "name": "4",
+        "rules": [
+          "S → aAd | bBd | aBe | bAe",
+          "A → c",
+          "B → c"
+        ],
+        "why": "Only merging breaks it."
+      },
+      {
+        "name": "5",
+        "rules": [
+          "E → E + E | E * E | id"
+        ],
+        "why": "It is ambiguous, so no method takes it."
+      }
+    ],
+    "last": "A tick is followed by ticks all the way to CLR. Each grammar from 2 to 4 sits just inside one border: it proves that the next method is stronger."
+  }
+}

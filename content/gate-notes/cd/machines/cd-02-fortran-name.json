@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "lexer/fortran",
+  "title": "A loop, or a long name?",
+  "data": {
+    "tries": [
+      "DO 5 K = 3",
+      "DO 5 K = 3, 9"
+    ]
+  }
+}

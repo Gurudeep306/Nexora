@@ -47,7 +47,9 @@ def outer():
     def inner():
         y = 3                    # @room0
         print({=name})           # @start,found,search,error
-    inner()`,
+    inner()
+
+outer()`,
   },
   syntax: {
     blocks: [

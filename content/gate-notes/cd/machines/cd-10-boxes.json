@@ -1,0 +1,32 @@
+{
+  "kind": "compiler",
+  "view": "scope/boxes",
+  "title": "Search outwards from the use",
+  "hint": "Pick a name and a line, or a line alone for every name it can use.",
+  "data": {
+    "program": [
+      "int x = 1;",
+      "int y = 2;",
+      "void outer(n) {",
+      "  int x = 3;",
+      "  void inner() {",
+      "    int z = 4;",
+      "    print(x, y, z);",
+      "  }",
+      "  inner();",
+      "  print(x, n);",
+      "}",
+      "void main() {",
+      "  outer(5);",
+      "  print(x);",
+      "}"
+    ],
+    "at": [
+      "x at line 7",
+      "y at line 7",
+      "x at line 14",
+      "line 7",
+      "z at line 10"
+    ]
+  }
+}

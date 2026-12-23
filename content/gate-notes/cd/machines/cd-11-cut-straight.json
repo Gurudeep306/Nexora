@@ -1,0 +1,18 @@
+{
+ "kind": "compiler",
+ "view": "blocks/cut",
+ "title": "No jump at all",
+ "data": {
+  "tries": [
+   {
+    "name": "No jump",
+    "lines": [
+     "a = b + c",
+     "d = a * 2",
+     "e = d - b",
+     "print e"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/parse",
+  "title": "Shift, or reduce",
+  "hint": "The line shows the stack, then the rest of the input. A frame marks the handle.",
+  "data": {"rules": ["S → a S b | c"], "tries": ["a a c b b", "c", "a c", "a b"]}
+}

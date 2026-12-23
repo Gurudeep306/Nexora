@@ -48,7 +48,9 @@ static void run() {
         int y = 3;               // @room0
         System.out.print({=name}); // @start,found,error
     }
-}`,
+}
+// in main
+run();`,
   },
   syntax: {
     blocks: [

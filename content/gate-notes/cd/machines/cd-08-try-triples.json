@@ -1,0 +1,35 @@
+{
+ "kind": "compiler",
+ "view": "code/ask-triples",
+ "title": "Fill the triples",
+ "hint": "Later lines tell you what a gap must give.",
+ "data": {
+  "expr": "a[i] = b * -c + d",
+  "gaps": [
+   {
+    "row": 1,
+    "options": [
+     "* b (0)",
+     "* b c",
+     "- b (0)"
+    ]
+   },
+   {
+    "row": 3,
+    "options": [
+     "[]= a i",
+     "=[] a i",
+     "[]= a (2)"
+    ]
+   },
+   {
+    "row": 4,
+    "options": [
+     "= (3) (2)",
+     "= (2) (3)",
+     "= a (2)"
+    ]
+   }
+  ]
+ }
+}

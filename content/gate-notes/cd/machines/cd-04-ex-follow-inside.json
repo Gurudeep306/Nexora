@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "ll/follow",
+  "title": "The start symbol inside its own rule",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → a S b | c"
+        ]
+      }
+    ]
+  }
+}

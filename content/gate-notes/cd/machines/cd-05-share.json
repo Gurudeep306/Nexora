@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/share",
+  "title": "How did the parser come here?",
+  "hint": "Pick two items. Look at the symbol just before each dot.",
+  "data": {"rules": ["S → a A b | a B c | d A c", "A → x", "B → x"], "items": ["S → a • A b", "S → a • B c", "S → d • A c", "A → • x"]}
+}

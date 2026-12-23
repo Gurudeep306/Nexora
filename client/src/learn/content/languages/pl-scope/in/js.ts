@@ -43,7 +43,8 @@ function run() {
     const y = 3;                 // @room0
     console.log({=name});        // @start,found,error
   }
-}`,
+}
+run();`,
   },
   syntax: {
     blocks: [

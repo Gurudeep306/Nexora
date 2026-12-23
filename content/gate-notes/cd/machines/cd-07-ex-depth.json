@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "attributes/stack",
+  "title": "How deep is the type?",
+  "data": {
+    "scheme": [
+      "D → T L { L.type = T.type }",
+      "T → int { T.type = int }",
+      "L → id : L1 { L1.type = L.type; add(id.name, L.type) }",
+      "L → id { add(id.name, L.type) }"
+    ],
+    "show": "type",
+    "tries": [
+      "int a"
+    ]
+  }
+}

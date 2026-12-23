@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "scope/boxes",
+  "title": "A parameter hides a global",
+  "data": {
+    "program": [
+      "int n = 9;",
+      "void f(n) {",
+      "  void g() {",
+      "    print(n);",
+      "  }",
+      "  g();",
+      "}",
+      "void main() {",
+      "  f(4);",
+      "  print(n);",
+      "}"
+    ],
+    "at": [
+      "n at line 4",
+      "n at line 10"
+    ]
+  }
+}
