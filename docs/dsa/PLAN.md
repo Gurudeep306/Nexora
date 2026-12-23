@@ -245,7 +245,7 @@ lessons keep their old page id where the lesson still exists.
 | 33 | DP I | planned |
 | 34 | DP II | planned |
 | 35 | DP III | planned |
-| 36 | String algorithms | planned |
+| 36 | String algorithms | done (format 2: 7 lessons, cheatsheet, chapter test; 14 animations; 67 questions; 30 problems) |
 | 37 | Advanced data structures | planned |
 | 38 | Geometry | planned |
 | 39 | Interview playbook | planned |
