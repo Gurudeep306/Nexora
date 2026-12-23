@@ -110,8 +110,8 @@ function BreakIt({ id, b, lang, title, say, stdin }: { id: string; b: PackBreak;
   )
 }
 
-/** The program with every line a button: one is tapped, and after the run the wrong one is marked. */
-function Lines({ code: source, lang, label, tapped, wrong, missing, onTap }: { code: string; lang: PlLang; label: string; tapped: number | null; wrong: number[] | null; missing?: boolean; onTap: (line: number) => void }) {
+/** The program with every line a button: one is tapped, and once `wrong` is known it is marked. */
+export function Lines({ code: source, lang, label, tapped, wrong, missing, onTap }: { code: string; lang: PlLang; label: string; tapped: number | null; wrong: number[] | null; missing?: boolean; onTap: (line: number) => void }) {
   const code = source.trimEnd()
   const tokens = useTokens(code, lang)
   return (

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 const slips: PackSlips = {
   welcome: {
@@ -11,6 +13,7 @@ print(f"Welcome to{city}!")
 city = input()
 print("Welcome to city!")
 `,
+    loose: swap(solutions.welcome, ['{city}!', '{city} !']),
   },
   surname: {
     order: prog`
@@ -23,6 +26,7 @@ first = input()
 last = input()
 print(f"{last} , {first}")
 `,
+    tight: swap(solutions.surname, ['}, {', '},{']),
   },
   area: {
     sum: prog`

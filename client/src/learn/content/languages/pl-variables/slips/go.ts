@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 const slips: PackSlips = {
   apples: {
@@ -33,6 +35,7 @@ func main() {
 	fmt.Println(apples)
 }
 `,
+    'one-line': swap(solutions.apples, ['\tfmt.Println(apples)\n\tapples = ', '\tapples = ']),
   },
   rotate: {
     lost: prog`
@@ -68,6 +71,7 @@ func main() {
 	fmt.Println(a, b, c)
 }
 `,
+    ends: swap(solutions.rotate, ['\ta = b\n\tb = c\n', '\ta = c\n']),
   },
   'half-rupee': {
     half: prog`

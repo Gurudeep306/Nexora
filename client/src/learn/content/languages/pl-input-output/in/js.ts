@@ -6,10 +6,10 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-io-streams': prog`
-const fs = require("fs");   // @start
+const fs = require("fs");
 const text =   // @start
   fs.readFileSync(0, "utf8");   // @start
-const lines = text.split("\n");   // @start
+const lines = text.split("\n");   // @read
 const name = lines[0];   // @read
 console.log(   // @write
   ${BT}Hello, ${'$'}{name}!${BT});   // @write

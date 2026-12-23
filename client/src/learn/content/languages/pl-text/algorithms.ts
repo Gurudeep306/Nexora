@@ -18,6 +18,7 @@ export const codes: Algorithm = {
   inputs: [{ name: 'word', label: 'A short text', type: 'string', default: 'Cab 7' }],
   code: {},
   run: (inp, lang = 'python') => {
+    if (inp.word === '') throw new Error('Type a short text first.')
     const word = [...str(inp, 'word', 'Cab 7')]
     // The code beside the picture shows the same text, so nothing is cut or left out here.
     if (!/^[A-Za-z0-9 .,!?+-]{1,5}$/.test(word.join(''))) throw new Error('Type 1 to 5 plain characters: English letters, digits, spaces or simple signs.')

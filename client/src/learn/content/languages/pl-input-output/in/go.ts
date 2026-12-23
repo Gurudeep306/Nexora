@@ -6,8 +6,8 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-io-streams': prog`
-in := bufio.NewScanner(os.Stdin)   // @start
-in.Scan()   // @read
+in := bufio.NewScanner(os.Stdin)
+in.Scan()   // @start,read
 name := in.Text()   // @read
 fmt.Printf("Hello, %s!\n", name)   // @write
 `,
