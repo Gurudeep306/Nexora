@@ -8,11 +8,12 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
 | [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d` |
 | [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc` and `bd7de09b` |
+| [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8` |
 
 ## Where it stands (2026-12-23)
 
-**No stop has twelve yeses yet, so none can launch.** All ten stops that were read are in the
-second format now, with ten or eleven of twelve. **Line 11 is open for every stop, because of shared faults** ([01.md](01.md)): some pictures shrink until
+**No stop has twelve yeses yet, so none can launch.** All fifteen stops that were read are in the
+second format now, with nine to eleven of twelve. **Line 11 is open for every stop, because of shared faults** ([01.md](01.md)): some pictures shrink until
 their words can't be read (E10), and Enter in the code box takes a word from the list (E12, fixed, waiting to be merged). The Loops thread reports E1 to E9 as fixed on the
 launch branch; they get another look together with E10. Numbers in the tables are the lines of the quality bar, PLAN §9.
 
@@ -28,10 +29,15 @@ launch branch; they get another look together with E10. Numbers in the tables ar
 | `pl-conditions` (third look) | 1 to 10, 12 | 11 | |
 | `pl-if` (third look) | 1 to 10, 12 | 11 | |
 | `pl-patterns` (third look) | 1 to 10, 12 | 11 | |
+| `pl-memory` | 1, 3 to 6, 8 to 10, 12 | 2, 7, 11 | |
+| `pl-structs` | 1, 3 to 10, 12 | 2, 11 | |
+| `pl-debugging` | 1, 2, 4 to 10, 12 | 3, 11 | |
+| `pl-errors` | 1, 3 to 5, 7 to 10, 12 | 2, 6, 11 | |
+| `pl-files` | 1, 4 to 10, 12 | 2, 3, 11 | |
 
 ## What was done, and what was not
 
-This is the first look. What the later looks did is in [01.md](01.md), [03.md](03.md) and [04.md](04.md).
+This is the first look at the first ten stops. [07.md](07.md) says what was done for its five. What the later looks did is in [01.md](01.md), [03.md](03.md) and [04.md](04.md).
 
 Done:
 
