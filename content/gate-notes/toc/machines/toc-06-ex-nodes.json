@@ -1,0 +1,7 @@
+{
+  "kind": "grammar",
+  "view": "cnf-tree",
+  "title": "Seven variables, four leaves",
+  "hint": "Count the round nodes and the leaves.",
+  "n": 4
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "queue",
+  "title": "A queue checks w#w",
+  "hint": "The front of the queue is always the next letter to compare.",
+  "tries": ["aab#aab", "ab#ba"]
+}

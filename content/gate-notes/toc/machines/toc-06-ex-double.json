@@ -1,0 +1,37 @@
+{
+  "kind": "grammar",
+  "view": "tally",
+  "title": "One a pays for two b’s",
+  "hint": "i + i is 2i.",
+  "rules": [
+    "S → aSbb | ε"
+  ],
+  "tally": {
+    "columns": [
+      {
+        "sym": "a",
+        "name": "i"
+      },
+      {
+        "sym": "b",
+        "name": "j"
+      }
+    ],
+    "relation": {
+      "left": [
+        "a",
+        "a"
+      ],
+      "op": "=",
+      "right": [
+        "b"
+      ]
+    },
+    "uses": [
+      {
+        "rule": "S → aSbb",
+        "n": 2
+      }
+    ]
+  }
+}

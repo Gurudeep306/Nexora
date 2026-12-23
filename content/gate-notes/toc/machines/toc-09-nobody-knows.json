@@ -1,0 +1,6 @@
+{
+  "kind": "turing",
+  "show": "switch",
+  "title": "A language that depends on an open question",
+  "hint": "L is every string if P = NP, and empty if not."
+}

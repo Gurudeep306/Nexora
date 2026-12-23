@@ -751,6 +751,7 @@
           "reason": "Misses III; $L_1 - R = L_1 \\cap \\overline{R}$ is always context-free."
         }
       ],
+      "shortcut": "Start with II: a complement is never promised, so A and C are out. B and D differ only in III. $L_1 - R$ has a regular partner, so it is safe: B.\n\n- **Works when:** the regular language is the one taken away.\n- **Fails when:** it is the other way round. $R - L_1$ needs the complement of $L_1$, and then only I would be true: D.",
       "pitfalls": [
         "Thinking $L_1 - R$ needs closure under difference of CFLs; here $R$ is regular, so its complement is regular too."
       ],
@@ -1536,7 +1537,8 @@
           "reason": "Excludes $n = 0$, but $a$ (from $X \\to a$, $Y \\to \\epsilon$) is in the language."
         }
       ],
-      "verification": "Shortest strings: $a$ ($m=1,n=0$), $aa$, $aab$ ($m=2,n=1$). $ab$ cannot be derived, since $X$ consumes at least one $a$ and $Y$ needs one more $a$ for its $b$."
+      "verification": "Shortest strings: $a$ ($m=1,n=0$), $aa$, $aab$ ($m=2,n=1$). $ab$ cannot be derived, since $X$ consumes at least one $a$ and $Y$ needs one more $a$ for its $b$.",
+      "shortcut": "Make the shortest string: X gives `a`, Y gives ε. So $n = 0$ is allowed, and A and D are out. ε is not made, but B contains it. Mark C.\n\n- **Works when:** the options differ only in $>$ against $\\ge$.\n- **Fails when:** you test only `a`. Both B and C contain it. It takes ε to separate them."
     },
     "cse-2017-2-cs-17": {
       "approach": "R’s table can be folded into A’s table when each A entity is related to at most one B, that is, A is on the many side. Total participation of A means the merged foreign key column is never NULL.",
@@ -1898,6 +1900,7 @@
           }
         }
       ],
+      "shortcut": "Length first. $|w_1| = 2$ and $|w_2| \\ge 3$ means length at least 6: 7 states. The test “3rd symbol is a” only adds a place to fail: one dead state. $7 + 1 = 8$.\n\n- **Works when:** the length condition is “at least”, so it had no dead state of its own.\n- **Fails when:** the length is fixed. “Length exactly 6” already has a dead state among its 8, so the test adds nothing: still 8, not 9.",
       "animation": {
         "kind": "automaton",
         "title": "Minimal DFA (third symbol is a, at least 3 symbols after it)",
@@ -3149,7 +3152,8 @@
       "pitfalls": [
         "Forgetting to take the ε-closure of the start state $q_2$ (which reaches $q_0$)."
       ],
-      "verification": "Witness paths: $q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{a} q_1 \\xrightarrow{\\epsilon} q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{b} q_0 \\xrightarrow{a} q_1$, then $\\epsilon$-moves reach $q_2$ and $q_0$; no path ends in $q_3$ after the last $a$."
+      "verification": "Witness paths: $q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{a} q_1 \\xrightarrow{\\epsilon} q_2 \\xrightarrow{\\epsilon} q_0 \\xrightarrow{b} q_0 \\xrightarrow{a} q_1$, then $\\epsilon$-moves reach $q_2$ and $q_0$; no path ends in $q_3$ after the last $a$.",
+      "shortcut": "$q_0$ and $q_2$ lead to each other for free, so treat them as one state R. After $a$: $q_1$, R. After $ab$: $q_3$, R. After $aba$: $q_1$, R. That is $\\{q_0, q_1, q_2\\}$: C.\n\n- **Works when:** the ε-arrows go **both** ways.\n- **Fails when:** only one arrow is there. Without $q_2 \\to q_0$, nothing can be read on $a$ from $q_2$, and the answer would be $\\varnothing$."
     },
     "cse-2017-2-cs-40": {
       "approach": "Classify each language: unary non-regular languages are not CFLs; $L_2$ needs only one counter; $L_3$ needs two comparisons; $L_4$ is the classic DCFL.",
@@ -3201,6 +3205,7 @@
           "reason": "III and IV are exactly the true statements — correct."
         }
       ],
+      "shortcut": "I says “context-free but not regular” about **one letter**: impossible, so A and C are out. $a^nb^n$ is deterministic, so IV is true, and B leaves it out. Only D is left.\n\n- **Works when:** the language uses a single letter.\n- **Fails when:** there are two letters. For $a^nb^n$ “context-free but not regular” is exactly right.",
       "pitfalls": [
         "Believing $\\{a^p\\}$ is context-free: unary CFLs are always regular."
       ],
@@ -3267,7 +3272,8 @@
       "pitfalls": [
         "Confusing CFG emptiness (decidable) with CFG universality (undecidable)."
       ],
-      "verification": "Standard results: $E_{CFG}$ decidable, $ALL_{CFG}$ and $A_{TM}$ undecidable."
+      "verification": "Standard results: $E_{CFG}$ decidable, $ALL_{CFG}$ and $A_{TM}$ undecidable.",
+      "shortcut": "Two looks are enough. IV is a Turing machine: undecidable, so B falls. II is emptiness of a CFG: decidable, so C falls. I is a regex: decidable, so A falls. D.\n\n- **Works when:** M is any Turing machine.\n- **Fails when:** M is promised to halt on every input. Then $w \\in L(M)$ is decided by running M, and only III would be left."
     },
     "cse-2017-2-cs-42": {
       "approach": "Concept tested: **T flip-flop design of a saturating counter**. $T = Q \\oplus Q^+$: write the change of each bit in each row, then read $T_1$ and $T_0$ as functions of $Q_1Q_0$.",

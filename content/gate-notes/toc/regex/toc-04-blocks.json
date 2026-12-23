@@ -1,0 +1,10 @@
+{
+  "title": "Count by the last block",
+  "kind": "blocks",
+  "blocks": [
+    "0",
+    "10"
+  ],
+  "length": 6,
+  "hint": "Solid ends with the first block, outlined with the second. Try 0 and 00 to see the rule fail."
+}

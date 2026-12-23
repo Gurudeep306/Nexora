@@ -919,6 +919,7 @@
           "reason": "Suffix closure of a regular language is regular."
         }
       ],
+      "shortcut": "Look for the option that uses **the same** string twice. In B, $w$ comes back as $w^R$. In A, $x$ and $y$ are chosen separately, so nothing must match. C and D only cut something off. So **B**.\n\n- **Works when:** the alphabet has two symbols and $L$ can be infinite.\n- **Fails when:** the alphabet is only $\\{a\\}$. Then $ww^R$ just doubles a length, and the result is regular for every regular $L$.",
       "pitfalls": [
         "Confusing $L\\cdot L^R$ (independent $x$, $y$) with $\\{ww^R\\}$ (same $w$ mirrored)."
       ],
@@ -1363,6 +1364,7 @@
           "reason": "Every string of length $\\ge 24$ can be pumped with $y = a^3$ or $y = b^{12}$."
         }
       ],
+      "shortcut": "If $p$ works, every larger number works too. So a single answer must be the largest option: **D**, 24. Check: the b’s need $\\max(11, 12) = 12$, and $24 \\ge 12$.\n\n- **Works when:** the question asks which one **can** be a pumping length.\n- **Fails when:** it asks for the **minimum** pumping length. That is 12, not the largest option.",
       "pitfalls": [
         "Picking the smallest number that works for the a-part (3) and forgetting that b^10 must also be pumpable when p ≤ 10."
       ],
@@ -2231,7 +2233,7 @@
         {
           "option": "B",
           "correct": false,
-          "reason": "The a^n b^n block sits inside the w … w^R nesting, so a single stack handles it."
+          "reason": "The $a^nb^n$ block sits inside the $w \\ldots w^R$ nesting, so a single stack handles it."
         },
         {
           "option": "C",
@@ -2244,10 +2246,11 @@
           "reason": "A finite union of the CFLs $\\{a^n b^n\\}$, $\\{a^n b^{3n}\\}$, $\\{a^n b^{5n}\\}$ is a CFL."
         }
       ],
+      "shortcut": "Write each pair as brackets. A is `( )`, B is `( [ ] )`, and D is a choice of three single pairs. C is `( [ ) ]`: it crosses, so C is the answer.\n\n- **Works when:** $w$ uses two letters, so its order matters.\n- **Fails when:** $w$ uses one letter. With $w \\in a^*$, C becomes $a^{2k+n}b^n$, which is context-free although the picture crosses.",
       "pitfalls": [
         "Assuming D is not context-free because of the \"set of choices\" for i; a finite union keeps it context-free."
       ],
-      "verification": "Nesting test: B is properly nested (w ( a^n b^n ) w^R); C interleaves w | a^n | w^R | b^n."
+      "verification": "Nesting test: B is properly nested ($w$ outside, $a^nb^n$ inside, $w^R$ to close); C interleaves $w$, $a^n$, $w^R$, $b^n$."
     },
     "cse-2019-cs-32": {
       "approach": "Project F onto each schema and test BCNF; then check that every FD is covered by one schema and that the common attribute is a key of one side.",
@@ -2365,7 +2368,7 @@
       "verification": "$2^{18} = 262144 = 256 \\times 1024$."
     },
     "cse-2019-cs-34": {
-      "approach": "Anything describable by a finite string (programs, Turing machines) is countable. The power set of the countable set {0,1}* is uncountable, and removing a countable subset from it leaves it uncountable.",
+      "approach": "Anything describable by a finite string (programs, Turing machines) is countable. The power set of the countable set $\\{0,1\\}^*$ is uncountable, and removing a countable subset from it leaves it uncountable.",
       "concepts": [
         "Countable vs uncountable sets",
         "Cantor diagonalisation"
@@ -2416,7 +2419,8 @@
       "pitfalls": [
         "Thinking \"non-regular\" is a small class — it is almost all languages."
       ],
-      "verification": "If S4 were countable, S3 = S4 ∪ (regular languages) would be a union of two countable sets and hence countable — a contradiction."
+      "verification": "If S4 were countable, S3 = S4 ∪ (regular languages) would be a union of two countable sets and hence countable — a contradiction.",
+      "shortcut": "**Subtract.** S3 is all languages: uncountable. S4 is S3 minus the regular languages, a countable set, so S4 stays uncountable. In S1 and S2 each member has a machine or a text: countable. So B.\n\n- **Works when:** what is taken away has one finite description per member.\n- **Fails when:** the starting set is countable. “Context-free languages that are not regular” also says “non-regular”, and is countable."
     },
     "cse-2019-cs-35": {
       "approach": "Concept tested: **reading a number-theory sentence and checking it on different domains**. φ says: every 'prime' x (all its divisors are x or 1) has a larger 'prime' w: there is no largest prime.",
@@ -3042,6 +3046,7 @@
         "number": 120,
         "matchesKey": true
       },
+      "shortcut": "One state for each bijection you can reach. Every bijection is itself a symbol, so all $5! = 120$ are reached. Each is brought back to $id$ only by its own inverse, so no two are the same state.\n\n- **Works when:** every symbol can be undone, so there is no dead state.\n- **Fails when:** $\\Sigma$ holds **all functions**. One that is not a bijection can never be undone, and all of those share one dead state: 121.",
       "pitfalls": [
         "Adding a dead state — it would never be reached, because any product can be brought back to $id$."
       ],

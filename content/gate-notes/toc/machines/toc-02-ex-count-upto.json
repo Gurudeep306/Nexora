@@ -1,0 +1,20 @@
+{
+ "title": "Every length up to 4",
+ "hint": "Add the accepted total of each length, starting with length 0.",
+ "tabs": [
+  "count",
+  "run"
+ ],
+ "length": 4,
+ "tries": [
+  "0101"
+ ],
+ "family": {
+  "kind": "avoids",
+  "w": "00",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

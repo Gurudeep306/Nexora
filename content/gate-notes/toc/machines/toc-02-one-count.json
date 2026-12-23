@@ -1,0 +1,26 @@
+{
+ "title": "Two conditions on one symbol",
+ "hint": "One count needs one ring, not a grid.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "aab",
+  "aaaaaa",
+  "aba",
+  "aaaa"
+ ],
+ "family": {
+  "kind": "one-count",
+  "of": "a",
+  "m": 2,
+  "n": 3,
+  "when": "either",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

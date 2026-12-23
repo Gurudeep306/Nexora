@@ -1,0 +1,12 @@
+{
+ "kind": "matching",
+ "figure": "pump",
+ "title": "The pumping game",
+ "hint": "v and y are the two pieces that repeat. Everything else stays as it is.",
+ "languages": [
+  "abc",
+  "ab",
+  "cross",
+  "copy"
+ ]
+}

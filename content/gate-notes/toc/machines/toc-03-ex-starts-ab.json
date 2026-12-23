@@ -1,0 +1,61 @@
+{
+ "kind": "tree",
+ "title": "No guess, one run",
+ "hint": "A string that starts badly is stuck at once.",
+ "tries": [
+  "abb",
+  "ba",
+  "aab",
+  "ab"
+ ],
+ "machines": [
+  {
+   "name": "Starts with ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "s",
+    "accept": [
+     "u"
+    ],
+    "states": [
+     {
+      "id": "s",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "t",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "u",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "s": {
+      "a": "t"
+     },
+     "t": {
+      "b": "u"
+     },
+     "u": {
+      "a": "u",
+      "b": "u"
+     }
+    }
+   }
+  }
+ ]
+}

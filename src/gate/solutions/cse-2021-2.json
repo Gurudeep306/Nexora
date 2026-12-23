@@ -1177,7 +1177,8 @@
           "reason": "E.g. $L = \\{0\\}$ (3 states) gives $L\\cdot L = \\{00\\}$, which needs 4 states."
         }
       ],
-      "verification": "Myhill–Nerode: $x \\equiv_L y \\iff x \\equiv_{\\overline L} y$, so the index is the same."
+      "verification": "Myhill–Nerode: $x \\equiv_L y \\iff x \\equiv_{\\overline L} y$, so the index is the same.",
+      "shortcut": "Test two tiny languages. $L = \\varnothing$ has $k = 1$, but $L \\cup \\{01\\}$ needs 4: B is out. $L = \\{01\\}$ has $k = 4$, but A gives 1 and D gives 6. C is left.\n\n- **Works when:** the claim says *must necessarily*.\n- **Fails when:** you test only one language. $\\varnothing$ alone leaves A, C and D standing."
     },
     "cse-2021-2-cs-10": {
       "approach": "`arr[1]` decays to a pointer to `arr[1][0]`; adding 9 moves 9 `int`s along the row-major layout, i.e. to flat index $5 + 9 = 14$, which is `arr[2][4]`.",
@@ -1438,6 +1439,7 @@
           "reason": "CFL: equals $L_2$."
         }
       ],
+      "shortcut": "Simplify before you use the table. B is $L_1 \\cap L_2$ by De Morgan. C is $\\Sigma^*$. D is just $L_2$. Only A keeps a bar over $L_2$: B, C, D.\n\n- **Works when:** the bars over the context-free language cancel or disappear.\n- **Fails when:** one stays. In $\\overline{L_1} \\cup \\overline{L_2}$ take $L_1 = \\Sigma^*$: $\\overline{L_2}$ is left, and that is not promised.",
       "verification": "Each of (B), (C), (D) reduces to a set known to be context-free for every choice of $L_1, L_2$."
     },
     "cse-2021-2-cs-13": {
@@ -1853,6 +1855,7 @@
         "number": 256,
         "matchesKey": true
       },
+      "shortcut": "Follow any three arrows: you are always in the accepting state, and it loops on 0 and 1. So every string of length 3 or more is accepted: $2^8 = 256$. No counting.\n\n- **Works when:** **all** paths of some length $k \\le 8$ have reached an accepting state that never lets go.\n- **Fails when:** even one path is somewhere else after $k$ symbols. Then count the strings that escape and subtract them from $2^8$.",
       "animation": {
         "kind": "automaton",
         "states": [
@@ -2527,7 +2530,7 @@
           "reason": "Both equations are wrong: 00011100111100011."
         }
       ],
-      "shortcut": "'First 1 of a run' = 'a 1 whose previous bit is 0'. So remember the previous bit ($t = b$) and output previous AND present ($y = sb$). This is also the overlapping 11 detector.",
+      "shortcut": "The first 1 of a run is a 1 with a 0 before it. So remember the last bit, $t = b$, and write 1 only when it and this bit are both 1, $y = sb$: B.\n\n- **Works when:** the output depends on bits already **read**.\n- **Fails when:** the **last** 1 of a run is to be replaced. The machine must write before it sees the next bit, so no Mealy machine can do it.",
       "pitfalls": [
         "Choosing $t = s + b$ ('a 1 has been seen'): that is the 2's complementer's memory, not the previous bit.",
         "Using $\\bar b$ in the output: the output must be 0 whenever the input is 0."
@@ -3094,10 +3097,11 @@
           "reason": "Both statements are true, so \"neither\" is wrong."
         }
       ],
+      "shortcut": "$S_2$ is a known fact. For $S_1$ count: an infinite set has uncountably many subsets, but there are only countably many Turing machines. So some subset is undecidable. Both are true: **C**.\n\n- **Works when:** the language is infinite and the claim only needs **some** subset.\n- **Fails when:** the word “infinite” is missing. “Every regular language contains an undecidable subset” is false: all subsets of a finite language are finite.",
       "pitfalls": [
         "Thinking a subset of a regular language must be regular (or at least decidable) — subsets inherit nothing."
       ],
-      "verification": "Concrete witness for S1: for $L = 0^*$, the set ${0^n mid \text{TM } M_n \text{ halts on } epsilon}$ is an undecidable subset."
+      "verification": "Concrete witness for S1: for $L = 0^*$, the set $\\{0^n \\mid \\text{TM } M_n \\text{ halts on } \\varepsilon\\}$ is an undecidable subset."
     },
     "cse-2021-2-cs-37": {
       "approach": "$s(P,Q)$ is the dot product, so the set consists of mutually orthogonal non-zero vectors. Such vectors are linearly independent, and $\\mathbb{R}^{10}$ has at most 10 independent vectors; the standard basis attains 10.",
@@ -3394,7 +3398,7 @@
         {
           "option": "A",
           "correct": false,
-          "reason": "w x w^R x^R requires crossing matches (w with w^R and x with x^R interleaved); its intersection with 0⁺1⁺0⁺1⁺ is {0^i1^j0^i1^j}, not context-free."
+          "reason": "$wxw^Rx^R$ requires crossing matches ($w$ with $w^R$ and $x$ with $x^R$ interleaved); its intersection with $0^+1^+0^+1^+$ is $\\{0^i1^j0^i1^j\\}$, not context-free."
         },
         {
           "option": "B",
@@ -3409,13 +3413,14 @@
         {
           "option": "D",
           "correct": true,
-          "reason": "Equals the even palindromes (wx)(wx)^R — context-free."
+          "reason": "Equals the even palindromes $(wx)(wx)^R$ — context-free."
         }
       ],
+      "shortcut": "Try $w = \\varepsilon$ first. C then gives every $x$, so C is all strings. D is $(wx)(wx)^R$, one even palindrome. B is two palindromes side by side. Only A must cross: B, C, D.\n\n- **Works when:** $w$ may be empty.\n- **Fails when:** $w$ must be non-empty. Then C asks for equal first and last symbols, and `01` is no longer in it.",
       "pitfalls": [
-        "Calling C non-CFL because it \"looks like\" ww^R with junk in the middle — the free x absorbs everything."
+        "Calling C non-CFL because it \"looks like\" $ww^R$ with junk in the middle — the free $x$ absorbs everything."
       ],
-      "verification": "For A, the string 0^n1^n0^n1^n is in A (w = 0^n, x = 1^n: w^R = 0^n, x^R = 1^n); any pump of length ≤ n changes at most two adjacent blocks, breaking membership."
+      "verification": "For A, the string $0^n1^n0^n1^n$ is in A ($w = 0^n$, $x = 1^n$, so $w^R = 0^n$ and $x^R = 1^n$); any pump of length at most $n$ changes at most two adjacent blocks, breaking membership."
     },
     "cse-2021-2-cs-42": {
       "approach": "Separate what is shared from what is private: `x` is shared by the two threads of one process but not across processes; `y` is a local variable, private to each thread call.",
@@ -4014,14 +4019,15 @@
         {
           "option": "C",
           "correct": true,
-          "reason": "Equivalent to A by the identity (a*b*)* = (a + b)*."
+          "reason": "Equivalent to A by the identity (a\\*b\\*)\\* = (a + b)\\*."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Generates 11100 (= 28), which is not a multiple of 3; after \"11\" the DFA is back at state 0, so (1+00)* and the closing 00 are wrong there."
+          "reason": "Generates 11100 (= 28), which is not a multiple of 3; after \"11\" the DFA is back at state 0, so (1+00)\\* and the closing 00 are wrong there."
         }
       ],
+      "shortcut": "A star may use one block alone, so every block must be a multiple of 3 by itself. In D the block $11(1+00)^*00$ makes `11100`, which is 28. So D is out. The blocks of A, B and C pass, and each has `11` and `1001`.\n\n- **Works when:** the option is one big star and you look for a wrong number in it.\n- **Fails when:** you take it as a proof. All blocks of $(0+11)^*$ are multiples of 3, but it cannot make `1001`, which is 9.",
       "pitfalls": [
         "Reading \"11\" in D as a path to state 2 — \"11\" returns to state 0."
       ],

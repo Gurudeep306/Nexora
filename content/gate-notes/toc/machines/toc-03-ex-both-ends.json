@@ -1,0 +1,76 @@
+{
+ "kind": "sets",
+ "title": "A first check, then a guess",
+ "hint": "A first b empties the set for good.",
+ "tries": [
+  "aab",
+  "abab",
+  "bab",
+  "ab"
+ ],
+ "machines": [
+  {
+   "name": "Both ends",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "s",
+    "accept": [
+     "r"
+    ],
+    "states": [
+     {
+      "id": "s",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "p",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       0,
+       1.3
+      ]
+     },
+     {
+      "id": "r",
+      "at": [
+       1.3,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "s": {
+      "a": [
+       "p",
+       "q"
+      ]
+     },
+     "p": {
+      "a": [
+       "p",
+       "q"
+      ],
+      "b": "p"
+     },
+     "q": {
+      "a": "r",
+      "b": "r"
+     },
+     "r": {}
+    }
+   }
+  }
+ ]
+}

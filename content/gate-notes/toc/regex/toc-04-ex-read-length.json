@@ -1,0 +1,21 @@
+{
+  "title": "Even length, then one a",
+  "kind": "expression",
+  "expr": "((a+b)(a+b))*a",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "a",
+    "aba",
+    "bba",
+    "ababa"
+  ],
+  "tries": [
+    "bba",
+    "ba",
+    "abb"
+  ],
+  "means": "The star writes two symbols in each round, so its length is even. The last a makes it odd."
+}

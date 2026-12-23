@@ -1,0 +1,61 @@
+{
+ "title": "A double ring nobody reaches",
+ "hint": "Look for an arrow that enters C from another state.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "0110",
+  "111"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "A",
+  "accept": [
+   "C"
+  ],
+  "states": [
+   {
+    "id": "A",
+    "at": [
+     0,
+     0
+    ],
+    "means": "the string is empty or ends in 0"
+   },
+   {
+    "id": "B",
+    "at": [
+     1.4,
+     0
+    ],
+    "means": "it ends in 1"
+   },
+   {
+    "id": "C",
+    "at": [
+     2.8,
+     0
+    ],
+    "means": "no string ends here"
+   }
+  ],
+  "delta": {
+   "A": {
+    "0": "A",
+    "1": "B"
+   },
+   "B": {
+    "0": "A",
+    "1": "B"
+   },
+   "C": {
+    "0": "B",
+    "1": "C"
+   }
+  }
+ }
+}

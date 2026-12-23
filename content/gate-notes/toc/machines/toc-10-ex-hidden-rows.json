@@ -1,0 +1,42 @@
+{
+  "kind": "decide",
+  "title": "Translate, then look it up",
+  "scene": "sheet",
+  "cols": [
+    "It asks",
+    "Decidable?"
+  ],
+  "rows": [
+    {
+      "name": "(a) Is L̅ empty?",
+      "cells": [
+        "Is it Σ*?",
+        "-no"
+      ],
+      "title": "Nothing outside means everything inside",
+      "text": "The complement is empty exactly when G generates every string."
+    },
+    {
+      "name": "(b) Is L ∪ Lᴿ empty?",
+      "cells": [
+        "Is it ∅?",
+        "+yes"
+      ],
+      "title": "A union is empty when both parts are",
+      "text": "Reversing changes the strings, not their number. So both parts are empty together."
+    },
+    {
+      "name": "(c) Is a string missing?",
+      "cells": [
+        "Is it not Σ*?",
+        "-no"
+      ],
+      "title": "The opposite of (a)",
+      "text": "Swapping yes and no does not make a problem easier to decide."
+    }
+  ],
+  "start": {
+    "title": "Three questions about L = L(G)",
+    "text": "None of them uses the words of the table."
+  }
+}

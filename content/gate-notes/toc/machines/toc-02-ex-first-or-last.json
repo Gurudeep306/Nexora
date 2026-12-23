@@ -1,0 +1,143 @@
+{
+ "title": "Starts with a or ends with a",
+ "hint": "A first a has already won.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "abb",
+  "bba",
+  "bab"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "ε",
+  "accept": [
+   "ok",
+   "ba"
+  ],
+  "states": [
+   {
+    "id": "ε",
+    "at": [
+     0,
+     0.7
+    ],
+    "means": "nothing read"
+   },
+   {
+    "id": "ok",
+    "label": "a…",
+    "at": [
+     1.5,
+     0
+    ],
+    "means": "starts with a, final"
+   },
+   {
+    "id": "bb",
+    "label": "b…b",
+    "at": [
+     1.5,
+     1.4
+    ],
+    "means": "starts with b and ends in b"
+   },
+   {
+    "id": "ba",
+    "label": "b…a",
+    "at": [
+     3,
+     1.4
+    ],
+    "means": "starts with b and ends in a"
+   }
+  ],
+  "delta": {
+   "ε": {
+    "a": "ok",
+    "b": "bb"
+   },
+   "ok": {
+    "a": "ok",
+    "b": "ok"
+   },
+   "bb": {
+    "a": "ba",
+    "b": "bb"
+   },
+   "ba": {
+    "a": "ba",
+    "b": "bb"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "A first a wins at once",
+   "text": "The “or” is already true, so nothing after it matters.",
+   "states": [
+    "ε",
+    "ok"
+   ],
+   "arcs": [
+    [
+     "ε",
+     "a"
+    ],
+    [
+     "ok",
+     "a"
+    ],
+    [
+     "ok",
+     "b"
+    ]
+   ],
+   "accept": [
+    "ok"
+   ]
+  },
+  {
+   "title": "A first b needs the end",
+   "text": "Now the string must end with a. Follow only the latest symbol.",
+   "states": [
+    "bb",
+    "ba"
+   ],
+   "arcs": [
+    [
+     "ε",
+     "b"
+    ],
+    [
+     "bb",
+     "a"
+    ],
+    [
+     "bb",
+     "b"
+    ],
+    [
+     "ba",
+     "a"
+    ],
+    [
+     "ba",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Accept b…a too",
+   "text": "No dead state: a later a always repairs the string. Total: 4.",
+   "accept": [
+    "ba"
+   ]
+  }
+ ]
+}

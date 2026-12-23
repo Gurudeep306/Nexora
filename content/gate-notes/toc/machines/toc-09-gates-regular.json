@@ -1,0 +1,7 @@
+{
+  "kind": "turing",
+  "show": "gates",
+  "title": "A variable at the right end only",
+  "hint": "A last rule with no variable is fine too.",
+  "tries": ["S -> aS | bA, A -> b", "S -> aS | Sb | a"]
+}

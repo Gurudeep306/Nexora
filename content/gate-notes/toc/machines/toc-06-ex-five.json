@@ -1,0 +1,7 @@
+{
+  "kind": "grammar",
+  "view": "cnf-tree",
+  "title": "Four splits, five leaves",
+  "hint": "Change the shape: the numbers stay.",
+  "n": 5
+}
