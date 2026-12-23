@@ -1,0 +1,449 @@
+import type { Page } from '../../../types'
+
+export const kmp: Page = {
+  id: 'kmp',
+  title: 'KMP: find a word without re-reading',
+  summary: 'The naive search forgets what it read. The prefix function remembers it, so every text letter is read once.',
+  minutes: 18,
+  blocks: [
+    {
+      t: 'md',
+      md: 'Search a long chat for the word "aaab". The simple way puts the word under each position and compares letter by letter. On a text like "aaaa…ab", every try reads 4 letters and fails at the last one. Watch how much work it repeats.',
+    },
+    {
+      t: 'viz',
+      algo: 'sal-naive',
+      caption: 'Each shift starts again from the pattern’s first letter. Count how often the same text letters are read.',
+      ask: [{ at: 'mismatch', q: 'sal-q-naive-waste' }],
+    },
+    {
+      t: 'md',
+      md: `
+A **border** is a piece that is both a prefix and a suffix: "abcab" has the border "ab".
+
+Suppose 5 letters "abcab" matched and the 6th failed. The text we just read ends in "ab", and the pattern starts with "ab". So slide the pattern until its prefix "ab" sits under that "ab", and carry on. No text letter is read again.
+
+For this we need π[i]: the longest border of the pattern’s first i + 1 letters.
+`,
+    },
+    {
+      t: 'viz',
+      algo: 'sal-prefix',
+      caption: 'π is built from left to right. On a mismatch, j falls to a shorter border that is already known.',
+      ask: [{ at: 'fall', nth: 2, q: 'sal-q-pi-next' }],
+    },
+    {
+      t: 'viz',
+      algo: 'sal-kmp',
+      caption: 'The search uses π the same way: the text pointer i never moves back.',
+      ask: [{ at: 'fall', q: 'sal-q-kmp-slide' }],
+    },
+    {
+      t: 'idea',
+      md: 'On a mismatch, **slide the pattern to its longest border** instead of starting over.',
+      points: ['π[i] = longest border of P[0..i]', 'Fall with j = π[j − 1]', 'At most 2n comparisons: O(n + m)'],
+    },
+    {
+      t: 'code',
+      title: 'Prefix function and KMP search',
+      code: {
+        cpp: `vector<int> prefixFunction(const string& s) {
+    int n = s.size();
+    vector<int> pi(n, 0);
+    for (int i = 1; i < n; i++) {
+        int j = pi[i - 1];
+        while (j > 0 && s[i] != s[j]) j = pi[j - 1];  // next shorter border
+        if (s[i] == s[j]) j++;
+        pi[i] = j;
+    }
+    return pi;
+}
+
+vector<int> findAll(const string& text, const string& pat) {
+    vector<int> pi = prefixFunction(pat), starts;
+    int m = pat.size(), j = 0;
+    for (int i = 0; i < (int)text.size(); i++) {
+        while (j > 0 && text[i] != pat[j]) j = pi[j - 1];
+        if (text[i] == pat[j]) j++;
+        if (j == m) {                    // a match ends at i
+            starts.push_back(i - m + 1);
+            j = pi[j - 1];               // keep overlapping matches
+        }
+    }
+    return starts;
+}`,
+        java: `static int[] prefixFunction(String s) {
+    int n = s.length();
+    int[] pi = new int[n];
+    for (int i = 1; i < n; i++) {
+        int j = pi[i - 1];
+        while (j > 0 && s.charAt(i) != s.charAt(j)) j = pi[j - 1];  // next shorter border
+        if (s.charAt(i) == s.charAt(j)) j++;
+        pi[i] = j;
+    }
+    return pi;
+}
+
+static List<Integer> findAll(String text, String pat) {
+    int[] pi = prefixFunction(pat);
+    List<Integer> starts = new ArrayList<>();
+    int m = pat.length(), j = 0;
+    for (int i = 0; i < text.length(); i++) {
+        while (j > 0 && text.charAt(i) != pat.charAt(j)) j = pi[j - 1];
+        if (text.charAt(i) == pat.charAt(j)) j++;
+        if (j == m) {                    // a match ends at i
+            starts.add(i - m + 1);
+            j = pi[j - 1];               // keep overlapping matches
+        }
+    }
+    return starts;
+}`,
+        python: `def prefix_function(s):
+    pi = [0] * len(s)
+    for i in range(1, len(s)):
+        j = pi[i - 1]
+        while j > 0 and s[i] != s[j]:
+            j = pi[j - 1]              # next shorter border
+        if s[i] == s[j]:
+            j += 1
+        pi[i] = j
+    return pi
+
+def find_all(text, pat):
+    pi, m, j, starts = prefix_function(pat), len(pat), 0, []
+    for i, c in enumerate(text):
+        while j > 0 and c != pat[j]:
+            j = pi[j - 1]
+        if c == pat[j]:
+            j += 1
+        if j == m:                     # a match ends at i
+            starts.append(i - m + 1)
+            j = pi[j - 1]              # keep overlapping matches
+    return starts`,
+        js: `function prefixFunction(s) {
+  const pi = new Array(s.length).fill(0);
+  for (let i = 1; i < s.length; i++) {
+    let j = pi[i - 1];
+    while (j > 0 && s[i] !== s[j]) j = pi[j - 1];  // next shorter border
+    if (s[i] === s[j]) j++;
+    pi[i] = j;
+  }
+  return pi;
+}
+
+function findAll(text, pat) {
+  const pi = prefixFunction(pat), starts = [], m = pat.length;
+  let j = 0;
+  for (let i = 0; i < text.length; i++) {
+    while (j > 0 && text[i] !== pat[j]) j = pi[j - 1];
+    if (text[i] === pat[j]) j++;
+    if (j === m) {                   // a match ends at i
+      starts.push(i - m + 1);
+      j = pi[j - 1];                 // keep overlapping matches
+    }
+  }
+  return starts;
+}`,
+        c: `void prefix_function(const char *s, int n, int *pi) {
+    pi[0] = 0;
+    for (int i = 1; i < n; i++) {
+        int j = pi[i - 1];
+        while (j > 0 && s[i] != s[j]) j = pi[j - 1];  /* next shorter border */
+        if (s[i] == s[j]) j++;
+        pi[i] = j;
+    }
+}
+
+/* Writes the start of every match into starts; returns how many. */
+int find_all(const char *text, int n, const char *pat, int m, int *pi, int *starts) {
+    prefix_function(pat, m, pi);
+    int j = 0, k = 0;
+    for (int i = 0; i < n; i++) {
+        while (j > 0 && text[i] != pat[j]) j = pi[j - 1];
+        if (text[i] == pat[j]) j++;
+        if (j == m) {                    /* a match ends at i */
+            starts[k++] = i - m + 1;
+            j = pi[j - 1];               /* keep overlapping matches */
+        }
+    }
+    return k;
+}`,
+      },
+    },
+    {
+      t: 'callout',
+      kind: 'pitfall',
+      title: 'After a full match',
+      md: 'Set `j = π[m − 1]`, not 0. Resetting to 0 misses overlapping matches: "aa" occurs twice in "aaa".',
+    },
+    { t: 'check', title: 'Check yourself', ids: ['sal-q-pi-array', 'sal-q-kmp-bound', 'sal-q-kmp-fill', 'sal-q-kmp-reset'] },
+    {
+      t: 'deeper',
+      title: 'Why the fall finds the next border, and why it is linear',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+**The next border.** Let j be a border length of s[0..i−1]. Any shorter border of s[0..i−1] is also a border of the piece s[0..j−1] (it is a prefix of it, and a suffix of it because both end where s[0..i−1] ends). So the borders of s[0..i−1], longest first, are j, π[j−1], π[π[j−1]−1], … The loop tries them in this order and stops at the first that s[i] can extend: the longest border of s[0..i].
+
+**The cost.** j goes up by at most 1 per letter, so it rises at most n times. Each pass of the while loop lowers j by at least 1, and j never drops below 0. So all falls together cost at most n, and the prefix function is O(n). The search is the same argument on the text: O(n + m) with at most 2n comparisons.
+`,
+        },
+        {
+          t: 'md',
+          md: `
+**One function for both.** π of the string P + "#" + T finds the pattern too: wherever π equals m, a match ends there. The "#" (a letter in neither string) stops any border from being longer than P. This is how many solutions avoid writing the search loop at all.
+
+**Memory.** The search needs only π of the pattern, O(m), and reads the text as a stream. A text of 10⁹ letters arriving over a network can be searched without storing it.
+`,
+        },
+      ],
+    },
+  ],
+}
+
+export const bordersPeriods: Page = {
+  id: 'borders-periods',
+  title: 'Borders and periods',
+  summary: 'Every border of a string, its smallest repeating unit, and the classic tricks built on π.',
+  minutes: 14,
+  blocks: [
+    {
+      t: 'md',
+      md: '"abcabcab" is built by repeating a short piece. Which piece, and how short can it be? You do not need to try every length. One look at π answers it, because every border hides a repeat.',
+    },
+    {
+      t: 'viz',
+      algo: 'sal-borders',
+      caption: 'Walking π from the end lists every border, longest first. Each border b gives the period n − b.',
+      ask: [{ at: 'next', q: 'sal-q-border-chain' }],
+    },
+    {
+      t: 'md',
+      md: `
+**A border of length b means the string repeats with period n − b.** Slide the string right by n − b letters: the prefix of length b lands exactly on the suffix of length b, and they are equal.
+
+So the smallest period is n − π[n − 1]. For "abcabcab": π[7] = 5, so the period is 3 ("abc").
+
+If that period divides n, the string is an exact power: "abababab" is "ab" four times. If not, its highest power is 1.
+`,
+    },
+    {
+      t: 'idea',
+      md: '**Smallest period = n − π[n − 1].** Walk π[b − 1] from there to list every border.',
+      points: ['A border of a border is a border', 'Each border b gives period n − b', 'Period divides n: the string is a power'],
+    },
+    {
+      t: 'code',
+      title: 'All borders and the smallest period',
+      code: {
+        cpp: `// Uses prefixFunction from the KMP lesson.
+vector<int> allBorders(const string& s) {
+    vector<int> pi = prefixFunction(s), out;
+    for (int b = pi[s.size() - 1]; b > 0; b = pi[b - 1]) out.push_back(b);
+    return out;                        // longest first
+}
+
+int highestPower(const string& s) {
+    int n = s.size(), p = n - prefixFunction(s)[n - 1];  // smallest period
+    return n % p == 0 ? n / p : 1;
+}`,
+        java: `// Uses prefixFunction from the KMP lesson.
+static List<Integer> allBorders(String s) {
+    int[] pi = prefixFunction(s);
+    List<Integer> out = new ArrayList<>();
+    for (int b = pi[s.length() - 1]; b > 0; b = pi[b - 1]) out.add(b);
+    return out;                        // longest first
+}
+
+static int highestPower(String s) {
+    int n = s.length(), p = n - prefixFunction(s)[n - 1];  // smallest period
+    return n % p == 0 ? n / p : 1;
+}`,
+        python: `# Uses prefix_function from the KMP lesson.
+def all_borders(s):
+    pi, out = prefix_function(s), []
+    b = pi[-1]
+    while b > 0:
+        out.append(b)
+        b = pi[b - 1]
+    return out                         # longest first
+
+def highest_power(s):
+    n = len(s)
+    p = n - prefix_function(s)[-1]     # smallest period
+    return n // p if n % p == 0 else 1`,
+        js: `// Uses prefixFunction from the KMP lesson.
+function allBorders(s) {
+  const pi = prefixFunction(s), out = [];
+  for (let b = pi[s.length - 1]; b > 0; b = pi[b - 1]) out.push(b);
+  return out;                        // longest first
+}
+
+function highestPower(s) {
+  const n = s.length, p = n - prefixFunction(s)[n - 1];  // smallest period
+  return n % p === 0 ? n / p : 1;
+}`,
+        c: `/* Uses prefix_function from the KMP lesson; pi has room for n values. */
+int all_borders(const char *s, int n, int *pi, int *out) {
+    prefix_function(s, n, pi);
+    int k = 0;
+    for (int b = pi[n - 1]; b > 0; b = pi[b - 1]) out[k++] = b;
+    return k;                          /* longest first */
+}
+
+int highest_power(const char *s, int n, int *pi) {
+    prefix_function(s, n, pi);
+    int p = n - pi[n - 1];             /* smallest period */
+    return n % p == 0 ? n / p : 1;
+}`,
+      },
+    },
+    { t: 'check', title: 'Check yourself', ids: ['sal-q-period-def', 'sal-q-periods-all', 'sal-q-power', 'sal-q-border-period-match', 'sal-q-shortest-pal'] },
+    {
+      t: 'deeper',
+      title: 'Proofs and two classic tricks',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+**Border ⇔ period.** p is a period when s[i] = s[i + p] for every valid i. That says exactly that s[0..n−p−1] = s[p..n−1]: the prefix of length n − p equals the suffix of length n − p, a border. So borders and periods pair up, b ↔ n − b, and the longest border gives the smallest period.
+
+**Why the chain lists all borders.** A shorter border of s is a prefix and a suffix of the longest border too, so it is a border of that border. Repeating, π[b − 1] walks through every border, longest to shortest, with nothing skipped.
+
+**Why "divides n" decides powers.** If p divides n, the n/p blocks of length p are all equal (each matches the next). If the smallest period does not divide n, no period that divides n can exist below n (by the Fine–Wilf theorem it would force a smaller period), so the highest power is 1.
+`,
+        },
+        {
+          t: 'md',
+          md: `
+**Shortest palindrome by adding in front.** Find the longest prefix of s that is a palindrome; the rest, reversed, goes in front. That prefix is a border of s + "#" + reverse(s), so it is π of that string’s last letter. The separator stops a border from crossing the middle.
+
+**How often each prefix occurs.** Every position i ends an occurrence of its longest border and, through the chain, of every shorter border. Count ans[π[i]]++ for every i, then push counts down: for i from n down to 1, ans[π[i − 1]] += ans[i]. Add 1 for each prefix itself. O(n) in total.
+`,
+        },
+      ],
+    },
+  ],
+}
+
+export const zFunction: Page = {
+  id: 'z-function',
+  title: 'The Z-function',
+  summary: 'For each position, how much of the string’s start begins there, all in one pass with the Z-box.',
+  minutes: 14,
+  blocks: [
+    {
+      t: 'md',
+      md: 'In "aabxaab", position 4 starts with "aab" again: 3 letters of the string’s start reappear there. Call that number z[4]. Can we find z for every position without comparing from scratch each time?',
+    },
+    {
+      t: 'viz',
+      algo: 'sal-z',
+      caption: 'The Z-box [l, r) is the match that reaches furthest right. Inside it, values are copied from the start instead of compared.',
+      ask: [{ at: 'copy', q: 'sal-q-z-inside' }],
+    },
+    {
+      t: 'md',
+      md: `
+Keep the **Z-box** [l, r): the match found so far that reaches furthest right. Inside it the string repeats its own start, s[l..r) = s[0..r − l).
+
+So for i inside the box, position i looks like position i − l. Start z[i] at min(z[i − l], r − i), then compare only past r. If the match passes r, it becomes the new box. r only moves right, so the whole pass is O(n).
+`,
+    },
+    {
+      t: 'idea',
+      md: '**Inside the Z-box, copy from the start; outside it, compare.**',
+      points: ['z[i] = longest common prefix of s and s[i..]', 'Start from min(z[i − l], r − i)', 'Search: z of P + "$" + T equals |P| at a match'],
+    },
+    {
+      t: 'code',
+      title: 'Z-function',
+      code: {
+        cpp: `vector<int> zFunction(const string& s) {
+    int n = s.size(), l = 0, r = 0;
+    vector<int> z(n, 0);
+    if (n) z[0] = n;
+    for (int i = 1; i < n; i++) {
+        if (i < r) z[i] = min(z[i - l], r - i);      // copy from the box
+        while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;
+        if (i + z[i] > r) { l = i; r = i + z[i]; }   // a new box
+    }
+    return z;
+}`,
+        java: `static int[] zFunction(String s) {
+    int n = s.length(), l = 0, r = 0;
+    int[] z = new int[n];
+    if (n > 0) z[0] = n;
+    for (int i = 1; i < n; i++) {
+        if (i < r) z[i] = Math.min(z[i - l], r - i);  // copy from the box
+        while (i + z[i] < n && s.charAt(z[i]) == s.charAt(i + z[i])) z[i]++;
+        if (i + z[i] > r) { l = i; r = i + z[i]; }    // a new box
+    }
+    return z;
+}`,
+        python: `def z_function(s):
+    n = len(s)
+    z, l, r = [0] * n, 0, 0
+    if n:
+        z[0] = n
+    for i in range(1, n):
+        if i < r:
+            z[i] = min(z[i - l], r - i)      # copy from the box
+        while i + z[i] < n and s[z[i]] == s[i + z[i]]:
+            z[i] += 1
+        if i + z[i] > r:
+            l, r = i, i + z[i]               # a new box
+    return z`,
+        js: `function zFunction(s) {
+  const n = s.length, z = new Array(n).fill(0);
+  let l = 0, r = 0;
+  if (n) z[0] = n;
+  for (let i = 1; i < n; i++) {
+    if (i < r) z[i] = Math.min(z[i - l], r - i);   // copy from the box
+    while (i + z[i] < n && s[z[i]] === s[i + z[i]]) z[i]++;
+    if (i + z[i] > r) { l = i; r = i + z[i]; }     // a new box
+  }
+  return z;
+}`,
+        c: `void z_function(const char *s, int n, int *z) {
+    int l = 0, r = 0;
+    if (n) z[0] = n;
+    for (int i = 1; i < n; i++) {
+        z[i] = 0;
+        if (i < r) z[i] = z[i - l] < r - i ? z[i - l] : r - i;  /* copy from the box */
+        while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;
+        if (i + z[i] > r) { l = i; r = i + z[i]; }               /* a new box */
+    }
+}`,
+      },
+    },
+    {
+      t: 'md',
+      md: 'To search, compute z of P + "$" + T, where "$" appears in neither string. Every position with z equal to |P| is a match. The "$" stops any match from running past the pattern.',
+    },
+    { t: 'check', title: 'Check yourself', ids: ['sal-q-z-def', 'sal-q-z-search', 'sal-q-z-vs-pi', 'sal-q-z-cost', 'sal-q-z-fill'] },
+    {
+      t: 'deeper',
+      title: 'Why the copy is safe, and why the pass is linear',
+      blocks: [
+        {
+          t: 'md',
+          md: `
+**The copy.** s[l..r) = s[0..r − l), so for i in the box, s[i..r) = s[i − l..r − l). The common prefix of s and s[i..] therefore agrees with that of s and s[i − l..] as long as both stay inside the box: z[i] ≥ min(z[i − l], r − i). If z[i − l] < r − i, the mismatch that stopped z[i − l] is inside the box too, so z[i] = z[i − l] exactly. Only when the copy reaches r is anything unknown.
+
+**The cost.** Each successful comparison in the while loop looks at s[i + z[i]] with i + z[i] ≥ r, and afterwards r moves past it. r only grows, up to n, so there are at most n successful comparisons overall, plus at most one failed one per i: O(n).
+`,
+        },
+        {
+          t: 'md',
+          md: `
+**Z or π?** They carry the same information and each can be turned into the other in O(n). Use z when the question is about prefixes starting at a position (the longest prefix that also appears at i, string compression, "is s[i..] a prefix?"), and π when it is about borders and periods.
+
+**A classic.** The longest piece that is a prefix, a suffix and also appears in the middle: a suffix of length L is a prefix when z[n − L] = L. Take the largest such L for which some z[i] ≥ L with 0 < i < n − L: then the piece also appears strictly inside.
+`,
+        },
+      ],
+    },
+  ],
+}

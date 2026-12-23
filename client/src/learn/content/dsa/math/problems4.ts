@@ -11,8 +11,8 @@ export const codeQuestions4 = [
   codeQ(T, 'math-c-derangement-prob', 'probability', 'Nobody gets their own hat', 'easy', 'Precompute D(n) = n·D(n−1) + (−1)^n and n!, then answer D(n)/n! with a modular inverse.'),
   codeQ(T, 'math-c-coupon-collector', 'probability', 'Collect c different faces', 'medium', 'Each phase is geometric with mean m/(m − j); precompute the harmonic numbers mod p.'),
   codeQ(T, 'math-c-expected-max', 'probability', 'Expected maximum of k dice', 'medium', 'Use the tail sum: E[max] = m − Σ_{y<m} (y/m)^k.'),
-  codeQ(T, 'math-c-big-multiply', 'number-patterns', 'Multiply huge numbers', 'easy', 'Grade-school multiplication: add digit products into columns i + j, then carry once.'),
-  codeQ(T, 'math-c-base-convert', 'number-patterns', 'Convert between bases', 'medium', 'Repeatedly long-divide the base-a digit array by b; the remainders are the base-b digits.'),
-  codeQ(T, 'math-c-perfect-power', 'number-patterns', 'Largest perfect power', 'hard', 'For k = 59 down to 2, take an exact integer k-th root (float estimate, then integer fix-up) and test it.'),
-  codeQ(T, 'math-c-divisor-sum-prefix', 'number-patterns', 'Sum of divisor sums', 'hard', 'Σσ(i) = Σ d·⌊n/d⌋; group d by equal quotients into O(√n) blocks.'),
+  codeQ(T, 'math-c-big-multiply', 'divisibility', 'Multiply huge numbers', 'easy', 'Grade-school multiplication: add digit products into columns i + j, then carry once.'),
+  codeQ(T, 'math-c-base-convert', 'divisibility', 'Convert between bases', 'medium', 'Repeatedly long-divide the base-a digit array by b; the remainders are the base-b digits.'),
+  codeQ(T, 'math-c-perfect-power', 'divisibility', 'Largest perfect power', 'hard', 'For k = 59 down to 2, take an exact integer k-th root (float estimate, then integer fix-up) and test it.'),
+  codeQ(T, 'math-c-divisor-sum-prefix', 'divisibility', 'Sum of divisor sums', 'hard', 'Σσ(i) = Σ d·⌊n/d⌋; group d by equal quotients into O(√n) blocks.'),
 ]

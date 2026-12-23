@@ -160,11 +160,18 @@ jobs:
       - if: needs.changes.outputs.notes != 'true'
         run: echo "Not needed, this pull request changes no GATE notes. main runs them after merging."
 
-  languages:
+  # Every program of a changed topic is built and run in every language: over 600 runs a
+  # topic, so the topics are dealt out over four shards that run side by side (verify.mjs
+  # --shard: together they check every topic). "Languages course labs" sums them up.
+  languages-shards:
     needs: changes
-    name: Languages course labs
+    name: Languages course labs (${{ matrix.shard }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - if: needs.changes.outputs.languages == 'true'
         uses: actions/checkout@v7
@@ -194,9 +201,18 @@ jobs:
         name: Every lab compiles, runs and prints what the lesson says
         # Only the topics this change touches (every topic when the format or
         # the checker changed); languages-weekly.yml runs the whole course.
-        run: node scripts/languages/verify.mjs --since=${{ github.event.pull_request.base.sha || 'HEAD^' }}
+        run: node scripts/languages/verify.mjs --since=${{ github.event.pull_request.base.sha || 'HEAD^' }} --shard=${{ matrix.shard }}/4
       - if: needs.changes.outputs.languages != 'true'
         run: echo "Not needed, this pull request changes nothing in the Languages course. main runs it after merging."
+
+  languages:
+    needs: languages-shards
+    if: ${{ !cancelled() }}
+    name: Languages course labs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.languages-shards.result }}" = success
 
   client:
     name: Client build

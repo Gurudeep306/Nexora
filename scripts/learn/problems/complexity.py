@@ -25,7 +25,7 @@ add('cx-c-sum-n', 'Sum 1 to n, modulo', 'complexity', 'why-measure', 900, ['math
     '<p>For each query n, print 1 + 2 + … + n modulo 10<sup>9</sup> + 7.</p><p>n can be as large as 10<sup>18</sup>, so a loop is out of the question — use the formula n(n + 1)/2. Careful: n(n + 1) overflows 64 bits, and you cannot simply divide by 2 after taking a remainder (reduce first, or divide the even factor by 2 before multiplying).</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (1 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines, each the sum modulo 10<sup>9</sup> + 7.</p>', sol_sum_n,
     [gen_queries([3, 10, 1000000000000000000])], [gen_queries([1]), gen_queries([2, MOD - 1, MOD, MOD + 1, 2 * MOD])],
-    lambda: gen_queries([random.randint(1, 10**18) for _ in range(random.randint(1, 1000))]), n_rand=4)
+    lambda: gen_queries([random.randint(1, 10**18) for _ in range(random.randint(1, 1000))]), n_rand=4, viz='cx-count-ops')
 
 
 def sol_distinct(s):
@@ -67,7 +67,7 @@ add('cx-c-pairs', 'Count pairs with sum T', 'complexity', 'loops', 1300, ['two p
     '<p>First line n and T (1 ≤ n ≤ 2·10<sup>5</sup>, |T| ≤ 2·10<sup>9</sup>). Second line n integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>).</p>', '<p>One integer: the number of pairs.</p>', sol_pairs,
     ["5 6\n1 5 3 3 5\n", "4 2\n1 1 1 1\n"],
     ["1 4\n2\n", "2 4\n2 2\n", "3 0\n-1 1 0\n", "3 100\n1 2 3\n"],
-    gen_pairs, n_rand=6, large=lambda: gen_pairs(BIG, 1, 20))
+    gen_pairs, n_rand=6, large=lambda: gen_pairs(BIG, 1, 20), viz='cx-pairs-two-pointer')
 
 
 def sol_halv(s):
@@ -75,11 +75,11 @@ def sol_halv(s):
     return '\n'.join(str(int(n).bit_length() - 1) for n in L[1:1 + int(L[0])])
 
 
-add('cx-c-halvings', 'How many halvings?', 'complexity', 'logarithms', 800, ['math', 'logarithms'],
+add('cx-c-halvings', 'How many halvings?', 'complexity', 'loops', 800, ['math', 'logarithms'],
     '<p>Starting from n, repeat <code>n = ⌊n / 2⌋</code> until n = 1. How many steps does it take? Answer T queries.</p><p>This is ⌊log<sub>2</sub> n⌋ — the loop itself is only about 60 steps even for 10<sup>18</sup>. (Floating-point log2 can be off by one for large n; integer halving or bit length is exact.)</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (1 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines, one count each.</p>', sol_halv,
     [gen_queries([100, 1, 1024])], [gen_queries([2, 3, 2**59 - 1, 2**59, 10**18, 2**50 + 1])],
-    lambda: gen_queries([random.randint(1, 10**18) for _ in range(random.randint(1, 1000))]), n_rand=4)
+    lambda: gen_queries([random.randint(1, 10**18) for _ in range(random.randint(1, 1000))]), n_rand=4, viz='cx-halving')
 
 
 def sol_powmod(s):
@@ -96,7 +96,7 @@ def gen_pow():
     return f"{q}\n" + '\n'.join(f"{random.randint(0, 10**9)} {random.randint(0, 10**18)} {random.randint(1, 10**9)}" for _ in range(q)) + '\n'
 
 
-add('cx-c-powmod', 'Fast modular power', 'complexity', 'logarithms', 1200, ['math', 'binary exponentiation'],
+add('cx-c-powmod', 'Fast modular power', 'complexity', 'loops', 1200, ['math', 'binary exponentiation'],
     '<p>For each query print a<sup>b</sup> mod m.</p><p>b goes up to 10<sup>18</sup>: multiplying b times would take forever. Square-and-multiply needs about log<sub>2</sub> b ≈ 60 steps. m ≤ 10<sup>9</sup>, so the product of two residues fits in 64 bits. Note 0<sup>0</sup> = 1 and anything mod 1 is 0.</p>',
     '<p>First line Q (1 ≤ Q ≤ 2000). Next Q lines: a b m (0 ≤ a ≤ 10<sup>9</sup>, 0 ≤ b ≤ 10<sup>18</sup>, 1 ≤ m ≤ 10<sup>9</sup>).</p>', '<p>Q lines.</p>', sol_powmod,
     ["3\n2 10 1000\n3 0 7\n2 1000000000000000000 1000000007\n"],
@@ -114,11 +114,11 @@ def sol_harm(s):
     return str(total)
 
 
-add('cx-c-harmonic', 'Sum of ⌊n / i⌋', 'complexity', 'logarithms', 1700, ['math', 'sqrt decomposition'],
+add('cx-c-harmonic', 'Sum of ⌊n / i⌋', 'complexity', 'loops', 1700, ['math', 'sqrt decomposition'],
     '<p>Print S = ⌊n/1⌋ + ⌊n/2⌋ + … + ⌊n/n⌋. (S is also the number of pairs (i, j) with i · j ≤ n, and the total work of the "j += i" loop from the lesson.)</p><p>n goes up to 10<sup>12</sup>, so an O(n) loop is too slow. The quotient ⌊n/i⌋ takes only about 2√n different values, and all i with the same quotient form one block: from i to ⌊n / ⌊n/i⌋⌋. Add a whole block at once.</p>',
     '<p>One integer n (1 ≤ n ≤ 10<sup>12</sup>).</p>', '<p>One integer S.</p>', sol_harm,
     ["5\n", "10\n"], ["1\n", "2\n", "1000000000000\n", "999999999989\n"],
-    lambda: f"{random.choice([random.randint(1, 1000), random.randint(1, 10**7), random.randint(1, 10**12)])}\n", n_rand=5)
+    lambda: f"{random.choice([random.randint(1, 1000), random.randint(1, 10**7), random.randint(1, 10**12)])}\n", n_rand=5, viz='cx-floor-blocks')
 
 
 def factor(n):
@@ -145,7 +145,7 @@ add('cx-c-divisors', 'Count the divisors', 'complexity', 'growth-classes', 1000,
     '<p>Print the number of positive divisors of n.</p><p>n ≤ 10<sup>12</sup>: testing every number up to n is 10<sup>12</sup> steps. Divisors pair up as (i, n/i), so testing i up to √n (10<sup>6</sup>) is enough — count 2 for each pair, 1 when i = n/i.</p>',
     '<p>One integer n (1 ≤ n ≤ 10<sup>12</sup>).</p>', '<p>One integer.</p>', sol_div,
     ["36\n", "13\n"], ["1\n", "2\n", "999999999989\n", "963761198400\n", "1000000000000\n", "999966000289\n"],
-    lambda: f"{random.choice([random.randint(1, 10**6), random.randint(1, 10**12)])}\n", n_rand=5)
+    lambda: f"{random.choice([random.randint(1, 10**6), random.randint(1, 10**12)])}\n", n_rand=5, viz='cx-sqrt')
 
 
 def is_prime(n):
@@ -191,7 +191,7 @@ add('cx-c-prime', 'Prime or not', 'complexity', 'growth-classes', 1100, ['math',
     '<p>For each number, print YES if it is prime and NO otherwise.</p><p>Each number is up to 10<sup>12</sup>; trial division up to √n is 10<sup>6</sup> steps per number, 2·10<sup>7</sup> for all of them — fine. Remember 1 is not prime.</p>',
     '<p>First line T (1 ≤ T ≤ 20). Next T lines: n (1 ≤ n ≤ 10<sup>12</sup>).</p>', '<p>T lines, YES or NO.</p>', sol_prime,
     [gen_queries([2, 15, 97, 1])], [gen_queries([999999999989, 999999999999, 1000000000000, 999966000289, 3, 4]), gen_queries([1] * 20)],
-    gen_prime, n_rand=5)
+    gen_prime, n_rand=5, viz='cx-sqrt')
 
 
 # ─────────────────────────── Round 2: one problem set per page ───────────────────────────
@@ -226,7 +226,7 @@ def sol_sum_sq(s):
 
 _check(sol_sum_sq, lambda s: '\n'.join(str(sum(i * i for i in range(1, n + 1)) % MOD) for (n,) in each_query(s)),
        lambda: qlines([random.randint(1, 60) for _ in range(5)]))
-add('cx-c-sum-squares', 'Sum of squares', 'complexity', 'summations', 1100, ['math', 'summations', 'modular'],
+add('cx-c-sum-squares', 'Sum of squares', 'complexity', 'loops', 1100, ['math', 'summations', 'modular'],
     '<p>For each query n print 1² + 2² + … + n² modulo 10<sup>9</sup> + 7.</p><p>The closed form is n(n + 1)(2n + 1)/6. With n up to 10<sup>18</sup> you must divide by 6 exactly before reducing (or multiply by the modular inverse of 6).</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (1 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines.</p>', sol_sum_sq,
     [qlines([3, 10, 10**18])], [qlines([1, 2, 999999999999999999, 1000000006, 1000000007])],
@@ -243,7 +243,7 @@ def sol_div_ab(s):
 
 _check(sol_div_ab, lambda s: '\n'.join(str(sum(1 for x in range(1, n + 1) if x % a == 0 or x % b == 0)) for n, a, b in each_query(s)),
        lambda: qlines([(random.randint(1, 300), random.randint(1, 20), random.randint(1, 20)) for _ in range(5)]))
-add('cx-c-div-a-or-b', 'Divisible by a or b', 'complexity', 'summations', 1200, ['math', 'inclusion-exclusion'],
+add('cx-c-div-a-or-b', 'Divisible by a or b', 'complexity', 'loops', 1200, ['math', 'inclusion-exclusion'],
     '<p>For each query, count the integers x with 1 ≤ x ≤ n that are divisible by a or by b (or both).</p><p>n is up to 10<sup>18</sup>, so you cannot loop. ⌊n/a⌋ counts the multiples of a; numbers divisible by both were counted twice — they are the multiples of lcm(a, b).</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n a b (1 ≤ n ≤ 10<sup>18</sup>, 1 ≤ a, b ≤ 10<sup>9</sup>).</p>', '<p>T lines.</p>', sol_div_ab,
     [qlines([(10, 2, 3), (100, 4, 6), (10**18, 1, 1)])], [qlines([(1, 2, 3), (6, 6, 6), (10**18, 10**9, 999999937), (10**18, 999999937, 999999929)])],
@@ -260,11 +260,11 @@ def sol_geom(s):
 
 _check(sol_geom, lambda s: '\n'.join(str(sum(r ** i for i in range(k + 1)) % MOD) for r, k in each_query(s)),
        lambda: qlines([(random.choice([0, 1, 2, 3, 10, MOD + 1]), random.randint(0, 30)) for _ in range(5)]))
-add('cx-c-geometric', 'Geometric series', 'complexity', 'summations', 1500, ['math', 'summations', 'fast power'],
+add('cx-c-geometric', 'Geometric series', 'complexity', 'loops', 1500, ['math', 'summations', 'fast power'],
     '<p>For each query print 1 + r + r² + … + r<sup>k</sup> modulo 10<sup>9</sup> + 7.</p><p>With k up to 10<sup>18</sup>, use the closed form (r<sup>k+1</sup> − 1)/(r − 1) with fast exponentiation and a modular inverse — but watch out: when r ≡ 1 (mod 10<sup>9</sup> + 7) the formula divides by zero, and every term is 1.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: r k (0 ≤ r ≤ 10<sup>9</sup> + 8, 0 ≤ k ≤ 10<sup>18</sup>).</p>', '<p>T lines.</p>', sol_geom,
     [qlines([(2, 3), (1, 10**18), (10, 0)])], [qlines([(0, 0), (0, 5), (MOD + 1, 7), (MOD, 3), (10**9, 10**18)])],
-    lambda: qlines([(random.choice([random.randint(0, 10**9), 1, MOD + 1]), random.randint(0, 10**18)) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([(random.choice([random.randint(0, 10**9), 1, MOD + 1]), random.randint(0, 10**18)) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-geometric')
 
 
 # ── code fragments ──
@@ -284,11 +284,11 @@ def brute_triple(s):
 
 
 _check(sol_triple, brute_triple, lambda: qlines([random.randint(1, 30) for _ in range(5)]))
-add('cx-c-triple-loop', 'How many times does it run?', 'complexity', 'code-fragments', 1300, ['loops', 'combinatorics'],
+add('cx-c-triple-loop', 'How many times does it run?', 'complexity', 'loops', 1300, ['loops', 'combinatorics'],
     '<p>Count how many times <code>count++</code> executes:</p><pre>for i in 1..n:\n    for j in i..n:\n        for k in j..n:\n            count++</pre><p>Simulating is Θ(n³). Each run corresponds to a choice i ≤ j ≤ k from 1…n — a multiset of size 3 — so the answer is C(n + 2, 3).</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (1 ≤ n ≤ 2·10<sup>6</sup>).</p>', '<p>T lines, the exact count (fits in a signed 64-bit integer).</p>', sol_triple,
     [qlines([1, 2, 3, 10])], [qlines([2000000, 1999999, 4])],
-    lambda: qlines([random.randint(1, 2 * 10**6) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([random.randint(1, 2 * 10**6) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-nested')
 
 
 def sol_dbl(s):
@@ -307,11 +307,11 @@ def brute_dbl(s):
 
 
 _check(sol_dbl, brute_dbl, lambda: qlines([random.randint(1, 10**6) for _ in range(5)]))
-add('cx-c-doubling-loop', 'A loop that doubles', 'complexity', 'code-fragments', 1100, ['loops', 'logarithms', 'geometric series'],
+add('cx-c-doubling-loop', 'A loop that doubles', 'complexity', 'loops', 1100, ['loops', 'logarithms', 'geometric series'],
     '<p>Count how many times <code>count++</code> executes:</p><pre>for (i = 1; i &lt;= n; i *= 2)\n    for (j = 0; j &lt; i; j++)\n        count++;</pre><p>It looks like O(n log n) — but the inner loops sum to 1 + 2 + 4 + … , a geometric series. Find the exact value.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (1 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines.</p>', sol_dbl,
     [qlines([1, 5, 8, 1000])], [qlines([2, 3, 4, 2**59, 2**59 - 1, 10**18])],
-    lambda: qlines([random.choice([random.randint(1, 1000), random.randint(1, 10**18)]) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([random.choice([random.randint(1, 1000), random.randint(1, 10**18)]) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-nlogn')
 
 
 def sol_sqrt_chain(s):
@@ -325,11 +325,11 @@ def sol_sqrt_chain(s):
     return '\n'.join(map(str, out))
 
 
-add('cx-c-sqrt-chain', 'Repeated square roots', 'complexity', 'code-fragments', 1300, ['loops', 'log log n', 'precision'],
+add('cx-c-sqrt-chain', 'Repeated square roots', 'complexity', 'loops', 1300, ['loops', 'log log n', 'precision'],
     '<p>Start from n and repeat <code>n = ⌊√n⌋</code> while n ≥ 2. How many steps?</p><p>Each step halves the number of bits, so the answer is about log₂ log₂ n — at most 6 for 10<sup>18</sup>. The real trap is precision: <code>sqrt</code> on doubles can be off by one for large n, so correct the floating result with integer checks.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (1 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines.</p>', sol_sqrt_chain,
     [qlines([1, 2, 16, 65536, 10**18])], [qlines([3, 4, 15, 255, 256, 65535, 999999999**2, 999999999**2 - 1, 10**18 - 1, 999999999999999999])],
-    lambda: qlines([random.choice([random.randint(1, 10**18), random.randint(1, 10**6) ** 2, random.randint(2, 10**9) ** 2 - 1]) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([random.choice([random.randint(1, 10**18), random.randint(1, 10**6) ** 2, random.randint(2, 10**9) ** 2 - 1]) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-loglog')
 
 
 # ── logarithms ──
@@ -344,7 +344,7 @@ def sol_digits(s):
     return '\n'.join(map(str, out))
 
 
-add('cx-c-digits-base', 'Digits in base b', 'complexity', 'logarithms', 1000, ['logarithms', 'number bases'],
+add('cx-c-digits-base', 'Digits in base b', 'complexity', 'loops', 1000, ['logarithms', 'number bases'],
     '<p>For each query print how many digits n has when written in base b (0 has one digit).</p><p>The answer is ⌊log<sub>b</sub> n⌋ + 1 for n ≥ 1 — but floating-point logarithms can be off by one exactly at powers of b. Repeated integer division is exact and takes at most 60 steps.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n b (0 ≤ n ≤ 10<sup>18</sup>, 2 ≤ b ≤ 36).</p>', '<p>T lines.</p>', sol_digits,
     [qlines([(255, 2), (255, 16), (0, 10), (10**18, 10)])], [qlines([(1, 2), (35, 36), (36, 36), (999, 10), (1000, 10), (2**59, 2), (2**59 - 1, 2), (3**37, 3), (3**37 - 1, 3)])],
@@ -362,7 +362,7 @@ def sol_power_steps(s):
     return '\n'.join(map(str, out))
 
 
-add('cx-c-power-steps', 'Smallest power that reaches n', 'complexity', 'logarithms', 1100, ['logarithms', 'overflow'],
+add('cx-c-power-steps', 'Smallest power that reaches n', 'complexity', 'loops', 1100, ['logarithms', 'overflow'],
     '<p>For each query print the smallest k ≥ 0 such that c<sup>k</sup> ≥ n — that is ⌈log<sub>c</sub> n⌉.</p><p>Multiply step by step, but guard against overflow: once the power reaches n you can stop, and checking <code>p &gt; (n − 1) / c</code> before multiplying avoids ever exceeding the range.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n c (1 ≤ n ≤ 10<sup>18</sup>, 2 ≤ c ≤ 10<sup>9</sup>).</p>', '<p>T lines.</p>', sol_power_steps,
     [qlines([(1, 2), (8, 2), (9, 2), (10**18, 10)])], [qlines([(10**18, 10**9), (10**18 + 0, 999999999), (2, 10**9), (10**9, 10**9), (10**9 + 1, 10**9), (2**60, 2)][:5] + [(10**18, 2)])],
@@ -412,7 +412,7 @@ add('cx-c-count-primes', 'Counting primes', 'complexity', 'growth-classes', 1300
     '<p>First line T (1 ≤ T ≤ 10<sup>5</sup>). Next T lines: n (1 ≤ n ≤ 5·10<sup>6</sup>).</p>', '<p>T lines.</p>', sol_count_primes,
     [qlines([1, 2, 10, 100])], [qlines([3, 4, 5000000, 4999999, 1000000])],
     lambda: qlines([random.randint(1, _SIEVE_N) for _ in range(random.randint(1, 3000))]), n_rand=4,
-    large=lambda: qlines([random.randint(1, _SIEVE_N) for _ in range(30000)]))
+    large=lambda: qlines([random.randint(1, _SIEVE_N) for _ in range(30000)]), viz='cx-harmonic')
 
 
 def sol_cmp_growth(s):
@@ -428,7 +428,7 @@ add('cx-c-compare-growth', 'Which grows faster?', 'complexity', 'growth-classes'
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: p1 a1 b1 p2 a2 b2 (1 ≤ p ≤ 10, 0 ≤ a, b ≤ 10).</p>', '<p>T lines, one symbol each.</p>', sol_cmp_growth,
     [qlines([(1, 2, 0, 1, 1, 5), (2, 0, 0, 1, 10, 10), (1, 1, 1, 1, 1, 1), (1, 0, 3, 1, 1, 0)])],
     [qlines([(3, 0, 0, 2, 10, 10), (1, 0, 0, 1, 0, 0), (1, 0, 1, 1, 0, 0), (2, 1, 0, 2, 0, 9)])],
-    lambda: qlines([tuple(random.randint(1, 3) if k % 3 == 0 else random.randint(0, 4) for k in range(6)) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([tuple(random.randint(1, 3) if k % 3 == 0 else random.randint(0, 4) for k in range(6)) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-ratio')
 
 
 # ── asymptotic proofs ──
@@ -468,12 +468,12 @@ def brute_witness(s):
 
 
 _check(sol_witness, brute_witness, lambda: qlines([(lambda a: (a, a + random.randint(1, 4), random.randint(-300, 300), random.randint(-500, 500)))(random.randint(0, 5)) for _ in range(5)]))
-add('cx-c-big-o-witness', 'Find the Big-O witness', 'complexity', 'asymptotic-proofs', 1600, ['asymptotics', 'proofs', 'binary search'],
+add('cx-c-big-o-witness', 'Find the Big-O witness', 'complexity', 'big-o', 1600, ['asymptotics', 'proofs', 'binary search'],
     '<p>To prove a·n² + b·n + c = O(n²) you exhibit constants C and n₀ with a·n² + b·n + c ≤ C·n² for every n ≥ n₀. Given a, b, c and C (with C &gt; a), print the <b>smallest</b> integer n₀ ≥ 1 that works.</p><p>The difference (C − a)n² − bn − c is a parabola opening upwards: once it becomes non-negative to the right of its vertex it stays so. Binary search on the increasing part.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: a C b c (0 ≤ a &lt; C ≤ 1000, |b|, |c| ≤ 10<sup>6</sup>).</p>', '<p>T lines, the smallest n₀.</p>', sol_witness,
     [qlines([(3, 4, 5, 6), (1, 2, -10, -10), (0, 1, 1000000, 0)])],
     [qlines([(999, 1000, 1000000, 1000000), (0, 1000, -1000000, -1000000), (5, 6, 0, 0), (0, 1, 0, 1), (0, 1, 0, 1000000)])],
-    lambda: qlines([(lambda a: (a, random.randint(a + 1, min(1000, a + random.choice([1, 3, 500])) ), random.randint(-10**6, 10**6), random.randint(-10**6, 10**6)))(random.randint(0, 999)) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([(lambda a: (a, random.randint(a + 1, min(1000, a + random.choice([1, 3, 500])) ), random.randint(-10**6, 10**6), random.randint(-10**6, 10**6)))(random.randint(0, 999)) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-bound')
 
 
 # ── estimating running time: choose the right growth rate ──
@@ -528,7 +528,7 @@ add('cx-c-inversions', 'Counting inversions', 'complexity', 'estimating-runtime'
     [arr_input([2, 4, 1, 3, 5]), arr_input([5, 4, 3, 2, 1])],
     [arr_input([1]), arr_input([1, 1, 1]), arr_input(list(range(1, 30))), arr_input(list(range(300, 0, -1)))],
     lambda: arr_input([random.randint(-10**9, 10**9) for _ in range(random.randint(1, SIZE))]),
-    large=lambda: arr_input([random.randint(1, 10**9) for _ in range(20000)]))
+    large=lambda: arr_input([random.randint(1, 10**9) for _ in range(20000)]), viz='cx-merge-levels')
 
 
 def sol_closest(s):
@@ -568,7 +568,7 @@ def gen_lin_cost(n=None, q=None):
 add('cx-c-linear-search-cost', 'Best case, worst case', 'complexity', 'cases', 1200, ['analysis', 'hashing', 'precomputation'],
     '<p>A linear search scans the array from the left and stops at the first element equal to x, counting one comparison per element it inspects. For each query x print how many comparisons it makes: the position of the first occurrence (1-based) if x is present, or n if it is absent.</p><p>Simulating each search is O(n) per query — too slow for n = q = 2·10<sup>5</sup>. Precompute the first occurrence of every value.</p>',
     '<p>Line 1: n. Line 2: n integers (1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>). Line 3: q. Line 4: q integers.</p>', '<p>q lines.</p>', sol_lin_cost,
-    ["5\n4 2 7 2 9\n4\n4 2 9 5\n"], ["1\n7\n2\n7 8\n", "3\n5 5 5\n2\n5 6\n"], gen_lin_cost, large=lambda: gen_lin_cost(20000, 20000))
+    ["5\n4 2 7 2 9\n4\n4 2 9 5\n"], ["1\n7\n2\n7 8\n", "3\n5 5 5\n2\n5 6\n"], gen_lin_cost, large=lambda: gen_lin_cost(20000, 20000), viz='cx-three-cases')
 
 
 def sol_bs_cost(s):
@@ -601,7 +601,7 @@ def gen_bs_cost(n=None, q=None):
 add('cx-c-binary-search-cost', 'How many probes?', 'complexity', 'cases', 1200, ['binary search', 'simulation'],
     '<p>The array is sorted and its values are distinct. For each query x, run exactly this binary search and print how many times it reads <code>a[mid]</code>:</p><pre>lo = 0, hi = n − 1\nwhile lo ≤ hi:\n    mid = ⌊(lo + hi) / 2⌋     ← one probe\n    if a[mid] == x: stop\n    if a[mid] &lt; x: lo = mid + 1 else hi = mid − 1</pre><p>Compare the best case (1 probe) with the worst (⌊log₂ n⌋ + 1).</p>',
     '<p>Line 1: n (1 ≤ n ≤ 2·10<sup>5</sup>). Line 2: n distinct sorted integers. Line 3: q (1 ≤ q ≤ 2·10<sup>5</sup>). Line 4: q integers.</p>', '<p>q lines.</p>', sol_bs_cost,
-    ["7\n2 5 8 12 16 23 38\n4\n12 2 38 13\n"], ["1\n5\n2\n5 6\n"], gen_bs_cost, large=lambda: gen_bs_cost(20000, 20000))
+    ["7\n2 5 8 12 16 23 38\n4\n12 2 38 13\n"], ["1\n5\n2\n5 6\n"], gen_bs_cost, large=lambda: gen_bs_cost(20000, 20000), viz='cx-binary-search')
 
 
 # ── space ──
@@ -645,7 +645,7 @@ add('cx-c-tree-height', 'Height of a deep tree', 'complexity', 'space', 1300, ['
     '<p>A rooted tree has n nodes; node 1 is the root and p<sub>i</sub> is the parent of node i. Print the height of the tree: the largest number of edges on a path from the root down to a node.</p><p>A recursive DFS uses one stack frame per level — on a path of 2·10<sup>5</sup> nodes that overflows the default stack in most languages. Use an explicit stack (or BFS).</p>',
     '<p>First line n (1 ≤ n ≤ 2·10<sup>5</sup>). Second line n − 1 integers p<sub>2</sub> … p<sub>n</sub> (the line is empty when n = 1). The parents form a valid tree rooted at 1.</p>', '<p>One integer.</p>', sol_tree_height,
     ["5\n1 1 2 3\n", "1\n\n"], [gen_tree(2), gen_tree(50, 'path'), gen_tree(50, 'star')],
-    gen_tree, n_rand=6, large=lambda: gen_tree(20000, 'path'))
+    gen_tree, n_rand=6, large=lambda: gen_tree(20000, 'path'), viz='cx-rec-space')
 
 
 def sol_single(s):
@@ -683,11 +683,11 @@ def brute_flips(s):
 
 
 _check(sol_flips, brute_flips, lambda: qlines([random.randint(0, 3000) for _ in range(5)]))
-add('cx-c-counter-flips', 'Binary counter bit flips', 'complexity', 'amortized-methods', 1300, ['amortized analysis', 'bits'],
+add('cx-c-counter-flips', 'Binary counter bit flips', 'complexity', 'amortized', 1300, ['amortized analysis', 'bits'],
     '<p>A binary counter starts at 0 and is incremented n times. Each increment flips some bits (trailing 1s become 0, then one 0 becomes 1). Print the total number of bit flips.</p><p>A single increment can flip ~60 bits, yet the total is below 2n: bit k flips every 2<sup>k</sup> increments. The exact total is 2n − popcount(n).</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (0 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines.</p>', sol_flips,
     [qlines([0, 1, 4, 7])], [qlines([2, 3, 8, 2**59, 2**59 - 1, 10**18])],
-    lambda: qlines([random.choice([random.randint(0, 10**6), random.randint(0, 10**18)]) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([random.choice([random.randint(0, 10**6), random.randint(0, 10**18)]) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-binary-counter')
 
 
 def sol_multipop(s):
@@ -714,11 +714,11 @@ def gen_multipop(q=None):
     return qlines(ops)
 
 
-add('cx-c-multipop', 'Stack with multipop', 'complexity', 'amortized-methods', 1300, ['amortized analysis', 'stack'],
+add('cx-c-multipop', 'Stack with multipop', 'complexity', 'amortized', 1300, ['amortized analysis', 'stack'],
     '<p>Process q operations on an empty stack: <code>1 x</code> pushes x; <code>2 k</code> pops min(k, size) elements and you print the sum of the popped values (0 if the stack was empty).</p><p>One multipop can cost Θ(q), so the naive bound is O(q²) — but each element is popped at most once after being pushed once: the whole sequence is O(q) (aggregate method).</p>',
     '<p>First line q (1 ≤ q ≤ 2·10<sup>5</sup>). Next q lines: <code>1 x</code> (1 ≤ x ≤ 10<sup>9</sup>) or <code>2 k</code> (1 ≤ k ≤ 10<sup>9</sup>). The last operation is a multipop.</p>', '<p>One line per multipop.</p>', sol_multipop,
     [qlines([(1, 5), (1, 3), (1, 7), (2, 2), (1, 1), (2, 10)])], [qlines([(2, 1)]), qlines([(1, 10**9)] * 5 + [(2, 10**9)])],
-    gen_multipop, large=lambda: gen_multipop(20000))
+    gen_multipop, large=lambda: gen_multipop(20000), viz='cx-multipop')
 
 
 def sol_two_stacks(s):
@@ -751,10 +751,10 @@ def gen_two_stacks(q=None):
     return f"{len(ops)}\n" + '\n'.join(' '.join(map(str, o)) for o in ops) + '\n'
 
 
-add('cx-c-two-stack-queue', 'A queue from two stacks', 'complexity', 'amortized-methods', 1400, ['amortized analysis', 'queue', 'stack'],
+add('cx-c-two-stack-queue', 'A queue from two stacks', 'complexity', 'amortized', 1400, ['amortized analysis', 'queue', 'stack'],
     '<p>Implement a FIFO queue with two stacks, <i>in</i> and <i>out</i>: <code>1 x</code> pushes x onto <i>in</i>; <code>2</code> dequeues — if <i>out</i> is empty, first move every element of <i>in</i> onto <i>out</i> (one at a time, popping from <i>in</i>), then pop from <i>out</i> and print the value. Every dequeue is valid.</p><p>After all operations, also print the total number of elements moved from <i>in</i> to <i>out</i>. Each element moves at most once, so dequeue is amortized O(1).</p>',
     '<p>First line q (1 ≤ q ≤ 2·10<sup>5</sup>). Next q lines: <code>1 x</code> or <code>2</code>.</p>', '<p>One line per dequeue, then one line with the total number of moves.</p>', sol_two_stacks,
-    ["6\n1 10\n1 20\n2\n1 30\n2\n2\n"], ["1\n1 5\n", "2\n1 9\n2\n"], gen_two_stacks, large=lambda: gen_two_stacks(20000))
+    ["6\n1 10\n1 20\n2\n1 30\n2\n2\n"], ["1\n1 5\n", "2\n1 9\n2\n"], gen_two_stacks, large=lambda: gen_two_stacks(20000), viz='cx-multipop')
 
 
 # ── expected running time ──
@@ -820,12 +820,12 @@ def brute_quick(s):
 _check(sol_records, brute_records, lambda: qlines([random.randint(1, 6)]), rounds=20)
 _check(sol_quick, brute_quick, lambda: qlines([random.randint(1, 40) for _ in range(3)]), rounds=20)
 EXP_NOTE = '<p>An expected value here is a fraction P/Q. Print P · Q<sup>−1</sup> modulo 10<sup>9</sup> + 7, where Q<sup>−1</sup> is the modular inverse (Fermat: Q<sup>p−2</sup>). Precompute the inverses of 1…10<sup>6</sup> once — inv[i] = −⌊p/i⌋ · inv[p mod i] — and prefix sums of them.</p>'
-add('cx-c-expected-records', 'Expected number of records', 'complexity', 'expected-analysis', 1600, ['probability', 'linearity of expectation', 'modular inverse'],
+add('cx-c-expected-records', 'Expected number of records', 'complexity', 'cases', 1600, ['probability', 'linearity of expectation', 'modular inverse'],
     '<p>A uniformly random permutation of 1…n is read left to right. An element is a <b>record</b> if it is larger than everything before it. What is the expected number of records?</p><p>Indicator variables: position i holds a record with probability 1/i (the maximum of the first i elements is equally likely to be anywhere among them), so the expectation is H<sub>n</sub> = 1 + 1/2 + … + 1/n.</p>' + EXP_NOTE,
     '<p>First line T (1 ≤ T ≤ 10<sup>5</sup>). Next T lines: n (1 ≤ n ≤ 10<sup>6</sup>).</p>', '<p>T lines.</p>', sol_records,
     [qlines([1, 2, 3])], [qlines([10**6, 999999, 4])],
     lambda: qlines([random.randint(1, 10**6) for _ in range(random.randint(1, 2000))]), n_rand=5)
-add('cx-c-coupon', 'Coupon collector', 'complexity', 'expected-analysis', 1600, ['probability', 'expected value', 'modular inverse'],
+add('cx-c-coupon', 'Coupon collector', 'complexity', 'cases', 1600, ['probability', 'expected value', 'modular inverse'],
     '<p>Each cereal box contains one of n coupon types, uniformly at random. What is the expected number of boxes you must open to collect all n types?</p><p>With k types already collected, a new type appears with probability (n − k)/n, so that phase takes n/(n − k) boxes on average. Summing over k gives n · H<sub>n</sub>.</p>' + EXP_NOTE,
     '<p>First line T (1 ≤ T ≤ 10<sup>5</sup>). Next T lines: n (1 ≤ n ≤ 10<sup>6</sup>).</p>', '<p>T lines.</p>', sol_coupon,
     [qlines([1, 2, 3])], [qlines([10**6, 6])],
@@ -862,7 +862,7 @@ add('cx-c-recurrence-eval', 'Evaluate a divide-and-conquer recurrence', 'complex
     '<p>T(0) = 0 and T(n) = a · T(⌊n / b⌋) + n for n ≥ 1. For each query print T(n) modulo 10<sup>9</sup> + 7.</p><p>There is only one recursive call per level, so the recursion visits just log<sub>b</sub> n values — evaluate the chain n, ⌊n/b⌋, ⌊n/b²⌋, … from the bottom up.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: a b n (1 ≤ a ≤ 10<sup>9</sup>, 2 ≤ b ≤ 10<sup>9</sup>, 0 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines.</p>', sol_rec_eval,
     [qlines([(2, 2, 8), (1, 2, 10), (3, 3, 1)])], [qlines([(1, 2, 0), (10**9, 2, 10**18), (5, 10**9, 10**18)])],
-    lambda: qlines([(random.randint(1, 10**9), random.randint(2, 20), random.randint(0, 10**18)) for _ in range(random.randint(1, 1000))]), n_rand=5)
+    lambda: qlines([(random.randint(1, 10**9), random.randint(2, 20), random.randint(0, 10**18)) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-rec-tree')
 
 
 def sol_two_branch(s):
@@ -896,7 +896,7 @@ def brute_two_branch(s):
 
 
 _check(sol_two_branch, brute_two_branch, lambda: qlines([random.randint(0, 10**12) for _ in range(5)]))
-add('cx-c-two-branch', 'Two unequal branches, memoised', 'complexity', 'recurrence-methods', 1600, ['recurrences', 'memoisation', 'hash map'],
+add('cx-c-two-branch', 'Two unequal branches, memoised', 'complexity', 'recurrences', 1600, ['recurrences', 'memoisation', 'hash map'],
     '<p>T(0) = 0 and T(n) = T(⌊n/2⌋) + T(⌊n/3⌋) + 1. For each query print T(n) exactly.</p><p>Plain recursion branches twice per call and is far too slow for n = 10<sup>18</sup>. But every value reached has the form ⌊n / (2<sup>i</sup>3<sup>j</sup>)⌋ — only O(log² n) distinct arguments. Memoise them in a hash map.</p>',
     '<p>First line T (1 ≤ T ≤ 100). Next T lines: n (0 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines (each answer fits in a signed 64-bit integer).</p>', sol_two_branch,
     [qlines([0, 1, 6, 100])], [qlines([10**18, 2, 3])],
@@ -931,7 +931,7 @@ add('cx-c-fib-calls', 'How many calls does naive Fibonacci make?', 'complexity',
     '<p>This function is called once:</p><pre>fib(k): if k &lt; 2 return k\n        return fib(k − 1) + fib(k − 2)</pre><p>How many calls are made in total (including the first) for fib(n)?</p><p>The call count satisfies C(k) = 1 + C(k − 1) + C(k − 2) with C(0) = C(1) = 1. Prove that C(n) = 2F(n + 1) − 1 and compute it in O(n) — the naive function itself would need ~10<sup>17</sup> calls.</p>',
     '<p>First line T (1 ≤ T ≤ 100). Next T lines: n (0 ≤ n ≤ 85).</p>', '<p>T lines.</p>', sol_fib_calls,
     [qlines([0, 1, 2, 5])], [qlines([85, 84, 30])],
-    lambda: qlines([random.randint(0, 85) for _ in range(random.randint(1, 100))]), n_rand=5)
+    lambda: qlines([random.randint(0, 85) for _ in range(random.randint(1, 100))]), n_rand=5, viz='cx-rec-tree')
 
 
 # ── recursive algorithms ──
@@ -939,16 +939,16 @@ def sol_kara(s):
     return '\n'.join(str(pow(3, (n - 1).bit_length(), MOD)) for (n,) in each_query(s))
 
 
-add('cx-c-karatsuba-leaves', 'Karatsuba’s base cases', 'complexity', 'recursive-algorithms', 1300, ['divide and conquer', 'logarithms', 'fast power'],
+add('cx-c-karatsuba-leaves', 'Karatsuba’s base cases', 'complexity', 'recurrences', 1300, ['divide and conquer', 'logarithms', 'fast power'],
     '<p>Karatsuba pads two n-digit numbers to 2<sup>k</sup> digits (the smallest power of two ≥ n) and splits in half until single digits remain, making 3 recursive products per call. How many single-digit multiplications happen at the leaves? Print the count modulo 10<sup>9</sup> + 7.</p><p>The answer is 3<sup>k</sup> with k = ⌈log₂ n⌉ — compute k exactly with integer operations and the power by fast exponentiation.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Next T lines: n (1 ≤ n ≤ 10<sup>18</sup>).</p>', '<p>T lines.</p>', sol_kara,
     [qlines([1, 2, 3, 64])], [qlines([2**59, 2**59 + 1, 10**18, 4, 5])],
-    lambda: qlines([random.choice([random.randint(1, 1000), random.randint(1, 10**18), 2 ** random.randint(0, 59)]) for _ in range(random.randint(1, 1000))]), n_rand=5)
-add('cx-c-quicksort-expected', 'Expected comparisons of quicksort', 'complexity', 'recursive-algorithms', 1700, ['probability', 'quicksort', 'modular inverse'],
+    lambda: qlines([random.choice([random.randint(1, 1000), random.randint(1, 10**18), 2 ** random.randint(0, 59)]) for _ in range(random.randint(1, 1000))]), n_rand=5, viz='cx-karatsuba')
+add('cx-c-quicksort-expected', 'Expected comparisons of quicksort', 'complexity', 'recurrences', 1700, ['probability', 'quicksort', 'modular inverse'],
     '<p>Randomized quicksort picks a uniformly random pivot, compares it with every other element of the subarray, and recurses on both sides. Print the expected number of comparisons for n distinct values.</p><p>Summing 2/(j − i + 1) over all pairs gives 2(n + 1)H<sub>n</sub> − 4n.</p>' + EXP_NOTE,
     '<p>First line T (1 ≤ T ≤ 10<sup>5</sup>). Next T lines: n (1 ≤ n ≤ 10<sup>6</sup>).</p>', '<p>T lines.</p>', sol_quick,
     [qlines([1, 2, 3])], [qlines([10**6, 4, 5])],
-    lambda: qlines([random.randint(1, 10**6) for _ in range(random.randint(1, 2000))]), n_rand=5)
+    lambda: qlines([random.randint(1, 10**6) for _ in range(random.randint(1, 2000))]), n_rand=5, viz='cx-quick-pairs')
 
 
 # ── lower bounds ──
@@ -957,11 +957,11 @@ def sol_minmax(s):
     return f"{min(a)} {max(a)} {(3 * n + 1) // 2 - 2}"
 
 
-add('cx-c-min-max-count', 'Min, max and the comparisons it takes', 'complexity', 'lower-bounds', 1200, ['lower bounds', 'pairs'],
+add('cx-c-min-max-count', 'Min, max and the comparisons it takes', 'complexity', 'cases', 1200, ['lower bounds', 'pairs'],
     '<p>Print the minimum, the maximum, and the number of comparisons the optimal pairing algorithm makes on n elements: ⌈3n/2⌉ − 2.</p><p>Implement the pairing method itself (compare inside pairs, winners challenge the max, losers the min) and make it count — then check that the count matches the formula.</p>',
     '<p>First line n (1 ≤ n ≤ 2·10<sup>5</sup>). Second line n integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>).</p>', '<p>Three integers: min, max, comparisons.</p>', sol_minmax,
     [arr_input([7, 3, 9, 1, 6, 8, 2, 5]), arr_input([4, 2, 9])], [arr_input([5]), arr_input([2, 1]), arr_input([-10**9, 10**9, 0])],
-    lambda: arr_input([random.randint(-10**9, 10**9) for _ in range(random.randint(1, SIZE))]), large=lambda: arr_input([random.randint(-10**9, 10**9) for _ in range(20001)]))
+    lambda: arr_input([random.randint(-10**9, 10**9) for _ in range(random.randint(1, SIZE))]), large=lambda: arr_input([random.randint(-10**9, 10**9) for _ in range(20001)]), viz='cx-min-max')
 
 
 def sol_second_lb(s):
@@ -969,7 +969,7 @@ def sol_second_lb(s):
     return f"{sorted(a)[-2]} {n + (n - 1).bit_length() - 2}"
 
 
-add('cx-c-second-largest', 'The runner-up and its lower bound', 'complexity', 'lower-bounds', 1400, ['lower bounds', 'tournament'],
+add('cx-c-second-largest', 'The runner-up and its lower bound', 'complexity', 'cases', 1400, ['lower bounds', 'tournament'],
     '<p>The values are distinct. Print the second largest value, and the minimum worst-case number of comparisons needed to find the largest and second largest: n + ⌈log₂ n⌉ − 2.</p><p>A knockout tournament finds the champion in n − 1 comparisons; the runner-up lost directly to the champion, who played ⌈log₂ n⌉ matches — a second mini-tournament among those finishes the job.</p>',
     '<p>First line n (2 ≤ n ≤ 2·10<sup>5</sup>). Second line n distinct integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>).</p>', '<p>Two integers.</p>', sol_second_lb,
     [arr_input([5, 9, 2, 7]), arr_input([1, 2])], [arr_input([2, 1]), arr_input(list(range(64))), arr_input(list(range(65)))],
@@ -1006,12 +1006,12 @@ def gen_subset(n, big=10**9):
     return arr_input(a, extra_before=str(sum(pick) if random.random() < 0.8 else random.randint(0, sum(a))))
 
 
-add('cx-c-subset-count', 'Count the subsets (n ≤ 20)', 'complexity', 'hard-problems', 1300, ['bitmask', 'brute force', 'subset sum'],
+add('cx-c-subset-count', 'Count the subsets (n ≤ 20)', 'complexity', 'growth-classes', 1300, ['bitmask', 'brute force', 'subset sum'],
     '<p>Count the subsets of the n items (including the empty subset) whose values sum to exactly T.</p><p>Subset sum is NP-complete, but n ≤ 20 means only 2<sup>20</sup> ≈ 10<sup>6</sup> subsets: enumerate them as bitmasks.</p>',
     '<p>First line n and T (1 ≤ n ≤ 20, 0 ≤ T ≤ 2·10<sup>10</sup>). Second line n integers (1 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>).</p>', '<p>One integer.</p>', sol_subset_count,
     [arr_input([3, 5, 6, 7], extra_before='13'), arr_input([1, 1, 1], extra_before='2')],
     [arr_input([5], extra_before='0'), arr_input([5], extra_before='5'), arr_input([1] * 20, extra_before='10')],
-    lambda: gen_subset(random.randint(1, 20)), n_rand=6)
+    lambda: gen_subset(random.randint(1, 20)), n_rand=6, viz='cx-subsets')
 
 
 def sol_mitm(s):
@@ -1029,7 +1029,7 @@ def sol_mitm(s):
 
 
 _check(sol_mitm, sol_subset_count, lambda: arr_input([random.randint(1, 8) for _ in range(random.randint(1, 12))], extra_before=str(random.randint(0, 30))))
-add('cx-c-subset-mitm', 'Count the subsets (n ≤ 40)', 'complexity', 'hard-problems', 1800, ['meet in the middle', 'subset sum', 'binary search'],
+add('cx-c-subset-mitm', 'Count the subsets (n ≤ 40)', 'complexity', 'growth-classes', 1800, ['meet in the middle', 'subset sum', 'binary search'],
     '<p>Count the subsets of the n items (including the empty one) whose values sum to exactly T.</p><p>2<sup>40</sup> ≈ 10<sup>12</sup> subsets is too many, and the values are too large for a DP over sums. <b>Meet in the middle</b>: list the 2<sup>20</sup> subset sums of each half, sort one list, and for each sum s of the other half count how many entries equal T − s.</p>',
     '<p>First line n and T (1 ≤ n ≤ 40, 0 ≤ T ≤ 4·10<sup>13</sup>). Second line n integers (1 ≤ a<sub>i</sub> ≤ 10<sup>12</sup>).</p>', '<p>One integer (up to 2<sup>40</sup>).</p>', sol_mitm,
     [arr_input([3, 5, 6, 7], extra_before='13'), arr_input([2, 2, 2, 2], extra_before='4')],
@@ -1067,12 +1067,12 @@ def gen_knap(n, W, wmax, vmax):
 
 
 _check(sol_knap_w, brute_knap, lambda: gen_knap(random.randint(1, 10), random.randint(1, 30), 12, 20))
-add('cx-c-knapsack-weight', '0/1 knapsack, small capacity', 'complexity', 'hard-problems', 1500, ['dynamic programming', 'knapsack', 'pseudo-polynomial'],
+add('cx-c-knapsack-weight', '0/1 knapsack, small capacity', 'complexity', 'growth-classes', 1500, ['dynamic programming', 'knapsack', 'pseudo-polynomial'],
     '<p>n items have weights w<sub>i</sub> and values v<sub>i</sub>. Choose a subset with total weight ≤ W and the largest total value. Print that value.</p><p>W ≤ 2·10<sup>4</sup>: the O(n·W) table over capacities is fast. (It is pseudo-polynomial — fine here because W is small.)</p>',
     '<p>First line n W (1 ≤ n ≤ 100, 1 ≤ W ≤ 2·10<sup>4</sup>). Next n lines: w<sub>i</sub> v<sub>i</sub> (1 ≤ w<sub>i</sub> ≤ 2·10<sup>4</sup>, 1 ≤ v<sub>i</sub> ≤ 10<sup>9</sup>).</p>', '<p>One integer.</p>', sol_knap_w,
     ["4 7\n2 3\n3 4\n4 5\n5 6\n"], ["1 1\n2 100\n", "3 10\n10 1\n10 2\n10 3\n"],
     lambda: gen_knap(random.randint(1, 100), random.randint(1, 20000), random.choice([100, 20000]), 10**9), n_rand=5,
-    large=lambda: gen_knap(100, 20000, 2000, 10**9))
+    large=lambda: gen_knap(100, 20000, 2000, 10**9), viz='cx-knapsack')
 
 
 def sol_knap_v(s):
@@ -1090,7 +1090,7 @@ def sol_knap_v(s):
 
 
 _check(sol_knap_v, brute_knap, lambda: gen_knap(random.randint(1, 10), random.randint(1, 40), 15, 9))
-add('cx-c-knapsack-value', '0/1 knapsack, huge capacity', 'complexity', 'hard-problems', 1800, ['dynamic programming', 'knapsack', 'change of state'],
+add('cx-c-knapsack-value', '0/1 knapsack, huge capacity', 'complexity', 'growth-classes', 1800, ['dynamic programming', 'knapsack', 'change of state'],
     '<p>Same knapsack, but now weights and the capacity go up to 10<sup>9</sup> — a table over capacities is impossible. The values, however, are small.</p><p>Swap the roles: let best[t] be the <b>minimum weight</b> needed to reach total value exactly t. The table has Σv ≤ 2·10<sup>4</sup> columns; the answer is the largest t with best[t] ≤ W.</p>',
     '<p>First line n W (1 ≤ n ≤ 100, 1 ≤ W ≤ 10<sup>9</sup>). Next n lines: w<sub>i</sub> v<sub>i</sub> (1 ≤ w<sub>i</sub> ≤ 10<sup>9</sup>, 1 ≤ v<sub>i</sub> ≤ 200).</p>', '<p>One integer.</p>', sol_knap_v,
     ["4 7\n2 3\n3 4\n4 5\n5 6\n", "3 1000000000\n1000000000 200\n1 1\n999999999 199\n"], ["1 1\n2 100\n"],
@@ -1111,7 +1111,7 @@ def sol_pop_front(s):
     return '\n'.join(out)
 
 
-add('cx-c-pop-front', 'Removing from the front', 'complexity', 'hidden-costs', 1100, ['queue', 'hidden costs'],
+add('cx-c-pop-front', 'Removing from the front', 'complexity', 'estimating-runtime', 1100, ['queue', 'hidden costs'],
     '<p>Process q operations on an empty sequence: <code>1 x</code> appends x at the back; <code>2</code> removes the front element and prints it (it is never empty).</p><p><code>list.pop(0)</code>, <code>shift()</code> and <code>erase(begin())</code> move every remaining element — Θ(n) each, Θ(q²) overall. Keep a head index instead (or a real deque).</p>',
     '<p>First line q (1 ≤ q ≤ 2·10<sup>5</sup>). Next q lines: <code>1 x</code> (1 ≤ x ≤ 10<sup>9</sup>) or <code>2</code>.</p>', '<p>One line per removal.</p>', sol_pop_front,
     ["5\n1 3\n1 4\n2\n1 5\n2\n"], ["2\n1 7\n2\n"],
@@ -1124,7 +1124,7 @@ def sol_member(s):
     return '\n'.join('YES' if x in have else 'NO' for x in L[3].split()[:int(L[2])])
 
 
-add('cx-c-membership', 'Membership queries', 'complexity', 'hidden-costs', 1000, ['hashing', 'sorting', 'hidden costs'],
+add('cx-c-membership', 'Membership queries', 'complexity', 'estimating-runtime', 1000, ['hashing', 'sorting', 'hidden costs'],
     '<p>Given n numbers and q queries, print YES if the query value is among the numbers and NO otherwise.</p><p><code>x in list</code> / <code>indexOf</code> / <code>std::find</code> is a hidden Θ(n) scan — Θ(nq) overall. Use a hash set (O(1) expected per query) or sort once and binary-search (O(log n)).</p>',
     '<p>Line 1: n. Line 2: n integers (|a<sub>i</sub>| ≤ 10<sup>9</sup>). Line 3: q. Line 4: q integers.</p>', '<p>q lines.</p>', sol_member,
     ["5\n4 -2 7 2 9\n4\n2 3 9 -2\n"], ["1\n0\n2\n0 1\n"], gen_lin_cost, large=lambda: gen_lin_cost(20000, 20000))
@@ -1155,4 +1155,4 @@ add('cx-c-dominant-term', 'The dominant term', 'complexity', 'big-o', 900, ['asy
     '<p>Each query is a polynomial c<sub>d</sub>n<sup>d</sup> + … + c<sub>1</sub>n + c<sub>0</sub> with non-negative coefficients, not all zero. Print its tight bound in the form <code>Theta(1)</code>, <code>Theta(n)</code> or <code>Theta(n^k)</code>.</p><p>Constants and lower-order terms do not matter — but a leading coefficient of 0 means that term is not there at all.</p>',
     '<p>First line T (1 ≤ T ≤ 1000). Each next line: d followed by d + 1 coefficients c<sub>d</sub> … c<sub>0</sub> (0 ≤ d ≤ 10, 0 ≤ c ≤ 10<sup>9</sup>).</p>', '<p>T lines.</p>', sol_dominant,
     [qlines([(2, 3, 0, 7), (3, 0, 0, 5, 1), (0, 42)])], [qlines([(10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0), (1, 1000000000, 0)])],
-    gen_dominant, n_rand=5)
+    gen_dominant, n_rand=5, viz='cx-race')

@@ -1,0 +1,206 @@
+import type { Question } from '../../../questions/types'
+
+const topic = 'topo'
+
+/** Quiz questions for lessons 1–3: DAGs, Kahn's algorithm, DFS order. */
+export const questions1: Question[] = [
+  /* ── DAGs ── */
+  {
+    id: 'topo-q-walk-ask', topic, page: 'dags', kind: 'mcq', difficulty: 'easy',
+    title: 'Where does the walk stop?',
+    prompt: 'The walk has gone A → B → C. It always takes the first arrow alphabetically. Where will it stop?',
+    options: ['C', 'D', 'E', 'F'],
+    answer: 2,
+    explain: 'C has one arrow, C→E, and E has none, so the walk stops at E, a sink. D and F are never visited, because the walk only ever follows the first arrow.',
+  },
+  {
+    id: 'topo-q-dag-def', topic, page: 'dags', kind: 'mcq', difficulty: 'easy',
+    title: 'What a DAG is',
+    prompt: 'What is a DAG?',
+    options: ['A directed graph with no directed cycle', 'A directed graph where every node has an arrow out', 'A tree with arrows', 'An undirected graph with no cycle'],
+    answer: 0,
+    explain: 'Directed Acyclic Graph: arrows, and no way to follow them back to where you started. A tree with arrows is one kind of DAG, but a DAG may have a node with two parents. An undirected graph with no cycle is a forest.',
+  },
+  {
+    id: 'topo-q-which-dag', topic, page: 'dags', kind: 'multi', difficulty: 'easy',
+    title: 'Which are DAGs?',
+    prompt: 'Which of these directed graphs are DAGs?',
+    options: ['A→B, B→C, A→C', 'A→B, B→A', 'A→B, C→B, C→D', 'A→B, B→C, C→A', 'A single node with no arrows'],
+    answers: [0, 2, 4],
+    explain: 'A→B→A and A→B→C→A follow arrows back to the start, so they are cycles. A→B, B→C, A→C has two routes from A to C, but neither comes back: still a DAG. A single node has nothing to loop through.',
+  },
+  {
+    id: 'topo-q-valid-orders', topic, page: 'dags', kind: 'multi', difficulty: 'easy',
+    title: 'Which orders work?',
+    prompt: 'The rules are A→C, B→C and C→D. Which orders obey all of them?',
+    options: ['A B C D', 'B A C D', 'A C B D', 'C A B D', 'B A D C'],
+    answers: [0, 1],
+    explain: 'C must come after both A and B, and D after C. A C B D puts C before B; C A B D puts C first; B A D C puts D before C. A and B have no rule between them, so either can go first.',
+  },
+  {
+    id: 'topo-q-source-exists', topic, page: 'dags', kind: 'mcq', difficulty: 'medium',
+    title: 'Always a start',
+    prompt: 'Which statement is true for every DAG with at least one node?',
+    options: ['It has at least one source and at least one sink', 'It has exactly one source', 'Every node has an arrow in or out', 'It has at least n − 1 arrows'],
+    answer: 0,
+    explain: 'Walk forward along arrows: no node repeats, so you stop at a sink. Walk backwards and you stop at a source. There can be many sources (a DAG with no arrows has n of them), and a DAG can have 0 arrows.',
+  },
+  {
+    id: 'topo-q-count-orders', topic, page: 'dags', kind: 'numeric', difficulty: 'medium',
+    title: 'Count the orders',
+    prompt: 'The rules are A→B, A→C, B→D and C→D (a diamond). How many topological orders are there?',
+    answer: 2,
+    explain: 'A must be first and D last. B and C have no rule between them, so the middle is B C or C B: A B C D and A C B D.',
+  },
+  {
+    id: 'topo-q-real-dags', topic, page: 'dags', kind: 'multi', difficulty: 'easy',
+    title: 'Spot the DAG',
+    prompt: 'Which of these are naturally DAGs that need a topological order?',
+    options: ['Course prerequisites', 'The steps that build a program from its source files', 'A map of two-way streets', 'The steps of a recipe', 'Friendships'],
+    answers: [0, 1, 3],
+    explain: 'Prerequisites, build steps and recipe steps are all "do this before that" rules. Two-way streets and friendships are symmetric relations: plain undirected edges, with no "before".',
+  },
+
+  /* ── Kahn's algorithm ── */
+  {
+    id: 'topo-q-kahn-ask', topic, page: 'kahn', kind: 'array', difficulty: 'easy',
+    title: 'Predict the order',
+    prompt: 'D and A are written, and the queue holds B then C. Write the **full** order Kahn\'s algorithm will produce, from the first task.',
+    answer: ['D', 'A', 'B', 'C', 'E', 'F'],
+    placeholder: 'D A …',
+    explain: 'B leaves next (it is at the front) and lowers E to 1. C leaves and lowers E to 0, so E joins. E frees F. The full order is D A B C E F. Writing C before B ignores the queue order.',
+  },
+  {
+    id: 'topo-q-heap-ask', topic, page: 'kahn', kind: 'array', difficulty: 'medium',
+    title: 'Predict the smallest order',
+    prompt: 'C and D are written, and the free list is A, E. Always taking the smallest free task, what is the **full** order?',
+    answer: ['C', 'D', 'A', 'E', 'B', 'F'],
+    placeholder: 'C D …',
+    explain: 'A is smaller than E, so it goes next and lowers F to 1. Then E, which frees B. Then B, which frees F. The full order is C D A E B F. A plain queue would have taken E before A, because E was free first.',
+  },
+  {
+    id: 'topo-q-cycle-ask', topic, page: 'kahn', kind: 'numeric', difficulty: 'medium',
+    title: 'How many get written?',
+    prompt: 'A and F are written and the queue is now empty. How many of the 6 tasks will Kahn\'s algorithm write in total?',
+    answer: 2,
+    explain: 'The queue is empty, so the algorithm stops with just A and F. B, C and D each wait for another one of them (B→C→D→B), and E waits for C. None of their counts can reach 0.',
+  },
+  {
+    id: 'topo-q-kahn-first', topic, page: 'kahn', kind: 'mcq', difficulty: 'easy',
+    title: 'Who starts in the queue?',
+    prompt: 'The arrows are E→A, A→C, B→C and D→B. Which tasks start in the queue?',
+    options: ['E and D', 'A and B', 'C only', 'E only'],
+    answer: 0,
+    explain: 'The queue starts with the tasks nothing points into. A has E→A, B has D→B and C has two arrows in. E and D have none. C has nothing going **out**, which makes it a sink, the opposite.',
+  },
+  {
+    id: 'topo-q-kahn-order', topic, page: 'kahn', kind: 'array', difficulty: 'medium',
+    title: 'Run Kahn by hand',
+    prompt: 'Arrows: 1→3, 2→3, 3→4, 2→5, 5→4 (each node\'s arrows in this order). The queue starts as 1, 2. What order does Kahn\'s algorithm write?',
+    answer: [1, 2, 3, 5, 4],
+    placeholder: '1 2 …',
+    explain: '1 lowers 3 to 1. 2 lowers 3 to 0 (3 joins) and 5 to 0 (5 joins). 3 lowers 4 to 1. 5 lowers 4 to 0 (4 joins). So 1 2 3 5 4. Writing 4 before 5 forgets the arrow 5→4.',
+  },
+  {
+    id: 'topo-q-kahn-count', topic, page: 'kahn', kind: 'numeric', difficulty: 'easy',
+    title: 'How many decrements?',
+    prompt: 'Kahn\'s algorithm runs on a DAG with 7 nodes and 10 arrows. How many times in total is some in-degree lowered by one?',
+    answer: 10,
+    explain: 'Every node is written exactly once, and when it is written each of its arrows lowers one count once. So each arrow causes exactly one decrement: 10. This is why the algorithm is O(V + E).',
+  },
+  {
+    id: 'topo-q-kahn-cycle-test', topic, page: 'kahn', kind: 'mcq', difficulty: 'medium',
+    title: 'Stopped early',
+    prompt: 'Kahn\'s algorithm stops with 5 of 8 nodes written. What do you know?',
+    options: ['The graph has a cycle, and each of the 3 others is on a cycle or reached from one', 'The 3 unwritten nodes form one cycle', 'The graph is disconnected', 'The queue was started with too few nodes'],
+    answer: 0,
+    explain: 'A node is never written exactly when it waits, directly or not, on a node of a cycle. The 3 nodes need not all be on the cycle: a node after the cycle is stuck too. A disconnected DAG is no problem: every piece has its own sources.',
+  },
+  {
+    id: 'topo-q-kahn-fill', topic, page: 'kahn', kind: 'fill', difficulty: 'easy',
+    title: 'Fill in the core of Kahn',
+    prompt: 'Complete the Python loop. `queue` starts with every node whose in-degree is 0.',
+    lang: 'python',
+    code: `for u in queue:
+    for v in adj[u]:
+        indeg[v] [[0]] 1
+        if indeg[v] == [[1]]:
+            queue.append(v)`,
+    blanks: [['-='], ['0']],
+    explain: 'Writing u removes one arrow into v, so its count drops by 1; when it reaches 0, v waits for nothing and joins the queue. Appending while iterating makes the list act as a queue.',
+  },
+  {
+    id: 'topo-q-unique', topic, page: 'kahn', kind: 'mcq', difficulty: 'medium',
+    title: 'Only one order',
+    prompt: 'When does a DAG have exactly one topological order?',
+    options: ['When Kahn\'s queue never holds more than one node at a time', 'When it has exactly one source', 'When it has n − 1 arrows', 'When it is connected'],
+    answer: 0,
+    explain: 'Two free nodes at once can go in either order, giving two orders. One source is not enough: A→B, A→C has one source and two orders. Equivalently, every two consecutive nodes of the order must be joined by an arrow.',
+  },
+  {
+    id: 'topo-q-kahn-complexity', topic, page: 'kahn', kind: 'mcq', difficulty: 'easy',
+    title: 'Cost of Kahn',
+    prompt: 'What does Kahn\'s algorithm (with a plain queue) cost on V nodes and E arrows?',
+    options: ['O(V + E)', 'O(V · E)', 'O(V²)', 'O(E log V)'],
+    answer: 0,
+    explain: 'Counting in-degrees reads every arrow once; each node enters and leaves the queue once; each arrow lowers one count once. O(E log V) is the min-heap version, which also gives the smallest order.',
+  },
+
+  /* ── DFS order ── */
+  {
+    id: 'topo-q-dfs-ask', topic, page: 'dfs-order', kind: 'mcq', difficulty: 'medium',
+    title: 'Who finishes next?',
+    prompt: 'E, D and B have finished; the path is back at A, whose next arrow is A→C. Which node finishes next?',
+    options: ['A', 'C', 'D', 'F'],
+    answer: 1,
+    explain: 'DFS enters C. C\'s only arrow goes to D, which is already finished, so C has nothing left and finishes. A finishes only after C. F is not reached from A at all; it is a later root.',
+  },
+  {
+    id: 'topo-q-dfs-reverse', topic, page: 'dfs-order', kind: 'mcq', difficulty: 'medium',
+    title: 'Why reverse?',
+    prompt: 'Why is the finish order **reversed** to get a topological order?',
+    options: ['For every arrow u→v, v finishes before u', 'DFS visits nodes from the last to the first', 'Reversing removes cycles', 'The finish order is already a topological order of the same graph'],
+    answer: 0,
+    explain: 'A node finishes only after everything it points to has finished, so every arrow goes from a later finisher to an earlier one. Reversing puts u before v. The unreversed finish order is a topological order of the graph with every arrow flipped.',
+  },
+  {
+    id: 'topo-q-dfs-preorder', topic, page: 'dfs-order', kind: 'mcq', difficulty: 'medium',
+    title: 'Writing nodes on entry',
+    prompt: 'Arrows A→C and B→C. DFS from A, then from B, writing each node when it is **entered**, gives A C B. Is that a topological order?',
+    options: ['No: the arrow B→C points backwards', 'Yes: DFS always respects arrows', 'Yes: A comes first', 'No: A and B must be adjacent'],
+    answer: 0,
+    explain: 'C is entered from A before B is ever seen, so preorder writes C before B, breaking B→C. Finish order is C, A, B; reversed, B A C, which is valid.',
+  },
+  {
+    id: 'topo-q-dfs-result', topic, page: 'dfs-order', kind: 'array', difficulty: 'medium',
+    title: 'Run it by hand',
+    prompt: 'Arrows A→B, A→C, B→D, C→D. DFS starts at A and tries neighbours alphabetically. What is the **reversed** finish order?',
+    answer: ['A', 'C', 'B', 'D'],
+    placeholder: 'A …',
+    explain: 'A → B → D: D finishes, then B. Back at A, go to C; its arrow to D finds D finished, so C finishes, then A. Finish order D B C A; reversed A C B D. A B C D is also a valid order, but it is not what this DFS produces.',
+  },
+  {
+    id: 'topo-q-dfs-first-finish', topic, page: 'dfs-order', kind: 'mcq', difficulty: 'easy',
+    title: 'The first to finish',
+    prompt: 'In a DFS of a DAG, the very first node to finish is always…',
+    options: ['A sink (no arrows out)', 'A source (no arrows in)', 'The start node', 'The node with the most arrows'],
+    answer: 0,
+    explain: 'A node can finish only when all its arrows lead to finished nodes. Before anything has finished, that means it has no arrows out at all. That is why the reversed list ends with a sink.',
+  },
+  {
+    id: 'topo-q-dfs-vs-kahn', topic, page: 'dfs-order', kind: 'match', difficulty: 'medium',
+    title: 'Which tool?',
+    prompt: 'Match each need with the simplest tool.',
+    left: ['The alphabetically smallest order', 'The number of rounds (semesters)', 'Print the cycle itself', 'Order a chain of 200,000 nodes in Python'],
+    right: ['Kahn with a min-heap', 'Kahn in layers', 'DFS with three colours and a path stack', 'Kahn\'s algorithm (no recursion)'],
+    explain: 'Kahn\'s free set makes "smallest" and "rounds" natural. DFS keeps the current path, which is exactly the cycle when an arrow hits a grey node. Recursion 200,000 deep crashes Python, so use Kahn or an explicit stack.',
+  },
+  {
+    id: 'topo-q-dfs-stack', topic, page: 'dfs-order', kind: 'mcq', difficulty: 'medium',
+    title: 'The crash',
+    prompt: 'Recursive DFS topological sort crashes on a chain 1→2→…→200000 in Java. What is the best fix?',
+    options: ['Use Kahn\'s algorithm or DFS with your own stack', 'Sort the arrows first', 'Start the DFS from the last node', 'Mark nodes visited earlier'],
+    answer: 0,
+    explain: 'Each recursive call uses stack space, and a chain makes 200,000 nested calls: the default stack overflows. Starting from the last node avoids it only on this exact input; the general fix is to not recurse.',
+  },
+]

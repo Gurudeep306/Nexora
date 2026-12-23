@@ -35,7 +35,7 @@ interface Props {
   /** Workshop problems have no decomposition notes or translation */
   custom?: boolean
   /** NexoraGuru Learn problems: the written solution, shown in its own tab. */
-  learnSolution?: { slug: string; editorial: string | null; solutions: Partial<Record<Lang, string>> }
+  learnSolution?: { slug: string; editorial: string | null; solutions: Partial<Record<Lang, string>>; topic?: string; viz?: { algo: string; input?: Record<string, string> } | null }
   /** Put a source's starter code (LeetCode) into the editor. */
   onUseStarter?: (code: string, langSlug: string) => void
   /** The editor's current language, to offer the matching starter code. */

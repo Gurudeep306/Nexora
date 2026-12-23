@@ -9,6 +9,9 @@
  *   • every question is well-formed (answer index in range, order/match sizes…)
  *   • every animation runs on its default input (and 5 random inputs) without
  *     throwing, produces frames, and every step it lights up exists in its code
+ *   • a topic rebuilt in lesson format 2 (meta.format === 2) keeps the text
+ *     budget and the rhythm of docs/dsa/LESSON-FORMAT.md (learn-budget.mjs), and
+ *     every paused question (viz ask) stops on a step its animation reaches
  *
  *   node scripts/check-learn.mjs              # all topics
  *   node scripts/check-learn.mjs graph-basics # one topic
@@ -17,6 +20,7 @@ import { createServer } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { lessonProblems, pageKind, walk } from './learn-budget.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PROBLEMS_DIR = path.resolve(root, '..', 'src', 'learn', 'problems')
@@ -24,6 +28,14 @@ const only = process.argv.slice(2)
 
 const server = await createServer({ root, configFile: path.join(root, 'vite.config.ts'), server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' })
 let errors = 0
+/** An animation's input as the player parses it: its defaults, overridden by a viz block's `initial`. */
+const inputOf = (a, initial = {}) =>
+  Object.fromEntries(
+    a.inputs.map((f) => {
+      const text = String(initial[f.name] ?? f.default).trim()
+      return [f.name, f.type === 'array' ? text.split(/[\s,]+/).filter(Boolean).map(Number) : f.type === 'number' ? Number(text) : text]
+    }),
+  )
 let warnings = 0
 const err = (topic, msg) => {
   errors++
@@ -177,8 +189,25 @@ try {
       pageIds.add(p.id)
       if (!/^[a-z0-9-]+$/.test(p.id)) err(T, `page id "${p.id}" must be lowercase-kebab`)
       if (!p.blocks.length) err(T, `page ${p.id} is empty`)
-      for (const b of p.blocks) {
+      for (const { b } of walk(p.blocks)) {
         if (b.t === 'viz' && !reg.getAlgorithm(b.algo)) err(T, `page ${p.id}: viz block uses unknown animation "${b.algo}"`)
+        if (b.t === 'viz' && b.ask?.length) {
+          const a = reg.getAlgorithm(b.algo)
+          let frames = []
+          try {
+            frames = a ? a.run(inputOf(a, b.initial)) : []
+          } catch {
+            /* reported with the animation */
+          }
+          for (const q of b.ask) {
+            if (!bank.has(q.q)) err(T, `page ${p.id}: viz ${b.algo} asks unknown question "${q.q}"`)
+            if (a && frames.filter((f) => f.step === q.at).length < (q.nth ?? 1)) err(T, `page ${p.id}: viz ${b.algo} never reaches step "${q.at}"${q.nth ? ` ${q.nth} times` : ''} on its input, so its question would never show`)
+            // A pause on the very first picture shows its question before the learner has pressed play.
+            let seen = 0
+            const at = frames.findIndex((f) => f.step === q.at && ++seen === (q.nth ?? 1))
+            if (at === 0) err(T, `page ${p.id}: viz ${b.algo} pauses on its first picture ("${q.at}"), before anything has run; pause on a later step`)
+          }
+        }
         if (b.t === 'viz' && b.initial) {
           const a = reg.getAlgorithm(b.algo)
           for (const k of Object.keys(b.initial)) if (a && !a.inputs.some((f) => f.name === k)) err(T, `page ${p.id}: viz ${b.algo} has no input named "${k}"`)
@@ -187,7 +216,11 @@ try {
         if (b.t === 'code' && !Object.keys(b.code).length) err(T, `page ${p.id}: empty code block`)
       }
     }
-    const unused = [...algos.keys()].filter((id) => !topic.pages.some((p) => p.blocks.some((b) => b.t === 'viz' && b.algo === id)))
+    if (meta.format === 2)
+      topic.pages.forEach((p, i) => {
+        for (const m of lessonProblems(p, pageKind(p, i, topic.pages.length))) err(T, `page ${p.id} (format 2): ${m}`)
+      })
+    const unused = [...algos.keys()].filter((id) => !topic.pages.some((p) => [...walk(p.blocks)].some(({ b }) => b.t === 'viz' && b.algo === id)))
     if (unused.length) warn(T, `animations not used on any page: ${unused.join(', ')}`)
     const nCode = topic.questions.filter((q) => q.kind === 'code').length
     totals.algos += algos.size
