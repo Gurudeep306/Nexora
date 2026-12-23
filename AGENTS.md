@@ -821,7 +821,7 @@ the model farm.
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
   course labs"; a lab that compiles with warnings fails). `scripts/languages/first-screen.cjs <topic>`
   opens every page: picture, sentence and buttons on the first screen, text in pictures never under 11 px. Every folder with
-  an `in/` is written in it (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  an `in/` is in the new format (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
   Its home (`pages/learn-ink/InkLanguages.tsx`, a page per language beside it)
   reads the path from the registry. "Your next language" compares 44 small jobs
   (`pages/learn-ink/languages/compare-data.ts`): never type a result there
