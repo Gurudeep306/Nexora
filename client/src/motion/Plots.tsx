@@ -21,7 +21,7 @@ function Words({ t, tone, opacity = 1, line }: { t: SpaceText; tone?: string; op
   )
 }
 
-function Space({ p }: { p: Extract<DrawPlot, { kind: 'space' }> }) {
+export function Space({ p }: { p: Extract<DrawPlot, { kind: 'space' }> }) {
   const seen = (id: string) => (p.fresh.has(id) ? p.fade : 1)
   // Marks fade in while the clock line passes them.
   const passed = (y: number) => Math.max(0, Math.min(1, (p.line - y) / 10 + 1))
@@ -84,7 +84,7 @@ function Space({ p }: { p: Extract<DrawPlot, { kind: 'space' }> }) {
         )
       })}
       {p.states.map((w) => p.line < w.y - 0.5 ? null : (
-        <g key={w.id} className="nm-st-state" data-now={p.line < w.until - 0.5 || undefined} opacity={seen(w.id)}>
+        <g key={w.id} className="nm-st-state" data-tone={w.event} data-now={p.line < w.until - 0.5 || undefined} opacity={seen(w.id)}>
           <path d={`M${w.x - 4},${w.y}h8`} />
           <text x={w.x + w.side * 9} y={w.at} textAnchor={w.side < 0 ? 'end' : 'start'} dominantBaseline="central">
             {w.text}

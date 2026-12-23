@@ -85,7 +85,7 @@ export const views: Views = {
 | Kind | Shows | Notes |
 |---|---|---|
 | `map` | Machines, links with speeds or costs, numbered switch ports, packets | A packet is at a node or `[a, b, t]` on a link; `via` names the nodes it passes. **Copied or cut**: new packets with `from: "old id"` start where the old one was. **Dropped**: tone `bad`, then leave it out. `segs` shows its headers |
-| `time` | Space across, time down, to scale: frames as slanted bands, braces, moments, a label beside each host | `lost` ends a band on the way; `now` hides what is still to come. `Lane.note` is the state label |
+| `time` | Space across, time down, to scale: frames as slanted bands, braces, moments, a label beside each host | Give all sends from the first step and move `now`: what is below it is not drawn yet. `tt: 0` is an arrow (an ACK); `lost` ends a band on the way; `shared` hatches collisions by itself. `Lane.note` is the state label: earlier ones stay, in grey |
 | `header` | A header by bit position, `width` bits a row | Mark single fields with `tone`; `was` shows the value before |
 | `bits` | Rows of equal cells: bits, frame numbers, slots; `ranges` are named brackets | The long division shifts rows with `shift` |
 | `unit` | Bars cut into headers and data, one row per layer or fragment | Layer colours |

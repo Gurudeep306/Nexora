@@ -160,7 +160,7 @@ export interface SpaceData {
   /** A point at a place and time (the collision is noticed). */
   dots: { id: string; place: string; t: number; tone: Tone }[]
   /** What a machine is doing from a time on ("SYN-SENT"), beside it until its next state. */
-  states: { id: string; place: string; t: number; text: string }[]
+  states: { id: string; place: string; t: number; text: string; side?: 'left' | 'right'; /** An event, not a state: it keeps its colour when something follows it. */ event?: Tone }[]
   /** The clock: only what has happened by now is drawn. null: all of it. */
   now: number | null
   /** What one unit of time stands for in the labels, and its name ("µs"). */

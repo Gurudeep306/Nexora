@@ -91,8 +91,8 @@ export interface Lane {
   id: string
   name: string
   x: number
-  /** What it is doing at this step: "SYN-SENT", "cwnd 4". */
-  note?: string
+  /** What it is doing: "SYN-SENT", "cwnd 4". One text holds from this step's `now`; a list says when each begins. */
+  note?: string | { at: number; text: string }[]
   tone?: Tone
 }
 /** A frame sent from one lane towards another: a slanted band, `tt` thick, that arrives `tp` later. */
@@ -139,7 +139,9 @@ export interface TimePanel extends Base {
   sends: Send[]
   braces?: Brace[]
   moments?: Moment[]
-  /** A line across: the present moment. Nothing below it has happened. */
+  /** One cable everybody hears: where frames of different senders overlap, the panel hatches a collision by itself. */
+  shared?: boolean
+  /** A line across: the present moment. Nothing below it has happened, so it is not drawn yet: give all sends at once and move `now`. */
   now?: number
 }
 

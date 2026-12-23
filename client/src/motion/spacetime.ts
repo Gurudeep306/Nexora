@@ -124,7 +124,7 @@ export interface SpacePlot {
   moments: { id: string; y: number; at: number; text: string; tone: Tone }[]
   dots: { id: string; x: number; y: number; tone: Tone }[]
   /** `until`: where its next state begins (px); `at`: where its text stands. */
-  states: { id: string; x: number; y: number; at: number; until: number; side: -1 | 1; text: string }[]
+  states: { id: string; x: number; y: number; at: number; until: number; side: -1 | 1; text: string; event?: Tone }[]
 }
 
 export type Measure = (text: string, size: number) => number
@@ -207,7 +207,7 @@ export function spaceLayout(s: Structure, metrics: SpaceMetrics | undefined, wid
     const here = all.spans.filter((x) => outer(all, x.place, x.side) === side)
     const w = Math.max(0, ...here.map((x) => 16 + (flat(x.label) ? measure(x.label, TEXT) : TEXT + 2)))
     // States stand next to the cable, the spans outside them.
-    const st = Math.max(0, ...all.states.filter((x) => outer(all, x.place) === side).map((x) => measure(x.text, TEXT) + 14))
+    const st = Math.max(0, ...all.states.filter((x) => outer(all, x.place, x.side) === side).map((x) => measure(x.text, TEXT) + 14))
     return { w, st, n: Math.max(0, ...here.map((x) => run.col[spanKey(x)] + 1)) }
   }
   const [L, R] = [room(-1), room(1)]
@@ -315,12 +315,13 @@ export function spaceLayout(s: Structure, metrics: SpaceMetrics | undefined, wid
       return { key: `${x.id}|${x.t}`, at: last }
     })
   const states = d.places.flatMap((p) => {
-    let low = -Infinity
+    const low = { [-1]: -Infinity, 1: -Infinity }
     const mine = d.states.filter((x) => x.place === p.name).sort((a, b) => a.t - b.t)
-    const side: -1 | 1 = outer(all, p.name) || 1
     return mine.map((x, i) => {
-      low = Math.max(Y(x.t), low + TEXT + 2)
-      return { id: x.id, x: X(p.name), y: Y(x.t), at: low, until: mine[i + 1] ? Y(mine[i + 1].t) : Infinity, side, text: x.text }
+      const side: -1 | 1 = outer(all, p.name, x.side) || (x.side === 'left' ? -1 : 1)
+      low[side] = Math.max(Y(x.t), low[side] + TEXT + 2)
+      const next = mine.slice(i + 1).find((y) => !y.event)
+      return { id: x.id, x: X(p.name), y: Y(x.t), at: low[side], until: next && !x.event ? Y(next.t) : Infinity, side, text: x.text, event: x.event }
     })
   })
   return {
