@@ -2801,7 +2801,8 @@
       "pitfalls": [
         "Thinking LR(1)'s extra power fixes ambiguity — no deterministic parser can."
       ],
-      "verification": "Every LL(1) and LR(1) grammar is unambiguous; G is not."
+      "verification": "Every LL(1) and LR(1) grammar is unambiguous; G is not.",
+      "shortcut": "c is a choice of F **and** of H. So c has two parse trees, and no LL or LR parser can take an ambiguous grammar: **D**.\n\n- **Works when:** two choices of one variable lead to the same whole string.\n- **Fails when:** they only start alike. `S → F x | H y` with the same F and H is not LL(1), but it is LR(1)."
     },
     "cse-2015-3-cs-32": {
       "approach": "Nested matches (outer $a^m \\dots b^m$, inner $b^n a^n$) fit a stack; crossed matches ($a^m b^n a^m b^n$) do not.",

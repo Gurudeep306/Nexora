@@ -1046,7 +1046,8 @@
           "reason": "True: an LR(k) parser yields a unique rightmost derivation, so the grammar is unambiguous."
         }
       ],
-      "verification": "The two-production example shows distinct leftmost and rightmost derivations."
+      "verification": "The two-production example shows distinct leftmost and rightmost derivations.",
+      "shortcut": "Test A on `S → A B`: leftmost replaces A first, rightmost B first. The derivations differ and the tree is the same. So A is false, and **A** is the key.\n\n- **Works when:** a statement mixes derivations with trees: “same” is true for the tree only.\n- **Fails when:** every form has at most one variable, as with `S → a S | b`. There the two derivations are the same."
     },
     "cse-2001-a-19": {
       "approach": "Running shorter jobs first completes the most jobs in any time interval, so SJF maximises throughput.",
@@ -5134,7 +5135,8 @@
         "The paper says \"start symbol B\", a misprint for E; without it E would not get \\$.",
         "+ and * are not in FOLLOW(E) — they never appear after E in any production."
       ],
-      "verification": "Derivation $E \\Rightarrow (E) \\Rightarrow (aA) \\Rightarrow (a)$ shows `)` after A; $E \\Rightarrow aA \\Rightarrow a$ shows the end marker \\$ after A."
+      "verification": "Derivation $E \\Rightarrow (E) \\Rightarrow (aA) \\Rightarrow (a)$ shows `)` after A; $E \\Rightarrow aA \\Rightarrow a$ shows the end marker \\$ after A.",
+      "shortcut": "E ends a rule of A (`A → + E`) and A ends a rule of E (`E → a A`), so their FOLLOW sets are equal: one computation gives both. `$` comes from the start and `)` from `( E )`, so both are $\\{), \\$\\}$.\n\n- **Works when:** each variable ends a rule of the other.\n- **Fails when:** only one does. With `E → a A b` in place of `a A`, b follows A but not E."
     },
     "cse-2001-b-64-b": {
       "approach": "Fill M[X, t] with X → α for each t in FIRST(α); when α can derive ε, also for each t in FOLLOW(X). Use the FIRST/FOLLOW sets of part (a).",
@@ -5219,7 +5221,8 @@
       "pitfalls": [
         "Placing A → ε under FIRST instead of FOLLOW."
       ],
-      "verification": "Parsed `(a+a)`: E→(E), E→aA, A→+E, E→aA, A→ε on `)`, then match `)` and accept on \\$."
+      "verification": "Parsed `(a+a)`: E→(E), E→aA, A→+E, E→aA, A→ε on `)`, then match `)` and accept on \\$.",
+      "shortcut": "Four rules start with a token: one cell each. `A → ε` goes under FOLLOW(A) = $\\{), \\$\\}$: two cells. Six cells in all, and none is used twice.\n\n- **Works when:** you count the cells first: 4 + 2. A table with another number is wrong.\n- **Fails when:** a right side starts with a variable. `E → A a` alone fills three columns: `+`, `*` and a."
     },
     "cse-2001-b-65": {
       "approach": "A repeat-until loop runs its body first and tests afterwards, so one label at the top of the body is enough: emit label, body code, condition code, then jump back to the label while the condition variable is 0 (false).",

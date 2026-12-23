@@ -195,12 +195,12 @@ A printed `A → ε` under t says: t is in `FOLLOW(A)`. An empty printed cell in
 - **Example:** `R → ε` is printed under f only, `$` is empty: so `FOLLOW(R)` has f and not `$`.
 :::
 
-:::trick{#trick-one-variable title="Whose first token is it?" depth="quick"}
-If only one rule in the whole grammar begins with t, a cell under t can hold only that rule, or a rule that reaches it, or a rule that vanishes.
+:::trick{#trick-climb title="Climb from the token" depth="quick"}
+Find the rule that begins with t. Then climb: which rules begin with its variable, and so on? All of them stand in the column of t.
 
-- **Works when:** t begins one rule only.
-- **Fails when:** t also stands behind a vanishing variable. In `S → A c`, `A → ε`, c comes to the front of S.
-- **Example:** `S → A x | B y`, `A → p`, `B → q`: under q only `S → B y` can stand.
+- **Works when:** nothing in front of t can vanish.
+- **Fails when:** it can. In `S → A c`, `A → ε`, c starts S, though no rule begins with it.
+- **Example:** `S → A x | B y`, `A → p`, `B → q`: under q stand `B → q` and `S → B y`.
 :::
 
 ::::example{#ex-cell-blank view="row" level="easy" title="Is this cell empty?" adds="an empty cell needs two times no" depth="quick"}
@@ -391,6 +391,22 @@ Cut off the matched `a a`.
 :::
 
 :::machine{#mv-run-moves spec="cd-04-ex-run-moves" depth="quick"}
+:::
+::::
+
+::::example{#ex-run-panic view="row" level="medium" title="Go on after an error" adds="panic mode: skip to a token that can follow" depth="quick"}
+`S → A ;`, `A → id | ( A )`, input `( ) ;`. The cell `M[A, )]` is empty. How does the parser go on?
+
+:::step{why="In panic mode it skips tokens until one from a chosen set comes, often FOLLOW(A) = {), ;}."}
+`)` is in the set already, so nothing is skipped.
+:::
+
+:::step{why="The parser acts as if A had been there."}
+It reports the error and removes A from the stack.
+:::
+
+:::answer
+It matches `)` and `;` as usual. One mistake gives **one** message, and the rest is still checked.
 :::
 ::::
 

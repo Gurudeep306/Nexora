@@ -1,7 +1,7 @@
 {
   "kind": "compiler",
   "view": "ll/order",
-  "title": "Which rule comes third?",
+  "title": "Which rule comes second?",
   "data": {
     "rules": [
       "S → a S B | c",

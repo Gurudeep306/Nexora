@@ -3533,7 +3533,8 @@
         "Forgetting that _ ∈ FOLLOW(VarTail) (via FIRST(ExprTail)), which puts rule 8 under _.",
         "Leaving ) out of FOLLOW(Expr) — it comes from rules 2 and 7."
       ],
-      "verification": "Parsed the input id ( id ) \\$ with the table: Goal→9, Expr→3, Var→6, match id, VarTail→7, … every lookup hit exactly one rule and the input was accepted."
+      "verification": "Parsed the input id ( id ) \\$ with the table: Goal→9, Expr→3, Var→6, match id, VarTail→7, … every lookup hit exactly one rule and the input was accepted.",
+      "shortcut": "Every rule but two shows its token or starts with one variable, so it goes under that FIRST set. Only the two λ-rules need FOLLOW: ExprTail gets `)` and `$`, and VarTail gets `_` as well, because ExprTail stands after Var.\n\n- **Works when:** only the λ-rules can vanish.\n- **Fails when:** a rule vanishes without printing λ, as `X → Y Z` with both empty. It needs FOLLOW too."
     },
     "cse-1995-b-57-a": {
       "approach": "Unary minus binds tighter than *, and the parentheses group b+c first, so the tree is * over a and uminus(+(b, c)).",
@@ -3624,7 +3625,8 @@
       "pitfalls": [
         "Arguing only from left recursion — a cycle such as $A\\to B$, $B\\to A$ is not immediately left recursive, but the ambiguity argument still applies."
       ],
-      "verification": "Example: $S\\to S \\mid a$. The string $a$ has trees $S\\to a$ and $S\\to S\\to a$, and $M[S,a]$ holds both productions."
+      "verification": "Example: $S\\to S \\mid a$. The string $a$ has trees $S\\to a$ and $S\\to S\\to a$, and $M[S,a]$ holds both productions.",
+      "shortcut": "Go through ambiguity. A cycle $A \\Rightarrow^+ A$ can be put into the tree of a string any number of times, so the string has many trees. LL(1) grammars give one tree per string.\n\n- **Works when:** A is used in the derivation of some string.\n- **Fails when:** A is useless. `S → a`, `A → A` has a cycle that no string uses, and S is still unambiguous."
     },
     "cse-1995-b-58-a": {
       "approach": "In Pascal, `with R do` opens the field names of record R as the innermost scope, so they hide the outer variables of the same name inside the with-body. The name after `with` itself is resolved in the enclosing scope.",

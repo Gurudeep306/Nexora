@@ -5030,7 +5030,8 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "`A → S` and `B → S` copy the FIRST set of S, so FIRST(A) holds ε: that removes B and D. B ends a rule of S, and S is the start, so `$` is in FOLLOW(B): C is out. **A** is left.\n\n- **Works when:** a rule is a single variable, or the start symbol ends with the variable.\n- **Fails when:** that variable is not at the end. A is followed by a token in both rules, so `$` is **not** in FOLLOW(A)."
     },
     "cse-2012-cs-53": {
       "approach": "Fill each cell with the LL(1) rule: put X → α in M[X, t] for t ∈ FIRST(α); if α is nullable also for every t ∈ FOLLOW(X). Use FOLLOW(S) = FOLLOW(B) = {a, b, \\$} from Q52.",
@@ -5159,7 +5160,8 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "The table already shows `S → ε` under `$`, so ε also goes under every other token of FOLLOW(S). a and b follow S through `A → S`, so E1 and E2 hold two rules. E3 lies in row B, so it is `B → S`: **C**.\n\n- **Works when:** you use the row name: E1 and E2 hold rules of S, E3 a rule of B.\n- **Fails when:** you trust one printed ε-cell to be the only one. It proves that `$` follows S, not that nothing else does."
     },
     "cse-2012-cs-54": {
       "approach": "Split the 32-bit address into tag | set index | block offset. Sets = cache size / (block size × associativity).",

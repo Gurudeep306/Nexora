@@ -204,7 +204,7 @@ L**L**: leftmost. L**R**: rightmost, in reverse. The first L is the reading dire
 :::
 
 :::trick{#trick-start-last title="Where is the start symbol's rule?" depth="quick"}
-You see a list of rules in the order of use. If the rule of the start symbol is **first**, the parser is top-down. If it is **last**, bottom-up.
+In a list of rules in order of use, see where the rule of the start symbol is. **First**: top-down. **Last**: bottom-up.
 
 - **Works when:** the start symbol stands only at the root.
 - **Fails when:** it is recursive. In `S → a S | b` its rules are everywhere; then see whether the list begins with a rule that has only tokens.

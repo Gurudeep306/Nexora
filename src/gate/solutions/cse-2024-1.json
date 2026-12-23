@@ -4417,7 +4417,7 @@
           "reason": "$T \\to cT$ gives FIRST(T) $= \\{a, b, c\\}$ — no $\\epsilon$ and an extra $c$."
         }
       ],
-      "shortcut": "$\\epsilon \\in$ FIRST(T) forces (2) $= T \\to \\epsilon$ (kills C, D); $c \\in$ FIRST(S) needs $S \\to Rf$ (kills B).",
+      "shortcut": "ε is in FIRST(T), and no printed rule of T can vanish, so (2) is `T → ε`: C and D are out. c is in FIRST(S), and `f R` starts only with f: B is out. **A**.\n\n- **Works when:** each hole is tested against its own FIRST set, which needs no other work.\n- **Fails when:** two options have the same first symbols. `R f` and `R f R` start alike, and only FOLLOW(R) separates them.",
       "pitfalls": [
         "Forgetting that a nullable $R$ in $S \\to Rf$ lets $f$ into FIRST(S).",
         "Taking FOLLOW(T) only from $S \\to daT$ and missing the $c$ contributed by $R \\to cTR$."

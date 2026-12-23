@@ -3351,7 +3351,7 @@
           "reason": "Left-recursive grammars such as $E \\to E+T \\mid T$ are SLR(1) but not LL(1), so LL(1) is not more powerful."
         }
       ],
-      "shortcut": "LL(1) ⇒ no backtracking, no left recursion, no common prefixes, and it is weaker than (not stronger than) the LR family on grammars like $E \\to E+T$. Only (C) survives.",
+      "shortcut": "One token decides, so there is no backtracking: A is out. Left recursion and common starts both make a clash, so B is out and **C** is true. `S → S a | b` is SLR(1) and not LL(1), so D is out.\n\n- **Works when:** the statement says what LL(1) **must** be.\n- **Fails when:** you turn it round. Left-factored grammars need not be LL(1): `S → S a | b` is left factored.",
       "pitfalls": [
         "Confusing \"must be left-recursive\" with \"must not be left-recursive\" — read (B) carefully.",
         "Assuming top-down parsers always backtrack: only general recursive descent does; LL(1) is deterministic.",

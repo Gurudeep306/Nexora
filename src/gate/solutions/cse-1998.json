@@ -4977,7 +4977,8 @@
       "pitfalls": [
         "Putting Y → ε under semi — it goes under FOLLOW(Y) = {end}."
       ],
-      "verification": "Parsed \"begin d semi s semi s end\": Program → begin d semi X end; X → sY; Y → semi s Y; Y → ε on end ✓."
+      "verification": "Parsed \"begin d semi s semi s end\": Program → begin d semi X end; X → sY; Y → semi s Y; Y → ε on end ✓.",
+      "shortcut": "Every right side but ε begins with a token, and all these tokens differ inside a row. So copy each rule under its first token. For `Y → ε` ask what stands after X: `end`. Five cells, done.\n\n- **Works when:** each right side begins with a token.\n- **Fails when:** a right side begins with a variable. Then its FIRST set may fill several columns."
     },
     "cse-1998-b-75": {
       "approach": "Synthesise for each L both its integer value and its length; the fractional part is $\\text{L2.val} / 2^{\\text{L2.len}}$.",

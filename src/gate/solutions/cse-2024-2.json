@@ -4413,7 +4413,7 @@
           "reason": "Both mistakes: swapped $S$-entries and missing $\\epsilon$-entries."
         }
       ],
-      "shortcut": "Read the given cells: $A \\to \\epsilon$ is already under $a$, so the rule sits under FOLLOW$(A)$; $A$ is followed by $a$ **and** $b$ in $AaAb$, so (3) cannot be blank — that kills (C), (D). Then $c$ only begins $A$-strings, so (1) uses $AaAb$ — that kills (B).",
+      "shortcut": "c begins only strings of A, so (1) is `S → A a A b`: B and D are out. A stands before a **and** before b in `A a A b`, so ε also goes under b: (3) is not blank, C is out. **A**.\n\n- **Works when:** the token begins strings of A and none of B, so it picks the rule of S.\n- **Fails when:** you look at the first A alone. Then b seems not to follow A, and you mark C.",
       "pitfalls": [
         "Looking only at the first $A$ in $AaAb$ (followed by $a$) and missing the second one (followed by $b$).",
         "Forgetting that a nullable leading $A$ lets $a$ itself start $AaAb$ (that is why $S \\to AaAb$ is under $a$).",

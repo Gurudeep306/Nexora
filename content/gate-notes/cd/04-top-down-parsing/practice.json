@@ -1,0 +1,1079 @@
+[
+  {
+    "id": "nx-cd-04-01-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "In which of these FIRST sets is the token d?\n\n```\nS → A B C\nA → a | B C\nB → b | ε\nC → c A | d\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`FIRST(S)`"
+      },
+      {
+        "l": "B",
+        "t": "`FIRST(A)`"
+      },
+      {
+        "l": "C",
+        "t": "`FIRST(B)`"
+      },
+      {
+        "l": "D",
+        "t": "`FIRST(B C)`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "`C → d` puts d into `FIRST(C)`. C cannot vanish.",
+      "B can vanish, so in `B C` the finger moves on to C: d is in `FIRST(B C)`.",
+      "`A → B C` passes it to A, and `S → A B C` starts with A, so it reaches S.",
+      "B itself makes only b or ε, so d is not in `FIRST(B)`."
+    ],
+    "concept": "A token travels up through every rule in which nothing before it is fixed.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "d can stand **after** B. That is FOLLOW, not FIRST."
+      }
+    ],
+    "blocks": [
+      "fig-first",
+      "ex-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In this grammar S is the start symbol. How many symbols do `FOLLOW(A)` and `FOLLOW(B)` have **together**? Count a symbol twice if it is in both sets.\n\n```\nS → A B A d\nA → a | ε\nB → b B | ε\n```",
+    "options": [],
+    "answer": 5,
+    "solution": [
+      "After the first A stands `B A d`. It can start with b, with a (B vanishes) or with d (both vanish).",
+      "After the second A stands d, which is in the set already. So `FOLLOW(A) = {a, b, d}`: 3 symbols.",
+      "After the B in S stands `A d`: a or d. The B inside its own rule is last and adds nothing new. So `FOLLOW(B) = {a, d}`: 2 symbols.",
+      "3 + 2 = **5**. `$` is in neither, because d always comes last."
+    ],
+    "concept": "Look past every neighbour that can vanish, and stop at the first token.",
+    "common_wrong": [
+      {
+        "answer": "4",
+        "why": "b was missed in `FOLLOW(A)`, or a was missed because B was not skipped."
+      },
+      {
+        "answer": "7",
+        "why": "`$` was added to both sets. After A and B there is always a d."
+      }
+    ],
+    "blocks": [
+      "ex-follow",
+      "ex-follow-vanish"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A small language declares pointer variables like `int * * id ;`. S is the start symbol. What is `FOLLOW(M)`?\n\n```\nS → D S | ε\nD → T id ;\nT → int M\nM → * M | ε\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`{*, id}`"
+      },
+      {
+        "l": "B",
+        "t": "`{id, $}`"
+      },
+      {
+        "l": "C",
+        "t": "`{id}`"
+      },
+      {
+        "l": "D",
+        "t": "`{id, ;}`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Circle M on right sides: `T → int M` and `M → * M`. In both, M is the last symbol.",
+      "So `FOLLOW(M) = FOLLOW(T)`, and nothing else joins.",
+      "T stands only in `T id ;`, so the set is `{id}`."
+    ],
+    "concept": "A variable that is always last takes the FOLLOW set of the left side.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The star stands **in front of** M, not after it."
+      },
+      {
+        "answer": "B",
+        "why": "`$` follows D, not T."
+      },
+      {
+        "answer": "D",
+        "why": "`;` comes after id. It is never the next token after M."
+      }
+    ],
+    "blocks": [
+      "fig-follow",
+      "trick-own-rules"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-01-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`A → B C` is the only rule of A in some grammar. Every variable is used in some string of the language. Which statements are true for **every** such grammar?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Everything in `FOLLOW(A)` is in `FOLLOW(C)`."
+      },
+      {
+        "l": "B",
+        "t": "Every token of `FIRST(C)` is in `FOLLOW(B)`."
+      },
+      {
+        "l": "C",
+        "t": "If C can vanish, everything in `FOLLOW(A)` is in `FOLLOW(B)`."
+      },
+      {
+        "l": "D",
+        "t": "`FIRST(A)` is equal to `FIRST(B)`."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "C is the last symbol of the rule, so whatever stands after A stands after C: the first statement is true.",
+      "C stands right after B, so its first tokens follow B: the second is true.",
+      "If C vanishes, B becomes the last symbol, so the third is true.",
+      "Take `B → b | ε` and `C → c`. Then `FIRST(A) = {b, c}` and `FIRST(B) = {b, ε}`: the last is false."
+    ],
+    "concept": "Read a rule from its end: the last symbol takes FOLLOW of the left side.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "It holds only while B cannot vanish."
+      }
+    ],
+    "blocks": [
+      "fig-claims",
+      "ex-claim-union"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A variable A can become ε. Which statement must be true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The grammar has the rule `A → ε`."
+      },
+      {
+        "l": "B",
+        "t": "`FIRST(A)` and `FOLLOW(A)` share no token."
+      },
+      {
+        "l": "C",
+        "t": "`FIRST(A)` holds only ε."
+      },
+      {
+        "l": "D",
+        "t": "ε is in `FIRST(A)`."
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "ε is in `FIRST(A)` exactly when A can become ε. So the last statement is always true.",
+      "The first is false: with `A → B C`, `B → ε`, `C → ε`, A vanishes and has no such rule.",
+      "The second is false: `S → A a`, `A → a | ε` has a in both sets. That grammar is not LL(1), but it exists.",
+      "The third is false: `A → a | ε` also has a."
+    ],
+    "concept": "“Can vanish” and “has an ε-rule” are different things.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A whole right side of variables can vanish too."
+      },
+      {
+        "answer": "B",
+        "why": "This must hold for an LL(1) grammar, but the question does not say that it is one."
+      }
+    ],
+    "blocks": [
+      "fig-first",
+      "ex-claim-share"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-01-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "One rule of S is missing.\n\n```\nS → b | (1)\nA → a A | ε\n```\n\nGiven: `FIRST(S) = {a, b, c}` and `FOLLOW(A) = {c}`. What is (1)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`c A`"
+      },
+      {
+        "l": "B",
+        "t": "`A c`"
+      },
+      {
+        "l": "C",
+        "t": "`A`"
+      },
+      {
+        "l": "D",
+        "t": "`A c A`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "`S → b` explains b. So the hole must bring a and c, and no ε.",
+      "`c A` brings only c. `A` brings a and ε. Both are out.",
+      "`A c` and `A c A` both bring a and c. Now use FOLLOW: in `A c A` the last A is followed by `$`, which is not in the given set.",
+      "So (1) is `A c`."
+    ],
+    "concept": "FIRST removes most options. When two start alike, FOLLOW decides.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The FIRST set fits. But the last A would put `$` into `FOLLOW(A)`."
+      },
+      {
+        "answer": "A",
+        "why": "a would be missing in `FIRST(S)`."
+      }
+    ],
+    "blocks": [
+      "fig-fit",
+      "trick-missing-symbol"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-01-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "One rule of this grammar was lost.\n\n```\nS → A B\nA → a | ε\nB → b\n```\n\nFor the whole grammar, `FIRST(S) = {a, b, c}`, `FOLLOW(A) = {b, c, $}` and `FOLLOW(B) = {$}`. Which rule was lost?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`B → c A`"
+      },
+      {
+        "l": "B",
+        "t": "`B → c B`"
+      },
+      {
+        "l": "C",
+        "t": "`A → c`"
+      },
+      {
+        "l": "D",
+        "t": "`B → B c`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "`$` is in `FOLLOW(A)`. In `S → A B` the B cannot vanish, so A must be last in some other rule.",
+      "Only `B → c A` ends with A. It gives `FOLLOW(A) = {b, c, $}`, as asked.",
+      "Check the rest: B starts with b or c, so `FIRST(S) = {a, b, c}`, and B still stands only at the end of S."
+    ],
+    "concept": "`$` in a FOLLOW set asks for a place at the very end.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "FIRST fits, but then A stands only before B, and `$` does not follow A."
+      },
+      {
+        "answer": "C",
+        "why": "Then c starts A, not B, so c does not follow A."
+      },
+      {
+        "answer": "D",
+        "why": "c would follow B."
+      }
+    ],
+    "blocks": [
+      "ex-hole-two",
+      "trick-own-rules"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many cells of the LL(1) table of this grammar are **not** empty?\n\n```\nS → A S d | e\nA → a B | ( S )\nB → b B | ε\n```",
+    "options": [],
+    "answer": 9,
+    "solution": [
+      "Rules that start with a token fill one cell each: `S → e`, `A → a B`, `A → ( S )`, `B → b B`. That is 4.",
+      "`S → A S d` goes under `FIRST(A) = {a, (}`: 2 more.",
+      "`B → ε` goes under `FOLLOW(B)`. B ends A, and after A stands S, so it is `FIRST(S) = {a, (, e}`: 3 more.",
+      "4 + 2 + 3 = **9**, and no cell is used twice."
+    ],
+    "concept": "Add the FIRST sets of the right sides, then FOLLOW for each rule that can vanish.",
+    "common_wrong": [
+      {
+        "answer": "7",
+        "why": "`B → ε` was given one cell. It goes under every token of `FOLLOW(B)`."
+      },
+      {
+        "answer": "10",
+        "why": "`$` was added for `B → ε`. After B there is always more input."
+      }
+    ],
+    "blocks": [
+      "ex-table",
+      "trick-count-cells"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What is in the cell `M[S, $]` of the LL(1) table?\n\n```\nS → A B | d\nA → a A | ε\nB → b A | ε\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "Nothing: the cell is empty"
+      },
+      {
+        "l": "B",
+        "t": "`A → ε`"
+      },
+      {
+        "l": "C",
+        "t": "`S → d`"
+      },
+      {
+        "l": "D",
+        "t": "`S → A B`"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "The cell is in the row of S, so it can hold only rules of S.",
+      "`S → d` starts with d and cannot vanish: no.",
+      "In `A B` both can vanish, and `$` follows S. So `S → A B` goes there."
+    ],
+    "concept": "A right side can vanish without showing an ε.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "No ε is printed in the rules of S, but `A B` can still vanish."
+      },
+      {
+        "answer": "B",
+        "why": "That rule stands in `M[A, $]`, one row further on."
+      }
+    ],
+    "blocks": [
+      "fig-ask",
+      "ex-table-unit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In which of these cells does the rule `A → ε` stand?\n\n```\nS → a A S | b\nA → c A | ε\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`M[A, a]`"
+      },
+      {
+        "l": "B",
+        "t": "`M[A, b]`"
+      },
+      {
+        "l": "C",
+        "t": "`M[A, c]`"
+      },
+      {
+        "l": "D",
+        "t": "`M[A, $]`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "`A → ε` goes under `FOLLOW(A)`.",
+      "After A stands S, which starts with a or b. The A inside its own rule is last and adds nothing.",
+      "So the cells are `M[A, a]` and `M[A, b]`. `M[A, c]` holds `A → c A`, and `M[A, $]` is empty."
+    ],
+    "concept": "ε goes under what can come next, and that is often not `$`.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "S always ends with b, and A is never at the end."
+      },
+      {
+        "answer": "C",
+        "why": "c starts `c A`. It does not follow A."
+      }
+    ],
+    "blocks": [
+      "ex-ask",
+      "ex-cell-blank"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-02-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "This is the full row of B in the LL(1) table of some LL(1) grammar. All other cells of the row are empty.\n\n| | `[` | `)` | `;` |\n|---|---|---|---|\n| **B** | `B → [ id ] B` | `B → ε` | `B → ε` |\n\nWhich statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`FOLLOW(B) = {), ;, $}`"
+      },
+      {
+        "l": "B",
+        "t": "`FOLLOW(B) = {), ;}`"
+      },
+      {
+        "l": "C",
+        "t": "`FOLLOW(B) = {), ;, ]}`"
+      },
+      {
+        "l": "D",
+        "t": "`FIRST(B) = {[, ), ;}`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "`B → ε` stands exactly under the symbols of `FOLLOW(B)`. It stands under `)` and `;`, so that is the whole set.",
+      "The cell under `$` is empty, so `$` does not follow B. The same holds for `]`.",
+      "`FIRST(B)` is `{[, ε}`. The other two tokens come after B, not from B."
+    ],
+    "concept": "A printed ε-cell shows a FOLLOW symbol. An empty cell in that row rules one out.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "`$` would need `B → ε` in its cell, and that cell is empty."
+      },
+      {
+        "answer": "C",
+        "why": "`]` stands before B in the rule, not after it."
+      },
+      {
+        "answer": "D",
+        "why": "A token over an ε-cell is in FOLLOW, not in FIRST."
+      }
+    ],
+    "blocks": [
+      "trick-given-cells",
+      "trick-check-row"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "An LL(1) parser for this grammar reads `( ( ) )`. What is on its stack right after it has matched the **second** `(`? The top is written first.\n\n```\nS → ( S ) S | ε\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S ) S $`"
+      },
+      {
+        "l": "B",
+        "t": "`S ) ) $`"
+      },
+      {
+        "l": "C",
+        "t": "`S ) S ) S $`"
+      },
+      {
+        "l": "D",
+        "t": "`) S ) S $`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The leftmost forms are `S ⇒ ( S ) S ⇒ ( ( S ) S ) S`.",
+      "Two tokens are matched. Cut them off: `S ) S ) S` is left.",
+      "With the end marker the stack is `S ) S ) S $`."
+    ],
+    "concept": "Matched tokens plus stack is the current leftmost form.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the stack after the **first** bracket."
+      },
+      {
+        "answer": "B",
+        "why": "Each use of the rule also leaves an S after its closing bracket."
+      },
+      {
+        "answer": "D",
+        "why": "The S inside the second pair is not replaced yet. That needs one more move."
+      }
+    ],
+    "blocks": [
+      "trick-stack-form",
+      "ex-run-stack"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many times does an LL(1) parser replace a variable by a rule while it accepts `id + ( id + id )`? The brackets and `+` are tokens.\n\n```\nE → T R\nR → + T R | ε\nT → id | ( E )\n```",
+    "options": [],
+    "answer": 10,
+    "solution": [
+      "Count the inner nodes of the tree, variable by variable.",
+      "E: once at the start and once inside the brackets: 2.",
+      "T: three id's and one bracket: 4.",
+      "R: each sum has one `+` and one end, so 2 uses of `R → + T R` and 2 of `R → ε`: 4.",
+      "2 + 4 + 4 = **10**."
+    ],
+    "concept": "Rules used = inner nodes of the parse tree, and ε-rules count.",
+    "common_wrong": [
+      {
+        "answer": "8",
+        "why": "The two uses of `R → ε` were left out."
+      },
+      {
+        "answer": "17",
+        "why": "That is all moves: 10 rules and 7 matched tokens."
+      }
+    ],
+    "blocks": [
+      "trick-count-moves",
+      "ex-run-moves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-03-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars are LL(1)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → a S b | b S a | c`"
+      },
+      {
+        "l": "B",
+        "t": "`S → A b | c`, `A → a A | b`"
+      },
+      {
+        "l": "C",
+        "t": "`S → a S | A`, `A → a | c`"
+      },
+      {
+        "l": "D",
+        "t": "`S → a B b`, `B → b B | ε`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "First grammar: three different tokens. LL(1).",
+      "Second: A starts with a or b, so S has `{a, b}` against `{c}`, and A has `{a}` against `{b}`. LL(1).",
+      "Third: `a S` starts with a, and `A` can start with a too. Clash in `M[S, a]`.",
+      "Fourth: ε claims `FOLLOW(B) = {b}`, and `b B` claims b as well. Clash in `M[B, b]`."
+    ],
+    "concept": "Compare the choices of one variable. Bring in FOLLOW only for a choice that vanishes.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The two choices look different, but both can start with a."
+      },
+      {
+        "answer": "D",
+        "why": "`a B b` makes one b for sure, and the parser cannot see which b is the last."
+      }
+    ],
+    "blocks": [
+      "fig-pairs",
+      "trick-own-token"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "This grammar is not LL(1). Which statements are true **and** are enough to show it?\n\n```\nS → S a | a S | b\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is left recursive."
+      },
+      {
+        "l": "B",
+        "t": "It is ambiguous."
+      },
+      {
+        "l": "C",
+        "t": "It is right recursive."
+      },
+      {
+        "l": "D",
+        "t": "It has a choice that can vanish."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "`S → S a` starts with S: left recursive, and no such grammar is LL(1).",
+      "`a b a` has two trees: `S a` can be used first or `a S` can be used first. So it is ambiguous, and that is enough as well.",
+      "It is right recursive too, through `S → a S`. But that shows nothing: `S → a S | b` is LL(1).",
+      "No choice makes ε, so the last statement is false."
+    ],
+    "concept": "A reason must be true and must also be enough.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "True, but harmless."
+      },
+      {
+        "answer": "D",
+        "why": "S always makes a b, so nothing vanishes."
+      }
+    ],
+    "blocks": [
+      "fig-reason",
+      "trick-right-innocent"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "You remove left recursion and left factor each grammar in the usual way. Which one is LL(1) afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → a S b | a S | c`"
+      },
+      {
+        "l": "B",
+        "t": "`S → S S | a`"
+      },
+      {
+        "l": "C",
+        "t": "`S → a S a | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → a b S | a b | c`"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "First: factoring gives `S → a S R | c`, `R → b | ε`. b also follows S, so `M[R, b]` holds two rules. It is the dangling else.",
+      "Second: `S → a R`, `R → S R | ε`. a starts `S R` and also follows R. The grammar was ambiguous, and it still is.",
+      "Third: nothing to repair, and a clashes in `M[S, a]`.",
+      "Fourth: `S → a b R | c`, `R → S | ε`. R claims `{a, c}` against `FOLLOW(R) = {$}`. LL(1)."
+    ],
+    "concept": "The two repairs remove two troubles. Ambiguity and a clash with FOLLOW stay.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The common start is gone, but the ambiguity is not."
+      },
+      {
+        "answer": "B",
+        "why": "The repair keeps the language and the ambiguity."
+      }
+    ],
+    "blocks": [
+      "ex-why-factored",
+      "ex-family"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-03-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements hold for **every** LL(1) grammar?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is LR(1)."
+      },
+      {
+        "l": "B",
+        "t": "It is SLR(1)."
+      },
+      {
+        "l": "C",
+        "t": "Each string of its language has exactly one leftmost derivation."
+      },
+      {
+        "l": "D",
+        "t": "It has no ε-rule."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "LL(1) lies inside LR(1): the first is true.",
+      "`S → A a A b | B b B a`, `A → ε`, `B → ε` is LL(1) and not SLR(1): the second is false.",
+      "One token fixes every rule, so there is only one leftmost derivation: the third is true.",
+      "`S → a S b | ε` is LL(1) and has an ε-rule: the last is false."
+    ],
+    "concept": "LL(1) means unambiguous and LR(1), and nothing about SLR(1).",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "SLR(1) uses FOLLOW without looking at the place, so it can lose what LL(1) knows."
+      },
+      {
+        "answer": "D",
+        "why": "ε-rules are allowed when FOLLOW keeps them apart from the other choices."
+      }
+    ],
+    "blocks": [
+      "ex-claim-lr",
+      "proof-one-tree"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-03-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Claim: “A grammar that is unambiguous and not left recursive is LL(1).” Which grammar shows that the claim is **false**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → a S | b`"
+      },
+      {
+        "l": "B",
+        "t": "`S → S a | b`"
+      },
+      {
+        "l": "C",
+        "t": "`S → a S | a`"
+      },
+      {
+        "l": "D",
+        "t": "`S → A | B`, `A → a`, `B → a`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The grammar must fit the first part of the claim and must not be LL(1).",
+      "`S → a S | b` is LL(1), so it breaks nothing.",
+      "`S → S a | b` is left recursive, and the last one is ambiguous (a has two trees). They do not fit the first part.",
+      "`S → a S | a` is unambiguous, not left recursive, and both choices start with a. It breaks the claim."
+    ],
+    "concept": "To break “if P then Q” you need P true and Q false.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It is not LL(1), but the claim does not speak about left-recursive grammars."
+      },
+      {
+        "answer": "D",
+        "why": "It is ambiguous, so the claim says nothing about it."
+      }
+    ],
+    "blocks": [
+      "fig-family",
+      "ex-claim-need"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-03-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$L$ is the set of all strings over $\\{a, b\\}$ with an even number of a's. Which grammar is LL(1) **and** makes exactly $L$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → a R | b S | ε`, `R → a S | b R`"
+      },
+      {
+        "l": "B",
+        "t": "`S → a S a | b S | ε`"
+      },
+      {
+        "l": "C",
+        "t": "`S → a S a S | b S | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → a a S | b S | ε`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$L$ is regular. Its DFA has two states, even and odd. Write one variable for each state and one rule for each arrow: that is the first grammar.",
+      "Its choices start with a, with b, or are ε under `$`. LL(1).",
+      "In the second and the third, a also follows S, so ε clashes with the a-choice in `M[S, a]`.",
+      "The last one is LL(1), but it cannot make `a b a`."
+    ],
+    "concept": "From a DFA to an LL(1) grammar: one variable per state, one rule per arrow.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It makes the right language, but it is not LL(1)."
+      },
+      {
+        "answer": "D",
+        "why": "LL(1), but the two a's always stand side by side."
+      }
+    ],
+    "blocks": [
+      "trick-grammar-language",
+      "ex-claim-regular"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In this recursive-descent parser `next` is the next token, and `match` checks it and moves on.\n\n```\nA() {\n  if (next == 'a') { match('a'); B(); match('c'); }\n  else if (next == 'b') { B(); A(); }\n  else return;\n}\n```\n\nWhich rules does the function `A()` follow?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`A → a B c | b B A | ε`"
+      },
+      {
+        "l": "B",
+        "t": "`A → a B c | B A | ε`"
+      },
+      {
+        "l": "C",
+        "t": "`A → a B c | B A`"
+      },
+      {
+        "l": "D",
+        "t": "`A → B c | B A | ε`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "First line: match a, call B, match c. That is `A → a B c`.",
+      "Second line: it calls B and then A. The test for b reads nothing. That is `A → B A`, chosen because B starts with b.",
+      "Third line: a return without reading is `A → ε`."
+    ],
+    "concept": "Only `match` and calls are in the rule. The `if` only looks.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The b is tested, not matched. `B()` will read it."
+      },
+      {
+        "answer": "C",
+        "why": "The return is the ε-rule."
+      }
+    ],
+    "blocks": [
+      "fig-functions",
+      "ex-functions"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-04-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "One function per variable is written for each grammar, with the rules as they stand. In which grammars can a function call itself for ever without reading a token?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → S a | b`"
+      },
+      {
+        "l": "B",
+        "t": "`S → a S | b`"
+      },
+      {
+        "l": "C",
+        "t": "`S → A S b | c`, `A → d | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`S → A a`, `A → c S | d`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Follow the first calls, before any match.",
+      "`S → S a`: `S()` calls `S()` at once.",
+      "`S → A S b`: `A()` can return without reading, and then `S()` calls `S()`.",
+      "In `S → a S` and `A → c S` a token is matched before `S()` is called again. They stop."
+    ],
+    "concept": "Step over a call that can return without reading. A circle of first calls never ends.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The circle S, A, S passes through `match(c)`, so each round reads a token."
+      }
+    ],
+    "blocks": [
+      "trap-left",
+      "trick-first-call"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A recursive-descent parser with one function per variable reads `( id ) + id`. How many function calls are made, with the first `E()`?\n\n```\nE → T R\nR → + T R | ε\nT → id | ( E )\n```",
+    "options": [],
+    "answer": 8,
+    "solution": [
+      "Each call is one inner node of the parse tree.",
+      "E: the start and the one inside the brackets: 2.",
+      "T: one for the bracket and one for each id: 3.",
+      "R: `ε` inside the brackets, `+ T R` outside, and `ε` at the end: 3.",
+      "2 + 3 + 3 = **8**."
+    ],
+    "concept": "Calls made = inner nodes, and a function that returns at once is still a call.",
+    "common_wrong": [
+      {
+        "answer": "6",
+        "why": "The two calls of `R()` that return at once were left out."
+      }
+    ],
+    "blocks": [
+      "trick-calls-nodes",
+      "fig-functions"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-04-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Match each parser with the derivation it follows.\n\nP. Predictive parser  \nQ. LALR(1) parser  \nR. Operator precedence parser\n\n1. Leftmost derivation  \n2. Rightmost derivation in reverse",
+    "options": [
+      {
+        "l": "A",
+        "t": "P-1, Q-1, R-2"
+      },
+      {
+        "l": "B",
+        "t": "P-2, Q-2, R-1"
+      },
+      {
+        "l": "C",
+        "t": "P-1, Q-2, R-1"
+      },
+      {
+        "l": "D",
+        "t": "P-1, Q-2, R-2"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "A predictive parser is top-down: leftmost.",
+      "LALR ends in LR: bottom-up, so rightmost in reverse.",
+      "Operator precedence shifts and reduces, so it is bottom-up as well."
+    ],
+    "concept": "Top-down is leftmost. Bottom-up is rightmost, in reverse.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Operator precedence has no L or R in its name, but it reduces, so it is bottom-up."
+      }
+    ],
+    "blocks": [
+      "fig-order",
+      "trick-second-letter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-04-04-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The rules are numbered.\n\n```\n1  S → A B\n2  A → a\n3  B → b S\n4  B → c\n```\n\nIn which order does a **shift-reduce** parser use them on `a b a c`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1 2 3 1 2 4"
+      },
+      {
+        "l": "B",
+        "t": "2 2 4 1 3 1"
+      },
+      {
+        "l": "C",
+        "t": "4 2 1 3 2 1"
+      },
+      {
+        "l": "D",
+        "t": "1 3 1 4 2 2"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A shift-reduce parser reduces as soon as a right side is complete.",
+      "The first a gives rule 2. After b, the second a gives rule 2 again, and c gives rule 4.",
+      "Now `A B` is complete: 1. Then `b S`: 3. Then the outer `A B`: 1.",
+      "The list is **2 2 4 1 3 1**: the rightmost derivation 1 3 1 4 2 2, read backwards."
+    ],
+    "concept": "Bottom-up order is the rightmost derivation backwards, not the leftmost one backwards.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the top-down order."
+      },
+      {
+        "answer": "C",
+        "why": "That is the leftmost derivation read backwards."
+      },
+      {
+        "answer": "D",
+        "why": "That is the rightmost derivation. The parser uses it in reverse."
+      }
+    ],
+    "blocks": [
+      "ex-order",
+      "ex-order-third"
+    ],
+    "source": "nexora"
+  }
+]

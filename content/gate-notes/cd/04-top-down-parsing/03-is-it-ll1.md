@@ -174,7 +174,7 @@ Two reasons are true, and each is enough. If only one may be marked, take the on
 :::trick{#trick-reason-order title="Look in this order" depth="quick"}
 First symbol equal to the variable: left recursive. Two choices with the same first symbol: common start. An if with an optional else: ambiguous.
 
-- **Works when:** the question says that the grammar is not LL(1) and asks why.
+- **Works when:** the question says it is not LL(1) and asks why.
 - **Fails when:** you read “none of them” as LL(1). `S → A a b`, `A → a | ε` passes all three and still clashes.
 - **Example:** `S → i S R | a`, `R → e S | ε`: not left recursive, no common start, so ambiguous.
 :::
@@ -397,6 +397,22 @@ Only **LR(1)** covers them all. “Every LL(1) grammar is LALR(1)” is printed 
 
 :::answer
 **No.** A cycle makes the grammar ambiguous, and an ambiguous grammar is not LL(1).
+:::
+::::
+
+::::example{#ex-claim-two-tokens view="row" level="gate" title="Would two tokens help?" adds="LL(k) looks k tokens ahead, and left recursion still beats it" depth="quick"}
+An LL(2) parser sees two tokens. Does it handle `S → a b | a c`? And `S → S a | b`?
+
+:::step{why="The first two tokens are a b or a c."}
+Two tokens tell the choices apart, so the first grammar is LL(2) and not LL(1).
+:::
+
+:::step{why="S a makes b a, b a a, … and b can be followed by a, a a, …"}
+Both choices can show `b a a …`, however many tokens you see.
+:::
+
+:::answer
+The first **yes**, the second **no**. A left-recursive grammar is not LL(k) for any k.
 :::
 ::::
 

@@ -1457,7 +1457,8 @@
           "reason": "\\$ would need $RS$ to be nullable, but $S\\to y$ always produces $y$."
         }
       ],
-      "verification": "Strings: $xzwy$ (Q followed by $w$) and $xzy$ (Q followed by $y$) are both derivable."
+      "verification": "Strings: $xzwy$ (Q followed by $w$) and $xzy$ (Q followed by $y$) are both derivable.",
+      "shortcut": "Write the shortest strings with Q marked: `x Q w y` and, with R empty, `x Q y`. The tokens right after Q are w and y: **C**.\n\n- **Works when:** Q stands at one place and the symbols after it make few strings.\n- **Fails when:** you leave out the empty choice of R. Then y is missed and you mark B."
     },
     "cse-2017-1-cs-18": {
       "approach": "Threads of one process share its address space (code, data/globals, heap, open files); each has its own stack and registers.",

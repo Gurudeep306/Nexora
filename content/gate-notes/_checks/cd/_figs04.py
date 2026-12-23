@@ -144,7 +144,7 @@ fig("ex-rd-first-line", "functions", "The first line wins", rules=["S → a b | 
 fig("ex-rd-circle", "functions", "Two functions in a circle", rules=["A → B a", "B → A b | c"], tries=["c a"], tree=False)
 fig("try-depth", "depth", "Count without running", rules=["S → a S | B", "B → b B | c"], word="a a b c")
 fig("order", "order", "One tree, two orders", "The numbers show when each inner node is made.", rules=["S → A B", "A → a A | b", "B → c"], tries=["a b c", "b c"])
-fig("ex-order-third", "order", "Which rule comes third?", rules=["S → a S B | c", "B → b"], tries=["a c b"])
+fig("ex-order-third", "order", "Which rule comes second?", rules=["S → a S B | c", "B → b"], tries=["a c b"])
 fig("ex-order-same", "order", "One long line", rules=["S → a S | b"], tries=["a a b"])
 fig("ex-order-list", "order", "A list of rules in some order", rules=["S → A S | b", "A → a"], tries=["a a b", "a b"])
 
