@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "repair/levels",
+  "title": "* from the right, below +",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "* right",
+          "+ left"
+        ]
+      }
+    ]
+  }
+}

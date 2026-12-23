@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Down with the depth, up with the answer",
+  "hint": "Under each S: d · m. d goes down the tree, m comes back up.",
+  "data": {
+    "scheme": [
+      "P → S { S.d = 0; P.m = S.m }",
+      "S → ( S1 ) { S1.d = S.d + 1; S.m = S1.m }",
+      "S → x { S.m = S.d }"
+    ],
+    "tries": [
+      "((x))",
+      "(x)",
+      "x"
+    ],
+    "show": [
+      "d",
+      "m"
+    ]
+  }
+}

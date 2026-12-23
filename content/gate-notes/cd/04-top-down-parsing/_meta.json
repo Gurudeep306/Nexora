@@ -1,0 +1,4 @@
+{
+  "title": "Top-down parsing",
+  "summary": "Build the tree from the root with one token of help: FIRST, FOLLOW, the LL(1) table, and the functions behind a hand-written parser."
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/goto",
+  "title": "Start from a given set",
+  "data": {"rules": ["S → S ; A | A", "A → n = E", "E → E + n | n"], "from": ["A → n • = E"], "paths": ["="]}
+}

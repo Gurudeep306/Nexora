@@ -1,0 +1,30 @@
+{
+  "kind": "compiler",
+  "view": "lr/ladder",
+  "title": "Where is the middle?",
+  "data": {
+    "methods": [
+      "ll1",
+      "slr",
+      "lalr",
+      "lr1"
+    ],
+    "grammars": [
+      {
+        "name": "1",
+        "rules": [
+          "S → aSa | bSb | ε"
+        ],
+        "why": "After some letters nobody can tell whether the middle is reached. One token does not say it, and no number of tokens does."
+      },
+      {
+        "name": "2",
+        "rules": [
+          "S → aSa | bSb | c"
+        ],
+        "why": "The c marks the middle, so every reduce is certain."
+      }
+    ],
+    "last": "The first language is not deterministic, so no LR grammar for it exists. The second is, and an easy method is enough."
+  }
+}

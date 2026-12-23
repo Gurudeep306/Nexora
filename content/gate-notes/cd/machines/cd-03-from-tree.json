@@ -1,0 +1,29 @@
+{
+  "kind": "compiler",
+  "view": "repair/from-tree",
+  "title": "What the tree tells",
+  "hint": "Change the table, and the tree of the same line changes.",
+  "data": {
+    "tables": [
+      {
+        "name": "& before |",
+        "table": [
+          "& left",
+          "| right"
+        ]
+      },
+      {
+        "name": "| before &",
+        "table": [
+          "| left",
+          "& right"
+        ]
+      }
+    ],
+    "tries": [
+      "a & b & c | d",
+      "a | b | c",
+      "a | b & c"
+    ]
+  }
+}

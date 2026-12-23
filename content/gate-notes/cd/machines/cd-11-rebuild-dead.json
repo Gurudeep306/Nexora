@@ -1,0 +1,21 @@
+{
+ "kind": "compiler",
+ "view": "blocks/rebuild",
+ "title": "Nodes that nobody needs",
+ "data": {
+  "tries": [
+   {
+    "name": "A dead chain",
+    "lines": [
+     "t = a * b",
+     "u = t + c",
+     "x = a - c"
+    ]
+   }
+  ],
+  "need": [
+   "x",
+   "u, x"
+  ]
+ }
+}

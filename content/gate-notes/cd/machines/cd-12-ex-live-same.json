@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/walk",
+ "title": "A line that reads and writes x",
+ "data": {
+  "asks": ["x before B2", "x after B2"],
+  "graphs": [
+   {
+    "name": "Example",
+    "lines": ["B1: x = 1 -> B2", "B2: x = x + 1; y = x -> B3", "B3: print y"]
+   }
+  ]
+ }
+}

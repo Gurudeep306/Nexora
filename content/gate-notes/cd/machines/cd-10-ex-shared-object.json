@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "The arrow is copied, the object is not",
+  "data": {
+    "focus": "memory",
+    "areas": true,
+    "fixed": true,
+    "program": [
+      "void change(p) {",
+      "  *p = 9;",
+      "  p = new(5);",
+      "  print(*p);",
+      "}",
+      "void main() {",
+      "  int *a = new(1);",
+      "  change(a);",
+      "  print(*a);",
+      "}"
+    ]
+  }
+}

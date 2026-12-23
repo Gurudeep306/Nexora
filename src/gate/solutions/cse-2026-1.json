@@ -3251,7 +3251,7 @@
           "reason": "Half right: S3 is semantic, but S1 is caught by the lexer (the parser never gets a complete token stream), so it is not classed as syntactic."
         }
       ],
-      "shortcut": "Unterminated literal / illegal character ⇒ lexical; misplaced or missing tokens ⇒ syntax; type mismatch / undeclared name ⇒ semantic. S1 lexical, S2 fine, S3 semantic ⇒ (C).",
+      "shortcut": "S1 has one quote only: lexical. S2 has two quotes, and its `;` is inside: fine. S3 stores a string in an `int *`: semantic. That is C.\n\n- **Works when:** you count the quotes before anything else.\n- **Fails when:** a quote follows a backslash. In `\"ab\\\";` there are two quote signs, and the string is still open.",
       "pitfalls": [
         "Reading `/* Statement S1 */` in S1 as a comment — it is swallowed by the open string literal.",
         "Thinking `\"Hello;\"` in S2 is odd because of the `;` inside — characters inside quotes are just data.",
@@ -3351,7 +3351,7 @@
           "reason": "Left-recursive grammars such as $E \\to E+T \\mid T$ are SLR(1) but not LL(1), so LL(1) is not more powerful."
         }
       ],
-      "shortcut": "LL(1) ⇒ no backtracking, no left recursion, no common prefixes, and it is weaker than (not stronger than) the LR family on grammars like $E \\to E+T$. Only (C) survives.",
+      "shortcut": "One token decides, so there is no backtracking: A is out. Left recursion and common starts both make a clash, so B is out and **C** is true. `S → S a | b` is SLR(1) and not LL(1), so D is out.\n\n- **Works when:** the statement says what LL(1) **must** be.\n- **Fails when:** you turn it round. Left-factored grammars need not be LL(1): `S → S a | b` is left factored.",
       "pitfalls": [
         "Confusing \"must be left-recursive\" with \"must not be left-recursive\" — read (B) carefully.",
         "Assuming top-down parsers always backtrack: only general recursive descent does; LL(1) is deterministic.",
@@ -5292,7 +5292,7 @@
           "reason": "$g*k$ is computed in both B2 and B3 with $g, k$ untouched; nothing else is available on all paths."
         }
       ],
-      "shortcut": "For each expression in B4/B5 ask two questions: is it computed on *both* branches, and are its operands untouched afterwards? $g*k$: yes/yes. $b+i$: yes/no ($b$ changes in B3). $c+m$: no (missing in B2).",
+      "shortcut": "Two questions for each expression: on every path? operands untouched? $g*k$ is in B2 and in B3, and nobody writes g or k: redundant in B4. $b+i$: B3 writes b, so not in B4. $c+m$: B2 does not compute it, so not in B5. Hence B4 {g*k} and B5 {}, option (D).\n\n- **Works when:** you take one expression at a time and list the names each block writes.\n- **Fails when:** you read the text from top to bottom. B2 and B3 are two paths, not one after the other.",
       "pitfalls": [
         "Treating $c+m$ as available because B3 computes it: availability needs **all** paths (meet = intersection).",
         "Missing that $b = c+m$ in B3 kills $b+i$ from B1.",
@@ -6738,7 +6738,7 @@
           "reason": "Both SDDs call $\\mathit{put}$ once per id with the declared type, e.g. $(\\mathit{id}_1,\\mathit{int}), (\\mathit{id}_2,\\mathit{int})$."
         }
       ],
-      "shortcut": "An attribute of the production head is synthesized; an attribute of a body symbol is inherited. SDD1 has heads D and T computing values, so it cannot be \"only inherited\"; SDD2 never sets a body attribute, so it is S-attributed.",
+      "shortcut": "Test “only” first. In SDD1, `T.type = int` is synthesized, so “only inherited” is false: C is out. SDD2 gives values only to parents: B is true. Both make a type and one or more ids, and store each id with that type: A and D.\n\n- **Works when:** an option joins two claims: one false half is enough.\n- **Fails when:** you want to confirm A or D. That needs the languages and the calls themselves.",
       "pitfalls": [
         "Accepting (C) because SDD1 is the textbook L-attributed type-declaration example — the clause \"only inherited\" makes it false.",
         "Thinking the put side effect makes SDD2 non-S-attributed: side effects that read synthesized attributes of children are allowed.",

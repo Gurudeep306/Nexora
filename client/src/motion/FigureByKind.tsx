@@ -13,6 +13,7 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   decide: lazy(() => import('./decide/DecideFigure.tsx').then((m) => ({ default: m.DecideFigure }))),
   matching: lazy(() => import('./matching/MatchingFigure.tsx').then((m) => ({ default: m.MatchingFigure }))),
   revision: lazy(() => import('./revision/RevisionFigure.tsx').then((m) => ({ default: m.RevisionFigure }))),
+  compiler: lazy(() => import('./compiler/CompilerFigure.tsx').then((m) => ({ default: m.CompilerFigure }))),
   grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }
 

@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "ll/cell",
+  "title": "Fill one cell",
+  "data": { "rules": ["E → T E'", "E' → + T E' | ε", "T → id | ( E )"], "at": ["E'", ")"] }
+}

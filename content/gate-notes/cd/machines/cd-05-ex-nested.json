@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/parse",
+  "title": "The first handle comes late",
+  "data": {"rules": ["S → a S b | c"], "tries": ["a a c b b"]}
+}

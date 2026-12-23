@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/items",
+  "title": "Pick the items",
+  "data": {"rules": ["S → { L } | s", "L → L ; S | S"], "path": "{", "items": ["S → { • L }", "L → • S", "S → • s", "L → L • ; S", "S' → • S"]}
+}

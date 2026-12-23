@@ -1,0 +1,41 @@
+{
+  "kind": "compiler",
+  "view": "revision/name",
+  "title": "Three questions, three topics",
+  "data": {
+    "questions": [
+      {
+        "name": "1",
+        "lines": [
+          "x is read in B4. Is it live after B1?",
+          "B1 → B2, B1 → B3, B2 → B4, B3 → B4"
+        ],
+        "sign": 3,
+        "why": "Blocks with arrows between them.",
+        "ask": "It asks about one place",
+        "move": "Walk forwards to the next read or write of x."
+      },
+      {
+        "name": "2",
+        "lines": [
+          "I0 holds S' → • S. How many items?",
+          "S → A B, A → a | ε, B → b"
+        ],
+        "sign": 1,
+        "why": "Rules and items, without braces.",
+        "ask": "It asks for a closure",
+        "move": "Add the rules of every variable that stands behind a dot."
+      },
+      {
+        "name": "3",
+        "lines": [
+          "f(i, a[i]) with x and y by name"
+        ],
+        "sign": 2,
+        "why": "A call with a passing rule.",
+        "ask": "It asks what is printed",
+        "move": "Paste the arguments into the body."
+      }
+    ]
+  }
+}

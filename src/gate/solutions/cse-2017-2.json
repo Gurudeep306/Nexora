@@ -805,7 +805,8 @@
           "reason": "Gives the syntax tree to the code generator and the token stream to the semantic analyzer; tokens go to the parser."
         }
       ],
-      "verification": "Q → (iv) is certain (only the lexer reads raw characters), and only C contains Q→(iv) together with S→(ii)."
+      "verification": "Q → (iv) is certain (only the lexer reads raw characters), and only C contains Q→(iv) together with S→(ii).",
+      "shortcut": "Characters go only to the lexical analyzer: Q–(iv). That leaves C and D. The token stream goes to the parser, S–(ii): C.\n\n- **Works when:** the list holds what each phase **reads**.\n- **Fails when:** it holds what each phase **writes**. Then the token stream belongs to the lexical analyzer."
     },
     "cse-2017-2-cs-6": {
       "approach": "Recall the strict power hierarchy of bottom-up parsers: LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1).",
@@ -859,7 +860,8 @@
           "reason": "Both II and III are false."
         }
       ],
-      "verification": "The grammar $S \\to L{=}R \\mid R,\\ L \\to {*}R \\mid \\text{id},\\ R \\to L$ is LALR(1) and CLR(1) but not SLR(1), so the inclusions are proper."
+      "verification": "The grammar $S \\to L{=}R \\mid R,\\ L \\to {*}R \\mid \\text{id},\\ R \\to L$ is LALR(1) and CLR(1) but not SLR(1), so the inclusions are proper.",
+      "shortcut": "Write SLR < LALR < canonical LR once and read the three claims from it. I goes up the line: true. II and III go down: false. Option A.\n\n- **Works when:** each claim compares two of these three.\n- **Fails when:** LL(1) is one of the two. It is weaker than canonical LR, but it cannot be ranked against SLR or LALR."
     },
     "cse-2017-2-cs-7": {
       "approach": "Threads of one process share the code, data, heap, open files, that is the address space, but each needs its own execution context.",
@@ -2473,7 +2475,8 @@
       "pitfalls": [
         "Removing left recursion from only one non-terminal (option B)."
       ],
-      "verification": "$id - id + id$: $E \\Rightarrow TX \\Rightarrow FYX \\Rightarrow id\\,X \\Rightarrow id - TX \\Rightarrow id - FY X \\Rightarrow id - id + FYX \\Rightarrow id - id + id$ ✓."
+      "verification": "$id - id + id$: $E \\Rightarrow TX \\Rightarrow FYX \\Rightarrow id\\,X \\Rightarrow id - TX \\Rightarrow id - FY X \\Rightarrow id - id + FYX \\Rightarrow id - id + id$ ✓.",
+      "shortcut": "Two rules of G start with their own variable, those of E and T. So A and B go, because one of the two is still there. D has no `( E )` with nesting: it cannot make `( ( id ) )`. Mark C.\n\n- **Works when:** the options are the given grammar with rules replaced.\n- **Fails when:** two options have no left recursion and all tokens. Then test strings: `X → - T X` without `X → ε` would look right and make no string."
     },
     "cse-2017-2-cs-33": {
       "approach": "Apply the Banker's safety check: compute Need = Max − Allocation and Available = 9 − total allocated, then look for a completion order.",

@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "revision/spot",
+  "title": "Braces come first",
+  "data": {
+    "questions": [
+      {
+        "name": "Printing",
+        "lines": [
+          "E → T + E { print '+' }",
+          "E → T",
+          "T → id { print id }",
+          "input: a + b + c"
+        ],
+        "sign": 0,
+        "why": "One rule in braces is enough.",
+        "ask": "It asks for the output",
+        "move": "Write the reductions in order and print at each one."
+      }
+    ]
+  }
+}

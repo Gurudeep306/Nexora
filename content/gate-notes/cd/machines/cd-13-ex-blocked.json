@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "registers/move",
+  "title": "May it pass?",
+  "data": {
+    "programs": [
+      {
+        "name": "Code",
+        "lines": [
+          "a = 4",
+          "b = 5",
+          "c = a * a",
+          "d = b + c",
+          "return d"
+        ]
+      }
+    ],
+    "moves": [
+      "2 to 3",
+      "1 to 4"
+    ],
+    "k": 2
+  }
+}
