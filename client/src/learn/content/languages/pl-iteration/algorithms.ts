@@ -37,7 +37,7 @@ export const next: Algorithm = {
   title: 'One item at a time',
   blurb: 'An iterator remembers where it is. That is all it does.',
   legend: { active: 'handed out now', done: 'handed out before' },
-  inputs: [{ name: 'xs', label: 'list (up to 6)', type: 'array', default: '10 20 30', maxLen: 6, min: -999, max: 9999 }],
+  inputs: [{ name: 'xs', label: 'list (up to 5)', type: 'array', default: '10 20 30', maxLen: 5, min: -99, max: 999 }],
   random: () => ({ xs: pick(['10 20 30', '7', '4 8 15 16 23', '5 5']) }),
   code: {},
   run: (inp, lang = 'python') => {
@@ -69,16 +69,16 @@ export const zip: Algorithm = {
   blurb: 'One position, two lists. The shorter one decides when it is over.',
   legend: { compare: 'the same position', new: 'the new pair', dim: 'nobody to pair with' },
   inputs: [
-    { name: 'a', label: 'names (up to 5)', type: 'string', default: 'asha ravi tom' },
-    { name: 'b', label: 'marks (up to 5)', type: 'array', default: '91 78 85 60', maxLen: 5, min: -99, max: 999 },
+    { name: 'a', label: 'names (up to 4)', type: 'string', default: 'asha ravi tom' },
+    { name: 'b', label: 'marks (up to 4)', type: 'array', default: '91 78 85 60', maxLen: 4, min: -9, max: 99 },
   ],
   random: () => pick([{ a: 'asha ravi tom', b: '91 78 85 60' }, { a: 'tom ann bob eve', b: '5 9' }, { a: 'x y z', b: '1 2 3' }, { a: 'solo', b: '7 8 9' }]),
   code: {},
   run: (inp, lang) => {
     const a = String(inp.a ?? '').split(/[\s,]+/).filter(Boolean)
     if (!a.length) throw new Error('Type at least one name.')
-    if (a.length > 5) throw new Error('Type at most 5 names.')
-    if (a.some((w) => [...w].length > 6)) throw new Error('Keep each name to 6 letters.')
+    if (a.length > 4) throw new Error('Type at most 4 names.')
+    if (a.some((w) => [...w].length > 4)) throw new Error('Keep each name to 4 letters.')
     const b = nums(inp, 'b')
     const n = Math.min(a.length, b.length)
     const long = Math.max(a.length, b.length)
@@ -119,7 +119,7 @@ export const ride: Algorithm = {
   title: 'Filter, map, reduce',
   blurb: 'Each number falls through the same three stations.',
   legend: { active: 'on the move', removed: 'stopped by the filter', dim: 'not here, or not yet' },
-  inputs: [{ name: 'xs', label: 'numbers (up to 6)', type: 'array', default: '3 4 1 2 5', maxLen: 6, min: 0, max: 20 }],
+  inputs: [{ name: 'xs', label: 'numbers (up to 5)', type: 'array', default: '3 4 1 2 5', maxLen: 5, min: 0, max: 20 }],
   random: () => ({ xs: pick(['3 4 1 2 5', '2 4 6', '1 3 5', '7 0 9 8']) }),
   code: {},
   run: (inp, lang) => {
@@ -287,8 +287,8 @@ export const gen: Algorithm = {
     return trace((t) => {
       let a = 0
       let b = 1
-      const S = t.array('state', [a, b], { label: pauses ? 'inside the paused function: a, b' : 'what it remembers: a, b', index: false, dense: true })
-      const O = t.array('taken', [], { label: 'taken by the program', index: false, dense: true })
+      const S = t.array('state', [a, b], { label: 'it keeps a, b', index: false, dense: true })
+      const O = t.array('taken', [], { label: 'handed out', index: false, dense: true })
       t.step('start', 'It is ready, and nothing has happened yet. It waits.', { asked: 0 })
       for (let i = 0; i < k; i++) {
         if (pauses && i) {

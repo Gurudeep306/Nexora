@@ -25,13 +25,13 @@ export const index: Algorithm = {
   blurb: 'The places are side by side and all the same size, so one sum finds any of them.',
   legend: { active: 'the item asked for' },
   inputs: [
-    { name: 'a', label: 'a', type: 'array', default: '3 1 4 1 5', maxLen: 8 },
+    { name: 'a', label: 'a', type: 'array', default: '3 1 4 1 5', maxLen: 5, min: -99, max: 999 },
     { name: 'i', label: 'i', type: 'number', default: '3', min: 0, max: 7 },
   ],
-  random: () => ({ a: rarr(6, 1, 99).join(' '), i: String(rint(0, 5)) }),
+  random: () => ({ a: rarr(5, 1, 99).join(' '), i: String(rint(0, 4)) }),
   code: {},
   run: (inp, lang) => {
-    const a = list(inp, [3, 1, 4, 1, 5], 8)
+    const a = list(inp, [3, 1, 4, 1, 5], 5)
     const i = num(inp.i, 3, -999, 999)
     if (i < 0 || i >= a.length) throw new Error(`Position ${i} doesn’t exist here. Try 0${a.length > 1 ? ` to ${a.length - 1}` : ''}.`)
     const size = sizeIn(lang)
@@ -131,7 +131,7 @@ export const insert: Algorithm = {
   blurb: 'The items stay side by side, so everything after the new one first moves one place right.',
   legend: { active: 'moving, or just put in', done: 'never moved', dim: 'free' },
   inputs: [
-    { name: 'a', label: 'xs', type: 'array', default: '10 20 30 40', maxLen: 7 },
+    { name: 'a', label: 'xs', type: 'array', default: '10 20 30 40', maxLen: 6, min: -9, max: 99 },
     { name: 'at', label: 'Insert at', type: 'number', default: '1', min: 0, max: 7 },
   ],
   random: () => {
@@ -140,7 +140,7 @@ export const insert: Algorithm = {
   },
   code: {},
   run: (inp, lang) => {
-    const a = list(inp, [10, 20, 30, 40], 7)
+    const a = list(inp, [10, 20, 30, 40], 6)
     const n = a.length
     const at = num(inp.at, 1, -999, 999)
     if (at < 0 || at > n) throw new Error(`Position ${at} is not in this list. Try 0 to ${n}.`)
@@ -186,8 +186,8 @@ export const grow: Algorithm = {
   title: 'A full list moves house',
   blurb: 'No free place left: get a bigger block, copy everything over, give the old block back.',
   legend: { active: 'just added', dim: 'free, or left behind' },
-  inputs: [{ name: 'n', label: 'Items to add', type: 'number', default: '6', min: 1, max: 10 }],
-  random: () => ({ n: String(rint(5, 10)) }),
+  inputs: [{ name: 'n', label: 'Items to add', type: 'number', default: '6', min: 1, max: 8 }],
+  random: () => ({ n: String(rint(5, 8)) }),
   code: {},
   run: (inp, lang) => {
     const n = num(inp.n, 6, 1, 10)

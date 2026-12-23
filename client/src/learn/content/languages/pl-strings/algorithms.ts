@@ -192,11 +192,11 @@ export const build: Algorithm = {
   title: 'The pile of copies',
   blurb: 'The same word, made letter by letter in two ways.',
   legend: { active: 'the new letter', done: 'old letters, handled again', dim: 'left behind, or still empty' },
-  inputs: [{ name: 'word', label: 'word (2 to 5 letters)', type: 'string', default: 'code' }],
-  random: () => ({ word: pick(['code', 'tree', 'apple', 'loop', 'at']) }),
+  inputs: [{ name: 'word', label: 'word (2 to 4 letters)', type: 'string', default: 'code' }],
+  random: () => ({ word: pick(['code', 'tree', 'loop', 'at']) }),
   code: {},
   run: (inp, lang) => {
-    const word = [...str(inp.word, 'a word', 5, 2)]
+    const word = [...str(inp.word, 'a word', 4, 2)]
     const n = word.length
     return trace((t) => {
       const G = t.grid('pile', word.map(() => word.map(() => '')), { label: 'first way', rowLabels: word.map((_, k) => `s ${k + 1}`), dense: true })

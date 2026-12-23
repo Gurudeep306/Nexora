@@ -14,14 +14,20 @@ import { rint } from '../../../algorithms/util'
 const M = 5
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
 /** The words as they were typed. What the picture can't show gets a sentence, never a quiet change. */
-const words = (v: unknown, max: number) => {
+const words = (v: unknown, max: number, long = 6) => {
   const ws = String(v ?? '').split(/[\s,]+/).filter(Boolean)
   if (!ws.length) throw new Error(max === 1 ? 'Type a word first.' : 'Type a few words first.')
   if (ws.length > max) throw new Error(max === 1 ? 'Type one word only.' : `Type at most ${max} words.`)
-  if (ws.some((w) => !/^[A-Za-z]{1,6}$/.test(w))) throw new Error('Use words of 1 to 6 English letters.')
+  if (ws.some((w) => !/^[A-Za-z]+$/.test(w) || w.length > long)) throw new Error(`Use words of 1 to ${long} English letters.`)
   return ws
 }
 const bucketOf = (w: string) => w.length % M
+/** More than three in one bucket, and the picture is too small to read on a phone. */
+const spread = (ws: string[]) => {
+  const n = Array(M).fill(0) as number[]
+  for (const w of new Set(ws)) if (++n[bucketOf(w)] > 3) throw new Error(`Bucket ${bucketOf(w)} would get more than 3 keys. Use words of different lengths.`)
+  return ws
+}
 const why = (w: string) => `"${w}" has ${w.length} letter${w.length === 1 ? '' : 's'}${w.length >= M ? `, and ${w.length} mod ${M} is ${bucketOf(w)}` : ''}`
 
 /** The five buckets as five rows: the keys of a bucket stand side by side, and a free place is empty. */
@@ -62,7 +68,7 @@ export const put: Algorithm = {
   random: () => ({ ws: pick(['tom ravi meena asha ravi', 'red blue green pink', 'a bb ccc dd a', 'tea milk tea cocoa']) }),
   code: {},
   run: (inp) => {
-    const ws = words(inp.ws, 6)
+    const ws = spread(words(inp.ws, 6, 5))
     return trace((t) => {
       const H = new Buckets(t, 'm', ws)
       t.step('start', 'An empty map. Count a key’s letters: that is its bucket.')
@@ -148,13 +154,13 @@ export const count: Algorithm = {
   title: 'Counting with a map',
   blurb: 'The letter is the key. How often it came is the value.',
   legend: { active: 'this letter', compare: 'one more', new: 'first time' },
-  inputs: [{ name: 'word', label: 'word (up to 7 letters)', type: 'string', default: 'banana' }],
+  inputs: [{ name: 'word', label: 'word (up to 6 letters)', type: 'string', default: 'banana' }],
   random: () => ({ word: pick(['banana', 'level', 'coffee', 'abc', 'zzz']) }),
   code: {},
   run: (inp) => {
     const typed = (typeof inp.word === 'string' ? inp.word : '').trim()
     if (!typed) throw new Error('Type a word first.')
-    if (!/^[A-Za-z]{1,7}$/.test(typed)) throw new Error('Type one word of 1 to 7 English letters.')
+    if (!/^[A-Za-z]{1,6}$/.test(typed)) throw new Error('Type one word of 1 to 6 English letters.')
     const word = [...typed]
     return trace((t) => {
       const W = t.array('word', word, { label: 'word', index: false, dense: true })
@@ -192,11 +198,11 @@ export const ordered: Algorithm = {
   title: 'Keys in order',
   blurb: 'The names arrive in any order and come out sorted.',
   legend: { active: 'printed now', new: 'the new key', done: 'already printed', compare: 'the smallest left' },
-  inputs: [{ name: 'ws', label: 'keys (up to 6)', type: 'string', default: 'meena asha ravi divya' }],
-  random: () => ({ ws: pick(['meena asha ravi divya', 'mango apple pear kiwi', 'dog cat emu ant fox', 'd b f a c e']) }),
+  inputs: [{ name: 'ws', label: 'keys (up to 4, each up to 4 letters)', type: 'string', default: 'mina asha ravi dev' }],
+  random: () => ({ ws: pick(['mina asha ravi dev', 'lime fig pear kiwi', 'dog cat emu ant', 'd b e a']) }),
   code: {},
   run: (inp, lang) => {
-    const ws = [...new Set(words(inp.ws, 6))]
+    const ws = [...new Set(words(inp.ws, 4, 4))]
     const tree = lang === 'java' || lang === 'cpp' || lang === 'rust'
     return trace((t) => {
       const first = () => {
@@ -220,7 +226,7 @@ export const ordered: Algorithm = {
         t.step('after', 'Now walk the sorted keys, one on each line. The map itself has not changed.')
         return
       }
-      const T = t.tree('m', { label: 'the keys', binary: true })
+      const T = t.tree('m', { binary: true })
       t.step('start', 'An empty tree. Small keys will go left, large keys right.')
       for (const w of ws) {
         for (const id of T.nodes.keys()) T.role(id, null)
@@ -284,8 +290,8 @@ export const get: Algorithm = {
   ]),
   code: {},
   run: (inp) => {
-    const ws = [...new Set(words(inp.ws, 6))]
-    const q = words(inp.q, 1)[0]
+    const ws = [...new Set(spread(words(inp.ws, 6, 5)))]
+    const q = words(inp.q, 1, 5)[0]
     return trace((t) => {
       const H = new Buckets(t, 'm', ws)
       for (const w of ws) H.put(w)
