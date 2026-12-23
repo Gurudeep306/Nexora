@@ -4,7 +4,7 @@ subject: cd
 chapter: local-optimisation
 title: Leaders, basic blocks and the flow graph
 order: 1
-prerequisites: []
+prerequisites: [control-flow-code]
 pyq_topics: [cd/icg, cd/optimization]
 est_minutes: 35
 difficulty: basic

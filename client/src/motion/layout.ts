@@ -632,8 +632,8 @@ const array: Builder = (s, f, m, width) => {
   let { w, h } = first ? size(f, m, s, first) : { w: CELL, h: CELL }
   const gap = s.dense ? 3 : 8
   const pad = s.dense ? 5 : 8
-  // Shrink cells a little before wrapping.
-  while (order.length * (w + gap) + 2 * pad > width && w > (s.dense ? 22 : 40)) {
+  // Shrink cells a little before wrapping (a column never wraps, so it keeps its words whole).
+  while (!s.vertical && order.length * (w + gap) + 2 * pad > width && w > (s.dense ? 22 : 40)) {
     w -= 2
     h = Math.max(s.dense ? 30 : 40, h - 1)
   }
@@ -644,7 +644,7 @@ const array: Builder = (s, f, m, width) => {
       if (id && f.blocks[id]) out.push({ id, x: pad + 44, y: pad + i * (h + 6), w, h, tagSide: 'right', enter: [-16, 0], capLeft: true })
     })
     const th = 2 * pad + order.length * (h + 6) - 6
-    return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 44, y: 0, w: w + 2 * pad, h: th }], w: 44 + w + 2 * pad + 80, h: th }
+    return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 44, y: 0, w: w + 2 * pad, h: th }], w: 44 + w + 2 * pad + (s.tight ? 0 : 80), h: th }
   }
   const perRow = Math.max(1, Math.floor((width - 2 * pad + gap) / (w + gap)))
   const rows = Math.ceil(order.length / perRow)

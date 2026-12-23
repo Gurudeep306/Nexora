@@ -4,7 +4,7 @@ subject: cd
 chapter: data-flow-analysis
 title: Live variables
 order: 1
-prerequisites: []
+prerequisites: [basic-blocks]
 pyq_topics: [cd/optimization]
 est_minutes: 50
 difficulty: core

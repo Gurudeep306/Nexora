@@ -4,7 +4,7 @@ subject: cd
 chapter: registers
 title: Registers for one expression
 order: 1
-prerequisites: []
+prerequisites: [trees-and-postfix]
 pyq_topics: [cd/icg, cd/optimization]
 est_minutes: 35
 difficulty: core

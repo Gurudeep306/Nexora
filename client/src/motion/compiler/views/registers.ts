@@ -170,6 +170,7 @@ function motionOf(p: Line[], from: number, to: number, k: number): Lesson {
   if (!(from >= 1 && from <= p.length && to >= 1 && to <= p.length && from !== to)) throw new Error(`Name two different lines from 1 to ${p.length}, such as 1 to 3.`)
   const m = motion({ id: 'reg-move', eyebrow: 'Registers', title: 'Move a line' })
   const t = m.array('t', p.map((x) => x.text), { title: 'Held after each line', vertical: true, index: p.map(() => '') })
+  t.s.tight = true
   const show = (q: Line[]) => {
     const rs = ranges(q)
     const h = held(rs, q.length)
