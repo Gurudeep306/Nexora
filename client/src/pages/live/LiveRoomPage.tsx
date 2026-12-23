@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PhoneOff } from 'lucide-react'
-import { MarkLoader } from '@/components/brand/Logo'
+import { LoadingMark } from '@/components/page/Loading'
 import { useSocket } from '@/lib/socket'
 import { liveApi, type LiveRoom } from '@/live/api'
 import { LiveSession, useLive } from '@/live/session'
@@ -180,7 +180,7 @@ function Calling({ session, code, alone }: { session: LiveSession; code: string;
 function Loading({ label }: { label: string }) {
   return (
     <main className="lv-shell lv-end" role="status" aria-label={label}>
-      <MarkLoader label={label} />
+      <LoadingMark label={label} />
     </main>
   )
 }

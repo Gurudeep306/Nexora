@@ -1,0 +1,61 @@
+{
+  "title": "The same machine, another end",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Remainder 2",
+      "machine": {
+        "alphabet": [
+          "0",
+          "1"
+        ],
+        "states": [
+          {
+            "id": "r0",
+            "at": [
+              0.0,
+              0
+            ]
+          },
+          {
+            "id": "r1",
+            "at": [
+              1.5,
+              0
+            ]
+          },
+          {
+            "id": "r2",
+            "at": [
+              3.0,
+              0
+            ]
+          }
+        ],
+        "start": "r0",
+        "accept": [
+          "r2"
+        ],
+        "delta": {
+          "r0": {
+            "0": "r0",
+            "1": "r1"
+          },
+          "r1": {
+            "0": "r2",
+            "1": "r0"
+          },
+          "r2": {
+            "0": "r1",
+            "1": "r2"
+          }
+        }
+      },
+      "order": [
+        "r0",
+        "r1",
+        "r2"
+      ]
+    }
+  ]
+}

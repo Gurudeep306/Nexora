@@ -1,0 +1,13 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "The rule S → ab is not needed",
+  "rules": [
+    "S → aSb | ab | ε"
+  ],
+  "tries": [
+    "ab",
+    "aabb"
+  ],
+  "max": 6
+}

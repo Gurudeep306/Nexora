@@ -993,7 +993,7 @@ Decide whether $(x + y)(x' + y') = xy' + x'y$.
 $xx' = 0$ and $yy' = 0$, leaving $xy' + x'y$.
 :::
 
-:::step{why="Cross-check on row $x=1, y=0$: LHS $(1)(1) = 1$; RHS $1 \\cdot 1 + 0 = 1$. On row $x=1, y=1$: LHS $0$, RHS $0$."}
+:::step{why="Cross-check on row $x=1, y=0$: LHS $(1)(1) = 1$; RHS $1 \cdot 1 + 0 = 1$. On row $x=1, y=1$: LHS $0$, RHS $0$."}
 :::
 
 :::answer

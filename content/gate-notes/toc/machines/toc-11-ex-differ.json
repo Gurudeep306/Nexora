@@ -1,0 +1,12 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "closure",
+  "rows": [
+    "intersection",
+    "complement",
+    "difference"
+  ],
+  "title": "What a difference is made of",
+  "hint": "A difference is the first row after the second."
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "grammar",
+  "view": "cnf-tree",
+  "title": "Five symbols: one too many for height 3",
+  "hint": "The same jump at a smaller power of 2. Switch the shape and count the levels.",
+  "n": 5
+}

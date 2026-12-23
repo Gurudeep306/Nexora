@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Greibach form: one symbol a step",
+  "hint": "Every right side is one terminal, then variables only.",
+  "rules": [
+    "S → aSB | aB",
+    "B → b"
+  ],
+  "means": {
+    "S → aSB": "One a now. B waits, to give its b later.",
+    "S → aB": "The last a. S is finished.",
+    "B → b": "One b."
+  },
+  "tries": [
+    "aaabbb",
+    "ab"
+  ]
+}

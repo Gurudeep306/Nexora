@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "charge",
+  "title": "Splits of three",
+  "hint": "Type aaaa: it can never be reached.",
+  "rules": [
+    "S → SSS | a"
+  ],
+  "tries": [
+    "aaaaa",
+    "aaa",
+    "aaaa"
+  ],
+  "max": 7
+}

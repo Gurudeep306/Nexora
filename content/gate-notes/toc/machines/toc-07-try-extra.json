@@ -1,0 +1,158 @@
+{
+ "kind": "pushdown",
+ "title": "Your turn: one b more than a’s",
+ "show": "fill",
+ "ask": "Finish the machine for aⁿbⁿ⁺¹ with n ≥ 0. It accepts in the state end.",
+ "help": "The last b comes when no X is left. What is on top then?",
+ "upto": 10,
+ "deterministic": true,
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "states": [
+   {
+    "id": "push",
+    "means": "store the a’s"
+   },
+   {
+    "id": "pop",
+    "means": "match the b’s"
+   },
+   {
+    "id": "end",
+    "means": "the extra b is read"
+   }
+  ],
+  "start": "push",
+  "bottom": "Z",
+  "accept": [
+   "end"
+  ],
+  "by": "final",
+  "moves": []
+ },
+ "slots": [
+  {
+   "at": [
+    "push",
+    "a",
+    "Z"
+   ],
+   "options": [
+    {
+     "to": "push",
+     "push": "XXZ"
+    },
+    {
+     "to": "push",
+     "push": "XZ"
+    },
+    {
+     "to": "pop",
+     "push": "XZ"
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "push",
+    "a",
+    "X"
+   ],
+   "options": [
+    {
+     "to": "push",
+     "push": "XX"
+    },
+    {
+     "to": "push",
+     "push": "X"
+    },
+    {
+     "to": "push",
+     "push": ""
+    }
+   ],
+   "right": 0
+  },
+  {
+   "at": [
+    "push",
+    "b",
+    "X"
+   ],
+   "options": [
+    {
+     "to": "push",
+     "push": ""
+    },
+    {
+     "to": "pop",
+     "push": "X"
+    },
+    {
+     "to": "pop",
+     "push": ""
+    }
+   ],
+   "right": 2
+  },
+  {
+   "at": [
+    "push",
+    "b",
+    "Z"
+   ],
+   "options": [
+    {
+     "to": "pop",
+     "push": "Z"
+    },
+    {
+     "to": "end",
+     "push": "Z"
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "pop",
+    "b",
+    "X"
+   ],
+   "options": [
+    {
+     "to": "pop",
+     "push": ""
+    },
+    {
+     "to": "end",
+     "push": ""
+    }
+   ],
+   "right": 0
+  },
+  {
+   "at": [
+    "pop",
+    "b",
+    "Z"
+   ],
+   "options": [
+    {
+     "to": "pop",
+     "push": "Z"
+    },
+    {
+     "to": "end",
+     "push": "Z"
+    }
+   ],
+   "right": 1
+  }
+ ]
+}

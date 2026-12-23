@@ -1,0 +1,21 @@
+{
+ "kind": "matching",
+ "figure": "mirror",
+ "title": "Pairs close from the middle outwards",
+ "hint": "The figure shows even lengths. For odd lengths, one symbol in the middle is skipped.",
+ "tries": {
+  "reverse": [
+   "abba",
+   "baab",
+   "abab"
+  ],
+  "copy": [
+   "abab",
+   "abba"
+  ],
+  "differ": [
+   "abba",
+   "abab"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "One of the six orders",
+  "hint": "Leftmost finishes A first, rightmost finishes B first.",
+  "rules": [
+    "S → AB",
+    "A → aA | a",
+    "B → bB | b"
+  ],
+  "orders": true,
+  "tries": [
+    "aabb",
+    "ab"
+  ]
+}

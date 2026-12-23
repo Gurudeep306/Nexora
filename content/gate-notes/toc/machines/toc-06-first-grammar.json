@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Two rules at work",
+  "hint": "Circles are variables. Tiles are finished symbols.",
+  "rules": [
+    "S → aSb | ε"
+  ],
+  "means": {
+    "S → aSb": "One a on the left and one b on the right, always together.",
+    "S → ε": "S disappears. This is the only way to stop."
+  },
+  "tries": [
+    "aabb",
+    "ab",
+    "",
+    "abb"
+  ]
+}

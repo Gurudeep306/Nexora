@@ -16,7 +16,7 @@ import { useJobsMe } from './useJobsMe'
 export const PICKS: { label: string; set: Partial<JobFilters>; on: (f: JobFilters) => boolean; off: Partial<JobFilters>; n: (x: Facets) => number | undefined }[] = [
   { label: 'Internships', set: { type: ['internship'] }, off: { type: [] }, on: (f) => f.type.join() === 'internship', n: (x) => x.type.find((v) => v.value === 'internship')?.count ?? 0 },
   { label: 'Apprenticeships', set: { type: ['apprentice'] }, off: { type: [] }, on: (f) => f.type.join() === 'apprentice', n: (x) => x.type.find((v) => v.value === 'apprentice')?.count ?? 0 },
-  { label: 'Freshers, 0–1 years', set: { exp: '0-1' }, off: { exp: '' }, on: (f) => f.exp === '0-1', n: (x) => x.exp.find((v) => v.value === '0-1')?.count },
+  { label: '0–1 years', set: { exp: '0-1' }, off: { exp: '' }, on: (f) => f.exp === '0-1', n: (x) => x.exp.find((v) => v.value === '0-1')?.count },
   { label: 'Remote', set: { workplace: ['remote'] }, off: { workplace: [] }, on: (f) => f.workplace.join() === 'remote', n: (x) => x.workplace.find((v) => v.value === 'remote')?.count ?? 0 },
   { label: 'Pay stated', set: { payStated: true }, off: { payStated: false }, on: (f) => f.payStated, n: (x) => x.payStated },
   { label: 'Closing this week', set: { closing: 7 }, off: { closing: null }, on: (f) => f.closing === 7, n: (x) => x.closing.find((v) => v.value === 7)?.count },

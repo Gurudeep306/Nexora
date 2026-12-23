@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Switch between leftmost and rightmost",
+  "hint": "The order changes, the tree does not.",
+  "rules": [
+    "S → aAS | a",
+    "A → SbA | ba"
+  ],
+  "orders": true,
+  "tries": [
+    "aabbaa",
+    "abaa"
+  ]
+}

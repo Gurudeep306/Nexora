@@ -1,0 +1,47 @@
+{
+ "kind": "subset",
+ "title": "Every set appears",
+ "hint": "Three arrows are enough to reach all four sets.",
+ "machines": [
+  {
+   "name": "Two states",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": "q"
+     },
+     "q": {
+      "b": [
+       "p",
+       "q"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

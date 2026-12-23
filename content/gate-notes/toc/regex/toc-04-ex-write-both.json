@@ -1,0 +1,21 @@
+{
+  "title": "Find the place where it changes",
+  "kind": "expression",
+  "expr": "(a+b)*(ab+ba)(a+b)*",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "ab",
+    "ba",
+    "aab",
+    "bbba"
+  ],
+  "tries": [
+    "aab",
+    "bba",
+    "aaa"
+  ],
+  "means": "A string with both symbols changes somewhere. The fixed part is that change."
+}
