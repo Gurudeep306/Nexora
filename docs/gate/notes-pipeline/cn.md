@@ -23,6 +23,7 @@ The finished models are `/courses/toc` and `/courses/cd`.
 - Very many animations. Big, detailed ones that show how things really work. Every chapter's animation of top quality.
 - A proper picture of how data really travels, and what each protocol does.
 - As the last part, **the whole subject in one huge, precisely built animation**.
+- **No layer left out**: every layer, physical to application, properly covered, session and presentation too. The outline has the table.
 - After it, a student understands how, what and when for every part.
 
 ## Where the course lives
@@ -56,6 +57,8 @@ but asked before or needed for what is named). The outline fixes it for each les
 | DNS, SMTP, HTTP, FTP, email | 7 | 11 |
 | Network security (not in the syllabus; 18 PYQs up to 2019) | 7 | 12 |
 | The journey of a page; the finale | 7 | 13 |
+| Physical layer (not in the syllabus) | 1 | 15, chapter 2 at the release |
+| Session and presentation layers | 7 | 11 |
 | Formulas, revision, tricks | Base | 14 |
 
 In our bank the subject has 262 questions, 88 of them from 2016 or later.
@@ -64,13 +67,13 @@ In our bank the subject has 262 questions, 88 of them from 2016 or later.
 
 | Topic | Branch | Folders | Lessons | PYQs | Views file(s) | Rules file(s) |
 |---|---|---|---|---|---|---|
-| **1** Layers, switching, delay | `claude/project-thread-mk3ebv` | `01-layers-and-switching` | 6 | 19 | `layers.ts` | `rules/delay.ts` |
+| **1** Layers, switching, delay, **physical layer** | `claude/project-thread-mk3ebv` | `01-layers-and-switching`, `15-physical-layer` | 11 | 19 | `layers.ts`, `physical.ts` | `rules/delay.ts`, `rules/physical.ts` |
 | **2** Framing, error and flow control | its own | `02-framing-and-errors`, `03-flow-control` | 10 | 54 | `framing.ts`, `window.ts` | `rules/errors.ts`, `rules/window.ts` |
 | **3** Medium access, Ethernet | `claude/project-thread-nbhxi4` | `04-medium-access`, `05-ethernet-and-switches` | 10 | 32 | `access.ts`, `ethernet.ts` | `rules/access.ts`, `rules/ethernet.ts` |
-| **4** IP | `claude/project-thread-8p6uox` | `06-ip-addressing`, `07-ip-packets` | 10 | 63 | `addressing.ts`, `packets.ts` | `rules/ip.ts` |
+| **4** IP | `claude/project-thread-8p6uox` | `06-ip-addressing`, `07-ip-packets` | 11 | 63 | `addressing.ts`, `packets.ts` | `rules/ip.ts` |
 | **5** Routing | `claude/project-thread-ejyibt` | `08-routing` | 5 (it proposes 7) | 16 | `routing.ts` | `rules/routing.ts` |
 | **6** Transport | `claude/project-thread-imuff0` | `09-tcp-and-udp`, `10-congestion-control` | 10 | 40 | `tcp.ts`, `congestion.ts` | `rules/tcp.ts` |
-| **7** Applications, security, journey | `claude/project-thread-kjwhb9` | `11-application-layer`, `12-network-security`, `13-whole-journey` | 8 | 38 | `apps.ts`, `security.ts`, `journey.ts` | `rules/apps.ts` |
+| **7** Applications, security, journey | `claude/project-thread-kjwhb9` | `11-application-layer`, `12-network-security`, `13-whole-journey` | 9 | 38 | `apps.ts`, `security.ts`, `journey.ts` | `rules/apps.ts` |
 | **Base** | `claude/project-thread-f8lgt1` | `14-revision`, course home | 3 | 0 | `revision.ts` | none |
 
 Doubtful questions are settled: multiplexing (`it-2006-cs-67`, `it-2007-cs-62`) is topic 1, `it-2005-cs-75` (slots on a bus) topic 3; the
@@ -102,7 +105,7 @@ The Nexora Ink redesign has its own owners (`docs/redesign/LANES.md`). Nothing h
 ### How a topic registers itself
 
 Nobody edits a shared list. A lesson exists because its file does; a figure because its JSON does; a view because it is in the
-table of your views file. **All fourteen views files are already there and already registered**: fill yours.
+table of your views file. **All views files are already there and already registered**: fill yours.
 
 ## Branches: everything goes live at once
 
