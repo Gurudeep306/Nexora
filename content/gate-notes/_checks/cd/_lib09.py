@@ -14,7 +14,7 @@ import re
 
 RULES = ("value", "reference", "result", "name", "need")
 SCOPES = ("static", "dynamic")
-TYPES = ("int", "void", "fn", "ptr", "real", "float", "char", "bool")
+TYPES = ("int", "void", "fn", "real", "float")
 
 
 class Bad(Exception):
@@ -140,14 +140,19 @@ class _Reader:
         if static:
             self.take()
         if self.t[self.i] in TYPES:
-            if not static and self.t[self.i + 2] == "(":
+            star = self.t[self.i + 1] == "*"
+            if not static and self.t[self.i + 2 + star] == "(":
                 self.take()
+                if star:
+                    self.take("*")
                 name, params = self.take(), []
                 self.take("(")
                 while not self.has(")"):
                     if params:
                         self.take(",")
                     if self.t[self.i] in TYPES:
+                        self.take()
+                    if self.has("*"):
                         self.take()
                     ref = self.has("&")
                     if ref:
@@ -158,6 +163,8 @@ class _Reader:
             self.take()
             out = []
             while True:
+                if self.has("*"):
+                    self.take()
                 name, size, first = self.take(), None, None
                 if self.has("["):
                     self.take()

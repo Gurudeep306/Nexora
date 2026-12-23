@@ -1,0 +1,41 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "The stack is one path of the tree",
+  "hint": "Shaded calls are on the stack. The blue one is running.",
+  "data": {
+    "stack": true,
+    "tries": [
+      {
+        "name": "f(N)",
+        "lines": [
+          "int f(n) {",
+          "  if (n < 2) return n;",
+          "  return f(n - 1) + f(n - 2);",
+          "}",
+          "void main() {",
+          "  print(f(N));",
+          "}"
+        ]
+      },
+      {
+        "name": "a, b and c",
+        "lines": [
+          "void c() { }",
+          "void b() { c(); }",
+          "void a() { b(); c(); }",
+          "void main() {",
+          "  a();",
+          "  b();",
+          "}"
+        ]
+      }
+    ],
+    "n": {
+      "label": "N",
+      "min": 1,
+      "max": 4,
+      "value": 3
+    }
+  }
+}

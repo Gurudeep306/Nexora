@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "A returned function with nothing around it",
+  "data": {
+    "focus": "memory",
+    "fixed": true,
+    "program": [
+      "int k = 10;",
+      "int add(v) {",
+      "  return v + k;",
+      "}",
+      "fn pick() {",
+      "  return add;",
+      "}",
+      "void main() {",
+      "  fn f = pick();",
+      "  print(f(5));",
+      "}"
+    ]
+  }
+}

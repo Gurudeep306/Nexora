@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/display",
+  "title": "Two entries for any depth of recursion",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "void main() {",
+          "  int x = 5;",
+          "  void p(n) {",
+          "    if (n == 0) print(x);",
+          "    else p(n - 1);",
+          "  }",
+          "  p(2);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

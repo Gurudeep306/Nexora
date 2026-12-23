@@ -110,7 +110,8 @@ test('activation records: nothing overlaps, nothing leaves the picture, and noth
           );
           for (const c of cards) {
             const was = home.get(c.id);
-            if (was && !file.includes('-gc')) assert.equal(`${c.x},${c.w}`, was, `${at}: ${c.id} moved`);
+            // Data that is being placed (i:) moves from one area to the next: that is the picture.
+            if (was && !file.includes('-gc') && !c.id.startsWith('i:')) assert.equal(`${c.x},${c.w}`, was, `${at}: ${c.id} moved`);
             home.set(c.id, `${c.x},${c.w}`);
           }
         });

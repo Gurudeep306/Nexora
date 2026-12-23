@@ -44,6 +44,10 @@ export const runView = (id: string) =>
 
 /* ── The same program under two passing rules, step beside step ──────────── */
 
+/** "x = 5 changes a" beside "x becomes 5": the same value, in two different cells. */
+const CHANGES = /^(\S+) = (\S+) changes (\S+)$/
+const same = (f: string, g: string) => [[f, g], [g, f]].some(([p, q]) => p.replace(CHANGES, '$1 becomes $2') === q)
+
 function pair(program: string[], a: Passing, b: Passing, scoping?: Scoping): RecordLesson {
   const one = play('scope-a', { program, passing: a, scoping, focus: 'passing' })
   const two = play('scope-b', { program, passing: b, scoping, focus: 'passing' })
@@ -85,6 +89,10 @@ function pair(program: string[], a: Passing, b: Passing, scoping?: Scoping): Rec
       title = f.note.title
       text = `${A}: ${saysA} ${B}: ${saysB}`
       if (text.length > 260) text = `${A}: ${saysA.split('. ').slice(-1)[0]} ${B}: ${saysB.split('. ').slice(-1)[0]}`
+    } else if (same(f.note.title, g.note.title)) {
+      const [, what, value, cell] = CHANGES.exec(f.note.title) ?? CHANGES.exec(g.note.title)!
+      title = `${what} = ${value} in both`
+      text = [[A, f.note.title], [B, g.note.title]].map(([rule, t]) => (CHANGES.test(t) ? `${rule}: ${cell} changes at once.` : `${rule}: only the copy changes.`)).join(' ')
     } else {
       title = apart ? 'The two runs differ' : 'Here the two runs part'
       apart = true

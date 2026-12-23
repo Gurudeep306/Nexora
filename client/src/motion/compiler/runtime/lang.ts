@@ -188,10 +188,13 @@ export function readProgram(lines: string[]): Program {
     const fixed = is('static')
     if (fixed) at++
     if (typed()) {
-      if (!fixed && peek(1).kind === 'word' && is('(', 2)) return [{ k: 'fn', fn: fn(inside, depth), line }]
+      const star = is('*', 1) ? 1 : 0
+      if (!fixed && peek(1 + star).kind === 'word' && is('(', 2 + star)) return [{ k: 'fn', fn: fn(inside, depth), line }]
       at++
       const out: Stmt[] = []
       do {
+        // int *p: a pointer. The star is for the reader; any variable can hold an address.
+        if (is('*')) at++
         const n = name()
         let size: Expr | undefined, init: Expr | undefined, items: Expr[] | undefined
         if (is('[')) {
@@ -267,6 +270,7 @@ export function readProgram(lines: string[]): Program {
   function fn(inside: string, depth: number): Fn {
     const { line } = peek()
     at++
+    if (is('*')) at++
     const n = name()
     if (fns.some((f) => f.name === n && f.inside === inside)) throw new Error(`Line ${line}: ${n} is written twice.`)
     const f: Fn = { name: n, params: [], body: [], line, depth, inside }
@@ -275,6 +279,7 @@ export function readProgram(lines: string[]): Program {
     while (!is(')')) {
       if (f.params.length) eat(',')
       if (typed()) at++
+      if (is('*')) at++
       const ref = is('&')
       if (ref) at++
       f.params.push({ name: name(), ref })

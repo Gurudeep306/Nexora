@@ -126,6 +126,8 @@ export function play(id: string, d: Play): RecordLesson {
       light(recId(f), f === frame ? 'new' : 'seen')
       if (i < path.length - 1) tone.set(`${scoping === 'static' ? 'access' : 'control'}:${f.n}`, 'now')
     })
+    // Chapter 10's second lesson knows how a global is found; its steps are about the arguments.
+    if (d.focus === 'passing' && scoping === 'static' && !frame.n) return value === undefined ? '' : `The global ${name} is ${valueText(value)}.`
     const at = recName(frame)
     const is = value === undefined ? '' : `: ${name} is ${valueText(value)}`
     const no = `${recName(path[0])} has no ${name}`
@@ -149,7 +151,7 @@ export function play(id: string, d: Play): RecordLesson {
     return `${s.name} stands for ${from}, to be worked out once, at the first use.`
   }
 
-  function called(f: Frame): string {
+  function called(f: Frame, stack: Frame[]): string {
     const by = recName(f.control!)
     if (f.fn === 'main') {
       const own = p.fns.filter((x) => x.inside === 'main').length
@@ -159,6 +161,8 @@ export function play(id: string, d: Play): RecordLesson {
     if (d.links?.includes('access') && d.links.includes('control')) {
       const a = f.access!
       const same = a === f.control
+      // A procedure that came as an argument keeps the link it had where it was named.
+      if (a.n && a !== [...stack].reverse().find((x) => x.fn === a.fn)) return `Control link: to the caller, ${f.control!.label}. ${f.fn} was handed over as an argument while ${a.label} ran, and it brought that access link along. The newest record of ${a.fn} would be wrong.`
       return a.n ? (same ? `${f.fn} is written inside ${by}, which also calls it. Both links go to the same record.` : `Control link: to the caller, ${by}. Access link: ${f.fn} is written inside ${recName(a)}, so to the newest record of ${recName(a)}.`) : `Control link: to the caller, ${by}. ${f.fn} is written at the outermost level, so the access link leads to the globals.`
     }
     if (d.focus === 'names') return scoping === 'static' ? `A name that ${f.fn} lacks is looked up in the text around it: ${recName(f.access!)}.` : `A name that ${f.fn} lacks is looked up in its caller: ${by}.`
@@ -176,8 +180,8 @@ export function play(id: string, d: Play): RecordLesson {
       case 'call': {
         const { frame: f } = e
         light(recId(f), 'now')
-        if (f.fn === 'main') step('main starts', called(f), e.line, stack)
-        else step(`${recName(f.control!)} calls ${f.label}`, called(f), e.line, stack)
+        if (f.fn === 'main') step('main starts', called(f, stack), e.line, stack)
+        else step(`${recName(f.control!)} calls ${f.label}`, called(f, stack), e.line, stack)
         return
       }
       case 'let': {
@@ -206,7 +210,7 @@ export function play(id: string, d: Play): RecordLesson {
       case 'read': {
         const { slot, frame, path } = e
         if (slot.proc) return
-        add(found(slot.name, path, frame, e.value))
+        add(found(slot.cells ? e.cell.name : slot.name, path, frame, e.value))
         if (path.length > 1) quieten()
         if (path.length > 1 && slot.cell && slot.cell.home === frame) light(cellId(slot.cell), 'now')
         if (path.length === 1 && d.focus === 'passing' && slot.mode) {
@@ -226,6 +230,10 @@ export function play(id: string, d: Play): RecordLesson {
         add(e.slot.mode === 'name' ? `${e.slot.name} means ${e.slot.text}, worked out now: ${v}.` : e.again ? `${e.slot.name} was worked out before, so it stays ${v}.` : `The first use of ${e.slot.name}: ${e.slot.text} is worked out now and kept: ${v}.`)
         return
       }
+      case 'keep':
+        light(`${recId(top)}.${e.slot.name}`, 'now')
+        step(`${e.slot.name} becomes ${valueText(e.value)}`, [...why, `Only the kept value of ${e.slot.name} changes. The argument ${e.slot.text} is not touched.`].join(' '), e.line, stack)
+        return
       case 'set': {
         const v = valueText(e.cell.value)
         const quiet = e.path.length < 2 && (!e.slot?.mode || e.slot.mode === 'value') && e.slot !== null
@@ -237,12 +245,17 @@ export function play(id: string, d: Play): RecordLesson {
         const head = s && s.name !== e.cell.name && !s.cells ? `${s.name} = ${v} changes ${e.cell.name}` : `${e.cell.name} becomes ${v}`
         let text = ''
         if (!s) text = `The address leads to ${e.cell.name}, so that cell changes.`
-        else if (s.thunk) text = `${s.name} means ${s.text}. That is ${e.cell.name} now, so ${e.cell.name} gets the value.`
+        else if (s.thunk) text = s.text === e.cell.name ? `${s.name} means ${s.text}, so ${s.text} gets the value.` : `${s.name} means ${s.text}. That is ${e.cell.name} now, so ${e.cell.name} gets the value.`
+        else if (s.mode === 'reference' && e.cell.name === 'temp') text = `The cell of ${s.text} changes. No variable shares it, so the change is lost when the call ends.`
         else if (s.mode === 'reference' && e.cell.home !== e.frame) {
           light(`${recId(e.frame!)}.${s.name}`, 'seen')
           text = `${s.name} is another name for ${e.cell.name}, so ${e.cell.home!.n ? `the ${e.cell.name} of ${recName(e.cell.home!)}` : `the global ${e.cell.name}`} changes at once.`
-        } else if (e.path.length > 1) text = found(s.name, e.path, e.frame!) + ' That one changes.'
-        else text = s.fixed ? 'A static variable: the change is still there at the next call.' : s.mode === 'result' ? `Only the copy in ${recName(e.frame!)} changes. ${s.origin ? `${s.origin.name} waits for the end of the call.` : ''}` : s.mode ? `Only the copy in ${recName(e.frame!)} changes.` : `It is ${recName(e.frame!)}’s own variable.`
+        } else if (e.path.length > 1) {
+          // x = x + 1: the reading has just told where x is.
+          const told = why.some((x) => x.includes(` has no ${s.name}`) || x.startsWith(`The global ${s.name} `))
+          const where = found(s.name, e.path, e.frame!)
+          text = told ? `The new value goes to the same ${s.name}.` : where ? `${where} That one changes.` : `${s.name} is a global, and every procedure sees the change.`
+        } else text = s.fixed ? 'A static variable: the change is still there at the next call.' : s.mode === 'result' ? `Only the copy in ${recName(e.frame!)} changes. ${s.origin ? `${s.origin.name} waits for the end of the call.` : ''}` : s.mode ? `Only the copy in ${recName(e.frame!)} changes.` : `It is ${recName(e.frame!)}’s own variable.`
         drawn(e.cell)
         // What was read to work out the value, then where it goes.
         const read = s?.mode ? why.filter((x) => !x.startsWith(`${s.name} is another name`) && !x.startsWith(`${s.name} has a cell`)) : why
@@ -270,7 +283,7 @@ export function play(id: string, d: Play): RecordLesson {
       case 'return': {
         const { frame: f } = e
         if (f.fn === 'main' && f.control?.n === 0) return void last(f, stack, e.line)
-        if (d.focus === 'names' || d.focus === 'passing') return
+        if (d.focus === 'names' || d.focus === 'passing') return void (why = [])
         const v = e.value === null ? '' : isAddress(e.value) ? ` the address of ${e.value.to.name}` : ` ${valueText(e.value)}`
         step(`${f.label} returns${v}`, `Its record leaves the stack${slotsOf(f).some((s) => !s.proc && !s.fixed) ? ', and its variables with it' : ''}. ${recName(f.control!)} goes on.`, e.line, stack, f)
       }

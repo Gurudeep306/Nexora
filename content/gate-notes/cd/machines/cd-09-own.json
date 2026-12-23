@@ -1,0 +1,9 @@
+{
+  "kind": "compiler",
+  "view": "runtime/own",
+  "title": "Describe your data and place it",
+  "hint": "Change one answer at a time, and see which place it rules out.",
+  "data": {
+    "name": "your data"
+  }
+}

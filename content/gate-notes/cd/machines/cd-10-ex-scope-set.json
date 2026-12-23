@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "A store looks for its name too",
+  "data": {
+    "focus": "names",
+    "choose": [
+      "scoping"
+    ],
+    "compare": "scoping",
+    "fixed": true,
+    "program": [
+      "int x = 1;",
+      "void change() {",
+      "  x = x + 10;",
+      "}",
+      "void middle() {",
+      "  int x = 2;",
+      "  change();",
+      "  print(x);",
+      "}",
+      "void main() {",
+      "  middle();",
+      "  print(x);",
+      "}"
+    ]
+  }
+}

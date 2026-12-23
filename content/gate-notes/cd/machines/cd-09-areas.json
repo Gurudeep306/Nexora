@@ -1,0 +1,45 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "Three areas of one running program",
+  "hint": "Change the program and watch where each new variable goes.",
+  "data": {
+    "focus": "memory",
+    "areas": true,
+    "tries": [
+      {
+        "name": "All three",
+        "lines": [
+          "int total = 0;",
+          "void add(n) {",
+          "  static int calls;",
+          "  int twice = n * 2;",
+          "  calls++;",
+          "  total += twice;",
+          "}",
+          "void main() {",
+          "  int *p = new(7);",
+          "  add(3);",
+          "  add(5);",
+          "  print(total, *p);",
+          "}"
+        ]
+      },
+      {
+        "name": "Recursion",
+        "lines": [
+          "int total = 0;",
+          "void add(n) {",
+          "  int next = n - 1;",
+          "  total += n;",
+          "  if (next > 0) add(next);",
+          "}",
+          "void main() {",
+          "  add(3);",
+          "  print(total);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

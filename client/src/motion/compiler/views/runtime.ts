@@ -296,7 +296,12 @@ function display(lines: string[]): RecordLesson {
       beside: true,
     }
   }
+  // Reading a name twice in one line is one step.
+  let last = ''
   run(p, {}, (e, stack) => {
+    const reading = e.t === 'read' && !e.slot.proc && `${stack.length} ${e.line} ${e.slot.name}`
+    if (reading && reading === last) return
+    if (reading) last = reading
     if (e.t === 'call') {
       const { frame: f } = e
       const old = d[f.depth]

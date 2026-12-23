@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/gc",
+  "title": "One arrow goes, three objects fall",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "a = new",
+          "b = new",
+          "a.next = b",
+          "c = new",
+          "b.next = c",
+          "c = null",
+          "b = null",
+          "a = null"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/run",
+  "title": "Never two records of one procedure",
+  "data": {
+    "focus": "calls",
+    "fixed": true,
+    "program": [
+      "void main() {",
+      "  int x = 1;",
+      "  void inner() {",
+      "    print(x);",
+      "  }",
+      "  void outer() {",
+      "    inner();",
+      "  }",
+      "  inner();",
+      "  outer();",
+      "}"
+    ]
+  }
+}

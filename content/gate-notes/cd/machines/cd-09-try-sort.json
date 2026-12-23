@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "runtime/sort",
+  "title": "Where does each one live?",
+  "data": {
+    "items": [
+      {
+        "name": "a table of 50 keywords",
+        "size": "known",
+        "copies": "one",
+        "dies": "end"
+      },
+      {
+        "name": "i in a recursive search",
+        "size": "known",
+        "copies": "many",
+        "dies": "call"
+      },
+      {
+        "name": "a string as long as the input",
+        "size": "late",
+        "copies": "many",
+        "dies": "free"
+      }
+    ],
+    "ask": "Give each one the first place that can hold it: static, stack or heap."
+  }
+}

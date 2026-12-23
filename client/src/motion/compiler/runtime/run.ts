@@ -75,9 +75,11 @@ export type Event =
   | { t: 'start'; frame: Frame }
   | { t: 'call'; frame: Frame; line: number }
   | { t: 'let'; slot: Slot; frame: Frame; line: number }
-  | { t: 'read'; slot: Slot; frame: Frame; path: Frame[]; value: Value; line: number }
+  | { t: 'read'; slot: Slot; cell: Cell; frame: Frame; path: Frame[]; value: Value; line: number }
   | { t: 'new'; cell: Cell; line: number }
   | { t: 'work'; slot: Slot; value: Value; again: boolean; line: number }
+  /** A new value for a parameter by need: only what was kept changes. */
+  | { t: 'keep'; slot: Slot; value: Value; line: number }
   | { t: 'set'; slot: Slot | null; cell: Cell; old: Value | null; frame: Frame | null; path: Frame[]; line: number }
   | { t: 'print'; text: string; line: number }
   | { t: 'back'; slot: Slot; cell: Cell; old: Value | null; frame: Frame; line: number }
@@ -278,7 +280,7 @@ export function run(p: Program, o: Options = {}, on: (e: Event, stack: Frame[]) 
     if (!c) throw new Error(`Line ${line}: ${e.name} is an array; use one of its elements.`)
     value = c.value
     if (value === null) throw new Error(`Line ${line}: ${e.name} has no value yet.`)
-    say({ t: 'read', slot, frame, path, value, line })
+    say({ t: 'read', slot, cell: c, frame, path, value, line })
     return value
   }
 
@@ -390,7 +392,8 @@ export function run(p: Program, o: Options = {}, on: (e: Event, stack: Frame[]) 
       }
       const { slot, frame: home, path } = find(s.to.name, env)
       if (slot.mode === 'need') {
-        slot.thunk = { ...slot.thunk!, memo: value }
+        slot.thunk!.memo = value
+        say({ t: 'keep', slot, value, line })
         return
       }
       const to = place(s.to, env)

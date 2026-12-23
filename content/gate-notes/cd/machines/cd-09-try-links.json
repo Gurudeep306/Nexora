@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "runtime/links",
+  "title": "Draw the links of the last record",
+  "data": {
+    "program": [
+      "void main() {",
+      "  void c() { }",
+      "  void a(n) {",
+      "    void b() {",
+      "      if (n > 1) a(n - 1);",
+      "      else c();",
+      "    }",
+      "    b();",
+      "  }",
+      "  a(1);",
+      "}"
+    ],
+    "at": 4
+  }
+}
