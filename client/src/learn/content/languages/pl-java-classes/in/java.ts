@@ -12,7 +12,8 @@ Cup a = new Cup({=x});      // @a
 Cup b = a;                  // @b
 Cup c = new Cup({=x});      // @c
 b.drink({=k});              // @drink
-// a.ml, b.ml, c.ml         @after
+System.out.println(a.ml + " "
+    + b.ml + " " + c.ml);   // @after
 `,
     'pl-java-cl-birth': prog`
 class Cup {                 // @zero

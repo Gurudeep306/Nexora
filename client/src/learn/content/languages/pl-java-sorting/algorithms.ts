@@ -1,13 +1,13 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { whole, wholes } from '../own'
 
 /*
  * Comparable and Comparator: the sign that decides, a second question for
  * ties, equal items that keep their order, and a subtraction that runs over.
  */
 
-const list = (v: unknown, d: number[], max: number) => (Array.isArray(v) && v.length ? (v as number[]).slice(0, max) : d)
 
 /* ───────────── The sign decides ───────────── */
 
@@ -20,7 +20,7 @@ export const sign: Algorithm = {
   random: () => ({ a: rarr(4, 1, 20).join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [7, 3, 9, 5], 5)
+    const a = wholes(inp.a, 1, 5)
     return trace((t) => {
       const A = t.array('a', a, { label: 'marks', index: false })
       let asked = false
@@ -62,8 +62,8 @@ export const then: Algorithm = {
   },
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [7, 7, 4], 3)
-    const rows = NAMES.map((n, i) => [n, a[i] ?? 0] as [string, number])
+    const a = wholes(inp.a, 3, 3)
+    const rows = NAMES.map((n, i) => [n, a[i]] as [string, number])
     return trace((t) => {
       const G = t.grid('g', rows.map(([n, m]) => [m, n]), { colLabels: ['marks', 'name'] })
       const cur = [...rows]
@@ -112,7 +112,7 @@ export const stable: Algorithm = {
   random: () => ({ a: Array.from({ length: 5 }, () => rint(1, 3)).join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [2, 1, 2, 1, 3], 5)
+    const a = wholes(inp.a, 1, 5)
     const card = a.map((x, i) => `${'ABCDE'[i]}${x}`)
     const order = a.map((_, i) => i).sort((p, q) => a[p] - a[q] || p - q)
     return trace((t) => {
@@ -135,7 +135,6 @@ export const stable: Algorithm = {
 
 /* ───────────── a - b runs over ───────────── */
 
-const big = (v: unknown, d: number) => Math.max(-2147483648, Math.min(2147483647, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 export const minus: Algorithm = {
   id: 'pl-java-so-minus',
@@ -149,8 +148,8 @@ export const minus: Algorithm = {
   random: () => (rint(0, 2) ? { a: String(rint(11, 21) * 1e8), b: String(-rint(11, 21) * 1e8) } : { a: String(rint(1, 99)), b: String(rint(1, 99)) }),
   code: {},
   run: (inp: Inputs) => {
-    const a = big(inp.a, 2e9)
-    const b = big(inp.b, -2e9)
+    const a = whole(inp.a, -2147483648, 2147483647)
+    const b = whole(inp.b, -2147483648, 2147483647)
     return trace((t) => {
       const G = t.grid('g', [[a], [b], [''], ['']], { rowLabels: ['a', 'b', 'exactly', 'as an int'] })
       const real = a - b
@@ -163,7 +162,6 @@ export const minus: Algorithm = {
       t.ask({ q: 'Which sign will the int have?', answer: got < 0 ? 'Minus' : got > 0 ? 'Plus' : 'It is zero', wrong: ['Minus', 'Plus'].filter((w) => w !== (got < 0 ? 'Minus' : got > 0 ? 'Plus' : '')), why: bad ? 'It runs over the end, and comes back in at the other side.' : 'Nothing runs over, so the sign is right.' })
       G.clear().set(3, 0, got)
       G.role(3, 0, bad ? 'removed' : 'active')
-      t.print(String(got))
       t.step('int', bad ? `The int is ${got}. The sign is wrong, so the sort is told a lie.` : `The int is ${got}. Right, this time.`)
       G.clear()
       t.step('after', `Integer.compare(a, b) gives ${Math.sign(real)}. It compares, and never subtracts.`)

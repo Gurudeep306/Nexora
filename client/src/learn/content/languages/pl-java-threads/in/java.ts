@@ -29,7 +29,7 @@ int has = count;            // @read
 has = has + 1;              // @add
 count = has;                // @write
 // moves: {=s}
-println(count);             // @after
+System.out.println(count);  // @after
 `,
     'pl-java-th-lock': prog`
 synchronized (lock) {       // @lock

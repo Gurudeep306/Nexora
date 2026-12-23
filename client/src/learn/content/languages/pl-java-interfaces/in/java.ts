@@ -36,8 +36,7 @@ class Lamp
 interface Switch {          // @start
   void on();
   void off();
-  // {=s}:
-  void toggle() …           // @add
+  {=s} void toggle() …  // @add
 }
 // does it compile?         @after
 `,

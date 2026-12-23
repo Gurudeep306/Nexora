@@ -5,6 +5,7 @@ import right from '../solutions/java'
 /* Common wrong programs, one per reply in pages.ts. Only the checker reads them. */
 const slips: PackSlips = {
   totals: {
+    'hash-order': swap(right.totals, ['Sale::city, TreeMap::new, ', 'Sale::city, ']),
     counts: swap(right.totals, ['Collectors.summingInt(Sale::amount)', 'Collectors.summingInt(s -> 1)']),
     'last-one': swap(right.totals, ['Collectors.groupingBy(\n                Sale::city, TreeMap::new, Collectors.summingInt(Sale::amount))', 'Collectors.toMap(\n                Sale::city, Sale::amount, (a, b) -> b, TreeMap::new)']),
   },

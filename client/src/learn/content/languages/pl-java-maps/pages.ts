@@ -72,7 +72,7 @@ const same: Page = {
   title: 'equals and hashCode',
   summary: 'Your own class as a key.',
   blocks: [
-    { t: 'viz', algo: 'pl-java-map-same', caption: 'Go through all four: equals, hashCode, both, none.' },
+    { t: 'viz', algo: 'pl-java-map-same', caption: 'Go through all four: only equals, only hashCode, both, neither.' },
     { t: 'syntax', id: 'both', title: 'Two methods, the same fields' },
     {
       t: 'lab',
@@ -152,12 +152,13 @@ const update: Page = {
       tests: [
         { input: 'ravi 50 asha 20 ravi 5\n', output: 'asha 20\nravi 55\n' },
         { input: 'zoya 1 zoya 1 zoya 1\n', output: 'zoya 3\n' },
-        { input: 'meera 7 dev 9\n', output: 'dev 9\nmeera 7\n' },
+        { input: 'meera 7 dev 9 asha 1\n', output: 'asha 1\ndev 9\nmeera 7\n' },
       ],
       hints: ['This is counting, only that you add the amount instead of 1.', '`total.merge(name, amount, Integer::sum);`', 'A `TreeMap` walks through its keys in order: `for (var e : total.entrySet())`.'],
       slips: [
-        { id: 'last-amount', out: ['asha 20\nravi 5\n', 'zoya 1\n', 'dev 9\nmeera 7\n'], say: 'Only the last amount is kept: `put` replaces. Use a call that adds to the old value.' },
-        { id: 'counted', out: ['asha 1\nravi 2\n', 'zoya 3\n', 'dev 1\nmeera 1\n'], say: 'This is how often each name came. Add the amounts instead.' },
+        { id: 'last-amount', out: ['asha 20\nravi 5\n', 'zoya 1\n', 'asha 1\ndev 9\nmeera 7\n'], say: 'Only the last amount is kept: `put` replaces. Use a call that adds to the old value.' },
+        { id: 'counted', out: ['asha 1\nravi 2\n', 'zoya 3\n', 'asha 1\ndev 1\nmeera 1\n'], say: 'This is how often each name came. Add the amounts instead.' },
+        { id: 'hash-order', out: ['asha 20\nravi 55\n', 'zoya 3\n', 'dev 9\nasha 1\nmeera 7\n'], say: 'The sums are right. The order came out right before only by luck: a HashMap promises none.' },
       ],
     },
     { t: 'check', ids: ['map-up-which', 'map-up-list', 'map-up-remove'] },

@@ -31,12 +31,13 @@ const collect: Page = {
       tests: [
         { input: 'pune 10 agra 5 pune 7\n', output: 'agra 5\npune 17\n' },
         { input: 'delhi 1 delhi 1\n', output: 'delhi 2\n' },
-        { input: 'z 3 y 4 x 5\n', output: 'x 5\ny 4\nz 3\n' },
+        { input: 'pune 3 agra 4 goa 5\n', output: 'agra 4\ngoa 5\npune 3\n' },
       ],
       hints: ['groupingBy can take three things: the key, the kind of map, and what to do with each group.', 'The kind of map is `TreeMap::new`. The last one is `Collectors.summingInt(Sale::amount)`.', '`sales.stream().collect(Collectors.groupingBy(Sale::city, TreeMap::new, Collectors.summingInt(Sale::amount)))`'],
       slips: [
-        { id: 'counts', out: ['agra 1\npune 2\n', 'delhi 2\n', 'x 1\ny 1\nz 1\n'], say: 'This is the number of sales. Add up their amounts instead of counting them.' },
-        { id: 'last-one', out: ['agra 5\npune 7\n', 'delhi 1\n', 'x 5\ny 4\nz 3\n'], say: 'Only the last sale of each city is left. They need to be added.' },
+        { id: 'counts', out: ['agra 1\npune 2\n', 'delhi 2\n', 'agra 1\ngoa 1\npune 1\n'], say: 'This is the number of sales. Add up their amounts instead of counting them.' },
+        { id: 'last-one', out: ['agra 5\npune 7\n', 'delhi 1\n', 'agra 4\ngoa 5\npune 3\n'], say: 'Only the last sale of each city is left. They need to be added.' },
+        { id: 'hash-order', out: ['agra 5\npune 17\n', 'delhi 2\n', 'pune 3\nagra 4\ngoa 5\n'], say: 'The sums are right, the order is not. Without a kind of map, groupingBy makes a HashMap, and that has no order.' },
       ],
     },
     { t: 'check', ids: ['st-co-match', 'st-co-two', 'st-co-list'] },

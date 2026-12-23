@@ -1,6 +1,8 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { different, exact } from '../javaInput'
+import { typed, whole } from '../own'
 
 /*
  * Records, enums and sealed types: values compared part by part, a list that
@@ -8,8 +10,6 @@ import { rint } from '../../../algorithms/util'
  * is checked for gaps.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── Compared by value ───────────── */
 
@@ -29,9 +29,9 @@ export const value: Algorithm = {
   },
   code: {},
   run: (inp: Inputs) => {
-    const x = num(inp.x, 3, -99, 99)
-    const y = num(inp.y, 4, -99, 99)
-    const z = num(inp.z, 4, -99, 99)
+    const x = whole(inp.x, -99, 99)
+    const y = whole(inp.y, -99, 99)
+    const z = whole(inp.z, -99, 99)
     return trace((t) => {
       const G = t.grid('g', [['', ''], ['', '']], { rowLabels: ['p', 'q'], colLabels: ['x()', 'y()'] })
       G.set(0, 0, x)
@@ -61,14 +61,14 @@ export const leak: Algorithm = {
   blurb: 'A record keeps its arrows for good. What they point to can still change, unless you copy it.',
   legend: { active: 'changed now' },
   inputs: [
-    { name: 's', label: 'List.copyOf inside?', type: 'string', default: 'no', hint: 'yes or no' },
+    { name: 's', label: 'The record keeps', type: 'string', default: 'all', hint: 'all, or List.copyOf(all)' },
     { name: 'n', label: 'xs.add', type: 'number', default: '9', min: 0, max: 99 },
   ],
-  random: () => ({ s: rint(0, 1) ? 'yes' : 'no', n: String(rint(1, 99)) }),
+  random: () => ({ s: rint(0, 1) ? 'List.copyOf(all)' : 'all', n: String(rint(1, 99)) }),
   code: {},
   run: (inp: Inputs) => {
-    const copy = /^y/i.test(String(inp.s ?? '').trim())
-    const n = num(inp.n, 9, 0, 99)
+    const copy = exact(inp.s, ['all', 'List.copyOf(all)']) !== 'all'
+    const n = whole(inp.n, 0, 99)
     return trace((t) => {
       const S = t.calls('s')
       S.object('l', 'xs, a list', [4, 7]).far('l')
@@ -102,8 +102,8 @@ export const light: Algorithm = {
   random: () => ({ s: LIGHTS[rint(0, 2)], k: String(rint(2, 4)) }),
   code: {},
   run: (inp: Inputs) => {
-    let at = Math.max(0, LIGHTS.indexOf(String(inp.s ?? 'GREEN').trim().toUpperCase()))
-    const k = num(inp.k, 3, 1, 5)
+    let at = LIGHTS.indexOf(exact(inp.s, LIGHTS))
+    const k = whole(inp.k, 1, 5)
     return trace((t) => {
       const A = t.array('v', LIGHTS, { label: 'values()' })
       A.role(at, 'found')
@@ -129,20 +129,20 @@ export const sealed: Algorithm = {
   title: 'The compiler knows the whole family',
   blurb: 'sealed lists every kind of Shape. So the compiler can check that the switch has a case for each.',
   legend: { found: 'has a case', removed: 'has none' },
-  inputs: [{ name: 's', label: 'permits', type: 'string', default: 'Circle Square Line', hint: 'the switch has Circle and Square' }],
-  random: () => ({ s: ['Circle Square', 'Circle Square Line', 'Circle Line', 'Square'][rint(0, 3)] }),
+  inputs: [{ name: 's', label: 'permits', type: 'string', default: 'Circle, Square, Line', hint: 'the switch has Circle and Square' }],
+  random: () => ({ s: ['Circle, Square', 'Circle, Square, Line', 'Circle, Line', 'Square'][rint(0, 3)] }),
   code: {},
   run: (inp: Inputs) => {
-    let w = [...new Set(String(inp.s ?? '').split(/[\s,]+/).filter(Boolean).map((x) => x.slice(0, 7)))].slice(0, 4)
-    if (!w.length) w = ['Circle', 'Square', 'Line']
-    const cases = ['circle', 'square']
-    const gap = w.filter((x) => !cases.includes(x.toLowerCase()))
+    const names = typed(inp.s, /^[A-Z][a-zA-Z]{0,6}(\s*,\s*[A-Z][a-zA-Z]{0,6}){0,3}$/, 'Type 1 to 4 class names such as Circle, Line: a capital first, and commas between them.')
+    const w = different(names.split(/\s*,\s*/), 'Type each kind only once.')
+    const cases = ['Circle', 'Square']
+    const gap = w.filter((x) => !cases.includes(x))
     return trace((t) => {
       const G = t.grid('g', w.map((x) => [x, '']), { colLabels: ['permitted', 'case?'] })
       t.step('start', `There ${w.length === 1 ? 'is 1 kind' : `are ${w.length} kinds`} of Shape, and no others can ever be added elsewhere.`)
       t.ask({ q: 'Does the switch compile?', answer: gap.length ? 'No' : 'Yes', wrong: [gap.length ? 'Yes' : 'No'], why: gap.length ? `Nobody says what to do with a ${gap[0]}.` : 'Every permitted kind has a case. No default is needed.' })
       w.forEach((x, i) => {
-        const ok = cases.includes(x.toLowerCase())
+        const ok = cases.includes(x)
         G.clear().set(i, 1, ok ? 'yes' : 'none')
         G.role(i, 1, ok ? 'found' : 'removed')
         t.step('case', ok ? `${x}: there is a case for it.` : `${x}: no case. Here the compiler stops.`)

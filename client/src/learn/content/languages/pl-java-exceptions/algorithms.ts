@@ -1,6 +1,8 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { exact } from '../javaInput'
+import { oneOf } from '../own'
 
 /*
  * Exceptions in Java: which ones you must deal with, how one travels up the
@@ -26,8 +28,7 @@ export const family: Algorithm = {
   random: () => ({ s: Object.keys(FAMILY)[rint(0, 4)] }),
   code: {},
   run: (inp: Inputs) => {
-    const want = String(inp.s ?? '').trim().toLowerCase()
-    const name = Object.keys(FAMILY).find((k) => k.toLowerCase() === want) ?? 'FileNotFoundException'
+    const name = exact(inp.s, Object.keys(FAMILY))
     const up = FAMILY[name]
     const free = ['RuntimeException', 'Error'].includes(up[up.length - 1])
     return trace((t) => {
@@ -38,10 +39,10 @@ export const family: Algorithm = {
         const end = i === up.length - 1
         G.clear().set(i, 0, up[i])
         G.role(i, 0, end ? 'found' : 'active')
-        t.step('up', end ? (free ? `${up[i]}: this whole branch is unchecked.` : 'The top, and we met neither of the two: it is checked.') : `It extends ${up[i]}. Go on.`)
+        t.step(end && free ? 'free' : 'up', end ? (free ? `${up[i]}: this whole branch is unchecked.` : 'The top, and we met neither of the two: it is checked.') : `It extends ${up[i]}. Go on.`)
       }
       G.clear()
-      t.step('after', free ? (up[up.length - 1] === 'Error' ? 'An Error is trouble in the JVM. There is little you could do.' : 'Mostly a mistake in the program. Mend it rather than catch it.') : 'Bad luck from outside: a missing file, a broken line. Even a good program meets it.')
+      t.step(free ? 'free' : 'after', free ? (up[up.length - 1] === 'Error' ? 'An Error is trouble in the JVM. There is little you could do.' : 'Mostly a mistake in the program. Mend it rather than catch it.') : 'Bad luck from outside: a missing file, a broken line. Even a good program meets it.')
     })
   },
 }
@@ -59,7 +60,7 @@ export const travel: Algorithm = {
   random: () => ({ s: ['main', 'load', 'read', 'none'][rint(0, 3)] }),
   code: {},
   run: (inp: Inputs) => {
-    const at = CALLS.indexOf(String(inp.s ?? 'main').trim().toLowerCase())
+    const at = CALLS.indexOf(oneOf(inp.s, [...CALLS, 'none']))
     return trace((t) => {
       const G = t.grid('g', CALLS.map((c, i) => [`${c}()`, i === at ? 'catch' : 'none']), { colLabels: ['call', 'has a catch?'] })
       t.step('start', 'Three calls are open. read is the last one.')
@@ -70,13 +71,13 @@ export const travel: Algorithm = {
         G.clear()
         for (let k = i; k < 3; k++) G.role(k, 0, 'dim')
         if (i > 0) G.role(i - 1, 0, 'active')
-        t.step('up', i > 0 ? `No catch in ${CALLS[i]}: it ends at once. On to ${CALLS[i - 1]}.` : 'None in main either. The program ends with a stack trace.')
+        t.step(i === 2 ? 'load' : 'main', i > 0 ? `No catch in ${CALLS[i]}: it ends at once. On to ${CALLS[i - 1]}.` : 'None in main either. The program ends with a stack trace.')
       }
       if (at >= 0) {
         G.clear()
         for (let k = at + 1; k < 3; k++) G.role(k, 0, 'dim')
         G.role(at, 1, 'found')
-        t.step('catch', `${CALLS[at]} catches it. From here, all goes on as usual.`)
+        t.step(['main', 'load', 'throw'][at], `${CALLS[at]} catches it. From here, all goes on as usual.`)
       }
       t.step('after', 'throws warns the caller: this may come out of me.')
     })
@@ -94,7 +95,7 @@ export const closing: Algorithm = {
   random: () => ({ s: rint(0, 1) ? 'works' : 'fails' }),
   code: {},
   run: (inp: Inputs) => {
-    const bad = /fail/i.test(String(inp.s ?? ''))
+    const bad = oneOf(inp.s, ['works', 'fails']) === 'fails'
     return trace((t) => {
       const G = t.grid('g', [['in', ''], ['out', ''], ['copy()', '']])
       const put = (r: number, v: string, role: 'active' | 'removed' = 'active') => {
@@ -129,8 +130,8 @@ export const lastly: Algorithm = {
   random: () => ({ s: ['is fine', 'throws IOException', 'throws another'][rint(0, 2)] }),
   code: {},
   run: (inp: Inputs) => {
-    const s = String(inp.s ?? '')
-    const how = /io/i.test(s) ? 'caught' : /other/i.test(s) ? 'lost' : 'fine'
+    const s = oneOf(inp.s, ['is fine', 'throws IOException', 'throws another'])
+    const how = s === 'throws IOException' ? 'caught' : s === 'throws another' ? 'lost' : 'fine'
     return trace((t) => {
       const G = t.grid('g', [['work()', ''], ['catch', ''], ['finally', ''], ['next()', '']])
       const put = (r: number, v: string, role: 'active' | 'removed' | 'dim' = 'active') => {

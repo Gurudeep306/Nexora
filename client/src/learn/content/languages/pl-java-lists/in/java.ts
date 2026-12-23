@@ -28,12 +28,12 @@ size++;                     // @after
 if ({=i} < size / 2) {      // @end
   node = first;
   for (int k = 0; k < {=i}; k++)
-    node = node.next;       // @step
+    node = node.next;       // @next
 } else {
   node = last;
   for (int k = size - 1;
        k > {=i}; k--)
-    node = node.prev;       // @step
+    node = node.prev;       // @prev
 }
 return node.item;           // @found
 `,
@@ -52,6 +52,8 @@ List<Integer> part =
   xs.subList({=from}, {=to});  // @cut
 part.set(0, 99);            // @set
 part.clear();               // @clear
+System.out.println(
+    xs.size());             // @clear
 // a window, not a copy     @after
 `,
   },

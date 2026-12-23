@@ -37,7 +37,8 @@ d.pop();     // front       @pop
 //   the last goes up       @move
 while (hasChild(i)) {
   int c = smallerChild(i);
-  if (h[i] <= h[c]) break;  // @look
+  if (h[i] <= h[c])         // @look
+    break;
   swap(i, c);               // @swap
   i = c;
 }                           // @after

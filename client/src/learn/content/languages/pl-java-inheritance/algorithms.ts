@@ -1,15 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { exact, words } from '../javaInput'
+import { whole } from '../own'
 
 /*
  * Inheritance: an object built from the base up, a call that climbs until it
  * finds its method, a method that only looks overridden, and the way back down.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const pick = (v: unknown, from: string[], d: string) => from.find((x) => x.toLowerCase() === String(v ?? '').trim().toLowerCase()) ?? d
 
 /* ───────────── From the base up ───────────── */
 
@@ -27,8 +26,8 @@ export const build: Algorithm = {
   random: () => ({ s: NAMES[rint(0, 3)], k: String(rint(1, 9)) }),
   code: {},
   run: (inp: Inputs) => {
-    const s = String(inp.s ?? '').trim().slice(0, 6) || 'Rex'
-    const k = num(inp.k, 3, 0, 99)
+    const s = words(inp.s, 1, 1)[0]
+    const k = whole(inp.k, 0, 99)
     return trace((t) => {
       const G = t.grid('g', [['name', 'null'], ['tricks', 0]], { label: 'one Dog object', rowLabels: ['Animal', 'Dog'] })
       t.step('dog', 'new Dog: one object with room for the fields of both classes.')
@@ -63,8 +62,8 @@ export const climb: Algorithm = {
   random: () => ({ s: CLASSES[rint(0, 2)], m: METHODS[rint(0, 1)] }),
   code: {},
   run: (inp: Inputs) => {
-    const s = pick(inp.s, CLASSES, 'Puppy')
-    const m = pick(inp.m, METHODS.slice(0, 2), 'speak')
+    const s = exact(inp.s, CLASSES)
+    const m = exact(inp.m, METHODS.slice(0, 2))
     const col = METHODS.indexOf(m)
     // The base stands on top, so the search goes up.
     const rows = [...CLASSES].reverse()
@@ -80,7 +79,6 @@ export const climb: Algorithm = {
         t.step('look', `${rows[i]} has no ${m} of its own. Go up.`)
       }
       G.clear().role(r, col, 'found')
-      t.print(`${rows[r]}.${m}`)
       t.step('run', `${rows[r]} has one. It runs${r > 0 && HAS.Animal.includes(m) ? ', and the one of Animal is never asked' : ''}.`)
       G.clear()
       t.step('after', 'The type of the variable says what you may call. The object says what happens.')
@@ -99,7 +97,7 @@ export const overload: Algorithm = {
   random: () => ({ s: ['Point', 'Object'][rint(0, 1)] }),
   code: {},
   run: (inp: Inputs) => {
-    const s = pick(inp.s, ['Point', 'Object'], 'Point')
+    const s = exact(inp.s, ['Point', 'Object'])
     const good = s === 'Object'
     return trace((t) => {
       const G = t.grid('g', [['yes', good ? 'yes' : ''], ['', good ? '' : 'yes']], { rowLabels: ['(Object)', '(Point)'], colLabels: ['Object', 'Point'] })
@@ -110,7 +108,6 @@ export const overload: Algorithm = {
       G.clear().role(0, 1, good ? 'found' : 'removed')
       t.step('look', good ? 'At run time: does Point have its own equals(Object)? Yes.' : 'At run time: does Point have its own equals(Object)? No.')
       G.clear().role(0, good ? 1 : 0, 'found')
-      t.print(String(good))
       t.step('run', good ? 'It compares x and y: true.' : 'So the one of Object runs. It compares the arrows: false.')
       G.clear()
       t.step('after', good ? 'Same name and same parameters: that is overriding.' : 'With @Override above it, the compiler would have told you.')
@@ -129,8 +126,7 @@ export const down: Algorithm = {
   random: () => ({ s: Array.from({ length: 3 }, () => ['Dog', 'Cat', 'Puppy'][rint(0, 2)]).join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    let w = String(inp.s ?? '').split(/\s+/).map((x) => pick(x, ['Dog', 'Cat', 'Puppy'], '')).filter(Boolean).slice(0, 5)
-    if (!w.length) w = ['Dog', 'Cat', 'Puppy']
+    const w = words(inp.s, 1, 5).map((x) => exact(x, ['Dog', 'Cat', 'Puppy']))
     return trace((t) => {
       const A = t.array('a', w, { label: 'a list of Animal', index: false })
       const q = Math.max(0, w.indexOf('Puppy'))
@@ -144,7 +140,6 @@ export const down: Algorithm = {
         t.step('ask', `Is this ${x} a Dog? ${dog ? 'Yes.' : 'No, so the body is skipped.'}`)
         if (!dog) return
         A.role(i, 'found')
-        t.print('fetch')
         t.step('fetch', 'Then d is the same object, seen as a Dog. Now d.fetch() is allowed.')
       })
       A.clear()

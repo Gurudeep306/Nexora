@@ -14,15 +14,16 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-java-col-tree': prog`
-// java.util                @start
-// interfaces you ask for:
-Collection<E>;  Map<K, V>;
-List<E>; Set<E>; Queue<E>;  // @kind
-// classes you make:        @cls,after
-new ArrayList<>();
-new HashSet<>();
-new ArrayDeque<>();
-new HashMap<>();
+// left what, right how     @start
+List<String> songs =
+    new ArrayList<>();      // @List
+Set<String> cities =
+    new HashSet<>();        // @Set
+Queue<String> jobs =
+    new ArrayDeque<>();     // @Queue
+Map<String, Integer> ages =
+    new HashMap<>();        // @Map
+// or one that sorts        @after
 `,
     'pl-java-col-plug': prog`
 static void show(

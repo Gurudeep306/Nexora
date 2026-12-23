@@ -15,6 +15,7 @@ const slips: PackSlips = {
   collector: {
     'one-step': swap(right.collector, ['while (!todo.isEmpty()) {\n            int x = todo.pop();\n            if (alive.add(x)) for (int y : to.get(x)) todo.push(y);\n        }', 'alive.add(todo.pop());\n        alive.addAll(to.get(1));']),
     'counts-arrows': swap(right.collector, ['while (!todo.isEmpty()) {\n            int x = todo.pop();\n            if (alive.add(x)) for (int y : to.get(x)) todo.push(y);\n        }', 'alive.add(todo.pop());\n        for (List<Integer> arrows : to) alive.addAll(arrows);']),
+    round: swap(right.collector, ['if (alive.add(x)) for', 'alive.add(x);\n            for']),
   },
   'young-old': {
     'too-early': swap(right['young-old'], ['            if (young.size() == k) {\n                cleared++;\n                for (String x : young) if (Character.isUpperCase(x.charAt(0))) old.add(x);\n                young.clear();\n            }\n            young.add(o);', '            young.add(o);\n            if (young.size() == k) {\n                cleared++;\n                for (String x : young) if (Character.isUpperCase(x.charAt(0))) old.add(x);\n                young.clear();\n            }']),

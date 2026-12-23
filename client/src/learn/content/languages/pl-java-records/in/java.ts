@@ -18,12 +18,15 @@ record Point(int x, int y) {}
 
 var p = new Point({=x}, {=y});  // @p
 var q = new Point({=x}, {=z});  // @q
-p.equals(q);                // @equals
-println(p);                 // @print
+System.out.println(
+    p.equals(q));           // @equals
+System.out.println(p);      // @print
 `,
     'pl-java-re-leak': prog`
 record Marks(List<Integer> all) {
-  // copy inside? {=s}
+  Marks {
+    all = {=s};
+  }
 }
 var xs = new ArrayList<>(
     List.of(4, 7));         // @list
@@ -40,7 +43,9 @@ enum Light {
   }
 }
 var light = Light.{=s};     // @start
-// next(), {=k} times       @after
+for (int i = 0; i < {=k}; i++)
+  light = light.next();
+System.out.println(light);  // @after
 `,
     'pl-java-re-sealed': prog`
 sealed interface Shape

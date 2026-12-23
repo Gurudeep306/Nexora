@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm, Inputs } from '../../../engine/types'
+import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { whole, wholes } from '../own'
 
 /*
  * ArrayList and LinkedList: items that move over to make room, a walk from
@@ -8,9 +9,6 @@ import { rarr, rint } from '../../../algorithms/util'
  * onto part of a list.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const list = (inp: Inputs, d: number[], max: number) => (Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]).slice(0, max) : d)
 const items = (n: number) => `${n} item${n === 1 ? '' : 's'}`
 
 /* ───────────── add in the middle ───────────── */
@@ -27,9 +25,9 @@ export const shift: Algorithm = {
   random: () => ({ a: rarr(5, 1, 99).join(' '), i: String(rint(0, 5)) }),
   code: {},
   run: (inp) => {
-    const a = list(inp, [10, 20, 30, 40, 50], 6)
+    const a = wholes(inp.a, 1, 6)
     const n = a.length
-    const i = num(inp.i, 1, 0, n)
+    const i = whole(inp.i, 0, n)
     return trace((t) => {
       const A = t.array('xs', [...a, null], { label: 'xs' })
       A.ptr('i', i)
@@ -66,9 +64,9 @@ export const walk: Algorithm = {
   random: () => ({ a: rarr(6, 1, 99).join(' '), i: String(rint(0, 5)) }),
   code: {},
   run: (inp) => {
-    const a = list(inp, [10, 20, 30, 40, 50, 60], 6)
+    const a = wholes(inp.a, 1, 6)
     const n = a.length
-    const i = num(inp.i, 2, 0, n - 1)
+    const i = whole(inp.i, 0, n - 1)
     const front = i < n >> 1
     return trace((t) => {
       // Where the nodes ended up in memory: anywhere, since each was made on its own.
@@ -88,10 +86,9 @@ export const walk: Algorithm = {
         const from = place[at]
         at += front ? 1 : -1
         M.clear().role(from, 'done').role(place[at], 'active').arrow(from, place[at], front ? 'next' : 'prev')
-        t.step('step', `${front ? 'next' : 'prev'} leads to ${a[at]}: position ${at}.`)
+        t.step(front ? 'next' : 'prev', `${front ? 'next' : 'prev'} leads to ${a[at]}: position ${at}.`)
       }
       M.clear().role(place[at], 'found')
-      t.print(String(a[i]))
       t.step('found', `Here it is: ${a[i]}, after ${steps} arrow${steps === 1 ? '' : 's'}. An ArrayList would have gone there in one step.`)
     })
   },
@@ -108,7 +105,7 @@ export const notice: Algorithm = {
   random: () => ({ a: rarr(rint(3, 6), 1, 9).join(' ') }),
   code: {},
   run: (inp) => {
-    const a = list(inp, [1, 4, 5, 7], 6)
+    const a = wholes(inp.a, 1, 6)
     return trace((t) => {
       const cols = Math.max(4, a.length)
       const pad = (xs: (number | string)[]) => Array.from({ length: cols }, (_, c) => xs[c] ?? '')
@@ -162,14 +159,11 @@ export const part: Algorithm = {
     { name: 'from', label: 'from', type: 'number', default: '1', min: 0, max: 4 },
     { name: 'to', label: 'to (left out)', type: 'number', default: '3', min: 1, max: 5 },
   ],
-  random: () => {
-    const from = rint(0, 3)
-    return { from: String(from), to: String(from + rint(1, 2)) }
-  },
+  random: () => ({ from: String(rint(0, 2)), to: String(rint(3, 4)) }),
   code: {},
   run: (inp) => {
-    const from = num(inp.from, 1, 0, 4)
-    const to = num(inp.to, 3, from + 1, 5)
+    const from = whole(inp.from, 0, 4)
+    const to = whole(inp.to, from + 1, 5)
     const size = to - from
     return trace((t) => {
       const A = t.array('xs', [10, 20, 30, 40, 50], { label: 'xs' })

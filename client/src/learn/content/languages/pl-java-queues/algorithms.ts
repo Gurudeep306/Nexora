@@ -1,6 +1,8 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { words } from '../javaInput'
+import { whole, wholes } from '../own'
 
 /*
  * ArrayDeque and PriorityQueue: a row of slots used as a ring, two ways to put
@@ -8,9 +10,6 @@ import { rarr, rint } from '../../../algorithms/util'
  * a heap of k.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const list = (v: unknown, d: number[], max: number) => (Array.isArray(v) && v.length ? (v as number[]).slice(0, max) : d)
 
 /* ───────────── The ring ───────────── */
 
@@ -24,16 +23,14 @@ export const ring: Algorithm = {
     { name: 'k', label: 'Then we serve', type: 'number', default: '2', min: 1, max: 4 },
     { name: 'b', label: 'Then these come', type: 'array', default: '50 60 70', maxLen: 3 },
   ],
-  random: () => {
-    const n = rint(3, 4)
-    return { a: rarr(n, 10, 99).join(' '), k: String(rint(1, 3)), b: rarr(rint(2, 3), 10, 99).join(' ') }
-  },
+  random: () => ({ a: rarr(3, 10, 99).join(' '), k: String(rint(1, 3)), b: rarr(rint(2, 3), 10, 99).join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [10, 20, 30, 40], 4)
-    const k = Math.min(num(inp.k, 2, 1, 4), a.length)
+    const a = wholes(inp.a, 1, 4)
+    const k = whole(inp.k, 1, a.length)
     const m = 6
-    const b = list(inp.b, [50, 60, 70], 3).slice(0, m - 1 - (a.length - k))
+    const b = wholes(inp.b, 1, 3)
+    if (a.length - k + b.length >= m) throw new Error(`Too many for this picture: at most ${m - 1} may wait at a time. Serve more, or let fewer come.`)
     return trace((t) => {
       const A = t.array('es', Array.from({ length: m }, () => ''), { label: 'inside the ArrayDeque' })
       let head = 0
@@ -49,7 +46,6 @@ export const ring: Algorithm = {
       for (let i = 0; i < k; i++) {
         A.clear().role(head, 'removed')
         const x = A.get(head)
-        t.print(String(x))
         head++
         A.ptr('head', head)
         t.step('poll', `poll gives ${x}. head goes one on. Nobody else moves.`)
@@ -84,8 +80,8 @@ export const ends: Algorithm = {
   code: {},
   run: (inp: Inputs) => {
     const known = ['offer', 'push', 'poll', 'pop']
-    let ops = String(inp.s ?? '').toLowerCase().split(/\s+/).filter((x) => known.includes(x)).slice(0, 7)
-    if (!ops.length) ops = ['offer', 'offer', 'push', 'poll']
+    const ops = words(inp.s, 1, 7)
+    if (!ops.every((x) => known.includes(x))) throw new Error('Type 1 to 7 calls: offer, push, poll or pop.')
     return trace((t) => {
       const Q = t.array('d', [], { label: 'front … back', index: false })
       let n = 0
@@ -99,7 +95,6 @@ export const ends: Algorithm = {
           Q.role(op === 'offer' ? Q.length - 1 : 0, 'active')
           t.step(op, op === 'offer' ? `offer(${n}): at the back, as in a queue.` : `push(${n}): at the front, as on a stack.`)
         } else if (!Q.length) {
-          t.print(op === 'poll' ? 'null' : 'NoSuchElementException')
           t.step(op, op === 'poll' ? 'Nothing there: poll gives null.' : 'Nothing there: pop throws a NoSuchElementException.')
           if (op === 'pop') return
         } else {
@@ -107,7 +102,6 @@ export const ends: Algorithm = {
           if (!asked) t.ask({ q: `Which one does ${op}() take?`, answer: String(x), wrong: Q.values().slice(1).reverse().slice(0, 2).map(String).concat(Q.length < 2 ? ['none'] : []), why: 'Both pop and poll take the front one. What is there depends on how they were put in.' })
           asked = true
           Q.remove(0)
-          t.print(String(x))
           t.step(op, `${op}(): the front one, ${x}.`)
         }
       }
@@ -142,7 +136,7 @@ export const heap: Algorithm = {
   random: () => ({ a: [...new Set(rarr(6, 1, 40))].join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    const h = heapOf(list(inp.a, [5, 2, 8, 1, 9, 3], 7))
+    const h = heapOf(wholes(inp.a, 1, 7))
     return trace((t) => {
       const T = t.tree('pq', { binary: true })
       // Drawn without its array places: those come in the fold at the foot of the page.
@@ -162,7 +156,6 @@ export const heap: Algorithm = {
       }
       t.step('start', `The smallest, ${h[0]}, is on top. The rest is not sorted.`)
       const top = h[0]
-      t.print(String(top))
       const last = h.pop() as number
       if (!h.length) {
         T.remove(T.root as string)
@@ -213,8 +206,8 @@ export const topk: Algorithm = {
   random: () => ({ a: [...new Set(rarr(7, 1, 60))].slice(0, 5).join(' '), k: String(rint(2, 3)) }),
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [4, 9, 2, 7, 8], 6)
-    const k = num(inp.k, 2, 1, 3)
+    const a = wholes(inp.a, 1, 6)
+    const k = whole(inp.k, 1, 3)
     return trace((t) => {
       const cols = Math.max(a.length, k + 1)
       // Above, the numbers as they come; below, the queue, with the one that peek gives on the left.

@@ -1,19 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { words } from '../javaInput'
+import { oneOf, whole, wholes } from '../own'
 
 /*
  * Streams: words dropped into groups, one item at a time through the whole
  * line, small lists poured into one, and an Optional handed along a chain.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const list = (v: unknown, d: number[], max: number) => (Array.isArray(v) && v.length ? (v as number[]).slice(0, max) : d)
-const words = (v: unknown, d: string, max: number) => {
-  const w = String(v ?? '').split(/\s+/).filter(Boolean).map((x) => x.slice(0, 6)).slice(0, max)
-  return w.length ? w : d.split(' ')
-}
 const WORDS = ['tea', 'milk', 'egg', 'rice', 'salt', 'fig', 'dal', 'apple']
 
 /* ───────────── groupingBy ───────────── */
@@ -27,7 +22,7 @@ export const grouping: Algorithm = {
   random: () => ({ s: [...WORDS].sort(() => Math.random() - 0.5).slice(0, 5).join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    const w = words(inp.s, 'tea milk egg rice fig', 5)
+    const w = words(inp.s, 1, 5)
     const keys = [...new Set(w.map((x) => x.length))].sort((a, b) => a - b)
     const wide = Math.max(...keys.map((k) => w.filter((x) => x.length === k).length))
     return trace((t) => {
@@ -62,8 +57,8 @@ export const single: Algorithm = {
   random: () => ({ a: rarr(3, 1, 9).join(' '), s: rint(0, 1) ? 'yes' : 'no' }),
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [5, 2, 8], 4)
-    const sorted = /y|sort|true/i.test(String(inp.s ?? ''))
+    const a = wholes(inp.a, 1, 4)
+    const sorted = oneOf(inp.s, ['yes', 'no']) === 'yes'
     return trace((t) => {
       const G = t.grid('g', [a.map(() => ''), a.map(() => ''), a.map(() => '')], { rowLabels: ['> 3 ?', 'waits', 'print'] })
       let out = 0
@@ -121,16 +116,10 @@ export const flat: Algorithm = {
   },
   code: {},
   run: (inp: Inputs) => {
-    const parsed = String(inp.s ?? '').split('/').map((p) => p.trim().split(/\s+/).filter(Boolean).map((x) => x.slice(0, 4))).slice(0, 3)
-    // The stream has room for four.
-    let room = 4
-    const cut = parsed.map((r) => {
-      const kept = r.slice(0, room)
-      room -= kept.length
-      return kept
-    })
-    const rows = cut.some((r) => r.length) ? cut : [['tea', 'egg'], ['milk'], ['fig']]
+    const rows = String(inp.s ?? '').split('/').map((p) => (p.trim() ? words(p, 1, 4, 4) : []))
     const total = rows.flat().length
+    // The stream has room for four.
+    if (rows.length > 3 || total < 1 || total > 4) throw new Error('Type 1 to 3 orders with a / between them, and 1 to 4 words in all.')
     const cols = Math.max(2, total)
     return trace((t) => {
       const G = t.grid('g', [...rows.map((r) => Array.from({ length: cols }, (_, c) => r[c] ?? '')), Array.from({ length: cols }, () => '')], { rowLabels: [...rows.map((_, i) => String(i + 1)), 'out'] })
@@ -167,8 +156,8 @@ export const maybe: Algorithm = {
   random: () => ({ a: rarr(3, 10, 99).join(' '), x: String(rint(20, 110)) }),
   code: {},
   run: (inp: Inputs) => {
-    const a = list(inp.a, [40, 75, 90], 4)
-    const x = num(inp.x, 50, 0, 200)
+    const a = wholes(inp.a, 1, 4)
+    const x = whole(inp.x, 0, 200)
     const at = a.findIndex((p) => p > x)
     return trace((t) => {
       const A = t.array('a', a, { label: 'prices', index: false })
@@ -190,7 +179,6 @@ export const maybe: Algorithm = {
       const r = at < 0 ? 0 : Math.trunc(a[at] / 2)
       B.clear().set(0, 2, r)
       B.role(0, 2, 'active')
-      t.print(String(r))
       t.step('or', at < 0 ? 'orElse(0): empty, so take the 0.' : `orElse(0): there is a value, so take ${r}.`)
     })
   },

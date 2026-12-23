@@ -1,14 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { exact } from '../javaInput'
+import { oneOf, whole } from '../own'
 
 /*
  * The collections: finding the right family, one interface with many classes
  * behind it, numbers in boxes, and a read-only view beside a real copy.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── Which family? ───────────── */
 
@@ -36,8 +36,8 @@ export const family: Algorithm = {
   random: () => ({ s: NEEDS[rint(0, 3)].say }),
   code: {},
   run: (inp) => {
-    const s = String(inp.s ?? '').toLowerCase()
-    const need = NEEDS.find((n) => s.includes(n.say.split(' ')[1])) ?? NEEDS[0]
+    const s = oneOf(inp.s, NEEDS.map((n) => n.say))
+    const need = NEEDS.find((n) => n.say === s) ?? NEEDS[0]
     const row = FAMILIES.findIndex((f) => f[0] === need.kind)
     return trace((t) => {
       const G = t.grid('f', FAMILIES.map(() => ['', '']), { rowLabels: FAMILIES.map((f) => f[0]), colLabels: ['usual', 'or'] })
@@ -45,8 +45,8 @@ export const family: Algorithm = {
       t.ask({ q: `You need: ${need.say}. Which family is it?`, answer: need.kind, wrong: ['List', 'Set', 'Queue', 'Map'].filter((k) => k !== need.kind), why: need.why })
       G.set(row, 0, FAMILIES[row][1])
       G.role(row, 0, 'found')
-      t.step('kind', `${need.kind}: ${need.why}`)
-      t.step('cls', `${need.cls} is the usual class for it. Start with this one.`)
+      t.step(need.kind, `${need.kind}: ${need.why}`)
+      t.step(need.kind, `${need.cls} is the usual class for it. Start with this one.`)
       G.clear()
       FAMILIES.forEach(([, ...cells], r) => cells.forEach((c, k) => G.set(r, k, c)))
       t.step('after', 'The Tree ones keep all sorted. (For queues, that is the PriorityQueue.)')
@@ -67,8 +67,7 @@ export const plug: Algorithm = {
   random: () => ({ s: CLASSES[rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const s = String(inp.s ?? '').toLowerCase()
-    const cls = CLASSES.find((c) => s && c.toLowerCase().includes(s.trim())) ?? 'LinkedList'
+    const cls = exact(inp.s, CLASSES)
     const fits = cls !== 'HashSet'
     return trace((t) => {
       const S = t.calls('s')
@@ -106,7 +105,7 @@ export const boxes: Algorithm = {
   random: () => ({ n: String([5, 100, 127, 128, 1000, -7][rint(0, 5)]) }),
   code: {},
   run: (inp) => {
-    const n = num(inp.n, 1000, -999, 9999)
+    const n = whole(inp.n, -999, 9999)
     const kept = n >= -128 && n <= 127
     return trace((t) => {
       const S = t.calls('s')
@@ -144,7 +143,7 @@ export const view: Algorithm = {
   random: () => ({ n: String(rint(1, 99)) }),
   code: {},
   run: (inp) => {
-    const n = num(inp.n, 9, 0, 99)
+    const n = whole(inp.n, 0, 99)
     return trace((t) => {
       const S = t.calls('s')
       S.object('l', 'xs, the list', [4, 7]).far('l')

@@ -1,14 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { different, words } from '../javaInput'
+import { whole } from '../own'
 
 /*
  * Inside the JVM: bytecode on a stack, methods that get hot, a collector that
  * follows the arrows, and the young and the old part of the heap.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── Bytecode ───────────── */
 
@@ -24,8 +24,8 @@ export const bytecode: Algorithm = {
   random: () => ({ a: String(rint(1, 20)), b: String(rint(2, 20)) }),
   code: {},
   run: (inp: Inputs) => {
-    const a = num(inp.a, 3, 0, 99)
-    const b = num(inp.b, 4, 0, 99)
+    const a = whole(inp.a, 0, 99)
+    const b = whole(inp.b, 0, 99)
     return trace((t) => {
       const S = t.array('s', ['', '', ''], { label: 'the stack, bottom to top', index: false })
       const put = (i: number, v: number) => {
@@ -47,7 +47,6 @@ export const bytecode: Algorithm = {
       put(0, a + b * 2)
       t.step('add', `Take off ${b * 2} and ${a}, put back ${a + b * 2}.`)
       S.clear().set(0, '')
-      t.print(String(a + b * 2))
       t.step('store', `Take it off, and keep it in r: ${a + b * 2}. The same bytecode runs on every computer.`)
     })
   },
@@ -66,10 +65,9 @@ export const hot: Algorithm = {
   random: () => ({ s: ['tax log tax tax tax', 'log tax log log tax log', 'tax tax tax log tax', 'sum log sum tax sum sum'][rint(0, 3)] }),
   code: {},
   run: (inp: Inputs) => {
-    let calls = String(inp.s ?? '').split(/[\s,]+/).filter(Boolean).map((x) => x.slice(0, 6)).slice(0, 8)
-    if (!calls.length) calls = ['tax', 'tax', 'log', 'tax', 'tax']
-    const names = [...new Set(calls)].slice(0, 3)
-    calls = calls.filter((c) => names.includes(c))
+    const calls = words(inp.s, 1, 8)
+    const names = [...new Set(calls)]
+    if (names.length > 3) throw new Error('Type at most three different names, as often as you like.')
     const again = calls.findIndex((c, i) => calls.slice(0, i).filter((x) => x === c).length >= HOT)
     return trace((t) => {
       const G = t.grid('g', names.map(() => [0, 'read']), { rowLabels: names, colLabels: ['calls', 'how'] })
@@ -117,8 +115,9 @@ export const marks: Algorithm = {
   random: () => ({ s: ['A>B D>E E>D C>D', 'A>D D>E B>C C>B', 'A>B B>C C>D', 'B>A C>D D>C A>E'][rint(0, 3)] }),
   code: {},
   run: (inp: Inputs) => {
-    let e = [...new Set(String(inp.s ?? '').toUpperCase().match(/[A-E]>[A-E]/g) ?? [])].map((x) => x.split('>')).filter(([a, b]) => a !== b).slice(0, 7)
-    if (!e.length) e = [['A', 'B'], ['B', 'C'], ['D', 'E'], ['E', 'D']]
+    const typed = String(inp.s ?? '').trim().split(/\s+/)
+    if (typed.length > 7 || !typed.every((x) => /^([A-E])>(?!\1)[A-E]$/.test(x))) throw new Error('Type 1 to 7 arrows such as A>B, each from one of A to E to another one.')
+    const e = different(typed, 'Type each arrow only once.').map((x) => x.split('>'))
     const live: string[] = []
     const from: Record<string, string> = { A: 'v' }
     const todo = ['A']
@@ -171,11 +170,10 @@ export const ages: Algorithm = {
   random: () => ({ s: ['a b C d e f G', 'A b c d E f g h', 'a b c d e', 'a B C d e'][rint(0, 3)] }),
   code: {},
   run: (inp: Inputs) => {
-    let w = (String(inp.s ?? '').match(/[A-Za-z]/g) ?? []).slice(0, 9)
-    /* Old has three places, so take at most three that live long. */
-    let long = 0
-    w = w.filter((x) => x === x.toLowerCase() || ++long <= 3)
-    if (!w.length) w = ['a', 'B', 'c', 'd', 'e', 'F', 'g']
+    const w = String(inp.s ?? '').trim().split(/\s+/)
+    if (w.length > 9 || !w.every((x) => /^[A-Za-z]$/.test(x))) throw new Error('Type 1 to 9 single letters, with spaces between them.')
+    // Old has three places.
+    if (w.filter((x) => x !== x.toLowerCase()).length > 3) throw new Error('Type at most three capitals: old has three places here.')
     return trace((t) => {
       const G = t.grid('g', [['', '', ''], ['', '', '']], { rowLabels: ['new', 'old'] })
       let fill = 0

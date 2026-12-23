@@ -11,8 +11,10 @@ const pack: LangPack = {
 String a = "{=s}";          // @a
 String b = "{=k}";          // @b
 String c = new String(a);   // @c
-a == b;   a == c;           // @same
-a.equals(c);                // @equals
+System.out.println(a == b); // @same
+System.out.println(a == c); // @same
+System.out.println(
+    a.equals(c));           // @equals
 `,
     'pl-java-tx-builder': prog`
 var sb = new StringBuilder(
@@ -25,18 +27,17 @@ String s = sb.toString();   // @after
 `,
     'pl-java-tx-fields': prog`
 int n = {=n};               // @start
-printf("%{=w}d", n);        // @right
-printf("%-{=w}d", n);       // @left
-printf("%0{=w}d", n);       // @zero
+System.out.printf("%{=w}d", n);  // @right
+System.out.printf("%-{=w}d", n); // @left
+System.out.printf("%0{=w}d", n); // @zero
 // three fields             @after
 `,
     'pl-java-tx-find': prog`
 var p = Pattern.compile("\\d+");
 Matcher m =
   p.matcher("{=s}");        // @start
-while (m.find()) {          // @find
-  println(m.group());
-}
+while (m.find())            // @find
+  System.out.println(m.group());
 // no match left            @after
 `,
   },

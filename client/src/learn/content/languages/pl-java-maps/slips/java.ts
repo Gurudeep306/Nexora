@@ -15,6 +15,7 @@ const slips: PackSlips = {
   spent: {
     'last-amount': swap(right.spent, ['total.merge(name, amount, Integer::sum)', 'total.put(name, amount)']),
     counted: swap(right.spent, ['total.merge(name, amount, Integer::sum)', 'total.merge(name, 1, Integer::sum)']),
+    'hash-order': swap(right.spent, ['new TreeMap', 'new HashMap']),
   },
   'first-seen': {
     alphabet: swap(right['first-seen'], ['new LinkedHashMap', 'new TreeMap']),

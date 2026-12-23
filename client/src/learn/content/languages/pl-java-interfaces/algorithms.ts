@@ -1,14 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { exact } from '../javaInput'
+import { oneOf, whole } from '../own'
 
 /*
  * Interfaces and abstract classes: a promise with every slot filled, a new
  * method that arrives later, a plan with one gap, and functions put in a row.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── The promise ───────────── */
 
@@ -17,12 +17,12 @@ export const promise: Algorithm = {
   title: 'Every promise has to be kept',
   blurb: 'An interface lists methods. A class that implements it needs a body for each.',
   legend: { found: 'there is one', removed: 'missing' },
-  inputs: [{ name: 's', label: 'Lamp has', type: 'string', default: 'on off', hint: 'on, off, both or none' }],
+  inputs: [{ name: 's', label: 'Lamp has', type: 'string', default: 'on off', hint: 'on off, on, off or none' }],
   random: () => ({ s: ['on off', 'on', 'off', 'on off'][rint(0, 3)] }),
   code: {},
   run: (inp: Inputs) => {
-    const s = String(inp.s ?? '').toLowerCase()
-    const has = { on: /\bon\b|both/.test(s), off: /\boff\b|both/.test(s) }
+    const s = oneOf(inp.s, ['on off', 'on', 'off', 'none'])
+    const has = { on: s === 'on off' || s === 'on', off: s === 'on off' || s === 'off' }
     const ok = has.on && has.off
     return trace((t) => {
       const G = t.grid('g', [['on()', ''], ['off()', '']], { colLabels: ['promised', 'in Lamp'] })
@@ -50,7 +50,7 @@ export const later: Algorithm = {
   random: () => ({ s: ['abstract', 'default'][rint(0, 1)] }),
   code: {},
   run: (inp: Inputs) => {
-    const def = /def/i.test(String(inp.s ?? ''))
+    const def = exact(inp.s, ['abstract', 'default']) === 'default'
     const rows = ['Lamp', 'Fan', 'Radio']
     return trace((t) => {
       const G = t.grid('g', rows.map(() => ['yes', 'yes', '']), { rowLabels: rows, colLabels: ['on', 'off', 'toggle'] })
@@ -78,7 +78,7 @@ export const plan: Algorithm = {
   random: () => ({ s: ['Bill', 'Letter'][rint(0, 1)] }),
   code: {},
   run: (inp: Inputs) => {
-    const s = /let/i.test(String(inp.s ?? '')) ? 'Letter' : 'Bill'
+    const s = exact(inp.s, ['Bill', 'Letter'])
     const says = s === 'Bill' ? 'Total: 90' : 'Dear Asha'
     return trace((t) => {
       const G = t.grid('g', [['yes', ''], ['gap', 'yes'], ['yes', '']], { rowLabels: ['head', 'body', 'foot'], colLabels: ['Page', s] })
@@ -110,7 +110,7 @@ export const row: Algorithm = {
   random: () => ({ x: String(rint(1, 20)) }),
   code: {},
   run: (inp: Inputs) => {
-    const x = num(inp.x, 5, -99, 99)
+    const x = whole(inp.x, -99, 99)
     return trace((t) => {
       const G = t.grid('g', [[x, '', ''], [x, '', '']], { rowLabels: ['andThen', 'compose'], colLabels: ['x', 'first', 'then'] })
       t.step('start', `f and g are objects, each with one method. x is ${x}.`)
@@ -119,7 +119,6 @@ export const row: Algorithm = {
       t.step('one', `f.andThen(g): first f. ${x} · 2 = ${2 * x}.`)
       G.clear().set(0, 2, 2 * x + 3)
       G.role(0, 2, 'active')
-      t.print(String(2 * x + 3))
       t.step('one', `Then g. ${2 * x} + 3 = ${2 * x + 3}.`)
       t.ask({ q: `And f.compose(g), again with ${x}?`, answer: String(2 * (x + 3)), wrong: [String(2 * x + 3), String(x + 3)].filter((w) => w !== String(2 * (x + 3))), why: 'g runs before f here.' })
       G.clear().set(1, 1, x + 3)
@@ -127,7 +126,6 @@ export const row: Algorithm = {
       t.step('two', `f.compose(g): first g. ${x} + 3 = ${x + 3}.`)
       G.clear().set(1, 2, 2 * (x + 3))
       G.role(1, 2, 'active')
-      t.print(String(2 * (x + 3)))
       t.step('two', `Then f. ${x + 3} · 2 = ${2 * (x + 3)}.`)
       G.clear()
       t.step('after', 'andThen reads from left to right. That is the one you will use.')

@@ -23,16 +23,16 @@ boolean mustHandle(Class<?> c) {  // @start
   while (c != null) {
     if (isRuntimeException(c)
         || isError(c))
-      return false;
+      return false;         // @free
     c = c.getSuperclass();  // @up
   }
   return true;              // @after
 }
 `,
     'pl-java-ex-travel': prog`
-void main() { load(); }     // @start,catch
+void main() { load(); }     // @start,main
 void load() throws IOException {  // @after
-  read();                   // @up
+  read();                   // @load
 }
 void read() throws IOException {
   throw new IOException();  // @throw

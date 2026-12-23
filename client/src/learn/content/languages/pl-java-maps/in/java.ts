@@ -36,10 +36,11 @@ return null;
 Seat a = new Seat(3, 2);
 Seat b = new Seat(3, 2);    // @start
 seats.add(a);               // @add
-// seats.contains(b):
-//   b.hashCode()           @hash
+// contains asks for
+//   b.hashCode(), then     @hash
 //   b.equals(a)            @equal
-// found or not             @after
+System.out.println(
+    seats.contains(b));     // @after
 `,
     'pl-java-map-merge': prog`
 Map<String, Integer> count =

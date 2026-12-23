@@ -1,6 +1,8 @@
 import { trace, type TTree } from '../../../engine/tracer'
-import type { Algorithm, Inputs } from '../../../engine/types'
+import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { different, words } from '../javaInput'
+import { oneOf, whole, wholes } from '../own'
 
 /*
  * Maps and sets: a key finds its bucket, two equal seats that miss each
@@ -8,13 +10,6 @@ import { rarr, rint } from '../../../algorithms/util'
  * nearest key below a number.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
-const list = (inp: Inputs, d: number[], max: number) => (Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]).slice(0, max) : d)
-const words = (v: unknown, d: string, max: number) => {
-  const w = String(v ?? '').split(/\s+/).filter(Boolean).map((x) => x.slice(0, 6)).slice(0, max)
-  return w.length ? w : d.split(' ')
-}
 /** String.hashCode of Java: each character counts 31 times as much as the next. */
 const hashOf = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 0)
 /** What HashMap makes of a hash: the upper half is mixed in, then the last bits pick the bucket. */
@@ -39,8 +34,8 @@ export const buckets: Algorithm = {
   },
   code: {},
   run: (inp) => {
-    const w = [...new Set(words(inp.s, 'tea milk egg', 3))]
-    const k = words(inp.k, 'egg', 1)[0]
+    const w = different(words(inp.s, 1, 3), 'Type different keys: a second put with the same key replaces the value.')
+    const k = words(inp.k, 1, 1)[0]
     const m = 4
     return trace((t) => {
       const G = t.grid('b', Array.from({ length: Math.max(2, ...[0, 1, 2, 3].map((b) => w.filter((x) => bucketOf(hashOf(x), m) === b).length)) }, () => ['', '', '', '']), { label: 'buckets of the map, one under each number', colLabels: ['0', '1', '2', '3'] })
@@ -63,7 +58,6 @@ export const buckets: Algorithm = {
       const at = chains[b].indexOf(k)
       G.clear()
       if (at >= 0) G.role(at, b, 'found')
-      t.print(at >= 0 ? 'found' : 'null')
       t.step('look', at >= 0 ? `equals says yes${at ? `, to key ${at + 1} in here` : ''}. Out comes its value.` : `${chains[b].length ? 'No key here is equal' : 'It is empty'}: null. The others stay closed.`)
     })
   },
@@ -76,13 +70,13 @@ export const same: Algorithm = {
   title: 'Equal seats that miss each other',
   blurb: 'A HashSet asks two questions: which bucket? Then: are you equal? A key has to answer both.',
   legend: { active: 'being worked out', found: 'found', removed: 'goes wrong here' },
-  inputs: [{ name: 's', label: 'Seat overrides', type: 'string', default: 'only equals', hint: 'only equals, only hashCode, both or none' }],
-  random: () => ({ s: ['only equals', 'only hashCode', 'both', 'none'][rint(0, 3)] }),
+  inputs: [{ name: 's', label: 'Seat overrides', type: 'string', default: 'only equals', hint: 'only equals, only hashCode, both or neither' }],
+  random: () => ({ s: ['only equals', 'only hashCode', 'both', 'neither'][rint(0, 3)] }),
   code: {},
   run: (inp) => {
-    const s = String(inp.s ?? '').toLowerCase()
-    const eq = s.includes('equals') || s.includes('both')
-    const hc = s.includes('hash') || s.includes('both')
+    const s = oneOf(inp.s, ['only equals', 'only hashCode', 'both', 'neither'])
+    const eq = s === 'only equals' || s === 'both'
+    const hc = s === 'only hashCode' || s === 'both'
     const ok = eq && hc
     return trace((t) => {
       const G = t.grid('g', [['', '', ''], ['', '', '']], { rowLabels: ['a', 'b'], colLabels: ['hash', 'bucket', 'equal?'] })
@@ -122,7 +116,7 @@ export const merge: Algorithm = {
   random: () => ({ s: Array.from({ length: 5 }, () => WORDS[rint(0, 3)]).join(' ') }),
   code: {},
   run: (inp) => {
-    const w = words(inp.s, 'tea milk tea egg tea', 6)
+    const w = words(inp.s, 1, 6)
     const rows = [...new Set(w)]
     const again = w.findIndex((k, i) => w.indexOf(k) < i)
     return trace((t) => {
@@ -157,7 +151,7 @@ export const orders: Algorithm = {
   random: () => ({ a: [...new Set(rarr(5, 1, 40))].join(' ') }),
   code: {},
   run: (inp) => {
-    const a = [...new Set(list(inp, [20, 3, 17, 8], 5).map((x) => Math.abs(x)))]
+    const a = different(wholes(inp.a, 1, 5, 0, 999), 'Type different numbers: a map has each key only once.')
     const hash = a.map((x, i) => ({ x, i })).sort((p, q) => bucketOf(p.x, 16) - bucketOf(q.x, 16) || p.i - q.i).map((p) => p.x)
     const up = [...a].sort((p, q) => p - q)
     return trace((t) => {
@@ -210,8 +204,8 @@ export const floor: Algorithm = {
   random: () => ({ a: [0, ...new Set(rarr(3, 2, 60))].join(' '), x: String(rint(0, 70)) }),
   code: {},
   run: (inp) => {
-    const keys = [...new Set(list(inp, [0, 5, 10, 20], 4))].sort((p, q) => p - q)
-    const x = num(inp.x, 12, 0, 99)
+    const keys = different(wholes(inp.a, 1, 4, 0, 99), 'Type different steps: a map has each key only once.').sort((p, q) => p - q)
+    const x = whole(inp.x, 0, 99)
     return trace((t) => {
       const T = t.tree('m', { binary: true, label: 'fares, by km' })
       plant(T, keys)
@@ -232,7 +226,6 @@ export const floor: Algorithm = {
           at = T.right(at)
         } else at = T.left(at)
       }
-      t.print(best ? String(T.v(best)) : 'null')
       t.step('after', best ? `Nothing below. The best so far, ${T.v(best)}, is the answer. A HashMap could not tell you: it does not know who is near.` : 'No key was small enough, so the answer is null.')
     })
   },

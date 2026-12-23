@@ -1,16 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { typed, whole } from '../own'
 
 /*
  * Text in Java: which strings are one object, a StringBuilder that changes in
  * place, a format that fills a field, and a pattern that walks along a text.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 const WORDS = ['tea', 'milk', 'egg', 'rice', 'salt', 'fig']
-const word = (v: unknown, d: string, max: number) => String(v ?? '').trim().replace(/\s+/g, '').slice(0, max) || d
 
 /* ───────────── The pool ───────────── */
 
@@ -29,8 +27,8 @@ export const pool: Algorithm = {
   },
   code: {},
   run: (inp: Inputs) => {
-    const a = word(inp.s, 'tea', 6)
-    const b = word(inp.k, 'tea', 6)
+    const a = typed(inp.s, /^[^\s"\\]{1,6}$/, 'Type one word of 1 to 6 letters.')
+    const b = typed(inp.k, /^[^\s"\\]{1,6}$/, 'Type one word of 1 to 6 letters.')
     return trace((t) => {
       const S = t.calls('s')
       S.push('main', { a: '', b: '', c: '' })
@@ -48,7 +46,8 @@ export const pool: Algorithm = {
       t.ask({ q: 'What will a == c say?', answer: 'false', wrong: ['true', 'It does not compile'], why: 'Two arrows to two objects. == compares the arrows.' })
       S.clear().role('a', 'compare')
       S.role('c', 'compare')
-      t.print(`${one} false`)
+      t.print(String(one))
+      t.print('false')
       t.step('same', `a == b is ${one}: ${one ? 'one object' : 'two objects'}. a == c is false: two objects.`)
       S.clear()
       t.print('true')
@@ -68,7 +67,7 @@ export const builder: Algorithm = {
   random: () => ({ s: WORDS[rint(0, 5)] }),
   code: {},
   run: (inp: Inputs) => {
-    const w = word(inp.s, 'tae', 5)
+    const w = typed(inp.s, /^[^\s"\\]{1,5}$/, 'Type one word of 1 to 5 letters.')
     return trace((t) => {
       const A = t.array('sb', [...w], { label: 'sb' })
       t.step('start', `One object, with the letters of "${w}".`)
@@ -87,7 +86,6 @@ export const builder: Algorithm = {
       A.clear()
       for (let i = 0, j = A.length - 1; i < j; i++, j--) A.swap(i, j)
       t.step('reverse', 'reverse turns it round, in place.')
-      t.print(back)
       t.step('after', 'toString() makes a String of it, when you are done.')
     })
   },
@@ -107,8 +105,8 @@ export const fields: Algorithm = {
   random: () => ({ n: String(rint(1, 9999)), w: String(rint(4, 6)) }),
   code: {},
   run: (inp: Inputs) => {
-    const n = num(inp.n, 42, -999, 99999)
-    const w = num(inp.w, 5, 1, 6)
+    const n = whole(inp.n, -999, 99999)
+    const w = whole(inp.w, 1, 6)
     const s = String(n)
     const cols = Math.max(w, s.length)
     const zero = n < 0 ? `-${s.slice(1).padStart(w - 1, '0')}` : s.padStart(w, '0')
@@ -146,7 +144,7 @@ export const find: Algorithm = {
   random: () => ({ s: `${'abx'[rint(0, 2)]}${rint(1, 99)}${'cde'[rint(0, 2)]}${rint(1, 999)}`.slice(0, 7) }),
   code: {},
   run: (inp: Inputs) => {
-    const s = word(inp.s, 'a12b345', 9)
+    const s = typed(inp.s, /^[^\s"\\]{1,9}$/, 'Type 1 to 9 letters and digits, without a space.')
     const hits = [...s.matchAll(/\d+/g)]
     return trace((t) => {
       const A = t.array('s', [...s], { label: 'text' })

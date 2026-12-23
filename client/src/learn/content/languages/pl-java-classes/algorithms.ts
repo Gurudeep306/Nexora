@@ -1,14 +1,13 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { whole, wholes } from '../own'
 
 /*
  * Classes: two variables and one object, an object being born step by step,
  * a guard in front of a field, and one field that belongs to all.
  */
 
-const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
 /* ───────────── Arrows to objects ───────────── */
 
@@ -24,8 +23,8 @@ export const arrows: Algorithm = {
   random: () => ({ x: String(rint(10, 60)), k: String(rint(1, 9)) }),
   code: {},
   run: (inp: Inputs) => {
-    const x = num(inp.x, 10, 0, 90)
-    const k = num(inp.k, 3, 1, 9)
+    const x = whole(inp.x, 0, 90)
+    const k = whole(inp.k, 1, 9)
     const left = Math.max(0, x - k)
     return trace((t) => {
       const S = t.calls('s')
@@ -61,8 +60,8 @@ export const birth: Algorithm = {
   random: () => ({ n: String(rint(1, 99)), m: String(rint(20, 90)) }),
   code: {},
   run: (inp: Inputs) => {
-    const n = num(inp.n, 30, 1, 99)
-    const m = num(inp.m, 50, 1, 99)
+    const n = whole(inp.n, 1, 99)
+    const m = whole(inp.m, 1, 99)
     return trace((t) => {
       const S = t.calls('s')
       S.push('main', { a: '' })
@@ -92,7 +91,7 @@ export const guard: Algorithm = {
   random: () => ({ a: [rint(10, 60), rint(40, 120), rint(5, 50)].join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    const a = (Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]) : [30, 80, 20]).slice(0, 4)
+    const a = wholes(inp.a, 1, 4)
     return trace((t) => {
       let b = 100
       const S = t.calls('s')
@@ -134,7 +133,7 @@ export const shared: Algorithm = {
   random: () => ({ k: String(rint(2, 5)) }),
   code: {},
   run: (inp: Inputs) => {
-    const k = num(inp.k, 3, 1, 5)
+    const k = whole(inp.k, 1, 5)
     return trace((t) => {
       const pad = (v: number | string) => [v, ...Array.from({ length: k - 1 }, () => '')]
       const G = t.grid('g', [pad(0), pad('')], { rowLabels: ['made', 'no'] })
@@ -149,7 +148,6 @@ export const shared: Algorithm = {
         t.step('no', `This ticket keeps ${i} as its own no.`)
       }
       G.clear()
-      t.print(String(k))
       t.step('after', `Ticket.made is ${k}. You ask the class for it, not one of the tickets.`)
     })
   },

@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { oneOf, wholes } from '../own'
 
 /*
  * Threads in Java: a pool that shares out work, an update that gets lost, a
@@ -15,12 +16,11 @@ export const pool: Algorithm = {
   title: 'Two threads share the work',
   blurb: 'Each column is a moment. Whoever is free takes the next task.',
   legend: { active: 'taken now' },
-  inputs: [{ name: 's', label: 'Task lengths', type: 'string', default: '3 1 2', hint: 'up to four numbers from 1 to 3' }],
+  inputs: [{ name: 's', label: 'Task lengths', type: 'array', default: '3 1 2', maxLen: 4, hint: 'up to four numbers from 1 to 3' }],
   random: () => ({ s: ['1 3 1 2', '3 1 1 2', '2 1 3', '1 1 1 2'][rint(0, 3)] }),
   code: {},
   run: (inp: Inputs) => {
-    let w = (String(inp.s ?? '').match(/\d+/g) ?? []).map((x) => Math.max(1, Math.min(3, Number(x)))).slice(0, 4)
-    if (!w.length) w = [3, 1, 2]
+    const w = wholes(inp.s, 1, 4, 1, 3)
     const plan: { who: number; at: number }[] = []
     const plans = () => {
       const free = [0, 0]
@@ -32,8 +32,8 @@ export const pool: Algorithm = {
       }
       return Math.max(...free)
     }
-    while (plans() > 5) w.pop()
     const total = plans()
+    if (total > 5) throw new Error(`These need ${total} moments, and there is room for five. Type shorter tasks.`)
     const name = (i: number) => 'ABCD'[i]
     return trace((t) => {
       const G = t.grid('g', [['', '', '', '', ''], ['', '', '', '', '']], { rowLabels: ['T1', 'T2'], colLabels: ['1', '2', '3', '4', '5'] })
@@ -64,13 +64,8 @@ export const race: Algorithm = {
   random: () => ({ s: ['A A A B B B', 'A B A B A B', 'A A B B A B', 'B A A A B B', 'B B B A A A'][rint(0, 4)] }),
   code: {},
   run: (inp: Inputs) => {
-    let w: string[] = String(inp.s ?? '').toUpperCase().match(/[AB]/g) ?? []
-    let a = 0
-    let b = 0
-    w = w.filter((x) => (x === 'A' ? ++a <= 3 : ++b <= 3))
-    while (w.filter((x) => x === 'A').length < 3) w.push('A')
-    while (w.filter((x) => x === 'B').length < 3) w.push('B')
-    const order = w
+    const order = String(inp.s ?? '').toUpperCase().replace(/\s+/g, '').split('')
+    if ([...order].sort().join('') !== 'AAABBB') throw new Error('Type three times A and three times B, in any order.')
     const play = () => {
       const has = [0, 0]
       const n = [0, 0]
@@ -131,7 +126,7 @@ export const lock: Algorithm = {
   random: () => ({ s: rint(0, 1) ? 'the same object' : 'another object' }),
   code: {},
   run: (inp: Inputs) => {
-    const same = !/other/i.test(String(inp.s ?? ''))
+    const same = oneOf(inp.s, ['the same object', 'another object']) === 'the same object'
     return trace((t) => {
       const G = t.grid('g', [[0], ['outside'], ['outside']], { rowLabels: ['count', 'A', 'B'] })
       const go = (r: number, v: string | number, role: 'active' | 'removed' = 'active') => {
@@ -181,7 +176,7 @@ export const virtual: Algorithm = {
   random: () => ({ s: rint(0, 1) ? 'virtual threads' : 'a pool of 1' }),
   code: {},
   run: (inp: Inputs) => {
-    const v = !/pool/i.test(String(inp.s ?? ''))
+    const v = oneOf(inp.s, ['virtual threads', 'a pool of 1']) === 'virtual threads'
     return trace((t) => {
       const T = v ? 4 : 6
       const G = t.grid('g', [0, 1, 2].map(() => ['', '', '', '', '', '']))

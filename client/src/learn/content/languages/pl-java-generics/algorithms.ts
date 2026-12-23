@@ -1,13 +1,14 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { exact } from '../javaInput'
+import { wholes } from '../own'
 
 /*
  * Generics: a mistake found early or late, a type that must be able to
  * compare, which lists fit through a wildcard, and what is left at run time.
  */
 
-const list = (v: unknown, d: number[], max: number) => (Array.isArray(v) && v.length ? (v as number[]).slice(0, max) : d)
 
 /* ───────────── Early or late ───────────── */
 
@@ -20,7 +21,7 @@ export const early: Algorithm = {
   random: () => ({ s: rint(0, 1) ? 'List<Integer>' : 'List' }),
   code: {},
   run: (inp: Inputs) => {
-    const typed = /int/i.test(String(inp.s ?? ''))
+    const typed = exact(inp.s, ['List', 'List<Integer>']) === 'List<Integer>'
     return trace((t) => {
       const A = t.array('p', [40, 25], { label: 'prices', index: false })
       t.step('start', `Two numbers are in. The list is a ${typed ? 'List<Integer>' : 'plain List, without a type'}.`)
@@ -63,8 +64,8 @@ export const bound: Algorithm = {
   random: () => ({ s: rint(0, 1) ? 'Integer' : 'String', a: rarr(4, 1, 30).join(' ') }),
   code: {},
   run: (inp: Inputs) => {
-    const text = /str/i.test(String(inp.s ?? ''))
-    const a = list(inp.a, [3, 11, 7], 5)
+    const text = exact(inp.s, ['Integer', 'String']) === 'String'
+    const a = wholes(inp.a, 1, 5)
     const show = (x: number) => (text ? `"${x}"` : String(x))
     const less = (x: number, y: number) => (text ? String(x) < String(y) : x < y)
     return trace((t) => {
@@ -83,7 +84,6 @@ export const bound: Algorithm = {
         if (up) best = i
       }
       A.clear().role(best, 'best')
-      t.print(String(a[best]))
       t.step('after', `${show(a[best])}. The same code for every T, and each T brings its own compareTo.`)
     })
   },
@@ -103,8 +103,7 @@ export const fits: Algorithm = {
   random: () => ({ s: Object.keys(FITS)[rint(0, 2)] }),
   code: {},
   run: (inp: Inputs) => {
-    const s = String(inp.s ?? '')
-    const want = /ext/i.test(s) ? 'List<? extends Number>' : /sup/i.test(s) ? 'List<? super Integer>' : 'List<Number>'
+    const want = exact(inp.s, ['List<Number>', 'List<? extends Number>', 'List<? super Integer>'])
     return trace((t) => {
       const G = t.grid('g', KINDS.map((k) => [`List<${k}>`, '']), { colLabels: ['you have', 'fits?'] })
       t.step('start', want === 'List<Number>' ? 'Exactly a list of Number is wanted.' : want.includes('extends') ? 'Number, or anything below it.' : 'Integer, or anything above it.')
@@ -132,7 +131,7 @@ export const erase: Algorithm = {
   random: () => ({ s: rint(0, 1) ? 'String' : 'Integer' }),
   code: {},
   run: (inp: Inputs) => {
-    const s = /int/i.test(String(inp.s ?? '')) ? 'Integer' : 'String'
+    const s = exact(inp.s, ['String', 'Integer'])
     return trace((t) => {
       const G = t.grid('g', [['T', 'T'], [`Box<${s}>`, `Box<${s}>`], ['b.get()', 'b.get()']], { rowLabels: ['T', 'b', 'x'], colLabels: ['you write', 'JVM sees'] })
       t.step('start', 'On the right, you will see what is left of your line.')

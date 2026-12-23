@@ -30,6 +30,7 @@ const slips: PackSlips = {
   ropes: {
     longest: swap(right.ropes, ['new PriorityQueue<>()', 'new PriorityQueue<>(Comparator.reverseOrder())']),
     'not-back': swap(right.ropes, ['            ropes.offer(both);\n', '']),
+    'same-rope': swap(right.ropes, ['int total = 0;', 'int total = 0;\n        int rope = ropes.poll();'], ['ropes.size() > 1', '!ropes.isEmpty()'], ['int both = ropes.poll() + ropes.poll();\n            total += both;\n            ropes.offer(both);', 'rope += ropes.poll();\n            total += rope;']),
   },
   'k-largest': {
     smallest: swap(right['k-largest'], ['new PriorityQueue<>()', 'new PriorityQueue<>(Comparator.reverseOrder())']),
