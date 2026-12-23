@@ -2,6 +2,7 @@ import { assembleTopic } from '../../assemble'
 import { algorithms } from './algorithms'
 import { kSum, oppositeEnds, pairSum, sameDirection } from './pages1'
 import { chapterTest, cheatsheet, merging, partitioning, water } from './pages2'
+import { codeQuestions } from './problems'
 import { questions } from './questions'
 
 export default assembleTopic({
@@ -20,5 +21,6 @@ export default assembleTopic({
     chapterTest,
   ],
   questions,
+  codeQuestions,
   algorithms,
 })
