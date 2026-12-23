@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "sets/towers",
+  "title": "The same gcd and lcm from two pairs",
+  "data": {
+    "tries": [
+      "8 12",
+      "4 24"
+    ]
+  }
+}

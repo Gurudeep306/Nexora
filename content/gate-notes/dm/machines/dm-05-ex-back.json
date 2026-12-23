@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/solve",
+  "title": "Who was sent to (8, 3)?",
+  "data": {
+    "tries": [
+      "3 2 1 1"
+    ]
+  }
+}

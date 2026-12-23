@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/inside",
+  "title": "Yes or no for every subset",
+  "data": {
+    "tries": [
+      "P(3) -> 2"
+    ]
+  }
+}

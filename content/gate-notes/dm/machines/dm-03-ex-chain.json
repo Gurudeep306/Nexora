@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "sets/boxes",
+  "title": "One level at a time",
+  "hint": "1 lies two levels down.",
+  "data": {
+    "sets": [
+      "{{1}}",
+      "{1, {1}}"
+    ],
+    "tests": [
+      "1",
+      "{1}"
+    ]
+  }
+}

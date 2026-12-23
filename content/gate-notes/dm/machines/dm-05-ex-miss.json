@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "functions/miss",
+  "title": "Onto three targets",
+  "data": {
+    "m": 4,
+    "n": 3
+  }
+}

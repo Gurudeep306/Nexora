@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "sets/strong",
+  "title": "A step of length 4 needs 4 bases",
+  "hint": "Choose fewer base cases and see which chains stop.",
+  "data": {
+    "from": 12,
+    "jump": 4,
+    "bases": [
+      "4 + 4 + 4",
+      "4 + 4 + 5",
+      "4 + 5 + 5",
+      "5 + 5 + 5"
+    ],
+    "claim": "n = 4a + 5b from 12 on"
+  }
+}

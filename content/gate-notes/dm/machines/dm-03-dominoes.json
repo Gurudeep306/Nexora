@@ -1,0 +1,18 @@
+{
+  "kind": "discrete",
+  "view": "sets/dominoes",
+  "title": "A base, a step, and the run",
+  "hint": "A filled number is a proved case.",
+  "data": {
+    "claims": [
+      "sum",
+      "pow",
+      "cube"
+    ],
+    "broken": [
+      "none",
+      "base",
+      "step"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "sets/boxes",
+  "title": "P(P(P(∅))), opened",
+  "hint": "Each element is a subset of {∅, {∅}}.",
+  "data": {
+    "sets": [
+      "{∅, {∅}, {{∅}}, {∅, {∅}}}"
+    ],
+    "tests": [
+      "{{∅}}",
+      "{∅}"
+    ]
+  }
+}

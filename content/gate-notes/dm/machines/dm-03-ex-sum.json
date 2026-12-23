@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "sets/claims",
+  "title": "Nothing gets lost",
+  "data": {
+    "tries": [
+      "|X ∪ Y| + |X ∩ Y| = |X| + |Y|",
+      "|X ⊕ Y| = |X| + |Y|"
+    ],
+    "ways": [
+      "all"
+    ]
+  }
+}

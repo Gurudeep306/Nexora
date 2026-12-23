@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "functions/every",
+  "title": "Functions that take the value 1",
+  "hint": "211 means f(1) = 2, f(2) = 1, f(3) = 1.",
+  "data": {
+    "kinds": [
+      "uses"
+    ],
+    "shapes": [
+      "3 3",
+      "2 3",
+      "3 2"
+    ]
+  }
+}

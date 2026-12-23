@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/two",
+  "title": "Two one-one functions",
+  "data": {
+    "tries": [
+      "a2 b3 | 1x 2y 3z | x y z w"
+    ]
+  }
+}

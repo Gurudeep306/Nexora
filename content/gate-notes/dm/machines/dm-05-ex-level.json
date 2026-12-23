@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "functions/every",
+  "title": "Rising, or never falling",
+  "data": {
+    "kinds": [
+      "level",
+      "up"
+    ],
+    "shapes": [
+      "2 3",
+      "2 4",
+      "3 3"
+    ]
+  }
+}

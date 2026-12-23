@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "sets/dominoes",
+  "title": "Good base, one broken step",
+  "data": {
+    "claims": [
+      "horses",
+      "next"
+    ]
+  }
+}

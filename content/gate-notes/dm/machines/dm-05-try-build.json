@@ -1,0 +1,20 @@
+{
+  "kind": "discrete",
+  "view": "functions/build",
+  "title": "Build a function that is neither",
+  "data": {
+    "from": [
+      "a",
+      "b",
+      "c"
+    ],
+    "to": [
+      "1",
+      "2",
+      "3"
+    ],
+    "goal": "neither",
+    "answer": "a>1,b>1,c>2",
+    "clue": "Let two inputs share a target. Then count how many targets are left for the third."
+  }
+}

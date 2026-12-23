@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "sets/shade",
+  "title": "The larger set swallows the smaller",
+  "rest": "last",
+  "data": {
+    "names": {
+      "A": "A",
+      "B": "B"
+    },
+    "tries": [
+      "A ∪ (A ∩ B)",
+      "A ∩ (A ∪ B)"
+    ]
+  }
+}

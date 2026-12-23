@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "sets/boxes",
+  "title": "A box that holds an empty box",
+  "hint": "∅ here is an element of A, like any other thing.",
+  "data": {
+    "sets": [
+      "{∅}",
+      "∅"
+    ],
+    "tests": [
+      "∅",
+      "{∅}"
+    ]
+  }
+}

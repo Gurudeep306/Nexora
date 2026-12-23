@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "functions/sizes",
+  "title": "Pairs against subsets",
+  "data": {
+    "left": "square",
+    "right": "power",
+    "leftName": "A × A",
+    "rightName": "P(A)",
+    "to": 6,
+    "end": "From n = 5 on, 2^n grows faster than n² for good. So these are the only two."
+  }
+}

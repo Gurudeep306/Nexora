@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "functions/bool",
+  "title": "Boolean functions: rows, then choices",
+  "rest": "last",
+  "data": {
+    "k": 2
+  }
+}

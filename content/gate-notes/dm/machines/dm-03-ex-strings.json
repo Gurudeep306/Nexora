@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "sets/list",
+  "title": "Short strings first",
+  "data": {
+    "kind": "strings",
+    "tries": [
+      "ba",
+      "abb"
+    ]
+  }
+}

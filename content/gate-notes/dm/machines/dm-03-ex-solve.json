@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "sets/bits",
+  "title": "Solve for the unknown set",
+  "hint": "Y is A ⊕ X. Adding A once more gives X.",
+  "data": {
+    "tries": [
+      "1101 0111"
+    ],
+    "ops": [
+      "⊕"
+    ]
+  }
+}

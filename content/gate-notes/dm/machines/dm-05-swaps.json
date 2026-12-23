@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/swaps",
+  "title": "f(f(x)) = x: swap or stay",
+  "hint": "= marks an element that stays.",
+  "data": {
+    "n": 7,
+    "pairs": 2
+  }
+}

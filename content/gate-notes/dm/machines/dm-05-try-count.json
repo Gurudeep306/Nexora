@@ -1,0 +1,37 @@
+{
+  "kind": "discrete",
+  "view": "functions/choose",
+  "title": "Five counts in a row",
+  "data": {
+    "ask": "A has 3 elements and B has 2. Write the five numbers.",
+    "clue": "Target size to the power of input size. Then ask what the condition takes away.",
+    "gaps": [
+      {
+        "label": "All functions A → B",
+        "answer": "8",
+        "why": "Three inputs with 2 choices each."
+      },
+      {
+        "label": "Onto functions A → B",
+        "answer": "6",
+        "why": "Take away the two constant functions."
+      },
+      {
+        "label": "One-one functions A → B",
+        "answer": "0",
+        "why": "Three inputs, two targets: two inputs must meet."
+      },
+      {
+        "label": "All functions B → A",
+        "answer": "9",
+        "why": "Now B is the input set: two inputs with 3 choices each."
+      },
+      {
+        "label": "One-one functions B → A",
+        "answer": "6",
+        "why": "The second input has one target fewer: 3 · 2."
+      }
+    ],
+    "right": "Right: 8, 6, 0, 9, 6. The input set always gives the number of factors."
+  }
+}

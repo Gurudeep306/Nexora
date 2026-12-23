@@ -1,0 +1,43 @@
+{
+  "kind": "discrete",
+  "view": "sets/picks",
+  "title": "Some elements have no choice",
+  "hint": "An end shows the subset.",
+  "data": {
+    "heading": "Subsets of {1, 2, 3, 4} with 1 and without 2",
+    "wide": 0.55,
+    "items": [
+      {
+        "name": "1",
+        "picks": [
+          "in"
+        ],
+        "why": "1 must be in. That is one choice, not two."
+      },
+      {
+        "name": "2",
+        "picks": [
+          "out"
+        ],
+        "why": "2 must stay out. Again one choice."
+      },
+      {
+        "name": "3",
+        "picks": [
+          "in",
+          "out"
+        ],
+        "why": "3 is free: two choices for every path."
+      },
+      {
+        "name": "4",
+        "picks": [
+          "in",
+          "out"
+        ],
+        "why": "4 is free as well."
+      }
+    ],
+    "end": "Only the free elements count: two of them, so 2² subsets."
+  }
+}

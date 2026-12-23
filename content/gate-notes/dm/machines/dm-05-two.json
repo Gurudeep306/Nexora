@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "functions/two",
+  "title": "Two arrows in a row",
+  "hint": "f goes first. a1 b2 | 1x 2y 3y: f before the bar, g after it.",
+  "data": {
+    "tries": [
+      "a1 b2 | 1x 2y 3y",
+      "a1 b2 c2 | 1x 2y 3z",
+      "a1 b1 | 1x 2y",
+      "a1 b2 | 1x 2x 3y"
+    ]
+  }
+}

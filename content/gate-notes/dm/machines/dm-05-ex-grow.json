@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "functions/back",
+  "title": "There and back: E can grow",
+  "data": {
+    "f": "a1 b2 c2 d3 | 1 2 3 4",
+    "sets": [
+      "a b",
+      "b c",
+      "d"
+    ],
+    "way": "image"
+  }
+}

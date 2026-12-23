@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "functions/back",
+  "title": "Back and there: D can shrink",
+  "data": {
+    "f": "a1 b2 c2 d3 | 1 2 3 4",
+    "sets": [
+      "3 4",
+      "2",
+      "4"
+    ],
+    "way": "preimage"
+  }
+}

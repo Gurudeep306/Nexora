@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/mod",
+  "title": "x → 3x + 5 mod 7",
+  "data": {
+    "n": 7,
+    "a": 3,
+    "b": 5
+  }
+}

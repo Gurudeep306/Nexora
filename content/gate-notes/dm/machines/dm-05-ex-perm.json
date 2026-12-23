@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "functions/every",
+  "title": "Three onto three",
+  "data": {
+    "kinds": [
+      "onto",
+      "one"
+    ],
+    "shapes": [
+      "3 3",
+      "2 2"
+    ]
+  }
+}

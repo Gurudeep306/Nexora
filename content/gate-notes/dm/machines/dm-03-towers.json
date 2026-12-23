@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "sets/towers",
+  "title": "Every block is used once",
+  "hint": "The gcd takes the shorter row of each prime, the lcm the longer one.",
+  "data": {
+    "tries": [
+      "12 18",
+      "8 12",
+      "20 50",
+      "9 10"
+    ]
+  }
+}

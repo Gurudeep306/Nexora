@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "functions/two",
+  "title": "There and back again",
+  "data": {
+    "tries": [
+      "a1 b2 | 1a 2b 3a",
+      "1a 2b 3a | a1 b2 | 1 2 3"
+    ]
+  }
+}

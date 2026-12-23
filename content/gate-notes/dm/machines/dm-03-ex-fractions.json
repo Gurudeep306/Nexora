@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "sets/walk",
+  "title": "Fractions on the same grid",
+  "hint": "A dot marks a value that was there before.",
+  "data": {
+    "kind": "fractions",
+    "tries": [
+      "3/2",
+      "1/4"
+    ]
+  }
+}

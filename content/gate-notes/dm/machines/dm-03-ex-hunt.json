@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "sets/hunt",
+  "title": "One bad number is enough",
+  "data": {
+    "claims": [
+      "p11"
+    ]
+  }
+}

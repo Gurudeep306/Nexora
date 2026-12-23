@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/swaps",
+  "title": "Even goes up, odd goes down",
+  "hint": "0 and 1 change places, 2 and 3, and so on.",
+  "data": {
+    "n": 8,
+    "pairs": 4
+  }
+}

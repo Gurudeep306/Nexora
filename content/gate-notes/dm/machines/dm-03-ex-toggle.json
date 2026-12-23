@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "sets/toggle",
+  "title": "Partners: with 1 and without 1",
+  "hint": "The filled ones have even size.",
+  "rest": "last",
+  "data": {
+    "n": 3
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "functions/turn",
+  "title": "Turn the arrows round",
+  "data": {
+    "tries": [
+      "a2 b3 c1",
+      "a1 b1 c2 | 1 2",
+      "a1 b2 | 1 2 3"
+    ]
+  }
+}

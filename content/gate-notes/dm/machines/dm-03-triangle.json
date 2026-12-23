@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "sets/triangle",
+  "title": "sum(m + n) cut into three pieces",
+  "rest": "last",
+  "data": {
+    "m": 3,
+    "n": 3
+  }
+}

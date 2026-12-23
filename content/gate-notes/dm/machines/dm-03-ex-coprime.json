@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "sets/towers",
+  "title": "Nothing in common",
+  "data": {
+    "tries": [
+      "9 10",
+      "4 15"
+    ]
+  }
+}

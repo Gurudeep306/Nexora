@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "functions/tree",
+  "title": "One choice fewer each time",
+  "rest": "last",
+  "data": {
+    "kinds": [
+      "one",
+      "up"
+    ],
+    "shapes": [
+      "2 4",
+      "3 3",
+      "2 3"
+    ]
+  }
+}

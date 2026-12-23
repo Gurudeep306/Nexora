@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "functions/every",
+  "title": "Take away those that miss a target",
+  "hint": "The filled ones hit every target.",
+  "data": {
+    "kinds": [
+      "onto"
+    ],
+    "shapes": [
+      "3 2",
+      "4 2",
+      "2 2",
+      "3 3"
+    ]
+  }
+}

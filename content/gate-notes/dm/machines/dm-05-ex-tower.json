@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "functions/inside",
+  "title": "Subsets of subsets",
+  "data": {
+    "tries": [
+      "P(P(3))",
+      "P(P(2 x 2))"
+    ]
+  }
+}

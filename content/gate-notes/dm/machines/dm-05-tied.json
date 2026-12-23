@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "functions/tied",
+  "title": "Which numbers must agree?",
+  "hint": "A letter names the group.",
+  "data": {
+    "ks": [
+      "3",
+      "7",
+      "9"
+    ]
+  }
+}

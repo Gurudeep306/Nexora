@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "sets/pour",
+  "title": "Four finite sets",
+  "data": {
+    "tries": [
+      "2 4 1 3"
+    ]
+  }
+}

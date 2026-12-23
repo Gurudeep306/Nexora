@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/two",
+  "title": "All three sets of the same size",
+  "data": {
+    "tries": [
+      "a2 b1 c3 | 1x 2y 3z"
+    ]
+  }
+}

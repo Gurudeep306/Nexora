@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "functions/buildTwo",
+  "title": "Choose the first function",
+  "data": {
+    "from": [
+      "a",
+      "b",
+      "c"
+    ],
+    "g": "1x 2y 3y",
+    "goal": "onto",
+    "answer": "a>1,b>2,c>2",
+    "clue": "x is reached only through 1. For y, one of 2 and 3 is enough."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "sets/bits",
+  "title": "A set meets itself",
+  "data": {
+    "tries": [
+      "1011 1011",
+      "1011 0000",
+      "1011 1111"
+    ],
+    "ops": [
+      "⊕"
+    ]
+  }
+}

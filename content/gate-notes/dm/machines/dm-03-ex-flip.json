@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "sets/flip",
+  "title": "Work out the missing row",
+  "data": {
+    "tries": [
+      "1011 0010 1101 0111"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "functions/split",
+  "title": "Halve until it is odd",
+  "data": {
+    "tries": [
+      "23",
+      "7",
+      "12"
+    ]
+  }
+}

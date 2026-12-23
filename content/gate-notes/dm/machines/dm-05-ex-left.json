@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "functions/pairOff",
+  "title": "Five to three",
+  "data": {
+    "m": 5,
+    "n": 3
+  }
+}

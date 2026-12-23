@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "sets/dominoes",
+  "title": "The odd numbers add up to a square",
+  "data": {
+    "claims": [
+      "odd"
+    ],
+    "broken": [
+      "none",
+      "base"
+    ]
+  }
+}

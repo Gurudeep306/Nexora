@@ -4,5 +4,11 @@
   "title": "A set expression, shaded from the inside out",
   "hint": "Each region is one way to be in or out of the three sets.",
   "rest": "last",
-  "data": { "tries": ["(A ∪ B) − C", "A ∩ (B ⊕ C)", "(A ∪ B)'"] }
+  "data": {
+    "tries": [
+      "(A ∪ B) − C",
+      "A − (B − C)",
+      "(A ∪ B)' ∪ (A ∩ B)"
+    ]
+  }
 }

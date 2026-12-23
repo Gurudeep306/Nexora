@@ -1,0 +1,53 @@
+{
+  "kind": "discrete",
+  "view": "sets/choose",
+  "title": "Complete the induction",
+  "data": {
+    "ask": "Claim: 1 + 2 + 4 + … + 2^n = 2^(n+1) − 1 for every n ≥ 0. Fill the four gaps.",
+    "lines": [
+      "Base n = 0:  left side 1, right side [1]",
+      "Assume:      the claim for [2]",
+      "Add to both sides: [3]",
+      "New right side:    [4]"
+    ],
+    "clue": "The next power after 2^n is 2^(n+1), and 2^(n+1) + 2^(n+1) = 2^(n+2).",
+    "gaps": [
+      {
+        "label": "[1]",
+        "answer": "1",
+        "why": "Put n = 0 into 2^(n+1) − 1."
+      },
+      {
+        "label": "[2]",
+        "options": [
+          "n",
+          "n + 1",
+          "all n"
+        ],
+        "answer": "n",
+        "why": "Assuming n + 1 would assume what has to be proved."
+      },
+      {
+        "label": "[3]",
+        "options": [
+          "2^n",
+          "2^(n+1)",
+          "n + 1"
+        ],
+        "answer": "2^(n+1)",
+        "why": "The left side for n ends in 2^n. The next term is one power higher."
+      },
+      {
+        "label": "[4]",
+        "options": [
+          "2^(n+1) − 1",
+          "2^(n+2) − 1",
+          "2^(n+2)"
+        ],
+        "answer": "2^(n+2) − 1",
+        "why": "Add the new term to 2^(n+1) − 1."
+      }
+    ],
+    "right": "Right. The assumption was used exactly once: when 1 + … + 2^n was replaced by 2^(n+1) − 1."
+  }
+}

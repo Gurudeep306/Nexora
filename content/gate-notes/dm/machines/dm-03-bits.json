@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "sets/bits",
+  "title": "Two sets as rows of bits",
+  "hint": "Column i belongs to element i.",
+  "data": {
+    "tries": [
+      "110010 011011",
+      "1010 0110 0011",
+      "1111 0101"
+    ],
+    "ops": [
+      "⊕",
+      "∩",
+      "∪",
+      "−"
+    ]
+  }
+}

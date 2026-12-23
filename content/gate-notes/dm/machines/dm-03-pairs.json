@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "sets/pairs",
+  "title": "How many pairs (A, B)?",
+  "hint": "The numbers in the picture count the places that are open to one element.",
+  "data": {
+    "rules": [
+      "sub",
+      "apart",
+      "cover",
+      "proper",
+      "any"
+    ],
+    "n": 3
+  }
+}

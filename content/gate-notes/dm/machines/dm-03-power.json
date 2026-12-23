@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "sets/power",
+  "title": "Every new element doubles the power set",
+  "hint": "ab stands for {a, b}.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "a b c",
+      "a b c d",
+      "a b",
+      ""
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "discrete",
+  "view": "functions/tree",
+  "title": "Input after input chooses",
+  "hint": "Each end is one function, written as the row of its values.",
+  "rest": "last",
+  "data": {
+    "kinds": [
+      "all"
+    ],
+    "shapes": [
+      "2 3",
+      "3 2",
+      "2 2",
+      "1 4"
+    ]
+  }
+}

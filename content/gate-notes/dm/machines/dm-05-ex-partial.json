@@ -1,0 +1,31 @@
+{
+  "kind": "discrete",
+  "view": "functions/picks",
+  "title": "An input may stay without a value",
+  "hint": "− means: no value.",
+  "rest": "last",
+  "data": {
+    "heading": "Partial functions from {1, 2} to {a, b}",
+    "items": [
+      {
+        "name": "Input 1",
+        "picks": [
+          "a",
+          "b",
+          "−"
+        ],
+        "why": "a, b or no value at all: one choice more than for a function."
+      },
+      {
+        "name": "Input 2",
+        "picks": [
+          "a",
+          "b",
+          "−"
+        ],
+        "why": "The same three choices, whatever input 1 did."
+      }
+    ],
+    "end": "“No value” is one more target. So there are (n + 1)^m partial functions."
+  }
+}

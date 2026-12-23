@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/pairOff",
+  "title": "Pair them off",
+  "hint": "What is left over decides.",
+  "data": {
+    "m": 4,
+    "n": 4
+  }
+}

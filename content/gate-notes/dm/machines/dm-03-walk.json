@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "sets/walk",
+  "title": "Walk along the diagonals",
+  "hint": "The numbers give the order of the walk.",
+  "data": {
+    "kind": "pairs",
+    "tries": [
+      "1 2",
+      "0 3",
+      "4 0"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "functions/inside",
+  "title": "Work out the size from the inside",
+  "hint": "A number is a set of that size. × pairs, → functions, P subsets.",
+  "data": {
+    "tries": [
+      "(2 x 2 -> 2) -> 2",
+      "P(2 x 3)",
+      "2 -> P(3)",
+      "P(4) -> 4"
+    ]
+  }
+}

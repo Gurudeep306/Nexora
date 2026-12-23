@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "sets/pairs",
+  "title": "Exactly one shared element",
+  "hint": "The shared element is chosen first.",
+  "data": {
+    "rules": [
+      "meet"
+    ],
+    "n": 4
+  }
+}

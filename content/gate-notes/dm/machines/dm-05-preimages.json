@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "functions/images",
+  "title": "The way back keeps everything",
+  "hint": "E and F stand on the target side.",
+  "data": {
+    "f": "a1 b2 c2 d3 | 1 2 3 4",
+    "sets": [
+      "1 2 | 2 3",
+      "2 | 3 4",
+      "4 | 1 4"
+    ],
+    "way": "preimage"
+  }
+}

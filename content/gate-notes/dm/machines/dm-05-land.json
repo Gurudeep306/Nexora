@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "functions/land",
+  "title": "Where do the arrows land?",
+  "hint": "a1 means: a goes to 1. After the bar stand all targets.",
+  "data": {
+    "tries": [
+      "a1 b2 c2 | 1 2 3",
+      "a2 b1 c3 | 1 2 3",
+      "a1 b3 | 1 2 3",
+      "a1 b2 c1 | 1 2",
+      "a1 a2 b3 | 1 2 3"
+    ]
+  }
+}

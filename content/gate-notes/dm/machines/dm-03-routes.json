@@ -1,0 +1,86 @@
+{
+  "kind": "discrete",
+  "view": "sets/routes",
+  "title": "One claim, three routes",
+  "hint": "Try each route on each claim.",
+  "data": {
+    "claims": [
+      {
+        "claim": "if n² is even, n is even",
+        "p": "n² even",
+        "q": "n even",
+        "np": "n² odd",
+        "nq": "n odd",
+        "direct": {
+          "ok": false,
+          "start": "n² = 2k for some k. We want n itself.",
+          "mid": "n = √(2k). A root says nothing about even or odd.",
+          "end": "The given part is the complicated one. Start from the simple end: from n."
+        },
+        "contra": {
+          "ok": true,
+          "start": "Take n = 2k + 1.",
+          "mid": "n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1.",
+          "end": "n² is odd. So “n odd gives n² odd”, and that says the same as the claim."
+        },
+        "clash": {
+          "ok": true,
+          "start": "n² is even, and n = 2k + 1 is odd.",
+          "mid": "Then n² = 2(2k² + 2k) + 1 is odd. But it was even.",
+          "end": "Both cannot be. So n odd is impossible when n² is even."
+        }
+      },
+      {
+        "claim": "if a + b ≥ 15, one of them is ≥ 8",
+        "p": "a + b ≥ 15",
+        "q": "one ≥ 8",
+        "np": "a + b ≤ 14",
+        "nq": "both ≤ 7",
+        "direct": {
+          "ok": false,
+          "start": "Only the sum is known. We want a or b alone.",
+          "mid": "a = 15 − b, and b is unknown. We would have to split into cases.",
+          "end": "“Or” in the wanted part is a sign: its opposite is an “and”, which is easier to start from."
+        },
+        "contra": {
+          "ok": true,
+          "start": "The opposite of “a ≥ 8 or b ≥ 8” is “a ≤ 7 and b ≤ 7”, for whole numbers.",
+          "mid": "Add the two: a + b ≤ 14.",
+          "end": "Both small gives a small sum. So a sum of 15 or more needs one that is at least 8."
+        },
+        "clash": {
+          "ok": true,
+          "start": "a + b ≥ 15, and both are at most 7.",
+          "mid": "Then a + b ≤ 14 and a + b ≥ 15.",
+          "end": "No number does both, so the second assumption was wrong."
+        }
+      },
+      {
+        "claim": "if n is odd, n² is odd",
+        "p": "n odd",
+        "q": "n² odd",
+        "np": "n even",
+        "nq": "n² even",
+        "direct": {
+          "ok": true,
+          "start": "Write what odd means: n = 2k + 1.",
+          "mid": "n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1.",
+          "end": "Twice something plus 1: odd. The direct route was short, so take it."
+        },
+        "contra": {
+          "ok": false,
+          "start": "n² = 2k. We want n even.",
+          "mid": "n = √(2k) says nothing.",
+          "end": "Here the opposite is the harder start. Go back to the direct route."
+        },
+        "clash": {
+          "ok": true,
+          "start": "n is odd and n² is even.",
+          "mid": "n = 2k + 1 gives n² odd. But it was even.",
+          "end": "It works, but it only wraps the direct proof into two more lines."
+        }
+      }
+    ],
+    "first": "direct"
+  }
+}

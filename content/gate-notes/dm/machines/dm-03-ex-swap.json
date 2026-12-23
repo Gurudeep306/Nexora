@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "sets/equal",
+  "title": "A − B against B − A",
+  "data": {
+    "tries": [
+      "A − B = B − A"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "sets/walk",
+  "title": "Endlessly many sets, each a row",
+  "hint": "Row i is the i-th set.",
+  "data": {
+    "kind": "pairs",
+    "tries": [
+      "2 1",
+      "3 0"
+    ]
+  }
+}

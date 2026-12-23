@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "sets/code",
+  "title": "The number of a finite set",
+  "hint": "Each place is worth twice the one before.",
+  "data": {
+    "tries": [
+      "0 2 3",
+      "1 4",
+      ""
+    ]
+  }
+}

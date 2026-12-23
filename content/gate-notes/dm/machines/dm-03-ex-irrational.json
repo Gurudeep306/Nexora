@@ -1,0 +1,36 @@
+{
+  "kind": "discrete",
+  "view": "sets/routes",
+  "title": "Rational plus irrational",
+  "hint": "x ∉ ℚ says that x is irrational. r is rational.",
+  "data": {
+    "claims": [
+      {
+        "claim": "if x is irrational, so is x + r",
+        "p": "x ∉ ℚ",
+        "q": "x + r ∉ ℚ",
+        "np": "x ∈ ℚ",
+        "nq": "x + r ∈ ℚ",
+        "direct": {
+          "ok": false,
+          "start": "x is not a fraction. That tells us what x is not.",
+          "mid": "There is nothing to calculate with.",
+          "end": "“Not” at the start is a sign to turn round: the opposite gives a fraction to work with."
+        },
+        "contra": {
+          "ok": true,
+          "start": "x + r = p/q is a fraction, and so is r.",
+          "mid": "x = p/q − r, a difference of two fractions.",
+          "end": "So x is a fraction. Turned round: x irrational makes x + r irrational."
+        },
+        "clash": {
+          "ok": true,
+          "start": "x is irrational, and x + r is a fraction.",
+          "mid": "x = (x + r) − r is a difference of fractions, so a fraction. Clash.",
+          "end": "The sum cannot be a fraction."
+        }
+      }
+    ],
+    "first": "contra"
+  }
+}

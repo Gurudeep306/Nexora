@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "sets/flip",
+  "title": "A row that no list has",
+  "hint": "Change the diagonal, and every row differs from the new one somewhere.",
+  "data": {
+    "tries": [
+      "0110 1010 1110 0001",
+      "00000 11111 01010 10101 00111",
+      "111 000 101"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "sets/flip",
+  "title": "A list of finite sets",
+  "hint": "Row i shows which numbers are in the i-th set.",
+  "data": {
+    "tries": [
+      "0000 1000 0100 1100"
+    ]
+  }
+}

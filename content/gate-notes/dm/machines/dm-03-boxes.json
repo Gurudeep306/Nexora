@@ -1,0 +1,20 @@
+{
+  "kind": "discrete",
+  "view": "sets/boxes",
+  "title": "Element, subset, both or neither?",
+  "hint": "The first level under A holds its elements. Deeper levels belong to the elements.",
+  "data": {
+    "sets": [
+      "{1, {2}, {1, 2}}",
+      "{1, 2, {1, 2}}",
+      "{∅, {∅}}"
+    ],
+    "tests": [
+      "{2}",
+      "2",
+      "{1}",
+      "{{2}}",
+      "∅"
+    ]
+  }
+}

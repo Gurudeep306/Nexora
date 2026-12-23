@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "functions/tied",
+  "title": "The rule with 3",
+  "data": {
+    "ks": [
+      "3"
+    ]
+  }
+}

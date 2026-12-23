@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "sets/shade",
+  "title": "Take away what is not in B",
+  "rest": "last",
+  "data": {
+    "names": {
+      "A": "A",
+      "B": "B"
+    },
+    "tries": [
+      "A − (A − B)"
+    ]
+  }
+}

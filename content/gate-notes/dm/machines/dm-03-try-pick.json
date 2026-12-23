@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "sets/pick",
+  "title": "Shade it yourself",
+  "data": {
+    "expr": "(A − B) ∪ (B ∩ C)",
+    "clue": "Do the two brackets one after the other. A region stays if one of them keeps it."
+  }
+}

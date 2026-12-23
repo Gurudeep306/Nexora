@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "sets/claims",
+  "title": "An intersection is never larger",
+  "data": {
+    "tries": [
+      "X ∩ Y ⊆ X",
+      "X ⊆ X ∩ Y"
+    ],
+    "ways": [
+      "all"
+    ]
+  }
+}

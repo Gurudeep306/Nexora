@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "sets/claims",
+  "title": "Subtract the sizes?",
+  "data": {
+    "tries": [
+      "|X − Y| = |X| − |Y|"
+    ],
+    "ways": [
+      "all",
+      "some"
+    ]
+  }
+}

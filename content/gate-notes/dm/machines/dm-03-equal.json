@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "sets/equal",
+  "title": "Both sides on one picture",
+  "hint": "XY: both sides keep the region. One letter alone: they differ there.",
+  "data": {
+    "tries": [
+      "(A − B) − C = A − (B − C)",
+      "A ∩ (B ⊕ C) = (A ∩ B) ⊕ (A ∩ C)",
+      "(A ∪ B) − C = A ∪ (B − C)"
+    ]
+  }
+}

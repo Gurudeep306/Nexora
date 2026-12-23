@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "sets/polygon",
+  "title": "The polygon gains a corner",
+  "hint": "Filled lines are sides, thin lines are diagonals.",
+  "data": {
+    "n": 5
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "sets/shade",
+  "title": "Three differences and the middle",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "(A − B) ∪ (B − C) ∪ (C − A)",
+      "(A − B) ∪ (B − C) ∪ (C − A) ∪ (A ∩ B ∩ C)"
+    ]
+  }
+}

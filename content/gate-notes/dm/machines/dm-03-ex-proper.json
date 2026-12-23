@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "sets/pairs",
+  "title": "Proper subsets only",
+  "hint": "Count A ⊆ B, then take away A = B.",
+  "data": {
+    "rules": [
+      "proper"
+    ],
+    "n": 4
+  }
+}

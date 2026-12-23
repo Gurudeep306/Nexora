@@ -1,0 +1,44 @@
+{
+  "kind": "discrete",
+  "view": "sets/tray",
+  "title": "Which cards are members of P(A)?",
+  "data": {
+    "ask": "A = {1, {2}}. Tap every card that is an element of P(A).",
+    "clue": "X ∈ P(A) means X ⊆ A. Take the braces off X and look up what is inside.",
+    "cards": [
+      {
+        "text": "∅",
+        "yes": true,
+        "why": ""
+      },
+      {
+        "text": "1",
+        "why": "1 is an element of A. The members of P(A) are sets."
+      },
+      {
+        "text": "{1}",
+        "yes": true,
+        "why": ""
+      },
+      {
+        "text": "{2}",
+        "why": "That would need 2 ∈ A. A has the element {2}, not 2."
+      },
+      {
+        "text": "{{2}}",
+        "yes": true,
+        "why": ""
+      },
+      {
+        "text": "{1, 2}",
+        "why": "That would need 2 ∈ A. A has the element {2}, not 2."
+      },
+      {
+        "text": "{1, {2}}",
+        "yes": true,
+        "why": ""
+      }
+    ],
+    "right": "Right: 4 members, and 2² = 4, because A has two elements."
+  }
+}

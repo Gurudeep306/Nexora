@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "functions/swaps",
+  "title": "Five elements, two swaps",
+  "data": {
+    "n": 5,
+    "pairs": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "functions/turn",
+  "title": "ℕ and the even numbers",
+  "hint": "The beginning of an endless picture.",
+  "data": {
+    "tries": [
+      "0-0 1-2 2-4 3-6"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "sets/list",
+  "title": "One positive, one negative",
+  "data": {
+    "kind": "integers",
+    "tries": [
+      "-3",
+      "5"
+    ]
+  }
+}

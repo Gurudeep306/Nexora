@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "sets/shade",
+  "title": "Three sets: an odd number of them",
+  "rest": "last",
+  "data": {
+    "tries": [
+      "A ⊕ B ⊕ C"
+    ]
+  }
+}

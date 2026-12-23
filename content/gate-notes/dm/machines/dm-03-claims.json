@@ -1,0 +1,18 @@
+{
+  "kind": "discrete",
+  "view": "sets/claims",
+  "title": "Test a claim about all subsets",
+  "hint": "The lit subset is X, the filled one Y. 12 stands for {1, 2}.",
+  "data": {
+    "tries": [
+      "|X| = |X'|",
+      "X − Y = Y − X",
+      "X ⊆ X ∪ Y",
+      "|X ∪ Y| = |X| + |Y|"
+    ],
+    "ways": [
+      "all",
+      "some"
+    ]
+  }
+}

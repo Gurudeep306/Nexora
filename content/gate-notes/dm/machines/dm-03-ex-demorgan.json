@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "sets/equal",
+  "title": "Taking away a union",
+  "data": {
+    "tries": [
+      "A − (B ∪ C) = (A − B) ∪ (A − C)",
+      "A − (B ∪ C) = (A − B) ∩ (A − C)"
+    ]
+  }
+}

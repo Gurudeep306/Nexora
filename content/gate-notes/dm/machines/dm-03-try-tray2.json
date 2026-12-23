@@ -1,0 +1,44 @@
+{
+  "kind": "discrete",
+  "view": "sets/tray",
+  "title": "Which ones can be listed?",
+  "data": {
+    "ask": "Tap every set that is countable. Arrows mean: all functions from the first set to the second.",
+    "clue": "Count the free choices that fix one member. Finitely many choices from ℕ: countable.",
+    "cards": [
+      {
+        "text": "ℤ × ℤ",
+        "yes": true,
+        "why": ""
+      },
+      {
+        "text": "ℕ → {0, 1}",
+        "why": "One free choice for every number: endless rows of 0 and 1."
+      },
+      {
+        "text": "{0, 1} → ℕ",
+        "yes": true,
+        "why": ""
+      },
+      {
+        "text": "P(ℕ)",
+        "why": "A subset says in or out for every number. That is an endless row of 0 and 1."
+      },
+      {
+        "text": "the primes",
+        "yes": true,
+        "why": ""
+      },
+      {
+        "text": "C programs",
+        "yes": true,
+        "why": ""
+      },
+      {
+        "text": "ℝ",
+        "why": "Already the numbers 0.b₁b₂b₃… with digits 0 and 1 cannot be listed."
+      }
+    ],
+    "right": "Right. Each of the four is fixed by a finite piece of information."
+  }
+}

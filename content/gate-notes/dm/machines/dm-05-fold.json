@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "functions/fold",
+  "title": "Same values, one column",
+  "hint": "In each column exactly one function rises.",
+  "rest": "last",
+  "data": {
+    "shapes": [
+      "3 4",
+      "2 3",
+      "2 4",
+      "3 3"
+    ]
+  }
+}

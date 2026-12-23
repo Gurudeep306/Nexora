@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "sets/hunt",
+  "title": "Forty good cases",
+  "data": {
+    "claims": [
+      "p41",
+      "six"
+    ]
+  }
+}

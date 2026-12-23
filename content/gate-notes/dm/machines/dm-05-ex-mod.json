@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "functions/mod",
+  "title": "x → ax + b on remainders",
+  "hint": "Change a and see when two arrows meet.",
+  "data": {
+    "n": 6,
+    "a": 5,
+    "b": 2
+  }
+}

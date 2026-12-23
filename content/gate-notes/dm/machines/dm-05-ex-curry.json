@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "functions/inside",
+  "title": "Two inputs, or a function that gives a function",
+  "data": {
+    "tries": [
+      "3 -> (2 -> 2)",
+      "(3 x 2) -> 2"
+    ]
+  }
+}

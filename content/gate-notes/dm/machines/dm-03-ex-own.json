@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "sets/boxes",
+  "title": "Every element is a subset too",
+  "hint": "Test the elements one after the other.",
+  "data": {
+    "sets": [
+      "{∅, {∅}, {∅, {∅}}}"
+    ],
+    "tests": [
+      "{∅}",
+      "{∅, {∅}}",
+      "{{∅}}"
+    ]
+  }
+}
