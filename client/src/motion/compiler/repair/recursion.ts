@@ -93,7 +93,7 @@ function repair(g: Grammar, how: string): Lesson {
   const box = new Lines(m, 'g', 'Grammar').show(grammarLines(g))
   const steps = REPAIR[how].run(g)
   const loop = leftCycle(g)
-  m.step('Before', how === 'recursion' ? (loop ? clip(`Left recursive through ${list(loop)}. Take the variables in the order ${g.vars.join(', ')}, and never let a rule start with an earlier one.`) : REPAIR.recursion.none) : how === 'factor' ? 'With one token to look at, a parser cannot choose between two rules that start in the same way.' : steps.length ? 'Look for the rules that must go.' : REPAIR[how].none)
+  m.step('Before', how === 'recursion' ? (loop ? clip(`Left recursive through ${list(loop)}. ${loop.length > 1 || g.vars.some((v) => v !== loop[0] && firstEdges(g).some((e) => e.from === v && e.to === g.start)) ? `Take the variables in the order ${g.vars.join(', ')}, and never let a rule start with an earlier one.` : 'Split the rules into tails, which follow the variable, and ends, which start without it.'}`) : REPAIR.recursion.none) : how === 'factor' ? 'With one token to look at, a parser cannot choose between two rules that start in the same way.' : steps.length ? 'Look for the rules that must go.' : REPAIR[how].none)
   for (const c of steps) {
     box.show(c.rules.map((r) => [r[0], lineOf(r)]), c.hot)
     m.step(clip(c.title, 60), clip(c.why))
@@ -107,7 +107,8 @@ function repair(g: Grammar, how: string): Lesson {
   const after = toGrammar(last)
   const n = Math.min(depthFor(g, 7, 700), depthFor(after, 7, 700))
   const diff = difference(g, after, n)
-  m.step(how === 'recursion' ? 'No variable can reach itself first' : how === 'factor' ? 'Every choice waits for its own token' : 'Done', diff ? `The strings changed: ${said(diff.word)}.` : `Checked: both grammars make the same strings, up to ${n} tokens.`, { result: 'same language' })
+  if (diff) throw new Error(`The repair changed the language at ${said(diff.word)}. Please report this grammar.`)
+  m.step(how === 'recursion' ? 'No variable can reach itself first' : how === 'factor' ? 'Every choice waits for its own token' : 'Done', `Checked: both grammars make the same strings, up to ${n} tokens.`, { result: 'same language' })
   return m.done()
 }
 
@@ -152,7 +153,7 @@ function promise(g: Grammar, how: string): Lesson {
     G.set(r, 1, y ? 'yes' : 'no')
     G.mark(r, 1, 'active')
     if (x !== y) broke.push(`${k}: ${y ? 'yes' : 'no'}`)
-    m.step(clip(`${k[0].toUpperCase()}${k.slice(1)}? ${y ? 'Yes' : 'No'}`, 60), clip(`${WHY[k](after, y)}${x === y ? ' As before.' : ' This changed.'}`))
+    m.step(clip(`${k[0] === 'ε' ? 'ε' : k[0].toUpperCase()}${k.slice(1)}? ${y ? 'Yes' : 'No'}`, 60), clip(`${WHY[k](after, y)}${x === y ? ' As before.' : ' This changed.'}`))
   })
   m.calm(false)
   m.step('Only what it says', broke.length ? 'The repair changed these answers. Every other property must be checked on its own.' : 'The repair changed none of the six answers.', { result: broke.join(' · ') || 'nothing changed' })
@@ -184,15 +185,16 @@ function factor(g: Grammar, word: string[]): Lesson {
   box.show(grammarLines(after).map(([k, l]) => [`n${k}`, l]))
   const t = parses(after, word).trees[0]
   if (!t) throw new Error(`The grammar does not make ${said(word)}. Try another string.`)
+  const settled = isA(after, 'll1')
   const grow = new Growing(m, 't', 'Its tree now', folded(t))
   for (let k = 0; k <= heightOf(grow.root); k++) {
     m.calm(false)
     const made = grow.to(k)
     if (made.length) m.mark(made[0], 'active')
-    if (made.length) m.step(k ? 'Now choose' : 'Read the common part', k ? 'The common part is behind us. The next token alone names the rule.' : 'No choice is needed here: every string begins this way.')
+    if (made.length) m.step(k ? 'Now choose' : 'Read the common part', k ? settled ? 'The common part is behind us. The next token alone names the rule.' : 'The common part is behind us, so the choice is made with more of the string read.' : 'No choice is needed here: every string begins this way.')
   }
   m.calm(false)
-  m.step('The choice moved to its token', 'Nothing was added to the language and nothing was lost. The parser only decides later.', { result: 'same language' })
+  m.step(settled ? 'The choice moved to its token' : 'Later, but not yet settled', settled ? 'Nothing was added to the language and nothing was lost. The parser only decides later.' : 'The language is the same. But for some token two rules still fit, so factoring alone was not enough.', { result: 'same language' })
   return m.done()
 }
 

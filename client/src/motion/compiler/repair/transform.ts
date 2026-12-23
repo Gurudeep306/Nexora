@@ -103,7 +103,7 @@ export function removeRecursion(g: Grammar): Change[] {
       const d = direct(rules, a)
       if (!d) return
       rules = d.rules
-      out.push({ title: `Remove the recursion in ${a}`, why: `The ends ${d.ends.map(altText).join(', ')} now come first. The tails ${d.tails.map(altText).join(', ')} follow in ${d.name}, as often as needed.`, rules, hot: [a, d.name] })
+      out.push({ title: `Remove the recursion in ${a}`, why: `${d.ends.length > 1 ? 'The ends' : 'The end'} ${d.ends.map(altText).join(', ')} now ${d.ends.length > 1 ? 'come' : 'comes'} first. ${d.tails.length > 1 ? `The tails ${d.tails.map(altText).join(', ')} follow` : `The tail ${altText(d.tails[0])} follows`} in ${d.name}, as often as needed.`, rules, hot: [a, d.name] })
     })
   }
   solve()

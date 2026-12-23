@@ -2946,7 +2946,8 @@
         "Writing $F \\to id \\mid (E - T) \\mid (T / F)$ while keeping $E \\to T$ and $T \\to F$: it still derives $(id/id)$ and $id-(id/id)$.",
         "Removing $(T/F)$ entirely: then $id/(id/id)$ can no longer be written."
       ],
-      "verification": "Checked every operand position: each derivable parenthesised group changes the parse if removed, and every expression tree is derivable with its minimum parentheses (root −: E−T; root /: T/F)."
+      "verification": "Checked every operand position: each derivable parenthesised group changes the parse if removed, and every expression tree is derivable with its minimum parentheses (root −: E−T; root /: T/F).",
+      "shortcut": "For each place ask what may stand there without brackets, and write brackets only around the rest. Left of −: everything. Right of − and left of `/`: no difference, so `( E - T )`. Right of `/`: also no quotient, so `( T / F )`.\n\n- **Works when:** all operators group from the left.\n- **Fails when:** − groups from the right. Then the left of − needs `( E - T )` and the right does not."
     },
     "cse-1991-b-10-c": {
       "approach": "Apply the standard rule $A \\to A\\alpha \\mid \\beta \\;\\Rightarrow\\; A \\to \\beta A',\\ A' \\to \\alpha A' \\mid \\varepsilon$ to each immediately left-recursive nonterminal of the grammar from (b); F is not left-recursive.",
@@ -2974,7 +2975,8 @@
       "pitfalls": [
         "Converting the original grammar of the question instead of the one from (b)."
       ],
-      "verification": "For the original grammar the same rule gives the familiar $E \\to TE'$, $E' \\to -TE' \\mid \\varepsilon$, $T \\to FT'$, $T' \\to /FT' \\mid \\varepsilon$; here the only change is that the $\\beta$ parts come from (b)."
+      "verification": "For the original grammar the same rule gives the familiar $E \\to TE'$, $E' \\to -TE' \\mid \\varepsilon$, $T \\to FT'$, $T' \\to /FT' \\mid \\varepsilon$; here the only change is that the $\\beta$ parts come from (b).",
+      "shortcut": "Look only for rules that start with their own variable: `E → E - T` and `T → T / F`. For each, the ends come first and the tail goes into a new variable. F stays, because all its rules start with a token.\n\n- **Works when:** you start from the grammar of part (b). Its ends for E are `T / F` and `id`.\n- **Fails when:** you use the grammar of the question. Its end for E is `T`, and the needless brackets come back."
     },
     "cse-1991-b-11-a": {
       "approach": "Mutual exclusion depends only on the flags: a process enters only after setting its own flag and then seeing both other flags false. Order the last 'flag := true' and the final successful check of two processes and get a cycle.",

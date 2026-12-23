@@ -3540,7 +3540,8 @@
         "Putting ';' after the last statement — the example has none before end, so ';' is a separator, not a terminator.",
         "Using $L\\to S\\{;S\\}$ or $S^*$, which the question forbids."
       ],
-      "verification": "Yield of the tree reads: for j := 2 to 10 do begin x := expr1 ; y := expr2 end — exactly the given statement."
+      "verification": "Yield of the tree reads: for j := 2 to 10 do begin x := expr1 ; y := expr2 end — exactly the given statement.",
+      "shortcut": "One rule for each of the three statements, and a list for the block. The example has no `;` before `end`, so `;` stands between: `L → L ; S | S`. The body of the loop is one S.\n\n- **Works when:** the loop has no closing word of its own.\n- **Fails when:** the loop ends with a word, as in `repeat … until`. Then a list L stands inside directly."
     },
     "cse-1993-ii-c-26": {
       "approach": "x is a var (call-by-reference) parameter and y is a value parameter. So the caller pushes the address of a and the value of b; inside P, x needs one extra indirection.",

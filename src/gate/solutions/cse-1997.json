@@ -4292,7 +4292,8 @@
         "Writing `E → E + E | E < E | id` is ambiguous (both precedence and associativity).",
         "`SL → S ; SL | S ; SL` style rules with an empty alternative can create ambiguity with trailing `;`."
       ],
-      "verification": "`a + b < c + d` has the unique tree $(a+b) < (c+d)$; `a + b + c` parses only as $(a+b)+c$."
+      "verification": "`a + b < c + d` has the unique tree $(a+b) < (c+d)$; `a + b + c` parses only as $(a+b)+c$.",
+      "shortcut": "Write two ladders. Statements: `S` and a list that comes back on one side. Expressions, weakest first: `<`, then `+`, then the operand with `( E )`. One variable for each level gives one tree.\n\n- **Works when:** no statement can be left open, as here: there is no else.\n- **Fails when:** `if` with and without `else` is added. Then S needs a matched and an open form."
     },
     "cse-1997-b-68": {
       "approach": "Use synthesized attributes `code` (postfix string) and `type` (i or r) on every non-terminal; an operator node is integer only if both operands are integer, and emits its type-specific operator after its operands.",

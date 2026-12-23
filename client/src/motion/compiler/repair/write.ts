@@ -6,7 +6,7 @@ import type { Control, Task } from '../view.ts'
 import { growTrees, twoTrees, type Named } from './ambiguity.ts'
 import { order, readTable, text, tokens, tree, type Level } from './ops.ts'
 import { clip, grammarLines, Lines, readWord, said, tokenRow } from './draw.ts'
-import { depthFor, difference, makes, parses, witness, words, type Tree } from './trees.ts'
+import { depthFor, difference, language, makes, parses, witness, words, type Tree } from './trees.ts'
 import { leftCycle } from './transform.ts'
 
 /* ----------------------------------------------- one string, two grammars */
@@ -80,7 +80,7 @@ function both(a: Named, b: Named, word: string[]): Lesson {
       fit = Math.min(fit, lead(g[i], r[k].form))
     })
     for (let i = 0; i < Math.min(fit, word.length); i++) m.mark(row.at(i), 'done')
-    m.step(`Step ${k}`, clip(`${text.join('. ')}.`))
+    m.step(`Step ${k}`, clip(text.join(' · ')))
   }
   m.calm(false)
   runs.forEach((r, i) => {
@@ -89,7 +89,7 @@ function both(a: Named, b: Named, word: string[]): Lesson {
     now[i].mark('d', ok[i] ? 'done' : 'error')
     if (ok[i]) return
     const at = lead(g[i], form)
-    m.step(`${name[i]} is stuck`, clip(`The string goes on with ${word[at] ?? 'nothing'}, and no rule of ${form[at] ?? name[i]} fits there${at >= word.length ? ', because the string has already ended' : ''}. No other path gets farther.`))
+    m.step(`${name[i]} is stuck`, clip(at < word.length ? `The rest of the string is ${said(word.slice(at))}. ${form[at] ?? 'Nothing'} cannot lead there, and no other path gets farther.` : `The string has ended, but ${said(form.slice(at)) || 'the grammar'} still has to write something.`))
   })
   m.step(ok[0] && ok[1] ? 'Both make it' : ok[0] || ok[1] ? `Only ${name[ok[0] ? 0 : 1]} makes it` : 'Neither makes it', ok[0] && ok[1] ? 'One string is not a proof for all. Test the shortest string and one that must be refused as well.' : 'One string that fails is enough to rule a grammar out.', { result: `${name[0]}: ${ok[0] ? 'yes' : 'no'} · ${name[1]}: ${ok[1] ? 'yes' : 'no'}` })
   return m.done()
@@ -219,8 +219,10 @@ interface Write {
   answer: Record<string, string>
   /** The language to keep, when it is not the one of the answer. */
   same?: string[]
-  also?: ('one tree' | 'not left recursive')[]
+  also?: ('one tree' | 'not left recursive' | 'same meaning')[]
 }
+/** How a tree groups its string: a pair of brackets for every node with two children or more. */
+const grouping = (t: Tree): string => (!t.rule ? t.sym : t.kids.length === 1 ? grouping(t.kids[0]) : `(${t.kids.map(grouping).join(' ')})`)
 function write(d: Write): Task {
   const fill = (given: Record<string, string>) => d.lines.map((l) => (l.endsWith('?') ? l.replace('?', given[l.split('→')[0].trim()]) : l))
   const target = readGrammar(d.same ?? fill(d.answer))
@@ -240,6 +242,8 @@ function write(d: Write): Task {
         if (diff) return { ok: false, say: diff.from === 'a' ? `${said(diff.word)} is missing: it belongs to the language, and yours does not make it.` : `Yours also makes ${said(diff.word)}, which does not belong to the language.`, show: twoTrees(diff.from === 'a' ? target : g, words(diff.word), false) }
         const w = d.also?.includes('one tree') ? witness(g, n) : null
         if (w !== null) return { ok: false, say: `The language is right, but ${said(w)} has two trees.`, show: twoTrees(g, words(w), false) }
+        const other = d.also?.includes('same meaning') ? language(target, n).find((x) => grouping(parses(g, words(x), 1).trees[0]) !== grouping(parses(target, words(x), 1).trees[0])) : undefined
+        if (other !== undefined) return { ok: false, say: `The strings are right, but ${said(other)} is grouped in another way than the question asks.`, show: twoTrees(g, words(other), false) }
         return { ok: true, say: `Right. Checked on every string of up to ${n} tokens.` }
       } catch (e) {
         return { ok: false, say: (e as Error).message }

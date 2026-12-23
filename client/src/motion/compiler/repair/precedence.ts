@@ -28,15 +28,17 @@ export function readOps(g: Grammar): OpRule[] {
     for (let i = 0; i < out.length; i++) for (const r of g.rules) if (r.lhs === out[i] && r.rhs.length === 1 && isVar(r.rhs[0]) && !out.includes(r.rhs[0])) out.push(r.rhs[0])
     return out
   }
+  // A token that is a whole right side is an operand (id), not an operator.
+  const operands = new Set(g.rules.filter((r) => r.rhs.length === 1).map((r) => r.rhs[0]))
   const depth = new Map([[g.start, 0]])
   for (const [v, d] of depth) for (const r of g.rules) if (r.lhs === v && open(r.rhs)) for (const s of r.rhs) if (isVar(s) && !depth.has(s)) depth.set(s, d + 1)
   return g.rules.flatMap((r): OpRule[] => {
-    const ops = r.rhs.filter((s) => !isVar(s))
+    const ops = r.rhs.filter((s) => !isVar(s) && !(r.rhs.length > 1 && operands.has(s)))
     if (ops.length !== 1 || !r.rhs.some(isVar) || !open(r.rhs) || !depth.has(r.lhs)) return []
     const [a, b] = [r.rhs[0], r.rhs[r.rhs.length - 1]]
     const l = isVar(a) && units(a).includes(r.lhs)
     const rr = isVar(b) && units(b).includes(r.lhs)
-    return [{ op: ops[0], by: r.lhs, back: l && rr ? 'both' : l ? 'left' : rr ? 'right' : 'none', binary: isVar(a) && isVar(b), depth: depth.get(r.lhs)! }]
+    return [{ op: ops[0], by: r.lhs, back: l && rr ? 'both' : l ? 'left' : rr ? 'right' : 'none', binary: r.rhs.length === 3 && r.rhs[1] === ops[0], depth: depth.get(r.lhs)! }]
   })
 }
 
@@ -57,10 +59,10 @@ function ladder(g: Grammar): Lesson {
   ops.forEach((o, r) => {
     m.calm(false)
     G.s.rows!.push(o.op)
-    G.s.cells!.push([G.make(r, 0, o.by), G.make(r, 1, o.depth), G.make(r, 2, o.back)])
+    G.s.cells!.push([G.make(r, 0, o.by), G.make(r, 1, o.depth), G.make(r, 2, o.binary ? o.back : '–')])
     box.mark(o.by, 'active')
     G.mark(r, 2, 'focus')
-    m.step(clip(`${o.op} is written by ${o.by}`, 60), clip(`${o.depth ? `${o.depth} step${o.depth > 1 ? 's' : ''} from ${g.start}` : 'It is the start, so nothing is weaker'}. ${o.back === 'left' ? `${o.by} comes back before ${o.op}: it groups from the left.` : o.back === 'right' ? `${o.by} comes back after ${o.op}: it groups from the right.` : o.back === 'both' ? `${o.by} comes back on both sides: the grammar fixes no grouping.` : `${o.by} does not come back in this rule, so it says nothing about grouping.`}`))
+    m.step(clip(`${o.op} is written by ${o.by}`, 60), clip(`${o.depth ? `${o.depth} step${o.depth > 1 ? 's' : ''} from ${g.start}` : 'It is the start, so nothing is weaker'}. ${!o.binary ? `${o.op} has one operand, so there is no side to choose.` : o.back === 'left' ? `${o.by} comes back before ${o.op}: it groups from the left.` : o.back === 'right' ? `${o.by} comes back after ${o.op}: it groups from the right.` : o.back === 'both' ? `${o.by} comes back on both sides: the grammar fixes no grouping.` : `${o.by} does not come back in this rule, so it says nothing about grouping.`}`))
   })
   m.calm(false)
   const id = operand(g)
@@ -176,22 +178,30 @@ function fromTree(src: string, table: Level[]): Lesson {
     m.mark(ids.get(e)!, 'active')
     m.step(clip(`Bracket ${text(e)}`, 60), clip(e === root ? 'This is the root, so it is done last.' : `Everything under this ${e.op} is one unit for the operator above it.`))
   }
-  const facts: string[] = []
   const ops = [...new Set(all.map((x) => x.e.op!))]
-  for (const { e } of all)
-    for (const [k, side] of [[e.l!, 'left'], [e.r!, 'right']] as const) {
-      if (k.op === undefined) continue
-      const f = k.op === e.op ? `${k.op} groups from the ${side}` : `${k.op} is stronger than ${e.op}`
-      if (facts.includes(f)) continue
-      facts.push(f)
-      m.calm(false)
-      m.mark(ids.get(e)!, 'focus')
-      m.mark(ids.get(k)!, 'active')
-      m.step(clip(f, 60), k.op === e.op ? `The same operator hangs under itself on the ${side} branch, so that one is done first.` : `${k.op} hangs under ${e.op} without a bracket, so it is done first.`)
-    }
+  const ends = (e: Expr): [number, number] => (e.op === undefined ? [e.pos, e.pos] : [ends(e.l!)[0], ends(e.r!)[1]])
+  const bracketed = (e: Expr) => toks[ends(e)[0] - 1] === '(' && toks[ends(e)[1] + 1] === ')'
+  // One operator right under another, and on which branch.
+  const pairs = all.flatMap(({ e }) => ([[e.l!, 'left'], [e.r!, 'right']] as const).filter(([k]) => k.op !== undefined).map(([k, side]) => ({ e, k, side, held: bracketed(k) })))
+  const groups = (op: string) => pairs.find((x) => !x.held && x.k.op === op && x.e.op === op)?.side
+  const facts: string[] = []
+  for (const { e, k, side, held } of pairs) {
+    const same = k.op === e.op
+    // On one branch only, the lower operator may also be equal and grouped from that side.
+    const sides = pairs.filter((x) => !x.held && x.k.op === k.op && x.e.op === e.op).map((x) => x.side)
+    const known = groups(e.op!) ?? groups(k.op!)
+    const sure = new Set(sides).size > 1 || (known !== undefined && known !== side)
+    const f = held ? `${k.op} was in a bracket` : same ? `${k.op} groups from the ${side}` : sure ? `${k.op} is stronger than ${e.op}` : `${k.op} is stronger than ${e.op}, or equal to it`
+    if (facts.includes(f)) continue
+    facts.push(f)
+    m.calm(false)
+    m.mark(ids.get(e)!, 'focus')
+    m.mark(ids.get(k)!, 'active')
+    m.step(clip(f, 60), held ? `The line has a bracket around ${text(k)}. That puts ${k.op} lower and says nothing about its strength.` : same ? `The same operator hangs under itself on the ${side} branch, so that one is done first.` : sure ? `${k.op} hangs under ${e.op} without a bracket, and grouping cannot explain it.` : `${k.op} hangs under ${e.op} on the ${side} branch. If both were on one level that groups from the ${side}, the tree would look the same.`)
+  }
   m.calm(false)
   const silent = ops.filter((o) => all.filter((x) => x.e.op === o).length === 1)
-  m.step('All the tree says', silent.length ? `${list(silent)} occurs once, so the tree cannot tell from which side it groups.` : 'Every operator meets itself once, so both precedence and grouping can be read.', { result: facts.join(' · ') })
+  m.step('All the tree says', silent.length ? `${list(silent)} ${silent.length > 1 ? 'occur' : 'occurs'} once, so the tree cannot tell from which side ${silent.length > 1 ? 'they group' : 'it groups'}.` : 'Every operator occurs twice, so look at each chain for its side.', { result: facts.join(' · ') })
   return m.done()
 }
 

@@ -31,7 +31,7 @@ FOLD = "Each node is one rule, written by the tokens it adds. Its children are i
 
 # ── Lesson 1: ambiguity ─────────────────────────────────────────────────────
 fig("two-values", "two-trees", "Two trees, two values", {"grammars": [G("Minus", "E → E - E | 9 | 4 | 2")], "tries": ["9 - 4 - 2", "9 - 4"]}, FOLD)
-fig("two-trees", "two-trees", "Grow both trees at once", {"grammars": [G("Equal a and b", "S → a S b S | b S a S | ε"), G("Repaired", "S → a B S | b A S | ε", "A → a | b A A", "B → b | a B B")], "tries": ["a b b a", "a b", "b a a b"]}, FOLD)
+fig("two-trees", "two-trees", "Grow both trees at once", {"grammars": [G("Equal a and b", "S → a S b S | b S a S | ε"), G("Repaired", "S → a B S | b A S | ε", "A → a | b A A", "B → b | a B B")], "tries": ["b a b a", "a b b a", "a a b b"]}, FOLD)
 fig("ex-count-cuts", "two-trees", "Both trees of ab", {"grammars": [G("Grammar", "S → a S | S b | ε")], "tries": ["a b", "a", "a a b"]}, FOLD)
 fig("ex-first-token", "two-trees", "One tree, every time", {"grammars": [G("Grammar", "S → a S b S | c")], "tries": ["a a c b c b c", "a c b c"]}, FOLD)
 fig("ex-second-home", "two-trees", "Which a owns the b?", {"grammars": [G("Grammar", "S → a S | a S b S | c")], "tries": ["a a c b c", "a c b c"]}, FOLD)
@@ -69,7 +69,7 @@ fig("ex-two-sides", "two-trees", "Two sides on one level", {"grammars": [G("Gram
 fig("from-tree", "from-tree", "What the tree tells", {"tables": [T("& before |", "& left", "| right"), T("| before &", "| left", "& right")], "tries": ["a & b & c | d", "a | b | c", "a | b & c"]}, "Change the table, and the tree of the same line changes.")
 fig("ex-draw-tree", "evaluate", "The tree from the table", {"tables": [T("Table", "^ right", "+ left")], "tries": ["a ^ b ^ c + d"], "tree": True})
 fig("ex-root", "from-tree", "The last weak operator is the root", {"tables": [T("Table", "* left", "- left")], "tries": ["a - b * c - d"]})
-fig("ex-bracket-tree", "from-tree", "Lower because of a bracket", {"tables": [T("Table", "* left", "+ left")], "tries": ["a * b + c", "a + b * c"]})
+fig("ex-bracket-tree", "from-tree", "Lower because of a bracket", {"tables": [T("Table", "* left", "+ left")], "tries": ["( a + b ) * c", "a + b * c"]})
 fig("ex-silent-tree", "from-tree", "What this tree cannot say", {"tables": [T("Table", "@ left", "# right")], "tries": ["a # b @ c # d"]})
 
 fig("evaluate", "evaluate", "The strongest operator goes first", {"tables": [T("Strange", "- right", "+ left", "* left"), T("School", "* / left", "+ - left")], "tries": ["2 * 9 - 4 - 3", "8 - 3 + 2 * 2", "9 - ( 4 - 3 )"], "tree": True}, "Change the table or the line. The value follows.")
@@ -84,7 +84,7 @@ fig("ex-other-way", "levels", "* from the right, below +", {"tables": [T("Table"
 fig("ex-brackets-in", "two-trees", "The bracket is an operand", {"grammars": [G("Grammar", "E → E + T | T", "T → T * F | F", "F → ( E ) | id")], "tries": ["( id + id ) * id", "id + id * id"]}, FOLD)
 fig("ex-share", "levels", "Two operators on one level", {"tables": [T("Table", "^ right", "* / left", "+ - left")]})
 fig("ex-compare", "two-trees", "A comparison takes two sides, once", {"grammars": [G("Grammar", "C → E < E | E", "E → E + T | T", "T → id")], "tries": ["id + id < id", "id < id < id"]}, FOLD)
-fig("write-levels", "write", "Write the levels yourself", {"ask": "^ is stronger than - . - groups from the left and ^ from the right. Write the rules of E and T.", "clue": "E writes the weaker operator and comes back on the left. T writes ^ and comes back on the right.", "lines": ["E → ?", "T → ?", "F → id"], "answer": {"E": "E - T | T", "T": "F ^ T | F"}, "also": ["one tree"]})
+fig("write-levels", "write", "Write the levels yourself", {"ask": "^ is stronger than - . - groups from the left and ^ from the right. Write the rules of E and T.", "clue": "E writes the weaker operator and comes back on the left. T writes ^ and comes back on the right.", "lines": ["E → ?", "T → ?", "F → id"], "answer": {"E": "E - T | T", "T": "F ^ T | F"}, "also": ["one tree", "same meaning"]})
 
 # ── Lesson 3: left recursion and left factoring ─────────────────────────────
 fig("one-token", "ll/run", "What we want: the next token decides", {"rules": ["E → T E'", "E' → - T E' | ε", "T → id"], "tries": ["id - id", "id"]}, "This grammar is E → E - T | T, T → id after its repair.")
@@ -145,6 +145,8 @@ fig("ex-condition", "assemble", "Conditions inside statements", {"stages": [
     {"title": "Statements", "why": "C is a condition and E an expression. Give each its own variable.", "rules": ["S → id = E | if C S", "C → id", "E → id"]},
     {"title": "Sums", "why": "+ groups from the left.", "rules": ["E → E + id | id"]},
     {"title": "One comparison", "why": "< is weaker than +, so it stands above E. It cannot be repeated, because C never comes back.", "rules": ["C → E < E"]}], "tries": ["if id + id < id id = id", "if id < id < id id = id"]})
+
+fig("write-declaration", "write", "Write the declaration yourself", {"ask": "A declaration is int, one or more items with commas between them, and a semicolon. An item is id or id [ num ]. Write L and I.", "clue": "I has two rules. L is a list of I, and it comes back on one side only.", "lines": ["D → int L ;", "L → ?", "I → ?"], "answer": {"L": "L , I | I", "I": "id | id [ num ]"}, "also": ["one tree"]})
 
 fig("brackets", "brackets", "Does this bracket change anything?", {"tables": [T("School", "* / left", "+ - left"), T("- from the right", "* left", "- right")], "tries": ["( a * b ) - ( c - d )", "( a - b ) - c", "a * ( b + ( c * d ) )"]}, "Try your own expression and your own table.")
 fig("ex-inside-weaker", "brackets", "Pair by pair", {"tables": [T("Table", "* left", "+ left")], "tries": ["( a + b ) * ( c * d )"]})
