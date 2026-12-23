@@ -237,7 +237,8 @@ fn main() {
     println!("Hello, {}!", name);
 }
 `,
-      line: [3, 4],
+      line: 3,
+      missing: true,
       kind: 'wrong',
       shows: 'Hello, Asha Rao\n!\n',
       why: 'The line end was read too, so the ! landed on a new line. Cut it off.',

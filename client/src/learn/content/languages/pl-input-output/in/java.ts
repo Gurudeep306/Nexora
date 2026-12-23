@@ -335,6 +335,7 @@ public class Main {
 }
 `,
       line: 13,
+      missing: true,
       kind: 'wrong',
       shows: '',
       why: 'The answer was collected and never handed over. Flush once, at the very end.',

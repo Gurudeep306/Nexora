@@ -251,7 +251,8 @@ int main(void) {
     return 0;
 }
 `,
-      line: [5, 6],
+      line: 5,
+      missing: true,
       kind: 'wrong',
       shows: 'Hello, Asha Rao\n!\n',
       why: 'The line end was read too, so the ! landed on a new line. Cut it off.',
