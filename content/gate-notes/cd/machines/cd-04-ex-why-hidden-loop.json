@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/reason",
+  "title": "Left recursion behind a vanishing variable",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → B S a | b",
+          "B → d | ε"
+        ]
+      }
+    ]
+  }
+}

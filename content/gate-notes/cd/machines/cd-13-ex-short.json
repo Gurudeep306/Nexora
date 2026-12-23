@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "registers/code",
+  "title": "Two registers, then one",
+  "hint": "Change the number of registers and count the lines.",
+  "data": {
+    "tries": [
+      "(c + d) * (a + b)"
+    ],
+    "machines": [
+      "right"
+    ],
+    "orders": [
+      "right"
+    ],
+    "k": 1,
+    "most": 2
+  }
+}

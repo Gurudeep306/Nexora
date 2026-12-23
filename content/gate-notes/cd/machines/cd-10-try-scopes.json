@@ -1,0 +1,37 @@
+{
+  "kind": "compiler",
+  "view": "scope/predict",
+  "title": "Predict both outputs",
+  "data": {
+    "focus": "names",
+    "under": [
+      {
+        "label": "Static",
+        "scoping": "static"
+      },
+      {
+        "label": "Dynamic",
+        "scoping": "dynamic"
+      }
+    ],
+    "program": [
+      "int x = 1;",
+      "void show() {",
+      "  print(x);",
+      "}",
+      "void p() {",
+      "  int x = 5;",
+      "  show();",
+      "  q();",
+      "}",
+      "void q() {",
+      "  x = x + 1;",
+      "  show();",
+      "}",
+      "void main() {",
+      "  p();",
+      "  show();",
+      "}"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "lr/fewer",
+  "title": "From nine reduces to six",
+  "data": {
+    "from": "lr0",
+    "to": "slr",
+    "grammars": [
+      {
+        "name": "Left recursive sums",
+        "rules": [
+          "E → E + T | T",
+          "T → id"
+        ]
+      }
+    ]
+  }
+}

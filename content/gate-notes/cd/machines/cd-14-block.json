@@ -1,0 +1,30 @@
+{
+  "kind": "compiler",
+  "view": "revision/block",
+  "title": "One block, three counts",
+  "hint": "Keep the block and change what is counted.",
+  "data": {
+    "programs": [
+      {
+        "name": "First block",
+        "lines": [
+          "p = a * b",
+          "q = p + a",
+          "p = a * b",
+          "r = p - q",
+          "return r"
+        ]
+      },
+      {
+        "name": "Second block",
+        "lines": [
+          "t = a + b",
+          "u = t * c",
+          "v = a + b",
+          "t = v - u",
+          "return t"
+        ]
+      }
+    ]
+  }
+}

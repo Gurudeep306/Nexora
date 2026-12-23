@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "attributes/classes",
+  "title": "Three children",
+  "rest": "last",
+  "data": {
+    "schemes": [
+      {
+        "name": "this definition",
+        "lines": [
+          "A → X Y Z { X.i = A.i; Y.i = X.s; Z.i = X.s + Y.s; A.s = Z.s; Y.k = Z.s }"
+        ]
+      }
+    ]
+  }
+}

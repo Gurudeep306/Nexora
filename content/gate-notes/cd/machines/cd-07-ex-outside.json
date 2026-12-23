@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Right recursion",
+  "data": {
+    "scheme": [
+      "S → a S1 { print 1 }",
+      "S → b { print 2 }"
+    ],
+    "tries": [
+      "aab",
+      "aaab"
+    ],
+    "parser": true
+  }
+}

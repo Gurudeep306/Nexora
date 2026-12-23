@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "A rule that never compares",
+  "data": {
+    "scheme": [
+      "E → T1 == T2 { E.type = bool }",
+      "T → num { T.type = int }",
+      "T → id { T.type = type(id.name) }"
+    ],
+    "tries": [
+      "a == b",
+      "a == 1"
+    ],
+    "show": [
+      "type"
+    ],
+    "names": {
+      "a": "int",
+      "b": "bool"
+    }
+  }
+}

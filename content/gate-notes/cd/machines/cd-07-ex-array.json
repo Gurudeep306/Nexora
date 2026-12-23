@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Base type down, size up",
+  "hint": "Under each C: b · w. b comes down, w goes up. Try int [2][3].",
+  "data": {
+    "scheme": [
+      "T → B C { C.b = B.w; T.w = C.w }",
+      "B → int { B.w = 4 }",
+      "C → [ num ] C1 { C1.b = C.b; C.w = num.val * C1.w }",
+      "C → ε { C.w = C.b }"
+    ],
+    "tries": [
+      "int [5]"
+    ],
+    "show": [
+      "b",
+      "w"
+    ]
+  }
+}

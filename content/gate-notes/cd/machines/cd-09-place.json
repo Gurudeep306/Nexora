@@ -1,0 +1,34 @@
+{
+  "kind": "compiler",
+  "view": "runtime/place",
+  "title": "Static, then stack, then heap",
+  "hint": "Each one goes to the first place that can hold it.",
+  "data": {
+    "items": [
+      {
+        "name": "global total",
+        "size": "known",
+        "copies": "one",
+        "dies": "end"
+      },
+      {
+        "name": "n of fact(n)",
+        "size": "known",
+        "copies": "many",
+        "dies": "call"
+      },
+      {
+        "name": "local row[n], n read in",
+        "size": "late",
+        "copies": "many",
+        "dies": "call"
+      },
+      {
+        "name": "node of a linked list",
+        "size": "late",
+        "copies": "many",
+        "dies": "free"
+      }
+    ]
+  }
+}

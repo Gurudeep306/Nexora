@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "ll/functions",
+  "title": "A function that returns at once",
+  "data": {
+    "rules": [
+      "S → A b",
+      "A → a A | ε"
+    ],
+    "tries": [
+      "a b",
+      "b"
+    ]
+  }
+}

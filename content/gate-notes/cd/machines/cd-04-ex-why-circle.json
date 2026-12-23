@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/reason",
+  "title": "A circle of two variables",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A a | b",
+          "A → S c | d"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "runtime/place",
+  "title": "The size comes late, the end is sure",
+  "data": {
+    "items": [
+      {
+        "name": "local buf[n]",
+        "size": "late",
+        "copies": "many",
+        "dies": "call"
+      }
+    ]
+  }
+}

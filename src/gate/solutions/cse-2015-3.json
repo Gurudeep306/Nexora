@@ -1236,7 +1236,7 @@
           "reason": "71 = 142 / 2; no division by 2 occurs."
         }
       ],
-      "shortcut": "Convert to infix: (10 + 5) * (60 / 6) − 8 = 15 × 10 − 8 = 142.",
+      "shortcut": "Group it by eye: (10 + 5) · (60 / 6) − 8. The last digit of 150 − 8 is 2, and only 142 ends in 2.\n\n- **Works when:** exactly one option has the right last digit.\n- **Fails when:** two options end in the same digit. With 152 also offered, you need the full value, 142.",
       "verification": "Infix conversion gives the same value 142.",
       "animation": {
         "kind": "stack",
@@ -1645,7 +1645,8 @@
       "pitfalls": [
         "Confusing \"most practical\" (LALR, used by yacc) with \"most powerful\"."
       ],
-      "verification": "Standard hierarchy SLR(1) ⊂ LALR(1) ⊂ LR(1)."
+      "verification": "Standard hierarchy SLR(1) ⊂ LALR(1) ⊂ LR(1).",
+      "shortcut": "Easy and powerful sit at the two ends of one line: SLR, LALR, canonical LR. The easiest is the first and the most powerful is the last: option C.\n\n- **Works when:** the question asks for the ends of the line.\n- **Fails when:** it asks which is used most in practice. That is LALR, the middle: small tables, nearly all the power."
     },
     "cse-2015-3-cs-17": {
       "approach": "Load factor is elements per slot: $\\alpha = n/m$.",
@@ -2801,7 +2802,8 @@
       "pitfalls": [
         "Thinking LR(1)'s extra power fixes ambiguity — no deterministic parser can."
       ],
-      "verification": "Every LL(1) and LR(1) grammar is unambiguous; G is not."
+      "verification": "Every LL(1) and LR(1) grammar is unambiguous; G is not.",
+      "shortcut": "c is a choice of F **and** of H. So c has two parse trees, and no LL or LR parser can take an ambiguous grammar: **D**.\n\n- **Works when:** two choices of one variable lead to the same whole string.\n- **Fails when:** they only start alike. `S → F x | H y` with the same F and H is not LL(1), but it is LR(1)."
     },
     "cse-2015-3-cs-32": {
       "approach": "Nested matches (outer $a^m \\dots b^m$, inner $b^n a^n$) fit a stack; crossed matches ($a^m b^n a^m b^n$) do not.",

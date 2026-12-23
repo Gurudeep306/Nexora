@@ -1,0 +1,30 @@
+{
+  "kind": "compiler",
+  "view": "registers/graph",
+  "title": "Who may not share?",
+  "hint": "Two names held at the same moment are joined.",
+  "data": {
+    "programs": [
+      {
+        "name": "Five lines",
+        "lines": [
+          "a = 1",
+          "b = 2",
+          "c = a + b",
+          "d = a * c",
+          "return c - d"
+        ]
+      },
+      {
+        "name": "Three at once",
+        "lines": [
+          "a = 1",
+          "b = a + 1",
+          "c = a * b",
+          "d = b + c",
+          "return a - d"
+        ]
+      }
+    ]
+  }
+}

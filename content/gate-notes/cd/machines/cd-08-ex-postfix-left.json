@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "code/postfix",
+ "title": "Equal strength: the one in front goes first",
+ "hint": "Compare the minus signs with the powers.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "a - b - c",
+   "a ^ b ^ c",
+   "a - (b - c)"
+  ]
+ }
+}
