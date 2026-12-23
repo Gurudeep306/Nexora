@@ -1,0 +1,48 @@
+{
+ "kind": "minimise-writer",
+ "title": "One group, for ever",
+ "hint": "Different rows, the same output for every input.",
+ "writer": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "A",
+  "states": [
+   {
+    "id": "A",
+    "at": [
+     0.0,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "at": [
+     1.6,
+     0
+    ]
+   }
+  ],
+  "next": {
+   "A": {
+    "0": "B",
+    "1": "A"
+   },
+   "B": {
+    "0": "A",
+    "1": "B"
+   }
+  },
+  "out": {
+   "A": {
+    "0": "0",
+    "1": "1"
+   },
+   "B": {
+    "0": "0",
+    "1": "1"
+   }
+  }
+ }
+}

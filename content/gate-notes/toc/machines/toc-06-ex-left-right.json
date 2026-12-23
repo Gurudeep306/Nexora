@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "Left or right?",
+  "hint": "The strings cannot show which side was used.",
+  "rules": [
+    "S → aS | Sa | a"
+  ],
+  "tries": [
+    "aaa",
+    "aa",
+    "aaaa"
+  ],
+  "max": 5
+}

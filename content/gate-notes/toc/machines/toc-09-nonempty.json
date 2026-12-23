@@ -1,0 +1,14 @@
+{
+  "kind": "turing",
+  "show": "turns",
+  "title": "Does M accept anything at all?",
+  "hint": "One copy of M for each string. In every round one more copy starts.",
+  "rows": [
+    { "label": "ε" },
+    { "label": "0" },
+    { "label": "1", "yes": 3 },
+    { "label": "00" }
+  ],
+  "until": "first",
+  "done": "M accepts something. One string is enough."
+}

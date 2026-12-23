@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "boxes",
+  "title": "A machine for L and a machine for L̄, run in turns",
+  "hint": "Each small machine can only say yes. Together they decide.",
+  "ops": ["decide"],
+  "cls": "RE"
+}

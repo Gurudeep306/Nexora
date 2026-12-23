@@ -1,0 +1,7 @@
+{
+ "kind": "pushdown",
+ "title": "A stack with a limit is only more states",
+ "hint": "Inside each circle is the whole stack, top first. No memory is left outside the circles.",
+ "show": "limit",
+ "places": 3
+}

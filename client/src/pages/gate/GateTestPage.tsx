@@ -8,12 +8,19 @@ import { GateShell } from '@/gate/shell/GateShell'
 import { GATE_ROUTES, type GateTest } from '@/gate/api'
 import { CbtConsole, type CbtSection } from '@/gate/cbt/CbtConsole'
 import { fetchQuestions, loadTest, submitTest } from '@/gate/tests/testsData'
+import { splitName } from '@/gate/ink/builderRules'
+import { PaperReportPage } from '@/gate/report/PaperReport'
 import { TestResultView } from '@/gate/tests/TestResultView'
 import type { GateMeta, GateQuestion } from '@/gate/types'
 
-/** A custom test: the CBT console until submitted, then the report. */
+/** A mock you built (t_…), or the report of a whole paper you sat (pa_…). */
 export default function GateTestPage() {
   const { testId = '' } = useParams()
+  return testId.startsWith('pa_') ? <PaperReportPage key={testId} attemptId={testId} /> : <BuiltMock testId={testId} />
+}
+
+/** The CBT console until submitted, then the report. */
+function BuiltMock({ testId }: { testId: string }) {
   const navigate = useNavigate()
   const [test, setTest] = useState<GateTest | null>(null)
   const [questions, setQuestions] = useState<GateQuestion[] | null>(null)
@@ -38,6 +45,11 @@ export default function GateTestPage() {
 
   const subjectName = useCallback(
     (s: string) => meta.data?.subjects?.CSE?.[s]?.name ?? meta.data?.subjects?.DA?.[s]?.name ?? s.toUpperCase(),
+    [meta.data],
+  )
+
+  const topicName = useCallback(
+    (s: string, t: string) => splitName(meta.data?.subjects?.CSE?.[s]?.topics[t] ?? meta.data?.subjects?.DA?.[s]?.topics[t] ?? t).name,
     [meta.data],
   )
 
@@ -102,7 +114,7 @@ export default function GateTestPage() {
   }
 
   if (test.result) {
-    return <TestResultView test={test} questions={questions} subjectName={subjectName} />
+    return <TestResultView test={test} questions={questions} subjectName={subjectName} topicName={topicName} />
   }
 
   return (

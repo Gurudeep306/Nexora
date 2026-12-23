@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Every line but the last still has S",
+  "hint": "Count the a’s and b’s in each line.",
+  "rules": [
+    "S → aSb | c"
+  ],
+  "tries": [
+    "aacbb",
+    "acb",
+    "c"
+  ]
+}

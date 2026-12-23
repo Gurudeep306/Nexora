@@ -1,0 +1,12 @@
+{
+ "kind": "matching",
+ "figure": "prefix",
+ "title": "Can this start still be saved?",
+ "hint": "Try aab, abb and ba.",
+ "language": "blocks",
+ "tries": [
+  "aab",
+  "abb",
+  "ba"
+ ]
+}

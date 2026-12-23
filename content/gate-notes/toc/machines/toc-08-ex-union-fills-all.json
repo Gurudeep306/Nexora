@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "overlap",
+ "title": "Together they fill the grid",
+ "hint": "Change the operation to − and see what is left.",
+ "left": "i=j",
+ "right": "i≠j",
+ "op": "∪"
+}

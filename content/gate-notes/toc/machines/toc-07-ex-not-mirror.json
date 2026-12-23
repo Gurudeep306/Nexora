@@ -1,0 +1,141 @@
+{
+ "kind": "pushdown",
+ "title": "Every string that is not a palindrome",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "strings that are not palindromes",
+   "tries": [
+    "abb",
+    "aabaaa",
+    "abba"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "A"
+     },
+     {
+      "id": "B"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "b",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "a",
+      "",
+      "A",
+      ""
+     ],
+     [
+      "p",
+      "b",
+      "",
+      "B",
+      ""
+     ],
+     [
+      "A",
+      "a",
+      "",
+      "A",
+      ""
+     ],
+     [
+      "A",
+      "b",
+      "",
+      "A",
+      ""
+     ],
+     [
+      "B",
+      "a",
+      "",
+      "B",
+      ""
+     ],
+     [
+      "B",
+      "b",
+      "",
+      "B",
+      ""
+     ],
+     [
+      "A",
+      "b",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "B",
+      "a",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "a",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

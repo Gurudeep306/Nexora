@@ -1,0 +1,23 @@
+{
+ "title": "How long is the string?",
+ "hint": "Both symbols move the count, so each arrow carries a and b.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "ab",
+  "bba",
+  "a"
+ ],
+ "family": {
+  "kind": "count",
+  "op": "exactly",
+  "n": 2,
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

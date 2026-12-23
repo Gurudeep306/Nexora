@@ -4,6 +4,7 @@
   held at the bottom of the column. `r` writes a reply (when single-key
   shortcuts are on); Esc goes back. Not found: one sentence and Back to Feed.
 */
+import { PageWait } from '@/components/page/Loading'
 import { useAuth } from '@/context/AuthContext'
 import { BackLink } from '@/components/social/BackLink'
 import { useEffect, useRef, useState } from 'react'
@@ -77,6 +78,7 @@ export default function PostPageInk() {
           </div>
         ) : !post ? (
           <div className="pti-skel pti-skel-post" aria-busy="true">
+            <PageWait label="Loading the post" />
             <span />
             <span />
             <span />

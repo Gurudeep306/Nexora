@@ -1,0 +1,10 @@
+{
+  "title": "From a condition to an expression",
+  "kind": "condition",
+  "condition": {
+    "kind": "mod",
+    "n": 3,
+    "r": 0
+  },
+  "hint": "Cut one string at its 1s and turn each kind of block into one piece."
+}

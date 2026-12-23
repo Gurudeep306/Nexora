@@ -1,0 +1,126 @@
+{
+ "kind": "pushdown",
+ "title": "Your turn: a machine for a grammar",
+ "show": "fill",
+ "ask": "Finish the machine for S → aSbb | c. It starts with S on the stack and accepts by empty stack.",
+ "help": "After a push, the left symbol is on top.",
+ "upto": 7,
+ "machine": {
+  "alphabet": [
+   "a",
+   "b",
+   "c"
+  ],
+  "states": [
+   {
+    "id": "q",
+    "label": "work"
+   }
+  ],
+  "start": "q",
+  "bottom": "S",
+  "accept": [],
+  "by": "empty",
+  "moves": []
+ },
+ "slots": [
+  {
+   "at": [
+    "q",
+    "",
+    "S"
+   ],
+   "options": [
+    {
+     "to": "q",
+     "push": "bbSa"
+    },
+    {
+     "to": "q",
+     "push": "aSbb"
+    },
+    {
+     "to": "q",
+     "push": "aSb"
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "q",
+    "",
+    "S"
+   ],
+   "options": [
+    {
+     "to": "q",
+     "push": ""
+    },
+    {
+     "to": "q",
+     "push": "cS"
+    },
+    {
+     "to": "q",
+     "push": "c"
+    }
+   ],
+   "right": 2
+  },
+  {
+   "at": [
+    "q",
+    "a",
+    "a"
+   ],
+   "options": [
+    {
+     "to": "q",
+     "push": "a"
+    },
+    {
+     "to": "q",
+     "push": ""
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "q",
+    "b",
+    "b"
+   ],
+   "options": [
+    {
+     "to": "q",
+     "push": "bb"
+    },
+    {
+     "to": "q",
+     "push": ""
+    }
+   ],
+   "right": 1
+  },
+  {
+   "at": [
+    "q",
+    "c",
+    "c"
+   ],
+   "options": [
+    {
+     "to": "q",
+     "push": ""
+    },
+    {
+     "to": "q",
+     "push": "S"
+    }
+   ],
+   "right": 0
+  }
+ ]
+}

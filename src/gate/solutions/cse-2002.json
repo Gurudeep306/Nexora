@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Count independent rows",
-          "body": "Row 1 is $(1,1)\\neq 0$; row 2 is $(0,0)$, the zero row. So exactly one independent row."
+          "title": "What rank means",
+          "body": "The rank is the number of linearly independent rows."
         },
         {
-          "title": "Check with the determinant",
-          "body": "$\\det = 1\\cdot 0 - 1\\cdot 0 = 0$, so the rank is below 2; a non-zero entry exists, so rank $\\ge 1$. Rank $=1$."
+          "title": "Look at the rows",
+          "body": "Row 1 is $(1, 1)$. Row 2 is $(0, 0)$, which adds nothing."
+        },
+        {
+          "title": "Answer",
+          "body": "Only one independent row: rank $1$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "The determinant is $0$, so the rank is less than $2$. The matrix is not all zeros, so the rank is not $0$."
         }
       ],
       "answer": {
@@ -57,12 +65,20 @@
       ],
       "steps": [
         {
-          "title": "Check degree 0 and 1",
-          "body": "For $f(x)=a+bx$ on $[p,q]$: rule gives $\\frac{q-p}{2}\\big(2a+b(p+q)\\big)=a(q-p)+\\frac{b}{2}(q^2-p^2)$, which equals $\\int_p^q (a+bx)\\,dx$. Exact for constants ($b=0$) and for lines."
+          "title": "What the rule does",
+          "body": "It replaces the curve by a straight line between the end points."
         },
         {
-          "title": "Fails at degree 2",
-          "body": "For $f(x)=x^2$ on $[0,1]$: rule gives $\\frac{1}{2}(0+1)=\\frac12$, but $\\int_0^1x^2\\,dx=\\frac13$. The error term $-\\frac{(q-p)^3}{12}f''(\\xi)$ vanishes only when $f''=0$."
+          "title": "Degree 0 and 1",
+          "body": "The curve is itself a straight line, so there is no error."
+        },
+        {
+          "title": "Degree 2",
+          "body": "For $x^2$ from $0$ to $1$ the rule gives $\\frac12$, but the integral is $\\frac13$. Not exact."
+        },
+        {
+          "title": "Answer",
+          "body": "$0$ or $1$, option (C). (A) and (B) are wrong because each leaves one of them out."
         }
       ],
       "answer": {
@@ -155,12 +171,20 @@
       ],
       "steps": [
         {
-          "title": "Even vs odd cycle",
-          "body": "Even $n$: alternate two colours around the cycle, $\\chi=2$. Odd $n$: alternating forces the first and last vertex (which are adjacent) to share a colour, so $\\chi=3$."
+          "title": "Even n",
+          "body": "Two colours in turn are enough."
         },
         {
-          "title": "Evaluate option D",
-          "body": "$n-2\\lfloor n/2\\rfloor = n \\bmod 2$. Even $n$: $0+2=2$. Odd $n$: $1+2=3$. This matches $\\chi(C_n)$ for all $n$."
+          "title": "Odd n",
+          "body": "Going round with two colours, the first and the last vertex get the same colour, but they are neighbours. A third colour is needed."
+        },
+        {
+          "title": "One formula",
+          "body": "$n - 2\\lfloor n/2 \\rfloor$ is $0$ for even $n$ and $1$ for odd $n$. Adding $2$ gives $2$ or $3$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -202,12 +226,16 @@
       ],
       "steps": [
         {
-          "title": "No random access",
-          "body": "Binary search needs $O(1)$ access to the middle element; a linked list must be walked node by node."
+          "title": "Can we jump to the middle?",
+          "body": "No. A linked list has no direct access, so we can only move from one node to the next.."
         },
         {
           "title": "Worst case",
-          "body": "If the element is at the tail (or not present), all $n$ nodes are compared: $n$ comparisons."
+          "body": "The element is in the last node or is not there. Every node must be compared."
+        },
+        {
+          "title": "Answer",
+          "body": "$n$ comparisons, option (D). $n/2$ is close to the average for an element that is present."
         }
       ],
       "answer": {
@@ -300,12 +328,16 @@
       ],
       "steps": [
         {
-          "title": "Count configurations",
-          "body": "With stack alphabet $\\Gamma$, the number of stack contents of height $\\le 10$ is $\\sum_{i=0}^{10}|\\Gamma|^i$, which is finite."
+          "title": "How much can the stack hold?",
+          "body": "At most $10$ symbols, from a finite alphabet. So there are only finitely many possible stack contents."
         },
         {
-          "title": "Simulate with a finite automaton",
-          "body": "New state = (old state, stack contents): finitely many states, so the language is regular. Every regular language is accepted by such a PDA (just ignore the stack), so 'regular' is the exact description."
+          "title": "Put them into the state",
+          "body": "A finite automaton can use the pair (state, stack content) as its state. There are finitely many pairs, so this works."
+        },
+        {
+          "title": "Answer",
+          "body": "The language is regular: option (B). What makes a PDA stronger is a stack **without** a limit."
         }
       ],
       "answer": {
@@ -337,6 +369,7 @@
           "reason": "Every regular language is recursive, but that is far too loose."
         }
       ],
+      "shortcut": "10 is a fixed number, so the stack has finitely many contents and can live in the states. That is a finite automaton: **regular**. The other options are true too, but “best described” wants the smallest class.\n\n- **Works when:** the limit is the same for every input.\n- **Fails when:** the limit grows with the input. With room for half the input plus one, the machine still accepts $a^nb^n$.",
       "verification": "$a^nb^n$ needs an unbounded stack and is not accepted with a 10-item limit, consistent with regularity."
     },
     "cse-2002-a-8": {
@@ -409,12 +442,20 @@
       ],
       "steps": [
         {
-          "title": "INTR handshake",
-          "body": "The device raises INTR; the 8085 finishes the current instruction and, if interrupts are enabled, asserts $\\overline{\\text{INTA}}$ (active low) instead of $\\overline{\\text{RD}}$ in the next opcode fetch."
+          "title": "What happens at INTR",
+          "body": "The device asks. The 8085 finishes its instruction and answers with the signal $\\overline{INTA}$."
         },
         {
-          "title": "Opcode supply",
-          "body": "While $\\overline{\\text{INTA}}$ is low the device puts the CALL opcode on the data bus; for a 3-byte CALL, two more $\\overline{\\text{INTA}}$ pulses read the two address bytes."
+          "title": "What this signal means",
+          "body": "\"Now tell me what to do.\" While it is active, the device puts the instruction, here CALL, on the data bus."
+        },
+        {
+          "title": "The others",
+          "body": "HOLD is for DMA. READY is for slow memories."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -456,12 +497,20 @@
       ],
       "steps": [
         {
-          "title": "Fetch cycle",
-          "body": "During each opcode (and operand) fetch, PC $\\leftarrow$ PC $+1$ for every byte read. This happens for ADD, MOV, NOP, everything."
+          "title": "What the program counter does",
+          "body": "It holds the address of the next byte to fetch."
         },
         {
-          "title": "Branches",
-          "body": "PCHL, JMP, CALL, RET additionally overwrite PC. So the set of instructions that modify PC is all instructions."
+          "title": "Every instruction",
+          "body": "While an instruction is being fetched, the PC goes up by $1$ for each byte. This is so for ADD, MOV and even NOP."
+        },
+        {
+          "title": "Jumps",
+          "body": "JMP, CALL and PCHL also put a completely new address in the PC."
+        },
+        {
+          "title": "Answer",
+          "body": "All instructions modify it: option (D)."
         }
       ],
       "answer": {
@@ -503,12 +552,16 @@
       ],
       "steps": [
         {
-          "title": "Idle line and start bit",
-          "body": "The idle line is held at 1; the 1→0 edge of the start bit tells the receiver a byte is beginning and starts its bit-timing clock."
+          "title": "The leading 0",
+          "body": "It is the start bit. The line rests at $1$, so the change to $0$ shows that a byte begins. The receiver starts its clock there."
         },
         {
-          "title": "Stop bits",
-          "body": "The 1 or 2 stop bits return the line to idle so the next start edge is detectable. Purpose: byte-level synchronisation."
+          "title": "The 1s at the end",
+          "body": "They are the stop bits. The line goes back to rest, and the next start can be seen."
+        },
+        {
+          "title": "Answer",
+          "body": "The receiver is synchronized for each byte: option (A). The bits cannot bring back lost data and play no part in parity."
         }
       ],
       "answer": {
@@ -659,12 +712,16 @@
       ],
       "steps": [
         {
-          "title": "Classify each",
-          "body": "Instruction cache: fast memory holding instructions. Instruction register: a register (storage) holding the current instruction. TLB: a small associative cache of page-table entries. Opcode: the bit field that specifies the operation."
+          "title": "Test each",
+          "body": "An instruction cache stores instructions. An instruction register stores the current instruction. A translation look aside buffer stores page table entries. All three are memory."
         },
         {
-          "title": "Conclusion",
-          "body": "Only the opcode is not a form of memory."
+          "title": "The odd one",
+          "body": "An opcode is only a group of bits **inside** an instruction. It says what to do. It is information, not a place to store it."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -872,12 +929,24 @@
       ],
       "steps": [
         {
-          "title": "Dynamic call chain",
-          "body": "If main → f → g → h, there are 2 records (f, g) between h and main; with recursion the count can be arbitrary. So B."
+          "title": "What an activation record is",
+          "body": "Each call gets its own record on the stack. It is removed when the call returns."
         },
         {
-          "title": "Reject the rest",
-          "body": "Globals in C are statically scoped (C false). Recursive calls use the same stack (D false). A would forbid nested calls."
+          "title": "Test (B)",
+          "body": "If main calls f, f calls g and g calls h, there are two records (f and g) between h and main. Another calling order gives another number. (B) is true."
+        },
+        {
+          "title": "Test (A)",
+          "body": "It allows at most one record in between, but the example has two. False."
+        },
+        {
+          "title": "Test (C) and (D)",
+          "body": "In C the visibility of global variables is fixed by the program text, not by the calls. Recursive calls use the same stack, not a separate place. Both are false."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -974,12 +1043,16 @@
       ],
       "steps": [
         {
-          "title": "Source of redundancy",
-          "body": "Redundancy arises when $X\\to A$ holds but $X$ is not a superkey: many tuples share the same $X$-value, so the same $A$-value is stored repeatedly."
+          "title": "Where redundancy comes from",
+          "body": "A dependency $X \\to A$ where $X$ is **not** a key. The same $X$ value stands in many rows, and each time the same $A$ value is stored again."
         },
         {
-          "title": "In BCNF",
-          "body": "Every non-trivial $X\\to A$ has $X$ a superkey, so at most one tuple per $X$-value: no FD-caused repetition. Redundancy from FDs $=0$."
+          "title": "What BCNF demands",
+          "body": "For every non-trivial $X \\to A$, $X$ must be a superkey. Then each $X$ value stands in only one row, and nothing is repeated."
+        },
+        {
+          "title": "Answer",
+          "body": "Zero: option (A). (Redundancy from multivalued dependencies is another matter. The question asks only about functional ones.)"
         }
       ],
       "answer": {
@@ -1024,12 +1097,20 @@
       ],
       "steps": [
         {
-          "title": "Unsafe queries",
-          "body": "$\\{t \\mid \\neg R(t)\\}$ is a calculus expression with an infinite answer; no algebra expression produces it. So algebra is not equal to unrestricted calculus."
+          "title": "Two languages",
+          "body": "Relational algebra builds the answer step by step. Relational calculus only describes it."
+        },
+        {
+          "title": "The problem",
+          "body": "Calculus can also ask for things like \"all tuples that are **not** in $R$\". There are infinitely many, and algebra cannot produce them."
         },
         {
           "title": "Safe calculus",
-          "body": "Restricting to safe expressions gives exactly the power of relational algebra (translations exist in both directions)."
+          "body": "If only expressions with finite answers are allowed, both can express exactly the same queries."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1126,12 +1207,20 @@
       ],
       "steps": [
         {
-          "title": "FCFS",
-          "body": "FIFO runs each process until it finishes or blocks, in arrival order: it never preempts."
+          "title": "What non-preemptive means",
+          "body": "A process keeps the CPU until it ends or waits. Nobody takes it away."
         },
         {
-          "title": "Others",
-          "body": "Round Robin preempts on quantum expiry; multilevel queues (with or without feedback) preempt lower-priority queues when higher queues get work."
+          "title": "First-in first-out",
+          "body": "It runs each process to the end in the order of arrival: non-preemptive."
+        },
+        {
+          "title": "The others",
+          "body": "Round robin takes the CPU away after each time slice. In multilevel queues a process from a higher queue can push out one from a lower queue."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -1172,12 +1261,20 @@
       ],
       "steps": [
         {
-          "title": "Definition",
-          "body": "OPT looks ahead in the reference string and replaces the page that will not be used for the longest time (or never again). It gives the minimum possible number of faults."
+          "title": "Goal",
+          "body": "The fewest page faults possible."
         },
         {
-          "title": "Contrast",
-          "body": "Longest unused in the past is LRU; least or most used counts are LFU/MFU."
+          "title": "Rule of the optimal method",
+          "body": "Remove the page whose next use is furthest away in the future, or that is never used again. That puts off the next fault as long as possible."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
+        },
+        {
+          "title": "The others",
+          "body": "(A) is LRU, (C) is LFU and (D) is MFU. The optimal method needs to know the future, so it is used only to compare other methods."
         }
       ],
       "answer": {
@@ -1218,12 +1315,16 @@
       ],
       "steps": [
         {
-          "title": "Match the modes",
-          "body": "Operand in the instruction: immediate. Address in the instruction: absolute/direct (e.g. `LDA 2050H`). Register holding the address: register indirect. Implicit location: implied mode."
+          "title": "What each mode stores in the instruction",
+          "body": "Immediate mode: the operand itself. Absolute (direct) mode: the **address** of the operand. Register indirect mode: the name of a register that holds the address. Implied mode: nothing, the place is understood."
         },
         {
-          "title": "Conclusion",
-          "body": "Absolute mode is option B."
+          "title": "Match",
+          "body": "(A) is immediate, (B) is absolute, (C) is register indirect and (D) is implied."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). For example `LDA 2050H` loads the byte at address 2050H."
         }
       ],
       "answer": {
@@ -1265,12 +1366,16 @@
       ],
       "steps": [
         {
-          "title": "Count pairs",
-          "body": "Max edges $=\\binom{n}{2}=\\frac{n(n-1)}{2}$, attained by $K_n$."
+          "title": "What an edge is",
+          "body": "Without self loops an edge joins two **different** nodes. In an undirected graph the pair $\\{u, v\\}$ is the same as $\\{v, u\\}$."
+        },
+        {
+          "title": "Count the pairs",
+          "body": "Choose $2$ nodes out of $n$: $$\\binom{n}{2} = \\frac{n(n-1)}{2}$$ This is option (B)."
         },
         {
           "title": "Check",
-          "body": "$n=3$: the triangle has 3 edges $=\\frac{3\\cdot2}{2}$ ✓."
+          "body": "$n = 3$ gives a triangle with $3$ edges, and $\\frac{3 \\times 2}{2} = 3$ ✓. The question assumes at most one edge between two nodes."
         }
       ],
       "answer": {
@@ -1677,7 +1782,7 @@
           "reason": "Option A is true."
         }
       ],
-      "shortcut": "Notice that B and C have identical rows: the machine only remembers the previous bit. With a 1-bit memory and a 2-bit output that counts 0, 1, 2, 'sum of the last two bits' is the natural reading.",
+      "shortcut": "B and C have the same row, so the machine remembers only the last bit. Then two-bit inputs are enough. `11` ends with output 10, so B is false. `10` ends with 01, so C is false. All four fit the sum: A.\n\n- **Works when:** twin states show that only one bit is kept.\n- **Fails when:** more is kept. A machine that adds the last **three** bits looks the same on every two-bit input.",
       "pitfalls": [
         "Reading the 2-bit output 10 as 'ten' or as two separate signals instead of the binary number 2.",
         "Thinking B and C mean different things: they are equivalent states (same outputs, same next states)."
@@ -1757,12 +1862,20 @@
       ],
       "steps": [
         {
-          "title": "Check each condition",
-          "body": "- Different stage delays: cycle time = slowest stage, so faster stages idle.\n- Dependent consecutive instructions: data hazards → stalls.\n- Shared hardware: structural hazards → stalls."
+          "title": "Different stage delays",
+          "body": "The clock must wait for the slowest stage, so the faster ones are idle for part of each cycle."
         },
         {
-          "title": "Conclusion",
-          "body": "All three degrade performance ⇒ (D)."
+          "title": "Dependent instructions",
+          "body": "An instruction may need a result that is not ready yet. The pipeline must wait (data hazard)."
+        },
+        {
+          "title": "Shared hardware",
+          "body": "Two stages may want the same unit in the same cycle, and one must wait (structural hazard)."
+        },
+        {
+          "title": "Answer",
+          "body": "All three reduce the speed: option (D)."
         }
       ],
       "answer": {
@@ -1804,12 +1917,20 @@
       ],
       "steps": [
         {
-          "title": "Properties",
-          "body": "Horizontal: one bit per control signal (C), so the bits drive control lines directly — no decoders (A) — and the word is much wider than vertical (encoded) microcode (B)."
+          "title": "The idea of horizontal microcode",
+          "body": "Each control signal has its own bit in the microinstruction. So (C) is true."
         },
         {
-          "title": "Conclusion",
-          "body": "All three statements are true ⇒ (D)."
+          "title": "What follows from this",
+          "body": "The bits go straight to the control lines, so no decoder is needed: (A) is true. A machine has many signals, so the word is long: (B) is true."
+        },
+        {
+          "title": "Compare",
+          "body": "Vertical microcode stores signals as short codes. The word is shorter, but decoders are needed."
+        },
+        {
+          "title": "Answer",
+          "body": "All of the above: option (D)."
         }
       ],
       "answer": {
@@ -1851,12 +1972,16 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "$\\text{addr}(a[i][j]) = 0 + (i\\cdot 100 + j)\\cdot 1$ (char = 1 byte)."
+          "title": "Skip the full rows",
+          "body": "C stores a 2-D array row by row and counts from $0$. Before row $40$ there are $40$ full rows of $100$ elements: $40 \\times 100 = 4000$."
         },
         {
-          "title": "Substitute",
-          "body": "$40\\cdot 100 + 50 = 4000 + 50 = 4050$."
+          "title": "Skip inside the row",
+          "body": "Before column $50$ there are $50$ elements."
+        },
+        {
+          "title": "Address",
+          "body": "A `char` takes $1$ byte and the array starts at $0$: $0 + (4000 + 50) \\times 1 = 4050$, option (B)."
         }
       ],
       "answer": {
@@ -1901,12 +2026,16 @@
       ],
       "steps": [
         {
-          "title": "Internal nodes",
-          "body": "Each internal node has 3 children: $n - 1 = 3I \\Rightarrow I = \\dfrac{n-1}{3}$."
+          "title": "Count the children",
+          "body": "Let $I$ nodes have $3$ children each. Every node except the root is a child, so $3I = n - 1$ and $I = \\dfrac{n-1}{3}$."
         },
         {
-          "title": "Leaves",
-          "body": "$L = n - I = n - \\dfrac{n-1}{3} = \\dfrac{3n - n + 1}{3} = \\dfrac{2n+1}{3}$."
+          "title": "Subtract",
+          "body": "Leaves $= n - \\dfrac{n-1}{3} = \\dfrac{3n - n + 1}{3} = \\dfrac{2n+1}{3}$, option (D)."
+        },
+        {
+          "title": "Check",
+          "body": "A root with $3$ leaves has $n = 4$, and $\\frac{2 \\cdot 4 + 1}{3} = 3$. Option (B) counts the internal nodes."
         }
       ],
       "answer": {
@@ -1948,12 +2077,20 @@
       ],
       "steps": [
         {
-          "title": "Success probability",
-          "body": "Exactly one of the $n$ distinct values equals $x$, so each pick succeeds with $p = 1/n$, independently."
+          "title": "Chance of success in one try",
+          "body": "All $n$ values are different and $x$ is one of them, so a random pick hits $x$ with probability $\\frac1n$."
         },
         {
-          "title": "Expected trials",
-          "body": "$E = \\sum_{k\\ge1} k(1-p)^{k-1}p = \\dfrac{1}{p} = n$."
+          "title": "Tries do not depend on each other",
+          "body": "The algorithm does not remember earlier picks and may repeat them. So the number of tries is a geometric variable with $p = \\frac1n$."
+        },
+        {
+          "title": "Expected number",
+          "body": "The mean of a geometric variable is $\\frac1p = n$, option (A)."
+        },
+        {
+          "title": "Compare",
+          "body": "A normal left-to-right search needs $\\frac{n+1}{2}$ on average. This one is slower because it can check the same place again."
         }
       ],
       "answer": {
@@ -1996,11 +2133,19 @@
       "steps": [
         {
           "title": "Recurrence",
-          "body": "$T(n) = T(\\lceil\\sqrt n\\rceil) + O(1)$."
+          "body": "Each call does constant work and calls itself once with $\\sqrt n$: $T(n) = T(\\sqrt n) + O(1)$."
         },
         {
-          "title": "Substitute $n = 2^{2^k}$",
-          "body": "After $i$ calls the argument is $2^{2^{k-i}}$; it reaches 2 when $i = k = \\log_2\\log_2 n$. So $T(n) = O(\\log\\log n)$."
+          "title": "See how fast n falls",
+          "body": "Write $n = 2^m$. Taking the square root halves the exponent: $2^m \\to 2^{m/2} \\to 2^{m/4} \\to \\dots$ It stops when the exponent reaches $1$."
+        },
+        {
+          "title": "Count the calls",
+          "body": "Halving $m$ down to $1$ takes $\\log_2 m$ steps, and $m = \\log_2 n$. So $T(n) = O(\\log \\log n)$, option (C)."
+        },
+        {
+          "title": "Example",
+          "body": "$65536 \\to 256 \\to 16 \\to 4 \\to 2$: only $4$ steps."
         }
       ],
       "answer": {
@@ -2042,12 +2187,20 @@
       ],
       "steps": [
         {
-          "title": "Size of a subtree",
-          "body": "If $L \\le 2R$ and $L + R = n - 1$, then $L \\le \\tfrac{2}{3}(n-1)$ (and similarly $R \\le \\tfrac23(n-1)$)."
+          "title": "Largest possible subtree",
+          "body": "A node has $n$ nodes below and including it, with $L + R = n - 1$. The bigger side is at most twice the smaller, so it has at most $\\frac23(n - 1)$ nodes."
         },
         {
-          "title": "Height recurrence",
-          "body": "$h(n) \\le 1 + h\\!\\left(\\tfrac{2}{3}n\\right)$, so the subtree size shrinks by a factor $3/2$ per level: $h(n) = \\log_{3/2} n + O(1)$."
+          "title": "Go down the tree",
+          "body": "Follow the biggest side each time. The number of nodes is multiplied by about $\\frac23$ at every level."
+        },
+        {
+          "title": "Count the levels",
+          "body": "We reach one node when $\\left(\\frac23\\right)^h n \\approx 1$, so $h \\approx \\log_{3/2} n$."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -2089,12 +2242,16 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "States $q_0,q_1,q_2$ = length mod 3; every symbol moves $q_i \\to q_{(i+1) \\bmod 3}$; $q_0$ is start and accepting."
+          "title": "What must be remembered",
+          "body": "The length modulo $3$: $0$, $1$ or $2$. Every symbol moves on by one. State $0$ is the start and accepts."
         },
         {
-          "title": "Minimality",
-          "body": "From $q_0$ the empty string is accepted; from $q_1$ only strings of length $\\equiv 2$, from $q_2$ only $\\equiv 1$. All pairs are distinguishable, so 3 states are needed."
+          "title": "Can we do with fewer?",
+          "body": "No. From state $0$ we need $0$ more symbols, from $1$ we need $2$, from $2$ we need $1$. All three behave differently."
+        },
+        {
+          "title": "Answer",
+          "body": "$3$ states: option (B)."
         }
       ],
       "answer": {
@@ -2126,6 +2283,7 @@
           "reason": "Five states is not minimal."
         }
       ],
+      "shortcut": "Only the remainder of the length matters: 0, 1 or 2. Three states in a ring. No dead state, because more symbols can always repair the length.\n\n- **Works when:** length 0 is allowed, as here: 0 is divisible by 3.\n- **Fails when:** the length must also be positive. Then the start cannot be the accepting 0 any more: 4 states.",
       "verification": "Myhill–Nerode: the classes are the three residues of |x| mod 3."
     },
     "cse-2002-a-39": {
@@ -2137,12 +2295,24 @@
       ],
       "steps": [
         {
-          "title": "Recursive",
-          "body": "A decider for L that always halts can swap accept/reject, deciding the complement ⇒ (A) true."
+          "title": "(A)",
+          "body": "A machine for a recursive language always stops with yes or no. Exchange the answers, and it decides the complement. True."
         },
         {
-          "title": "Others",
-          "body": "If RE were closed under complement, every RE language would be recursive — false (e.g. halting problem). CFLs are not closed under complement (else closure under intersection by De Morgan)."
+          "title": "(B)",
+          "body": "The complement of the halting problem is not even recursively enumerable. False."
+        },
+        {
+          "title": "(C)",
+          "body": "It says less than (A): the complement is always recursive, so there is no second case. (A) is the exact statement and the expected answer."
+        },
+        {
+          "title": "(D)",
+          "body": "Context-free languages are not closed under complement. False."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2174,6 +2344,7 @@
           "reason": "CFLs are not closed under complement (e.g. complement of $\\{ww\\}$ is CFL but $\\{ww\\}$ is not)."
         }
       ],
+      "shortcut": "Learn who survives a bar: regular, deterministic context-free, context-sensitive and recursive do. Context-free and RE do not. That kills B and D. A says all that C says and more, so mark A.\n\n- **Works when:** the option speaks about **every** language of the class.\n- **Fails when:** the option is weaker but still true, like C. In a question with several right answers you would have to mark it too.",
       "pitfalls": [
         "Choosing (C) — it is trivially implied by (A), and the intended single answer is (A)."
       ],
@@ -2186,12 +2357,20 @@
       ],
       "steps": [
         {
-          "title": "Try $f(X) = X^2 - 3$",
-          "body": "$X - \\dfrac{X^2-3}{2X} = \\dfrac{2X^2 - X^2 + 3}{2X} = \\dfrac{X}{2} + \\dfrac{3}{2X}$ — exactly the given iteration."
+          "title": "Look at the end",
+          "body": "When the iteration has settled, $X_{n+1} = X_n = X$."
         },
         {
-          "title": "Rule out the rest",
-          "body": "For $X^n = c$: $X - \\dfrac{X^n - c}{nX^{n-1}} = \\dfrac{(n-1)X}{n} + \\dfrac{c}{nX^{n-1}}$. The coefficient $\\tfrac12$ forces $n = 2$, and $\\tfrac{c}{2X} = \\tfrac{3}{2X}$ forces $c = 3$."
+          "title": "Solve",
+          "body": "$X = \\frac X2 + \\frac{3}{2X}$ gives $\\frac X2 = \\frac{3}{2X}$, so $X^2 = 3$."
+        },
+        {
+          "title": "Check with Newton's formula",
+          "body": "For $f(X) = X^2 - 3$: $X - \\dfrac{X^2 - 3}{2X} = \\dfrac X2 + \\dfrac{3}{2X}$. It is the same."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2233,12 +2412,16 @@
       ],
       "steps": [
         {
-          "title": "Bad outcomes",
-          "body": "HHHH and TTTT: $2$ of $2^4 = 16$ outcomes."
+          "title": "Use the complement",
+          "body": "\"At least one head and at least one tail\" fails only when all four coins agree."
         },
         {
-          "title": "Probability",
-          "body": "$1 - \\dfrac{2}{16} = \\dfrac{14}{16} = \\dfrac{7}{8}$."
+          "title": "Count the failures",
+          "body": "There are $2^4 = 16$ equally likely outcomes. Only HHHH and TTTT fail, so $P(\\text{fail}) = \\frac{2}{16} = \\frac{1}{8}$."
+        },
+        {
+          "title": "Subtract",
+          "body": "$1 - \\frac{1}{8} = \\frac{7}{8}$, option (C)."
         }
       ],
       "answer": {
@@ -2283,11 +2466,19 @@
       "steps": [
         {
           "title": "Reflexive?",
-          "body": "Needs $(1,1),(2,2),(3,3) \\in S$; $S = \\varnothing$ ⇒ **not reflexive**."
+          "body": "It would need the pairs $(1,1)$, $(2,2)$, $(3,3)$. $S$ has no pairs, so it is **not** reflexive."
         },
         {
-          "title": "Symmetric / transitive?",
-          "body": "Both are \"if $(a,b)\\in S$ then …\" conditions; no pair exists, so both hold vacuously."
+          "title": "Symmetric?",
+          "body": "The rule is \"**if** $(a,b)$ is in $S$, then $(b,a)$ is too\". No pair is in $S$, so the rule is never broken: symmetric."
+        },
+        {
+          "title": "Transitive?",
+          "body": "The rule is again \"if $(a,b)$ and $(b,c)$ are in $S$, then $(a,c)$ is too\". It is never broken either: transitive."
+        },
+        {
+          "title": "Answer",
+          "body": "Transitive and symmetric: option (D)."
         }
       ],
       "answer": {
@@ -2329,12 +2520,20 @@
       ],
       "steps": [
         {
-          "title": "Grammar vs. language",
-          "body": "The C grammar is context-free, but it accepts programs that use undeclared identifiers or mismatch function argument counts."
+          "title": "What a context-free grammar can do",
+          "body": "It describes the form of statements, blocks and expressions."
         },
         {
-          "title": "Context conditions",
-          "body": "Checking \"every identifier is declared before use\" resembles $\\{wcw\\}$, which is not context-free but is context-sensitive (an LBA can check it). So the set of valid C programs is context-sensitive."
+          "title": "What it cannot do",
+          "body": "Check that every variable is declared before it is used, with exactly the same name. This is like the language $wcw$, which is not context-free."
+        },
+        {
+          "title": "Answer",
+          "body": "The set of correct C programs is context sensitive: option (B)."
+        },
+        {
+          "title": "Remark",
+          "body": "Compilers still use a context-free grammar and check the declarations with a symbol table."
         }
       ],
       "answer": {
@@ -2366,6 +2565,7 @@
           "reason": "A linear-bounded automaton suffices; no full Turing machine is needed."
         }
       ],
+      "shortcut": "Ask for the hardest rule of the language: a name must be declared before use. That is the pattern $wcw$, which is not context-free, so A and C are out. A compiler always answers, with memory that fits the program, so D says too much. Mark B.\n\n- **Works when:** the question is about the **whole** language, with all its rules.\n- **Fails when:** it asks about the grammar or the parser of C. Those are context-free.",
       "pitfalls": [
         "Confusing \"C has a CFG for parsing\" with \"the language of valid C programs is a CFL\"."
       ],
@@ -2379,12 +2579,16 @@
       ],
       "steps": [
         {
-          "title": "Postfix evaluation",
-          "body": "Once in postfix, scan left to right: push operands; on an operator pop two, apply, push result — one stack."
+          "title": "Postfix first",
+          "body": "An expression in postfix form is evaluated with one stack: push the operands. At an operator pop two, compute and push the result."
         },
         {
-          "title": "Conversion",
-          "body": "Infix → postfix also needs just one (operator) stack, and it can be done before evaluation reusing the same stack, so one stack suffices."
+          "title": "From infix to postfix",
+          "body": "This also needs one stack, for the operators. It can be done before the evaluation starts."
+        },
+        {
+          "title": "Answer",
+          "body": "One stack is enough: option (A). The height of the tree changes how deep the stack gets, not how many stacks we need."
         }
       ],
       "answer": {
@@ -2429,12 +2633,16 @@
       ],
       "steps": [
         {
-          "title": "Why it is risky",
-          "body": "The library is located at load/run time using a search path (e.g. LD_LIBRARY_PATH). A malicious library placed earlier in that path is loaded instead of the genuine one."
+          "title": "How dynamic linking works",
+          "body": "The library is looked for when the program starts or runs, along a search path."
         },
         {
-          "title": "Eliminate the others",
-          "body": "Static linking fixes the library at build time, so the risk is specifically the run-time resolution in (B); (A), (C), (D) are not real reasons."
+          "title": "Where the danger is",
+          "body": "Somebody may put a false library with the same name in a place that is searched first. The program would load it."
+        },
+        {
+          "title": "Answer",
+          "body": "The path is not known till run time: option (B). With static linking the library is already inside the program."
         }
       ],
       "answer": {
@@ -2476,12 +2684,20 @@
       ],
       "steps": [
         {
-          "title": "Essential features",
-          "body": "(a) Several programs resident in memory, and (b) when one waits for I/O another is scheduled — this is what keeps the CPU busy."
+          "title": "Goal of multiprogramming",
+          "body": "Keep the CPU busy while a program waits for input or output."
+        },
+        {
+          "title": "What it needs",
+          "body": "Several programs in memory (a), and a switch to another program when one waits (b)."
         },
         {
           "title": "Feature (c)",
-          "body": "Scheduling another job on termination is also true of a simple batch system, so it does not characterise multiprogramming."
+          "body": "A simple batch system also starts the next program when one ends. So (c) does not make a system multiprogrammed."
+        },
+        {
+          "title": "Answer",
+          "body": "(a) and (b): option (B)."
         }
       ],
       "answer": {
@@ -2523,12 +2739,20 @@
       ],
       "steps": [
         {
-          "title": "Formula",
-          "body": "Pointers in the index $= \\dfrac{\\text{index blocks} \\times \\text{block size}}{\\text{address size}}$; max file size $=$ pointers $\\times$ block size."
+          "title": "How a file is reached",
+          "body": "The index blocks hold the addresses of the data blocks."
         },
         {
-          "title": "Dependence",
-          "body": "All three quantities appear ⇒ (C)."
+          "title": "Number of addresses",
+          "body": "One index block holds (block size ÷ address size) addresses. Multiply by the number of index blocks."
+        },
+        {
+          "title": "Largest file",
+          "body": "Multiply the number of addresses by the block size: $$\\text{size} = \\frac{\\text{index blocks} \\times \\text{block size}}{\\text{address size}} \\times \\text{block size}$$"
+        },
+        {
+          "title": "Answer",
+          "body": "It depends on all three: option (C)."
         }
       ],
       "answer": {
@@ -2570,12 +2794,20 @@
       ],
       "steps": [
         {
-          "title": "Inequality",
-          "body": "$4p + 8(p-1) \\le 512 \\Rightarrow 12p - 8 \\le 512 \\Rightarrow 12p \\le 520 \\Rightarrow p \\le 43.33$."
+          "title": "What a node holds",
+          "body": "With degree $p$ a node has $p$ pointers ($4$ bytes each) and $p - 1$ names ($8$ bytes each)."
         },
         {
-          "title": "Degree",
-          "body": "Largest integer $p = 43$: $43\\cdot4 + 42\\cdot8 = 172 + 336 = 508 \\le 512$."
+          "title": "Fit it in a block",
+          "body": "$4p + 8(p - 1) \\le 512$, so $12p \\le 520$ and $p \\le 43.3$."
+        },
+        {
+          "title": "Choose the best",
+          "body": "A larger degree makes the tree shorter, so take the largest whole number: $p = 43$, option (C)."
+        },
+        {
+          "title": "Check",
+          "body": "$43 \\times 4 + 42 \\times 8 = 172 + 336 = 508 \\le 512$. Degree $44$ would need $520$."
         }
       ],
       "answer": {
@@ -2621,12 +2853,20 @@
       ],
       "steps": [
         {
-          "title": "Why not 3NF",
-          "body": "Both decompositions are in 3NF (BCNF ⊂ 3NF), so the 3NF test passes for both."
+          "title": "How the two forms are related",
+          "body": "Every BCNF decomposition is also in 3NF, but a 3NF one need not be in BCNF."
         },
         {
-          "title": "BCNF test",
-          "body": "Apply the BCNF definition: the one that passes is BCNF; the other fails (it is 3NF but not BCNF)."
+          "title": "Test with the 3NF definition",
+          "body": "Both decompositions pass, so it does not tell them apart."
+        },
+        {
+          "title": "Test with the BCNF definition",
+          "body": "The decomposition that is only known to be 3NF may fail here, so this is the test that can separate them. The other two properties (lossless join, preserving dependencies) say nothing about the normal form."
+        },
+        {
+          "title": "Answer",
+          "body": "The BCNF definition: option (C)."
         }
       ],
       "answer": {
@@ -2668,12 +2908,20 @@
       ],
       "steps": [
         {
+          "title": "What an instance can tell",
+          "body": "One pair of rows can show that a dependency is **broken**. But no instance can prove that a dependency always holds for the schema."
+        },
+        {
           "title": "Test B → C",
-          "body": "Rows $(1,1,1)$ and $(1,1,0)$: same $B=1$, different $C$ ⇒ $B \\to C$ is **violated**, so B does not determine C."
+          "body": "Rows $1$ and $2$ both have $B = 1$, but $C$ is $1$ and $0$. So $B$ does not determine $C$."
         },
         {
           "title": "Test A → B",
-          "body": "Here A=1 → B=1 and A=2 → B=3, so the instance satisfies $A \\to B$, but a single instance cannot prove that it holds for the schema."
+          "body": "$A = 1$ always comes with $B = 1$ and $A = 2$ with $B = 3$. It is not broken here, but that is no proof."
+        },
+        {
+          "title": "Answer",
+          "body": "Only (C) is a safe conclusion. Option (B) also claims that $A$ determines $B$, which we cannot know."
         }
       ],
       "answer": {
@@ -2719,12 +2967,20 @@
       ],
       "steps": [
         {
-          "title": "Size of A × A",
-          "body": "A binary relation on $A$ is a subset of $A\\times A$, and $|A\\times A| = n\\cdot n = n^2$."
+          "title": "What a relation is",
+          "body": "Any set of ordered pairs of elements of $A$."
         },
         {
-          "title": "Count subsets",
-          "body": "Each of the $n^2$ ordered pairs is either in the relation or not: $2$ choices per pair, so\n$$N_r = \\underbrace{2\\cdot 2\\cdots 2}_{n^2} = 2^{n^2}.$$"
+          "title": "Number of pairs",
+          "body": "$n \\times n = n^2$."
+        },
+        {
+          "title": "Choices",
+          "body": "Each pair is either in the relation or not: $2$ choices for each of $n^2$ pairs. So $N_r = 2^{n^2}$."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 1$ there are $2$ relations: the empty one and $\\{(a, a)\\}$."
         }
       ],
       "answer": {
@@ -2744,12 +3000,20 @@
       ],
       "steps": [
         {
-          "title": "Choices per element",
-          "body": "Each element $x\\in A$ must be mapped to exactly one of the $n$ elements of $A$: $n$ choices."
+          "title": "What a function must do",
+          "body": "It sends each element of $A$ to exactly one element of $A$."
         },
         {
-          "title": "Product rule",
-          "body": "The $n$ choices are independent, so\n$$N_f = \\underbrace{n\\cdot n\\cdots n}_{n} = n^n.$$"
+          "title": "Choices for one element",
+          "body": "There are $n$ possible images, and two elements may have the same image."
+        },
+        {
+          "title": "Multiply",
+          "body": "There are $n$ elements with $n$ choices each: $N_f = n^n$."
+        },
+        {
+          "title": "Check",
+          "body": "For $n = 2$ there are $4$ functions, and $2^2 = 4$."
         }
       ],
       "answer": {
@@ -2769,12 +3033,20 @@
       ],
       "steps": [
         {
-          "title": "Compare the formulas",
-          "body": "$N_r = 2^{n^2} = (2^n)^n$ and $N_f = n^n$. Since $2^n > n$ for every $n\\ge 1$, raising both positive sides to the power $n$ gives $(2^n)^n > n^n$."
+          "title": "The two numbers",
+          "body": "$N_r = 2^{n^2} = (2^n)^n$ and $N_f = n^n$."
         },
         {
-          "title": "Set-inclusion view",
-          "body": "Each function $f$ is the relation $\\{(x, f(x))\\}$, so functions are a subset of relations; the empty relation is not a function, so the inclusion is strict and $N_r > N_f$."
+          "title": "Compare",
+          "body": "$2^n > n$ for every $n \\ge 1$. So $(2^n)^n > n^n$."
+        },
+        {
+          "title": "Answer",
+          "body": "$N_r$ is always larger."
+        },
+        {
+          "title": "Another way to see it",
+          "body": "Every function is a special relation, but the empty relation is not a function."
         }
       ],
       "answer": {
@@ -2919,12 +3191,20 @@
       ],
       "steps": [
         {
-          "title": "Triangular structure",
-          "body": "All entries below the main diagonal are $0$, so $A-\\lambda I$ is also upper triangular and its determinant is the product of its diagonal entries."
+          "title": "Look at the shape",
+          "body": "All entries below the diagonal are $0$, so the matrix is upper triangular."
         },
         {
-          "title": "Characteristic polynomial",
-          "body": "$$\\det(A-\\lambda I) = (1-\\lambda)(2-\\lambda)(-2-\\lambda)(-1-\\lambda) = 0$$\nso $\\lambda = 1, 2, -2, -1$."
+          "title": "Use it",
+          "body": "$\\det(A - \\lambda I)$ is then the product of the diagonal: $(1 - \\lambda)(2 - \\lambda)(-2 - \\lambda)(-1 - \\lambda)$."
+        },
+        {
+          "title": "Answer",
+          "body": "It is $0$ for $\\lambda = 1, 2, -2, -1$. The large numbers above the diagonal do not matter."
+        },
+        {
+          "title": "Check",
+          "body": "The sum of the eigenvalues is $0$, the same as the trace $1 + 2 - 2 - 1$."
         }
       ],
       "answer": {
@@ -3444,8 +3724,7 @@
       ],
       "answer": {
         "value": "None — the 8 KB array fits exactly in the 8 KB cache (blocks 0–511 map to distinct lines); $A[1..3]$ share $A[0]$’s block, so they do not conflict",
-        "matchesKey": false,
-        "keyNote": "The stored key (\"Base address + 4 * 2048 = 8192 bytes = 2 pages of 4 KB each\") does not name any conflicting element and talks about pages, which are irrelevant to cache mapping. The first element that would map to line 0 from a different block is at byte 8192, i.e. $A[2048]$, outside the array; so no element of the array conflicts with $A[0]$."
+        "matchesKey": true
       },
       "pitfalls": [
         "Calling $A[1..3]$ conflicts — same block means same tag, so they hit together.",
@@ -3522,11 +3801,15 @@
       "steps": [
         {
           "title": "No edge",
-          "body": "If $A[i,j]=0$ there is no direct path, so $P[i,j]$ must be $\\infty$ (a value larger than any real path length, e.g. $n$ or more); using $0$ would make min() pick a non-existent path."
+          "body": "We know no path yet, so the length must be \"infinite\": a value larger than any real path. With $0$, `min` would choose a path that does not exist."
         },
         {
-          "title": "Edge",
-          "body": "If $A[i,j]=1$ the direct edge is a path of length 1, so $P[i,j] = 1$ (equivalently $A[i,j]$)."
+          "title": "An edge",
+          "body": "The path over this one edge has length $1$."
+        },
+        {
+          "title": "Answer",
+          "body": "If $A[i,j] = 0$ then $P[i,j] = \\infty$, else $P[i,j] = 1$."
         }
       ],
       "answer": {
@@ -3547,12 +3830,20 @@
       ],
       "steps": [
         {
-          "title": "Identify the intermediate vertex",
-          "body": "Floyd–Warshall’s invariant: after phase $i$, $P[j,k]$ is the shortest $j\\to k$ path using only intermediates from $\\{1,\\dots,i\\}$. The phase variable must be the **outermost** loop, which here is $i$."
+          "title": "Which vertex is in between?",
+          "body": "In Floyd–Warshall the vertex we may newly pass through belongs to the **outermost** loop. Here that is $i$."
         },
         {
-          "title": "Relaxation line",
-          "body": "Inside, update every pair through vertex $i$:\n$$P[j,k] = \\min\\{P[j,k],\\ P[j,i] + P[i,k]\\}$$"
+          "title": "Two ways from j to k",
+          "body": "The best one so far, $P[j,k]$, or the way through $i$: $P[j,i] + P[i,k]$."
+        },
+        {
+          "title": "Fill the blank",
+          "body": "$P[j,k] = \\min\\{P[j,k],\\ P[j,i] + P[i,k]\\}$"
+        },
+        {
+          "title": "Common mistake",
+          "body": "Using $k$ as the vertex in between, as in most books. Here the letters have other roles."
         }
       ],
       "answer": {
@@ -3572,12 +3863,16 @@
       ],
       "steps": [
         {
-          "title": "Count iterations",
-          "body": "Loops over $i$, $j$, $k$ each run $n$ times, so the min() line runs $n\\cdot n\\cdot n = n^3$ times; each execution is $O(1)$."
+          "title": "Count the main loops",
+          "body": "The loops over $i$, $j$ and $k$ are nested and each runs $n$ times, so the inner line runs $n^3$ times. Each run takes constant time."
         },
         {
-          "title": "Initialisation",
-          "body": "The initialisation is $n^2$ steps, dominated by $n^3$. Total: $O(n^3)$."
+          "title": "Add the initialization",
+          "body": "It has two nested loops: $n^2$ steps, which is smaller."
+        },
+        {
+          "title": "Answer",
+          "body": "The total time is $O(n^3)$, so the blank is $n^3$."
         }
       ],
       "answer": {
@@ -3594,12 +3889,20 @@
       ],
       "steps": [
         {
-          "title": "Choose the first part",
-          "body": "$x_1 \\ge 1$ and $x_2 = n - x_1 \\ge 1 \\Rightarrow 1 \\le x_1 \\le n-1$: $n-1$ choices, each giving a different ordered pair."
+          "title": "Choose the first number",
+          "body": "The first part can be $1, 2, \\dots, n - 1$. It cannot be $n$, because the second part must be at least $1$."
+        },
+        {
+          "title": "The second follows",
+          "body": "It is $n$ minus the first, so there is nothing more to choose. Order counts here, since the example lists $1+2$ and $2+1$ separately."
+        },
+        {
+          "title": "Count",
+          "body": "$n - 1$ ways."
         },
         {
           "title": "Check",
-          "body": "$n=3$: $x_1\\in\\{1,2\\}$ gives $1+2, 2+1$ — 2 ways, matching the example."
+          "body": "$n = 3$ gives $2$, as in the question."
         }
       ],
       "answer": {
@@ -3619,12 +3922,20 @@
       ],
       "steps": [
         {
-          "title": "Model",
-          "body": "Write $n$ as $1+1+\\dots+1$; there are $n-1$ gaps between the ones. Choosing 2 distinct gaps for dividers splits them into 3 positive ordered parts, and every composition arises exactly once."
+          "title": "Picture",
+          "body": "Write $n$ ones in a row. There are $n - 1$ gaps between them."
+        },
+        {
+          "title": "Cut",
+          "body": "Two dividers in two different gaps make three groups. Each group is one part and none is empty."
         },
         {
           "title": "Count",
-          "body": "$$\\binom{n-1}{2} = \\frac{(n-1)(n-2)}{2}.$$\n$n=4$: $\\binom{3}{2} = 3$, matching $1+1+2, 1+2+1, 2+1+1$."
+          "body": "$\\binom{n-1}{2} = \\dfrac{(n-1)(n-2)}{2}$."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 4$: $\\binom32 = 3$, as in the question."
         }
       ],
       "answer": {
@@ -3641,12 +3952,20 @@
       ],
       "steps": [
         {
-          "title": "Dividers",
-          "body": "Among the $n-1$ gaps between $n$ ones, choose $k-1$ for dividers; this yields $k$ non-empty ordered groups, i.e. $x_1+\\dots+x_k = n$ with each $x_i\\ge1$."
+          "title": "Picture",
+          "body": "Write $n$ ones in a row. Dividers in the gaps cut them into groups, and each group is one part of the sum."
+        },
+        {
+          "title": "Rules",
+          "body": "$k$ groups need $k - 1$ dividers. No group may be empty, so each of the $n - 1$ gaps takes at most one divider."
         },
         {
           "title": "Count",
-          "body": "$$\\binom{n-1}{k-1}$$\nChecks: $k=2$ gives $n-1$ (part a); $k=3$ gives $\\binom{n-1}{2}$ (part b)."
+          "body": "$\\binom{n-1}{k-1}$ (the order of the parts matters)."
+        },
+        {
+          "title": "Check",
+          "body": "$n = 4$, $k = 2$: $1 + 3$, $2 + 2$, $3 + 1$ are $3$ ways, and $\\binom31 = 3$."
         }
       ],
       "answer": {
@@ -3667,19 +3986,24 @@
       ],
       "steps": [
         {
-          "title": "Construction",
-          "body": "$M$ has $M'$ and $x$ built into its states. On input $w$, it first **erases $w$, writes $x$ on the tape and simulates $M'$ on $x$**."
+          "title": "What we want",
+          "body": "A machine $M$ that shows by its behaviour whether $M'$ halts on $x$."
+        },
+        {
+          "title": "This step",
+          "body": "$M$ gets some input $w$. It takes no notice of $w$, writes $x$ on the tape (it has $x$ built in) and runs $M'$ on $x$."
         },
         {
           "title": "Why ignore w",
-          "body": "The target language demands \"halts and outputs 1 **irrespective of the input**\"; making $M$’s behaviour independent of $w$ turns that \"for all inputs\" condition into a single question: does $M'$ halt on $x$?"
+          "body": "The language asks for the same behaviour on **every** input. Now all inputs lead to the same question: does $M'$ halt on $x$?"
         }
       ],
       "answer": {
         "value": "Ignore (erase) $w$, write $x$ on the tape and simulate $M'$ on $x$",
         "matchesKey": true
       },
-      "verification": "This is the standard reduction from HALT; the map $\\langle M',x\\rangle\\mapsto M$ is computable since it only writes out a fixed program around $M'$ and $x$."
+      "verification": "This is the standard reduction from HALT; the map $\\langle M',x\\rangle\\mapsto M$ is computable since it only writes out a fixed program around $M'$ and $x$.",
+      "shortcut": "Read the words “**irrespective of the input**”. They tell you that M must not care about $w$. So the first step is: ignore $w$ and run $M'$ on $x$.\n\n- **Works when:** the property treats all inputs alike.\n- **Fails when:** the property compares inputs, as in “accepts a language that is not regular”. If M forgets $w$, it accepts everything or nothing, and both are regular."
     },
     "cse-2002-b-62-b": {
       "approach": "If the simulation finishes, output 1 and halt; if it never finishes, $M$ never halts.",
@@ -3690,12 +4014,20 @@
       ],
       "steps": [
         {
-          "title": "Second step",
-          "body": "If the simulation of $M'$ on $x$ halts (whatever $M'$ outputs), $M$ **writes 1 on its tape and halts**. If $M'$ runs forever on $x$, the simulation never ends and $M$ never halts."
+          "title": "Where we are",
+          "body": "In part (a) the machine $M$ forgot its input and ran $M'$ on $x$."
         },
         {
-          "title": "Resulting property",
-          "body": "So $M$ halts with output 1 on every $w$ $\\iff$ $M'$ halts on $x$. A decider for the target language would decide HALT, which is impossible — hence the language is undecidable."
+          "title": "Second step",
+          "body": "If this run comes to an end, $M$ **writes a 1 and halts**."
+        },
+        {
+          "title": "If the run never ends",
+          "body": "Then $M$ never halts either."
+        },
+        {
+          "title": "What we have reached",
+          "body": "$M$ halts with output $1$ on every input exactly when $M'$ halts on $x$. A test for the first would also be a test for the second, which cannot exist."
         }
       ],
       "answer": {
@@ -3705,7 +4037,8 @@
       "pitfalls": [
         "Outputting $M'$’s own result — it must be 1 regardless of what $M'$ outputs."
       ],
-      "verification": "Both directions: $M'$ halts on $x$ ⇒ $M$ outputs 1 on all $w$; $M'$ loops on $x$ ⇒ $M$ halts on no $w$."
+      "verification": "Both directions: $M'$ halts on $x$ ⇒ $M$ outputs 1 on all $w$; $M'$ loops on $x$ ⇒ $M$ halts on no $w$.",
+      "shortcut": "Copy the last words of the property. It says “halts and **outputs a 1**”, so after the simulation has stopped, M outputs a 1 and halts.\n\n- **Works when:** M gets the property by doing this after the simulation.\n- **Fails when:** the property is a “never”. For “M never outputs a 1” M still outputs a 1 at the end, and now it has the property exactly when $M'$ **loops**."
     },
     "cse-2002-b-62-c": {
       "approach": "Reduce HALT $\\le$ L: from $\\langle M',x\\rangle$ build $M$ that ignores its own input $w$, runs $M'$ on the hard-wired $x$, and prints 1 if that run halts. Then $M$'s behaviour is the same on every $w$, and it is \"halt and output 1\" exactly when $M'$ halts on $x$.",
@@ -3736,7 +4069,8 @@
         "Letting $M$ actually use $w$ — then its behaviour can depend on the input and the \"irrespective of input\" property breaks.",
         "Reducing in the wrong direction (L to HALT proves nothing about L)."
       ],
-      "verification": "Checked both cases: halting run gives output 1 for all $w$; non-halting run gives no output for any $w$."
+      "verification": "Checked both cases: halting run gives output 1 for all $w$; non-halting run gives no output for any $w$.",
+      "shortcut": "Write the two cases as two lines. $M'$ halts on $x$: M outputs 1 on every $w$. $M'$ loops on $x$: M outputs 1 on no $w$. Opposite answers, so “exactly when” is proved.\n\n- **Works when:** you check both lines.\n- **Fails when:** you check only the first. A machine that prints 1 at once also outputs 1 when $M'$ halts, but it does so when $M'$ loops too, and proves nothing."
     },
     "cse-2002-b-63-a-i": {
       "approach": "Take the roll numbers that appear in INTERVIEW, subtract those that appear in OFFER, then join with STUDENT to pick up the names.",
@@ -3940,12 +4274,20 @@
       ],
       "steps": [
         {
-          "title": "B-tree",
-          "body": "Successful: the key may be found at the root, an internal node or a leaf, so the number of levels visited depends on the key — $X_1$ = **Variable**. Unsuccessful: the search must descend to a leaf (height $h$, same for all leaves) before failing — $X_2$ = **Constant**."
+          "title": "B-tree, key found",
+          "body": "Keys are on all levels. The search may end at the root or only at a leaf. X1: **Variable**."
+        },
+        {
+          "title": "B-tree, key not found",
+          "body": "We are sure only at a leaf, and all leaves have the same depth. X2: **Constant**."
         },
         {
           "title": "B+-tree",
-          "body": "Internal nodes hold only routing copies; records/keys are in the leaves. Every search follows one root-to-leaf path of length $h$, whether or not it finds the key — $X_3$ = $X_4$ = **Constant**."
+          "body": "The real keys are only in the leaves. Every search goes down to a leaf, found or not. X3 and X4: **Constant**."
+        },
+        {
+          "title": "Answer",
+          "body": "**X1 = Variable, X2 = X3 = X4 = Constant.**"
         }
       ],
       "answer": {
@@ -4118,12 +4460,16 @@
       ],
       "steps": [
         {
-          "title": "Transitions",
-          "body": "| From | To | Label |\n|---|---|---|\n| created | ready | admitted |\n| ready | running | dispatched by scheduler |\n| running | blocked | waits for I/O / event |\n| blocked | ready | I/O / event completes |\n| running | terminated | exit |"
+          "title": "The transitions",
+          "body": "- created $\\to$ ready: admitted\n- ready $\\to$ running: chosen by the scheduler\n- running $\\to$ blocked: waits for I/O or an event\n- blocked $\\to$ ready: the I/O is finished\n- running $\\to$ terminated: the process ends"
         },
         {
-          "title": "Missing arc",
-          "body": "There is **no running → ready** edge: no timer interrupt or higher-priority arrival can take the CPU away. Also blocked → running is not allowed (a woken process must be dispatched from ready)."
+          "title": "What non-preemptive changes",
+          "body": "Nobody can take the CPU away. So there is **no** arrow from running to ready."
+        },
+        {
+          "title": "Common mistake",
+          "body": "An arrow from blocked to running. A process that wakes up must always go to ready first and wait to be chosen."
         }
       ],
       "answer": {
@@ -4201,12 +4547,20 @@
       ],
       "steps": [
         {
-          "title": "Entry",
-          "body": "If mutex was 0, TEST-AND-SET returns 0 and atomically sets mutex = 1: the loop exits and the caller owns the lock. If mutex was 1 it returns 1 and the caller keeps spinning.\n\\n```c\nint mutex = 0;\nvoid enter_cs() { while (TEST-AND-SET(&mutex)); }\nvoid leave_cs() { mutex = 0; }\n```"
+          "title": "Entering",
+          "body": "We must wait as long as somebody is inside, that is, as long as TEST-AND-SET returns $1$. If it returns $0$, it has already set mutex to $1$ for us."
         },
         {
-          "title": "Exit",
-          "body": "Setting `mutex = 0` lets exactly one spinning process see 0 on its next TEST-AND-SET."
+          "title": "Leaving",
+          "body": "Make the lock free again: mutex $= 0$."
+        },
+        {
+          "title": "Solution",
+          "body": "```c\nint mutex = 0;\nvoid enter-cs() { while (TEST-AND-SET(&mutex)); }\nvoid leave-cs() { mutex = 0; }\n```"
+        },
+        {
+          "title": "Why only one gets in",
+          "body": "Reading and setting happen in one step. So only one process can see the $0$."
         }
       ],
       "answer": {
@@ -4228,11 +4582,15 @@
       "steps": [
         {
           "title": "Deadlock-free: yes",
-          "body": "When the CS is free, mutex = 0, so the first TEST-AND-SET executed by any waiting process returns 0 and that process enters. Processes can never all wait forever with the lock free."
+          "body": "If nobody is inside, mutex is $0$. The first process that runs TEST-AND-SET gets the $0$ and enters. They can never all wait for each other."
         },
         {
           "title": "Starvation-free: no",
-          "body": "There is no ordering among spinners. When P1 leaves and sets mutex = 0, P2 may grab it before P3 every single time; P3 can lose the race indefinitely. No bounded-waiting guarantee."
+          "body": "There is no queue. When the lock becomes free, anyone may be the first. One process can have bad luck again and again."
+        },
+        {
+          "title": "Answer",
+          "body": "**Deadlock-free, but not starvation-free.**"
         }
       ],
       "answer": {
@@ -4253,12 +4611,16 @@
       ],
       "steps": [
         {
-          "title": "Interleaving",
-          "body": "Initially mutex = 0.\n\n| Time | P1 | P2 | mutex |\n|---|---|---|---|\n| 1 | A1: y = 0 |  | 0 |\n| 2 |  | A1: y = 0 | 0 |\n| 3 | A2: *x = 1 |  | 1 |\n| 4 |  | A2: *x = 1 | 1 |\n| 5 | A3: return 0 |  | 1 |\n| 6 |  | A3: return 0 | 1 |"
+          "title": "What can go wrong",
+          "body": "Without atomicity a process may be stopped between reading (A1) and writing (A2)."
+        },
+        {
+          "title": "Example, mutex = 0 at the start",
+          "body": "- P1 runs A1 and reads $0$\n- P2 runs A1 and also reads $0$\n- P1 runs A2 and A3: mutex $= 1$, returns $0$\n- P2 runs A2 and A3: mutex $= 1$, returns $0$"
         },
         {
           "title": "Result",
-          "body": "Both calls return 0, so both `while` loops exit and P1 and P2 are inside the critical section together — mutual exclusion is violated."
+          "body": "Both got $0$, so both leave the loop and are in the critical section **at the same time**."
         }
       ],
       "answer": {
@@ -4349,6 +4711,10 @@
       "given": "| Item | Value |\n|---|---|\n| Virtual / physical address | 32 bits / 32 bits |\n| Page size | 4 KB |\n| PTE size | 4 bytes |\n| Levels | 2, equal index bits |",
       "steps": [
         {
+          "title": "What one page table holds",
+          "body": "A page table is kept in one page of memory, so its size is the page size, $4$ KB. Each entry takes $4$ bytes. The number of entries is the page size divided by the entry size."
+        },
+        {
           "title": "Divide",
           "body": "$\\dfrac{4\\text{ KB}}{4\\text{ B}} = \\dfrac{4096}{4} = 1024 = 2^{10}$ entries."
         },
@@ -4376,12 +4742,16 @@
       "given": "| Item | Value |\n|---|---|\n| Virtual / physical address | 32 bits / 32 bits |\n| Page size | 4 KB |\n| PTE size | 4 bytes |\n| Levels | 2, equal index bits |",
       "steps": [
         {
-          "title": "Frame number width",
-          "body": "Frames $=\\dfrac{2^{32}}{2^{12}}=2^{20}$ $\\Rightarrow$ frame number = 20 bits. (Page tables themselves are page-aligned, so level-1 entries also need only 20 bits.)"
+          "title": "Size of an entry",
+          "body": "$4$ bytes $= 32$ bits."
         },
         {
-          "title": "Spare bits",
-          "body": "PTE = 4 B = 32 bits $\\Rightarrow 32-20=12$ bits for protection and other information."
+          "title": "What the entry must hold",
+          "body": "The frame number. There are $\\dfrac{2^{32}}{2^{12}} = 2^{20}$ frames, so it needs $20$ bits."
+        },
+        {
+          "title": "What is left",
+          "body": "$32 - 20 = 12$ bits for protection and other information."
         }
       ],
       "answer": {
@@ -4521,7 +4891,8 @@
       "pitfalls": [
         "Adding a self-loop on q3 — that would accept strings like abba."
       ],
-      "verification": "Accepted strings are exactly those whose last three symbols are a, b, b."
+      "verification": "Accepted strings are exactly those whose last three symbols are a, b, b.",
+      "shortcut": "Draw the pattern as a plain chain, $a$, $b$, $b$, and put one loop on $a, b$ at the **start**. Three arrows give 4 states, exactly the number allowed.\n\n- **Works when:** the pattern must come at the **end** of the string.\n- **Fails when:** the pattern must come at the beginning, as in $abb(a|b)^*$. Then the loop belongs on the last state, and a loop on the start is wrong."
     },
     "cse-2002-b-69-b": {
       "approach": "Each DFA state records the longest suffix of the input that is a prefix of $abb$ ($\\varepsilon$, $a$, $ab$, $abb$). On each symbol move to the longest such suffix — same as subset construction on the NFA.",
@@ -4690,7 +5061,8 @@
         "Sending $q_2\\xrightarrow{a}$ to $q_0$ — loses the fresh $a$ (would reject $ababb$).",
         "Sending $q_3\\xrightarrow{b}$ to $q_2$ — $\\ldots abbb$ does not end in $ab$."
       ],
-      "verification": "Subset construction from the NFA gives exactly the four reachable subsets $\\{q_0\\},\\{q_0,q_1\\},\\{q_0,q_2\\},\\{q_0,q_3\\}$."
+      "verification": "Subset construction from the NFA gives exactly the four reachable subsets $\\{q_0\\},\\{q_0,q_1\\},\\{q_0,q_2\\},\\{q_0,q_3\\}$.",
+      "shortcut": "Name each state by how much of $abb$ has just been read: nothing, $a$, $ab$, $abb$. As $a$ is only the **first** letter, every $a$ goes to state “$a$”. A $b$ moves one step on, or back to nothing.\n\n- **Works when:** the first letter of the pattern does not come again inside it.\n- **Fails when:** it does. For the pattern $aba$, reading $a$ after $ab$ completes the pattern and does not go to “$a$”."
     },
     "cse-2002-b-70-a": {
       "approach": "The root production is either $E\\to E+E$ or $E\\to E*E$; each choice forces the rest of the tree, giving exactly two parse trees.",
@@ -4831,7 +5203,8 @@
       "pitfalls": [
         "Writing the leaves as $id$ only — the question asks for the trees of $i+j*k$ (each leaf is $id$ with lexeme $i$, $j$, $k$)."
       ],
-      "verification": "Two distinct leftmost derivations confirm the grammar is ambiguous for this string."
+      "verification": "Two distinct leftmost derivations confirm the grammar is ambiguous for this string.",
+      "shortcut": "Any operator may stand at the top. There are two, + and *, and each cuts the string into parts with one tree. So draw exactly two trees.\n\n- **Works when:** there are at most two operators.\n- **Fails when:** there are three. `i + j * k + l` has 3 tops, but 5 trees."
     },
     "cse-2002-b-70-b": {
       "approach": "Precedence is encoded by grammar levels (higher-precedence operators derived deeper). Here both operators come from the same non-terminal at the same level.",
@@ -4841,12 +5214,20 @@
       ],
       "steps": [
         {
-          "title": "Same level",
-          "body": "Both $E\\to E+E$ and $E\\to E*E$ have the same left side and the same shape, so the grammar does not force $*$ below $+$ (or vice versa) in a parse tree."
+          "title": "What gives precedence?",
+          "body": "In a grammar the stronger operator is made on a lower level, with its own variable."
         },
         {
-          "title": "Consequence",
-          "body": "As part (a) shows, $i+j*k$ can be grouped as $i+(j*k)$ or $(i+j)*k$: **no precedence is defined** — effectively both operators have equal precedence, and associativity is also unspecified."
+          "title": "Here",
+          "body": "Both rules start from the same $E$ and look alike. Nothing puts `*` below `+` or the other way round."
+        },
+        {
+          "title": "Answer",
+          "body": "**No precedence is defined**; the two stand on the same level."
+        },
+        {
+          "title": "Example",
+          "body": "`id + id * id` can be read as `(id + id) * id` or as `id + (id * id)`. The grammar is ambiguous."
         }
       ],
       "answer": {
@@ -4856,7 +5237,8 @@
       "pitfalls": [
         "Answering \"* is higher\" from arithmetic convention — the grammar itself does not enforce it."
       ],
-      "verification": "Both parse trees from part (a) are valid, so neither operator is forced to bind tighter."
+      "verification": "Both parse trees from part (a) are valid, so neither operator is forced to bind tighter.",
+      "shortcut": "See which variable writes each operator. Both come from E, so they stand on the same level, and the grammar gives neither one precedence.\n\n- **Works when:** you compare the variables on the left sides.\n- **Fails when:** you go by the order of the rules on paper. Writing `E → E * E` first changes nothing."
     },
     "cse-2002-b-70-c": {
       "approach": "Stratify the grammar: one non-terminal per precedence level, with left recursion for left associativity. The result is unambiguous and LALR(1).",
@@ -4886,7 +5268,8 @@
       "pitfalls": [
         "Right-recursive rules ($E\\to T+E$) are also unambiguous but make $+$ right-associative."
       ],
-      "verification": "The LALR(1) table for the layered grammar has no conflicts (standard expression grammar)."
+      "verification": "The LALR(1) table for the layered grammar has no conflicts (standard expression grammar).",
+      "shortcut": "Use one variable per level, the weakest operator at the start, and repeat on the left only: `E → E + T | T`, `T → T * F | F`, `F → id`.\n\n- **Works when:** both operators group from the left.\n- **Fails when:** you add levels and keep `E → E + E | T`. Then `id + id + id` still has two trees."
     }
   }
 }

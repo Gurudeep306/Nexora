@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "lengths",
+ "title": "A step of 3 always lands",
+ "hint": "Try a step of 4, then a step of 6.",
+ "set": "steps",
+ "step": 3
+}

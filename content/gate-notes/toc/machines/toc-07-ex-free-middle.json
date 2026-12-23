@@ -1,0 +1,96 @@
+{
+ "kind": "pushdown",
+ "title": "A free block in the middle",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbᵐaⁿ",
+   "tries": [
+    "aabaa",
+    "abba",
+    "aaba"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "m"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "a",
+      "X",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "b",
+      "X",
+      "m",
+      "X"
+     ],
+     [
+      "m",
+      "b",
+      "X",
+      "m",
+      "X"
+     ],
+     [
+      "m",
+      "a",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "a",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "turing",
+  "show": "counters",
+  "title": "Two procedures, two calls",
+  "hint": "The two matches cross, so each needs its own counter.",
+  "machine": {
+    "input": ["a", "b", "c", "d"],
+    "counters": ["parameters of f", "parameters of g"],
+    "start": "A",
+    "accept": ["A", "B", "C", "D"],
+    "rules": {
+      "A": {
+        "a": [
+          "A",
+          [1, 0],
+          "f gets one more parameter."
+        ],
+        "b": [
+          "B",
+          [0, 1],
+          "g gets one more parameter."
+        ],
+        "c": [
+          "C",
+          [-1, 0],
+          "One argument in the call of f."
+        ]
+      },
+      "B": {
+        "b": [
+          "B",
+          [0, 1],
+          "g gets one more parameter."
+        ],
+        "c": [
+          "C",
+          [-1, 0],
+          "One argument in the call of f."
+        ],
+        "d": [
+          "D",
+          [0, -1],
+          "One argument in the call of g."
+        ]
+      },
+      "C": {
+        "c": [
+          "C",
+          [-1, 0],
+          "One argument in the call of f."
+        ],
+        "d": [
+          "D",
+          [0, -1],
+          "One argument in the call of g."
+        ]
+      },
+      "D": {
+        "d": [
+          "D",
+          [0, -1],
+          "One argument in the call of g."
+        ]
+      }
+    }
+  },
+  "tries": ["aabccd", "aabcdd"]
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "overlap",
+ "title": "Few squares survive",
+ "hint": "Only a and b are drawn, and the c’s stay free. Change the second language to “i is even”.",
+ "left": "i=j",
+ "right": "j≤2",
+ "op": "∩"
+}

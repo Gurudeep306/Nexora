@@ -87,7 +87,7 @@ function InkPlayer({ lesson: given, maker, start = 0, number }: PlayerProps) {
       {error && <p className="nm-error" role="alert">{error}</p>}
     </form>
   ) : undefined
-  return <Figure lesson={lesson} start={start} number={number} inputs={inputs} />
+  return <Figure lesson={lesson} start={start} number={number} inputs={inputs} playInView={!start} />
 }
 
 function SolidPlayer({ lesson: given, maker, start = 0, compact }: PlayerProps) {
