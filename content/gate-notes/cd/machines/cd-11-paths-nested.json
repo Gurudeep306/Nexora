@@ -1,0 +1,21 @@
+{
+ "kind": "compiler",
+ "view": "blocks/paths",
+ "title": "One if inside another",
+ "data": {
+  "tries": [
+   {
+    "name": "Nested",
+    "lines": [
+     "if a < b goto 6",
+     "if c < d goto 5",
+     "x = 1",
+     "goto 7",
+     "x = 2",
+     "x = 3",
+     "print x"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/evaluate",
+  "title": "The minus goes first",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "- left",
+          "+ right"
+        ]
+      }
+    ],
+    "tries": [
+      "6 - 2 + 5 - 1"
+    ],
+    "tree": true
+  }
+}

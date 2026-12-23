@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "How often is the type copied?",
+  "data": {
+    "scheme": [
+      "D → T L { L.type = T.type }",
+      "T → int { T.type = int }",
+      "T → float { T.type = float }",
+      "L → L1 , id { L1.type = L.type; add(id.name, L.type) }",
+      "L → id { add(id.name, L.type) }"
+    ],
+    "tries": [
+      "int x, y, z",
+      "float x"
+    ],
+    "show": [
+      "type"
+    ]
+  }
+}

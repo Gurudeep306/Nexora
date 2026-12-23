@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/state",
+  "title": "Two reduces, one rule written first",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two lists",
+        "rules": [
+          "S → Aab | Bac",
+          "A → d",
+          "B → d"
+        ]
+      }
+    ]
+  }
+}

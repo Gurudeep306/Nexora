@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "What does the index belong to?",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "E → E + E | E [ E ] | id"
+        ]
+      }
+    ],
+    "tries": [
+      "id + id [ id ]",
+      "id [ id ] [ id ]"
+    ]
+  }
+}

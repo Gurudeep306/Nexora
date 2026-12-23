@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/fault",
+  "title": "Three lines that look alike",
+  "data": {
+    "tries": [
+      "char *s = \"ab;",
+      "char *s = \"ab;\";",
+      "int *s = \"ab\";"
+    ]
+  }
+}

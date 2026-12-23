@@ -1,0 +1,13 @@
+{
+  "kind": "compiler",
+  "view": "lexer/buffer",
+  "title": "Two halves, filled in turn",
+  "hint": "Compare the number of tests without and with the sentinel.",
+  "data": {
+    "tries": [
+      "x=total+12",
+      "i=i+1"
+    ],
+    "half": 4
+  }
+}

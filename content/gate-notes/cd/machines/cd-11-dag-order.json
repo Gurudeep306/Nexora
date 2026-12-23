@@ -1,0 +1,18 @@
+{
+ "kind": "compiler",
+ "view": "blocks/dag",
+ "title": "Does the order matter?",
+ "data": {
+  "tries": [
+   {
+    "name": "Plus and minus",
+    "lines": [
+     "x = a + b",
+     "y = b + a",
+     "z = a - b",
+     "w = b - a"
+    ]
+   }
+  ]
+ }
+}

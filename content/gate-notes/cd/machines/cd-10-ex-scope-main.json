@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "main has an x of its own",
+  "data": {
+    "focus": "names",
+    "choose": [
+      "scoping"
+    ],
+    "compare": "scoping",
+    "fixed": true,
+    "program": [
+      "int x = 5;",
+      "void show() {",
+      "  print(x);",
+      "}",
+      "void main() {",
+      "  int x = 6;",
+      "  show();",
+      "}"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "compiler",
+  "view": "ll/family",
+  "title": "Which way does the arrow point?",
+  "data": {
+    "claims": [
+      {
+        "name": "LL(1): left factored",
+        "if": [
+          "ll1"
+        ],
+        "then": "factored",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "a S | b",
+            [
+              "S → a S | b"
+            ]
+          ]
+        ],
+        "why": "Two rules with the same first token would share a cell, so an LL(1) grammar is always left factored."
+      },
+      {
+        "name": "Left factored: LL(1)",
+        "if": [
+          "factored"
+        ],
+        "then": "ll1",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "S a | b",
+            [
+              "S → S a | b"
+            ]
+          ]
+        ],
+        "why": "Factoring removes one trouble only. Here left recursion is still there."
+      }
+    ]
+  }
+}

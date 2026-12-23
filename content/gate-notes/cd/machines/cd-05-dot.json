@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/goto",
+  "title": "The dot walks through a rule",
+  "hint": "What stands before the dot is on the stack. What stands after it is still to come.",
+  "data": {"rules": ["S → a b c"], "paths": ["a b c"]}
+}

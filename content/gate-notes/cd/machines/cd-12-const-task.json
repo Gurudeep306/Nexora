@@ -1,0 +1,10 @@
+{
+ "kind": "compiler",
+ "view": "flow/constant",
+ "title": "Your turn: constant or not?",
+ "data": {
+  "graph": ["B1: a = 2; b = 5 -> B2 B3", "B2: b = a + 3; c = 1 -> B4", "B3: a = 2; c = 2 -> B4", "B4: d = a + b"],
+  "block": "B4",
+  "names": ["a", "b", "c", "d"]
+ }
+}

@@ -1,0 +1,107 @@
+{
+  "kind": "compiler",
+  "view": "ll/family",
+  "title": "Is every LL(1) grammar SLR(1)?",
+  "data": {
+    "claims": [
+      {
+        "name": "LL(1): SLR(1)",
+        "if": [
+          "ll1"
+        ],
+        "then": "slr",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "Aa | Bb",
+            [
+              "S → A a A b | B b B a",
+              "A → ε",
+              "B → ε"
+            ]
+          ]
+        ],
+        "why": "LL(1) and SLR(1) overlap. Neither contains the other."
+      },
+      {
+        "name": "LL(1): LALR(1)",
+        "if": [
+          "ll1"
+        ],
+        "then": "lalr",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "Aa | Bb",
+            [
+              "S → A a A b | B b B a",
+              "A → ε",
+              "B → ε"
+            ]
+          ],
+          [
+            "8 rules",
+            [
+              "S → a A | b B",
+              "A → C c | D d",
+              "B → C d | D c",
+              "C → F E",
+              "D → F H",
+              "E → ε",
+              "F → ε",
+              "H → ε"
+            ]
+          ]
+        ],
+        "why": "Many books say yes. This grammar is LL(1) and is not LALR(1)."
+      },
+      {
+        "name": "LL(1): LR(1)",
+        "if": [
+          "ll1"
+        ],
+        "then": "lr1",
+        "grammars": [
+          [
+            "a S b | ε",
+            [
+              "S → a S b | ε"
+            ]
+          ],
+          [
+            "Aa | Bb",
+            [
+              "S → A a A b | B b B a",
+              "A → ε",
+              "B → ε"
+            ]
+          ],
+          [
+            "8 rules",
+            [
+              "S → a A | b B",
+              "A → C c | D d",
+              "B → C d | D c",
+              "C → F E",
+              "D → F H",
+              "E → ε",
+              "F → ε",
+              "H → ε"
+            ]
+          ]
+        ],
+        "why": "This one is a theorem: an LR(1) parser decides later, with more to look at."
+      }
+    ]
+  }
+}

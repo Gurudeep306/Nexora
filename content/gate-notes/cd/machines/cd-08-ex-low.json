@@ -1,0 +1,21 @@
+{
+ "kind": "compiler",
+ "view": "code/place",
+ "title": "Indexes that start at 1",
+ "hint": "Take the first index away before you multiply.",
+ "rest": "last",
+ "data": {
+  "rows": 3,
+  "cols": 4,
+  "bytes": 4,
+  "base": 1000,
+  "low": [
+   1,
+   1
+  ],
+  "at": [
+   2,
+   3
+  ]
+ }
+}

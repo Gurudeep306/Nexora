@@ -1,0 +1,10 @@
+{
+ "kind": "compiler",
+ "view": "flow/sets",
+ "title": "Your turn: what is available?",
+ "data": {
+  "kind": "avail",
+  "graph": ["B1: a = m + n -> B2 B3", "B2: b = m * 2; n = 1 -> B4", "B3: c = m * 2 -> B4", "B4: d = m + n"],
+  "gaps": ["OUT B2", "OUT B3", "IN B4"]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/shed",
+ "title": "Brackets that change nothing",
+ "hint": "Both parse trees end as the same syntax tree.",
+ "data": {
+  "tries": [
+   "a + ( b )",
+   "( a ) + b",
+   "a + b"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/promise",
+  "title": "Six questions before and after",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → A S | b",
+          "A → a | ε"
+        ]
+      }
+    ],
+    "how": "eps"
+  }
+}

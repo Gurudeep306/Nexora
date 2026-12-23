@@ -731,7 +731,8 @@
       "pitfalls": [
         "Note that `<` alone does need lookahead (could be `<=` or `<>`), but `<>` does not."
       ],
-      "verification": "Pascal operators starting with `<` are `<`, `<=`, `<>` — none extends `<>`."
+      "verification": "Pascal operators starting with `<` are `<`, `<=`, `<>` — none extends `<>`.",
+      "shortcut": "Write a longer token: `beginner` and `programs` are names. Nothing longer starts with `<>`. So III only: C.\n\n- **Works when:** the language is Pascal, where `<>` is one operator.\n- **Fails when:** the piece is `<` or `:`. They can grow to `<=` and `:=`, so operators are not safe in general."
     },
     "cse-1995-a-14": {
       "approach": "Separately compiled modules are relocated by the linker, so final absolute addresses of internal symbols are not known at compile time and are not stored.",
@@ -2062,6 +2063,7 @@
           "reason": "33211 is roughly the reverse order (top-down), not bottom-up."
         }
       ],
+      "shortcut": "First and last number. y is the first complete right side: 2. The root is `S → xxW`: 1 is last. B, C and D do not start with 2, so A.\n\n- **Works when:** every action stands at the end of its rule.\n- **Fails when:** two options share both ends. Then peel the input: each z prints 3, and the `xx` in front of it prints 1.",
       "verification": "Count check: one y gives one \"2\"; two W and two S→xxW reductions give two \"3\"s and two \"1\"s, total 5 symbols = 23131.",
       "animation": {
         "kind": "stack",
@@ -2725,7 +2727,8 @@
           "A"
         ],
         "caption": "Postfix pieces (bottom → top)"
-      }
+      },
+      "shortcut": "The `+` in the bracket is done first, after A, B, C, D. So the form starts `A B C D +`, and only (B) does. The rest adds the last two terms first, which gives the same value.\n\n- **Works when:** the options differ in their first operator.\n- **Fails when:** the form from the front is also an option. `A B C D + * F / + D E * +` starts in the same way, and it would be the better answer."
     },
     "cse-1995-a-47": {
       "approach": "Judge each statement on its own, then pick the option listing exactly the true ones.",
@@ -3533,7 +3536,8 @@
         "Forgetting that _ ∈ FOLLOW(VarTail) (via FIRST(ExprTail)), which puts rule 8 under _.",
         "Leaving ) out of FOLLOW(Expr) — it comes from rules 2 and 7."
       ],
-      "verification": "Parsed the input id ( id ) \\$ with the table: Goal→9, Expr→3, Var→6, match id, VarTail→7, … every lookup hit exactly one rule and the input was accepted."
+      "verification": "Parsed the input id ( id ) \\$ with the table: Goal→9, Expr→3, Var→6, match id, VarTail→7, … every lookup hit exactly one rule and the input was accepted.",
+      "shortcut": "Every rule but two shows its token or starts with one variable, so it goes under that FIRST set. Only the two λ-rules need FOLLOW: ExprTail gets `)` and `$`, and VarTail gets `_` as well, because ExprTail stands after Var.\n\n- **Works when:** only the λ-rules can vanish.\n- **Fails when:** a rule vanishes without printing λ, as `X → Y Z` with both empty. It needs FOLLOW too."
     },
     "cse-1995-b-57-a": {
       "approach": "Unary minus binds tighter than *, and the parentheses group b+c first, so the tree is * over a and uminus(+(b, c)).",
@@ -3594,7 +3598,8 @@
       "pitfalls": [
         "Treating the minus as binary subtraction — there is no left operand, so it is a unary operator node with one child."
       ],
-      "verification": "Postorder of the tree is `a b c + uminus *`, which evaluates to $a\\cdot(-(b+c))$."
+      "verification": "Postorder of the tree is `a b c + uminus *`, which evaluates to $a\\cdot(-(b+c))$.",
+      "shortcut": "The `*` is done last, so it is the root, over a and `-(b + c)`. There the minus is last, with one child, the `+` of b and c. Check: a, *, -, b, +, c are 6 tokens without the brackets, so 6 nodes.\n\n- **Works when:** every operator gets as many children as it has operands.\n- **Fails when:** you read the minus as binary. `a - (b + c)` also has a, b, c, but no `*`, and its minus has two children."
     },
     "cse-1995-b-57-b": {
       "approach": "Show that a cycle makes the grammar ambiguous: one parse tree for a string can be extended by inserting the cycle, giving a second tree. Ambiguous grammars are never LL(1).",
@@ -3624,7 +3629,8 @@
       "pitfalls": [
         "Arguing only from left recursion — a cycle such as $A\\to B$, $B\\to A$ is not immediately left recursive, but the ambiguity argument still applies."
       ],
-      "verification": "Example: $S\\to S \\mid a$. The string $a$ has trees $S\\to a$ and $S\\to S\\to a$, and $M[S,a]$ holds both productions."
+      "verification": "Example: $S\\to S \\mid a$. The string $a$ has trees $S\\to a$ and $S\\to S\\to a$, and $M[S,a]$ holds both productions.",
+      "shortcut": "Go through ambiguity. A cycle $A \\Rightarrow^+ A$ can be put into the tree of a string any number of times, so the string has many trees. LL(1) grammars give one tree per string.\n\n- **Works when:** A is used in the derivation of some string.\n- **Fails when:** A is useless. `S → a`, `A → A` has a cycle that no string uses, and S is still unambiguous."
     },
     "cse-1995-b-58-a": {
       "approach": "In Pascal, `with R do` opens the field names of record R as the innermost scope, so they hide the outer variables of the same name inside the with-body. The name after `with` itself is resolved in the enclosing scope.",
@@ -3651,6 +3657,7 @@
         "value": "In `with A do`, A and B denote the fields A.A and A.B of record variable A; in `with B do`, A and B denote the fields B.A and B.B of record variable B; the names after `with` refer to the local record variables.",
         "matchesKey": true
       },
+      "shortcut": "Each `with` is one more box. Inside `with A` the names A and B mean the **fields** of A. Inside `with B` they mean the fields of B. Only the names behind the word `with` are the variables.\n\n- **Works when:** the record has a field with that name.\n- **Fails when:** a name is not a field of the record. Then the search goes one box out, as for V, X and Y.",
       "pitfalls": [
         "Reading `B := V` inside `with A do` as the record variable B — the field A.B hides it."
       ],
@@ -3683,7 +3690,8 @@
       "pitfalls": [
         "Calling every visible mistake a lexical error — the scanner only rejects character sequences that form no token."
       ],
-      "verification": "Matched each lexeme against the Pascal token classes (keywords, identifiers, unsigned numbers, special symbols); all match."
+      "verification": "Matched each lexeme against the Pascal token classes (keywords, identifiers, unsigned numbers, special symbols); all match.",
+      "shortcut": "Look for the three stoppers: strange character, open quote, open comment. There is none, so there is no lexical error.\n\n- **Works when:** a number may be followed directly by a name, so `2.5A` is `2.5` and `A`.\n- **Fails when:** the rule of standard Pascal is used, which wants a blank between them. Then `2.5A` is the one lexical error."
     },
     "cse-1995-b-59": {
       "approach": "Build a nondeterministic poly-time machine for $L^C$: on input x of length n, guess the unique string y of length n in L together with an NP certificate that $y\\in L$, verify it, and accept iff $y\\ne x$.",

@@ -1,0 +1,31 @@
+{
+  "kind": "compiler",
+  "view": "repair/evaluate",
+  "title": "The strongest operator goes first",
+  "hint": "Change the table or the line. The value follows.",
+  "data": {
+    "tables": [
+      {
+        "name": "Strange",
+        "table": [
+          "- right",
+          "+ left",
+          "* left"
+        ]
+      },
+      {
+        "name": "School",
+        "table": [
+          "* / left",
+          "+ - left"
+        ]
+      }
+    ],
+    "tries": [
+      "2 * 9 - 4 - 3",
+      "8 - 3 + 2 * 2",
+      "9 - ( 4 - 3 )"
+    ],
+    "tree": true
+  }
+}

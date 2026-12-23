@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Every use of a rule counts one",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.red = E1.red + T.red + 1 }",
+      "E → T { E.red = T.red + 1 }",
+      "T → T1 * F { T.red = T1.red + F.red + 1 }",
+      "T → F { T.red = F.red + 1 }",
+      "F → id { F.red = 1 }"
+    ],
+    "tries": [
+      "a + b * c"
+    ],
+    "show": [
+      "red"
+    ]
+  }
+}

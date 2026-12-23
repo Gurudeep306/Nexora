@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/count",
+  "title": "Three reductions for one token",
+  "data": {"rules": ["E → E + T | T", "T → T * F | F", "F → n"], "tries": ["n", "n * n"]}
+}

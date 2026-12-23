@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/reason",
+  "title": "Factored, and still not LL(1)",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → a S R | c",
+          "R → b S | ε"
+        ]
+      }
+    ]
+  }
+}
