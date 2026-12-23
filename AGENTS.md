@@ -832,6 +832,9 @@ the model farm.
   `languages/keep/`) brings back up to five missed things a day; **Lesson health** (Admin, `src/learn/health.js`) shows
   staff where students go wrong, as counts, never names, and only from ten students on. Both read `learn_answers`: a
   block that asks something reports it with `useAnswered()` (`learn/ui/pl/packs.tsx`).
+  **A stage's checkpoint** (`languages/checkpoints/<stage>/`, its `README.md` says how to write one) is one program
+  built in four judged steps and *Prove it*, ten questions in two forms and two programs. No answer is typed in on trust:
+  `verify.mjs checkpoint/<stage>` runs every question, step and known mistake in every language.
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),
