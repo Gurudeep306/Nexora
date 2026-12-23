@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "groups/gates",
+ "title": "Four gates to a group",
+ "hint": "The set stops at the first gate it fails.",
+ "data": {
+  "tries": [
+   "xy mod 8 on 1 3 5 7",
+   "xy mod 9 on 1 3 5 7",
+   "x + y mod 4 on 0 1 2 3",
+   "xy mod 10 on 0 1 5 6"
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "groups/pairing",
+ "title": "Pair every element with its inverse",
+ "hint": "Filled at the end: its own inverse.",
+ "data": {
+  "tries": [
+   "Z8",
+   "U7",
+   "S3",
+   "Z2xZ4"
+  ]
+ }
+}

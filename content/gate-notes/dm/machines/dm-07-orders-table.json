@@ -1,0 +1,19 @@
+{
+ "kind": "discrete",
+ "view": "groups/orders",
+ "title": "Generators from a table",
+ "data": {
+  "tables": [
+   {
+    "name": "four elements",
+    "lines": [
+     "* p q r s",
+     "p r s p q",
+     "q s p q r",
+     "r p q r s",
+     "s q r s p"
+    ]
+   }
+  ]
+ }
+}

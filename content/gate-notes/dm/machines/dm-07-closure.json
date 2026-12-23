@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "groups/closure",
+ "title": "Does it stay inside?",
+ "hint": "Red: a result that is not in the set.",
+ "data": {
+  "tries": [
+   "Z12: 0 3 6 9",
+   "Z12: 0 4 5 8",
+   "S3: e r a"
+  ]
+ }
+}

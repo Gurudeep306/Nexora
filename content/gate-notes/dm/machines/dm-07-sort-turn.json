@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "groups/sort",
+ "title": "Sort with a turn",
+ "data": {
+  "tries": [
+   "ba",
+   "baab"
+  ],
+  "m": 4,
+  "n": 2,
+  "rule": "turn"
+ }
+}

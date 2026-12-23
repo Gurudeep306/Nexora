@@ -1,0 +1,35 @@
+{
+ "kind": "discrete",
+ "view": "groups/climb",
+ "title": "How far does each one climb?",
+ "data": {
+  "ask": "Choose the highest name that fits.",
+  "rungs": [
+   "semigroup",
+   "monoid",
+   "group"
+  ],
+  "items": [
+   {
+    "name": "Integers with ×",
+    "stops": "monoid",
+    "why": "Integers with ×: 1 is the identity, but 2 has no inverse."
+   },
+   {
+    "name": "Integers from 5 up, with max",
+    "stops": "monoid",
+    "why": "Integers from 5 up with max: 5 is the smallest, so it is the identity. Nothing takes 6 back to 5."
+   },
+   {
+    "name": "Multiples of 3 with ×",
+    "stops": "semigroup",
+    "why": "Multiples of 3 with ×: the identity 1 is missing."
+   },
+   {
+    "name": "Multiples of 3 with +",
+    "stops": "group",
+    "why": "Multiples of 3 with +: 0 is there, and so is −x for every x."
+   }
+  ]
+ }
+}

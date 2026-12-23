@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/orders",
+ "title": "The numbers without a factor 3, × mod 9",
+ "data": {
+  "tries": [
+   "U9"
+  ]
+ }
+}

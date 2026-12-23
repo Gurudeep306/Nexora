@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/pairing",
+ "title": "Who undoes whom mod 16?",
+ "data": {
+  "tries": [
+   "U16"
+  ]
+ }
+}

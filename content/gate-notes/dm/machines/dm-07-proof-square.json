@@ -1,0 +1,34 @@
+{
+ "kind": "discrete",
+ "view": "groups/proof",
+ "title": "When a and b commute",
+ "rest": "last",
+ "data": {
+  "steps": [
+   {
+    "row": "a b a b",
+    "line": "(ab)²",
+    "title": "Write (ab)² in full",
+    "text": "It is ab times ab. Brackets may stand anywhere."
+   },
+   {
+    "row": "a ( b a ) b",
+    "line": "= a(ba)b",
+    "title": "Look at the middle",
+    "text": "We are told that ab = ba."
+   },
+   {
+    "row": "a ( a b ) b",
+    "line": "= a(ab)b",
+    "title": "Swap the two letters",
+    "text": "This is the only place where ab = ba is used."
+   },
+   {
+    "row": "a a b b",
+    "line": "= a²b²",
+    "title": "Collect",
+    "text": "So (ab)² = a²b² whenever a and b commute."
+   }
+  ]
+ }
+}

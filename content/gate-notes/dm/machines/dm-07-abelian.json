@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/abelian",
+ "title": "Split the exponents",
+ "data": {
+  "tries": [
+   "72",
+   "8",
+   "30"
+  ]
+ }
+}

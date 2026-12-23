@@ -1,0 +1,31 @@
+{
+ "kind": "discrete",
+ "view": "groups/ladder",
+ "title": "Even integers with + and ×",
+ "data": {
+  "rungs": [
+   "a set with + and ×",
+   "ring",
+   "commutative ring",
+   "integral domain",
+   "field"
+  ],
+  "rules": [
+   "the ring laws",
+   "a × b = b × a",
+   "1, no zero divisors",
+   "inverses for ×"
+  ],
+  "cases": [
+   {
+    "name": "Even integers",
+    "pass": [
+     "Sums, differences and products of even integers are even, and the laws come from the integers.",
+     "a × b = b × a."
+    ],
+    "fail": "No product is 0 by accident, but 1 is not even, and an integral domain needs 1.",
+    "end": "It is a commutative ring without 1."
+   }
+  ]
+ }
+}

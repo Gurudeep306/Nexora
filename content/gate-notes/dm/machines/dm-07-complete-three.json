@@ -1,0 +1,18 @@
+{
+ "kind": "discrete",
+ "view": "groups/complete",
+ "title": "Three elements: only one way",
+ "data": {
+  "tables": [
+   {
+    "name": "three",
+    "lines": [
+     "* e a b",
+     "e e a b",
+     "a a ? ?",
+     "b b ? ?"
+    ]
+   }
+  ]
+ }
+}

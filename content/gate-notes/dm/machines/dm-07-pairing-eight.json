@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/pairing",
+ "title": "Everyone is its own inverse",
+ "data": {
+  "tries": [
+   "U8",
+   "U12"
+  ]
+ }
+}

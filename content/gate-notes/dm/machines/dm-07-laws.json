@@ -1,0 +1,20 @@
+{
+ "kind": "discrete",
+ "view": "groups/laws",
+ "title": "Three numbers, two ways to bracket",
+ "hint": "Both columns must agree in every line.",
+ "data": {
+  "tries": [
+   "x + 2y",
+   "x + y + xy",
+   "x^2 + y^2",
+   "x - y"
+  ],
+  "law": "group",
+  "proofs": {
+   "group:x + y + xy": "Both bracketings open to x + y + z + xy + yz + xz + xyz, so they agree for all numbers.",
+   "swap:x + y + xy": "x + y + xy and y + x + yx are the same number.",
+   "swap:x^2 + y^2": "x² + y² and y² + x² are the same number."
+  }
+ }
+}

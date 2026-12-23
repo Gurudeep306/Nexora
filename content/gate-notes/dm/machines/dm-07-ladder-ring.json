@@ -1,0 +1,60 @@
+{
+ "kind": "discrete",
+ "view": "groups/ladder",
+ "title": "From ring to field",
+ "hint": "It climbs to the highest name that fits.",
+ "data": {
+  "rungs": [
+   "a set with + and ×",
+   "ring",
+   "commutative ring",
+   "integral domain",
+   "field"
+  ],
+  "rules": [
+   "the ring laws",
+   "a × b = b × a",
+   "1, no zero divisors",
+   "inverses for ×"
+  ],
+  "cases": [
+   {
+    "name": "Z6",
+    "pass": [
+     "+ mod 6 gives an abelian group, × mod 6 is associative and distributes over +.",
+     "a × b = b × a mod 6."
+    ],
+    "fail": "2 × 3 = 0 mod 6, although neither is 0.",
+    "end": "It has 1, but 2 and 3 are zero divisors."
+   },
+   {
+    "name": "Integers",
+    "pass": [
+     "The usual laws of + and ×.",
+     "a × b = b × a.",
+     "1 is there, and a product is 0 only when a factor is 0."
+    ],
+    "fail": "2 has no inverse: 1/2 is not an integer.",
+    "end": "The standard example of an integral domain that is not a field."
+   },
+   {
+    "name": "Rational numbers",
+    "pass": [
+     "The usual laws of + and ×.",
+     "a × b = b × a.",
+     "1 is there, and a product is 0 only when a factor is 0.",
+     "The inverse of p/q is q/p, unless p = 0."
+    ],
+    "end": "So are the real and the complex numbers, and Zp for a prime p."
+   },
+   {
+    "name": "2 × 2 real matrices",
+    "pass": [
+     "+ gives an abelian group, × is associative and distributes over +."
+    ],
+    "fail": "AB and BA differ for most matrices.",
+    "end": "The best known ring that is not commutative."
+   }
+  ]
+ }
+}

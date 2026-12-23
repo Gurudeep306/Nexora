@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/gates",
+ "title": "1 and −1 under ×",
+ "data": {
+  "tries": [
+   "xy on 1 -1",
+   "xy on 0 1",
+   "xy on 0 1 -1"
+  ]
+ }
+}

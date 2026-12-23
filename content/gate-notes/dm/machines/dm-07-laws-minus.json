@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/laws",
+ "title": "Subtraction",
+ "data": {
+  "tries": [
+   "x - y"
+  ],
+  "law": "group"
+ }
+}

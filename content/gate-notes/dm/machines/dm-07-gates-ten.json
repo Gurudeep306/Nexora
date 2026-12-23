@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/gates",
+ "title": "2, 4, 6, 8 under × mod 10",
+ "data": {
+  "tries": [
+   "xy mod 10 on 2 4 6 8"
+  ]
+ }
+}

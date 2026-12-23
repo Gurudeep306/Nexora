@@ -1,0 +1,7 @@
+{
+ "kind": "discrete",
+ "view": "groups/window",
+ "title": "max needs a smallest number",
+ "hint": "Change the set, and look again.",
+ "data": {}
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "discrete",
+ "view": "groups/gates",
+ "title": "Every row is fine. Is it a group?",
+ "data": {
+  "tables": [
+   {
+    "name": "a careful look",
+    "lines": [
+     "* e a b c d",
+     "e e a b c d",
+     "a a e c d b",
+     "b b d e a c",
+     "c c b d e a",
+     "d d c a b e"
+    ]
+   }
+  ]
+ }
+}

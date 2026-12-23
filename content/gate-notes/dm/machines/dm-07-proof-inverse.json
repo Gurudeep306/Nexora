@@ -1,0 +1,47 @@
+{
+ "kind": "discrete",
+ "view": "groups/proof",
+ "title": "One inverse, not two",
+ "hint": "The shaded part is replaced in the next step.",
+ "rest": "last",
+ "data": {
+  "steps": [
+   {
+    "row": "b",
+    "line": "b",
+    "title": "Take two inverses of a",
+    "text": "Suppose b ∘ a = e and a ∘ c = e. We want to show that b and c are the same."
+   },
+   {
+    "row": "b ( e )",
+    "line": "= b ∘ e",
+    "title": "Write an e behind b",
+    "text": "e changes nothing, so this is still b."
+   },
+   {
+    "row": "b ( a c )",
+    "line": "= b ∘ (a ∘ c)",
+    "title": "Replace e by a ∘ c",
+    "text": "That is what we know about c."
+   },
+   {
+    "row": "( b a ) c",
+    "line": "= (b ∘ a) ∘ c",
+    "title": "Move the brackets",
+    "text": "Only associativity is used: the letters stay where they are."
+   },
+   {
+    "row": "( e ) c",
+    "line": "= e ∘ c",
+    "title": "b ∘ a is e",
+    "text": "That is what we know about b."
+   },
+   {
+    "row": "c",
+    "line": "= c",
+    "title": "So b = c",
+    "text": "An element of a monoid has at most one inverse."
+   }
+  ]
+ }
+}

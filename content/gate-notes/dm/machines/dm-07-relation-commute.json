@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/relation",
+ "title": "Commuting is not an equivalence",
+ "data": {
+  "group": "S3",
+  "ask": [
+   "comm"
+  ]
+ }
+}

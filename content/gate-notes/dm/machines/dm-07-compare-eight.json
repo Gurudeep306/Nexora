@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/compare",
+ "title": "Two groups of order 8 that are not abelian",
+ "data": {
+  "tries": [
+   "D4 and Q8"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/compare",
+ "title": "Multiplication dressed as addition",
+ "data": {
+  "tries": [
+   "U8 and Z2xZ2",
+   "U5 and Z4"
+  ]
+ }
+}

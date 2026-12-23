@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "groups/inverse",
+ "title": "A number without an inverse",
+ "data": {
+  "a": 6,
+  "n": 15
+ }
+}

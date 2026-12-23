@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "groups/field",
+ "title": "Is it a field?",
+ "hint": "Red: a product 0. Lit: a product 1.",
+ "data": {
+  "n": 6
+ }
+}

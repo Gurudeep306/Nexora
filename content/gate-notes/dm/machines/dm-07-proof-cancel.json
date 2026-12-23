@@ -1,0 +1,34 @@
+{
+ "kind": "discrete",
+ "view": "groups/proof",
+ "title": "Cancel with a left inverse",
+ "rest": "last",
+ "data": {
+  "steps": [
+   {
+    "row": "a x",
+    "line": "ax = ay",
+    "title": "Start from ax = ay",
+    "text": "The row shows the left side. Let b be a left inverse of a: ba = e."
+   },
+   {
+    "row": "b ( a x )",
+    "line": "b(ax) = b(ay)",
+    "title": "Write b in front, on both sides",
+    "text": "Equal things stay equal."
+   },
+   {
+    "row": "( b a ) x",
+    "line": "(ba)x = (ba)y",
+    "title": "Move the brackets",
+    "text": "Associativity, on both sides."
+   },
+   {
+    "row": "x",
+    "line": "x = y",
+    "title": "ba = e disappears",
+    "text": "So a left inverse is enough to cancel a from the left."
+   }
+  ]
+ }
+}

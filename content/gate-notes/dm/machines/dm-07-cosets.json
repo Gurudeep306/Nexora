@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "groups/cosets",
+ "title": "Shift H until the group is covered",
+ "hint": "The number beside an element is its block.",
+ "data": {
+  "tries": [
+   "Z12 by 4",
+   "Z12 by 3",
+   "U13 by 3",
+   "S3 by r"
+  ]
+ }
+}

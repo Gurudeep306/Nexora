@@ -1,0 +1,26 @@
+{
+ "kind": "discrete",
+ "view": "groups/equations",
+ "title": "Two tables, two equations",
+ "hint": "Grey results failed the first equation.",
+ "data": {
+  "plus": [
+   "+ a b c",
+   "a b c a",
+   "b c a b",
+   "c a b c"
+  ],
+  "times": [
+   "× a b c",
+   "a a b c",
+   "b b a c",
+   "c c c c"
+  ],
+  "first": "(a × x) + (b × y)",
+  "second": "(x + y) × a",
+  "want": [
+   "c",
+   "b"
+  ]
+ }
+}

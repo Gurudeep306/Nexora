@@ -1,0 +1,18 @@
+{
+ "kind": "discrete",
+ "view": "groups/identity",
+ "title": "The table of +",
+ "data": {
+  "tables": [
+   {
+    "name": "The table",
+    "lines": [
+     "+ a b c",
+     "a b c a",
+     "b c a b",
+     "c a b c"
+    ]
+   }
+  ]
+ }
+}

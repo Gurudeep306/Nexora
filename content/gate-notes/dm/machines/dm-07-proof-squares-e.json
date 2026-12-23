@@ -1,0 +1,46 @@
+{
+ "kind": "discrete",
+ "view": "groups/proof",
+ "title": "If every square is e",
+ "rest": "last",
+ "data": {
+  "steps": [
+   {
+    "row": "a b",
+    "line": "ab",
+    "title": "Take any two elements",
+    "text": "We know that x² = e for every x. So every element is its own inverse."
+   },
+   {
+    "row": "a b ( e )",
+    "line": "= ab·e",
+    "title": "Write an e behind",
+    "text": "Nothing changes."
+   },
+   {
+    "row": "a b ( b a b a )",
+    "line": "= ab(ba)²",
+    "title": "Replace e by (ba)²",
+    "text": "ba is an element too, so its square is e."
+   },
+   {
+    "row": "a ( b b ) a b a",
+    "line": "= a(b²)aba",
+    "title": "Two b meet",
+    "text": "b² = e, so they disappear."
+   },
+   {
+    "row": "( a a ) b a",
+    "line": "= (a²)ba",
+    "title": "Two a meet",
+    "text": "a² = e, so they disappear too."
+   },
+   {
+    "row": "b a",
+    "line": "= ba",
+    "title": "ab = ba",
+    "text": "The group is abelian."
+   }
+  ]
+ }
+}

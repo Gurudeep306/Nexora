@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "groups/identity",
+ "title": "Who copies the headings?",
+ "hint": "Row and column of the identity read like the headings.",
+ "data": {
+  "tries": [
+   "max(x, y) on 1 2 3 4",
+   "xy mod 10 on 2 4 6 8",
+   "x - y mod 4 on 0 1 2 3"
+  ]
+ }
+}

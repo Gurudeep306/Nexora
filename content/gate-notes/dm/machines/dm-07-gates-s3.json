@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/gates",
+ "title": "The six moves of a triangle",
+ "hint": "e, r, q turn it; a, b, c flip it. xy means y first.",
+ "data": {
+  "tries": [
+   "S3"
+  ]
+ }
+}

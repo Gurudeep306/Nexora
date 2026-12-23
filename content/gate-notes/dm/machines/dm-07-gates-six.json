@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/gates",
+ "title": "1 to n − 1 under × mod n",
+ "data": {
+  "tries": [
+   "xy mod 6 on 1 2 3 4 5",
+   "xy mod 5 on 1 2 3 4"
+  ]
+ }
+}

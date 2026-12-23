@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/sizes",
+ "title": "Strike out what is too small",
+ "data": {
+  "tries": [
+   "30",
+   "28"
+  ],
+  "from": 11
+ }
+}

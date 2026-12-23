@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "groups/jump",
+ "title": "Jump by 8 on 12 places",
+ "data": {
+  "n": 12,
+  "a": 8
+ }
+}

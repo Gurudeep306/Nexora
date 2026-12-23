@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/powers",
+ "title": "The first power may never come back",
+ "data": {
+  "tries": [
+   "2^50 mod 12",
+   "6^9 mod 8"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "discrete",
+ "view": "groups/equations",
+ "title": "Which x and y?",
+ "data": {
+  "plus": [
+   "+ a b c",
+   "a b c a",
+   "b c a b",
+   "c a b c"
+  ],
+  "times": [
+   "× a b c",
+   "a a b c",
+   "b b a c",
+   "c c c c"
+  ],
+  "first": "x + x",
+  "second": "x × y",
+  "want": [
+   "b",
+   "c"
+  ]
+ }
+}

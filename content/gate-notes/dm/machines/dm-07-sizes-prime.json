@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/sizes",
+ "title": "A prime order",
+ "data": {
+  "tries": [
+   "17",
+   "91"
+  ]
+ }
+}

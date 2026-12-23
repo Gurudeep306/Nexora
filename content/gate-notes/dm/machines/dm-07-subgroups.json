@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/subgroups",
+ "title": "All subgroups of a cyclic group",
+ "data": {
+  "tries": [
+   "24",
+   "20",
+   "16"
+  ]
+ }
+}

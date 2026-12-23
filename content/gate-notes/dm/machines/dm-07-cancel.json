@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/cancel",
+ "title": "Cancel from both ends",
+ "data": {
+  "tries": [
+   "(ab)^2 = a^2 b^2",
+   "(ab)^3 = a^3 b^3",
+   "aba = aab"
+  ]
+ }
+}

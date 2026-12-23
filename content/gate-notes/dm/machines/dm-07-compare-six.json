@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/compare",
+ "title": "Two names for one group",
+ "data": {
+  "tries": [
+   "Z6 and Z2xZ3"
+  ]
+ }
+}

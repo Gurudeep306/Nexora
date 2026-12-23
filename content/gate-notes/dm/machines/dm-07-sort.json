@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "groups/sort",
+ "title": "Sort a word",
+ "data": {
+  "tries": [
+   "babab",
+   "bbaaa"
+  ],
+  "m": 3,
+  "n": 2
+ }
+}

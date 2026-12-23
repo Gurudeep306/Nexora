@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/classes",
+ "title": "An abelian group",
+ "data": {
+  "tries": [
+   "Z6"
+  ]
+ }
+}

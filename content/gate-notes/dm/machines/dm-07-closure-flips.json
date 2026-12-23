@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/closure",
+ "title": "All x with x² = e",
+ "data": {
+  "tries": [
+   "S3: e a b c",
+   "Z2xZ4: 00 02 10 12"
+  ]
+ }
+}

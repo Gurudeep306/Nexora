@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/classes",
+ "title": "The eight moves of a square",
+ "data": {
+  "tries": [
+   "D4"
+  ]
+ }
+}

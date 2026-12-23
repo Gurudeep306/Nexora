@@ -1,0 +1,33 @@
+{
+ "kind": "discrete",
+ "view": "groups/ladder",
+ "title": "Even integers under ×",
+ "data": {
+  "rungs": [
+   "a set and a rule",
+   "algebraic structure",
+   "semigroup",
+   "monoid",
+   "group",
+   "abelian group"
+  ],
+  "rules": [
+   "closed",
+   "associative",
+   "has an identity",
+   "all inverses",
+   "commutative"
+  ],
+  "cases": [
+   {
+    "name": "Even integers with ×",
+    "pass": [
+     "A product of even integers is even.",
+     "Multiplication is associative."
+    ],
+    "fail": "x × e = x needs e = 1, and 1 is odd.",
+    "end": "Order does not matter, so it is a commutative semigroup."
+   }
+  ]
+ }
+}

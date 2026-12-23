@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/identity",
+ "title": "An identity from one side only",
+ "data": {
+  "tries": [
+   "y on 1 2 3"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/identity",
+ "title": "lcm on the divisors of 6",
+ "data": {
+  "tries": [
+   "lcm(x, y) on 1 2 3 6",
+   "gcd(x, y) on 1 2 3 6"
+  ]
+ }
+}

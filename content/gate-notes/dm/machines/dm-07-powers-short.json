@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/powers",
+ "title": "The round can be shorter than p − 1",
+ "data": {
+  "tries": [
+   "2^50 mod 7",
+   "5^2027 mod 13"
+  ]
+ }
+}

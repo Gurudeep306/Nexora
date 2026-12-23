@@ -1,0 +1,73 @@
+{
+ "kind": "discrete",
+ "view": "groups/ladder",
+ "title": "Climb until a rule breaks",
+ "hint": "It climbs to the highest name that fits.",
+ "data": {
+  "rungs": [
+   "a set and a rule",
+   "algebraic structure",
+   "semigroup",
+   "monoid",
+   "group",
+   "abelian group"
+  ],
+  "rules": [
+   "closed",
+   "associative",
+   "has an identity",
+   "all inverses",
+   "commutative"
+  ],
+  "cases": [
+   {
+    "name": "Strings, joined",
+    "pass": [
+     "Joining two strings gives a string.",
+     "(uv)w and u(vw) write the same letters in the same order.",
+     "The empty string ε changes nothing on either side."
+    ],
+    "fail": "Joining never makes a string shorter, so nothing joined to 0 gives ε back.",
+    "end": "It is not commutative either: 0 joined to 1 is 01, and 1 joined to 0 is 10."
+   },
+   {
+    "name": "1, 2, 3, … with +",
+    "pass": [
+     "A sum of positive integers is a positive integer.",
+     "Addition is associative."
+    ],
+    "fail": "x + e = x needs e = 0, and 0 is not in this set.",
+    "end": "Put 0 into the set and it becomes a monoid."
+   },
+   {
+    "name": "Integers with −",
+    "pass": [
+     "A difference of integers is an integer."
+    ],
+    "fail": "(5 − 3) − 1 = 1, but 5 − (3 − 1) = 3.",
+    "end": "Without associativity no higher name is possible."
+   },
+   {
+    "name": "Functions A → A",
+    "pass": [
+     "Two functions one after the other are again a function from A to A.",
+     "Three functions in a row: brackets do not change what happens to a point.",
+     "The function that leaves every point where it is."
+    ],
+    "fail": "A function that sends two points to one point cannot be undone.",
+    "end": "This needs at least two points in A. Keep only the bijections and it is a group."
+   },
+   {
+    "name": "Integers with +",
+    "pass": [
+     "A sum of integers is an integer.",
+     "Addition is associative.",
+     "0 + x = x + 0 = x.",
+     "The inverse of x is −x, and that is an integer.",
+     "x + y = y + x."
+    ],
+    "end": "All five rules hold. This is the first abelian group to think of."
+   }
+  ]
+ }
+}

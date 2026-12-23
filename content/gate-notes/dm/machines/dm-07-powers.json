@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "groups/powers",
+ "title": "Powers go round in a circle",
+ "hint": "One jump multiplies once more.",
+ "data": {
+  "tries": [
+   "3^50 mod 7",
+   "2^100 mod 9",
+   "5^30 mod 6"
+  ]
+ }
+}

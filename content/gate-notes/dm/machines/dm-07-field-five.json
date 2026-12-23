@@ -1,0 +1,8 @@
+{
+ "kind": "discrete",
+ "view": "groups/field",
+ "title": "A prime modulus",
+ "data": {
+  "n": 5
+ }
+}

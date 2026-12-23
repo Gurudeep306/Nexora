@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/reduce",
+ "title": "Three moves for a large power",
+ "data": {
+  "a": 2,
+  "e": 1000,
+  "n": 13,
+  "clue": "2, 4, 8, 3, 6, 12: and 12 is −1."
+ }
+}

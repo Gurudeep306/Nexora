@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/mirror",
+ "title": "Fold the table",
+ "data": {
+  "tries": [
+   "S3",
+   "xy mod 7 on 1 2 4"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/orders",
+ "title": "1, 3, 5, 7 under × mod 8",
+ "data": {
+  "tries": [
+   "U8",
+   "U5"
+  ]
+ }
+}

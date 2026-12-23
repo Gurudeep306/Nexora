@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/powers",
+ "title": "The last digit of a power",
+ "data": {
+  "tries": [
+   "7^222 mod 10",
+   "3^45 mod 10"
+  ]
+ }
+}

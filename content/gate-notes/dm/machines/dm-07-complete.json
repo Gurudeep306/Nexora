@@ -1,0 +1,31 @@
+{
+ "kind": "discrete",
+ "view": "groups/complete",
+ "title": "Fill a group table",
+ "hint": "The lit row and column decide the cell.",
+ "data": {
+  "tables": [
+   {
+    "name": "a and b undo each other",
+    "lines": [
+     "* e a b c",
+     "e e a b c",
+     "a a ? e ?",
+     "b b ? ? ?",
+     "c c ? ? ?"
+    ]
+   },
+   {
+    "name": "five elements",
+    "lines": [
+     "* e a b c d",
+     "e e a b c d",
+     "a a b c d e",
+     "b b c ? ? ?",
+     "c c d ? ? ?",
+     "d d e ? ? ?"
+    ]
+   }
+  ]
+ }
+}

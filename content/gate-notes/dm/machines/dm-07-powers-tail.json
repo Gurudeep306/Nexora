@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/powers",
+ "title": "The powers of one element must repeat",
+ "data": {
+  "tries": [
+   "2^6 mod 12"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/cosets",
+ "title": "gH against Hg",
+ "data": {
+  "tries": [
+   "S3 by a",
+   "S3 by r"
+  ],
+  "sides": true
+ }
+}

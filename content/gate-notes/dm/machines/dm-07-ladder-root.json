@@ -1,0 +1,32 @@
+{
+ "kind": "discrete",
+ "view": "groups/ladder",
+ "title": "Numbers a + b√2",
+ "data": {
+  "rungs": [
+   "a set with + and ×",
+   "ring",
+   "commutative ring",
+   "integral domain",
+   "field"
+  ],
+  "rules": [
+   "the ring laws",
+   "a × b = b × a",
+   "1, no zero divisors",
+   "inverses for ×"
+  ],
+  "cases": [
+   {
+    "name": "a + b√2, a and b rational",
+    "pass": [
+     "Sums and products have the same form, because √2 × √2 = 2.",
+     "They are real numbers, so a × b = b × a.",
+     "1 = 1 + 0√2, and real numbers have no zero divisors.",
+     "1/(a + b√2) = (a − b√2)/(a² − 2b²), again of this form. a² = 2b² only for 0."
+    ],
+    "end": "It lies between the rational and the real numbers. With integers a and b it is only an integral domain."
+   }
+  ]
+ }
+}

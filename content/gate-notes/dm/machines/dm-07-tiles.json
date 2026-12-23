@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/tiles",
+ "title": "Blocks of equal size",
+ "hint": "Change the block. When does it fit?",
+ "data": {
+  "n": 12,
+  "k": 5
+ }
+}

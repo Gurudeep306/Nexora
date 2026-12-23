@@ -1,0 +1,15 @@
+{
+ "kind": "discrete",
+ "view": "groups/finish",
+ "title": "Finish the table yourself",
+ "data": {
+  "table": [
+   "* e p q r",
+   "e e p q r",
+   "p p q r e",
+   "q q ? ? ?",
+   "r r ? ? ?"
+  ],
+  "clue": "p ∘ p = q and p ∘ q = r, so q ∘ p = r too: q is a power of p."
+ }
+}

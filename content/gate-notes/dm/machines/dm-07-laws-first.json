@@ -1,0 +1,14 @@
+{
+ "kind": "discrete",
+ "view": "groups/laws",
+ "title": "The first one wins",
+ "data": {
+  "tries": [
+   "x"
+  ],
+  "law": "group",
+  "proofs": {
+   "group:x": "Both sides are simply the first number."
+  }
+ }
+}

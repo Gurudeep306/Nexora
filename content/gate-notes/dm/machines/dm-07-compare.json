@@ -1,0 +1,13 @@
+{
+ "kind": "discrete",
+ "view": "groups/compare",
+ "title": "The same group or not?",
+ "hint": "The number beside an element is its order.",
+ "data": {
+  "tries": [
+   "Z4 and Z2xZ2",
+   "Z6 and S3",
+   "Z8 and Z2xZ4"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "groups/words",
+ "title": "All words in x and y",
+ "hint": "A line writes one more letter behind the word.",
+ "data": {
+  "m": 3
+ }
+}

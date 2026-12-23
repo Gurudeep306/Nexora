@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/cosets",
+ "title": "Five blocks of two",
+ "data": {
+  "tries": [
+   "Z10 by 5"
+  ]
+ }
+}

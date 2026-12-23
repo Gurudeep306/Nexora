@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/cancel",
+ "title": "One letter on each side is enough",
+ "data": {
+  "tries": [
+   "abab = abba",
+   "a b a b a = a a b b a"
+  ]
+ }
+}

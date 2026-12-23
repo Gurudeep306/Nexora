@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/relation",
+ "title": "Equal squares",
+ "data": {
+  "group": "S3",
+  "ask": [
+   "square"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/factors",
+ "title": "Count row by row",
+ "data": {
+  "tries": [
+   "2 4 6",
+   "3 5",
+   "2 2 2"
+  ]
+ }
+}

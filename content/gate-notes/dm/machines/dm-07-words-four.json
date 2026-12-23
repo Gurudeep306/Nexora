@@ -1,0 +1,8 @@
+{
+ "kind": "discrete",
+ "view": "groups/words",
+ "title": "When xy has order 4",
+ "data": {
+  "m": 4
+ }
+}

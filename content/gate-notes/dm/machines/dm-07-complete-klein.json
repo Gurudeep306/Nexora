@@ -1,0 +1,19 @@
+{
+ "kind": "discrete",
+ "view": "groups/complete",
+ "title": "Every square is e",
+ "data": {
+  "tables": [
+   {
+    "name": "all squares e",
+    "lines": [
+     "* e a b c",
+     "e e a b c",
+     "a a e ? ?",
+     "b b ? e ?",
+     "c c ? ? e"
+    ]
+   }
+  ]
+ }
+}

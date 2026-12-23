@@ -1,0 +1,18 @@
+{
+ "kind": "discrete",
+ "view": "groups/laws",
+ "title": "Does one rule spread over the other?",
+ "hint": "∘ is the first rule, □ the second.",
+ "data": {
+  "law": "spread",
+  "tries": [
+   "x + y over max(x, y)",
+   "xy over x + 3y",
+   "x + y over xy"
+  ],
+  "proofs": {
+   "spread:x + y over max(x, y)": "Adding the same a to two numbers keeps the larger one larger.",
+   "spread:xy over x + 3y": "a(b + 3c) = ab + 3ac: multiplication spreads over every sum with fixed weights."
+  }
+ }
+}

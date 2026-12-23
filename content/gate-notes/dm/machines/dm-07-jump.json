@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/jump",
+ "title": "Jump by a on a circle of n",
+ "hint": "The filled places are the ones it reaches.",
+ "data": {
+  "n": 12,
+  "a": 5
+ }
+}

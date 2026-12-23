@@ -1,0 +1,9 @@
+{
+ "kind": "discrete",
+ "view": "groups/generators",
+ "title": "Tap the generators",
+ "data": {
+  "n": 10,
+  "clue": "A generator shares no factor with n."
+ }
+}

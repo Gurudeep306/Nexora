@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/smallest",
+ "title": "Tap the smallest subgroup",
+ "data": {
+  "group": "Z12",
+  "hold": [
+   "9"
+  ],
+  "clue": "Add 9 again and again: 9, 6, 3, 0."
+ }
+}

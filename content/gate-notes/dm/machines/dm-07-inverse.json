@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/inverse",
+ "title": "Look for the 1",
+ "hint": "Row ×5, column +2 is the multiple a × 7.",
+ "data": {
+  "a": 3,
+  "n": 10
+ }
+}

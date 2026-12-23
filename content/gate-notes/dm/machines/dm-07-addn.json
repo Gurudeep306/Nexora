@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/addn",
+ "title": "Count up in steps of n",
+ "data": {
+  "tries": [
+   "5 mod 13",
+   "7 mod 30"
+  ]
+ }
+}

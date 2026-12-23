@@ -1,0 +1,12 @@
+{
+ "kind": "discrete",
+ "view": "groups/classes",
+ "title": "Sort the elements by g⁻¹bg",
+ "hint": "Each surface is one class.",
+ "data": {
+  "tries": [
+   "S3",
+   "Q8"
+  ]
+ }
+}

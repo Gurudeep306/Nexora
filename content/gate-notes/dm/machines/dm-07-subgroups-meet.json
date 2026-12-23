@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/subgroups",
+ "title": "Where two subgroups meet",
+ "data": {
+  "tries": [
+   "36"
+  ]
+ }
+}

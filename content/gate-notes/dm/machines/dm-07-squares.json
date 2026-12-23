@@ -1,0 +1,11 @@
+{
+ "kind": "discrete",
+ "view": "groups/squares",
+ "title": "Square again and again",
+ "data": {
+  "tries": [
+   "3^45 mod 100",
+   "7^45 mod 23"
+  ]
+ }
+}

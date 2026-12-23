@@ -1,0 +1,10 @@
+{
+ "kind": "discrete",
+ "view": "groups/pairing",
+ "title": "An odd number of elements",
+ "data": {
+  "tries": [
+   "Z7"
+  ]
+ }
+}

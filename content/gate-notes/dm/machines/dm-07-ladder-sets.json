@@ -1,0 +1,45 @@
+{
+ "kind": "discrete",
+ "view": "groups/ladder",
+ "title": "Two rules on the same subsets",
+ "data": {
+  "rungs": [
+   "a set and a rule",
+   "algebraic structure",
+   "semigroup",
+   "monoid",
+   "group",
+   "abelian group"
+  ],
+  "rules": [
+   "closed",
+   "associative",
+   "has an identity",
+   "all inverses",
+   "commutative"
+  ],
+  "cases": [
+   {
+    "name": "Subsets of S with ∪",
+    "pass": [
+     "A union of two subsets of S is a subset of S.",
+     "(A ∪ B) ∪ C and A ∪ (B ∪ C) hold the same elements.",
+     "A ∪ ∅ = A."
+    ],
+    "fail": "A union never loses an element, so A ∪ B = ∅ is impossible when A is not empty.",
+    "end": "A ∪ B = B ∪ A as well, so it is an abelian monoid."
+   },
+   {
+    "name": "Subsets of S with ⊕",
+    "pass": [
+     "A ⊕ B is again a subset of S.",
+     "An element is in the result when it is in an odd number of the three sets.",
+     "A ⊕ ∅ = A.",
+     "A ⊕ A = ∅: every set is its own inverse.",
+     "A ⊕ B = B ⊕ A."
+    ],
+    "end": "Written with bits it is XOR."
+   }
+  ]
+ }
+}
