@@ -111,7 +111,7 @@ export const notice: Algorithm = {
     const a = list(inp, [1, 4, 5, 7], 6)
     return trace((t) => {
       const A = t.array('xs', a, { label: 'xs', index: false })
-      const C = t.grid('c', [[0, 0]], { colLabels: ['changes', 'loop remembers'] })
+      const C = t.grid('c', [[0, 0]], { colLabels: ['list', 'loop'], rowLabels: ['changes'] })
       let changes = 0
       let at = 0
       let asked = false
@@ -120,16 +120,15 @@ export const notice: Algorithm = {
         A.clear()
         C.clear()
         if (at === A.length) {
-          A.ptr('x', null)
-          t.step('after', changes ? `The loop sees that all ${A.length} are done and ends. No error, but only by luck: one item was never looked at.` : 'Nothing was removed, so nothing went wrong.')
+          t.step('after', changes ? 'No error, but by luck: the last item was never looked at.' : 'Nothing was removed, so nothing went wrong.')
           return
         }
         if (changes) {
           C.role(0, 0, 'removed')
-          t.step('stop', `Next item, please. But the list says ${changes}, and the loop remembers 0: ConcurrentModificationException.`)
+          t.step('stop', `List ${changes}, loop 0: ConcurrentModificationException.`)
           return
         }
-        A.ptr('x', at).role(at, 'active')
+        A.role(at, 'active')
         const x = A.get(at) as number
         const even = x % 2 === 0
         t.step('look', `x is ${x}. ${even ? 'Even, so it should go.' : 'Odd, so it stays.'}`)
@@ -138,12 +137,11 @@ export const notice: Algorithm = {
           const lucky = at === A.length - 1
           if (!asked) t.ask({ q: `xs.remove(${x}) runs inside the loop. What comes next?`, answer: lucky ? 'The loop just ends' : 'An error', wrong: ['The loop goes on', lucky ? 'An error' : 'The loop just ends'], why: lucky ? 'By chance, the size now equals the number of items it has seen.' : 'The next step of the loop finds that the list was changed.' })
           asked = true
-          A.ptr('x', null)
           A.remove(at - 1)
           A.clear()
           C.set(0, 0, ++changes)
           C.role(0, 0, 'active')
-          t.step('remove', `${x} is gone. The list counts one change. The loop knows nothing about it.`)
+          t.step('remove', `${x} is gone. The list counts a change, the loop does not.`)
         }
       }
     })

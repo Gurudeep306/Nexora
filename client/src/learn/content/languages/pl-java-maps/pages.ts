@@ -4,8 +4,8 @@ import type { Page } from '@/learn/types'
 
 const buckets: Page = {
   id: 'hashmap',
-  title: 'HashMap: straight to the bucket',
-  summary: 'The key itself says where it is.',
+  title: 'Straight to the bucket',
+  summary: 'HashMap: the key itself says where it is.',
   blocks: [
     { t: 'viz', algo: 'pl-java-map-hash', caption: 'Ask for a word that is not there. How many buckets are opened?' },
     { t: 'syntax', id: 'map', title: 'Put, get, walk' },

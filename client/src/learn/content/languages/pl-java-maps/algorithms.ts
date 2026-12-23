@@ -43,7 +43,7 @@ export const buckets: Algorithm = {
     const k = words(inp.k, 'egg', 1)[0]
     const m = 4
     return trace((t) => {
-      const G = t.grid('b', Array.from({ length: 3 }, () => ['', '', '', '']), { label: 'buckets of the map, one under each number', colLabels: ['0', '1', '2', '3'] })
+      const G = t.grid('b', Array.from({ length: Math.max(2, ...[0, 1, 2, 3].map((b) => w.filter((x) => bucketOf(hashOf(x), m) === b).length)) }, () => ['', '', '', '']), { label: 'buckets of the map, one under each number', colLabels: ['0', '1', '2', '3'] })
       const chains: string[][] = Array.from({ length: m }, () => [])
       t.step('start', 'An empty map with four buckets. (Java starts with 16.)')
       w.forEach((x, i) => {
@@ -55,16 +55,16 @@ export const buckets: Algorithm = {
         G.set(crowd, b, x)
         G.role(crowd, b, 'active')
         chains[b].push(x)
-        t.step('put', `The hash of "${x}" is ${h}. That gives bucket ${b}.${crowd ? ' It is taken, so they share it.' : ''}`)
+        t.step('put', `"${x}" has the hash ${h}: bucket ${b}.${crowd ? ' Taken, so they share.' : ''}`)
       })
       const b = bucketOf(hashOf(k), m)
       G.clear().role(0, b, 'active')
-      t.step('get', `get("${k}"): the same sum leads to bucket ${b}, at once.`)
+      t.step('get', `get("${k}"): the same sum, so bucket ${b}.`)
       const at = chains[b].indexOf(k)
       G.clear()
       if (at >= 0) G.role(at, b, 'found')
       t.print(at >= 0 ? 'found' : 'null')
-      t.step('look', at >= 0 ? `equals says yes${at ? `, to key number ${at + 1} in here` : ''}. Its value comes back.` : `${chains[b].length ? 'equals says no to each key here' : 'It is empty'}: null. The other buckets stay closed.`)
+      t.step('look', at >= 0 ? `equals says yes${at ? `, to key ${at + 1} in here` : ''}. Out comes its value.` : `${chains[b].length ? 'No key here is equal' : 'It is empty'}: null. The others stay closed.`)
     })
   },
 }
