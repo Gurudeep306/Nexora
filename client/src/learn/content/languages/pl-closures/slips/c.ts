@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/c'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -38,6 +40,7 @@ int main(void) {
     return 0;
 }
 `,
+    lost: swap(solutions.times, ['i < n; i++) x = f(x);', 'i < n; i++) f(x);']),
   },
   big: {
     zero: prog`
@@ -80,6 +83,8 @@ int main(void) {
     return 0;
 }
 `,
+    small: swap(solutions.big, ['k > 10', 'k < 10']),
+    sum: swap(solutions.big, ['count++', 'count += xs[i]']),
   },
   running: {
     echo: prog`
@@ -155,6 +160,8 @@ int main(void) {
     return 0;
 }
 `,
+    'two-only': swap(solutions.table, ['i < 3', 'i < 2']),
+    plus: swap(solutions.table, ['x * t.k', 'x + t.k']),
   },
   evens: {
     all: prog`
@@ -181,6 +188,8 @@ int main(void) {
     return 0;
 }
 `,
+    odd: swap(solutions.evens, ['x % 2 == 0', 'x % 2 != 0']),
+    'how-many': swap(solutions.evens, ['total += x * x', 'total++']),
   },
 }
 export default slips

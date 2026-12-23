@@ -135,16 +135,15 @@ fn steps(n: u32) {
     },
     tree: {
       code: prog`
-fn fib(n: u32, memo: &mut HashMap<u32, u64>) -> u64 {
+fn fib(n: usize, memo: &mut [u64]) -> u64 {
     if n < 2 { return n as u64; }
-    if let Some(&answer) = memo.get(&n) { return answer; }
-    let answer = fib(n - 1, memo) + fib(n - 2, memo);
-    memo.insert(n, answer);
-    answer
+    if memo[n] != 0 { return memo[n]; }
+    memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+    memo[n]
 }`,
       rows: {
-        keep: { code: 'HashMap::new()', look: 'HashMap', note: 'Lent to every call with &mut.' },
-        seen: { code: 'if let Some(&answer) = memo.get(&n)', look: 'if let Some' },
+        keep: { code: 'memo: &mut [u64]', look: 'list', note: 'Lent to every call with &mut.' },
+        seen: { code: 'if memo[n] != 0', look: 'memo[n]' },
       },
     },
     limits: {
@@ -336,16 +335,13 @@ fn main() {
     },
     tree: {
       code: prog`
-use std::collections::HashMap;
-
-fn fib(n: u32, calls: &mut u32) -> u32 {
-    let mut memo = HashMap::new();
+fn fib(n: usize, calls: &mut u32) -> usize {
+    let mut memo = [0; 21];
     *calls += 1;
     if n < 2 { return n; }
-    if let Some(&answer) = memo.get(&n) { return answer; }
-    let answer = fib(n - 1, calls) + fib(n - 2, calls);
-    memo.insert(n, answer);
-    answer
+    if memo[n] != 0 { return memo[n]; }
+    memo[n] = fib(n - 1, calls) + fib(n - 2, calls);
+    memo[n]
 }
 
 fn main() {
@@ -355,24 +351,21 @@ fn main() {
 }
 `,
       kind: 'wrong',
-      line: 4,
+      line: 2,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
-use std::collections::HashMap;
-
-fn fib(n: u32, memo: &mut HashMap<u32, u32>, calls: &mut u32) -> u32 {
+fn fib(n: usize, memo: &mut [usize], calls: &mut u32) -> usize {
     *calls += 1;
     if n < 2 { return n; }
-    if let Some(&answer) = memo.get(&n) { return answer; }
-    let answer = fib(n - 1, memo, calls) + fib(n - 2, memo, calls);
-    memo.insert(n, answer);
-    answer
+    if memo[n] != 0 { return memo[n]; }
+    memo[n] = fib(n - 1, memo, calls) + fib(n - 2, memo, calls);
+    memo[n]
 }
 
 fn main() {
     let mut calls = 0;
-    println!("{}", fib(20, &mut HashMap::new(), &mut calls));
+    println!("{}", fib(20, &mut [0; 21], &mut calls));
     println!("{calls} calls");
 }
 `,
@@ -546,6 +539,8 @@ fn f(n: u32) -> u32 {
     2 + f(n - 1)
 }` },
     'rc-lim-python': { answer: 0, explain: 'Rust notices and stops the program at once. That cannot be caught.' },
+    'rc-lim-match': { code: prog`
+fatal runtime error: stack overflow, aborting` },
   },
 }
 export default pack

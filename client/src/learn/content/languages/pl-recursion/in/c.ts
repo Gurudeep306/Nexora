@@ -20,7 +20,7 @@ int total(const int *xs, int n) {
     return xs[0] + rest;         // @give
 }
 // in main
-int sum = total(xs, n);          // @start,done`,
+printf("%d\n", total(xs, n));    // @start,done`,
     'pl-rec-order': prog`
 void steps(int n) {
     if (n == 0) return;          // @base
@@ -144,8 +144,8 @@ long long fib(int n) {
     return memo[n];
 }`,
       rows: {
-        keep: { code: 'long long memo[91];', look: 'array', note: 'Outside every function it starts full of zeros.' },
-        seen: { code: 'if (memo[n])', look: 'if (memo[n])' },
+        keep: { code: 'long long memo[91];', look: 'list', note: 'Outside every function it starts full of zeros.' },
+        seen: { code: 'if (memo[n])', look: 'memo[n]' },
       },
     },
     limits: {
@@ -577,6 +577,8 @@ int f(int n) {
     return 2 + f(n - 1);
 }` },
     'rc-lim-python': { answer: 0, explain: 'C does not check. The system kills the program: `Segmentation fault`.' },
+    'rc-lim-match': { explain: 'Too many waiting calls ran past the end of the stack. C says no more than this. A bad pointer gives the same words.', code: prog`
+Segmentation fault (core dumped)` },
   },
 }
 export default pack

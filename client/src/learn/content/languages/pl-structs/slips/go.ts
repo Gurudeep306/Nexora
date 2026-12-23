@@ -11,10 +11,12 @@ const slips: PackSlips = {
   raised: {
     'no-limit': swap(right.raised, ['min(s.mark+5, 100)', 's.mark + 5']),
     'always-full': swap(right.raised, ['min(', 'max(']),
+    'all-or-nothing': swap(right.raised, ['\treturn Student{s.name, min(s.mark+5, 100)}', '\tif s.mark > 95 {\n\t\treturn *s\n\t}\n\treturn Student{s.name, s.mark + 5}']),
   },
   top: {
     'last-tie': swap(right.top, ['mark > best.mark', 'mark >= best.mark']),
     lowest: swap(right.top, ['mark > best.mark', 'mark < best.mark']),
+    'too-early': swap(right.top, ['\t\t\tbest = s\n\t\t}\n', '\t\t\tbest = s\n\t\t}\n\t\treturn best\n']),
   },
   seconds: {
     swapped: swap(right.seconds, ['\t\treturn 25\n\tdefault:\n\t\treturn 5', '\t\treturn 5\n\tdefault:\n\t\treturn 25']),

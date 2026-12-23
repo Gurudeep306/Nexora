@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -24,6 +26,9 @@ def power(b, e):
 b, e = map(int, input().split())
 print(power(b, e))
 `,
+    times: swap(solutions.power, ['b * power(b, e - 1)', 'b * e']),
+    zero: swap(solutions.power, ['return 1\n', 'return 0\n']),
+    'never-smaller': swap(solutions.power, ['b, e - 1', 'b, e']),
   },
   digits: {
     ones: prog`
@@ -44,6 +49,7 @@ def digits(n):
 
 print(digits(int(input())))
 `,
+    'one-short': swap(solutions.digits, ['return 1\n    return', 'return 0\n    return']),
   },
   there: {
     'way-down': prog`
@@ -67,6 +73,8 @@ def there_and_back(n):
 
 there_and_back(int(input()))
 `,
+    'side-by-side': swap(solutions.there, ['there_and_back(n - 1)\n    print(n)', 'print(n)\n    there_and_back(n - 1)']),
+    'one-behind': swap(solutions.there, ['there_and_back(n - 1)\n    print(n)', 'there_and_back(n - 1)\n    print(n - 1)']),
   },
   climb: {
     'one-way': prog`
@@ -87,6 +95,7 @@ def climb(n):
 
 print(climb(int(input())))
 `,
+    'plus-one': swap(solutions.climb, ['climb(n - 1) + climb(n - 2)', 'climb(n - 1) + 1']),
   },
   loop: {
     'only-n': prog`
@@ -110,6 +119,8 @@ def up_to(n):
 
 print(up_to(int(input())))
 `,
+    'n-each-time': swap(solutions.loop, ['total += k', 'total += n']),
+    'first-round': swap(solutions.loop, ['        total += k\n    return total', '        total += k\n        return total']),
   },
 }
 export default slips

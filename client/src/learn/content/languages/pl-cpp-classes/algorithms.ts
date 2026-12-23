@@ -48,7 +48,7 @@ export const self: Algorithm = {
       S.clear()
       t.print(`${bal.a} ${bal.b}`)
       t.step('after', 'One function, and two objects that never mix.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -84,7 +84,7 @@ export const build: Algorithm = {
       S.pop()
       t.print(`${m}:${String(s).padStart(2, '0')}`)
       t.step('after', 'The constructor is over. Nobody ever saw a half-made Timer.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -126,7 +126,7 @@ export const guard: Algorithm = {
       S.clear()
       t.print(String(bal))
       t.step('after', `The rule still holds, and it always will: no other code can reach the balance.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -158,7 +158,7 @@ export const shared: Algorithm = {
       S.clear()
       t.print(String(n + 1))
       t.step('after', `${n} ticket${n === 1 ? '' : 's'}, ${n} number${n === 1 ? '' : 's'}, and one counter.`)
-    })
+    }, { snug: true })
   },
 }
 

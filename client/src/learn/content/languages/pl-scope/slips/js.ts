@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -30,6 +32,8 @@ for (let p = 0; p < pupils; p++) {
   console.log(sum);
 }
 `,
+    grand: swap(solutions.marks, ['for (let p = 0', 'let sum = 0;\nfor (let p = 0'], ['  let sum = 0;\n', ''], ['  console.log(sum);\n}\n', '}\nconsole.log(sum);\n']),
+    'each-mark': swap(solutions.marks, ['    sum += mark;\n  }\n  console.log(sum);\n', '    sum += mark;\n    console.log(sum);\n  }\n']),
   },
   add: {
     last: prog`
@@ -96,6 +100,7 @@ for (const n of numbers) {
 }
 console.log(best);
 `,
+    'each-time': swap(solutions.best, ['best = n;\n', 'best = n;\n  console.log(best);\n'], ['}\nconsole.log(best);', '}']),
   },
   highest: {
     own: prog`
@@ -123,6 +128,8 @@ function highest(n) {
 
 for (const n of numbers) console.log(highest(n));
 `,
+    stuck: swap(solutions.highest, ['n > top', 'n < top']),
+    adds: swap(solutions.highest, ['if (n > top) top = n;', 'top += n;']),
   },
   limit: {
     fifty: prog`
@@ -139,6 +146,7 @@ if (school === 1) {
 } else {
   console.log(above(speed, limit));
 }
+console.log(limit);
 `,
     everywhere: prog`
 const limit = 30;
@@ -153,6 +161,7 @@ if (school === 1) {
 } else {
   console.log(above(speed, limit));
 }
+console.log(limit);
 `,
   },
 }

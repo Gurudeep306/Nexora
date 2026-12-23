@@ -870,7 +870,12 @@ export class TCalls {
     this.s.calls.push({ id: nextId(), name, vars: Object.entries(vars).map(([n, v]) => ({ id: nextId(), name: n, v })) })
     return this
   }
-  /** Rooms: a word under a room's name ("not here"), 0 being the innermost room. */
+  /** A call that finds no room: drawn as a dashed card that never became a frame. */
+  refuse(name: string, note?: string) {
+    this.s.calls.push({ id: nextId(), name, vars: [], note, refused: true })
+    return this
+  }
+  /** A word under a room's or a call's name ("not here"), 0 being the innermost one. An empty word hides a call's "waiting". */
   note(text: string | undefined, up = 0) {
     const c = this.call(up)
     if (c) c.note = text
@@ -1204,8 +1209,12 @@ export class TraceLimit extends Error {
   }
 }
 
-/** Run an algorithm body, turning the frame cap into a friendly final frame. */
-export function trace(body: (t: Tracer) => void): Frame[] {
+/**
+ * Run an algorithm body, turning the frame cap into a friendly final frame.
+ * `snug` draws it with tight spacing, for a picture with several parts whose
+ * text would shrink on a phone.
+ */
+export function trace(body: (t: Tracer) => void, opts: { snug?: boolean } = {}): Frame[] {
   const t = new Tracer()
   try {
     body(t)
@@ -1213,5 +1222,6 @@ export function trace(body: (t: Tracer) => void): Frame[] {
     if (!(e instanceof TraceLimit)) throw e
     t.frames.push({ step: '', note: 'The input is large, so the animation stops here. Try a smaller input to see every step.', structures: t.frames.at(-1)?.structures ?? [] })
   }
+  if (opts.snug) for (const f of t.frames) f.snug = true
   return t.frames
 }

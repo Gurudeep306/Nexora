@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-fn-value': prog`
+def add_step(n):
+    return n + {=step}
+
 def twice(f, x):                 # @call
     once = f(x)                  # @run1
     return f(once)               # @run2
@@ -30,12 +33,12 @@ def make_counter(count):         # @make
     return next_value            # @back
 
 a = make_counter({=start})
-a()                              # @call1
-a()                              # @call2
+print(a())                       # @call1
+print(a())                       # @call2
 b = make_counter({=start})       # @second
-b()                              # @call3,done`,
+print(b())                       # @call3,done`,
     'pl-fn-binding': prog`
-n = first                        # @start
+n = {=n}                         # @start
 def show():                      # @make
     return n                     # @call
 
@@ -443,6 +446,24 @@ print(a(10) + b(10))` },
     'cl-lam-js': { answer: 0, explain: 'What stands behind the colon is handed back by itself.' },
     'cl-bind-js': { answer: 1 },
     'cl-hof-lazy': { answer: 0, explain: 'map only works when somebody asks for the items: list(…), sum(…) or a for loop.' },
+    'cl-lam-fill': { code: prog`
+count_if(xs, lambda k: k > 4)` },
+    'cl-cap-nonlocal': { code: prog`
+def make_counter():
+    def next_value():
+        count = 0
+        count += 1
+        return count
+    return next_value` },
+    'cl-bind-py': { accept: ['3 3'], explain: 'All four share one k. When they are called, the loop is over and k is 3.', code: prog`
+fs = [lambda: k for k in range(4)]
+print(fs[0](), fs[3]())` },
+    'cl-bind-cpp': { code: prog`
+n = 10
+a = lambda: n
+n = 20
+b = lambda: n
+print(a(), b())` },
   },
 }
 export default pack

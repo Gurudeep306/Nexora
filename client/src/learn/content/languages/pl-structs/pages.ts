@@ -95,6 +95,7 @@ export const copies: Page = {
         { id: 'no-limit', out: ['Asha 82\nAsha 87\n', 'Ravi 98\nRavi 103\n', 'Meena 95\nMeena 100\n', 'Tara 0\nTara 5\n'], say: 'Ravi now has 103. What is the highest mark there is?' },
         { id: 'always-full', out: ['Asha 82\nAsha 100\n', 'Ravi 98\nRavi 103\n', 'Meena 95\nMeena 100\n', 'Tara 0\nTara 100\n'], say: 'Tara goes from 0 to 100. Did you take the larger of the two where you need the smaller?' },
         { id: 'old-too', out: ['Asha 87\nAsha 87\n', 'Ravi 100\nRavi 100\n', 'Meena 100\nMeena 100\n', 'Tara 5\nTara 5\n'], say: 'The first line changed as well. How many students are there really?', langs: ['python', 'js', 'java'] },
+        { id: 'all-or-nothing', out: ['Asha 82\nAsha 87\n', 'Ravi 98\nRavi 98\n', 'Meena 95\nMeena 100\n', 'Tara 0\nTara 5\n'], say: 'Ravi got nothing, though there was room for 2 more marks. What should happen when 5 is too many?' },
       ],
     },
     {
@@ -148,11 +149,13 @@ export const lists: Page = {
         { input: '1\nTara 40\n', output: 'Tara 40\n' },
         { input: '4\nAsha 70\nRavi 88\nMeena 88\nTara 61\n', output: 'Ravi 88\n' },
         { input: '2\nAsha 12\nRavi 99\n', output: 'Ravi 99\n' },
+        { input: '3\nAsha 50\nRavi 60\nMeena 90\n', output: 'Meena 90\n' },
       ],
       hints: ['Start with the first student as the best.', 'Go through the others and compare marks.', 'Replace the best only when the mark is strictly higher, so the first one wins a tie.'],
       slips: [
-        { id: 'last-tie', out: ['Ravi 91\n', 'Tara 40\n', 'Meena 88\n', 'Ravi 99\n'], say: 'Ravi and Meena both have 88, and Ravi came first. When may a new best replace the old one?' },
-        { id: 'lowest', out: ['Meena 74\n', 'Tara 40\n', 'Tara 61\n', 'Asha 12\n'], say: 'That is the lowest mark. Which way does your comparison point?' },
+        { id: 'last-tie', out: ['Ravi 91\n', 'Tara 40\n', 'Meena 88\n', 'Ravi 99\n', 'Meena 90\n'], say: 'Ravi and Meena both have 88, and Ravi came first. When may a new best replace the old one?' },
+        { id: 'lowest', out: ['Meena 74\n', 'Tara 40\n', 'Tara 61\n', 'Asha 12\n', 'Asha 50\n'], say: 'That is the lowest mark. Which way does your comparison point?' },
+        { id: 'too-early', out: ['Asha 82\n', 'Tara 40\n', 'Asha 70\n', 'Asha 12\n', 'Asha 50\n'], say: 'It hands back a student before everyone was compared. Where in the function does return stand?' },
       ],
     },
     {
@@ -209,6 +212,7 @@ export const enums: Page = {
       slips: [
         { id: 'swapped', out: ['30\n', '0\n', '35\n', '60\n', '150\n'], say: 'Two lights should last 55 seconds. Red is right; look at the second one.' },
         { id: 'no-yellow', out: ['30\n', '0\n', '55\n', '80\n', '190\n'], say: 'Right up to two lights, wrong from the third. How long is yellow?' },
+        { id: 'never-equal', out: ['5\n', '0\n', '10\n', '15\n', '35\n'], say: 'Every light lasts 5. The comparison is never true: a value of the enum is not the same as its name in quotes.', langs: ['python', 'js'] },
       ],
     },
     {

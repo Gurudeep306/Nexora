@@ -55,8 +55,10 @@ export const copy: Algorithm = {
       S.clear().gives(x + add)
       t.step('give', 'This time the caller wants what comes back.')
       S.pop('x')
-      t.print(String(x + add))
       t.step('ret2', `x = grow(x) stores it. That is how the caller's box changes: x is ${x + add}.`)
+      S.clear()
+      t.print(String(x + add))
+      t.step('done', 'The function never touched x. The caller did.')
     })
   },
 }
@@ -156,7 +158,8 @@ function shared(t: T, S: TCalls, xs: number[], lang: PlLang) {
   t.step('point', grow ? 'There was no room for a 4, so append made a new list. Only xs leads to it.' : 'Now xs is pointed at another list. nums is not asked.')
   t.ask({ q: 'What does nums show now?', answer: [9, ...xs.slice(1)].join(' '), wrong: [xs.join(' '), grow ? [9, ...xs.slice(1), 4].join(' ') : '0', 'nothing'] })
   S.pop().drop('two')
-  t.print([9, ...xs.slice(1)].join(' '))
+  // C and Java print the first number only; Python and Go write a list with brackets.
+  t.print({ c: '9', java: '9', python: `[${[9, ...xs.slice(1)].join(', ')}]`, go: `[${[9, ...xs.slice(1)].join(' ')}]` }[lang as string] ?? [9, ...xs.slice(1)].join(' '))
   t.step('done', `The caller sees the 9, and nothing of the ${grow ? '4' : 'other list'}.`)
 }
 
@@ -175,7 +178,7 @@ function copied(t: T, S: TCalls, xs: number[]) {
   S.put('one', 0, 9, 'active')
   t.step('put2', 'This 9 goes into the original.')
   S.clear().pop()
-  t.print([9, ...xs.slice(1)].join(' '))
+  t.print('9')
   t.step('done', 'One & decides whether the caller sees the change.')
 }
 
@@ -207,17 +210,19 @@ export const lend: Algorithm = {
   run: (inp, lang = 'python') => {
     const xs = nums(inp.nums, [3, 1, 2], 4)
     const guarded = ['c', 'cpp', 'rust'].includes(lang)
+    // Python has a sum of its own, so the lesson's variable doesn't take its name.
+    const sumName = lang === 'python' ? 'result' : 'sum'
     return trace((t) => {
       const S = t.calls('calls', 'Call stack')
       S.push(home(lang), {}).object('one', 'the list', xs).ref('nums', 'one')
       t.step('start', 'total only has to read the numbers.')
       t.ask({ q: 'How many numbers will be copied?', answer: 'none', wrong: ['all of them', 'only the first'] })
-      S.push('total', {}).ref('xs', 'one').set('sum', 0)
+      S.push('total', {}).ref('xs', 'one').set(sumName, 0)
       t.step('call', guarded ? 'One arrow goes over, however long the list. The type says: read only.' : 'One arrow goes over, however long the list is.')
       let sum = 0
       xs.forEach((x, i) => {
         sum += x
-        S.clear().put('one', i, x, 'active').set('sum', sum)
+        S.clear().put('one', i, x, 'active').set(sumName, sum)
         t.step('add', `Read ${x}. The sum is ${sum}.`)
       })
       S.clear()
@@ -228,7 +233,7 @@ export const lend: Algorithm = {
       }
       S.gives(sum)
       t.step('give', guarded ? `${sum} goes back.` : `${sum} goes back. Nothing here stops a function from writing: that total only reads is a promise.`)
-      S.pop('sum')
+      S.pop('total(nums)')
       t.print(String(sum))
       t.step('done', 'Nothing was copied, and the list is as it was.')
     })

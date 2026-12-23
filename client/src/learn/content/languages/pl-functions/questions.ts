@@ -24,7 +24,19 @@ export const questions: Question[] = [
 
   /* ── One name, two functions ── */
   { id: 'fn-ovl-which', topic: T, page: 'overloading', kind: 'mcq', difficulty: 'medium', title: 'area(4)', prompt: 'A program first defines `area` with one parameter, then `area` with two, and calls `area(4)`. In your language, what happens?', options: ['The one-parameter version runs', 'The second replaced the first, so the call goes wrong', 'The compiler refuses the second definition'], answer: 2, miss: ['Your language does not choose by the arguments.', 'Your language does not quietly replace a function.', 'Your language does not refuse. It lets the name be used again.'], explain: 'A name belongs to one function only, so the program does not compile.' },
-  { id: 'fn-ovl-langs', topic: T, page: 'overloading', kind: 'multi', difficulty: 'easy', title: 'Who overloads?', prompt: 'In which languages can two functions share a name and be told apart by their arguments? Select all.', options: ['C', 'C++', 'Java', 'Python', 'Go', 'Rust'], answers: [1, 2], explain: 'C++ and Java. C, Go and Rust refuse the second one; in Python it replaces the first.' },
+  {
+    id: 'fn-ovl-langs',
+    topic: T,
+    page: 'overloading',
+    kind: 'mcq',
+    difficulty: 'easy',
+    title: 'Two shapes',
+    prompt: 'A program needs the area of a square, from one number, and of a rectangle, from two. What fits your language best?',
+    options: ['Two functions with one name, `area`', 'Two functions, each with a name of its own', 'One function that first asks which shape it is'],
+    answer: 1,
+    miss: ['Your language does not keep both apart by their arguments.', 'It works, but your language can tell them apart by the arguments. One name is enough.', 'Then every caller has to name the shape and hand over numbers it does not need.'],
+    explain: 'A name belongs to one function here. So give each its own, and let the name say the shape.',
+  },
   { id: 'fn-ovl-return', topic: T, page: 'overloading', kind: 'mcq', difficulty: 'medium', title: 'Only the result differs', prompt: 'Even where names can be shared, two versions may not differ only in the type of their result. Why?', options: ['Results are always whole numbers', 'The call looks the same for both, so nothing can choose', 'It would make the program slower', 'The second would use too much memory'], answer: 1, miss: ['They can be of any type.', '', 'The choice is made before the program runs, so it costs no time.', 'A function takes little room, and nobody counts it here.'], explain: 'The choice is made from the arguments. `half(5)` says nothing about which result is wanted.' },
 
   /* ── Default arguments ── */

@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/go'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -42,6 +44,8 @@ func main() {
 	}
 }
 `,
+    grand: swap(solutions.marks, ['	for p := 0', '	sum := 0\n	for p := 0'], ['		sum := 0\n', ''], ['		fmt.Println(sum)\n	}\n', '	}\n	fmt.Println(sum)\n']),
+    'each-mark': swap(solutions.marks, ['			sum += mark\n		}\n		fmt.Println(sum)\n', '			sum += mark\n			fmt.Println(sum)\n		}\n']),
   },
   add: {
     last: prog`
@@ -128,6 +132,7 @@ func main() {
 	fmt.Println(best)
 }
 `,
+    'each-time': swap(solutions.best, ['			best = n\n		}\n', '			best = n\n		}\n		fmt.Println(best)\n'], ['	}\n	fmt.Println(best)\n', '	}\n']),
   },
   highest: {
     own: prog`
@@ -175,6 +180,8 @@ func main() {
 	}
 }
 `,
+    stuck: swap(solutions.highest, ['n > top', 'n < top']),
+    adds: swap(solutions.highest, ['if n > top {\n		top = n\n	}', 'top += n']),
   },
   limit: {
     fifty: prog`
@@ -197,6 +204,7 @@ func main() {
 	} else {
 		fmt.Println(above(speed, limit))
 	}
+	fmt.Println(limit)
 }
 `,
     everywhere: prog`
@@ -218,8 +226,10 @@ func main() {
 	} else {
 		fmt.Println(above(speed, limit))
 	}
+	fmt.Println(limit)
 }
 `,
+    leaks: swap(solutions.limit, ['limit := 30', 'limit = 30']),
   },
 }
 export default slips
