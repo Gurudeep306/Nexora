@@ -36,7 +36,7 @@ export const ring: Algorithm = {
       t.step('start', `n starts at ${n}.`, { n })
       let pass = 0
       for (;;) {
-        R.pass(pass + 1).go('test')
+        R.pass(n > 0 ? pass + 1 : null).go('test')
         // Belief to meet: the body runs once more, or at least once.
         if (n <= 0)
           t.ask(
@@ -74,8 +74,10 @@ export const doRing: Algorithm = {
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '0', min: 0, max: 9999 }],
   random: () => ({ n: String([0, 7, 47, 305][rint(0, 3)]) }),
   code: {},
-  run: (inp, _lang, words = {}) => {
+  run: (inp, lang, words = {}) => {
     let n = num(inp.n, 0, 0, 9999)
+    // Go and Rust have no loop with its test at the end: theirs asks when to break.
+    const leaves = lang === 'go' || lang === 'rust'
     const w = say(words, { before: 'count = 0', body: 'count += 1', step: 'n = n // 10', test: 'n > 0', after: 'print(count)' })
     return trace((t) => {
       const R = t.loop('ring', {
@@ -84,7 +86,7 @@ export const doRing: Algorithm = {
         after: w.after,
         counter: 'n',
         yes: '',
-        jumps: [{ from: 'test', to: 'out', label: 'false' }],
+        jumps: [{ from: 'test', to: 'out', label: leaves ? 'true' : 'false' }],
       })
       let count = 0
       R.go('in').count(n)
@@ -100,10 +102,10 @@ export const doRing: Algorithm = {
         t.step('step', `Drop the last digit: n is ${n}.`, { n, count })
         R.go('test')
         if (n <= 0) {
-          t.step('test', `Is ${n} above 0? No. Leave.`, { n, count })
+          t.step('test', leaves ? `Is ${n} equal to 0? Yes: break.` : `Is ${n} above 0? No. Leave.`, { n, count })
           break
         }
-        t.step('test', `Is ${n} above 0? Yes, go round again.`, { n, count })
+        t.step('test', leaves ? `Is ${n} equal to 0? No, go round again.` : `Is ${n} above 0? Yes, go round again.`, { n, count })
       }
       R.go('out')
       t.print(String(count))
@@ -154,7 +156,7 @@ export const forRing: Algorithm = {
           t.step('step', `Then the step: i is ${i + 1}.`, { i: i + 1, n })
         }
       }
-      R.pass(n + 1).go('test')
+      R.pass(null).go('test')
       // Belief to meet: the end counts too.
       t.ask(
         range
@@ -186,7 +188,7 @@ export const each: Algorithm = {
       const M = t.array('m', [], { label: 'm', capacity: 1, index: false })
       const S = t.array('total', [0], { label: 'total', index: false })
       let total = 0
-      t.step('start', `${a.length} marks, and a total of 0.`, { total })
+      t.step('start', `${a.length} mark${a.length === 1 ? '' : 's'}, and a total of 0.`, { total })
       a.forEach((v, i) => {
         // Belief to meet: the name holds a position.
         if (i === 1) t.ask({ q: 'What will m be on the second pass?', answer: String(v), wrong: ['1', String(a[0])] })
@@ -287,7 +289,7 @@ export const nested: Algorithm = {
   id: 'pl-loop-grid',
   title: 'A loop inside a loop',
   blurb: 'For every row, the inner loop runs from its start again. break leaves the inner loop only.',
-  legend: { active: 'looking here', found: 'found: break', done: 'looked at', dim: 'never looked at' },
+  legend: { active: 'looking here', pick: 'found: break', done: 'looked at', dim: 'never looked at' },
   inputs: [{ name: 'x', label: 'Look for', type: 'number', default: '8', min: 1, max: 9 }],
   random: () => ({ x: String(rint(1, 9)) }),
   code: {},
@@ -300,18 +302,23 @@ export const nested: Algorithm = {
       let seen = 0
       let hit = false
       let asked = false
+      let foundAt: [number, number] | null = null
       for (let r = 0; r < 3; r++) {
         if (hit && !asked) {
           asked = true
           t.ask({ q: 'That was break. Where does it go on?', answer: `Row ${r}`, wrong: ['After both loops', 'The next box'] })
         }
+        // One box stands out at a time: the last one found.
+        if (foundAt) G.role(...foundAt, 'done')
+        foundAt = null
         t.step('row', r ? `Next row: r is ${r}, and c starts at 0 again.` : 'The outer loop takes row 0.', { r })
         for (let c = 0; c < 3; c++) {
           seen++
           G.role(r, c, 'active')
           t.step('look', `Is ${grid[r][c]} equal to ${x}?`, { r, c })
           if (grid[r][c] === x) {
-            G.role(r, c, 'found')
+            G.role(r, c, 'pick')
+            foundAt = [r, c]
             for (let k = c + 1; k < 3; k++) G.role(r, k, 'dim')
             hit = true
             t.print(String(r))
@@ -332,7 +339,7 @@ export const largest: Algorithm = {
   id: 'pl-loop-max',
   title: 'Largest so far',
   blurb: 'One sentence is true after every pass: best is the largest of the items looked at.',
-  legend: { window: 'looked at', best: 'best so far', compare: 'being compared' },
+  legend: { window: 'looked at', pick: 'best so far', compare: 'being compared' },
   inputs: [{ name: 'a', label: 'Numbers', type: 'array', default: '31 74 12 90 55', maxLen: 8 }],
   random: () => ({ a: rarr(rint(4, 7), 1, 99).join(' ') }),
   code: {},
@@ -346,7 +353,7 @@ export const largest: Algorithm = {
       const paint = (upto: number, cmp?: number) => {
         A.clear()
         A.range(upto ? [{ from: 0, to: upto - 1, role: 'window', label: 'looked at' }] : [])
-        A.role(at, 'best')
+        A.role(at, 'pick')
         if (cmp != null) A.role(cmp, 'compare')
       }
       const vars = (i: number): Record<string, number> => (counted ? { best: raw[at], i } : { best: raw[at], x: raw[i] })

@@ -691,7 +691,9 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-swatch[data-tone='done'] { background: var(--bg); box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--text) 20%, var(--bg)); }
 :root[data-ui='ink'] .nm-swatch[data-tone='warn'] { background: var(--bg); box-shadow: inset 0 0 0 2px var(--warn); }
 :root[data-ui='ink'] .nm-swatch[data-tone='error'] { background: var(--bg); box-shadow: inset 0 0 0 2px var(--err); }
-:root[data-ui='ink'] .nm-swatch[data-tone='muted'] { opacity: 1; background: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 20%, var(--bg)); }
+:root[data-ui='ink'] .nm-swatch[data-tone='muted'] { opacity: 1; background: var(--bg); box-shadow: none; border: 1px dashed color-mix(in oklab, var(--text) 45%, var(--bg)); }
+:root[data-ui='ink'] .nm-swatch[data-tone='visited'] { background: color-mix(in oklab, var(--text) 12%, var(--bg)); }
+:root[data-ui='ink'] .nm-swatch[data-tone='named'] { background: var(--bg); box-shadow: inset 0 0 0 2px var(--link); }
 :root[data-ui='ink'] .nm-swatch[data-tone^='cat'] { background: color-mix(in oklab, var(--text) 12%, var(--bg)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 70%, var(--bg)); }
 
 /* parts drawn as pictograms (notes and old stages) take the line ink */

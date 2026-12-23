@@ -64,6 +64,8 @@ export interface PackBreak {
   kind: 'compile' | 'runtime' | 'wrong' | 'forever'
   /** The wrong line of `code`, counted from 1 (several, when each is a fair answer). The reader taps it before running. */
   line?: number | number[]
+  /** No line is wrong, one is missing: `line` is the one it should come after. */
+  missing?: true
   /** What the reader sees: the real message (paths trimmed) or the output. */
   shows: string
   /** Words the real message must contain, on any compiler version (compile and runtime). */

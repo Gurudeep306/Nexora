@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react'
+import { isTyping } from '@/components/shell/keys/keymap'
 
 /*
  * The reader's two side panels — the lesson list on the left and "On this
@@ -75,8 +76,7 @@ export function useReaderPanels() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return
-      const t = e.target as HTMLElement | null
-      if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return
+      if (isTyping(e.target)) return
       if (e.key === '[') {
         e.preventDefault()
         set({ left: !state.left })
