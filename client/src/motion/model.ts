@@ -150,6 +150,8 @@ export interface Structure {
   chains?: (string | null)[]
   /** array: small cells close together (bit strings, an input tape). */
   dense?: boolean
+  /** array: each cell as wide as its own text (words of a program), rows close together; for a line without pointers. */
+  fitted?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
   /** table: column names (headers). */

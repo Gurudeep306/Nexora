@@ -59,7 +59,11 @@ export function twoTrees(g: Grammar, word: string[], full: boolean): Lesson {
   }
   growTrees(m, g, trees, full)
   if (trees.length > 1) m.step('Two trees: ambiguous', endless ? 'A variable can turn back into itself here, so there is no last tree. Two are enough for the proof.' : trees.length > 2 ? `There are ${countText(g, word)} trees in all; these are two of them. Two are enough for the proof.` : 'There is no third tree. One such string is enough for the proof.', { result: `${countText(g, word)} trees` })
-  else m.step('Only one tree', 'This string proves nothing. The grammar is ambiguous as soon as any one string has two trees, so try another.', { result: '1 tree' })
+  else {
+    const n = depthFor(g)
+    const w = witness(g, n)
+    m.step('Only one tree', w === null ? `The whole search ends here. Checked: every other string of up to ${n} tokens has one tree too.` : 'This string proves nothing: one string with two trees is enough, and this grammar has one. Look for it.', { result: '1 tree' })
+  }
   return m.done()
 }
 

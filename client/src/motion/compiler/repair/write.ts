@@ -152,7 +152,7 @@ function brackets(src: string, table: Level[]): Lesson {
   const m = motion({ id: 'brackets', eyebrow: 'Write a grammar', title: 'Does this bracket change anything?' })
   new Lines(m, 't', 'Table, strongest first').show(table.map((l, i) => [String(i), `${l.ops.join('  ')}   from the ${l.side}`]))
   const row = m.array('line', toks, { title: 'The expression', index: false })
-  row.s.dense = true
+  row.s.fitted = true
   const ids = toks.map((_, i) => row.at(i))
   m.step('Take a pair away and look again', 'If the operators are still done in the same order, the pair was not needed.')
   let gone: number[] = []

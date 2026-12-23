@@ -95,7 +95,7 @@ function evaluate(src: string, table: Level[], withTree: boolean): Lesson {
   const m = motion({ id: 'evaluate', eyebrow: 'Precedence', title: 'The strongest operator goes first' })
   const box = new Lines(m, 't', 'Table, strongest first').show(tableRows(table))
   const row = m.array('line', toks, { title: 'The line', index: false })
-  row.s.dense = true
+  row.s.fitted = true
   const at = new Map<number, string>(toks.map((_, i) => [i, row.at(i)]))
   const forest = withTree && steps.length <= 6 ? m.tree('tree', { title: 'The tree' }) : null
   if (forest) {

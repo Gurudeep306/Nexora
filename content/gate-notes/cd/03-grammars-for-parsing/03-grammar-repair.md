@@ -326,7 +326,7 @@ Two trees are left.
 **Spot it:** no rule starts with its own variable, but the arrows make a loop.
 
 Make it direct. Put the rules of one variable into the other, and the loop becomes one step. Then
-the last section does the rest.
+the method for direct recursion does the rest.
 
 :::machine{#fig-indirect spec="cd-03-indirect" depth="quick"}
 :::

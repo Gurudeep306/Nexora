@@ -54,7 +54,7 @@ export const grammarLines = (g: Grammar): [string, string][] => g.vars.map((v) =
 
 export function tokenRow(m: Motion, word: string[], title = 'The string'): ArrayApi {
   const a = m.array('word', word.length ? word : [EPS], { title, index: false })
-  a.s.dense = true
+  a.s.fitted = true
   return a
 }
 
