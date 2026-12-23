@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "ll/first",
+  "title": "The token at the end of a chain",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A x",
+          "A → B",
+          "B → C y | z",
+          "C → w"
+        ]
+      }
+    ]
+  }
+}

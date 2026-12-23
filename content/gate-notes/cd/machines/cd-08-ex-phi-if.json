@@ -1,0 +1,28 @@
+{
+ "kind": "compiler",
+ "view": "code/phis",
+ "title": "One φ after the if",
+ "hint": "Only a variable that arrives in two versions needs φ.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "if",
+    "lines": [
+     "x = 1;",
+     "y = 2;",
+     "if (a > b) x = x + 1;",
+     "z = x + y;"
+    ]
+   },
+   {
+    "name": "both",
+    "lines": [
+     "x = 1;",
+     "if (a > b) x = 2; else x = 3;",
+     "z = x;"
+    ]
+   }
+  ]
+ }
+}

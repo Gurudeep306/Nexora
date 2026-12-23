@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "repair/brackets",
+  "title": "The same operator on both sides",
+  "data": {
+    "tables": [
+      {
+        "name": "From the left",
+        "table": [
+          "- left"
+        ]
+      },
+      {
+        "name": "From the right",
+        "table": [
+          "- right"
+        ]
+      }
+    ],
+    "tries": [
+      "( a - b ) - ( c - d )"
+    ]
+  }
+}

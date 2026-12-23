@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "Only calls that run",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "void q() { }",
+          "void p(n) {",
+          "  if (n > 1) q();",
+          "  else p(n + 1);",
+          "  q();",
+          "}",
+          "void main() {",
+          "  p(1);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

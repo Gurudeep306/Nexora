@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "When the end is ε",
+  "rest": "last",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "A → A a | ε"
+        ]
+      }
+    ]
+  }
+}

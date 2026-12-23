@@ -1,0 +1,62 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/linking",
+  "title": "Three files, loaded at 200",
+  "data": {
+    "files": [
+      {
+        "name": "a.o",
+        "defines": {
+          "main": 0
+        },
+        "code": [
+          {
+            "op": "CALL",
+            "ref": "f"
+          },
+          {
+            "op": "CALL",
+            "ref": "g"
+          },
+          {
+            "op": "HALT"
+          }
+        ]
+      },
+      {
+        "name": "b.o",
+        "defines": {
+          "f": 1
+        },
+        "code": [
+          {
+            "op": "NOP"
+          },
+          {
+            "op": "ADD"
+          },
+          {
+            "op": "RET"
+          }
+        ]
+      },
+      {
+        "name": "c.o",
+        "defines": {
+          "g": 0
+        },
+        "code": [
+          {
+            "op": "SUB"
+          },
+          {
+            "op": "RET"
+          }
+        ]
+      }
+    ],
+    "bases": [
+      200
+    ]
+  }
+}

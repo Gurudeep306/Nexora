@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/share",
+  "title": "The same symbol, two sets",
+  "data": {"rules": ["S → a A b | d A c", "A → x"], "items": ["S → a A • b", "S → d A • c"]}
+}

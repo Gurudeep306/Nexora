@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "A copy that has gone stale",
+ "data": {
+  "tries": [
+   {
+    "name": "y changes",
+    "lines": [
+     "x = y",
+     "y = z + 1",
+     "w = x + y"
+    ]
+   }
+  ],
+  "need": [
+   "w"
+  ]
+ }
+}

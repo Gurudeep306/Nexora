@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "runtime/count",
+  "title": "Count the calls and the records",
+  "data": {
+    "program": [
+      "void c() { }",
+      "void b(n) {",
+      "  c();",
+      "  if (n > 0) b(n - 1);",
+      "}",
+      "void a() {",
+      "  b(1);",
+      "  c();",
+      "}",
+      "void main() {",
+      "  a();",
+      "}"
+    ],
+    "at": 5
+  }
+}

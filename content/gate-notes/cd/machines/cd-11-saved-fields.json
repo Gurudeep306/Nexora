@@ -1,0 +1,65 @@
+{
+ "kind": "compiler",
+ "view": "blocks/saved",
+ "title": "Loads of two fields",
+ "data": {
+  "turns": [
+   "20",
+   "100"
+  ],
+  "before": [
+   {
+    "code": "z = r->w + 1",
+    "runs": "once"
+   },
+   {
+    "code": "s = s + r->w",
+    "runs": "turn"
+   },
+   {
+    "code": "s = s + r->h",
+    "runs": "turn"
+   },
+   {
+    "code": "i = i + 1",
+    "runs": "turn"
+   }
+  ],
+  "after": [
+   {
+    "code": "a = r->w",
+    "runs": "once"
+   },
+   {
+    "code": "b = r->h",
+    "runs": "once"
+   },
+   {
+    "code": "z = a + 1",
+    "runs": "once"
+   },
+   {
+    "code": "s = s + a",
+    "runs": "turn"
+   },
+   {
+    "code": "s = s + b",
+    "runs": "turn"
+   },
+   {
+    "code": "i = i + 1",
+    "runs": "turn"
+   }
+  ],
+  "count": [
+   {
+    "name": "additions",
+    "sign": "+"
+   },
+   {
+    "name": "loads",
+    "sign": "->"
+   }
+  ]
+ }
+}
