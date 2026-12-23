@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/phases",
+  "title": "x = y + 2 * 3 through every phase",
+  "data": {
+    "tries": [
+      "x = y + 2 * 3",
+      "x = 2 * 3"
+    ]
+  }
+}

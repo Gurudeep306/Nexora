@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "An end marker closes the if",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "With fi",
+        "rules": [
+          "S → if S fi | if S else S fi | x"
+        ]
+      }
+    ],
+    "tries": [
+      "if if x else x fi fi",
+      "if if x fi else x fi"
+    ]
+  }
+}

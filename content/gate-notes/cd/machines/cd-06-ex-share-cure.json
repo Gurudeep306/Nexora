@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "lr/fewer",
+  "title": "Two conflicts disappear",
+  "data": {
+    "from": "slr",
+    "to": "lalr",
+    "grammars": [
+      {
+        "name": "Two empty rules",
+        "rules": [
+          "S → AaAb | BbBa",
+          "A → ε",
+          "B → ε"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "lr/place",
+  "title": "One look is enough",
+  "data": {
+    "grammars": [
+      {
+        "name": "Sums to the end",
+        "rules": [
+          "E → T + E | T",
+          "T → id"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "The argument travels as text",
+  "hint": "By name it is worked out at every use. By need, only at the first.",
+  "data": {
+    "focus": "passing",
+    "passing": "name",
+    "choose": [
+      "passing"
+    ],
+    "compare": "passing",
+    "tries": [
+      {
+        "name": "i + j",
+        "lines": [
+          "int i = 1;",
+          "int j = 10;",
+          "void f(x) {",
+          "  print(x);",
+          "  i = 5;",
+          "  print(x);",
+          "}",
+          "void main() {",
+          "  f(i + j);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

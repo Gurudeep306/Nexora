@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "ll/follow",
+  "title": "Two symbols that may vanish",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A B C d",
+          "A → a",
+          "B → b | ε",
+          "C → c | ε"
+        ]
+      }
+    ]
+  }
+}

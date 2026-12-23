@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "registers/code",
+  "title": "Numbers inside the instruction",
+  "data": {
+    "tries": [
+      "(a - 1) * (b + 2)"
+    ]
+  }
+}

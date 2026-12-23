@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/signs",
+  "title": "No sign, two trees",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → A B",
+          "A → a | a b",
+          "B → b c | c"
+        ]
+      }
+    ]
+  }
+}

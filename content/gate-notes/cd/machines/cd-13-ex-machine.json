@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "registers/race",
+  "title": "The other machine",
+  "hint": "OP m, R: the second operand must be in the register.",
+  "data": {
+    "tries": [
+      "(a + b) - (c - d)"
+    ],
+    "machines": [
+      "left"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "Propagation, then folding",
+ "data": {
+  "tries": [
+   {
+    "name": "Two steps",
+    "lines": [
+     "a = 3",
+     "b = a + 4"
+    ]
+   }
+  ],
+  "need": [
+   "b"
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "compiler",
+  "view": "ll/sort",
+  "title": "Name the first thing you see",
+  "data": {
+    "grammars": [
+      [
+        "A → A b | c",
+        [
+          "A → A b | c"
+        ]
+      ],
+      [
+        "S → a S | a",
+        [
+          "S → a S | a"
+        ]
+      ],
+      [
+        "S → a S b | ε",
+        [
+          "S → a S b | ε"
+        ]
+      ],
+      [
+        "S → A b, A → b A | ε",
+        [
+          "S → A b",
+          "A → b A | ε"
+        ]
+      ]
+    ]
+  }
+}

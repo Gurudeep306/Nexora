@@ -15,6 +15,8 @@ import { turingSpecProblems, type TuringSpec } from './turing/spec.ts'
 import { decideProblems, type DecideSpec } from './decide/spec.ts'
 import { matchProblems, type MatchSpec } from './matching/spec.ts'
 import { grammarSpecProblems, type GrammarSpec } from './grammars/spec.ts'
+import { compilerProblems } from './compiler/spec.ts'
+import type { CompilerSpec } from './compiler/view.ts'
 import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
 
 /** kind → the check that refuses a bad file ([] when it is good). */
@@ -25,11 +27,13 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   matching: matchProblems,
   revision: revisionProblems,
   grammar: grammarSpecProblems,
+  // Compiler Design: one shell, a file of views per chapter (docs/ui/compiler-figures.md).
+  compiler: compilerProblems,
   // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
   ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
 }
 
-export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | ConstructSpec
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | ConstructSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined

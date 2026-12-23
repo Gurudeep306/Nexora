@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "blocks/dag",
+ "title": "A store between two reads",
+ "data": {
+  "tries": [
+   {
+    "name": "Array",
+    "lines": [
+     "x = a[i]",
+     "a[j] = y",
+     "z = a[i]"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "kind": "compiler",
+ "view": "blocks/dag",
+ "title": "The DAG grows line by line",
+ "hint": "Look first. Draw only what is not there.",
+ "data": {
+  "tries": [
+   {
+    "name": "Names change",
+    "lines": [
+     "p = q + r",
+     "q = p * s",
+     "t = q + r",
+     "r = p * s"
+    ]
+   },
+   {
+    "name": "Twins",
+    "lines": [
+     "x = a + b",
+     "y = a + b",
+     "z = x * y"
+    ]
+   },
+   {
+    "name": "In disguise",
+    "lines": [
+     "x = a + b",
+     "y = x - b",
+     "z = y + b"
+    ]
+   }
+  ]
+ }
+}

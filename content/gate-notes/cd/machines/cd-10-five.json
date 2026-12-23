@@ -1,0 +1,30 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "One call, five rules",
+  "hint": "Switch the rule. Look at what stands in the record of f, and what happens when f ends.",
+  "data": {
+    "focus": "passing",
+    "choose": [
+      "passing"
+    ],
+    "compare": "passing",
+    "tries": [
+      {
+        "name": "f(a)",
+        "lines": [
+          "int a = 1;",
+          "void f(x) {",
+          "  x = x + 1;",
+          "  a = a + 10;",
+          "  print(x);",
+          "}",
+          "void main() {",
+          "  f(a);",
+          "  print(a);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "compiler",
+ "view": "flow/reuse",
+ "title": "Your turn: reuse or compute again?",
+ "data": {
+  "graph": ["B1: a = b + c; d = b * e -> B2 B3", "B2: c = a + 1 -> B4", "B3: x = b + c -> B4", "B4: y = b * e; z = b + c"],
+  "blocks": ["B3", "B4"]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "compiler",
+ "view": "blocks/alias",
+ "title": "Two pointers",
+ "data": {
+  "cells": [
+   3,
+   8,
+   6
+  ],
+  "names": [
+   "a",
+   "b",
+   "c"
+  ],
+  "read": "x = *p",
+  "store": "*q = x + 2",
+  "again": "y = *p",
+  "i": "p",
+  "j": "q",
+  "at": [
+   0,
+   0
+  ],
+  "plus": 2
+ }
+}

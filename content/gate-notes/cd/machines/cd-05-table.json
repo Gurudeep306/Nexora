@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/table",
+  "title": "One cell decides every move",
+  "hint": "The number under a symbol is the state that came with it.",
+  "data": {"rules": ["S → ( S ) | a"], "tries": ["( a )", "( ( a ) )", "( a", "a )"]}
+}

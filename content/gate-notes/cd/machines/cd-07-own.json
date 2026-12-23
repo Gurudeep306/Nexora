@@ -1,0 +1,45 @@
+{
+  "kind": "compiler",
+  "view": "attributes/own",
+  "title": "Run your own rules",
+  "hint": "Press “Write your own”, change a rule or the input, and see the tree.",
+  "rest": "last",
+  "data": {
+    "schemes": [
+      {
+        "name": "depth of brackets",
+        "show": [
+          "d"
+        ],
+        "lines": [
+          "S → ( S1 ) S2 { S.d = max(S1.d + 1, S2.d) }",
+          "S → ε { S.d = 0 }",
+          "input: ( ( ) )"
+        ]
+      },
+      {
+        "name": "smallest number",
+        "show": [
+          "min"
+        ],
+        "lines": [
+          "L → L1 , num { L.min = min(L1.min, num.val) }",
+          "L → num { L.min = num.val }",
+          "input: 7 , 3 , 5"
+        ]
+      },
+      {
+        "name": "tokens",
+        "show": [
+          "n"
+        ],
+        "lines": [
+          "E → E1 + T { E.n = E1.n + T.n + 1 }",
+          "E → T { E.n = T.n }",
+          "T → id { T.n = 1 }",
+          "input: a + b + c"
+        ]
+      }
+    ]
+  }
+}

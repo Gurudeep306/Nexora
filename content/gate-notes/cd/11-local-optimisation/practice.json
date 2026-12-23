@@ -1,0 +1,740 @@
+[
+ {
+  "id": "nx-cd-11-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "This code sorts an array by swapping neighbours. How many basic blocks does it have?\n\n```\n 1  i = n - 1\n 2  if i < 1 goto 15\n 3  j = 0\n 4  if j >= i goto 13\n 5  k = j + 1\n 6  x = a[j]\n 7  y = a[k]\n 8  if x <= y goto 11\n 9  a[j] = y\n10  a[k] = x\n11  j = k\n12  goto 4\n13  i = i - 1\n14  goto 2\n15  return\n```\n",
+  "answer": 9,
+  "solution": [
+   "The jumps name lines 15, 13, 11, 4 and 2.",
+   "The lines after the jumps at 2, 4, 8, 12 and 14 are 3, 5, 9, 13 and 15.",
+   "With line 1 the set is {1, 2, 3, 4, 5, 9, 11, 13, 15}, so there are 9 blocks."
+  ],
+  "concept": "Put line 1, all targets and all “jump + 1” lines in one set and count it.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "Lines 13 and 15 are both a target and the line after a jump. Count each once."
+   },
+   {
+    "answer": 6,
+    "why": "This counts line 1 and the five targets, and forgets the lines after the jumps."
+   }
+  ],
+  "blocks": [
+   "trick-one-set",
+   "ex-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these lines are leaders?\n\n```\n1  x = 5\n2  y = 0\n3  y = y + x\n4  x = x - 1\n5  if x > 0 goto 3\n6  if y > 9 goto 8\n7  y = 9\n8  return y\n```\n",
+  "options": [
+   {
+    "l": "A",
+    "t": "Line 2"
+   },
+   {
+    "l": "B",
+    "t": "Line 3"
+   },
+   {
+    "l": "C",
+    "t": "Line 6"
+   },
+   {
+    "l": "D",
+    "t": "Line 7"
+   }
+  ],
+  "answer": [
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Line 1 is the first line. The targets are 3 and 8.",
+   "The jumps stand on lines 5 and 6, so lines 6 and 7 follow a jump.",
+   "The leaders are 1, 3, 6, 7 and 8. Line 2 is an ordinary line after an ordinary line."
+  ],
+  "concept": "A line is a leader if it is the first, a target, or right after a jump. A jump itself can be a leader.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Line 2 runs only after line 1, so both are in one block."
+   }
+  ],
+  "blocks": [
+   "ex-blocks",
+   "trick-one-set"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-01-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The control flow graph of this code is drawn with an ENTRY node and an EXIT node. How many nodes and edges does it have?\n\n```\n1  p = 1\n2  i = 1\n3  p = p * i\n4  if p > 99 goto 7\n5  i = i + 1\n6  if i <= n goto 3\n7  return p\n```\n",
+  "options": [
+   {
+    "l": "A",
+    "t": "6 nodes and 7 edges"
+   },
+   {
+    "l": "B",
+    "t": "4 nodes and 5 edges"
+   },
+   {
+    "l": "C",
+    "t": "6 nodes and 6 edges"
+   },
+   {
+    "l": "D",
+    "t": "4 nodes and 7 edges"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The leaders are 1, 3, 5 and 7, so there are 4 blocks. With ENTRY and EXIT there are 6 nodes.",
+   "Every block has one way out, two of them have a condition, and ENTRY has one: $4 + 2 + 1 = 7$ edges."
+  ],
+  "concept": "With ENTRY and EXIT: edges = blocks + conditional jumps + 1.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This is the graph without ENTRY and EXIT."
+   },
+   {
+    "answer": "C",
+    "why": "The arrow back from line 6 to line 3 is missing."
+   },
+   {
+    "answer": "D",
+    "why": "These edges include those of ENTRY and EXIT, but the nodes do not."
+   }
+  ],
+  "blocks": [
+   "trick-edges",
+   "ex-edges"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many control flow paths lead from the start of this function to one of its `return` statements?\n\n```c\nint f(int a, int b, int c) {\n    if (a < 0) return 0;\n    if (b < 0) b = 0; else b = b + 1;\n    if (c < 0) c = 0;\n    return a + b + c;\n}\n```",
+  "answer": 5,
+  "solution": [
+   "If a is negative, the function returns at once. That is 1 path.",
+   "Otherwise the second `if` has 2 ways and the third has 2 ways, also without an `else`: $2 \\times 2 = 4$.",
+   "The total is $1 + 4 = 5$."
+  ],
+  "concept": "A branch that returns skips the rest, so add it and do not multiply it.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is $2 \\times 2 \\times 2$. But the path that returns early never meets the other two tests."
+   },
+   {
+    "answer": 3,
+    "why": "The third `if` has no `else`, and it still has two ways."
+   }
+  ],
+  "blocks": [
+   "trick-row-inside",
+   "ex-paths"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Program P has five `if … else` statements, one after the other. Program Q also has five, but each of them is the whole `then` part of the one before it. How many control flow paths do P and Q have?",
+  "options": [
+   {
+    "l": "A",
+    "t": "32 and 32"
+   },
+   {
+    "l": "B",
+    "t": "32 and 6"
+   },
+   {
+    "l": "C",
+    "t": "10 and 6"
+   },
+   {
+    "l": "D",
+    "t": "32 and 5"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In P every choice is free, so the counts are multiplied: $2^5 = 32$.",
+   "In Q the innermost has 2 paths. Each one around it adds its `else` part, which is 1 path: 2, 3, 4, 5, 6."
+  ],
+  "concept": "In a row multiply, inside add.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Q was treated like P. An inner choice is met only on one side of the outer one."
+   },
+   {
+    "answer": "C",
+    "why": "In P the paths were added. But the choices follow each other, so they are multiplied."
+   },
+   {
+    "answer": "D",
+    "why": "The innermost `if` alone has 2 paths, so Q has one more than 5."
+   }
+  ],
+  "blocks": [
+   "trick-row-inside",
+   "ex-paths-nested"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these sentences are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A control flow graph can have a cycle, and a syntax tree cannot."
+   },
+   {
+    "l": "B",
+    "t": "In a syntax tree, no node has two parents."
+   },
+   {
+    "l": "C",
+    "t": "A control flow graph has one node for each statement."
+   },
+   {
+    "l": "D",
+    "t": "No node of a control flow graph has more than two successors."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The body of a `while` goes back to the test, which closes a cycle in the flow graph. A tree never has a cycle. So A is true.",
+   "In a tree every node except the root has exactly one parent. So B is true.",
+   "A basic block with five statements is one node, and the block of a `switch` can have more than two successors. So C and D are false."
+  ],
+  "concept": "Test each sentence on a loop and on a switch.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Statements that always run together share one node of the flow graph."
+   },
+   {
+    "answer": "D",
+    "why": "A `switch` with three cases has more than two successors."
+   }
+  ],
+  "blocks": [
+   "trick-test-loop",
+   "fig-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The DAG of this basic block, with every line taken as written, has $n$ nodes and $e$ edges. What is $n + e$?\n\n```\na = b * c\nd = b * c\ne = a + d\nb = e - c\nf = b * c\n```\n",
+  "answer": 14,
+  "solution": [
+   "The leaves are b and c.",
+   "The first two lines share one node. Then come the sum e and the difference b.",
+   "The last product uses the new b, so it is a new node. That makes 4 operator nodes.",
+   "So $n = 2 + 4 = 6$ and $e = 2 \\times 4 = 8$, and $n + e = 14$."
+  ],
+  "concept": "Nodes are leaves plus new operator nodes, and each operator with two operands has two edges.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "The last `b * c` was joined to the first. But b was written in line 4."
+   },
+   {
+    "answer": 17,
+    "why": "The first two lines were drawn as two nodes. Neither b nor c changes between them."
+   }
+  ],
+  "blocks": [
+   "trick-count-parts",
+   "trap-old-name"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-02-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The DAG of this basic block is built line by line. Which of these lines add a **new operator node**?\n\n```\n1  t = x - y\n2  u = y - x\n3  v = t\n4  w = v * u\n5  z = u * t\n6  x = w + z\n```\n",
+  "options": [
+   {
+    "l": "A",
+    "t": "Line 2"
+   },
+   {
+    "l": "B",
+    "t": "Line 3"
+   },
+   {
+    "l": "C",
+    "t": "Line 4"
+   },
+   {
+    "l": "D",
+    "t": "Line 5"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Line 2 has the operands of line 1 in the other order. For minus that is a new value.",
+   "Line 3 is a copy: v becomes a second label on the node of t.",
+   "Line 4 is a new product. Line 5 multiplies the same two nodes, and the order does not matter for a product, so it is found."
+  ],
+  "concept": "Look at the nodes the operands sit on now, not at their names.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A copy never makes a node."
+   },
+   {
+    "answer": "D",
+    "why": "v and t sit on one node, so `u * t` is the product of line 4."
+   }
+  ],
+  "blocks": [
+   "fig-dag",
+   "ex-dag-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All variables are integers. How many nodes and edges does the DAG of this block have when lines are compared as written, and how many does the **smallest** DAG have?\n\n```\np = a - b\nq = p + b\nr = q - b\ns = r + q\n```\n",
+  "options": [
+   {
+    "l": "A",
+    "t": "6 and 8, then 6 and 8"
+   },
+   {
+    "l": "B",
+    "t": "6 and 8, then 5 and 6"
+   },
+   {
+    "l": "C",
+    "t": "6 and 8, then 4 and 4"
+   },
+   {
+    "l": "D",
+    "t": "6 and 8, then 3 and 2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "As written, no two lines have the same operator over the same nodes. With leaves a and b there are $2 + 4 = 6$ nodes and 8 edges.",
+   "With formulas: q = (a − b) + b = a, and r = a − b, which is p.",
+   "Then s = p + a is the only other new node. The smallest DAG has a, b, p and s: 4 nodes and 4 edges."
+  ],
+  "concept": "For the smallest DAG, write each value with start values only and join equal formulas.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is the graph as written both times."
+   },
+   {
+    "answer": "B",
+    "why": "q is just a, so it needs no node of its own."
+   },
+   {
+    "answer": "D",
+    "why": "s = p + a is a new value, so there are two operator nodes."
+   }
+  ],
+  "blocks": [
+   "trick-start-values",
+   "ex-dag-disguise"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "After this basic block only x is needed. The block is written back from its DAG, without using laws of algebra. How many lines does it have?\n\n```\nt1 = a * b\nt2 = t1 + c\nt3 = a * b\nt4 = t3 + c\nt5 = t2 * t4\nt6 = t1 - d\nx = t5\n```\n",
+  "answer": 3,
+  "solution": [
+   "t3 sits on the node of t1, and t4 on the node of t2.",
+   "t6 is not needed later and nothing uses it, so its node is dropped.",
+   "x is a second label on the node of t5. The nodes left are a product, a sum and a product: `t1 = a * b`, `t2 = t1 + c`, `x = t2 * t2`."
+  ],
+  "concept": "Lines left = operator nodes that a needed name still uses.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Either t6 was kept, or the copy into x was written as a line of its own."
+   },
+   {
+    "answer": 5,
+    "why": "The repeated `a * b` and `… + c` were computed twice."
+   }
+  ],
+  "blocks": [
+   "ex-rebuild",
+   "trick-strike-roots"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Every line of this block writes a different temporary. In which order may the lines also be computed?\n\n```\nt1 = a + b\nt2 = t1 * c\nt3 = d - e\nt4 = t3 / t1\nt5 = t2 + t4\n```\n",
+  "options": [
+   {
+    "l": "A",
+    "t": "t1, t4, t3, t2, t5"
+   },
+   {
+    "l": "B",
+    "t": "t3, t2, t1, t4, t5"
+   },
+   {
+    "l": "C",
+    "t": "t1, t3, t2, t5, t4"
+   },
+   {
+    "l": "D",
+    "t": "t3, t1, t4, t2, t5"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "t2 and t4 need t1, t4 needs t3, and t5 needs t2 and t4.",
+   "Only t3, t1, t4, t2, t5 has every line after the lines it needs."
+  ],
+  "concept": "An order is allowed when every node comes after its children.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "t4 stands before t3, which it needs."
+   },
+   {
+    "answer": "B",
+    "why": "t2 stands before t1."
+   },
+   {
+    "answer": "C",
+    "why": "t5 stands before t4."
+   }
+  ],
+  "blocks": [
+   "trick-valid-order",
+   "ex-rebuild-orders"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A block holds `y = x` and later `z = y * 4`, and neither x nor y is written in between. A compiler changes the second line to `z = x * 4`. What is this change called?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Constant folding"
+   },
+   {
+    "l": "B",
+    "t": "Constant propagation"
+   },
+   {
+    "l": "C",
+    "t": "Copy propagation"
+   },
+   {
+    "l": "D",
+    "t": "Common subexpression elimination"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The operator is still there, so nothing was computed or found again.",
+   "A name was replaced by the name it is a copy of. That is copy propagation."
+  ],
+  "concept": "Name the change by what changed in the line.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Folding computes an operation on numbers. The product is still there."
+   },
+   {
+    "answer": "B",
+    "why": "x is a name, not a number."
+   },
+   {
+    "answer": "D",
+    "why": "Then the product itself would be replaced by a name."
+   }
+  ],
+  "blocks": [
+   "fig-optimise",
+   "trick-fold-or-spread"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Only v is needed after this block.\n\n```\nk = 2 * 8\nt = k * x\nu = k * x\nv = u + y\n```\n\nThe compiler turns it into\n\n```\nt = 16 * x\nv = t + y\n```\n\nWhich of these optimisations were used?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Constant folding"
+   },
+   {
+    "l": "B",
+    "t": "Common subexpression elimination"
+   },
+   {
+    "l": "C",
+    "t": "Strength reduction"
+   },
+   {
+    "l": "D",
+    "t": "Dead code elimination"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "`2 * 8` became 16, which is constant folding, and 16 took the place of k.",
+   "`k * x` was computed twice and is now computed once, which is common subexpression elimination.",
+   "The lines for k and u are gone because nobody reads them any more: dead code elimination.",
+   "The product is still a product, so no operator became cheaper."
+  ],
+  "concept": "Follow each line from the old block to the new one and ask what changed.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Strength reduction would turn `16 * x` into `x << 4`. It is still a multiplication."
+   }
+  ],
+  "blocks": [
+   "fig-optimise",
+   "ex-name-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A compiler wants to change the last line of this function to `return x + x;`.\n\n```c\nint g(int *a, int i, int j) {\n    int x = a[i];\n    a[j] = 2 * x;\n    return a[i] + x;\n}\n```\n\nExactly when does the changed function return a different value?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Never"
+   },
+   {
+    "l": "B",
+    "t": "When i = j and `a[i]` is not 0"
+   },
+   {
+    "l": "C",
+    "t": "Whenever i = j"
+   },
+   {
+    "l": "D",
+    "t": "Whenever i and j are different"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "If i and j differ, the store leaves `a[i]` alone, and both return 2x.",
+   "If i = j, the store writes 2x into `a[i]`. The original returns 3x and the changed one 2x.",
+   "These are equal only when x = 0. So the results differ exactly when i = j and `a[i]` is not 0."
+  ],
+  "concept": "Set the two places equal, then ask whether the store writes a different value.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "With i = j and x = 5 the values are 15 and 10."
+   },
+   {
+    "answer": "C",
+    "why": "With i = j and x = 0 the store writes 0 again, and nothing changes."
+   },
+   {
+    "answer": "D",
+    "why": "Then the store goes to another element."
+   }
+  ],
+  "blocks": [
+   "fig-alias",
+   "trick-make-equal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Common subexpression elimination is applied to this code. How many additions are executed afterwards?\n\n```c\ny = (a + b) + (c + d);\nfor (i = 0; i < 60; i = i + 2) {\n    if (y > i) p = p + (a + b);\n    else       q = q + (c + d);\n}\n```",
+  "answer": 63,
+  "solution": [
+   "Before the loop: a + b, c + d and their sum, which is 3 additions. Both sums are kept in temporaries.",
+   "The loop has 60 / 2 = 30 turns. In each, one branch runs with 1 addition, and `i = i + 2` is another.",
+   "The total is $3 + 30 \\times 2 = 63$."
+  ],
+  "concept": "Executed = before the loop + turns × one turn, and the counter counts.",
+  "common_wrong": [
+   {
+    "answer": 33,
+    "why": "The addition in `i = i + 2` was forgotten."
+   },
+   {
+    "answer": 93,
+    "why": "This is the count before the optimisation."
+   },
+   {
+    "answer": 123,
+    "why": "60 turns were used. i goes up by 2, so there are 30."
+   }
+  ],
+  "blocks": [
+   "ex-saved",
+   "trick-one-branch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Every product that can move is moved as far out of the loops as possible, and nothing else is changed. How many multiplications are executed?\n\n```c\nfor (i = 0; i < 8; i++)\n    for (j = 0; j < 5; j++)\n        s = s + x * x + i * i + i * j;\n```",
+  "answer": 49,
+  "solution": [
+   "`x * x` never changes, so it goes in front of both loops: 1.",
+   "`i * i` changes only with i, so it goes between the loops: 8.",
+   "`i * j` changes in every inner turn and stays: $8 \\times 5 = 40$.",
+   "The total is $1 + 8 + 40 = 49$."
+  ],
+  "concept": "A product moves out only as far as the loop that writes one of its operands.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "This is the count before the change: 3 in each of 40 turns."
+   },
+   {
+    "answer": 41,
+    "why": "`i * i` was moved in front of both loops, but it changes with i."
+   }
+  ],
+  "blocks": [
+   "ex-saved-nested",
+   "trick-who-writes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-03-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a loop, i starts at 3 and goes up by 5 in every turn, and the line `t = 6 * i + 4` is computed once per turn. Strength reduction starts t with the value $q$ in front of the loop and uses `t = t + p` in it. What is $p + q$?",
+  "answer": 52,
+  "solution": [
+   "In the first turn t is $6 \\times 3 + 4 = 22$, so $q = 22$.",
+   "When i grows by 5, t grows by $6 \\times 5 = 30$, so $p = 30$. The sum is 52."
+  ],
+  "concept": "The new step is factor × step, and the constant part changes only the start.",
+  "common_wrong": [
+   {
+    "answer": 56,
+    "why": "The 4 was added to the step too. It is the same in every turn, so it cancels."
+   },
+   {
+    "answer": 28,
+    "why": "The step of i was forgotten: 22 + 6."
+   }
+  ],
+  "blocks": [
+   "trick-step-times",
+   "fig-reduce"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-11-03-q07",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these sentences are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A line whose operands the loop never writes gives the same value in every turn."
+   },
+   {
+    "l": "B",
+    "t": "Such a line may always be moved in front of a `while` loop."
+   },
+   {
+    "l": "C",
+    "t": "Loop unrolling makes the loop run fewer tests."
+   },
+   {
+    "l": "D",
+    "t": "Peephole optimisation needs the control flow graph of the whole program."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: with the same operands in every turn, the value is the same. That is what loop-invariant means.",
+   "B: a `while` loop may run zero times. Then the moved line runs although it should not, and its name gets a new value.",
+   "C: after unrolling, one test serves two or more copies of the body.",
+   "D: a peephole sees only a few neighbouring lines and needs no graph."
+  ],
+  "concept": "Invariant means equal in every turn. Moving it is safe only if the loop would have computed it.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Try a loop that runs zero times and a name that is read after it."
+   },
+   {
+    "answer": "D",
+    "why": "The window is small, and that is the whole idea."
+   }
+  ],
+  "blocks": [
+   "ex-loops-zero",
+   "ex-loops-unroll"
+  ],
+  "source": "nexora"
+ }
+]

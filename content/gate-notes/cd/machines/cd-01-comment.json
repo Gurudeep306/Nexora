@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "lexer/count",
+  "title": "A comment never reaches the parser",
+  "data": {
+    "tries": [
+      "x = 1; /* one */ y = 2;",
+      "/* x = 1; */",
+      "x = y /* half */ / 2;"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/place",
+  "title": "One token too short",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two tokens needed",
+        "rules": [
+          "S → Aab | Bac",
+          "A → d",
+          "B → d"
+        ]
+      }
+    ]
+  }
+}

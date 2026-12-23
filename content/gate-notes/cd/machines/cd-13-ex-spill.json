@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "registers/colour",
+  "title": "Two triangles, two registers",
+  "data": {
+    "graphs": [
+      "a-b a-c b-c c-d c-e d-e"
+    ],
+    "k": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "ll/functions",
+  "title": "One more call for every a",
+  "data": {
+    "rules": [
+      "L → a L | b"
+    ],
+    "tries": [
+      "a a a b",
+      "b"
+    ]
+  }
+}

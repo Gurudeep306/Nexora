@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "The loop needs a second round",
+ "data": {
+  "kind": "live",
+  "graphs": [
+   {
+    "name": "Example",
+    "lines": ["B1: x = u + v -> B2 B3", "B2: u = x + w -> B1", "B3: y = x"]
+   }
+  ]
+ }
+}

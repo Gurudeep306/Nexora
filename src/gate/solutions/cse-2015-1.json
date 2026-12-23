@@ -1175,10 +1175,11 @@
           "reason": "False. The stack always holds a viable prefix, even the empty one at the start."
         }
       ],
+      "verification": "This matches the definition used for LR parsing: the set of viable prefixes is a regular language recognised by the LR(0) automaton, and the parser stack always spells a string in that set. The official GATE key is C.",
+      "shortcut": "Run the smallest grammar, `S → a`. The stack is ε, then `a`, then `S`. Each is a viable prefix, from the bottom to the top, so (A), (B) and (D) fall. (C) is left.\n\n- **Works when:** a statement must hold at every moment: one small run can strike it.\n- **Fails when:** you take any beginning of the **input** for a viable prefix. With `S → A b`, `A → a` the string `a b` is never on the stack.",
       "pitfalls": [
         "Reading \"viable prefix\" as a symbol position on the stack. It is a property of the whole stack string read from the bottom."
-      ],
-      "verification": "This matches the definition used for LR parsing: the set of viable prefixes is a regular language recognised by the LR(0) automaton, and the parser stack always spells a string in that set. The official GATE key is C."
+      ]
     },
     "cse-2015-1-cs-14": {
       "approach": "Concept tested: **the equivalent forms of the biconditional**. $p \\leftrightarrow q$ is true exactly when $p$ and $q$ agree; the option true when they differ is XOR, its negation.",
@@ -3728,6 +3729,7 @@
       "verification": "$a_2 = 1$ (11), $a_3 = 3$ (011, 110, 111), $a_4 = 3 + 1 + 4 = 8$; direct count of length-4 strings without \"11\" is $F = 8$, so $16 - 8 = 8$ ✓."
     },
     "cse-2015-1-cs-50": {
+      "shortcut": "First touch only. Statement 2 is `v = r + u`: it reads r and u and writes v. Afterwards `q = v + r` and block 1 follow, and they write q, p and s before reading them. So 2 allows only r and u. Statement 3 is `q = s * u`: u is read, and r is read next in block 4. Answer {r, u}.\n\n- **Works when:** two sets must hold together. Compute the smaller one, then test its members in the other.\n- **Fails when:** “live at” means after the statement. Here the question defines it as before.",
       "approach": "Run backward liveness on the 4-block CFG: $\\text{in}(B) = \\text{use}(B) \\cup (\\text{out}(B) - \\text{def}(B))$, $\\text{out}(B) = \\bigcup \\text{in}(\\text{succ})$. Blocks 2 and 3 have a single statement, so 'live at the statement' is live-in of the block.",
       "concepts": [
         "Live variable analysis",
@@ -3977,7 +3979,8 @@
         "Reusing a temporary (e.g. `t1 = t1 + s`) — legal in ordinary TAC, illegal in SSA.",
         "Counting only 7 by storing the final result directly into a program variable — the expression has no target variable."
       ],
-      "verification": "One new name per binary operator: 8 operators ⇒ 8 temporaries."
+      "verification": "One new name per binary operator: 8 operators ⇒ 8 temporaries.",
+      "shortcut": "Count the operators: +, /, +, -, *, +, *, / are 8. Each makes one value with a name of its own: 8.\n\n- **Works when:** no part appears twice and the result has no variable.\n- **Fails when:** the result goes into a named variable, as in `x = q + r/3 + …`. Then the last line may write x, and 7 temporaries are enough."
     }
   }
 }

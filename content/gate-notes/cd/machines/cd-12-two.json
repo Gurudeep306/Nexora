@@ -1,0 +1,22 @@
+{
+ "kind": "compiler",
+ "view": "flow/two",
+ "title": "Between two statements",
+ "hint": "Choose an equation for OUT(S1), then try to break it with other statements.",
+ "data": {
+  "programs": [
+   {
+    "name": "A chain",
+    "lines": ["a = b + c", "d = a + e", "live: b d"]
+   },
+   {
+    "name": "Written twice",
+    "lines": ["x = y + z", "x = 1", "live: x"]
+   },
+   {
+    "name": "Reads its own name",
+    "lines": ["x = x + 1", "y = x * x", "live: x"]
+   }
+  ]
+ }
+}

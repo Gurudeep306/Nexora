@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "ll/ask",
+  "title": "A token nobody wants",
+  "rest": "last",
+  "data": {
+    "rules": [
+      "S → a A b",
+      "A → a A | ε"
+    ],
+    "cells": [
+      "A $",
+      "A b"
+    ]
+  }
+}

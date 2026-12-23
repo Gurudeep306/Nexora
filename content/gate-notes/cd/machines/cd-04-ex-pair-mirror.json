@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "ll/pairs",
+  "title": "One letter decides",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → a S a | ε"
+        ]
+      }
+    ]
+  }
+}

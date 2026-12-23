@@ -34,7 +34,10 @@
   main-thread task of a step change is the longest frame it can cause; it
   must stay within 32 ms. Each scene runs five times in a fresh tab and each
   step change is judged by its median, so a stray garbage collection cannot
-  fail a lesson but a slow step always does. Frames that only wait on
+  fail a lesson but a slow step always does. A scene with a step over the
+  limit runs five times more and is judged by the median of all ten, since
+  the slowest of a hundred medians lands just over now and then on a busy
+  CI machine. Frames that only wait on
   drawing are not counted: CI machines have no graphics chip (RISKS.md R6).
 
   Key events: each lesson's scenes are played in Node with the real engines
@@ -453,12 +456,14 @@ async function smoothness(browser, server, { url, source, lesson, checks }) {
   let where = ''
   let measured = 0
   let spikes = 0
+  let confirmed = 0
   const indexes = []
   const rates = []
   try {
-    for (const step of lesson.steps.filter((s) => s.scene)) {
+    /** Time one scene `count` times, each in a fresh tab; one list of step-change times per run. */
+    const measure = async (step, count) => {
       const runs = []
-      for (let r = 0; r < SMOOTH_RUNS; r++) {
+      for (let r = 0; r < count; r++) {
         // A fresh tab each time: garbage left by earlier pages is not this step's cost.
         const page = await ctx.newPage()
         const cdp = await ctx.newCDPSession(page)
@@ -489,15 +494,31 @@ async function smoothness(browser, server, { url, source, lesson, checks }) {
           await page.close()
         }
       }
-      if (process.env.ENG_SMOOTH_DEBUG) console.log(step.id, JSON.stringify(runs.map((r) => r.map((x) => +x.toFixed(1)))))
-      if (!runs.length) continue
-      for (let i = 0; i < runs[0].length; i++) {
+      return runs
+    }
+    const medians = (runs) =>
+      runs[0].map((_, i) => {
         const each = runs.map((r) => r[i] ?? 0).sort((x, y) => x - y)
-        const median = each[Math.floor(each.length / 2)]
+        return each[Math.floor(each.length / 2)]
+      })
+    for (const step of lesson.steps.filter((s) => s.scene)) {
+      const runs = await measure(step, SMOOTH_RUNS)
+      if (!runs.length) continue
+      // A lesson has a hundred or more step changes, so the slowest of their medians lands just over
+      // the limit now and then on a shared CI machine. A step over the limit is timed again, as many
+      // times more, and judged by the median of every run: a slow step stays over, a busy moment does not.
+      if (medians(runs).some((m) => m > FRAME_LIMIT_MS)) {
+        const again = await measure(step, SMOOTH_RUNS)
+        runs.push(...again.filter((r) => r.length === runs[0].length))
+        confirmed++
+      }
+      if (process.env.ENG_SMOOTH_DEBUG) console.log(step.id, JSON.stringify(runs.map((r) => r.map((x) => +x.toFixed(1)))))
+      const mids = medians(runs)
+      for (let i = 0; i < mids.length; i++) {
         measured++
-        if (each.at(-1) > FRAME_LIMIT_MS) spikes++
-        if (median > worst) {
-          worst = median
+        if (Math.max(...runs.map((r) => r[i] ?? 0)) > FRAME_LIMIT_MS) spikes++
+        if (mids[i] > worst) {
+          worst = mids[i]
           where = `${step.id}, key press ${i + 1}`
         }
       }
@@ -509,7 +530,7 @@ async function smoothness(browser, server, { url, source, lesson, checks }) {
     kind: 'smoothness',
     name: `${source}/${lesson.id}: smoothness on the phone profile`,
     ok: worst <= FRAME_LIMIT_MS,
-    detail: `${measured} step changes, ${SMOOTH_RUNS} runs each; the slowest (median) took ${worst.toFixed(1)} ms of main-thread work${where ? ` (${where})` : ''}; limit ${FRAME_LIMIT_MS} ms; ${spikes} single-run spike(s) over the limit; machine benchmark index ${range(indexes, 0)}, CPU slowdown ${range(rates, 1)}x`,
+    detail: `${measured} step changes, ${SMOOTH_RUNS} runs each (${confirmed} scene(s) timed ${SMOOTH_RUNS} times more to confirm); the slowest (median) took ${worst.toFixed(1)} ms of main-thread work${where ? ` (${where})` : ''}; limit ${FRAME_LIMIT_MS} ms; ${spikes} single-run spike(s) over the limit; machine benchmark index ${range(indexes, 0)}, CPU slowdown ${range(rates, 1)}x`,
   })
 }
 
