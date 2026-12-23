@@ -239,7 +239,7 @@ lessons keep their old page id where the lesson still exists.
 | 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems (pull request open) |
 | 28 | Shortest paths | built: 9 lessons, 18 animations, 70 quiz questions, 40 judged problems (pull request open) |
 | 29 | Union-find and MST | built: 8 lessons, 15 animations, 66 quiz questions, 30 judged problems (pull request open) |
-| 30 | Advanced graphs | planned |
+| 30 | Advanced graphs | built: 9 lessons, 14 animations, 68 quiz questions, 30 judged problems (pull request open) |
 | 31 | Greedy | planned |
 | 32 | Backtracking | planned |
 | 33 | DP I | planned |
