@@ -1,4 +1,4 @@
-"""The figure files of chapter 8. Run it to write them; ch08_examples.py checks that they are current.
+"""The figure files of chapter 8. Run it to write them; ch08_lessons.py checks that they are current.
 
     python3 content/gate-notes/_checks/cd/_figs08.py
 """

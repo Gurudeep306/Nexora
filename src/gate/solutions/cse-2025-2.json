@@ -1928,7 +1928,7 @@
           "reason": "Both are the stated purpose of backpatching."
         }
       ],
-      "shortcut": "Backpatching = \"one-pass code generation for Boolean expressions and flow of control\" — the dragon book's own definition.",
+      "shortcut": "Backpatching has three lists: true, false and next. The first two belong to Boolean expressions, the third to statements. So both uses are meant: (C).\n\n- **Works when:** the question asks what backpatching **can** be used for.\n- **Fails when:** it says that backpatching **needs** two passes, or that jumps back must be patched. The start of a loop is already known.",
       "pitfalls": [
         "Thinking backpatching applies only to jumps in Boolean expressions; statement lists (`nextlist`) use the same idea."
       ],

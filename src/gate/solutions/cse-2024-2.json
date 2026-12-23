@@ -4928,7 +4928,7 @@
           "reason": "Wrong read/store operators in (1) and (6) and subtraction instead of multiplication in (3)."
         }
       ],
-      "shortcut": "(3) must be `*` (the expression has no binary minus) — that leaves (A) and (C); the index of $x$ is $i$, so (A).",
+      "shortcut": "Say `-s[i]` first: a read has the `=` in front, `=[] s i`. That leaves (A) and (C). Triple (6) is the place `x[i]`, so its arguments are x and i. That is (A).\n\n- **Works when:** each gap is judged by the line that uses it.\n- **Fails when:** you take (5) for the index because line (7) has it. (5) is the value to be stored, and i is the index.",
       "pitfalls": [
         "Mixing up `=[]` (read: $t = y[i]$) and `[]=` (write: $x[i] = \\dots$).",
         "Reading the \"$-$\" in $* -s[i]$ as a binary subtraction; it is unary minus, already triple (2)."

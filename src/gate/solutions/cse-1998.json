@@ -4732,7 +4732,8 @@
       "pitfalls": [
         "Placing log before its argument (prefix style) — in postfix the unary operator follows its operand."
       ],
-      "verification": "Evaluating the postfix with a stack: push 3, x, 1; + → x+1; log → log(x+1); * → 3·log(x+1); push a, 2; / → a/2; − → original expression."
+      "verification": "Evaluating the postfix with a stack: push 3, x, 1; + → x+1; log → log(x+1); * → 3·log(x+1); push a, 2; / → a/2; − → original expression.",
+      "shortcut": "Write the operands in order: 3, x, 1, a, 2. Now put each operator directly after its last operand: `+` after 1, then `log`, then `*`; `/` after 2, then `-`. The result is `3 x 1 + log * a 2 / -`.\n\n- **Works when:** every operator goes in as soon as its operands are complete.\n- **Fails when:** `log` is given two operands. In `3 x 1 + log *` it takes only the sum, and the 3 waits for the `*`."
     },
     "cse-1998-b-72": {
       "approach": "Last postorder element is the root; split the inorder sequence around it and recurse on each side with the matching postorder segment.",

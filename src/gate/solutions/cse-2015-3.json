@@ -1236,7 +1236,7 @@
           "reason": "71 = 142 / 2; no division by 2 occurs."
         }
       ],
-      "shortcut": "Convert to infix: (10 + 5) * (60 / 6) − 8 = 15 × 10 − 8 = 142.",
+      "shortcut": "Group it by eye: (10 + 5) · (60 / 6) − 8. The last digit of 150 − 8 is 2, and only 142 ends in 2.\n\n- **Works when:** exactly one option has the right last digit.\n- **Fails when:** two options end in the same digit. With 152 also offered, you need the full value, 142.",
       "verification": "Infix conversion gives the same value 142.",
       "animation": {
         "kind": "stack",

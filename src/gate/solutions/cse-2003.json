@@ -3850,7 +3850,8 @@
           "reason": "Neither Y nor Z gets a temporary; only the `+` rule calls newtemp."
         }
       ],
-      "verification": "newtemp is called exactly once (one `+`), so exactly one temporary appears — only option B has one."
+      "verification": "newtemp is called exactly once (one `+`), so exactly one temporary appears — only option B has one.",
+      "shortcut": "Count the calls of newtemp: one `+`, so one temporary. (A) has none, (C) has two and (D) has three. That leaves (B).\n\n- **Works when:** only the rule for `+` calls newtemp.\n- **Fails when:** `E → id` also has `t = newtemp()`. Then Y and Z get temporaries too, and (D) is right."
     },
     "cse-2003-cs-60": {
       "approach": "Total time $T=T_1+T_2$ of independent non-negative times; the density of a sum of independent random variables is the convolution of their densities.",

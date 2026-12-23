@@ -3643,7 +3643,8 @@
         "Emitting ADD without first loading $E_1$ — the single register may hold some other value.",
         "Not storing the sum: the register is overwritten by the next LOAD."
       ],
-      "verification": "Running the example code with a=1, b=2, c=3 leaves x = 6."
+      "verification": "Running the example code with a=1, b=2, c=3 leaves x = 6.",
+      "shortcut": "Think of the code for one `+`: LOAD the first place, ADD the second, STORE a new temporary. Only the rules `E → E + T` and `A → id := E` write code. The other rules hand the place on.\n\n- **Works when:** each E and T keeps the **address** of its value.\n- **Fails when:** you leave the value in the register to save a line. In `a + (b + c)` the LOAD b would destroy the a that is waiting there."
     },
     "cse-1994-b-46-a": {
       "approach": "Exchange argument: some maximum independent set always contains any given leaf (swap its parent out for it). So repeatedly take leaves of what remains, and keep a leaf unless one of its already-processed neighbours (its children) was taken.",

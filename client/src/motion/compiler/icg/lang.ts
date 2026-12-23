@@ -1,7 +1,7 @@
 /*
   Nexora Motion, compiler, chapter 8: the small language of the figures and what a
   compiler makes of it. Pure functions, no drawing. The lessons' checks have the
-  same tools in Python (content/gate-notes/_checks/cd/_lib08.py), and
+  same tools in Python, written another way (content/gate-notes/_checks/cd/_lib08.py), and
   tests/compiler-code.test.js compares the two on many inputs.
 */
 

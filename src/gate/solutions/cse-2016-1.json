@@ -1449,7 +1449,8 @@
         "Counting only the new temporaries (5) and forgetting the input variables u, t, v, w, z.",
         "Reusing a name (e.g. writing y3 back into x1) — that violates single assignment."
       ],
-      "verification": "5 assignments → 5 distinct targets; 5 distinct used-only operands; 10 in all (official key 10)."
+      "verification": "5 assignments → 5 distinct targets; 5 distinct used-only operands; 10 in all (official key 10).",
+      "shortcut": "Count the lines: 5 new names. Then the variables that are read with no write above them: u, t, v, w, z, also 5. Total 10.\n\n- **Works when:** every line has one operator.\n- **Fails when:** a variable is read first and written later. In `s = s + a` the old s is a name of its own, so s counts twice."
     },
     "cse-2016-1-cs-20": {
       "approach": "With all processes arriving together, SRTF behaves exactly like SJF, which is provably optimal for average waiting time.",

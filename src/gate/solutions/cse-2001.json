@@ -5250,7 +5250,8 @@
         "Testing the condition before the body (that is a while loop).",
         "Jumping back when E is true — repeat-until loops while E is false."
       ],
-      "verification": "Traced `repeat x = x + 1 until x > 2` from x = 0: the body runs for x = 0, 1, 2, test values 0, 0, 1, exit after the third pass."
+      "verification": "Traced `repeat x = x + 1 until x > 2` from x = 0: the body runs for x = 0, 1, 2, test values 0, 0, 1, exit after the third pass.",
+      "shortcut": "Write the code for one real loop first: label, body, test, jump back when the test is 0. Then replace the body by S₁.code and the test by E.code. One label is enough, because the loop is left by falling through.\n\n- **Works when:** the test stands at the end of the loop.\n- **Fails when:** the statement is `while E do S₁`. Its test stands first, so it needs a second label after the loop, and a `goto` back."
     },
     "cse-2001-b-66-a": {
       "approach": "Apply the standard rule: $A \\to A\\alpha_1 \\mid A\\alpha_2 \\mid \\beta_1 \\mid \\beta_2$ becomes $A \\to \\beta_1 A' \\mid \\beta_2 A'$, $A' \\to \\alpha_1 A' \\mid \\alpha_2 A' \\mid \\varepsilon$.",

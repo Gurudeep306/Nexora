@@ -1495,7 +1495,8 @@
       "pitfalls": [
         "Thinking “anything the compiler builds” is an IR — the symbol table is an auxiliary data structure."
       ],
-      "verification": "You can regenerate code from 3AC, an AST or a CFG of 3AC blocks, but not from a symbol table alone."
+      "verification": "You can regenerate code from 3AC, an AST or a CFG of 3AC blocks, but not from a symbol table alone.",
+      "shortcut": "Try `a - b` and `b - a` on each option. The three-address code, the tree and the flow graph differ. The symbol table is a, b both times, so it is not a form of the program: (D).\n\n- **Works when:** the options are structures of a compiler.\n- **Fails when:** the question asks which of them the compiler **uses**. It uses all four."
     },
     "cse-2021-2-cs-14": {
       "approach": "Check each statement against the definitions: turnaround = completion − arrival (contains waiting), scheduling goals, what RR needs to know, and how preemption is triggered.",

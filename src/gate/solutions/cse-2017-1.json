@@ -1188,7 +1188,8 @@
           "reason": "Uses the un-renamed $p$ and $q$, so it is not clear which definition is meant."
         }
       ],
-      "verification": "Data-flow: final $q_5 = (u v) + (a-b)c$, same as the original $q = uv + (a-b)c$."
+      "verification": "Data-flow: final $q_5 = (u v) + (a-b)c$, same as the original $q = uv + (a-b)c$.",
+      "shortcut": "Look only at the names before `=`. (A) writes p1 twice and is out. Then look for names that are read and never written: p2 in (C), p and q in (D). (B) is left.\n\n- **Works when:** the code is one block without jumps.\n- **Fails when:** you strike (B) for its numbers. p3, q4, p4, q5 are four different names, and that is all that counts."
     },
     "cse-2017-1-cs-13": {
       "approach": "Follow the pointer `x`: the first heap block is overwritten by the second `malloc` without being freed.",

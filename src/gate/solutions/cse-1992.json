@@ -2503,7 +2503,8 @@
         "Generating jumps (short-circuit code) — the question forbids partial evaluation.",
         "Grouping as $(\\ldots \\textbf{ or } a>c) \\textbf{ and } b<d$ — and binds tighter than or."
       ],
-      "verification": "Seven operators in the expression ⇒ seven quadruples, each temporary used exactly once afterwards."
+      "verification": "Seven operators in the expression ⇒ seven quadruples, each temporary used exactly once afterwards.",
+      "shortcut": "Count the operators: two `+`, `>`, `>`, `<`, `and`, `or`. So there are 7 lines, and the last one is the `or`. Now go through the source from the front and write a line whenever both operands are ready.\n\n- **Works when:** partial evaluation is not permitted.\n- **Fails when:** short circuit is allowed. Then `and` and `or` write no lines: the two sums and three comparisons with jumps are left."
     },
     "cse-1992-b-12-a": {
       "approach": "Translate structurally: statements in sequence give a chain; a parbegin fans out from the statement before it to the first statement of every branch and fans in from the last statement of every branch to the statement after parend.",

@@ -387,7 +387,8 @@
           "reason": "A parse tree works but is not essential and is less efficient."
         }
       ],
-      "verification": "Traced `a+b*c`: output `abc*+`, with only `+` and `*` ever stacked."
+      "verification": "Traced `a+b*c`: output `abc*+`, with only `+` and `*` ever stacked.",
+      "shortcut": "Run `a + b * c` in your head. a, b and c go straight out, and only `+` and `*` have to wait. So one stack, for operators: (A).\n\n- **Works when:** the output is a postfix form.\n- **Fails when:** the output is a **value** or a tree. To calculate an infix expression in one pass you need both stacks, and (C) is right."
     },
     "cse-1997-a-8": {
       "approach": "If array sizes are known only at run time, storage must be allocated at run time; a compiler can still be written that generates code for dynamic (stack/heap) allocation.",

@@ -2725,7 +2725,8 @@
           "A"
         ],
         "caption": "Postfix pieces (bottom → top)"
-      }
+      },
+      "shortcut": "The `+` in the bracket is done first, after A, B, C, D. So the form starts `A B C D +`, and only (B) does. The rest adds the last two terms first, which gives the same value.\n\n- **Works when:** the options differ in their first operator.\n- **Fails when:** the form from the front is also an option. `A B C D + * F / + D E * +` starts in the same way, and it would be the better answer."
     },
     "cse-1995-a-47": {
       "approach": "Judge each statement on its own, then pick the option listing exactly the true ones.",
@@ -3594,7 +3595,8 @@
       "pitfalls": [
         "Treating the minus as binary subtraction — there is no left operand, so it is a unary operator node with one child."
       ],
-      "verification": "Postorder of the tree is `a b c + uminus *`, which evaluates to $a\\cdot(-(b+c))$."
+      "verification": "Postorder of the tree is `a b c + uminus *`, which evaluates to $a\\cdot(-(b+c))$.",
+      "shortcut": "The `*` is done last, so it is the root, over a and `-(b + c)`. There the minus is last, with one child, the `+` of b and c. Check: a, *, -, b, +, c are 6 tokens without the brackets, so 6 nodes.\n\n- **Works when:** every operator gets as many children as it has operands.\n- **Fails when:** you read the minus as binary. `a - (b + c)` also has a, b, c, but no `*`, and its minus has two children."
     },
     "cse-1995-b-57-b": {
       "approach": "Show that a cycle makes the grammar ambiguous: one parse tree for a string can be extended by inserting the cycle, giving a second tree. Ambiguous grammars are never LL(1).",

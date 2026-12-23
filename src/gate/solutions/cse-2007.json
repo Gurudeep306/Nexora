@@ -2530,7 +2530,8 @@
           "reason": "1, 5 appear after the second *."
         }
       ],
-      "verification": "Full value: $1+6=7$, then $5\\times1=5$, $7-5=2$ — consistent."
+      "verification": "Full value: $1+6=7$, then $5\\times1=5$, $7-5=2$ — consistent.",
+      "shortcut": "Read only up to the first `*`. `8 2 3 ^ /` is 8 / 8 = 1, and `2 3 *` is 6 on top of it. Top first: 6, 1.\n\n- **Works when:** the question stops half way, so the rest is not needed.\n- **Fails when:** you name the lower one first. 1, 6 is the stack from the bottom. The same slip after the second `*` gives 7, 5 in place of 5, 7."
     },
     "cse-2007-cs-39": {
       "approach": "The first preorder symbol is the root; split the inorder sequence around it and recurse.",

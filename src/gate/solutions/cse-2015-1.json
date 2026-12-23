@@ -3977,7 +3977,8 @@
         "Reusing a temporary (e.g. `t1 = t1 + s`) — legal in ordinary TAC, illegal in SSA.",
         "Counting only 7 by storing the final result directly into a program variable — the expression has no target variable."
       ],
-      "verification": "One new name per binary operator: 8 operators ⇒ 8 temporaries."
+      "verification": "One new name per binary operator: 8 operators ⇒ 8 temporaries.",
+      "shortcut": "Count the operators: +, /, +, -, *, +, *, / are 8. Each makes one value with a name of its own: 8.\n\n- **Works when:** no part appears twice and the result has no variable.\n- **Fails when:** the result goes into a named variable, as in `x = q + r/3 + …`. Then the last line may write x, and 7 temporaries are enough."
     }
   }
 }

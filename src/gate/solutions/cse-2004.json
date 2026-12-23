@@ -2530,7 +2530,8 @@
           "reason": "That is a prefix-like (not postfix) form."
         }
       ],
-      "verification": "Evaluating the postfix with a stack rebuilds (a + b·c) − d^(e^f)."
+      "verification": "Evaluating the postfix with a stack rebuilds (a + b·c) − d^(e^f).",
+      "shortcut": "The operands stay in the order a, b, c, d, e, f, and `x` is done first, so the form starts `a b c x +`. That leaves (A) and (B). `^` is right associative, so all of d, e, f come before the first `^`: (A).\n\n- **Works when:** the options keep the operands in order.\n- **Fails when:** `^` is left associative. Then `d e ^ f ^` is right, and (B) is the answer."
     },
     "cse-2004-cs-39": {
       "approach": "Standard multiplication does $n^3$ multiply-adds whatever the layout; storage order changes only constant factors (cache behaviour), not the asymptotic time complexity.",
