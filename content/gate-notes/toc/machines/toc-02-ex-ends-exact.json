@@ -1,0 +1,135 @@
+{
+ "title": "Exactly two 0s at the end",
+ "hint": "The number is how many 0s the string ends in.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "100",
+  "1000",
+  "00"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "0",
+  "accept": [
+   "2"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "ends in no 0"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.3,
+     0
+    ],
+    "means": "ends in exactly one 0"
+   },
+   {
+    "id": "2",
+    "at": [
+     2.6,
+     0
+    ],
+    "means": "ends in exactly two 0s"
+   },
+   {
+    "id": "3",
+    "label": "3+",
+    "at": [
+     3.9,
+     0
+    ],
+    "means": "ends in three or more 0s"
+   }
+  ],
+  "delta": {
+   "0": {
+    "0": "1",
+    "1": "0"
+   },
+   "1": {
+    "0": "2",
+    "1": "0"
+   },
+   "2": {
+    "0": "3",
+    "1": "0"
+   },
+   "3": {
+    "0": "3",
+    "1": "0"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Count the 0s at the end",
+   "text": "0, 1, 2, and then “too many”. More than three behaves like three.",
+   "states": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "arcs": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "3",
+     "0"
+    ]
+   ]
+  },
+  {
+   "title": "A 1 starts again",
+   "text": "After a 1 the string ends in no 0 at all, so even “too many” is repaired. There is no dead state.",
+   "arcs": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "3",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": "Accept only 2",
+   "text": "“Ends with 00” would also accept 3+, and then 2 and 3+ would be one state. Here they are two: 4 states.",
+   "accept": [
+    "2"
+   ]
+  }
+ ]
+}

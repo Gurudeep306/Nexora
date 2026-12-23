@@ -1,0 +1,62 @@
+{
+ "kind": "pushdown",
+ "title": "A stack nobody looks at",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "a*b*",
+   "tries": [
+    "aab",
+    "abbb",
+    "aba"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "q"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "",
+      "p",
+      "X"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "",
+      "q",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

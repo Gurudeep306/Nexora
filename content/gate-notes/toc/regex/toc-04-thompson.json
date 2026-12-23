@@ -1,0 +1,12 @@
+{
+  "title": "From an expression to an NFA",
+  "kind": "thompson",
+  "expr": "(a+b)*a",
+  "tries": [
+    "ba",
+    "a",
+    "ab",
+    "bbaa"
+  ],
+  "hint": "Every operator adds its own few states and ε-arrows."
+}

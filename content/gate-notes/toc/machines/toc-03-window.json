@@ -1,0 +1,16 @@
+{
+ "kind": "window",
+ "title": "A guess against a window",
+ "hint": "The DFA state is the last k symbols. The NFA only has to guess.",
+ "alphabet": [
+  "a",
+  "b"
+ ],
+ "sym": "a",
+ "k": 2,
+ "tries": [
+  "bbab",
+  "abba",
+  "aab"
+ ]
+}

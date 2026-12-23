@@ -274,7 +274,8 @@
           "head": 0
         },
         "caption": "u = abbaba"
-      }
+      },
+      "shortcut": "`aa` and `bb` bring every state back to itself, so strike them out. `abbaba` becomes `ba`: s, t, t, accepted. `aabb` becomes the empty string: rejected. `bab` has nothing to strike: s, t, t, s, rejected. So D.\n\n- **Works when:** the pair returns **all three** states, which you check once.\n- **Fails when:** only the start state comes back. Then the pair may be cut only at the very start of the string."
     },
     "it-2006-cs-4": {
       "approach": "Every production wraps the string symmetrically (aSa, bSb) around a centre of a, b or ε, so the grammar generates exactly the palindromes over {a,b}. Pick the non-palindrome.",
@@ -321,7 +322,8 @@
           "reason": "Odd palindrome with centre a: $bab\\,a\\,a\\,a\\,bab$ reads the same both ways."
         }
       ],
-      "verification": "Derivation of babaaabab: $bSb\\to baSab\\to babSbab\\to babaSabab\\to babaaabab$."
+      "verification": "Derivation of babaaabab: $bSb\\to baSab\\to babSbab\\to babaSabab\\to babaaabab$.",
+      "shortcut": "The rules write equal ends and allow every centre: `a`, `b` or nothing. So the grammar makes all palindromes. Read each option backwards: only `baba` changes. Mark B.\n\n- **Works when:** every letter has its rule `xSx`, and both kinds of centre are there.\n- **Fails when:** `S → ε` is missing. Then even palindromes such as `abba` are not generated either."
     },
     "it-2006-cs-5": {
       "approach": "Read the NFA left to right: any prefix (self-loop), then a, then any one symbol, then b at the end.",
@@ -368,7 +370,8 @@
           "reason": "Accepts everything, including $\\varepsilon$, which the NFA rejects."
         }
       ],
-      "verification": "$aab$: loop 0 times, $a$, $a$, $b$ ✓; $ab$ cannot reach the final state ✓."
+      "verification": "$aab$: loop 0 times, $a$, $a$, $b$ ✓; $ab$ cannot reach the final state ✓.",
+      "shortcut": "Test the shortest strings. The machine needs three symbols, so it rejects $\\varepsilon$ and `ab`. B and D accept $\\varepsilon$, and C accepts `ab`. Only A is left.\n\n- **Works when:** the wrong options accept something that is too short.\n- **Fails when:** all options pass. $(a+b)^*a(a+b)b(a+b)^*$ also rejects both strings, and you need a longer test such as `abba`."
     },
     "it-2006-cs-6": {
       "approach": "Concept tested: **Shannon expansion** $f = x_i' f|_{x_i=0} + x_i f|_{x_i=1}$. Check each option against it; the one that drops the selecting literals is not an identity.",
@@ -1565,6 +1568,7 @@
           "reason": "$\\{\\varepsilon\\}$ and $\\{wa\\}$ split strings by last symbol, but $a$ and $aa$ (both ending in $a$) are distinguishable."
         }
       ],
+      "shortcut": "Two variables, and one rule for each letter: at most 2 classes, so D is out. ε and b both lead to $S$, so they share a class: B is out. ε is accepted and ab is not, so C is out. **A**.\n\n- **Works when:** each variable has exactly one rule for each letter. Then the grammar is a DFA.\n- **Fails when:** a variable has two rules for one letter. $S \\to aS \\mid bS \\mid aA$ is an NFA, and there can be more classes than variables.",
       "verification": "$\\varepsilon, b, aa \\in L$; $a, ab, ba \\notin L$, consistent with even parity of $a$."
     },
     "it-2006-cs-30": {
@@ -1613,6 +1617,7 @@
           "reason": "True: every finite language is regular."
         }
       ],
+      "shortcut": "Answer “has a” claims with the extreme sets. $\\Sigma^*$ is a regular superset and $\\varnothing$ a regular subset of everything, so A and B are true. D is about finite sets, true. That leaves **C**.\n\n- **Works when:** the claim only asks that some subset or superset exists.\n- **Fails when:** it asks for an **infinite** regular subset. $\\{a^{n^2}\\}$ has none: in every infinite subset the gaps still grow for ever.",
       "verification": "Regularity is not closed under taking subsets; it is closed under complement, union and intersection."
     },
     "it-2006-cs-31": {
@@ -1661,6 +1666,7 @@
           "reason": "Regular, so deterministic."
         }
       ],
+      "shortcut": "Count the links between blocks. D has none (regular), C has one (a DPDA is enough), A ties three blocks together (no PDA). B has an “or” with nothing to say which rule holds.\n\n- **Works when:** no letter tells the machine which side of the “or” is true.\n- **Fails when:** a letter tells it. $a^nb^n$ or $a^nc^n$ also has an “or”, but the first letter after the a’s decides, so it is a DCFL.",
       "pitfalls": [
         "A DPDA cannot \"check both\" conditions, since the stack holds $b$s for only one comparison."
       ],
@@ -1711,6 +1717,7 @@
           "reason": "Correct: PDA × DFA product construction."
         }
       ],
+      "shortcut": "Try the two extremes for $M$. With $M = \\Sigma^*$ the result is $L$, any CFL at all: A and C are out. With $M = \\varnothing$ it is empty, so regular: B is out. D.\n\n- **Works when:** you test “always” and “never”. One case kills each.\n- **Fails when:** $M$ is only context-free. The extremes look just as harmless, but then D is wrong too.",
       "verification": "Standard closure table: CFL ∩ regular = CFL, but CFL ∩ CFL need not be CFL."
     },
     "it-2006-cs-33": {
@@ -1766,6 +1773,7 @@
           "reason": "$aabbbc$ is accepted with $m=3 \\ne n=1$."
         }
       ],
+      "shortcut": "Give each letter its change of the stack: a is $+2$, b is $-1$, c is $-1$. The sum must be 0, so $2l = m + n$. Mark C.\n\n- **Works when:** the machine accepts only when every X is gone.\n- **Fails when:** you trust the sum alone. `abb` adds up to 0 and is rejected, because the states also demand a c.",
       "pitfalls": [
         "Missing that each $a$ pushes two $X$s (XX on top of $Z_0$, XXX replacing one X).",
         "Strictly, non-empty strings need $m,n \\ge 1$; C is the only option consistent with the counting."
@@ -1817,7 +1825,8 @@
           "reason": "Too big: $aab$ has more $a$s than $b$s and cannot be derived."
         }
       ],
-      "verification": "$\\varepsilon$, $ab$, $abb$, $aabb$ derivable; $a$, $aab$ not."
+      "verification": "$\\varepsilon$, $ab$, $abb$, $aabb$ derivable; $a$, $aab$ not.",
+      "shortcut": "Test two strings. `abb` is made, so C is out. `aab` is not made, because every a brings its own b. A and D contain `aab`, so they are out. Mark B.\n\n- **Works when:** each option is wrong on a short string with one a more or one b more.\n- **Fails when:** you test `b`. The grammar does not make it, yet the accepted option B contains it. See the note above."
     },
     "it-2006-cs-35": {
       "approach": "Concept tested: **essential prime implicants on a printed map** (rows $RS$, columns $PQ$). List the PIs, find the 1-cells covered by one PI only, and match against the options.",
@@ -5209,6 +5218,7 @@
           "reason": "prefix and suffix are always regular."
         }
       ],
+      "shortcut": "Mark who must **remember** and who only **guesses**. II, III and IV guess a missing beginning or end. Only I must check a second copy of $w$: **B**.\n\n- **Works when:** the missing part is at the beginning or at the end.\n- **Fails when:** the middle is missing and the lengths are linked: $\\{uw : \\exists v,\\ |u| = |v| = |w|,\\ uvw \\in L\\}$. From $L = a^*bc^*$ you get $a^nc^n$ among the strings over $a^*c^*$: not regular.",
       "pitfalls": [
         "half(L) \"looks\" like it needs counting, but the set $S_k$ evolves deterministically over a finite set of subsets."
       ],
@@ -5259,6 +5269,7 @@
           "reason": "$\\{a^nb^n\\}$ is not regular, so it is not a valid choice of a regular L."
         }
       ],
+      "shortcut": "Strike what cannot need memory. D is not regular, so it may not be used. B is finite, so its repetitions are finite. C gives $(abab)^*$. Only **A** is left.\n\n- **Works when:** you need a regular $L$ for which $\\{ww\\}$ is hard.\n- **Fails when:** you think that every simple expression is harmless like $(ab)^*$. $a^*b$ is just as short, but $\\{a^nba^nb\\}$ is not regular.",
       "pitfalls": [
         "$repeat(L) \\neq L\\cdot L$: both halves must be the same string."
       ],

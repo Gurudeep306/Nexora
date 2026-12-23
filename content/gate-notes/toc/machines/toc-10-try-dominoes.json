@@ -1,0 +1,21 @@
+{
+  "kind": "decide",
+  "title": "Find the match",
+  "ask": "Press tiles to lay them. Both rows must spell the same string. Tiles can be used again.",
+  "hint": "Only one tile can come first.",
+  "make": "lay",
+  "tiles": [
+    [
+      "a",
+      "aaa"
+    ],
+    [
+      "a",
+      "bba"
+    ],
+    [
+      "abb",
+      "b"
+    ]
+  ]
+}

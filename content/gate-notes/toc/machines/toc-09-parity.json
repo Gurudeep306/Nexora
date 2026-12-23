@@ -1,0 +1,29 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "A whole input becomes one symbol",
+  "hint": "The answer is written where the input ended.",
+  "tabs": ["moves"],
+  "tries": ["11111", "1111"],
+  "computes": true,
+  "machine": {
+    "input": ["1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "even", "means": "an even number of strokes erased" },
+      { "id": "odd", "means": "an odd number of strokes erased" }
+    ],
+    "start": "even",
+    "accept": ["halt"],
+    "rules": {
+      "even": {
+        "1": ["odd", "⊔", "R"],
+        "⊔": ["halt", "0", "S", "Even: write 0."]
+      },
+      "odd": {
+        "1": ["even", "⊔", "R"],
+        "⊔": ["halt", "1", "S", "Odd: write 1."]
+      }
+    }
+  }
+}

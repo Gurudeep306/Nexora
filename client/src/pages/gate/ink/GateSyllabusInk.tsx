@@ -6,6 +6,7 @@
   The level rule (gate/insights/format.ts masteryOf) is stated in the key.
   The address holds the filter, the search and the open subjects.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { Fragment, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
@@ -131,7 +132,7 @@ export default function GateSyllabusInk() {
       title="Syllabus"
       fact={fact}
       secondary={
-        <Button variant="outline" render={<Link to="/gate/tests?build=1&from=unseen" />}>
+        <Button variant="outline" render={<Link to="/gate/tests/build?from=unseen" />}>
           Test me on unseen questions
         </Button>
       }
@@ -143,7 +144,7 @@ export default function GateSyllabusInk() {
             <SearchInput value={query} onChange={(e) => set({ q: e.target.value })} onClear={() => set({ q: null })} placeholder="Search topics" aria-label="Search the syllabus" containerClassName="syi-search" />
           </div>
           {inputs.loading ? (
-            <p className="syi-quiet">Loading the syllabus…</p>
+            <PageLoading label="Loading the syllabus" />
           ) : rows.length === 0 ? (
             <p className="syi-quiet">{query ? `No topic matches “${query}”.` : 'Nothing here with this filter.'}</p>
           ) : (

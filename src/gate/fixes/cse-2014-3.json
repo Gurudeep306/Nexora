@@ -32,6 +32,22 @@
       "after": "logic",
       "reason": "First-order logic translation belongs to discrete maths / logic.",
       "source": "pdf"
+    },
+    {
+      "id": "cse-2014-3-cs-43",
+      "field": "answer",
+      "before": 1.54,
+      "after": "1.50 to 1.60",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210023/2014Key_CS_03.pdf"
+    },
+    {
+      "id": "cse-2014-3-cs-34",
+      "field": "answer",
+      "before": "B",
+      "after": "A",
+      "reason": "Official key: A. e = d − b = (b + c) − b = c and a = e + b = c + b = d, so no new nodes are needed",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210023/2014Key_CS_03.pdf"
     }
   ]
 }

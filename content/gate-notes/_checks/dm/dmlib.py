@@ -272,6 +272,7 @@ def check_pyqs(ch):
                 continue
             if not sol["approach"].startswith("Concept tested"):
                 problems.append(f"{qid}: approach must open with 'Concept tested: ...'")
+            mta = q["answer"] == "MTA"  # marks to all: no option letter to match, so the solution must say why
             if len(sol["steps"]) < 2:
                 problems.append(f"{qid}: fewer than 2 steps")
             if not sol.get("pitfalls"):
@@ -283,14 +284,17 @@ def check_pyqs(ch):
                 want = [o["l"] for o in q["options"]]
                 if got != want:
                     problems.append(f"{qid}: optionAnalysis covers {got}, options are {want}")
-                if q["type"] in ("MCQ", "MSQ"):
+                if q["type"] in ("MCQ", "MSQ") and not mta:
                     right = sorted(o["option"] for o in sol.get("optionAnalysis", []) if o["correct"])
                     if right != key_letters(q["answer"]):
                         problems.append(f"{qid}: optionAnalysis marks {right} correct, key is {q['answer']}")
                     ch_ = sol["answer"].get("choice")
                     if ch_ is not None and sorted(ch_) != key_letters(q["answer"]):
                         problems.append(f"{qid}: answer.choice {ch_} but key {q['answer']}")
-            if not sol["answer"].get("matchesKey"):
+            if mta:
+                if not sol["answer"].get("keyNote"):
+                    problems.append(f"{qid}: marks to all, but no keyNote says why")
+            elif not sol["answer"].get("matchesKey"):
                 problems.append(f"{qid}: solution does not match the key")
     return n, problems
 

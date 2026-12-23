@@ -44,8 +44,9 @@ import { openCustomize } from '../customize'
 
 // Phones have no mic in the top bar: it sits in this sheet's input (02 §4, §6).
 const VoiceButton = lazy(() => import('@/voice/VoiceButton').then((m) => ({ default: m.VoiceButton })))
+import { companyHref, jobHref, type Suggestions } from '@/pages/jobs/jobsData'
 import { prefetchNow } from '@/lib/prefetchIntent'
-import { capRows, promote, rank, type Candidate, type Ranked, type Source } from './rank'
+import { WEIGHT, capRows, promote, rank, textScore, type Candidate, type Ranked, type Source } from './rank'
 import { matchCommand } from '@/voice/actions/match'
 import { HUB_OPEN } from '@/pages/engineering/release'
 
@@ -94,7 +95,7 @@ function Marked({ text, q }: { text: string; q: string }) {
 }
 
 /** A GATE question or person search, debounced and cancelled when the query changes. */
-function useRemote<T>(path: string, key: string, query: string, enabled: boolean, pick: (r: unknown) => T[]): { items: T[]; failed: boolean; retry: () => void } {
+function useRemote<T>(path: string, key: string, query: string, enabled: boolean, pick: (r: unknown) => T[], extra?: Record<string, number>): { items: T[]; failed: boolean; retry: () => void } {
   const [state, setState] = useState<{ q: string; items: T[]; failed: boolean }>({ q: '', items: [], failed: false })
   const [nonce, setNonce] = useState(0)
   const q = query.trim()
@@ -103,7 +104,7 @@ function useRemote<T>(path: string, key: string, query: string, enabled: boolean
     const ctl = new AbortController()
     const t = setTimeout(() => {
       api
-        .get<unknown>(path, { query: { [key]: q, limit: 5 }, signal: ctl.signal })
+        .get<unknown>(path, { query: { [key]: q, limit: 5, ...extra }, signal: ctl.signal })
         .then((r) => setState({ q, items: pick(r), failed: false }))
         .catch((e) => !ctl.signal.aborted && setState({ q, items: [], failed: !!e }))
     }, 160)
@@ -118,6 +119,14 @@ function useRemote<T>(path: string, key: string, query: string, enabled: boolean
 }
 
 interface GateQ { id: string; text?: string; exam?: string; year?: number; number?: string }
+interface JobHit { id: string; label: string; hint?: string; to: string }
+const jobHits = (r: unknown): JobHit[] => {
+  const s = r as Partial<Suggestions>
+  return [
+    ...(s.companies ?? []).map((c) => ({ id: `company:${c.id}`, label: c.label, hint: c.count ? `${c.count} ${c.count === 1 ? 'opening' : 'openings'} in India` : `${c.open} abroad`, to: companyHref(c.id) })),
+    ...(s.openings ?? []).map((o) => ({ id: `opening:${o.id}`, label: o.title, hint: [o.company, o.place].filter(Boolean).join(' · '), to: jobHref(o.id, o.title) })),
+  ]
+}
 interface Person { username: string; display_name?: string | null }
 
 /** Places worth one tap from the empty palette that are not areas (true addresses; Explore lists every feature). */
@@ -170,10 +179,12 @@ export function Palette() {
       const typing = !!el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable || !!el.closest?.('.monaco-editor, .cm-editor, [data-board]'))
       if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setOpen((o) => {
-          if (!o) returnTo.current = document.activeElement as HTMLElement | null
-          return !o
-        })
+        // Closing by the key forgets the words, as Escape does.
+        if (open) close()
+        else {
+          returnTo.current = document.activeElement as HTMLElement | null
+          setOpen(true)
+        }
       } else if (e.key === '/' && !typing && !open && account.singleKeys && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault()
         returnTo.current = document.activeElement as HTMLElement | null
@@ -196,7 +207,7 @@ export function Palette() {
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('nexora:palette', onOpen)
     }
-  }, [open, account.singleKeys])
+  }, [open, close, account.singleKeys])
 
   const go = useCallback(
     (to: string, recent?: { label: string; kind: 'page' | 'problem'; hint?: string }) => {
@@ -217,6 +228,7 @@ export function Palette() {
   const problems = useProblemSearch(query, { enabled: searching, limit: 12 })
   const gate = useRemote<GateQ>('/api/gate/questions', 'q', query, searching && pathOn('/gate') && featureOn('gate') && q.length >= 3, (r) => ((r as { questions?: GateQ[] }).questions ?? []))
   const people = useRemote<Person>('/api/social/search', 'q', query, searching && pathOn('/social') && featureOn('social'), (r) => ((r as { users?: Person[] }).users ?? []))
+  const jobs = useRemote<JobHit>('/api/jobs/suggest', 'q', query, searching && pathOn('/jobs') && q.length >= 3, jobHits, { openings: 5 })
   const recents = useRecentSearches()
   const actions = useActionList()
   const here = `${pathname}${cleanSearch(search)}`
@@ -289,6 +301,8 @@ export function Palette() {
   })
   const peopleItems: Item[] = people.items.map((u) => ({ id: `person:${u.username}`, source: 'person', label: u.display_name || u.username, keywords: [u.username], hint: `@${u.username}`, icon: 'profile', to: `/u/${encodeURIComponent(u.username)}`, run: () => go(`/u/${encodeURIComponent(u.username)}`, { kind: 'page', label: u.display_name || u.username }) }))
 
+  const jobItems: Item[] = jobs.items.map((j) => ({ id: `job:${j.id}`, source: 'job', label: j.label, hint: j.hint, icon: 'jobs', to: j.to, run: () => go(j.to, { kind: 'page', label: j.label }) }))
+
   /* ── groups for the current page ────────────────────────────────────────── */
 
   type Group = { title: string; rows: Ranked<Item>[]; more: number; key: string }
@@ -326,15 +340,18 @@ export function Palette() {
         { key: 'lessons', title: 'Lessons', rows: rank(lessonItems, '') },
         { key: 'problems', title: 'Problems', rows: rank(problemItems, '') },
         { key: 'gate', title: 'GATE questions', rows: rank(gateItems, '') },
+        { key: 'jobs', title: 'Jobs', rows: rank(jobItems, '') },
         { key: 'people', title: 'People', rows: rank(peopleItems, '') },
       ]
       // Server sources are already ordered by relevance: give them a score for merging.
-      for (const g of ranked) if (['lessons', 'problems', 'gate', 'people'].includes(g.key)) g.rows = g.rows.map((r, i) => ({ ...r, score: Math.max(0.5, 2.6 - i * 0.3) * (r.item.source === 'lesson' ? 1 : 0.95) }))
+      for (const g of ranked) if (['lessons', 'problems', 'gate', 'jobs', 'people'].includes(g.key)) g.rows = g.rows.map((r, i) => ({ ...r, score: Math.max(0.5, 2.6 - i * 0.3) * (r.item.source === 'lesson' ? 1 : 0.95) }))
+      // A company typed by name ("kestrel") comes before openings and questions that only mention the word.
+      for (const g of ranked) if (g.key === 'jobs') g.rows = g.rows.map((r) => (r.item.id.startsWith('job:company:') ? { ...r, score: Math.max(r.score, textScore(r.item.label, q, false) * WEIGHT.job) } : r))
       groups = capRows(ranked).map((g) => ({ ...g, key: ranked.find((r) => r.title === g.title)!.key }))
     }
   } else if (page.id === 'more') {
-    const all = { page: pageActions, places, actions: otherActions, lessons: lessonItems, problems: problemItems, gate: gateItems, people: peopleItems }[page.group] ?? []
-    groups = [{ key: page.group, title: 'All results', rows: rank(all, ['lessons', 'problems', 'gate', 'people'].includes(page.group) ? '' : q), more: 0 }]
+    const all = { page: pageActions, places, actions: otherActions, lessons: lessonItems, problems: problemItems, gate: gateItems, people: peopleItems, jobs: jobItems }[page.group] ?? []
+    groups = [{ key: page.group, title: 'All results', rows: rank(all, ['lessons', 'problems', 'gate', 'jobs', 'people'].includes(page.group) ? '' : q), more: 0 }]
   } else {
     const sub: Item[] =
       page.id === 'theme'
@@ -367,6 +384,18 @@ export function Palette() {
                 ]
     groups = [{ key: page.id, title: PAGE_TITLE[page.id], rows: rank(sub, q), more: 0 }]
   }
+
+  // Results that arrive later take the highlight, so Enter opens the best match and never "Ask Guru" by accident;
+  // once an arrow key has moved it, it stays where the person put it.
+  const [active, setActive] = useState('')
+  const moved = useRef(false)
+  const first = groups[0]?.rows[0]?.item.id ?? ''
+  useEffect(() => {
+    moved.current = false
+  }, [q, page])
+  useEffect(() => {
+    if (first && !moved.current) setActive(first)
+  }, [first, q, page])
 
   const rowCount = groups.reduce((n, g) => n + g.rows.length, 0)
   const guruRow = page.id === 'root' && !exam && q && featureOn('ai_tutor')
@@ -419,7 +448,12 @@ export function Palette() {
         loop
         vimBindings={false}
         className="pal-cmd"
+        value={active}
+        onKeyDown={(e) => {
+          if (/^(Arrow(Up|Down)|Home|End)$/.test(e.key)) moved.current = true
+        }}
         onValueChange={(id) => {
+          setActive(id)
           const hit = groups.flatMap((g) => g.rows).find((r) => r.item.id === id)?.item.to
           if (hit) prefetchNow(hit)
         }}

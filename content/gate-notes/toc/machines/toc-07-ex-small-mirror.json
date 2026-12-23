@@ -1,0 +1,128 @@
+{
+ "kind": "pushdown",
+ "title": "A mirror in three places",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "wwᴿ with at most two letters in w",
+   "tries": [
+    "abba",
+    "aa",
+    "abaaba"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "m"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "aZ"
+     ],
+     [
+      "p",
+      "b",
+      "Z",
+      "p",
+      "bZ"
+     ],
+     [
+      "p",
+      "a",
+      "a",
+      "p",
+      "Aa"
+     ],
+     [
+      "p",
+      "b",
+      "a",
+      "p",
+      "Ba"
+     ],
+     [
+      "p",
+      "a",
+      "b",
+      "p",
+      "Ab"
+     ],
+     [
+      "p",
+      "b",
+      "b",
+      "p",
+      "Bb"
+     ],
+     [
+      "p",
+      "",
+      "",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "a",
+      "a",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "b",
+      "b",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "a",
+      "A",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "b",
+      "B",
+      "m",
+      ""
+     ],
+     [
+      "m",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

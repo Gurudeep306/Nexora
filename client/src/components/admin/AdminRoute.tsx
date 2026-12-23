@@ -1,5 +1,5 @@
 import { lazy, type ReactNode } from 'react'
-import { LoadingBlock } from '@/components/ui'
+import { PageLoading } from '@/components/page/Loading'
 import { useSite } from '@/context/SiteContext'
 import { pageLoaders } from '@/routes'
 
@@ -17,9 +17,7 @@ export function AdminRoute() {
   const { status, loading, isStaff } = useSite()
   if (loading && !status) {
     return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
+      <PageLoading label="Loading" />
     )
   }
   if (!isStaff) return <NotFoundPage />
@@ -31,9 +29,7 @@ export function AuthorRoute() {
   const { status, loading, isStaff } = useSite()
   if (loading && !status) {
     return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
+      <PageLoading label="Loading" />
     )
   }
   if (!isStaff) return <NotFoundPage />
@@ -45,9 +41,7 @@ export function LabRoute({ children }: { children: ReactNode }) {
   const { status, loading, isStaff } = useSite()
   if (loading && !status) {
     return (
-      <div className="py-8" aria-busy="true">
-        <LoadingBlock rows={6} />
-      </div>
+      <PageLoading label="Loading" />
     )
   }
   if (!isStaff) return <NotFoundPage />

@@ -1,0 +1,56 @@
+{
+  "kind": "decide",
+  "title": "The length of x is the time given to M",
+  "scene": "sheet",
+  "cols": [
+    "M loops on w",
+    "M halts at step 3"
+  ],
+  "rows": [
+    {
+      "name": "|x| = 1",
+      "cells": [
+        "+N halts",
+        "+N halts"
+      ],
+      "title": "An input of length 1",
+      "text": "N runs M on w for 1 step. In both cases M is still running."
+    },
+    {
+      "name": "|x| = 2",
+      "cells": [
+        "+N halts",
+        "+N halts"
+      ],
+      "title": "An input of length 2",
+      "text": "N runs M on w for 2 steps. In both cases M is still running."
+    },
+    {
+      "name": "|x| = 3",
+      "cells": [
+        "+N halts",
+        "-N loops"
+      ],
+      "title": "An input of length 3",
+      "text": "N runs M on w for 3 steps. In the second case M has halted by now, so N loops."
+    },
+    {
+      "name": "|x| = 4",
+      "cells": [
+        "+N halts",
+        "-N loops"
+      ],
+      "title": "An input of length 4",
+      "text": "N runs M on w for 4 steps. In the second case M has halted by now, so N loops."
+    }
+  ],
+  "start": {
+    "title": "N on x: run M on w for |x| steps",
+    "text": "If M has halted by then, N loops for ever. If not, N halts."
+  },
+  "end": {
+    "title": "Read the columns",
+    "text": "Left: N halts on every input. Right: N loops on every long input.",
+    "result": "N halts on every input exactly when M loops on w."
+  }
+}

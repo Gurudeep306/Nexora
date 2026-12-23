@@ -1,0 +1,35 @@
+{
+ "title": "Same arrows, opposite rings",
+ "hint": "Both fingers always stand on the same place. Only the rings differ.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "0110",
+  "0101"
+ ],
+ "compare": {
+  "left": {
+   "name": "Never contains 11",
+   "family": {
+    "kind": "avoids",
+    "w": "11",
+    "alphabet": [
+     "0",
+     "1"
+    ]
+   }
+  },
+  "right": {
+   "name": "Contains 11",
+   "family": {
+    "kind": "contains",
+    "w": "11",
+    "alphabet": [
+     "0",
+     "1"
+    ]
+   }
+  }
+ }
+}

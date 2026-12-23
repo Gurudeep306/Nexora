@@ -1,0 +1,12 @@
+{
+ "kind": "matching",
+ "figure": "step",
+ "title": "One stack and one DFA",
+ "hint": "R needs no stack, only states. So both machines fit into one PDA.",
+ "tries": [
+  "aabb",
+  "ab",
+  "aab",
+  "abb"
+ ]
+}

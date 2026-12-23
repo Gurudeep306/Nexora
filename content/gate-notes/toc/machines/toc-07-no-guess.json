@@ -1,0 +1,85 @@
+{
+ "kind": "pushdown",
+ "title": "One path, whatever the input",
+ "hint": "For any state, letter and top, at most one move is open. So there is never a choice.",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿ, and also aⁿbⁿ",
+   "tries": [
+    "aabb",
+    "aaa",
+    "aab",
+    "abb"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store one X for each a"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "push",
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "Z",
+      "push",
+      "XZ"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

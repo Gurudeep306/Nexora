@@ -1,0 +1,6 @@
+{
+  "title": "Two states and a dead one",
+  "kind": "direct",
+  "expr": "(ab)*",
+  "more": []
+}

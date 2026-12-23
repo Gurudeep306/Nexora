@@ -1,0 +1,12 @@
+{
+  "kind": "grammar",
+  "view": "blocks",
+  "title": "An ambiguous grammar for an easy language",
+  "hint": "The grammar has a choice of how to join. The machine that reads the string has none.",
+  "tries": [
+    "abaabbab",
+    "aabb",
+    "abab",
+    "abba"
+  ]
+}

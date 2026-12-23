@@ -1,0 +1,18 @@
+{
+ "kind": "matching",
+ "figure": "pairs",
+ "title": "One long arc",
+ "hint": "The two inner blocks are free.",
+ "syms": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "pairs": [
+  [
+   0,
+   3
+  ]
+ ]
+}

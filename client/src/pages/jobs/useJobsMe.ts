@@ -12,8 +12,10 @@ import type { SavedSearch, SkillRef } from './jobsData'
 interface Me {
   searches: SavedSearch[]
   skills: SkillRef[]
+  /** The Monday summary of openings for these skills. */
+  weekly: boolean
 }
-const NONE: Me = { searches: [], skills: [] }
+const NONE: Me = { searches: [], skills: [], weekly: false }
 let me: Me = NONE
 let ready = false
 let owner: string | null = null
@@ -36,7 +38,7 @@ function load(user: string) {
       owner = user
       at = Date.now()
       ready = true
-      put({ searches: r.searches, skills: r.skills })
+      put({ searches: r.searches, skills: r.skills, weekly: !!r.weekly })
     })
     .catch(() => {
       // Tried again after a minute, not on every draw.
@@ -97,6 +99,6 @@ export function useJobsMe() {
     [],
   )
   const removeSearch = useCallback((id: number) => change({ ...me, searches: me.searches.filter((s) => s.id !== id) }, () => jobsApi.removeSearch(id).then(() => undefined)), [])
-  const setSkills = useCallback((skills: SkillRef[]) => change({ ...me, skills }, () => jobsApi.setSkills(skills.map((s) => s.id))), [])
+  const setSkills = useCallback((skills: SkillRef[], weekly: boolean = me.weekly) => change({ ...me, skills, weekly }, () => jobsApi.setSkills(skills.map((s) => s.id), weekly)), [])
   return { signedIn: !!name, ready: !!name && ready, ...snap, mine, saveSearch, changeSearch, removeSearch, setSkills }
 }

@@ -141,3 +141,11 @@ test("Nexora Engineering: its modules in study order, its published lessons, com
   for (const c of s.chapters) for (const l of c.lessons) assert.match(l.href, /^\/courses\/engineering\/\d{2}-\d{2}-[a-z0-9-]+$/);
   assert.equal(s.soon === true, s.lessons === 0);
 });
+
+test("a book that teaches every concept of its map keeps its own chapter order, with no unwritten box left over", () => {
+  const book = JSON.parse(fs.readFileSync(path.join(root, "src/gate/notes/toc.json"), "utf8"));
+  const s = tree.subjects.find((x) => x.id === "toc");
+  assert.deepEqual(s.chapters.map((c) => c.id), book.chapters.map((c) => c.id));
+  assert.ok(s.chapters.every((c) => c.written));
+  assert.equal(s.lessons, Object.keys(book.lessons).length);
+});

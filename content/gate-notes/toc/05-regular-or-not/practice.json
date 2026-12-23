@@ -1,0 +1,1481 @@
+[
+  {
+    "id": "nx-toc-05-01-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these are **always** regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "a finite subset of a non-regular language"
+      },
+      {
+        "l": "B",
+        "t": "the union of 1000 regular languages"
+      },
+      {
+        "l": "C",
+        "t": "the union $L_1 \\cup L_2 \\cup L_3 \\cup \\ldots$ of infinitely many regular languages"
+      },
+      {
+        "l": "D",
+        "t": "the intersection of infinitely many regular languages"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Finite many strings can be stored in the states. So a finite set is regular, even inside a non-regular language: A holds.",
+      "The union of two regular languages is regular. Do this 999 times and the result is still regular: B holds.",
+      "C and D never stop. $\\{ab\\} \\cup \\{aabb\\} \\cup \\ldots$ is $a^nb^n$. For D take complements: removing the strings $a^nb^n$ one at a time leaves the complement of $a^nb^n$."
+    ],
+    "concept": "Safe operations stay safe any finite number of times, never infinitely often.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Each step is safe, but the endless union is not one of the steps."
+      },
+      {
+        "answer": "D",
+        "why": "An endless intersection is the complement of an endless union, so it fails in the same way."
+      }
+    ],
+    "blocks": [
+      "fig-pile",
+      "closure-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-01-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Take the union over all $n \\ge 1$. Which union is **not** regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\bigcup_n \\{a^nb^m : m \\ge 0\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\bigcup_n \\{a^nb^m : m \\le n\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\bigcup_n \\{a^{2n}\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\bigcup_n \\{w \\in \\{a,b\\}^* : |w| = n\\}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Write each union without the word “union”: $n$ becomes a free number.",
+      "A is $a^+b^*$. C is every non-empty even block of a’s, $(aa)^+$. D is every non-empty string.",
+      "B is $\\{a^nb^m : m \\le n,\\ n \\ge 1\\}$. It compares two free counts, so it is not regular."
+    ],
+    "concept": "In an infinite union the index becomes free. Judge the set you get, not its pieces.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Here $m$ is free and never compared with $n$."
+      },
+      {
+        "answer": "D",
+        "why": "Each piece is finite, and together they give everything except ε."
+      }
+    ],
+    "blocks": [
+      "fig-pile",
+      "ex-subset"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L$ is not regular and $R$ is regular. Which of these can **never** be regular?\n\n($L \\mathbin{\\triangle} R$ holds the strings that are in exactly one of the two.)",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L \\cup R$"
+      },
+      {
+        "l": "B",
+        "t": "$L \\cap R$"
+      },
+      {
+        "l": "C",
+        "t": "the complement of $L$"
+      },
+      {
+        "l": "D",
+        "t": "$L \\mathbin{\\triangle} R$"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Try to hide $L$. With $R = \\Sigma^*$ the union is $\\Sigma^*$, and with $R = \\varnothing$ the intersection is $\\varnothing$. Both are regular, so A and B are out.",
+      "Complement works both ways: if the complement of $L$ were regular, $L$ would be too. C holds.",
+      "$(L \\mathbin{\\triangle} R) \\mathbin{\\triangle} R = L$. If $L \\mathbin{\\triangle} R$ were regular, so would be $L$. D holds."
+    ],
+    "concept": "If you can undo the operation with regular tools, the hard part cannot disappear.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$R = \\Sigma^*$ covers all of $L$."
+      },
+      {
+        "answer": "B",
+        "why": "$R = \\varnothing$ removes all of $L$."
+      }
+    ],
+    "blocks": [
+      "fig-plate",
+      "trick-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-01-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R$, $L \\cup R$ and $L \\cap R$ are all regular. What follows for $L$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L$ is always regular"
+      },
+      {
+        "l": "B",
+        "t": "$L$ is never regular"
+      },
+      {
+        "l": "C",
+        "t": "$L$ may or may not be regular"
+      },
+      {
+        "l": "D",
+        "t": "$L$ is regular only when it is finite"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Build $L$ from the three known languages.",
+      "The part of $L$ outside $R$ is $(L \\cup R) - R$. The part inside $R$ is $L \\cap R$.",
+      "So $L = ((L \\cup R) - R) \\cup (L \\cap R)$, made with safe operations only. $L$ is always regular."
+    ],
+    "concept": "Backwards reasoning works when you can build the unknown language from known ones.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "That is the answer when only $R$ and $L \\cup R$ are known. The intersection supplies the missing part."
+      }
+    ],
+    "blocks": [
+      "ex-backwards",
+      "fig-plate"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$L$ is the set of strings over $\\{a, b\\}$ that start with `a` and end with `b`.\n\nHow many states does the smallest DFA of $\\text{Prefix}(L)$ have? Count the dead state.",
+    "answer": 3,
+    "solution": [
+      "A string is a prefix of $L$ when it can still be completed to a string of $L$.",
+      "ε can be completed. After a first `a` every string can: just add `b`. After a first `b` none can.",
+      "So $\\text{Prefix}(L) = \\varepsilon + a(a+b)^*$. The states are: nothing read, started with `a`, started with `b` (dead). That makes 3."
+    ],
+    "concept": "For prefixes, accept every state that can still reach an accepting state. Then merge.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That is the DFA of $L$ itself. For the prefixes, “ends in b” and “ends in a” no longer differ."
+      }
+    ],
+    "blocks": [
+      "fig-edit",
+      "try-prefix"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L$ is any regular language over $\\{a, b\\}$. Which of these are **always** regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{ww : w \\in L\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{w^R : w \\in L\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{w : ww \\in L\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$L \\cdot L^R$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A repeats a part that has already been read. With $L = a^*b$ it contains $a^nba^nb$, and $n$ must be remembered. A can fail.",
+      "B turns the arrows round. C reads $w$ once and looks up a finite table: from each state, where does $w$ lead?",
+      "D joins the two regular languages $L$ and $L^R$. The two halves are chosen freely, so nothing has to match."
+    ],
+    "concept": "Joining two free parts is safe. Repeating the same part is not.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Only $L^2 = \\{uv : u, v \\in L\\}$ is safe. In $\\{ww\\}$ both halves must be equal."
+      }
+    ],
+    "blocks": [
+      "fig-edit",
+      "ex-repeat"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-01-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R$ is regular, $C$ is context-free, and $R \\cap C = \\varnothing$. Which one is **always** regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$C - R$"
+      },
+      {
+        "l": "B",
+        "t": "$R - C$"
+      },
+      {
+        "l": "C",
+        "t": "$R \\cup C$"
+      },
+      {
+        "l": "D",
+        "t": "the complement of $C$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The two sets do not meet, so taking $C$ away from $R$ removes nothing: $R - C = R$.",
+      "In the other options $C$ stays. With $R = \\varnothing$ and $C = a^nb^n$ they give $a^nb^n$, $a^nb^n$ and its complement, none of them regular."
+    ],
+    "concept": "Simplify each option first. It is safe when the context-free part drops out.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$R \\cup C$ still contains all of $C$."
+      }
+    ],
+    "blocks": [
+      "fig-regions",
+      "ex-pq"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many states does the smallest DFA of $\\{0^n1^n : 1 \\le n \\le 6\\}$ have? Count the dead state.",
+    "answer": 14,
+    "solution": [
+      "While reading 0s the DFA must know how many: 0, 1, …, 6. That is 7 states.",
+      "While reading 1s it must know how many are still missing: 5, 4, …, 0. That is 6 states.",
+      "With the dead state: $7 + 6 + 1 = 14 = 2 \\cdot 6 + 2$."
+    ],
+    "concept": "A limit $N$ makes $0^n1^n$ finite, with $2N + 2$ states.",
+    "common_wrong": [
+      {
+        "answer": 13,
+        "why": "The dead state is missing."
+      },
+      {
+        "answer": 7,
+        "why": "The 1s need states of their own: “3 zeros read” and “3 ones missing” have different futures, because 0 may still follow the first."
+      }
+    ],
+    "blocks": [
+      "fig-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these languages are regular? ($n, m \\ge 0$ unless stated.)",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^nb^m : n \\equiv m \\pmod 4\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^nb^m : n \\ge m\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^nb^m : n + m \\le 50\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^nb^mc^n : m \\ge 1\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A needs only the remainders of $n$ and $m$ modulo 4: regular.",
+      "B compares two free counts: not regular. In D the c’s must match the a’s, whatever stands between: not regular.",
+      "C has a limit on the total length, so it is finite: regular."
+    ],
+    "concept": "Remainders and limits are fine. Comparing two free counts is not.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "An inequality needs the exact difference, just like an equality."
+      },
+      {
+        "answer": "D",
+        "why": "The b’s in the middle do not help the machine to forget $n$."
+      }
+    ],
+    "blocks": [
+      "fig-meter",
+      "fig-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Over $\\{a, b\\}$, let $n_a$ and $n_b$ be the numbers of a’s and b’s. Which language is **not** regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$n_a \\cdot n_b$ is even"
+      },
+      {
+        "l": "B",
+        "t": "$a^mb^n$ with $m \\cdot n$ even"
+      },
+      {
+        "l": "C",
+        "t": "$n_a = 2 \\cdot n_b$"
+      },
+      {
+        "l": "D",
+        "t": "$n_a \\ge 3$ and $n_b \\le 4$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A product is even exactly when one factor is even. So A and B need only two parities each.",
+      "D counts a’s up to 3 and b’s up to 5. Both counts have a limit.",
+      "C ties two free counts together: after $a^{2k}$ exactly $k$ b’s are missing, for every $k$."
+    ],
+    "concept": "Ask what must be remembered: a parity, a limited count, or a free one.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$n_a \\cdot n_b$ grows, but only its parity matters."
+      },
+      {
+        "answer": "D",
+        "why": "Beyond 3 a’s or 5 b’s the exact number no longer matters."
+      }
+    ],
+    "blocks": [
+      "ex-counts",
+      "fig-meter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A string over $\\{0, 1\\}$ is accepted when in **every prefix** the numbers of 0s and 1s differ by at most 3.\n\nHow many states does the smallest DFA have? Count the dead state.",
+    "answer": 8,
+    "solution": [
+      "The machine keeps the difference (0s minus 1s). It may be $-3, -2, \\ldots, 3$: 7 values.",
+      "Leaving the band can never be repaired, so there is one dead state. $7 + 1 = 8 = 2 \\cdot 3 + 2$."
+    ],
+    "concept": "A band of width $k$ at every prefix needs $2k + 2$ states.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The dead state is missing."
+      },
+      {
+        "answer": 5,
+        "why": "The sign matters: three 0s ahead and three 1s ahead have different futures."
+      }
+    ],
+    "blocks": [
+      "fig-band"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "All strings are over $\\{a, b\\}$, and $w$, $x$, $y$ may be empty unless stated. Which language is **not** regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{wxw : |w| = 3\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{xpy : p$ is a palindrome, $|p| \\ge 2\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{wxw^R : |x| = 2\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{wxw\\}$ with any $w$ and $x$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A: $w$ has only 8 possible values, so it is a union of 8 regular languages.",
+      "B: a palindrome of length at least 2 has `aa`, `bb`, `aba` or `bab` in its middle. So B asks for one of four short patterns.",
+      "D: take $w = \\varepsilon$. Then $x$ is any string, and the language is $\\Sigma^*$.",
+      "C: the middle has a fixed length, so $w$ cannot shrink. $a^n \\cdot bb \\cdot a^n$ must match on both sides: not regular."
+    ],
+    "concept": "The trick with the short $w$ needs a middle that can grow.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$|w| = 3$ is a limit on what must be remembered."
+      },
+      {
+        "answer": "D",
+        "why": "$w$ may be empty here, and then nothing has to match."
+      }
+    ],
+    "blocks": [
+      "fig-swallow",
+      "trap-empty-w"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Let $n \\ge 1$ and let $w$ be any string over $\\{a, b\\}$, also ε. Which languages are regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{a^nwa^n\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{a^nbwa^n\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{a^nwb^n\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{a^nba^n\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Take $n = 1$ where you can. A becomes “starts and ends with `a`, length at least 2”. C becomes “starts with `a`, ends with `b`”. Larger $n$ adds no new strings.",
+      "In B the letter `b` right after $a^n$ fixes $n$: it is the exact number of leading a’s. The string must end in at least that many a’s, so $n$ must be remembered.",
+      "D is $a^nba^n$, with nothing free at all. B and D are not regular."
+    ],
+    "concept": "A free part swallows the match only when it touches it. A marker next to $a^n$ fixes $n$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The `b` stops $w$ from swallowing the extra a’s."
+      }
+    ],
+    "blocks": [
+      "fig-swallow",
+      "ex-swallow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A string over $\\{a, b\\}$ is accepted when it contains `ab` as many times as `ba`.\n\nHow many states does the smallest DFA have?",
+    "answer": 5,
+    "solution": [
+      "`ab` and `ba` take turns, so the counts are equal exactly when the first and last letters are equal (or the string is ε).",
+      "The machine keeps the first letter and the last letter: a…a, a…b, b…b, b…a. That is 4 states.",
+      "The start state is a fifth one: from ε, both `a` and `b` lead to accepted strings. After a…a only `a` does."
+    ],
+    "concept": "Patterns that take turns: only the first and last letters matter.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The start state cannot be shared with a…a or b…b."
+      },
+      {
+        "answer": 3,
+        "why": "After a…b the machine waits for `a`, after b…a it waits for `b`. These are two states."
+      }
+    ],
+    "blocks": [
+      "fig-pair",
+      "ex-alternate"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-02-q08",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these languages are regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "binary numbers divisible by 12"
+      },
+      {
+        "l": "B",
+        "t": "$\\{0^{n^2} : n \\ge 1\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$2^n + 1$ in binary, for $n \\ge 1$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{1^n : n$ is composite$\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: a DFA keeps the remainder on division by 12, which has 12 values.",
+      "C: $2^n + 1$ in binary is 11, 101, 1001, … This is $10^*1$.",
+      "B: the gaps between squares grow for ever, so the lengths never repeat with a fixed step.",
+      "D: if the composite lengths were regular, their complement would be too, and so would the prime lengths. They are not."
+    ],
+    "concept": "Binary: look at the digits. Unary: look at the gaps between lengths.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Composite numbers are common, but they do not settle into a fixed step."
+      },
+      {
+        "answer": "B",
+        "why": "In unary the string length itself must be a square."
+      }
+    ],
+    "blocks": [
+      "fig-numbers",
+      "ex-numbers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-03-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "You prove that $L = \\{a^nb^m : n \\le m\\}$ is not regular. The opponent has named $p$. Which choice of $s$ and $i$ beats **every** legal cut?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$s = a^pb^p$, $i = 2$"
+      },
+      {
+        "l": "B",
+        "t": "$s = a^pb^p$, $i = 0$"
+      },
+      {
+        "l": "C",
+        "t": "$s = a^pb^{2p}$, $i = 2$"
+      },
+      {
+        "l": "D",
+        "t": "$s = ab^p$, $i = 2$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "In $a^pb^p$ and $a^pb^{2p}$ the first $p$ symbols are all `a`, so $y = a^k$ with $1 \\le k \\le p$.",
+      "$a^pb^p$ is on the border. With $i = 2$ there are $p + k$ a’s and only $p$ b’s: outside $L$, for every $k$.",
+      "With $i = 0$ there are fewer a’s, still in $L$. In C there is room: $p + k \\le 2p$. In D the opponent takes $y = b$, and more b’s are allowed."
+    ],
+    "concept": "Pick a string on the border, then move across the border.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Fewer a’s is exactly what $L$ allows."
+      },
+      {
+        "answer": "C",
+        "why": "The string is too far from the border, so one repeat does not leave $L$."
+      }
+    ],
+    "blocks": [
+      "fig-game",
+      "ex-prove"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The opponent has named $p = 5$ and you have picked a string of length 12.\n\nIn how many ways can the opponent cut it into $xyz$ with $|xy| \\le 5$ and $y \\ne \\varepsilon$?",
+    "answer": 15,
+    "solution": [
+      "The cut is fixed by where $y$ starts and where it ends, both within the first 5 symbols.",
+      "If $xy$ has length $e$, then $y$ can have length 1 to $e$: $e$ ways.",
+      "$1 + 2 + 3 + 4 + 5 = 15$. You must beat all 15."
+    ],
+    "concept": "There are $p(p+1)/2$ legal cuts. The length of the string does not matter.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "That counts only the cuts with $x = \\varepsilon$."
+      },
+      {
+        "answer": 20,
+        "why": "This includes the empty $y$, which is not allowed."
+      }
+    ],
+    "blocks": [
+      "pumping",
+      "moves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the smallest pumping length of $\\{a^{3+4k} : k \\ge 0\\} \\cup \\{b^{6+9k} : k \\ge 0\\}$?",
+    "answer": 9,
+    "solution": [
+      "Letter `a`: $f = 3$, $s = 4$, so $\\max(3 + 1,\\ 4) = 4$.",
+      "Letter `b`: $f = 6$, $s = 9$, so $\\max(6 + 1,\\ 9) = 9$.",
+      "One $p$ must work for both letters: $\\max(4, 9) = 9$. With $p = 8$ the string $b^{15}$ is stuck, because $|y|$ must be 9."
+    ],
+    "concept": "One loop: $\\max(f + 1, s)$. A union of two letters: the larger one.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "$b^{15}$ is longer than 7, and its loop needs $|y| = 9$."
+      },
+      {
+        "answer": 4,
+        "why": "That is enough for the a’s only."
+      }
+    ],
+    "blocks": [
+      "fig-lengths",
+      "ex-length"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-03-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "$L$ is finite. Its longest string has length 7. Which of these are pumping lengths of $L$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "6"
+      },
+      {
+        "l": "B",
+        "t": "7"
+      },
+      {
+        "l": "C",
+        "t": "8"
+      },
+      {
+        "l": "D",
+        "t": "20"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Repeating a non-empty $y$ gives longer and longer strings, so no string of a finite language can be pumped.",
+      "So $p$ must be larger than every length: $p \\ge 8$. Then there is no string to test, and the condition holds.",
+      "8 and 20 work. 6 and 7 fail, because the string of length 7 would have to be pumped."
+    ],
+    "concept": "Finite language: the smallest pumping length is the longest length plus 1.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A string of length exactly $p$ is tested as well."
+      }
+    ],
+    "blocks": [
+      "trap-states",
+      "pumping"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-03-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "“Passes” means: $L$ satisfies the pumping lemma for regular languages. Which claims are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If $L$ is regular, it passes."
+      },
+      {
+        "l": "B",
+        "t": "If $L$ does not pass, it is not regular."
+      },
+      {
+        "l": "C",
+        "t": "If $L$ passes, it is regular."
+      },
+      {
+        "l": "D",
+        "t": "Every finite language passes."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A is the lemma. B is the same statement turned round, so it is true as well.",
+      "C reverses the arrow. The language in the figure passes and is not regular.",
+      "D: a finite language is regular, so it passes by A."
+    ],
+    "concept": "Regular implies pumpable. Never the other way.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Some non-regular languages can be pumped too."
+      }
+    ],
+    "blocks": [
+      "fig-survive",
+      "ex-direction"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-04-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$L$ holds the strings over $\\{a, b\\}$ that end with `b` and whose number of a’s is divisible by 3.\n\nHow many Myhill–Nerode classes does $L$ have?",
+    "answer": 4,
+    "solution": [
+      "Keep the number of a’s modulo 3: remainder 0, 1 or 2.",
+      "With remainder 1 or 2 the last letter does not matter yet: at least one more `a` must come, and it is then the last letter. One class each.",
+      "With remainder 0 the ending ε separates “ends with b” from “does not”. That gives two classes, so $1 + 1 + 2 = 4$."
+    ],
+    "concept": "Split a class only when some ending really separates its strings.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "$3 \\times 2$ counts the last letter also for remainders 1 and 2, where no ending can see it."
+      },
+      {
+        "answer": 3,
+        "why": "ε and `b` are separated by the empty ending."
+      }
+    ],
+    "blocks": [
+      "fig-bins",
+      "class-def"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-04-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$L$ holds the strings over $\\{a, b\\}$ that contain `ab`. Which two strings are in the **same** class?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a` and `ab`"
+      },
+      {
+        "l": "B",
+        "t": "ε and `a`"
+      },
+      {
+        "l": "C",
+        "t": "ε and `bb`"
+      },
+      {
+        "l": "D",
+        "t": "`a` and `b`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Ask what each string still needs. After ε or `bb`: a whole `ab`. After `a`: only a `b`. After `ab`: nothing.",
+      "ε and `bb` need the same, so no ending separates them.",
+      "The ending `b` separates ε from `a` and also `a` from `b`. The empty ending separates `a` from `ab`."
+    ],
+    "concept": "Two strings share a class when they need the same endings.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Both have one letter, but the ending `b` completes only `a`."
+      },
+      {
+        "answer": "B",
+        "why": "`a` is already half of the pattern."
+      }
+    ],
+    "blocks": [
+      "class-def",
+      "fig-bins"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A language $L$ has exactly 5 Myhill–Nerode classes. Which claims are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L$ is regular."
+      },
+      {
+        "l": "B",
+        "t": "The smallest DFA of $L$ has 5 states."
+      },
+      {
+        "l": "C",
+        "t": "The complement of $L$ has 5 classes."
+      },
+      {
+        "l": "D",
+        "t": "Every NFA for $L$ has at least 5 states."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Finitely many classes means regular, and the smallest DFA has one state for each: A and B hold.",
+      "An ending separates two strings for $L$ exactly when it separates them for the complement. The classes are the same: C holds.",
+      "The count is about DFAs only. The language $\\{ab, ba\\}$ has 5 classes, but an NFA may leave out the dead state and use 4. D fails."
+    ],
+    "concept": "Classes count the states of the smallest DFA, not of the smallest NFA.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "An NFA may keep several possibilities at once with fewer states."
+      }
+    ],
+    "blocks": [
+      "mn",
+      "trap-accept"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-04-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "You prove that $L = \\{0^n1^m : n \\le m\\}$ is not regular. Which endless list of strings, with an ending for each pair $i < j$, does it?",
+    "options": [
+      {
+        "l": "A",
+        "t": "strings $1^i$, ending $1^i$"
+      },
+      {
+        "l": "B",
+        "t": "strings $0^i$, ending $1^{i+j}$"
+      },
+      {
+        "l": "C",
+        "t": "strings $0^i1$, ending $0$"
+      },
+      {
+        "l": "D",
+        "t": "strings $0^i$, ending $1^i$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "The ending must put exactly one of the two strings into $L$.",
+      "D: $0^i1^i$ is in $L$. $0^j1^i$ is not, because $j > i$. So every two strings of the list are separated.",
+      "A: all the strings $1^i$ have the same future. B: both results are in $L$, because $i + j$ is enough for either. C: after a 1, no 0 may come, so both are out."
+    ],
+    "concept": "A list proves something only if each pair is separated: one result in, one out.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The ending is too long. It completes both strings."
+      }
+    ],
+    "blocks": [
+      "fig-grid",
+      "ex-palindromes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$L$ holds the binary numbers divisible by 5 (ε counts as 0).\n\nHow long is the shortest ending $z$ that separates `1` from `11`?",
+    "answer": 2,
+    "solution": [
+      "`1` is 1 and `11` is 3. Neither is divisible by 5, so ε does not separate them.",
+      "One more digit: from 1 you get 2 or 3, from 3 you get 6 or 7. All four are out, so no ending of length 1 works.",
+      "Two digits: $z =$ `01` turns 1 into `101` $= 5$, which is in $L$. It turns 3 into `1101` $= 13$, which is not. The length is 2."
+    ],
+    "concept": "Try endings from the shortest up. The first one that splits the pair is enough.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "No single digit brings either number to a multiple of 5."
+      },
+      {
+        "answer": 0,
+        "why": "Both are rejected now, but that does not make them equal."
+      }
+    ],
+    "blocks": [
+      "class-def",
+      "trap-accept"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-03-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A DFA with 6 states accepts an infinite language.\n\nSome accepted string has at least 6 symbols and at most how many? Give the smallest number that is true for every such DFA.",
+    "answer": 11,
+    "solution": [
+      "Take the shortest accepted string with 6 or more symbols.",
+      "If it had 12 or more, you could remove a loop of at most 6 symbols and still have at least 6. That would be a shorter one.",
+      "So it has at most $2 \\cdot 6 - 1 = 11$ symbols. A ring of 6 states that accepts lengths 5, 11, 17, … shows that 11 is needed."
+    ],
+    "concept": "Infinite exactly when a length from $n$ to $2n - 1$ is accepted.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "At 12 symbols a loop can still be removed, and 6 or more symbols stay."
+      },
+      {
+        "answer": 6,
+        "why": "The ring that accepts lengths 5, 11, 17, … accepts nothing of length 6 to 10."
+      }
+    ],
+    "blocks": [
+      "fig-endless",
+      "ex-endless"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-03-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A DFA has $n$ states and accepts $L$. Which claims are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If $L$ has a string of length at least $n$, then $L$ is infinite."
+      },
+      {
+        "l": "B",
+        "t": "If $L$ is not empty, it has a string shorter than $n$."
+      },
+      {
+        "l": "C",
+        "t": "If $L$ is infinite, it has a string of length exactly $n$."
+      },
+      {
+        "l": "D",
+        "t": "If $L$ has no string of length $n$ to $2n - 1$, then $L$ is finite."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: a string with $n$ or more symbols repeats a state. Walk that loop again and again: endlessly many strings.",
+      "B: the shortest accepted string has no loop, so it is shorter than $n$.",
+      "C fails for a ring of $n$ states that accepts the lengths $n-1, 2n-1, \\ldots$ It is infinite, but accepts nothing of length exactly $n$ (for $n \\ge 2$).",
+      "D: an infinite language has an accepted string of one of these lengths. If there is none, it is finite."
+    ],
+    "concept": "Two windows: shorter than $n$ for “not empty”, $n$ to $2n - 1$ for “infinite”.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The window is a range. One exact length is not enough."
+      }
+    ],
+    "blocks": [
+      "fig-endless"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "You want to prove that $L = \\{w \\in \\{a,b\\}^* : w$ has twice as many a’s as b’s$\\}$ is not regular. With which regular language should you intersect?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(a+b)^*$"
+      },
+      {
+        "l": "B",
+        "t": "$a^*b^*$"
+      },
+      {
+        "l": "C",
+        "t": "$(aab)^*$"
+      },
+      {
+        "l": "D",
+        "t": "$a^*$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The sieve should leave one simple shape in which two free counts are still compared.",
+      "$L \\cap a^*b^* = \\{a^{2n}b^n\\}$, which is not regular. So $L$ is not regular.",
+      "A changes nothing. C and D leave regular languages: $(aab)^*$ lies inside $L$ completely, and $a^*$ leaves only ε."
+    ],
+    "concept": "A good sieve fixes the order of the letters and keeps the counts free.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Every string of $(aab)^*$ is in $L$, so the result is $(aab)^*$: regular, and no proof."
+      },
+      {
+        "answer": "A",
+        "why": "You are left with $L$ itself."
+      }
+    ],
+    "blocks": [
+      "fig-sieve",
+      "ex-sieve"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R$ is regular and nothing is known about $L$. Which conclusions are correct?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$L \\cap R$ is not regular, so $L$ is not regular."
+      },
+      {
+        "l": "B",
+        "t": "$L \\cap R$ is regular, so $L$ is regular."
+      },
+      {
+        "l": "C",
+        "t": "$L \\cup R$ is not regular, so $L$ is not regular."
+      },
+      {
+        "l": "D",
+        "t": "$L - R$ is regular, so $L$ is regular."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "If $L$ were regular, then $L \\cap R$ and $L \\cup R$ would be regular. Turn this round: A and C are correct.",
+      "B fails for $R = \\varnothing$. The result is $\\varnothing$ for every $L$.",
+      "D fails for $R = \\Sigma^*$. Then $L - R = \\varnothing$ for every $L$."
+    ],
+    "concept": "A non-regular result convicts $L$. A regular result says nothing.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$R$ may throw the hard part away."
+      },
+      {
+        "answer": "D",
+        "why": "The difference can hide all of $L$ as well."
+      }
+    ],
+    "blocks": [
+      "fig-sieve",
+      "trap-sieve"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "$A$ and $B$ are both **not** regular. Which of these can be regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\cup B$"
+      },
+      {
+        "l": "B",
+        "t": "$A \\cap B$"
+      },
+      {
+        "l": "C",
+        "t": "$A \\cdot B$"
+      },
+      {
+        "l": "D",
+        "t": "the complement of $A$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Union: take $B$ as the complement of $A$. The union is $\\Sigma^*$.",
+      "Intersection: $a^nb^n$ and $b^na^n$ share only ε.",
+      "Concatenation: the non-square lengths, joined with themselves, give every length from 4 on.",
+      "D can never be regular. If the complement of $A$ were regular, $A$ would be too."
+    ],
+    "concept": "Two gaps can fill each other. A complement cannot repair anything.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Complement works in both directions, so it keeps “not regular” as well."
+      }
+    ],
+    "blocks": [
+      "fig-mix"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$A = \\{a^nb^n : n \\ge 0\\}$. For which $B$ is $A \\cdot B$ regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$b^*$"
+      },
+      {
+        "l": "B",
+        "t": "$(a+b)^*$"
+      },
+      {
+        "l": "C",
+        "t": "$a^*$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{\\varepsilon\\}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "ε is in $A$, so $A \\cdot B$ contains all of $B$. With $B = (a+b)^*$ that is already everything: regular.",
+      "$A \\cdot b^* = \\{a^nb^m : m \\ge n\\}$ still compares two counts.",
+      "$A \\cdot a^*$ and $A \\cdot \\{\\varepsilon\\}$ still contain $a^nb^n$ in a form you can filter out with $a^*b^*$: not regular."
+    ],
+    "concept": "If ε is in $A$, then $A \\cdot \\Sigma^* = \\Sigma^*$.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Extra b’s turn = into ≥, which is just as hard."
+      },
+      {
+        "answer": "C",
+        "why": "Intersect $A \\cdot a^*$ with $a^*b^*$. What is left still needs $n$."
+      }
+    ],
+    "blocks": [
+      "ex-mix",
+      "fig-mix"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many states does the smallest DFA of $(a^4 + a^7)^*$ over $\\{a\\}$ have?",
+    "answer": 19,
+    "solution": [
+      "4 and 7 have no common divisor, so $g = 1$.",
+      "The last length that cannot be made is $4 \\cdot 7 - 4 - 7 = 17$.",
+      "The DFA tells the lengths 0 to 17 apart, and one more state accepts everything from 18 on: $18 + 1 = 19 = 3 \\cdot 6 + 1$."
+    ],
+    "concept": "States for $(a^x + a^y)^*$ without a common divisor: $(x-1)(y-1) + 1$.",
+    "common_wrong": [
+      {
+        "answer": 18,
+        "why": "The state for “18 or more” is missing."
+      },
+      {
+        "answer": 28,
+        "why": "That is the ring for “divisible by 4 or by 7”, where lengths are not added."
+      }
+    ],
+    "blocks": [
+      "fig-tiles",
+      "trick-frobenius"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$L = (a^6 + a^{10})^*$. How long is the longest string $a^n$ with $n$ **even** that is not in $L$?",
+    "answer": 14,
+    "solution": [
+      "Divide everything by the common divisor 2: blocks of 3 and 5.",
+      "The longest length that 3 and 5 cannot make is $3 \\cdot 5 - 3 - 5 = 7$.",
+      "Multiply back: $2 \\cdot 7 = 14$. From 16 on every even length can be made."
+    ],
+    "concept": "Divide by the common divisor, use $xy - x - y$, multiply back.",
+    "common_wrong": [
+      {
+        "answer": 44,
+        "why": "$60 - 16$ uses the rule without dividing by 2 first."
+      },
+      {
+        "answer": 7,
+        "why": "This is the answer for blocks of 3 and 5."
+      }
+    ],
+    "blocks": [
+      "fig-tiles",
+      "ex-tiles"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q07",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$L \\subseteq \\{a\\}^*$ is any language, perhaps an undecidable one. What is true of $L^*$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is always regular."
+      },
+      {
+        "l": "B",
+        "t": "It is regular only when $L$ is regular."
+      },
+      {
+        "l": "C",
+        "t": "It is always context-free, but need not be regular."
+      },
+      {
+        "l": "D",
+        "t": "It may be undecidable."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Let $k$ be the shortest non-zero length in $L$. If a length $n$ can be made, then $n + k$ can be made.",
+      "So for each remainder modulo $k$ the lengths start somewhere and then continue with step $k$.",
+      "That is a union of at most $k$ regular languages. $L^*$ is always regular."
+    ],
+    "concept": "One letter and a star: always regular.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "We may be unable to find the DFA, but it exists. Regular means that some DFA exists."
+      },
+      {
+        "answer": "B",
+        "why": "The primes are not regular, and their star is ε + aaa*."
+      }
+    ],
+    "blocks": [
+      "fig-tiles",
+      "fig-mix"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q08",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$D$ accepts the binary strings whose number of 1s is divisible by 4. Let $h(a) = 11$ and $h(b) = 0$.\n\nHow many states does the smallest DFA of $h^{-1}(D)$ have?",
+    "answer": 2,
+    "solution": [
+      "Keep the four remainders of $D$ as states and draw new arrows. One `a` adds 2, one `b` adds 0.",
+      "From remainder 0 only the remainders 0 and 2 can be reached. The other two states are never used.",
+      "So the DFA asks whether the number of a’s is even: 2 states."
+    ],
+    "concept": "For $h^{-1}$ keep the states, draw new arrows, then drop what is not reachable.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The remainders 1 and 3 can never be reached, because `a` always adds 2."
+      }
+    ],
+    "blocks": [
+      "fig-letters",
+      "try-preimage"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q09",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$L = \\{a^nb^n : n \\ge 0\\}$. For which replacements $h$ is $h(L)$ regular?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$h(a) = 0,\\ h(b) = 1$"
+      },
+      {
+        "l": "B",
+        "t": "$h(a) = 0,\\ h(b) = \\varepsilon$"
+      },
+      {
+        "l": "C",
+        "t": "$h(a) = 0,\\ h(b) = 0$"
+      },
+      {
+        "l": "D",
+        "t": "$h(a) = 01,\\ h(b) = 0$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "B erases the b’s: $h(L) = 0^*$. C makes both letters equal: $h(L) = (00)^*$.",
+      "A only renames: $0^n1^n$.",
+      "D gives $(01)^n0^n$. The number of 0s at the end must still match."
+    ],
+    "concept": "Write $h(a)^n h(b)^n$ and look whether two counts are still compared.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The two blocks still look different, so $n$ can be read twice and must match."
+      },
+      {
+        "answer": "A",
+        "why": "New names do not remove the comparison."
+      }
+    ],
+    "blocks": [
+      "ex-letters",
+      "fig-letters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-05-05-q10",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$L = a^*ba^*$ and $R = a^*b$. What is $L / R = \\{w : wz \\in L$ for some $z \\in R\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$a^*$"
+      },
+      {
+        "l": "B",
+        "t": "$a^*b$"
+      },
+      {
+        "l": "C",
+        "t": "$a^*ba^*$"
+      },
+      {
+        "l": "D",
+        "t": "$\\varnothing$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Every string of $L$ has exactly one `b`, and every $z$ in $R$ ends with that `b`.",
+      "So the `b` is cut off, together with some of the a’s before it. Only a’s are left in $w$.",
+      "Every $a^n$ works: take $z = b$. So $L / R = a^*$."
+    ],
+    "concept": "Cut the ending off and see what may stand before it.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The `b` always belongs to the part that is cut off."
+      },
+      {
+        "answer": "B",
+        "why": "Then $wz$ would contain two b’s."
+      }
+    ],
+    "blocks": [
+      "fig-letters"
+    ],
+    "source": "nexora"
+  }
+]

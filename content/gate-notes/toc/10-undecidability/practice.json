@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "nx-toc-10-01-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these sets are countable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "All finite languages over $\\{0,1\\}$"
+      },
+      {
+        "l": "B",
+        "t": "All DFAs with input alphabet $\\{0,1\\}$, with states named $q_0, q_1, q_2, \\dots$"
+      },
+      {
+        "l": "C",
+        "t": "All infinite languages over $\\{0,1\\}$"
+      },
+      {
+        "l": "D",
+        "t": "All subsets of $\\{0,1\\}^*$ that no Turing machine accepts"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Try to describe one member by one finite string.",
+      "A finite language can be written out as a list, and a DFA as a table. Both are finite strings, so A and B are countable.",
+      "All languages together are uncountable. The finite ones are countable, so the infinite ones (C) must be uncountable.",
+      "The RE languages are countable, one per machine. So the ones no machine accepts (D) are uncountable."
+    ],
+    "concept": "Described by a finite string: countable. An uncountable set minus a countable one stays uncountable.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Each infinite language may look like a list of strings, but there is no list of all such languages."
+      },
+      {
+        "answer": "D",
+        "why": "These are exactly the languages left over when the countable RE languages are removed."
+      }
+    ],
+    "blocks": [
+      "ex-count-sets",
+      "trick-subtract"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$C$ is a countably infinite set and $U$ is an uncountable set with $C \\subset U$. Which statements are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$U - C$ is uncountable"
+      },
+      {
+        "l": "B",
+        "t": "Every infinite subset of $U$ is uncountable"
+      },
+      {
+        "l": "C",
+        "t": "Every subset of $C$ is countable"
+      },
+      {
+        "l": "D",
+        "t": "$U \\cap C$ is countable"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: if $U - C$ were countable, joining it with $C$ would give a list of all of $U$. So it is uncountable.",
+      "B is false: $C$ itself is an infinite subset of $U$, and it is countable.",
+      "C: cross out members of the list of $C$, and a list remains.",
+      "D: $U \\cap C = C$, which is countable."
+    ],
+    "concept": "Two countable sets together are countable, so taking a countable set away cannot make an uncountable one countable.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The regular languages are an infinite, countable part of the uncountable set of all languages."
+      }
+    ],
+    "blocks": [
+      "ex-count-sets",
+      "trick-subtract"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "All strings over $\\{a,b\\}$ are listed by length, and alphabetically within one length: $\\varepsilon, a, b, aa, ab, \\dots$ The empty string has number 0. What is the number of `bab`?",
+    "answer": 12,
+    "solution": [
+      "Count the shorter strings: $1 + 2 + 4 = 7$. So the strings of length 3 begin at number 7, with `aaa`.",
+      "Within length 3, read a as 0 and b as 1. `bab` is 101 in binary, which is 5.",
+      "$7 + 5 = 12$."
+    ],
+    "concept": "Every string has a finite place in the list. That is what countable means.",
+    "common_wrong": [
+      {
+        "answer": "5",
+        "why": "This is the place among the strings of length 3 only. The 7 shorter strings come first."
+      },
+      {
+        "answer": "13",
+        "why": "This counts $\\varepsilon$ as number 1."
+      }
+    ],
+    "blocks": [
+      "fig-diagonal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Letters are coded by $g(x) = 2$, $g(y) = 3$, $g(z) = 4$. With $p_1 = 2, p_2 = 3, p_3 = 5, \\dots$, a string $a_1 \\dots a_n$ has the code $f = \\prod p_i^{g(a_i)}$, and a list of strings $s_1, \\dots, s_m$ has the code $\\prod p_i^{f(s_i)}$. Which number is the code of a non-empty list?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2^{6} \\cdot 3^{4}$"
+      },
+      {
+        "l": "B",
+        "t": "$2^{4} \\cdot 5^{8}$"
+      },
+      {
+        "l": "C",
+        "t": "$2^{16} \\cdot 3^{36}$"
+      },
+      {
+        "l": "D",
+        "t": "$2^{32} \\cdot 3^{4}$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "B skips the prime 3 on the outside, so it is no code.",
+      "A: $6 = 2^1 \\cdot 3^1$, and no letter has code 1. D: $32 = 2^5$, and no letter has code 5.",
+      "C: $16 = 2^4$ is `z` and $36 = 2^2 \\cdot 3^2$ is `xx`. The list is ⟨`z`, `xx`⟩."
+    ],
+    "concept": "Decode in two layers: the outer powers are strings, and the inner powers are letters.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "6 has both primes in order, but the powers 1 and 1 are not codes of letters."
+      },
+      {
+        "answer": "D",
+        "why": "32 is a power of 2, but its exponent 5 names no letter."
+      }
+    ],
+    "blocks": [
+      "ex-decode",
+      "kill-codes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Letters are coded by $g(x) = 2$, $g(y) = 3$, $g(z) = 4$. With $p_1 = 2, p_2 = 3, p_3 = 5, \\dots$, a string $a_1 \\dots a_n$ has the code $f = \\prod p_i^{g(a_i)}$. How many non-empty strings have a code less than 1000?",
+    "answer": 12,
+    "solution": [
+      "One letter: $2^2, 2^3, 2^4$ are 4, 8 and 16. That is 3 strings.",
+      "Two letters: multiply by $3^2$, $3^3$ or $3^4$. With 9: 36, 72, 144. With 27: 108, 216, 432. With 81: 324, 648, 1296. Eight of these nine are below 1000.",
+      "Three letters: the least is $4 \\cdot 9 \\cdot 25 = 900$, for `xxx`. The next is already 1800. So 1 string.",
+      "$3 + 8 + 1 = 12$."
+    ],
+    "concept": "Different strings always have different codes, because a number has only one factorisation.",
+    "common_wrong": [
+      {
+        "answer": "11",
+        "why": "This misses `xxx`, with code 900."
+      }
+    ],
+    "blocks": [
+      "ex-decode"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these sets are countable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Functions from $\\{0,1,2\\}$ to the set of all strings over $\\{a,b\\}$"
+      },
+      {
+        "l": "B",
+        "t": "Functions from the set of all strings over $\\{a,b\\}$ to $\\{0,1,2\\}$"
+      },
+      {
+        "l": "C",
+        "t": "Functions from $\\mathbb{N}$ to $\\{0,1\\}$ that are 0 from some place on"
+      },
+      {
+        "l": "D",
+        "t": "Functions from $\\mathbb{N}$ to $\\{0,1\\}$ that some C program computes"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: such a function is three strings, one after the other. Finitely many choices from a countable set: countable.",
+      "B: the domain is infinite, and each string has three possible values. Uncountable, like the set of all languages.",
+      "C: write down the places of the 1s. That is a finite list, so the set is countable.",
+      "D: each function is named by a program, and a program is a finite string. Countable."
+    ],
+    "concept": "An infinite domain gives an uncountable set only if every place is a free choice.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The values are few, but the domain is infinite. The domain decides."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "C and D have an infinite domain too, but each member still has a finite description."
+      }
+    ],
+    "blocks": [
+      "trick-domain",
+      "ex-sequences"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-01-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "All pairs $(a,b)$ of natural numbers are listed by the sum $a+b$, and within one sum by $a$, the smallest $a$ first. The list begins $(0,0), (0,1), (1,0), (0,2), \\dots$ and $(0,0)$ has number 0. The pair with number 50 is $(a,b)$. What is $a \\cdot b$?",
+    "answer": 20,
+    "solution": [
+      "The lines with sums 0 to 8 hold $1 + 2 + \\dots + 9 = 45$ pairs, with numbers 0 to 44.",
+      "So number 45 is $(0,9)$, the first pair with sum 9.",
+      "Number 50 is five places later: $(5,4)$. The product is 20."
+    ],
+    "concept": "Count the finished lines, then walk along the last one.",
+    "common_wrong": [
+      {
+        "answer": "0",
+        "why": "This stops at number 45, the first pair of the line."
+      },
+      {
+        "answer": "18",
+        "why": "This takes $(6,3)$, one place too far: the first pair of a line has $a = 0$."
+      }
+    ],
+    "blocks": [
+      "ex-pair-number",
+      "fig-pairs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-02-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$H$ is only a **recogniser** for halting: on $(M, w)$ it says yes if $M$ halts on $w$, and otherwise it runs for ever. $D$ on input $\\langle M\\rangle$ asks $H(M, \\langle M\\rangle)$. If $H$ says yes, $D$ loops. What happens when $D$ is given its own code?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$D$ halts, and $H$ says yes"
+      },
+      {
+        "l": "B",
+        "t": "$D$ loops, and $H$ never answers"
+      },
+      {
+        "l": "C",
+        "t": "$D$ loops, and $H$ says yes"
+      },
+      {
+        "l": "D",
+        "t": "There is a contradiction, so $H$ cannot exist"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Suppose $H$ says yes. Then $D$ halts on its own code, because $H$ is never wrong. But after a yes $D$ loops. So $H$ does not say yes.",
+      "Then $H$ runs for ever, and $D$ waits for it for ever. So $D$ loops.",
+      "This fits together: $D$ loops and $H$ stays silent, as a recogniser may. The contradiction needs a judge that **always** answers."
+    ],
+    "concept": "The diagonal proof rules out a decider, not a recogniser.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "That is the result for a judge that always stops. A recogniser may stay silent."
+      },
+      {
+        "answer": "C",
+        "why": "If $H$ said yes, $D$ would have to halt."
+      }
+    ],
+    "blocks": [
+      "ex-halt",
+      "trap-halt-re"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-02-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these sets are RE?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{\\langle M, w\\rangle : M$ halts on $w\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{\\langle M, w\\rangle : M$ does not halt on $w\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{\\langle M\\rangle : M$ halts on at least one input$\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{\\langle M, w\\rangle : M$ halts on $w$ within $|w|$ steps$\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: run $M$ on $w$ and wait. RE.",
+      "B is the complement of A. If both were RE, halting would be decidable. So B is not RE.",
+      "C: run $M$ on all strings in turns, one more step and one more string each round. If one run halts, we see it. RE.",
+      "D: run $|w|$ steps and look. This is even recursive, and every recursive set is RE."
+    ],
+    "concept": "RE means that a yes is seen after finite work.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "No finite run shows that $M$ will never halt."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "A recursive set is RE too, so D belongs in the answer."
+      }
+    ],
+    "blocks": [
+      "ex-loops"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-02-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$R$ is a recogniser for $L$ and $S$ is a recogniser for $\\overline{L}$. They run in turns: one step of $R$, one step of $S$, one step of $R$, and so on. For some $w$, $S$ alone would say yes at its 9th step. How many steps are made in total before the pair answers?",
+    "answer": 18,
+    "solution": [
+      "$w$ is in $\\overline{L}$, so $R$ never says yes. Only $S$ will answer.",
+      "By the 9th step of $S$, $R$ has also made 9 steps, because $R$ goes first.",
+      "$9 + 9 = 18$."
+    ],
+    "concept": "Taking turns costs a factor of two, and neither machine can block the other.",
+    "common_wrong": [
+      {
+        "answer": "9",
+        "why": "This leaves out the steps of $R$, which run in between."
+      },
+      {
+        "answer": "17",
+        "why": "This would be the count if $S$ went first."
+      }
+    ],
+    "blocks": [
+      "fig-turns"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Four small languages all have integers of any size, assignment and if. Each adds what is listed. For which one is it possible that some program never ends?",
+    "options": [
+      {
+        "l": "A",
+        "t": "for loops whose bounds are fixed before the loop starts"
+      },
+      {
+        "l": "B",
+        "t": "forward goto, and calls without recursion"
+      },
+      {
+        "l": "C",
+        "t": "for loops with fixed bounds, one inside the other"
+      },
+      {
+        "l": "D",
+        "t": "calls to functions that may call each other in a circle"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Ask whether a line can run without a limit.",
+      "A and C: every loop has a last round, and nesting only multiplies the counts.",
+      "B: a forward goto skips lines, and a call without recursion can be pasted in place.",
+      "D: f calls g and g calls f. That is recursion, and nothing forces it to stop."
+    ],
+    "concept": "Recursion through two functions is still recursion.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Nested loops with fixed bounds can take long, but the number of rounds is a fixed product."
+      }
+    ],
+    "blocks": [
+      "ex-features"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A program has 5 lines and three variables of one bit each. A line may read and set all three variables and choose the next line in any way. There is no input and no other memory. A configuration is the line about to run and the values of the variables. If it is still running after $n$ steps, it will certainly never stop. What is the smallest $n$ for which this holds for every such program?",
+    "answer": 40,
+    "solution": [
+      "There are $5 \\cdot 2^3 = 40$ configurations.",
+      "Before the first step the program is in one configuration. If it is still running after 40 steps, it has been in 41. So one came twice, and the program goes round for ever.",
+      "39 steps are not enough: a program may pass through all 40 configurations once and stop at its 40th step."
+    ],
+    "concept": "Finite memory means finitely many configurations, so a repeat proves a loop.",
+    "common_wrong": [
+      {
+        "answer": "8",
+        "why": "This counts the variables and forgets the line number."
+      },
+      {
+        "answer": "41",
+        "why": "41 is the number of configurations seen after 40 steps, not the number of steps."
+      }
+    ],
+    "blocks": [
+      "trap-memory"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$A \\le_m B$. It is known that $B$ is RE and that $A$ is not recursive. Which statements must be true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A$ is RE"
+      },
+      {
+        "l": "B",
+        "t": "$B$ is not recursive"
+      },
+      {
+        "l": "C",
+        "t": "$\\overline{B}$ is RE"
+      },
+      {
+        "l": "D",
+        "t": "$\\overline{A} \\le_m \\overline{B}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Easy comes back: $B$ is RE, so $A$ is RE.",
+      "Hard goes on: $A$ is not recursive, so $B$ is not recursive.",
+      "D: the same function works, because $w \\in A$ exactly when $f(w) \\in B$.",
+      "C is false: $B$ is RE and not recursive, so its complement cannot be RE."
+    ],
+    "concept": "Read each fact along the right direction of the arrow, then use the complement rule.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "If $B$ and $\\overline{B}$ were both RE, $B$ would be recursive."
+      }
+    ],
+    "blocks": [
+      "ex-direction",
+      "complement-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "HALT is the halting problem, and $X$ is a language with $\\text{HALT} \\le_m X$. Which of these cannot be true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$X$ is RE"
+      },
+      {
+        "l": "B",
+        "t": "$X$ is not RE"
+      },
+      {
+        "l": "C",
+        "t": "$X \\le_m \\text{HALT}$"
+      },
+      {
+        "l": "D",
+        "t": "$X \\le_m \\overline{\\text{HALT}}$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Arrows can be joined. With D we would get $\\text{HALT} \\le_m \\overline{\\text{HALT}}$. Complement both sides: $\\overline{\\text{HALT}} \\le_m \\text{HALT}$.",
+      "HALT is RE, so its complement would be RE too, and halting would be decidable. So D cannot be true.",
+      "A and C hold for $X = \\text{HALT}$. B holds, for example, when $X$ is the set of machines that accept every string."
+    ],
+    "concept": "Join two arrows, then look at the first and last language only.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The hard side of an arrow may be much harder. HALT reduces to problems that are not RE."
+      },
+      {
+        "answer": "C",
+        "why": "It holds for $X = \\text{HALT}$ itself."
+      }
+    ],
+    "blocks": [
+      "ex-direction",
+      "complement-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "From $\\langle M, w\\rangle$ build $N$. On input $x$: if $x$ has the form $0^n1^n$, accept. Otherwise run $M$ on $w$, and accept if it halts. Which question about $N$ is now shown to be undecidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Is $L(N)$ empty?"
+      },
+      {
+        "l": "B",
+        "t": "Is $L(N)$ regular?"
+      },
+      {
+        "l": "C",
+        "t": "Is $L(N)$ context-free?"
+      },
+      {
+        "l": "D",
+        "t": "Is $L(N)$ infinite?"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "If $M$ halts on $w$, every $x$ is accepted: $L(N) = \\Sigma^*$.",
+      "If $M$ loops, only the first line accepts: $L(N) = \\{0^n1^n\\}$.",
+      "These two languages must get different answers. $\\Sigma^*$ is regular and $\\{0^n1^n\\}$ is not. So a decider for “is it regular?” would decide halting.",
+      "Both languages are non-empty, context-free and infinite, so the other three questions get the same answer in both cases."
+    ],
+    "concept": "A reduction works only if the two cases give different answers to the question.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Both $\\Sigma^*$ and $0^n1^n$ are context-free, so the answer never changes."
+      },
+      {
+        "answer": "A",
+        "why": "$L(N)$ holds $0^n1^n$ in both cases, so it is never empty."
+      }
+    ],
+    "blocks": [
+      "ex-build"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "From $\\langle M, w\\rangle$ build $N$. On input $x$: run $M$ on $w$ for $|x|$ steps. If it has **not** halted by then, accept $x$. Otherwise reject. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$N$ may loop on some $x$"
+      },
+      {
+        "l": "B",
+        "t": "$L(N)$ is finite exactly when $M$ halts on $w$"
+      },
+      {
+        "l": "C",
+        "t": "$L(N)$ is infinite exactly when $M$ halts on $w$"
+      },
+      {
+        "l": "D",
+        "t": "$L(N)$ is empty exactly when $M$ loops on $w$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The run is cut off after $|x|$ steps, so $N$ always halts.",
+      "If $M$ halts on $w$ at step $t$, only the strings shorter than $t$ are accepted. There are finitely many.",
+      "If $M$ loops on $w$, every $x$ is accepted, and $L(N) = \\Sigma^*$ is infinite.",
+      "So B holds. It also shows that “is the language finite?” is undecidable even for machines that always halt."
+    ],
+    "concept": "A stopwatch turns the halting of M into the finiteness of L(N).",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It is the other way round: a halt ends the accepting."
+      },
+      {
+        "answer": "D",
+        "why": "If $M$ loops, every string is accepted."
+      }
+    ],
+    "blocks": [
+      "ex-build"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "$M$ is a Turing machine, $A$ is a DFA, and $q$ is a state of the machine in question. Which problems are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Does $M$ on input $w$ enter $q$ within $|w|^2$ steps?"
+      },
+      {
+        "l": "B",
+        "t": "Does $M$ on input $w$ ever enter $q$?"
+      },
+      {
+        "l": "C",
+        "t": "Is there a string on which $A$ enters $q$?"
+      },
+      {
+        "l": "D",
+        "t": "Is there a string on which $M$ enters $q$?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: the number of steps is fixed by $w$. Run them and look.",
+      "B is halting in disguise: undecidable, but RE.",
+      "C: search the graph of $A$ for a path from the start state to $q$.",
+      "D is at least as hard as B: build a machine that erases its input, writes $w$ and runs $M$. Undecidable, but RE."
+    ],
+    "concept": "A limit on steps, or a finite automaton, makes the state question decidable.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Trying all strings in turns can find a yes, but never a no."
+      }
+    ],
+    "blocks": [
+      "ex-enter",
+      "trap-bounded"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$M$ is a Turing machine. Which of these problems are undecidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Does $M$ halt when it is started on a blank tape?"
+      },
+      {
+        "l": "B",
+        "t": "Does $M$ halt on a blank tape within $10^6$ steps?"
+      },
+      {
+        "l": "C",
+        "t": "Does $M$ halt on at least one input?"
+      },
+      {
+        "l": "D",
+        "t": "$M$ is known never to change a tape symbol. Does it halt on a blank tape?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: a machine can write $w$ on the blank tape and then run $M$. So this is as hard as halting on $w$.",
+      "B: run $10^6$ steps and look. Decidable.",
+      "C: the machine that erases its input, writes $w$ and runs $M$ halts on some input exactly when $M$ halts on $w$. Undecidable.",
+      "D: such a machine sees only blanks. With $k$ states it halts within $k$ steps or never. Decidable."
+    ],
+    "concept": "No input is no help, but no writing or a limit on steps is.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "“At least one input” hides halting in the same way: the built machine does the same on every input."
+      },
+      {
+        "answer": "D",
+        "why": "A machine that cannot write has no memory on a blank tape except its state."
+      }
+    ],
+    "blocks": [
+      "ex-blank",
+      "trick-input-inside"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-03-q07",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$X = \\{\\langle M\\rangle : M$ halts on some input$\\}$ and $Y = \\{\\langle M\\rangle : M$ halts on every input$\\}$. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both are recursive"
+      },
+      {
+        "l": "B",
+        "t": "Both are RE, and neither is recursive"
+      },
+      {
+        "l": "C",
+        "t": "$X$ is RE but not recursive, and $Y$ is not RE"
+      },
+      {
+        "l": "D",
+        "t": "Neither $X$ nor $Y$ is RE"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Both are undecidable: build $N$ that ignores its input and runs $M$ on $w$. It halts on all inputs or on none.",
+      "$X$: run $M$ on all inputs in turns. If one run halts, we see it. RE.",
+      "$Y$: use the input as a stopwatch. $N$ on $x$ runs $M$ on $w$ for $|x|$ steps and loops if it has halted, otherwise it halts. So $N$ halts on every input exactly when $M$ loops on $w$.",
+      "“Loops on $w$” is not RE, and it reduces to $Y$. So $Y$ is not RE."
+    ],
+    "concept": "Some: a yes can be seen. Every: it cannot.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Being able to test each input for as long as you like does not finish the work: there are infinitely many inputs."
+      },
+      {
+        "answer": "D",
+        "why": "For “some input”, one halting run is enough to say yes."
+      }
+    ],
+    "blocks": [
+      "ex-blank",
+      "ex-stopwatch"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-04-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "For which of these does Rice’s theorem show that the problem is undecidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Does $M$ accept some palindrome?"
+      },
+      {
+        "l": "B",
+        "t": "Is $L(M)$ accepted by a Turing machine with two tapes?"
+      },
+      {
+        "l": "C",
+        "t": "Is $L(M)$ context-free?"
+      },
+      {
+        "l": "D",
+        "t": "Does $M$ ever move its head to the left when started on the empty tape?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A is a condition on $L(M)$. Some machines meet it and some do not. Undecidable.",
+      "B is about $L(M)$, but the answer is yes for every $M$: two tapes accept no more than one. So Rice does not apply, and the problem is decidable.",
+      "C: some RE languages are context-free and some are not. Undecidable.",
+      "D is about how the machine moves. Two machines with the same language can differ, so Rice says nothing."
+    ],
+    "concept": "Two checks: only the language matters, and the answer is not the same for all machines.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It is about the language, but it is true for every Turing machine."
+      },
+      {
+        "answer": "D",
+        "why": "It is about the run, not the language."
+      }
+    ],
+    "blocks": [
+      "ex-rice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many of these five sets are RE?\n\n1. $\\{\\langle M\\rangle : L(M) \\ne \\emptyset\\}$\n2. $\\{\\langle M\\rangle : L(M) = \\{0, 1\\}\\}$\n3. $\\{\\langle M\\rangle : \\varepsilon \\in L(M)\\}$\n4. $\\{\\langle M\\rangle : L(M)$ is infinite$\\}$\n5. $\\{\\langle M\\rangle : L(M)$ has at least 5 strings of length 3$\\}$",
+    "answer": 3,
+    "solution": [
+      "All five are about $L(M)$, so all are undecidable. Ask for each: can a finite run show a yes?",
+      "1, 3 and 5 say “contains” or “at least”: run $M$ on the strings in turns and wait. These three are RE.",
+      "2 also says that nothing else is accepted, and no run shows that. Not RE.",
+      "4: after any finite time only finitely many strings have been accepted. Not RE.",
+      "So 3 of them are RE."
+    ],
+    "concept": "“Contains” and “at least” can be seen. “Exactly”, “nothing else” and “infinitely many” cannot.",
+    "common_wrong": [
+      {
+        "answer": "4",
+        "why": "Set 2 looks like a small check, but “exactly these two” also forbids every other string."
+      },
+      {
+        "answer": "5",
+        "why": "Undecidable sets need not be RE."
+      }
+    ],
+    "blocks": [
+      "ex-rice",
+      "fig-sort"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these problems about a Turing machine $M$ are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Does $M$ halt on $\\varepsilon$ within 1000 steps?"
+      },
+      {
+        "l": "B",
+        "t": "Does $M$ on input $w$ ever use more than 50 tape cells?"
+      },
+      {
+        "l": "C",
+        "t": "Does $M$ halt on every input?"
+      },
+      {
+        "l": "D",
+        "t": "Is there an input on which $M$ makes more than 1000 steps?"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: run 1000 steps and look.",
+      "B: on 50 cells there are finitely many configurations. Run $M$ on $w$. Either it leaves the 50 cells, or it halts, or a configuration repeats. Each can be seen.",
+      "D: only the first 1001 symbols can matter. Try every string up to that length.",
+      "C has no limit. It is undecidable, and not even RE."
+    ],
+    "concept": "A limit on steps or on cells leaves finitely many cases.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Each single run may be long, and there are infinitely many inputs."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "A limit on cells works as well as a limit on steps, because configurations repeat."
+      }
+    ],
+    "blocks": [
+      "trick-limit",
+      "ex-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-04-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The input alphabet is $\\{a, b, c\\}$. To decide whether $M$ makes at least 3 steps on some input, how many inputs are enough, if you take every string of length at most 3?",
+    "answer": 40,
+    "solution": [
+      "In 3 steps the head reads at most 3 cells, so a longer input behaves like its first 3 symbols.",
+      "Lengths 0, 1, 2 and 3 give $1 + 3 + 9 + 27 = 40$ strings."
+    ],
+    "concept": "Count all lengths from 0 to k, with the real size of the alphabet.",
+    "common_wrong": [
+      {
+        "answer": "27",
+        "why": "This takes only length 3. A shorter input is followed by blanks and may behave differently."
+      },
+      {
+        "answer": "15",
+        "why": "This is the count for an alphabet of two symbols."
+      }
+    ],
+    "blocks": [
+      "ex-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-04-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$L_1 = \\{\\langle M\\rangle : M$ accepts some string of length 50$\\}$ and $L_2 = \\{\\langle M\\rangle : M$ accepts some string within 50 steps$\\}$. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Both are recursive"
+      },
+      {
+        "l": "B",
+        "t": "$L_1$ is recursive and $L_2$ is not"
+      },
+      {
+        "l": "C",
+        "t": "$L_2$ is recursive and $L_1$ is RE but not recursive"
+      },
+      {
+        "l": "D",
+        "t": "Neither is RE"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$L_1$ is about the language: does $L(M)$ hold a string of length 50? Rice makes it undecidable. Run $M$ on all strings of length 50 in turns: a yes is seen, so it is RE.",
+      "$L_2$ has a limit on the steps. In 50 steps $M$ reads at most 50 symbols, so trying all strings of length up to 50 is enough. Recursive."
+    ],
+    "concept": "50 letters is not a limit on time. 50 steps is.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "There are finitely many strings of length 50, but $M$ may run for ever on each of them."
+      },
+      {
+        "answer": "B",
+        "why": "The two are exchanged: the limit on steps is in $L_2$."
+      }
+    ],
+    "blocks": [
+      "trap-length",
+      "trick-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-05-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$G$, $G_1$ and $G_2$ are context-free grammars. Which problems are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Does $G$ generate $\\varepsilon$?"
+      },
+      {
+        "l": "B",
+        "t": "Is $L(G_1) \\subseteq L(G_2)$?"
+      },
+      {
+        "l": "C",
+        "t": "Does $G$ generate at least 100 strings?"
+      },
+      {
+        "l": "D",
+        "t": "Is $L(G_1) \\cup L(G_2)$ empty?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is membership of the string $\\varepsilon$. Decidable.",
+      "B: take $G_1$ to generate all strings. Then it asks whether $L(G_2) = \\Sigma^*$. Undecidable.",
+      "C: decide first whether $L(G)$ is infinite. If yes, the answer is yes. If not, list the finite language and count.",
+      "D: a union is empty when both parts are empty. Two emptiness tests. Decidable."
+    ],
+    "concept": "Turn the question into membership, emptiness or finiteness. If you can, it is decidable.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Subset is as hard as “all strings” for grammars."
+      }
+    ],
+    "blocks": [
+      "ex-table",
+      "fig-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-05-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many of these six problems are decidable?\n\n1. Is $L(N)$ infinite, for an NFA $N$?\n2. Is $L(P) = \\Sigma^*$, for a PDA $P$?\n3. Does a Turing machine accept $\\varepsilon$?\n4. Is $L(P)$ finite, for a PDA $P$?\n5. Do a DFA and a regular expression give the same language?\n6. Is a context-free grammar ambiguous?",
+    "answer": 3,
+    "solution": [
+      "1 and 5 are in the column of regular languages: decidable.",
+      "4: a PDA can be turned into a CFG, and finiteness of a CFG is decidable.",
+      "2 and 6 are undecidable for the CFG column, and 3 is undecidable for Turing machines.",
+      "So 1, 4 and 5: three problems."
+    ],
+    "concept": "Name the column first. A PDA belongs with CFGs, and an NFA or a regex with DFAs.",
+    "common_wrong": [
+      {
+        "answer": "4",
+        "why": "Check 2: for a PDA “all strings” is undecidable, although “empty” is decidable."
+      },
+      {
+        "answer": "2",
+        "why": "Check 4: finiteness is decidable for a PDA."
+      }
+    ],
+    "blocks": [
+      "fig-table",
+      "ex-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-05-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$G$ is a context-free grammar and $R$ is a regular expression over $\\{a,b\\}$. Which problems are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Does every string of $L(G)$ begin with $a$?"
+      },
+      {
+        "l": "B",
+        "t": "Does $L(G)$ contain every string that begins with $a$?"
+      },
+      {
+        "l": "C",
+        "t": "Does $L(G)$ contain a string of even length?"
+      },
+      {
+        "l": "D",
+        "t": "Is $L(G) \\cap L(R)$ infinite?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A asks whether $L(G) \\subseteq a\\Sigma^*$. Cut $L(G)$ with the complement of $a\\Sigma^*$ and test emptiness. Decidable.",
+      "C: cut $L(G)$ with the even strings, a regular language, and test emptiness. Decidable.",
+      "D: $L(G) \\cap L(R)$ is a CFL, and finiteness of a CFL is decidable.",
+      "B asks whether a regular language lies inside $L(G)$. If $G$ is $S \\to aT$, it asks whether $T$ generates every string. Undecidable."
+    ],
+    "concept": "A CFL cut with a regular language is a CFL, so emptiness and finiteness stay decidable.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The direction matters: regular inside context-free is the hard one."
+      }
+    ],
+    "blocks": [
+      "regex-side"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-05-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of these problems is decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Is the language of a given LBA empty?"
+      },
+      {
+        "l": "B",
+        "t": "Is the language of a given deterministic PDA equal to $\\Sigma^*$?"
+      },
+      {
+        "l": "C",
+        "t": "Do two given deterministic PDAs have a common accepted string?"
+      },
+      {
+        "l": "D",
+        "t": "Is the language of a machine that always halts finite?"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "B: deterministic CFLs are closed under complement. Build the complement and test emptiness. Decidable.",
+      "A and D: for LBAs, and for machines that always halt, only membership in the table is decidable.",
+      "C: the intersection of two deterministic CFLs can code runs of a Turing machine, so its emptiness is undecidable."
+    ],
+    "concept": "A deterministic PDA can be complemented, and that is what makes “all strings” decidable.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Membership is decidable for an LBA, but emptiness is not."
+      },
+      {
+        "answer": "C",
+        "why": "Complement works for deterministic PDAs. Intersection does not."
+      }
+    ],
+    "blocks": [
+      "other-classes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-05-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Four problems:\n\n1. $L$ is a CFL given by a grammar and $F$ is a regular language given by a DFA. Is $L \\cap F$ a CFL?\n2. $L_1, L_2$ are CFLs given by grammars. Is $L_1 \\cap L_2$ a CFL?\n3. $L_1, L_2$ are CFLs given by grammars. Is $L_1 \\cup L_2$ a CFL?\n4. $L$ is a CFL given by a grammar. Is $L$ regular?\n\nWhich are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1 and 3 only"
+      },
+      {
+        "l": "B",
+        "t": "1, 2 and 3 only"
+      },
+      {
+        "l": "C",
+        "t": "3 and 4 only"
+      },
+      {
+        "l": "D",
+        "t": "1, 3 and 4 only"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "1: a CFL cut with a regular language is always a CFL. The answer is yes every time: decidable.",
+      "3: CFLs are closed under union. Yes every time: decidable.",
+      "2: the intersection is sometimes a CFL and sometimes not, and no program can always tell. Undecidable.",
+      "4 is the last row of the table: undecidable for a CFG."
+    ],
+    "concept": "Closure makes the answer always yes, and a question with one fixed answer is decidable.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "CFLs are not closed under intersection, so 2 has no fixed answer."
+      },
+      {
+        "answer": "D",
+        "why": "4 is a real question about a CFG, and it is undecidable."
+      }
+    ],
+    "blocks": [
+      "always-yes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-05-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$G$ is a context-free grammar, $B$ is an LBA, $P$ is a deterministic PDA and $R$ is a regular expression. Which problems are decidable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Is $L(P) = L(R)$?"
+      },
+      {
+        "l": "B",
+        "t": "Is $L(G) = L(R)$?"
+      },
+      {
+        "l": "C",
+        "t": "Does $B$ accept some string of length at most 10?"
+      },
+      {
+        "l": "D",
+        "t": "Does $B$ accept some string?"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: deterministic CFLs are closed under complement. So both $L(P) - L(R)$ and $L(R) - L(P)$ can be tested for emptiness.",
+      "B: with $R$ for all strings it asks whether $G$ generates every string. Undecidable.",
+      "C: there are finitely many strings of length at most 10, and membership is decidable for an LBA. Test each.",
+      "D: emptiness is undecidable for an LBA."
+    ],
+    "concept": "Look for the test that always answers, and check that it runs finitely many times.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A regular expression on one side is not enough: the complement of $L(G)$ would be needed."
+      },
+      {
+        "answer": "D",
+        "why": "Each single string can be tested, but there are infinitely many."
+      }
+    ],
+    "blocks": [
+      "ex-mixed",
+      "other-classes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-06-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Each option is a set of tiles (top, bottom). Which set has a match?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(`a`, `ab`), (`b`, `ab`)"
+      },
+      {
+        "l": "B",
+        "t": "(`ab`, `ba`), (`ba`, `ab`)"
+      },
+      {
+        "l": "C",
+        "t": "(`a`, `ab`), (`ba`, `a`)"
+      },
+      {
+        "l": "D",
+        "t": "(`aab`, `ab`), (`ba`, `b`)"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A: every bottom is longer than its top, so the rows never get equal lengths.",
+      "B: neither tile can come first, since the first letters differ.",
+      "D: every top is longer than its bottom, so again the rows never get equal lengths.",
+      "C: tile 1 then tile 2 gives `a`·`ba` = `aba` on top and `ab`·`a` = `aba` below."
+    ],
+    "concept": "Check first letters, then lengths, then follow the debt.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Both tiles have equal lengths, but no tile can come first."
+      }
+    ],
+    "blocks": [
+      "ex-match"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Tiles (top, bottom): 1 = (`abb`, `b`), 2 = (`bb`, `ba`), 3 = (`a`, `ab`). How many tiles are in the shortest match?",
+    "answer": 4,
+    "solution": [
+      "Only tile 3 can come first: tiles 1 and 2 disagree at once. The bottom is ahead by `b`.",
+      "The next top must begin with b: tile 2. Now the top is `abb` and the bottom is `abba`, ahead by `a`.",
+      "The next top must begin with a: tile 1 or tile 3. Tile 1 leaves the top ahead by `b`, and no single tile closes that. Tile 3 leaves the bottom ahead by `ab`.",
+      "After tile 3, tile 1 adds `abb` on top and `b` below. Both rows are `abbaabb`. The match is 3, 2, 3, 1, with 4 tiles."
+    ],
+    "concept": "Follow the debt: what sticks out decides which tiles can come next.",
+    "common_wrong": [
+      {
+        "answer": "3",
+        "why": "3, 2, 1 gives `abbabb` above `abbab`. The top is still one letter ahead."
+      }
+    ],
+    "blocks": [
+      "ex-match",
+      "fig-dominoes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-06-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "All strings are made of the letter a, so a tile is given by its two lengths (top, bottom). Which sets have a match?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(3, 1), (2, 5)"
+      },
+      {
+        "l": "B",
+        "t": "(4, 2), (3, 1)"
+      },
+      {
+        "l": "C",
+        "t": "(1, 2), (6, 6)"
+      },
+      {
+        "l": "D",
+        "t": "(2, 3), (1, 4), (5, 7)"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Only the total lengths matter. Look at top minus bottom for each tile.",
+      "A: $+2$ and $-3$. Three of the first and two of the second add to 0. Match.",
+      "B: $+2$ and $+2$. The top is always ahead. No match.",
+      "C: the tile (6, 6) alone is a match.",
+      "D: $-1$, $-3$ and $-2$. The bottom is always ahead. No match."
+    ],
+    "concept": "With one letter: a balanced tile, or one tile on each side. This is decidable.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Both differences are positive, so they can never cancel."
+      }
+    ],
+    "blocks": [
+      "one-letter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-06-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$G_1$ has the rules $S \\to t_i S i$ and $S \\to t_i i$ for each tile $i$. $G_2$ has the same rules with the bottoms $b_i$. The string `abab231` is generated by both grammars. In which order were the tiles laid?",
+    "options": [
+      {
+        "l": "A",
+        "t": "2, 3, 1"
+      },
+      {
+        "l": "B",
+        "t": "1, 3, 2"
+      },
+      {
+        "l": "C",
+        "t": "1, 2, 3"
+      },
+      {
+        "l": "D",
+        "t": "3, 2, 1"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Each rule writes the letters on the left and the number on the right.",
+      "So the first tile used puts its number at the far right, and the last tile puts its number nearest to the letters.",
+      "Read the numbers from right to left: 1, 3, 2."
+    ],
+    "concept": "The letters come in order and the numbers in reverse, as in a palindrome.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This reads the numbers from left to right, and that is the reverse of the order used."
+      }
+    ],
+    "blocks": [
+      "fig-twin",
+      "ex-grammar"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-toc-10-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Post’s problem is RE"
+      },
+      {
+        "l": "B",
+        "t": "The complement of Post’s problem is RE"
+      },
+      {
+        "l": "C",
+        "t": "Whether two CFGs generate a common string is RE"
+      },
+      {
+        "l": "D",
+        "t": "Whether a CFG is ambiguous is RE"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: try all sequences of 1 tile, then of 2, and so on. A match is found if there is one.",
+      "B: if the complement were RE too, Post’s problem would be decidable. So it is not RE.",
+      "C: list all strings, shortest first, and test each on both grammars with CYK. A common string is found if there is one.",
+      "D: list all strings and count the parse trees of each. A string with two trees is found if there is one."
+    ],
+    "concept": "All three ask whether something finite exists, and a search finds it. The search never proves that nothing exists.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "No search can show that every longer sequence fails."
+      }
+    ],
+    "blocks": [
+      "ex-grammar",
+      "fig-dominoes"
+    ],
+    "source": "nexora"
+  }
+]

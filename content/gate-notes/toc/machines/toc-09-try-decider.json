@@ -1,0 +1,74 @@
+{
+  "kind": "turing",
+  "show": "make",
+  "title": "Build it: a decider for an even number of 1s",
+  "ask": "Fill the table so that the machine says yes when the number of 1s is even, says no when it is odd, and halts on every string.",
+  "clue": "Two states remember even or odd. The answer is given on the first blank, and both answers are needed.",
+  "upTo": 7,
+  "decides": true,
+  "readOnly": true,
+  "machine": {
+    "input": [
+      "0",
+      "1"
+    ],
+    "symbols": [
+      "0",
+      "1",
+      "⊔"
+    ],
+    "states": [
+      {
+        "id": "even",
+        "means": "an even number of 1s so far"
+      },
+      {
+        "id": "odd",
+        "means": "an odd number of 1s so far"
+      }
+    ],
+    "start": "even",
+    "accept": [
+      "yes"
+    ],
+    "reject": [
+      "no"
+    ],
+    "rules": {
+      "even": {
+        "0": [
+          "even",
+          "=",
+          "R"
+        ],
+        "1": [
+          "odd",
+          "=",
+          "R"
+        ],
+        "⊔": [
+          "yes",
+          "=",
+          "S"
+        ]
+      },
+      "odd": {
+        "0": [
+          "odd",
+          "=",
+          "R"
+        ],
+        "1": [
+          "even",
+          "=",
+          "R"
+        ],
+        "⊔": [
+          "no",
+          "=",
+          "S"
+        ]
+      }
+    }
+  }
+}

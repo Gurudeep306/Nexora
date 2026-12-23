@@ -75,7 +75,7 @@ const isEmailConfirm = (p) => /^\/api\/user\/email\/confirm\/[A-Za-z0-9_-]{40,64
 // Telegram channel always opens (client/src/pages/jobs/guest.ts): reading the
 // openings, one opening, the companies, the counts and logos. Saving, the
 // tracker and reports keep their own sign-in check (src/routes/jobs.js).
-const isJobsRead = (p) => /^\/api\/jobs\/(openings(\/\d+)?|stats|companies(\/[A-Za-z0-9._-]+)?|logo\/[A-Za-z0-9._-]+)$/.test(canon(p));
+const isJobsRead = (p) => /^\/api\/jobs\/(openings(\/\d+)?|stats|suggest|companies(\/[A-Za-z0-9._-]+)?|logo\/[A-Za-z0-9._-]+)$/.test(canon(p));
 const JOBS_GUEST_PATH = /^\/jobs(\/(psu|companies(\/[^/]+)?|\d[^/]*))?\/?$/;
 const isPublicApi = (p) => isJobsRead(p) || isResetCheck(p) || isEmailConfirm(p) || isHandDevice(p) || isLiveDevice(p) || isExplainDevice(p) || PUBLIC_API.has(canon(p).toLowerCase());
 // The Engineering pages a visitor may try without an account: the hub, the labs and
