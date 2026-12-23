@@ -9379,7 +9379,7 @@
         "number": 2.375,
         "matchesKey": true
       },
-      "shortcut": "The scheme converts a binary number \"integer#fraction\" to decimal: $10.011_2=2+\\tfrac14+\\tfrac18=2.375$.",
+      "shortcut": "Read the number. `2 I1.val + B.val` is binary before the #, and halving once per bit is binary after it: `10.011` $=2+\\frac14+\\frac18=2.375$.\n\n- **Works when:** I grows at its end and F at its front, as here.\n- **Fails when:** the recursion is on the other side: `F → F1 B` with the same halving would read the bits after # in reverse, as .110, and give 2.75.",
       "pitfalls": [
         "Evaluating $F$ left-to-right like $I$: $F$ is right-recursive, so the innermost (rightmost) bit is halved most — each step is $\\tfrac12(\\text{bit}+\\text{rest})$.",
         "Forgetting the $\\tfrac12$ in $F\\to B$, which would give $F=0.75$ and $N=2.75$."

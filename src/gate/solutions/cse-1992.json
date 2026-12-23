@@ -2467,6 +2467,7 @@
         "value": "T → int {T.type := integer}; T → real {T.type := real}; L → id {L.list := [id.entry]}; L → L1 , id {L.list := L1.list + [id.entry]}; D → T L ; {for each e in L.list: addtype(e, T.type)}",
         "matchesKey": true
       },
+      "shortcut": "Rules only at the ends, and no new grammar: L cannot be told the type. So carry the names up as a **list**, and add them all at `D → T L ;`, where type and list meet.\n\n- **Works when:** the names are not needed before the list ends.\n- **Fails when:** an inherited attribute is allowed. Then `L.type = T.type` stores each name at once.",
       "pitfalls": [
         "Writing $L.in := T.type$ — that is an inherited attribute evaluated in the middle of $D \\to TL;$, which the question forbids."
       ],

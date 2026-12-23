@@ -2053,6 +2053,7 @@
           "reason": "The actions are simple assignments/checks executed once per node."
         }
       ],
+      "shortcut": "Look at the rule for a single name: it always says int. So a program with `bool b` and `!b` is correct and is rejected: A and C are out. With int names every type is right: B.\n\n- **Works when:** an option says “any” or “boolean”: one tiny program tests it.\n- **Fails when:** an option names only the part where the rules are right. Then check each rule that this part uses.",
       "verification": "Try `bool b; !b`: E → ID sets int, then `!` requires bool → spurious error, confirming bool checking is broken while int-only programs pass."
     },
     "cse-2021-1-cs-27": {

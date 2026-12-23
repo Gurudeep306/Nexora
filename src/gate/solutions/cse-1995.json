@@ -2062,6 +2062,7 @@
           "reason": "33211 is roughly the reverse order (top-down), not bottom-up."
         }
       ],
+      "shortcut": "First and last number. y is the first complete right side: 2. The root is `S → xxW`: 1 is last. B, C and D do not start with 2, so A.\n\n- **Works when:** every action stands at the end of its rule.\n- **Fails when:** two options share both ends. Then peel the input: each z prints 3, and the `xx` in front of it prints 1.",
       "verification": "Count check: one y gives one \"2\"; two W and two S→xxW reductions give two \"3\"s and two \"1\"s, total 5 symbols = 23131.",
       "animation": {
         "kind": "stack",

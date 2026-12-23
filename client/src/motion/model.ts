@@ -56,7 +56,7 @@ export interface Block {
   /** Caption under the block (array index, tree height…). */
   under?: string
   tone: Tone
-  /** Blocks of a structure share a size per group (a table column, a gate kind). */
+  /** Blocks of a structure share a size per group (a table column, a gate kind). 'valued': a tree node whose `under` is a value to read, drawn clear of the edge it stands on. */
   group?: string
   /** State machines: an accepting state (double ring). */
   ring?: boolean
@@ -148,7 +148,7 @@ export interface Structure {
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]
-  /** array: small cells close together (bit strings, an input tape). grid: small cells, for a wide table of single symbols on a phone. */
+  /** array: small cells close together (bit strings, an input tape). grid: small cells, for a wide table of single symbols on a phone. tree: small nodes close together (a parse tree with 7 leaves on a phone). */
   dense?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean

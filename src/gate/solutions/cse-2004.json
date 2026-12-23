@@ -3121,6 +3121,7 @@
           "reason": "40 is what you get by giving \\# higher precedence: $(2\\cdot3) + (5\\cdot6) + 4$."
         }
       ],
+      "shortcut": "Brackets first: `&` is lower in the grammar and adds, `#` multiplies. So $2\\cdot(3+5)\\cdot(6+4)=2\\cdot 8\\cdot 10=160$: C.\n\n- **Works when:** each unit rule only copies a value.\n- **Fails when:** you trust the symbols. `#` first, with the same operations, gives $6+30+4=40$, which is option D.",
       "pitfalls": [
         "Using the usual meaning of the symbols or swapping their precedence."
       ],

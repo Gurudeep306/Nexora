@@ -2881,7 +2881,7 @@
           "reason": "False statement: only L-attributed SDDs on LL grammars are guaranteed bottom-up evaluable; marker nonterminals may cause conflicts for general LR(1) grammars."
         }
       ],
-      "shortcut": "L-attributed = \"left-to-right depth-first always works\"; bottom-up evaluation is guaranteed for S-attributed SDDs and for L-attributed SDDs on LL grammars — not on every LR(1) grammar.",
+      "shortcut": "Look for the word that goes too far. B says “not always” about L-attributed, but one depth-first walk always does it: false. D says “all” for LR(1), but markers can add conflicts: false. A and C are the definitions. So B, D.\n\n- **Works when:** you know the safe pairs: S with LR, L with LL(1).\n- **Fails when:** D said LL(1) instead of LR(1). Then it would be true.",
       "pitfalls": [
         "Selecting the true statements — the question asks which are FALSE.",
         "Extending the \"LL grammar ⇒ bottom-up implementable\" result to all LR(1) grammars."

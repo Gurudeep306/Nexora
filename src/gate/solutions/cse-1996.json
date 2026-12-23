@@ -4733,6 +4733,7 @@
         "value": "Translation: a b + c d + * (postfix of (a+b)*(c+d)).",
         "matchesKey": true
       },
+      "shortcut": "Write postfix. Each name prints itself, each operator prints after its two sides, brackets print nothing: `a b + c d + *`.\n\n- **Works when:** the brackets of the input fix the grouping. This grammar is ambiguous, but this input has one tree.\n- **Fails when:** the input is `a + b * c`. This grammar gives it two trees and two outputs.",
       "pitfalls": [
         "The rule $E\\to(E)$ has no action, so parentheses never appear in the output."
       ],

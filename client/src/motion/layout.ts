@@ -329,6 +329,8 @@ export const PART_W = 104
 export const PART_H = 84
 export const PART_ART = 60
 const CIRCLE = 48
+/** A node of a dense tree: small, so a whole parse tree fits a phone. */
+const DENSE_CIRCLE = 30
 
 export function measureLesson(lesson: Lesson): Metrics {
   return measureFrames(lesson.frames)
@@ -406,7 +408,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
         need = Math.max(30, ...keys.map((k) => textWidth(k, 16) + 18))
       } else if (b.shape === 'dot') need = 16
       else if (b.shape === 'record') need = Math.max(58, tw + 30)
-      else if (b.shape === 'circle') need = Math.max(CIRCLE, tw + 20)
+      else if (b.shape === 'circle') need = s?.dense ? Math.max(DENSE_CIRCLE, textWidth(text, 14) + 10) : Math.max(CIRCLE, tw + 20)
       else if (b.shape === 'gate') need = 64
       else if (b.shape === 'part') need = Math.max(PART_W, tw + 20)
       else if (b.shape === 'bar') need = 0
@@ -485,7 +487,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   if (s?.kind === 'table') return { w: d, h: 40 }
   if (s?.kind === 'grid') return { w: d, h: s.dense ? 34 : Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
-  if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
+  if (b.shape === 'circle') return { w: d, h: s?.dense ? Math.max(DENSE_CIRCLE, Math.min(d, 38)) : Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
   if (s?.dense) return { w: d, h: 34 }
@@ -728,9 +730,9 @@ const tree: Builder = (s, f, m, width) => {
   const h = Math.max(...[...sizes.values()].map((z) => z.h))
   const cols = Math.max(...col.values()) + 1
   const levels = Math.max(...depth.values()) + 1
-  const sx = Math.max(w + (s.tight ? 4 : 6), Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
+  const sx = Math.max(w + (s.tight || s.dense ? 4 : 6), Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
-  const sy = h + (notes ? 58 : 44)
+  const sy = h + (notes ? 58 : 44) - (s.dense ? 14 : 0)
   const out: Placed[] = [...col.keys()].map((id) => ({
     id,
     x: col.get(id)! * sx + (w - sizes.get(id)!.w) / 2,

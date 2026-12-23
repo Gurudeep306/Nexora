@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The brace in front",
+  "data": {
+    "scheme": [
+      "E → { print '+' } E1 + T",
+      "E → T",
+      "T → id { print id.name }"
+    ],
+    "tries": [
+      "a + b"
+    ],
+    "leaves": true
+  }
+}

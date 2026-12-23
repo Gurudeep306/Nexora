@@ -4942,6 +4942,7 @@
         "value": "E.val = 12 (the tree groups the input as (4 − (2 − 4)) * 2)",
         "matchesKey": true
       },
+      "shortcut": "Write brackets, not the tree. `-` is made in T, below `*`, and `T → F - T1` groups from the right: $(4-(2-4))\\cdot 2=6\\cdot 2=12$.\n\n- **Works when:** the question wants the value. The tree then follows the same brackets.\n- **Fails when:** you use school rules. They give $4-2-8=-6$.",
       "pitfalls": [
         "Using usual arithmetic rules: left-associative − with * first would give $4 - 2 - 8 = -6$."
       ],
@@ -5063,6 +5064,7 @@
         "value": "Add red = (sum of the children's red) + 1 to every production; F → 2 and F → 4 give F.red = 1",
         "matchesKey": true
       },
+      "shortcut": "Every rule adds the **red** of its variables, plus 1 for itself. `F → 2` and `F → 4` have no variables: 1. Check `4 - 2 - 4 * 2`: F 4, T 3 + 1, E 2, so 10.\n\n- **Works when:** the thing counted is one per rule used.\n- **Fails when:** you want only some rules, say the minus signs. Then the other rules add 0 instead of 1.",
       "pitfalls": [
         "Giving terminals a count, or forgetting the +1 for unit productions like E → T and T → F (they are reductions too)."
       ],

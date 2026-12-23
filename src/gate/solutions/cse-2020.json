@@ -2841,6 +2841,7 @@
           "reason": "Rule 1 satisfies every L-attributed condition."
         }
       ],
+      "shortcut": "Look only at assignments to children. Rule 2: `X.i` needs `Y.s`, and Y comes after X: not L. Rule 1: `Q.i` needs P, which comes before Q: fine. So B.\n\n- **Works when:** every value comes from i of the parent or from a brother.\n- **Fails when:** a child uses A.s. That is not allowed either, although A stands before everything.",
       "verification": "Left-to-right evaluation order: Rule 1 can evaluate P.i, P.s, Q.i, Q.s, A.s in order; Rule 2 would need Y.s before X.i."
     },
     "cse-2020-cs-34": {

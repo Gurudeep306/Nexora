@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The type comes last",
+  "data": {
+    "scheme": [
+      "D → id R { add(id.name, R.type) }",
+      "R → , id R1 { R.type = R1.type; add(id.name, R1.type) }",
+      "R → : T { R.type = T.type }",
+      "T → int { T.type = int }"
+    ],
+    "tries": [
+      "a, b : int",
+      "a : int"
+    ],
+    "show": [
+      "type"
+    ]
+  }
+}
