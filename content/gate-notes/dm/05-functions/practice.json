@@ -1,0 +1,577 @@
+[
+ {
+  "id": "nx-dm-05-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these functions $\\mathbb Z \\to \\mathbb Z$ are one-one?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f(x) = 3x - 2$"
+   },
+   {
+    "l": "B",
+    "t": "$f(x) = x^2 + x$"
+   },
+   {
+    "l": "C",
+    "t": "$f(x) = x^3$"
+   },
+   {
+    "l": "D",
+    "t": "$f(x) = |x| + x$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: $3x - 2 = 3y - 2$ gives $x = y$. C: the cube always grows.",
+   "B: $f(0) = f(-1) = 0$. D: every negative number goes to 0."
+  ],
+  "concept": "Try 0, 1 and −1, then two neighbours.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "0 and 1 give 0 and 2, but −1 gives 0 again."
+   }
+  ],
+  "blocks": [
+   "trick-try"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$f(x, y) = (2x + y,\\ x - y)$ is a bijection $\\mathbb R \\times \\mathbb R \\to \\mathbb R \\times \\mathbb R$. What is $f^{-1}(u, v)$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\left(\\frac{u - v}{3}, \\frac{u + 2v}{3}\\right)$"
+   },
+   {
+    "l": "B",
+    "t": "$\\left(\\frac{u + v}{3}, \\frac{u - 2v}{3}\\right)$"
+   },
+   {
+    "l": "C",
+    "t": "$(u + v,\\ u - 2v)$"
+   },
+   {
+    "l": "D",
+    "t": "$\\left(\\frac{u + v}{3}, \\frac{2v - u}{3}\\right)$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Add the two equations: $u + v = 3x$. So $x = \\frac{u + v}{3}$.",
+   "$y = x - v = \\frac{u - 2v}{3}$.",
+   "Check: $f(3, 1) = (7, 2)$, and B gives $(\\frac 93, \\frac 33) = (3, 1)$."
+  ],
+  "concept": "Make one variable disappear, then check with (3, 1).",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "(7, 2) would give $y = -1$. The sign of the second part is turned."
+   },
+   {
+    "answer": "C",
+    "why": "The factor 3 is missing: (7, 2) would go to (9, 3)."
+   }
+  ],
+  "blocks": [
+   "fig-solve",
+   "trick-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A has 4 elements. Which of these functions exist?",
+  "options": [
+   {
+    "l": "A",
+    "t": "a one-one function $A \\times A \\to P(A)$"
+   },
+   {
+    "l": "B",
+    "t": "an onto function $A \\to A \\times A$"
+   },
+   {
+    "l": "C",
+    "t": "an onto function $P(A) \\to A \\times A$"
+   },
+   {
+    "l": "D",
+    "t": "a one-one function $P(A) \\to A$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "$|A \\times A| = 16$ and $|P(A)| = 2^4 = 16$. Equal sizes: A and C exist, even as bijections.",
+   "B: 4 arrows cannot hit 16 targets. D: 16 arrows on 4 targets must meet."
+  ],
+  "concept": "Replace every set by its size.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The other direction works: $x \\to \\{x\\}$ is one-one from A to $P(A)$."
+   }
+  ],
+  "blocks": [
+   "trick-sizes",
+   "ex-sizes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A has 2 elements. There are a one-one function $A \\times A \\to B$ and an onto function $P(A \\times A) \\to B$. How many values can $|B|$ take?",
+  "answer": 13,
+  "solution": [
+   "One-one: $4 \\le |B|$. Onto: $|B| \\le 2^4 = 16$.",
+   "From 4 to 16 there are $16 - 4 + 1 = 13$ values."
+  ],
+  "concept": "Each function gives one inequality.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "$16 - 4$ forgets that both ends are allowed."
+   },
+   {
+    "answer": 1,
+    "why": "Both conditions are inequalities, not equations."
+   }
+  ],
+  "blocks": [
+   "ex-between"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$f$ is defined on the positive integers with $f(n) = f(n/2)$ for even n and $f(n) = f(n + 7)$ for odd n. What is the largest possible number of different values?",
+  "answer": 3,
+  "solution": [
+   "Above 7 the rules lead to smaller numbers, so only 1 to 7 matter.",
+   "$1 \\to 8 \\to 4 \\to 2 \\to 1$. Then $3 \\to 10 \\to 5 \\to 12 \\to 6 \\to 3$. Then $7 \\to 14 \\to 7$.",
+   "Three groups, and each may have a value of its own."
+  ],
+  "concept": "Follow the small numbers until they repeat.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "With 5 there are 2 groups. With 7 the numbers 1 and 3 are not tied."
+   },
+   {
+    "answer": 7,
+    "why": "Many of the numbers 1 to 7 are tied to each other."
+   }
+  ],
+  "blocks": [
+   "fig-tied",
+   "trick-follow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many functions f on a 4-element set satisfy $f(f(x)) = x$ for all x?",
+  "answer": 10,
+  "solution": [
+   "No swap: everything stays, 1 function.",
+   "One swap: choose the pair, $\\binom 42 = 6$.",
+   "Two swaps: the first element chooses one of 3 partners, the other two are a pair: 3.",
+   "$1 + 6 + 3 = 10$."
+  ],
+  "concept": "Count by the number of swaps.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The function that moves nothing was forgotten."
+   },
+   {
+    "answer": 13,
+    "why": "$\\binom 42 = 6$ for two swaps counts every pair of swaps twice."
+   }
+  ],
+  "blocks": [
+   "fig-swaps",
+   "ex-fifteen"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$f: A \\to B$ and $g: B \\to C$ are functions between finite sets, and $g \\circ f$ is one-one. Which statements must be true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "f is one-one."
+   },
+   {
+    "l": "B",
+    "t": "g is one-one."
+   },
+   {
+    "l": "C",
+    "t": "$|A| \\le |C|$"
+   },
+   {
+    "l": "D",
+    "t": "If f is also onto, then g is one-one."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "f goes first. If it merged two inputs, g could not part them. So A is true.",
+   "$g \\circ f$ is itself a one-one function from A to C, so C is true.",
+   "D: with f onto, any two middle elements come from two inputs, and these have different final values.",
+   "B: g may merge an element that f never reaches with another one."
+  ],
+  "concept": "Trip one-one: the first function is one-one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "g is only tested on the elements that f reaches."
+   }
+  ],
+  "blocks": [
+   "fig-two",
+   "trick-ends"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$|A| = 5$ and $|B| = |C| = 3$. $f: A \\to B$, $g: B \\to C$, and $g \\circ f$ is onto. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "g is a bijection and f is onto."
+   },
+   {
+    "l": "B",
+    "t": "g is onto, but f need not be onto."
+   },
+   {
+    "l": "C",
+    "t": "f is one-one."
+   },
+   {
+    "l": "D",
+    "t": "g is one-one, but it need not be onto."
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The trip is onto, so g is onto.",
+   "$|B| = |C|$ is finite, so g is a bijection.",
+   "Then f must reach every b, or g(b) would be missed. So f is onto."
+  ],
+  "concept": "Equal finite sizes turn onto into a bijection.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is true in general. Here $|B| = |C|$ gives more."
+   },
+   {
+    "answer": "C",
+    "why": "5 inputs and 3 targets: f cannot be one-one."
+   }
+  ],
+  "blocks": [
+   "ex-equal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$f: X \\to Y$ is any function, $E, F \\subseteq X$ and $S, T \\subseteq Y$. Consider\n\nS1: $f(E \\cup F) = f(E) \\cup f(F)$\n\nS2: $f(E - F) = f(E) - f(F)$\n\nS3: $f^{-1}(S - T) = f^{-1}(S) - f^{-1}(T)$\n\nWhich of them always hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "S1 only"
+   },
+   {
+    "l": "B",
+    "t": "S1 and S3 only"
+   },
+   {
+    "l": "C",
+    "t": "S2 and S3 only"
+   },
+   {
+    "l": "D",
+    "t": "S1, S2 and S3"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Preimages keep every set operation, so S3 holds. Images keep unions, so S1 holds.",
+   "S2 fails for $f(1) = f(2) = a$, $E = \\{1\\}$, $F = \\{2\\}$: $\\{a\\}$ against $\\varnothing$."
+  ],
+  "concept": "Preimages keep everything, images keep only ∪.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "S2 needs f to be one-one."
+   }
+  ],
+  "blocks": [
+   "trick-merge",
+   "ex-minus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$f(x) = x \\bmod 6$ on $\\{0, 1, \\dots, 19\\}$. How many elements does $f^{-1}(\\{0, 1, 5\\})$ have?",
+  "answer": 11,
+  "solution": [
+   "Remainder 0: 0, 6, 12, 18. Remainder 1: 1, 7, 13, 19. Remainder 5: 5, 11, 17.",
+   "$4 + 4 + 3 = 11$."
+  ],
+  "concept": "A preimage collects all inputs, target by target.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "5, 11, 17 are only three: 23 is outside."
+   },
+   {
+    "answer": 3,
+    "why": "That is the number of targets, not of inputs."
+   }
+  ],
+  "blocks": [
+   "ex-compute"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-02-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "$f: X \\to Y$ is one-one, X and Y are finite, $E, F \\subseteq X$ and $D \\subseteq Y$. Which must hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f(E \\cap F) = f(E) \\cap f(F)$"
+   },
+   {
+    "l": "B",
+    "t": "$f^{-1}(f(E)) = E$"
+   },
+   {
+    "l": "C",
+    "t": "$f(f^{-1}(D)) = D$"
+   },
+   {
+    "l": "D",
+    "t": "$|f(E)| = |E|$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Different inputs have different targets. So nothing can merge: A, B and D hold.",
+   "C needs every member of D to be hit. That is onto, not one-one."
+  ],
+  "concept": "One-one repairs the images. Only onto repairs the way back and there.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A target in D that nobody hits is lost."
+   }
+  ],
+  "blocks": [
+   "ex-grow",
+   "ex-shrink"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many functions $f: \\{1, 2, 3, 4\\} \\to \\{1, 2, 3\\}$ have $f(1) = f(2)$?",
+  "answer": 27,
+  "solution": [
+   "1 and 2 choose together: 3 ways. 3 and 4 choose freely: 3 ways each.",
+   "$3 \\cdot 3 \\cdot 3 = 27$."
+  ],
+  "concept": "Tied inputs make one choice.",
+  "common_wrong": [
+   {
+    "answer": 81,
+    "why": "That counts all functions."
+   },
+   {
+    "answer": 54,
+    "why": "That is the number with different values at 1 and 2."
+   }
+  ],
+  "blocks": [
+   "fig-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many functions from a 3-element set to $\\{1, 2, 3, 4\\}$ take an even value at least once?",
+  "answer": 56,
+  "solution": [
+   "All functions: $4^3 = 64$.",
+   "Never even: only the targets 1 and 3 are left, $2^3 = 8$.",
+   "$64 - 8 = 56$."
+  ],
+  "concept": "“At least once” = all − never.",
+  "common_wrong": [
+   {
+    "answer": 37,
+    "why": "$64 - 27$ removes only one of the two even targets."
+   },
+   {
+    "answer": 8,
+    "why": "That is the number that never take an even value."
+   }
+  ],
+  "blocks": [
+   "ex-uses"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A code has 4 digits from 0 to 9, and each digit is larger than the one before. How many such codes are there?",
+  "answer": 210,
+  "solution": [
+   "Choose 4 different digits. Only one order rises.",
+   "$\\binom{10}{4} = 210$."
+  ],
+  "concept": "Once the values are chosen, a rising order is fixed.",
+  "common_wrong": [
+   {
+    "answer": 5040,
+    "why": "$10 \\cdot 9 \\cdot 8 \\cdot 7$ counts every order of the four digits."
+   },
+   {
+    "answer": 715,
+    "why": "$\\binom{13}{4}$ also counts codes with equal digits."
+   }
+  ],
+  "blocks": [
+   "fig-fold",
+   "trick-divide"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many one-one functions $f: \\{1, 2, 3, 4\\} \\to \\{1, \\dots, 6\\}$ have $f(1) < f(2)$?",
+  "answer": 180,
+  "solution": [
+   "One-one functions: $6 \\cdot 5 \\cdot 4 \\cdot 3 = 360$.",
+   "Swapping the values of 1 and 2 pairs them up, one with $<$ and one with $>$. So half: 180."
+  ],
+  "concept": "An order between two values halves the count.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "$\\binom 64$ is the count when **all four** values rise."
+   }
+  ],
+  "blocks": [
+   "ex-half"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In how many ways can 5 different prizes be given to 3 people so that everybody gets at least one?",
+  "answer": 150,
+  "solution": [
+   "Each prize goes to one person: 5 inputs, 3 targets. “Everybody” means onto.",
+   "$3^5 - 3 \\cdot 2^5 + 3 = 243 - 96 + 3 = 150$."
+  ],
+  "concept": "The things that go to exactly one place are the inputs.",
+  "common_wrong": [
+   {
+    "answer": 240,
+    "why": "That is 5 onto 4."
+   },
+   {
+    "answer": 147,
+    "why": "The three constant functions were taken away twice and must come back once."
+   }
+  ],
+  "blocks": [
+   "ex-miss",
+   "ex-jobs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-05-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Let F be the set of all functions from $P(\\{1, 2, 3\\})$ to $\\{0, 1\\}$, and N the number of functions from F to $\\{0, 1\\}$. Find $\\log_2 \\log_2 N$.",
+  "answer": 8,
+  "solution": [
+   "$N = 2^{|F|}$, so $\\log_2 N = |F|$.",
+   "$|F| = 2^{|P(\\{1,2,3\\})|} = 2^8$, so $\\log_2 \\log_2 N = 8$."
+  ],
+  "concept": "Each $\\log_2$ removes one function set with two targets.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That needs one more logarithm: $P$ is a third level."
+   },
+   {
+    "answer": 256,
+    "why": "That is $\\log_2 N$, one logarithm too few."
+   }
+  ],
+  "blocks": [
+   "trick-log"
+  ],
+  "source": "nexora"
+ }
+]

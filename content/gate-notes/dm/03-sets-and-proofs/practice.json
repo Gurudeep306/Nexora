@@ -1,0 +1,784 @@
+[
+ {
+  "id": "nx-dm-03-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Let $A = \\{2, \\{2\\}, \\{3\\}\\}$. Which of these statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\{2\\} \\in A$"
+   },
+   {
+    "l": "B",
+    "t": "$\\{2\\} \\subseteq A$"
+   },
+   {
+    "l": "C",
+    "t": "$\\{3\\} \\subseteq A$"
+   },
+   {
+    "l": "D",
+    "t": "$\\{\\{3\\}\\} \\subseteq A$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A has three elements on the first level: 2, $\\{2\\}$ and $\\{3\\}$.",
+   "$\\{2\\}$ stands there, so A is true. Its inside, 2, stands there too, so B is true.",
+   "For C the inside is 3, and 3 is not on the first level. For D the inside is $\\{3\\}$, and it is."
+  ],
+  "concept": "For ⊆ take the braces off, for ∈ keep them.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "$\\{3\\}$ is an **element** of A. To be a subset, 3 itself would have to be an element."
+   }
+  ],
+  "blocks": [
+   "ex-both",
+   "trick-braces"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Let $S = \\{\\varnothing, \\{\\varnothing\\}, \\{\\{\\varnothing\\}\\}, \\{1\\}\\}$. How many elements of S are also subsets of S?",
+  "answer": 3,
+  "solution": [
+   "$\\varnothing$ is a subset of every set.",
+   "$\\{\\varnothing\\} \\subseteq S$ because $\\varnothing \\in S$. $\\{\\{\\varnothing\\}\\} \\subseteq S$ because $\\{\\varnothing\\} \\in S$.",
+   "$\\{1\\} \\subseteq S$ would need $1 \\in S$, and 1 is not on the first level. So 3 of the 4 elements are subsets."
+  ],
+  "concept": "An element is also a subset when everything inside it is an element too.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "$\\{1\\}$ is an element, but 1 is not."
+   },
+   {
+    "answer": 1,
+    "why": "$\\varnothing$ is not the only one: check what stands inside each of the others."
+   }
+  ],
+  "blocks": [
+   "ex-own"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many subsets of $\\{1, 2, \\dots, 8\\}$ contain 1 and 2 but not 8?",
+  "answer": 32,
+  "solution": [
+   "1, 2 and 8 have no choice left: two are in, one is out.",
+   "The other five elements 3, 4, 5, 6, 7 are free: $2^5 = 32$."
+  ],
+  "concept": "Fixed elements bring the factor 1.",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "Only 1 and 2 were fixed. 8 has no choice either."
+   }
+  ],
+  "blocks": [
+   "ex-inout"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$|A| = 5$, $|B| = 4$ and $|A \\cap B| = 2$. How many elements does $P(A) \\cup P(B)$ have?",
+  "answer": 44,
+  "solution": [
+   "$|P(A)| = 32$ and $|P(B)| = 16$.",
+   "A set that is in both is a subset of A and of B, so of $A \\cap B$: there are $2^2 = 4$.",
+   "$32 + 16 - 4 = 44$."
+  ],
+  "concept": "$P(A) \\cap P(B) = P(A \\cap B)$.",
+  "common_wrong": [
+   {
+    "answer": 128,
+    "why": "$2^7 = |P(A \\cup B)|$. That also counts sets with elements from both sides, which are in neither power set."
+   },
+   {
+    "answer": 48,
+    "why": "The 4 common subsets were counted twice."
+   }
+  ],
+  "blocks": [
+   "trick-commas",
+   "ex-list"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "S has 5 elements. How many ordered pairs $(A, B)$ of subsets of S have $A \\cup B = S$?",
+  "answer": 243,
+  "solution": [
+   "An element may be in both, only in A, or only in B. “In neither” is closed, because it would be missing from the union.",
+   "Three places for each of 5 elements: $3^5 = 243$."
+  ],
+  "concept": "Count the open places of one element, then raise.",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "$2^5$ allows only two places. That is the count when A and B must also be disjoint."
+   }
+  ],
+  "blocks": [
+   "fig-pairs",
+   "trick-places"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "S has 4 elements. How many ordered pairs $(A, B)$ of **nonempty** subsets of S have $A \\cap B = \\varnothing$?",
+  "answer": 50,
+  "solution": [
+   "Without “nonempty”: three places for each element, $3^4 = 81$ pairs.",
+   "With $A = \\varnothing$, B is any subset: 16 pairs. The same for $B = \\varnothing$.",
+   "The pair $(\\varnothing, \\varnothing)$ was taken away twice, so give it back: $81 - 16 - 16 + 1 = 50$."
+  ],
+  "concept": "A condition on a whole set is handled at the end, by subtraction.",
+  "common_wrong": [
+   {
+    "answer": 49,
+    "why": "$81 - 32$: the pair $(\\varnothing, \\varnothing)$ was removed twice."
+   },
+   {
+    "answer": 81,
+    "why": "This still contains pairs with an empty set."
+   }
+  ],
+  "blocks": [
+   "ex-disjoint",
+   "ex-proper"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$\\overline{\\overline{A} \\cup B} \\cup (A \\cap B)$ is equal to",
+  "options": [
+   {
+    "l": "A",
+    "t": "$A$"
+   },
+   {
+    "l": "B",
+    "t": "$B$"
+   },
+   {
+    "l": "C",
+    "t": "$A \\cup B$"
+   },
+   {
+    "l": "D",
+    "t": "$A - B$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "De Morgan on the first part: $\\overline{\\overline{A} \\cup B} = A \\cap \\overline{B} = A - B$.",
+   "$(A - B) \\cup (A \\cap B)$: the part of A outside B and the part inside B. Together they are A."
+  ],
+  "concept": "De Morgan first, then look at which part of A is there.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "That is only the first part. $A \\cap B$ is still added."
+   }
+  ],
+  "blocks": [
+   "fig-shade"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these is **not** always equal to $A - B$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$A \\cap \\overline{B}$"
+   },
+   {
+    "l": "B",
+    "t": "$A \\oplus (A \\cup B)$"
+   },
+   {
+    "l": "C",
+    "t": "$A - (A \\cap B)$"
+   },
+   {
+    "l": "D",
+    "t": "$(A \\cup B) - B$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Three of them keep the elements that are in A and not in B.",
+   "$A \\oplus (A \\cup B)$ keeps what is in exactly one of A and $A \\cup B$. That is what B has and A has not: $B - A$.",
+   "Quick test: $B = \\varnothing$ gives A, A, A and $\\varnothing$."
+  ],
+  "concept": "One extreme set separates the options.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Taking away only the shared part leaves exactly $A - B$."
+   }
+  ],
+  "blocks": [
+   "trick-extreme",
+   "fig-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Let $X = (A - B) \\cup C$ and $Y = A - (B - C)$. Which is true for all sets A, B, C?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$X = Y$"
+   },
+   {
+    "l": "B",
+    "t": "$X \\subseteq Y$, and they can be different"
+   },
+   {
+    "l": "C",
+    "t": "$Y \\subseteq X$, and they can be different"
+   },
+   {
+    "l": "D",
+    "t": "Neither contains the other in general"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$Y = (A - B) \\cup (A \\cap C)$, and $A \\cap C \\subseteq C$. So $Y \\subseteq X$.",
+   "An element that is in C only is in X, but not in Y, because it is not in A."
+  ],
+  "concept": "Find a region where one letter stands alone.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This forgets the elements of C outside A."
+   },
+   {
+    "answer": "B",
+    "why": "The element in C only is in X, not in Y. So the direction is the other one."
+   }
+  ],
+  "blocks": [
+   "ex-shade",
+   "trick-element"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$|A| = 10$, $|B| = 7$, $|C| = 6$ and $|A \\cap B| = 3$. Find $|A \\oplus C \\oplus B \\oplus C|$.",
+  "answer": 11,
+  "solution": [
+   "C appears twice, so it cancels: $A \\oplus B$ is left.",
+   "$|A \\oplus B| = 10 + 7 - 2 \\cdot 3 = 11$."
+  ],
+  "concept": "Pairs cancel first. Then use the size formula.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "$10 + 7 - 3 = 14$ is $|A \\cup B|$. The shared elements must go out twice."
+   }
+  ],
+  "blocks": [
+   "trick-cancel",
+   "ex-size"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "X and Y are subsets of $\\{1, 2, 3, 4, 5\\}$. Which statements hold for **all** X and Y?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$X - Y \\subseteq X$"
+   },
+   {
+    "l": "B",
+    "t": "$|X \\cup Y| = |X| + |Y|$"
+   },
+   {
+    "l": "C",
+    "t": "$X \\oplus Y = Y \\oplus X$"
+   },
+   {
+    "l": "D",
+    "t": "If $X \\cup Y = X$, then $Y \\subseteq X$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: a difference only takes elements away from X.",
+   "B fails for $X = Y = \\{1\\}$: 1 against 2.",
+   "C: “in exactly one of the two” does not depend on the order.",
+   "D: Y lies in $X \\cup Y$, and that is X."
+  ],
+  "concept": "Refute with one pair, prove by following one element.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It holds only when X and Y share nothing."
+   }
+  ],
+  "blocks": [
+   "trick-try",
+   "ex-sum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "S has 20 elements. $X, Y \\subseteq S$ with $|X| = 14$ and $|Y| = 11$. What is the smallest possible value of $|X \\cap Y|$?",
+  "answer": 5,
+  "solution": [
+   "Together the two need $14 + 11 = 25$ places, but S has only 20 elements.",
+   "So at least $25 - 20 = 5$ elements are in both. It is possible: then $X \\cup Y = S$."
+  ],
+  "concept": "Smallest overlap: $a + b - |S|$.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "$14 - 11 = 3$ compares the sizes, but says nothing about the overlap."
+   },
+   {
+    "answer": 0,
+    "why": "Disjoint sets of these sizes would need 25 elements."
+   }
+  ],
+  "blocks": [
+   "trick-overlap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Claim: every integer $n \\ge 8$ can be written as $3a + 5b$ with $a, b \\ge 0$. The step goes from n to $n + 3$. How many base cases does the proof need?",
+  "answer": 3,
+  "solution": [
+   "A step of length 3 joins the cases to three separate chains: 8, 11, 14, … and 9, 12, … and 10, 13, …",
+   "Each chain needs its own start: $8 = 3 + 5$, $9 = 3 + 3 + 3$, $10 = 5 + 5$. So 3."
+  ],
+  "concept": "As many base cases as the step is long.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "From 8 the step reaches 11, 14, … but never 9 or 10."
+   }
+  ],
+  "blocks": [
+   "ex-stamps"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Let $P(n)$ be “$n^2 + n$ is odd”. Assuming $P(n)$, we get $(n+1)^2 + (n+1) = (n^2 + n) + 2(n + 1)$, which is odd plus even, so $P(n + 1)$ holds. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$P(n)$ is true for all $n \\ge 1$"
+   },
+   {
+    "l": "B",
+    "t": "$P(n)$ is true from some n on"
+   },
+   {
+    "l": "C",
+    "t": "The step is correct, and still $P(n)$ is false for every n"
+   },
+   {
+    "l": "D",
+    "t": "The step contains a mistake"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The step is a correct calculation: it only says “**if** $P(n)$, then $P(n + 1)$”.",
+   "There is no base. And $n^2 + n = n(n + 1)$ is a product of two neighbours, so it is always even."
+  ],
+  "concept": "A step without a base proves nothing.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "No case was ever checked. For n = 1 we get 2, which is even."
+   },
+   {
+    "answer": "D",
+    "why": "Each line of the step is right. What is missing is the base."
+   }
+  ],
+  "blocks": [
+   "fig-dominoes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "There are irrational numbers x and y such that xy is rational."
+   },
+   {
+    "l": "B",
+    "t": "There is a prime p such that $p + 2$ and $p + 4$ are primes too."
+   },
+   {
+    "l": "C",
+    "t": "For every $n \\ge 1$, $n^2 + 1$ is prime."
+   },
+   {
+    "l": "D",
+    "t": "For every real x, $x^2 \\ge x$."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: $\\sqrt 2 \\cdot \\sqrt 2 = 2$. B: 3, 5, 7. One example is enough for “there is”.",
+   "C: $n = 3$ gives 10. D: $x = \\frac12$ gives $\\frac14 < \\frac12$. One counterexample refutes “for every”."
+  ],
+  "concept": "First read the quantifier, then look for one example or one counterexample.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It is true for all integers, but fails between 0 and 1."
+   }
+  ],
+  "blocks": [
+   "trick-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "You prove “if xy is irrational, then x is irrational or y is irrational” by the contrapositive. What is the first line?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Suppose xy is rational."
+   },
+   {
+    "l": "B",
+    "t": "Suppose x is rational or y is rational."
+   },
+   {
+    "l": "C",
+    "t": "Suppose x is irrational and y is irrational."
+   },
+   {
+    "l": "D",
+    "t": "Suppose x is rational and y is rational."
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The contrapositive starts from the opposite of what is wanted.",
+   "The opposite of “x irrational **or** y irrational” is “x rational **and** y rational”.",
+   "Then xy is a product of two fractions, so rational. That is the opposite of the given side."
+  ],
+  "concept": "Turning “or” round gives “and”.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Turning “or” round must give “and”. With only one of them rational, nothing follows."
+   },
+   {
+    "answer": "A",
+    "why": "That starts from the opposite of the given side, which proves another claim."
+   }
+  ],
+  "blocks": [
+   "fig-routes",
+   "trick-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$\\gcd(18, b) = 6$ and $\\text{lcm}(18, b) = 126$. Find b.",
+  "answer": 42,
+  "solution": [
+   "$18 \\cdot b = 6 \\cdot 126 = 756$.",
+   "$b = 756 / 18 = 42$. Check: $18 = 2 \\cdot 3^2$ and $42 = 2 \\cdot 3 \\cdot 7$ share $2 \\cdot 3 = 6$."
+  ],
+  "concept": "$\\gcd \\cdot \\text{lcm} = a \\cdot b$ for two numbers.",
+  "common_wrong": [
+   {
+    "answer": 21,
+    "why": "$126 / 6 = 21$ forgets the number 18."
+   },
+   {
+    "answer": 7,
+    "why": "$126 / 18 = 7$ forgets to multiply by the gcd."
+   }
+  ],
+  "blocks": [
+   "trick-lcm",
+   "ex-unknown"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these sets are countable?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All finite sequences of integers"
+   },
+   {
+    "l": "B",
+    "t": "All infinite subsets of $\\mathbb N$"
+   },
+   {
+    "l": "C",
+    "t": "All functions from $\\{a, b, c\\}$ to $\\mathbb Q$"
+   },
+   {
+    "l": "D",
+    "t": "All functions $f: \\mathbb N \\to \\{0, 1\\}$ that take the value 1 exactly once"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: a finite sequence is a finite text. C: three choices from a countable set.",
+   "D: such a function is fixed by one number, the place of its 1.",
+   "B: all subsets of $\\mathbb N$ are uncountable, and only countably many of them are finite. So the infinite ones stay uncountable."
+  ],
+  "concept": "How many free choices fix one member?",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Taking a countable part away from an uncountable set leaves an uncountable set."
+   }
+  ],
+  "blocks": [
+   "trick-free",
+   "trick-text"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The pairs of natural numbers $(i, j)$ are numbered 0, 1, 2, … along the diagonals: (0,0), (1,0), (0,1), (2,0), (1,1), (0,2), (3,0), … Which number does (4, 2) get?",
+  "answer": 23,
+  "solution": [
+   "(4, 2) stands on the diagonal $i + j = 6$. Before it come the diagonals 0 to 5 with $1 + 2 + \\dots + 6 = 21$ pairs, numbered 0 to 20.",
+   "The diagonal starts with (6, 0) as number 21. Then (5, 1) is 22 and (4, 2) is 23."
+  ],
+  "concept": "Full diagonals first, then the steps on the last one.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "The numbers begin at 0, so number 21 is the 22nd pair."
+   },
+   {
+    "answer": 25,
+    "why": "The diagonal is walked from (6, 0), not from (0, 6)."
+   }
+  ],
+  "blocks": [
+   "fig-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Let F be the set of all functions $\\mathbb N \\to \\mathbb N$. Which argument is correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "F is countable, because $\\mathbb N$ is countable."
+   },
+   {
+    "l": "B",
+    "t": "F is uncountable, because it is infinite."
+   },
+   {
+    "l": "C",
+    "t": "F is uncountable, because the functions with values 0 and 1 alone cannot be listed."
+   },
+   {
+    "l": "D",
+    "t": "F is countable, because every function can be written as a formula."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The functions with values in $\\{0, 1\\}$ are the endless rows of 0 and 1. By the diagonal argument they cannot be listed.",
+   "A countable set has only countable subsets. So F is uncountable."
+  ],
+  "concept": "Find all endless 0/1 rows inside the set.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$\\mathbb N$ is infinite too, and countable."
+   },
+   {
+    "answer": "D",
+    "why": "Formulas are finite texts, so there are only countably many. Most functions have no formula."
+   }
+  ],
+  "blocks": [
+   "trick-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these sets are **uncountable**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All infinite subsets of $\\mathbb N$"
+   },
+   {
+    "l": "B",
+    "t": "The irrational numbers"
+   },
+   {
+    "l": "C",
+    "t": "All finite sets of strings over $\\{0, 1\\}$"
+   },
+   {
+    "l": "D",
+    "t": "All lines $y = mx + c$ with $m, c \\in \\mathbb Q$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A is $P(\\mathbb N)$ without the finite subsets, B is $\\mathbb R$ without $\\mathbb Q$: uncountable without a countable part.",
+   "C: a finite set of strings is a finite text. D: two choices from a countable set."
+  ],
+  "concept": "Uncountable without countable stays uncountable.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "All languages are uncountable, but the **finite** ones can be listed."
+   }
+  ],
+  "blocks": [
+   "ex-languages"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-03-04-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$A \\cup B = \\mathbb N$, $A \\cap B = \\varnothing$, and A is infinite. What must be true of B?",
+  "options": [
+   {
+    "l": "A",
+    "t": "B is finite."
+   },
+   {
+    "l": "B",
+    "t": "B is infinite."
+   },
+   {
+    "l": "C",
+    "t": "B is not empty."
+   },
+   {
+    "l": "D",
+    "t": "None of these must be true."
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A infinite is already enough for the union. So B is free.",
+   "$A = \\mathbb N$ gives $B = \\varnothing$. $A$ = the even numbers gives an infinite B."
+  ],
+  "concept": "An infinite union needs one infinite set, and nothing more.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The even and the odd numbers are both infinite."
+   },
+   {
+    "answer": "C",
+    "why": "$A = \\mathbb N$ leaves nothing for B."
+   }
+  ],
+  "blocks": [
+   "ex-union"
+  ],
+  "source": "nexora"
+ }
+]
