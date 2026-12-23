@@ -4,8 +4,8 @@
   "title": "Halves of three characters",
   "data": {
     "tries": [
-      "sum=a",
-      "a=b"
+      "a=b",
+      "sum=a"
     ],
     "half": 3
   }

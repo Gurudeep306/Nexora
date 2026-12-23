@@ -156,6 +156,22 @@ $g = 200 + 6 + 0 = 206$
 :::
 ::::
 
+::::example{#ex-cross view="row" level="gate" title="A compiler for a new machine" adds="a cross compiler, and a compiler that translates itself" depth="quick"}
+You have a C compiler that runs on x86 and makes x86 code. You write a new C compiler, in C, that makes ARM code. How do you get it to run on ARM itself?
+
+:::step{why="The old compiler makes x86 code from any C program, also from your compiler."}
+Translate it with the old compiler. The result runs on x86 and makes ARM code: a **cross compiler**.
+:::
+
+:::step{why="The cross compiler makes ARM code from any C program, also from its own source."}
+Translate the same source with the cross compiler. The result runs on ARM and makes ARM code.
+:::
+
+:::answer
+2 translations. The compiler has translated itself, which is called **bootstrapping**.
+:::
+::::
+
 :::pyq{id="cse-2014-2-cs-18" view="row" title="What is not done during compilation?" tests="trick-who-knows" depth="quick"}
 :::
 :::pyq{id="cse-2004-cs-9" view="row" title="A function in another module" tests="ex-address" depth="quick"}

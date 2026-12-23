@@ -56,7 +56,7 @@ How many tokens are in `max = a[i] + 10;`?
 :::
 
 :::answer
-9. Each bracket counts, and so does the semicolon.
+9 tokens. Each bracket counts, and so does the semicolon.
 :::
 ::::
 
@@ -71,7 +71,7 @@ Count the tokens in `printf("%d;\n", x);`.
 :::
 
 :::answer
-7.
+7 tokens
 :::
 
 :::machine{#fig-ex-text spec="cd-02-count-text" depth="quick"}
@@ -285,12 +285,12 @@ The first one.
 ::::example{#ex-pascal view="row" level="gate" title="Wrong for the parser, fine for the scanner" adds="= in place of := is a good token" depth="quick"}
 In Pascal, how many lexical errors has `if a > 1, then b = 2`?
 
-:::step{why="The comma is a token, only at a wrong place."}
-A syntax error, not a lexical one.
+:::step{why="A comma is a token of Pascal. It only stands at a wrong place."}
+The comma before `then`: no lexical error.
 :::
 
-:::step{why="= is the test for equality. The assignment sign is :=."}
-Again a good token at a wrong place.
+:::step{why="It is the token that tests for equality. The writer meant :=, but the scanner cannot know."}
+The `=` after `b`: no lexical error.
 :::
 
 :::answer
@@ -352,7 +352,7 @@ It is an assignment to the name `DO5K`.
 :::
 
 :::answer
-3. With `3, 9` it would be a loop with 7 tokens.
+3 tokens. With `3, 9` it would be a loop with 7 tokens.
 :::
 
 :::machine{#fig-ex-fortran-name spec="cd-02-fortran-name" depth="quick"}
@@ -386,7 +386,7 @@ No loop. The first name is `DO7J`.
 :::
 
 :::answer
-8. With `,9` behind it, a loop begins: 12 tokens.
+8 tokens. With `,9` behind it, a loop begins: 12 tokens.
 :::
 
 :::machine{#fig-ex-fortran-array spec="cd-02-fortran-array" depth="quick"}

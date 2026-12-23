@@ -249,7 +249,7 @@ export function buffer(text: string, half: number, sentinel: boolean): Lesson {
     }
     m.point('read', halves[k].at(v.at % half)!)
     halves[k].mark(v.at % half, 'active')
-    if (v.kind === 'end') m.step('The input ends', `${plural(v.tests, 'test')} for ${plural(text.length, 'character')}. ${sentinel ? 'Only ■ needs a second question: end of a half, or end of the program?' : 'With a sentinel nearly half of them can be saved.'}`, { result: plural(v.tests, 'test') })
+    if (v.kind === 'end') m.step('The input ends', `${plural(v.tests, 'test')} for ${plural(text.length, 'character')}. ${sentinel ? 'Only ■ needs a second question: end of a half, or end of the program?' : `With a sentinel it would be ${buffered(text.length, half, true).at(-1)!.tests}.`}`, { result: plural(v.tests, 'test') })
     else {
       const c = text[v.at] === ' ' ? 'a blank' : text[v.at]
       m.step(`Read ${c}`, sentinel ? 'One test: which character is it? If it is not ■, the half cannot be finished.' : 'Two tests: is the half finished? Which character is it?')

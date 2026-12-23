@@ -150,6 +150,28 @@ def three_against_sixteen():
     assert len(pairs) == 16 and 1 + 2 == 3
 
 
+@proves("ex-passes")
+def four_passes():
+    """One front end pass, two of the optimizer, one of the code generator."""
+    reads = {"front end": 1, "optimizer": 2, "code generator": 1}
+    assert sum(reads.values()) == 4
+
+
+@proves("ex-interpreter")
+def translate_once_or_always():
+    """The cost of one line, added up round by round."""
+    def cost(rounds, keeps):
+        total, ready = 0, False
+        for _ in range(rounds):
+            if not ready:
+                total += 20
+            ready = keeps
+            total += 1
+        return total
+    assert (cost(100, True), cost(100, False)) == (120, 2100)
+    assert cost(1, True) == cost(1, False) == 21
+
+
 @proves("ex-order", "ex-names", "ex-quotes")
 def phases_of_the_faulty_lines():
     """Each line is stopped where the example says."""
@@ -271,6 +293,17 @@ def f_and_g():
     """204 and 206."""
     files = [(3, {"main": 0}), (3, {"f": 1}), (2, {"g": 0})]
     assert (address(files, "f", 200), address(files, "g", 200)) == (204, 206)
+
+
+@proves("ex-cross")
+def bootstrapping():
+    """A compiler is (runs on, makes code for). Translating the source gives a program for the target of the translator."""
+    def translate(by, source_target):
+        return (by[1], source_target)
+    old = ("x86", "x86")
+    cross = translate(old, "arm")
+    assert cross == ("x86", "arm")
+    assert translate(cross, "arm") == ("arm", "arm")
 
 
 finish("01-compiler-pipeline")

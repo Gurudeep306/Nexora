@@ -56,7 +56,7 @@ Lexical analysis: makes the row.
 Declaration: writes the type, the size and the offset.
 :::
 
-:::step{why="Is + allowed for the type of n? Where is n in memory?"}
+:::step{why="The type decides whether + is allowed. The offset says where n is in memory."}
 Semantic analysis reads the type. Code generation reads the offset.
 :::
 
@@ -88,7 +88,7 @@ d at 8
 `int a; a = 5; sum = a;` The scanner makes a row for `sum`. Who finds the error, and how?
 
 :::step{why="For the scanner sum is a good name. For the parser id = id ; is a good statement."}
-Both go on.
+The scanner and the parser go on.
 :::
 
 :::step{why="No declaration ever filled the type of sum."}
@@ -141,9 +141,9 @@ Hash table: 1
 
 ## Find a name through nested blocks
 
-**Spot it:** the same name is declared in several blocks, and the question asks which one is meant or what is printed.
+**Spot it:** the same name is declared in several blocks, and you say which one is meant.
 
-Each open block has a table of its own. They lie on a stack.
+Each open block has its own table. They lie on a stack.
 
 :::machine{#fig-scopes spec="cd-01-scopes" depth="quick"}
 :::
@@ -153,7 +153,7 @@ A name means the declaration in the **innermost open block** that has it. The se
 :::
 
 :::trick{#trick-cross-out title="Cross out the closed blocks" depth="quick"}
-Cross out every block that is already closed. In what is left, take the last declaration above the use.
+Cross out every closed block. In what is left, take the last declaration above the use.
 
 - **Works when:** blocks are nested, as in C, Java or Pascal.
 - **Fails when:** a function uses a name of its caller and the language has **dynamic** scope. Then the chain of calls decides, not the text.
@@ -164,17 +164,30 @@ Cross out every block that is already closed. In what is left, take the last dec
 Look at the first program of the figure. `y = x;` stands two blocks deep, and the innermost block declares only y. Which x is read?
 
 :::step{why="The newest table holds y only."}
-No x here. Go on to the table below.
+No x here. Go on to the next table.
 :::
 
 :::step{why="The middle block declared x in line 3."}
-Found. The search stops, and the outer x is never seen.
+Found. The search stops before the outer x.
 :::
 
 :::answer
-The x of line 3. Two tables were searched.
+The x of line 3, after two tables.
 :::
 ::::
+
+Which `x` is meant in line 7?
+
+```
+1  int x, y;
+2  {
+3    int y;
+4    {
+5      int x;
+6    }
+7    x = y;
+8  }
+```
 
 :::machine{#fig-bind spec="cd-01-bind" depth="quick"}
 :::

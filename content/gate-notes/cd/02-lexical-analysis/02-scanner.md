@@ -76,7 +76,7 @@ Rules: number is digit+, name is letter(letter|digit)*. How many tokens has `12a
 :::
 
 :::answer
-2.
+2 tokens
 :::
 
 :::machine{#fig-ex-no-blank spec="cd-02-longest-id" depth="quick"}
@@ -197,6 +197,25 @@ name, number. The keyword rule is useless here: everything it matches is matched
 :::
 ::::
 
+::::example{#ex-lex-actions view="row" level="medium" title="What a Lex action counts" adds="the code behind a rule runs once for each token" depth="quick"}
+A Lex program has the rules `[0-9]+ { n++; }`, then `[a-z]+ ;`, then `. ;`. The dot fits any character, and `;` alone does nothing. What is n after `12ab3 45`?
+
+:::step{why="Longest match takes 12, then ab, then 3, then the blank, then 45."}
+Five pieces: `12`, `ab`, `3`, a blank, `45`
+:::
+
+:::step{why="The dot also fits a digit, but only one. For 3 it is a tie, and the number rule is first."}
+The number rule fires for `12`, `3` and `45`.
+:::
+
+:::answer
+n = 3. It counts numbers, not digits. With the dot rule first, `3` would be lost: n = 2.
+:::
+
+:::machine{#fig-ex-lex-actions spec="cd-02-actions" depth="quick"}
+:::
+::::
+
 ::::example{#ex-order-table view="row" level="gate" title="One rule in place of thirty" adds="keywords by table lookup keep the DFA small" depth="quick"}
 A language has 32 keywords. A scanner writer keeps one rule for names and looks each name up in a table of keywords. Is the result the same as with 32 keyword rules in front?
 
@@ -299,7 +318,7 @@ A number is digits, and perhaps a point with at least one digit behind it. How m
 :::
 
 :::answer
-5. After `4.` the machine is not in an accepting state.
+5 states. After `4.` the machine is not in an accepting state.
 :::
 
 :::regex{#fig-ex-number spec="cd-02-number" depth="quick"}
@@ -367,7 +386,7 @@ $3 + 2 + 2 = 7$
 :::
 
 :::answer
-7. Without a sentinel it would be 8, so the gain is small.
+7 tests. Without a sentinel it would be 8, so the gain is small.
 :::
 
 :::machine{#fig-ex-buffer-small spec="cd-02-buffer-6" depth="quick"}
