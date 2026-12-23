@@ -6,6 +6,7 @@
   Coming soon. Finished subjects move to their own group. The address holds
   the view (?view=map).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { lazy, Suspense } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/sc/button'
@@ -103,12 +104,12 @@ export default function GateLessonsInk() {
           size="sm"
         />
         {!view ? (
-          <p className="lsi-quiet">Loading your paper's lessons…</p>
+          <PageLoading label="Loading your paper's lessons" />
         ) : map ? (
           gateTree && (
             <>
               <p className="lsi-quiet">Your paper's subjects and what each needs first. Drag a box, zoom in, or open a subject.</p>
-              <Suspense fallback={<p className="lsi-quiet">Loading the map…</p>}>
+              <Suspense fallback={<PageLoading label="Loading the map" />}>
                 <CourseMap key={exam} tree={gateTree} progress={progress} />
               </Suspense>
             </>

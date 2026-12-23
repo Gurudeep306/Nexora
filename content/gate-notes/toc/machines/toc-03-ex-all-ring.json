@@ -1,0 +1,51 @@
+{
+ "kind": "sets",
+ "title": "Stuck is the only “no”",
+ "hint": "Look for the symbol that empties the set.",
+ "tries": [
+  "abab",
+  "abb",
+  "b",
+  "aba"
+ ],
+ "machines": [
+  {
+   "name": "All accept",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "p",
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": "q"
+     },
+     "q": {
+      "b": "p"
+     }
+    }
+   }
+  }
+ ]
+}

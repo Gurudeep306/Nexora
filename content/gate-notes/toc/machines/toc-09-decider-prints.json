@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "sift",
+  "title": "From a decider to a printer",
+  "hint": "Skipped strings cost time, but the walk never gets stuck.",
+  "what": "print",
+  "start": 5
+}

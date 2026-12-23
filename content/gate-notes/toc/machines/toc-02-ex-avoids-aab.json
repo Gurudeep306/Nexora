@@ -1,0 +1,21 @@
+{
+ "title": "Never contains aab",
+ "hint": "Look at the state aa when another a comes.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aaaa",
+  "aaab",
+  "abab"
+ ],
+ "family": {
+  "kind": "avoids",
+  "w": "aab",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

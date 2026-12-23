@@ -130,7 +130,7 @@ async function recordAttempts(username, entries, opts = {}) {
     delta.set(e.q.id, d);
     const timeMs = Math.max(0, Math.min(Math.round(Number(e.timeMs) || 0), 3 * 3600 * 1000));
     attemptRows.push([
-      username, e.q.id, e.q.paper || null, e.q.exam || null, Number(e.q.year) || null,
+      username, e.q.id, e.q.paper || null, e.q.exam || null, (!e.q.mock && Number(e.q.year)) || null, // a mock has no exam year
       e.q.subject || null, e.q.topic || null, e.q.type || null,
       responseJson(revealed ? null : e.response), outcome, marks, timeMs, e.mode, e.testId || null, now, recall,
     ]);

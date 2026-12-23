@@ -1,0 +1,156 @@
+{
+ "kind": "pushdown",
+ "title": "When the stack runs empty too early",
+ "hint": "A machine with an empty stack cannot move, so it cannot read another letter.",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "name": "aⁿbⁿ",
+   "says": "aⁿbⁿ with n ≥ 1",
+   "tries": [
+    "aabb",
+    "ab",
+    "abab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store one X for each a, on top of the last"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "push",
+      "a",
+      "Z",
+      "push",
+      "X"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "name": "A try at a⁺",
+   "says": "only the string a",
+   "tries": [
+    "a",
+    "aa",
+    "aaa"
+   ],
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "states": [
+     {
+      "id": "read",
+      "means": "empty the stack after an a"
+     }
+    ],
+    "start": "read",
+    "bottom": "Z",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "read",
+      "a",
+      "Z",
+      "read",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a⁺ and an end mark",
+   "says": "aⁿ# with n ≥ 1",
+   "tries": [
+    "a#",
+    "aaa#",
+    "aa"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "#"
+    ],
+    "states": [
+     {
+      "id": "new",
+      "means": "no a yet"
+     },
+     {
+      "id": "read",
+      "means": "# says that the string is over"
+     }
+    ],
+    "start": "new",
+    "bottom": "Z",
+    "accept": [],
+    "by": "empty",
+    "moves": [
+     [
+      "new",
+      "a",
+      "Z",
+      "read",
+      "Z"
+     ],
+     [
+      "read",
+      "a",
+      "Z",
+      "read",
+      "Z"
+     ],
+     [
+      "read",
+      "#",
+      "Z",
+      "read",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

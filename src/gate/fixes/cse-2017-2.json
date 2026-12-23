@@ -116,6 +116,14 @@
       ],
       "reason": "Redrew the SVG faithfully from the paper and made the alt text precise.",
       "source": "GATE 2017 CS Set 2 question paper (PDF)"
+    },
+    {
+      "id": "cse-2017-2-cs-21",
+      "field": "answer",
+      "before": 0,
+      "after": "-0.01 to 0.01",
+      "reason": "The official key accepts this whole range",
+      "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005205158/GATE2017-Set-2.pdf"
     }
   ]
 }

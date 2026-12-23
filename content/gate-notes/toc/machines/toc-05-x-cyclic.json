@@ -1,0 +1,63 @@
+{
+  "title": "Exactly one b, anywhere",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aab",
+    "abaa",
+    "bab"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "b"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "bb",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "e",
+        "b": "b"
+      },
+      "b": {
+        "a": "b",
+        "b": "bb"
+      },
+      "bb": {
+        "a": "bb",
+        "b": "bb"
+      }
+    }
+  }
+}

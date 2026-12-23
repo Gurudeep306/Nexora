@@ -1,0 +1,16 @@
+{
+  "kind": "decide",
+  "title": "A yes that is lost again",
+  "scene": "grow",
+  "strings": [
+    "01",
+    "110"
+  ],
+  "test": "exactly",
+  "only": "01",
+  "end": {
+    "title": "No answer was ever safe",
+    "text": "The yes was lost when one more string came. Before 01 came, the no was not safe either.",
+    "result": "Neither the set nor its complement is RE."
+  }
+}

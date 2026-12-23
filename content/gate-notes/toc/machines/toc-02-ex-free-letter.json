@@ -1,0 +1,163 @@
+{
+ "title": "Even a’s and even b’s, c is free",
+ "hint": "Name: a’s mod 2, b’s mod 2.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "acab",
+  "cabcab",
+  "cc"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b",
+   "c"
+  ],
+  "start": "00",
+  "accept": [
+   "00"
+  ],
+  "states": [
+   {
+    "id": "00",
+    "label": "0,0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "even a’s, even b’s"
+   },
+   {
+    "id": "10",
+    "label": "1,0",
+    "at": [
+     1.7,
+     0
+    ],
+    "means": "odd a’s, even b’s"
+   },
+   {
+    "id": "01",
+    "label": "0,1",
+    "at": [
+     0,
+     1.7
+    ],
+    "means": "even a’s, odd b’s"
+   },
+   {
+    "id": "11",
+    "label": "1,1",
+    "at": [
+     1.7,
+     1.7
+    ],
+    "means": "odd a’s, odd b’s"
+   }
+  ],
+  "delta": {
+   "00": {
+    "a": "10",
+    "b": "01",
+    "c": "00"
+   },
+   "10": {
+    "a": "00",
+    "b": "11",
+    "c": "10"
+   },
+   "01": {
+    "a": "11",
+    "b": "00",
+    "c": "01"
+   },
+   "11": {
+    "a": "01",
+    "b": "10",
+    "c": "11"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "The grid for a and b",
+   "text": "Two remainders mod 2 give 4 pairs.",
+   "states": [
+    "00",
+    "10",
+    "01",
+    "11"
+   ]
+  },
+  {
+   "title": "a changes the first number, b the second",
+   "text": "Two of the same bring you back.",
+   "arcs": [
+    [
+     "00",
+     "a"
+    ],
+    [
+     "00",
+     "b"
+    ],
+    [
+     "10",
+     "a"
+    ],
+    [
+     "10",
+     "b"
+    ],
+    [
+     "01",
+     "a"
+    ],
+    [
+     "01",
+     "b"
+    ],
+    [
+     "11",
+     "a"
+    ],
+    [
+     "11",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "c moves nothing",
+   "text": "The question never asks about c, so it loops on every state.",
+   "arcs": [
+    [
+     "00",
+     "c"
+    ],
+    [
+     "10",
+     "c"
+    ],
+    [
+     "01",
+     "c"
+    ],
+    [
+     "11",
+     "c"
+    ]
+   ]
+  },
+  {
+   "title": "Accept 0,0",
+   "text": "Both even. Still 4 states: a third letter does not add a third count.",
+   "accept": [
+    "00"
+   ]
+  }
+ ]
+}

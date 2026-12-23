@@ -1,0 +1,6 @@
+{
+  "title": "Never the same symbol twice in a row",
+  "hint": "After the first symbol, one choice is always taken away.",
+  "kind": "grow",
+  "start": "noTwin"
+}

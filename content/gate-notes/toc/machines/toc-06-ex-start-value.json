@@ -1,0 +1,18 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "The difference comes from the last step",
+  "hint": "Type b: the condition holds, the string is still refused.",
+  "rules": [
+    "S → aSb | abb"
+  ],
+  "means": {
+    "S → aSb": "Both counts go up by one.",
+    "S → abb": "One b more than a’s, once."
+  },
+  "tries": [
+    "aaabbbb",
+    "abb",
+    "b"
+  ]
+}

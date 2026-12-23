@@ -1,0 +1,11 @@
+{
+ "kind": "matching",
+ "figure": "curve",
+ "title": "One jump follows the line",
+ "hint": "Change the jump to 1 and 1. It leaves the line at once.",
+ "set": "double",
+ "step": [
+  1,
+  2
+ ]
+}

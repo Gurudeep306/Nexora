@@ -1,0 +1,37 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Keep up to the last 1, flip the rest",
+  "hint": "Read it from the right end.",
+  "tabs": ["moves", "changes"],
+  "tries": ["0110", "010100"],
+  "computes": true,
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "right", "means": "walk to the right end" },
+      { "id": "keep", "means": "copy 0s until the first 1" },
+      { "id": "flip", "means": "turn over every bit that is left" }
+    ],
+    "start": "right",
+    "accept": ["halt"],
+    "rules": {
+      "right": {
+        "0": ["right", "=", "R"],
+        "1": ["right", "=", "R"],
+        "⊔": ["keep", "=", "L"]
+      },
+      "keep": {
+        "0": ["keep", "=", "L"],
+        "1": ["flip", "=", "L", "The first 1 from the right stays."],
+        "⊔": ["halt", "=", "R"]
+      },
+      "flip": {
+        "0": ["flip", "1", "L"],
+        "1": ["flip", "0", "L"],
+        "⊔": ["halt", "=", "R"]
+      }
+    }
+  }
+}

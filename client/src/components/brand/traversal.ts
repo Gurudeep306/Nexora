@@ -51,7 +51,7 @@ export interface MarkSvgOptions {
    writes the G in one sweep (round the shoulder, down the stem, along the
    foot, up the side, in along the bar). Where the pen stops it leaves a
    vermilion full stop. Ink strokes take the text colour; the full stop is vermilion.
-   The same paths drive the writing animation (Logo.tsx, MarkLoader) and
+   The same paths drive the writing animation (Logo.tsx, LoadingMark) and
    every exported file (scripts/brand/build-brand.mjs).
    ═════════════════════════════════════════════════════════════════════ */
 

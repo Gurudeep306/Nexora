@@ -1,0 +1,11 @@
+{
+ "kind": "matching",
+ "figure": "step",
+ "title": "Two machines, one string",
+ "hint": "Run aabb, then aaabbb.",
+ "tries": [
+  "aabb",
+  "aaabbb",
+  "aab"
+ ]
+}

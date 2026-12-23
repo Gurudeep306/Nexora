@@ -5,6 +5,7 @@ import { useInk } from '@/lib/ink'
 import { Markdown } from '@/learn/md'
 import { Icon, type IconName } from '@/components/icon/Icon'
 import type { GateQuestion } from '../types'
+import { isMarksToAll } from '../answers'
 import type { Frame, Solution } from './types'
 import { isAnimated, stepFrames } from './engine'
 import { SceneCanvas } from './scenes/SceneCanvas'
@@ -13,6 +14,8 @@ import { useTheme } from '@/context/ThemeContext'
 import { loadSolutionFont } from '@/theme/fontLoaders'
 import './solution-font.css'
 import './solution-ink.css'
+import '../trick.css'
+import { isTrick } from '../trick'
 
 /*
   The worked-solution panel for one GATE question.
@@ -156,7 +159,17 @@ function AnswerCard({ q, sol }: { q: GateQuestion; sol: Solution }) {
       <Markdown md={a.value} className={ink ? 'gsi-answer-value' : 'ed-serif !text-[1.25rem] !leading-snug !text-text-primary [&_p]:!m-0 [&_strong]:!text-text-primary'} />
       <p className={ink ? cn('gsi-match', !a.matchesKey && 'gsi-match-warn') : cn('ed-caption mt-2 mb-0 inline-flex items-center gap-1.5', a.matchesKey ? 'text-state-success' : 'text-state-warning')}>
         <Icon name={a.matchesKey ? 'check' : 'warning'} size={13} />
-        {a.matchesKey ? (official ? 'Matches the official key' : 'Matches the answer key') : 'Differs from the stored key'}
+        {isMarksToAll(q)
+          ? official
+            ? 'The official key gave marks to all'
+            : 'Marks to all'
+          : a.matchesKey
+            ? official
+              ? 'Matches the official key'
+              : 'Matches the answer key'
+            : official
+              ? 'Differs from the official key'
+              : 'Differs from the stored key'}
       </p>
       {!a.matchesKey && a.keyNote && (
         <div className={ink ? 'gsi-quiet gsi-gap' : 'ed-ui-sm ed-ink-2 mt-3'}>
@@ -496,9 +509,9 @@ function Extras({ sol }: { sol: Solution }) {
       {sol.shortcut && (
         <Panel className="!mt-0">
           <Eyebrow icon="bolt" tone="text-accent-brand">
-            Exam shortcut
+            Trick
           </Eyebrow>
-          <Prose md={sol.shortcut} />
+          <Prose md={sol.shortcut} className={isTrick(sol.shortcut) ? 'is-trick' : undefined} />
         </Panel>
       )}
       {sol.verification && (

@@ -1,0 +1,77 @@
+{
+  "title": "Every ab is followed by a",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aba",
+    "abab",
+    "aabaa",
+    "abb"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "a"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "ab",
+        "label": "ab",
+        "at": [
+          1.5,
+          1.4
+        ]
+      },
+      {
+        "id": "abb",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          3,
+          1.4
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "e"
+      },
+      "a": {
+        "a": "a",
+        "b": "ab"
+      },
+      "ab": {
+        "a": "a",
+        "b": "abb"
+      },
+      "abb": {
+        "a": "abb",
+        "b": "abb"
+      }
+    }
+  }
+}
