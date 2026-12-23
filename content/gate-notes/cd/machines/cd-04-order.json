@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/order",
+  "title": "One tree, two orders",
+  "hint": "The numbers show when each inner node is made.",
+  "data": {
+    "rules": [
+      "S → A B",
+      "A → a A | b",
+      "B → c"
+    ],
+    "tries": [
+      "a b c",
+      "b c"
+    ]
+  }
+}

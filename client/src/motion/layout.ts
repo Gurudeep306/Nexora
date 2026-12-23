@@ -413,7 +413,8 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
         need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
-      } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
+      } else if (s?.kind === 'grid' && s.dense) need = Math.max(28, tw + 10, ...(s.colHeads ?? []).map((t) => textWidth(t, 12.5) + 6))
+      else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
       // A variable's box is at least as wide as its name (the caption above it).
@@ -482,7 +483,7 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   // Chips (a message's words on the wire) and request tokens are pills.
   if (b.group === 'chip' || b.group === 'token') return { w: d, h: PILL_H }
   if (s?.kind === 'table') return { w: d, h: 40 }
-  if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
+  if (s?.kind === 'grid') return { w: d, h: s.dense ? 34 : Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
   if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }

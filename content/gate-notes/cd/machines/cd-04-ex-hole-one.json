@@ -1,0 +1,31 @@
+{
+  "kind": "compiler",
+  "view": "ll/fit",
+  "title": "One hole, three candidates",
+  "data": {
+    "rules": [
+      "S → a S | (1)"
+    ],
+    "sets": [
+      [
+        "FIRST(S)",
+        "a b"
+      ],
+      [
+        "FOLLOW(S)",
+        "$"
+      ]
+    ],
+    "options": {
+      "A": [
+        "c"
+      ],
+      "B": [
+        "b S c"
+      ],
+      "C": [
+        "b"
+      ]
+    }
+  }
+}

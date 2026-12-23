@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "ll/order",
+  "title": "Which rule comes third?",
+  "data": {
+    "rules": [
+      "S → a S B | c",
+      "B → b"
+    ],
+    "tries": [
+      "a c b"
+    ]
+  }
+}
