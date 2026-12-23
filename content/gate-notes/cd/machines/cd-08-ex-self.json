@@ -3,6 +3,7 @@
  "view": "code/ssa",
  "title": "A line that reads what it writes",
  "hint": "The right side takes the old version, the left side a new one.",
+ "rest": "last",
  "data": {
   "programs": [
    {

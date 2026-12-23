@@ -3,6 +3,7 @@
  "view": "code/meet",
  "title": "φ takes the edge that was used",
  "hint": "Change the way of the test.",
+ "rest": "last",
  "data": {
   "test": "if a > b",
   "yes": "m1 = a",

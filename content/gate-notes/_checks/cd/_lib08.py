@@ -36,10 +36,12 @@ def block(name):
 
 
 def said(name, *parts):
-    """The block prints exactly this (a number is looked for as a whole number)."""
+    """The block prints exactly this (a number is looked for as a whole number).
+    Lines written as `x`, `y` may stand one under the other in a code block."""
     text = block(name)
+    lines = " ⏎ ".join(l.strip() for l in text.split("\n"))
     for p in parts:
-        ok = re.search(rf"(?<![\d.]){p}(?![\d.]*\d)", text) if isinstance(p, int) else p in text
+        ok = re.search(rf"(?<![\d.]){p}(?![\d.]*\d)", text) if isinstance(p, int) else p in text or " ⏎ ".join(p.strip("`").split("`, `")) in lines
         assert ok, f"{name} does not say {p!r}"
 
 

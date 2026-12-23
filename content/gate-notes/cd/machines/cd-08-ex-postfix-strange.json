@@ -3,6 +3,7 @@
  "view": "code/postfix",
  "title": "Plus is stronger than times here",
  "hint": "In this language + binds tighter than *, and * tighter than -.",
+ "rest": "last",
  "data": {
   "tries": [
    "a * b + c",

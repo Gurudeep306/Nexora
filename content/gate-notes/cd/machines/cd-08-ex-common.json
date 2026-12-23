@@ -3,6 +3,7 @@
  "view": "code/tables",
  "title": "The same value twice",
  "hint": "Look at the numbers in the last line.",
+ "rest": "last",
  "data": {
   "tries": [
    "b * -c + b * -c"

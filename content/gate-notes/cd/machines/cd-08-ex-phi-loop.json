@@ -3,6 +3,7 @@
  "view": "code/phis",
  "title": "Two φ at the head of a loop",
  "hint": "Every variable the body writes needs one.",
+ "rest": "last",
  "data": {
   "programs": [
    {

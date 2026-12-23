@@ -80,7 +80,7 @@
   "id": "nx-cd-08-01-q03",
   "type": "NAT",
   "marks": 1,
-  "text": "How many nodes has the syntax tree of `-(a + b) * (c - -d)`?",
+  "text": "How many nodes does the syntax tree of `-(a + b) * (c - -d)` have?",
   "answer": 9,
   "solution": [
    "Operators: the unary minus before the bracket, `+`, `*`, the binary minus, and the unary minus before d. That is 5.",
@@ -593,7 +593,7 @@
   "id": "nx-cd-08-03-q03",
   "type": "MCQ",
   "marks": 2,
-  "text": "The statement `while (x > 0) { if (x > y) x = x - y; else x = x - 1; }` has the code\n\n```\nL1: if x <= 0 goto L4\n    if x <= y goto P\n    x = x - y\n    goto Q\nL2: x = x - 1\nL3: goto L1\nL4: next\n```\n\nWhat are P and Q?",
+  "text": "The loop\n\n```\nwhile (x > 0) {\n  if (x > y) x = x - y;\n  else x = x - 1;\n}\n```\n\nhas the code\n\n```\nL1: if x <= 0 goto L4\n    if x <= y goto P\n    x = x - y\n    goto Q\nL2: x = x - 1\nL3: goto L1\nL4: next\n```\n\nWhat are P and Q?",
   "options": [
    {
     "l": "A",
@@ -880,7 +880,7 @@
   "id": "nx-cd-08-04-q05",
   "type": "NAT",
   "marks": 2,
-  "text": "The code is `x = 1; y = 2; z = 3; if (a > b) { x = y; z = 4; } else { x = z; } r = x + y + z;`. How many φ are needed at the point where the two branches meet?",
+  "text": "How many φ are needed at the point where the two branches of this code meet?\n\n```\nx = 1;  y = 2;  z = 3;\nif (a > b) {\n  x = y;\n  z = 4;\n} else\n  x = z;\nr = x + y + z;\n```",
   "answer": 2,
   "solution": [
    "x is written in both branches: two different writes, φ.",
@@ -908,7 +908,7 @@
   "id": "nx-cd-08-04-q06",
   "type": "NAT",
   "marks": 2,
-  "text": "In a loop, `i1 = 1` and `s1 = 0` come first. Its head is `i2 = φ(i1, i3)`, `s2 = φ(s1, s3)`, `if i2 > 4 goto L`. The body is `s3 = s2 + i2`, `i3 = i2 + 1`, and then back to the head. What is s2 when L is reached?",
+  "text": "What is s2 when L is reached?\n\n```\n   i1 = 1\n   s1 = 0\nH: i2 = φ(i1, i3)\n   s2 = φ(s1, s3)\n   if i2 > 4 goto L\n   s3 = s2 + i2\n   i3 = i2 + 1\n   goto H\nL: next\n```",
   "answer": 10,
   "solution": [
    "The body runs for i2 = 1, 2, 3, 4.",

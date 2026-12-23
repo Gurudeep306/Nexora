@@ -3,6 +3,7 @@
  "view": "code/backpatch",
  "title": "Blanks that are filled later",
  "hint": "Each list holds the lines that still need the same target.",
+ "rest": "last",
  "data": {
   "tries": [
    "a < b or c < d and e < f",

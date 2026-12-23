@@ -3,6 +3,7 @@
  "view": "code/ssa",
  "title": "A value nobody reads",
  "hint": "One name on the left never appears on a right side.",
+ "rest": "last",
  "data": {
   "programs": [
    {

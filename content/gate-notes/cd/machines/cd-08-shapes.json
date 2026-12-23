@@ -3,6 +3,7 @@
  "view": "code/shape",
  "title": "The shape of every statement",
  "hint": "An arrow to the next line is free. Every other arrow is a jump.",
+ "rest": "last",
  "data": {
   "kinds": [
    "while",

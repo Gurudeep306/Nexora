@@ -3,6 +3,7 @@
  "view": "code/backpatch",
  "title": "One or",
  "hint": "The false list of the first part is filled with the start of the second.",
+ "rest": "last",
  "data": {
   "tries": [
    "a < b or c < d"

@@ -3,6 +3,7 @@
  "view": "code/turns",
  "title": "φ in a loop",
  "hint": "Only the first turn takes the value from before.",
+ "rest": "last",
  "data": {
   "turns": 3
  }

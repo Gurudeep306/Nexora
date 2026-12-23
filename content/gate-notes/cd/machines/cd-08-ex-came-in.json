@@ -3,6 +3,7 @@
  "view": "code/count",
  "title": "A variable that came in",
  "hint": "s is read before it is written, so version 0 counts too.",
+ "rest": "last",
  "data": {
   "programs": [
    {

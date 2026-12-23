@@ -3,6 +3,7 @@
  "view": "code/sizes",
  "title": "Read the sizes from the multipliers",
  "hint": "Start at the last index. Divide each number by the next.",
+ "rest": "last",
  "data": {
   "tries": [
    "240 24 8",

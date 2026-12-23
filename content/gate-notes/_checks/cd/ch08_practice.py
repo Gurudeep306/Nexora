@@ -70,7 +70,7 @@ def meaning(x, y):
     return x
 
 
-body = Q["03-q03"]["text"].split("```")[1]
+body = Q["03-q03"]["text"].split("```")[3]
 right = []
 for l, t in opts("03-q03").items():
     p, r = re.fullmatch(r"P = (L\d), Q = (L\d)", t).groups()

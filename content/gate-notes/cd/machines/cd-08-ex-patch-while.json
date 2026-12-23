@@ -3,6 +3,7 @@
  "view": "code/backpatch",
  "title": "A while loop in one pass",
  "hint": "The jump back needs no blank: its target is already known.",
+ "rest": "last",
  "data": {
   "tries": [
    "a < b or c < d"

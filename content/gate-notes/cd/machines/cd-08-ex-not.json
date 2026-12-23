@@ -3,6 +3,7 @@
  "view": "code/condition",
  "title": "Where does not go?",
  "hint": "not is stronger than and, and weaker than a comparison.",
+ "rest": "last",
  "data": {
   "tries": [
    "not a < b and c < d",

@@ -3,6 +3,7 @@
  "view": "code/condition",
  "title": "Every part, or stop early",
  "hint": "Compare how many comparisons run in the two ways.",
+ "rest": "last",
  "data": {
   "tries": [
    "a < b or c < d and e < f",

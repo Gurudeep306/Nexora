@@ -3,6 +3,7 @@
  "view": "code/count",
  "title": "Written here, or came in",
  "hint": "Two rows of names. The question says which rows to count.",
+ "rest": "last",
  "data": {
   "programs": [
    {

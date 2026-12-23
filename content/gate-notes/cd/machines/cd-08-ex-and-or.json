@@ -3,6 +3,7 @@
  "view": "code/statement",
  "title": "Tests with and, or",
  "hint": "Each comparison is one jump.",
+ "rest": "last",
  "data": {
   "programs": [
    {

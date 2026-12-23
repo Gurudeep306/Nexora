@@ -3,6 +3,7 @@
  "view": "code/condition",
  "title": "The first part decides",
  "hint": "Change the values so that every comparison is needed.",
+ "rest": "last",
  "data": {
   "tries": [
    "a < b and c < d and e < f"

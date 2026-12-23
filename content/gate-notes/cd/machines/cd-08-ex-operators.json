@@ -3,6 +3,7 @@
  "view": "code/count",
  "title": "One temporary for each operator",
  "hint": "The constants need no names.",
+ "rest": "last",
  "data": {
   "programs": [
    {

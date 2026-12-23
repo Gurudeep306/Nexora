@@ -3,6 +3,7 @@
  "view": "code/translate",
  "title": "Arguments before the call",
  "hint": "Each param line hands over one value. The call line says how many.",
+ "rest": "last",
  "data": {
   "tries": [
    "x = f(a + b, c)",

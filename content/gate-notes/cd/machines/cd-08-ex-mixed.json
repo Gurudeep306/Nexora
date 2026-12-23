@@ -3,6 +3,7 @@
  "view": "code/condition",
  "title": "Arithmetic, then comparison, then logic",
  "hint": "Every operator gives one line.",
+ "rest": "last",
  "data": {
   "tries": [
    "a + b > c and d < e"

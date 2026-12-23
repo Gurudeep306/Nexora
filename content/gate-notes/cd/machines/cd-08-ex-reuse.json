@@ -3,6 +3,7 @@
  "view": "code/translate",
  "title": "New names or old ones",
  "hint": "Switch to new names and compare how many temporaries there are.",
+ "rest": "last",
  "data": {
   "tries": [
    "(a + b) * (c + d) - e",

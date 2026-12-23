@@ -3,6 +3,7 @@
  "view": "code/ssa",
  "title": "Every write is a new name",
  "hint": "Read the right side first, then make the new name.",
+ "rest": "last",
  "data": {
   "programs": [
    {

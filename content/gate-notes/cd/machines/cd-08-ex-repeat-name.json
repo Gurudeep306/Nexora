@@ -3,6 +3,7 @@
  "view": "code/count",
  "title": "The same input twice",
  "hint": "A name that is read many times is counted once.",
+ "rest": "last",
  "data": {
   "programs": [
    {

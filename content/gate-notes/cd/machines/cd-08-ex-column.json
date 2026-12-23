@@ -3,6 +3,7 @@
  "view": "code/place",
  "title": "The same element by columns",
  "hint": "By columns, the row length is not used.",
+ "rest": "last",
  "data": {
   "rows": 3,
   "cols": 4,

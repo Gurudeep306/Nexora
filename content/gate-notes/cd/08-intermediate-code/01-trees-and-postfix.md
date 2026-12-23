@@ -114,7 +114,7 @@ A compiler wrote `t1 = a - b`, `t2 = a + c`, `t3 = t1 / t2`. Which expression wa
 ::::
 
 ::::example{#ex-form-dag view="row" level="gate" title="Tree and DAG, node by node" adds="a DAG stores an equal part once" depth="quick"}
-How many nodes have the syntax tree and the DAG of `a * b + a * b`?
+How many nodes do the syntax tree and the DAG of `a * b + a * b` have?
 
 :::step{why="The tree has one node for each operator and each operand that is written."}
 3 operators and 4 operands: 7 nodes.
@@ -205,7 +205,7 @@ The chains go, and the brackets go with them.
 ::::
 
 ::::example{#ex-shed-chain view="row" level="medium" title="Eight variables for two operators" adds="counting what a parse tree wastes" depth="quick"}
-With the grammar E → E + T | E - T | T, T → T * F | F, F → id: how many nodes has the parse tree of `a * b - c`, and how many the syntax tree?
+With the grammar E → E + T | E - T | T, T → T * F | F, F → id: how many nodes does the parse tree of `a * b - c` have, and how many does the syntax tree have?
 
 :::step{why="Count the variables that the grammar needs on the way down."}
 E, E, T, T, F, F, T, F: 8 variables. With the 5 tokens: 13 nodes.
@@ -255,6 +255,9 @@ Order: a, b, first `+`, c, second `+`.
 
 :::answer
 5 nodes. The root is the last one made.
+:::
+
+:::machine{#fig-ex-make-nodes spec="cd-08-ex-make-nodes" depth="quick"}
 :::
 ::::
 

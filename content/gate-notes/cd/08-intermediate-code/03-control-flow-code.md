@@ -111,6 +111,9 @@ Both give 0 here. With a = 2, b = 1, c = 2, d = 1 they give 0 and 1.
 :::answer
 C, C++ and Java promise short circuit for `&&` and `||`. A compiler for them may not calculate every part here.
 :::
+
+:::machine{#fig-ex-guard spec="cd-08-ex-guard" depth="quick"}
+:::
 ::::
 
 ::::example{#ex-early view="row" level="gate" title="How many comparisons run?" adds="the work of short circuit depends on the values" depth="quick"}
@@ -133,10 +136,15 @@ If the first two are true, all 3 run.
 ::::
 
 ::::example{#ex-four-lines view="row" level="gate" title="A comparison in four lines" adds="numbers on a machine with no comparison operator" depth="quick"}
-Some books write `t1 = a < b` with jumps. How many lines has `a < b or c < d and e < f` in this style?
+Some books write `t1 = a < b` with jumps. How many lines does `a < b or c < d and e < f` take in this style?
 
 :::step{why="The value 0 is written first and jumped over, or 1 is written."}
-100 `if a < b goto 103`, 101 `t1 = 0`, 102 `goto 104`, 103 `t1 = 1`
+```
+100: if a < b goto 103
+101: t1 = 0
+102: goto 104
+103: t1 = 1
+```
 :::
 
 :::step{why="Three comparisons, and one line each for and, or."}
@@ -167,14 +175,25 @@ costs one jump.
 `repeat until` and `do while` need only one, before the body.
 
 ::::example{#ex-while-code level="medium" title="A while loop in four lines" depth="quick"}
-Translate `while (i < n) { s = s + i; i = i + 1; }`.
+Translate this loop.
+
+```
+while (i < n) {
+  s = s + i;
+  i = i + 1;
+}
+```
 
 :::step{why="Turn the test round, so that the body is simply the next line."}
 `L1: if i >= n goto L2`
 :::
 
 :::step{why="The body, and then back to the test."}
-`s = s + i`, `i = i + 1`, `goto L1`
+```
+s = s + i
+i = i + 1
+goto L1
+```
 :::
 
 :::step{why="The place after the loop gets the second label."}
@@ -229,7 +248,14 @@ The start comes once, before the test. The step comes after the body, before the
 :::
 
 :::step{why="Write it as the while loop."}
-`i = 0`, `L1: if i >= n goto L2`, `s = s + i`, `i = i + 1`, `goto L1`, `L2:`
+```
+    i = 0
+L1: if i >= n goto L2
+    s = s + i
+    i = i + 1
+    goto L1
+L2:
+```
 :::
 
 :::answer
@@ -244,11 +270,21 @@ The start comes once, before the test. The step comes after the body, before the
 Translate `if (a < b and c < d) x = 1;`. Then the same with `or`.
 
 :::step{why="For and, each false part leaves at once."}
-`if a >= b goto L1`, `if c >= d goto L1`, `x = 1`, `L1:`
+```
+    if a >= b goto L1
+    if c >= d goto L1
+    x = 1
+L1:
+```
 :::
 
 :::step{why="For or, a true first part goes straight to the body."}
-`if a < b goto L1`, `if c >= d goto L2`, `L1: x = 1`, `L2:`
+```
+    if a < b goto L1
+    if c >= d goto L2
+L1: x = 1
+L2:
+```
 :::
 
 :::answer
@@ -260,14 +296,27 @@ Translate `if (a < b and c < d) x = 1;`. Then the same with `or`.
 ::::
 
 ::::example{#ex-while view="row" level="gate" title="An if else inside a while" adds="jumps that lead from one statement into another" depth="quick"}
-Translate `while (a > b) { if (a > c) a = a - c; else a = a - 1; }`. How many jumps and labels are there?
+Translate this loop. How many jumps and labels are there?
+
+```
+while (a > b) {
+  if (a > c) a = a - c;
+  else a = a - 1;
+}
+```
 
 :::step{why="The loop has a test and a jump back."}
 `L1: if a <= b goto L4`, and `goto L1` at the end.
 :::
 
 :::step{why="The if else has a test, and a jump over the else part."}
-`if a <= c goto L2`, `a = a - c`, `goto L3`, `L2: a = a - 1`, `L3: goto L1`
+```
+    if a <= c goto L2
+    a = a - c
+    goto L3
+L2: a = a - 1
+L3: goto L1
+```
 :::
 
 :::answer
@@ -275,6 +324,25 @@ Translate `while (a > b) { if (a > c) a = a - c; else a = a - 1; }`. How many ju
 :::
 
 :::machine{#fig-ex-while spec="cd-08-ex-while" depth="quick"}
+:::
+::::
+
+::::example{#ex-labels-down view="row" level="gate" title="Which labels does while hand down?" adds="labels as inherited attributes" depth="quick"}
+In the rules for `S → while (B) S1`, B jumps to `B.true` or `B.false`, and every statement knows the label `S.next` that follows it. What are `B.true`, `B.false` and `S1.next`?
+
+:::step{why="The loop has to come back to its test, so the test needs a label."}
+`begin = newlabel()`, and after the body the program goes on at the test: `S1.next = begin`
+:::
+
+:::step{why="True leads into the body. False leaves the loop, to whatever follows it."}
+`B.true = newlabel()` and `B.false = S.next`
+:::
+
+:::answer
+A new label, `S.next`, and `begin`. The code is `begin:`, B, `B.true:`, S1, `goto begin`.
+:::
+
+:::machine{#fig-ex-labels-down spec="cd-08-ex-labels-down" depth="quick"}
 :::
 ::::
 
@@ -435,6 +503,9 @@ S2 is at 104, and the false exit 101 is filled with 104.
 
 :::answer
 Lines 100 to 104, and the next list is {103}. It is filled with 105 when the next statement starts.
+:::
+
+:::machine{#fig-ex-patch-else spec="cd-08-ex-patch-else" depth="quick"}
 :::
 ::::
 

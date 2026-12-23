@@ -3,6 +3,7 @@
  "view": "code/tables",
  "title": "Array read, array write",
  "hint": "Reading takes one triple, writing takes two.",
+ "rest": "last",
  "data": {
   "tries": [
    "x[i] = y",

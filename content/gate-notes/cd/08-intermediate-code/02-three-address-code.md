@@ -94,6 +94,22 @@ Translate `X = Y + Z` and `X = Y`.
 :::
 ::::
 
+::::example{#ex-kinds view="row" level="easy" title="Is it one line?" adds="every kind of three-address line" depth="quick"}
+Which of these are single three-address lines: `x = y + z * w`, `a[i] = b[j]`, `x = &y`, `*p = x`, `if a < b goto L`?
+
+:::step{why="Count the operators, and count the times memory is reached through an index or a pointer. One in all is allowed."}
+`y + z * w` has two operators. `a[i] = b[j]` reaches into two arrays.
+:::
+
+:::step{why="Taking an address, using a pointer once, and a jump with one comparison are kinds of their own."}
+The other three are single lines.
+:::
+
+:::answer
+`x = &y`, `*p = x` and `if a < b goto L`. The others need a temporary first.
+:::
+::::
+
 ::::example{#ex-call view="row" level="medium" title="A function call" adds="lines of the kinds param and call" depth="quick"}
 Translate `x = f(a + b, c)`.
 
@@ -248,7 +264,7 @@ Only two entries of the list. With plain triples, line (2) would now subtract in
 ::::
 
 ::::example{#ex-common view="row" level="medium" title="The same value twice" adds="plain translation does not notice equal parts" depth="quick"}
-How many triples has `b * -c + b * -c`? How many are enough, if equal lines are kept once?
+How many triples does `b * -c + b * -c` take? How many are enough, if equal lines are kept once?
 
 :::step{why="Each operator writes its own line."}
 minus, `*`, minus, `*`, `+`: 5 triples.
@@ -283,7 +299,7 @@ $300 + 100 = 400$
 ::::
 
 ::::example{#ex-indexed view="row" level="gate" title="Read one array, write another" adds="a store into an array takes two triples" depth="quick"}
-How many triples has `x[i] = -s[j]`, and which two operators with brackets appear?
+How many triples does `x[i] = -s[j]` take, and which two operators with brackets appear?
 
 :::step{why="The value on the other side of = comes first."}
 (0) `=[] s j`, (1) `minus (0)`
@@ -326,7 +342,7 @@ The size $n_1$ never appears.
 `int A[10][20]` with 4-byte integers. Write the code for `x = A[i][j]`.
 
 :::step{why="One step in i skips a row of 20 integers. One step in j skips one integer."}
-`t1 = i * 80`, `t2 = j * 4`
+`t1 = i * 80` and `t2 = j * 4`
 :::
 
 :::step{why="Add the two distances and read at that place."}
@@ -396,10 +412,29 @@ $100 + 14$
 :::
 
 :::answer
-114. Row by row it would be $100 + (1 \times 4 + 2) \times 2 = 112$.
+At 114. Row by row it would be $100 + (1 \times 4 + 2) \times 2 = 112$.
 :::
 
 :::machine{#fig-ex-column spec="cd-08-ex-column" depth="quick"}
+:::
+::::
+
+::::example{#ex-constant view="row" level="gate" title="What is known before the program runs?" adds="all constants are joined into one" depth="quick"}
+`A[1..3][1..4]` holds 4-byte elements, row by row, from address 1000. Write the address of `A[i][j]` as one constant plus two products.
+
+:::step{why="Take the lower bounds away, as before."}
+$1000 + ((i - 1) \times 4 + (j - 1)) \times 4$
+:::
+
+:::step{why="i and j are known only at run time. Everything else is known to the compiler."}
+$1000 - 16 - 4 = 980$, and what is left is $16i + 4j$.
+:::
+
+:::answer
+$980 + 16i + 4j$. Lower bounds cost no time at run time. For `A[2][3]`: $980 + 32 + 12 = 1024$.
+:::
+
+:::machine{#fig-ex-constant spec="cd-08-ex-constant" depth="quick"}
 :::
 ::::
 

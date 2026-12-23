@@ -294,6 +294,14 @@ def one_plus():
     said("ex-copy", "t1 = Y + Z", "X = t1", "X = Y")
 
 
+@proves("ex-kinds")
+def one_line_or_more():
+    """Operators and uses of memory through an index or a pointer, counted for each statement."""
+    cost = lambda s: len(re.findall(r"\[|[-+/]|(?<!^)\*|^\*|<|&", s))
+    said("ex-kinds", *(f"`{s}`" for s in ("x = &y", "*p = x", "if a < b goto L")))
+    assert [cost(s) for s in ("x = y + z * w", "a[i] = b[j]", "x = &y", "*p = x", "if a < b goto L")] == [2, 2, 1, 1, 1]
+
+
 @proves("ex-call")
 def call_lines():
     """One line for each operator, one param for each argument, the call and the copy."""
@@ -440,6 +448,14 @@ def lower_bounds():
     """A[1..3][1..4], 4 bytes, from 1000."""
     row = [(i, j) for i in range(1, 4) for j in range(1, 5)]
     said("ex-low", row.index((2, 3)), 1000 + 4 * row.index((2, 3)))
+
+
+@proves("ex-constant")
+def one_constant():
+    """980 + 16i + 4j for every element."""
+    row = [(i, j) for i in range(1, 4) for j in range(1, 5)]
+    assert all(1000 + 4 * n == 980 + 16 * i + 4 * j for n, (i, j) in enumerate(row))
+    said("ex-constant", "$980 + 16i + 4j$", 1024)
 
 
 @proves("ex-column")
@@ -589,6 +605,17 @@ def if_in_while():
         while x > b:
             x = x - k if x > k else x - 1
         assert execute(c, dict(a=a, b=b, c=k))[0]["a"] == execute(short, dict(a=a, b=b, c=k))[0]["a"] == x
+
+
+@proves("ex-labels-down")
+def labels_of_while():
+    """The layout with begin, B.true and S.next runs like the loop."""
+    c = "begin: if a < b goto true\ngoto snext\ntrue: a = a + c\ngoto begin\nsnext: next"
+    for a, b, k in itertools.product(range(4), range(5), (1, 2)):
+        x = a
+        while x < b:
+            x += k
+        assert execute(c, dict(a=a, b=b, c=k))[0]["a"] == x
 
 
 @proves("ex-switch")

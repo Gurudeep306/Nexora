@@ -39,7 +39,14 @@ the **right side first**.
 version 0.
 
 ::::example{#ex-rename level="medium" title="Four lines, four names" depth="quick"}
-Rename `p = a + b`, `q = p - c`, `p = q * p`, `q = p + q`.
+Rename this block.
+
+```
+p = a + b
+q = p - c
+p = q * p
+q = p + q
+```
 
 :::step{why="Each first write gets the number 1."}
 `p1 = a + b`, `q1 = p1 - c`
@@ -86,7 +93,13 @@ The first line reads version 0: `i1 = i0 + 1`
 ::::
 
 ::::example{#ex-numbers view="row" level="medium" title="Strange numbers" adds="the numbers have no meaning of their own" depth="quick"}
-The code is `p = a * b`, `q = p + c`, `p = q * q`. Is `p7 = a * b`, `q2 = p7 + c`, `p3 = q2 * q2` a right SSA form?
+Is the second block a right SSA form of the first?
+
+```
+p = a * b     p7 = a * b
+q = p + c     q2 = p7 + c
+p = q * q     p3 = q2 * q2
+```
 
 :::step{why="Look at the names before =."}
 p7, q2, p3: all different.
@@ -105,7 +118,13 @@ Yes. 7 may come before 3.
 ::::
 
 ::::example{#ex-dead view="row" level="medium" title="A value nobody reads" adds="SSA shows useless lines at once" depth="quick"}
-The code is `x = a + b`, `x = c * d`, `y = x + a`. Which line can go?
+Which line of this block can go?
+
+```
+x = a + b
+x = c * d
+y = x + a
+```
 
 :::step{why="Rename first."}
 `x1 = a + b`, `x2 = c * d`, `y1 = x2 + a`
@@ -124,10 +143,22 @@ The first line. If y is needed afterwards and x is not, only x1 is useless.
 ::::
 
 ::::example{#ex-same-right view="row" level="gate" title="Equal right sides" adds="equal text in SSA means equal value" depth="quick"}
-The code is `a = b + c`, `b = a - d`, `c = b + c`, `d = a - d`. Which line repeats work?
+Which line of this block repeats work?
+
+```
+a = b + c
+b = a - d
+c = b + c
+d = a - d
+```
 
 :::step{why="In the source, lines 1 and 3 look the same, and so do 2 and 4."}
-`a1 = b0 + c0`, `b1 = a1 - d0`, `c1 = b1 + c0`, `d1 = a1 - d0`
+```
+a1 = b0 + c0
+b1 = a1 - d0
+c1 = b1 + c0
+d1 = a1 - d0
+```
 :::
 
 :::step{why="In SSA a name never changes its value, so equal text is equal value."}
@@ -136,6 +167,9 @@ Lines 1 and 3 differ now: b0 and b1. Lines 2 and 4 have the same right side.
 
 :::answer
 Line 4: it can be `d1 = b1`.
+:::
+
+:::machine{#fig-ex-same-right spec="cd-08-ex-same-right" depth="quick"}
 :::
 ::::
 
@@ -161,7 +195,13 @@ question asks for.
 variables that are read before they are written.
 
 ::::example{#ex-total level="medium" title="Total variables of a block" depth="quick"}
-How many names has the SSA form of `x = a - b`, `y = x * a`, `x = y + c`?
+How many names does the SSA form of this block have?
+
+```
+x = a - b
+y = x * a
+x = y + c
+```
 
 :::step{why="Every assignment makes one name."}
 x1, y1, x2: 3 names.
@@ -193,14 +233,14 @@ Do not build the tree. Count the operators of the expression.
 :::
 
 ::::example{#ex-operators view="row" level="easy" title="Constants need no name" adds="numbers are operands, not variables" depth="quick"}
-How many temporaries has the SSA code of `a + b * 2 - c / 4`?
+How many temporaries does the SSA code of `a + b * 2 - c / 4` need?
 
 :::step{why="Each operator makes one value, and no name may be used twice."}
 `*`, `+`, `/`, `-`: t1 to t4.
 :::
 
 :::answer
-4. The numbers 2 and 4 stand in the lines as they are.
+4 temporaries. The numbers 2 and 4 stand in the lines as they are.
 :::
 
 :::machine{#fig-ex-operators spec="cd-08-ex-operators" depth="quick"}
@@ -208,7 +248,14 @@ How many temporaries has the SSA code of `a + b * 2 - c / 4`?
 ::::
 
 ::::example{#ex-repeat-name view="row" level="medium" title="One input, many reads" adds="the number of reads does not matter" depth="quick"}
-How many names has the SSA form of `x = a * a`, `y = x + a`, `x = y * a`, `y = x + y`?
+How many names does the SSA form of this block have?
+
+```
+x = a * a
+y = x + a
+x = y * a
+y = x + y
+```
 
 :::step{why="Four lines."}
 x1, y1, x2, y2
@@ -227,7 +274,13 @@ a
 ::::
 
 ::::example{#ex-came-in view="row" level="medium" title="A variable that is read first" adds="a variable can stand in both groups" depth="quick"}
-How many names has the SSA form of `s = s + a`, `s = s * b`, `a = s - 1`?
+How many names does the SSA form of this block have?
+
+```
+s = s + a
+s = s * b
+a = s - 1
+```
 
 :::step{why="Three writes."}
 s1, s2, a1
@@ -238,7 +291,7 @@ s0, a0, b0
 :::
 
 :::answer
-6. s stands in both groups: its old value and its new ones are different names.
+6 names. s stands in both groups: its old value and its new ones are different names.
 :::
 
 :::machine{#fig-ex-came-in spec="cd-08-ex-came-in" depth="quick"}
@@ -258,6 +311,9 @@ How many temporaries do `a * b - c / d` and `x = a * b - c / d` need in SSA form
 
 :::answer
 3 for the expression and 2 for the statement. An expression alone has no variable for its result.
+:::
+
+:::machine{#fig-ex-named-result spec="cd-08-ex-named-result" depth="quick"}
 :::
 ::::
 
@@ -284,14 +340,27 @@ new line is put where the paths meet: `m3 = φ(m1, m2)`.
 stands at the start of the block.
 
 ::::example{#ex-abs level="medium" title="A value that may change" depth="quick"}
-Write `x = a - b; if (x < 0) x = b - a; y = x;` in SSA form.
+Write this code in SSA form.
+
+```
+x = a - b;
+if (x < 0) x = b - a;
+y = x;
+```
 
 :::step{why="Two writes of x, two names."}
-`x1 = a - b`, `if x1 >= 0 goto L`, `x2 = b - a`
+```
+x1 = a - b
+if x1 >= 0 goto L
+x2 = b - a
+```
 :::
 
 :::step{why="At L, x is x1 if the body was skipped, and x2 if it ran."}
-`L: x3 = φ(x1, x2)`, `y1 = x3`
+```
+L: x3 = φ(x1, x2)
+   y1 = x3
+```
 :::
 
 :::answer
@@ -308,7 +377,14 @@ For one variable, walk back from the meeting point along each incoming edge to t
 :::
 
 ::::example{#ex-phi-if view="row" level="easy" title="One variable changes, one does not" adds="only variables with two versions need φ" depth="quick"}
-The code is `x = 1; y = 2; if (a > b) x = x + 1; z = x + y;`. Which φ are needed?
+Which φ does this code need?
+
+```
+x = 1;
+y = 2;
+if (a > b) x = x + 1;
+z = x + y;
+```
 
 :::step{why="Walk back from z along both edges."}
 x: x2 along one, x1 along the other. y: y1 along both.
@@ -323,7 +399,14 @@ One: `x3 = φ(x2, x1)`. Then `z1 = x3 + y1`.
 ::::
 
 ::::example{#ex-phi-turns view="row" level="medium" title="φ in a loop" adds="one line, many values over time" depth="quick"}
-A loop counts: `i1 = 0`, then `i2 = φ(i1, i3)`, then `i3 = i2 + 1`, and back. What is i2 in the first and in the second turn?
+What is i2 in the first and in the second turn of this loop?
+
+```
+    i1 = 0
+L1: i2 = φ(i1, i3)
+    i3 = i2 + 1
+    goto L1
+```
 
 :::step{why="The first time the loop is entered from before."}
 φ takes i1: i2 = 0, and i3 = 1.
@@ -355,17 +438,33 @@ Delete the φ.
 :::answer
 One copy for each argument. If all three names get one register, even the copies vanish.
 :::
+
+:::machine{#fig-ex-phi-copy spec="cd-08-ex-phi-copy" depth="quick"}
+:::
 ::::
 
 ::::example{#ex-phi-loop view="row" level="gate" title="φ at the head of a loop" adds="the φ stands before the test" depth="quick"}
-The code is `i = 0; s = 0; while (i < n) { s = s + i; i = i + 1; } r = s;`. How many φ are needed, and where?
+How many φ does this code need, and where?
+
+```
+i = 0;  s = 0;
+while (i < n) {
+  s = s + i;
+  i = i + 1;
+}
+r = s;
+```
 
 :::step{why="The test block is entered from before the loop and from the end of the body."}
 i and s are written in both places. n has only one version.
 :::
 
 :::step{why="The test reads i, so the φ must come before it."}
-`s2 = φ(s1, s3)`, `i2 = φ(i1, i3)`, then `if i2 >= n goto L2`
+```
+L1: s2 = φ(s1, s3)
+    i2 = φ(i1, i3)
+    if i2 >= n goto L2
+```
 :::
 
 :::answer

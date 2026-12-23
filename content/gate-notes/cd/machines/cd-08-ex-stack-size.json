@@ -3,6 +3,7 @@
  "view": "code/evaluate",
  "title": "How high does the stack get?",
  "hint": "Watch the largest number of values that wait.",
+ "rest": "last",
  "data": {
   "tries": [
    "a b + c +",

@@ -3,6 +3,7 @@
  "view": "code/register",
  "title": "One register",
  "hint": "Three lines for each operator, two for the assignment.",
+ "rest": "last",
  "data": {
   "tries": [
    "x = a + (b + c)",

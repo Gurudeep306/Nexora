@@ -3,6 +3,7 @@
  "view": "code/statement",
  "title": "Write it, then run it",
  "hint": "Switch to Run it and watch the jumps.",
+ "rest": "last",
  "data": {
   "programs": [
    {

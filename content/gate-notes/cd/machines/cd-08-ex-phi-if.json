@@ -3,6 +3,7 @@
  "view": "code/phis",
  "title": "One φ after the if",
  "hint": "Only a variable that arrives in two versions needs φ.",
+ "rest": "last",
  "data": {
   "programs": [
    {

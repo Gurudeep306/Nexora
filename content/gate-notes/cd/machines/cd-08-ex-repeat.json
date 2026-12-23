@@ -3,6 +3,7 @@
  "view": "code/statement",
  "title": "Repeat runs before it asks",
  "hint": "The start values make the test true at once, and the body still runs.",
+ "rest": "last",
  "data": {
   "programs": [
    {
