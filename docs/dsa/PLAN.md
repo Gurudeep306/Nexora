@@ -216,7 +216,7 @@ lessons keep their old page id where the lesson still exists.
 | 4 | Arrays | planned (old version live) |
 | 5 | Strings | planned |
 | 6 | Math for DSA | planned (old version live) |
-| 7 | Recursion | planned |
+| 7 | Recursion | done: 10 lessons in format 2, 15 animations, 75 quiz questions, 35 problems with solutions in 5 languages |
 | 8 | Bit manipulation | planned |
 | 9 | Hashing | planned |
 | 10 | Prefix sums | planned |

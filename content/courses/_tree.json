@@ -630,7 +630,8 @@
       {
        "id": "recursion",
        "title": "Recursion",
-       "href": "/courses/dsa/recursion"
+       "href": "/courses/dsa/recursion",
+       "pages": 10
       },
       {
        "id": "bits",
