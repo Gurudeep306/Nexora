@@ -71,7 +71,7 @@ const checkpoint: Checkpoint = {
     {
       id: 'offer',
       title: 'The best offer',
-      task: 'There are two offers: 100 rupees off, or 10 percent off (whole rupees). Make each a function, and hand **both** to a function that gives back the smaller amount.',
+      task: 'There are two offers: 100 rupees off, or 10 percent off. The discount is in whole rupees, without the paise. Make each a function, and hand **both** to a function that gives back the smaller amount.',
       tests: [
         { input: HOME + '3\n', output: late[0] + 'To pay: 1671\n' },
         { input: SHOP + '0\n', output: late[1] + 'To pay: 260\n' },
@@ -81,6 +81,7 @@ const checkpoint: Checkpoint = {
       slips: [
         { id: 'dearer', out: under(late, ['To pay: 1756\n', 'To pay: 324\n', 'To pay: 1044\n']), say: 'That is the offer the power company would pick. Take the smaller amount.' },
         { id: 'both', out: under(late, ['To pay: 1581\n', 'To pay: 234\n', 'To pay: 940\n']), say: 'Both offers at once would be nice. Each has to start from the full amount.' },
+        { id: 'rounded', out: under(late, ['To pay: 1670\n', 'To pay: 260\n', 'To pay: 1029\n']), say: 'One rupee too little. Drop the paise from the discount first, and then take it off.' },
       ],
     },
   ],

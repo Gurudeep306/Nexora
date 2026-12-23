@@ -18,6 +18,7 @@ const slips: PackSlips = {
   offer: {
     dearer: swap(s.offer, ['Math.min(', 'Math.max(']),
     both: swap(s.offer, ['Math.min(first.applyAsInt(amount), second.applyAsInt(amount))', 'second.applyAsInt(first.applyAsInt(amount))']),
+    rounded: swap(s.offer, ['amount - amount / 10', 'amount * 90 / 100']),
   },
   tiles: {
     'short-side': swap(s.tiles, ['println(tile(w, h))', 'println(Math.min(w, h))']),

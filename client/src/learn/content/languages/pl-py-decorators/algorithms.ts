@@ -1,0 +1,177 @@
+import { trace } from '../../../engine/tracer'
+import type { Algorithm } from '../../../engine/types'
+import { rint } from '../../../algorithms/util'
+import { oneOf, typed, whole } from '../own'
+
+/*
+ * Decorators: a name that points to a wrapper, arguments that travel through it,
+ * the extra call with parameters, and two of them on one function.
+ */
+
+const word = (v: unknown) => typed(v, /^[a-z]{1,6}$/i, 'Type a word of 1 to 6 English letters.')
+
+/* ───────────── The name moves ───────────── */
+
+export const wrap: Algorithm = {
+  id: 'pl-py-dec-wrap',
+  title: 'The name moves to the wrapper',
+  blurb: '@loud replaces the function by a new one, and the new one remembers the old one.',
+  legend: { active: 'now', write: 'new' },
+  inputs: [{ name: 'w', label: 'hello gives', type: 'string', default: 'hi', hint: 'up to 6 letters' }],
+  random: () => ({ w: ['hi', 'namo', 'hey'][rint(0, 2)] }),
+  code: {},
+  run: (inp) => {
+    const w = word(inp.w)
+    return trace((t) => {
+      const S = t.calls('s')
+      S.push('main')
+      S.object('h', 'def hello', { gives: `'${w}'` }).far('h').ref('hello', 'h')
+      t.step('def', 'First, def makes the function as always. The name hello points to it.')
+      S.clear()
+      S.push('loud').ref('f', 'h').role('f', 'active')
+      t.step('call', '@loud then calls loud(hello). In there, the function is called f.')
+      S.clear()
+      S.object('w', 'def wrapper', { f: '·' }).aim('w', 'f', 'h')
+      S.clear()
+      S.givesRef('w')
+      t.step('make', 'loud makes a new function, wrapper, which remembers f, and gives it back.')
+      S.pop().clear()
+      S.ref('hello', 'w').role('hello', 'active')
+      t.step('name', 'The result gets the old name. Now hello points to wrapper.')
+      t.ask({ q: 'What runs first when you write hello()?', answer: 'wrapper', wrong: ['The old hello', 'loud'], why: 'The name points to wrapper now. loud was done long ago.' })
+      S.clear()
+      S.push('wrapper')
+      S.set('s', `'${w}'`).role('s', 'active')
+      t.step('inner', `hello() runs wrapper, and wrapper calls f, the old one: '${w}'.`)
+      S.clear()
+      S.gives(`'${w.toUpperCase()}!'`, 'done')
+      t.print(`${w.toUpperCase()}!`)
+      t.step('after', `wrapper makes ${w.toUpperCase()}! out of it. No call had to change.`)
+    })
+  },
+}
+
+/* ───────────── Arguments go through ───────────── */
+
+export const args: Algorithm = {
+  id: 'pl-py-dec-args',
+  title: 'Whatever comes in goes on',
+  blurb: '*args and **kwargs collect all arguments, and hand them on unchanged.',
+  legend: { active: 'travelling', done: 'arrived' },
+  inputs: [
+    { name: 'a', label: 'Price', type: 'number', default: '20', min: 0, max: 999 },
+    { name: 'n', label: 'Count', type: 'number', default: '3', min: 0, max: 99 },
+  ],
+  random: () => ({ a: String(rint(1, 20) * 5), n: String(rint(1, 9)) }),
+  code: {},
+  run: (inp) => {
+    const a = whole(inp.a, 0, 999)
+    const n = whole(inp.n, 0, 99)
+    return trace((t) => {
+      const S = t.calls('s')
+      t.step('start', 'The wrapper cannot know which arguments will come.')
+      S.push('wrapper', { args: `(${a},)`, kwargs: `{'n': ${n}}` })
+      S.role('args', 'active')
+      t.step('pack', `total(${a}, n=${n}): no name, into args. With a name, into kwargs.`)
+      S.clear()
+      t.print('total')
+      t.step('before', 'The wrapper does its own part: it prints the name.')
+      t.ask({ q: 'f(*args, **kwargs): what does total get?', answer: `${a} and n=${n}`, wrong: ['A tuple and a dict', `Only ${a}`], why: 'The stars unpack them again, exactly as they came.' })
+      S.push('total', { price: a, n })
+      S.role('price', 'done')
+      t.step('unpack', `The stars take both apart again. total gets ${a} and ${n}.`)
+      S.clear()
+      S.gives(a * n, 'done')
+      t.step('result', `total gives ${a} · ${n} = ${a * n}.`)
+      S.pop()
+      S.gives(a * n, 'done')
+      t.step('back', 'return hands it on. Forget it, and None comes out.')
+      S.clear()
+      t.print(String(a * n))
+      t.step('after', 'This pattern fits every function there is.')
+    })
+  },
+}
+
+/* ───────────── With parameters ───────────── */
+
+export const params: Algorithm = {
+  id: 'pl-py-dec-params',
+  title: 'One more floor',
+  blurb: '@repeat(3) is a call. It gives back the real decorator, which then gets the function.',
+  legend: { active: 'running now', done: 'finished', write: 'new' },
+  inputs: [{ name: 'k', label: 'Times', type: 'number', default: '3', min: 1, max: 4 }],
+  random: () => ({ k: String(rint(2, 4)) }),
+  code: {},
+  run: (inp) => {
+    const k = whole(inp.k, 1, 4)
+    return trace((t) => {
+      const G = t.grid('g', [[`n = ${k}`, ''], ['f = knock', ''], ['–', '']], { rowLabels: ['repeat', 'deco', 'wrapper'], colLabels: ['gets', 'gives'] })
+      G.role(0, 0, 'active')
+      t.step('one', `@repeat(${k}) is a normal call first. repeat gets the number, not the function.`)
+      G.clear()
+      G.set(0, 1, 'deco')
+      G.role(0, 1, 'write')
+      t.step('two', 'It gives back deco. That is the real decorator.')
+      G.clear()
+      G.role(1, 0, 'active')
+      t.ask({ q: 'What does deco give back?', answer: 'wrapper', wrong: ['knock', `${k}`], why: 'As every decorator: a new function that takes the place of the old one.' })
+      G.set(1, 1, 'wrapper')
+      t.step('three', 'deco gets the function knock, and gives back wrapper, which takes its name.')
+      for (let i = 0; i < k; i++) {
+        G.clear()
+        G.set(2, 1, `knock ${i + 1}×`)
+        G.role(2, 1, 'active')
+        t.print('knock')
+        t.step('run', i ? `Time ${i + 1} of ${k}.` : `knock() runs wrapper. It knows f and n, and calls f. Time 1 of ${k}.`)
+      }
+      G.clear()
+      t.step('after', 'Three functions inside each other: the setting, the function, the call.')
+    })
+  },
+}
+
+/* ───────────── Two on one ───────────── */
+
+export const stack: Algorithm = {
+  id: 'pl-py-dec-stack',
+  title: 'From the inside out',
+  blurb: 'The decorator closest to the function goes on first. The top one ends up outside.',
+  legend: { window: 'wrapped so far', write: 'put on now' },
+  inputs: [
+    { name: 'o', label: 'On top', type: 'string', default: 'bold', hint: 'bold or star' },
+    { name: 'u', label: 'Below it', type: 'string', default: 'star', hint: 'star or bold' },
+    { name: 'w', label: 'Word', type: 'string', default: 'tea', hint: 'up to 6 letters' },
+  ],
+  random: () => ({ ...[{ o: 'bold', u: 'star' }, { o: 'star', u: 'bold' }][rint(0, 1)], w: ['tea', 'bus', 'moon'][rint(0, 2)] }),
+  code: {},
+  run: (inp) => {
+    const top = oneOf(inp.o, ['bold', 'star'])
+    const low = oneOf(inp.u, ['bold', 'star'])
+    const w = word(inp.w)
+    const f: Record<string, (s: string[]) => string[]> = { bold: (s) => ['<b>', ...s, '</b>'], star: (s) => ['*', ...s, '*'] }
+    const one = f[low]([w])
+    const two = f[top](one)
+    return trace((t) => {
+      const A = t.array('a', [' ', ' ', w, ' ', ' '], { label: 'what word() gives', index: false })
+      t.step('start', `Without decorators, word() gives ${w}.`)
+      A.set(1, one[0])
+      A.set(3, one[2])
+      A.clear()
+      A.range([{ from: 1, to: 3, role: 'window', label: low }])
+      t.step('low', `First the lower one, @${low}, wraps the function: ${one.join('')}.`)
+      t.ask({ q: `Now @${top} on top. What comes out?`, answer: two.join(''), wrong: [f[low](f[top]([w])).join(''), f[top]([w]).join('')], why: 'The top one wraps what is already wrapped.' })
+      A.set(0, two[0])
+      A.set(4, two[4])
+      A.clear()
+      A.range([{ from: 0, to: 4, role: 'window', label: top }])
+      t.step('top', `Then @${top} goes around all of it.`)
+      A.clear()
+      A.range([])
+      t.print(two.join(''))
+      t.step('after', `The same as ${top}(${low}(word)). Read it from the inside.`)
+    })
+  },
+}
+
+export const algorithms: Algorithm[] = [wrap, args, params, stack]

@@ -6,10 +6,12 @@ const slips: PackSlips = {
   read: {
     stops: swap(s.read, ['not a number\\n";\n', 'not a number\\n";\n            break;\n']),
     'from-zero': swap(s.read, ['"Line " << i', '"Line " << i - 1']),
+    begins: swap(s.read, ['            if (used < text.size()) throw std::invalid_argument("letters left over");\n', '']),
   },
   check: {
     'zero-ok': swap(s.check, ['amount <= 0', 'amount < 0']),
     'one-reason': swap(s.check, ['"not above 0"', '"not a number"']),
+    begins: swap(s.check, ['    if (used < text.size()) throw std::invalid_argument("not a number");\n', '']),
   },
   save: {
     overwrites: swap(s.save, [String.raw`    {

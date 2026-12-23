@@ -26,6 +26,7 @@ const slips: PackSlips = {
   top: {
     smallest: swap(s.top, ['sold[a] > sold[b]', 'sold[a] < sold[b]']),
     all: swap(s.top, [' && i < 3', '']),
+    turned: swap(s.top, ['sold[a] > sold[b]; });\n', 'sold[a] < sold[b]; });\n    std::ranges::reverse(names);\n']),
   },
   seats: {
     apart: swap(s.seats, ['row.find(wanted) != std::string::npos', '(int)std::ranges::count(row, wanted[0]) >= k'], ['#include <iostream>\n', '#include <algorithm>\n#include <iostream>\n']),

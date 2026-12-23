@@ -6,10 +6,12 @@ const slips: PackSlips = {
   read: {
     stops: swap(s.read, ['if (Number.isNaN(amount)) console.log("Line " + i + ": not a number");\n  else good', 'if (Number.isNaN(amount)) {\n    console.log("Line " + i + ": not a number");\n    break;\n  }\n  good']),
     'from-zero': swap(s.read, ['"Line " + i', '"Line " + (i - 1)']),
+    begins: swap(s.read, ['const amount = Number(text)', 'const amount = parseInt(text)']),
   },
   check: {
     'zero-ok': swap(s.check, ['amount <= 0', 'amount < 0']),
     'one-reason': swap(s.check, ['"not above 0"', '"not a number"']),
+    begins: swap(s.check, ['const amount = Number(text)', 'const amount = parseInt(text)']),
   },
   save: {
     overwrites: swap(s.save, ['fs.appendFileSync', 'fs.writeFileSync']),
