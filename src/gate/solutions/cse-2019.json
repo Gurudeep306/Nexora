@@ -693,7 +693,8 @@
           "reason": "Bottom-up reductions trace the rightmost derivation in reverse. Correct."
         }
       ],
-      "verification": "The \"R\" in LR stands for rightmost derivation (in reverse)."
+      "verification": "The \"R\" in LR stands for rightmost derivation (in reverse).",
+      "shortcut": "Read the name: **L** for reading from the left, **R** for a rightmost derivation. The parser goes from the string back to S, so it finds that derivation in reverse: (D).\n\n- **Works when:** the name ends in LR: LR(0), SLR, LALR, CLR.\n- **Fails when:** the name ends in LL. Then the derivation is leftmost and runs forwards."
     },
     "cse-2019-cs-4": {
       "approach": "Concept tested: encoding a negative number in 16-bit 2's complement. Write $+28$ in 16 bits and negate it (invert and add 1, or copy up to the first 1 from the right and flip the rest).",
@@ -1519,7 +1520,8 @@
         "Adding $ to FOLLOW(B): $ is only in FOLLOW(S), and S always ends with a.",
         "Missing d by looking only at FOLLOW(A)."
       ],
-      "verification": "Possible strings: a, ba, da, bda — after B (b or ε) the next symbol is always d or a."
+      "verification": "Possible strings: a, ba, da, bda — after B (b or ε) the next symbol is always d or a.",
+      "shortcut": "After B stands D, and after `B D` always stands a. So the followers are what D starts with, and a: d and a. Their indices are 1 and 3, written in descending order: **31**.\n\n- **Works when:** a token closes every place where the variable stands.\n- **Fails when:** that token is missing. With `S → A` as the first rule, `$` takes the place of a, and the answer is 10."
     },
     "cse-2019-cs-20": {
       "approach": "The worst position for the pivot is an extreme of the array (partition of size 0 and n−1), which happens exactly when the smallest or largest element is chosen.",
@@ -2533,6 +2535,7 @@
           "reason": "Assigns into $T$ and uses $T$ in a production where $T$ does not occur."
         }
       ],
+      "shortcut": "The type starts at T. In `D → T L` it can go only to L: $X_1=L$, $X_2=T$. In `L → L1 , id` no T exists, so B, C and D fall: A.\n\n- **Works when:** a blank may hold only a symbol of its own rule.\n- **Fails when:** the type stands behind the names, `D → L T`. Then T comes too late for L.",
       "verification": "Each rule only references symbols in its own production and every inherited value comes from the parent or a left sibling (L-attributed)."
     },
     "cse-2019-cs-37": {
@@ -2901,10 +2904,11 @@
         "number": 5,
         "matchesKey": true
       },
+      "verification": "Every non-terminal after a dot (L, S) has all its productions included; no duplicates.",
+      "shortcut": "Count, do not write. One item moves over ⟨. Behind its dot stands L with 2 rules, and L brings S with 2 rules. 1 + 2 + 2 = **5**.\n\n- **Works when:** LR(0) items are asked, and each variable is counted once.\n- **Fails when:** LR(1) items are asked. The same goto then has 9 items, because the rules of L and S come with several lookaheads.",
       "pitfalls": [
         "Stopping after the $L$-items and forgetting to close over $S$."
-      ],
-      "verification": "Every non-terminal after a dot (L, S) has all its productions included; no duplicates."
+      ]
     },
     "cse-2019-cs-44": {
       "approach": "Product of eigenvalues = determinant. $R$ is a Vandermonde matrix in $2, 3, 4, 5$, so $\\det R = \\prod_{i<j}(x_j - x_i)$.",

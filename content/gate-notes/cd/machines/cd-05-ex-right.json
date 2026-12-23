@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/parse",
+  "title": "Right recursion waits for the end",
+  "data": {"rules": ["L → n , L | n"], "tries": ["n , n , n"]}
+}

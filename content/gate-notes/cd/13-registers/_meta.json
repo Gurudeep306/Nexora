@@ -1,0 +1,4 @@
+{
+  "title": "Registers and code generation",
+  "summary": "The fewest registers for an expression and for a block of code, and what to do when there are too few."
+}

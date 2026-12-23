@@ -1,0 +1,21 @@
+{
+ "kind": "compiler",
+ "view": "blocks/paths",
+ "title": "An else, then no else",
+ "data": {
+  "tries": [
+   {
+    "name": "In a row",
+    "lines": [
+     "if a < b goto 4",
+     "x = 1",
+     "goto 5",
+     "x = 2",
+     "if c < d goto 7",
+     "y = 1",
+     "print y"
+    ]
+   }
+  ]
+ }
+}

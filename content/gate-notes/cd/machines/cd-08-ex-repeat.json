@@ -1,0 +1,25 @@
+{
+ "kind": "compiler",
+ "view": "code/statement",
+ "title": "Repeat runs before it asks",
+ "hint": "The start values make the test true at once, and the body still runs.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "repeat",
+    "lines": [
+     "repeat x = x + 1; until (x > 2);"
+    ]
+   },
+   {
+    "name": "while",
+    "lines": [
+     "while (x <= 2) x = x + 1;"
+    ]
+   }
+  ],
+  "values": "x=7",
+  "mode": "run"
+ }
+}

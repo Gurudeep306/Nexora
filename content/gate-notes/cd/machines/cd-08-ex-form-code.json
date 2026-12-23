@@ -1,0 +1,13 @@
+{
+ "kind": "compiler",
+ "view": "code/forms",
+ "title": "Three-address code gives the program back",
+ "hint": "Put each right side in the place of its temporary.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "(a - b) / (a + c)"
+  ],
+  "form": "code"
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "lr/table",
+  "title": "ε is reduced without reading",
+  "hint": "Rule 2 is S → ε. It pops nothing.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Matched pairs",
+        "rules": [
+          "S → aSb | ε"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "compiler",
+  "view": "repair/first-graph",
+  "title": "Who can stand first?",
+  "hint": "Write your own grammar. A way back to a node is left recursion.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Through another",
+        "rules": [
+          "S → A a | b",
+          "A → B c | d",
+          "B → S e | f"
+        ]
+      },
+      {
+        "name": "Direct",
+        "rules": [
+          "E → E - T | T",
+          "T → id"
+        ]
+      },
+      {
+        "name": "Hidden by ε",
+        "rules": [
+          "S → A S b | c",
+          "A → a | ε"
+        ]
+      },
+      {
+        "name": "Free",
+        "rules": [
+          "S → a S | A b",
+          "A → c A | d"
+        ]
+      }
+    ]
+  }
+}

@@ -1928,7 +1928,7 @@
           "reason": "Both are the stated purpose of backpatching."
         }
       ],
-      "shortcut": "Backpatching = \"one-pass code generation for Boolean expressions and flow of control\" — the dragon book's own definition.",
+      "shortcut": "Backpatching has three lists: true, false and next. The first two belong to Boolean expressions, the third to statements. So both uses are meant: (C).\n\n- **Works when:** the question asks what backpatching **can** be used for.\n- **Fails when:** it says that backpatching **needs** two passes, or that jumps back must be patched. The start of a loop is already known.",
       "pitfalls": [
         "Thinking backpatching applies only to jumps in Boolean expressions; statement lists (`nextlist`) use the same idea."
       ],
@@ -2109,7 +2109,7 @@
           "reason": "Rule 1 is not S-attributed: $B.i$ and $A.i$ are inherited."
         }
       ],
-      "shortcut": "Child attribute on the left of \"=\" ⇒ not S. If that child reads a sibling to its **right** ⇒ not L either.",
+      "shortcut": "Read the name before each `=`. Rule 1: child A takes from B, which comes later: neither. Rule 2: child D takes from C, which comes before: L, not S. Rule 3: only the parent: both. So C.\n\n- **Works when:** all assignments of a rule are tested; one bad one is enough.\n- **Fails when:** a child takes the parent's synthesized attribute. No later child is in sight, and it is still not L.",
       "pitfalls": [
         "Calling an attribute synthesized just because it has the same name `i` everywhere; what matters is whether it is defined at the head or at a child.",
         "Forgetting that S-attributed ⊂ L-attributed, so Rule 3 is both."
@@ -3967,7 +3967,7 @@
           "reason": "SLR(1) fails: with FOLLOW$(A)=\\{a,c\\}$, state $\\{S\\to d\\cdot c, A\\to d\\cdot\\}$ conflicts on $c$ (and $\\{S\\to bd\\cdot a, A\\to d\\cdot\\}$ on $a$)."
         }
       ],
-      "shortcut": "This is the textbook \"LALR but not SLR\" pattern: the same reduction $A\\to d$ is followed by $a$ in one context and $c$ in the other, and each context also has a shift on the *other* symbol. FOLLOW mixes the two contexts; LR(1) keeps them apart, and the cores differ so LALR does too.",
+      "shortcut": "Open only the states with `A → d•`. After `d`: shift `c`, and here `a` follows A. After `bd`: shift `a`, and here `c` follows A. FOLLOW(A) = `{a, c}` clashes in both, the real lookaheads in neither. The items differ, so nothing merges: LALR(1), not SLR(1), option C.\n\n- **Works when:** you check every state that holds the finished item.\n- **Fails when:** two such states have the same items. Then unite their lookaheads before you say LALR(1).",
       "pitfalls": [
         "Assuming any grammar that is not SLR(1) must fail LALR(1) too.",
         "Thinking LALR merging always introduces conflicts — it only merges states with identical cores.",
@@ -5202,7 +5202,7 @@
           "reason": "Two parse trees: `if b then if b then a else a` for G1, `if b then if b then c else if b then c else c` for G2."
         }
       ],
-      "shortcut": "Both grammars have two $S$-alternatives that can begin with `if`, so neither is LL(1) — that settles (A), (B), (C). For (D), remember that the correct matched/unmatched grammar needs the then-part *and* the else-part of a matched statement to be matched; G2 allows an unmatched else-part.",
+      "shortcut": "Both grammars have two choices of S that can start with `if`. So neither is LL(1): C is true, A and B false. For D, look at the part before `else`: G2 lets an unmatched `if` stand after `else`, so the next `else` can belong to either. **C and D**.\n\n- **Works when:** two choices share a first token: that settles LL(1).\n- **Fails when:** you use it for D as well. A common start says nothing about ambiguity: `S → a b | a c` is unambiguous.",
       "pitfalls": [
         "Assuming G2 is the textbook unambiguous dangling-else fix — the else-branch of $M$ is $S$, not $M$.",
         "Thinking left factoring G1 makes it unambiguous — it remains ambiguous."

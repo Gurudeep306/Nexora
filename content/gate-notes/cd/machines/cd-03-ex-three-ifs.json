@@ -1,0 +1,10 @@
+{
+  "kind": "compiler",
+  "view": "repair/else",
+  "title": "One else, three homes",
+  "data": {
+    "tries": [
+      "if if if x else x"
+    ]
+  }
+}

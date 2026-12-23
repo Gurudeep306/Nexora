@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/two",
+ "title": "OUT(S2) does not belong there",
+ "data": {
+  "eq": "C",
+  "programs": [
+   {
+    "name": "Example",
+    "lines": ["a = 1", "b = a", "live: b"]
+   }
+  ]
+ }
+}

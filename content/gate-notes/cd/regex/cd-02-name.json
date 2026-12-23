@@ -1,0 +1,11 @@
+{
+  "title": "From the pattern to an NFA",
+  "hint": "L is any letter, D any digit. Each operator of the pattern adds its own ε-arrows.",
+  "kind": "thompson",
+  "expr": "L(L+D)*",
+  "tries": [
+    "LDL",
+    "L",
+    "DL"
+  ]
+}

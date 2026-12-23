@@ -1,0 +1,793 @@
+[
+ {
+  "id": "nx-cd-01-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "P: three-address code. Q: token stream. R: machine code. S: parse tree. T: character stream.\n\nIn which order does a program take these forms on its way through a compiler?",
+  "options": [
+   {
+    "l": "A",
+    "t": "T, S, Q, P, R"
+   },
+   {
+    "l": "B",
+    "t": "T, Q, S, P, R"
+   },
+   {
+    "l": "C",
+    "t": "T, Q, P, S, R"
+   },
+   {
+    "l": "D",
+    "t": "T, Q, S, R, P"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The compiler begins with characters (T). The scanner makes tokens of them (Q).",
+   "The parser makes a tree of the tokens (S). From the checked tree comes three-address code (P).",
+   "Machine code (R) is the last form: T, Q, S, P, R."
+  ],
+  "concept": "Each phase reads the form that the phase before it wrote.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The parser reads tokens, so the tree cannot come before them."
+   },
+   {
+    "answer": "C",
+    "why": "Three-address code is made from the tree, not the tree from it."
+   },
+   {
+    "answer": "D",
+    "why": "Machine code is made from the intermediate code, so it is last."
+   }
+  ],
+  "blocks": [
+   "trick-forms",
+   "fig-phases"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these statements are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The parser never sees comments."
+   },
+   {
+    "l": "B",
+    "t": "Types are checked before the parser runs."
+   },
+   {
+    "l": "C",
+    "t": "Constant folding can be done on intermediate code."
+   },
+   {
+    "l": "D",
+    "t": "The parser decides which value goes into which register."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The scanner removes blanks and comments, so the parser never sees them: (A) is true.",
+   "A type rule speaks about an operator and its operands. Only the tree shows which operands belong to it, so types are checked after parsing: (B) is false.",
+   "Constant folding works on known values and needs no machine, so it can be done on intermediate code: (C) is true. Registers are chosen by the code generator, not by the parser: (D) is false."
+  ],
+  "concept": "Know what each phase reads and what it writes.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "(B) is false: without a tree the compiler does not know what the operands of an operator are."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "(C) is true too: 2 * 3 can be worked out in the intermediate code."
+   }
+  ],
+  "blocks": [
+   "trap-type-order",
+   "ex-comment",
+   "ex-forms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match each job with what it uses.\n\n| Job | | Uses | |\n|---|---|---|---|\n| P. Recognise numbers | | 1. Stack of open rules | |\n| Q. Recognise nested blocks | | 2. Interference graph | |\n| R. Choose registers | | 3. Table with states and characters | |\n| S. Return from a call | | 4. Activation record | |",
+  "options": [
+   {
+    "l": "A",
+    "t": "P–1, Q–3, R–2, S–4"
+   },
+   {
+    "l": "B",
+    "t": "P–3, Q–1, R–4, S–2"
+   },
+   {
+    "l": "C",
+    "t": "P–1, Q–3, R–4, S–2"
+   },
+   {
+    "l": "D",
+    "t": "P–3, Q–1, R–2, S–4"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Numbers are tokens. A DFA recognises them, and a DFA is a table with states and characters: P–3.",
+   "Nested blocks are the work of the parser and its stack: Q–1. Registers are chosen by colouring a graph: R–2.",
+   "The way back from a call is kept in its activation record: S–4."
+  ],
+  "concept": "The weakest machine that can do the job.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A finite automaton cannot count nested blocks, so Q does not go with 3."
+   },
+   {
+    "answer": "B",
+    "why": "The activation record belongs to a running call, not to the choice of registers."
+   },
+   {
+    "answer": "C",
+    "why": "The open rules of a grammar are on the parser's stack. A number needs no stack."
+   }
+  ],
+  "blocks": [
+   "fig-inside",
+   "ex-inside",
+   "ex-colours"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which pairs of tool and input are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Lex: regular expressions"
+   },
+   {
+    "l": "B",
+    "t": "Yacc: an LALR(1) grammar"
+   },
+   {
+    "l": "C",
+    "t": "A recursive-descent parser with one token of lookahead: a left recursive grammar"
+   },
+   {
+    "l": "D",
+    "t": "A context-free grammar can also describe the tokens"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Lex takes regular expressions and writes a scanner. Yacc takes an LALR(1) grammar and writes a parser: (A) and (B) are correct.",
+   "Every regular language is also context-free. So Yacc could describe tokens too, though it would be slower: (D) is correct.",
+   "A recursive-descent parser that looks at one token needs an LL(1) grammar. A left recursive grammar never is one, and the parser would call itself forever: (C) is wrong."
+  ],
+  "concept": "Tools are named after the grammars they take.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "With left recursion, the function for E calls E at once, before it reads a token."
+   },
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "(D) is true too: a context-free grammar can describe every regular token."
+   }
+  ],
+  "blocks": [
+   "ex-tools",
+   "fig-ex-tools"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A company has compilers for 6 languages on 5 machines, all built with one common intermediate code. It adds 2 languages and 1 machine. How many whole compilers would it have to write for this change if there were no intermediate code, minus the number of parts (front ends and back ends) it must write now?",
+  "answer": 15,
+  "solution": [
+   "Now: 2 new front ends and 1 new back end, 3 parts.",
+   "Without intermediate code: $8 \\cdot 6 = 48$ pairs after the change, and $6 \\cdot 5 = 30$ exist, so 18 new compilers.",
+   "$18 - 3 = 15$"
+  ],
+  "concept": "Count what is new, not the total.",
+  "common_wrong": [
+   {
+    "answer": 45,
+    "why": "This is 48 minus 3. The 30 old compilers exist already."
+   },
+   {
+    "answer": 34,
+    "why": "This compares all pairs, 48, with all parts, 14. The question is about the change only."
+   }
+  ],
+  "blocks": [
+   "ex-extend",
+   "fig-bridge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these parts of a C compiler can be kept when the target machine changes?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The parser"
+   },
+   {
+    "l": "B",
+    "t": "The type checker"
+   },
+   {
+    "l": "C",
+    "t": "The instruction selection"
+   },
+   {
+    "l": "D",
+    "t": "Constant folding on the intermediate code"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The grammar of C and its type rules do not depend on a machine: (A) and (B) stay.",
+   "The choice of instructions is the work of the back end, so (C) is written again.",
+   "An optimization on intermediate code knows no machine: (D) stays."
+  ],
+  "concept": "Front end: source language. Back end: target machine.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "Optimization on the intermediate code stays too. That is one reason to have such a code."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "The instructions of the new machine are different, so (C) cannot stay."
+   }
+  ],
+  "blocks": [
+   "trick-two-words",
+   "ex-new-machine"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-01-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`int a[10]; a = 5` is followed by the end of the file. Which phase reports the **first** error?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Lexical analyzer"
+   },
+   {
+    "l": "B",
+    "t": "Syntax analyzer"
+   },
+   {
+    "l": "C",
+    "t": "Semantic analyzer"
+   },
+   {
+    "l": "D",
+    "t": "Linker"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "All pieces are tokens, so the scanner is content.",
+   "The statement `a = 5` needs a semicolon, and the file ends: the parser reports it.",
+   "That an array cannot be assigned to is a type error. It would come only after the parser has finished."
+  ],
+  "concept": "The first phase that refuses the line reports the error.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The type error is there too, but a textbook compiler checks types only after parsing."
+   },
+   {
+    "answer": "A",
+    "why": "int, a, [, 10, ], ;, a, = and 5 are all good tokens."
+   }
+  ],
+  "blocks": [
+   "fig-fault",
+   "ex-fault"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-01-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these lines cause a **semantic** error in C?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`char *s = \"ab;`"
+   },
+   {
+    "l": "B",
+    "t": "`int x; int x;`"
+   },
+   {
+    "l": "C",
+    "t": "`int x, y, z; z = x y;`"
+   },
+   {
+    "l": "D",
+    "t": "`int x; x = \"ab\";`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) An open quote stops the scanner: a lexical error.",
+   "(B) Two declarations of x in one block are well formed, and the symbol table shows the clash: semantic.",
+   "(C) `x y` is no form the grammar allows inside an expression: a syntax error.",
+   "(D) A string is stored in an int: well formed, wrong types: semantic."
+  ],
+  "concept": "Put id for every name. If the line is then well formed, the error is semantic.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "In (C) two names stand side by side behind =. The parser needs an operator between them."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "(B) is semantic too: the grammar cannot see that x was there before."
+   }
+  ],
+  "blocks": [
+   "trick-replace",
+   "ex-names",
+   "ex-quotes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-02-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about the symbol table are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The scanner enters the type of each name."
+   },
+   {
+    "l": "B",
+    "t": "The code generator reads it."
+   },
+   {
+    "l": "C",
+    "t": "It can be a hash table."
+   },
+   {
+    "l": "D",
+    "t": "It holds the current value of each variable."
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The scanner makes a row, but it does not know the type. The declaration fills it in later: (A) is false.",
+   "The code generator reads the offsets: (B) is true. A hash table is the usual choice: (C) is true.",
+   "The value of a variable exists only while the program runs: (D) is false."
+  ],
+  "concept": "The table holds what the compiler knows about a name, never its value.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "When the scanner meets the letters of a name, it knows nothing about a type."
+   },
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Values are in the memory of the running program."
+   }
+  ],
+  "blocks": [
+   "trick-only",
+   "fig-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`char` has 1 byte, `int` 4 and `double` 8. Each variable starts at a multiple of its size, and the variables are placed in the order of declaration from offset 0. What is the offset of `d`?\n\n```c\nint a;\ndouble b;\nchar c;\nint d;\n```",
+  "answer": 20,
+  "solution": [
+   "a is at 0 and ends before byte 4. b needs a multiple of 8: offset 8, and it ends before byte 16.",
+   "c is at 16 and ends before byte 17.",
+   "d needs a multiple of 4: the next one is 20."
+  ],
+  "concept": "Go to the next multiple of the size, then place the variable.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "This is 4 + 8 + 1, without any alignment."
+   },
+   {
+    "answer": 17,
+    "why": "17 is no multiple of 4."
+   },
+   {
+    "answer": 16,
+    "why": "This is the offset of c."
+   }
+  ],
+  "blocks": [
+   "ex-offsets",
+   "fig-ex-offsets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A symbol table is a plain list of 15 names. Each name is searched equally often, always from the first entry on. How many entries are looked at on average?",
+  "answer": 8,
+  "solution": [
+   "The name at place $k$ needs $k$ looks.",
+   "The average is $\\frac{1 + 2 + \\dots + 15}{15} = \\frac{15 + 1}{2} = 8$."
+  ],
+  "concept": "The average of 1 to n is (n + 1) / 2.",
+  "common_wrong": [
+   {
+    "answer": 7.5,
+    "why": "This is 15/2. The first entry needs 1 look, not 0."
+   },
+   {
+    "answer": 4,
+    "why": "This fits a balanced search tree, where 15 names have at most 4 levels."
+   }
+  ],
+  "blocks": [
+   "ex-store",
+   "fig-ex-store"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which declaration does `x` in line 8 mean?\n\n```c\n1  int x;\n2  {\n3    int x;\n4    {\n5      int x;\n6    }\n7    {\n8      x = 1;\n9    }\n10 }\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Line 1"
+   },
+   {
+    "l": "B",
+    "t": "Line 3"
+   },
+   {
+    "l": "C",
+    "t": "Line 5"
+   },
+   {
+    "l": "D",
+    "t": "None, x is not declared there"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Line 6 closes the block of line 5. Cross it out.",
+   "Open at line 8 are the blocks that began in lines 7 and 2, and the outermost one.",
+   "The block of line 7 has no x. The block of line 2 has one, in line 3."
+  ],
+  "concept": "Cross out the closed blocks, then search outwards.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That block was closed in line 6, though it is the declaration nearest in the text."
+   },
+   {
+    "answer": "A",
+    "why": "The search stops at the first hit, and line 3 comes before line 1 on the way out."
+   }
+  ],
+  "blocks": [
+   "trick-cross-out",
+   "fig-scopes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What does this C program print?\n\n```c\nint main() {\n  int a = 1, b = 2;\n  {\n    int b = 5;\n    a = a + b;\n    {\n      int a = 10;\n      b = b + a;\n    }\n    a = a + b;\n  }\n  printf(\"%d\", a + b);\n}\n```",
+  "answer": 23,
+  "solution": [
+   "The middle block has its own b = 5. The outer a becomes 1 + 5 = 6.",
+   "The innermost block has its own a = 10. The middle b becomes 5 + 10 = 15.",
+   "Back in the middle block, a means the outer one again: 6 + 15 = 21.",
+   "Outside, b is the outer b = 2: 21 + 2 = 23."
+  ],
+  "concept": "Write the table of each block beside the program.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "This takes the middle b = 15 in the last line. Its block is closed there."
+   },
+   {
+    "answer": 19,
+    "why": "This uses the outer a = 6 in the innermost block, which has an a of its own."
+   }
+  ],
+  "blocks": [
+   "trick-cross-out",
+   "ex-hide",
+   "ex-scopes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "When is each of these settled for a C program that is linked statically?\n\nP: the address of a function defined in another file, relative to the start of the program. Q: the type of a variable. R: the size of an array made by `malloc(n)`.",
+  "options": [
+   {
+    "l": "A",
+    "t": "P compile, Q compile, R run time"
+   },
+   {
+    "l": "B",
+    "t": "P link, Q compile, R link time"
+   },
+   {
+    "l": "C",
+    "t": "P link, Q compile, R run time"
+   },
+   {
+    "l": "D",
+    "t": "P load, Q link, R run time"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Q: the compiler reads the declaration, so the type is known at compile time.",
+   "P: only the linker sees both files.",
+   "R: the value of n exists only while the program runs."
+  ],
+  "concept": "Ask which stage is the first one to know it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The compiler translates one file and cannot see the other one."
+   },
+   {
+    "answer": "B",
+    "why": "The linker does not know the value of n."
+   },
+   {
+    "answer": "D",
+    "why": "The loader only adds the start address. The place relative to the start is fixed by the linker."
+   }
+  ],
+  "blocks": [
+   "trick-who-knows",
+   "fig-linking"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The files A, B and C have 120, 80 and 200 bytes and are linked in the order B, C, A. A function f begins at byte 30 of A. The program is loaded at address 1000. What is the address of f?",
+  "answer": 1310,
+  "solution": [
+   "Before A lie B and C: $80 + 200 = 280$ bytes.",
+   "f is 30 bytes into A: $280 + 30 = 310$.",
+   "The loader adds 1000: 1310."
+  ],
+  "concept": "Load address + lengths before + place inside.",
+  "common_wrong": [
+   {
+    "answer": 1030,
+    "why": "This forgets the files that lie before A."
+   },
+   {
+    "answer": 1230,
+    "why": "This uses the order A, B, C and places f behind A and B."
+   },
+   {
+    "answer": 310,
+    "why": "This is the address before loading."
+   }
+  ],
+  "blocks": [
+   "ex-address",
+   "ex-three-files"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`a.c` calls a function `f` that it declares correctly. Which statements are TRUE?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`a.c` can be compiled when `f` is defined in no file."
+   },
+   {
+    "l": "B",
+    "t": "The compiler needs the file that defines `f`."
+   },
+   {
+    "l": "C",
+    "t": "If two files define `f`, the compiler reports it."
+   },
+   {
+    "l": "D",
+    "t": "If no file defines `f`, the linker reports it."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "The compiler believes the declaration and leaves a hole: (A) is true, (B) is false.",
+   "If two files define f, each compiles on its own. The linker finds the clash: (C) is false.",
+   "If no file defines f, the hole stays open and the linker complains: (D) is true."
+  ],
+  "concept": "The compiler sees one file, the linker sees all.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "For an object file no definition is needed. The declaration is enough."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Two definitions in two files are found by the linker, not by the compiler."
+   }
+  ],
+  "blocks": [
+   "ex-missing-file",
+   "ex-twice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A linked program is loaded at address 400. How many of its six words must the loader change?\n\n```\n0: LOAD #7\n1: CALL 4\n2: JUMP 0\n3: HALT\n4: ADD #1\n5: RET\n```\n\n`#7` is the constant 7. `CALL` and `JUMP` hold addresses inside the program.",
+  "answer": 2,
+  "solution": [
+   "Only addresses inside the program move with it: those of `CALL` and `JUMP`.",
+   "`#7` and `#1` are constants, and `HALT` and `RET` hold no address.",
+   "2 words: `CALL 404` and `JUMP 400`."
+  ],
+  "concept": "Relocation changes addresses, never constants.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The constants 7 and 1 have the same value wherever the program lies."
+   },
+   {
+    "answer": 6,
+    "why": "Every word gets a new place, but only two get a new content."
+   }
+  ],
+  "blocks": [
+   "ex-address",
+   "fig-linking",
+   "trick-two-jobs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-01-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A two-pass assembler gives each instruction one word and starts at address 50. How many labels are used before their address is known in the first pass, and what is the address of `out`? Give the **sum** of both numbers.\n\n```\n      LOAD n\ntop:  JZ out\n      DEC\n      JMP top\nout:  HALT\nn:    DATA\n```",
+  "answer": 56,
+  "solution": [
+   "The addresses are 50 to 55, one line each. `out` is the fifth line: 54.",
+   "`n` is used in line 1 and `out` in line 2, both before their lines. `top` is known when `JMP top` is read. That makes 2.",
+   "$2 + 54 = 56$"
+  ],
+  "concept": "The location counter grows by one word for each instruction.",
+  "common_wrong": [
+   {
+    "answer": 57,
+    "why": "This counts top too, but its line stands before the jump."
+   },
+   {
+    "answer": 54,
+    "why": "This is only the address of out."
+   }
+  ],
+  "blocks": [
+   "ex-two-pass",
+   "fig-ex-two-pass"
+  ],
+  "source": "nexora"
+ }
+]

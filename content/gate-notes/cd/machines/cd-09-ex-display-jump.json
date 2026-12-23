@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "runtime/display",
+  "title": "A call that goes out one level",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "void main() {",
+          "  int x = 1;",
+          "  void s() {",
+          "    print(x);",
+          "  }",
+          "  void p() {",
+          "    void q() {",
+          "      s();",
+          "    }",
+          "    q();",
+          "  }",
+          "  p();",
+          "}"
+        ]
+      }
+    ]
+  }
+}

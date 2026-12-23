@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "registers/move",
+  "title": "A move that costs a register",
+  "data": {
+    "programs": [
+      {
+        "name": "Code",
+        "lines": [
+          "a = 1",
+          "b = 2",
+          "c = a + b",
+          "d = 3",
+          "return c + d"
+        ]
+      }
+    ],
+    "moves": [
+      "3 to 4"
+    ],
+    "k": 2
+  }
+}

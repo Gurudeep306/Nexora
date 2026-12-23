@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/ask",
+  "title": "The token comes from the third symbol",
+  "rest": "last",
+  "data": {
+    "rules": [
+      "S → A B c | d",
+      "A → a | ε",
+      "B → b | ε"
+    ],
+    "cells": [
+      "S c",
+      "S d"
+    ]
+  }
+}

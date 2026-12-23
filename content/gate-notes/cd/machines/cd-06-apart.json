@@ -1,0 +1,51 @@
+{
+  "kind": "compiler",
+  "view": "lr/ladder",
+  "title": "Where does LL(1) stand?",
+  "hint": "Each row is one grammar.",
+  "data": {
+    "methods": [
+      "ll1",
+      "slr",
+      "lalr",
+      "lr1"
+    ],
+    "grammars": [
+      {
+        "name": "1",
+        "rules": [
+          "S → aS | b"
+        ],
+        "why": "Right recursion with two different starts: everyone takes it."
+      },
+      {
+        "name": "2",
+        "rules": [
+          "S → Sa | b"
+        ],
+        "why": "Left recursion stops LL(1), never an LR method."
+      },
+      {
+        "name": "3",
+        "rules": [
+          "S → AaAb | BbBa",
+          "A → ε",
+          "B → ε"
+        ],
+        "why": "LL(1) looks at the first token. FOLLOW(A) and FOLLOW(B) are equal, so SLR fails."
+      },
+      {
+        "name": "4",
+        "rules": [
+          "S → (X | E] | F)",
+          "X → E) | F]",
+          "E → A",
+          "F → A",
+          "A → ε"
+        ],
+        "why": "LL(1), and still merging breaks it."
+      }
+    ],
+    "last": "Every row with a tick under LL(1) has one under CLR. No such promise holds for SLR or LALR."
+  }
+}

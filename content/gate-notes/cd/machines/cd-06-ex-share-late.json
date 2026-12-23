@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "lr/moves",
+  "title": "Who sees the error first?",
+  "hint": "rN is a reduce, sN a shift.",
+  "data": {
+    "rules": [
+      "S → CC",
+      "C → cC | d"
+    ],
+    "methods": [
+      "lr1",
+      "lalr"
+    ],
+    "tries": [
+      "d",
+      "c d",
+      "d d",
+      "d c d"
+    ]
+  }
+}
