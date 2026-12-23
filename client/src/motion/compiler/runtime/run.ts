@@ -125,13 +125,13 @@ export function run(p: Program, o: Options = {}, on: (e: Event, stack: Frame[]) 
   const top = () => stack[stack.length - 1]
 
   /** The slot a name stands for, and the records that were searched on the way. */
-  function find(name: string, env: Env, skip?: Slot): { slot: Slot; frame: Frame; path: Frame[] } {
+  function find(name: string, env: Env): { slot: Slot; frame: Frame; path: Frame[] } {
     const path: Frame[] = []
     const look = (f: Frame, blocks: Names[]) => {
       path.push(f)
       for (const b of [...blocks].reverse()) {
         const s = b.get(name)
-        if (s && s !== skip && !s.thunk?.busy) return s
+        if (s && !s.thunk?.busy) return s
       }
       return undefined
     }
@@ -160,9 +160,17 @@ export function run(p: Program, o: Options = {}, on: (e: Event, stack: Frame[]) 
     if (typeof v !== 'number') throw new Error(`Line ${line}: ${isAddress(v) ? 'an address' : v.fn.name} is not a number.`)
     return v
   }
+  const small = (v: number) => {
+    if (Math.abs(v) >= 1e9) throw new Error(`Line ${line}: the number grows too large to draw.`)
+    return v
+  }
   /** The cell an expression names, or null when it is only a value (a + b). */
   function place(e: Expr, env: Env): { cell: Cell; slot: Slot; frame: Frame; path: Frame[] } | null {
-    if (e.k !== 'name' && e.k !== 'at') return null
+    if (e.k === 'at') {
+      const got = array(e.name, env)
+      return { ...got, cell: item(got.slot, num(evaluate(e.index, env))) }
+    }
+    if (e.k !== 'name') return null
     const got = find(e.name, env)
     const { slot } = got
     if (slot.thunk) {
@@ -171,16 +179,22 @@ export function run(p: Program, o: Options = {}, on: (e: Event, stack: Frame[]) 
       t.busy = true
       const inner = place(t.expr, scoping === 'static' ? t.env : env)
       t.busy = false
-      if (!inner || e.k === 'name') return inner
-      const i = num(evaluate(e.index, env))
-      return inner.slot.cells ? { ...inner, cell: item(inner.slot, i) } : null
+      return inner
     }
-    if (e.k === 'at') {
-      if (!slot.cells) throw new Error(`Line ${line}: ${e.name} is not an array.`)
-      return { ...got, cell: item(slot, num(evaluate(e.index, env))) }
+    return slot.cells ? null : { ...got, cell: slot.cell! }
+  }
+  /** The array a name stands for, also through a parameter by name. */
+  function array(name: string, env: Env): { slot: Slot; frame: Frame; path: Frame[] } {
+    const got = find(name, env)
+    const t = got.slot.thunk
+    if (t?.expr.k === 'name') {
+      t.busy = true
+      const inner = array(t.expr.name, scoping === 'static' ? t.env : env)
+      t.busy = false
+      return inner
     }
-    if (slot.cells) return null
-    return { ...got, cell: slot.cell! }
+    if (!got.slot.cells) throw new Error(`Line ${line}: ${name} is not an array.`)
+    return got
   }
   /** The cell an address leads to. A cell in a record that has gone cannot be reached. */
   function follow(e: Expr & { k: 'deref' }, env: Env): Cell {
@@ -210,9 +224,9 @@ export function run(p: Program, o: Options = {}, on: (e: Event, stack: Frame[]) 
       const b = num(evaluate(e.b, env))
       if ((e.op === '/' || e.op === '%') && !b) throw new Error(`Line ${line}: division by zero.`)
       switch (e.op) {
-        case '+': return a + b
-        case '-': return a - b
-        case '*': return a * b
+        case '+': return small(a + b)
+        case '-': return small(a - b)
+        case '*': return small(a * b)
         case '/': return Math.trunc(a / b)
         case '%': return a % b
         case '<': return +(a < b)
