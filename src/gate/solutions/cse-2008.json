@@ -662,7 +662,8 @@
           "reason": "Matches the textbook (Dragon book) definition."
         }
       ],
-      "verification": "Aho–Sethi–Ullman define a handle as a production plus a position."
+      "verification": "Aho–Sethi–Ullman define a handle as a production plus a position.",
+      "shortcut": "A handle names two things, the rule and the place, and it is about the **next** reduction. (A) has no rule, (B) has no place, (C) speaks of a future step. (D) is left.\n\n- **Works when:** the options are definitions.\n- **Fails when:** the handles of a given string are asked. There only the right sides are listed, for example `n`, `E + n`, `E × n`."
     },
     "cse-2008-cs-12": {
       "approach": "Machine-independent optimisations on IR are written once and reused when retargeting the back end — a portability benefit.",

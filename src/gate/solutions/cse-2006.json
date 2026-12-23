@@ -440,7 +440,7 @@
           "reason": "Correct: no pair can share a canonical set."
         }
       ],
-      "shortcut": "In an LR(0) automaton all kernel items of a state have the same grammar symbol right before the dot.",
+      "shortcut": "Look at the symbol before each dot: `*`, F and `+`. All three differ, and a set is entered by one symbol. So no two items meet: (D).\n\n- **Works when:** every dot has a symbol before it.\n- **Fails when:** a dot stands in front. `E → . F + E` has no symbol before its dot, and it is in one set with item 1.",
       "verification": "Built the three relevant item sets explicitly; none contains two of the given items."
     },
     "cse-2006-cs-8": {

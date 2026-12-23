@@ -7718,7 +7718,7 @@
         "number": 9,
         "matchesKey": true
       },
-      "shortcut": "$\\text{GOTO}(I_0,S)$ $=$ the two kernel items $+$ everything in $I_0$ except $S'\\to\\bullet S$ (because the new kernel $S\\to S\\bullet S$ regenerates the closure of $S$): $2+(8-1)=9$.",
+      "shortcut": "Two items move over S, and one of them has S behind the dot again. That brings back all of I₀ except $S' \\to \\bullet S$. I₀ has 8 items, so $2 + 8 - 1 = 9$.\n\n- **Works when:** S is the only variable behind a moved dot.\n- **Fails when:** another variable stands there. GOTO(I₀, b) also has 2 moved items, but with A and B behind the dots: only 4 items.",
       "pitfalls": [
         "Forgetting the nested closure items $A\\to\\bullet d\\#$ and $B\\to\\bullet @$ (gives 7).",
         "Stopping at the kernel (2 items) — the dot before $S$ in $S\\to S\\bullet S$ forces a closure.",

@@ -3936,10 +3936,11 @@
           "reason": "Matches the reductions $E\\to n$, $E\\to E+n$, $E\\to E\\times n$."
         }
       ],
+      "verification": "Each handle is the right side of a production and its reduction leads back to E, i.e., a valid rightmost derivation.",
+      "shortcut": "A handle is always the whole right side of a rule. `E + n × n`, `E + E × n` and `n + n` are not right sides here, so strike (A), (B) and (C).\n\n- **Works when:** every wrong list holds such a string.\n- **Fails when:** a string is a right side but not the handle at this place. In `E + n` the n also matches a rule, and still the handle is the whole `E + n`.",
       "pitfalls": [
         "Applying usual precedence (× before +): this grammar gives + and × equal precedence, left-associative."
-      ],
-      "verification": "Each handle is the right side of a production and its reduction leads back to E, i.e., a valid rightmost derivation."
+      ]
     },
     "cse-2005-cs-60": {
       "approach": "SLR(1) and LALR(1) always have the same number of states as the LR(0) collection; canonical LR(1) splits states by lookahead. Build both collections for $S\\to(S)\\mid a$ and count.",

@@ -2173,9 +2173,6 @@
         "number": 7,
         "matchesKey": true
       },
-      "pitfalls": [
-        "Counting shifts too, or forgetting the B → b reductions."
-      ],
       "verification": "Number of reductions equals the number of internal nodes of the parse tree: 3 (aSB) + 1 (d) + 3 (b) = 7.",
       "animation": {
         "kind": "table",
@@ -2249,7 +2246,11 @@
         ],
         "reveal": 3,
         "mono": true
-      }
+      },
+      "shortcut": "Let each token count its rule. Three a’s: `S → aSB` three times. Three b’s: `B → b` three times. One d: `S → d` once. 3 + 3 + 1 = **7**.\n\n- **Works when:** every rule writes exactly one token that no other rule writes.\n- **Fails when:** a rule writes two tokens or none. With `S → aSb | d` the same string needs only 4 reductions, because the b’s have no rule of their own.",
+      "pitfalls": [
+        "Counting shifts too, or forgetting the B → b reductions."
+      ]
     },
     "cse-2020-cs-25": {
       "approach": "Non-persistent HTTP opens a fresh TCP connection for every object; count the objects.",

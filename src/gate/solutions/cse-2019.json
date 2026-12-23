@@ -693,7 +693,8 @@
           "reason": "Bottom-up reductions trace the rightmost derivation in reverse. Correct."
         }
       ],
-      "verification": "The \"R\" in LR stands for rightmost derivation (in reverse)."
+      "verification": "The \"R\" in LR stands for rightmost derivation (in reverse).",
+      "shortcut": "Read the name: **L** for reading from the left, **R** for a rightmost derivation. The parser goes from the string back to S, so it finds that derivation in reverse: (D).\n\n- **Works when:** the name ends in LR: LR(0), SLR, LALR, CLR.\n- **Fails when:** the name ends in LL. Then the derivation is leftmost and runs forwards."
     },
     "cse-2019-cs-4": {
       "approach": "Concept tested: encoding a negative number in 16-bit 2's complement. Write $+28$ in 16 bits and negate it (invert and add 1, or copy up to the first 1 from the right and flip the rest).",
@@ -2901,10 +2902,11 @@
         "number": 5,
         "matchesKey": true
       },
+      "verification": "Every non-terminal after a dot (L, S) has all its productions included; no duplicates.",
+      "shortcut": "Count, do not write. One item moves over ⟨. Behind its dot stands L with 2 rules, and L brings S with 2 rules. 1 + 2 + 2 = **5**.\n\n- **Works when:** LR(0) items are asked, and each variable is counted once.\n- **Fails when:** LR(1) items are asked. The same goto then has 9 items, because the rules of L and S come with several lookaheads.",
       "pitfalls": [
         "Stopping after the $L$-items and forgetting to close over $S$."
-      ],
-      "verification": "Every non-terminal after a dot (L, S) has all its productions included; no duplicates."
+      ]
     },
     "cse-2019-cs-44": {
       "approach": "Product of eigenvalues = determinant. $R$ is a Vandermonde matrix in $2, 3, 4, 5$, so $\\det R = \\prod_{i<j}(x_j - x_i)$.",
