@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Every reduction may print",
+  "hint": "Dark nodes are reduced already. “stack” is what the parser holds.",
+  "data": {
+    "scheme": [
+      "E → E1 + T { print '+' }",
+      "E → T",
+      "T → T1 * F { print '*' }",
+      "T → F",
+      "F → ( E )",
+      "F → id { print id.name }"
+    ],
+    "tries": [
+      "a + b * c",
+      "a * b + c",
+      "a * b * c"
+    ],
+    "parser": true
+  }
+}

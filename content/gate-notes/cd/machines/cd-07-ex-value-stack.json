@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "attributes/stack",
+  "title": "Add on the stack",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.val = E1.val + T.val }",
+      "E → T { E.val = T.val }",
+      "T → num { T.val = num.val }"
+    ],
+    "show": "val",
+    "tries": [
+      "2 + 3",
+      "2 + 3 + 4"
+    ]
+  }
+}

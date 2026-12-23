@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "attributes/classes",
+  "title": "Neither, and still computable",
+  "data": {
+    "schemes": [
+      {
+        "name": "this definition",
+        "lines": [
+          "A → B C { A.s = B.s; C.i = A.s }"
+        ]
+      }
+    ]
+  }
+}
