@@ -7,18 +7,19 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671`; again at `d215b94e`, `c5d0c10c` and `75afb82d` |
 | [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
 | [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8` |
-| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc` and `bd7de09b` |
+| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc`, `bd7de09b` and PR 787, `ee5ef4a9` |
 | [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d` |
 | [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8` |
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
-| [08.md](08.md) | modules and testing: **not finished**, no verdict yet | launch branch, `c0242293` |
+| [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c` |
+| [23.md](23.md) | the six checkpoints | launch branch, `8024498d` |
+| [24.md](24.md) | the practice sets of stages 1 to 4 | PR 769, `468f5b1b` |
 
-**Paused by the owner on 2026-12-23.** What comes next, in this order:
+What comes next, in this order:
 
-1. Finish [08.md](08.md) and send it to the part 8 thread.
-2. First look at the checkpoints (part 23, on the launch branch) and the practice sets (part 24, PR 769).
-3. Part 4 again, line 11 only, when its pictures reach the text floor. Parts 5 and 6 again when their fixes are in.
-4. `first-screen.cjs` once more on part 3 (PR 771) and part 7 (PR 774) after they are merged, because the player's layout changed in `f28ff06b`.
+1. Parts 5, 6 and 8 again when their fixes are in, and the same for the checkpoints and the practice sets.
+2. `first-screen.cjs` once more on part 3 (PR 771) and part 7 (PR 774) after they are merged, because the player's layout changed in `f28ff06b`.
+3. The language tracks are reviewed separately, once they are written.
 
 ## Where it stands (2026-12-23)
 
@@ -53,6 +54,17 @@ measures them. Stops marked * were read before that fix, and their line 11 is ju
 | `pl-debugging` (second look) | 1 to 12 | | |
 | `pl-errors` (second look) | 1 to 12 | | |
 | `pl-files` (second look) | 1 to 12 | | |
+| `pl-modules` | 1, 4 to 10, 12 | 2, 3, 11 | |
+| `pl-testing` | 4 to 6, 8 to 12 | 1, 2, 3, 7 | |
+| `pl-projects` | 1, 4, 7 to 12 | 2, 3, 5, 6 | |
+| `pl-next-language` | 1, 4, 5, 7 to 12 | 2, 3, 6 | |
+
+The checkpoints and practice sets have no animation and teach nothing new, so lines 2 and 8 don't apply to them:
+
+| | Every line that applies | Still open |
+|---|---|---|
+| Checkpoints ([23.md](23.md)) | Values | Decide and repeat, Functions, Collections, Memory and records, When things go wrong |
+| Practice sets ([24.md](24.md)) | nine of fifteen | Conditions, If, Loops, Functions, Scope, Recursion |
 
 ## What was done, and what was not
 
