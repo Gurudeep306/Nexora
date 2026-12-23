@@ -145,7 +145,7 @@ const erasure: Page = {
   title: 'Rubbed out',
   summary: 'What is left when it runs.',
   blocks: [
-    { t: 'viz', algo: 'pl-java-ge-erase', caption: 'Take Integer. What is different in the class file? Only the cast.' },
+    { t: 'viz', algo: 'pl-java-ge-erase', caption: 'Take Integer. Which cell on the right changes?' },
     { t: 'syntax', id: 'left', title: 'What you can’t write, and what helps' },
     {
       t: 'lab',

@@ -126,7 +126,7 @@ export const fits: Algorithm = {
 export const erase: Algorithm = {
   id: 'pl-java-ge-erase',
   title: 'After compiling, T is gone',
-  blurb: 'The compiler checks the types, then rubs them out. Where a value comes out, it writes in a cast.',
+  blurb: 'The compiler checks the types, then rubs them out.',
   legend: { active: 'changed now' },
   inputs: [{ name: 's', label: 'Box of', type: 'string', default: 'String', hint: 'String or Integer' }],
   random: () => ({ s: rint(0, 1) ? 'String' : 'Integer' }),
@@ -134,19 +134,19 @@ export const erase: Algorithm = {
   run: (inp: Inputs) => {
     const s = /int/i.test(String(inp.s ?? '')) ? 'Integer' : 'String'
     return trace((t) => {
-      const G = t.grid('g', [['T', 'T'], [`Box<${s}>`, `Box<${s}>`], ['b.get()', 'b.get()']], { colLabels: ['you write', 'JVM sees'] })
-      t.step('start', 'On the left, what you write. On the right, what will be left of it.')
+      const G = t.grid('g', [['T', 'T'], [`Box<${s}>`, `Box<${s}>`], ['b.get()', 'b.get()']], { rowLabels: ['T', 'b', 'x'], colLabels: ['you write', 'JVM sees'] })
+      t.step('start', 'On the right, you will see what is left of your line.')
       G.role(0, 1, 'active').set(0, 1, 'Object')
-      t.step('field', 'Inside the Box, T becomes Object. There is one class file, for every T.')
+      t.step('field', 'T becomes Object. One class file does for every T.')
       G.clear().set(1, 1, 'Box')
       G.role(1, 1, 'active')
       t.step('type', `Box<${s}> becomes plain Box.`)
-      t.ask({ q: `How does get() still give you a ${s}?`, answer: 'The compiler adds a cast', wrong: ['The Box remembers it', 'The JVM guesses it'], why: `It has checked all that went in, so (${s}) can’t fail.` })
+      t.ask({ q: `How does get() still give you a ${s}?`, answer: 'By a cast', wrong: ['By name', 'The Box knows'], why: `It has checked all that went in, so (${s}) can’t fail.` })
       G.clear().set(2, 1, `(${s})`)
       G.role(2, 1, 'active')
-      t.step('cast', `At b.get(), the compiler writes a cast to ${s} for you.`)
+      t.step('cast', `The compiler writes a cast to ${s} for you.`)
       G.clear()
-      t.step('after', `So while it runs, nobody can ask a Box if it is a Box<${s}>.`)
+      t.step('after', `While it runs, a Box can’t say that it is a Box<${s}>.`)
     })
   },
 }

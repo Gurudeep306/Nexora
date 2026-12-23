@@ -39,9 +39,7 @@ use(yourList);              // @try
 `,
     'pl-java-ge-erase': prog`
 class Box<T> {              // @start
-  private T value;          // @field
-  T get() { return value; }
-}
+  T value; … }              // @field
 Box<{=s}> b = …;            // @type
 {=s} x = b.get();           // @cast
 // at run time: a Box       @after
