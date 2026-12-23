@@ -1,0 +1,52 @@
+{
+  "title": "Base 3, divided by 2",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Base 3, even",
+      "machine": {
+        "alphabet": [
+          "0",
+          "1",
+          "2"
+        ],
+        "states": [
+          {
+            "id": "even",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "odd",
+            "at": [
+              1.7,
+              0
+            ]
+          }
+        ],
+        "start": "even",
+        "accept": [
+          "even"
+        ],
+        "delta": {
+          "even": {
+            "0": "even",
+            "1": "odd",
+            "2": "even"
+          },
+          "odd": {
+            "0": "odd",
+            "1": "even",
+            "2": "odd"
+          }
+        }
+      },
+      "order": [
+        "odd",
+        "even"
+      ]
+    }
+  ]
+}

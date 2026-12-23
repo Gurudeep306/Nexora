@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Wait for the first wrong pair",
+  "hint": "S must meet a wrong pair, because it cannot end by itself.",
+  "rules": [
+    "S → aSa | bSb | aXb | bXa",
+    "X → aX | bX | ε"
+  ],
+  "means": {
+    "S → aXb": "A wrong pair. From here everything is allowed.",
+    "S → bXa": "A wrong pair. From here everything is allowed."
+  },
+  "tries": [
+    "abaab",
+    "aab",
+    "abba"
+  ]
+}

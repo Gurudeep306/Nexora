@@ -1,0 +1,6 @@
+{
+  "title": "One bin per class",
+  "hint": "Strings share a bin when no ending separates them.",
+  "scene": "bins",
+  "language": "ends-ab"
+}

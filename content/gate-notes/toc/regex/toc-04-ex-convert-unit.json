@@ -1,0 +1,20 @@
+{
+  "title": "An arrow that reads nothing",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "With S → A",
+      "rules": "S -> aS | A\nA -> bA | eps"
+    },
+    {
+      "name": "Without it",
+      "rules": "S -> aS | bA | eps\nA -> bA | eps"
+    }
+  ],
+  "tries": [
+    "aab",
+    "b",
+    "ba"
+  ],
+  "open": "run"
+}

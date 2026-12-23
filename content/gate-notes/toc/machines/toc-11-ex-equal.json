@@ -1,0 +1,11 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "decidable",
+  "rows": [
+    "emptiness",
+    "equality"
+  ],
+  "title": "From equality to emptiness",
+  "hint": "Read the first column only."
+}

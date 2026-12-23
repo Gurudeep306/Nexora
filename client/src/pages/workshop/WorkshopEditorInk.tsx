@@ -10,6 +10,7 @@
   test files upload as pairs (01.in with 01.out or 01.ans). ⌘S saves now,
   ⌘P opens the problem in Solve. This replaces the old pop-up form under Ink.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -253,7 +254,7 @@ function Editor({ id }: { id: number }) {
       </div>
     )
   }
-  if (!form || !row) return <div className="iws-loading" aria-busy="true" aria-label="Loading the problem" />
+  if (!form || !row) return <PageLoading label="Loading the problem" />
   if (user && row.creator && row.creator !== user.username) {
     return (
       <div className="iws-new">

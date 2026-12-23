@@ -1,0 +1,41 @@
+{
+ "kind": "pushdown",
+ "title": "With one state it is easy",
+ "show": "bricks",
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "states": [
+   {
+    "id": "q"
+   }
+  ],
+  "start": "q",
+  "bottom": "X",
+  "accept": [],
+  "by": "empty",
+  "moves": [
+   [
+    "q",
+    "a",
+    "X",
+    "q",
+    "XX"
+   ],
+   [
+    "q",
+    "b",
+    "X",
+    "q",
+    ""
+   ]
+  ]
+ },
+ "tries": [
+  "abb",
+  "aabbb",
+  "b"
+ ]
+}

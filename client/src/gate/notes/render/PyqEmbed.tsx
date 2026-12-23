@@ -38,7 +38,8 @@ function useNear<T extends Element>() {
   return [ref, near] as const
 }
 
-export default function PyqEmbed({ id, topics }: { id: string; topics: string[] }) {
+/** `topics` adds the link to the lesson's practice set; a row in a list of questions leaves it out. */
+export default function PyqEmbed({ id, topics }: { id: string; topics?: string[] }) {
   const [ref, near] = useNear<HTMLDivElement>()
   const r = useApi(() => api.get<GateDetail>(`/api/gate/questions/${encodeURIComponent(id)}`), [id], { cacheKey: `gate:q:${id}`, skip: !near })
   return (
@@ -46,10 +47,12 @@ export default function PyqEmbed({ id, topics }: { id: string; topics: string[] 
       {(!near || (r.loading && !r.data)) && <div className="nb-loading" role="status" aria-busy="true" aria-label="Loading question" />}
       {r.error && !r.data && <p className="nb-missing">Couldn't load this question ({r.error}).</p>}
       {r.data && <QuestionView q={r.data.question} mode="practice" />}
-      <Link to={lessonPracticeLink(topics)} className="npyq-more">
-        Practise all PYQs of this lesson
-        <Icon name="external" className="size-3.5" aria-hidden="true" />
-      </Link>
+      {topics && (
+        <Link to={lessonPracticeLink(topics)} className="npyq-more">
+          Practise all PYQs of this lesson
+          <Icon name="external" className="size-3.5" aria-hidden="true" />
+        </Link>
+      )}
     </div>
   )
 }

@@ -1,0 +1,61 @@
+{
+ "kind": "pushdown",
+ "title": "A stack that never grows",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "an even number of a’s",
+   "tries": [
+    "aaaa",
+    "aaa",
+    "aa"
+   ],
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "Y"
+     ],
+     [
+      "p",
+      "a",
+      "Y",
+      "p",
+      "Z"
+     ],
+     [
+      "p",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

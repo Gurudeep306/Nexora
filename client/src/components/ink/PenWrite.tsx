@@ -1,6 +1,6 @@
 /*
   PenWrite — the pen writes (docs/redesign/01 §9.6, D20). Only for the three
-  moments: the boot loader (MarkLoader), the first sign-in of a session, and
+  moments: the boot loader (BootScreen), the first sign-in of a session, and
   a lesson being earned. The banned-list check allows it nowhere else.
 
     <PenWrite size={48} label="NexoraGuru" onDone={…} />

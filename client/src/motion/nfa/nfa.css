@@ -1,0 +1,59 @@
+/*
+  Nexora Motion, NFA chapter (docs/ui/constructions.md). The panes beside the
+  automata stage: tables that fill, the tree of runs. Same ink, one accent, and
+  green or red only for a verdict, as in automata.css.
+*/
+.nf-bar { justify-content: flex-start; }
+/* Nobody knows where this machine starts, so no start arrow is drawn. */
+.nf[data-kind='merge'] .am-start { display: none; }
+.nf-seg { flex-wrap: wrap; }
+.nf-panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px 32px; padding-top: 12px; }
+.nf-panes[data-one] { grid-template-columns: minmax(0, 1fr); }
+.nf-pane { min-width: 0; }
+.nf-pane[data-wide] { grid-column: 1 / -1; }
+.nf-pane[data-kind='table'] { justify-self: center; max-width: 100%; }
+.nf .nf-pane .nf-name, .nf .nf-tree .nf-name { display: flex; justify-content: center; gap: 10px; margin: 0 0 8px; font: 600 14px/20px var(--fig-sans); color: var(--text); }
+.nf-note[data-verdict='accept'] { color: var(--ok); }
+.nf-note[data-verdict='reject'] { color: var(--err); }
+
+/* Written this strongly because the lesson reader gives every th and td its own padding, lines and ground. */
+:root[data-ui='ink'] .nf .nf-table { border-collapse: collapse; font-size: 14px; color: var(--text-2); }
+:root[data-ui='ink'] .nf .nf-table caption { padding-bottom: 6px; text-align: start; font: 600 14px/20px var(--fig-sans); color: var(--text); }
+:root[data-ui='ink'] .nf .nf-table :is(th, td) { height: 32px; padding: 4px 18px 4px 6px; border: 0; background: none; text-align: start; font-weight: 500; white-space: nowrap; box-shadow: none; transition: background-color 200ms, color 200ms; }
+:root[data-ui='ink'] .nf .nf-table thead th { height: 28px; font-size: 13px; color: var(--text-3); }
+:root[data-ui='ink'] .nf .nf-table tbody tr + tr { border-top: 1px solid var(--hairline, var(--edge)); }
+:root[data-ui='ink'] .nf .nf-table tbody tr[aria-hidden] { border-color: transparent; }
+:root[data-ui='ink'] .nf .nf-table[data-mono] tbody :is(th, td) { font-family: var(--fig-mono); }
+:root[data-ui='ink'] .nf .nf-table tbody th { font-weight: 600; color: var(--text); }
+:root[data-ui='ink'] .nf .nf-table tr[data-tone='now'] :is(th, td) { background: var(--surface-3); color: var(--text); }
+:root[data-ui='ink'] .nf .nf-table tr[data-tone='good'] td:last-child { color: var(--ok); font-weight: 600; }
+:root[data-ui='ink'] .nf .nf-table tr[data-tone='bad'] td:last-child { color: var(--err); font-weight: 600; }
+:root[data-ui='ink'] .nf .nf-table[data-sum] td { text-align: center; padding-inline: 8px; }
+:root[data-ui='ink'] .nf .nf-table td[data-now] { background: var(--fig-accent); color: var(--fig-on-ink); border-radius: 4px; font-weight: 700; }
+
+.nf-tree { min-width: 0; overflow-x: auto; }
+.nf-tree svg { display: block; margin-inline: auto; max-width: none; height: auto; }
+.nf-branch { fill: none; stroke: var(--fig-quiet); stroke-width: 1.5; }
+.nf-branch[data-win] { stroke: var(--ok); stroke-width: 2.5; }
+.nf-node circle { fill: var(--surface-1); stroke: var(--fig-line); stroke-width: 1.5; }
+.nf-node text { font: 600 13px var(--fig-mono); fill: var(--fig-ink); text-anchor: middle; dominant-baseline: central; }
+.nf-node[data-live] circle { fill: var(--fig-ink); stroke: var(--fig-ink); }
+.nf-node[data-live] text { fill: var(--fig-on-ink); }
+.nf-node[data-dead] circle { stroke-dasharray: 4 3.5; stroke: var(--fig-quiet); fill: transparent; }
+.nf-node[data-dead] text { fill: var(--text-3); }
+.nf-node[data-win] circle { stroke: var(--ok); stroke-width: 2.25; }
+.nf-cross { fill: none; stroke: var(--text-3); stroke-width: 1.5; }
+
+.nf-scroll { min-width: 0; overflow-x: auto; }
+.nf-targets { display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--surface-3); }
+.nf-targets button { min-width: 30px; height: 34px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--text-3); font: 600 14px var(--fig-mono); cursor: pointer; }
+.nf-targets button[aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
+
+@container (max-width: 560px) {
+  .nf-panes { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  :root[data-ui='ink'] .nf .nf-table :is(th, td) { padding-inline: 4px 9px; }
+  .nf .nf-seg button { padding-inline: 10px; }
+}
+@media (pointer: coarse) {
+  .nf-targets button { min-width: 36px; height: 44px; }
+}

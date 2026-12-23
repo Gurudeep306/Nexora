@@ -1,0 +1,34 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Trace a table: does it halt?",
+  "hint": "Each box of the table: write, move, and under it the next state.",
+  "tabs": ["moves"],
+  "tries": ["0110", "0011"],
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "zeros", "means": "only 0s so far" },
+      { "id": "ones", "means": "the cell to the left holds a 1" },
+      { "id": "look", "means": "step back and look at that 1 again" }
+    ],
+    "start": "zeros",
+    "accept": ["halt"],
+    "rules": {
+      "zeros": {
+        "0": ["zeros", "=", "R"],
+        "1": ["ones", "=", "R"],
+        "⊔": ["halt", "=", "S", "The input ended, so the machine halts."]
+      },
+      "ones": {
+        "1": ["ones", "=", "R"],
+        "0": ["look", "=", "L", "A 0 after a 1. Go one cell back."],
+        "⊔": ["halt", "=", "S", "The input ended, so the machine halts."]
+      },
+      "look": {
+        "1": ["ones", "=", "R", "The same 1 as before. Go right again."]
+      }
+    }
+  }
+}

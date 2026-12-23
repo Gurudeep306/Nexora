@@ -1,0 +1,13 @@
+{
+  "title": "Every pair, but each string once",
+  "hint": "A row is the first half, a column is the second half.",
+  "kind": "join",
+  "a": [
+    "a",
+    "ab"
+  ],
+  "b": [
+    "",
+    "b"
+  ]
+}

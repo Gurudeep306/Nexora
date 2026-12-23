@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "Leave at the first a or at the second",
+  "rules": [
+    "S → aS | bS | aA",
+    "A → aA | bA | ε"
+  ],
+  "tries": [
+    "aa",
+    "ab",
+    "aba"
+  ],
+  "max": 6
+}

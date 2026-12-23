@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "sift",
+  "title": "What the branches of a guessing machine test",
+  "hint": "A guessing machine picks one d per branch. A plain machine tries them in turn.",
+  "what": "divisor",
+  "start": 9
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Two real sets, turned round",
+  "hint": "Watch which half comes first on each side.",
+  "kind": "laws",
+  "laws": [
+    "reverse"
+  ],
+  "sets": {
+    "L": [
+      "ab",
+      "b"
+    ],
+    "M": [
+      "a"
+    ]
+  }
+}

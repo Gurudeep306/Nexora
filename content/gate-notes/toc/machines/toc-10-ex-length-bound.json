@@ -1,0 +1,21 @@
+{
+  "kind": "decide",
+  "title": "All languages with strings of length at most 1",
+  "scene": "choices",
+  "places": [
+    "",
+    "0",
+    "1"
+  ],
+  "options": 2,
+  "endless": false,
+  "start": {
+    "title": "Take n = 1",
+    "text": "Only three strings are allowed: ε, 0 and 1. A language takes or leaves each."
+  },
+  "end": {
+    "title": "Finitely many languages for this n",
+    "text": "The same holds for every n. U joins these finite sets one after another, so it can be listed.",
+    "result": "8 languages for n = 1."
+  }
+}

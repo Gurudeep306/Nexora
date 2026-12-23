@@ -79,6 +79,11 @@ test('Continue rows name real lessons and drop unknown places', async () => {
   assert.deepEqual([rows[0].crumb, rows[0].title, rows[0].to, rows[0].fact], [notes.name, lesson.title, lesson.href, '40% read']);
   assert.equal(rows[1].title, topic.title);
   assert.equal(rows[1].fact, 'Just opened');
+  // The card's bar and chapter line: the share read and the chapter that holds the lesson.
+  assert.equal(rows[0].share, 0.4);
+  assert.equal(rows[0].place, notes.chapters.find((c) => c.lessons.includes(lesson)).title);
+  assert.equal(rows[1].share, 0);
+  assert.equal(rows[1].place, dsa.chapters[0].title);
   assert.equal(continueRows([], tree.subjects).length, 0);
 });
 

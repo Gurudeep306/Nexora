@@ -1,0 +1,14 @@
+{
+  "kind": "turing",
+  "show": "turns",
+  "title": "Three machines share all strings",
+  "hint": "Whatever the string is, exactly one of the three will answer.",
+  "rows": [
+    { "label": "A", "yes": 4 },
+    { "label": "B", "yes": 2 },
+    { "label": "C", "yes": 5 }
+  ],
+  "together": true,
+  "until": "first",
+  "done": "One yes settles all three questions. The wait always ends."
+}

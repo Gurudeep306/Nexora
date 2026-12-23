@@ -1,0 +1,48 @@
+{
+  "kind": "decide",
+  "title": "A machine that writes and stays inside",
+  "scene": "run",
+  "machine": {
+    "start": "a",
+    "states": [
+      "a",
+      "b"
+    ],
+    "delta": {
+      "a ␣": [
+        "b",
+        "1",
+        "R"
+      ],
+      "a 1": [
+        "b",
+        "␣",
+        "R"
+      ],
+      "b ␣": [
+        "a",
+        "1",
+        "L"
+      ],
+      "b 1": [
+        "a",
+        "1",
+        "L"
+      ]
+    }
+  },
+  "input": "",
+  "from": 0,
+  "cells": 3,
+  "steps": 6,
+  "watch": "configuration",
+  "start": {
+    "title": "Three cells, all blank",
+    "text": "This M does write. So compare the whole configuration: state, place and tape."
+  },
+  "end": {
+    "title": "The same configuration again",
+    "text": "State, place and tape are as they were before. M will stay inside these cells for ever.",
+    "result": "Yes: it stays inside."
+  }
+}

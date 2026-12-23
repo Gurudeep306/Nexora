@@ -16,6 +16,7 @@
   server keeps only on/off and pin for a posted one, so there is no Edit:
   end it and post a new one. Words in ./announcements.ts (tested).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useState } from 'react'
 import { Bell, Ellipsis, Flag, Plus } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
@@ -76,7 +77,7 @@ export function AnnouncementsInk({ me }: { me: AdminMe }) {
           </Button>
         </div>
       ) : !data ? (
-        <p className="ani2-quiet">Loading announcements…</p>
+        <PageLoading label="Loading announcements" />
       ) : list.length === 0 ? (
         <div className="ani2-empty aci-card">
           <Icon icon={Bell} size={20} />

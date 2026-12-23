@@ -1,0 +1,30 @@
+{
+ "kind": "matching",
+ "figure": "meet",
+ "title": "Two languages, one intersection",
+ "ask": "Choose conditions for L₁ and L₂. Both must be context-free, and L₁ ∩ L₂ must be aⁿbⁿcⁿdⁿ.",
+ "syms": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "answer": [
+  [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ]
+  ]
+ ]
+}
