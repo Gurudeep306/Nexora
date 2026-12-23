@@ -188,6 +188,17 @@ function Asked({ task, title, hint }: { task: Task; title: string; hint?: string
   return (
     <section className="cp-task" aria-label={title}>
       <p className="cp-ask">{task.ask}</p>
+      {task.code && (
+        <div className="fig-code">
+          <pre aria-label="The program" tabIndex={0}>
+            {task.code.map((l, i) => (
+              <span key={i} className="fig-code-line">
+                {l}
+              </span>
+            ))}
+          </pre>
+        </div>
+      )}
       {task.gaps.map((g) => (
         <div key={g.key} className="cp-gap" role="group" aria-label={g.label}>
           <span className="cp-gap-name">{g.label}</span>

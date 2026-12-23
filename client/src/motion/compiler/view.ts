@@ -21,6 +21,8 @@ export type Input = Record<string, string>
 /** Something the reader makes; the check is exact, and a wrong answer is shown the case that breaks it. */
 export interface Task {
   ask: string
+  /** The program it is about, one string for each line. */
+  code?: string[]
   clue?: string
   /** One gap each: options to choose from, or a short answer to type. */
   gaps: { key: string; label: string; options?: string[]; max?: number }[]
