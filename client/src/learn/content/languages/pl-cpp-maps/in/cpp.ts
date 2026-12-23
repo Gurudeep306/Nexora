@@ -23,7 +23,8 @@ for (const auto& [k, n] : freq)  // @after
               << "\n";
 `,
     'pl-cpp-map-bound': prog`
-std::set<int> buses = {…};       // @start
+std::set<int> buses = // @start
+  {{=a}}; // @start
 auto it =
     buses.lower_bound(now);      // @bound
 if (it != buses.end())           // @after

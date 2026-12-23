@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const parts: Page = {
   id: 'parts',
   title: 'Three parts that fit',
-  summary: 'Containers hold. Algorithms work. Iterators join the two.',
+  summary: 'Containers, algorithms, iterators.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-stl-find', caption: 'The vector holds the items. find does the looking. begin and end are all it is told.' },
     { t: 'syntax', id: 'find', title: 'One line, three parts' },
@@ -121,7 +121,7 @@ A plain pointer into an array is a random access iterator too: \`std::sort(a, a 
 const algorithms: Page = {
   id: 'algorithms',
   title: 'Bring your own question',
-  summary: 'Hand an algorithm a small function, and it does the loop.',
+  summary: 'You ask, the algorithm loops.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-stl-count', caption: 'The lambda sees one mark at a time. It knows nothing about the loop.' },
     { t: 'syntax', id: 'count-if', title: 'An algorithm and a lambda' },
@@ -175,7 +175,7 @@ const algorithms: Page = {
 const valid: Page = {
   id: 'valid',
   title: 'When a place goes stale',
-  summary: 'Change the container, and old iterators may point nowhere.',
+  summary: 'Change the container, lose the place.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-stl-stale', caption: 'Nothing warns you. The old iterator looks as good as before.' },
     { t: 'syntax', id: 'erase', title: 'erase hands you a fresh place' },

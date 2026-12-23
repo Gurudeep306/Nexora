@@ -4,8 +4,8 @@ import type { Page } from '@/learn/types'
 
 const vector: Page = {
   id: 'vector',
-  title: 'vector: one block that grows',
-  summary: 'Items side by side, with some free room at the end.',
+  title: 'vector: one block',
+  summary: 'Items side by side, with room to grow.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-seq-grow', caption: 'Most pushes cost one step. Now and then one of them moves everybody.' },
     { t: 'syntax', id: 'vector', title: 'The calls you use every day' },
@@ -61,7 +61,7 @@ Read more: the DSA lesson on dynamic arrays. Meyers, *Effective STL*, Item 14, o
 const middle: Page = {
   id: 'middle',
   title: 'What the middle costs',
-  summary: 'insert and erase shift everything behind them.',
+  summary: 'Everything behind has to shift.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-seq-shift', caption: 'Try position 0, then the end. Watch the counter.' },
     { t: 'syntax', id: 'insert', title: 'A place, then a value' },
@@ -114,8 +114,8 @@ const middle: Page = {
 
 const deque: Page = {
   id: 'deque',
-  title: 'deque: open at both ends',
-  summary: 'Fast at the front and at the back, and d[i] still works.',
+  title: 'deque: two open ends',
+  summary: 'Fast at both ends, and d[i] works.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-seq-deque', caption: 'New blocks are added on either side, so no item ever has to move for them.' },
     { t: 'syntax', id: 'deque', title: 'Two ends, four calls' },
@@ -155,7 +155,7 @@ const deque: Page = {
 const listPage: Page = {
   id: 'list',
   title: 'list: boxes and arrows',
-  summary: 'Nothing ever moves, but every item has to be walked to.',
+  summary: 'Nothing moves, but you have to walk.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-seq-list', caption: 'The insert touches the neighbours only. The walk before it is the slow part.' },
     { t: 'syntax', id: 'list', title: 'Insert before a place' },
@@ -195,7 +195,7 @@ const listPage: Page = {
 const choose: Page = {
   id: 'choose',
   title: 'Which one?',
-  summary: 'Start with vector. Leave it for a reason you can name.',
+  summary: 'Start with vector. Leave it for a reason.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-seq-cost', caption: 'Small numbers win. Change the size and see which cells grow.' },
     { t: 'syntax', id: 'array', title: 'array: when the size never changes' },

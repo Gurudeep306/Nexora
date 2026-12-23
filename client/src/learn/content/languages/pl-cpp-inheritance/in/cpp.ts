@@ -49,7 +49,7 @@ struct Animal {
 struct Dog : Animal {
   int tricks;
 };
-Dog d{…};          // @start
+Dog d{"Rex", 3, {=k}}; // @start
 Animal a = d;      // @name,age,cut
 Animal& r = d;     // @ref
 // r is no copy   @after

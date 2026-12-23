@@ -45,7 +45,7 @@ export const ends: Algorithm = {
       S.clear()
       S.gives(`{${lo}, ${hi}}`)
       t.step('return', 'Both go into a pair, and the pair goes back as one value.')
-      t.ask({ q: 'main writes auto [a, b] = ends(v). What is b?', answer: String(hi), wrong: [String(lo), `{${lo}, ${hi}}`, String(a[a.length - 1])], why: 'The first name gets the first part, the second name the second.' })
+      t.ask({ q: 'auto [a, b] = ends(v). What is b?', answer: String(hi), wrong: [String(lo), 'Both'], why: 'The first name gets the first part, the second name the second.' })
       S.pop()
       S.set('a', lo).set('b', hi).role('a', 'write')
       t.print(`${lo} ${hi}`)
@@ -89,7 +89,7 @@ export const parts: Algorithm = {
         B.clear().role(k, 'compare')
         if (k === 0 || a[k] !== b[k]) {
           const d = a.findIndex((x, i) => x !== b[i])
-          if (k === 0) t.ask({ q: 'Which part decides here?', answer: d < 0 ? 'None: they are equal' : `The ${what[d]}`, wrong: [...what.map((w) => `The ${w}`), 'All three, added up'].filter((_, i) => i !== d).slice(0, 3), why: 'The first part that differs decides, from the left.' })
+          if (k === 0) t.ask({ q: 'Which part decides here?', answer: d < 0 ? 'None' : what[d], wrong: what.filter((_, i) => i !== d).slice(0, 2), why: 'The first part that differs decides, from the left.' })
         }
         t.step('compare', `The ${what[k]}: ${a[k]} and ${b[k]}. ${a[k] === b[k] ? 'The same, so go on.' : 'They differ.'}`)
         if (a[k] !== b[k]) {
@@ -142,8 +142,8 @@ export const maybe: Algorithm = {
       if (full) t.step('look', `${a[hit]} is above ${x}.`)
       t.ask({
         q: full ? `The item is ${a[hit]}. What goes back?` : 'Nothing was found. What goes back?',
-        answer: full ? `A box with ${a[hit]} in it` : 'An empty box',
-        wrong: full ? ['true', 'An empty box'] : ['0', '-1'],
+        answer: full ? `A full box` : 'Empty box',
+        wrong: full ? ['true', 'Empty box'] : ['0', '-1'],
         why: full ? 'The box says that there is a value, and holds it.' : 'Every int could be a real answer, even 0 or -1. An empty box cannot be mistaken for one.',
       })
       A.clear()
@@ -192,7 +192,7 @@ export const lazy: Algorithm = {
         O.clear()
         for (let k = 0; k < i; k++) A.role(k, 'dim')
         A.role(i, 'active')
-        if (i === 0) t.ask({ q: `The loop wants ${n} result${n === 1 ? '' : 's'}. How many of the ${a.length} items will be fetched?`, answer: String(need), wrong: [String(a.length), String(n), String(Math.max(1, need - 1)), String(need + 1)].filter((w) => w !== String(need)).slice(0, 3), why: 'Nobody asks for more once the loop has what it wanted.' })
+        if (i === 0) t.ask({ q: `Wanted: ${n}. How many of ${a.length} are fetched?`, answer: String(need), wrong: [String(a.length), String(n), String(Math.max(1, need - 1)), String(need + 1)].filter((w) => w !== String(need)).slice(0, 3), why: 'Nobody asks for more once the loop has what it wanted.' })
         M.add()
         const x = a[i]
         if (x % 2) {

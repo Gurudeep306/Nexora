@@ -56,7 +56,7 @@ export const search: Algorithm = {
       let at: string | null = T.root
       let looks = 0
       const root = T.v(at) as number
-      t.ask({ q: `find(${x}) starts at ${root}. What does it do next?`, answer: x === root ? 'It is there already' : x < root ? 'Goes left' : 'Goes right', wrong: ['Goes left', 'Goes right', 'Looks at every key in turn'], why: 'One comparison tells it which half can hold the key.' })
+      t.ask({ q: `find(${x}) starts at ${root}. What does it do next?`, answer: x === root ? 'Stops' : x < root ? 'Left' : 'Right', wrong: ['Left', 'Right', 'Stops'], why: 'One comparison tells it which half can hold the key.' })
       while (at) {
         const v = T.v(at) as number
         looks++
@@ -111,7 +111,7 @@ export const count: Algorithm = {
         for (let j = 0; j < i; j++) W.role(j, 'dim')
         W.ptr('w', i)
         if (!freq.has(k)) {
-          if (!i) t.ask({ q: `"${k}" is not in the map yet. What does freq["${k}"]++ do?`, answer: 'Makes it with 0, then adds 1', wrong: ['Stops with an error', 'Does nothing'], why: 'Square brackets always hand you a value, so a missing key is made on the spot.' })
+          if (!i) t.ask({ q: `"${k}" is new. What does freq["${k}"]++ do?`, answer: 'Makes it 1', wrong: ['An error', 'Nothing'], why: 'Square brackets always hand you a value, so a missing key is made on the spot.' })
           freq.set(k, 0)
           G.role(draw()(k), 1, 'window')
           t.step('add', `"${k}" is new. The brackets make it, with 0.`)
@@ -149,7 +149,7 @@ export const bound: Algorithm = {
       plant(T, keys)
       t.step('start', `It is ${x}. Which is the first bus that has not left?`)
       const right = keys.find((k) => k >= x)
-      t.ask({ q: `What will lower_bound(${x}) find?`, answer: right === undefined ? 'end: no bus is left' : String(right), wrong: [String(keys.filter((k) => k < x).at(-1) ?? keys.at(-1)), String(x), 'end: no bus is left'], why: 'The smallest item that is equal to x or larger.' })
+      t.ask({ q: `What will lower_bound(${x}) find?`, answer: right === undefined ? 'end' : String(right), wrong: [String(keys.filter((k) => k < x).at(-1) ?? keys.at(-1)), 'end', ...(right === undefined ? [String(x)] : [])], why: 'The smallest item that is equal to x or larger.' })
       let at: string | null = T.root
       let best: string | null = null
       while (at) {
@@ -195,7 +195,7 @@ export const buckets: Algorithm = {
       keys.forEach((k, i) => {
         const b = k % m
         const crowd = H.buckets[b].length
-        if (i === 1) t.ask({ q: `Which bucket will ${k} go to?`, answer: String(b), wrong: [String((b + 1) % m), String((b + 3) % m), 'The next empty one'], why: `${k} divided by 5 leaves ${b}.` })
+        if (i === 1) t.ask({ q: `Which bucket will ${k} go to?`, answer: String(b), wrong: [String((b + 1) % m), String((b + 3) % m)], why: `${k} divided by 5 leaves ${b}.` })
         const at = H.insert(b, k)
         H.clear().role(b, at, 'active')
         t.step('insert', crowd ? `${k} leaves ${b} too. The bucket is taken, so ${k} joins the chain.` : `${k} divided by 5 leaves ${b}: bucket ${b}.`)
@@ -236,7 +236,7 @@ export const same: Algorithm = {
         S.clear()
         const items = S.values() as string[]
         const twin = items.findIndex((o) => o.length === k.length)
-        if (i === clash) t.ask({ q: `"${k}" comes in, and "${items[twin]}" is as long. What happens?`, answer: `"${k}" is turned away`, wrong: ['Both are kept', `"${k}" takes the place of "${items[twin]}"`], why: 'Neither is shorter than the other. For this set that means: the same item.' })
+        if (i === clash) t.ask({ q: `"${items[twin]}" is as long as "${k}". What is kept?`, answer: items[twin], wrong: [k, 'Both'], why: 'Neither is shorter than the other. For this set that means: the same item.' })
         if (twin >= 0) {
           N.role(0, 'compare')
           S.role(twin, 'compare')

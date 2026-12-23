@@ -38,7 +38,7 @@ export const self: Algorithm = {
         S.clear()
         S.push('add', { amount: v }).ref('this', o).role('this', 'active')
         t.step(`call-${o}`, `${o}.add(${v}): the call gets the amount and, hidden, the address of ${o}. Its name is \`this\`.`)
-        if (o === 'a') t.ask({ q: 'balance += amount runs now. Whose balance grows?', answer: 'The one this points at', wrong: ['Both', 'A new one inside add'], why: 'Inside add, balance means this->balance.' })
+        if (o === 'a') t.ask({ q: 'Now `balance += amount`. Whose balance grows?', answer: 'Only a’s', wrong: ['Both', 'Only b’s'], why: 'Inside add, balance means this->balance.' })
         S.clear()
         bal[o] += v
         S.put(o, 'balance', bal[o])
@@ -74,7 +74,7 @@ export const build: Algorithm = {
       S.push('Timer', { total: n }).ref('this', 'o')
       t.step('memory', 'First there is only room for the object. Whatever was in that memory before is still there.')
       S.role('total', 'active')
-      t.ask({ q: 'The list is about to run. What does min become?', answer: String(m), wrong: [String(s), String(n), '0'], why: `${n} / 60 with whole numbers is ${m}.` })
+      t.ask({ q: 'Now the list runs. What does min become?', answer: String(m), wrong: [String(s), String(n)], why: `${n} / 60 with whole numbers is ${m}.` })
       S.clear().put('o', 'min', m)
       t.step('min', `min is the first member in the class, so it is filled first: ${n} / 60 is ${m}.`)
       S.clear().put('o', 'sec', s)
@@ -110,7 +110,7 @@ export const guard: Algorithm = {
         S.clear()
         S.push('take', { amount: x }).role('amount', 'active')
         const ok = x <= bal
-        if (i === Math.min(1, a.length - 1)) t.ask({ q: `take(${x}) with ${bal} in the wallet. What is the balance afterwards?`, answer: String(ok ? bal - x : bal), wrong: [String(ok ? bal : bal - x), '0'].filter((w) => w !== String(ok ? bal - x : bal)).concat('100').filter((w, k, l) => l.indexOf(w) === k && w !== String(ok ? bal - x : bal)), why: ok ? 'There is enough, so it is taken.' : 'take refuses, and the balance stays as it was.' })
+        if (i === Math.min(1, a.length - 1)) t.ask({ q: `take(${x}) with ${bal} left. What is left then?`, answer: String(ok ? bal - x : bal), wrong: [String(ok ? bal : bal - x), '0'].filter((w) => w !== String(ok ? bal - x : bal)).concat('100').filter((w, k, l) => l.indexOf(w) === k && w !== String(ok ? bal - x : bal)), why: ok ? 'There is enough, so it is taken.' : 'take refuses, and the balance stays as it was.' })
         t.step('check', `Is ${x} more than ${bal}? ${ok ? 'No.' : 'Yes.'}`)
         S.clear()
         if (ok) {
@@ -151,7 +151,7 @@ export const shared: Algorithm = {
         S.clear()
         S.object(o, `ticket ${'abcd'[i - 1]}`, { number: i }).put(o, 0, i).far(o)
         t.step('make', `Ticket ${'abcd'[i - 1]} takes the number ${i} for itself.`)
-        if (i === 1) t.ask({ q: 'How many counters are there after four tickets?', answer: '1', wrong: ['4', '5', '0'], why: 'static: one for the class, however many objects there are.' })
+        if (i === 1) t.ask({ q: 'How many counters are there after four tickets?', answer: '1', wrong: ['4', '5'], why: 'static: one for the class, however many objects there are.' })
         S.clear().put('c', 0, i + 1)
         t.step('count', `The shared counter goes on to ${i + 1}.`)
       }

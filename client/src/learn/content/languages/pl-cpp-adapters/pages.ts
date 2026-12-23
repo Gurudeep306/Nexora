@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const stack: Page = {
   id: 'stack',
   title: 'stack: last in, first out',
-  summary: 'One end only. You see the top, and nothing else.',
+  summary: 'One end only: you see the top.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-ada-stack', caption: 'Try `([)]`: each kind is balanced, and it is still wrong.' },
     { t: 'syntax', id: 'stack', title: 'Four calls, and that is all' },
@@ -62,7 +62,7 @@ Read more: [eel.is/c++draft/container.adaptors](https://eel.is/c++draft/containe
 const queue: Page = {
   id: 'queue',
   title: 'queue: first in, first out',
-  summary: 'In at the back, out at the front, like people waiting.',
+  summary: 'In at the back, out at the front.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-ada-queue', caption: 'This is how an operating system can share one processor.' },
     { t: 'syntax', id: 'queue', title: 'Two ends, two names' },
@@ -102,8 +102,8 @@ const queue: Page = {
 
 const priority: Page = {
   id: 'priority',
-  title: 'priority_queue: the largest first',
-  summary: 'It does not matter who came first. The largest is always on top.',
+  title: 'priority_queue',
+  summary: 'The largest is always on top.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-ada-heap', caption: 'Push 90, then push 5. Count the trades.' },
     { t: 'syntax', id: 'priority', title: 'The same names as a stack' },

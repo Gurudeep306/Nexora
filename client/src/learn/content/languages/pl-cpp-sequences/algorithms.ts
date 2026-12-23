@@ -36,14 +36,14 @@ export const grow: Algorithm = {
       M.role = 'done'
       const v: number[] = []
       const vars = () => ({ size: v.length, capacity: cap })
-      t.step('start', 'size counts the items. capacity counts the places.', vars())
+      t.step('start', 'size counts items, capacity counts places.', vars())
       for (let i = 0; i < n; i++) {
         const x = (i + 1) * 10
         A.clear()
         if (v.length === cap) {
           if (cap > 1 && !asked) {
             asked = true
-            t.ask({ q: `The block is full. How many items move for this one push?`, answer: String(v.length), wrong: ['0', '1', String(v.length * 2)], why: 'Everything has to go to the new block before the new item can join.' })
+            t.ask({ q: `It is full. How many items move now?`, answer: String(v.length), wrong: ['1', String(v.length * 2)], why: 'Everything has to go to the new block before the new item can join.' })
           }
           for (let k = 0; k < cap; k++) A.role(k, 'dim')
           cap *= 2
@@ -91,7 +91,7 @@ export const shift: Algorithm = {
       const M = t.meter('m', 'Items moved', [{ label: 'all', value: a.length }])
       M.role = 'done'
       t.step('start', `Put 99 at position ${k}. ${k === a.length ? 'That is the end.' : 'The place is taken.'}`)
-      t.ask({ q: 'How many items have to move?', answer: String(a.length - k), wrong: ['1', String(k), String(a.length)], why: 'Every item from this position to the end goes one place along.' })
+      t.ask({ q: 'How many items have to move?', answer: String(a.length - k), wrong: ['1', String(a.length)], why: 'Every item from this position to the end goes one place along.' })
       if (k < a.length) A.push(null)
       for (let i = a.length - 1; i >= k; i--) {
         A.move(i + 1, i)
@@ -134,7 +134,7 @@ export const blocks: Algorithm = {
       t.step('start', 'Three items sit in one small block.')
       put(1, 3, 40, '40 goes at the back. The block is full now.', 'back')
       put(2, 0, 50, 'No room for 50, so a new block starts. Nobody moves.', 'back')
-      t.ask({ q: 'The block has no place before the 10. What does push_front do?', answer: 'It starts a new block in front', wrong: ['It shifts every item', 'It refuses'], why: 'Blocks can be added on both sides, so nobody has to move.' })
+      t.ask({ q: 'No room before the 10. What does push_front do?', answer: 'A new block', wrong: ['Shifts all', 'Refuses'], why: 'Blocks can be added on both sides, so nobody has to move.' })
       put(0, 3, 5, 'At the front there is no room either. A new block, filled from its end.', 'front')
       put(0, 2, 1, '1 goes before it. Still nobody has moved.', 'front')
       D.clear()
@@ -178,7 +178,7 @@ export const link: Algorithm = {
         L.clear().role(ids[at], 'active').ptr('it', ids[at])
         t.step('walk', `Follow the arrow to ${a[at]}.`)
       }
-      t.ask({ q: `How many items change their place in memory when ${x} goes in?`, answer: '0', wrong: ['1', String(a.length)], why: 'Only the arrows of the neighbours change.' })
+      t.ask({ q: `${x} goes in. How many items move in memory?`, answer: '0', wrong: ['1', String(a.length)], why: 'Only the arrows of the neighbours change.' })
       const n = L.add(x, at)
       if (at) L.link(ids[at - 1], n)
       L.link(n, ids[at])
@@ -213,7 +213,7 @@ export const cost: Algorithm = {
       const G = t.grid('g', rows.map(() => [null, null, null]), { label: `Items touched, with ${n} in the container`, rowLabels: rows.map((r) => r.name), colLabels: ['vector', 'deque', 'list'] })
       t.step('start', 'Four jobs. Count the items each container has to touch.')
       rows.forEach((r, i) => {
-        if (r.step === 'front') t.ask({ q: 'Next: add at the front. Who has to touch every item?', answer: 'vector', wrong: ['deque', 'list', 'nobody'], why: 'The vector has no room before its first item, so everyone shifts.' })
+        if (r.step === 'front') t.ask({ q: 'Add at the front. Who touches every item?', answer: 'vector', wrong: ['deque', 'list'], why: 'The vector has no room before its first item, so everyone shifts.' })
         G.clear()
         r.cells.forEach((v, c) => {
           G.set(i, c, v)

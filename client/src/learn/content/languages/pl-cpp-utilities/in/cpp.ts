@@ -16,7 +16,8 @@ ends(const std::vector<int>& v) {
   return {lo, hi};              // @return
 }
 int main() {
-  std::vector<int> v = {…};     // @start
+  std::vector<int> v = // @start
+    {{=a}}; // @start
   auto [a, b] = ends(v);        // @unpack
   std::cout << a << " " << b;   // @after
 }
@@ -24,7 +25,8 @@ int main() {
     'pl-cpp-uti-tuple': prog`
 using Date =
     std::tuple<int, int, int>;
-Date a = {…}, b = {…};           // @start
+Date a = {{=a}};                 // @start
+Date b = {{=b}};                 // @start
 bool earlier = a < b;            // @compare
 std::cout << std::boolalpha
           << earlier;            // @after

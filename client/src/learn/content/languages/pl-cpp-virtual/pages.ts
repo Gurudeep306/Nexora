@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const dispatch: Page = {
   id: 'dispatch',
   title: 'One call, many answers',
-  summary: 'virtual lets the object decide, not the pointer.',
+  summary: 'The object decides, not the pointer.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-vir-which', caption: 'main never asks "what kind are you?". It just calls.' },
     { t: 'syntax', id: 'virtual', title: 'Two words, on two sides' },
@@ -46,7 +46,7 @@ const dispatch: Page = {
 const table: Page = {
   id: 'table',
   title: 'The table behind it',
-  summary: 'How the program finds the right function, step by step in memory.',
+  summary: 'How the right function is found.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-vir-table', caption: 'The table is called the vtable, the hidden pointer the vptr. The area of the circle uses 3 for pi.' },
     { t: 'syntax', id: 'by-hand', title: 'The same, written by hand' },
@@ -102,7 +102,7 @@ Read more: Meyers, *Effective C++*, Items 9 and 34 to 36. C++ Core Guidelines [C
 const abstract: Page = {
   id: 'abstract',
   title: 'override and = 0',
-  summary: 'Promise a function in the base, and let each class keep the promise.',
+  summary: 'A promise that each class keeps.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-vir-abstract', caption: 'Let Square override only name. What happens?' },
     { t: 'syntax', id: 'pure', title: 'A promise, and keeping it' },

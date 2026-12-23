@@ -6,7 +6,8 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-cpp-stl-find': prog`
-std::vector<int> v = {…};       // @start
+std::vector<int> v = // @start
+  {{=a}}; // @start
 auto it = std::find(            // @look
     v.begin(), v.end(), x);     // @look
 if (it != v.end())

@@ -24,7 +24,7 @@ std::ostream& operator<<(
       << p.y << ")";
   return out;                   // @back
 }
-Point p{…};                     // @start
+Point p{{=x}, {=y}};              // @start
 std::cout << p                  // @first
           << "!";               // @second
 // all printed   @after
@@ -36,7 +36,8 @@ struct Version {
       const Version&) const
       = default;
 };
-Version a{…}, b{…};             // @start
+Version a{{=a}};                // @start
+Version b{{=b}};                // @start
 std::cout << (a < b);           // @after
 `,
     'pl-cpp-ope-grid': prog`

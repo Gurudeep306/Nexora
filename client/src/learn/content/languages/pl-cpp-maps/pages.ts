@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const map: Page = {
   id: 'map',
   title: 'map: look it up by key',
-  summary: 'Pairs of key and value, always in the order of the keys.',
+  summary: 'Keys with values, always in order.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-map-find', caption: 'Seven keys, three looks at most. A million keys need about twenty.' },
     { t: 'syntax', id: 'map', title: 'Put in, look up, walk' },
@@ -60,7 +60,7 @@ Read more: Josuttis, *The C++ Standard Library*, chapter 7, on sets and maps.`,
 const brackets: Page = {
   id: 'brackets',
   title: 'What [] really does',
-  summary: 'It hands you the value, and makes one if there is none.',
+  summary: 'Gives the value, or makes a new one.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-map-count', caption: 'Missing key: made with 0 first. That is why no `if` is needed.' },
     { t: 'syntax', id: 'count', title: 'Counting, line by line' },
@@ -101,7 +101,7 @@ const brackets: Page = {
 const sets: Page = {
   id: 'sets',
   title: 'set: each one once',
-  summary: 'Only keys, sorted, without repeats. Good at "the next one after x".',
+  summary: 'Only keys, sorted, no repeats.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-map-bound', caption: 'Set the clock to a bus time, then to 60.' },
     { t: 'syntax', id: 'set', title: 'Four questions to a set' },
@@ -154,7 +154,7 @@ const sets: Page = {
 const unordered: Page = {
   id: 'unordered',
   title: 'The unordered pair',
-  summary: 'unordered_map and unordered_set: faster lookups, no order.',
+  summary: 'Faster lookups, no order.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-map-hash', caption: 'Two keys in one bucket is normal. Long chains are not.' },
     { t: 'syntax', id: 'unordered', title: 'The same calls, another inside' },

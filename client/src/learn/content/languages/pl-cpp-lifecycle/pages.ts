@@ -4,8 +4,8 @@ import type { Page } from '@/learn/types'
 
 const life: Page = {
   id: 'life',
-  title: 'Born in order, gone in reverse',
-  summary: 'The destructor runs by itself, at a place you can point to.',
+  title: 'Birth and end',
+  summary: 'The destructor runs by itself.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-lif-life', caption: 'This is why C++ needs no garbage collector and no "finally".' },
     { t: 'syntax', id: 'destructor', title: 'The one with the wave' },
@@ -60,7 +60,7 @@ Read more: Stroustrup, *A Tour of C++*, chapter 6. C++ Core Guidelines [C.30](ht
 const copy: Page = {
   id: 'copy',
   title: 'Copying',
-  summary: 'In C++, = makes a second object. Nothing is shared.',
+  summary: 'In C++, = makes a second object.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-lif-copy', caption: 'A list in Python or Java behaves differently: there, both names share one list.' },
     { t: 'syntax', id: 'copy', title: 'Two ways to copy' },
@@ -100,7 +100,7 @@ const copy: Page = {
 const move: Page = {
   id: 'move',
   title: 'Moving',
-  summary: 'When the old one is no longer needed, take what it has.',
+  summary: 'Take from an object that is done.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-lif-move', caption: 'The copy grew with the number of items. The move does not.' },
     { t: 'syntax', id: 'move', title: 'Permission to take' },
@@ -155,7 +155,7 @@ Read more: Meyers, *Effective Modern C++*, Items 23 and 14. C++ Core Guidelines 
 
 const pass: Page = {
   id: 'pass',
-  title: 'Into a function and out again',
+  title: 'In and out of functions',
   summary: 'When a copy is made, and when not.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-lif-pass', caption: 'Returning a local vector is cheap. Do not be afraid to do it.' },
@@ -209,8 +209,8 @@ Read more: Meyers, *Effective Modern C++*, Item 25. C++ Core Guidelines [F.16](h
 
 const rules: Page = {
   id: 'rules',
-  title: 'Write all of them, or none',
-  summary: 'The rule of five, and why the rule of zero is better.',
+  title: 'All five, or none',
+  summary: 'The rule of five, and the rule of zero.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-lif-owner', caption: 'The compiler copies member by member. For a pointer, that is not enough.' },
     { t: 'syntax', id: 'five', title: 'The five that belong together' },

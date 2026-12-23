@@ -4,8 +4,8 @@ import type { Page } from '@/learn/types'
 
 const object: Page = {
   id: 'object',
-  title: 'Data and its functions together',
-  summary: 'A class is a plan. Objects are the things made from it.',
+  title: 'Data with functions',
+  summary: 'A class is a plan, an object is one of it.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-cla-this', caption: '`this` is the hidden extra argument of every member function.' },
     { t: 'syntax', id: 'class', title: 'The plan, and a thing made from it' },
@@ -60,7 +60,7 @@ Read more: C++ Core Guidelines [C.2](https://isocpp.github.io/CppCoreGuidelines/
 const build: Page = {
   id: 'build',
   title: 'Constructors',
-  summary: 'The function that runs when an object is made.',
+  summary: 'What runs when an object is made.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-cla-build', caption: 'After the constructor, every member has a sensible value. That is its whole job.' },
     { t: 'syntax', id: 'ctor', title: 'The name of the class, and a colon' },
@@ -117,8 +117,8 @@ Read more: Meyers, *Effective C++*, Item 4. C++ Core Guidelines [C.47](https://i
 
 const guard: Page = {
   id: 'private',
-  title: 'private: a rule that always holds',
-  summary: 'Hide the data, and offer functions that keep it right.',
+  title: 'private keeps a rule',
+  summary: 'Hide the data, keep the rule.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-cla-guard', caption: 'Make one amount larger than all there is.' },
     { t: 'syntax', id: 'access', title: 'What others may touch' },
@@ -173,7 +173,7 @@ Read more: Meyers, *Effective C++*, Item 22: declare data members private. Strou
 const constant: Page = {
   id: 'const',
   title: 'const and static',
-  summary: 'Functions that promise to change nothing, and values that belong to the class.',
+  summary: 'What must not change, and what is shared.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-cla-static', caption: 'An object holds what is its own. The class holds what all share.' },
     { t: 'syntax', id: 'const-static', title: 'Two small words' },

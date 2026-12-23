@@ -13,7 +13,8 @@ struct Shape {
   { return "Shape"; }
 };
 struct Circle : Shape {
-  std::string kind() const override
+  std::string kind()
+    const override
   { return "Circle"; }
 };
 // Square and Star likewise

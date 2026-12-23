@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const derive: Page = {
   id: 'derive',
   title: 'A Dog is an Animal',
-  summary: 'Start from a class that exists, and add what is new.',
+  summary: 'Take a class and add what is new.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-inh-inside', caption: 'Animal is the base class, Dog the derived class.' },
     { t: 'syntax', id: 'derive', title: 'A colon, and public' },
@@ -100,7 +100,7 @@ const order: Page = {
 const slicing: Page = {
   id: 'slicing',
   title: 'Slicing',
-  summary: 'A copy into the base type keeps only the base part.',
+  summary: 'A copy into the base loses the rest.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-inh-slice', caption: 'The compiler says nothing, because an Animal can be made from an Animal.' },
     { t: 'syntax', id: 'slice', title: 'One sign makes the difference' },
@@ -152,7 +152,7 @@ Read more: C++ Core Guidelines [C.67](https://isocpp.github.io/CppCoreGuidelines
 const has: Page = {
   id: 'has-a',
   title: 'Is a, or has a?',
-  summary: 'Most of the time a member is the better choice.',
+  summary: 'A member is usually the better choice.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-inh-has', caption: 'Say it aloud: "a car is an engine" sounds wrong, and it is wrong.' },
     { t: 'syntax', id: 'has', title: 'A member instead of a base' },

@@ -62,8 +62,8 @@ The C++ Core Guidelines ask for this in [F.21](https://isocpp.github.io/CppCoreG
 
 const tuple: Page = {
   id: 'tuple',
-  title: 'tuple: as many as you like',
-  summary: 'And a short way to compare by several things.',
+  title: 'tuple: many in one',
+  summary: 'And how to compare by several things.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-uti-tuple', caption: 'Make the years differ. How many parts are looked at then?' },
     { t: 'syntax', id: 'tuple', title: 'Places are fixed at compile time' },
@@ -158,8 +158,8 @@ Read more: Stroustrup, *A Tour of C++*, chapter 15. [eel.is/c++draft/optional](h
 
 const ranges: Page = {
   id: 'ranges',
-  title: 'ranges: steps joined by a pipe',
-  summary: 'Say what should happen to each item. The work waits until you ask.',
+  title: 'ranges: a pipe of steps',
+  summary: 'The work waits until you ask.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-uti-ranges', caption: 'Ask for 4. Now the pipe has to look further.' },
     { t: 'syntax', id: 'views', title: 'Read it from left to right' },

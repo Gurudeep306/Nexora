@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const plus: Page = {
   id: 'plus',
   title: 'a + b is a call',
-  summary: 'Your own types can use + just like int does.',
+  summary: 'Your own types can use + as well.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-ope-plus', caption: 'std::string has done this all along: "a" + "b".' },
     { t: 'syntax', id: 'plus', title: 'A function with an odd name' },
@@ -68,7 +68,7 @@ Read more: C++ Core Guidelines [C.160 to C.168](https://isocpp.github.io/CppCore
 const print: Page = {
   id: 'print',
   title: 'Print your own type',
-  summary: 'Teach the stream what your object looks like.',
+  summary: 'Tell the stream what it looks like.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-ope-print', caption: 'The left side of << is always a stream. That is why it cannot be a member of Point.' },
     { t: 'syntax', id: 'print', title: 'Take the stream, hand it back' },
@@ -109,7 +109,7 @@ const print: Page = {
 const compare: Page = {
   id: 'compare',
   title: 'Compare: == and <=>',
-  summary: 'Two short lines give you all six comparisons.',
+  summary: 'Two lines give you all six.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-ope-three', caption: 'People call <=> the spaceship.' },
     { t: 'syntax', id: 'default', title: 'Let the compiler write it' },
@@ -163,7 +163,7 @@ Read more: Josuttis, *C++20 – The Complete Guide*, chapter 1. [eel.is/c++draft
 const index: Page = {
   id: 'index',
   title: '[ ] and ( )',
-  summary: 'Make your object feel like a vector, or like a function.',
+  summary: 'An object like a vector, or a function.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-ope-grid', caption: 'Images, game boards and matrices are stored like this.' },
     { t: 'syntax', id: 'index', title: 'Hand back the cell, not its value' },

@@ -5,7 +5,7 @@ import type { Page } from '@/learn/types'
 const sort: Page = {
   id: 'sort',
   title: 'sort',
-  summary: 'Two iterators in, the range between them in order.',
+  summary: 'A range goes in, and it comes out in order.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-alg-sort', caption: 'Try a vector that is sorted already: a bad pivot costs more. The library picks better ones.' },
     { t: 'syntax', id: 'sort', title: 'All of it, or a part' },
@@ -61,7 +61,7 @@ Read more: [eel.is/c++draft/sort](https://eel.is/c++draft/sort). Josuttis, *The 
 const order: Page = {
   id: 'order',
   title: 'Your own order',
-  summary: 'Hand sort a small function that says who comes first.',
+  summary: 'You say who comes first.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-alg-order', caption: 'You never move anything. You only answer yes or no.' },
     { t: 'syntax', id: 'lambda', title: 'The question, written down' },
@@ -117,7 +117,7 @@ Read more: Meyers, *Effective STL*, Item 21: always have comparison functions re
 const search: Page = {
   id: 'search',
   title: 'Search by halving',
-  summary: 'In a sorted range, twenty looks find one in a million.',
+  summary: 'Twenty looks find one in a million.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-alg-bound', caption: 'Look for 35, which is not there. The answer is where it would go.' },
     { t: 'syntax', id: 'bounds', title: 'Three questions' },
@@ -173,7 +173,7 @@ const search: Page = {
 const remove: Page = {
   id: 'remove',
   title: 'remove, then erase',
-  summary: 'Why taking items out needs two steps, and how to write it in one.',
+  summary: 'Why taking items out needs two steps.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-alg-remove', caption: 'One walk, and each item moves at most once.' },
     { t: 'syntax', id: 'erase', title: 'The old way and the short way' },
@@ -227,8 +227,8 @@ Read more: Meyers, *Effective STL*, Item 32: follow remove-like algorithms by er
 
 const whole: Page = {
   id: 'whole',
-  title: 'One call instead of a loop',
-  summary: 'Add up, count, change and find the best, each by its name.',
+  title: 'One call, no loop',
+  summary: 'Every common loop has a name.',
   blocks: [
     { t: 'viz', algo: 'pl-cpp-alg-whole', caption: 'The start value can be anything, and it decides the type of the sum.' },
     { t: 'syntax', id: 'whole', title: 'The name says what it does' },

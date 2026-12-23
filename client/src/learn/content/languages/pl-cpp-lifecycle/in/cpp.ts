@@ -24,14 +24,16 @@ int main() {                 // @start
 }                            // @end,after
 `,
     'pl-cpp-lif-copy': prog`
-std::vector<int> a = {…};    // @start
+std::vector<int> a = // @start
+  {{=a}}; // @start
 std::vector<int> b = a;      // @room,copy
 b[0] = 99;                   // @change
 std::cout << a[0] << " "     // @after
           << b[0];
 `,
     'pl-cpp-lif-move': prog`
-std::vector<int> a = {…};    // @start
+std::vector<int> a = // @start
+  {{=a}}; // @start
 std::vector<int> b =         // @take
     std::move(a);            // @allow,empty
 std::cout << a.size() << " " // @after
@@ -47,7 +49,7 @@ V make() {
   V r = {…};                     // @build
   return r;                      // @return
 }
-V v = {…};                       // @start
+V v = {{=a}};                   // @start
 by_copy(v);
 by_ref(v);
 V w = make();                    // @land
@@ -57,7 +59,8 @@ V w = make();                    // @land
 class Buffer {
   int* data;
 public:
-  Buffer(int n) : data(new int[n]) {}
+  Buffer(int n)
+    : data(new int[n]) {}
   ~Buffer() { delete[] data; }  // @second
 };
 {

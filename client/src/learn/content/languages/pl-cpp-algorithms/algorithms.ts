@@ -69,7 +69,7 @@ export const split: Algorithm = {
         }
         if (!asked && hi - lo > 2) {
           asked = true
-          t.ask({ q: `${m - lo} of these ${hi - lo} are smaller than ${p}. Where does ${p} belong?`, answer: `With ${m - lo} item${m - lo === 1 ? '' : 's'} before it`, wrong: ['At the front', 'In the middle', 'Nobody can say yet'].filter((w) => !(w === 'At the front' && m === lo)), why: 'The smaller ones come before it, the others after it. That is its final place.' })
+          t.ask({ q: `${m - lo} of these ${hi - lo} are smaller than ${p}. What is its place?`, answer: String(m), wrong: [String(lo), String(hi - 1), String(Math.floor((lo + hi - 1) / 2))].slice(0, 3), why: 'The smaller ones come before it, the others after it. That is its final place.' })
         }
         const x = A.get(m)!
         if (m !== lo) {
@@ -124,7 +124,7 @@ export const byLength: Algorithm = {
           C.set(0, String(yes))
           if (!asked && x.length === y.length) {
             asked = true
-            t.ask({ q: `${x} and ${y} have the same length. What does shorter("${x}", "${y}") say?`, answer: 'false', wrong: ['true', 'equal'], why: 'Less means strictly less. For equal items the answer is false both ways.' })
+            t.ask({ q: `${y} is as long. Is ${x} shorter?`, answer: 'false', wrong: ['true', 'equal'], why: 'Less means strictly less. For equal items the answer is false both ways.' })
           }
           t.step('ask', `Is ${x} shorter than ${y}? ${yes ? 'Yes, so they trade places.' : 'No, so it stays behind.'}`)
           if (!yes) break
@@ -135,7 +135,7 @@ export const byLength: Algorithm = {
         C.set(0, '')
         t.step('placed', `${x} has its place among the first ${i + 1}.`)
       }
-      if (!asked) t.ask({ q: 'Two words of the same length: what does shorter(a, b) say?', answer: 'false', wrong: ['true', 'equal'], why: 'Less means strictly less.' })
+      if (!asked) t.ask({ q: 'Same length: what does shorter(a, b) say?', answer: 'false', wrong: ['true', 'equal'], why: 'Less means strictly less.' })
       t.step('after', 'Shortest first. Words of equal length kept their old order, as stable_sort promises.')
     })
   },
@@ -182,8 +182,8 @@ export const bounds: Algorithm = {
         if (looks === 1)
           t.ask({
             q: `The middle one is ${a[mid]}. What is ruled out?`,
-            answer: less ? 'Everything up to it' : 'Everything after it',
-            wrong: [less ? 'Everything after it' : 'Everything up to it', 'Only this one'],
+            answer: less ? 'Up to it' : 'After it',
+            wrong: [less ? 'After it' : 'Up to it', 'Only it'],
             why: less ? `${a[mid]} is less than ${x}, and all before it are no larger.` : `${a[mid]} is not less than ${x}. It may be the first such item, but none after it can be.`,
           })
         t.step('look', less ? `${a[mid]} is less than ${x}. It and all before it are out.` : `${a[mid]} is not less than ${x}. The answer is here or before.`)
@@ -235,7 +235,7 @@ export const compact: Algorithm = {
       })
       A.clear().ptr('from', null).ptr('to', null).ptr('first', to)
       for (let k = 0; k < to; k++) A.role(k, 'done')
-      t.ask({ q: 'remove_if has finished. What is v.size() now?', answer: String(a.length), wrong: [String(to), String(a.length - 1), '0'], why: 'An algorithm sees only iterators. It cannot make the vector shorter.' })
+      t.ask({ q: 'remove_if has finished. What is v.size() now?', answer: String(a.length), wrong: [String(to), '0'], why: 'An algorithm sees only iterators. It cannot make the vector shorter.' })
       for (let k = to; k < a.length; k++) A.role(k, 'dim')
       t.step('returned', `The vector still has ${a.length} items. From \`first\` on, there are only leftovers.`)
       for (let k = a.length - 1; k >= to; k--) A.remove(k)
@@ -270,7 +270,7 @@ export const fold: Algorithm = {
         A.clear().ptr('it', i)
         S.clear()
         for (let k = 0; k < i; k++) A.role(k, 'dim')
-        if (i === a.length - 1) t.ask({ q: `sum is ${sum}, and ${x} is the last item. What comes back?`, answer: String(sum + x), wrong: [String(sum + x - s0), String(sum), String(sum + x + 1)], why: 'The start value counts too.' })
+        if (i === a.length - 1) t.ask({ q: `sum is ${sum}, and ${x} is the last. What comes back?`, answer: String(sum + x), wrong: [String(sum + x - s0), String(sum)], why: 'The start value counts too.' })
         const old = sum
         sum += x
         S.set(0, sum)

@@ -46,7 +46,7 @@ export const brackets: Algorithm = {
         const top = S.peek()?.v
         if (!asked) {
           asked = true
-          t.ask({ q: `Next comes ${c}. What must be on top of the stack?`, answer: OPENS[c], wrong: ['(', '[', '{', 'Nothing'], why: 'The bracket opened last has to be closed first.' })
+          t.ask({ q: `Next comes ${c}. What must be on top?`, answer: OPENS[c], wrong: ['(', '[', '{'], why: 'The bracket opened last has to be closed first.' })
         }
         if (top === OPENS[c]) {
           A.role(i, 'active')
@@ -99,7 +99,7 @@ export const turns: Algorithm = {
         time++
         if (need[i] && line.length > 1 && !asked) {
           asked = true
-          t.ask({ q: `${name(i)} worked for a second and is not finished. Where does it go?`, answer: 'To the back of the queue', wrong: ['It stays at the front', 'Second in the queue'], why: 'A queue lets you add only at the back.' })
+          t.ask({ q: `${name(i)} is not finished. Where does it go?`, answer: 'To the back', wrong: ['It stays put', 'One place back'], why: 'A queue lets you add only at the back.' })
         }
         Q.clear()
         Q.pop()
@@ -171,7 +171,7 @@ export const heap: Algorithm = {
       t.print(String(a[0]))
       t.step('top', `top reads the largest: ${a[0]}. Nothing changes.`)
       T.clear()
-      t.ask({ q: `Now pop takes ${a[0]} away. What will be on top in the end?`, answer: String(next[1]), wrong: [String(a[a.length - 1]), String(a[2]), String(a[1])], why: 'The heap mends itself until the largest that is left stands on top.' })
+      t.ask({ q: `pop takes ${a[0]} away. What is on top then?`, answer: String(next[1]), wrong: [String(a[a.length - 1]), String(a[2]), String(a[1])], why: 'The heap mends itself until the largest that is left stands on top.' })
       const last = a.pop()!
       T.remove(ids.pop()!)
       a[0] = last

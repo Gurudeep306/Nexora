@@ -13,7 +13,8 @@ std::cout << v.size() << " "    // @after
           << v.capacity();
 `,
     'pl-cpp-seq-shift': prog`
-std::vector<int> v = {…};       // @start
+std::vector<int> v = // @start
+  {{=a}}; // @start
 v.insert(v.begin() + k, 99);    // @insert
 // one more item in v   @after
 `,
@@ -26,7 +27,8 @@ d.push_front(1);                // @front
 std::cout << d[i];              // @read
 `,
     'pl-cpp-seq-list': prog`
-std::list<int> l = {…};         // @start
+std::list<int> l = // @start
+  {{=a}}; // @start
 auto it = std::prev(l.end());   // @walk
 l.insert(it, x);                // @insert
 // l has one more box   @after
