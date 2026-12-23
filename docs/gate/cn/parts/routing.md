@@ -95,5 +95,5 @@ figures themselves, so the course's final animation can take them one by one: `r
 
 ## What the bank needs
 
-The stored solutions of all 16 questions are filler: subnetting formulas under Dijkstra questions, two labelled SQL or
-aptitude, options called wrong without a reason. Each needs a real solution and trick, in `src/gate/solutions/`.
+All 16 questions have a full solution in `src/gate/solutions/`. None has its trick in the form the benchmark asks for
+(the move, **Works when**, **Fails when**), so the `shortcut` field of each is written with the lessons.

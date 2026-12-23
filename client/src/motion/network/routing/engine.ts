@@ -242,3 +242,59 @@ export function flood(net: Net, from: string, o: { once: boolean; ttl?: number }
   }
   return out
 }
+
+/* ------------------------------------------------- distance vector against link state */
+
+/**
+ * After a change, how many routers forward as they will in the end, hop by hop:
+ * distance vector (rounds of vectors) beside link state (both ends flood their
+ * new packet; a router is right as soon as it has both).
+ */
+export function race(net: Net, now: Net, limit = 16): { dv: string[]; ls: string[] }[] {
+  const run = dvRun(dvChange(dvRun(dvStart(net, { limit })).at(-1)!, now), 60)
+  const goal = JSON.stringify
+  const last = run.at(-1)!
+  const ends = net.nodes.filter((r) => goal(neighbours(net, r)) !== goal(neighbours(now, r)))
+  const floods = ends.map((r) => flood(now, r, { once: true }))
+  const has = (f: Hop[], r: string, from: string, k: number) => r === from || (k > 0 && !!f.length && f[Math.min(k, f.length) - 1].have.includes(r))
+  return run.map((s, k) => ({
+    dv: net.nodes.filter((r) => goal(s.table[r]) === goal(last.table[r])),
+    ls: net.nodes.filter((r) => ends.every((e, i) => has(floods[i], r, e, k) || distances(now, e)[r] === INF)),
+  }))
+}
+
+/* ------------------------------------------------------------- path vector */
+
+export interface Told {
+  /** The path each network uses to the origin, itself first; null when it has none. */
+  paths: Record<string, string[] | null>
+  /** Paths sent back to a network that is already on them: refused. */
+  refused: { from: string; to: string; path: string[] }[]
+}
+/** Path vector as in BGP without private policies: fewest networks win, then the first name. */
+export function pathVector(net: Net, origin: string): Told[] {
+  let paths: Told['paths'] = Object.fromEntries(net.nodes.map((n) => [n, n === origin ? [n] : null]))
+  const out: Told[] = [{ paths, refused: [] }]
+  for (;;) {
+    const refused: Told['refused'] = []
+    const next = { ...paths }
+    for (const n of net.nodes) {
+      if (n === origin) continue
+      let best: string[] | null = null
+      for (const [v] of neighbours(net, n)) {
+        const p = paths[v]
+        if (!p) continue
+        if (p.includes(n)) refused.push({ from: v, to: n, path: p })
+        else if (!best || p.length + 1 < best.length) best = [n, ...p]
+      }
+      next[n] = best
+    }
+    const same = JSON.stringify(next) === JSON.stringify(paths)
+    paths = next
+    if (same) {
+      out.push({ paths, refused })
+      return out
+    }
+    out.push({ paths, refused })
+  }
+}

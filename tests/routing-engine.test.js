@@ -101,7 +101,8 @@ test('every routing figure fits a phone and a page, gives a reason for each step
   const six = { nets: [{ name: 'Six', lines: ['R1 R2 6', 'R1 R3 3', 'R2 R3 2', 'R2 R4 7', 'R3 R5 9', 'R4 R5 1', 'R4 R6 8', 'R5 R6 4'] }], at: { R1: [0, 0], R2: [1.6, 0], R3: [0, 1.2], R4: [1.6, 1.2], R5: [0, 2.4], R6: [1.6, 2.4] } };
   const line = { nets: [{ name: 'Line', lines: ['A B', 'B C'] }], to: 'C', lost: ['B', 'C'] };
   const update = { router: 'R', links: { X: 3, Y: 2, Z: 5 }, said: { X: { P: 7, Q: 4 }, Y: { P: 6, Q: 6 }, Z: { P: 5, Q: 8 } } };
-  const cases = { journey: [four], rounds: [four, five], map: [four, five], loss: [line, four, five], dijkstra: [five, six], flood: [five, six], forward: [five, six], idle: [six], update: [update] };
+  const three = { nets: [{ name: 'Three', lines: ['X Y 4', 'Y Z 1', 'X Z 50'] }], at: { X: [0.8, 0], Y: [0, 1], Z: [1.6, 1] }, to: 'X', link: ['X', 'Y'], costs: [1, 60] };
+  const cases = { change: [three], first: [{}], race: [{ ...four, lost: ['B', 'C'] }, { ...five, lost: ['D', 'E'] }], inside: [{}], paths: [four, five], journey: [four], rounds: [four, five], map: [four, five], loss: [line, four, five], dijkstra: [five, six], flood: [five, six], forward: [five, six], idle: [six], update: [update] };
   assert.deepEqual(Object.keys(cases).sort(), Object.keys(P.views).sort(), 'every view is drawn here');
   for (const [name, all] of Object.entries(cases))
     for (const data of all)
