@@ -1,0 +1,841 @@
+[
+  {
+    "id": "nx-cd-03-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which string proves that this grammar is ambiguous?\n\n```\nS → A B\nA → a A | a\nB → a B | b\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a b`"
+      },
+      {
+        "l": "B",
+        "t": "`a a b`"
+      },
+      {
+        "l": "C",
+        "t": "`b`"
+      },
+      {
+        "l": "D",
+        "t": "`a b b`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A makes one or more a's. B makes any number of a's and then one b.",
+      "In `a a b` the middle a can belong to A or to B: `a a · b` and `a · a b`. Two trees.",
+      "In `a b` the only a must belong to A, so there is one tree. `b` and `a b b` are not in the language."
+    ],
+    "concept": "Two variables side by side that can share a token: ask whether the token can move over the border.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A needs at least one a, so B gets only the b. One tree."
+      }
+    ],
+    "blocks": [
+      "trick-cut",
+      "ex-no-sign"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many parse trees has the string `a b a b a`?\n\n```\nS → a S b S | S a | ε\n```",
+    "answer": 3,
+    "solution": [
+      "Top rule `S → S a`: the last a is written by it, and `a b a b` is left. It has 1 tree.",
+      "Top rule `S → a S b S`: the first S must be ε, because `b a` cannot be made. The last S makes `a b a`.",
+      "`a b a` has 2 trees itself: `S a` around `a b`, or `a S b S` with the last a inside.",
+      "Together $1 + 2 = 3$."
+    ],
+    "concept": "Add over the top rules, and multiply when a piece has more than one tree.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Two top rules, but one of them leaves a piece with two trees."
+      }
+    ],
+    "blocks": [
+      "trick-cut"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars are ambiguous?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → S a S | b`"
+      },
+      {
+        "l": "B",
+        "t": "`S → a S | b S | c`"
+      },
+      {
+        "l": "C",
+        "t": "`L → L , id | id , L | id`"
+      },
+      {
+        "l": "D",
+        "t": "`S → a S b | a b`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: S stands at both ends of one rule, and S is useful. `b a b a b` has two trees.",
+      "C: L comes back on the left in one rule and on the right in another. `id , id` comes from both.",
+      "B: the next token names the rule, so there is no choice.",
+      "D: S stands in the middle, not at an end, and the length says how often the first rule is used."
+    ],
+    "concept": "Look only at the ends of the rules, and only at useful variables.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "A variable in the middle, with tokens on both sides, leaves no choice."
+      }
+    ],
+    "blocks": [
+      "trick-signs",
+      "fig-signs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many tokens has the **shortest** string with two parse trees?\n\n```\nS → a S b | a a S b b | c\n```",
+    "answer": 5,
+    "solution": [
+      "Both long rules keep the same S, so compare what they write.",
+      "One use of the second rule writes the same tokens as two uses of the first: `a a … b b`.",
+      "End as cheaply as possible, with c: `a a c b b` has 5 tokens."
+    ],
+    "concept": "One long rule can do the work of a short rule used twice.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "`a c b` comes only from the first rule."
+      }
+    ],
+    "blocks": [
+      "trick-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many parse trees has the string `if if x else if x else x`?\n\n```\nS → if S | if S else S | x\n```",
+    "answer": 3,
+    "solution": [
+      "Number the ifs 1, 2, 3. The first else can belong to if 2 or to if 1, and if 3 stands behind it.",
+      "First else to if 1: the statement behind it is `if x else x`, and if 1 is used up. The second else belongs to if 3. 1 tree.",
+      "First else to if 2: the second else can belong to if 3, or to if 1, because if 2 is used up. 2 trees.",
+      "Together $1 + 2 = 3$."
+    ],
+    "concept": "Count by the home of the first else, then look at what is still free.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That is the number of trees with the nearest-if rule, not with this grammar."
+      }
+    ],
+    "blocks": [
+      "trick-choose",
+      "fig-else"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which grammars are repairs of this one: the same language, and one parse tree for each string?\n\n```\nS → S + S | ( S ) | id\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → S + T | T`, `T → ( S ) | id`"
+      },
+      {
+        "l": "B",
+        "t": "`S → T + S | T`, `T → id`"
+      },
+      {
+        "l": "C",
+        "t": "`S → S + id | ( S ) | id`"
+      },
+      {
+        "l": "D",
+        "t": "`S → T + S | T`, `T → ( S ) | id`"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A and D put the sum on one side and the operands in T. Both make every sum with brackets, with one tree each.",
+      "A groups from the left and D from the right. The question asks only about the strings, so both are repairs.",
+      "B has no brackets: `( id )` is lost.",
+      "C cannot make `id + ( id )`, because only id may stand behind +."
+    ],
+    "concept": "A repair keeps every string. The side of the grouping is a second question.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Test a bracket on both sides of the +."
+      }
+    ],
+    "blocks": [
+      "trick-three-strings",
+      "ex-two-repairs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-02-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true for this grammar?\n\n```\nP → Q & P | Q\nQ → Q @ R | R\nR → ~ R | id\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`@` has higher precedence than `&`"
+      },
+      {
+        "l": "B",
+        "t": "`&` is right associative"
+      },
+      {
+        "l": "C",
+        "t": "`~ id @ id` means `~ ( id @ id )`"
+      },
+      {
+        "l": "D",
+        "t": "`id @ id @ id` means `id @ ( id @ id )`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "P writes `&`, Q writes `@`, R writes `~`. R is farthest from the start.",
+      "So `~` is done first, then `@`, then `&`. A is true and C is false.",
+      "P comes back on the right of `&`: B is true.",
+      "Q comes back on the left of `@`, so the first `@` is done first. D is false."
+    ],
+    "concept": "Name the writer of each operator, then the side on which it comes back.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "R is farther from the start than Q, so the sign belongs to the first id alone."
+      }
+    ],
+    "blocks": [
+      "trick-writer",
+      "trick-side"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-02-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "An expression without brackets, `a # b @ c # d`, has a parse tree that means `(a # (b @ c)) # d`. Which statements **must** be true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`#` is left associative"
+      },
+      {
+        "l": "B",
+        "t": "`@` has higher precedence than `#`"
+      },
+      {
+        "l": "C",
+        "t": "`@` is left associative"
+      },
+      {
+        "l": "D",
+        "t": "`#` is right associative"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "The first `#` hangs on the left branch of the second: `#` is left associative.",
+      "`b @ c` hangs on the **right** branch of a `#`. With equal precedence and grouping from the left, `a # b` would have been done first. So `@` is stronger.",
+      "`@` occurs once, so the tree says nothing about its side."
+    ],
+    "concept": "An operator shows its side only when it hangs under itself.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It can be true, but this tree does not say it."
+      }
+    ],
+    "blocks": [
+      "fig-from-tree",
+      "ex-silent-tree"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-02-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`*` is stronger than `-`, and both are **right** associative. Which operator is the root of the tree of `a - b * c - d * e`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "the first `-`"
+      },
+      {
+        "l": "B",
+        "t": "the second `-`"
+      },
+      {
+        "l": "C",
+        "t": "the first `*`"
+      },
+      {
+        "l": "D",
+        "t": "the second `*`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The weakest operator is done last, so the root is a `-`.",
+      "From the right, the last `-` is done before the first one.",
+      "So the first `-` is the root: `a - ((b * c) - (d * e))`."
+    ],
+    "concept": "Weakest operator: right associative means the first one is the root.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the root if `-` is left associative."
+      }
+    ],
+    "blocks": [
+      "trick-root"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`-` has the highest precedence and is left associative, `+` is next and right associative, `*` is lowest and left associative. What is the value of `3 * 9 - 4 - 2 + 1 * 2`?",
+    "answer": 24,
+    "solution": [
+      "`-` first, from the left: $(9 - 4) - 2 = 3$. The line is `3 * 3 + 1 * 2`.",
+      "`+` next: $3 + 1 = 4$. The line is `3 * 4 * 2`.",
+      "`*` last: $12 \\cdot 2 = 24$."
+    ],
+    "concept": "Finish one level, write the shorter line, go on.",
+    "common_wrong": [
+      {
+        "answer": 23,
+        "why": "That is school precedence: 27 − 4 − 2 + 2."
+      }
+    ],
+    "blocks": [
+      "trick-rewrite",
+      "fig-evaluate"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`+` and `-` share the highest precedence and are **right** associative. `*` is lowest and left associative. What is the value of `2 * 10 - 3 + 4 - 1`?",
+    "answer": 8,
+    "solution": [
+      "`*` is weakest, so it cuts the line into `2` and `10 - 3 + 4 - 1`.",
+      "From the right: $4 - 1 = 3$, then $3 + 3 = 6$, then $10 - 6 = 4$.",
+      "$2 \\cdot 4 = 8$"
+    ],
+    "concept": "Operators on one level are done together, from the side the table names.",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "From the left: 10 − 3 + 4 − 1 = 10."
+      }
+    ],
+    "blocks": [
+      "trick-alternate",
+      "ex-shared-level"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-02-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "`+` is stronger and left associative, `/` is weaker and **right** associative. Which grammar says this?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`E → T / E | T`, `T → T + F | F`, `F → ( E ) | id`"
+      },
+      {
+        "l": "B",
+        "t": "`E → E / T | T`, `T → T + F | F`, `F → ( E ) | id`"
+      },
+      {
+        "l": "C",
+        "t": "`E → E + T | T`, `T → F / T | F`, `F → ( E ) | id`"
+      },
+      {
+        "l": "D",
+        "t": "`E → T / E | T`, `T → F + T | F`, `F → ( E ) | id`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The weaker operator belongs to the start variable: E writes `/`. This removes C.",
+      "`/` is right associative, so E comes back on the right: `T / E`. This removes B.",
+      "`+` is left associative, so T comes back on the left: `T + F`. This removes D."
+    ],
+    "concept": "Weakest at the start, and each variable comes back on the side of its associativity.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "E comes back on the left, so / would group from the left."
+      }
+    ],
+    "blocks": [
+      "trick-template",
+      "fig-levels"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-03-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these grammars are left recursive?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`S → A S a | b`, `A → c | ε`"
+      },
+      {
+        "l": "B",
+        "t": "`S → A S | b`, `A → c A | d`"
+      },
+      {
+        "l": "C",
+        "t": "`S → a A`, `A → S b | c`"
+      },
+      {
+        "l": "D",
+        "t": "`S → A b`, `A → B`, `B → S a | c`"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: A can become ε, and then S stands first in its own rule.",
+      "B: A always writes a token before S comes.",
+      "C: `A → S b` starts with S, but S starts with the token a. No way back.",
+      "D: S to A to B to S."
+    ],
+    "concept": "Follow the first symbols, and look behind every variable that can vanish.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "An arrow from A to S is not enough. There must be a way back from S to A."
+      }
+    ],
+    "blocks": [
+      "trick-first-symbol",
+      "fig-first-graph"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many of the four variables are left recursive?\n\n```\nS → A a | b\nA → B c | d\nB → A e | C\nC → c S\n```",
+    "answer": 2,
+    "solution": [
+      "Arrows: S to A, A to B, B to A, B to C. C starts with the token c.",
+      "The only loop is A to B to A.",
+      "S reaches the loop, but nothing leads back to S at the front. So A and B: 2."
+    ],
+    "concept": "A variable is left recursive when it can reach itself, not when it can reach a loop.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "S leads into the loop but is not on it."
+      }
+    ],
+    "blocks": [
+      "fig-first-graph"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-03-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The left recursion is removed by the usual method, with ε allowed. How many rules has the new grammar?\n\n```\nS → S a S | S b | c S | d\n```",
+    "answer": 5,
+    "solution": [
+      "Tails, behind the S at the front: `a S` and `b`.",
+      "Ends, which do not start with S: `c S` and `d`.",
+      "`S → c S S' | d S'` and `S' → a S S' | b S' | ε`: $2 + 3 = 5$."
+    ],
+    "concept": "n tails and m ends give m rules for A and n + 1 for A'.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The rule S' → ε is missing in this count."
+      }
+    ],
+    "blocks": [
+      "trick-count-rules",
+      "trick-tails"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-03-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which grammar is not left recursive and equivalent to `A → A a b | A c | b`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`A → b A'`, `A' → a b A' | c A' | ε`"
+      },
+      {
+        "l": "B",
+        "t": "`A → b A'`, `A' → a b A' | c A'`"
+      },
+      {
+        "l": "C",
+        "t": "`A → a b A' | c A'`, `A' → b A' | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`A → b A' | ε`, `A' → a b | c`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Ends: `b`. Tails: `a b` and `c`. So the strings are b and then any number of `a b` or `c`.",
+      "A is exactly this.",
+      "B never stops, because A' has no rule without A'. It makes no string at all.",
+      "C starts with a tail. D stops after one tail and also makes ε."
+    ],
+    "concept": "Read the grammar as ends, then tails. Then test the shortest string, here b.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Without A' → ε the derivation never ends."
+      }
+    ],
+    "blocks": [
+      "trick-tails"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The left recursion is removed with the order S, A. How many rules has the new grammar, S included?\n\n```\nS → A a | b\nA → S c | A d | e\n```",
+    "answer": 7,
+    "solution": [
+      "Put S into `A → S c`: `A → A a c | b c | A d | e`.",
+      "Tails: `a c` and `d`. Ends: `b c` and `e`.",
+      "A has 2 rules and A' has $2 + 1 = 3$. S keeps its 2 rules: $2 + 2 + 3 = 7$."
+    ],
+    "concept": "Substitute first, count the tails and ends after it.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "One rule is lost: either A' → ε, or one right side of S when it is put into A."
+      }
+    ],
+    "blocks": [
+      "trick-cut-loop",
+      "trick-count-rules"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-03-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The grammar is left-factored until no two rules of a variable start with the same symbol. How many rules has the result?\n\n```\nS → a b c | a b d | a e | f\n```",
+    "answer": 6,
+    "solution": [
+      "Three rules start with a: `S → a S' | f`, `S' → b c | b d | e`.",
+      "Two rules of S' start with b: `S' → b S'' | e`, `S'' → c | d`.",
+      "$2 + 2 + 2 = 6$"
+    ],
+    "concept": "Look at the new variable again after each round.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "One round only: S' still has two rules that start with b."
+      }
+    ],
+    "blocks": [
+      "ex-factor-eps",
+      "fig-factor"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-03-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The left recursion of `E → E * E | id` is removed by the usual method. Which statements about the new grammar H are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "H generates the same language"
+      },
+      {
+        "l": "B",
+        "t": "H is unambiguous"
+      },
+      {
+        "l": "C",
+        "t": "H is LL(1)"
+      },
+      {
+        "l": "D",
+        "t": "H is not left recursive"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "H is `E → id E'`, `E' → * E E' | ε`.",
+      "The method keeps every string and removes the recursion: A and D are true.",
+      "`id * id * id` still has two trees: the second * can belong to the inner E or to the outer E'. B is false.",
+      "An ambiguous grammar is never LL(1), so C is false."
+    ],
+    "concept": "A repair keeps the promise in its name and no other.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "No left recursion is needed for LL(1), but it is not enough."
+      }
+    ],
+    "blocks": [
+      "fig-promise",
+      "ex-still-two"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-04-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A declaration is `int`, one or more names `id` with commas between them, and `;`. Which grammars generate exactly these declarations?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`D → int L ;`, `L → L , id | id`"
+      },
+      {
+        "l": "B",
+        "t": "`D → int id R`, `R → , id R | ;`"
+      },
+      {
+        "l": "C",
+        "t": "`D → int L ;`, `L → id , L | ε`"
+      },
+      {
+        "l": "D",
+        "t": "`D → int L`, `L → id ; | id , L`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Smallest: `int id ;`. A, B and D make it. C cannot: it makes `int ;` and `int id , ;`.",
+      "One more name: `int id , id ;` is made by A, B and D.",
+      "In A, B and D every round adds a comma together with a name, so no comma is left over."
+    ],
+    "concept": "Smallest string, one more item, and the most likely mistake.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Each name brings its own comma, also the last one."
+      }
+    ],
+    "blocks": [
+      "trick-smallest",
+      "ex-trailing"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a correct call, commas stand only **between** the names, and there may be no names at all. How many tokens has the shortest string of this grammar that is **not** a correct call?\n\n```\nC → id ( A )\nA → A , id | id | ε\n```",
+    "answer": 5,
+    "solution": [
+      "`id ( )` has 3 tokens and is correct. `id ( id )` has 4 tokens and is correct.",
+      "From ε, one use of `A → A , id` gives `, id`.",
+      "`id ( , id )` has 5 tokens."
+    ],
+    "concept": "An empty list and a list with commas need two variables.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "`id ( , )` is not generated: each comma comes with a name."
+      }
+    ],
+    "blocks": [
+      "ex-call"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which programs does this grammar generate?\n\n```\nS → id = e | while e S | { L }\nL → L ; S | S\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "`{ id = e ; id = e }`"
+      },
+      {
+        "l": "B",
+        "t": "`{ id = e ; }`"
+      },
+      {
+        "l": "C",
+        "t": "`while e { id = e }`"
+      },
+      {
+        "l": "D",
+        "t": "`while e id = e ; id = e`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "`;` stands between statements and only inside a block.",
+      "A: two statements with one `;` between them. Yes.",
+      "B: nothing stands behind the `;`. No.",
+      "C: a block with one statement is a statement, so it can be the body. D has a `;` outside a block. No."
+    ],
+    "concept": "Between, or after each? Look at the end of the block.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is the style of C, where each statement brings its own semicolon."
+      }
+    ],
+    "blocks": [
+      "trick-between",
+      "trick-body"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-04-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A block holds zero or more statements `s`, and **each** is followed by `;`. Which rules for L make `B → { L }` right, with one tree for each block?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`L → L s ; | ε`"
+      },
+      {
+        "l": "B",
+        "t": "`L → L L | s ; | ε`"
+      },
+      {
+        "l": "C",
+        "t": "`L → L ; s | s`"
+      },
+      {
+        "l": "D",
+        "t": "`L → L s ; | s ;`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Smallest block: `{ }`. C and D cannot make it.",
+      "B makes the right strings, but L stands at both ends of a rule: more than one tree.",
+      "A adds `s ;` in each round and starts from ε. The number of statements fixes the tree."
+    ],
+    "concept": "Test the empty block first, then look for the sign of ambiguity.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The language is right. The question also asks for one tree."
+      }
+    ],
+    "blocks": [
+      "trick-between",
+      "ex-loose-list"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cd-03-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`*` is stronger than `-`, and both are left associative. How many of the five pairs of brackets are redundant?\n\n`( ( a - b ) - ( c * d ) ) - ( e - ( f - g ) )`",
+    "answer": 3,
+    "solution": [
+      "`( a - b )` stands on the left of an equal operator: redundant. `( c * d )` is stronger than its neighbours: redundant.",
+      "The pair around both of them stands on the left of `-`: redundant.",
+      "`( e - … )` and `( f - g )` stand on the right of an equal operator: both are needed.",
+      "3 pairs go: `a - b - c * d - ( e - ( f - g ) )`."
+    ],
+    "concept": "Equal operators: the side decides.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Only the pair around c * d is stronger inside, but the left side of an equal operator needs no pair either."
+      }
+    ],
+    "blocks": [
+      "trick-neighbours",
+      "fig-brackets"
+    ],
+    "source": "nexora"
+  }
+]

@@ -1,0 +1,22 @@
+{
+ "kind": "matching",
+ "figure": "count",
+ "title": "Not equal: end anywhere but at 0",
+ "hint": "Run aabbcc, then add one c.",
+ "syms": [
+  "a",
+  "b",
+  "c"
+ ],
+ "weights": [
+  2,
+  -2,
+  1
+ ],
+ "op": "≠",
+ "tries": [
+  "aabbcc",
+  "aabb",
+  "abbcc"
+ ]
+}

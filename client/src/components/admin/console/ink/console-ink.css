@@ -248,8 +248,5 @@
 :root[data-ui='ink'] .aci-keys dd { display: flex; gap: 4px; margin: 0; }
 
 /* A section's file on its way. */
-:root[data-ui='ink'] .aci-loading { display: grid; gap: var(--s5); }
-:root[data-ui='ink'] .aci-loading > span { block-size: 128px; border-radius: var(--r-md); background-color: var(--surface-1); }
-:root[data-ui='ink'] .aci-loading > span + span { block-size: 360px; }
 /* ⌘K has one field, focused from the start: its caret is the focus mark. */
 :root[data-ui='ink'] [data-slot='command-input-wrapper'] [data-slot='command-input']:focus-visible { outline: none; box-shadow: none; }

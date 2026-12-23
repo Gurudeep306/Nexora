@@ -1,0 +1,22 @@
+{
+  "kind": "turing",
+  "show": "rings",
+  "title": "One unknown fact, two possible places",
+  "hint": "The class that is certain is the smallest ring around both chips.",
+  "drops": [
+    {
+      "title": "If the claim is true",
+      "text": "Then L holds every string over {a, b}. That is regular.",
+      "items": [
+        { "label": "L if true: Σ*", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "If the claim is false",
+      "text": "Then L is aⁿbⁿ. One stack is enough, and no guess is needed.",
+      "items": [
+        { "label": "L if false: aⁿbⁿ", "ring": "DCFL" }
+      ]
+    }
+  ]
+}

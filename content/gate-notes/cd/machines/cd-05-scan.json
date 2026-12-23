@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "lr0/scan",
+  "title": "Every conflict of a grammar",
+  "hint": "Red is the set in hand. Orange sets had a conflict already.",
+  "data": {"grammars": [{"name": "With an ε-rule", "rules": ["S → A b", "A → a A | ε"]}, {"name": "Same right side", "rules": ["S → A c | B d", "A → a", "B → a"]}, {"name": "No conflict", "rules": ["S → ( S ) | a"]}]}
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/place",
+  "title": "LL(1) but not SLR(1)",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two empty variables",
+        "rules": [
+          "S → A x A y | B y B x",
+          "A → ε",
+          "B → ε"
+        ]
+      }
+    ]
+  }
+}

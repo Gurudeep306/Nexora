@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "One tree fits both lists",
+  "data": {
+    "stack": true,
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "void d() { }",
+          "void c() { d(); }",
+          "void b() { }",
+          "void a() { b(); c(); }",
+          "void main() { a(); }"
+        ]
+      }
+    ]
+  }
+}

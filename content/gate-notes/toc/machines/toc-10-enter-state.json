@@ -1,0 +1,7 @@
+{
+  "kind": "decide",
+  "title": "Halting, dressed as “does M enter state q?”",
+  "hint": "Compare a machine that stops with one that loops.",
+  "scene": "enter",
+  "run": "stops"
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/table",
+  "title": "A row without a type",
+  "data": {
+    "tries": [
+      {
+        "name": "sum",
+        "lines": [
+          "int a;",
+          "a = 5;",
+          "sum = a;"
+        ]
+      }
+    ]
+  }
+}

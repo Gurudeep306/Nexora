@@ -1,0 +1,75 @@
+{
+ "title": "Two states, one memory",
+ "hint": "Compare where q1 and q2 go.",
+ "tabs": [
+  "run"
+ ],
+ "tries": [
+  "0",
+  "1",
+  "01"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1"
+  ],
+  "start": "q0",
+  "accept": [
+   "q1",
+   "q2"
+  ],
+  "states": [
+   {
+    "id": "q0",
+    "at": [
+     0,
+     0.7
+    ],
+    "means": "nothing has been read"
+   },
+   {
+    "id": "q1",
+    "at": [
+     1.3,
+     0
+    ],
+    "means": "one symbol: 0"
+   },
+   {
+    "id": "q2",
+    "at": [
+     1.3,
+     1.4
+    ],
+    "means": "one symbol: 1"
+   },
+   {
+    "id": "q3",
+    "at": [
+     2.6,
+     0.7
+    ],
+    "means": "two or more symbols"
+   }
+  ],
+  "delta": {
+   "q0": {
+    "0": "q1",
+    "1": "q2"
+   },
+   "q1": {
+    "0": "q3",
+    "1": "q3"
+   },
+   "q2": {
+    "0": "q3",
+    "1": "q3"
+   },
+   "q3": {
+    "0": "q3",
+    "1": "q3"
+   }
+  }
+ }
+}

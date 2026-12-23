@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "ll/first",
+  "title": "Three variables, all can vanish",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → A B C",
+          "A → a A | ε",
+          "B → b B | ε",
+          "C → c | A"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "pushdown",
+ "title": "A rule that starts with itself",
+ "show": "grammar",
+ "picks": [
+  {
+   "name": "Grammar",
+   "rules": "E -> E+a | a",
+   "tries": [
+    "a+a",
+    "a",
+    "a+"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "compiler",
+ "view": "code/ask-postfix",
+ "title": "Write the postfix form",
+ "hint": "A wrong answer is read back to you as the expression it means.",
+ "data": {
+  "expr": "a - (b + c) * d"
+ }
+}

@@ -1330,6 +1330,10 @@
         {
           "title": "B, C, D fail",
           "body": "B: P = {0}. C: P = {0, …, 1000}. D: P = {1000, 1001, …}. Each meets its hypothesis but not ∀x P(x)."
+        },
+        {
+          "title": "Conclude",
+          "body": "Option A is the principle of mathematical induction: a base case at $0$ and a step that goes up reach every natural number. The other three leave some numbers unreached. The answer is option (A)."
         }
       ],
       "answer": {
@@ -1924,7 +1928,7 @@
           "reason": "Both are the stated purpose of backpatching."
         }
       ],
-      "shortcut": "Backpatching = \"one-pass code generation for Boolean expressions and flow of control\" — the dragon book's own definition.",
+      "shortcut": "Backpatching has three lists: true, false and next. The first two belong to Boolean expressions, the third to statements. So both uses are meant: (C).\n\n- **Works when:** the question asks what backpatching **can** be used for.\n- **Fails when:** it says that backpatching **needs** two passes, or that jumps back must be patched. The start of a loop is already known.",
       "pitfalls": [
         "Thinking backpatching applies only to jumps in Boolean expressions; statement lists (`nextlist`) use the same idea."
       ],
@@ -2105,7 +2109,7 @@
           "reason": "Rule 1 is not S-attributed: $B.i$ and $A.i$ are inherited."
         }
       ],
-      "shortcut": "Child attribute on the left of \"=\" ⇒ not S. If that child reads a sibling to its **right** ⇒ not L either.",
+      "shortcut": "Read the name before each `=`. Rule 1: child A takes from B, which comes later: neither. Rule 2: child D takes from C, which comes before: L, not S. Rule 3: only the parent: both. So C.\n\n- **Works when:** all assignments of a rule are tested; one bad one is enough.\n- **Fails when:** a child takes the parent's synthesized attribute. No later child is in sight, and it is still not L.",
       "pitfalls": [
         "Calling an attribute synthesized just because it has the same name `i` everywhere; what matters is whether it is defined at the head or at a child.",
         "Forgetting that S-attributed ⊂ L-attributed, so Rule 3 is both."
@@ -2355,7 +2359,7 @@
           "reason": "Decidable languages include non-CFLs such as $a^n b^n c^n$."
         }
       ],
-      "shortcut": "DPDA = DCFL; the only option that is a subset of DCFL is \"regular\".",
+      "shortcut": "“Any” means the **whole** class must fit inside the DCFLs. B, C and D all contain $ww^R$, which no DPDA accepts. Only A is left.\n\n- **Works when:** the option speaks about every language of a class.\n- **Fails when:** the option names one language. $a^nb^n$ is not regular, and a DPDA still accepts it.",
       "pitfalls": [
         "Assuming determinism does not matter for PDAs as it does not for finite automata — for PDAs nondeterminism is strictly more powerful."
       ],
@@ -2411,7 +2415,7 @@
           "reason": "Emptiness is decidable by the generating-symbols fixpoint algorithm."
         }
       ],
-      "shortcut": "For CFLs: emptiness, finiteness, membership — decidable. Anything comparing two languages (=, ⊆, ∩ = ∅) or \"= Σ*\" — undecidable.",
+      "shortcut": "Look for the option that does not **compare** a CFG with another language. A, B and C compare two languages. D looks at one grammar only, and emptiness is easy. D.\n\n- **Works when:** each comparison needs the complement of a CFL, or cuts two CFLs.\n- **Fails when:** the comparison is with a regular set on the outside. “$L(G_1) \\subseteq L(R)$” compares, and is still decidable.",
       "pitfalls": [
         "Thinking (C) is decidable because $R$ is regular: even the simplest regular $R = \\Sigma^*$ already gives universality.",
         "Thinking (B) reduces to emptiness: the intersection of two CFLs need not be context-free."
@@ -3043,7 +3047,7 @@
           "reason": "(iii)–(b) is false: regular languages are closed under complementation (complement the final states of a DFA)."
         }
       ],
-      "shortcut": "Among the three classes only CFLs fail complementation, so (b) can pair only with (i). That kills (A) and (D) immediately; (B) and (C) contain only true facts.",
+      "shortcut": "Of the three classes only the CFLs break under a bar. So (b) can stand only beside (i). That kills A and D at once. B and C use only true facts: unions are safe in all three classes, and ∩ is safe for recursive and regular.\n\n- **Works when:** the list has regular, context-free and recursive languages.\n- **Fails when:** deterministic CFLs or RE languages are in the list. DCFLs keep the bar but lose the union. RE loses the bar.",
       "pitfalls": [
         "Treating it as a one-to-one matching and rejecting (B) or (C) because each class can satisfy several properties.",
         "Forgetting that CFLs are closed under union but not intersection."
@@ -3963,7 +3967,7 @@
           "reason": "SLR(1) fails: with FOLLOW$(A)=\\{a,c\\}$, state $\\{S\\to d\\cdot c, A\\to d\\cdot\\}$ conflicts on $c$ (and $\\{S\\to bd\\cdot a, A\\to d\\cdot\\}$ on $a$)."
         }
       ],
-      "shortcut": "This is the textbook \"LALR but not SLR\" pattern: the same reduction $A\\to d$ is followed by $a$ in one context and $c$ in the other, and each context also has a shift on the *other* symbol. FOLLOW mixes the two contexts; LR(1) keeps them apart, and the cores differ so LALR does too.",
+      "shortcut": "Open only the states with `A → d•`. After `d`: shift `c`, and here `a` follows A. After `bd`: shift `a`, and here `c` follows A. FOLLOW(A) = `{a, c}` clashes in both, the real lookaheads in neither. The items differ, so nothing merges: LALR(1), not SLR(1), option C.\n\n- **Works when:** you check every state that holds the finished item.\n- **Fails when:** two such states have the same items. Then unite their lookaheads before you say LALR(1).",
       "pitfalls": [
         "Assuming any grammar that is not SLR(1) must fail LALR(1) too.",
         "Thinking LALR merging always introduces conflicts — it only merges states with identical cores.",
@@ -4271,6 +4275,10 @@
         {
           "title": "Option by option",
           "body": "(A) the four corner minterms written out plus $xz$: same set. (B) has $w\\overline{x}yz = m_{11}$ (a 0) and lacks $m_8, m_{10}$. (C) has $w\\overline{x}\\,\\overline{y}z = m_9$ (a 0) and lacks $m_2, m_{10}$. (D) $\\overline{x}\\,\\overline{z} + xz$ is the minimal form."
+        },
+        {
+          "title": "Conclude",
+          "body": "(A) and (D) give exactly the eight 1s of the map, so both represent $F$. (B) and (C) do not. The answer is (A) and (D)."
         }
       ],
       "answer": {
@@ -5194,7 +5202,7 @@
           "reason": "Two parse trees: `if b then if b then a else a` for G1, `if b then if b then c else if b then c else c` for G2."
         }
       ],
-      "shortcut": "Both grammars have two $S$-alternatives that can begin with `if`, so neither is LL(1) — that settles (A), (B), (C). For (D), remember that the correct matched/unmatched grammar needs the then-part *and* the else-part of a matched statement to be matched; G2 allows an unmatched else-part.",
+      "shortcut": "Both grammars have two choices of S that can start with `if`. So neither is LL(1): C is true, A and B false. For D, look at the part before `else`: G2 lets an unmatched `if` stand after `else`, so the next `else` can belong to either. **C and D**.\n\n- **Works when:** two choices share a first token: that settles LL(1).\n- **Fails when:** you use it for D as well. A common start says nothing about ambiguity: `S → a b | a c` is unambiguous.",
       "pitfalls": [
         "Assuming G2 is the textbook unambiguous dangling-else fix — the else-branch of $M$ is $S$, not $M$.",
         "Thinking left factoring G1 makes it unambiguous — it remains ambiguous."
@@ -5368,7 +5376,7 @@
           "reason": "The condition $\\#_a = \\#_b$ is unbounded; the mod-7 restriction does not make it finite-state."
         }
       ],
-      "shortcut": "Bounded counting (mod $k$) is regular; comparing two unbounded counts ($\\#_a = \\#_b$, $a^nb^n$) is not — even when intersected with a regular condition.",
+      "shortcut": "Search each option for two **free** counts that must agree. A: none. C: only remainders. B: no c is allowed, so $m = n$. D: $\\#_a = \\#_b$. So **A and C**.\n\n- **Works when:** the counts that are compared have no limit.\n- **Fails when:** an equality comes together with a limit. “$\\#_a(w) = \\#_b(w)$ and $\\#_a(w) \\le 7$” is a finite set, so it is regular.",
       "pitfalls": [
         "Thinking the regular intersection in (B) or the mod condition in (D) \"tames\" the language.",
         "Confusing (C) with (D): (C) never compares $a$ with $b$."
@@ -6403,7 +6411,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Mod-$p$ product automaton over symbols coprime to $p$: states = the $p - 1$ non-zero residues, all distinguishable ⇒ $7 - 1 = 6$.",
+      "shortcut": "7 is prime and no symbol is a multiple of 7, so the product is never 0. The symbol 3 alone reaches every other value: 1, 3, 2, 6, 4, 5. So 6 states.\n\n- **Works when:** the modulus is prime and some symbol reaches every value. Check that symbol.\n- **Fails when:** the symbols reach fewer values. With only 1, 2 and 4 the product stays in {1, 2, 4}: 3 states, not 6.",
       "pitfalls": [
         "Adding a state for residue 0 or a dead state (answer 7): 0 is unreachable and the DFA is already complete.",
         "Thinking only residues 1–4 are reachable because the alphabet is $\\{1,2,3,4\\}$."

@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "Two leftmost derivations",
+  "hint": "The same order in both, and still two trees.",
+  "rules": [
+    "S → SS | a"
+  ],
+  "tries": [
+    "aaa",
+    "aa"
+  ],
+  "max": 5
+}

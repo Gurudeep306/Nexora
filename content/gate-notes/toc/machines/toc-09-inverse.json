@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "sift",
+  "title": "Search for the input that gives this value",
+  "hint": "The wait ends because the value is known to occur.",
+  "what": "square",
+  "start": 25
+}

@@ -1,0 +1,4 @@
+{
+  "title": "SLR, LALR and CLR",
+  "summary": "One question, three answers: when may the parser reduce? Build each table, count its states, merge the sets, and say which method takes a grammar."
+}

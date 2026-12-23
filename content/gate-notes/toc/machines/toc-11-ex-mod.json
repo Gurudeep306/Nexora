@@ -1,0 +1,10 @@
+{
+  "kind": "revision",
+  "show": "path",
+  "title": "A remainder and an exact count",
+  "hint": "Which question does each language stop at?",
+  "cases": [
+    "mod3",
+    "equal"
+  ]
+}

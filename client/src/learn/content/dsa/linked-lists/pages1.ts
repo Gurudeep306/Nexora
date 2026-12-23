@@ -465,7 +465,7 @@ ListNode* sortedInsert(ListNode* head, int x) {
     {
       t: 'viz',
       algo: 'll-sorted-insert',
-      ask: [{ at: 'init', q: 'll-q-ask-sorted-stop' }],
+      ask: [{ at: 'walk', q: 'll-q-ask-sorted-stop' }],
       caption: 'Insert 16 into a sorted list: prev walks while the next value is smaller, then two writes splice it in.',
     },
     {

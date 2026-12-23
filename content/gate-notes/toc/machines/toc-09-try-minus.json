@@ -1,0 +1,34 @@
+{
+  "kind": "turing",
+  "show": "make",
+  "title": "Build it: take one away",
+  "ask": "Fill the table so that a binary number becomes one smaller: 100 becomes 011. The width stays fixed, as in a register, so 000 wraps round to 111.",
+  "clue": "Copy the plan of “add one”: walk to the right end, then change digits from the right until the borrowing stops.",
+  "upTo": 6,
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      {
+        "id": "right"
+      },
+      {
+        "id": "borrow"
+      }
+    ],
+    "start": "right",
+    "accept": ["halt"],
+    "rules": {
+      "right": {
+        "0": ["right", "=", "R"],
+        "1": ["right", "=", "R"],
+        "⊔": ["borrow", "=", "L"]
+      },
+      "borrow": {
+        "0": ["borrow", "1", "L"],
+        "1": ["halt", "0", "S"],
+        "⊔": ["halt", "=", "S"]
+      }
+    }
+  }
+}

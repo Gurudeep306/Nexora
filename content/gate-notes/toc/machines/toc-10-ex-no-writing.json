@@ -1,0 +1,56 @@
+{
+  "kind": "decide",
+  "title": "Only blanks to read",
+  "scene": "run",
+  "machine": {
+    "start": "a",
+    "states": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "delta": {
+      "a ␣": [
+        "b",
+        "␣",
+        "R"
+      ],
+      "b ␣": [
+        "c",
+        "␣",
+        "R"
+      ],
+      "c ␣": [
+        "d",
+        "␣",
+        "L"
+      ],
+      "d ␣": [
+        "e",
+        "␣",
+        "R"
+      ],
+      "e ␣": [
+        "c",
+        "␣",
+        "R"
+      ]
+    }
+  },
+  "input": "",
+  "from": 0,
+  "cells": 5,
+  "steps": 5,
+  "watch": "state",
+  "start": {
+    "title": "5 states, and no writing",
+    "text": "Every cell is blank and stays blank. Only the state can tell two moments apart."
+  },
+  "end": {
+    "title": "6 moments, 5 states",
+    "text": "State c came twice. From here the machine repeats itself.",
+    "result": "Still running after 5 steps: it never stops."
+  }
+}

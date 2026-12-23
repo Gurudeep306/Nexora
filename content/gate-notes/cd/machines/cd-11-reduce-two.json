@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "blocks/reduce",
+ "title": "The counter goes up by 2",
+ "data": {
+  "tries": [
+   {
+    "name": "Steps of 2",
+    "lines": [
+     "i = 1",
+     "t = 8 * i",
+     "s = s + t",
+     "i = i + 2",
+     "if i < n goto 2"
+    ]
+   }
+  ]
+ }
+}

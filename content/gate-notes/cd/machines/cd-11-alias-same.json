@@ -1,0 +1,23 @@
+{
+ "kind": "compiler",
+ "view": "blocks/alias",
+ "title": "Storing what was read",
+ "data": {
+  "cells": [
+   5,
+   2,
+   7,
+   4
+  ],
+  "read": "x = a[i]",
+  "store": "a[j] = x",
+  "again": "y = a[i]",
+  "i": "i",
+  "j": "j",
+  "at": [
+   2,
+   2
+  ],
+  "plus": 0
+ }
+}

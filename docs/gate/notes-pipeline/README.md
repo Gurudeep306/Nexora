@@ -9,12 +9,14 @@ The four subjects to build now, in this order:
 | Order | Subject | Key | PYQs | Notes state today | Subject file |
 |---|---|---|---|---|---|
 | 1 | Discrete Mathematics | `dm` | 392 | Outline done (8 ch, 33 lessons); Ch 1 published; Ch 2 has a plan only | [`dm.md`](dm.md) |
-| 2 | Theory of Computation | `toc` | 306 | Nothing yet | [`toc.md`](toc.md) |
-| 3 | Compiler Design | `cd` | 214 | Nothing yet | [`cd.md`](cd.md) |
+| 2 | Theory of Computation | `toc` | 306 | Outline done (11 ch, 42 lessons), built in parallel parts | [`toc.md`](toc.md) |
+| 3 | Compiler Design | `cd` | 214 | Published (14 ch, 43 lessons, 2026-12) | [`cd.md`](cd.md) |
 | 4 | Computer Organisation & Architecture | `coa` | 272 | Nothing yet | [`coa.md`](coa.md) |
 
 The rules for animations and Live Labs are in [`animations.md`](animations.md).
 The prompt for the agent that does the work is in [`VIBE_PROMPT.md`](VIBE_PROMPT.md).
+**Theory of Computation does not follow §0's length and example counts:** the owner asked for
+short, to-the-point lessons (2026-12-22). Its bar is in [`toc.md`](toc.md). Compiler Design follows it ([`cd.md`](cd.md)).
 **Discrete Mathematics has its own job book and prompt:** [`dm.md`](dm.md) and
 [`VIBE_PROMPT_DM.md`](VIBE_PROMPT_DM.md). Use those for `dm`.
 

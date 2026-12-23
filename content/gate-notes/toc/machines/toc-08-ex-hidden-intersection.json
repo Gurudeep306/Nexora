@@ -1,0 +1,10 @@
+{
+ "kind": "matching",
+ "figure": "closure",
+ "title": "Where complement leads",
+ "hint": "Complement twice and a union give an intersection.",
+ "ops": [
+  "complement",
+  "meet"
+ ]
+}

@@ -10,6 +10,7 @@ import type { Frame, Lang, Role, Structure } from './types'
 import { CallsView, OutputView, VarsView } from './views/Side'
 import { ROLE_LABEL, rolesIn } from './views/stage'
 import { MotionStage } from '@/motion/MotionStage'
+import { useInView } from '@/motion/inView'
 import { ROLE_TONE, onStageOf, traceFrames } from '@/motion/adapt/trace'
 import { registerScene, touchScene } from '@/voice/scene/active'
 import type { WhatIf } from '@/voice/scene/parse'
@@ -220,9 +221,11 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const [voiceHit, setVoiceHit] = useState(0)
   const stageRef = useRef<HTMLDivElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
-  // Figures play by themselves once they are in view, and hold still while the
-  // reader hovers or focuses them, scrolls away, asks for less motion, or takes
-  // the controls (after which only the controls move it).
+  // Figures play by themselves whenever they come on screen (motion/inView.ts),
+  // from the start again if they had finished, and hold still while focused by
+  // keyboard, scrolled away, under reduced motion, or once the reader takes the
+  // controls. Hovering never holds one: the pointer usually rests on the figure
+  // as the page scrolls.
   const still = useReducedMotion()
   const [hold, setHold] = useState(false)
   const [touched, setTouched] = useState(!autoplay)
@@ -250,15 +253,14 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
     setTouched(true)
     setPlaying(true)
   }
-  const running = playing && at < last && !(hold && !touched) && !pending
+  const { seen: inView, on: onScreen } = useInView(stageRef)
+  const running = playing && onScreen && at < last && !(hold && !touched) && !pending
 
   useEffect(() => {
-    const el = rootRef.current
-    if (!el || still || touched || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.45 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [still, touched])
+    if (still || touched) return
+    if (inView) setIdx((i) => (i >= last ? 0 : i))
+    setPlaying(inView)
+  }, [inView, still, touched, last])
 
   // Scroll-sync: the paragraph in the middle of the screen picks the step.
   const [seen, setSeen] = useState<number | null | undefined>(syncTo)
@@ -419,9 +421,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
       onKeyDown={onKey}
       onPointerDown={() => touchScene(id)}
       onFocusCapture={() => touchScene(id)}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
+      onFocus={(e) => e.currentTarget.matches(':focus-visible, :has(:focus-visible)') && setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
       className={cn('viz-player vzi outline-none', focus && 'viz-focus', className)}
       data-voice-hit={voiceHit % 2 ? 'a' : voiceHit ? 'b' : undefined}

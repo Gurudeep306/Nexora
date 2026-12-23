@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "pump",
+ "title": "One more a needs many more b’s",
+ "hint": "Try to grow a’s and b’s together: the b’s never catch up.",
+ "languages": [
+  "square"
+ ]
+}

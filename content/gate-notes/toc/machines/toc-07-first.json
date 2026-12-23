@@ -1,0 +1,83 @@
+{
+ "kind": "pushdown",
+ "title": "A machine with a stack",
+ "hint": "On an arrow, a, X/XX means: read a with X on top, and put XX in its place. The left symbol is the new top.",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "tries": [
+    "aabb",
+    "aab",
+    "abb",
+    "ba"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "push",
+      "means": "store one X for each a"
+     },
+     {
+      "id": "pop",
+      "means": "each b takes one X away"
+     },
+     {
+      "id": "end",
+      "means": "only Z is left"
+     }
+    ],
+    "start": "push",
+    "bottom": "Z",
+    "accept": [
+     "end"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "push",
+      "a",
+      "Z",
+      "push",
+      "XZ"
+     ],
+     [
+      "push",
+      "a",
+      "X",
+      "push",
+      "XX"
+     ],
+     [
+      "push",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "b",
+      "X",
+      "pop",
+      ""
+     ],
+     [
+      "pop",
+      "",
+      "Z",
+      "end",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

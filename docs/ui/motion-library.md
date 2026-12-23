@@ -53,6 +53,13 @@ with it off, the solid look below draws and moves exactly as before.
   structure kind (`gallery.ts` adds the kinds the lessons do not draw) and a
   contact sheet of every step.
 
+Finite automata have their own drawing inside the library: `client/src/motion/automata/`, guide
+[`automata.md`](automata.md). It uses the same `Figure` shell through its `draw` prop. Strings and languages (cutting,
+joining, powers) are drawn the same way by `client/src/motion/strings/`, guide [`strings-figures.md`](strings-figures.md).
+Stack machines are drawn the same way by `client/src/motion/pushdown/`, guide [`pushdown.md`](pushdown.md).
+Turing machines, language classes and grammars at their gates live in `client/src/motion/turing/`: [`turing.md`](turing.md).
+The undecidability boards work the same way: `client/src/motion/decide/`, guide [`decide.md`](decide.md).
+
 ## The four ways an animation reaches the screen
 
 | Content | Written as | Drawn by |
@@ -124,6 +131,8 @@ Add the maker to `LESSONS` in `motion/lessons.ts` and the tests cover it.
 | `m.filemap(id, layers)` | a project's files in layer bands (the engineering Project map) | `file`, `imports`, `hop`, `rest` |
 | `m.system(id)` | machines on a grid, drawn with their insides and state (`parts.tsx`), joined by links | `part`, `load`, `connect`, `flow`, `traffic` (dots moving along a link, denser for a higher rate; still under reduced motion) |
 | `m.classes(id)` | a code design: class cards (kind line, name, fields, a rule, methods; rows wrap, never cut) on a grid of cells (`at: [col, row]`, columns and rows sized for the widest and tallest card over the run), and object cards with live field values | `card`, `row` (light one field or method row), `rest`, `relate` (UML ends: `extends` and `implements` a hollow triangle, `implements` and `uses` dashed, `has` a hollow diamond at the owner), `instance` (an object to its class, dashed), `call` (an arrow between object cards), `tone` |
+| `m.flow(id, edges)` | a flow graph of basic blocks: cards in rows, arrows at right angles in lanes of their own (`flow.ts`); one column where the columns do not fit. `edges` names every arrow of the run, so nothing moves when one appears | `block`, `edge`, `markEdge`, `line` (one line of a block), `sets` (words over the name and under the lines), `rest` |
+| `m.listing(id, lines)` | a program, one box per line, cut into named groups and rewritten line by line | `at`, `text`, `set`, `add`, `remove`, `beside` (a few words next to a line), `cut` |
 
 Shared verbs on `m`: `mark(ids, tone)`, `calm()`, `point(name, blockId, tone)`,
 `unpoint(name)`, `set({ var: value })` (the variables row), `link(...)`.
@@ -134,6 +143,11 @@ intervals), `venn` (two or three sets, shaded regions), `sequence` (lifelines an
 messages), `note` (an operator between structures, such as × or =), forests
 (`roots`), array `ranges`, bars (`level`) and dense cells, B-tree nodes (shape
 `keys`), dashed links and timeline `ticks`.
+
+**Program text** (opt in, on the structure `m.array` returns, as `a.s`): `tape: true` draws characters side by side
+without frames, wrapping like text, and each of its `ranges` as one solid piece (a token); `listing: true` puts lines of
+code under each other, with `ranges` as lit lines. Give their blocks `group` `'char'` or `'line'`. `snug: true` on a table
+keeps no room for row pointers, so three columns fit a phone. Helpers: `compiler/lexer/stage.ts` (`tape`, `box`, `listing`, `sheet`).
 
 **Tones mean state, never decoration**: `active` (changing now, the accent),
 `focus` (being looked at), `done` (finished or correct), `warn`, `error`,

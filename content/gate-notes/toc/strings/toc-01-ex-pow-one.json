@@ -1,0 +1,10 @@
+{
+  "title": "One string only",
+  "hint": "Each power has one dot, and it moves on by 2.",
+  "kind": "powers",
+  "lengths": {
+    "first": 2,
+    "every": 0,
+    "eps": false
+  }
+}

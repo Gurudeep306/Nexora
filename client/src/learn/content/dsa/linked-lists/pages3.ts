@@ -290,7 +290,7 @@ export const twoLists: Page = {
     {
       t: 'viz',
       algo: 'll-intersection',
-      ask: [{ at: 'init', q: 'll-q-ask-int-meet' }],
+      ask: [{ at: 'loop', q: 'll-q-ask-int-meet' }],
       caption: 'p walks A then B, q walks B then A. Clear the shared tail and both reach null together.',
     },
     {
@@ -579,7 +579,7 @@ export const regrouping: Page = {
     {
       t: 'viz',
       algo: 'll-odd-even',
-      ask: [{ at: 'init', q: 'll-q-ask-oddeven' }],
+      ask: [{ at: 'oddstep', q: 'll-q-ask-oddeven' }],
       caption: 'Two chains grow inside one list; one write joins them at the end.',
     },
     {

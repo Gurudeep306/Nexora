@@ -1,0 +1,10 @@
+{
+  "title": "Known: only A ∩ B",
+  "hint": "Rows are kinds of strings. A mark means: the language holds them.",
+  "scene": "follows",
+  "given": [
+    "A ∩ B"
+  ],
+  "want": "A",
+  "link": "none"
+}

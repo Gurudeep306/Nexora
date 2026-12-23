@@ -306,7 +306,7 @@ export const fastSlow: Page = {
     {
       t: 'viz',
       algo: 'll-middle',
-      ask: [{ at: 'init', q: 'll-q-ask-middle' }],
+      ask: [{ at: 'slow', q: 'll-q-ask-middle' }],
       caption: 'slow moves 1, fast moves 2. With 10 nodes, slow stops on the second middle.',
     },
     {
@@ -510,7 +510,7 @@ export const cycleDetection: Page = {
     {
       t: 'viz',
       algo: 'll-floyd',
-      ask: [{ at: 'init', q: 'll-q-ask-floyd-skip' }],
+      ask: [{ at: 'slow', q: 'll-q-ask-floyd-skip' }],
       caption: 'A loop after a stem of 3. Inside the loop the hare gains one node per round, so they must meet.',
     },
     {

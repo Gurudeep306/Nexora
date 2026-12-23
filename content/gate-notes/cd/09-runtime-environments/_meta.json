@@ -1,0 +1,4 @@
+{
+  "title": "Runtime environments",
+  "summary": "Where data lives while a program runs, what one call puts on the stack, and how a nested procedure finds the variables around it."
+}

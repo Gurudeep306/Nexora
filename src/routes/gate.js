@@ -21,42 +21,85 @@ const { rightShareMap } = require("../gate/community");
  * docs/gate/SOLUTION_AUTHORING.md) and are served one at a time by
  * GET /api/gate/questions/:id/solution, falling back to the legacy markdown
  * string in questions.json until a paper has been migrated.
+ *
+ * Mock questions (written by us, not from a past paper) live apart, one file
+ * per mock: src/gate/mocks/<paperId>.json = { paper, questions, solutions }.
+ * They are in `mockQuestions` / `mockPapers` and reachable through `byId`, but
+ * never in `questions` / `papers`, so every past-question list, count and the
+ * daily question stay past papers only.
  */
 
 const FILE = path.join(__dirname, "..", "gate", "questions.json");
 const SOL_DIR = path.join(__dirname, "..", "gate", "solutions");
 
+const mocksDir = () => process.env.GATE_MOCKS_DIR || path.join(__dirname, "..", "gate", "mocks");
+const MOCK_ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
 let bank = null;
-let lastMtime = 0;
+let lastMtime = "";
+
+/** A question as the bank keeps it. */
+const prepare = (q) => ({
+  ...q,
+  // Official figure first; draft SVG redraws are flagged (src/gate/figures.js).
+  figures: (q.figures || []).map(annotateFigure),
+  // One lower-cased haystack per question so search is a single scan.
+  _hay: [
+    q.text,
+    q.id,
+    q.number,
+    ...(q.options || []).map((o) => o.t),
+    ...(q.tags || []),
+    ...(q.figures || []).map((f) => f.alt),
+  ]
+    .join(" \u0000 ")
+    .toLowerCase(),
+});
+
+/** Every mock file, without its solutions (loadSolutions reads those when asked). */
+function readMocks() {
+  const dir = mocksDir();
+  const out = { mockPapers: [], mockQuestions: [] };
+  let files = [];
+  try {
+    files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  } catch (_) {
+    return out; // no mocks yet
+  }
+  for (const f of files) {
+    const id = f.slice(0, -5);
+    try {
+      const { paper, questions } = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+      if (!MOCK_ID_RE.test(id) || paper?.id !== id || !Array.isArray(questions)) throw new Error("paper.id must equal the file name, with a questions list");
+      out.mockPapers.push({ ...paper, count: questions.length, mock: true });
+      for (const q of questions) out.mockQuestions.push(prepare({ set: null, group: null, ...q, paper: id, mock: true }));
+    } catch (err) {
+      console.error(`[gate] cannot read mock ${f}: ${err.message}`);
+    }
+  }
+  return out;
+}
+
+const mtimeOf = (p) => {
+  try {
+    return fs.statSync(p).mtimeMs;
+  } catch (_) {
+    return 0;
+  }
+};
 
 function load() {
-  let mtime = 0;
-  try {
-    mtime = fs.statSync(FILE).mtimeMs;
-    if (bank && mtime === lastMtime) return bank;
-  } catch (_) {}
-  if (bank && mtime === 0) return bank;
+  const fileTime = mtimeOf(FILE);
+  if (bank && fileTime === 0) return bank;
+  const mtime = `${fileTime}:${mtimeOf(mocksDir())}`;
+  if (bank && mtime === lastMtime) return bank;
   lastMtime = mtime;
   const raw = JSON.parse(fs.readFileSync(FILE, "utf8"));
-  const rawQuestions = Array.isArray(raw) ? raw : (raw.questions || []);
-  const questions = rawQuestions.map((q) => ({
-    ...q,
-    // Official figure first; draft SVG redraws are flagged (src/gate/figures.js).
-    figures: (q.figures || []).map(annotateFigure),
-    // One lower-cased haystack per question so search is a single scan.
-    _hay: [
-      q.text,
-      q.id,
-      q.number,
-      ...(q.options || []).map((o) => o.t),
-      ...(q.tags || []),
-      ...(q.figures || []).map((f) => f.alt),
-    ]
-      .join(" \u0000 ")
-      .toLowerCase(),
-  }));
+  const questions = (Array.isArray(raw) ? raw : (raw.questions || [])).map(prepare);
   const baseObj = Array.isArray(raw) ? { version: 1, generated: "2026-10-05", papers: [], subjects: { CSE: {}, DA: {} } } : raw;
-  bank = { ...baseObj, questions, byId: new Map(questions.map((q) => [q.id, q])) };
+  const mocks = readMocks();
+  // Past questions last: a mock can never take a past question's id.
+  bank = { ...baseObj, questions, ...mocks, byId: new Map([...mocks.mockQuestions, ...questions].map((q) => [q.id, q])) };
   return bank;
 }
 
@@ -72,6 +115,16 @@ function terms(q) {
   return out.slice(0, 8);
 }
 
+/** A paper anyone can sit whole: a past paper, or a mock we wrote. */
+function findPaper(b, paperId) {
+  const mock = b.mockPapers.find((p) => p.id === paperId);
+  const paper = mock || b.papers.find((p) => p.id === paperId);
+  if (!paper) return null;
+  const questions = sortPaperQuestions((mock ? b.mockQuestions : b.questions).filter((x) => x.paper === paperId));
+  const title = mock ? mock.title : `GATE ${paper.exam} ${paper.year}${paper.set ? ` Set ${paper.set}` : ""}`;
+  return { paper, questions, title };
+}
+
 /** Public shape of a question: no search haystack, no legacy solution blob. */
 function strip(q) {
   const { _hay, solution, ...rest } = q;
@@ -80,15 +133,17 @@ function strip(q) {
 
 /** CBT mock exam: nothing that gives the answer away before submission. */
 function stripForExam(q) {
-  const { _hay, solution, answer, answerSource, confidence, reviewNote, needsReview, tags, ...rest } = q;
+  const { _hay, solution, answer, answerSource, confidence, reviewNote, needsReview, tags, basis, ...rest } = q;
   return rest;
 }
 
 /* Per-paper v2 solution files, loaded on first use and reloaded on change. */
 const solutionFiles = new Map();
+const MAX_SOLUTION_FILES = 80;
 function loadSolutions(paperId) {
-  if (!/^[a-z]+-\d{4}(-\d)?$/.test(String(paperId || ""))) return null;
-  const file = path.join(SOL_DIR, `${paperId}.json`);
+  const mock = load().mockPapers.some((p) => p.id === paperId);
+  if (!mock && !/^[a-z]+-\d{4}(-\d)?$/.test(String(paperId || ""))) return null;
+  const file = path.join(mock ? mocksDir() : SOL_DIR, `${paperId}.json`);
   let mtime = 0;
   try {
     mtime = fs.statSync(file).mtimeMs;
@@ -100,8 +155,10 @@ function loadSolutions(paperId) {
   if (hit && hit.mtime === mtime) return hit.solutions;
   try {
     const data = JSON.parse(fs.readFileSync(file, "utf8"));
-    const solutions = data && data.version === 2 && data.solutions ? data.solutions : {};
+    const solutions = data && (mock || data.version === 2) && data.solutions ? data.solutions : {};
     solutionFiles.set(paperId, { mtime, solutions });
+    // About 100 mocks at 300 KB each: keep the papers asked for lately.
+    if (solutionFiles.size > MAX_SOLUTION_FILES) solutionFiles.delete(solutionFiles.keys().next().value);
     return solutions;
   } catch (err) {
     console.error(`[gate] cannot read ${file}: ${err.message}`);
@@ -215,13 +272,25 @@ function createGateRouter() {
       }
     }
 
+    // What the test builder can draw on, per exam: past questions with an
+    // answer plus our mocks, by "subject" and by "subject/topic".
+    const forTests = { CSE: {}, DA: {} };
+    for (const q of [...b.questions, ...b.mockQuestions]) {
+      if (q.type === "DESC" || q.answer === null || q.answer === undefined) continue;
+      const n = forTests[q.exam === "DA" ? "DA" : "CSE"];
+      n[q.subject] = (n[q.subject] || 0) + 1;
+      if (q.topic) n[`${q.subject}/${q.topic}`] = (n[`${q.subject}/${q.topic}`] || 0) + 1;
+    }
+
     res.json({
       ok: true,
       generated: b.generated,
       total: b.questions.length,
       papers: b.papers,
+      // Whole mocks we wrote (GATE → Tests → Predicted mocks), kept apart from past papers.
+      mocks: b.mockPapers.map(({ id, exam, year, title, kind, number, count }) => ({ id, exam, year, title, kind, number, count })),
       subjects,
-      counts: { bySubject, byYear, byType, byExam },
+      counts: { bySubject, byYear, byType, byExam, forTests },
     });
   });
 
@@ -258,7 +327,8 @@ function createGateRouter() {
     // An explicit id list (e.g. the student's bookmarks), capped.
     const idSet = ids ? new Set(asList(ids).slice(0, 500)) : null;
 
-    let rows = b.questions.filter((x) => {
+    // Asked for by id (a test's questions, bookmarks): mock questions too.
+    let rows = (idSet ? [...b.questions, ...b.mockQuestions] : b.questions).filter((x) => {
       if (idSet && !idSet.has(x.id)) return false;
       if (exams.length && !exams.includes(x.exam)) return false;
       if (years.length && !years.includes(x.year)) return false;
@@ -355,7 +425,7 @@ function createGateRouter() {
     const b = load();
     const q = b.byId.get(req.params.id);
     if (!q) return res.status(404).json({ ok: false, error: "Unknown question" });
-    const samePaper = sortPaperQuestions(b.questions.filter((x) => x.paper === q.paper));
+    const samePaper = sortPaperQuestions((q.mock ? b.mockQuestions : b.questions).filter((x) => x.paper === q.paper));
     const i = samePaper.findIndex((x) => x.id === q.id);
     const group = q.group ? samePaper.filter((x) => x.group === q.group) : [];
     res.json({
@@ -378,10 +448,10 @@ function createGateRouter() {
      until /api/gate/evaluate returns them after submission. */
   router.get("/api/gate/paper/:paperId", (req, res) => {
     const b = load();
-    const paper = b.papers.find((p) => p.id === req.params.paperId);
-    if (!paper) return res.status(404).json({ ok: false, error: "Paper not found" });
+    const found = findPaper(b, req.params.paperId);
+    if (!found) return res.status(404).json({ ok: false, error: "Paper not found" });
 
-    const questions = sortPaperQuestions(b.questions.filter((x) => x.paper === paper.id));
+    const { paper, questions } = found;
 
     const gaQuestions = questions.filter((q) => q.section === "ga");
     const subQuestions = questions.filter((q) => q.section !== "ga");
@@ -418,10 +488,10 @@ function createGateRouter() {
   router.post("/api/gate/evaluate", async (req, res) => {
     const b = load();
     const { paperId, responses = {}, timeSpent = {} } = req.body || {};
-    const paper = b.papers.find((p) => p.id === paperId);
-    if (!paper) return res.status(404).json({ ok: false, error: "Paper not found" });
+    const found = findPaper(b, paperId);
+    if (!found) return res.status(404).json({ ok: false, error: "Paper not found" });
 
-    const questions = sortPaperQuestions(b.questions.filter((x) => x.paper === paper.id));
+    const { paper, questions } = found;
     const { summary, graded } = evaluatePaper(questions, responses, timeSpent);
     const { totalScore } = summary;
 
@@ -549,4 +619,4 @@ function createGateRouter() {
   return router;
 }
 
-module.exports = { createGateRouter, loadGateBank: load, sortPaperQuestions, strip, stripForExam, findGateQuestion, searchGateQuestions, getGateSolution, solutionText };
+module.exports = { createGateRouter, loadGateBank: load, findPaper, sortPaperQuestions, strip, stripForExam, findGateQuestion, searchGateQuestions, getGateSolution, solutionText };

@@ -674,11 +674,6 @@
  "client/src/explain/recorder.ts": {
   "colours": 1
  },
- "client/src/gate/GateAiReport.tsx": {
-  "caps": 2,
-  "icons": 1,
-  "radius": 5
- },
  "client/src/gate/GateBentoGrid.tsx": {
   "icons": 1
  },
