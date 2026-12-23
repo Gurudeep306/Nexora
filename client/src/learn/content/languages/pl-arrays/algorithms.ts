@@ -76,7 +76,7 @@ export const bounds: Algorithm = {
     return trace((t) => {
       const M = t.array('memory', ['?', ...a, '?'], { index: false, address: { base: 1000 - size, size } })
       M.range([{ from: 1, to: n, role: 'window', label: 'a' }])
-      t.step('start', 'a has 5 items, at positions 0 to 4. Around it lies memory that is not part of a.')
+      t.step('start', 'a has 5 items. Around it lies memory that is not part of a.')
       const inside = i >= 0 && i < n
       const read = (at: number, note: string) => {
         t.ask({ q: `What does a[${i}] give here?`, answer: String(a[at]), wrong: ['3', '4', '5', '1'].filter((v) => v !== String(a[at])).slice(0, 2) })
@@ -206,7 +206,7 @@ export const grow: Algorithm = {
           A = block()
           for (let k = 0; k < cap; k++) A.role(k, 'dim')
           t.step('bigger', `So get a new block somewhere else, with room for ${cap}.${lang === 'js' ? ' (The engine picks the size. Here it doubles.)' : ''}`, vars())
-          if (!copied) t.ask({ q: `The new block is empty. How many items are copied?`, answer: `All ${len}`, wrong: ['Only 1', 'None'] })
+          if (!copied) t.ask({ q: `How many items are copied over?`, answer: `All ${len}`, wrong: ['Only 1', 'None'] })
           for (let k = 0; k < len; k++) {
             A.set(k, old.get(k) ?? '')
             old.role(k, 'dim')

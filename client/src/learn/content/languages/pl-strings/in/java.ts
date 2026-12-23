@@ -32,20 +32,20 @@ System.out.println(fields.length);  // @after
 `,
     'pl-str-build': prog`
 String s = "";
-for (char c : word.toCharArray()) {  // @start
+for (var c : word.toCharArray()) {  // @start
     s = s + c;                       // @add
 }
 var sb = new StringBuilder();        // @room
-for (char c : word.toCharArray()) {
+for (var c : word.toCharArray()) {
     sb.append(c);                    // @push
 }
 System.out.println(sb);              // @after
 `,
     'pl-str-parse': prog`
 int n = 0;                            // @start
-for (char c : text.toCharArray()) {
+for (var c : text.toCharArray()) {
     if (c < '0' || c > '9') {         // @bad
-        throw new NumberFormatException();
+        return;    // not a number
     }
     n = n * 10 + (c - '0');           // @digit
 }

@@ -34,7 +34,7 @@ export const put: Algorithm = {
     const ws = words(inp.ws, ['tom', 'ravi', 'meena', 'asha', 'ravi'], 6)
     return trace((t) => {
       const H = t.hash('m', M, { label: 'the map: 5 buckets' })
-      t.step('start', 'An empty map. The bucket of a key is its number of letters. Real maps mix all the letters, so keys spread out better.')
+      t.step('start', 'An empty map. Count a key’s letters: that is its bucket.')
       const seen = new Set<string>()
       ws.forEach((w, k) => {
         const b = bucketOf(w)
@@ -44,7 +44,7 @@ export const put: Algorithm = {
         t.step('hash', `${why(w)}. Go straight to bucket ${b}.`, { key: w, bucket: b })
         if (k === ws.length - 1) {
           const keys = new Set(ws).size
-          t.ask({ q: `"${w}" goes in. How many keys does the map have then?`, answer: String(keys), wrong: [String(keys === seen.size ? keys + 1 : keys - 1), String(keys + 2)] })
+          t.ask({ q: `How many keys, once "${w}" is in?`, answer: String(keys), wrong: [String(keys === seen.size ? keys + 1 : keys - 1), String(keys + 2)] })
         }
         const at = H.buckets[b].findIndex((c) => String(c.v).startsWith(`${w}:`))
         H.clear()
@@ -61,7 +61,7 @@ export const put: Algorithm = {
       })
       H.clear()
       t.print(String(seen.size))
-      t.step('after', `${seen.size} key${seen.size === 1 ? '' : 's'}. Nobody ever searched the whole map.`, { keys: seen.size })
+      t.step('after', `${seen.size} key${seen.size === 1 ? '' : 's'}. Nobody ever searched the whole map. Real maps mix all the letters, so the keys spread out better.`, { keys: seen.size })
     })
   },
 }
@@ -136,7 +136,7 @@ export const count: Algorithm = {
         W.role(i, 'active')
         const old = n.get(c)
         n.set(c, (old ?? 0) + 1)
-        if (i === word.length - 1) t.ask({ q: `The last letter is '${c}'. What will its count be?`, answer: String((old ?? 0) + 1), wrong: [String(old ?? 0), String((old ?? 0) + 2)] })
+        if (i === word.length - 1) t.ask({ q: `What will the count of '${c}' be?`, answer: String((old ?? 0) + 1), wrong: [String(old ?? 0), String((old ?? 0) + 2)] })
         if (old === undefined) {
           K.push(`${c}: 1`)
           t.step('count', `'${c}' has no count yet. It starts at 0, and one more makes 1.`, { c, count: 1 })
@@ -175,7 +175,7 @@ export const ordered: Algorithm = {
       if (!tree) {
         const A = t.array('keys', ws, { label: 'the keys, as they came', index: false })
         const S = t.array('sorted', [], { label: 'sorted', index: false })
-        t.step('start', lang === 'c' || lang === 'go' ? 'The map gives no order you can use. So take its keys and sort them.' : 'The map keeps the order in which keys came. For another order, sort the keys.')
+        t.step('start', lang === 'c' || lang === 'go' ? 'The map gives no order you can use. So take its keys and sort them.' : 'The map keeps the order of arrival. So sort the keys.')
         first()
         const left = ws.map((w, i) => ({ w, i })).sort((a, b) => (a.w < b.w ? -1 : 1))
         left.forEach(({ w, i }, k) => {
@@ -264,7 +264,7 @@ export const get: Algorithm = {
       t.step('hash', `First question: which bucket? ${why(q)}. The other four are never opened.`, { bucket: b })
       const here = H.buckets[b].map((c) => String(c.v))
       const asked = here.includes(q) ? here.indexOf(q) + 1 : here.length
-      t.ask({ q: `With how many keys will "${q}" be compared?`, answer: String(asked), wrong: [...new Set([ws.length, asked + 1, 0])].filter((x) => x !== asked).slice(0, 2).map(String) })
+      t.ask({ q: `How many keys will it compare?`, answer: String(asked), wrong: [...new Set([ws.length, asked + 1, 0])].filter((x) => x !== asked).slice(0, 2).map(String) })
       for (let i = 0; i < H.buckets[b].length; i++) {
         H.clear()
         const k = String(H.buckets[b][i].v)

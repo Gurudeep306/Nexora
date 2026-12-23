@@ -36,7 +36,7 @@ console.log(parts.join("")); // @after
 let n = 0;                       // @start
 for (const c of text) {
   if (c < "0" || c > "9") {      // @bad
-    throw new Error("not a number");
+    throw new Error("no number");
   }
   n = n * 10 + Number(c);        // @digit
 }

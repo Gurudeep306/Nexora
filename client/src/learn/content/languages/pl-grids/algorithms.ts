@@ -77,7 +77,7 @@ export const line: Algorithm = {
       if (oneLine(lang)) {
         const M = t.array('memory', Array.from({ length: 6 }, () => ''), { label: 'in memory' })
         for (let k = 0; k < 6; k++) M.role(k, 'dim')
-        t.step('start', 'Two rows of three, as you think of them. Below, the line of memory they must fit in.')
+        t.step('start', 'Two rows, and one line of memory.')
         g.forEach((row, k) => {
           row.forEach((v, j) => {
             M.set(k * 3 + j, v)

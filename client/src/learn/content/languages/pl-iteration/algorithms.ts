@@ -165,7 +165,7 @@ export const ride: Algorithm = {
         t.step('reduce', `${was} + ${xs[c] ** 2} = ${total}. Many values become one.`, { x: xs[c], total })
       }
       rest()
-      t.step('start', lang === 'js' ? 'Three stations. In JavaScript, each one finishes the whole list first.' : 'Three stations. The numbers go through one by one.', { total })
+      t.step('start', lang === 'js' ? 'Each station does the whole list first.' : 'Three stations, one number at a time.', { total })
       const all = xs.map((_, c) => c)
       if (lang === 'js') {
         all.forEach(filter)

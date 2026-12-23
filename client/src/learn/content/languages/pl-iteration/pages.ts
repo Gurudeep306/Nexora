@@ -114,7 +114,7 @@ const combine: Page = {
 const comprehensions: Page = {
   id: 'comprehensions',
   title: 'Filter, map, reduce',
-  summary: 'Keep some, change each, make one out of many.',
+  summary: 'Keep some, change each, add them up.',
   blocks: [
     { t: 'viz', algo: 'pl-it-ride', caption: 'Follow the 4. Then follow the 5.' },
     { t: 'syntax', id: 'chain', title: 'Three stations in a line' },

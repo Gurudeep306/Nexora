@@ -20,7 +20,8 @@ xs.insert(at, 15);             // @shift,put
 println!("{xs:?}");            // @after
 `,
     'pl-arr-grow': prog`
-let mut xs = Vec::with_capacity(4); // @start
+let mut xs =
+    Vec::with_capacity(4);         // @start
 for x in 1..=n {
     // full? a bigger block       @full,bigger,copy,free
     xs.push(x);                // @push

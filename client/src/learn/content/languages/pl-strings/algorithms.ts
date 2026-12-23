@@ -202,7 +202,7 @@ export const build: Algorithm = {
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) G.role(r, c, 'dim')
       let again = 0
       const name = lang === 'c' ? 'looked at again' : 'copied again'
-      t.step('start', lang === 'c' ? 'One row for each letter added with strcat.' : 'One row for each new text the loop makes.', { [name]: 0 })
+      t.step('start', lang === 'c' ? 'One row for each letter added.' : 'One row for each new text.', { [name]: 0 })
       for (let r = 0; r < n; r++) {
         if (r) for (let c = 0; c < n; c++) G.role(r - 1, c, 'dim')
         for (let c = 0; c <= r; c++) {
@@ -210,7 +210,7 @@ export const build: Algorithm = {
           G.role(r, c, c === r ? 'active' : 'done')
         }
         again += r
-        if (r === n - 1) t.ask({ q: `One more letter. How many old ones are ${name}?`, answer: r === 1 ? '1' : `All ${r}`, wrong: ['None', r > 2 ? 'Only 1' : `${r + 1}`] })
+        if (r === n - 1) t.ask({ q: `How many old ones are ${name}?`, answer: r === 1 ? '1' : `All ${r}`, wrong: ['None', r > 2 ? 'Only 1' : `${r + 1}`] })
         t.step(
           'add',
           r === 0
