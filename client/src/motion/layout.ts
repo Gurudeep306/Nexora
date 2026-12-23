@@ -878,7 +878,7 @@ const tree: Builder = (s, f, m, width) => {
   const levels = Math.max(...depth.values()) + 1
   const sx = Math.max(w + (s.tight || s.dense ? 4 : 6), Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
-  const sy = h + (notes ? 58 : 44) - (s.dense ? 14 : 0)
+  const sy = h + (s.dense ? (notes ? 41 : 30) : notes ? 58 : 44)
   // Packed: a subtree is as wide as its leaves or its own root, and a parent stands over the middle of its children.
   const mid = new Map<string, number>()
   if (s.packed && !binary) {

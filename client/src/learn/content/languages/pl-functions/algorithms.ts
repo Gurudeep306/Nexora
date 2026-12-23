@@ -146,9 +146,9 @@ export const stack: Algorithm = {
       const best = m2(first, c)
       S.passOn()
       t.step('got2', `max2 is gone again. max3 hands the same ${best} on.`)
-      S.pop('max3(a, b, c)')
+      S.pop()
       t.print(String(best))
-      t.step('done', 'Last in, first out: the newest call always finishes first.')
+      t.step('done', `max3 is gone too, and its ${best} is printed. Last in, first out.`)
     })
   },
 }

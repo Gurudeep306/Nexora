@@ -139,7 +139,7 @@ export const fib: Algorithm = {
   run: (inp) => {
     const n = num(inp.n, 4, 1, 4)
     return trace((t) => {
-      const T = t.tree('calls', { label: 'Calls of fib', dense: true })
+      const T = t.tree('calls', { label: '', dense: true })
       const ns = new Map<string, number>()
       const build = (k: number): string => {
         const id = T.node(k)
@@ -157,7 +157,7 @@ export const fib: Algorithm = {
       let twins: string[] = []
       let calls = 0
       let repeats = 0
-      t.step('start', ns.size === 1 ? 'Here one call is enough.' : 'These are all the calls to come.')
+      t.step('start', ns.size === 1 ? 'Here one call is enough.' : `All the calls to come. The ${n} at the top is fib(${n}).`)
       const settle = () => {
         for (const id of twins) T.role(id, 'done')
         twins = []
@@ -210,7 +210,7 @@ export const fib: Algorithm = {
 
 /* ───────────── The stack is not endless ───────────── */
 
-const ROOM = 4
+const ROOM = 3
 const FULL: Partial<Record<PlLang, string>> = {
   c: 'the program is killed',
   cpp: 'the program is killed',
@@ -225,7 +225,7 @@ export const depth: Algorithm = {
   id: 'pl-rec-depth',
   title: 'When the stack is full',
   legend: { active: 'changed now', removed: 'no room left' },
-  inputs: [{ name: 'n', label: 'n', type: 'number', default: '6', min: 1, max: 6, hint: 'Our stack holds 4 calls' }],
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '6', min: 1, max: 6, hint: 'Our stack holds 3 calls' }],
   random: () => ({ n: String(rint(2, 6)) }),
   code: {},
   run: (inp, lang = 'python') => {
