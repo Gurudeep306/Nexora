@@ -190,6 +190,16 @@ def three_runs():
     assert all(reads(back, "a" * n) == n * (n + 1) // 2 for n in range(1, 8))
 
 
+@proves("ex-lex-actions")
+def numbers_counted():
+    """n counts the pieces of the number rule; the dot rule in front steals a single digit."""
+    rules = [("num", "[0-9]+"), ("word", "[a-z]+"), ("any", ".")]
+    cut = lex(rules, "12ab3 45")
+    assert [t for _, t in cut] == ["12", "ab", "3", " ", "45"]
+    assert sum(n == "num" for n, _ in cut) == 3
+    assert sum(n == "num" for n, _ in lex([rules[2], *rules[:2]], "12ab3 45")) == 2
+
+
 @proves("ex-order-sign", "ex-order-late", "ex-order-table")
 def orders():
     """<= is one token in both orders; a keyword rule behind the name rule never wins; a table gives the same result."""

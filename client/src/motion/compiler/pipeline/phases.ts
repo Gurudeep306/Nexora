@@ -2,19 +2,25 @@
 import { motion, type Motion } from '../../record.ts'
 import type { Lesson } from '../../model.ts'
 import { parseTree } from '../draw.ts'
-import { addLine, box, clear, listing, paint, plural, tape } from '../lexer/stage.ts'
+import { addLine, box, clear, light, listing, paint, plural, tape } from '../lexer/stage.ts'
 import { throughPhases, type Node } from './assign.ts'
 
-const NAMES = ['Scanner', 'Parser', 'Type checker', 'IR generator', 'Optimiser', 'Code generator']
+const PHASES = [
+  ['Scanner', 'tokens'],
+  ['Parser', 'tree'],
+  ['Type checker', 'checked tree'],
+  ['IR generator', 'IR'],
+  ['Optimizer', 'better IR'],
+  ['Code generator', 'machine code'],
+]
 
-/** The phases as numbers, with a tag that glides to the one at work. */
+/** Every phase by name, all through the figure: the one at work is lit, and what a finished one wrote stays beside it. */
 function rail(m: Motion) {
-  const a = m.array('phase', NAMES.map((_, i) => i + 1), { title: 'Phase', index: false })
-  a.s.dense = true
-  return (i: number) => {
-    a.s.order!.forEach((id, k) => m.mark(id!, k < i ? 'done' : k === i ? 'active' : null))
-    m.point('phase', a.at(i))
-    m.pointers.find((p) => p.name === 'phase')!.label = NAMES[i]
+  const a = listing(m, 'phase', 'Phase, and what it hands on', PHASES.map(([name]) => name!))
+  /** Phase i is at work; `wrote` says that its result is on the stage. */
+  return (i: number, wrote = true) => {
+    PHASES.forEach(([name, out], k) => (m.block(a.at(k)!).fields[0]!.value = k < i || (k === i && wrote) ? `${name}: ${out}` : name!))
+    light(a, i)
   }
 }
 
@@ -22,7 +28,7 @@ function drawTree(m: Motion, id: string, title: string, target: string, root: No
   const t = parseTree(m, id, title)
   const put = (n: Node): string => {
     const me = t.node(n.leaf !== undefined ? (ids.get(n.leaf) ?? n.leaf) : n.op === 'real' ? 'R' : n.op!)
-    if (n.op === 'real') m.mark(me, 'active').block(me).under = 'to real'
+    if (n.op === 'real') m.mark(me, 'active')
     n.kids.forEach((k, i) => t.attach(me, put(k), i))
     return me
   }
@@ -38,9 +44,10 @@ export function phases(line: string): Lesson {
   const m = motion({ id: 'pipeline-phases', eyebrow: 'Compiler', title: 'One statement through every phase' })
   const go = rail(m)
   const ids = new Map(p.names.map((n, i) => [n, `id${i + 1}`]))
-  go(0)
+  go(0, false)
   const a = tape(m, 'text', line, 'What it gets: characters')
   m.step('The scanner gets characters', 'To a computer the program is only a row of characters. Nobody has said yet where a word begins.')
+  go(0)
   p.tokens.forEach((t, i) => box(a, `t${i}`, t.at, t.at + t.text.length, 'done'))
   paint(a, 0, line.length, null)
   for (const t of p.tokens) if (ids.has(t.text)) m.block(a.at(t.at)!).under = ids.get(t.text)
@@ -53,7 +60,7 @@ export function phases(line: string): Lesson {
   go(2)
   const converts = JSON.stringify(p.checked) !== JSON.stringify(p.tree)
   drawTree(m, 'checked', 'The same tree, checked', p.target, p.checked, ids)
-  m.step('Type checker: does it make sense?', converts ? 'The names hold real numbers. A whole number that meets one must be converted, so the node R appears.' : 'Every operator gets two real numbers. Nothing has to be converted.')
+  m.step('Type checker: does it make sense?', converts ? 'The names hold real numbers. A whole number that meets one must be converted: the node R.' : 'Every operator gets two real numbers. Nothing has to be converted.')
   clear(m, 'checked')
   go(3)
   const short = (l: string) => l.replace(/[A-Za-z_]\w*/g, (w) => ids.get(w) ?? w)
@@ -69,7 +76,7 @@ export function phases(line: string): Lesson {
   m.step('IR generator: the tree becomes steps', 'One operator on each line, and a temporary such as t1 for each result. No real machine is meant yet.')
   go(4)
   write(p.better, 'Better:')
-  m.step('Optimiser: the same result, less work', p.better.length < p.code.length ? `${plural(p.code.length, 'line')} become${p.code.length === 1 ? 's' : ''} ${p.better.length}. What is known already is worked out now, and copies that do nothing go.` : 'Nothing can be saved here: every line is needed.')
+  m.step('Optimizer: the same result, less work', p.better.length < p.code.length ? `${plural(p.code.length, 'line')} become${p.code.length === 1 ? 's' : ''} ${p.better.length}. What is known already is worked out now, and copies that do nothing go.` : 'Nothing can be saved here: every line is needed.')
   go(5)
   write(p.machine, 'For the machine:')
   m.step('Code generator: registers appear', 'Only now the real machine matters: which instructions it has, and which value sits in which register.', { result: plural(p.machine.length, 'instruction') })

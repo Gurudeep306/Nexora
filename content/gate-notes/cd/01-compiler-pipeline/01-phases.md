@@ -86,7 +86,7 @@ How many tokens of `x = 1; /* one */ y = 2;` reach the parser, and which phase r
 `area` and `side` are real. For `area = side * 4` the machine code multiplies by 4.0. Which phase first decided that 4 must be converted?
 
 :::step{why="The scanner knows that 4 is a number. The parser knows that it is an operand of *."}
-Neither compares the two operands.
+The scanner and the parser do not compare types.
 :::
 
 :::step{why="The type of side is in the symbol table, and the type of 4 is int."}
@@ -206,7 +206,7 @@ Yacc: LALR(1). Recursive descent: LL(1).
 :::
 
 :::answer
-Only claim B in the figure holds.
+Lex: regular expressions. Yacc: LALR(1). Recursive descent: LL(1). That is claim B in the figure.
 :::
 
 :::machine{#fig-ex-tools spec="cd-01-tools" depth="quick"}
@@ -340,6 +340,22 @@ Both must be at least 2, and one of them at least 3.
 :::
 ::::
 
+::::example{#ex-passes view="row" level="medium" title="Phases are not passes" adds="a pass is one reading of the program, and several phases share it" depth="quick"}
+The parser asks the scanner for one token at a time and builds the IR as it goes. The optimizer reads the IR twice, the code generator once. How many passes are made?
+
+:::step{why="Scanner, parser, type checker and IR generator work during the same reading."}
+The front end is 1 pass.
+:::
+
+:::step{why="A pass is one reading of the whole program or of its IR, from start to end."}
+Optimizer 2, code generator 1.
+:::
+
+:::answer
+4 passes, for 6 phases. A phase is a job. A pass is a reading.
+:::
+::::
+
 ::::example{#ex-extend view="row" level="gate" title="Add to what is there" adds="the extra cost, not the total" depth="quick"}
 A company supports 5 languages on 4 machines. It adds 1 language and 2 machines. How many new parts are written with intermediate code, and how many without?
 
@@ -356,11 +372,27 @@ $6 \cdot 6 - 5 \cdot 4 = 36 - 20 = 16$
 :::
 ::::
 
+::::example{#ex-interpreter view="row" level="gate" title="Compiler or interpreter?" adds="an interpreter pays for the translation again and again" depth="quick"}
+A line inside a loop runs 100 times. To translate it costs 20 units, to run it costs 1 unit. What does the line cost with a compiler, and with an interpreter that keeps nothing?
+
+:::step{why="A compiler translates the line once, before the program runs."}
+Compiler: $20 + 100 \cdot 1 = 120$
+:::
+
+:::step{why="An interpreter meets the source line at every round, and translates it each time."}
+Interpreter: $100 \cdot (20 + 1) = 2100$
+:::
+
+:::answer
+120 against 2100. For a line that runs once, both cost 21.
+:::
+::::
+
 :::pyq{id="cse-2023-cs-1" view="row" title="Three statements on front and back end" tests="trick-two-words" depth="quick"}
 :::
 :::pyq{id="cse-2014-3-cs-17" view="row" title="What is intermediate code good for?" tests="ex-bridge" depth="quick"}
 :::
-:::pyq{id="cse-2008-cs-12" view="row" title="Why optimise the code in between?" tests="ex-new-machine" depth="quick"}
+:::pyq{id="cse-2008-cs-12" view="row" title="Why optimize the code in between?" tests="ex-new-machine" depth="quick"}
 :::
 :::pyq{id="cse-1994-a-12" view="row" title="An abstract machine in the middle" tests="ex-new-machine" depth="quick"}
 :::

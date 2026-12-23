@@ -425,7 +425,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
       // A variable's box is at least as wide as its name (the caption above it).
       if (s?.kind === 'scope' && b.caption) need = Math.max(need, textWidth(b.caption, FONT.small, true, 500) + 14)
-      data[key] = Math.max(data[key] ?? 0, Math.min(need, 220))
+      data[key] = Math.max(data[key] ?? 0, Math.min(need, s?.listing ? 480 : 220))
     }
   // Pipelines: a lane per request token, given when it first appears and kept
   // until it leaves; tokens alive in the same frame never share one.

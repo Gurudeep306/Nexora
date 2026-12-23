@@ -15,7 +15,7 @@ export function match(left: string[], claim: string[], heads: [string, string]):
   t.s.textMode = 'wrap'
   t.s.wrapMax = 92
   const rows = left.map((l, i) => t.add([l, claim[i]]))
-  m.step('The claim', 'Test one pair at a time. Ask what the left side really works with.')
+  m.step('The claim', 'Test one pair at a time. Ask what the phase itself really works with.')
   let wrong = 0
   left.forEach((l, i) => {
     m.calm()
@@ -73,7 +73,7 @@ const ENDS: [phase: string, language: boolean, machine: boolean, why: string][] 
   ['Parser', true, false, 'The grammar belongs to the language.'],
   ['Type checker', true, false, 'The rules for types and scopes belong to the language.'],
   ['IR generator', true, false, 'It reads the tree of this language and writes a code for no special machine.'],
-  ['Optimiser', false, false, 'It reads and writes intermediate code only: it needs neither, so everybody can share it.'],
+  ['Optimizer', false, false, 'It reads and writes intermediate code only: it needs neither, so everybody can share it.'],
   ['Code generator', false, true, 'Instructions and registers belong to the machine.'],
 ]
 export function ends(change: string): Lesson {
@@ -90,7 +90,7 @@ export function ends(change: string): Lesson {
   const col = change === 'language' ? 0 : 1
   const hit = ENDS.flatMap((e, i) => (e[col + 1] ? [i] : []))
   hit.forEach((i) => g.mark(i, col, 'focus'))
-  m.step(change === 'language' ? 'A new language: a new front end' : 'A new machine: a new back end', change === 'language' ? `${hit.length} phases are written again. The optimiser and the code generator stay as they are.` : 'Only the code generator is written again. The whole front end and the shared optimiser stay.')
+  m.step(change === 'language' ? 'A new language: a new front end' : 'A new machine: a new back end', change === 'language' ? `${hit.length} phases are written again. The optimizer and the code generator stay as they are.` : 'Only the code generator is written again. The whole front end and the shared optimizer stay.')
   return m.done()
 }
 
@@ -139,6 +139,7 @@ export function table(program: string[]): Lesson {
   const t = sheet(m, 'table', ['Name', 'Type', 'Offset'], 'Symbol table')
   const row = new Map<string, string>()
   const types: string[] = []
+  let missing = ''
   m.step('Before the first line', 'The table is empty. Watch which phase touches it at each step.')
   lines.forEach((l, i) => {
     if (l.k !== 'decl' && l.k !== 'use') return
@@ -163,12 +164,18 @@ export function table(program: string[]): Lesson {
     for (const u of new Map(l.uses.map((x) => [x.text, x])).keys()) {
       m.calm(false)
       const type = t.get(row.get(u)!, 'Type')
+      if (!type) missing ||= u
       t.mark(row.get(u)!, type ? 'focus' : 'error', 1)
       m.step(type ? `Type checker: reads ${u}` : `Type checker: ${u} has no type`, type ? `${u} is ${type}, so it can check this use. It reads the table and changes nothing.` : `${u} is used, and no declaration has filled its row. This is the error “not declared before use”.`)
     }
   })
   m.calm(false)
   light(code, null)
+  if (missing) {
+    t.mark(row.get(missing)!, 'error')
+    m.step('No code is generated', `The compiler stops with an error. ${missing} has a row, but it has no type and no place in memory.`, { result: 'semantic error' })
+    return m.done()
+  }
   for (const r of row.values()) t.mark(r, 'focus', 2)
   m.step('Code generator: reads the offsets', 'Machine code knows no names. Every name becomes its offset, so the table is needed until the very last phase.')
   return m.done()
@@ -218,7 +225,7 @@ export function scopes(program: string[]): Lesson {
         const hit = b.to !== null && d === b.tables
         m.point('look', id)
         m.mark(id, hit ? 'active' : 'focus')
-        if (hit) m.step(`${u} means line ${b.to}`, d === 1 ? 'Found in the newest table. The search stops here, whatever the tables below hold.' : 'The first table that has it wins.', { result: `${u}: line ${b.to}` })
+        if (hit) m.step(`${u} means line ${b.to}`, d === 1 ? 'Found in the newest table. The search stops here, whatever the older tables hold.' : 'The first table that has it wins.', { result: `${u}: line ${b.to}` })
         else m.step(`No ${u} here`, d < s.size ? 'Go on with the table below it.' : `No table is left. ${u} is not declared: a semantic error.`, d < s.size ? {} : { result: `${u}: not declared` })
       }
     }

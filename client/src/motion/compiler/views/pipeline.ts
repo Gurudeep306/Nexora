@@ -81,7 +81,7 @@ export const views: Views = {
       const options = [...d.lines.flatMap((l, i) => (/^(int|char|float|double)\b/.test(l) ? [`line ${i + 1}: ${l}`] : [])), 'no declaration']
       const right = options.find((o) => o.startsWith(`line ${b.to}:`)) ?? 'no declaration'
       return {
-        ask: `Which declaration does ${d.name} in line ${d.use} mean? The lines are ${d.lines.map((l, i) => `${i + 1}: ${l}`).join('  ')}`,
+        ask: `Which declaration does ${d.name} in line ${d.use} mean in the program above?`,
         clue: 'Take away every block that is already closed. Then go outwards from the use.',
         gaps: [{ key: 'line', label: `${d.name} means`, options }],
         answer: { line: right },

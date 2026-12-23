@@ -243,7 +243,7 @@ function checkTypes(program: Stmt[]): Piece[] {
     for (let i = scopes.length - 1; i >= 0; i--) if (scopes[i].has(t.text)) return scopes[i].get(t.text)!
     const lib = LIBRARY[t.text]
     if (lib) return { base: lib.type, ptr: 0, fixed: 'function', args: lib.args }
-    return stop(`${t.text} is used, but the symbol table has no declaration of it.`, t.at)
+    return stop(`The name ${t.text} is used, but the symbol table has no declaration of it.`, t.at)
   }
   const number = (t: Type) => !t.ptr && !t.fixed
   const lvalue = (x: Expr) => x.k === 'name' || x.k === 'at' || (x.k === 'un' && x.op.text === '*')
@@ -293,9 +293,9 @@ function checkTypes(program: Stmt[]): Piece[] {
           return { base: 'int', ptr: 0 }
         }
         const f = find(name)
-        if (f.fixed !== 'function') stop(`${name.text} is ${say(f)}, not a function.`, name.at)
+        if (f.fixed !== 'function') stop(`The name ${name.text} is ${say(f)}, not a function.`, name.at)
         x.args.forEach(type)
-        if (f.args! >= 0 && f.args !== x.args.length) stop(`${name.text} takes ${f.args} argument${f.args === 1 ? '' : 's'}, and ${x.args.length} are given.`, name.at)
+        if (f.args! >= 0 && f.args !== x.args.length) stop(`The function ${name.text} takes ${f.args} argument${f.args === 1 ? '' : 's'}, and ${x.args.length} are given.`, name.at)
         return { base: f.base, ptr: 0 }
       }
       case 'set': {
@@ -329,9 +329,9 @@ function checkTypes(program: Stmt[]): Piece[] {
   const run = (body: Stmt[], loop: boolean) => {
     for (const s of body) {
       if (s.k === 'decl') {
-        if (!TYPES.includes(s.type.text)) stop(`${s.type.text} ${s.vars[0].name.text}; is a well formed declaration, but the symbol table knows no type ${s.type.text}.`, s.type.at)
+        if (!TYPES.includes(s.type.text)) stop(`The line ${s.type.text} ${s.vars[0].name.text}; is a well formed declaration, but the symbol table knows no type ${s.type.text}.`, s.type.at)
         for (const v of s.vars) {
-          if (scopes[scopes.length - 1].has(v.name.text)) stop(`${v.name.text} is declared twice in the same block.`, v.name.at)
+          if (scopes[scopes.length - 1].has(v.name.text)) stop(`The name ${v.name.text} is declared twice in the same block.`, v.name.at)
           const t: Type = { base: s.type.text, ptr: v.ptr + (v.array ? 1 : 0), ...(v.array ? { fixed: 'array' as const } : {}) }
           if (t.base === 'void' && !t.ptr) stop(`A variable cannot have the type void.`, v.name.at)
           scopes[scopes.length - 1].set(v.name.text, t)
