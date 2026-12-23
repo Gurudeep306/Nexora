@@ -181,6 +181,7 @@ def files():
     add("greedy-tree", "greedy", "A tree that gets 4 colours", graph=WASTE, at=WASTE_AT, orders=["h g f e d c b a", "a b c d e f g h"])
     add("map", "map", "From a map to a graph to four colours", "Beside a vertex and in the map: the colour of the region.", 1, tries=[named("Seven regions", "AAAB", "CDDB", "CEFB", "CGGG"), named("Five regions", "AABB", "ACCB", "DDEB"), named("Six squares", "ABC", "DEF")])
     add("map-ring", "map", "One region in the middle of a ring", rest=1, tries=[named("Ring of five", "AABB", "EFFC", "EDDC"), named("Ring of four", "AAB", "DEB", "DCC")])
+    add("map-corner", "map", "Four fields, one corner", rest=1, tries=[named("Four fields", "AB", "CD")])
     add("no-k4", "chromatic", "Planar, no four all joined, and 4 colours", rest=1, tries=[d(W5, wheel("o", "abcde"))])
     # Lesson 2
     add("layers", "layers", "Two colours, layer by layer", "d2 is vertex d with colour 2. An edge inside a layer stops the colouring.", 1, tries=[d(TANGLE), d(ODD7), d(FLAG)])

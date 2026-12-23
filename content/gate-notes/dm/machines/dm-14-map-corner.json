@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "colouring/map",
+  "title": "Four fields, one corner",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Four fields",
+        "lines": [
+          "AB",
+          "CD"
+        ]
+      }
+    ]
+  }
+}
