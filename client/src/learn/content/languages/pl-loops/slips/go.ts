@@ -40,6 +40,23 @@ func main() {
 	fmt.Println(money)
 }
 `,
+    'no-update': prog`
+package main
+
+import "fmt"
+
+func main() {
+	var goal int
+	fmt.Scan(&goal)
+
+	money := 1
+	days := 0
+	for money < goal {
+		days++
+	}
+	fmt.Println(days)
+}
+`,
   },
   table: {
     'stops-early': prog`
@@ -66,6 +83,20 @@ func main() {
 	fmt.Scan(&n)
 
 	for i := 0; i <= 4; i++ {
+		fmt.Println(n * i)
+	}
+}
+`,
+    'six-lines': prog`
+package main
+
+import "fmt"
+
+func main() {
+	var n int
+	fmt.Scan(&n)
+
+	for i := 0; i <= 5; i++ {
 		fmt.Println(n * i)
 	}
 }
@@ -219,6 +250,53 @@ func main() {
 	} else {
 		fmt.Println("none")
 	}
+}
+`,
+    'none-each': prog`
+package main
+
+import "fmt"
+
+func main() {
+	xs := []int{}
+	for x := 0; ; {
+		if _, err := fmt.Scan(&x); err != nil {
+			break
+		}
+		xs = append(xs, x)
+	}
+
+	for i, x := range xs {
+		if x < 0 {
+			fmt.Println(i)
+			break
+		} else {
+			fmt.Println("none")
+		}
+	}
+}
+`,
+    'none-after': prog`
+package main
+
+import "fmt"
+
+func main() {
+	xs := []int{}
+	for x := 0; ; {
+		if _, err := fmt.Scan(&x); err != nil {
+			break
+		}
+		xs = append(xs, x)
+	}
+
+	for i, x := range xs {
+		if x < 0 {
+			fmt.Println(i)
+			break
+		}
+	}
+	fmt.Println("none")
 }
 `,
   },

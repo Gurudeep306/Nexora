@@ -97,7 +97,11 @@ is a method to choose (find the largest, reverse a list), not where a picture ex
 **The reader taps the wrong line before running.** `line` in `breaks[id]` counts from 1 in `code`. Give a list when
 several lines are fair answers (a missing update: the test, or the body), the one to point at first. The fix must
 change one of them or sit right next to it. The title says what the program is for and `say` what it should print;
-neither says what is wrong.
+neither says what is wrong. When nothing is wrong and a line is missing, add `missing: true` and let `line` be the one it
+should come after.
+
+**One thing to watch.** The role `pick` gives a box the picture's single accent (the best so far, the one just found). At
+most one box a step has it; when the next one gets it, turn the old one to `done`.
 
 **Known mistakes get their own reply.** At least two `slips` for every make:
 
@@ -119,6 +123,12 @@ pass, `code` allowed.
 **Everything on the first screen.** Picture, sentence and buttons show on arrival at 1280×800 and 390×844, and no line
 of an animation's code is cut off. Keep a line of animation code to about 28 characters (two-space steps, short names)
 and the drawing under 300 px high at 330 px wide; `first-screen.cjs` below measures it.
+
+## Words
+
+The first time a page uses a word from `words.ts` (loop, position, capacity), it is underlined, and a tap shows its meaning in
+one simple line, in English and Hindi. You do nothing for it on the page. If your stop uses a term a beginner may not know and
+it is missing from the list, put the word and its line in your status file; part 1 adds it.
 
 ## The bridge's labels are worked out, not written
 

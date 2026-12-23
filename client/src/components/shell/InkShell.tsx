@@ -52,7 +52,7 @@ import { useKeys } from './keys/useKeys'
 import { usePanelMode } from './panels/RightPanel'
 import { InboxPanel } from './inbox/InboxPanel'
 import { openAssistantEvent } from '@/context/AgentContext'
-import { GO_TO, goTarget } from './keys/keymap'
+import { GO_TO, goTarget, isTyping } from './keys/keymap'
 import { ShortcutSheet } from './keys/ShortcutSheet'
 
 const Palette = lazy(() => import('./palette/Palette').then((m) => ({ default: m.Palette })))
@@ -61,11 +61,6 @@ const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) =>
 
 const PEEK_OPEN_MS = 120
 const PEEK_CLOSE_MS = 300
-
-function typingIn(target: EventTarget | null): boolean {
-  const el = target as HTMLElement | null
-  return !!el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)
-}
 
 export function InkShell() {
   // The tab's trail of pages (lib/backNav): Back buttons and the 404's report read it. The old look records it in its Topbar.
@@ -240,7 +235,7 @@ export function InkShell() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (paletteIsMounted()) return
-      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && getShell().account.singleKeys && !typingIn(e.target))) {
+      if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && getShell().account.singleKeys && !isTyping(e.target))) {
         e.preventDefault()
         queuePalette()
         wake()

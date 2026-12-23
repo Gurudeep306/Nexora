@@ -36,6 +36,21 @@ int main() {
     std::cout << money << "\n";
 }
 `,
+    'no-update': prog`
+#include <iostream>
+
+int main() {
+    int goal;
+    std::cin >> goal;
+
+    int money = 1;
+    int days = 0;
+    while (money < goal) {
+        days++;
+    }
+    std::cout << days << "\n";
+}
+`,
   },
   table: {
     'stops-early': prog`
@@ -58,6 +73,18 @@ int main() {
     std::cin >> n;
 
     for (int i = 0; i <= 4; i++) {
+        std::cout << n * i << "\n";
+    }
+}
+`,
+    'six-lines': prog`
+#include <iostream>
+
+int main() {
+    int n;
+    std::cin >> n;
+
+    for (int i = 0; i <= 5; i++) {
         std::cout << n * i << "\n";
     }
 }
@@ -175,6 +202,41 @@ int main() {
     } else {
         std::cout << "none" << "\n";
     }
+}
+`,
+    'none-each': prog`
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> xs;
+    for (int x; std::cin >> x; ) xs.push_back(x);
+
+    for (int i = 0; i < (int)xs.size(); i++) {
+        if (xs[i] < 0) {
+            std::cout << i << "\n";
+            break;
+        } else {
+            std::cout << "none" << "\n";
+        }
+    }
+}
+`,
+    'none-after': prog`
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> xs;
+    for (int x; std::cin >> x; ) xs.push_back(x);
+
+    for (int i = 0; i < (int)xs.size(); i++) {
+        if (xs[i] < 0) {
+            std::cout << i << "\n";
+            break;
+        }
+    }
+    std::cout << "none" << "\n";
 }
 `,
   },

@@ -28,7 +28,7 @@ loop {
 }
 println!("{count}");    // @after
 `,
-      words: { before: 'let mut count = 0;', body: 'count += 1;', step: 'n /= 10;', test: 'n > 0', after: 'println!("{count}")' },
+      words: { before: 'let mut count = 0;', body: 'count += 1;', step: 'n /= 10;', test: 'n == 0', after: 'println!("{count}")' },
     },
     'pl-loop-for': {
       code: prog`
@@ -352,7 +352,8 @@ fn main() {
     println!("go!");
 }
 `,
-      line: [3, 4],
+      line: 4,
+      missing: true,
       kind: 'forever',
       shows: '3\n3\n3\n3\n3\n3\n3\n3\n',
       why: 'n is 3 for ever, so the test is always true. Something in the body has to change n.',
