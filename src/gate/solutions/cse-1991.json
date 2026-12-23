@@ -3558,6 +3558,7 @@
           "body": "$n$ vertices share at most $n - 1$ values. At least two vertices have the same degree."
         }
       ],
+      "shortcut": "**0 and $n - 1$ exclude each other.** All different would mean the degrees $0, 1, \\dots, n - 1$. The vertex of degree $n - 1$ is joined to all, also to the one of degree 0. Contradiction.\n\n- **Works when:** the graph is simple and has at least two vertices.\n- **Fails when:** loops are allowed: the edges aa and ab give the degrees 3 and 1.",
       "answer": {
         "value": "At most $n-1$ degree values are possible for $n$ vertices (0 and $n-1$ cannot both occur), so by pigeonhole two vertices have equal degree.",
         "matchesKey": true

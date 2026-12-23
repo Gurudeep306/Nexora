@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "graphs/match",
+  "title": "Equal degrees, but who are the neighbours?",
+  "hint": "Beside a vertex stands its degree.",
+  "data": {
+    "g": [
+      "ab bc cd de cf"
+    ],
+    "h": [
+      "12 23 34 45 26"
+    ]
+  }
+}

@@ -2304,6 +2304,7 @@
           "body": "$7,6,6,4,4,3,2,2 \\to 5,5,3,3,2,1,1 \\to 4,2,2,1,0,1 = 4,2,2,1,1,0 \\to 1,1,0,0,0 \\to 0,0,0,0$ ✓ graphical.\n\nSo II and IV cannot be degree sequences."
         }
       ],
+      "shortcut": "**Largest number first.** IV has 8 numbers and an 8, but only 7 others: out. That leaves C and D, so test only II: after one round 5, 5, 5, 2, 2, 1, 2. The next round leaves 4, 4, 1, 1, 1, 1, and a 4 needs another 4 and three ones: 3, 0, 0, 0, 1. Stuck. So D.\n\n- **Works when:** the options share a sequence, so one more test decides.\n- **Fails when:** you trust the sum: II has an even sum, 34, and is impossible.",
       "answer": {
         "value": "II and IV",
         "choice": [

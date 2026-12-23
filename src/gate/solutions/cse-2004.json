@@ -5584,6 +5584,7 @@
           "body": "$\\displaystyle\\sum_{k=0}^{n} \\binom{(n^2-n)/2}{k}$, option (D)."
         }
       ],
+      "shortcut": "**Count what is missing.** There are $(n^2 - n)/2$ pairs, and the bound is exactly $n$ less. So at most $n$ edges are missing: add the ways to choose $0, 1, \\dots, n$ missing ones. That is D.\n\n- **Works when:** the bound is close to the number of all pairs.\n- **Fails when:** you read B quickly: it adds the graphs with **at most** that many edges.",
       "answer": {
         "value": "$\\sum_{k=0}^{n} \\binom{(n^2-n)/2}{k}$",
         "choice": [

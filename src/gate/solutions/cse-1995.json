@@ -4905,6 +4905,7 @@
           "body": "A sum of odd numbers is even only if it has an even number of terms. Hence $|V_o|$ is even."
         }
       ],
+      "shortcut": "**Draw the graph edge by edge.** At the start no vertex is odd. A new edge changes the parity of its two ends, so the number of odd vertices changes by $+2$, $0$ or $-2$. It stays even.\n\n- **Works when:** the graph is finite, so the drawing ends.\n- **Fails when:** one edge end is open: with a half-edge a single vertex could be odd.",
       "answer": {
         "value": "Σdeg(v) = 2|E| is even; the even-degree vertices contribute an even amount, so the odd degrees sum to an even number, which forces an even count of odd-degree vertices.",
         "matchesKey": true

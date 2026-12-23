@@ -1886,6 +1886,7 @@
           "body": "Only II: option (B)."
         }
       ],
+      "shortcut": "**Add the known degrees.** $9 \\times 3 = 27$ is odd, so the other degrees have an odd sum: at least one of them is odd. That is II. “Each” is too much: 13 even ones and a single odd one are enough.\n\n- **Works when:** the two groups together are all the vertices.\n- **Fails when:** the known sum is even. Then the others may all be even.",
       "answer": {
         "value": "Only II — option (B)",
         "choice": [

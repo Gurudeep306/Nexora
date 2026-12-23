@@ -1944,6 +1944,7 @@
           "body": "$E[X]=56\\times\\tfrac18=7$."
         }
       ],
+      "shortcut": "**Places times probability.** $\\binom{8}{3} = 56$ triples, each a triangle with probability $\\frac18$. $56 \\div 8 = 7$.\n\n- **Works when:** an expected **number** is asked. The places may share edges.\n- **Fails when:** the probability of at least one triangle is asked. Expected values do not give it.",
       "answer": {
         "value": "7",
         "choice": [
@@ -1998,6 +1999,7 @@
           "body": "Both: option (C)."
         }
       ],
+      "shortcut": "**Every edge adds 2 to the sum.** So the sum is even (Q). Odd numbers add up to an even sum only when there is an even number of them (P). Both.\n\n- **Works when:** the graph is undirected. Loops and double edges change nothing.\n- **Fails when:** in-degrees or out-degrees are added alone: their sum is $m$, which may be odd.",
       "answer": {
         "value": "Both P and Q",
         "choice": [
@@ -2058,6 +2060,7 @@
           "body": "Only P is true, so the answer is (A)."
         }
       ],
+      "shortcut": "**One star kills three claims.** A star with $k$ arms has the line graph $K_k$. 3 arms: a tree gives a triangle, S is false. 5 arms: planar gives $K_5$, R is false. For Q take $K_4$: the edges ab and cd do not meet. P is left: A.\n\n- **Works when:** the claim says that a property is kept.\n- **Fails when:** the claim is true, like P: edges round a cycle meet in a cycle.",
       "answer": {
         "value": "P only",
         "choice": [

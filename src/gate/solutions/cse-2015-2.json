@@ -2408,6 +2408,7 @@
           "body": "$n = 4$: path $P_4$; $n = 5$: cycle $C_5$; both self-complementary — so neither \"even\" nor \"odd\" nor \"multiple of 4\" alone is right."
         }
       ],
+      "shortcut": "**Try 4 and 5.** The path on 4 vertices and the cycle on 5 are self-complementary. 5 kills A and B, 4 kills C. So D.\n\n- **Works when:** you know one small graph for each case.\n- **Fails when:** you know only $C_5$: then C (odd) still looks right.",
       "answer": {
         "value": "**(D)** $n \\equiv 0$ or $1 \\pmod 4$",
         "choice": [

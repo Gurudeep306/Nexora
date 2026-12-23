@@ -2293,6 +2293,7 @@
           "body": "In (B) the big arc closes the cycle centre → right-top → far right-top → (arc) → far-left → bottom-left → centre: length **5** through the degree-4 centre. The centre also has a pendant (top) and a path of length 2 (bottom-right). Same structure ⇒ isomorphic."
         }
       ],
+      "shortcut": "**Start at the vertex of degree 4 and look at the cycle.** In the given graph it lies on a cycle of 5. A has a triangle, C has no vertex of degree 4, D has a cycle of 4. B is left.\n\n- **Works when:** one vertex is rare and there is a single cycle.\n- **Fails when:** all degrees are equal. Then count triangles and short cycles.",
       "answer": {
         "value": "Graph **(B)**",
         "choice": [

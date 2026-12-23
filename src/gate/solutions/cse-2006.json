@@ -4963,6 +4963,7 @@
           "body": "$n + 1$, option (C)."
         }
       ],
+      "shortcut": "**Ask which sets are too small.** Sharing two elements needs at least two. Only $\\emptyset$ and the $n$ sets with one element fail: $n + 1$. Every larger set shares two with some other set.\n\n- **Works when:** the rule asks for a number of common elements.\n- **Fails when:** a set is its own only match. With $n = 2$ the set $\\{1, 2\\}$ has no neighbour either.",
       "answer": {
         "value": "n + 1",
         "choice": [
@@ -5018,6 +5019,7 @@
           "body": "$3 \\times 2^{n-3}$, option (C)."
         }
       ],
+      "shortcut": "**Inside times outside.** A set with $k$ elements has $\\binom{k}{2} 2^{n-k}$ partners. $k = 3$ gives $3 \\cdot 2^{n-3}$, $k = 4$ gives $6 \\cdot 2^{n-4}$, the same. $k = 2$ and $k = 5$ give less. So C.\n\n- **Works when:** the rule fixes how many elements are shared.\n- **Fails when:** $k = 2$: the set would count itself, so take 1 away.",
       "answer": {
         "value": "$2^{n-3} \\times 3$",
         "choice": [

@@ -3244,6 +3244,7 @@
           "body": "$n = 2$: the set $\\emptyset$ has the single neighbour $\\{1, 2\\}$, and $\\binom22 = 1$."
         }
       ],
+      "shortcut": "**Flip exactly two switches.** Write a set as $n$ bits. A neighbour differs in exactly two places: $\\binom{n}{2}$ choices.\n\n- **Works when:** the rule speaks of the symmetric difference. Then every vertex has the same degree.\n- **Fails when:** the rule speaks of the intersection. Then the degree depends on the set.",
       "answer": {
         "value": "$\\binom{n}{2} = \\dfrac{n(n-1)}{2}$",
         "matchesKey": true

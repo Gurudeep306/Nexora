@@ -31,7 +31,9 @@ TOURNAMENT = "ab bc cd da ac bd"
 # Same degrees 3 2 2 2 1, other shape: a triangle with a tail, a square with a tail … see the lesson.
 TAILED_SQUARE = "ab bc cd da de"
 LONG_TRIANGLE = "12 23 31 34 45"
-MEET_AT_2 = "ab bc cd de cf"  # the branch vertex's neighbours have degrees 2, 2, 1
+# Two trees with degrees 3 2 2 1 1 1: the vertex of degree 3 has neighbours of degrees 2 2 1 in one, 2 1 1 in the other.
+MIDDLE_BRANCH = "ab bc cd de cf"
+END_BRANCH = "12 23 34 45 26"
 
 
 FIGS = {}
@@ -54,10 +56,10 @@ fig("degrees", "degrees", "Every edge adds two to the sum of degrees", {"tries":
 fig("share", "share", "How many vertices can 25 edges serve?", {"m": 25, "d": 3}, "The number in a circle is the degree of that vertex.", "last")
 fig("ex-ledger", "ledger", "What is left goes to the unknown vertices", {"m": 15, "known": [[4, 2], [2, 5]], "rest": 3}, rest="last")
 fig("ex-loop", "degrees", "A loop puts both ends on one vertex", {"tries": ["ab bb bc bc", "aa ab"], "loops": True}, "The number beside a vertex is its degree so far.", "last")
-fig("ex-inout", "inout", "Every arrow leaves once and enters once", {"tries": [ARROWS, TOURNAMENT]}, "Beside a vertex: in-degree | out-degree.", "last")
+fig("ex-inout", "inout", "Every arrow leaves once and enters once", {"tries": [TOURNAMENT, ARROWS]}, "Beside a vertex: in-degree | out-degree.", "last")
 fig("ex-regular", "regular", "Can everybody have the same degree?", {"n": 6, "d": 3}, "Try 5 vertices of degree 3, then 8 of degree 3.", "last")
 fig("ex-board", "board", "Count by direction, check by degree", {"rows": 4, "cols": 4}, "The number in a cell is its number of neighbours.", "last")
-fig("ex-sides", "sides", "Each side counts every edge once", {"tries": ["a1 a2 b2 b3 c1 c3", "a1 a2 a3 b1 b4"]}, rest="last")
+fig("ex-sides", "sides", "Each side counts every edge once", {"tries": ["a1 a2 a3 b1 b2 b3", "a1 a2 b2 b3 c1 c3"]}, rest="last")
 fig("parity", "parity", "Odd vertices come and go in pairs", {"tries": [HOUSE, "ab cd ac bd", STAR3]}, "A filled vertex has odd degree.")
 fig("ex-odd-star", "parity", "A star with four arms", {"tries": ["oa ob oc od", STAR3]}, "A filled vertex has odd degree.")
 fig("ex-part", "part", "Only edges that leave S can make the sum odd", {"tries": ["ab bc ca ad be cf"], "s": ["abc", "ab"]}, "The soft surface holds the vertices of S.", "last")
@@ -75,7 +77,7 @@ fig("ex-laid-eight", "laid", "Eight vertices, one round at a time", {"tries": ["
 # ── Lesson 2: families ──────────────────────────────────────────────────────
 fig("rewire", "rewire", "The same vertices, other edges", {"n": 6}, "The number in a circle is the degree of that vertex.")
 fig("complete", "complete", "Every newcomer greets all who are there", {"n": 5}, rest="last")
-fig("ex-split", "split", "The best split is in the middle", {"n": 8}, "Two sides; an edge always crosses.", "last")
+fig("ex-split", "split", "The best split is in the middle", {"n": 9}, "Two sides; an edge always crosses.", "last")
 fig("ex-wheel", "wheels", "A wheel is a rim and its spokes", {"rim": 5}, "The hub is o.", "last")
 fig("ex-cubes", "cubes", "A cube is two copies of the one before", None, "Two bit strings are joined when they differ in one bit.")
 fig("switches", "gallery", "Every pair is a switch", None, "Eight drawings of the same three vertices.")
@@ -107,6 +109,7 @@ fig("ex-trace-k4", "closed", "The triangles of K4", {"tries": [K4, BOWTIE]}, "Th
 # ── Lesson 4: isomorphism ───────────────────────────────────────────────────
 fig("match", "match", "The same graph in two drawings?", {"g": [C5, "ab bc cd da be"], "h": ["13 35 52 24 41", "12 23 34 45 51"]}, "Beside a vertex: its degree, then its partner.")
 fig("ex-by-counts", "match", "A square with a tail, a triangle with a tail", {"g": [TAILED_SQUARE], "h": [LONG_TRIANGLE]}, "Beside a vertex stands its degree.")
+fig("ex-trees", "match", "Equal degrees, but who are the neighbours?", {"g": [MIDDLE_BRANCH], "h": [END_BRANCH]}, "Beside a vertex stands its degree.")
 fig("ex-prism", "match", "Two graphs with every degree 3", {"g": [PRISM], "h": [K33]}, "Beside a vertex stands its degree.")
 fig("ex-k33-hexagon", "match", "A hexagon with its long diagonals", {"g": ["ab bc cd de ef fa ad be cf"], "h": [K33]}, "Beside a vertex: its degree, then its partner.")
 fig("partners", "partners", "Pair the vertices yourself", {"g": "ab bc cd db", "h": "12 13 14 34", "clue": "Which vertex has degree 3? Which has degree 1?"})

@@ -304,6 +304,7 @@
           "body": "$2|E| = nd$, so $|E| = \\frac{nd}{2}$. Check: a square has $n = 4$, $d = 2$ and $\\frac{4 \\times 2}{2} = 4$ edges ✓."
         }
       ],
+      "shortcut": "**Every edge has two ends.** $n$ vertices with $d$ ends each make $nd$ ends, so $nd/2$ edges. Check with a triangle: $3 \\cdot 2 \\div 2 = 3$.\n\n- **Works when:** all degrees are equal and the graph is undirected.\n- **Fails when:** edges have directions and $d$ is the out-degree. Then there are $nd$ edges.",
       "answer": {
         "value": "$\\dfrac{nd}{2}$",
         "matchesKey": true
@@ -1144,6 +1145,7 @@
           "body": "$1 + 2 + 4 = 7$, option (C)."
         }
       ],
+      "shortcut": "**Read the options before counting.** Without names there are 1, 2 and 4 shapes: 7. With names $1 + 2 + 8 = 11$, which is not an option. So C.\n\n- **Works when:** the text does not say if the vertices have names.\n- **Fails when:** both counts are options. Then “distinct” alone does not decide.",
       "answer": {
         "value": "7",
         "choice": [

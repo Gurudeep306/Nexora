@@ -3716,6 +3716,7 @@
           "body": "$132 + 132 + 242 = 506$."
         }
       ],
+      "shortcut": "**Count by direction.** In each of 12 rows 11 edges lie along the row: 132, and the same for the columns. Each of the $11 \\times 11$ small squares has 2 diagonals: 242. Together $132 + 132 + 242 = 506$.\n\n- **Works when:** the neighbours of a cell form a fixed pattern on a grid.\n- **Fails when:** the grid closes on itself, so that opposite borders touch. Then every cell has 8 neighbours.",
       "answer": {
         "value": "506",
         "number": 506,
@@ -3751,6 +3752,7 @@
           "body": "Option (C). The sum is even ($10$), but that alone is not enough."
         }
       ],
+      "shortcut": "**Drop the zeros and count the full vertices.** In C, 3, 3, 3, 1 is left on four vertices. Three of them are joined to all, so the fourth needs degree 3, not 1. C is not graphic.\n\n- **Works when:** some degree equals the number of other vertices that are left.\n- **Fails when:** no vertex is full, as in 3, 3, 3, 1, 1, 1. Then serve the largest first.",
       "answer": {
         "value": "(3, 3, 3, 1, 0, 0)",
         "choice": [

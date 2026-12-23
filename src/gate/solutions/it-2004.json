@@ -2043,6 +2043,7 @@
           "body": "$6+3+10=19$ vertices."
         }
       ],
+      "shortcut": "**Take the known degrees away from $2m$.** $54 - 6 \\cdot 2 - 3 \\cdot 4 = 30$, and $30 \\div 3 = 10$ more vertices. $6 + 3 + 10 = 19$.\n\n- **Works when:** only one group of vertices is unknown.\n- **Fails when:** you stop at 10, which is option A: the 9 known vertices must be added.",
       "answer": {
         "value": "19",
         "choice": [

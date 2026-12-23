@@ -1971,6 +1971,7 @@
           "body": "Trace of $A^3$ divided by $6$: option (D)."
         }
       ],
+      "shortcut": "**Test on one triangle.** From each vertex you can walk round in 2 directions, so the trace of $A^3$ is 6. There is one 3-cycle: divide by 6.\n\n- **Works when:** the graph is simple and undirected.\n- **Fails when:** the triangle has arrows: then the trace is 3.",
       "answer": {
         "value": "trace of A³ divided by 6",
         "choice": [
@@ -3057,6 +3058,7 @@
           "body": "Only (A)."
         }
       ],
+      "shortcut": "**Break the claims with small graphs.** The path on 3 vertices breaks B: $A^2 + I$ has a 0 for joined vertices. A triangle with two lonely vertices breaks C: the sum is $6 \\le 8$. Two separate edges break D. A is true: go to a neighbour and back.\n\n- **Works when:** a claim is false: a graph with at most 5 vertices often shows it.\n- **Fails when:** a claim survives. A needs a reason, not an example.",
       "answer": {
         "value": "A",
         "choice": [

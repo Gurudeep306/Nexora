@@ -1380,6 +1380,7 @@
           "body": "$n = 3$ gives a triangle with $3$ edges, and $\\frac{3 \\times 2}{2} = 3$ ✓. The question assumes at most one edge between two nodes."
         }
       ],
+      "shortcut": "**Put in $n = 3$.** A triangle has 3 edges. The options give 9, 3, 2 and 6, so B.\n\n- **Works when:** the options are formulas in $n$.\n- **Fails when:** you try $n = 2$ only: B and C both give 1.",
       "answer": {
         "value": "$n(n-1)/2$",
         "choice": [

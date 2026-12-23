@@ -6,8 +6,8 @@
   "rest": "last",
   "data": {
     "tries": [
-      "ab bc ca ad dc",
-      "ab bc cd da ac bd"
+      "ab bc cd da ac bd",
+      "ab bc ca ad dc"
     ]
   }
 }

@@ -1,0 +1,883 @@
+[
+ {
+  "id": "nx-dm-11-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A simple graph has 34 edges, and every vertex has degree at least 5. What is the largest possible number of vertices?",
+  "answer": 13,
+  "solution": [
+   "The 34 edges have $2 \\times 34 = 68$ ends. Every vertex needs at least 5 of them.",
+   "$68 \\div 5 = 13.6$, so $n \\le 13$.",
+   "13 is reached: give ten vertices degree 5 and three vertices degree 6. The sum is $50 + 18 = 68$, and such a graph exists."
+  ],
+  "concept": "Degrees at least d: divide the 2m edge ends by d and round down.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "34 was divided by 5. Every edge has two ends, so divide 68."
+   },
+   {
+    "answer": 14,
+    "why": "13.6 was rounded up. 14 vertices would need at least 70 ends."
+   }
+  ],
+  "blocks": [
+   "trick-round-down",
+   "fig-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A simple graph has 9 vertices and 16 edges. Which statements must be true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Some vertex has degree at least 4"
+   },
+   {
+    "l": "B",
+    "t": "Some vertex has degree at most 3"
+   },
+   {
+    "l": "C",
+    "t": "Some vertex has degree exactly 3"
+   },
+   {
+    "l": "D",
+    "t": "Every vertex has degree at least 1"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The degrees add up to 32, so the average is $32 \\div 9 \\approx 3.6$.",
+   "A: true. If all degrees were 3 or less, the sum would be at most 27.",
+   "B: true. If all degrees were 4 or more, the sum would be at least 36.",
+   "C: false. Seven vertices of degree 4 and two of degree 2 also give 32, and such a graph exists.",
+   "D: false. 16 edges fit on 8 vertices, so the ninth may have degree 0."
+  ],
+  "concept": "Some degree is at or above the average and some degree is at or below it. No exact value is forced.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The average lies between 3 and 4, but the degrees may jump over 3."
+   },
+   {
+    "answer": "D",
+    "why": "One vertex may be left out completely."
+   }
+  ],
+  "blocks": [
+   "trick-average"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In a group of 15 people friendship is mutual. Which statements are true for every such group?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The number of people with an odd number of friends in the group is even"
+   },
+   {
+    "l": "B",
+    "t": "It is possible that everybody has exactly 3 friends in the group"
+   },
+   {
+    "l": "C",
+    "t": "If 7 given people each have an odd number of friends, then at least one of the others has too"
+   },
+   {
+    "l": "D",
+    "t": "If exactly two people have an odd number of friends, these two are friends of each other"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "People are vertices, friendships are edges.",
+   "A: true. The number of odd vertices is even.",
+   "B: false. The sum of the degrees would be $15 \\times 3 = 45$, an odd number.",
+   "C: true. 7 is odd, so there must be another odd vertex.",
+   "D: false. They are in the same connected piece, but the path between them may be longer than one edge: a, b, c in a row."
+  ],
+  "concept": "The number of odd vertices is even.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It works for 14 or 16 people, not for an odd number of people with an odd degree."
+   },
+   {
+    "answer": "D",
+    "why": "Two odd vertices are joined by a path, not always by an edge."
+   }
+  ],
+  "blocks": [
+   "fig-parity",
+   "trick-parity-rest",
+   "trick-two-odd"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$S$ is a set of 5 vertices in a simple graph. Each vertex of $S$ has degree 4. Which numbers of edges between $S$ and the other vertices are possible?",
+  "options": [
+   {
+    "l": "A",
+    "t": "0"
+   },
+   {
+    "l": "B",
+    "t": "7"
+   },
+   {
+    "l": "C",
+    "t": "12"
+   },
+   {
+    "l": "D",
+    "t": "22"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The degrees in $S$ add up to 20. With $i$ edges inside $S$, $20 - 2i$ edges leave.",
+   "So the number is even and at most 20. This rules out 7 and 22.",
+   "0: all $\\binom{5}{2} = 10$ pairs in $S$ are joined.",
+   "12: $i = 4$ edges inside, and the rest go to vertices outside."
+  ],
+  "concept": "Edges that leave a group = the sum of its degrees minus twice the edges inside.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "An edge inside takes 2 from the sum of 20, so what is left is even."
+   },
+   {
+    "answer": "D",
+    "why": "20 ends cannot give 22 edges."
+   }
+  ],
+  "blocks": [
+   "ex-part"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Nine people meet, and some of them shake hands. No two people shake hands more than once. Each is asked: “How many hands did you shake?” What is the largest possible number of **different** answers?",
+  "answer": 8,
+  "solution": [
+   "An answer is one of 0 to 8: nine values.",
+   "0 and 8 cannot both occur: whoever shook 8 hands greeted everybody. So at most 8 different answers.",
+   "8 is reached: number the people 1 to 9 and let $i$ and $j$ shake hands when $i + j \\ge 10$."
+  ],
+  "concept": "In a simple graph 0 and n − 1 exclude each other, and n − 1 different degrees can be reached.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The answers 0 and 8 were both counted."
+   },
+   {
+    "answer": 7,
+    "why": "0 and 8 were both thrown out. Only one of them must go."
+   }
+  ],
+  "blocks": [
+   "fig-distinct",
+   "trick-zero-full",
+   "ex-best-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-01-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these can be the degrees of a simple graph with 6 vertices?",
+  "options": [
+   {
+    "l": "A",
+    "t": "5, 4, 3, 2, 1, 1"
+   },
+   {
+    "l": "B",
+    "t": "4, 4, 3, 3, 2, 2"
+   },
+   {
+    "l": "C",
+    "t": "5, 5, 3, 3, 2, 2"
+   },
+   {
+    "l": "D",
+    "t": "4, 4, 4, 2, 1, 1"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "All four sums are even and no number is over 5, so use the test.",
+   "A: the 5 is served by all: 3, 2, 1, 0, 0. The 3 finds only two partners. Impossible.",
+   "B: 3, 2, 2, 2, 1, then 1, 1, 1, 1. Possible.",
+   "C: two vertices are joined to all. The others still need 1, 1, 0, 0. Possible.",
+   "D: 3, 3, 1, 1, 0. Then 2, 0, 0, 0. Nobody serves the 2. Impossible."
+  ],
+  "concept": "Serve the largest number first, sort and repeat.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The sum is even, but 4 is too much once the vertex of degree 5 is taken away: only two others still need an edge."
+   },
+   {
+    "answer": "D",
+    "why": "The three 4s would push the small degrees above 1."
+   }
+  ],
+  "blocks": [
+   "fig-laid",
+   "trick-filters"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-01-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A simple graph has 6 vertices. Five of its degrees are 5, 5, 3, 3, 2. How many values are possible for the sixth degree $x$?",
+  "answer": 2,
+  "solution": [
+   "The five known degrees add up to 18, so $x$ is even: 0, 2 or 4.",
+   "Two vertices have degree 5, so they are joined to everybody. Hence $x \\ge 2$, and 0 is out.",
+   "Test 5, 5, 3, 3, 2, 2: possible. Test 5, 5, 4, 3, 3, 2: 4, 3, 2, 2, 1, then 2, 1, 1, 0: possible.",
+   "So $x$ is 2 or 4."
+  ],
+  "concept": "First parity, then the full vertices, then the test.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "0 was counted too, but two vertices are joined to everybody."
+   },
+   {
+    "answer": 6,
+    "why": "Not every number from 0 to 5 is possible: the sum must be even."
+   }
+  ],
+  "blocks": [
+   "trick-full",
+   "trick-filters"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-02-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which edge counts are right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A wheel with 10 vertices in all has 18 edges"
+   },
+   {
+    "l": "B",
+    "t": "The cube $Q_4$ has 64 edges"
+   },
+   {
+    "l": "C",
+    "t": "$K_{4,6}$ has 24 edges"
+   },
+   {
+    "l": "D",
+    "t": "$K_9$ has 36 edges"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: the rim has 9 vertices, so there are 9 rim edges and 9 spokes: 18.",
+   "B: $Q_4$ has 16 vertices of degree 4, so $16 \\times 4 \\div 2 = 32$ edges, not 64.",
+   "C: $4 \\times 6 = 24$.",
+   "D: $9 \\times 8 \\div 2 = 36$."
+  ],
+  "concept": "Know the families, or halve degree times vertices.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The halving was forgotten: 64 is the number of edge ends."
+   }
+  ],
+  "blocks": [
+   "fig-rewire",
+   "trick-half-sum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the least number $m$ such that **every** simple graph with 11 vertices and $m$ edges contains a triangle?",
+  "answer": 31,
+  "solution": [
+   "Without a triangle at most $\\lfloor 11^2 / 4 \\rfloor = 30$ edges are possible.",
+   "30 is reached by $K_{5,6}$, which has no triangle. So 30 edges do not force one.",
+   "One more edge does: 31."
+  ],
+  "concept": "Most edges without a triangle: n²/4, rounded down. One more forces it.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "$K_{5,6}$ has 30 edges and no triangle."
+   },
+   {
+    "answer": 55,
+    "why": "That is the complete graph. Triangles appear much earlier."
+   }
+  ],
+  "blocks": [
+   "trick-quarter",
+   "ex-split"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many simple graphs on the named vertices a, b, c, d have at least one edge at a?",
+  "answer": 56,
+  "solution": [
+   "There are 6 pairs, so $2^6 = 64$ graphs in all.",
+   "If a has no edge, only the 3 pairs among b, c, d are free: $2^3 = 8$ graphs.",
+   "$64 - 8 = 56$."
+  ],
+  "concept": "Count all switches, then take away the graphs in which the switches at a are off.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "These are the graphs in which a has no edge."
+   },
+   {
+    "answer": 24,
+    "why": "This counts graphs in which a has exactly one edge."
+   }
+  ],
+  "blocks": [
+   "fig-switches"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Each pair of 6 vertices is joined with probability $\\frac12$, independently. What is the expected number of cycles of length 4?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\frac{15}{16}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\frac{45}{16}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\frac{45}{8}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\frac{45}{2}$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Choose the four vertices: $\\binom{6}{4} = 15$.",
+   "Four vertices stand round a cycle in $3! \\div 2 = 3$ ways, so there are 45 possible cycles.",
+   "Each needs 4 edges: probability $\\left(\\frac12\\right)^4 = \\frac{1}{16}$.",
+   "$45 \\times \\frac{1}{16} = \\frac{45}{16}$."
+  ],
+  "concept": "Expected number = number of places × probability of one place.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Four vertices carry 3 different cycles, not 1."
+   },
+   {
+    "answer": "C",
+    "why": "A cycle of length 4 needs 4 edges, not 3."
+   }
+  ],
+  "blocks": [
+   "ex-rounds",
+   "ex-triangle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The vertices of a graph are the 2-element subsets of $\\{1, 2, 3, 4, 5, 6\\}$. Two are joined when they have no element in common. How many edges are there?",
+  "answer": 45,
+  "solution": [
+   "There are $\\binom{6}{2} = 15$ vertices.",
+   "A set such as $\\{1, 2\\}$ is joined to the pairs from the other 4 elements: $\\binom{4}{2} = 6$.",
+   "$15 \\times 6 \\div 2 = 45$."
+  ],
+  "concept": "Take one set, count its neighbours, then use degree × vertices ÷ 2.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "Every edge was counted from both ends."
+   },
+   {
+    "answer": 105,
+    "why": "This joins every two of the 15 sets."
+   }
+  ],
+  "blocks": [
+   "fig-subsets",
+   "trick-half-sum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The vertices of a graph are all subsets of a 7-element set. Two different sets are joined when one of them contains the other. What is the degree of a set with 3 elements?",
+  "answer": 22,
+  "solution": [
+   "Sets inside it: $2^3 = 8$. One of them is the set itself.",
+   "Sets that contain it: the other 4 elements are free, $2^4 = 16$. Again one is the set itself.",
+   "$8 + 16 - 2 = 22$."
+  ],
+  "concept": "Count below and above, and leave out the set itself both times.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "The set itself was counted twice as its own neighbour."
+   },
+   {
+    "answer": 23,
+    "why": "The set itself must be taken out of both counts."
+   }
+  ],
+  "blocks": [
+   "fig-subsets",
+   "trick-self"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-03-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "$A$ is the adjacency matrix of a simple undirected graph with $n$ vertices. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The sum of all entries is even"
+   },
+   {
+    "l": "B",
+    "t": "A row can add up to $n$"
+   },
+   {
+    "l": "C",
+    "t": "Row $i$ and column $i$ have the same sum"
+   },
+   {
+    "l": "D",
+    "t": "Two different matrices always belong to graphs that are not isomorphic"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: true. The sum of all entries is $2m$.",
+   "B: false. The diagonal entry is 0, so a row has at most $n - 1$ ones.",
+   "C: true. $A$ is symmetric.",
+   "D: false. Give the vertices other names: the matrix changes, the graph does not."
+  ],
+  "concept": "Symmetric, zero diagonal, row sum = degree, total = 2m.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This would need a vertex joined to itself."
+   },
+   {
+    "answer": "D",
+    "why": "The path on 3 vertices has 3 different matrices."
+   }
+  ],
+  "blocks": [
+   "fig-matrix",
+   "ex-relabel"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The incidence matrix of a simple graph has a row for each vertex and a column for each edge. It has 8 rows, and every row adds up to 3. How many columns has it?",
+  "answer": 12,
+  "solution": [
+   "By rows there are $8 \\times 3 = 24$ ones.",
+   "Every column has exactly two ones, for the two ends of the edge.",
+   "$24 \\div 2 = 12$ columns."
+  ],
+  "concept": "Count the ones by rows and by columns.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "This is the number of ones. Each column holds two of them."
+   },
+   {
+    "answer": 28,
+    "why": "This is the number of all pairs of 8 vertices."
+   }
+  ],
+  "blocks": [
+   "ex-incidence"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For a simple graph the trace of $A^2$ is 20 and the trace of $A^3$ is 18. Add the number of edges and the number of triangles.",
+  "answer": 13,
+  "solution": [
+   "The diagonal of $A^2$ holds the degrees: $2m = 20$, so $m = 10$.",
+   "Each triangle adds 6 to the trace of $A^3$: $18 \\div 6 = 3$ triangles.",
+   "$10 + 3 = 13$."
+  ],
+  "concept": "Trace of A² = 2m, trace of A³ = 6 × triangles.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "The trace of $A^2$ counts every edge twice."
+   },
+   {
+    "answer": 16,
+    "why": "The trace of $A^3$ must be divided by 6, not by 3."
+   }
+  ],
+  "blocks": [
+   "trick-six",
+   "trick-square-sums"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A wheel has a hub and 5 vertices on the rim. $A$ is its adjacency matrix. What is the sum of **all** entries of $A^2$?",
+  "answer": 70,
+  "solution": [
+   "The sum counts all walks of length 2. Sort them by their middle vertex.",
+   "A middle vertex of degree $d$ gives $d \\cdot d$ walks.",
+   "The hub has degree 5, the rim vertices have degree 3: $25 + 5 \\times 9 = 70$."
+  ],
+  "concept": "Sum of all entries of A² = sum of the squared degrees.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "This is the trace of $A^2$, the diagonal only."
+   },
+   {
+    "answer": 100,
+    "why": "The sum of the degrees was multiplied by the hub's degree, or the 10 edges were squared."
+   }
+  ],
+  "blocks": [
+   "trick-square-sums"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$A$ is the adjacency matrix of a simple undirected graph. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If the graph is bipartite, every diagonal entry of $A^3$ is 0"
+   },
+   {
+    "l": "B",
+    "t": "If $(A^2)_{ij} = 0$ for $i \\ne j$, then no path joins $i$ and $j$"
+   },
+   {
+    "l": "C",
+    "t": "The number of triangles is the sum of all entries of $A^3$ divided by 6"
+   },
+   {
+    "l": "D",
+    "t": "If every vertex has degree 3, every row of $A^2$ adds up to 9"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: true. Three steps in a bipartite graph end on the other side, so no walk of length 3 comes back.",
+   "B: false. In the path a, b, c, d the entry $(a, d)$ of $A^2$ is 0, and still a path joins them.",
+   "C: false. The sum of all entries also counts walks that do not close. One edge alone gives 2 and has no triangle.",
+   "D: true. A walk of length 2 from $i$ has 3 choices, then 3 again."
+  ],
+  "concept": "The entries of Aᵏ count walks of exactly k steps.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "0 in $A^2$ says only that two steps are not enough or do not fit."
+   },
+   {
+    "answer": "C",
+    "why": "Use the trace, the closed walks, not the sum of all entries."
+   }
+  ],
+  "blocks": [
+   "ex-walks-zero",
+   "trick-three-graphs",
+   "ex-common"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-04-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "$G$ and $H$ are isomorphic. Which of these must be equal for both?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The number of triangles"
+   },
+   {
+    "l": "B",
+    "t": "The number of connected pieces"
+   },
+   {
+    "l": "C",
+    "t": "The adjacency matrix"
+   },
+   {
+    "l": "D",
+    "t": "The number of vertices whose neighbours all have degree 2"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "An isomorphism only gives the vertices new names.",
+   "A, B and D describe the connections, not the names, so they stay.",
+   "C: the matrix depends on the order of the vertices. The path on 3 vertices has 3 different matrices."
+  ],
+  "concept": "What can be said without names is kept.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Isomorphic graphs have equal matrices only after the vertices are put in a matching order."
+   }
+  ],
+  "blocks": [
+   "fig-match"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many graphs with 9 vertices and every degree 2 are there, up to isomorphism?",
+  "answer": 4,
+  "solution": [
+   "Every degree 2 means: the graph is a set of separate cycles, each with at least 3 vertices.",
+   "Split 9 into parts of at least 3: $9$, $6 + 3$, $5 + 4$, $3 + 3 + 3$.",
+   "That makes 4."
+  ],
+  "concept": "A graph with every degree 2 is a set of cycles.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "Only the single cycle was counted."
+   },
+   {
+    "answer": 3,
+    "why": "One split is missing. Go through them by the largest part."
+   }
+  ],
+  "blocks": [
+   "ex-two-regular"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-04-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about simple graphs are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If $G$ has 9 vertices and every degree is 4, the same is true for its complement"
+   },
+   {
+    "l": "B",
+    "t": "There is a self-complementary graph with 10 vertices"
+   },
+   {
+    "l": "C",
+    "t": "Every self-complementary graph is connected"
+   },
+   {
+    "l": "D",
+    "t": "The complement of a connected graph is always disconnected"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: true. Degree 4 becomes $9 - 1 - 4 = 4$.",
+   "B: false. $10 \\times 9 \\div 4$ is not whole.",
+   "C: true. If it were disconnected, its complement would be connected, and the two could not be isomorphic.",
+   "D: false. $C_5$ and its complement are both connected."
+  ],
+  "concept": "Degree d becomes n − 1 − d, and at least one of G and its complement is connected.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "10 leaves the remainder 2 when divided by 4."
+   },
+   {
+    "answer": "D",
+    "why": "The rule goes one way only: disconnected gives connected."
+   }
+  ],
+  "blocks": [
+   "fig-complement",
+   "trick-one-connected",
+   "trick-mod-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-04-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A kite is a triangle with one more vertex joined to one of its corners. How many different kites can be drawn on the named vertices a, b, c, d?",
+  "answer": 12,
+  "solution": [
+   "There are $4! = 24$ ways to put the names on.",
+   "Swapping the two triangle corners without a tail gives the same graph, so every kite comes from 2 of them.",
+   "$24 \\div 2 = 12$. Check: 4 choices for the tail's end, then 3 for the corner it hangs on."
+  ],
+  "concept": "Named versions of a shape = n! divided by its symmetries.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "The two free corners of the triangle can be swapped."
+   },
+   {
+    "answer": 4,
+    "why": "Only the end of the tail was chosen."
+   }
+  ],
+  "blocks": [
+   "trick-names"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A wheel has a hub and 4 vertices on the rim. How many edges has its line graph?",
+  "answer": 18,
+  "solution": [
+   "The degrees are 4, 3, 3, 3, 3.",
+   "At a vertex of degree $d$, any two of its $d$ edges meet: $\\binom{d}{2}$ pairs.",
+   "$6 + 4 \\times 3 = 18$."
+  ],
+  "concept": "Edges of L(G): add up d(d − 1)/2 over all vertices.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is the number of vertices of the line graph."
+   },
+   {
+    "answer": 28,
+    "why": "This joins every two of the 8 edges, but not all of them meet."
+   }
+  ],
+  "blocks": [
+   "fig-line",
+   "ex-line-k4"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-11-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many graphs with 5 vertices and 7 edges are there, up to isomorphism?",
+  "answer": 4,
+  "solution": [
+   "The complement has $10 - 7 = 3$ edges, which is easier to list.",
+   "Three edges on 5 vertices: a triangle, a star with 3 arms, a path of 3 edges, or a path of 2 edges beside a separate edge.",
+   "So 4 shapes with 3 edges, and also 4 with 7 edges."
+  ],
+  "concept": "Count the complements when most edges are there.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "On 5 vertices there is room for a path of 2 edges beside a separate edge."
+   },
+   {
+    "answer": 120,
+    "why": "This is the number with names, $\\binom{10}{7}$."
+   }
+  ],
+  "blocks": [
+   "trick-mirror"
+  ],
+  "source": "nexora"
+ }
+]

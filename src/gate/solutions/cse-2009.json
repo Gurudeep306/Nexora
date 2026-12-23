@@ -132,6 +132,7 @@
           "body": "(A) contradicts this. The path with $4$ vertices has degrees $1, 2, 2, 1$: no three are equal, so (C) fails, and not all are equal, so (D) fails."
         }
       ],
+      "shortcut": "**Test on the path with 4 vertices.** Its degrees are 1, 2, 2, 1. That kills A, C and D at once, and B is left.\n\n- **Works when:** an option must hold for every graph: one small graph can kill it.\n- **Fails when:** two options survive. Then try a second graph, such as a star.",
       "answer": {
         "value": "At least two vertices have the same degree.",
         "choice": [

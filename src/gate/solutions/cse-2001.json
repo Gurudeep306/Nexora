@@ -2406,6 +2406,7 @@
           "body": "$n = 2$: one pair, so $2$ graphs. Option (B) would give $4$."
         }
       ],
+      "shortcut": "**Put in $n = 3$.** Three pairs, each on or off: 8 graphs. The options give 3, 8, 6 and 8. Then $n = 2$: 2 graphs, but $2^n = 4$. So D.\n\n- **Works when:** the options are formulas in $n$.\n- **Fails when:** one value leaves two options, as $n = 3$ does here. Take a second value.",
       "answer": {
         "value": "$2^{n(n-1)/2}$ — option (D)",
         "choice": [

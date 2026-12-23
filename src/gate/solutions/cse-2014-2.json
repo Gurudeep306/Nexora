@@ -612,6 +612,7 @@
           "body": "$36$ edges, reached by the complete bipartite graph $K_{6,6}$."
         }
       ],
+      "shortcut": "**Split in half and multiply.** $6 \\times 6 = 36$, the same as $n^2/4$.\n\n- **Works when:** the graph may choose its two sides freely. For an odd $n$ round $n^2/4$ down.\n- **Fails when:** the sizes of the sides are given. With 4 and 8 vertices it is only 32.",
       "answer": {
         "value": "36",
         "number": 36,
@@ -4199,6 +4200,7 @@
           "body": "In the complement of $C_5$ each vertex is joined to its two non-neighbours: $1 - 3 - 5 - 2 - 4 - 1$. This is again a cycle on $5$ vertices."
         }
       ],
+      "shortcut": "**Compare one degree.** In a cycle every degree is 2, in its complement $n - 1 - 2$. So $n - 3 = 2$ and $n = 5$.\n\n- **Works when:** the graph is regular: a single degree gives $n = 2d + 1$.\n- **Fails when:** you take this for a proof. Check that the complement of $C_5$ is one cycle.",
       "answer": {
         "value": "5",
         "number": 5,

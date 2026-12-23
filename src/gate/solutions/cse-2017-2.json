@@ -1801,6 +1801,7 @@
           "body": "With $n = 16$: take 14 vertices of degree 3 and 2 of degree 4, sum $= 14 \\times 3 + 2 \\times 4 = 42 + 8 = 50$. Such a simple graph exists (e.g. a 3-regular graph on 16 vertices has 24 edges; add one edge between two non-adjacent vertices). So the maximum is $16$."
         }
       ],
+      "shortcut": "Least degree: **divide the $2m$ ends by $d$ and round down.** $50 \\div 3 = 16.7$, so 16.\n\n- **Works when:** all degrees are at least $d$ and the edges fit on that many vertices.\n- **Fails when:** the question gives a **largest** degree. Then $2m/d$ is the least number of vertices, and you round up.",
       "answer": {
         "value": "16",
         "number": 16,
