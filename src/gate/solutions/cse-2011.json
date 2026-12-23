@@ -2728,6 +2728,7 @@
       }
     },
     "cse-2011-cs-36": {
+      "shortcut": "Five variables, so 4 registers are out of reach: that takes 8. B and C go. Is there a node with two sides of need 2? The root: $a - b$ on one side, $c + d$ inside the other. So 3, option D.\n\n- **Works when:** operands must be loaded and the options are far apart.\n- **Fails when:** the second operand may stay in memory. Then the same tree needs only 2.",
       "approach": "Use Sethi–Ullman labelling (every leaf needs a register on a load-store machine) and evaluate the more demanding subtree first.",
       "concepts": [
         "Sethi–Ullman numbering",

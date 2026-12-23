@@ -617,6 +617,7 @@
       "verification": "Compiling M1 with `cc -c` succeeds; the \"undefined reference\" error appears only at the `ld` step if M2 is missing."
     },
     "cse-2004-cs-10": {
+      "shortcut": "What is computed last stays in the register. The subtraction wants $E_1$ there, so $E_1$ goes last and $E_2$ first: option B.\n\n- **Works when:** there is one register and the second operand can be read from memory.\n- **Fails when:** the operation needs its **second** operand in the register. Then $E_1$ goes first.",
       "approach": "With one register and the left operand required in it, evaluate E2 first and park it in memory; then E1 ends in the register and SUB can use E2 straight from memory — no extra store/reload of E1.",
       "concepts": [
         "Code generation",

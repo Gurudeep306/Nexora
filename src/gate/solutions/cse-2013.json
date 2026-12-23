@@ -3825,6 +3825,7 @@
       "verification": "With P, Q as 0-ary stand-ins under ∀x, truth tables confirm B ≡ C ≡ target and A, D ≢ target. Recorded in _errata/dm.md (B-notes)."
     },
     "cse-2013-cs-48": {
+      "shortcut": "d and e are read only in the else side, so move both there. At the test you still need x, a and c: three values, two registers. So 0 is impossible, and storing c once is enough: 1, option B.\n\n- **Works when:** lines may move into the branch that reads them.\n- **Fails when:** the order is fixed. Then a, d, e and x stand side by side and one spill is too few.",
       "approach": "Use code motion to delay d and e into the else-branch (the only place they are used), then check the largest set of simultaneously live values. If it still exceeds two, at least one spill is unavoidable.",
       "concepts": [
         "Liveness analysis",
@@ -3881,6 +3882,7 @@
       "verification": "Max live set after motion: {a, c, x} = 3 at one point only, so 3 − 2 = 1 value has to be stored once."
     },
     "cse-2013-cs-49": {
+      "shortcut": "Look only at the test. Still needed: x and a for the test itself, d and e for the else side. That is 4. The line before adds nothing, because x takes the register of c. Option B.\n\n- **Works when:** the values pile up towards one point, as here.\n- **Fails when:** an operand does not die. If c were read again after `x = c * c`, five values would be held.",
       "approach": "Without code motion, the minimum number of registers equals the maximum number of simultaneously live variables. Compute live-out sets backwards and take the maximum.",
       "concepts": [
         "Liveness analysis",

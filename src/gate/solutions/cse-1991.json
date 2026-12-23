@@ -841,6 +841,7 @@
       }
     },
     "cse-1991-a-1-xi": {
+      "shortcut": "Accesses: every operand is read once, so count the letters: 6. Registers: only first operands are loaded, so $(a + b) * c$ needs 1. In $d / e^f$, d must be loaded beside $e^f$: 2. Sides 1 and 2 give 2.\n\n- **Works when:** no value is stored on the way and each letter appears once.\n- **Fails when:** the result must be written to memory too. Then it is 7 accesses.",
       "approach": "Every variable $a\\dots f$ must be read from memory at least once, so 6 operand accesses is a lower bound; reach it by keeping all intermediates in registers and evaluating the deeper (right) subtree first, Sethi–Ullman style, which needs only 2 registers.",
       "concepts": [
         "two-address instructions",

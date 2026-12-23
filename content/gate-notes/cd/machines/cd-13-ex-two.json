@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "registers/code",
+  "title": "Two orders",
+  "hint": "Change the order and count the registers.",
+  "data": {
+    "tries": [
+      "a - b * c"
+    ],
+    "orders": [
+      "best",
+      "left"
+    ]
+  }
+}
