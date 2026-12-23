@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/js'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -30,6 +32,7 @@ function applyTimes(f, n, x) {
 const [n, x] = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
 console.log(applyTimes(addThree, n, x));
 `,
+    lost: swap(solutions.times, ['i < n; i++) x = f(x);', 'i < n; i++) f(x);']),
   },
   big: {
     zero: prog`
@@ -40,6 +43,8 @@ console.log(xs.filter((k) => k > 0).length);
 const xs = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
 console.log(xs.filter((k) => k >= 10).length);
 `,
+    small: swap(solutions.big, ['k > 10', 'k < 10']),
+    sum: swap(solutions.big, ['.length', '.reduce((a, b) => a + b, 0)']),
   },
   running: {
     echo: prog`
@@ -87,6 +92,8 @@ for (const times of all) {
   console.log(times(x));
 }
 `,
+    'two-only': swap(solutions.table, ['k <= 3', 'k < 3']),
+    plus: swap(solutions.table, ['n * k', 'n + k']),
   },
   evens: {
     all: prog`
@@ -104,6 +111,8 @@ const total = require("fs").readFileSync(0, "utf8").trim().split(" ")
   .reduce((a, b) => a + b, 0);
 console.log(total);
 `,
+    odd: swap(solutions.evens, ['x % 2 === 0', 'x % 2 !== 0']),
+    'how-many': swap(solutions.evens, ['(x) => x * x', '() => 1']),
   },
 }
 export default slips

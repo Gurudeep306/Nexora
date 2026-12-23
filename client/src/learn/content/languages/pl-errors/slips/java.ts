@@ -7,6 +7,7 @@ const slips: PackSlips = {
   sum: {
     stops: swap(right.sum, ['                bad++;\n', '                bad++;\n                break;\n']),
     'counts-all': swap(right.sum, ['            try {\n', '            bad++;\n            try {\n'], ['                bad++;\n', '']),
+    'counts-good': swap(right.sum, ['parseInt(word);', 'parseInt(word);\n                bad++;'], ['e) {\n                bad++;', 'e) {\n                continue;']),
   },
   order: {
     skips: swap(right.order, ['items) result += price(item);', 'items) if (MENU.containsKey(item)) result += price(item);']),
@@ -15,6 +16,7 @@ const slips: PackSlips = {
   withdraw: {
     negative: swap(right.withdraw, ['n <= 0 || ', '']),
     edge: swap(right.withdraw, ['n > balance', 'n >= balance']),
+    zero: swap(right.withdraw, ['n <= 0', 'n < 0']),
   },
   average: {
     'as-zero': swap(right.average, ['skipped++;', 'skipped++;\n                count++;']),

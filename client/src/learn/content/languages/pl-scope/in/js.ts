@@ -36,14 +36,15 @@ function tick() {
 for (let c = 0; c < {=calls}; c++)
   tick();                        // @done`,
     'pl-scope-lookup': prog`
-const x = 1, total = 7;          // @search
+const x = 1, total = 7;          // @room2
 function run() {
-  const x = 2, w = 5;            // @search
+  const x = 2, w = 5;            // @room1
   {
-    const y = 3;                 // @search
+    const y = 3;                 // @room0
     console.log({=name});        // @start,found,error
   }
-}`,
+}
+run();`,
   },
   syntax: {
     blocks: [
@@ -471,6 +472,7 @@ if (school === 1) {
 } else {
   console.log(above(speed, limit));
 }
+console.log(limit);
 `,
       idiom: 'ESLint has the rule `no-shadow` for this. A second name is clearer.',
     },
@@ -493,6 +495,7 @@ function f() { return x; }
 function g() { const x = 2; return f(); }
 
 console.log(g());` },
+    'sc-blk-error': { answer: 1, explain: 'let and const belong to the room of the if. After it the name is unknown: ReferenceError.' },
   },
 }
 export default pack

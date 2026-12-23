@@ -50,7 +50,7 @@ export const inside: Algorithm = {
       S.clear()
       t.print(`${age + 1} ${tricks + 1}`)
       t.step('after', 'Nothing was copied from Animal to Dog. It was there from the start.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -92,7 +92,7 @@ export const order: Algorithm = {
       S.push('~Animal()').put('d', 'name', 'gone', 'removed')
       t.print(`${n} is gone`)
       t.step('end-base', 'Then the one of Animal. The mirror image, as always.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -134,7 +134,7 @@ export const slice: Algorithm = {
       t.step('ref', 'Animal& r = d; copies nothing. r points at the whole Dog.')
       S.clear()
       t.step('after', 'So: hand objects of a family around by reference or by pointer, never by value.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -171,7 +171,7 @@ export const has: Algorithm = {
       S.clear()
       t.print(n > 0 ? 'drive' : 'no fuel')
       t.step('after', 'Tomorrow the car can get another engine. main will not notice.')
-    })
+    }, { snug: true })
   },
 }
 

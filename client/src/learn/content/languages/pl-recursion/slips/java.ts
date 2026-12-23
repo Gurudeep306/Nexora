@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/java'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -34,6 +36,9 @@ public class Main {
     }
 }
 `,
+    times: swap(solutions.power, ['b * power(b, e - 1)', 'b * e']),
+    zero: swap(solutions.power, ['(e == 0) return 1', '(e == 0) return 0']),
+    'never-smaller': swap(solutions.power, ['b, e - 1', 'b, e']),
   },
   digits: {
     ones: prog`
@@ -64,6 +69,7 @@ public class Main {
     }
 }
 `,
+    'one-short': swap(solutions.digits, ['(n < 10) return 1', '(n < 10) return 0']),
   },
   there: {
     'way-down': prog`
@@ -97,6 +103,8 @@ public class Main {
     }
 }
 `,
+    'side-by-side': swap(solutions.there, ['thereAndBack(n - 1);\n        System.out.println(n);', 'System.out.println(n);\n        thereAndBack(n - 1);']),
+    'one-behind': swap(solutions.there, ['thereAndBack(n - 1);\n        System.out.println(n);', 'thereAndBack(n - 1);\n        System.out.println(n - 1);']),
   },
   climb: {
     'one-way': prog`
@@ -127,6 +135,7 @@ public class Main {
     }
 }
 `,
+    'plus-one': swap(solutions.climb, ['climb(n - 1) + climb(n - 2)', 'climb(n - 1) + 1']),
   },
   loop: {
     'only-n': prog`
@@ -161,6 +170,8 @@ public class Main {
     }
 }
 `,
+    'n-each-time': swap(solutions.loop, ['total += k', 'total += n']),
+    'first-round': swap(solutions.loop, ['k++) total += k;', 'k++) { total += k; return total; }']),
   },
 }
 export default slips

@@ -51,9 +51,9 @@ for _, word := range words {     // @start
 	count++
 }
 // hide it
-show(total / len(words))         // @hide
+fmt.Println(total / len(words))  // @hide
 // say it
-show(total / count, skipped)     // @say`,
+fmt.Println(total/count, skipped) // @say`,
   },
   syntax: {
     catch: [

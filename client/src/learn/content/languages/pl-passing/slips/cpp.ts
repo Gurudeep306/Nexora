@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/cpp'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -36,6 +38,7 @@ int main() {
     std::cout << x << "\n";
 }
 `,
+    twice: swap(solutions.thrice, ['    x = grow(x);\n    x = grow(x);\n    x = grow(x);', '    x = grow(x);\n    x = grow(x);']),
   },
   swap: {
     'second-twice': prog`
@@ -68,6 +71,7 @@ int main() {
     std::cout << a << " " << b << "\n";
 }
 `,
+    unchanged: swap(solutions.swap, ['int& p, int& q', 'int p, int q']),
   },
   raise: {
     copies: prog`
@@ -106,6 +110,8 @@ int main() {
     std::cout << "\n";
 }
 `,
+    'at-the-end': swap(solutions.raise, ['for (int& x : xs) x += k;', 'xs.push_back(k);']),
+    'not-last': swap(solutions.raise, ['for (int& x : xs) x += k;', 'for (std::size_t i = 0; i + 1 < xs.size(); i++) xs[i] += k;']),
   },
   middle: {
     sorted: prog`
@@ -179,6 +185,7 @@ int main() {
     std::cout << word << "\n";
 }
 `,
+    'one-more': swap(solutions.cheer, ['i < n', 'i <= n']),
   },
 }
 export default slips

@@ -28,6 +28,7 @@ const slips: PackSlips = {
   top: {
     smallest: swap(s.top, ['.money < one.money', '.money > one.money']),
     all: swap(s.top, [' && i < 3', '']),
+    turned: swap(s.top, ['.money < one.money', '.money <= one.money']),
   },
   seats: {
     apart: swap(s.seats, ['            else free = 0;\n', '']),

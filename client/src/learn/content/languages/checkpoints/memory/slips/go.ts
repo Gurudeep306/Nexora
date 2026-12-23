@@ -14,6 +14,7 @@ const slips: PackSlips = {
   scans: {
     'at-once': swap(s.scans, ['p.status = OnTheWay', 'p.status = Delivered']),
     around: swap(s.scans, ['	} else {\n		p.status = Delivered\n', '	} else if p.status == OnTheWay {\n		p.status = Delivered\n	} else {\n		p.status = Waiting\n']),
+    copy: swap(s.scans, ['scan(p *Parcel)', 'scan(p Parcel)'], ['scan(&parcels', 'scan(parcels']),
   },
   tomorrow: {
     everyone: swap(s.tomorrow, ['p.status != Delivered', 'p.kilos > 0']),

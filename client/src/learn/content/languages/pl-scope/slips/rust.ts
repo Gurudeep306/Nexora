@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/rust'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -38,6 +40,8 @@ fn main() {
     }
 }
 `,
+    grand: swap(solutions.marks, ['    for _ in 0', '    let mut sum = 0;\n    for _ in 0'], ['        let mut sum = 0;\n', ''], ['        println!("{sum}");\n    }\n', '    }\n    println!("{sum}");\n']),
+    'each-mark': swap(solutions.marks, ['            sum += mark;\n        }\n        println!("{sum}");\n', '            sum += mark;\n            println!("{sum}");\n        }\n']),
   },
   add: {
     last: prog`
@@ -106,6 +110,7 @@ fn main() {
     println!("{best}");
 }
 `,
+    'each-time': swap(solutions.best, ['            best = n;\n        }\n', '            best = n;\n        }\n        println!("{best}");\n'], ['    }\n    println!("{best}");\n', '    }\n']),
   },
   highest: {
     own: prog`
@@ -138,6 +143,8 @@ fn main() {
     }
 }
 `,
+    stuck: swap(solutions.highest, ['fetch_max', 'fetch_min']),
+    adds: swap(solutions.highest, ['fetch_max', 'fetch_add']),
   },
   limit: {
     fifty: prog`
@@ -158,6 +165,7 @@ fn main() {
     } else {
         println!("{}", above(speed, limit));
     }
+    println!("{limit}");
 }
 `,
     everywhere: prog`
@@ -177,6 +185,7 @@ fn main() {
     } else {
         println!("{}", above(speed, limit));
     }
+    println!("{limit}");
 }
 `,
   },

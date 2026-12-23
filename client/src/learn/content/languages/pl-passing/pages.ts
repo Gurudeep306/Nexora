@@ -34,6 +34,7 @@ export const valuesPage: Page = {
       slips: [
         { id: 'dropped', out: ['5\n', '0\n', '-30\n'], say: 'x never changed. Each call handed a new number back. Who kept it?' },
         { id: 'once', out: ['15\n', '10\n', '-20\n'], say: 'Only one of the three results was stored.' },
+        { id: 'twice', out: ['25\n', '20\n', '-10\n'], say: 'It grew by 20, so two results were stored. What happened to the third?' },
       ],
     },
     {
@@ -91,6 +92,7 @@ export const referencesPage: Page = {
       slips: [
         { id: 'second-twice', out: ['2 2\n', '-3 -3\n', '4 4\n'], say: 'The second number is there twice. The first was overwritten before anyone kept it.' },
         { id: 'first-twice', out: ['1 1\n', '7 7\n', '4 4\n'], say: 'The first number is there twice. Now the second one was overwritten too early.' },
+        { id: 'unchanged', out: ['1 2\n', '7 -3\n', '4 4\n'], say: "They come out as they went in. Did the change ever reach the caller's own two numbers?" },
       ],
     },
     {
@@ -154,6 +156,8 @@ export const sharingPage: Page = {
         { id: 'first', langs: ['c', 'rust'], out: ['11 2 3\n', '4 5\n', '7 1 2 3\n'], say: 'Only the first number was raised.' },
         { id: 'copies', langs: ['cpp', 'java', 'python', 'js', 'go'], out: ['1 2 3\n', '5 5\n', '0 1 2 3\n'], say: "The caller's list is as before. Something was raised, but only a copy of it." },
         { id: 'sets', out: ['10 10 10\n', '-1 -1\n', '7 7 7 7\n'], say: 'Every place now holds k itself. The old number should be in the sum.' },
+        { id: 'at-the-end', langs: ['cpp', 'python', 'js', 'rust'], out: ['1 2 3 10\n', '5 5 -1\n', '0 1 2 3 7\n'], say: 'The list has one more number, and the others are as before. k should go into each of them.' },
+        { id: 'not-last', out: ['11 12 3\n', '4 5\n', '7 8 9 3\n'], say: 'The last number was missed. How far does your loop go?' },
       ],
     },
     {
@@ -274,6 +278,7 @@ export const stringsPage: Page = {
         { id: 'prints', langs: ['c'], out: ['go!\ngo!\ngo!\ngo\n', 'hello!\nhello\n', 'hush\n'], say: 'shout prints a loud word, but the letters of word stay as they were.' },
         { id: 'same', langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'], out: ['go\n', 'hello\n', 'hush\n'], say: 'word never changed. Each call handed a new text back. Who kept it?' },
         { id: 'one', out: ['go!\n', 'hello!\n', 'hush!\n'], say: 'One mark, whatever the number says.' },
+        { id: 'one-more', out: ['go!!!!\n', 'hello!!\n', 'hush!\n'], say: 'One mark too many, even for 0. Where does your loop end?' },
       ],
     },
     {

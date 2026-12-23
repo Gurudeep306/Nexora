@@ -46,6 +46,8 @@ export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'do
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
 
 export interface Block {
+  /** record: narrow reference compartments, for a drawing with tight spacing. */
+  narrow?: boolean
   id: string
   /** The structure this block belongs to (layout and grouping). */
   of: string
@@ -190,7 +192,7 @@ export interface Structure {
   listing?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
-  /** table and tree: closer together, for a phone. A tight table or vertical array keeps no room for pointers beside its rows. */
+  /** table, tree and dense grid: closer together, for a phone. A tight table or vertical array keeps no room for pointers beside its rows. */
   tight?: boolean
   /** table: column names (headers). */
   columns?: string[]
@@ -273,7 +275,7 @@ export interface Structure {
   /** loop: what each station does ("test", "body"), written inside the ring beside it. */
   jobs?: Record<string, string>
   /** frames: the calls, the first one first; `gives` is the box of the value being handed back. */
-  calls?: { id: string; name: string; vars: string[]; gives?: string; note?: string }[]
+  calls?: { id: string; name: string; vars: string[]; gives?: string; note?: string; refused?: boolean }[]
   /** frames: draw the calls as rooms, each inside the one before it (scopes), with `note` under a room's name. */
   rooms?: boolean
   /** frames: what lives outside the calls, each a row of cells; `far` ones stand in a second column. */
@@ -311,6 +313,8 @@ export interface Frame {
   pointers: Pointer[]
   vars: Record<string, string>
   note: Note
+  /** Tight spacing (a drawing that must stay readable on a phone): no room is kept for tags or captions the run never has. */
+  snug?: boolean
 }
 
 /** One adjustable input of a lesson (the inputs panel). */
