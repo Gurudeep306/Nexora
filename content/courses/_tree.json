@@ -708,7 +708,8 @@
       {
        "id": "stacks",
        "title": "Stacks",
-       "href": "/courses/dsa/stacks"
+       "href": "/courses/dsa/stacks",
+       "pages": 10
       },
       {
        "id": "queues",
