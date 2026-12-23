@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Does “none” give “not all”?",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "¬∃x (A(x) ∧ B(x)) → ¬∀x (A(x) → B(x))"
+    ]
+  }
+}

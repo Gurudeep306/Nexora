@@ -3338,7 +3338,7 @@
           "reason": "Valid: the hidden ¬ flips ∃ to ∀."
         }
       ],
-      "shortcut": "A quantifier that leaves a hypothesis flips. C does not flip.",
+      "shortcut": "Look for a quantifier that leaves the left side of $\\rightarrow$: it must flip. In C it stays $\\forall$, so **C** is wrong. In D it flips. A and B move past $\\vee$ and $\\wedge$, where nothing changes.\n\n- **Works when:** W has no free x.\n- **Fails when:** the arrow goes the other way, $W \\rightarrow p(x)$. Then the quantifier keeps its kind.",
       "pitfalls": [
         "Assuming quantifiers always slide past W unchanged."
       ],

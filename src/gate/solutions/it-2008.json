@@ -1258,7 +1258,7 @@
           "reason": "Would need ∃x in the hypothesis, not ∀x; fails with β false, α = {1}."
         }
       ],
-      "shortcut": "Memorise ∀x(α → β) ≡ ∃x α → β; then C is visibly ‘X → X’.",
+      "shortcut": "$(\\exists x\\,\\alpha) \\to \\beta$ is $\\forall x\\,(\\alpha \\to \\beta)$: the quantifier flips on its way out. That is **C**. D keeps $\\forall$, so it breaks. A and B go from “some” to “all” on the right side.\n\n- **Works when:** $\\beta$ has no free x.\n- **Fails when:** the arrow in the middle goes one way only and you ask for equivalence. Then test the other direction too.",
       "pitfalls": [
         "Pulling ∀ out of a hypothesis without flipping it (option D)."
       ],
@@ -1319,7 +1319,7 @@
           "reason": "Every quantifier flipped, both arrows became ∧, γ negated once."
         }
       ],
-      "shortcut": "A correct negation of an implication chain has no arrows left: only D.",
+      "shortcut": "A negated $\\rightarrow$ turns into $\\wedge$, and the arrows here follow each other to the right, so **all** become $\\wedge$. Only **D** has no arrow. Its quantifiers are flipped one by one, and $\\gamma$ is negated once, at the end.\n\n- **Works when:** each arrow lies in the right side of the one before.\n- **Fails when:** an arrow stands inside a left side. The $\\neg$ does not reach it, and it stays.",
       "pitfalls": [
         "Keeping → after negating.",
         "Negating α and β as well as γ."

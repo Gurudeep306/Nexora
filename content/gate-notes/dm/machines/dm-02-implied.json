@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "predicates/imply",
+  "title": "A mark in every row: what follows?",
+  "hint": "● in row x and column y says R(x, y).",
+  "data": {
+    "given": "∀x ∃y R(x,y)",
+    "tries": [
+      "∃y ∃x R(x,y)",
+      "∃y ∀x R(x,y)",
+      "∀y ∃x R(x,y)",
+      "¬∃x ∀y ¬R(x,y)"
+    ],
+    "because": {
+      "∃y ∃x R(x,y)": "The domain is not empty: take any x, and its row has a mark.",
+      "¬∃x ∀y ¬R(x,y)": "Push the ¬ in: it is the given sentence itself."
+    }
+  }
+}

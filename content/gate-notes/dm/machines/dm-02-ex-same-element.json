@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "x and y may be the same",
+  "data": {
+    "tries": [
+      "¬∃x ∃y (R(x,y) ∧ R(y,x))"
+    ]
+  }
+}

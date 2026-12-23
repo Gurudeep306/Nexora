@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/numbers",
+  "title": "Prove it, or break it",
+  "hint": "Grey numbers were never needed.",
+  "data": {
+    "tries": [
+      "∀x (x|6 → x ≤ 3)",
+      "∀x (x|4 → x ≠ 3)",
+      "∃x (2|x ∧ 3|x)"
+    ]
+  }
+}

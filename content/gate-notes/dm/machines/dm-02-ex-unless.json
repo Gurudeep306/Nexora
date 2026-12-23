@@ -1,0 +1,39 @@
+{
+  "kind": "discrete",
+  "view": "predicates/write",
+  "title": "Write the sentence",
+  "data": {
+    "ask": "S: student, P: passes, R: registered. Write “No student passes unless registered”.",
+    "form": "∀x ((S(x) ∧ {1}) {2} {3})",
+    "gaps": [
+      {
+        "label": "Second condition",
+        "options": [
+          "P(x)",
+          "¬P(x)"
+        ]
+      },
+      {
+        "label": "Connective",
+        "options": [
+          "→",
+          "∧"
+        ]
+      },
+      {
+        "label": "Conclusion",
+        "options": [
+          "R(x)",
+          "¬R(x)"
+        ]
+      }
+    ],
+    "answer": [
+      "P(x)",
+      "→",
+      "R(x)"
+    ],
+    "clue": "Think of a student who passed. What must be true of this student?",
+    "right": "A student who passes must be registered."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "W false, then W true",
+  "hint": "Rows: who has P. Columns: the value of W.",
+  "data": {
+    "tries": [
+      "∀x (P(x) ∨ W) ↔ (∀x P(x) ∨ W)",
+      "∀x (P(x) → W) ↔ (∀x P(x) → W)"
+    ],
+    "because": {
+      "∀x (P(x) ∨ W) ↔ (∀x P(x) ∨ W)": "W true makes both sides true; W false leaves ∀x P(x) on both."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "discrete",
+  "view": "predicates/walk",
+  "title": "Four formulas walk over four people",
+  "hint": "Watch the row of somebody who is not a student.",
+  "data": {
+    "letters": {
+      "S": "student",
+      "K": "knows C"
+    },
+    "names": [
+      "Asha",
+      "Ravi",
+      "Neha",
+      "Kabir",
+      "Isha",
+      "Dev"
+    ],
+    "worlds": [
+      "SK K SK -",
+      "- S S",
+      "SK S K"
+    ],
+    "tries": [
+      "∀x (S(x) → K(x))",
+      "∀x (S(x) ∧ K(x))",
+      "∃x (S(x) ∧ K(x))",
+      "∃x (S(x) → K(x))"
+    ]
+  }
+}

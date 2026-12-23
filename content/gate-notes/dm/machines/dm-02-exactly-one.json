@@ -1,0 +1,24 @@
+{
+  "kind": "discrete",
+  "view": "predicates/exact",
+  "title": "Exactly one mother for every child",
+  "hint": "Rows are children, columns are mothers.",
+  "data": {
+    "rows": [
+      "a",
+      "b",
+      "c"
+    ],
+    "cols": [
+      "p",
+      "q",
+      "r"
+    ],
+    "mark": "y is the mother of x",
+    "grids": [
+      "ap bp cq",
+      "ap bp bq cr",
+      "ap cq"
+    ]
+  }
+}

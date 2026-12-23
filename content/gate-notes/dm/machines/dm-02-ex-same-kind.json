@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Two of the same kind",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "∀x ∀y R(x,y) ↔ ∀y ∀x R(x,y)",
+      "∃x ∃y R(x,y) ↔ ∃y ∃x R(x,y)"
+    ],
+    "because": {
+      "∀x ∀y R(x,y) ↔ ∀y ∀x R(x,y)": "Both sides ask for every pair.",
+      "∃x ∃y R(x,y) ↔ ∃y ∃x R(x,y)": "Both sides ask for one pair."
+    }
+  }
+}

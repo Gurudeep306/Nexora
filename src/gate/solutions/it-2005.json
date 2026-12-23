@@ -2021,7 +2021,7 @@
           "reason": "Both ∀'s can be false while P and Q differ somewhere."
         }
       ],
-      "shortcut": "Same law as GATE 2003 Q32 and IT 2007 Q21.",
+      "shortcut": "Take a with P only and b with Q only. A breaks: neither covers all. C breaks: $\\forall x\\,P$ is false, so its left side is true, and a has P without Q. D breaks: both “all” are false, so they agree. **B** is left.\n\n- **Works when:** the options mix $\\forall$ with $\\vee$, $\\Rightarrow$ and $\\Leftrightarrow$.\n- **Fails when:** an option mixes $\\exists$ in. Then try an empty Q as well.",
       "pitfalls": [
         "Choosing D: equal truth values of the two ∀'s say nothing element by element."
       ],

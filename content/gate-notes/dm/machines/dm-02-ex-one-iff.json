@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Exactly one, with a single ↔",
+  "data": {
+    "tries": [
+      "∃!x P(x) ↔ ∃y ∀z (P(z) ↔ z = y)"
+    ],
+    "because": {
+      "∃!x P(x) ↔ ∃y ∀z (P(z) ↔ z = y)": "The y has P (take z = y), and whatever has P is y."
+    }
+  }
+}

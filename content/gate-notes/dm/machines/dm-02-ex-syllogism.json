@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Which conclusion follows?",
+  "data": {
+    "tries": [
+      "(∀x (A(x) → B(x)) ∧ ∃x (B(x) ∧ C(x))) → ∃x (A(x) ∧ C(x))",
+      "(∀x (A(x) → B(x)) ∧ ∃x (A(x) ∧ C(x))) → ∃x (B(x) ∧ C(x))"
+    ],
+    "because": {
+      "(∀x (A(x) → B(x)) ∧ ∃x (A(x) ∧ C(x))) → ∃x (B(x) ∧ C(x))": "The x that has A and C also has B, so it has B and C."
+    }
+  }
+}

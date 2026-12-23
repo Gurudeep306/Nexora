@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Rename, then pull out",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "(∀x P(x) ∨ ∀x Q(x)) ↔ ∀x ∀y (P(x) ∨ Q(y))",
+      "(∀x P(x) ∨ ∀x Q(x)) ↔ ∀x (P(x) ∨ Q(x))"
+    ]
+  }
+}

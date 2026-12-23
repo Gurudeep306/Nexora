@@ -2440,7 +2440,7 @@
           "reason": "'No one can fool some person at some time' is $\\forall x\\, \\neg\\exists y\\, \\exists t\\, F = \\forall x\\, \\forall y\\, \\forall t\\, \\neg F$, far stronger."
         }
       ],
-      "shortcut": "∃…∃¬ is ¬∀…∀: 'not everyone, not every time'.",
+      "shortcut": "Pull the $\\neg$ to the front: $\\forall x\\exists y\\exists t\\,\\neg F$ is $\\neg\\exists x\\forall y\\forall t\\,F$. In words: there is no one who can fool everyone all the time. That is **B**.\n\n- **Works when:** the $\\neg$ stands at the very end, behind all quantifiers.\n- **Fails when:** you translate word by word, as in C. “Cannot … all the time” can be read in two ways.",
       "pitfalls": [
         "Losing the negation.",
         "Turning ∃t into 'all the time'."

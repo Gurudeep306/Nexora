@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "predicates/walk",
+  "title": "Only members vote",
+  "data": {
+    "letters": {
+      "M": "member",
+      "V": "votes"
+    },
+    "worlds": [
+      "MV M -",
+      "MV V M"
+    ],
+    "tries": [
+      "∀x (V(x) → M(x))",
+      "∀x (M(x) → V(x))"
+    ]
+  }
+}

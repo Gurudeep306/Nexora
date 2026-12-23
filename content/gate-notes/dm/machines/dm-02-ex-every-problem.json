@@ -1,0 +1,31 @@
+{
+  "kind": "discrete",
+  "view": "predicates/write",
+  "title": "Write the sentence",
+  "data": {
+    "ask": "S: student, P: problem, R(x,y): x solved y. Write “Some student solved every problem”.",
+    "form": "∃x (S(x) {1} ∀y (P(y) {2} R(x,y)))",
+    "gaps": [
+      {
+        "label": "After the student",
+        "options": [
+          "→",
+          "∧"
+        ]
+      },
+      {
+        "label": "After the problem",
+        "options": [
+          "→",
+          "∧"
+        ]
+      }
+    ],
+    "answer": [
+      "∧",
+      "→"
+    ],
+    "clue": "∃ goes with ∧ and ∀ goes with →, each at its own place.",
+    "right": "∃ took ∧, ∀ took →."
+  }
+}

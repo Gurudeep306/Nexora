@@ -640,7 +640,7 @@
           "reason": "Neither II nor III follows."
         }
       ],
-      "shortcut": "IV is F in disguise; I needs only one element. Rows vs columns rule out II and III.",
+      "shortcut": "Two grids with a mark in every row. Diagonal: II fails. One full column: III fails. IV is F itself with the $\\neg$ pushed out, and I needs one mark only. So **I and IV**: option B.\n\n- **Works when:** the premise is $\\forall x\\exists y\\,R$ and nothing else.\n- **Fails when:** R is said to be symmetric. Then the full column is not allowed, and III follows.",
       "pitfalls": [
         "Thinking ∀x∃y gives ∀y∃x (rows vs columns)."
       ],

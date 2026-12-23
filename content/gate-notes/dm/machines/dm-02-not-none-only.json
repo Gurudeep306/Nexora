@@ -1,0 +1,47 @@
+{
+  "kind": "discrete",
+  "view": "predicates/flip",
+  "title": "People join, and sentences change their value",
+  "hint": "Two of the five sentences always change together.",
+  "data": {
+    "letters": {
+      "S": "student",
+      "K": "knows C"
+    },
+    "names": [
+      "Asha",
+      "Ravi",
+      "Neha",
+      "Kabir",
+      "Isha",
+      "Dev"
+    ],
+    "worlds": [
+      "- SK S K",
+      "S S SK",
+      "K SK S"
+    ],
+    "sentences": [
+      {
+        "say": "All S are K",
+        "f": "∀x (S(x) → K(x))"
+      },
+      {
+        "say": "Not all S are K",
+        "f": "¬∀x (S(x) → K(x))"
+      },
+      {
+        "say": "Some S is not K",
+        "f": "∃x (S(x) ∧ ¬K(x))"
+      },
+      {
+        "say": "No S is K",
+        "f": "¬∃x (S(x) ∧ K(x))"
+      },
+      {
+        "say": "Only S are K",
+        "f": "∀x (K(x) → S(x))"
+      }
+    ]
+  }
+}

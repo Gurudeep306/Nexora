@@ -1,0 +1,23 @@
+{
+  "kind": "discrete",
+  "view": "predicates/says",
+  "title": "Which numbers pass?",
+  "hint": "Numbers that passed stay lit.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "f": "x ≠ 1 ∧ ∀y (y|x → (y = 1 ∨ y = x))",
+        "name": "a prime number"
+      },
+      {
+        "f": "∃y (x = y + y)",
+        "name": "even"
+      },
+      {
+        "f": "∃y (x = y · y)",
+        "name": "a perfect square"
+      }
+    ]
+  }
+}

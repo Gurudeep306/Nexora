@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Where the wrong “some” is true",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "∃x (A(x) → B(x)) → ∃x (A(x) ∧ B(x))"
+    ]
+  }
+}

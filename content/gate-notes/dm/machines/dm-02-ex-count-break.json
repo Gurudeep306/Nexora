@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "The two worlds that break it",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "∀x (P(x) ∨ Q(x)) → (∀x P(x) ∨ ∀x Q(x))"
+    ]
+  }
+}

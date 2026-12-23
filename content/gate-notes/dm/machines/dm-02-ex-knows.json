@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "predicates/resolve",
+  "title": "A variable gets its value late",
+  "data": {
+    "tries": [
+      {
+        "name": "Knowing goes both ways",
+        "lines": [
+          "¬K(x,y) ∨ K(y,x)",
+          "K(a,b)",
+          "¬K(b,x)"
+        ]
+      }
+    ]
+  }
+}

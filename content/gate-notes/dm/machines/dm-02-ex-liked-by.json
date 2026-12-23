@@ -1,0 +1,23 @@
+{
+  "kind": "discrete",
+  "view": "predicates/grid",
+  "title": "Everyone is liked by someone",
+  "data": {
+    "rows": [
+      "a",
+      "b",
+      "c"
+    ],
+    "mark": "x likes y",
+    "grids": [
+      "ab ac ba",
+      "ab ac"
+    ],
+    "patterns": [
+      "∀y ∃x"
+    ],
+    "sayings": {
+      "∀y ∃x": "Everyone is liked by someone"
+    }
+  }
+}

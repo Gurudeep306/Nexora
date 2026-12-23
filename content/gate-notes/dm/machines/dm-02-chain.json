@@ -1,0 +1,7 @@
+{
+  "kind": "discrete",
+  "view": "predicates/chain",
+  "title": "A model that can never be finished",
+  "hint": "Change the number of elements and try to close the chain.",
+  "data": {}
+}

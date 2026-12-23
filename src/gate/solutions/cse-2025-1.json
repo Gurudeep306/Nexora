@@ -5515,7 +5515,7 @@
           "reason": "Witness plus a ¬∃ guard, equivalent to B."
         }
       ],
-      "shortcut": "Look for 'mother(y, x) ∧ (no other z)': both B and D have it.",
+      "shortcut": "Feed each option a child with no, one and two mothers. Only F, T, F is right. A gives T for two mothers, if somebody is no mother of x. C gives T for no mother, and for any number of them. **B and D** give F, T, F; D is B with the $\\neg$ pushed out.\n\n- **Works when:** each option speaks about the marks of one row.\n- **Fails when:** you test “one mother” only. All four options are true there.",
       "pitfalls": [
         "Picking only one of B and D: the guards are equivalent by ¬∃ = ∀¬.",
         "Accepting C because it 'mentions' equality."

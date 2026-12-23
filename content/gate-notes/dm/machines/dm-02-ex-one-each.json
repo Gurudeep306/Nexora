@@ -1,0 +1,22 @@
+{
+  "kind": "discrete",
+  "view": "predicates/exact",
+  "title": "One for each, not one for all",
+  "data": {
+    "rows": [
+      "a",
+      "b",
+      "c"
+    ],
+    "cols": [
+      "1",
+      "2",
+      "3"
+    ],
+    "mark": "student x sits on chair y",
+    "grids": [
+      "a1 b2 c3",
+      "a1 b1 c1"
+    ]
+  }
+}

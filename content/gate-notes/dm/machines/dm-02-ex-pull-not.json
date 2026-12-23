@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/negate",
+  "title": "From “no one knows everything”",
+  "data": {
+    "tries": [
+      "¬∃x ∀y K(x,y)"
+    ]
+  }
+}

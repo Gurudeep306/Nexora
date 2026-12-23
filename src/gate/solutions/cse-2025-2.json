@@ -1365,7 +1365,7 @@
           "reason": "P = {1000, 1001, …}: nothing forces P(0)."
         }
       ],
-      "shortcut": "Ask which variant reaches every natural number from its start: only ‘from 0, upwards’.",
+      "shortcut": "Which number is missed first? A starts at 0 and goes up: none. B starts at 0 and goes down: 1 is missed. C reaches only 0 to 1000: 1001 is missed. D starts at 1000 and goes up: 0 is missed. **A**.\n\n- **Works when:** there is one start and one step.\n- **Fails when:** the domain is all integers. Then A misses $-1$.",
       "pitfalls": [
         "Accepting C because it ‘covers’ 0."
       ],

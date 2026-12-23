@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "predicates/small",
+  "title": "Keep the witnesses, drop the rest",
+  "hint": "The tags show which ∃ an element answers.",
+  "data": {
+    "f": "∃s ∃t ∀v (R(s,v) ∨ R(t,v))",
+    "worlds": [
+      "aa ab ac ad be bf bg",
+      "ab ba bc bd"
+    ],
+    "say": "Two elements s and t together have an arrow to everybody."
+  }
+}

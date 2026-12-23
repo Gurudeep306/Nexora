@@ -2146,7 +2146,7 @@
           "reason": "No object is both a friend and perfect."
         }
       ],
-      "shortcut": "'None' = ¬∃ over the conjunction.",
+      "shortcut": "“None” means **there is no** x that is a friend and perfect: $\\neg\\exists x\\,(F(x) \\wedge P(x))$, option **D**. A, B and C all start with $\\exists$, so each claims that somebody exists.\n\n- **Works when:** the sentence starts with “none” or “no”.\n- **Fails when:** the $\\neg$ is pushed in: then the same sentence starts with $\\forall$, as in $\\forall x\\,(F(x) \\rightarrow \\neg P(x))$.",
       "pitfalls": [
         "Reading 'none of my friends are perfect' as 'some friend is not perfect'."
       ],
@@ -3820,7 +3820,7 @@
           "reason": "NOT equivalent: ¬P → ¬Q is P ∨ ¬Q. This is the intended answer."
         }
       ],
-      "shortcut": "Reduce every option to a disjunction of ±P, ±Q and compare with ¬P ∨ ¬Q.",
+      "shortcut": "Push the $\\neg$ in: $\\forall x\\,(\\forall y\\,\\alpha \\rightarrow \\exists z\\,\\neg\\beta)$. That is C, and its contrapositive is B. A turns the arrow round, and D negates the left side only. Both **A and D** fail, so everybody got the marks.\n\n- **Works when:** the options are arrows: compare with the arrow and its contrapositive only.\n- **Fails when:** you stop at the first bad option. Here there are two.",
       "pitfalls": [
         "Forgetting that ∃y¬α is ¬∀y α.",
         "Missing that two options are non-equivalent, which is why everyone got the marks."

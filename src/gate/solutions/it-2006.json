@@ -1148,7 +1148,7 @@
           "reason": "The negation is satisfiable (R = {(1, 2)})."
         }
       ],
-      "shortcut": "Any formula that says ‘R has property X’ for a property some relations have and others lack is contingent.",
+      "shortcut": "One world each way. No pairs in R: true. Only $R(a, b)$: false. So the formula and its negation are both satisfiable: **B**.\n\n- **Works when:** both worlds are easy to find.\n- **Fails when:** only one kind of world turns up. Then try to prove valid or unsatisfiable.",
       "pitfalls": [
         "Confusing ‘satisfiable’ with ‘valid’."
       ],

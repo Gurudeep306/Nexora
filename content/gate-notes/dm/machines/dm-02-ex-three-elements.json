@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Two elements are not enough",
+  "data": {
+    "tries": [
+      "(∃x P(x) ∧ (∃x Q(x) ∧ ∃x ¬(P(x) ∨ Q(x)))) → ∃x (P(x) ∧ Q(x))"
+    ]
+  }
+}

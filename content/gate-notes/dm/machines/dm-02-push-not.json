@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/negate",
+  "title": "The ¬ walks inwards",
+  "hint": "The filled block is the sign that moved.",
+  "data": {
+    "tries": [
+      "¬∀x ∃y (P(x,y) → Q(y))",
+      "¬∃x (∀y A(x,y) ∧ ∀z B(x,z))",
+      "¬∀x ∀y (x < y)"
+    ]
+  }
+}

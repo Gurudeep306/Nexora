@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Two arrows, or one arrow with ∧",
+  "data": {
+    "tries": [
+      "∀x (S(x) → (A(x) → P(x))) ↔ ∀x ((S(x) ∧ A(x)) → P(x))"
+    ],
+    "because": {
+      "∀x (S(x) → (A(x) → P(x))) ↔ ∀x ((S(x) ∧ A(x)) → P(x))": "“If S, then if A, then P” says “if S and A, then P”."
+    }
+  }
+}

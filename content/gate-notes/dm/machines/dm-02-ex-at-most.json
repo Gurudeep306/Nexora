@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "At most one",
+  "data": {
+    "tries": [
+      "∀x ∀y ((P(x) ∧ P(y)) → x = y)"
+    ]
+  }
+}

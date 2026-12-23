@@ -1446,7 +1446,7 @@
           "reason": "∃ with ∧ outside, ∀ with → inside, exactly the sentence."
         }
       ],
-      "shortcut": "Check the two connectives: the outer one after ∃ must be ∧, the inner one after ∀ must be →. Only D has both.",
+      "shortcut": "Two signs only. “Some boys” is $\\exists$ and wants $\\wedge$: A and C are out. “All the girls” is $\\forall$ and wants $\\rightarrow$: B is out, as it says that everybody is a girl. **D**.\n\n- **Works when:** all options share the same quantifiers and order.\n- **Fails when:** the options differ in the order of $\\exists x$ and $\\forall y$. Then ask whether one boy must serve all girls.",
       "pitfalls": [
         "Applying the pairing rule only to the outermost quantifier.",
         "Reading 'some' as →."

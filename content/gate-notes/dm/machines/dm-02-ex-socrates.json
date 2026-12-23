@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "predicates/resolve",
+  "title": "Prove it by refuting the opposite",
+  "data": {
+    "tries": [
+      {
+        "name": "With the negated goal",
+        "lines": [
+          "¬H(x) ∨ M(x)",
+          "H(s)",
+          "¬M(s)"
+        ]
+      }
+    ]
+  }
+}

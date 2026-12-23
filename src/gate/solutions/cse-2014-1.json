@@ -512,7 +512,7 @@
           "reason": "Something glitters and is not gold."
         }
       ],
-      "shortcut": "'Not all A are B' → ∃ with A ∧ ¬B, with A the noun after 'all'.",
+      "shortcut": "Say it with “there is”: **there is** a thing that glitters and is not gold. That is $\\exists x$, $glitters \\wedge \\neg gold$: **D**. C has the two words exchanged.\n\n- **Works when:** the sentence starts with “not all” or “not every”.\n- **Fails when:** “not” belongs to the end: “all that glitters is not gold”, read word by word, is option A.",
       "pitfalls": [
         "Choosing A (the half-pushed negation)."
       ],

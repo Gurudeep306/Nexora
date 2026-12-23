@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "predicates/imply",
+  "title": "Three facts together",
+  "data": {
+    "given": "∀x ∃y R(x,y) ∧ (∀x ∀y (R(x,y) → R(y,x)) ∧ ∀x ∀y ∀z ((R(x,y) ∧ R(y,z)) → R(x,z)))",
+    "say": "a mark in every row, symmetric, transitive",
+    "tries": [
+      "∀x R(x,x)"
+    ],
+    "because": {
+      "∀x R(x,x)": "x has a partner y. Symmetry gives the way back, and transitivity gives R(x, x)."
+    }
+  }
+}

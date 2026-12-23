@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/program",
+  "title": "Somebody in the middle",
+  "data": {
+    "tries": [
+      "G(x,z) ← P(x,y), P(y,z)"
+    ]
+  }
+}

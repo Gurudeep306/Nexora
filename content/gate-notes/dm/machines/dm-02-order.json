@@ -1,0 +1,24 @@
+{
+  "kind": "discrete",
+  "view": "predicates/order",
+  "title": "A key for every lock, or one key for all",
+  "hint": "Rows are locks x, columns are keys y.",
+  "data": {
+    "rows": [
+      "a",
+      "b",
+      "c"
+    ],
+    "cols": [
+      "p",
+      "q",
+      "r"
+    ],
+    "mark": "key y opens lock x",
+    "grids": [
+      "ap bq cr",
+      "aq bq cq cr",
+      "ap bq"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/numbers",
+  "title": "A witness that does not exist",
+  "data": {
+    "tries": [
+      "∃x (x + x = 5)"
+    ]
+  }
+}

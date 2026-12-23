@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Where the order matters",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "∀x ∃y R(x,y) → ∃y ∀x R(x,y)"
+    ]
+  }
+}

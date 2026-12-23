@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "One x that speaks for all",
+  "data": {
+    "tries": [
+      "∃x (P(x) → ∀y P(y))"
+    ],
+    "because": {
+      "∃x (P(x) → ∀y P(y))": "If all have P, any x works. If not, take an x without P: its left side is false."
+    }
+  }
+}

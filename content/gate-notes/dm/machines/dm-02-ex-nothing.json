@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "No x has P",
+  "data": {
+    "tries": [
+      "¬∃x P(x) → ∀x (P(x) → ∃y Q(x,y))"
+    ],
+    "because": {
+      "¬∃x P(x) → ∀x (P(x) → ∃y Q(x,y))": "Without an x that has P, every implication has a false left side."
+    }
+  }
+}

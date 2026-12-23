@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/negate",
+  "title": "No student is bored",
+  "data": {
+    "tries": [
+      "¬∃x (S(x) ∧ B(x))"
+    ]
+  }
+}

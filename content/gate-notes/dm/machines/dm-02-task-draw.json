@@ -1,0 +1,18 @@
+{
+  "kind": "discrete",
+  "view": "predicates/draw",
+  "title": "Draw a model with three elements",
+  "data": {
+    "sentences": [
+      "∀x ∃y R(x,y)",
+      "∀x ∀y (R(x,y) → ¬R(y,x))"
+    ],
+    "names": [
+      "a",
+      "b",
+      "c"
+    ],
+    "answer": "a>b,b>c,c>a",
+    "clue": "Every element needs an arrow out, and no arrow may have its way back. Go round."
+  }
+}

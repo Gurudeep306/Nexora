@@ -1250,7 +1250,7 @@
           "reason": "∀y∀x claims this of every person, impossible with two people."
         }
       ],
-      "shortcut": "'There is a person … everyone else' is ∃y∀x; only A has that order.",
+      "shortcut": "“There is a person” is $\\exists y$, and “everyone else” is $\\forall x$ with $x \\neq y$ on the left of the arrow. The one who serves all comes first: $(\\exists y)(\\forall x)$, option **A**. The inside is the same in all four, so the front decides.\n\n- **Works when:** all options have the same inner part.\n- **Fails when:** the inner parts differ. Then check who knows whom: $M(x, y)$ is “the others know y”.",
       "pitfalls": [
         "Swapping ∃ and ∀.",
         "Using ∧ with x ≠ y under ∀ (it would force every x to differ from y, including y itself)."

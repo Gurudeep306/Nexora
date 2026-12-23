@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "predicates/past",
+  "title": "W is let out of the quantifier",
+  "hint": "W has no x, so it is the same for every element.",
+  "data": {
+    "quant": "∀"
+  }
+}

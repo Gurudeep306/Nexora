@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "predicates/imply",
+  "title": "Marks on the diagonal",
+  "data": {
+    "given": "∀x R(x,x)",
+    "tries": [
+      "∀x ∃y R(x,y)",
+      "∀y ∃x R(x,y)",
+      "∃y ∀x R(x,y)"
+    ],
+    "because": {
+      "∀x ∃y R(x,y)": "Take y = x.",
+      "∀y ∃x R(x,y)": "Take x = y."
+    }
+  }
+}

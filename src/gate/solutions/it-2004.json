@@ -156,7 +156,7 @@
           "reason": "Same as C but with $a \\vee b$: its negation is $\\exists x\\, \\forall y\\, ((a \\vee b) \\wedge \\neg c)$, weaker than the target."
         }
       ],
-      "shortcut": "Negate each candidate inward and compare literally: C turns into the target, D into the ∨ version.",
+      "shortcut": "Go backwards. The part $(a \\wedge b) \\wedge \\neg c$ is $\\neg[(a \\wedge b) \\rightarrow c]$. Pull the $\\neg$ to the front: $\\exists\\forall$ becomes $\\forall\\exists$. That is **C**. D has $a \\vee b$, and nothing changes $\\wedge$ inside the left side.\n\n- **Works when:** the formula has the shape “left side and not right side”.\n- **Fails when:** the option keeps $\\neg$ inside. Then push it in, instead of pulling it out.",
       "pitfalls": [
         "Confusing $a \\wedge b$ with $a \\vee b$ while negating.",
         "Forgetting that the quantifier order is kept when the ¬ moves."

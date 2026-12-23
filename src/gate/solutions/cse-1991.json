@@ -3498,7 +3498,7 @@
         "value": "No finite models; satisfiable, e.g. by (ℕ, <)",
         "matchesKey": true
       },
-      "shortcut": "‘Every element has a successor’ + ‘strict order’ = an endless ascending chain.",
+      "shortcut": "Read the parts as words: everyone has a **next**, R is **transitive**, **no loops**. In a finite world the chain must come back, and transitivity then makes a loop. So there is **no finite model**. $(\\mathbb{N}, <)$ is a countable model, so it is **satisfiable**.\n\n- **Works when:** “next”, transitive and no loops are all there.\n- **Fails when:** transitivity is missing. Then a circle of three elements is a model.",
       "pitfalls": [
         "Closing the chain into a cycle: transitivity around the cycle gives R(x, x).",
         "Concluding ‘unsatisfiable’ from ‘no finite model’."

@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "predicates/arrows",
+  "title": "Everyone else knows this person",
+  "hint": "x → y says that x knows y.",
+  "data": {
+    "tries": [
+      "∃y ∀x (x ≠ y → R(x,y))",
+      "∃y ∀x R(x,y)"
+    ],
+    "worlds": [
+      "ac bc",
+      "ab bc ca"
+    ]
+  }
+}

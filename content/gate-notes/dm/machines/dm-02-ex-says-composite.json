@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/says",
+  "title": "Two factors, neither of them 1",
+  "data": {
+    "tries": [
+      {
+        "f": "∃y ∃z (y ≠ 1 ∧ (z ≠ 1 ∧ x = y · z))",
+        "name": "composite"
+      }
+    ]
+  }
+}

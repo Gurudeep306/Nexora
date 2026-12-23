@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "The barber",
+  "hint": "S(x, y): x shaves y.",
+  "data": {
+    "tries": [
+      "¬∃x ∀y (S(x,y) ↔ ¬S(y,y))"
+    ],
+    "because": {
+      "¬∃x ∀y (S(x,y) ↔ ¬S(y,y))": "Take y = x: it would say S(x, x) ↔ ¬S(x, x), which is false."
+    }
+  }
+}

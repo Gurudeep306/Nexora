@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "predicates/imply",
+  "title": "A second premise helps",
+  "data": {
+    "given": "∀x ∃y R(x,y) ∧ ∀x ∀y (R(x,y) → R(y,x))",
+    "say": "a mark in every row, and symmetric",
+    "tries": [
+      "∀y ∃x R(x,y)",
+      "∃y ∀x R(x,y)"
+    ],
+    "because": {
+      "∀y ∃x R(x,y)": "Row y has a mark at some x, and symmetry turns it round: R(x, y)."
+    }
+  }
+}

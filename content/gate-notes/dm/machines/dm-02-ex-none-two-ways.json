@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "Two ways to write “none”",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "∀x (B(x) → ¬M(x)) ↔ ¬∃x (B(x) ∧ M(x))"
+    ]
+  }
+}

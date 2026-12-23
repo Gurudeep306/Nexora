@@ -1,0 +1,28 @@
+{
+  "kind": "discrete",
+  "view": "predicates/grid",
+  "title": "Does anybody like every lecture?",
+  "data": {
+    "rows": [
+      "a",
+      "b",
+      "c"
+    ],
+    "cols": [
+      "p",
+      "q",
+      "r"
+    ],
+    "mark": "student x likes lecture y",
+    "grids": [
+      "ap aq bq cr",
+      "ap aq ar bq"
+    ],
+    "patterns": [
+      "∃x ∀y"
+    ],
+    "sayings": {
+      "∃x ∀y": "Some student likes every lecture"
+    }
+  }
+}

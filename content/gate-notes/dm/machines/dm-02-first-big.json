@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "predicates/numbers",
+  "title": "∀ asks everybody, ∃ looks for one",
+  "hint": "The search stops as soon as the answer is settled.",
+  "data": {
+    "tries": [
+      "∀x (x ≤ 4)",
+      "∃x (x > 4)",
+      "∀x (x > 0)",
+      "∃x (x > 9)"
+    ]
+  }
+}

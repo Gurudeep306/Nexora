@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "All quantifiers in front",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "(∃x P(x) → ∀y Q(y)) ↔ ∀x ∀y (P(x) → Q(y))"
+    ]
+  }
+}

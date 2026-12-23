@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/says",
+  "title": "x divides everything",
+  "data": {
+    "tries": [
+      {
+        "f": "∀y (x|y)",
+        "name": "the number 1"
+      }
+    ]
+  }
+}

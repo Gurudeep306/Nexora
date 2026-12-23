@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "The same law with ↔",
+  "hint": "Every world with two elements is one cell.",
+  "data": {
+    "tries": [
+      "∀x (P(x) ↔ Q(x)) → (∀x P(x) ↔ ∀x Q(x))",
+      "(∀x P(x) ↔ ∀x Q(x)) → ∀x (P(x) ↔ Q(x))"
+    ],
+    "because": {
+      "∀x (P(x) ↔ Q(x)) → (∀x P(x) ↔ ∀x Q(x))": "If P and Q agree at every x, they agree about “all”."
+    }
+  }
+}

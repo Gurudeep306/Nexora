@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/negate",
+  "title": "Three quantifiers and an arrow",
+  "data": {
+    "tries": [
+      "¬∀e ∃d ∀x (N(x,d) → C(x,e))"
+    ]
+  }
+}

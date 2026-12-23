@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/negate",
+  "title": "Not exactly one",
+  "data": {
+    "tries": [
+      "¬∃x (P(x) ∧ ∀y (P(y) → y = x))"
+    ]
+  }
+}

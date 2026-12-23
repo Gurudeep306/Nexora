@@ -1,0 +1,20 @@
+{
+  "kind": "discrete",
+  "view": "predicates/walk",
+  "title": "Is anything both an apple and a mango?",
+  "data": {
+    "letters": {
+      "A": "apple",
+      "M": "mango",
+      "S": "sweet"
+    },
+    "worlds": [
+      "AS M -",
+      "AS MS -"
+    ],
+    "tries": [
+      "∀x ((A(x) ∧ M(x)) → S(x))",
+      "∀x ((A(x) ∨ M(x)) → S(x))"
+    ]
+  }
+}

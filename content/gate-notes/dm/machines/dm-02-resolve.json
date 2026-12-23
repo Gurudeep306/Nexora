@@ -1,0 +1,36 @@
+{
+  "kind": "discrete",
+  "view": "predicates/resolve",
+  "title": "Down to the empty clause",
+  "hint": "The two clauses with a thick outline are used in this step.",
+  "data": {
+    "tries": [
+      {
+        "name": "GATE 1992",
+        "lines": [
+          "¬Q(x) ∨ P(x) ∨ ¬R(a)",
+          "R(a) ∨ ¬Q(a)",
+          "Q(a)",
+          "¬P(y)"
+        ]
+      },
+      {
+        "name": "Everyone who works",
+        "lines": [
+          "¬W(x) ∨ P(x)",
+          "¬P(x) ∨ H(x)",
+          "W(a)",
+          "¬H(a)"
+        ]
+      },
+      {
+        "name": "No clash",
+        "lines": [
+          "¬P(x) ∨ Q(x)",
+          "P(a)",
+          "¬Q(b)"
+        ]
+      }
+    ]
+  }
+}

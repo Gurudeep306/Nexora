@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "predicates/imply",
+  "title": "What does one full column give?",
+  "data": {
+    "given": "∃y ∀x R(x,y)",
+    "tries": [
+      "∀x ∃y R(x,y)",
+      "∃x ∃y R(x,y)",
+      "∀x ∀y R(x,y)"
+    ],
+    "because": {
+      "∀x ∃y R(x,y)": "The one y that serves all serves each x.",
+      "∃x ∃y R(x,y)": "Take any x: the full column has a mark in its row."
+    }
+  }
+}

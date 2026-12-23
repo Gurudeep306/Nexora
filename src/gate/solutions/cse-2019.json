@@ -2479,7 +2479,7 @@
           "reason": "S1 fails."
         }
       ],
-      "shortcut": "φ = 'there is no largest prime'. Any finite domain fails (its largest prime-like element); infinite domains of positive numbers pass.",
+      "shortcut": "Read it: after every prime (or 1) comes a larger prime. Look at the largest element. In S1 the prime 97 has no larger one: false. S2 has infinitely many primes: true. That leaves only **C**, S2 and S3.\n\n- **Works when:** one set is finite and the formula asks for something larger.\n- **Fails when:** negative divisors count. Then $-1$ passes the left test in S3 and has no larger partner. The key does not count them.",
       "pitfalls": [
         "Thinking 97 has a larger prime 101 in S1: w must come from the domain.",
         "Forgetting x = 1 also meets the hypothesis on S1 (only divisor 1), harmless here."

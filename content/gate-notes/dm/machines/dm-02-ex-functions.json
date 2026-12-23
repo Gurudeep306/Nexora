@@ -1,0 +1,17 @@
+{
+  "kind": "discrete",
+  "view": "predicates/exact",
+  "title": "Each row chooses one column",
+  "data": {
+    "rows": [
+      "1",
+      "2",
+      "3"
+    ],
+    "mark": "R(x, y)",
+    "grids": [
+      "12 22 31",
+      "11 12 23 31"
+    ]
+  }
+}

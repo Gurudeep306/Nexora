@@ -1852,7 +1852,7 @@
           "reason": "NOT valid: the turn-taking world."
         }
       ],
-      "shortcut": "Look for ∀ over ∨ (or ∃ over ∧) in the forward direction: that is the NOT-valid one.",
+      "shortcut": "Try a with p only, b with q only. In D the left side is true and both $\\forall x\\,p$ and $\\forall x\\,q$ are false: **D** breaks. A, B and C survive this world.\n\n- **Works when:** one option splits $\\forall$ over $\\vee$, or joins two $\\exists$ over $\\wedge$.\n- **Fails when:** two options survive and you need the valid one. Surviving one world proves nothing.",
       "pitfalls": [
         "Being thrown by A's unusual form."
       ],

@@ -1383,7 +1383,7 @@
           "reason": "Does NOT represent it: keeps ∀ and negates only the conclusion, i.e. 'no graph is connected'."
         }
       ],
-      "shortcut": "'Not every' must end up as an ∃ after pushing ¬ in; D is the only option that stays universal.",
+      "shortcut": "“Not every” = **there is** a graph that is not connected: B. A says it with $\\neg\\forall$, and C is A with $\\rightarrow$ written as $\\neg \\vee$. **D** says that **no** graph is connected, so D is the odd one.\n\n- **Works when:** the options are the same sentence in several forms and one stronger one.\n- **Fails when:** you test in a world with one graph that is not connected. There “not every” and “none” agree, so use a world with one of each.",
       "pitfalls": [
         "Answering the positive question (which DOES represent) instead of the negative one.",
         "Half-pushing the negation."

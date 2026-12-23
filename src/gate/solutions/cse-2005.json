@@ -2666,7 +2666,7 @@
           "reason": "Outer ∧ claims everything is a teacher."
         }
       ],
-      "shortcut": "Order first: the English lets the student depend on the teacher, so ∀x must come before ∃y; that rules out C. Then the pairing rule leaves B.",
+      "shortcut": "Check only the sign after each class: teacher ($\\forall$) wants $\\rightarrow$, student ($\\exists$) wants $\\wedge$. A fails at the student, D at the teacher. C puts $\\exists y$ first: one student who likes all teachers. **B** passes.\n\n- **Works when:** one noun has “every” and the other “some”.\n- **Fails when:** two options pass the sign test. Then the order decides, as it does here between B and C.",
       "pitfalls": [
         "Moving ∃y to the front.",
         "Pairing the inner ∃ with →."

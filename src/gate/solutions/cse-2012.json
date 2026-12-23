@@ -1552,7 +1552,7 @@
           "reason": "∃ with → is witnessed by any non-rational object."
         }
       ],
-      "shortcut": "∃ with ∧; reject every option with → under ∃.",
+      "shortcut": "“Some A are B” takes $\\exists$ with $\\wedge$. B has $\\forall$ and D has $\\rightarrow$: both out. A has $\\vee$, so one real number that is not rational makes it true: out. **C** is left.\n\n- **Works when:** “some” joins one class with one property.\n- **Fails when:** the class itself is made of two kinds. “Some cats or dogs bite” has a $\\vee$ inside the class, and still $\\wedge$ after it.",
       "pitfalls": [
         "Choosing D because 'rational numbers are real' is true."
       ],

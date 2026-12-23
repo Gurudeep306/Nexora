@@ -1,0 +1,16 @@
+{
+  "kind": "discrete",
+  "view": "predicates/arrows",
+  "title": "The inner part is settled first",
+  "hint": "The ring is x. The inner quantifier looks at the arrows for this x only.",
+  "data": {
+    "tries": [
+      "∀x ∃y R(x,y)",
+      "∃x ∀y R(x,y)"
+    ],
+    "worlds": [
+      "ab bc ca",
+      "aa ab ac bc"
+    ]
+  }
+}

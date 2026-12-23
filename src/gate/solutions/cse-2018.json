@@ -2168,7 +2168,7 @@
           "reason": "Same counterexample: models of every size."
         }
       ],
-      "shortcut": "Number of leading ∃'s (here 3) bounds the size of some model.",
+      "shortcut": "Count the $\\exists$ in front: three (s, t, u). Keep only the elements they name: at most 3, and every $\\forall$ still holds. So **A**. The 7 plays no part.\n\n- **Works when:** all $\\exists$ come before the first $\\forall$, and there are no function symbols.\n- **Fails when:** an $\\exists$ stands after a $\\forall$. Then a formula may have infinite models only.",
       "pitfalls": [
         "Thinking the model size is fixed by the sentence."
       ],

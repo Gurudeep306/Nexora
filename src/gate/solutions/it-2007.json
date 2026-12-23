@@ -1349,7 +1349,7 @@
           "reason": "∀∃ does not imply ∃∀."
         }
       ],
-      "shortcut": "A is the same law as IT 2005 option B.",
+      "shortcut": "Try a with P only, b with Q only: C breaks. Q nowhere and P at a: B breaks. D swaps $\\forall\\exists$ and breaks on a diagonal. **A** is left: if every x has P, and P gives Q, every x has Q.\n\n- **Works when:** three options can be broken by two elements.\n- **Fails when:** you call A valid only because it survived. The one-line argument is what proves it.",
       "pitfalls": [
         "Accepting C because one direction is true."
       ],

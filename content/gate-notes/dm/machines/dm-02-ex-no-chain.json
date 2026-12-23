@@ -1,0 +1,19 @@
+{
+  "kind": "discrete",
+  "view": "predicates/arrows",
+  "title": "No two arrows in a row",
+  "data": {
+    "tries": [
+      "∀x ∀y ∀z ((R(x,y) ∧ R(y,z)) → R(x,z))"
+    ],
+    "worlds": [
+      "ab cd",
+      "ab ba"
+    ],
+    "names": {
+      "∀x R(x,x)": "every element has a loop",
+      "∀x ∀y (R(x,y) → R(y,x))": "every arrow has its way back",
+      "∀x ∀y ∀z ((R(x,y) ∧ R(y,z)) → R(x,z))": "two arrows in a row have a direct one"
+    }
+  }
+}

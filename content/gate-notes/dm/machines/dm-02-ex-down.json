@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/induct",
+  "title": "From 5 downwards",
+  "data": {
+    "start": 5,
+    "step": "-1",
+    "fixed": true
+  }
+}

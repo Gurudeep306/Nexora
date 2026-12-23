@@ -1,0 +1,11 @@
+{
+  "kind": "discrete",
+  "view": "predicates/numbers",
+  "title": "Is there always a smaller one?",
+  "data": {
+    "tries": [
+      "∀x ∃y (y < x)",
+      "∀x ∃y (y ≤ x)"
+    ]
+  }
+}

@@ -1480,7 +1480,7 @@
           "reason": "Covers every gold ornament and every silver ornament."
         }
       ],
-      "shortcut": "'A and B are C' as a general statement is always $(A \\vee B) \\to C$.",
+      "shortcut": "Ask: is one ornament gold **and** silver? No, so the class is $G \\vee S$. Only **D** has $\\vee$. “Are precious” goes to the right of $\\rightarrow$, and D has it there.\n\n- **Works when:** two plural nouns share one property: “cats and dogs are animals”.\n- **Fails when:** the two words describe one thing: “rich and famous people” is $R \\wedge F$.",
       "pitfalls": [
         "Translating the English 'and' between the subjects as ∧."
       ],
@@ -1646,7 +1646,7 @@
           "reason": "II is 'nothing is P' and IV is 'something is not P': on a domain where P holds for one element and not another, II is F and IV is T."
         }
       ],
-      "shortcut": "Move every ¬ to the inside; formulas that become identical are equivalent.",
+      "shortcut": "Push each $\\neg$ in. I becomes $\\exists x\\,\\neg P(x)$, which is IV. II becomes $\\forall x\\,\\neg P(x)$. III becomes $\\forall x\\,P(x)$. So **I and IV**: option B.\n\n- **Works when:** the formulas are short, with one quantifier each.\n- **Fails when:** the $\\neg$ stands inside only. There is nothing to push, as in IV.",
       "pitfalls": [
         "Thinking ¬∃ and ∃¬ are the same."
       ],

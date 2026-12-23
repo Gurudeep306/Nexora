@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "predicates/law",
+  "title": "True in every world, or not",
+  "hint": "The dash means neither a nor b.",
+  "data": {
+    "tries": [
+      "∀x P(x) → ∃x P(x)",
+      "∃x P(x) → ∀x P(x)"
+    ],
+    "because": {
+      "∀x P(x) → ∃x P(x)": "The world is never empty, so one of its elements is a witness."
+    }
+  }
+}

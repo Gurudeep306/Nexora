@@ -1,0 +1,12 @@
+{
+  "kind": "discrete",
+  "view": "predicates/numbers",
+  "title": "One formula, two meanings",
+  "data": {
+    "tries": [
+      "∃x ∀y (x|y)",
+      "∃x ∀y (y|x)",
+      "∃x ∀y (y ≤ x)"
+    ]
+  }
+}

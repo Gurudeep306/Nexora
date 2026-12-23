@@ -1,0 +1,18 @@
+{
+  "kind": "discrete",
+  "view": "predicates/break",
+  "title": "Break the law yourself",
+  "data": {
+    "f": "∀x (P(x) ∨ Q(x)) → (∀x P(x) ∨ ∀x Q(x))",
+    "letters": [
+      "P",
+      "Q"
+    ],
+    "size": 2,
+    "answer": [
+      "P",
+      "Q"
+    ],
+    "clue": "Every element needs P or Q. But neither P nor Q may cover both elements."
+  }
+}

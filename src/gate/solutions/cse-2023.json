@@ -3542,7 +3542,7 @@
           "reason": "Again about a single x."
         }
       ],
-      "shortcut": "To imply a ∀ statement you need a ∀ (or an ∃∀ that contains it); options that begin with ∃x and say nothing more cannot.",
+      "shortcut": "The conjecture speaks about **every** x with $P$. A and D start with $\\exists x$: they speak about one x and are too weak. B gives every pair. C gives one y that serves all x with $P$. So **B and C**.\n\n- **Works when:** the conclusion is $\\forall x\\,(P \\rightarrow \\dots)$ and $P$ is left open.\n- **Fails when:** you strike C because it starts with $\\exists$. There it is $\\exists y$, followed by $\\forall x$.",
       "pitfalls": [
         "Thinking a single example (A, D) proves a universal claim."
       ],

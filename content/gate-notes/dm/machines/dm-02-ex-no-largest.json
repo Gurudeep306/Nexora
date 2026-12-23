@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/numbers",
+  "title": "Always a larger one",
+  "data": {
+    "tries": [
+      "∀x ∃y (y > x)"
+    ]
+  }
+}

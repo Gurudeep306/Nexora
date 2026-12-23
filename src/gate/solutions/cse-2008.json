@@ -1826,7 +1826,7 @@
           "reason": "Claims every x is a PDA with some FSA y equivalent to it, the roles reversed, and with the same ∧ problem."
         }
       ],
-      "shortcut": "Eliminate by the pairing rule: C and D put ∧ under the universal, B starts with a negation. Only A has the → structure.",
+      "shortcut": "“Each fsa” wants $\\rightarrow$ after its class, “a pda” wants $\\wedge$. C and D have $\\wedge$ after $fsa$, so they say that everything is an automaton. B starts with a $\\sim$ that the sentence does not have. **A** is left.\n\n- **Works when:** each class word has its own quantifier.\n- **Fails when:** you check the brackets strictly: in A the last x is free as printed. Read $\\forall x$ over the whole line.",
       "pitfalls": [
         "Choosing C because it 'mentions everything' with ∀∃.",
         "Getting stuck on the printed bracket of A; GATE intended the full scope."

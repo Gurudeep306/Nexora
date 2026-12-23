@@ -1,0 +1,15 @@
+{
+  "kind": "discrete",
+  "view": "predicates/arrows",
+  "title": "One sentence, two worlds",
+  "hint": "Change the arrows and the value may change.",
+  "data": {
+    "tries": [
+      "∀x ∃y R(x,y)"
+    ],
+    "worlds": [
+      "ab ba cb",
+      "ab bc"
+    ]
+  }
+}

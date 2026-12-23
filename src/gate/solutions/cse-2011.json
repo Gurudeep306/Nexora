@@ -2368,7 +2368,7 @@
           "reason": "A number with exactly two factors other than 1 and itself (like 6) makes P false."
         }
       ],
-      "shortcut": "Test x = 1, 6, 7: only 'prime' gives F, F, T.",
+      "shortcut": "Feed it numbers. $x = 1$: the first part fails, F. $x = 2$: T. $x = 4$: $y = 2$ is a factor other than 1 and 4, F. F at 1 and 4, T at 2: **A**, prime. B and C fail at 4, D fails at 2.\n\n- **Works when:** the formula speaks about factors of x.\n- **Fails when:** the domain has 0 or negative numbers. Test those too.",
       "pitfalls": [
         "Missing that $\\neg(x = 1)$ excludes 1."
       ],

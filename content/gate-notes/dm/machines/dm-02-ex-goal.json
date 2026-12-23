@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/program",
+  "title": "A rule without a head",
+  "data": {
+    "tries": [
+      "← L(x,y), L(y,x)"
+    ]
+  }
+}

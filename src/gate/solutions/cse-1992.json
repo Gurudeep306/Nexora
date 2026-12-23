@@ -1291,7 +1291,7 @@
           "reason": "P true everywhere, Q nowhere makes the hypothesis T and the conclusion F."
         }
       ],
-      "shortcut": "Only the ‘∀∨ → ∀(∨)’ and ‘∃(∧) → ∃∧’ directions are valid; A is one of them, B and C are the reversed ones.",
+      "shortcut": "Take a with P only and b with Q only. B breaks: nobody has both. C breaks: neither covers all. D survives, so try all with P and none with Q: its left side is true, and both parts on the right are false. **A** is left: if all have P, all have P or Q.\n\n- **Works when:** P and Q are free to choose.\n- **Fails when:** you use one world only. D needs the second.",
       "pitfalls": [
         "Treating ∀ and ∃ as distributing over every connective."
       ],
@@ -3018,7 +3018,7 @@
         "value": "Inconsistent: R(a) from (2), (3); P(a) from (1) with x = a; this contradicts ~P(a) from (4) with y = a",
         "matchesKey": true
       },
-      "shortcut": "Every step is modus ponens on ground instances: $Q(a) \\Rightarrow R(a) \\Rightarrow P(a)$, while (4) says nothing is $P$.",
+      "shortcut": "Start with the single literal: (3) $Q(a)$ with (2) gives $R(a)$. (3) with (1), $x = a$, gives $P(a) \\lor \\sim R(a)$, and $R(a)$ leaves $P(a)$. (4) with $y = a$ is $\\sim P(a)$: the **empty clause**.\n\n- **Works when:** some clause has one literal, and the constants agree.\n- **Fails when:** the literal is $Q(b)$. It does not cancel $\\sim Q(a)$.",
       "pitfalls": [
         "Forgetting that (4) with a universal $y$ applies to $a$: $\\sim P(y)$ means $P$ is false for every object.",
         "Reading (1) as $(Q(x) \\to P(x)) \\vee \\sim R(a)$; the arrow binds weaker than $\\vee$, so it is $Q(x) \\to (P(x) \\vee \\sim R(a))$."

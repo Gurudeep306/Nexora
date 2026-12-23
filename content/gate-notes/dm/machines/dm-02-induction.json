@@ -1,0 +1,9 @@
+{
+  "kind": "discrete",
+  "view": "predicates/induct",
+  "title": "A start and a step",
+  "hint": "T means: forced by the start and the step.",
+  "data": {
+    "start": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "discrete",
+  "view": "predicates/arrows",
+  "title": "Is it true in this world?",
+  "hint": "Take one x, settle the inner part, then the next x.",
+  "data": {
+    "tries": [
+      "∀x ∀y (R(x,y) → R(y,x))",
+      "∀x R(x,x)",
+      "∀x ∀y ∀z ((R(x,y) ∧ R(y,z)) → R(x,z))"
+    ],
+    "worlds": [
+      "ab ba bc",
+      "aa bb cc ab",
+      "ab ba"
+    ],
+    "names": {
+      "∀x R(x,x)": "every element has a loop",
+      "∀x ∀y (R(x,y) → R(y,x))": "every arrow has its way back",
+      "∀x ∀y ∀z ((R(x,y) ∧ R(y,z)) → R(x,z))": "two arrows in a row have a direct one"
+    }
+  }
+}

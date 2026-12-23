@@ -2005,7 +2005,7 @@
           "reason": "Modus ponens applied element by element."
         }
       ],
-      "shortcut": "‘∀(α ⇒ β) ⇒ (∀α ⇒ ∀β)’ is the one GATE keeps asking; spot it and stop.",
+      "shortcut": "Take a with $\\alpha$ only and b with $\\beta$ only. A: $\\forall\\alpha$ is false, so the left side is true, and a breaks the right side. C: $\\exists\\alpha$ is true and $\\forall\\alpha$ false. For B let all have $\\alpha$ and none $\\beta$. **D** is left.\n\n- **Works when:** $\\alpha$ and $\\beta$ may be any formulas in x, so you may choose their values.\n- **Fails when:** B survives the first world, because $\\forall\\alpha$ is false there. It needs the second one.",
       "pitfalls": [
         "Choosing A because it ‘looks symmetric’ with D."
       ],
@@ -2062,7 +2062,7 @@
           "reason": "α is valid, so every interpretation satisfies it."
         }
       ],
-      "shortcut": "Whenever a formula contains ∀y(Q(x, y) ⇔ ¬Q(y, y)), try y = x first.",
+      "shortcut": "Put $y = x$ in the inner part: $Q_{xx} \\Leftrightarrow \\neg Q_{xx}$ is false. So the inner $\\forall y$ is false for every x, and the left side of $\\alpha$ says that $P_x$ is false for every x. That is the right side. $\\alpha$ is valid, so **D**.\n\n- **Works when:** the inner $\\forall y$ may take the value x.\n- **Fails when:** you test primes and divisors. The meaning of P and Q plays no part.",
       "pitfalls": [
         "Evaluating divisibility facts in detail: the meanings never matter."
       ],
@@ -4947,7 +4947,7 @@
           "reason": "As printed it is identical to B (the original paper's D differs in a connective); either way it uses ∀y in the hypothesis."
         }
       ],
-      "shortcut": "Body-only variables are existential; programs are conjunctions.",
+      "shortcut": "y stands only in the body of the first rule, so it becomes $\\exists y$ on the left of $\\Rightarrow$: B and D are out. The two lines of a program both hold, so they are joined by $\\wedge$: C is out. **A**.\n\n- **Works when:** the sentence has $\\forall x$ in front and the body on the left of $\\Rightarrow$.\n- **Fails when:** $\\forall y$ stands in front of the whole rule. There $\\forall$ is right.",
       "pitfalls": [
         "Writing ∀y inside the hypothesis.",
         "Joining rules with ∨."

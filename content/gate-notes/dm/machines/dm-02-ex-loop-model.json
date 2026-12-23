@@ -1,0 +1,14 @@
+{
+  "kind": "discrete",
+  "view": "predicates/arrows",
+  "title": "One element with a loop",
+  "data": {
+    "tries": [
+      "∀x ∃y R(x,y)",
+      "∀x ∀y ∀z ((R(x,y) ∧ R(y,z)) → R(x,z))"
+    ],
+    "worlds": [
+      "aa"
+    ]
+  }
+}

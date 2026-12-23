@@ -1,0 +1,29 @@
+{
+  "kind": "discrete",
+  "view": "predicates/grid",
+  "title": "Who likes whom",
+  "hint": "Rows are asked by x, columns by y.",
+  "data": {
+    "rows": [
+      "a",
+      "b",
+      "c"
+    ],
+    "mark": "x likes y",
+    "grids": [
+      "ab bb cb",
+      "ab bc ca",
+      "aa ab ac"
+    ],
+    "patterns": [
+      "∀x ∃y",
+      "∃x ∀y",
+      "∃y ∀x"
+    ],
+    "sayings": {
+      "∀x ∃y": "Everyone likes someone",
+      "∃x ∀y": "Someone likes everyone",
+      "∃y ∀x": "Someone is liked by everyone"
+    }
+  }
+}

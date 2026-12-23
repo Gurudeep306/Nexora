@@ -1496,7 +1496,7 @@
           "reason": "Hypothesis T ∨ L, conclusion (H ∨ R) → K."
         }
       ],
-      "shortcut": "Two plural subjects joined by 'and' are almost always ∨ in the hypothesis; then pick the option with the condition as the inner hypothesis.",
+      "shortcut": "Nothing is a tiger **and** a lion, so A is out. “Attack **if** hungry or threatened” puts the condition on the left of an arrow with $attacks(x)$ on the right. B has $\\wedge$ there, and C has $attacks$ on the left. **D** is left.\n\n- **Works when:** the sentence has the form “A and B do C if D”.\n- **Fails when:** it says “only if”: then $attacks$ stands on the left of the arrow.",
       "pitfalls": [
         "Writing tiger ∧ lion.",
         "Swapping the inner hypothesis and conclusion."

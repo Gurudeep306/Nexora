@@ -1,0 +1,26 @@
+{
+  "kind": "discrete",
+  "view": "predicates/walk",
+  "title": "Nobody here is a student",
+  "data": {
+    "letters": {
+      "S": "student",
+      "K": "knows C"
+    },
+    "names": [
+      "Asha",
+      "Ravi",
+      "Neha",
+      "Kabir",
+      "Isha",
+      "Dev"
+    ],
+    "worlds": [
+      "K - K"
+    ],
+    "tries": [
+      "∀x (S(x) → K(x))",
+      "∃x (S(x) ∧ K(x))"
+    ]
+  }
+}

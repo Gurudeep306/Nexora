@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/numbers",
+  "title": "A partner for every number",
+  "data": {
+    "tries": [
+      "∀x ∃y (x + y = 7)"
+    ]
+  }
+}

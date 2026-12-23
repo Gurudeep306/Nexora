@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/negate",
+  "title": "Not everyone has a friend",
+  "data": {
+    "tries": [
+      "¬∀x ∃y F(x,y)"
+    ]
+  }
+}

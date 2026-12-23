@@ -4514,7 +4514,7 @@
           "reason": "As printed it is valid too, but the published key is C; the question intended a non-valid D."
         }
       ],
-      "shortcut": "An equivalence between two formulas that differ only by a propositional law inside identical quantifiers is always valid.",
+      "shortcut": "In C both sides differ only in the inner part: $P \\rightarrow R$ and $\\neg P \\vee R$ are the same. So **C** is valid without any world. A swaps $\\forall\\exists$, and B breaks when R and S are empty.\n\n- **Works when:** the two sides of $\\leftrightarrow$ have the same quantifiers in front.\n- **Fails when:** you stop there. D as printed is valid too, because both its sides ask for every pair. The published key is C.",
       "pitfalls": [
         "Marking A because one direction holds."
       ],

@@ -1,0 +1,10 @@
+{
+  "kind": "discrete",
+  "view": "predicates/induct",
+  "title": "Steps of two",
+  "data": {
+    "start": 0,
+    "step": "+2",
+    "fixed": true
+  }
+}

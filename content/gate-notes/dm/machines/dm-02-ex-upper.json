@@ -1,0 +1,13 @@
+{
+  "kind": "discrete",
+  "view": "predicates/small",
+  "title": "A sentence that allows two elements",
+  "data": {
+    "f": "∃s ∃t ∀v (v = s ∨ v = t)",
+    "worlds": [
+      "ab",
+      "aa"
+    ],
+    "say": "Every element is s or t."
+  }
+}

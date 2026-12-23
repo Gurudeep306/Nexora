@@ -1,0 +1,38 @@
+{
+  "kind": "discrete",
+  "view": "predicates/write",
+  "title": "Finish the negation",
+  "data": {
+    "ask": "Fill the gaps so that this line says the same as ¬∀x (P(x) → ∃y R(x,y)).",
+    "form": "{1}x (P(x) {2} {3}y ¬R(x,y))",
+    "gaps": [
+      {
+        "label": "First quantifier",
+        "options": [
+          "∀",
+          "∃"
+        ]
+      },
+      {
+        "label": "Connective",
+        "options": [
+          "→",
+          "∧"
+        ]
+      },
+      {
+        "label": "Second quantifier",
+        "options": [
+          "∀",
+          "∃"
+        ]
+      }
+    ],
+    "answer": [
+      "∃",
+      "∧",
+      "∀"
+    ],
+    "clue": "Flip each quantifier the ¬ passes. An implication fails when its left side is true and its right side is false."
+  }
+}
