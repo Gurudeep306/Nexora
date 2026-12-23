@@ -230,22 +230,22 @@ lessons keep their old page id where the lesson still exists.
 | 18 | Stacks | done: 10 lessons (9 + chapter test), 25 animations, 71 quiz questions, 36 judged problems |
 | 19 | Queues and deques | done: 9 lessons (8 + chapter test), 24 animations, 74 quiz questions, 30 judged problems |
 | 20 | Design problems | done: 9 lessons (8 + chapter test), 23 animations, 71 quiz questions, 30 judged problems |
-| 21 | Binary trees | planned |
+| 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
 | 22 | Binary search trees | planned |
 | 23 | Heaps | planned |
 | 24 | Tries | planned |
 | 25 | Range queries | planned |
 | 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
 | 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
-| 28 | Shortest paths | planned |
+| 28 | Shortest paths | built: 9 lessons, 18 animations, 70 quiz questions, 40 judged problems |
 | 29 | Union-find and MST | planned |
 | 30 | Advanced graphs | planned |
-| 31 | Greedy | planned |
+| 31 | Greedy | done: 9 lessons, 18 animations, 64 quiz questions, 42 judged problems |
 | 32 | Backtracking | planned |
 | 33 | DP I | planned |
 | 34 | DP II | planned |
 | 35 | DP III | planned |
-| 36 | String algorithms | planned |
+| 36 | String algorithms | done (format 2: 7 lessons, cheatsheet, chapter test; 14 animations; 67 questions; 30 problems) |
 | 37 | Advanced data structures | planned |
 | 38 | Geometry | planned |
 | 39 | Interview playbook | planned |

@@ -737,7 +737,8 @@
       {
        "id": "binary-trees",
        "title": "Binary trees",
-       "href": "/courses/dsa/binary-trees"
+       "href": "/courses/dsa/binary-trees",
+       "pages": 14
       },
       {
        "id": "bst",
@@ -785,7 +786,8 @@
       {
        "id": "shortest-paths",
        "title": "Shortest paths",
-       "href": "/courses/dsa/shortest-paths"
+       "href": "/courses/dsa/shortest-paths",
+       "pages": 9
       },
       {
        "id": "mst-dsu",
@@ -811,7 +813,8 @@
       {
        "id": "greedy",
        "title": "Greedy algorithms",
-       "href": "/courses/dsa/greedy"
+       "href": "/courses/dsa/greedy",
+       "pages": 9
       },
       {
        "id": "backtracking",
@@ -847,7 +850,8 @@
       {
        "id": "string-algorithms",
        "title": "String algorithms",
-       "href": "/courses/dsa/string-algorithms"
+       "href": "/courses/dsa/string-algorithms",
+       "pages": 9
       },
       {
        "id": "advanced-ds",
