@@ -956,11 +956,11 @@ export class TFiles {
     return this
   }
   /** An arrow from the part that uses to the part it uses; called again, it changes the arrow. */
-  use(from: string, to: string, o: { label?: string; role?: Role } = {}) {
+  link(from: string, to: string, o: { label?: string; role?: Role } = {}) {
     this.s.uses = [...this.s.uses.filter((u) => u.from !== from || u.to !== to), { from, to, ...o }]
     return this
   }
-  unuse(from: string, to: string) {
+  unlink(from: string, to: string) {
     this.s.uses = this.s.uses.filter((u) => u.from !== from || u.to !== to)
     return this
   }
