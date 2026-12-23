@@ -703,6 +703,15 @@ export interface DrawBlock {
   /** 0..1..0 glow on fields that changed. */
   glow: number
   changed: Set<string>
+  /**
+   * Ink: the block's state changed in this step. Its box fades from the old
+   * state's colours (`toneWas`; null: no state) to the new over the value
+   * fade, `toneFade` 0..1. Drawn by the stage, not by CSS transitions: a CSS
+   * transition on each box cost the browser a long style pass on every step
+   * (lesson 15-01 on the phone profile).
+   */
+  toneWas?: Tone | null
+  toneFade?: number
 }
 
 export interface DrawWire extends RoutedWire {
@@ -1104,7 +1113,16 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       const swap = !changed.size ? 1 : ink ? easeEnter(attachMs ? clamp01((at * attachMs) / VALUE_FADE_MS) : at) : easeOut(at)
       rects[id] = { ...rb, x, y, w, h }
       const seen = tr?.fade && beats.move ? (mvRaw < 0.5 ? 1 - 2 * mvRaw : 2 * mvRaw - 1) : 1
-      blocks.push({ id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: seen, scale: 1, swap, glow: changed.size && !ink ? Math.sin(Math.PI * at) : 0, changed })
+      const draw: DrawBlock = { id, block: b, was: changed.size ? a : undefined, x, y, w, h, opacity: seen, scale: 1, swap, glow: changed.size && !ink ? Math.sin(Math.PI * at) : 0, changed }
+      // Ink: a new state fades in from the start of the change, as the old CSS transition did (180 ms, the entrance curve).
+      if (ink && a.tone !== b.tone) {
+        const fade = easeEnter(beats.ms ? clamp01((t * beats.ms) / VALUE_FADE_MS) : t)
+        if (fade < 1) {
+          draw.toneWas = a.tone ?? null
+          draw.toneFade = fade
+        }
+      }
+      blocks.push(draw)
     } else if (a && ra && !b && ink) {
       // Ink: a block that leaves fades where it is (no drift, no shrink).
       const k = easeExit(beatMs(beats.detach) ? clamp01((d * beatMs(beats.detach)) / LEAVE_MS) : d)
