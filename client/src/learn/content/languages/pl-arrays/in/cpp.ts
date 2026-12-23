@@ -11,7 +11,7 @@ std::cout << a[i] << "\n";              // @where,read
 // the next line                           @after
 `,
     'pl-arr-bounds': prog`
-std::array<int, 5> a = {3, 1, 4, 1, 5}; // @start
+std::array a = {3, 1, 4, 1, 5};         // @start
 std::cout << a[i] << "\n";              // @where,read
 `,
     'pl-arr-insert': prog`
