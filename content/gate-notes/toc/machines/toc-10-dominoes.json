@@ -1,0 +1,53 @@
+{
+  "kind": "decide",
+  "title": "Lay tiles until both rows agree",
+  "hint": "The second set can go on for ever.",
+  "scene": "dominoes",
+  "sets": [
+    {
+      "name": "Closes",
+      "tiles": [
+        [
+          "b",
+          "bba"
+        ],
+        [
+          "aba",
+          "a"
+        ],
+        [
+          "abb",
+          "b"
+        ]
+      ],
+      "seq": [
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "name": "Never closes",
+      "tiles": [
+        [
+          "ab",
+          "a"
+        ],
+        [
+          "bb",
+          "b"
+        ],
+        [
+          "ba",
+          "b"
+        ]
+      ],
+      "seq": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

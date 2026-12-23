@@ -1,0 +1,29 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "One argument, three elements",
+  "data": {
+    "focus": "passing",
+    "passing": "name",
+    "choose": [
+      "passing"
+    ],
+    "fixed": true,
+    "program": [
+      "int k;",
+      "int A[4] = {0, 2, 4, 6};",
+      "int sum(x) {",
+      "  int s = 0;",
+      "  k = 1;",
+      "  while (k < 4) {",
+      "    s += x;",
+      "    k++;",
+      "  }",
+      "  return s;",
+      "}",
+      "void main() {",
+      "  print(sum(A[k]));",
+      "}"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "compiler",
+  "view": "lr0/build",
+  "title": "Write the table",
+  "hint": "Each set of items gives one row.",
+  "rest": "last",
+  "data": {"grammars": [{"name": "Brackets", "rules": ["S → ( S ) | a"]}, {"name": "Lists", "rules": ["L → L , n | n"]}, {"name": "With a conflict", "rules": ["S → a | a b"]}]}
+}

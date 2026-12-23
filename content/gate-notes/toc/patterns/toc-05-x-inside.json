@@ -1,0 +1,10 @@
+{
+  "title": "B lies inside A",
+  "hint": "Read P for A and Q for B.",
+  "scene": "follows",
+  "given": [
+    "A"
+  ],
+  "want": "A ∪ B",
+  "link": "inside"
+}

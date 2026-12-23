@@ -1,0 +1,23 @@
+{
+  "kind": "decide",
+  "title": "One endless row of bits",
+  "scene": "choices",
+  "places": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "options": 2,
+  "endless": true,
+  "start": {
+    "title": "One sequence is a bit for each place",
+    "text": "Place 0, place 1, place 2, and so on for ever."
+  },
+  "end": {
+    "title": "Free choices without end",
+    "text": "In (i) and (ii) the choices stop: from some place on everything is fixed. In (iii) they never do.",
+    "result": "Only (iii) is uncountable."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "lr/yacc",
+  "title": "Three operators, nothing declared",
+  "data": {
+    "tries": [
+      "4×2+1×3"
+    ],
+    "ranks": [
+      "shift",
+      "times"
+    ],
+    "tree": false
+  }
+}

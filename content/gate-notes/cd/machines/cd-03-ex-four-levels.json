@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "repair/evaluate",
+  "title": "Four levels",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "- right",
+          "+ left",
+          "/ right",
+          "* right"
+        ]
+      }
+    ],
+    "tries": [
+      "2 * 4 + 9 - 4 - 1 / 8 / 4"
+    ]
+  }
+}

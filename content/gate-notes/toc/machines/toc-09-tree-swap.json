@@ -1,0 +1,8 @@
+{
+  "kind": "turing",
+  "show": "tree",
+  "title": "Swap yes and no in a guessing machine",
+  "hint": "Look at both tabs: the string can be accepted before and after the swap.",
+  "tries": ["baa", "bba"],
+  "swap": true
+}

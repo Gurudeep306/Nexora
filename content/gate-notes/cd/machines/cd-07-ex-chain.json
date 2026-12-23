@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Two chains and their ends",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "S → A B { S.val = A.val * B.val }",
+      "A → a A1 { A.val = A1.val + 3 }",
+      "A → ε { A.val = 1 }",
+      "B → b B1 { B.val = 2 * B1.val }",
+      "B → ε { B.val = 1 }"
+    ],
+    "tries": [
+      "a a b b",
+      "a b",
+      "b b"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

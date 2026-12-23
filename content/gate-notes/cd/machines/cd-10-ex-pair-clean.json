@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "scope/pair",
+  "title": "No cell has two names",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "void f(x, y) {",
+          "  x = x + y;",
+          "  y = 0;",
+          "}",
+          "void main() {",
+          "  int a = 4;",
+          "  int b = 6;",
+          "  f(a, b);",
+          "  print(a, b);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

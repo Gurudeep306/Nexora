@@ -10,12 +10,20 @@
       ],
       "steps": [
         {
-          "title": "Check each underlined part",
-          "body": "- I \"While trying to collect\" — correct participial clause for an action in progress.\n- II \"from under the table\" — idiomatic double preposition, correct.\n- III \"fell down\" — simple past, correct.\n- IV \"was losing consciousness\" — past progressive describes an ongoing process, but the sentence narrates a completed event after the fall."
+          "title": "I, II, III",
+          "body": "\"While trying to collect\", \"from under the table\" and \"fell down\" are all correct."
         },
         {
-          "title": "Correct form",
-          "body": "Two completed past actions joined by \"and\" should both be simple past: \"Mr. X fell down **and lost consciousness**.\" So part IV is inappropriate."
+          "title": "Part IV",
+          "body": "He fell, and then he lost consciousness: two finished actions one after the other. So both need the simple past."
+        },
+        {
+          "title": "Correct sentence",
+          "body": "\"... Mr. X fell down and **lost** consciousness.\""
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -60,12 +68,20 @@
       ],
       "steps": [
         {
-          "title": "Identify the conditional type",
-          "body": "\"she ___ done the experiment\" needs a modal + have + past participle (would/could have done) — an unreal past result. That is the **third conditional**: *If + past perfect, … would/could have + V3*."
+          "title": "Which situation is it?",
+          "body": "She did not do the experiment, because she did not know how. It is an unreal past."
         },
         {
-          "title": "Fill the blanks",
-          "body": "\"If she **had known** how to calibrate the instrument, she **could have** done the experiment.\" — option C."
+          "title": "The form",
+          "body": "If + had + past participle, and then would or could + have + past participle."
+        },
+        {
+          "title": "Fill in",
+          "body": "\"If she **had known** ..., she **could have** done the experiment.\""
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -107,12 +123,16 @@
       ],
       "steps": [
         {
-          "title": "Meaning of the word",
-          "body": "*Coherent* = logical, consistent, well-connected (a coherent argument)."
+          "title": "Meaning",
+          "body": "*Coherent* describes speech or thought that is clear, logical and well connected."
         },
         {
-          "title": "Pick the opposite",
-          "body": "*Rambling* = lengthy and confused, wandering from one point to another — the opposite of coherent."
+          "title": "Find the opposite",
+          "body": "*Rambling* speech wanders from one point to another without order. This is the opposite."
+        },
+        {
+          "title": "Check the traps",
+          "body": "*Well-connected* is close to the same meaning. *Sticky* plays on \"cohere\" (stick together). *Friendly* is unrelated. The answer is (C)."
         }
       ],
       "answer": {
@@ -154,12 +174,16 @@
       ],
       "steps": [
         {
-          "title": "Find the pattern",
-          "body": "Differences: $5-2=3$, $10-5=5$, $17-10=7$, $26-17=9$, $37-26=11$, $50-37=13$. So the terms are $n^2+1$: $1^2+1=2,\\;2^2+1=5,\\;\\dots,\\;7^2+1=50$."
+          "title": "Look at the gaps",
+          "body": "$3, 5, 7, 9, 11, 13$ and then $14$. The odd numbers should go on with $15$."
         },
         {
-          "title": "Check the last term",
-          "body": "Next should be $50+15 = 65 = 8^2+1$, but the series has $64$. So **64** does not belong."
+          "title": "See the rule",
+          "body": "The terms are $n^2 + 1$: $1 + 1, 4 + 1, 9 + 1, \\dots, 49 + 1 = 50$. The next is $64 + 1 = 65$."
+        },
+        {
+          "title": "Answer",
+          "body": "$64$ does not belong: option (C)."
         }
       ],
       "answer": {
@@ -255,12 +279,16 @@
       ],
       "steps": [
         {
-          "title": "List the requirements",
-          "body": "1. Participating students: one hour before 10 a.m. → 9 a.m.\n2. They must be accompanied by a parent.\n3. Other students and parents: in time for the 10 a.m. programme."
+          "title": "Who comes when",
+          "body": "Students who take part: one hour before $10$, so at $9$ a.m., **with a parent**. All others: by $10$ a.m."
         },
         {
-          "title": "Match with the options",
-          "body": "Only option B states all three: participating students at 9 a.m. accompanied by a parent, others by 10 a.m."
+          "title": "Test the options",
+          "body": "(A) sends all students at $9$. (C) speaks only of some of the people. (D) says *before* $9$ and does not send a parent along."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B)."
         }
       ],
       "answer": {
@@ -302,12 +330,24 @@
       ],
       "steps": [
         {
-          "title": "Test each statement",
-          "body": "- (i) Understanding changed because of evidence about a star's position, not that it generally changes with star positions — over-generalisation.\n- (ii) One shift happening at the start of the 20th century does not show shifts *usually* occur at century starts.\n- (iii) The passage says nothing about the importance of stars.\n- (iv) \"the clinching evidence was provided by experimental measurements\" — directly supported."
+          "title": "(i)",
+          "body": "The understanding changed because of a **measurement**, not because stars move. It does not follow."
         },
         {
-          "title": "Conclusion",
-          "body": "Only (iv) can be inferred → option D."
+          "title": "(ii)",
+          "body": "One example at the beginning of a century does not show that it is usually so. It does not follow."
+        },
+        {
+          "title": "(iii)",
+          "body": "The passage says nothing about how important stars are. It does not follow."
+        },
+        {
+          "title": "(iv)",
+          "body": "\"The clinching evidence was provided by experimental measurements.\" This is exactly what it says. It follows."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -349,12 +389,20 @@
       ],
       "steps": [
         {
-          "title": "Set up the ratio",
-          "body": "Let the 2012 GDP be $G$ rupees. In USD: $\\dfrac{G}{50}$ in 2012 and $\\dfrac{1.07G}{60}$ in 2013."
+          "title": "Take easy numbers",
+          "body": "Let the GDP before be Rs. $100$. After the growth it is Rs. $107$."
         },
         {
-          "title": "Compute the change",
-          "body": "$\\dfrac{1.07G/60}{G/50} = \\dfrac{1.07 \\times 50}{60} = \\dfrac{53.5}{60} = 0.8917$.\n\nChange $= 0.8917 - 1 = -0.1083 \\approx -11\\%$: a **decrease of about 11%**."
+          "title": "In dollars",
+          "body": "Before: $\\frac{100}{50} = 2$. After: $\\frac{107}{60} = 1.783$."
+        },
+        {
+          "title": "Change",
+          "body": "$\\dfrac{1.783 - 2}{2} = -0.108$, a decrease of about $11\\%$: option (D)."
+        },
+        {
+          "title": "Common mistake",
+          "body": "Taking $20\\% - 7\\% = 13\\%$ as in option (B). Percentages of this kind must be multiplied, not subtracted."
         }
       ],
       "answer": {
@@ -400,11 +448,15 @@
       "steps": [
         {
           "title": "Read the graph",
-          "body": "Male : female ratio in 2011 $= 1$, in 2012 $= 1.5$."
+          "body": "The male to female ratio is $1$ in $2011$ and $1.5$ in $2012$."
         },
         {
-          "title": "Compare male counts",
-          "body": "Let female students be $F$ in both years. Males: $M_{2011} = 1 \\times F$, $M_{2012} = 1.5F$.\n\n$M_{2012} : M_{2011} = 1.5F : F = 1.5 : 1$."
+          "title": "Use the equal number of females",
+          "body": "Let there be $F$ female students in each year. Then there are $1 \\times F$ males in $2011$ and $1.5F$ in $2012$."
+        },
+        {
+          "title": "Ratio",
+          "body": "$1.5F : F = 1.5 : 1$, option (C). This works only because $F$ is the same in both years."
         }
       ],
       "answer": {
@@ -446,12 +498,20 @@
       ],
       "steps": [
         {
-          "title": "Subtract in base 8",
-          "body": "Units: $6-4 = 2$.\n\nEights: $2-6$ needs a borrow: $2+8-6 = 4$.\n\nSixty-fours: $(5-1)-3 = 1$.\n\n512s: $7-4 = 3$.\n\nSo $Y = (3142)_8$."
+          "title": "Rewrite",
+          "body": "$Y = 7526 - 4364$, both in base $8$."
+        },
+        {
+          "title": "Subtract digit by digit",
+          "body": "$6 - 4 = 2$. Then $2 - 6$: borrow $8$, so $10 - 6 = 4$. Then $4 - 3 = 1$. Then $7 - 4 = 3$."
+        },
+        {
+          "title": "Answer",
+          "body": "$Y = 3142$ in base $8$, option (C)."
         },
         {
           "title": "Check in decimal",
-          "body": "$(7526)_8 = 3584+320+16+6 = 3926$; $(4364)_8 = 2048+192+48+4 = 2292$; $(3142)_8 = 1536+64+32+2 = 1634$.\n\n$3926 - 2292 = 1634$ ✓."
+          "body": "$3926 - 2292 = 1634$ and $(3142)_8 = 1634$. Option (A) is this decimal value, but $Y$ is asked in base $8$."
         }
       ],
       "answer": {
@@ -553,12 +613,28 @@
       ],
       "steps": [
         {
-          "title": "Prove D",
-          "body": "$x \\in f^{-1}(S \\cap T) \\iff f(x) \\in S \\cap T \\iff f(x) \\in S \\text{ and } f(x) \\in T \\iff x \\in f^{-1}(S) \\cap f^{-1}(T)$. Always true."
+          "title": "A small example",
+          "body": "$X = \\{1, 2\\}$, and both are mapped to the same value $a$. Take $A = \\{1\\}$ and $B = \\{2\\}$."
         },
         {
-          "title": "Counterexample for A, B, C",
-          "body": "Let $X = \\{1,2\\}$, $Y = \\{a\\}$, $f(1)=f(2)=a$, $A=\\{1\\}$, $B=\\{2\\}$.\n\n- A: $|f(A\\cup B)| = 1$ but $|f(A)|+|f(B)| = 2$.\n- B: $f(A\\cap B) = f(\\emptyset) = \\emptyset$ but $f(A)\\cap f(B) = \\{a\\}$.\n- C: $|f(A\\cap B)| = 0$ but $\\min\\{1,1\\} = 1$."
+          "title": "(A)",
+          "body": "$f(A \\cup B)$ has $1$ element, but $1 + 1 = 2$. False."
+        },
+        {
+          "title": "(B)",
+          "body": "$A \\cap B$ is empty, so its image is empty. But $f(A) \\cap f(B) = \\{a\\}$. False."
+        },
+        {
+          "title": "(C)",
+          "body": "$0$ is not $\\min(1, 1) = 1$. False."
+        },
+        {
+          "title": "(D)",
+          "body": "$x$ is in $f^{-1}(S \\cap T)$ exactly when $f(x)$ is in $S$ **and** in $T$. This is also the right side. Always true."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D)."
         }
       ],
       "answer": {
@@ -600,12 +676,16 @@
       ],
       "steps": [
         {
-          "title": "Possible orders",
-          "body": "$|L|$ divides $15$, so $|L| \\in \\{1, 3, 5, 15\\}$."
+          "title": "Which sizes are possible",
+          "body": "By Lagrange's theorem the size of a subgroup divides the size of the group. The divisors of $15$ are $1, 3, 5, 15$."
         },
         {
-          "title": "Apply the conditions",
-          "body": "$|L| \\ge 4$ removes 1 and 3; $L \\ne G$ removes 15. Hence $|L| = 5$."
+          "title": "Use the two conditions",
+          "body": "$L \\ne G$ removes $15$. Size at least $4$ removes $1$ and $3$."
+        },
+        {
+          "title": "Answer",
+          "body": "Only $5$ is left, so $|L| = 5$."
         }
       ],
       "answer": {
@@ -675,12 +755,16 @@
       ],
       "steps": [
         {
-          "title": "Lower bound",
-          "body": "$\\dim(V_1\\cap V_2) = 4 + 4 - \\dim(V_1+V_2) \\ge 8 - 6 = 2$."
+          "title": "Use the dimension formula",
+          "body": "$\\dim(V_1 \\cap V_2) = \\dim V_1 + \\dim V_2 - \\dim(V_1 + V_2)$."
         },
         {
-          "title": "Attainable",
-          "body": "In $\\mathbb{R}^6$ take $V_1 = \\operatorname{span}(e_1,e_2,e_3,e_4)$, $V_2 = \\operatorname{span}(e_3,e_4,e_5,e_6)$: $V_1\\cap V_2 = \\operatorname{span}(e_3,e_4)$, dimension 2."
+          "title": "Bound it",
+          "body": "$V_1 + V_2$ lies inside $V$, so its dimension is at most $6$. The intersection has dimension at least $4 + 4 - 6 = 2$."
+        },
+        {
+          "title": "Can it be 2?",
+          "body": "Yes: take $V_1$ spanned by $e_1, e_2, e_3, e_4$ and $V_2$ by $e_3, e_4, e_5, e_6$. They share exactly $e_3$ and $e_4$."
         }
       ],
       "answer": {
@@ -764,6 +848,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Write the answer",
+          "body": "The two groups of four cover every 1 ($m_0, m_{10}$ in the first, $m_5, m_{15}$ in the second). So $F = \\overline{Q}\\,\\overline{S} + QS$: option (B)."
         }
       ],
       "answer": {
@@ -888,12 +976,16 @@
       ],
       "steps": [
         {
-          "title": "Slowest stage per processor",
-          "body": "| Processor | Max stage | Frequency |\n|---|---|---|\n| P1 | 2 ns | 0.5 GHz |\n| P2 | 1.5 ns | 0.667 GHz |\n| P3 | 1 ns | 1 GHz |\n| P4 | 1.1 ns | 0.909 GHz |"
+          "title": "What sets the clock",
+          "body": "One cycle must be long enough for the slowest stage. The peak frequency is $1$ divided by this time."
         },
         {
-          "title": "Pick the maximum",
-          "body": "P3 has the shortest clock period (1 ns), so the highest peak frequency, 1 GHz."
+          "title": "Slowest stage of each",
+          "body": "P1: $2$ ns. P2: $1.5$ ns. P3: $1$ ns. P4: $1.1$ ns."
+        },
+        {
+          "title": "Answer",
+          "body": "P3 has the shortest cycle: $1$ ns, or $1$ GHz. Option (C). The number of stages does not matter by itself."
         }
       ],
       "answer": {
@@ -1656,12 +1748,16 @@
       ],
       "steps": [
         {
-          "title": "A bad input exists",
-          "body": "For any deterministic pivot rule there is an input where the central element is always the smallest (or largest) of the current sub-array, so each partition removes only one element."
+          "title": "Is the middle element a safe pivot?",
+          "body": "No. Its **place** says nothing about its size. There are arrays in which it is the smallest or largest every time."
         },
         {
-          "title": "Recurrence",
-          "body": "$$T(n) = T(n-1) + cn = c\\,(n + (n-1) + \\dots + 1) = \\frac{c\\,n(n+1)}{2} = \\Theta(n^2)$$\nQuicksort never does worse than this, so the tightest upper bound is $O(n^2)$."
+          "title": "Worst case",
+          "body": "Then only one element is removed in each step: $T(n) = T(n-1) + cn = \\Theta(n^2)$."
+        },
+        {
+          "title": "Tightest upper bound",
+          "body": "$O(n^2)$, option (A). $O(n^3)$ is also true, but not tight."
         }
       ],
       "answer": {
@@ -1723,6 +1819,7 @@
         "number": 3,
         "matchesKey": true
       },
+      "shortcut": "All strings of length 2 fit. At length 3 test the alternating strings first, because fixed orders break there. `aba` is $a \\cdot ba$. In `bab`, the last b would need an a behind it. So 3.\n\n- **Works when:** you have checked all shorter lengths, and one alternating string fails.\n- **Fails when:** both alternating strings fit. For $a^*(ba)^*b^*$ `aba` and `bab` are made, and the gap is `baa`. Alternating strings alone would send you on to a longer length.",
       "pitfalls": [
         "Missing that $ba$ is in the language via $(ba)^*$ or $b^*a^*$."
       ],
@@ -1736,16 +1833,24 @@
       ],
       "steps": [
         {
-          "title": "Σ* is countable",
-          "body": "List strings by length, then in dictionary order: $\\varepsilon, a, b, aa, ab, \\dots$ (for $\\Sigma = \\{a, b\\}$). Every string gets a finite position, so $\\Sigma^*$ is countably infinite."
+          "title": "All words",
+          "body": "List them by length, and words of the same length in dictionary order: $\\varepsilon, a, b, aa, ab, \\dots$ Each word gets a number. So $\\Sigma^*$ is countable."
         },
         {
-          "title": "Its power set is uncountable",
-          "body": "By Cantor's diagonal argument, the power set of a countably infinite set has cardinality $2^{\\aleph_0}$, strictly larger than $\\aleph_0$. So $2^{\\Sigma^*}$ is uncountable."
+          "title": "All languages",
+          "body": "$2^{\\Sigma^*}$ is the set of all subsets of $\\Sigma^*$. Cantor showed that the subsets of an infinite countable set cannot be listed. So it is uncountable."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
+        },
+        {
+          "title": "What follows from it",
+          "body": "There are more languages than Turing machines. So some languages have no machine at all."
         }
       ],
       "answer": {
-        "value": "2^(Σ*) is uncountable and Σ* is countable",
+        "value": "$2^{\\Sigma^*}$ is uncountable and $\\Sigma^*$ is countable",
         "choice": [
           "C"
         ],
@@ -1776,7 +1881,8 @@
       "pitfalls": [
         "Confusing infinite with uncountable: $\\Sigma^*$ is infinite but countable."
       ],
-      "verification": "Standard results: enumeration by length, and diagonalisation."
+      "verification": "Standard results: enumeration by length, and diagonalisation.",
+      "shortcut": "The power set is always the bigger one. $\\Sigma^*$ can be listed, so $2^{\\Sigma^*}$ is one size larger and cannot. The only option that says so is C.\n\n- **Works when:** the set is countably infinite.\n- **Fails when:** the set is finite. The power set of $\\{a,b\\}$ has 4 members, so it is countable too."
     },
     "cse-2014-3-cs-17": {
       "approach": "Intermediate code separates the front end from the back end, so a machine-independent optimiser written for the IR can be reused across source languages and target machines.",
@@ -1786,12 +1892,20 @@
       ],
       "steps": [
         {
-          "title": "Role of IR",
-          "body": "With a common IR, $m$ front ends and $n$ back ends need $m+n$ components instead of $m\\times n$ full compilers. The optimiser that works on the IR depends on neither the source language nor the machine, so it can be reused."
+          "title": "What intermediate code is",
+          "body": "A form between the source language and the machine language. It depends on neither of them."
         },
         {
-          "title": "Other options",
-          "body": "Parsing, semantic analysis and error reporting happen before the IR is generated. Register allocation depends on the machine and is done in the back end."
+          "title": "Advantage",
+          "body": "The optimizer that works on it can be used again for other languages and other machines."
+        },
+        {
+          "title": "The others",
+          "body": "Parsing, semantic analysis and error messages come **before** it. Register allocation depends on the machine and comes **after** it."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (C)."
         }
       ],
       "answer": {
@@ -1823,7 +1937,8 @@
           "reason": "Register allocation depends on the machine and is done in the back end."
         }
       ],
-      "verification": "Standard compiler-structure argument (Aho et al., Dragon book)."
+      "verification": "Standard compiler-structure argument (Aho et al., Dragon book).",
+      "shortcut": "Parsing, types and error messages come before the intermediate code. Registers come after it. Only the reuse of the optimizer is left: C.\n\n- **Works when:** options can be dropped because their phase comes earlier or later.\n- **Fails when:** the question asks what intermediate code makes **possible**, not simpler. Then a new machine for an old front end is also right."
     },
     "cse-2014-3-cs-18": {
       "approach": "Recursion needs a fresh activation record for each active call, so purely static allocation cannot support it. A run-time stack is enough: neither a heap nor garbage collection is needed.",
@@ -1833,12 +1948,24 @@
       ],
       "steps": [
         {
-          "title": "Check each statement",
-          "body": "1. **True**: with one fixed record per procedure, nested active calls overwrite each other's locals.\n2. **False**: stack frames are freed on return, so no garbage collector is needed.\n3. **True**: activation records must be created at run time (usually on a stack), one per call.\n4. **False**: a stack alone is enough; a heap is not essential."
+          "title": "Statement 1",
+          "body": "With one fixed place for each function a second call would overwrite the first one. So recursion is impossible. True."
         },
         {
-          "title": "Combine",
-          "body": "The correct statements are 1 and 3."
+          "title": "Statement 2",
+          "body": "The records on the stack vanish when the function returns. No garbage collection is needed. False."
+        },
+        {
+          "title": "Statement 3",
+          "body": "Each call needs its own record, made while the program runs. True."
+        },
+        {
+          "title": "Statement 4",
+          "body": "The stack is enough. A heap is not needed. False."
+        },
+        {
+          "title": "Answer",
+          "body": "1 and 3: option (D)."
         }
       ],
       "answer": {
@@ -1870,6 +1997,7 @@
           "reason": "Correct: statements 1 and 3."
         }
       ],
+      "shortcut": "Statements 2 and 4 make the heap essential for recursion. One program such as `fact` on a stack refutes both. Every option except D contains 2 or 4.\n\n- **Works when:** a statement says “essential”: one language that manages without it is enough.\n- **Fails when:** “dynamic allocation” in statement 3 is read as “heap”. It means a new record for each call, and a stack does that.",
       "pitfalls": [
         "Assuming dynamic allocation means a heap; stack allocation is also dynamic."
       ],
@@ -1883,12 +2011,16 @@
       ],
       "steps": [
         {
-          "title": "Definitions",
-          "body": "**Cohesion**: how closely the elements inside one module belong together; we want it high.\n\n**Coupling**: how much modules depend on each other; we want it low, so a change stays local."
+          "title": "Cohesion",
+          "body": "How well the parts **inside** one module belong together. High is good: the module does one clear job."
+        },
+        {
+          "title": "Coupling",
+          "body": "How much **different** modules depend on each other. Low is good: a change in one module does not break others."
         },
         {
           "title": "Answer",
-          "body": "The desirable combination is high cohesion and low coupling."
+          "body": "High cohesion and low coupling: option (B)."
         }
       ],
       "answer": {
@@ -1995,12 +2127,20 @@
       ],
       "steps": [
         {
-          "title": "Merge the selections",
-          "body": "$$\\sigma_{F1}(\\sigma_{F2}(r)) = \\sigma_{F1 \\wedge F2}(r)$$\nA tuple survives only if it satisfies both conditions."
+          "title": "Two selections",
+          "body": "A tuple must pass $F2$ and then $F1$. One test with both conditions does the same: $\\sigma_{F1 \\wedge F2}(r)$."
         },
         {
-          "title": "Reduce the projections",
-          "body": "Since $A1 \\subset A2$, $\\pi_{A1}(\\pi_{A2}(E)) = \\pi_{A1}(E)$. So the expression becomes $\\pi_{A1}(\\sigma_{F1 \\wedge F2}(r))$."
+          "title": "Two projections",
+          "body": "The inner one keeps $A2$, and the outer one keeps only $A1$, which is a part of $A2$. The inner one is not needed."
+        },
+        {
+          "title": "Answer",
+          "body": "$\\pi_{A1}(\\sigma_{F1 \\wedge F2}(r))$, option (A)."
+        },
+        {
+          "title": "Why not \"or\"",
+          "body": "$F1 \\vee F2$ would also keep tuples that pass only one of the tests."
         }
       ],
       "answer": {
@@ -2043,11 +2183,15 @@
       "steps": [
         {
           "title": "Definition",
-          "body": "A prime attribute belongs to **some** candidate key; a non-prime attribute belongs to none."
+          "body": "A candidate key is a smallest set of attributes that identifies every row. A relation can have several. An attribute that is in **at least one** of them is prime."
         },
         {
           "title": "Example",
-          "body": "In $R(A, B, C)$ with candidate keys $AB$ and $AC$, all of $A$, $B$ and $C$ are prime, even though only $A$ is in every key."
+          "body": "Let $R(A, B, C)$ have the candidate keys $AB$ and $AC$. All three attributes are prime, although $B$ is not in every key."
+        },
+        {
+          "title": "Answer",
+          "body": "\"In some candidate key\": option (B). Foreign keys and the choice of the primary key do not matter."
         }
       ],
       "answer": {
@@ -2088,12 +2232,16 @@
       ],
       "steps": [
         {
-          "title": "Correct pairs",
-          "body": "Network layer: routing ✓. Transport layer: end-to-end process communication ✓. MAC sub-layer: channel sharing ✓."
+          "title": "Go through the pairs",
+          "body": "Network layer – routing: right. Transport layer – communication between processes on the two ends: right. MAC sub-layer – sharing the channel: right."
         },
         {
-          "title": "Incorrect pair",
-          "body": "The data link layer does framing, error control and flow control. **Bit synchronisation belongs to the physical layer**, so pair B is incorrect."
+          "title": "The wrong one",
+          "body": "Bit synchronization means that sender and receiver agree when each bit starts. That is the job of the **physical** layer."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (B). The data link layer cares about frames, errors and flow control."
         }
       ],
       "answer": {
@@ -2135,15 +2283,19 @@
       ],
       "steps": [
         {
+          "title": "Why bits are stuffed",
+          "body": "The delimiter `01111110` has six 1s in a row. To keep it out of the data, the sender puts a `0` after every run of five 1s."
+        },
+        {
           "title": "Find the stuffed bit",
-          "body": "Output $= 0\\,11111\\,\\underline{0}\\,0101$. After the run of five 1s, the sender inserted a 0.",
+          "body": "The output is `0 11111 0 0101`. The `0` right after the five 1s was added by the sender.",
           "scene": {
             "caption": "Stuffed 0 after five 1s"
           }
         },
         {
           "title": "Remove it",
-          "body": "Input $= 0\\,11111\\,0101 = 0111110101$.",
+          "body": "The input is `0 11111 0101` = `0111110101`, option (B).",
           "scene": {
             "kind": "bits",
             "rows": [
@@ -2157,7 +2309,7 @@
                   {
                     "bits": "11111",
                     "label": "five 1s",
-                    "tone": "accent"
+                    "tone": "cat1"
                   },
                   {
                     "bits": "0101",
@@ -2168,6 +2320,10 @@
             ],
             "caption": "Input = 0111110101"
           }
+        },
+        {
+          "title": "Check",
+          "body": "Stuff it again: after `011111` insert `0`, then `0101`, giving `01111100101`, the given output."
         }
       ],
       "answer": {
@@ -2213,7 +2369,7 @@
               {
                 "bits": "11111",
                 "label": "five 1s",
-                "tone": "accent"
+                "tone": "cat1"
               },
               {
                 "bits": "0",
@@ -2238,12 +2394,20 @@
       ],
       "steps": [
         {
-          "title": "Each field",
-          "body": "(i) **TTL** is decremented by every router.\n\n(iii) If a link on the way has a smaller MTU, D is fragmented, and a fragment that reaches B can have a non-zero **fragment offset**.\n\n(ii) Because the header changed, the **checksum** is recomputed at each hop."
+          "title": "TTL",
+          "body": "Every router lowers it by $1$. It is different at B."
+        },
+        {
+          "title": "Checksum",
+          "body": "It covers the header. The header has changed, so the checksum changes too."
+        },
+        {
+          "title": "Fragment offset",
+          "body": "If a link on the way takes only smaller packets, D is cut into fragments. All but the first have an offset that is not $0$."
         },
         {
           "title": "Answer",
-          "body": "All three may differ: (i), (ii) and (iii)."
+          "body": "All three may differ: option (D)."
         }
       ],
       "answer": {
@@ -2289,12 +2453,20 @@
       "given": "Destination 131.23.151.76; second octet $23 = 00010111_2$.",
       "steps": [
         {
-          "title": "Compare the second octets",
-          "body": "| Prefix | 2nd octet | Bits compared | Match? |\n|---|---|---|---|\n| 131.16.0.0/12 | 00010000 | first 4: 0001 vs 0001 | yes |\n| 131.28.0.0/14 | 00011100 | first 6: 000111 vs 000101 | no |\n| 131.19.0.0/16 | 00010011 | all 8: 19 vs 23 | no |\n| 131.22.0.0/15 | 00010110 | first 7: 0001011 vs 0001011 | yes |"
+          "title": "What to compare",
+          "body": "Only the second number matters here: $23 = 00010111$."
         },
         {
-          "title": "Pick the longest",
-          "body": "Matching prefixes: /12 (interface 3) and /15 (interface 1). The longer one is /15, so the packet leaves on interface **1**."
+          "title": "Test each entry",
+          "body": "- /12, $16 = 0001\\,0000$: the first $4$ bits agree, yes\n- /14, $28 = 000111\\,00$: the first $6$ bits do not agree\n- /16, $19$: all $8$ bits must agree, no\n- /15, $22 = 0001011\\,0$: the first $7$ bits agree, yes"
+        },
+        {
+          "title": "Longest prefix",
+          "body": "$/12$ and $/15$ fit. The longer one wins: $/15$."
+        },
+        {
+          "title": "Answer",
+          "body": "Interface $1$."
         }
       ],
       "answer": {
@@ -2315,12 +2487,16 @@
       ],
       "steps": [
         {
-          "title": "Allocate the bits",
-          "body": "IPv4 address (unique across hosts): 32 bits.\n\nUp to 1000 IDs per second: $\\lceil \\log_2 1000 \\rceil = 10$ bits ($2^{10} = 1024$).\n\nLeft for the 1-second clock: $50 - 32 - 10 = 8$ bits."
+          "title": "What the ID must contain",
+          "body": "Which host (the IP address), which second (the clock) and which number within that second."
+        },
+        {
+          "title": "Bits",
+          "body": "IP address: $32$. Up to $1000$ numbers: $10$ bits, since $2^{10} = 1024$. For the clock $50 - 32 - 10 = 8$ bits are left."
         },
         {
           "title": "Wrap-around",
-          "body": "An 8-bit seconds field repeats after $2^8 = 256$ seconds."
+          "body": "$8$ bits count $2^8 = 256$ seconds, and then they start again."
         }
       ],
       "answer": {
@@ -2531,12 +2707,20 @@
       ],
       "steps": [
         {
-          "title": "Inner join",
-          "body": "$employee \\bowtie_{empId = eId \\wedge empAge \\le depAge} dependent$ pairs each employee with **their own** dependents who are at least as old. Projecting on $empId$ gives the employees who have **some** own dependent with $depAge \\ge empAge$."
+          "title": "The join",
+          "body": "It pairs each employee with their **own** dependents who are at least as old as the employee."
         },
         {
-          "title": "Difference",
-          "body": "All employees minus these are the employees for whom **no** own dependent has $depAge \\ge empAge$, i.e. $empAge > depAge$ for **all** of his/her dependents."
+          "title": "After the projection",
+          "body": "Employees who have at least one such dependent."
+        },
+        {
+          "title": "The minus",
+          "body": "All others remain: none of their dependents is as old or older. So they are older than **all** their own dependents."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). The join uses empId = eId, so it is only about their own dependents and not about all of them as in (B)."
         }
       ],
       "answer": {
@@ -2579,11 +2763,15 @@
       "steps": [
         {
           "title": "Worst case",
-          "body": "Each of the 3 programs holds $3 - 1 = 2$ tape units and waits for one more: with $3 \\times 2 = 6$ units all can be stuck."
+          "body": "Every program holds $2$ tape units and waits for its third. With $6$ units this is a deadlock."
         },
         {
           "title": "One more unit",
-          "body": "With $6 + 1 = 7$ units, some program always gets its third unit, finishes and releases its units, so deadlock never happens. Minimum $=$ **7**."
+          "body": "With $7$ units one is still free. Some program gets it, finishes and gives back all three."
+        },
+        {
+          "title": "Answer",
+          "body": "$7$. In general: $n(k - 1) + 1 = 3 \\times 2 + 1$."
         }
       ],
       "answer": {
@@ -2703,12 +2891,20 @@
       ],
       "steps": [
         {
-          "title": "Hit and miss costs",
-          "body": "Hit: $10 + 80 = 90$ ms. Miss: $10 + 80 + 80 = 170$ ms."
+          "title": "TLB hit",
+          "body": "Search the TLB ($10$ ms), then read the data from memory ($80$ ms): $10 + 80 = 90$ ms."
+        },
+        {
+          "title": "TLB miss",
+          "body": "Search the TLB ($10$), read the page table in memory ($80$), then read the data ($80$): $10 + 80 + 80 = 170$ ms."
         },
         {
           "title": "Weighted average",
-          "body": "$$\\text{EMAT} = 0.6 \\times 90 + 0.4 \\times 170 = 54 + 68 = 122 \\text{ ms}$$"
+          "body": "The hit ratio is $0.6$, so the miss ratio is $0.4$: $$\\text{EMAT} = 0.6 \\times 90 + 0.4 \\times 170 = 54 + 68 = 122 \\text{ ms}$$"
+        },
+        {
+          "title": "Quick check",
+          "body": "The TLB and data accesses always happen ($90$ ms); the extra $80$ ms happens $40\\%$ of the time: $90 + 32 = 122$."
         }
       ],
       "answer": {
@@ -2722,79 +2918,68 @@
       "verification": "Equivalent form: 10 + 80 + 0.4 × 80 = 122."
     },
     "cse-2014-3-cs-34": {
-      "approach": "Build the DAG statement by statement: one leaf for each initial value used and one interior node for each distinct computation. No node can be reused, because no operator is ever applied to the same operands twice.",
+      "approach": "The question asks for the **minimum** DAG, so simplify with algebra first. Two of the five statements only recompute values that already exist, so they add names, not nodes.",
       "concepts": [
         "DAG of a basic block",
         "Common subexpressions"
       ],
       "steps": [
         {
-          "title": "Leaves",
-          "body": "Initial values used: $b_0, c_0, d_0$, giving 3 leaf nodes.",
-          "scene": {
-            "tones": {
-              "b": "info",
-              "c": "info",
-              "d": "info"
-            },
-            "caption": "3 leaves: initial b, c, d"
-          }
+          "title": "Write each value in terms of the initial values",
+          "body": "Let $b_0, c_0, d_0$ be the values at the start.\n\n1. $a = b_0 + c_0$\n2. $c = a + d_0$ (call this $c_1$)\n3. $d = b_0 + c_1$ (call this $d_1$; it is not the same as $a$, because $c$ has changed)\n4. $e = d_1 - b_0$\n5. $a = e + b_0$"
         },
         {
-          "title": "Interior nodes",
-          "body": "1. $a = b_0 + c_0$ → node $n_1$\n2. $c = n_1 + d_0$ → node $n_2$\n3. $d = b_0 + n_2$ → node $n_3$ (uses the new $c$, so it differs from $n_1$)\n4. $e = n_3 - b_0$ → node $n_4$\n5. $a = n_4 + b_0$ → node $n_5$\n\nNo operator–operand combination repeats, so there are 5 interior nodes.",
-          "scene": {
-            "tones": {
-              "b": "info",
-              "c": "info",
-              "d": "info",
-              "a (+)": "accent",
-              "c (+)": "accent",
-              "d (+)": "accent",
-              "e (−)": "accent",
-              "a′ (+)": "accent"
-            },
-            "caption": "5 operator nodes, 2 children each"
-          }
+          "title": "Simplify statement 4",
+          "body": "$e = d_1 - b_0 = (b_0 + c_1) - b_0 = c_1$. So $e$ is just another name for the node of $c$. No new node."
         },
         {
-          "title": "Count",
-          "body": "Nodes $= 3 + 5 = 8$. Each binary operator node has 2 edges, so edges $= 5 \\times 2 = 10$."
+          "title": "Simplify statement 5",
+          "body": "$a = e + b_0 = c_1 + b_0 = d_1$. So the final $a$ is another name for the node of $d$. No new node."
+        },
+        {
+          "title": "Count the nodes",
+          "body": "Leaves: $b_0, c_0, d_0$, which is $3$. Operator nodes: $b_0 + c_0$, then $a + d_0$, then $b_0 + c_1$, which is $3$. Total $3 + 3 = 6$ nodes."
+        },
+        {
+          "title": "Count the edges",
+          "body": "Each of the $3$ operator nodes has $2$ operands, so there are $3 \\times 2 = 6$ edges. The answer is **6 nodes and 6 edges**."
         }
       ],
       "answer": {
-        "value": "8 nodes and 10 edges",
+        "value": "**6 nodes and 6 edges** — option (A)",
         "choice": [
-          "B"
+          "A"
         ],
         "matchesKey": true
       },
+      "shortcut": "“Minimum” means: put in formulas. e = d − b = (b + c) − b is the new c, and a = e + b is d. Two lines draw nothing, so 3 leaves + 3 sums = **6** nodes and 3 × 2 = **6** edges. That is A.\n\n- **Works when:** the question asks for the minimum.\n- **Fails when:** it asks only for the DAG as written. Then e and a are nodes of their own: 8 and 10, which is option B.",
       "optionAnalysis": [
         {
           "option": "A",
-          "correct": false,
-          "reason": "Too few: the 5 operations and 3 leaves are all distinct nodes."
+          "correct": true,
+          "reason": "Three leaves and three `+` nodes with two edges each, after noticing $e = c$ and $a = d$."
         },
         {
           "option": "B",
-          "correct": true,
-          "reason": "Correct."
+          "correct": false,
+          "reason": "The DAG without algebra: 5 operator nodes + 3 leaves $= 8$ nodes and $5 \\times 2 = 10$ edges. It is correct for the block, but not the minimum."
         },
         {
           "option": "C",
           "correct": false,
-          "reason": "Adds an extra operator node, e.g. by not noticing a node is shared or by treating a leaf as a computation; only 5 operators exist, so only 10 edges."
+          "reason": "More nodes than even the unsimplified DAG needs."
         },
         {
           "option": "D",
           "correct": false,
-          "reason": "Far too few: the 5 distinct operations alone need 5 nodes."
+          "reason": "Too few: three different sums and three leaves already need 6 nodes."
         }
       ],
       "pitfalls": [
-        "Merging $d = b + c$ with $a = b + c$: $c$ was redefined in between, so the operands differ."
+        "Building the DAG by the plain value-numbering rule (8 and 10) and missing the word **minimum**.",
+        "Merging $d = b + c$ with the first $a = b + c$: $c$ was redefined in between, so they are different values."
       ],
-      "verification": "Each of the 5 statements creates exactly one new node with two children; together with 3 leaves this gives 8 nodes and 10 edges.",
+      "verification": "Try $b_0 = 2, c_0 = 3, d_0 = 4$: $a = 5$, $c = 9$, $d = 11$, $e = 11 - 2 = 9 = c$, $a = 9 + 2 = 11 = d$. The last two statements only repeat existing values.",
       "animation": {
         "kind": "graph",
         "directed": true,
@@ -2820,24 +3005,14 @@
             "y": 3
           },
           {
-            "id": "c (+)",
+            "id": "c, e (+)",
             "x": 3,
-            "y": 2.5
+            "y": 2.2
           },
           {
-            "id": "d (+)",
-            "x": 2,
-            "y": 1.8
-          },
-          {
-            "id": "e (−)",
-            "x": 1,
+            "id": "d, a′ (+)",
+            "x": 1.5,
             "y": 1
-          },
-          {
-            "id": "a′ (+)",
-            "x": 0,
-            "y": 0
           }
         ],
         "edges": [
@@ -2850,39 +3025,23 @@
             "to": "c"
           },
           {
-            "from": "c (+)",
+            "from": "c, e (+)",
             "to": "a (+)"
           },
           {
-            "from": "c (+)",
+            "from": "c, e (+)",
             "to": "d"
           },
           {
-            "from": "d (+)",
+            "from": "d, a′ (+)",
             "to": "b"
           },
           {
-            "from": "d (+)",
-            "to": "c (+)"
-          },
-          {
-            "from": "e (−)",
-            "to": "d (+)"
-          },
-          {
-            "from": "e (−)",
-            "to": "b"
-          },
-          {
-            "from": "a′ (+)",
-            "to": "e (−)"
-          },
-          {
-            "from": "a′ (+)",
-            "to": "b"
+            "from": "d, a′ (+)",
+            "to": "c, e (+)"
           }
         ],
-        "title": "DAG of the basic block"
+        "title": "Minimum DAG of the basic block"
       }
     },
     "cse-2014-3-cs-35": {
@@ -2894,12 +3053,24 @@
       ],
       "steps": [
         {
-          "title": "Decidable CFG problems",
-          "body": "- **Membership** $w \\in L(G)$: CYK algorithm, $O(|w|^3)$.\n- **Emptiness**: mark useful (generating) variables; $L(G)=\\emptyset$ iff $S$ is not generating.\n- **Finiteness**: convert to CNF, remove useless symbols, and check the variable-dependency graph for a cycle."
+          "title": "(B) Does a word belong to it?",
+          "body": "The CYK algorithm. Decidable."
         },
         {
-          "title": "Undecidable problem",
-          "body": "Given a PCP instance one can build a grammar $G$ that is ambiguous **iff** the PCP instance has a solution. Since PCP is undecidable, so is CFG ambiguity."
+          "title": "(C) Is the language empty?",
+          "body": "Mark the variables that can produce a word. Decidable."
+        },
+        {
+          "title": "(D) Is it finite?",
+          "body": "Look for a circle among the useful variables. Decidable."
+        },
+        {
+          "title": "(A) Is the grammar ambiguous?",
+          "body": "No algorithm can do this for all grammars. It is proved with Post's correspondence problem."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (A)."
         }
       ],
       "answer": {
@@ -2934,7 +3105,8 @@
       "pitfalls": [
         "Equivalence and universality ($L(G)=\\Sigma^*$) of CFGs are also undecidable, but finiteness is decidable."
       ],
-      "verification": "Standard table of CFL decision properties: membership, emptiness, finiteness decidable; ambiguity undecidable."
+      "verification": "Standard table of CFL decision properties: membership, emptiness, finiteness decidable; ambiguity undecidable.",
+      "shortcut": "For one CFG three things are decidable: **membership, empty, finite**. B, C and D are exactly these. So the odd one out is A.\n\n- **Works when:** there is one grammar and one plain question about it.\n- **Fails when:** two grammars share the word. “Is $L(G_1) \\cap L(G_2)$ empty?” says empty, and is undecidable."
     },
     "cse-2014-3-cs-36": {
       "approach": "Ask whether a DPDA can know when to switch from pushing to popping. With an explicit marker (block of 1s, or the centre symbol c) it can; for $ww^r$ the middle must be guessed, which needs nondeterminism.",
@@ -2990,6 +3162,7 @@
           "reason": "Wrong — $ww^r$ is not a DCFL."
         }
       ],
+      "shortcut": "Strike $L_3$ first: a mirror without a mark needs a guess. That kills D. $L_1$ changes letter in the middle and $L_2$ has a c, so both have a signal. Mark C.\n\n- **Works when:** $w$ is over at least two letters.\n- **Fails when:** $w$ has one letter only. Then $ww^R$ is just “even length”, which is regular and so deterministic.",
       "pitfalls": [
         "Confusing $wcw^r$ (marked palindrome, DCFL) with $ww^r$ (unmarked, non-deterministic CFL)."
       ],
@@ -3125,11 +3298,15 @@
       "steps": [
         {
           "title": "One insertion",
-          "body": "$P(\\text{key avoids slots }1,2,3)=\\dfrac{97}{100}$. With chaining, earlier keys do not block slots, so this is the same for every insertion."
+          "body": "The key must go to one of the other $97$ slots: probability $\\frac{97}{100}$."
         },
         {
-          "title": "Three independent insertions",
-          "body": "$$P=\\frac{97}{100}\\times\\frac{97}{100}\\times\\frac{97}{100}=\\frac{97\\times97\\times97}{100^3}$$"
+          "title": "Next insertions",
+          "body": "With chaining a slot can hold many keys, so a used slot is still allowed. The probability stays $\\frac{97}{100}$."
+        },
+        {
+          "title": "All three",
+          "body": "$$\\frac{97 \\times 97 \\times 97}{100^3}$$ This is option (A). Option (C) would be right if each slot could hold only one key."
         }
       ],
       "answer": {
@@ -3712,11 +3889,19 @@
       "steps": [
         {
           "title": "Statement I",
-          "body": "Trapezoidal error: exact − approx $=-\\dfrac{(b-a)h^2}{12}f''(\\xi)$. Here $f''(x)=2>0$, so exact − approx $\\le0$, i.e. the trapezoidal value is $\\ge$ exact. Geometrically: chords of a convex curve lie above it. **True.**"
+          "body": "The trapezoidal rule uses straight lines between points of the curve. $x^2$ is open upwards, so these lines lie **above** the curve. The result is never too small. True."
         },
         {
           "title": "Statement II",
-          "body": "Simpson error: $-\\dfrac{(b-a)h^4}{180}f^{(4)}(\\xi)$, and $f^{(4)}=0$ for $x^2$. So Simpson gives the exact value. Check with one panel: $\\frac{b-a}{6}\\big(a^2+4(\\tfrac{a+b}{2})^2+b^2\\big)=\\frac{b-a}{6}(2a^2+2ab+2b^2)=\\frac{b^3-a^3}{3}$. **True.**"
+          "body": "Simpson's rule uses parabolas, and $x^2$ is a parabola itself. So the result is exact. True."
+        },
+        {
+          "title": "Answer",
+          "body": "Both: option (C)."
+        },
+        {
+          "title": "Check from 0 to 1",
+          "body": "Trapezoid: $\\frac12$, exact: $\\frac13$. Simpson: $\\frac16(0 + 4 \\cdot \\frac14 + 1) = \\frac13$."
         }
       ],
       "answer": {
@@ -3761,12 +3946,24 @@
       ],
       "steps": [
         {
-          "title": "Antiderivative",
-          "body": "Tabular: derivatives $x^2, 2x, 2, 0$; successive integrals of $\\cos x$: $\\sin x, -\\cos x, -\\sin x$; signs $+,-,+$:\n$$\\int x^2\\cos x\\,dx = x^2\\sin x + 2x\\cos x - 2\\sin x + C$$"
+          "title": "Method",
+          "body": "Integrate by parts twice. Each time the power of $x$ goes down by one."
         },
         {
-          "title": "Evaluate",
-          "body": "At $\\pi$: $\\pi^2\\cdot0+2\\pi(-1)-2\\cdot0=-2\\pi$.\n\nAt $0$: $0+0-0=0$.\n\n$$\\int_0^{\\pi}x^2\\cos x\\,dx=-2\\pi-0=-2\\pi$$"
+          "title": "Result",
+          "body": "$\\displaystyle\\int x^2 \\cos x\\,dx = x^2 \\sin x + 2x \\cos x - 2 \\sin x + C$."
+        },
+        {
+          "title": "Limits",
+          "body": "At $\\pi$: $0 + 2\\pi(-1) - 0 = -2\\pi$. At $0$: $0$."
+        },
+        {
+          "title": "Answer",
+          "body": "$-2\\pi$, option (A)."
+        },
+        {
+          "title": "Check",
+          "body": "The derivative of the result is $2x\\sin x + x^2 \\cos x + 2\\cos x - 2x \\sin x - 2\\cos x = x^2 \\cos x$."
         }
       ],
       "answer": {
@@ -3811,12 +4008,20 @@
       ],
       "steps": [
         {
-          "title": "Sum constraint",
-          "body": "$A\\cap B=\\emptyset$ and $A\\cup B=S$ ⇒ $P(A)+P(B)=P(S)=1$. Let $P(A)=p$, $P(B)=1-p$."
+          "title": "Use the conditions",
+          "body": "$A$ and $B$ do not overlap and together fill $S$, so $P(A) + P(B) = 1$."
+        },
+        {
+          "title": "Write the product",
+          "body": "With $P(A) = p$, the product is $p(1 - p)$."
         },
         {
           "title": "Maximise",
-          "body": "$p(1-p)=\\tfrac14-(p-\\tfrac12)^2\\le\\tfrac14$, with equality at $p=\\tfrac12$.\n\nMaximum $=0.5\\times0.5=0.25$."
+          "body": "$p(1 - p) = \\frac14 - \\left(p - \\frac12\\right)^2$, which is largest when $p = \\frac12$."
+        },
+        {
+          "title": "Answer",
+          "body": "$0.5 \\times 0.5 = 0.25$."
         }
       ],
       "answer": {
@@ -3923,12 +4128,16 @@
       ],
       "steps": [
         {
-          "title": "Sum over components",
-          "body": "$$|E|=\\sum_{i=1}^{k}(n_i-1)=\\Big(\\sum n_i\\Big)-k=n-k$$"
+          "title": "One component",
+          "body": "Each component of a forest is a tree. A tree with $n_i$ vertices has $n_i - 1$ edges."
         },
         {
-          "title": "Sanity check",
-          "body": "One tree ($k=1$): $n-1$ edges. No edges ($k=n$ isolated vertices): $n-n=0$."
+          "title": "Add all components",
+          "body": "The vertex counts add up to $n$, and we subtract $1$ for each of the $k$ trees: $$|E| = \\sum_{i=1}^{k}(n_i - 1) = n - k$$"
+        },
+        {
+          "title": "Check",
+          "body": "One tree ($k = 1$) gives $n - 1$ edges. With no edges at all ($k = n$) it gives $0$. So option (C) is right."
         }
       ],
       "answer": {
@@ -4025,12 +4234,20 @@
       "given": "'Not all rainy days are cold.'",
       "steps": [
         {
-          "title": "Negate 'all rainy days are cold'",
-          "body": "$\\neg\\forall d\\, (R(d) \\to C(d)) \\equiv \\exists d\\, (R(d) \\wedge \\neg C(d))$."
+          "title": "Write \"all rainy days are cold\"",
+          "body": "$\\forall d\\,(Rainy(d) \\to Cold(d))$. A statement about \"all\" uses $\\to$."
+        },
+        {
+          "title": "Put \"not\" in front",
+          "body": "$\\neg\\forall d\\,(R(d) \\to C(d)) \\equiv \\exists d\\,\\neg(R(d) \\to C(d))$, because \"not all\" means \"at least one is not\"."
+        },
+        {
+          "title": "Simplify the inside",
+          "body": "$R \\to C$ is false only when $R$ is true and $C$ is false. So we get $\\exists d\\,(R(d) \\wedge \\neg C(d))$."
         },
         {
           "title": "Match",
-          "body": "Option D (with ∼ for ¬)."
+          "body": "In words: some rainy day is not cold. This is option (D)."
         }
       ],
       "answer": {
@@ -4077,11 +4294,19 @@
       "steps": [
         {
           "title": "Inner query",
-          "body": "For employee $E$, the subquery returns $E$'s customers whose rating is **not** 'GOOD'."
+          "body": "It looks for customers of this employee whose rating is **not** GOOD."
         },
         {
           "title": "NOT EXISTS",
-          "body": "$E$ is output iff that set is empty: $\\neg\\exists c\\,(\\text{rep}(c)=E\\wedge \\text{rating}(c)\\ne\\text{GOOD})\\equiv\\forall c\\,(\\text{rep}(c)=E\\to\\text{rating}(c)=\\text{GOOD})$.\n\nSince each employee has at least one customer, this is \"all (≥ 1) of their customers are GOOD\"."
+          "body": "The employee is printed if there is no such customer. So every customer of theirs has the rating GOOD."
+        },
+        {
+          "title": "Can the list of customers be empty?",
+          "body": "No, everybody has at least one."
+        },
+        {
+          "title": "Answer",
+          "body": "Option (D). \"None that is not good\" means \"all good\". (A) would be a query with EXISTS and `rating = 'GOOD'`."
         }
       ],
       "answer": {

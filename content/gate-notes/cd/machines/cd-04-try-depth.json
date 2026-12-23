@@ -1,0 +1,12 @@
+{
+  "kind": "compiler",
+  "view": "ll/depth",
+  "title": "Count without running",
+  "data": {
+    "rules": [
+      "S → a S | B",
+      "B → b B | c"
+    ],
+    "word": "a a b c"
+  }
+}

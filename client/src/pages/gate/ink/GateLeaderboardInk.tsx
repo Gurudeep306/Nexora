@@ -5,6 +5,7 @@
   table; your row is pinned when it is off the list or not yet eligible.
   Data: GET /api/gate/leaderboard?period=&board=&scope= (src/gate/leaderboard.js).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/sc/button";
 import { Segmented } from "@/components/sc/segmented";
@@ -272,7 +273,7 @@ export default function GateLeaderboardInk() {
             onRetry={res.refetch}
           />
         ) : !d ? (
-          <p className="lbi-quiet">Loading the board…</p>
+          <PageLoading label="Loading the board" />
         ) : rows.length === 0 ? (
           <div className="lbi-empty">
             <p>

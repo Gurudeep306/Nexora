@@ -1,0 +1,12 @@
+{
+  "kind": "revision",
+  "show": "table",
+  "table": "closure",
+  "rows": [
+    "union",
+    "complement",
+    "with_regular"
+  ],
+  "title": "Three rows for one union",
+  "hint": "Read the DCFL column from the bottom up."
+}

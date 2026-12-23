@@ -1,0 +1,9 @@
+{
+  "kind": "turing",
+  "show": "derive",
+  "title": "A type 1 grammar for a simple language",
+  "hint": "Try b or ab: the grammar decides by a search that ends.",
+  "grammar": "S -> aB, aB -> aaB | ab",
+  "says": ["Start with one a and the variable B.", "B needs an a before it. The rule adds one more a.", "B turns into b and the string is finished."],
+  "tries": ["aaab", "aabb"]
+}

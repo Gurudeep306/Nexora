@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "registers/bars",
+  "title": "From the write to the last read",
+  "hint": "r and i arrive from outside, so their bars start at 0.",
+  "data": {
+    "programs": [
+      {
+        "name": "Three lines",
+        "lines": [
+          "t = r * 60",
+          "p = i + t",
+          "return p"
+        ]
+      }
+    ]
+  }
+}

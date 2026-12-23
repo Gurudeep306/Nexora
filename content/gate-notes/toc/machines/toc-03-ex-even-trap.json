@@ -1,0 +1,85 @@
+{
+ "kind": "inside",
+ "title": "A bad pair in each direction",
+ "hint": "The first bad pair comes after one symbol.",
+ "machines": [
+  {
+   "name": "Even a’s",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "e",
+    "accept": [
+     "e"
+    ],
+    "states": [
+     {
+      "id": "e",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "o",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "e": {
+      "a": "o",
+      "b": "e"
+     },
+     "o": {
+      "a": "e",
+      "b": "o"
+     }
+    }
+   }
+  },
+  {
+   "name": "Even length",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "0",
+    "accept": [
+     "0"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1",
+      "b": "1"
+     },
+     "1": {
+      "a": "0",
+      "b": "0"
+     }
+    }
+   }
+  }
+ ]
+}

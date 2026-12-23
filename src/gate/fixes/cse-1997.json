@@ -100,6 +100,14 @@
       "after": "The expression $(a*b)*c$ op ….. where 'op' is one of '+', '\\*' and '↑' (exponentiation) can be evaluated on a CPU with a single register without storing the value of $(a*b)$ if",
       "reason": "The quoted operator '*' started an italic run that swallowed the maths after it; it is now escaped.",
       "source": "rendering audit (scripts/gate/audit-render.mjs)"
+    },
+    {
+      "id": "cse-1997-a-44",
+      "field": "reviewNote",
+      "before": "Option A is printed as 0*(1'0)*, read as $0^*(1^*0)^*$.",
+      "after": "Option A is printed as 0\\*(1'0)\\*, read as $0^*(1^*0)^*$.",
+      "reason": "Plain asterisks were read as italics; escaped so the printed text shows as printed.",
+      "source": "display only"
     }
   ]
 }

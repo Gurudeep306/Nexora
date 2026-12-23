@@ -1,0 +1,1292 @@
+{
+"coa.addrsplit": {
+"asks": "Tag/index/offset bits, or cache size from them",
+"p": 0.579,
+"n": 7,
+"last": 2026
+},
+"la.eigen": {
+"asks": "Eigenvalues, eigenvectors, powers, trace and determinant",
+"p": 0.567,
+"n": 6,
+"last": 2026
+},
+"os.schedcalc": {
+"asks": "Average waiting/turnaround time under a policy",
+"p": 0.541,
+"n": 6,
+"last": 2026
+},
+"pds.cloop": {
+"asks": "Trace a loop with integer division, shifts or operators",
+"p": 0.506,
+"n": 6,
+"last": 2025
+},
+"toc.cflclass": {
+"asks": "Which languages are CFL / DCFL / not CFL",
+"p": 0.493,
+"n": 5,
+"last": 2026
+},
+"dm.count": {
+"asks": "Counting: distributions, onto functions, inclusion-exclusion, strings",
+"p": 0.489,
+"n": 6,
+"last": 2026
+},
+"dl.ieee": {
+"asks": "IEEE 754 single precision: decode, compare, add, multiply",
+"p": 0.486,
+"n": 8,
+"last": 2026
+},
+"toc.closure": {
+"asks": "Closure properties across language classes",
+"p": 0.481,
+"n": 6,
+"last": 2026
+},
+"prob.bayes": {
+"asks": "Conditional probability, Bayes, total probability, urns",
+"p": 0.458,
+"n": 6,
+"last": 2026
+},
+"toc.decid": {
+"asks": "Decidable, recursive or RE; reductions, Rice",
+"p": 0.448,
+"n": 4,
+"last": 2026
+},
+"algo.mstprop": {
+"asks": "Which statements about every MST are true (cut, cycle, weight change)",
+"p": 0.437,
+"n": 6,
+"last": 2026
+},
+"algo.rec": {
+"asks": "Solve a recurrence (master theorem, substitution, unequal split)",
+"p": 0.436,
+"n": 6,
+"last": 2026
+},
+"dl.identity": {
+"asks": "Boolean and XOR identities",
+"p": 0.435,
+"n": 4,
+"last": 2026
+},
+"dl.kmap": {
+"asks": "Minimise with a K-map; prime implicants",
+"p": 0.434,
+"n": 5,
+"last": 2026
+},
+"pds.recval": {
+"asks": "Value returned by a recursive function, or call count",
+"p": 0.418,
+"n": 4,
+"last": 2026
+},
+"db.serial": {
+"asks": "Conflict serialisability and equivalent schedules",
+"p": 0.407,
+"n": 5,
+"last": 2026
+},
+"pds.heapidx": {
+"asks": "Heap shape: leaf indices, depth, height, where max/min sits",
+"p": 0.401,
+"n": 5,
+"last": 2026
+},
+"la.system": {
+"asks": "Rank, null space and number of solutions",
+"p": 0.393,
+"n": 5,
+"last": 2026
+},
+"la.det": {
+"asks": "Determinants and matrix identities",
+"p": 0.389,
+"n": 5,
+"last": 2026
+},
+"toc.cfglang": {
+"asks": "Language or counts of a given grammar",
+"p": 0.386,
+"n": 5,
+"last": 2026
+},
+"calc.integral": {
+"asks": "Definite integral, symmetry, by parts",
+"p": 0.379,
+"n": 4,
+"last": 2026
+},
+"cd.ll1": {
+"asks": "FIRST, FOLLOW and LL(1) table entries",
+"p": 0.375,
+"n": 5,
+"last": 2026
+},
+"cn.frag": {
+"asks": "IP fragmentation: count, offset, last fragment",
+"p": 0.371,
+"n": 5,
+"last": 2025
+},
+"algo.bfsdfsprop": {
+"asks": "What must hold for BFS/DFS trees and edge types",
+"p": 0.366,
+"n": 5,
+"last": 2026
+},
+"pds.cptr": {
+"asks": "C arrays and pointer arithmetic output",
+"p": 0.366,
+"n": 4,
+"last": 2025
+},
+"dm.colour": {
+"asks": "Graph colouring and bipartite facts",
+"p": 0.364,
+"n": 5,
+"last": 2026
+},
+"dm.prop": {
+"asks": "Propositional equivalence, tautology, inference",
+"p": 0.359,
+"n": 3,
+"last": 2024
+},
+"prob.expect": {
+"asks": "Expectation, variance, covariance",
+"p": 0.357,
+"n": 5,
+"last": 2026
+},
+"cd.lrconf": {
+"asks": "LR conflicts and SLR/LALR/CLR power",
+"p": 0.353,
+"n": 4,
+"last": 2026
+},
+"db.nf": {
+"asks": "Highest normal form; facts on 3NF/BCNF",
+"p": 0.353,
+"n": 4,
+"last": 2026
+},
+"db.er": {
+"asks": "ER model, weak entities, tables needed, schema levels",
+"p": 0.35,
+"n": 4,
+"last": 2026
+},
+"db.fd": {
+"asks": "Which dependencies follow (Armstrong, minimal cover)",
+"p": 0.35,
+"n": 5,
+"last": 2026
+},
+"cn.cidr": {
+"asks": "Subnets and CIDR blocks: range, hosts, valid allocation",
+"p": 0.349,
+"n": 4,
+"last": 2026
+},
+"db.sqlout": {
+"asks": "Rows or value an SQL query returns",
+"p": 0.349,
+"n": 3,
+"last": 2025
+},
+"toc.dfaread": {
+"asks": "Read or match a DFA/NFA drawing",
+"p": 0.348,
+"n": 4,
+"last": 2026
+},
+"prob.dist": {
+"asks": "Named distributions and densities",
+"p": 0.343,
+"n": 4,
+"last": 2026
+},
+"dl.canon": {
+"asks": "Minterms, maxterms, majority, complement, self-dual",
+"p": 0.341,
+"n": 4,
+"last": 2025
+},
+"os.ptsize": {
+"asks": "Page-table size, levels, entry bits",
+"p": 0.341,
+"n": 5,
+"last": 2025
+},
+"os.pstate": {
+"asks": "Process states, mode switch, context switch, system calls",
+"p": 0.34,
+"n": 5,
+"last": 2025
+},
+"os.sema": {
+"asks": "Semaphore program: possible outputs, deadlock, right placement",
+"p": 0.339,
+"n": 4,
+"last": 2026
+},
+"os.pagerepl": {
+"asks": "Count page faults or identify the policy",
+"p": 0.338,
+"n": 4,
+"last": 2025
+},
+"pds.bstfacts": {
+"asks": "BST/AVL height and operation cost",
+"p": 0.338,
+"n": 4,
+"last": 2025
+},
+"toc.regex": {
+"asks": "Regular expression for a language or automaton",
+"p": 0.335,
+"n": 4,
+"last": 2024
+},
+"coa.amat": {
+"asks": "Average memory access time, one or two levels",
+"p": 0.327,
+"n": 3,
+"last": 2025
+},
+"cd.phases": {
+"asks": "Match compiler phases to their job or the error they catch",
+"p": 0.326,
+"n": 4,
+"last": 2024
+},
+"coa.intr": {
+"asks": "Interrupt sequence, vectored/non-vectored, I/O modes",
+"p": 0.326,
+"n": 4,
+"last": 2026
+},
+"prob.countprob": {
+"asks": "Probability by counting",
+"p": 0.325,
+"n": 2,
+"last": 2025
+},
+"toc.dfacount": {
+"asks": "Fewest states in a DFA for a language",
+"p": 0.325,
+"n": 2,
+"last": 2025
+},
+"dl.mux": {
+"asks": "Multiplexer (and decoder) circuit function",
+"p": 0.322,
+"n": 4,
+"last": 2026
+},
+"algo.probe": {
+"asks": "Insert keys into a hash table (probing, chaining, double hashing)",
+"p": 0.32,
+"n": 4,
+"last": 2026
+},
+"cn.tcpcong": {
+"asks": "TCP slow start and AIMD: window or time after n RTTs",
+"p": 0.318,
+"n": 3,
+"last": 2026
+},
+"cn.http": {
+"asks": "Browser fetches a page: order of DNS/TCP/HTTP, connections, RTTs",
+"p": 0.317,
+"n": 4,
+"last": 2026
+},
+"pds.cparam": {
+"asks": "Parameter passing: by value or by pointer",
+"p": 0.315,
+"n": 2,
+"last": 2026
+},
+"pds.sqtrace": {
+"asks": "Stack and queue sequence: final state or possible output",
+"p": 0.308,
+"n": 5,
+"last": 2026
+},
+"cn.iphdr": {
+"asks": "Which IPv4 header fields a router or NAT changes",
+"p": 0.307,
+"n": 3,
+"last": 2025
+},
+"pds.cscope": {
+"asks": "Static, scope and shadowing",
+"p": 0.307,
+"n": 3,
+"last": 2026
+},
+"os.dlfacts": {
+"asks": "Deadlock conditions, prevention, allocation graph",
+"p": 0.306,
+"n": 4,
+"last": 2026
+},
+"dl.overflow": {
+"asks": "Overflow in two's complement or sign-magnitude",
+"p": 0.305,
+"n": 4,
+"last": 2026
+},
+"cd.sddattr": {
+"asks": "S-attributed or L-attributed; fill or judge semantic rules",
+"p": 0.303,
+"n": 4,
+"last": 2026
+},
+"toc.regornot": {
+"asks": "Is the language regular",
+"p": 0.303,
+"n": 4,
+"last": 2025
+},
+"calc.contdiff": {
+"asks": "Continuity and differentiability of a piecewise function",
+"p": 0.301,
+"n": 4,
+"last": 2026
+},
+"cn.tcpconn": {
+"asks": "TCP handshake, flags, sequence and state facts",
+"p": 0.301,
+"n": 4,
+"last": 2026
+},
+"coa.opcode": {
+"asks": "Instruction format: opcode, register and immediate bits",
+"p": 0.3,
+"n": 3,
+"last": 2026
+},
+"dm.graphcount": {
+"asks": "Count spanning trees, cycles, matchings; adjacency-matrix powers",
+"p": 0.296,
+"n": 4,
+"last": 2026
+},
+"dm.algstruct": {
+"asks": "Is it a group/monoid; operation properties",
+"p": 0.292,
+"n": 4,
+"last": 2025
+},
+"pds.heapops": {
+"asks": "Heap operations: insert, delete, build, meld",
+"p": 0.289,
+"n": 3,
+"last": 2025
+},
+"os.pagefacts": {
+"asks": "Paging, MMU, TLB events and address translation",
+"p": 0.288,
+"n": 5,
+"last": 2026
+},
+"dl.seqtrace": {
+"asks": "State sequence of a flip-flop circuit",
+"p": 0.287,
+"n": 3,
+"last": 2025
+},
+"coa.pipespeed": {
+"asks": "Pipeline speed-up with stalls (branches, loads)",
+"p": 0.286,
+"n": 3,
+"last": 2026
+},
+"coa.pipetime": {
+"asks": "Pipeline time or clock from stage delays",
+"p": 0.286,
+"n": 3,
+"last": 2025
+},
+"dl.base": {
+"asks": "Number-base conversion and unknown bases",
+"p": 0.286,
+"n": 4,
+"last": 2024
+},
+"dm.folvalid": {
+"asks": "Valid, implied or equivalent quantified formulas",
+"p": 0.281,
+"n": 2,
+"last": 2025
+},
+"dm.function": {
+"asks": "Onto, one-to-one, composition, number of functions",
+"p": 0.279,
+"n": 4,
+"last": 2025
+},
+"dm.foltrans": {
+"asks": "Translate English to first-order logic",
+"p": 0.277,
+"n": 2,
+"last": 2026
+},
+"coa.disk": {
+"asks": "Disk access time and disk geometry",
+"p": 0.275,
+"n": 3,
+"last": 2026
+},
+"cd.ambig": {
+"asks": "Ambiguity and left recursion of a grammar",
+"p": 0.267,
+"n": 3,
+"last": 2026
+},
+"cn.window": {
+"asks": "Window size and sequence bits for full link use",
+"p": 0.267,
+"n": 3,
+"last": 2026
+},
+"cn.delay": {
+"asks": "Transmission + propagation delay, store and forward, bottleneck",
+"p": 0.264,
+"n": 3,
+"last": 2026
+},
+"db.sqlmean": {
+"asks": "What an SQL query means / which query is right",
+"p": 0.264,
+"n": 2,
+"last": 2025
+},
+"cd.live": {
+"asks": "Live-variable sets on a flow graph",
+"p": 0.261,
+"n": 4,
+"last": 2026
+},
+"os.fsalloc": {
+"asks": "File allocation, free-space and directory costs",
+"p": 0.26,
+"n": 4,
+"last": 2026
+},
+"pds.bstins": {
+"asks": "Insert into a BST: depth, order, count",
+"p": 0.256,
+"n": 3,
+"last": 2026
+},
+"dm.degree": {
+"asks": "Degrees, edges, components: extreme values",
+"p": 0.254,
+"n": 1,
+"last": 2022
+},
+"toc.nfabound": {
+"asks": "NFA to DFA state bounds; complement",
+"p": 0.254,
+"n": 3,
+"last": 2026
+},
+"dm.relation": {
+"asks": "Properties of a relation; count relations",
+"p": 0.249,
+"n": 2,
+"last": 2026
+},
+"pds.treecount": {
+"asks": "Nodes, leaves and height of a binary tree",
+"p": 0.248,
+"n": 2,
+"last": 2026
+},
+"cd.lexer": {
+"asks": "Tokens a lexer produces for a string",
+"p": 0.242,
+"n": 3,
+"last": 2026
+},
+"coa.addrmode": {
+"asks": "Addressing modes and what an ISA defines",
+"p": 0.242,
+"n": 2,
+"last": 2026
+},
+"db.keys": {
+"asks": "Count candidate keys or superkeys",
+"p": 0.241,
+"n": 2,
+"last": 2026
+},
+"coa.hazard": {
+"asks": "Name the hazard or dependence; what forwarding fixes",
+"p": 0.24,
+"n": 3,
+"last": 2026
+},
+"calc.limit": {
+"asks": "Evaluate a limit",
+"p": 0.237,
+"n": 2,
+"last": 2022
+},
+"cd.threeac": {
+"asks": "Three-address code, triples, array addressing, backpatching",
+"p": 0.237,
+"n": 3,
+"last": 2025
+},
+"db.rameaning": {
+"asks": "What a relational algebra query means / equivalent query",
+"p": 0.237,
+"n": 3,
+"last": 2024
+},
+"algo.bfsdfsrun": {
+"asks": "Run BFS/DFS and count (depth, reach, components, diameter)",
+"p": 0.236,
+"n": 3,
+"last": 2025
+},
+"dm.recur": {
+"asks": "Counting recurrences and closed forms",
+"p": 0.235,
+"n": 3,
+"last": 2024
+},
+"os.schedfacts": {
+"asks": "Scheduling facts: starvation, preemption, optimality",
+"p": 0.234,
+"n": 3,
+"last": 2026
+},
+"pds.llcode": {
+"asks": "Linked-list code: fill the blank or say what it does",
+"p": 0.234,
+"n": 3,
+"last": 2026
+},
+"cn.lpm": {
+"asks": "Longest-prefix match on a forwarding table",
+"p": 0.232,
+"n": 3,
+"last": 2025
+},
+"cn.stopwait": {
+"asks": "Stop-and-wait utilisation or throughput",
+"p": 0.226,
+"n": 2,
+"last": 2025
+},
+"dl.fsm": {
+"asks": "Flip-flop inputs from a state table; state minimisation",
+"p": 0.225,
+"n": 3,
+"last": 2026
+},
+"db.raeval": {
+"asks": "Evaluate relational algebra or estimate its size",
+"p": 0.224,
+"n": 2,
+"last": 2024
+},
+"os.race": {
+"asks": "Values a shared variable can end with",
+"p": 0.224,
+"n": 3,
+"last": 2024
+},
+"algo.bestalg": {
+"asks": "Worst-case time of the fastest algorithm for a described task",
+"p": 0.222,
+"n": 2,
+"last": 2026
+},
+"algo.mstweight": {
+"asks": "Weight of an MST, or an edge weight that keeps an edge in it",
+"p": 0.221,
+"n": 1,
+"last": 2025
+},
+"os.threads": {
+"asks": "What threads share or need saved",
+"p": 0.215,
+"n": 2,
+"last": 2024
+},
+"pds.llcost": {
+"asks": "Linked-list operation cost",
+"p": 0.211,
+"n": 2,
+"last": 2023
+},
+"coa.pipecycles": {
+"asks": "Cycles for a given instruction sequence (forwarding, long EX)",
+"p": 0.21,
+"n": 2,
+"last": 2026
+},
+"pds.creason": {
+"asks": "Missing condition, loop invariant, what the code computes",
+"p": 0.21,
+"n": 1,
+"last": 2024
+},
+"dm.graphmisc": {
+"asks": "Isomorphism, covers, bridges, diameter",
+"p": 0.209,
+"n": 2,
+"last": 2026
+},
+"pds.treetrav": {
+"asks": "Tree traversals",
+"p": 0.209,
+"n": 2,
+"last": 2026
+},
+"dm.order": {
+"asks": "Subgroup sizes, element orders, inverses",
+"p": 0.208,
+"n": 2,
+"last": 2024
+},
+"coa.dma": {
+"asks": "DMA cycle stealing: rate, share of cycles, count of transfers",
+"p": 0.207,
+"n": 3,
+"last": 2024
+},
+"db.idxtype": {
+"asks": "Dense/sparse, clustered, hash or ordered index; file organisation",
+"p": 0.206,
+"n": 2,
+"last": 2026
+},
+"db.trc": {
+"asks": "Tuple relational calculus",
+"p": 0.206,
+"n": 2,
+"last": 2026
+},
+"cd.sddeval": {
+"asks": "Compute the value an SDD/SDT gives for a string",
+"p": 0.205,
+"n": 3,
+"last": 2024
+},
+"cn.routefacts": {
+"asks": "RIP/OSPF, link state against distance vector",
+"p": 0.205,
+"n": 2,
+"last": 2025
+},
+"cd.lritems": {
+"asks": "Count items in an LR(0) closure/GOTO",
+"p": 0.204,
+"n": 3,
+"last": 2024
+},
+"os.fork": {
+"asks": "Count processes or prints with fork()",
+"p": 0.204,
+"n": 2,
+"last": 2026
+},
+"calc.extrema": {
+"asks": "Increasing, maxima, minima",
+"p": 0.203,
+"n": 2,
+"last": 2026
+},
+"cn.seqwrap": {
+"asks": "Sequence-number wraparound time or bits needed",
+"p": 0.203,
+"n": 2,
+"last": 2023
+},
+"toc.strcount": {
+"asks": "Count or measure strings in/out of a language",
+"p": 0.202,
+"n": 3,
+"last": 2024
+},
+"algo.dprec": {
+"asks": "Run or reason about a given DP recurrence/table",
+"p": 0.201,
+"n": 3,
+"last": 2026
+},
+"coa.cachesim": {
+"asks": "Run an access sequence: hits, misses, conflicts",
+"p": 0.201,
+"n": 2,
+"last": 2026
+},
+"coa.memchip": {
+"asks": "Memory chips, decoder, address range, refresh",
+"p": 0.201,
+"n": 1,
+"last": 2023
+},
+"os.dlmin": {
+"asks": "Fewest resources for freedom from deadlock",
+"p": 0.201,
+"n": 1,
+"last": 2026
+},
+"pds.bsttrav": {
+"asks": "BST from its traversal; give another traversal",
+"p": 0.2,
+"n": 1,
+"last": 2026
+},
+"dl.twos": {
+"asks": "Two's complement values and sign extension",
+"p": 0.199,
+"n": 1,
+"last": 2025
+},
+"cd.blocks": {
+"asks": "Count basic blocks and flow-graph edges",
+"p": 0.198,
+"n": 2,
+"last": 2025
+},
+"dm.poset": {
+"asks": "Partial orders, lattices, linear extensions",
+"p": 0.198,
+"n": 2,
+"last": 2025
+},
+"db.recov": {
+"asks": "Recoverable, cascadeless, strict; rollbacks",
+"p": 0.197,
+"n": 2,
+"last": 2025
+},
+"dl.gatecirc": {
+"asks": "Output of a gate circuit; hazards; completeness",
+"p": 0.197,
+"n": 2,
+"last": 2025
+},
+"db.acid": {
+"asks": "ACID property named or violated",
+"p": 0.196,
+"n": 2,
+"last": 2025
+},
+"algo.growth": {
+"asks": "Order functions by growth rate / find the crossover",
+"p": 0.194,
+"n": 2,
+"last": 2026
+},
+"coa.cachepol": {
+"asks": "Write-back/write-through, associativity and block-size facts",
+"p": 0.193,
+"n": 3,
+"last": 2024
+},
+"dl.ffcount": {
+"asks": "Counters: flip-flops needed, ripple frequency, Johnson/ring",
+"p": 0.191,
+"n": 1,
+"last": 2025
+},
+"cd.runtime": {
+"asks": "Activation records, activation tree, scoping, allocation",
+"p": 0.19,
+"n": 2,
+"last": 2023
+},
+"algo.hashprob": {
+"asks": "Expected load, collision probability, choice of hash function",
+"p": 0.188,
+"n": 2,
+"last": 2023
+},
+"pds.recout": {
+"asks": "Output order or infinite recursion",
+"p": 0.187,
+"n": 1,
+"last": 2024
+},
+"coa.asmtrace": {
+"asks": "Trace an assembly fragment or endianness",
+"p": 0.186,
+"n": 3,
+"last": 2023
+},
+"algo.bsearch": {
+"asks": "Binary search variants: probes, bitonic arrays, bounds",
+"p": 0.183,
+"n": 2,
+"last": 2025
+},
+"cn.crc": {
+"asks": "CRC remainder and detection",
+"p": 0.183,
+"n": 2,
+"last": 2026
+},
+"db.ccproto": {
+"asks": "2PL, timestamp ordering, deadlock prevention",
+"p": 0.183,
+"n": 1,
+"last": 2024
+},
+"algo.sortfacts": {
+"asks": "Compare sorting algorithms (time, swaps, best input)",
+"p": 0.182,
+"n": 1,
+"last": 2021
+},
+"algo.mstcount": {
+"asks": "Number of distinct MSTs",
+"p": 0.18,
+"n": 2,
+"last": 2024
+},
+"cn.csmacd": {
+"asks": "CSMA/CD minimum frame, cable length",
+"p": 0.18,
+"n": 1,
+"last": 2024
+},
+"pds.sqimpl": {
+"asks": "Implement a queue or an augmented stack",
+"p": 0.18,
+"n": 1,
+"last": 2025
+},
+"algo.minmax": {
+"asks": "Fewest comparisons for min, max or a middle element",
+"p": 0.179,
+"n": 2,
+"last": 2025
+},
+"algo.seqdp": {
+"asks": "DP on sequences: LCS, LIS, maximum subarray",
+"p": 0.178,
+"n": 1,
+"last": 2024
+},
+"algo.spprop": {
+"asks": "Shortest-path weights: compute, or what stays true",
+"p": 0.178,
+"n": 1,
+"last": 2026
+},
+"cn.layers": {
+"asks": "Match layers with functions, fields or visits",
+"p": 0.178,
+"n": 1,
+"last": 2025
+},
+"cd.prec": {
+"asks": "Evaluate with given precedence and associativity",
+"p": 0.176,
+"n": 1,
+"last": 2024
+},
+"coa.perf": {
+"asks": "CPI, Amdahl and execution-time ratios",
+"p": 0.176,
+"n": 2,
+"last": 2025
+},
+"db.bpinsert": {
+"asks": "Insert into a B+ tree: splits and keys",
+"p": 0.175,
+"n": 2,
+"last": 2025
+},
+"algo.inversion": {
+"asks": "Trace a sort: swaps, inversions, merges",
+"p": 0.174,
+"n": 2,
+"last": 2026
+},
+"db.decomp": {
+"asks": "Lossless and dependency-preserving decomposition",
+"p": 0.174,
+"n": 2,
+"last": 2025
+},
+"os.disksched": {
+"asks": "Disk scheduling head movement",
+"p": 0.173,
+"n": 0,
+"last": 2020
+},
+"toc.pda": {
+"asks": "Read a PDA",
+"p": 0.172,
+"n": 2,
+"last": 2023
+},
+"db.bpfacts": {
+"asks": "B+ tree properties and range search",
+"p": 0.171,
+"n": 1,
+"last": 2024
+},
+"algo.asyprop": {
+"asks": "True statements about O, Omega, Theta",
+"p": 0.169,
+"n": 2,
+"last": 2023
+},
+"cd.cse": {
+"asks": "Common subexpressions, available expressions, local optimisation",
+"p": 0.169,
+"n": 2,
+"last": 2026
+},
+"la.lu": {
+"asks": "LU decomposition",
+"p": 0.169,
+"n": 2,
+"last": 2025
+},
+"os.contig": {
+"asks": "Contiguous allocation: first/best/worst fit holes",
+"p": 0.167,
+"n": 1,
+"last": 2026
+},
+"os.tlb": {
+"asks": "TLB tag bits and reach",
+"p": 0.164,
+"n": 1,
+"last": 2026
+},
+"dm.genfun": {
+"asks": "Generating functions",
+"p": 0.163,
+"n": 1,
+"last": 2022
+},
+"pds.cmem": {
+"asks": "Heap, stack, storage classes, memory leaks",
+"p": 0.163,
+"n": 1,
+"last": 2026
+},
+"algo.quick": {
+"asks": "Quicksort: pivot choice, comparisons, recurrence, selection",
+"p": 0.16,
+"n": 0,
+"last": 2019
+},
+"pds.treefun": {
+"asks": "What a recursive function on a tree computes",
+"p": 0.16,
+"n": 1,
+"last": 2023
+},
+"coa.datapath": {
+"asks": "Read a datapath or micro-operation sequence",
+"p": 0.158,
+"n": 1,
+"last": 2025
+},
+"algo.loopcount": {
+"asks": "How often does the inner statement run / Theta of nested loops",
+"p": 0.157,
+"n": 1,
+"last": 2023
+},
+"algo.paradigm": {
+"asks": "Match algorithms to paradigms or running times",
+"p": 0.156,
+"n": 0,
+"last": 2017
+},
+"algo.spalg": {
+"asks": "Dijkstra, Bellman-Ford, DAG shortest paths: running time and what they detect",
+"p": 0.155,
+"n": 1,
+"last": 2026
+},
+"dl.decoder": {
+"asks": "Decoders, encoders, ROM and select lines",
+"p": 0.155,
+"n": 1,
+"last": 2022
+},
+"cd.symtab": {
+"asks": "What the symbol table is for",
+"p": 0.154,
+"n": 1,
+"last": 2025
+},
+"cn.dv": {
+"asks": "Distance-vector update, count to infinity",
+"p": 0.153,
+"n": 2,
+"last": 2022
+},
+"prob.indep": {
+"asks": "Independent and exclusive events",
+"p": 0.152,
+"n": 2,
+"last": 2024
+},
+"dm.sets": {
+"asks": "Set identities, power set, countability",
+"p": 0.151,
+"n": 0,
+"last": 2018
+},
+"dm.planar": {
+"asks": "Planar graphs and Euler's formula",
+"p": 0.15,
+"n": 1,
+"last": 2021
+},
+"cn.sockets": {
+"asks": "Socket calls and what a server/client may see",
+"p": 0.149,
+"n": 1,
+"last": 2021
+},
+"os.critsec": {
+"asks": "Judge a critical-section protocol",
+"p": 0.146,
+"n": 0,
+"last": 2016
+},
+"db.integrity": {
+"asks": "Foreign keys and referential actions",
+"p": 0.144,
+"n": 1,
+"last": 2021
+},
+"os.emat": {
+"asks": "Effective access time with TLB or page faults",
+"p": 0.142,
+"n": 0,
+"last": 2020
+},
+"db.bporder": {
+"asks": "B+ tree order, height or block accesses from sizes",
+"p": 0.14,
+"n": 0,
+"last": 2020
+},
+"db.idxblocks": {
+"asks": "Blocks in an index / accesses with a primary index",
+"p": 0.139,
+"n": 2,
+"last": 2023
+},
+"cn.lanmisc": {
+"asks": "Framing, token ring, Wi-Fi, switches",
+"p": 0.138,
+"n": 0,
+"last": 2019
+},
+"algo.huffman": {
+"asks": "Huffman code length / optimal merge",
+"p": 0.133,
+"n": 1,
+"last": 2021
+},
+"la.vec": {
+"asks": "Subspaces and orthogonality",
+"p": 0.133,
+"n": 1,
+"last": 2021
+},
+"algo.topo": {
+"asks": "Topological orders, DAG and SCC facts",
+"p": 0.131,
+"n": 1,
+"last": 2021
+},
+"os.banker": {
+"asks": "Banker's algorithm safe state",
+"p": 0.124,
+"n": 0,
+"last": 2018
+},
+"cd.ssa": {
+"asks": "Static single assignment: variables needed",
+"p": 0.121,
+"n": 0,
+"last": 2017
+},
+"dl.gatemin": {
+"asks": "Fewest NAND/NOR gates",
+"p": 0.12,
+"n": 0,
+"last": 2019
+},
+"cd.regalloc": {
+"asks": "Fewest registers without spilling",
+"p": 0.119,
+"n": 0,
+"last": 2017
+},
+"cn.hamming": {
+"asks": "Hamming code and distance",
+"p": 0.119,
+"n": 1,
+"last": 2021
+},
+"dl.adder": {
+"asks": "Adder delay (ripple, look-ahead)",
+"p": 0.119,
+"n": 0,
+"last": 2016
+},
+"os.inode": {
+"asks": "Largest file with i-node / FAT",
+"p": 0.118,
+"n": 0,
+"last": 2019
+},
+"algo.matchain": {
+"asks": "Matrix-chain multiplication cost",
+"p": 0.117,
+"n": 0,
+"last": 2018
+},
+"dl.booth": {
+"asks": "Booth's algorithm operations",
+"p": 0.117,
+"n": 1,
+"last": 2025
+},
+"calc.poly": {
+"asks": "Polynomials and composition",
+"p": 0.115,
+"n": 0,
+"last": 2016
+},
+"cn.aloha": {
+"asks": "ALOHA / slotted access probability",
+"p": 0.115,
+"n": 1,
+"last": 2021
+},
+"db.log": {
+"asks": "Log-based recovery",
+"p": 0.115,
+"n": 1,
+"last": 2021
+},
+"calc.mvt": {
+"asks": "Mean value and intermediate value theorems",
+"p": 0.113,
+"n": 1,
+"last": 2021
+},
+"cd.dag": {
+"asks": "Nodes and edges in the DAG of a basic block",
+"p": 0.113,
+"n": 1,
+"last": 2021
+},
+"os.belady": {
+"asks": "Belady's anomaly",
+"p": 0.113,
+"n": 0,
+"last": 2017
+},
+"dl.fixed": {
+"asks": "Fixed-point range",
+"p": 0.11,
+"n": 0,
+"last": 2018
+},
+"dm.modexp": {
+"asks": "Modular exponentiation",
+"p": 0.11,
+"n": 0,
+"last": 2019
+},
+"cd.reduce": {
+"asks": "Number of reductions by a bottom-up parser",
+"p": 0.108,
+"n": 0,
+"last": 2020
+},
+"coa.membw": {
+"asks": "Memory bandwidth and interleaving",
+"p": 0.107,
+"n": 0,
+"last": 2019
+},
+"toc.countable": {
+"asks": "Countable or uncountable sets of languages",
+"p": 0.107,
+"n": 0,
+"last": 2019
+},
+"algo.arith": {
+"asks": "Fewest arithmetic operations / trace of a small numeric routine",
+"p": 0.097,
+"n": 0,
+"last": 2015
+},
+"algo.knap": {
+"asks": "Greedy against optimal knapsack",
+"p": 0.09,
+"n": 0,
+"last": 2018
+},
+"toc.models": {
+"asks": "Power of machine models",
+"p": 0.085,
+"n": 0,
+"last": 2011
+},
+"coa.vipt": {
+"asks": "Page size / colours with a physically tagged cache",
+"p": 0.08,
+"n": 0,
+"last": 2013
+},
+"algo.np": {
+"asks": "P, NP, NP-complete (not in the syllabus)",
+"p": 0.0,
+"n": 0,
+"last": 2015
+},
+"cn.appproto": {
+"asks": "Email and other application protocols, DHCP, transport used",
+"p": 0.0,
+"n": 1,
+"last": 2026
+},
+"cn.arp": {
+"asks": "MAC and IP addresses on the path, ARP",
+"p": 0.0,
+"n": 3,
+"last": 2025
+},
+"cn.crypto": {
+"asks": "Cryptography and firewalls (not in the syllabus)",
+"p": 0.0,
+"n": 0,
+"last": 2019
+}
+}

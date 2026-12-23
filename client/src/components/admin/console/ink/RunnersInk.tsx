@@ -15,6 +15,7 @@
   Every call is the existing API (/api/admin/runners*, /api/admin/compilers*);
   the words come from ./runners.ts (tested). No native prompt or confirm.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useState } from 'react'
 import { Check, ChevronDown, ChevronRight, Copy, Ellipsis, ExternalLink, Plus } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
@@ -284,7 +285,7 @@ export function RunnersInk() {
     }
   }
 
-  if (loading && !data) return <p className="rni-quiet">Loading code runners…</p>
+  if (loading && !data) return <PageLoading label="Loading code runners" />
   if (error || !data)
     return (
       <div className="rni-failed" role="alert">

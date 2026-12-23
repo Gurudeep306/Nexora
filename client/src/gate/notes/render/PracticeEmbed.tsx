@@ -7,26 +7,12 @@
 import { useState } from 'react'
 import { AnswerField, CheckButton, Masthead, OptionList, OptionRow, QuestionActions, QuestionCard, QuestionHint, QuestionText, SolutionBlock, SolutionSteps, TextAction, Verdict, type OptionState } from '@/components/question/Question'
 import type { PracticeQuestion } from '../types'
-import { Nodes, useNotesContext } from './NotesContent'
+import { Inlines, Nodes, useNotesContext } from './NotesContent'
 import { markChecked } from '../progress'
+import { useTest } from './testContext'
+import { hasPick as isPick, isCorrect, type Pick } from './testRules'
 // The question kit's Ink rules, shared with GATE's questions (scoped by data-check-q here).
 import '@/gate/ink/gate-question-ink.css'
-
-type Pick = string | string[] | null
-
-function isCorrect(q: PracticeQuestion, pick: Pick): boolean {
-  if (pick === null || pick === '' || (Array.isArray(pick) && !pick.length)) return false
-  if (q.type === 'MCQ') return pick === q.answer
-  if (q.type === 'MSQ') {
-    const want = [...(q.answer as string[])].sort().join()
-    return Array.isArray(pick) && [...pick].sort().join() === want
-  }
-  const v = Number(pick)
-  if (!Number.isFinite(v)) return false
-  const [lo, hi] = Array.isArray(q.answer) ? (q.answer as [number, number]) : [q.answer as number, q.answer as number]
-  const tol = 1e-9 * Math.max(1, Math.abs(hi))
-  return v >= lo - tol && v <= hi + tol
-}
 
 function matchWrong(q: PracticeQuestion, pick: Pick) {
   return q.common_wrong.find((w) => {
@@ -41,22 +27,31 @@ const fmtAnswer = (q: PracticeQuestion) =>
   Array.isArray(q.answer) ? (q.type === 'NAT' ? `${q.answer[0]} to ${q.answer[1]}` : q.answer.join(', ')) : String(q.answer)
 
 export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
-  const [pick, setPick] = useState<Pick>(q.type === 'MSQ' ? [] : null)
-  const [checked, setChecked] = useState(false)
+  // In a timed test (TimedTest.tsx) the answer is kept as it is chosen and its verdict waits for the end.
+  const test = useTest()
+  const running = test?.phase === 'running'
+  const kept = test?.answers[q.id]
+  const [pick, setPick] = useState<Pick>(kept ?? (q.type === 'MSQ' ? [] : null))
+  const [checked, setChecked] = useState(test?.phase === 'done' && isPick(kept))
   const [showSolution, setShowSolution] = useState(false)
   const correct = checked && isCorrect(q, pick)
   const wrong = checked && !correct ? matchWrong(q, pick) : undefined
-  const hasPick = pick !== null && pick !== '' && !(Array.isArray(pick) && !pick.length)
+  const hasPick = isPick(pick)
   const keys = [q.answer].flat().map(String)
 
+  const take = (p: Pick) => {
+    setPick(p)
+    if (running) test.record(q.id, p)
+  }
   const choose = (l: string) => {
     if (checked) return
-    if (q.type === 'MSQ') setPick((p) => (Array.isArray(p) && p.includes(l) ? p.filter((x) => x !== l) : [...((p as string[]) ?? []), l]))
-    else setPick(l)
+    if (q.type !== 'MSQ') return take(l)
+    const had = Array.isArray(pick) ? pick : []
+    take(had.includes(l) ? had.filter((x) => x !== l) : [...had, l])
   }
   const ctx = useNotesContext()
   const check = () => {
-    if (!hasPick) return
+    if (!hasPick || running) return
     setChecked(true)
     // An answer (right or wrong) counts towards finishing this lesson (docs/courses/PLAN.md §4).
     if (ctx && !ctx.idPrefix && ctx.lessonId && ctx.practice[q.id]) markChecked(ctx.subject.id, ctx.lessonId, q.id)
@@ -65,7 +60,7 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
   }
 
   return (
-    <QuestionCard as="div" className="np" data-check-q="" masthead={<Masthead parts={[<strong key="p">Practice</strong>, q.type, `${q.marks ?? 1} mark${(q.marks ?? 1) === 1 ? '' : 's'}`, 'Check yourself']} />}>
+    <QuestionCard as="div" className="np" data-check-q="" masthead={<Masthead parts={[<strong key="p">Practice</strong>, q.type, `${q.marks ?? 1} mark${(q.marks ?? 1) === 1 ? '' : 's'}`, test ? 'Mixed test' : 'Check yourself']} />}>
       <QuestionText className="np-text">
         <Nodes nodes={q.text} />
       </QuestionText>
@@ -100,7 +95,7 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
             inputMode="decimal"
             value={typeof pick === 'string' ? pick : ''}
             disabled={checked}
-            onChange={(e) => setPick(e.target.value.replace(/[^0-9.eE+-]/g, ''))}
+            onChange={(e) => take(e.target.value.replace(/[^0-9.eE+-]/g, ''))}
             placeholder="0.00"
             state={checked ? (correct ? 'right' : 'wrong') : 'idle'}
           />
@@ -122,6 +117,13 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
         </Verdict>
       )}
 
+      {running && (
+        <QuestionActions>
+          <QuestionHint>{hasPick ? 'Saved. It is marked when you finish the test.' : 'Not answered yet.'}</QuestionHint>
+          {hasPick && <TextAction onClick={() => take(q.type === 'MSQ' ? [] : null)}>Clear</TextAction>}
+        </QuestionActions>
+      )}
+      {!running && (
       <QuestionActions>
         {!checked ? (
           <CheckButton disabled={!hasPick} onClick={check}>
@@ -144,12 +146,13 @@ export function PracticeEmbed({ q }: { q: PracticeQuestion }) {
           </TextAction>
         )}
       </QuestionActions>
+      )}
 
-      {(showSolution || checked) && (
+      {!running && (showSolution || checked) && (
         <SolutionBlock open={showSolution} onToggle={setShowSolution}>
           <p className="m-0">
             <span className="qc-kicker mr-2">Idea</span>
-            {q.concept}
+            {q.idea ? <Inlines nodes={q.idea} /> : q.concept}
           </p>
           <div className="mt-4">
             <SolutionSteps

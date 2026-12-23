@@ -1,0 +1,48 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "As many a’s as b’s, in any order",
+  "hint": "Each round crosses off one a and one b.",
+  "tabs": ["changes", "moves"],
+  "tries": ["abba", "baabab", "aab"],
+  "rounds": true,
+  "machine": {
+    "input": ["a", "b"],
+    "symbols": ["a", "b", "X", "⊔"],
+    "states": [
+      { "id": "find", "means": "look for the first letter that is left" },
+      { "id": "need b", "means": "an a is crossed off, now find a b" },
+      { "id": "need a", "means": "a b is crossed off, now find an a" },
+      { "id": "back", "means": "walk back to the left end" }
+    ],
+    "start": "find",
+    "accept": ["yes"],
+    "reject": ["no"],
+    "rules": {
+      "find": {
+        "X": ["find", "=", "R"],
+        "a": ["need b", "X", "R", "Cross off this a. It needs a b."],
+        "b": ["need a", "X", "R", "Cross off this b. It needs an a."],
+        "⊔": ["yes", "=", "S", "Nothing is left over."]
+      },
+      "need b": {
+        "a": ["need b", "=", "R"],
+        "X": ["need b", "=", "R"],
+        "b": ["back", "X", "L", "Here is its partner."],
+        "⊔": ["no", "=", "S", "This a has no partner."]
+      },
+      "need a": {
+        "b": ["need a", "=", "R"],
+        "X": ["need a", "=", "R"],
+        "a": ["back", "X", "L", "Here is its partner."],
+        "⊔": ["no", "=", "S", "This b has no partner."]
+      },
+      "back": {
+        "a": ["back", "=", "L"],
+        "b": ["back", "=", "L"],
+        "X": ["back", "=", "L"],
+        "⊔": ["find", "=", "R"]
+      }
+    }
+  }
+}

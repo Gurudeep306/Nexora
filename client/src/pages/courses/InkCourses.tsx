@@ -9,6 +9,7 @@
   Premium polish (docs/redesign/polish/research/courses-index.md): Continue
   and Paths are cards, and the subjects are cards in a grid (CourseIndex).
 */
+import { PageLoading } from '@/components/page/Loading'
 import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useApi } from '@/hooks/useApi'
@@ -83,9 +84,9 @@ export default function InkCourses() {
         tree.error && !tree.data ? (
           <ErrorRow message="Couldn't load the courses." onRetry={tree.refetch} />
         ) : !tree.data ? (
-          <p className="cx-empty">Laying out the map…</p>
+          <PageLoading label="Laying out the map" />
         ) : (
-          <Suspense fallback={<p className="cx-empty">Laying out the map…</p>}>
+          <Suspense fallback={<PageLoading label="Laying out the map" />}>
             <div className="cx-map">
               <CourseMap tree={tree.data} progress={progress} />
             </div>
@@ -160,7 +161,13 @@ function IndexView({
                 <Link to={c.to} className="cx-card-link" data-lk-row-link="">
                   {c.title}
                 </Link>
-                <span className="cx-card-facts t-num">{c.fact}</span>
+                {c.place && <span className="cx-card-line">{c.place}</span>}
+                <span className="cx-card-read">
+                  <span className="cx-bar" aria-hidden>
+                    <span style={{ inlineSize: `${Math.round(c.share * 100)}%` }} />
+                  </span>
+                  <span className="cx-card-facts t-num">{c.fact}</span>
+                </span>
                 <span className="cx-card-go" aria-hidden>
                   Continue
                   <Icon icon={ArrowRight} size={16} />

@@ -1,0 +1,13 @@
+{
+  "kind": "grammar",
+  "view": "fill",
+  "title": "Fill the table yourself",
+  "ask": "Choose a cell, then choose every variable that can make the piece under it. Work from the bottom row up.",
+  "clue": "For a longer piece try every cut: one variable for the left part, one for the right.",
+  "rules": [
+    "S → AB | BA",
+    "A → SA | a",
+    "B → BS | b"
+  ],
+  "word": "baab"
+}

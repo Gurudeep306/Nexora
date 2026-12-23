@@ -1,0 +1,23 @@
+{
+  "kind": "compiler",
+  "view": "attributes/names",
+  "title": "The same lines in another order",
+  "data": {
+    "programs": [
+      {
+        "name": "use first",
+        "lines": [
+          "x = 1",
+          "int x"
+        ]
+      },
+      {
+        "name": "declare first",
+        "lines": [
+          "int x",
+          "x = 1"
+        ]
+      }
+    ]
+  }
+}

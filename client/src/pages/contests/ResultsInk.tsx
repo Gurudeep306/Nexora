@@ -13,6 +13,7 @@
   keeps rank, name, solved and penalty, and "Show all problems" adds the grid
   in its own sideways-scrolling box with the first two columns held.
 */
+import { PageLoading } from '@/components/page/Loading'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/page/PageHeader'
@@ -179,7 +180,7 @@ export default function ResultsInk() {
       </div>
     )
   }
-  if (!st.data) return <div className="irs-page" aria-busy="true" aria-label="Loading the results" />
+  if (!st.data) return <PageLoading label="Loading the results" />
 
   const d = st.data
   const c = d.contest

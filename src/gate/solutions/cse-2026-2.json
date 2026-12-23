@@ -384,7 +384,7 @@
         {
           "option": "A",
           "correct": true,
-          "reason": "Gain on A $= 2 \\times (55-50) = +10$; loss on B $= 1 \\times (80-70) = -10$; net $0$."
+          "reason": "Gain on A $= 2 \\times (55-50) = +10$; loss on B $= -1 \\times (80-70) = -10$; net $0$."
         },
         {
           "option": "B",
@@ -1362,7 +1362,7 @@
           "reason": "Accept on $L$ + reject on the complement = halts on every input with the correct answer — the definition of deciding."
         }
       ],
-      "shortcut": "Decider = total + correct. Only (D) pins down the verdict on every string; totality then follows automatically.",
+      "shortcut": "Test every option on one string inside L and one outside. A promises only that M stops, B says nothing outside L, C says nothing inside L. Only D fixes both answers.\n\n- **Works when:** you ask for both strings. “Decides” means a yes inside and a no outside.\n- **Fails when:** the question says “recognises”. Then silence outside L is allowed, and rejecting there is not required.",
       "pitfalls": [
         "Treating \"halts on all inputs\" as the definition of a decider — it must also give the right answer.",
         "Confusing \"decides\" with \"recognises\" (accepts exactly $L$, may loop outside)."
@@ -3333,7 +3333,7 @@
           "reason": "Right-linear: each $a^n$ is produced by the unique chain $S \\to aS$ ($n$ times), $S \\to \\epsilon$."
         }
       ],
-      "shortcut": "A production with the nonterminal on **both** sides of a symbol, or two productions that can build the same string from opposite ends ($S \\to aS \\mid Sa$), is a red flag — try the shortest string first.",
+      "shortcut": "Look for a variable that can come back on both sides. B has `E + E`. C has `aS` and `Sa`, so `a` already has two trees. A and D have one rule for each first symbol. Mark B and C.\n\n- **Works when:** the variable can finish as a string.\n- **Fails when:** it cannot. `S → a | A`, `A → AA` has the sign, but A never finishes, and `a` has one tree.",
       "pitfalls": [
         "Thinking A is ambiguous because it is not regular — ambiguity and regularity are unrelated.",
         "Missing C: the language is just $a^*$, but the grammar (not the language) is what is ambiguous."
@@ -4145,7 +4145,7 @@
         "number": 13,
         "matchesKey": true
       },
-      "shortcut": "$9$ chunks, plus one extra token for every chunk that starts with a digit and contains a letter ($23mm$, $7z$, $14A$, $8H$): $9 + 4 = 13$.",
+      "shortcut": "There are 9 chunks. Four of them start with a digit and contain a letter: `23mm`, `7z`, `14A`, `8H`. $9 + 4 = 13$.\n\n- **Works when:** a number is digits only, and a name may contain digits.\n- **Fails when:** a name is letters only. Then `x1` and `zz5` are cut in two as well.",
       "pitfalls": [
         "Splitting $x1$ or $zz5$ — an $id$ may contain digits after its first letter.",
         "Treating $23mm$ as one token or as an error — longest match gives $number$ then $id$.",
@@ -4714,6 +4714,10 @@
               }
             ]
           }
+        },
+        {
+          "title": "Match the option",
+          "body": "$F = \\overline{B}$, written $B'$ in the options: option (B). Check: $m_4$ ($0100$) has $B = 1$ and is not in the list, as expected."
         }
       ],
       "answer": {
@@ -4907,7 +4911,7 @@
           "reason": "Exactly $I_0, I_2, I_3, I_6, I_9$ have a complete item next to a shift on a terminal."
         }
       ],
-      "shortcut": "Each of $A \\to aA \\mid \\epsilon$ and $C \\to cC \\mid \\epsilon$ gives two conflicting states (the one where the non-terminal is first expected, and the one after shifting its terminal, which re-closes over the $\\epsilon$-item): $2 + 2 = 4$. $B \\to bB \\mid b$ gives one more (after shifting $b$, both $B \\to b\\cdot$ and $B \\to \\cdot b\\ldots$ are present): $4 + 1 = 5$.",
+      "shortcut": "Each of `A → aA | ε` and `C → cC | ε` clashes in two sets: where the variable is first awaited, and after its token. That is 4. In `B → bB | b` one right side begins the other: 1 more, after b. **5**.\n\n- **Works when:** the table is LR(0), and each ε-rule stands beside a rule that starts with a token.\n- **Fails when:** the table is SLR(1). It reduces only on FOLLOW, and this grammar then has no conflict.",
       "pitfalls": [
         "Counting conflicts per ACTION-table cell instead of per state. The options are small numbers, and the standard count is per state: one state = one conflict.",
         "Using FOLLOW sets (that is SLR(1)); in LR(0) a reduce item reduces on every terminal, so FOLLOW does not remove anything.",
@@ -5601,7 +5605,7 @@
           "reason": "$OUT[B1]$ cannot be empty, and $f$ is not live after B2 (only B4 follows, which uses $d$, $e$); $a$ is dead at B3's exit because B1 redefines it."
         }
       ],
-      "shortcut": "Spot-check single variables. After B3 control goes to B1, which reads $b, c$ and then (via B2/B3) $e, f$, but overwrites $a$ first: $OUT[B3] = \\{b, c, e, f\\}$. Only option (A) has that.",
+      "shortcut": "B3 leads only to B1, so look at OUT[B3]. B1 reads b and c, and writes a. Then B2 reads e and B3 reads f. So OUT[B3] = {b, c, e, f}. Only (A) has this set.\n\n- **Works when:** one block has a single successor. Its OUT is one IN, and it separates the options.\n- **Fails when:** you stop after one round. b, c and f come round the loop.",
       "pitfalls": [
         "Thinking $e$ is dead after B3 because B3 defines it — a definition kills liveness *above* it, not below.",
         "Stopping after one pass: the back edge B3 → B1 needs a second pass to carry $b, c$ into $OUT[B3]$.",
@@ -5861,7 +5865,7 @@
           "reason": "$W_1 \\cup W_2$ is all 8 three-bit strings, so the star of the union is every string of length divisible by 3."
         }
       ],
-      "shortcut": "Label every 3-step cycle at the start state: $D_1$ gives $000, 001, 010, 101$ and $D_2$ gives $011, 100, 110, 111$ — complementary halves of $\\{0,1\\}^3$. Disjoint halves ⇒ (C); together all eight ⇒ (D).",
+      "shortcut": "Every way round from the start takes exactly 3 symbols, so list the blocks. $D_1$: 000, 001, 010, 101. $D_2$: 011, 100, 110, 111. No block in common: C is true, A and B are false. Together they are all 8 blocks: D is true.\n\n- **Works when:** all blocks have the **same length**, so a string can be cut into blocks in only one way.\n- **Fails when:** the lengths differ. Blocks {0} and {00} have nothing in common, yet both machines accept `00`.",
       "pitfalls": [
         "Missing that the edge $t \\to s$ is labelled with both symbols, or that $v \\to w$ exists on both $0$ and $1$ — each hides one cycle word.",
         "Arguing about the intersection without the unique-factorisation point: because every block has the same length, a string cannot be cut into blocks in two different ways.",
@@ -6083,7 +6087,7 @@
           "reason": "Push for $a, b$; pop for $c, d$ — one counter. Grammar $S \\to aSd \\mid T \\mid V$, $T \\to aTc \\mid U$, $V \\to bVd \\mid U$, $U \\to bUc \\mid \\epsilon$."
         }
       ],
-      "shortcut": "Draw arcs between the blocks each constraint links. Equalities of sums (A, D) are a single counter — CFL. Arcs that nest (C: $a$–$d$ outside $b$–$c$) — CFL. Arcs that cross (B: $a$–$c$ and $b$–$d$) — not CFL.",
+      "shortcut": "A and D are single equations: yes at sight. Only “and” can hurt, so write B and C as brackets. C is `( [ ] )`, closed properly. B is `( [ ) ]`, crossed. So A, C, D.\n\n- **Works when:** both pairs in the “and” can grow without limit.\n- **Fails when:** one count is limited. With $i = k$ and $j = \\ell \\le 5$ the brackets still cross, but the states remember $j$: context-free.",
       "pitfalls": [
         "Rejecting (A) because $a$ and $c$ both \"add\" and are not adjacent — a signed counter does not care where the $+1$ and $-1$ symbols are.",
         "Treating the question as single-answer: it is multiple-select (three constraints work)."

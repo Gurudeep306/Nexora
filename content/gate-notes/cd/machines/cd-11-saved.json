@@ -1,0 +1,59 @@
+{
+ "kind": "compiler",
+ "view": "blocks/saved",
+ "title": "Count before and after",
+ "hint": "Once, plus the turns.",
+ "data": {
+  "turns": [
+   "100",
+   "10",
+   "1"
+  ],
+  "before": [
+   {
+    "code": "s = 0",
+    "runs": "once"
+   },
+   {
+    "code": "t = x * y",
+    "runs": "turn"
+   },
+   {
+    "code": "s = s + t",
+    "runs": "turn"
+   },
+   {
+    "code": "i = i + 1",
+    "runs": "turn"
+   }
+  ],
+  "after": [
+   {
+    "code": "s = 0",
+    "runs": "once"
+   },
+   {
+    "code": "t = x * y",
+    "runs": "once"
+   },
+   {
+    "code": "s = s + t",
+    "runs": "turn"
+   },
+   {
+    "code": "i = i + 1",
+    "runs": "turn"
+   }
+  ],
+  "count": [
+   {
+    "name": "multiplications",
+    "sign": "*"
+   },
+   {
+    "name": "additions",
+    "sign": "+"
+   }
+  ]
+ }
+}

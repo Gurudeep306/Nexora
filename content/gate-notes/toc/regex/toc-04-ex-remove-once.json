@@ -1,0 +1,49 @@
+{
+  "title": "A straight line of loops",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "Contains an a",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "A",
+            "at": [
+              0.0,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              1.5,
+              0
+            ]
+          }
+        ],
+        "start": "A",
+        "accept": [
+          "B"
+        ],
+        "delta": {
+          "A": {
+            "a": "B",
+            "b": "A"
+          },
+          "B": {
+            "a": "B",
+            "b": "B"
+          }
+        }
+      },
+      "order": [
+        "A",
+        "B"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "matching",
+ "figure": "curve",
+ "title": "Can one jump repeat for ever?",
+ "hint": "Change the condition and the jump. On a curve no jump works.",
+ "set": "square",
+ "step": [
+  1,
+  1
+ ]
+}

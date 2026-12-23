@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/trace",
+  "title": "A reduce-reduce clash that is not new",
+  "data": {
+    "grammars": [
+      {
+        "name": "Same ends",
+        "rules": [
+          "S → aAd | aBd | bAe | bBe",
+          "A → c",
+          "B → c"
+        ]
+      }
+    ]
+  }
+}

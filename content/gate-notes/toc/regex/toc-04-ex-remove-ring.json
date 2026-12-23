@@ -1,0 +1,61 @@
+{
+  "title": "One big star of round trips",
+  "kind": "remove",
+  "cases": [
+    {
+      "name": "a’s divisible by 3",
+      "machine": {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "states": [
+          {
+            "id": "A",
+            "at": [
+              0.4,
+              0
+            ]
+          },
+          {
+            "id": "B",
+            "at": [
+              1.4,
+              1.4
+            ]
+          },
+          {
+            "id": "C",
+            "at": [
+              0,
+              1.8
+            ]
+          }
+        ],
+        "start": "A",
+        "accept": [
+          "A"
+        ],
+        "delta": {
+          "A": {
+            "a": "B",
+            "b": "A"
+          },
+          "B": {
+            "a": "C",
+            "b": "B"
+          },
+          "C": {
+            "a": "A",
+            "b": "C"
+          }
+        }
+      },
+      "order": [
+        "C",
+        "B",
+        "A"
+      ]
+    }
+  ]
+}

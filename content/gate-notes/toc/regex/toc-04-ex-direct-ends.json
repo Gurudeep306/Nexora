@@ -1,0 +1,6 @@
+{
+  "title": "Two answers, no dead state",
+  "kind": "direct",
+  "expr": "(a+b)*b",
+  "more": []
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Compiler Design",
+  "order": 6,
+  "icon": "code",
+  "color": "syntax-function",
+  "description": "From characters to machine code: scanning, parsing, translation, runtime and optimisation. Short lessons, every idea animated, parsers you run on your own grammars, and the GATE questions beside the idea they test.",
+  "status": "published",
+  "pyq_scope": ["cd"]
+}

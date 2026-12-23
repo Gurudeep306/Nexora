@@ -1,0 +1,16 @@
+{
+  "title": "Fixed front, free middle, fixed end",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Grammar",
+      "rules": "S -> aA\nA -> aA | bA | b"
+    }
+  ],
+  "tries": [
+    "aab",
+    "ab",
+    "aba"
+  ],
+  "open": "run"
+}
