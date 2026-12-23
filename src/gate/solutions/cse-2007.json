@@ -446,7 +446,8 @@
       "pitfalls": [
         "Equivalence is undecidable for CFGs, but decidable for FSAs — read which model the option names."
       ],
-      "verification": "Matches the standard table: for CFLs only membership, emptiness and finiteness are decidable; ambiguity, equivalence and universality are not."
+      "verification": "Matches the standard table: for CFLs only membership, emptiness and finiteness are decidable; ambiguity, equivalence and universality are not.",
+      "shortcut": "C and D say FSA, and for finite automata everything is decidable. A is membership, which CYK decides. B is left.\n\n- **Works when:** the letters FSA, NFA, DFA or regular expression stand on every side.\n- **Fails when:** one side changes. “Equivalence problem for CFGs” has the same words as D and is undecidable."
     },
     "cse-2007-cs-7": {
       "approach": "Test each statement against a standard example; every finite language is regular, which settles B immediately.",
@@ -506,6 +507,7 @@
           "reason": "Regular languages are closed only under **finite** union; $\\bigcup_n\\{a^nb^n\\}$ is non-regular."
         }
       ],
+      "shortcut": "Find the option in which “finite” describes the **result**. In B the subset itself is finite, and a finite set is always regular: **B**.\n\n- **Works when:** the set you judge is the finite one.\n- **Fails when:** “finite” describes only the pieces, as in D. $\\{a^nb^n\\}$ is an infinite union of finite sets and is not regular.",
       "pitfalls": [
         "Closure under union is for finitely many sets only."
       ],
@@ -1776,6 +1778,7 @@
           "reason": "Too few states."
         }
       ],
+      "shortcut": "Two different symbols, two remainders: multiply. $3 \\cdot 5 = 15$. The options 9, 10 and 11 are too small to hold every pair.\n\n- **Works when:** the two conditions are about **different** symbols and each must hold by itself.\n- **Fails when:** the question joins the counts. “Number of 0s plus number of 1s divisible by 3” is one remainder: 3 states, not 9.",
       "verification": "The distinguishing suffix argument shows all 15 residue pairs are inequivalent."
     },
     "cse-2007-cs-30": {
@@ -1832,6 +1835,7 @@
           "reason": "It is a DCFL — the 2 marks the midpoint."
         }
       ],
+      "shortcut": "Cover the 2 with your finger. One pair of blocks must be equal, and the 2 says when to start popping. One pair and a signal: a DCFL, so B.\n\n- **Works when:** only **two** blocks must agree.\n- **Fails when:** a third block must agree as well. $0^i21^i20^i$ has two signals and is still not context-free, because the stack is empty after the 1s.",
       "verification": "DPDA traced on $00211$ accepts; $002111$ is rejected (pop on empty stack)."
     },
     "cse-2007-cs-31": {
@@ -1888,6 +1892,7 @@
           "reason": "Reverse of B's language, so also not regular."
         }
       ],
+      "shortcut": "See where $x$ stands. Only in C is it **between** $w$ and $w^R$, where it can swallow all but one letter at each end. **C**. In B and D the pair must match in full, and A has no $x$.\n\n- **Works when:** the second copy is reversed, so that one letter at each end is enough.\n- **Fails when:** it is not reversed. In $\\{wxw\\}$ the $x$ is also in the middle, but the language is not regular.",
       "pitfalls": [
         "Assuming B is regular by taking only $|w|=1$ — that gives a subset, not the whole language; longer $w$ adds strings like $0110\\,1$ that do not start with $00$ or $11$."
       ],
@@ -5130,6 +5135,7 @@
           "reason": "Requires exactly two a's; $a$ and $aaa$ are accepted but not in this set."
         }
       ],
+      "shortcut": "Once the machine accepts, every arrow leads to an accepting state again. So the accepting states act as one, and the machine only waits for the first a: $b^*a(a+b)^*$.\n\n- **Works when:** no arrow leaves the group of accepting states.\n- **Fails when:** one does. If the second a goes back to the start, `aa` is rejected, but $b^*a(a+b)^*$ makes it.",
       "pitfalls": [
         "Reading the q1/q2 a-cycle as a parity counter — both states are accepting, so parity does not matter."
       ],
@@ -5383,7 +5389,8 @@
         "current": [
           "q0"
         ]
-      }
+      },
+      "shortcut": "Drop $q_3$: nothing reaches it. $q_1$ and $q_2$ both accept and lead only to each other, so they are one state. With $q_0$ that makes 2: B.\n\n- **Works when:** no arrow leaves the group of accepting states.\n- **Fails when:** one arrow leaves it. If $q_2$ went to $q_0$ on $a$, the machine would count $a$'s in threes and need 3 states."
     },
     "cse-2007-cs-76": {
       "approach": "Each probability is half of the previous one (with the last two equal), so Huffman repeatedly merges the two smallest and produces a skewed tree: code lengths 1, 2, 3, 4, 5, 5. Only one option is prefix-free with those lengths.",
@@ -5610,7 +5617,8 @@
       "pitfalls": [
         "Trying to derive each option blindly instead of using the count invariant."
       ],
-      "verification": "Explicit leftmost derivation of aabbab given above."
+      "verification": "Explicit leftmost derivation of aabbab given above.",
+      "shortcut": "Name the variables: B is worth one b more, A one a more, S equal counts. So count: only `aabbab` has three of each. Mark C.\n\n- **Works when:** every rule agrees with these names.\n- **Fails when:** a rule is missing. With `S → aB` alone, `ba` has equal counts and is not generated."
     },
     "cse-2007-cs-79": {
       "approach": "Any derivation of aabbab must start $S\\to aB$, $B\\to aBB$; the two $B$'s must then split the remainder bbab into two strings each having one more b than a. Count those splits.",
@@ -5832,7 +5840,8 @@
           ],
           "id": "r"
         }
-      }
+      },
+      "shortcut": "The first a and the next a are forced, so `bbab` must be cut into two B's. Each B has one b more than a's. The first can be `b` or `bba`. Two cuts, two trees. Mark B.\n\n- **Works when:** each piece has one tree of its own.\n- **Fails when:** a piece has several trees. `aaabbabb` has 2 cuts and 3 trees, so multiply inside each cut."
     },
     "cse-2007-cs-80": {
       "approach": "Convert the array's address range into memory block numbers, map each block to line = block mod 32, and find the lines that two different array blocks compete for — those blocks miss again in the second pass.",

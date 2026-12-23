@@ -1,0 +1,21 @@
+{
+  "kind": "grammar",
+  "view": "search",
+  "title": "Search from the top, and cut early",
+  "hint": "A crossed-out line can never become the string, whatever comes later.",
+  "rules": [
+    "S → aSbS | bSaS | ε"
+  ],
+  "keeps": {
+    "equal": [
+      "a",
+      "b"
+    ]
+  },
+  "tries": [
+    "abba",
+    "abb",
+    "baab"
+  ],
+  "max": 6
+}

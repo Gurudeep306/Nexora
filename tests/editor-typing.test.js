@@ -47,3 +47,23 @@ test('a colon that ends a line, or a comparison, does not open the suggestion li
   const editor = fs.readFileSync(path.join(SRC, 'components', 'solve', 'CodeEditor.tsx'), 'utf8');
   assert.match(editor, /CompletionTriggerKind\.TriggerCharacter && !opensMembers\(before\)/);
 });
+
+test('text that comes back late from the page is not written over newer typing', async () => {
+  const { ownEcho } = await load('components/solve/ownEcho.ts');
+  const echo = ownEcho();
+  for (const s of ['p', 'pu', 'pub', 'publ']) echo.sent(s);
+  assert.equal(echo.isOwn('pu'), true, 'a late echo is known');
+  assert.equal(echo.isOwn('publ'), true, 'echoes may be skipped');
+  assert.equal(echo.isOwn('pu'), false, 'an old text that comes again is from outside');
+  assert.equal(echo.isOwn('a template'), false);
+  echo.sent('x');
+  echo.forget();
+  assert.equal(echo.isOwn('x'), false);
+});
+
+test('Enter starts a new line while the list is open; Tab takes a suggestion', () => {
+  const editor = fs.readFileSync(path.join(SRC, 'components', 'solve', 'CodeEditor.tsx'), 'utf8');
+  assert.match(editor, /selectionMode: 'never'/);
+  assert.match(editor, /id: 'nexora\.takeSuggestion'/);
+  assert.doesNotMatch(editor, /\n\s+value=\{value\}\n\s+onChange=\{\(v\)/, 'the editor gets outside text through take(), not as value');
+});

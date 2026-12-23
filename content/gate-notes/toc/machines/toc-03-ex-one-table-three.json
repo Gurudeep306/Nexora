@@ -1,0 +1,86 @@
+{
+ "kind": "product",
+ "title": "Three of four accept",
+ "hint": "Switch between And, Or and But not.",
+ "op": "or",
+ "machines": [
+  {
+   "name": "Even a’s",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "e",
+    "accept": [
+     "e"
+    ],
+    "states": [
+     {
+      "id": "e",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "o",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "e": {
+      "a": "o",
+      "b": "e"
+     },
+     "o": {
+      "a": "e",
+      "b": "o"
+     }
+    }
+   }
+  },
+  {
+   "name": "Ends in b",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "y"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "x",
+      "b": "y"
+     },
+     "y": {
+      "a": "x",
+      "b": "y"
+     }
+    }
+   }
+  }
+ ]
+}

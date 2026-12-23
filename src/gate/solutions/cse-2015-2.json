@@ -2111,6 +2111,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "II and III are opposites, so exactly one of them is true. NP has finitely many certificates to try, so every search ends: III is true and II is false. With I, the bar on a decidable language, the answer is D.\n\n- **Works when:** one statement is the exact negation of another.\n- **Fails when:** NP is replaced by RE. One of the two is still true, but then it is II: halting is RE and not decidable.",
       "pitfalls": [
         "Confusing \"Turing recognizable\" (not closed under complement) with \"Turing decidable\"."
       ],
@@ -3300,6 +3301,7 @@
           "reason": "Both terms start with $10$ or $110$, so the shortest string $11$ is missing."
         }
       ],
+      "shortcut": "Follow the equations on the shortest way to $\\lambda$: $X_0 \\to 1X_1 \\to 11X_2 \\to 11$. A, B and D need at least three symbols. Only C makes `11`.\n\n- **Works when:** the options have different shortest strings.\n- **Fails when:** two options share it. $1(0+1)^*1$ also makes `11`, but it makes `111` too, which the equations cannot.",
       "pitfalls": [
         "Forgetting the $\\lambda$ in $X_2$, which produces the trailing 1 in $X_1$.",
         "Assuming every string contains a 0 — $11 \\in X_0$."
@@ -4279,6 +4281,7 @@
           "reason": "Misses $L_1$, which is regular despite the $w^R$."
         }
       ],
+      "shortcut": "$L_3$ is regular and $L_2$ is not ($m \\ne n$ joins two counts). That leaves A and D, which differ in $L_1$. There $x$ is in the middle, so $w$ shrinks to one letter: regular. **A**.\n\n- **Works when:** $x$ is free, not empty, and stands between $w$ and $w^R$.\n- **Fails when:** $x$ is missing. In $\\{ww^R\\}$ nothing can swallow the inner letters, and the language is not regular.",
       "pitfalls": [
         "Seeing $w^R$ and assuming a palindrome-like non-regular language; the free middle $x$ absorbs everything."
       ],
@@ -4374,6 +4377,7 @@
         "number": 3,
         "matchesKey": true
       },
+      "shortcut": "$(0+1)^*$ in front of a fixed string means “ends with”. That is the length of the string plus 1: $2 + 1 = 3$.\n\n- **Works when:** the star part stands **in front** of one fixed string, over the whole alphabet.\n- **Fails when:** it stands behind. $(10)(0+1)^*$ is “starts with 10”: a dead state is needed too, so 4.",
       "animation": {
         "kind": "automaton",
         "layout": "row",

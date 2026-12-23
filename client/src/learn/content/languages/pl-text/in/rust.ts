@@ -6,8 +6,9 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-text-codes': prog`
-let word = "Cab 7";   // @start,read
-println!("{}", word.as_bytes()[0]);   // @print
+let word = "{=word}";   // @start,read
+println!("{}",   // @print
+  word.as_bytes()[0]);   // @print
 `,
     'pl-text-utf8': prog`
 let s = "aéन🙂";   // @start,char
@@ -20,7 +21,8 @@ println!("{}", s);   // @print
     'pl-text-join': prog`
 let name = "Asha";   // @start
 let score = 92;   // @number
-let line = format!("{}: {}", name, score);   // @convert,join
+let line = format!(   // @convert,join
+  "{}: {}", name, score);   // @convert,join
 println!("{}", line);   // @print
 `,
     'pl-text-change': prog`
@@ -131,7 +133,7 @@ fn main() {
 }
 `,
       out: '18\n',
-      ask: { options: ['6', '4', '18', '1'], answer: 2, why: 'Your language counts bytes here, and each of the 6 characters takes 3 bytes.' },
+      ask: { options: ['6', '4', '18', '1'], answer: 2, miss: ['That is the number of characters. Your language counts bytes here.', 'You see four shapes, but the computer stores more than that.', '', 'It is one word, but the question is its length.'], why: 'Your language counts bytes here, and each of the 6 characters takes 3 bytes.' },
     },
     'count-escape': {
       code: prog`
@@ -170,6 +172,7 @@ fn main() {
     println!("{}", 'A' + 1);
 }
 `,
+      line: 2,
       kind: 'compile',
       shows: 'error[E0369]: cannot add `{integer}` to `char`\n --> main.rs:2:24\n  |\n2 |     println!("{}", \'A\' + 1);\n  |                    --- ^ - {integer}\n  |                    |\n  |                    char',
       match: 'cannot add',
@@ -188,6 +191,7 @@ fn main() {
     println!("{}", s.len());
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '4\n',
       why: 'len() counts bytes, and an emoji takes 4. chars() walks through the characters.',
@@ -202,15 +206,16 @@ fn main() {
     path: {
       code: prog`
 fn main() {
-    println!("{}", "D:\notes");
+    println!("D:\notes");
 }
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'D:\notes\n',
       why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
       fix: prog`
 fn main() {
-    println!("{}", "D:\\notes");
+    println!("D:\\notes");
 }
 `,
       out: 'D:\\notes\n',
@@ -221,6 +226,7 @@ fn main() {
     println!("{}", "Total: ".to_string() + 7);
 }
 `,
+      line: 2,
       kind: 'compile',
       shows: 'error[E0308]: mismatched types\n --> main.rs:2:44\n  |\n2 |     println!("{}", "Total: ".to_string() + 7);\n  |                                            ^ expected `&str`, found integer',
       match: 'mismatched types',
@@ -240,6 +246,7 @@ fn main() {
     println!("{}", s);
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'error[E0277]: the type `str` cannot be indexed by `{integer}`\n --> main.rs:3:7\n  |\n3 |     s[0] = \'b\';\n  |       ^ string indices are ranges of `usize`\n  |\n  = help: the trait `SliceIndex<str>` is not implemented for `{integer}`\n  = note: you can use `.chars().nth()` or `.bytes().nth()`\n          for more information, see chapter 8 in The Book: <https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings>\nhelp: `usize` implements trait `SliceIndex<T>`\n --> /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/slice/index.rs:214:0\n  |\n  = note: `SliceIndex<[T]>`\n --> /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/bstr/traits.rs:197:0\n  |\n  = note: `SliceIndex<ByteStr>`\n  = note: required for `String` to implement `Index<{integer}>`',
       match: 'cannot be indexed',
@@ -258,8 +265,8 @@ fn main() {
     'three-on': {
       before: 'fn main() {',
       lines: [
-        '    let mut code = b\'a\';',
-        '    code = code + {{3|2|4}};',
+        '    let first = b\'a\';',
+        '    let code = first + {{3|2|4}};',
         '    println!("{}", code as char);',
       ],
       after: '}',
@@ -280,44 +287,64 @@ fn main() {
     twice: {
       starter: prog`
 fn main() {
-    let d = '7';
+    // This part reads d.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let d = text.chars().next().unwrap();
+
     println!("{}", d as u32 * 2);
 }
 `,
+      idiom: '`d.to_digit(10)` is the usual way, and it notices when `d` is no digit.',
     },
     room: {
       starter: prog`
 fn main() {
-    let s = "नमस्ते";
+    // This part reads s.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let s = text.trim();
+
     let left = 20;
     println!("{} {}", s, left);
 }
 `,
+      idiom: '`s.len()` counts bytes, so this is all there is to it.',
     },
     quoted: {
       starter: prog`
 fn main() {
-    println!("{}", "C: temp");
+    // This part reads name.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let name = text.trim();
+
+    println!("{}", name);
 }
 `,
+      idiom: 'A raw text needs no doubling: `r#""C:\\"#`.',
     },
     report: {
       starter: prog`
 fn main() {
-    let name = "Asha";
-    let right = 37;
-    let total = 40;
-    println!("{} {} {}", name, right, total);
+    // This part reads name, right and total.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let parts: Vec<&str> = text.split_whitespace().collect();
+    let (name, right, total) = (parts[0], parts[1], parts[2]);
+
+    println!("{}", name);
 }
 `,
+      idiom: 'Names can go inside the gaps: `println!("{name} scored {right} of {total}")`.',
     },
     hat: {
       starter: prog`
 fn main() {
-    let s = String::from("cat");
+    // This part reads s.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut s = text.trim().to_string();
+
     println!("{}", s);
 }
 `,
+      idiom: '`format!("h{}", &s[1..])` builds a new text and leaves `s` alone.',
     },
   },
   questions: {

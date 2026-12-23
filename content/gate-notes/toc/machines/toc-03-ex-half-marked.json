@@ -1,0 +1,64 @@
+{
+ "kind": "pair-table",
+ "title": "Two boxes stay empty",
+ "hint": "The two empty boxes only lead to each other.",
+ "machines": [
+  {
+   "name": "Ring of 4",
+   "machine": {
+    "alphabet": [
+     "a"
+    ],
+    "start": "0",
+    "accept": [
+     "0",
+     "2"
+    ],
+    "states": [
+     {
+      "id": "0",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "1",
+      "at": [
+       1.3,
+       0
+      ]
+     },
+     {
+      "id": "2",
+      "at": [
+       2.6,
+       0
+      ]
+     },
+     {
+      "id": "3",
+      "at": [
+       1.3,
+       1.3
+      ]
+     }
+    ],
+    "delta": {
+     "0": {
+      "a": "1"
+     },
+     "1": {
+      "a": "2"
+     },
+     "2": {
+      "a": "3"
+     },
+     "3": {
+      "a": "0"
+     }
+    }
+   }
+  }
+ ]
+}

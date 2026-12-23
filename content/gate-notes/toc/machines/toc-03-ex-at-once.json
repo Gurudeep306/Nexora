@@ -1,0 +1,57 @@
+{
+ "kind": "pair-table",
+ "title": "Marked before any symbol",
+ "hint": "The 0 in the box xz means: told apart by the empty string.",
+ "machines": [
+  {
+   "name": "Ends with ab",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "x",
+    "accept": [
+     "z"
+    ],
+    "states": [
+     {
+      "id": "x",
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "id": "y",
+      "at": [
+       1.3,
+       -0.6
+      ]
+     },
+     {
+      "id": "z",
+      "at": [
+       1.3,
+       0.6
+      ]
+     }
+    ],
+    "delta": {
+     "x": {
+      "a": "y",
+      "b": "x"
+     },
+     "y": {
+      "a": "y",
+      "b": "z"
+     },
+     "z": {
+      "a": "y",
+      "b": "x"
+     }
+    }
+   }
+  }
+ ]
+}

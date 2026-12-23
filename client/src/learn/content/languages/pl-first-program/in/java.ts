@@ -11,31 +11,22 @@ javac Main.java   # @compile,emit
 java Main   # @load,run,output
 `,
     'pl-line-by-line': prog`
-public class Main {
-    public static void main(String[] args) {   // @start
-        System.out.println("NexoraGuru Express");   // @s1
-        System.out.println("From: Pune");   // @s2
-        System.out.println("To: Mumbai");   // @s3
-    }   // @end
-}
+public static void main(   // @start
+    String[] args) {   // @start
+  System.out.println("Train 12");   // @s1
+  System.out.println("Pune");   // @s2
+  System.out.println("Goa");   // @s3
+}   // @end
 `,
     'pl-print-cursor': prog`
-public class Main {
-    public static void main(String[] args) {   // @start
-        System.out.print("Go");   // @a
-        System.out.println("al");   // @b,nl
-        System.out.println("2-1");   // @c,end
-    }
-}
+System.out.print("Go");   // @start,a
+System.out.println("al");   // @b,nl
+System.out.println("2-1");   // @c,end
 `,
     'pl-skip-comments': prog`
-public class Main {
-    public static void main(String[] args) {   // @start
-        System.out.println("Pune");   // @s1
-        // System.out.println("Lonavala"); @s2
-        System.out.println("Mumbai");  // last stop @s3,note
-    }
-}
+System.out.println("Pune");   // @start,s1
+// System.out.println("Agra"); @s2
+System.out.println("Goa"); // end @s3,note
 `,
     'pl-three-gates': prog`
 System.out.println("Hello);   // @quote
@@ -209,6 +200,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'Main.java:4: error: cannot find symbol\n        System.out.prinltn("end");\n                  ^\n  symbol:   method prinltn(String)\n  location: variable out of type PrintStream',
       match: 'cannot find symbol',
@@ -231,6 +223,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'Main.java:3: error: unclosed string literal\n        System.out.println("From: Pune);\n                           ^',
       match: 'unclosed string literal',
@@ -252,6 +245,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'Main.java:3: error: \')\' or \',\' expected\n        System.out.println("She said "go"");\n                                      ^',
       match: 'expected',
@@ -274,6 +268,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'Main.java:3: error: \';\' expected\n        System.out.println("Pune")\n                                  ^',
       match: '\';\' expected',
@@ -297,6 +292,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'Main.java:4: error: cannot find symbol\n        System.out.println(totl);\n                           ^\n  symbol:   variable totl\n  location: class Main',
       match: 'totl',
@@ -337,30 +333,40 @@ public class Main {
     },
   },
   makes: {
-    'two-lines': { starter: prog`
+    'two-lines': {
+      starter: prog`
 public class Main {
     public static void main(String[] args) {
         System.out.println("I can code");
         // your code here
     }
 }
-` },
-    board: { starter: prog`
+`,
+      idiom: 'One `System.out.println` for each line of output.',
+    },
+    board: {
+      starter: prog`
 public class Main {
     public static void main(String[] args) {
         // your code here
     }
 }
-` },
-    'marks-table': { starter: prog`
+`,
+      idiom: 'For several lines at once, a text block between `"""` keeps them as you typed them.',
+    },
+    'marks-table': {
+      starter: prog`
 public class Main {
     public static void main(String[] args) {
         System.out.println("Name Marks");
         // your code here
     }
 }
-` },
-    quiet: { starter: prog`
+`,
+      idiom: 'Programmers write `\\t` and never a real tab in a text: nobody can see a real one.',
+    },
+    quiet: {
+      starter: prog`
 public class Main {
     public static void main(String[] args) {
         System.out.println("Marks saved");
@@ -368,20 +374,33 @@ public class Main {
         System.out.println("Goodbye");
     }
 }
-` },
-    'fix-change': { starter: prog`
+`,
+      idiom: 'Switch a line off while you test. Before you share the program, delete it.',
+    },
+    'fix-change': {
+      starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Change: " + (100 - 30 + 20));
+        // This part reads paid, first and second.
+        Scanner in = new Scanner(System.in);
+        int paid = in.nextInt();
+        int first = in.nextInt();
+        int second = in.nextInt();
+
+        System.out.println("Change: " + (paid - first + second));
     }
 }
-` },
+`,
+      idiom: '`paid - first - second` is right too. Choose the one that reads like your thought.',
+    },
   },
   questions: {
     'pf-runs-when': { answer: 0, explain: 'Every name is checked before the program starts, whether or not its line would run.' },
     'pf-anat-main': { answer: 0, explain: 'The program starts at main, wherever main is in the file.' },
     'pf-print-end': { code: 'System.out.print("A");\nSystem.out.println("B");\nSystem.out.println("C");' },
-    'pf-layout-inside': { code: 'System.out.println("5 // 2");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
+    'pf-layout-inside': { code: 'System.out.println("5 // 2");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], answer: 0, miss: ['', 'Nothing is cut off: the mark is inside the quotes.', 'Nothing is worked out: it is a text.', 'Any character may stand between quotes, this mark too.'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
     'pf-err-line': { code: 'Main.java:17: error: \';\' expected' },
   },
 }

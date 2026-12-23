@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "c marks the middle",
+  "hint": "Both sides always have the same length.",
+  "rules": [
+    "S → 0S0 | 0S1 | 1S0 | 1S1 | c"
+  ],
+  "tries": [
+    "01c10",
+    "0c1",
+    "01c1"
+  ]
+}

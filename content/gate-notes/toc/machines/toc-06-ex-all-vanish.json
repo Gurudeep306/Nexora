@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "Eight versions, less the empty one",
+  "grammars": [
+    {
+      "name": "All vanish",
+      "rules": [
+        "S → ABC",
+        "A → a | ε",
+        "B → b | ε",
+        "C → c | ε"
+      ]
+    }
+  ],
+  "stages": [
+    "epsilon"
+  ]
+}

@@ -29,15 +29,16 @@ static IntSupplier makeCounter(
     return () -> ++count[0];     // @back
 }
 // in main
+var a = makeCounter({=start});
 a.getAsInt();                    // @call1
 a.getAsInt();                    // @call2
-var b = makeCounter(start); // @second
+var b = makeCounter({=start});   // @second
 b.getAsInt();                    // @call3,done`,
     'pl-fn-binding': prog`
 int n = first;                   // @start
 int kept = n;
 IntSupplier show = () -> kept;   // @make
-n = later;                       // @change
+n = {=m};                        // @change
 System.out.println(
     show.getAsInt());            // @call,done`,
     'pl-fn-pipeline': prog`

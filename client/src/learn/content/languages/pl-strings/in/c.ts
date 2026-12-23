@@ -27,7 +27,8 @@ const pack: LangPack = {
     'pl-str-find': prog`
 char *at = strstr(text, word);     // @start,miss
 if (at != NULL)
-    printf("%d\n", (int)(at - text)); // @found
+    printf("%d\n",
+           (int)(at - text));      // @found
 else
     printf("NULL\n");              // @none
 `,
@@ -39,20 +40,21 @@ printf("%.*s\n",                   // @ends,take
     'pl-str-split': prog`
 int count = 1;
 const char *from = text;           // @start
-for (const char *c = text; *c != '\0'; c++) {
+const char *c = text;
+for (; *c; c++) {
     if (*c == ',') {
         add(from, c);              // @cut
         from = c + 1;
         count++;
     }
 }
-add(from, text + strlen(text));    // @last
+add(from, c);                      // @last
 printf("%d\n", count);             // @after
 `,
     'pl-str-build': prog`
 char s[100] = "";
 for (int i = 0; i < n; i++) {      // @start
-    char piece[] = {word[i], '\0'};
+    char piece[2] = {word[i]};
     strcat(s, piece);              // @add
 }
 char b[100];                       // @room
@@ -65,8 +67,8 @@ printf("%s\n", b);                 // @after
 `,
     'pl-str-parse': prog`
 int n = 0;                         // @start
-for (int i = 0; s[i] != '\0'; i++) {
-    if (!isdigit((unsigned char)s[i]))
+for (int i = 0; s[i]; i++) {
+    if (s[i] < '0' || s[i] > '9')
         return 1;                  // @bad
     n = n * 10 + (s[i] - '0');     // @digit
 }

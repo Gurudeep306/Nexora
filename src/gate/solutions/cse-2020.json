@@ -1211,6 +1211,7 @@
           "reason": "Even block · 1 · 0*: the official answer."
         }
       ],
+      "shortcut": "Look at the end. Behind the last 1 only 0s may stand, so the expression should end in $10^*$. That leaves A and D. A has free parts, which can hide more 1s: it makes `1111`. So D.\n\n- **Works when:** you count 1s and want to drop options.\n- **Fails when:** you read it as a proof. D ends correctly and still cannot make `01`, as printed. An exact answer is $0^*1(0^*10^*1)^*0^*$.",
       "pitfalls": [
         "Strictly, (D) misses strings like $01$ or $001$ (zeros before the only 1 cannot come from the empty star). A fully correct expression is $0^*(10^*10^*)^*10^*$ or $0^*1(0+10^*1)^*$. Of the given options, D is the one GATE accepted."
       ],
@@ -1265,6 +1266,7 @@
           "reason": "Correct: both statements have counterexamples."
         }
       ],
+      "shortcut": "Two plug-ins finish it. $L_1 = \\Sigma^*$, $L_2 = \\{a^nb^n\\}$ breaks I. The single strings $\\{ab\\}, \\{aabb\\}, \\ldots$ break II. So **D**.\n\n- **Works when:** the statement says “must” or “closed”, so that one counterexample is enough.\n- **Fails when:** $L_1$ is known to be **finite**. Then $L_1 \\cup L_2$ differs from $L_2$ in finitely many strings, and a regular union does make $L_2$ regular.",
       "verification": "Every language is an infinite union of regular singletons, so if II were true, every language would be regular."
     },
     "cse-2020-cs-9": {
@@ -1368,6 +1370,7 @@
           "reason": "Leaves out I."
         }
       ],
+      "shortcut": "I and II contradict each other, so B or one with I. Accepting while still pushing covers $a^n$: I is true. For III: at the first a, nobody knows whether b’s will come, so no $k$ helps. Mark C.\n\n- **Works when:** both choices look the same for as long as you like.\n- **Fails when:** one rule fits every string. $a^nb^n$ alone has S → aSb | ε, where the next letter decides: it is LL(1).",
       "pitfalls": [
         "A union of two DCFLs is not always a DCFL, but this one is because the first b settles which part you are in."
       ],
@@ -2331,7 +2334,8 @@
       "pitfalls": [
         "Thinking L4 is decidable because it is semi-decidable."
       ],
-      "verification": "Each of L1, L3, L4 depends only on L(M) and has a yes and a no instance; L2 has a finite-time decider."
+      "verification": "Each of L1, L3, L4 depends only on L(M) and has a yes and a no instance; L2 has a finite-time decider.",
+      "shortcut": "$L_2$ has a fixed 100 steps: decidable, so C and D fall. A and B differ only in $L_4$. It is about $L(M)$ and true for some machines only: undecidable. So A.\n\n- **Works when:** the question asks what is **undecidable**.\n- **Fails when:** it asks what is not RE. At least 21 members can be seen in a run, so $L_4$ would drop out, and $L_1$ and $L_3$ remain."
     },
     "cse-2020-cs-27": {
       "approach": "Test each identity with standard theorems or a 2×2 counterexample.",
@@ -2781,6 +2785,7 @@
           "reason": "L2 is context-free, unlike {ww}."
         }
       ],
+      "shortcut": "Let $x$ be **one symbol**: $w$ and $y$ swallow the rest. So $L_1$ only says “the last symbol has appeared before, with a gap on each side”: regular. $L_2$ is “the halves differ”: context-free. A.\n\n- **Works when:** a free non-empty word stands in front of each $x$.\n- **Fails when:** the first $x$ has no free word in front of it. For $\\{xyx\\}$ the same move gives “regular”, but `01101` needs a longer $x$: not regular.",
       "pitfalls": [
         "Assuming the repeated x forces a copy language; only its last symbol matters.",
         "Confusing L2 with {ww}, which is not CFL."
@@ -4041,6 +4046,7 @@
           }
         }
       ],
+      "shortcut": "Write the verdict for 0, 1, 2, … a's: `0 0 1 0 1 0`, then it starts again. The row repeats after 6 and no sooner, so 6 states. The b's only loop.\n\n- **Works when:** all conditions are remainders of **one** count.\n- **Fails when:** you take the lcm without looking at the row. “Divisible by 2 or by 4” gives `1 0 1 0`, which repeats after 2: 2 states, not 4.",
       "animation": {
         "kind": "automaton",
         "layout": "circle",

@@ -15,6 +15,7 @@ export const questions: Question[] = [
     prompt: 'What can a CPU run directly, with no translation?',
     options: ['The text you typed', 'Bytecode', 'Machine code', 'All of them'],
     answer: 2,
+    miss: ['Letters mean nothing to a CPU. They must be translated first.', 'Bytecode is made for a virtual machine, not for the CPU itself.', '', 'A CPU knows only its own numbered instructions.'],
     explain: 'Only machine code: the CPU\'s own numbered instructions. Text must be translated first, and bytecode needs a virtual machine to carry it out.',
   },
   {
@@ -27,6 +28,7 @@ export const questions: Question[] = [
     prompt: 'A name is misspelled on a line that never gets its turn to run. What happens in your language?',
     options: ['The program is refused before it starts', 'It starts, then stops with an error', 'It runs, and nobody notices the typo', 'The computer corrects the spelling'],
     answer: 0,
+    miss: ['', 'Your language checks every name before it starts anything.', 'The check looks at every line, also at one that never runs.', 'A computer never guesses what you meant.'],
     explain: 'It depends on when names are checked.',
   },
 
@@ -41,6 +43,7 @@ export const questions: Question[] = [
     prompt: 'Where does a program in your language start?',
     options: ['At main', 'At the first line of the file', 'At the first print', 'At the last line'],
     answer: 0,
+    miss: ['', 'Lines above main are read, but the running starts in main.', 'A print has no special place. It waits for its turn too.', 'The last line is the end, not the start.'],
     explain: 'It depends on the language.',
   },
   {
@@ -53,6 +56,7 @@ export const questions: Question[] = [
     prompt: 'A program prints `one`, then `two`. You swap the two print statements. What changes?',
     options: ['`two` is printed first', 'Nothing: the computer sorts them out', 'It no longer runs', 'Both land on one line'],
     answer: 0,
+    miss: ['', 'It never sorts. It follows the order you wrote.', 'Both lines are still correct. Only their order is new.', 'Each print still ends its own line.'],
     explain: 'Statements run in the order they are written. Swap them and the output swaps too.',
   },
 
@@ -67,6 +71,7 @@ export const questions: Question[] = [
     prompt: 'What does this print?',
     options: ['`ABC` on one line', '`AB` on one line, then `C` on the next', '`A`, `B` and `C` on three lines', '`A`, then `BC` on the next line'],
     answer: 1,
+    miss: ['The second print does end its line, so C can\'t join it.', '', 'The first print does not end its line, so A and B stay together.', 'It is A that leaves its line open, not B.'],
     explain: 'The first print does not end its line, so B lands right after A. The second one does, so C starts a new line.',
   },
   {
@@ -91,6 +96,7 @@ export const questions: Question[] = [
     prompt: 'A judge expects `Total: 177`. Your program prints `Total:177`. What does the judge say?',
     options: ['Accepted: the number is right', 'Wrong answer', 'Compile error', 'Accepted, with a warning'],
     answer: 1,
+    miss: ['The number is right, but the text is not the same.', '', 'The program runs. Only its output differs.', 'A judge gives no half marks: the same, or not the same.'],
     explain: 'Judges compare character by character. A missing space is a different output.',
   },
 
@@ -105,6 +111,7 @@ export const questions: Question[] = [
     prompt: 'A line adds 1 to a row number. Which note beside it helps most?',
     options: ['add 1 to the row number', 'the first row is a header, so skip it', 'row number', 'this line is important'],
     answer: 1,
+    miss: ['The code already says that. The note adds nothing.', '', 'That names the variable, which you can see.', 'Important why? The reader still has to guess.'],
     explain: 'The code already says what it does. A good comment says why.',
   },
   {
@@ -117,6 +124,7 @@ export const questions: Question[] = [
     prompt: 'What does this print?',
     options: ['Only the part before the mark', 'Only the part after the mark', 'Nothing: it is an error', 'All of the text'],
     answer: 3,
+    miss: ['The mark sits inside quotes, so nothing is cut off.', 'Nothing before the mark is dropped inside quotes.', 'Any character may stand between quotes, this mark too.', ''],
     explain: 'Inside quotes a comment mark is just text.',
   },
 
@@ -154,6 +162,7 @@ export const questions: Question[] = [
     prompt: 'You run your program and get twenty messages. What do you do first?',
     options: ['Fix the last one', 'Fix the first one, then run again', 'Start the program over', 'Ignore them'],
     answer: 1,
+    miss: ['The last ones are often only echoes of the first.', '', 'One missing bracket is no reason to throw away good code.', 'The program can\'t run until they are gone.'],
     explain: 'One missing bracket can confuse everything after it, so later messages are often echoes of the first.',
   },
   {
@@ -188,6 +197,7 @@ export const questions: Question[] = [
     prompt: 'You want to try your program without one line, and you may want the line back later. What is quickest?',
     options: ['Delete it and hope you remember it', 'Move it to the end', 'Put a comment mark in front of it', 'Print it instead'],
     answer: 2,
+    miss: ['It works, until you remember it wrongly.', 'Then it still runs, only later.', '', 'Then its text appears in your output.'],
     explain: 'A commented-out line is skipped, and it is still there when you need it.',
   },
 ]

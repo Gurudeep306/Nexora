@@ -1,0 +1,16 @@
+{
+ "title": "Build it yourself: avoid a pattern",
+ "tabs": [],
+ "family": {
+  "kind": "avoids",
+  "w": "00",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ },
+ "challenge": {
+  "ask": "Build a DFA that accepts binary strings with no two 0s in a row.",
+  "hint": "Build “contains 00” first, then swap accept and reject."
+ }
+}

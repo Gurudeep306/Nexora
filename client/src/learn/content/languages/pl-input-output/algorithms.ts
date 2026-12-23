@@ -22,7 +22,8 @@ export const streams: Algorithm = {
   inputs: [{ name: 'name', label: 'Typed by the user', type: 'string', default: 'Asha' }],
   code: {},
   run: (inp) => {
-    const name = str(inp, 'name', 'Asha').slice(0, 12)
+    const name = str(inp, 'name', 'Asha')
+    if ([...name].length > 12) throw new Error('Type a name of at most 12 characters.')
     return trace((t) => {
       const g = t.grid('flow', [[''], [''], ['']], { rowLabels: ['input', 'name', 'output'] })
       t.step('start', 'The program starts, gets to the read, and waits.')
@@ -33,6 +34,7 @@ export const streams: Algorithm = {
       g.role(0, 0, 'done').role(1, 0, 'active').arrow([0, 0], [1, 0])
       t.step('read', 'Now the read is finished, and the line is in the variable.')
       const out = `Hello, ${name}!`
+      t.ask({ q: 'What goes out now?', answer: out, wrong: [name] })
       g.clear().set(2, 0, out)
       g.role(0, 0, 'done').role(1, 0, 'done').role(2, 0, 'active').arrow([1, 0], [2, 0])
       t.print(out)
@@ -68,6 +70,7 @@ export const lines: Algorithm = {
         v.set(0, 0, 'Pune')
         t.step('trim', 'So cut the line end off.')
       }
+      t.ask({ q: 'What does b get?', answer: 'Goa', wrong: ['Pune', 'Both'] })
       taken(9)
       v.clear().set(1, 0, keeps ? 'Goa⏎' : 'Goa')
       v.role(1, 0, 'active')
@@ -108,6 +111,7 @@ export const numbers: Algorithm = {
       v.clear().set(1, 0, 30)
       v.role(1, 0, 'active')
       t.step('b', splits ? 'The second piece becomes the number 30.' : 'The next one skips the space, and makes 30. The line end stays behind.')
+      t.ask({ q: 'What does a + b give now?', answer: '42', wrong: ['1230', '12 30'] })
       v.clear()
       t.print('42')
       t.step('print', 'Now + adds. With two texts it would have glued 12 and 30 together.')
@@ -139,6 +143,7 @@ export const width: Algorithm = {
         t.step(step, note)
       }
       put(0, '7', 'one', 'One digit, so three spaces are put in front.')
+      t.ask({ q: 'How many spaces does 42 get?', answer: '2', wrong: ['3', '4'] })
       put(1, '42', 'two', 'Two digits, two spaces.')
       put(2, '365', 'three', 'Three digits, one space.')
       g.clear()
@@ -172,6 +177,7 @@ export const buffer: Algorithm = {
         g.set(1, i, i + 1)
         t.step(`fill${i + 1}`, i === 0 ? 'Now the lines are collected in a box in memory first.' : i === 1 ? 'Still no trip.' : 'The box fills up. Writing to memory costs almost nothing.')
       }
+      t.ask({ q: 'The box goes out. How many trips is that?', answer: '1', wrong: ['3', '6'] })
       g.clear()
       for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) g.role(r, k, 'done')
       g.set(1, 3, 1)

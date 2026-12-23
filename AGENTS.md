@@ -767,10 +767,18 @@ from a range, since test files run in parallel and a clash fails the run.
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
   bar. The reference notes PDFs are third-party: they live in a private repo,
   never in this one.
-- **Theory of Computation** (being built, 2026-12) is short and to the point, not a notes-style
-  course: every topic is taught by its categories of problems, each animated. Job book, the split
-  into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`; every category and
-  its past questions: `docs/gate/toc/OUTLINE.md`.
+- **GATE Theory of Computation** (`content/gate-notes/toc/`; 42 lessons, 2026-12) is short and to the
+  point, not a notes-style course: every topic is taught by its categories of problems, each with one
+  animated figure. Every chapter meets `docs/gate/toc/BENCHMARK.md`, partly measured by
+  `node scripts/gate-notes/toc-benchmark.mjs` (also a test). Automata are drawn with `:::machine`
+  (`docs/ui/automata.md`), regular expressions and linear grammars with `:::regex`
+  (`docs/ui/regex-figures.md`), strings and languages with `:::strings` (`docs/ui/strings-figures.md`);
+  answers and state counts are worked out by `_checks/toc/`, never typed. Other machines and tables are
+  `:::machine` files with a `kind`, one guide each in `docs/ui/` (`constructions`, `grammars`, `pushdown`,
+  `turing`, `decide`, `revision-figures`). `:::mock` is a timed test any notes subject can use. After adding or
+  renaming a `:::trick`, run `python3 content/gate-notes/_checks/toc/ch11_trick_page.py --write`.
+  Job book, the split into parallel parts and the shared-file rules: `docs/gate/notes-pipeline/toc.md`;
+  every category and its past questions: `docs/gate/toc/OUTLINE.md`.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)
@@ -811,15 +819,19 @@ the model farm.
   `in/` folder are in the old format and keep working (old spec
   `docs/languages/README.md`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
-  course labs"; a lab that compiles with warnings fails). Written so far:
-  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-bits`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  course labs"; a lab that compiles with warnings fails). `scripts/languages/first-screen.cjs <topic>`
+  opens every page: picture, sentence and buttons on the first screen, text in pictures never under 11 px. Every folder with
+  an `in/` is in the new format (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
   Its home (`pages/learn-ink/InkLanguages.tsx`, a page per language beside it)
   reads the path from the registry. "Your next language" compares 44 small jobs
   (`pages/learn-ink/languages/compare-data.ts`): never type a result there
   unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
   runs them all and writes the fixture its test reads.
   A language's cheat sheet (`?view=sheet`) is made from the lessons' syntax cards; never write one by hand.
-  Checkpoints and the Keep it card show on the home when their files exist (`languages/parts.ts`).
+  Checkpoints show on the home when their files exist (`languages/parts.ts`). **Keep it** (`src/learn/keep.js`, card
+  `languages/keep/`) brings back up to five missed things a day; **Lesson health** (Admin, `src/learn/health.js`) shows
+  staff where students go wrong, as counts, never names, and only from ten students on. Both read `learn_answers`: a
+  block that asks something reports it with `useAnswered()` (`learn/ui/pl/packs.tsx`).
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),

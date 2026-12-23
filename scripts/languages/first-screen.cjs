@@ -3,7 +3,9 @@
  * Opens every page of a topic as a reader meets it, at 1280×800 and 390×844,
  * in every language, and checks what the second lesson format asks for:
  * the animation, its sentence and its buttons are on the first screen, no
- * line of its code is cut off, and the page never scrolls sideways.
+ * line of its code is cut off, the page never scrolls sideways, and the text
+ * inside every picture of the page is large enough to read (11 px at least,
+ * 12 px for a value or code in a box).
  *
  * Needs the site running here (npm run dev, npm run client:dev) and an
  * account: LOOK_USER and LOOK_PASS.
@@ -30,31 +32,58 @@ const langs = fs.readdirSync(path.join(dir, 'in')).map((f) => f.replace(/\.ts$/,
 ;(async () => {
   const browser = await chromium.launch()
   let bad = 0
+  // One sign-in and one set of cookies for the whole run: the server allows ten sign-ins in fifteen minutes.
+  const context = await browser.newContext({ reducedMotion: 'reduce' })
+  if (!process.env.LOOK_USER) console.log('LOOK_USER is not set: a private site shows its sign-in page instead of the lesson.')
+  else {
+    const answer = await context.request.post(`${BASE}/api/user/login`, { data: { username: process.env.LOOK_USER, password: process.env.LOOK_PASS } })
+    if (!answer.ok()) {
+      console.error(`Could not sign in (${answer.status()}): ${(await answer.text()).slice(0, 200)}`)
+      process.exit(1)
+    }
+  }
   const jobs = [
     [1280, 800],
     [390, 844],
   ].flatMap((size) => pages.map((p) => ({ size, p })))
   const look = async ({ size: [width, height], p }) => {
-    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })
-    if (process.env.LOOK_USER) await context.request.post(`${BASE}/api/user/login`, { data: { username: process.env.LOOK_USER, password: process.env.LOOK_PASS } })
     const page = await context.newPage()
+    await page.setViewportSize({ width, height })
     await page.addInitScript(() => {
       const l = new URL(location.href).searchParams.get('look')
       if (l) localStorage.setItem('nexora:pl:lang', l)
     })
     for (const lang of langs) {
       await page.goto(`${BASE}/learn/languages/${topic}/${p}?look=${lang}`, { waitUntil: 'domcontentloaded' })
-      await page.locator('.viz-player .viz-controls').first().waitFor({ timeout: 60000 })
+      try {
+        await page.locator('.viz-player .viz-controls').first().waitFor({ timeout: 30000 })
+      } catch {
+        bad++
+        console.log(`  ✗ ${p} [${lang}] ${width}×${height}: no animation opened. The page says: ${(await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 160)}`)
+        continue
+      }
       await page.waitForTimeout(700)
       const said = await page.evaluate(() => {
         const out = []
-        const end = Math.round(document.querySelector('.viz-player .viz-play').getBoundingClientRect().bottom)
+        // The whole row of buttons counts: one that wraps to a second line is off the screen first.
+        const end = Math.round(Math.max(...[...document.querySelector('.viz-player .viz-controls').querySelectorAll('button, input')].map((e) => e.getBoundingClientRect().bottom)))
         // The phone's bar at the foot of the window covers what is under it.
         const foot = window.innerWidth < 640 ? 56 : 0
         const over = end - (window.innerHeight - foot)
         if (over > 0) out.push(`the buttons end ${over} px below the first screen`)
         const cut = Math.max(...[...document.querySelectorAll('.viz-player .viz-code')].map((c) => c.scrollWidth - c.clientWidth))
         if (cut > 1) out.push(`a line of an animation's code is ${cut} px too long`)
+        document.querySelectorAll('.viz-player .nm-svg').forEach((svg, i) => {
+          const scale = svg.getScreenCTM().a
+          let worst = null
+          for (const t of svg.querySelectorAll('text')) {
+            if (!t.textContent.trim()) continue
+            const px = parseFloat(getComputedStyle(t).fontSize) * scale
+            const least = t.closest('[data-id]') && t.matches('.nm-value, .nm-value *') ? 12 : 11
+            if (px < least - 0.05 && (!worst || px < worst.px)) worst = { px, text: t.textContent }
+          }
+          if (worst) out.push(`picture ${i + 1}: its text is ${worst.px.toFixed(1)} px ("${worst.text}"): make the drawing smaller, not its text (viewBox ${svg.getAttribute('viewBox').split(' ').slice(2).map(Math.round).join('×')})`)
+        })
         const side = document.documentElement.scrollWidth - window.innerWidth
         if (side > 1) out.push(`the page scrolls sideways by ${side} px`)
         return out
@@ -65,7 +94,7 @@ const langs = fs.readdirSync(path.join(dir, 'in')).map((f) => f.replace(/\.ts$/,
       }
       if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
     }
-    await context.close()
+    await page.close()
   }
   await Promise.all(
     Array.from({ length: 5 }, async () => {

@@ -14,9 +14,9 @@ g++ main.cpp -o hello   # @compile,emit
 #include <iostream>
 
 int main() {   // @start
-    std::cout << "NexoraGuru Express\n";   // @s1
-    std::cout << "From: Pune\n";   // @s2
-    std::cout << "To: Mumbai\n";   // @s3
+    std::cout << "Train 12\n";   // @s1
+    std::cout << "Pune\n";   // @s2
+    std::cout << "Goa\n";   // @s3
 }   // @end
 `,
     'pl-print-cursor': prog`
@@ -29,13 +29,9 @@ int main() {   // @start
 }
 `,
     'pl-skip-comments': prog`
-#include <iostream>
-
-int main() {   // @start
-    std::cout << "Pune\n";   // @s1
-    // std::cout << "Lonavala\n"; @s2
-    std::cout << "Mumbai\n";  // last stop @s3,note
-}
+std::cout << "Pune\n";   // @start,s1
+// std::cout << "Agra\n"; @s2
+std::cout << "Goa\n";  // end @s3,note
 `,
     'pl-three-gates': prog`
 std::cout << "Hello\n;   // @quote
@@ -210,6 +206,7 @@ int main() {
     std::cuot << "end\n";
 }
 `,
+      line: 5,
       kind: 'compile',
       shows: 'main.cpp: In function ‘int main()’:\nmain.cpp:5:10: error: ‘cuot’ is not a member of ‘std’; did you mean ‘cout’?\n    5 |     std::cuot << "end\\n";\n      |          ^~~~\n      |          cout',
       match: 'cuot',
@@ -232,6 +229,7 @@ int main() {
     std::cout << "From: Pune\n;
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'main.cpp:4:18: error: missing terminating " character\n    4 |     std::cout << "From: Pune\\n;\n      |                  ^~~~~~~~~~~~~~',
       match: 'missing terminating',
@@ -253,6 +251,7 @@ int main() {
     std::cout << "She said "go"\n";
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'main.cpp:4:31: error: unable to find string literal operator ‘operator""go’ with ‘const char [11]’, ‘long unsigned int’ arguments\n    4 |     std::cout << "She said "go"\\n";\n      |                               ^~~~',
       match: 'error',
@@ -275,6 +274,7 @@ int main() {
     std::cout << "Mumbai\n";
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'main.cpp:4:26: error: expected ‘;’ before ‘std’\n    4 |     std::cout << "Pune\\n"\n      |                          ^\n      |                          ;\n    5 |     std::cout << "Mumbai\\n";\n      |     ~~~',
       match: 'expected',
@@ -298,6 +298,7 @@ int main() {
     std::cout << totl << "\n";
 }
 `,
+      line: 5,
       kind: 'compile',
       shows: 'main.cpp:5:18: error: ‘totl’ was not declared in this scope; did you mean ‘total’?\n    5 |     std::cout << totl << "\\n";\n      |                  ^~~~\n      |                  total',
       match: 'totl',
@@ -337,30 +338,40 @@ int main() {
     },
   },
   makes: {
-    'two-lines': { starter: prog`
+    'two-lines': {
+      starter: prog`
 #include <iostream>
 
 int main() {
     std::cout << "I can code\n";
     // your code here
 }
-` },
-    board: { starter: prog`
+`,
+      idiom: 'One statement for each line of output, each text ending in `\\n`.',
+    },
+    board: {
+      starter: prog`
 #include <iostream>
 
 int main() {
     // your code here
 }
-` },
-    'marks-table': { starter: prog`
+`,
+      idiom: 'One `std::cout` can carry on over several lines, with `<<` in front of every text.',
+    },
+    'marks-table': {
+      starter: prog`
 #include <iostream>
 
 int main() {
     std::cout << "Name Marks\n";
     // your code here
 }
-` },
-    quiet: { starter: prog`
+`,
+      idiom: 'Programmers write `\\t` and never a real tab in a text: nobody can see a real one.',
+    },
+    quiet: {
+      starter: prog`
 #include <iostream>
 
 int main() {
@@ -368,20 +379,29 @@ int main() {
     std::cout << "debug: step 2\n";
     std::cout << "Goodbye\n";
 }
-` },
-    'fix-change': { starter: prog`
+`,
+      idiom: 'Switch a line off while you test. Before you share the program, delete it.',
+    },
+    'fix-change': {
+      starter: prog`
 #include <iostream>
 
 int main() {
-    std::cout << "Change: " << 100 - 30 + 20 << "\n";
+    // This part reads paid, first and second.
+    int paid, first, second;
+    std::cin >> paid >> first >> second;
+
+    std::cout << "Change: " << paid - first + second << "\n";
 }
-` },
+`,
+      idiom: '`paid - first - second` is right too. Choose the one that reads like your thought.',
+    },
   },
   questions: {
     'pf-runs-when': { answer: 0, explain: 'Every name is checked before the program starts, whether or not its line would run.' },
     'pf-anat-main': { answer: 0, explain: 'The program starts at main, wherever main is in the file.' },
     'pf-print-end': { code: 'std::cout << "A";\nstd::cout << "B\\n";\nstd::cout << "C\\n";' },
-    'pf-layout-inside': { code: 'std::cout << "5 // 2\\n";', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
+    'pf-layout-inside': { code: 'std::cout << "5 // 2\\n";', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], answer: 0, miss: ['', 'Nothing is cut off: the mark is inside the quotes.', 'Nothing is worked out: it is a text.', 'Any character may stand between quotes, this mark too.'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
     'pf-err-line': { code: 'main.cpp:17:9: error: expected ‘;’' },
   },
 }

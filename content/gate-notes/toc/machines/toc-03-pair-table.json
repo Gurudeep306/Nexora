@@ -1,0 +1,79 @@
+{
+ "kind": "pair-table",
+ "title": "Mark the pairs that differ",
+ "hint": "The number in a box is the round that marked it. Boxes left empty merge.",
+ "machines": [
+  {
+   "name": "DFA",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "A",
+    "accept": [
+     "E"
+    ],
+    "states": [
+     {
+      "id": "A",
+      "at": [
+       0,
+       0.65
+      ]
+     },
+     {
+      "id": "B",
+      "at": [
+       1.4,
+       0
+      ]
+     },
+     {
+      "id": "C",
+      "at": [
+       1.4,
+       1.35
+      ]
+     },
+     {
+      "id": "D",
+      "at": [
+       2.8,
+       0
+      ]
+     },
+     {
+      "id": "E",
+      "at": [
+       2.8,
+       1.35
+      ]
+     }
+    ],
+    "delta": {
+     "A": {
+      "a": "D",
+      "b": "B"
+     },
+     "B": {
+      "a": "D",
+      "b": "A"
+     },
+     "C": {
+      "a": "E",
+      "b": "B"
+     },
+     "D": {
+      "a": "D",
+      "b": "C"
+     },
+     "E": {
+      "a": "A",
+      "b": "C"
+     }
+    }
+   }
+  }
+ ]
+}

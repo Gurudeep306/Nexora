@@ -35,18 +35,19 @@ export const call: Algorithm = {
     return trace((t) => {
       const S = t.calls('calls', 'Call stack')
       S.push(base, { a, b })
-      t.step('start', 'To add, the program first needs a value from each call.')
+      t.step('start', 'To add, it first needs a value from each call.')
       const one = (from: 'a' | 'b', arg: number) => {
         S.clear().push('square', { x: arg }).copy(from, 'x').role('x', 'active')
-        t.step('call', `square gets a frame of its own, with x = ${arg}. The caller waits.`)
+        t.step('call', `square gets its own frame: x = ${arg}. The caller waits.`)
         S.clear().gives(arg * arg)
-        t.step('run', `Inside: ${arg} × ${arg} = ${arg * arg}. That value is handed back.`)
+        t.step('run', `${arg} × ${arg} = ${arg * arg}. That is handed back.`)
         S.pop(`square(${from})`)
-        t.step('ret', `The frame is gone, and x with it. ${arg * arg} stands where the call was.`)
+        t.step('ret', `The frame is gone. ${arg * arg} stands where the call was.`)
         return arg * arg
       }
       const sum = one('a', a) + one('b', b)
       S.clear().forget('square(a)').forget('square(b)').set('y', sum).role('y', 'active')
+      t.ask({ q: 'Both calls are done. What is y?', answer: String(sum), wrong: [String((a + b) ** 2), String(a + b), String(sum + 1), String(sum + 2)] })
       t.step('add', `Two plain numbers are left to add. y is ${sum}.`)
       S.clear()
       t.print(String(sum))
@@ -59,7 +60,7 @@ export const call: Algorithm = {
 
 export const args: Algorithm = {
   id: 'pl-fn-args',
-  title: 'Two values in, two values out',
+  title: 'Two in, two out',
   legend: { active: 'filled in now' },
   inputs: [
     { name: 'a', label: 'first argument', type: 'number', default: '17', min: 0, max: 99 },
@@ -82,19 +83,20 @@ export const args: Algorithm = {
       I.clear()
       I.arrow([1, 0], [1, 1], undefined, 'active').set(1, 1, `size = ${b}`)
       I.role(1, 1, 'active')
-      t.step('bind', `Second to second: size becomes ${b}. Only the order connects them.`)
+      t.step('bind', `Second to second: size becomes ${b}.`)
       I.clear()
       const q = Math.trunc(a / b)
       const r = a % b
       O.set(0, 0, q)
       O.role(0, 0, 'active')
-      t.step('work', `How many whole times does ${b} go into ${a}? ${q}.`)
+      t.step('work1', `How many whole times does ${b} go into ${a}? ${q}.`)
       O.clear()
       O.set(1, 0, r)
       O.role(1, 0, 'active')
-      t.step('work', `What is left over? ${r}.`)
+      t.ask({ q: `${b} fits ${q} times. What is left over?`, answer: String(r), wrong: [String(q), String(b)] })
+      t.step('work2', `What is left over? ${r}.`)
       O.clear()
-      t.step('pack', lang === 'go' ? 'Go hands both values back, side by side.' : field ? 'One value goes back: a small record holding both numbers.' : 'Both numbers go back together, in this order.')
+      t.step('pack', lang === 'go' ? 'Go hands both values back, side by side.' : field ? 'One value goes back: a record holding both numbers.' : 'Both numbers go back together, in this order.')
       O.arrow([0, 0], [0, 1], undefined, 'active').set(0, 1, `${qn} = ${q}`)
       O.role(0, 1, 'active')
       t.step('unpack', `The first result is ${qn}.`)
@@ -113,7 +115,7 @@ export const args: Algorithm = {
 
 export const stack: Algorithm = {
   id: 'pl-fn-stack',
-  title: 'The call stack, frame by frame',
+  title: 'Frame by frame',
   legend: { active: 'handed back' },
   inputs: [{ name: 'abc', label: 'three numbers', type: 'array', default: '4 9 2', maxLen: 3 }],
   random: () => ({ abc: [rint(1, 20), rint(1, 20), rint(1, 20)].join(' ') }),
@@ -127,17 +129,18 @@ export const stack: Algorithm = {
       S.push(base, { a, b, c })
       t.step('start', 'One frame: the program itself is running.')
       S.push('max3', { a, b, c })
-      t.step('m3', `max3 is called. Its frame goes on top; ${base} waits below.`)
+      t.step('m3', `max3 goes on top. ${base} waits below.`)
       const m2 = (x: number, y: number) => {
         S.clear().push('max2', { a: x, b: y })
-        t.step('m2', `max2 goes on top with ${x} and ${y}. This a and b are its own.`)
+        t.step('m2', `max2 goes on top. Its a and b are ${x} and ${y}.`)
         const r = x > y ? x : y
         S.gives(r)
-        t.step('ret2', `The larger of ${x} and ${y} is ${r}. max2 hands it back.`)
+        t.step('ret2', `The larger one is ${r}. max2 hands it back.`)
         return r
       }
       const first = m2(a, b)
       S.pop('first')
+      t.ask({ q: 'max2 is done. Who goes on now?', answer: 'max3', wrong: [base, 'max2'] })
       t.step('got1', `max2 is gone. max3 wakes up with first = ${first}.`)
       const best = m2(first, c)
       S.passOn()
@@ -192,7 +195,7 @@ function choose(lang: PlLang, parts: string[], said: string) {
       t.step('start', "Type whole numbers (4), decimals (4.0), 7L or 'x'.")
       return
     }
-    t.step('start', `Three functions share the name area. The compiler looks at the arguments: ${types.join(', ')}.`)
+    t.step('start', `Three functions called area. The arguments: ${types.join(', ')}.`)
     const alive: number[] = []
     VERSIONS.forEach((o, i) => {
       const ok = o.params.length === parts.length
@@ -217,6 +220,7 @@ function choose(lang: PlLang, parts: string[], said: string) {
     const total = (i: number) => cost(i).reduce<number>((s, x) => s + x!, 0)
     const best = Math.min(...fits.map(total))
     const wins = fits.filter((i) => total(i) === best)
+    t.ask({ q: `${said}: which one runs?`, answer: wins.length === 1 ? VERSIONS[wins[0]].params.join(', ') : 'none', wrong: [...VERSIONS.map((o) => o.params.join(', ')), 'none'] })
     if (wins.length !== 1) {
       t.print(wins.length ? 'error: call is ambiguous' : 'error: no version fits')
       t.step('error', wins.length ? 'Two versions fit equally well. The compiler will not guess, so it refuses.' : 'No version fits, so the program is refused.')
@@ -243,6 +247,7 @@ function replace(lang: PlLang, parts: string[], said: string) {
     F.role(0, 'dim').role(1, 'active')
     t.step('two', js ? 'The second takes the name. JavaScript does this before any line runs.' : 'The second takes the name. Nothing points at the first any more.')
     const n = parts.length
+    t.ask({ q: `Which one does ${said} call?`, answer: 'the second', wrong: ['the first', 'both'] })
     F.role(1, 'compare')
     t.step('call', `${said} follows the name to area(w, h), which wants 2 values. It gets ${n}.`)
     const v = parts.map(Number)
@@ -270,6 +275,7 @@ function refuse(lang: PlLang) {
     F.clear()
     F.role(1, 'compare').role(0, 'compare')
     t.step('two', 'A second area. The name is taken already.')
+    t.ask({ q: 'What will the compiler do?', answer: 'refuse', wrong: ['take the second', 'keep both'] })
     F.clear()
     F.role(1, 'removed')
     t.print(message)
@@ -312,12 +318,14 @@ export const defaults: Algorithm = {
         G.arrow([r, 0], [r, 1], undefined, 'active').set(r, 1, `${name} = ${v}`)
         G.role(r, 1, 'active')
       }
+      const ask = { q: 'No percent came. What will it be?', answer: '18', wrong: ['0', String(a)] }
       G.role(1, 0, 'active')
-      t.step('call1', lang === 'rust' ? 'Rust wants both arguments, so None says "nothing chosen".' : `Only the price is given: ${a}. The percent is left out.`)
+      t.step('call1', lang === 'rust' ? 'Rust wants both, so None says "nothing chosen".' : `Only the price is given: ${a}.`)
       if (helper) {
         G.clear()
         G.set(1, 0, 18)
         G.role(1, 0, 'active')
+        t.ask(ask)
         t.step('fill', `The short version runs. It calls ${lang === 'java' ? 'the full one' : full} and passes 18 itself.`)
         G.clear()
         G.set(0, 1, `price = ${a}`)
@@ -327,6 +335,7 @@ export const defaults: Algorithm = {
       } else {
         take(0, 'price', a)
         t.step('bind', `price becomes ${a}, as usual.`)
+        t.ask(ask)
         take(1, 'percent', 18)
         t.step('fill', lang === 'rust' ? 'unwrap_or finds None, so percent becomes 18.' : 'No second value came, so the default steps in: percent becomes 18.')
       }

@@ -1,0 +1,22 @@
+{
+  "title": "Every round brings two a’s",
+  "kind": "expression",
+  "expr": "b*(ab*ab*)*",
+  "tabs": [
+    "make",
+    "match"
+  ],
+  "samples": [
+    "",
+    "bb",
+    "aa",
+    "baba",
+    "abaabba"
+  ],
+  "tries": [
+    "abab",
+    "bab",
+    "aabba"
+  ],
+  "means": "One round of the outer star always writes two a’s, so the number of a’s is even."
+}

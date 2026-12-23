@@ -8,7 +8,7 @@ import { plInfo, type PlLang } from '../../content/languages/langs'
 import { Inline } from '../../md'
 import type { Block } from '../../types'
 import { CodeMorph, CodeText } from './Code'
-import { Beat, FromPack, getPack, useTopicPack } from './packs'
+import { Beat, FromPack, getPack, useAnswered, useTopicPack } from './packs'
 import { TargetPick, useTarget } from './target'
 
 type Move = Extract<Block, { t: 'move' }>
@@ -80,6 +80,7 @@ function Pieces({ b, from, to }: { b: Move; from: Side; to: Side }) {
   const [at, setAt] = useState(0)
   const [said, setSaid] = useState<Record<string, boolean>>({})
   const [turned, setTurned] = useState(false)
+  const answered = useAnswered()
   const next = useRef<HTMLButtonElement>(null)
   const over = at === b.pieces.length
   const piece = b.pieces[at]
@@ -93,6 +94,9 @@ function Pieces({ b, from, to }: { b: Move; from: Side; to: Side }) {
   const go = () => {
     setTurned(false)
     setAt(at + 1)
+    if (at + 1 < b.pieces.length) return
+    const missed = asked.find((p) => said[p.id] !== (labels[b.pieces.indexOf(p)] !== 'trap'))
+    answered('move', b.id, !missed, { pick: missed?.id })
   }
   const again = () => {
     setAt(0)

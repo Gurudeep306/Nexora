@@ -1234,6 +1234,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "Count the factors without a star: one $(0+1)$. So the language is “length at least 1”: $1 + 1 = 2$ states.\n\n- **Works when:** **every** factor is the whole alphabet, with or without a star.\n- **Fails when:** a factor is a single symbol. $(0+1)^*1(0+1)$ has two factors without a star, but it asks for the second symbol from the end: 4 states, not 3.",
       "pitfalls": [
         "Counting the three factors of the expression as three states.",
         "Forgetting that the language excludes $\\varepsilon$, so the start state cannot accept."
@@ -1294,6 +1295,7 @@
           "reason": "$L_2=(ab)^*$ is regular; the grammar is right-linear."
         }
       ],
+      "shortcut": "Look behind the variable. In $S_1 \\to aS_1b$ a b piles up for each a, and must match it: not regular. In $S_2 \\to abS_2$ nothing stands behind: $(ab)^*$, regular. So C.\n\n- **Works when:** the symbols in front and behind are different.\n- **Fails when:** they are equal. $S \\to aSa \\mid \\varepsilon$ also piles up symbols, but it makes $(aa)^*$, which is regular.",
       "verification": "$S_2\\to abS_2$ is right-linear, which always generates a regular language."
     },
     "cse-2016-2-cs-18": {
@@ -1346,6 +1348,7 @@
           "reason": "Exactly I, II and III hold."
         }
       ],
+      "shortcut": "Take the larger class and doubt it only at a danger. IV puts a bar over a CFL and still claims context-free: false. I and II have a bar over a recursive language, or climb to recursive: true. III is regular ∩ CFL: true. So D.\n\n- **Works when:** you replace a barred CFL by “recursive” first.\n- **Fails when:** $L_2$ is a **deterministic** CFL. Its bar is safe, and IV would be true.",
       "pitfalls": [
         "Confusing \"complement of a CFL is not always CFL\" with \"not decidable\" — it is always recursive."
       ],
@@ -2905,7 +2908,8 @@
       "pitfalls": [
         "Treating the NFA as complete like a DFA — only a complete automaton with all states accepting accepts $\\Sigma^*$."
       ],
-      "verification": "Any finite $A$ also works for II, since $A \\cap B \\subseteq A$ is finite and hence regular."
+      "verification": "Any finite $A$ also works for II, since $A \\cap B \\subseteq A$ is finite and hence regular.",
+      "shortcut": "Look for the smallest example. One accepting state with no arrow on $b$ rejects `b`, so I is false. For II take $A = \\varnothing$: every intersection is $\\varnothing$, which is regular. The answer is B.\n\n- **Works when:** a claim about **all** machines needs one bad case, and “there exists” needs one good case.\n- **Fails when:** every state has an arrow on every symbol. Then statement I is true."
     },
     "cse-2016-2-cs-43": {
       "approach": "L1 needs one stack comparison (c-count = a-count + b-count), so it is context-free; L2 needs two independent equalities (a = b and c = 2a), which a single stack cannot check.",
@@ -2960,6 +2964,7 @@
           "reason": "$L_1$ has a simple PDA/grammar."
         }
       ],
+      "shortcut": "Count the letters in the exponents. $L_1$ has two, $n$ and $m$, and $c^{n+m}$ adds them: one balance. $L_2$ has one letter for three growing blocks: not context-free. B.\n\n- **Works when:** every block grows with the letter.\n- **Fails when:** a block has a fixed length. $a^nb^5c^n$ has one letter and three blocks, but it is context-free.",
       "pitfalls": [
         "Thinking the extra $c$s make $L_1$ non-CFL; the $c$s match $a$s and $b$s in nested (LIFO) order."
       ],
@@ -3021,7 +3026,8 @@
       "pitfalls": [
         "Applying Rice's theorem to $L_1$/$L_2$ — they are properties of the machine's running time, not of the language $L(M)$."
       ],
-      "verification": "Reduction check: halting on ε reduces to $L_3$ (build M that runs the given machine then accepts), confirming undecidability."
+      "verification": "Reduction check: halting on ε reduces to $L_3$ (build M that runs the given machine then accepts), confirming undecidability.",
+      "shortcut": "With a step limit, “some input” and “all inputs” go **together**. So $L_1$ and $L_2$ are on the same side, and A and B fall. $L_3$ has no limit: undecidable, so D falls. C.\n\n- **Works when:** both conditions have the same step limit.\n- **Fails when:** the limit is gone. “Halts on some input” is RE, and “halts on all inputs” is not: they part."
     },
     "cse-2016-2-cs-45": {
       "approach": "Look for a derivation A ⇒⁺ Aα in each grammar, including indirect cycles through other non-terminals and ε-productions.",
@@ -3145,7 +3151,8 @@
       "pitfalls": [
         "Rejecting G2 because it is left-recursive — that matters for top-down parsing, not for the language generated."
       ],
-      "verification": "Both grammars also derive the 1-D case int id [ num ] ; and cannot derive a declaration with zero dimensions."
+      "verification": "Both grammars also derive the 1-D case int id [ num ] ; and cannot derive a declaration with zero dimensions.",
+      "shortcut": "Ask what one more E adds. In G1 it adds `[ num ]` at the end, in G2 also. Then test the smallest case, one dimension: both make `int id [ num ] ;`. So both are right. Mark A.\n\n- **Works when:** each repeating rule adds exactly one dimension.\n- **Fails when:** E can vanish. With `E → ε` in G2, `int id ;` has no dimension, and G2 is wrong."
     },
     "cse-2016-2-cs-47": {
       "approach": "Simulate preemptive SRTF, re-deciding at every arrival, then TAT = completion − arrival.",

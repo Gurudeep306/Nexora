@@ -36,6 +36,7 @@ import { Select, Tooltip } from '@/components/ui'
 const FORMATTABLE = new Set(['javascript', 'typescript', 'json', 'css', 'html'])
 import { entryFor, intelFor, signatureFor, type IntelEntry } from '@/lib/langIntel'
 import { opensMembers } from './suggestRules'
+import { ownEcho } from './ownEcho'
 import type { Diag } from '@/lib/diagnostics'
 import type { ReplayEvent } from '@/components/submissions/replay'
 
@@ -594,6 +595,25 @@ export function CodeEditor({
   explainRef.current = onExplain
   const disposers = useRef<{ dispose: () => void }[]>([])
   const editorRef = useRef<Parameters<OnMount>[0] | null>(null)
+  const echo = useRef(ownEcho())
+  const valueRef = useRef(value)
+  valueRef.current = value
+  // Text from outside goes into the editor here; what was typed in it never does.
+  const fromOutside = useRef(false)
+  const take = (text: string) => {
+    const ed = editorRef.current
+    const model = ed?.getModel()
+    if (!ed || !model || ed.getValue() === text) return
+    fromOutside.current = true
+    ed.executeEdits('outside', [{ range: model.getFullModelRange(), text, forceMoveMarkers: true }])
+    ed.pushUndoStop()
+    fromOutside.current = false
+  }
+  useEffect(() => {
+    if (echo.current.isOwn(value)) return
+    echo.current.forget()
+    take(value)
+  }, [value])
   const voiceId = useId()
   const formatRef = useRef<() => void>(() => {})
   // Esc closes whichever of the bar's panels is open, wherever the focus is (they draw a
@@ -773,11 +793,24 @@ export function CodeEditor({
   const handleMount: OnMount = (editor, monaco) => {
     editorRef.current = editor
     monacoRef.current = monaco
+    take(valueRef.current)
     decorationsRef.current = editor.createDecorationsCollection()
     // Code by voice (voice/code): the mic's edits go to the editor in use.
     disposers.current.push(
       { dispose: registerCode({ id: voiceId, editor: () => editorRef.current, language: () => langRef.current, format: () => (formatRef.current(), true) }) },
       editor.onDidFocusEditorText(() => touchCode(voiceId)),
+    )
+    disposers.current.push(
+      editor.addAction({
+        id: 'nexora.takeSuggestion',
+        label: 'Take the first suggestion',
+        keybindings: [monaco.KeyCode.Tab],
+        keybindingContext: 'textInputFocus && suggestWidgetVisible && !suggestWidgetHasFocusedSuggestion',
+        run: (ed) => {
+          ed.trigger('tab', 'selectNextSuggestion', {})
+          ed.trigger('tab', 'acceptSelectedSuggestion', {})
+        },
+      }),
     )
     monaco.editor.setTheme(theme)
     // On touch screens Monaco adds a "show the keyboard" field with no name;
@@ -908,7 +941,8 @@ export function CodeEditor({
       foldingHighlight: true,
       linkedEditing: true,
       fixedOverflowWidgets: true,
-      suggest: { preview: true, showInlineDetails: true, insertMode: 'replace', localityBonus: true },
+      // Enter starts a new line unless a suggestion was picked with the arrows; Tab takes the first one.
+      suggest: { selectionMode: 'never', preview: true, showInlineDetails: true, insertMode: 'replace', localityBonus: true },
       suggestSelection: 'first',
       wordBasedSuggestions: 'currentDocument',
       occurrencesHighlight: 'singleFile',
@@ -1209,6 +1243,7 @@ export function CodeEditor({
                 ['Find / Replace', '⌘/Ctrl + F · ⌘/Ctrl + H'],
                 ['Go to line', '⌘/Ctrl + G'],
                 ['Trigger suggestion', 'Ctrl + Space'],
+                ['Take a suggestion', 'Tab'],
                 ['Select next occurrence', '⌘/Ctrl + D'],
                 ['Multi-cursor', 'Alt + Click'],
                 ['Move / duplicate line', 'Alt + ↑/↓ · Shift+Alt + ↓'],
@@ -1280,8 +1315,12 @@ export function CodeEditor({
           onMount={handleMount}
           theme={theme}
           language={MONACO_LANG[language] ?? language}
-          value={value}
-          onChange={(v) => onChange(v ?? '')}
+          defaultValue={value}
+          onChange={(v) => {
+            if (fromOutside.current) return
+            echo.current.sent(v ?? '')
+            onChange(v ?? '')
+          }}
           loading={
             <div className="flex h-full items-center justify-center bg-surface text-xs text-foreground-faint">Loading editor…</div>
           }

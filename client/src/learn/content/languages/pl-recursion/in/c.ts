@@ -11,11 +11,12 @@ int fact(int n) {
     return n * rest;             // @give
 }
 // in main
-printf("%d\n", fact(n));         // @start,done`,
+printf("%d\n", fact({=n}));      // @start,done`,
     'pl-rec-sum': prog`
 int total(const int *xs, int n) {
     if (n == 0) return 0;        // @base
-    int rest = total(xs + 1, n - 1); // @call,ret
+    int rest = total(            // @call,ret
+        xs + 1, n - 1);
     return xs[0] + rest;         // @give
 }
 // in main
@@ -27,7 +28,7 @@ void steps(int n) {
     steps(n - 1);
     printf("up %d\n", n);        // @after
 }
-steps(n);                        // @start,done`,
+steps({=n});                     // @start,done`,
     'pl-rec-fib': prog`
 int fib(int n) {
     if (n < 2) return n;         // @base
@@ -35,7 +36,7 @@ int fib(int n) {
          + fib(n - 2);           // @ret
 }
 // in main
-printf("%d\n", fib(n));          // @start,done`,
+printf("%d\n", fib({=n}));       // @start,done`,
     'pl-rec-depth': prog`
 int up_to(int n) {
     if (n == 0) return 0;        // @base
@@ -43,7 +44,7 @@ int up_to(int n) {
 }
 
 int total = 0;                   // @loop
-for (int k = 1; k <= n; k++)
+for (int k = 1; k <= {=n}; k++)
     total += k;                  // @add
 printf("%d\n", total);           // @done`,
   },
@@ -258,6 +259,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '0\n',
       why: 'The last call answers 0, and every call above it multiplies by that. A base case must be the true answer for the smallest problem.',
       fix: prog`
@@ -291,6 +293,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [5, 6],
       shows: '8\n',
       why: 'The inner call did hand back an answer, and nobody took it. Its result has to be added.',
       fix: prog`
@@ -324,6 +327,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: [5, 6],
       shows: '1\n2\n3\n',
       why: 'Printing waits until the smaller countdown is over. Print first, then call.',
       fix: prog`
@@ -364,6 +368,7 @@ int main(void) {
 }
 `,
       kind: 'wrong',
+      line: 6,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
@@ -403,6 +408,7 @@ int main(void) {
 }
 `,
       kind: 'runtime',
+      line: 4,
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
       why: '7, 5, 3, 1, −1 and on: it jumps over 0. A base case has to catch every way down.',
@@ -478,6 +484,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`pow` works in floating point. For whole numbers people write their own, like this one.',
     },
     digits: {
       starter: prog`
@@ -495,6 +502,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`snprintf(NULL, 0, "%d", n)` tells you how many characters a number takes.',
     },
     there: {
       starter: prog`
@@ -513,6 +521,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Two loops do it as well. For lists and trees, the way back is free.',
     },
     climb: {
       starter: prog`
@@ -530,6 +539,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'For n = 40 this is slow. Two variables in a loop answer at once.',
     },
     loop: {
       starter: prog`
@@ -549,6 +559,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`n * (n + 1) / 2` needs no loop at all.',
     },
   },
   questions: {

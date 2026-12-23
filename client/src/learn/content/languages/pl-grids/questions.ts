@@ -36,6 +36,7 @@ export const questions: Question[] = [
     prompt: 'A grid has 3 rows and 5 columns. Which one is the last item?',
     options: ['g[3][5]', 'g[2][4]', 'g[4][2]', 'g[5][3]'],
     answer: 1,
+    miss: ['Both numbers are one past the end: counting starts at 0.', '', 'Row and column are swapped here. There is no row 4.', 'That is swapped, and one past the end as well.'],
     explain: 'Rows go from 0 to 2 and columns from 0 to 4. The row comes first.',
   },
   {
@@ -48,6 +49,7 @@ export const questions: Question[] = [
     prompt: 'g is a grid. What do you get from `g[2]`, with only one position?',
     options: ['The third column', 'The third row', 'The item in row 0, column 2', 'Always an error'],
     answer: 1,
+    miss: ['The first number is always the row. A column needs a loop.', '', 'A single item needs two numbers.', 'One number is fine. It just picks something larger than an item.'],
     explain: 'A grid is a row of rows, so one position picks a whole row. There is no such short way to a column.',
   },
 
@@ -120,6 +122,7 @@ export const questions: Question[] = [
     prompt: 'You add up a very large grid. Which loop goes outside?',
     options: ['The rows: neighbours in a row are neighbours in memory', 'The columns: there are fewer of them', 'It never makes a difference'],
     answer: 0,
+    miss: ['', 'The number of columns doesn’t matter here. What counts is what lies side by side.', 'The sum is the same, but not the time, once the grid is large.'],
     explain: 'Along a row, the next numbers were already fetched. Down a column, each step can be a new trip to memory.',
   },
   {
@@ -132,6 +135,7 @@ export const questions: Question[] = [
     prompt: 'A grid has n rows and n columns. Which items lie on the line from the **top right** corner to the bottom left?',
     options: ['g[i][i]', 'g[i][n − i]', 'g[i][n − 1 − i]', 'g[n − 1][i]'],
     answer: 2,
+    miss: ['That is the other line, from the top left to the bottom right.', 'In row 0 that asks for column n, one past the end.', '', 'That stays in the last row all the time.'],
     explain: 'In row 0 the column is n − 1, and it goes down by one in each row. With n − i, row 0 would be one past the end.',
   },
   {

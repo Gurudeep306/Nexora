@@ -1,0 +1,7 @@
+{
+ "kind": "adder",
+ "title": "Add with one bit of memory",
+ "hint": "An arrow 10/1 means: read digits 1 and 0, write 1.",
+ "a": "0111",
+ "b": "0101"
+}

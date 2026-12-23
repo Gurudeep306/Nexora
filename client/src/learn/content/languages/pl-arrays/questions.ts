@@ -25,6 +25,7 @@ export const questions: Question[] = [
     prompt: 'There are n items. What is the position of the last one?',
     options: ['n', 'n − 1', 'n + 1', '1'],
     answer: 1,
+    miss: ['Counting starts at 0, so n is one place past the end.', '', 'That is two places past the end.', 'That is the second item, however long the row is.'],
     explain: 'The positions are 0 to n − 1. Position n is one past the end.',
   },
   {
@@ -85,6 +86,7 @@ export const questions: Question[] = [
     prompt: 'Which test makes reading `a[i]` safe in a row of n items?',
     options: ['i ≤ n', 'i ≥ 0 and i < n', 'i > 0 and i < n', 'i < n + 1'],
     answer: 1,
+    miss: ['This lets i = n in, and there is no item n.', '', 'This keeps 0 out, and position 0 is a good one.', 'That is the same as i ≤ n, and it lets n in.'],
     explain: 'Position 0 is good and position n is not. The other tests let n in, or keep 0 out.',
   },
   {
@@ -110,6 +112,7 @@ export const questions: Question[] = [
     prompt: 'Start with 1, 2, 3. Insert 9 at position 0, remove the last, add 5 at the end. What is in the list?',
     options: ['9 1 2 5', '1 2 3 9 5', '9 1 2 3 5', '1 2 9 5'],
     answer: 0,
+    miss: ['', '9 goes to position 0, so it comes first.', 'The 3 was last when “remove the last” came, so it is gone.', '9 was put in front of the 1, not at the end.'],
     explain: '9 1 2 3, then 9 1 2, then 9 1 2 5.',
   },
   {
@@ -122,6 +125,7 @@ export const questions: Question[] = [
     prompt: 'A list holds a million items. Which of these moves about a million of them?',
     options: ['Adding at the end', 'Removing the last item', 'Inserting at position 0', 'Reading item 500,000'],
     answer: 2,
+    miss: ['The place after the last item is free. Nothing has to move.', 'Nothing stands behind the last item, so nothing moves up.', '', 'Its address is one sum away. Reading moves nothing.'],
     explain: 'Inserting at the front moves every item one place right. The other three move nothing.',
   },
   {
@@ -170,6 +174,7 @@ export const questions: Question[] = [
     prompt: 'A list has length 3 and capacity 8. What does that mean?',
     options: ['It holds 8 items, and 3 of them are zero', 'It holds 3 items and has room for 5 more', 'It can never hold more than 8', 'It holds 11 items'],
     answer: 1,
+    miss: ['The 5 free places are not items. You can’t read them.', '', 'When it is full, the list moves to a larger block and goes on.', 'Length is already part of capacity. They are not added.'],
     explain: 'Length counts the items, capacity counts the places. The sixth new item would make it move.',
   },
   {
@@ -182,6 +187,7 @@ export const questions: Question[] = [
     prompt: 'Why does a list multiply its room instead of adding 10 places each time?',
     options: ['It uses less memory', 'The moves get rarer as the list grows, so the copying stays under a fixed amount per item', 'Memory only comes in powers of two', 'Reading by position gets faster'],
     answer: 1,
+    miss: ['It uses more: up to half the block may stand empty.', '', 'A block can have any size. Some lists grow by half, not double.', 'Reading takes one sum either way, however large the block is.'],
     explain: 'With 10 more places each time, a list of n items moves n/10 times, and each move is longer than the last. The price of doubling is that up to half the block may stand empty.',
   },
   {

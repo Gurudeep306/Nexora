@@ -7,9 +7,8 @@ import type { Page } from '@/learn/types'
 
 const integers: Page = {
   id: 'integers',
-  title: 'Whole numbers and their limits',
-  summary: 'A number gets a fixed amount of room. What happens when it runs out?',
-  minutes: 8,
+  title: 'Numbers have a limit',
+  summary: 'What happens when the room runs out?',
   blocks: [
     { t: 'viz', algo: 'pl-num-limit', caption: 'Most languages give a whole number a fixed number of bits, so there is a largest one.' },
     { t: 'syntax', id: 'big', title: 'A number that needs more room' },
@@ -20,18 +19,55 @@ const integers: Page = {
       ask: {
         q: 'What is printed?',
         options: ['2147483648', '-2147483648', '0', 'An error'],
-        answer: 1,
+        answer: 1, miss: ['That needs one bit more than there is room for.', '', 'The row of bits does not start again at 0: the first bit means minus.', 'Nothing warns you here. The wrong number is simply printed.'],
         why: 'There is no room for a larger number, so the counter rolls over to the smallest one.',
       },
     },
     { t: 'breakit', id: 'too-big', title: 'A large product', say: 'Multiply it on paper, or trust the program?' },
     {
-      t: 'make',
-      id: 'century',
-      title: 'A century in seconds',
-      task: 'The program prints the seconds in 365 days. Make it print the seconds in **36500** days: `3153600000`.',
-      tests: [{ input: '', output: '3153600000\n' }],
-      hints: ['Change the number of days first and run it. Is the answer right?', 'The answer is more than 2.1 billion. Does it fit in the type?', 'Use the wider type from the syntax card, and make sure the sum itself is worked out in it.'],
+      t: 'only',
+      langs: ['c', 'cpp', 'java', 'go', 'rust'],
+      blocks: [
+        {
+          t: 'make',
+          id: 'century',
+          title: 'A century in seconds',
+          task: 'The program turns days into seconds. It is right for a year, and wrong for a century: 36500 days. Make both right.',
+          tests: [
+        { input: '365\n', output: '31536000\n' },
+        { input: '36500\n', output: '3153600000\n' },
+        { input: '1\n', output: '86400\n' },
+      ],
+          hints: ['Run it. What does the second test print, and what should it be?', 'The answer is more than 2.1 billion. Does it fit in the type?', 'Use the wider type from the syntax card, and turn `days` into it before the first `*`.'],
+          slips: [
+        { id: 'late', out: ['31536000\n', '-1141367296\n', '86400\n'], say: 'A negative time: the sum ran out of room before it was stored. Which number is widened, and when?', langs: ['c', 'cpp', 'java', 'go'] },
+        { id: 'minutes', out: ['525600\n', '52560000\n', '1440\n'], say: 'Those are minutes. One more times 60.' },
+        { id: 'hours', out: ['8760\n', '876000\n', '24\n'], say: 'Those are hours. Then come the minutes, and then the seconds.' },
+      ],
+        },
+      ],
+    },
+    {
+      t: 'only',
+      langs: ['python', 'js'],
+      blocks: [
+        {
+          t: 'make',
+          id: 'chain',
+          title: 'The news travels',
+          task: 'Each round makes the number of people 3 times as large: after `n` rounds it is 3 to the power n. Print every digit, for 100 rounds too.',
+          tests: [
+        { input: '4\n', output: '81\n' },
+        { input: '100\n', output: '515377520732011331036461129765621272702107522001\n' },
+        { input: '50\n', output: '717897987691852588770249\n' },
+      ],
+          hints: ['Run it. The answer for 100 rounds is no longer a whole number you can read.', '`**` means "to the power". What kind of number does this program start with?', 'Use the kind of whole number that has no limit: see the syntax card.'],
+          slips: [
+        { id: 'rounded', out: ['81\n', '515377520732011324194596268868618440852459487232\n', '717897987691852578422784\n'], say: 'It starts right and ends wrong: a decimal keeps only about 16 digits. Work in whole numbers from the start.' },
+        { id: 'times', out: ['12\n', '300\n', '150\n'], say: 'That is 3 times n. Each round multiplies by 3 again: a power.' },
+      ],
+        },
+      ],
     },
     { t: 'bridge', id: 'limits', title: 'Sizes in another language', rows: [{ id: 'usual', name: 'The usual type' }, { id: 'big', name: 'More room' }, { id: 'past', name: 'Past the limit' }] },
     { t: 'check', ids: ['pn-int-size', 'pn-int-why', 'pn-int-next'] },
@@ -55,7 +91,6 @@ const division: Page = {
   id: 'division',
   title: 'Division and remainders',
   summary: 'How many whole times, and what is left over.',
-  minutes: 10,
   blocks: [
     { t: 'viz', algo: 'pl-num-share', caption: 'Whole division counts the full bags. The remainder is what doesn\'t fill one.' },
     { t: 'md', md: 'The remainder sign is `%`. It has nothing to do with percent.' },
@@ -67,7 +102,7 @@ const division: Page = {
       ask: {
         q: 'What are the two lines?',
         options: ['5.75, then 0', '5, then 3', '6, then 1', '3, then 5'],
-        answer: 1,
+        answer: 1, miss: ['/ gives a whole number here, and % gives the rest.', '', 'A whole division never rounds up.', 'The count of full shares comes first, then the rest.'],
         why: '4 fits into 23 five times, which makes 20. 3 are left.',
       },
     },
@@ -77,9 +112,17 @@ const division: Page = {
       t: 'make',
       id: 'hours',
       title: 'Minutes to hours',
-      task: 'Turn 500 minutes into hours and minutes. Print `8 20`.',
-      tests: [{ input: '', output: '8 20\n' }],
+      task: 'Turn minutes into hours and minutes. 500 minutes are `8 20`.',
+      tests: [
+        { input: '500\n', output: '8 20\n' },
+        { input: '60\n', output: '1 0\n' },
+        { input: '45\n', output: '0 45\n' },
+      ],
       hints: ['How many times does 60 fit into 500?', 'That is the whole division by 60. The rest is the remainder.', 'Print both on one line, with a space between.'],
+      slips: [
+        { id: 'swapped', out: ['20 8\n', '0 1\n', '45 0\n'], say: 'Both numbers are right, in the wrong order. Hours first.' },
+        { id: 'all', out: ['8 500\n', '1 60\n', '0 45\n'], say: 'The hours are right. The second number is what is left after them, not all the minutes.' },
+      ],
     },
     { t: 'bridge', id: 'division', title: 'Division in another language', rows: [{ id: 'whole', name: 'Whole division' }, { id: 'slash', name: 'The / sign' }, { id: 'minus', name: 'A negative number' }] },
     { t: 'check', ids: ['pn-div-clock', 'pn-div-even', 'pn-div-range'] },
@@ -101,8 +144,7 @@ const division: Page = {
 const floats: Page = {
   id: 'floats',
   title: 'Numbers with a fraction',
-  summary: 'Why 0.1 + 0.2 is not quite 0.3, and what to do about it.',
-  minutes: 9,
+  summary: 'Why 0.1 + 0.2 is not quite 0.3.',
   blocks: [
     { t: 'viz', algo: 'pl-num-stored', caption: 'Decimals are stored in binary with limited room, so most are a tiny bit off.' },
     { t: 'md', md: 'The value stays a little off. You choose how many digits to show. `==` asks: are both sides the same?' },
@@ -114,7 +156,7 @@ const floats: Page = {
       ask: {
         q: 'What is printed?',
         options: ['true', 'false', '0.3', 'An error'],
-        answer: 1,
+        answer: 1, miss: ['On paper, yes. In binary, 0.1 and 0.2 are both a little off.', '', 'The program prints the answer to a question, not the sum.', 'You may compare two decimals. It is just not wise.'],
         why: 'Both sides are stored a tiny bit off, and not by the same amount.',
       },
     },
@@ -123,9 +165,17 @@ const floats: Page = {
       t: 'make',
       id: 'average',
       title: 'Average mark',
-      task: 'Print the average of the three marks with **one** digit after the point: `82.3`.',
-      tests: [{ input: '', output: '82.3\n' }],
+      task: 'Print the average of the three marks with **one** digit after the point: `82.3` for 70, 85 and 92.',
+      tests: [
+        { input: '70 85 92\n', output: '82.3\n' },
+        { input: '10 20 40\n', output: '23.3\n' },
+        { input: '1 2 2\n', output: '1.7\n' },
+      ],
       hints: ['Add the three marks, then divide by 3. Brackets first.', 'The full answer is 82.333…, so the digits must be limited.', 'Use the syntax card above, with 1 where it has 2.'],
+      slips: [
+        { id: 'part', out: ['185.7\n', '43.3\n', '3.7\n'], say: 'Only c was divided by 3. The other two have to be divided too.' },
+        { id: 'two', out: ['82.33\n', '23.33\n', '1.67\n'], say: 'The average is right, with one digit too many. Ask for 1 digit, not 2.' },
+      ],
     },
     { t: 'bridge', id: 'decimals', title: 'Decimals in another language', rows: [{ id: 'type', name: 'The type' }, { id: 'two', name: 'Show two digits' }, { id: 'near', name: 'Nearly equal?' }] },
     { t: 'check', ids: ['pn-fl-money', 'pn-fl-exact', 'pn-fl-near'] },
@@ -148,7 +198,6 @@ const operators: Page = {
   id: 'operators',
   title: 'What goes first',
   summary: 'The order of operations, powers and roots.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-num-order', caption: 'As in maths: brackets, then * and /, then + and -.' },
     { t: 'syntax', id: 'order', title: 'Read it in the right order' },
@@ -159,7 +208,7 @@ const operators: Page = {
       ask: {
         q: 'What are the two lines?',
         options: ['9, then 40', '3, then 40', '3, then 32', '9, then 32'],
-        answer: 2,
+        answer: 2, miss: ['Left to right: 10 - 4 first. And * goes before +.', '* goes before +, so it is 2 + 30.', '', '4 - 3 is not done first. Start at the left.'],
         why: 'Equal signs go from left to right: 10 - 4 is 6, minus 3 is 3. In the second sum, * goes before +.',
       },
     },
@@ -168,9 +217,17 @@ const operators: Page = {
       t: 'make',
       id: 'two-orders',
       title: 'Two orders',
-      task: 'One order is 3 books and one delivery. The program should print the price of **two** orders, `290`, but it prints 170. Fix it.',
-      tests: [{ input: '', output: '290\n' }],
+      task: 'One order is 3 books and one delivery. The program should print the price of **two** orders: `290` for 40 and 25. Fix it.',
+      tests: [
+        { input: '40 25\n', output: '290\n' },
+        { input: '10 5\n', output: '70\n' },
+        { input: '100 0\n', output: '600\n' },
+      ],
       hints: ['What does one order cost? 40 * 3 + 25.', 'The whole order must be doubled, not only the delivery.', 'Put brackets around the order.'],
+      slips: [
+        { id: 'books', out: ['265\n', '65\n', '600\n'], say: 'The books are doubled, the delivery is not. Double the whole order.' },
+        { id: 'one', out: ['145\n', '35\n', '300\n'], say: 'That is one order. The task wants two.' },
+      ],
     },
     { t: 'bridge', id: 'operators', title: 'Powers and roots in another language', rows: [{ id: 'power', name: '5 squared' }, { id: 'root', name: 'Square root' }, { id: 'caret', name: 'The ^ sign' }] },
     { t: 'check', ids: ['pn-op-trace', 'pn-op-brackets', 'pn-op-left'] },
@@ -192,8 +249,7 @@ const operators: Page = {
 const conversions: Page = {
   id: 'conversions',
   title: 'From one kind to another',
-  summary: 'Cut, round, or read a number out of text.',
-  minutes: 8,
+  summary: 'Cut, round, or read it from text.',
   blocks: [
     { t: 'viz', algo: 'pl-num-convert', caption: 'Converting to a whole number cuts the fraction off. Rounding is something else.' },
     { t: 'syntax', id: 'cut', title: 'Cut the fraction off' },
@@ -204,7 +260,7 @@ const conversions: Page = {
       ask: {
         q: 'What is printed?',
         options: ['4 -4', '3 -4', '4 -3', '3 -3'],
-        answer: 3,
+        answer: 3, miss: ['Cutting is not rounding. The .99 is dropped.', 'The minus side is cut as well: -3.99 loses its .99.', 'The .99 is dropped, not rounded up.', ''],
         why: 'The fraction is cut off on both sides of zero, so both move towards 0.',
       },
     },
@@ -215,8 +271,16 @@ const conversions: Page = {
       id: 'percent',
       title: 'Percent right',
       task: '45 of 60 answers are right. Print the percentage as a whole number: `75`.',
-      tests: [{ input: '', output: '75\n' }],
-      hints: ['Percent means "out of 100", so multiply by 100.', 'In which order? 45 divided by 60 is less than 1.', 'Multiply by 100 first, then divide. In Python use `//` for a whole number.'],
+      tests: [
+        { input: '45 60\n', output: '75\n' },
+        { input: '1 3\n', output: '33\n' },
+        { input: '10 10\n', output: '100\n' },
+      ],
+      hints: ['Percent means "out of 100", so multiply by 100.', 'In which order? 45 divided by 60 is less than 1.', 'Multiply by 100 first, then use the whole division from the second page of this stop.'],
+      slips: [
+        { id: 'early', out: ['0\n', '0\n', '100\n'], say: 'The division came first and cut everything below 1 to 0. Multiply first.' },
+        { id: 'upside', out: ['133\n', '300\n', '100\n'], say: 'The other way round: that is how much the total is of the right answers.' },
+      ],
     },
     {
       t: 'bridge',

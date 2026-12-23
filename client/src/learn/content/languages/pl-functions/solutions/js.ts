@@ -28,5 +28,30 @@ const numbers = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Nu
 if (numbers.length === 1) console.log(total(numbers[0]));
 else console.log(total(numbers[0], numbers[1]));
 `,
+  four: prog`
+function max2(a, b) {
+  return a > b ? a : b;
+}
+
+function max4(a, b, c, d) {
+  return max2(max2(a, b), max2(c, d));
+}
+
+const [a, b, c, d] = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+console.log(max4(a, b, c, d));
+`,
+  area: prog`
+function areaRect(w, h) {
+  return w * h;
+}
+
+function areaSquare(side) {
+  return areaRect(side, side);
+}
+
+const sizes = require("fs").readFileSync(0, "utf8").trim().split(/\s+/).map(Number);
+if (sizes.length === 2) console.log(areaRect(sizes[0], sizes[1]));
+else console.log(areaSquare(sizes[0]));
+`,
 }
 export default solutions

@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "aSb is not needed",
+  "hint": "No pair is forced: a’s and b’s also come alone.",
+  "rules": [
+    "S → aSb | aS | Sb | ε"
+  ],
+  "tries": [
+    "aabbb",
+    "aaab",
+    "ba"
+  ]
+}

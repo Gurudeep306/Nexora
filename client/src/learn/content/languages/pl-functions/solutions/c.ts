@@ -57,5 +57,42 @@ int main(void) {
     return 0;
 }
 `,
+  four: prog`
+#include <stdio.h>
+
+int max2(int a, int b) {
+    return a > b ? a : b;
+}
+
+int max4(int a, int b, int c, int d) {
+    return max2(max2(a, b), max2(c, d));
+}
+
+int main(void) {
+    int a, b, c, d;
+    if (scanf("%d %d %d %d", &a, &b, &c, &d) != 4) return 1;
+    printf("%d\n", max4(a, b, c, d));
+    return 0;
+}
+`,
+  area: prog`
+#include <stdio.h>
+
+int area_rect(int w, int h) {
+    return w * h;
+}
+
+int area_square(int side) {
+    return area_rect(side, side);
+}
+
+int main(void) {
+    int w, h;
+    int count = scanf("%d %d", &w, &h);
+    if (count == 2) printf("%d\n", area_rect(w, h));
+    else printf("%d\n", area_square(w));
+    return 0;
+}
+`,
 }
 export default solutions

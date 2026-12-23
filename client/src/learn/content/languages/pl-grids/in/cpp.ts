@@ -30,20 +30,18 @@ std::cout << g[r][c] << "\n";      // @row,item
 int g[2][3] = {{7, 2, 9},          // @start,row
                {4, 8, 1}};
 std::cout << g[r][c] << "\n";      // @where,item
-// a vector of vectors keeps each row apart
+// a vector of vectors: rows apart
 `,
     'pl-grid-walk': prog`
 int sum = 0;                          // @byRowStart
 for (int r = 0; r < rows; r++) {
-    for (int c = 0; c < cols; c++) {
+    for (int c = 0; c < cols; c++)
         sum += g[r][c];               // @byRow
-    }
 }
 sum = 0;                              // @byColStart
 for (int c = 0; c < cols; c++) {
-    for (int r = 0; r < rows; r++) {
+    for (int r = 0; r < rows; r++)
         sum += g[r][c];               // @byCol
-    }
 }
 std::cout << sum << "\n";             // @after
 `,

@@ -12,7 +12,7 @@ import { Inline } from '../../md'
 import type { Block, Slip } from '../../types'
 import { CodeText } from './Code'
 import { Done } from './ArrangeBlock'
-import { Beat, FromPack, getPack, useTopicPack } from './packs'
+import { Beat, FromPack, getPack, useAnswered, useTopicPack } from './packs'
 import { savePassed, usePassed } from './passed'
 import { TargetPick, useTarget } from './target'
 
@@ -142,6 +142,7 @@ type State = { at: 'idle' } | { at: 'running' } | { at: 'failed'; message: strin
 
 function MakeTask({ b, m, lang, topic, head }: { b: Make; m: PackMake; lang: PlLang; topic: string; head?: ReactNode }) {
   const { items } = useProgress()
+  const answered = useAnswered()
   const item = qKey(`${topic}/${b.id}`)
   const key = draftKey(topic, b.id, lang)
   // A project's next step goes on from the student's own program, once that has passed.
@@ -175,6 +176,8 @@ function MakeTask({ b, m, lang, topic, head }: { b: Make; m: PackMake; lang: PlL
       const ok = !reply.compileError && passed.every(Boolean)
       if (ok) savePassed(topic, b.id, lang, code)
       if (ok || !isDone(items[item])) mark(item, ok ? 'correct' : 'wrong')
+      // Running the program they were given is a look, not a try.
+      if (ok || code !== m.starter) answered('make', b.id, ok, { pick: reply.compileError ? 'compile' : slipOf(b, lang, reply)?.id })
     } catch (e) {
       const busy = e instanceof ApiError && (e.status === 429 || e.status === 503)
       setState({ at: 'failed', message: busy ? 'The runner is busy. Wait a moment, then run it again.' : e instanceof ApiError ? e.message : 'Could not reach the code runner. Check your connection and try again.' })

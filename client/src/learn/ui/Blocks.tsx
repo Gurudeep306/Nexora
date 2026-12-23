@@ -16,7 +16,7 @@ import { CodeTabs } from './CodeTabs'
 import { LocalQuestion } from './pl/LocalQuestion'
 import { PythonBlock } from './PythonBlock'
 import { InkLabBlock as LabBlock } from './InkLabBlock'
-import { useTopicPack } from './pl/packs'
+import { useAnswered, useTopicPack } from './pl/packs'
 import { animationOf } from '../content/languages/pack'
 import { PL_LANGS, usePlLang, type PlLang } from '../content/languages/langs'
 import { AI_BOOKS } from '../content/ai/web.gen'
@@ -76,6 +76,7 @@ function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; ban
 function Figure({ b, syncTo }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null }) {
   const algo = getAlgorithm(b.algo)
   const t = useTopicPack()
+  const answered = useAnswered()
   const own = t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
   if (!algo) return <p className="text-state-error">Missing animation: {b.algo}</p>
   return (
@@ -84,7 +85,7 @@ function Figure({ b, syncTo }: { b: Extract<Block, { t: 'viz' }>; syncTo?: numbe
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} own={own} />}
+      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} own={own} onAnswer={own && ((ok) => answered('ask', b.algo, ok))} />}
       {b.caption && <p className="nr-figure-caption"><Inline text={b.caption} /></p>}
     </figure>
   )

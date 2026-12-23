@@ -1,0 +1,13 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "Every string forces its steps",
+  "rules": [
+    "S → aSb | ab"
+  ],
+  "tries": [
+    "aaabbb",
+    "ab"
+  ],
+  "max": 8
+}

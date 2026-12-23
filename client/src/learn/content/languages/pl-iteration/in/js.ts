@@ -43,9 +43,10 @@ const total = xs             // @start
 console.log(total);          // @after
 `,
     'pl-it-lazy': prog`
-nums                         // @start
-  // nums.values() makes it lazy
-  .filter((n) => n % 2 === 1) // @filter
+const mode = "{=mode}";    // @start
+const it = mode === "eager"
+  ? nums : nums.values();
+it.filter((n) => n % 2 === 1) // @filter
   .map((n) => n * n)         // @map
   .find((s) => s > limit);   // @find,none
 `,

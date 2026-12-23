@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Who pays for each c?",
+  "hint": "Count the c’s that each rule writes.",
+  "rules": [
+    "S → aSc | T",
+    "T → bbTc | ε"
+  ],
+  "means": {
+    "S → aSc": "One c for one a.",
+    "T → bbTc": "One c for two b’s."
+  },
+  "tries": [
+    "abbbbccc",
+    "abbcc",
+    "abc"
+  ]
+}

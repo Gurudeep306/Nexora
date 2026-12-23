@@ -1362,7 +1362,7 @@
           "reason": "Accept on $L$ + reject on the complement = halts on every input with the correct answer — the definition of deciding."
         }
       ],
-      "shortcut": "Decider = total + correct. Only (D) pins down the verdict on every string; totality then follows automatically.",
+      "shortcut": "Test every option on one string inside L and one outside. A promises only that M stops, B says nothing outside L, C says nothing inside L. Only D fixes both answers.\n\n- **Works when:** you ask for both strings. “Decides” means a yes inside and a no outside.\n- **Fails when:** the question says “recognises”. Then silence outside L is allowed, and rejecting there is not required.",
       "pitfalls": [
         "Treating \"halts on all inputs\" as the definition of a decider — it must also give the right answer.",
         "Confusing \"decides\" with \"recognises\" (accepts exactly $L$, may loop outside)."
@@ -3333,7 +3333,7 @@
           "reason": "Right-linear: each $a^n$ is produced by the unique chain $S \\to aS$ ($n$ times), $S \\to \\epsilon$."
         }
       ],
-      "shortcut": "A production with the nonterminal on **both** sides of a symbol, or two productions that can build the same string from opposite ends ($S \\to aS \\mid Sa$), is a red flag — try the shortest string first.",
+      "shortcut": "Look for a variable that can come back on both sides. B has `E + E`. C has `aS` and `Sa`, so `a` already has two trees. A and D have one rule for each first symbol. Mark B and C.\n\n- **Works when:** the variable can finish as a string.\n- **Fails when:** it cannot. `S → a | A`, `A → AA` has the sign, but A never finishes, and `a` has one tree.",
       "pitfalls": [
         "Thinking A is ambiguous because it is not regular — ambiguity and regularity are unrelated.",
         "Missing C: the language is just $a^*$, but the grammar (not the language) is what is ambiguous."
@@ -5865,7 +5865,7 @@
           "reason": "$W_1 \\cup W_2$ is all 8 three-bit strings, so the star of the union is every string of length divisible by 3."
         }
       ],
-      "shortcut": "Label every 3-step cycle at the start state: $D_1$ gives $000, 001, 010, 101$ and $D_2$ gives $011, 100, 110, 111$ — complementary halves of $\\{0,1\\}^3$. Disjoint halves ⇒ (C); together all eight ⇒ (D).",
+      "shortcut": "Every way round from the start takes exactly 3 symbols, so list the blocks. $D_1$: 000, 001, 010, 101. $D_2$: 011, 100, 110, 111. No block in common: C is true, A and B are false. Together they are all 8 blocks: D is true.\n\n- **Works when:** all blocks have the **same length**, so a string can be cut into blocks in only one way.\n- **Fails when:** the lengths differ. Blocks {0} and {00} have nothing in common, yet both machines accept `00`.",
       "pitfalls": [
         "Missing that the edge $t \\to s$ is labelled with both symbols, or that $v \\to w$ exists on both $0$ and $1$ — each hides one cycle word.",
         "Arguing about the intersection without the unique-factorisation point: because every block has the same length, a string cannot be cut into blocks in two different ways.",
@@ -6087,7 +6087,7 @@
           "reason": "Push for $a, b$; pop for $c, d$ — one counter. Grammar $S \\to aSd \\mid T \\mid V$, $T \\to aTc \\mid U$, $V \\to bVd \\mid U$, $U \\to bUc \\mid \\epsilon$."
         }
       ],
-      "shortcut": "Draw arcs between the blocks each constraint links. Equalities of sums (A, D) are a single counter — CFL. Arcs that nest (C: $a$–$d$ outside $b$–$c$) — CFL. Arcs that cross (B: $a$–$c$ and $b$–$d$) — not CFL.",
+      "shortcut": "A and D are single equations: yes at sight. Only “and” can hurt, so write B and C as brackets. C is `( [ ] )`, closed properly. B is `( [ ) ]`, crossed. So A, C, D.\n\n- **Works when:** both pairs in the “and” can grow without limit.\n- **Fails when:** one count is limited. With $i = k$ and $j = \\ell \\le 5$ the brackets still cross, but the states remember $j$: context-free.",
       "pitfalls": [
         "Rejecting (A) because $a$ and $c$ both \"add\" and are not adjacent — a signed counter does not care where the $+1$ and $-1$ symbols are.",
         "Treating the question as single-answer: it is multiple-select (three constraints work)."
