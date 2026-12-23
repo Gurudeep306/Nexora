@@ -134,11 +134,11 @@ export const KIND_EXAMPLES: KindExample[] = [
       m.frames = traceFrames(
         trace((t) => {
           const F = t.files('files', [{ id: 'main', name: 'main.py' }, { id: 'prices', name: 'prices.py' }])
-          F.put('main', 'main()', 'main').put('total', 'total()', 'main').use('main', 'total')
+          F.put('main', 'main()', 'main').put('total', 'total()', 'main').link('main', 'total')
           t.step('one', 'Two functions in one file.')
           F.move('total', 'prices').role('total', 'active')
           t.step('move', 'total moves to a file of its own.')
-          F.clear().use('main', 'total', { label: 'import', role: 'active' })
+          F.clear().link('main', 'total', { label: 'import', role: 'active' })
           t.step('use', 'main imports it.')
         }),
       )

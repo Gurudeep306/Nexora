@@ -53,7 +53,7 @@ In the order they stand on a page:
   `javac`, `java`, `python3`, `node`, `go`, `rustc`, or the program just built (`./shop`). `fails: true` for one that must end
   with an error. Write `…` for what changes from run to run (`Ran 3 tests in …s`); a line of only `…` stands for any lines.
 - **Drawing files** in an animation: `t.files(id, [{ id, name }])`, then `put(part, text, file)`, `move(part, file)`,
-  `use(from, to, { label })` and `role(part, role)`. A file is a band, its functions are boxes, and an arrow says
+  `link(from, to, { label })` and `role(part, role)`. A file is a band, its functions are boxes, and an arrow says
   that one uses the other.
 
 Questions in the bank can speak the reader's language: `questions[id]` in the pack goes over the shared one.

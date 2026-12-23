@@ -211,8 +211,8 @@ export const tool: Algorithm = {
       /** One test at a time: the arrows of the last one go, its result stays. */
       const run = (id: string, before?: string) => {
         F.clear()
-        if (before) F.unuse('run', before).unuse(before, 'cost')
-        F.touch('run', id, { role: 'active' }).touch(id, 'cost', { role: 'active' })
+        if (before) F.unlink('run', before).unlink(before, 'cost')
+        F.link('run', id, { role: 'active' }).link(id, 'cost', { role: 'active' })
       }
       run('small')
       F.text('small', `${w.small}: ok`)
@@ -222,14 +222,14 @@ export const tool: Algorithm = {
       t.step('edge', `${w.cost}(500) gives 70, not 40. ${w.edge} fails.`)
       t.ask({ q: `Does ${w.large} still run?`, answer: stops ? 'No' : 'Yes', wrong: [stops ? 'Yes' : 'No'], why: w.why })
       if (stops) {
-        F.clear().unuse('run', 'edge').unuse('edge', 'cost').role('large', 'dim').role('edge', 'removed')
+        F.clear().unlink('run', 'edge').unlink('edge', 'cost').role('large', 'dim').role('edge', 'removed')
         t.step('stop', w.why ?? 'The program ends at the first failure.')
       } else {
         run('large', 'edge')
         F.text('large', `${w.large}: ok`).role('edge', 'removed')
         t.step('large', `Yes. A failure ends only its own test, so ${w.large} runs and passes.`)
       }
-      F.clear().unuse('run', 'large').unuse('large', 'cost').role('edge', 'removed')
+      F.clear().unlink('run', 'large').unlink('large', 'cost').role('edge', 'removed')
       t.step('report', w.report ?? 'The report: what was asked, what came back, what was wanted.')
     })
   },
