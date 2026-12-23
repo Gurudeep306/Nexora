@@ -92,7 +92,7 @@ lcm(6, 10) = 30 and gcd(6, 10) = 2.
 :::
 
 :::step{why="5 divides 30, so the two can be compared."}
-The larger one is the join.
+5 ∨ 30 = 30, the larger one.
 :::
 
 :::answer
@@ -130,7 +130,7 @@ $2^2 = 4$ upper bounds, and the lowest is {1, 2, 3}.
 :::
 
 :::step{why="A lower bound is inside both sets, and they share nothing."}
-Only ∅.
+The only lower bound is ∅.
 :::
 
 :::answer
@@ -142,11 +142,11 @@ Only ∅.
 Partitions of $\{a, b, c, d\}$ are ordered by “refines”. Find the join and the meet of $ab|c|d$ and $a|bc|d$.
 
 :::step{why="A coarser partition keeps a with b, and also b with c."}
-Then a, b and c share one block, and d may stay alone: the join is abc|d.
+In the join a, b and c share one block, and d may stay alone: abc|d.
 :::
 
 :::step{why="Blocks of the meet lie inside a block of both."}
-The common parts of the blocks are a, b, c, d: the meet is a|b|c|d.
+For the meet take the common parts of the blocks: a|b|c|d.
 :::
 
 :::answer
@@ -181,11 +181,11 @@ You are looking for **one** bad pair. Test only pairs that cannot be compared.
 0 is below a and b. Both a and b are below c, and both are below d. c and d are below 1. Is this a lattice?
 
 :::step{why="There is one top and one bottom, so the quick test does not refuse it."}
-Take the pair a, b.
+Test the pair a, b.
 :::
 
 :::step{why="c and d are both above a and b, and cannot be compared."}
-Two lowest upper bounds, so no join.
+a and b have two lowest upper bounds, so no join.
 :::
 
 :::answer
@@ -213,11 +213,11 @@ With a greatest element, test only the meets. If every pair has a meet, all join
 Which of these is a lattice under “divides”: $\{1, 2, 3, 6\}$, $\{1, 2, 3\}$, $\{2, 4, 8\}$?
 
 :::step{why="2 and 3 have no upper bound in {1, 2, 3}."}
-The second one is out.
+$\{1, 2, 3\}$ is out.
 :::
 
-:::step{why="A total order always is a lattice."}
-$\{2, 4, 8\}$ is one.
+:::step{why="A total order always is one. In the other set only 2 and 3 need a test: join 6, meet 1."}
+$\{2, 4, 8\}$ is a lattice, and so is $\{1, 2, 3, 6\}$.
 :::
 
 :::answer
@@ -251,7 +251,7 @@ $S = \{1, 2, 3, 12\}$ sits inside the lattice of all divisors of 12. Is $S$ a la
 :::
 
 :::step{why="A sublattice must use the joins and meets of the large lattice."}
-There 2 ∨ 3 = 6, and 6 is not in $S$.
+In the large lattice 2 ∨ 3 = 6, and 6 is not in $S$.
 :::
 
 :::answer
@@ -265,8 +265,8 @@ A **lattice**, but **not a sublattice**.
 ::::example{#ex-lattice-five view="row" level="gate" title="All lattices with five elements" adds="fix top and bottom, then arrange the rest" depth="quick"}
 How many different Hasse diagrams of lattices with exactly five elements are there?
 
-:::step{why="A top and a bottom are needed, so three elements stand between them."}
-Sort by the order of these three.
+:::step{why="Every finite lattice has a top and a bottom."}
+Between a top and a bottom stand three elements. Sort by their order.
 :::
 
 :::step{why="Three in a line; two in a line and one beside; one below two; two below one; three side by side."}
@@ -356,8 +356,8 @@ Ask for a single top and a single bottom. Then look for a crossed square and giv
 ::::example{#ex-complete-meet view="row" level="easy" title="Two sets under a top" adds="a missing meet asks for one set" depth="quick"}
 $S = \{\{a, b\}, \{b, c\}, \{a, b, c\}\}$. Does it need $\{b\}$, or does ∅ do as well?
 
-:::step{why="The two smaller sets have no common lower bound."}
-Any one set inside both repairs it.
+:::step{why="So far nothing in S lies inside both. The top is there already."}
+The two smaller sets need a meet, and any one set inside both gives it.
 :::
 
 :::answer
@@ -372,11 +372,11 @@ One set, and **either** of the two works. If the options offer only one of them,
 Which of these are complete lattices: ℕ with ≤, the closed interval [0, 1] of real numbers, the subsets of ℕ?
 
 :::step{why="In ℕ every pair has a join, but the set of all numbers has no upper bound."}
-A lattice, not complete.
+ℕ is a lattice, but not complete.
 :::
 
-:::step{why="Every set of reals in [0, 1] has a least upper bound there. Unions of any many sets are sets."}
-The other two are complete.
+:::step{why="Every set of reals in [0, 1] has a least upper bound there. The union of any family of subsets of ℕ is again one."}
+[0, 1] and the subsets of ℕ are complete.
 :::
 
 :::answer
@@ -404,14 +404,14 @@ A middle number is needed. Only 6 is a multiple of 2 and 3 that divides 12 and 1
 ::::
 
 ::::example{#ex-complete-sets view="row" level="gate" title="Necessary or just nice?" adds="reject an option that adds more than the pairs ask for" depth="quick"}
-$S = \{\{1\}, \{2\}, \{1, 2, 3\}, \{1, 2, 4\}, \{1, 2, 3, 4\}\}$. Which sets are necessary and sufficient to make $S$ a lattice under ⊆: ∅ alone, or ∅ and {1, 2}?
+$S = \{\{1\}, \{2\}, \{1, 2, 3\}, \{1, 2, 4\}, \{1, 2, 3, 4\}\}$ is ordered by ⊆. Which sets are necessary and sufficient to make it a lattice: ∅ alone, or ∅ and {1, 2}?
 
 :::step{why="{1} and {2} have no common lower bound."}
 ∅ is needed.
 :::
 
 :::step{why="{1, 2, 3} and {1, 2, 4} have the lower bounds {1}, {2} and ∅, without a highest one."}
-Here {1, 2} is needed too: it is the crossed square.
+{1, 2} is needed too, in the middle of a crossed square.
 :::
 
 :::answer
@@ -475,11 +475,11 @@ Put middle elements for x, y, z into the two small lattices that break most fals
 Simplify $x \wedge (x \vee (y \wedge z))$ and $x \vee (y \wedge x)$.
 
 :::step{why="Whatever y ∧ z is, x is below x ∨ (y ∧ z)."}
-The first is x.
+$x \wedge (x \vee (y \wedge z)) = x$.
 :::
 
 :::step{why="y ∧ x is below x."}
-The second is x as well.
+$y \wedge x$ joined with x gives x as well.
 :::
 
 :::answer
@@ -509,11 +509,11 @@ Both parts are below the right side, so their join is too.
 In a lattice $a \le b$. What is always true for $a \vee c$ and $b \vee c$? Can they be equal although $a < b$?
 
 :::step{why="b ∨ c is above b, so above a, and it is above c."}
-It is an upper bound of a and c, so $a \vee c \le b \vee c$.
+$b \vee c$ is an upper bound of a and c, so $a \vee c \le b \vee c$.
 :::
 
 :::step{why="In the pentagon with a below b and c beside them, both joins are the top."}
-They can be equal.
+The two joins can be equal.
 :::
 
 :::answer

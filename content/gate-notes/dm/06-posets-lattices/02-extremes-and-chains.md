@@ -81,11 +81,11 @@ Write T on everything above a true element and F on everything below a false one
 How many minimal and how many maximal elements has $\{2, 3, \dots, 10\}$ under “divides”?
 
 :::step{why="A number has nothing below it here when no smaller number from 2 on divides it."}
-The primes 2, 3, 5 and 7.
+Minimal are the primes 2, 3, 5 and 7.
 :::
 
 :::step{why="A number is maximal when its double is larger than 10."}
-6, 7, 8, 9 and 10.
+Maximal are 6, 7, 8, 9 and 10.
 :::
 
 :::answer
@@ -137,8 +137,8 @@ The subsets stand in the order 000, 001, …, 111.
 ::::example{#ex-ends-well view="row" level="medium" title="Well-ordered or only total?" adds="every non-empty subset must have a least element" depth="quick"}
 A total order is a **well-order** when every non-empty subset has a least element. Which are well-orders under ≤: the natural numbers, the integers, the real numbers from 0 to 1?
 
-:::step{why="Take any member n of a subset of ℕ. Only finitely many numbers are below it."}
-Go down as far as you can: you stop at a least element.
+:::step{why="Take any member n of the subset. Only finitely many numbers are below it, so going down must stop."}
+In ℕ every non-empty subset has a least element.
 :::
 
 :::step{why="Below every integer there is another. Below every real x > 0 there is x/2."}
@@ -161,8 +161,8 @@ b true: a is free. That gives 2.
 b false, a true: 2.
 :::
 
-:::step{why="Both false: c and d are free."}
-4 more.
+:::step{why="Nothing forces c or d, so both are free."}
+b false, a false: $2 \cdot 2 = 4$.
 :::
 
 :::answer
@@ -201,11 +201,11 @@ Under “divides” on $\{1, \dots, 8\}$: how long is the longest chain, and how
 :::
 
 :::step{why="Twice 5 is already 10, so none of 5, 6, 7, 8 divides another."}
-An antichain of 4.
+5, 6, 7, 8 is an antichain of 4.
 :::
 
-:::step{why="The chains 1 2 4 8, then 3 6, then 5, then 7 hold all numbers."}
-Two of the same chain are never in one antichain, so 4 is the most.
+:::step{why="Two elements of one chain are never in the same antichain."}
+The chains 1 2 4 8, then 3 6, then 5, then 7 hold all numbers, so no antichain is larger than 4.
 :::
 
 :::answer
@@ -229,7 +229,7 @@ Found an antichain of k? Try to share all elements out among k chains. If it wor
 - **Example:** 1 to 10: start a chain at each odd number and double. 5 chains, and 6, 7, 8, 9, 10 is an antichain of 5.
 :::
 
-:::proof{#proof-levels title="Why levels give the fewest antichains" depth="deep"}
+:::proof{#proof-levels of="“as few antichains as the longest chain has elements”" depth="deep"}
 Give x the level k when the longest chain that ends at x has k elements. If x is below y, the chain to x can be extended by y, so
 y has a higher level. So no two elements of one level compare: each level is an antichain. With a longest chain of n elements there
 are n levels. Fewer than n antichains are impossible, since the n elements of that chain need n different ones. The second half
@@ -258,8 +258,8 @@ Under “divides”, into how few chains can $\{1, 2, \dots, 10\}$ be shared out
 1 2 4 8, then 3 6, then 5 10, then 7, then 9: 5 chains.
 :::
 
-:::step{why="6, 7, 8, 9 and 10 do not divide each other."}
-They need 5 different chains.
+:::step{why="None of them divides another."}
+6, 7, 8, 9 and 10 need 5 different chains.
 :::
 
 :::answer
@@ -274,11 +274,11 @@ They need 5 different chains.
 How many chains from ∅ to $\{a, b, c\}$ go up one member at a time? And how large is the largest antichain of subsets of a 4-element set?
 
 :::step{why="A chain adds the members one after another, in any order."}
-$3! = 6$ chains.
+From ∅ to $\{a, b, c\}$ there are $3! = 6$ chains.
 :::
 
 :::step{why="Sets of the same size never contain each other, and the middle size has the most sets."}
-$\binom{4}{2} = 6$.
+The largest antichain has $\binom{4}{2} = 6$ sets, those with two members.
 :::
 
 :::answer
@@ -297,11 +297,11 @@ A poset has 10 elements, and its longest chain has 3. What is the least possible
 :::
 
 :::step{why="Three groups of at most 3 hold only 9."}
-One of them has at least 4.
+One of the 3 antichains has at least 4 elements.
 :::
 
 :::answer
-**4**. With one computer per task, 4 computers are busy at some time. The figure reaches 4 exactly.
+**4**. If the tasks are done in 3 rounds, some round holds at least 4. The figure reaches 4 exactly.
 :::
 
 :::machine{#mv-chain-pigeon spec="dm-06-ex-chain-pigeon" depth="quick"}
@@ -410,7 +410,7 @@ The three in the middle can stand in $3! = 6$ ways.
 :::
 
 :::step{why="In half of these rows a stands before b."}
-3 remain.
+With a below b, 3 remain.
 :::
 
 :::answer

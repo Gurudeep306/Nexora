@@ -25,7 +25,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 | 3 | Sets and proofs | `03-sets-and-proofs` | Part C | 4 | 13 | 22 | 2 |
 | 4 | Relations | `04-relations` | Part D | 4 | 13 | 34 | 5 |
 | 5 | Functions | `05-functions` | Part C | 3 | 10 | 24 | 4 |
-| 6 | Partial orders and lattices | `06-posets-lattices` | Part E | 4 | 11 | 24 | 3 |
+| 6 | Partial orders and lattices | `06-posets-lattices` | Part E | 4 | 13 | 24 | 3 |
 | 7 | Monoids and groups | `07-algebraic-structures` | Part F | 5 | 19 | 47 | 11 |
 | 8 | Counting | `08-counting` | Part G | 4 | 16 | 35 | 7 |
 | 9 | Inclusion–exclusion, pigeonhole and sums | `09-inclusion-pigeonhole-sums` | Part H | 3 | 10 | 17 | 2 |
@@ -35,7 +35,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 | 13 | Tours and planar graphs | `13-tours-and-planarity` | Part K | 3 | 7 | 15 | 2 |
 | 14 | Colouring, matching and covers | `14-colouring-and-matching` | Part L | 5 | 12 | 20 | 10 |
 | 15 | Revision | `15-revision` | Part M | 3 | 2 | 0 | 0 |
-| | **Total** | | | **57** | **182** | **392** | **83** |
+| | **Total** | | | **57** | **184** | **392** | **83** |
 
 ## Chapter 1: Propositional logic
 
@@ -361,8 +361,9 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Is it a partial order? | The three properties are tested on pairs; a cycle or a missing loop stops the test and is shown | `it-2007-cs-23` `cse-2006-cs-4` `cse-1997-b-58-b` `cse-1993-ii-a-8-5` |
-| Draw the Hasse diagram | Loops go, shortcuts go, and what is left rises into levels; the reader picks a number and gets its divisors | `cse-2007-cs-26` `cse-1998-b-63-c` `cse-1996-a-2` |
+| Is it a partial order? | The three properties are tested on pairs; a cycle or a missing loop stops the test and is shown | `cse-2006-cs-4` `cse-1997-b-58-b` `cse-1993-ii-a-8-5` |
+| Draw the Hasse diagram | Loops go, shortcuts go, and what is left rises into levels; the reader picks a number and gets its divisors | `cse-1996-a-2` |
+| Orders on pairs, digits and partitions | One element is held and the grid of pairs splits into above, below and neither; with “first part first” the grid becomes one line | `cse-2007-cs-26` `it-2007-cs-23` `cse-1998-b-63-c` |
 
 ### dm-06-02-extremes-and-chains · Extremes, chains and total orders
 
@@ -393,6 +394,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 | Join and meet of a pair | From two elements the common upper bounds light; the lowest of them is the join, if there is one lowest | `cse-2002-b-52-b` `cse-1999-a-28` `cse-1992-b-14-b` |
 | Lattice or not? | Pairs are tried until one has two lowest upper bounds or none; the reader draws an order and gets the failing pair | **`cse-2017-2-cs-21`** `it-2008-it-28` `cse-1994-a-2-9` |
 | What must be added to make a lattice? | The missing meet is asked for by a pair, and only that set is added | `cse-2004-cs-73` |
+| Laws of join and meet | A law typed by the reader is worked out on a small lattice, side by side, until the two results agree or stand on different elements | — |
 
 ### dm-06-04-special-lattices · Distributive, complemented and Boolean lattices
 

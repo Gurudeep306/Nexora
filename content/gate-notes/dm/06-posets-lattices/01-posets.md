@@ -112,7 +112,7 @@ Add (1, 3). It creates no new missing shortcut.
 Is “divides” a partial order on $\{-2, -1, 1, 2\}$?
 
 :::step{why="Every one of them divides itself, and divides is always transitive."}
-Two tests are passed.
+Reflexive and transitive: two tests are passed.
 :::
 
 :::step{why="2 = (−1)(−2) and −2 = (−1)(2)."}
@@ -131,7 +131,7 @@ Two tests are passed.
 In a road map with one-way roads, let $a \le b$ mean “b can be reached from a”. Is this a partial order on the towns?
 
 :::step{why="You can stay where you are, and two trips make one trip."}
-Reflexive and transitive.
+The relation is reflexive and transitive.
 :::
 
 :::step{why="On a round trip two towns reach each other."}
@@ -158,7 +158,7 @@ $R^{-1}$ passes as well.
 :::
 
 :::step{why="R may have (a, b) and S may have (b, a)."}
-Then $R \cup S$ has a two-way pair.
+$R \cup S$ can have a two-way pair.
 :::
 
 :::answer
@@ -211,7 +211,7 @@ How many edges has the Hasse diagram of $\{2, 4, 5, 10, 12, 20, 25\}$?
 2: keep 4 and 10. 12 and 20 are multiples of 4, so they drop out.
 :::
 
-:::step{why="The same for the others."}
+:::step{why="Taking the smallest first makes sure that a shortcut is met after the edges it uses."}
 4: keep 12 and 20. 5: keep 10 and 25, not 20. 10: keep 20.
 :::
 
@@ -393,11 +393,11 @@ In the digit order, is 145 below 265? Is 145 below 1000?
 On $\{0, 1, 2\}^2$ let $(x, y) \le (u, v)$ when $x \le u$ and $y \le v$. How many ordered pairs of elements are in this relation? And in the dictionary order?
 
 :::step{why="x ≤ u has 6 solutions in {0, 1, 2}, and y ≤ v has 6 more, chosen freely."}
-$6 \cdot 6 = 36$.
+Both parts must agree: $6 \cdot 6 = 36$ pairs.
 :::
 
 :::step{why="The dictionary order is total on 9 elements."}
-9 loops and $\binom{9}{2} = 36$ others.
+In the dictionary order: 9 loops and $\binom{9}{2} = 36$ others.
 :::
 
 :::answer
@@ -431,15 +431,15 @@ The three partitions with two blocks cannot be compared.
 On pairs of integers let $(x, y)\,R\,(u, v)$ when $x \le u$ and $y \ge v$. Which kind of relation is it?
 
 :::step{why="Both signs allow equality."}
-Reflexive.
+$R$ is reflexive.
 :::
 
 :::step{why="Both ways at once give x = u and y = v. Each sign is transitive by itself."}
-Antisymmetric and transitive.
+$R$ is antisymmetric and transitive.
 :::
 
 :::step{why="Compare (0, 0) with (1, 1): x grows, but y does not shrink."}
-Not total.
+$R$ is not total.
 :::
 
 :::answer

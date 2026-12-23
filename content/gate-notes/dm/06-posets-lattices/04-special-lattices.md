@@ -81,12 +81,12 @@ Total orders, all subsets of a set, and all divisors of a number are distributiv
 ::::example{#ex-dist-line view="row" level="easy" title="A line, and a square" adds="lattices with up to four elements never fail" depth="quick"}
 Is a total order distributive? Is the lattice $\{0, a, b, 1\}$ with a and b side by side?
 
-:::step{why="In a line, join and meet are the larger and the smaller one."}
-Both sides pick the same element.
+:::step{why="Join and meet are the larger and the smaller one."}
+In a line both sides of the law pick the same element.
 :::
 
 :::step{why="It is the picture of the subsets of a two-element set."}
-Distributive too.
+The square $\{0, a, b, 1\}$ is distributive too.
 :::
 
 :::answer
@@ -139,7 +139,7 @@ Every pair has a join and a meet: a lattice.
 :::
 
 :::step{why="2 has the partners 3 and 5, both with meet 1 and join 30."}
-The diamond.
+2, 3 and 5 between 1 and 30 form the diamond.
 :::
 
 :::answer
@@ -157,7 +157,7 @@ A lattice, **not distributive**.
 :::
 :::pyq{id="cse-2005-cs-9" view="row" title="Name the property of this lattice" tests="fig-twins,trick-same-results" depth="quick"}
 :::
-:::practice{id="nx-dm-06-04-q01" view="row" title="Find the lattices that fail" depth="quick"}
+:::practice{id="nx-dm-06-04-q01" view="row" title="Which lattices are distributive?" depth="quick"}
 :::
 :::practice{id="nx-dm-06-04-q02" view="row" title="Count the failing triples" depth="quick"}
 :::
@@ -182,7 +182,7 @@ a has the complements c and d.
 :::
 
 :::step{why="Everything outside the line of c works."}
-c has a, b and d.
+c has the complements a, b and d.
 :::
 
 :::answer
@@ -240,7 +240,7 @@ Which divisors of 12 have a complement in the lattice of all divisors of 12?
 In the lattice of all divisors of $360 = 2^3 \cdot 3^2 \cdot 5$, how many elements have a complement?
 
 :::step{why="d and 360/d may not share a prime."}
-So d takes each of 8, 9 and 5 completely or not at all.
+d takes each of 8, 9 and 5 completely or not at all.
 :::
 
 :::answer
@@ -327,11 +327,11 @@ A finite Boolean algebra has 2, 4, 8, 16, … elements. Any other number: refuse
 Under “divides”: is $\{1, 2, 3, 6\}$ a Boolean algebra? Is $\{1, 2, 4, 8\}$?
 
 :::step{why="2 and 3 are complements, and 1 and 6 are."}
-The first one is.
+$\{1, 2, 3, 6\}$ is a Boolean algebra.
 :::
 
-:::step{why="The second is a line of four, and 2 in the middle has no complement."}
-It is not, though it has 4 elements.
+:::step{why="It is a line of four, and 2 in the middle has no complement."}
+$\{1, 2, 4, 8\}$ is not, though it has 4 elements.
 :::
 
 :::answer
@@ -369,7 +369,7 @@ $2^5 = 32$ elements, and $5 \cdot 2^4 = 80$ edges.
 :::
 
 :::step{why="A chain adds one member at a time, from none to five."}
-6 elements.
+A longest chain has 6 elements.
 :::
 
 :::answer
@@ -380,8 +380,8 @@ $2^5 = 32$ elements, and $5 \cdot 2^4 = 80$ edges.
 ::::example{#ex-bool-order view="row" level="medium" title="The order hidden in the operations" adds="a ≤ b can be written as an equation" depth="quick"}
 In a Boolean algebra write $\bar{b}$ for the complement of b. Which of these say the same as $a \le b$: $a \wedge \bar{b} = 0$, $\bar{a} \vee b = 1$, $a \vee \bar{b} = 1$?
 
-:::step{why="Read a and b as sets. a ∧ b̄ holds what is in a and not in b."}
-It is empty exactly when a lies inside b.
+:::step{why="Read a and b as sets. a ∧ b̄ holds what is in a and not in b, so it is empty exactly when a lies inside b."}
+$a \wedge \bar{b} = 0$ says the same as $a \le b$.
 :::
 
 :::step{why="Take the complement of both sides of the first equation."}
@@ -389,7 +389,7 @@ $\bar{a} \vee b = 1$ is the same statement.
 :::
 
 :::step{why="The third one swaps the roles of a and b."}
-It says $b \le a$.
+$a \vee \bar{b} = 1$ says $b \le a$.
 :::
 
 :::answer
@@ -401,11 +401,11 @@ The **first two**. For logic this is $a \rightarrow b$ written as $\neg a \vee b
 24, 30 and 128 have 8 divisors each. Which of them give a Boolean algebra?
 
 :::step{why="24 = 2³ · 3 and 128 = 2⁷ contain the square 4."}
-2 has no complement in either.
+In 24 and in 128, 2 has no complement.
 :::
 
 :::step{why="30 = 2 · 3 · 5 is free of squares."}
-All 8 have a complement.
+In 30 all 8 divisors have a complement.
 :::
 
 :::answer

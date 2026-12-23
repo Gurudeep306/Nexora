@@ -40,7 +40,10 @@
     "why": "Two different sets of the same size stand below each other."
    },
    {
-    "answer": "A;C",
+    "answer": [
+     "A",
+     "C"
+    ],
     "why": "Equality is a partial order too: the one in which nothing else can be compared."
    }
   ],
