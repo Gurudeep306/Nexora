@@ -27,7 +27,7 @@ export const ledger: Algorithm = {
   run: (inp: Inputs) => {
     const amounts = list(inp.amounts, [120, 40, 0, -5, 60], 6)
     return trace((t) => {
-      const I = t.array('in', amounts, { label: 'what comes in', index: false })
+      const I = t.array('in', amounts, { label: 'input', inline: true })
       const K = t.array('kept', [], { label: 'expenses', capacity: 6, index: false })
       const kept: number[] = []
       t.step('start', 'An empty list. Every line of input will change it, or not.')
@@ -74,10 +74,10 @@ export const report: Algorithm = {
     const amounts = list(inp.amounts, [40, 120, 20, 30, 60, 30], 6)
     return trace((t) => {
       const names = NAMES.slice(0, amounts.length)
-      const E = t.grid('list', [names.map(String), [...amounts]], { rowLabels: ['category', 'amount'] })
+      const E = t.grid('list', [names.map(String), [...amounts]], { label: 'expenses', dense: true })
       const order: string[] = []
       const sums = new Map<string, number>()
-      const S = t.grid('sums', [0, 1, 2].map(() => ['', '']), { colLabels: ['category', 'sum'] })
+      const S = t.grid('sums', [0, 1, 2].map(() => ['', '']), { colLabels: ['name', 'sum'], dense: true })
       t.step('start', 'The list of expenses, and an empty table for the sums.')
       amounts.forEach((n, i) => {
         const name = names[i]
@@ -123,8 +123,8 @@ export const clean: Algorithm = {
     const text = String(inp.text ?? '').trim() || 'The sea, the SEA!'
     const pieces = text.split(/\s+/).slice(0, 6).map((p) => p.slice(0, 8))
     return trace((t) => {
-      const P = t.array('pieces', pieces, { label: 'split at spaces', index: false })
-      const W = t.array('words', [], { label: 'different words', capacity: 6, index: false })
+      const P = t.array('pieces', pieces, { label: 'split at spaces', dense: true, index: false })
+      const W = t.array('words', [], { label: 'different words', capacity: 6, dense: true, index: false })
       const seen: string[] = []
       t.step('split', 'The text is cut at its spaces. The marks are still there.')
       pieces.forEach((p, i) => {
@@ -165,11 +165,11 @@ export const index: Algorithm = {
   run: () => {
     const lines = [['sea', 'big', 'sea'], ['big'], ['a', 'sea']]
     return trace((t) => {
-      const L = t.grid('text', lines.map((l) => [0, 1, 2].map((c) => l[c] ?? '')), { rowLabels: ['line 1', 'line 2', 'line 3'] })
+      const L = t.grid('text', lines.map((l) => [0, 1, 2].map((c) => l[c] ?? '')), { rowLabels: ['line 1', 'line 2', 'line 3'], dense: true })
       const order: string[] = []
       const count = new Map<string, number>()
       const on = new Map<string, number[]>()
-      const I = t.grid('index', [0, 1, 2].map(() => ['', '', '']), { colLabels: ['word', 'count', 'lines'] })
+      const I = t.grid('index', [0, 1, 2].map(() => ['', '', '']), { colLabels: ['word', 'count', 'lines'], dense: true })
       t.step('start', 'A text of three lines. The table under it is still empty.')
       lines.forEach((words, r) =>
         words.forEach((w, c) => {
@@ -226,7 +226,7 @@ export const walk: Algorithm = {
         M.role(r, c, 'active')
       }
       stand()
-      t.step('start', 'You are the @. # is wall and o is a coin.', { r: 1, c: 1, coins })
+      t.step('start', 'You are the @. # is wall and o is a coin.', { at: '1 1', coins })
       moves.forEach((m, i) => {
         const [down, right, name] = WAY[m]
         const nr = r + down
@@ -237,7 +237,7 @@ export const walk: Algorithm = {
         M.keep('done').role(r, c, 'active')
         if (blocked) {
           if (!off) M.role(nr, nc, 'removed')
-          t.step('stay', off ? `${m}: ${name} is off the map. You stay.` : `${m}: ${name} is a wall. You stay.`, { r: r + 1, c: c + 1, coins })
+          t.step('stay', off ? `${m}: ${name} is off the map. You stay.` : `${m}: ${name} is a wall. You stay.`, { at: `${r + 1} ${c + 1}`, coins })
           return
         }
         M.set(r, c, '.')
@@ -248,11 +248,11 @@ export const walk: Algorithm = {
         if (coin) coins++
         map[r][c] = '.'
         stand()
-        t.step(coin ? 'coin' : 'go', coin ? `${m}: one step ${name}, and the coin is yours.` : `${m}: one step ${name}.`, { r: r + 1, c: c + 1, coins })
+        t.step(coin ? 'coin' : 'go', coin ? `${m}: one step ${name}, and the coin is yours.` : `${m}: one step ${name}.`, { at: `${r + 1} ${c + 1}`, coins })
       })
       M.keep('done').role(r, c, 'active')
       t.print(`at ${r + 1} ${c + 1}`)
-      t.step('print', `The walk ends at row ${r + 1}, column ${c + 1}.`, { r: r + 1, c: c + 1, coins })
+      t.step('print', `The walk ends at row ${r + 1}, column ${c + 1}.`, { at: `${r + 1} ${c + 1}`, coins })
     })
   },
 }
@@ -272,7 +272,7 @@ export const lamp: Algorithm = {
     return trace((t) => {
       const row = ['k', '.', 'D', '.', 'X']
       const M = t.grid('map', [[...row]])
-      const O = t.array('oil', Array.from({ length: oil }, () => 'o'), { label: 'oil left', index: false, capacity: 9 })
+      const O = t.array('oil', Array.from({ length: oil }, () => 'o'), { label: 'oil left', inline: true })
       let at = 1
       let key = false
       let steps = 0

@@ -49,18 +49,18 @@ for (const piece of pieces) {
 console.log(different.size)   // @print
 `,
     'pl-proj-index': prog`
-const counts = new Map()        // @start
+const seen = new Map()        // @start
 const linesOf = new Map()       // @start
 lines.forEach((line, i) => {
   for (const w of line) {
-    const n = counts.get(w) ?? 0
-    counts.set(w, n + 1)        // @count
+    const n = seen.get(w) ?? 0
+    seen.set(w, n + 1)        // @count
     if (!linesOf.has(w))
       linesOf.set(w, new Set())
     linesOf.get(w).add(i + 1)   // @line
   }
 })
-const top = mostUsed(counts)    // @done
+const top = mostUsed(seen)    // @done
 show(top[0], linesOf)           // @print
 `,
     'pl-proj-walk': prog`

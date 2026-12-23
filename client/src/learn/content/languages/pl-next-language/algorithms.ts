@@ -20,8 +20,11 @@ const inOrder = (lang: PlLang, kind: (l: PlLang) => string) => {
   return [lang, ...ALL.filter((l) => l !== lang)].sort((x, y) => kinds.indexOf(kind(x)) - kinds.indexOf(kind(y)))
 }
 
+/** A name and what it says share one box. */
+const short = (l: PlLang) => (l === 'js' ? 'JS' : name(l))
+
 /** Seven languages in two columns, so the names stay large on a phone. */
-const table = (rows: PlLang[]) => Array.from({ length: 4 }, (_, r) => [0, 1].map((c) => (rows[r * 2 + c] ? name(rows[r * 2 + c]) : null)))
+const table = (rows: PlLang[]) => Array.from({ length: 4 }, (_, r) => [0, 1].map((c) => (rows[r * 2 + c] ? short(rows[r * 2 + c]) : null)))
 const place = (rows: PlLang[], l: PlLang) => [Math.floor(rows.indexOf(l) / 2), rows.indexOf(l) % 2]
 
 /* ───────────── One line, two answers ───────────── */
@@ -43,17 +46,17 @@ export const groups: Algorithm = {
     const a = Math.min(99, Math.max(0, Math.trunc(Number(inp.a ?? 7)) || 0))
     const b = Math.min(9, Math.max(1, Math.trunc(Number(inp.b ?? 2)) || 1))
     const whole = String(Math.trunc(a / b))
-    const short = String(Number((a / b).toFixed(3)))
-    const exact = (l: PlLang) => (l === 'python' && Number.isInteger(a / b) ? `${a / b}.0` : short)
+    const point = String(Number((a / b).toFixed(3)))
+    const exact = (l: PlLang) => (l === 'python' && Number.isInteger(a / b) ? `${a / b}.0` : point)
     const mine = EXACT.includes(lang)
     const says = mine ? exact(lang) : whole
-    const others = [`${a}/${b}`, whole, short, `${short}.0`, String(Math.trunc(a / b) + 1)].filter((x) => x !== says && !(x === `${short}.0` && short.includes('.')))
+    const others = [`${a}/${b}`, whole, point, `${point}.0`, String(Math.trunc(a / b) + 1)].filter((x) => x !== says && !(x === `${point}.0` && point.includes('.')))
     return trace((t) => {
       const rows = inOrder(lang, (l) => String(EXACT.includes(l)))
-      const G = t.grid('says', table(rows), { label: `${a} / ${b}` }).role(3, 1, 'dim')
+      const G = t.grid('says', table(rows), { label: `${a} / ${b}`, dense: true }).role(3, 1, 'dim')
       const tell = (l: PlLang, role: 'active' | 'done') => {
         const [r, c] = place(rows, l)
-        G.set(r, c, `${name(l)} ${EXACT.includes(l) ? exact(l) : whole}`)
+        G.set(r, c, `${short(l)} ${EXACT.includes(l) ? exact(l) : whole}`)
         G.role(r, c, role)
       }
       t.step('start', `The same line everywhere: ${a} / ${b}.`)
@@ -130,7 +133,7 @@ export const bytes: Algorithm = {
     const byByte = BYTES.includes(lang)
     const says = byByte ? all.length : letters.length
     return trace((t) => {
-      const L = t.array('letters', letters, { label: 'letters', capacity: 6, index: false })
+      const L = t.array('letters', letters, { label: 'letters', inline: true })
       t.step('start', 'A name, as you read it.')
       const wide = letters.findIndex((_, i) => parts[i].length > 1)
       letters.forEach((_, i) => parts[i].length > 1 && L.role(i, 'active'))
@@ -157,7 +160,7 @@ export const bytes: Algorithm = {
 
 const STOCK: Record<string, number> = { tea: 3, pen: 5 }
 const ABSENT: Partial<Record<PlLang, { group: string; says: string }>> = {
-  python: { group: 'stops', says: 'KeyError' },
+  python: { group: 'stops', says: 'error' },
   rust: { group: 'stops', says: 'panic' },
   cpp: { group: 'zero', says: '0' },
   go: { group: 'zero', says: '0' },
@@ -180,8 +183,8 @@ export const missing: Algorithm = {
     const count = Object.hasOwn(STOCK, key) ? STOCK[key] : undefined
     return trace((t) => {
       const rows = inOrder(lang, (l) => ABSENT[l]!.group)
-      const G = t.grid('says', table(rows), { label: `asked for ${key}` }).role(3, 1, 'dim')
-      const S = t.array('stock', Object.entries(STOCK).map(([k, v]) => `${k} ${v}`), { label: 'stock', index: false })
+      const G = t.grid('says', table(rows), { label: `asked for ${key}`, dense: true }).role(3, 1, 'dim')
+      const S = t.array('stock', Object.entries(STOCK).map(([k, v]) => `${k} ${v}`), { label: 'stock', inline: true })
       t.step('start', 'Two things are in stock.')
       const at = Object.keys(STOCK).indexOf(key)
       if (at >= 0) S.role(at, 'active')
@@ -194,7 +197,7 @@ export const missing: Algorithm = {
       t.ask({ q: byPlace ? `Which place does find say for ${key}?` : `What does ${name(lang)} print for ${key}?`, answer: stops ? 'an error' : says, wrong: wrong.filter((w) => w !== says && !(stops && w === 'an error')).slice(0, 3), why: count === undefined ? 'Each language has its own way to say “nothing”.' : 'The key is there.' })
       const tell = (l: PlLang, role: 'active' | 'done') => {
         const [r, c] = place(rows, l)
-        G.set(r, c, `${name(l)} ${count === undefined ? ABSENT[l]!.says : l === 'c' ? `place ${at}` : count}`)
+        G.set(r, c, `${short(l)} ${count === undefined ? ABSENT[l]!.says : l === 'c' ? `place ${at}` : count}`)
         G.role(r, c, role)
       }
       tell(lang, 'active')

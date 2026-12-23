@@ -178,7 +178,7 @@ export interface Structure {
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]
-  /** array: small cells close together (bit strings, an input tape). */
+  /** array: small cells close together (bit strings, an input tape). grid, filemap: low boxes and narrow gaps, for a phone. */
   dense?: boolean
   /** array: one short row with its name beside it, and no room kept for indexes or tags. */
   inline?: boolean

@@ -231,7 +231,7 @@ function breakLines(text: string, size: number, max: number, mono: boolean, weig
 /** Is this structure's text in wrap mode (its own setting, or the whole run's)? */
 const wraps = (s: Structure | undefined, m: { wrapAll?: boolean }) => !!s && (s.textMode === 'wrap' || (!!m.wrapAll && s.textMode !== 'fit'))
 /** The size a structure's values are drawn at in wrap mode. */
-const wrapSize = (s: Structure | undefined) => (s?.kind === 'table' || s?.kind === 'grid' || s?.kind === 'loop' ? 15 : FONT.valueSize)
+const wrapSize = (s: Structure | undefined) => (s?.kind === 'table' || s?.kind === 'grid' || s?.kind === 'loop' ? 15 : s?.kind === 'filemap' && s.dense ? 14 : FONT.valueSize)
 
 /** How far a value moving along its row leaves it (choreo.ts): past a neighbour, half a box each way; further, a whole box. */
 export function rowLift(dx: number, w: number, h: number) {
@@ -419,7 +419,8 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
         need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
-      } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
+      } else if (s?.kind === 'grid') need = s.dense ? Math.max(34, Math.ceil(textWidth(text, 14)) + 12) : Math.max(44, tw + 18)
+      else if (s?.kind === 'filemap' && s.dense) need = Math.max(44, tw + 12)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' || s?.kind === 'loop' ? 44 : CELL, tw + (s?.kind === 'loop' ? 14 : 24))
       // A variable's box is at least as wide as its name (the caption above it).
@@ -512,12 +513,12 @@ function baseSize(b: Block, m: Metrics, s?: Structure): { w: number; h: number }
   // Chips (a message's words on the wire) and request tokens are pills.
   if (b.group === 'chip' || b.group === 'token') return { w: d, h: PILL_H }
   if (s?.kind === 'table') return { w: d, h: 40 }
-  if (s?.kind === 'grid') return { w: d, h: Math.max(44, Math.min(d, 52)) }
+  if (s?.kind === 'grid') return { w: d, h: s.dense ? 31 : Math.max(44, Math.min(d, 52)) }
   if (b.shape === 'record') return { w: d + REF_W * Math.max(1, b.fields.filter((x) => x.ref).length), h: RECORD_H }
   if (b.shape === 'circle') return { w: d, h: Math.max(CIRCLE, Math.min(d, 64)) }
   if (s?.kind === 'stack') return { w: d, h: 44 }
   if (s?.kind === 'hash') return { w: d, h: 46 }
-  if (s?.dense) return { w: d, h: 34 }
+  if (s?.dense) return { w: d, h: s.kind === 'filemap' ? 30 : 34 }
   if (s?.kind === 'frames') return { w: d, h: CALL.box }
   if (s?.kind === 'loop') return { w: d, h: b.group === 'counter' ? 38 : 34 }
   return { w: d, h: CELL }
@@ -894,13 +895,13 @@ const grid: Builder = (s, f, m) => {
   const { w, h } = size(f, m, s, any)
   // Arrows between cells (a DP table's dependencies) need room to show.
   const gap = Math.max(gridGap(s, f), m.gaps?.[s.id] ?? 0)
-  const pad = 6
+  const pad = s.dense ? 1 : 6
   const left = s.rows?.length ? Math.max(m.heads?.[s.id] ?? 0, ...s.rows.map((t) => textWidth(t, 12.5))) + 14 : 0
   const top = s.colHeads?.length ? 24 : 0
   const out: Placed[] = []
   cells.forEach((row, r) =>
     row.forEach((id, c) => {
-      if (id && f.blocks[id]) out.push({ id, x: left + pad + c * (w + gap), y: top + pad + r * (h + gap), w, h, tagSide: 'bottom', enter: [0, 8] })
+      if (id && f.blocks[id]) out.push({ id, x: left + pad + c * (w + gap), y: top + pad + r * (h + gap), w, h, tagSide: 'bottom', tagless: s.dense, enter: [0, 8] })
     }),
   )
   const nc = Math.max(...cells.map((r) => r.length))
@@ -1301,11 +1302,10 @@ const filemap: Builder = (s, f, m, width) => {
   const place = s.place ?? {}
   const files = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
   if (!files.length) return { blocks: [], trays: [], w: 0, h: 0 }
-  const pad = 12
-  const gapX = 40
-  const gapY = 30
-  const head = 50
-  const bandGap = 30
+  // A few parts beside a lesson's code (`dense`) stand closer than a whole project's files.
+  const [pad, gapX, gapY, head, bandGap] = s.dense ? [6, 14, 20, 25, 16] : [12, 40, 30, 50, 30]
+  // Wrapped as on a phone everywhere: a wide row would be scaled down beside the code, and its text with it.
+  const room = s.dense ? Math.min(width, 300) : width
   const out: Placed[] = []
   const trays: Tray[] = []
   const marks: Mark[] = []
@@ -1319,12 +1319,12 @@ const filemap: Builder = (s, f, m, width) => {
     let rowH = 0
     for (const id of ids) {
       const z = size(f, m, s, id)
-      if (x > pad && x + z.w + pad > width) {
+      if (x > pad && x + z.w + pad > room) {
         x = pad
         rowY += rowH + gapY
         rowH = 0
       }
-      out.push({ id, x, y: rowY, w: z.w, h: z.h, tagSide: 'top', enter: [0, 0] })
+      out.push({ id, x, y: rowY, w: z.w, h: z.h, tagSide: 'top', tagless: s.dense, enter: [0, 0] })
       x += z.w + gapX
       rowH = Math.max(rowH, z.h)
       W = Math.max(W, x - gapX + pad)
@@ -1332,7 +1332,7 @@ const filemap: Builder = (s, f, m, width) => {
     const bandH = rowY + rowH + pad - y
     W = Math.max(W, textWidth(layer.label, 12.5, false, 500) + 2 * pad)
     trays.push({ id: `${s.id}-band-${layer.id}`, x: 0, y, w: 0, h: bandH })
-    marks.push({ id: `${s.id}-name-${layer.id}`, text: layer.label, x: pad, y: y + 19, anchor: 'start', sans: true, tone: 'muted', clear: true })
+    marks.push({ id: `${s.id}-name-${layer.id}`, text: layer.label, x: pad, y: y + (s.dense ? 17 : 19), anchor: 'start', sans: true, tone: 'muted', clear: true })
     y += bandH + bandGap
   }
   for (const t of trays) t.w = W
@@ -1676,7 +1676,7 @@ function gridGap(s: Structure, f: Frame) {
   // Labelled arrows need room for their words between the cells, not only the
   // line: two labels can share one gap, so it grows with the widest of them.
   const widest = Math.max(0, ...inside.map((l) => (l.label ? textWidth(l.label, 12) + 12 : 0)))
-  return widest ? Math.max(44, Math.ceil(widest)) : inside.length || s.spaced ? 30 : 4
+  return widest ? Math.max(44, Math.ceil(widest)) : inside.length || s.spaced ? 30 : s.dense ? 2 : 4
 }
 
 /** Lay out every frame of a run. With `foresight`, structures keep fixed slots for the whole run (planSlots). */

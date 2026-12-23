@@ -472,7 +472,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
           {!compact && <Ctl label="Last step (End)" onClick={() => go(last)} icon={<SkipForward />} />}
           {compact && <Ctl label={focus ? 'Exit full screen (Esc)' : 'Full screen (F)'} onClick={() => setFocus((f) => !f)} icon={focus ? <Minimize2 /> : <Maximize2 />} />}
         </div>
-        <div className={cn('relative flex-1', compact ? 'vzi-scrub-box min-w-[64px]' : 'min-w-[120px]')}>
+        <div className={cn('relative flex-1', compact ? 'vzi-scrub-box min-w-[44px]' : 'min-w-[120px]')}>
           {marks && last > 0 && (
             <div className="viz-marks pointer-events-none absolute inset-x-0 -top-1.5 h-1.5" aria-hidden="true">
               {marks.slice(0, 200).map((m, i) => (

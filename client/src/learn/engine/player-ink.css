@@ -125,6 +125,8 @@
 :root[data-ui='ink'] .vzi .vzi-fit { padding-block: var(--s2); }
 :root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 474px)); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding: var(--s2) var(--s3); }
+/* One row of buttons, also beside a wide code column: a second row falls below the first screen. */
+:root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { column-gap: var(--s2); }
 :root[data-ui='ink'] .vzi[data-compact] .viz-note { padding: var(--s3); }
 @media (width < 40rem) {
   /* The slider has its own thin row over the buttons. */

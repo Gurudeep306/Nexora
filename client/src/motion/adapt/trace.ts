@@ -120,7 +120,7 @@ function grid(c: Ctx, s: Extract<TStructure, { kind: 'grid' }>): MStructure {
     // Settled dependencies stay as quiet arrows; only the ones in play keep their words.
     c.links[id] = { id, from, to, directed: true, label: t === 'base' || t === 'muted' ? undefined : a.label, tone: t }
   })
-  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, regions: [], spaced: c.spaced.has(s.id) }
+  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, dense: s.dense, regions: [], spaced: c.spaced.has(s.id) }
 }
 
 function list(c: Ctx, s: Extract<TStructure, { kind: 'list' }>): MStructure {
@@ -358,7 +358,7 @@ function files(c: Ctx, s: Extract<TStructure, { kind: 'files' }>): MStructure {
   const order = s.parts.map((p) => {
     const id = bid(s.id, p.id)
     place[id] = p.file
-    c.blocks[id] = { id, of: s.id, shape: 'cell', group: 'file', fields: [{ key: 'v', value: p.text }], tone: tone(p.role) }
+    c.blocks[id] = { id, of: s.id, shape: 'cell', group: `file-${p.id}`, fields: [{ key: 'v', value: p.text }], tone: tone(p.role) }
     return id
   })
   for (const u of s.uses) {
@@ -367,7 +367,7 @@ function files(c: Ctx, s: Extract<TStructure, { kind: 'files' }>): MStructure {
     const id = `${s.id}:${from}>${to}`
     c.links[id] = { id, from, to, directed: true, label: u.label, tone: tone(u.role) }
   }
-  return { id: s.id, kind: 'filemap', title: s.label, textMode: 'wrap', layers: s.files.map((f) => ({ id: f.id, label: f.name })), order, place }
+  return { id: s.id, kind: 'filemap', title: s.label, textMode: 'wrap', dense: true, layers: s.files.map((f) => ({ id: f.id, label: f.name })), order, place }
 }
 
 /**
