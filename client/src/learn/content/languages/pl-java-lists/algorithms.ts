@@ -72,8 +72,8 @@ export const walk: Algorithm = {
     const front = i < n >> 1
     return trace((t) => {
       // Where the nodes ended up in memory: anywhere, since each was made on its own.
-      const place = [2, 6, 4, 0, 7, 3].slice(0, n)
-      const cells: (number | string)[] = Array.from({ length: 8 }, () => '')
+      const place = [2, 5, 3, 0, 6, 1].slice(0, n)
+      const cells: (number | string)[] = Array.from({ length: 7 }, () => '')
       place.forEach((p, k) => (cells[p] = a[k]))
       const M = t.array('m', cells, { label: 'memory: a node here and there', index: false })
       M.ptr('first', place[0])
