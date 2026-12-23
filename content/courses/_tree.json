@@ -687,7 +687,8 @@
       {
        "id": "binary-search",
        "title": "Binary search",
-       "href": "/courses/dsa/binary-search"
+       "href": "/courses/dsa/binary-search",
+       "pages": 10
       },
       {
        "id": "intervals",

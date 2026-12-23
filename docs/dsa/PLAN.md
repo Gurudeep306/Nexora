@@ -224,7 +224,7 @@ lessons keep their old page id where the lesson still exists.
 | 12 | Sliding window | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 62 questions, 40 judged problems |
 | 13 | Elementary sorts | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 63 questions, 35 judged problems |
 | 14 | Merge, quick and counting sort | built, in review: 9 lessons, cheatsheet, chapter test; 16 animations, 82 questions, 36 judged problems |
-| 15 | Binary search | planned |
+| 15 | Binary search | built, in review: 8 lessons, cheatsheet, chapter test; 18 animations, 83 questions, 45 judged problems |
 | 16 | Intervals and sweep line | planned |
 | 17 | Linked lists | planned (old version live) |
 | 18 | Stacks | planned |
