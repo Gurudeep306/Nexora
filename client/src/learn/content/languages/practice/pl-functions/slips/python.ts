@@ -1,0 +1,23 @@
+import type { PackSlips } from '../../../pack'
+import { swap } from '../../../swap'
+import s from '../solutions/python'
+
+const slips: PackSlips = {
+  knob: {
+    'one-end': swap(s.knob, ['def clamp(x, low, high):\n    if x < low:\n        return low', 'def clamp(x, low, high):']),
+    'wrong-end': swap(s.knob, ['        return low\n    if x > high:\n        return high', '        return high\n    if x > high:\n        return low']),
+  },
+  milestones: {
+    signed: swap(s.milestones, ['def distance(x, y):\n    if x > y:\n        return x - y', 'def distance(x, y):']),
+    direct: swap(s.milestones, ['print(distance(a, b) + distance(b, c))', 'print(distance(a, c))']),
+  },
+  primes: {
+    'one-too': swap(s.primes, ['def is_prime(k):\n    if k < 2:\n        return False', 'def is_prime(k):']),
+    odd: swap(s.primes, ['    for d in range(2, k):\n        if k % d == 0:\n            return False', '    if k > 2 and k % 2 == 0:\n        return False']),
+  },
+  'day-number': {
+    'no-leap': swap(s['day-number'], ['    if month == 2:\n        if is_leap(year):\n            return 29', '    if month == 2:']),
+    'this-month': swap(s['day-number'], ['for m in range(1, month):', 'for m in range(1, month + 1):']),
+  },
+}
+export default slips

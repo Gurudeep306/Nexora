@@ -1,0 +1,23 @@
+import type { PackSlips } from '../../../pack'
+import { swap } from '../../../swap'
+import s from '../solutions/c'
+
+const slips: PackSlips = {
+  knob: {
+    'one-end': swap(s.knob, ['int clamp(int x, int low, int high) {\n    if (x < low) {\n        return low;\n    }', 'int clamp(int x, int low, int high) {']),
+    'wrong-end': swap(s.knob, ['        return low;\n    }\n    if (x > high) {\n        return high;', '        return high;\n    }\n    if (x > high) {\n        return low;']),
+  },
+  milestones: {
+    signed: swap(s.milestones, ['int distance(int x, int y) {\n    if (x > y) {\n        return x - y;\n    }', 'int distance(int x, int y) {']),
+    direct: swap(s.milestones, ['    printf("%d\\n", distance(a, b) + distance(b, c));', '    printf("%d\\n", distance(a, c));']),
+  },
+  primes: {
+    'one-too': swap(s.primes, ['bool is_prime(int k) {\n    if (k < 2) {\n        return false;\n    }', 'bool is_prime(int k) {']),
+    odd: swap(s.primes, ['    for (int d = 2; d < k; d++) {\n        if (k % d == 0) {\n            return false;\n        }', '    if (k > 2 && k % 2 == 0) {\n        return false;']),
+  },
+  'day-number': {
+    'no-leap': swap(s['day-number'], ['    if (month == 2) {\n        if (is_leap(year)) {\n            return 29;\n        }', '    if (month == 2) {']),
+    'this-month': swap(s['day-number'], ['    for (int m = 1; m < month; m++) {', '    for (int m = 1; m <= month; m++) {']),
+  },
+}
+export default slips
