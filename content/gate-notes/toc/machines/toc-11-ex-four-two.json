@@ -1,0 +1,24 @@
+{
+  "title": "Divisible by 4 and by 2",
+  "hint": "Which part of the condition never says no alone?",
+  "tabs": [
+    "build",
+    "run"
+  ],
+  "tries": [
+    "aaaa",
+    "aab",
+    "aabaa"
+  ],
+  "family": {
+    "kind": "one-count",
+    "of": "a",
+    "m": 4,
+    "n": 2,
+    "when": "both",
+    "alphabet": [
+      "a",
+      "b"
+    ]
+  }
+}

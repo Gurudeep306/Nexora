@@ -174,6 +174,7 @@
         "value": "$0^*1^*$",
         "matchesKey": true
       },
+      "shortcut": "Drop the dead state. The two states left go only one way and both accept, so write their loops in order: $0^*1^*$.\n\n- **Works when:** the arrow between them carries the same symbol as the loop it leads to.\n- **Fails when:** it carries another one. With a loop on 0, an arrow on 1 and again a loop on 0, the answer is $0^*(\\varepsilon+10^*)$, not $0^*0^*$.",
       "pitfalls": [
         "Writing $(0+1)^*$ or $0^*1^+$ — the empty string and pure-0 strings are accepted at A."
       ],
@@ -807,7 +808,8 @@
       "pitfalls": [
         "Thinking the machine must store the whole numbers — it need not if digits arrive LSB-first in pairs."
       ],
-      "verification": "$011 + 011$ (3+3) LSB-first: sums $0$ (c=1), $1$ (c=1), $1$ (c=0) → $110 = 6$ ✔"
+      "verification": "$011 + 011$ (3+3) LSB-first: sums $0$ (c=1), $1$ (c=1), $1$ (c=0) → $110 = 6$ ✔",
+      "shortcut": "Ask what must be carried from one digit to the next. In a sum of two numbers the carry is 0 or 1, so 2 states are enough for any length: True.\n\n- **Works when:** what is carried has a fixed limit.\n- **Fails when:** the two numbers are to be **multiplied**. What is carried grows with the length, so no finite machine can do it."
     },
     "cse-1994-a-3-4": {
       "approach": "Recall what each classical numerical method computes.",
@@ -1003,7 +1005,8 @@
       "pitfalls": [
         "Thinking a subset might be 'bigger' — a subset can only be finite or countably infinite."
       ],
-      "verification": "Examples: evens, primes, $\\emptyset$ — all subsets of $\\mathbb{N}$, all countable."
+      "verification": "Examples: evens, primes, $\\emptyset$ — all subsets of $\\mathbb{N}$, all countable.",
+      "shortcut": "Write the big set as a list and **cross out** what is not in the subset. What is left is still a list. True.\n\n- **Works when:** you go from a countable set down to a part of it.\n- **Fails when:** you turn it round. “Every subset of an uncountable set is uncountable” is false: $\\mathbb{N}$ is a subset of the real numbers."
     },
     "cse-1994-a-4": {
       "approach": "For arbitrary events only inclusion–exclusion is guaranteed; dropping the non-negative intersection term gives Boole's inequality.",
@@ -1690,6 +1693,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "Put $n = 2$. The string `ab` has the substrings `a`, `b` and `ab`: 3. The options give 2, 4, 1 and 3, so only D is left.\n\n- **Works when:** the options are formulas in $n$.\n- **Fails when:** you test $n = 1$ only. A, B and D all give 1 there.",
       "verification": "$n=3$, 'abc': a, b, c, ab, bc, abc = 6 = $3\\cdot4/2$ ✓."
     },
     "cse-1994-a-16": {
@@ -1749,6 +1753,7 @@
           "reason": "Possible by systematic (breadth-first) simulation."
         }
       ],
+      "shortcut": "Skip everything except the pushdown option. Guessing helps a machine with one stack, and no other machine here. Mark C.\n\n- **Works when:** the conversion must work for **every** machine of that kind.\n- **Fails when:** one particular PDA is given. A PDA that guesses the end of the a’s in $a^nb^n$ does have a deterministic equal.",
       "verification": "Even palindromes need a 'guess the middle' step; the language is a known non-DCFL."
     },
     "cse-1994-a-17": {
@@ -1851,6 +1856,7 @@
           "reason": "Arbitrary-length names form a regular language."
         }
       ],
+      "shortcut": "Look for a **copy**. “Declared before use” means that the same name must appear again: $wcw$. A stack returns it backwards, so no grammar checks it: C.\n\n- **Works when:** two places must hold the same word, and the word can be any length.\n- **Fails when:** they must only open and close. `begin` and `end`, or if and else, are brackets, which a grammar handles well.",
       "verification": "The standard compiler-text argument uses $\\{wcw\\}$ to show declaration-before-use is not context-free."
     },
     "cse-1994-a-19": {
@@ -3423,6 +3429,7 @@
           "reason": "(iv) Deciding non-membership needs a guarantee about all of pi's infinitely many digits; not provable, and it would make (ii) true too."
         }
       ],
+      "shortcut": "Read the word **maximal**: the block has exactly x fives. So S may have holes, and A is not certain. Search the digits: if such a block exists you will meet it. A yes always shows itself, so S is RE: B.\n\n- **Works when:** the block must have **exactly** x fives.\n- **Fails when:** it says **at least** x fives. Then S has no holes: it is all numbers, or all up to a largest one, and that is regular.",
       "pitfalls": [
         "Dropping the word \"maximal\": for non-maximal blocks $S$ is downward closed, hence $\\mathbb{N}$ or $\\{0..k\\}$, hence regular.",
         "Forgetting regular ⇒ recursive ⇒ r.e. when only one option may be chosen."
@@ -3454,6 +3461,7 @@
         "value": "No. Counter-example: $L_1 = \\Sigma^*$, $L_2 = \\{a^n b^n\\}$; $L_1 \\cup L_2 = \\Sigma^*$ is regular but $L_2$ is not.",
         "matchesKey": true
       },
+      "shortcut": "Choose $L_2$ first, $\\{a^nb^n\\}$, then any regular $L_1$ around it, such as $a^*b^*$. The union is $L_1$, so the answer is **no**.\n\n- **Works when:** a regular language that contains $L_2$ is allowed as $L_1$.\n- **Fails when:** $L_1$ is finite. Then it can hide only finitely many strings of $L_2$, and $L_2$ is always regular.",
       "pitfalls": [
         "Arguing $L_2 = (L_1 \\cup L_2) - L_1$ — that is only true when $L_1 \\cap L_2 = \\emptyset$."
       ],
@@ -3487,7 +3495,8 @@
       "pitfalls": [
         "Answering $l$ or $2l$: forgetting that a full binary tree with $l$ leaves has $l-1$ internal nodes."
       ],
-      "verification": "With $S \\to AB$, $A \\to a$, $B \\to b$: $w = ab$, $l = 2$: $S \\Rightarrow AB \\Rightarrow aB \\Rightarrow ab$ — 3 steps $= 2(2)-1$."
+      "verification": "With $S \\to AB$, $A \\to a$, $B \\to b$: $w = ab$, $l = 2$: $S \\Rightarrow AB \\Rightarrow aB \\Rightarrow ab$ — 3 steps $= 2(2)-1$.",
+      "shortcut": "Forgotten the formula? Count two cases. Length 1: one step. Length 2: one split and two terminals, 3 steps. Each new symbol costs 2 more, so $2l - 1$.\n\n- **Works when:** every rule is `A → BC` or `A → a`.\n- **Fails when:** unit rules are allowed. With `S → A` and `A → a`, length 1 already takes 2 steps."
     },
     "cse-1994-b-43": {
       "approach": "The stack holds at most one frame per active call; find the frame size and the deepest chain of simultaneously active calls of `fib(n)`.",

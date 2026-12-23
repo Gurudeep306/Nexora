@@ -1,0 +1,10 @@
+{
+  "title": "Neither ends nor starts with a",
+  "kind": "count",
+  "parts": [
+    "(a+b)*a",
+    "a(a+b)*"
+  ],
+  "length": 3,
+  "goal": "out"
+}

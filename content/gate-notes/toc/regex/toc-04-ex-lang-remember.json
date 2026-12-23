@@ -1,0 +1,16 @@
+{
+  "title": "The variable knows the ending",
+  "kind": "grammar",
+  "grammars": [
+    {
+      "name": "Grammar",
+      "rules": "S -> aA | bS\nA -> aA | bB\nB -> aA | bS | eps"
+    }
+  ],
+  "tries": [
+    "aab",
+    "abab",
+    "aba"
+  ],
+  "open": "run"
+}

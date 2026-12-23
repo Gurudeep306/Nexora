@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "two-trees",
+  "title": "Lone a first, or pair first",
+  "hint": "The repaired grammar allows only one of the two.",
+  "rules": [
+    "S → aS | aSb | ε"
+  ],
+  "tries": [
+    "aab",
+    "ab",
+    "aa"
+  ],
+  "max": 6
+}

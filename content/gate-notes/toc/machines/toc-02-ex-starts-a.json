@@ -1,0 +1,20 @@
+{
+ "title": "Starts with a",
+ "hint": "Three states for one symbol of pattern.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "ab",
+  "ba"
+ ],
+ "family": {
+  "kind": "starts",
+  "w": "a",
+  "alphabet": [
+   "a",
+   "b"
+  ]
+ }
+}

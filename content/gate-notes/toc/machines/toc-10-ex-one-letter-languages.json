@@ -1,0 +1,60 @@
+{
+  "kind": "decide",
+  "title": "The diagonal works with one letter",
+  "scene": "flip",
+  "words": [
+    "",
+    "a",
+    "aa",
+    "aaa"
+  ],
+  "rows": [
+    {
+      "name": "all lengths",
+      "cells": [
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "name": "even length",
+      "cells": [
+        "✓",
+        "·",
+        "✓",
+        "·"
+      ]
+    },
+    {
+      "name": "only a",
+      "cells": [
+        "·",
+        "✓",
+        "·",
+        "·"
+      ]
+    },
+    {
+      "name": "a, aaa",
+      "cells": [
+        "·",
+        "✓",
+        "·",
+        "✓"
+      ]
+    }
+  ],
+  "out": "D",
+  "rule": "swap",
+  "start": {
+    "title": "Suppose this is the start of a full list",
+    "text": "The columns are the strings over one letter, by length. A tick means that the string is in the language."
+  },
+  "end": {
+    "title": "D is missing from the list",
+    "text": "D differs from every language in the list at one string. One letter was enough.",
+    "result": "The languages over {a} are uncountable."
+  }
+}

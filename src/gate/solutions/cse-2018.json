@@ -878,7 +878,8 @@
           "reason": "Correct: guaranteed by the subset construction."
         }
       ],
-      "verification": "Classic example: \"the $n$-th symbol from the end is 1\" has an $(n+1)$-state NFA but needs $2^n$ DFA states, ruling out (C)."
+      "verification": "Classic example: \"the $n$-th symbol from the end is 1\" has an $(n+1)$-state NFA but needs $2^n$ DFA states, ruling out (C).",
+      "shortcut": "Test two machines. $\\Sigma^*$ drawn with 2 states has $k = 1$, which kills A and B. “6th from the end” has $n = 7$ and $k = 64 > 49$, which kills C. D is left.\n\n- **Works when:** the claim says *necessarily*.\n- **Fails when:** your example is too small. For “k-th from the end” with $n \\le 6$, option C still holds, and you might keep it."
     },
     "cse-2018-cs-7": {
       "approach": "Recall closure properties of RE languages: closed under union, intersection, concatenation and Kleene star, but not complement; and there are only countably many TMs.",
@@ -938,6 +939,7 @@
           "reason": "False: each RE language has a TM, and TMs are countable."
         }
       ],
+      "shortcut": "RE breaks only under a bar, a minus, and “every subset”. So A is false and B is true. C has the two classes the wrong way round. D is false, because every RE language has a machine, and machines are finite texts that can be listed.\n\n- **Works when:** the operation is a usual one: ∪, ∩, ·, star.\n- **Fails when:** the set is “**all** languages”. That one is uncountable.",
       "verification": "Standard closure table: RE is closed under ∪, ∩, ·, *, but not complement or set difference."
     },
     "cse-2018-cs-8": {
@@ -2111,7 +2113,8 @@
         "Mixing up \"functions from N to {0,1}\" (uncountable) with \"functions from {0,1} to N\" (countable).",
         "Mixing up finite subsets of N (countable) with all subsets of N (uncountable)."
       ],
-      "verification": "Binary encoding: finite subsets of N correspond one-to-one with natural numbers written in binary."
+      "verification": "Binary encoding: finite subsets of N correspond one-to-one with natural numbers written in binary.",
+      "shortcut": "Look at the **domain**. R: a free choice for every number, endless, so uncountable, and C falls. Q: only two choices, so a pair of numbers: countable, and B falls. P: a fraction is a pair of numbers, so A falls. D.\n\n- **Works when:** the values come from a countable set.\n- **Fails when:** they do not. Functions from $\\{0,1\\}$ to the real numbers also make only two choices, and are uncountable."
     },
     "cse-2018-cs-28": {
       "approach": "Concept tested: **the small-model property of ∃*∀* sentences without function symbols**: keep only the witnesses.",
@@ -2703,7 +2706,7 @@
           "reason": "IV is not a CFL, and I (a CFL) is left out."
         }
       ],
-      "shortcut": "Count how many quantities must be compared at once: one balance or two separate pairs is CFL; three equal blocks or a product is not.",
+      "shortcut": "Put $q = 0$. III becomes $a^nb^nc^n$ with $n \\ge 1$, and IV becomes $a^mb^nc^{mn}$. Both are known bad, so III and IV are out. Only B has neither of them.\n\n- **Works when:** what is left after dropping the block is a known bad pattern.\n- **Fails when:** what is left is easy. IV with $n = 1$ is $m = p + q$, which is context-free, but IV itself is not.",
       "pitfalls": [
         "Thinking I is not a CFL because four counters appear; only the net balance matters.",
         "Forgetting that $p\\ne q$ does not rescue III: the $m=n=p$ part already breaks context-freeness."
@@ -2763,7 +2766,8 @@
       "pitfalls": [
         "Reading IV as an equivalence problem between machines; it only asks whether some DPDA exists, which is always true for a regular language."
       ],
-      "verification": "Matches the standard table: membership is undecidable for type-0, equivalence undecidable for type-2 and above, Rice applies to II."
+      "verification": "Matches the standard table: membership is undecidable for type-0, equivalence undecidable for type-2 and above, Rice applies to II.",
+      "shortcut": "Begin with IV: every NFA has a DFA, and that is a DPDA without a stack. The answer is always yes, so IV is decidable: C falls. II is Rice: B falls. A and D differ in III, equality of grammars: undecidable. D.\n\n- **Works when:** the answer is the same for every input, as in IV.\n- **Fails when:** the question is turned round. “Given a PDA, is there an NFA with the same language?” is sometimes yes, sometimes no: undecidable."
     },
     "cse-2018-cs-37": {
       "approach": "Run maximal munch: at each position try all three patterns, take the longest prefix any of them matches, emit that token, and restart after it.",
@@ -2932,7 +2936,8 @@
       "pitfalls": [
         "Confusing 'closer to root' with 'higher precedence' — it is the opposite."
       ],
-      "verification": "Fully parenthesised: $a\\#(((b\\$c)\\$d)\\#(e\\#f))$, consistent with option A's grammar."
+      "verification": "Fully parenthesised: $a\\#(((b\\$c)\\$d)\\#(e\\#f))$, consistent with option A's grammar.",
+      "shortcut": "Deeper means done earlier. The \\$ nodes hang below the # nodes, so \\$ has the higher precedence: A or C. Now follow the # nodes: the second hangs on the right of the first, so # is right associative. Mark A.\n\n- **Works when:** an operator occurs at least twice in one chain.\n- **Fails when:** it occurs once. The tree of `a#b` looks the same for left and right."
     },
     "cse-2018-cs-39": {
       "approach": "Apply the Banker's safety algorithm: compute Need = Max − Allocation, then repeatedly pick any process whose Need fits in Work, let it finish and release its allocation.",
@@ -3798,6 +3803,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "One letter, so work with lengths. $L_1$ has 0 and every odd length. Odd plus odd gives every even length, so $L_1^2$ has all lengths and cannot grow. $L_1$ itself has no 2, so the order is 2.\n\n- **Works when:** there is one letter and $\\varepsilon$ is in $L$.\n- **Fails when:** $\\varepsilon$ is missing. With the odd lengths alone, $L^2$ has only even lengths, and the powers never settle.",
       "pitfalls": [
         "Reading the automaton as accepting even lengths; the second (accepting) state is reached after an odd number of zeros."
       ],

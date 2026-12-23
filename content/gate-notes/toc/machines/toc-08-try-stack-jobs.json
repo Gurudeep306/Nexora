@@ -1,0 +1,16 @@
+{
+ "kind": "matching",
+ "figure": "jobs",
+ "title": "Program the stack",
+ "ask": "Give each symbol a job, so that the PDA accepts exactly the strings aⁱbʲcᵏ with 2i + j = k. It accepts when the stack is empty at the end.",
+ "syms": [
+  "a",
+  "b",
+  "c"
+ ],
+ "answer": [
+  2,
+  1,
+  -1
+ ]
+}

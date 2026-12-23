@@ -1,0 +1,77 @@
+{
+  "title": "The letters alternate",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "abab",
+    "baba",
+    "abba"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "a",
+      "b"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "label": "a",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          1.5,
+          1.4
+        ]
+      },
+      {
+        "id": "aa",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "a",
+        "b": "b"
+      },
+      "a": {
+        "a": "aa",
+        "b": "b"
+      },
+      "b": {
+        "a": "a",
+        "b": "aa"
+      },
+      "aa": {
+        "a": "aa",
+        "b": "aa"
+      }
+    }
+  }
+}

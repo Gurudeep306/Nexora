@@ -1,0 +1,11 @@
+{
+  "kind": "decide",
+  "title": "Two recognisers for one question",
+  "scene": "turns",
+  "truth": "loops",
+  "need": 2,
+  "event": [
+    "prints 1",
+    "never prints 1"
+  ]
+}

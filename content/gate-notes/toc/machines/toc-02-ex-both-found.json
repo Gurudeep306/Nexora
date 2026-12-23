@@ -1,0 +1,142 @@
+{
+ "title": "Contains an a and a b",
+ "hint": "A state’s name is the set found so far.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aab",
+  "bbb",
+  "ba"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "none",
+  "accept": [
+   "both"
+  ],
+  "states": [
+   {
+    "id": "none",
+    "label": "∅",
+    "at": [
+     0,
+     0.8
+    ],
+    "means": "found nothing"
+   },
+   {
+    "id": "a",
+    "label": "{a}",
+    "at": [
+     1.4,
+     0
+    ],
+    "means": "found a only"
+   },
+   {
+    "id": "b",
+    "label": "{b}",
+    "at": [
+     1.4,
+     1.6
+    ],
+    "means": "found b only"
+   },
+   {
+    "id": "both",
+    "label": "{a,b}",
+    "at": [
+     2.8,
+     0.8
+    ],
+    "means": "found both, final"
+   }
+  ],
+  "delta": {
+   "none": {
+    "a": "a",
+    "b": "b"
+   },
+   "a": {
+    "a": "a",
+    "b": "both"
+   },
+   "b": {
+    "a": "both",
+    "b": "b"
+   },
+   "both": {
+    "a": "both",
+    "b": "both"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "The first find",
+   "text": "Either symbol can come first, so there are two branches.",
+   "states": [
+    "none",
+    "a",
+    "b"
+   ],
+   "arcs": [
+    [
+     "none",
+     "a"
+    ],
+    [
+     "none",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "The same symbol again",
+   "text": "It is found already. Nothing changes.",
+   "arcs": [
+    [
+     "a",
+     "a"
+    ],
+    [
+     "b",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "The missing one",
+   "text": "Both orders end in the same set. With n things to find there are 2ⁿ sets: here 4 states.",
+   "states": [
+    "both"
+   ],
+   "arcs": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "b",
+     "a"
+    ],
+    [
+     "both",
+     "a"
+    ],
+    [
+     "both",
+     "b"
+    ]
+   ],
+   "accept": [
+    "both"
+   ]
+  }
+ ]
+}

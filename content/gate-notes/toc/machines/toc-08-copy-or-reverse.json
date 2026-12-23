@@ -1,0 +1,24 @@
+{
+ "kind": "matching",
+ "figure": "mirror",
+ "title": "Reverse, copy, not a copy",
+ "hint": "The stack gives back the last symbol first.",
+ "tries": {
+  "reverse": [
+   "abaaba",
+   "aabbaa",
+   "abbaab"
+  ],
+  "copy": [
+   "abaaba",
+   "aabaab",
+   "abbabb"
+  ],
+  "differ": [
+   "abaabb",
+   "aabbab",
+   "abaaba",
+   "aba"
+  ]
+ }
+}

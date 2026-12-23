@@ -1,0 +1,55 @@
+{
+ "title": "Build it yourself",
+ "tabs": [],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "A",
+  "accept": [
+   "C"
+  ],
+  "states": [
+   {
+    "id": "A",
+    "at": [
+     0.0,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "at": [
+     1.3,
+     0
+    ]
+   },
+   {
+    "id": "C",
+    "at": [
+     2.6,
+     0
+    ]
+   }
+  ],
+  "delta": {
+   "A": {
+    "a": "B",
+    "b": "B"
+   },
+   "B": {
+    "a": "C",
+    "b": "B"
+   },
+   "C": {
+    "a": "C",
+    "b": "C"
+   }
+  }
+ },
+ "challenge": {
+  "ask": "In the first figure, B and D behave alike, and so do C and E. Build the smallest DFA for that machine.",
+  "hint": "Name each group once. Send every arrow to the group of its old target."
+ }
+}
