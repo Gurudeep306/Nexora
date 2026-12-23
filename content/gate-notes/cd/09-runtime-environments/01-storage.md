@@ -4,7 +4,7 @@ subject: cd
 chapter: runtime-environments
 title: Static, stack or heap?
 order: 1
-prerequisites: []
+prerequisites: [phases]
 pyq_topics: [cd/runtime]
 est_minutes: 30
 difficulty: basic

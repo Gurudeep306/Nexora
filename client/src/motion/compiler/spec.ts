@@ -58,11 +58,13 @@ export function cutTexts(l: Lesson, width: number): string[] {
   const lays = layoutRun(l.frames, measureFrames(l.frames), width - 4, { foresight: true })
   const out = new Set<string>()
   l.frames.forEach((f, i) => {
+    // Program text (`tape`, `listing`) has no boxes to be cut by.
+    const text = new Set(f.structures.filter((s) => s.tape || s.listing).map((s) => s.id))
     for (const p of Object.values(lays[i].blocks)) {
       const b = f.blocks[p.id]
-      if (!b || p.wrap || b.fields.length !== 1 || !['cell', 'circle'].includes(b.shape)) continue
-      const text = String(b.fields[0].value ?? '')
-      if (textWidth(text, 11) > p.w - 11) out.add(text)
+      if (!b || text.has(b.of) || p.wrap || b.fields.length !== 1 || !['cell', 'circle'].includes(b.shape)) continue
+      const value = String(b.fields[0].value ?? '')
+      if (textWidth(value, 11) > p.w - 11) out.add(value)
     }
   })
   return [...out]

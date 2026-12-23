@@ -651,7 +651,7 @@ function tape(s: Structure, f: Frame, m: Metrics, width: number): Built {
 }
 
 /** Lines of code under each other, on one edge; each range is a lit line. */
-function listing(s: Structure, f: Frame, m: Metrics): Built {
+function codeLines(s: Structure, f: Frame, m: Metrics): Built {
   const order = (s.order ?? []).filter((x): x is string => !!x && !!f.blocks[x])
   if (!order.length) return { blocks: [], trays: [], w: 0, h: 0 }
   const { w, h } = size(f, m, s, order[0])
@@ -669,7 +669,7 @@ function listing(s: Structure, f: Frame, m: Metrics): Built {
 const array: Builder = (s, f, m, width) => {
   const order = s.order ?? []
   if (s.tape) return tape(s, f, m, width)
-  if (s.listing) return listing(s, f, m)
+  if (s.listing) return codeLines(s, f, m)
   const first = order.find((x) => x && f.blocks[x])
   if (!first && !order.length) return { blocks: [], trays: [], w: 0, h: 0 }
   if (s.fitted) return fittedRow(s, f, width)

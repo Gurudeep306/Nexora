@@ -33,8 +33,8 @@ sources:
 updated: "2026-12-23"
 ---
 
-A trick saves a minute only if you know when it fails. Read a title and say the move aloud, then the case where
-it breaks. If you cannot, open it: you land on the trick, beside its example.
+A trick saves a minute only if you know when it fails. Read a title, say the move aloud, then the case where
+it breaks. If you cannot, open it.
 '''
 TAIL = '''
 ## When a trick fails
@@ -49,7 +49,7 @@ Say the condition of the trick before you use it. If one word of the question br
 **Rule:** no condition, no trick.
 
 ::::example{#ex-alias level="medium" title="One argument, used twice" depth="quick"}
-“Reference and value-result print the same.” The body is `x = x + 1; y = y + x;`. Test it on `f(a, b)` with 2 and 5, and on
+“Reference and value-result print the same.” Body: `x = x + 1; y = y + x;`. Test `f(a, b)` with 2 and 5, and
 `f(a, a)` with a = 2.
 
 :::step{why="a and b are two cells. Each parameter has its cell for itself."}
@@ -162,7 +162,7 @@ def page():
                 title = " "
         if rows:
             name = json.loads((folder / "_meta.json").read_text(encoding="utf-8"))["title"]
-            out.append(f"\n## {name}\n\n" + "| Lesson | The fast way |\n|:--|:--|\n" + "\n".join(rows) + "\n")
+            out.append(f"\n## {name}\n\n" + "| Lesson | Trick |\n|:--|:--|\n" + "\n".join(rows) + "\n")
             count += len(rows)
     return "".join([*out, TAIL]), count
 

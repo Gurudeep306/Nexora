@@ -4,7 +4,7 @@ subject: cd
 chapter: grammars-for-parsing
 title: Ambiguous grammars and the dangling else
 order: 1
-prerequisites: []
+prerequisites: [phases]
 pyq_topics: [cd/parsing]
 est_minutes: 40
 difficulty: core

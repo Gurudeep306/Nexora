@@ -15,12 +15,39 @@ sources:
 updated: "2026-12-23"
 ---
 
-A trick saves a minute only if you know when it fails. Read a title and say the move aloud, then the case where
-it breaks. If you cannot, open it: you land on the trick, beside its example.
+A trick saves a minute only if you know when it fails. Read a title, say the move aloud, then the case where
+it breaks. If you cannot, open it.
+
+## The compiler, end to end
+
+| Lesson | Trick |
+|:--|:--|
+| Phases | [Follow the form, not the phase](lesson:phases#trick-forms) |
+|   | [Strike with the surest pair](lesson:phases#trick-one-sure) |
+|   | [Two words decide](lesson:phases#trick-two-words) |
+|   | [Put id in place of every name](lesson:phases#trick-replace) |
+| Symbol table | [Mistrust the word only](lesson:symbol-table#trick-only) |
+|   | [Cross out the closed blocks](lesson:symbol-table#trick-cross-out) |
+| After the compiler | [When is it first known?](lesson:after-the-compiler#trick-who-knows) |
+|   | [Join or move?](lesson:after-the-compiler#trick-two-jobs) |
+
+## Lexical analysis
+
+| Lesson | Trick |
+|:--|:--|
+| Tokens | [Quotes first, then pairs of signs](lesson:tokens#trick-strings-first) |
+|   | [Name one longer token](lesson:tokens#trick-one-longer) |
+|   | [Only three things stop a scanner](lesson:tokens#trick-three-only) |
+|   | [Search for the comma](lesson:tokens#trick-comma) |
+| Scanner | [Look for the last possible end](lesson:scanner#trick-last-letter) |
+|   | [Chunks that begin with a digit](lesson:scanner#trick-digit-start) |
+|   | [Length first, order only in a tie](lesson:scanner#trick-length-first) |
+|   | [Three probes for a name](lesson:scanner#trick-three-probes) |
+|   | [One test in place of two](lesson:scanner#trick-sentinel) |
 
 ## Grammars a parser can use
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Ambiguity | [Cut the string, do not draw](lesson:ambiguity#trick-cut) |
 |   | [Two neighbours that can both vanish](lesson:ambiguity#trick-two-empty) |
@@ -53,7 +80,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Top-down parsing
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | FIRST and FOLLOW | [Start with the last rules](lesson:first-follow#trick-bottom-first) |
 |   | [A token in the rule kills ε](lesson:first-follow#trick-token-no-eps) |
@@ -82,7 +109,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Bottom-up parsing
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Shift reduce | [Strike what is not a right side](lesson:shift-reduce#trick-right-side) |
 |   | [Draw the tree, cut the leaves](lesson:shift-reduce#trick-cut-tree) |
@@ -109,7 +136,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## SLR, LALR and CLR
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | SLR(1) | [Two cells, not the table](lesson:slr#trick-two-cells) |
 |   | [Add up the FOLLOW sets](lesson:slr#trick-count-follow) |
@@ -128,7 +155,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Syntax-directed translation
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Attributes | [Brackets first, tree never](lesson:attributes#trick-brackets) |
 |   | [A chain is count times step plus end](lesson:attributes#trick-chain) |
@@ -150,7 +177,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Intermediate code
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Trees and postfix | [Two programs, one test](lesson:trees-and-postfix#trick-read-back) |
 |   | [Look for the last one done](lesson:trees-and-postfix#trick-last) |
@@ -174,7 +201,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Runtime environments
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Storage | [Ask when it dies](lesson:storage#trick-when-dies) |
 |   | [Recursion is never the heap answer](lesson:storage#trick-recursion-stack) |
@@ -190,7 +217,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Scope and parameter passing
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Scoping | [Collect outwards, cross out repeats](lesson:scoping#trick-cross-out) |
 |   | [No nesting: straight to the global](lesson:scoping#trick-flat) |
@@ -206,7 +233,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Basic blocks and local optimisation
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Basic blocks | [One set of numbers](lesson:basic-blocks#trick-one-set) |
 |   | [The largest gap](lesson:basic-blocks#trick-largest-gap) |
@@ -229,7 +256,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Data-flow analysis
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Liveness | [Only the first touch counts](lesson:liveness#trick-first-touch) |
 |   | [Test one name, not whole sets](lesson:liveness#trick-one-name) |
@@ -246,7 +273,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Registers and code generation
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Expression registers | [A chain needs 2](lesson:expression-registers#trick-chain) |
 |   | [k registers need 2ᵏ⁻¹ variables](lesson:expression-registers#trick-double) |
@@ -261,7 +288,7 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 
 ## Revision
 
-| Lesson | The fast way |
+| Lesson | Trick |
 |:--|:--|
 | Cd revision | [Read the last sentence first](lesson:cd-revision#trick-last-line) |
 |   | [Yes goes up, no goes down](lesson:cd-revision#trick-yes-climbs) |
@@ -281,7 +308,7 @@ Say the condition of the trick before you use it. If one word of the question br
 **Rule:** no condition, no trick.
 
 ::::example{#ex-alias level="medium" title="One argument, used twice" depth="quick"}
-“Reference and value-result print the same.” The body is `x = x + 1; y = y + x;`. Test it on `f(a, b)` with 2 and 5, and on
+“Reference and value-result print the same.” Body: `x = x + 1; y = y + x;`. Test `f(a, b)` with 2 and 5, and
 `f(a, a)` with a = 2.
 
 :::step{why="a and b are two cells. Each parameter has its cell for itself."}
