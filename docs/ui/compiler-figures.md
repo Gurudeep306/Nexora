@@ -42,7 +42,8 @@ and `views.ll.cell` are the examples to copy. A view has:
   `m.table`, `m.grid`, `m.stack`, `m.array`, `m.tree`, `m.graph`, `m.scope`, `m.timeline`, `m.list`, … then
   `m.step(title, reason)`. Pass `code` to `motion()` and `line` to `step` for a program with its current line lit.
   Throw an `Error` with a plain sentence for input it cannot take; the reader sees that sentence.
-- or `task(data)`: something the reader makes, with gaps to choose or type, and an exact check. When a wrong answer can be
+- or `task(data)`: something the reader makes, with gaps to choose or type, and an exact check. `lines`
+  prints code or a table under the question. When a wrong answer can be
   shown, return `show`, a Lesson of the case that breaks it. A lesson needs at least one task.
 - `problems(data)`: refuse bad data early, if `make` would not.
 

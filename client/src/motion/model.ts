@@ -152,6 +152,8 @@ export interface Structure {
   dense?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
+  /** table and tree: closer together, for a phone. A tight table keeps no room for pointers beside its rows. */
+  tight?: boolean
   /** table: column names (headers). */
   columns?: string[]
   /** table: row ids in order; grid: row headers. */

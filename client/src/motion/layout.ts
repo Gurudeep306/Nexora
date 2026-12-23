@@ -412,7 +412,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean } = {}): M
       else if (b.shape === 'bar') need = 0
       else if (s?.kind === 'table') {
         const head = s.columns?.[Number((b.group ?? 'col0').slice(3))] ?? ''
-        need = Math.max(52, tw + 26, textWidth(head, 12, false, 600) + 22)
+        need = Math.max(s.tight ? 44 : 52, tw + (s.tight ? 18 : 26), textWidth(head, 12, false, 600) + (s.tight ? 14 : 22))
       } else if (s?.kind === 'grid') need = Math.max(44, tw + 18)
       else if (s?.dense) need = Math.max(26, textWidth(text, 15) + 12)
       else need = Math.max(s?.kind === 'stack' ? 96 : s?.kind === 'hash' ? 46 : b.group === 'io' ? 44 : CELL, tw + 24)
@@ -727,7 +727,7 @@ const tree: Builder = (s, f, m, width) => {
   const h = Math.max(...[...sizes.values()].map((z) => z.h))
   const cols = Math.max(...col.values()) + 1
   const levels = Math.max(...depth.values()) + 1
-  const sx = Math.max(w + 6, Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
+  const sx = Math.max(w + (s.tight ? 4 : 6), Math.min(w + 30, (width - w) / Math.max(1, cols - 1)))
   const notes = m.notes?.[s.id] || [...col.keys()].some((id) => f.blocks[id].under)
   const sy = h + (notes ? 58 : 44)
   const out: Placed[] = [...col.keys()].map((id) => ({
@@ -836,10 +836,9 @@ const table: Builder = (s, f, m) => {
   )
   const marks: Mark[] = cols.map((c, k) => ({ id: `${s.id}-h${k}`, text: c, x: xs[k] + ws[k] / 2, y: 16, anchor: 'middle' }))
   const H = headH + pad * 2 + Math.max(1, rows.length) * (h + gap) - gap
-  // Row pointers sit to the right of the last column.
-  for (const p of out) if (!p.id.endsWith(`:${cols[cols.length - 1]}`)) p.tagSide = 'top'
-  for (const p of out) if (p.tagSide === 'top') p.tagSide = 'right'
-  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: headH, w: W, h: H - headH }], w: W + 70, h: H, marks }
+  // Row pointers sit to the right of the last column; a tight table has none.
+  for (const p of out) p.tagSide = s.tight ? 'top' : 'right'
+  return { blocks: out, trays: [{ id: `${s.id}-tray`, x: 0, y: headH, w: W, h: H - headH }], w: W + (s.tight ? 0 : 70), h: H, marks }
 }
 
 /** A grid: optional row and column headers, shaded regions on top. */
