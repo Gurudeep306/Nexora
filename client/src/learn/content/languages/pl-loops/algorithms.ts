@@ -230,7 +230,7 @@ export const jump: Algorithm = {
     const a = list(inp, [4, 0, 7, -2, 5], 7)
     const w = say(words, { before: 'total = 0', next: 'v in values', look: 'v ?', add: 'total += v', after: 'print(total)' })
     return trace((t) => {
-      const A = t.array('values', a, { label: 'values' })
+      const A = t.array('values', a, { label: 'values', inline: true })
       const R = t.loop('ring', {
         parts: [{ id: 'next', text: w.next, job: 'next' }, { id: 'look', text: w.look, job: 'check' }, { id: 'add', text: w.add, job: 'body' }],
         before: w.before,

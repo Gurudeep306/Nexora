@@ -6,8 +6,8 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-io-streams': prog`
-char name[50];   // @start
-if (!fgets(name, sizeof name, stdin)) return 1;   // @read
+char name[50];
+fgets(name, 50, stdin);   // @start,read
 name[strcspn(name, "\n")] = '\0';   // @read
 printf("Hello, %s!\n", name);   // @write
 `,
@@ -222,6 +222,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: 'Your name?\nHello, Asha!\n',
       why: 'A judge gives the input and compares everything you print. "Your name?" was not asked for, so the answer counts as wrong.',
@@ -250,6 +251,8 @@ int main(void) {
     return 0;
 }
 `,
+      line: 5,
+      missing: true,
       kind: 'wrong',
       shows: 'Hello, Asha Rao\n!\n',
       why: 'The line end was read too, so the ! landed on a new line. Cut it off.',
@@ -278,6 +281,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [4, 5],
       kind: 'wrong',
       shows: '105\n',
       why: '%c reads single characters, so their codes 52 and 53 were added. %d reads whole numbers.',
@@ -304,6 +308,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '34\n',
       why: 'Texts side by side are glued together, so the pattern is %d%d. Put a space inside it.',
@@ -357,6 +362,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`fgets` with `sizeof` never writes past the array. That is why C programmers choose it.',
     },
     surname: {
       starter: prog`
@@ -374,6 +380,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Names such as `first` and `last` make the print line easy to check.',
     },
     area: {
       starter: prog`
@@ -386,18 +393,24 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`scanf` tells how many numbers it read. Checking that is a good habit.',
     },
     column: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    printf("%d\n", 5);
-    printf("%d\n", 50);
-    printf("%d\n", 500);
+    // This part reads a, b and c.
+    int a, b, c;
+    scanf("%d %d %d", &a, &b, &c);
+
+    printf("%d\n", a);
+    printf("%d\n", b);
+    printf("%d\n", c);
     return 0;
 }
 `,
+      idiom: 'When the width can change, `%*d` takes it from a variable.',
     },
     three: {
       starter: prog`
@@ -406,10 +419,11 @@ int main(void) {
 int main(void) {
     long long a, b, c;
     if (scanf("%lld %lld %lld", &a, &b, &c) != 3) return 1;
-    printf("%lld\n", a + b - c);
+    // print the sum the fast way
     return 0;
 }
 `,
+      idiom: 'Nothing to add: `printf` collects by itself, and the end of `main` hands over.',
     },
   },
   questions: {

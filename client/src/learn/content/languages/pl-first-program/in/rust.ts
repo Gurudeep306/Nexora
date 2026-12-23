@@ -12,9 +12,9 @@ rustc main.rs -o hello   # @compile,emit
 `,
     'pl-line-by-line': prog`
 fn main() {   // @start
-    println!("NexoraGuru Express");   // @s1
-    println!("From: Pune");   // @s2
-    println!("To: Mumbai");   // @s3
+    println!("Train 12");   // @s1
+    println!("Pune");   // @s2
+    println!("Goa");   // @s3
 }   // @end
 `,
     'pl-print-cursor': prog`
@@ -25,11 +25,9 @@ fn main() {   // @start
 }
 `,
     'pl-skip-comments': prog`
-fn main() {   // @start
-    println!("Pune");   // @s1
-    // println!("Lonavala"); @s2
-    println!("Mumbai");  // last stop @s3,note
-}
+println!("Pune");   // @start,s1
+// println!("Agra"); @s2
+println!("Goa");  // end @s3,note
 `,
     'pl-three-gates': prog`
 println!("Hello);   // @quote
@@ -168,7 +166,7 @@ fn main() {
 fn main() {
     println!("Pune");
     // println!("Lonavala");
-    println!("Mumbai");  // last stop
+    println!("Mumbai"); // last stop
 }
 `,
       out: 'Pune\nMumbai\n',
@@ -190,6 +188,7 @@ fn main() {
     prinltn!("end");
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'error: cannot find macro `prinltn` in this scope\n --> main.rs:3:5\n  |\n3 |     prinltn!("end");\n  |     ^^^^^^^',
       match: 'cannot find macro `prinltn`',
@@ -208,6 +207,7 @@ fn main() {
     println!("From: Pune);
 }
 `,
+      line: 2,
       kind: 'compile',
       shows: 'error[E0765]: unterminated double quote string\n --> main.rs:2:14\n  |\n2 |       println!("From: Pune);\n  |  ______________^\n3 | | }\n  | |__^',
       match: 'unterminated double quote string',
@@ -225,6 +225,7 @@ fn main() {
     println!("She said "go"");
 }
 `,
+      line: 2,
       kind: 'compile',
       shows: 'error: expected `,`, found `""`\n --> main.rs:2:27\n  |\n2 |     println!("She said "go"");\n  |                           ^^ expected `,`',
       match: 'expected `,`',
@@ -243,6 +244,7 @@ fn main() {
     println!("Mumbai");
 }
 `,
+      line: 2,
       kind: 'compile',
       shows: 'error: expected `;`, found `println`\n --> main.rs:2:21\n  |\n2 |     println!("Pune")\n  |                     ^ help: add `;` here\n3 |     println!("Mumbai");\n  |     ------- unexpected token',
       match: 'expected `;`',
@@ -262,6 +264,7 @@ fn main() {
     println!("{}", totl);
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'error[E0425]: cannot find value `totl` in this scope\n --> main.rs:3:20\n  |\n3 |     println!("{}", totl);\n  |                    ^^^^\n  |\nhelp: a local variable with a similar name exists\n  |\n3 |     println!("{}", total);\n  |                       +',
       match: 'cannot find value `totl`',
@@ -281,7 +284,7 @@ fn main() {
       lines: [
         '    print!("{{Total: |Total:\\n|Total:\\t}}");',
         '    println!("{}", 92 + 85);',
-        '    println!("{}", "\\"pass\\"");',
+        '    println!("\\"pass\\"");',
       ],
       after: '}',
       out: 'Total: 177\n"pass"\n',
@@ -298,41 +301,63 @@ fn main() {
     },
   },
   makes: {
-    'two-lines': { starter: prog`
+    'two-lines': {
+      starter: prog`
 fn main() {
     println!("I can code");
     // your code here
 }
-` },
-    board: { starter: prog`
+`,
+      idiom: 'One `println!` for each line of output.',
+    },
+    board: {
+      starter: prog`
 fn main() {
     // your code here
 }
-` },
-    'marks-table': { starter: prog`
+`,
+      idiom: 'One `println!` for each line is the usual style.',
+    },
+    'marks-table': {
+      starter: prog`
 fn main() {
     println!("Name Marks");
     // your code here
 }
-` },
-    quiet: { starter: prog`
+`,
+      idiom: 'A raw text needs no backslash for its quotes: `r#"Result: "pass""#`.',
+    },
+    quiet: {
+      starter: prog`
 fn main() {
     println!("Marks saved");
     println!("debug: step 2");
     println!("Goodbye");
 }
-` },
-    'fix-change': { starter: prog`
+`,
+      idiom: 'Switch a line off while you test. Before you share the program, delete it.',
+    },
+    'fix-change': {
+      starter: prog`
 fn main() {
-    println!("Change: {}", 100 - 30 + 20);
+    // This part reads paid, first and second.
+    let text = std::io::read_to_string(std::io::stdin()).unwrap();
+    let mut parts = text.split_whitespace();
+    let paid: i32 = parts.next().unwrap().parse().unwrap();
+    let first: i32 = parts.next().unwrap().parse().unwrap();
+    let second: i32 = parts.next().unwrap().parse().unwrap();
+
+    println!("Change: {}", paid - first + second);
 }
-` },
+`,
+      idiom: '`paid - first - second` is right too. Choose the one that reads like your thought.',
+    },
   },
   questions: {
     'pf-runs-when': { answer: 0, explain: 'Every name is checked before the program starts, whether or not its line would run.' },
     'pf-anat-main': { answer: 0, explain: 'The program starts at main, wherever main is in the file.' },
     'pf-print-end': { code: 'print!("A");\nprintln!("B");\nprintln!("C");' },
-    'pf-layout-inside': { code: 'println!("5 // 2");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
+    'pf-layout-inside': { code: 'println!("5 // 2");', options: ['5 // 2', '5', '2', 'Nothing: it is an error'], answer: 0, miss: ['', 'Nothing is cut off: the mark is inside the quotes.', 'Nothing is worked out: it is a text.', 'Any character may stand between quotes, this mark too.'], explain: 'Inside quotes, // is just text. It starts a comment only outside them.' },
     'pf-err-line': { code: 'error: expected `;`\n --> main.rs:17:9' },
   },
 }

@@ -43,9 +43,13 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    printf("%5d\n", 5);
-    printf("%5d\n", 50);
-    printf("%5d\n", 500);
+    // This part reads a, b and c.
+    int a, b, c;
+    scanf("%d %d %d", &a, &b, &c);
+
+    printf("%5d\n", a);
+    printf("%5d\n", b);
+    printf("%5d\n", c);
     return 0;
 }
 `,

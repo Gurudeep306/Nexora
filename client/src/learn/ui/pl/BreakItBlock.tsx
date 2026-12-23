@@ -8,7 +8,7 @@ import type { PackBreak } from '../../content/languages/pack'
 import type { PlLang } from '../../content/languages/langs'
 import { CodeMorph, Span, useTokens } from './Code'
 import { Inline } from '../../md'
-import { Beat, FromPack } from './packs'
+import { Beat, FromPack, useAnswered } from './packs'
 
 const WHAT: Record<PackBreak['kind'], string> = {
   compile: 'It does not compile',
@@ -21,16 +21,17 @@ const WHAT: Record<PackBreak['kind'], string> = {
 export function BreakItBlock({ id, title, say, stdin }: { id: string; title: string; say?: string; stdin?: string }) {
   return (
     <FromPack pick={(p) => p.breaks[id]} title={title} height={260}>
-      {(b, pack) => <BreakIt key={pack.lang} b={b} lang={pack.lang} title={title} say={say} stdin={stdin} />}
+      {(b, pack) => <BreakIt key={pack.lang} id={id} b={b} lang={pack.lang} title={title} say={say} stdin={stdin} />}
     </FromPack>
   )
 }
 
-function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; title: string; say?: string; stdin?: string }) {
+function BreakIt({ id, b, lang, title, say, stdin }: { id: string; b: PackBreak; lang: PlLang; title: string; say?: string; stdin?: string }) {
   const [at, setAt] = useState<'code' | 'broken' | 'fixed'>('code')
   const [tapped, setTapped] = useState<number | null>(null)
   const wrong = b.line === undefined ? null : [b.line].flat()
   const still = useReducedMotion()
+  const answered = useAnswered()
   const lines = (at === 'fixed' ? b.out : b.shows).replace(/\n$/, '').split('\n')
   // A program that never stops prints line after line, as it would in a terminal.
   const [n, setN] = useState(0)
@@ -74,6 +75,7 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
               onClick={() => {
                 setN(0)
                 setAt('broken')
+                if (wrong) answered('break', id, tapped !== null && wrong.includes(tapped), { pick: tapped === null ? 'unsure' : String(tapped) })
               }}
             >
               {wrong && tapped === null ? 'Not sure? Run it' : 'Run it'}
@@ -108,8 +110,8 @@ function BreakIt({ b, lang, title, say, stdin }: { b: PackBreak; lang: PlLang; t
   )
 }
 
-/** The program with every line a button: one is tapped, and after the run the wrong one is marked. */
-function Lines({ code: source, lang, label, tapped, wrong, missing, onTap }: { code: string; lang: PlLang; label: string; tapped: number | null; wrong: number[] | null; missing?: boolean; onTap: (line: number) => void }) {
+/** The program with every line a button: one is tapped, and once `wrong` is known it is marked. */
+export function Lines({ code: source, lang, label, tapped, wrong, missing, onTap }: { code: string; lang: PlLang; label: string; tapped: number | null; wrong: number[] | null; missing?: boolean; onTap: (line: number) => void }) {
   const code = source.trimEnd()
   const tokens = useTokens(code, lang)
   return (

@@ -14,7 +14,7 @@ while (n > 0) {       // @test,stop
 }
 console.log("go!");   // @after
 `,
-      words: { before: 'let n = {n};', test: 'n > 0', body: 'console.log(n)', step: 'n--;', after: 'log("go!")' },
+      words: { before: 'let n = {n}', test: 'n > 0', body: 'console.log(n)', step: 'n--;', after: 'log("go!")' },
     },
     'pl-loop-do': {
       code: prog`
@@ -25,7 +25,7 @@ do {
 } while (n > 0);            // @test
 console.log(count);         // @after
 `,
-      words: { before: 'let count = 0;', body: 'count++;', step: 'n = trunc(n / 10)', test: 'n > 0', after: 'console.log(count)' },
+      words: { before: 'let count = 0', body: 'count++;', step: 'n = trunc(…)', test: 'n > 0', after: 'log(count)' },
     },
     'pl-loop-for': {
       code: prog`
@@ -55,7 +55,7 @@ for (const v of values) {   // @next
 }
 console.log(total);         // @after
 `,
-      words: { before: 'let total = 0;', next: 'const v of values', look: 'if (v …)', add: 'total += v;', after: 'console.log(total)' },
+      words: { before: 'let total = 0', next: 'v of values', look: 'if (v …)', add: 'total += v;', after: 'log(total)' },
     },
     'pl-loop-grid': prog`
 for (let r = 0; r < 3; r++) {     // @start,row

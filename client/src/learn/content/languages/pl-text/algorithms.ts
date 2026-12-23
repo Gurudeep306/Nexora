@@ -18,8 +18,10 @@ export const codes: Algorithm = {
   inputs: [{ name: 'word', label: 'A short text', type: 'string', default: 'Cab 7' }],
   code: {},
   run: (inp, lang = 'python') => {
-    const word = [...str(inp, 'word', 'Cab 7')].filter((c) => c >= ' ' && c <= '~').slice(0, 5)
-    if (!word.length) word.push('C')
+    if (inp.word === '') throw new Error('Type a short text first.')
+    const word = [...str(inp, 'word', 'Cab 7')]
+    // The code beside the picture shows the same text, so nothing is cut or left out here.
+    if (!/^[A-Za-z0-9 .,!?+-]{1,5}$/.test(word.join(''))) throw new Error('Type 1 to 5 plain characters: English letters, digits, spaces or simple signs.')
     const end = lang === 'c'
     return trace((t) => {
       const g = t.grid('text', [[...word.map((c) => (c === ' ' ? 'space' : c)), ...(end ? [''] : [])], [...word.map(() => ''), ...(end ? [''] : [])]], { rowLabels: ['you see', 'stored'] })
@@ -52,6 +54,7 @@ export const codes: Algorithm = {
         g.role(1, n, 'dim')
         t.step('end', 'C adds one more number, a 0, so that it can find the end.')
       }
+      t.ask({ q: `What is the number of ${word[0] === ' ' ? 'the space' : word[0]}?`, answer: String(word[0].charCodeAt(0)), wrong: ['1', String(word[0].charCodeAt(0) + 1)] })
       g.clear().role(1, 0, 'active')
       t.print(String(word[0].charCodeAt(0)))
       t.step('print', 'Ask for the first character as a number, and you see its code.')
@@ -63,7 +66,7 @@ export const codes: Algorithm = {
 
 const CHARS: [string, string, string[], string][] = [
   ['a', '97', ['61'], 'A plain English letter takes one byte.'],
-  ['é', '233', ['C3', 'A9'], 'An accent: two bytes.'],
+  ['é', '233', ['C3', 'A9'], 'A letter with an accent: two bytes.'],
   ['न', '2344', ['E0', 'A4', 'A8'], 'A letter of Hindi: three bytes.'],
   ['🙂', '128578', ['F0', '9F', '99', '82'], 'An emoji: four bytes.'],
 ]
@@ -90,6 +93,7 @@ export const utf8: Algorithm = {
       g.clear()
       const units = lang === 'java' || lang === 'js'
       const n = lang === 'python' ? 4 : units ? 5 : 10
+      t.ask({ q: 'What length does it print?', answer: String(n), wrong: ['4', '5', '10'].filter((x) => x !== String(n)) })
       t.print(String(n))
       t.step('count', lang === 'python' ? 'Python counts characters: 4.' : units ? 'Your language counts pieces of 2 bytes, and the emoji needs two of them: 5.' : 'Your language counts bytes: 1 + 2 + 3 + 4 is 10.')
     }),
@@ -118,6 +122,7 @@ export const escapes: Algorithm = {
         t.step(step, note)
       }
       go(0, 'a', 'plain', 'An ordinary letter is kept as it is.')
+      t.ask({ q: 'How many characters is \\t?', answer: '1', wrong: ['2', '0'] })
       go(2, 'tab', 'pair', 'A backslash changes the meaning of the next character. Together they are one tab.')
       go(4, '"', 'pair', 'Alone, this quote would end the text. With a backslash it is just a quote.')
       go(5, 'b', 'plain', 'Another ordinary letter.')
@@ -145,6 +150,8 @@ export const joining: Algorithm = {
       g.clear().set(1, 0, 92)
       g.role(1, 0, 'active')
       t.step('number', 'And a number. The two are stored in different ways.')
+      const glues = lang === 'java' || lang === 'js'
+      t.ask({ q: 'Can a text be joined to 92?', answer: glues ? 'Yes' : 'Not yet', wrong: [glues ? 'Not yet' : 'Yes', 'Never'] })
       g.clear().set(2, 0, q('92'))
       g.role(2, 0, 'active').arrow([1, 0], [2, 0])
       t.step('convert', lang === 'java' || lang === 'js' ? '+ next to a text turns the number into the characters 9 and 2 for you.' : 'First the number becomes two characters, 9 and 2.')
@@ -170,6 +177,7 @@ export const change: Algorithm = {
       const inPlace = lang === 'c' || lang === 'cpp' || lang === 'rust'
       const g = t.grid('texts', inPlace ? [['c', 'a', 't']] : [['c', 'a', 't'], ['', '', '']], { rowLabels: inPlace ? ['s'] : ['s', 't'] })
       t.step('start', 's holds three letters.')
+      t.ask({ q: 'Can the text s itself change?', answer: inPlace ? 'Yes' : 'No', wrong: [inPlace ? 'No' : 'Yes'] })
       if (inPlace) {
         g.set(0, 0, 'b')
         g.role(0, 0, 'active')

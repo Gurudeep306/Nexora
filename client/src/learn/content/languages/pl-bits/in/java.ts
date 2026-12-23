@@ -6,12 +6,12 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-bit-row': prog`
-int n = 13;   // @start,worth,add
+int n = {=n};   // @start,worth,add
 System.out.println(n);   // @print
 `,
     'pl-bit-combine': prog`
-int a = 12;   // @start
-int b = 10;   // @start
+int a = {=a};   // @start
+int b = {=b};   // @start
 System.out.println(a & b);   // @and
 System.out.println(a | b);   // @or
 System.out.println(a ^ b);   // @xor
@@ -35,7 +35,8 @@ int color = 0xFF8800;   // @start
 int red = color >> 16;   // @red
 int green = (color >> 8) & 0xFF;   // @slide,mask
 int blue = color & 0xFF;   // @blue
-System.out.println(red + " " + green + " " + blue);   // @print
+System.out.println(red + " "   // @print
+  + green + " " + blue);   // @print
 `,
   },
   syntax: {
@@ -189,6 +190,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '8\n',
       why: 'A 0 in front switches to base 8, where 10 means eight. Leave the 0 out.',
@@ -211,6 +213,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'Main.java:4: error: bad operand types for binary operator \'&\'\n        System.out.println(n & 1 == 0);\n                             ^\n  first type:  int\n  second type: boolean',
       match: 'bad operand types',
@@ -233,6 +236,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'wrong',
       shows: '16\n',
       why: '+ goes before <<, so the bit slides 4 places. Put brackets around the shift.',
@@ -256,6 +260,7 @@ public class Main {
     }
 }
 `,
+      line: [4, 5],
       kind: 'wrong',
       shows: '5\n',
       why: 'Adding 2 to a row that already has it carries over into the next switch. | leaves a switch that is on alone.',
@@ -280,6 +285,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '2580\n',
       why: 'Red is still there, in front of green. & 0xFF keeps only the last 8 bits.',
@@ -319,55 +325,87 @@ public class Main {
   makes: {
     lamps: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int lamps = 100101;
-        System.out.println(lamps);
+        // This part reads today.
+        Scanner in = new Scanner(System.in);
+        int today = in.nextInt();
+
+        int code = 100101;
+        System.out.println(code + today);
     }
 }
 `,
+      idiom: 'Long rows get a separator: `0b10_0101`.',
     },
     changed: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int before = 29;
-        int after = 23;
+        // This part reads before and after.
+        Scanner in = new Scanner(System.in);
+        int before = in.nextInt();
+        int after = in.nextInt();
+
         System.out.println(before & after);
     }
 }
 `,
+      idiom: '`^` is the usual way to ask what changed. An answer of 0 means: nothing.',
     },
     power: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println(1 << 5);
+        // This part reads n.
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+
+        System.out.println(n);
     }
 }
 `,
+      idiom: '`1 << n` is the usual way. From 31 places on, start with `1L`.',
     },
     'switch-off': {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int lights = 13;
+        // This part reads lights.
+        Scanner in = new Scanner(System.in);
+        int lights = in.nextInt();
+
         System.out.println(lights);
     }
 }
 `,
+      idiom: 'With a name for the mask it reads like a sentence: `lights & ~KITCHEN`.',
     },
     pack: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int r = 255;
-        int g = 136;
-        int b = 0;
-        System.out.println(r + g + b);
+        // This part reads r, g and b.
+        Scanner in = new Scanner(System.in);
+        int r = in.nextInt();
+        int g = in.nextInt();
+        int b = in.nextInt();
+
+        System.out.println(r | g | b);
     }
 }
 `,
+      idiom: 'To see the parts again, print in hex: `%06X` shows FF8800.',
     },
   },
   questions: {

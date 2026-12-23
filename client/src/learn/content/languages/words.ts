@@ -53,6 +53,7 @@ export const WORDS: CourseWord[] = [
   { term: 'heap', forms: ['the heap', 'heap'], en: 'Memory for values that must live longer than one call.', hi: 'उन मानों की मेमोरी, जिन्हें एक कॉल के बाद भी रहना है।' },
   { term: 'pointer', forms: ['pointer', 'pointers'], en: 'A value that says where another value is.', hi: 'वह मान जो बताता है कि दूसरा मान कहाँ रखा है।' },
   { term: 'reference', forms: ['reference', 'references'], en: 'A second way to reach the same value, not a copy of it.', hi: 'उसी मान तक पहुँचने का दूसरा रास्ता, उसकी नक़ल नहीं।' },
+  { term: 'exception', forms: ['exception', 'exceptions'], en: 'An error that leaves the normal path at once and looks for someone who handles it.', hi: 'वह ग़लती जो सामान्य रास्ता तुरंत छोड़ देती है और उसे ढूँढती है जो उसे सँभाले।' },
   { term: 'module', forms: ['module', 'modules'], en: 'A file of code that other files can use.', hi: 'कोड की एक फ़ाइल, जिसे दूसरी फ़ाइलें इस्तेमाल कर सकती हैं।' },
   { term: 'package', forms: ['package', 'packages'], en: 'Code from other people, ready to be added to your program.', hi: 'दूसरों का लिखा कोड, जिसे आप अपने प्रोग्राम में जोड़ सकते हैं।' },
 ]

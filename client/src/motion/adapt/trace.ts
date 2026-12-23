@@ -72,7 +72,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     const id = bid(s.id, x.id)
     const addr = s.address ? String(s.address.base + i * s.address.size) : undefined
     c.blocks[id] = cell(id, s.id, x.v, tone(s.roles?.[i]), {
-      under: s.index === false ? undefined : String(i),
+      under: s.index === false || s.inline ? undefined : String(i),
       caption: addr,
       level: s.bars && typeof x.v === 'number' ? Math.abs(x.v) / max : undefined,
     })
@@ -88,7 +88,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     c.links[id] = { id, from, to, directed: true, label: a.label, tone: a.role ? tone(a.role) : 'active' }
   })
   const ranges: Region[] = (s.ranges ?? []).map((r, k) => ({ id: `${s.id}~r${r.label ?? k}`, r0: 0, r1: 0, c0: r.from, c1: r.to, tone: tone(r.role), label: r.label }))
-  return { id: s.id, kind: 'array', title: s.label, order, ranges, dense: s.dense }
+  return { id: s.id, kind: 'array', title: s.label, order, ranges, dense: s.dense || s.inline, inline: s.inline }
 }
 
 function seq(c: Ctx, s: Extract<TStructure, { kind: 'stack' | 'queue' }>): MStructure {
@@ -282,18 +282,18 @@ const RING: Record<number, (Arc | undefined)[]> = {
   4: [{ from: [1, 0.5], to: [0.5, 0], turn: 'h' }, { from: [0.82, 1], to: [1, 0.5], turn: 'v' }, { from: [0, 0.5], to: [0.18, 1], turn: 'h' }, { from: [0.5, 0], to: [0, 0.5], turn: 'v' }],
 }
 /** The ways out and the shortcuts of a three-part ring, by the station they leave: outside the ring, or straight across it. */
-const JUMP_OUT: Record<number, Arc> = { 1: { from: [1, 0.5], to: [0.85, 1], turn: 40 }, 2: { from: [0, 0.5], to: [0.15, 1], turn: -40 } }
-const JUMP_BACK: Record<number, Arc> = { 1: { from: [0.16, 0], to: [0.9, 1], turn: 0 }, 2: { from: [0.84, 0], to: [0.1, 1], turn: 0 } }
+const JUMP_OUT: Record<number, Arc> = { 1: { from: [1, 0.5], to: [0.85, 1], turn: 18 }, 2: { from: [0, 0.5], to: [0.15, 1], turn: -18 } }
+const JUMP_BACK: Record<number, Arc> = { 1: { from: [0.16, 0], to: [0.92, 1], turn: 0 }, 2: { from: [0.84, 0], to: [0.08, 1], turn: 0 } }
 
 function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
   const id = (k: string) => bid(s.id, k)
   const lit = (k: string): Tone => (s.at === k ? tone(s.role ?? 'active') : 'base')
-  const put = (k: string, text: string, group: string) => {
+  const put = (k: string, text: string, group = `at-${k}`) => {
     c.blocks[id(k)] = { id: id(k), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: text }], tone: lit(k) }
     return id(k)
   }
-  const order = s.parts.map((p) => put(p.id, p.text, 'station'))
-  const gates: [string, string] = [put('in', s.before, 'gate'), put('out', s.after, 'gate')]
+  const order = s.parts.map((p) => put(p.id, p.text))
+  const gates: [string, string] = [put('in', s.before), put('out', s.after)]
   const wire = (from: string, to: string, o: Partial<Link> = {}) => {
     const key = `${s.id}~${from}>${to}`
     c.links[key] = { id: key, from: id(from), to: id(to), directed: true, tone: s.via === `${from}>${to}` ? 'active' : 'base', ...o }
@@ -308,12 +308,11 @@ function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
   let centre: string | undefined
   if (s.counter) {
     centre = id('counter')
-    const { name, v, was } = s.counter
+    const { v, was } = s.counter
     const moved = was !== undefined && was !== v
-    c.blocks[centre] = { id: centre, of: s.id, shape: 'cell', group: 'counter', caption: name, fields: [{ key: 'v', value: fmt(v) }], tone: moved ? 'focus' : 'base', under: moved ? `was ${fmt(was)}` : undefined }
+    c.blocks[centre] = { id: centre, of: s.id, shape: 'cell', group: 'counter', fields: [{ key: 'v', value: fmt(v) }], tone: moved ? 'focus' : 'base', under: moved ? `was ${fmt(was)}` : undefined }
   }
-  if (s.at) c.pointers.push({ name: `${s.id}.at`, label: s.pass ? `pass ${s.pass}` : 'here', to: id(s.at), tone: 'base' })
-  return { id: s.id, kind: 'loop', textMode: 'wrap', title: s.label, order, centre, gates, jobs: Object.fromEntries(s.parts.filter((p) => p.job).map((p) => [id(p.id), p.job!])) }
+  return { id: s.id, kind: 'loop', textMode: 'wrap', title: s.label, order, centre, centreName: s.counter?.name, gates, pass: s.pass ? `pass ${s.pass}` : undefined, jobs: Object.fromEntries(s.parts.filter((p) => p.job).map((p) => [id(p.id), p.job!])) }
 }
 
 /** The call stack: a box per variable, a row of cells per object; references and values on their way are arrows. */

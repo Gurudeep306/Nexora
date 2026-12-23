@@ -67,5 +67,46 @@ func main() {
 	}
 }
 `,
+  marks: prog`
+package main
+
+import "fmt"
+
+func main() {
+	var pupils int
+	fmt.Scan(&pupils)
+	for p := 0; p < pupils; p++ {
+		sum := 0
+		for k := 0; k < 3; k++ {
+			var mark int
+			fmt.Scan(&mark)
+			sum += mark
+		}
+		fmt.Println(sum)
+	}
+}
+`,
+  limit: prog`
+package main
+
+import "fmt"
+
+var limit = 50
+
+func above(speed, allowed int) int {
+	return max(speed-allowed, 0)
+}
+
+func main() {
+	var speed, school int
+	fmt.Scan(&speed, &school)
+	if school == 1 {
+		limit := 30
+		fmt.Println(above(speed, limit))
+	} else {
+		fmt.Println(above(speed, limit))
+	}
+}
+`,
 }
 export default solutions

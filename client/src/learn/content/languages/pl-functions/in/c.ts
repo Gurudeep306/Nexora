@@ -11,12 +11,17 @@ int square(int x) {
 int y = square(a) + square(b);   // @start,call,ret,add
 printf("%d\n", y);               // @done`,
     'pl-fn-args': prog`
-struct parts { int q, r; };
-struct parts divide(int total, int size) { // @bind
-    struct parts p = { total / size, total % size }; // @work
+struct parts {
+    int q, r;
+};
+struct parts divide(int total,   // @bind
+                    int size) {
+    struct parts p;
+    p.q = total / size;          // @work1
+    p.r = total % size;          // @work2
     return p;                    // @pack
 }
-struct parts p = divide(a, b);   // @start,call,unpack
+struct parts p = divide({=a}, {=b}); // @start,call,unpack
 printf("%d %d\n", p.q, p.r);     // @done`,
     'pl-fn-stack': prog`
 int max2(int a, int b) {
@@ -35,14 +40,16 @@ int area(int w, int h) {         // @two,stop
     return w * h;
 }`,
     'pl-fn-default': prog`
-int total_with(int price, int percent) { // @bind
-    return price + price * percent / 100; // @work
+int total_with(int price,        // @bind
+               int percent) {
+    return price                 // @work
+        + price * percent / 100;
 }
 int total(int price) {
     return total_with(price, 18); // @fill
 }
-printf("%d\n", total(a));        // @call1,done1
-printf("%d\n", total_with(a, b)); // @call2,done2`,
+total({=a});                     // @call1,done1
+total_with({=a}, {=b});          // @call2,done2`,
   },
   syntax: {
     define: [
@@ -285,6 +292,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: [3, 4],
       shows: 'main.c:8:13: error: void value not ignored as it ought to be',
       match: 'void value not ignored',
       why: 'void promises nothing back, so there is no value to put in y. Changing x inside does not help: x is square’s own.',
@@ -317,6 +325,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: 8,
       shows: 'main.c:8:20: error: too few arguments to function ‘quotient’',
       match: 'too few arguments to function',
       why: 'Two parameters need two arguments. The compiler counts them.',
@@ -352,6 +361,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: [3, 7, 12],
       shows: 'main.c:7:5: error: conflicting types for ‘area’',
       match: 'conflicting types for',
       why: 'In C a name belongs to one function only.',
@@ -388,6 +398,7 @@ int main(void) {
 }
 `,
       kind: 'compile',
+      line: [3, 5],
       shows: 'main.c:3:51: error: expected ‘;’, ‘,’ or ‘)’ before ‘=’ token',
       match: 'before',
       why: 'C has no default values. A second function fills the value in.',
@@ -435,6 +446,29 @@ int main(void) {
 `,
       out: '25\n',
     },
+    minutes: {
+      before: prog`
+#include <stdio.h>
+
+struct time { int minutes, seconds; };
+`,
+      lines: [
+        'struct time split(int all) {',
+        '    int minutes = {{all / 60|all % 60}};',
+        '    int seconds = all % 60;',
+        '    return (struct time){ {{minutes, seconds|seconds, minutes}} };',
+        '}',
+      ],
+      free: [[1, 2]],
+      after: prog`
+int main(void) {
+    struct time t = split(130);
+    printf("%d %d\n", t.minutes, t.seconds);
+    return 0;
+}
+`,
+      out: '2 10\n',
+    },
   },
   makes: {
     cube: {
@@ -453,6 +487,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: '`pow(n, 3)` works in floating point. For whole numbers, plain multiplication is better.',
     },
     order: {
       starter: prog`
@@ -474,6 +509,7 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'Two results in C: a small struct, or two pointers to write to.',
     },
     total: {
       starter: prog`
@@ -497,6 +533,51 @@ int main(void) {
     return 0;
 }
 `,
+      idiom: 'The short function calls the full one, so the sum stands in one place.',
+    },
+    four: {
+      starter: prog`
+#include <stdio.h>
+
+int max2(int a, int b) {
+    return a > b ? a : b;
+}
+
+int max4(int a, int b, int c, int d) {
+    // only call max2 in here
+    return max2(a, b);
+}
+
+int main(void) {
+    int a, b, c, d;
+    if (scanf("%d %d %d %d", &a, &b, &c, &d) != 4) return 1;
+    printf("%d\n", max4(a, b, c, d));
+    return 0;
+}
+`,
+      idiom: 'C programmers would store the first winner in a variable and compare on.',
+    },
+    area: {
+      starter: prog`
+#include <stdio.h>
+
+int area_rect(int w, int h) {
+    return w * h;
+}
+
+int area_square(int side) {
+    return side;
+}
+
+int main(void) {
+    int w, h;
+    int count = scanf("%d %d", &w, &h);
+    if (count == 2) printf("%d\n", area_rect(w, h));
+    else printf("%d\n", area_square(w));
+    return 0;
+}
+`,
+      idiom: 'The name says what goes in: `area_square`, `area_rect`. C libraries do it everywhere.',
     },
   },
   questions: {
@@ -514,7 +595,7 @@ int main(void) {
 }` },
     'fn-def-c': { answer: 2, explain: 'The compiler reads top to bottom. Put int square(int x); above the call, or move the definition up.' },
     'fn-dflt-how': { answer: 2, explain: 'There are no default values and no overloads, so the short version gets a name of its own.' },
-    'fn-par-two': { options: ['`struct pair p = order(9, 4);`', '`int low, high = order(9, 4);`', '`int p[2] = order(9, 4);`'], answer: 0, explain: 'The function hands back one struct. p.low is 4 and p.high is 9.' },
+    'fn-par-two': { options: ['`struct pair p = order(9, 4);`', '`int low, high = order(9, 4);`', '`int p[2] = order(9, 4);`'], answer: 0, miss: ['', 'low gets nothing, and one struct does not fit into an int.', 'A struct is not an array.'], explain: 'The function hands back one struct. p.low is 4 and p.high is 9.' },
   },
 }
 export default pack

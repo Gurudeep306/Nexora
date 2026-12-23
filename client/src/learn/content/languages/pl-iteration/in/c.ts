@@ -345,7 +345,7 @@ int best_first(const void *a, const void *b) {
 `),
       out: '18\n',
     },
-    'never-runs': { none: true, instead: 'Not in C: a loop runs right where it stands. In the other languages, a lazy line can stay silent. Switch the language to see it.' },
+    'never-runs': { none: true, instead: 'A loop runs right where it stands. In the other languages, a lazy line can stay silent. Switch the language to see it.' },
     'ask-twice': {
       code: main(
         prog`

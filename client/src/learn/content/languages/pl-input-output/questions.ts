@@ -26,6 +26,7 @@ export const questions: Question[] = [
     prompt: 'You start a program at the keyboard. It shows nothing and doesn\'t end. What is the likely reason?',
     options: ['It is waiting for you to type a line', 'It has crashed', 'The computer is too slow', 'It has already finished'],
     answer: 0,
+    miss: ['', 'A crash ends the program, often with a message.', 'A read takes no time once a line is there.', 'Then you would be back at the prompt.'],
     explain: 'A read waits until a line comes in. Without a question on the screen, it looks as if nothing happens.',
   },
   {
@@ -38,6 +39,7 @@ export const questions: Question[] = [
     prompt: 'You want to see a value while you test, but the judge must not see it. Where do you print it?',
     options: ['To standard output, before the answer', 'To standard output, after the answer', 'To standard input', 'To standard error'],
     answer: 3,
+    miss: ['The judge reads it as part of your answer.', 'The judge reads all of it, also what comes after.', 'Input is where data comes in. You can\'t print there.', ''],
     explain: 'Most judges compare standard output only. A note on standard error doesn\'t change the answer.',
   },
   {
@@ -50,6 +52,7 @@ export const questions: Question[] = [
     prompt: 'The input has the lines red, green and blue. A program reads three lines, one after the other. What does the third read give?',
     options: ['red', 'blue', 'All three lines', 'green'],
     answer: 1,
+    miss: ['red went to the first read. It does not come back.', '', 'One read takes one line.', 'green went to the second read.'],
     explain: 'Each read carries on where the last one stopped. What was taken is gone.',
   },
   {
@@ -73,6 +76,7 @@ export const questions: Question[] = [
     prompt: 'The user types yes, but the comparison with "yes" says they are different. What should you look for first?',
     options: ['A broken keyboard', 'The wrong font', 'A space or line end at the end of the text', 'A mistake in the compiler'],
     answer: 2,
+    miss: ['The letters arrived. You can print them.', 'The program sees codes, never a font.', '', 'It is almost never the compiler.'],
     explain: 'Characters you can\'t see still count. Clean both ends of the text before you compare.',
   },
   {
@@ -85,6 +89,7 @@ export const questions: Question[] = [
     prompt: 'The user types 25 and presses Enter. What arrives at the program?',
     options: ['The number 25', 'The number 2, then the number 5', 'Nothing, until it is converted', 'The characters 2 and 5, and a line end'],
     answer: 3,
+    miss: ['A keyboard doesn\'t know numbers. It sends characters.', 'They are characters, not numbers.', 'The characters are there at once. Converting comes after.', ''],
     explain: 'A keyboard sends characters. Your program, or the read you use, has to make a number out of them.',
   },
   {
@@ -97,6 +102,7 @@ export const questions: Question[] = [
     prompt: 'The input is `8`, two spaces, `9`. A program cuts the line at *every single* space. How many pieces come out?',
     options: ['3, and one of them is empty', '2', '1', '4'],
     answer: 0,
+    miss: ['', 'That is what you want, and what cutting at any run of spaces gives.', 'Every space cuts, so there is more than one piece.', 'Two spaces make two cuts, and two cuts make three pieces.'],
     explain: 'Between the two spaces there is an empty piece. Cutting at any run of spaces is safer.',
   },
   {
@@ -109,6 +115,7 @@ export const questions: Question[] = [
     prompt: 'The input is 19, and on the next line Asha. A program reads a number, which stops before the line end. Then it reads the rest of the line. What does it get the second time?',
     options: ['Asha', 'An empty text', '19', 'An error, always'],
     answer: 1,
+    miss: ['Asha is one line further. The end of the first line comes first.', '', '19 was taken by the first read.', 'Reading an empty text is allowed.'],
     explain: 'The line end after 19 was still waiting, and nothing stands before it. Skip it, and the next read finds Asha.',
   },
   {
@@ -132,6 +139,7 @@ export const questions: Question[] = [
     prompt: 'You print 12345 with a width of 4. What appears?',
     options: ['1234', '2345', '12345', 'An error'],
     answer: 2,
+    miss: ['A width never cuts a digit off.', 'A width never cuts, not in front either.', '', 'It is allowed: the width is only the least.'],
     explain: 'The width is the least it takes. A larger number uses the room it needs, and no digit is lost.',
   },
   {
@@ -144,6 +152,7 @@ export const questions: Question[] = [
     prompt: 'The task says: print the two numbers on one line, with a space between them. Which output is right for 3 and 4?',
     options: ['`3, 4`', '`a = 3, b = 4`', '`3` and `4` on two lines', '`3 4`'],
     answer: 3,
+    miss: ['The comma was not asked for.', 'The names are nice to read, but the judge compares characters.', 'The task says one line.', ''],
     explain: 'Print exactly what is asked: no commas, no names, no extra lines.',
   },
   {
@@ -156,6 +165,7 @@ export const questions: Question[] = [
     prompt: 'A program prints a million short lines and hands over each one at once. What costs the most?',
     options: ['The letters themselves', 'The million trips to the operating system', 'The colour of the screen', 'The line ends'],
     answer: 1,
+    miss: ['The letters are the same, however you send them.', '', 'The program doesn\'t draw anything.', 'A line end is one more character, and cheap.'],
     explain: 'Every trip has a fixed price, however short the line is. Collect the lines, and you pay it far less often.',
   },
   {
@@ -168,6 +178,7 @@ export const questions: Question[] = [
     prompt: 'What does "flush" mean?',
     options: ['Send out what has been collected, now', 'Throw away what has been collected', 'Print an empty line', 'Make the output smaller'],
     answer: 0,
+    miss: ['', 'Nothing is lost: it is sent.', 'It adds no character of its own.', 'The output stays the same. Only the moment changes.'],
     explain: 'It empties the box by sending everything in it. If nobody ever does, the output can get lost.',
   },
   {
@@ -180,6 +191,7 @@ export const questions: Question[] = [
     prompt: 'In which case should a program hand over its output at once, although it costs a trip?',
     options: ['When it prints a million numbers for a judge', 'When it writes a long file', 'When it has asked a question and waits for the answer', 'Never'],
     answer: 2,
+    miss: ['That is a million trips. Collect.', 'Nobody waits for a line of the file. Collect.', '', 'Somebody may be waiting for a question on the screen.'],
     explain: 'People must see the question before they can answer. In the other cases, collect.',
   },
 ]

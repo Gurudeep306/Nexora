@@ -33,15 +33,13 @@ printf("%d\n", g[r][c]);       // @where,item
     'pl-grid-walk': prog`
 int sum = 0;                          // @byRowStart
 for (int r = 0; r < rows; r++) {
-    for (int c = 0; c < cols; c++) {
+    for (int c = 0; c < cols; c++)
         sum += g[r][c];               // @byRow
-    }
 }
 sum = 0;                              // @byColStart
 for (int c = 0; c < cols; c++) {
-    for (int r = 0; r < rows; r++) {
+    for (int r = 0; r < rows; r++)
         sum += g[r][c];               // @byCol
-    }
 }
 printf("%d\n", sum);                  // @after
 `,

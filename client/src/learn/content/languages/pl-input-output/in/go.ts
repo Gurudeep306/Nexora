@@ -6,8 +6,8 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-io-streams': prog`
-in := bufio.NewScanner(os.Stdin)   // @start
-in.Scan()   // @read
+in := bufio.NewScanner(os.Stdin)
+in.Scan()   // @start,read
 name := in.Text()   // @read
 fmt.Printf("Hello, %s!\n", name)   // @write
 `,
@@ -216,7 +216,7 @@ func main() {
 	out := bufio.NewWriter(os.Stdout)
 	var a, b int64
 	fmt.Fscan(in, &a, &b)
-	fmt.Fprintln(out, a * b)
+	fmt.Fprintln(out, a*b)
 	out.Flush()
 }
 `,
@@ -242,6 +242,7 @@ func main() {
 	fmt.Printf("Hello, %s!\n", name)
 }
 `,
+      line: 11,
       kind: 'wrong',
       shows: 'Your name?\nHello, Asha!\n',
       why: 'A judge gives the input and compares everything you print. "Your name?" was not asked for, so the answer counts as wrong.',
@@ -275,6 +276,7 @@ func main() {
 	fmt.Printf("Hello, %s!\n", name)
 }
 `,
+      line: [6, 7],
       kind: 'wrong',
       shows: 'Hello, Asha!\n',
       why: 'Scan reads one word and stops at the space. A Scanner from bufio reads the whole line.',
@@ -308,6 +310,7 @@ func main() {
 	fmt.Println(a + b)
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '45\n',
       why: 'a and b are texts, so + puts them side by side. Make them int, and Scan reads numbers.',
@@ -336,6 +339,7 @@ func main() {
 	fmt.Println(a, " ", b)
 }
 `,
+      line: 8,
       kind: 'wrong',
       shows: '3   4\n',
       why: 'A comma already prints a space, and you sent one more in between. That makes three.',
@@ -367,9 +371,11 @@ func main() {
 	out := bufio.NewWriter(os.Stdout)
 	var a, b int64
 	fmt.Fscan(in, &a, &b)
-	fmt.Fprintln(out, a * b)
+	fmt.Fprintln(out, a*b)
 }
 `,
+      line: 14,
+      missing: true,
       kind: 'wrong',
       shows: '',
       why: 'The answer was collected and never handed over. Flush once, at the very end.',
@@ -387,7 +393,7 @@ func main() {
 	out := bufio.NewWriter(os.Stdout)
 	var a, b int64
 	fmt.Fscan(in, &a, &b)
-	fmt.Fprintln(out, a * b)
+	fmt.Fprintln(out, a*b)
 	out.Flush()
 }
 `,
@@ -399,7 +405,7 @@ func main() {
       before: 'package main\n\nimport (\n\t"bufio"\n\t"fmt"\n\t"os"\n)\n\nfunc main() {\n\tin := bufio.NewReader(os.Stdin)\n\tout := bufio.NewWriter(os.Stdout)\n\tvar a, b int64',
       lines: [
         '\tfmt.Fscan(in, &a, &b)',
-        '\tfmt.Fprintln(out, a {{*|+|-}} b)',
+        '\tfmt.Fprintln(out, a{{*|+|-}}b)',
         '\tout.Flush()',
       ],
       after: '}',
@@ -434,6 +440,7 @@ func main() {
 	fmt.Printf("%s\n", city)
 }
 `,
+      idiom: '`bufio.Scanner` reads line by line and drops the line end for you.',
     },
     surname: {
       starter: prog`
@@ -454,6 +461,7 @@ func main() {
 	fmt.Printf("%s %s\n", first, last)
 }
 `,
+      idiom: 'Names such as `first` and `last` make the print line easy to check.',
     },
     area: {
       starter: prog`
@@ -467,6 +475,7 @@ func main() {
 	fmt.Println(width * height)
 }
 `,
+      idiom: '`fmt.Scan` skips spaces and line ends by itself.',
     },
     column: {
       starter: prog`
@@ -475,11 +484,16 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println(5)
-	fmt.Println(50)
-	fmt.Println(500)
+	// This part reads a, b and c.
+	var a, b, c int
+	fmt.Scan(&a, &b, &c)
+
+	fmt.Println(a)
+	fmt.Println(b)
+	fmt.Println(c)
 }
 `,
+      idiom: 'For whole tables, the `text/tabwriter` package finds the widths by itself.',
     },
     three: {
       starter: prog`
@@ -493,13 +507,12 @@ import (
 
 func main() {
 	in := bufio.NewReader(os.Stdin)
-	out := bufio.NewWriter(os.Stdout)
 	var a, b, c int64
 	fmt.Fscan(in, &a, &b, &c)
-	fmt.Fprintln(out, a + b - c)
-	out.Flush()
+	// print the sum through a bufio.Writer, and hand it over
 }
 `,
+      idiom: '`defer out.Flush()` right under the line that makes `out`: then nobody forgets it.',
     },
   },
   questions: {

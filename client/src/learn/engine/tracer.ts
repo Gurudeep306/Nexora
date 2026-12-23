@@ -44,11 +44,11 @@ export class TArray {
   arrows: Arrow[] = []
   capacity?: number
   id: string
-  opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; index?: boolean; address?: { base: number; size: number } }
+  opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; inline?: boolean; index?: boolean; address?: { base: number; size: number } }
   constructor(
     id: string,
     values: Scalar[],
-    opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; index?: boolean; address?: { base: number; size: number } } = {},
+    opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; inline?: boolean; index?: boolean; address?: { base: number; size: number } } = {},
   ) {
     this.id = id
     this.opts = opts
@@ -123,6 +123,7 @@ export class TArray {
       ranges: this.ranges.map((r) => ({ ...r })),
       bars: this.opts.bars,
       dense: this.opts.dense,
+      inline: this.opts.inline,
       ...(this.opts.index === false ? { index: false } : {}),
       address: this.opts.address,
       arrows: this.arrows.map((a) => ({ ...a })),
@@ -967,11 +968,11 @@ export class TFiles {
     return this
   }
   /** An arrow from the part that uses to the part it uses; called again, it changes the arrow. */
-  use(from: string, to: string, o: { label?: string; role?: Role } = {}) {
+  link(from: string, to: string, o: { label?: string; role?: Role } = {}) {
     this.s.uses = [...this.s.uses.filter((u) => u.from !== from || u.to !== to), { from, to, ...o }]
     return this
   }
-  unuse(from: string, to: string) {
+  unlink(from: string, to: string) {
     this.s.uses = this.s.uses.filter((u) => u.from !== from || u.to !== to)
     return this
   }

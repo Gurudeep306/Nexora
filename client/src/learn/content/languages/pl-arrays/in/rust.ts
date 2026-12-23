@@ -20,7 +20,8 @@ xs.insert(at, 15);             // @shift,put
 println!("{xs:?}");            // @after
 `,
     'pl-arr-grow': prog`
-let mut xs = Vec::with_capacity(4); // @start
+let mut xs =
+    Vec::with_capacity(4);         // @start
 for x in 1..=n {
     // full? a bigger block       @full,bigger,copy,free
     xs.push(x);                // @push
@@ -178,7 +179,7 @@ fn main() {
       ask: {
         q: 'This list starts with room for 1. A small Vec then jumps straight to 4, and doubles from there: 8, 16. Ten items are added. How many copies?',
         options: ['10', '13', '45', '100'],
-        answer: 1,
+        answer: 1, miss: ['That counts the ten items going in, not the old ones moving.', '', 'That would be a move for every single item. Growing makes moves rare.', 'That is ten times ten. No move copies more than 8.'],
         why: '1 + 4 + 8 = 13. Fewer than two for each item added.',
       },
     },

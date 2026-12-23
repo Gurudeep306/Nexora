@@ -8,7 +8,7 @@ import type { Page } from '@/learn/types'
 const split: Page = {
   id: 'split',
   title: 'One file becomes three',
-  summary: 'Put things that belong together in a file, and import them where you need them.',
+  summary: 'What belongs together shares a file.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-split', caption: 'The program stays the same. Only where things live changes.' },
     { t: 'syntax', id: 'import', title: 'Asking for a name from another file' },
@@ -22,6 +22,7 @@ const split: Page = {
         options: ['7', '12', '5', '25'],
         answer: 2,
         why: '3² + 4² is 25, and its root is 5. The formula came ready-made.',
+        miss: ['You can’t walk through the corner: 7 is the way along the streets.', 'That is 3 times 4. The formula adds squares.', '', 'That is 3² + 4², before the root is taken.'],
       },
     },
     { t: 'breakit', id: 'missing', title: 'Why does this stop?', say: 'Nothing is misspelled.' },
@@ -74,7 +75,7 @@ Signs of a bad cut: every change touches three files, or a file is called \`util
 const names: Page = {
   id: 'names',
   title: 'What others may use',
-  summary: 'A module shows a few names and keeps the rest to itself.',
+  summary: 'A module shows some names, hides others.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-door', caption: 'The fewer names a module shows, the more of it you can change later.' },
     { t: 'syntax', id: 'public', title: 'Open and closed names' },
@@ -88,6 +89,7 @@ const names: Page = {
         options: ['order 1', 'order 2', 'order 3'],
         answer: 2,
         why: 'The program has one copy of the module, so one counter. The user took number 2.',
+        miss: ['That was the first number, and it is taken.', 'The user took number 2.', ''],
       },
     },
     {
@@ -138,7 +140,7 @@ Published packages say this with numbers. In **semantic versioning**, 2.4.1 mean
 const build: Page = {
   id: 'build',
   title: 'From files to a program',
-  summary: 'What the tools do with your files before the first line prints.',
+  summary: 'What happens before the first line prints.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-build' },
     { t: 'syntax', id: 'tie', title: 'The line that ties a file in' },
@@ -152,6 +154,7 @@ const build: Page = {
         options: ['ready', 'main starts'],
         answer: 0,
         why: 'The set-up runs before main does.',
+        miss: ['', 'Set-up code comes before main, wherever it stands.'],
       },
     },
     { t: 'arrange', id: 'rebuild', title: 'What must be built again?', goal: '`times` holds when each file was saved, `built` when it was last built. Count the files saved after they were built.' },
@@ -201,8 +204,8 @@ Newer tools compare a **hash** of the content instead of the time. Then saving a
 
 const layout: Page = {
   id: 'layout',
-  title: 'Folders, circles and other people’s code',
-  summary: 'Keep the arrows going one way, and know where outside packages are listed.',
+  title: 'Folders and circles',
+  summary: 'Keep every import going one way.',
   blocks: [
     { t: 'viz', algo: 'pl-mod-circle', caption: 'When two files need each other, a third one is missing.' },
     { t: 'project', id: 'circle', title: 'The same circle, for real' },
@@ -217,6 +220,7 @@ const layout: Page = {
         options: ['cart', 'cart and offers', 'main, cart and offers'],
         answer: 1,
         why: 'Two pairs have prices on the right. main feels it only through them.',
+        miss: ['offers uses prices as well.', '', 'main uses only cart. It has no pair with prices.'],
       },
     },
     { t: 'arrange', id: 'first', title: 'Where does it start?', goal: '`used` lists every file that somebody imports. Print the file that nobody imports.' },

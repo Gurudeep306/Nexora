@@ -11,7 +11,7 @@ fn fact(n: u32) -> u32 {
     n * rest                     // @give
 }
 // in main
-println!("{}", fact(n));         // @start,done`,
+println!("{}", fact({=n}));      // @start,done`,
     'pl-rec-sum': prog`
 fn total(xs: &[i32]) -> i32 {
     if xs.is_empty() { return 0; } // @base
@@ -28,7 +28,7 @@ fn steps(n: u32) {
     println!("up {n}");          // @after
 }
 // in main
-steps(n);                        // @start,done`,
+steps({=n});                     // @start,done`,
     'pl-rec-fib': prog`
 fn fib(n: u32) -> u32 {
     if n < 2 { return n; }       // @base
@@ -36,7 +36,7 @@ fn fib(n: u32) -> u32 {
         + fib(n - 2)             // @ret
 }
 // in main
-println!("{}", fib(n));          // @start,done`,
+println!("{}", fib({=n}));       // @start,done`,
     'pl-rec-depth': prog`
 fn up_to(n: u32) -> u32 {
     if n == 0 { return 0; }      // @base
@@ -44,7 +44,7 @@ fn up_to(n: u32) -> u32 {
 }
 
 let mut total = 0;               // @loop
-for k in 1..=n {
+for k in 1..={=n} {
     total += k;                  // @add
 }
 println!("{total}");             // @done`,
@@ -252,6 +252,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: 3,
       shows: '0\n',
       why: 'The last call answers 0, and every call above it multiplies by that. A base case must be the true answer for the smallest problem.',
       fix: prog`
@@ -283,6 +284,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: [5, 6],
       shows: '8\n',
       why: 'The inner call did hand back an answer, and nobody took it. Its result has to be added.',
       fix: prog`
@@ -314,6 +316,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: [5, 6],
       shows: '1\n2\n3\n',
       why: 'Printing waits until the smaller countdown is over. Print first, then call.',
       fix: prog`
@@ -352,6 +355,7 @@ fn main() {
 }
 `,
       kind: 'wrong',
+      line: 4,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
@@ -388,6 +392,7 @@ fn main() {
 }
 `,
       kind: 'runtime',
+      line: 2,
       shows: 'thread \'main\' has overflowed its stack\nfatal runtime error: stack overflow, aborting',
       match: 'has overflowed its stack',
       why: '7, 5, 3, 1, −1 and on: it jumps over 0. A base case has to catch every way down.',
@@ -454,6 +459,7 @@ fn main() {
     println!("{}", power(nums[0], nums[1]));
 }
 `,
+      idiom: '`b.pow(e)`, with e as a `u32`.',
     },
     digits: {
       starter: prog`
@@ -470,6 +476,7 @@ fn main() {
     println!("{}", digits(line.trim().parse().unwrap()));
 }
 `,
+      idiom: '`n.to_string().len()`, or `n.ilog10() + 1` for n above 0.',
     },
     there: {
       starter: prog`
@@ -487,6 +494,7 @@ fn main() {
     there_and_back(line.trim().parse().unwrap());
 }
 `,
+      idiom: '`for k in (1..=n).rev().chain(2..=n)` is the loop version.',
     },
     climb: {
       starter: prog`
@@ -503,6 +511,7 @@ fn main() {
     println!("{}", climb(line.trim().parse().unwrap()));
 }
 `,
+      idiom: 'For n = 40 this is slow. Two variables in a loop answer at once.',
     },
     loop: {
       starter: prog`
@@ -519,6 +528,7 @@ fn main() {
     println!("{}", up_to(line.trim().parse().unwrap()));
 }
 `,
+      idiom: '`(1..=n).sum()` is what everyone writes.',
     },
   },
   questions: {

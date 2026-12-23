@@ -7,7 +7,8 @@
     export default { ready: true, title: 'Split the bill', langs?: ['python', …] }
   and one page for all of them, checkpoints/CheckpointPage.tsx (default export,
   gets `stage`), at /learn/languages/checkpoint/<stage>. Passing it is the
-  progress item `page:checkpoint/<stage>`.
+  progress item `page:checkpoint/<stage>`; proving it on the first try is
+  `q:checkpoint/<stage>/known`, and the stage's stops then count as done.
 
   Keep it: learn/content/languages/keep/KeepIt.tsx (default export, gets
   `lang`). It draws its own card, and nothing when nothing is due.
@@ -40,3 +41,4 @@ export function checkpointOf(stage: string, lang?: PlLang): CheckpointMeta | und
 }
 export const checkpointHref = (stage: string) => `/learn/languages/checkpoint/${stage}`
 export const checkpointItem = (stage: string) => `page:checkpoint/${stage}`
+export const checkpointKnown = (stage: string) => `q:checkpoint/${stage}/known`

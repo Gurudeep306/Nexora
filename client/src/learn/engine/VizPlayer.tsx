@@ -33,14 +33,14 @@ function parseInputs(algo: Algorithm, raw: Record<string, string>): { inputs?: I
       if (!parts.length) return { error: `${f.label}: enter at least one number.` }
       if (nums.some((n) => !Number.isFinite(n))) return { error: `${f.label}: use numbers separated by spaces or commas.` }
       if (f.maxLen && nums.length > f.maxLen) return { error: `${f.label}: at most ${f.maxLen} values keep the animation readable.` }
-      if (f.min != null && nums.some((n) => n < f.min!)) return { error: `${f.label}: values must be ≥ ${f.min}.` }
-      if (f.max != null && nums.some((n) => n > f.max!)) return { error: `${f.label}: values must be ≤ ${f.max}.` }
+      if (f.min != null && nums.some((n) => n < f.min!)) return { error: `${f.label}: values must be at least ${f.min}.` }
+      if (f.max != null && nums.some((n) => n > f.max!)) return { error: `${f.label}: values must be at most ${f.max}.` }
       out[f.name] = nums
     } else if (f.type === 'number') {
       const n = Number(text)
       if (text === '' || !Number.isFinite(n)) return { error: `${f.label} must be a number.` }
-      if (f.min != null && n < f.min) return { error: `${f.label} must be ≥ ${f.min}.` }
-      if (f.max != null && n > f.max) return { error: `${f.label} must be ≤ ${f.max}.` }
+      if (f.min != null && n < f.min) return { error: `${f.label} must be at least ${f.min}.` }
+      if (f.max != null && n > f.max) return { error: `${f.label} must be at most ${f.max}.` }
       out[f.name] = n
     } else out[f.name] = text
   }
@@ -66,6 +66,7 @@ export function VizPlayer({
   initial,
   syncTo,
   own,
+  onAnswer,
 }: {
   algo: Algorithm
   className?: string
@@ -74,6 +75,8 @@ export function VizPlayer({
   syncTo?: number | null
   /** The languages course: the reader's language and this animation's code in it. The steps are recorded for that language, and there are no code tabs. */
   own?: { lang: PlLang; code: string; words: Record<string, string> }
+  /** The question the animation stops for was answered. */
+  onAnswer?: (right: boolean) => void
 }) {
   const defaults = useMemo(() => Object.fromEntries(algo.inputs.map((f) => [f.name, initial?.[f.name] ?? f.default])), [algo, initial])
   const [draft, setDraft] = useState<Record<string, string>>(defaults)
@@ -181,6 +184,7 @@ export function VizPlayer({
       resetKey={applied}
       syncTo={syncTo}
       className={className}
+      onAnswer={onAnswer}
       after={
         (own ? algo.inputs.length > 0 : frames.length > 0) ? (
           <>

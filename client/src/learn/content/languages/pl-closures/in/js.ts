@@ -25,14 +25,15 @@ console.log(odd);                // @done`,
 function makeCounter(count) {    // @make
   return () => ++count;          // @back
 }
+const a = makeCounter({=start});
 a();                             // @call1
 a();                             // @call2
-const b = makeCounter(start);    // @second
+const b = makeCounter({=start}); // @second
 b();                             // @call3,done`,
     'pl-fn-binding': prog`
 let n = first;                   // @start
 const show = () => n;            // @make
-n = later;                       // @change
+n = {=m};                        // @change
 console.log(show());             // @call,done`,
     'pl-fn-pipeline': prog`
 const total = xs                 // @start

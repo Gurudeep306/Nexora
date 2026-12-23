@@ -6,15 +6,17 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-io-streams': prog`
-std::string name;   // @start
-std::getline(std::cin, name);   // @read
-std::cout << "Hello, " << name << "!\n";   // @write
+std::string name;
+std::getline(std::cin, name);   // @start,read
+std::cout << "Hello, "   // @write
+  << name << "!\n";   // @write
 `,
     'pl-io-lines': prog`
 std::string a, b;   // @start
 std::getline(std::cin, a);   // @first
 std::getline(std::cin, b);   // @second
-std::cout << b << " " << a << "\n";   // @print
+std::cout << b << " "   // @print
+  << a << "\n";   // @print
 `,
     'pl-io-numbers': prog`
 int a, b;   // @start
@@ -23,9 +25,12 @@ std::cin >> b;   // @b
 std::cout << a + b << "\n";   // @print
 `,
     'pl-io-width': prog`
-std::cout << std::setw(4) << 7 << "\n";   // @start,one
-std::cout << std::setw(4) << 42 << "\n";   // @two
-std::cout << std::setw(4) << 365 << "\n";   // @three,done
+std::cout << std::setw(4)   // @start,one
+  << 7 << "\n";   // @start,one
+std::cout << std::setw(4)   // @two
+  << 42 << "\n";   // @two
+std::cout << std::setw(4)   // @three,done
+  << 365 << "\n";   // @three,done
 `,
     'pl-io-buffer': prog`
 std::cout << 1 << std::endl;   // @slow1
@@ -208,6 +213,7 @@ int main() {
     std::cout << "Hello, " << name << "!\n";
 }
 `,
+      line: 5,
       kind: 'wrong',
       shows: 'Your name?\nHello, Asha!\n',
       why: 'A judge gives the input and compares everything you print. "Your name?" was not asked for, so the answer counts as wrong.',
@@ -234,6 +240,7 @@ int main() {
     std::cout << "Hello, " << name << "!\n";
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: 'Hello, Asha!\n',
       why: '>> reads one word and stops at the space. getline reads the whole line.',
@@ -259,6 +266,7 @@ int main() {
     std::cout << a + b << "\n";
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '105\n',
       why: 'a and b are characters, so their codes 52 and 53 were added. Make them int.',
@@ -283,6 +291,7 @@ int main() {
     std::cout << a << b << "\n";
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '34\n',
       why: 'Nothing adds a space for you. Send one between the two numbers.',
@@ -333,6 +342,7 @@ int main() {
     std::cout << city << "\n";
 }
 `,
+      idiom: '`std::getline` for a whole line, `>>` for one word.',
     },
     surname: {
       starter: prog`
@@ -347,6 +357,7 @@ int main() {
     std::cout << first << " " << last << "\n";
 }
 `,
+      idiom: 'Names such as `first` and `last` make the print line easy to check.',
     },
     area: {
       starter: prog`
@@ -358,17 +369,23 @@ int main() {
     std::cout << width * height << "\n";
 }
 `,
+      idiom: '`std::cin >> width >> height;` skips spaces and line ends by itself.',
     },
     column: {
       starter: prog`
 #include <iostream>
 
 int main() {
-    std::cout << 5 << "\n";
-    std::cout << 50 << "\n";
-    std::cout << 500 << "\n";
+    // This part reads a, b and c.
+    int a, b, c;
+    std::cin >> a >> b >> c;
+
+    std::cout << a << "\n";
+    std::cout << b << "\n";
+    std::cout << c << "\n";
 }
 `,
+      idiom: 'In C++20, `std::format("{:5}", a)` does the same in one piece.',
     },
     three: {
       starter: prog`
@@ -379,9 +396,10 @@ int main() {
     std::cin.tie(nullptr);
     long long a, b, c;
     std::cin >> a >> b >> c;
-    std::cout << a + b - c << "\n";
+    // print the sum the fast way
 }
 `,
+      idiom: 'These two lines at the top, and `"\\n"` in place of `std::endl`: every contest program has them.',
     },
   },
   questions: {

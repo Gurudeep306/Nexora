@@ -32,20 +32,20 @@ System.out.println(fields.length);  // @after
 `,
     'pl-str-build': prog`
 String s = "";
-for (char c : word.toCharArray()) {  // @start
+for (var c : word.toCharArray()) {  // @start
     s = s + c;                       // @add
 }
 var sb = new StringBuilder();        // @room
-for (char c : word.toCharArray()) {
+for (var c : word.toCharArray()) {
     sb.append(c);                    // @push
 }
 System.out.println(sb);              // @after
 `,
     'pl-str-parse': prog`
 int n = 0;                            // @start
-for (char c : text.toCharArray()) {
+for (var c : text.toCharArray()) {
     if (c < '0' || c > '9') {         // @bad
-        throw new NumberFormatException();
+        return; // no number
     }
     n = n * 10 + (c - '0');           // @digit
 }
@@ -65,15 +65,15 @@ System.out.println(n);                // @after
       ') {\n    System.out.println("a dog!");\n}',
     ],
     slice: [
-      'String s = "2026-12-11";\nSystem.out.println(s.substring(',
+      'String s = "2026-12-11";\nString m = s.substring(',
       ['5', 'start here'],
       ', ',
       ['7', 'stop before this one'],
-      '));\nSystem.out.println(s.substring(',
+      ');\nString d = s.substring(',
       ['8', 'no end: up to the last one'],
-      '));\nSystem.out.println(s.substring(',
+      ');\nString e = s.substring(',
       ['s.length() - 2', 'the last two: Java has no negative positions'],
-      '));',
+      ');',
     ],
     split: [
       ['String[] fields', 'an array of pieces'],

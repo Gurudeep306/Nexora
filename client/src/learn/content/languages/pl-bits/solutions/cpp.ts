@@ -6,16 +6,22 @@ const solutions: PackSolutions = {
 #include <iostream>
 
 int main() {
-    int lamps = 0b100101;
-    std::cout << lamps << "\n";
+    // This part reads today.
+    int today;
+    std::cin >> today;
+
+    int code = 0b100101;
+    std::cout << code + today << "\n";
 }
 `,
   changed: prog`
 #include <iostream>
 
 int main() {
-    int before = 29;
-    int after = 23;
+    // This part reads before and after.
+    int before, after;
+    std::cin >> before >> after;
+
     std::cout << (before ^ after) << "\n";
 }
 `,
@@ -23,14 +29,21 @@ int main() {
 #include <iostream>
 
 int main() {
-    std::cout << (1 << 10) << "\n";
+    // This part reads n.
+    int n;
+    std::cin >> n;
+
+    std::cout << (1 << n) << "\n";
 }
 `,
   'switch-off': prog`
 #include <iostream>
 
 int main() {
-    int lights = 13;
+    // This part reads lights.
+    int lights;
+    std::cin >> lights;
+
     std::cout << (lights & ~8) << "\n";
 }
 `,
@@ -38,9 +51,10 @@ int main() {
 #include <iostream>
 
 int main() {
-    int r = 255;
-    int g = 136;
-    int b = 0;
+    // This part reads r, g and b.
+    int r, g, b;
+    std::cin >> r >> g >> b;
+
     std::cout << ((r << 16) | (g << 8) | b) << "\n";
 }
 `,

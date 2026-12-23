@@ -9,7 +9,6 @@ const rows: Page = {
   id: 'rows',
   title: 'A number is a row of switches',
   summary: 'Every whole number is kept as bits. Read them once, and the rest is easy.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-bit-row', caption: 'Each place is worth twice the place to its right: 1, 2, 4, 8, 16.' },
     { t: 'syntax', id: 'binary', title: 'Write the bits yourself' },
@@ -17,16 +16,25 @@ const rows: Page = {
       t: 'lab',
       id: 'read-row',
       title: 'Read a row',
-      ask: { q: 'The row is 1010. What is printed?', options: ['1010', '10', '5', '2'], answer: 1, why: 'The places are worth 8, 4, 2 and 1. The ones worth 8 and 2 are on.' },
+      ask: { q: 'The row is 1010. What is printed?', options: ['1010', '10', '5', '2'], answer: 1, miss: ['Those are the bits. The print shows the number in digits.', '', '5 is 0101. Here the places worth 8 and 2 are on.', 'You counted the ones. Add what they are worth.'], why: 'The places are worth 8, 4, 2 and 1. The ones worth 8 and 2 are on.' },
     },
     { t: 'breakit', id: 'octal', title: 'Seat 010', say: 'It should print 10.' },
     {
       t: 'make',
       id: 'lamps',
-      title: 'Six lamps',
-      task: 'The lamps are on, off, off, on, off, on: `100101`. Print the number this row stands for: `37`.',
-      tests: [{ input: '', output: '37\n' }],
-      hints: ['The computer reads 100101 as a hundred thousand and more. Tell it that these are bits.', 'Look at the syntax card: what goes in front?', 'In C, make groups of four from the right: 10 and 0101. That is 2 and 5 in hex.'],
+      title: 'The code of the safe',
+      task: 'The code is the row of bits `100101` plus the number of today. Tell the computer that these are bits.',
+      tests: [
+        { input: '0\n', output: '37\n' },
+        { input: '5\n', output: '42\n' },
+        { input: '100\n', output: '137\n' },
+      ],
+      hints: ['The computer reads 100101 as a hundred thousand and more.', 'Look at the syntax card: what goes in front?', 'In C, make groups of four from the right: 10 and 0101. That is 2 and 5 in hex.'],
+      slips: [
+        { id: 'decimal', out: ['100101\n', '100106\n', '100201\n'], say: 'The computer read a hundred thousand and more. Tell it that these are bits.' },
+        { id: 'reversed', out: ['41\n', '46\n', '141\n'], say: 'You read the row from the right. Take it as it stands: 100101.' },
+        { id: 'alone', out: ['37\n', '37\n', '37\n'], say: 'That is the row of bits alone. Add the number of today.' },
+      ],
     },
     {
       t: 'bridge',
@@ -56,8 +64,7 @@ const rows: Page = {
 const combine: Page = {
   id: 'combine',
   title: 'And, or, xor, not',
-  summary: 'Two rows of bits go in, one comes out. Four rules, one bit at a time.',
-  minutes: 8,
+  summary: 'Two rows of bits go in. One comes out.',
   blocks: [
     { t: 'viz', algo: 'pl-bit-combine', caption: '& needs both. | needs one. ^ needs them to differ.' },
     { t: 'syntax', id: 'ops', title: 'Combine two rows' },
@@ -65,16 +72,24 @@ const combine: Page = {
       t: 'lab',
       id: 'and',
       title: '110 and 011',
-      ask: { q: 'What is printed?', options: ['9', '7', '2', '5'], answer: 2, why: '110 and 011 share only the middle bit, and it is worth 2.' },
+      ask: { q: 'What is printed?', options: ['9', '7', '2', '5'], answer: 2, miss: ['That is +. & looks at the bits one place at a time.', 'That is |, which takes a 1 from either row.', '', 'That is ^, which keeps the places that differ.'], why: '110 and 011 share only the middle bit, and it is worth 2.' },
     },
     { t: 'breakit', id: 'brackets', title: 'Is 6 even?', say: 'The last bit of an even number is 0. So the answer should be yes.' },
     {
       t: 'make',
       id: 'changed',
       title: 'What changed?',
-      task: 'Two rows of switches: 29 before, 23 after. Print a number with a 1 exactly where they differ: `10`.',
-      tests: [{ input: '', output: '10\n' }],
+      task: 'Two rows of switches come in: before and after. Print a number with a 1 exactly where they differ: `10` for 29 and 23.',
+      tests: [
+        { input: '29 23\n', output: '10\n' },
+        { input: '7 7\n', output: '0\n' },
+        { input: '8 1\n', output: '9\n' },
+      ],
       hints: ['Write both rows down: 11101 and 10111.', 'Which of the three signs gives 1 where the bits are different?', 'Watch the last row of the animation again.'],
+      slips: [
+        { id: 'or', out: ['31\n', '7\n', '9\n'], say: '| gives 1 when either has one. You want 1 only where they differ.' },
+        { id: 'minus', out: ['6\n', '0\n', '7\n'], say: 'That is how far apart the numbers are, not which switches differ.' },
+      ],
     },
     {
       t: 'bridge',
@@ -105,7 +120,6 @@ const shifts: Page = {
   id: 'shifts',
   title: 'Slide the bits',
   summary: 'One place to the left doubles a number. One to the right halves it.',
-  minutes: 7,
   blocks: [
     { t: 'viz', algo: 'pl-bit-shift', caption: 'Zeros move in at one end. Bits that fall off the other end are gone.' },
     { t: 'syntax', id: 'shift', title: 'Slide it' },
@@ -113,16 +127,24 @@ const shifts: Page = {
       t: 'lab',
       id: 'slide',
       title: 'Left, then right',
-      ask: { q: 'What are the two lines?', options: ['6, then 10', '32, then 22', '9, then 400', '12, then 5'], answer: 3, why: 'Two places to the left is times 4. Two places to the right is divided by 4.' },
+      ask: { q: 'What are the two lines?', options: ['6, then 10', '32, then 22', '9, then 400', '12, then 5'], answer: 3, miss: ['The 2 counts places, and each place is times 2.', 'That puts the digits side by side. Bits slide.', 'That is a power. << doubles.', ''], why: 'Two places to the left is times 4. Two places to the right is divided by 4.' },
     },
     { t: 'breakit', id: 'plus', title: 'Eight, plus one', say: 'It should print 9.' },
     {
       t: 'make',
       id: 'power',
-      title: 'Two, ten times over',
-      task: 'Multiply 1 by 2 ten times, with a single shift. Print `1024`.',
-      tests: [{ input: '', output: '1024\n' }],
-      hints: ['Each place to the left is one more "times 2".', 'How many places does the 1 have to slide?', 'The syntax card slides 3 places and gives 8. You need ten.'],
+      title: 'Two, n times over',
+      task: 'Multiply 1 by 2, `n` times over, with a single shift. For 10 that is `1024`.',
+      tests: [
+        { input: '10\n', output: '1024\n' },
+        { input: '0\n', output: '1\n' },
+        { input: '3\n', output: '8\n' },
+      ],
+      hints: ['Each place to the left is one more "times 2".', 'How many places does the 1 have to slide?', 'The syntax card slides 3 places and gives 8. Here it is n places.'],
+      slips: [
+        { id: 'two', out: ['2048\n', '2\n', '16\n'], say: 'One place too far: 2 is already a 1 that moved once. Start with 1.' },
+        { id: 'turned', out: ['20\n', '0\n', '6\n'], say: 'You moved n one place. It is the 1 that has to move, n places.' },
+      ],
     },
     {
       t: 'bridge',
@@ -137,6 +159,7 @@ const shifts: Page = {
       ],
     },
     { t: 'check', ids: ['pb-shift-right', 'pb-shift-times', 'pb-shift-fill'] },
+    { t: 'door', topic: 'pl-text', say: 'The last two pages of this stop can wait until you know loops. You can go on with text now:' },
     {
       t: 'deeper',
       title: 'Should you shift to be fast?',
@@ -154,8 +177,7 @@ const shifts: Page = {
 const masks: Page = {
   id: 'masks',
   title: 'One switch at a time',
-  summary: 'Many yes-or-no answers in one number, and four moves to work with them.',
-  minutes: 9,
+  summary: 'This page can wait until you know loops. Many yes-or-no answers in one number, and four moves to work with them.',
   blocks: [
     { t: 'viz', algo: 'pl-bit-masks', caption: 'File permissions, game settings and hardware switches are kept like this.' },
     { t: 'syntax', id: 'mask', title: 'Switch one on' },
@@ -163,7 +185,7 @@ const masks: Page = {
       t: 'lab',
       id: 'ask',
       title: 'Is the 8 on?',
-      ask: { q: 'What is printed?', options: ['1', '9', '0', '8'], answer: 3, why: '9 is 1001. Only the bit worth 8 comes through, and it keeps its worth: 8, not 1.' },
+      ask: { q: 'What is printed?', options: ['1', '9', '0', '8'], answer: 3, miss: ['The bit is on, but its place is worth 8.', 'The mask lets only one place through.', '9 is 1001, so the bit worth 8 is on.', ''], why: '9 is 1001. Only the bit worth 8 comes through, and it keeps its worth: 8, not 1.' },
     },
     { t: 'breakit', id: 'twice', title: 'Two switches', say: 'Switch on the one worth 2, twice. It should print 3.' },
     { t: 'arrange', id: 'on-then-slide', title: 'On, then slide', goal: 'Switch on the bit worth 4, then slide the row one place left. Print 10.' },
@@ -171,9 +193,19 @@ const masks: Page = {
       t: 'make',
       id: 'switch-off',
       title: 'Lights out',
-      task: 'The lights are 13, or 1101. Switch off only the one worth 8, and print the new number: `5`.',
-      tests: [{ input: '', output: '5\n' }],
-      hints: ['Which mask has a 0 at the 8 and a 1 everywhere else?', 'Flip every bit of 8, then use &.', 'Subtracting 8 passes too. But what if the light is already off?'],
+      task: 'Switch off only the light worth 8, and print the new number: 13, or 1101, becomes `5`.',
+      tests: [
+        { input: '13\n', output: '5\n' },
+        { input: '5\n', output: '5\n' },
+        { input: '8\n', output: '0\n' },
+      ],
+      hints: ['Which mask has a 0 at the 8 and a 1 everywhere else?', 'Flip every bit of 8, then use &.', 'Subtracting 8 works only while that light is on. The second test has it off.'],
+      slips: [
+        { id: 'ask', out: ['8\n', '0\n', '8\n'], say: 'That asks whether the 8 is on. To switch it off, flip the mask first.' },
+        { id: 'minus', out: ['5\n', '-3\n', '0\n'], say: 'It fails when that light is already off. A mask leaves it off.' },
+        { id: 'on', out: ['13\n', '13\n', '8\n'], say: 'That sign switches on. To switch off, use & with a flipped mask.' },
+        { id: 'turn', out: ['5\n', '13\n', '0\n'], say: '^ turns the light over. In the second test it was off, and now it is on.' },
+      ],
     },
     {
       t: 'bridge',
@@ -204,8 +236,7 @@ const masks: Page = {
 const packing: Page = {
   id: 'packing',
   title: 'Three numbers inside one',
-  summary: 'How a colour fits into a single number, and how to take it apart.',
-  minutes: 8,
+  summary: 'Can wait too: a colour in one number.',
   blocks: [
     { t: 'viz', algo: 'pl-bit-colour', caption: 'Slide the part you want to the right end, then mask away the rest.' },
     { t: 'syntax', id: 'unpack', title: 'Take out the green' },
@@ -213,7 +244,7 @@ const packing: Page = {
       t: 'lab',
       id: 'green',
       title: 'How much green?',
-      ask: { q: 'The three parts are 0A, 14 and 05. What is printed?', options: ['14', '20', '10', '5'], answer: 1, why: 'The middle part is 14 in hex: one sixteen and four, which is 20.' },
+      ask: { q: 'The three parts are 0A, 14 and 05. What is printed?', options: ['14', '20', '10', '5'], answer: 1, miss: ['That is how it looks in hex. The print shows it in tens.', '', 'That is the first part, 0A.', 'That is the last part, 05.'], why: 'The middle part is 14 in hex: one sixteen and four, which is 20.' },
     },
     { t: 'breakit', id: 'no-mask', title: 'Only the green', say: 'It should print 20.' },
     { t: 'arrange', id: 'take-green', title: 'Take the green out', goal: 'Slide the colour, cut off the rest, and print the green part: 20.' },
@@ -221,9 +252,17 @@ const packing: Page = {
       t: 'make',
       id: 'pack',
       title: 'Mix a colour',
-      task: 'Pack red 255, green 136 and blue 0 into one number, red first. Print `16746496`.',
-      tests: [{ input: '', output: '16746496\n' }],
+      task: 'Pack red, green and blue into one number, red first. The orange 255, 136, 0 gives `16746496`.',
+      tests: [
+        { input: '255 136 0\n', output: '16746496\n' },
+        { input: '0 0 255\n', output: '255\n' },
+        { input: '1 2 3\n', output: '66051\n' },
+      ],
       hints: ['Blue stays where it is. How far must green slide?', 'Green slides 8 places, red 16.', 'Three rows with nothing on top of each other: join them with |.'],
+      slips: [
+        { id: 'mirrored', out: ['35071\n', '16711680\n', '197121\n'], say: 'Red and blue changed places. Red goes to the left end.' },
+        { id: 'narrow', out: ['65408\n', '255\n', '291\n'], say: 'The parts lie on top of each other. Each one is 8 bits wide.' },
+      ],
     },
     {
       t: 'bridge',

@@ -6,7 +6,7 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-text-codes': prog`
-const char *word = "Cab 7";   // @start,read,end
+const char *word = "{=word}";   // @start,read,end
 printf("%d\n", word[0]);   // @print
 `,
     'pl-text-utf8': prog`
@@ -21,7 +21,8 @@ printf("%s\n", s);   // @print
 const char *name = "Asha";   // @start
 int score = 92;   // @number
 char line[32];
-snprintf(line, sizeof line, "%s: %d", name, score);   // @convert,join
+snprintf(line, sizeof line,   // @convert,join
+  "%s: %d", name, score);   // @convert,join
 puts(line);   // @print
 `,
     'pl-text-change': prog`
@@ -145,7 +146,7 @@ int main(void) {
 }
 `,
       out: '18\n',
-      ask: { options: ['6', '4', '18', '1'], answer: 2, why: 'Your language counts bytes here, and each of the 6 characters takes 3 bytes.' },
+      ask: { options: ['6', '4', '18', '1'], answer: 2, miss: ['That is the number of characters. Your language counts bytes here.', 'You see four shapes, but the computer stores more than that.', '', 'It is one word, but the question is its length.'], why: 'Your language counts bytes here, and each of the 6 characters takes 3 bytes.' },
     },
     'count-escape': {
       code: prog`
@@ -199,6 +200,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '66\n',
       why: 'The sum is a number, 66, and %d shows it as one. %c shows the character with that code.',
@@ -223,6 +225,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: [6, 5],
       kind: 'wrong',
       shows: '4\n',
       why: 'strlen counts bytes, and an emoji takes 4. A wide text keeps one character in each place.',
@@ -247,6 +250,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: 'D:\notes\n',
       why: '\\n is a new line, even in the middle of a path. Type the backslash twice.',
@@ -269,6 +273,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: '\n',
       why: 'A text plus 7 means "start 7 characters later", so nothing is left. Use a gap in printf.',
@@ -293,6 +298,7 @@ int main(void) {
     return 0;
 }
 `,
+      line: 6,
       kind: 'wrong',
       shows: '0\n',
       why: '== asks whether both are at the same place in memory. strcmp compares the letters.',
@@ -338,11 +344,15 @@ int main(void) {
 #include <stdio.h>
 
 int main(void) {
-    char d = '7';
+    // This part reads d.
+    char d;
+    scanf("%c", &d);
+
     printf("%d\n", d * 2);
     return 0;
 }
 `,
+      idiom: '`d - \'0\'` is the usual way. Everybody who reads C knows it.',
     },
     room: {
       starter: prog`
@@ -350,46 +360,67 @@ int main(void) {
 #include <string.h>
 
 int main(void) {
-    const char *s = "नमस्ते";
-    int left = 20;   // take away the bytes of s
+    // This part reads s.
+    char s[100];
+    fgets(s, sizeof s, stdin);
+    s[strcspn(s, "\n")] = '\0';
+
+    int left = 20;
     printf("%s %d\n", s, left);
     return 0;
 }
 `,
+      idiom: '`strlen` counts bytes, so this is all there is to it.',
     },
     quoted: {
       starter: prog`
 #include <stdio.h>
+#include <string.h>
 
 int main(void) {
-    printf("%s\n", "C: temp");
+    // This part reads name.
+    char name[100];
+    fgets(name, sizeof name, stdin);
+    name[strcspn(name, "\n")] = '\0';
+
+    printf("%s\n", name);
     return 0;
 }
 `,
+      idiom: 'Paths in C are usually written with `/`. Windows accepts it, and nothing has to be doubled.',
     },
     report: {
       starter: prog`
 #include <stdio.h>
 
 int main(void) {
-    const char *name = "Asha";
-    int right = 37;
-    int total = 40;
-    printf("%s %d %d\n", name, right, total);
+    // This part reads name, right and total.
+    char name[50];
+    int right, total;
+    scanf("%49s %d %d", name, &right, &total);
+
+    printf("%s\n", name);
     return 0;
 }
 `,
+      idiom: '`printf` with gaps is the usual way. The compiler checks that each gap fits its value.',
     },
     hat: {
       starter: prog`
 #include <stdio.h>
+#include <string.h>
 
 int main(void) {
-    char s[] = "cat";
+    // This part reads s.
+    char s[100];
+    fgets(s, sizeof s, stdin);
+    s[strcspn(s, "\n")] = '\0';
+
     printf("%s\n", s);
     return 0;
 }
 `,
+      idiom: 'Check that there is a first letter before you change it: `if (s[0] != \'\\0\')`.',
     },
   },
   questions: {

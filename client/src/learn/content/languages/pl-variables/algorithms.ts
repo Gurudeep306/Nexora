@@ -23,12 +23,14 @@ export const copy: Algorithm = {
   code: {},
   run: (_, lang = 'python') =>
     trace((t) => {
+      const next = { q: 'age becomes 30 now. What does copy say then?', answer: '19', wrong: ['30', '49'] }
       if (NAMES.includes(lang)) {
-        const v = t.array('values', [19], { label: 'Values', capacity: 2 })
+        const v = t.array('values', [19], { label: 'Values', capacity: 2, index: false })
         v.ptr('age', 0).role(0, 'new')
         t.step('make', 'The value 19 is made, and the name age is tied to it.')
         v.clear().ptr('copy', 0)
         t.step('copy', 'copy is tied to the same value. Nothing is duplicated.')
+        t.ask(next)
         v.push(30)
         v.clear().ptr('age', 1).role(1, 'new').role(0, 'done')
         t.step('change', 'A new value, 30. Only the name age moves to it.')
@@ -40,6 +42,7 @@ export const copy: Algorithm = {
         m.opts.colLabels = ['age', 'copy']
         m.clear().role(0, 1, 'new')
         t.step('copy', 'A second box, copy. The value 19 is copied into it.')
+        t.ask(next)
         m.set(0, 0, 30)
         m.clear().role(0, 0, 'write').role(0, 1, 'done')
         t.step('change', '30 replaces 19 in the box age. The other box is not touched.')
@@ -65,18 +68,19 @@ export const swap: Algorithm = {
     const a = num(inp, 'a', 5)
     const b = num(inp, 'b', 9)
     return trace((t) => {
-      const m = t.grid('memory', [[a, b, '']], { colLabels: ['a', 'b', 'temp'] })
+      const m = t.grid('memory', [[a], [b], ['']], { rowLabels: ['a', 'b', 'temp'] })
       t.step('start', `a is ${a} and b is ${b}. They should change places.`)
-      m.set(0, 2, a)
-      m.role(0, 2, 'write').arrow([0, 0], [0, 2])
+      m.set(2, 0, a)
+      m.role(2, 0, 'write').arrow([0, 0], [2, 0])
       t.step('save', `First keep a's value safe in temp.`)
       m.set(0, 0, b)
-      m.clear().role(0, 0, 'write').arrow([0, 1], [0, 0])
+      m.clear().role(0, 0, 'write').arrow([1, 0], [0, 0])
       t.step('move', `a takes b's value. The old ${a} is gone from a, but temp has it.`)
-      m.set(0, 1, a)
-      m.clear().role(0, 1, 'write').arrow([0, 2], [0, 1])
+      t.ask({ q: 'Where is the first value of a?', answer: 'In temp', wrong: a === b ? ['Nowhere'] : ['In a', 'Nowhere'] })
+      m.set(1, 0, a)
+      m.clear().role(1, 0, 'write').arrow([2, 0], [1, 0])
       t.step('back', `b takes the saved ${a} from temp.`)
-      m.clear().role(0, 0, 'found').role(0, 1, 'found')
+      m.clear().role(0, 0, 'found').role(1, 0, 'found')
       t.print(`${b} ${a}`)
       t.step('print', 'Swapped. Without temp, one value would have been lost.')
     })
@@ -118,6 +122,7 @@ export const types: Algorithm = {
         g.set(i, 1, r[1])
         g.set(i, 2, r[2])
         g.role(i, 2, 'new')
+        if (i === 2) t.ask({ q: '"Asha" has quotes. What is it?', answer: 'Text', wrong: ['A number', 'Yes or no'] })
         t.step(r[0], r[3])
       })
     }),
@@ -141,6 +146,7 @@ export const locked: Algorithm = {
         t.step('make', `The compiler reads your file: ${name} is a constant, 72.`)
         m.clear().role(0, 0, 'active')
         t.step('read', 'Reading it is fine, as often as you like.')
+        t.ask({ q: 'May the next line store 80 in it?', answer: 'No', wrong: ['Yes'] })
         m.clear().role(0, 0, 'removed')
         t.step('change', 'This line tries to change it. The compiler refuses the program.')
         return
@@ -152,10 +158,12 @@ export const locked: Algorithm = {
       t.step('read', 'Reading it is fine, as often as you like.')
       m.clear()
       if (lang === 'js') {
+        t.ask({ q: 'May the next line store 80 in it?', answer: 'No', wrong: ['Yes'] })
         m.role(0, 0, 'removed')
         t.step('change', 'This line tries to change it. The program stops here with a TypeError.')
         return
       }
+      t.ask({ q: 'May the next line store 80 in it?', answer: 'Yes', wrong: ['No'] })
       m.set(0, 0, 80)
       m.role(0, 0, 'write')
       t.step('change', 'Python lets the change happen. Capitals are only a promise.')
@@ -177,15 +185,19 @@ export const names: Algorithm = {
     trace((t) => {
       const good = ['java', 'js', 'go'].includes(lang) ? 'bestScore' : 'best_score'
       const show = (step: string, text: string, bad: number, note: string) => {
-        const a = t.array(step, [...text].map((c) => (c === ' ' ? '␣' : c)), { label: 'The name, letter by letter', dense: true })
-        ;[...text].forEach((_c, i) => (bad < 0 ? a.role(i, 'found') : i < bad ? a.role(i, 'done') : null))
+        const a = t.array(step, [...text].map((c) => (c === ' ' ? '␣' : c)), { label: 'The name, letter by letter', dense: true, index: false })
+        ;[...text].forEach((_c, i) => (bad === -1 ? a.role(i, 'found') : i < bad ? a.role(i, 'done') : null))
         if (bad >= 0) a.role(bad, 'removed')
         t.step(step, note)
         t.drop(a)
       }
       show('good', good, -1, 'Letters, digits and _ are allowed. This one is fine.')
+      t.ask({ q: 'Can a name be 2nd_score?', answer: 'No', wrong: ['Yes', 'Only in capitals'] })
       show('digit', '2nd_score', 0, 'A name can\'t start with a digit: it looks like a number.')
       show('space', 'best score', 4, 'A space ends the name. The computer sees two words.')
+      // The whole word is refused, not one letter of it: a single box.
+      t.array('kept', ['return'], { label: 'A word the language keeps for itself', index: false }).role(0, 'removed')
+      t.step('kept', 'Some words belong to the language, such as return, if and for.')
     }),
 }
 

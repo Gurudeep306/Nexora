@@ -80,7 +80,7 @@ export function StopList({ stops, next }: { stops: Stop[]; next?: Stop }) {
 }
 
 function StopRow({ stop, current }: { stop: Stop; current: boolean }) {
-  const fact = stop.pages ? (stop.read ? `${stop.read} of ${stop.pages} pages` : `${stop.pages} pages`) : 'Being written'
+  const fact = stop.pages ? (stop.known && stop.read < stop.pages ? 'You know this' : stop.read ? `${stop.read} of ${stop.pages} pages` : `${stop.pages} pages`) : 'Being written'
   const body = (
     <>
       <span className="lh-stop-n t-num" aria-hidden="true">
