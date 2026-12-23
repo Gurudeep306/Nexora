@@ -1,0 +1,7 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/inside",
+  "title": "Open a phase and look at its machine",
+  "hint": "Each phase needs a stronger memory than the one before. Choose one.",
+  "data": {}
+}

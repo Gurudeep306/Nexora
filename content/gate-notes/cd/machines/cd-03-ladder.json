@@ -1,0 +1,33 @@
+{
+  "kind": "compiler",
+  "view": "repair/ladder",
+  "title": "Read the levels",
+  "hint": "Steps count how far a variable is from the start without going through a bracket.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Usual",
+        "rules": [
+          "E → E + T | T",
+          "T → T * F | F",
+          "F → ( E ) | id"
+        ]
+      },
+      {
+        "name": "Unusual",
+        "rules": [
+          "E → T ^ E | T",
+          "T → T + F | F",
+          "F → F * G | G",
+          "G → id"
+        ]
+      },
+      {
+        "name": "No levels",
+        "rules": [
+          "E → E + E | E * E | id"
+        ]
+      }
+    ]
+  }
+}

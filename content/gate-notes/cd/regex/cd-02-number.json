@@ -1,0 +1,10 @@
+{
+  "title": "Digits, and perhaps a fraction",
+  "hint": "D is a digit, P the point.",
+  "kind": "direct",
+  "expr": "DD*+DD*PDD*",
+  "more": [
+    "DD*",
+    "DD*PDD*"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "lr/state",
+  "title": "The else that nobody owns",
+  "data": {
+    "grammars": [
+      {
+        "name": "A dangling else",
+        "rules": [
+          "S → iSeS | iS | a"
+        ]
+      }
+    ]
+  }
+}

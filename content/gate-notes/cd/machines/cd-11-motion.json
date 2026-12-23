@@ -1,0 +1,31 @@
+{
+ "kind": "compiler",
+ "view": "blocks/motion",
+ "title": "Move it out of the loop",
+ "hint": "Look for operands the loop never writes.",
+ "data": {
+  "tries": [
+   {
+    "name": "Two can move",
+    "lines": [
+     "i = 0",
+     "k = n - 1",
+     "t = k * 4",
+     "s = s + t",
+     "i = i + 1",
+     "if i < 10 goto 2"
+    ]
+   },
+   {
+    "name": "It uses i",
+    "lines": [
+     "i = 0",
+     "t = i * 4",
+     "s = s + t",
+     "i = i + 1",
+     "if i < 10 goto 2"
+    ]
+   }
+  ]
+ }
+}

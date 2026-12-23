@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "registers/bars",
+  "title": "Two bars for x",
+  "data": {
+    "programs": [
+      {
+        "name": "Code",
+        "lines": [
+          "x = 1",
+          "y = x + 2",
+          "x = y * y",
+          "z = x + 3",
+          "return x + z"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "lexer/count",
+  "title": "A whole loop header",
+  "data": {
+    "tries": [
+      "for(i=0;i<n;i++)",
+      "while(p->next!=0)"
+    ]
+  }
+}

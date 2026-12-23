@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "code/statement",
+ "title": "A copy in each branch",
+ "hint": "Both branches write m3 before they meet.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "copies",
+    "lines": [
+     "if (a > b) m3 = a;",
+     "else m3 = b;"
+    ]
+   }
+  ],
+  "values": "a=5 b=2",
+  "mode": "run"
+ }
+}

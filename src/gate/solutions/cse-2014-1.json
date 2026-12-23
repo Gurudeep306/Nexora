@@ -1539,6 +1539,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "`4 * 5` → `20`: the operator is gone and both operands were numbers. That is constant **folding**, so D is false. Common subexpression elimination needs the same expression **twice**.\n\n- **Works when:** one line is shown before and after.\n- **Fails when:** a name is replaced, as in `x = 4 * n` → `x = 4 * 5`. The operator is still there: propagation, not folding.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -2734,10 +2735,11 @@
           "reason": "At most a single reduce action applies on $<$."
         }
       ],
+      "verification": "Even if $< \\in$ FOLLOW$(Q)$, the action on $<$ is the single reduce $Q\\to R$.",
+      "shortcut": "Read only the column `<`. The first item waits for `>`, so it does nothing here. The second one reduces. One action, so no conflict: (D).\n\n- **Works when:** the question names the token.\n- **Fails when:** it asks about the whole set. On `>` this set can shift and reduce, so in LR(0) it has a shift-reduce conflict.",
       "pitfalls": [
         "Confusing the input symbol $<$ with the $>$ that follows the dot."
-      ],
-      "verification": "Even if $< \\in$ FOLLOW$(Q)$, the action on $<$ is the single reduce $Q\\to R$."
+      ]
     },
     "cse-2014-1-cs-35": {
       "approach": "Use the theorem: $L$ is recursive iff both $L$ and $\\overline{L}$ are r.e. (run both recognisers in parallel).",

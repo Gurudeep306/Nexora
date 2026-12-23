@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "Three arrows into one block",
+ "data": {
+  "kind": "avail",
+  "graphs": [
+   {
+    "name": "Example",
+    "lines": ["B1: x = a + b -> B2 B3 B4", "B2: y = c * d -> B5", "B3: c = 1 -> B5", "B4: z = c * d -> B5", "B5: w = a + b"]
+   }
+  ]
+ }
+}

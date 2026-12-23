@@ -1,0 +1,33 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "Put one into the other, then solve",
+  "hint": "Write your own grammar. Each change is one step.",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Two variables",
+        "rules": [
+          "S → B a | c",
+          "B → S b | d"
+        ]
+      },
+      {
+        "name": "Three",
+        "rules": [
+          "S → A a | b",
+          "A → B c | d",
+          "B → S e | f"
+        ]
+      },
+      {
+        "name": "Direct as well",
+        "rules": [
+          "S → A a | b",
+          "A → A c | S d | e"
+        ]
+      }
+    ]
+  }
+}

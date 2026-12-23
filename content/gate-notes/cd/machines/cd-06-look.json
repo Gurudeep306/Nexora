@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/state",
+  "title": "Look before you reduce",
+  "hint": "The state after reading one T. Two items, two wishes.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Sums to the end",
+        "rules": [
+          "E → T + E | T",
+          "T → id"
+        ]
+      }
+    ]
+  }
+}

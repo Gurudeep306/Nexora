@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "lr/trace",
+  "title": "Trace the clash back",
+  "hint": "First the CLR(1) sets, last the merged set.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Two reduces",
+        "rules": [
+          "S → aAd | bBd | aBe | bAe",
+          "A → c",
+          "B → c"
+        ]
+      },
+      {
+        "name": "A shift and a reduce",
+        "rules": [
+          "S → (E) | E",
+          "E → E + E | a"
+        ]
+      }
+    ]
+  }
+}

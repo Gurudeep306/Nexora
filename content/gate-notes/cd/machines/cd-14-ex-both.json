@@ -1,0 +1,45 @@
+{
+  "kind": "compiler",
+  "view": "scope/all",
+  "title": "Two rules at once",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "int x = 1;",
+          "void show() {",
+          "  print(x);",
+          "}",
+          "void f(y) {",
+          "  int x = 5;",
+          "  y = y + x;",
+          "  show();",
+          "}",
+          "void main() {",
+          "  f(x);",
+          "  show();",
+          "}"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "scoping": "static",
+        "passing": "value"
+      },
+      {
+        "scoping": "static",
+        "passing": "reference"
+      },
+      {
+        "scoping": "dynamic",
+        "passing": "value"
+      },
+      {
+        "scoping": "dynamic",
+        "passing": "reference"
+      }
+    ]
+  }
+}
