@@ -1,10 +1,23 @@
 import { assembleTopic } from '../../assemble'
+import { algorithms } from './algorithms'
+import { fixedWindow, variableWindow, windowMap } from './pages1'
+import { chapterTest, cheatsheet, countingWindows, matchWindow, windowMaximum } from './pages2'
+import { questions } from './questions'
 
-// Placeholder until this chapter is written — see docs/dsa/PLAN.md and docs/dsa/LESSON-FORMAT.md.
 export default assembleTopic({
   id: 'sliding-window',
   title: 'Sliding window',
-  blurb: 'Fixed and variable windows, windows with a hash map, counting windows (at most k to exactly k), and window maximums.',
-  pages: [],
-  questions: [],
+  blurb: 'Fixed windows, grow-and-shrink windows, windows with a hash map, anagram and minimum-window matching, counting subarrays (at most k, exactly k) and the window maximum with a monotonic deque.',
+  pages: [
+    fixedWindow,
+    variableWindow,
+    windowMap,
+    matchWindow,
+    countingWindows,
+    windowMaximum,
+    cheatsheet,
+    chapterTest,
+  ],
+  questions,
+  algorithms,
 })
