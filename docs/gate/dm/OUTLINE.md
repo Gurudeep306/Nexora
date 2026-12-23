@@ -30,7 +30,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 | 8 | Counting | `08-counting` | Part G | 4 | 16 | 35 | 7 |
 | 9 | Inclusion–exclusion, pigeonhole and sums | `09-inclusion-pigeonhole-sums` | Part H | 3 | 10 | 17 | 2 |
 | 10 | Recurrences and generating functions | `10-recurrences` | Part H | 3 | 11 | 21 | 9 |
-| 11 | Graphs and degrees | `11-graphs` | Part I | 4 | 12 | 26 | 4 |
+| 11 | Graphs and degrees | `11-graphs` | Part I | 4 | 13 | 26 | 4 |
 | 12 | Connectivity and trees | `12-connectivity-and-trees` | Part J | 4 | 14 | 29 | 7 |
 | 13 | Tours and planar graphs | `13-tours-and-planarity` | Part K | 3 | 7 | 15 | 2 |
 | 14 | Colouring, matching and covers | `14-colouring-and-matching` | Part L | 5 | 12 | 20 | 10 |
@@ -702,6 +702,7 @@ problem category. `content/gate-notes/_checks/dm/outline_pyq_assignment.py` fail
 
 | Category | The animation | PYQs |
 |---|---|---|
+| Read the graph off its matrix | Each edge writes its two 1s; a row adds up to a degree, all entries to twice the edges | — |
 | Walks and triangles in the powers | One entry of A² is multiplied out: every hit is a stopover between the two vertices | **`cse-2022-cs-27`** **`cse-2022-cs-42`** |
 
 ### dm-11-04-isomorphism-complements · Isomorphism, complements and line graphs

@@ -298,14 +298,14 @@ export const views: Views = {
       const m = motion({ id: 'graphs-party', eyebrow, title: 'Who came with whom?' })
       const n = new Net(m, circle(ring))
       const near = (a: number, b: number) => a + b > all
-      n.step(`The answers are 0, 1, …, ${all}`, `${c} couples shake hands, nobody with the own partner. H asks the other ${all + 1}: all answers differ. A circle shows the answer.`)
+      n.step(`The answers are 0, 1, …, ${all}`, `${c} couples shake hands, nobody with their own partner. H asks the other ${all + 1}: all answers differ. A circle shows the answer.`)
       for (let k = 0; k < all / 2; k++) {
         const [hi, lo] = [`${all - k}`, `${k}`]
         n.calm(true).mark(hi, 'now').mark(lo, 'on')
         for (const v of ids) if (v !== hi && near(+hi, +v) && !n.has(hi, v)) n.join(hi, v, { tone: 'now' })
         n.join(hi, 'H', { tone: 'now' })
         n.groups = [...n.groups, { id: lo, nodes: [lo, hi] }]
-        n.step(`${hi} and ${lo} are a couple`, k ? `Leave the couples found so far out. Then ${hi} has shaken the hand of everybody still there but one, and ${lo} shook none of these. So ${lo} is the partner.` : `${hi} shook hands with everybody except one person, the own partner. Only ${lo} shook no hand, so ${lo} is the partner.`)
+        n.step(`${hi} and ${lo} are a couple`, k ? `Leave the couples found so far out. Then ${hi} has shaken the hand of everybody still there but one, and ${lo} shook none of these. So ${lo} is the partner.` : `${hi} shook hands with everybody except one person, their own partner. Only ${lo} shook no hand, so ${lo} is the partner.`)
       }
       n.calm(true).mark([`${all / 2}`, 'H'], 'on')
       n.groups = [...n.groups, { id: 'h', nodes: ['H', `${all / 2}`] }]

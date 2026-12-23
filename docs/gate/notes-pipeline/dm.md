@@ -58,7 +58,7 @@ Each part is one session, one branch and its own folders. No two parts share a l
 | **F** Monoids and groups | `07-algebraic-structures` | 5 | 19 | 47 | `groups.ts` | Cayley table filling; powers going round a circle; cosets tiling the group |
 | **G** Counting | `08-counting` | 4 | 16 | 35 | `counting.ts` | a tree of choices; arrangements falling together when order is dropped; stars and bars |
 | **H** Inclusion, sums, recurrences | `09-inclusion-pigeonhole-sums`, `10-recurrences` | 6 | 21 | 38 | `inclusion.ts`, `recurrences.ts` | regions counted twice and corrected; a string cut by its last letter; series multiplied term by term |
-| **I** Graphs and degrees | `11-graphs` | 4 | 12 | 26 | `graphs.ts` | degrees exists; a degree sequence laid off; two drawings gliding into one |
+| **I** Graphs and degrees | `11-graphs` | 4 | 13 | 26 | `graphs.ts` | degrees exists; a degree sequence laid off; two drawings gliding into one |
 | **J** Connectivity and trees | `12-connectivity-and-trees` | 4 | 14 | 29 | `connectivity.ts` | components flooding; a cut vertex taken out; spanning trees listed |
 | **K** Tours and planar graphs | `13-tours-and-planarity` | 3 | 7 | 15 | `planar.ts` | a pen that never lifts; an edge moved until nothing crosses; faces counted |
 | **L** Colouring, matching, covers | `14-colouring-and-matching` | 5 | 12 | 20 | `colouring.ts` | colouring by hand exists; an augmenting path flipping; a cover against a matching |

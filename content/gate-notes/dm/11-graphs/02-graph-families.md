@@ -59,10 +59,10 @@ $4 \times 5 = 20$.
 :::answer
 **20**. In general $\lfloor n^2/4 \rfloor$.
 :::
+::::
 
 :::machine{#fig-split spec="dm-11-ex-split" depth="quick"}
 :::
-::::
 
 :::trick{#trick-quarter title="No triangle: n²/4, rounded down" depth="quick"}
 “Bipartite” and “without a triangle” have the same largest number of edges: $\lfloor n^2/4 \rfloor$. Split in half and multiply.

@@ -51,10 +51,10 @@ In H the neighbours of 2 have degrees 1, 2, 1.
 :::answer
 No. Equal degree sequences do **not** prove that two graphs are the same.
 :::
+::::
 
 :::machine{#fig-trees spec="dm-11-ex-trees" depth="quick"}
 :::
-::::
 
 Pair these two graphs yourself.
 

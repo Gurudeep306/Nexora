@@ -65,10 +65,10 @@ $4 \times 2 + 2 \times 5 = 18$, so 12 ends are left.
 :::answer
 $12 \div 3 = 4$ more vertices. Together $4 + 2 + 4 = 10$.
 :::
+::::
 
 :::machine{#fig-ledger spec="dm-11-ex-ledger" depth="quick"}
 :::
-::::
 
 :::trick{#trick-round-down title="Least degree: divide and round down" depth="quick"}
 “Every degree is at least $d$, at most how many vertices?” Take $2m \div d$ and drop the fraction.
