@@ -49,6 +49,11 @@ and `views.ll.cell` are the examples to copy. A view has:
 
 A chapter that needs a drawing the recorder does not have adds its own kind, as in `docs/gate/toc/BENCHMARK.md` §9.
 
+**Programs that run** (chapters 9 and 10): `runtime/lang.ts` reads a small C with nested procedures, `runtime/run.ts` runs it
+under either scope rule and any of the five passing rules, and `records/` draws the records, links, heap cells and trees at a
+constant height. The views `runtime.run`, `runtime.tree` and `scope.run` take any program. `_checks/cd/_lib09.py` is a second
+interpreter of the same language for the proofs; `tests/compiler-runtime.test.js` compares the two on 400 invented programs.
+
 **Reuse before you write:** `grammar.ts` (FIRST, FOLLOW, LL(1), items, automata, conflicts, both parser runs), `draw.ts`
 (`parseTree`: always use it for a tree, a plain `m.tree` lays out two-child nodes as a search tree), and the figures of the
 TOC course, which work in any subject: automata and NFAs (`automata.md`, `constructions.md`), derivations, two trees,

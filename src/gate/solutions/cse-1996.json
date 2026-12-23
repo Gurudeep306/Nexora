@@ -4699,6 +4699,7 @@
         "value": "(i) point 1: 5 5; point 2: 10 10; point3: 10. (ii) point 1: 5 3; point 2: 5 10; point3: 5.",
         "matchesKey": true
       },
+      "shortcut": "By reference a and b are one cell, so each line prints two equal numbers: 5 5 and 10 10. By value-result b keeps 3 until `test2` sets 10, and the return puts 5 back.\n\n- **Works when:** the global is also the argument.\n- **Fails when:** you forget the copy at the return. Then point 3 seems to be 10; it is 5.",
       "pitfalls": [
         "With value-result the copy-back on return overwrites the 10 written by test2."
       ],

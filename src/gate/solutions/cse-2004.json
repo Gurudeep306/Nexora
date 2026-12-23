@@ -106,6 +106,7 @@
           "reason": "Correct: call by value means the changes never reach x and y."
         }
       ],
+      "shortcut": "The function receives two ints, so it can only swap copies. `&x` is an address and does not fit an `int` parameter. The reason is call by value, D.\n\n- **Works when:** the parameters are plain types, not pointers.\n- **Fails when:** the function takes `int *`. Then `swap(&x, &y)` is right.",
       "pitfalls": [
         "Thinking `&x` alone makes it call-by-reference — the callee must also dereference pointers."
       ],

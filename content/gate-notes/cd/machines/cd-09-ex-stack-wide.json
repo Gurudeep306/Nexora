@@ -1,0 +1,28 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "Many calls, few records",
+  "data": {
+    "stack": true,
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "int f(n) {",
+          "  if (n < 2) return n;",
+          "  return f(n - 1) + f(n - 2);",
+          "}",
+          "void main() {",
+          "  print(f(N));",
+          "}"
+        ]
+      }
+    ],
+    "n": {
+      "label": "N",
+      "min": 2,
+      "max": 4,
+      "value": 3
+    }
+  }
+}

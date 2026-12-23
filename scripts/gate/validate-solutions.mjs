@@ -148,6 +148,8 @@ function checkTex(tex, display, at, err) {
 /** Markdown rules for the solution renderer (client/src/learn/md.tsx). */
 export function checkMarkdown(md, at, err, warn) {
   if (typeof md !== 'string') return
+  // A $ inside `code` is printed as it is (mdInline.ts reads code first), so it opens no formula.
+  md = md.replace(/`[^`\n]*`/g, (c) => c.replace(/\$/g, ' '))
   // Display math blocks first, then inline.
   const display = []
   const rest = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => (display.push(tex), ' '))

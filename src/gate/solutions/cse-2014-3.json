@@ -1996,6 +1996,7 @@
           "reason": "Correct: statements 1 and 3."
         }
       ],
+      "shortcut": "Statements 2 and 4 make the heap essential for recursion. One program such as `fact` on a stack refutes both. Every option except D contains 2 or 4.\n\n- **Works when:** a statement says “essential”: one language that manages without it is enough.\n- **Fails when:** “dynamic allocation” in statement 3 is read as “heap”. It means a new record for each call, and a stack does that.",
       "pitfalls": [
         "Assuming dynamic allocation means a heap; stack allocation is also dynamic."
       ],

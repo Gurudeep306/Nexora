@@ -56,6 +56,7 @@
           "reason": "Recursion can be implemented on any machine with addressable memory; the limitation is the language's storage model."
         }
       ],
+      "shortcut": "Old FORTRAN gives each procedure **one** fixed place for its variables. Recursion needs one place for each open call. So look for the word “static”.\n\n- **Works when:** the question asks why a language **cannot** have recursion.\n- **Fails when:** it asks what a language with recursion **needs**. That is a stack, and still not a heap.",
       "pitfalls": [
         "Confusing 'no hardware stack' with 'no recursion' — a software stack suffices."
       ],
@@ -1967,6 +1968,7 @@
           "reason": "Correct — the subscript can change between evaluations."
         }
       ],
+      "shortcut": "Reference fixes one cell at the call. Name works the argument out again. So look for an argument that can lead to **another cell** later: `A[i]`, when i changes.\n\n- **Works when:** the callee can change the index, for example through a global or a second parameter.\n- **Fails when:** the index is a constant. `A[3]` is the same cell in both.",
       "verification": "This is the classic `swap(i, a[i])` example used to distinguish the two methods."
     },
     "cse-1994-a-21": {
@@ -3566,6 +3568,7 @@
         "value": "2 2 2 — `two` always refers to the global `r` (= 2).",
         "matchesKey": true
       },
+      "shortcut": "Nothing is nested around `two` except `main`. So `write(r)` always means the r of main, which stays 2. Three calls of `two`: 2 2 2.\n\n- **Works when:** the rule is static and no store reaches the outer r.\n- **Fails when:** `one` stores into r without declaring it. Then the outer r would become 5, and the later prints change.",
       "pitfalls": [
         "Thinking `r := 5` inside `one` modifies the global `r` — it targets `one`'s own local."
       ],
@@ -3605,6 +3608,7 @@
         "value": "2 5 2 — the call from `one` sees `one`'s local `r = 5`; the two calls from `main` see `r = 2`.",
         "matchesKey": true
       },
+      "shortcut": "Keep a pile for r: main puts 2. In `one` a 5 goes on top, and `two` prints the top. After `one` returns, the top is 2 again: 2 5 2.\n\n- **Works when:** the rule is dynamic.\n- **Fails when:** you forget to take the 5 off at the return of `one`. The third print is 2, not 5.",
       "pitfalls": [
         "Keeping 5 for the third call: `one`'s activation (and its `r`) is gone once `one` returns."
       ],

@@ -3065,6 +3065,7 @@
           "reason": "Every link goes to the lexical parent: A1→Main, A2→Main, A21→A2, A1→Main — correct."
         }
       ],
+      "shortcut": "Look only at the last record, A1. It is written in Main, so its access link goes straight to Main. Then check A2 (Main) and A21 (A2).\n\n- **Works when:** the wrong figures draw the access link to the caller.\n- **Fails when:** two figures agree on the last record. Then compare the next one: both A1 records and A2 lead to Main.",
       "pitfalls": [
         "Confusing access links (static nesting) with control links (call chain)."
       ],
@@ -4670,6 +4671,7 @@
           "reason": "Uses post-increment and confuses the two static a variables."
         }
       ],
+      "shortcut": "Look at the last line: main prints its own static a, which is 1 + 1 = 2, and the global b, which is 0. Only C ends with 2 0.\n\n- **Works when:** the options differ in their last line.\n- **Fails when:** `static` is read as dynamic scope or as a shared variable. The two static a's are different cells, each known in one function only.",
       "pitfalls": [
         "Thinking the static `a` in prtFun is reinitialised on every call.",
         "Printing prtFun's local values in main — main sees its own `a` and the global `b`."

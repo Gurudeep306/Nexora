@@ -2380,6 +2380,7 @@
         "value": "Call-by-value-result; incorrect if i changes inside P — the address of A[i] must be computed once at call time (e.g. j := i or a pointer) and step 4 must store z into that saved location",
         "matchesKey": true
       },
+      "shortcut": "Copy in (step 2) and store back (step 4): value-result. For the repair ask what can change between the two steps: the index i. So save the address of A[i] at the call.\n\n- **Works when:** the steps contain a store into the argument after the body.\n- **Fails when:** the argument is a plain variable. Then nothing has to be saved, because its address never changes.",
       "pitfalls": [
         "Calling it call-by-name: call-by-name would re-evaluate $A[i]$ at every use, not copy into $z$."
       ],
@@ -2428,6 +2429,7 @@
         "value": "At x: stack Test, A(outer); display d[1]=Test, d[2]=A(outer). At y: stack Test, A(outer), B, A(inner); display d[1]=Test, d[2]=A(outer), d[3]=B, d[4]=A(inner)",
         "matchesKey": true
       },
+      "shortcut": "Follow the text, not the calls: Test, then the outer A, then B, then the inner A. Each level has one entry, so the display is this list from the outside in.\n\n- **Works when:** every open procedure has a level of its own, as here.\n- **Fails when:** a procedure calls one of a lower or equal level. Then the entry is replaced, and the display is shorter than the stack.",
       "pitfalls": [
         "Taking the call at y as a recursive call of the outer A — it refers to the inner A (depth 4)."
       ],

@@ -2463,6 +2463,7 @@
           "reason": "Correct: x and m's a are the same variable and a in n means m's a, so both prints show 4."
         }
       ],
+      "shortcut": "y is the global a, 3. The local a of `m` is 3 − 1 = 2. `n(a)` works on that cell, and its free a is the same cell: 2 · 2 = 4. Both prints show it: 4, 4.\n\n- **Works when:** `a = 1` in `m` is taken as a declaration, as the key does.\n- **Fails when:** it is taken as a store into the global. Then y changes too, and 0, 0 comes out, which is not offered.",
       "pitfalls": [
         "Treating \\`a = 1\\` in m as an assignment to the global: then $y$ and $a$ are the same variable, $a = 1 - 1 = 0$, and no option matches — this tells you the intended reading is a local \\`a\\` in m.",
         "Forgetting that a reference parameter changes the caller's variable."

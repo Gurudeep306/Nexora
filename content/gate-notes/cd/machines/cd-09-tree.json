@@ -1,0 +1,40 @@
+{
+  "kind": "compiler",
+  "view": "runtime/tree",
+  "title": "The tree grows with the calls",
+  "hint": "Change N, or write a program of your own.",
+  "data": {
+    "tries": [
+      {
+        "name": "f(N)",
+        "lines": [
+          "int f(n) {",
+          "  if (n < 2) return n;",
+          "  return f(n - 1) + f(n - 2);",
+          "}",
+          "void main() {",
+          "  print(f(N));",
+          "}"
+        ]
+      },
+      {
+        "name": "a, b and c",
+        "lines": [
+          "void c() { }",
+          "void b() { c(); }",
+          "void a() { b(); c(); }",
+          "void main() {",
+          "  a();",
+          "  b();",
+          "}"
+        ]
+      }
+    ],
+    "n": {
+      "label": "N",
+      "min": 1,
+      "max": 4,
+      "value": 3
+    }
+  }
+}

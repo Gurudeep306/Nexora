@@ -5112,6 +5112,7 @@
           "reason": "Correct: x is evaluated once with globals, 105, giving 115 then 105."
         }
       ],
+      "shortcut": "Static scope: i and j are the globals, so the first use gives 100 + 5 = 105 and prints 115. Need keeps 105, so the second print is 105, although j has changed.\n\n- **Works when:** the argument has been used once before the change.\n- **Fails when:** the change comes before the first use. Then need already sees the new value.",
       "pitfalls": [
         "Re-evaluating x on the second use as in call by name."
       ],
@@ -5203,6 +5204,7 @@
           "reason": "115, 105 is the static-scoping + call-by-need result (Q.73)."
         }
       ],
+      "shortcut": "Paste the text i + j into P. Under dynamic scope the i is the local one: 10 + 5 = 15, and 15 + 10 prints 25. After i = 200 and j = 20 it is 220.\n\n- **Works when:** the argument is worked out inside the callee.\n- **Fails when:** scope is static. Then i is always the global 100, and it prints 115 and 120.",
       "pitfalls": [
         "Strict call by name evaluates the thunk in the caller's environment; the intended reading here is textual substitution under dynamic scoping, where the local i is visible."
       ],

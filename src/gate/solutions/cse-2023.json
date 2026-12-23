@@ -4756,7 +4756,7 @@
           "reason": "Flattens the recursion: the second f3 and the f1 are called by f2(1), not by f2(2), which has only two children."
         }
       ],
-      "shortcut": "Count activations: main 1, f1 2 (from main and from f2(1)), f2 2, f3 3 ⇒ 8 nodes. Only tree (A) has 8 nodes — (B) has 6, (C) 5, (D) 7.",
+      "shortcut": "Count the calls: main 1, `f1` 2, `f2` 2, `f3` 3, so the tree has **8 nodes**. Only A has 8; B has 6, C has 5 and D has 7.\n\n- **Works when:** the options have different numbers of nodes.\n- **Fails when:** two options have the same number. Then compare the children of one node: `f2(2)` calls `f3` and `f2(1)`, nothing else.",
       "pitfalls": [
         "Forgetting that f2 calls f3 first on **every** activation, including the recursive one.",
         "Merging repeated calls into one node — an activation tree has a separate node per call (f3 appears 3 times).",

@@ -21,7 +21,7 @@ export type Input = Record<string, string>
 /** Something the reader makes; the check is exact, and a wrong answer is shown the case that breaks it. */
 export interface Task {
   ask: string
-  /** Lines of code or of a table that the question is about, printed under it one by one. */
+  /** The program or the table it is about, printed under the question one line each. */
   lines?: string[]
   clue?: string
   /** One gap each: options to choose from, or a short answer to type. */
@@ -35,7 +35,7 @@ export interface View<D = Record<string, unknown>> {
   /** What is wrong with a file's data, before anything is run ([] when it is good). */
   problems?: (data: D) => string[]
   controls?: (data: D) => Control[]
-  /** The steps for one input. Throws an Error with a plain sentence for input it cannot take. */
+  /** The steps for one input; a RecordLesson (records/picture.ts) is drawn as activation records. Throws an Error with a plain sentence for input it cannot take. */
   make?: (data: D, input: Input) => Lesson
   /** In place of `make`: a task. */
   task?: (data: D) => Task

@@ -3662,6 +3662,7 @@
           "reason": "III is false."
         }
       ],
+      "shortcut": "I is false, because recursion needs a new record for each call. That removes B and C. III is false, because a stack is dynamic allocation. That removes D.\n\n- **Works when:** you can refute a statement with one small language.\n- **Fails when:** you read “dynamic storage allocation” as “heap only”. V speaks of a language with nesting: C returns functions and still uses a stack.",
       "pitfalls": [
         "Thinking \"no globals\" makes static allocation enough — recursion still needs multiple live activations."
       ],

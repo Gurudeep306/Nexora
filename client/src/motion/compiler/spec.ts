@@ -7,6 +7,8 @@
 import { wiresOf, routeWires, tagRect, tagSpots } from '../choreo.ts'
 import { layoutRun, measureFrames, union } from '../layout.ts'
 import type { Lesson } from '../model.ts'
+import { layoutRecords } from './records/layout.ts'
+import { isRecords } from './records/picture.ts'
 import { offered, type CompilerSpec, type View, type Views } from './view.ts'
 import { views as pipeline } from './views/pipeline.ts'
 import { views as lexer } from './views/lexer.ts'
@@ -59,7 +61,7 @@ export function lessonProblems(l: Lesson): string[] {
     else if (note.text.length > 260) out.push(`the step “${note.title}”: ${note.text.length} characters; at most 260`)
   }
   for (const w of [PHONE, 640]) {
-    const need = Math.round(widthOf(l, w))
+    const need = isRecords(l) ? layoutRecords(l.pictures, w).need : Math.round(widthOf(l, w))
     if (need > w * SCALE) out.push(`the picture is ${need} px wide on a ${w} px stage; at most ${Math.round(w * SCALE)}`)
   }
   return out
