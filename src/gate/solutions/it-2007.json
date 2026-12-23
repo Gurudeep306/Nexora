@@ -2205,6 +2205,7 @@
           "reason": "Correct: value → (100, 60); reference → (10, 70)."
         }
       ],
+      "shortcut": "By value only the store into the global i counts: i = 100, j = 60. Already now only D fits.\n\n- **Works when:** the options give the by-value result first and all differ there.\n- **Fails when:** two options agree. Then rewrite the body for reference: i = 100, i = 10, j = j + i = 70.",
       "pitfalls": [
         "Using i = 100 in y = y + i under reference — x = 10 has already changed i to 10 through the alias."
       ],
@@ -2255,6 +2256,7 @@
           "reason": "Static scoping cannot see f's local i from inside g."
         }
       ],
+      "shortcut": "Static: `g` has no i and is not nested, so i is the global: 10. Dynamic: the caller `f` has an i: 20. That is A.\n\n- **Works when:** no procedure is written inside another.\n- **Fails when:** `int i = 20` in `f` is read as a store into the global. It declares a new variable.",
       "pitfalls": [
         "Treating dynamic scoping as \"the global value\"."
       ],
@@ -2306,6 +2308,7 @@
           "reason": "Correct: early, late, increase, decrease."
         }
       ],
+      "shortcut": "Settle the efficiency gaps first. Work done before the run is not repeated during the run, so early binding **increases** efficiency and late binding decreases it. Then static goes with early.\n\n- **Works when:** “efficiency” means the speed of the running program.\n- **Fails when:** the question asks for flexibility. There late binding wins.",
       "pitfalls": [
         "Mixing up which binding time costs execution time."
       ],

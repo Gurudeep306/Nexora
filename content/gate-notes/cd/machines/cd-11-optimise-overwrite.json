@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "Dead although x is needed",
+ "data": {
+  "tries": [
+   {
+    "name": "Written twice",
+    "lines": [
+     "x = a + b",
+     "x = a - b"
+    ]
+   }
+  ],
+  "need": [
+   "x"
+  ]
+ }
+}

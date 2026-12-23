@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "lr/merge",
+  "title": "One finished item in each set",
+  "data": {
+    "grammars": [
+      {
+        "name": "a S b",
+        "rules": [
+          "S → aSb | c"
+        ]
+      }
+    ]
+  }
+}

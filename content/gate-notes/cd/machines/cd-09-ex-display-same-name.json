@@ -1,0 +1,24 @@
+{
+  "kind": "compiler",
+  "view": "runtime/display",
+  "title": "Save it, change it, put it back",
+  "data": {
+    "tries": [
+      {
+        "name": "This program",
+        "lines": [
+          "void main() {",
+          "  void p(n) {",
+          "    void q() {",
+          "      if (n > 1) p(n - 1);",
+          "      print(n);",
+          "    }",
+          "    q();",
+          "  }",
+          "  p(2);",
+          "}"
+        ]
+      }
+    ]
+  }
+}

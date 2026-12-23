@@ -1393,7 +1393,8 @@
           "reason": "The parse table (LL/LR) encodes parser actions only."
         }
       ],
-      "verification": "Standard textbook definition (Aho et al., ch. 1–2)."
+      "verification": "Standard textbook definition (Aho et al., ch. 1–2).",
+      "shortcut": "“Variables and their attributes” is the definition of the symbol table: B.\n\n- **Works when:** the question asks where facts about **names** are kept while compiling.\n- **Fails when:** it asks where the **values** of variables are at run time. They are in activation records and in static memory."
     },
     "cse-2010-cs-14": {
       "approach": "Heap allocation is needed when data must outlive the activation that creates it or has size unknown at compile time — i.e. dynamic data structures. Recursion needs only a stack; dynamic scoping and globals do not need a heap.",
@@ -1452,6 +1453,7 @@
           "reason": "Globals are statically allocated."
         }
       ],
+      "shortcut": "Strike out recursion, dynamic scoping and global variables: a stack or static memory is enough for them. One option is left.\n\n- **Works when:** the question says “necessarily need”.\n- **Fails when:** it asks what is **often** put on a heap. Any language may use one.",
       "verification": "Classic contrast: C keeps recursion on the stack but `malloc`ed structures on the heap."
     },
     "cse-2010-cs-15": {
@@ -3146,6 +3148,7 @@
       "verification": "Two-node list 1→2: q=1, p=2; D gives 1->next=NULL, 2->next=1, head=2 → 2→1 ✓."
     },
     "cse-2010-cs-37": {
+      "shortcut": "One number down the code, minus the operands read for the last time, plus 1: $1, 2, 3$, then $3 - 2 + 1 = 2$, $2 - 1 + 1 = 2$, then `f = c + e` loses nothing: 3. Then $3 - 2 + 1 = 2$, and it stays 2. Largest: 3, option B.\n\n- **Works when:** there are no branches and every result is read.\n- **Fails when:** you count names. There are six names here.",
       "approach": "Do liveness analysis in the given order: the minimum registers without spilling equals the maximum number of simultaneously live values.",
       "concepts": [
         "Liveness analysis",
@@ -3320,7 +3323,8 @@
           "reason": "It is both."
         }
       ],
-      "verification": "LL(1) table row S: a → aSa, b → bS, c → c; no cell has two entries."
+      "verification": "LL(1) table row S: a → aSa, b → bS, c → c; no cell has two entries.",
+      "shortcut": "Three choices, three different first tokens: LL(1). Every LL(1) grammar is LR(1), so both hold: **C**. Option A can be struck out in any question of this kind.\n\n- **Works when:** no choice is ε.\n- **Fails when:** c is replaced by ε. `S → a S a | b S | ε` clashes on a, because a also follows S."
     },
     "cse-2010-cs-39": {
       "approach": "Test each expression for the two failure modes: missing some even-1 strings, or generating odd-1 strings.",

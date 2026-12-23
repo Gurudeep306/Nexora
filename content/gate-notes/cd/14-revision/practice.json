@@ -1,0 +1,1347 @@
+[
+ {
+  "id": "nx-cd-14-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "You have a grammar and a short input. Which of these can you answer **without** building any LL or LR table?",
+  "options": [
+   {
+    "l": "A",
+    "t": "How many reductions a bottom-up parser makes on the input"
+   },
+   {
+    "l": "B",
+    "t": "Whether the grammar is SLR(1)"
+   },
+   {
+    "l": "C",
+    "t": "FOLLOW of one variable"
+   },
+   {
+    "l": "D",
+    "t": "The value at the root, when the rules carry actions"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: draw the parse tree and count its inner nodes.",
+   "C: FOLLOW comes from the rules alone. It is needed to build a table, not the other way round.",
+   "D: draw the tree and fill in the values from the leaves.",
+   "B: this is a question about the whole grammar, so all doubtful sets must be looked at."
+  ],
+  "concept": "A question about one string or one set needs no table.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "FOLLOW is found from the rules. No table is needed."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "To say yes to “SLR(1)?” every set with a finished item must be tested."
+   }
+  ],
+  "blocks": [
+   "ex-signs",
+   "trick-last-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which methods accept this grammar?\n\n```\nS → V : E | E\nV → id\nE → V | num\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "LR(0)"
+   },
+   {
+    "l": "B",
+    "t": "SLR(1)"
+   },
+   {
+    "l": "C",
+    "t": "LALR(1)"
+   },
+   {
+    "l": "D",
+    "t": "LL(1)"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "After `id` only `V → id` is finished. That is no clash. After `V` the parser has `S → V • : E` and `E → V •`.",
+   "LR(0) reduces on every token, so also on `:`. A clash: not LR(0).",
+   "FOLLOW(E) = {$}. The token `:` is not in it, so SLR(1) accepts, and with it LALR(1) and CLR(1).",
+   "LL(1): both choices of S can start with `id`. Not LL(1)."
+  ],
+  "concept": "Test SLR(1) first: its yes also answers LALR(1) and CLR(1).",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "The LR(0) clash is on `:` only, and `:` is not in FOLLOW(E). So SLR(1) is enough."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "In the set after V a shift on `:` stands beside the finished `E → V`. LR(0) cannot choose."
+   }
+  ],
+  "blocks": [
+   "ex-climb",
+   "trick-yes-climbs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "After this block only u is needed.\n\n```\nt = x * y\nu = t + z\nv = x * y\nw = u - v\nu = w * w\nreturn u\n```\n\nLet $n$ be the number of nodes of its DAG, $m$ the number of names in its SSA form, and $r$ the fewest registers that hold all values, with x, y and z in registers at the start. What is $n + m + r$?",
+  "answer": 19,
+  "solution": [
+   "DAG: leaves x, y, z. New operations: `x * y`, `t + z`, `u - v`, `w * w`. The third line repeats the first. $n = 7$.",
+   "SSA: five lines and three outside names. $m = 8$.",
+   "Before line 2 the names x, y, z and t are held: `x * y` is calculated again in line 3. $r = 4$.",
+   "$7 + 8 + 4 = 19$."
+  ],
+  "concept": "Nodes are values, names are writes, registers are places.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "The third line repeats `x * y`. It gives no new node."
+   },
+   {
+    "answer": 18,
+    "why": "x and y are read again in line 3, so after line 1 four values are held, not three."
+   }
+  ],
+  "blocks": [
+   "ex-block",
+   "trick-names-nodes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "```c\nint a = 3;\nvoid f(x) {\n  x = x + 1;\n  a = a * 2;\n  x = x + a;\n}\nvoid main() {\n  f(a);\n  print(a);\n}\n```\n\nWhat is printed when the parameter is passed by value, by value-result and by reference?",
+  "options": [
+   {
+    "l": "A",
+    "t": "6, 16, 16"
+   },
+   {
+    "l": "B",
+    "t": "3, 10, 16"
+   },
+   {
+    "l": "C",
+    "t": "6, 10, 16"
+   },
+   {
+    "l": "D",
+    "t": "6, 10, 12"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Value: x is a box of its own. Only `a = a * 2` counts: 6.",
+   "Value-result: x starts as 3 and becomes 4. a becomes 6. Then x = 4 + 6 = 10, and 10 is copied back.",
+   "Reference: x is a. a = 4, then 8, then 8 + 8 = 16."
+  ],
+  "concept": "Reference and value-result differ when one cell has two names.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Value-result gives 10. The change `a = a * 2` does not reach the copy x."
+   },
+   {
+    "answer": "D",
+    "why": "By reference the first line already changes a, so `a * 2` is 8."
+   }
+  ],
+  "blocks": [
+   "ex-rules"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many tokens has this line of C?\n\n```c\nfor (i = 0; i <= n; i++) s += a[i];\n```",
+  "answer": 20,
+  "solution": [
+   "Cut from the front, each token as long as possible.",
+   "`for ( i = 0 ;` are 6 tokens, `i <= n ;` 4, `i ++ )` 3.",
+   "`s += a [ i ] ;` are 7. In all: 20."
+  ],
+  "concept": "Longest match: `<=`, `++` and `+=` are one token each.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "This cuts `<=`, `++` and `+=` into two tokens each."
+   },
+   {
+    "answer": 19,
+    "why": "One of the three `;` is missing."
+   }
+  ],
+  "blocks": [
+   "fig-spot"
+  ],
+  "revise": "tokens",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A C compiler reports three errors. Which phase finds each one?\n\nP. `x = y + ;`  \nQ. `x = y + @;`  \nR. `x = y + z;`, and z was never declared",
+  "options": [
+   {
+    "l": "A",
+    "t": "P syntax, Q syntax, R semantic"
+   },
+   {
+    "l": "B",
+    "t": "P syntax, Q lexical, R semantic"
+   },
+   {
+    "l": "C",
+    "t": "P syntax, Q lexical, R syntax"
+   },
+   {
+    "l": "D",
+    "t": "P lexical, Q lexical, R semantic"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "P: every token is fine, but no rule of the grammar allows `+ ;`. Syntax analysis.",
+   "Q: `@` starts no token of C. Lexical analysis.",
+   "R: the tokens and the structure are fine. Only the symbol table shows that z is missing. Semantic analysis."
+  ],
+  "concept": "Characters, structure, meaning: three phases.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`@` cannot be made into a token, so the scanner stops before the parser sees anything."
+   },
+   {
+    "answer": "C",
+    "why": "A context-free grammar does not know which names are declared. That is a semantic check."
+   }
+  ],
+  "blocks": [
+   "ex-signs"
+  ],
+  "revise": "phases",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q07",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which tokens are in FOLLOW(A)?\n\n```\nS → A B c\nA → a A | ε\nB → b B | A d\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "a"
+   },
+   {
+    "l": "B",
+    "t": "b"
+   },
+   {
+    "l": "C",
+    "t": "c"
+   },
+   {
+    "l": "D",
+    "t": "d"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "In `S → A B c`, B stands after A. FIRST(B) has b, and through `A d` also a and d.",
+   "In `B → A d`, d stands after A.",
+   "B cannot vanish, so c never stands directly after A. FOLLOW(A) = {a, b, d}."
+  ],
+  "concept": "FOLLOW takes the FIRST of what comes next, and looks further only when that can vanish.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "c would follow A only if B could vanish. Each string of B ends in d."
+   },
+   {
+    "answer": [
+     "B",
+     "D"
+    ],
+    "why": "B can start with an A, and A can start with a."
+   }
+  ],
+  "blocks": [
+   "ex-one-cell"
+  ],
+  "revise": "first-follow",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many reductions does an LR parser make for `( x ; ( x ) ; x )`?\n\n```\nS → ( L ) | x\nL → L ; S | S\n```",
+  "answer": 9,
+  "solution": [
+   "Count the inner nodes of the tree.",
+   "`S → x`: 3. `S → ( L )`: 2.",
+   "`L → S`: once for each list, so 2. `L → L ; S`: once for each `;`, so 2.",
+   "3 + 2 + 2 + 2 = 9."
+  ],
+  "concept": "Reductions are inner nodes. Count each rule by the token it brings.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This counts only the rules of S."
+   },
+   {
+    "answer": 7,
+    "why": "Each list also needs one `L → S` for its first element."
+   }
+  ],
+  "blocks": [
+   "ex-mixed",
+   "trick-same-number"
+  ],
+  "revise": "shift-reduce",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The LALR(1) parser of a grammar has 14 states, and its CLR(1) parser has 20. How many states has its SLR(1) parser?",
+  "options": [
+   {
+    "l": "A",
+    "t": "14"
+   },
+   {
+    "l": "B",
+    "t": "Fewer than 14"
+   },
+   {
+    "l": "C",
+    "t": "20"
+   },
+   {
+    "l": "D",
+    "t": "It cannot be known without the grammar"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The LALR(1) sets are the CLR(1) sets with twins united. Without lookaheads they are exactly the LR(0) sets.",
+   "SLR(1) uses the LR(0) sets too. So SLR(1) and LALR(1) always have the same number: 14."
+  ],
+  "concept": "SLR(1) and LALR(1): same sets, different reduce entries.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A weaker method has fewer reduce entries or more clashes, not fewer sets."
+   },
+   {
+    "answer": "D",
+    "why": "The number does not depend on whether the table has a clash."
+   }
+  ],
+  "blocks": [
+   "methods"
+  ],
+  "revise": "clr-lalr",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is E.v at the root for `2 * 9 - 4 - 1 * 3`?\n\n```\nE → E1 * T { E.v = E1.v * T.v }\nE → T { E.v = T.v }\nT → F - T1 { T.v = F.v - T1.v }\nT → F { T.v = F.v }\nF → num { F.v = num.val }\n```",
+  "answer": 36,
+  "solution": [
+   "`-` is made by T, below E, so it is stronger than `*`. T comes back on the right, so `-` groups from the right.",
+   "$9 - (4 - 1) = 6$.",
+   "`*` groups from the left: $(2 * 6) * 3 = 36$."
+  ],
+  "concept": "Read precedence and side from the rules, not from the signs.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "This groups the minus from the left: $(9 - 4) - 1 = 4$. The rule `T → F - T` groups from the right."
+   },
+   {
+    "answer": 11,
+    "why": "This uses the usual precedence: $18 - 4 - 3$."
+   }
+  ],
+  "blocks": [
+   "ex-braces"
+  ],
+  "revise": "attributes",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q11",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The DAG of this block, with every line taken as written, has $n$ nodes and $e$ edges. What is $n + e$?\n\n```\na = b + c\nd = b + c\ne = d * b\nb = a - e\nf = b + c\n```",
+  "answer": 14,
+  "solution": [
+   "Leaves: b and c. Line 1 adds `+`. Line 2 repeats it, so d joins a.",
+   "Line 3 adds `*` and line 4 adds `-`.",
+   "Line 5 reads the **new** b, so its `+` is a new node.",
+   "6 nodes. Four operators with two edges each: 8 edges. 14."
+  ],
+  "concept": "The same text is the same node only when no operand was written in between.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "Line 5 looks like line 1, but b was written in line 4. It is a new node with two edges."
+   },
+   {
+    "answer": 17,
+    "why": "Line 2 adds nothing: b and c are unchanged."
+   }
+  ],
+  "blocks": [
+   "ex-block",
+   "ex-kill"
+  ],
+  "revise": "block-dag",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q12",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "```c\nint n = 2;\nvoid p() {\n  n = n + 3;\n  print(n);\n}\nvoid q() {\n  int n = 10;\n  p();\n  print(n);\n}\nvoid main() {\n  q();\n  print(n);\n}\n```\n\nWhat is printed under static and under dynamic scope?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Static 5, 10, 5 and dynamic 13, 10, 2"
+   },
+   {
+    "l": "B",
+    "t": "Static 5, 10, 5 and dynamic 13, 13, 5"
+   },
+   {
+    "l": "C",
+    "t": "Static 5, 5, 5 and dynamic 13, 13, 2"
+   },
+   {
+    "l": "D",
+    "t": "Static 5, 10, 5 and dynamic 13, 13, 2"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Static: the n in p is the global n. It becomes 5: prints 5. The n of q is still 10. main prints the global 5.",
+   "Dynamic: p is called by q, so its n is the n of q. It becomes 13: prints 13, then q prints 13.",
+   "The global n was never touched: 2."
+  ],
+  "concept": "Static scope asks the text, dynamic scope asks the caller.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Under dynamic scope p changes the n of q itself, so q prints 13 too."
+   },
+   {
+    "answer": "B",
+    "why": "Under dynamic scope the global n stays 2."
+   }
+  ],
+  "blocks": [
+   "ex-both"
+  ],
+  "revise": "scoping",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q13",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The arrows are B1 → B2, B2 → B2, B2 → B3, B2 → B4, B3 → B4. Which variables are live at the **end of B2**?\n\n```\nB1:  a = 1;  b = 2\nB2:  c = a + b;  a = c + 1\nB3:  b = c * 2\nB4:  print a;  print b\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "a"
+   },
+   {
+    "l": "B",
+    "t": "b"
+   },
+   {
+    "l": "C",
+    "t": "c"
+   },
+   {
+    "l": "D",
+    "t": "None of them"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "a: B4 reads it. Live.",
+   "b: B4 reads it on the direct way, and B2 reads it on the way back. Live, although B3 writes it.",
+   "c: B3 reads it before anyone writes it. Live."
+  ],
+  "concept": "One path to a read is enough.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "c is read first in B3."
+   },
+   {
+    "answer": [
+     "A",
+     "C"
+    ],
+    "why": "B3 writes b, but from B2 you can also go straight to B4 or back to B2."
+   }
+  ],
+  "blocks": [
+   "ex-paths"
+  ],
+  "revise": "liveness",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On a load-store machine every operand is loaded into a register first. No value may be stored on the way. What is the minimum number of registers for $(a * b - c) / (d - (e + g) * h)$?",
+  "answer": 3,
+  "solution": [
+   "$a * b$ needs 2, and with $c$ it stays 2.",
+   "$e + g$ needs 2, then $* h$ and $d -$ keep it at 2.",
+   "Both sides of the division need 2: one more. 3."
+  ],
+  "concept": "Equal sides add one, unequal sides keep the larger.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The need grows only where both sides are equal. That happens at the leaves and at the root."
+   },
+   {
+    "answer": 2,
+    "why": "One result must wait while the other side uses 2 registers."
+   }
+  ],
+  "blocks": [
+   "ex-registers"
+  ],
+  "revise": "expression-registers",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does this grammar say about its operators?\n\n```\nE → E @ T | T\nT → F # T | F\nF → id\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "`#` is stronger; both are left associative"
+   },
+   {
+    "l": "B",
+    "t": "`#` is stronger and right associative; `@` is left associative"
+   },
+   {
+    "l": "C",
+    "t": "`@` is stronger and left associative; `#` is right associative"
+   },
+   {
+    "l": "D",
+    "t": "`@` is stronger; both are right associative"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`#` is made by T, deeper in the tree than `@`. So `#` is stronger.",
+   "E comes back on the left: `@` is left associative. T comes back on the right: `#` is right associative."
+  ],
+  "concept": "Deeper is stronger. The side of the repeat is the side of the grouping.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The variable that repeats in `T → F # T` stands on the right."
+   },
+   {
+    "answer": "C",
+    "why": "The start symbol makes the weakest operator."
+   }
+  ],
+  "blocks": [
+   "first-grammar"
+  ],
+  "revise": "precedence",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q16",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A language allows recursion. Every variable has a size that is known at compile time, and nothing is used after the procedure that made it has returned. What is the least it needs for its local variables?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Static memory"
+   },
+   {
+    "l": "B",
+    "t": "A stack"
+   },
+   {
+    "l": "C",
+    "t": "A heap"
+   },
+   {
+    "l": "D",
+    "t": "A heap with a garbage collector"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "With recursion, several calls of one procedure can be open. Each needs its own copy, so static memory is not enough.",
+   "Everything dies with its call, in the reverse order of the calls. That is a stack."
+  ],
+  "concept": "Ask when it dies. With its call: the stack.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One fixed place for each variable is lost when the procedure calls itself."
+   },
+   {
+    "answer": "C",
+    "why": "The heap is needed only for data that outlives its call."
+   }
+  ],
+  "blocks": [
+   "first-code"
+  ],
+  "revise": "storage",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q17",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many basic blocks has this code?\n\n```\n1  i = 1\n2  s = 0\n3  if i > 10 goto 9\n4  t = i * i\n5  if t > 50 goto 7\n6  s = s + t\n7  i = i + 1\n8  goto 3\n9  print s\n```",
+  "answer": 6,
+  "solution": [
+   "Leaders: line 1, the targets 3, 7 and 9, and the lines after a jump: 4, 6 and 9.",
+   "{1, 3, 4, 6, 7, 9}: 6 blocks."
+  ],
+  "concept": "First line, targets, lines after jumps. Count each line once.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "Line 9 is a target and also follows a jump. It counts once."
+   },
+   {
+    "answer": 5,
+    "why": "Line 6 follows the jump in line 5, so it is a leader."
+   }
+  ],
+  "blocks": [
+   "first-code"
+  ],
+  "revise": "basic-blocks",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q18",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "s is synthesized and i is inherited. What is the definition `A → B C { C.i = B.s; B.i = A.i; A.s = C.s }`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "S-attributed and L-attributed"
+   },
+   {
+    "l": "B",
+    "t": "L-attributed, not S-attributed"
+   },
+   {
+    "l": "C",
+    "t": "S-attributed, not L-attributed"
+   },
+   {
+    "l": "D",
+    "t": "Neither"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "C.i takes from B, which stands before C. B.i takes from the parent. Both are allowed.",
+   "So it is L-attributed. It has inherited attributes, so it is not S-attributed."
+  ],
+  "concept": "L-attributed: from the parent, or from a brother that stands before.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "S-attributed means no inherited attributes at all."
+   },
+   {
+    "answer": "D",
+    "why": "B.i does not come from C, and C.i comes from a brother before it. Nothing breaks the rule."
+   }
+  ],
+  "blocks": [
+   "first-grammar"
+  ],
+  "revise": "s-and-l-attributed",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q19",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```c\nvoid main() {\n  void a() {\n    void b() {\n      void c() {\n        d();\n      }\n      c();\n    }\n    b();\n  }\n  void d() {\n    print(1);\n  }\n  a();\n}\n```\n\nc calls d. How many access links are followed, from the record of c, to find the record that the access link of d must point to?",
+  "answer": 3,
+  "solution": [
+   "main has level 1, a 2, b 3, c 4. d is written in main, so its level is 2.",
+   "The access link of d must lead to main. From c: c → b → a → main. 3 links."
+  ],
+  "concept": "Caller's level minus callee's level plus one: 4 - 2 + 1.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This is 4 - 2. It leads to the record of a, but d is written inside main."
+   },
+   {
+    "answer": 4,
+    "why": "There are 4 records on the stack below d, but only 3 links between c and main."
+   }
+  ],
+  "blocks": [
+   "first-code"
+  ],
+  "revise": "access-links",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q20",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which statement is true?\n\n```\nS → A p | s B p | s A q\nA → t\nB → t\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is LR(0)"
+   },
+   {
+    "l": "B",
+    "t": "It is SLR(1), but not LR(0)"
+   },
+   {
+    "l": "C",
+    "t": "It is LALR(1), but not SLR(1)"
+   },
+   {
+    "l": "D",
+    "t": "It is CLR(1), but not LALR(1)"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "After `s t` both `A → t` and `B → t` are finished. LR(0) fails.",
+   "FOLLOW(A) = {p, q} and FOLLOW(B) = {p}. Both hold p, so SLR(1) fails.",
+   "In this set the lookahead of A is q and that of B is p. The set after a first `t` holds only `A → t`, so it is not united with this one.",
+   "LALR(1) and CLR(1) accept it."
+  ],
+  "concept": "FOLLOW collects from the whole grammar. Lookaheads belong to the place.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "FOLLOW(A) holds p because of `S → A p`, so both rules stand under p."
+   },
+   {
+    "answer": "D",
+    "why": "The set after the first t has other items, so nothing is united and no new clash comes."
+   }
+  ],
+  "blocks": [
+   "ex-climb"
+  ],
+  "revise": "parser-power",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q21",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The LR(0) table of this grammar is built, with `S' → S` added. How many of its cells hold both a shift and a reduce?\n\n```\nS → A B\nA → a A | ε\nB → b B | b\n```",
+  "answer": 3,
+  "solution": [
+   "In the start set, `A → •` is finished and a can be shifted. One clash, on a.",
+   "After a, `A → •` stands again beside the shift of a. One more.",
+   "After b, `B → b •` is finished, and b can be shifted. One more. In all 3."
+  ],
+  "concept": "An ε-rule is finished as soon as it enters a set.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "`A → •` is in two sets, and `B → b •` stands beside a shift of b."
+   },
+   {
+    "answer": 2,
+    "why": "The set after b has a clash too: `B → b •` and `B → • b`."
+   }
+  ],
+  "blocks": [
+   "ex-reduces"
+  ],
+  "revise": "lr0-conflicts",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q22",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many names in total has the SSA form of this block? Count the names that come from outside too.\n\n```\nx = a + b\ny = x * c\na = y - x\nx = a + d\ny = x * y\n```",
+  "answer": 9,
+  "solution": [
+   "Each line writes a new name: 5.",
+   "Read before they are written: a, b, c and d. That is 4 names from outside.",
+   "5 + 4 = 9."
+  ],
+  "concept": "Lines plus outside names.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "a comes from outside too: line 1 reads it before line 3 writes it."
+   },
+   {
+    "answer": 6,
+    "why": "SSA gives each write its own name, not each variable."
+   }
+  ],
+  "blocks": [
+   "trick-names-nodes"
+  ],
+  "revise": "ssa",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q23",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "```c\nint i = 1;\nint a[4] = {5, 2, 3, 7};\nvoid f(x, y) {\n  x = x + 1;\n  y = y + 10;\n}\nvoid main() {\n  f(i, a[i]);\n  print(i, a[1], a[2]);\n}\n```\n\nWhat is printed when the parameters are passed by reference, and what by name?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2 12 3 and 2 2 13"
+   },
+   {
+    "l": "B",
+    "t": "2 12 3 and 2 12 3"
+   },
+   {
+    "l": "C",
+    "t": "2 2 13 and 2 12 3"
+   },
+   {
+    "l": "D",
+    "t": "2 2 13 and 2 2 13"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Reference: y is fixed at the call as a[1]. i becomes 2 and a[1] becomes 12.",
+   "Name: `y = y + 10` means `a[i] = a[i] + 10`, and i is already 2. So a[2] becomes 13."
+  ],
+  "concept": "Reference fixes the cell at the call. Name looks again at each use.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "By name `a[i]` is worked out after i has changed, so it is a[2]."
+   },
+   {
+    "answer": "C",
+    "why": "By reference the address of a[i] is taken at the call, when i is 1."
+   }
+  ],
+  "blocks": [
+   "ex-need",
+   "ex-rules"
+  ],
+  "revise": "parameter-passing",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-01-q24",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The arrows are B1 → B2, B1 → B3, B2 → B4, B3 → B4. Which computations are redundant, because their value is available there?\n\n```\nB1:  x = a * b;  y = c + d\nB2:  c = 1;  z = a * b\nB3:  w = c + d\nB4:  u = a * b;  v = c + d\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "`a * b` in B2"
+   },
+   {
+    "l": "B",
+    "t": "`c + d` in B3"
+   },
+   {
+    "l": "C",
+    "t": "`a * b` in B4"
+   },
+   {
+    "l": "D",
+    "t": "`c + d` in B4"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "`a * b`: nobody writes a or b. It is available in B2 and in B4.",
+   "`c + d` in B3: it comes straight from B1.",
+   "`c + d` in B4: on the way through B2, c has changed. Not available."
+  ],
+  "concept": "Every path must bring the value, with its operands untouched.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Through B2, c has a new value, so the old `c + d` is wrong in B4."
+   },
+   {
+    "answer": [
+     "B",
+     "C"
+    ],
+    "why": "In B2 the write of c does not harm `a * b`."
+   }
+  ],
+  "blocks": [
+   "ex-paths"
+  ],
+  "revise": "available-expressions",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many tokens has this line of C?\n\n```c\nprintf(\"a+b = %d\", a+++b); /* end */\n```",
+  "answer": 10,
+  "solution": [
+   "The text between the quotes is one token, with everything in it. The comment is no token.",
+   "`a+++b` is cut as `a ++ + b`: 4 tokens.",
+   "`printf`, `(`, the string, `,`, `a`, `++`, `+`, `b`, `)`, `;`: 10."
+  ],
+  "concept": "Longest match works inside an expression, but not inside a string.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "`+++` is cut into `++` and `+`, not into three signs. Or the comment was counted."
+   },
+   {
+    "answer": 9,
+    "why": "`+++` is not one token of C."
+   }
+  ],
+  "blocks": [
+   "fig-alias"
+  ],
+  "revise": "tokens",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every SLR(1) grammar is LALR(1)"
+   },
+   {
+    "l": "B",
+    "t": "Every LL(1) grammar is LALR(1)"
+   },
+   {
+    "l": "C",
+    "t": "Every regular language has an LL(1) grammar"
+   },
+   {
+    "l": "D",
+    "t": "The LALR(1) and the SLR(1) parser of a grammar have the same number of states"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: if no clash comes with FOLLOW, none comes with the smaller lookahead sets.",
+   "B is false. LL(1) grammars are always CLR(1), but uniting twins can break them.",
+   "C: a DFA gives one rule for each state and letter, and at most one ε-rule for each state.",
+   "D: both have as many sets as the LR(0) automaton."
+  ],
+  "concept": "LL(1) promises CLR(1), and nothing smaller.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Many books print B. There is an LL(1) grammar with 8 rules that is not LALR(1)."
+   }
+  ],
+  "blocks": [
+   "ex-books"
+  ],
+  "revise": "parser-power",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many names in total has the SSA form of this block? Count the names from outside too.\n\n```\ns = s + a\ns = s * s\na = s\n```",
+  "answer": 5,
+  "solution": [
+   "Three lines write three names.",
+   "s and a are both read in line 1 before anyone writes them. Two names from outside.",
+   "3 + 2 = 5."
+  ],
+  "concept": "A variable that is read first brings one name more.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This leaves out the values of s and a that come from outside."
+   },
+   {
+    "answer": 4,
+    "why": "The copy `a = s` writes a name too, and the old a is still another one."
+   }
+  ],
+  "blocks": [
+   "smallest-case"
+  ],
+  "revise": "ssa",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The SLR(1) and the LALR(1) parser of a grammar have the same number of states. What follows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The grammar is SLR(1)"
+   },
+   {
+    "l": "B",
+    "t": "The grammar is LALR(1)"
+   },
+   {
+    "l": "C",
+    "t": "The two tables are equal"
+   },
+   {
+    "l": "D",
+    "t": "Nothing about the grammar"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The two numbers are equal for **every** grammar: both use the LR(0) sets.",
+   "So the sentence says nothing about this grammar."
+  ],
+  "concept": "A condition that always holds tells you nothing.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Even with equal sets the reduce entries can differ: FOLLOW can be larger than the lookaheads."
+   },
+   {
+    "answer": "A",
+    "why": "The number of sets is the same for grammars with a clash too."
+   }
+  ],
+  "blocks": [
+   "fig-alias"
+  ],
+  "revise": "clr-lalr",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The array `A[1..5][1..8]` has elements of 4 bytes and starts at address 1000. It is stored **column by column**. What is the address of `A[3][4]`?",
+  "answer": 1068,
+  "solution": [
+   "By columns, one full column has 5 elements. Before column 4 there are 3 columns: 15 elements.",
+   "Before row 3 there are 2 elements in the column. 17 elements are skipped.",
+   "$1000 + 17 \\cdot 4 = 1068$."
+  ],
+  "concept": "Count what is skipped. By columns, whole columns are skipped first.",
+  "common_wrong": [
+   {
+    "answer": 1076,
+    "why": "This is row by row: $(2 \\cdot 8 + 3) \\cdot 4$."
+   },
+   {
+    "answer": 1092,
+    "why": "This counts from 0, but both indexes start at 1."
+   }
+  ],
+  "blocks": [
+   "smallest-case"
+  ],
+  "revise": "three-address-code",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The left recursion of this grammar is removed by the usual method, with new variables and ε-rules.\n\n```\nE → E - T | T\nT → T * F | F\nF → n\n```\n\nHow many times does the LL(1) parser of the **new** grammar replace a variable by a rule on `n - n * n`?",
+  "answer": 11,
+  "solution": [
+   "New grammar: `E → T R`, `R → - T R | ε`, `T → F Q`, `Q → * F Q | ε`, `F → n`.",
+   "E once. R: once for `-` and once for ε. T twice.",
+   "Q: once for `*`, and once for ε in each of the two T. F three times.",
+   "1 + 2 + 2 + 3 + 3 = 11."
+  ],
+  "concept": "A repaired grammar has another tree. Count in the new one.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is the number for the old grammar. The new one adds the ε-rules and has another shape."
+   },
+   {
+    "answer": 9,
+    "why": "Each of the two T needs its own `Q → ε`, and E needs one `R → ε`."
+   }
+  ],
+  "blocks": [
+   "fig-alias"
+  ],
+  "revise": "recursive-descent",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q07",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "These two sets of LR(1) items are united for the LALR(1) parser.\n\n| Set 1 | Set 2 |\n|---|---|\n| `P → x •`, lookahead `b` | `P → x •`, lookahead `c` |\n| `Q → x • a R`, lookahead `$` | `Q → x • a R`, lookahead `d` |\n\nWhat happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "They become one set without a conflict"
+   },
+   {
+    "l": "B",
+    "t": "A shift-reduce conflict on a"
+   },
+   {
+    "l": "C",
+    "t": "A reduce-reduce conflict"
+   },
+   {
+    "l": "D",
+    "t": "They cannot be united, because the lookaheads differ"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Without lookaheads both sets hold the same items, so they are twins.",
+   "The union reduces `P → x` on b and c, and shifts a. The lookaheads of Q do not matter, because Q is not finished.",
+   "a is neither b nor c: no clash."
+  ],
+  "concept": "Only finished items use their lookaheads. Uniting never makes a new shift-reduce clash.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A shift-reduce clash needs a under `P → x •`. It was in neither set, so it is not in the union."
+   },
+   {
+    "answer": "D",
+    "why": "Twins need the same items **without** lookaheads. The lookaheads may differ."
+   }
+  ],
+  "blocks": [
+   "ex-books"
+  ],
+  "revise": "clr-lalr",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The DAG of this block is built line by line, and every line is taken as written. How many nodes has it?\n\n```\nx = a + b\na = x + b\ny = a + b\nb = x + b\nz = x + b\n```",
+  "answer": 6,
+  "solution": [
+   "Leaves a and b. Line 1: `a + b`, new. Line 2: `x + b`, new.",
+   "Line 3 looks like line 1, but a is new: a new node.",
+   "Line 4 looks like line 2, and neither x nor b was written since: the **same** node.",
+   "Line 5 looks like line 4, but line 4 has just written b: a new node. 2 + 4 = 6."
+  ],
+  "concept": "Compare the operands' versions, not the text.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Lines 3 and 5 only look like earlier lines. An operand was written in between."
+   },
+   {
+    "answer": 7,
+    "why": "Line 4 repeats line 2: x and b are unchanged there."
+   }
+  ],
+  "blocks": [
+   "ex-stale"
+  ],
+  "revise": "block-dag",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A load-store machine takes numbers inside its instructions, so a number needs no register. What is the minimum number of registers for $((a + 1) * (b - 2)) / ((c + 3) * 4)$, without storing any value?",
+  "answer": 2,
+  "solution": [
+   "$a + 1$ needs 1 and $b - 2$ needs 1. Their product needs 2.",
+   "$(c + 3) * 4$ needs 1.",
+   "At the division the sides need 2 and 1. The larger one goes first: 2."
+  ],
+  "concept": "Numbers stay in the instruction. Label only the variables.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "With variables in place of the numbers it would be 3. A number takes no register."
+   }
+  ],
+  "blocks": [
+   "ex-two"
+  ],
+  "revise": "expression-registers",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-14-02-q10",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The arrows are B1 → B2, B1 → B3, B2 → B4, B3 → B4. Which variables does constant propagation find constant at the **end of B4**?\n\n```\nB1:  a = 1;  b = 2\nB2:  a = 2;  b = 1;  c = 4\nB3:  c = b * 2\nB4:  d = a + b;  e = c + 1\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "a"
+   },
+   {
+    "l": "B",
+    "t": "c"
+   },
+   {
+    "l": "C",
+    "t": "d"
+   },
+   {
+    "l": "D",
+    "t": "e"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Meet each variable alone. a is 2 or 1: not constant. b is 1 or 2: not constant.",
+   "c is 4 on the way through B2, and 2 · 2 = 4 through B3: constant.",
+   "d adds two unknown values. It is 3 on both ways, but the analysis does not see that.",
+   "e = 4 + 1 = 5: constant."
+  ],
+  "concept": "Meet first, variable by variable. Then calculate.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "d is 3 on every run, but the analysis joins a and b before it adds them."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "c gets 4 in B2 and 4 in B3. Equal constants stay constant."
+   }
+  ],
+  "blocks": [
+   "fig-alias"
+  ],
+  "revise": "reaching-and-constants",
+  "source": "nexora"
+ }
+]

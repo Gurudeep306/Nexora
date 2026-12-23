@@ -1,0 +1,15 @@
+{
+ "kind": "compiler",
+ "view": "flow/rounds",
+ "title": "Definitions on the move",
+ "hint": "d1, d2 and so on number the lines that write.",
+ "data": {
+  "kind": "reach",
+  "graphs": [
+   {
+    "name": "Example",
+    "lines": ["B1: x = 1; y = 2 -> B2 B3", "B2: x = y -> B4", "B3: y = x -> B4", "B4: z = x + y"]
+   }
+  ]
+ }
+}

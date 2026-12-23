@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "repair/write",
+  "title": "Remove it yourself",
+  "data": {
+    "ask": "E → E * T | E / T | T is left recursive. Write E and E' without left recursion.",
+    "clue": "The end is T. The tails are * T and / T.",
+    "lines": [
+      "E → ?",
+      "E' → ?",
+      "T → id"
+    ],
+    "answer": {
+      "E": "T E'",
+      "E'": "* T E' | / T E' | ε"
+    },
+    "same": [
+      "E → E * T | E / T | T",
+      "T → id"
+    ],
+    "also": [
+      "not left recursive"
+    ]
+  }
+}

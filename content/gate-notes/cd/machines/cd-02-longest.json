@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "lexer/longest",
+  "title": "Longest match, step by step",
+  "hint": "The scanner reads on after a match, because a longer one may come.",
+  "data": {
+    "rules": [
+      {
+        "name": "P",
+        "pattern": "ab"
+      },
+      {
+        "name": "Q",
+        "pattern": "a*b"
+      },
+      {
+        "name": "R",
+        "pattern": "b(a|b)*c"
+      }
+    ],
+    "tries": [
+      "abaab",
+      "babcab",
+      "aabbb"
+    ]
+  }
+}

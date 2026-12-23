@@ -1,0 +1,388 @@
+[
+ {
+  "id": "nx-cd-13-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A load-store machine takes numbers inside its arithmetic instructions. No value may be stored on the way. What is the minimum number of registers needed for $((a * b) + (c - d)) / (e + 2)$?",
+  "answer": 3,
+  "solution": [
+   "$a * b$ needs 2 and $c - d$ needs 2. Equal sides add one, so their sum needs 3.",
+   "$e + 2$ needs 1, because the 2 sits inside the instruction.",
+   "The root has sides 3 and 1. The larger side goes first, so the answer is 3."
+  ],
+  "concept": "Label from the leaves: equal sides add one, different sides keep the larger.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "This adds one at the root too. The sides 3 and 1 are different, so nothing is added."
+   },
+   {
+    "answer": 2,
+    "why": "Two brackets of need 2 meet at the +. One result has to wait while the other bracket uses 2."
+   }
+  ],
+  "blocks": [
+   "fig-label",
+   "ex-label"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A load-store machine has **two** registers and takes numbers inside its arithmetic instructions. Which expressions can be computed without a spill?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$(a + b) * (c - 4)$"
+   },
+   {
+    "l": "B",
+    "t": "$(a + b) * (c - d)$"
+   },
+   {
+    "l": "C",
+    "t": "$a * (b - (c * (d + e)))$"
+   },
+   {
+    "l": "D",
+    "t": "$(a + b) / (c + 1) - d * 2$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Label each root. A: the sides need 2 and 1, so 2.",
+   "B: both sides need 2, so the root needs 3.",
+   "C is a chain: every operation has a single variable on one side, so 2.",
+   "D: $(a+b)/(c+1)$ has sides 2 and 1, so 2. $d * 2$ needs 1. The root needs 2."
+  ],
+  "concept": "Look for an operation whose two sides both need 2.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It has only four variables, but it is a full tree: two equal sides of need 2."
+   }
+  ],
+  "blocks": [
+   "trick-chain",
+   "ex-label"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On a two-address machine every operation is `OP R, m` or `OP R1, R2`: the first operand is in a register and receives the result, the second may be in memory. Operands may not be exchanged. What is the minimum number of registers needed for $(a - b) / (c * (d + e))$ if no value is stored on the way?",
+  "answer": 2,
+  "solution": [
+   "b and e are second operands, so they need 0.",
+   "$a - b$ needs 1. $d + e$ needs 1.",
+   "In $c * (d + e)$, c is a first operand and must be loaded: sides 1 and 1, so 2.",
+   "The root has sides 1 and 2, so 2 registers are enough when the divisor goes first."
+  ],
+  "concept": "Only a leaf on the memory side needs 0.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is the label for a load-store machine, or the result of doing $a - b$ first."
+   },
+   {
+    "answer": 1,
+    "why": "c is a first operand here, so it cannot stay in memory."
+   }
+  ],
+  "blocks": [
+   "fig-memory",
+   "ex-memory-side"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine has three registers. `OP m, Ri` computes *m* OP Ri and `OP Rj, Ri` computes Rj OP Ri; both leave the result in Ri. Only `MOV` loads a register or stores one. All operands are in memory and the answer must end in memory. What is the minimum number of MOV instructions for $((a - b) * (c - d)) + (e - f)$?",
+  "answer": 4,
+  "solution": [
+   "The second operand must be in a register, so b, d and f are loaded: 3 MOVs.",
+   "a, c and e are first operands and are read straight from memory.",
+   "The products and sums use registers only. The label is 2, so three registers are enough.",
+   "One MOV stores the answer: $3 + 1 = 4$."
+  ],
+  "concept": "One load for each operation with a leaf on the register side, and one store for the answer.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The answer must be moved to memory too."
+   },
+   {
+    "answer": 7,
+    "why": "This loads all six variables. Half of them can stay in memory."
+   }
+  ],
+  "blocks": [
+   "trick-count-loads"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A machine has one register R. `OP m` computes R OP *m* and leaves the result in R; `LOAD m` and `STORE m` move values. How many instructions shorter is the better order of the two sides in $(a - b) / (c * d)$?",
+  "answer": 2,
+  "solution": [
+   "The dividend must be in R at the end, and the divisor may be in memory.",
+   "Divisor first: LOAD c, MUL d, STORE T1, LOAD a, SUB b, DIV T1. That is 6.",
+   "Dividend first: LOAD a, SUB b, STORE T1, LOAD c, MUL d, STORE T2, LOAD T1, DIV T2. That is 8.",
+   "The difference is 2."
+  ],
+  "concept": "Do first the side that the operation can read from memory.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The other order costs a second STORE and also a LOAD to bring the dividend back."
+   },
+   {
+    "answer": 0,
+    "why": "The order would not matter for + or *, but a division must have its dividend in R."
+   }
+  ],
+  "blocks": [
+   "fig-race",
+   "ex-side"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-01-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "All variables are different, there are no numbers, and the machine is load-store. Which statements are true for every expression?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An expression with 8 variables needs 4 registers"
+   },
+   {
+    "l": "B",
+    "t": "An expression with at least one operation needs at least 2 registers"
+   },
+   {
+    "l": "C",
+    "t": "Joining one more variable to an expression, as in $E + z$, never raises its need"
+   },
+   {
+    "l": "D",
+    "t": "An expression with 7 variables never needs 4 registers"
+   }
+  ],
+  "answer": [
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A is false: a chain with 8 variables needs 2.",
+   "B is true: the deepest operation joins two variables, and that alone needs 2.",
+   "C is true: the new root has sides $n \\ge 2$ and 1, so the larger one stays.",
+   "D is true: need $k$ takes at least $2^{k-1}$ variables, so need 4 takes 8."
+  ],
+  "concept": "Only two equal sides raise the label.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Eight variables allow a need of 4 but do not force it."
+   }
+  ],
+  "blocks": [
+   "trick-double",
+   "trick-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "All operands and results are in registers and the order of the lines is fixed. What is the minimum number of registers needed without a spill?\n\n```\np = 4\nq = p + 1\nr = p * q\ns = q - r\nt = r + s\nu = s * t\nreturn u + p\n```",
+  "answer": 3,
+  "solution": [
+   "Walk upwards. Before the return: {u, p}. Before `u = s * t`: {s, t, p}.",
+   "Before `t = r + s`: {r, s, p}. Before `s = q - r`: {q, r, p}.",
+   "Before `r = p * q`: {p, q}. Before `q = p + 1`: {p}.",
+   "The largest set has 3 names."
+  ],
+  "concept": "Keep one set from the last line up and take its largest size.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "p is read again by the return, so it stays in a register all the way."
+   },
+   {
+    "answer": 4,
+    "why": "In `s = q - r` the value q is read for the last time, so s takes its register."
+   }
+  ],
+  "blocks": [
+   "fig-bars",
+   "trick-plus-minus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-02-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The order of the lines is fixed, and a result may use the register of an operand that is read for the last time. Which pairs of variables can share one register?\n\n```\na = 1\nb = a + 1\nc = a * b\nd = b + c\ne = c - d\nreturn d * e\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "a and c"
+   },
+   {
+    "l": "B",
+    "t": "b and d"
+   },
+   {
+    "l": "C",
+    "t": "c and d"
+   },
+   {
+    "l": "D",
+    "t": "a and e"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Held after each line: {a}, {a, b}, {b, c}, {c, d}, {d, e}.",
+   "Joined pairs: a–b, b–c, c–d, d–e.",
+   "a and c, b and d, and a and e are never held together, so they can share. c and d cannot."
+  ],
+  "concept": "Two names can share when no moment holds both.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`e = c - d` reads c after d has been written, so both are held."
+   }
+  ],
+  "blocks": [
+   "fig-graph",
+   "trick-reuse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Statements may be reordered as long as every line still reads the same values. What is the minimum number of registers over all correct orders, without a spill?\n\n```\np = 1\nq = 2\nr = 3\ns = p + q\nt = s * r\nreturn t\n```",
+  "answer": 2,
+  "solution": [
+   "As written, p, q and r are held together: 3.",
+   "`r = 3` reads nothing, and only `t = s * r` reads r. Move it to just before that line.",
+   "Now the held values are {p}, {p, q}, {s}, {s, r}, {t}: at most 2.",
+   "`s = p + q` reads two values, so fewer than 2 is impossible."
+  ],
+  "concept": "Write a value as late as its first reader allows.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is the order as written. The constant r can be loaded two lines later."
+   },
+   {
+    "answer": 1,
+    "why": "The addition needs both of its operands in registers at once."
+   }
+  ],
+  "blocks": [
+   "fig-move",
+   "trick-late"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An interference graph has the nodes a, b, c, d, e and f. Its edges are a–b, b–c, c–d, d–e, e–a, and f is joined to all the others. What is the minimum number of registers needed without a spill?",
+  "answer": 4,
+  "solution": [
+   "a, b, c, d, e form a ring of five. An odd ring needs 3 colours.",
+   "f is joined to every node of the ring, so it needs a colour of its own.",
+   "$3 + 1 = 4$."
+  ],
+  "concept": "An odd ring needs 3; a node joined to everything adds one.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The largest group joined all to all has 3 nodes, but the odd ring already uses three colours without f."
+   }
+  ],
+  "blocks": [
+   "trick-odd-ring",
+   "ex-colour-five"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cd-13-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about an interference graph and $k$ registers are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If every node has fewer than $k$ neighbours, $k$ registers are enough"
+   },
+   {
+    "l": "B",
+    "t": "If no group of more than $k$ nodes is joined all to all, $k$ registers are enough"
+   },
+   {
+    "l": "C",
+    "t": "For code without branches that writes each name once, the fewest registers equals the most values held at one moment"
+   },
+   {
+    "l": "D",
+    "t": "If every node has $k$ or more neighbours, a spill is needed"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is true: take the nodes off one by one, and colour them on the way back. A register is always left.",
+   "B is false: a ring of five has groups of at most 2 and needs 3.",
+   "C is true: the bars lie on one line, and a new value always finds a free register among that many.",
+   "D is false: in a ring of four with $k = 2$ no node has fewer than 2 neighbours, yet 2 are enough."
+  ],
+  "concept": "Few neighbours is a sufficient sign, not a necessary one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The largest group is only a lower limit. An odd ring goes above it."
+   },
+   {
+    "answer": "D",
+    "why": "Being stuck means that you must try, not that a spill is certain."
+   }
+  ],
+  "blocks": [
+   "trick-strike",
+   "trick-odd-ring"
+  ],
+  "source": "nexora"
+ }
+]

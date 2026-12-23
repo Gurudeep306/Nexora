@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "A grammar that computes",
+  "hint": "Under each node: its val. A rule in braces makes the value of the parent from its children.",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.val = E1.val + T.val }",
+      "E → T { E.val = T.val }",
+      "T → num { T.val = num.val }"
+    ],
+    "tries": [
+      "2 + 3",
+      "7 + 1 + 4",
+      "9"
+    ],
+    "show": [
+      "val"
+    ]
+  }
+}

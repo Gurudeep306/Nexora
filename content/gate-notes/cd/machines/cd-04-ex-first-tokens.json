@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "ll/first",
+  "title": "Every rule starts with a token",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → a S b | c d | ε"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "compiler",
+  "view": "ll/functions",
+  "title": "A function that calls itself first",
+  "data": {
+    "rules": [
+      "E → E + T | T",
+      "T → id"
+    ],
+    "tries": [
+      "id + id",
+      "id"
+    ]
+  }
+}
