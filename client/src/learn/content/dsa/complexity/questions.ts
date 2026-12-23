@@ -199,7 +199,7 @@ while i < n:            # runs [[0]] times
 
   // ── Logarithms
   {
-    id: 'cx-q-log-values', topic: T, page: 'logarithms', kind: 'numeric', difficulty: 'easy',
+    id: 'cx-q-log-values', topic: T, page: 'loops', kind: 'numeric', difficulty: 'easy',
     title: 'log₂ of a million',
     prompt: 'Roughly how many times can you halve 1 000 000 before it drops to 1? (Give the nearest integer.)',
     answer: 20,
@@ -207,14 +207,14 @@ while i < n:            # runs [[0]] times
     explain: '2²⁰ = 1 048 576 ≈ 10⁶, so log₂ 10⁶ ≈ 19.9 — about 20 halvings.',
   },
   {
-    id: 'cx-q-halving-count', topic: T, page: 'logarithms', kind: 'numeric', difficulty: 'medium',
+    id: 'cx-q-halving-count', topic: T, page: 'loops', kind: 'numeric', difficulty: 'medium',
     title: 'Trace the halving loop',
     prompt: 'How many times does the body run?\n\n```\nn = 100\nwhile n > 1:\n    n = n // 2\n```',
     answer: 6,
     explain: '100 → 50 → 25 → 12 → 6 → 3 → 1: six halvings. ⌊log₂ 100⌋ = 6.',
   },
   {
-    id: 'cx-q-doubling', topic: T, page: 'logarithms', kind: 'mcq', difficulty: 'easy',
+    id: 'cx-q-doubling', topic: T, page: 'loops', kind: 'mcq', difficulty: 'easy',
     title: 'Doubling',
     prompt: 'What is the complexity of `for (i = 1; i < n; i *= 2) sum += i;`?',
     options: ['O(n)', 'O(log n)', 'O(n / 2)', 'O(2ⁿ)'],
@@ -222,7 +222,7 @@ while i < n:            # runs [[0]] times
     explain: 'i takes the values 1, 2, 4, …, reaching n after about log₂ n doublings.',
   },
   {
-    id: 'cx-q-log-nested', topic: T, page: 'logarithms', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-log-nested', topic: T, page: 'loops', kind: 'mcq', difficulty: 'medium',
     title: 'Linear inside logarithmic',
     prompt: '```\nfor (i = n; i >= 1; i /= 2)\n    for (j = 0; j < n; j++)\n        work();\n```\nComplexity?',
     options: ['O(n)', 'O(log n)', 'O(n log n)', 'O(n²)'],
@@ -230,7 +230,7 @@ while i < n:            # runs [[0]] times
     explain: 'The outer loop runs about log₂ n times; each time the inner loop does n work: n log n.',
   },
   {
-    id: 'cx-q-harmonic', topic: T, page: 'logarithms', kind: 'mcq', difficulty: 'hard',
+    id: 'cx-q-harmonic', topic: T, page: 'loops', kind: 'mcq', difficulty: 'hard',
     title: 'The sieve shape',
     prompt: '```\nfor (i = 1; i <= n; i++)\n    for (j = i; j <= n; j += i)\n        work();\n```\nComplexity?',
     options: ['O(n²)', 'O(n log n)', 'O(n)', 'O(n √n)'],
@@ -238,7 +238,7 @@ while i < n:            # runs [[0]] times
     explain: 'The inner loop runs n/i times: n(1 + 1/2 + … + 1/n) = n · Hₙ ≈ n ln n.',
   },
   {
-    id: 'cx-q-log-square', topic: T, page: 'logarithms', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-log-square', topic: T, page: 'loops', kind: 'mcq', difficulty: 'medium',
     title: 'log of a square',
     prompt: 'Is $O(\\log(n^2))$ bigger than $O(\\log n)$?',
     options: ['Yes, it is O(log² n)', 'No — log(n²) = 2 log n, the same class', 'Yes, it is O(n)', 'It is O(1)'],
@@ -246,14 +246,14 @@ while i < n:            # runs [[0]] times
     explain: 'log(n²) = 2 log n. The factor 2 is a constant. (Do not confuse with log² n = (log n)², which is bigger.)',
   },
   {
-    id: 'cx-q-while-div3', topic: T, page: 'logarithms', kind: 'numeric', difficulty: 'medium',
+    id: 'cx-q-while-div3', topic: T, page: 'loops', kind: 'numeric', difficulty: 'medium',
     title: 'Dividing by 3',
     prompt: 'How many times does the body run for n = 81?\n\n```\nwhile n > 1:\n    n = n // 3\n```',
     answer: 4,
     explain: '81 → 27 → 9 → 3 → 1: four steps, log₃ 81 = 4. Still O(log n).',
   },
   {
-    id: 'cx-q-fill-pow', topic: T, page: 'logarithms', kind: 'fill', difficulty: 'hard',
+    id: 'cx-q-fill-pow', topic: T, page: 'loops', kind: 'fill', difficulty: 'hard',
     title: 'Complete fast power',
     prompt: 'Complete the O(log b) exponentiation.',
     code: `
@@ -580,7 +580,7 @@ def total_loop(a):            # extra space: [[1]]
 
   // ── Hidden costs
   {
-    id: 'cx-q-pop0', topic: T, page: 'hidden-costs', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-pop0', topic: T, page: 'estimating-runtime', kind: 'mcq', difficulty: 'medium',
     title: 'Draining with pop(0)',
     prompt: '`while a: x = a.pop(0)` on a Python list of n elements costs…',
     options: ['O(n)', 'O(n log n)', 'O(n²)', 'O(1)'],
@@ -588,7 +588,7 @@ def total_loop(a):            # extra space: [[1]]
     explain: 'Each pop(0) shifts the remaining elements: (n − 1) + (n − 2) + … = O(n²). A deque’s popleft is O(1).',
   },
   {
-    id: 'cx-q-string-concat', topic: T, page: 'hidden-costs', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-string-concat', topic: T, page: 'estimating-runtime', kind: 'mcq', difficulty: 'medium',
     title: 'Building a string',
     prompt: 'In Java, `s = s + c` inside a loop that runs n times (one character each) costs in total…',
     options: ['O(n)', 'O(n²)', 'O(n log n)', 'O(1)'],
@@ -596,7 +596,7 @@ def total_loop(a):            # extra space: [[1]]
     explain: 'Strings are immutable; each concatenation copies the current string: 1 + 2 + … + n = O(n²). StringBuilder makes it O(n).',
   },
   {
-    id: 'cx-q-in-list', topic: T, page: 'hidden-costs', kind: 'match', difficulty: 'easy',
+    id: 'cx-q-in-list', topic: T, page: 'estimating-runtime', kind: 'match', difficulty: 'easy',
     title: 'Membership costs',
     prompt: 'Match each membership test with its typical cost.',
     left: ['`x in some_list` (Python)', '`x in some_set` (Python)', '`std::set::count(x)` (C++)', '`binary_search` on a sorted vector'],
@@ -604,7 +604,7 @@ def total_loop(a):            # extra space: [[1]]
     explain: 'Lists scan; hash sets hash; std::set is a red-black tree; binary search halves the range.',
   },
   {
-    id: 'cx-q-slice-rec', topic: T, page: 'hidden-costs', kind: 'mcq', difficulty: 'hard',
+    id: 'cx-q-slice-rec', topic: T, page: 'estimating-runtime', kind: 'mcq', difficulty: 'hard',
     title: 'Recursion that slices',
     prompt: '```python\ndef total(a):\n    if not a: return 0\n    return a[0] + total(a[1:])\n```\nTime complexity for a list of length n?',
     options: ['O(n)', 'O(n log n)', 'O(n²)', 'O(2ⁿ)'],
@@ -612,7 +612,7 @@ def total_loop(a):            # extra space: [[1]]
     explain: 'a[1:] copies n − 1, then n − 2, … elements: O(n²) total (and O(n²) memory churn). Pass an index instead.',
   },
   {
-    id: 'cx-q-by-value', topic: T, page: 'hidden-costs', kind: 'mcq', difficulty: 'medium',
+    id: 'cx-q-by-value', topic: T, page: 'estimating-runtime', kind: 'mcq', difficulty: 'medium',
     title: 'Pass by value',
     prompt: 'In C++, `int f(vector<int> v, int i)` is called n times inside a loop with a vector of size n. The body of f is O(1). Total cost?',
     options: ['O(n)', 'O(n²) — each call copies the vector', 'O(1)', 'O(n log n)'],
@@ -620,7 +620,7 @@ def total_loop(a):            # extra space: [[1]]
     explain: 'Passing by value copies n elements per call. Use `const vector<int>&` to make each call O(1).',
   },
   {
-    id: 'cx-q-match-containers', topic: T, page: 'hidden-costs', kind: 'match', difficulty: 'medium',
+    id: 'cx-q-match-containers', topic: T, page: 'estimating-runtime', kind: 'match', difficulty: 'medium',
     title: 'Find a value',
     prompt: 'Match each container with the cost of **finding** a value in it.',
     left: ['Unsorted array', 'Sorted array', 'Balanced BST (`std::set`, `TreeSet`)', 'Hash set'],

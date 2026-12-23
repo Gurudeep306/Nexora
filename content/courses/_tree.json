@@ -608,7 +608,7 @@
        "id": "complexity",
        "title": "Complexity & Big-O",
        "href": "/courses/dsa/complexity",
-       "pages": 23
+       "pages": 11
       },
       {
        "id": "arrays",
@@ -703,7 +703,7 @@
        "id": "linked-lists",
        "title": "Linked lists",
        "href": "/courses/dsa/linked-lists",
-       "pages": 13
+       "pages": 14
       },
       {
        "id": "stacks",
@@ -773,12 +773,14 @@
       {
        "id": "graph-basics",
        "title": "Graphs, BFS & DFS",
-       "href": "/courses/dsa/graph-basics"
+       "href": "/courses/dsa/graph-basics",
+       "pages": 11
       },
       {
        "id": "topo",
        "title": "Topological sort",
-       "href": "/courses/dsa/topo"
+       "href": "/courses/dsa/topo",
+       "pages": 7
       },
       {
        "id": "shortest-paths",

@@ -212,7 +212,7 @@ lessons keep their old page id where the lesson still exists.
 |---|---|---|
 | 1 | Plan, format v2, syllabus | in progress |
 | 2 | Start here | planned |
-| 3 | Complexity | planned (old version live) |
+| 3 | Complexity | done: 11 lessons in format 2 (9 lessons, cheatsheet, chapter test), 4 new animations, 177 quiz questions, 46 judged problems with animations on 28 |
 | 4 | Arrays | planned (old version live) |
 | 5 | Strings | planned |
 | 6 | Math for DSA | planned (old version live) |
@@ -226,7 +226,7 @@ lessons keep their old page id where the lesson still exists.
 | 14 | Merge, quick and counting sort | planned |
 | 15 | Binary search | planned |
 | 16 | Intervals and sweep line | planned |
-| 17 | Linked lists | planned (old version live) |
+| 17 | Linked lists | done: 14 lessons (13 + chapter test), 36 animations, 130 quiz questions, 48 judged problems |
 | 18 | Stacks | done: 10 lessons (9 + chapter test), 25 animations, 71 quiz questions, 36 judged problems |
 | 19 | Queues and deques | done: 9 lessons (8 + chapter test), 24 animations, 74 quiz questions, 30 judged problems |
 | 20 | Design problems | done: 9 lessons (8 + chapter test), 23 animations, 71 quiz questions, 30 judged problems |
@@ -235,8 +235,8 @@ lessons keep their old page id where the lesson still exists.
 | 23 | Heaps | planned |
 | 24 | Tries | planned |
 | 25 | Range queries | planned |
-| 26 | Graphs, BFS and DFS | planned |
-| 27 | Topological sort | planned |
+| 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
+| 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
 | 28 | Shortest paths | planned |
 | 29 | Union-find and MST | planned |
 | 30 | Advanced graphs | planned |
