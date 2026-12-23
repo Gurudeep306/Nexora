@@ -1908,7 +1908,7 @@
         "number": 0.99,
         "matchesKey": true
       },
-      "shortcut": "$\\sum_{x=1}^{n} \\frac{1}{x(x+1)} = \\frac{n}{n+1}$, so the answer is $\\frac{99}{100}$.",
+      "shortcut": "$\\frac{1}{x(x+1)} = \\frac1x - \\frac1{x+1}$, so only the ends stay: $1 - \\frac1{100} = 0.99$.\n\n- **Works when:** the two factors below are neighbours.\n- **Fails when:** the gap is 2, as in $\\frac{1}{x(x+2)}$. Then a factor $\\frac12$ appears and two pieces stay at each end.",
       "verification": "For $n = 2$: $\\frac12 + \\frac16 = \\frac23 = \\frac{n}{n+1}$ ✓"
     },
     "cse-2015-1-cs-27": {

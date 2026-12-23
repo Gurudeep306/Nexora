@@ -3662,6 +3662,7 @@
         "number": 89,
         "matchesKey": true
       },
+      "shortcut": "The last number is 1 or 2, so $a_n = a_{n-1} + a_{n-2}$. Start with $a_1 = 1$ and $a_2 = 2$: $1, 2, 3, 5, 8, 13, 21, 34, 55, 89$. The answer is 89.\n\n- **Works when:** the order counts, as the question says for $(1,2)$ and $(2,1)$.\n- **Fails when:** you take the tenth Fibonacci number, 55. This row is one place ahead.",
       "pitfalls": [
         "Starting with P(2) = 1 (off-by-one Fibonacci index) and getting 55."
       ],

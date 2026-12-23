@@ -3417,6 +3417,7 @@
         "number": 271,
         "matchesKey": true
       },
+      "shortcut": "Write three rows and round every quotient down. Singles: $166 + 100 + 71 = 337$. Pairs 15, 21, 35: $33 + 23 + 14 = 70$. Triple 105: $4$. So $337 - 70 + 4 = 271$.\n\n- **Works when:** the divisors share no factor, so each overlap is a product.\n- **Fails when:** they share one, such as 4 and 6. Then the overlap is the lcm 12, not 24.",
       "pitfalls": [
         "Forgetting to add back the triple intersection ($105, 210, 315, 420$).",
         "Rounding $500/3$ up to 167."

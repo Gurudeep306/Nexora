@@ -3697,6 +3697,7 @@
         "number": 15,
         "matchesKey": true
       },
+      "shortcut": "The row of $\\frac{1}{(1-z)^3}$ is $1, 3, 6, 10, \\dots$ The top $1 + z$ adds the same row, one place on: $1, 4, 9, 16$. So $a_3 - a_0 = 16 - 1 = 15$. The sequence is $(n+1)^2$.\n\n- **Works when:** the bottom is a power of $1 - z$.\n- **Fails when:** you forget to move the second row: $10 + 10$ would give 20.",
       "pitfalls": [
         "Using $\\binom{n+3}{3}$ (that is for $(1-z)^{-4}$)."
       ],

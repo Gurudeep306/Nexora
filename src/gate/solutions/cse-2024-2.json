@@ -1428,7 +1428,7 @@
           "reason": "Would need a repeated root 3 and a non-zero coefficient — neither holds."
         }
       ],
-      "shortcut": "Notice $T(0)=1=2^0$ and $T(1)=2=2^1$, and $2^n$ satisfies the recurrence ($5\\cdot 2^{n-1} - 6 \\cdot 2^{n-2} = 2^n$); by uniqueness $T(n) = 2^n$.",
+      "shortcut": "The roots of $r^2 - 5r + 6$ are 2 and 3. The first values $1, 2$ are exactly $2^0, 2^1$, so the whole sequence is $2^n$: option A.\n\n- **Works when:** the first values follow one root alone.\n- **Fails when:** you take the largest root without looking. With $T(1) = 3$ it would be $3^n$, and with nearly all other values $\\Theta(3^n)$.",
       "pitfalls": [
         "Answering $\\Theta(3^n)$ from the largest characteristic root without checking its coefficient.",
         "Confusing distinct roots with a repeated root (which adds a factor $n$)."

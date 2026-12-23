@@ -3204,6 +3204,7 @@
         "value": "Each L-border adds $2k+1$ dots to a $k\\times k$ square to give $(k+1)^2$; the borders for $k=0..n-1$ tile the $n\\times n$ square, so $\\sum_{i=0}^{n-1}(2i+1)=n^2$.",
         "matchesKey": true
       },
+      "shortcut": "Take an $i \\times i$ square of dots. The border that makes it $(i+1) \\times (i+1)$ has $i + i + 1 = 2i + 1$ dots. The borders for $i = 0, \\dots, n - 1$ fill the $n \\times n$ square, so the sum is $n^2$.\n\n- **Works when:** you count the border for a general $i$. That is the proof.\n- **Fails when:** you only count the dots of the printed picture. One example does not prove it for every $n$.",
       "verification": "$n=4$: $1+3+5+7=16=4^2$."
     },
     "cse-1994-b-37-d": {
@@ -3230,6 +3231,7 @@
         "value": "$\\sum_{i=0}^{n-1}(2i+1)=2\\sum_{i=0}^{n-1} i + n = n^2 \\Rightarrow \\sum_{i=1}^{n-1} i = \\frac{n(n-1)}{2}$; adding $n$ gives $\\sum_{i=1}^{n} i=\\frac{n(n+1)}{2}$.",
         "matchesKey": true
       },
+      "shortcut": "Split the known sum: $\\sum_{i=0}^{n-1}(2i+1) = 2S + n = n^2$, so $S = \\frac{n(n-1)}{2}$. $S$ stops at $n - 1$, so add $n$: $\\frac{n(n+1)}{2}$.\n\n- **Works when:** the limits are watched: $n$ terms from $0$ to $n - 1$.\n- **Fails when:** you read $S$ as the sum up to $n$. That gives $\\frac{n(n-1)}{2}$, which is $n$ too small.",
       "verification": "$n=5$: $1+2+3+4+5=15=\\frac{5\\cdot6}{2}$."
     },
     "cse-1994-b-38": {

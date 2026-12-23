@@ -2228,6 +2228,7 @@
           "reason": "Correct: union $=22+6=28$."
         }
       ],
+      "shortcut": "Everyone speaks something, so solve for the middle: $28 = 55 - 33 + T$. So $T = 6$, option D.\n\n- **Works when:** every person in the room is in at least one group.\n- **Fails when:** someone may speak none of the languages. With $z$ such people the middle is $6 - z$.",
       "verification": "Only-E $=18-9-13+6=2$, only-H $=15-9-11+6=1$, only-K $=22-11-13+6=4$, E∩H only 3, H∩K only 5, K∩E only 7, all 6: $2+1+4+3+5+7+6=28$ ✓."
     },
     "cse-1998-a-40": {
@@ -3587,6 +3588,7 @@
         "value": "$x_n = 2^{n-1} + 1$",
         "matchesKey": true
       },
+      "shortcut": "The value that stands still: $p = 2p - 1$, so $p = 1$. Then $x_n - 1$ only doubles: $x_n - 1 = 2^{n-1}(2 - 1)$. So $x_n = 2^{n-1} + 1$. Check: $2, 3, 5$.\n\n- **Works when:** the factor is not 1 and the added number is fixed.\n- **Fails when:** you count the doublings from $n = 0$. The first value is $x_1$, so there are only $n - 1$ of them.",
       "pitfalls": [
         "Writing $2^n + 1$ — that gives $x_1 = 3$, not 2."
       ],

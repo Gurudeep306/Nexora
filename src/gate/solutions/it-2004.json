@@ -101,6 +101,7 @@
           "reason": "35 would need 165 students in the union; inclusion–exclusion gives 175."
         }
       ],
+      "shortcut": "Groups minus pairs plus all three: $275 - 115 + 15 = 175$ take at least one course. $200 - 175 = 25$, so the answer is C.\n\n- **Works when:** each pair also counts the students of all three courses, as it does here.\n- **Fails when:** the question says “only these two”. Then the numbers add up without any correction.",
       "pitfalls": [
         "The triple intersection is added back, not subtracted."
       ],
@@ -1918,6 +1919,7 @@
           "reason": "Algebraically equal to B: $(n+1)H_{n+1}-(n+1)=(n+1)H_n-n$; at $n=1$: $2\\cdot1.5-2=1$ ✓."
         }
       ],
+      "shortcut": "Test $n = 1$: the sum is $H_1 = 1$. A gives $-\\frac12$ and is out. B and C are printed with the same text, and D equals them because $(n+1)H_{n+1} = (n+1)H_n + 1$. The key names B.\n\n- **Works when:** the test only has to cross out wrong options.\n- **Fails when:** it has to choose between options that are equal for every $n$, as B, C and D are here.",
       "pitfalls": [
         "Not noticing that D simplifies to the same expression as B."
       ],
@@ -1968,7 +1970,7 @@
           "reason": "3125 = $5^5$ ignores both the restriction and \"exactly one ball per cell\"."
         }
       ],
-      "shortcut": "$D_n=(n-1)(D_{n-1}+D_{n-2})$: $D_1=0, D_2=1, D_3=2, D_4=9, D_5=4(9+2)=44$.",
+      "shortcut": "This is the derangement number $D(5)$. Read it from the row $1, 0, 1, 2, 9, 44$, or build it: $4 \\cdot (9 + 2) = 44$, option A.\n\n- **Works when:** every ball has exactly one closed cell and every cell takes one ball.\n- **Fails when:** only some balls have a closed cell. With three such balls out of five it is 64.",
       "pitfalls": [
         "Subtracting only single fixed points instead of using full inclusion–exclusion."
       ],

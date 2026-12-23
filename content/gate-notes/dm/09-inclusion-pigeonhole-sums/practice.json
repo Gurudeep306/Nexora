@@ -1,0 +1,595 @@
+[
+ {
+  "id": "nx-dm-09-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A club has 80 members. 36 play chess, 45 play tennis and 30 swim. 14 do chess and tennis, 12 tennis and swimming, 10 chess and swimming. 3 members do none of the three. How many do all three?",
+  "answer": 2,
+  "solution": [
+   "At least one: $80 - 3 = 77$.",
+   "$77 = (36 + 45 + 30) - (14 + 12 + 10) + T = 75 + T$.",
+   "So $T = 2$."
+  ],
+  "concept": "Write the formula as an equation and solve it for the number that is missing.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This sets the union equal to 80 and forgets the 3 members who do nothing."
+   }
+  ],
+  "blocks": [
+   "ex-solve-all",
+   "ex-groups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$|A| = 20$, $|B| = 15$, $|C| = 12$, $|A \\cap B| = 6$, $|A \\cap C| = 5$, $|B \\cap C| = 4$ and $|A \\cap B \\cap C| = 2$. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Exactly 9 elements are in exactly two of the sets."
+   },
+   {
+    "l": "B",
+    "t": "Exactly 11 elements are in at least two of the sets."
+   },
+   {
+    "l": "C",
+    "t": "Exactly 11 elements are only in A."
+   },
+   {
+    "l": "D",
+    "t": "Exactly 25 elements are in exactly one of the sets."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Exactly two: $15 - 3 \\cdot 2 = 9$. At least two: $9 + 2 = 11$.",
+   "Only A: $20 - 4 - 3 - 2 = 11$.",
+   "Only B is 7 and only C is 5, so exactly one is $11 + 7 + 5 = 23$, not 25."
+  ],
+  "concept": "Fill the picture from the middle outwards. Then read every question from the regions.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The sizes give $47 - 2 \\cdot 15 + 3 \\cdot 2 = 23$. For 25, one correction was forgotten."
+   }
+  ],
+  "blocks": [
+   "trick-middle-out",
+   "trick-exactly"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many integers from 1 to 600 are divisible by none of 2, 3 and 7?",
+  "answer": 171,
+  "solution": [
+   "Single: $300 + 200 + 85 = 585$.",
+   "Pairs with lcm 6, 14, 21: $100 + 42 + 28 = 170$. All three, lcm 42: 14.",
+   "At least one: $585 - 170 + 14 = 429$, so none: $600 - 429 = 171$."
+  ],
+  "concept": "None = everything − (singles − pairs + triple), each quotient rounded down.",
+  "common_wrong": [
+   {
+    "answer": 429,
+    "why": "This is the number divisible by at least one of them."
+   },
+   {
+    "answer": 157,
+    "why": "The triple overlap 14 was not given back."
+   }
+  ],
+  "blocks": [
+   "ex-none",
+   "trick-full-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Look at the integers from 1 to 1000. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "167 of them are divisible by 9 or by 12."
+   },
+   {
+    "l": "B",
+    "t": "167 of them are divisible by 4 but not by 6."
+   },
+   {
+    "l": "C",
+    "t": "333 of them are divisible by 3 or by 9."
+   },
+   {
+    "l": "D",
+    "t": "198 of them are divisible by 8 or by 12."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "9 and 12 have the lcm 36: $111 + 83 - 27 = 167$.",
+   "By 4 but not by 6: $250 - \\lfloor 1000/12 \\rfloor = 250 - 83 = 167$.",
+   "Every multiple of 9 is a multiple of 3, so C is just $\\lfloor 1000/3 \\rfloor = 333$.",
+   "8 and 12 have the lcm 24: $125 + 83 - 41 = 167$, not 198."
+  ],
+  "concept": "The overlap is the multiples of the lcm. If one divisor divides the other, one group lies inside the other.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "198 comes from the product $8 \\cdot 12 = 96$ in place of the lcm 24."
+   }
+  ],
+  "blocks": [
+   "trap-product-lcm",
+   "ex-lcm"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many integers m with $1 \\le m \\le 2100$ have gcd(m, 2100) = 1?",
+  "answer": 480,
+  "solution": [
+   "$2100 = 2^2 \\cdot 3 \\cdot 5^2 \\cdot 7$.",
+   "$2100 \\cdot \\frac12 \\cdot \\frac23 \\cdot \\frac45 \\cdot \\frac67 = 480$."
+  ],
+  "concept": "Each different prime takes its share once, whatever its power.",
+  "common_wrong": [
+   {
+    "answer": 48,
+    "why": "This multiplies p − 1 over the four primes and drops the factors 2 and 5 that the squares keep."
+   }
+  ],
+  "blocks": [
+   "ex-phi",
+   "trick-phi-power"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-01-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Seven different tasks are given to two different servers so that no server stays idle. In how many ways?",
+  "answer": 126,
+  "solution": [
+   "All ways: $2^7 = 128$.",
+   "Two of them give every task to one server.",
+   "$128 - 2 = 126$."
+  ],
+  "concept": "Onto a set of two: all functions but the two constant ones.",
+  "common_wrong": [
+   {
+    "answer": 63,
+    "why": "The servers are different, so nothing is divided by 2."
+   }
+  ],
+  "blocks": [
+   "trick-onto-two"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-01-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five parcels go to five houses at random, one to each. In how many ways does at least one parcel reach the right house?",
+  "answer": 76,
+  "solution": [
+   "“At least one right” is everything except “none right”.",
+   "$5! - D(5) = 120 - 44 = 76$."
+  ],
+  "concept": "At least one right = n! − D(n).",
+  "common_wrong": [
+   {
+    "answer": 44,
+    "why": "That is the number of ways in which every parcel is wrong."
+   },
+   {
+    "answer": 45,
+    "why": "$5 \\cdot D(4)$ counts exactly one right, not at least one."
+   }
+  ],
+  "blocks": [
+   "trap-one-right",
+   "ex-fixed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In how many arrangements of the letters of BANANA does no place hold the letter it held before?",
+  "answer": 3,
+  "solution": [
+   "The A's stood on places 2, 4 and 6, so they must go to places 1, 3 and 5.",
+   "B, N, N go to places 2, 4, 6. None of them stood there before, so every order is allowed.",
+   "That is $3!/2! = 3$."
+  ],
+  "concept": "Place the letter that repeats most first. Equal letters give one choice, not several.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The two N's cannot be told apart, so swapping them gives nothing new."
+   }
+  ],
+  "blocks": [
+   "trick-equal-first",
+   "ex-word"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A bag holds sweets of five flavours: 10, 10, 10, 2 and 1 of them. How many must be taken to be sure of four of one flavour?",
+  "answer": 13,
+  "solution": [
+   "The first three flavours give 3 bad sweets each, the others all they have.",
+   "$3 + 3 + 3 + 2 + 1 = 12$ sweets can still fail.",
+   "So 13 are needed."
+  ],
+  "concept": "A kind that is too small gives only what it has.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "$5 \\cdot 3 + 1$ needs three sweets of every flavour, and two flavours have fewer."
+   }
+  ],
+  "blocks": [
+   "ex-short-stock",
+   "trick-worst-plus-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A drawer holds 12 red, 7 blue and 5 white cards. How many must be drawn to be sure of three **red** cards?",
+  "options": [
+   {
+    "l": "A",
+    "t": "7"
+   },
+   {
+    "l": "B",
+    "t": "9"
+   },
+   {
+    "l": "C",
+    "t": "15"
+   },
+   {
+    "l": "D",
+    "t": "13"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The worst case draws all blue and all white cards and then two red ones.",
+   "$7 + 5 + 2 = 14$ can fail, so 15 are needed."
+  ],
+  "concept": "For one named kind, all other kinds come first.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$3 \\cdot 2 + 1 = 7$ gives three of some colour, not of red."
+   },
+   {
+    "answer": "D",
+    "why": "13 cards may hold only one red card."
+   }
+  ],
+  "blocks": [
+   "ex-one-kind"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many ordered pairs (a, b) of integers must be chosen to be sure that two of them agree in a mod 4 and in b mod 6?",
+  "answer": 25,
+  "solution": [
+   "A box is a pair of remainders: $4 \\cdot 6 = 24$ boxes.",
+   "One more pair than boxes: 25."
+  ],
+  "concept": "Two conditions at once: multiply the numbers of remainders.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "The remainders are not added. A box needs both."
+   },
+   {
+    "answer": 24,
+    "why": "24 pairs can still all differ."
+   }
+  ],
+  "blocks": [
+   "ex-midpoint"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Eight integers stand in a row. Which statement is **always** true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Some neighbours in the row (one or more) add up to a multiple of 8."
+   },
+   {
+    "l": "B",
+    "t": "Two of the numbers leave the same remainder by 8."
+   },
+   {
+    "l": "C",
+    "t": "One of the numbers is a multiple of 8."
+   },
+   {
+    "l": "D",
+    "t": "The sum of all eight is a multiple of 8."
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The sums of the first 0, 1, …, 8 numbers are 9 sums, and there are 8 remainders by 8.",
+   "Two sums share a remainder. The numbers between them add up to a multiple of 8.",
+   "1, 2, …, 7, 9 has no multiple of 8 and the sum 37. The row 0, 1, …, 7 has no two numbers with equal remainders."
+  ],
+  "concept": "n numbers give n + 1 sums from the start, and there are only n remainders.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "With 8 boxes, 8 numbers can all be different. Nine numbers would be needed."
+   }
+  ],
+  "blocks": [
+   "trap-too-many-boxes",
+   "ex-difference"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Different numbers are picked from 1 to 20. For which goals are 11 numbers **always enough**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Two of them add up to 21."
+   },
+   {
+    "l": "B",
+    "t": "Two of them are neighbours."
+   },
+   {
+    "l": "C",
+    "t": "One of them divides another."
+   },
+   {
+    "l": "D",
+    "t": "Two of them add up to 20."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: the boxes {1, 20}, {2, 19}, …, {10, 11} are 10 boxes.",
+   "B: the boxes {1, 2}, {3, 4}, …, {19, 20} are 10 boxes. C: the odd parts 1, 3, …, 19 are 10 boxes.",
+   "D: {1, 19}, …, {9, 11} are 9 boxes, and 10 and 20 have no partner. That makes 11 boxes, so 12 numbers are needed."
+  ],
+  "concept": "Count the boxes, also the ones with a single thing in them.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "1 to 10 and 20 are eleven numbers, and no two different ones add up to 20."
+   }
+  ],
+  "blocks": [
+   "trick-name-boxes",
+   "trick-breaker"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest k such that among any k different numbers from 1 to 20 there are two that differ by exactly 4?",
+  "answer": 13,
+  "solution": [
+   "Numbers n and n + 4 are partners: {1, 5}, {2, 6}, {3, 7}, {4, 8}, then {9, 13}, …, {12, 16}.",
+   "17, 18, 19, 20 are left alone. That makes $4 + 4 + 4 = 12$ boxes.",
+   "1 to 4, 9 to 12 and 17 to 20 are 12 numbers without such a pair. So k = 13."
+  ],
+  "concept": "Pair up what can be paired, give the rest boxes of their own, and check with a set that fails.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "Ten boxes would need 20 numbers in pairs, but four numbers stay without a partner."
+   }
+  ],
+  "blocks": [
+   "trick-breaker",
+   "trap-too-many-boxes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the sum of all integers from 1 to 100 that are **not** divisible by 3?",
+  "answer": 3367,
+  "solution": [
+   "All: $100 \\cdot 101/2 = 5050$.",
+   "Multiples of 3: $3 \\cdot (1 + \\dots + 33) = 3 \\cdot 561 = 1683$.",
+   "$5050 - 1683 = 3367$."
+  ],
+  "concept": "Subtract the sum you do not want. Multiples of 3 are 3 times a sum from 1.",
+  "common_wrong": [
+   {
+    "answer": 4489,
+    "why": "561 was subtracted without its factor 3."
+   }
+  ],
+  "blocks": [
+   "trick-average",
+   "ex-multiples"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is $11^3 + 12^3 + \\dots + 20^3$?",
+  "answer": 41075,
+  "solution": [
+   "Up to 20: $(20 \\cdot 21/2)^2 = 210^2 = 44100$.",
+   "Up to 10: $55^2 = 3025$.",
+   "$44100 - 3025 = 41075$."
+  ],
+  "concept": "The cubes from 1 to n add up to the square of 1 + … + n. For a later start, subtract the first part.",
+  "common_wrong": [
+   {
+    "answer": 24025,
+    "why": "$(210 - 55)^2$ is wrong: subtract the squares, do not square the difference."
+   }
+  ],
+  "blocks": [
+   "ex-cubes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is $\\frac{1}{1 \\cdot 4} + \\frac{1}{4 \\cdot 7} + \\frac{1}{7 \\cdot 10} + \\dots + \\frac{1}{97 \\cdot 100}$?",
+  "answer": 0.33,
+  "solution": [
+   "$\\frac{1}{k(k+3)} = \\frac13\\left(\\frac1k - \\frac1{k+3}\\right)$, and each term starts where the one before ends.",
+   "The sum is $\\frac13\\left(1 - \\frac1{100}\\right) = 0.33$."
+  ],
+  "concept": "A gap of d brings the factor 1/d. Here the terms also go on in steps of 3, so one piece stays at each end.",
+  "common_wrong": [
+   {
+    "answer": 0.99,
+    "why": "The factor 1/3 was forgotten."
+   }
+  ],
+  "blocks": [
+   "trick-gap-d",
+   "ex-telescope"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is $\\left(1 - \\frac14\\right)\\left(1 - \\frac19\\right)\\left(1 - \\frac1{16}\\right)\\cdots\\left(1 - \\frac1{100}\\right)$?",
+  "answer": 0.55,
+  "solution": [
+   "$1 - \\frac1{k^2} = \\frac{k-1}{k} \\cdot \\frac{k+1}{k}$.",
+   "The first factors from 2 to 10 give $\\frac1{10}$, the second ones $\\frac{11}{2}$.",
+   "$\\frac{11}{20} = 0.55$."
+  ],
+  "concept": "Split into two products. Each one telescopes by itself.",
+  "common_wrong": [
+   {
+    "answer": 0.1,
+    "why": "Only the factors (k − 1)/k were multiplied."
+   }
+  ],
+  "blocks": [
+   "ex-tele-product"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Let $S_j = 1^2 + 2^2 + \\dots + j^2$. What is $S_1 + S_2 + \\dots + S_{10}$?",
+  "answer": 1210,
+  "solution": [
+   "$k^2$ stands in $S_k, \\dots, S_{10}$, so it counts $11 - k$ times.",
+   "$\\sum k^2(11 - k) = 11 \\cdot 385 - 3025$.",
+   "$4235 - 3025 = 1210$."
+  ],
+  "concept": "Add by columns: term k counts n + 1 − k times.",
+  "common_wrong": [
+   {
+    "answer": 4235,
+    "why": "The part with the cubes was not subtracted."
+   }
+  ],
+  "blocks": [
+   "trick-swap",
+   "ex-second"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-09-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How often does the innermost line run for n = 8?\n\n```\nfor i = 1 to n\n  for j = 1 to i\n    for k = 1 to j\n      count = count + 1\n```\n",
+  "answer": 120,
+  "solution": [
+   "For one i, the two inner loops run $1 + 2 + \\dots + i$ times.",
+   "A sum of these sums is $\\binom{n+2}{3}$.",
+   "$\\binom{10}{3} = 120$."
+  ],
+  "concept": "Three loops, each up to the one outside it: n(n + 1)(n + 2)/6 runs.",
+  "common_wrong": [
+   {
+    "answer": 512,
+    "why": "$8^3$ would need every loop to run to n."
+   },
+   {
+    "answer": 84,
+    "why": "$\\binom{9}{3}$ is one step too small: the ends i, j and k may be equal."
+   }
+  ],
+  "blocks": [
+   "ex-second",
+   "ex-loop"
+  ],
+  "source": "nexora"
+ }
+]

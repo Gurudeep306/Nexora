@@ -1,0 +1,684 @@
+[
+ {
+  "id": "nx-dm-10-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many bit strings of length 7 have no three equal bits in a row (neither 000 nor 111)?",
+  "answer": 42,
+  "solution": [
+   "Look at the last block of equal bits: it has length 1 or 2. Cut it off.",
+   "$a_n = a_{n-1} + a_{n-2}$ with $a_1 = 2$, $a_2 = 4$.",
+   "2, 4, 6, 10, 16, 26, 42."
+  ],
+  "concept": "The last block decides. Then only the first values differ from the usual row.",
+  "common_wrong": [
+   {
+    "answer": 81,
+    "why": "This is the count without 111 only. Here 000 is forbidden too."
+   }
+  ],
+  "blocks": [
+   "ex-three-ones",
+   "ex-eight-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Let $a_n$ be the number of bit strings of length n that do **not** contain 10. Which recurrence holds?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$a_n = a_{n-1} + a_{n-2}$"
+   },
+   {
+    "l": "B",
+    "t": "$a_n = a_{n-1} + 1$"
+   },
+   {
+    "l": "C",
+    "t": "$a_n = 2a_{n-1} - 1$"
+   },
+   {
+    "l": "D",
+    "t": "$a_n = a_{n-1} + 2$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Such a string is some 0s followed by some 1s.",
+   "Ends in 1: any good string before it. Ends in 0: only 00…0, one string.",
+   "$a_n = a_{n-1} + 1$: 2, 3, 4, 5."
+  ],
+  "concept": "Sort by the last letter, and check with a short list.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "It gives 3 from 2, which fits, but then 5 in place of 4."
+   },
+   {
+    "answer": "A",
+    "why": "That is the rule for no two 1s together."
+   }
+  ],
+  "blocks": [
+   "trick-try-length",
+   "ex-matched"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine takes coins of 1, 2 and 5 rupees, one after the other. In how many orders can 8 rupees be put in?",
+  "answer": 44,
+  "solution": [
+   "The last coin is 1, 2 or 5: $a_n = a_{n-1} + a_{n-2} + a_{n-5}$, with $a_0 = 1$.",
+   "1, 1, 2, 3, 5, 9, 15, 26, 44."
+  ],
+  "concept": "The order counts, so take the last coin away.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "These are the ways without order, such as 5 + 2 + 1 counted once."
+   },
+   {
+    "answer": 34,
+    "why": "The 5-rupee coin was forgotten."
+   }
+  ],
+  "blocks": [
+   "ex-tiles-three",
+   "trick-empty-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What does f(5) return?\n\n```\nf(n):\n  if n = 0: return 1\n  r = 0\n  for i = 1 to n:\n    r = r + f(n - 1)\n  return r + 1\n```\n",
+  "answer": 326,
+  "solution": [
+   "In one run all calls give the same x, so r becomes n · x.",
+   "$f(n) = n \\cdot f(n-1) + 1$.",
+   "1, 2, 5, 16, 65, 326."
+  ],
+  "concept": "Replace the call by a letter, work out one run, then fill a table.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "That is 5!, without the + 1 of each run."
+   }
+  ],
+  "blocks": [
+   "trick-one-pass",
+   "trick-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many calls does t(5) make in all, itself included?\n\n```\nt(n):\n  if n <= 1: return\n  t(n - 1)\n  t(n - 1)\n  t(n - 2)\n```\n",
+  "answer": 61,
+  "solution": [
+   "$C(n) = 2C(n-1) + C(n-2) + 1$, $C(0) = C(1) = 1$.",
+   "1, 1, 4, 10, 25, 61."
+  ],
+  "concept": "Every run is one call plus the calls it starts.",
+  "common_wrong": [
+   {
+    "answer": 41,
+    "why": "The + 1 for the call itself is missing."
+   }
+  ],
+  "blocks": [
+   "ex-calls",
+   "trap-value-work"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A step proves P(n) from P(n − 3) for every n > 3. P(1) and P(2) have been checked. Which claims are proved?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P(8)"
+   },
+   {
+    "l": "B",
+    "t": "P(9)"
+   },
+   {
+    "l": "C",
+    "t": "P(10)"
+   },
+   {
+    "l": "D",
+    "t": "P(30)"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "From 1: 4, 7, 10, … From 2: 5, 8, 11, …",
+   "3, 6, 9, …, 30 can only come from P(3), and that was not checked."
+  ],
+  "concept": "A step that looks back three places needs three base cases.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "9 comes from 6, 6 from 3, and nothing gives 3."
+   },
+   {
+    "answer": "D",
+    "why": "30 is a multiple of 3, so its chain ends at 3 too."
+   }
+  ],
+  "blocks": [
+   "ex-reach",
+   "trap-base"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$a_0 = 5$ and $a_n = a_{n-1} + 2n$ for $n \\ge 1$. What is $a_{20}$?",
+  "answer": 425,
+  "solution": [
+   "Unroll: $a_{20} = 5 + 2(1 + 2 + \\dots + 20)$.",
+   "$5 + 420 = 425$."
+  ],
+  "concept": "Nothing is multiplied, so the answer is the first value plus a sum.",
+  "common_wrong": [
+   {
+    "answer": 420,
+    "why": "The first value 5 was forgotten."
+   },
+   {
+    "answer": 385,
+    "why": "The sum must run to 20, not to 19."
+   }
+  ],
+  "blocks": [
+   "ex-unroll"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which is the solution of $a_n = 4a_{n-1} - 3$ with $a_0 = 2$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$3 \\cdot 4^n - 1$"
+   },
+   {
+    "l": "B",
+    "t": "$3n + 2$"
+   },
+   {
+    "l": "C",
+    "t": "$2 \\cdot 4^n - 3$"
+   },
+   {
+    "l": "D",
+    "t": "$4^n + 1$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The value that stands still: p = 4p − 3, so p = 1.",
+   "$a_n - 1 = 4^n (2 - 1)$, so $a_n = 4^n + 1$.",
+   "Check: 2, 5, 17."
+  ],
+  "concept": "Subtract the value that stands still. Then only a factor is left.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It gives 2 at n = 0, but 11 at n = 1."
+   },
+   {
+    "answer": "B",
+    "why": "It gives 2 and 5, but 8 in place of 17."
+   },
+   {
+    "answer": "C",
+    "why": "It gives 5 at n = 1, but −1 at n = 0."
+   }
+  ],
+  "blocks": [
+   "trick-fixed-point",
+   "trick-option-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$a_n = 4a_{n-1} - 4a_{n-2}$ with $a_0 = 1$ and $a_1 = 6$. What is $a_5$?",
+  "answer": 352,
+  "solution": [
+   "$r^2 - 4r + 4 = (r - 2)^2$: the double root 2.",
+   "$(A + Bn) 2^n$ with A = 1 and 2(1 + B) = 6, so B = 2.",
+   "$a_5 = 11 \\cdot 32 = 352$."
+  ],
+  "concept": "A double root brings the extra solution n · rⁿ.",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "$2^5$ alone does not fit $a_1 = 6$."
+   }
+  ],
+  "blocks": [
+   "ex-roots-double"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$a_n = a_{n-1} + 2a_{n-2}$. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With $a_0 = 1$, $a_1 = 2$ it is $a_n = 2^n$."
+   },
+   {
+    "l": "B",
+    "t": "With $a_0 = 2$, $a_1 = 1$ it is $a_n = 2^n + (-1)^n$."
+   },
+   {
+    "l": "C",
+    "t": "With $a_0 = 1$, $a_1 = -1$ it is $\\Theta(2^n)$."
+   },
+   {
+    "l": "D",
+    "t": "With $a_0 = 0$, $a_1 = 3$ it is $a_n = 2^n - (-1)^n$."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The roots of $r^2 = r + 2$ are 2 and −1.",
+   "A: 1, 2, 4. B: $2^0 + 1 = 2$ and $2 - 1 = 1$. D: $1 - 1 = 0$ and $2 + 1 = 3$. All fit both first values.",
+   "C: 1, −1 is exactly $(-1)^n$, so the values stay 1 and −1."
+  ],
+  "concept": "Two first values decide everything. If they follow one root alone, the other root is gone.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The weight of $2^n$ is 0 for these first values."
+   }
+  ],
+  "blocks": [
+   "ex-weight-zero",
+   "trick-largest-root"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$T(1) = 1$ and $T(n) = 3T(\\lfloor n/2 \\rfloor) + 1$ for $n > 1$. What is $T(100)$?",
+  "answer": 1093,
+  "solution": [
+   "100 has 7 binary digits, so the rule is used 6 times.",
+   "1, 4, 13, 40, 121, 364, 1093."
+  ],
+  "concept": "Halving with rounding down only counts the binary digits.",
+  "common_wrong": [
+   {
+    "answer": 364,
+    "why": "One step too few: 100 → 50 → 25 → 12 → 6 → 3 → 1 are six halvings."
+   }
+  ],
+  "blocks": [
+   "ex-bits",
+   "trick-read-digits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$f(1) = 1$, $f(2n) = f(n)$ and $f(2n+1) = f(n) + 1$. Which statements hold for **every** $k \\ge 1$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$f(2^k) = 1$"
+   },
+   {
+    "l": "B",
+    "t": "$f(2^k - 1) = k$"
+   },
+   {
+    "l": "C",
+    "t": "$f(2^k + 1) = 2$"
+   },
+   {
+    "l": "D",
+    "t": "$f(3 \\cdot 2^k) = k + 2$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "f(n) is the number of 1s in the binary form of n.",
+   "$2^k$ is 1 and zeros, $2^k - 1$ is k ones, $2^k + 1$ has a 1 at each end.",
+   "$3 \\cdot 2^k$ is 11 and k zeros, so the value is always 2."
+  ],
+  "concept": "Find out what f counts. Then read each number in binary.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It fits only if the zeros count as well. A 0 adds nothing."
+   }
+  ],
+  "blocks": [
+   "ex-digits-ones",
+   "trick-test-shapes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$a_n = 3a_{n-1} - 2a_{n-2} + 2^n$. Which shape works as the guess for one solution?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$C \\cdot 2^n$"
+   },
+   {
+    "l": "B",
+    "t": "$C \\cdot n^2 \\cdot 2^n$"
+   },
+   {
+    "l": "C",
+    "t": "$C \\cdot n \\cdot 2^n$"
+   },
+   {
+    "l": "D",
+    "t": "$Cn + D$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$r^2 - 3r + 2 = (r - 1)(r - 2)$: the roots are 1 and 2.",
+   "2 is a root once, so multiply the guess by n once."
+  ],
+  "concept": "Compare the extra term with the roots before you guess.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$2^n$ solves the rule without the extra term, so it gives 0 and never $2^n$."
+   },
+   {
+    "answer": "B",
+    "why": "n² is needed only when 2 is a double root."
+   }
+  ],
+  "blocks": [
+   "trick-clash"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$a_0 = 0$ and $a_n = 2a_{n-1} + n$. What is $a_{10}$?",
+  "answer": 2036,
+  "solution": [
+   "Guess An + B: A = 2A + 1 gives A = −1, and B = −2A + 2B gives B = −2.",
+   "$a_n = W \\cdot 2^n - n - 2$ and $a_0 = 0$ give W = 2.",
+   "$2^{11} - 12 = 2036$."
+  ],
+  "concept": "A line on the right side needs a line as guess. Fit the first value at the end.",
+  "common_wrong": [
+   {
+    "answer": 1012,
+    "why": "W = 1 gives $a_0 = -1$, not 0."
+   }
+  ],
+  "blocks": [
+   "ex-forced-linear"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is the generating function of −1, 2, 5, 8, …, that is $a_n = 3n - 1$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\frac{4x-1}{(1-x)^2}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\frac{3x-1}{(1-x)^2}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\frac{3-x}{(1-x)^2}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\frac{2x-1}{(1-x)^2}$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$\\frac{3x}{(1-x)^2} - \\frac{1}{1-x} = \\frac{3x - (1 - x)}{(1-x)^2}$.",
+   "$= \\frac{4x - 1}{(1-x)^2}$. Check: x = 0 gives −1, and $(-1 + 4x)(1 + 2x + \\dots)$ has $4 - 2 = 2$ at x."
+  ],
+  "concept": "Split into 3n and −1, use the known series, and test two coefficients.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It gives −1 and then 1: the 1 − x of the second fraction was not multiplied out."
+   },
+   {
+    "answer": "C",
+    "why": "This starts with 3."
+   }
+  ],
+  "blocks": [
+   "ex-pieces",
+   "trick-first-terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which rows belong to their closed forms?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\frac{1}{1+2x}$: 1, −2, 4, −8, …"
+   },
+   {
+    "l": "B",
+    "t": "$\\frac{x^2}{1-x}$: 0, 0, 1, 1, 1, …"
+   },
+   {
+    "l": "C",
+    "t": "$\\frac{1}{1-x^2}$: 0, 1, 0, 1, 0, …"
+   },
+   {
+    "l": "D",
+    "t": "$\\frac{1}{(1-x)^3}$: 1, 3, 6, 10, …"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: c = −2, so the powers of −2.",
+   "B: the row 1, 1, 1, … moved two places on. D: stars and bars with 3 boxes, $\\binom{n+2}{2}$.",
+   "C: $\\frac{1}{1-x^2}$ starts with 1 at x = 0. The row 0, 1, 0, 1, … needs an x on top."
+  ],
+  "concept": "Put x = 0 in first. It gives the first number of the row.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "At x = 0 the closed form is 1, but the row starts with 0."
+   }
+  ],
+  "blocks": [
+   "trick-space-out",
+   "ex-moves"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the coefficient of $x^9$ in $(x + x^2 + x^3 + \\dots)^4$?",
+  "answer": 56,
+  "solution": [
+   "Pull out $x^4$. Then look for $x^5$ in $\\frac{1}{(1-x)^4}$.",
+   "$\\binom{5+3}{3} = 56$."
+  ],
+  "concept": "Take the least power out of every factor first.",
+  "common_wrong": [
+   {
+    "answer": 220,
+    "why": "$\\binom{12}{3}$ looks for $x^9$ after $x^4$ was already taken out."
+   }
+  ],
+  "blocks": [
+   "ex-coefficient"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In how many ways can 8 equal balls go into three different boxes that hold at most 4 balls each?",
+  "answer": 15,
+  "solution": [
+   "This is the coefficient of $x^8$ in $(1 + x + x^2 + x^3 + x^4)^3$.",
+   "The powers run from 0 to 12 and read the same both ways, so x⁸ has the coefficient of x⁴.",
+   "For x⁴ no box can be too full: $\\binom{4+2}{2} = 15$."
+  ],
+  "concept": "Count the free places instead: 12 − 8 = 4 places stay empty.",
+  "common_wrong": [
+   {
+    "answer": 45,
+    "why": "$\\binom{10}{2}$ ignores the limit of 4 balls."
+   }
+  ],
+  "blocks": [
+   "trick-mirror",
+   "ex-cut-off"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$a_0 = 1$, $a_1 = 3$ and $a_n = a_{n-1} + 2a_{n-2}$. What is the generating function of the sequence?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\frac{1}{1-x-2x^2}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\frac{1+3x}{1-x-2x^2}$"
+   },
+   {
+    "l": "C",
+    "t": "$\\frac{1+2x}{1+x+2x^2}$"
+   },
+   {
+    "l": "D",
+    "t": "$\\frac{1+2x}{1-x-2x^2}$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The bottom is $1 - x - 2x^2$.",
+   "The top is $a_0 + (a_1 - a_0)x = 1 + 2x$."
+  ],
+  "concept": "The bottom is the rule. The top holds the beginning.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Its second coefficient is 1, not 3."
+   },
+   {
+    "answer": "B",
+    "why": "The top has $a_1 = 3$ at x, and $p\\,a_0$ was not subtracted."
+   },
+   {
+    "answer": "C",
+    "why": "The signs of the rule were not turned."
+   }
+  ],
+  "blocks": [
+   "trap-top",
+   "trick-read-bottom"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dm-10-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$A(x) = \\frac{1+x}{1-2x-x^2}$. What is the coefficient of $x^4$?",
+  "answer": 41,
+  "solution": [
+   "The rule is $a_n = 2a_{n-1} + a_{n-2}$, with $a_0 = 1$ and $a_1 = 2 \\cdot 1 + 1 = 3$.",
+   "1, 3, 7, 17, 41."
+  ],
+  "concept": "For a few terms, read the rule off the bottom and compute.",
+  "common_wrong": [
+   {
+    "answer": 29,
+    "why": "This is the row of $\\frac{1}{1-2x-x^2}$: 1, 2, 5, 12, 29. The top adds the same row one place on."
+   }
+  ],
+  "blocks": [
+   "ex-read-rule",
+   "trick-read-bottom"
+  ],
+  "source": "nexora"
+ }
+]

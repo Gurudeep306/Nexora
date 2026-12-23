@@ -3496,6 +3496,7 @@
           }
         }
       ],
+      "shortcut": "Place the equal letters first. The L's stood on places 1 and 3, so they take two of the places 2, 4, 5: 3 ways. The other three letters fill the rest, and just one of them has a closed place there: $3! - 2! = 4$. So $3 \\cdot 4 = 12$.\n\n- **Works when:** only one letter repeats.\n- **Fails when:** two letters repeat, as in LEVEL. Then the choices give 1, 2 and 1 fillings, so do each one by itself.",
       "animation": {
         "kind": "table",
         "cols": [

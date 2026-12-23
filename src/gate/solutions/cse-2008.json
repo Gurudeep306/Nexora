@@ -1493,7 +1493,7 @@
           "reason": "Wrong sign and wrong magnitude."
         }
       ],
-      "shortcut": "Pair $(1,2),(3,4),\\dots,(2k-1,2k)$: each pair contributes $-1$ to $P-Q$, and there are $k$ pairs, so $P - Q = -k$.",
+      "shortcut": "Put $k = 1$: $P = 1$ and $Q = 2$. Only $P = Q - k$ fits, option A. The reason: in each pair $(1, 2), (3, 4), \\dots$ the even number is ahead by 1, and there are $k$ pairs.\n\n- **Works when:** the options differ at $k = 1$, as here.\n- **Fails when:** an option such as $Q - k^2$ is there. It also fits at $k = 1$, so test $k = 2$ too.",
       "verification": "$k=2$: $P = 1+3 = 4$, $Q = 2+4 = 6$, $Q - k = 4 = P$. ✓"
     },
     "cse-2008-cs-25": {
@@ -5179,6 +5179,7 @@
           "reason": "Split by the last bit as shown."
         }
       ],
+      "shortcut": "Count by hand: length 1 has 2 strings, length 2 has 3 (01, 10, 11), length 3 has 5. A gives 4 from 2, and B and C use only the half. $x_3 = x_2 + x_1 = 5$ fits, option D. Swapping 0 and 1 turns this into “no two 1s together”.\n\n- **Works when:** the pattern is a single repeated bit, so the name of the bit does not matter.\n- **Fails when:** you test only B: $x_{\\lfloor n/2 \\rfloor} + 1$ gives $2 + 1 = 3$ at $n = 2$, which fits by chance.",
       "pitfalls": [
         "Forgetting that a trailing 0 forces a 1 before it."
       ],
@@ -5233,6 +5234,7 @@
           "reason": "$16=2^4$ counts all strings of length 4, ignoring the no-'00' restriction."
         }
       ],
+      "shortcut": "Write the row from two values: $2, 3, 5, 8, 13$. So $x_5 = 13$. No option says 13, and the official key gave marks to all.\n\n- **Works when:** the row starts at length 1 with 2 strings.\n- **Fails when:** you start with $1, 1$ as for Fibonacci. Then the fifth number is 5, which is option A and wrong.",
       "pitfalls": [
         "Starting from $x_1=1$ — both 0 and 1 are valid strings of length 1."
       ],

@@ -1305,7 +1305,7 @@
           "reason": "44 does not come from a correct count; the complement of 90 multiples is 33."
         }
       ],
-      "shortcut": "$\\varphi$-style density: $123 \\cdot \\tfrac12 \\cdot \\tfrac23 \\cdot \\tfrac45 \\approx 32.8$; $1..120$ has exactly $120 \\cdot \\tfrac{8}{30} = 32$, and among $121,122,123$ only $121$ qualifies, giving $33$.",
+      "shortcut": "Each block of 30 numbers has 8 free ones: 1, 7, 11, 13, 17, 19, 23, 29. Up to 120 that is $4 \\cdot 8 = 32$. Of 121, 122, 123 only 121 is free. So $33$, option B.\n\n- **Works when:** you count the numbers after the last whole block by hand.\n- **Fails when:** you only round $123 \\cdot \\frac{8}{30}$. Up to 6 this gives 1.6, rounded 2, but only the number 1 is free.",
       "pitfalls": [
         "Forgetting to add back the multiples of 30."
       ],

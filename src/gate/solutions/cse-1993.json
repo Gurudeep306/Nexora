@@ -2911,6 +2911,7 @@
         "value": "Not uniquely determined: at least two dishes is between 5 and 10 (it is ≥ 5 because 5 eat all three). If no one eats exactly two, the answer is 5. The data are inconsistent if every person eats at least one dish.",
         "matchesKey": true
       },
+      "shortcut": "Add the three sizes: $26$. The five who eat all count three times, so $26 - 15 = 11$ is left for the people with one or two dishes. At most five of them eat two, so between $5$ and $10$ persons eat at least two. The data fix no single number.\n\n- **Works when:** only the sizes and the middle are given.\n- **Fails when:** the pairs are given too. Then at least two is exactly pairs minus twice the middle.",
       "pitfalls": [
         "Assuming all 21 eat at least one dish — it leads to a negative region count.",
         "Answering below 5 ignores the 5 who eat all three."

@@ -4979,6 +4979,7 @@
         "value": "192",
         "matchesKey": true
       },
+      "shortcut": "720 is a multiple of 30, so the shares are exact: $720 \\cdot \\frac12 \\cdot \\frac23 \\cdot \\frac45 = 192$.\n\n- **Works when:** the upper end is a multiple of 2 · 3 · 5.\n- **Fails when:** it is not, as with 100: whole blocks give $3 \\cdot 8 = 24$, and 91 and 97 are free as well, so 26.",
       "pitfalls": [
         "Forgetting to add back |A₃₀| = 24."
       ],

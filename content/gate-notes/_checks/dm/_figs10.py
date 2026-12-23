@@ -28,9 +28,9 @@ def figs():
     fig("fibonacci-five", "fibonacciRows", "Every fifth number", by=5)
     fig("least", "least", "The oldest one is the smallest", back=3)
     fig("reach", "reach", "How far does the proof reach?", "Red: not proved.", tries=["2", "1 2", "1 3"], bases=1)
-    fig("rule-task", "gaps", "Your turn: no two a's together", rest=None, ask="Strings over {a, b, c} without aa. Sort them by the last letter and find the rule a(n) = p · a(n − 1) + q · a(n − 2).", clue="A string that ends in a has a b or a c before that a.",
-        gaps=[{"label": "p", "answer": 2, "hint": "A string can end in b or in c, after any good string."}, {"label": "q", "answer": 2, "hint": "The endings are ba and ca, after any good string of length n − 2."}, {"label": "a(3)", "answer": 22, "hint": "a(1) = 3 and a(2) = 8. Put them into your rule."}],
-        right="Right: a(n) = 2a(n − 1) + 2a(n − 2), so 2 · 8 + 2 · 3 = 22.", show={"view": "endings", "data": {"n": 3, "bad": "aa", "abc": "abc"}, "input": {"n": "3"}})
+    fig("rule-task", "gaps", "Your turn: four letters, no aa", rest=None, ask="Strings over {a, b, c, d} without aa. Sort them by the last letter and find the rule a(n) = p · a(n − 1) + q · a(n − 2).", clue="A string that ends in a has b, c or d before that a.",
+        gaps=[{"label": "p", "answer": 3, "hint": "A string can end in b, c or d, after any good string."}, {"label": "q", "answer": 3, "hint": "The endings are ba, ca and da, after any good string of length n − 2."}, {"label": "a(3)", "answer": 57, "hint": "a(1) = 4 and a(2) = 15. Put them into your rule."}],
+        right="Right: a(n) = 3a(n − 1) + 3a(n − 2), so 3 · 15 + 3 · 4 = 57.", show={"view": "run", "data": {"upto": 5}, "input": {"t": "3, 3; 1, 4"}})
     # Lesson 2: solve the recurrence
     fig("unroll", "unroll", "Put the rule into itself", tries=["a + 2n; 1", "2a + 3; 1", "a + 5; 2"], n=4)
     fig("unroll-times", "unroll", "A factor in front", tries=["2a + 3; 1"], n=4)

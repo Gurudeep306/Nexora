@@ -161,6 +161,7 @@
           "reason": "At $k=1$: $2^{\\log_3 1}=1\\neq4$."
         }
       ],
+      "shortcut": "Compute two values: $T(2) = 3 \\cdot 1 + 1 = 4$ and $T(4) = 13$. At $k = 1$ and $k = 2$ option B gives $(9-1)/2 = 4$ and $(27-1)/2 = 13$. A gives 2 and 4.\n\n- **Works when:** the options are formulas in $k$, so small $k$ separates them.\n- **Fails when:** you test only $k = 0$: A and B both give 1.",
       "verification": "$k=2$: $3\\cdot4+1=13$ and $(27-1)/2=13$ ✓."
     },
     "cse-2002-a-4": {

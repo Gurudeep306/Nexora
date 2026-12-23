@@ -54,7 +54,7 @@
           "reason": "12 guarantees it but is not the minimum."
         }
       ],
-      "shortcut": "To force $r$ objects in one of $k$ boxes: $k(r-1)+1$.",
+      "shortcut": "Worst luck: two cards of each suit, $4 \\cdot 2 = 8$. The next card makes three of some suit: $9$, option C.\n\n- **Works when:** any suit will do and each suit has enough cards.\n- **Fails when:** one suit is named. For three hearts all 39 other cards may come first, so 42 are needed.",
       "pitfalls": [
         "Counting 13 cards per suit is irrelevant; only the number of suits matters."
       ],
@@ -3082,6 +3082,7 @@
         "value": "Proof by strong induction: bases $s_1 = s_2 = 1$; for $n \\ge 3$, $s_n = 1 + \\lceil (n-2)/2\\rceil = \\lceil n/2\\rceil$.",
         "matchesKey": true
       },
+      "shortcut": "The values never fall, so the smaller of the last two is the older one: $s_n = 1 + s_{n-2}$. With $s_1 = s_2 = 1$ and $\\lceil (n-2)/2 \\rceil + 1 = \\lceil n/2 \\rceil$ the claim follows. In the proof, assume it for all smaller $n$.\n\n- **Works when:** both base cases, $n = 1$ and $n = 2$, are checked.\n- **Fails when:** the rule takes the maximum. Then the newer value counts and $s_n = n - 1$ from $n = 2$ on.",
       "pitfalls": [
         "Using ordinary induction with only one base case — the recurrence needs two.",
         "Assuming the minimum is $s_{n-1}$; it is $s_{n-2}$ (they are equal only when $n$ is even)."

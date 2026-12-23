@@ -2832,6 +2832,7 @@
           "reason": "24 guarantees it but is not the minimum."
         }
       ],
+      "shortcut": "A box is a pair of remainders: $3 \\cdot 5 = 15$ boxes. One pair more than boxes: $16$, option C.\n\n- **Works when:** all combinations of the remainders can happen.\n- **Fails when:** both conditions are about the same number. Then $a \\bmod 3$ and $a \\bmod 6$ give 6 combinations, not 18.",
       "verification": "The 15 pairs (i, j) with 0 ≤ i < 3, 0 ≤ j < 5 show 15 is insufficient."
     },
     "cse-2005-cs-45": {
@@ -3257,6 +3258,7 @@
           "reason": "$\\sum 2^i x^i = \\frac{1}{1-2x}$."
         }
       ],
+      "shortcut": "Multiply $(1 + x + x^2 + \\dots)$ by itself. $x^i$ arises as $x^j \\cdot x^{i-j}$ for $j = 0, \\dots, i$, so $i + 1$ times. Option C.\n\n- **Works when:** you check $i = 0$: $G(0) = 1$, and $i + 1 = 1$.\n- **Fails when:** the top has an $x$: then the row starts with 0 and the answer is $i$.",
       "pitfalls": [
         "Forgetting the shift after differentiating, which gives g(i) = i."
       ],

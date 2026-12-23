@@ -1922,6 +1922,7 @@
           "reason": "Correct: $\\varphi(p^2)\\varphi(q)$."
         }
       ],
+      "shortcut": "Go prime power by prime power: $p^2$ gives $p(p-1)$ and $q$ gives $q - 1$. The product is D. Check with $p = 3$, $q = 5$: of 1 to 45, 24 are free, and only D gives 24.\n\n- **Works when:** the primes p and q are different.\n- **Fails when:** you test only $p = 2$, $q = 3$. There A and D both give 4.",
       "verification": "$n=18$: coprimes 1,5,7,11,13,17 → 6 $= 3\\cdot2\\cdot1$."
     },
     "it-2005-cs-35": {

@@ -2249,6 +2249,7 @@
         "value": "$F(1) = 3$; $F(n) = F(n-1)^n$ for $n > 1$",
         "matchesKey": true
       },
+      "shortcut": "Read one run with a letter: every call $F(n-1)$ gives the same number $x$. The inner loop only counts up to $x$, so $C = x$. The outer loop multiplies by $x$, $n$ times. So $F(n) = F(n-1)^n$ with $F(1) = 3$.\n\n- **Works when:** the call has the same argument in every round of the loop.\n- **Fails when:** the line is $F1 + C$. Then the loop adds, and the rule is $1 + n \\cdot F(n-1)$.",
       "pitfalls": [
         "Writing $F(n) = n\\cdot F(n-1)$ — the loop multiplies by $C$, not adds."
       ],
@@ -2279,6 +2280,7 @@
         "value": "$F(n) = 3^{n!}$",
         "matchesKey": true
       },
+      "shortcut": "Take the exponent of 3. $F(1) = 3^1$, and raising to the power $n$ multiplies the exponent by $n$. So the exponent is $1 \\cdot 2 \\cdot 3 \\cdots n$, and $F(n) = 3^{n!}$.\n\n- **Works when:** the rule is a pure power, with nothing added.\n- **Fails when:** a number is added in each step, as in $F(n) = F(n-1)^n + 1$. Then the exponents no longer just multiply.",
       "pitfalls": [
         "Answering $3^n$ or $3^{n^2}$ — the exponent multiplies, it does not add."
       ],

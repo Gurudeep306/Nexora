@@ -4067,6 +4067,7 @@
         "value": "Base: $f_3=2$ is even. Step: $f_{3k+3}=f_{3k+2}+f_{3k+1}=2f_{3k+1}+f_{3k}$, so if $f_{3k}$ is even then $f_{3k+3}$ is even. Hence every third term $f_{3k}$ is even.",
         "matchesKey": true
       },
+      "shortcut": "Go in steps of three: $f_{n+3} = f_{n+2} + f_{n+1} = 2f_{n+1} + f_n$. The first part is even, so $f_{n+3}$ is even when $f_n$ is. The start is $f_3 = 2$.\n\n- **Works when:** the claim is about $n = 3, 6, 9, \\dots$ and the step goes from $n$ to $n + 3$.\n- **Fails when:** you step from $n$ to $n + 1$: $f_4 = 3$ is odd although $f_3$ is even.",
       "pitfalls": [
         "The question asks for an induction proof about parity, not a closed form such as Binet's formula."
       ],

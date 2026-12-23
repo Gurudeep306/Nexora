@@ -29,7 +29,7 @@ def figs():
     fig("none", "floors", "Divisible by none", want="none", tries=["200: 3 5", "1000: 2 5 7"])
     fig("blocks", "blocks", "The same pattern again and again", tries=["200: 3 5", "100: 2 3 5"])
     fig("totient", "totient", "The share that stays multiplies", tries=["36", "30", "25"])
-    fig("totient-prime", "totient", "One prime, taken twice", tries=["27", "13"])
+    fig("totient-prime", "totient", "Only one prime", tries=["27", "13"])
     fig("mesh", "mesh", "Two sizes without a common factor", "Rows: remainder by the first number. Columns: remainder by the second.", tries=["3 5", "4 5"])
     fig("gcds", "gcds", "Sorted by gcd", tries=["12", "18", "7"])
     fig("onto", "onto", "Take off the functions that miss a letter", "Each word is one function: letter i is the output of input i.", size="3 3")

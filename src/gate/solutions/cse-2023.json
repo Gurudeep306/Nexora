@@ -2167,7 +2167,7 @@
           "reason": "$\\varphi^n - \\psi^n = \\sqrt5\\,F_n$ (scaled Fibonacci): at $n = 1$ it is $\\sqrt5 \\ne 1$. The Fibonacci form needs a $\\frac{1}{\\sqrt5}$ factor and is still not Lucas."
         }
       ],
-      "shortcut": "Plug in $n = 1$: only A gives $\\varphi + \\psi = 1$. Ten seconds, no algebra beyond $\\varphi + \\psi = 1$.",
+      "shortcut": "Put $n = 1$: the two roots add up to 1, and $L_1 = 1$. So A fits. D gives their difference $\\sqrt5$, and B and C, with the 3 below, give about 2.03 and 1.21.\n\n- **Works when:** a sum or difference of two powers is offered, and $n = 1$ is easy.\n- **Fails when:** two options agree at $n = 1$. Then use $n = 2$: the squares of the roots add up to $1 + 2 = 3$, as $L_2$.",
       "pitfalls": [
         "Confusing Lucas with Fibonacci: Binet's Fibonacci formula is $\\frac{\\varphi^n - \\psi^n}{\\sqrt5}$ (a minus sign and a $\\sqrt5$), Lucas is $\\varphi^n + \\psi^n$.",
         "Checking only that the bases satisfy the recurrence and forgetting the initial values — B and C fail even that."

@@ -3550,7 +3550,7 @@
         "number": 36,
         "matchesKey": true
       },
-      "shortcut": "Onto from 4 to 3: one element of $Y$ gets two preimages. Choose the pair: $\\binom{4}{2} = 6$, then assign the 3 blocks to $a,b,c$: $3! = 6$; $6 \\times 6 = 36$.",
+      "shortcut": "One element more than outputs, so exactly one output is hit twice. Choose the two that go together, $\\binom42 = 6$, then name the three groups, $3! = 6$. So $36$.\n\n- **Works when:** there is exactly one element more than outputs.\n- **Fails when:** there are two more. From 5 elements onto 3 it is 150, while one pair alone would give 60.",
       "verification": "Inclusion–exclusion and the Stirling count $S(4,3)\\cdot 3! = 6 \\cdot 6$ agree on 36."
     },
     "cse-2015-2-cs-41": {

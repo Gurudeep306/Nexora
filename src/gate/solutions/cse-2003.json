@@ -2173,6 +2173,7 @@
           "reason": "$m=1$: $\\frac16(5-34+137-104)+\\frac56=\\frac46+\\frac56=1.5\\ne1$."
         }
       ],
+      "shortcut": "Test $m = 1$ and $m = 2$. $T(1) = 1$ and $T(4) = 1 + 1 + 1 + 2 = 5$. B gives $\\frac{1}{6} \\cdot 6 = 1$ and $\\frac{2}{6} \\cdot 15 = 5$. A gives 1 at $m = 1$ but 5 at $m = 2$ as well, so take $m = 3$: $T(9) = 16$. A gives 16 too, and at $m = 4$, $T(16) = 38$: B gives 38, A gives 34.\n\n- **Works when:** you go on until one option is left.\n- **Fails when:** you stop at $m = 3$: A and B still agree there.",
       "verification": "Direct sums: T(4) = 1+1+1+2 = 5; T(9) = T(4) + (2+2+2+2) + 3 = 16 (i = 5..8 give 2, i = 9 gives 3); T(16) = T(9) + 3·6 + 4 = 38. Option B gives $\\frac{2}{6}\\cdot15=5$, $\\frac{3}{6}\\cdot32=16$, $\\frac{4}{6}\\cdot57=38$ ✓.",
       "pitfalls": [
         "Checking only small m is not enough here: option A matches for m = 1, 2, 3 and first fails at m = 4."

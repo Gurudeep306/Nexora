@@ -1814,7 +1814,7 @@
         "number": 10,
         "matchesKey": true
       },
-      "shortcut": "Solutions of a+b+c = 12 with a,b,c ≥ 3 ⇒ a′+b′+c′ = 3 with a′,b′,c′ ≥ 0 ⇒ C(5,2) = 10.",
+      "shortcut": "Take $x^3$ out of each factor: $x^9$. Three more are left for three factors: $\\binom{3 + 2}{2} = 10$.\n\n- **Works when:** every factor goes on for ever.\n- **Fails when:** the factors stop. With $(x^3 + x^4 + x^5)^3$ the three picks with $x^6$ in one factor are gone, and 7 are left.",
       "verification": "Listing (a′,b′,c′) with sum 3: 3 permutations of (3,0,0), 6 of (2,1,0), 1 of (1,1,1) = 10."
     },
     "cse-2016-1-cs-27": {
@@ -1842,6 +1842,7 @@
         "number": 198,
         "matchesKey": true
       },
+      "shortcut": "$a_1 = 8 = 6 + 2$, so the sum may start at 1: $a_n = 6\\sum k^2 + 2\\sum k = n(n+1)(2n+1) + n(n+1) = 2n(n+1)^2$. For $n = 99$: $2 \\cdot 99 \\cdot 100^2 = 198 \\cdot 10^4$, so $K = 198$.\n\n- **Works when:** the first value equals the added term at $n = 1$, as here.\n- **Fails when:** $a_1$ is another number, say 10. Then the difference, 2, must be added at the end.",
       "verification": "Check n = 2: formula 2·2·9 = 36; recurrence 6·4 + 4 + 8 = 36. ✓"
     },
     "cse-2016-1-cs-28": {

@@ -596,6 +596,7 @@
           "reason": "Correct: $\\frac{3-x}{(1-x)^2}$ expands to $3 + 5x + 7x^2 + \\dots$."
         }
       ],
+      "shortcut": "Two coefficients: $a_0 = 3$ and $a_1 = 5$. With $\\frac{1}{(1-x)^2} = 1 + 2x + \\dots$, D gives $3$ and $6 - 1 = 5$. A gives 3 and 6, B starts with 0, C with 2.\n\n- **Works when:** the options differ in the first two coefficients.\n- **Fails when:** you test only $x = 0$: A and D both give 3.",
       "verification": "$(3 - x)(1 + 2x + 3x^2 + \\dots) = 3 + (6-1)x + (9-2)x^2 + \\dots = 3 + 5x + 7x^2 + \\dots$ ✓."
     },
     "cse-2018-cs-2": {
