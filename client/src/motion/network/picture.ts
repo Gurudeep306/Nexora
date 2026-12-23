@@ -35,6 +35,8 @@ export interface Seg {
   /** Its share of the width; all the same when left out. */
   size?: number
   tone?: Tone
+  /** New on this step: the drawing it comes out of, "panel.row.seg". */
+  from?: string
 }
 
 /* ------------------------------------------------------------------- map */
@@ -148,6 +150,8 @@ export interface TimePanel extends Base {
 export interface HeaderField {
   id: string
   name: string
+  /** Used where the name has no room: "HLEN" for "Header length". */
+  short?: string
   bits: number
   value?: string
   /** What stood here before this step: shown beside the new value. */
@@ -231,7 +235,13 @@ export interface TablePanel extends Base {
 /** KaTeX lines. `\now{…}` lights the term this step is about. A line that changes keeps its id. */
 export interface FormulaPanel extends Base {
   kind: 'formula'
-  lines: { id: string; tex: string; tone?: Tone }[]
+  lines: {
+    id: string
+    tex: string
+    tone?: Tone
+    /** New on this step: the drawing it comes out of, by its full id: "map.n.r1", "time.tt". */
+    from?: string
+  }[]
 }
 
 export interface Axis {
