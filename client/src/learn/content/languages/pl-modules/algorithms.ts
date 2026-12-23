@@ -127,7 +127,9 @@ export const build: Algorithm = {
     const whole = lang === 'rust'
     return trace((t) => {
       const F = t.files('files', [{ id: 'src', name: 'Files you write' }, { id: 'made', name: 'Files the compiler makes' }, { id: 'exe', name: lang === 'java' ? 'The running program' : 'The program' }])
-      F.put('main', w.main, 'src').put('prices', w.prices, 'src')
+      // Go compiles prices first, so it stands first: every arrow goes straight down.
+      if (lang === 'go') F.put('prices', w.prices, 'src').put('main', w.main, 'src')
+      else F.put('main', w.main, 'src').put('prices', w.prices, 'src')
       t.step('start', whole ? 'Two files, one crate. The compiler starts at main.rs.' : 'Two files. The compiler takes them separately.')
       if (whole) {
         F.role('prices', 'active').link('main', 'prices', { role: 'active' })

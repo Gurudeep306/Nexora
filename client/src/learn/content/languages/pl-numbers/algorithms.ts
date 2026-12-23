@@ -83,7 +83,7 @@ export const share: Algorithm = {
     const left = n % size
     return trace((t) => {
       const cells = (k: number) => Array.from({ length: size }, (_, i) => (i < k ? '●' : ''))
-      const g = t.grid('bags', Array.from({ length: bags + 1 }, () => cells(0)), { rowLabels: [...Array.from({ length: bags }, (_, i) => `bag ${i + 1}`), 'left'] })
+      const g = t.grid('bags', Array.from({ length: bags + 1 }, () => cells(0)), { rowLabels: [...Array.from({ length: bags }, (_, i) => String(i + 1)), 'left'] })
       t.step('start', `${n} sweets, ${size} to a bag.`)
       t.ask({ q: `${n} sweets, ${size} a bag. Full bags?`, answer: String(bags), wrong: [String(bags + 1), String(n)] })
       const doneTo = (r: number) => {

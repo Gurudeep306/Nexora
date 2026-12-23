@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "ll/pairs",
+  "title": "Each choice has its own token",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "This grammar",
+        "lines": [
+          "S → a S A | b | c A",
+          "A → d A | e"
+        ]
+      }
+    ]
+  }
+}

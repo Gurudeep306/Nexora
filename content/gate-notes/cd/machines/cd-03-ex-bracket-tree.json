@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/from-tree",
+  "title": "Lower because of a bracket",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "* left",
+          "+ left"
+        ]
+      }
+    ],
+    "tries": [
+      "( a + b ) * c",
+      "a + b * c"
+    ]
+  }
+}

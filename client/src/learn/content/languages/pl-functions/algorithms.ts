@@ -47,7 +47,9 @@ export const call: Algorithm = {
       }
       const sum = one('a', a) + one('b', b)
       S.clear().forget('square(a)').forget('square(b)').set('y', sum).role('y', 'active')
-      t.ask({ q: 'Both calls are done. What is y?', answer: String(sum), wrong: [String((a + b) ** 2), String(a + b), String(sum + 1), String(sum + 2)] })
+      // The square of the sum, the sum, one square alone: real mix-ups. Numbers next to the answer only when those are all the same as it.
+      const mixed = [(a + b) ** 2, a + b, a * a].filter((v) => v !== sum)
+      t.ask({ q: 'Both calls are done. What is y?', answer: String(sum), wrong: (mixed.length ? mixed : [sum + 1, sum + 2]).map(String) })
       t.step('add', `Two plain numbers are left to add. y is ${sum}.`)
       S.clear()
       t.print(String(sum))
@@ -74,8 +76,7 @@ export const args: Algorithm = {
     const field = lang === 'java' || lang === 'c'
     const [qn, rn] = field ? ['p.q', 'p.r'] : ['q', 'r']
     return trace((t) => {
-      const I = t.grid('in', [[a, 'total = ?'], [b, 'size = ?']], { label: 'Going in', rowLabels: ['1st', '2nd'], colLabels: ['argument', 'parameter'] })
-      const O = t.grid('out', [['?', `${qn} = ?`], ['?', `${rn} = ?`]], { label: 'Coming back', rowLabels: ['1st', '2nd'], colLabels: ['result', 'caller'] })
+      const I = t.grid('in', [[a, 'total = ?'], [b, 'size = ?']], { label: 'Going in', colLabels: ['argument', 'parameter'] })
       t.step('start', `The call passes two values: ${a}, then ${b}.`)
       I.arrow([0, 0], [0, 1], undefined, 'active').set(0, 1, `total = ${a}`)
       I.role(0, 1, 'active')
@@ -85,6 +86,8 @@ export const args: Algorithm = {
       I.role(1, 1, 'active')
       t.step('bind', `Second to second: size becomes ${b}.`)
       I.clear()
+      t.drop(I)
+      const O = t.grid('out', [['?', `${qn} = ?`], ['?', `${rn} = ?`]], { label: 'Coming back', colLabels: ['result', 'caller'] })
       const q = Math.trunc(a / b)
       const r = a % b
       O.set(0, 0, q)
@@ -129,7 +132,7 @@ export const stack: Algorithm = {
       S.push(base, { a, b, c })
       t.step('start', 'One frame: the program itself is running.')
       S.push('max3', { a, b, c })
-      t.step('m3', `max3 goes on top. ${base} waits below.`)
+      t.step('m3', `max3 goes on top. ${base === 'program' ? 'The program' : base} waits below.`)
       const m2 = (x: number, y: number) => {
         S.clear().push('max2', { a: x, b: y })
         t.step('m2', `max2 goes on top. Its a and b are ${x} and ${y}.`)
@@ -145,9 +148,9 @@ export const stack: Algorithm = {
       const best = m2(first, c)
       S.passOn()
       t.step('got2', `max2 is gone again. max3 hands the same ${best} on.`)
-      S.pop('answer')
+      S.pop()
       t.print(String(best))
-      t.step('done', 'Last in, first out: the newest call always finishes first.')
+      t.step('done', `max3 is gone too, and its ${best} is printed. Last in, first out.`)
     })
   },
 }
@@ -186,10 +189,20 @@ export const overload: Algorithm = {
   },
 }
 
+/** What the chosen version gives, printed the way the language prints it. */
+const area = (lang: PlLang, version: number, parts: string[]) => {
+  const n = parts.map((p) => (p.startsWith("'") ? p.charCodeAt(1) : parseFloat(p)))
+  if (version === 2) {
+    const v = 3.14 * n[0] * n[0]
+    return lang === 'cpp' ? String(Number(v.toPrecision(6))) : Number.isInteger(v) ? v.toFixed(1) : String(v)
+  }
+  return String(Math.imul(n[0], n[version === 1 ? 1 : 0]))
+}
+
 /** C++ and Java: the arguments choose. */
 function choose(lang: PlLang, parts: string[], said: string) {
   return trace((t) => {
-    const g = t.grid('ov', VERSIONS.map((o) => [`area(${o.params.join(', ')})`, '']), { label: said, colLabels: ['version', 'does it fit?'] })
+    const g = t.grid('ov', VERSIONS.map((o) => [o.params.join(', '), '']), { label: said, colLabels: ['area takes', 'does it fit?'] })
     const types = parts.map(typeOf)
     if (!parts.length || types.some((x) => x === null)) {
       t.step('start', "Type whole numbers (4), decimals (4.0), 7L or 'x'.")
@@ -222,13 +235,13 @@ function choose(lang: PlLang, parts: string[], said: string) {
     const wins = fits.filter((i) => total(i) === best)
     t.ask({ q: `${said}: which one runs?`, answer: wins.length === 1 ? VERSIONS[wins[0]].params.join(', ') : 'none', wrong: [...VERSIONS.map((o) => o.params.join(', ')), 'none'] })
     if (wins.length !== 1) {
-      t.print(wins.length ? 'error: call is ambiguous' : 'error: no version fits')
+      t.print(lang === 'java' ? 'error: no suitable method found' : wins.length ? 'error: call of overloaded area is ambiguous' : 'error: no matching function for call to area')
       t.step('error', wins.length ? 'Two versions fit equally well. The compiler will not guess, so it refuses.' : 'No version fits, so the program is refused.')
       return
     }
     for (const i of fits) if (i !== wins[0]) g.role(i, 0, 'dim').role(i, 1, 'dim')
     g.role(wins[0], 0, 'active')
-    t.print(`calls ${VERSIONS[wins[0]].sig}`)
+    t.print(area(lang, wins[0], parts))
     t.step('pick', `${VERSIONS[wins[0]].sig} is the closest match, so it runs.`)
   })
 }
@@ -253,7 +266,7 @@ function replace(lang: PlLang, parts: string[], said: string) {
     const v = parts.map(Number)
     if (n === 2 || (js && n > 2)) {
       F.role(1, 'active')
-      t.print(js || v.slice(0, 2).every(Number.isFinite) ? String(v[0] * v[1]) : '?')
+      t.print(!js && /[.]/.test(parts.join('')) && Number.isInteger(v[0] * v[1]) ? (v[0] * v[1]).toFixed(1) : String(v[0] * v[1]))
       t.step('stop', n === 2 ? 'Two values for two parameters: it works.' : 'JavaScript ignores the extra value.')
     } else {
       F.role(1, 'removed')
@@ -304,7 +317,7 @@ export const defaults: Algorithm = {
     const gap = lang === 'rust' ? 'None' : 'left out'
     const given = lang === 'rust' ? `Some(${b})` : String(b)
     return trace((t) => {
-      const G = t.grid('in', [[a, 'price = ?'], [gap, 'percent = ?']], { label: 'The call', rowLabels: ['1st', '2nd'], colLabels: ['argument', 'parameter'] })
+      const G = t.grid('in', [[a, 'price: ?'], [gap, 'percent: ?']], { label: 'The call', colLabels: ['argument', 'parameter'] })
       const sum = (p: number) => a + Math.trunc((a * p) / 100)
       const work = (p: number, done: string, end: string) => {
         G.clear()
@@ -315,7 +328,7 @@ export const defaults: Algorithm = {
       }
       const take = (r: number, name: string, v: number) => {
         G.clear()
-        G.arrow([r, 0], [r, 1], undefined, 'active').set(r, 1, `${name} = ${v}`)
+        G.arrow([r, 0], [r, 1], undefined, 'active').set(r, 1, `${name}: ${v}`)
         G.role(r, 1, 'active')
       }
       const ask = { q: 'No percent came. What will it be?', answer: '18', wrong: ['0', String(a)] }
@@ -328,8 +341,8 @@ export const defaults: Algorithm = {
         t.ask(ask)
         t.step('fill', `The short version runs. It calls ${lang === 'java' ? 'the full one' : full} and passes 18 itself.`)
         G.clear()
-        G.set(0, 1, `price = ${a}`)
-        G.set(1, 1, 'percent = 18')
+        G.set(0, 1, `price: ${a}`)
+        G.set(1, 1, 'percent: 18')
         G.arrow([0, 0], [0, 1]).arrow([1, 0], [1, 1])
         t.step('bind', 'The full version gets two values, as it always does.')
       } else {
@@ -341,12 +354,12 @@ export const defaults: Algorithm = {
       }
       work(18, 'done1', `The first call gives ${sum(18)}.`)
       G.set(1, 0, given)
-      G.set(0, 1, 'price = ?')
-      G.set(1, 1, 'percent = ?')
+      G.set(0, 1, 'price: ?')
+      G.set(1, 1, 'percent: ?')
       G.role(1, 0, 'active')
       t.step('call2', `This time a percent is given: ${b}.`)
       take(1, 'percent', b)
-      G.set(0, 1, `price = ${a}`)
+      G.set(0, 1, `price: ${a}`)
       t.step('bind', b === 0 ? '0 is a real value, not a missing one. The default stays out.' : `percent becomes ${b}. The default is not used.`)
       work(b, 'done2', `The second call gives ${sum(b)}.`)
     })

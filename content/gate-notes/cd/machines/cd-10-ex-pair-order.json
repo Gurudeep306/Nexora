@@ -1,0 +1,21 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Two copies go back to one cell",
+  "data": {
+    "focus": "passing",
+    "passing": "result",
+    "fixed": true,
+    "program": [
+      "void f(x, y) {",
+      "  x = 1;",
+      "  y = 2;",
+      "}",
+      "void main() {",
+      "  int a = 0;",
+      "  f(a, a);",
+      "  print(a);",
+      "}"
+    ]
+  }
+}

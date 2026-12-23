@@ -347,6 +347,48 @@
       "after": "MTA",
       "reason": "Official key: marks to all (booklet code A)",
       "source": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/20211005210114/Key_CS_2012.pdf"
+    },
+    {
+      "id": "cse-2012-cs-53",
+      "field": "options",
+      "before": [
+        {
+          "l": "A",
+          "t": "E1: S → aAbB, A → S\nE2: S → bAaB, B → S\nE3: B → S"
+        },
+        {
+          "l": "B",
+          "t": "E1: S → aAbB, S → ε\nE2: S → bAaB, S → ε\nE3: S → ε"
+        },
+        {
+          "l": "C",
+          "t": "E1: S → aAbB, S → ε\nE2: S → bAaB, S → ε\nE3: B → S"
+        },
+        {
+          "l": "D",
+          "t": "E1: A → S, S → ε\nE2: B → S, S → ε\nE3: B → S"
+        }
+      ],
+      "after": [
+        {
+          "l": "A",
+          "t": "E1: S → aAbB, A → S\n\nE2: S → bAaB, B → S\n\nE3: B → S"
+        },
+        {
+          "l": "B",
+          "t": "E1: S → aAbB, S → ε\n\nE2: S → bAaB, S → ε\n\nE3: S → ε"
+        },
+        {
+          "l": "C",
+          "t": "E1: S → aAbB, S → ε\n\nE2: S → bAaB, S → ε\n\nE3: B → S"
+        },
+        {
+          "l": "D",
+          "t": "E1: A → S, S → ε\n\nE2: B → S, S → ε\n\nE3: B → S"
+        }
+      ],
+      "reason": "Single line breaks are joined when shown, so E1, E2 and E3 ran together; each is now its own line. The words are unchanged.",
+      "source": "rendering, GATE 2012 paper Q53"
     }
   ]
 }

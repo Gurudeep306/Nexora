@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "attributes/classes",
+  "title": "Every arrow goes up",
+  "rest": "last",
+  "data": {
+    "schemes": [
+      {
+        "name": "this definition",
+        "lines": [
+          "E → E1 + T { E.val = E1.val + T.val }",
+          "E → T { E.val = T.val }",
+          "T → num { T.val = num.val }"
+        ]
+      }
+    ]
+  }
+}

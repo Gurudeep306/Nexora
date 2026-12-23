@@ -1,0 +1,18 @@
+{
+  "kind": "compiler",
+  "view": "attributes/stack",
+  "title": "A marker brings the value near",
+  "data": {
+    "scheme": [
+      "S → b A B M C { M.i = A.s; C.i = M.s; S.s = C.s }",
+      "A → a { A.s = 7 }",
+      "B → b { B.s = 1 }",
+      "M → ε { M.s = M.i }",
+      "C → c { C.s = C.i }"
+    ],
+    "show": "s",
+    "tries": [
+      "babc"
+    ]
+  }
+}

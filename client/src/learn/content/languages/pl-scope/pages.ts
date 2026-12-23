@@ -33,6 +33,8 @@ export const blocksPage: Page = {
       slips: [
         { id: 'keeps', out: ['6\n21\n', '15\n', '1\n28\n34\n'], say: 'The second pupil starts with the marks of the first. Where is the sum made?' },
         { id: 'last', out: ['3\n6\n', '5\n', '0\n9\n2\n'], say: 'That is only the last mark of each line.' },
+        { id: 'grand', out: ['21\n', '15\n', '34\n'], say: 'That is one sum for everybody together. Each pupil needs a line of their own.' },
+        { id: 'each-mark', out: ['1\n3\n6\n4\n9\n15\n', '5\n10\n15\n', '0\n1\n1\n9\n18\n27\n2\n4\n6\n'], say: "There is a line after every mark. The sum should wait until a pupil's three marks are in." },
       ],
     },
     {
@@ -98,6 +100,7 @@ export const globalsPage: Page = {
         { id: 'last', out: ['4\n', '7\n', '1\n'], say: 'Only the last number is left. Each call throws away what was there.' },
         { id: 'counts', out: ['3\n', '1\n', '4\n'], say: 'That is how many numbers there were, not their sum.' },
         { id: 'own', langs: ['c', 'cpp', 'java', 'python', 'js'], out: ['0\n', '0\n', '0\n'], say: 'The shared total never moved. add changed a total of its own.' },
+        { id: 'undeclared', langs: ['python'], out: [{ stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }], say: 'Python took total for a name of add itself, and that one has no value yet. Which word says you mean the shared one?' },
       ],
     },
     {
@@ -146,7 +149,7 @@ export const shadowingPage: Page = {
       t: 'make',
       id: 'best',
       title: 'Find the best score',
-      task: 'The program should print the largest number. It keeps printing 0. One line makes a second best.',
+      task: 'Every mark is 0 or more. The program should print the best one, but keeps printing 0. One line makes a second best.',
       tests: [
         { input: '3 9 4\n', output: '9\n' },
         { input: '12\n', output: '12\n' },
@@ -156,6 +159,8 @@ export const shadowingPage: Page = {
       slips: [
         { id: 'zero', out: ['0\n', '0\n', '0\n'], say: 'The outer best is still 0. Another best got the numbers.' },
         { id: 'last', out: ['4\n', '12\n', '5\n'], say: 'That is the last number, not the largest. When should best change?' },
+        { id: 'each-time', out: ['3\n9\n9\n', '12\n', '1\n2\n8\n8\n8\n'], say: 'The largest number is there, but a line comes out for every mark. Where does the last line belong?' },
+        { id: 'undeclared', langs: ['python'], out: [{ stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }], say: 'Python took best for a name of look itself, and that one has no value yet. Which word says you mean the shared one?' },
       ],
     },
     {
@@ -205,7 +210,7 @@ export const lifetimePage: Page = {
       t: 'make',
       id: 'highest',
       title: 'The highest so far',
-      task: 'Each call of `highest` is given a number. It should hand back the largest one it has ever been given.',
+      task: 'Each call of `highest` is given a mark, 0 or more. It should hand back the largest one so far.',
       tests: [
         { input: '3 9 4 12\n', output: '3\n9\n9\n12\n' },
         { input: '8 2 5\n', output: '8\n8\n8\n' },
@@ -215,6 +220,9 @@ export const lifetimePage: Page = {
       slips: [
         { id: 'own', out: ['3\n9\n4\n12\n', '8\n2\n5\n', '6\n'], say: 'Every call hands back its own number. Nothing is kept from the calls before.' },
         { id: 'late', out: ['0\n3\n9\n9\n', '0\n8\n8\n', '0\n'], say: 'Every answer comes one call late. Look at the order: replace, then hand back.' },
+        { id: 'undeclared', langs: ['python'], out: [{ stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }, { stops: 'UnboundLocalError' }], say: 'Python took top for a name of highest itself, and that one has no value yet. Which word says you mean the shared one?' },
+        { id: 'stuck', out: ['0\n0\n0\n0\n', '0\n0\n0\n', '0\n'], say: 'The kept number never leaves 0. When should it be replaced?' },
+        { id: 'adds', out: ['3\n12\n16\n28\n', '8\n10\n15\n', '6\n'], say: 'The numbers are added up. The task wants the largest of them.' },
       ],
     },
     {
@@ -263,17 +271,18 @@ export const lookupPage: Page = {
       t: 'make',
       id: 'limit',
       title: 'Two speed limits',
-      task: 'Print how far a car is over the limit. The limit is 50. The second number is 1 near a school: give that room its own `limit` of 30.',
+      task: 'Print how far a car is over the limit of 50. The second number is 1 near a school: give that room its own `limit` of 30. The last line shows the limit everywhere else.',
       tests: [
-        { input: '60 0\n', output: '10\n' },
-        { input: '60 1\n', output: '30\n' },
-        { input: '40 1\n', output: '10\n' },
-        { input: '30 0\n', output: '0\n' },
+        { input: '60 0\n', output: '10\n50\n' },
+        { input: '60 1\n', output: '30\n50\n' },
+        { input: '40 1\n', output: '10\n50\n' },
+        { input: '30 0\n', output: '0\n50\n' },
       ],
       hints: ['The search for limit starts in the room where the line stands.', 'If that room has a limit, the outer one is never looked at.', 'Make a new limit of 30 in the school room, above the line that prints.'],
       slips: [
-        { id: 'fifty', out: ['10\n', '10\n', '0\n', '0\n'], say: 'Near the school the limit is still 50. That room has no limit of its own yet.' },
-        { id: 'everywhere', out: ['30\n', '30\n', '10\n', '0\n'], say: 'Now the limit is 30 on every road. Leave the outer one alone.' },
+        { id: 'fifty', out: ['10\n50\n', '10\n50\n', '0\n50\n', '0\n50\n'], say: 'Near the school the limit is still 50. That room has no limit of its own yet.' },
+        { id: 'everywhere', out: ['30\n30\n', '30\n30\n', '10\n30\n', '0\n30\n'], say: 'Now the limit is 30 on every road. Leave the outer one alone.' },
+        { id: 'leaks', langs: ['c', 'cpp', 'java', 'python', 'go'], out: ['10\n50\n', '30\n30\n', '10\n30\n', '0\n50\n'], say: 'Near the school it is right. But the limit of all other roads went down as well. Leave that one alone.' },
       ],
     },
     {

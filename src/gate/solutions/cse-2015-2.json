@@ -1608,6 +1608,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Test each sentence on a `while` with two statements in its body. The arrow back to the test breaks A and B. The body is one node with two statements, which breaks D. **C** is left, and a `switch` with more cases confirms it.\n\n- **Works when:** exactly one sentence survives.\n- **Fails when:** a sentence is false only for some other program. “A block has at most two successors” passes the `while` and fails for a `switch`.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -1993,7 +1994,8 @@
       "pitfalls": [
         "Pairing parsing with post-order traversal (it builds the tree; evaluation traverses it)."
       ],
-      "verification": "R-1 alone eliminates B and D; S-3 eliminates A."
+      "verification": "R-1 alone eliminates B and D; S-3 eliminates A.",
+      "shortcut": "Register allocation is graph colouring, R–1. That leaves A and C. An expression needs its operands first, post-order, S–3: C.\n\n- **Works when:** one sure pair halves the options.\n- **Fails when:** the list asks for the **prefix** form of an expression. That is pre-order, not post-order."
     },
     "cse-2015-2-cs-20": {
       "approach": "Follow the server lifecycle of a TCP socket: create, name it, make it passive, wait for a client, then talk.",
@@ -2501,6 +2503,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Leaders {1, 2, 3, 10}: 4 blocks. No option has 4 nodes, so ENTRY and EXIT are meant: **6** nodes. Edges = blocks + conditional jumps + 1 = 4 + 2 + 1 = **7**. That is B.\n\n- **Works when:** no conditional jump goes to the very next line.\n- **Fails when:** one does, such as (9) `goto (10)`. Both ways out are then one edge, and the formula gives one too many.",
       "optionAnalysis": [
         {
           "option": "A",

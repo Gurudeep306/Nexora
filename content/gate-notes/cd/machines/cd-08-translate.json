@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "code/translate",
+ "title": "The tree writes the code",
+ "hint": "Each operator writes one line when its operands have names.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "x = a + b * c",
+   "x = (a + b) * c",
+   "a * b + c * d"
+  ]
+ }
+}

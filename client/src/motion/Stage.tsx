@@ -170,7 +170,7 @@ function Cell({ d }: { d: DrawBlock }) {
           <text className="nm-null" x={d.w / 2} y={d.h / 2} textAnchor="middle" dominantBaseline="central">∅</text>
         )
       ) : (
-        f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={d.w / 2} y={d.h / 2} w={d.w - 12} wrap={d.wrap} />
+        f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={b.group === 'line' ? 8 : d.w / 2} y={d.h / 2} w={b.group === 'char' || b.group === 'line' ? 400 : d.w - 12} wrap={d.wrap} />
       )}
       {corner && (
         <text className="nm-corner" x={5} y={5} dominantBaseline="hanging">
@@ -217,16 +217,16 @@ function Card({ d }: { d: DrawBlock }) {
   const ink = useInkStage()
   return (
     <>
-      <Face w={d.w} h={d.h} rx={ink ? R_BOX : 10} />
+      {b.group === 'line' ? <g className="nm-line"><Face w={d.w} h={d.h} rx={R_CELL} /></g> : <Face w={d.w} h={d.h} rx={ink ? R_BOX : 10} />}
       {kind && g.kindY !== null && (
         <text className="nm-card-kind" x={d.w / 2} y={g.kindY} textAnchor="middle" dominantBaseline="central">
           {show(kind.value)}
         </text>
       )}
-      <text className="nm-card-name" x={d.w / 2} y={g.nameY} textAnchor="middle" dominantBaseline="central">
-        {show(name?.value ?? '')}
-      </text>
-      {g.rows.length > 0 && <path className="nm-card-rule" d={`M1,${(g.rows[0].y - CARD.gap).toFixed(1)}H${d.w - 1}`} />}
+      {name && <text className="nm-card-name" x={d.w / 2} y={g.nameY} textAnchor="middle" dominantBaseline="central">
+        {show(name.value)}
+      </text>}
+      {name && g.rows.length > 0 && <path className="nm-card-rule" d={`M1,${(g.rows[0].y - CARD.gap).toFixed(1)}H${d.w - 1}`} />}
       {g.rule !== null && <path className="nm-card-rule" d={`M1,${g.rule.toFixed(1)}H${d.w - 1}`} />}
       {g.rows.map((r) => (
         <g key={r.key} data-row={r.key} data-tone={toneAttr(ink, r.tone)}>
@@ -337,7 +337,8 @@ function Bar({ d }: { d: DrawBlock }) {
 
 function captionSpot(d: DrawBlock, side: 'top' | 'bottom' | 'right') {
   // Identifier on the side away from pointer tags.
-  if (side === 'bottom') return { x: d.w / 2, y: -9 }
+  // In the call stack it stays close to its box, inside the card's edge.
+  if (side === 'bottom') return { x: d.w / 2, y: d.block.halo ? -6 : -9 }
   return { x: d.w / 2, y: d.h + 17 }
 }
 
@@ -361,7 +362,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
   const ink = useInkStage()
   return (
     <g transform={tf} opacity={d.opacity} data-id={b.id}>
-      <g className="nm-block" data-tone={toneAttr(ink, b.tone)}>
+      <g className="nm-block" data-text={b.group === 'char' || b.group === 'line' ? b.group : undefined} data-tone={toneAttr(ink, b.tone)}>
         {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : b.shape === 'card' ? <Card d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
@@ -370,7 +371,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
         </text>
       )}
       {b.under !== undefined && (
-        <text className="nm-caption" x={capLeft ? -20 : cx} y={capLeft ? cy : d.h + 16} textAnchor="middle" dominantBaseline={capLeft ? 'central' : undefined}>
+        <text className={b.group === 'valued' ? 'nm-caption nm-on-wire' : 'nm-caption'} x={capLeft ? -20 : cx} y={capLeft ? cy : d.h + 16} textAnchor="middle" dominantBaseline={capLeft ? 'central' : undefined}>
           {b.under}
         </text>
       )}
@@ -603,7 +604,7 @@ function StageBody({ pic, view, label, selected, onPick, ink = false }: StagePro
       {L.trays
         .filter((t) => !ink || t.named)
         .map((t) => (
-          <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
+          <rect key={t.id} className="nm-tray" data-refused={t.refused || undefined} x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
         ))}
       {L.shapes.filter((c) => c.kind === 'set').map((c) => (
         <circle key={c.id} className="nm-set" cx={c.cx} cy={c.cy} r={c.r} opacity={pic.fresh.has(c.id) ? pic.fade : 1} />
@@ -661,7 +662,7 @@ function StageBody({ pic, view, label, selected, onPick, ink = false }: StagePro
         const r = ink ? R_BOX : 12
         const open = new Set(z.open ?? [])
         return (
-          <g key={z.id} className="nm-zone" data-tone={toneAttr(ink, z.tone)} opacity={z.opacity}>
+          <g key={z.id} className="nm-zone" data-piece={z.piece || undefined} data-tone={toneAttr(ink, z.tone)} opacity={z.opacity}>
             {z.venn ? (
               <VennShade z={z} shapes={L.shapes} />
             ) : open.size ? (

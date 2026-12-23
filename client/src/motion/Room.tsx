@@ -6,9 +6,9 @@
 */
 import type { ReactNode } from 'react'
 
-export function Room({ most, children }: { /** The tallest step's drawing. */ most: ReactNode; children: ReactNode }) {
+export function Room({ most, fill, children }: { /** The tallest step's drawing. */ most: ReactNode; /** Text that uses the whole width, not a drawing in the middle. */ fill?: boolean; children: ReactNode }) {
   return (
-    <div className="nm-room">
+    <div className="nm-room" data-fill={fill || undefined}>
       {children}
       <div className="nm-room-most" aria-hidden="true" inert>
         {most}

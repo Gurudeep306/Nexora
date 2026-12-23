@@ -1,0 +1,53 @@
+{
+  "kind": "compiler",
+  "view": "ll/fit",
+  "title": "Four options, four sets",
+  "hint": "Red marks the first set that comes out wrong.",
+  "data": {
+    "rules": [
+      "S → a A | (1)",
+      "A → b S | (2)",
+      "B → d A | (3)"
+    ],
+    "sets": [
+      [
+        "FIRST(S)",
+        "a c d"
+      ],
+      [
+        "FIRST(A)",
+        "b ε"
+      ],
+      [
+        "FIRST(B)",
+        "d ε"
+      ],
+      [
+        "FOLLOW(B)",
+        "c"
+      ]
+    ],
+    "options": {
+      "A": [
+        "c B",
+        "ε",
+        "ε"
+      ],
+      "B": [
+        "B c",
+        "d A",
+        "ε"
+      ],
+      "C": [
+        "B c",
+        "ε",
+        "c B"
+      ],
+      "D": [
+        "B c",
+        "ε",
+        "ε"
+      ]
+    }
+  }
+}

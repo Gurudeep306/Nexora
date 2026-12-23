@@ -7,6 +7,7 @@ const slips: PackSlips = {
   sum: {
     stops: swap(right.sum, ['            bad += 1;\n', '            bad += 1;\n            break;\n']),
     'counts-all': swap(right.sum, ['            total += n;', '            total += n;\n            bad += 1;']),
+    'counts-good': swap(right.sum, ['total += n;\n        } else {\n            bad += 1;', 'total += n;\n            bad += 1;']),
   },
   order: {
     skips: swap(right.order, ['price(item)?', 'price(item).unwrap_or(0)']),
@@ -15,6 +16,7 @@ const slips: PackSlips = {
   withdraw: {
     negative: swap(right.withdraw, ['n <= 0 || ', '']),
     edge: swap(right.withdraw, ['n > *balance', 'n >= *balance']),
+    zero: swap(right.withdraw, ['n <= 0', 'n < 0']),
   },
   average: {
     'as-zero': swap(right.average, ['skipped += 1;', 'skipped += 1;\n            count += 1;']),

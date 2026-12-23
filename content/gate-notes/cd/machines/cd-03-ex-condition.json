@@ -1,0 +1,36 @@
+{
+  "kind": "compiler",
+  "view": "repair/assemble",
+  "title": "Conditions inside statements",
+  "data": {
+    "stages": [
+      {
+        "title": "Statements",
+        "why": "C is a condition and E an expression. Give each its own variable.",
+        "rules": [
+          "S → id = E | if C S",
+          "C → id",
+          "E → id"
+        ]
+      },
+      {
+        "title": "Sums",
+        "why": "+ groups from the left.",
+        "rules": [
+          "E → E + id | id"
+        ]
+      },
+      {
+        "title": "One comparison",
+        "why": "< is weaker than +, so it stands above E. It cannot be repeated, because C never comes back.",
+        "rules": [
+          "C → E < E"
+        ]
+      }
+    ],
+    "tries": [
+      "if id + id < id id = id",
+      "if id < id < id id = id"
+    ]
+  }
+}

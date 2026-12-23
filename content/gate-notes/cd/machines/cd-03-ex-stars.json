@@ -1,0 +1,25 @@
+{
+  "kind": "compiler",
+  "view": "repair/both",
+  "title": "Stars in front",
+  "data": {
+    "left": {
+      "name": "G1",
+      "rules": [
+        "D → int P ;",
+        "P → * P | id"
+      ]
+    },
+    "right": {
+      "name": "G2",
+      "rules": [
+        "D → int P ;",
+        "P → P * | id"
+      ]
+    },
+    "tries": [
+      "int * * id ;",
+      "int id * ;"
+    ]
+  }
+}

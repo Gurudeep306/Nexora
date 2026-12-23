@@ -321,4 +321,46 @@ function fib(n)
     }),
 }
 
-export const EXAMPLES: Algorithm[] = [exListReverse, exBstInsert, exGraphBfs, exHashChain, exDpLcs, exHeapPush, exRecFib]
+export const exMapTwoSum: Algorithm = {
+  id: 'ex-map-two-sum',
+  title: 'Two sum with a hash map (value → index)',
+  inputs: [
+    { name: 'arr', label: 'Array', type: 'array', default: '2 7 11 15 1 8', maxLen: 10 },
+    { name: 'target', label: 'Target', type: 'number', default: '9' },
+  ],
+  code: { pseudo: `
+function twoSum(a, target)
+  seen ← empty map                   // @init
+  for i in 0..n−1
+    need ← target − a[i]             // @need
+    if need in seen: return (seen[need], i)   // @found
+    seen[a[i]] ← i                   // @put
+  return none                        // @none` },
+  run: ({ arr, target }) =>
+    trace((t) => {
+      const a = arr as number[]
+      const A = t.array('a', a, { label: 'a' })
+      const M = t.map('seen', { label: 'seen: value → index' })
+      t.step('init', 'Start with an empty map: no values seen yet.')
+      for (let i = 0; i < a.length; i++) {
+        const need = (target as number) - a[i]
+        A.clear().role(i, 'active').ptr('i', i)
+        M.clear()
+        if (M.has(need)) M.mark(need, 'found')
+        t.step('need', `a[${i}] = ${a[i]}, so it needs ${need} to reach ${target}.`, { i, need })
+        if (M.has(need)) {
+          const j = M.get(need) as number
+          A.role(j, 'found').role(i, 'found')
+          t.step('found', `${need} was seen at index ${j}: indices ${j} and ${i} add up to ${target}.`, { i, need })
+          return
+        }
+        M.set(a[i], i).mark(a[i], 'new')
+        t.step('put', `${need} not seen yet; remember ${a[i]} at index ${i}.`, { i, need })
+      }
+      A.clear()
+      M.clear()
+      t.step('none', `No two values add up to ${target}.`)
+    }),
+}
+
+export const EXAMPLES: Algorithm[] = [exListReverse, exBstInsert, exGraphBfs, exHashChain, exDpLcs, exHeapPush, exRecFib, exMapTwoSum]

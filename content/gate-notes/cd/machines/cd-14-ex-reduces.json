@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "lr/fewer",
+  "title": "Fewer reduces in the same table",
+  "data": {
+    "from": "lr0",
+    "to": "slr",
+    "grammars": [
+      {
+        "name": "Matched pairs",
+        "rules": [
+          "S → a S b | c"
+        ]
+      }
+    ]
+  }
+}

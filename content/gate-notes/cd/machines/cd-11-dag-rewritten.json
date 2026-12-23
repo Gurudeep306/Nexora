@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "blocks/dag",
+ "title": "The same words, another value",
+ "data": {
+  "tries": [
+   {
+    "name": "b is written again",
+    "lines": [
+     "a = b + c",
+     "b = a + 1",
+     "d = b + c"
+    ]
+   }
+  ]
+ }
+}

@@ -12611,19 +12611,19 @@
       "options": [
         {
           "l": "A",
-          "t": "AB+CD+*F/D+E*"
+          "t": "`AB+CD+*F/D+E*`"
         },
         {
           "l": "B",
-          "t": "ABCD+*F/DE*++"
+          "t": "`ABCD+*F/DE*++`"
         },
         {
           "l": "C",
-          "t": "A*B+CD/F*DE++"
+          "t": "`A*B+CD/F*DE++`"
         },
         {
           "l": "D",
-          "t": "A+*BCD/F*DE++"
+          "t": "`A+*BCD/F*DE++`"
         }
       ],
       "figures": [],
@@ -75152,19 +75152,19 @@
       "options": [
         {
           "l": "A",
-          "t": "E1: S → aAbB, A → S\nE2: S → bAaB, B → S\nE3: B → S"
+          "t": "E1: S → aAbB, A → S\n\nE2: S → bAaB, B → S\n\nE3: B → S"
         },
         {
           "l": "B",
-          "t": "E1: S → aAbB, S → ε\nE2: S → bAaB, S → ε\nE3: S → ε"
+          "t": "E1: S → aAbB, S → ε\n\nE2: S → bAaB, S → ε\n\nE3: S → ε"
         },
         {
           "l": "C",
-          "t": "E1: S → aAbB, S → ε\nE2: S → bAaB, S → ε\nE3: B → S"
+          "t": "E1: S → aAbB, S → ε\n\nE2: S → bAaB, S → ε\n\nE3: B → S"
         },
         {
           "l": "D",
-          "t": "E1: A → S, S → ε\nE2: B → S, S → ε\nE3: B → S"
+          "t": "E1: A → S, S → ε\n\nE2: B → S, S → ε\n\nE3: B → S"
         }
       ],
       "figures": [],

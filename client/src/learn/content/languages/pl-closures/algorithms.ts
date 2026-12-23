@@ -206,7 +206,7 @@ export const pipeline: Algorithm = {
         t.step('map', `${x} becomes ${x * x}. One in, one out.`)
       })
       G.clear()
-      const T = t.array('total', [0], { label: 'reduce: the sum', index: false })
+      const T = t.array('total', [0], { label: 'reduce', inline: true })
       let sum = 0
       if (!squares.length) t.step('reduce', 'Nothing got through, so the start value stays: 0.')
       squares.forEach((x) => {

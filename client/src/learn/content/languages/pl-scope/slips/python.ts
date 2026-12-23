@@ -1,5 +1,7 @@
 import type { PackSlips } from '../../pack'
 import { prog } from '../../prog'
+import { swap } from '../../swap'
+import solutions from '../solutions/python'
 
 /** Wrong programs with a reply of their own (pages.ts, `slips`). Only the checker reads them. */
 const slips: PackSlips = {
@@ -22,6 +24,8 @@ for _ in range(pupils):
         total = mark
     print(total)
 `,
+    grand: swap(solutions.marks, ['for _ in', 'total = 0\nfor _ in'], ['    total = 0\n', ''], ['    print(total)', 'print(total)']),
+    'each-mark': swap(solutions.marks, ['    print(total)', '        print(total)']),
   },
   add: {
     last: prog`
@@ -44,6 +48,18 @@ total = 0
 def add(n):
     global total
     total += 1
+
+
+for word in input().split():
+    add(int(word))
+print(total)
+`,
+    undeclared: prog`
+total = 0
+
+
+def add(n):
+    total += n
 
 
 for word in input().split():
@@ -92,6 +108,8 @@ for word in input().split():
     look(int(word))
 print(best)
 `,
+    'each-time': swap(solutions.best, ['        best = n\n', '        best = n\n    print(best)\n'], ['(int(word))\nprint(best)\n', '(int(word))\n']),
+    undeclared: swap(solutions.best, ['    global best\n', '']),
   },
   highest: {
     own: prog`
@@ -114,6 +132,9 @@ highest.top = 0
 for word in input().split():
     print(highest(int(word)))
 `,
+    undeclared: swap(solutions.highest, ['    highest.top = max(highest.top, n)\n    return highest.top\n', '    if n > top:\n        top = n\n    return top\n'], ['highest.top = 0', 'top = 0']),
+    stuck: swap(solutions.highest, ['max(', 'min(']),
+    adds: swap(solutions.highest, ['max(highest.top, n)', 'highest.top + n']),
   },
   limit: {
     fifty: prog`
@@ -138,6 +159,7 @@ if school == 1:
     near_school(speed)
 else:
     on_the_road(speed)
+print(limit)
 `,
     everywhere: prog`
 limit = 30
@@ -160,7 +182,9 @@ if school == 1:
     near_school(speed)
 else:
     on_the_road(speed)
+print(limit)
 `,
+    leaks: swap(solutions.limit, ['    limit = 30', '    global limit\n    limit = 30']),
   },
 }
 export default slips

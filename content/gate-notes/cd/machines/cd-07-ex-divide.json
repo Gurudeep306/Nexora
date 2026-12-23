@@ -1,0 +1,32 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "The target does not reach down",
+  "hint": "a is int, x is real.",
+  "data": {
+    "scheme": [
+      "S → id = E { S.type = type(id.name); S.code = id.name || (E.type == S.type ? E.code : E.code || 'itor') || (S.type == int ? '=i' : '=r') }",
+      "E → F1 / F2 { E.type = F1.type == int and F2.type == int ? int : real; E.code = F1.code || F2.code || (E.type == int ? '/i' : '/r') }",
+      "F → num { F.type = int; F.code = num.val }",
+      "F → id { F.type = type(id.name); F.code = id.name }"
+    ],
+    "tries": [
+      "x = a / 2"
+    ],
+    "show": [
+      "type"
+    ],
+    "names": {
+      "i": "real",
+      "r": "real",
+      "p": "real",
+      "x": "real",
+      "y": "real",
+      "a": "int",
+      "b": "int",
+      "c": "int"
+    },
+    "tell": "code",
+    "plain": true
+  }
+}

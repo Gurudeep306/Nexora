@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "code/statement",
+ "title": "The jump over the else",
+ "hint": "Change the values and see which jump is used.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "if else",
+    "lines": [
+     "if (a < b) x = 1;",
+     "else x = 2;"
+    ]
+   }
+  ],
+  "values": "a=1 b=2 x=0",
+  "mode": "run"
+ }
+}

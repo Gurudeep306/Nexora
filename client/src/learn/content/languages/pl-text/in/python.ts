@@ -14,7 +14,7 @@ s = "aéन🙂"   # @start,char
 print(len(s))   # @count
 `,
     'pl-text-escape': prog`
-s = "a\t\"b"   # @start,plain,pair
+s = "a\t\""   # @start,plain,pair
 print(s)   # @print
 `,
     'pl-text-join': prog`

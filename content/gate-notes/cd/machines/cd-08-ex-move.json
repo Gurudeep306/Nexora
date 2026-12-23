@@ -1,0 +1,17 @@
+{
+ "kind": "compiler",
+ "view": "code/tables",
+ "title": "Move a line in the indirect table",
+ "hint": "Only the order list changes.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "(a + b) - c * d"
+  ],
+  "swap": [
+   0,
+   1
+  ],
+  "form": "indirect"
+ }
+}

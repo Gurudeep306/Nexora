@@ -1,0 +1,22 @@
+{
+  "kind": "compiler",
+  "view": "scope/run",
+  "title": "Three parameters, two cells",
+  "data": {
+    "focus": "passing",
+    "passing": "reference",
+    "fixed": true,
+    "program": [
+      "void f(x, y, z) {",
+      "  x = x + 2;",
+      "  z = x + y;",
+      "}",
+      "void main() {",
+      "  int a = 1;",
+      "  int b = 5;",
+      "  f(a, b, a);",
+      "  print(a, b);",
+      "}"
+    ]
+  }
+}

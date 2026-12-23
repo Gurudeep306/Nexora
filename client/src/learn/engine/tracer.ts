@@ -15,6 +15,7 @@ import type {
   LoopState,
   FramesState,
   FrameVar,
+  MapState,
   MeterState,
   OutputState,
   QueueState,
@@ -198,8 +199,8 @@ export class TGrid {
   arrows: GridArrow[] = []
   id: string
   rows: Scalar[][]
-  opts: { label?: string; rowLabels?: string[]; colLabels?: string[] }
-  constructor(id: string, rows: Scalar[][], opts: { label?: string; rowLabels?: string[]; colLabels?: string[] } = {}) {
+  opts: { label?: string; rowLabels?: string[]; colLabels?: string[]; dense?: boolean }
+  constructor(id: string, rows: Scalar[][], opts: { label?: string; rowLabels?: string[]; colLabels?: string[]; dense?: boolean } = {}) {
     this.id = id
     this.rows = rows
     this.opts = opts
@@ -236,6 +237,7 @@ export class TGrid {
       roles: { ...this.roles },
       rowLabels: this.opts.rowLabels,
       colLabels: this.opts.colLabels,
+      ...(this.opts.dense ? { dense: true } : {}),
       arrows: this.arrows.map((a) => ({ ...a, from: [...a.from] as [number, number], to: [...a.to] as [number, number] })),
     }
   }
@@ -406,15 +408,17 @@ export class TTree {
   id: string
   label?: string
   binary: boolean
+  dense: boolean
   nodes = new Map<string, TreeNode>()
   roots: string[] = []
   roles: Record<string, Role> = {}
   edgeRoles: Record<string, Role> = {}
   pointers: Record<string, string | null> = {}
-  constructor(id: string, opts: { label?: string; binary?: boolean } = {}) {
+  constructor(id: string, opts: { label?: string; binary?: boolean; dense?: boolean } = {}) {
     this.id = id
     this.label = opts.label
     this.binary = !!opts.binary
+    this.dense = !!opts.dense
   }
   /** Create a node (detached until linked as a child or made a root). Returns its id. */
   node(v: Scalar, note?: string) {
@@ -559,6 +563,7 @@ export class TTree {
       id: this.id,
       label: this.label,
       binary: this.binary,
+      ...(this.dense ? { dense: true } : {}),
       nodes: [...this.nodes.values()].map((n) => ({ ...n, children: [...n.children], ...(n.edgeLabels ? { edgeLabels: [...n.edgeLabels] } : {}) })),
       roots: [...this.roots],
       roles: { ...this.roles },
@@ -672,6 +677,69 @@ export class TGraph {
 }
 
 /* ── Hash table (separate chaining) ──────────────────────────────────── */
+
+/**
+ * A key → value table (a hash map as the program sees it: counts, last seen
+ * index, prefix sums seen…). An entry keeps its id while its value changes, so
+ * an update flashes in place; roles are set per key.
+ */
+export class TMap {
+  id: string
+  label?: string
+  entries: { id: string; k: Scalar; v: Scalar }[] = []
+  roles: Record<string, Role> = {}
+  constructor(id: string, opts: { label?: string } = {}) {
+    this.id = id
+    this.label = opts.label
+  }
+  private at(k: Scalar) {
+    return this.entries.findIndex((e) => e.k === k)
+  }
+  has(k: Scalar) {
+    return this.at(k) >= 0
+  }
+  get(k: Scalar): Scalar | undefined {
+    const i = this.at(k)
+    return i >= 0 ? this.entries[i].v : undefined
+  }
+  /** Insert or overwrite; returns this. */
+  set(k: Scalar, v: Scalar) {
+    const i = this.at(k)
+    if (i >= 0) this.entries[i] = { ...this.entries[i], v }
+    else this.entries.push({ id: nextId(), k, v })
+    return this
+  }
+  /** Add `by` to a numeric value (missing keys start at 0). */
+  add(k: Scalar, by = 1) {
+    const cur = this.get(k)
+    return this.set(k, (typeof cur === 'number' ? cur : 0) + by)
+  }
+  delete(k: Scalar) {
+    const i = this.at(k)
+    if (i >= 0) {
+      const id = this.entries[i].id
+      this.entries.splice(i, 1)
+      delete this.roles[id]
+    }
+    return this
+  }
+  get size() {
+    return this.entries.length
+  }
+  /** Colour one key's row. */
+  mark(k: Scalar, role: Role) {
+    const i = this.at(k)
+    if (i >= 0) this.roles[this.entries[i].id] = role
+    return this
+  }
+  clear() {
+    this.roles = {}
+    return this
+  }
+  snap(): MapState {
+    return { kind: 'map', id: this.id, label: this.label, entries: this.entries.map((e) => ({ ...e })), roles: { ...this.roles } }
+  }
+}
 
 export class THash {
   id: string
@@ -802,7 +870,12 @@ export class TCalls {
     this.s.calls.push({ id: nextId(), name, vars: Object.entries(vars).map(([n, v]) => ({ id: nextId(), name: n, v })) })
     return this
   }
-  /** Rooms: a word under a room's name ("not here"), 0 being the innermost room. */
+  /** A call that finds no room: drawn as a dashed card that never became a frame. */
+  refuse(name: string, note?: string) {
+    this.s.calls.push({ id: nextId(), name, vars: [], note, refused: true })
+    return this
+  }
+  /** A word under a room's or a call's name ("not here"), 0 being the innermost one. An empty word hides a call's "waiting". */
   note(text: string | undefined, up = 0) {
     const c = this.call(up)
     if (c) c.note = text
@@ -1011,6 +1084,8 @@ export class Tracer {
   private hasOut = false
   /** Hard stop so a bad input can never hang the page. */
   limit = 2500
+  /** Draw the variables as boxes on the stage (a dry run), not only beside the code. */
+  varsOnStage = false
 
   array(id: string, values: Scalar[], opts?: ConstructorParameters<typeof TArray>[2]) {
     const a = new TArray(id, values, opts)
@@ -1075,6 +1150,12 @@ export class Tracer {
     this.live.push(f)
     return f
   }
+  /** A key → value table (counts, last-seen index, prefix sums seen). */
+  map(id: string, opts?: ConstructorParameters<typeof TMap>[1]) {
+    const m = new TMap(id, opts)
+    this.live.push(m)
+    return m
+  }
   meter(id: string, label?: string, marks?: { label: string; value: number }[]) {
     const m = new TMeter(id, label, marks)
     this.live.push(m)
@@ -1110,7 +1191,7 @@ export class Tracer {
     this.vars = next
     const structures: Structure[] = this.live.map((s) => s.snap())
     if (Object.keys(next).length) {
-      const v: VarsState = { kind: 'vars', id: '__vars', vars: { ...next }, changed, prev: was }
+      const v: VarsState = { kind: 'vars', id: '__vars', vars: { ...next }, changed, prev: was, ...(this.varsOnStage ? { onStage: true } : {}) }
       structures.push(v)
     }
     if (this.hasOut) {
@@ -1128,8 +1209,12 @@ export class TraceLimit extends Error {
   }
 }
 
-/** Run an algorithm body, turning the frame cap into a friendly final frame. */
-export function trace(body: (t: Tracer) => void): Frame[] {
+/**
+ * Run an algorithm body, turning the frame cap into a friendly final frame.
+ * `snug` draws it with tight spacing, for a picture with several parts whose
+ * text would shrink on a phone.
+ */
+export function trace(body: (t: Tracer) => void, opts: { snug?: boolean } = {}): Frame[] {
   const t = new Tracer()
   try {
     body(t)
@@ -1137,5 +1222,6 @@ export function trace(body: (t: Tracer) => void): Frame[] {
     if (!(e instanceof TraceLimit)) throw e
     t.frames.push({ step: '', note: 'The input is large, so the animation stops here. Try a smaller input to see every step.', structures: t.frames.at(-1)?.structures ?? [] })
   }
+  if (opts.snug) for (const f of t.frames) f.snug = true
   return t.frames
 }

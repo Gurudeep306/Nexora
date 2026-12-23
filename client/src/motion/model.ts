@@ -46,6 +46,8 @@ export type Shape = 'record' | 'cell' | 'circle' | 'bar' | 'gate' | 'keys' | 'do
 export type GateKind = 'and' | 'or' | 'not' | 'nand' | 'nor' | 'xor' | 'xnor' | 'buf'
 
 export interface Block {
+  /** record: narrow reference compartments, for a drawing with tight spacing. */
+  narrow?: boolean
   id: string
   /** The structure this block belongs to (layout and grouping). */
   of: string
@@ -58,7 +60,7 @@ export interface Block {
   tone: Tone
   /** The caption keeps a gap in any arrow that passes behind it (the call stack, where values rise between cards). */
   halo?: boolean
-  /** Blocks of a structure share a size per group (a table column, a gate kind). */
+  /** Blocks of a structure share a size per group (a table column, a gate kind). 'valued': a tree node whose `under` is a value to read, drawn clear of the edge it stands on. */
   group?: string
   /** State machines: an accepting state (double ring). */
   ring?: boolean
@@ -144,7 +146,7 @@ export interface Pointer {
  * function with what it captured): a variable that refers to one holds a
  * reference field to its first cell.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'loop' | 'frames'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'loop' | 'frames' | 'flow' | 'listing'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -178,12 +180,20 @@ export interface Structure {
   at?: Record<string, [number, number]>
   /** hash: chain head per bucket index. */
   chains?: (string | null)[]
-  /** array: small cells close together (bit strings, an input tape). */
+  /** array: small cells close together (bit strings, an input tape). grid, filemap: low boxes and narrow gaps, for a phone. tree: small nodes close together (a parse tree with 7 leaves on a phone). */
   dense?: boolean
   /** array: one short row with its name beside it, and no room kept for indexes or tags. */
   inline?: boolean
+  /** array: each cell as wide as its own text (words of a program), rows close together; for a line without pointers. */
+  fitted?: boolean
+  /** array: a line of program text. The characters stand close together without frames, and a range is a solid piece cut out of the line (a token). */
+  tape?: boolean
+  /** array: lines of code, one under the other, each starting at the same edge and without a frame; a range is a lit line. */
+  listing?: boolean
   /** array: lay the cells top to bottom (memory, registers). */
   vertical?: boolean
+  /** table, tree and dense grid: closer together, for a phone. A tight table or vertical array keeps no room for pointers beside its rows. */
+  tight?: boolean
   /** table: column names (headers). */
   columns?: string[]
   /** table: row ids in order; grid: row headers. */
@@ -210,6 +220,8 @@ export interface Structure {
   roots?: string[]
   /** tree: force the binary layout (left/right kept) or the general one. */
   binary?: boolean
+  /** tree: each node takes only its own width (small leaves beside a wide keyword), so a tree fits a phone. General layout only. */
+  packed?: boolean
   /** tree: colour and label of the edge parent → child, keyed "parent>child". Edges are drawn from `children`. */
   edgeStyle?: Record<string, { tone?: Tone; label?: string }>
   /** array: shaded ranges over cells (a window, the part still to sort); uses r0 = r1 = 0 and c0..c1. */
@@ -263,11 +275,22 @@ export interface Structure {
   /** loop: what each station does ("test", "body"), written inside the ring beside it. */
   jobs?: Record<string, string>
   /** frames: the calls, the first one first; `gives` is the box of the value being handed back. */
-  calls?: { id: string; name: string; vars: string[]; gives?: string; note?: string }[]
+  calls?: { id: string; name: string; vars: string[]; gives?: string; note?: string; refused?: boolean }[]
   /** frames: draw the calls as rooms, each inside the one before it (scopes), with `note` under a room's name. */
   rooms?: boolean
   /** frames: what lives outside the calls, each a row of cells; `far` ones stand in a second column. */
   objects?: { id: string; label: string; cells: string[]; far?: boolean }[]
+  /**
+   * flow: every arrow the run will ever draw, [from, to, link id], so its room
+   * is kept from the first step (flow.ts). `at` holds [column, row]; when the
+   * stage is too narrow for the columns, the blocks stand in one column in
+   * the order of `order`.
+   */
+  flow?: [string, string, string][]
+  /** listing: where the code is cut: the line a group starts at, and the group's name. */
+  cuts?: { before: string; name: string }[]
+  /** listing: a few words beside a line (why it is a leader, what changed it). */
+  beside?: Record<string, { text: string; tone?: Tone }>
   /** list: records without a slot, shown floating under the row, beside the record they join. */
   float?: Record<string, string | null>
 }
@@ -290,6 +313,8 @@ export interface Frame {
   pointers: Pointer[]
   vars: Record<string, string>
   note: Note
+  /** Tight spacing (a drawing that must stay readable on a phone): no room is kept for tags or captions the run never has. */
+  snug?: boolean
 }
 
 /** One adjustable input of a lesson (the inputs panel). */

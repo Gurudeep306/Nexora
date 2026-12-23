@@ -1,0 +1,37 @@
+{
+  "kind": "compiler",
+  "view": "ll/reason",
+  "title": "Four checks",
+  "hint": "Try each grammar: the last check always decides.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Left recursive",
+        "lines": [
+          "S → S a | b"
+        ]
+      },
+      {
+        "name": "Common start",
+        "lines": [
+          "S → a b | a c"
+        ]
+      },
+      {
+        "name": "Dangling else",
+        "lines": [
+          "S → i S R | a",
+          "R → e S | ε"
+        ]
+      },
+      {
+        "name": "Only the table sees it",
+        "lines": [
+          "S → A a b",
+          "A → a | ε"
+        ]
+      }
+    ]
+  }
+}
