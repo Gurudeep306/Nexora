@@ -213,11 +213,11 @@ lessons keep their old page id where the lesson still exists.
 | 1 | Plan, format v2, syllabus | in progress |
 | 2 | Start here | planned |
 | 3 | Complexity | planned (old version live) |
-| 4 | Arrays | planned (old version live) |
-| 5 | Strings | planned |
-| 6 | Math for DSA | planned (old version live) |
-| 7 | Recursion | planned |
-| 8 | Bit manipulation | planned |
+| 4 | Arrays | done: 12 lessons in format 2, 52 problems (Level 2 pattern problems kept on the cheatsheet until their chapters ship) |
+| 5 | Strings | done: 9 lessons in format 2, 21 animations, 76 quiz questions, 40 problems with solutions in 5 languages |
+| 6 | Math for DSA | done: 14 lessons in format 2 (new pigeonhole lesson), 48 animations, 168 quiz questions, 50 problems |
+| 7 | Recursion | done: 10 lessons in format 2, 15 animations, 75 quiz questions, 35 problems with solutions in 5 languages |
+| 8 | Bit manipulation | done: 10 lessons in format 2, 18 animations, 80 quiz questions, 35 problems with solutions in 5 languages |
 | 9 | Hashing | planned |
 | 10 | Prefix sums | planned |
 | 11 | Two pointers | planned |

@@ -614,28 +614,31 @@
        "id": "arrays",
        "title": "Arrays",
        "href": "/courses/dsa/arrays",
-       "pages": 24
+       "pages": 12
       },
       {
        "id": "strings",
        "title": "Strings",
-       "href": "/courses/dsa/strings"
+       "href": "/courses/dsa/strings",
+       "pages": 9
       },
       {
        "id": "math",
        "title": "Math for DSA",
        "href": "/courses/dsa/math",
-       "pages": 16
+       "pages": 14
       },
       {
        "id": "recursion",
        "title": "Recursion",
-       "href": "/courses/dsa/recursion"
+       "href": "/courses/dsa/recursion",
+       "pages": 10
       },
       {
        "id": "bits",
        "title": "Bit manipulation",
-       "href": "/courses/dsa/bits"
+       "href": "/courses/dsa/bits",
+       "pages": 10
       }
      ],
      "at": [
