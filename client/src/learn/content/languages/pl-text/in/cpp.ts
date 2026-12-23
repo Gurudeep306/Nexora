@@ -15,7 +15,7 @@ std::string s = "aéन🙂";   // @start,char
 std::cout << s.size() << "\n";   // @count
 `,
     'pl-text-escape': prog`
-std::string s = "a\t\"b";   // @start,plain,pair
+std::string s = "a\t\"";   // @start,plain,pair
 std::cout << s << "\n";   // @print
 `,
     'pl-text-join': prog`
