@@ -3760,6 +3760,7 @@
       }
     },
     "cse-2017-1-cs-52": {
+      "shortcut": "Cross out the numbers: they need no register. What is left is a chain, $((b + c) + d)$, joined with a single a. A chain needs 2.\n\n- **Works when:** numbers may sit inside the instruction (“immediate operands”).\n- **Fails when:** numbers must be loaded. Then $a - 1$ needs 2 as well, both sides are equal, and the answer is 3.",
       "approach": "Draw the expression tree and use Sethi–Ullman-style ordering: evaluate the deeper right subtree first with 2 registers, then the left. Constants are immediates, so they need no register.",
       "concepts": [
         "Register allocation",

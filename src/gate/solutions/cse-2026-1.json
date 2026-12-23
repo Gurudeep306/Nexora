@@ -5292,7 +5292,7 @@
           "reason": "$g*k$ is computed in both B2 and B3 with $g, k$ untouched; nothing else is available on all paths."
         }
       ],
-      "shortcut": "For each expression in B4/B5 ask two questions: is it computed on *both* branches, and are its operands untouched afterwards? $g*k$: yes/yes. $b+i$: yes/no ($b$ changes in B3). $c+m$: no (missing in B2).",
+      "shortcut": "Two questions for each expression: on every path? operands untouched? $g*k$ is in B2 and in B3, and nobody writes g or k: redundant in B4. $b+i$: B3 writes b, so not in B4. $c+m$: B2 does not compute it, so not in B5. Hence B4 {g*k} and B5 {}, option (D).\n\n- **Works when:** you take one expression at a time and list the names each block writes.\n- **Fails when:** you read the text from top to bottom. B2 and B3 are two paths, not one after the other.",
       "pitfalls": [
         "Treating $c+m$ as available because B3 computes it: availability needs **all** paths (meet = intersection).",
         "Missing that $b = c+m$ in B3 kills $b+i$ from B1.",

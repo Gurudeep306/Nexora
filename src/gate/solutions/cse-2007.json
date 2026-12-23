@@ -3605,6 +3605,7 @@
       "shortcut": "P: try `S → a S | a`. It is regular and both choices start with a, so P is false. Q: a DFA reads without guessing, so its grammar is LR(1). **C**.\n\n- **Works when:** one statement speaks of **grammars** and the other of **sets**.\n- **Fails when:** you treat both alike. “Every regular **set** has an LL(1) grammar” is true, although P is false."
     },
     "cse-2007-cs-54": {
+      "shortcut": "Here the **first** operand may stay in memory, so load only leaves that are second operands: b and d. e and the t's need no MOV. Add one MOV for the final store: $2 + 1 = 3$.\n\n- **Works when:** two registers are enough, as here, where the label is 2.\n- **Fails when:** only one register exists. A temporary must be stored and the count rises.",
       "approach": "Evaluate the deepest subexpression first so that each result stays in a register: compute $t_3=e-(c+d)$ in R1, $t_1$ in R2, combine with a register-register SUB, and store once. Only loads of the first operand and the final store need MOV.",
       "concepts": [
         "Code generation",

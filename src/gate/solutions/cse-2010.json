@@ -3147,6 +3147,7 @@
       "verification": "Two-node list 1→2: q=1, p=2; D gives 1->next=NULL, 2->next=1, head=2 → 2→1 ✓."
     },
     "cse-2010-cs-37": {
+      "shortcut": "One number down the code, minus the operands read for the last time, plus 1: $1, 2, 3$, then $3 - 2 + 1 = 2$, $2 - 1 + 1 = 2$, then `f = c + e` loses nothing: 3. Then $3 - 2 + 1 = 2$, and it stays 2. Largest: 3, option B.\n\n- **Works when:** there are no branches and every result is read.\n- **Fails when:** you count names. There are six names here.",
       "approach": "Do liveness analysis in the given order: the minimum registers without spilling equals the maximum number of simultaneously live values.",
       "concepts": [
         "Liveness analysis",

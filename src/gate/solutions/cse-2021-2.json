@@ -3166,6 +3166,7 @@
       "verification": "Same argument in $\\mathbb{R}^2$: at most 2 perpendicular non-zero vectors, e.g. (1,0) and (0,1)."
     },
     "cse-2021-2-cs-38": {
+      "shortcut": "No gap, no change. Nothing runs between $S_1$ and $S_2$, so the place after $S_1$ is the place before $S_2$: OUT($S_1$) = IN($S_2$), option (A). To refute (C), let $S_2$ write b, needed later: b is in OUT($S_2$) and not in OUT($S_1$).\n\n- **Works when:** $S_2$ is the only statement that can follow $S_1$.\n- **Fails when:** $S_1$ has several successors. Then OUT is the union of their INs.",
       "approach": "Use the backward data-flow equations of liveness: OUT of a statement is the union of IN over its successors. Inside a basic block, S1 has exactly one successor, S2.",
       "concepts": [
         "Liveness analysis",
