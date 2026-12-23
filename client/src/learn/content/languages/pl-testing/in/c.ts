@@ -374,16 +374,16 @@ int main(void) {
       code: prog`
 #include <stdio.h>
 
-int average(const int marks[], int count) {
+void show(const int marks[], int count) {
     int sum = 0;
     for (int i = 0; i < count; i++) sum += marks[i];
-    return sum / count;
+    printf("average %d\n", sum / count);
 }
 
 int main(void) {
     int marks[] = {80, 90};
-    printf("average %d\n", average(marks, 2));
-    printf("average %d\n", average(marks, 0));
+    show(marks, 2);
+    show(marks, 0);
     return 0;
 }
 `,
@@ -391,25 +391,25 @@ int main(void) {
       kind: 'runtime',
       shows: 'average 85\nFloating point exception (core dumped)\n',
       match: 'Floating point exception',
-      why: 'A new class has no marks yet, so it divides by 0, and the program is stopped. (The message says "floating point", but these are whole numbers.) No test had asked for an empty list.',
+      why: 'With no marks it divides by 0, and the program is stopped. (The message says “floating point”, but these are whole numbers.) The empty list is an edge, and no test had asked for it. The repair says so instead of making up a mark.',
       fix: prog`
 #include <stdio.h>
 
-int average(const int marks[], int count) {
+void show(const int marks[], int count) {
     int sum = 0;
     for (int i = 0; i < count; i++) sum += marks[i];
-    if (count == 0) return 0;
-    return sum / count;
+    if (count == 0) printf("no marks\n");
+    else printf("average %d\n", sum / count);
 }
 
 int main(void) {
     int marks[] = {80, 90};
-    printf("average %d\n", average(marks, 2));
-    printf("average %d\n", average(marks, 0));
+    show(marks, 2);
+    show(marks, 0);
     return 0;
 }
 `,
-      out: 'average 85\naverage 0\n',
+      out: 'average 85\nno marks\n',
     },
     self: {
       code: prog`

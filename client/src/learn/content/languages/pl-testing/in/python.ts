@@ -303,26 +303,28 @@ print("all fine")
     },
     empty: {
       code: prog`
-def average(marks):
-    return sum(marks) // len(marks)
+def show(marks):
+    print("average", sum(marks) // len(marks))
 
-print("average", average([80, 90]))
-print("average", average([]))
+show([80, 90])
+show([])
 `,
       line: 2,
       kind: 'runtime',
-      shows: 'average 85\nTraceback (most recent call last):\n  File "main.py", line 5, in <module>\n    print("average", average([]))\n                     ~~~~~~~^^^^\n  File "main.py", line 2, in average\n    return sum(marks) // len(marks)\n           ~~~~~~~~~~~^^~~~~~~~~~~~\nZeroDivisionError: integer division or modulo by zero\n',
+      shows: 'average 85\nTraceback (most recent call last):\n  File "main.py", line 5, in <module>\n    show([])\n    ~~~~^^^^\n  File "main.py", line 2, in show\n    print("average", sum(marks) // len(marks))\n                     ~~~~~~~~~~~^^~~~~~~~~~~~\nZeroDivisionError: integer division or modulo by zero\n',
       match: 'ZeroDivisionError',
-      why: 'A new class has no marks yet, so it divides by 0. The empty list is an edge, and no test had asked for it.',
+      why: 'With no marks it divides by 0. The empty list is an edge, and no test had asked for it. The repair says so instead of making up a mark.',
       fix: prog`
-def average(marks):
-    if not marks: return 0
-    return sum(marks) // len(marks)
+def show(marks):
+    if not marks:
+        print("no marks")
+        return
+    print("average", sum(marks) // len(marks))
 
-print("average", average([80, 90]))
-print("average", average([]))
+show([80, 90])
+show([])
 `,
-      out: 'average 85\naverage 0\n',
+      out: 'average 85\nno marks\n',
     },
     self: {
       code: prog`

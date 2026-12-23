@@ -320,31 +320,31 @@ console.log('all fine')
     },
     empty: {
       code: prog`
-function average(marks) {
+function show(marks) {
   let sum = 0
   for (const mark of marks) sum += mark
-  return sum / marks.length
+  console.log('average', sum / marks.length)
 }
 
-console.log('average', average([80, 90]))
-console.log('average', average([]))
+show([80, 90])
+show([])
 `,
       line: 4,
       kind: 'wrong',
       shows: 'average 85\naverage NaN\n',
-      why: 'A new class has no marks yet. 0 / 0 is NaN in JavaScript, "not a number", and nothing stops. The empty list is an edge, and no test had asked for it.',
+      why: 'With no marks it is 0 / 0, which is `NaN` in JavaScript, “not a number”, and nothing stops. The empty list is an edge, and no test had asked for it. The repair says so instead of making up a mark.',
       fix: prog`
-function average(marks) {
+function show(marks) {
   let sum = 0
   for (const mark of marks) sum += mark
-  if (marks.length === 0) return 0
-  return sum / marks.length
+  if (marks.length === 0) console.log('no marks')
+  else console.log('average', sum / marks.length)
 }
 
-console.log('average', average([80, 90]))
-console.log('average', average([]))
+show([80, 90])
+show([])
 `,
-      out: 'average 85\naverage 0\n',
+      out: 'average 85\nno marks\n',
     },
     self: {
       code: prog`

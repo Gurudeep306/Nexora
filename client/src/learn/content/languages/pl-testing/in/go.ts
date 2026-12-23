@@ -426,46 +426,47 @@ package main
 
 import "fmt"
 
-func average(marks []int) int {
+func show(marks []int) {
 	sum := 0
 	for _, mark := range marks {
 		sum += mark
 	}
-	return sum / len(marks)
+	fmt.Println("average", sum/len(marks))
 }
 
 func main() {
-	fmt.Println("average", average([]int{80, 90}))
-	fmt.Println("average", average([]int{}))
+	show([]int{80, 90})
+	show([]int{})
 }
 `,
       line: 10,
       kind: 'runtime',
-      shows: 'average 85\npanic: runtime error: integer divide by zero\n\ngoroutine 1 [running]:\nmain.average(...)\n\tmain.go:10\n',
+      shows: 'average 85\npanic: runtime error: integer divide by zero\n\ngoroutine 1 [running]:\nmain.show(...)\n\tmain.go:10\n',
       match: 'integer divide by zero',
-      why: 'A new class has no marks yet, so it divides by 0. The empty list is an edge, and no test had asked for it.',
+      why: 'With no marks it divides by 0. The empty list is an edge, and no test had asked for it. The repair says so instead of making up a mark.',
       fix: prog`
 package main
 
 import "fmt"
 
-func average(marks []int) int {
+func show(marks []int) {
 	sum := 0
 	for _, mark := range marks {
 		sum += mark
 	}
 	if len(marks) == 0 {
-		return 0
+		fmt.Println("no marks")
+		return
 	}
-	return sum / len(marks)
+	fmt.Println("average", sum/len(marks))
 }
 
 func main() {
-	fmt.Println("average", average([]int{80, 90}))
-	fmt.Println("average", average([]int{}))
+	show([]int{80, 90})
+	show([]int{})
 }
 `,
-      out: 'average 85\naverage 0\n',
+      out: 'average 85\nno marks\n',
     },
     self: {
       code: prog`

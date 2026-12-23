@@ -370,39 +370,39 @@ int main() {
 #include <iostream>
 #include <vector>
 
-int average(const std::vector<int>& marks) {
+void show(const std::vector<int>& marks) {
     int sum = 0;
     for (int mark : marks) sum += mark;
-    return sum / static_cast<int>(marks.size());
+    std::cout << "average " << sum / static_cast<int>(marks.size()) << "\n";
 }
 
 int main() {
-    std::cout << "average " << average({80, 90}) << "\n";
-    std::cout << "average " << average({}) << "\n";
+    show({80, 90});
+    show({});
 }
 `,
       line: 7,
       kind: 'runtime',
       shows: 'average 85\nFloating point exception (core dumped)\n',
       match: 'Floating point exception',
-      why: 'A new class has no marks yet, so it divides by 0, and the program is stopped. (The message says "floating point", but these are whole numbers.) No test had asked for an empty list.',
+      why: 'With no marks it divides by 0, and the program is stopped. (The message says “floating point”, but these are whole numbers.) The empty list is an edge, and no test had asked for it. The repair says so instead of making up a mark.',
       fix: prog`
 #include <iostream>
 #include <vector>
 
-int average(const std::vector<int>& marks) {
+void show(const std::vector<int>& marks) {
     int sum = 0;
     for (int mark : marks) sum += mark;
-    if (marks.empty()) return 0;
-    return sum / static_cast<int>(marks.size());
+    if (marks.empty()) std::cout << "no marks\n";
+    else std::cout << "average " << sum / static_cast<int>(marks.size()) << "\n";
 }
 
 int main() {
-    std::cout << "average " << average({80, 90}) << "\n";
-    std::cout << "average " << average({}) << "\n";
+    show({80, 90});
+    show({});
 }
 `,
-      out: 'average 85\naverage 0\n',
+      out: 'average 85\nno marks\n',
     },
     self: {
       code: prog`

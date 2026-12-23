@@ -372,39 +372,39 @@ public class Main {
     empty: {
       code: prog`
 public class Main {
-    static int average(int[] marks) {
+    static void show(int[] marks) {
         int sum = 0;
         for (int mark : marks) sum += mark;
-        return sum / marks.length;
+        System.out.println("average " + sum / marks.length);
     }
 
     public static void main(String[] args) {
-        System.out.println("average " + average(new int[] {80, 90}));
-        System.out.println("average " + average(new int[] {}));
+        show(new int[] {80, 90});
+        show(new int[] {});
     }
 }
 `,
       line: 5,
       kind: 'runtime',
-      shows: 'average 85\nException in thread "main" java.lang.ArithmeticException: / by zero\n\tat Main.average(Main.java:5)\n\tat Main.main(Main.java:10)\n',
+      shows: 'average 85\nException in thread "main" java.lang.ArithmeticException: / by zero\n\tat Main.show(Main.java:5)\n\tat Main.main(Main.java:10)\n',
       match: 'ArithmeticException: / by zero',
-      why: 'A new class has no marks yet, so it divides by 0. The empty list is an edge, and no test had asked for it.',
+      why: 'With no marks it divides by 0. The empty list is an edge, and no test had asked for it. The repair says so instead of making up a mark.',
       fix: prog`
 public class Main {
-    static int average(int[] marks) {
+    static void show(int[] marks) {
         int sum = 0;
         for (int mark : marks) sum += mark;
-        if (marks.length == 0) return 0;
-        return sum / marks.length;
+        if (marks.length == 0) System.out.println("no marks");
+        else System.out.println("average " + sum / marks.length);
     }
 
     public static void main(String[] args) {
-        System.out.println("average " + average(new int[] {80, 90}));
-        System.out.println("average " + average(new int[] {}));
+        show(new int[] {80, 90});
+        show(new int[] {});
     }
 }
 `,
-      out: 'average 85\naverage 0\n',
+      out: 'average 85\nno marks\n',
     },
     self: {
       code: prog`
