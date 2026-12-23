@@ -9,11 +9,12 @@ const pack: LangPack = {
 int age = 19;   // @make
 int copy = age;   // @copy
 age = 30;   // @change
-System.out.println(age + " " + copy);   // @print
+System.out.println(   // @print
+  age + " " + copy);   // @print
 `,
     'pl-var-swap': prog`
-int a = 5;   // @start
-int b = 9;
+int a = {=a};   // @start
+int b = {=b};
 int temp = a;   // @save
 a = b;   // @move
 b = temp;   // @back
@@ -35,6 +36,7 @@ System.out.println(SEATS);   // @end
 int bestScore = 92;   // @good
 int 2nd_score = 85;   // @digit
 int best score = 92;   // @space
+int return = 90;   // @kept
 `,
   },
   syntax: {
@@ -165,22 +167,22 @@ public class Main {
       code: prog`
 public class Main {
     public static void main(String[] args) {
-        final int PRICE = 40;
+        final int PRICE = 50;
         System.out.println(PRICE * 2);
         System.out.println(PRICE * 5);
     }
 }
 `,
-      out: '80\n200\n',
+      out: '100\n250\n',
     },
     capitals: {
       code: prog`
 public class Main {
     public static void main(String[] args) {
-        final int MAX = 100;
-        int max = 64;
-        System.out.println(max);
-        System.out.println(MAX);
+        final int SCORE = 100;
+        int score = 64;
+        System.out.println(score);
+        System.out.println(SCORE);
     }
 }
 `,
@@ -197,6 +199,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'wrong',
       shows: 'age\n',
       why: 'In quotes, age is just three letters. Without quotes it means the value.',
@@ -222,6 +225,7 @@ public class Main {
     }
 }
 `,
+      line: [5, 6],
       kind: 'wrong',
       shows: '9 9\n',
       why: 'The first line overwrites a, so its 5 is gone. The second line copies 9 back into b. Save one value first.',
@@ -248,6 +252,7 @@ public class Main {
     }
 }
 `,
+      line: 3,
       kind: 'compile',
       shows: 'Main.java:3: error: incompatible types: String cannot be converted to int\n        int age = "19";\n                  ^',
       match: 'incompatible types',
@@ -272,6 +277,7 @@ public class Main {
     }
 }
 `,
+      line: 4,
       kind: 'compile',
       shows: 'Main.java:4: error: cannot assign a value to final variable SEATS\n        SEATS = 80;\n        ^',
       match: 'final variable',
@@ -286,28 +292,29 @@ public class Main {
 `,
       out: '72\n',
     },
-    space: {
+    kept: {
       code: prog`
 public class Main {
     public static void main(String[] args) {
-        int best score = 92;
-        System.out.println(best);
+        int return = 90;
+        System.out.println(return * 2);
     }
 }
 `,
+      line: [3, 4],
       kind: 'compile',
-      shows: 'Main.java:3: error: \';\' expected\n        int best score = 92;\n                ^',
-      match: '\';\' expected',
-      why: 'A space ends a name, so score is an extra word nobody expected. Write bestScore.',
+      shows: 'Main.java:3: error: not a statement\n        int return = 90;\n        ^\nMain.java:3: error: \';\' expected\n        int return = 90;\n           ^',
+      match: 'not a statement',
+      why: 'return is one of the language\'s own words, so it can\'t be a name. That confuses the compiler. Write returnFare.',
       fix: prog`
 public class Main {
     public static void main(String[] args) {
-        int bestScore = 92;
-        System.out.println(bestScore);
+        int returnFare = 90;
+        System.out.println(returnFare * 2);
     }
 }
 `,
-      out: '92\n',
+      out: '180\n',
     },
   },
   arrange: {
@@ -336,61 +343,93 @@ public class Main {
   makes: {
     apples: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int apples = 7;
+        // This part reads apples.
+        Scanner in = new Scanner(System.in);
+        int apples = in.nextInt();
+
         System.out.println(apples);
-        // your code here
+        // add 5 to apples, then print it again
     }
 }
 `,
+      idiom: '`apples += 5` says the same, shorter. Most programmers write it that way.',
     },
     rotate: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int a = 1;
-        int b = 2;
-        int c = 3;
+        // This part reads a, b and c.
+        Scanner in = new Scanner(System.in);
+        int a = in.nextInt();
+        int b = in.nextInt();
+        int c = in.nextInt();
+
         // your code here
         System.out.println(a + " " + b + " " + c);
     }
 }
 `,
+      idiom: 'Exactly this: Java has no shorter way. The name `temp` tells everyone what it is for.',
     },
     'half-rupee': {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int price = 99;
+        // This part reads price.
+        Scanner in = new Scanner(System.in);
+        double price = in.nextDouble();
+
+        // your code here
         System.out.println(price);
     }
 }
 `,
+      idiom: '`double` is the usual decimal type; `var higher = price + 0.5;` lets the compiler choose it.',
     },
     'bigger-bus': {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         final int SEATS = 40;
+        // This part reads buses.
+        Scanner in = new Scanner(System.in);
+        int buses = in.nextInt();
+
         System.out.println(SEATS);
         System.out.println(SEATS * 2);
-        System.out.println(SEATS * 7);
+        System.out.println(SEATS * buses);
     }
 }
 `,
+      idiom: 'A constant shared by a class is written `static final int SEATS = 50;`, above the methods.',
     },
     room: {
       starter: prog`
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        int length = 12;
-        int width = 5;
+        // This part reads length and width.
+        Scanner in = new Scanner(System.in);
+        int length = in.nextInt();
+        int width = in.nextInt();
+
         System.out.println(length * width);
         // your code here
     }
 }
 `,
+      idiom: 'In a longer program, give the result a name too: `perimeter` says more than the sum does.',
     },
   },
   questions: {

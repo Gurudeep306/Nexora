@@ -10,7 +10,7 @@ function fact(n) {
   const rest = fact(n - 1);      // @call,ret
   return n * rest;               // @give
 }
-console.log(fact(n));            // @start,done`,
+console.log(fact({=n}));         // @start,done`,
     'pl-rec-sum': prog`
 function total(xs) {
   if (xs.length === 0) return 0; // @base
@@ -25,14 +25,14 @@ function steps(n) {
   steps(n - 1);
   console.log("up", n);          // @after
 }
-steps(n);                        // @start,done`,
+steps({=n});                     // @start,done`,
     'pl-rec-fib': prog`
 function fib(n) {
   if (n < 2) return n;           // @base
   return fib(n - 1)              // @call
     + fib(n - 2);                // @ret
 }
-console.log(fib(n));             // @start,done`,
+console.log(fib({=n}));          // @start,done`,
     'pl-rec-depth': prog`
 function upTo(n) {
   if (n === 0) return 0;         // @base
@@ -40,7 +40,7 @@ function upTo(n) {
 }
 
 let total = 0;                   // @loop
-for (let k = 1; k <= n; k++)
+for (let k = 1; k <= {=n}; k++)
   total += k;                    // @add
 console.log(total);              // @done`,
   },
@@ -224,6 +224,7 @@ function fact(n) {
 console.log(fact(4));
 `,
       kind: 'wrong',
+      line: 2,
       shows: '0\n',
       why: 'The last call answers 0, and every call above it multiplies by that. A base case must be the true answer for the smallest problem.',
       fix: prog`
@@ -247,6 +248,7 @@ function digitSum(n) {
 console.log(digitSum(508));
 `,
       kind: 'wrong',
+      line: [3, 4],
       shows: '8\n',
       why: 'The inner call did hand back an answer, and nobody took it. Its result has to be added.',
       fix: prog`
@@ -270,6 +272,7 @@ function countdown(n) {
 countdown(3);
 `,
       kind: 'wrong',
+      line: [3, 4],
       shows: '1\n2\n3\n',
       why: 'Printing waits until the smaller countdown is over. Print first, then call.',
       fix: prog`
@@ -299,6 +302,7 @@ console.log(fib(20));
 console.log(calls, "calls");
 `,
       kind: 'wrong',
+      line: 4,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
@@ -327,6 +331,7 @@ function pairs(n) {
 console.log(pairs(7));
 `,
       kind: 'runtime',
+      line: 2,
       shows: 'RangeError: Maximum call stack size exceeded',
       match: 'Maximum call stack size exceeded',
       why: '7, 5, 3, 1, −1 and on: it jumps over 0. A base case has to catch every way down.',
@@ -379,6 +384,7 @@ function power(b, e) {
 const [b, e] = require("fs").readFileSync(0, "utf8").trim().split(" ").map(Number);
 console.log(power(b, e));
 `,
+      idiom: '`b ** e` does it.',
     },
     digits: {
       starter: prog`
@@ -389,6 +395,7 @@ function digits(n) {
 
 console.log(digits(Number(require("fs").readFileSync(0, "utf8"))));
 `,
+      idiom: '`String(n).length` is the short way.',
     },
     there: {
       starter: prog`
@@ -400,6 +407,7 @@ function thereAndBack(n) {
 
 thereAndBack(Number(require("fs").readFileSync(0, "utf8")));
 `,
+      idiom: 'Two loops do it as well. For lists and trees, the way back is free.',
     },
     climb: {
       starter: prog`
@@ -410,6 +418,7 @@ function climb(n) {
 
 console.log(climb(Number(require("fs").readFileSync(0, "utf8"))));
 `,
+      idiom: 'For n = 40 this is slow. A `Map` of known answers makes it quick.',
     },
     loop: {
       starter: prog`
@@ -422,6 +431,7 @@ function upTo(n) {
 
 console.log(upTo(Number(require("fs").readFileSync(0, "utf8"))));
 `,
+      idiom: '`n * (n + 1) / 2` needs no loop at all.',
     },
   },
   questions: {

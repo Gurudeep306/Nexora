@@ -11,11 +11,13 @@ static int fact(int n) {
     return n * rest;             // @give
 }
 // in main
-System.out.println(fact(n));     // @start,done`,
+System.out.println(fact({=n}));  // @start,done`,
     'pl-rec-sum': prog`
-static int total(List<Integer> xs) {
+static int total(
+        List<Integer> xs) {
     if (xs.isEmpty()) return 0;  // @base
-    int rest = total(xs.subList(1, xs.size())); // @call,ret
+    int rest = total(            // @call,ret
+        xs.subList(1, xs.size()));
     return xs.get(0) + rest;     // @give
 }
 // in main
@@ -23,12 +25,14 @@ int sum = total(xs);             // @start,done`,
     'pl-rec-order': prog`
 static void steps(int n) {
     if (n == 0) return;          // @base
-    System.out.println("down " + n); // @before
+    System.out.println(          // @before
+        "down " + n);
     steps(n - 1);
-    System.out.println("up " + n); // @after
+    System.out.println(          // @after
+        "up " + n);
 }
 // in main
-steps(n);                        // @start,done`,
+steps({=n});                     // @start,done`,
     'pl-rec-fib': prog`
 static int fib(int n) {
     if (n < 2) return n;         // @base
@@ -36,7 +40,7 @@ static int fib(int n) {
          + fib(n - 2);           // @ret
 }
 // in main
-System.out.println(fib(n));      // @start,done`,
+System.out.println(fib({=n}));   // @start,done`,
     'pl-rec-depth': prog`
 static int upTo(int n) {
     if (n == 0) return 0;        // @base
@@ -44,7 +48,7 @@ static int upTo(int n) {
 }
 
 int total = 0;                   // @loop
-for (int k = 1; k <= n; k++)
+for (int k = 1; k <= {=n}; k++)
     total += k;                  // @add
 System.out.println(total);       // @done`,
   },
@@ -252,6 +256,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 3,
       shows: '0\n',
       why: 'The last call answers 0, and every call above it multiplies by that. A base case must be the true answer for the smallest problem.',
       fix: prog`
@@ -283,6 +288,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: [4, 5],
       shows: '8\n',
       why: 'The inner call did hand back an answer, and nobody took it. Its result has to be added.',
       fix: prog`
@@ -314,6 +320,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: [4, 5],
       shows: '1\n2\n3\n',
       why: 'Printing waits until the smaller countdown is over. Print first, then call.',
       fix: prog`
@@ -352,6 +359,7 @@ public class Main {
 }
 `,
       kind: 'wrong',
+      line: 5,
       shows: '6765\n21891 calls\n',
       why: 'Every call makes a new, empty memo. To be remembered, answers must live outside the call.',
       fix: prog`
@@ -389,6 +397,7 @@ public class Main {
 }
 `,
       kind: 'runtime',
+      line: 3,
       shows: 'Exception in thread "main" java.lang.StackOverflowError',
       match: 'StackOverflowError',
       why: '7, 5, 3, 1, −1 and on: it jumps over 0. A base case has to catch every way down.',
@@ -463,6 +472,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`Math.pow` gives a `double`. For big whole powers there is `BigInteger.pow`.',
     },
     digits: {
       starter: prog`
@@ -479,6 +489,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`String.valueOf(n).length()` is the short way.',
     },
     there: {
       starter: prog`
@@ -496,6 +507,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'Two loops do it as well. For lists and trees, the way back is free.',
     },
     climb: {
       starter: prog`
@@ -512,6 +524,7 @@ public class Main {
     }
 }
 `,
+      idiom: 'For n = 40 this is slow. Two variables in a loop answer at once.',
     },
     loop: {
       starter: prog`
@@ -530,6 +543,7 @@ public class Main {
     }
 }
 `,
+      idiom: '`LongStream.rangeClosed(1, n).sum()` is the stream version.',
     },
   },
   questions: {

@@ -33,12 +33,14 @@ export const fact: Algorithm = {
         S.push('fact', { n: k })
         if (k > 1) t.step('call', `fact(${k}) needs fact(${k - 1}) first. ${k === n ? 'It has to wait.' : 'It waits too, with its own n.'}`)
       }
+      if (n === 1) t.ask({ q: 'Will fact(1) call itself again?', answer: 'no', wrong: ['yes', 'yes, for ever'] })
       let r = 1
       S.gives(1)
-      t.step('base', 'n is 1. This call knows its answer without asking anyone.')
+      t.step('base', 'n is 1: the answer is 1, without another call.')
       for (let k = 2; k <= n; k++) {
+        if (k === 2) t.ask({ q: 'Who gets this answer?', answer: 'fact(2)', wrong: n > 2 ? [`fact(${n})`, home(lang)] : [home(lang), 'nobody'] })
         S.pop('rest')
-        t.step('ret', `The answer ${r} lands in the call that waited, where n is ${k}.`)
+        t.step('ret', `${r} lands in the call that waited, where n is ${k}.`)
         const was = r
         r *= k
         S.clear().gives(r)
@@ -70,9 +72,10 @@ export const sum: Algorithm = {
       t.step('start', `Add up ${xs.length === 1 ? 'a list of one' : `${xs.length} numbers`}, without a loop.`)
       for (let i = 1; i <= xs.length; i++) {
         S.push('total', { xs: show(i) })
-        if (i < xs.length) t.step('call', `Set ${xs[i - 1]} aside. A new call gets the rest, one number shorter.`)
+        if (i < xs.length) t.step('call', `Set ${xs[i - 1]} aside. A new call gets the rest.`)
       }
       let r = 0
+      t.ask({ q: 'What is the sum of an empty list?', answer: '0', wrong: ['an error', '1'] })
       S.gives(0)
       t.step('base', 'Nothing is left to add. The sum of an empty list is 0.')
       for (let i = xs.length - 1; i >= 0; i--) {
@@ -103,15 +106,17 @@ export const order: Algorithm = {
     return trace((t) => {
       const S = t.calls('calls', 'Call stack')
       S.push(home(lang))
-      t.step('start', 'steps prints twice: once before it calls itself, once after.')
+      t.step('start', 'steps prints before it calls itself, and after.')
       for (let k = n; k >= 1; k--) {
         S.clear().push('steps', { n: k }).role('n', 'active')
         t.print(`down ${k}`)
-        t.step('before', k === n ? `The first line prints down ${k} at once. The last line has to wait for the call.` : `down ${k}, then another call. ${n - k + 1} calls are waiting to say up.`)
+        t.step('before', k === n ? `down ${k} is printed at once. The last line has to wait.` : `down ${k}, then another call. ${n - k + 1} wait to say up.`)
       }
+      if (!n) t.ask({ q: 'What will steps(0) print?', answer: 'nothing', wrong: ['down 0', 'up 0'] })
       S.clear().push('steps', { n: 0 })
       t.step('base', n ? 'n is 0: turn around. This call prints nothing.' : 'n is 0 already. Nothing is printed at all.')
       for (let k = 1; k <= n; k++) {
+        if (k === 1) t.ask({ q: 'The calls end now. What prints first?', answer: 'up 1', wrong: n > 1 ? [`up ${n}`, 'up 0'] : ['up 0', 'down 1'] })
         S.clear().pop().role('n', 'active')
         t.print(`up ${k}`)
         t.step('after', k === 1 ? 'The newest waiting call goes on first: up 1.' : `Its caller goes on where it stopped: up ${k}.`)
@@ -128,11 +133,11 @@ export const fib: Algorithm = {
   id: 'pl-rec-fib',
   title: 'Two calls make a tree',
   legend: { active: 'running now', done: 'answered', compare: 'worked out before' },
-  inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 5, hint: '1 to 5' }],
-  random: () => ({ n: String(rint(3, 5)) }),
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 4, hint: '1 to 4' }],
+  random: () => ({ n: String(rint(2, 4)) }),
   code: {},
   run: (inp) => {
-    const n = num(inp.n, 4, 1, 5)
+    const n = num(inp.n, 4, 1, 4)
     return trace((t) => {
       const T = t.tree('calls', { label: 'Calls of fib' })
       const ns = new Map<string, number>()
@@ -152,7 +157,7 @@ export const fib: Algorithm = {
       let twins: string[] = []
       let calls = 0
       let repeats = 0
-      t.step('start', `Each fib asks two smaller ones. ${ns.size === 1 ? 'Here one call is enough.' : 'These are all the calls to come.'}`)
+      t.step('start', ns.size === 1 ? 'Here one call is enough.' : 'These are all the calls to come.')
       const settle = () => {
         for (const id of twins) T.role(id, 'done')
         twins = []
@@ -196,6 +201,7 @@ export const fib: Algorithm = {
       }
       const r = run(root)
       settle()
+      t.ask({ q: `How many calls did fib(${n}) take?`, answer: String(calls), wrong: [String(n), String(2 ** n), String(calls + 1)] })
       t.print(String(r))
       t.step('done', repeats ? `${calls} calls, and ${repeats} of them repeat old work. fib(30) needs over 2.6 million.` : `${calls} call${calls === 1 ? '' : 's'}, nothing done twice yet. Try a larger n.`)
     })
@@ -239,6 +245,7 @@ export const depth: Algorithm = {
           t.step('base', `The base case is reached in time: ${level + 1} frames fit.`)
         }
       }
+      t.ask({ q: 'Now a loop. How many frames for it?', answer: '1', wrong: [String(n), String(n + 1), String(n + 2)] })
       while (S.depth) S.pop()
       S.clear().push('loop', { total: 0 })
       t.step('loop', 'Now with a loop. One frame, and it stays one.')

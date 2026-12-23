@@ -27,11 +27,11 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-map-put': prog`
-/* C has no map: this is your own */
+/* C has no map: build your own */
 struct node *bucket[5] = {0}; // @start
 for (int i = 0; i < n; i++) {
     int b = hash(keys[i]);    // @hash
-    put(&bucket[b], keys[i], value); // @put
+    put(&bucket[b], keys[i], v); // @put
 }
 printf("%d\n", size);         // @after
 `,
@@ -46,7 +46,7 @@ printf("%d\n", size);     // @after
 `,
     'pl-map-count': prog`
 int count[128] = {0};     // @start
-for (int i = 0; word[i] != '\0'; i++) {
+for (int i = 0; word[i]; i++) {
     count[(int)word[i]]++; // @count
 }
 // count is ready            @after
@@ -56,13 +56,12 @@ for (int i = 0; word[i] != '\0'; i++) {
 qsort(marks, n, sizeof marks[0],
       by_name);           // @sort
 for (int i = 0; i < n; i++) // @after
-    printf("%s %d\n", marks[i].name,
-           marks[i].mark);
+    printf("%s\n", marks[i].name);
 `,
     'pl-map-get': prog`
 struct node *p =
     bucket[hash(key)];    // @start,hash
-while (p != NULL && strcmp(p->key, key) != 0) {
+while (p && strcmp(p->key, key)) {
     p = p->next;          // @equal
 }
 printf(p != NULL ? "yes\n"

@@ -6,11 +6,11 @@ const pack: LangPack = {
   animations: {
     'pl-pass-copy': prog`
 func grow(n int) int {
-	n += add                     // @change
+	n += {=add}                  // @change
 	return n                     // @give
 }
 // in main
-x := start                       // @start
+x := {=x}                        // @start
 grow(x)                          // @call1,ret1
 x = grow(x)                      // @call2,ret2`,
     'pl-pass-swap': prog`
@@ -283,6 +283,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [6, 12],
       shows: 'sale: 40\nto pay: 80\n',
       why: 'halfOff changed its own price. The two only share a name.',
       fix: prog`
@@ -320,6 +321,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [5, 12],
       shows: 'inside: 2 1\noutside: 1 2\n',
       why: 'swap got two copies and swapped those.',
       fix: prog`
@@ -339,7 +341,7 @@ func main() {
 `,
       out: 'outside: 2 1\n',
     },
-    sharing: {
+    guest: {
       code: prog`
 package main
 
@@ -357,6 +359,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [6, 12],
       shows: 'inside: 4\noutside: 3\n',
       why: 'append hands back a longer slice. Only the name inside the function got it.',
       fix: prog`
@@ -376,7 +379,7 @@ func main() {
 `,
       out: 'outside: 4\n',
     },
-    readonly: {
+    fresh: {
       code: prog`
 package main
 
@@ -394,6 +397,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: [5, 11],
       shows: 'inside: 0\noutside: 3\n',
       why: 'With a number in the brackets it is an array, and arrays are copied. The caller\'s numbers are safe, wanted or not.',
       fix: prog`
@@ -414,7 +418,7 @@ func main() {
 `,
       out: 'inside: 0\noutside: 0\n',
     },
-    strings: {
+    upper: {
       code: prog`
 package main
 
@@ -430,6 +434,7 @@ func main() {
 }
 `,
       kind: 'wrong',
+      line: 10,
       shows: 'hi\n',
       why: 'ToUpper makes a new text and hands it back. Nobody stored it.',
       fix: prog`
@@ -512,6 +517,7 @@ func main() {
 	fmt.Println(x)
 }
 `,
+      idiom: 'A loop does it: `for range 3 { x = grow(x) }`.',
     },
     swap: {
       starter: prog`
@@ -531,6 +537,7 @@ func main() {
 	fmt.Println(a, b)
 }
 `,
+      idiom: '`*p, *q = *q, *p` swaps in one line.',
     },
     raise: {
       starter: prog`
@@ -565,6 +572,7 @@ func main() {
 	fmt.Println()
 }
 `,
+      idiom: '`for i := range xs { xs[i] += k }` is how everyone writes it.',
     },
     middle: {
       starter: prog`
@@ -594,6 +602,7 @@ func main() {
 	fmt.Println(strings.Trim(fmt.Sprint(xs), "[]"))
 }
 `,
+      idiom: '`slices.Sorted(slices.Values(xs))` makes a sorted copy.',
     },
     cheer: {
       starter: prog`
@@ -615,6 +624,7 @@ func main() {
 	fmt.Println(word)
 }
 `,
+      idiom: '`word + strings.Repeat("!", n)` adds them all at once.',
     },
   },
   questions: {

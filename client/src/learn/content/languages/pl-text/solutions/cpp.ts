@@ -6,7 +6,10 @@ const solutions: PackSolutions = {
 #include <iostream>
 
 int main() {
-    char d = '7';
+    // This part reads d.
+    char d;
+    std::cin >> d;
+
     std::cout << (d - '0') * 2 << "\n";
 }
 `,
@@ -15,16 +18,24 @@ int main() {
 #include <string>
 
 int main() {
-    std::string s = "नमस्ते";
+    // This part reads s.
+    std::string s;
+    std::getline(std::cin, s);
+
     int left = 20 - static_cast<int>(s.size());
     std::cout << s << " " << left << "\n";
 }
 `,
   quoted: prog`
 #include <iostream>
+#include <string>
 
 int main() {
-    std::cout << "\"C:\\temp\"" << "\n";
+    // This part reads name.
+    std::string name;
+    std::getline(std::cin, name);
+
+    std::cout << "\"C:\\" << name << "\"\n";
 }
 `,
   report: prog`
@@ -32,9 +43,11 @@ int main() {
 #include <string>
 
 int main() {
-    std::string name = "Asha";
-    int right = 37;
-    int total = 40;
+    // This part reads name, right and total.
+    std::string name;
+    int right, total;
+    std::cin >> name >> right >> total;
+
     std::cout << name << " scored " << right << " of " << total << "\n";
 }
 `,
@@ -43,7 +56,10 @@ int main() {
 #include <string>
 
 int main() {
-    std::string s = "cat";
+    // This part reads s.
+    std::string s;
+    std::getline(std::cin, s);
+
     s[0] = 'h';
     std::cout << s << "\n";
 }

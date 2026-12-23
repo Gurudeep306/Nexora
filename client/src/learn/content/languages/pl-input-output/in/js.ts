@@ -6,24 +6,38 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-io-streams': prog`
-const lines = require("fs").readFileSync(0, "utf8").split("\n");   // @start
+const fs = require("fs");   // @start
+const text =   // @start
+  fs.readFileSync(0, "utf8");   // @start
+const lines = text.split("\n");   // @start
 const name = lines[0];   // @read
-console.log(${BT}Hello, ${'$'}{name}!${BT});   // @write
+console.log(   // @write
+  ${BT}Hello, ${'$'}{name}!${BT});   // @write
 `,
     'pl-io-lines': prog`
-const lines = require("fs").readFileSync(0, "utf8").split("\n");   // @start
+const fs = require("fs");   // @start
+const text =   // @start
+  fs.readFileSync(0, "utf8");   // @start
+const lines = text.split("\n");   // @start
 const a = lines[0];   // @first
 const b = lines[1];   // @second
 console.log(${BT}${'$'}{b} ${'$'}{a}${BT});   // @print
 `,
     'pl-io-numbers': prog`
-const [a, b] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);   // @start,a,b
+const fs = require("fs");   // @start,a,b
+const text =   // @start,a,b
+  fs.readFileSync(0, "utf8");   // @start,a,b
+const [a, b] =   // @start,a,b
+  text.split(" ").map(Number);   // @start,a,b
 console.log(a + b);   // @print
 `,
     'pl-io-width': prog`
-console.log(String(7).padStart(4));   // @start,one
-console.log(String(42).padStart(4));   // @two
-console.log(String(365).padStart(4));   // @three,done
+console.log(   // @start,one
+  String(7).padStart(4));   // @start,one
+console.log(   // @two
+  String(42).padStart(4));   // @two
+console.log(   // @three,done
+  String(365).padStart(4));   // @three,done
 `,
     'pl-io-buffer': prog`
 console.log(1);   // @slow1
@@ -173,6 +187,7 @@ console.log("Your name?");
 const name = lines[0];
 console.log(${BT}Hello, ${'$'}{name}!${BT});
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'Your name?\nHello, Asha!\n',
       why: 'A judge gives the input and compares everything you print. "Your name?" was not asked for, so the answer counts as wrong.',
@@ -189,6 +204,7 @@ const lines = require("fs").readFileSync(0, "utf8").split("\n");
 const name = lines[1];
 console.log(${BT}Hello, ${'$'}{name}!${BT});
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'Hello, !\n',
       why: 'Counting starts at 0, so lines[1] is the second line, and there is none.',
@@ -204,6 +220,7 @@ console.log(${BT}Hello, ${'$'}{name}!${BT});
 const [a, b] = require("fs").readFileSync(0, "utf8").trim().split(" ");
 console.log(a + b);
 `,
+      line: 1,
       kind: 'wrong',
       shows: '45\n',
       why: 'a and b are texts, so + puts them side by side. Turn both into numbers with Number.',
@@ -219,6 +236,7 @@ const a = 3;
 const b = 4;
 console.log(a, " ", b);
 `,
+      line: 3,
       kind: 'wrong',
       shows: '3   4\n',
       why: 'A comma already prints a space, and you sent one more in between. That makes three.',
@@ -258,6 +276,7 @@ const lines = require("fs").readFileSync(0, "utf8").split("\n");
 const city = lines[0];
 console.log(${BT}${'$'}{city}${BT});
 `,
+      idiom: 'Read everything once at the start, then cut it into lines.',
     },
     surname: {
       starter: prog`
@@ -266,6 +285,7 @@ const first = lines[0];
 const last = lines[1];
 console.log(${BT}${'$'}{first} ${'$'}{last}${BT});
 `,
+      idiom: 'Names such as `first` and `last` make the print line easy to check.',
     },
     area: {
       starter: prog`
@@ -273,19 +293,25 @@ const width = 3;
 const height = 4;
 console.log(width * height);
 `,
+      idiom: 'Reading and splitting fits on one line, and `Number` does the rest.',
     },
     column: {
       starter: prog`
-console.log(5);
-console.log(50);
-console.log(500);
+// This part reads a, b and c.
+const [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
+console.log(a);
+console.log(b);
+console.log(c);
 `,
+      idiom: '`padStart` works on texts only, so `String(a)` comes first.',
     },
     three: {
       starter: prog`
 const [a, b, c] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
-console.log(a + b - c);
+// print the sum the fast way
 `,
+      idiom: 'Collect the lines in a list, then one `console.log(lines.join("\\n"))`.',
     },
   },
   questions: {

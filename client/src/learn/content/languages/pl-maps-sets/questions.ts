@@ -36,6 +36,7 @@ export const questions: Question[] = [
     prompt: 'Why does a hash map answer about as fast with ten million keys as with ten?',
     options: ['It keeps the keys sorted', 'The hash leads straight to one bucket', 'It remembers the last key you asked for', 'It looks at all the keys at once'],
     answer: 1,
+    miss: ['A hash map keeps no such order. And even a sorted search takes more steps as it grows.', '', 'Any key is quick, not only the last one.', 'It looks at the keys of one bucket, and at no others.'],
     explain: 'Only the few keys in that one bucket are compared. The rest of the map is never looked at.',
   },
   {
@@ -48,6 +49,7 @@ export const questions: Question[] = [
     prompt: 'Two different keys land in the same bucket. What happens?',
     options: ['The second replaces the first', 'The map stops with an error', 'Both stay, and a lookup compares them', 'The second is thrown away'],
     answer: 2,
+    miss: ['Only an equal key is replaced. These two are different.', 'It happens all the time, and nobody notices.', '', 'A bucket can hold several keys, so nothing has to go.'],
     explain: 'That is a collision, and it is normal. A lookup compares the keys in the bucket until one is equal.',
   },
   {
@@ -83,6 +85,7 @@ export const questions: Question[] = [
     prompt: 'A set holds 7. You add 7 again. What happens?',
     options: ['It now holds two 7s', 'An error', 'The 7 is taken out', 'Nothing changes'],
     answer: 3,
+    miss: ['A set holds each value once. A list would hold two.', 'Adding twice is allowed. It is what sets are good at.', 'Adding never takes anything out.', ''],
     explain: 'It is already in there. In Java, Rust and C++ the call also tells you that it was not new.',
   },
   {
@@ -95,6 +98,7 @@ export const questions: Question[] = [
     prompt: 'Go has no set type. What do Go programs use?',
     options: ['A slice, searched each time', 'A map from the value to a bool', 'A channel', 'A string'],
     answer: 1,
+    miss: ['It works, but every question walks through the whole slice.', '', 'A channel passes values between goroutines. You can’t ask what is in it.', 'A string holds text. Looking for a value in it is slow, and easy to get wrong.'],
     explain: '`map[int]bool` has the same one-step answer: a key that is not there reads as false.',
   },
   {
@@ -164,6 +168,7 @@ export const questions: Question[] = [
     prompt: 'In Python, `d = {"pear": 1, "apple": 2}`. In which order does a loop over `d` go?',
     options: ['apple, pear', 'pear, apple', 'It changes from run to run'],
     answer: 1,
+    miss: ['That is the alphabet. A dict doesn’t sort its keys.', '', 'That was so long ago. Since Python 3.7 the order is fixed.'],
     explain: 'A dict keeps the order in which keys were added. For the alphabet, loop over `sorted(d)`.',
   },
   {
@@ -223,6 +228,7 @@ export const questions: Question[] = [
     prompt: 'An object is a key in a hash map. Then you change the object, and its hash with it. You look it up. What will most likely happen?',
     options: ['The map notices and moves it', 'It is found as before', 'It is not found, though it is still in there', 'The program does not compile'],
     answer: 2,
+    miss: ['Nobody tells the map that your object has changed.', 'The lookup goes by the new hash, to another bucket.', '', 'Most compilers say nothing. The trouble only shows when it runs.'],
     explain: 'It lies in the bucket of its old hash. The lookup goes to the bucket of the new one.',
   },
   {
@@ -235,6 +241,7 @@ export const questions: Question[] = [
     prompt: 'Someone uses `x + y` as the key for the place (x, y). What goes wrong?',
     options: ['(1, 2) and (2, 1) become the same key', 'Nothing', 'Sums can’t be keys', 'The map gets too big'],
     answer: 0,
+    miss: ['', 'Try (1, 2) and (2, 1). Both give 3.', 'A number is a perfectly good key. This one just says too little.', 'It gets too small: different places share one key.'],
     explain: 'Both sums are 3. A key has to keep the two numbers apart: a pair, or a text such as `1,2`.',
   },
 ]

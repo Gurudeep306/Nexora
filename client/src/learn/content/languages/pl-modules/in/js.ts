@@ -18,23 +18,25 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.mjs                                  @start
-import { total } from './prices.mjs'      // @join
-import { show } from './report.mjs'
-const amount = total(price, 3)            // @call
-show(amount)                              // @print
+// main.mjs                           @start
+import { total }                   // @join
+  from './prices.mjs'              // @join
+import { show }
+  from './report.mjs'
+const amount = total({=price}, 3)  // @call
+show(amount)                       // @print
 
 // prices.mjs
-export function total(price, quantity) {  // @total
-  const amount = price * quantity
-  return amount + tax(amount)             // @add
+export function total(price, n) {  // @total
+  const amount = price * n
+  return amount + tax(amount)      // @add
 }
-function tax(amount) {                    // @tax
-  return Math.floor(amount * 5 / 100)     // @later
+function tax(amount) {             // @tax
+  return Math.floor(amount / 20)   // @later
 }
 
 // report.mjs
-export function show(amount) {            // @show
+export function show(amount) {     // @show
   console.log('to pay:', amount)
 }
 `,
@@ -42,56 +44,62 @@ export function show(amount) {            // @show
     },
     'pl-mod-door': {
       code: prog`
-// prices.mjs                                @start
-function tax(amount) {                    // @inner,free
-  return Math.floor(amount * 5 / 100)
+// prices.mjs                          @start
+function tax(amount) {              // @inner,free
+  return Math.floor(amount / 20)
 }
 export function total(amount) {
   return amount + tax(amount)
 }
 
 // main.mjs
-import { total } from './prices.mjs'      // @open
-console.log(total(price))                 // @back
-import { tax } from './prices.mjs'        // @closed
+import { total }                    // @open
+  from './prices.mjs'               // @open
+console.log(total({=price}))        // @back
+import { tax } from './prices.mjs'  // @closed
 `,
       words: { main: 'main.mjs', prices: 'prices.mjs', start: 'main', tax: 'tax', newTax: 'vat' },
     },
     'pl-mod-build': {
       code: prog`
 // main.mjs
-import { show } from './report.mjs'       // @start
-import { total } from './prices.mjs'      // @again
-show(total(40, 3))                        // @go
+import { show }                     // @start
+  from './report.mjs'               // @start
+import { total }                    // @again
+  from './prices.mjs'               // @again
+show(total(40, 3))                  // @go
 
 // report.mjs
-import { total } from './prices.mjs'      // @report
-export function show(amount) { … }        // @keep2
+import { total }                    // @report
+  from './prices.mjs'               // @report
+export function show(amount) { … }  // @keep2
 
 // prices.mjs
-console.log('prices ready')               // @prices
-export function total(price, n) { … }     // @keep
+console.log('prices ready')         // @prices
+export function total(p, n) { … }   // @keep
 `,
       words: { main: 'main.mjs', prices: 'prices.mjs', report: 'report.mjs' },
     },
     'pl-mod-circle': {
       code: prog`
 // main.mjs
-import { pay } from './cart.mjs'          // @start
+import { pay } from './cart.mjs'    // @start
 
 // cart.mjs
-import { offer } from './offers.mjs'      // @there
-export const price = 200                  // @look
-export const pay = () => price - offer
+import { offer }                    // @there
+  from './offers.mjs'               // @there
+export const price = 200            // @look
+export const pay =
+  () => price - offer
 
 // offers.mjs
-import { price } from './cart.mjs'        // @back,stuck
+import { price } from './cart.mjs'  // @back,stuck
 export const offer = price / 10
 
 // prices.mjs
-export const price = 200                  // @move,done
+export const price = 200            // @move,done
 `,
-      words: { main: 'main.mjs', cart: 'cart.mjs', offers: 'offers.mjs', prices: 'prices.mjs', stuck: 'offers.mjs runs first and reads price, but cart.mjs has not run yet. The name exists and has no value: ReferenceError.' },
+      words: { main: 'main.mjs', cart: 'cart.mjs', offers: 'offers.mjs', prices: 'prices.mjs', stuck: 'offers.mjs reads price before cart.mjs has run: ReferenceError.' },
     },
   },
   syntax: {
@@ -358,8 +366,8 @@ export function show(price, quantity) {
     wallet: { starter: "const input = require('fs').readFileSync(0, 'utf8')\n\n// ---- the module ----\nlet balance = 100\nfunction take(amount) {\n  return balance    // your code here\n}\n\n// ---- main ----\nfor (const word of input.trim().split(/\\s+/)) {\n  console.log(take(Number(word)))\n}\n", idiom: '`balance` without `export` can\'t be reached from another file. Only `take` would be exported.' },
   },
   questions: {
-    'md-names-default': { answer: 2, explain: 'A module shows only what it exports. Without `export`, no other file can name it.' },
-    'md-build-late': { answer: 1, explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
+    'md-names-default': { answer: 2, miss: ['That needs the word `export`.', 'The folder makes no difference in JavaScript.', ''], explain: 'A module shows only what it exports. Without `export`, no other file can name it.' },
+    'md-build-late': { answer: 1, miss: ['JavaScript does not check names before it runs.', '', 'main starts well. The wrong line is not reached yet.', 'On a Sunday the line runs, and the name is looked up.'], explain: 'A name is looked up when its line runs, not before. That is why a line that rarely runs needs a test.' },
     'md-build-once': { explain: 'The first import runs the file. After that the module is kept, and every later import gets the kept one.' },
     'md-build-link': { code: 'Error [ERR_MODULE_NOT_FOUND]: Cannot find module \'/shop/prices.mjs\' imported from /shop/main.mjs', explain: 'Node looked for exactly that path. In an import, the ending `.mjs` and the `./` are part of the name.' },
     'md-lay-list': { options: ['package.json', 'main.js', 'README.md', '.gitignore'], explain: 'package.json names the project and its packages under "dependencies".' },

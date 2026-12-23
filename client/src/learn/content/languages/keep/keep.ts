@@ -24,8 +24,9 @@ export type Found = { t: 'block'; b: LessonBlock; title: string } | { t: 'questi
 
 const T_OF = { lab: 'lab', break: 'breakit', arrange: 'arrange' } as const
 
-/** Every block of a page, those inside folds and one-language parts too. */
-export const allBlocks = (blocks: Block[]): Block[] => blocks.flatMap((b) => (b.t === 'deeper' || b.t === 'only' ? allBlocks(b.blocks) : [b]))
+/** Every block of a page, those inside folds and one-language parts too; with a language, only what its readers see. */
+export const allBlocks = (blocks: Block[], lang?: string): Block[] =>
+  blocks.flatMap((b) => (b.t === 'only' && lang && !(b.langs as string[]).includes(lang) ? [] : b.t === 'deeper' || b.t === 'only' ? allBlocks(b.blocks, lang) : [b]))
 
 /** The thing itself in today's lesson; undefined when the lesson, or this language, no longer has it. */
 export function findKept(k: Pick<KeptItem, 'kind' | 'item'>, topic: Topic, pack: LangPack): Found | undefined {

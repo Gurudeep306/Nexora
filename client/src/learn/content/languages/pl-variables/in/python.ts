@@ -12,8 +12,8 @@ age = 30   # @change
 print(age, copy)   # @print
 `,
     'pl-var-swap': prog`
-a = 5   # @start
-b = 9
+a = {=a}   # @start
+b = {=b}
 temp = a   # @save
 a = b   # @move
 b = temp   # @back
@@ -35,6 +35,7 @@ print(SEATS)   # @end
 best_score = 92   # @good
 2nd_score = 85   # @digit
 best score = 92   # @space
+return = 90   # @kept
 `,
   },
   syntax: {
@@ -139,18 +140,18 @@ print("1 + 1")
     },
     'one-place': {
       code: prog`
-PRICE = 40
+PRICE = 50
 print(PRICE * 2)
 print(PRICE * 5)
 `,
-      out: '80\n200\n',
+      out: '100\n250\n',
     },
     capitals: {
       code: prog`
-MAX = 100
-max = 64
-print(max)
-print(MAX)
+SCORE = 100
+score = 64
+print(score)
+print(SCORE)
 `,
       out: '64\n100\n',
     },
@@ -161,6 +162,7 @@ print(MAX)
 age = 19
 print("age")
 `,
+      line: 2,
       kind: 'wrong',
       shows: 'age\n',
       why: 'In quotes, age is just three letters. Without quotes it means the value.',
@@ -178,6 +180,7 @@ a = b
 b = a
 print(a, b)
 `,
+      line: [3, 4],
       kind: 'wrong',
       shows: '9 9\n',
       why: 'The first line overwrites a, so its 5 is gone. The second line copies 9 back into b. Save one value first.',
@@ -196,6 +199,7 @@ print(a, b)
 age = "19"
 print(age + 1)
 `,
+      line: 1,
       kind: 'runtime',
       shows: 'Traceback (most recent call last):\n  File "main.py", line 2, in <module>\n    print(age + 1)\n          ~~~~^~~\nTypeError: can only concatenate str (not "int") to str',
       match: 'TypeError',
@@ -212,6 +216,7 @@ SEATS = 72
 SEATS = 80
 print(SEATS)
 `,
+      line: 2,
       kind: 'wrong',
       shows: '80\n',
       why: 'Python lets it happen: capitals are a promise between people. Remove the line that breaks it.',
@@ -221,20 +226,21 @@ print(SEATS)
 `,
       out: '72\n',
     },
-    space: {
+    kept: {
       code: prog`
-best score = 92
-print(best)
+return = 90
+print(return * 2)
 `,
+      line: [1, 2],
       kind: 'compile',
-      shows: '  File "main.py", line 1\n    best score = 92\n         ^^^^^\nSyntaxError: invalid syntax',
+      shows: '  File "main.py", line 1\n    return = 90\n           ^\nSyntaxError: invalid syntax',
       match: 'invalid syntax',
-      why: 'A space ends a name, so score is an extra word nobody expected. Write best_score.',
+      why: 'return is one of the language\'s own words, so it can\'t be a name. Write return_fare.',
       fix: prog`
-best_score = 92
-print(best_score)
+return_fare = 90
+print(return_fare * 2)
 `,
-      out: '92\n',
+      out: '180\n',
     },
   },
   arrange: {
@@ -261,48 +267,62 @@ print(best_score)
   makes: {
     apples: {
       starter: prog`
-apples = 7
+# This part reads apples.
+apples = int(input())
+
 print(apples)
-# your code here
+# add 5 to apples, then print it again
 `,
+      idiom: '`apples += 5` says the same, shorter. Most programmers write it that way.',
     },
     rotate: {
       starter: prog`
-a = 1
-b = 2
-c = 3
+# This part reads a, b and c.
+a, b, c = map(int, input().split())
+
 # your code here
 print(a, b, c)
 `,
+      idiom: '`a, b, c = b, c, a` does it in one line, with no temp.',
     },
     'half-rupee': {
       starter: prog`
-price = 99
+# This part reads price.
+price = float(input())
+
+# your code here
 print(price)
 `,
+      idiom: 'Python sees the point and makes a `float`. Nobody has to say so.',
     },
     'bigger-bus': {
       starter: prog`
 SEATS = 40
+# This part reads buses.
+buses = int(input())
+
 print(SEATS)
 print(SEATS * 2)
-print(SEATS * 7)
+print(SEATS * buses)
 `,
+      idiom: 'Constants are written in capitals at the top of the file.',
     },
     room: {
       starter: prog`
-length = 12
-width = 5
+# This part reads length and width.
+length, width = map(int, input().split())
+
 print(length * width)
 # your code here
 `,
+      idiom: 'In a longer program, give the result a name too: `perimeter` says more than the sum does.',
     },
   },
   questions: {
     'pv-idea-copy': { code: 'x = 1\ny = x\nx = 5\nprint(y)' },
     'pv-idea-order': { code: 'age = age + 1' },
     'pv-dec-trace': { code: 'n = 10\nn = n - 3\nn = n * n\nprint(n)' },
-    'pv-types-static': { answer: 0, explain: 'The type belongs to the value, not to the name. The name can hold a number now and text later.' },
+    'pv-types-static': { answer: 0, miss: ['', 'In your language the type belongs to the value. The name takes any.'], explain: 'The type belongs to the value, not to the name. The name can hold a number now and text later.' },
   },
 }
 export default pack

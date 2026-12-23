@@ -28,7 +28,7 @@ for {
 }
 fmt.Println(count)      // @after
 `,
-      words: { before: 'count := 0', body: 'count++', step: 'n /= 10', test: 'n == 0', after: 'Println(count)' },
+      words: { before: 'count := 0', body: 'count++', step: 'n /= 10', test: 'n == 0', after: 'Println(…)' },
     },
     'pl-loop-for': {
       code: prog`
@@ -60,7 +60,7 @@ for _, v := range values {   // @next
 }
 fmt.Println(total)           // @after
 `,
-      words: { before: 'total := 0', next: 'range values', look: 'if v …', add: 'total += v', after: 'Println(total)' },
+      words: { before: 'total := 0', next: 'range values', look: 'if v …', add: 'total += v', after: 'Println(…)' },
     },
     'pl-loop-grid': prog`
 for r := 0; r < 3; r++ {       // @start,row

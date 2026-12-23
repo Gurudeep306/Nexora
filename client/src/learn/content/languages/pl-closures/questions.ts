@@ -25,6 +25,7 @@ export const questions: Question[] = [
     prompt: '`square` is a function. In Python and JavaScript, what is the difference between `g = square` and `g = square(4)`?',
     options: ['There is none: both store the function', 'The first stores the function, the second stores 16', 'The first is an error', 'The second stores the function, ready for 4'],
     answer: 1,
+    miss: ['Look at the brackets: they make a call.', '', 'Both lines are allowed.', 'Brackets do not wait. The call happens there and then.'],
     explain: 'Without brackets the name stands for the function itself. With brackets it runs at once, and you get its result.',
   },
   {
@@ -88,6 +89,7 @@ export const questions: Question[] = [
     prompt: 'Which sentence is true for small functions in your language?',
     options: ['A single value is handed back by itself', 'They always need braces and return', 'There are none: every function needs a name'],
     answer: 0,
+    miss: ['In your language it must be said with return.', 'In your language a single value needs neither.', 'Your language does have functions without a name.'],
     explain: 'A single value behind the arrow, colon or bars is what goes back.',
   },
   {
@@ -100,6 +102,7 @@ export const questions: Question[] = [
     prompt: 'C has no functions without a name. How does a C program hand a small test to another function?',
     options: ['It cannot be done', 'It writes a named function and hands over its name', 'It hands over the text of the test', 'It uses the word lambda'],
     answer: 1,
+    miss: ['It can: a function has an address, and that can be handed over.', '', 'Text is not code. C cannot run it.', 'C has no such word.'],
     explain: 'The name stands for the address of the function. The parameter is written int (*test)(int).',
   },
 
@@ -149,6 +152,7 @@ export const questions: Question[] = [
     prompt: 'In Java, `int count = 0; Runnable r = () -> count++;` does not compile. Why?',
     options: ['A lambda cannot use local variables', 'A lambda may only use locals that never change', 'Runnable cannot hand back a value', 'count must be static'],
     answer: 1,
+    miss: ['It can. Take count++ away and it works.', '', 'It does not have to. The complaint is about count.', 'A static field would work, but a local cannot be static.'],
     explain: 'Java copies the value into the lambda. Two copies that drift apart would confuse everybody, so Java forbids the change.',
   },
 
@@ -174,6 +178,7 @@ export const questions: Question[] = [
     prompt: 'n is 3. A small function that hands back n is made. Then n becomes 7, and the function is called. What comes back in your language?',
     options: ['3', '7'],
     answer: 1,
+    miss: ['That would be a copy from when the function was made. Your language keeps the variable.', 'That would need the variable itself. Here the function has a copy.'],
     explain: 'It uses the variable itself, and that holds 7 when the call happens.',
   },
   {
@@ -233,6 +238,7 @@ export const questions: Question[] = [
     prompt: 'You write the step that doubles every item, and nobody uses the result yet. Has the doubling happened?',
     options: ['Not yet', 'Yes, for every item'],
     answer: 0,
+    miss: ['Your language runs such a step at once.', 'Nobody has asked for an item yet, so there was no reason to start.'],
     explain: 'The step is only a plan. It runs when somebody asks for the items.',
   },
   {

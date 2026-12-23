@@ -37,8 +37,8 @@ for (const c of word) {
 // marks: name → mark      @start
 const names = [...marks.keys()];
 names.sort();              // @sort
-for (const name of names)  // @after
-  console.log(name, marks.get(name));
+for (const k of names)     // @after
+  console.log(k, marks.get(k));
 `,
     'pl-map-get': prog`
 // the key picks a bucket  @start,hash

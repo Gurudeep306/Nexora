@@ -192,7 +192,9 @@ test('everything a lesson asks can be saved, found again and named for staff, in
     }
     for (const f of fs.readdirSync(path.join(COURSE, id, 'in'))) {
       const pack = (await load(path.join(COURSE, id, 'in', f))).default;
-      for (const a of asked.filter((x) => K.COMES_BACK.includes(x.kind))) {
+      // A block for some languages only (`only`) is asked of their readers alone.
+      const here = new Set(topic.pages.flatMap((p) => allBlocks(p.blocks, f.replace('.ts', '')).flatMap((b) => ('ids' in b ? b.ids.map((x) => `q ${x}`) : b.id ? [`${KIND[b.t]} ${b.id}`] : []))));
+      for (const a of asked.filter((x) => K.COMES_BACK.includes(x.kind) && here.has(`${x.kind} ${x.item}`))) {
         const own = { lab: pack.labs, break: pack.breaks, arrange: pack.arrange }[a.kind]?.[a.item];
         if (own && ('none' in own || (a.kind === 'break' && own.line === undefined))) continue;
         assert.ok(findKept(a, topic, pack), `${id} ${f} ${a.kind} ${a.item} is found again`);

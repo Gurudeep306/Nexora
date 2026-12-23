@@ -22,7 +22,10 @@ console.log("Marks saved");
 console.log("Goodbye");
 `,
   'fix-change': prog`
-console.log("Change:", 100 - (30 + 20));
+// This part reads paid, first and second.
+const [paid, first, second] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+
+console.log("Change:", paid - (first + second));
 `,
 }
 export default solutions

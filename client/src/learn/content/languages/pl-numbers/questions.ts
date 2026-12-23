@@ -14,6 +14,7 @@ export const questions: Question[] = [
     prompt: 'You want to store the number of people on Earth, about 8 billion. What do you need in your language?',
     options: ['A wider type than the usual whole number', 'Text, since no number is that large', 'Two variables', 'Nothing special: the usual whole number is enough'],
     answer: 0,
+    miss: ['', 'A 64-bit whole number has plenty of room for it.', 'One wider type does it alone.', 'The usual one stops at about 2.1 billion.'],
     explain: 'The usual whole number stops at about 2.1 billion. A 64-bit type has plenty of room.',
   },
   {
@@ -26,6 +27,7 @@ export const questions: Question[] = [
     prompt: 'Why does a 32-bit whole number have a largest value?',
     options: ['The designers chose a round number', 'Larger numbers would be too slow to print', '32 bits can make only so many different patterns', 'The CPU gets too hot'],
     answer: 2,
+    miss: ['2,147,483,647 is not round. It comes from the 32 bits.', 'Printing has nothing to do with how a number is stored.', '', 'Heat has nothing to do with it. It has only so many bits.'],
     explain: 'Each bit doubles the number of patterns. 32 bits give about 4.3 billion, and half of them stand for negative numbers.',
   },
   {
@@ -49,6 +51,7 @@ export const questions: Question[] = [
     prompt: 'How do you find out whether `n` is even?',
     options: ['`n / 2` is 0', '`n % 2` is 0', '`n % 2` is 2', '`n * 2` is even'],
     answer: 1,
+    miss: ['That is true only for 0 and 1.', '', 'A remainder of a division by 2 is 0 or 1, never 2.', 'Twice any number is even, also twice 3.'],
     explain: 'An even number divided by 2 leaves nothing over, so the remainder is 0.',
   },
   {
@@ -61,6 +64,7 @@ export const questions: Question[] = [
     prompt: 'A shop adds up thousands of prices. What is the safest way to store 49.95 rupees?',
     options: ['The decimal number 49.95', 'The text "49.95"', '4995 paise, as a whole number', '50, rounded'],
     answer: 2,
+    miss: ['Binary can\'t store it exactly, and thousands of tiny errors pile up.', 'Then you can\'t add it to anything.', '', 'Five paise too many, on every single sale.'],
     explain: 'Whole numbers are exact, so no tiny errors pile up. Turn it into rupees only when you print it.',
   },
   {
@@ -73,6 +77,7 @@ export const questions: Question[] = [
     prompt: 'Which of these is stored with no error at all?',
     options: ['0.1', '0.3', '0.7', '0.5'],
     answer: 3,
+    miss: ['One tenth never ends in binary, so it is cut off.', 'It is three tenths, and tenths never end in binary.', 'It is seven tenths, and tenths never end in binary.', ''],
     explain: '0.5 is one half, and binary is made of halves. The others never end in binary, so they are cut off.',
   },
   {
@@ -96,6 +101,7 @@ export const questions: Question[] = [
     prompt: 'You want the average of `a` and `b`. Which one is right?',
     options: ['`a + b / 2`', '`(a + b) / 2`', '`a + (b / 2)`', '`a / 2 + b`'],
     answer: 1,
+    miss: ['Division goes first, so only b is halved.', '', 'The brackets halve b alone.', 'Here a alone is halved.'],
     explain: 'The sum has to be ready before the division, so it goes in brackets.',
   },
   {
@@ -108,6 +114,7 @@ export const questions: Question[] = [
     prompt: 'A whole division of 7 by 2 is done first, and its result is then turned into a decimal. What do you get?',
     options: ['3.5', '3.0', '4.0', 'An error'],
     answer: 1,
+    miss: ['The half was thrown away before the conversion.', '', 'A whole division never rounds up.', 'Both steps are allowed. One digit is lost quietly.'],
     explain: 'The whole division gives 3, and the half is gone. Converting 3 gives 3.0: it can\'t bring the half back.',
   },
   {
@@ -132,6 +139,7 @@ export const questions: Question[] = [
     prompt: 'A video has 2 billion views and gains 1 billion more. The count is kept in a 32-bit whole number. What should worry you?',
     options: ['3 billion doesn\'t fit', 'The count becomes a decimal', 'Printing takes too long', 'Nothing'],
     answer: 0,
+    miss: ['', 'A whole number type never turns into a decimal.', 'Ten digits are printed in no time.', 'The new count is above the largest value of the type.'],
     explain: 'A signed 32-bit number stops at about 2.1 billion, so 3 billion needs a 64-bit type.',
   },
   {
@@ -144,6 +152,7 @@ export const questions: Question[] = [
     prompt: 'You divide positive whole numbers by 5. Which remainders can you get?',
     options: ['1 to 5', '0 to 5', 'Any number', '0 to 4'],
     answer: 3,
+    miss: ['5 left over means one more 5 fits. And 0 is possible.', '5 can\'t be left over: one more 5 would fit.', 'What is left is always smaller than 5.', ''],
     explain: 'If 5 or more were left, one more 5 would fit. So the remainder is always smaller than 5.',
   },
   {
@@ -156,6 +165,7 @@ export const questions: Question[] = [
     prompt: 'Two decimals come out of long calculations. How do you ask whether they are the same?',
     options: ['Use the equals sign: it is exact', 'Print both and compare by eye', 'Check that their difference is very small', 'It is impossible'],
     answer: 2,
+    miss: ['It is too exact: a difference in the last digit counts as well.', 'A print often hides the last digits.', '', 'You only have to say how close is close enough.'],
     explain: 'Each may be off by a tiny amount. A difference smaller than, say, 0.000001 is close enough.',
   },
   {
@@ -179,6 +189,7 @@ export const questions: Question[] = [
     prompt: '`"4"` and `"2"` are text, not numbers. What must you do before you can add them and get 6?',
     options: ['Join them', 'Read each one as a number', 'Round them', 'Nothing'],
     answer: 1,
+    miss: ['Joining gives the text "42".', '', 'Text can\'t be rounded. It has to be a number first.', 'Then you get "42", or an error.'],
     explain: 'Text is a row of characters. Read each piece as a number first, then add.',
   },
 ]
