@@ -619,7 +619,8 @@
       {
        "id": "strings",
        "title": "Strings",
-       "href": "/courses/dsa/strings"
+       "href": "/courses/dsa/strings",
+       "pages": 9
       },
       {
        "id": "math",
