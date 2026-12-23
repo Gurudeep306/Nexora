@@ -11,6 +11,7 @@
 */
 import { textWidth } from '../../layout.ts'
 import type { RulerCell, RulerPanel, Tone } from '../picture.ts'
+import { line, type Item, type Placed, type Pt } from './item.ts'
 
 type Range = Pick<RulerPanel, 'from' | 'to' | 'step' | 'mod' | 'numbers' | 'title' | 'beside'>
 type Face = Pick<RulerCell, 'tone' | 'out'>
@@ -99,29 +100,14 @@ export function rulerProblems(p: RulerPanel): string[] {
 
 /* ---------------------------------------------------------------- layout */
 
-interface Common {
-  id: string
-  tone?: Tone
-}
-/** What the stage draws. `x` and `y` move; everything else of an item changes in place. */
-export type RulerItem =
-  /** A cell: dashed when it is out of the window. */
-  | (Common & { shape: 'cell'; x: number; y: number; w: number; h: number; text: string; dash?: boolean })
-  /** A window's bar; an open end goes on in the next row. */
-  | (Common & { shape: 'window'; x: number; y: number; w: number; h: number; level: number; open: ('left' | 'right')[] })
-  /** An edge's line, in the parts that no other name covers. */
-  | (Common & { shape: 'line'; x: number; y: number; parts: [number, number][] })
-  | (Common & { shape: 'text'; x: number; y: number; text: string; size: number; mono: boolean; anchor: 'start' | 'middle' })
-  /** The small box before a window's words. */
-  | (Common & { shape: 'swatch'; x: number; y: number; level: number })
-
-export interface RulerPlaced {
-  w: number
-  h: number
-  /** The least width it can be drawn in. */
-  need: number
-  rows: number
-  steps: RulerItem[][]
+/** A window's bar: round at an end that is its own, square where it goes on in the next row. The commands never change, so it can move. */
+function bar(x: number, y: number, w: number, h: number, openLeft: boolean, openRight: boolean) {
+  const round = Math.min(h / 2, w / 2)
+  const l = openLeft ? 0 : round
+  const r = openRight ? 0 : round
+  const end = x + w
+  const low = y + h
+  return `M${x + l} ${y}L${end - r} ${y}C${end} ${y} ${end} ${low} ${end - r} ${low}L${x + l} ${low}C${x} ${low} ${x} ${y} ${x + l} ${y}Z`
 }
 
 const EDGE_H = 17
@@ -136,12 +122,13 @@ const SMALL = 11.5
 const TEXT = 12
 
 /** All steps of one ruler at once: its rows, its scale and the room for names stay the same through the run. */
-export function layout(steps: RulerPanel[], width: number): RulerPlaced {
+export function layout(steps: RulerPanel[], width: number): Placed {
   const p = steps[0]
   const step = p.step ?? 1
   const count = Math.max(1, Math.ceil((p.to - p.from) / step))
   const whole = count === 1
   const numbers = p.numbers !== false
+  const cut = new Set<string>()
   const mono = (t: string, size = TEXT) => textWidth(t, size)
 
   const names = new Map<string, number>()
@@ -160,6 +147,9 @@ export function layout(steps: RulerPanel[], width: number): RulerPlaced {
   const perRow = Math.ceil(count / rows)
   const u = whole ? usable : Math.min(CELL_MAX, usable / perRow)
   const W = 2 * pad + perRow * u
+  // In the middle of the stage: rulers with one range stand under each other.
+  const left = Math.max(0, (width - W) / 2)
+  const right = left + W
 
   const bandY = names.size * EDGE_H
   const cellY = bandY + bars.size * (WINDOW_H + WINDOW_GAP)
@@ -170,30 +160,37 @@ export function layout(steps: RulerPanel[], width: number): RulerPlaced {
     const k = (v - p.from) / step
     let row = Math.min(rows - 1, Math.floor(k / perRow))
     if (side === 'end' && row > 0 && k === row * perRow) row--
-    return { row, x: pad + (k - row * perRow) * u }
+    return { row, x: left + pad + (k - row * perRow) * u }
   }
 
   // The words of the windows, under the last row, each in a place of its own.
   const words = new Map<string, { x: number; y: number; level: number }>()
-  let lx = pad
+  const wide = Math.max(0, ...bars.values()) + 20 + pad
+  const start = Math.max(0, Math.min(left + pad, width - wide))
+  let lx = start
   let ly = rows * (rowH + ROW_GAP) - ROW_GAP + 18
   let level = 0
   for (const [id, w] of bars) {
-    if (lx > pad && lx + 20 + w > W) {
-      lx = pad
+    if (lx > start && lx + 20 + w > right) {
+      lx = start
       ly += 20
     }
     words.set(id, { x: lx, y: ly, level: level++ })
     lx += 20 + w + 24
   }
-  const wide = Math.max(0, ...bars.values()) + 20 + pad
 
-  const place = (s: RulerPanel): RulerItem[] => {
-    const out: RulerItem[] = []
+  const place = (s: RulerPanel): Item[] => {
+    const out: Item[] = []
+    const id = (thing: string) => `${p.id}.${thing}`
     const cuts = new Set([p.from, p.to])
     for (const c of s.cells) {
       const a = spot(c.from)
-      out.push({ shape: 'cell', id: c.id, x: a.x, y: rowY(a.row) + cellY, w: spot(c.to, 'end').x - a.x, h: CELL_H, text: c.name ?? '', tone: c.tone, dash: c.out })
+      const w = spot(c.to, 'end').x - a.x
+      const y = rowY(a.row) + cellY
+      const cls = c.out ? 'nt-ruler-cell is-out' : 'nt-ruler-cell'
+      out.push({ k: 'rect', id: id(c.id), cls, tone: c.tone, x: a.x, y, w, h: CELL_H })
+      if (c.name) out.push({ k: 'text', id: id(`${c.id}-name`), cls: 'nt-ruler-name', tone: c.tone, x: a.x + w / 2, y: y + CELL_H / 2, t: c.name, anchor: 'middle' })
+      if (c.name && textWidth(c.name, TEXT) > w - 4) cut.add(c.name)
       cuts.add(c.from).add(c.to)
     }
     // Numbers under the borders: the two ends of a row first, then as many between them as fit.
@@ -201,7 +198,7 @@ export function layout(steps: RulerPanel[], width: number): RulerPlaced {
       for (let row = 0; row < rows; row++) {
         const a = p.from + row * perRow * step
         const b = Math.min(p.to, a + perRow * step)
-        const write = (v: number, x: number) => out.push({ shape: 'text', id: `n${row}-${v}`, x, y: rowY(row) + cellY + CELL_H + 14, text: String(written(p, v)), size: TEXT, mono: true, anchor: 'middle' })
+        const write = (v: number, x: number) => out.push({ k: 'text', id: id(`n${row}-${v}`), cls: 'nt-ruler-number', x, y: rowY(row) + cellY + CELL_H + 10, t: String(written(p, v)), anchor: 'middle' })
         const endX = spot(b, 'end').x
         let last = -Infinity
         for (const v of [a, ...[...cuts].sort((x, y) => x - y).filter((v) => v > a && v < b)]) {
@@ -217,38 +214,44 @@ export function layout(steps: RulerPanel[], width: number): RulerPlaced {
       const a = spot(w.from)
       const b = w.to > w.from ? spot(w.to, 'end') : a
       for (let row = a.row; row <= b.row; row++) {
-        const x0 = row === a.row ? a.x : pad
-        const x1 = row === b.row ? b.x : pad + perRow * u
-        out.push({
-          shape: 'window', id: `${w.id}~${row}`, tone: w.tone, level, x: x0, y: rowY(row) + bandY + level * (WINDOW_H + WINDOW_GAP), w: Math.max(3, x1 - x0), h: WINDOW_H,
-          open: [...(row > a.row ? (['left'] as const) : []), ...(row < b.row ? (['right'] as const) : [])],
-        })
+        const x0 = row === a.row ? a.x : left + pad
+        const x1 = row === b.row ? b.x : left + pad + perRow * u
+        const top = rowY(row) + bandY + level * (WINDOW_H + WINDOW_GAP)
+        out.push({ k: 'path', id: id(`${w.id}~${row}`), cls: `nt-ruler-window nt-ruler-${level + 1}`, tone: w.tone, d: bar(x0, top, Math.max(3, x1 - x0), WINDOW_H, row > a.row, row < b.row) })
       }
-      out.push({ shape: 'swatch', id: `${w.id}-box`, x, y: y - 7, level }, { shape: 'text', id: `${w.id}-words`, x: x + 20, y: y + 4, text: w.label, size: TEXT, mono: false, anchor: 'start' })
+      out.push(
+        { k: 'rect', id: id(`${w.id}-box`), cls: `nt-ruler-window nt-ruler-${level + 1}`, tone: w.tone, x, y: y - 4, w: 14, h: 8, r: 4 },
+        { k: 'text', id: id(`${w.id}-words`), cls: 'nt-ruler-words', x: x + 20, y, t: w.label },
+      )
     }
     // Each edge writes its name on a line of its own; its stem stops where another name stands.
-    const edges = [...names.keys()].flatMap((id, k) => {
-      const e = s.edges?.find((o) => o.id === id)
+    const edges = [...names.keys()].flatMap((name, k) => {
+      const e = s.edges?.find((o) => o.id === name)
       if (!e) return []
       const { row, x } = spot(e.at, e.side)
       const text = `${e.name} ${written(p, e.at)}`
       const half = Math.min(W / 2, mono(text, SMALL) / 2 + 1)
-      return [{ id, x, tone: e.tone, text, half, tx: Math.max(half, Math.min(W - half, x)), base: rowY(row) + k * EDGE_H + 10, end: rowY(row) + cellY + CELL_H + 3 }]
+      return [{ name, x, tone: e.tone, text, half, tx: Math.max(left + half, Math.min(right - half, x)), base: rowY(row) + k * EDGE_H + 10, end: rowY(row) + cellY + CELL_H + 3 }]
     })
     for (const e of edges) {
-      const parts: [number, number][] = []
+      const parts: Pt[][] = []
       let y = e.base + 4
       for (const o of edges) {
         if (o.base <= e.base || o.base > e.end || Math.abs(o.tx - e.x) >= o.half + 2) continue
-        if (o.base - 11 > y) parts.push([y, o.base - 11])
+        if (o.base - 11 > y) parts.push([[e.x, y], [e.x, o.base - 11]])
         y = o.base + 4
       }
-      if (e.end > y) parts.push([y, e.end])
-      out.push({ shape: 'line', id: `${e.id}-line`, tone: e.tone, x: e.x, y: 0, parts }, { shape: 'text', id: `${e.id}-name`, tone: e.tone, x: e.tx, y: e.base, text: e.text, size: SMALL, mono: true, anchor: 'middle' })
+      // As many parts on every step, so that the line can move; the ones not needed are empty.
+      while (parts.length < names.size) parts.push([[e.x, Math.min(y, e.end)], [e.x, (y = e.end)]])
+      out.push(
+        { k: 'path', id: id(`${e.name}-line`), cls: 'nt-ruler-edge', tone: e.tone, d: parts.map((q) => line(...q)).join('') },
+        { k: 'text', id: id(`${e.name}-name`), cls: 'nt-ruler-edge-name', tone: e.tone, x: e.tx, y: e.base - 4, t: e.text, anchor: 'middle' },
+      )
     }
     return out
   }
 
   const need = Math.ceil(Math.max(whole ? 120 : 2 * pad + cell, wide, ...names.values()))
-  return { w: Math.max(W, wide), h: bars.size ? ly + 10 : rows * (rowH + ROW_GAP) - ROW_GAP, need, rows, steps: steps.map(place) }
+  const placed = steps.map(place)
+  return { h: bars.size ? ly + 10 : rows * (rowH + ROW_GAP) - ROW_GAP, need, steps: placed, ...(cut.size ? { cut: [...cut] } : {}) }
 }
