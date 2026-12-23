@@ -827,7 +827,10 @@ the model farm.
   unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
   runs them all and writes the fixture its test reads.
   A language's cheat sheet (`?view=sheet`) is made from the lessons' syntax cards; never write one by hand.
-  Checkpoints and the Keep it card show on the home when their files exist (`languages/parts.ts`).
+  Checkpoints show on the home when their files exist (`languages/parts.ts`). **Keep it** (`src/learn/keep.js`, card
+  `languages/keep/`) brings back up to five missed things a day; **Lesson health** (Admin, `src/learn/health.js`) shows
+  staff where students go wrong, as counts, never names, and only from ten students on. Both read `learn_answers`: a
+  block that asks something reports it with `useAnswered()` (`learn/ui/pl/packs.tsx`).
   **A stage's checkpoint** (`languages/checkpoints/<stage>/`, its `README.md` says how to write one) is one program
   built in four judged steps and *Prove it*, ten questions in two forms and two programs. No answer is typed in on trust:
   `verify.mjs checkpoint/<stage>` runs every question, step and known mistake in every language.

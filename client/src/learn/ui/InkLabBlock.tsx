@@ -58,7 +58,7 @@ type Run =
 
 type View = 'expected' | 'yours' | 'diff'
 
-export function InkLabBlock({ code: programs, out, title, note, stdin = '', ask }: { code: Partial<Record<PlLang, string>>; out: Partial<Record<PlLang, string>>; title?: string; note?: string; stdin?: string; /** A prediction to make before the output shows (the languages course's Predict). */ ask?: Ask }) {
+export function InkLabBlock({ code: programs, out, title, note, stdin = '', ask, onGuess }: { code: Partial<Record<PlLang, string>>; out: Partial<Record<PlLang, string>>; title?: string; note?: string; stdin?: string; /** A prediction to make before the output shows (the languages course's Predict). */ ask?: Ask; onGuess?: (option: number) => void }) {
   const chosen = usePlLang()
   const have = PL_LANGS.filter((l) => programs[l.id])
   const [picked, setPicked] = useState<PlLang | null>(null)
@@ -270,6 +270,7 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '', ask 
           guess={guess}
           onGuess={(i) => {
             setGuess(i)
+            onGuess?.(i)
             setShown(true)
           }}
         />
