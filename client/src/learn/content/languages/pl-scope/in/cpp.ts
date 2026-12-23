@@ -578,7 +578,11 @@ int *make() {
 int x = 1;
 
 int f() { return x; }
-int g() { int x = 2; x++; return f(); }
+int g() {
+    int x = 2;
+    x++;
+    return f();
+}
 
 int main() {
     std::cout << g() << "\n";

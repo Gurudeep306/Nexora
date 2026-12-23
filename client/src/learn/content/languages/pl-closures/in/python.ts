@@ -456,7 +456,10 @@ def make_counter():
         return count
     return next_value` },
     'cl-bind-py': { accept: ['3 3'], explain: 'All four share one k. When they are called, the loop is over and k is 3.', code: prog`
-fs = [lambda: k for k in range(4)]
+fs = [
+    lambda: k
+    for k in range(4)
+]
 print(fs[0](), fs[3]())` },
     'cl-bind-cpp': { code: prog`
 n = 10
