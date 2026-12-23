@@ -1,10 +1,11 @@
 import { assembleTopic } from '../../assemble'
+import { algorithms1 } from './algorithms1'
 
-// Placeholder until this topic is written — see client/src/learn/AUTHORING.md.
 export default assembleTopic({
   id: 'heaps',
   title: 'Heaps & priority queues',
   blurb: 'Array-backed heaps, sift up and down, build-heap in O(n), heapsort, top-k, k-way merge, and running medians.',
   pages: [],
   questions: [],
+  algorithms: [...algorithms1],
 })
