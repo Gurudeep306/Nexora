@@ -129,7 +129,10 @@
 :root[data-ui='ink'] .fig-speed-item[aria-checked='true'] { color: var(--text); font-weight: 600; }
 
 /* the step sentence: Inter, "Step 7 ·" quiet, the named word in the accent */
-:root[data-ui='ink'] .fig-step { margin: var(--s2, 8px) 0 0; font-size: var(--t-ui, 15px); line-height: 1.5; color: var(--text); }
+/* The longest step sentence, unseen, holds the height (Figure.tsx, `room`). */
+:root[data-ui='ink'] .fig-step::after { content: attr(data-room) / ''; visibility: hidden; font-weight: 600; }
+:root[data-ui='ink'] .fig-step > span, :root[data-ui='ink'] .fig-step::after { grid-area: 1 / 1; min-width: 0; }
+:root[data-ui='ink'] .fig-step { display: grid; grid-template-columns: minmax(0, 1fr); margin: var(--s2, 8px) 0 0; font-size: var(--t-ui, 15px); line-height: 1.5; color: var(--text); }
 :root[data-ui='ink'] .fig-step-n { color: var(--text-3); font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] .fig-step-more { color: var(--text-2); }
 :root[data-ui='ink'] .fig-step-result { color: var(--text); font-weight: 600; }
