@@ -1,0 +1,8 @@
+{
+  "kind": "compiler",
+  "view": "registers/labels",
+  "title": "Label this tree",
+  "data": {
+    "expr": "a * b - (c + 2)"
+  }
+}

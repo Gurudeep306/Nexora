@@ -31,6 +31,7 @@ function storeTones(f: Frame): Frame {
     for (const e of Object.values(s.edgeStyle ?? {})) if (e.tone) e.tone = storedTone(e.tone)
     for (const i of s.intervals ?? []) i.tone = storedTone(i.tone)
     for (const x of s.shade ?? []) x.tone = storedTone(x.tone)
+    for (const b of Object.values(s.beside ?? {})) if (b.tone) b.tone = storedTone(b.tone)
     for (const m of s.messages ?? []) m.tone = storedTone(m.tone)
   }
   return f
@@ -325,6 +326,26 @@ export class Motion {
     const s: Structure = { id, kind: 'classes', title: o.title, at: {} }
     this.structures.push(s)
     return new ClassesApi(this, s)
+  }
+
+  /**
+   * A flow graph of basic blocks. `edges` names every arrow the run will ever
+   * draw, so nothing moves when one appears; `edge` draws it. Most callers
+   * want `flowGraph` in compiler/draw.ts, which also places the blocks.
+   */
+  flow(id: string, edges: [string, string][], o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'flow', title: o.title, order: [], at: {}, flow: edges.map(([a, b], i) => [`${id}:${a}`, `${id}:${b}`, `${id}:${a}>${b}${edges.slice(0, i).some((e) => e[0] === a && e[1] === b) ? '#2' : ''}`]) }
+    this.structures.push(s)
+    return new FlowApi(this, s)
+  }
+
+  /** A program as a listing, one box per line, that can be cut into named groups and rewritten line by line. */
+  listing(id: string, lines: string[], o: { title?: string } = {}) {
+    const s: Structure = { id, kind: 'listing', title: o.title, order: [], cuts: [], beside: {} }
+    this.structures.push(s)
+    const L = new ListingApi(this, s)
+    for (const t of lines) L.add(t)
+    return L
   }
 
   /**
@@ -1432,6 +1453,154 @@ export class ClassesApi {
   tone(linkId: string, tone: Tone) {
     const l = this.m.links[linkId]
     if (l) l.tone = tone
+    return this
+  }
+}
+
+/** Basic blocks and the arrows between them. Blocks and lines are named by the words the author uses ("B1"), never by box ids. */
+export class FlowApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** The box of a block (to mark it or point at it). */
+  id(name: string) {
+    return `${this.s.id}:${name}`
+  }
+
+  /** A block with its lines, at [column, row]; half columns are fine. */
+  block(name: string, lines: string[], at: [number, number]) {
+    const id = this.id(name)
+    this.m.addBlock({ id, of: this.s.id, shape: 'card', group: 'block', fields: [{ key: 'name', value: name }, ...lines.map((t, i) => ({ key: `f:${i}`, value: t }))] })
+    if (!this.s.order!.includes(id)) this.s.order!.push(id)
+    this.s.at![id] = at
+    return id
+  }
+
+  /** Keep the place of a block that comes later in the run. */
+  reserve(name: string, at: [number, number]) {
+    this.s.order!.push(this.id(name))
+    this.s.at![this.id(name)] = at
+    return this
+  }
+
+  /** Draw an arrow (it must be among the graph's edges), with its words ("yes") and tone. `second`: the second of two between the same blocks. */
+  edge(a: string, b: string, { second, ...o }: { label?: string; tone?: Tone; second?: boolean } = {}) {
+    const id = `${this.id(a)}>${b}${second ? '#2' : ''}`
+    if (!this.s.flow!.some((e) => e[2] === id)) throw new Error(`The flow graph has no arrow ${a} → ${b}`)
+    this.m.link(id, this.id(a), this.id(b), o)
+    return id
+  }
+
+  /** An arrow's tone; null puts it back. */
+  markEdge(a: string, b: string, tone: Tone | null) {
+    const l = this.m.links[`${this.id(a)}>${b}`]
+    if (l) l.tone = tone ?? 'base'
+    return this
+  }
+
+  /** One line of a block: new words, a tone, or both. */
+  line(name: string, i: number, change: { text?: string; tone?: Tone | null }) {
+    const f = this.m.block(this.id(name)).fields.find((x) => x.key === `f:${i}`)!
+    if (change.text !== undefined) f.value = change.text
+    if (change.tone === null) delete f.tone
+    else if (change.tone) f.tone = change.tone
+    return this
+  }
+
+  /** The words over a block's name (its IN set) and under its lines (its OUT set). */
+  sets(name: string, sets: { over?: string; under?: string; tone?: Tone | null }) {
+    const b = this.m.block(this.id(name))
+    if (sets.over !== undefined) {
+      const k = b.fields.find((x) => x.key === 'kind')
+      if (k) k.value = sets.over
+      else b.fields.push({ key: 'kind', value: sets.over })
+    }
+    if (sets.under !== undefined) {
+      const u = b.fields.find((x) => x.key === 'm:under')
+      if (u) u.value = sets.under
+      else b.fields.push({ key: 'm:under', value: sets.under })
+    }
+    const u = b.fields.find((x) => x.key === 'm:under')
+    if (u && sets.tone === null) delete u.tone
+    else if (u && sets.tone) u.tone = sets.tone
+    return this
+  }
+
+  /** Every block, line and arrow back to rest. */
+  rest() {
+    for (const b of Object.values(this.m.blocks))
+      if (b.of === this.s.id) {
+        b.tone = 'base'
+        for (const f of b.fields) delete f.tone
+      }
+    for (const [, , id] of this.s.flow!) if (this.m.links[id]) this.m.links[id].tone = 'base'
+    return this
+  }
+}
+
+/** A program's lines, each a box of its own. */
+export class ListingApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** A new line at the end, or in front of place `at`. Returns its id. */
+  add(text: string, at?: number) {
+    const id = this.m.uid(`${this.s.id}-l`)
+    this.m.addBlock({ id, of: this.s.id, shape: 'card', group: 'line', fields: [{ key: 'f:0', value: text }] })
+    this.s.order!.splice(at ?? this.s.order!.length, 0, id)
+    return id
+  }
+
+  /** The id of the i-th line shown now. */
+  at(i: number) {
+    const id = this.s.order![i]
+    if (!id) throw new Error(`${this.s.id} has no line ${i}`)
+    return id
+  }
+
+  text(id: string) {
+    return String(this.m.block(id).fields[0].value)
+  }
+
+  set(id: string, text: string) {
+    this.m.block(id).fields[0].value = text
+    return this
+  }
+
+  /** The line leaves the program. */
+  remove(id: string) {
+    this.s.order = this.s.order!.filter((x) => x !== id)
+    delete this.s.beside![id]
+    this.m.removeBlock(id)
+    return this
+  }
+
+  /** The line goes to place `to` of the program without it. */
+  move(id: string, to: number) {
+    const rest = this.s.order!.filter((x) => x !== id)
+    rest.splice(to, 0, id)
+    this.s.order = rest
+    return this
+  }
+
+  /** A few words beside a line; null takes them away. */
+  beside(id: string, text: string | null, tone?: Tone) {
+    if (text === null) delete this.s.beside![id]
+    else this.s.beside![id] = tone ? { text, tone } : { text }
+    return this
+  }
+
+  /** Cut the code in front of a line; the group that starts there gets this name. */
+  cut(id: string, name: string) {
+    this.s.cuts!.push({ before: id, name })
     return this
   }
 }

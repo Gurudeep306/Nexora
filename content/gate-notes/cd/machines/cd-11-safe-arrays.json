@@ -1,0 +1,20 @@
+{
+ "kind": "compiler",
+ "view": "blocks/optimise",
+ "title": "Two different arrays",
+ "data": {
+  "tries": [
+   {
+    "name": "Another array",
+    "lines": [
+     "x = a[i]",
+     "b[j] = x",
+     "y = a[i]"
+    ]
+   }
+  ],
+  "need": [
+   "x, y"
+  ]
+ }
+}

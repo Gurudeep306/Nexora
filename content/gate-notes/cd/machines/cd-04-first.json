@@ -1,0 +1,36 @@
+{
+  "kind": "compiler",
+  "view": "ll/first",
+  "title": "FIRST, one variable at a time",
+  "hint": "Each row is one set. A new symbol is lit in the step that adds it.",
+  "rest": "last",
+  "data": {
+    "tries": [
+      {
+        "name": "Expressions",
+        "lines": [
+          "E → T E'",
+          "E' → + T E' | ε",
+          "T → F T'",
+          "T' → * F T' | ε",
+          "F → ( E ) | id"
+        ]
+      },
+      {
+        "name": "All vanish",
+        "lines": [
+          "S → A B c",
+          "A → a | ε",
+          "B → b | ε"
+        ]
+      },
+      {
+        "name": "Left recursive",
+        "lines": [
+          "E → E + T | T",
+          "T → id"
+        ]
+      }
+    ]
+  }
+}

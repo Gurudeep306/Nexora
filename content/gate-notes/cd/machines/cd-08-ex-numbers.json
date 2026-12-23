@@ -1,0 +1,19 @@
+{
+ "kind": "compiler",
+ "view": "code/ssa",
+ "title": "The numbers are only names",
+ "hint": "Any numbers do, as long as no name is written twice.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "three writes",
+    "lines": [
+     "p = a * b",
+     "q = p + c",
+     "p = q * q"
+    ]
+   }
+  ]
+ }
+}

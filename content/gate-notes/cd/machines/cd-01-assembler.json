@@ -1,0 +1,27 @@
+{
+  "kind": "compiler",
+  "view": "pipeline/assembler",
+  "title": "Why an assembler reads twice",
+  "data": {
+    "tries": [
+      {
+        "name": "Jump ahead",
+        "lines": [
+          "LOAD #3",
+          "loop: DEC",
+          "JZ end",
+          "JMP loop",
+          "end: HALT"
+        ]
+      },
+      {
+        "name": "Only backwards",
+        "lines": [
+          "top: INC",
+          "JMP top"
+        ]
+      }
+    ],
+    "origin": 100
+  }
+}

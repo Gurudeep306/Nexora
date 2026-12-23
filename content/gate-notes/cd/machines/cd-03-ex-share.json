@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/levels",
+  "title": "Two operators on one level",
+  "data": {
+    "tables": [
+      {
+        "name": "Table",
+        "table": [
+          "^ right",
+          "* / left",
+          "+ - left"
+        ]
+      }
+    ]
+  }
+}

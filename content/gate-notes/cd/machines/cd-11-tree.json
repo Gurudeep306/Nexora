@@ -1,0 +1,41 @@
+{
+ "kind": "compiler",
+ "view": "blocks/tree",
+ "title": "One program as a tree and as a graph",
+ "hint": "The same statements, joined for two different reasons.",
+ "data": {
+  "tries": [
+   {
+    "name": "A loop",
+    "lines": [
+     "while (s < n) {",
+     "  t = t + s;",
+     "  s = s + 1;",
+     "}",
+     "r = t;"
+    ]
+   },
+   {
+    "name": "If and else",
+    "lines": [
+     "if (a < b) {",
+     "  m = a;",
+     "} else {",
+     "  m = b;",
+     "}",
+     "r = m;"
+    ]
+   },
+   {
+    "name": "Switch",
+    "lines": [
+     "switch (k) {",
+     "  case 1: x = 1; break;",
+     "  case 2: x = 2; break;",
+     "}",
+     "y = x;"
+    ]
+   }
+  ]
+ }
+}

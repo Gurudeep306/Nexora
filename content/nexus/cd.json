@@ -12,7 +12,8 @@
   "rankTitle": "Parser Smith",
   "gate": {
     "pyqSubject": "cd",
-    "notesSubject": null
+    "notesSubject": "cd",
+    "syllabus": "gate-cs"
   },
   "zones": [
     {
@@ -66,7 +67,14 @@
         "phases",
         "portability"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "phases",
+        "after-the-compiler"
+      ],
+      "syllabus": [
+        "gate-cs:cd.lexical-analysis"
+      ]
     },
     {
       "id": "lexical-analysis",
@@ -91,7 +99,13 @@
       "pyqTopics": [
         "cd/lexical"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "scanner"
+      ],
+      "syllabus": [
+        "gate-cs:cd.lexical-analysis"
+      ]
     },
     {
       "id": "tokenizing",
@@ -121,7 +135,13 @@
         "match",
         "lexical-error"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "tokens"
+      ],
+      "syllabus": [
+        "gate-cs:cd.lexical-analysis"
+      ]
     },
     {
       "id": "symbol-table",
@@ -148,7 +168,13 @@
       "pyqTags": [
         "symbol-table"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "symbol-table"
+      ],
+      "syllabus": [
+        "gate-cs:cd.lexical-analysis"
+      ]
     },
     {
       "id": "parsing",
@@ -172,7 +198,14 @@
       "pyqTopics": [
         "cd/parsing"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "write-a-grammar",
+        "recursive-descent"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "grammar-transformations",
@@ -202,7 +235,14 @@
         "ambig",
         "dangling"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "ambiguity",
+        "grammar-repair"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "first-follow",
@@ -231,7 +271,13 @@
         "follow",
         "FOLLOW"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "first-follow"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "ll-parsing",
@@ -260,7 +306,14 @@
         "recursive-descent",
         "parsing-table"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "ll1-table",
+        "is-it-ll1"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "lr-parsing",
@@ -290,7 +343,14 @@
         "shift-reduce",
         "conflict"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "shift-reduce",
+        "lr0-conflicts"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "slr",
@@ -319,7 +379,14 @@
         "slr",
         "SLR"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "lr0-items",
+        "slr"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "clr-lalr",
@@ -348,7 +415,14 @@
         "clr",
         "CLR"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "clr-lalr",
+        "parser-power"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "operator-precedence",
@@ -376,7 +450,14 @@
         "associativity",
         "yacc"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "precedence",
+        "operator-precedence"
+      ],
+      "syllabus": [
+        "gate-cs:cd.parsing"
+      ]
     },
     {
       "id": "sdt",
@@ -399,7 +480,13 @@
       "pyqTopics": [
         "cd/sdt"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "attributes"
+      ],
+      "syllabus": [
+        "gate-cs:cd.syntax-directed-translation"
+      ]
     },
     {
       "id": "attributes",
@@ -429,7 +516,13 @@
         "s-attributed",
         "attribute"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "s-and-l-attributed"
+      ],
+      "syllabus": [
+        "gate-cs:cd.syntax-directed-translation"
+      ]
     },
     {
       "id": "translation-schemes",
@@ -457,7 +550,13 @@
         "postfix",
         "precedence"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "translation-order"
+      ],
+      "syllabus": [
+        "gate-cs:cd.syntax-directed-translation"
+      ]
     },
     {
       "id": "type-checking",
@@ -485,7 +584,13 @@
         "type",
         "semantic"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "type-checking"
+      ],
+      "syllabus": [
+        "gate-cs:cd.syntax-directed-translation"
+      ]
     },
     {
       "id": "intermediate-code",
@@ -508,7 +613,13 @@
       "pyqTopics": [
         "cd/icg"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "trees-and-postfix"
+      ],
+      "syllabus": [
+        "gate-cs:cd.intermediate-code-generation"
+      ]
     },
     {
       "id": "three-address-code",
@@ -539,7 +650,15 @@
         "SSA",
         "array"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "three-address-code",
+        "control-flow-code",
+        "ssa"
+      ],
+      "syllabus": [
+        "gate-cs:cd.intermediate-code-generation"
+      ]
     },
     {
       "id": "register-allocation",
@@ -570,7 +689,14 @@
         "code generation",
         "sethi"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "expression-registers",
+        "register-allocation"
+      ],
+      "syllabus": [
+        "gate-cs:cd.data-flow-analyses-constant-propagation-"
+      ]
     },
     {
       "id": "runtime-environments",
@@ -594,7 +720,13 @@
       "pyqTopics": [
         "cd/runtime"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "storage"
+      ],
+      "syllabus": [
+        "gate-cs:cd.runtime-environments"
+      ]
     },
     {
       "id": "activation-records",
@@ -624,7 +756,14 @@
         "nested",
         "recursion"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "activation-records",
+        "access-links"
+      ],
+      "syllabus": [
+        "gate-cs:cd.runtime-environments"
+      ]
     },
     {
       "id": "scoping-parameters",
@@ -652,7 +791,14 @@
         "parameter",
         "call-by"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "scoping",
+        "parameter-passing"
+      ],
+      "syllabus": [
+        "gate-cs:cd.runtime-environments"
+      ]
     },
     {
       "id": "code-optimization",
@@ -675,7 +821,13 @@
       "pyqTopics": [
         "cd/optimization"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "basic-blocks"
+      ],
+      "syllabus": [
+        "gate-cs:cd.local-optimisation"
+      ]
     },
     {
       "id": "local-optimizations",
@@ -708,7 +860,14 @@
         "dag",
         "DAG"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "block-dag",
+        "local-optimisations"
+      ],
+      "syllabus": [
+        "gate-cs:cd.local-optimisation"
+      ]
     },
     {
       "id": "data-flow-analysis",
@@ -736,7 +895,15 @@
         "data-flow",
         "basic"
       ],
-      "xpReward": 200
+      "xpReward": 200,
+      "lessons": [
+        "liveness",
+        "available-expressions",
+        "reaching-and-constants"
+      ],
+      "syllabus": [
+        "gate-cs:cd.data-flow-analyses-constant-propagation-"
+      ]
     }
   ]
 }

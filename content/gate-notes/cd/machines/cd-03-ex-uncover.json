@@ -1,0 +1,17 @@
+{
+  "kind": "compiler",
+  "view": "repair/repair",
+  "title": "First uncover it",
+  "data": {
+    "how": "recursion",
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → A S b | c",
+          "A → a | ε"
+        ]
+      }
+    ]
+  }
+}

@@ -1160,7 +1160,8 @@
           "reason": "Weaker than canonical LR (state merging)."
         }
       ],
-      "verification": "Standard result on the LR parser hierarchy."
+      "verification": "Standard result on the LR parser hierarchy.",
+      "shortcut": "Take the method with the most exact lookahead that never merges: canonical LR, option B. All the others lie inside it, LL(1) too.\n\n- **Works when:** all methods look at one token.\n- **Fails when:** you extend the list to rank LL(1) and SLR. Neither contains the other: `S → Sa | b` is only SLR, `S → AaAb | BbBa` with empty A and B is only LL(1)."
     },
     "cse-1999-a-18": {
       "approach": "A join is a filtered Cartesian product, so its size lies between 0 and $mn$.",
@@ -2465,6 +2466,7 @@
           "reason": "Order reversed — main calls show before small."
         }
       ],
+      "shortcut": "`show` prints the x of whoever calls it: first the main program with 0.25, then `small` with 0.125.\n\n- **Works when:** the rule is dynamic and each caller has its own x.\n- **Fails when:** the rule is static. Then both prints give 0.25, which is option B.",
       "verification": "Traced the call stack for each call of show."
     },
     "cse-1999-a-39": {
@@ -2520,7 +2522,8 @@
       "pitfalls": [
         "This is the classic Fortran lookahead example: the lexer must scan to the comma/period to decide."
       ],
-      "verification": "Matches the textbook (Dragon Book) example `DO 5 I = 1.25`."
+      "verification": "Matches the textbook (Dragon Book) example `DO 5 I = 1.25`.",
+      "shortcut": "Behind = there is a dot and no comma, so this is no loop. Everything before = is one name: `DO10I`, `=`, `1.25`. 3 tokens, A.\n\n- **Works when:** you search for the comma before you count.\n- **Fails when:** the line is `DO 10 I = 1,25`. The comma makes it a loop with 7 tokens."
     },
     "cse-1999-a-40": {
       "approach": "If a non-terminal is useful and both left and right recursive, some string has two parse trees; but if the grammar may contain useless symbols, a left-and-right recursive non-terminal can generate nothing, so ambiguity cannot be decided from that fact alone.",
@@ -3933,6 +3936,7 @@
         "value": "S→L1.L2: S.val = L1.val + L2.val/$2^{\\text{L2.len}}$; S→L: S.val = L.val; L→L1 B: L.val = 2·L1.val + B.val, L.len = L1.len+1; L→B: L.val = B.val, L.len = 1; B→0: B.val=0; B→1: B.val=1.",
         "matchesKey": true
       },
+      "shortcut": "One list rule serves both sides of the point. Carry **val** and **len**: val doubles and adds, len counts. Only `S → L.L` divides: $5+5/2^3=5.625$.\n\n- **Works when:** only synthesized attributes are allowed, because len rises with val.\n- **Fails when:** you drop len: `.1` and `.001` both have val 1, but they are 0.5 and 0.125.",
       "pitfalls": [
         "Without the $len$ attribute the fraction cannot be weighted, because $.1$ and $.001$ are different values."
       ],
@@ -4541,6 +4545,7 @@
         "value": "(i) 2 (ii) 8 (iii) 7",
         "matchesKey": true
       },
+      "shortcut": "y and z are both a; x is a temporary cell with 5. By reference: a = 3, then a = 3 + 5 = 8. By copy-restore: y = 3 and z = 7 are separate, and the last copy back, 7, wins.\n\n- **Works when:** copies go back from the first parameter to the last.\n- **Fails when:** they go back in the other order. Then the result is 3.",
       "pitfalls": [
         "Under reference, z sees the updated a (3), not the original 2.",
         "Under copy-restore, z works on its own copy (2), so z = 7, not 8.",
@@ -4611,6 +4616,7 @@
         "value": "Snapshots (bottom→top): sort; + qsort(1,9) [AL→sort]; + qsort(1,3) [AL→sort]; + partition(1,3) [AL→qsort(1,3)]; + exchange(1,3) [AL→sort].",
         "matchesKey": true
       },
+      "shortcut": "Write once who is written where: `readarray`, `exchange` and `qsort` in `sort`, `partition` in `qsort`. Then each access link is a lookup, with no tracing.\n\n- **Works when:** procedures are called by name.\n- **Fails when:** two copies of the surrounding procedure are open. `partition(1,3)` must lead to the **newest** one, `qsort(1,3)`, not to `qsort(1,9)`.",
       "animation": {
         "kind": "stack",
         "items": [

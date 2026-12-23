@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/scan",
+  "title": "Two empty rules",
+  "data": {"rules": ["S → A a | B b", "A → ε", "B → ε"]}
+}

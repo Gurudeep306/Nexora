@@ -1,0 +1,12 @@
+{
+ "kind": "compiler",
+ "view": "code/shed",
+ "title": "A minus with one child",
+ "hint": "The unary minus keeps one operand under it.",
+ "data": {
+  "tries": [
+   "- ( b )",
+   "a * - b"
+  ]
+ }
+}

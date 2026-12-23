@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "lexer/stuck",
+  "title": "Quotes that never close",
+  "data": {
+    "tries": [
+      "c = 'a;",
+      "c = \"it's\";"
+    ]
+  }
+}

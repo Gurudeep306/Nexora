@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "repair/two-trees",
+  "title": "Which a owns the b?",
+  "hint": "Each node is one rule, written by the tokens it adds. Its children are its variables.",
+  "data": {
+    "grammars": [
+      {
+        "name": "Grammar",
+        "rules": [
+          "S → a S | a S b S | c"
+        ]
+      }
+    ],
+    "tries": [
+      "a a c b c",
+      "a c b c"
+    ]
+  }
+}

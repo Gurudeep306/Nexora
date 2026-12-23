@@ -1,0 +1,42 @@
+{
+  "kind": "compiler",
+  "view": "attributes/names",
+  "title": "Grammar first, then names",
+  "hint": "Every program here has the right form. Three of them are still wrong.",
+  "data": {
+    "programs": [
+      {
+        "name": "undeclared",
+        "lines": [
+          "int a",
+          "a = 5",
+          "b = a + 1"
+        ]
+      },
+      {
+        "name": "wrong type",
+        "lines": [
+          "int a",
+          "bool b",
+          "a = b + 1"
+        ]
+      },
+      {
+        "name": "wrong call",
+        "lines": [
+          "int f(int, int)",
+          "int a",
+          "a = f(3)"
+        ]
+      },
+      {
+        "name": "correct",
+        "lines": [
+          "int a",
+          "bool b",
+          "b = a == 4"
+        ]
+      }
+    ]
+  }
+}

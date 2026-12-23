@@ -1,0 +1,23 @@
+{
+ "kind": "compiler",
+ "view": "code/phis",
+ "title": "Two φ at the head of a loop",
+ "hint": "Every variable the body writes needs one.",
+ "rest": "last",
+ "data": {
+  "programs": [
+   {
+    "name": "sum",
+    "lines": [
+     "i = 0;",
+     "s = 0;",
+     "while (i < n) {",
+     "  s = s + i;",
+     "  i = i + 1;",
+     "}",
+     "r = s;"
+    ]
+   }
+  ]
+ }
+}
