@@ -6,6 +6,7 @@ import { algorithms4 } from './algorithms4'
 import { bitmaskDp, subsetDp, digitDp, treeDp, rerooting } from './pages1'
 import { dagDp, monotonicQueueDp, divideConquerDp, convexHullTrick, cheatsheet, chapterTest } from './pages2'
 import { questions } from './questions'
+import { codeQuestions } from './problems'
 
 export default assembleTopic({
   id: 'dp-3',
@@ -13,5 +14,6 @@ export default assembleTopic({
   blurb: 'Bitmask DP, digit DP, DP on trees and DAGs, and optimisations: monotonic queue, divide and conquer, and convex hull trick.',
   pages: [bitmaskDp, subsetDp, digitDp, treeDp, rerooting, dagDp, monotonicQueueDp, divideConquerDp, convexHullTrick, cheatsheet, chapterTest],
   questions,
+  codeQuestions,
   algorithms: [...algorithms1, ...algorithms2, ...algorithms3, ...algorithms4],
 })

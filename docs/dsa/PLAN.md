@@ -244,7 +244,7 @@ lessons keep their old page id where the lesson still exists.
 | 32 | Backtracking | done: 8 lessons + cheatsheet + test, 18 animations, 71 quiz questions, 35 judged problems |
 | 33 | DP I | done: 8 lessons + cheatsheet + test, 22 animations, 82 quiz questions, 50 judged problems |
 | 34 | DP II | done: 7 lessons + cheatsheet + test, 20 animations, 75 quiz questions, 46 judged problems |
-| 35 | DP III | planned |
+| 35 | DP III | done: 9 lessons + cheatsheet + test, 18 animations, 83 quiz questions, 35 judged problems |
 | 36 | String algorithms | planned |
 | 37 | Advanced data structures | planned |
 | 38 | Geometry | planned |
