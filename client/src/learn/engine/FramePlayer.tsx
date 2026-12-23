@@ -555,7 +555,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
             {error ? (
               typeof error === 'string' ? <p className="text-center text-[13px] text-state-error">{error}</p> : error
             ) : onStage.length ? (
-              <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} />
+              <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} tight={compact} />
             ) : frame ? (
               <p className="vzi-quiet">Nothing made yet on this step.</p>
             ) : null}
