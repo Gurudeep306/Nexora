@@ -64,7 +64,7 @@ export const find: Algorithm = {
         t.print('not there')
         t.step('miss', `The place is end. That means: ${x} is not in v.`)
       }
-    })
+    }, { snug: true })
   },
 }
 
@@ -112,7 +112,7 @@ export const walk: Algorithm = {
       t.step('exit', 'it has reached end. Leave the loop.', { sum })
       t.print(String(sum))
       t.step('after', 'Same loop, same answer. The loop never asked which container it was.', { sum })
-    })
+    }, { snug: true })
   },
 }
 
@@ -151,7 +151,7 @@ export const countIf: Algorithm = {
       t.ask({ q: 'What will count_if hand back?', answer: String(n), wrong: [String(a.length), String(a.filter((m) => m >= p).reduce((s, m) => s + m, 0))], why: 'It counts how often your function said yes.' })
       t.print(String(n))
       t.step('after', `${n} yes. You wrote the question, and no loop.`, { count: n })
-    })
+    }, { snug: true })
   },
 }
 
@@ -183,7 +183,7 @@ export const stale: Algorithm = {
       S.clear()
       t.print('10')
       t.step('use', 'Now *it is the first item once more.')
-    })
+    }, { snug: true })
   },
 }
 

@@ -50,7 +50,7 @@ export const life: Algorithm = {
         R.forget(x)
       }
       t.step('after', 'Nobody wrote a line to switch anything off.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -89,7 +89,7 @@ export const copy: Algorithm = {
       S.clear()
       t.print(`${a[0]} 99`)
       t.step('after', `Two objects, two blocks. The price: ${n} copied item${n === 1 ? '' : 's'}.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -123,7 +123,7 @@ export const move: Algorithm = {
       S.clear()
       t.print(`0 ${n}`)
       t.step('after', `Not one item was copied. With a million items it would be just as quick.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -165,7 +165,7 @@ export const pass: Algorithm = {
       S.clear()
       t.print(String(n))
       t.step('after', `${n} item${n === 1 ? ' was' : 's were'} copied in all, and only because of by_copy.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -197,7 +197,7 @@ export const owners: Algorithm = {
       t.step('second', 'Then a frees the same block again. The program is stopped.')
       S.clear()
       t.step('after', 'Who owns the block? The class has to answer that, or leave it to a vector.')
-    })
+    }, { snug: true })
   },
 }
 

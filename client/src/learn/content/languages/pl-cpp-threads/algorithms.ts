@@ -23,19 +23,19 @@ export const start: Algorithm = {
   blurb: 'Time goes from left to right. Each row is one thread.',
   legend: { compare: 'both at once', active: 'now', dim: 'only waiting' },
   inputs: [
-    { name: 'a', label: 'Work for t', type: 'number', default: '3', min: 1, max: 4 },
+    { name: 'a', label: 'Work for t', type: 'number', default: '2', min: 1, max: 4 },
     { name: 'b', label: 'Work for main', type: 'number', default: '1', min: 1, max: 4 },
   ],
   random: () => ({ a: String(rint(1, 4)), b: String(rint(1, 4)) }),
   code: {},
   run: (inp) => {
-    const a = num(inp.a, 3, 1, 4)
+    const a = num(inp.a, 2, 1, 4)
     const b = num(inp.b, 1, 1, 4)
     const end = Math.max(a, b)
     return trace((t) => {
       const cols = end + 2
       const G = t.grid('g', [0, 1].map(() => Array.from({ length: cols }, () => '')), { rowLabels: ['main', 't'], colLabels: Array.from({ length: cols }, (_, i) => String(i + 1)) })
-      G.set(0, 0, 'start')
+      G.set(0, 0, 'make')
       G.role(0, 0, 'active')
       t.step('start', 'main makes a thread. From now on there are two.')
       for (let k = 1; k <= end; k++) {
@@ -55,10 +55,10 @@ export const start: Algorithm = {
         }
       }
       if (b >= a) t.ask({ q: 'main reaches join, and t is finished.', answer: 'main goes on', wrong: ['main waits', 't starts again'], why: 'There is nothing left to wait for.' })
-      G.clear().set(0, end + 1, 'go on')
+      G.clear().set(0, end + 1, 'on')
       G.role(0, end + 1, 'active')
       t.step('after', `Joined. ${a + b} pieces of work took the time of ${end}.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -109,7 +109,7 @@ export const race: Algorithm = {
       G.clear()
       N.clear()
       t.step('after', n === 2 ? 'Two clicks, and n is 2. This time it went well. Try ABABAB.' : 'Two clicks, and n is 1. One is lost, and nobody gets an error.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -175,7 +175,7 @@ export const lock: Algorithm = {
       G.clear()
       M.clear()
       t.step('after', 'n is 2, in whatever order you let them run.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -226,7 +226,7 @@ export const dead: Algorithm = {
         G.clear()
         t.step('after', 'A deadlock: they wait for ever. Now let B take the pen first.')
       }
-    })
+    }, { snug: true })
   },
 }
 

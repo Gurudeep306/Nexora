@@ -31,8 +31,8 @@ export const make: Algorithm = {
     const s = words(inp.s, TYPES, ['int', 'double', 'int'], 4)
     const hit = s.findIndex((k, i) => s.indexOf(k) < i)
     return trace((t) => {
-      const F = t.files('f', [{ id: 'main', name: 'your calls' }, { id: 'made', name: 'what the compiler writes' }])
-      s.forEach((k, i) => F.put(`c${i}`, `larger(${k})`, 'main'))
+      const F = t.files('f', [{ id: 'main', name: 'larger(…) is called with' }, { id: 'made', name: 'written' }])
+      s.forEach((k, i) => F.put(`c${i}`, k, 'main'))
       t.step('start', `${s.length} call${s.length === 1 ? '' : 's'}, and so far no function at all.`)
       s.forEach((k, i) => {
         const again = s.indexOf(k) < i
@@ -40,17 +40,17 @@ export const make: Algorithm = {
         if (i === (hit > 0 ? hit : s.length - 1) && i > 0)
           t.ask({ q: `Now a call with ${k}. Is a new function written?`, answer: again ? 'No' : 'Yes', wrong: [again ? 'Yes' : 'No'], why: again ? `larger<${k}> is there already.` : `There is none for ${k} yet.` })
         if (again) {
-          F.role(k, 'found').use(`c${i}`, k)
+          F.role(k, 'found').link(`c${i}`, k)
           t.step('again', `larger<${k}> exists. The call uses it.`)
         } else {
-          F.role(`c${i}`, null).put(k, `larger<${k}>`, 'made', 'new').use(`c${i}`, k)
+          F.role(`c${i}`, null).put(k, `T = ${k}`, 'made', 'new').link(`c${i}`, k)
           t.step('new', `T is ${k}. The compiler writes larger<${k}>, with ${k} in place of every T.`)
         }
       })
       F.clear()
       const n = new Set(s).size
       t.step('after', `${n} type${n === 1 ? '' : 's'}, ${n} function${n === 1 ? '' : 's'}. Each is as fast as one written by hand.`)
-    })
+    }, { snug: true })
   },
 }
 
@@ -86,7 +86,7 @@ export const last: Algorithm = {
       })
       A.clear()
       t.step('after', a.length > n ? `The last ${n} values are in there. The place at next is the oldest.` : 'Nothing was overwritten yet.', { next: a.length % n })
-    })
+    }, { snug: true })
   },
 }
 
@@ -127,7 +127,7 @@ export const check: Algorithm = {
       })
       G.clear()
       t.step('after', 'All of this happens while compiling. The program that runs knows nothing about it.')
-    })
+    }, { snug: true })
   },
 }
 
@@ -139,14 +139,14 @@ export const power: Algorithm = {
   blurb: 'constexpr lets the compiler run your function, and keep only the result.',
   legend: { active: 'now' },
   inputs: [
-    { name: 'b', label: 'b', type: 'number', default: '2', min: 1, max: 9 },
-    { name: 'e', label: 'e', type: 'number', default: '3', min: 0, max: 4 },
+    { name: 'b', label: 'b', type: 'number', default: '5', min: 1, max: 9 },
+    { name: 'e', label: 'e', type: 'number', default: '2', min: 0, max: 4 },
   ],
-  random: () => ({ b: String(rint(2, 5)), e: String(rint(1, 4)) }),
+  random: () => ({ b: String(rint(2, 9)), e: String(rint(1, 3)) }),
   code: {},
   run: (inp) => {
-    const b = num(inp.b, 2, 1, 9)
-    const e = num(inp.e, 3, 0, 4)
+    const b = num(inp.b, 5, 1, 9)
+    const e = num(inp.e, 2, 0, 4)
     return trace((t) => {
       const S = t.calls('s', 'inside the compiler')
       S.push('x = ')
@@ -169,7 +169,7 @@ export const power: Algorithm = {
       S.set('x', v)
       t.print(String(v))
       t.step('after', `The program contains the number ${v}, as if you had typed it. It can even be the size of an array.`)
-    })
+    }, { snug: true })
   },
 }
 
