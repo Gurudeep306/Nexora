@@ -215,7 +215,7 @@ lessons keep their old page id where the lesson still exists.
 | 3 | Complexity | planned (old version live) |
 | 4 | Arrays | planned (old version live) |
 | 5 | Strings | planned |
-| 6 | Math for DSA | planned (old version live) |
+| 6 | Math for DSA | done: 14 lessons in format 2 (new pigeonhole lesson), 48 animations, 168 quiz questions, 50 problems |
 | 7 | Recursion | planned |
 | 8 | Bit manipulation | planned |
 | 9 | Hashing | planned |

@@ -360,7 +360,7 @@ def _q1_gen_small_abc(cmin):
 
 _q1_check(_q1_sol_minx, _q1_brute_minx, lambda: _q1_gen_small_abc(-10**18))
 
-add('math-c-dio-min-x', 'Smallest non-negative x', _Q1_T, 'extended-euclid', 1400, ['math', 'extended euclid', 'diophantine'],
+add('math-c-dio-min-x', 'Smallest non-negative x', _Q1_T, 'modular-inverse', 1400, ['math', 'extended euclid', 'diophantine'],
     '<p>For each query, find integers x, y with a·x + b·y = c and x ≥ 0 as small as possible (y may be negative). Print x and y, or <code>-1</code> if there are no integer solutions.</p>'
     '<p>A solution exists exactly when g = gcd(a, b) divides c. Extended Euclid gives a·x′ + b·y′ = g; scale by c/g, then shift: all solutions are x + t·(b/g). Reduce x modulo b/g <b>before</b> multiplying, or x′ · (c/g) overflows 64 bits.</p>',
     '<p>First line T (1 ≤ T ≤ 10<sup>4</sup>). Next T lines: a b c (1 ≤ a, b ≤ 10<sup>9</sup>, |c| ≤ 10<sup>18</sup>).</p>',
@@ -386,7 +386,7 @@ _q1_check(_q1_sol_dcount,
           lambda s: '\n'.join(str(sum(1 for x in range(c // a + 1) if (c - a * x) % b == 0)) for a, b, c in _q1_each(s)),
           lambda: _q1_gen_small_abc(0))
 
-add('math-c-dio-count', 'Count non-negative solutions', _Q1_T, 'extended-euclid', 1600, ['math', 'extended euclid', 'diophantine', 'counting'],
+add('math-c-dio-count', 'Count non-negative solutions', _Q1_T, 'modular-inverse', 1600, ['math', 'extended euclid', 'diophantine', 'counting'],
     '<p>You have unlimited coins worth a and worth b. In how many ways can you pay exactly c? That is: count the pairs of integers x ≥ 0, y ≥ 0 with a·x + b·y = c.</p>'
     '<p>Looping over x takes up to c/a = 10<sup>18</sup> steps. Instead, find the smallest x ≥ 0 that works (extended Euclid); its y is the largest possible. Every further solution adds b/g to x and subtracts a/g from y, so count how many steps keep y ≥ 0.</p>',
     '<p>First line T (1 ≤ T ≤ 10<sup>4</sup>). Next T lines: a b c (1 ≤ a, b ≤ 10<sup>9</sup>, 0 ≤ c ≤ 10<sup>18</sup>).</p>',
@@ -436,7 +436,7 @@ def _q1_brute_bezout(s):
 
 _q1_check(_q1_sol_bezout, _q1_brute_bezout, lambda: _q1_gen_small_abc(-10**18), rounds=200)
 
-add('math-c-min-bezout', 'Smallest |x| + |y|', _Q1_T, 'extended-euclid', 1800, ['math', 'extended euclid', 'diophantine'],
+add('math-c-min-bezout', 'Smallest |x| + |y|', _Q1_T, 'modular-inverse', 1800, ['math', 'extended euclid', 'diophantine'],
     '<p>Among all integer solutions of a·x + b·y = c, print the one with the smallest |x| + |y|. If several tie, print the one with the smallest x. If there is no integer solution, print <code>-1</code>.</p>'
     '<p>All solutions are x = x<sub>0</sub> + k·(b/g), y = y<sub>0</sub> − k·(a/g). As a function of k, |x| + |y| is convex and piecewise linear, with corners where x or y crosses zero — so the best integer k sits next to one of those two corners. The raw extended-Euclid coefficients scaled by c/g can be about 10<sup>27</sup>: normalise first.</p>',
     '<p>First line T (1 ≤ T ≤ 10<sup>4</sup>). Next T lines: a b c (1 ≤ a, b ≤ 10<sup>9</sup>, |c| ≤ 10<sup>18</sup>).</p>',
