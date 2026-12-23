@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "ll/forms",
+  "title": "What stands after A, in each order",
+  "hint": "Switch the order and compare what is found.",
+  "data": {
+    "rules": [
+      "S → A A b",
+      "A → a"
+    ],
+    "of": "A",
+    "order": "left"
+  }
+}

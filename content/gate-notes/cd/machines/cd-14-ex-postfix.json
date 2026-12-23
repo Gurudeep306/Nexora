@@ -1,0 +1,11 @@
+{
+  "kind": "compiler",
+  "view": "code/postfix",
+  "title": "From infix to postfix",
+  "data": {
+    "rest": "last",
+    "tries": [
+      "a - b * (c + d)"
+    ]
+  }
+}

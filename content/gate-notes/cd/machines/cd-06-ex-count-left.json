@@ -1,0 +1,16 @@
+{
+  "kind": "compiler",
+  "view": "lr/count",
+  "title": "Two lookaheads that stay together",
+  "data": {
+    "grammars": [
+      {
+        "name": "Left recursive sums",
+        "rules": [
+          "E → E + T | T",
+          "T → id"
+        ]
+      }
+    ]
+  }
+}

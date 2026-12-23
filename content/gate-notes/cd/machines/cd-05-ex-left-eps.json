@@ -1,0 +1,6 @@
+{
+  "kind": "compiler",
+  "view": "lr0/scan",
+  "title": "An ε-rule without a conflict",
+  "data": {"grammars": [{"name": "Left recursive", "rules": ["S → S a | ε"]}, {"name": "Right recursive", "rules": ["S → a S | ε"]}]}
+}

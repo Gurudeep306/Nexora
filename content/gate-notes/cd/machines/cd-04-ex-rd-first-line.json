@@ -1,0 +1,14 @@
+{
+  "kind": "compiler",
+  "view": "ll/functions",
+  "title": "The first line wins",
+  "data": {
+    "rules": [
+      "S → a b | a c"
+    ],
+    "tries": [
+      "a b",
+      "a c"
+    ]
+  }
+}

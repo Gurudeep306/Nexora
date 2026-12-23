@@ -1,0 +1,19 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Actions as leaves of the tree",
+  "hint": "A square is an action. Circles are the parse tree.",
+  "data": {
+    "scheme": [
+      "S → T R",
+      "R → - T { print '-' } R1",
+      "R → ε",
+      "T → num { print num.val }"
+    ],
+    "tries": [
+      "9 - 5",
+      "7"
+    ],
+    "leaves": true
+  }
+}

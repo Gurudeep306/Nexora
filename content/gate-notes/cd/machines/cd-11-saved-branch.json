@@ -1,0 +1,65 @@
+{
+ "kind": "compiler",
+ "view": "blocks/saved",
+ "title": "Only one branch runs",
+ "data": {
+  "turns": [
+   "50",
+   "8"
+  ],
+  "before": [
+   {
+    "code": "if i < k",
+    "runs": "turn"
+   },
+   {
+    "code": "p = p + a + b",
+    "runs": "turn"
+   },
+   {
+    "code": "else",
+    "runs": "other"
+   },
+   {
+    "code": "q = q + a + b",
+    "runs": "other"
+   },
+   {
+    "code": "i = i + 1",
+    "runs": "turn"
+   }
+  ],
+  "after": [
+   {
+    "code": "t = a + b",
+    "runs": "once"
+   },
+   {
+    "code": "if i < k",
+    "runs": "turn"
+   },
+   {
+    "code": "p = p + t",
+    "runs": "turn"
+   },
+   {
+    "code": "else",
+    "runs": "other"
+   },
+   {
+    "code": "q = q + t",
+    "runs": "other"
+   },
+   {
+    "code": "i = i + 1",
+    "runs": "turn"
+   }
+  ],
+  "count": [
+   {
+    "name": "additions",
+    "sign": "+"
+   }
+  ]
+ }
+}

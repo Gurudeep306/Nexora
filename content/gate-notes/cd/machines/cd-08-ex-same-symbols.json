@@ -1,0 +1,14 @@
+{
+ "kind": "compiler",
+ "view": "code/forms",
+ "title": "Two programs, one symbol table",
+ "hint": "Change the expression: the tree changes, the symbol table does not.",
+ "rest": "last",
+ "data": {
+  "tries": [
+   "(a - b) * c",
+   "a - b * c"
+  ],
+  "form": "symbols"
+ }
+}

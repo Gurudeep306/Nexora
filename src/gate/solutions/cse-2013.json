@@ -1103,10 +1103,11 @@
           "reason": "$2n$ exceeds even the $2n-1$ bound for grammars with such productions."
         }
       ],
+      "verification": "With $S \\to Sa \\mid aa$, the string $a^n$ ($n \\ge 2$) needs one reduction $aa \\to S$ and then $n-2$ reductions $Sa \\to S$: total $1 + (n-2) = n-1$, matching the bound.",
+      "shortcut": "Try it with 3 tokens. `S → S a | a a` reads `a a a` with 2 reductions. The options give 1.5, **2**, 5 and 6, and more than 2 is impossible because each reduction removes a symbol.\n\n- **Works when:** the options are formulas in $n$ and a small case is easy.\n- **Fails when:** you test only $n = 2$. Then $n/2$ and $n - 1$ both give 1.",
       "pitfalls": [
         "Counting the reductions $A \\to a$ for each token — the question rules them out."
-      ],
-      "verification": "With $S \\to Sa \\mid aa$, the string $a^n$ ($n \\ge 2$) needs one reduction $aa \\to S$ and then $n-2$ reductions $Sa \\to S$: total $1 + (n-2) = n-1$, matching the bound."
+      ]
     },
     "cse-2013-cs-10": {
       "approach": "Priority grows with waiting time; the running process stops waiting, so at each T-boundary the longest-waiting process is picked — this rotates through processes like round-robin with quantum T.",
@@ -3017,7 +3018,8 @@
           "reason": "Correct: all four statements are false."
         }
       ],
-      "verification": "Merged state: $X\\to c.X,\\ c/d/\\$$ etc.; actions are only shifts on c, d and goto on X."
+      "verification": "Merged state: $X\\to c.X,\\ c/d/\\$$ etc.; actions are only shifts on c, d and goto on X.",
+      "shortcut": "Look only for a dot at the end. There is none, so nothing is reduced and no conflict of any kind can appear: 2 and 3 are false. The items match, so the sets are merged: 1 and 4 are false. Option D.\n\n- **Works when:** no item of the two sets is finished.\n- **Fails when:** one is. With `X → d•` and `Y → d•` in both sets, crossed lookaheads give a reduce-reduce conflict, and 3 would be true."
     },
     "cse-2013-cs-41": {
       "approach": "Recall the decidability table: CFG emptiness is decidable; CFG universality is not; regularity of a TM language is not (Rice); DFA–NFA equivalence is decidable.",
@@ -3142,6 +3144,7 @@
           "reason": "161051 $=11^5$ — wrong count of increments and calls."
         }
       ],
+      "shortcut": "x is one cell for all calls. It goes up once in each call that goes on: 5, 6, 7, 8, 9. If each product reads x **after** the call has returned, all four factors are 9: $9^4 = 6561$.\n\n- **Works when:** the call is worked out before x is read.\n- **Fails when:** x is read first. C leaves the order open, which is why everybody got the marks.",
       "pitfalls": [
         "In C++ the order of evaluating `f(x,c)` and `x` in the product is unspecified; the intended answer reads x after the call returns."
       ],
@@ -3825,6 +3828,7 @@
       "verification": "With P, Q as 0-ary stand-ins under ∀x, truth tables confirm B ≡ C ≡ target and A, D ≢ target. Recorded in _errata/dm.md (B-notes)."
     },
     "cse-2013-cs-48": {
+      "shortcut": "d and e are read only in the else side, so move both there. At the test you still need x, a and c: three values, two registers. So 0 is impossible, and storing c once is enough: 1, option B.\n\n- **Works when:** lines may move into the branch that reads them.\n- **Fails when:** the order is fixed. Then a, d, e and x stand side by side and one spill is too few.",
       "approach": "Use code motion to delay d and e into the else-branch (the only place they are used), then check the largest set of simultaneously live values. If it still exceeds two, at least one spill is unavoidable.",
       "concepts": [
         "Liveness analysis",
@@ -3881,6 +3885,7 @@
       "verification": "Max live set after motion: {a, c, x} = 3 at one point only, so 3 − 2 = 1 value has to be stored once."
     },
     "cse-2013-cs-49": {
+      "shortcut": "Look only at the test. Still needed: x and a for the test itself, d and e for the else side. That is 4. The line before adds nothing, because x takes the register of c. Option B.\n\n- **Works when:** the values pile up towards one point, as here.\n- **Fails when:** an operand does not die. If c were read again after `x = c * c`, five values would be held.",
       "approach": "Without code motion, the minimum number of registers equals the maximum number of simultaneously live variables. Compute live-out sets backwards and take the maximum.",
       "concepts": [
         "Liveness analysis",

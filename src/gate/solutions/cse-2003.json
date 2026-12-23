@@ -938,7 +938,8 @@
           "reason": "No mechanical transformation always succeeds."
         }
       ],
-      "verification": "`S → aS | a` after factoring is LL(1), but the dangling-else grammar stays non-LL(1) after both transformations because it is ambiguous."
+      "verification": "`S → aS | a` after factoring is LL(1), but the dangling-else grammar stays non-LL(1) after both transformations because it is ambiguous.",
+      "shortcut": "“Arbitrary CFG” includes ambiguous grammars and languages with no LL(1) grammar at all. No fixed repair helps there: **D**.\n\n- **Works when:** the question says **suffices** and **arbitrary**.\n- **Fails when:** it asks what is **necessary**. Then no left recursion and left factoring are both right."
     },
     "cse-2003-cs-17": {
       "approach": "SLR uses the LR(0) item collection; LALR merges LR(1) states with identical cores, which gives exactly the LR(0) collection again.",
@@ -990,7 +991,8 @@
           "reason": "The relationship is fixed: equality."
         }
       ],
-      "verification": "For the expression grammar $E \\to E+T \\mid T$, … both SLR and LALR tables have 12 states."
+      "verification": "For the expression grammar $E \\to E+T \\mid T$, … both SLR and LALR tables have 12 states.",
+      "shortcut": "Drop the lookaheads. LALR(1) unites all LR(1) sets that then look alike, and SLR(1) starts from the sets without lookaheads. Both end with the LR(0) sets: $n_1 = n_2$, option B.\n\n- **Works when:** the question counts states of SLR(1) and LALR(1).\n- **Fails when:** one of the two is CLR(1). For `S → CC, C → cC | d` it has 10 states against 7, so “necessarily equal” would be wrong."
     },
     "cse-2003-cs-18": {
       "approach": "During bottom-up (LR) parsing, inherited attributes can be handled only when they depend on information to the left — i.e. for L-attributed definitions, using marker non-terminals and the value stack.",
@@ -1045,6 +1047,7 @@
           "reason": "They can be evaluated in the L-attributed case."
         }
       ],
+      "shortcut": "“Always” and “never” fall first. A value from a later brother has not been read yet, one from an earlier brother lies on the stack. That is the L condition: B. Some keys print C, but synthesized attributes elsewhere do not help.\n\n- **Works when:** you ask what the parser has read by then.\n- **Fails when:** “only if” is taken strictly: some definitions that are not L can still be rewritten.",
       "verification": "Aho–Sethi–Ullman §5.6 (\"Bottom-up evaluation of inherited attributes\") applies the technique to L-attributed definitions."
     },
     "cse-2003-cs-19": {
@@ -3634,7 +3637,8 @@
           "reason": "Correct: the conflict at $M[S',e]$ is the classic dangling-else ambiguity."
         }
       ],
-      "verification": "This conflict is exactly why the grammar is not LL(1); parsers resolve it by choosing $S'\\to eS$ (else binds to the nearest if)."
+      "verification": "This conflict is exactly why the grammar is not LL(1); parsers resolve it by choosing $S'\\to eS$ (else binds to the nearest if).",
+      "shortcut": "This is if with an optional else, an ambiguous grammar. So some cell must hold two rules, and only one option shows a cell with two: **D**.\n\n- **Works when:** you recognise if-then-else with an ε-choice for the else-part.\n- **Fails when:** the else-part closes with its own token. `S → i E t S S' f` is not ambiguous, and `M[S', e]` holds one rule."
     },
     "cse-2003-cs-57": {
       "approach": "Check the LL(1) condition directly: the only nonterminal with alternatives, $C$, has disjoint FIRST sets $\\{c\\}$ and $\\{d\\}$ and no $\\varepsilon$.",
@@ -3686,7 +3690,8 @@
           "reason": "False: it is LALR(1) too — merging the LR(1) states of this grammar creates no conflict."
         }
       ],
-      "verification": "Parsing $cdd$ top-down: $S\\Rightarrow CC$, lookahead $c$ picks $C\\to cC$, then $d$ picks $C\\to d$, then $d$ picks $C\\to d$ — never a choice."
+      "verification": "Parsing $cdd$ top-down: $S\\Rightarrow CC$, lookahead $c$ picks $C\\to cC$, then $d$ picks $C\\to d$, then $d$ picks $C\\to d$ — never a choice.",
+      "shortcut": "S has one rule. The two choices of C start with different tokens. That is LL(1) at sight: **A**. The other options all say “not LL(1)” or need more work, so stop here.\n\n- **Works when:** every choice starts with its own token and none is ε.\n- **Fails when:** a choice can vanish. `C → c C | ε` with `S → C C` is not LL(1), although c and ε look different."
     },
     "cse-2003-cs-58": {
       "approach": "Run the scheme left to right: each `T` prints its number when reduced, and the `+` action sits after the second operand, so the output is postfix.",
@@ -3752,6 +3757,7 @@
           "reason": "Prefix output would need the action before both operands."
         }
       ],
+      "shortcut": "Cross out the tokens and keep the prints: R becomes `T + R`. So 9, then `5 +`, then `2 +`: B.\n\n- **Works when:** the brace stands straight after T, so each + follows its own number.\n- **Fails when:** the brace stands behind the inner R. Then all signs come at the end: 9 5 2 + +.",
       "verification": "This is the standard left-recursion-eliminated infix-to-postfix scheme; $(9+5)+2$ in postfix is $95+2+$.",
       "animation": {
         "kind": "table",
@@ -3850,7 +3856,8 @@
           "reason": "Neither Y nor Z gets a temporary; only the `+` rule calls newtemp."
         }
       ],
-      "verification": "newtemp is called exactly once (one `+`), so exactly one temporary appears — only option B has one."
+      "verification": "newtemp is called exactly once (one `+`), so exactly one temporary appears — only option B has one.",
+      "shortcut": "Count the calls of newtemp: one `+`, so one temporary. (A) has none, (C) has two and (D) has three. That leaves (B).\n\n- **Works when:** only the rule for `+` calls newtemp.\n- **Fails when:** `E → id` also has `t = newtemp()`. Then Y and Z get temporaries too, and (D) is right."
     },
     "cse-2003-cs-60": {
       "approach": "Total time $T=T_1+T_2$ of independent non-negative times; the density of a sum of independent random variables is the convolution of their densities.",
@@ -5105,6 +5112,7 @@
           "reason": "Correct: x is evaluated once with globals, 105, giving 115 then 105."
         }
       ],
+      "shortcut": "Static scope: i and j are the globals, so the first use gives 100 + 5 = 105 and prints 115. Need keeps 105, so the second print is 105, although j has changed.\n\n- **Works when:** the argument has been used once before the change.\n- **Fails when:** the change comes before the first use. Then need already sees the new value.",
       "pitfalls": [
         "Re-evaluating x on the second use as in call by name."
       ],
@@ -5196,6 +5204,7 @@
           "reason": "115, 105 is the static-scoping + call-by-need result (Q.73)."
         }
       ],
+      "shortcut": "Paste the text i + j into P. Under dynamic scope the i is the local one: 10 + 5 = 15, and 15 + 10 prints 25. After i = 200 and j = 20 it is 220.\n\n- **Works when:** the argument is worked out inside the callee.\n- **Fails when:** scope is static. Then i is always the global 100, and it prints 115 and 120.",
       "pitfalls": [
         "Strict call by name evaluates the thunk in the caller's environment; the intended reading here is textual substitution under dynamic scoping, where the local i is visible."
       ],

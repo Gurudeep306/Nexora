@@ -1937,7 +1937,8 @@
           "reason": "Register allocation depends on the machine and is done in the back end."
         }
       ],
-      "verification": "Standard compiler-structure argument (Aho et al., Dragon book)."
+      "verification": "Standard compiler-structure argument (Aho et al., Dragon book).",
+      "shortcut": "Parsing, types and error messages come before the intermediate code. Registers come after it. Only the reuse of the optimizer is left: C.\n\n- **Works when:** options can be dropped because their phase comes earlier or later.\n- **Fails when:** the question asks what intermediate code makes **possible**, not simpler. Then a new machine for an old front end is also right."
     },
     "cse-2014-3-cs-18": {
       "approach": "Recursion needs a fresh activation record for each active call, so purely static allocation cannot support it. A run-time stack is enough: neither a heap nor garbage collection is needed.",
@@ -1996,6 +1997,7 @@
           "reason": "Correct: statements 1 and 3."
         }
       ],
+      "shortcut": "Statements 2 and 4 make the heap essential for recursion. One program such as `fact` on a stack refutes both. Every option except D contains 2 or 4.\n\n- **Works when:** a statement says “essential”: one language that manages without it is enough.\n- **Fails when:** “dynamic allocation” in statement 3 is read as “heap”. It means a new record for each call, and a stack does that.",
       "pitfalls": [
         "Assuming dynamic allocation means a heap; stack allocation is also dynamic."
       ],
@@ -2950,6 +2952,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "“Minimum” means: put in formulas. e = d − b = (b + c) − b is the new c, and a = e + b is d. Two lines draw nothing, so 3 leaves + 3 sums = **6** nodes and 3 × 2 = **6** edges. That is A.\n\n- **Works when:** the question asks for the minimum.\n- **Fails when:** it asks only for the DAG as written. Then e and a are nodes of their own: 8 and 10, which is option B.",
       "optionAnalysis": [
         {
           "option": "A",

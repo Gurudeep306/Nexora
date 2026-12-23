@@ -1,0 +1,20 @@
+{
+  "kind": "compiler",
+  "view": "attributes/run",
+  "title": "Count the plus signs",
+  "rest": "last",
+  "data": {
+    "scheme": [
+      "E → E1 + T { E.n = E1.n + 1 }",
+      "E → T { E.n = 0 }",
+      "T → id"
+    ],
+    "tries": [
+      "a + b + c",
+      "a"
+    ],
+    "show": [
+      "n"
+    ]
+  }
+}
