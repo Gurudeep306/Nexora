@@ -1,0 +1,9 @@
+{
+  "title": "n places for one b",
+  "kind": "count",
+  "parts": [
+    "a*ba*"
+  ],
+  "length": 4,
+  "goal": "in"
+}

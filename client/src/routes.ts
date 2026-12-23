@@ -48,6 +48,7 @@ export const pageLoaders = {
   GateReviewPage: () => import('@/pages/gate/GateReviewPage'),
   GateDailyPage: () => import('@/pages/gate/GateDailyPage'),
   GateTestsPage: () => import('@/pages/gate/GateTestsPage'),
+  GateBuildPage: () => import('@/pages/gate/GateBuildPage'),
   GateTestPage: () => import('@/pages/gate/GateTestPage'),
   NotesLessonPage: () => import('@/pages/gate/notes/NotesLessonPage'),
   NotesFontsPage: () => import('@/pages/gate/notes/NotesFontsPage'),

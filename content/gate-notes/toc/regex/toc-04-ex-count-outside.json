@@ -1,0 +1,9 @@
+{
+  "title": "All strings, less the ones inside",
+  "kind": "count",
+  "parts": [
+    "a*b*"
+  ],
+  "length": 4,
+  "goal": "out"
+}

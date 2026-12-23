@@ -1,0 +1,13 @@
+{
+  "kind": "grammar",
+  "view": "cyk",
+  "title": "Two cuts give the same S",
+  "hint": "The table answers yes or no. Trees need the cuts.",
+  "rules": [
+    "S → SS | a"
+  ],
+  "tries": [
+    "aaa",
+    "aaaa"
+  ]
+}

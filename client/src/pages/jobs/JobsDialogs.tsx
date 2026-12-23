@@ -108,6 +108,8 @@ export function SkillsDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   const me = useJobsMe()
   const list = useApi(() => jobsApi.skillList(), [], { cacheKey: 'jobs:skill-list' })
   const [picked, setPicked] = useState<SkillRef[]>(me.skills)
+  // Offered on the first time; afterwards as they left it.
+  const [weekly, setWeekly] = useState(me.skills.length ? me.weekly : true)
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -123,7 +125,7 @@ export function SkillsDialog({ open, onOpenChange }: { open: boolean; onOpenChan
     setBusy(true)
     setErr(null)
     try {
-      await me.setSkills(picked)
+      await me.setSkills(picked, weekly && picked.length > 0)
       onOpenChange(false)
     } catch (e) {
       setErr(`Couldn't save your skills. ${(e as Error).message}`)
@@ -164,6 +166,13 @@ export function SkillsDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           )}
           {err && <ErrorRow message={err} compact />}
         </DialogBody>
+        <label className="jd-switch jd-weekly">
+          <span>
+            Weekly summary
+            <small>Every Monday morning: how many new openings ask for these skills</small>
+          </span>
+          <Switch checked={weekly} onCheckedChange={(v) => setWeekly(!!v)} />
+        </label>
         <DialogFooter>
           {picked.length > 0 && (
             <button type="button" className="jp-reset jd-clear" onClick={() => setPicked([])}>

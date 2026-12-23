@@ -1,0 +1,955 @@
+[
+ {
+  "id": "nx-toc-02-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "P is the start state and R is the only accepting state.\n\n|  | 0 | 1 |\n|:-:|:-:|:-:|\n| → P | Q | P |\n| Q | R | Q |\n| **R** (accepts) | P | R |\n\nWhich of these strings are accepted?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`1001`"
+   },
+   {
+    "l": "B",
+    "t": "`010`"
+   },
+   {
+    "l": "C",
+    "t": "`000`"
+   },
+   {
+    "l": "D",
+    "t": "`00000`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Every 0 moves one place round the ring P, Q, R. Every 1 stays. So only the number of 0s matters.",
+   "R is two places from P, so a string is accepted when its number of 0s leaves remainder 2 on division by 3.",
+   "`1001` has 2, `010` has 2, `000` has 3 and `00000` has 5. The remainders are 2, 2, 0 and 2, so A, B and D are accepted."
+  ],
+  "concept": "Run the machine, and look for symbols that never change the state.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`000` goes P, Q, R and then back to P. The third 0 leaves the accepting state."
+   }
+  ],
+  "blocks": [
+   "ex-run"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "P is the start state and the only accepting state.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → **P** (accepts) | Q | P |\n| Q | Q | P |\n\nWhich sentence describes the language exactly?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Strings that end in b"
+   },
+   {
+    "l": "B",
+    "t": "Strings with no a"
+   },
+   {
+    "l": "C",
+    "t": "Strings that do not end in a"
+   },
+   {
+    "l": "D",
+    "t": "Strings with an even number of a's"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Reading a always leads to Q and reading b always leads to P. So the state remembers only the latest symbol.",
+   "The start state accepts, so $\\varepsilon$ is accepted too.",
+   "The language is every string that does not end in a. It holds $\\varepsilon$ and every string ending in b."
+  ],
+  "concept": "Name each state by what is true of every string that lands in it, and test the empty string.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$\\varepsilon$ is accepted, and it does not end in b."
+   },
+   {
+    "answer": "B",
+    "why": "`ab` is accepted, and it contains an a."
+   },
+   {
+    "answer": "D",
+    "why": "`ab` has one a and is accepted."
+   }
+  ],
+  "blocks": [
+   "fig-read",
+   "trap-empty"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "P is the start state and R is the only accepting state. $L$ is the language of this DFA.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → P | Q | P |\n| Q | Q | R |\n| **R** (accepts) | R | R |\n\nWhich statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Every string in $L$ has at least one a and at least one b"
+   },
+   {
+    "l": "B",
+    "t": "The strings not in $L$ are exactly those of the form $b^i a^j$ with $i, j \\ge 0$"
+   },
+   {
+    "l": "C",
+    "t": "The shortest string in $L$ has length 2"
+   },
+   {
+    "l": "D",
+    "t": "Every string in $L$ ends in `ab`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "P waits for an a. Q has seen an a and waits for a b. R is reached at the first `ab` and never left. So $L$ is all strings that contain `ab`.",
+   "A is true: `ab` itself holds one a and one b.",
+   "B is true: a string with no `ab` never has a b after an a, so every b comes before every a.",
+   "C is true, and it is the string `ab`. D is false: `aba` is accepted and does not end in `ab`."
+  ],
+  "concept": "An accepting trap means “contains”; its complement is everything that never reaches the trap.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The accepting state loops on both symbols. After `ab`, anything may follow: `aba` is accepted."
+   }
+  ],
+  "blocks": [
+   "ex-words",
+   "kill-options"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many binary strings of length 8 do not contain `11`?",
+  "answer": 55,
+  "solution": [
+   "Let $x$ count the good strings that end in 0 (or are empty) and $y$ those that end in 1.",
+   "A 0 can follow any of them and a 1 can follow only $x$: new $x = x + y$, new $y = x$.",
+   "From $(1,0)$: $(1,1), (2,1), (3,2), (5,3), (8,5), (13,8), (21,13), (34,21)$.",
+   "Length 8 gives $34 + 21 = 55$."
+  ],
+  "concept": "Keep one number per state and push it along the arrows.",
+  "common_wrong": [
+   {
+    "answer": 34,
+    "why": "This is the count for length 7, or only the strings of length 8 that end in 0. Add both accepting states after 8 steps."
+   },
+   {
+    "answer": 201,
+    "why": "This is $256 - 55$, the number of strings that do contain `11`."
+   }
+  ],
+  "blocks": [
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P is the start state and the only accepting state.\n\n|  | a | b |\n|:-:|:-:|:-:|\n| → **P** (accepts) | Q | P |\n| Q | R | Q |\n| R | P | R |\n\nHow many strings of length 6 are accepted?",
+  "answer": 22,
+  "solution": [
+   "b never changes the state and a moves one place round a ring of 3. So a string is accepted when its number of a's is 0, 3 or 6.",
+   "Choose the places of the a's: $\\binom{6}{0} + \\binom{6}{3} + \\binom{6}{6} = 1 + 20 + 1 = 22$."
+  ],
+  "concept": "Read the language first. Sometimes it can be counted directly.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "Zero a's and six a's also give remainder 0."
+   },
+   {
+    "answer": 21,
+    "why": "$2^6 / 3$ is not a whole number, and the three remainders are not equally likely."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "count-free"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Over $\\{0, 1\\}$, $D_1$ accepts strings that contain `01`, and $D_2$ accepts strings that contain `01` and also end in 1.\n\nWhat is the length of the shortest string that exactly one of them accepts?",
+  "answer": 3,
+  "solution": [
+   "Everything $D_2$ accepts, $D_1$ accepts too. So look for a string that contains `01` and ends in 0.",
+   "The shortest string that contains `01` is `01` itself, and it ends in 1. One more symbol gives `010`.",
+   "`010` is accepted only by $D_1$, so the length is 3."
+  ],
+  "concept": "One witness proves that two languages differ. Look for the shortest.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "`01` is accepted by both machines."
+   }
+  ],
+  "blocks": [
+   "ex-compare"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Over $\\{a, b\\}$, $D_1$ accepts strings whose number of a's is even, and $D_2$ accepts strings whose number of a's is divisible by 4.\n\nWhich statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$L(D_2)$ is a proper subset of $L(D_1)$"
+   },
+   {
+    "l": "B",
+    "t": "$L(D_1) \\cap L(D_2) = L(D_2)$"
+   },
+   {
+    "l": "C",
+    "t": "$L(D_1) \\cup L(D_2) = \\{a, b\\}^*$"
+   },
+   {
+    "l": "D",
+    "t": "The shortest string accepted by exactly one of them has length 2"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Every multiple of 4 is even, so $L(D_2) \\subseteq L(D_1)$. The string `aa` is only in $L(D_1)$, so the subset is proper: A is true.",
+   "For a proper subset the intersection is the smaller language: B is true.",
+   "C is false: neither machine accepts `a`.",
+   "D is true: 0 or 1 a's never separate them, and `aa` does."
+  ],
+  "concept": "Subset, intersection and difference are all settled by looking for one witness.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`a` has one a. That is neither even nor a multiple of 4."
+   }
+  ],
+  "blocks": [
+   "ex-compare",
+   "fig-compare"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "How many DFAs have the states P, Q and R, the start state P and the alphabet $\\{a, b\\}$, with exactly one accepting state?",
+  "answer": 2187,
+  "solution": [
+   "There are $3 \\cdot 2 = 6$ arrows, and each can go to any of 3 states: $3^6 = 729$ ways.",
+   "Exactly one of the 3 states accepts: 3 ways.",
+   "$729 \\cdot 3 = 2187$."
+  ],
+  "concept": "One factor for every free choice.",
+  "common_wrong": [
+   {
+    "answer": 5832,
+    "why": "This is $729 \\cdot 2^3$: it allows any set of accepting states."
+   },
+   {
+    "answer": 6561,
+    "why": "This multiplies by 3 again for the start state, but the start is fixed at P."
+   }
+  ],
+  "blocks": [
+   "trick-same-machine",
+   "ex-how-many"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-01-q09",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A DFA over $\\{0, 1\\}$ is given by this table. P is the start state and R is the only accepting state.\n\n| | 0 | 1 |\n|---|---|---|\n| **P** | Q | P |\n| **Q** | Q | R |\n| **R** | Q | P |\n\nWhich strings does it accept?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Strings that contain `01`"
+   },
+   {
+    "l": "B",
+    "t": "Strings that end with `01`"
+   },
+   {
+    "l": "C",
+    "t": "Strings that end with 1"
+   },
+   {
+    "l": "D",
+    "t": "Strings with an odd number of 1s"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Say what each state remembers. Q: the string ends in 0. R: a 1 has just followed a 0, so it ends in `01`.",
+   "P is everything else: empty, or a 1 that did not follow a 0.",
+   "R accepts, so the language is “ends with `01`”.",
+   "`010` ends in Q and is rejected, which rules out “contains `01`”."
+  ],
+  "concept": "Name each state by what is true of every string that lands there.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`010` contains `01`, but it ends in state Q and is rejected."
+   },
+   {
+    "answer": "C",
+    "why": "`11` ends with 1, but it stays in P and is rejected."
+   }
+  ],
+  "blocks": [
+   "fig-read",
+   "kill-options"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of states in a DFA for the binary strings that start with `0110`?",
+  "answer": 6,
+  "solution": [
+   "One state for each part matched: $\\varepsilon$, `0`, `01`, `011`, `0110`. That is 5.",
+   "A wrong symbol among the first four can never be repaired: 1 dead state.",
+   "$5 + 1 = 6$."
+  ],
+  "concept": "“Starts with w” needs |w| + 2 states: the path and a dead state.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The dead state is missing. A minimal DFA is complete."
+   }
+  ],
+  "blocks": [
+   "fig-starts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of states in a DFA for the binary strings that end with `0100`?",
+  "answer": 5,
+  "solution": [
+   "Remember the longest end of the string that starts `0100`: $\\varepsilon$, `0`, `01`, `010` or `0100`.",
+   "No string is ever lost, so there is no dead state: $4 + 1 = 5$."
+  ],
+  "concept": "“Ends with w” needs |w| + 1 states and no dead state.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "A dead state was added. After any start, the string can still end with `0100`."
+   }
+  ],
+  "blocks": [
+   "fig-ends"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The minimal DFA for “ends with `aba`” over $\\{a, b\\}$ names each state by the part of `aba` matched so far. From the accepting state, where does b lead?",
+  "options": [
+   {
+    "l": "A",
+    "t": "ε"
+   },
+   {
+    "l": "B",
+    "t": "`a`"
+   },
+   {
+    "l": "C",
+    "t": "`ab`"
+   },
+   {
+    "l": "D",
+    "t": "`aba`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The string now ends in `abab`.",
+   "Look for the longest end of `abab` that starts `aba`. `aba` is not an end of it. `ab` is, and it starts `aba`.",
+   "So b leads to state `ab`. One more a would complete a second, overlapping `aba`."
+  ],
+  "concept": "After a mismatch, keep the longest end that is still a start of the pattern.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Falling back to ε forgets the useful `ab`. The string `ababa` would then be rejected."
+   },
+   {
+    "answer": "B",
+    "why": "State `a` means the string ends in a. It ends in b."
+   },
+   {
+    "answer": "D",
+    "why": "`abab` does not end with `aba`."
+   }
+  ],
+  "blocks": [
+   "ex-ends",
+   "trap-fallback"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Over $\\{a, b, c\\}$, consider the non-empty strings whose first and last symbols are the same. What is the minimum number of states in a DFA for this language?",
+  "answer": 7,
+  "solution": [
+   "The first symbol must be remembered to the end: 3 branches, one each for a, b and c.",
+   "Inside a branch only one fact matters: is the latest symbol equal to the first? That is 2 states.",
+   "With the start state, $1 + 3 \\cdot 2 = 7$."
+  ],
+  "concept": "Remember the first symbol in a branch, and only yes or no about the latest one.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This keeps the exact latest symbol, $1 + 3 \\cdot 3$. The two wrong symbols behave alike, so they merge."
+   },
+   {
+    "answer": 5,
+    "why": "This is the count for two symbols."
+   }
+  ],
+  "blocks": [
+   "fig-first-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of states in a DFA for the binary strings that contain `0101`?",
+  "answer": 5,
+  "solution": [
+   "The path is $\\varepsilon$, `0`, `01`, `010`, `0101`.",
+   "The last state accepts and loops, so nothing else is needed: 5."
+  ],
+  "concept": "“Contains w” needs |w| + 1 states. The full match is final.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "A dead state was added. A string that does not contain `0101` yet can always still get it."
+   }
+  ],
+  "blocks": [
+   "fig-contains"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Over $\\{a, b\\}$, no string of $L$ has more than three a's in a row. What is the minimum number of states in a DFA for $L$?",
+  "answer": 5,
+  "solution": [
+   "“At most three in a row” is “never contains `aaaa`”.",
+   "Remember the length of the current run of a's: 0, 1, 2 or 3. All four accept.",
+   "A fourth a in a row is fatal: 1 dead state. $4 + 1 = 5$."
+  ],
+  "concept": "“Never contains w” needs |w| + 1 states with the dead state counted.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The dead state is missing."
+   },
+   {
+    "answer": 3,
+    "why": "The forbidden string is `aaaa`, not `aaa`."
+   }
+  ],
+  "blocks": [
+   "fig-avoids",
+   "trap-dead"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$L$ is the set of binary strings with no three consecutive symbols equal: neither `000` nor `111` occurs. What is the minimum number of states in a DFA for $L$?",
+  "answer": 6,
+  "solution": [
+   "Remember the latest symbol and how long its run is: `0`, `00`, `1`, `11`.",
+   "Add the start state, where no symbol has been read, and the dead state.",
+   "No two of them agree on every ending, so $4 + 2 = 6$."
+  ],
+  "concept": "Two forbidden patterns share one dead state and one memory: the current run.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "This adds the two separate machines. The dead state is shared."
+   },
+   {
+    "answer": 5,
+    "why": "Either the start or the dead state is missing. From the start no symbol has a run yet, so it differs from all four."
+   }
+  ],
+  "blocks": [
+   "fig-avoids",
+   "trap-dead"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the minimum number of states in a DFA for $L = \\{w_1\\, b\\, w_2 \\mid w_1, w_2 \\in \\{a, b\\}^*,\\ \\lvert w_1\\rvert = 3,\\ \\lvert w_2\\rvert \\ge 4\\}$?",
+  "answer": 10,
+  "solution": [
+   "The 4th symbol must be b, with at least 4 symbols after it.",
+   "To reach the spot: 0, 1, 2 or 3 symbols read, 4 states.",
+   "After the b: 0, 1, 2, 3 or at least 4 more symbols, 5 states.",
+   "A wrong 4th symbol: 1 dead state. $4 + 5 + 1 = 10$."
+  ],
+  "concept": "Count to the place, decide once, then count what must still follow.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The dead state, or the state just after the b, is missing."
+   },
+   {
+    "answer": 6,
+    "why": "This ignores the condition $\\lvert w_2\\rvert \\ge 4$."
+   }
+  ],
+  "blocks": [
+   "fig-from-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the minimum number of states in a DFA for the strings over $\\{a, b\\}$ of length **exactly** 6 whose 3rd symbol is a?",
+  "answer": 8,
+  "solution": [
+   "To reach the 3rd symbol: 0, 1 or 2 symbols read, 3 states.",
+   "After the a: 0, 1, 2 or 3 more symbols, 4 states. Only the last accepts.",
+   "A wrong 3rd symbol and a 7th symbol are both fatal, and they share one dead state. $3 + 4 + 1 = 8$."
+  ],
+  "concept": "All hopeless strings share the same single dead state.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "Two dead states were drawn. Both reject everything from there on, so they are one state."
+   }
+  ],
+  "blocks": [
+   "fig-from-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of states in a DFA for the binary strings whose length is at least 2 and at most 4?",
+  "answer": 6,
+  "solution": [
+   "Count the length: 0, 1, 2, 3 or 4. That is 5 states, and 2, 3 and 4 accept.",
+   "A 5th symbol is fatal: 1 dead state. $5 + 1 = 6$.",
+   "States 2, 3 and 4 cannot merge: they allow 2, 1 and 0 more symbols."
+  ],
+  "concept": "An upper limit on the length needs every length up to it and a dead state.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The accepting lengths 2, 3 and 4 were merged. From 2 you may read two more symbols, from 4 none."
+   },
+   {
+    "answer": 5,
+    "why": "The dead state is missing."
+   }
+  ],
+  "blocks": [
+   "fig-length"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the minimum number of states in a DFA for $(0+1)(0+1)(0+1)^*$?",
+  "answer": 3,
+  "solution": [
+   "The expression says: any two symbols, then anything. That is “length at least 2”.",
+   "Lengths 0, 1 and “2 or more”: 3 states. There is no upper limit, so no dead state."
+  ],
+  "concept": "Turn the expression into words first. “At least n” needs n + 1 states.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "A dead state was added. Every string can still grow to length 2."
+   }
+  ],
+  "blocks": [
+   "fig-length"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q12",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the minimum number of states in a DFA for the strings over $\\{a, b\\}$ whose number of a's is divisible by 4 and whose number of b's is **not** divisible by 3?",
+  "answer": 12,
+  "solution": [
+   "Remember both remainders: $4 \\cdot 3 = 12$ cells.",
+   "Accept the cells with first remainder 0 and second remainder 1 or 2.",
+   "No two cells merge. a's shift the rows until only one of two different rows is at 0, and b's tell apart two columns in the same way. So 12."
+  ],
+  "concept": "“But not” changes which cells accept, never the arrows.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "The two counts were added. Both remainders are needed at the same time, so multiply."
+   },
+   {
+    "answer": 13,
+    "why": "No dead state is needed. The counts can always be repaired."
+   }
+  ],
+  "blocks": [
+   "fig-grid",
+   "trap-product"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q13",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the minimum number of states in a DFA for the strings over $\\{a, b\\}$ whose number of a's is divisible by 4 but not by 6?",
+  "answer": 12,
+  "solution": [
+   "Both conditions are about the a's, so one count is enough. Keep it mod $\\operatorname{lcm}(4, 6) = 12$.",
+   "The accepted remainders are 4 and 8. Remainder 0 is out, because it is divisible by 6.",
+   "The pattern 4, 8 repeats only after 12, so no remainders merge: 12 states."
+  ],
+  "concept": "Two conditions on one symbol need one ring of lcm(m, n) states.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "This is $4 \\cdot 6$. A grid is for two different symbols."
+   },
+   {
+    "answer": 6,
+    "why": "The answers do not repeat every 6: remainder 4 is accepted and 10 is not."
+   }
+  ],
+  "blocks": [
+   "fig-one-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the minimum number of states in a DFA for binary numbers (most significant bit first, $\\varepsilon$ counted as 0) that are divisible by 6?",
+  "answer": 4,
+  "solution": [
+   "From remainder $r$, bit $b$ leads to $(2r + b) \\bmod 6$.",
+   "1 and 4 both go to 2 and 3. 2 and 5 both go to 4 and 5. Neither pair accepts, so 1 merges with 4, and 2 with 5.",
+   "0 and 3 both go to 0 and 1, but only 0 accepts, so they stay apart. The states are 0, 3, 1/4 and 2/5: **4**.",
+   "The rule agrees: $6 = 2^1 \\cdot 3$ gives $3 + 1 = 4$."
+  ],
+  "concept": "n remainders are an upper limit. For even n, some of them merge.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "Six remainders are enough but not all needed. Check which ones make the same moves."
+   }
+  ],
+  "blocks": [
+   "fig-divisible",
+   "ex-binary"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q15",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the minimum number of states in a DFA for $(aaaa + aaaaaa)^*$?",
+  "answer": 5,
+  "solution": [
+   "Lengths made of 4s and 6s: 0, 4, 6, 8, 10, … Every even number except 2.",
+   "From length 3 on, the answer simply alternates: odd no, even yes.",
+   "States 0, 1, 2, 3, 4, and from 4 one more a goes back to 3. That is 5 states."
+  ],
+  "concept": "Find where the pattern settles: tail plus loop.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Length 2 fails and length 4 works, so they cannot share a state. The line must reach 4 before it turns back."
+   },
+   {
+    "answer": 12,
+    "why": "The formula $pq - p - q + 2$ gives 16 here and 12 is the lcm. Neither applies, because 4 and 6 share the factor 2."
+   }
+  ],
+  "blocks": [
+   "fig-unary"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q16",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Let $\\Sigma = \\{1, 2, 4\\}$. $L$ is the set of strings whose product of symbols is 1 mod 7, with $\\varepsilon$ having product 1. What is the minimum number of states in a DFA for $L$?",
+  "answer": 3,
+  "solution": [
+   "Start at 1 and multiply. By 2: 1, 2, 4, and then $8$, which is 1 again.",
+   "By 4: 1, 4, and then $16$, which is 2. Nothing new. By 1: no change.",
+   "Only 1, 2 and 4 can be reached, and each needs a different ending to return to 1: 3 states."
+  ],
+  "concept": "Only the values you can reach become states.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "3, 5 and 6 can never be reached with the symbols 1, 2 and 4."
+   },
+   {
+    "answer": 7,
+    "why": "0 can never be reached either."
+   }
+  ],
+  "blocks": [
+   "fig-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q17",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Let $\\Sigma = \\{2, 4, 6\\}$. $L$ is the set of strings whose symbols add up to a multiple of 8. What is the minimum number of states in a DFA for $L$?",
+  "answer": 4,
+  "solution": [
+   "Keep the sum mod 8, starting at 0.",
+   "Every symbol is even, so only 0, 2, 4 and 6 can be reached.",
+   "Each of them needs a different amount to get back to 0, so none merge: 4 states."
+  ],
+  "concept": "Start from the initial value and list what the symbols can reach.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "The odd remainders can never be reached."
+   }
+  ],
+  "blocks": [
+   "fig-running"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q18",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest number of states in a DFA over $\\{a, b\\}$ for the strings with exactly two a's and at least two b's?",
+  "answer": 10,
+  "solution": [
+   "a's: 0, 1 and 2 are live, a third a is final. b's: 0, 1 and “2 or more”, never final.",
+   "Live pairs: $3 \\cdot 3 = 9$.",
+   "Add one dead state for the third a: $9 + 1 = 10$."
+  ],
+  "concept": "Multiply the live parts, then add one dead state.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "This is $4 \\cdot 3$: it keeps three copies of the dead state. They all reject for ever, so they are one state."
+   },
+   {
+    "answer": 9,
+    "why": "The dead state is missing. A complete DFA must send the third a somewhere."
+   }
+  ],
+  "blocks": [
+   "trick-live-parts",
+   "fig-limits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q19",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What is the smallest number of states in a DFA over $\\{a, b\\}$ for the strings with at most one a **and** at most two b's?",
+  "answer": 7,
+  "solution": [
+   "a's: 0 or 1 is live. b's: 0, 1 or 2 is live.",
+   "Live pairs: $2 \\cdot 3 = 6$, and all of them accept.",
+   "Passing either limit is final, so both share one dead state: $6 + 1 = 7$."
+  ],
+  "concept": "All upper limits share one dead state.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "This is $3 \\cdot 4$, the product with both dead states kept apart."
+   },
+   {
+    "answer": 8,
+    "why": "One dead state is enough. It does not matter which limit was broken."
+   }
+  ],
+  "blocks": [
+   "trick-live-parts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q20",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In how few states can a DFA over $\\{0, 1\\}$ accept the strings in which `01` occurs exactly as often as `10`? The empty string is accepted.",
+  "answer": 5,
+  "solution": [
+   "`01` and `10` are switches between the two symbols, and they take turns.",
+   "So they occur equally often exactly when the string ends on the symbol it started with, or is empty.",
+   "States: start, then for each first symbol “last is the same” and “last is the other”: $1 + 2 \\cdot 2 = 5$."
+  ],
+  "concept": "Equal switches mean equal first and last symbol.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "One needs the first symbol as well as the last one: `0…1` and `1…0` are different memories."
+   }
+  ],
+  "blocks": [
+   "trick-01-10",
+   "fig-first-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q21",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the smallest number of states in a DFA over $\\{0, 1\\}$ for the strings that end with `01` or with `10`?",
+  "answer": 5,
+  "solution": [
+   "Write every different start of the two endings: ε, `0`, `1`, `01`, `10`.",
+   "From `01`, a 0 gives `10` and a 1 leaves only `1`. From `10`, a 1 gives `01` and a 0 leaves only `0`.",
+   "No two of the five can be merged, so the answer is 5."
+  ],
+  "concept": "Count the different starts of all the endings.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This adds $3 + 3$ for the two endings, but ε is shared."
+   },
+   {
+    "answer": 3,
+    "why": "This keeps only the last symbol. `1` and `01` both end in 1, yet only one of them is accepted."
+   }
+  ],
+  "blocks": [
+   "trick-several-endings"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q22",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A string over $\\{0, 1, 2\\}$ is read as a number in base 3, first digit first, and $\\varepsilon$ counts as 0. What is the smallest number of states in a DFA that accepts the numbers divisible by 4?",
+  "answer": 4,
+  "solution": [
+   "A new digit $d$ turns the remainder $r$ into $(3r + d) \\bmod 4$.",
+   "Fill the table by counting, three in each row: 0 1 2, 3 0 1, 2 3 0, 1 2 3.",
+   "All four rows differ, and 3 and 4 have no common factor, so nothing merges: 4 states."
+  ],
+  "concept": "In base $b$ the remainder $r$ becomes $br + d$.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is the answer for **binary** numbers divisible by 4, where remainders 1 and 3 merge. In base 3 they do not."
+   }
+  ],
+  "blocks": [
+   "trick-count-table",
+   "fig-divisible"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-toc-02-02-q23",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the smallest number of states in a DFA over $\\{0, 1\\}$ for the strings in which every odd place (1st, 3rd, 5th, …) holds a 1?",
+  "answer": 3,
+  "solution": [
+   "Remember only whether the next place is odd or even: 2 states, both accepting.",
+   "A 0 at an odd place can never be repaired: 1 dead state.",
+   "$2 + 1 = 3$."
+  ],
+  "concept": "A repeated test needs the place only mod 2, plus a dead state.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "The dead state is missing. A 0 in the 1st place must go somewhere."
+   }
+  ],
+  "blocks": [
+   "fig-from-start",
+   "trick-free-test"
+  ],
+  "source": "nexora"
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "One symbol, one move",
+  "hint": "The variable tells whether the b’s so far are odd.",
+  "rules": [
+    "S → aS | bA",
+    "A → aA | bS | ε"
+  ],
+  "tries": [
+    "babab",
+    "abab",
+    "ab"
+  ]
+}

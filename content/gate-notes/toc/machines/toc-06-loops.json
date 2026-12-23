@@ -1,0 +1,33 @@
+{
+  "kind": "grammar",
+  "view": "loops",
+  "title": "Empty, finite or infinite?",
+  "hint": "An arrow goes from a variable to every variable it calls.",
+  "grammars": [
+    {
+      "name": "First",
+      "rules": [
+        "S → AB | a",
+        "A → aB | b",
+        "B → b | Sa",
+        "C → cC"
+      ]
+    },
+    {
+      "name": "Second",
+      "rules": [
+        "S → AB",
+        "A → a | BB",
+        "B → b | c"
+      ]
+    },
+    {
+      "name": "Third",
+      "rules": [
+        "S → aA | Sb",
+        "A → bB",
+        "B → aA"
+      ]
+    }
+  ]
+}

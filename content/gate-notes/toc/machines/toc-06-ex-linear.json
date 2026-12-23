@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "charge",
+  "title": "The step that writes nothing",
+  "hint": "One step too many: the ε-rule.",
+  "rules": [
+    "S → aS | bS | ε"
+  ],
+  "tries": [
+    "abba",
+    "ab",
+    "a"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "title": "What is left after cutting b’s",
+  "hint": "Each state is named after the shortest string that leads to it.",
+  "tabs": [
+    "run"
+  ],
+  "tries": [
+    "aabb",
+    "aab",
+    "aa",
+    "abbb"
+  ],
+  "machine": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "start": "e",
+    "accept": [
+      "e",
+      "b",
+      "bb"
+    ],
+    "states": [
+      {
+        "id": "e",
+        "label": "ε",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "label": "b",
+        "at": [
+          1.5,
+          0
+        ]
+      },
+      {
+        "id": "ba",
+        "label": "dead",
+        "dead": true,
+        "at": [
+          3,
+          1.4
+        ]
+      },
+      {
+        "id": "bb",
+        "label": "bb",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "delta": {
+      "e": {
+        "a": "e",
+        "b": "b"
+      },
+      "b": {
+        "a": "ba",
+        "b": "bb"
+      },
+      "ba": {
+        "a": "ba",
+        "b": "ba"
+      },
+      "bb": {
+        "a": "ba",
+        "b": "ba"
+      }
+    }
+  }
+}

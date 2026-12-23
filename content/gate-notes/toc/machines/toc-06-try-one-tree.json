@@ -1,0 +1,11 @@
+{
+  "kind": "grammar",
+  "view": "write",
+  "title": "Write it yourself: one tree for every string",
+  "ask": "Every a is closed by a later b, like brackets: ε, ab, aabb, abab, … Write a grammar for this language in which every string has exactly one parse tree.",
+  "clue": "Say what the first a does: something inside it, its b, then the rest.",
+  "rules": [
+    "S → aSbS | ε"
+  ],
+  "also": "one-tree"
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "grammar",
+  "view": "loops",
+  "title": "Round and round, nothing gained",
+  "grammars": [
+    {
+      "name": "S → S",
+      "rules": [
+        "S → S | aA",
+        "A → a | b"
+      ]
+    },
+    {
+      "name": "With an a",
+      "rules": [
+        "S → aS | aA",
+        "A → a | b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "matching",
+ "figure": "overlap",
+ "title": "Two half planes",
+ "hint": "Only the diagonal is in both.",
+ "left": "i≤j",
+ "right": "i≥j",
+ "op": "∩"
+}

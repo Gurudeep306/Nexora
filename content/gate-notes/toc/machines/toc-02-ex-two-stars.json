@@ -1,0 +1,151 @@
+{
+ "title": "(aa)* + (aaa)*",
+ "hint": "A state’s name is the length mod 6.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "aaaa",
+  "aaaaa",
+  "aaa"
+ ],
+ "machine": {
+  "alphabet": [
+   "a"
+  ],
+  "start": "0",
+  "accept": [
+   "0",
+   "2",
+   "3",
+   "4"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "length 0 mod 6"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.4,
+     0
+    ],
+    "means": "length 1 mod 6"
+   },
+   {
+    "id": "2",
+    "at": [
+     2.8,
+     0
+    ],
+    "means": "length 2 mod 6"
+   },
+   {
+    "id": "3",
+    "at": [
+     2.8,
+     1.4
+    ],
+    "means": "length 3 mod 6"
+   },
+   {
+    "id": "4",
+    "at": [
+     1.4,
+     1.4
+    ],
+    "means": "length 4 mod 6"
+   },
+   {
+    "id": "5",
+    "at": [
+     0,
+     1.4
+    ],
+    "means": "length 5 mod 6"
+   }
+  ],
+  "delta": {
+   "0": {
+    "a": "1"
+   },
+   "1": {
+    "a": "2"
+   },
+   "2": {
+    "a": "3"
+   },
+   "3": {
+    "a": "4"
+   },
+   "4": {
+    "a": "5"
+   },
+   "5": {
+    "a": "0"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Mark the lengths",
+   "text": "Multiples of 2: 0, 2, 4, 6. Multiples of 3: 0, 3, 6. Nothing else, because blocks may not be mixed.",
+   "states": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "arcs": [
+    [
+     "0",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "2",
+     "a"
+    ],
+    [
+     "3",
+     "a"
+    ],
+    [
+     "4",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "Bend back at 6",
+   "text": "6 is the first length where both start again.",
+   "arcs": [
+    [
+     "5",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": "Accept 0, 2, 3 and 4",
+   "text": "Yes no yes yes yes no has no shorter repeat, so 6 states. Compare (aa + aaa)*, which needs only 3.",
+   "accept": [
+    "0",
+    "2",
+    "3",
+    "4"
+   ]
+  }
+ ]
+}

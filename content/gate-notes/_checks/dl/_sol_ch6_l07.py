@@ -33,7 +33,7 @@ SOLUTIONS["cse-2001-b-59-a"] = {
         {"title": "Test on the example", "body": "Running the machine on the 17 bits 10110001001011011 from A gives 10110010110100011, the example output (101100 10110100 011), with states A A B A A B C C D C C D C D A B A A."},
     ],
     "answer": {"value": "4-state Mealy machine: A (copy, last≠0), B (copy, last=0), C (complement, last≠1), D (complement, last=1); A: 0/0→B, 1/1→A; B: 0/0→C, 1/1→A; C: 0/1→C, 1/0→D; D: 0/1→C, 1/0→A", "matchesKey": True},
-    "shortcut": "State = (mode, 'one more of the same bit ends the mode'). Output = input XOR mode. Only the 'ending' bit moves you between modes.",
+    "shortcut": "Remember two yes-or-no facts: copying or complementing, and whether the last bit was the first half of the pair that ends this mode. $2 \\times 2 = 4$ states. Only the second bit of a pair changes the mode.\n\n- **Works when:** a mode ends after **two** equal bits.\n- **Fails when:** it ends after three. Then each mode has to count 0, 1 or 2 bits, and 6 states are needed.",
     "pitfalls": [
         "Switching mode before processing the completing bit (complementing the second 0 of 00): the example shows it is still copied.",
         "Using only two states (copy, complement): the machine must also remember the previous bit to recognise 00 and 11.",
@@ -87,7 +87,7 @@ SOLUTIONS["cse-2002-a-30"] = {
         opt("C", False, "After 10 the machine outputs 01 (= 1 + 0), not 00."),
         opt("D", False, "Option A is true."),
     ],
-    "shortcut": "Notice that B and C have identical rows: the machine only remembers the previous bit. With a 1-bit memory and a 2-bit output that counts 0, 1, 2, 'sum of the last two bits' is the natural reading.",
+    "shortcut": "B and C have the same row, so the machine remembers only the last bit. Then two-bit inputs are enough. `11` ends with output 10, so B is false. `10` ends with 01, so C is false. All four fit the sum: A.\n\n- **Works when:** twin states show that only one bit is kept.\n- **Fails when:** more is kept. A machine that adds the last **three** bits looks the same on every two-bit input.",
     "pitfalls": [
         "Reading the 2-bit output 10 as 'ten' or as two separate signals instead of the binary number 2.",
         "Thinking B and C mean different things: they are equivalent states (same outputs, same next states).",
@@ -115,7 +115,7 @@ SOLUTIONS["cse-2005-cs-63"] = {
         opt("C", False, "Increment of 0 is 1, but the machine outputs 0; increment flips the trailing 1s, not the bits above the first 1."),
         opt("D", False, "Decrement of 0 is all 1s, but the machine outputs 0."),
     ],
-    "shortcut": "The input 0 separates all four options at once: 1's complement → all 1s, increment → 1, decrement → all 1s, 2's complement → 0, and the machine outputs 0.",
+    "shortcut": "Feed it the number 0. One's complement gives all 1's, adding 1 gives 1, and subtracting 1 gives all 1's. Two's complement gives 0, and so does the machine: B.\n\n- **Works when:** the options differ on 0.\n- **Fails when:** one option is “copies the input”. It also gives 0, and it even agrees on a single 1. Then feed `11`.",
     "pitfalls": [
         "Seeing 'complement' in Q1 and choosing 1's complement: the bits up to the first 1 are copied, not complemented.",
         "Reading the number MSB first: the question states LSB first, and the rule depends on it.",
@@ -143,7 +143,7 @@ SOLUTIONS["cse-2009-cs-27"] = {
         opt("C", False, "00101 works too, but it is not minimal."),
         opt("D", False, "Any 6-bit string that first reaches 10 and then ends with 1 (for example 000101) works; the question asks for the minimum, and 101 already does it in 3."),
     ],
-    "shortcut": "Look at the target arc first: only 10 –1/1 → 01 works. Reaching 10 from 00 takes 2 inputs (1, 0), so the answer is 2 + 1 = 3.",
+    "shortcut": "Work back from the target. State 01 is entered with output 1 only from 10, on input 1. The quickest way from 00 to 10 is `1`, then `0`. So `101` works, with length 3: A.\n\n- **Works when:** you use only arrows with the **right output**.\n- **Fails when:** you look at the state alone. 01 is reached from 00 after one symbol, but with output 0.",
     "pitfalls": [
         "Answering 1: input 1 from 00 does reach 01, but with output 0.",
         "Mixing up the present-state and next-state columns of the long table: the result has two arcs for some (state, input) and none for others, so count one arc per (state, input) before searching.",
@@ -170,7 +170,7 @@ SOLUTIONS["cse-2021-2-cs-28"] = {
         opt("C", False, "$y = s\\bar b$ outputs 1 on the 0 that ends a run of 1s: 00010000100000010."),
         opt("D", False, "Both equations are wrong: 00011100111100011."),
     ],
-    "shortcut": "'First 1 of a run' = 'a 1 whose previous bit is 0'. So remember the previous bit ($t = b$) and output previous AND present ($y = sb$). This is also the overlapping 11 detector.",
+    "shortcut": "The first 1 of a run is a 1 with a 0 before it. So remember the last bit, $t = b$, and write 1 only when it and this bit are both 1, $y = sb$: B.\n\n- **Works when:** the output depends on bits already **read**.\n- **Fails when:** the **last** 1 of a run is to be replaced. The machine must write before it sees the next bit, so no Mealy machine can do it.",
     "pitfalls": [
         "Choosing $t = s + b$ ('a 1 has been seen'): that is the 2's complementer's memory, not the previous bit.",
         "Using $\\bar b$ in the output: the output must be 0 whenever the input is 0.",

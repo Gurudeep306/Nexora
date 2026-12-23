@@ -1,0 +1,71 @@
+{
+  "kind": "turing",
+  "show": "run",
+  "title": "Are the two halves of w#w the same?",
+  "hint": "One letter is carried over the # in each round.",
+  "tabs": ["changes", "moves"],
+  "tries": ["ab#ab", "aab#aba"],
+  "rounds": true,
+  "table": false,
+  "machine": {
+    "input": ["a", "b", "#"],
+    "symbols": ["a", "b", "#", "X", "⊔"],
+    "states": [
+      { "id": "pick", "means": "take the next letter of the left part" },
+      { "id": "has a", "means": "carry an a to the right part" },
+      { "id": "has b", "means": "carry a b to the right part" },
+      { "id": "try a", "means": "the first letter that is left here must be a" },
+      { "id": "try b", "means": "the first letter that is left here must be b" },
+      { "id": "home", "means": "walk back to the #" },
+      { "id": "left", "means": "walk back to the last X of the left part" },
+      { "id": "last", "means": "the left part is used up, the right part must be too" }
+    ],
+    "start": "pick",
+    "accept": ["yes"],
+    "reject": ["no"],
+    "rules": {
+      "pick": {
+        "a": ["has a", "X", "R", "Take this a along."],
+        "b": ["has b", "X", "R", "Take this b along."],
+        "#": ["last", "=", "R"]
+      },
+      "has a": {
+        "a": ["has a", "=", "R"],
+        "b": ["has a", "=", "R"],
+        "#": ["try a", "=", "R"]
+      },
+      "has b": {
+        "a": ["has b", "=", "R"],
+        "b": ["has b", "=", "R"],
+        "#": ["try b", "=", "R"]
+      },
+      "try a": {
+        "X": ["try a", "=", "R"],
+        "a": ["home", "X", "L", "The same letter: cross it off."],
+        "b": ["no", "=", "S", "The two parts differ here."],
+        "⊔": ["no", "=", "S", "The two parts differ here."]
+      },
+      "try b": {
+        "X": ["try b", "=", "R"],
+        "b": ["home", "X", "L", "The same letter: cross it off."],
+        "a": ["no", "=", "S", "The two parts differ here."],
+        "⊔": ["no", "=", "S", "The two parts differ here."]
+      },
+      "home": {
+        "X": ["home", "=", "L"],
+        "#": ["left", "=", "L"]
+      },
+      "left": {
+        "a": ["left", "=", "L"],
+        "b": ["left", "=", "L"],
+        "X": ["pick", "=", "R"]
+      },
+      "last": {
+        "X": ["last", "=", "R"],
+        "a": ["no", "=", "S", "The right part is longer."],
+        "b": ["no", "=", "S", "The right part is longer."],
+        "⊔": ["yes", "=", "S", "Every letter found its copy."]
+      }
+    }
+  }
+}

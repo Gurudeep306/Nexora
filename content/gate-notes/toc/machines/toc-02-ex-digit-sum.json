@@ -1,0 +1,133 @@
+{
+ "title": "Digit sum divisible by 3",
+ "hint": "A state’s name is the sum mod 3.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "1202",
+  "12",
+  "21"
+ ],
+ "machine": {
+  "alphabet": [
+   "0",
+   "1",
+   "2"
+  ],
+  "start": "0",
+  "accept": [
+   "0"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     1.4
+    ],
+    "means": "the sum is 0 mod 3"
+   },
+   {
+    "id": "1",
+    "at": [
+     0.9,
+     0
+    ],
+    "means": "the sum is 1 mod 3"
+   },
+   {
+    "id": "2",
+    "at": [
+     1.8,
+     1.4
+    ],
+    "means": "the sum is 2 mod 3"
+   }
+  ],
+  "delta": {
+   "0": {
+    "0": "0",
+    "1": "1",
+    "2": "2"
+   },
+   "1": {
+    "0": "1",
+    "1": "2",
+    "2": "0"
+   },
+   "2": {
+    "0": "2",
+    "1": "0",
+    "2": "1"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Keep the sum mod 3",
+   "text": "Three values, three states.",
+   "states": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "title": "0 stays",
+   "text": "It adds nothing.",
+   "arcs": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "2",
+     "0"
+    ]
+   ]
+  },
+  {
+   "title": "1 goes one step, 2 goes two",
+   "text": "Two steps forward on a ring of three is one step back.",
+   "arcs": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "0",
+     "2"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": "Accept 0",
+   "text": "Every digit can be undone by another, so nothing merges: 3 states.",
+   "accept": [
+    "0"
+   ]
+  }
+ ]
+}
