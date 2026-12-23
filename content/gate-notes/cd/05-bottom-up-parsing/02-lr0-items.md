@@ -497,7 +497,8 @@ Two sets fewer. The other shared moves bring items that already have a set.
 
 ## Now build one set
 
-Pick exactly the items that belong to it. The closure is the part people forget.
+The grammar is `S → { L } | s`, `L → L ; S | S`. Pick exactly the items that belong to the set. The closure is the part
+people forget.
 
 :::machine{#try-items spec="cd-05-try-items" depth="quick"}
 :::

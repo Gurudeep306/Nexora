@@ -503,7 +503,8 @@ Row 4: reduce by rule 1.
 
 ## Now judge the sets
 
-Four sets of one grammar. Name the conflict, if there is one.
+The grammar is `S → A b | c B`, `A → a A | a`, `B → D | F`, `D → x`, `F → x`. Work out each set and name its conflict,
+if there is one.
 
 :::machine{#try-sort spec="cd-05-try-sort" depth="quick"}
 :::

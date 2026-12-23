@@ -623,7 +623,7 @@ $a^*(\varepsilon + c + S) + aa^*Sb$. This is regular, although the language $a^k
 
 ## Now be the parser
 
-Four moments of one run. Choose the next move each time.
+Four moments of one run with `E → E + T | T`, `T → T * n | n`. Choose the next move each time.
 
 :::machine{#try-next spec="cd-05-try-next" depth="quick"}
 :::
