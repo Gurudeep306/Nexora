@@ -1,8 +1,9 @@
 'use strict';
-// Computer Networks, layers, switching and delay: the figures' rules against the lessons' Python simulator, and the
-// big scene's story against its own numbers.
+// Computer Networks, layers, switching and delay: the figures' rules against the lessons' Python simulator, and every
+// figure of the chapter on everything it offers.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
@@ -53,7 +54,7 @@ print(json.dumps([dict(land=[float(x) for x in simulate(c["sizes"], c["rates"], 
 
 test('every bit is somewhere: sent, on the wire or landed', async () => {
   const E = await load('rules/delay.ts');
-  const { LINKS, PACKETS } = await load('basics/scene.ts');
+  const { HOME_LINKS: LINKS, REQUEST: PACKETS } = await load('basics/timing.ts');
   const hops = E.run(PACKETS, LINKS);
   for (let t = 0; t <= 31; t += 0.25)
     LINKS.forEach(({ rate, prop }, i) => {
@@ -94,22 +95,72 @@ test('a virtual circuit is followed by its numbers, and a missing row or a circl
   assert.throws(() => E.followVc(net, 'S1', 1, 12), /circle/);
 });
 
-test('the big scene: every act has its beats, in order, with the numbers of the plan', async () => {
-  const S = await load('basics/scene.ts');
-  const b = S.beats();
-  assert.deepEqual([...new Set(b.map((x) => x.act))], S.ACTS.map((a) => a.id));
-  for (const x of b) {
-    assert.ok(x.title.length <= 60, x.title);
-    assert.ok(x.why.length <= 260, `${x.title}: ${x.why.length} characters`);
-    assert.doesNotMatch(x.why, /NaN|undefined|—/, x.title);
+/** Every figure of the chapter, with its data. */
+const DIR = path.join(root, 'content/gate-notes/cn/machines');
+const figures = () => fs.readdirSync(DIR).filter((f) => f.startsWith('cn-01-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))]);
+
+test('every figure of chapter 1 runs on everything it offers, with reasons, few steps and one thing at a time', async () => {
+  const { views } = await load('views/layers.ts');
+  const { firstInput, offered } = await import(pathToFileURL(path.join(root, 'client/src/motion/compiler/view.ts')).href);
+  let runs = 0;
+  for (const [f, s] of figures().filter(([, x]) => !x.acts)) {
+    const v = views[s.view.split('/')[1]];
+    assert.ok(v, `${f}: no view ${s.view}`);
+    const d = s.data ?? {};
+    assert.deepEqual(v.problems?.(d) ?? [], [], f);
+    if (v.task) {
+      const t = v.task(d);
+      assert.ok(t.check(t.answer).ok, `${f} refuses its own answer`);
+      for (const g of t.gaps) for (const o of g.options ?? []) if (o !== t.answer[g.key]) assert.ok(!t.check({ ...t.answer, [g.key]: o }).ok, `${f}: ${g.label} ${o}`);
+      continue;
+    }
+    const c = v.controls?.(d) ?? [];
+    for (const i of c.length ? offered(c) : [{}]) {
+      const l = v.make(d, i);
+      const at = `${f} ${JSON.stringify(i)}`;
+      runs++;
+      assert.ok(l.frames.length >= 2 && l.frames.length <= 14, `${at}: ${l.frames.length} steps`);
+      l.frames.forEach(({ note }, k) => {
+        assert.ok(note.title && note.title.length <= 60, `${at}: the title “${note.title}”`);
+        assert.ok(note.text && note.text.length <= 260, `${at}, “${note.title}”: ${note.text?.length} characters`);
+        const words = JSON.stringify([note, l.panels[k]]);
+        assert.doesNotMatch(words, /NaN|undefined|Infinity|—|\d\.\d{7}/, `${at}, “${note.title}”`);
+        assert.ok(l.panels[k].length <= 3, `${at}: at most three panels`);
+        for (const p of l.panels[k]) {
+          if (p.kind === 'map') {
+            const ids = new Set(p.nodes.map((n) => n.id));
+            const linked = (a, b) => p.links.some((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a));
+            for (const q of p.packets ?? []) {
+              const way = [...(q.via ?? []), ...(Array.isArray(q.at) ? q.at.slice(0, 2) : [q.at])];
+              for (const n of way) assert.ok(ids.has(n), `${at}: no machine ${n}`);
+              way.slice(1).forEach((n, j) => assert.ok(linked(way[j], n), `${at}: no link ${way[j]} to ${n}`));
+            }
+            const now = [...p.nodes, ...(p.packets ?? [])].filter((x) => x.tone === 'now');
+            assert.ok(now.length <= 1, `${at}, “${note.title}”: ${now.map((x) => x.id)} are all “now”`);
+            assert.equal(new Set(p.nodes.map((n) => n.at.join())).size, p.nodes.length, `${at}: two machines in one place`);
+          }
+          if (p.kind === 'formula') for (const x of p.lines) assert.equal(x.tex.split('{').length, x.tex.split('}').length, `${at}: ${x.tex}`);
+        }
+      });
+      // A panel keeps its kind through the run.
+      const kinds = {};
+      for (const ps of l.panels) for (const p of ps) assert.equal((kinds[p.id] ??= p.kind), p.kind, at);
+    }
+    assert.ok(firstInput(c));
   }
-  const say = (t) => b.find((x) => x.title === t).why;
-  assert.match(say('Landed'), /^20 ms in all: 7 ms of transmission and 13 ms of propagation/);
-  assert.match(say('The packet lies on the wire'), /10000 bits.*room for 20000 bits/);
-  assert.match(say('A queue grows at R1'), /this moment 2 of them wait/);
-  assert.match(say('Each waits for those before it'), /0, 4 and 8 ms/);
-  assert.match(say('Read the formula off the picture'), /20, 25 and 30 ms/);
-  assert.match(say('One long bar'), /54 ms/);
-  assert.match(say('Count the visits'), /Network layer: 4.*Data link layer: 6/);
-  assert.match(say('Later, on the same wires'), /30, 35 and 40 ms, 10 ms later/);
+  assert.ok(runs > 0);
+});
+
+test('the big scene: its acts exist, and tell the numbers of the plan', async () => {
+  const { views } = await load('views/layers.ts');
+  const all = Object.fromEntries(figures().map(([f, s]) => [f.slice(0, -5), s]));
+  const scene = all['cn-01-scene'];
+  assert.equal(scene.acts.length, 6);
+  for (const a of scene.acts) assert.ok(all[a].title.length <= 28, a);
+  const last = (v) => views[v].make({}, {}).frames.at(-1).note;
+  assert.equal(last('one').result, '20 ms');
+  assert.equal(last('three').result, '20, 25 and 30 ms');
+  assert.match(last('shared').text, /30, 35 and 40 ms instead of 20, 25 and 30/);
+  assert.match(views.ways.make({}, {}).frames[1].note.text, /54 ms/);
+  assert.match(views.wrap.make({}, {}).frames.at(-1).note.text, /Network layer: 5 times.*Data link layer: 10 times/);
 });
