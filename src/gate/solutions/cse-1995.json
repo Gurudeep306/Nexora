@@ -3651,6 +3651,7 @@
         "value": "In `with A do`, A and B denote the fields A.A and A.B of record variable A; in `with B do`, A and B denote the fields B.A and B.B of record variable B; the names after `with` refer to the local record variables.",
         "matchesKey": true
       },
+      "shortcut": "Each `with` is one more box. Inside `with A` the names A and B mean the **fields** of A. Inside `with B` they mean the fields of B. Only the names behind the word `with` are the variables.\n\n- **Works when:** the record has a field with that name.\n- **Fails when:** a name is not a field of the record. Then the search goes one box out, as for V, X and Y.",
       "pitfalls": [
         "Reading `B := V` inside `with A do` as the record variable B — the field A.B hides it."
       ],

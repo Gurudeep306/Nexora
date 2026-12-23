@@ -2545,6 +2545,7 @@
           "reason": "(B) is listed."
         }
       ],
+      "shortcut": "Swap the names first: the parameters x, y, z of `func1` are the y, x, x of main. So the main y is only **read** and stays 3, and x gets 14, then 3 + 14 + 14 = 31.\n\n- **Works when:** you write main's names into the body before computing.\n- **Fails when:** you match equal names. The parameter y is main's x, and mixing them up gives the wrong pair.",
       "pitfalls": [
         "Missing that `y` and `z` are the same variable, so `z` already holds 14."
       ],
@@ -2658,6 +2659,7 @@
           "reason": "The printed value is 4."
         }
       ],
+      "shortcut": "`W(n)` is called inside `D`, so n is the local n of `D`, which is 3. It becomes 4. No option says 4, so “none of the above”.\n\n- **Works when:** the argument is a name that the caller itself declares.\n- **Fails when:** `D` does not declare n. Then the n of the main program is meant, and 11 is printed.",
       "pitfalls": [
         "Assuming dynamic scoping makes W use the global n — the argument is D's n either way."
       ],

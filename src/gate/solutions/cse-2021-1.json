@@ -777,6 +777,7 @@
           "reason": "Both statements are standard facts (Dragon book, §7.2)."
         }
       ],
+      "shortcut": "Test both statements on a parent with one child. The parent is called **first** and returns **last**. Parent first is preorder, parent last is postorder.\n\n- **Works when:** the tree has a node for each call, with brothers in the order of the calls.\n- **Fails when:** you compare the two orders with each other. One is not the reverse of the other: main, a, b returns as a, b, main.",
       "pitfalls": [
         "Confusing returns with inorder."
       ],

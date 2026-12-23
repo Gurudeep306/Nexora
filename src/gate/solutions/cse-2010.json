@@ -1452,6 +1452,7 @@
           "reason": "Globals are statically allocated."
         }
       ],
+      "shortcut": "Strike out recursion, dynamic scoping and global variables: a stack or static memory is enough for them. One option is left.\n\n- **Works when:** the question says “necessarily need”.\n- **Fails when:** it asks what is **often** put on a heap. Any language may use one.",
       "verification": "Classic contrast: C keeps recursion on the stack but `malloc`ed structures on the heap."
     },
     "cse-2010-cs-15": {

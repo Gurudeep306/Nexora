@@ -2874,6 +2874,7 @@
         "value": "(i) static: **a = 5, b = 10**; (ii) dynamic: **a = 1, b = 2**",
         "matchesKey": true
       },
+      "shortcut": "P declares nothing, so its two stores go to other variables. Static: to the globals, giving 5 and 10. Dynamic: to the a and b of the caller Q, which die with Q, so the globals keep 1 and 2.\n\n- **Works when:** the print is in the main program and shows only the globals.\n- **Fails when:** the print is inside Q. Then the dynamic rule shows 5 and 10 there.",
       "pitfalls": [
         "Swapping the two cases: with dynamic scope P modifies Q's locals, not the globals."
       ],

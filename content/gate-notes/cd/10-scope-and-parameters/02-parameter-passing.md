@@ -597,7 +597,7 @@ is it a parameter, and what does that parameter stand for?
 At the call, find the argument with the scope rule, **standing in the caller**. In the body, only names that are neither local nor parameter need the scope rule.
 
 - **Works when:** passing is by value, reference or value-result.
-- **Fails when:** passing is by name. Then the argument is looked up at every use, and under dynamic scope the locals of the callee come first.
+- **Fails when:** passing is by name. Then it is looked up at every use, and under dynamic scope the callee's locals come first.
 - **Example:** `m(a)` in main passes the global a, whatever m declares.
 :::
 
@@ -750,4 +750,4 @@ same cell, y − a would be 0, and the output would be 0, 0. That is not an opti
 - Scope and passing: find the argument in the caller, then run the body.
 :::
 
-You have finished how programs run. The next part turns syntax trees into three-address code.
+That is how a program runs. The next chapter makes it run faster, one basic block at a time.

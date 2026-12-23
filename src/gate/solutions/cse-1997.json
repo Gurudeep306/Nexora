@@ -437,6 +437,7 @@
           "reason": "C is true."
         }
       ],
+      "shortcut": "The size is not known at compile time, so **static** memory is out. The size is known when the program runs, so allocation at run time is possible. That is C.\n\n- **Works when:** only the size comes late.\n- **Fails when:** you read “cannot be compiled” into it. The compiler only has to produce code that asks for the space during the run.",
       "verification": "Real compiled languages (Algol 60, Ada, C99) have run-time sized arrays."
     },
     "cse-1997-a-9": {
@@ -543,6 +544,7 @@
           "reason": "B is correct."
         }
       ],
+      "shortcut": "Ask of each feature: can its data live longer than the call that made it? Only dynamic data structures say yes.\n\n- **Works when:** heap, stack and static are the only places in question.\n- **Fails when:** the size is unknown but the data dies with its call. Such an array fits on the stack.",
       "verification": "Pascal supports recursion with only a stack, but needs a heap for `new`."
     },
     "cse-1997-a-11": {
@@ -1839,6 +1841,7 @@
           "reason": "Wrong because (C) is exactly right."
         }
       ],
+      "shortcut": "Strike options by what S2 **cannot** see: B is written beside C, so x of B and z are out of reach in S2. That removes A and B.\n\n- **Works when:** the procedures are brothers, written one after the other.\n- **Fails when:** one is written inside the other. Then the inner one sees the names of the outer one.",
       "pitfalls": [
         "Forgetting that an inner declaration hides the outer variable of the same name.",
         "Letting sibling procedures see each other's locals."
@@ -3218,6 +3221,7 @@
         "value": "30",
         "matchesKey": true
       },
+      "shortcut": "The last store that runs belongs to the **first** call. It sets z = x + 10 with its own x, and that x is 10 + 10 = 20. So 30.\n\n- **Works when:** each call has its own copy of x, as in call by value.\n- **Fails when:** x is passed by reference. Then all calls share one cell.",
       "animation": {
         "kind": "code",
         "lang": "pseudo",
@@ -3263,6 +3267,7 @@
         "value": "5",
         "matchesKey": true
       },
+      "shortcut": "Before the calls end, z stays 10, so each call passes on x + 10: 10, 20, 30, 40, 50. The call with 50 fails the test but still counts: **5** calls.\n\n- **Works when:** z does not change while the calls go down. It changes only on the way back.\n- **Fails when:** you count only the calls that pass the test. That gives 4.",
       "pitfalls": [
         "Answering 4 by leaving out the last call, which fails the test but is still a call."
       ],
@@ -3350,6 +3355,7 @@
         "value": "110",
         "matchesKey": true
       },
+      "shortcut": "By reference every x is z itself. So x := x + z doubles z: 10, 20, 40, 80. Three calls pass the test, and each adds 10 on the way back: 80 + 30 = 110.\n\n- **Works when:** the argument is the same global that the body uses.\n- **Fails when:** you stop at 40. The test is x ≤ 40, so 40 is doubled once more.",
       "animation": {
         "kind": "code",
         "lang": "pseudo",
@@ -4384,6 +4390,7 @@
         "value": "Bottom→top: Main(X); A(Y) [SL→Main, DL→Main]; B(Z) [SL→A₁, DL→A₁]; A(Y) [SL→Main, DL→B₁]; B(Z) [SL→A₂, DL→A₂] = top.",
         "matchesKey": true
       },
+      "shortcut": "C calls nothing and A calls only B. So after Main, A, B the fourth record must be A and the fifth B. Static link: A to Main, B to the A **just below**.\n\n- **Works when:** each procedure has few calls, so the chain is forced.\n- **Fails when:** you send every static link to the caller. The second A is called by B but is written in Main.",
       "pitfalls": [
         "Setting A₂'s static link to B₁ — static links follow declaration nesting, not the caller.",
         "Including C: a chain through C has only 4 records and C calls nothing."

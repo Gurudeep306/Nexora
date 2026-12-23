@@ -3972,6 +3972,7 @@
           "reason": "ib is never modified (the swap writes the temporary), so −2 is impossible."
         }
       ],
+      "shortcut": "`ib+5` is an expression, so it gets a temporary cell with 13. `ia` becomes 13, and `ib` itself is never touched: 13 and 8. So S1 and S4.\n\n- **Works when:** one argument of the swap is not a variable.\n- **Fails when:** both arguments are variables. Then both change, and it prints the swapped pair.",
       "verification": "Values after the call: ia = 13, T = 3, ib = 8."
     },
     "cse-2006-cs-57": {

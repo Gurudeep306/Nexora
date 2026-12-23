@@ -3571,6 +3571,7 @@
         "value": "(a) The address of a and the value of b are pushed. (b) y is addressed directly at its stack offset; x is addressed indirectly through the address stored at its offset (one extra level of indirection).",
         "matchesKey": true
       },
+      "shortcut": "`var` means reference, so the **address** goes on the stack. Without `var` the **value** goes on the stack. The address needs one more memory access in the body.\n\n- **Works when:** the language marks reference parameters, as Pascal does.\n- **Fails when:** the argument for the `var` parameter is an expression. Pascal refuses it, since an expression has no address.",
       "pitfalls": [
         "Saying both are pushed by value — the var keyword makes x a reference parameter."
       ],

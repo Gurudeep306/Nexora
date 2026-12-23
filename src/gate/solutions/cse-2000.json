@@ -4874,6 +4874,7 @@
         "value": "12 7 10 5",
         "matchesKey": true
       },
+      "shortcut": "By value nothing comes back, so only three numbers matter: the global x = 5, the x of P = 7, and what `Q` prints, its argument plus 5. So 7 + 5, 7, 5 + 5, 5.\n\n- **Works when:** `Q` stores only into its own parameter.\n- **Fails when:** you take the x of P inside Q. Static scope leads from Q to the global.",
       "pitfalls": [
         "Using P's local x inside Q — that is dynamic scoping, not static."
       ],
@@ -4904,6 +4905,7 @@
         "value": "14 14 10 10",
         "matchesKey": true
       },
+      "shortcut": "In every call of `Q` the argument is x and the newest x is that same cell. So `Q(x)` simply doubles x: in P 7 becomes 14, in main 5 becomes 10.\n\n- **Works when:** the free name in the callee and the argument mean the same cell.\n- **Fails when:** scope is static. Then Q called from P adds the global 5: 7 + 5 = 12.",
       "pitfalls": [
         "Thinking P changed the global x: P only reads y; it assigns its own local x."
       ],

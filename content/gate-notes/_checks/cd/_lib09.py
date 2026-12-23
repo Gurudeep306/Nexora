@@ -10,7 +10,13 @@ two against each other, so a printed number in a lesson rests on two interpreter
     r.most           # the most records on the stack at one time (main counts, the globals do not)
     r.stack(4)       # labels on the stack when the 4th call starts, oldest first
 """
+import json
+import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from cdlib import ROOT
 
 RULES = ("value", "reference", "result", "name", "need")
 SCOPES = ("static", "dynamic")
@@ -492,9 +498,90 @@ def out(program, scope="static", by="value", **k):
     return ", ".join(run(program, scope, by, **k).out)
 
 
+def one_record_is_enough(program, **k):
+    """Static memory can do it: no procedure is ever open twice."""
+    return all(len({r.split("(")[0] for r in stack}) == len(stack) for stack in run(program, **k).stacks)
+
+
+def a_stack_is_enough(program, **k):
+    """Every record that is needed is still there."""
+    return not run(program, **k).gone
+
+
+# ── The lessons and the question bank ──
+
+def _read(*path):
+    with open(os.path.join(ROOT, *path), encoding="utf-8") as f:
+        return f.read()
+
+
+def bank(qid):
+    """A past question."""
+    global _BANK
+    if _BANK is None:
+        data = json.loads(_read("src/gate/questions.json"))
+        _BANK = {q["id"]: q for q in (data if isinstance(data, list) else data["questions"])}
+    return _BANK[qid]
+
+
+_BANK = None
+
+
+def key(qid, answer):
+    """The key of a past question is what was worked out here."""
+    want = bank(qid)["answer"]
+    want = want[0] if isinstance(want, list) and len(want) == 1 else want
+    assert str(want) == str(answer), (qid, want, answer)
+
+
+def option(qid, letter):
+    return next(o["t"] for o in bank(qid)["options"] if o["l"] == letter)
+
+
+def code(text):
+    """The first program in a text."""
+    return re.search(r"```c\n(.*?)\n```", text, re.S).group(1)
+
+
+def practice(folder):
+    """The practice questions of a chapter, by the end of their id: "01-q02"."""
+    return {q["id"][-6:]: q for q in json.loads(_read("content/gate-notes/cd", folder, "practice.json"))}
+
+
+def answers(folder, got):
+    """Every practice answer agrees with `got`, and no answer that is said to be wrong is right."""
+    P = practice(folder)
+    assert set(got) == set(P), set(got) ^ set(P)
+    for k, v in got.items():
+        right = P[k]["answer"]
+        assert right == v, (k, v, right)
+        for w in P[k]["common_wrong"]:
+            # Under an MSQ a reason may also explain an option that is right.
+            assert w["answer"] != right, (k, "a common wrong answer is the right one")
+    print(f"{len(got)} practice answers agree")
+
+
+def example(folder, block):
+    """The program written in an example."""
+    text = "".join(_read("content/gate-notes/cd", folder, f) for f in sorted(os.listdir(os.path.join(ROOT, "content/gate-notes/cd", folder))) if f.endswith(".md"))
+    return code(re.search(r"^::::example\{#" + block + r" .*?^::::$", text, re.S | re.M).group(0))
+
+
+def same_programs(folder, figs, numbers=()):
+    """An example that prints its program prints the one its figure runs. `numbers`: figure name -> what N is."""
+    text = "".join(_read("content/gate-notes/cd", folder, f) for f in sorted(os.listdir(os.path.join(ROOT, "content/gate-notes/cd", folder))) if f.endswith(".md"))
+    seen = 0
+    for ex in re.findall(r"^::::example\{.*?^::::$", text, re.S | re.M):
+        name = re.search(r'spec="cd-\d\d-([\w-]+)"', ex)
+        if name and "```c" in ex:
+            n = figs[name.group(1)]["data"].get("n")
+            want = figs.program(name.group(1))
+            assert code(ex) == (re.sub(r"\bN\b", str(n["value"]), want) if n else want), name.group(1)
+            seen += 1
+    return seen
+
+
 if __name__ == "__main__":
-    import json
-    import sys
     for case in json.load(sys.stdin):
         try:
             r = run(case["program"], case["scope"], case["by"])

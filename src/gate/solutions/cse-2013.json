@@ -3142,6 +3142,7 @@
           "reason": "161051 $=11^5$ — wrong count of increments and calls."
         }
       ],
+      "shortcut": "x is one cell for all calls. It goes up once in each call that goes on: 5, 6, 7, 8, 9. If each product reads x **after** the call has returned, all four factors are 9: $9^4 = 6561$.\n\n- **Works when:** the call is worked out before x is read.\n- **Fails when:** x is read first. C leaves the order open, which is why everybody got the marks.",
       "pitfalls": [
         "In C++ the order of evaluating `f(x,c)` and `x` in the product is unspecified; the intended answer reads x after the call returns."
       ],

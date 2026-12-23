@@ -3027,6 +3027,7 @@
           "reason": "An activation tree models call history; it is not a runtime lookup structure."
         }
       ],
+      "shortcut": "“Array of pointers to activation records” is the definition of a **display**. An activation tree holds calls, not pointers, and has no use at run time.\n\n- **Works when:** the question describes the structure itself.\n- **Fails when:** it describes a pointer **inside** each record that leads to the surrounding procedure. That is the access link.",
       "verification": "Standard definition (Aho–Sethi–Ullman, run-time environments)."
     },
     "cse-1998-a-51": {
