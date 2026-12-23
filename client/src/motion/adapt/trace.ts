@@ -181,7 +181,7 @@ function tree(c: Ctx, s: Extract<TStructure, { kind: 'tree' }>): MStructure {
       walk(id)
     }
   }
-  return { id: s.id, kind: 'tree', title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
+  return { id: s.id, kind: 'tree', dense: s.dense, title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
 }
 
 /** Positions in grid units: the trace's 0–100 box, the run's layered layout, or a circle. */

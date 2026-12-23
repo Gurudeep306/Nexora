@@ -102,6 +102,19 @@ fn main() {
     println!("{}", if good { "yes" } else { "no" });
 }
 `,
+    late: prog`
+use std::io;
+
+fn main() {
+    let mut line = String::new();
+    io::stdin().read_line(&mut line).unwrap();
+    let mut numbers = line.split_whitespace().map(|n| n.parse::<i32>().unwrap());
+    let total = numbers.next().unwrap();
+    let count = numbers.next().unwrap();
+    let good = total / count >= 40 && count != 0;
+    println!("{}", if good { "yes" } else { "no" });
+}
+`,
   },
   left: {
     none: prog`
