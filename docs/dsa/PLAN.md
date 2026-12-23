@@ -213,7 +213,7 @@ lessons keep their old page id where the lesson still exists.
 | 1 | Plan, format v2, syllabus | in progress |
 | 2 | Start here | planned |
 | 3 | Complexity | planned (old version live) |
-| 4 | Arrays | planned (old version live) |
+| 4 | Arrays | done: 12 lessons in format 2, 52 problems (Level 2 pattern problems kept on the cheatsheet until their chapters ship) |
 | 5 | Strings | planned |
 | 6 | Math for DSA | planned (old version live) |
 | 7 | Recursion | planned |
