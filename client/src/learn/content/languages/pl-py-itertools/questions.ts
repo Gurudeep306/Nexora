@@ -62,7 +62,7 @@ export const questions: Question[] = [
     id: 'it-gr-sort', topic: T, page: 'groups', kind: 'fill', difficulty: 'medium',
     title: 'One group per first letter',
     prompt: 'Fill in the gap, so that each letter gets only one group.',
-    code: 'first = lambda w: w[0]\nfor k, ws in groupby([[0]](words, key=first), key=[[1]]):\n    print(k, *ws)',
+    code: 'first = lambda w: w[0]\nws = [[0]](words, key=first)\nby = groupby(ws, key=[[1]])\nfor k, g in by:\n    print(k, *g)',
     lang: 'python',
     blanks: [['sorted'], ['first']],
     explain: 'Sort and group by the same key.',
