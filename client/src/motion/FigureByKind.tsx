@@ -14,6 +14,7 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   matching: lazy(() => import('./matching/MatchingFigure.tsx').then((m) => ({ default: m.MatchingFigure }))),
   revision: lazy(() => import('./revision/RevisionFigure.tsx').then((m) => ({ default: m.RevisionFigure }))),
   compiler: lazy(() => import('./compiler/CompilerFigure.tsx').then((m) => ({ default: m.CompilerFigure }))),
+  discrete: lazy(() => import('./discrete/DiscreteFigure.tsx').then((m) => ({ default: m.DiscreteFigure }))),
   grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }
 

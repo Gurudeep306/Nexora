@@ -791,6 +791,9 @@ from a range, since test files run in parallel and a clash fails the run.
   one views file per chapter in `client/src/motion/compiler/views/`; the parser engine is `compiler/grammar.ts`). Figures
   named by a `_checks/cd/_figsNN.py` are written by it, never by hand; after adding or renaming a `:::trick`, run
   `python3 content/gate-notes/_checks/cd/ch14_trick_page.py --write`.
+- **GATE Discrete Mathematics** (`content/gate-notes/dm/`; 15 chapters, 57 lessons, being rebuilt 2026-12 to the same bar). Job book
+  `docs/gate/notes-pipeline/dm.md`, outline `docs/gate/dm/OUTLINE.md`, figures `docs/ui/discrete-figures.md`: graphs, orders and
+  arrows are drawn with `Net`, sets with `Venn` (`client/src/motion/discrete/`), never `m.graph` or `m.venn`, which are too wide for a phone.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

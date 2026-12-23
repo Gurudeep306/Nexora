@@ -24,6 +24,8 @@ export interface Task {
   /** The program or the table it is about, printed under the question one line each. */
   lines?: string[]
   clue?: string
+  /** Something to tap: the shell's `board` draws it and writes what is chosen into `given[tap.key]` (nets: discrete/net/picture.ts, NetTap). */
+  tap?: { key: string }
   /** One gap each: options to choose from, or a short answer to type. */
   gaps: { key: string; label: string; options?: string[]; max?: number }[]
   /** The right answers, for the tests: check(answer).ok must be true. */
@@ -44,8 +46,8 @@ export type Views = Record<string, View>
 /** Types one view's data where the table of views holds them all. */
 export const view = <D>(v: View<D>) => v as unknown as View
 
-export interface CompilerSpec {
-  kind: 'compiler'
+export interface ViewSpec {
+  kind: string
   /** "module/name": a file in views/, and a view in it. */
   view: string
   title: string
@@ -54,6 +56,9 @@ export interface CompilerSpec {
   /** 'last' rests on the finished picture (for a figure that builds something); the first step when left out. */
   rest?: 'last'
   data?: Record<string, unknown>
+}
+export interface CompilerSpec extends ViewSpec {
+  kind: 'compiler'
 }
 
 /** What the reader finds when the figure opens. */

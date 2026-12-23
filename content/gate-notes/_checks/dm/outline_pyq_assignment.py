@@ -1,33 +1,50 @@
-"""Every dm PYQ is assigned to exactly one lesson in content/gate-notes/dm/_outline.md.
+"""every dm PYQ is assigned to exactly one problem category in docs/gate/dm/OUTLINE.md.
 
-The outline lists each lesson's PYQs on a line starting "- PYQs (". This check fails
-if any dm question in src/gate/questions.json is missing (the "unassigned" list must be
-empty), appears under two lessons, or if the outline names an id that is not a dm PYQ.
+Fails if a dm question in src/gate/questions.json is missing from the outline, appears in two
+places, or if a table names an id that is not a dm PYQ. Also checks each lesson's "PYQs: N" line,
+the chapter table, and that lesson slugs are unique (the reader needs unique ids in a subject).
 """
 import json
 import pathlib
 import re
 
 ROOT = pathlib.Path.cwd()
-OUTLINE = ROOT / "content" / "gate-notes" / "dm" / "_outline.md"
+OUTLINE = ROOT / "docs" / "gate" / "dm" / "OUTLINE.md"
 BANK = ROOT / "src" / "gate" / "questions.json"
 
-dm = {q["id"] for q in json.loads(BANK.read_text())["questions"] if q["subject"] == "dm"}
+dm = {q["id"]: q for q in json.loads(BANK.read_text())["questions"] if q["subject"] == "dm"}
+chapters, stated, where, lessons = {}, {}, {}, {}
 lesson = None
-where = {}
 for line in OUTLINE.read_text().splitlines():
-    m = re.match(r"^### (dm-\d\d-\d\d-[a-z0-9-]+) ·", line)
+    m = re.match(r"^\| (\d+) \| [^|]+ \| `([a-z0-9-]+)` \| [^|]+ \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", line)
     if m:
-        lesson = m.group(1)
+        chapters[int(m.group(1))] = tuple(int(m.group(k)) for k in (3, 4, 5, 6))
         continue
-    if line.startswith("- PYQs ("):
-        assert lesson, f"PYQ line before any lesson heading: {line[:60]}"
-        for qid in re.findall(r"`([a-z0-9-]+)`", line):
+    m = re.match(r"^### dm-(\d\d)-(\d\d)-([a-z0-9-]+) · ", line)
+    if m:
+        lesson = m.group(3)
+        assert lesson not in lessons, f"lesson slug {lesson} is used twice"
+        lessons[lesson] = {"chapter": int(m.group(1)), "categories": 0}
+        continue
+    m = re.match(r"^- PYQs: (\d+)$", line)
+    if m:
+        stated[lesson] = int(m.group(1))
+        continue
+    if lesson and line.startswith("| ") and not line.startswith("| Category "):
+        lessons[lesson]["categories"] += 1
+        for qid in re.findall(r"`((?:cse|it)-\d{4}[a-z0-9-]+)`", line):
             assert qid in dm, f"{lesson}: {qid} is not a dm PYQ"
             assert qid not in where, f"{qid} is under both {where[qid]} and {lesson}"
             where[qid] = lesson
 
-unassigned = sorted(dm - where.keys())
-assert not unassigned, f"{len(unassigned)} unassigned dm PYQs: {unassigned}"
-assert len(where) == len(dm) == 392, (len(where), len(dm))
-print(f"{len(where)} dm PYQs assigned across {len(set(where.values()))} lessons; unassigned: 0")
+missing = sorted(dm.keys() - where.keys())
+assert not missing, f"{len(missing)} unassigned dm PYQs: {missing}"
+for slug in lessons:
+    n = sum(1 for v in where.values() if v == slug)
+    assert stated.get(slug) == n, f"{slug}: says {stated.get(slug)} PYQs, the table has {n}"
+for c, row in chapters.items():
+    mine = [s for s, v in lessons.items() if v["chapter"] == c]
+    ids = [i for i, s in where.items() if s in mine]
+    got = (len(mine), sum(lessons[s]["categories"] for s in mine), len(ids), sum(dm[i]["year"] >= 2016 for i in ids))
+    assert got == row, f"chapter {c}: the table says {row}, the outline has {got}"
+print(f"{len(where)} dm PYQs assigned across {len(lessons)} lessons; unassigned: 0")

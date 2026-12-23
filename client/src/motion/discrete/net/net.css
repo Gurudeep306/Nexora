@@ -1,0 +1,63 @@
+/* Nexora Motion, discrete: nets. The figure grammar's ink and one accent (motion.css --fig-*), green and red only for a
+   verdict, and six class colours (the hues of ink-premium.css) used only where the class is what is taught. */
+.nt { display: block; max-width: 100%; height: auto; overflow: visible; }
+.nt-edge { fill: none; stroke: var(--fig-quiet); stroke-width: 1.75; stroke-linecap: round; }
+.nt-tip { fill: var(--fig-line); }
+.nt-e[data-dash] .nt-edge { stroke-dasharray: 5 5; }
+.nt-e[data-tone='seen'] .nt-edge { stroke: var(--fig-ink); }
+.nt-e[data-tone='on'] .nt-edge { stroke: var(--fig-ink); stroke-width: 3.5; }
+.nt-e[data-tone='on'] .nt-tip, .nt-e[data-tone='seen'] .nt-tip { fill: var(--fig-ink); }
+.nt-e[data-tone='now'] .nt-edge { stroke: var(--fig-accent); stroke-width: 3.5; }
+.nt-e[data-tone='now'] .nt-tip { fill: var(--fig-accent); }
+.nt-e[data-tone='ok'] .nt-edge { stroke: var(--ok); stroke-width: 3; }
+.nt-e[data-tone='ok'] .nt-tip { fill: var(--ok); }
+.nt-e[data-tone='bad'] .nt-edge { stroke: var(--err); stroke-width: 3; }
+.nt-e[data-tone='bad'] .nt-tip { fill: var(--err); }
+.nt-e[data-tone='gone'] .nt-edge { stroke: var(--fig-faint); stroke-dasharray: 3 5; }
+.nt-e[data-tone='gone'] .nt-tip { fill: var(--fig-faint); }
+
+.nt-face { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: 1.5; }
+.nt-n text { font: 600 13px var(--fig-mono); fill: var(--fig-ink); text-anchor: middle; dominant-baseline: central; }
+.nt-n[data-dot] .nt-face { fill: var(--fig-line); }
+.nt-n[data-tone='seen'] .nt-face { fill: var(--fig-wash); stroke: var(--fig-ink); }
+.nt-n[data-tone='on'] .nt-face { fill: var(--fig-ink); stroke: var(--fig-ink); }
+.nt-n[data-tone='on'] text { fill: var(--fig-on-ink); }
+.nt-n[data-tone='now'] .nt-face { stroke: var(--fig-accent); stroke-width: 3; }
+.nt-n[data-tone='ok'] .nt-face { stroke: var(--ok); stroke-width: 3; }
+.nt-n[data-tone='bad'] .nt-face { stroke: var(--err); stroke-width: 3; }
+.nt-n[data-tone='gone'] .nt-face { stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.nt-n[data-tone='gone'] text { fill: var(--fig-index); }
+.nt text.nt-tag { font: 600 12px var(--fig-mono); fill: var(--fig-index); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; stroke-linejoin: round; }
+.nt text.nt-tag[data-tone='now'] { fill: var(--fig-ink); }
+.nt text.nt-label { font: 600 12px var(--fig-mono); fill: var(--fig-ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--fig-paper); stroke-width: 5px; stroke-linejoin: round; }
+.nt-ring { fill: none; stroke: var(--fig-accent); stroke-width: 3; }
+
+/* A class: its tint in the dot, its strong colour on the line. The words of the step name it too. */
+.nt [data-colour='1'] { --c: var(--hue-blue-3); --cs: var(--hue-blue-11); }
+.nt [data-colour='2'] { --c: var(--hue-amber-3); --cs: var(--hue-amber-11); }
+.nt [data-colour='3'] { --c: var(--hue-jade-3); --cs: var(--hue-jade-11); }
+.nt [data-colour='4'] { --c: var(--hue-ruby-3); --cs: var(--hue-ruby-11); }
+.nt [data-colour='5'] { --c: var(--hue-violet-3); --cs: var(--hue-violet-11); }
+.nt [data-colour='6'] { --c: var(--hue-cyan-3); --cs: var(--hue-cyan-11); }
+.nt-n[data-colour] .nt-face { fill: var(--c); stroke: var(--cs); }
+.nt-n[data-colour] text { fill: var(--fig-ink); }
+.nt-n[data-colour][data-tone='now'] .nt-face { stroke: var(--fig-accent); }
+.nt-n[data-colour][data-tone='bad'] .nt-face { stroke: var(--err); }
+.nt-e[data-colour] .nt-edge { stroke: var(--cs); stroke-width: 3.5; }
+.nt-area { fill: var(--fig-wash); }
+.nt-area[data-colour] { fill: var(--c); }
+.nt-area[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 22%, var(--fig-paper)); }
+.nt-area[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 20%, var(--fig-paper)); }
+.nt-group { fill: var(--fig-wash); stroke: var(--fig-wash); stroke-linejoin: round; stroke-linecap: round; }
+.nt-group[data-colour] { fill: var(--c); stroke: var(--c); }
+
+/* Where the reader taps. */
+.nt-hit { fill: transparent; stroke: transparent; cursor: pointer; }
+.nt [role='button'] { cursor: pointer; outline: none; }
+.nt [role='button']:focus-visible .nt-face { stroke: var(--fig-accent); stroke-width: 3.5; }
+.nt-e[role='button']:focus-visible .nt-edge { stroke: var(--fig-accent); }
+.nt [role='button']:hover .nt-edge { stroke-width: 3.5; }
+.nt-stage { display: grid; justify-items: center; min-width: 0; }
+.nt[data-play] :is(.nt-e, .nt-n, .nt-tag, .nt-label, .nt-area, .nt-group) { animation: nt-in 260ms; }
+.nt[data-play] :is(.nt-face, .nt-edge, .nt-tip, .nt-area, .nt-group) { transition: fill 200ms, stroke 200ms; }
+@keyframes nt-in { from { opacity: 0; } }

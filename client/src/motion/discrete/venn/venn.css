@@ -1,0 +1,13 @@
+/* Nexora Motion, discrete: Venn diagrams, in the figure grammar's ink and one accent (motion.css --fig-*). */
+.vn { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.vn-all { fill: none; stroke: var(--fig-faint); stroke-width: 1.25; }
+.vn-set { fill: none; stroke: var(--fig-line); stroke-width: 1.75; }
+.vn-shade { fill: transparent; transition: fill 220ms; }
+.vn-shade[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 30%, var(--fig-paper)); }
+.vn-shade[data-tone='on'] { fill: var(--fig-faint); }
+.vn-shade[data-tone='ok'] { fill: color-mix(in oklab, var(--ok) 28%, var(--fig-paper)); }
+.vn-shade[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 26%, var(--fig-paper)); }
+.vn-name { font: 500 12px var(--fig-sans); fill: var(--fig-line); }
+.vn-text { font: 600 13px var(--fig-mono); fill: var(--fig-ink); text-anchor: middle; dominant-baseline: central; animation: vn-in 220ms; }
+@keyframes vn-in { from { opacity: 0; } }
+.vn[data-still] * { transition: none; animation: none; }
