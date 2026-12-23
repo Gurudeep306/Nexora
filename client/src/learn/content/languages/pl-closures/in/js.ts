@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'js',
   animations: {
     'pl-fn-value': prog`
+function addStep(n) {
+  return n + {=step};
+}
 function twice(f, x) {           // @call
   const once = f(x);             // @run1
   return f(once);                // @run2
@@ -26,12 +29,12 @@ function makeCounter(count) {    // @make
   return () => ++count;          // @back
 }
 const a = makeCounter({=start});
-a();                             // @call1
-a();                             // @call2
+console.log(a());                // @call1
+console.log(a());                // @call2
 const b = makeCounter({=start}); // @second
-b();                             // @call3,done`,
+console.log(b());                // @call3,done`,
     'pl-fn-binding': prog`
-let n = first;                   // @start
+let n = {=n};                    // @start
 const show = () => n;            // @make
 n = {=m};                        // @change
 console.log(show());             // @call,done`,

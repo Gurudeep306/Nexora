@@ -44,8 +44,8 @@ func totalWith(price,            // @bind
 func total(price int) int {
 	return totalWith(price, 18)  // @fill
 }
-total({=a})                      // @call1,done1
-totalWith({=a}, {=b})            // @call2,done2`,
+fmt.Println(total({=a}))         // @call1,done1
+fmt.Println(totalWith({=a}, {=b})) // @call2,done2`,
   },
   syntax: {
     define: [

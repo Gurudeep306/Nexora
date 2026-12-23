@@ -37,11 +37,11 @@ void tick() {
 for (int c = 0; c < {=calls}; c++)
     tick();                      // @done`,
     'pl-scope-lookup': prog`
-int x = 1, total = 7;            // @search
+int x = 1, total = 7;            // @room2
 int main() {
-    int x = 2, w = 5;            // @search
+    int x = 2, w = 5;            // @room1
     {
-        int y = 3;               // @search
+        int y = 3;               // @room0
         std::cout << {=name};    // @start,found,error
     }
 }`,

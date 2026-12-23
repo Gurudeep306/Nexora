@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'rust',
   animations: {
     'pl-fn-value': prog`
+fn add_step(n: i32) -> i32 {
+    n + {=step}
+}
 fn twice(f: fn(i32) -> i32,      // @call
          x: i32) -> i32 {
     let once = f(x);             // @run1
@@ -32,12 +35,12 @@ fn make_counter(mut count: i32)  // @make
 }
 // in main
 let mut a = make_counter({=start});
-a();                             // @call1
-a();                             // @call2
+println!("{}", a());             // @call1
+println!("{}", a());             // @call2
 let mut b = make_counter({=start}); // @second
-b();                             // @call3,done`,
+println!("{}", b());             // @call3,done`,
     'pl-fn-binding': prog`
-let mut n = first;               // @start
+let mut n = {=n};                // @start
 let show = move || n;            // @make
 n = {=m};                        // @change
 println!("{}", show());          // @call,done`,

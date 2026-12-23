@@ -31,13 +31,19 @@ static int max3(
     int first = max2(a, b);      // @m3,got1
     return max2(first, c);       // @got2
 }
-int answer = max3(a, b, c);      // @start,done`,
+System.out.println(max3(a, b, c)); // @start,done`,
     'pl-fn-overload': prog`
-int area(int side) { … }         // @one
-int area(int w, int h) { … }     // @two
-double area(double r) { … }      // @three
-
-area(args);                      // @start,count,types,pick,error`,
+static int area(int side) {      // @one
+    return side * side;
+}
+static int area(int w, int h) {  // @two
+    return w * h;
+}
+static double area(double r) {   // @three
+    return 3.14 * r * r;
+}
+// in main
+System.out.println(area({=args})); // @start,count,types,pick,error`,
     'pl-fn-default': prog`
 static int total(int price,      // @bind
                  int percent) {
@@ -47,8 +53,9 @@ static int total(int price,      // @bind
 static int total(int price) {
     return total(price, 18);     // @fill
 }
-total({=a});                     // @call1,done1
-total({=a}, {=b});               // @call2,done2`,
+System.out.println(total({=a})); // @call1,done1
+System.out.println(
+    total({=a}, {=b}));          // @call2,done2`,
   },
   syntax: {
     define: [

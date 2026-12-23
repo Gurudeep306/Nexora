@@ -130,7 +130,7 @@ export const stack: Algorithm = {
       S.push(base, { a, b, c })
       t.step('start', 'One frame: the program itself is running.')
       S.push('max3', { a, b, c })
-      t.step('m3', `max3 goes on top. ${base} waits below.`)
+      t.step('m3', `max3 goes on top. ${base === 'program' ? 'The program' : base} waits below.`)
       const m2 = (x: number, y: number) => {
         S.clear().push('max2', { a: x, b: y })
         t.step('m2', `max2 goes on top. Its a and b are ${x} and ${y}.`)
@@ -146,7 +146,7 @@ export const stack: Algorithm = {
       const best = m2(first, c)
       S.passOn()
       t.step('got2', `max2 is gone again. max3 hands the same ${best} on.`)
-      S.pop('answer')
+      S.pop('max3(a, b, c)')
       t.print(String(best))
       t.step('done', 'Last in, first out: the newest call always finishes first.')
     })
@@ -187,6 +187,16 @@ export const overload: Algorithm = {
   },
 }
 
+/** What the chosen version gives, printed the way the language prints it. */
+const area = (lang: PlLang, version: number, parts: string[]) => {
+  const n = parts.map((p) => (p.startsWith("'") ? p.charCodeAt(1) : parseFloat(p)))
+  if (version === 2) {
+    const v = 3.14 * n[0] * n[0]
+    return lang === 'cpp' ? String(Number(v.toPrecision(6))) : Number.isInteger(v) ? v.toFixed(1) : String(v)
+  }
+  return String(Math.imul(n[0], n[version === 1 ? 1 : 0]))
+}
+
 /** C++ and Java: the arguments choose. */
 function choose(lang: PlLang, parts: string[], said: string) {
   return trace((t) => {
@@ -223,13 +233,13 @@ function choose(lang: PlLang, parts: string[], said: string) {
     const wins = fits.filter((i) => total(i) === best)
     t.ask({ q: `${said}: which one runs?`, answer: wins.length === 1 ? VERSIONS[wins[0]].params.join(', ') : 'none', wrong: [...VERSIONS.map((o) => o.params.join(', ')), 'none'] })
     if (wins.length !== 1) {
-      t.print(wins.length ? 'error: call is ambiguous' : 'error: no version fits')
+      t.print(lang === 'java' ? 'error: no suitable method found' : wins.length ? 'error: call of overloaded area is ambiguous' : 'error: no matching function for call to area')
       t.step('error', wins.length ? 'Two versions fit equally well. The compiler will not guess, so it refuses.' : 'No version fits, so the program is refused.')
       return
     }
     for (const i of fits) if (i !== wins[0]) g.role(i, 0, 'dim').role(i, 1, 'dim')
     g.role(wins[0], 0, 'active')
-    t.print(`calls ${VERSIONS[wins[0]].sig}`)
+    t.print(area(lang, wins[0], parts))
     t.step('pick', `${VERSIONS[wins[0]].sig} is the closest match, so it runs.`)
   })
 }
@@ -254,7 +264,7 @@ function replace(lang: PlLang, parts: string[], said: string) {
     const v = parts.map(Number)
     if (n === 2 || (js && n > 2)) {
       F.role(1, 'active')
-      t.print(js || v.slice(0, 2).every(Number.isFinite) ? String(v[0] * v[1]) : '?')
+      t.print(!js && /[.]/.test(parts.join('')) && Number.isInteger(v[0] * v[1]) ? (v[0] * v[1]).toFixed(1) : String(v[0] * v[1]))
       t.step('stop', n === 2 ? 'Two values for two parameters: it works.' : 'JavaScript ignores the extra value.')
     } else {
       F.role(1, 'removed')

@@ -36,11 +36,11 @@ function tick() {
 for (let c = 0; c < {=calls}; c++)
   tick();                        // @done`,
     'pl-scope-lookup': prog`
-const x = 1, total = 7;          // @search
+const x = 1, total = 7;          // @room2
 function run() {
-  const x = 2, w = 5;            // @search
+  const x = 2, w = 5;            // @room1
   {
-    const y = 3;                 // @search
+    const y = 3;                 // @room0
     console.log({=name});        // @start,found,error
   }
 }`,

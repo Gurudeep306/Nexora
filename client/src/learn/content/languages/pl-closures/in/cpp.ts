@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'cpp',
   animations: {
     'pl-fn-value': prog`
+int add_step(int n) {
+    return n + {=step};
+}
 int twice(int (*f)(int), int x) { // @call
     int once = f(x);             // @run1
     return f(once);              // @run2
@@ -29,12 +32,12 @@ auto make_counter(int count) {   // @make
 }
 // in main
 auto a = make_counter({=start});
-a();                             // @call1
-a();                             // @call2
+std::cout << a() << "\n";        // @call1
+std::cout << a() << "\n";        // @call2
 auto b = make_counter({=start}); // @second
-b();                             // @call3,done`,
+std::cout << b() << "\n";        // @call3,done`,
     'pl-fn-binding': prog`
-int n = first;                   // @start
+int n = {=n};                    // @start
 auto show = [n]() {              // @make
     return n;                    // @call
 };

@@ -6,7 +6,7 @@ const pack: LangPack = {
   animations: {
     'pl-scope-blocks': prog`
 let mut total = 0;               // @start
-for i in 1..=n {                 // @loop
+for i in 1..={=n} {              // @loop
     let square = i * i;          // @square
     total += square;             // @add
 }                                // @close
@@ -43,12 +43,14 @@ fn tick() {
 // in main
 for _ in 0..{=calls} { tick(); } // @done`,
     'pl-scope-lookup': prog`
-const TOTAL: i32 = 7;            // @search
 fn main() {
-    let (x, w) = (2, 5);         // @search
+    let (x, total) = (1, 7);     // @room2
     {
-        let y = 3;               // @search
-        println!("{}", name);    // @start,found,error
+        let (x, w) = (2, 5);     // @room1
+        {
+            let y = 3;           // @room0
+            println!("{}", {=name}); // @start,found,error
+        }
     }
 }`,
   },

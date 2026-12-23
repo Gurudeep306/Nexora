@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'go',
   animations: {
     'pl-fn-value': prog`
+func addStep(n int) int {
+	return n + {=step}
+}
 func twice(f func(int) int,      // @call
 	x int) int {
 	once := f(x)                 // @run1
@@ -14,11 +17,15 @@ func twice(f func(int) int,      // @call
 y := twice(addStep, x)           // @start
 fmt.Println(y)                   // @done`,
     'pl-fn-lambda': prog`
-// in countIf
-for _, x := range xs {
-	if test(x) {                 // @test
-		count++
+func countIf(xs []int,
+	test func(int) bool) int {
+	count := 0
+	for _, x := range xs {
+		if test(x) {             // @test
+			count++
+		}
 	}
+	return count
 }
 // in main
 odd := countIf(xs,               // @start
@@ -36,12 +43,12 @@ func makeCounter(                // @make
 }
 // in main
 a := makeCounter({=start})
-a()                              // @call1
-a()                              // @call2
+fmt.Println(a())                 // @call1
+fmt.Println(a())                 // @call2
 b := makeCounter({=start})       // @second
-b()                              // @call3,done`,
+fmt.Println(b())                 // @call3,done`,
     'pl-fn-binding': prog`
-n := first                       // @start
+n := {=n}                        // @start
 show := func() int {             // @make
 	return n                     // @call
 }

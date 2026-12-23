@@ -20,7 +20,7 @@ int total(std::span<int> xs) {
     return xs[0] + rest;         // @give
 }
 // in main
-int sum = total(xs);             // @start,done`,
+std::cout << total(xs);          // @start,done`,
     'pl-rec-order': prog`
 void steps(int n) {
     if (n == 0) return;          // @base

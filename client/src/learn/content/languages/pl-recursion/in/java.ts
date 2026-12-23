@@ -21,7 +21,7 @@ static int total(
     return xs.get(0) + rest;     // @give
 }
 // in main
-int sum = total(xs);             // @start,done`,
+System.out.println(total(xs));   // @start,done`,
     'pl-rec-order': prog`
 static void steps(int n) {
     if (n == 0) return;          // @base

@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-fn-value': prog`
+int add_step(int n) {
+    return n + {=step};
+}
 int twice(int (*f)(int), int x) { // @call
     int once = f(x);             // @run1
     return f(once);              // @run2
@@ -16,10 +19,13 @@ printf("%d\n", y);               // @done`,
 int is_odd(int k) {
     return k % 2 != 0;
 }
-
-for (int i = 0; i < n; i++)
-    if (test(xs[i])) count++;    // @test
-
+int count_if(int *xs, int n,
+             int (*test)(int)) {
+    int count = 0;
+    for (int i = 0; i < n; i++)
+        if (test(xs[i])) count++; // @test
+    return count;
+}
 // in main
 int odd = count_if(xs, n, is_odd); // @start
 printf("%d\n", odd);             // @done`,
@@ -33,17 +39,17 @@ int next(counter *c) {
 }
 // in main
 counter a = make_counter({=start});
-next(&a);                        // @call1
-next(&a);                        // @call2
+printf("%d\n", next(&a));        // @call1
+printf("%d\n", next(&a));        // @call2
 counter b = make_counter({=start}); // @second
-next(&b);                        // @call3,done`,
+printf("%d\n", next(&b));        // @call3,done`,
     'pl-fn-binding': prog`
 struct note { int n; };
 int show(struct note s) {
     return s.n;                  // @call
 }
 // in main
-int n = first;                   // @start
+int n = {=n};                    // @start
 struct note s = {n};             // @make
 n = {=m};                        // @change
 printf("%d\n", show(s));         // @done`,

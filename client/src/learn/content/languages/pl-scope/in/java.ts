@@ -21,9 +21,9 @@ sell({=a});                      // @sale1
 sell({=b});                      // @sale2
 System.out.println(till);        // @done`,
     'pl-scope-shadow': prog`
-static int x = outer;            // @outer
+static int x = {=outer};         // @outer
 static void show() {
-    int x = inner;               // @inner
+    int x = {=inner};            // @inner
     System.out.println(x);       // @use
 }
 // in main
@@ -41,11 +41,11 @@ static void tick() {
 for (int c = 0; c < {=calls}; c++)
     tick();                      // @done`,
     'pl-scope-lookup': prog`
-static int x = 1, total = 7;     // @search
+static int x = 1, total = 7;     // @room2
 static void run() {
-    int x = 2, w = 5;            // @search
+    int x = 2, w = 5;            // @room1
     {
-        int y = 3;               // @search
+        int y = 3;               // @room0
         System.out.print({=name}); // @start,found,error
     }
 }`,

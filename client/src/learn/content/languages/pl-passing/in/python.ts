@@ -11,7 +11,8 @@ def grow(n):
 
 x = {=x}                         # @start
 grow(x)                          # @call1,ret1
-x = grow(x)                      # @call2,ret2`,
+x = grow(x)                      # @call2,ret2
+print(x)                         # @done`,
     'pl-pass-swap': prog`
 def swapped(p, q):               # @call
     return q, p                  # @give
@@ -27,10 +28,10 @@ change(nums)                     # @start
 print(nums)                      # @done`,
     'pl-pass-lend': prog`
 def total(xs):                   # @call
-    sum = 0
+    result = 0
     for x in xs:
-        sum += x                 # @add
-    return sum                   # @give
+        result += x              # @add
+    return result                # @give
 
 print(total(nums))               # @start,done`,
     'pl-pass-string': prog`

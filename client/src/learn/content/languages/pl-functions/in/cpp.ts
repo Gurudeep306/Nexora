@@ -28,19 +28,25 @@ int max3(int a, int b, int c) {
 }
 std::cout << max3(a, b, c);      // @start,done`,
     'pl-fn-overload': prog`
-int area(int side) { … }         // @one
-int area(int w, int h) { … }     // @two
-double area(double r) { … }      // @three
-
-area(args);                      // @start,count,types,pick,error`,
+int area(int side) {             // @one
+    return side * side;
+}
+int area(int w, int h) {         // @two
+    return w * h;
+}
+double area(double r) {          // @three
+    return 3.14 * r * r;
+}
+// in main
+std::cout << area({=args});      // @start,count,types,pick,error`,
     'pl-fn-default': prog`
 int total(int price,             // @bind
           int percent = 18) {    // @fill
     return price                 // @work
         + price * percent / 100;
 }
-total({=a});                     // @call1,done1
-total({=a}, {=b});               // @call2,done2`,
+std::cout << total({=a}) << "\n"; // @call1,done1
+std::cout << total({=a}, {=b});  // @call2,done2`,
   },
   syntax: {
     define: [

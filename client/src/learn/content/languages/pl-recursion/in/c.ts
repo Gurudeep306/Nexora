@@ -20,7 +20,7 @@ int total(const int *xs, int n) {
     return xs[0] + rest;         // @give
 }
 // in main
-int sum = total(xs, n);          // @start,done`,
+printf("%d\n", total(xs, n));    // @start,done`,
     'pl-rec-order': prog`
 void steps(int n) {
     if (n == 0) return;          // @base

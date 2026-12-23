@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'python',
   animations: {
     'pl-fn-value': prog`
+def add_step(n):
+    return n + {=step}
+
 def twice(f, x):                 # @call
     once = f(x)                  # @run1
     return f(once)               # @run2
@@ -30,12 +33,12 @@ def make_counter(count):         # @make
     return next_value            # @back
 
 a = make_counter({=start})
-a()                              # @call1
-a()                              # @call2
+print(a())                       # @call1
+print(a())                       # @call2
 b = make_counter({=start})       # @second
-b()                              # @call3,done`,
+print(b())                       # @call3,done`,
     'pl-fn-binding': prog`
-n = first                        # @start
+n = {=n}                         # @start
 def show():                      # @make
     return n                     # @call
 

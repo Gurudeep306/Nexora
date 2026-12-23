@@ -40,13 +40,13 @@ tick.kept = 0                    # @start
 for _ in range({=calls}):
     tick()                       # @done`,
     'pl-scope-lookup': prog`
-x, total = 1, 7                  # @search
+x, total = 1, 7                  # @room2
 
 def outer():
-    x, w = 2, 5                  # @search
+    x, w = 2, 5                  # @room1
     def inner():
-        y = 3                    # @search
-        print({=name})           # @start,found,error
+        y = 3                    # @room0
+        print({=name})           # @start,found,search,error
     inner()`,
   },
   syntax: {

@@ -176,13 +176,13 @@ export const life: Algorithm = {
 
 /** What a name nobody has leads to. */
 const NOBODY: Partial<Record<PlLang, string>> = {
-  c: 'undeclared',
-  cpp: 'was not declared in this scope',
-  java: 'cannot find symbol',
-  python: 'is not defined',
-  js: 'is not defined',
-  go: 'undefined',
-  rust: 'cannot find value',
+  c: 'error: ‘?’ undeclared',
+  cpp: 'error: ‘?’ was not declared in this scope',
+  java: 'error: cannot find symbol',
+  python: "NameError: name '?' is not defined",
+  js: 'ReferenceError: ? is not defined',
+  go: 'undefined: ?',
+  rust: 'error[E0425]: cannot find value `?` in this scope',
 }
 
 export const lookup: Algorithm = {
@@ -195,19 +195,20 @@ export const lookup: Algorithm = {
   run: (inp, lang = 'python') => {
     const name = (typeof inp.name === 'string' ? inp.name.trim().slice(0, 12) : '') || 'x'
     const py = lang === 'python'
-    // Rust does not let a local share a name with a shared value, so its file has no second x.
-    const file: Record<string, number> = lang === 'rust' ? { TOTAL: 7 } : { x: 1, total: 7 }
+    // Rust writes shared values in capitals, so there all three rooms are inside main.
+    const outmost = lang === 'rust' ? 'main' : whole(lang)
+    const inThe = (room: string) => (['main', 'outer', 'inner'].includes(room) ? `in ${room}` : room === 'built in' ? 'among the built-in names' : `in the ${room}`)
     const rooms: [string, Record<string, number | string>][] = [
       ...(py ? [['built in', { len: 'f()', print: 'f()' }] as [string, Record<string, string>]] : []),
-      [whole(lang), file],
-      [py ? 'outer' : 'function', { x: 2, w: 5 }],
-      [py ? 'inner' : 'block', { y: 3 }],
+      [outmost, { x: 1, total: 7 }],
+      [py ? 'outer' : lang === 'rust' ? 'block' : 'function', { x: 2, w: 5 }],
+      [py ? 'inner' : lang === 'rust' ? 'inner block' : 'block', { y: 3 }],
     ]
     return trace((t) => {
       const R = t.rooms('rooms', `Where is ${name}?`)
       for (const [room, vars] of rooms) R.push(room, vars)
       t.step('start', `The innermost room uses ${name}. The search starts right there.`)
-      const has = (vars: Record<string, number | string>) => Object.keys(vars).find((k) => k === name || (lang === 'rust' && k === name.toUpperCase() && k === 'TOTAL'))
+      const has = (vars: Record<string, number | string>) => Object.keys(vars).find((k) => k === name)
       const at = [...rooms].reverse().find(([, vars]) => has(vars))?.[0] ?? 'no room'
       t.ask({ q: `Which room will give us ${name}?`, answer: at, wrong: [...rooms.slice(-3).map(([room]) => room), 'no room'].filter((x) => x !== at).slice(0, 2) })
       for (let up = 0; up < rooms.length; up++) {
@@ -217,16 +218,16 @@ export const lookup: Algorithm = {
         if (hit) {
           R.role(hit, 'active', up).note('found', up)
           const hidden = rooms.slice(0, rooms.length - 1 - up).some(([, v]) => hit in v)
-          t.print(`${hit} = ${vars[hit]}`)
-          t.step('found', `Found in ${room}, so the search stops.${hidden ? ` The ${hit} further out is never looked at.` : ''}`)
+          t.print(room === 'built in' ? `<built-in function ${hit}>` : String(vars[hit]))
+          t.step('found', `Found ${inThe(room)}, so the search stops.${hidden ? ` The ${hit} further out is never looked at.` : ''}`)
           return
         }
         for (const k of Object.keys(vars)) R.role(k, 'compare', up)
         R.note('not here', up)
-        t.step('search', `Not in ${room}.${up < rooms.length - 1 ? ' One room further out.' : ''}`)
+        t.step(room === 'built in' ? 'search' : `room${up}`, `Not ${inThe(room)}.${up < rooms.length - 1 ? ' One room further out.' : ''}`)
       }
       R.clear()
-      t.print(`error: ${name} ${NOBODY[lang] ?? 'is unknown'}`)
+      t.print((NOBODY[lang] ?? '? is unknown').replace('?', name))
       t.step('error', `No room has ${name}. ${py || lang === 'js' ? 'The program stops when this line runs.' : 'The program is refused before it runs.'}`)
     })
   },

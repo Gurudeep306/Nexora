@@ -236,11 +236,11 @@ export const depth: Algorithm = {
       let level = 0
       for (let k = n; k >= 0 && level < ROOM; k--, level++) {
         S.push(name, { n: k })
+        if (k > 0) t.step('call', level ? 'One more frame. Nobody has finished yet.' : `Add the numbers up to ${n}, one call per number.`)
         if (level === ROOM - 1 && k > 0) {
-          S.role('n', 'removed')
+          S.refuse(`${name}(${k - 1})`, 'no room')
           t.step('full', `No room for ${name}(${k - 1}). The stack overflows, and ${FULL[lang] ?? 'the program stops'}.`)
-        } else if (k > 0) t.step('call', level ? 'One more frame. Nobody has finished yet.' : `Add the numbers up to ${n}, one call per number.`)
-        else {
+        } else if (k === 0) {
           S.gives(0)
           t.step('base', `The base case is reached in time: ${level + 1} frames fit.`)
         }

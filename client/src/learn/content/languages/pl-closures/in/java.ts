@@ -5,6 +5,9 @@ const pack: LangPack = {
   lang: 'java',
   animations: {
     'pl-fn-value': prog`
+static int addStep(int n) {
+    return n + {=step};
+}
 static int twice(                // @call
     IntUnaryOperator f, int x) {
     int once = f.applyAsInt(x);  // @run1
@@ -30,12 +33,12 @@ static IntSupplier makeCounter(
 }
 // in main
 var a = makeCounter({=start});
-a.getAsInt();                    // @call1
-a.getAsInt();                    // @call2
+System.out.println(a.getAsInt()); // @call1
+System.out.println(a.getAsInt()); // @call2
 var b = makeCounter({=start});   // @second
-b.getAsInt();                    // @call3,done`,
+System.out.println(b.getAsInt()); // @call3,done`,
     'pl-fn-binding': prog`
-int n = first;                   // @start
+int n = {=n};                    // @start
 int kept = n;
 IntSupplier show = () -> kept;   // @make
 n = {=m};                        // @change

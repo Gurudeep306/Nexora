@@ -34,14 +34,14 @@ def area(side):                  # @one
 def area(w, h):                  # @two
     return w * h
 
-print(area(args))                # @call,stop`,
+print(area({=args}))                # @call,stop`,
     'pl-fn-default': prog`
 def total(price, percent=18):    # @bind,fill
     tax = price * percent // 100 # @work
     return price + tax
 
-total({=a})                      # @call1,done1
-total({=a}, {=b})                # @call2,done2`,
+print(total({=a}))               # @call1,done1
+print(total({=a}, {=b}))         # @call2,done2`,
   },
   syntax: {
     define: [
