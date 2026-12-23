@@ -90,7 +90,7 @@ def _q2_sol_count_primes(s):
 
 _q2_check(_q2_sol_count_primes, lambda s: '\n'.join(str(sum(1 for x in range(2, n + 1) if _q2_isprime(x))) for (n,) in _q2_each(s)),
           lambda: _q2_qlines([random.randint(1, 300) for _ in range(5)]), 60)
-add('math-c-count-primes', 'Count primes up to n', _q2_T, 'sieve', 900, ['math', 'sieve', 'prefix sums'],
+add('math-c-count-primes', 'Count primes up to n', _q2_T, 'primes', 900, ['math', 'primes', 'prefix sums'],
     '<p>For each query n, print how many primes p satisfy p ≤ n.</p><p>There can be 10<sup>5</sup> queries with n up to 5·10<sup>6</sup>. Testing every number by trial division is far too slow. Sieve once up to the largest possible n, build a prefix count, and answer each query in O(1).</p>',
     '<p>First line Q (1 ≤ Q ≤ 10<sup>5</sup>). Next Q lines: n (1 ≤ n ≤ 5·10<sup>6</sup>).</p>', '<p>Q lines: π(n), the number of primes ≤ n.</p>', _q2_sol_count_primes,
     [_q2_qlines([10, 1, 100])], [_q2_qlines([2, 3, 4, 5]), _q2_qlines([5000000, 4999999, 1000000, 999983]), _q2_qlines([1, 1, 1])],
@@ -246,7 +246,7 @@ def _q2_brute_spf(s):
 
 
 _q2_check(_q2_sol_spf, _q2_brute_spf, lambda: _q2_qlines([random.choice([random.randint(2, 2000), random.randint(2, 10**6)]) for _ in range(20)]))
-add('math-c-spf-factorize', 'Factorise many numbers', _q2_T, 'sieve', 1200, ['math', 'sieve', 'factorization'],
+add('math-c-spf-factorize', 'Factorise many numbers', _q2_T, 'primes', 1200, ['math', 'primes', 'factorization'],
     '<p>For each query x, print its prime factors in non-decreasing order, each repeated as many times as it divides x (so their product is x).</p><p>With 10<sup>5</sup> queries, trial division up to √x each time is wasteful. Precompute the <b>smallest prime factor</b> spf[v] of every v ≤ 10<sup>6</sup> with a sieve; then repeatedly divide x by spf[x]. Each query takes O(log x) steps.</p>',
     '<p>First line Q (1 ≤ Q ≤ 10<sup>5</sup>). Next Q lines: x (2 ≤ x ≤ 10<sup>6</sup>).</p>', '<p>Q lines, the prime factors of x separated by spaces.</p>', _q2_sol_spf,
     [_q2_qlines([12, 7, 360])],
@@ -450,7 +450,7 @@ def _q2_gen_seg():
     return f"{L} {L + w}\n"
 
 
-add('math-c-segmented-sieve', 'Primes in a far-away window', _q2_T, 'sieve', 1700, ['math', 'sieve', 'segmented sieve'],
+add('math-c-segmented-sieve', 'Primes in a far-away window', _q2_T, 'primes', 1700, ['math', 'primes', 'segmented sieve'],
     '<p>Count the primes p with L ≤ p ≤ R.</p><p>R can be 10<sup>12</sup>: a sieve up to R would need a terabyte, and primality-testing each of the 10<sup>6</sup> numbers by trial division costs 10<sup>6</sup> · 10<sup>6</sup>. Instead sieve the primes up to √R ≤ 10<sup>6</sup>, then use each of them to cross out its multiples <b>inside the window</b> only (a <i>segmented sieve</i>).</p>',
     '<p>One line: L R (1 ≤ L ≤ R ≤ 10<sup>12</sup>, R − L ≤ 10<sup>6</sup>).</p>', '<p>One integer: the number of primes in [L, R].</p>', _q2_sol_seg,
     ["1 10\n", "100 200\n"],

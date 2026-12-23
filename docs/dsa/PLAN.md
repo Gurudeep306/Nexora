@@ -210,46 +210,46 @@ lessons keep their old page id where the lesson still exists.
 
 | Part | Chapter | Status |
 |---|---|---|
-| 1 | Plan, format v2, syllabus | in progress |
-| 2 | Start here | planned |
-| 3 | Complexity | planned (old version live) |
-| 4 | Arrays | planned (old version live) |
-| 5 | Strings | planned |
-| 6 | Math for DSA | planned (old version live) |
-| 7 | Recursion | planned |
-| 8 | Bit manipulation | planned |
-| 9 | Hashing | planned |
-| 10 | Prefix sums | planned |
-| 11 | Two pointers | planned |
-| 12 | Sliding window | planned |
-| 13 | Elementary sorts | planned |
-| 14 | Merge, quick and counting sort | planned |
-| 15 | Binary search | planned |
-| 16 | Intervals and sweep line | planned |
-| 17 | Linked lists | planned (old version live) |
-| 18 | Stacks | planned |
-| 19 | Queues and deques | planned |
-| 20 | Design problems | planned |
-| 21 | Binary trees | planned |
-| 22 | Binary search trees | planned |
-| 23 | Heaps | planned |
-| 24 | Tries | planned |
-| 25 | Range queries | planned |
-| 26 | Graphs, BFS and DFS | planned |
-| 27 | Topological sort | planned |
-| 28 | Shortest paths | planned |
-| 29 | Union-find and MST | planned |
-| 30 | Advanced graphs | planned |
-| 31 | Greedy | planned |
-| 32 | Backtracking | planned |
-| 33 | DP I | planned |
-| 34 | DP II | planned |
-| 35 | DP III | planned |
-| 36 | String algorithms | planned |
-| 37 | Advanced data structures | planned |
-| 38 | Geometry | planned |
-| 39 | Interview playbook | planned |
-| 40 | Company rounds | planned |
+| 1 | Plan, format v2, syllabus | done (pull request 694) |
+| 2 | Start here | done: 11 lessons, 16 animations, 62 checks, 31 judged problems |
+| 3 | Complexity | done: 11 lessons in format 2 (9 lessons, cheatsheet, chapter test), 4 new animations, 177 quiz questions, 46 judged problems with animations on 28 |
+| 4 | Arrays | done: 12 lessons in format 2, 52 problems (Level 2 pattern problems kept on the cheatsheet until their chapters ship) |
+| 5 | Strings | done: 9 lessons in format 2, 21 animations, 76 quiz questions, 40 problems with solutions in 5 languages |
+| 6 | Math for DSA | done: 14 lessons in format 2 (new pigeonhole lesson), 48 animations, 168 quiz questions, 50 problems |
+| 7 | Recursion | done: 10 lessons in format 2, 15 animations, 75 quiz questions, 35 problems with solutions in 5 languages |
+| 8 | Bit manipulation | done: 10 lessons in format 2, 18 animations, 80 quiz questions, 35 problems with solutions in 5 languages |
+| 9 | Hashing | built, in review: 9 lessons, cheatsheet, chapter test; 15 animations, 80 questions, 43 judged problems |
+| 10 | Prefix sums | built, in review: 7 lessons, cheatsheet, chapter test; 14 animations, 69 questions, 36 judged problems |
+| 11 | Two pointers | built, in review: 7 lessons, cheatsheet, chapter test; 15 animations, 71 questions, 39 judged problems |
+| 12 | Sliding window | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 62 questions, 40 judged problems |
+| 13 | Elementary sorts | built, in review: 6 lessons, cheatsheet, chapter test; 14 animations, 63 questions, 35 judged problems |
+| 14 | Merge, quick and counting sort | built, in review: 9 lessons, cheatsheet, chapter test; 16 animations, 82 questions, 36 judged problems |
+| 15 | Binary search | built, in review: 8 lessons, cheatsheet, chapter test; 18 animations, 83 questions, 45 judged problems |
+| 16 | Intervals and sweep line | built, in review: 6 lessons, cheatsheet, chapter test; 12 animations, 77 questions, 30 judged problems |
+| 17 | Linked lists | done: 14 lessons (13 + chapter test), 36 animations, 130 quiz questions, 48 judged problems |
+| 18 | Stacks | done: 10 lessons (9 + chapter test), 25 animations, 71 quiz questions, 36 judged problems |
+| 19 | Queues and deques | done: 9 lessons (8 + chapter test), 24 animations, 74 quiz questions, 30 judged problems |
+| 20 | Design problems | done: 9 lessons (8 + chapter test), 23 animations, 71 quiz questions, 30 judged problems |
+| 21 | Binary trees | done: 14 lessons, 21 animations, 96 checks, 48 judged problems (5 languages each) |
+| 22 | Binary search trees | done: 12 lessons, 19 animations, 75 checks, 32 judged problems (5 languages each) |
+| 23 | Heaps | done: 11 lessons, 18 animations, 80 checks, 40 judged problems (5 languages each) |
+| 24 | Tries | done: 7 lessons, 12 animations, 57 checks, 25 judged problems (5 languages each) |
+| 25 | Range queries | done: 8 lessons, 16 animations, 73 checks, 30 judged problems (5 languages each) |
+| 26 | Graphs, BFS and DFS | built: 11 lessons, 22 animations, 83 quiz questions, 51 judged problems |
+| 27 | Topological sort | built: 7 lessons, 13 animations, 58 quiz questions, 25 judged problems |
+| 28 | Shortest paths | built: 9 lessons, 18 animations, 70 quiz questions, 40 judged problems |
+| 29 | Union-find and MST | built: 8 lessons, 15 animations, 66 quiz questions, 30 judged problems |
+| 30 | Advanced graphs | built: 9 lessons, 14 animations, 68 quiz questions, 30 judged problems |
+| 31 | Greedy | done: 9 lessons, 18 animations, 64 quiz questions, 42 judged problems |
+| 32 | Backtracking | done: 8 lessons + cheatsheet + test, 18 animations, 71 quiz questions, 35 judged problems |
+| 33 | DP I | done: 8 lessons + cheatsheet + test, 22 animations, 82 quiz questions, 50 judged problems |
+| 34 | DP II | done: 7 lessons + cheatsheet + test, 20 animations, 75 quiz questions, 46 judged problems |
+| 35 | DP III | done: 9 lessons + cheatsheet + test, 18 animations, 83 quiz questions, 35 judged problems |
+| 36 | String algorithms | done (format 2: 7 lessons, cheatsheet, chapter test; 14 animations; 67 questions; 30 problems) |
+| 37 | Advanced data structures | done (format 2: 7 lessons, cheatsheet, chapter test; 13 animations; 58 questions; 25 problems) |
+| 38 | Geometry | done (format 2: 6 lessons, cheatsheet, chapter test; 12 animations; 52 questions; 20 problems) |
+| 39 | Interview playbook | done: 9 pages, 13 animations, 64 questions, 60 judged problems |
+| 40 | Company rounds | done: 8 pages, 7 animations, 52 questions, 80 judged problems |
 | 41 | Whole-course pass | planned |
 
 ## Sources consulted for the structure

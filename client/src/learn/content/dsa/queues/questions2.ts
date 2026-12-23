@@ -1,0 +1,175 @@
+import type { Question } from '../../../questions/types'
+
+const T = 'queues'
+
+/* Questions for lessons 5 to 7: sliding window maximum, the monotonic queue, simulations. */
+export const questions2: Question[] = [
+  // ── sliding-window-max
+  {
+    id: 'que-q-ask-beat', topic: T, page: 'sliding-window-max', kind: 'numeric', difficulty: 'medium',
+    title: 'How many does 5 beat?',
+    prompt: 'Window size 3 on 1 3 −1 −3 5 3 6 7. After index 3, the deque holds indices 1, 2, 3 (values 3, −1, −3). Next, 5 arrives at index 4. How many indices does it pop from the back?',
+    answer: 3,
+    explain: '5 ≥ −3, pop. 5 ≥ −1, pop. 5 ≥ 3, pop. The deque holds only index 4, and 5 is the maximum of the window −1 −3 5. None of the popped values can ever be a maximum again: 5 is newer and at least as big.',
+  },
+  {
+    id: 'que-q-wmax-trace', topic: T, page: 'sliding-window-max', kind: 'array', difficulty: 'easy',
+    title: 'Maximum of every window',
+    prompt: 'a = 4 2 12 3 8 1 7, k = 3. List the maximum of every window.',
+    answer: [12, 12, 12, 8, 8],
+    explain: 'Windows: 4 2 12 → 12; 2 12 3 → 12; 12 3 8 → 12; 3 8 1 → 8; 8 1 7 → 8. In the deque, 12 sits at the front for three windows and leaves when its index falls out.',
+  },
+  {
+    id: 'que-q-wmax-indices', topic: T, page: 'sliding-window-max', kind: 'mcq', difficulty: 'easy',
+    title: 'Why indices?',
+    prompt: 'Why does the window-maximum deque store indices rather than values?',
+    options: ['To know when the front has left the window', 'Indices take less memory than values', 'To sort the window', 'Values can repeat, so they cannot be compared'],
+    answer: 0,
+    explain: 'The front must be removed once it is outside [i − k + 1, i], and only its index tells you that. The value is still one lookup away: a[d.front].',
+  },
+  {
+    id: 'que-q-wmax-cost', topic: T, page: 'sliding-window-max', kind: 'mcq', difficulty: 'medium',
+    title: 'Why O(n)?',
+    prompt: 'One step of the window-maximum loop can pop many indices from the back. Why is the whole run still O(n)?',
+    options: ['Each index is pushed once and popped at most once', 'The deque never holds more than 2 indices', 'Pops from the back are free', 'It is not O(n); it is O(nk)'],
+    answer: 0,
+    explain: 'n pushes in total, and every pop removes an index that was pushed earlier, so there are at most n pops. A single step can be expensive, but the total is at most 2n operations.',
+  },
+  {
+    id: 'que-q-wmin-rule', topic: T, page: 'sliding-window-max', kind: 'mcq', difficulty: 'easy',
+    title: 'The window minimum',
+    prompt: 'You want the minimum of every window instead. What changes?',
+    options: ['Pop from the back while a[back] ≥ a[i]', 'Pop from the front while a[front] ≥ a[i]', 'Pop from the back while a[back] ≤ a[i]', 'Nothing: the same deque gives both'],
+    answer: 0,
+    explain: 'For the minimum, an older value that is not smaller than the new one is useless. The deque then rises from front to back, and the front is the minimum. Expiry from the front stays the same.',
+  },
+  {
+    id: 'que-q-first-neg', topic: T, page: 'sliding-window-max', kind: 'array', difficulty: 'easy',
+    title: 'First negatives',
+    prompt: 'a = 5 −2 3 −4 6 1 −1, k = 3. List the first negative of every window (0 if none).',
+    answer: [-2, -2, -4, -4, -1],
+    explain: 'Windows: 5 −2 3 → −2; −2 3 −4 → −2; 3 −4 6 → −4; −4 6 1 → −4; 6 1 −1 → −1. The queue holds only negatives; −2 leaves when its index slides out.',
+  },
+  {
+    id: 'que-q-deque-size', topic: T, page: 'sliding-window-max', kind: 'numeric', difficulty: 'medium',
+    title: 'The largest the deque gets',
+    prompt: 'The array is strictly decreasing, length 10, and k = 4. What is the largest number of indices the window-maximum deque holds at once?',
+    answer: 4,
+    explain: 'A smaller new value beats nothing, so nothing is popped from the back. Indices leave only from the front when they expire, so the deque holds the whole window: k = 4. It can never exceed k.',
+  },
+
+  // ── monotonic-queue
+  {
+    id: 'que-q-ask-shortest', topic: T, page: 'monotonic-queue', kind: 'numeric', difficulty: 'hard',
+    title: 'Best after j = 4',
+    prompt: 'k = 5. The deque holds starts 0 (P = 0), 2 (P = 1), 3 (P = 3). Now j = 4 with P[4] = 6. What is the best length found so far after handling j = 4?',
+    answer: 2,
+    explain: '6 − P[0] = 6 ≥ 5: length 4, pop 0. 6 − P[2] = 5 ≥ 5: length 4 − 2 = 2, pop 2. 6 − P[3] = 3 < 5: stop. The best is 2 (the subarray 2 3).',
+  },
+  {
+    id: 'que-q-negatives', topic: T, page: 'monotonic-queue', kind: 'mcq', difficulty: 'medium',
+    title: 'Why not two pointers?',
+    prompt: 'For "shortest subarray with sum at least k", the usual two-pointer window works on positive arrays. Why does it fail when the array has negative numbers?',
+    options: ['Growing the window can lower its sum, so shrinking from the left is no longer safe', 'Two pointers cannot handle subarrays of length 1', 'Prefix sums overflow with negatives', 'It does not fail; it just runs slower'],
+    answer: 0,
+    explain: 'Two pointers rely on "a longer window has a bigger sum". With negatives that is false: dropping a negative number from the left can raise the sum, so the window logic misses answers. Prefix sums plus a rising deque handle it.',
+  },
+  {
+    id: 'que-q-short-why-back', topic: T, page: 'monotonic-queue', kind: 'mcq', difficulty: 'hard',
+    title: 'Popping from the back',
+    prompt: 'In shortest subarray with sum ≥ k, start s is popped from the back when P[s] ≥ P[j]. Why can s never be the answer after that?',
+    options: ['j is later (gives shorter subarrays) and its prefix sum is no larger (gives no smaller sums)', 'Because P[s] is negative', 'Because s has already been used once', 'Because the deque must stay sorted by index'],
+    answer: 0,
+    explain: 'For any future end e, P[e] − P[j] ≥ P[e] − P[s] and e − j < e − s. So whenever s works, j works and is shorter. s is dominated and can go.',
+  },
+  {
+    id: 'que-q-limit-trace', topic: T, page: 'monotonic-queue', kind: 'numeric', difficulty: 'medium',
+    title: 'Longest window within 5',
+    prompt: 'a = 10 1 2 4 7 2 and limit = 5. What is the length of the longest window whose max − min ≤ 5?',
+    answer: 4,
+    explain: '2 4 7 2 has max 7 and min 2: spread 5. Adding 1 before it makes the spread 6; 10 is too far from everything. The two deques find it in one pass.',
+  },
+  {
+    id: 'que-q-count-windows', topic: T, page: 'monotonic-queue', kind: 'numeric', difficulty: 'hard',
+    title: 'Count the windows',
+    prompt: 'a = 5 4 2 4 and limit = 2. How many contiguous subarrays have max − min ≤ 2?',
+    answer: 8,
+    explain: 'For each right end, add the length of the longest valid window ending there: hi = 0: 1 ([5]); hi = 1: 2 ([4], [5 4]); hi = 2: 2 ([2], [4 2]; 5 4 2 has spread 3); hi = 3: 3 ([4], [2 4], [4 2 4]). 1 + 2 + 2 + 3 = 8.',
+  },
+  {
+    id: 'que-q-jump', topic: T, page: 'monotonic-queue', kind: 'numeric', difficulty: 'medium',
+    title: 'Best jumping score',
+    prompt: 'Cells 1 −1 −2 4 −7 3, jumps of at most k = 2. Start on cell 0, end on the last cell; the score is the sum of the cells you stand on. What is the best score?',
+    answer: 7,
+    explain: 'best = 1, 0, −1, 4, −3, 7. For example best[3] = 4 + max(best[1], best[2]) = 4 + 0 = 4, and best[5] = 3 + max(best[3], best[4]) = 3 + 4 = 7. The path is 1 → −1 → 4 → 3.',
+  },
+  {
+    id: 'que-q-constrained', topic: T, page: 'monotonic-queue', kind: 'numeric', difficulty: 'hard',
+    title: 'Gaps of at most 2',
+    prompt: 'a = 10 2 −10 5 20. Choose a non-empty subsequence in which neighbouring chosen indices are at most k = 2 apart. What is the largest sum?',
+    answer: 37,
+    explain: '10 + 2 + 5 + 20 = 37: indices 0, 1, 3, 4 have gaps 1, 2, 1. Skipping −10 is allowed because 1 → 3 is a gap of 2. best[i] = a[i] + max(0, the best of the last k), with a deque for that maximum.',
+  },
+
+  // ── queue-simulations
+  {
+    id: 'que-q-ask-rr', topic: T, page: 'queue-simulations', kind: 'numeric', difficulty: 'medium',
+    title: 'When does P0 finish?',
+    prompt: 'Round-robin, slice 2. At clock 4 the ready queue is P2:1, P3:4, P0:3, P1:1 (process:time left). When does P0 finish?',
+    answer: 13,
+    explain: 'P2 runs 1 → 5, done. P3 runs 2 → 7, back with 2. P0 runs 2 → 9, back with 1. P1 runs 1 → 10, done. P3 runs 2 → 12, done. P0 runs 1 → 13, done.',
+  },
+  {
+    id: 'que-q-tickets', topic: T, page: 'queue-simulations', kind: 'numeric', difficulty: 'medium',
+    title: 'Seconds to buy',
+    prompt: 'Four people want 3 1 4 2 tickets. Each second the front person buys one and, if they want more, goes to the back. After how many seconds does person 2 (who wants 4) have all their tickets?',
+    answer: 10,
+    explain: 'Person 2 finishes in round 4. People up to 2 buy min(t, 4): 3 + 1 + 4. Person 3, behind, gets only 3 rounds before that moment: min(2, 3) = 2. Total 3 + 1 + 4 + 2 = 10.',
+  },
+  {
+    id: 'que-q-tickets-why', topic: T, page: 'queue-simulations', kind: 'mcq', difficulty: 'hard',
+    title: 'One round fewer',
+    prompt: 'In the ticket formula, a person behind k counts min(t[i], t[k] − 1) instead of min(t[i], t[k]). Why?',
+    options: ['In k’s last round, k buys before them, and the count stops there', 'They join the line later', 'They always want fewer tickets', 'To avoid counting k twice'],
+    answer: 0,
+    explain: 'The line goes round in rounds in the starting order. In round t[k], everyone in front of k buys, then k buys their last ticket and the clock stops. People behind k never get their turn in that round.',
+  },
+  {
+    id: 'que-q-senate', topic: T, page: 'queue-simulations', kind: 'mcq', difficulty: 'medium',
+    title: 'R D D',
+    prompt: 'Senators R D D act in turn; each bans the next opponent who would act. Who wins?',
+    options: ['Dire (D)', 'Radiant (R)', 'Nobody: it never ends', 'It depends on who acts first in round two'],
+    answer: 0,
+    explain: 'R (turn 0) bans the D at turn 1 and waits as turn 3. The D at turn 2 bans that R. Only D senators are left: Dire wins.',
+  },
+  {
+    id: 'que-q-rotting', topic: T, page: 'queue-simulations', kind: 'numeric', difficulty: 'medium',
+    title: 'Minutes to rot',
+    prompt: 'The box is 2 1 1 / 1 1 0 / 0 1 1 (2 rotten, 1 fresh, 0 empty). Rot spreads up, down, left and right once per minute. After how many minutes is no orange fresh?',
+    answer: 4,
+    explain: 'Minute 1: (0,1) and (1,0). Minute 2: (0,2) and (1,1). Minute 3: (2,1). Minute 4: (2,2). Every orange is reachable, so the answer is 4.',
+  },
+  {
+    id: 'que-q-multi-source', topic: T, page: 'queue-simulations', kind: 'mcq', difficulty: 'medium',
+    title: 'All sources at once',
+    prompt: 'Why put every rotten orange into the queue before the search starts, instead of running one search from each?',
+    options: ['One search then gives each cell its distance to the nearest source in O(rc)', 'It saves memory but gives the same time', 'Each search would find a different answer', 'The queue would overflow otherwise'],
+    answer: 0,
+    explain: 'With all sources at distance 0, the queue serves wave 0, then wave 1, …: each cell is reached first from its nearest source. One BFS per source costs O(S·rc) and still needs merging.',
+  },
+  {
+    id: 'que-q-printer', topic: T, page: 'queue-simulations', kind: 'numeric', difficulty: 'medium',
+    title: 'When does job 0 print?',
+    prompt: 'Jobs 0 to 3 have priorities 2 1 3 2. The printer takes the front job; if any waiting job has a higher priority it goes to the back, else it prints (1 minute). At which minute does job 0 print?',
+    answer: 3,
+    explain: 'Job 0 (2) and job 1 (1) go to the back because 3 waits. Job 2 (3) prints: minute 1. The queue is 3, 0, 1: job 3 (2) prints, minute 2. Job 0 (2) prints, minute 3.',
+  },
+  {
+    id: 'que-q-rr-quantum', topic: T, page: 'queue-simulations', kind: 'mcq', difficulty: 'easy',
+    title: 'A huge time slice',
+    prompt: 'Round-robin with a time slice q larger than every burst behaves like which scheduler?',
+    options: ['First come, first served', 'Shortest job first', 'Last come, first served', 'Random order'],
+    answer: 0,
+    explain: 'Every process finishes in its first turn, in queue order: that is first come, first served. A tiny q is the other extreme: very fair, but many context switches.',
+  },
+]

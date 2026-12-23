@@ -1,0 +1,11 @@
+const data = require('fs').readFileSync(0, 'utf8').split(/\s+/).filter(Boolean);
+let p = 0;
+const next = () => data[p++];
+const m = Number(next());
+let g;
+if (m >= 90) g = 'A';
+else if (m >= 75) g = 'B';
+else if (m >= 60) g = 'C';
+else if (m >= 40) g = 'D';
+else g = 'F';
+console.log(g);
