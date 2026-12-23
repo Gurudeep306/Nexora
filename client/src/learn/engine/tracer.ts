@@ -237,7 +237,7 @@ export class TGrid {
       roles: { ...this.roles },
       rowLabels: this.opts.rowLabels,
       colLabels: this.opts.colLabels,
-      dense: this.opts.dense,
+      ...(this.opts.dense ? { dense: true } : {}),
       arrows: this.arrows.map((a) => ({ ...a, from: [...a.from] as [number, number], to: [...a.to] as [number, number] })),
     }
   }

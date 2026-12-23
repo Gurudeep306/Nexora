@@ -1,17 +1,19 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Lightbulb, X } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { parseDiagnostics } from '@/lib/diagnostics'
 import { loadSolutions } from '../../content/languages/registry'
-import type { PackMake, PackSolutions } from '../../content/languages/pack'
+import { isNotHere, type PackMake, type PackSolutions } from '../../content/languages/pack'
 import { plInfo, type PlLang } from '../../content/languages/langs'
 import { isDone, mark, qKey, useProgress } from '../../progress'
 import { Inline } from '../../md'
 import { CodeText } from './Code'
 import { Done } from './ArrangeBlock'
 import { draftKey, judge, readDraft, slipOf, writeDraft, type JudgeReply, type Make, type Verdict } from './judge'
-import { Beat, FromPack, useAnswered } from './packs'
+import { Beat, FromPack, getPack, useAnswered, useTopicPack } from './packs'
+import { savePassed, usePassed } from './passed'
+import { TargetPick, useTarget } from './target'
 
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 
@@ -21,10 +23,69 @@ const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) =
  * student asks to see it. The draft stays on this device.
  */
 export function MakeBlock(b: Make) {
+  if (b.translate) return <Translate b={b} />
   return (
     <FromPack pick={(p) => p.makes[b.id]} title={b.title} height={420}>
       {(m, pack, topic) => <MakeTask key={pack.lang} b={b} m={m} lang={pack.lang} topic={topic} />}
     </FromPack>
+  )
+}
+
+/** The same task in the reader's next language: their own language's program to read, an editor for the other one. */
+function Translate({ b }: { b: Make }) {
+  return (
+    <FromPack pick={(p) => p.makes[b.id]} title={b.title} height={420}>
+      {(_, pack, topic) => <TranslateTask key={pack.lang} b={b} mine={pack.lang} topic={topic} />}
+    </FromPack>
+  )
+}
+
+function TranslateTask({ b, mine, topic }: { b: Make; mine: PlLang; topic: string }) {
+  const { langs } = useTopicPack()!
+  const [to, pick] = useTarget(mine, langs)
+  const [got, setGot] = useState<{ to: PlLang; m: PackMake; source: string } | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
+  useEffect(() => {
+    let live = true
+    Promise.all([getPack(topic, to), loadSolutions(topic, mine)]).then(
+      ([p, own]) => {
+        const m = p.makes[b.id]
+        if (!live || !m || isNotHere(m)) return
+        setFailed(false)
+        setGot({ to, m, source: own[b.id] })
+      },
+      () => live && setFailed(true),
+    )
+    return () => {
+      live = false
+    }
+  }, [topic, to, mine, b.id, tries])
+  const head = (
+    <>
+      <TargetPick mine={mine} langs={langs} to={to} pick={pick} />
+      {got && (
+        <figure className="plb-side">
+          <figcaption>Your {plInfo(mine).label} program</figcaption>
+          <CodeText code={got.source} lang={mine} />
+        </figure>
+      )}
+    </>
+  )
+  if (got?.to === to) return <MakeTask key={to} b={b} m={got.m} lang={to} topic={topic} head={head} />
+  return (
+    <Beat title={b.title} say={<Inline text={b.task} />} kind="make">
+      {failed ? (
+        <p className="plb-quiet" role="alert">
+          {plInfo(to).label} did not load.{' '}
+          <button type="button" className="plb-link" onClick={() => setTries((n) => n + 1)}>
+            Try again
+          </button>
+        </p>
+      ) : (
+        <div className="plb-wait" style={{ blockSize: 420 }} aria-busy="true" aria-label={`Loading ${plInfo(to).label}`} />
+      )}
+    </Beat>
   )
 }
 
@@ -37,18 +98,25 @@ interface TaskProps {
   topic: string
   /** Where the solutions are, when not in the topic's own folder. */
   solutions?: () => Promise<PackSolutions>
+  /** Over the example: the program it is translated from. */
+  head?: ReactNode
   /** The page around it already shows the title. */
   bare?: boolean
   /** With the program that passed. */
   onPass?: (code: string) => void
 }
 
-export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(topic, lang), bare, onPass }: TaskProps) {
+export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(topic, lang), head, bare, onPass }: TaskProps) {
   const { items } = useProgress()
   const answered = useAnswered()
   const item = qKey(`${topic}/${b.id}`)
   const key = draftKey(topic, b.id, lang)
-  const [code, setCode] = useState(() => readDraft(key) ?? m.starter)
+  // A project's next step goes on from the student's own program, once that has passed.
+  const own = usePassed(topic, b.from, lang)
+  const [ours, setOurs] = useState(false)
+  const start = (!ours && own) || m.starter
+  const [draft, setDraft] = useState(() => readDraft(key))
+  const code = draft ?? start
   const [state, setState] = useState<State>({ at: 'idle' })
   const [hints, setHints] = useState(0)
   const [solution, setSolution] = useState<string | null>(null)
@@ -56,8 +124,9 @@ export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(to
   const info = plInfo(lang)
   const runButton = useRef<HTMLButtonElement>(null)
   const change = (v: string) => {
-    setCode(v)
-    writeDraft(key, v === m.starter ? null : v)
+    const next = v === start ? null : v
+    setDraft(next)
+    writeDraft(key, next)
   }
 
   const run = async () => {
@@ -67,8 +136,11 @@ export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(to
       setState({ at: 'done', ...v })
       if (v.all || !isDone(items[item])) mark(item, v.all ? 'correct' : 'wrong')
       // Running the program they were given is a look, not a try.
-      if (v.all || code !== m.starter) answered('make', b.id, v.all, { pick: v.reply.compileError ? 'compile' : slipOf(b, lang, v.reply)?.id })
-      if (v.all) onPass?.(code)
+      if (v.all || code !== start) answered('make', b.id, v.all, { pick: v.reply.compileError ? 'compile' : slipOf(b, lang, v.reply)?.id })
+      if (v.all) {
+        savePassed(topic, b.id, lang, code)
+        onPass?.(code)
+      }
     } catch (e) {
       setState({ at: 'failed', message: (e as Error).message })
     }
@@ -91,6 +163,7 @@ export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(to
 
   const card = (
     <div className="plb-card">
+      {head}
       <dl className="plb-example">
         {b.tests[0].input && (
           <div>
@@ -107,6 +180,20 @@ export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(to
           </dd>
         </div>
       </dl>
+      {b.from && draft === null && (
+        <p className="plb-quiet">
+          {!own ? (
+            'You go on from our program. Pass the step before, and it will be your own.'
+          ) : (
+            <>
+              You go on from {ours ? 'our' : 'your own'} program.{' '}
+              <button type="button" className="plb-link" onClick={() => setOurs(!ours)}>
+                {ours ? 'Use my own instead' : 'Use ours instead'}
+              </button>
+            </>
+          )}
+        </p>
+      )}
       {/* Tab types a tab in here, so Esc is the way out for the keyboard; an Esc that closes the editor's own list stays there. */}
       <div className="plb-editor" onKeyDown={(e) => e.key === 'Escape' && !e.defaultPrevented && !e.currentTarget.querySelector('.suggest-widget.visible, .parameter-hints-widget.visible') && runButton.current?.focus()} style={{ blockSize: `${Math.min(420, Math.max(180, lines * 20 + 48))}px` }}>
         <Suspense fallback={<CodeText code={code} lang={lang} />}>
@@ -128,8 +215,8 @@ export function MakeTask({ b, m, lang, topic, solutions = () => loadSolutions(to
             Show a solution
           </Button>
         )}
-        {code !== m.starter && (
-          <Button size="sm" variant="ghost" onClick={() => change(m.starter)}>
+        {draft !== null && (
+          <Button size="sm" variant="ghost" onClick={() => change(start)}>
             Start again
           </Button>
         )}

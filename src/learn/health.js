@@ -44,8 +44,8 @@ function createHealthStore({ all }, owner = process.env.OWNER_USERNAME || "") {
        ),
        answers AS (
          SELECT lang, topic, page,
-                SUM(kind IN ('ask','lab','break','q')) AS asked,
-                SUM(kind IN ('ask','lab','break','q') AND first_ok = 0) AS wrong,
+                SUM(kind IN ('ask','lab','break','move','q')) AS asked,
+                SUM(kind IN ('ask','lab','break','move','q') AND first_ok = 0) AS wrong,
                 SUM(kind IN ('arrange','make')) AS tasks,
                 SUM(CASE WHEN kind IN ('arrange','make') THEN tries ELSE 0 END) AS tries
            FROM counted GROUP BY lang, topic, page
