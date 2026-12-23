@@ -587,11 +587,11 @@ export const heapPairs: Algorithm = {
   blurb: 'With sorted a and b, the pair sums form a grid that grows to the right and down. Start with (i, 0) for the first rows; each time the smallest sum (i, j) is popped, its right neighbour (i, j + 1) is the only new candidate. O(k log k).',
   legend: { new: 'new candidate', found: 'popped next' },
   inputs: [ARR('1 7 11', 6, 'a', 'Sorted a'), ARR('2 4 6', 6, 'b', 'Sorted b'), NUM('k', 'k', 4, 1, 12)],
-  random: () => ({
-    a: text(randomNums(rint(2, 4), 1, 20).sort((x, y) => x - y)),
-    b: text(randomNums(rint(2, 4), 1, 20).sort((x, y) => x - y)),
-    k: String(rint(3, 5)),
-  }),
+  random: () => {
+    const a = randomNums(rint(2, 4), 1, 20).sort((x, y) => x - y)
+    const b = randomNums(rint(2, 4), 1, 20).sort((x, y) => x - y)
+    return { a: text(a), b: text(b), k: String(Math.min(rint(3, 5), a.length * b.length)) }
+  },
   code: {
     pseudo: `
 function kSmallestPairs(a, b, k)
@@ -910,7 +910,7 @@ int min_rooms(struct M *m, int n) {
         const grew = H.size > best
         best = Math.max(best, H.size)
         H.clear().role(j, 'new')
-        t.step('new', `Meeting ${s}–${e} takes a room until ${e}. Rooms in use: ${H.size}${grew ? ' (a new most)' : ''}.`, { rooms: best })
+        t.step('new', `Meeting ${s}–${e} takes a room until ${e}. Rooms in use: ${H.size}${grew ? ' (the most so far)' : ''}.`, { rooms: best })
       })
       H.clear()
       M.ptr('now', null)
