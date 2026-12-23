@@ -57,7 +57,9 @@ export type Block =
   /** Shuffled lines to put in order, some with a blank to fill. */
   | { t: 'arrange'; id: string; title: string; goal: string; stdin?: string }
   /** A small program to write, judged on several inputs. */
-  | { t: 'make'; id: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; /** Reading input is not taught yet at this stop, so the task has none. */ noInput?: true; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
+  | { t: 'make'; id: string; /** The step before, in a project: the editor opens with the student's own program from there, else with `starter`. */ from?: string; title: string; task: string; /** `input: ''` for a program that reads nothing. */ tests: { input: string; output: string }[]; /** Spaces at the ends of lines count (star patterns). */ exact?: boolean; /** Reading input is not taught yet at this stop, so the task has none. */ noInput?: true; hints: [string, string, string]; /** Mistakes students make here, each with its own reply. */ slips?: Slip[] }
+  /** The end of a project: what can be counted in the student's own program (`make`, its last step), then questions a reader would ask, each with a piece of our program before and after. */
+  | { t: 'review'; id: string; title: string; make: string; points: { id: string; ask: string }[] }
   /** A way into another stop or a track's chapter, for readers of these languages; hidden until that topic is written. */
   | { t: 'door'; topic: string; langs?: PlLang[]; say: string }
   /** A closed fold with the longer story: derivations, details, history, sources. */

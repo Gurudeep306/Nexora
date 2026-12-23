@@ -14,10 +14,11 @@ import { BreakItBlock } from './BreakItBlock'
 import { ProjectBlock } from './ProjectBlock'
 import { ArrangeBlock } from './ArrangeBlock'
 import { MakeBlock } from './MakeBlock'
+import { ReviewBlock } from './ReviewBlock'
 import { Beat, FromPack, useTopicPack } from './packs'
 import './pl-ink.css'
 
-type PlBlock = Extract<Block, { t: 'syntax' | 'bridge' | 'breakit' | 'project' | 'arrange' | 'make' | 'deeper' | 'door' } | { t: 'lab'; id: string }>
+type PlBlock = Extract<Block, { t: 'syntax' | 'bridge' | 'breakit' | 'project' | 'arrange' | 'make' | 'review' | 'deeper' | 'door' } | { t: 'lab'; id: string }>
 
 /** The languages course's lesson blocks (docs/languages/PLAN.md §5). `render` draws the blocks inside a fold. */
 export default function PlBlockView({ b, render }: { b: PlBlock; render: (b: Block, i: number) => ReactNode }) {
@@ -34,6 +35,8 @@ export default function PlBlockView({ b, render }: { b: PlBlock; render: (b: Blo
       return <ArrangeBlock id={b.id} title={b.title} goal={b.goal} stdin={b.stdin} />
     case 'make':
       return <MakeBlock {...b} />
+    case 'review':
+      return <ReviewBlock b={b} />
     case 'door':
       return <Door b={b} />
     case 'deeper':

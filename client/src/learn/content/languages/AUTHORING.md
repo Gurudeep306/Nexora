@@ -124,6 +124,24 @@ pass, `code` allowed.
 of an animation's code is cut off. Keep a line of animation code to about 28 characters (two-space steps, short names)
 and the drawing under 300 px high at 330 px wide; `first-screen.cjs` below measures it.
 
+## A project: steps that go on from each other, and a review
+
+A long program is built in several makes (`pl-projects` is the example: six steps, two pages). From the second step on,
+the make says which one it follows: `from: 'total'`. Its editor then opens with the student's own program that passed
+that step, kept on the device for each language, or with `starter` for those who skipped it. Make the starter the
+finished step before (`done.total`, with `import done from '../solutions/go'`), so nothing is written twice.
+
+`review` ends a project: `{ t: 'review', id, title, make: 'limits', points: [{ id: 'names', ask: 'Does every name say what it holds?' }] }`.
+It first shows what can be counted in the student's own program of that last step (longest part, lines said twice, names
+of one letter: `learn/ownCode.ts`; facts, never a mark), then each point with a piece of code before and after:
+
+```ts
+reviews: { tracker: { names: { before: '…', after: '…' } } }
+```
+
+`after` stands once, word for word, in the solution of `make`. The checker puts `before` in its place and runs every
+test: the worse way must work just as well, or the point would be about a mistake and not about style.
+
 ## Words
 
 The first time a page uses a word from `words.ts` (loop, position, capacity), it is underlined, and a tap shows its meaning in

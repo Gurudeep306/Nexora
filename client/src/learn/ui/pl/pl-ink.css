@@ -168,6 +168,15 @@
 :root[data-ui='ink'] .plb-leave { visibility: hidden; }
 :root[data-ui='ink'] .plb-editor:focus-within + .plb-leave { visibility: visible; }
 
+/* Review: what can be counted in the student's program, then before and after */
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-facts { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin: 0; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-facts dt { margin: 0; color: var(--text-2); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-facts dd { margin: var(--s1) 0 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-facts code { padding: 0; border: 0; box-shadow: none; background: none; color: inherit; font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-code); }
+:root[data-ui='ink'] .plb-point { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-inline-size: 0; }
+:root[data-ui='ink'] .plb-point-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-point-ask { margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+
 /* ── Deeper and doors ── */
 :root[data-ui='ink'] .plb-deeper-t { display: flex; align-items: center; gap: var(--s2); inline-size: 100%; min-block-size: 44px; padding: var(--s2) var(--s4); border: 0; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-align: start; cursor: pointer; }
 :root[data-ui='ink'] .plb-deeper-t:hover { box-shadow: var(--ui-solid-hover); }

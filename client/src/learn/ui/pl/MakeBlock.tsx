@@ -13,6 +13,7 @@ import type { Block, Slip } from '../../types'
 import { CodeText } from './Code'
 import { Done } from './ArrangeBlock'
 import { Beat, FromPack } from './packs'
+import { savePassed, usePassed } from './passed'
 
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 
@@ -83,7 +84,12 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
   const { items } = useProgress()
   const item = qKey(`${topic}/${b.id}`)
   const key = draftKey(topic, b.id, lang)
-  const [code, setCode] = useState(() => readDraft(key) ?? m.starter)
+  // A project's next step goes on from the student's own program, once that has passed.
+  const own = usePassed(topic, b.from, lang)
+  const [ours, setOurs] = useState(false)
+  const start = (!ours && own) || m.starter
+  const [draft, setDraft] = useState(() => readDraft(key))
+  const code = draft ?? start
   const [state, setState] = useState<State>({ at: 'idle' })
   const [hints, setHints] = useState(0)
   const [solution, setSolution] = useState<string | null>(null)
@@ -91,8 +97,9 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
   const info = plInfo(lang)
   const runButton = useRef<HTMLButtonElement>(null)
   const change = (v: string) => {
-    setCode(v)
-    writeDraft(key, v === m.starter ? null : v)
+    const next = v === start ? null : v
+    setDraft(next)
+    writeDraft(key, next)
   }
 
   const run = async () => {
@@ -106,6 +113,7 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
       })
       setState({ at: 'done', reply, passed })
       const ok = !reply.compileError && passed.every(Boolean)
+      if (ok) savePassed(topic, b.id, lang, code)
       if (ok || !isDone(items[item])) mark(item, ok ? 'correct' : 'wrong')
     } catch (e) {
       const busy = e instanceof ApiError && (e.status === 429 || e.status === 503)
@@ -147,6 +155,20 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
             </dd>
           </div>
         </dl>
+        {b.from && draft === null && (
+          <p className="plb-quiet">
+            {!own ? (
+              'You go on from our program. Pass the step before, and it will be your own.'
+            ) : (
+              <>
+                You go on from {ours ? 'our' : 'your own'} program.{' '}
+                <button type="button" className="plb-link" onClick={() => setOurs(!ours)}>
+                  {ours ? 'Use my own instead' : 'Use ours instead'}
+                </button>
+              </>
+            )}
+          </p>
+        )}
         {/* Tab types a tab in here, so Esc is the way out for the keyboard; an Esc that closes the editor's own list stays there. */}
         <div className="plb-editor" onKeyDown={(e) => e.key === 'Escape' && !e.defaultPrevented && !e.currentTarget.querySelector('.suggest-widget.visible, .parameter-hints-widget.visible') && runButton.current?.focus()} style={{ blockSize: `${Math.min(420, Math.max(180, lines * 20 + 48))}px` }}>
           <Suspense fallback={<CodeText code={code} lang={lang} />}>
@@ -168,8 +190,8 @@ function MakeTask({ b, m, lang, topic }: { b: Make; m: PackMake; lang: PlLang; t
               Show a solution
             </Button>
           )}
-          {code !== m.starter && (
-            <Button size="sm" variant="ghost" onClick={() => change(m.starter)}>
+          {draft !== null && (
+            <Button size="sm" variant="ghost" onClick={() => change(start)}>
               Start again
             </Button>
           )}

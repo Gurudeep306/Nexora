@@ -114,11 +114,17 @@ export interface PackCommand {
 }
 
 export interface PackMake {
-  /** What the editor opens with: it runs, reads the input if that is not the point, and fails the tests. */
+  /**
+   * What the editor opens with: it runs, reads the input if that is not the point, and fails the tests. In a
+   * project's later steps, the finished step before (`done.total` from ../solutions), for those who skipped it.
+   */
   starter: string
   /** Shown once the tests pass: how this language's programmers write it, in at most 20 words. */
   idiom?: string
 }
+
+/** Point id → a piece of the project's finished program (`after`, word for word) and a worse way to write it that works just as well. */
+export type PackReview = Record<string, { before: string; after: string }>
 
 /**
  * This language has nothing to show here (no closures in C, no reference
@@ -149,6 +155,7 @@ export interface LangPack {
   arrange: Record<string, PackArrange | NotHere>
   makes: Record<string, PackMake | NotHere>
   projects?: Record<string, PackProject | NotHere>
+  reviews?: Record<string, PackReview | NotHere>
   /** Question id → what it says in this language, over the shared question. `code` is shown under the prompt. */
   questions?: Record<string, QuestionIn>
 }

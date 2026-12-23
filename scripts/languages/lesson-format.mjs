@@ -16,9 +16,9 @@ const ASK_OPTION_CHARS = 32
 const GIVEAWAY = /\b(missing|forgot\w*|never (ends|stops)|forever|too (few|many|early|late|far|short)|off by one|endless|infinite|skipp(ed|ing)|swapped)\b/i
 
 /** Things to look at or do: they break up the words. */
-const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'check', 'compare'])
+const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'review', 'check', 'compare'])
 /** Which part of a pack a block's id names. */
-const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', project: 'projects', arrange: 'arrange', make: 'makes' }
+const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', project: 'projects', arrange: 'arrange', make: 'makes', review: 'reviews' }
 const LANG_NAME = { python: 'Python', js: 'JavaScript' }
 
 /** Words a reader sees: a fenced block is code, a link is its text. */
@@ -174,6 +174,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       if (b.t === 'make') {
         if (b.hints?.length !== 3) err(where, `make "${b.id}" needs three hints`)
         if (!b.tests?.length) err(where, `make "${b.id}" has no tests`)
+        if (b.from && !named.has(`makes/${b.from}`)) err(where, `make "${b.id}" goes on from "${b.from}", which is no make before it`)
       }
       if (second && b.t === 'breakit') for (const k of ['title', 'say']) if (GIVEAWAY.test(b[k] ?? '')) err(where, `breakit "${b.id}": its ${k} gives the mistake away ("${b[k].match(GIVEAWAY)[0]}"). Say what it should print instead`)
       if (second && b.t === 'make') {
@@ -302,6 +303,35 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       if (isNotHere(it)) {
         if (!it.instead?.trim()) err(where, `${l} says it is not here, but not what to do instead`)
         continue
+      }
+
+      if (part === 'reviews') {
+        const make = named.get(`makes/${b.make}`)?.b
+        const done = solutions[l]?.[b.make]
+        if (!make || !done) {
+          err(where, `make "${b.make}" is not a make of this stop with a solution in ${l}`)
+          continue
+        }
+        for (const id of Object.keys(it)) if (!b.points.some((p) => p.id === id)) err(where, `${l} has a point "${id}" the page does not ask`)
+        for (const { id } of b.points) {
+          const point = it[id]
+          if (!point) {
+            err(where, `${l} has nothing for "${id}"`)
+            continue
+          }
+          const [before, after] = [point.before.trimEnd(), point.after.trimEnd()]
+          if (done.split(after).length !== 2) {
+            err(where, `${l} "${id}": \`after\` must stand once, word for word, in the solution of "${b.make}"`)
+            continue
+          }
+          make.tests.forEach((t, n) =>
+            later(l, `${where} "${id}" before`, async () => {
+              const r = await runProgram(l, done.replace(after, () => before), t.input)
+              const bad = r.refused || r.ended || r.status !== 0 || tidy(r.stdout, make.exact) !== tidy(t.output, make.exact)
+              return bad ? `test ${n + 1}: the way before must work too: ${faultOf(r, t.output, { tidy: false }) ?? 'wrong spaces'}` : null
+            }),
+          )
+        }
       }
 
       if (part === 'syntax') {

@@ -6,8 +6,8 @@ import type { Block, Page } from './types'
   so the number is never a guess that someone typed.
 */
 
-/** Minutes for one of each: watching and answering, tapping, predicting, repairing, reading a project, arranging, writing. */
-const EACH: Partial<Record<Block['t'], number>> = { viz: 1, syntax: 0.5, bridge: 1, lab: 0.75, breakit: 1, project: 1, arrange: 1.25, make: 4, compare: 1 }
+/** Minutes for one of each: watching and answering, tapping, predicting, repairing, reading a project, arranging, writing, looking over what you wrote. */
+const EACH: Partial<Record<Block['t'], number>> = { viz: 1, syntax: 0.5, bridge: 1, lab: 0.75, breakit: 1, project: 1, arrange: 1.25, make: 4, review: 1.5, compare: 1 }
 const PER_QUESTION = 0.4
 const WORDS_A_MINUTE = 200
 

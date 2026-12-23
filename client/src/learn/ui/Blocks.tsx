@@ -249,6 +249,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
     case 'project':
     case 'arrange':
     case 'make':
+    case 'review':
     case 'door':
     case 'deeper':
       return <PlBlock b={b} bank={bank} />
