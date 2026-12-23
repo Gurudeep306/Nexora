@@ -18,12 +18,12 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 What comes next, in this order:
 
 1. Parts 5, 6 and 8 again when their fixes are in, and the same for the checkpoints and the practice sets.
-2. `first-screen.cjs` once more on part 3 (PR 771) and part 7 (PR 774) after they are merged, because the player's layout changed in `f28ff06b`.
+2. `first-screen.cjs` once more on part 7 (PR 774) after it is merged, because the player's layout changed in `f28ff06b`. Part 3 passed again after its merge (launch branch `647fe331`, 30 pages, both sizes, seven languages).
 3. The language tracks are reviewed separately, once they are written.
 
 ## Where it stands (2026-12-23)
 
-**Fifteen stops have twelve yeses: Loops, the six of Start and Values, conditions, if and patterns** once PR 787 is in the launch branch, **and memory, records, debugging, errors and files** once PR 774 is. All twenty-nine stops of the shared path have been read. The shared faults
+**Nineteen stops have twelve yeses: Loops, the six of Start and Values, conditions, if and patterns** once PR 787 is in the launch branch, **functions, scope, passing and recursion** once PR 791 is, **and memory, records, debugging, errors and files** once PR 774 is. All twenty-nine stops of the shared path have been read. The shared faults
 E1 to E10 and E12 ([01.md](01.md)) are fixed in the format, so line 11 is now each stop's own: some pictures still have words that are too small, and `first-screen.cjs`
 measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9.
 
@@ -39,11 +39,11 @@ measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9
 | `pl-conditions` (fourth look) | 1 to 12 | | |
 | `pl-if` (fourth look) | 1 to 12 | | |
 | `pl-patterns` (fourth look) | 1 to 12 | | |
-| `pl-functions` | 1, 3 to 5, 8, 9, 12 | 2, 6, 7, 10, 11 | |
-| `pl-scope` | 1, 4, 5, 7 to 9, 12 | 2, 3, 6, 10, 11 | |
-| `pl-passing` | 1 to 5, 8, 9, 12 | 6, 7, 10, 11 | |
-| `pl-recursion` | 1, 3, 5, 7 to 9, 12 | 2, 4, 6, 10, 11 | |
-| `pl-closures` | 1, 3, 5, 7 to 9, 12 | 2, 4, 6, 10, 11 | |
+| `pl-functions` (second look) | 1 to 12 | | |
+| `pl-scope` (second look) | 1 to 12 | | |
+| `pl-passing` (second look) | 1 to 12 | | |
+| `pl-recursion` (second look) | 1 to 12 | | |
+| `pl-closures` (second look) | 1 to 9, 11, 12 | 10 | |
 | `pl-arrays` | 1, 4 to 9, 12 | 2, 3, 10, 11 | |
 | `pl-grids` | 1, 2, 5 to 9, 12 | 3, 4, 10, 11 | |
 | `pl-strings` | 1, 3 to 9, 12 | 2, 10, 11 | |
