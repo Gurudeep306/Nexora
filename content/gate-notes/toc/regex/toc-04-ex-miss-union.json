@@ -1,0 +1,5 @@
+{
+  "title": "A gap in both parts",
+  "kind": "miss",
+  "expr": "a*b*+b*a*"
+}

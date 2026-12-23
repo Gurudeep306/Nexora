@@ -1,0 +1,24 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "Name the shape of each variable",
+  "hint": "X is nested. Y is free. They stand side by side, so their lengths have nothing to do with each other.",
+  "rules": [
+    "S → XY",
+    "X → aXb | ab",
+    "Y → cY | c"
+  ],
+  "means": {
+    "S → XY": "Side by side: a string from X, then a string from Y.",
+    "X → aXb": "X stays between the new symbols: a nested pair.",
+    "X → ab": "X ends with its last pair.",
+    "Y → cY": "Y stays at one end: a free run of c’s.",
+    "Y → c": "Y ends with one c, so there is at least one."
+  },
+  "tries": [
+    "aabbccc",
+    "abc",
+    "aabbc",
+    "abb"
+  ]
+}

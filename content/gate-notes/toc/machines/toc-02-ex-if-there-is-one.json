@@ -1,0 +1,166 @@
+{
+ "title": "The 3rd symbol, if any, is a",
+ "hint": "Only one state rejects.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "tries": [
+  "ab",
+  "aba",
+  "abb"
+ ],
+ "machine": {
+  "alphabet": [
+   "a",
+   "b"
+  ],
+  "start": "0",
+  "accept": [
+   "0",
+   "1",
+   "2",
+   "ok"
+  ],
+  "states": [
+   {
+    "id": "0",
+    "at": [
+     0,
+     0
+    ],
+    "means": "nothing read"
+   },
+   {
+    "id": "1",
+    "at": [
+     1.3,
+     0
+    ],
+    "means": "one symbol"
+   },
+   {
+    "id": "2",
+    "at": [
+     2.6,
+     0
+    ],
+    "means": "two symbols"
+   },
+   {
+    "id": "ok",
+    "label": "✓",
+    "at": [
+     3.9,
+     0
+    ],
+    "means": "the 3rd is a, final"
+   },
+   {
+    "id": "x",
+    "label": "✕",
+    "at": [
+     3.25,
+     1.3
+    ],
+    "means": "the 3rd is b, final",
+    "dead": true
+   }
+  ],
+  "delta": {
+   "0": {
+    "a": "1",
+    "b": "1"
+   },
+   "1": {
+    "a": "2",
+    "b": "2"
+   },
+   "2": {
+    "a": "ok",
+    "b": "x"
+   },
+   "ok": {
+    "a": "ok",
+    "b": "ok"
+   },
+   "x": {
+    "a": "x",
+    "b": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": "Count to the spot",
+   "text": "The first two symbols are free.",
+   "states": [
+    "0",
+    "1",
+    "2"
+   ],
+   "arcs": [
+    [
+     "0",
+     "a"
+    ],
+    [
+     "0",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "1",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Decide once",
+   "text": "The 3rd symbol settles it. The arrows are those of “the 3rd symbol is a”.",
+   "states": [
+    "ok",
+    "x"
+   ],
+   "arcs": [
+    [
+     "2",
+     "a"
+    ],
+    [
+     "2",
+     "b"
+    ],
+    [
+     "ok",
+     "a"
+    ],
+    [
+     "ok",
+     "b"
+    ],
+    [
+     "x",
+     "a"
+    ],
+    [
+     "x",
+     "b"
+    ]
+   ]
+  },
+  {
+   "title": "Short strings are fine",
+   "text": "Strings of length 0, 1 and 2 have no 3rd symbol, so nothing is broken. They accept, and still count as 3 states.",
+   "accept": [
+    "0",
+    "1",
+    "2",
+    "ok"
+   ]
+  }
+ ]
+}

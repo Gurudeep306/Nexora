@@ -1,0 +1,13 @@
+{
+  "kind": "grammar",
+  "view": "fill",
+  "title": "Fill the table for aabb",
+  "rules": [
+    "S → AB | SS",
+    "A → a",
+    "B → SB | b"
+  ],
+  "word": "aabb",
+  "ask": "Choose a cell, then every variable that can make the piece under it. Start with the bottom row.",
+  "clue": "Try every cut: the left part from one cell, the right part from another."
+}

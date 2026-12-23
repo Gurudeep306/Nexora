@@ -1,0 +1,86 @@
+{
+ "kind": "pushdown",
+ "title": "More is allowed",
+ "show": "machine",
+ "tabs": [
+  "run"
+ ],
+ "view": "stack",
+ "picks": [
+  {
+   "says": "aⁿbᵐ with m ≥ n ≥ 1",
+   "tries": [
+    "abb",
+    "aabb",
+    "aab"
+   ],
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "states": [
+     {
+      "id": "p"
+     },
+     {
+      "id": "q"
+     },
+     {
+      "id": "f"
+     }
+    ],
+    "start": "p",
+    "bottom": "Z",
+    "accept": [
+     "f"
+    ],
+    "by": "final",
+    "moves": [
+     [
+      "p",
+      "a",
+      "Z",
+      "p",
+      "XZ"
+     ],
+     [
+      "p",
+      "a",
+      "X",
+      "p",
+      "XX"
+     ],
+     [
+      "p",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "b",
+      "X",
+      "q",
+      ""
+     ],
+     [
+      "q",
+      "",
+      "Z",
+      "f",
+      "Z"
+     ],
+     [
+      "f",
+      "b",
+      "Z",
+      "f",
+      "Z"
+     ]
+    ]
+   }
+  }
+ ]
+}

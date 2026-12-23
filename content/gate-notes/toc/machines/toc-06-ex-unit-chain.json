@@ -1,0 +1,19 @@
+{
+  "kind": "grammar",
+  "view": "simplify",
+  "title": "A and B call each other",
+  "hint": "The circle A → B → A does no harm once you copy the right sides.",
+  "grammars": [
+    {
+      "name": "Circle",
+      "rules": [
+        "S → A | ab",
+        "A → B | a",
+        "B → A | bb"
+      ]
+    }
+  ],
+  "stages": [
+    "unit"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "kind": "turing",
+  "show": "rings",
+  "title": "The whole map: every class with its favourite languages",
+  "hint": "Each language sits in the smallest class that holds it.",
+  "drops": [
+    {
+      "title": "Regular: finite memory",
+      "text": "Fixed patterns and counts modulo something. A DFA is enough.",
+      "items": [
+        { "label": "a*b*", "ring": "REG" },
+        { "label": "a’s mod 3", "ring": "REG" }
+      ]
+    },
+    {
+      "title": "Deterministic context-free: a stack, no guess",
+      "text": "One count is matched against one other, or a marker shows the middle.",
+      "items": [
+        { "label": "aⁿbⁿ", "ring": "DCFL" },
+        { "label": "wcwᴿ", "ring": "DCFL" }
+      ]
+    },
+    {
+      "title": "Context-free: a stack and a guess",
+      "text": "The machine must guess the middle, or guess which of two rules holds.",
+      "items": [
+        { "label": "wwᴿ", "ring": "CFL" },
+        { "label": "aⁱbʲcᵏ, i=j or j=k", "ring": "CFL" }
+      ]
+    },
+    {
+      "title": "Context-sensitive: the input cells are enough",
+      "text": "A linear bounded automaton may rewrite the input but gets no extra cells.",
+      "items": [
+        { "label": "aⁿbⁿcⁿ", "ring": "CSL" },
+        { "label": "ww", "ring": "CSL" },
+        { "label": "aᵖ, p prime", "ring": "CSL" }
+      ]
+    },
+    {
+      "title": "Recursive: always answers",
+      "text": "Every context-sensitive language is recursive. This one needs exponential space, so it is not context-sensitive.",
+      "items": [
+        { "label": "regex with ², all of Σ*?", "ring": "REC" }
+      ]
+    },
+    {
+      "title": "RE: answers only when it is yes",
+      "text": "Run M on w and wait.",
+      "items": [
+        { "label": "M halts on w", "ring": "RE" }
+      ]
+    },
+    {
+      "title": "Not even RE",
+      "text": "The complement of the halting problem. If it were RE too, halting would be decidable.",
+      "items": [
+        { "label": "M never halts on w", "ring": "ALL" }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "label": "strings with an even number of 0s",
+      "ring": "REG",
+      "why": "Two states: even and odd."
+    },
+    {
+      "label": "aⁿbⁿcⁿ",
+      "ring": "CSL",
+      "why": "Three counts must agree, and a stack can compare only two. Crossing off needs no extra cells."
+    },
+    {
+      "label": "aⁿb²ⁿ",
+      "ring": "DCFL",
+      "why": "Push two for every a, pop one for every b. No guess is needed."
+    },
+    {
+      "label": "wwᴿ over {a, b}",
+      "ring": "CFL",
+      "why": "The middle is not marked, so the stack machine has to guess it."
+    },
+    {
+      "label": "aⁿbᵐcⁿdᵐ",
+      "ring": "CSL",
+      "why": "The two matches cross. One stack can follow only nested matches."
+    },
+    {
+      "label": "⟨M, w⟩ where M accepts w",
+      "ring": "RE",
+      "why": "Run M on w: a yes is seen after finitely many moves, a no may never come."
+    },
+    {
+      "label": "⟨M, w⟩ where M does not accept w",
+      "ring": "ALL",
+      "why": "If this were RE as well, the acceptance problem would be recursive. It is not."
+    }
+  ]
+}

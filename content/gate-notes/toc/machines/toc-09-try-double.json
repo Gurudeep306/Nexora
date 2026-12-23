@@ -1,0 +1,24 @@
+{
+  "kind": "turing",
+  "show": "make",
+  "title": "Build it: double a binary number",
+  "ask": "Fill the table so that the machine doubles the binary number on the tape and halts.",
+  "clue": "What does doubling do to the digits? In base 10, multiplying by 10 adds one 0 at the end.",
+  "upTo": 6,
+  "machine": {
+    "input": ["0", "1"],
+    "symbols": ["0", "1", "⊔"],
+    "states": [
+      { "id": "go", "means": "walk to the end of the number" }
+    ],
+    "start": "go",
+    "accept": ["halt"],
+    "rules": {
+      "go": {
+        "0": ["go", "=", "R"],
+        "1": ["go", "=", "R"],
+        "⊔": ["halt", "0", "S"]
+      }
+    }
+  }
+}

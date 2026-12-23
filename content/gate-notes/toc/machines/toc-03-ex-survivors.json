@@ -1,0 +1,51 @@
+{
+ "kind": "sets",
+ "title": "The set that empties",
+ "hint": "One a after a b ends every run.",
+ "tries": [
+  "aabb",
+  "aaba",
+  "bbbb",
+  "baaa"
+ ],
+ "machines": [
+  {
+   "name": "a*b*",
+   "machine": {
+    "alphabet": [
+     "a",
+     "b"
+    ],
+    "start": "p",
+    "accept": [
+     "q"
+    ],
+    "states": [
+     {
+      "id": "p",
+      "at": [
+       0.0,
+       0
+      ]
+     },
+     {
+      "id": "q",
+      "at": [
+       1.6,
+       0
+      ]
+     }
+    ],
+    "delta": {
+     "p": {
+      "a": "p",
+      "ε": "q"
+     },
+     "q": {
+      "b": "q"
+     }
+    }
+   }
+  }
+ ]
+}

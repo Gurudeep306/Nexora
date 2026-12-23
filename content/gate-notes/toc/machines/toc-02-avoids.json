@@ -1,0 +1,23 @@
+{
+ "title": "Never contains",
+ "hint": "The “contains” machine with accept and reject swapped.",
+ "tabs": [
+  "build",
+  "run"
+ ],
+ "vary": true,
+ "tries": [
+  "110110",
+  "01110",
+  "11",
+  ""
+ ],
+ "family": {
+  "kind": "avoids",
+  "w": "111",
+  "alphabet": [
+   "0",
+   "1"
+  ]
+ }
+}

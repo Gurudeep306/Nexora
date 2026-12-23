@@ -1,0 +1,14 @@
+{
+  "kind": "grammar",
+  "view": "derive",
+  "title": "a’s come in pairs, b’s alone",
+  "hint": "Try any string with an even number of a’s.",
+  "rules": [
+    "S → aSa | bS | Sb | ε"
+  ],
+  "tries": [
+    "babba",
+    "abab",
+    "bab"
+  ]
+}

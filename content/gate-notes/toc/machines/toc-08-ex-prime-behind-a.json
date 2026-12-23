@@ -1,0 +1,8 @@
+{
+ "kind": "matching",
+ "figure": "lengths",
+ "title": "What is left when the a is pinned",
+ "hint": "Now the string is only its number of b’s, and no step works for primes.",
+ "set": "primes",
+ "step": 2
+}

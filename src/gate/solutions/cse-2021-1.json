@@ -606,6 +606,7 @@
           "reason": "Union of two CFLs is CFL."
         }
       ],
+      "shortcut": "Put $L_1 = \\Sigma^*$, which is regular. A becomes $L_2$, D becomes $\\Sigma^*$, but C becomes $\\overline{L_2}$, a bare complement. That is not always context-free: C.\n\n- **Works when:** you look for the option that can fail.\n- **Fails when:** you use it to prove “always”. For two CFLs, $\\Sigma^* \\cap L_2 = L_2$ looks harmless, and intersection still fails.",
       "pitfalls": [
         "Confusing $L_1-L_2$ with $L_2-L_1=L_2\\cap\\overline{L_1}$, which IS context-free."
       ],
@@ -1274,7 +1275,8 @@
       "pitfalls": [
         "Assuming the complement trick works for PDAs — CFLs are not closed under complement."
       ],
-      "verification": "Standard results (Sipser Thm 4.4, 4.8, 5.13)."
+      "verification": "Standard results (Sipser Thm 4.4, 4.8, 5.13).",
+      "shortcut": "The word DFA settles A and B: recursive. For a PDA remember “**empty yes, everything no**”: C is recursive, D is not. So D.\n\n- **Works when:** the PDA is an ordinary one.\n- **Fails when:** it is a deterministic PDA. Its class is closed under complement, so “everything” becomes “empty”, and D would be recursive as well."
     },
     "cse-2021-1-cs-13": {
       "approach": "Without checkpoints the log is the only record, and a restarted recovery reads it from the beginning again. Undo and redo only write fixed old or new values, so repeating them does no harm.",
@@ -3000,6 +3002,7 @@
           "reason": "Every transition matches the suffix-tracking DFA."
         }
       ],
+      "shortcut": "The options differ only in the arrows out of the accepting state, so go one symbol past `011`. `0111` must be rejected: A and B accept it. C goes back to the third state, so it accepts `01111`. D is left.\n\n- **Works when:** the figures share their first part. Test only the arrows that differ.\n- **Fails when:** you try only `0110`. A, C and D all handle it correctly, so it removes just B.",
       "pitfalls": [
         "Confusing \"ends with 011\" with \"contains 011\" (option B)."
       ],
@@ -3062,7 +3065,8 @@
       "pitfalls": [
         "Applying Rice's theorem to a property about running time, not the recognised language."
       ],
-      "verification": "Same argument as the classic \"M halts within k steps on some input\" being decidable."
+      "verification": "Same argument as the classic \"M halts within k steps on some input\" being decidable.",
+      "shortcut": "In 2022 steps M sees at most 2022 symbols. So finitely many short inputs stand for all, whether the question says “some” or “all”. Both are decidable: A.\n\n- **Works when:** the number limits the steps.\n- **Fails when:** the number is a length. “M accepts some input longer than 2021” has no limit on the steps: undecidable."
     },
     "cse-2021-1-cs-40": {
       "approach": "Fill the rod-cutting DP $R_n = \\max_{1\\le i\\le n}(p_i + R_{n-i})$ up to 7, then list every cut that reaches the maximum.",
@@ -3758,6 +3762,7 @@
         "number": 50,
         "matchesKey": true
       },
+      "shortcut": "The machine needs $m < n$ with $n + m = 100$. So $m$ stays below half: 0, 1, …, 49. That is **50** strings.\n\n- **Works when:** one length gives one string for each $m$.\n- **Fails when:** equality is allowed too. For $m \\le n$ the string $a^{50}b^{50}$ joins, and the answer is 51.",
       "pitfalls": [
         "Allowing $m = n$ (then the top is #, not A) and getting 51."
       ],

@@ -1,0 +1,64 @@
+{
+  "kind": "decide",
+  "title": "Fill it in from memory",
+  "ask": "G is a context-free grammar, R a regular expression, M any Turing machine. Is there an algorithm that always answers?",
+  "make": "fill",
+  "cols": [
+    "Decidable?"
+  ],
+  "options": [
+    "yes",
+    "no"
+  ],
+  "rows": [
+    {
+      "q": "Is w in L(G)?",
+      "cells": [
+        0
+      ],
+      "say": "Put G in Chomsky normal form and run CYK."
+    },
+    {
+      "q": "Is L(G) finite?",
+      "cells": [
+        0
+      ],
+      "say": "Look for a cycle among the useful variables that adds letters."
+    },
+    {
+      "q": "Is L(G₁) = L(G₂)?",
+      "cells": [
+        1
+      ],
+      "say": "If G₂ produces every string, this asks whether G₁ does too. That is undecidable."
+    },
+    {
+      "q": "Is L(R₁) = L(R₂)?",
+      "cells": [
+        0
+      ],
+      "say": "Turn both into DFAs, build the difference and test emptiness."
+    },
+    {
+      "q": "Is L(G) ⊆ L(R)?",
+      "cells": [
+        0
+      ],
+      "say": "L(G) and the complement of L(R) meet in a CFL, and emptiness of a CFL is decidable."
+    },
+    {
+      "q": "Is L(R) ⊆ L(G)?",
+      "cells": [
+        1
+      ],
+      "say": "R may be all strings. Then this asks whether G produces every string."
+    },
+    {
+      "q": "Is L(M) = ∅?",
+      "cells": [
+        1
+      ],
+      "say": "Emptiness is a property of the language, so Rice’s theorem applies."
+    }
+  ]
+}

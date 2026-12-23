@@ -1,0 +1,11 @@
+{
+  "kind": "decide",
+  "title": "The smallest list of two strings",
+  "hint": "2⁴·3⁴ = 1296, already over 1000.",
+  "scene": "code",
+  "exps": [
+    4,
+    4,
+    0
+  ]
+}

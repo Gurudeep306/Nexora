@@ -1,0 +1,7 @@
+{
+  "kind": "grammar",
+  "view": "splits",
+  "title": "How many parse trees?",
+  "hint": "A string with n plus signs is counted from the shorter strings on each side of the top one.",
+  "n": 3
+}

@@ -505,7 +505,7 @@
       "steps": [
         {
           "title": "Not regular",
-          "body": "The gaps between primes get larger and larger, without a repeating pattern. With only one symbol a finite automaton can accept only patterns that repeat."
+          "body": "Between primes there are gaps as long as we like, so the lengths never settle into a repeating pattern. With only one symbol a finite automaton can accept only patterns that repeat."
         },
         {
           "title": "Not context-free",
@@ -549,6 +549,7 @@
           "reason": "Not CFL (hence not regular) yet decidable."
         }
       ],
+      "shortcut": "One letter: context-free and regular mean the same. So “one but not the other” in B and C is impossible. A program can test for primes, so A is false too: D.\n\n- **Works when:** the language itself is asked, over one letter.\n- **Fails when:** a star is added. $\\{a^p\\}^*$ has every length except 1 and is regular, so D would be wrong.",
       "verification": "Standard textbook example of a non-CFL unary language."
     },
     "cse-2008-cs-10": {
@@ -604,7 +605,8 @@
       "pitfalls": [
         "Confusing III with DPDA equivalence (decidable, Sénizergues) — the question says general push-down automata."
       ],
-      "verification": "Standard decidability table for regular/CFL problems."
+      "verification": "Standard decidability table for regular/CFL problems.",
+      "shortcut": "IV can be read off the rules: one variable on every left side. Decidable, so A and C fall. Then compare I with II: two regular languages are easy, regularity of a CFL is not. B.\n\n- **Works when:** the question is about the **grammar**, as it is written.\n- **Fails when:** it is about the language. “Is the language of a given grammar context-free?” is undecidable for unrestricted grammars."
     },
     "cse-2008-cs-11": {
       "approach": "A handle is a right-sentential-form substring matching a production's RHS whose reduction is the next step of the reverse rightmost derivation — both the production and its position.",
@@ -768,6 +770,7 @@
           "reason": "RE and co-RE together give recursive."
         }
       ],
+      "shortcut": "Two yes-machines, one for each side, make one decider. That gives recursive and nothing smaller, because every recursive language has both sides RE. So D.\n\n- **Works when:** RE is all you know about both sides.\n- **Fails when:** one side is only “not RE” or unknown. L can then be RE without being recursive.",
       "verification": "Theorem: $\\text{R}=\\text{RE}\\cap\\text{co-RE}$."
     },
     "cse-2008-cs-14": {
@@ -3241,6 +3244,7 @@
           "reason": "False — the halting language is a non-recursive subset of the r.e. set $\\Sigma^*$."
         }
       ],
+      "shortcut": "“Every subset” is the warning sign. $\\Sigma^*$ is RE and has all languages as subsets, so D is false. No need to check the other three.\n\n- **Works when:** the question asks for **one** false statement.\n- **Fails when:** the word is “finite” subset, which is always recursive, or when a PDA stands in B. A nondeterministic PDA cannot always be made deterministic.",
       "pitfalls": [
         "Confusing \"subset of a language\" with \"subclass of languages\"; subsets of even regular sets can be undecidable."
       ],
@@ -3351,7 +3355,8 @@
           ]
         ],
         "reveal": 0
-      }
+      },
+      "shortcut": "Test one move. From the start pair (1, 1), $b$ leads to (2, 2), and this is the only accepting pair. So row P must have the state marked F, which is R, under $b$. Only A has it. Its row S is misprinted in the paper.\n\n- **Works when:** only one pair accepts, as in an intersection.\n- **Fails when:** the rings are for the union. Then (2, 1) and (1, 2) accept too, and this one move does not decide."
     },
     "cse-2008-cs-50": {
       "approach": "Judge each statement against standard grammar transformations; only II fails, because a language containing $\\epsilon$ needs at least one $\\epsilon$-production.",
@@ -3407,7 +3412,8 @@
       "pitfalls": [
         "Forgetting the $\\epsilon\\in L$ exception in II."
       ],
-      "verification": "Counterexample for II: $S\\to\\epsilon\\mid a$ generates $\\{\\epsilon,a\\}$, impossible without an $\\epsilon$-rule."
+      "verification": "Counterexample for II: $S\\to\\epsilon\\mid a$ generates $\\{\\epsilon,a\\}$, impossible without an $\\epsilon$-rule.",
+      "shortcut": "Test II with ε. If ε is in the language, some ε-rule must stay, so “all” is false. A, B and D contain II. Mark C without reading the rest.\n\n- **Works when:** the statement says *any* grammar and *all* ε-rules.\n- **Fails when:** it says “for the language without ε”. Then II is true, and all four hold."
     },
     "cse-2008-cs-51": {
       "approach": "Map each compiler/language property to the abstract language that models it: copy languages model declare-before-use, crossed counts model parameter matching, nested pairs model expressions, mirror strings model palindromes.",
@@ -3467,6 +3473,7 @@
           "reason": "Swaps both E/F and G/H."
         }
       ],
+      "shortcut": "Start with the easiest pairs. Palindromes grow from both ends: H is S. Only Q has a pair of brackets, $dXf$: G is Q. That leaves A and C. The same name twice, with text between, is $wcw$: E is R. So C.\n\n- **Works when:** the options are full matchings, so two sure pairs already kill most of them.\n- **Fails when:** you must judge a pair alone. The rules in S make only palindromes of **even** length.",
       "pitfalls": [
         "Mixing up R (copy, declare/use) with P (count matching)."
       ],
@@ -3522,6 +3529,7 @@
           "reason": "P uses $01^*1$ and $00$ — expression 1, not 3."
         }
       ],
+      "shortcut": "Look at how the machine enters its accepting states. P loops on 1 at C: only expression 1 ends in $01^*$. Q comes home on 0: expression 2. R comes home on 1: expression 3. S loops on 0 at C: expression 4.\n\n- **Works when:** the four expressions have four different endings.\n- **Fails when:** two of them end alike. $\\varepsilon+0(10^*1+00)^*1$ also ends in 1 like expression 3, and then only the round trips at B can decide.",
       "pitfalls": [
         "Missing that the loop $B\\to A\\to B$ reads $00$ in P/Q but $10$ in R/S.",
         "Ignoring whether C is final (decides between 3 and 4)."
@@ -3586,6 +3594,7 @@
           "reason": "Misses I, which is $a^*(bb)^*$."
         }
       ],
+      "shortcut": "Underline what is linked. I: $n$ and $m$ are separate. II and III: a condition joins $n$ and $m$. IV: nothing is counted. So **A**, I and IV.\n\n- **Works when:** the condition compares the counts themselves, by $=$, $\\ne$ or $<$.\n- **Fails when:** it links only remainders. $a^nb^m$ with $n \\equiv m \\pmod 2$ is regular, although $n$ and $m$ stand in one condition.",
       "pitfalls": [
         "Assuming \"$n\\ne m$\" is easy because it is a negation — non-regularity follows by closure."
       ],
