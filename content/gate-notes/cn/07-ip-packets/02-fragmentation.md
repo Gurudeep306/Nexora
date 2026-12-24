@@ -34,7 +34,9 @@ The header is not cut. Every piece needs one of its own, so the room for data is
 :::theorem{#rule-count name="The number of fragments"}
 With $D$ bytes of data, header $H$, MTU $M$ and $s = 8\left\lfloor \frac{M-H}{8} \right\rfloor$:
 
-$$n = 1 + \left\lceil \frac{D-(M-H)}{s} \right\rceil \quad\text{for } D > M-H$$
+$$n = 1 + \left\lceil \frac{D-(M-H)}{s} \right\rceil$$
+
+This holds for $D > M-H$; otherwise nothing is cut.
 
 Exams use $\lceil D/s \rceil$. It is the same unless the last piece can use the bytes that $s$ gave away.
 :::
@@ -353,9 +355,9 @@ GATE IT 2004, Q87 says “payload, excluding overhead”. So 1,200 and 400 are d
 :::
 
 :::theorem{#rule-cost name="Bytes on the link, and useful rate"}
-A segment of $S$ bytes in $n$ pieces puts $S + nH$ bytes on the link.
+A segment of $S$ bytes in $n$ pieces puts $S + nH$ bytes on the link. With $A$ bytes of application data in it and the rate $R$ of the slowest link:
 
-$$\text{useful rate} = \frac{\text{application data}}{S + nH} \times R_{\text{slowest link}}$$
+$$\text{useful rate} = \frac{A}{S + nH}\, R$$
 :::
 
 ::::example{#ex-cost level="medium" title="200 bytes of data" depth="quick"}
@@ -533,7 +535,7 @@ ICMP: fragmentation needed, next MTU 1,400.
 :::practice{id="nx-cn-07-02-q09" view="row" title="What the program receives" depth="quick"}
 :::
 
-:::proof{#why-eight of="offsets count in 8 bytes" depth="deep"}
+:::proof{#why-eight of="the step of 8 bytes in the offset" depth="deep"}
 Total length has 16 bits: a packet can have 65,535 bytes. A byte position in it needs 16 bits as well. But 3 bits of that half-word are
 used by the flags, so only 13 are left for the offset.
 

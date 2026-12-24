@@ -206,7 +206,7 @@ About 40 in use and 40 waiting to run out, at worst.
 :::practice{id="nx-cn-07-04-q05" view="row" title="A renewal on the wire" depth="quick"}
 :::
 
-:::proof{#why-half of="why the client asks so early" depth="deep"}
+:::proof{#why-half of="the early renewal" depth="deep"}
 If the client asked only at the end, one lost message or a server that restarts would cost the address and every open connection. Asking at one half
 leaves half of the lease for repeated tries.
 

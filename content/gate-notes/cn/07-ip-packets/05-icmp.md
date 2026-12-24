@@ -229,7 +229,7 @@ Refused: “next MTU 1,300”.
 :::pyq{id="it-2006-cs-69" view="row" title="A UDP port and a TCP port, both closed" tests="ex-trouble-tcp" depth="quick"}
 :::
 
-:::proof{#why-no-errors of="why some lost packets are never reported" depth="deep"}
+:::proof{#why-no-errors of="the limits of error reports" depth="deep"}
 An ICMP error about an ICMP error could itself be lost and be reported, without end. So no error message is sent about an ICMP error. (About a
 lost ping one is sent: a ping is a question.)
 
