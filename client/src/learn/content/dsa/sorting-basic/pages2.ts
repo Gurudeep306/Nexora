@@ -1,16 +1,41 @@
 import type { Page } from '../../../types'
 
-/* Elementary sorts, lessons 5–6 (stability, comparators), the cheatsheet and the chapter test. */
+/* Elementary sorts (stability, comparators), the cheatsheet and the chapter test. */
 
 export const stability: Page = {
   id: 'stability',
   title: 'Stability and sorting by two keys',
   summary: 'A stable sort keeps equal items in the order they came in. That lets you sort by several keys: the least important first, the most important last.',
-  minutes: 9,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `An exam portal lists students by roll number. Now sort them by marks. Should two students with 80 marks stay in roll-number order? A **stable** sort keeps equal items in their original order. Below, cards are sorted by number; the letter remembers which came first.`,
+    },
+    {
+      t: 'why',
+      problem: 'A list of students is in alphabetical order. You now sort it by marks. Asha and Ravi both have 80. Who comes first?',
+      first: 'Any sort will do. Both have 80, so either order is a correct result.',
+      hurts: 'But the alphabetical order inside "80" can be destroyed, and the list looks **shuffled**. Print it twice with different programs and you get two different lists.',
+      idea: 'Ask more of the sort: **equal items must keep the order they came in**. Then the older order survives inside each group, and sorts can be combined.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Key', md: 'The field you sort by, here the marks.' },
+        { term: 'Tie', md: 'Two items with equal keys.' },
+        { term: 'Stable', md: 'Ties keep their original order. This says nothing about speed.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Sort by marks, highest first: Asha 80, Bala 95, Ravi 80',
+      items: [
+        { title: 'Before', md: 'Alphabetical: Asha, Bala, Ravi.' },
+        { title: 'Bala', md: '95 is the highest, so Bala comes first.' },
+        { title: 'Asha and Ravi', md: 'A tie. Asha came before Ravi, so a stable sort **must** keep Asha first.' },
+        { title: 'Result', md: 'Bala, Asha, Ravi. Sorted by marks, and still alphabetical inside each mark.' },
+      ],
     },
     {
       t: 'viz',
@@ -70,6 +95,14 @@ int cmp(const void *p, const void *q) {
       title: 'When stability is asked about',
       md: 'Sorting records already ordered by time, by name, or by id, and asking for "ties in the original order". Name the stable call in your language, or add the original index as the last key.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Spreadsheets', md: 'Sort by name, then by city. Inside each city the names are still in order.' },
+        { place: 'Mail', md: 'Sorting by sender keeps each sender\'s mails in time order.' },
+        { place: 'Radix sort', md: 'The next chapter sorts numbers digit by digit, and it works only because each pass is stable.' },
+      ],
+    },
     { t: 'check', ids: ['sb-q-stable-def', 'sb-q-stable-which', 'sb-q-stable-why', 'sb-q-two-keys-order', 'sb-q-stable-result', 'sb-q-stable-lang'] },
   ],
 }
@@ -78,11 +111,36 @@ export const comparators: Page = {
   id: 'comparators',
   title: 'Custom comparators',
   summary: 'A sort only asks “should x come before y?”. A comparator answers it, so one sort can order by length, by several fields, or by a rule like the largest-number join.',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `A dictionary app wants short words first, and words of equal length in dictionary order. You do not need a new sort for that. Every sort asks one question again and again: should x come before y? A **comparator** is a function that answers it.`,
+    },
+    {
+      t: 'why',
+      problem: 'A shop must list items by price, then by rating, sometimes by delivery time.',
+      first: 'Write a new sorting program for each order.',
+      hurts: 'Three programs, each with its own bugs, and the steps inside are **the same** except for a single line.',
+      idea: 'That line is the question "**does x come before y?**" Take it out of the sort and hand it in from outside. One sort, any order.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Comparator', md: 'A small function that gets two items and says which one goes first.' },
+        { term: 'Dictionary order', md: 'Compare the first letters. If they are equal, compare the second, and so on. A word that ends earlier comes first.' },
+        { term: 'Tie-break', md: 'The second rule, used only when the first one says "equal".' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Shorter words first, ties alphabetical: plum, fig, kiwi',
+      items: [
+        { title: 'plum or fig?', md: 'Lengths 4 and 3. The shorter goes first: **fig**.' },
+        { title: 'plum or kiwi?', md: 'Both have length 4, a tie. Ask the second rule: k comes before p, so **kiwi**.' },
+        { title: 'fig or kiwi?', md: 'Length 3 before 4: **fig**.' },
+        { title: 'Result', md: 'fig, kiwi, plum. The sort itself never needed to know what a length is.' },
+      ],
     },
     {
       t: 'viz',
@@ -124,6 +182,14 @@ qsort(w, n, sizeof(char *), cmp);`,
       },
     },
     {
+      t: 'md',
+      md: `## An order nobody has a name for
+
+Join 3, 30 and 34 into the **largest** number. Sorting by size gives 34 30 3, so 34303. But 34330 is larger.
+
+So do not compare sizes. Ask the real question of two numbers: **which way round do they give more?** 330 beats 303, so 3 goes before 30.`,
+    },
+    {
       t: 'viz',
       algo: 'sb-largest',
       caption: 'Arrange numbers into the largest number: x goes first when x then y beats y then x. Pause and judge the first pair yourself.',
@@ -134,6 +200,14 @@ qsort(w, n, sizeof(char *), cmp);`,
       kind: 'pitfall',
       title: 'return x − y can overflow',
       md: 'In Java and C, `return x - y` breaks when the values are large: 2,000,000,000 − (−2,000,000,000) overflows to a negative number. Use `Integer.compare(x, y)` in Java and `(x > y) - (x < y)` in C.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Search results', md: 'Sorted by a score made of several signals, with the date as the tie-break.' },
+        { place: 'Airport boards', md: 'By departure time, then by flight number.' },
+        { place: 'Games', md: 'Leaderboards sort by score, highest first, and then by who reached it earlier.' },
+      ],
     },
     { t: 'check', ids: ['sb-q-cmp-sign', 'sb-q-cmp-len', 'sb-q-cmp-overflow', 'sb-q-cmp-desc', 'sb-q-cmp-largest2', 'sb-q-cmp-zero', 'sb-q-cmp-consistent'] },
     {

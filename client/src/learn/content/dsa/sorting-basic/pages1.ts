@@ -1,16 +1,47 @@
 import type { Page } from '../../../types'
 
-/* Elementary sorts, lessons 1–4: why sort, bubble sort, selection sort, insertion sort. */
+/* Elementary sorts: why sort, bubble sort, selection sort, insertion sort. */
 
 export const whySort: Page = {
   id: 'why-sort',
   title: 'Why sort?',
   summary: 'Sorted data puts equal values together, puts close values next to each other and lets you search by halving. Many problems become one pass after a sort.',
-  minutes: 7,
+  minutes: 11,
   blocks: [
     {
       t: 'md',
-      md: `A class register lists 60 roll numbers in the order students arrived. Is anyone listed twice? Unsorted, you compare every pair: 1,770 checks. Sort the list first and every repeat sits **right next to** its twin, so one pass of 59 checks finds them all.`,
+      md: `Imagine a dictionary with its words in **no order at all**. Every word is still there, and not a single letter has changed. Yet the book has become nearly useless. What exactly did the order give you?`,
+    },
+    {
+      t: 'why',
+      problem: 'A register lists 60 roll numbers in the order the students arrived. Is anyone listed twice?',
+      first: 'Take each number and compare it with all the others.',
+      hurts: '60 numbers make **1,770 pairs**. For a university with 1,00,000 students it is about 5 billion.',
+      idea: 'Put the register **in order** first. Then twins stand side by side, and 59 looks at neighbours are enough. The sorting has a price, but it is far less than testing every pair.',
+    },
+    {
+      t: 'viz',
+      algo: 'sb-dupes-pairs',
+      caption: 'The slow way on seven roll numbers. Count how many comparisons one repeat costs.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Sort', md: 'Rearrange values so that each is at most the next one. Nothing is added or lost.' },
+        { term: 'Algorithm', md: 'An exact list of steps that always leads to the result. A sorting algorithm does it for any list.' },
+        { term: 'Comparison', md: 'One question of the form "is x smaller than y?". Sorts are measured by how many they ask.' },
+        { term: 'In place', md: 'Sorting inside the same array, with only a few extra variables.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The same register, sorted first',
+      items: [
+        { title: 'Arrived', md: '17 42 8 35 21 60 35. The two 35s are far apart.' },
+        { title: 'Sorted', md: '8 17 21 35 35 42 60.' },
+        { title: 'Look at neighbours', md: '8 and 17 differ, 17 and 21, 21 and 35, then **35 and 35**. Found.' },
+        { title: 'What else became easy?', md: 'The smallest is first, the largest last, and the middle one, 35, is the median.' },
+      ],
     },
     {
       t: 'viz',
@@ -84,7 +115,22 @@ int smallest_gap(int *a, int n) {
       title: 'JavaScript sorts numbers as text by default',
       md: '`[10, 9, 1].sort()` gives `[1, 10, 9]`, because it compares "10" with "9" as strings. Always pass `(x, y) => x - y` for numbers.',
     },
-    { t: 'check', ids: ['sb-q-why-dupes', 'sb-q-why-ops', 'sb-q-why-pairs', 'sb-q-why-closest', 'sb-q-sorted-nondec', 'sb-q-why-median'] },
+    {
+      t: 'world',
+      items: [
+        { place: 'Online shops', md: '"Price: low to high" is a sort by one field of each item.' },
+        { place: 'Phone contacts', md: 'Names in order let you jump to S at once, without reading A to R.' },
+        { place: 'Databases', md: 'An index keeps rows in sorted order, so ranges such as "last week" are one short stretch.' },
+        { place: 'Libraries', md: 'Books stand in call-number order, so a missing one leaves a visible gap.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## The road through this chapter
+
+Three simple ways to sort, as people do by hand: swap neighbours, pick the smallest, insert into place. Then two questions about every sort: what happens to **equal** items, and how do you say what "smaller" means?`,
+    },
+    { t: 'check', ids: ['sb-q-why-dictionary', 'sb-q-why-dupes', 'sb-q-why-ops', 'sb-q-why-pairs', 'sb-q-why-closest', 'sb-q-sorted-nondec', 'sb-q-why-median'] },
     {
       t: 'deeper',
       title: 'Which sort do real libraries use?',
@@ -104,11 +150,37 @@ export const bubbleSort: Page = {
   id: 'bubble-sort',
   title: 'Bubble sort',
   summary: 'Swap neighbours that are out of order. Each pass carries the largest remaining value to the end. Stop when a pass makes no swap.',
-  minutes: 9,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `Line up students by height using one rule: if two **neighbours** are in the wrong order, they swap. Walk down the line doing this and the tallest student ends up at the far end, swapped along at every step. Repeat, and the line sorts itself. That is **bubble sort**.`,
+    },
+    {
+      t: 'why',
+      problem: 'A line of students must stand from shortest to tallest. You can only see two neighbours at a time.',
+      first: 'Look for students who seem wrong and move them where you think they belong.',
+      hurts: 'Without a rule you go in circles. You move someone, and that disturbs another place. You also never know **when you are finished**.',
+      idea: 'Use one tiny rule: **if two neighbours are the wrong way round, swap them.** If a whole walk finds nothing to swap, every neighbour pair is right, so the whole line is right.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Pass', md: 'One walk along the array from left to right.' },
+        { term: 'Swap', md: 'Two neighbours exchange places.' },
+        { term: 'Inversion', md: 'Any two values in the wrong order, neighbours or not. In 3 1 2 there are two: 3 before 1 and 3 before 2.' },
+        { term: 'Early exit', md: 'Stopping as soon as a pass makes no swap.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Sort 6 2 5 1 by neighbour swaps',
+      items: [
+        { title: 'Pass 1', md: '6 swaps with 2, then 5, then 1: **2 5 1 6**. The largest has arrived at the end.' },
+        { title: 'Pass 2', md: '2 and 5 are fine. 5 swaps with 1: **2 1 5 6**.' },
+        { title: 'Pass 3', md: '2 swaps with 1: **1 2 5 6**.' },
+        { title: 'Why did 6 travel so far?', md: 'Once the largest value is in a pair, it wins every comparison, so it is carried along to the end.' },
+      ],
     },
     {
       t: 'viz',
@@ -205,6 +277,14 @@ export const bubbleSort: Page = {
       title: 'Rabbits and turtles',
       md: 'A big value near the start races right in one pass (a rabbit). A small value near the end moves left only one cell per pass (a turtle). 5 1 2 3 4 sorts in one pass plus the check; 2 3 4 5 1 needs four.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Nearly sorted data', md: 'Drawing overlapping shapes by depth changes little from one frame to the next, so a few swaps repair the order.' },
+        { place: 'Sorting networks', md: 'Hardware that can only compare and swap two wires is built from this very step.' },
+        { place: 'Teaching', md: 'Real programs hardly ever use bubble sort. It is here because its idea is the easiest to prove.' },
+      ],
+    },
     { t: 'check', ids: ['sb-q-bubble-max', 'sb-q-bubble-worst', 'sb-q-bubble-best', 'sb-q-bubble-swaps', 'sb-q-bubble-fill', 'sb-q-bubble-turtle'] },
   ],
 }
@@ -213,11 +293,36 @@ export const selectionSort: Page = {
   id: 'selection-sort',
   title: 'Selection sort',
   summary: 'Find the smallest value of the unsorted part and swap it to the front. Always n(n − 1)/2 comparisons, but at most n − 1 swaps.',
-  minutes: 8,
+  minutes: 12,
   blocks: [
     {
       t: 'md',
       md: `Picking a cricket team in batting order: scan everyone left, choose the best, send them to the next slot, repeat. **Selection sort** does exactly that. It scans the unsorted part for its smallest value and swaps it into the first unsorted cell.`,
+    },
+    {
+      t: 'why',
+      problem: 'Bubble sort may move a value many times before it rests. Suppose each move is costly, like carrying heavy boxes.',
+      first: 'Keep swapping neighbours anyway, and let each box creep towards its place.',
+      hurts: 'A reversed row of 100 boxes needs **4,950** swaps that way.',
+      idea: 'Look first, move later. **Find the smallest box by looking only**, then carry it straight to its final place. One swap per place, so at most 99 swaps.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Minimum', md: 'The smallest value of a group.' },
+        { term: 'Sorted part, unsorted part', md: 'The front of the array that is finished, and the rest.' },
+        { term: 'm', md: 'The position of the smallest value seen so far in this round.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Sort 7 4 9 2 by picking the smallest',
+      items: [
+        { title: 'Round 1', md: 'Look at all four. The smallest is 2. Swap it with 7: **2** 4 9 7.' },
+        { title: 'Round 2', md: 'Look at 4 9 7. The smallest is 4, and it is already first. **2 4** 9 7.' },
+        { title: 'Round 3', md: 'Look at 9 7. The smallest is 7. Swap it with 9: **2 4 7** 9.' },
+        { title: 'The last one', md: 'Only 9 is left, so it must be the largest. Finished after three rounds.' },
+      ],
     },
     {
       t: 'viz',
@@ -298,6 +403,14 @@ The scan never stops early, so selection sort does n(n − 1)/2 comparisons even
       title: 'When few writes matter',
       md: 'Selection sort writes at most n − 1 swaps, the fewest of any simple sort. When writing is expensive (flash memory, moving heavy items) and n is small, that can outweigh its many comparisons.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Memory that wears out', md: 'Flash cells survive a limited number of writes, so few writes can matter more than few comparisons.' },
+        { place: 'Podium', md: 'To know only the first three of a race, pick the best three times. You need not rank everyone.' },
+        { place: 'Heapsort', md: 'The same plan with a faster way to find the smallest, or largest, each time.' },
+      ],
+    },
     { t: 'check', ids: ['sb-q-sel-comparisons', 'sb-q-sel-swaps', 'sb-q-sel-sorted', 'sb-q-sel-invariant', 'sb-q-sel-k', 'sb-q-sel-fill'] },
   ],
 }
@@ -306,11 +419,37 @@ export const insertionSort: Page = {
   id: 'insertion-sort',
   title: 'Insertion sort',
   summary: 'Grow a sorted prefix: lift the next value, slide every bigger value one cell right, and drop the value into the gap. The work equals n plus the number of inversions.',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `Sorting a hand of cards: pick up one card at a time and slide it left past every bigger card until it fits. The cards already in your hand are always sorted. That is **insertion sort**, and it is the elementary sort real libraries still use for small inputs.`,
+    },
+    {
+      t: 'why',
+      problem: 'Exam papers arrive one by one, and your pile must be sorted at every moment.',
+      first: 'Put each new paper on top, and sort the whole pile again.',
+      hurts: 'Selection sort would look through everything again for every new paper, though the pile was **already sorted** except for one sheet.',
+      idea: 'Use the order you have. Hold the new paper, move the larger ones aside **one by one**, and put it in the gap. If it belongs near the end, that is almost no work.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Key', md: 'The value being inserted now. It is held outside the array.' },
+        { term: 'Shift', md: 'Copy a value one cell to the right. That is one write, while a swap needs about three.' },
+        { term: 'Adaptive', md: 'Faster when the input is already nearly sorted.' },
+        { term: 'Online', md: 'Able to work while the data is still arriving.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Insert into place: 4 7 2 5',
+      items: [
+        { title: 'Start', md: 'One card, **4**, is a sorted hand.' },
+        { title: 'Key 7', md: '7 is not smaller than 4. It stays. **4 7**' },
+        { title: 'Key 2', md: '7 shifts right, 4 shifts right, and 2 goes to the front. **2 4 7**' },
+        { title: 'Key 5', md: '7 shifts right. 4 is smaller than 5, so stop. **2 4 5 7**' },
+      ],
     },
     {
       t: 'viz',
@@ -385,6 +524,14 @@ Each shift fixes exactly one inversion, so the total work is about n + (number o
       kind: 'pitfall',
       title: 'Check j ≥ 0 first',
       md: 'Write `j >= 0 && a[j] > key`, in that order. The other order reads a[−1] when the key is the smallest so far: an out-of-bounds read in C and C++, an exception in Java, and a silent wrong read of the last element in Python.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Library sorts', md: 'Python\'s and Java\'s Timsort, and most versions of C++\'s `std::sort`, use it on short pieces.' },
+        { place: 'Live tables', md: 'One score changes on a sorted leaderboard, and that row slides to its new place.' },
+        { place: 'Playing cards', md: 'Most people sort their hand exactly like this without ever learning it.' },
+      ],
     },
     { t: 'check', ids: ['sb-q-ins-trace', 'sb-q-ins-best', 'sb-q-ins-worst', 'sb-q-ins-fill', 'sb-q-ins-online', 'sb-q-ins-adaptive'] },
     {
