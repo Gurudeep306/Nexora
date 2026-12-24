@@ -829,7 +829,8 @@
           "reason": "1500 bytes is the Ethernet MTU, a link-layer limit."
         }
       ],
-      "verification": "A `send()` of 10 MB on a TCP socket is legal; TCP splits it into many segments."
+      "verification": "A `send()` of 10 MB on a TCP socket is legal; TCP splits it into many segments.",
+      "shortcut": "Ask whose limit each number is. 1500 is Ethernet, 65535 is one IP packet. The program only fills a stream, and a stream has no size.\n\n- **Works when:** the transport is TCP.\n- **Fails when:** it is UDP: one write is one datagram, at most 65507 bytes with IPv4."
     },
     "cse-2008-cs-15": {
       "approach": "Use the quantifier duality $\\forall t\\,P\\equiv\\neg\\exists t\\,\\neg P$, keeping the range $t\\in r$ unchanged.",

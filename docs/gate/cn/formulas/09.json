@@ -18,5 +18,45 @@
     "lesson": "tcp-connection",
     "derive": "fig-two-msl",
     "example": "ex-two-msl"
+  },
+  {
+    "id": "mss",
+    "name": "Maximum segment size",
+    "tex": "\\text{MSS} = \\text{MTU} - 20 - 20",
+    "when": "IPv4 and TCP headers without options",
+    "wrong": "MTU: forgets that both headers travel inside the packet",
+    "lesson": "tcp-segment",
+    "derive": "fig-mss",
+    "example": "ex-mss"
+  },
+  {
+    "id": "ack-number",
+    "name": "ACK number",
+    "tex": "\\text{ACK} = \\text{SEQ} + \\text{data}",
+    "when": "nothing before this segment is missing; SYN or FIN add 1",
+    "wrong": "SEQ + data + 1: the ACK already names the next byte",
+    "lesson": "tcp-segment",
+    "derive": "fig-count",
+    "example": "ex-count"
+  },
+  {
+    "id": "segment-data",
+    "name": "Data in a segment",
+    "tex": "\\text{data} = \\text{SEQ}_{\\text{next}} - \\text{SEQ}",
+    "when": "the two segments follow each other in the same direction",
+    "wrong": "minus 1: the last byte is SEQ of the next one minus 1, but the count is the plain difference",
+    "lesson": "tcp-segment",
+    "derive": "fig-count",
+    "example": "ex-count"
+  },
+  {
+    "id": "tcp-header-length",
+    "name": "Length of the TCP header",
+    "tex": "\\text{header} = 4 \\times \\text{HLEN}",
+    "when": "HLEN is the first digit of byte 12, from 5 to 15",
+    "wrong": "HLEN bytes: the field counts words of 4 bytes",
+    "lesson": "tcp-segment",
+    "derive": "fig-dump",
+    "example": "ex-dump"
   }
 ]

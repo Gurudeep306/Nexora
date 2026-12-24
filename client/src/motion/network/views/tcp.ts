@@ -1,6 +1,7 @@
 /* The figures of chapter 9, TCP and UDP (docs/ui/network-figures.md). */
 import type { Views } from '../../compiler/view.ts'
 import { acts } from '../transport/download.ts'
+import { count, dump, hole, mssView, pieces } from '../transport/bytes.ts'
 import { oldSyn, talkView, twoMsl } from '../transport/talks.ts'
 
-export const views: Views = { talk: talkView, 'old-syn': oldSyn, 'two-msl': twoMsl, ...acts }
+export const views: Views = { talk: talkView, 'old-syn': oldSyn, 'two-msl': twoMsl, pieces, mss: mssView, count, hole, dump, ...acts }

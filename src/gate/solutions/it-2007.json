@@ -1005,7 +1005,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Cumulative ACK cannot pass a gap; bytes 230–289 are missing."
+      "verification": "Cumulative ACK cannot pass a gap; bytes 230–289 are missing.",
+      "shortcut": "X: subtract the two SEQ numbers, 290 − 230 = 60. Y: point at the first missing byte, which is 230. No other option has both.\n\n- **Works when:** the segments follow each other and the first one is lost.\n- **Fails when:** the first one arrives and the second is lost: then the ACK is 290."
     },
     "it-2007-cs-15": {
       "approach": "Check each property by definition: a hash compresses an unbounded domain to a fixed size; a block cipher must be invertible on its block space.",

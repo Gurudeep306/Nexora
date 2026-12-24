@@ -1527,7 +1527,8 @@
       "pitfalls": [
         "Thinking segments get consecutive numbers as in stop-and-wait or sliding-window frame numbering."
       ],
-      "verification": "ACK numbers are \"next expected byte\", consistent with byte numbering."
+      "verification": "ACK numbers are \"next expected byte\", consistent with byte numbering.",
+      "shortcut": "Think of two segments in a row: SEQ grows by the number of bytes, not by 1. So the numbers belong to bytes.\n\n- **Works when:** the question is about TCP.\n- **Fails when:** it is about a link protocol such as HDLC: there each frame gets the next number."
     },
     "it-2004-it-29": {
       "approach": "JSP provides implicit objects (request, response, session, out, application, config, pageContext, page, exception) that can be used in scriptlets and expressions without declaration.",
