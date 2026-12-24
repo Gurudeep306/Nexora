@@ -7,8 +7,37 @@ const address: Page = {
   title: 'Addresses and *',
   summary: '& takes an address, * follows it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Give the address, not the house',
+      scene: 'A painter is to paint your house. You don’t carry the house to the shop. You write its address on a slip, and the painter goes there.',
+      before: 'A function gets copies of what you hand over. It can give back only one result.',
+      trouble: 'It can’t swap two of your numbers, or fill your array of a million items without a copy.',
+      idea: 'A pointer holds **the address of a variable**. `*p` means: go there, and read or change what you find.',
+      like: [
+        ['house', 'The house', 'the variable `x`'],
+        ['note', 'The slip with its address', '`p = &x`'],
+        ['steps', 'Going there', '`*p`'],
+      ],
+      but: { any: 'A wrong slip leads to a wrong house, and you notice. A wrong pointer may go unnoticed.' },
+      terms: [
+        ['Memory', 'A long row of bytes, each with a number.'],
+        ['Address', 'The number of the byte where something begins.'],
+        ['Pointer', 'A variable that holds an address.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-deref' },
     { t: 'syntax', id: 'address', title: 'The two signs' },
+    {
+      t: 'recipe',
+      title: 'How to let a function change your variable',
+      steps: [
+        [{ any: 'Write the parameter with a star: `int *p`.', cpp: 'Write the parameter with a star: `int* p`.' }, 'It takes an address, not a number.'],
+        ['Call it with `&x`.', 'The `&` takes the address of your variable.'],
+        ['In the function, write `*p = 20`.', 'The star follows the address, so your x changes.'],
+        ['Without the star, only the slip changes: `p = &y`.', 'Then p leads somewhere else, and x stays as it was.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two',
@@ -21,7 +50,39 @@ const address: Page = {
         why: '*p = *q copies the number, not the link. A later change of b does not reach a.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other numbers, step by step',
+      goal: 'x is 1 and y is 2. Which one changes at each line?',
+      algo: 'pl-ptr-deref',
+      input: { x: '1', y: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Results through parameters', { any: '`scanf("%d", &x)` needs to know where to put the number.', cpp: 'The C library does it: `std::frexp(x, &e)` stores a second result in e.' }],
+        ['Large data', 'An address has 8 bytes, whatever it leads to.'],
+        ['Lists and trees', 'One item holds the address of the next.'],
+      ],
+      avoid: [
+        'One small value goes in, one comes out: pass it and return it.',
+        { any: 'Sharing without need: with two ways to one variable, changes are harder to follow.', cpp: 'A parameter that is never null: C++ has references, `int& x`.' },
+      ],
+    },
     { t: 'breakit', id: 'copy', title: 'Copy b into a', say: 'a should be 2 at the end.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading `*p` before p was set.', 'A crash, or a strange number: it leads anywhere.', { any: 'Set it at once: `int *p = &x;`.', cpp: 'Set it at once: `int* p = &x;`.' }],
+        [{ any: 'Writing `int *p, q;` for two pointers.', cpp: 'Writing `int* p, q;` for two pointers.' }, 'q is a plain int.', 'One variable in each line.'],
+      ],
+      points: [
+        '`&x`: where is x?',
+        '`*p`: what is there?',
+        '`p = …` changes the slip, `*p = …` the house.',
+        'The type says what lies at the address.',
+      ],
+    },
     { t: 'arrange', id: 'larger', title: 'Zero for the larger one', goal: 'Let p point to the larger number, and set that one to 0. It prints 3 0.' },
     {
       t: 'make',
@@ -62,8 +123,34 @@ const arithmetic: Page = {
   title: 'Pointers and arrays',
   summary: 'p + 1 is the next item, not the next byte.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Along the street',
+      scene: 'All houses in the street are 10 metres wide. “Two houses further” means 20 metres, and you don’t have to measure.',
+      before: 'You could count bytes: an int has 4, so item 2 starts 8 bytes on.',
+      trouble: 'For a `double` it is 16. Change the type, and every such number in the program is wrong.',
+      idea: '`p + 1` is the address of **the next item**. The compiler multiplies by the size for you.',
+      like: [
+        ['house', 'A house', 'an item of the array'],
+        ['steps', 'One house further', '`p++`'],
+        ['flag', 'The place behind the last house', '`a + n`, where you stop'],
+      ],
+      terms: [
+        ['One past the end', 'The address behind the last item. You may hold it, not follow it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-arith' },
     { t: 'syntax', id: 'arithmetic', title: 'Start, end, and between' },
+    {
+      t: 'recipe',
+      title: 'How to walk over an array, and why',
+      steps: [
+        ['Start at `p = a`.', 'The name of an array turns into the address of its first item.'],
+        ['Stop when `p == a + n`.', 'That place is behind the last item.'],
+        ['Use `*p` in the body.', 'p is an address. The star gives the item.'],
+        ['Subtract for the place: `p - a`.', 'It counts items, not bytes.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'between',
@@ -76,7 +163,38 @@ const arithmetic: Page = {
         why: 'From place 1 to place 4 there are 3 items.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three items, step by step',
+      goal: 'Walk over 7, 8 and 9, and look at the addresses.',
+      algo: 'pl-ptr-arith',
+      input: { a: '7 8 9' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Texts', { any: 'Functions such as `strlen` walk with a pointer to the end mark.', cpp: 'A `const char*` walks to the end mark.' }],
+        ['Part of an array', { any: '`sum(a + 2, 3)` hands over three items from the middle, without a copy.' }],
+        [{ any: 'Buffers', cpp: 'Iterators' }, { any: 'Start and end say what is in use.', cpp: '`begin()` and `end()` are this idea, for every container.' }],
+      ],
+      avoid: [
+        'You need the number of the item: `a[i]` says it more clearly.',
+      ],
+    },
     { t: 'breakit', id: 'first-three', title: 'Only the first three', say: 'The sum of the first three numbers should be 60.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `p + 4` for the next int.', 'You are four items on.', '`p + 1`: the size is already in it.'],
+        ['Asking `sizeof` for the size of an array parameter.', 'It gives 8, the size of a pointer.', 'Hand over n as well.'],
+      ],
+      points: [
+        '`a[i]` and `*(a + i)` are the same.',
+        'From the first to one past the last.',
+        'Pointers into one array may be compared and subtracted.',
+        'Nobody checks the end for you.',
+      ],
+    },
     { t: 'arrange', id: 'turn', title: 'Turn it round', goal: 'One pointer at each end. Swap, and move both towards the middle. It prints 4 3 2 1.' },
     {
       t: 'make',
@@ -117,8 +235,36 @@ const nowhere: Page = {
   title: 'Null and dangling pointers',
   summary: 'Nowhere, or somewhere that is gone.',
   blocks: [
+    {
+      t: 'start',
+      title: 'No such house',
+      scene: 'You ask for a friend’s address. There are two bad answers: an empty slip, or the address of a house that was pulled down last year.',
+      before: 'Without a sign for “nothing”, a search that fails could hand back any address.',
+      trouble: 'The caller follows it, and changes a number that has nothing to do with it.',
+      idea: 'An empty slip is **null**: you can see it, and ask. An old address looks fine and leads to **something that is gone**.',
+      like: [
+        ['note', 'An empty slip', { any: '`NULL`', cpp: '`nullptr`' }],
+        ['question', 'Looking before you go', { any: '`if (p != NULL)`', cpp: '`if (p != nullptr)`' }],
+        ['house', 'The house that is gone', 'a **dangling** pointer'],
+      ],
+      terms: [
+        ['Null pointer', 'It leads nowhere, and says so.'],
+        ['Dangling pointer', 'It leads to something that no longer exists.'],
+        ['Lifetime', 'From when a variable is made until it is gone.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-null', caption: 'Now look for 25.' },
     { t: 'syntax', id: 'null', title: 'Ask before you follow' },
+    {
+      t: 'recipe',
+      title: 'How to stay safe, and why',
+      steps: [
+        [{ any: 'No address yet? Set the pointer to `NULL`.', cpp: 'No address yet? Set the pointer to `nullptr`.' }, 'An unset pointer leads anywhere, and no test can see that.'],
+        ['Ask before you follow one that may be null.', 'Following it is a crash.'],
+        ['Never return the address of a local variable.', 'It is gone when the function ends.'],
+        [{ any: 'After `free(p)`, set `p = NULL`.', cpp: 'After `delete p`, set `p = nullptr`.' }, 'A mistake then crashes at once, and you find it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'dot',
@@ -131,7 +277,39 @@ const nowhere: Page = {
         why: 'It is the usual way in C to say "nothing" where an address is expected.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A number that is not there',
+      goal: 'Look for 9 in 5, 6 and 7. What comes back, and what does the caller do?',
+      algo: 'pl-ptr-null',
+      input: { a: '5 6 7', want: '9' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['“Not found”', { any: '`strchr`, `bsearch` and `getenv` return NULL.', cpp: '`std::strchr` and `std::getenv` return a null pointer.' }],
+        ['The end of a list', 'The last node leads nowhere.'],
+        ['“Nothing chosen yet”', 'No file open, no player selected.'],
+      ],
+      avoid: [
+        'There is always a value: then a null would only be one more case to check.',
+        'Tony Hoare, who invented null in 1965, called it his billion-dollar mistake.',
+      ],
+    },
     { t: 'breakit', id: 'seven', title: 'A seven from a function', say: 'It should print 7.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [{ any: 'Writing `if (*p != NULL)`.', cpp: 'Writing `if (*p != nullptr)`.' }, 'It follows p first. Too late.', 'Ask about p, not about `*p`.'],
+        ['Trusting an address because it is not null.', 'It works in the test and fails later.', 'Know who owns the thing, and how long it lives.'],
+      ],
+      points: [
+        'Null: nowhere, and you can see it.',
+        'Dangling: gone, and you can’t.',
+        'Ask first, then follow.',
+        'Locals end with their function.',
+      ],
+    },
     { t: 'arrange', id: 'every', title: 'Every a', goal: 'Print the text from each a on: anana, ana, a. Stop when there is none.' },
     {
       t: 'make',
@@ -172,8 +350,35 @@ const structs: Page = {
   title: 'Pointers to structs',
   summary: 'p->x: follow p, then take the field x.',
   blocks: [
+    {
+      t: 'start',
+      title: '“Ask my boss”',
+      scene: 'Ravi can’t answer your question. “Ask my boss,” he says. You go to the boss, and may hear the same again, until you reach the top.',
+      before: 'A person could hold a whole copy of their boss, with name and age.',
+      trouble: 'Meena has a birthday, and only one of the copies gets older.',
+      idea: 'A pointer to a struct leads to the whole of it. `p->boss` means: **go there, and take that field**.',
+      like: [
+        ['person', 'A person', 'a **struct**'],
+        ['steps', 'Going to them', 'the arrow `->`'],
+        ['id', '“My boss is Meena”', 'a field that is a pointer'],
+      ],
+      terms: [
+        ['Struct', 'Several values under one name, each in a field.'],
+        ['Arrow', '`p->x` is a short way to write `(*p).x`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-arrow' },
     { t: 'syntax', id: 'structs', title: 'The arrow' },
+    {
+      t: 'recipe',
+      title: 'How to work with one, and why',
+      steps: [
+        ['Take the address: `p = &a`.', 'Now p leads to a, and nothing was copied.'],
+        ['Use `p->x` to read or change a field.', 'You change a itself.'],
+        ['Use the dot when you have the struct itself: `a.x`.', 'There is nothing to follow.'],
+        ['For a chain, ask for null at each step.', 'The person at the top has no boss.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'both',
@@ -186,7 +391,37 @@ const structs: Page = {
         why: 'p->x is the x of a. b = *p has copied the whole struct before.',
       },
     },
+    {
+      t: 'worked',
+      title: 'From another start',
+      goal: 'Now begin with meena. How often does the loop go round?',
+      algo: 'pl-ptr-arrow',
+      input: { who: 'meena' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists and trees', 'Each node leads to others of its kind.'],
+        ['Changing the caller’s struct', { any: '`mktime(&t)` puts your date in order.', cpp: '`std::mktime(&t)` puts your date in order.' }],
+        ['One thing, many who know it', 'Two orders of the same customer.'],
+      ],
+      avoid: [
+        { any: 'A small struct that nobody changes: hand over the struct.', cpp: 'A parameter that is never null: use a reference.' },
+      ],
+    },
     { t: 'breakit', id: 'dot', title: 'Move it by ten', say: 'It should print 11.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `*p.x`.', 'The compiler refuses: the dot goes first.', '`p->x`.'],
+        ['Following a chain without asking.', 'A crash at the end of it.', { any: '`if (p->boss != NULL)` first.', cpp: '`if (p->boss != nullptr)` first.' }],
+      ],
+      points: [
+        'Arrow for an address, dot for the struct.',
+        '`struct b = *p` makes a copy, `p` does not.',
+        'A field can lead to another struct.',
+      ],
+    },
     { t: 'arrange', id: 'chain', title: 'Two steps away', goal: 'Asha knows Ravi, and Ravi knows Meena. Reach Meena from Asha, make her 31, and print it.' },
     {
       t: 'make',
@@ -227,8 +462,35 @@ const constant: Page = {
   title: 'const, and pointers to pointers',
   summary: 'Who may change what.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Look, but don’t touch',
+      scene: 'In a museum you may walk from picture to picture. You may not paint on them. The guard may paint a label, but has to stay at one place.',
+      before: 'You could write “does not change your text” into a comment.',
+      trouble: 'Nobody checks a comment. A year later somebody adds one line, and it does.',
+      idea: 'There are two things to protect: **what p leads to**, and **p itself**. `const` before the star guards the first, behind it the second.',
+      like: [
+        ['eye', 'A visitor: walks, never paints', { any: '`const int *p`', cpp: '`const int* p`' }],
+        ['pin', 'The guard: paints, never walks', { any: '`int *const p`', cpp: '`int* const p`' }],
+        ['map', 'A note saying where the visitor stands', { any: '`int **pp`', cpp: '`int** pp`' }],
+      ],
+      terms: [
+        ['const', 'May not be changed by this name. The compiler checks it.'],
+        ['Pointer to a pointer', 'The address of a variable that holds an address.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-twice' },
     { t: 'syntax', id: 'const', title: 'Read it from right to left' },
+    {
+      t: 'recipe',
+      title: 'How to decide, and why',
+      steps: [
+        ['Does the function only read? Put `const` first.', 'The caller sees that nothing will change.'],
+        [{ any: 'Must it move the caller’s pointer? Take `int **pp`.', cpp: 'Must it move the caller’s pointer? Take `int** pp`, or `int*& p`.' }, 'To change a variable, a function needs its address. A pointer is a variable too.'],
+        ['Call it with `&p`.', 'That is the address of the pointer itself.'],
+        ['Inside, `*pp` is the caller’s pointer.', 'One star more leads to the number.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'look',
@@ -241,7 +503,38 @@ const constant: Page = {
         why: 'look may move. Only *look = 5 would be refused.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'x is 3. Which of the two calls can change p in main?',
+      algo: 'pl-ptr-twice',
+      input: { x: '3' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading functions', { any: '`strlen(const char *s)` promises to leave your text alone.', cpp: '`std::strlen(const char* s)` promises to leave your text alone.' }],
+        ['Reading on', '`strtol(s, &end, 10)` moves your pointer behind the number.'],
+        ['A new block', 'A function that asks for memory can store its address in your pointer.'],
+      ],
+      avoid: [
+        'One pointer as the result: return it. A second star is harder to read.',
+      ],
+    },
     { t: 'breakit', id: 'skip', title: 'Cut off the spaces', say: 'skip should move s to the first letter. It should print [chai].' },
+    {
+      t: 'recap',
+      mistakes: [
+        [{ any: 'Changing `p` in a function that got `int *p`.', cpp: 'Changing `p` in a function that got `int* p`.' }, 'The pointer in main stays where it was.', 'Hand over `&p`, or return the new one.'],
+        ['Casting const away to make an error go.', 'A text in quotes is changed: a crash.', 'Make a copy, and change that.'],
+      ],
+      points: [
+        'Read from the name to the left.',
+        '`const` before the star: the thing is safe.',
+        '`const` behind the star: the pointer is fixed.',
+        'To change it, take its address.',
+      ],
+    },
     { t: 'arrange', id: 'swap', title: 'Swap two texts', goal: 'Swap the two pointers, not the letters. It prints tea chai.' },
     {
       t: 'make',

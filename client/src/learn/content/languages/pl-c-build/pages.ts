@@ -7,8 +7,35 @@ const macros: Page = {
   title: 'Before the compiler reads it',
   summary: '#define swaps text for text.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Find and replace',
+      scene: 'You write an invitation for fifty people, with NAME at the top. Before printing, someone replaces NAME in each letter. They don’t read it. They only swap words.',
+      before: 'Without it, the same declarations and numbers stand in every file, written out again.',
+      trouble: 'One change means changing all files. C got `#include` and simple `#define` around 1973, after its first years without them.',
+      idea: 'Before the compiler reads your file, a first helper goes through it. It **swaps text for text**, and understands nothing.',
+      like: [
+        ['letters', 'NAME', 'the name after `#define`'],
+        ['pencil', 'Asha, Ravi, Meena', 'the text behind it'],
+        ['printer', 'Only now is it printed', 'only now the **compiler** reads'],
+      ],
+      terms: [
+        ['Preprocessor', 'The first helper. All its lines begin with `#`.'],
+        ['Macro', 'A name that is replaced by a text.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-macro' },
     { t: 'syntax', id: 'macros', title: 'Lines that start with #' },
+    {
+      t: 'recipe',
+      title: 'How to write a macro, and why',
+      steps: [
+        ['Ask whether something else does it.', 'An enum for a number, a function for a sum: both are checked by the compiler.'],
+        ['Write the name in capitals.', 'The reader sees that this is a swap, not a call.'],
+        ['Put brackets round every parameter.', '`a + 1` is handed over as text, and `*` would take only the 1.'],
+        ['Put brackets round the whole, and no `;` at the end.', 'It must fit in the middle of a longer sum.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'twice',
@@ -21,7 +48,39 @@ const macros: Page = {
         why: 'The compiler reads 10 * 3 + 3. A macro gives back text, not a value.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Now with brackets',
+      goal: 'The same call, but the macro is `((x) * (x))`. What does the compiler get to read?',
+      algo: 'pl-c-bld-macro',
+      input: { body: '((x) * (x))', a: '3' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lines for one system only', '`#ifdef _WIN32` keeps lines that only Windows needs.'],
+        ['Messages while testing', '`#ifdef DEBUG`, switched on with `gcc -DDEBUG`.'],
+        ['`assert`', 'It prints your test, the file and the line. A function can’t do that.'],
+      ],
+      avoid: [
+        'A small function: `static inline` is as fast, and safe.',
+        'A constant: an enum or a `const` variable has a type.',
+      ],
+    },
     { t: 'breakit', id: 'max', title: 'Room for three', say: 'It should print 3 places.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `SQ(i++)`.', 'i goes up twice: the text stands there twice.', 'A function, or change i in a line of its own.'],
+        ['Writing `#define MAX = 100`.', 'The compiler complains in a line that looks right.', 'No equals sign. `gcc -E` shows what it reads.'],
+      ],
+      points: [
+        'Text for text, before the compiler.',
+        'Brackets round each parameter and the whole.',
+        'An argument may be worked out twice.',
+        'Macros only for what a function can’t do.',
+      ],
+    },
     { t: 'arrange', id: 'level', title: 'Loud or quiet', goal: 'Choose the word before the program is compiled. At level 2 it prints loud.' },
     {
       t: 'make',
@@ -64,8 +123,36 @@ const headers: Page = {
   title: 'What #include does',
   summary: 'It pastes a file. A guard keeps it to once.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The menu at the door',
+      scene: 'At the door of a restaurant hangs a menu. It says what there is, and what it costs. How it is cooked stands in the kitchen only.',
+      before: 'You could write the declaration of `total` at the top of every file that calls it.',
+      trouble: 'Then `total` gets a third parameter. One file is forgotten, and calls it the old way.',
+      idea: 'A header is the menu: **what exists and how to ask for it**. `#include` copies its text into your file.',
+      like: [
+        ['list', 'The menu', '`prices.h`, with the declarations'],
+        ['food', 'The kitchen', '`prices.c`, with the bodies'],
+        ['copy', 'A copy at every table', '`#include "prices.h"`'],
+      ],
+      terms: [
+        ['Declaration', 'It says that something exists, and of which type it is.'],
+        ['Definition', 'It makes the thing: a body, or memory.'],
+        ['Include guard', 'Three lines that let a header count only once.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-paste' },
     { t: 'syntax', id: 'headers', title: 'A header, line by line' },
+    {
+      t: 'recipe',
+      title: 'How to write a header, and why',
+      steps: [
+        ['Begin with `#ifndef PRICES_H` and `#define PRICES_H`.', 'If it is pasted a second time, everything up to `#endif` is skipped.'],
+        ['Put in types and declarations of functions.', 'The compiler checks each call against them.'],
+        ['Leave out bodies and variables.', 'Each file would make its own, and the linker refuses.'],
+        ['Include it in its own `.c` file too.', 'Then the promise is compared with the real function.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'once',
@@ -78,8 +165,40 @@ const headers: Page = {
         why: 'The first copy defines the word, and the second one sees it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Without the guard',
+      goal: 'The same two includes, but cup.h has no guard. What happens to `struct Cup`?',
+      algo: 'pl-c-bld-paste',
+      input: { guard: 'false' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every library', '`stdio.h` is the menu for printf. Its code lies in the library.'],
+        ['Your own program', 'As soon as it has a second `.c` file.'],
+        ['Work in a team', 'Agree on the header first, then both can begin.'],
+      ],
+      avoid: [
+        'One small file: put the functions above main, and you need no header.',
+        'What only one file uses: keep it in that `.c` file.',
+      ],
+    },
     { t: 'project', id: 'cup', title: 'Without a guard', say: 'shop.h and main.c both ask for cup.h.' },
     { t: 'breakit', id: 'half', title: 'Half of five', say: 'It should print 2.5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Including a `.c` file.', 'Everything in it is made twice: “multiple definition”.', 'Include the header, and give both `.c` files to gcc.'],
+        ['Two headers with the same guard name.', 'The second one is skipped without a word.', 'Make the name from the name of the file.'],
+      ],
+      points: [
+        'include pastes text, nothing more.',
+        'Header: what there is. Source: how it works.',
+        '`"…"` for your own headers, `<…>` for those of the system.',
+        'A guard in every header.',
+      ],
+    },
     { t: 'arrange', id: 'guard', title: 'Build the guard', goal: 'The same header follows a second time below. Make sure that it does no harm. It prints 200.' },
     {
       t: 'make',
@@ -122,8 +241,36 @@ const linking: Page = {
   title: 'One name, many files',
   summary: 'Declared everywhere, made in one place.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One kitchen, many menus',
+      scene: 'A dish may stand on the menus of five branches. It is cooked in one kitchen. With no kitchen, nobody gets it. With two, they quarrel.',
+      before: 'You could keep the whole program in one file.',
+      trouble: 'Every small change compiles everything, two people can’t work on it at once, and all names must differ.',
+      idea: 'Each `.c` file is compiled alone. Then the **linker** joins them. For every name it looks for the **one** place that made it.',
+      like: [
+        ['list', 'It stands on many menus', '`extern int count;`, a declaration'],
+        ['food', 'It is cooked in one kitchen', '`int count = 0;`, a definition'],
+        ['link', 'Orders find their kitchen', 'the **linker**'],
+      ],
+      terms: [
+        ['Object file', 'What gcc makes of one `.c` file: `main.o`.'],
+        ['Linker', 'It joins the object files into one program.'],
+        ['`static`', 'In front of a function: only this file may use it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-link', caption: 'Then put int count = 0; into the header.' },
     { t: 'syntax', id: 'linking', title: 'Who may see it?' },
+    {
+      t: 'recipe',
+      title: 'How to share a name, and why',
+      steps: [
+        ['Declare it in the header: `extern int count;`.', 'Now every file knows its type, and nobody has made it yet.'],
+        ['Define it in one `.c` file: `int count = 0;`.', 'Exactly one place has the memory.'],
+        ['Make everything else `static`.', 'Other files can use the same name for something else.'],
+        ['Give all `.o` files to gcc.', 'The linker finds only what you hand it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'below',
@@ -136,8 +283,39 @@ const linking: Page = {
         why: 'extern works for another place in the same file just as well as for another file.',
       },
     },
+    {
+      t: 'worked',
+      title: 'With a definition in the header',
+      goal: 'Now count.h says `int count = 0;`. How many kitchens are there?',
+      algo: 'pl-c-bld-link',
+      input: { line: 'int count = 0;' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Libraries', 'gcc finds the code of `printf` by itself, that of `sqrt` with `-lm`.'],
+        ['Quick building', 'Only the changed file is compiled, and then all are joined.'],
+        ['Hiding', 'A `static` counter can’t be changed from outside.'],
+      ],
+      avoid: [
+        'A shared variable, only to save a parameter: hand it over instead. Else anybody may change it.',
+      ],
+    },
     { t: 'project', id: 'two', title: 'Two of them', say: 'The variable itself stands in the header. Read what the linker says.' },
     { t: 'breakit', id: 'count', title: 'Count to three', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Looking for “undefined reference” in the code.', 'Every line is fine, for this comes from the linker.', 'A `.c` file or a library is missing in the command.'],
+        ['`static` in a header.', 'Every file gets its own counter, and they don’t agree.', '`extern` in the header, one definition.'],
+      ],
+      points: [
+        'Declared often, defined once.',
+        'None: undefined reference. Two: multiple definition.',
+        '`static` keeps a name in its file.',
+        'Compile each alone, then link.',
+      ],
+    },
     {
       t: 'make',
       id: 'ticket',
@@ -179,9 +357,36 @@ const makefile: Page = {
   title: 'make: only what has changed',
   summary: 'What is made from what, and how.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Iron only what was washed',
+      scene: 'You have twenty shirts in the cupboard, all ironed. One was washed today. You iron that one, not all twenty.',
+      before: 'You could type the gcc commands yourself, for the files you changed.',
+      trouble: 'One is forgotten, and you look for a fault that you have repaired already.',
+      idea: 'Write down **what is made from what**. `make` compares the times of the files, and does again only what is out of date.',
+      like: [
+        ['clock', 'Washed after it was ironed', 'a source **newer** than its target'],
+        ['repeat', 'Iron it again', 'the command of the rule'],
+        ['checked', 'The other nineteen stay', '“up to date”'],
+      ],
+      terms: [
+        ['Target', 'The file that a rule makes.'],
+        ['Rule', 'A target, what it needs, and the command that makes it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-make', caption: 'Then change prices.h.' },
     { t: 'syntax', id: 'make', title: 'A Makefile' },
     { t: 'project', id: 'steps', title: 'The three commands by hand', say: 'This is what make types for you.' },
+    {
+      t: 'recipe',
+      title: 'How to write a rule, and why',
+      steps: [
+        ['Write the target, a colon, and all it needs.', 'make compares its time with theirs.'],
+        ['Do not forget the headers.', 'A changed header changes every file that includes it.'],
+        ['Below it, after a **tab**, the command.', 'Spaces won’t do: “missing separator”.'],
+        ['Put the finished program first.', '`make` alone makes the first target.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'rule',
@@ -194,7 +399,39 @@ const makefile: Page = {
         why: 'One newer source is enough.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A change in the header',
+      goal: 'Now `prices.h` has changed. Which commands run?',
+      algo: 'pl-c-bld-make',
+      input: { edit: 'prices.h' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Programs with many files', 'One change: seconds, not minutes.'],
+        ['Anything made from something', 'A PDF from a text, a chart from numbers.'],
+        ['Short names', '`make test`, `make clean`: nobody has to remember the commands.'],
+      ],
+      avoid: [
+        'One file: `gcc main.c` is enough.',
+        'For many systems and compilers: CMake or Meson write the rules for you.',
+      ],
+    },
     { t: 'breakit', id: 'first', title: 'Up to date, or not?', say: 'The second source is newer than the target. It should say build.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['A header is missing in the rule.', 'make says all is well, and the program behaves strangely.', '`gcc -MMD` writes the lists for you.'],
+        ['A file called `clean` in the folder.', '`make clean` does nothing: it is “up to date”.', 'Write `.PHONY: clean`.'],
+      ],
+      points: [
+        'Target: needs, then the command.',
+        'Older than one of its needs: make it again.',
+        'Changes travel along the arrows.',
+        'A tab before each command.',
+      ],
+    },
     { t: 'arrange', id: 'chain', title: 'In what order?', goal: 'Build what a target needs first, then the target itself. It prints main.o, prices.o, shop.' },
     {
       t: 'make',

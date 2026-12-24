@@ -7,8 +7,36 @@ const malloc: Page = {
   title: 'A block for as long as you like',
   summary: 'Ask, fill, use, give back.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How many chairs?',
+      scene: 'You plan a wedding. How many guests will come? You know only on the day. So you rent a hall of the right size, and give it back afterwards.',
+      before: 'Without it, you fix the size when you write the program: `int a[1000]`.',
+      trouble: { any: 'With ten numbers, 990 places are wasted. With 1001, the program breaks. And a local array is gone when its function ends.' },
+      idea: { any: 'Ask for memory **while the program runs**, as much as you need. It is yours until you give it back.' },
+      like: [
+        ['question', 'How many guests?', '`n`, known only now'],
+        ['key', 'The key of the hall', 'the address you get'],
+        ['again', 'Giving back the key', { any: '`free(a)`', cpp: '`delete[] a`' }],
+      ],
+      terms: [
+        ['Stack', 'Where local variables live. They go when the function ends.'],
+        ['Heap', 'Memory you ask for, and give back yourself.'],
+        ['Block', 'The piece you get.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-block' },
     { t: 'syntax', id: 'malloc', title: 'Asking and giving back' },
+    {
+      t: 'recipe',
+      title: 'How to borrow memory, and why',
+      steps: [
+        [{ any: 'Ask: `malloc(n * sizeof *a)`.', cpp: 'Ask: `new int[n]`.' }, { any: 'malloc counts bytes, so multiply by the size of one item.', cpp: 'C++ knows the size of one item. You only say how many.' }],
+        [{ any: 'Check for `NULL`.', cpp: 'No check for null.' }, { any: 'It means that there was no room.', cpp: 'If there is no room, new throws an error.' }],
+        ['Fill it before you read it.', 'It holds whatever was there before.'],
+        [{ any: 'Give it back with `free(a)`, once.', cpp: 'Give it back with `delete[] a`, once.' }, 'Nobody does it for you.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'size',
@@ -21,7 +49,39 @@ const malloc: Page = {
         why: 'Nothing in a says how long the block is. You keep the length yourself.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A smaller block, step by step',
+      goal: 'Ask for 2 numbers. Watch who lives longer: the variable, or the block?',
+      algo: 'pl-dyn-block',
+      input: { n: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sizes from outside', 'How many lines has the file? How large is the picture?'],
+        ['Results that outlive the function', 'A function makes a text, and the caller keeps it.'],
+        ['Very large arrays', 'The stack is small, often 8 MB. The heap is not.'],
+      ],
+      avoid: [
+        'A small, fixed size: a normal array is simpler and quicker.',
+        { any: 'The number is known when you write it: `int a[12]`.', cpp: 'Everyday C++: `std::vector` does all of this for you.' },
+      ],
+    },
     { t: 'breakit', id: 'copy', title: 'A copy to play with', say: 'The copy becomes xsha. name should stay asha.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [{ any: 'Writing `malloc(n)` for n ints.', cpp: 'Writing `delete a` for an array.' }, { any: 'Room for a quarter of them. The rest is written over other data.', cpp: 'Undefined: it may seem to work.' }, { any: '`n * sizeof *a`.', cpp: '`delete[]` belongs to `new …[n]`.' }],
+        ['Reading the new block at once.', 'Old rubbish, or zeros by luck.', { any: 'Fill it, or use `calloc`.', cpp: 'Fill it, or write `new int[n]()`.' }],
+      ],
+      points: [
+        'Ask, fill, use, give back.',
+        { any: 'malloc wants bytes.', cpp: 'new wants a type and a number.' },
+        'The block stays when the function ends.',
+        'sizeof the pointer is not the size of the block.',
+      ],
+    },
     { t: 'arrange', id: 'squares', title: 'The whole life of a block', goal: 'Ask for it, fill it, print it, give it back. It prints 0 1 4 9.' },
     {
       t: 'make',
@@ -56,8 +116,35 @@ const grow: Page = {
   title: 'A block that grows',
   summary: 'When it is full, take twice as much.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Moving to a larger flat',
+      scene: 'The family grows, and the flat is full. You can’t build on. You rent a larger one, carry everything over, and give back the old key.',
+      before: 'You could ask for a very large block, to be safe.',
+      trouble: 'Mostly it is wasted. And one day somebody comes with one item more.',
+      idea: 'When the block is full, ask for one **twice as large**, move everything, and go on. That is seldom, so it is cheap.',
+      like: [
+        ['house', 'The flat and its size', '`cap`, the capacity'],
+        ['people', 'How many live there', '`count`'],
+        ['truck', 'Moving', { any: '`realloc`', cpp: 'a new block, a copy, `delete[]`' }],
+      ],
+      terms: [
+        ['Capacity', 'How many items there is room for.'],
+        ['Count', 'How many are in use.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-grow' },
     { t: 'syntax', id: 'grow', title: 'Move into a larger one' },
+    {
+      t: 'recipe',
+      title: 'How to add an item, and why',
+      steps: [
+        ['Is `count` the same as `cap`?', 'Only then is there no room.'],
+        ['If so, get a block twice as large.', 'With one place more each time, everything would move each time.'],
+        [{ any: 'Catch the answer in a second pointer.', cpp: 'Copy the items over, then delete the old block.' }, { any: 'If realloc fails, the old block is still there. Don’t lose its address.', cpp: 'The other way round, they would be gone.' }],
+        ['Store the item at `a[count]`, then add 1 to count.', 'The first free place has the number count.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'copies',
@@ -70,7 +157,38 @@ const grow: Page = {
         why: '1 + 2 + 4 + … + 512 is 1023. Each step costs as much as all before it together.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three items, step by step',
+      goal: 'Put in only 3. How many moves are there, and how much room at the end?',
+      algo: 'pl-dyn-grow',
+      input: { n: '3' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists in other languages', 'Python’s list and Java’s ArrayList grow in this way.'],
+        ['Reading to the end', 'A file with an unknown number of lines.'],
+        ['Building a text', 'Piece by piece, in a block that grows.'],
+      ],
+      avoid: [
+        'You know the number: ask for that size at once.',
+        { any: 'Others hold addresses into the block: after a move, they dangle.', cpp: 'In everyday code: `std::vector` does exactly this.' },
+      ],
+    },
     { t: 'breakit', id: 'push', title: 'Three numbers go in', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [{ any: 'Writing `a = realloc(a, …)`.', cpp: 'Deleting the old block before the copy.' }, { any: 'If it fails, a is NULL and the old block is lost.', cpp: 'The numbers are read from memory that is gone.' }, { any: 'A second pointer first, then a.', cpp: 'New block, copy, delete, in this order.' }],
+        ['Keeping `&a[0]` over a push.', 'After a move it leads to the old place.', 'Keep the number of the item.'],
+      ],
+      points: [
+        'Two numbers: in use, and room.',
+        'Doubling: seldom a move, about 2 copies an item at most.',
+        'After growing, old addresses are worthless.',
+      ],
+    },
     {
       t: 'make',
       id: 'push',
@@ -105,8 +223,35 @@ const objects: Page = {
   title: 'Whose is it?',
   summary: 'One owner gives it back. The others only look.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who brings the book back?',
+      scene: 'You borrow a book and show it to three friends. All may read it. But who takes it back? If nobody knows, it stays away, or two go.',
+      before: 'Without a rule, each function decides for itself whether to give the block back.',
+      trouble: 'One day nobody does, and memory runs out. Or two do, and the program crashes.',
+      idea: 'Every block has **one owner** who gives it back. All others only look.',
+      like: [
+        ['book', 'The book', 'the block'],
+        ['id', 'The one with the library card', 'the **owner**'],
+        ['eye', 'Friends who read along', 'other pointers to it'],
+      ],
+      terms: [
+        ['Owner', { any: 'The part of the program that must call free.', cpp: 'The part of the program that must call delete.' }],
+        ['Borrow', 'To use an address without giving the memory back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-own' },
     { t: 'syntax', id: 'objects', title: 'One struct on the heap' },
+    {
+      t: 'recipe',
+      title: 'How to make and hand over a thing, and why',
+      steps: [
+        [{ any: 'Ask for room: `Point *p = malloc(sizeof *p);`', cpp: 'Make it: `Point* p = new Point{3, 4};`' }, { any: '`sizeof *p` is the size of one Point.', cpp: 'It gets its values at once.' }],
+        [{ any: 'Fill all the fields.', cpp: 'Use it with `p->x`.' }, { any: 'They hold anything before.', cpp: 'p is an address.' }],
+        ['Return the address, and say so in a comment.', 'The caller is the new owner, and must know it.'],
+        [{ any: 'The owner calls `free(p)` at the end.', cpp: 'The owner calls `delete p` at the end.' }, 'Once, and after the last use.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'copy',
@@ -119,7 +264,37 @@ const objects: Page = {
         why: 'With stars, the Points are copied. b = a would have copied the address only.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another point, step by step',
+      goal: 'Make the point 1, 2. Who has its address, and who gives it back?',
+      algo: 'pl-dyn-own',
+      input: { x: '1', y: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Making things', 'A function reads an order, and hands it to you.'],
+        [{ any: '`strdup`', cpp: 'Smart pointers' }, { any: 'It copies a text into a new block. You are the owner.', cpp: '`std::unique_ptr` writes the owner into the type.' }],
+      ],
+      avoid: [
+        'A small struct: return it by value. There is nothing to give back.',
+      ],
+    },
     { t: 'breakit', id: 'make', title: 'Two Points', say: 'It should print 1 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [{ any: 'Calling free on something you only borrowed.', cpp: 'Calling delete on something you only borrowed.' }, 'It is given back twice, or used after it is gone.', 'Only the owner does it.'],
+        ['Losing the last address.', 'The block can never be given back: a leak.', 'Give it back, or hand it on, before p changes.'],
+      ],
+      points: [
+        'One block, one owner.',
+        'Whoever returns a new block says so.',
+        '`*b = *a` copies the thing, `b = a` only the address.',
+        'No owner: a leak. Two owners: a crash.',
+      ],
+    },
     { t: 'arrange', id: 'life', title: 'Make, change, print, give back', goal: 'Put the lines of main in order. It prints 5 2.' },
     {
       t: 'make',
@@ -154,8 +329,36 @@ const bugs: Page = {
   title: 'What can go wrong',
   summary: 'Too late, twice, too short, or never.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The old key still fits',
+      scene: 'You have moved out, but kept a key. It still fits. One evening you walk in and sit down, and another family is at the table.',
+      before: { any: 'You could try your program, and call it right when it works.' },
+      trouble: 'With memory, a wrong program often works for months, and then fails somewhere else.',
+      idea: 'After you give memory back, the address still **looks** right. Soon someone else’s data lives there.',
+      like: [
+        ['key', 'The old key', '`p` after it was given back'],
+        ['people', 'The new family', 'another block, at the same place'],
+        ['cross', 'Throwing the key away', { any: '`p = NULL`', cpp: '`p = nullptr`' }],
+      ],
+      terms: [
+        ['Use after free', 'Reading or writing a block that was given back.'],
+        ['Double free', 'Giving it back twice.'],
+        ['Leak', 'Never giving it back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-dangle' },
     { t: 'syntax', id: 'bugs', title: 'Four mistakes, four habits' },
+    {
+      t: 'recipe',
+      title: 'Four questions for each block, and why',
+      steps: [
+        ['Is it large enough?', 'For a text: letters plus one, for the end mark.'],
+        ['Is it still there?', 'After it was given back, nobody may use any address into it.'],
+        ['Is it given back exactly once?', 'Twice destroys the list of free blocks.'],
+        ['Is it given back on **every** way out?', 'An early `return` easily jumps over it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'again',
@@ -168,7 +371,38 @@ const bugs: Page = {
         why: 'It is quick, and the place is still warm. No rule promises it, though.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'The first block holds 8. What does the old address show later?',
+      algo: 'pl-dyn-dangle',
+      input: { v: '8' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading other people’s code', 'Go to each block with the four questions.'],
+        ['A program that grows and grows', 'Look for ways out that skip the last line.'],
+        ['Security', 'About 70 of 100 serious holes in Chromium are memory mistakes. Half of those are use after free.'],
+      ],
+      avoid: [
+        { any: 'Don’t hunt by eye alone: the tools on the next page see more.', cpp: 'Don’t manage it by hand if a container can: `std::vector`, `std::string`.' },
+      ],
+    },
     { t: 'breakit', id: 'twice', title: 'One block, two names', say: 'It should print chai and then done.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['“It works, so it is right.”', 'Memory that was given back often keeps its old values for a while.', 'Ask the four questions, and let a tool check.'],
+        ['Setting p to null, but not the other pointers.', 'The others still lead to the old place.', 'Know all who hold the address.'],
+      ],
+      points: [
+        'Too short, too late, twice, never.',
+        'An old address can’t be told from a good one.',
+        'The damage often shows somewhere else.',
+        'Null after giving back, one owner, one way out.',
+      ],
+    },
     { t: 'arrange', id: 'change', title: 'Out with the old', goal: 'p gets a new block, and nothing is lost. It prints 1 and 2.' },
     {
       t: 'make',
@@ -209,8 +443,35 @@ const tools: Page = {
   title: 'Tools that see it',
   summary: 'Let the computer count for you.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Count the chairs',
+      scene: 'Before the party you lend out 40 chairs. Afterwards you count 38. Nobody saw it happen. But you know that two are missing, and you ask who had them.',
+      before: 'You could read the code and count what is taken and given back.',
+      trouble: 'In a hundred lines you may find it. In ten thousand, with many ways through, you won’t.',
+      idea: 'Let a tool note **every block that is taken and given back**. At the end it tells what is missing, and who took it.',
+      like: [
+        ['list', 'The list of who took chairs', 'the tool’s notes'],
+        ['checked', 'Counting afterwards', 'the report at the end'],
+        ['person', '“These two were yours”', 'file and line'],
+      ],
+      terms: [
+        ['Sanitizer', 'Checks that the compiler builds into your program.'],
+        ['Debug information', 'With `-g`, a report can name your lines.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-leak' },
     { t: 'syntax', id: 'tools', title: 'What to type' },
+    {
+      t: 'recipe',
+      title: 'How to use them, and why',
+      steps: [
+        ['Compile with `-Wall -Wextra`.', 'The cheapest check: it does not even need a run.'],
+        ['Compile with `-g -fsanitize=address`, and run your tests.', 'It stops at the first bad access.'],
+        ['Read the report from the top.', 'First what happened, then where, then where the block came from.'],
+        ['Repair the first fault, and run again.', 'The others are often only its results.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'quiet',
@@ -223,12 +484,43 @@ const tools: Page = {
         why: 'The system takes everything back at the end. In a server that runs for months, there is no end.',
       },
     },
+    {
+      t: 'worked',
+      title: 'When the first one is kept',
+      goal: { any: 'The same program, with `true` instead of `false`. What is still there at the end?' },
+      algo: 'pl-dyn-leak',
+      input: { first: 'true' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every test run', 'A leak of today is found today, not in a year.'],
+        ['Large programs', 'Google wrote AddressSanitizer, and Chromium is tested with it.'],
+        ['Learning', 'It explains crashes that say only “Segmentation fault”.'],
+      ],
+      avoid: [
+        'The finished program for others: it would be about half as fast, and need more memory.',
+      ],
+    },
     { t: 'project', id: 'asan', title: 'Read a report', say: 'main has a use after free. The first run says nothing. Find the three lines in the second.' },
     {
       t: 'breakit',
       id: 'back',
       title: 'Every block back',
       say: 'Short words are not printed. At the end it should say 0 left.',
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing only the way that works.', 'The leak sits in the way that fails.', 'Test wrong input as well.'],
+        ['Reading only the last line of a report.', 'You see the crash, not its cause.', 'Start at the top: the first line in your own file.'],
+      ],
+      points: [
+        'Warnings, then a sanitizer, then valgrind.',
+        'They see only what the run does.',
+        { any: 'As many frees as mallocs.', cpp: 'As many deletes as news.' },
+        'Leave them on in all your tests.',
+      ],
     },
     {
       t: 'make',

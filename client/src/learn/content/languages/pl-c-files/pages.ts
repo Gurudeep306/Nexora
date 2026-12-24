@@ -7,8 +7,36 @@ const buffer: Page = {
   title: 'First the buffer, then the file',
   summary: 'What you print waits in memory.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why what you print waits',
+      scene: 'A shopkeeper needs small things from the market all day. Walking there for each one would take the whole day. So they collect a list, and go once.',
+      before: 'Without a buffer, each small print would be a request to the system of its own.',
+      trouble: 'A request costs far more than putting a few letters into memory. A program that writes much would mostly wait.',
+      idea: 'C collects what you print, and sends it **in one trip**: when the place is full, when you say so, or when you close.',
+      like: [
+        ['list', 'The list by the door', 'the **buffer**'],
+        ['steps', 'Going to the market', 'writing to the **disk**'],
+        ['bell', '“Go now!”', '`fflush(f)`'],
+      ],
+      terms: [
+        ['Buffer', 'A piece of memory where data waits.'],
+        ['Flush', 'Send on what is waiting.'],
+        ['`FILE *`', 'What fopen hands you. All other file functions want it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-buf' },
     { t: 'syntax', id: 'buffer', title: 'Three ways to empty it' },
+    {
+      t: 'recipe',
+      title: 'How to write a file, and why',
+      steps: [
+        ['Open it with a mode: `"w"` or `"a"`.', '`"w"` begins with an empty file, `"a"` adds at the end.'],
+        ['Ask whether you got `NULL`.', 'The folder may be missing, or the file not yours.'],
+        ['Write with `fprintf`.', 'It works like printf, with the file in front.'],
+        ['Close it with `fclose`.', 'That sends the rest and gives the file back. The system allows only so many open ones.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'too-soon',
@@ -21,7 +49,38 @@ const buffer: Page = {
         why: 'fprintf only fills the buffer. fflush sends it to the file.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three words, step by step',
+      goal: 'Write `we`, `like` and `tea`. When does the file get its first letter?',
+      algo: 'pl-c-fil-buf',
+      input: { w: 'we like tea' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Large exports', 'A million short lines become some thousand trips.'],
+        ['Diaries of a server', 'Such a log is opened with `"a"`, so old lines stay.'],
+        ['Errors', '`stderr` does not wait, so the message is there before a crash.'],
+      ],
+      avoid: [
+        'A line that must be seen at once: call `fflush`, or print to `stderr`.',
+      ],
+    },
     { t: 'breakit', id: 'log', title: 'A diary of three days', say: 'It should print day 1, day 2 and day 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Looking into the file before it is closed.', 'It is empty, or the end is missing.', 'Close it first, or flush.'],
+        ['Looking for a bug with printf before a crash.', 'The last message never shows, so you search in the wrong place.', 'End it with `\\n` and flush, or use `stderr`.'],
+      ],
+      points: [
+        'Printed is not yet written.',
+        'fflush sends now. fclose sends and ends.',
+        '`"w"` empties, `"a"` adds, `"r"` reads.',
+        'Ask for NULL after every fopen.',
+      ],
+    },
     {
       t: 'make',
       id: 'save',
@@ -61,8 +120,35 @@ const lines: Page = {
   title: 'A line that is too long',
   summary: 'fgets takes what fits, and comes back.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A small bag and a long queue',
+      scene: 'You carry sand with a bucket. The heap is larger than the bucket, so you go again, and each time you take what fits. Nothing is lost.',
+      before: 'You could read with `scanf("%s", s)`.',
+      trouble: 'It stops at the first space, and it does not know how large your array is.',
+      idea: '`fgets` takes **what fits**, puts the end mark behind it, and leaves the rest for the next call.',
+      like: [
+        ['box', 'The bucket and its size', '`s` and `sizeof s`'],
+        ['repeat', 'Going again', 'the next call in the **loop**'],
+        ['flag', 'The end of the heap', 'the newline `\\n`, or `NULL`'],
+      ],
+      terms: [
+        ['Line', 'Everything up to and including the next newline.'],
+        ['stdin', 'What comes from the keyboard, or from a file sent into the program.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-fgets', caption: '↵ is the newline. Try 6 places.' },
     { t: 'syntax', id: 'lines', title: 'A whole line, or a piece?' },
+    {
+      t: 'recipe',
+      title: 'How to read lines, and why',
+      steps: [
+        ['Make an array larger than the usual line.', 'Then most lines come in one piece.'],
+        ['Call `fgets` in the test of the loop.', 'It returns NULL when nothing is left, and the loop ends.'],
+        ['Look for the newline with `strchr`.', 'If it is there, you have the end of the line. If not, more follows.'],
+        ['Put `\\0` over it.', 'Else every text ends in a newline, and no comparison is true.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'pieces',
@@ -76,7 +162,39 @@ const lines: Page = {
         why: 'Five characters fit each time: masal, then a cha, then i and the newline.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A larger array, step by step',
+      goal: 'Now s has 6 places. The two lines are `chai` and `tea`. How many calls?',
+      algo: 'pl-c-fil-fgets',
+      input: { w: 'chai tea', n: '6' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings files', 'One setting a line: read it, cut it at the `=`.'],
+        ['Chat and commands', 'A program answers when a line is complete.'],
+        ['Large logs', 'One line in memory at a time, however large the file is.'],
+      ],
+      avoid: [
+        'Pictures and other binary data have no lines. Use `fread`.',
+        'Lines of any length, kept whole: POSIX has `getline`.',
+      ],
+    },
     { t: 'breakit', id: 'greet', title: 'Do I know you?', say: 'The input is asha, so it should print hello.', stdin: 'asha\n' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `gets`.', 'Too long a line writes over other data. C11 took it out.', '`fgets`, with the size.'],
+        ['Counting calls as lines.', 'Long lines count twice.', 'Count newlines.'],
+      ],
+      points: [
+        'fgets reads at most size minus 1 characters.',
+        'The newline stays in the text.',
+        'No newline in it: the line goes on, or the file ended.',
+        'NULL means nothing was read.',
+      ],
+    },
     {
       t: 'make',
       id: 'count-lines',
@@ -119,8 +237,34 @@ const eof: Page = {
   title: 'When is it over?',
   summary: 'Ask the read. feof answers too late.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How do you know the jar is empty?',
+      scene: 'Is there a biscuit left in the tin? It is closed, and you can’t see. You reach in. Your hand comes out empty: now you know.',
+      before: 'Asking first sounds right: `while (!feof(f))`, and then read.',
+      trouble: 'feof knows nothing about the next read. The loop goes round once too often.',
+      idea: 'No function can say “the next read will fail”. So **read first**, and ask whether you got something.',
+      like: [
+        ['hand', 'Reaching in', '`fscanf` or `fgetc`'],
+        ['question', 'Is something in your hand?', '`== 1`, `!= EOF`'],
+        ['box', '“Oh, it was empty”', '`feof`, true only **after** a failed read'],
+      ],
+      terms: [
+        ['EOF', 'End of file: a special answer, not a character in the file.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-eof', caption: 'This program has a famous mistake. Watch the last number.' },
     { t: 'syntax', id: 'eof', title: 'Every read tells you how it went' },
+    {
+      t: 'recipe',
+      title: 'How to read to the end, and why',
+      steps: [
+        ['Put the read itself into the test of the loop.', 'Then the body runs only for something that was really read.'],
+        ['Compare with what success looks like.', '`fscanf` says how many values it got, `fgetc` gives the character.'],
+        ['Work with the value in the body.', 'It is fresh in every pass.'],
+        ['After the loop, ask why it ended.', 'Over, broken, or a word where a number should be?'],
+      ],
+    },
     {
       t: 'lab',
       id: 'apples',
@@ -133,7 +277,38 @@ const eof: Page = {
         why: 'It hands back how many values it filled in. One is not two, so check it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three numbers, step by step',
+      goal: 'The file holds 20, 5 and 40. The loop asks feof, so watch the last pass.',
+      algo: 'pl-c-fil-eof',
+      input: { a: '20 5 40' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Totals of a file', 'Prices, marks, steps: add until nothing comes.'],
+        ['Joining programs', 'In `ls | wc -l`, wc reads until ls has nothing more to say.'],
+        ['Copying', 'One character in, one out, until EOF.'],
+      ],
+      avoid: [
+        'You know how many there are: count with `for`, but still check each read.',
+      ],
+    },
     { t: 'breakit', id: 'twice', title: 'Who is coming?', say: 'It should print asha, then ravi.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `while (!feof(f))`.', 'The last item is used twice.', 'Test the read: `while (fscanf(…) == 1)`.'],
+        ['Keeping `fgetc` in a `char`.', 'It may stop too early, or never.', 'An `int` holds every character, and EOF as well.'],
+      ],
+      points: [
+        'The read tells you. feof only explains it afterwards.',
+        'fscanf: how many values did it get?',
+        'fgetc: a character, or EOF.',
+        'A word among numbers ends the loop too.',
+      ],
+    },
     { t: 'arrange', id: 'no-spaces', title: 'Letter by letter', goal: 'Copy the input without its spaces. It prints teaandmilk.', stdin: 'tea and milk\n' },
     {
       t: 'make',
@@ -174,8 +349,36 @@ const seek: Page = {
   title: 'Bytes, and jumping',
   summary: 'Same size each: any record is one jump away.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Lockers of one size',
+      scene: 'A long wall of lockers, each 40 cm wide. Where is locker 25? You don’t open 24 doors. You measure 24 times 40 cm, and walk there.',
+      before: 'With numbers written as text, you read from the start and count until you are there.',
+      trouble: 'For the last of a million numbers, you read a million.',
+      idea: 'If every record has the **same size**, number k begins at k times that size. Jump there and read one.',
+      like: [
+        ['ruler', 'The width of a locker', '`sizeof x`'],
+        ['steps', 'Walking straight there', '`fseek`'],
+        ['opened', 'Opening just that one', '`fread` of one item'],
+      ],
+      terms: [
+        ['Byte', 'Eight bits, the unit in which sizes are counted.'],
+        ['Binary file', 'It holds the bytes as they lie in memory, not digits to read.'],
+        ['Record', 'One item of the file, always of the same size.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-seek', caption: 'Above each box: the byte where it starts, in the file n.bin.' },
     { t: 'syntax', id: 'seek', title: 'Write, jump, read' },
+    {
+      t: 'recipe',
+      title: 'How to jump, and why',
+      steps: [
+        ['Open with a `b` in the mode, such as `"rb"`.', 'On Windows, text mode changes some bytes on the way.'],
+        ['Work out the place: k times the size.', 'The first record has k = 0 and lies at byte 0.'],
+        ['Go there with `fseek(f, place, SEEK_SET)`.', 'SEEK_SET counts from the start of the file.'],
+        ['Read one, and ask whether `fread` gave 1.', 'A place behind the end is no error for fseek. Only the read shows it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sizes',
@@ -188,7 +391,38 @@ const seek: Page = {
         why: 'As text it has ten digits. As an int it has four bytes, like every other int.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A place that does not exist',
+      goal: 'The file holds 5, 6 and 7. Ask for number 4.',
+      algo: 'pl-c-fil-seek',
+      input: { a: '5 6 7', k: '4' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Databases', 'SQLite keeps its data in pages of one size, so any page is one jump away.'],
+        ['Pictures and sound', 'Go to the second you want to hear, without reading what is before it.'],
+      ],
+      avoid: [
+        'Records of different length, such as lines: there is no place to work out.',
+        'Data for people or other programs: text is easier to read and to repair.',
+      ],
+    },
     { t: 'breakit', id: 'back', title: 'Write it, read it', say: 'It should print 42.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading right after writing.', 'Nothing comes: you stand at the end.', '`rewind` or `fseek` in between.'],
+        ['Using k as the place in bytes.', 'You land in the middle of a number.', 'k times `sizeof x`.'],
+      ],
+      points: [
+        'Place = k × size of one record.',
+        'fseek goes, ftell says where you are.',
+        'fread returns how many items it got.',
+        'Binary is small and quick, text can be read by all.',
+      ],
+    },
     { t: 'arrange', id: 'change', title: 'Change one number', goal: 'The file holds 10, 20 and 30. Change the 20 to 99, and leave the others.' },
     {
       t: 'make',
@@ -232,8 +466,35 @@ const errors: Page = {
   title: 'What went wrong?',
   summary: 'errno holds the reason. Say it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A door that does not open',
+      scene: 'You ring, and nobody opens. A note at the door helps: “Moved to number 12” or “Back at 5”. Without it you only know that it failed.',
+      before: 'You could print “can’t open the file” and stop.',
+      trouble: 'Is the name wrong? Is it not yours? Is the disk gone? Whoever reads it has to guess.',
+      idea: 'A call that fails says so with its result. The **reason** it leaves in `errno`. Turn that into words, and add what you tried.',
+      like: [
+        ['door', 'Nobody opens', '`f == NULL`'],
+        ['note', 'The note', '`errno`'],
+        ['loud', 'Reading it aloud', '`perror(name)`'],
+      ],
+      terms: [
+        ['errno', 'A number that a failed call sets: the reason.'],
+        ['stderr', 'The way out for messages, apart from the results.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-err', caption: 'Try marks.txt, and secret.txt.' },
     { t: 'syntax', id: 'errors', title: 'NULL says that, errno says why' },
+    {
+      t: 'recipe',
+      title: 'How to report a failure, and why',
+      steps: [
+        ['Ask right after the call whether it failed.', 'Later calls may change errno.'],
+        ['Say what you tried, with the name.', '“No such file” helps little if ten files are open.'],
+        ['Add the reason: `perror(name)`.', 'It puts errno into words, on stderr.'],
+        ['Give up, or go on with something sensible.', 'Whatever you choose, never use the NULL.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'reason',
@@ -246,7 +507,37 @@ const errors: Page = {
         why: 'The system has a sentence for every number. perror prints the same one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A file you may not read',
+      goal: 'Now the name is `secret.txt`. Which reason comes out?',
+      algo: 'pl-c-fil-err',
+      input: { name: 'secret.txt' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The tools you type', '`cat nofile` prints the name and “No such file or directory”: this very text.'],
+        ['Programs that run alone', 'At night nobody watches. The message is all you have in the morning.'],
+      ],
+      avoid: [
+        'A missing file may be normal, as on the first start. Then begin with defaults, and stay quiet.',
+      ],
+    },
     { t: 'breakit', id: 'first-day', title: 'The very first day', say: 'There is no list yet, so it should print no list yet.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking errno without a failure.', 'It holds an old reason, and you report an error that is none.', 'First the result of the call, then errno.'],
+        ['Printing only “error”.', 'Whoever reads it can do nothing.', 'What you tried, and why it failed.'],
+      ],
+      points: [
+        'Every call on files can fail.',
+        'NULL says that it failed, errno says why.',
+        'perror prints it, strerror hands you the text.',
+        'Messages go to stderr, results to stdout.',
+      ],
+    },
     {
       t: 'make',
       id: 'load',
