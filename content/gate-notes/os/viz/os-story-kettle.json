@@ -1,0 +1,500 @@
+{
+ "version": 1,
+ "title": "Waiting for a slow thing",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "You have work to do, and you also need hot water. The kettle takes four minutes. You are the CPU, the kettle is a device.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "u",
+   "icon": "user",
+   "label": "You (CPU)",
+   "cx": 130,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 65,
+    "cy": 55
+   }
+  },
+  {
+   "type": "icon",
+   "id": "h",
+   "icon": "users",
+   "label": "Helper (DMA)",
+   "hidden": true,
+   "cx": 320,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55
+   }
+  },
+  {
+   "type": "icon",
+   "id": "k",
+   "icon": "coffee",
+   "label": "Kettle (device)",
+   "cx": 510,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 275,
+    "cy": 55
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e",
+   "hidden": true,
+   "from": "u",
+   "to": "k"
+  },
+  {
+   "type": "text",
+   "id": "tl",
+   "text": "Your minutes",
+   "size": 13,
+   "tone": "muted",
+   "x": 320,
+   "y": 158,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "m0",
+   "label": "",
+   "size": 13,
+   "x": 120,
+   "y": 172,
+   "w": 94,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 155,
+    "w": 74
+   }
+  },
+  {
+   "type": "box",
+   "id": "m1",
+   "label": "",
+   "size": 13,
+   "x": 222,
+   "y": 172,
+   "w": 94,
+   "h": 44,
+   "narrow": {
+    "x": 93,
+    "y": 155,
+    "w": 74
+   }
+  },
+  {
+   "type": "box",
+   "id": "m2",
+   "label": "",
+   "size": 13,
+   "x": 324,
+   "y": 172,
+   "w": 94,
+   "h": 44,
+   "narrow": {
+    "x": 172,
+    "y": 155,
+    "w": 74
+   }
+  },
+  {
+   "type": "box",
+   "id": "m3",
+   "label": "",
+   "size": 13,
+   "x": 426,
+   "y": 172,
+   "w": 94,
+   "h": 44,
+   "narrow": {
+    "x": 251,
+    "y": 155,
+    "w": 74
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 250,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 365
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First way: you stand there and look. Ready? No. Ready? No. After four minutes the water boils. You have done nothing else.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "stare"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "stare"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "stare"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "stare"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "0 minutes of work"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Polling"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second way: a kettle that whistles. You switch it on and go back to your work.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Do something else meanwhile"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It whistles. You put your work aside, take the water, and go on where you stopped.",
+   "patches": [
+    {
+     "id": "k",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "fetch"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "One short interruption"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "An interrupt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now imagine that it whistles for every single cup, and you need a hundred. You hardly get anything done, although you never wait.",
+   "patches": [
+    {
+     "id": "k",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "u",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "fetch"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "fetch"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "fetch"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "fetch"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "100 cups, 100 whistles"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Too many interruptions"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Third way: a helper. You say once: fill these hundred cups and put them on that table.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "work"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "One order"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "DMA"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The helper calls you once, when all is done. Now and then the helper needs the narrow door just when you do. Then you wait for a moment.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "done!"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "100 cups, 1 call"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One interrupt for a whole block"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -70,8 +70,8 @@ def notebook():
            s5=I, s9={**A, "label": "3"}, l="page 4 says: go to 9", t="Any free page will do", say="Linked")
     s.step("Part 4 goes to page 2, and page 9 says so. To find part 4 you must read all the notes on the way: 3, 4, 9, 2.",
            s2={**A, "label": "4"}, s3=W, s4=W, s9=W, l="3, then 4, then 9, then 2", t="4 pages read to reach part 4", say="Easy to grow, slow to jump")
-    s.step("The third way: keep one page, here page 8, only for a list of your pages. Now you can jump.",
-           s3=I, s4=I, s9=I, s2=I, s8={**G, "label": "list"}, l={**G, "label": "list: 3, 4, 9, 2"}, t="One page just for the list", say="Indexed")
+    s.step("The third way: keep one page, here page 8 (marked L), only for a list of your pages. Now you can jump.",
+           s3=I, s4=I, s9=I, s2=I, s8={**G, "label": "L"}, l={**G, "label": "list: 3, 4, 9, 2"}, t="One page just for the list", say="Indexed")
     s.step("Part 4? Look at line 4 of the list and go to page 2. Two steps for every part, near or far. Unix files work with such lists.",
            s2=A, t="2 pages read to reach part 4", say="Grow and jump, for one extra page")
     s.save()
@@ -89,7 +89,7 @@ def courier():
     s.text("t", (320, 205), (170, 205), "", size=15)
     s.text("say", (320, 260), (170, 310), "", size=15, weight="bold")
     wait = {f"h{k}": W for k in (0, 1, 8, 9)}
-    s.step("In the order of the calls: first up to house 9.", **wait, c={**A, "at": at(9)}, h9=A, t="4 to 9: 5 steps", say="First come, first served")
+    s.step("In the order of the calls: first up to house 9.", **{**wait, "h9": A}, c={**A, "at": at(9)}, t="4 to 9: 5 steps", say="First come, first served")
     s.step("Then all the way down to house 0.", c={"at": at(0)}, h0=A, t="5 + 9 = 14 steps", say="Past 8 and 1, without stopping")
     s.step("Up again to 8, and down again to 1. The courier has driven through the street four times.",
            c={"at": at(1)}, h8=A, h1=A, t="5 + 9 + 8 + 7 = 29 steps", say="29 steps")

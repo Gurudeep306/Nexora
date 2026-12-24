@@ -613,7 +613,7 @@
    ]
   },
   {
-   "caption": "The third way: keep one page, here page 8, only for a list of your pages. Now you can jump.",
+   "caption": "The third way: keep one page, here page 8 (marked L), only for a list of your pages. Now you can jump.",
    "patches": [
     {
      "id": "s3",
@@ -648,7 +648,7 @@
      "set": {
       "tone": "info",
       "fill": "info",
-      "label": "list"
+      "label": "L"
      }
     },
     {
