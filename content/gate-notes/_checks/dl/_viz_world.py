@@ -80,6 +80,9 @@ def tint(tone, *ids):
 
 
 def say(i, text, tone=None):
+    """Change a text. The line under the drawing ("note") goes back to quiet unless a tone is given."""
+    if i == "note" and not tone:
+        tone = "muted"
     return [(i, {"text": text, **({"tone": tone} if tone else {})})]
 
 

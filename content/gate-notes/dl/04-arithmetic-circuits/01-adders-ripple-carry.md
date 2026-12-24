@@ -889,7 +889,7 @@ $\max(1, 0) + 1 = 2$. The latest are $s_{n-1}$ at $2n$ and $c_n$ at $2n + 1$.
 
 The bounds are reached: with $c_0 = 1$, $a_i \ne b_i$ for every $i$, the path
 $a_0 \to p_0 \to t_0 \to c_1 \to t_1 \to \dots \to c_n$ is sensitised (every AND sees its other
-input at 1, every OR its other input at 0), so $c_n$ really changes at $2n + 1$. The check script
+input at 1, every OR its other input at 0), so $c_n$ really changes at $2n + 1$. A program
 confirms the arrival times on the netlists for $n$ up to 16. ∎
 :::
 
@@ -1072,7 +1072,7 @@ propagating, the carry in itself must wait for $p_0$, and the adder needs $2n + 
 
 :::aside{#data-dependent title="Further depth: the average carry chain is short" depth="deep"}
 The worst case grows like $n$, but for random operands the longest propagate run is only about
-$\log_2 n$ bits long (each extra bit of a run halves its probability). Our check script measures
+$\log_2 n$ bits long (each extra bit of a run halves its probability). A program measures
 it: for random 32-bit operands the mean longest chain is about 4.3, close to $\log_2 32 = 5$.
 
 Some early machines exploited this with **asynchronous** adders that signal "done" as soon as the

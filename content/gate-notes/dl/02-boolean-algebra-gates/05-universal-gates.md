@@ -240,7 +240,7 @@ XNOR, which no two NAND gates make. So $P \ne Q$, and with three gates in total 
 the inputs and at most **two** earlier gates, $g_1$ (a NAND of inputs) and $g_2$ (which may read $g_1$).
 The first gate is $(AB)' = 1110$, $A' = 1100$ or $B' = 1010$ (outputs for rows 00, 01, 10, 11), and none
 of these, nor $A$ or $B$, is 1 on both 00 and 11. So at most one of $P, Q$ (namely $g_2$) can be
-suitable, never both. Hence three gates never suffice; our check script confirms it by trying every
+suitable, never both. Hence three gates never suffice; a program confirms it by trying every
 circuit.
 :::
 

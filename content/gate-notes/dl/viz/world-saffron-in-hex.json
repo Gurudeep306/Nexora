@@ -874,7 +874,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One symbol for each group"
+      "text": "One symbol for each group",
+      "tone": "muted"
      }
     }
    ]
@@ -957,7 +958,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Short for people, exact for the machine"
+      "text": "Short for people, exact for the machine",
+      "tone": "muted"
      }
     },
     {

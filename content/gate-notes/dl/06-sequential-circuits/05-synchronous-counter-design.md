@@ -18,24 +18,39 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Counters and registers, lesson 2 of 3.* [Lesson 4](lesson:ripple-counters) built counters in
-which each flip-flop clocks the next. They are cheap, but they are slow, they show false states,
-and they can only count in binary.
+The museum counter went from 3 to 4 by way of 2 and 0, because each wheel had to wait for a push from its
+neighbour. Now give every wheel its own small motor, and let **one whistle** move them all. Then nobody
+waits. But how does a wheel know, before the whistle, whether it should turn?
 
-This lesson builds the other kind: **synchronous** counters, in which one clock drives every
-flip-flop and a little combinational logic in front of the flip-flops decides which bits change.
-That one change of wiring buys two things.
+Somebody must give it a note: **flip** or **stay**. And once you write notes, why count 1, 2, 3 at all?
+Festival lights may just as well run 1, 4, 2, 3.
 
-The counter becomes **fast** (every bit settles one flip-flop delay after the edge, whatever the
-width), and it becomes **programmable**: by choosing the logic we can make the flip-flops step
-through **any** sequence we like, a Gray code, a jumbled order such as 1, 4, 2, 3, a counter that
-saturates at its top value, or a counter that goes up or down on command. We will learn the one
-design procedure that produces all of them (state table, excitation columns, K-maps, equations),
-see why D, T and JK flip-flops give different but equally correct circuits, and then meet the two
-places where students and even textbooks go wrong: sequences that **repeat values** (the state is
-not the output) and **unused states** that can trap the counter for ever (lock-out).
+:::why{#why-sync title="Why synchronous counters exist" depth="quick"}
+- **The problem:** Count fast, with no false numbers in between, and step through **any** order that you choose.
+- **The obvious way:** Use the ripple counter of [Lesson 4](lesson:ripple-counters), and wait until it has settled.
+- **Where it hurts:** The wait grows with every stage. And a ripple counter can only count in binary.
+- **The idea:** One clock drives all flip-flops. A few gates look at the present number and tell each flip-flop what to do at the next edge. Change the gates, and you change the order.
+:::
 
-Ten GATE questions from 1991 to 2026 test exactly these ideas.
+:::viz{#world-whistle spec="world-all-wheels-at-once" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-sync depth="quick"}
+- **Synchronous counter:** all flip-flops change at the same clock edge.
+- **Next-state column:** for each state, the state that must follow it.
+- **Excitation:** the flip-flop inputs that cause a wanted change, such as 0 → 1.
+- **Unused state:** a pattern that is not in your list. The flip-flops can still land in it.
+- **Self-starting:** from every unused state the counter finds its way back.
+- **Lock-out:** it does not, and runs round the unused states for ever.
+:::
+
+By the end of this lesson you can:
+
+- design a counter for any sequence, with D, T or JK flip-flops, by one procedure;
+- handle sequences that **repeat a value**, where the number shown is not enough to know the state;
+- check the unused states, and cure a lock-out.
+
+Ten GATE questions from 1991 to 2026 test exactly this.
 
 ## Where this fits
 
@@ -130,7 +145,7 @@ $T_i = Q_0 \cdots Q_{i-1}$ in the characteristic equation $Q_i^+ = T_i \oplus Q_
 is the case where every column toggles. For subtraction a **borrow** passes through a column that held 0, which gives
 $T_i = \overline{Q_0} \cdots \overline{Q_{i-1}}$. ∎
 
-**Check by design.** Asking `seqlib.design_counter` for the sequence 0, 1, …, 7 with T flip-flops returns exactly
+**Check by design.** Running the design procedure by program for the sequence 0, 1, …, 7 with T flip-flops returns exactly
 $T_0 = 1$, $T_1 = Q_0$, $T_2 = Q_1Q_0$, and for 0 … 15 it adds $T_3 = Q_2Q_1Q_0$. The same request with D flip-flops returns
 $D_0 = \overline{Q_0}$, $D_1 = \overline{Q_1}Q_0 + Q_1\overline{Q_0}$ and $D_2 = Q_2\overline{Q_1} + Q_2\overline{Q_0} + \overline{Q_2}Q_1Q_0$:
 correct, but much bigger. That is why binary counters are built from T (or JK) flip-flops.
@@ -306,6 +321,13 @@ cascaded chips.
 :::
 ::::
 
+:::world{#world-sync depth="quick"}
+- **The program counter:** it steps to the next instruction at a clock edge, and can also be loaded with a new address for a jump. It is a synchronous counter with a "load" input.
+- **Stepper motors:** in a printer the coils must be switched in a fixed order. A small counter steps through that order, and backwards to turn the other way.
+- **Gray-code counters:** when a count is read by a circuit with another clock, only one bit may change at a time. Then the reader is never more than one step wrong.
+- **What it costs:** more gates, and every flip-flop is clocked at full speed. For a slow, tiny divider the ripple counter is still the better choice.
+:::
+
 ## The design procedure
 
 :::intuition{#procedure-intuition title="A to-do list for every wheel" depth="standard"}
@@ -364,7 +386,7 @@ In a row with $Q = 1$ it is $Q^+ = \overline{K}$, so $K = \overline{Q^+}$ is for
 *SR.* $Q^+ = S + \overline{R}Q$ with $SR = 0$. From $Q = 0$: $Q^+ = S$, so $S = Q^+$; if $Q^+ = 1$ then $S = 1$ forces $R = 0$, otherwise $R$ is
 free. From $Q = 1$: $Q^+ = S + \overline{R}$; to stay at 1 we need $R = 0$ (then $S$ is free), to go to 0 we need $S = 0$ and $R = 1$. ∎
 
-**Check.** `seqlib.excitation`, which finds the inputs by trying all of them, returns exactly these entries for all four types and all
+**Check.** A program that finds the inputs by trying all of them returns exactly these entries for all four types and all
 four transitions.
 :::
 
@@ -722,8 +744,8 @@ $\lambda$ different states, at least $L$, and $k$ flip-flops hold at most $2^k$ 
 Conversely, a mod-$L$ counter with $\lceil \log_2 L \rceil$ flip-flops visits $L$ different states in a cycle; define $f(S_j) = z_j$ for the $j$-th state.
 That is a legal output function because the states are different. ∎
 
-**Check by simulation.** `seqlib.counter_states_needed` returns the minimal period: 8 for 0, 0, 1, 1, 2, 2, 3, 3, and 6 for 0, 1, 0, 2, 0, 3, so
-`ff_count` gives 3 flip-flops in both cases.
+**Check by simulation.** A program that looks for the shortest period finds 8 for 0, 0, 1, 1, 2, 2, 3, 3, and 6 for 0, 1, 0, 2, 0, 3, so
+both need 3 flip-flops.
 :::
 
 :::trap{#trap-distinct-values title="Counting distinct values instead of positions" depth="standard"}
@@ -795,8 +817,7 @@ only one successor), so $C$ consists of unused states, and a run started on $C$ 
 (3) The 0 → 3 → 5 → 6 counter below has two minimal JK designs of zero gates each: one has the lock-out cycle 001 → 010 → 100 → 111 → 001, the other sends every
 unused state into $M$ in one clock. ∎
 
-**Check by simulation.** `seqlib.self_starting` follows every state of the designed circuit to its cycle; `autonomous_cycles` lists all cycles. Both are run on
-every design in this lesson.
+**Check by simulation.** For every design in this lesson, a program followed every state to its cycle and listed all the cycles.
 :::
 
 The classic example is a counter that is easy to present as finished, and at least one set of revision notes does.
@@ -805,8 +826,8 @@ The classic example is a counter that is easy to present as finished, and at lea
 Design a counter for 0 → 3 → 5 → 6 → 0 with JK flip-flops $A$, $B$, $C$ ($A$ the MSB). The used
 states are 000, 011, 101, 110; the unused states 001, 010, 100, 111 are don't-cares. One minimal
 solution is $$J_A = K_A = Q_B, \qquad J_B = K_B = 1, \qquad J_C = K_C = \overline{Q_B}$$ (every
-stage is a T stage: $T_A = Q_B$, $T_B = 1$, $T_C = \overline{Q_B}$; `seqlib.design_counter` with
-T flip-flops returns exactly these).
+stage is a T stage: $T_A = Q_B$, $T_B = 1$, $T_C = \overline{Q_B}$; the design procedure with
+T flip-flops gives exactly these).
 
 On the main cycle it is perfect: 000 → 011 → 101 → 110 → 000. Now start it in 001: $Q_B = 0$, so
 A holds, B toggles to 1, and C toggles ($\overline{Q_B} = 1$) to 0: **010**. From 010: A toggles,
@@ -938,7 +959,7 @@ Lock-out cycle 001 → 010 → 100 → 111 → 001, of length 4.
 :::
 
 :::answer
-**Not self-starting:** all four unused states lie on a lock-out cycle. This is the counter of the trap above; seqlib's `autonomous_cycles` finds exactly two
+**Not self-starting:** all four unused states lie on a lock-out cycle. This is the counter of the trap above; following all eight states gives exactly two
 cycles, [000, 011, 101, 110] and [001, 010, 100, 111].
 :::
 ::::
@@ -993,10 +1014,11 @@ To find the state sequence of a given synchronous counter:
 A question may draw part of a counter and ask for a missing input (GATE 2004: "to complete the
 circuit, X should be …").
 
-Do not test the options one by one against the figure: design the missing input from the state
-table as in the procedure (its excitation column, minimised), check the **given** part of the
-circuit against its own column (a free consistency check that your bit order is right), and then
-match the options, expecting an option that equals the **other** input's equation as a trap.
+Do not test the options one by one against the figure.
+
+1. Design the missing input from the state table, as in the procedure: its excitation column, minimised.
+2. Check the **given** part of the circuit against its own column. This tells you for free that your bit order is right.
+3. Then match the options. Expect a trap: an option that equals the equation of the **other** input.
 :::
 
 :::trap{#trap-t-qbar title="A T stage with T = Q̄ does not toggle" depth="standard"}

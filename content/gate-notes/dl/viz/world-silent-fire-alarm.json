@@ -411,7 +411,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Should ring, rings: the button works"
+      "text": "Should ring, rings: the button works",
+      "tone": "muted"
      }
     }
    ]
@@ -465,7 +466,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Should ring, rings: the fault is hidden"
+      "text": "Should ring, rings: the fault is hidden",
+      "tone": "muted"
      }
     }
    ]

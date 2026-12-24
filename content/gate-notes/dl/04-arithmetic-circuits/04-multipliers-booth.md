@@ -238,7 +238,7 @@ the longest path of our $n \times n$ ripple-row array is $6(n - 1)$ gate delays:
 18 (the path in the animation: one AND, then row 1's carry chain, then down and along each later
 row).
 
-The check script measures it on the netlists: 6, 12, 18, 24, 30, 36, 42 for $n = 2 \dots 8$,
+A program measures it on the netlists: 6, 12, 18, 24, 30, 36, 42 for $n = 2 \dots 8$,
 growing by exactly 6 per extra bit.
 :::
 
@@ -427,7 +427,7 @@ cycle first sets $C\,A \leftarrow A + q_kM$ (C keeps the carry, so nothing is lo
 $(A + q_kM)\,2^k + T_k = M \cdot (q_k \dots q_0)$. The shift then replaces $C\,A$ by $\lfloor C\,A / 2 \rfloor$ and puts its low bit on top of
 $T_k$, giving $T_{k+1} = (C\,A \bmod 2)\,2^k + T_k$; so $\lfloor C\,A/2 \rfloor \cdot 2^{k+1} + T_{k+1} = C\,A \cdot 2^k + T_k$, the same value. ✓
 
-After $n$ cycles $T_n$ is the whole Q register: $A \cdot 2^n + Q = M \times Q$. The check script also verifies the trace against
+After $n$ cycles $T_n$ is the whole Q register: $A \cdot 2^n + Q = M \times Q$. A program also verifies the trace against
 integer multiplication for every 4-bit $M$ and $Q$. ∎
 :::
 

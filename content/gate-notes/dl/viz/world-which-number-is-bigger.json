@@ -259,7 +259,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Equal so far: look at the next place"
+      "text": "Equal so far: look at the next place",
+      "tone": "muted"
      }
     }
    ]
@@ -352,7 +353,8 @@
     {
      "id": "note",
      "set": {
-      "text": "The first difference decides"
+      "text": "The first difference decides",
+      "tone": "muted"
      }
     }
    ]
@@ -450,7 +452,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Rule: the number of 1s is always even"
+      "text": "Rule: the number of 1s is always even",
+      "tone": "muted"
      }
     }
    ]
@@ -507,7 +510,8 @@
     {
      "id": "note",
      "set": {
-      "text": "It knows that a bit flipped, but not which one"
+      "text": "It knows that a bit flipped, but not which one",
+      "tone": "muted"
      }
     }
    ]

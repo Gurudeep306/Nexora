@@ -644,7 +644,7 @@ delay questions stay with the hardware in Chapter 4.)
 
 ## Practice
 
-Our own questions; every answer is computed by `l10_multiplication_booth.py`.
+Our own questions; every answer is worked out by a program too.
 
 :::practice{id="nx-dl-01-10-q01" depth="standard"}
 :::

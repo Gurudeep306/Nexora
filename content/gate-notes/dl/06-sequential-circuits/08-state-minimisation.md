@@ -18,21 +18,36 @@ sources:
 updated: "2026-10-20"
 ---
 
-*State machines, lesson 2 of 2.* [Lesson 7](lesson:finite-state-machines) turned word problems
-into state tables and state tables into flip-flops and gates. It did not ask whether the table
-had **too many states**.
+A designer draws the metro gate with three states: "locked", "paid" and "paid twice". It works. A
+colleague looks at the table and says: "Tell me one thing that the gate does differently after 'paid' and
+after 'paid twice'." Nobody can name one. So why pay for both?
 
-Tables written by hand often do: two states that were invented for different reasons ("I have
-just seen a 0", "I have just been reset") may turn out to behave identically for every input that
-could ever follow.
+Tables written by hand often have such twins. They were invented for different reasons, and they behave the
+same.
 
-Such states are **equivalent**, and a machine that keeps both of them pays for a state it does
-not need: possibly an extra flip-flop, and certainly extra rows in every K-map.
+:::why{#why-minimisation title="Why we remove states" depth="quick"}
+- **The problem:** Three states need two flip-flops, two states need one. Extra states also make every K-map bigger.
+- **The obvious way:** Look at the table, and merge the rows that look alike.
+- **Where it hurts:** Some twins do **not** look alike. Their rows point to different states, which are twins themselves. In a table of ten states you will miss them, or merge two that you should not.
+- **The idea:** Turn the question round. First separate the states whose outputs differ. Then separate those that lead to separated ones. Repeat until nothing changes. What was never separated is the same state.
+:::
 
-This lesson makes "behave identically" precise, proves the two standard procedures that find all
-equivalent states (**partition refinement** and the **implication table**), shows how to count
-the states a word specification needs without drawing a table at all, and ends with what
-minimisation buys in hardware and what it does not.
+:::viz{#world-twins spec="world-two-notes-that-say-the-same" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-minimise depth="quick"}
+- **Equivalent states:** no sequence of inputs can ever show a difference between them.
+- **Distinguishable:** at least one input sequence gives different outputs.
+- **Partition:** the states sorted into groups. Each round splits the groups further.
+- **Implication table:** the same question asked for every pair: "these two are equal **if** those two are".
+- **Unreachable state:** a state that the machine can never enter. It can simply go.
+:::
+
+By the end of this lesson you can:
+
+- find all equivalent states with partition refinement and with the implication table;
+- count the states that a description needs, **without drawing a table**;
+- say what fewer states save in hardware, and when they save nothing.
 
 ## Where this fits
 
@@ -185,6 +200,13 @@ $p \equiv q$ means the same output sequence for **every** input string. It is an
 preserved by every transition, and each class can be merged into one state without changing the behaviour.
 $k$-equivalence is the same test limited to $k$ transitions, and one more step of look-ahead is "same outputs now,
 $k$-equivalent next states".
+:::
+
+:::world{#world-minimise depth="quick"}
+- **Chip design programs:** they look for equivalent states in a described machine before they choose the bit codes.
+- **Word search:** tools that turn a search pattern into a state machine often shrink it with this same method, so that its table takes less memory.
+- **Menus and forms:** two screens that show the same thing and lead to the same places can be one screen. Finding them keeps a program small.
+- **When it saves nothing:** going from 8 states to 6 still needs three flip-flops. And sometimes a designer keeps an extra state on purpose, because it makes the gates simpler or the design easier to read.
 :::
 
 ## Partition refinement, round by round

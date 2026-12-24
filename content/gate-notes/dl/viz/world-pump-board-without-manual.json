@@ -481,7 +481,8 @@
     {
      "id": "note",
      "set": {
-      "text": "LW: tank is low and the well has water"
+      "text": "LW: tank is low and the well has water",
+      "tone": "muted"
      }
     }
    ]
@@ -512,7 +513,8 @@
     {
      "id": "note",
      "set": {
-      "text": "M′: the motor is not hot"
+      "text": "M′: the motor is not hot",
+      "tone": "muted"
      }
     }
    ]
@@ -543,7 +545,8 @@
     {
      "id": "note",
      "set": {
-      "text": "LWM′: all three together"
+      "text": "LWM′: all three together",
+      "tone": "muted"
      }
     }
    ]

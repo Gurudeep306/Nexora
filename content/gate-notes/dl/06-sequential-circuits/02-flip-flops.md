@@ -19,20 +19,36 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Storage elements, lesson 2 of 3.* [Lesson 1](lesson:latches) built a one-bit memory from two
-cross-coupled gates and then hit a wall: a latch is **transparent** while it is enabled, so if
-its output feeds back into its own input (as in every counter, register and state machine), the
-bit can change again and again during one enable pulse.
+A token display shows 5. You press "next" once, and it jumps to 9. The button is fine, and so is the
+counter's arithmetic. The trouble is that your finger stayed down for a tenth of a second, and for the
+circuit that is a very long time. It went on counting for as long as you pressed.
 
-This lesson builds the storage element that makes those loops safe, the **flip-flop**, which
-listens to its inputs only at one instant, the **edge** of a clock.
+How do you tell a circuit: **once per press, however long the press is**?
 
-We will build one from two latches (the **master–slave** pair), meet the four flip-flop types
-GATE uses (SR, JK, D and T) with their characteristic equations, see why a level-sensitive JK
-misbehaves (**race-around**), learn the **excitation tables** that run every design problem
-backwards, convert any flip-flop into any other, and finish with the timing rules (setup, hold,
-clock-to-Q, maximum clock frequency) and the method for reading the timing-diagram questions that
-GATE loves.
+:::why{#why-flip-flops title="Why flip-flops exist" depth="quick"}
+- **The problem:** In a counter, the new value is worked out from the old one and stored in the same place. That must happen exactly once per tick.
+- **The obvious way:** Use the latch of [Lesson 1](lesson:latches), and open it with the clock.
+- **Where it hurts:** The latch is open the whole time the clock is 1. The new value runs round the loop and is counted again, and again.
+- **The idea:** Listen only at the **moment** when the clock changes, not while it is high. Two latches in a row do that: one door closes before the other opens.
+:::
+
+:::viz{#world-press spec="world-one-press-one-count" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-flip-flops depth="quick"}
+- **Clock:** a signal that keeps switching between 0 and 1. It is the common beat of the circuit.
+- **Edge:** the moment of the change. Rising is from 0 to 1, falling is from 1 to 0.
+- **Flip-flop:** a one-bit memory that looks at its input only at an edge.
+- **$Q$ and $Q^+$:** the stored bit now, and the bit after the next edge.
+- **Characteristic table:** given the inputs, what will $Q^+$ be? The **excitation table** asks the reverse.
+- **Setup and hold time:** how long the input must stay still before and after the edge.
+:::
+
+By the end of this lesson you can:
+
+- build a flip-flop from two latches, and use the four types SR, JK, D and T;
+- explain why a level-sensitive JK runs wild (**race-around**), and turn any type into any other;
+- find the highest clock frequency of a circuit, and read the timing diagrams that GATE loves.
 
 ## Where this fits
 
@@ -138,6 +154,13 @@ after that edge; between edges it ignores its inputs. A latch is transparent for
 enable is active. Read inputs just before the edge; move outputs just after it.
 :::
 
+:::world{#world-flip-flops depth="quick"}
+- **Every register of a processor:** at each clock edge thousands of flip-flops take a new value at the same moment. Between the edges the gates have time to work it out.
+- **"3 GHz":** it means three billion edges per second. The slowest path, plus setup time and flip-flop delay, must fit between two of them.
+- **Data on a wire:** a receiver takes a bit at the clock edge, in the middle of the bit, where the signal is steady.
+- **When an input ignores the clock:** a key press may come exactly at the edge. The flip-flop may then hesitate for a while. So such signals go through two flip-flops in a row first.
+:::
+
 ## Building an edge from two latches: master–slave
 
 :::intuition{#ms-intuition title="Two doors of an airlock" depth="standard"}
@@ -206,7 +229,7 @@ closed" is not defined: the master latch closes on a changing input, which is th
 place. Real flip-flops therefore require $D$ to be stable for a setup time before the edge and a hold time after
 it; we make that precise in the timing section.
 
-**Sanity check.** The animation below and `seqlib.scope` in mode `ms` show it on a waveform: the master trace
+**Sanity check.** The animation below shows it on a waveform: the master trace
 copies $D$ throughout each high phase, and $Q$ steps only at the falling edges, to the master's last value.
 :::
 
@@ -234,7 +257,7 @@ An edge-triggered JK would have sampled $J = 0$ at the edge and stayed at 0. Suc
 called **pulse-triggered** rather than edge-triggered: its inputs must be stable for the whole
 high phase, not just around the edge.
 
-`seqlib.scope` (mode `ms`) reproduces it: a JK with $Q = 0$, $K = 0$ and a one-tick pulse on $J$
+A simulation shows the same: a JK with $Q = 0$, $K = 0$ and a one-tick pulse on $J$
 in the middle of the high phase ends the clock cycle with $Q = 1$.
 
 The cure is the true edge-triggered design, or a master–slave D flip-flop (a D master has no
@@ -321,8 +344,8 @@ T with $T = 0$: $0 \oplus Q = Q$; with $T = 1$: $1 \oplus Q = \overline{Q}$.
 
 The JK equation with $K = \overline{J}$ becomes $J\,\overline{Q} + J\,Q = J$: a JK with
 $K = \overline{J}$ is a D flip-flop, and with $J = K = T$ it becomes
-$T\overline{Q} + \overline{T}Q$, a T flip-flop. `seqlib.char_table` tries every row of all four
-types and agrees with all four equations.
+$T\overline{Q} + \overline{T}Q$, a T flip-flop. Trying every row of all four
+types by program agrees with all four equations.
 :::
 
 :::note{#erratum-d400 title="Two misprints to recognise" depth="standard"}
@@ -512,7 +535,7 @@ were already switching), which is why we count starts, not completions inside th
 The count is 1 exactly when $\lceil t_w / t_{pd} \rceil = 1$, i.e. $0 < t_w \le t_{pd}$; for $t_w > t_{pd}$ it is at
 least 2. ∎
 
-**Sanity check.** `seqlib.scope` in mode `latch` with the clock high for $w$ ticks and $t_{pd} = 4$ ticks gives
+**Sanity check.** A simulation with the clock high for $w$ ticks and $t_{pd} = 4$ ticks gives
 1, 1, 1, 1 toggles for $w = 1 \dots 4$, then 2 for $w = 5 \dots 8$, 3 for $w = 9 \dots 12$: exactly
 $\lceil w / 4 \rceil$.
 :::
@@ -661,8 +684,8 @@ $S = 0, R = 1$. $1 \to 1$: hold (00) or set (10): $S = x$, $R = 0$. ($S = R = 1$
 **T.** $T = Q \oplus Q^+$: 1 exactly when the bit must change.
 
 **Sanity check.** Each entry can be read off the characteristic equations: for JK with $Q = 0$, $Q^+ = J$, so $J$ must
-equal $Q^+$ and $K$ is free; with $Q = 1$, $Q^+ = \overline{K}$, so $K = \overline{Q^+}$ and $J$ is free. `seqlib.excitation`
-tries all input combinations for every transition and returns exactly these tables.
+equal $Q^+$ and $K$ is free; with $Q = 1$, $Q^+ = \overline{K}$, so $K = \overline{Q^+}$ and $J$ is free. A program that
+tries all input combinations for every transition returns exactly these tables.
 :::
 
 :::table{#excitation-table title="Excitation tables" depth="standard"}
@@ -740,8 +763,8 @@ $$D = J\,\overline{Q} + \overline{K}\,Q.$$
 
 The translator is one AND–OR pair with an inverter on $K$ and the flip-flop's own $\overline{Q}$ and $Q$ fed back.
 
-**Sanity check.** $J = K = 1$: $D = \overline{Q}$, the toggle. $J = 1, K = 0$: $D = \overline{Q} + Q = 1$, set. `seqlib.convert("JK", "D")`
-minimises the eight rows and returns $JQ' + K'Q$.
+**Sanity check.** $J = K = 1$: $D = \overline{Q}$, the toggle. $J = 1, K = 0$: $D = \overline{Q} + Q = 1$, set. Minimising
+the eight rows by program returns $JQ' + K'Q$.
 :::
 
 :::derivation{#t-from-d of="a T flip-flop from a D flip-flop" depth="standard"}
@@ -943,7 +966,7 @@ Remember it with the words: you *set* a bit to 1 and *clear* it to 0, and preset
 A related confusion is the bubble: an active-low preset is still a preset; the bubble says the
 pin acts when it is 0, not that it produces a 0.
 
-In a gate-level check (`seqlib.fixed_points` on a NAND output latch with a third input for
+In a gate-level check (a NAND output latch with a third input for
 $\overline{PRE}$), $\overline{PRE} = 0$ has the single stable state $Q = 1$.
 :::
 
@@ -1010,7 +1033,7 @@ symmetric situation of the release race. Lesson 1 showed that the outcome then d
 may settle on either value, and a loop that starts very near its balanced point takes arbitrarily long to leave it. So no
 particular value can be promised. ∎
 
-**Check by simulation.** `seqlib.scope` applies exactly this rule tick by tick: a change of an input at tick $c$ flags a setup
+**Check by simulation.** The timing simulation applies exactly this rule tick by tick: a change of an input at tick $c$ flags a setup
 violation at edge $t$ when $t - t_{su} < c < t$ and a hold violation when $t \le c < t + t_h$, and the state becomes unknown (X).
 A change at $c = t$ with $t_h = 0$ flags nothing, and the old value is sampled.
 :::
@@ -1043,7 +1066,7 @@ The hold inequality does not contain $T$: a hold violation cannot be fixed by sl
 short path.
 
 **Sanity check.** With $t_{cq} = 5$ ns, $t_{logic,max} = 12$ ns and $t_{su} = 3$ ns: $T \ge 20$ ns, $f_{max} = 50$ MHz. Running at
-$T = 18$ ns would put the data's arrival (17 ns) inside the setup window (15 to 18 ns) of the next edge, and `seqlib.sample` flags
+$T = 18$ ns would put the data's arrival (17 ns) inside the setup window (15 to 18 ns) of the next edge, and the simulation flags
 that edge; at $T = 20$ ns it flags nothing.
 :::
 
@@ -1248,7 +1271,7 @@ samples at the next falling edge, $t_k + T$; $Q_1$ has been stable since $t_k + 
 value and $Q_2 = f(t_k)$ from $t_k + T$ on. Every change of $f$ reappears exactly $T$ later. The fastest $f$ has period $2T$, and
 $T / 2T = 1/2$ of a period is $180°$. ∎
 
-**Check by simulation.** `seqlib.scope` with a 4-tick clock and $f$ changing at falling edges: the output equals $f$ shifted by 4
+**Check by simulation.** With a 4-tick clock and $f$ changing at falling edges, the output equals $f$ shifted by 4
 ticks (one clock period) plus the 1-tick clock-to-Q delay, for every edge.
 :::
 

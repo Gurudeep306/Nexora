@@ -385,7 +385,8 @@
     {
      "id": "note",
      "set": {
-      "text": "1 + 1 = 10: write 0, carry 1"
+      "text": "1 + 1 = 10: write 0, carry 1",
+      "tone": "muted"
      }
     }
    ]
@@ -454,7 +455,8 @@
     {
      "id": "note",
      "set": {
-      "text": "1 + 0 + the chit = 10: write 0, carry 1"
+      "text": "1 + 0 + the chit = 10: write 0, carry 1",
+      "tone": "muted"
      }
     }
    ]
@@ -523,7 +525,8 @@
     {
      "id": "note",
      "set": {
-      "text": "1 + 0 + the chit = 10: write 0, carry 1"
+      "text": "1 + 0 + the chit = 10: write 0, carry 1",
+      "tone": "muted"
      }
     }
    ]
@@ -583,7 +586,8 @@
     {
      "id": "note",
      "set": {
-      "text": "0 + 0 + the chit = 01: write 1, carry 0"
+      "text": "0 + 0 + the chit = 01: write 1, carry 0",
+      "tone": "muted"
      }
     }
    ]

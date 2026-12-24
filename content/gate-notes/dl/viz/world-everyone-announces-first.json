@@ -393,7 +393,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Two 0s would call “stop”"
+      "text": "Two 0s would call “stop”",
+      "tone": "muted"
      }
     }
    ]
@@ -445,7 +446,8 @@
     {
      "id": "note",
      "set": {
-      "text": "make, then pass: it reaches the eights"
+      "text": "make, then pass: it reaches the eights",
+      "tone": "muted"
      }
     }
    ]
@@ -512,7 +514,8 @@
     {
      "id": "note",
      "set": {
-      "text": "All four carries, at the same time"
+      "text": "All four carries, at the same time",
+      "tone": "muted"
      }
     }
    ]

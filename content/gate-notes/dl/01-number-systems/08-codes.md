@@ -288,7 +288,7 @@ $\overline{0011} = 1100$ ✓ and $\overline{0100} = 1011$ ✓.
 :::
 
 :::answer
-Yes. (The other pairs work the same way; the check script tests all ten digits.)
+Yes. (The other pairs work the same way; a program tests all ten digits.)
 :::
 ::::
 
@@ -652,7 +652,7 @@ As indices: $0, 1, 6, 7, 10, 11, 12, 13$.
 :::
 
 :::answer
-$g_0 = \Sigma(0, 1, 6, 7, 10, 11, 12, 13)$. (Similarly $g_1 = \Sigma(1, 2, 3, 6, 10, 13, 14, 15)$; the check script derives both.)
+$g_0 = \Sigma(0, 1, 6, 7, 10, 11, 12, 13)$. (Similarly $g_1 = \Sigma(1, 2, 3, 6, 10, 13, 14, 15)$; a program derives both.)
 :::
 ::::
 

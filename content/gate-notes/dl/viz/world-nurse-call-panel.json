@@ -242,7 +242,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One button in, its number out: an encoder"
+      "text": "One button in, its number out: an encoder",
+      "tone": "muted"
      }
     }
    ]
@@ -284,7 +285,8 @@
     {
      "id": "note",
      "set": {
-      "text": "A number in, one lamp on: a decoder"
+      "text": "A number in, one lamp on: a decoder",
+      "tone": "muted"
      }
     }
    ]
@@ -427,7 +429,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Then the next one in order"
+      "text": "Then the next one in order",
+      "tone": "muted"
      }
     }
    ]

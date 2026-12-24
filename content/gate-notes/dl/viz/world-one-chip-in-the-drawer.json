@@ -593,7 +593,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Two NANDs work as two NOT gates"
+      "text": "Two NANDs work as two NOT gates",
+      "tone": "muted"
      }
     }
    ]
@@ -643,7 +644,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Three NANDs, no other part"
+      "text": "Three NANDs, no other part",
+      "tone": "muted"
      }
     }
    ]
@@ -746,7 +748,8 @@
     {
      "id": "note",
      "set": {
-      "text": "0 OR 0 = 0"
+      "text": "0 OR 0 = 0",
+      "tone": "muted"
      }
     }
    ]
@@ -849,7 +852,8 @@
     {
      "id": "note",
      "set": {
-      "text": "1 OR 0 = 1"
+      "text": "1 OR 0 = 1",
+      "tone": "muted"
      }
     }
    ]

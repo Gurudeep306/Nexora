@@ -393,7 +393,8 @@
     {
      "id": "note",
      "set": {
-      "text": "1010 is ten: too big for one digit"
+      "text": "1010 is ten: too big for one digit",
+      "tone": "muted"
      }
     }
    ]
@@ -432,7 +433,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Six patterns, 1010 to 1111, stand for no digit"
+      "text": "Six patterns, 1010 to 1111, stand for no digit",
+      "tone": "muted"
      }
     }
    ]
@@ -519,7 +521,8 @@
     {
      "id": "note",
      "set": {
-      "text": "0101 1010 + 0110 = 0110 0000"
+      "text": "0101 1010 + 0110 = 0110 0000",
+      "tone": "muted"
      }
     }
    ]
@@ -558,7 +561,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Add in binary, then +6 where a digit passed 9"
+      "text": "Add in binary, then +6 where a digit passed 9",
+      "tone": "muted"
      }
     }
    ]

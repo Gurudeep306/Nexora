@@ -1111,7 +1111,7 @@ arithmetic and shifts. (The adder-circuit questions stay with the circuits in Ch
 
 ## Practice
 
-Our own questions; every answer is computed by `l09_code_arithmetic.py`.
+Our own questions; every answer is worked out by a program too.
 
 :::practice{id="nx-dl-01-09-q01" depth="standard"}
 :::

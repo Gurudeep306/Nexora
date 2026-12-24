@@ -599,7 +599,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Switch at +: B passes through"
+      "text": "Switch at +: B passes through",
+      "tone": "muted"
      }
     }
    ]
@@ -777,7 +778,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Switch at −: flip B, and add 1"
+      "text": "Switch at −: flip B, and add 1",
+      "tone": "muted"
      }
     }
    ]
@@ -816,7 +818,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One switch does both: the flip and the + 1"
+      "text": "One switch does both: the flip and the + 1",
+      "tone": "muted"
      }
     }
    ]

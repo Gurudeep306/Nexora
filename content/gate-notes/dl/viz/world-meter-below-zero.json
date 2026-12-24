@@ -271,7 +271,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One step before 000 is 999"
+      "text": "One step before 000 is 999",
+      "tone": "muted"
      }
     }
    ]
@@ -319,7 +320,8 @@
     {
      "id": "note",
      "set": {
-      "text": "The fourth digit has no wheel, so it is dropped"
+      "text": "The fourth digit has no wheel, so it is dropped",
+      "tone": "muted"
      }
     }
    ]
@@ -367,7 +369,8 @@
     {
      "id": "note",
      "set": {
-      "text": "In binary, one step before 0000 is 1111"
+      "text": "In binary, one step before 0000 is 1111",
+      "tone": "muted"
      }
     }
    ]

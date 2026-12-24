@@ -378,7 +378,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One at a time: which one?"
+      "text": "One at a time: which one?",
+      "tone": "muted"
      }
     }
    ]
@@ -465,7 +466,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Select 01: input 1 reaches the screen"
+      "text": "Select 01: input 1 reaches the screen",
+      "tone": "muted"
      }
     }
    ]
@@ -545,7 +547,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Select 10: input 2 reaches the screen"
+      "text": "Select 10: input 2 reaches the screen",
+      "tone": "muted"
      }
     }
    ]

@@ -538,7 +538,7 @@ circuit can look at $2n + 1$ inputs in fewer than $\log$ levels if each gate loo
 sub-blocks' $G, P$, so each of the $d - 1$ upward levels adds 2 (its $P$, one AND, is ready earlier). The top
 look-ahead unit adds 2. Each of the $d - 1$ downward levels adds 2 (AND with the block's carry in, then OR).
 The sum adds 1. Total $1 + 2(d - 1) + 2 + 2(d - 1) + 1 = 4d$. The largest gates are the $(k+1)$-input ANDs and
-ORs of the look-ahead units. The check script confirms the bound on the netlists: $k = 4$ gives exactly 4, 8, 12 for $n = 4, 16, 64$, and
+ORs of the look-ahead units. A program confirms the bound on the netlists: $k = 4$ gives exactly 4, 8, 12 for $n = 4, 16, 64$, and
 $k = 2$ gives 4, 7, 11, 15 for $n = 2, 4, 8, 16$ (one unit under $4d$ from $n = 4$ on, because the first
 block's carry is ready a level early).
 

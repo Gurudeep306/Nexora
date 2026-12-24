@@ -512,7 +512,8 @@
     {
      "id": "note",
      "set": {
-      "text": "From 16777216 on, neighbours are 2 apart"
+      "text": "From 16777216 on, neighbours are 2 apart",
+      "tone": "muted"
      }
     },
     {

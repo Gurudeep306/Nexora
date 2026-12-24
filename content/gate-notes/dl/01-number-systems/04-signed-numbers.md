@@ -861,7 +861,7 @@ single precision stores the exponent in excess-127, so $1000\,0010 = 130 - 127 =
 ## More worked examples: drills, edge cases and GATE-hard patterns
 
 The examples below are grouped by pattern: encoding, decoding, radix complements,
-shifts and traps. Every number in them is recomputed by the lesson's check script.
+shifts and traps.
 ::::example{#ex2-enc-1 level="easy" title="Encode +100 in 8 bits" depth="quick"}
 Write $+100$ in 8-bit 2's complement.
 

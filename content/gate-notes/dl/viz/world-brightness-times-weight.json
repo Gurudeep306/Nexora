@@ -441,7 +441,8 @@
     {
      "id": "note",
      "set": {
-      "text": "1 × 1101 is a copy"
+      "text": "1 × 1101 is a copy",
+      "tone": "muted"
      }
     }
    ]
@@ -518,7 +519,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One place left means twice as much"
+      "text": "One place left means twice as much",
+      "tone": "muted"
      }
     }
    ]
@@ -589,7 +591,8 @@
     {
      "id": "note",
      "set": {
-      "text": "0 × 1101 is a row of zeros"
+      "text": "0 × 1101 is a row of zeros",
+      "tone": "muted"
      }
     }
    ]
@@ -639,7 +642,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One adder did this in four turns"
+      "text": "One adder did this in four turns",
+      "tone": "muted"
      }
     }
    ]

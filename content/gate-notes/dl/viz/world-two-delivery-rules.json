@@ -493,7 +493,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Four customers cover every case"
+      "text": "Four customers cover every case",
+      "tone": "muted"
      }
     }
    ]
@@ -536,7 +537,8 @@
     {
      "id": "note",
      "set": {
-      "text": "member OR over 500"
+      "text": "member OR over 500",
+      "tone": "muted"
      }
     }
    ]

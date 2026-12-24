@@ -729,7 +729,7 @@ its complement: a parity of at least two variables. But each data line carries o
 variable, or the one inverter's output (a single complemented variable): never a 2-variable XOR. An inverter
 on the MUX output instead gives the complement of the MUX, and the complement of parity is again a
 parity of at least two variables on every data line. So parity cannot be realised, and the minimum is
-$2^{n-1}$:1. (For $n = 3$ the check script tries every wiring of a 2:1 MUX and an inverter and confirms
+$2^{n-1}$:1. (For $n = 3$ a program tries every wiring of a 2:1 MUX and an inverter and confirms
 that 3-input XOR is out of reach.)
 :::
 

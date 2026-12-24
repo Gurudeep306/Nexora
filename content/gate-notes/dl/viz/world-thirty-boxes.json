@@ -223,7 +223,8 @@
     {
      "id": "note",
      "set": {
-      "text": "30 = 11110 in binary: four 1s, four amounts"
+      "text": "30 = 11110 in binary: four 1s, four amounts",
+      "tone": "muted"
      }
     }
    ]
@@ -268,7 +269,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One addition for every 1"
+      "text": "One addition for every 1",
+      "tone": "muted"
      }
     }
    ]
@@ -293,7 +295,8 @@
     {
      "id": "note",
      "set": {
-      "text": "30 = 32 − 2"
+      "text": "30 = 32 − 2",
+      "tone": "muted"
      }
     }
    ]
@@ -325,7 +328,8 @@
     {
      "id": "note",
      "set": {
-      "text": "A run of 1s costs just two operations"
+      "text": "A run of 1s costs just two operations",
+      "tone": "muted"
      }
     }
    ]

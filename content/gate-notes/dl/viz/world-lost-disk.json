@@ -397,7 +397,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One spare disk for two disks of data"
+      "text": "One spare disk for two disks of data",
+      "tone": "muted"
      }
     }
    ]
@@ -440,7 +441,8 @@
     {
      "id": "note",
      "set": {
-      "text": "differ? 1011 and 0110 give 1101"
+      "text": "differ? 1011 and 0110 give 1101",
+      "tone": "muted"
      }
     }
    ]

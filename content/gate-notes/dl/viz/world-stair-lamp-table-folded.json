@@ -464,7 +464,8 @@
     {
      "id": "note",
      "set": {
-      "text": "On in rows 001, 011, 101, 110, 111"
+      "text": "On in rows 001, 011, 101, 110, 111",
+      "tone": "muted"
      }
     },
     {
@@ -538,7 +539,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Rows 1, 3, 5, 7 belong together"
+      "text": "Rows 1, 3, 5, 7 belong together",
+      "tone": "muted"
      }
     },
     {
@@ -707,7 +709,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Same eight rows, new places"
+      "text": "Same eight rows, new places",
+      "tone": "muted"
      }
     },
     {
@@ -846,7 +849,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One block, one short term"
+      "text": "One block, one short term",
+      "tone": "muted"
      }
     },
     {
@@ -926,7 +930,8 @@
     {
      "id": "note",
      "set": {
-      "text": "A cell may be used twice"
+      "text": "A cell may be used twice",
+      "tone": "muted"
      }
     },
     {

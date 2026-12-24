@@ -19,22 +19,44 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Storage elements, lesson 1 of 3.* Every circuit in Chapters 2 to 5 had a simple promise: tell me
-the inputs now and I will tell you the outputs now. Nothing that happened a second ago mattered.
-That promise is exactly what a computer cannot live with.
+In a bus you press "stop" for half a second. The lamp in front of the driver lights up, and it **stays
+on** after you let go, until the driver has stopped and cleared it. Nobody is holding the button. So who
+is keeping the lamp on?
 
-A register must still hold a number after the wires that wrote it have moved on; a counter must
-know where it was to know where to go next.
+No circuit in Chapters 2 to 5 could do it. Each of them answers only the question "what are the inputs
+**now**?". This chapter builds circuits that **remember**, and it takes eight steps:
 
-This chapter is about circuits that **remember**, and this first lesson finds the one ingredient
-that makes memory possible: **feedback**, a wire that carries a circuit's output back into its
-own input.
+1. **Latches** (this lesson): one bit of memory, made from a loop.
+2. **Flip-flops:** a memory that listens only at one moment.
+3. **Analysis:** what a circuit with several flip-flops will do next.
+4. **Ripple counters** and 5. **synchronous counters:** counting, first cheaply, then well.
+6. **Shift registers:** bits that move along a row.
+7. **State machines** and 8. **state minimisation:** any behaviour that needs a memory, with as few states as possible.
 
-We will learn to decide, for any loop, whether it settles, remembers or oscillates; build the
-classic one-bit memories, the **SR latch** from NOR gates and from NAND gates; meet the input
-pair that is "forbidden" and see, gate delay by gate delay, the **race** it causes; and tame the
-latch with an enable input, ending with the **D latch** and the multiplexer-with-feedback that
-GATE 2023 asked about.
+:::why{#why-latches title="Why memory needs a loop" depth="quick"}
+- **The problem:** A short press must have a lasting effect. The lamp must know that somebody pressed, after the press is over.
+- **The obvious way:** Wire the button to the lamp, through any gates you like.
+- **Where it hurts:** When the finger leaves the button, every gate falls back to its old output within nanoseconds. Gates have no past.
+- **The idea:** Take the lamp's own signal and lead it **back to the input**. Now the lamp keeps itself on. A second button breaks the loop when the job is done.
+:::
+
+:::viz{#world-bus spec="world-bus-stop-request" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-latches depth="quick"}
+- **Feedback:** a wire that carries an output back to an input of the same circuit.
+- **State:** what the circuit remembers at this moment. Here it is one bit, $Q$.
+- **Stable:** the loop agrees with itself, so nothing changes until an input does.
+- **Set and reset:** make the stored bit 1, and make it 0.
+- **Latch:** a one-bit memory built from a loop of gates.
+- **Enable:** an input that opens or closes the door in front of the latch.
+:::
+
+By the end of this lesson you can:
+
+- decide for any loop of gates whether it settles, remembers or swings for ever;
+- build the **SR latch** from NOR or NAND gates, and follow the race after its "forbidden" input, delay by delay;
+- build the **D latch** and the multiplexer with feedback that GATE 2023 asked about.
 
 ## Where this fits
 
@@ -360,6 +382,13 @@ oscillate only for $a = b = 0$, so the 1993 key (B, $a + b = 1$) does not depend
 :::
 ::::
 
+:::world{#world-latches depth="quick"}
+- **Bouncing buttons:** a metal contact jumps several times in the first milliseconds of a press. An SR latch turns that into one clean change.
+- **Fast memory in a processor:** each bit of the cache sits in a small loop of two inverters. It holds as long as there is power.
+- **Machine start and stop:** in a workshop, a green button starts a motor and a red one stops it. The holding wire around the green button is this same loop.
+- **What a latch cannot do:** switch the power off, and the loop is dead and the bit is lost. Also, while its door is open, every wobble at the input goes straight through.
+:::
+
 ## The SR latch
 
 :::intuition{#sr-intuition title="Two people holding each other up" depth="standard"}
@@ -424,7 +453,7 @@ For $SR = 01$ and $10$ there is one stable pair, the reset and set states. For $
 stable pair is 00, so the forbidden input is perfectly stable, it just is not a pair of
 complements.
 
-**Sanity check.** The fixed points found by `seqlib.fixed_points` on the two-NOR netlist are
+**Sanity check.** We let a program try every stable pattern of the two NOR gates. It finds
 exactly the last column.
 :::
 
@@ -528,10 +557,10 @@ is decided by which gate is faster, which a designer cannot control. ∎
 
 With ideal **transport** delays (every pulse is passed on, however short) the unequal case also keeps oscillating:
 the $\overline{Q}$ gate's 1, computed before it saw the new $Q$, does get out, and the pair then cycles 00, 10, 11, 00, …
-for ever (`seqlib.latch_run` with `inertial=False` and delays 1 and 2). In neither model can the designer predict
+for ever (we ran this case too, with delays 1 and 2). In neither model can the designer predict
 the final state, which is the only conclusion GATE needs.
 
-**Check by simulation.** `seqlib.latch_run` drives the NOR latch with $SR$ = 11 then 00: with equal delays the
+**Check by simulation.** We drove a simulated NOR latch with $SR$ = 11 and then 00. With equal delays the
 outputs read 00, 11, 00, 11 for as long as the simulation runs; with delays 1 and 2 (inertial) they settle at
 10, and with 2 and 1 at 01.
 :::
@@ -994,10 +1023,12 @@ analyses for the JK latch and solves with edge triggering: if the storage elemen
 an instant, its own changing output cannot be heard until the next instant.
 :::
 
-You can drive an SR or D latch by hand in the Live Lab below: choose the SR or D latch (trigger
-"level latch"), set the enable's period, toggle the inputs tick by tick, and watch the
-transparency and the forbidden $S = R = 1$ (flagged in the violation list, with $Q$ and
-$\overline{Q}$ both drawn at 0 for the SR latch) on the timing diagram.
+You can drive an SR or D latch by hand in the Live Lab below:
+
+1. Choose the SR or D latch (trigger "level latch") and set the enable's period.
+2. Toggle the inputs tick by tick, and watch the latch follow its input while the door is open.
+3. Try the forbidden $S = R = 1$. The violation list flags it, and for the SR latch $Q$ and
+   $\overline{Q}$ are both drawn at 0.
 
 The "SR forbidden, then released" preset shows the release.
 

@@ -459,7 +459,8 @@
     {
      "id": "note",
      "set": {
-      "text": "engine 0, person 1, belt 0: quiet"
+      "text": "engine 0, person 1, belt 0: quiet",
+      "tone": "muted"
      }
     }
    ]
@@ -677,7 +678,8 @@
     {
      "id": "note",
      "set": {
-      "text": "engine 1, person 0, belt 0: quiet"
+      "text": "engine 1, person 0, belt 0: quiet",
+      "tone": "muted"
      }
     }
    ]

@@ -19,23 +19,34 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Counters and registers, lesson 3 of 3.* A **register** is a row of flip-flops that holds a word.
-A **shift register** is a register whose flip-flops are wired in a chain, so that at every clock
-edge each bit moves one place along.
+A sign has four lamps, and only one wire for data runs to it. All four lamps must show the pattern
+1 0 1 1. How can one wire carry four different bits? One after another, of course. But then something at
+the sign must **catch each bit and make room for the next**.
 
-That one idea does a surprising amount of work: it turns a serial stream of bits into a parallel
-word and back again, it delays a signal by an exact number of clocks, and, once the end of the
-chain is fed back to its beginning, it becomes a counter.
+:::why{#why-shift title="Why shift registers exist" depth="quick"}
+- **The problem:** Inside a machine, bits travel side by side, 8 or 32 at once. Between machines there is often only one wire.
+- **The obvious way:** Run one wire for each bit.
+- **Where it hurts:** A sign with 1,000 lamps would need 1,000 wires, and thick cables are expensive and break.
+- **The idea:** Put the flip-flops in a row. At each tick every one copies its left neighbour, and a new bit enters at the start. After four ticks the whole word is in place, over a single wire.
+:::
 
-This lesson builds the shift register from D flip-flops, counts exactly how many clocks it takes
-to load and to empty one (a count that is easy to get wrong), adds parallel load and the
-four-mode **universal** register, and shows how a RAM with a counter can pretend to be a
-1024-stage shift register.
+:::viz{#world-sign spec="world-lamps-on-one-wire" mode="animate" depth="standard"}
+:::
 
-Then it closes the loop three ways: the **ring counter** (the last output fed straight back), the
-**Johnson counter** (the last output fed back inverted) and the **linear feedback shift
-register**, or **LFSR** (an XOR of some stages fed back), and studies the state cycles each one
-makes, including the cycles nobody wanted.
+:::terms{#terms-shift depth="quick"}
+- **Register:** a row of flip-flops that holds one word.
+- **Shift register:** a register in which every bit moves one place at each tick.
+- **Serial and parallel:** one bit after another over one wire, or all bits at once over many.
+- **Ring counter:** the last output is joined to the first input, so the pattern goes round.
+- **Johnson counter:** the same ring, but the bit is flipped on its way back.
+- **LFSR:** an XOR of some stages is fed back. It gives a long sequence that looks random.
+:::
+
+By the end of this lesson you can:
+
+- count exactly how many clocks it takes to load and to empty a register, which is easy to get wrong;
+- add parallel load, and read a **universal** register with its four modes;
+- find the cycles of ring counters, Johnson counters and LFSRs, also the ones nobody wanted.
 
 ## Where this fits
 
@@ -137,8 +148,8 @@ gives $SO = b_{k-n+1}$.
 output when $k - n + 1 = n$, i.e. after edge $2n - 1$. At edge $2n$ the output stage takes $b_{n+1}$, a bit that is
 not part of the word, and every other stage holds a later bit still; so after $2n$ edges the word has left. ∎
 
-**Check by simulation.** `seqlib.shift_right` run on a cleared 4-bit register with the word 1, 1, 0, 1 followed by
-zeros puts the first bit at $Q_4$ after clock 4, the last after clock 7, and leaves 0000 after clock 8.
+**Check by simulation.** A simulated 4-bit register, cleared and then fed the word 1, 1, 0, 1 followed by
+zeros, puts the first bit at $Q_4$ after clock 4, the last after clock 7, and leaves 0000 after clock 8.
 :::
 
 Notice the asymmetry hiding in the theorem: **loading** an $n$-bit word takes $n$ clocks, but **reading** it out
@@ -340,6 +351,13 @@ shifts after a parallel load. The expected wrong answer to (b) is 8, which mixes
 :::
 ::::
 
+:::world{#world-shift depth="quick"}
+- **USB, SATA and PCI Express:** all of them send bits one after another. At each end a shift register turns words into a stream, and back.
+- **LED signs:** cheap chips such as the 74HC595 are 8-bit shift registers with outputs for lamps. You can chain many of them on the same few wires.
+- **Finding damaged data:** the CRC check of a network packet is worked out by a shift register with XOR feedback, one bit at a time.
+- **When not to use one:** a long delay line made of flip-flops moves every bit at every tick, which costs power. The RAM trick below leaves the bits where they are.
+:::
+
 ## Parallel load and the universal shift register
 
 :::intuition{#load-intuition title="A railway switch in front of every flip-flop" depth="standard"}
@@ -465,8 +483,10 @@ The serial input bit written at shift $j$ is read out at shift $j + 1024$, the n
 counter returns to that address, so the circuit is a SISO register of 1024 bits.
 
 (Strictly, the output flip-flop holds the bit that has just **left** a 1024-stage chain, one
-clock behind that chain's last stage $Q_{1024}$; by the delay theorem that makes it a 1025-stage
-chain if you count the output flip-flop as a stage. Taking $D_{out}$ directly, with the RAM
+clock behind that chain's last stage $Q_{1024}$. By the delay theorem that makes it a 1025-stage
+chain if you count the output flip-flop as a stage.
+
+Taking $D_{out}$ directly, with the RAM
 reading the next address between shifts, gives $Q_{1024}$ itself. Either is accepted as a
 1024-bit register.)
 :::
@@ -482,7 +502,7 @@ Compared with a chain of flip-flops, the bit's **position** in the "register" is
 difference between the counter and the address where it sits, instead of by which flip-flop holds
 it.
 
-The check script runs this design against a real 1024-stage `seqlib.shift_right` chain on a random stream of 3000 bits: the
+We ran this design next to a simulated chain of 1024 flip-flops on a random stream of 3000 bits: the
 bit that leaves the chain at each clock equals the bit the RAM reads out, every time.
 
 :::aside{#ram-cost title="What the RAM version saves, and what it costs" depth="deep"}
@@ -721,7 +741,7 @@ between the two ends). A 2-input AND of the two bits that sit on either side of 
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Gate | $\overline{Q_1}\,\overline{Q_4}$ | $Q_1\overline{Q_2}$ | $Q_2\overline{Q_3}$ | $Q_3\overline{Q_4}$ | $Q_1Q_4$ | $\overline{Q_1}Q_2$ | $\overline{Q_2}Q_3$ | $\overline{Q_3}Q_4$ |
 
-Each of these eight gates is 1 in exactly one of the eight cycle states (the check script
+Each of these eight gates is 1 in exactly one of the eight cycle states (a program
 evaluates all eight gates on all eight cycle states).
 
 **Why it works:** the cycle states are "1s then 0s" or "0s then 1s", and the boundary position
@@ -755,7 +775,7 @@ permutation, and a permutation splits the states into disjoint cycles: every sta
 predecessor. A state off the main cycle can therefore never reach it (its successors stay on its own cycle). For $n \ge 3$,
 $2^n - 2n > 0$, so such states exist. ∎
 
-**Check by simulation.** `seqlib.autonomous_cycles` with `johnson_step` finds the cycle lengths 4 for $n = 2$ (self-starting), 6 + 2
+**Check by simulation.** Following every state of a Johnson counter gives the cycle lengths 4 for $n = 2$ (self-starting), 6 + 2
 for $n = 3$, 8 + 8 for $n = 4$, 10 + 10 + 10 + 2 for $n = 5$ and 12 × 5 + 4 for $n = 6$: always one main cycle of $2n$ and the
 remaining $2^n - 2n$ states on other cycles.
 :::
@@ -1093,7 +1113,7 @@ A 4-bit LFSR shifts right with $D_1 = Q_3 \oplus Q_4$. Starting from 1000, list 
 1000: $0 \oplus 0 = 0$ → 0100. 0100: $0 \oplus 0 = 0$ → 0010. 0010: $1 \oplus 0 = 1$ → 1001. 1001: $0 \oplus 1 = 1$ → 1100.
 :::
 
-:::step{why="Keep going until 1000 returns (the check script does all of it)."}
+:::step{why="Keep going until 1000 returns (a program does all of it)."}
 … 0110, 1011, 0101, 1010, 1101, 1110, 1111, 0111, 0011, 0001, and then back to 1000.
 :::
 

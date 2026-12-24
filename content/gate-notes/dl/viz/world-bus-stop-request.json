@@ -1,0 +1,755 @@
+{
+ "version": 1,
+ "title": "A lamp that remembers",
+ "width": 640,
+ "height": 284,
+ "narrow": {
+  "width": 360,
+  "height": 284
+ },
+ "intro": "In a bus, a passenger presses “stop” and a lamp lights in front of the driver. This circuit has no loop yet.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "One short press, and the lamp must stay on",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "One press, and the lamp stays on",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "btn",
+   "type": "icon",
+   "cx": 60,
+   "cy": 90,
+   "r": 21,
+   "icon": "hand",
+   "tone": "muted",
+   "label": "passenger",
+   "size": 14,
+   "narrow": {
+    "cx": 34,
+    "size": 13
+   }
+  },
+  {
+   "id": "drv",
+   "type": "icon",
+   "cx": 60,
+   "cy": 204,
+   "r": 21,
+   "icon": "bus",
+   "tone": "muted",
+   "label": "driver",
+   "size": 14,
+   "narrow": {
+    "cx": 34,
+    "size": 13
+   }
+  },
+  {
+   "id": "or",
+   "type": "gate",
+   "x": 200,
+   "y": 78,
+   "w": 66,
+   "h": 48,
+   "kind": "or",
+   "narrow": {
+    "x": 104,
+    "w": 50
+   }
+  },
+  {
+   "id": "and",
+   "type": "gate",
+   "x": 350,
+   "y": 90,
+   "w": 66,
+   "h": 48,
+   "kind": "and",
+   "narrow": {
+    "x": 206,
+    "w": 50
+   }
+  },
+  {
+   "id": "nt",
+   "type": "gate",
+   "x": 220,
+   "y": 188,
+   "w": 42,
+   "h": 32,
+   "kind": "not",
+   "narrow": {
+    "x": 112,
+    "w": 38
+   }
+  },
+  {
+   "id": "lamp",
+   "type": "icon",
+   "cx": 550,
+   "cy": 114.0,
+   "r": 28,
+   "icon": "bulb",
+   "tone": "muted",
+   "label": "off",
+   "size": 14,
+   "narrow": {
+    "cx": 320,
+    "r": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "ws",
+   "type": "line",
+   "points": [
+    [
+     87,
+     94.0
+    ],
+    [
+     207.33,
+     94.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      61,
+      94.0
+     ],
+     [
+      109.56,
+      94.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wo",
+   "type": "line",
+   "points": [
+    [
+     266.0,
+     102.0
+    ],
+    [
+     308.0,
+     102.0
+    ],
+    [
+     308.0,
+     106.0
+    ],
+    [
+     350.0,
+     106.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      154.0,
+      102.0
+     ],
+     [
+      180.0,
+      102.0
+     ],
+     [
+      180.0,
+      106.0
+     ],
+     [
+      206.0,
+      106.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wr",
+   "type": "line",
+   "points": [
+    [
+     87,
+     204
+    ],
+    [
+     220.0,
+     204.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      61,
+      204
+     ],
+     [
+      112.0,
+      204.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wn",
+   "type": "line",
+   "points": [
+    [
+     262.0,
+     204.0
+    ],
+    [
+     326,
+     204.0
+    ],
+    [
+     326,
+     122.0
+    ],
+    [
+     350.0,
+     122.0
+    ]
+   ],
+   "tone": "success",
+   "narrow": {
+    "points": [
+     [
+      150.0,
+      204.0
+     ],
+     [
+      190,
+      204.0
+     ],
+     [
+      190,
+      122.0
+     ],
+     [
+      206.0,
+      122.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wl",
+   "type": "line",
+   "points": [
+    [
+     416.0,
+     114.0
+    ],
+    [
+     516,
+     114.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      256.0,
+      114.0
+     ],
+     [
+      293,
+      114.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fb",
+   "type": "line",
+   "points": [
+    [
+     470,
+     114.0
+    ],
+    [
+     470,
+     160
+    ],
+    [
+     160,
+     160
+    ],
+    [
+     160,
+     110.0
+    ],
+    [
+     207.33,
+     110.0
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      276,
+      114.0
+     ],
+     [
+      276,
+      160
+     ],
+     [
+      82,
+      160
+     ],
+     [
+      82,
+      110.0
+     ],
+     [
+      109.56,
+      110.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 266,
+   "text": "The lamp says: please stop at the next stop",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A passenger presses the button. The signal runs through the gates, and the lamp goes on.",
+   "patches": [
+    {
+     "id": "btn",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "drv",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ws",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wr",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wl",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "success",
+      "label": "on"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Pressed: on",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The passenger lets go, and the lamp goes off at once. The driver looks up too late and drives past the stop.",
+   "patches": [
+    {
+     "id": "btn",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "drv",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ws",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wr",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wl",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "danger",
+      "label": "off"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Released: forgotten",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add one wire. It takes the lamp's own signal back to the first gate, beside the button.",
+   "patches": [
+    {
+     "id": "fb",
+     "set": {
+      "hidden": false,
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "btn",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "drv",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ws",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wr",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wl",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "muted",
+      "label": "off"
+     }
+    },
+    {
+     "id": "or",
+     "set": {
+      "tone": "accent",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A wire from the output back to the input",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Press and let go again. Now the lamp's own 1 comes back round the loop and keeps the lamp on. It remembers.",
+   "patches": [
+    {
+     "id": "btn",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "drv",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ws",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wr",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wl",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "success",
+      "label": "on"
+     }
+    },
+    {
+     "id": "fb",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "or",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Released, and still on",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At the stop the driver presses clear. That breaks the loop for a moment, and the lamp goes off.",
+   "patches": [
+    {
+     "id": "btn",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "drv",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "ws",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wr",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wl",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "muted",
+      "label": "off"
+     }
+    },
+    {
+     "id": "fb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Clear: the 1 in the loop dies",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The driver lets go too, and the lamp stays off. Two buttons, one loop: this is one bit of memory.",
+   "patches": [
+    {
+     "id": "btn",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "drv",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ws",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wr",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wl",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "muted",
+      "label": "off"
+     }
+    },
+    {
+     "id": "fb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "With no button pressed, the loop holds its value",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

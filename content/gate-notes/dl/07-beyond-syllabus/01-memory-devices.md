@@ -504,7 +504,7 @@ the high bits, and every $a$ has exactly one such pair (division with remainder)
 exactly one output, number $q$, so only row $q$ is enabled; all other rows leave the bus alone (their
 outputs are high-impedance, and they ignore writes). Inside row $q$ every chip uses word $s$, and chip $j$
 handles bits $jb$ to $jb + b - 1$, so the row stores the full word. Two different addresses differ in $q$
-or in $s$, hence they use different cells, so a write to one cannot change the other. Our check script
+or in $s$, hence they use different cells, so a write to one cannot change the other. A program
 confirms this by experiment: it builds each array of this lesson bit by bit, writes a different value to
 every address and reads them all back.
 :::

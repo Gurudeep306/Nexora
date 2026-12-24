@@ -258,7 +258,7 @@ $I/2^{\,n-i}$; at $A_0$ the leg and the terminator share the last $I/2^{n-1}$ eq
 claims 2 and 3.
 
 *Output.* $I_{out}$ is the sum of the currents of the legs whose bit is 1: $I\sum_i b_i 2^{i-n} = I\,D/2^n$, and
-$V_o = -R_f I_{out}$. With $I = V_{ref}/R$ this is claim 4. (The check script solves the node equations of the
+$V_o = -R_f I_{out}$. With $I = V_{ref}/R$ this is claim 4. (A program solves the node equations of the
 whole ladder exactly, in fractions, for every $n$ up to 8 and many codes, and finds exactly these values.)
 :::
 
@@ -294,7 +294,7 @@ contribution is halved at every node on its way to the output.
 
 The difference is practical: in the voltage-switched form the node voltages change with the code
 (stray capacitances must charge), while in the current-switched form every node stays at a fixed
-voltage and only the destination of each current changes, which is faster. The check script
+voltage and only the destination of each current changes, which is faster. A program
 solves this ladder too.
 :::
 

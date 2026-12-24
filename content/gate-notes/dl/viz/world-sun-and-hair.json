@@ -948,7 +948,8 @@
     {
      "id": "note",
      "set": {
-      "text": "17 boxes for each number"
+      "text": "17 boxes for each number",
+      "tone": "muted"
      }
     }
    ]
@@ -1168,7 +1169,8 @@
     {
      "id": "note",
      "set": {
-      "text": "5 digits matter, 29 zeros only fill places"
+      "text": "5 digits matter, 29 zeros only fill places",
+      "tone": "muted"
      }
     },
     {
@@ -1389,7 +1391,8 @@
     {
      "id": "note",
      "set": {
-      "text": "But where was the point? The size is lost"
+      "text": "But where was the point? The size is lost",
+      "tone": "muted"
      }
     }
    ]
@@ -1406,7 +1409,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Digits and an exponent"
+      "text": "Digits and an exponent",
+      "tone": "muted"
      }
     }
    ]
@@ -1423,7 +1427,8 @@
     {
      "id": "note",
      "set": {
-      "text": "A few digits and an exponent, for any size"
+      "text": "A few digits and an exponent, for any size",
+      "tone": "muted"
      }
     }
    ]

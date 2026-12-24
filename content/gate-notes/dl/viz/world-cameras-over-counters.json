@@ -268,7 +268,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Counter 7: we don't care"
+      "text": "Counter 7: we don't care",
+      "tone": "muted"
      }
     }
    ]
@@ -293,7 +294,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Counter 1 has one choice: A is essential"
+      "text": "Counter 1 has one choice: A is essential",
+      "tone": "muted"
      }
     },
     {
@@ -353,7 +355,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Counter 6 has one choice: E is essential"
+      "text": "Counter 6 has one choice: E is essential",
+      "tone": "muted"
      }
     },
     {
@@ -420,7 +423,8 @@
     {
      "id": "note",
      "set": {
-      "text": "B and D: 4 cameras in all"
+      "text": "B and D: 4 cameras in all",
+      "tone": "muted"
      }
     },
     {

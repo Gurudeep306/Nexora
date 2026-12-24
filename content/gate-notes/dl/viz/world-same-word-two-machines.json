@@ -210,7 +210,8 @@
     {
      "id": "note",
      "set": {
-      "text": "sign 1 · exponent 8 · fraction 23, powers of 2"
+      "text": "sign 1 · exponent 8 · fraction 23, powers of 2",
+      "tone": "muted"
      }
     }
    ]
@@ -235,7 +236,8 @@
     {
      "id": "note",
      "set": {
-      "text": "sign 1 · exponent 7 · fraction 24, powers of 16"
+      "text": "sign 1 · exponent 7 · fraction 24, powers of 16",
+      "tone": "muted"
      }
     }
    ]
@@ -246,7 +248,8 @@
     {
      "id": "note",
      "set": {
-      "text": "25.0 on one machine, 12.5 on the other"
+      "text": "25.0 on one machine, 12.5 on the other",
+      "tone": "muted"
      }
     }
    ]
@@ -271,7 +274,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One standard: the same bits mean the same number"
+      "text": "One standard: the same bits mean the same number",
+      "tone": "muted"
      }
     }
    ]

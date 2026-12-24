@@ -336,7 +336,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Open on rows 011, 101, 110 and 111"
+      "text": "Open on rows 011, 101, 110 and 111",
+      "tone": "muted"
      }
     }
    ]
@@ -362,7 +363,8 @@
     {
      "id": "note",
      "set": {
-      "text": "A′BC is 1 on row 011 and nowhere else"
+      "text": "A′BC is 1 on row 011 and nowhere else",
+      "tone": "muted"
      }
     }
    ]
@@ -404,7 +406,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One detector for each marked row"
+      "text": "One detector for each marked row",
+      "tone": "muted"
      }
     }
    ]
@@ -423,7 +426,8 @@
     {
      "id": "note",
      "set": {
-      "text": "f = A′BC + AB′C + ABC′ + ABC"
+      "text": "f = A′BC + AB′C + ABC′ + ABC",
+      "tone": "muted"
      }
     }
    ]
@@ -504,7 +508,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Any list of rows becomes a circuit this way"
+      "text": "Any list of rows becomes a circuit this way",
+      "tone": "muted"
      }
     }
    ]

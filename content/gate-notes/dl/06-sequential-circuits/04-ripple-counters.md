@@ -18,20 +18,34 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Counters and registers, lesson 1 of 3.* A **counter** is the simplest useful sequential circuit:
-a handful of flip-flops that step through a fixed list of states, one step per clock pulse.
+Three visitors are inside the museum. The fourth pushes the gate, and the counter must go from 3 to 4. If
+you could watch it in slow motion, you would see it show **2, then 0, and only then 4**. How can a counter
+be so simple that it works, and lie twice on the way?
 
-Counters measure time, divide clock frequencies, generate addresses and sequence the steps of
-every controller. This lesson starts with the vocabulary every counter question uses (modulus, up
-and down, synchronous and asynchronous), the one formula GATE asks most often (how many
-flip-flops a mod-N counter needs), and the arithmetic of counting pulses with wrap-around.
+:::why{#why-ripple title="Why ripple counters exist" depth="quick"}
+- **The problem:** Count pulses, such as visitors, ticks or turns of a wheel, with as few parts as possible.
+- **The obvious way:** Store the number, and add 1 to it with an adder at every pulse.
+- **Where it hurts:** That needs an adder and a register for something as simple as "one more".
+- **The idea:** In binary counting, a digit changes only when the digit on its right falls from 1 to 0. So let each flip-flop push the next one. No other gate is needed. The price is that the pushes come one after another.
+:::
 
-Then it builds the cheapest counter of all, the **ripple counter**, in which each flip-flop
-clocks the next, and studies its three faces: as a **counter** (up or down, depending on one
-wiring choice), as a **frequency divider** (each stage halves the frequency), and as a **slow,
-glitchy** circuit (the carry ripples through the stages one delay at a time).
+:::viz{#world-museum spec="world-turnstile-three-to-four" mode="animate" depth="standard"}
+:::
 
-It ends with the standard trick for a counter of any modulus, the **asynchronous clear**.
+:::terms{#terms-ripple depth="quick"}
+- **Counter:** flip-flops that step through a fixed list of states, one step for each pulse.
+- **Modulus (mod-$N$):** how many states the counter has before it starts again.
+- **Toggle:** to change to the other value. A T flip-flop with $T = 1$ toggles at every edge.
+- **Ripple, or asynchronous:** each stage is clocked by its neighbour, not by a common clock.
+- **Frequency divider:** each stage changes half as often as the one before it.
+- **Glitch state:** a wrong number that appears for a moment while the stages settle.
+:::
+
+By the end of this lesson you can:
+
+- say how many flip-flops a mod-$N$ counter needs, and count pulses past the wrap-around;
+- tell from the wiring whether a ripple counter counts **up or down**;
+- find its highest clock frequency, and make a counter of any modulus with the asynchronous clear.
 
 ## Where this fits
 
@@ -130,8 +144,8 @@ with an asynchronous clear at the end of this lesson, and one with no clear in
 cycles through $2m$ states, so a mod-$N$ Johnson counter needs $m = N/2$. ∎
 
 **Sanity check.** $N = 2^k$ exactly: $\lceil \log_2 2^k \rceil = k$, and $k$ bits have exactly $2^k$
-patterns, all used. One more state, $N = 2^k + 1$, already needs $k + 1$ flip-flops. `seqlib.ff_count`
-returns 4 for mod-10, 8 for mod-256 and 9 for mod-257 and mod-258.
+patterns, all used. One more state, $N = 2^k + 1$, already needs $k + 1$ flip-flops. The same
+rule gives 4 for mod-10, 8 for mod-256 and 9 for mod-257 and mod-258.
 :::
 
 The ring and Johnson counters behind the one-hot and Johnson codes are shift-register counters with a
@@ -159,6 +173,13 @@ smallest $k$ with $2^k \ge N$); one-hot needs N, Johnson N/2. Synchronous: one s
 each flip-flop clocked by the previous one.
 :::
 
+:::world{#world-ripple depth="quick"}
+- **Quartz watches:** the crystal swings 32,768 times a second. That is $2^{15}$, so 15 halving stages turn it into exactly one tick per second.
+- **Low power:** in a ripple chain only the first stage runs at full speed. The second does half the work, the third a quarter. That saves battery.
+- **Sharing one clock:** a chip often needs slower clocks for its slower parts. A small divider makes them from the fast one.
+- **When not to use it:** never read a ripple counter while it is settling, and never let its outputs drive something that acts at once. Lesson 5 builds the counter for that.
+:::
+
 ## Counting pulses between two states
 
 :::intuition{#pulse-intuition title="A clock face, not a ruler" depth="standard"}
@@ -183,7 +204,7 @@ $a \ne b$ the two distances add up to one full turn: $p_{\text{up}} + p_{\text{d
 
 **Sanity check.** From the largest state to 0 an up counter needs one pulse: $(0 - (2^n - 1)) \bmod 2^n = 1$.
 From 0 to 0 it needs 0 pulses (or a full $2^n$ if the question insists on at least one pulse; read the
-wording). `seqlib.pulses_between` computes $(b - a) \bmod 2^n$, and stepping a simulated counter pulse by
+wording). The formula is $(b - a) \bmod 2^n$, and stepping a simulated counter pulse by
 pulse reaches $b$ after exactly that many pulses.
 :::
 
@@ -386,7 +407,7 @@ $Q_{i-1}$ and a falling edge of $\overline{Q_{i-1}}$; so a rising-edge stage clo
 falling-edge stage clocked by $\overline{Q_{i-1}}$, toggle exactly when $Q_{i-1}$ rises: down. Stage 0 toggles
 at every active clock edge in all four cases, which is both "+1" and "−1" for bit 0. ∎
 
-**Check by simulation.** `seqlib.ripple_events` with negative-edge stages clocked by $Q$ settles at 1, 2, 3,
+**Check by simulation.** A simulated counter with negative-edge stages clocked by $Q$ settles at 1, 2, 3,
 4, 5 after the first five clocks; with positive-edge stages clocked by $Q$ (the 2010 circuit, 2 bits) it
 settles at 3, 2, 1, 0.
 :::
@@ -702,7 +723,7 @@ stage toggles, the last at $n\,t_{pd}$.
 *The period.* The decoder or strobe can start only after the last change, so the count is usable $n\,t_{pd} + t_d$ after the edge,
 and the next edge must not come earlier: $T \ge n\,t_{pd} + t_d$. ∎
 
-**Check by simulation.** `seqlib.ripple_events` with $t_{pd} = 10$ ns, run from every start state, gives worst-case settling times of
+**Check by simulation.** A simulation with $t_{pd} = 10$ ns, run from every start state, gives worst-case settling times of
 30 ns for 3 bits, 40 ns for 4 bits and 80 ns for 8 bits: $n\,t_{pd}$ each time.
 :::
 

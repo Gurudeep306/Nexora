@@ -1,0 +1,433 @@
+{
+ "version": 1,
+ "title": "Two states that are really one",
+ "width": 640,
+ "height": 262,
+ "narrow": {
+  "width": 360,
+  "height": 262
+ },
+ "intro": "The table says what the gate does in each state when somebody walks, or shows a card.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "A designer gave the metro gate three states. Are all needed?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Three states: are all needed?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h0",
+   "type": "text",
+   "x": 125.0,
+   "y": 58,
+   "text": "state",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 71.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 305.0,
+   "y": 58,
+   "text": "walk",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 191.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 485.0,
+   "y": 58,
+   "text": "card",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 300.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "c00",
+   "type": "box",
+   "x": 40,
+   "y": 72,
+   "w": 170,
+   "h": 40,
+   "label": "A: locked",
+   "size": 16,
+   "narrow": {
+    "x": 12,
+    "w": 118,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c01",
+   "type": "box",
+   "x": 220,
+   "y": 72,
+   "w": 170,
+   "h": 40,
+   "label": "bump, A",
+   "size": 16,
+   "narrow": {
+    "x": 138,
+    "w": 106,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c02",
+   "type": "box",
+   "x": 400,
+   "y": 72,
+   "w": 170,
+   "h": 40,
+   "label": "B",
+   "size": 16,
+   "narrow": {
+    "x": 252,
+    "w": 96,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c10",
+   "type": "box",
+   "x": 40,
+   "y": 122,
+   "w": 170,
+   "h": 40,
+   "label": "B: paid",
+   "size": 16,
+   "narrow": {
+    "x": 12,
+    "w": 118,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c11",
+   "type": "box",
+   "x": 220,
+   "y": 122,
+   "w": 170,
+   "h": 40,
+   "label": "pass, A",
+   "size": 16,
+   "narrow": {
+    "x": 138,
+    "w": 106,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c12",
+   "type": "box",
+   "x": 400,
+   "y": 122,
+   "w": 170,
+   "h": 40,
+   "label": "C",
+   "size": 16,
+   "narrow": {
+    "x": 252,
+    "w": 96,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c20",
+   "type": "box",
+   "x": 40,
+   "y": 172,
+   "w": 170,
+   "h": 40,
+   "label": "C: paid twice",
+   "size": 16,
+   "narrow": {
+    "x": 12,
+    "w": 118,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c21",
+   "type": "box",
+   "x": 220,
+   "y": 172,
+   "w": 170,
+   "h": 40,
+   "label": "pass, A",
+   "size": 16,
+   "narrow": {
+    "x": 138,
+    "w": 106,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "c22",
+   "type": "box",
+   "x": 400,
+   "y": 172,
+   "w": 170,
+   "h": 40,
+   "label": "C",
+   "size": 16,
+   "narrow": {
+    "x": 252,
+    "w": 96,
+    "size": 13.5
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 244,
+   "text": "Each row: what happens, and the next state",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Compare A with B. On a walk, A stops the person and B lets the person pass. So they are really different.",
+   "patches": [
+    {
+     "id": "c01",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One walk shows the difference",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Compare B with C. On a walk both let the person pass, and both go to A.",
+   "patches": [
+    {
+     "id": "c01",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Same result, same next state",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On a card, both go to C. So whatever comes next, nobody outside could ever tell B from C.",
+   "patches": [
+    {
+     "id": "c12",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "No test can tell them apart",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Keep one of them. Cross out C, and write B wherever C stood.",
+   "patches": [
+    {
+     "id": "c20",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "c12",
+     "set": {
+      "label": "B",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Three states become two",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three states need two flip-flops, two need only one. The gate behaves exactly as before.",
+   "patches": [
+    {
+     "id": "c20",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c21",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c00",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c01",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c02",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c10",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c12",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Same behaviour, half the memory",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

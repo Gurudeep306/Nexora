@@ -19,22 +19,39 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Storage elements, lesson 3 of 3.* [Lesson 2](lesson:flip-flops) gave us four flip-flops and
-their characteristic equations, one flip-flop at a time. Real circuits wire several flip-flops
-together, feed each one's output into the logic that drives the others, and let a single clock
-tick them all at once.
+A traffic signal is run by two flip-flops and three gates. It is red now. You have the drawing, but nobody to
+ask. What will it show at the next tick? What will it show after **100 ticks**? And can it ever get stuck
+in a pattern that is no colour at all?
 
-GATE then hands you such a circuit and asks what it does: which state comes next, what the
-flip-flops hold after four clocks, which states can never appear, what bit sequence comes out.
-This lesson teaches one method that answers every one of those questions.
+You could follow the wires 100 times. Or you could do it **once for each pattern**, draw a small map, and
+read all the answers from it.
 
-We will see why **synchronous** circuits (one clock for every flip-flop) are the ones we can
-analyse at all, turn a circuit into **input equations**, **state equations** and a **state
-table**, draw the **state diagram**, trace it clock by clock without the classic update-order
-mistake, find the states that are **reachable** and the **cycle** every circuit must fall into,
-and read outputs at the right moment.
+:::why{#why-analysis-seq title="Why we make a table and a map" depth="quick"}
+- **The problem:** Several flip-flops feed each other through gates and all change at the same tick. You must say what the circuit does.
+- **The obvious way:** Start from the first state, and trace the wires tick after tick.
+- **Where it hurts:** 100 ticks are 100 chances for a slip. The trace also says nothing about the patterns it never visited.
+- **The idea:** Two flip-flops have only 4 patterns. Work out the next pattern **once for each**. That table answers every question, because the circuit has nothing else to go by.
+:::
 
-Thirteen GATE questions, from 1991 to 2023, are all instances of this one procedure.
+:::viz{#world-signal spec="world-signal-after-100-ticks" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-seq-analysis depth="quick"}
+- **State:** the bits in all the flip-flops together, at one moment.
+- **Synchronous:** all flip-flops use the same clock, so all of them change together.
+- **State equation:** the formula for the next value of one flip-flop.
+- **State table and state diagram:** the same facts, once as a list and once as a map with arrows.
+- **Reachable:** a state that you can get to from the start.
+- **Cycle:** a ring of states that the circuit runs round for ever.
+:::
+
+By the end of this lesson you can:
+
+- turn any synchronous circuit into equations, a table and a diagram, in a fixed order;
+- trace it clock by clock, without the classic mistake of using a new value too early;
+- find its unreachable states and its cycle, and read the output at the right moment.
+
+Thirteen GATE questions, from 1991 to 2023, are this one procedure.
 
 ## Where this fits
 
@@ -145,9 +162,9 @@ condition keeps the new outputs of this edge from leaking into the sample of thi
 every edge each flip-flop loads exactly the next-state function of the old state, which is the definition
 of the state table. ∎
 
-**Sanity check.** `seqlib.sample` with a 20 ns clock, $t_{su} = 3$ ns and an input that glitches at 6 ns
-and 9 ns but is stable from 12 ns returns the settled value at the edge with no violation; move the last
-change to 18 ns and it reports a setup violation.
+**Sanity check.** Take a 20 ns clock, $t_{su} = 3$ ns, and an input that glitches at 6 ns and 9 ns but is
+stable from 12 ns. A simulation gives the settled value at the edge, with no violation. Move the last
+change to 18 ns, and it reports a setup violation.
 :::
 
 The theorem also says what synchronous design does **not** buy. It does not make a circuit
@@ -190,6 +207,13 @@ before the edge. Key: **only B**.
 Synchronous = one clock for every flip-flop; the state changes only at edges, each flip-flop loading a
 function of the old state and inputs. If $T \ge t_{cq} + t_{logic,max} + t_{su}$, glitches and races
 between edges cannot matter. That is the advantage; speed and hardware are not.
+:::
+
+:::world{#world-seq-analysis depth="quick"}
+- **Finding a hang:** a device sometimes freezes. The engineer looks for a ring of states with no way out. If one exists, a single disturbance can put the device there.
+- **Checking before building:** programs called model checkers walk through all reachable states of a design, and report any state that breaks a rule.
+- **"Random" numbers in games:** a simple generator is a state and a next-state rule. Its numbers must repeat at some point, because it has only so many states.
+- **Where the table stops helping:** 30 flip-flops already have over a billion states. Large circuits are studied in parts, never as one table.
 :::
 
 ## The analysis procedure
@@ -268,7 +292,7 @@ below). The derivation gives $A^+ = x\overline{A} + \overline{B}A$. In state $AB
 $x = 1$: $J = 1$, $K = 0$, a set, so $A^+ = 1$; the formula gives $1 \cdot 0 + 1 \cdot 1 = 1$.
 
 In state $11$ with $x = 0$: $J = 0$, $K = 1$, a reset, so $A^+ = 0$; the formula gives
-$0 + 0 = 0$. `seqlib.Sync` steps the flip-flops directly from their tables and agrees with the
+$0 + 0 = 0$. Stepping the flip-flops directly from their tables agrees with the
 formula in all 8 rows.
 :::
 
@@ -779,7 +803,7 @@ $s_{j+1} = F(s_j) = F(s_i) = s_{i+1}$, and by induction $s_{j+m} = s_{i+m}$ for 
 $s_{k+\lambda} = s_k$ for every $k \ge \mu$. So after clock $\mu$ the states repeat with period $\lambda$, and the states ever
 shown are exactly the $j = \mu + \lambda$ different states $s_0, \dots, s_{j-1}$. ∎
 
-**Sanity check.** `seqlib.cycle_from` returns the tail and the cycle. For the 2011 circuit from 000 it gives tail 0 and cycle
+**Sanity check.** We let a program follow the states and report the tail and the cycle. For the 2011 circuit from 000 it gives tail 0 and cycle
 000 → 010 → 011 → 100 ($\mu + \lambda = 4 \le 8$); from 110 it gives tail 110, 001 and the same cycle ($2 + 4 = 6$). Over every
 start state of every PYQ circuit in this lesson, $\mu + \lambda \le 2^n$ holds.
 :::

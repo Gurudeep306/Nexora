@@ -18,23 +18,37 @@ sources:
 updated: "2026-10-20"
 ---
 
-*State machines, lesson 1 of 2.* Every circuit in this chapter so far has been a state machine in
-disguise. A latch remembers one bit, a counter walks round a cycle, a shift register remembers
-the last few inputs. This lesson takes off the disguise.
+You push a metro gate, and it does not move. You show your card and push again, and it opens. It was the
+**same push**, with two different results.
 
-A **finite state machine** (FSM) is a synchronous circuit described not by its gates but by its
-behaviour: a finite set of **states** (what it must remember), an **input** that arrives once per
-clock, a rule that gives the **next state**, and a rule that gives the **output**.
+So the gate must remember something between the two. But what
+exactly? Your name? The time? How many people came today? It needs none of these. **One** word is enough:
+"locked" or "open".
 
-There are exactly two ways to attach the output: to the state alone (a **Moore** machine) or to
-the state and the present input together (a **Mealy** machine), and the difference decides
-**when** the output appears, the first thing a designer must get right.
+:::why{#why-fsm title="Why state machines exist" depth="quick"}
+- **The problem:** Many devices must react to the same input in different ways, depending on what happened before.
+- **The obvious way:** Store everything that ever happened, and look through it each time.
+- **Where it hurts:** The history grows without end, and a circuit has only a fixed number of flip-flops.
+- **The idea:** Ask what **still matters** from the past. Give each answer a name, and call it a state. Then write down, for each state and each input, where to go next and what to do. That small table is the whole machine.
+:::
 
-We will learn to turn a sentence of English into a state diagram, to build the most famous kind
-of FSM, the **sequence detector**, to read off what a given machine computes (a 2's complementer,
-an adder of consecutive bits, a run editor), to find the shortest input that drives a machine to
-a target, and finally to turn a state diagram into flip-flops and gates, choosing the state codes
-(binary, Gray or one-hot) along the way.
+:::viz{#world-gate spec="world-metro-gate-remembers" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-fsm depth="quick"}
+- **State:** the part of the past that the machine must remember.
+- **Finite state machine (FSM):** a fixed set of states, with a rule for the next state and a rule for the output.
+- **Arc:** an arrow in the diagram, for one input in one state.
+- **Moore machine:** the output belongs to the state.
+- **Mealy machine:** the output belongs to the arc, so it depends on the input as well.
+- **Sequence detector:** a machine that says 1 when the last bits were a given pattern.
+:::
+
+By the end of this lesson you can:
+
+- turn a sentence into a state diagram, and say what an unknown machine computes;
+- build **sequence detectors**, overlapping or not, and know the number of states before you draw;
+- find the shortest input that leads to a state, and turn the diagram into flip-flops and gates.
 
 Six GATE questions from 2001 to 2021 test these skills.
 
@@ -137,12 +151,13 @@ The two kinds of machine are not rivals: each can imitate the other, at a price.
 1. Every Moore machine $M$ has a Mealy machine $M'$ with the **same states** whose output on input $x$ in state $s$ is
    $\lambda'(s, x) = \lambda(\delta(s, x))$: it produces, during the period of each input, the output $M$ produces in the period
    after it (one clock **earlier** than $M$).
-2. Every Mealy machine $M$ with state set $S$ and output set $Z$ has a Moore machine $M''$ with
-   at most $|S| \cdot |Z|$ states (one for each pair (state, output of the arc that entered it)
-   that actually occurs; the start state is the pair $(s_0, z_0)$ for any $z_0$, so it is one of
-   these pairs) such that, after every input string, the Moore output in the following period
-   equals the Mealy output for the last input: $M''$ produces the same output sequence **one
+2. Every Mealy machine $M$ with state set $S$ and output set $Z$ has a Moore machine $M'$ with at
+   most $|S| \cdot |Z|$ states. After every input string, the Moore output in the following period
+   equals the Mealy output for the last input. So $M'$ produces the same output sequence **one
    clock later**.
+
+The states of $M'$ are the pairs (state, output of the arc that entered it) that actually occur.
+The start state is the pair $(s_0, z_0)$ for any $z_0$, so it is one of these pairs.
 :::
 
 :::proof{#proof-mealy-moore-equivalence of="the Mealy–Moore equivalence" depth="standard"}
@@ -161,7 +176,7 @@ component and records the arc's output in the second. So in period $k + 1$ the M
 output of period $k$. Only pairs $(s, z)$ that label some arc entering $s$ (plus the start) are ever reached, so at most $|S| \cdot |Z|$
 states are needed. ∎
 
-**Check by simulation.** `seqlib.FSM.to_moore` builds exactly these pair states; on every machine of this lesson the Moore
+**Check by simulation.** We built these pair states by program for every machine of this lesson. The Moore
 version, run on all input strings up to length 8, lists the same outputs as the Mealy original one period later, and the
 Moore-to-Mealy direction is checked the same way on the Moore detectors.
 :::
@@ -213,11 +228,11 @@ on an input appears on the output during the period, even though the state never
 The expected wrong statement is "**the outputs of a synchronous machine change only at clock
 edges**": true for Moore outputs, false for Mealy outputs.
 
-Three standard remedies: read the Mealy output only at the next clock edge (feed it into a
-flip-flop, which turns it into a registered, Moore-like output one clock later); make sure the
-inputs themselves come from flip-flops on the same clock (synchronised inputs change just after
-the edge and are steady before the next one); or design the machine as Moore when glitch-free
-outputs matter more than one clock of latency.
+There are three standard remedies:
+
+- **Read it at the edge.** Feed the Mealy output into a flip-flop. It becomes a registered, Moore-like output, one clock later.
+- **Steady the inputs.** Let them come from flip-flops on the same clock. Then they change just after the edge and are steady before the next one.
+- **Use a Moore machine** when a clean output matters more than one clock of delay.
 :::
 
 :::trap{#trap-moore-lag title="A Moore detector says yes one clock after the Mealy one" depth="standard"}
@@ -232,8 +247,8 @@ In an output **string**, the convention matters too: a Moore machine produces on
 **before** any input (its start state's output), so $n$ inputs give $n + 1$ Moore outputs but $n$
 Mealy outputs.
 
-Writing the Moore string without its first symbol is the usual way to compare the two, and is how
-the check scripts list them. The lab shows the full $n + 1$-symbol Moore string, start output
+Writing the Moore string without its first symbol is the usual way to compare the two. The
+lab shows the full $n + 1$-symbol Moore string, start output
 first. Either way, say which convention you use.
 :::
 
@@ -333,6 +348,13 @@ value (here 0, since 1101 has three 1s); questions that compare string lengths n
 value.
 :::
 ::::
+
+:::world{#world-fsm depth="quick"}
+- **Washing machine:** fill, wash, drain, spin. Each is a state, and a full tub, a timer or an open door is the input that moves it on.
+- **Network connections:** the TCP rules on every phone and server are written as a state machine, with states such as LISTEN and ESTABLISHED.
+- **Text search:** to find a word in a long text, a program can walk through a small state machine and look at each letter only once.
+- **What it cannot do:** it cannot count without a limit. "As many closing as opening brackets" needs more memory than any fixed set of states. Theory of Computation proves it.
+:::
 
 ## From words to a state diagram
 
@@ -609,8 +631,8 @@ states, and the prefix design has exactly $k$.
 For Moore, the prefix states $S_0, \dots, S_{k-1}$ output 0 and are distinguishable by the same argument (the 1 now shows one period
 later); the state reached by completing the pattern outputs 1, so it differs from all of them on the empty input. That is $k + 1$. ∎
 
-**Check by simulation.** `seqlib.detector` builds the prefix detectors; for the patterns 101, 110, 111, 1001, 1011 and 0110, overlapping
-and not, Mealy and Moore, its outputs equal a direct string search (`detects_ref`) on hundreds of inputs, and minimisation finds no two
+**Check by simulation.** We built the prefix detectors by program. For the patterns 101, 110, 111, 1001, 1011 and 0110, overlapping
+and not, Mealy and Moore, its outputs equal a direct string search on hundreds of inputs, and minimisation finds no two
 equivalent states, so $k$ and $k + 1$ are exact.
 :::
 
@@ -931,8 +953,8 @@ shorter input that still reaches $t$, a contradiction. So the $m + 1$ states are
 with output $z$: reach $s$ in at most $n - 1$ inputs and append $x$, at most $n$. Breadth-first search examines all strings of length $\ell$ (up to
 merging those that end in the same state, which have the same futures) before any of length $\ell + 1$, so the first hit is shortest. ∎
 
-**Consequence.** If $n$ levels pass without reaching the target, the target is unreachable: no longer input will ever reach it. `seqlib.FSM.shortest`
-implements exactly this search and is used for every shortest input in this lesson.
+**Consequence.** If $n$ levels pass without reaching the target, the target is unreachable: no longer input will ever reach it. Every
+shortest input in this lesson was also found by a program that runs exactly this search.
 :::
 
 :::trap{#trap-table-columns title="Reading the wrong columns of a long state table" depth="standard"}
@@ -1105,11 +1127,12 @@ With the assignment A = 00, B = 01, C = 10, D = 11, bit $Q_1$ is the **mode** (0
 complement) and bit $Q_0$ is the **flag** ("one more of the same bit ends the mode").
 
 The encoded table and the JK excitation give $$J_1 = Q_0\bar x, \quad K_1 = Q_0 x, \quad J_0 =
-Q_1 x + \bar Q_1 \bar x, \quad K_0 = 1, \quad z = x \oplus Q_1.$$ They read like the words: the
-mode flips to complement ($J_1$) when the flag is set and another 0 arrives, and back to copy
-($K_1$) when the flag is set and another 1 arrives; the flag is set ($J_0$) by the bit that would
-end the mode and always cleared at the next clock ($K_0 = 1$), whether by a mode change or by the
-other bit.
+Q_1 x + \bar Q_1 \bar x, \quad K_0 = 1, \quad z = x \oplus Q_1.$$
+
+They read like the words:
+
+- **The mode** flips to complement ($J_1$) when the flag is set and another 0 arrives, and back to copy ($K_1$) when the flag is set and another 1 arrives.
+- **The flag** is set ($J_0$) by the bit that would end the mode. It is always cleared at the next clock ($K_0 = 1$), whether by a mode change or by the other bit.
 
 Another assignment gives other, equally correct equations: with A = 00, B = 01, C = 11, D = 10,
 the same procedure gives $J_1 = Q_0\bar x$, $K_1 = \bar Q_0 x$, $J_0 = \bar x$, $K_0 = x$,
@@ -1212,11 +1235,9 @@ one-hot; from 0000 every D is 0 and the machine is stuck, so the start state mus
 
 The **State machine** tab of the Counter & FSM Simulator runs this lesson's machines.
 
-Choose **Mealy** or **Moore**, edit the state table (up to 10 states: each row has a next state
-and, for Mealy, an output for $X = 0$ and for $X = 1$), pick the start state, type an input
-string and press **Step** to feed one bit at a time (or **Run the rest**): the current state is
-highlighted in the table and the output string grows, with the Moore string starting with the
-start state's output.
+1. Choose **Mealy** or **Moore**, and edit the state table (up to 10 states). Each row has a next state and, for Mealy, an output for $X = 0$ and for $X = 1$.
+2. Pick the start state and type an input string.
+3. Press **Step** to feed one bit at a time, or **Run the rest**. The current state is highlighted, and the output string grows. The Moore string starts with the start state's output.
 
 The presets load the overlapping 101 detector and the serial 2's complementer of this lesson;
 **Build detector** makes the detector for any pattern of up to 6 bits, overlapping or not, Mealy

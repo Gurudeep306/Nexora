@@ -1772,7 +1772,8 @@
     {
      "id": "note",
      "set": {
-      "text": "4 tens and 6 ones"
+      "text": "4 tens and 6 ones",
+      "tone": "muted"
      }
     }
    ]
@@ -2211,7 +2212,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Same sticks, new bundle size"
+      "text": "Same sticks, new bundle size",
+      "tone": "muted"
      }
     },
     {
@@ -2644,7 +2646,8 @@
     {
      "id": "note",
      "set": {
-      "text": "5 eights and 6 ones: base 8"
+      "text": "5 eights and 6 ones: base 8",
+      "tone": "muted"
      }
     }
    ]

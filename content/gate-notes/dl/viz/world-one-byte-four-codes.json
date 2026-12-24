@@ -355,7 +355,8 @@
     {
      "id": "note",
      "set": {
-      "text": "binary: 64 + 1"
+      "text": "binary: 64 + 1",
+      "tone": "muted"
      }
     }
    ]
@@ -457,7 +458,8 @@
     {
      "id": "note",
      "set": {
-      "text": "ASCII: 65 is A"
+      "text": "ASCII: 65 is A",
+      "tone": "muted"
      }
     }
    ]
@@ -559,7 +561,8 @@
     {
      "id": "note",
      "set": {
-      "text": "BCD: 0100 is 4, 0001 is 1"
+      "text": "BCD: 0100 is 4, 0001 is 1",
+      "tone": "muted"
      }
     }
    ]
@@ -661,7 +664,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Gray code: 01000001 is binary 01111110"
+      "text": "Gray code: 01000001 is binary 01111110",
+      "tone": "muted"
      }
     }
    ]
@@ -700,7 +704,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Same bits, four dictionaries"
+      "text": "Same bits, four dictionaries",
+      "tone": "muted"
      }
     }
    ]

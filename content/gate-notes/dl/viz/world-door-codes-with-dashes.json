@@ -303,7 +303,8 @@
     {
      "id": "note",
      "set": {
-      "text": "One dash: this bit may be 0 or 1"
+      "text": "One dash: this bit may be 0 or 1",
+      "tone": "muted"
      }
     }
    ]
@@ -357,7 +358,8 @@
     {
      "id": "note",
      "set": {
-      "text": "A second pair"
+      "text": "A second pair",
+      "tone": "muted"
      }
     }
    ]
@@ -404,7 +406,8 @@
     {
      "id": "note",
      "set": {
-      "text": "01-- stands for the first four codes"
+      "text": "01-- stands for the first four codes",
+      "tone": "muted"
      }
     }
    ]
@@ -473,7 +476,8 @@
     {
      "id": "note",
      "set": {
-      "text": "Two more pairs"
+      "text": "Two more pairs",
+      "tone": "muted"
      }
     }
    ]
@@ -520,7 +524,8 @@
     {
      "id": "note",
      "set": {
-      "text": "-1-1 stands for 0101, 0111, 1101, 1111"
+      "text": "-1-1 stands for 0101, 0111, 1101, 1111",
+      "tone": "muted"
      }
     }
    ]
