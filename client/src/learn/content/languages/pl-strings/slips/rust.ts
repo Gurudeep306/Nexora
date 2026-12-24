@@ -15,6 +15,8 @@ const slips: PackSlips = {
     'keeps-at': right['after-at'].replace('at + 1', 'at'),
     'other-side': right['after-at'].replace('s[at + 1..]', 's[..at]'),
     'at-zero': swap(right['after-at'], ['Some(at) =>', 'Some(at) if at > 0 =>'], ['None =>', '_ =>']),
+    'last-at': swap(right['after-at'], ['s.find(', 's.rfind(']),
+    between: swap(right['after-at'], ['Some(at)', 'Some(_)'], ['&s[at + 1..]', 's.split(\'@\').nth(1).unwrap()']),
   },
   'sum-fields': {
     'stops-at-gap': right['sum-fields'].replace('unwrap();\n        }', 'unwrap();\n        } else {\n            break;\n        }'),
@@ -31,6 +33,7 @@ const slips: PackSlips = {
     'no-minus': right.double.replace('parse::<i32>', 'parse::<u32>'),
     'as-it-was': swap(right.double, ['n * 2', 'n']),
     'only-digits': swap(right.double, ['    match s.parse', '    let digits: String = s.chars().filter(|c| c.is_ascii_digit()).collect();\n    match digits.parse']),
+    'drops-half': swap(right.double, ['parse::<i32>', 'parse::<f64>'], ['n * 2', 'n as i32 * 2']),
   },
 }
 export default slips
