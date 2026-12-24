@@ -67,7 +67,7 @@ A bank with five counters serves hundreds of customers, because they do not all 
 
 ## What other people cost you
 
-Once more our three packets from the lesson on delay, and this time two strangers reach R1 first. Nothing about your own packets has changed, and they still come later:
+Once more [our three packets](lesson:store-and-forward), and this time two strangers reach R1 first. Nothing about your own packets has changed, and they still come later:
 
 :::machine{#fig-shared spec="cn-01-shared" depth="quick"}
 :::

@@ -66,7 +66,7 @@ A wire is a wall between two flats. Slow changes come through, fast ones stay be
 
 :::world{#world}
 - **Wi-Fi bars:** They show how strong the signal still is after the walls. Fewer bars mean slower Wi-Fi, because the sender must then use safer, slower symbols.
-- **Old telephones:** They let only 300 to 3400 Hz pass. That is enough to understand a voice, and it is why music sounds poor in a waiting line.
+- **Old telephones:** They let only 300 to 3400 Hz pass. That is enough to understand a voice, and it is why music sounds poor while you wait on hold.
 - **DSL:** Internet over the old telephone wire. The farther your house is from the exchange, the lower the rate.
 :::
 
