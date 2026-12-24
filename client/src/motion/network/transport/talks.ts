@@ -17,7 +17,7 @@ export interface TalkData extends Omit<Script, 'deeds'> {
   /** Beside the wire: the numbers of both sides, the list of segments, the state diagram. */
   show?: ('numbers' | 'segments' | 'states')[]
   /** What the reader may set. */
-  set?: ('client' | 'server' | 'bytes' | 'lose' | 'close')[]
+  set?: ('client' | 'server' | 'bytes' | 'lose' | 'close' | 'after')[]
   /** Said in the first step, and its title. */
   start?: { title: string; text: string }
   result?: string
@@ -54,10 +54,13 @@ function tell(run: Talk, s: Segment): Told {
   const origin = run.segments.find((o) => o.id === s.of)
   const again = s.why === 'timer' || (origin && origin.why === 'timer' && !lost && run.segments.some((o) => o.id < s.id && o.from === s.from && o.seq === s.seq && o.flags.join() === s.flags.join()))
   const has = (f: Segment['flags'][number]) => s.flags.includes(f)
-  if (has('RST'))
+  if (has('RST')) {
+    // A SYN alone, to a closed port.
+    if (origin && origin.flags.join() === 'SYN') return { title: 'RST: nobody listens here', text: `${Me} has no program on this port. It says so at once, and ${you} need not wait for its timer.` }
     return origin?.flags.includes('SYN')
       ? { title: 'RST: I never asked for this', text: `${Me} has not opened anything with ${origin.ack! - 1}. It refuses, and ${you} forgets the half-open connection.` }
       : { title: 'RST: I know no such connection', text: `${Me} has no state for this segment, so it cannot even say what it wants next. ${You} learns only now that the connection is dead.` }
+  }
   if (s.why === 'old') return { title: 'An old SYN arrives', text: `This copy of SYN ${s.seq} was delayed in the network, and its connection ended long ago. ${You} cannot see that. It looks like any other request.` }
   if (has('SYN') && !has('ACK')) {
     if (lost) return { title: 'The SYN is lost', text: `${Me} sent its first number, ${s.seq}. Nobody is told that it was lost. ${Me} waits, and ${you} knows nothing.` }
@@ -154,16 +157,20 @@ const list = (run: Talk, from: number, upto: number): TablePanel => ({
   })),
 })
 
-function wire(run: Talk, from: number, now: number, msl: number): TimePanel {
+/** Room above the first segment for its name. */
+const LEAD = 22
+
+function wire(run: Talk, start: number, now: number, msl: number): TimePanel {
+  const from = start - LEAD
   const waits = run.moments.filter((m) => m.state === 'TIME-WAIT' && m.at <= now)
   const crash = run.moments.filter((m) => 'deed' in m.by && ['crash', 'listen'].includes(m.by.deed) && m.at > 0)
   const seen = (['client', 'server'] as const).flatMap((s) => waits.filter((m) => m.who === s).slice(-1))
   return {
-    kind: 'time', id: 'wire', span: run.end - from + 12, now: now - from, unit: '',
+    kind: 'time', id: 'wire', span: run.end - from + 12, now: now - from, zero: -LEAD, unit: '',
     lanes: [{ id: 'client', name: NAME.client, x: 0 }, { id: 'server', name: NAME.server, x: run.oneWay }],
-    sends: run.segments.filter((s) => s.leaves >= from).map((s) => ({
+    sends: run.segments.filter((s) => s.leaves >= start).map((s) => ({
       id: `s${s.id}`, from: s.from, to: other(s.from), at: s.leaves - from, tt: 0, tp: run.oneWay, name: label(s), layer: 'transport' as const,
-      ...(s.arrives === undefined ? { lost: 0.55, tone: 'bad' as const } : {}),
+      ...(s.arrives === undefined ? { name: flags(s), lost: 0.55, tone: 'bad' as const } : {}),
     })),
     braces: seen.map((m) => ({ id: `msl-${m.who}`, lane: m.who, from: m.at - from, to: m.at + 2 * msl - from, label: '2 MSL', side: m.who === 'client' ? ('left' as const) : ('right' as const) })),
     moments: crash.map((m) => ({ id: `d${m.at}`, lane: m.who, at: m.at - from, label: 'deed' in m.by && m.by.deed === 'crash' ? 'crash' : 'back', side: 'right' as const, tone: 'deed' in m.by && m.by.deed === 'crash' ? ('bad' as const) : undefined })),
@@ -180,6 +187,7 @@ export function scriptOf(d: TalkData, input: Input): Script {
   const close = input.close ? CLOSE[input.close] : undefined
   const deeds = [...(d.deeds ?? OPEN)]
   if (close) deeds.push(...close.deeds)
+  if (input.after === 'sends') deeds.push({ at: 420, who: 'client', do: 'send', bytes: 100 })
   if (input.bytes && Number(input.bytes) > 0) deeds.push({ at: 130, who: 'client', do: 'send', bytes: Number(input.bytes) })
   return { ...d, deeds, first, lose: input.lose ? (input.lose === '0' ? [] : [Number(input.lose)]) : d.lose, together: close ? close.together : d.together }
 }
@@ -192,6 +200,7 @@ function controls(d: TalkData): Control[] {
     ...(has('bytes') ? [{ kind: 'number' as const, key: 'bytes', label: 'Then the client sends, bytes', min: 0, max: 1400, step: 100, value: 0 }] : []),
     ...(has('lose') ? [{ kind: 'choice' as const, key: 'lose', label: 'The network loses', options: LOSE.map((n, i): [string, string] => [String(i), n]), value: String(d.lose?.[0] ?? 0) }] : []),
     ...(has('close') ? [{ kind: 'choice' as const, key: 'close', label: 'How it ends', options: Object.entries(CLOSE).map(([k, c]): [string, string] => [k, c.name]), value: 'four' }] : []),
+    ...(has('after') ? [{ kind: 'choice' as const, key: 'after', label: 'Afterwards the client', options: [['sends', 'sends 100 bytes'], ['waits', 'only waits for data']] as [string, string][], value: 'sends' }] : []),
   ]
 }
 
@@ -199,6 +208,72 @@ const DEED: Partial<Record<Deed['do'], (who: Side) => Told>> = {
   crash: (w) => ({ title: `${NAME[w]}: crash`, text: `The machine restarts and forgets every connection. It sends nothing about this, so ${the(other(w))} notices nothing.` }),
   listen: (w) => ({ title: `${NAME[w]}: listening again`, text: `The program starts again and takes its port. It waits for new connections; of the old one nothing is left.` }),
 }
+
+/** Why three segments and not two: an old copy of a SYN arrives, and the reader chooses how the server is built. */
+export const oldSyn: View = view<Record<string, never>>({
+  controls: () => [{ kind: 'choice', key: 'way', label: 'The server is connected after', options: [['2', 'two segments'], ['3', 'three segments']], value: '2' }],
+  make: (_, input) => {
+    const two = input.way !== '3'
+    const n = net('An old SYN')
+    const NOW = [0, 50, 100, 150]
+    const panels = (k: number): Panel[] => [
+      {
+        kind: 'time', id: 'wire', span: 210, zero: -LEAD, now: NOW[k] + LEAD, unit: '',
+        lanes: [{ id: 'client', name: NAME.client, x: 0 }, { id: 'server', name: NAME.server, x: 50 }],
+        sends: [
+          { id: 'old', from: 'client', to: 'server', at: LEAD, tt: 0, tp: 50, name: 'old SYN 700', layer: 'transport' },
+          { id: 'answer', from: 'server', to: 'client', at: LEAD + 50, tt: 0, tp: 50, name: 'SYN+ACK, ack 701', layer: 'transport' },
+          ...(two ? [] : [{ id: 'no', from: 'client', to: 'server', at: LEAD + 100, tt: 0, tp: 50, name: 'RST', layer: 'transport' as const, tone: 'bad' as const }]),
+        ],
+      },
+      {
+        kind: 'table', id: 'minds', beside: true, cols: ['', 'Client', 'Server'],
+        rows: [
+          { id: 'state', cells: ['State', 'CLOSED', k === 0 || (k === 3 && !two) ? 'LISTEN' : two ? 'ESTABLISHED' : 'SYN-RECEIVED'], tones: [undefined, undefined, k === 1 || (k === 3 && !two) ? 'now' : undefined] },
+          { id: 'room', cells: ['Buffers held', 'no', k === 0 || (k === 3 && !two) ? 'no' : two ? 'yes' : 'not yet'], tones: [undefined, undefined, two && k === 3 ? 'bad' : undefined] },
+        ],
+      },
+    ]
+    n.step('A SYN from long ago', 'The client has closed everything. One copy of an old request, SYN 700, is still on its way.', panels(0))
+    n.step(two ? 'Two segments: the server is connected' : 'Three segments: the server only waits', two ? 'It answers and calls the connection open at once. It sets buffers aside. It cannot see that the request is old.' : 'It answers, but it is not connected yet. It wants its own number back first.', panels(1))
+    n.step('The client never asked for this', two ? 'The answer means nothing to the client, which has no connection with 700. In this design its opinion is not needed.' : 'The client has no connection with 700. A right answer would be an ACK; it sends RST.', panels(2))
+    n.step(two ? 'Connected to nobody' : 'Refused in time', two ? 'The server goes on holding buffers for a client that is not there. Every old SYN costs it another connection.' : 'The third segment decides. Only a client that really asked can confirm the server\'s number, so the old SYN does no harm.', panels(3), { result: two ? 'Two segments: the server is fooled' : 'Three segments: the server is safe' })
+    return n.done()
+  },
+})
+
+/** Where 2 MSL comes from: one lifetime for the last ACK, one for the FIN that comes again. */
+export const twoMsl: View = view<{ msl?: number }>({
+  controls: (d) => [{ kind: 'number', key: 'msl', label: 'MSL, seconds', min: 15, max: 120, step: 15, value: d.msl ?? 30 }],
+  make: (d, input) => {
+    const m = Number(input.msl ?? d.msl ?? 30)
+    const lead = m * 0.2
+    const n = net('How long to wait')
+    const panels = (now: number, braces: string[], tex: string[], state: string): Panel[] => [
+      {
+        kind: 'time', id: 'wire', span: 2.45 * m, zero: -lead, now: now + lead, unit: 's',
+        lanes: [{ id: 'client', name: 'First', x: 0 }, { id: 'server', name: 'Second', x: 1 }],
+        sends: [
+          { id: 'ack', from: 'client', to: 'server', at: lead, tt: 0, tp: m, name: 'last ACK', lost: 0.97, layer: 'transport', tone: 'bad' },
+          { id: 'fin', from: 'server', to: 'client', at: lead + m, tt: 0, tp: m, name: 'FIN again', layer: 'transport' },
+        ],
+        braces: [
+          { id: 'one', lane: 'server', from: lead, to: lead + m, label: 'MSL', side: 'right' as const },
+          { id: 'two', lane: 'client', from: lead + m, to: lead + 2 * m, label: 'MSL', side: 'left' as const },
+        ].filter((b) => braces.includes(b.id)),
+      },
+      { kind: 'formula', id: 'f', beside: true, lines: tex.map((x, i) => ({ id: `l${i}`, tex: x, ...(i === tex.length - 1 && tex.length > 2 ? { tone: 'done' as const } : {}) })) },
+      { kind: 'table', id: 't', beside: true, cols: ['', 'State'], rows: [{ id: 'c', cells: ['First to close', state] }, { id: 's', cells: ['Second to close', 'LAST-ACK'] }] },
+    ]
+    const T = String.raw`T_{\text{wait}}`
+    n.step('Who answers if the last ACK is lost?', `The side that closed first has just sent the last ACK. Nobody confirms an ACK, so it must stay in case the FIN comes again. No segment lives longer than MSL, here ${m} s.`, panels(0, [], [`${T} = \\,?`], 'TIME-WAIT'))
+    n.step('The ACK may use a whole lifetime', 'The worst case: it travels for almost one MSL and is dropped just before it arrives. That is the first term.', panels(m, ['one'], [`${T} = \\now{\\text{MSL}} + \\,?`], 'TIME-WAIT'))
+    n.step('Leaving now would be too early', `After one MSL, ${m} s, the other side is still in LAST-ACK. Its FIN, sent again, would find nobody and get an RST instead of an ACK.`, panels(m * 1.45, ['one'], [`${T} = \\text{MSL} + \\,?`], 'TIME-WAIT'))
+    n.step('The new FIN has a lifetime too', 'It needs at most one more MSL to come back. That is the second term. The FIN is answered, and the wait starts again from here.', panels(2 * m, ['one', 'two'], [`${T} = \\text{MSL} + \\now{\\text{MSL}}`, `${T} = 2 \\times ${m} = ${2 * m}\\ \\text{s}`], 'TIME-WAIT'))
+    n.step('And every old copy is dead', `A second reason for the same time: after 2 MSL no segment of this connection, in either direction, is still alive. A new one on the same ports cannot be confused with it.`, panels(2 * m, ['one', 'two'], [`${T} = 2\\,\\text{MSL}`, `${T} = 2 \\times ${m} = ${2 * m}\\ \\text{s}`, ], 'TIME-WAIT'), { result: `2 MSL = ${2 * m} s` })
+    return n.done()
+  },
+})
 
 export const talkView: View = view<TalkData>({
   problems: (d) => (d.show && d.show.length > 2 ? ['at most two panels beside the wire'] : []),
@@ -215,13 +290,13 @@ export const talkView: View = view<TalkData>({
     ]
     // What stands at the beginning: everything before `from`, and what the programs do at that very moment without a segment.
     const known = run.moments.filter((m) => m.at < from || (m.at === from && 'deed' in m.by && m.by.deed === 'listen'))
-    const start = d.start ?? { title: 'Before the first segment', text: 'The server waits in LISTEN. The client is about to call. Neither side knows the other\'s first number.' }
+    const start = d.start ?? (from > 0 ? { title: 'The connection is open', text: 'Both sides are ESTABLISHED and all data has arrived. Now somebody has nothing more to send.' } : { title: 'Before the first segment', text: 'The server waits in LISTEN. The client is about to call. Neither side knows the other\'s first number.' })
     type Stop = { at: number; told: Told; upto: Moment[]; segment?: Segment }
     const stops: Stop[] = []
     const later = run.segments.filter((s) => s.leaves >= from)
     const before = (t: number, s?: Segment) => run.moments.filter((m) => m.at < t || (m.at === t && !('segment' in m.by && s && m.by.segment > s.id) && !(s && 'clock' in m.by)))
     for (const s of later) {
-      const at = s.arrives ?? s.leaves + run.oneWay * 0.6
+      const at = s.arrives ?? s.leaves + run.oneWay * 1.4
       const twin = stops.at(-1)
       const told = tell(run, s)
       // Two that cross are one step.
@@ -232,6 +307,7 @@ export const talkView: View = view<TalkData>({
       if ('deed' in m.by && m.at > from && DEED[m.by.deed]) stops.push({ at: m.at, told: DEED[m.by.deed]!(m.who), upto: before(m.at) })
     const clock = run.moments.filter((m) => 'clock' in m.by).at(-1)
     if (clock) stops.push({ at: clock.at, upto: run.moments, told: { title: '2 MSL are over', text: 'No segment of this connection can still be on its way. Now the same two ports may be used again, and nothing old can be taken for new.' } })
+    if (input.after === 'waits') stops.push({ at: run.end - 5, upto: run.moments, told: { title: 'Silence, without end', text: 'The client only waits, so it never sends anything that could be refused. It stays ESTABLISHED with a server that knows nothing about it: a half-open connection.' } })
     stops.sort((a, b) => a.at - b.at)
     n.step(start.title, start.text, panels(from, known.length ? known : run.moments.slice(0, 1)))
     stops.forEach((s, i) => n.step(s.told.title, s.told.text, panels(s.at, s.upto, s.segment ?? later.filter((x) => x.leaves < s.at).at(-1)), i === stops.length - 1 && d.result ? { result: d.result } : {}))

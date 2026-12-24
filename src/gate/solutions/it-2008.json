@@ -4681,7 +4681,8 @@
       "pitfalls": [
         "Mixing client and server states: SYN_SENT belongs to the active opener only."
       ],
-      "verification": "S3 and S4 are mutually exclusive descriptions of the server path; the standard state diagram confirms S4, leaving B or D, and S2 is false."
+      "verification": "S3 and S4 are mutually exclusive descriptions of the server path; the standard state diagram confirms S4, leaving B or D, and S2 is false.",
+      "shortcut": "SYN-SENT belongs to the side that calls, so S3 is false and S4 is true. That leaves B and D. A lost third segment is repaired by the first data segment, so S2 is false.\n\n- **Works when:** the server only listens.\n- **Fails when:** both sides call at once: then both really pass SYN-SENT."
     },
     "it-2008-it-70": {
       "approach": "Secret-key cryptography needs one shared key per pair; public-key cryptography needs one key pair per person.",

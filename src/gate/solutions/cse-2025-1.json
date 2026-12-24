@@ -2616,7 +2616,8 @@
           }
         ],
         "upto": 0
-      }
+      },
+      "shortcut": "Write the flags as SYN, ACK: 10, 11, 01. SYN once for each side, ACK everywhere except at the start. Now read the options.\n\n- **Works when:** one side calls and the other listens.\n- **Fails when:** both sides call at once: then two segments have both flags."
     },
     "cse-2025-1-cs-13": {
       "approach": "The coefficient determinant $1 - k^2$ is nonzero for all $k \\ne \\pm 1$ (unique solution). Check the two singular values $k = 1$ and $k = -1$ separately for inconsistency vs. dependence.",
