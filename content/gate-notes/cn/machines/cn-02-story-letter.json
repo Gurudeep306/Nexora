@@ -1,0 +1,433 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A letter crosses a cable",
+  "hint": "The cable has only a level. Who tells the receiver when a bit ends?",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "laptop",
+        "name": "Sender",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "host",
+        "name": "Receiver",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "r"
+      }
+    ],
+    "steps": [
+      {
+        "title": "An A is eight bits",
+        "why": "The keyboard turns A into 0100 0001. The bits stand ready, but a cable cannot carry a letter.",
+        "notes": {
+          "r": "?"
+        },
+        "packets": [
+          {
+            "id": "pA",
+            "at": "s",
+            "name": "A",
+            "tone": "now"
+          }
+        ],
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "A",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "0"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "1"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "0"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "0"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "0"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "0"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "0"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "High for 1, low for 0",
+        "why": "The sender holds the cable high or low for a fixed time, bit after bit. The receiver looks once in each bit time.",
+        "notes": {
+          "s": "its clock",
+          "r": "its own clock"
+        },
+        "packets": [
+          {
+            "id": "pA",
+            "at": [
+              "s",
+              "r",
+              0.5
+            ],
+            "name": "A",
+            "tone": "now"
+          }
+        ],
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "level",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "H",
+                    "tone": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ten equal bits: no trouble",
+        "why": "While the level stays the same, only the clock says how many bits went by. The receiver’s clock is 1% slow.",
+        "notes": {
+          "r": "1% slow"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "level",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "H"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "1s in a row",
+              "receiver counts"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "10",
+                  "10"
+                ],
+                "tone": "done"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A hundred equal bits: one is missing",
+        "why": "The small error has grown to a whole bit. From here on, every bit is read in the wrong place.",
+        "result": "99 instead of 100",
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "level",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "H"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "1s in a row",
+              "receiver counts"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "10",
+                  "10"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "100",
+                  "99"
+                ],
+                "tone": "bad"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A change of level puts the clock right",
+        "why": "At every jump from high to low, or low to high, the receiver sees where a bit begins. It sets its clock anew.",
+        "notes": {
+          "r": "clock set"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "level",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "L",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "H",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "L",
+                    "tone": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "So give it changes",
+        "why": "Either each letter starts with a jump, or the jump is built into every bit. This lesson shows both.",
+        "result": "no change, no clock",
+        "notes": {
+          "r": "reads A"
+        },
+        "packets": [
+          {
+            "id": "pA",
+            "at": "r",
+            "name": "A",
+            "tone": "done"
+          }
+        ],
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "level",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "L",
+                    "tone": "done"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "L"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "H",
+                    "tone": "done"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "L",
+                    "tone": "done"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

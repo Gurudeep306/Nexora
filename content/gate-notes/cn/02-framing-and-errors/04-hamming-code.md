@@ -18,14 +18,62 @@ sources:
 updated: "2026-12-23"
 ---
 
-Distance 3 can repair one wrong bit. But who wants to search a list of words? Hamming placed the check bits so that the checks that fail
-**spell the place** of the error. In this lesson you count the check bits, compute them, and repair a word. GATE 2027 names error detection, and
-asked for this code in 2021.
+In 1947 Richard Hamming let his programs run at weekends, when nobody watched the computer. It could notice a wrong bit, and then it dropped his work and went on with the next job. He asked: if the machine can
+see **that** a bit is wrong, why can it not see **which** one?
+
+:::why{#why}
+- **The problem:** A bit in a memory or on a line has flipped. A parity bit tells you that. It does not tell you where, so you cannot repair it.
+- **The obvious way:** Keep three copies of every bit and let the majority decide.
+- **Where it hurts:** 4 data bits become 12. Two thirds of the memory hold nothing but copies.
+- **The idea:** Use several parity bits, each for a different group of places. Which of them fail tells you the place. 4 data bits need only 3 more.
+:::
+
+:::terms{#terms}
+- **Data bits:** The $m$ bits you want to keep.
+- **Check bits:** The $r$ extra bits. Each is a parity bit for its own group.
+- **Place:** The number of a bit in the word, counted from 1.
+- **A check fails:** The number of 1s in its group is odd, although it was made even.
+- **Even parity:** The check bit is chosen so that the number of 1s in the group is even.
+:::
+
+## Three guards for seven places
+
+:::machine{#fig-guards spec="cn-02-story-guards" depth="quick"}
+:::
+
+- One guard for all places says only “something is wrong”.
+- Guards with **different, overlapping** groups say more, because you also hear who is silent.
+- Three guards give eight answers: seven places, and “all is well”.
+
+## From one parity bit to a place
+
+1. **One parity bit for everything.** *Fails:* you learn that a bit is wrong, but not which one.
+2. **Two parity bits, one for each half.** Now you know the half. *Fails:* to find the place you would halve again and again, and each part needs its own bits.
+3. **Let the groups overlap.** Two checks have four answers: none fails, only A, only B, both. That is three places and “good”.
+4. **Number the places in binary.** Check 1 watches all places with a 1 in the last binary digit, check 2 those with a 1 in the digit before, check 4 the next. Then the failed checks **spell the number of the place**.
+
+That is the **Hamming code**. Its distance is 3, the smallest that can [repair one error](lesson:hamming-distance).
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Think of a number from 1 to 7. I ask three questions with yes or no, and I know it: is it one of 4, 5, 6, 7? One of 2, 3, 6, 7? One of 1, 3, 5, 7? Add up the first numbers of the
+groups where you said yes.
+:::
+
+:::world{#world}
+- **Memory in servers:** “ECC” memory keeps 8 check bits for every 64 data bits. It repairs one wrong bit while the program runs on.
+- **Space probes:** Asking for a repeat can take hours. So the data carries enough check bits to be repaired on arrival, with stronger relatives of this code.
+- **Not on Ethernet:** Errors are rare there, and sending a frame again is cheaper than carrying repair bits in every frame.
+:::
+
+GATE 2027 names error detection, and asked for this code in 2021. Three steps are asked: count the check bits, compute them, repair a word.
 
 ## How many check bits?
 
-Each check says yes or no. With $r$ checks there are $2^r$ answers. One answer must mean “no error”, and each place needs one of its own, the
-check bits too:
+**Picture it:** you build a memory for words of 16 bits and must say how wide it gets. Each check bit costs money, so you want as few as possible.
+
+- Each check says yes or no. With $r$ checks there are $2^r$ answers.
+- One answer must mean “no error”.
+- Each place needs an answer of its own, the check bits too, because they can flip as well:
 
 :::machine{#fig-count spec="cn-02-count" depth="quick"}
 :::
@@ -35,6 +83,8 @@ $$2^r \ge m + r + 1$$
 
 Take the smallest $r$ that fits. $2^r \ge m + 1$ forgets that a check bit can be damaged as well.
 :::
+
+In words: enough answers for all $m + r$ places and one for “good”. Each new check doubles the answers, so long words are cheap: 57 data bits need 6 checks.
 
 ::::example{#ex-sixteen level="medium" title="Sixteen data bits" depth="quick"}
 How many check bits does a Hamming code need for 16 data bits?
@@ -145,8 +195,11 @@ $d = 4$
 
 ## Compute a check bit
 
-Count the places from 1. The places 1, 2, 4, 8 … hold the check bits. The data fills the others in order. Now write each place as a sum
-of powers of 2: $7 = 4 + 2 + 1$. So place 7 is watched by the check bits 4, 2 and 1.
+**Picture it:** the memory writes a word. It must fill in the check bits so that every guard is content.
+
+- Count the places from 1. The places 1, 2, 4, 8 … hold the check bits. The data fills the others in order.
+- Why there? Each of these places is watched by just one guard, so each check bit can be set without disturbing the others.
+- Write each place as a sum of powers of 2: $7 = 4 + 2 + 1$. So place 7 is watched by the check bits 4, 2 and 1.
 
 :::machine{#fig-place spec="cn-02-place" depth="quick"}
 :::
@@ -288,8 +341,11 @@ $x = 1$, $y = 0$.
 
 ## Find and repair the wrong bit
 
-The receiver counts every group again. A group that is odd **fails**. A wrong bit makes just those groups fail that watch it, and
-their numbers add up to its place.
+**Picture it:** the word is read again after a year. One bit may have flipped. Nobody remembers the old word, but the guards can still count.
+
+- The receiver counts every group again. A group that is odd **fails**.
+- A wrong bit makes just those groups fail that watch it, and their numbers add up to its place.
+- Repairing is easy then: a wrong 1 can only be a 0.
 
 :::machine{#fig-repair spec="cn-02-repair" depth="quick"}
 :::

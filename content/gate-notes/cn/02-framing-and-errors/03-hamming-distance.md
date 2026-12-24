@@ -17,14 +17,60 @@ sources:
 updated: "2026-12-23"
 ---
 
-Noise turns a 1 into a 0, or a 0 into a 1. The receiver cannot see that. It can only see that a word is one nobody sends. So the sender
-uses few words, far apart from each other. This lesson measures “far apart” and says how many errors it is good for. GATE 2027
-names error detection, and asked for distance in 2017.
+On a bad phone line B, D and P sound the same. So pilots say Bravo, Delta, Papa. The words are longer, but you still know which one was meant when a
+sound is lost. Bits have the same trouble, and the same cure.
+
+:::why{#why}
+- **The problem:** Noise turns a 1 into a 0, or a 0 into a 1. A price of `1011` (11) arrives as `1010` (10). Both are fine numbers, so nobody notices.
+- **The obvious way:** Send everything twice and compare.
+- **Where it hurts:** That is twice the traffic. And when the two copies differ, you still do not know which one is right.
+- **The idea:** Do not use all words. Choose a few that are **far apart**. Then a damaged word is usually one that nobody sends, and the nearest real word is the one that was meant.
+:::
+
+:::terms{#terms}
+- **Codeword:** A word that the sender may send. All other words of the same length are never sent.
+- **Error:** Here a bit that has flipped. “Two errors” are two flipped bits.
+- **Distance of two words:** In how many places they differ.
+- **Detect:** Notice that something is wrong.
+- **Correct:** Say what was sent.
+- **Parity bit:** One extra bit that makes the number of 1s even.
+:::
+
+## Spelling on a bad phone line
+
+:::machine{#fig-spell spec="cn-02-story-spell" depth="quick"}
+:::
+
+- B and D are **near**: a small error turns one into the other, and the result is still allowed.
+- Bravo and Delta are **far apart**: a small error gives a word that is on no list.
+
+## The same with bits
+
+1. **Send the bits as they are.** Every word is allowed. *Fails:* each error gives another allowed word, and no error is ever seen.
+2. **Add a parity bit.** Now half of all words are allowed, those with an even number of 1s. One flip shows. *Fails:* two flips do not, and you never learn which bit it was.
+3. **Send each bit three times:** `000` or `111`. If `010` arrives, two of three say 0. One error is even repaired. *Fails:* it needs three times the bits.
+4. **Choose better words.** What helps is not the repeating. It is how many bits must flip before one codeword becomes another. That number is the **Hamming distance**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Villages on a plain. You get lost at night and walk a few steps. If the villages are far apart, you know it, and the nearest one is yours. If they touch, you are suddenly in
+the next one and do not notice.
+:::
+
+:::world{#world}
+- **Your Aadhaar number:** Its last digit is worked out from the others. If you mistype one digit, the number does not exist.
+- **Bar codes:** The last digit is a check digit. The till beeps only if it fits.
+- **QR codes:** Their words are so far apart that a code with a stain or a scratch can still be read.
+- **Serial lines:** They use the smallest version, one parity bit for each letter.
+:::
+
+GATE 2027 names error detection, and asked for distance in 2017. Two things are asked: the distance of a given list, and what parity bits can do.
 
 ## Minimum distance of a code
 
-The **distance** of two words is the number of places where they differ. The distance $d$ of a code is the **smallest** one among all its
-pairs.
+**Picture it:** you get a list of codewords and must say how good it is. A chain breaks at its weakest link. A code fails first where two of its words are **nearest** to each other.
+
+- The **distance** of two words is the number of places where they differ.
+- The distance $d$ of a code is the **smallest** one among all its pairs.
 
 :::machine{#fig-distance spec="cn-02-distance" depth="quick"}
 :::
@@ -39,6 +85,9 @@ $$\text{detect } d - 1 \text{ errors} \qquad\qquad \text{correct } \left\lfloor 
 
 Correcting $d/2$ errors for an even $d$ is the usual mistake: the middle word is equally near to both.
 :::
+
+In words: $d$ flips can turn one codeword into another, so $d - 1$ always show. To repair, the damaged word must still be nearer to its own codeword than to any
+other: less than half of the way.
 
 ::::example{#ex-four level="medium" title="Four codewords" depth="quick"}
 `00000`, `00111`, `11100`, `11011`. How many errors are detected, and how many corrected?
@@ -198,8 +247,10 @@ $d = 4$. With $d = 3$ you may correct one **or** detect two, not both.
 
 ## Parity checks
 
-One **parity bit** makes the number of 1s even. It misses 2 wrong bits. **Two-way parity** gives a
-parity bit to every row and every column of a block.
+**Picture it:** a teacher adds up the marks in a table, once for every row and once for every column. If one mark was copied wrongly, one row sum and one column sum are off. The wrong mark stands where they meet.
+
+- One **parity bit** makes the number of 1s even. It misses 2 wrong bits.
+- **Two-way parity** gives a parity bit to every row and every column of a block.
 
 :::machine{#fig-two-way spec="cn-02-two-way" depth="quick"}
 :::
@@ -210,6 +261,8 @@ four bits at the corners of a rectangle, so $d = 4$.
 :::note{#rule-least title="Rule: the least number of wrong bits" depth="quick"}
 If $r$ rows and $c$ columns are odd, at least $\max(r, c)$ bits are wrong, because one flip changes only one row and one column. Not $r + c$.
 :::
+
+In words: each odd row needs at least one wrong bit in it, and so does each odd column. One bit can serve one row and one column together.
 
 ::::example{#ex-cross level="medium" title="Find the wrong bit" depth="quick"}
 Even parity in rows and columns. Received: `10111`, `01101`, `11101`, and the parity row `00011`. Which bit is wrong?
