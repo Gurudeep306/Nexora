@@ -23,47 +23,52 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a small shop with one counter clerk. A customer asks for something from the back room, and the
-clerk stands at the counter staring at the door until the stock boy brings it — doing nothing else the
-whole time. That is **polling**. Now picture the same shop with a bell on the door: the clerk serves other
-customers and only looks up when the bell rings. That is **interrupt-driven I/O**. And the big
-supermarket version, where the stock boy himself carries the whole pallet straight to the customer's car
-while the clerk watches the till, is **DMA**. Everything in this lesson is one question: when the CPU
-needs a device, who does the waiting and who moves the data?
+You put a kettle on. Now you have a choice. You can stand in front of it and stare until the water boils. Or you can do something else, and come back when it whistles. For ten kettles there is a third way: ask somebody to boil them all and to tell you once, when everything is ready.
 
-This lesson covers the whole I/O path: the hardware (devices, controllers, buses, registers), the three
-transfer techniques (polling, interrupts, DMA with cycle stealing), the device driver, the kernel's I/O
-subsystem (buffering, caching, spooling, scheduling, protection, error handling), and the two contracts
-a read can have (blocking and non-blocking). GATE's numerical questions live almost entirely in two
-places: DMA cycle-stealing percentages and interrupt overhead, and elapsed-time-under-buffering — both
-are worked to the digit here.
+A CPU has these three possibilities with every device: **polling**, **interrupts** and **DMA**. A disk needs milliseconds for an answer. For a CPU that is a very long time to stare.
+
+:::why{#why-io}
+- **The problem:** devices are thousands of times slower than the CPU, and every one of them works differently.
+- **The obvious way:** give the order, then ask "ready? ready? ready?" until it is. The CPU does nothing else.
+- **A better way:** let the device ring when it is ready (**interrupt**). But if it rings for every single byte, the CPU is disturbed all the time.
+- **The idea:** a helper carries the whole block between device and memory, and rings **once** (**DMA**).
+:::
+
+:::viz{#story-kettle-viz spec="os-story-kettle" mode="animate"}
+:::
+
+:::terms{#terms-io}
+- **Controller:** the electronics that run a device.
+- **Register:** a small memory cell in the controller, through which the CPU gives orders.
+- **Polling:** asking again and again.
+- **Interrupt:** a signal from the device: "look here".
+- **DMA:** direct memory access. The data goes to memory without the CPU.
+- **Driver:** the part of the kernel that knows how to talk to one kind of device.
+- **Buffer / cache / spool:** a place to collect / to keep for later / to queue up.
+:::
+
+:::world{#world-io}
+- **Copying a large file** hardly loads the CPU. DMA does the carrying.
+- **"Please install a driver"** means: the system does not know how to talk to this device yet.
+- **"Safely remove"** a USB stick: some data may still be in a buffer in memory and not on the stick.
+- **Printing:** you can go on writing while three documents wait in the printer queue. That is spooling.
+:::
+
+**The path.** The hardware and its registers. Then the three ways to move data, with numbers. After that the software: the driver, and what the kernel does for all devices. Then three things that are easily mixed up: buffer, cache and spool. At the end: what `read()` does when nothing has arrived.
+
+
 
 ## Where this fits
 
-Chapter 7's earlier lessons built the file system on top of raw disk blocks; this lesson opens the box
-underneath the disk. The disk-scheduling lesson of this chapter decides the ORDER of requests; this lesson
-explains how a request actually becomes spinning platters and bytes in memory. Prerequisites from other
-subjects: interrupts and DMA were introduced in Computer Organisation (coa); blocking vs non-blocking
-builds on the process states of Chapter 1.
-
-:::table{#radar title="GATE radar: I/O systems and drivers" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 8 (1992 ×1, 1997 ×4, 2001 ×3) |
-| Marks | 1997-a-22 and 2001-a-22 are 1-mark MCQs; 1997-b-74 a/b/c are 1+2+2-mark FILL; 1992-a-2-xii is an MSQ; 2001-b-56 c/d are parts of one descriptive question |
-| Pattern 1 | DMA cycle-stealing: CPU hold-up = memory time / byte time: 2001-b-56-d (≈ 8.2 %) |
-| Pattern 2 | Interrupt overhead per byte: CPU % = (mem + interrupt) / byte time: 2001-b-56-c (≈ 41 %) |
-| Pattern 3 | Elapsed time with/without buffering and blocking factor: 1997-b-74 a/b/c (17 s, 14.003 s, 9.006 s) |
-| Pattern 4 | Concept MCQs: spooled device (1992), I/O redirection (1997), device driver (2001) |
-| What examiners test | Per-byte times from rpm and sectors/track; that DMA steals only memory cycles; that the interrupt overhead is paid PER BYTE in byte-wise transfer; access time dominates, so blocking wins over overlap; O_NONBLOCK returns EAGAIN |
-:::
+- **You can already:** say which blocks of a file are needed, and in which order the disk arm visits them.
+- **What is still missing:** how does the order get to the disk, and how do the bytes get into memory?
+- **What helps:** the states *blocked* and *ready* from Chapter 1, and interrupts and DMA from Computer Organisation. They are explained here again.
 
 ## I/O hardware: devices, controllers and registers
 
-Think of a device as a very literal-minded servant: it can do exactly one kind of physical work (spin a
-platter, move a print head, sense a keypress), and it will not even start until someone writes a command
-into its mailbox. That mailbox is the **device controller** (also called an adapter or interface card),
-and it has three registers the CPU can read and write:
+The CPU cannot turn a disk or press a key. All it can do is write a number into a certain place and read a number from another.
+
+So each device has a small **controller**, and the controller has a few **registers**. Writing a number into one of them means "do this". Reading another one tells "I am ready" or "something went wrong".
 
 :::definition{#io-hardware-def term="Device, controller and its registers" depth="standard"}
 A **device** is the physical I/O hardware. Each device is run by a **device controller**, a chip (often on
@@ -73,11 +78,10 @@ the device itself) containing:
 - a **status register** with bits like BUSY / DONE / ERROR that the CPU can read;
 - a **control register** into which the CPU writes commands (e.g. "READ sector 7", "spin at speed X").
 
-The CPU talks to the device ONLY through these registers — never directly. On many systems the
-registers are mapped into the normal memory address space (**memory-mapped I/O**); on others the CPU
-uses dedicated `IN`/`OUT` instructions with a separate port address space (**port-mapped / isolated
-I/O**). The two are equivalent in power; which one a machine has is a hardware detail GATE never asks
-about.
+The CPU speaks to a device **only** through these registers. There are two ways to reach them:
+
+- **Memory-mapped I/O:** the registers have addresses like normal memory, and are used with normal load and store instructions.
+- **Port-mapped (isolated) I/O:** they have addresses of their own, and special instructions such as `IN` and `OUT`.
 :::
 
 :::viz{#hw-layers-viz spec="os-io-systems-hw-layers" mode="animate" depth="standard"}
@@ -109,9 +113,7 @@ root of the 2001-b-56 numericals.
 
 ## Polling (programmed I/O, busy-waiting)
 
-Picture the clerk staring at the door again. **Polling** (also called **programmed I/O** or **busy
-waiting**) is a loop: the CPU writes the command, then repeatedly reads the status register until the
-DONE bit appears, and only then moves the data — one register load per byte.
+The first way: stare at the kettle. The CPU writes the order, and then reads the status register again and again until the bit "ready" is set. Then it moves the data itself, byte by byte. This is **polling**, also called **programmed I/O** or **busy waiting**.
 
 :::definition{#polling-def term="Polling / busy-waiting" depth="standard"}
 With **polling**, after issuing a command the CPU executes a tight loop that reads the controller's
@@ -147,10 +149,7 @@ mistake:** answering "the CPU is idle while waiting" — no, polling is precisel
 CPU is NOT idle; it spins on the status register.
 :::
 
-When is polling acceptable? When the device is fast and the wait is shorter than the cost of an
-interrupt — e.g. a toaster controller or a high-speed sensor sampled a few times. Silberschatz notes
-polling is fine when the device is ready quickly; it is a disaster when the wait is long, because the CPU
-is hostage for the entire wait.
+Is staring always silly? No. If the water boils in two seconds, it is not worth going away. If a device answers faster than an interrupt could be handled, polling is the better way. Very fast network cards are sometimes used like this. For a long wait it is a disaster, since the CPU can do nothing else.
 
 ::::example{#ex-io-07 level="easy" title="When polling is the right choice" depth="standard"}
 A temperature sensor becomes ready 20 µs after a command, and an interrupt costs 5 µs to take and
@@ -165,10 +164,9 @@ Polling total = 20 µs of CPU, zero overhead; interrupting = 5 µs overhead + 20
 :::
 
 :::answer
-Both are defensible, but if the CPU has nothing else to do, polling at 20 µs is simpler and cheaper than
-a 5 µs interrupt dance. The rule of thumb: poll when the wait is shorter than (or comparable to) the
-interrupt overhead; interrupt when the wait is long. GATE never asks this numerically — it asks the
-opposite: that polling during a LONG wait wastes the whole CPU.
+Both can be defended. If the CPU has nothing else to do, polling for 20 µs is simple enough.
+
+The rule of thumb: poll when the wait is about as short as the interrupt overhead, and use an interrupt when it is long. GATE asks the other side of this: polling during a **long** wait wastes the whole CPU.
 :::
 ::::
 
@@ -211,26 +209,25 @@ processes. This is the whole argument against polling for slow devices.
 
 ## Interrupt-driven I/O
 
-Now the bell on the door. Instead of staring, the clerk works on other customers; the bell (the
-**interrupt line** on the bus) tells her the stock boy is back.
+The second way: a kettle that whistles. The CPU gives the order and goes on with other programs. When the device is ready, it sends a signal over a wire, the **interrupt**.
 
 :::definition{#interrupt-def term="Interrupt-driven I/O and the ISR" depth="standard"}
-With **interrupt-driven I/O**, the CPU writes the command and continues its own program. When the
-controller has data, it sets a bit and raises an **interrupt request (IRQ)** line on the bus. The CPU,
-at the next instruction boundary, saves its state (program counter and registers) and jumps through the
-**interrupt vector** to an **interrupt service routine (ISR)** — the kernel routine for that device. The
-ISR reads the status register, moves the data (byte by byte in programmed fashion, or a whole block),
-and executes a return-from-interrupt, restoring the saved state. The interrupted process never knows it
-was interrupted.
+1. The CPU writes the order and goes on with another process.
+2. When the data is there, the controller raises an **interrupt request (IRQ)**.
+3. The CPU finishes its current instruction, saves its state, and looks up in the **interrupt vector** where to go.
+4. The **interrupt service routine (ISR)** of this device runs. It reads the status and moves the data, one byte or a whole block.
+5. The saved state is restored. The interrupted process does not notice anything.
 :::
 
 :::viz{#interrupt-viz spec="os-io-systems-interrupt" mode="animate" depth="standard"}
 :::
 
-The cost model is what GATE counts. If the ISR moves data **byte by byte**, then for every byte the CPU
-pays: the interrupt overhead (vectoring, saving state, the ISR's own instructions — a fixed cost per
-interrupt) plus the memory transfer time for that byte. If the device transfers a whole block per
-interrupt, the overhead is paid once per block. The difference is enormous, and 2001-b-56-c measures it.
+What does the whistle cost? Each interrupt has a **fixed price**: going there, saving the state, the instructions of the routine. Then comes the time to move the data.
+
+- One interrupt **per byte**: the fixed price is paid for every byte.
+- One interrupt **per block**: it is paid once for the whole block.
+
+GATE 2001-b-56-c shows how great the difference is.
 
 :::note{#interrupt-gate-note title="Why this matters in GATE" depth="quick"}
 GATE 2001-b-56-c: byte-wise interrupt-driven transfer on a 3000 rpm disk — what % of the time is the CPU
@@ -322,29 +319,26 @@ it past 100 %, meaning the CPU literally cannot keep up byte-wise). Bulk transfe
 
 ## DMA and cycle stealing
 
-The supermarket version. With **Direct Memory Access**, the CPU tells the controller the command, the
-memory address, and the byte count; the controller's **DMA engine** then moves the whole block between
-the device and memory by itself. The only thing the DMA cannot do is use the memory bus while the CPU
-is using it — so it **steals** bus cycles: whenever the DMA needs a memory cycle, the CPU is paused for
-that one cycle. This is **cycle stealing**. At the end the controller raises ONE interrupt.
+The third way: a helper. The CPU says: "put this block from the disk to that place in memory, so many bytes". The **DMA controller** carries it all alone and rings **once** at the end.
+
+There is one small catch. Helper and CPU use the same road to memory, the bus, and only one can be on it at a time. When the helper needs it, the CPU waits for one cycle. This is called **cycle stealing**.
 
 :::definition{#dma-def term="DMA and cycle stealing" depth="standard"}
-In **DMA**, after the CPU programs the controller (command, memory address, count), the controller
-transfers the entire block to or from memory without further CPU involvement. Each memory cycle the
-transfer needs is **stolen** from the CPU — the CPU is suspended for the duration of that single cycle,
-then resumes. The CPU is therefore involved only at the start (programming) and the end (one interrupt
-per block). If DMA requests are always granted, the CPU is held up exactly the memory-transfer time per
-byte and nothing else.
+In **DMA** the CPU does something only at the beginning (it gives the order, the memory address and the count) and at the end (one interrupt per block). In between the DMA controller moves the data between device and memory.
+
+Each memory cycle it needs is **stolen** from the CPU, which waits for just that cycle. If its requests are always granted, the CPU loses exactly the time of these memory transfers and nothing more.
 :::
 
 :::viz{#dma-viz spec="os-io-systems-dma" mode="animate" depth="standard"}
 :::
 
 :::definition{#cycle-stealing-def term="Cycle-stealing cost model" depth="standard"}
-If the memory bus takes $m$ µs per byte (or per word) and the device produces one byte every $b$ µs,
-then cycle-stealing DMA holds up the CPU for $m$ µs per byte, i.e. a fraction $m/b$ of the transfer
-time. Interrupt-driven byte-wise transfer, in contrast, costs $(m + h)/b$ where $h$ is the interrupt
-overhead per byte. DMA always wins for bulk transfer because it drops the $h$ term.
+A memory transfer takes $m$ µs per byte, and the device delivers a byte every $b$ µs.
+
+- **DMA** holds the CPU up for $m$ µs per byte. That is the fraction $m/b$ of the time.
+- **Interrupts for each byte** cost $(m + h)/b$, where $h$ is the fixed price of one interrupt.
+
+For large blocks DMA wins, because the $h$ is gone.
 :::
 
 :::trick{#trick-dma-pct title="The 30-second DMA/interrupt percentage trick" depth="standard"}
@@ -414,10 +408,13 @@ $102.4/1250 = 0.08192$, i.e. 8.192 %.
 ::::
 
 :::note{#dma-gate-note title="Why this matters in GATE" depth="quick"}
-GATE 2001-b-56-d asks exactly for the 8.2 %. **Common mistakes:** including the interrupt overhead in the
-DMA figure (that is the interrupt answer, 41 %); dividing by the sector time in ms instead of µs; or
-computing stolen time for the whole disk instead of per byte. The phrase "maximum percentage" in the
-question means "assume DMA requests are always granted", so every memory cycle needed is stolen.
+GATE 2001-b-56-d asks for exactly these 8.2 %. "Maximum percentage" means: assume that every request of the DMA controller is granted.
+
+**Common mistakes:**
+
+- counting the interrupt too. That gives the answer to the other part, 41 %;
+- dividing by milliseconds instead of microseconds;
+- working with the whole disk instead of one byte.
 :::
 
 ### Polling vs interrupt vs DMA: the comparison
@@ -436,11 +433,13 @@ question means "assume DMA requests are always granted", so every memory cycle n
 :::
 
 :::trick{#trick-io-compare title="Pick the technique from the numbers" depth="standard"}
-Compute $b$, the wall-clock time per byte, from the disk geometry. Then: if the question says "polling",
-CPU = 100 %. If it says "byte-wise interrupt-driven", CPU per byte = $m + h$. If it says "DMA,
-cycle stealing, requests granted", CPU per byte = $m$ only. Match the words to the formula before
-computing — GATE 2001-b-56 c and d differ by exactly one term ($h$), and the options are built so that
-mixing them up picks the wrong answer.
+First work out $b$, the time between two bytes, from the data of the disk. Then find the right word in the question:
+
+- "polling": the CPU is busy 100 % of the time;
+- "interrupt for each byte": $m + h$ per byte;
+- "DMA, cycle stealing": only $m$ per byte.
+
+GATE 2001-b-56 c and d differ in just this one term $h$.
 :::
 
 ::::example{#ex-io-16 level="gate" title="Both percentages for one disk (GATE 2001-b-56 c+d in one)" depth="standard"}
@@ -509,16 +508,15 @@ transfer) keeps up.
 
 ## Device drivers
 
-A shop where every servant speaks a different dialect needs a translator who knows each one. The **device
-driver** is that translator: the kernel module that knows one device family's register protocol.
+There are thousands of devices, and each has other registers and other orders. Must the file system know them all? No. Between them sits a translator for each kind of device, the **device driver**. Above it, all disks look alike.
 
 :::definition{#driver-def term="Device driver" depth="standard"}
-A **device driver** is the part of the kernel that implements the operations for one class of device:
-it translates generic requests ("read block 7 of this device") into the specific sequence of register
-writes the controller understands, arms interrupts or DMA, and handles the completion and errors. The
-driver presents a uniform interface upward — `open`, `read`, `write`, `ioctl`, `close` — so the rest of
-the kernel (and applications) never see the device's quirks. Devices appear as special files in `/dev`,
-so `open("/dev/sda")` picks the driver by the file's device number.
+A **device driver** is the part of the kernel for one kind of device.
+
+- **Downwards** it knows the registers. It turns "read block 7" into the right orders, sets up interrupts or DMA, and deals with errors.
+- **Upwards** it always looks the same: `open`, `read`, `write`, `ioctl`, `close`.
+
+On Unix, devices appear as special files in `/dev`. With `open("/dev/sda")`, the device number of this file leads to the driver.
 :::
 
 :::viz{#driver-viz spec="os-io-systems-driver" mode="animate" depth="standard"}
@@ -603,18 +601,19 @@ CPU or DMA), and completion (STATUS/interrupt). The rest of the kernel never see
 
 ## The kernel I/O subsystem
 
-Above the drivers sits the **kernel I/O subsystem**, the set of services every device shares. Think of it
-as the shop's back office: whatever the device, the same clerks handle naming, storage, ordering,
-complaints and security.
+Some work is the same for every device: putting requests in order, keeping data for later, checking rights, trying again after an error. It would be silly to write this into every driver. So it is done once, in the **kernel I/O subsystem** above the drivers.
 
 :::definition{#kernel-io-subsys term="The kernel I/O subsystem" depth="standard"}
-The kernel I/O subsystem sits between the file system / system calls and the device drivers. It provides:
-**name resolution** (paths and `/dev` entries → device numbers → drivers), **buffering and caching**
-(blocks in memory), **I/O scheduling** (ordering requests to reduce seeks, synchronizing completions),
-**error handling** (retries, remapping bad sectors, reporting EIO), **protection** (device files have
-permission bits), **spooling** (disk queues for slow shared devices), and the **driver interface**
-itself. It transforms a logical request ("read byte 500 of file F") into hardware operations (commands to
-a controller, DMA setups, interrupts).
+The kernel I/O subsystem lies between the file system and the drivers. It provides
+
+- **naming:** from `/dev/sda` to the right driver;
+- **scheduling:** in which order requests go to the device;
+- **buffering and caching:** blocks kept in memory;
+- **spooling:** queues for devices that serve one job at a time;
+- **error handling:** try again, use a spare sector, or report EIO;
+- **protection:** device files have rights like other files.
+
+So "read byte 500 of file F" becomes orders to a controller.
 :::
 
 :::viz{#kernel-io-viz spec="os-io-systems-kernel-io" mode="animate" depth="standard"}
@@ -698,17 +697,14 @@ requests to cut total head movement — the disk-scheduling lesson of this chapt
 
 ## Buffering
 
-A ferry that carries one car at a time leaves the dock mostly empty; a ferry with a queue of cars on
-both sides stays full. **Buffering** puts a memory area between a fast producer and a slow consumer (or
-vice versa) so neither waits for the other.
+Water comes slowly from the tap, but you want to pour a bucketful at once. So you let the bucket fill first. A **buffer** is this bucket: a place in memory between two partners of different speed. And if you have *two* buckets, one can fill while you are emptying the other.
 
 :::definition{#buffering-def term="Buffer, single/double/circular buffering" depth="standard"}
-A **buffer** is a memory area used to hold data while it is being transferred between two places that run
-at different speeds. **Single buffering**: one buffer — the device fills it while the CPU processes the
-previous contents (read-ahead for input). **Double buffering**: two buffers — the device always has an
-empty one to fill while the CPU drains the other, so device and CPU never wait on each other. A
-**circular buffer** is an array of buffers used round-robin (the producer/consumer problem of Chapter
-3). In the kernel, the buffer cache serves the same role for disk blocks.
+A **buffer** is a piece of memory that holds data on its way between two places of different speed.
+
+- **Single buffer:** the device fills it while the CPU works on what it got before.
+- **Double buffer:** the device fills one while the CPU empties the other.
+- **Circular buffer:** many buffers in a ring, used one after the other. This is the producer–consumer problem of Chapter 3.
 :::
 
 :::viz{#single-buf-viz spec="os-io-systems-single-buf" mode="animate" depth="standard"}
@@ -731,12 +727,11 @@ processing still cannot overlap anything:
 
 $$ T_2 = \max\big(n(a + t) + p,\ (a + t) + np\big). $$
 
-This always equals $T_1$. When copying a record out of the buffer takes negligible time (as GATE
-questions say), one read-ahead buffer is free again the moment processing starts, so every read already
-overlaps the previous record's processing; a second buffer has nothing left to hide. Double buffering
-pays off when the CPU works on the record **inside** the buffer (or the copy takes real time): with one
-buffer the device must then wait until processing ends, with two it fills the other buffer meanwhile.
-(A common slip is $\max(n(a+t),\ (a+t)+np)$, which forgets the last record's processing.)
+This is always equal to $T_1$. Why does the second buffer not help? If copying the record out of the buffer takes no time, the *one* buffer is free again as soon as the work on the record begins. So reading and working already overlap.
+
+A second buffer helps when the CPU works **inside** the buffer, or when copying takes time. Then a single buffer is occupied, and the device has to wait.
+
+(A common slip is $\max(n(a+t),\ (a+t)+np)$. It forgets the work on the last record.)
 
 With **blocking factor** $k$ (k records per block, block transfer $kt$): replace $t$ by $kt$ and $n$ by
 $n/k$ blocks, and the last block's processing $kp$ is unoverlapped with one buffer. Worked use: GATE
@@ -869,8 +864,7 @@ top of no buffering.
 
 ## Caching (the buffer cache)
 
-Buffering smooths ONE transfer; **caching** removes whole transfers. The kernel keeps a **buffer cache**
-of recently used disk blocks in memory; a read of a cached block is a memory access, not a disk access.
+A buffer helps with data that is **on its way**. A **cache** keeps data that has **already been used**, in case it is needed again. The kernel keeps recently used disk blocks in memory. If you open the same file twice, the second time hardly needs the disk.
 
 :::definition{#cache-def term="Buffer cache and hit ratio" depth="standard"}
 The **buffer cache** holds copies of disk blocks in memory. A read checks the cache first: on a **hit**
@@ -956,15 +950,14 @@ weighting by the hit ratio.
 
 ## Spooling
 
-One line printer, fifty students, everyone's program wants to print at 5 pm. If each program waited
-for the printer, every terminal would freeze for minutes. **Spooling** fixes this with a disk queue.
+Fifty students want to print at 5 o'clock, and there is one printer. A printer cannot print a line of one and then a line of the other. Must 49 programs stand and wait? No. Each one writes its text quickly to the disk and is finished. One program prints the texts later, one after the other.
 
 :::definition{#spooling-def term="Spooling (SPOOL)" depth="standard"}
-**Spooling** (Simultaneous Peripheral Operations On-Line) means: output for a slow, shared, single-copy
-device (a line printer, a plotter) is written to a file on disk first — a fast operation — and the
-application continues immediately. A daemon later feeds the spooled files to the device one at a time, in
-order. Input can be spooled the same way. Spooling lets many processes "use" the one physical device
-concurrently.
+**Spooling** means that output for a slow device which can serve only one job at a time goes to a **file on the disk** first.
+
+- The program goes on at once.
+- A background program, the **daemon**, sends the files to the device one after another.
+- To the programs it seems as if each had its own printer.
 :::
 
 :::viz{#spool-viz spec="os-io-systems-spooling" mode="animate" depth="standard"}
@@ -1048,20 +1041,18 @@ not spooling; spooling is specifically about slow peripheral devices and disk qu
 
 ## Blocking vs non-blocking I/O
 
-Two contracts for the same read. Think of ordering food: **blocking** is standing at the counter until
-your order is ready; **non-blocking** is getting a buzzer and coming back when it vibrates; the buzzer
-version still makes you wait before eating, it just doesn't make you STAND there.
+What should `read()` do if nothing has arrived yet? Think of ordering food.
+
+- **Blocking:** you stand at the counter until it is ready.
+- **Non-blocking:** you ask, hear "not yet", go away, and ask again later.
+- **Asynchronous:** you leave your number. They bring the food to your table and tell you.
 
 :::definition{#blocking-io-def term="Blocking vs non-blocking vs asynchronous I/O" depth="standard"}
-A **blocking** read: if no data is ready, the kernel moves the process to the **blocked** state; the CPU
-runs other processes; when the device interrupts with the data, the process is woken to **ready** and
-later resumes, and `read()` returns the data. A **non-blocking** read (the fd was opened with
-`O_NONBLOCK`): `read()` returns immediately — with the data if ready, or with −1 and `errno = EAGAIN`
-("try again") if not. **Asynchronous** I/O goes further: the call returns immediately and the kernel
-delivers a notification (signal or completion callback) when the data has actually arrived in the
-caller's buffer. Blocking and non-blocking both return only when the operation is complete; asynchronous
-returns before it completes. `poll()`/`select()`/`epoll` are the middle tools: they block the process
-until ANY of several fds is ready, without moving data.
+- **Blocking:** if there is no data, the process goes into the state **blocked**, and the CPU runs others. When the data comes, it is woken up, and `read()` returns with it.
+- **Non-blocking** (`O_NONBLOCK`): `read()` returns at once, either with the data, or with −1 and `errno = EAGAIN`, "try again".
+- **Asynchronous:** the call returns at once. The kernel does everything in the background and sends a message when the data is in your buffer.
+
+With `poll()`, `select()` or `epoll` a process can wait for **many** files at once. They only tell which one is ready. The data is read afterwards.
 :::
 
 :::viz{#blocking-viz spec="os-io-systems-blocking" mode="animate" depth="standard"}
@@ -1249,6 +1240,18 @@ of the device.
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: I/O systems and drivers" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 8 (1992 ×1, 1997 ×4, 2001 ×3) |
+| Marks | 1997-a-22 and 2001-a-22 are 1-mark MCQs; 1997-b-74 a/b/c are 1+2+2-mark FILL; 1992-a-2-xii is an MSQ; 2001-b-56 c/d are parts of one descriptive question |
+| Pattern 1 | DMA cycle-stealing: CPU hold-up = memory time / byte time: 2001-b-56-d (≈ 8.2 %) |
+| Pattern 2 | Interrupt overhead per byte: CPU % = (mem + interrupt) / byte time: 2001-b-56-c (≈ 41 %) |
+| Pattern 3 | Elapsed time with/without buffering and blocking factor: 1997-b-74 a/b/c (17 s, 14.003 s, 9.006 s) |
+| Pattern 4 | Concept MCQs: spooled device (1992), I/O redirection (1997), device driver (2001) |
+| What examiners test | Per-byte times from rpm and sectors/track; that DMA steals only memory cycles; that the interrupt overhead is paid PER BYTE in byte-wise transfer; access time dominates, so blocking wins over overlap; O_NONBLOCK returns EAGAIN |
+:::
 
 Each question below says what it tests and which part of the lesson to revise. The numeric ones have
 their own animated walkthrough — watch it before you try the question.
