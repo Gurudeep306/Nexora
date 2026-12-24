@@ -755,22 +755,26 @@
       {
        "id": "bst",
        "title": "Binary search trees",
-       "href": "/courses/dsa/bst"
+       "href": "/courses/dsa/bst",
+       "pages": 12
       },
       {
        "id": "heaps",
        "title": "Heaps & priority queues",
-       "href": "/courses/dsa/heaps"
+       "href": "/courses/dsa/heaps",
+       "pages": 11
       },
       {
        "id": "tries",
        "title": "Tries",
-       "href": "/courses/dsa/tries"
+       "href": "/courses/dsa/tries",
+       "pages": 7
       },
       {
        "id": "segment-trees",
        "title": "Segment trees, Fenwick & sparse tables",
-       "href": "/courses/dsa/segment-trees"
+       "href": "/courses/dsa/segment-trees",
+       "pages": 8
       }
      ],
      "at": [

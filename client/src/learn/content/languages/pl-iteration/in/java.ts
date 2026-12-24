@@ -43,17 +43,19 @@ System.out.println(n);   // @stop
 `,
     'pl-it-ride': prog`
 int total = xs.stream()  // @start
-    .filter(x -> x % 2 == 1) // @filter
+    .filter(x -> x % 2 == 1) // @filter,skip
     .mapToInt(x -> x * x)  // @map
     .sum();              // @reduce
 System.out.println(total); // @after
 `,
     'pl-it-lazy': prog`
 nums.stream()            // @start
-    .filter(n -> n % 2 == 1) // @filter
+    .filter(n -> n % 2 == 1) // @filter,skip
     .map(n -> n * n)     // @map
-    .filter(s -> s > limit)
-    .findFirst();        // @find,none
+    .filter(s -> s > limit) // @look
+    .findFirst()         // @find,none
+    .ifPresent(s ->
+        System.out.println(s));
 `,
     'pl-it-gen': prog`
 long[] s = {0, 1};       // @start
@@ -63,6 +65,9 @@ LongSupplier next = () -> {
     s[1] += now;
     return now;          // @yield
 };
+for (int i = 0; i < k; i++)
+    System.out.println(
+        next.getAsLong());
 // nobody calls it again    @stop
 `,
   },
@@ -370,6 +375,15 @@ LongSupplier next = () -> {
     sale: { idiom: '`mapToInt(p -> p).sum()` is the usual way to add up a stream of numbers.', starter: main(['util.ArrayList', 'util.List', 'util.Scanner'], `${NUMS}\n        // your code here\n        System.out.println(xs);\n`) },
     mirror: { idiom: '`IntStream.iterate(n + 1, x -> x + 1)` never ends by itself. `limit` makes it safe.', starter: main(['util.Scanner'], '        Scanner in = new Scanner(System.in);\n        int n = in.nextInt();\n        int k = in.nextInt();\n\n        // your code here: new StringBuilder(s).reverse().toString() turns a text round\n        System.out.println(n);\n') },
     turns: { idiom: 'An `Iterator` with `hasNext` and `next` is the full form. A supplier is the short one.', starter: main(['util.Scanner', 'util.function.IntSupplier'], '        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        IntSupplier first = steps(a);\n\n        // your code here\n        System.out.println(first.getAsInt());\n', '    // Each call hands out one number. 0 can mean: it is over.\n    static IntSupplier steps(int start) {\n        int[] x = {start};\n        return () -> x[0];\n    }\n\n') },
+  },
+  questions: {
+    'it-pro-used': { code: 'var it = List.of(1, 2, 3).iterator();\nint a = 0, b = 0;\nwhile (it.hasNext()) a += it.next();\nwhile (it.hasNext()) b += it.next();\nSystem.out.println(a + " " + b);' },
+    'it-pro-over': { options: ['hasNext() gives false', 'next() gives null', 'next() gives 0'], answer: 0, miss: ['', 'null could be a real item. At the end, next throws an exception.', 'A 0 could be a real item of the list.'], explain: 'Ask with hasNext() before each next().' },
+    'it-com-read': { code: 'IntStream.range(0, 5)\n    .filter(x -> x % 2 == 1)\n    .map(x -> x * 10)\n    .forEach(x -> System.out.print(x + " "));', explain: 'range(0, 5) is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
+    'it-pip-first': { code: 'List.of(1, 2, 3, 4).stream()\n    .filter(x -> x % 2 == 1)\n    .map(x -> x * x)\n    .forEach(x -> System.out.println(x));', explain: 'A stream is lazy: it takes one number all the way before it takes the next.' },
+    'it-pip-asks': { code: 'var line = Stream.of(1, 2, 3).map(x -> {\n    System.out.println(x);\n    return x;\n});', explain: 'A stream runs only when a last step asks for the values. `line.toList()` would print 1, 2 and 3.' },
+    'it-gen-call': { code: 'IntSupplier x = () -> {\n    System.out.println("hi");\n    return 1;\n};', explain: 'x holds the function, and nobody has called it. `x.getAsInt()` would print hi.' },
+    'it-gen-take': { code: 'IntStream.iterate(1, x -> x + 1)\n    .limit(3)\n    .forEach(x -> System.out.print(x + " "));' },
   },
 }
 export default pack

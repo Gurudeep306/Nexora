@@ -87,7 +87,7 @@ export const questions: Question[] = [
     id: 'da-fi-factory', topic: T, page: 'fields', kind: 'fill', difficulty: 'medium',
     title: 'An empty dict for each',
     prompt: 'Every object should get its own empty dict.',
-    code: 'stock: dict = [[0]]([[1]]=[[2]])',
+    code: 'stock: dict = [[0]](\n    [[1]]=[[2]])',
     lang: 'python',
     blanks: [['field'], ['default_factory'], ['dict']],
     explain: 'dict without brackets: the function itself, not its result.',

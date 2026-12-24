@@ -342,5 +342,11 @@ fmt.Println(n)                   // @after
     squeeze: { idiom: 'Collect in a `strings.Builder`. For letters beyond a to z, walk with `range`.', starter: main(`${read}\n\tvar out strings.Builder\n\t// your code here: s[i] is one letter, out.WriteByte(s[i]) adds it\n\tout.WriteByte(s[0])\n\tfmt.Println(out.String())\n`, 'bufio', 'os', 'strings') },
     double: { idiom: 'A number and an `err`, checked right away: that is Go everywhere.', starter: main(`${read}\n\tn, err := strconv.Atoi(s)\n\t// your code here\n\tfmt.Println(n, err)\n`, 'bufio', 'os', 'strconv') },
   },
+  questions: {
+    'st-sea-none': { code: 'strings.Index(s, "dog")', options: ['0', 'An error value', '-1'], answer: 2, miss: ['0 is a real position: the text would begin with dog.', 'Index hands back one number and nothing else.', ''], explain: '−1 is no position, so it can say “not there”. If you only want yes or no, write `strings.Contains(s, "dog")`.' },
+    'st-spl-end': { code: 'len(strings.Split("a,b,", ","))' },
+    'st-bld-place': { code: 's := "jo"\ns[0] = \'J\'', explain: 'It does not compile: a string never changes. Make a new one: `"J" + s[1:]`.' },
+    'st-prs-abc': { code: 'n, err := strconv.Atoi("abc")', options: ['n is 0, and err says why', 'It stops with a panic', 'n is 0, and err is nil'], answer: 0, miss: ['', 'Go hands the problem to you and goes on.', 'err is nil only when all went well.'], explain: 'Look at err before you use n. The 0 alone tells you nothing.' },
+  },
 }
 export default pack

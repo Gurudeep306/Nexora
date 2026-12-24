@@ -40,7 +40,7 @@ export const questions: Question[] = [
   {
     id: 'in-su-order', topic: T, page: 'super', kind: 'text', difficulty: 'medium',
     title: 'In which order?',
-    prompt: '```python\nclass A:\n    def go(self): print("a", end="")\nclass B(A):\n    def go(self):\n        print("b", end="")\n        super().go()\n        print("c", end="")\nB().go()\n```\nWhat is printed?',
+    prompt: '```python\nclass A:\n    def go(self):\n        print("a", end="")\nclass B(A):\n    def go(self):\n        print("b", end="")\n        super().go()\n        print("c", end="")\nB().go()\n```\nWhat is printed?',
     accept: ['bac'],
     explain: 'super().go() is a normal call: it runs, and then B goes on.',
   },

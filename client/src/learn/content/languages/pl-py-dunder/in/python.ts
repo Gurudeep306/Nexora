@@ -140,7 +140,9 @@ class Mark:
     def __repr__(self):
         return str(self.n)
 
-print(sorted([Mark(7), Mark(3), Mark(9)]))
+marks = [Mark(7), Mark(3),
+         Mark(9)]
+print(sorted(marks))
 `,
       out: '[3, 7, 9]\n',
     },
@@ -194,8 +196,8 @@ class Seat:
     def __init__(self, nr):
         self.nr = nr
 
-    def __eq__(self, other):
-        return self.nr == other.nr
+    def __eq__(self, o):
+        return self.nr == o.nr
 
 print(len({Seat(7), Seat(7)}))
 `,
@@ -209,8 +211,8 @@ class Seat:
     def __init__(self, nr):
         self.nr = nr
 
-    def __eq__(self, other):
-        return self.nr == other.nr
+    def __eq__(self, o):
+        return self.nr == o.nr
 
     def __hash__(self):
         return hash(self.nr)
@@ -225,11 +227,12 @@ class Price:
     def __init__(self, r):
         self.r = r
 
-    def __add__(self, other):
-        self.r += other.r
+    def __add__(self, o):
+        self.r += o.r
         return self
 
-tea, bun = Price(10), Price(20)
+tea = Price(10)
+bun = Price(20)
 print((tea + bun).r)
 print(tea.r)
 `,
@@ -242,10 +245,12 @@ class Price:
     def __init__(self, r):
         self.r = r
 
-    def __add__(self, other):
-        return Price(self.r + other.r)
+    def __add__(self, o):
+        r = self.r + o.r
+        return Price(r)
 
-tea, bun = Price(10), Price(20)
+tea = Price(10)
+bun = Price(20)
 print((tea + bun).r)
 print(tea.r)
 `,

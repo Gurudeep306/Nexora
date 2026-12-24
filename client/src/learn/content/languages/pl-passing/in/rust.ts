@@ -529,7 +529,8 @@ fn change(xs: &mut Vec<i32>) {
 }
 
 fn main() {
-    let mut nums = vec![1, 2, 3];
+    let mut nums =
+        vec![1, 2, 3];
     change(&mut nums);
     println!("{}", nums[0]);
 }` },
@@ -551,7 +552,8 @@ fn loud(s: &str) {
 }
 
 fn main() {
-    let word = String::from("ok");
+    let word =
+        String::from("ok");
     loud(&word);
     println!("{word}");
 }` },

@@ -5,13 +5,16 @@
  * the animation, its sentence and its buttons are on the first screen, no
  * line of its code is cut off, the page never scrolls sideways, and the text
  * inside every picture of the page is large enough to read (11 px at least,
- * 12 px for a value or code in a box).
+ * 12 px for a value or code in a box). At the last step the buttons still take
+ * the same room, so the page does not jump while the animation plays.
  *
  * Needs the site running here (npm run dev, npm run client:dev) and an
  * account: LOOK_USER and LOOK_PASS.
  *
  *   LOOK_USER=me LOOK_PASS=… node scripts/languages/first-screen.cjs pl-loops [pl-if …] [--shots=/tmp/shots]
  *   … first-screen.cjs --all   # every topic in the lesson format
+ *   … --steps                  # also reads the text at every step of the page's first animation
+ *   … --lang=c                 # one language only
  */
 const { chromium } = require('playwright')
 const fs = require('node:fs')
@@ -20,6 +23,8 @@ const path = require('node:path')
 const BASE = process.env.LOOK_BASE || 'http://localhost:5173'
 const root = path.join(__dirname, '../../client/src/learn/content/languages')
 const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8)
+const only = process.argv.find((a) => a.startsWith('--lang='))?.slice(7)
+const every = process.argv.includes('--steps')
 const hasFormat = (t) => fs.existsSync(path.join(root, t, 'in'))
 const topics = process.argv.includes('--all') ? fs.readdirSync(root).filter(hasFormat) : process.argv.slice(2).filter((a) => !a.startsWith('--'))
 if (!topics.length || !topics.every(hasFormat)) {
@@ -33,6 +38,38 @@ const pagesOf = (topic) =>
     .readdirSync(path.join(root, topic))
     .filter((f) => /^pages\w*\.ts$/.test(f))
     .flatMap((f) => [...fs.readFileSync(path.join(root, topic, f), 'utf8').matchAll(/id: '([\w-]+)',\s*title: (?:'(?:[^'\\]|\\.)*'|"[^"]*"|`[^`]*`),\s*summary:/g)].map((m) => m[1]))
+/** Text too small to read, picture by picture (runs in the page). */
+const smallText = () => {
+  const out = []
+  document.querySelectorAll('.viz-player .nm-svg').forEach((svg, i) => {
+    const scale = svg.getScreenCTM().a
+    let worst = null
+    for (const t of svg.querySelectorAll('text')) {
+      if (!t.textContent.trim()) continue
+      const px = parseFloat(getComputedStyle(t).fontSize) * scale
+      const least = t.closest('[data-id]') && t.matches('.nm-value, .nm-value *') ? 12 : 11
+      if (px < least - 0.05 && (!worst || px < worst.px)) worst = { px, text: t.textContent }
+    }
+    if (worst) out.push(`picture ${i + 1}: its text is ${worst.px.toFixed(1)} px ("${worst.text}"): make the drawing smaller, not its text (viewBox ${svg.getAttribute('viewBox').split(' ').slice(2).map(Math.round).join('×')})`)
+  })
+  return out
+}
+/** Plays the first animation step by step, answering its question, and reads the text of every picture. One line per page. */
+const walk = async (page) => {
+  const player = page.locator('.viz-player').first()
+  await player.locator('.viz-scrub').press('Home')
+  const next = player.locator('.viz-controls button[aria-label^="Next"]')
+  for (let step = 1; step <= 80; step++) {
+    await page.waitForTimeout(80)
+    const [small] = await page.evaluate(smallText)
+    if (small && step > 1) return [`step ${step}, ${small}`]
+    const answer = player.locator('.vzi-ask:not([data-off]) .vzi-ask-options button').first()
+    if (await answer.count()) await answer.click()
+    else if (await next.isDisabled()) break
+    else await next.click()
+  }
+  return []
+}
 const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) => f.replace(/\.ts$/, ''))
 
 ;(async () => {
@@ -58,7 +95,7 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
       const l = new URL(location.href).searchParams.get('look')
       if (l) localStorage.setItem('nexora:pl:lang', l)
     })
-    for (const lang of langsOf(topic)) {
+    for (const lang of langsOf(topic).filter((l) => !only || l === only)) {
       await page.goto(`${BASE}/learn/languages/${topic}/${p}?look=${lang}`, { waitUntil: 'domcontentloaded' })
       try {
         await page.locator('.viz-player .viz-controls').first().waitFor({ timeout: 30000 })
@@ -78,26 +115,24 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         if (over > 0) out.push(`the buttons end ${over} px below the first screen`)
         const cut = Math.max(...[...document.querySelectorAll('.viz-player .viz-code')].map((c) => c.scrollWidth - c.clientWidth))
         if (cut > 1) out.push(`a line of an animation's code is ${cut} px too long`)
-        document.querySelectorAll('.viz-player .nm-svg').forEach((svg, i) => {
-          const scale = svg.getScreenCTM().a
-          let worst = null
-          for (const t of svg.querySelectorAll('text')) {
-            if (!t.textContent.trim()) continue
-            const px = parseFloat(getComputedStyle(t).fontSize) * scale
-            const least = t.closest('[data-id]') && t.matches('.nm-value, .nm-value *') ? 12 : 11
-            if (px < least - 0.05 && (!worst || px < worst.px)) worst = { px, text: t.textContent }
-          }
-          if (worst) out.push(`picture ${i + 1}: its text is ${worst.px.toFixed(1)} px ("${worst.text}"): make the drawing smaller, not its text (viewBox ${svg.getAttribute('viewBox').split(' ').slice(2).map(Math.round).join('×')})`)
-        })
         const side = document.documentElement.scrollWidth - window.innerWidth
         if (side > 1) out.push(`the page scrolls sideways by ${side} px`)
         return out
       })
+      said.push(...(await page.evaluate(smallText)))
+      if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
+      // The page must not jump while the animation plays: at the last step the buttons take as much room as at the first.
+      const rows = () => page.evaluate(() => Math.round(document.querySelector('.viz-player .viz-controls').getBoundingClientRect().height))
+      const first = await rows()
+      await page.locator('.viz-player .viz-scrub').first().press('End')
+      await page.waitForTimeout(60)
+      const last = await rows()
+      if (last !== first) said.push(`the buttons are ${first} px high at the first step and ${last} px at the last: the page jumps`)
+      if (every) said.push(...(await walk(page)))
       for (const s of said) {
         bad++
         console.log(`  ✗ ${topic}/${p} [${lang}] ${width}×${height}: ${s}`)
       }
-      if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
     }
     await context.close()
   }
@@ -107,6 +142,6 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
     }),
   )
   await browser.close()
-  console.log(bad ? `✗ ${bad} to fix` : `✓ ${count} pages fit at both sizes, in every language`)
+  console.log(bad ? `✗ ${bad} to fix` : `✓ ${count} pages fit at both sizes, ${only ? `in ${only}` : 'in every language'}`)
   process.exit(bad ? 1 : 0)
 })()

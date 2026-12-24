@@ -100,9 +100,12 @@ print(f"{n:03d} {share:.1%}")
       code: prog`
 import re
 
-for find in [re.match, re.search, re.fullmatch]:
+finds = [re.match, re.search,
+         re.fullmatch]
+for find in finds:
     m = find(r"\d+", "bus 42")
-    print("yes" if m else "no", end=" ")
+    a = "yes" if m else "no"
+    print(a, end=" ")
 print()
 `,
       out: 'no yes no \n',
@@ -111,7 +114,9 @@ print()
       code: prog`
 import re
 
-print(re.sub(r"(\w+), (\w+)", r"\2 \1", "Rao, Asha"))
+print(re.sub(r"(\w+), (\w+)",
+             r"\2 \1",
+             "Rao, Asha"))
 `,
       out: 'Asha Rao\n',
     },
@@ -119,8 +124,9 @@ print(re.sub(r"(\w+), (\w+)", r"\2 \1", "Rao, Asha"))
       code: prog`
 from datetime import date
 
-gap = date(2027, 3, 1) - date(2027, 2, 28)
-print(gap.days)
+a = date(2027, 2, 28)
+b = date(2027, 3, 1)
+print((b - a).days)
 `,
       out: '1\n',
     },
@@ -170,8 +176,8 @@ print(m.group())
       code: prog`
 import re
 
-text = "<b>so</b> <i>good</i>"
-clean = re.sub(r"<.*>", "", text)
+s = "<b>so</b> <i>good</i>"
+clean = re.sub(r"<.*>", "", s)
 print(clean)
 `,
       line: 4,
@@ -181,8 +187,8 @@ print(clean)
       fix: prog`
 import re
 
-text = "<b>so</b> <i>good</i>"
-clean = re.sub(r"<.*?>", "", text)
+s = "<b>so</b> <i>good</i>"
+clean = re.sub(r"<.*?>", "", s)
 print(clean)
 `,
       out: 'so good\n',
@@ -192,10 +198,11 @@ print(clean)
 from datetime import datetime
 
 text = "05/12/2026"
-d = datetime.strptime(text, "%m/%d/%Y")
+d = datetime.strptime(
+    text, "%m/%d/%Y")
 print(f"{d:%d %B}")
 `,
-      line: 4,
+      line: [5, 4],
       kind: 'wrong',
       shows: '12 May\n',
       why: 'The codes say month first, so 05 became May. No error, because 12 is a fine day. In India the day comes first.',
@@ -203,7 +210,8 @@ print(f"{d:%d %B}")
 from datetime import datetime
 
 text = "05/12/2026"
-d = datetime.strptime(text, "%d/%m/%Y")
+d = datetime.strptime(
+    text, "%d/%m/%Y")
 print(f"{d:%d %B}")
 `,
       out: '05 December\n',

@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+#define B 31                                  /* bits per number, highest first */
+static int nxt[6200002][2], size = 1;             /* node 0 is the root; 0 also means "no child" */
+
+static void insert(long long x) {
+    int cur = 0;
+    for (int b = B - 1; b >= 0; b--) {
+        int bit = x >> b & 1;
+        if (!nxt[cur][bit]) nxt[cur][bit] = size++;
+        cur = nxt[cur][bit];
+    }
+}
+
+static long long best(long long x) {            /* largest x ^ y over the inserted y */
+    int cur = 0;
+    long long r = 0;
+    for (int b = B - 1; b >= 0; b--) {
+        int want = !(x >> b & 1);               /* the opposite bit makes this XOR bit 1 */
+        if (nxt[cur][want]) { cur = nxt[cur][want]; r |= 1LL << b; }
+        else cur = nxt[cur][!want];
+    }
+    return r;
+}
+
+static long long a[200005];
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) { scanf("%lld", &a[i]); insert(a[i]); }
+    long long ans = 0;
+    for (int i = 0; i < n; i++) { long long r = best(a[i]); if (r > ans) ans = r; }
+    printf("%lld\n", ans);
+    return 0;
+}

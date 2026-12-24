@@ -397,5 +397,13 @@ if (m.contains(key)) {
     'word-count': { idiom: '`std::map` keeps its keys sorted. `std::unordered_map` is faster, without any order.', starter: main('    std::string w;\n    while (std::cin >> w) {\n        // your code here\n    }\n', 'map', 'string') },
     walk: { idiom: '`std::set` takes a pair at once. `std::unordered_set` needs a hash for it first.', starter: main('    std::string moves;\n    std::cin >> moves;\n\n    // your code here\n', 'set', 'string', 'utility') },
   },
+  questions: {
+    'ms-map-none': { code: 'm["john"]', prompt: 'john is not in `m`, a map from names to `int`. What does this do?', options: ['It gives 0, and the map stays as it was', 'It throws an exception', 'It puts john into the map, with 0'], answer: 2, miss: ['You do get 0. But afterwards the map has one key more.', 'That is what `m.at("john")` does.', ''], explain: 'Reading with [ ] makes the key. To only ask, use `m.contains("john")`.' },
+    'ms-set-ask': { options: ['s.has(7)', 's[7]', 's.contains(7)'], answer: 2, miss: ['A C++ set has no has.', 'A set has no values to look up. That is for maps.', ''], explain: 'Since C++20. Before that, people wrote `s.count(7) > 0`.' },
+    'ms-cnt-walk': { prompt: 'A `std::unordered_map` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'The keys lie in their buckets, and the hash decides which. A `std::map` keeps them sorted.' },
+    'ms-cnt-more': { options: ['count[w]++', 'count.at(w)++', 'count.insert(w)'], answer: 0, miss: ['', 'The first time there is no such key, and at throws.', 'A map needs a key and a value.'], explain: '`count[w]` makes the key with 0 if it is not there. Here that is just right.' },
+    'ms-ord-way': { options: ['A std::unordered_map', 'A std::map', 'm.sort()'], answer: 1, miss: ['Its name says it: no order.', '', 'A map has no sort. One of the two kinds does not need it.'], explain: '`std::map` is a search tree, and its keys are always sorted.' },
+    'ms-key-twice': { code: 'std::set<std::pair<int, int>> s;\ns.insert({1, 2});\ns.insert({1, 2});\nstd::cout << s.size();', explain: 'Pairs are compared by what is in them. The two are equal, so one stays.' },
+  },
 }
 export default pack

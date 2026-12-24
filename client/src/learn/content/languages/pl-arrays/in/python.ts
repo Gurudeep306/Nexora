@@ -262,5 +262,9 @@ print("copied", copied)
     undo: { idiom: '`if kept:` is how Python asks whether a list has anything in it.', starter: 'xs = [int(w) for w in input().split()]\n\n# your code here\n' },
     room: { idiom: 'Lists do this by themselves. Python programmers never ask for the capacity.', starter: 'n = int(input())\n\n# your code here\n' },
   },
+  questions: {
+    'ar-fix-second': { code: 'a = [3, 1, 4]\nb = a\nb[0] = 99\nprint(a[0])', explain: '`b = a` made a second name, not a second row. For a copy, write `a.copy()`.' },
+    'ar-bnd-three': { explain: 'Python stops with an IndexError. The positions are 0, 1 and 2.' },
+  },
 }
 export default pack
