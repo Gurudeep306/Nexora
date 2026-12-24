@@ -98,7 +98,9 @@ const trip = {
   city: "Pune",
   stop: {
     city: "Goa",
-    name() { return this.city; },
+    name() {
+      return this.city;
+    },
   },
 };
 console.log(trip.stop.name());
@@ -109,12 +111,15 @@ console.log(trip.stop.name());
       code: prog`
 "use strict";
 const shop = {
-  say() { return this === shop; },
+  say() {
+    return this === shop;
+  },
 };
 const say = shop.say;
-console.log(shop.say(), say());
+console.log(shop.say());
+console.log(say());
 `,
-      out: 'true false\n',
+      out: 'true\nfalse\n',
     },
     'as-method': {
       code: prog`
@@ -130,7 +135,8 @@ console.log(o.get());
       code: prog`
 const map = Array.prototype.map;
 const twice = (c) => c + c;
-console.log(map.call("ab", twice));
+const r = map.call("ab", twice);
+console.log(r);
 `,
       out: "[ 'aa', 'bb' ]\n",
     },
@@ -241,7 +247,7 @@ g();
   },
   arrange: {
     bell: {
-      before: 'const bell = {\n  sound: "ding",\n  ring() { console.log(this.sound); },\n};',
+      before: 'const bell = {\n  sound: "ding",\n  ring() {\n    console.log(this.sound);\n  },\n};',
       lines: ['function run(f) {\n  console.log("before");', '  {{f()|f}};', '}', 'run({{() => bell.ring()|bell.ring|bell.ring()}});'],
       out: 'before\nding\n',
     },

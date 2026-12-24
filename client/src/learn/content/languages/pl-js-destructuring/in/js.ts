@@ -114,8 +114,11 @@ console.log(a, b);
     },
     without: {
       code: prog`
-const user =
-  { name: "Om", pin: 42, age: 30 };
+const user = {
+  name: "Om",
+  pin: 42,
+  age: 30,
+};
 const { pin, ...rest } = user;
 console.log(rest);
 `,
@@ -123,8 +126,10 @@ console.log(rest);
     },
     'one-level': {
       code: prog`
-const a =
-  { name: "tea", tags: ["hot"] };
+const a = {
+  name: "tea",
+  tags: ["hot"],
+};
 const b = { ...a };
 b.name = "cake";
 b.tags.push("sweet");
@@ -137,17 +142,17 @@ console.log(a.tags.length);
       code: prog`
 function order(
   what,
-  { size = "small", hot = true } = {},
+  { size = "small",
+    hot = true } = {},
 ) {
-  const t = hot ? "hot" : "cold";
-  console.log(what, size, t);
+  console.log(what, size, hot);
 }
 
 order("tea", {});
 order("milk", { hot: false });
 order("soup");
 `,
-      out: 'tea small hot\nmilk small cold\nsoup small hot\n',
+      out: 'tea small true\nmilk small false\nsoup small true\n',
     },
   },
   breaks: {
@@ -227,7 +232,7 @@ console.log(top);
   },
   arrange: {
     deep: {
-      before: 'const user = {\n  address: { city: "Pune", zip: 411001 },\n  name: "Asha",\n};',
+      before: 'const user = {\n  address: {\n    city: "Pune",\n    zip: 411001,\n  },\n  name: "Asha",\n};',
       lines: ['const {{{ name, address }|[name, address]}} = user;', 'const { city } = {{address|user|name}};', 'console.log(name, city);'],
       out: 'Asha Pune\n',
     },

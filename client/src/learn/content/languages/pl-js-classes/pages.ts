@@ -133,7 +133,7 @@ const over: Page = {
       title: 'Called from above',
       ask: {
         q: 'What is printed?',
-        options: ['I am an animal', 'I am a dog', 'An error'],
+        options: ['I am a pet', 'I am a dog', 'An error'],
         miss: ['hi is written in Animal, but this is a Dog.', '', 'Both methods exist.'],
         answer: 1,
         why: 'this.kind() starts its search at the object, and Dog has a kind of its own.',

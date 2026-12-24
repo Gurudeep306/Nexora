@@ -127,9 +127,10 @@ console.log(seven());
     },
     recover: {
       code: prog`
-Promise.reject(new Error("no"))
+Promise.reject(Error("no"))
   .catch(() => 5)
-  .then((x) => console.log(x + 1));
+  .then((x) => x + 1)
+  .then(console.log);
 `,
       out: '6\n',
     },
@@ -137,7 +138,7 @@ Promise.reject(new Error("no"))
       code: prog`
 const two = Promise.resolve(2);
 Promise.all([1, two])
-  .then((all) => console.log(all));
+  .then(console.log);
 `,
       out: '[ 1, 2 ]\n',
     },
@@ -261,12 +262,12 @@ main();
   },
   arrange: {
     blink: {
-      before: 'const wait = (ms) => new Promise((yes) => setTimeout(yes, ms));',
+      before: 'const wait = (ms) =>\n  new Promise((yes) =>\n    setTimeout(yes, ms));',
       lines: ['{{async function|function}} blink() {\n  console.log("on");', '  {{await wait(10)|wait(10)}};', '  console.log("off");\n}', 'blink();\nconsole.log("go");'],
       out: 'on\ngo\noff\n',
     },
     finally: {
-      before: 'const load = async () => { throw new Error("no file"); };',
+      before: 'async function load() {\n  throw new Error("no file");\n}',
       lines: ['async function main() {', '  try {\n    console.log({{await load()|load}});', '  } {{catch (e)|finally}} {\n    console.log(e.message);', '  } finally {\n    console.log("closed");\n  }\n}', 'main();'],
       out: 'no file\nclosed\n',
     },

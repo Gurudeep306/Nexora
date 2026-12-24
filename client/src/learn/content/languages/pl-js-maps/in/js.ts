@@ -107,7 +107,8 @@ page = null;               // @gone
       code: prog`
 const obj = {};
 const map = new Map();
-for (const k of ["b", "2", "1"]) {
+const keys = ["b", "2", "1"];
+for (const k of keys) {
   obj[k] = true;
   map.set(k, true);
 }
@@ -130,8 +131,10 @@ console.log(s.has([1]));
       code: prog`
 const a = new Set([1, 2, 3]);
 const b = new Set([1, 2]);
-console.log(a.difference(b).size);
-console.log(b.difference(a).size);
+const x = a.difference(b);
+const y = b.difference(a);
+console.log(x.size);
+console.log(y.size);
 `,
       out: '1\n0\n',
     },
@@ -250,7 +253,7 @@ console.log(notes.get(user));
   },
   arrange: {
     'by-size': {
-      before: 'const votes = new Map([["asha", 3], ["ravi", 8]]);',
+      before: 'const votes = new Map([\n  ["asha", 3], ["ravi", 8],\n]);',
       lines: ['const rows = {{[...votes]|votes|[...votes.keys()]}};', 'rows.sort((a, b) => {{b[1] - a[1]|a[1] - b[1]|b - a}});', 'const ranked = new {{Map|Set}}(rows);', 'console.log([...ranked.{{keys|values}}()].join(" "));'],
       out: 'ravi asha\n',
     },

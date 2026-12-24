@@ -147,9 +147,10 @@ console.log(d.name, d.legs);
       code: prog`
 class Animal {
   hi() {
-    return "I am " + this.kind();
+    return "I am " +
+      this.kind();
   }
-  kind() { return "an animal"; }
+  kind() { return "a pet"; }
 }
 class Dog extends Animal {
   kind() { return "a dog"; }
@@ -168,9 +169,10 @@ class Ticket {
 
 const a = new Ticket();
 const b = new Ticket();
-console.log(b.id, Ticket.next);
+console.log(b.id);
+console.log(Ticket.next);
 `,
-      out: '2 3\n',
+      out: '2\n3\n',
     },
   },
   breaks: {

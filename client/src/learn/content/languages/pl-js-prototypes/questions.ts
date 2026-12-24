@@ -24,7 +24,7 @@ export const questions: Question[] = [
     id: 'jspr-ch-get', topic: T, page: 'chain', kind: 'fill', difficulty: 'easy',
     title: 'With animal behind it',
     prompt: 'Make a new object whose prototype is `animal`.',
-    code: 'const cat = Object.[[0]](animal);',
+    code: 'const cat =\n  Object.[[0]](animal);',
     lang: 'js',
     blanks: [['create']],
     explain: 'Object.create gives an empty object and sets the arrow.',

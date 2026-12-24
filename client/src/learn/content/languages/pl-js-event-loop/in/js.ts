@@ -88,29 +88,37 @@ console.log("go");         // @go
   labs: {
     'two-timers': {
       code: prog`
-const say = (x) => console.log(x);
-setTimeout(() => say("a"), 40);
-setTimeout(() => say("b"), 10);
+function say(x) {
+  console.log(x);
+}
+setTimeout(say, 40, "a");
+setTimeout(say, 10, "b");
 say("c");
 `,
       out: 'c\nb\na\n',
     },
     'one-more': {
       code: prog`
-const say = (x) => console.log(x);
+function say(x) {
+  console.log(x);
+}
 setTimeout(() => say("T"));
 queueMicrotask(() => {
   say("1");
-  queueMicrotask(() => say("2"));
+  queueMicrotask(() => {
+    say("2");
+  });
 });
 `,
       out: '1\n2\nT\n',
     },
     'both-late': {
       code: prog`
-const say = (x) => console.log(x);
-setTimeout(() => say("a"), 20);
-setTimeout(() => say("b"), 5);
+function say(x) {
+  console.log(x);
+}
+setTimeout(say, 20, "a");
+setTimeout(say, 5, "b");
 const end = Date.now() + 60;
 while (Date.now() < end) {}
 `,
@@ -121,7 +129,9 @@ while (Date.now() < end) {}
 let n = 0;
 const id = setInterval(() => {
   n++;
-  if (n === 3) clearInterval(id);
+  if (n === 3) {
+    clearInterval(id);
+  }
   console.log("round", n);
 }, 5);
 `,

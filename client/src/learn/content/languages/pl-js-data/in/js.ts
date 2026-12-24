@@ -105,13 +105,15 @@ for (const m of
     'in-a-list': {
       code: prog`
 const xs = [undefined, 1, NaN];
-console.log(JSON.stringify(xs));
+const text = JSON.stringify(xs);
+console.log(text);
 `,
       out: '[null,1,null]\n',
     },
     'which-month': {
       code: prog`
-const ms = Date.UTC(2026, 3, 1);
+const ms =
+  Date.UTC(2026, 3, 1);
 const text =
   new Date(ms).toISOString();
 console.log(text.slice(0, 10));
@@ -121,8 +123,10 @@ console.log(text.slice(0, 10));
     whole: {
       code: prog`
 const code = "12345";
-console.log(/\d{4}/.test(code));
-console.log(/^\d{4}$/.test(code));
+const a = /\d{4}/;
+const b = /^\d{4}$/;
+console.log(a.test(code));
+console.log(b.test(code));
 `,
       out: 'true\nfalse\n',
     },

@@ -189,7 +189,7 @@ const functions: Page = {
       title: 'What did the caller leave out?',
       ask: {
         q: 'What is printed first?',
-        options: ['tea small hot', 'tea undefined hot', 'tea small cold'],
+        options: ['tea small true', 'tea undefined true', 'tea small false'],
         miss: ['', 'size has a default, and the caller did not give it.', 'hot is true unless the caller says otherwise.'],
         answer: 0,
         why: 'Both have a default, so an empty object is enough. The second call names only what is different.',

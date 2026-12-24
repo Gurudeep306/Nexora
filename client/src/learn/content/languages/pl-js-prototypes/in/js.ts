@@ -134,8 +134,10 @@ console.log(a.full === b.full);
     instance: {
       code: prog`
 const e = new TypeError("no");
-console.log(e instanceof Error);
-console.log(e instanceof Object);
+const a = e instanceof Error;
+const b = e instanceof Object;
+console.log(a);
+console.log(b);
 `,
       out: 'true\ntrue\n',
     },

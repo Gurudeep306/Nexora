@@ -121,7 +121,8 @@ const people = [
 people.sort(
   (a, b) =>
     b.mark - a.mark ||
-    a.name.localeCompare(b.name),
+    a.name.localeCompare(
+      b.name),
 );
 for (const p of people) {
   console.log(p.name);
@@ -141,13 +142,14 @@ console.log(
     },
     flat: {
       code: prog`
-const lines = ["red blue", "tea"];
-const cut = (l) => l.split(" ");
+const lines = ["a b", "tea"];
+const cut = (x) => x.split(" ");
 const a = lines.map(cut);
 const b = lines.flatMap(cut);
-console.log(a.length, b.length);
+console.log(a.length);
+console.log(b.length);
 `,
-      out: '2 3\n',
+      out: '2\n3\n',
     },
   },
   breaks: {
@@ -242,12 +244,12 @@ console.log(total);
   },
   arrange: {
     'by-length': {
-      before: 'const words = ["to", "kite", "an", "sun"];',
+      before: 'const words =\n  ["to", "kite", "an", "sun"];',
       lines: ['const sorted = words.{{toSorted|map|filter}}((a, b) => {', '  const d = {{a.length - b.length|b.length - a.length}};', '  return d || {{a|b}}.localeCompare({{b|a}});', '});', 'console.log(sorted.join(" "));'],
       out: 'an to sun kite\n',
     },
     longest: {
-      before: 'const words = ["fig", "mango", "kiwi"];',
+      before: 'const words =\n  ["fig", "mango", "kiwi"];',
       lines: ['const longest = words.reduce((best, w) => {', '  if (w.length {{>|<}} best.length) return {{w|best}};', '  return {{best|w}};', '}, "");', 'console.log(longest);'],
       out: 'mango\n',
     },

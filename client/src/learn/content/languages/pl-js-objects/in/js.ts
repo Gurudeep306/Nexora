@@ -106,24 +106,28 @@ console.log(               // @after
 const user =
   { name: "Om", key: "k7" };
 const key = "name";
-console.log(user.key, user[key]);
+console.log(user.key);
+console.log(user[key]);
 `,
-      out: 'k7 Om\n',
+      out: 'k7\nOm\n',
     },
     equal: {
       code: prog`
 const a = { n: 1 };
 const b = { n: 1 };
 const c = a;
-console.log(a === b, a === c);
+console.log(a === b);
+console.log(a === c);
 `,
-      out: 'false true\n',
+      out: 'false\ntrue\n',
     },
     'write-to-get': {
       code: prog`
 const circle = {
   r: 2,
-  get d() { return this.r * 2; },
+  get d() {
+    return this.r * 2;
+  },
 };
 circle.d = 100;
 console.log(circle.d);
@@ -132,7 +136,8 @@ console.log(circle.d);
     },
     frozen: {
       code: prog`
-const a = { n: 1, box: { k: 1 } };
+const box = { k: 1 };
+const a = { n: 1, box };
 Object.freeze(a);
 a.n = 5;
 a.box.k = 5;
@@ -245,7 +250,7 @@ console.log(sum);
       out: '212\n',
     },
     raise: {
-      before: 'const prices = { tea: 10, cake: 40 };',
+      before: 'const prices =\n  { tea: 10, cake: 40 };',
       lines: ['const pairs = Object.{{entries|values|keys}}(prices);', 'const more = pairs.map(([name, p]) => {{[name, p + 2]|p + 2}});', 'console.log(Object.fromEntries(more));'],
       out: '{ tea: 12, cake: 42 }\n',
     },

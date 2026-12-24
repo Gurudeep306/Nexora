@@ -87,7 +87,10 @@ console.log({=e});         // @after
   labs: {
     divide: {
       code: prog`
-console.log("6" / "2", "6" + "2");
+console.log(
+  "6" / "2",
+  "6" + "2",
+);
 `,
       out: '3 62\n',
     },
