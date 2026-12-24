@@ -21,54 +21,62 @@ sources:
 updated: "2026-12-03"
 ---
 
-Not all work is equally urgent. When you press a key, the program that draws the letter on the screen
-should run now; a backup copying files in the background can wait a second without anyone noticing.
-A kernel thread that handles a disk interrupt is more important than a game's physics update. Every
-policy we have met so far ignores this. FCFS looks only at arrival order, and shortest-job-first looks
-only at the length of the next burst. **Priority scheduling** lets the system say directly how important
-each process is and always runs the most important one that is ready.
+You are on a video call while your laptop makes a backup in the background. Both want the CPU. If the backup is ten milliseconds late, nobody will ever know. If the call is late, your voice breaks up.
 
-That one idea has consequences that fill this lesson. A process that is never the most important may
-never run at all (**starvation**), and the cure is to raise its importance the longer it waits
-(**aging**). Many processes share the same importance, so they need a second rule among themselves
-(round robin). Real systems sort processes into classes with a separate queue for each
-(**multilevel queues**), and the most widely used design of all lets processes move between queues
-according to how they behave (**multilevel feedback queues**, the scheduler idea behind Unix, Windows
-and macOS). We also meet **priority inversion**, where a low-priority process blocks a high-priority one,
-and solve the kind of GATE question that schedules jobs on **two processors** with a stated rule.
+Round robin gives both the same turns. Shortest-first looks only at their length. Neither can say what *you* would say at once: **the call matters more**. This lesson adds that sentence to the scheduler.
+
+:::why{#why-priority}
+- **The problem:** some work is more urgent than other work, and none of the rules so far can express it.
+- **The obvious way:** give every process a number for its importance, and always run the most important one that is ready.
+- **Where it hurts:** if important work keeps coming, the unimportant never runs. And many processes have the *same* number.
+- **The idea:** keep the numbers, but let them change. Waiting raises your number, hogging the CPU lowers it, and equals take turns.
+:::
+
+:::viz{#story-er-viz spec="os-story-er" mode="animate"}
+:::
+
+:::terms{#terms-priority}
+- **Priority:** a number for how important a process is. Some systems use small numbers for "important", others large ones.
+- **Aging:** raising a process's priority the longer it waits.
+- **Level or class:** all processes with the same priority, often with a queue of their own.
+- **Interactive and batch:** work that somebody is watching, and work that only has to be done by morning.
+- **Lock:** a "do not disturb" sign on something shared. Only the one who holds it may go in.
+:::
+
+:::world{#world-priority}
+- **`nice` on Linux and macOS:** `nice -n 19 backup.sh` starts a job that politely lets the others go first.
+- **Task Manager in Windows:** you can set the priority of a process by hand.
+- **Your phone:** the app on the screen is treated better than apps in the background.
+- **Airports and hospitals:** they use classes with separate queues, and must also take care that nobody waits for ever.
+:::
+
+**How the lesson grows.** Each step repairs what the step before it broke:
+
+1. Run the most important first (**priority scheduling**).
+2. The unimportant may never run (**starvation**), so waiting must count (**aging**).
+3. Many are equally important, so equals take turns (**round robin among equals**).
+4. Different kinds of work want different rules (**multilevel queues**).
+5. Nobody tells us the kind, so watch how a process behaves (**multilevel feedback queues**, MLFQ).
+
+At the end come **priority inversion**, where the rule backfires, and GATE's questions with **two processors**.
 
 ## Where this fits
 
-You need the vocabulary of [scheduling basics](lesson:scheduling-basics): ready queue, Gantt chart,
-preemption, and the identity $\text{WT} = \text{TAT} - \text{BT}$ (with no I/O). The lessons on
-**SJF and SRTF** and on **round robin** in this chapter are useful but not required: we recall what we
-need. Priority scheduling turns out to *contain* those policies as special cases, so this lesson also
-ties the chapter together. Priority inversion is solved properly in Chapter 3 (synchronisation), and
-the two-processor questions lead into the chapter's lesson on multiprocessor scheduling.
-
-:::table{#radar title="GATE radar: priority and multilevel scheduling" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 6 (IT 2005, IT 2006, 2013, 2017, 2023, 2025) |
-| Marks | 2 one-mark questions (2013 MCQ, 2023 MSQ), 4 two-mark questions (2005, 2006, 2025 MCQs; 2017 NAT) |
-| Pattern 1 | Preemptive priority Gantt chart, average waiting time: 2017 |
-| Pattern 2 | Preemptive against non-preemptive priority for the same jobs: IT 2005 |
-| Pattern 3 | Preemptive priority with CPU and I/O bursts, finish times: IT 2006 |
-| Pattern 4 | A priority rule that turns out to be another policy (waiting time as priority = round robin): 2013 |
-| Pattern 5 | Which policies can starve a process: 2023 |
-| Pattern 6 | Non-preemptive priority on two processors, each with its own order: 2025 |
-| What examiners test | Which way the priority numbers run (0 highest, or 10 highest); preempting only on a strictly higher priority; I/O returns as preemption points; starvation and aging; reading an unusual rule exactly as written |
-:::
+- **You can already:** draw Gantt charts and use $\text{WT} = \text{TAT} - \text{BT}$ (without I/O), from [scheduling basics](lesson:scheduling-basics).
+- **Good to know, not required:** SJF, SRTF and round robin. We repeat what we need, and you will see that priority scheduling *contains* some of them.
+- **What comes next:** priority inversion is solved properly in Chapter 3. The two-processor questions lead to the next lesson.
 
 ## The idea of priority
 
 :::intuition{#priority-intuition title="A hospital emergency room" depth="standard"}
-A hospital emergency room does not treat patients in the order they walk in. A nurse gives each patient
-a level of urgency, and a doctor who becomes free always takes the most urgent patient waiting. Someone
-with a heart attack goes ahead of someone with a sprained ankle who has waited an hour. If a more urgent
-case arrives while the doctor is busy with a sprain, the doctor may even leave the sprain for later. And
-there is an obvious danger: on a busy night, the sprained ankle might wait until morning. A priority
-scheduler is exactly this nurse and doctor, with processes as patients.
+A hospital emergency room does not treat people in the order they walk in.
+
+- A nurse gives each patient a level of urgency.
+- A free doctor takes the **most urgent** patient. A heart attack goes before a sprained ankle that has waited an hour.
+- If somebody more urgent arrives, the doctor may even leave the ankle half bandaged.
+- On a busy night the ankle may wait until morning. That is the danger.
+
+The scheduler is the nurse and the doctor. The processes are the patients.
 :::
 
 :::definition{#priority-scheduling-def term="Priority scheduling" depth="standard"}
@@ -77,19 +85,21 @@ makes a decision, it gives the CPU to the ready process with the **highest prior
 equal priority are served in a stated order, usually FCFS (or round robin, as we see later).
 :::
 
-Where do priorities come from? The books separate two sources. **Internal** priorities are computed by
-the operating system from measurable facts about the process: its memory needs, the number of open files,
-the ratio of its I/O time to its CPU time, how long its recent bursts were. **External** priorities are
-set from outside the scheduler: the importance of the user or the job, the money paid for computer time,
-a system administrator's choice. On Unix-like systems the `nice` command lets a user lower the priority
-of their own job (be "nice" to others); only the administrator may raise it.
+Where does the number come from? The books name two sources:
+
+- **Internal:** the OS works it out from what it can measure: memory needs, open files, I/O time against CPU time, the length of recent bursts.
+- **External:** somebody decides it: how important the user or job is, what was paid, what the administrator chose.
+
+On Unix-like systems a user can lower the priority of their own job with `nice`, being "nice" to the others. Raising it normally needs the administrator.
 
 ### Which number is "high"?
 
-Here is the first trap of the whole topic. A priority is a number, but **there is no universal agreement
-on whether a small number or a large number means "more important"**. Silberschatz and most Unix systems
-use small numbers for high priority (0 is the best, as in the GATE 2017 question). Other systems and some questions use large numbers for high priority (the IT 2005 question
-marks 10 as the highest). Windows uses 31 as its highest priority.
+Here is the first trap. A priority is a number, but **there is no general agreement whether small or large means "more important"**.
+
+- **Small is high:** Silberschatz, most Unix systems, and the GATE 2017 question (0 is the best).
+- **Large is high:** Windows (31 is the highest) and the IT 2005 question (10 is the highest).
+
+So read the question's rule before you draw anything.
 
 :::definition{#priority-convention term="The priority convention" depth="standard"}
 A question must say which way its numbers run, and you must read it before drawing anything. In this
@@ -107,11 +117,7 @@ option that corresponds to the wrong convention as a distractor. Before drawing 
 
 ## Non-preemptive priority
 
-Picture a bank with a single counter. The clerk finishes serving the customer standing there —
-counting every note, however long it takes — and only then looks at the queue to choose whom to
-serve next, even if someone clearly more important is waiting. Like every policy, priority
-scheduling has a non-preemptive and a preemptive form. In the
-**non-preemptive** form, priorities matter only when the CPU becomes free.
+What if somebody important arrives while another is being served? There are two answers. The first is the bank counter: the clerk finishes with the present customer, however long it takes, and only *then* looks up to choose the next one. In this **non-preemptive** form, priorities matter only when the CPU becomes free.
 
 :::definition{#nonpreemptive-priority term="Non-preemptive priority scheduling" depth="standard"}
 When the running process finishes its CPU burst (it ends or blocks), the scheduler picks the ready process
@@ -212,10 +218,7 @@ Waiting times 0, 3, 5; average $8/3 \approx 2.67$. Ties are broken FCFS unless t
 
 ## Preemptive priority scheduling
 
-Now picture the same emergency room as before, but with a rule posted on the wall: the moment a more
-urgent patient arrives, the doctor leaves the current treatment — bandage half done — and takes the
-new patient. In the **preemptive** form, the scheduler also acts when a process becomes ready (it arrives, or it comes
-back from I/O). If the newcomer is more important than the running process, it takes the CPU at once.
+The second answer is the emergency room: the doctor leaves the ankle at once when the heart attack comes in. In this **preemptive** form, the scheduler also acts whenever a process becomes ready, because it arrives or comes back from I/O. If the newcomer is more important than the running process, it takes the CPU.
 
 :::definition{#preemptive-priority term="Preemptive priority scheduling" depth="standard"}
 Whenever a process enters the ready queue, its priority is compared with the running process's. If the
@@ -443,14 +446,12 @@ non-preemptive form.
 
 ## Priority with I/O
 
-Think of a doctor on ward rounds. While the doctor walks the ward, a nurse's pager can interrupt: the
-moment a lab result arrives for a waiting patient, the doctor re-checks who is most urgent and may
-switch. When processes do I/O, the moment a process **comes back from I/O** is a decision point just like an
-arrival: a preemptive scheduler compares its priority with the running process's. This is how an
-interactive process with a high priority gets the CPU back the instant its key press or disk block
-arrives. The rest of the method is the same as in [scheduling basics](lesson:scheduling-basics): track
-the CPU row and each process's I/O separately, and assume each process has its own device unless told
-otherwise.
+On the video call, your voice arrives in small packets. Between two packets the call waits for I/O, and the backup may run. What must happen when the next packet arrives?
+
+- The return from I/O is a **decision point**, just like an arrival.
+- A preemptive scheduler compares the call's priority with the running backup's, and gives the CPU back to the call at once.
+
+You draw it as in [scheduling basics](lesson:scheduling-basics): one row for the CPU, one for each process's I/O. Each process has its own device unless the question says otherwise.
 
 **Why it matters in GATE:** IT 2006 gives CPU and I/O bursts and asks for finish times; the two I/O
 returns are the moments everything changes. **Common mistake:** treating only arrivals as decision
@@ -512,21 +513,16 @@ is the decision point that puts it ahead of A.
 
 ## Starvation and aging
 
-Picture a 24-hour photocopy shop. Every new customer announces "urgent, one page only" and the shop
-always takes them next, so the customer with the 200-page thesis at the back of the queue may wait
-until morning — or forever, if the urgent ones keep coming. The emergency-room danger is real for a
-computer. If high-priority processes keep arriving, a
-low-priority process can wait without limit.
+Now the danger from the emergency room. A copy shop always takes "urgent, one page only" first. A student with a 200-page thesis is next in line, and has been next for five hours, because urgent pages keep coming. In a computer, a low-priority process can wait like this without any limit.
 
 **Why it matters in GATE:** GATE 2023 asks which policies can starve a process; the test is "can later
 arrivals overtake a waiting one without limit?". **Common mistake:** saying FCFS or round robin can
 starve — new arrivals join the tail, so the wait is bounded.
 
 :::definition{#starvation term="Starvation (indefinite blocking)" depth="standard"}
-A process **starves** if it is ready to run but the scheduler keeps choosing other processes, so that its
-wait has **no upper bound**: for any time you name, there is a pattern of future arrivals that keeps it
-waiting longer. It is also called **indefinite blocking**. A policy "can starve a process" if such a
-pattern exists, even when typical workloads never produce it.
+A process **starves** if it is ready to run but the scheduler keeps choosing others, so that its wait has **no upper bound**. For any time you name, there is a pattern of arrivals that keeps it waiting longer. Another name is **indefinite blocking**.
+
+A policy "can starve a process" if such a pattern *exists*, even if normal days never produce it.
 :::
 
 Priority scheduling starves easily: one steady stream of more important processes is enough. A widely
@@ -566,12 +562,12 @@ aging does not permanently promote it. In our simulations an aged process keeps 
 until its burst ends, which is enough for every GATE-style question.
 
 :::trick{#trick-aging title="Aging arithmetic in one line" depth="standard"}
-To reach priority 0, a process with starting number $p$ that loses 1 every $k$ units waits at most
-$p \cdot k$ units. To be **strictly better** than a stream at priority $s$, it only needs to reach
-$s - 1$, i.e. $(p - s + 1) \cdot k$ units — often much less. Worked use: a process enters at 100
-while a stream at 20 keeps the CPU busy, with a drop every 10 ms. Reaching 0 takes $100 \cdot 10 =
-1000$ ms, but strictly beating the stream needs only $(100 - 20 + 1) \cdot 10 = 810$ ms; at 800 ms it
-merely ties at 20.
+A process starts at number $p$ and loses 1 for every $k$ units it waits.
+
+- To reach priority 0 it waits at most $p \cdot k$ units.
+- To be **strictly better** than a stream at priority $s$, it only needs to reach $s - 1$: that is $(p - s + 1) \cdot k$ units, often much less.
+
+*Worked use:* a process enters at 100, a stream at 20 keeps the CPU busy, and the number drops every 10 ms. Reaching 0 takes $100 \cdot 10 = 1000$ ms. Beating the stream takes $(100 - 20 + 1) \cdot 10 = 810$ ms. At 800 ms it only ties at 20.
 :::
 
 ### Worked examples: starvation and aging
@@ -667,12 +663,9 @@ all processes arrive together, this rule is round robin with quantum $T$, which 
 
 ## Priority with round robin among equals
 
-Back at the railway station: suppose the senior-citizen counter has three windows. People of the same
-kind still have to take a number and be called in turn, or one person would stand at the window
-arguing for an hour. Real systems have few priority values and many processes, so many processes share
-each value. FCFS
-among equals would let one CPU-bound process at a priority level hold the CPU against all its equals.
-The standard combination is therefore: **priority between levels, round robin within a level**.
+Real systems have few priority values and many processes, so many share the same value. Who goes first among equals? First come, first served would let one long job hold the CPU against everybody as important as itself.
+
+You know the cure from the last lesson. So the standard mix is: **priority between levels, round robin within a level**.
 
 **Why it matters in GATE:** questions that say "one queue per priority, round robin inside each" expect
 exactly this schedule. **Common mistake:** letting a lower level run while a higher level still has
@@ -748,11 +741,13 @@ from a busy higher level.
 
 ## Priority inversion: when priorities backfire
 
-Picture the key of the VIP room hanging on the intern's desk. The intern (low priority) has it and is
-slowly packing up; the CEO (high priority) is waiting at the door; and a manager (medium priority),
-who needs nothing from the room, keeps calling the intern away to sign papers. The CEO ends up
-waiting for the manager. Priorities have one surprising failure that involves locks. It belongs to Chapter 3 (synchronisation),
-where it is solved, but every scheduling student should know its shape.
+There is one surprising way in which priorities fail. It needs a lock. Watch three people in an office:
+
+1. The intern (low priority) has the only key to the meeting room and is just clearing up.
+2. The boss (high priority) stands at the door and waits for the key.
+3. A manager (medium priority) needs nothing from the room, but keeps calling the intern away.
+
+So the boss waits for the *manager*, who is less important. Chapter 3 solves this in detail, but you should know its shape now.
 
 :::viz{#inversion-viz spec="os-inversion" mode="animate" depth="standard"}
 :::
@@ -768,11 +763,9 @@ L. L cannot finish and release the lock, so H, the most important process, effec
 less important one.
 :::
 
-The usual fix is **priority inheritance**: while L holds a lock that H is waiting for, L temporarily runs
-at H's priority, so M can no longer preempt it; when L releases the lock it drops back. A famous case is
-NASA's Mars Pathfinder lander (1997), whose computer kept resetting until engineers turned priority
-inheritance on in its real-time operating system by remote command. The lesson on synchronisation tools
-in Chapter 3 shows inheritance at work.
+The usual cure is **priority inheritance**. While L holds a lock that H is waiting for, L runs at H's priority, so M can no longer push it aside. When L releases the lock, it drops back.
+
+A famous case is NASA's Mars Pathfinder lander (1997). Its computer kept resetting until the engineers switched priority inheritance on by remote command.
 
 ::::example{#ex-inversion level="medium" title="How long does H wait?" depth="standard"}
 L (lowest priority) takes a lock at time 0 and needs 3 more units of CPU before releasing it. At time 1,
@@ -821,15 +814,19 @@ fixed by priority inheritance (Chapter 3).
 
 ## Multilevel queue scheduling
 
-Different kinds of processes want different treatment. Interactive programs want quick response (round
-robin with a short quantum suits them); batch jobs want throughput (FCFS with few switches suits them).
-A single queue with a single policy cannot give both.
+So far all processes live under one rule. But different kinds want different things:
+
+- **Interactive** programs want a quick answer. Round robin with a short quantum suits them.
+- **Batch** jobs want to get much done. FCFS with few switches suits them.
+
+One queue with one rule cannot give both. So use several queues.
 
 :::intuition{#mlq-intuition title="Separate counters at a railway station" depth="standard"}
-A large railway station has separate ticket counters: one for reserved tickets, one for unreserved
-tickets, one for senior citizens. Each counter has its own line and its own way of serving, and a person
-joins the line for their kind of ticket and stays in it. The station must also decide how its staff are
-shared among the counters: a fixed order (always serve the first counter first) or a share of time each.
+A large railway station has one counter for reserved tickets, one for unreserved tickets and one for senior citizens.
+
+- Each counter has its own line and its own way of serving.
+- You join the line for your kind of ticket, and you **stay** in it.
+- The station must also share its staff among the counters: either the first counter always goes first, or each gets a part of the time.
 :::
 
 :::definition{#mlq term="Multilevel queue scheduling" depth="standard"}
@@ -917,22 +914,23 @@ $11/3 \approx 3.67$. Each lower queue paid for all the work above it.
 
 ## Multilevel feedback queues (MLFQ)
 
-The weakness of a multilevel queue is that a process's queue is fixed. The scheduler must be **told**
-whether a process is interactive or batch, and a program that changes behaviour (a compiler that waits
-for its input file, then computes for a minute) stays in the wrong queue. Even worse, the policy we would
-most like, shortest-job-first, needs the length of each burst, which nobody knows in advance.
+The weakness: a process's queue is fixed. Somebody must **tell** the scheduler whether a program is interactive or batch.
 
-The **multilevel feedback queue** fixes both by letting processes **move between queues** according to how
-they actually behave. It goes back to the CTSS system at MIT in the early 1960s (Corbató's work, for which
-he later won the Turing Award) and its descendants run in Unix variants, Windows and macOS today. We
-follow the clear statement of its rules in OSTEP, Chapter 8, restated in our own words.
+- A program that changes its behaviour stays in the wrong queue. A compiler first waits for its file, then computes for a minute.
+- The rule we would like best, shortest job first, needs the burst lengths, and nobody knows them in advance.
+
+The **multilevel feedback queue** cures both. It lets processes **move between queues** according to how they really behave.
+
+It goes back to the CTSS system at MIT in the early 1960s (Fernando Corbató, later a Turing Award winner). Relatives of it have run in Unix variants, Windows and macOS. We follow the clear rules of OSTEP, Chapter 8, in our own words.
 
 :::intuition{#mlfq-intuition title="Learn the job from the job" depth="standard"}
-The scheduler does not know whether a new process is short or long, so it starts by **assuming it is
-short**: it puts it in the top queue with a small quantum. If the process finishes or blocks quickly, the
-guess was right and it got a fast response. If it uses its whole quantum, it is probably long, so it is
-moved down to a queue with lower priority and a longer quantum, where it disturbs short processes less
-and switches less often. Behaviour in the past is used to predict the future.
+How can you find out whether a job is short, if nobody tells you? Try it:
+
+1. **Assume it is short.** Put it into the top queue with a small quantum.
+2. **If it finishes or blocks quickly,** the guess was right, and it got a fast answer.
+3. **If it uses up its whole quantum,** it is probably long. Move it one queue down, with lower priority and a longer quantum. There it disturbs short jobs less and switches less often.
+
+The past behaviour of a process is used to predict its future.
 :::
 
 :::definition{#mlfq term="Multilevel feedback queue (MLFQ)" depth="standard"}
@@ -972,50 +970,48 @@ Preemptions by higher queues pause the job but, with the allotment counted over 
 change how many units it receives at each level, so the argument holds with other jobs present too.
 :::
 
-This is why MLFQ **approximates SJF without knowing burst lengths**. Short jobs finish in the top queues,
-which have priority, so they finish first, as SJF would run them. Long jobs reveal themselves by using up
-their quanta and sink, where they run only when no short job is waiting, again as SJF would arrange.
-Interactive processes, which run briefly and then block for input, keep finding themselves in the top
-queue and get fast response.
+This is why MLFQ **comes close to SJF without knowing burst lengths**:
+
+- **Short jobs** finish in the top queues, which have priority. So they finish first, as SJF would arrange.
+- **Long jobs** give themselves away by using up their quanta. They sink, and run only when no short job waits.
+- **Interactive processes** run briefly and then block for input. They keep finding themselves near the top and get a fast response.
 
 :::trick{#trick-mlfq-queue title="Which queue does a job finish in? (no simulation)" depth="standard"}
-Add the quanta up: a job needing $b$ units finishes in the first queue $k$ with
-$b \le q_0 + q_1 + \dots + q_k$. Worked use: quanta 4, 8, then FCFS. A job of 15 needs more than
-$4 + 8 = 12$, so it reaches the FCFS queue and splits $4 + 8 + 3$; a job of 3 finishes in $Q_0$; a job
-of exactly 12 finishes at the end of its $Q_1$ quantum and is never demoted, because it has nothing left.
+Add up the quanta: a job needing $b$ units finishes in the first queue $k$ with $b \le q_0 + q_1 + \dots + q_k$.
+
+*Worked use:* quanta 4, 8, then FCFS.
+
+- A job of 3 finishes in $Q_0$.
+- A job of exactly 12 finishes at the end of its $Q_1$ quantum. It is never moved down, because nothing is left.
+- A job of 15 needs more than $4 + 8 = 12$, so it reaches the FCFS queue and splits into $4 + 8 + 3$.
 :::
 
 ### Two problems, two rules
 
-Rules 1–3 alone (with the simpler rule "demote when a single burst uses the whole quantum") have two
-weaknesses, and the last two rules exist to fix them.
+Suppose we had only rules 1–3, with the simple rule "move down when one burst uses the whole quantum". Two things would go wrong. The last two rules exist to repair them.
 
-**Starvation.** If short interactive processes keep arriving, the top queues always have work and a long
-job at the bottom never runs, the same starvation as plain priority scheduling. Rule 5, the **priority
-boost**, fixes it: every $S$ time units everything returns to $Q_0$, so a long job gets at least a little
-CPU in every period. The boost also helps a process whose behaviour changed (a long computation that
-becomes interactive) to climb back up. Silberschatz describes the same idea as aging in an MLFQ: a
-process that waits too long in a lower queue is moved up.
+**Starvation.** If short interactive processes keep arriving, the top queues always have work, and a long job at the bottom never runs.
+
+- Rule 5, the **priority boost**, cures it: every $S$ time units everything returns to $Q_0$. So a long job gets at least a little CPU in every period.
+- The boost also helps a process that has changed, such as a long computation that becomes interactive.
+- Silberschatz describes the same idea as aging: a process that waits too long in a lower queue is moved up.
 
 :::viz{#mlfq-boost-viz spec="os-mlfq-boost" mode="animate" depth="standard"}
 :::
 
-**Gaming.** Under the simpler rule, a process that gives up the CPU just before its quantum ends (say by
-doing a tiny, pointless I/O) is never demoted, because no single burst uses the whole quantum. A clever
-program could stay in the top queue for ever and take most of the CPU. Rule 4 fixes this with **better
-accounting**: the time used at a level is added up across bursts, so the process is demoted once its
-total reaches the allotment, however it splits its use.
+**Gaming.** A clever program could cheat. It gives up the CPU just before its quantum ends, with a tiny, useless I/O. No single burst uses the whole quantum, so it is never moved down, and it takes most of the CPU.
+
+Rule 4 stops this with **better accounting**. The time used at a level is added up over all bursts. When the sum reaches the allotment, the process moves down, however it splits its use.
 
 How long should $S$ be? Too long and long jobs still starve for a while; too short and interactive jobs
 lose their advantage because everyone keeps returning to the top. OSTEP calls such values "voodoo
 constants": they are tuned by experience for each workload.
 
 :::trap{#trap-mlfq-mlq title="Multilevel queue and multilevel feedback queue are different" depth="standard"}
-In a **multilevel queue** a process stays in the queue it was given; in a **multilevel feedback queue**
-it moves according to its behaviour. A question that says processes are "permanently assigned" is a
-multilevel queue; one that says processes "move to a lower queue after using their quantum" is an MLFQ.
-Both can starve the lowest queue unless there is time slicing between queues (multilevel queue) or a
-boost or aging (MLFQ).
+- **Multilevel queue:** a process stays in the queue it was given. Look for the words "permanently assigned".
+- **Multilevel feedback queue:** a process moves according to its behaviour. Look for "moves to a lower queue after using its quantum".
+
+Both can starve the lowest queue, unless there is a cure: time slicing between the queues (multilevel queue), or a boost or aging (MLFQ).
 :::
 
 ### Worked examples: MLFQ
@@ -1089,10 +1085,12 @@ separation MLFQ is built for.
 ::::
 
 ::::example{#ex-gaming level="gate" title="Gaming the scheduler" depth="standard"}
-$Q_0$ has quantum 3, $Q_1$ quantum 6, $Q_2$ FCFS. A CPU-bound job C (burst 20) and a "gaming" job G
-start together. G repeats: compute 2 units, do a 1-unit I/O. Compare G's share of the first 20 units
-of time under the old rule (a job that blocks before its quantum ends stays in its queue with a fresh
-quantum) and under rule 4 (time used at a level adds up).
+$Q_0$ has quantum 3, $Q_1$ quantum 6, $Q_2$ is FCFS. A CPU-bound job C (burst 20) and a "gaming" job G start together. G repeats: compute 2 units, do a 1-unit I/O.
+
+Compare G's share of the first 20 units of time under two rules:
+
+- the old rule: a job that blocks before its quantum ends stays in its queue with a fresh quantum;
+- rule 4: the time used at a level adds up.
 
 :::step{why="Old rule: each 2-unit burst ends before the quantum of 3, so G stays in Q0 for ever."}
 Every time G returns it preempts C. G gets 2 units out of every 3: 12 of the first 20.
@@ -1153,11 +1151,10 @@ learning burst lengths from behaviour and favours interactive, I/O-bound jobs.
 
 ## Which algorithms can starve?
 
-Starvation is about whether a process can be **overtaken without limit**. Picture a toll booth where
-ambulances keep flashing through but the single truck behind them never gets a turn — that is
-starvation. A policy that lets later
-arrivals go ahead of a waiting process because they are "better" (more important, shorter) can starve;
-a policy in which later arrivals queue behind cannot.
+You have now met every policy GATE asks about. One question sorts them all: can a waiting process be **overtaken without limit**?
+
+- If later arrivals may go ahead because they are "better" (more important, shorter), it can starve.
+- If later arrivals must queue behind, it cannot.
 
 :::table{#starve-table title="Can the policy starve a process?" depth="standard"}
 | Policy | Can starve? | Why |
@@ -1183,11 +1180,12 @@ GATE 2023 accepted both readings: "C, D" and "A, C, D".
 :::
 
 :::trick{#trick-starve title="The one-line starvation test" depth="standard"}
-Ask only: *can a later arrival overtake a waiting process without limit?* If yes (aging, boost and time
-shares stop it; "joins the tail" stops it), the policy can starve. Worked use: a two-queue system
-where queue 1 runs only when queue 0 is empty — a busy queue 0 keeps queue 1 waiting forever, so it
-can starve; add "every second, move everyone from queue 1 to queue 0" and the wait is bounded by one
-second, so it cannot.
+Ask only: *can a later arrival overtake a waiting process without limit?* If yes, the policy can starve. Aging, a boost, time shares and "joins the tail" all prevent it.
+
+*Worked use:* queue 1 runs only when queue 0 is empty.
+
+- A busy queue 0 keeps queue 1 waiting for ever, so it can starve.
+- Add "every second, move everyone from queue 1 to queue 0". Now no wait for a turn in the upper queue exceeds one second, and it cannot.
 :::
 
 ::::example{#ex-starve level="easy" title="Spot the starver" depth="quick"}
@@ -1235,13 +1233,9 @@ only 4 units: its ratio grows without limit while it waits, so HRRN cannot starv
 
 ## Priority scheduling on two processors
 
-Picture a toll plaza with two booths. Each booth keeps its own list of which vehicle it likes best, and
-when a booth frees up it waves over the waiting vehicle that is highest on *its* list — the two lists
-need not agree. Most computers today have several processors (cores). The general theory of multiprocessor scheduling
-(one shared queue or one per core, load balancing, processor affinity) is the subject of the chapter's
-multiprocessor lesson. GATE has asked a narrower kind of question: two processors, a **rule stated in the
-question**, and an instruction to apply it. The method is to simulate both processors together on one
-time axis.
+Most computers have several processors. The next lesson treats that in general. GATE has asked something narrower: two processors, a **rule stated in the question**, and "apply it".
+
+Picture two doctors in the emergency room, each with their own idea of who is most urgent. Whenever one becomes free, that doctor takes the waiting patient who is highest on *their* list. To solve it, follow both on **one** time axis.
 
 **Why it matters in GATE:** GATE 2025 is exactly this — two processors with different orders, average
 waiting time 9. **Common mistake:** applying one shared order to both processors instead of each
@@ -1261,20 +1255,23 @@ waiting time is simply its start time.
 :::
 
 :::trick{#trick-two-cpu title="Two processors in three moves" depth="standard"}
-Keep one clock. At every moment a processor frees, list the processes waiting *then* and give each free
-processor the one its own rule points to; draw one Gantt row per processor. Worked use: with all jobs at
-0, waiting time = start time, so the average waiting time is just the average of the start times —
-in the GATE 2025 walkthrough below: $(0 + 0 + 16 + 20)/4 = 9$.
+1. Keep one clock for both.
+2. At every moment a processor becomes free, list the processes waiting *then*.
+3. Give each free processor the process its own rule points to. Draw one Gantt row per processor.
+
+*Worked use:* with all jobs at 0, waiting time = start time. So the average waiting time is the average of the start times. In the GATE 2025 walkthrough below: $(0 + 0 + 16 + 20)/4 = 9$.
 :::
 
 :::viz{#two-cpu-viz spec="os-two-cpu" mode="animate" depth="standard"}
 :::
 
 :::trap{#trap-two-cpu title="Two processors free at once" depth="standard"}
-If both processors are free at the same moment and both rules point to the same process, the rule as
-written may not settle who gets it. Read the question for a tie rule; when there is none, check whether
-the choice changes the answer (often it does not, as in GATE 2025, where the two processors' first
-choices are different processes). In our own questions we avoid such ties.
+If both processors are free at the same moment and both rules point to the same process, the rule may not say who gets it.
+
+- Look for a tie rule in the question.
+- If there is none, check whether the choice changes the answer. Often it does not. In GATE 2025 the first choices are different processes anyway.
+
+Our own questions avoid such ties.
 :::
 
 ::::example{#ex-two-cpu level="gate" title="Each processor with its own order (GATE 2025 style)" depth="standard"}
@@ -1364,6 +1361,20 @@ processor frees, apply the rule exactly as written to the processes waiting then
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: priority and multilevel scheduling" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 6 (IT 2005, IT 2006, 2013, 2017, 2023, 2025) |
+| Marks | 2 one-mark questions (2013 MCQ, 2023 MSQ), 4 two-mark questions (2005, 2006, 2025 MCQs; 2017 NAT) |
+| Pattern 1 | Preemptive priority Gantt chart, average waiting time: 2017 |
+| Pattern 2 | Preemptive against non-preemptive priority for the same jobs: IT 2005 |
+| Pattern 3 | Preemptive priority with CPU and I/O bursts, finish times: IT 2006 |
+| Pattern 4 | A priority rule that turns out to be another policy (waiting time as priority = round robin): 2013 |
+| Pattern 5 | Which policies can starve a process: 2023 |
+| Pattern 6 | Non-preemptive priority on two processors, each with its own order: 2025 |
+| What examiners test | Which way the priority numbers run (0 highest, or 10 highest); preempting only on a strictly higher priority; I/O returns as preemption points; starvation and aging; reading an unusual rule exactly as written |
+:::
 
 Each question below says what it tests and where to revise it; the animated walkthrough of the exact
 question follows each one.

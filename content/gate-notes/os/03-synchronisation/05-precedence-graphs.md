@@ -22,40 +22,71 @@ sources:
 updated: "2026-12-03"
 ---
 
-Imagine a train timetable. Each train's departure is a **statement**; a train can leave only after the trains it depends on have arrived. Draw each statement as a dot and each "must finish before" rule as an arrow, and the timetable becomes a picture: a **precedence graph**. Two trains with no arrow between them may run at the same time on different tracks — that is concurrency. This lesson is about that picture: how to draw it from a concurrent program, how to write the program from it, how three classic notations (the graph itself, `fork`/`join`, `parbegin`/`parend`) translate into each other, how semaphores enforce every arrow, and how to count the possible outputs and final values of a concurrent program — the favourite GATE game.
+You make tea and toast for breakfast. The water must boil before you pour it. The bread must be toasted before you butter it. But does the water have to wait for the bread? No. You start both at once, and breakfast is ready sooner.
+
+Without thinking, you have sorted your steps into "must wait for" and "can go together". A program with several processes needs the same sorting. Drawn on paper, it is called a **precedence graph**.
+
+:::why{#why-precedence}
+- **The problem:** a program has many steps. Some depend on each other, others could run at the same time.
+- **The obvious way:** run them one after the other, in the order they were written. It is always correct.
+- **Where it hurts:** the kettle waits for the toaster for no reason. On eight cores, seven do nothing.
+- **The idea:** draw one arrow for every real "must finish before". Steps without a path between them may overlap. Then enforce each arrow with a semaphore.
+:::
+
+:::viz{#story-breakfast-viz spec="os-story-breakfast" mode="animate"}
+:::
+
+:::terms{#terms-precedence}
+- **Statement, $S_i$:** one step of the program.
+- **Edge, $S_i \to S_j$:** $S_j$ may start only when $S_i$ has finished.
+- **DAG:** a directed graph without a circle. A circle would mean that everybody waits for everybody.
+- **Topological order:** a list of all steps in which every arrow points forwards.
+- **fork / join:** split into two flows / wait until all flows have arrived.
+- **parbegin / parend:** a block whose parts all run at the same time.
+:::
+
+:::world{#world-precedence}
+- **`make -j8`:** reads which file depends on which, and compiles up to eight independent files at once.
+- **Cooking and building:** a site plan is a precedence graph. Walls before roof, but wiring and windows may overlap.
+- **Your course plan:** "Data Structures before Algorithms" is an arrow. Subjects without an arrow can be taken together.
+- **CPUs:** modern ones run instructions that do not depend on each other at the same time.
+:::
+
+**The path.** First the graph itself. Then two ways to *write* it as a program: `parbegin`/`parend` and `fork`/`join`. Then semaphores that enforce each arrow. At the end comes the favourite game of GATE: which outputs and final values are possible?
 
 ## Where this fits
 
-You already know semaphores (`semaphores` lesson): P blocks when the value would go negative, V wakes the queue head. This lesson uses exactly that to enforce "A before B". The classic problems lesson before this used semaphores for mutual exclusion; here we use them for **ordering**. Chapter 4 (deadlock) then studies what happens when ordering constraints are taken in the wrong order.
-
-:::table{#radar title="GATE radar: precedence graphs, fork/join, parbegin/parend" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 8 (1991, 1992, 1993, 1994 ×2, 1995, 1996, 1998) |
-| Marks | 1991: 2-mark fill-in; 1992, 1994, 1998: descriptive; 1993, 1995, 1996: 5-mark descriptive |
-| Pattern 1 | parbegin/parend program → precedence graph: 1992, 1998-b-76-b, 1994 |
-| Pattern 2 | graph → parbegin/parend (or semaphore program): 1998-b-76-b, 1993, 1994-b-49-b |
-| Pattern 3 | cobegin/coend with semaphores → graph: 1995 |
-| Pattern 4 | fork/join program → graph: 1996 |
-| Pattern 5 | which graphs parbegin alone can express: 1991 (series-parallel) |
-| What examiners test | edge rules of each notation; one semaphore per edge (init 0); join decrements and terminates if the result is not 0; topological orders = legal runs; min semaphores = edges of the transitive reduction; possible outputs/values by enumerating interleavings |
-:::
+- **You can already:** use a semaphore that starts at 0 to say "A before B".
+- **What is still missing:** doing it for a whole net of steps, and seeing what may overlap.
+- **How it differs from the last lesson:** there, semaphores kept processes *apart*. Here they put steps *in order*.
+- **What comes next:** Chapter 4, deadlock, where the arrows do form a circle.
 
 ## The precedence graph: statements and "before" arrows
 
 :::intuition{#pg-intuition title="A timetable drawn as dots and arrows" depth="standard"}
-Think of a recipe for a three-course meal written as steps: boil water (S1), cook rice (S2), fry vegetables (S3), serve (S4). Boiling must finish before serving; rice and vegetables can happen in either order or at the same time in two pans. The recipe's rules are exactly a precedence graph: S1→S4, S2→S4, S3→S4. Any cook follows one **topological order** of the graph — a listing of all steps where every step comes after the steps pointing into it.
+Write a dinner as steps: boil soup (S1), cook rice (S2), fry vegetables (S3), serve (S4). Now ask of every pair: *must one be finished before the other starts?*
+
+- Serving needs all three: S1→S4, S2→S4, S3→S4.
+- Soup, rice and vegetables do not need each other. No arrows.
+
+These arrows are the precedence graph. A cook with one stove must choose *some* order that respects all the arrows, a **topological order**. A cook with three stoves does the first three together.
 :::
 
 :::definition{#pg-def term="Precedence graph" depth="standard"}
-A **precedence graph** of a concurrent program is a directed acyclic graph (DAG) whose nodes are the program's statements (or processes) $S_1, \dots, S_n$ and whose edges $S_i \to S_j$ mean: **$S_j$ may start only after $S_i$ has finished**. An edge is a "happens-before" constraint, not a data flow. If there is no path from $S_i$ to $S_j$ in either direction, the two statements are **independent** and may run in either order or simultaneously.
+A **precedence graph** is a directed acyclic graph (DAG). Its nodes are the statements (or processes) $S_1, \dots, S_n$. An edge $S_i \to S_j$ means: **$S_j$ may start only after $S_i$ has finished**.
+
+- An edge is a rule about order, not a flow of data.
+- If there is no path between $S_i$ and $S_j$ in either direction, they are **independent**. They may run in either order, or at the same time.
 :::
 
 :::viz{#pg-basics-viz spec="os-precedence-graphs-basics" mode="animate" depth="standard"}
 :::
 
 :::definition{#pg-orders term="Execution order = topological order" depth="standard"}
-A **legal execution order** of a concurrent program is any sequence of its statements in which every statement appears after all its predecessors in the graph. These are exactly the **topological orders** (linear extensions) of the precedence graph. If the program runs on one CPU, each run follows one topological order, one statement at a time; on several CPUs, independent statements may overlap, but the order of *finishing* still respects the arrows.
+A **legal execution order** is any sequence of the statements in which each one comes after all its predecessors. These are exactly the **topological orders** of the graph.
+
+- On one CPU, each run follows one topological order, one statement at a time.
+- On several CPUs, independent statements may overlap. Along every arrow, one still finishes before the other starts.
 :::
 
 :::note{#pg-orders-note title="Why this matters in GATE" depth="quick"}
@@ -103,7 +134,7 @@ Count = 8.
 
 ## parbegin/parend: the block notation for concurrency
 
-Picture a manager who says: "do A, then start three teams — team 1 does B then C, team 2 does D, team 3 does E — and only when ALL teams finish, do F." The manager's sentence is a `parbegin`/`parend` block.
+A picture is nice, but a program is text. How do you *write* "at the same time"? Listen to a manager: "Do A. Then three teams start. Team 1 does B then C, team 2 does D, team 3 does E. When **all** teams are done, do F." The word "then three teams" is `parbegin`, and "when all are done" is `parend`.
 
 :::definition{#pg-parbegin term="parbegin/parend (cobegin/coend)" depth="standard"}
 ```
@@ -161,7 +192,13 @@ S4→S9, S8→S9, S7→S9.
 ### Graph → parbegin/parend
 
 :::definition{#pg-graph-to-parbegin term="Precedence graph → parbegin program (the recipe)" depth="standard"}
-Given a graph, write a program: statements with no path between them may run together, so put each maximal such group into one `parbegin` branch; keep everything else sequential. Find the covering (transitive-reduction) edges and make sure each one is produced by the fork/join/sequence rules. A graph can be written with parbegin/parend **alone** exactly when it is **series-parallel** (next section).
+From a graph to a program:
+
+1. Drop the arrows that follow from others (transitive reduction).
+2. Put statements with no path between them into different branches of one `parbegin`.
+3. Keep everything else in sequence, and check that each remaining arrow is produced by the rules above.
+
+It works with parbegin/parend **alone** exactly when the graph is **series-parallel** (next section).
 :::
 
 The reverse direction: given a graph, write a program. The recipe: find statements that can run together (no path between them) and put them in one `parbegin`; keep everything else sequential. A graph can be written with parbegin/parend **alone** exactly when it is **series-parallel** (next section).
@@ -222,7 +259,12 @@ Yes (for one pass): parbegin S1; S2 parend; S3; S4; S5; S6 — official answer o
 ## Which graphs can parbegin/parend alone express? (1991)
 
 :::definition{#pg-series-parallel term="Series-parallel graph" depth="standard"}
-A DAG is **series-parallel** if it can be reduced to a single edge by repeatedly applying: **series merge** (a node with exactly one predecessor and one successor collapses into one edge) and **parallel merge** (two identical edges between the same pair collapse into one). Equivalently: it can be built from single edges by series and parallel composition only — i.e. it is "properly nested".
+A DAG is **series-parallel** if you can shrink it to a single edge by repeating two moves:
+
+- **Series:** a node with exactly one arrow in and one arrow out is replaced by one arrow.
+- **Parallel:** two arrows between the same two nodes become one.
+
+In other words, it is properly nested, like brackets.
 :::
 
 :::viz{#pg-1991-viz spec="os-precedence-graphs-1991" mode="animate" depth="standard"}
@@ -251,7 +293,7 @@ GATE 1991-a-1-xii asks for exactly this: parbegin/parend alone works **iff the p
 
 ## fork/join: process-level concurrency
 
-Picture a parent who photocopies two chapters and hands one to each of two helpers: "you do chapter 1, you do chapter 2; I'll wait for both and then bind the book." `fork` creates the helper; `join` is the waiting.
+Nested blocks cannot express every graph. `fork` and `join` are looser. `fork` says: "from here, one more helper works on that part." `join` says: "whoever arrives here waits, until all have arrived; only then does **one** go on." With them you can draw arrows across blocks.
 
 :::definition{#pg-fork-join term="fork and join (GATE's convention)" depth="standard"}
 - **fork L**: creates a new process that starts executing at label L; the forking process continues at its next statement. Both run concurrently.
@@ -326,16 +368,21 @@ Both S1 and S2 must finish before S3 in every execution — 2 edges. (Verified b
 ### Converting between fork/join and the graph
 
 :::definition{#pg-fork-join-graph term="fork/join program → precedence graph" depth="standard"}
-Derive the edges by exploring every schedule of the program and keeping the happens-before pairs that hold in **all** runs: statement S after `join x` (counter initialised to k) can run only after all k joiners have arrived at the join, so S gets an edge from every statement that must precede each joiner. Worked example: the 1996 program, re-derived by exploring all 32 schedules in the check script.
+How do you get the arrows? Keep the pairs "A before B" that hold in **every** possible run.
+
+Statement S after `join x`, with the counter starting at k, can run only when all k flows have arrived there. So S gets an edge from the last statement of each flow. The 1996 program below was worked out in this way, over all 32 schedules, by the check script.
 :::
 
 :::trick{#trick-fj title="fork/join → edges recipe" depth="standard"}
-`fork L` adds no edge by itself — it only creates concurrency. An edge appears exactly where a `join` gates a statement: statement S after `join x` needs **all k joiners** of the counter (initialised to k) to have arrived, so S gets an edge from every statement that must run before each joiner arrives. Worked use: 1996's S3 after `join N` (N=2) gets edges from S1 (main's arrival) and S2 (the L3 child's arrival).
+- `fork L` makes two flows. Statement before it → first statement of *each* flow.
+- `join x` collects flows. Statement S after it needs **all k** of them, so S gets an edge from the last statement of every flow that arrives.
+
+*Worked use:* 1996's S3 stands after `join N` with N = 2. It gets edges from S1 (the main flow) and from S2 (the child that started at L3).
 :::
 
 ## Enforcing a precedence graph with semaphores
 
-Picture a relay race: each runner (statement) may start only when the previous runner (predecessor) hands over the baton. A semaphore initialised to 0 is a baton that starts in nobody's hand.
+Now make the computer obey the arrows. Think of a relay race: you may start only when you hold the baton. A semaphore that starts at 0 is a baton nobody holds yet. The runner before you does V, and you do P. So: one arrow, one semaphore.
 
 :::definition{#pg-sem-enforce term="One semaphore per edge" depth="standard"}
 To enforce the edge $S_i \to S_j$: create a semaphore $s_{ij}$ initialised to **0**. $S_j$ executes **P(s_ij)** before its own code; $S_i$ executes **V(s_ij)** after its own code. Since $s_{ij} = 0$, the first P blocks until the V — the edge is enforced. P never fails, so no statement can slip through early.
@@ -379,7 +426,11 @@ An edge $u \to v$ is **redundant (transitive)** if a longer path $u \to \dots \t
 :::
 
 :::trick{#trick-tr title="Drop transitive edges before counting semaphores" depth="standard"}
-Before counting semaphores, delete every edge $u\to v$ for which a path of length ≥ 2 from u to v exists. Worked use: the 1998 graph has 7 drawn edges, but S1→S4 (via S2) and S1→S5 (via S3,S5... via S2→S4→S5) are transitive — the reduction has **5** edges, so 5 semaphores suffice. Another use: a pure chain S1→S2→S3→S4 has TR = 3 edges, not 6 pairs.
+Before you count, delete every edge $u\to v$ for which a longer path from u to v exists.
+
+*Worked use:* the 1998 graph has 7 edges drawn. S1→S4 and S1→S5 also follow from longer paths. **5** edges remain, so 5 semaphores are enough with one semaphore per edge.
+
+Another one: in a chain S1→S2→S3→S4, three edges are enough, not one for each of the 6 pairs.
 :::
 
 ::::example{#ex-pg-min-sem level="medium" title="Minimum semaphores for a diamond plus a transitive edge" depth="standard"}
@@ -455,10 +506,13 @@ All 11 edges: S1→S2, S1→S3, S2→S4, S2→S5, S4→S7, S5→S7, S3→S6, S3�
 
 ## Counting possible outputs and final values
 
-Picture shuffling a deck where some cards are glued in order: the glued pairs must keep their relative order, the rest can appear in any order. The number of possible shuffles is the number of topological orders. If the "cards" are non-atomic read-modify-write statements, even more interleavings exist at the micro-step level — and that is where final values of shared variables vary.
+"Which outputs are possible?" Think of shuffling cards when some pairs must keep their order. Every shuffle that respects the pairs is a possible run.
+
+But be careful with statements like `x = x + 1`. As you know from Lesson 1, they are **not** one card. They are a read and a write, and other cards can get in between. That is where surprising final values come from.
 
 :::definition{#pg-outputs term="Possible outputs of a concurrent program" depth="standard"}
-If every statement is **atomic** (e.g. one print), the possible outputs are obtained by taking every topological order of the precedence graph and applying the statements in that order. If statements are **not atomic** (e.g. `x = x + 1` = read, then write), split each into its micro-steps and enumerate all interleavings that respect the graph; collect the distinct outputs (or final variable values).
+- **If every statement is atomic** (one print, for example): take every topological order, carry out the statements in that order, and collect the outputs.
+- **If statements are not atomic** (such as `x = x + 1`): split each into its small steps, read and write. List all interleavings that respect the graph, and collect the different outputs or final values.
 :::
 
 :::viz{#pg-outputs-viz spec="os-precedence-graphs-outputs" mode="animate" depth="standard"}
@@ -671,6 +725,19 @@ parent
 All three are compiled with `gcc -Wall -Werror -pthread` and their outputs asserted in the check script. `fork` is the process-level cousin of the thread-level `pthread_create` used above; GATE's `fork/join` notation is a idealised version of exactly this pair of calls plus a counter.
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: precedence graphs, fork/join, parbegin/parend" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 8 (1991, 1992, 1993, 1994 ×2, 1995, 1996, 1998) |
+| Marks | 1991: 2-mark fill-in; 1992, 1994, 1998: descriptive; 1993, 1995, 1996: 5-mark descriptive |
+| Pattern 1 | parbegin/parend program → precedence graph: 1992, 1998-b-76-b, 1994 |
+| Pattern 2 | graph → parbegin/parend (or semaphore program): 1998-b-76-b, 1993, 1994-b-49-b |
+| Pattern 3 | cobegin/coend with semaphores → graph: 1995 |
+| Pattern 4 | fork/join program → graph: 1996 |
+| Pattern 5 | which graphs parbegin alone can express: 1991 (series-parallel) |
+| What examiners test | edge rules of each notation; one semaphore per edge (init 0); join decrements and terminates if the result is not 0; topological orders = legal runs; min semaphores = edges of the transitive reduction; possible outputs/values by enumerating interleavings |
+:::
 
 Each question says what it tests and which part to revise. Every conversion question has its own animated walkthrough above — watch it before you try the question.
 

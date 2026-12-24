@@ -223,6 +223,6 @@ for name, fn in viz.SCENES.items():
     assert all(len(st["caption"]) <= 400 for st in spec["steps"]), name
     assert spec.get("narrow"), name  # every scene has a phone layout
 assert len(viz.SCENES) >= 12
-used = set(re.findall(r'spec="([^"]+)"', LESSON))
+used = set(re.findall(r'spec="((?!os-story-)[^"]+)"', LESSON))
 assert used == set(viz.SCENES), used ^ set(viz.SCENES)
 print("ch2_l06_real_time: ok")

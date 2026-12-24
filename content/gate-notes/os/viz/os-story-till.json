@@ -1,0 +1,467 @@
+{
+ "version": 1,
+ "title": "One till, a full trolley and three bottles",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "One till. A customer with a full trolley needs ten minutes. Behind them stand three people with one item each, one minute each.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "till",
+   "icon": "shop",
+   "label": "Till",
+   "cx": 75,
+   "cy": 100,
+   "r": 28,
+   "narrow": {
+    "cx": 170,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "T-w",
+   "icon": "cart",
+   "label": "10 min",
+   "cx": 190,
+   "cy": 100,
+   "r": 24,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "T-n",
+   "icon": "cart",
+   "label": "10 min",
+   "cx": 50,
+   "cy": 160,
+   "r": 24,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "a-w",
+   "icon": "user",
+   "label": "1 min",
+   "cx": 300,
+   "cy": 100,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "a-n",
+   "icon": "user",
+   "label": "1 min",
+   "cx": 130,
+   "cy": 160,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "b-w",
+   "icon": "user",
+   "label": "1 min",
+   "cx": 410,
+   "cy": 100,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "b-n",
+   "icon": "user",
+   "label": "1 min",
+   "cx": 210,
+   "cy": 160,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "c-w",
+   "icon": "user",
+   "label": "1 min",
+   "cx": 520,
+   "cy": 100,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "c-n",
+   "icon": "user",
+   "label": "1 min",
+   "cx": 290,
+   "cy": 160,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "w0",
+   "text": "",
+   "size": 14,
+   "x": 190,
+   "y": 185,
+   "anchor": "middle",
+   "narrow": {
+    "x": 50,
+    "y": 235
+   }
+  },
+  {
+   "type": "text",
+   "id": "w1",
+   "text": "",
+   "size": 14,
+   "x": 300,
+   "y": 185,
+   "anchor": "middle",
+   "narrow": {
+    "x": 130,
+    "y": 235
+   }
+  },
+  {
+   "type": "text",
+   "id": "w2",
+   "text": "",
+   "size": 14,
+   "x": 410,
+   "y": 185,
+   "anchor": "middle",
+   "narrow": {
+    "x": 210,
+    "y": 235
+   }
+  },
+  {
+   "type": "text",
+   "id": "w3",
+   "text": "",
+   "size": 14,
+   "x": 520,
+   "y": 185,
+   "anchor": "middle",
+   "narrow": {
+    "x": 290,
+    "y": 235
+   }
+  },
+  {
+   "type": "text",
+   "id": "sum",
+   "text": "",
+   "size": 16,
+   "x": 355,
+   "y": 230,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 290
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 370
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The trolley came first, so it is served first.",
+   "patches": [
+    {
+     "id": "T-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "T-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "In order of arrival"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now add up how long each one waits before being served: 0, 10, 11 and 12 minutes.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "text": "waits 0"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "text": "waits 10"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "text": "waits 11"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "text": "waits 12"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "Total: 33 minutes"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everyone pays for the long one"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the customer with the trolley says: go ahead. The three short ones move to the front.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 190,
+      "cy": 100
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 50,
+      "cy": 160
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 300,
+      "cy": 100
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 130,
+      "cy": 160
+     }
+    },
+    {
+     "id": "c-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 410,
+      "cy": 100
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 210,
+      "cy": 160
+     }
+    },
+    {
+     "id": "T-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 520,
+      "cy": 100
+     }
+    },
+    {
+     "id": "T-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 290,
+      "cy": 160
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Shortest first"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add up again: 0, 1, 2 and 3 minutes. The one with the trolley waits only three minutes.",
+   "patches": [
+    {
+     "id": "w0",
+     "set": {
+      "text": "waits 0"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "text": "waits 1"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "text": "waits 2"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "text": "waits 3"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "Total: 6 minutes"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "33 has become 6"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The till works thirteen minutes in both cases and closes at the same time. Nobody worked faster. A short job in front costs the others little, a long one costs everyone a lot.",
+   "patches": [
+    {
+     "id": "sum",
+     "set": {
+      "text": "6 instead of 33"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only the order has changed"
+     }
+    }
+   ]
+  }
+ ]
+}

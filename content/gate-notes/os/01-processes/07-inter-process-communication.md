@@ -22,36 +22,80 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture two chefs working in separate kitchens who must serve one dinner together. The head chef needs to tell the sous chef "the sauce is ready", and the sous chef needs to hand back the plated dish. They could share one big whiteboard on the wall — both write and read it directly, fast, but they must agree on rules so they do not write over each other. Or the head chef could leave written orders on a spike by the pass — each note is a self-contained message, the kitchen (the kernel) keeps the spike, and nobody has to be in the room at the same time. Every way a computer's processes talk to each other is one of these two ideas.
+You select a sentence in the browser, press Ctrl+C, switch to your mail and press Ctrl+V. The sentence is there. But these are two processes, and you know by now that neither can see into the other's memory. So how did the text get across?
 
-**Inter-process communication (IPC)** is everything an operating system provides so that processes can exchange data and coordinate. This lesson builds the whole map: the two fundamental models (shared memory and message passing), the properties every communication link has (direct or indirect naming, synchronous or asynchronous, zero/bounded/unbounded buffering), and the concrete mechanisms you will actually program — pipes (anonymous and named), POSIX message queues, signals and sockets — each with a small complete C program whose output is re-verified with gcc in the checks behind this lesson.
+Somebody who stands between them must have carried it. This lesson is about the ways processes talk to each other. They all come down to two ideas.
+
+:::why{#why-ipc}
+- **The problem:** two processes must work together. One produces something, the other needs it.
+- **The obvious way:** put the data into a variable, and let the other process read it.
+- **Where it hurts:** each process has its own address space. After `fork()`, a write in the child stays in the child. The wall that protects them also separates them.
+- **The idea:** ask the kernel for an opening in the wall. Either a piece of memory **both** can see, or a **channel** through which the kernel carries messages.
+:::
+
+:::viz{#story-ipc-viz spec="os-story-ipc" mode="animate"}
+:::
+
+:::terms{#terms-ipc}
+- **IPC:** inter-process communication, every way in which processes exchange data or tell each other that something happened.
+- **Channel or link:** the connection data travels through.
+- **Buffer:** a place where data waits until the receiver takes it.
+- **To block:** to stop and wait until the operation can be done.
+- **Byte stream:** data as one long row of bytes, with no marks showing where one message ended.
+- **EOF:** end of file, the sign that nothing more will ever come.
+:::
+
+:::world{#world-ipc}
+- **`ls | wc -l`:** the bar is a pipe. `ls` writes file names into it, and `wc` counts them.
+- **Ctrl+C in a terminal:** sends a signal, SIGINT, to the running program.
+- **Browser and website:** they talk through a socket, though they are on different machines.
+- **Screen and graphics programs:** often use shared memory, because a full picture is too big to copy again and again.
+:::
+
+## Two chefs, two kitchens
+
+Two chefs work in separate kitchens and must serve one dinner. How can the first one say "the sauce is ready"?
+
+1. **A whiteboard in the wall between them.** Both can read and write on it, and nothing has to be carried. But if both write at once, the text becomes a mess. They need rules. (**Shared memory**)
+2. **Paper notes carried by a waiter.** One writes a note, the waiter puts it on a spike, the other takes it off. Each note is carried twice, so it is slower. But no two hands ever touch the same note. (**Message passing**)
+
+Keep these two in mind. Pipes, message queues and sockets are all waiters of different kinds. Signals are a doorbell: they say *that* something happened, not what.
+
+Each mechanism below comes with a small complete C program, and its output was checked by really running it.
 
 ## Where this fits
 
-This lesson assumes only what earlier lessons of this chapter built: what a process is and that `fork()` gives two processes with separate address spaces. It feeds the synchronisation chapter directly — shared memory is useless without locks and semaphores — and the networking course, which extends sockets from this machine to others. The scheduling lessons explain when a blocked sender or receiver gets the CPU again.
-
-:::table{#radar title="GATE radar: inter-process communication" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 2 of the os/processes bank (1999, 2005 IT) |
-| Marks | 2 one-mark questions |
-| Pattern 1 | OS abstractions matched to hardware: a signal is the abstraction of an interrupt (1999) |
-| Pattern 2 | A user-installed signal handler executes in user mode, not kernel mode (2005 IT) |
-| What examiners test | Signal = software interrupt; handler runs in user mode; the rest of IPC (pipes, queues, shared memory) is tested through concepts and our practice set, since GATE's os/processes bank has only these two IPC questions |
-| Beyond the PYQs | The full university syllabus: shared vs message passing, link properties, pipes, FIFOs, message queues, signals, sockets — all covered below |
-:::
+- **You can already:** make two processes with `fork()`, and say why they do not see each other's memory.
+- **What is still missing:** a way for them to cooperate.
+- **What comes next:** the synchronisation chapter, because shared memory is of little use without locks. The networks course takes sockets from one machine to many.
 
 ## Why processes need to communicate
 
 :::intuition{#ipc-why title="Two rooms, one kitchen" depth="standard"}
-A single process is a person cooking alone: everything it needs is in its own kitchen. Real systems are kitchens with several cooks. A compiler is a pipeline — the preprocessor's output is the parser's input. A web server forks a child per request and must collect the child's result. A music player reads the file while the decoder consumes it. In each case the work is split between processes on purpose: to use several cores, to isolate a crash, to reuse a running program. Splitting only pays off if the parts can talk — so the OS provides the channels, and this lesson is the map of them.
+Why split a job between processes at all, if they then have trouble talking? Because the split pays:
+
+- **To reuse programs.** In `ls | wc -l`, neither program knows about the other.
+- **To keep a crash small.** If one browser tab crashes, the others stay.
+- **To use several cores.** Two processes can run at the same instant.
+
+But the parts are useful together only if results can pass from one to the next. The OS provides the channels, and this lesson is the map of them.
 :::
 
 :::definition{#ipc-def term="Cooperating process and IPC" depth="standard"}
-A **cooperating process** is one that can affect or be affected by another process — typically because they share data or must synchronise. **Inter-process communication (IPC)** is the set of mechanisms an OS provides for cooperating processes to exchange data and events. Every IPC mechanism is described by the same four questions: *Who* do you name (another process, or a mailbox)? *Which direction* does data flow? *Do the operations block?* *How much can be in transit* (the buffer capacity)?
+- A **cooperating process** can affect or be affected by another process, usually because they share data or must wait for each other.
+- **Inter-process communication (IPC)** is the set of mechanisms the OS provides for this.
+
+Ask the same four questions about every mechanism:
+
+1. *Who* do you name: a process, or a mailbox?
+2. *Which direction* does the data flow?
+3. *Do the operations block?*
+4. *How much* can be on its way at once (the capacity)?
 :::
 
-**Why it matters in GATE:** GATE's os/processes bank tests IPC through the signal questions (1999, 2005 IT) embedded at the end of this lesson; the conceptual vocabulary — software interrupt, user-mode handler, blocking vs non-blocking — is what the options in such questions turn on. *Common mistake:* thinking a signal can carry data. It cannot: a signal is just a number (which signal) delivered to a process.
+**Why it matters in GATE:** IPC is tested through the signal questions (1999, 2005 IT) at the end of this lesson. Their options turn on the words *software interrupt*, *user-mode handler*, *blocking* and *non-blocking*.
+
+*Common mistake:* thinking a signal can carry data. A plain signal is only a number that says which signal it is.
 
 ::::example{#ex-why-ipc level="easy" title="Why split a job into processes at all?" depth="quick"}
 A program must read a 1 GB file, compress it, and write the result. Name three reasons to do the stages in separate processes rather than one.
@@ -80,14 +124,20 @@ Cooperating processes share data or synchronise, so the OS must give them channe
 ## The two fundamental models
 
 :::intuition{#models-intuition title="The whiteboard and the order spike" depth="standard"}
-Two mechanisms cover everything. **Shared memory**: the OS maps the same physical pages into two address spaces, and the processes read and write them directly — like two cooks using one whiteboard. It is the fastest channel there is, because data is never copied; the price is that the processes must synchronise access themselves. **Message passing**: processes call `send`/`receive` primitives, and the kernel copies each message from the sender into a channel and out to the receiver — like leaving orders on a spike. It is slower (at least two copies per message) but inherently safe: the kernel serialises access to the channel, so no races.
+Compare what each one costs:
+
+- **Shared memory (the whiteboard).** The OS maps the same physical pages into two address spaces. Both processes read and write them directly. Nothing is copied, so it is the fastest way. The price: *you* must stop two writers from colliding.
+- **Message passing (the waiter).** The sender calls `send`, the receiver calls `receive`. The kernel copies the message in and copies it out. Two copies make it slower, but the kernel keeps order for you.
 :::
 
 :::viz{#models-viz spec="os-inter-process-communication-model" mode="animate" depth="standard"}
 :::
 
 :::definition{#models-def term="Shared-memory vs message-passing IPC" depth="standard"}
-In the **shared-memory model**, the OS establishes a region of shared memory (for example with `shm_open` + `mmap(MAP_SHARED)` on POSIX) and the processes communicate by ordinary loads and stores to it; synchronisation is entirely the processes' own job. In the **message-passing model**, processes use `send(message)` and `receive(message)` primitives; the kernel owns the channel, copies data, and handles synchronisation and buffering. Books agree on the models; they differ in emphasis — Silberschatz treats pipes and sockets as message passing, Tanenbaum stresses that message passing needs no shared hardware at all (it works across machines), while shared memory does not.
+- **Shared-memory model:** the OS sets up a region that both can see (on POSIX, for example, `shm_open` and `mmap(MAP_SHARED)`). After that, communication is ordinary reading and writing. Synchronisation is the processes' own job.
+- **Message-passing model:** processes use `send(message)` and `receive(message)`. The kernel owns the channel, copies the data, and takes care of waiting and buffering.
+
+One more difference: message passing also works **between machines**, because it needs no common memory.
 :::
 
 :::table{#models-table title="The two models side by side" depth="standard"}
@@ -145,7 +195,13 @@ Shared memory = same pages in two address spaces, plain loads/stores, needs own 
 ## Shared memory in practice: shm_open, mmap, fork
 
 :::intuition{#shared-analogy title="Two desks bolted to the same wall panel" depth="standard"}
-`shm_open` creates a named object backed by a file (or RAM); `ftruncate` gives it a size; `mmap(MAP_SHARED)` bolts a window onto that object in a process's address space. After `fork()`, both parent and child have the window — the same physical page, not a copy. A store through one window is instantly visible through the other.
+Building the whiteboard takes three steps, and each has one call:
+
+1. **Order a board** and give it a name: `shm_open`.
+2. **Say how big it is:** `ftruncate`.
+3. **Put it into your own wall:** `mmap(MAP_SHARED)`.
+
+After `fork()`, parent and child both have this window onto the *same* physical page, not a copy. What one writes, the other sees.
 :::
 
 :::viz{#shared-viz spec="os-inter-process-communication-shared" mode="animate" depth="standard"}
@@ -197,7 +253,12 @@ shared value: 42
 ```
 
 :::definition{#shared-def term="POSIX shared memory flow" depth="standard"}
-The POSIX shared-memory flow is: `shm_open(name, O_CREAT|O_RDWR, mode)` → a file descriptor for a shared object; `ftruncate(fd, size)` → its size; `mmap(NULL, size, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0)` → map it into the address space; `shm_unlink(name)` → remove the name (the mapping survives). `MAP_SHARED` is the crucial flag: with `MAP_PRIVATE` the pages would be copy-on-write — exactly what a plain `fork()` gives, and precisely what shared memory must avoid. After `fork()`, both processes' page tables point at the same physical frames for the mapped region.
+1. `shm_open(name, O_CREAT|O_RDWR, mode)` gives a file descriptor for a shared object.
+2. `ftruncate(fd, size)` sets its size.
+3. `mmap(NULL, size, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0)` maps it into the address space.
+4. `shm_unlink(name)` removes the name. Existing mappings go on working.
+
+`MAP_SHARED` is the important flag. With `MAP_PRIVATE` the pages would be copy-on-write, as after a plain `fork()`, and nothing would be shared. With `MAP_SHARED`, both page tables point to the same physical frames.
 :::
 
 **Why it matters in GATE:** conceptual questions ask which flag makes memory shared (`MAP_SHARED`, not `MAP_PRIVATE`) and why shared memory still needs semaphores — because the loads and stores themselves are not atomic across processes. *Common mistake:* believing `fork()` shares memory. It does not: the child gets *copies* (copy-on-write); only an explicit `mmap(MAP_SHARED)` region is shared.
@@ -245,7 +306,9 @@ After `fork()`, a normal variable is private to each process (copy-on-write page
 ## Message passing: primitives and the four link properties
 
 :::intuition{#mp-intuition title="The order spike by the pass" depth="standard"}
-Instead of a shared whiteboard, the kitchen uses a spike: `send` writes a complete note and pins it; `receive` takes a note off. The spike lives in the kitchen (the kernel), so the sender and receiver never touch the same object — the kernel serialises everything. Message passing is this spike, formalised into primitives with precise blocking and buffering rules.
+Now the waiter. `send` writes a complete note and puts it on the spike. `receive` takes a note off. The spike belongs to the kernel, so sender and receiver never touch the same object.
+
+But a careful chef asks more: Whose spike is it? Must I stand there until my note is taken? How many notes fit on it? Those three questions are the three properties of a link that follow: **naming**, **blocking** and **capacity**.
 :::
 
 :::definition{#message-def term="Message passing and its primitives" depth="standard"}
@@ -267,7 +330,11 @@ In **direct communication** the link is between exactly two processes, and each 
 :::
 
 :::definition{#indirect-def term="Indirect communication and mailboxes" depth="standard"}
-In **indirect communication** processes communicate through a **mailbox** (port): `send(M, message)` puts the message in M, `receive(M, message)` takes one out. A link exists between two processes only if they share a mailbox. A mailbox may be owned by a process or by the OS. Crucially, **one message is delivered to exactly one receiver** — it is removed from the mailbox, never copied to all receivers.
+In **indirect communication** processes use a **mailbox** (port): `send(M, message)` puts the message into M, `receive(M, message)` takes one out.
+
+- Two processes have a link only if they share a mailbox.
+- A mailbox may belong to a process or to the OS.
+- **One message goes to exactly one receiver.** It is removed from the mailbox, never copied to all.
 :::
 
 **Why it matters in GATE:** MSQs ask which statements about links are true; the testable facts are "direct link = exactly two processes", "indirect = via mailbox", "a message in a mailbox goes to one receiver". *Common mistake:* thinking a broadcast mailbox copies every message to all receivers. Standard mailboxes do not (broadcast is a special extra).
@@ -310,7 +377,12 @@ Process A wants to send to B. Write the primitive calls under (a) symmetric dire
 :::
 
 :::definition{#sync-def term="Synchronous (blocking) and asynchronous (non-blocking)" depth="standard"}
-A **synchronous** `send` blocks until the message is handed over (received, or at least buffered by the kernel in a zero-capacity rendezvous); a **synchronous** `receive` blocks until a message is available. An **asynchronous** operation returns immediately: `send` returns once the message is queued (or fails with `EAGAIN` if the buffer is full and `O_NONBLOCK` is set), `receive` returns immediately with a message or with `EAGAIN` if none is waiting. With **zero capacity**, synchronous send and receive form a **rendezvous**: neither proceeds until the other arrives, and no message is ever stored.
+- **Synchronous (blocking) `send`:** waits until the message has been handed over: received, or taken into the buffer.
+- **Synchronous (blocking) `receive`:** waits until a message is there.
+- **Asynchronous (non-blocking) `send`:** returns at once. If the buffer is full, it fails with `EAGAIN`.
+- **Asynchronous (non-blocking) `receive`:** returns at once, with a message, or with `EAGAIN` if there is none.
+
+With **zero capacity**, a blocking send and a blocking receive form a **rendezvous**: neither goes on until the other arrives. It is like handing over a parcel in person.
 :::
 
 **Why it matters in GATE:** "blocking" vs "non-blocking" is the standard vocabulary; a zero-capacity synchronous link is called a rendezvous. *Common mistake:* saying a blocking send "stores the message and returns". On a zero-capacity link it stores nothing — it waits for the receiver.
@@ -345,7 +417,13 @@ ready/away → blocked/away → handoff/arrived → running/running. The sender 
 :::
 
 :::definition{#buffering-def term="Link capacity (buffering)" depth="standard"}
-The **capacity** of a link is the number of messages it can hold in transit. **Zero capacity**: no buffering; a synchronous send blocks until the receiver takes the message (rendezvous). **Bounded capacity n**: up to n messages wait; a `send` blocks when n are queued (or fails `EAGAIN` if non-blocking), a `receive` blocks when the queue is empty (or fails `EAGAIN`). **Unbounded capacity**: the sender never blocks (in practice limited by memory). Pipes use a bounded byte buffer (64 KB by default on Linux); POSIX message queues use `mq_maxmsg` messages.
+The **capacity** of a link is the number of messages that can be waiting in it.
+
+- **Zero:** nothing can wait. A blocking send waits until the receiver takes the message (rendezvous).
+- **Bounded, n:** up to n messages wait. A `send` blocks when n are queued, a `receive` blocks when none is. The non-blocking versions fail with `EAGAIN` instead.
+- **Unbounded:** the sender never blocks. In practice memory is the limit.
+
+Pipes have a bounded buffer in bytes (64 KB by default on Linux). POSIX message queues hold `mq_maxmsg` messages.
 :::
 
 **Why it matters in GATE:** "a blocking send on a full bounded buffer sleeps until a receive frees a slot; one receive releases exactly one blocked sender" is the exact semantics the buffering questions assume. *Common mistake:* thinking a non-blocking send on a full buffer waits anyway — it does not; it fails immediately with `EAGAIN`.
@@ -393,11 +471,20 @@ Message passing = `send`/`receive` over a link fixed by four properties: direct/
 ## Pipes: the classic channel
 
 :::intuition{#pipe-analogy title="A speaking tube between two rooms" depth="standard"}
-A **pipe** is a one-way speaking tube: one end for talking, one for listening. Bytes go in one end, in order, and come out the other. The tube has a limited length — if nobody listens, the speaker eventually blocks. And when the last person holding the talk end leaves, the listener hears silence: end of stream. That is a Unix pipe, exactly.
+The oldest and simplest channel in Unix is a tube. One end takes bytes in, the other lets them out.
+
+- Bytes come out **in the order** they went in.
+- The tube has a limited length. If nobody takes anything out, the sender must stop and wait.
+- When the last sender has gone away, the receiver is told: *nothing more will come*. That is end of file.
 :::
 
 :::definition{#pipe-def term="Anonymous pipe" depth="standard"}
-`pipe(fd)` creates an **anonymous pipe** and returns two file descriptors: `fd[0]` (read end) and `fd[1]` (write end). The pipe is a **half-duplex, bounded byte buffer in kernel memory** (64 KB by default on Linux) with **zero message boundaries** — it is a byte stream. It is inherited across `fork()`, which is how parent and child get connected: they already share the descriptors. Writes of up to `PIPE_BUF` (4096 bytes on Linux) are **atomic** — they are never interleaved with other writers' data. A `read` returns `min(requested, available)` bytes; it returns **0 (EOF)** only when *every* write end is closed.
+`pipe(fd)` creates an **anonymous pipe** and returns two file descriptors: `fd[0]` to read, `fd[1]` to write.
+
+- It is a **half-duplex, bounded byte buffer in kernel memory** (64 KB by default on Linux). It is a byte stream with **no message boundaries**.
+- It is inherited across `fork()`. That is how parent and child get connected.
+- Writes of up to `PIPE_BUF` bytes (4096 on Linux) are **atomic**: never mixed with another writer's data.
+- A `read` returns min(requested, available) bytes. It returns **0 (EOF)** only when the pipe is empty and *every* write end is closed.
 :::
 
 :::viz{#pipe-viz spec="os-inter-process-communication-pipe" mode="animate" depth="standard"}
@@ -453,7 +540,11 @@ child status: 0
 :::
 
 :::definition{#eof-def term="EOF on a pipe" depth="standard"}
-A pipe's write end is an **open file description** with a reference count: one per file-descriptor entry pointing at it (in any process). `read` returns 0 — **EOF** — if and only if the buffer is empty **and** the reference count of the write end is zero. That is why each process closes the end it does not use: a parent that keeps its copy of `fd[1]` open will never see EOF, and its `read` will block forever.
+How does the kernel know that nobody will ever write again? It **counts**. The write end has a counter: one for each file descriptor, in any process, that points to it.
+
+- `read` returns 0 (**EOF**) if and only if the buffer is empty **and** the count of the write end is zero.
+- After `fork()` the count is 2, because parent *and* child have a copy.
+- So each process must close the end it does not use. A reader that keeps its own copy of `fd[1]` open never sees EOF, and its `read` blocks forever.
 :::
 
 :::trap{#trap-eof title="The classic deadlock: forgetting to close the write end" depth="standard"}
@@ -498,7 +589,13 @@ EOF: the parent's read returns the 5 bytes, and a further read would return 0.
 :::
 
 :::definition{#pipe-stream term="Stream semantics and short reads" depth="standard"}
-A pipe preserves **byte order only**. If a writer writes "ab" (2 bytes) and then "cde" (3 bytes), a reader asking for 4 bytes gets "abcd" — crossing the write boundary — and the next read of 4 gets just "e" (1 byte). So every reader must either know its own framing (fixed-size records, length prefixes, delimiter) or read in a loop until it has enough bytes. A read never returns more than is available: short reads are normal, not errors.
+A pipe preserves **byte order only**. Watch what happens to two writes:
+
+1. The writer writes "ab" (2 bytes), then "cde" (3 bytes).
+2. A reader asks for 4 bytes and gets "abcd". It has crossed the border between the two writes.
+3. The next read of 4 gets just "e" (1 byte).
+
+So the reader must know where a message ends (fixed size, a length in front, or an end mark), or read in a loop until it has enough. Short reads are normal, not errors.
 :::
 
 ::::example{#ex-stream-1 level="medium" title="Two writes, two reads" depth="standard"}
@@ -540,7 +637,10 @@ $3! = 6$ distinct orders.
 ### dup2 and the shell pipeline
 
 :::intuition{#dup2-analogy title="Re-plugging a cable" depth="standard"}
-`dup2(oldfd, newfd)` makes `newfd` refer to the same open file as `oldfd` — like unplugging a cable from one socket and plugging it into another. The shell uses this to build `cmd1 | cmd2`: in the child for cmd1, `dup2(pipe_write, 1)` makes **stdout** point into the pipe, so the command's ordinary `printf` goes to the pipe instead of the terminal.
+How can `ls` write into a pipe, when its author never thought of pipes? `ls` always writes to descriptor 1, its standard output. So change where descriptor 1 leads, like moving a cable from one socket to another.
+
+- `dup2(oldfd, newfd)` makes `newfd` refer to the same open file as `oldfd`.
+- For `cmd1 | cmd2` the shell calls `dup2(pipe_write, 1)` in the child for `cmd1`. Now its ordinary `printf` goes into the pipe instead of the terminal.
 :::
 
 :::viz{#dup2-viz spec="os-inter-process-communication-dup2" mode="animate" depth="standard"}
@@ -612,11 +712,17 @@ The while loop stops on n = 0.
 ### Named pipes (FIFOs)
 
 :::intuition{#fifo-analogy title="A letterbox in the hallway" depth="standard"}
-An anonymous pipe exists only inside a family (parent–child). A **named pipe** is a letterbox mounted in the hallway — the file system: `mkfifo` creates a path, and *any* two processes can open it. Opening for write blocks until someone opens for read; the bytes then flow with the same rules as an anonymous pipe.
+An anonymous pipe has no name, so only relatives can get it: a child inherits it from its parent. What about two programs started separately? They need a meeting place with an address.
+
+A **named pipe** is like a letterbox in the hallway. `mkfifo` creates it as a path in the file system, and *any* two processes with permission can open that path.
 :::
 
 :::definition{#fifo-def term="Named pipe (FIFO)" depth="standard"}
-`mkfifo(path, mode)` creates a **FIFO** — a special file-system entry. Processes open it with `open(path, O_RDONLY)` or `O_WRONLY`; the open for write blocks until a reader opens (and vice versa), which synchronises strangers. Data flows as a byte stream with the same semantics as an anonymous pipe, and EOF arrives when the last writer closes. The FIFO persists in the file system until `unlink` — unlike `pipe()`, which has no name and vanishes with its descriptors.
+`mkfifo(path, mode)` creates a **FIFO**, a special file-system entry.
+
+- Processes open it with `open(path, O_RDONLY)` or `O_WRONLY`. The open for writing blocks until a reader opens it, and the other way round.
+- The data is a byte stream, as in an anonymous pipe. EOF comes when the last writer closes.
+- The name stays in the file system until `unlink`. An anonymous pipe has no name and disappears with its descriptors.
 :::
 
 :::viz{#fifo-viz spec="os-inter-process-communication-fifo" mode="animate" depth="standard"}
@@ -690,11 +796,17 @@ A **FIFO** at a known path. Y's open-for-write blocks until X opens for read (an
 ## Message queues: messages with boundaries and priorities
 
 :::intuition{#mq-analogy title="A numbered-ticket dispenser" depth="standard"}
-A pipe is a conveyor belt — bytes, no boxes. A **message queue** is a dispenser of sealed envelopes: each `send` posts one whole envelope with a number on it, and `receive` takes the envelope with the highest number first. The envelopes never merge or split. POSIX gives exactly this with `mq_open`/`mq_send`/`mq_receive`.
+In a pipe the borders between messages get lost, and everything waits its turn. Sometimes you want the opposite: whole letters, and the urgent ones first.
+
+A **message queue** is a tray of sealed envelopes. Each `send` adds one whole envelope with a priority written on it. `receive` takes the one with the highest priority. Envelopes never merge or split.
 :::
 
 :::definition{#mq-def term="POSIX message queue" depth="standard"}
-`mq_open(name, O_CREAT|O_RDWR, mode, &attr)` creates a queue whose attributes fix `mq_maxmsg` (bounded capacity, in messages) and `mq_msgsize` (max bytes per message). `mq_send(mq, data, len, priority)` posts a whole message with a **priority** (a non-negative integer); `mq_receive(mq, buf, size, &prio)` removes and returns the **oldest message among those with the numerically highest priority** — FIFO within one priority level. Sends block when `mq_maxmsg` messages are queued (or fail `EAGAIN` with `O_NONBLOCK`); receives block when empty. Unlike a pipe, **each message arrives whole** — boundaries are preserved.
+- `mq_open(name, O_CREAT|O_RDWR, mode, &attr)` creates a queue. `mq_maxmsg` fixes how many messages fit, `mq_msgsize` how many bytes one may have.
+- `mq_send(mq, data, len, priority)` adds a whole message with a **priority**, a non-negative integer.
+- `mq_receive(mq, buf, size, &prio)` removes the **oldest message among those with the highest priority**: first come, first served within one priority.
+- A send blocks when the queue is full, a receive when it is empty. With `O_NONBLOCK` they fail with `EAGAIN`.
+- **Each message arrives whole**, unlike in a pipe.
 :::
 
 :::viz{#mq-viz spec="os-inter-process-communication-mq" mode="animate" depth="standard"}
@@ -785,11 +897,19 @@ POSIX message queues hold whole messages (mq_msgsize each) up to mq_maxmsg; mq_r
 ## Signals: asynchronous notification
 
 :::intuition{#signal-analogy title="A doorbell, not a letter" depth="standard"}
-A pipe carries letters (data). A **signal** is a doorbell: it tells you *that something happened*, carries no payload, and interrupts whatever you were doing. Ctrl-C rings SIGINT; a segmentation fault rings SIGSEGV; `kill` lets one process ring another's bell. The OS delivers the bell; what happens next is up to the process's handler.
+Sometimes there is nothing to send. You only want to say "stop" or "something happened", and the other process is not even listening right now.
+
+That is a doorbell, not a letter. A **signal** interrupts whatever the process is doing. Ctrl-C rings SIGINT, a forbidden memory access rings SIGSEGV, and `kill` lets one process ring another's bell. The kernel delivers it. What the process does about it is up to its handler.
 :::
 
 :::definition{#signal-def term="Signal" depth="standard"}
-A **signal** is a **software interrupt**: a small notification (just a number, 1–64) delivered by the kernel to a process, asynchronously, in response to an event — a keypress (SIGINT), a hardware fault (SIGSEGV), a timer (SIGALRM), or another process (`kill(pid, sig)`). Each signal has a **default action** (terminate, ignore, stop, core dump) or a process-installed **handler** set with `sigaction`. When a signal arrives, the kernel interrupts the process, builds a frame on its **user stack**, and runs the handler **in user mode**; when the handler returns, the interrupted context resumes. SIGKILL and SIGSTOP cannot be caught, blocked or ignored. Signals carry **no data** — they are a coordination mechanism, not a data channel.
+A **signal** is a **software interrupt**: a small number that the kernel delivers to a process, at any moment, because of an event. The event may be a key press (SIGINT), a hardware fault (SIGSEGV), a timer (SIGALRM), or another process (`kill(pid, sig)`).
+
+- Each signal has a **default action**: terminate, ignore, stop, or core dump.
+- A process can install its own **handler** with `sigaction`.
+- When the signal arrives, the kernel interrupts the process, prepares its **user stack**, and the handler runs **in user mode**. Afterwards the process goes on where it was.
+- SIGKILL and SIGSTOP cannot be caught, blocked or ignored.
+- A plain signal carries **no data**. It coordinates; it is not a data channel.
 :::
 
 :::table{#signal-table title="Common signals" depth="standard"}
@@ -842,7 +962,12 @@ handler: user code
 main: resumed
 ```
 
-**Why it matters in GATE:** the two embedded PYQs test exactly this corner — a signal is the abstraction of an **interrupt** (1999), and a user-installed handler executes in **user mode** (2005 IT). *Common mistake:* answering "kernel mode" for the handler — the kernel only *delivers*; the handler is user code. Another classic slip: treating signals as a data channel — they carry a number only.
+**Why it matters in GATE:** both past questions test this corner:
+
+- a signal is the abstraction of an **interrupt** (1999);
+- a handler installed by the user runs in **user mode** (2005 IT).
+
+*Common mistake:* answering "kernel mode" for the handler. The kernel only *delivers* the signal; the handler is your code.
 
 ::::example{#ex-signal-1 level="easy" title="In which mode does the handler run?" depth="standard"}
 A process installs a SIGUSR1 handler with `sigaction` and then calls `raise(SIGUSR1)`. In which mode does the handler execute, and what happens after it returns?
@@ -887,11 +1012,18 @@ A signal is a software interrupt: a number delivered asynchronously by the kerne
 ## Sockets: IPC across machines
 
 :::intuition{#socket-analogy title="A phone call instead of a speaking tube" depth="standard"}
-Pipes, FIFOs, queues and shared memory all live on one machine. A **socket** is the OS's phone call: two endpoints (possibly on different hosts) connected by a channel the kernel routes through the network stack. Locally, `socketpair()` gives two connected sockets and behaves much like a full-duplex pipe.
+Everything so far needs both processes on one machine. For a process on another machine you need a telephone: two ends, and a network in between that you do not have to know about.
+
+A **socket** is one end of such a call. The kernel sends the data through the network. It also works on one machine: `socketpair()` gives two connected sockets, much like a pipe that works in both directions.
 :::
 
 :::definition{#socket-def term="Sockets and stream vs datagram" depth="standard"}
-A **socket** is an endpoint of a communication channel created with `socket(domain, type, protocol)`; `socketpair(AF_UNIX, type, 0, sv)` creates a connected pair locally. With **`SOCK_STREAM`** (TCP) the socket is a **byte stream** — identical semantics to a pipe: order preserved, no message boundaries, reads may be short. With **`SOCK_DGRAM`** (UDP) each `send` is one **datagram** that arrives whole or not at all — message boundaries preserved, but delivery is not guaranteed. Sockets are the only IPC mechanism here that crosses machine boundaries; the networking course builds on them.
+A **socket** is an endpoint of a communication channel, created with `socket(domain, type, protocol)`. `socketpair(AF_UNIX, type, 0, sv)` creates a connected pair on one machine.
+
+- **`SOCK_STREAM`** (TCP on the internet) is a **byte stream** like a pipe: order kept, no message boundaries, short reads possible.
+- **`SOCK_DGRAM`** (UDP on the internet) sends **datagrams**: each arrives whole or not at all. Over a network, arrival is not guaranteed.
+
+Sockets are the only mechanism in this lesson that crosses from one machine to another.
 :::
 
 :::viz{#socket-viz spec="os-inter-process-communication-socket" mode="animate" depth="standard"}
@@ -964,7 +1096,14 @@ Sockets are endpoints for IPC, local (socketpair) or networked (TCP/UDP). SOCK_S
 ## Choosing a mechanism
 
 :::intuition{#choose-analogy title="Picking the right courier" depth="standard"}
-A postcard (signal: tiny, no reply), a letter in a letterbox (pipe: one-way stream, anyone at the address), a sealed parcel with tracking (message queue: whole, prioritised), a shared whiteboard (shared memory: fast, you manage it), a phone call (socket: two-way, possibly long-distance). The OS gives you all of them; the skill is picking.
+You now have six ways. To choose, say in one sentence what you need:
+
+- "Tell it that something happened" → **signal**, the doorbell.
+- "Send a flow of bytes to a relative" → **pipe**, the tube.
+- "The same, but to a stranger on this machine" → **FIFO**, the letterbox.
+- "Send whole messages, urgent ones first" → **message queue**, the envelopes.
+- "Share a lot of data, fast" → **shared memory**, the whiteboard, plus locks.
+- "Talk to another machine" → **socket**, the telephone.
 :::
 
 :::table{#choose-table title="Which mechanism for which job" depth="standard"}
@@ -1043,6 +1182,17 @@ Pick by the four questions: who (direct/mailbox/remote), direction, blocking, ca
 - Treating non-blocking operations as "wait anyway" — they return EAGAIN immediately.
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: inter-process communication" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 2 of the os/processes bank (1999, 2005 IT) |
+| Marks | 2 one-mark questions |
+| Pattern 1 | OS abstractions matched to hardware: a signal is the abstraction of an interrupt (1999) |
+| Pattern 2 | A user-installed signal handler executes in user mode, not kernel mode (2005 IT) |
+| What examiners test | Signal = software interrupt; handler runs in user mode; the rest of IPC (pipes, queues, shared memory) is tested through concepts and our practice set, since GATE's os/processes bank has only these two IPC questions |
+| Beyond the PYQs | The full university syllabus: shared vs message passing, link properties, pipes, FIFOs, message queues, signals, sockets — all covered below |
+:::
 
 Each question below says what it tests and which section to revise, and has its own animated walkthrough — watch it before you try the question.
 

@@ -1,0 +1,436 @@
+{
+ "version": 1,
+ "title": "A brake that must answer in time",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A small computer in a car. Every 5 ms it must read the wheel sensors and set the brakes. It also has other work, such as the display.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "car",
+   "icon": "car",
+   "label": "Car",
+   "cx": 90,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 60,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cpu",
+   "icon": "cpu",
+   "label": "Computer",
+   "cx": 320,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "br",
+   "icon": "clock",
+   "label": "Every 5 ms",
+   "cx": 550,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 280,
+    "cy": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "line",
+   "label": "",
+   "size": 13,
+   "x": 40,
+   "y": 160,
+   "w": 560,
+   "h": 46,
+   "narrow": {
+    "x": 15,
+    "y": 150,
+    "w": 310
+   }
+  },
+  {
+   "type": "box",
+   "id": "j1",
+   "label": "brake",
+   "size": 14,
+   "hidden": true,
+   "x": 40,
+   "y": 160,
+   "w": 112,
+   "h": 46,
+   "narrow": {
+    "x": 15,
+    "y": 150,
+    "w": 62
+   }
+  },
+  {
+   "type": "box",
+   "id": "dsp",
+   "label": "display: 6 ms",
+   "size": 14,
+   "hidden": true,
+   "x": 152,
+   "y": 160,
+   "w": 336,
+   "h": 46,
+   "narrow": {
+    "x": 77,
+    "y": 150,
+    "w": 186
+   }
+  },
+  {
+   "type": "box",
+   "id": "j2",
+   "label": "brake",
+   "size": 14,
+   "hidden": true,
+   "x": 488,
+   "y": 160,
+   "w": 112,
+   "h": 46,
+   "narrow": {
+    "x": 263,
+    "y": 150,
+    "w": 62
+   }
+  },
+  {
+   "type": "box",
+   "id": "d1",
+   "label": "display",
+   "size": 14,
+   "hidden": true,
+   "x": 152,
+   "y": 160,
+   "w": 168,
+   "h": 46,
+   "narrow": {
+    "x": 77,
+    "y": 150,
+    "w": 93
+   }
+  },
+  {
+   "type": "box",
+   "id": "j3",
+   "label": "brake",
+   "size": 14,
+   "hidden": true,
+   "x": 320,
+   "y": 160,
+   "w": 112,
+   "h": 46,
+   "narrow": {
+    "x": 170,
+    "y": 150,
+    "w": 62
+   }
+  },
+  {
+   "type": "box",
+   "id": "d2",
+   "label": "display",
+   "size": 14,
+   "hidden": true,
+   "x": 432,
+   "y": 160,
+   "w": 168,
+   "h": 46,
+   "narrow": {
+    "x": 232,
+    "y": 150,
+    "w": 93
+   }
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "text": "0",
+   "size": 13,
+   "x": 40,
+   "y": 228,
+   "anchor": "start",
+   "narrow": {
+    "x": 15,
+    "y": 218
+   }
+  },
+  {
+   "type": "text",
+   "id": "t5",
+   "text": "5 ms",
+   "size": 13,
+   "x": 320,
+   "y": 228,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 218
+   }
+  },
+  {
+   "type": "text",
+   "id": "t10",
+   "text": "10 ms",
+   "size": 13,
+   "x": 600,
+   "y": 228,
+   "anchor": "end",
+   "narrow": {
+    "x": 325,
+    "y": 218
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 380
+   }
+  },
+  {
+   "type": "text",
+   "id": "r",
+   "text": "",
+   "size": 14,
+   "x": 320,
+   "y": 255,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 280
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At time 0 the first brake job runs. It needs 2 ms and must be done before 5 ms. That is easy.",
+   "patches": [
+    {
+     "id": "car",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "j1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "text": "deadline 5 ms: met"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "In time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the display is drawn. It takes 6 ms and nobody may interrupt it. It runs from 2 to 8.",
+   "patches": [
+    {
+     "id": "car",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "dsp",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A long job that cannot be stopped"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 5 ms the next brake job should start. It has to wait until 8, and is done only at 10. In another moment it would be too late, and with one more small delay the wheels lock.",
+   "patches": [
+    {
+     "id": "br",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "j2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "text": "starts 3 ms late"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Fast on average does not help"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now give the brake job the higher priority, and allow it to interrupt. The display starts at 2 as before.",
+   "patches": [
+    {
+     "id": "dsp",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "j2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "br",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A clear rule for who goes first"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At 5 ms the brake job takes the CPU at once and is done at 7. The display continues afterwards. It is finished 2 ms later than before, and nobody notices.",
+   "patches": [
+    {
+     "id": "j3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "car",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "text": "done at 7, deadline 10: met"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The important job is always in time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The brake needs 2 of every 5 ms, so 40 % of the CPU. From such numbers we can prove, before the car is ever sold, that no deadline will be missed.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "text": "2 / 5 = 0.4"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Not hoping, but proving"
+     }
+    }
+   ]
+  }
+ ]
+}

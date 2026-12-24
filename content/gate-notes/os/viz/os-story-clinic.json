@@ -1,0 +1,390 @@
+{
+ "version": 1,
+ "title": "A clinic with one doctor",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "One doctor, a waiting room and an X-ray room. The doctor is the CPU, the patients are processes.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "wait",
+   "label": "",
+   "size": 13,
+   "x": 30,
+   "y": 60,
+   "w": 210,
+   "h": 110,
+   "narrow": {
+    "x": 15,
+    "y": 40,
+    "w": 310,
+    "h": 95
+   }
+  },
+  {
+   "type": "text",
+   "id": "lw",
+   "text": "Waiting room (ready)",
+   "size": 14,
+   "x": 135,
+   "y": 48,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 28
+   }
+  },
+  {
+   "type": "box",
+   "id": "doc",
+   "label": "",
+   "size": 13,
+   "x": 400,
+   "y": 60,
+   "w": 210,
+   "h": 110,
+   "narrow": {
+    "x": 15,
+    "y": 180,
+    "w": 310,
+    "h": 85
+   }
+  },
+  {
+   "type": "text",
+   "id": "ld",
+   "text": "Doctor (running)",
+   "size": 14,
+   "x": 505,
+   "y": 48,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 168
+   }
+  },
+  {
+   "type": "box",
+   "id": "xr",
+   "label": "",
+   "size": 13,
+   "x": 215,
+   "y": 215,
+   "w": 210,
+   "h": 100,
+   "narrow": {
+    "x": 15,
+    "y": 310,
+    "w": 310,
+    "h": 85
+   }
+  },
+  {
+   "type": "text",
+   "id": "lx",
+   "text": "X-ray (waiting)",
+   "size": 14,
+   "x": 320,
+   "y": 204,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 298
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d",
+   "icon": "medal",
+   "label": "Doctor",
+   "cx": 570,
+   "cy": 110,
+   "r": 22,
+   "narrow": {
+    "cx": 285,
+    "cy": 215
+   }
+  },
+  {
+   "type": "icon",
+   "id": "asha-w",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 85,
+   "cy": 105,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "asha-n",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 75,
+   "cy": 80,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "ravi-w",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 185,
+   "cy": 105,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "ravi-n",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 185,
+   "cy": 80,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 348,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 445
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Asha and Ravi could both go in at once. Only the doctor is missing. In the computer they are ready.",
+   "patches": [
+    {
+     "id": "asha-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "asha-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ravi-w",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "ravi-n",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "wait",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Ready: only the CPU is missing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The doctor calls Asha. Now she is running. Only one patient can be in this room.",
+   "patches": [
+    {
+     "id": "asha-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 455,
+      "cy": 105
+     }
+    },
+    {
+     "id": "asha-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 90,
+      "cy": 215
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Asha runs, Ravi is ready"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The doctor needs a picture of Asha's hand. She goes to the X-ray and waits. The doctor cannot help her now, even with time to spare.",
+   "patches": [
+    {
+     "id": "asha-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 320,
+      "cy": 255
+     }
+    },
+    {
+     "id": "asha-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 170,
+      "cy": 345
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Asha waits for something else"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the doctor does not sit idle, but calls Ravi. One patient's wait is another patient's turn.",
+   "patches": [
+    {
+     "id": "ravi-w",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "cx": 455,
+      "cy": 105
+     }
+    },
+    {
+     "id": "ravi-n",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "cx": 90,
+      "cy": 215
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The CPU stays busy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The picture is ready. Does Asha walk straight in? No: Ravi is with the doctor. She goes back to the waiting room.",
+   "patches": [
+    {
+     "id": "asha-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 85,
+      "cy": 105
+     }
+    },
+    {
+     "id": "asha-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 75,
+      "cy": 80
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "From waiting to ready, not to running"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi has been in for a long time. A bell rings, and he returns to the waiting room, although he is not finished. This is preemption.",
+   "patches": [
+    {
+     "id": "ravi-w",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "cx": 185,
+      "cy": 105
+     }
+    },
+    {
+     "id": "ravi-n",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "cx": 185,
+      "cy": 80
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The bell: back to ready"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asha is called again, and the doctor goes on where they stopped. Ready, running, waiting: everything a process does is a walk between these rooms.",
+   "patches": [
+    {
+     "id": "asha-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 455,
+      "cy": 105
+     }
+    },
+    {
+     "id": "asha-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 90,
+      "cy": 215
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Asha runs again"
+     }
+    }
+   ]
+  }
+ ]
+}
