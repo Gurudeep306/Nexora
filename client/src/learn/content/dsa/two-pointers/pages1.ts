@@ -6,7 +6,7 @@ export const whatAreTwoPointers: Page = {
   id: 'what-are-two-pointers',
   title: 'What two pointers are, and why they exist',
   summary: 'Keep two positions in the data instead of one, and let each comparison rule out many pairs at once. That is how a double loop becomes a single walk.',
-  minutes: 11,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
@@ -26,6 +26,15 @@ export const whatAreTwoPointers: Page = {
         { term: 'lo and hi', md: 'The usual names for a finger that starts at the low end and one that starts at the high end.' },
         { term: 'Sorted', md: 'Arranged so that values never decrease from left to right.' },
         { term: 'In place', md: 'Done inside the same array, without making a copy.' },
+      ],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the double loop do again and again?', md: 'It tries 10 with 20, 35, 45 and all the others, though each of these sums is below 105.' },
+        { ask: 'What do I know and not use?', md: 'The list is **sorted**. So I know which pair with 10 is the largest: 10 with 90.' },
+        { ask: 'Which look teaches me the most?', md: 'That largest pair. If even 10 + 90 is too small, all pairs with 10 are gone after one look.' },
+        { ask: 'So what is the method?', md: 'Stand at both ends. Each look proves one end useless, so move that finger. These are **two pointers**.' },
       ],
     },
     {
@@ -76,6 +85,23 @@ If you cannot say why a skipped pair is useless, two pointers is the wrong tool.
         { place: 'Comparing versions', md: 'Two sorted lists of file names, old and new, are walked together to see what was added or removed.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two weights',
+          ask: 'Sorted weights 1 4 6 9 15, and together they must give 13. Which two?',
+          work: ['1 + 15 = 16, too much: 15 is out.', '1 + 9 = 10, too little: 1 is out.', '4 + 9 = 13.'],
+          answer: '4 and 9, after 3 looks',
+        },
+        {
+          title: 'Is it allowed here?',
+          ask: 'The list is 8 2 9 4 and the target is 6. May you use the two fingers directly?',
+          work: ['The list is not sorted.', '8 + 4 = 12 is too much, but that says nothing about 8 with 2.', 'Sort first: 2 4 8 9. Then 2 + 9, 2 + 8 are too much, and 2 + 4 = 6.'],
+          answer: 'Only after sorting; the answer is 2 and 4',
+        },
+      ],
+    },
     { t: 'check', ids: ['tp-q-table-count', 'tp-q-table-why', 'tp-q-table-unsorted', 'tp-q-table-kinds'] },
   ],
 }
@@ -84,7 +110,7 @@ export const oppositeEnds: Page = {
   id: 'opposite-ends',
   title: 'Opposite ends',
   summary: 'One pointer at each end, both walking inwards. Every step settles at least one cell, so the walk takes O(n).',
-  minutes: 11,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
@@ -103,6 +129,17 @@ export const oppositeEnds: Page = {
         { term: 'Palindrome', md: 'A word that reads the same in both directions, such as "level".' },
         { term: 'Swap', md: 'Two cells exchange their values.' },
         { term: 'Inwards', md: 'lo moves right and hi moves left, towards each other.' },
+      ],
+    },
+    { t: 'viz', algo: 'tp-boats', caption: 'A river crossing. The two fingers stand on the heaviest and the lightest person who still wait.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the copy give me?', md: 'The letters in the other order. Nothing else.' },
+        { ask: 'Do I have that order already?', md: 'Yes, if I read from the **right**. The first letter of the copy is the last letter of the word.' },
+        { ask: 'Do I need the whole reversed word at once?', md: 'No. At any moment I compare one letter with **one** partner.' },
+        { ask: 'When am I finished?', md: 'When the fingers meet. Behind them every pair is settled for good.' },
+        { ask: 'So what is the method?', md: 'One finger on each end, handle the pair, move both inwards. These are **pointers from opposite ends**.' },
       ],
     },
     {
@@ -136,6 +173,16 @@ The pointers together move at most n times, so the loop is O(n) with O(1) extra 
       t: 'idea',
       md: 'Two pointers that only move inwards **meet after at most n steps**, so any work that settles a cell per step is linear.',
       points: ['lo = 0, hi = n − 1', 'loop while lo < hi', 'every step moves a pointer', 'O(n) time, O(1) memory'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: is "ROTATOR" the same backwards?',
+      items: [
+        { title: 'Outer letters', md: 'R and R. Equal, so move inwards.' },
+        { title: 'Next pairs', md: 'O and O, then T and T. Equal.' },
+        { title: 'The middle', md: 'Both fingers stand on A. A letter always equals itself, so stop. **Yes**, after 3 comparisons for 7 letters.' },
+        { title: 'And "ROTOR" with one wrong letter?', md: 'In "ROTAR", R and R match, then O and A differ. Stop at once: one bad pair is enough for "no".' },
+      ],
     },
     {
       t: 'md',
@@ -215,6 +262,29 @@ Real sentences contain spaces and commas. The finger that stands on one simply s
         { place: 'Byte order', md: 'Computers that store numbers in opposite byte order reverse the bytes when they exchange data.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Turn it round',
+          ask: 'Reverse 1 2 3 4 with two fingers. How many swaps?',
+          work: ['Swap 1 and 4: 4 2 3 1.', 'Swap 2 and 3: 4 3 2 1.', 'The fingers have crossed.'],
+          answer: '4 3 2 1, with 2 swaps',
+        },
+        {
+          title: 'Ignore the spaces',
+          ask: 'Is "never odd or even" a palindrome if spaces do not count?',
+          work: ['When a finger stands on a space, move only that finger.', 'n–n, e–e, v–v, e–e, r–r and so on: all pairs are equal.'],
+          answer: 'Yes',
+        },
+        {
+          title: 'One letter too many',
+          ask: 'Can "abca" become a palindrome by removing one letter?',
+          work: ['a and a match. b and c differ.', 'Remove b: that leaves "aca", a palindrome.', 'Removing c gives "aba", which also works.'],
+          answer: 'Yes',
+        },
+      ],
+    },
     { t: 'check', ids: ['tp-q-rev-swaps', 'tp-q-rev-memory', 'tp-q-pal-skip', 'tp-q-pal-trace', 'tp-q-stop', 'tp-q-why-linear'] },
     {
       t: 'deeper',
@@ -237,7 +307,7 @@ export const sameDirection: Page = {
   id: 'same-direction',
   title: 'Same direction: reader and writer',
   summary: 'A fast pointer reads every cell; a slow pointer marks where the next kept value goes. The array is filtered in place.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -257,6 +327,17 @@ export const sameDirection: Page = {
         { term: 'Writer w', md: 'The slow finger. It stands on the next free place of the answer.' },
         { term: 'Filter', md: 'Keep the values that pass a test and drop the others.' },
         { term: 'Invariant', md: 'Something that stays true after every step. Here: everything left of w is finished.' },
+      ],
+    },
+    { t: 'viz', algo: 'tp-photos', caption: 'An album of seven photos. Watch the "free" finger: it moves only when something is kept.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is expensive?', md: 'Deleting. Every deletion shifts the whole rest, and most values are shifted many times.' },
+        { ask: 'How often must a value really move?', md: 'Once, straight to its **final** place.' },
+        { ask: 'Can I know its final place when I read it?', md: 'Yes. It is the number of values kept so far.' },
+        { ask: 'Can I overwrite something I still need?', md: 'No. The writer is never ahead of the reader, so that cell has been read already.' },
+        { ask: 'So what is the method?', md: 'One finger reads everything, one marks where to write. This is the **reader and writer** pattern.' },
       ],
     },
     {
@@ -290,6 +371,16 @@ Because w ≤ r always, a write never destroys a value that has not been read ye
       t: 'idea',
       md: 'Keep the invariant "**everything left of the writer is finished**", and in-place filtering becomes one pass.',
       points: ['r: reads every cell', 'w: next free slot of the answer', 'w ≤ r, so no unread value is lost', 'the answer is a[0..w − 1]'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: move the zeros of 0 3 0 5 to the end',
+      items: [
+        { title: 'Read 0', md: 'Skip it. w stays at 0.' },
+        { title: 'Read 3', md: 'Not zero. Swap it with place 0: **3** 0 0 5. w = 1.' },
+        { title: 'Read 0, then 5', md: 'Skip the 0. Swap 5 with place 1: **3 5** 0 0. w = 2.' },
+        { title: 'Why swap and not copy?', md: 'The zeros must survive. A swap sends one backwards for each value that goes forward.' },
+      ],
     },
     {
       t: 'viz',
@@ -364,6 +455,29 @@ Is "ace" hidden in "abcbdce", in the right order? One finger reads the long text
         { place: 'Unix uniq', md: 'The command drops repeated neighbouring lines by comparing each line with the one before it.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Remove a value',
+          ask: 'Remove every 3 from 3 2 2 3 in place.',
+          work: ['Read 3: skip. Read 2: write at 0.', 'Read 2: write at 1. Read 3: skip.'],
+          answer: '2 2, and w = 2',
+        },
+        {
+          title: 'At most two copies',
+          ask: 'Keep at most two copies of each value in 1 1 1 2 2 3.',
+          work: ['Compare with the value two places before the writer.', 'The first two 1s are kept. The third equals that value: skip.', '2, 2 and 3 are kept.'],
+          answer: '1 1 2 2 3',
+        },
+        {
+          title: 'Hidden word',
+          ask: 'Is "ace" inside "abcde", in this order?',
+          work: ['One finger on each word. The finger on "ace" moves only on a match.', 'a matches, b no, c matches, d no, e matches.'],
+          answer: 'Yes, all three letters were found',
+        },
+      ],
+    },
     { t: 'check', ids: ['tp-q-dedupe-invariant', 'tp-q-dedupe-result', 'tp-q-zero-order', 'tp-q-two-copies', 'tp-q-subseq', 'tp-q-remove-val'] },
     {
       t: 'deeper',
@@ -386,7 +500,7 @@ export const pairSum: Page = {
   id: 'pair-sum',
   title: 'Pair sum on sorted data',
   summary: 'On a sorted array, the sum of the two ends tells you which end can never be in the answer. Each step rules out one value.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -404,6 +518,17 @@ export const pairSum: Page = {
       items: [
         { term: 'Target', md: 'The sum you want.' },
         { term: 'Rule out', md: 'Prove that a value cannot be part of any answer, so that you never look at it again.' },
+      ],
+    },
+    { t: 'viz', algo: 'tp-radio', caption: 'Seven songs and a gap of ten minutes. Each sum crosses out one song for good.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the hash map cost?', md: 'Memory for all values. I would like to do without it.' },
+        { ask: 'What does "sorted" tell me about a sum?', md: 'Moving to the right makes it larger, moving to the left makes it smaller.' },
+        { ask: 'Where do I start so that both moves are possible and mean something?', md: 'At the two **ends**. There, "too big" leaves only one move, and so does "too small".' },
+        { ask: 'Can I skip the right pair?', md: 'No. I drop a value only after it failed with its best partner left.' },
+        { ask: 'So what is the method?', md: 'Add the ends, compare with the target, move the finger that is proved useless. This is **pair sum with two pointers**.' },
       ],
     },
     {
@@ -433,6 +558,16 @@ If the sum is too big, a[hi] plus any value right of lo is even bigger, so a[hi]
       t: 'idea',
       md: 'On sorted data, comparing the two ends with the target **proves one of them useless**, so each step shrinks the search by one.',
       points: ['sum < target → lo + 1', 'sum > target → hi − 1', 'sum = target → found', 'O(n) time, O(1) memory'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: count the pairs with a sum below 10 in 1 3 4 8',
+      items: [
+        { title: '1 + 8 = 9', md: 'Below 10. Then 1 also works with 3 and 4, because they are smaller than 8. That is **3** pairs at once.' },
+        { title: 'Move left', md: '3 + 8 = 11. Too much. 8 is finished.' },
+        { title: '3 + 4 = 7', md: 'Below 10: **1** pair.' },
+        { title: 'Total', md: '3 + 1 = **4** pairs. One look counted a whole group, because the list is sorted.' },
+      ],
     },
     {
       t: 'md',
@@ -515,6 +650,23 @@ So one comparison counts several pairs, and nobody needs to list them.`,
         { place: 'Boats and people', md: 'The heaviest with the lightest, if the boat can carry both: the same two fingers.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Closest to the target',
+          ask: 'Sorted 1 5 9 12, target 15. Which pair comes closest?',
+          work: ['1 + 12 = 13, off by 2. Too small: move left.', '5 + 12 = 17, off by 2. Too big: move right.', '5 + 9 = 14, off by 1.'],
+          answer: '5 and 9, sum 14',
+        },
+        {
+          title: 'No pair',
+          ask: 'Sorted 2 4 6 8, target 11. How do you know that there is none?',
+          work: ['2 + 8 = 10: 2 is out. 4 + 8 = 12: 8 is out.', '4 + 6 = 10: 4 is out.', 'The fingers meet on 6.'],
+          answer: 'Every value but one was proved useless, so there is none',
+        },
+      ],
+    },
     { t: 'check', ids: ['tp-q-pair-proof', 'tp-q-pair-steps', 'tp-q-pair-vs-hash', 'tp-q-pair-unsorted', 'tp-q-count-trace', 'tp-q-closest-pair'] },
     {
       t: 'deeper',
@@ -539,7 +691,7 @@ export const kSum: Page = {
   id: 'k-sum',
   title: '3-sum and k-sum',
   summary: 'Fix one value, then run the pair search on the rest. Sorting lets you skip duplicates so each answer appears once.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -558,6 +710,17 @@ export const kSum: Page = {
         { term: 'Triple', md: 'Three values from different positions.' },
         { term: 'Reduce', md: 'Turn a new problem into an old one.' },
         { term: 'Duplicate answer', md: 'The same three values found again from other positions. It must be reported only once.' },
+      ],
+    },
+    { t: 'viz', algo: 'tp-thali', caption: 'Six dishes and ₹100. The first dish is fixed, and two fingers look for the other two.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Three unknown values are hard. What if one were known?', md: 'Then only two are unknown, and that problem is solved: pair sum.' },
+        { ask: 'How do I know the first one?', md: 'I do not. But I can **try each value** in turn. There are only n of them.' },
+        { ask: 'What does each try cost?', md: 'One walk with two fingers, n steps. Together n², not n³.' },
+        { ask: 'Why do I get the same triple twice?', md: 'Because equal values stand side by side. Skip a value that equals the one before it.' },
+        { ask: 'So what is the method?', md: 'Sort, fix one, solve the smaller problem for the rest. This is **3-sum**, and one more loop gives 4-sum.' },
       ],
     },
     {
@@ -594,6 +757,16 @@ n values × an O(n) pair search = **O(n²)**, and the sort is cheaper than that.
       t: 'idea',
       md: 'Each extra value in a k-sum costs one more loop around the pair search, **so k-sum is O(n^(k − 1))** after sorting.',
       points: ['2-sum: O(n)', '3-sum: O(n²)', '4-sum: O(n³)', 'skip equal values to avoid repeats'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: the same triple twice, in −2 0 0 2 2',
+      items: [
+        { title: 'Fix −2', md: 'Two others with sum 2: 0 + 2 = 2. Found: −2, 0, 2.' },
+        { title: 'Move both fingers by one', md: 'Now they stand on the other 0 and the other 2. It is the **same triple** again.' },
+        { title: 'Skip equal values', md: 'After a hit, move left past every equal 0 and right past every equal 2.' },
+        { title: 'And the first value', md: 'The same rule: if the new first value equals the last one, skip it. So each triple is written once.' },
+      ],
     },
     {
       t: 'viz',
@@ -716,6 +889,23 @@ int three_sum(const int *a, int n, int out[][3]) {
       items: [
         { place: 'Chemistry and food', md: 'Which three ingredients together give an exact amount, from a sorted list of values?' },
         { place: 'Geometry', md: 'Checking whether three points lie on one line can be turned into 3-sum.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three friends',
+          ask: 'Debts and credits, sorted: −5 −1 1 4 6. Which three cancel out?',
+          work: ['Fix −5: two others with sum 5. −1 + 6 = 5.', 'Then 1 + 4 = 5 as well.', 'Fix −1: two others with sum 1. 1 + 4 is already 5. None.'],
+          answer: '−5 −1 6 and −5 1 4',
+        },
+        {
+          title: 'When to stop early',
+          ask: 'Sorted 1 2 3 4, looking for sum 0. Do you need any search?',
+          work: ['The smallest value is 1, and all others are larger.', 'Three positive numbers never give 0.'],
+          answer: 'No. Stop as soon as the first value is above 0',
+        },
       ],
     },
     { t: 'check', ids: ['tp-q-3sum-cost', 'tp-q-3sum-sort', 'tp-q-3sum-dupes', 'tp-q-4sum-cost', 'tp-q-closest-exact', 'tp-q-3sum-trace'] },

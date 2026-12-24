@@ -6,7 +6,7 @@ export const partitioning: Page = {
   id: 'partitioning',
   title: 'Partitioning and the Dutch flag',
   summary: 'Split an array into groups in place: two pointers for two groups, three pointers for three. Every swap puts at least one value in its group for good.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -25,6 +25,17 @@ export const partitioning: Page = {
         { term: 'Partition', md: 'Split an array into groups, by moving values inside it.' },
         { term: 'Zone', md: 'A stretch of cells about which you know something, such as "all even".' },
         { term: 'Unknown zone', md: 'The cells nobody has looked at yet. When it is empty, you are done.' },
+      ],
+    },
+    { t: 'viz', algo: 'tp-triage', caption: 'Eight patients, three groups, one walk. Notice when the nurse does not step forward.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Must the row be sorted?', md: 'No. Only the **group** must be right. That should be cheaper than sorting.' },
+        { ask: 'Which values must move at all?', md: 'Only the ones in the wrong part. An odd one in front and an even one behind.' },
+        { ask: 'Do these come in pairs?', md: 'Yes. For each wrong one in front there is a wrong one behind, so one swap repairs two.' },
+        { ask: 'What is true after every step?', md: 'Everything left of lo is right, and everything right of hi is right. Only the middle is unknown.' },
+        { ask: 'So what is the method?', md: 'Shrink the unknown part from both sides and swap what is wrong. This is **partitioning**.' },
       ],
     },
     {
@@ -73,6 +84,16 @@ Each step looks at a[mid] and shrinks the unknown zone by one.`,
       t: 'idea',
       md: 'Name the zones and keep them true after every step: **the code then writes itself**, and so does the proof that it ends sorted.',
       points: ['0: swap with lo, lo + 1, mid + 1', '1: mid + 1', '2: swap with hi, hi − 1 (mid stays)', 'stop when mid > hi'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: sort the colours 2 0 1 with three fingers',
+      items: [
+        { title: 'Look at 2', md: 'It belongs at the back. Swap with the last: 1 0 **2**. The back group has one. Do not step forward.' },
+        { title: 'Look at 1', md: 'This one came from the back and was unknown until now. It belongs in the middle. Step forward.' },
+        { title: 'Look at 0', md: 'It belongs in front. Swap with the 1: **0** 1 **2**.' },
+        { title: 'Done', md: 'Three looks. If we had stepped forward after the first swap, the 1 would never have been looked at.' },
+      ],
     },
     {
       t: 'code',
@@ -138,6 +159,23 @@ Each step looks at a[mid] and shrinks the unknown zone by one.`,
         { place: 'Solid-state drives', md: 'Fewer moves mean fewer writes, and a swap moves only what is in the wrong place.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Negative in front',
+          ask: 'Put negative numbers in front in 4 −2 3 −7. One swap or two?',
+          work: ['lo stops at 4, hi stops at −7. Swap: −7 −2 3 4.', 'lo passes −2 and stops at 3, where the fingers meet.'],
+          answer: 'One swap: −7 −2 3 4',
+        },
+        {
+          title: 'Around a value',
+          ask: 'Put values below 5 left of the others in 7 2 9 4 5.',
+          work: ['lo stops at 7, hi stops at 4: swap: 4 2 9 7 5.', 'lo passes 2 and stops at 9. hi moves down to 2, so the fingers have crossed.'],
+          answer: '4 2 | 9 7 5',
+        },
+      ],
+    },
     { t: 'check', ids: ['tp-q-part-stable', 'tp-q-part-swaps', 'tp-q-dutch-zones', 'tp-q-dutch-trace', 'tp-q-dutch-ends', 'tp-q-dutch-counting'] },
     {
       t: 'deeper',
@@ -160,7 +198,7 @@ export const merging: Page = {
   id: 'merging',
   title: 'Merging two sorted lists',
   summary: 'One pointer per list. The smaller of the two fronts is the smallest value left, so it goes next. O(n + m).',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -179,6 +217,17 @@ export const merging: Page = {
         { term: 'Front', md: 'The first unused item of a list.' },
         { term: 'Tail', md: 'What is left in one list after the other one is used up.' },
         { term: 'Stable', md: 'Items that compare as equal keep the order they had before.' },
+      ],
+    },
+    { t: 'viz', algo: 'tp-board', caption: 'Two timetables become one departure board. Only the two fronts are ever compared.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I throw away when I sort everything again?', md: 'The order that both lists already have.' },
+        { ask: 'Where can the smallest value be?', md: 'In a sorted list, only at the front. So there are just **two** candidates.' },
+        { ask: 'And the second smallest?', md: 'The same argument, after the smallest has been taken away. One of the fronts has moved by one.' },
+        { ask: 'What if one list is empty?', md: 'The rest of the other is in order already. Copy it.' },
+        { ask: 'So what is the method?', md: 'Compare the two fronts, take the smaller one, move that finger. This is **merging**.' },
       ],
     },
     {
@@ -210,6 +259,16 @@ Merging also answers set questions on sorted data. For the **intersection**, adv
       t: 'idea',
       md: 'The smallest remaining value is always at one of the two fronts, **so a merge never looks back**.',
       points: ['compare A[i] and B[j]', 'write the smaller, advance it', 'ties: take A first (stable)', 'copy the leftover tail'],
+    },
+    {
+      t: 'steps',
+      title: 'One more, inside one array: put 2 7 into 3 5 9 _ _',
+      items: [
+        { title: 'The free room is at the back', md: 'So fill from the back, with the **largest** value first.' },
+        { title: '9 or 7?', md: '9 goes to the last cell: 3 5 9 _ **9**.' },
+        { title: '5 or 7?', md: '7 goes before it: 3 5 9 **7 9**.' },
+        { title: '5 or 2, then 3 or 2', md: '5, then 3: 3 **3 5 7 9**. Last, the 2: **2 3 5 7 9**. No unread value was ever overwritten.' },
+      ],
     },
     {
       t: 'md',
@@ -280,6 +339,23 @@ The empty cells are at the **back**, so start there and write the **largest** fi
         { place: 'Git', md: 'To compare two versions of a folder, it walks their two sorted lists of names side by side.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Common dates',
+          ask: 'Two sorted lists 3 7 12 20 and 5 7 20 25. Which dates are in both?',
+          work: ['3 < 5: move the first. 7 > 5: move the second.', '7 = 7: note it, move both.', '12 < 20: move the first. 20 = 20: note it.'],
+          answer: '7 and 20',
+        },
+        {
+          title: 'Squares in order',
+          ask: 'Squares of the sorted list −4 −1 2 3, again sorted, without sorting.',
+          work: ['The largest square is at one of the ends: 16 or 9.', 'Take 16, then 9 (from 3), then 4 (from 2), then 1.', 'Written from the back.'],
+          answer: '1 4 9 16',
+        },
+      ],
+    },
     { t: 'check', ids: ['tp-q-merge-cost', 'tp-q-merge-stable', 'tp-q-merge-tail', 'tp-q-merge-back-why', 'tp-q-intersect', 'tp-q-merge-k'] },
     {
       t: 'deeper',
@@ -302,7 +378,7 @@ export const water: Page = {
   id: 'water',
   title: 'The water problems',
   summary: 'Two classic problems where the shorter side decides: the container with most water, and trapping rain water, each in one pass.',
-  minutes: 16,
+  minutes: 20,
   blocks: [
     {
       t: 'md',
@@ -321,6 +397,16 @@ export const water: Page = {
         { term: 'Width', md: 'How many steps apart the two walls stand.' },
         { term: 'Water level', md: 'The height of the shorter wall. Above it, water flows away.' },
         { term: 'leftMax, rightMax', md: 'The tallest wall met so far from the left, and from the right.' },
+      ],
+    },
+    { t: 'viz', algo: 'tp-rain', caption: 'Seven roofs after the rain. For each one, find the highest wall on both sides.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What decides the level between two walls?', md: 'The **lower** one. A higher partner does not help.' },
+        { ask: 'Which pair should I look at first?', md: 'The two outer walls. No pair is wider, so width can only be lost from now on.' },
+        { ask: 'Which finger may I move?', md: 'If I keep the lower wall and come closer, the width shrinks and the level cannot rise. So the lower wall has given its best.' },
+        { ask: 'So what is the method?', md: 'Move the finger at the **lower** wall and remember the best area. The same reason, "the lower side decides", solves trapped rain.' },
       ],
     },
     {
@@ -350,6 +436,16 @@ export const water: Page = {
       t: 'idea',
       md: 'When an answer depends on the **minimum of two sides**, move the pointer on the smaller side: the larger side can only make things better for it.',
       points: ['container: move the shorter wall', 'rain: settle the side with the smaller max', 'each step settles one index', 'O(n) time, O(1) memory'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: trapped water with two fingers, in 2 0 3 1 4',
+      items: [
+        { title: 'Ends 2 and 4', md: 'The left side is lower. Whatever stands in between, the right side holds at least 4. So the left side decides.' },
+        { title: 'Left finger to 0', md: 'The highest on the left is 2. Water: 2 − 0 = **2**.' },
+        { title: 'Left finger to 3', md: 'A new highest, 3. No water on top of it.' },
+        { title: 'Left finger to 1', md: 'Water: 3 − 1 = **2**. Total **4**, and each cell was looked at once.' },
+      ],
     },
     {
       t: 'md',
@@ -429,6 +525,23 @@ This is another question. Stand on **one** bar and look both ways. Water above y
       items: [
         { place: 'Dams and tanks', md: 'How much a tank holds is decided by its lowest edge, never by its highest.' },
         { place: 'Flood maps', md: 'On a height map, engineers ask where rain collects and how deep it gets.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which two walls?',
+          ask: 'Walls 1 6 2 5 4. Which pair holds the most?',
+          work: ['1 and 4: width 4, level 1, area 4. Move from the 1.', '6 and 4: width 3, level 4, area 12. Move from the 4.', '6 and 5: width 2, level 5, area 10. Then 6 and 2: area 2.'],
+          answer: '6 and 4, area 12',
+        },
+        {
+          title: 'Does it hold water?',
+          ask: 'Roofs 1 2 3 4. How much rain stays?',
+          work: ['The highest on the left of any roof, itself included, is the roof itself.', 'The lower of the two sides is then the roof\'s own height.', 'Depth 0 everywhere.'],
+          answer: 'None: it all runs off to the left',
+        },
       ],
     },
     { t: 'check', ids: ['tp-q-container-why', 'tp-q-container-trace', 'tp-q-rain-formula', 'tp-q-rain-total', 'tp-q-rain-side', 'tp-q-water-diff'] },
