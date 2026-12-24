@@ -1,0 +1,31 @@
+/*
+ The practice set under a stop's last page (PracticeSet.tsx). The rows are the
+ site's accordion (styles/ink-kit.css); what opens is a lesson's Make
+ (ui/pl/pl-ink.css). Tokens only.
+*/
+:root[data-ui='ink'] .ps { container: ps / inline-size; min-inline-size: 0; scroll-margin-block-start: calc(var(--topbar) + var(--s8)); }
+:root[data-ui='ink'] .ps-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s3); margin-block-end: var(--s3); }
+:root[data-ui='ink'] .ps-h { margin: 0; color: var(--text); font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); }
+:root[data-ui='ink'] .ps-fact { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ps-box { padding: var(--s1) var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
+:root[data-ui='ink'] .ps-wait { block-size: 232px; }
+:root[data-ui='ink'] .ps-item:last-child { border-block-end: 0; }
+:root[data-ui='ink'] .ps-row[data-slot='accordion-trigger'] { align-items: center; gap: var(--s3); min-block-size: 56px; }
+/* The kit's focus style draws an empty ::after here, which would take a gap and move the row. */
+:root[data-ui='ink'] .ps-row[data-slot='accordion-trigger']::after { content: none; }
+:root[data-ui='ink'] .ps-n { display: grid; flex: none; place-items: center; inline-size: 28px; block-size: 28px; border-radius: var(--r-full); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); }
+:root[data-ui='ink'] .ps-n[data-done] { background-color: var(--area-tint); color: var(--area-text); }
+:root[data-ui='ink'] .ps-row .ps-n svg { color: inherit; transform: none; }
+:root[data-ui='ink'] .ps-title { flex: 1; min-inline-size: 0; text-align: start; }
+:root[data-ui='ink'] .ps-kind { flex: none; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .ps-body { padding-block: var(--s1) var(--s4); }
+/* The row already sits on a card. */
+:root[data-ui='ink'] .ps-body > .plb-card { padding: 0; background: none; box-shadow: none; }
+:root[data-ui='ink'] .ps-back { margin-block-start: var(--s3); }
+:root[data-ui='ink'] .ps-back a { color: var(--link); }
+@container ps (max-width: 30rem) {
+  :root[data-ui='ink'] .ps-row[data-slot='accordion-trigger'] { flex-wrap: wrap; align-content: center; row-gap: 0; padding-block: var(--s2); padding-inline-end: 24px; }
+  :root[data-ui='ink'] .ps-title { flex-basis: calc(100% - 28px - var(--s3)); }
+  :root[data-ui='ink'] .ps-kind { margin-inline-start: calc(28px + var(--s3)); }
+  :root[data-ui='ink'] .ps-row > [data-slot='accordion-trigger-icon'] { position: absolute; inset-block-start: calc(50% - 8px); inset-inline-end: 0; }
+}

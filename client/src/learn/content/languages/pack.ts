@@ -163,6 +163,14 @@ export const fillInputs = (text: string, inputs: Record<string, unknown>) => tex
 export type PackAnimation = string | { code: string; words: Record<string, string> }
 export const animationOf = (a: PackAnimation) => (typeof a === 'string' ? { code: a, words: {} as Record<string, string> } : a)
 
+/**
+ * Code that changes with the picture: a line `@@ <step>` ends one version of the code, and the version under it is
+ * shown from the first time that step runs. `soFar` holds the steps up to the frame on screen.
+ */
+export const codeVersions = (code: string) =>
+  code.split(/^@@ /m).map((part, i) => (i === 0 ? { from: '', code: part } : { from: part.slice(0, part.indexOf('\n')).trim(), code: part.slice(part.indexOf('\n') + 1) }))
+export const codeAt = (code: string, soFar: string[]) => codeVersions(code).findLast((v) => v.from === '' || soFar.includes(v.from))!.code
+
 export interface LangPack {
   lang: PlLang
   /** Animation id → its code, lines tagged `@step`; with the words the drawing itself shows, when it shows code. */
