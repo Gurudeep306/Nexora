@@ -7,8 +7,35 @@ const paths: Page = {
   title: 'pathlib: smart paths',
   summary: 'Join with /, ask for the ending.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Every file has an address',
+      scene: 'You sort a box of papers: photos on one pile, letters on another. For each sheet you ask where it belongs and what kind it is.',
+      before: 'Without `pathlib`, a path is a plain text. You glue it together with `+` and cut it at the points yourself.',
+      trouble: 'One slash too few and the file isn’t found. A point in the name of a folder, and the ending comes out wrong.',
+      idea: 'A **Path** is an address that knows its parts. You join with `/` and ask it for its name, its ending or its folder.',
+      like: [
+        ['house', 'The street and the house', '`parent` and `name`'],
+        ['tag', 'What kind of thing is it?', '`suffix`'],
+        ['map', 'An address on paper, even if no house stands there', 'a **Path** without a file'],
+      ],
+      terms: [
+        ['Path', 'The way to a file through its folders: `data/marks.csv`.'],
+        ['Ending', 'The part from the last point on. It hints at what is inside.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-path', caption: 'No cutting at slashes and points by hand.' },
     { t: 'syntax', id: 'path', title: 'Build, look, read' },
+    {
+      t: 'recipe',
+      title: 'How to work with paths, and why',
+      steps: [
+        ['Make one with `Path("data")`.', 'From here on it is more than a text.'],
+        ['Join the parts with `/`.', 'It puts the right sign between them, on every computer.'],
+        ['Ask for `name`, `stem`, `suffix` or `parent`.', 'No cutting, so no mistakes in cutting.'],
+        ['Before you read, ask `exists()`.', 'A Path can be written down without a file being there.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'endings',
@@ -21,7 +48,38 @@ const paths: Page = {
         why: 'suffix is what comes from the last point on, and stem is the rest.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another path, step by step',
+      goal: 'Take docs/letter.txt apart.',
+      algo: 'pl-py-fil-path',
+      input: { p: 'docs/letter.txt' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings of web projects', 'A new Django project builds its paths from `BASE_DIR`, a Path.'],
+        ['Tests that need files', 'pytest hands a test its own empty folder as a Path, called `tmp_path`.'],
+        ['Doing something with many files', '`glob("*.csv")` gives a Path for each file.'],
+      ],
+      avoid: [
+        'The address is a web address. `urllib.parse` is made for those.',
+        'You want to know for sure what is in a file. The ending is only a hint.',
+      ],
+    },
     { t: 'breakit', id: 'plus', title: 'A file in a folder', say: 'It should print data/marks.csv.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `p.with_suffix("pdf")`.', '`ValueError: Invalid suffix \'pdf\'`', 'The point belongs to it: `".pdf"`.'],
+        ['Joining with a part that begins with `/`.', '`Path("data") / "/a.txt"` gives `/a.txt`.', 'Leave out the slash at the front.'],
+      ],
+      points: [
+        '`/` joins, and the parts have names.',
+        '`suffix` begins with the point, or is empty.',
+        'Making a Path makes no file.',
+      ],
+    },
     { t: 'arrange', id: 'rename', title: 'The same name, another ending', goal: 'Build the path of a report and change its ending. It prints out/may.pdf.' },
     {
       t: 'make',
@@ -68,8 +126,35 @@ const text: Page = {
   title: 'Write, and lose nothing',
   summary: 'One letter: add, or wipe out.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What stays when the program ends?',
+      scene: 'You keep a shopping list on the fridge. During the day you add milk, then rice. If you take a fresh sheet each time, only the last word is left.',
+      idea: 'Variables vanish when the program ends. A **file** stays. One letter decides: a fresh sheet, or writing below the old text.',
+      like: [
+        ['page', 'A fresh sheet', '`"w"`'],
+        ['plus', 'Writing below the last line', '`"a"`'],
+        ['eye', 'Only reading', '`"r"`'],
+      ],
+      but: 'On paper you see the old text before you throw it away. `"w"` empties the file without asking.',
+      terms: [
+        ['Mode', 'The letter that says what you want to do with the file.'],
+        ['Encoding', 'The rule for how letters become bytes. UTF-8 can write every script.'],
+        ['Byte', 'The unit in which files are measured. In UTF-8 one letter takes 1 to 4 bytes.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-modes', caption: 'Each letter opens the file once and writes one line.' },
     { t: 'syntax', id: 'open', title: 'Always say which encoding' },
+    {
+      t: 'recipe',
+      title: 'How to write a file, and why',
+      steps: [
+        ['Decide: replace everything with `"w"`, or add with `"a"`.', 'A wrong letter here can cost you the old text.'],
+        ['Open it in a `with` line.', 'The file is closed for you, even after an error.'],
+        ['Write `encoding="utf-8"`.', 'Then it reads the same on every computer.'],
+        ['Put `"\\n"` at the end of each line.', '`write` adds nothing by itself.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'returns',
@@ -82,7 +167,38 @@ const text: Page = {
         why: 'write puts down exactly what you give it. A new line needs "\\n".',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other letters, step by step',
+      goal: 'Open the file with a, then a, then w. What is in it at the end?',
+      algo: 'pl-py-fil-modes',
+      input: { m: 'a a w' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Log files', 'Python’s `logging` opens its file with mode a, so older messages stay.'],
+        ['Results you need tomorrow', 'Reports, scores, notes.'],
+        ['Handing data to another program', 'Almost every program can read plain text.'],
+      ],
+      avoid: [
+        'Many people write at the same time. A database is made for that.',
+        'It is a picture or a sound. Those are bytes: use `"rb"` and `"wb"`.',
+      ],
+    },
     { t: 'breakit', id: 'in-loop', title: 'Three notes', say: 'It should print all three: milk, rice and soap.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading a file twice with `f.read()`.', 'The second time you get an empty text.', 'You are at the end. Keep the first result in a name.'],
+        ['Printing the lines as they come.', 'An empty line after each one.', 'Each line still ends in `\\n`. Use `line.rstrip("\\n")`.'],
+      ],
+      points: [
+        '`w` empties the file at once, `a` adds, `r` reads.',
+        'Always say `encoding="utf-8"`.',
+        'Characters and bytes are not the same number.',
+      ],
+    },
     {
       t: 'make',
       id: 'size',
@@ -124,8 +240,33 @@ const json: Page = {
   title: 'JSON: data as text',
   summary: 'Dicts and lists that every language can read.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How do two programs talk to each other?',
+      scene: 'You send a parcel to someone who speaks another language. You add a list of what is inside, in a form that both of you know.',
+      idea: '**JSON** is such a form. `dumps` turns your dicts and lists into a text, and `loads` turns the text back.',
+      like: [
+        ['parcel', 'Your data, packed', 'the **JSON text**'],
+        ['letters', 'A form both sides know', 'the rules of JSON'],
+        ['opened', 'Unpacking', '`loads`'],
+      ],
+      terms: [
+        ['JSON', 'A way of writing lists, names with values, numbers and texts, which most languages can read.'],
+        ['null', 'The JSON word for “nothing”. In Python it becomes `None`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-json', caption: 'Nearly the same. Nearly.' },
     { t: 'syntax', id: 'json', title: 'With s for text, without for files' },
+    {
+      t: 'recipe',
+      title: 'How to use it, and why',
+      steps: [
+        ['Build your data from dicts, lists, texts, numbers, `True`, `False` and `None`.', 'JSON knows nothing else.'],
+        ['Write with `json.dumps(data)`, or `json.dump(data, f)` into a file.', 'The s stands for string.'],
+        ['Read with `json.loads(text)` or `json.load(f)`.', 'You get normal dicts and lists.'],
+        ['Ask for keys that may be missing with `get`.', 'Others may have left them out.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'keys',
@@ -138,7 +279,38 @@ const json: Page = {
         why: 'Keys in JSON are always texts, and loads cannot know that it was a number.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other data, step by step',
+      goal: 'Send Ravi and the marks 5 and 10 on the way and back.',
+      algo: 'pl-py-fil-json',
+      input: { w: 'Ravi', a: '5 10' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Websites and apps', 'A server often answers a phone app in JSON.'],
+        ['Settings', 'A JavaScript project describes itself in `package.json`.'],
+        ['Notebooks', 'A Jupyter notebook, an `.ipynb` file, is JSON inside.'],
+      ],
+      avoid: [
+        'The data is one large table. CSV is smaller, and opens in Excel.',
+        'People write the file by hand. JSON allows no comments; TOML does.',
+      ],
+    },
     { t: 'breakit', id: 'str', title: 'Save it as text', say: 'It should print Asha.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing JSON by hand with `\'` as quotes.', '`JSONDecodeError` when it is read.', 'JSON wants `"`. Let `dumps` write it.'],
+        ['Giving a text to `json.load`.', '`AttributeError: \'str\' object has no attribute \'read\'`', 'For a text it is `loads`, with an s.'],
+      ],
+      points: [
+        '`dumps` and `loads` for texts, `dump` and `load` for files.',
+        '`True`, `None` become `true`, `null`, and come back.',
+        'Keys come back as texts, tuples as lists.',
+      ],
+    },
     { t: 'arrange', id: 'visit', title: 'One more visit', goal: 'Read the JSON, add one to visits, and print the new JSON.' },
     {
       t: 'make',
@@ -181,8 +353,34 @@ const csv: Page = {
   title: 'CSV: tables as text',
   summary: 'One line per row, commas between.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A table without lines and colours',
+      scene: 'Your class keeps marks in Excel, and you want the average from a program. You save the sheet as text: one line for each row, a comma between the cells.',
+      idea: 'That is **CSV**. A cell that holds a comma itself stands between quotes, and the `csv` module knows it.',
+      like: [
+        ['grid', 'One row of the sheet', 'one **line**'],
+        ['split', 'The line between two cells', 'the **comma**'],
+        ['shield', 'Protecting a comma inside a cell', 'the **quotes**'],
+      ],
+      terms: [
+        ['CSV', 'Comma-separated values: a table written as plain text.'],
+        ['Header', 'The first line, with the names of the columns.'],
+        ['Field', 'One cell of the table.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-csv', caption: 'The grey part stands between quotes.' },
     { t: 'syntax', id: 'csv', title: 'Rows as dicts' },
+    {
+      t: 'recipe',
+      title: 'How to read a table, and why',
+      steps: [
+        ['Open the file with `newline=""`.', 'The csv module deals with line breaks itself.'],
+        ['Read with `csv.DictReader(f)`.', 'Each row is a dict, with the header as its keys.'],
+        ['Use the names: `row["city"]`.', 'The columns may stand in another order next time.'],
+        ['Turn numbers into numbers yourself.', 'A CSV file holds only text.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'names',
@@ -195,7 +393,38 @@ const csv: Page = {
         why: 'The first line gives the names of the columns, and the quoted field stays whole.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another line, step by step',
+      goal: 'Cut 5,"a,b",7 into its fields.',
+      algo: 'pl-py-fil-csv',
+      input: { s: '5,"a,b",7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['From Excel or Google Sheets to a program', 'Both can save a sheet as CSV.'],
+        ['Public data', 'Many offices publish their tables as CSV.'],
+        ['Bank statements', 'Many banks offer them as a CSV file.'],
+      ],
+      avoid: [
+        'The data has lists inside lists. JSON can hold those.',
+        'You need formulas, colours or several sheets. A CSV has none of them.',
+      ],
+    },
     { t: 'breakit', id: 'all-text', title: 'The best score', say: 'It should print 85.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Cutting the lines with `split(",")`.', 'A cell with a comma becomes two.', 'Let `csv.reader` or `DictReader` cut.'],
+        ['Looking for a column under a slightly different name.', '`KeyError: \'city\'`, because the header says `City`.', 'Print `reader.fieldnames` once and look.'],
+      ],
+      points: [
+        'One line, one row. The header gives the names.',
+        'Quotes protect commas and are taken off.',
+        'Every field is a text until you change it.',
+      ],
+    },
     {
       t: 'make',
       id: 'by-city',
