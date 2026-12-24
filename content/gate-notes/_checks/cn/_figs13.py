@@ -40,6 +40,15 @@ act("delays", "How long is it on the way?")
 act("frames", "Where does a frame begin?")
 act("errors", "A bit flips")
 act("collision", "Two talk at once")
+act("dhcp", "An address of its own")
+act("near", "Near or far?")
+act("names", "From name to address")
+act("nat", "Through the home router")
+act("rumours", "Ask your neighbours")
+act("map", "Draw the whole map")
+act("prefix", "Which way?")
+act("pieces", "A link too narrow")
+act("reports", "Errors come back")
 FIGS["cn-13-whole"] = {"kind": "network", "title": "The whole network in one run", "acts": ACTS}
 
 
