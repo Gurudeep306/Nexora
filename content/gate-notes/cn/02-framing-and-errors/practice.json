@@ -1,0 +1,1219 @@
+[
+  {
+    "id": "nx-cn-02-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "An asynchronous line runs at 8800 bits per second. Each character has 8 data bits, an even parity bit and one stop bit. How many data bytes are sent in 10 seconds?",
+    "answer": 8000,
+    "solution": [
+      "One character is start + 8 + parity + stop = 11 bits.",
+      "$8800/11 = 800$ characters per second, each with one data byte.",
+      "In 10 seconds: 8000 bytes."
+    ],
+    "concept": "The start bit counts, even when the question does not name it.",
+    "common_wrong": [
+      {
+        "answer": 8800,
+        "why": "This leaves the start bit out: 10 bits for each character."
+      },
+      {
+        "answer": 11000,
+        "why": "This divides by the 8 data bits alone."
+      }
+    ],
+    "blocks": [
+      "trick-start-bit",
+      "ex-characters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A synchronous line sends 4 sync characters, then a block of 60 data characters, and repeats this. All characters have 8 bits and the line runs at 6400 bits per second. How many data characters are sent per second?",
+    "answer": 750,
+    "solution": [
+      "There are no start and stop bits, so the line carries $6400/8 = 800$ characters per second.",
+      "Of 64 characters, 60 are data.",
+      "$800 \\times 60/64 = 750$"
+    ],
+    "concept": "On a synchronous line the overhead belongs to the block, not to each character.",
+    "common_wrong": [
+      {
+        "answer": 800,
+        "why": "The sync characters use the line too."
+      },
+      {
+        "answer": 600,
+        "why": "This gives every character a start and a stop bit, which a synchronous line does not have."
+      }
+    ],
+    "blocks": [
+      "trick-share",
+      "ex-sync"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "An asynchronous line sends characters with one start bit, 8 data bits and one stop bit. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The receiver sets its clock anew at every start bit."
+      },
+      {
+        "l": "B",
+        "t": "The stop bit lets the receiver repair a damaged data bit."
+      },
+      {
+        "l": "C",
+        "t": "A clock that is 4% too fast still reads every bit rightly."
+      },
+      {
+        "l": "D",
+        "t": "20% of the bits on a busy line carry no data."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is what the start bit is for.",
+      "B is false: start and stop bits say nothing about the data.",
+      "C: the last look comes 9.5 bit times after the edge, and $9.5 \\times 4\\% = 0.38$ bit, less than half a bit.",
+      "D: 2 of the 10 bits."
+    ],
+    "concept": "Start and stop bits keep the time. They do not check the data.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "4% feels large, but the error starts again from 0 with each character. After 9.5 bits it is only 0.38 bit."
+      }
+    ],
+    "blocks": [
+      "trick-half-bit",
+      "ex-drift"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A differential Manchester signal has an edge at the start of bit cells 1, 2 and 5, and no edge at the start of cells 3, 4 and 6. An edge at the start of a cell stands for 0. Which bits were sent?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`001101`"
+      },
+      {
+        "l": "B",
+        "t": "`110010`"
+      },
+      {
+        "l": "C",
+        "t": "`010011`"
+      },
+      {
+        "l": "D",
+        "t": "It depends on the level before the first cell"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Ignore the edges in the middle. They are there in every cell, for the clock.",
+      "An edge at the start is a 0: cells 1, 2 and 5.",
+      "No edge is a 1: cells 3, 4 and 6. So `001101`."
+    ],
+    "concept": "In a differential code only the change counts, not the level.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This takes the edge for a 1, as in NRZ-I."
+      },
+      {
+        "answer": "D",
+        "why": "That would be so if the level mattered. Only edge or no edge does."
+      }
+    ],
+    "blocks": [
+      "ex-swapped",
+      "trick-boundary"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Data at 80 Mbps is coded with 4B/5B, and the result is sent with NRZ-I. How many million signals per second go over the wire?",
+    "answer": 100,
+    "solution": [
+      "4B/5B sends 5 bits for every 4 data bits: $80 \\times 5/4 = 100$ million bits per second.",
+      "NRZ-I uses one signal for each of them.",
+      "So 100 Mbaud."
+    ],
+    "concept": "Count the bits on the wire first, then the signals for each bit.",
+    "common_wrong": [
+      {
+        "answer": 160,
+        "why": "That is Manchester code, with two signals for each data bit."
+      },
+      {
+        "answer": 80,
+        "why": "This forgets the fifth bit of each group."
+      }
+    ],
+    "blocks": [
+      "ex-four-five"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A link uses the flag `011110`. The sender stuffs the data `1110111101`. What goes out between the flags?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`11100111001`"
+      },
+      {
+        "l": "B",
+        "t": "`1110111101`"
+      },
+      {
+        "l": "C",
+        "t": "`111001110101`"
+      },
+      {
+        "l": "D",
+        "t": "`11101111001`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The flag has four 1s in a row, so a 0 goes in after every three.",
+      "`111 0`, then the data bit `0`, then `111 0`, then `1 0 1`.",
+      "Together `111001110101`: 12 bits."
+    ],
+    "concept": "The limit is one fewer than the flag's run of 1s.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "This waits for four 1s. After four 1s a 0 would complete the flag."
+      },
+      {
+        "answer": "B",
+        "why": "Here four 1s stand in a row between two 0s, which is the flag itself."
+      }
+    ],
+    "blocks": [
+      "trick-limit",
+      "ex-other-flag"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Data of 43 bits is a `0`, then 41 ones, then a `0`. It is stuffed for the flag `01111110`. How many bits go out between the two flags?",
+    "answer": 51,
+    "solution": [
+      "A 0 goes in after every five 1s.",
+      "$\\lfloor 41/5 \\rfloor = 8$ times. The last single 1 fills no group.",
+      "$43 + 8 = 51$"
+    ],
+    "concept": "Each added 0 needs five fresh 1s.",
+    "common_wrong": [
+      {
+        "answer": 52,
+        "why": "The last group has only one 1, so nothing goes in after it."
+      },
+      {
+        "answer": 49,
+        "why": "This stuffs after every six 1s."
+      }
+    ],
+    "blocks": [
+      "ex-worst",
+      "trick-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A byte-stuffing link has the flag byte F and the escape byte E, with a flag at each end of a frame. The data is `E E F A F B E`. How many bytes go over the line for this frame?",
+    "answer": 14,
+    "solution": [
+      "Three E and two F are special: 5 bytes.",
+      "The data has 7 bytes, and each special one gets an ESC: $7 + 5 = 12$.",
+      "Two flags make it 14."
+    ],
+    "concept": "Every FLAG and every ESC in the data costs one more byte.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "This escapes only the two F. An E in the data needs an ESC too."
+      },
+      {
+        "answer": 12,
+        "why": "The two flags at the ends are missing."
+      }
+    ],
+    "blocks": [
+      "trick-count-special",
+      "ex-bytes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Frame 3 of ten frames is damaged on the way. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "With flags at the ends of each frame, frame 4 can still be read."
+      },
+      {
+        "l": "B",
+        "t": "With only a length in front of each frame, a damaged length in frame 3 can spoil frame 4."
+      },
+      {
+        "l": "C",
+        "t": "A length field finds bit errors in the data."
+      },
+      {
+        "l": "D",
+        "t": "With flags, a damaged flag can join two frames into one."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Flags mark beginnings, so the receiver finds the next frame by itself.",
+      "Without marks, a wrong length moves every later cut.",
+      "C is false: a length says nothing about the data. D is true: the joined frame then fails its CRC, and only these two frames are lost."
+    ],
+    "concept": "A mark in the stream lets the receiver start again; a number does not.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "A flag can be damaged as well. Then the end of one frame is not seen."
+      }
+    ],
+    "blocks": [
+      "trick-next-flag",
+      "ex-lost-length"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which pair of protocol and property fits?",
+    "options": [
+      {
+        "l": "A",
+        "t": "PPP: numbers its data frames and asks for lost ones again"
+      },
+      {
+        "l": "B",
+        "t": "HDLC: a field that says which network protocol is carried"
+      },
+      {
+        "l": "C",
+        "t": "PPP: puts an escape byte before a flag byte in the data"
+      },
+      {
+        "l": "D",
+        "t": "HDLC: gives the length of the frame in its first byte"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "PPP escapes bytes: `7E` in the data becomes `7D 5E`.",
+      "Numbers and repeats belong to HDLC, and the protocol field to PPP.",
+      "Neither marks the end with a length. Both use flags."
+    ],
+    "concept": "HDLC stuffs bits and repeats; PPP stuffs bytes and names its cargo.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is HDLC. PPP drops a damaged frame and leaves the rest to higher layers."
+      }
+    ],
+    "blocks": [
+      "trick-bits-or-bytes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-03-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A code has the words `000000`, `001111`, `110011`, `111100` and `101010`. What is its minimum distance?",
+    "answer": 3,
+    "solution": [
+      "All words except the last have an even number of 1s. Among themselves they are 4 apart.",
+      "`101010` has three 1s: it is 3 away from `000000`, 3 from `001111`, 3 from `110011` and 3 from `111100`.",
+      "The smallest distance is 3."
+    ],
+    "concept": "The nearest pair decides, not the usual one.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This looks only at the first four words."
+      }
+    ],
+    "blocks": [
+      "ex-four",
+      "trick-same-parity"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A code has minimum distance 6. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It detects every pattern of up to 5 wrong bits."
+      },
+      {
+        "l": "B",
+        "t": "It corrects every pattern of up to 3 wrong bits."
+      },
+      {
+        "l": "C",
+        "t": "It corrects every pattern of up to 2 wrong bits."
+      },
+      {
+        "l": "D",
+        "t": "It can correct 2 wrong bits and at the same time notice every pattern of 3."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Detect $d - 1 = 5$: A is true.",
+      "Correct $\\lfloor 5/2 \\rfloor = 2$: C is true and B is false. Three errors can end in the middle between two codewords.",
+      "Correct 2 and detect 3 needs $2 + 3 + 1 = 6$: D is true."
+    ],
+    "concept": "An even distance has a middle that belongs to no codeword.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "$6/2 = 3$ is not the rule. A word with 3 errors can be equally near to two codewords."
+      }
+    ],
+    "blocks": [
+      "ex-both",
+      "ex-parity-bit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A block of data with even parity for rows and columns arrives. The receiver finds rows 1, 2, 4 and 6 odd, and columns 3 and 5 odd. How many bits are wrong at least?",
+    "answer": 4,
+    "solution": [
+      "One flip can repair only one row, so at least 4 flips are needed.",
+      "4 are enough: put three of them in column 3 and one in column 5. Then both columns are odd.",
+      "So the minimum is 4."
+    ],
+    "concept": "The larger of the two counts is the minimum.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "A single flip repairs a row and a column at the same time, so the counts are not added."
+      },
+      {
+        "answer": 2,
+        "why": "Two flips can touch only two rows."
+      }
+    ],
+    "blocks": [
+      "trick-most",
+      "ex-three-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-03-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Data is sent in a block with one even parity bit for every row and every column, the corner included. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every single wrong bit can be repaired."
+      },
+      {
+        "l": "B",
+        "t": "Every pattern of two wrong bits is noticed."
+      },
+      {
+        "l": "C",
+        "t": "Every pattern of three wrong bits is noticed."
+      },
+      {
+        "l": "D",
+        "t": "Every pattern of four wrong bits is noticed."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "One wrong bit makes one row and one column odd, and they cross at it.",
+      "Two or three wrong bits cannot fill rows and columns in pairs, so something stays odd.",
+      "Four at the corners of a rectangle leave every count even, so D is false."
+    ],
+    "concept": "Two-way parity has distance 4.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "To stay unseen, every touched row and column needs two flips. Three bits cannot do that."
+      }
+    ],
+    "blocks": [
+      "ex-rectangle",
+      "fig-two-way"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-03-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "`1100101` and `1011100` are two words of a parity check code with even parity in every check. Which word must also be a codeword?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`0111001`"
+      },
+      {
+        "l": "B",
+        "t": "`1111101`"
+      },
+      {
+        "l": "C",
+        "t": "`0011010`"
+      },
+      {
+        "l": "D",
+        "t": "`1000100`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The XOR of two codewords passes every check again.",
+      "`1100101` ⊕ `1011100` = `0111001`",
+      "The others may be codewords, but nothing here says so."
+    ],
+    "concept": "A code of even parity checks is closed under XOR.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This is the OR of the two words. Only XOR keeps every count even."
+      },
+      {
+        "answer": "D",
+        "why": "This is the AND of the two words."
+      }
+    ],
+    "blocks": [
+      "trick-closed",
+      "ex-span"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-04-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A memory stores words of 32 data bits with a Hamming code that corrects every single-bit error. How many check bits does each word need?",
+    "answer": 6,
+    "solution": [
+      "$r = 5$: $2^5 = 32$, but $32 + 5 + 1 = 38$ are needed.",
+      "$r = 6$: $64 \\ge 32 + 6 + 1 = 39$.",
+      "So 6."
+    ],
+    "concept": "The check bits are places too and need answers of their own.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "$2^5 = 32$ only counts the data bits. The 5 check bits and “no error” are forgotten."
+      },
+      {
+        "answer": 7,
+        "why": "The seventh bit would be needed to notice double errors as well."
+      }
+    ],
+    "blocks": [
+      "trick-limits",
+      "ex-sixteen"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-04-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The data `1100` is written to the places 3, 5, 6, 7 of a Hamming code, in this order. Check bits with even parity stand at places 1, 2 and 4. What is the codeword, place 1 first?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`0111100`"
+      },
+      {
+        "l": "B",
+        "t": "`1011100`"
+      },
+      {
+        "l": "C",
+        "t": "`0110100`"
+      },
+      {
+        "l": "D",
+        "t": "`1010100`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The data 1s stand at places 3 and 5.",
+      "$3 \\oplus 5 = 6 = 4 + 2$: checks 4 and 2 are 1, check 1 is 0.",
+      "Places 1 to 7: 0, 1, 1, 1, 1, 0, 0."
+    ],
+    "concept": "XOR the places of the 1s and read the check bits off.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Here checks 1 and 2 have changed places."
+      },
+      {
+        "answer": "C",
+        "why": "Check 4 watches places 5, 6 and 7. They hold a single 1, so it must be 1."
+      }
+    ],
+    "blocks": [
+      "trick-xor-places",
+      "ex-encode"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a Hamming code with places counted from 1, the data bit at place 13 is changed on purpose, and the codeword is computed again. How many bits of the codeword change?",
+    "answer": 4,
+    "solution": [
+      "$13 = 8 + 4 + 1$, so three check bits watch place 13.",
+      "All three turn round, and check bit 2 stays.",
+      "With the data bit itself: $1 + 3 = 4$."
+    ],
+    "concept": "A data bit at place p is watched by as many checks as p has 1s in binary.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "These are the check bits only. The data bit has changed too."
+      },
+      {
+        "answer": 2,
+        "why": "Two check bits would fit a place such as 12 = 8 + 4."
+      }
+    ],
+    "blocks": [
+      "ex-who",
+      "ex-encode"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-04-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The word `1110111` arrives, place 1 first. It is a Hamming code with even parity and check bits at places 1, 2 and 4. At most one bit is wrong. Which word was sent?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`1111111`"
+      },
+      {
+        "l": "B",
+        "t": "`1110111`"
+      },
+      {
+        "l": "C",
+        "t": "`1110011`"
+      },
+      {
+        "l": "D",
+        "t": "`0110111`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "1s stand at places 1, 2, 3, 5, 6, 7.",
+      "$1 \\oplus 2 \\oplus 3 \\oplus 5 \\oplus 6 \\oplus 7 = 4$",
+      "Place 4 is wrong. Flip it: `1111111`."
+    ],
+    "concept": "XOR the places of all 1s; the result names the wrong bit.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Check 4 watches 4, 5, 6, 7, which hold three 1s, so the word is not correct."
+      },
+      {
+        "answer": "C",
+        "why": "This flips place 5. Then checks 1 and 4 would both have failed, but check 1 is even."
+      }
+    ],
+    "blocks": [
+      "trick-xor-all",
+      "ex-check-bit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-04-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about a Hamming code with minimum distance 3 are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Used for detection only, it notices every double error."
+      },
+      {
+        "l": "B",
+        "t": "It repairs every single error, and in the same mode it notices every double error."
+      },
+      {
+        "l": "C",
+        "t": "If the failed checks add up to a power of 2 and only one bit is wrong, the data bits are all good."
+      },
+      {
+        "l": "D",
+        "t": "With 7 bits in a codeword, 16 different codewords exist."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: distance 3 detects 2 errors when nothing is repaired.",
+      "B is false: a double error is taken for a single one, and an innocent bit is flipped.",
+      "C: powers of 2 are the places of the check bits. D: 7 bits hold 4 data bits, so $2^4 = 16$ words."
+    ],
+    "concept": "Distance 3 can repair one error or notice two, not both at once.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Repairing and noticing two at once needs distance 4."
+      }
+    ],
+    "blocks": [
+      "ex-innocent",
+      "ex-double"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-05-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The message `111001` is protected with the generator $x^3 + x + 1$. Which bits are transmitted?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`111001101`"
+      },
+      {
+        "l": "B",
+        "t": "`111001100`"
+      },
+      {
+        "l": "C",
+        "t": "`111001011`"
+      },
+      {
+        "l": "D",
+        "t": "`1110011010`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$G$ = `1011` has degree 3, so divide `111001000`.",
+      "The powers of the 1s are $x^8, x^7, x^6$ and $x^3$. Alone they leave `010`, `001`, `101` and `011`.",
+      "XOR: `010` ⊕ `001` ⊕ `101` ⊕ `011` = `101`. So `111001101` goes out."
+    ],
+    "concept": "r zeros behind the message, then divide with XOR.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Four check bits, one for each bit of $G$. There are only as many as the degree."
+      }
+    ],
+    "blocks": [
+      "ex-divide",
+      "trick-add-rests"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-05-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A receiver uses $G$ = `1101`. Which received frame does it accept?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`100100001`"
+      },
+      {
+        "l": "B",
+        "t": "`100100000`"
+      },
+      {
+        "l": "C",
+        "t": "`110100001`"
+      },
+      {
+        "l": "D",
+        "t": "`100101001`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Divide each frame by `1101`, without adding zeros.",
+      "`100100` leaves the remainder `001`, so `100100001` divides by $G$.",
+      "`100100000` leaves `001`, `110100001` leaves `001`, and `100101001` differs from the first frame in one bit."
+    ],
+    "concept": "The receiver accepts only remainder 0.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This is the message with three zeros, before the remainder is put in."
+      },
+      {
+        "answer": "C",
+        "why": "`1101` in front goes away at the first step, but the last 1 stays."
+      }
+    ],
+    "blocks": [
+      "ex-receive",
+      "ex-options"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-05-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A link uses the generator $G = x^{16} + x^{15} + x^2 + 1$. Which errors are always noticed?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every single wrong bit"
+      },
+      {
+        "l": "B",
+        "t": "Every pattern of 5 wrong bits"
+      },
+      {
+        "l": "C",
+        "t": "Every burst of 16 bits"
+      },
+      {
+        "l": "D",
+        "t": "Every burst of 17 bits"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$G$ has more than one term, so no single $x^i$ is a multiple of it.",
+      "Four terms are an even number, so $x + 1$ is a factor and every odd number of wrong bits is caught.",
+      "A burst of 16 bits is shorter than $G$. One burst of 17 bits is $G$ itself, and it passes."
+    ],
+    "concept": "Terms for odd errors, degree for bursts.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "G has 17 bits. The burst that looks like G leaves remainder 0."
+      }
+    ],
+    "blocks": [
+      "trick-put-one",
+      "trick-degree"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A CRC uses a generator of degree 8 that ends in 1. Of all bursts that are exactly 9 bits long, what percentage is missed? Answer to two decimals.",
+    "answer": [
+      0.78,
+      0.79
+    ],
+    "solution": [
+      "The first and the last bit of the burst are 1. The 7 bits between them are free: $2^7 = 128$ patterns.",
+      "Only one of them is $G$ itself.",
+      "$1/128 = 0.78\\%$"
+    ],
+    "concept": "A burst of r + 1 bits has r − 1 free bits.",
+    "common_wrong": [
+      {
+        "answer": 0.39,
+        "why": "$1/2^8$ holds for bursts longer than 9 bits."
+      },
+      {
+        "answer": 0,
+        "why": "Only bursts of up to 8 bits are always caught."
+      }
+    ],
+    "blocks": [
+      "rule-burst",
+      "ex-share"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-05-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The generator is `1001`. Which error word stays unnoticed in a frame of 8 bits?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`01001000`"
+      },
+      {
+        "l": "B",
+        "t": "`01000100`"
+      },
+      {
+        "l": "C",
+        "t": "`00011000`"
+      },
+      {
+        "l": "D",
+        "t": "`00000001`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "An error passes exactly when $G$ divides the error word.",
+      "`01001000` is `1001` moved by three places, so it passes.",
+      "`01000100` has its 1s 4 apart, `00011000` 1 apart. $x^3 + 1$ divides $x^k + 1$ only when $k$ is a multiple of 3."
+    ],
+    "concept": "Look only at the error word, not at the data.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Two errors 4 places apart leave a remainder. They would have to be 3 or 6 apart."
+      }
+    ],
+    "blocks": [
+      "ex-like-g",
+      "trick-put-one"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-06-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "An 8-bit checksum is made like the Internet checksum. What is it for the bytes `B7`, `6A` and `21` (hexadecimal)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`BC`"
+      },
+      {
+        "l": "B",
+        "t": "`BD`"
+      },
+      {
+        "l": "C",
+        "t": "`43`"
+      },
+      {
+        "l": "D",
+        "t": "`42`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "`B7 + 6A = 1 21`. The carry goes round: `22`.",
+      "`22 + 21 = 43`.",
+      "`FF − 43 = BC`"
+    ],
+    "concept": "A carry goes round, and at the end every bit is turned.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The carry was dropped: `21 + 21 = 42`, and `FF − 42 = BD`."
+      },
+      {
+        "answer": "C",
+        "why": "This is the sum, before the bits are turned round."
+      }
+    ],
+    "blocks": [
+      "ex-three-words",
+      "trick-late"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-06-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A receiver gets the words `0101`, `1110` and the 4-bit Internet checksum `1011`. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The sum of all three, with carries brought round, is `1111`."
+      },
+      {
+        "l": "B",
+        "t": "The receiver accepts the data."
+      },
+      {
+        "l": "C",
+        "t": "The same checksum fits the words `1110`, `0101`."
+      },
+      {
+        "l": "D",
+        "t": "The sender's sum of the two words was `1011`."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "`0101 + 1110 = 1 0011`, wrapped `0100`. Its bits turned round are `1011`: the checksum fits.",
+      "`0100 + 1011 = 1111`, so the data is accepted.",
+      "The order plays no part in a sum, so C is true. D is false: the sum was `0100`."
+    ],
+    "concept": "Sum and checksum together give only 1s.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "`1011` is the checksum. The sum is its complement, `0100`."
+      }
+    ],
+    "blocks": [
+      "ex-receiver",
+      "ex-unseen"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-06-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The checksum field of a header is `24F9` (hexadecimal). One 16-bit word of the header changes from `1C46` to `1C40`. What is the new checksum?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`24FF`"
+      },
+      {
+        "l": "B",
+        "t": "`24F3`"
+      },
+      {
+        "l": "C",
+        "t": "`24F9`"
+      },
+      {
+        "l": "D",
+        "t": "`DB00`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The word falls by 6, so the sum falls by 6.",
+      "The checksum is `FFFF` minus the sum, so it grows by 6.",
+      "`24F9 + 6 = 24FF`"
+    ],
+    "concept": "The checksum moves against the words.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This moves the checksum in the same direction as the word."
+      },
+      {
+        "answer": "D",
+        "why": "This is the new sum, not turned round."
+      }
+    ],
+    "blocks": [
+      "ex-ttl"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-06-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The CRC of an Ethernet frame covers the data as well as the header."
+      },
+      {
+        "l": "B",
+        "t": "The IPv4 header checksum covers the data of the packet."
+      },
+      {
+        "l": "C",
+        "t": "An IPv6 header has no checksum field."
+      },
+      {
+        "l": "D",
+        "t": "The TCP checksum covers the TCP data."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The frame check sequence is computed over the whole frame.",
+      "IPv4 protects only its own header.",
+      "IPv6 leaves the test to the layers below and above it, and TCP covers header and data."
+    ],
+    "concept": "Know what each check covers, not only that it exists.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "IPv4 adds up its header words only. IPv6 dropped the field."
+      }
+    ],
+    "blocks": [
+      "trick-hardware",
+      "ex-header-only"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-06-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Inside a router, two 16-bit words of the TCP data in a packet change places. The packet then goes on over Ethernet. Which check notices this?",
+    "options": [
+      {
+        "l": "A",
+        "t": "None"
+      },
+      {
+        "l": "B",
+        "t": "The CRC of the next Ethernet frame"
+      },
+      {
+        "l": "C",
+        "t": "The IPv4 header checksum"
+      },
+      {
+        "l": "D",
+        "t": "The TCP checksum"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The next frame's CRC is computed after the damage, so it fits.",
+      "The IPv4 checksum covers only the header.",
+      "The TCP checksum covers the data, but a sum does not depend on the order of its words."
+    ],
+    "concept": "A sum does not see words that changed places.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "It covers these words, but $a + b = b + a$."
+      },
+      {
+        "answer": "B",
+        "why": "The CRC would notice it on a link. Here it is made anew after the damage."
+      }
+    ],
+    "blocks": [
+      "ex-swap",
+      "ex-every-hop"
+    ],
+    "source": "nexora"
+  }
+]

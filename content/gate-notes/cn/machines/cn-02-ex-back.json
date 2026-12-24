@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "framing/stuffing",
+  "title": "The last 0 goes too",
+  "data": {
+    "tries": [
+      "1111100111110"
+    ],
+    "receive": true
+  }
+}

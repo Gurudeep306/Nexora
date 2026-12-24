@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "framing/codes",
+  "title": "The 1s take turns",
+  "hint": "Add a 1 and say its sign.",
+  "data": {
+    "bits": [
+      "10110"
+    ],
+    "codes": [
+      "ami"
+    ]
+  }
+}

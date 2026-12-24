@@ -1,0 +1,22 @@
+{
+  "kind": "network",
+  "view": "framing/balls",
+  "title": "One parity bit: every pair is at least 2 apart",
+  "data": {
+    "codes": [
+      {
+        "name": "parity",
+        "words": [
+          "0000",
+          "0011",
+          "0101",
+          "0110",
+          "1001",
+          "1010",
+          "1100",
+          "1111"
+        ]
+      }
+    ]
+  }
+}

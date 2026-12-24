@@ -2210,6 +2210,7 @@
       }
     },
     "cse-2021-1-cs-29": {
+      "shortcut": "Take a check in which only $x$ is unknown. Check 1 holds $0, 1, 0, 0, x, 1$, so $x = 0$. Then check 8 holds $y, x, 0, 1, 1$, so $y = 0$.\n\n- **Works when:** one check has a single unknown. $c_8$ is not in check 1.\n- **Fails when:** you begin with check 8. It holds both unknowns and only says $x = y$.",
       "approach": "Number the codeword positions 12…1 from left to right as written; each check bit c_k sits at position k and gives even parity over the positions whose binary index contains k.",
       "concepts": [
         "Hamming code",

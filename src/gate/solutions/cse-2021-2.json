@@ -2986,7 +2986,7 @@
           "reason": "111 is not the remainder."
         }
       ],
-      "shortcut": "Polynomial: $X^3 \\equiv X+1$, so $X^6 \\equiv X^2+1$, $X^7 \\equiv X^3+X \\equiv 1$; $X^7+X^6 \\equiv X^2$ → `100`.",
+      "shortcut": "With three zeros the two 1s are $x^7$ and $x^6$. For `1011` they leave `001` and `101`. XOR: `100`.\n\n- **Works when:** the message has few 1s. Each needs one ready-made remainder.\n- **Fails when:** you add them as numbers: $1 + 5 = 6$ would be `110`, option B. The remainders are joined by XOR.",
       "verification": "`11000100` ÷ `1011` leaves remainder 0 (both methods agree)."
     },
     "cse-2021-2-cs-35": {

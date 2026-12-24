@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "framing/crc",
+  "title": "An error that is a multiple of G",
+  "hint": "Flip one bit fewer. Is it noticed now?",
+  "data": {
+    "messages": [
+      "1101"
+    ],
+    "generators": [
+      "1011"
+    ],
+    "wrong": [
+      "2, 4, 5"
+    ]
+  }
+}

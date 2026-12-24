@@ -1005,6 +1005,7 @@
       "shortcut": "HELO greets a mail server: SMTP. Only D begins with it. Check: PORT names the port for the data connection of FTP.\n\n- **Works when:** each option has another protocol in the first place.\n- **Fails when:** two options begin alike. Then the second word decides."
     },
     "it-2006-cs-19": {
+      "shortcut": "A link divides, the Internet adds. The Ethernet frame has a CRC, the IP packet a checksum.\n\n- **Works when:** the packet is IPv4. Its checksum covers the header only.\n- **Fails when:** the packet is IPv6. It has no checksum of its own, so no option would be right.",
       "approach": "Ethernet trailer has a 32-bit CRC (FCS); the IPv4 header has a 16-bit ones-complement header checksum.",
       "concepts": [
         "Ethernet frame",
@@ -4210,6 +4211,7 @@
       "verification": "At $i=N$ no ack has arrived: $1-N/N=0$ ✓; as $i\\to\\infty$ goodput $\\to1$ ✓."
     },
     "it-2006-cs-65": {
+      "shortcut": "Fix the two bits that must not be 00 and count the free ones: $32 - 8 - 8 + 2 = 18$.\n\n- **Works when:** the bad words are easier to count than the good ones. Add the overlap `00x00` back.\n- **Fails when:** you forget the overlap. $32 - 8 - 8 = 16$ is option B.",
       "approach": "Count the 5-bit words that start with 00 or end with 00 and subtract them from 32 using inclusion–exclusion.",
       "concepts": [
         "Inclusion–exclusion",

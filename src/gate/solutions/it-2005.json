@@ -5201,6 +5201,7 @@
       "shortcut": "The search starts from an address, so nobody knows the domain yet: strike A and B, which ask servers of `dom`. D begins at `145.in-addr.arpa`, which nobody has named yet. C is left.\n\n- **Works when:** nothing is cached.\n- **Fails when:** the resolver already knows the server of `145.in-addr.arpa`. Then it may start there, as in D."
     },
     "it-2005-cs-78": {
+      "shortcut": "Degree 5: put five zeros behind the message. Then XOR `110101` under the first 1 that is left, again and again. Six XORs leave `01110`.\n\n- **Works when:** the generator has terms in the middle, and the message has too many 1s for ready-made remainders.\n- **Fails when:** you put six zeros behind, one for each bit of `110101`. The degree is 5, and the remainder would be moved by one place.",
       "approach": "Generator 110101 has degree 5: append five 0s to M and do modulo-2 (XOR) long division; the 5-bit remainder is the CRC.",
       "concepts": [
         "CRC",
