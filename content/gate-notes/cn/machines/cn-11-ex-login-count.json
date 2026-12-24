@@ -1,0 +1,58 @@
+{
+ "kind": "network",
+ "view": "apps/talk",
+ "title": "A manager asks a router",
+ "data": {
+  "talks": [
+   {
+    "name": "SNMP",
+    "actors": [
+     "manager",
+     "router"
+    ],
+    "begin": [
+     "UDP, port 161",
+     "Every router counts the bytes on each of its links. SNMP brings these numbers to one place."
+    ],
+    "lines": [
+     {
+      "from": "manager",
+      "to": "router",
+      "says": "Get in-bytes",
+      "title": "First question",
+      "why": "Each number of the router has a name in a tree, the MIB."
+     },
+     {
+      "from": "router",
+      "to": "manager",
+      "says": "4 000 000",
+      "title": "First answer",
+      "why": "Bytes since it was switched on. Alone this says little."
+     },
+     {
+      "from": "manager",
+      "to": "router",
+      "says": "Get in-bytes",
+      "title": "10 seconds later",
+      "why": "The same question again."
+     },
+     {
+      "from": "router",
+      "to": "manager",
+      "says": "9 000 000",
+      "title": "Second answer",
+      "why": "Now the difference counts: 5 000 000 bytes in 10 s.",
+      "result": "4 Mbps"
+     },
+     {
+      "from": "router",
+      "to": "manager",
+      "says": "Trap: link down",
+      "title": "Without being asked",
+      "why": "For something urgent the router speaks first. This goes to port 162."
+     }
+    ]
+   }
+  ]
+ }
+}

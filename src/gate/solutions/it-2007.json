@@ -5064,7 +5064,8 @@
       "pitfalls": [
         "Calling POP3 or SMTP stateless — both run a command/state sequence."
       ],
-      "verification": "Recounted all 20 pairs; no option other than D reaches 3."
+      "verification": "Recounted all 20 pairs; no option other than D reaches 3.",
+      "shortcut": "Test the two surest clauses: stateless (ii) is HTTP, two ports (v) is FTP. Only D has both.\n\n- **Works when:** you count matches and do not expect all of them to fit.\n- **Fails when:** two options share the sure ones. Then compare the rest."
     },
     "it-2007-cs-70": {
       "approach": "Concatenate the 32 bits, cut them into 6-bit groups (padding the last with zeros) and map each group through the Base64 alphabet.",

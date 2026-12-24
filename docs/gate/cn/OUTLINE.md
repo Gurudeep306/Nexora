@@ -44,11 +44,11 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 8 | Routing | `08-routing` | Topic 5 | 5 | 13 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
-| 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 18 | 16 | 5 |
+| 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 16 | 5 |
 | 12 | Network security | `12-network-security` | Topic 7 | 2 | 8 | 18 | 5 |
 | 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total** | | | **64** | **199** | **262** | **88** |
+| | **Total** | | | **64** | **201** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -878,9 +878,10 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which protocol says this? | Real conversations roll by; the reader names the protocol from its words | `it-2005-cs-25` `it-2006-cs-18` `it-2008-it-20` `cse-2010-cs-16` |
-| State, ports and connections | Each protocol is asked the same four questions; the table fills | `cse-2007-cs-20` `it-2007-cs-69` `cse-2015-1-cs-17` **`cse-2016-1-cs-25`** |
-| Remote login, management and time | SSH and Telnet type the same password, one of them readable on the wire; SNMP asks a router for its counters | — |
+| Which protocol says this? | Lines from the wire; the reader names the protocol from its words | `it-2005-cs-25` `it-2006-cs-18` |
+| Transport, port, memory, connections | Each protocol is asked the same four questions; the table fills | `cse-2007-cs-20` `it-2007-cs-69` `cse-2015-1-cs-17` **`cse-2016-1-cs-25`** |
+| One server, or peers? | A file for N receivers: who has how much to send, and who decides the time | `it-2008-it-20` `cse-2010-cs-16` |
+| Login, counters and clocks | SSH and Telnet type the same password, one of them readable on the wire; SNMP asks a router for its counters | — |
 
 ### cn-11-02-dns · DNS
 
@@ -927,6 +928,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Category | The animation | PYQs |
 |---|---|---|
 | Which protocol on this leg? | A mail travels from writer to reader; each leg lights with its protocol | `cse-2011-cs-4` **`cse-2019-cs-16`** |
+| How long is an attachment? | Three bytes are cut into four pieces of 6 bits, and each gets its letter | — |
 | Two connections of FTP | Commands stay on one connection, each file opens another | — |
 
 ### cn-11-05-session-and-presentation · The session and presentation layers

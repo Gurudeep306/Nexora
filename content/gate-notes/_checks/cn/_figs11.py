@@ -93,6 +93,44 @@ fig("ex-ftp-session", "session", "A list, two files, one upload", transfers=["LI
 fig("ex-ftp-port", "port", "Which port is 19,137?", tries=["192,168,1,10,19,137"])
 fig("ex-ftp-wall", "ftp", "Behind a home router", "Switch to passive mode.", walls=[True])
 
+# Application protocols
+fig("app-words", "guess", "Name the protocol", "Name each one before you go on.", sets=[
+    {"name": "Easy", "words": ["GET /a.html", "HELO", "PORT …", "404 Not Found", "+OK", "RCPT TO"]},
+    {"name": "From exams", "words": ["PROMPT", "HEAD", "RCPT TO", "HELO", "PORT …"]},
+    {"name": "Tricky", "words": ["RETR 2", "RETR a.txt", "250 OK", "DELE 2", "POST"]}])
+fig("ex-words-web", "guess", "Two methods and a code", sets=[{"name": "Web", "words": ["GET /a.html", "HEAD", "404 Not Found"]}])
+fig("ex-words-same", "guess", "One word, two protocols", sets=[{"name": "Same", "words": ["RETR", "RETR 2", "RETR a.txt"]}])
+fig("app-facts", "facts", "One question to seven protocols", "Change the question.")
+fig("ex-facts-forget", "facts", "Who remembers?", names=["FTP", "POP3", "HTTP"], asks=["state"])
+both = lambda name, first, second: {"name": name, "actors": ["client", "server"], "begin": ["The server is switched off and on between two requests", "Can the client simply go on?"], "lines": first + second}
+fig("ex-facts-restart", "talk", "The server restarts", talks=[
+    both("POP3", [say("client", "USER, PASS", "Log in", "The server writes down who this is."), say("client", "DELE 1", "One mark", "The server writes this down too.")],
+         [say("client", "RETR 2", "After the restart", "Its notebook is empty. It does not know who is asking.", result="not logged in", blocked=True)]),
+    both("HTTP", [say("client", "GET /a.html", "First request", "Method, file and site: all that is needed."), say("server", "200 OK", "Answered and forgotten", "The server keeps nothing.")],
+         [say("client", "GET /b.png", "After the restart", "This request is complete in itself, so a new server can answer it as well as the old one.", result="nothing lost")])])
+fig("app-share", "share", "One file for many", "Raise N, first alone, then with peers.", file=600, server=30, up=3, down=60, n=10)
+fig("ex-share-ping", "talk", "Ping has no server program", talks=[{"name": "Ping", "actors": ["laptop", "server"], "begin": ["Is anybody there?", "Ping has no port and no program on the other side to talk to."], "lines": [
+    say("laptop", "Echo request", "An ICMP message", "It sits directly in an IP packet, without TCP or UDP.", to="server"),
+    say("server", "Echo reply", "The system answers", "The operating system itself replies, even if no server program runs at all.", to="laptop", result="no client and server")]}])
+fig("ex-share-three", "share", "Three receivers", file=600, server=30, up=3, down=60, n=3, most=12)
+fig("ex-share-slow", "share", "When the receivers are slow", file=600, server=100, up=10, down=12, n=20, only="peers")
+fig("app-login", "talk", "The same password, twice on the wire", "Switch between the two and read the password.", talks=[
+    {"name": "Telnet", "actors": ["laptop", "server"], "begin": ["Port 23", "Somebody between the two machines can read every packet."], "lines": [
+        say("server", "login:", "The server asks", "Telnet sends the screen of a far machine as plain text.", to="laptop"),
+        say("laptop", "asha", "The name", "Every key goes over the network as it is typed.", to="server"),
+        say("laptop", "rose7", "The password", "Readable for everybody on the way.", to="server", result="the password is known")]},
+    {"name": "SSH", "actors": ["laptop", "server"], "begin": ["Port 22", "The same listener reads along."], "lines": [
+        say("laptop", "key parts", "First agree on a key", "Both sides exchange numbers and work out one secret key from them. The listener cannot.", to="server"),
+        say("server", "signature", "Is it the right server?", "The server signs with its private key. The laptop knows the public one.", to="laptop"),
+        say("laptop", "9f 02 c1 …", "Name and password", "Everything after this is encrypted, every key typed as well.", to="server", result="the listener learns nothing")]}])
+fig("ex-login-count", "talk", "A manager asks a router", talks=[{"name": "SNMP", "actors": ["manager", "router"], "begin": ["UDP, port 161", "Every router counts the bytes on each of its links. SNMP brings these numbers to one place."], "lines": [
+    say("manager", "Get in-bytes", "First question", "Each number of the router has a name in a tree, the MIB.", to="router"),
+    say("router", "4 000 000", "First answer", "Bytes since it was switched on. Alone this says little.", to="manager"),
+    say("manager", "Get in-bytes", "10 seconds later", "The same question again.", to="router"),
+    say("router", "9 000 000", "Second answer", "Now the difference counts: 5 000 000 bytes in 10 s.", to="manager", result="4 Mbps"),
+    say("router", "Trap: link down", "Without being asked", "For something urgent the router speaks first. This goes to port 162.", to="manager")]}])
+fig("ex-login-time", "clock", "Our clock is 50 ms behind", "Make the two ways different.", ahead=50, there=8, back=8, think=4)
+
 
 def text(v):
     return json.dumps(v, ensure_ascii=False, indent=1) + "\n"

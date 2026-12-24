@@ -1787,7 +1787,8 @@
           "reason": "Omits FTP, which is also stateful."
         }
       ],
-      "verification": "Official GATE 2016 key: (ii) and (iv)."
+      "verification": "Official GATE 2016 key: (ii) and (iv).",
+      "shortcut": "Strike TCP first: it is no application protocol. Then ask who has a login: FTP and POP3. HTTP forgets every request.\n\n- **Works when:** the question asks for the application layer.\n- **Fails when:** it asks for stateful protocols of any layer. Then TCP belongs to them."
     },
     "cse-2016-1-cs-26": {
       "approach": "Factor out x^9 and use the series for (1 − x)^(−3); equivalently count solutions of a+b+c = 12 with each part ≥ 3.",

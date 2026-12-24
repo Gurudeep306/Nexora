@@ -1490,7 +1490,8 @@
           "reason": "PROMPT is not SMTP and RCPT is not FTP."
         }
       ],
-      "verification": "RCPT and HEAD are unambiguous (SMTP, HTTP), which already forces option B."
+      "verification": "RCPT and HEAD are unambiguous (SMTP, HTTP), which already forces option B.",
+      "shortcut": "RCPT names the recipient of a mail, so the last one is SMTP: B or C. HEAD is an HTTP method: B.\n\n- **Works when:** one word belongs to a single protocol.\n- **Fails when:** the word is shared, such as USER or RETR."
     },
     "it-2005-cs-26": {
       "approach": "Traceroute sends probes with TTL = 1, 2, 3, …; the router at hop $k$ discards the probe when its TTL expires and returns an ICMP Time Exceeded message, so replies arrive hop by hop in ascending distance from A.",

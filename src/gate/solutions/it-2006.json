@@ -1001,7 +1001,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "RFC 5321 (SMTP HELO) and RFC 959 (FTP PORT)."
+      "verification": "RFC 5321 (SMTP HELO) and RFC 959 (FTP PORT).",
+      "shortcut": "HELO greets a mail server: SMTP. Only D begins with it. Check: PORT names the port for the data connection of FTP.\n\n- **Works when:** each option has another protocol in the first place.\n- **Fails when:** two options begin alike. Then the second word decides."
     },
     "it-2006-cs-19": {
       "approach": "Ethernet trailer has a 32-bit CRC (FCS); the IPv4 header has a 16-bit ones-complement header checksum.",

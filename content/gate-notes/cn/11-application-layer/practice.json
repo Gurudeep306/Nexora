@@ -1,5 +1,197 @@
 [
  {
+  "id": "nx-cn-11-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Four lines are read from a cable: (I) `RCPT TO:<ben@example.org>`, (II) `+OK 3 messages`, (III) `PASV`, (IV) `HEAD /a.html`. Which protocols are they, in this order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "SMTP, POP3, FTP, HTTP"
+   },
+   {
+    "l": "B",
+    "t": "SMTP, FTP, POP3, HTTP"
+   },
+   {
+    "l": "C",
+    "t": "POP3, SMTP, FTP, HTTP"
+   },
+   {
+    "l": "D",
+    "t": "HTTP, POP3, FTP, SMTP"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "`RCPT` names the reader of a mail: SMTP. This leaves A and B.",
+   "`+OK` is the way POP3 answers: A.",
+   "`PASV` is FTP and `HEAD` is HTTP, which fits."
+  ],
+  "concept": "Start with the word that only one protocol uses.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "FTP answers with three digits, never with +OK."
+   },
+   {
+    "answer": "C",
+    "why": "POP3 has no RCPT; only sending a mail needs a recipient."
+   }
+  ],
+  "blocks": [
+   "fig-words",
+   "trick-surest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which protocol uses TCP, keeps state about its user, **and** may have several TCP connections open between the same client and server?",
+  "options": [
+   {
+    "l": "A",
+    "t": "HTTP"
+   },
+   {
+    "l": "B",
+    "t": "FTP"
+   },
+   {
+    "l": "C",
+    "t": "DNS"
+   },
+   {
+    "l": "D",
+    "t": "SMTP"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Several connections: HTTP and FTP.",
+   "State: FTP knows user and folder, HTTP forgets every request.",
+   "B."
+  ],
+  "concept": "Ask one question at a time and strike.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "HTTP may open several connections, but it is stateless."
+   },
+   {
+    "answer": "D",
+    "why": "SMTP keeps state, but one talk uses one connection."
+   }
+  ],
+  "blocks": [
+   "fig-facts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A server is switched off and on between two requests of a client. With which protocols must the client begin its session again?",
+  "options": [
+   {
+    "l": "A",
+    "t": "IMAP"
+   },
+   {
+    "l": "B",
+    "t": "HTTP"
+   },
+   {
+    "l": "C",
+    "t": "FTP"
+   },
+   {
+    "l": "D",
+    "t": "DNS"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: IMAP has lost the login and the open folder.",
+   "B: every HTTP request is complete in itself.",
+   "C: FTP has lost the login and the current folder.",
+   "D: a DNS question stands alone."
+  ],
+  "concept": "Stateful: the server must remember what was said before.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The connection has to be opened again, but the next HTTP request needs nothing from the earlier ones."
+   }
+  ],
+  "blocks": [
+   "trick-restart",
+   "ex-facts-restart"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A file of 1200 Mbit goes to 32 receivers. The server sends at 40 Mbps. Each receiver takes in 20 Mbps and can send 5 Mbps. By what factor is the best possible time with peers shorter than with the server alone?",
+  "answer": 5,
+  "solution": [
+   "Server alone: max(32 · 1200/40, 1200/20) = max(960, 60) = 960 s.",
+   "Peers: max(1200/40, 1200/20, 38400/(40 + 160)) = max(30, 60, 192) = 192 s.",
+   "960/192 = **5**."
+  ],
+  "concept": "All uploads together carry N copies: NF/(u_s + Nu).",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "This compares 960 s with the time of one receiver, 60 s. The uploads need longer than that."
+   },
+   {
+    "answer": 32,
+    "why": "One copy from the server is not enough: the peers must still send the other copies to each other."
+   }
+  ],
+  "blocks": [
+   "fig-share",
+   "ex-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A laptop asks a time server. On its own clock it sends at 100 ms and gets the answer at 150 ms. On the server's clock the question arrives at 230 ms and the answer leaves at 240 ms. Let x be the offset and y the RTT, both in ms. What is x + y? Both ways take equally long.",
+  "answer": 150,
+  "solution": [
+   "Offset: ((230 − 100) + (240 − 150))/2 = (130 + 90)/2 = 110.",
+   "RTT: (150 − 100) − (240 − 230) = 40.",
+   "110 + 40 = **150**."
+  ],
+  "concept": "Add both differences and halve; subtract the time at the server from the time away.",
+  "common_wrong": [
+   {
+    "answer": 170,
+    "why": "The offset was taken as t2 − t1 = 130. This still holds the way."
+   },
+   {
+    "answer": 160,
+    "why": "The 10 ms at the server were counted as a part of the way."
+   }
+  ],
+  "blocks": [
+   "ex-login-time"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-cn-11-02-q01",
   "type": "MCQ",
   "marks": 1,

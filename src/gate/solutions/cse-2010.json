@@ -1560,7 +1560,8 @@
           "reason": "Ping is an ICMP utility answered by the IP layer, not by a server process."
         }
       ],
-      "verification": "Consistent with the widely accepted answer."
+      "verification": "Consistent with the widely accepted answer.",
+      "shortcut": "Ask which program waits on the other side. Chat, web and mail have a server program with a port. Ping is answered by the operating system.\n\n- **Works when:** exactly one option has no port.\n- **Fails when:** the chat goes from peer to peer. The question means the usual kind with a server."
     },
     "cse-2010-cs-17": {
       "approach": "RE languages are closed under union and intersection, and $L_2-L_1=L_2\\cap\\overline{L_1}$ with $\\overline{L_1}$ recursive. But $L_1-L_3=L_1\\cap\\overline{L_3}$ involves the complement of a non-recursive RE language, which is **not** RE.",
