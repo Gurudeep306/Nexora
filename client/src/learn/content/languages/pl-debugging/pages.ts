@@ -11,6 +11,21 @@ export const message: Page = {
   summary: 'An error message says what happened and where. The reason may be somewhere else.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['tick', 'What you can do already', 'Write programs that do the right thing when everything goes well.'],
+        ['question', 'What is missing', 'Someone types a word instead of a number. A file isn’t there. You write a mistake yourself.'],
+        ['search', 'Your own mistakes', 'Everybody makes them. You will learn a way to find them, not to guess.'],
+        ['umbrella', 'The world’s surprises', 'They are no mistakes of yours. But your program must have an answer.'],
+      ],
+      stops: [
+        ['Reading errors and debugging', 'You can go from “it’s wrong” to the one line that is wrong.'],
+        ['Exceptions and error values', 'You can plan what happens when a call fails.'],
+        ['Files and cleaning up', 'You can keep things on the disk, and leave nothing open behind you.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why you read the message first',
       scene: 'A teacher looks up the marks of three students. The second name is not on the list, and everything stops. The third student gets no answer.',
@@ -30,6 +45,18 @@ export const message: Page = {
         ['Bug', 'A mistake in a program. Finding and repairing it is called **debugging**.'],
         ['Crash', 'The program stops in the middle of its work.'],
         [{ any: '`null`', python: '`None`', js: '`undefined`', c: '`NULL`', cpp: '`nullptr`', go: '`nil`', rust: '`None`' }, 'It stands for “there is nothing here”.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-dbg-story-names', caption: 'Look twice: the place where it stops, and the place where it went wrong.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know when a program stops?', { any: 'More than I think: it tells me what happened, and in which line.', c: 'What happened, such as “Segmentation fault”. And I see what was printed before.', cpp: 'What happened, such as “Segmentation fault”. And I see what was printed before.' }],
+        ['Is the line where it stopped the wrong line?', 'Not always. The teacher stopped at the missing name, but the name was left out on Monday.'],
+        ['Then what does that place tell me?', 'Which value was bad **there**. That is a clue, and I can follow it.'],
+        ['Where did this value come from?', 'From a call or a line before. I ask the same question there, and go back step by step.'],
+        ['When have I gone back far enough?', 'At the first place where the values going in were good, and the one coming out was bad.'],
+        ['What do I call this?', '**Debugging**: from the message, back to the cause.'],
       ],
     },
     { t: 'viz', algo: 'pl-dbg-crash', caption: 'Move 1, **read**. The program stops where it can’t go on, not where the mistake was made.' },
@@ -60,6 +87,30 @@ export const message: Page = {
         { do: 'There is a record, so its mark can be read.', now: { s: 'the record of Ravi' }, out: '74' },
         { do: 'The next name is Zoya. `find` hands back nothing, and there is still no error.', now: { s: 'nothing' } },
         { do: 'Reading a mark now would stop the program. This one looks at `s` first.', now: { s: 'nothing' }, out: 'no Zoya' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A parcel at the wrong door',
+          ask: 'The postman can’t deliver: there is no house 71. Is the postman the problem?',
+          work: ['It stopped at the street: no house 71.', 'Where does the 71 come from? From the label.', 'Who wrote the label? The shop, from your order.', 'Your order says 17. So the shop mixed up the digits.'],
+          answer: 'No. It stopped at the postman, and it went wrong in the shop.',
+        },
+        {
+          title: 'An average that stops',
+          ask: 'The message says “division by zero” in the line `total / count`. What do you look at?',
+          work: ['The line divides, so `count` was 0.', 'Where is `count` changed? In the loop, once for each mark.', 'It stayed 0, so the loop never ran.', 'So the list was empty. Why? Look at where it was filled.'],
+          answer: 'Not at the division, but at the list that came in empty.',
+        },
+        {
+          title: 'A name that is there',
+          ask: 'The animation looked for Zoya. What happens with Asha?',
+          algo: 'pl-dbg-crash',
+          input: { name: 'Asha' },
+          answer: 'Nothing goes wrong. The same line is fine with a good value, so the line was never the cause.',
+        },
       ],
     },
     {
@@ -150,6 +201,18 @@ export const repeat: Page = {
         ['Case', 'One input, together with the answer you want.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dbg-story-phones', caption: 'Half of the prices go each time. Watch what stays wrong.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to find?', 'The step that goes wrong. For that I have to follow the program by hand.'],
+        ['Can I follow 200 prices?', 'No. But who says that all 200 are needed to make it fail?'],
+        ['How do I find out which ones are needed?', 'Take some away and run it again. If it is still wrong, those didn’t matter.'],
+        ['How many should I take away at a time?', 'One at a time could take 200 runs. Half at a time takes about 8.'],
+        ['And if it is right without that half?', 'Then something in it was needed. Put it back and throw away the other half.'],
+        ['What is left at the end?', 'The smallest input that fails. It is often so small that the cause can be seen.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-shrink', caption: 'Move 2, **repeat**. Throw away half. Still wrong? Then that half was not needed.' },
     { t: 'syntax', id: 'repeat', title: 'Write the failing case down' },
     {
@@ -168,6 +231,30 @@ export const repeat: Page = {
       goal: 'The largest is 12, but the program says 8. Make the list shorter.',
       algo: 'pl-dbg-shrink',
       input: { xs: '3 8 5 12' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Lights that go out',
+          ask: 'You plug in 8 devices, and the fuse goes. Which device is it?',
+          work: ['Take out 4. The fuse goes again: it is one of the 4 still in.', 'Take out 2 of them. It holds now: it was one of those 2.', 'Plug in one of the two. The fuse goes.'],
+          answer: 'Found after three tries, not eight.',
+        },
+        {
+          title: 'Two that only fail together',
+          ask: 'The input `4 4` prints one line too few. `4` alone is right. Can you go smaller?',
+          work: ['Take away one: right. So both are needed.', 'What is special about them? They are equal.', 'Try `4 5`: right. Try `7 7`: wrong.'],
+          answer: 'No, `4 4` is the smallest. It points at how equal numbers are handled.',
+        },
+        {
+          title: 'A shorter list',
+          ask: 'The animation had 8 numbers. How far does it get with 2 6 1 9?',
+          algo: 'pl-dbg-shrink',
+          input: { xs: '2 6 1 9' },
+          answer: 'To `2 6`, after three runs. The larger one is last, and the last number is never looked at.',
+        },
+      ],
     },
     {
       t: 'lab',
@@ -260,6 +347,18 @@ export const look: Page = {
         ['Debugger', 'A tool that freezes a program and shows its variables.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dbg-story-exams', caption: 'Your own count above, the machine’s below.' },
+    {
+      t: 'reason',
+      steps: [
+        ['I have read the code three times. Why don’t I see it?', 'Because I read what I meant. The computer does what is written.'],
+        ['What could show me the difference?', 'The values themselves, while the program runs.'],
+        ['Which values, and when?', 'One moment that comes back, such as the end of each round. And the variables the answer depends on.'],
+        ['What do I compare them with?', 'With my own count. I write it down **before** I look, or I will believe anything.'],
+        ['Which difference matters?', 'The first. From there on, everything is worked out from a wrong value.'],
+        ['How do I look inside?', 'Print the variables, or stop the program with a **debugger**. Both answer the same question.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-freeze', caption: 'Moves 3 and 4, **guess** and **look**. The first difference is where the mistake happens.' },
     { t: 'syntax', id: 'look', title: 'A line that shows you' },
     {
@@ -288,6 +387,30 @@ export const look: Page = {
         { do: 'Round 2 by hand: 70 + 80 = 150. The program has 80. This is the first difference.', now: { total: '80' }, out: 'mark 80 total 80' },
         { do: 'Round 3 is wrong as well, but that only follows from round 2.', now: { total: '60' }, out: 'mark 60 total 60' },
         { do: 'So look at the line that changes `total`. It replaces the old value and doesn’t add to it.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Water in a tank',
+          ask: 'A tank gets 5 litres an hour and should hold 20 after 4 hours. It holds 14. The notes say 5, 10, 12, 14.',
+          work: ['By hand: 5, 10, 15, 20.', 'The notes: 5, 10, 12, 14.', 'The first difference is in hour 3: 2 litres came, not 5.', 'Hour 4 is just as slow, but it is no new riddle.'],
+          answer: 'Ask what happened in hour 3.',
+        },
+        {
+          title: 'One round too few',
+          ask: 'A loop should add 1 to 4. It prints the totals 1, 3, 6 and ends with 6.',
+          work: ['By hand: 1, 3, 6, 10.', 'The three totals that are there are right.', 'The fourth is missing: the loop ended too early.', 'So look at the test of the loop, not at the adding.'],
+          answer: 'The body is fine. The loop stops one round too soon.',
+        },
+        {
+          title: 'Other marks',
+          ask: 'Freeze the same program with the marks 50 and 90. What do the variables say?',
+          algo: 'pl-dbg-freeze',
+          input: { marks: '50 90' },
+          answer: 'Say the values first, then step. The same mistake shows, whatever the marks are.',
+        },
       ],
     },
     {
@@ -373,6 +496,18 @@ export const halve: Page = {
         ['Step', 'A part of the program that takes a value and hands on a new one.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dbg-story-bill', caption: 'Two looks are enough for four steps.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know?', 'The value going in is right, and the one coming out is wrong. In between, one step spoils it.'],
+        ['What does one look tell me?', 'Whether it has happened already at that place, or not yet.'],
+        ['Where is a look worth the most?', 'After step 1 it most likely says “not yet”, and I have ruled out one step. In the middle it rules out half.'],
+        ['What do I do with the half that is left?', 'The same again: look in its middle.'],
+        ['How fast is that?', 'Each look halves what is left. 100 steps become 50, 25, 13, 7, 4, 2, 1: seven looks.'],
+        ['Do I know this from somewhere?', 'Yes, from a dictionary: open it in the middle, then in the right half. It is called **binary search**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-halves', caption: 'Still **guess** and **look**, but each look throws away half of the program.' },
     { t: 'syntax', id: 'halve', title: 'The middle of what is left' },
     {
@@ -391,6 +526,30 @@ export const halve: Page = {
       goal: 'Again eight steps, and this time step 3 is broken. Count the looks.',
       algo: 'pl-dbg-halves',
       input: { bad: '3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A garden hose',
+          ask: 'Water goes into a hose of 16 metres, and none comes out. Where is it blocked?',
+          work: ['Loosen it in the middle, at 8 m: water comes. So the block is behind that.', 'At 12 m: nothing. It lies between 8 and 12.', 'At 10 m: water. Between 10 and 12.', 'At 11 m: nothing. Between 10 and 11.'],
+          answer: 'Four looks for 16 metres.',
+        },
+        {
+          title: 'Which version broke it?',
+          ask: 'Version 1 worked, version 33 doesn’t. How many versions do you have to try at most?',
+          work: ['32 versions could be the first bad one: 2 to 33.', 'Each try halves that: 16, 8, 4, 2, 1.'],
+          answer: 'Five. `git bisect` does this for you.',
+        },
+        {
+          title: 'The last step',
+          ask: 'Eight steps again, and now step 8 is broken. Does that take more looks?',
+          algo: 'pl-dbg-halves',
+          input: { bad: '8' },
+          answer: 'No. It takes three looks wherever the mistake is.',
+        },
+      ],
     },
     {
       t: 'lab',
@@ -483,6 +642,18 @@ export const tests: Page = {
         ['Edge', 'Where a rule changes, such as between 17 and 18.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dbg-story-tickets', caption: 'The first repair helps one age and hurts another.' },
+    {
+      t: 'reason',
+      steps: [
+        ['17 is right now. Am I done?', 'I know one thing: 17 is right. The change touched a rule that other ages use too.'],
+        ['Which ages could have changed?', 'Those near the border I moved. And I may be wrong about that, so I ask for all.'],
+        ['Must I try everything from 0 to 99?', 'No. Between two borders all ages are treated alike. One on each side of a border is enough.'],
+        ['Who does all this asking?', 'The program. I write each age with its right price once, and it compares them in a moment.'],
+        ['Why keep the tests when all is well?', 'Next month I change something else. The same questions tell me at once if I broke this again.'],
+        ['What do I call this?', 'Each question with its right answer is a **test**. The border it stands at is an **edge**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-table', caption: 'Moves 5 and 6, **fix** and **test all**. One change, then every test, old ones too.' },
     { t: 'syntax', id: 'tests', title: 'Tests in a table' },
     {
@@ -511,6 +682,30 @@ export const tests: Page = {
         { do: '1900 is divisible by 4, and by 100 too, so it says no. Right again.', out: '1900 ok' },
         { do: '2000 is divisible by 100, so it says no. But 2000 was a leap year.', out: '2000 wrong' },
         { do: 'The missing rule: every 400 years, a full hundred is a leap year after all.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Free delivery',
+          ask: 'Delivery is free from 500 rupees. Which orders do you test?',
+          work: ['The edge is between 499 and 500.', 'So test 499: not free. And 500: free.', 'One far from the edge on each side: 100 and 2000.', 'And the smallest order there can be: 1.'],
+          answer: '1, 100, 499, 500 and 2000. The two in the middle find the most mistakes.',
+        },
+        {
+          title: 'Two changes at once',
+          ask: 'You change two lines, and a test that was right is wrong now. Which line did it?',
+          work: ['It could be either, or both together.', 'Take one of them back and run the tests.', 'Right again? Then it was that one.'],
+          answer: 'You can’t say without that extra run. So change one thing at a time.',
+        },
+        {
+          title: 'The year 1900',
+          ask: 'The animation asked about 2024. Is 1900 a leap year?',
+          algo: 'pl-dbg-table',
+          input: { year: '1900' },
+          answer: 'No. It can be divided by 100, but not by 400. 2000 was one.',
+        },
       ],
     },
     {
