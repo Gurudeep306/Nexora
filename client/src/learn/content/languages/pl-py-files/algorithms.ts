@@ -15,11 +15,11 @@ export const parts: Algorithm = {
   title: 'A path is more than a text',
   blurb: 'A Path knows its parts: the folder, the name, the ending.',
   legend: { window: 'asked for', active: 'joined on' },
-  inputs: [{ name: 'p', label: 'Path', type: 'string', default: 'data/2026/marks.csv', hint: 'two or three parts' }],
-  random: () => ({ p: ['data/2026/marks.csv', 'photos/goa.jpg', 'src/shop/main.py'][rint(0, 2)] }),
+  inputs: [{ name: 'p', label: 'Path', type: 'string', default: 'data/2026/may.csv', hint: 'two or three parts' }],
+  random: () => ({ p: ['data/2026/may.csv', 'photos/goa.jpg', 'src/shop/main.py'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const p = typed(inp.p, /^([\w-]{1,12}\/){1,2}[\w-]{1,8}\.\w{1,4}$/, 'Type one or two folders and a file, like data/2026/marks.csv.').split('/')
+    const p = typed(inp.p, /^([\w-]{1,12}\/){1,2}[\w-]{1,8}\.\w{1,4}$/, 'Type one or two folders and a file, like data/2026/may.csv.').split('/')
     const file = p[p.length - 1]
     const dot = file.lastIndexOf('.')
     const n = p.length
