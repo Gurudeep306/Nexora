@@ -8,7 +8,7 @@
     "nodes": [
       {
         "id": "gate",
-        "part": "post",
+        "part": "gate",
         "name": "Toll gate",
         "at": [
           0,
