@@ -1,16 +1,119 @@
 import type { Page } from '../../../types'
 
-/* Hashing, lessons 1–5: how a hash table works inside, and sets and maps. */
+/* Hashing: how a hash table works inside, and sets and maps. */
+
+export const whatIsHashing: Page = {
+  id: 'what-is-hashing',
+  title: 'What hashing is, and why it exists',
+  summary: 'Work out where a thing must be from the thing itself, and you never have to search for it. That one idea is hashing.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `You go to a courier office to collect a parcel. Three hundred parcels are waiting. You say your phone number, and the clerk walks **straight to one shelf** and picks yours up. How did they not search all 300?`,
+    },
+    {
+      t: 'md',
+      md: `## The slow ways first
+
+- **One big heap.** Pick up parcels one by one until yours turns up. With 300 parcels that is about 150 checks on average, and 300 when yours is last.
+- **A sorted row.** Keep parcels in phone-number order and halve the row each time. Finding takes about 9 checks, but every new parcel means shifting others to make room.
+
+The office gets new parcels and new customers all day. It needs **both** storing and finding to be quick.`,
+    },
+    {
+      t: 'md',
+      md: `## The clerk's trick
+
+There are ten shelves, numbered 0 to 9, and one rule: **a parcel goes on the shelf that matches the last digit of its phone number.**
+
+- **To store** 5518: the last digit is 8, so put it on shelf 8.
+- **To find** 5518: the last digit is 8, so look on shelf 8 and nowhere else.
+
+The same rule is used both times. So the parcel is always where the rule says it is.`,
+    },
+    {
+      t: 'viz',
+      algo: 'hash-parcels',
+      caption: 'First the heap, then the shelves, looking for the same parcel. Compare the two counters at the end.',
+      ask: [{ at: 'shelf', nth: 1, q: 'hash-q-parcel-shelf' }],
+    },
+    {
+      t: 'md',
+      md: `## The same office inside a computer
+
+| In the office | In the program | Here |
+|---|---|---|
+| phone number | the **key** | 5518 |
+| shelves | an array of **buckets** | 10 of them |
+| "take the last digit" | the **hash function** | key mod 10 |
+| the whole office | the **hash table** | |
+
+An array can jump to cell 8 in one step, but only if you know the number 8. The hash function supplies it: it **turns any key into an array index**.`,
+    },
+    {
+      t: 'idea',
+      md: '**Do not search for a thing: calculate where it must be.** Store with a rule, and find with the same rule.',
+      points: ['A hash function turns a key into a bucket number', 'Storing and finding both follow that number', 'You only ever look inside one bucket'],
+    },
+    {
+      t: 'md',
+      md: `## What you give up
+
+Nothing is free, and knowing the price tells you when to use it:
+
+- **Sharing.** Two numbers can end in 8. That is a *collision*, and the next lessons show how tables handle it.
+- **Order.** Shelves follow the last digit, so "who has the next higher number?" is no longer easy.
+- **Space.** You need enough shelves, or each one turns back into a heap.`,
+    },
+    {
+      t: 'md',
+      md: `## Where you already use it
+
+- **Logging in:** finding your row among millions of usernames.
+- **A browser cache:** "do I already have this picture?", asked by its address.
+- **Python's dict, JavaScript's Map, Java's HashMap:** all hash tables.
+- **Finding duplicates**, counting votes or words, matching orders to customers.
+
+The sign to watch for: you keep asking **"have I seen this?"** or **"what goes with this?"**`,
+    },
+    { t: 'check', ids: ['hash-q-why-same-rule', 'hash-q-heap-vs-shelf', 'hash-q-hash-order-lost', 'hash-q-office-match'] },
+  ],
+}
 
 export const hashFunctions: Page = {
   id: 'hash-functions',
   title: 'Hash functions',
   summary: 'Turn any key into a bucket number, so a lookup jumps straight to one small place instead of scanning everything.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `A college has 50,000 roll numbers. Is roll number **20417** enrolled? Scanning the list takes 50,000 checks. A sorted list and binary search take about 16. A **hash table** answers in about **one** step. This lesson shows the trick.`,
+    },
+    {
+      t: 'md',
+      md: `## What we need from the rule
+
+An array finds cell 6 instantly, but only for small index numbers. Keys are not like that:
+
+- roll numbers can be as large as 20,417, or 10 digits long;
+- a key may not be a number at all, like the name "asha".
+
+Giving every possible 10-digit number its own cell would need ten billion cells to store a few thousand students. So we use a **small** array and a rule that squeezes any key into its range.`,
+    },
+    {
+      t: 'md',
+      md: `## The simplest rule: the remainder
+
+Divide by the number of buckets m and keep the **remainder**. It is always between 0 and m − 1, which is exactly the range of indices.
+
+With m = 7 buckets:
+
+- 12 ÷ 7 leaves 5, so 12 goes to bucket 5.
+- 7 ÷ 7 leaves 0, so 7 goes to bucket 0.
+
+In code this is \`k % m\`, read "k mod m". The courier's "last digit" was the same rule with m = 10.`,
     },
     {
       t: 'viz',
@@ -28,6 +131,17 @@ Two keys in one bucket is a **collision**. Collisions cannot be avoided (more ke
       t: 'idea',
       md: 'A hash function sends every key to one bucket, **so a lookup checks one bucket, not the whole collection**.',
       points: ['Same key → always the same bucket', 'Different keys may collide', 'Good functions spread keys evenly'],
+    },
+    {
+      t: 'md',
+      md: `## What about words?
+
+A computer stores each letter as a number (a = 97, b = 98, …), so a word can be turned into one number first.
+
+- **Just add the letters?** Then "cab" and "abc" get the same total, and so does every rearrangement.
+- **Multiply before each add.** Take the total so far, multiply it by 31, then add the next letter. Now the position of a letter matters.
+
+The remainder then gives the bucket, as before.`,
     },
     {
       t: 'viz',
@@ -82,6 +196,13 @@ long long hash_str(const char *s, long long m) {
       title: 'Negative keys',
       md: 'In C++, Java, JavaScript and C, `-3 % 7` is `-3`, not `4`. Use `((k % m) + m) % m` (or Java\'s `Math.floorMod`) or the index goes out of range.',
     },
+    {
+      t: 'md',
+      md: `## Where hash functions work
+
+- **Sharing load:** a website sends user k to server \`hash(k) % servers\`, so the same user reaches the same machine.
+- **Checking downloads and passwords** also uses hashes, but *cryptographic* ones, built so nobody can find a key from its hash. Table hashes only need to be quick and even.`,
+    },
     { t: 'check', ids: ['hash-q-same-key', 'hash-q-collision-why', 'hash-q-neg-mod', 'hash-q-string-order', 'hash-q-good-hash'] },
     {
       t: 'deeper',
@@ -118,11 +239,35 @@ export const chaining: Page = {
   id: 'chaining',
   title: 'Separate chaining',
   summary: 'Each bucket keeps a small list. Insert, find and delete hash the key, then walk only that one list.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `Two keys landed in the same bucket. The simplest fix: let a bucket hold **a list** of keys. Java's \`HashMap\` and C++'s \`unordered_map\` both work this way.`,
+    },
+    {
+      t: 'md',
+      md: `## Why this happens at all
+
+Put 8 keys into 7 buckets, and some bucket must hold two: there is simply no eighth bucket. So a collision is not a mistake in the hash function. It is normal, and the table needs a plan for it.
+
+What must the plan guarantee?
+
+- **Nothing is lost:** the second key must not overwrite the first.
+- **Everything can be found again** by starting from its own bucket.`,
+    },
+    {
+      t: 'md',
+      md: `## The idea: a bucket is a small box, not a single seat
+
+Think of a post office with pigeonholes, one per street. Letters for the same street share a hole. To find yours, go to your street's hole and flip through the few letters **in that hole only**.
+
+A bucket works the same way:
+
+1. Hash the key to get its bucket.
+2. Look through that bucket's list, comparing the real keys.
+
+Step 2 matters: sharing a bucket does not mean being equal.`,
     },
     {
       t: 'viz',
@@ -212,6 +357,17 @@ void removek(int k) {
         { op: 'memory', time: 'O(n + m)', space: 'chains + bucket array' },
       ],
     },
+    {
+      t: 'md',
+      md: `## Is this really fast?
+
+It depends on how long the lists get.
+
+- 1,000 keys in 1,000 buckets: about 1 key per list.
+- 1,000 keys in 10 buckets: about 100 per list, which is a slow search again.
+
+So chaining is fast as long as there are **about as many buckets as keys**. Java's \`HashMap\` and C++'s \`unordered_map\` both watch this ratio; the load factor lesson shows how.`,
+    },
     { t: 'check', ids: ['hash-q-chain-where', 'hash-q-chain-worst', 'hash-q-chain-avg', 'hash-q-chain-order'] },
     {
       t: 'deeper',
@@ -226,7 +382,7 @@ For one bucket, each of the n keys lands in it with probability 1/m, so its expe
 - **Unsuccessful search** walks one whole chain: expected α comparisons, plus 1 for the hash: Θ(1 + α).
 - **Successful search** for a random stored key x: it compares x with the keys inserted after x into the same bucket, plus x itself. On average that is $1 + \\frac{n-1}{2m} \\le 1 + \\frac{\\alpha}{2}$.
 
-So if the table keeps α ≤ a constant (the next lessons), every operation is **O(1) on average**. The worst case is still O(n): nothing stops all keys from hashing alike, which lesson 9 shows.`,
+So if the table keeps α ≤ a constant (the next lessons), every operation is **O(1) on average**. The worst case is still O(n): nothing stops all keys from hashing alike, which the pitfalls lesson shows.`,
         },
       ],
     },
@@ -237,11 +393,33 @@ export const openAddressing: Page = {
   id: 'open-addressing',
   title: 'Open addressing',
   summary: 'Keys live in the array itself; a taken slot sends us to the next slot on a probe path. Deletes leave tombstones.',
-  minutes: 12,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
       md: `Chains cost a pointer per key and scatter keys around memory. **Open addressing** keeps every key inside one array: if your slot is taken, try the next one. Python's \`dict\` and Rust's \`HashMap\` work this way.`,
+    },
+    {
+      t: 'md',
+      md: `## The picture: your seat is taken
+
+You walk into a cinema with seat 10 in mind. Someone is sitting there. You do not build a second storey on seat 10; you take **the next free seat**: 11, or 12.
+
+Now a friend comes looking for you. They know you wanted 10, so they:
+
+1. check seat 10: not you;
+2. check 11, then 12: found.
+
+What if they reach an **empty** seat first? Then you never came. If you had, you would have sat there.`,
+    },
+    {
+      t: 'md',
+      md: `## Turning it into rules
+
+- **Insert:** start at slot h(k). While it is taken, move one to the right, going round at the end.
+- **Find:** walk the same way. Stop when you see the key (found) or an empty slot (not here).
+
+Both walks follow the same path, so a key is always met before the first empty slot. Everything in this lesson protects that one promise.`,
     },
     {
       t: 'viz',
@@ -363,6 +541,19 @@ void add(long long k) {
 void removek(long long k) { int s = slot(k); if (s >= 0) t[s] = -2; }`,
       },
     },
+    {
+      t: 'md',
+      md: `## Chains or probing?
+
+| | Chaining | Open addressing |
+|---|---|---|
+| where keys live | lists beside the table | inside the array |
+| nearly full table | slows down gently | slows down sharply |
+| deleting | simple | needs tombstones |
+| memory reads | jump to each list node | neighbours, already in the CPU cache |
+
+Neighbouring slots are cheap to read, which is why many modern tables choose probing and simply keep more empty slots.`,
+    },
     { t: 'check', ids: ['hash-q-tombstone', 'hash-q-probe-order', 'hash-q-cluster', 'hash-q-oa-full'] },
     {
       t: 'deeper',
@@ -392,11 +583,34 @@ export const loadFactor: Page = {
   id: 'load-factor',
   title: 'Load factor and rehashing',
   summary: 'Keep n/m small by doubling the table when it fills up. Each doubling is slow, but rare, so inserts stay O(1) on average.',
-  minutes: 9,
+  minutes: 12,
   blocks: [
     {
       t: 'md',
       md: `A table with 8 buckets is fast for 8 keys. With 8,000 keys every chain holds about 1,000. The table must **grow** as keys arrive. But growing means moving every key. How can that still be O(1)?`,
+    },
+    {
+      t: 'md',
+      md: `## Feel the problem
+
+Think of a school with 8 classrooms.
+
+- **8 students:** one per room. Finding someone is instant.
+- **80 students:** ten per room. Fine, but slower.
+- **8,000 students:** a thousand per room. Knowing the room hardly helps.
+
+What changed is not the number of students but **students per room**. For a table this is the **load factor**: keys ÷ buckets, written n/m. It is the average number of keys you meet in one bucket.`,
+    },
+    {
+      t: 'md',
+      md: `## The fix, and its catch
+
+When it gets crowded, build a bigger school. But the room rule was "number mod 8". With 16 rooms it becomes "number mod 16", so **every student must be placed again**: 13 moves from room 5 to room 13.
+
+That is one expensive day. The question is how often it happens:
+
+- Add **one** room each time: you move everybody, every time.
+- **Double** the rooms: after moving 1,000 people, the next move is 1,000 arrivals away.`,
     },
     {
       t: 'viz',
@@ -438,6 +652,14 @@ void maybe_grow(void) {
 }`,
       },
     },
+    {
+      t: 'md',
+      md: `## Where this shows up
+
+- **You know the size?** Reserve it first. Reading 2 lakh rows into a map with \`reserve(200000)\` avoids every move on the way.
+- **A sudden pause.** One insert in thousands is slow because it triggers the move. Redis, which must answer quickly every time, moves a few keys per operation instead.
+- **Growing arrays** (\`vector\`, \`ArrayList\`, Python lists) use exactly the same doubling trick.`,
+    },
     { t: 'check', ids: ['hash-q-alpha', 'hash-q-grow-factor', 'hash-q-reserve', 'hash-q-rehash-why'] },
     {
       t: 'deeper',
@@ -472,11 +694,38 @@ export const setsMaps: Page = {
   id: 'sets-maps',
   title: 'Sets and maps in five languages',
   summary: 'The hash set answers "have I seen it?" and the hash map answers "what do I know about it?", each in O(1) on average.',
-  minutes: 11,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
       md: `You will rarely build a hash table yourself. Every language ships two: a **set** (is x present?) and a **map** (what value goes with key x?). Knowing them cold turns many O(n²) solutions into O(n).`,
+    },
+    {
+      t: 'md',
+      md: `## Two questions, two tools
+
+At a school gate the guard keeps a list of who has entered. There are only two things people ask:
+
+- **"Has Asha come in?"** Yes or no. The guard needs only the names: a **set**.
+- **"When did Asha come in?"** The guard needs a note beside each name: a **map** from name to time.
+
+A set is a map without the notes. Inside, both are the hash table you have just built.`,
+    },
+    {
+      t: 'md',
+      md: `## The habit that makes code slow
+
+Many slow programs contain this hidden loop: *for each value, look back through all earlier values to see if it was there.*
+
+For 10⁵ values that is about 5 × 10⁹ looks. Yet you only wanted to know one thing: **seen it, or not?**
+
+So remember as you go:
+
+1. Keep an empty set.
+2. For each value, ask the set.
+3. Then add the value to it.
+
+One question per value, 10⁵ in all.`,
     },
     {
       t: 'viz',
@@ -537,9 +786,30 @@ int *hit = bsearch(&x, a, n, sizeof(int), cmp);`,
       },
     },
     {
+      t: 'md',
+      md: `## A set can do more than spot repeats
+
+Seats 4, 1, 3, 2 and 9 are booked. How long is the longest run of seats in a row? Sorting answers it, but a set can too:
+
+- Start at 9: is 10 booked? No. Run of 1.
+- Start at 4: seat 3 is booked, so 4 is in the **middle** of a run. Skip it.
+- Start at 1: seat 0 is not booked, so a run starts here. 2, 3 and 4 are there: run of 4.
+
+Counting only from true starts is what keeps it quick.`,
+    },
+    {
       t: 'viz',
       algo: 'hash-consecutive',
       caption: 'Longest run of consecutive numbers in O(n): start counting only where x − 1 is missing.',
+    },
+    {
+      t: 'md',
+      md: `## Which one do I pick?
+
+- "Is it there?", "how many different?", "remove repeats" → **set**.
+- "How many of each?", "where was it?", "what belongs to it?" → **map**.
+- Also need them **in order**, or the next larger key → the sorted versions (\`map\`, \`TreeMap\`).
+- Keys are small whole numbers, like marks 0 to 100 → a plain **array** is the simplest map of all.`,
     },
     { t: 'check', ids: ['hash-q-set-or-map', 'hash-q-ordered', 'hash-q-unhashable', 'hash-q-consec-cost', 'hash-q-js-keys'] },
     {

@@ -1,16 +1,39 @@
 import type { Page } from '../../../types'
 
-/* Hashing, lessons 6–11: the patterns, the pitfalls, the cheatsheet and the test. */
+/* Hashing: the patterns, the pitfalls, the cheatsheet and the test. */
 
 export const frequency: Page = {
   id: 'frequency',
   title: 'Frequency counting',
   summary: 'Count how often each value appears in one pass, then answer questions from the counts: anagrams, first unique, most frequent.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `"Which letter appears only once?" "Are these two words made of the same letters?" "Which roll number was entered most often?" All three are answered the same way: **count first, then read the counts.**`,
+    },
+    {
+      t: 'md',
+      md: `## How you would count by hand
+
+A class votes for its representative. Nobody compares every ballot with every other ballot. You write the names on the board and add a **tally mark** for each ballot:
+
+1. Read a ballot.
+2. Find that name on the board (or write it, if new).
+3. Add one mark.
+
+After one pass through the ballots the board knows everything: who won, who got one vote, whether two booths voted the same way.`,
+    },
+    {
+      t: 'md',
+      md: `## Why this beats comparing
+
+Take "swiss" and ask which letter appears only once.
+
+- **Comparing:** for every letter, scan the whole word again. A word of n letters costs n × n looks.
+- **Counting:** s = 3, w = 1, i = 1 after one pass. Then read the word once more, in order, and stop at the first letter whose count is 1: **w**.
+
+The board is a map from letter to count. The slow part, looking back, has disappeared.`,
     },
     {
       t: 'viz',
@@ -22,6 +45,14 @@ export const frequency: Page = {
       t: 'idea',
       md: '**Build a count map in one pass, then answer from it.** Two O(n) passes beat one O(n²) nested loop.',
       points: ['Letters only? An array of 26 counts is the fastest map', 'Compare two counts to test anagrams', 'Keep the original order in a second pass'],
+    },
+    {
+      t: 'md',
+      md: `## Comparing two piles
+
+Is "listen" made of the same letters as "silent"? Order does not matter, only **how many of each**.
+
+Use one board for both words. Add a mark for each letter of the first word and rub one out for each letter of the second. If the board ends at **all zeros**, the two words used exactly the same letters.`,
     },
     {
       t: 'viz',
@@ -67,6 +98,15 @@ for (int x = 0; x <= MAXV; x++)
       kind: 'interview',
       md: 'Asked "top k frequent"? Count first, then either sort the (value, count) pairs, use a heap of size k, or bucket the values by count (counts are at most n): O(n).',
     },
+    {
+      t: 'md',
+      md: `## Where counting is the real job
+
+- **Trending topics:** count each hashtag, then take the largest counts.
+- **Stock:** +1 when an item arrives, −1 when it is sold; a negative count means a mistake.
+- **Spotting a fault:** the machine that appears most often in an error log.
+- **Compression:** Huffman coding begins by counting letters, so that common ones get short codes.`,
+    },
     { t: 'check', ids: ['hash-q-anagram-trace', 'hash-q-array26', 'hash-q-ransom', 'hash-q-topk-bucket'] },
     {
       t: 'deeper',
@@ -89,11 +129,37 @@ export const twoSum: Page = {
   id: 'two-sum',
   title: 'The two-sum family',
   summary: 'For each value, look up the partner it needs among the values already seen: pairs, counts of pairs, differences and XORs in one pass.',
-  minutes: 12,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
       md: `Find two marks in a list that add up to exactly 21. Trying every pair works, but 10⁵ marks means 5 × 10⁹ pairs. The trick: when you are at value x, you know **exactly** which partner you need: 21 − x.`,
+    },
+    {
+      t: 'md',
+      md: `## Think of finding one shoe
+
+You hold a left shoe, size 8. Do you compare every shoe in the shop with every other shoe? No. You know exactly what you need, **a right shoe, size 8**, and you ask for that.
+
+Numbers work the same way. With target 21:
+
+- holding 9, the partner must be 12;
+- holding 15, the partner must be 6.
+
+There is only one possible partner. So "find a pair" becomes **"is this one value here?"**, and a hash map answers that in one step.`,
+    },
+    {
+      t: 'md',
+      md: `## Do it by hand
+
+Marks 9, 4, 15, 12 and target 21. Keep a list of marks already seen.
+
+1. **9** needs 12. Seen? No. Remember 9.
+2. **4** needs 17. Seen? No. Remember 4.
+3. **15** needs 6. Seen? No. Remember 15.
+4. **12** needs 9. Seen? **Yes.** The pair is 9 and 12.
+
+We never looked ahead. The later value of a pair always finds the earlier one.`,
     },
     {
       t: 'viz',
@@ -161,9 +227,27 @@ long long count_pairs(const int *a, int n, long long k) {
       },
     },
     {
+      t: 'md',
+      md: `## When the question is "how many pairs?"
+
+Suppose 9 has already appeared three times, and now 12 arrives. It pairs with **each** of the three, so it adds 3 pairs at once.
+
+So the map should remember more than "yes, seen". It should remember **how many times**.`,
+    },
+    {
       t: 'viz',
       algo: 'hash-pair-count',
       caption: 'Counting instead of finding: every earlier copy of the partner makes one more pair.',
+    },
+    {
+      t: 'md',
+      md: `## Where the partner idea is used
+
+- **Matching payments:** a bank finds the refund (−₹500) that cancels a charge (₹500).
+- **Fixed budgets:** two items that use up a voucher exactly.
+- **Bigger sums:** 3-sum fixes one value, then asks for a pair; "sum of a stretch is k" asks for an earlier running total.
+
+Whenever a rule links two things and one of them is known, **solve for the other and look it up**.`,
     },
     { t: 'check', ids: ['hash-q-twosum-self', 'hash-q-pairs-trace', 'hash-q-diff-partner', 'hash-q-xor-partner', 'hash-q-twosum-sorted'] },
     {
@@ -197,11 +281,34 @@ export const grouping: Page = {
   id: 'grouping',
   title: 'Grouping by a key',
   summary: 'Design a key that is equal exactly for the things that belong together, then let a map collect each group.',
-  minutes: 11,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `"eat", "tea" and "ate" belong together; "tan" does not. Comparing every word with every other is slow. Instead give each word a **label** that all its anagrams share. Then a map does the grouping for you.`,
+    },
+    {
+      t: 'md',
+      md: `## How a post office sorts
+
+A sorter does not compare letters with each other. Each letter carries a **PIN code**, and the sorter drops it into the box with that code. Letters for the same area meet in the same box without ever being compared.
+
+For words we have to invent the PIN code. It must follow one rule:
+
+- words that belong together get the **same** code;
+- words that do not get **different** codes.`,
+    },
+    {
+      t: 'md',
+      md: `## Finding a code for anagrams
+
+What do "eat", "tea" and "ate" share? Not their order. They share their **letters**. So throw the order away: write the letters alphabetically.
+
+- eat → **aet**
+- tea → **aet**
+- tan → **ant**
+
+"aet" is the code. Use it as the map's key, and let the value be the list of words found so far.`,
     },
     {
       t: 'viz',
@@ -270,9 +377,28 @@ void group(Item *it, int n) {
       },
     },
     {
+      t: 'md',
+      md: `## Same shape instead of same letters
+
+"egg" and "add" share no letters, but they have the same **shape**: one letter, then another one twice. Can each letter of the first word be swapped for one letter of the second, consistently?
+
+Write down each swap the first time you see it (e → a, g → d) and check it every time after. Two different letters must not both turn into the same one, so check the other direction too.`,
+    },
+    {
       t: 'viz',
       algo: 'hash-isomorphic',
       caption: 'A one-to-one match needs two maps: s → t and t → s. Try s = badc, t = baba to see the second map catch a clash.',
+    },
+    {
+      t: 'md',
+      md: `## Where you meet it
+
+- **Duplicate customers:** group by the phone number with spaces and +91 removed.
+- **Duplicate photos:** group files by a hash of their contents.
+- **SQL's \`GROUP BY city\`:** the database builds this very map.
+- **Error reports:** crashes with the same cause are filed under one signature.
+
+The hard part is always the same question: **what should two things share to belong together?**`,
     },
     { t: 'check', ids: ['hash-q-key-design', 'hash-q-count-key', 'hash-q-shape-key', 'hash-q-two-maps'] },
     {
@@ -299,11 +425,28 @@ export const pitfalls: Page = {
   id: 'pitfalls',
   title: 'Hashing pitfalls: bad keys and anti-hash tests',
   summary: 'O(1) is an average. Keys that all collide make every operation O(n); know how it happens and how to defend.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `Your hash map solution passed every sample, then timed out on test 37. Nothing was wrong with your logic. Someone chose keys that all land in **one bucket**. Here is what that does.`,
+    },
+    {
+      t: 'md',
+      md: `## What "O(1) on average" hides
+
+Go back to the courier office with shelves chosen by last digit. It works because phone numbers end in all sorts of digits.
+
+Now suppose a company sends 300 parcels, and every number ends in 0. They all go to shelf 0. The rule has not changed and the clerk makes no mistakes, but the office is **one big heap** again.
+
+So the speed of a hash table rests on a hope: **that the keys spread out.** Usually they do. This lesson is about when they do not.`,
+    },
+    {
+      t: 'md',
+      md: `## Two ways it goes wrong
+
+- **By accident.** The keys share a pattern: all even, all multiples of 100, all addresses ending the same way.
+- **On purpose.** If the hash rule is public, someone can choose keys that collide. In 2011 researchers showed that a small web request built this way could keep a server busy for minutes, and many languages changed their string hashing because of it.`,
     },
     {
       t: 'viz',
@@ -315,6 +458,12 @@ export const pitfalls: Page = {
       t: 'idea',
       md: 'O(1) is an **average over keys you did not choose**. Keys that all collide make each operation O(n) and n operations O(n²).',
       points: ['Contest judges build such keys on purpose', 'Defend with a randomly seeded hash', 'Or use an ordered map: O(log n) guaranteed'],
+    },
+    {
+      t: 'md',
+      md: `## The defence: a secret rule
+
+The attacker needs to know the rule. So pick the rule **at random when the program starts**, by mixing a secret number (a *seed*) into every hash. Inside one run the rule never changes, so finding still works. But nobody can prepare bad keys for a rule they cannot see.`,
     },
     {
       t: 'code',
