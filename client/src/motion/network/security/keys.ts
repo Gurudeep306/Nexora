@@ -106,7 +106,7 @@ function factorSteps(N: number, phi: number): Lesson {
   }
   step('Multiply φ out', 'φ is (p − 1)(q − 1). The two unknown primes appear as product and as sum. The product is n, and n is known.', 'a', String.raw`\varphi = \now{pq} - (p+q) + 1`, String.raw`\varphi = n - (p+q) + 1`)
   step('So the sum is known', 'Solve for p + q: n − φ + 1.', 'b', String.raw`p + q = ${N} - ${phi} + 1 = \now{${x.sum}}`, String.raw`p + q = ${x.sum}`)
-  step('Sum and product give the difference', '(p − q)² = (p + q)² − 4pq. Everything on the right is known.', 'c', String.raw`(p-q)^2 = ${x.sum}^2 - 4 \cdot ${N} = \now{${x.square}}`, String.raw`p - q = \sqrt{${x.square}} = ${x.root}`)
+  step('Sum and product give the difference', '(p − q)² = (p + q)² − 4pq. Everything on the right is known.', 'c', String.raw`${x.sum}^2 - 4 \cdot ${N} = \now{${x.square}}`, String.raw`p - q = \sqrt{${x.square}} = ${x.root}`)
   step('Half the sum, half the difference', 'Sum plus difference is 2p, sum minus difference is 2q.', 'd', String.raw`p = \tfrac{${x.sum} + ${x.root}}{2} = \now{${x.p}}`, String.raw`p = ${x.p}`)
   step('And the other one', `Check it: ${x.p} · ${x.q} = ${N}.`, 'e', String.raw`q = \tfrac{${x.sum} - ${x.root}}{2} = \now{${x.q}}`, '', `${x.p} and ${x.q}`)
   return n.done()

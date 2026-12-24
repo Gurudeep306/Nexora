@@ -17,14 +17,58 @@ sources:
 updated: "2026-12-23"
 ---
 
-A page is not one thing. It is an HTML file that names other files, and each of them must be asked for. This lesson
-counts the requests, the connections and the round trips of any page.
+You open a news page. First comes the text, then the pictures drop in one after another. The line is fast, so why does it not all come at once?
 
-*Scope: GATE 2027.*
+*Scope: GATE 2027.* You have the address from [DNS](lesson:dns) and a connection from TCP. Now the page itself is fetched.
 
-HTTP runs over **TCP, port 80** (443 when encrypted). The browser sends a request, the server sends an answer.
+:::why{#why}
+- **The problem:** A page is not one thing. It is an HTML file that names other files: pictures, styles, programs. Each of them must be asked for.
+- **The obvious way:** For every file open a connection, ask, take the answer, close.
+- **Where it hurts:** Opening costs a whole round trip before anything is asked. With 50 files and 100 ms for each round trip, 5 seconds go into greetings alone.
+- **The idea:** Stay connected and ask again and again. Better still, do not even wait for one answer before the next question.
+:::
+
+:::terms{#terms}
+- **HTTP:** The language of browsers and web servers. It runs over TCP, port 80, or 443 when encrypted.
+- **Object:** One file of a page, such as a picture. It has its own address.
+- **RTT:** The time for one round trip: a small message there, and its answer back.
+- **Persistent:** The connection stays open for the next request. Non-persistent: it is closed after each answer.
+- **Pipelining:** Sending the next request before the last answer has come.
+- **Cache:** A place near you that keeps copies of files.
+:::
+
+## Ordering by phone
+
+Four dishes from a restaurant, and you do not know the menu yet.
+
+:::machine{#fig-menu spec="cn-11-story-menu" depth="quick"}
+:::
+
+- The **menu** comes first. You cannot order what you do not know, and it is the same with the HTML file.
+- The dishes were the same each time. Only the number of trips changed.
+
+## From one file to a whole page
+
+1. **One connection for each file.** *Fails:* every file pays for its own handshake.
+2. **Several such connections side by side.** Better: k files travel at the same time. *Still:* each one has its own handshake.
+3. **Keep one open.** Only one handshake. *Still:* each file waits for the one before.
+4. **Ask for all at once.** One round trip for all requests. *Still:* a slow first answer blocks the others, because answers come in order.
+5. **Do not ask at all.** If a fresh copy is near, no trip is needed. That is the cache.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Think in trips, not in bytes. For small files the packing is nothing and the way is everything. So the art of a fast page is to go fewer times.
+:::
+
+:::world{#world}
+- **See it yourself:** Press F12 in the browser, open “Network” and load a page. Each line is one request, with its status and its time.
+- **Second visit:** Many lines there say that they come from the cache, or have the status 304, “not changed”. So the page is faster.
+- **HTTP/2:** Sends many answers mixed over one connection, so that a slow one no longer blocks the rest.
+- **HTTP/3:** Runs over QUIC on UDP, to save round trips at the start.
+:::
 
 ## How many requests, how many connections?
+
+**Picture it:** a page shows three pictures. You press Enter once. How often does the browser really ask, and how many connections does it open for that? These are two different numbers, and questions like to mix them up.
 
 Each file needs its own request. The connection is another matter: a **persistent** one stays open for the next request,
 a **non-persistent** one is closed after each answer.
@@ -121,6 +165,8 @@ First 1 alone, then 3, then 3.
 
 ## How many round trips?
 
+**Picture it:** the server stands on another continent, and one round trip takes 200 ms. The files are tiny. So the waiting time is almost only trips. Count them, and you know the time.
+
 Opening a connection costs one RTT. Asking and receiving costs one more: the request travels with the last ACK of the
 handshake.
 
@@ -135,6 +181,8 @@ handshake.
 | Non-persistent, k at a time | $2\lceil N/k\rceil$ |
 | Persistent | $N$ |
 | Persistent with pipelining | $1$ |
+
+The 2 in the first two rows is “hello” plus “the file”. A persistent connection has said hello already, so only 1 is left for each file, and with pipelining 1 for all.
 
 ::::example{#ex-time level="medium" title="Four objects in every mode" depth="quick"}
 N = 4 small objects on one server, address known. Find the time in each mode, with k = 2 for the parallel one.
@@ -227,6 +275,8 @@ Persistent: 100 + 3 · (100 + 80) = 640 ms.
 
 ## True or false about HTTP
 
+**Picture it:** you log in to a shop, and the next click still knows you. So the server must remember you, one would think. HTTP itself does not. The browser says it again with every request, in a cookie.
+
 HTTP is text. Read one exchange once, and most statements are decided.
 
 :::machine{#fig-read spec="cn-11-http-read" depth="quick"}
@@ -314,6 +364,8 @@ The first starts at 90 ms. The second is ready at 10 ms and waits.
 
 ## What does a cache save?
 
+**Picture it:** in the morning 100 students of a hostel open the same page. The same picture crosses the slow line to the Internet 100 times. If a machine in the hostel kept a copy, once would be enough.
+
 A **web cache** keeps copies near the users. A fresh copy is given out at once. An old one is checked with a **conditional GET**:
 “send it only if it has changed”.
 
@@ -325,6 +377,8 @@ A **web cache** keeps copies near the users. A fresh copy is given out at once. 
 
 **Rule:** with hit ratio h, $T = h\,T_{hit} + (1-h)\,T_{miss}$, and only the share $1-h$ of the traffic
 crosses the link to the Internet.
+
+In words: of 100 requests, h of them are quick and the rest are slow, and T is the average. Even h = 0.4 takes 40% of the load off the line, and a line that is less full also gets quicker.
 
 ::::example{#ex-cache level="easy" title="The average request" depth="quick"}
 A hit takes 10 ms, a miss 210 ms, and 60% of the requests are hits. What is the mean time?

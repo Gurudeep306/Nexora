@@ -16,12 +16,57 @@ sources:
 updated: "2026-12-24"
 ---
 
-OSI has two layers between transport and application. TCP/IP has none, yet their jobs did not vanish. This lesson shows each job
-and who does it now.
+Your friend in the USA stands at the airport on 4 March. You arrive on 3 April. Your message was “03/04”, and it came through without a single wrong letter.
 
-*Scope: GATE support.*
+*Scope: GATE support.* TCP delivers bytes. This last lesson of the chapter asks what can still go wrong after that.
+
+:::why{#why}
+- **The problem:** Two programs can receive every bit and still not understand each other. And a talk of an hour can break after 50 minutes.
+- **The obvious way:** Let each program care for it as it likes.
+- **Where it hurts:** One machine writes the number 1, and another one reads 16,777,216. A transfer of 90 pages breaks at page 89 and starts from the first page.
+- **The idea:** Agree on one form for the way, and on points from which you can go on. The OSI model gives each of these jobs a layer of its own.
+:::
+
+:::terms{#terms}
+- **Session layer:** OSI layer 5. It keeps a talk in order: who may speak, and where to go on after a break.
+- **Presentation layer:** OSI layer 6. It cares for the form of data: numbers, letters, size, secrecy.
+- **Checkpoint:** A point up to which both sides agree that all is safe.
+- **Byte order:** Which part of a number comes first in memory: the big one or the small one.
+- **UTF-8:** The common way to write the letters of all scripts as bytes.
+:::
+
+## Everything arrived, and still wrong
+
+:::machine{#fig-date spec="cn-11-story-date" depth="quick"}
+:::
+
+- The first trouble is about **meaning**. No checksum finds it, because no bit is wrong.
+- The second is about **time**. A long talk needs places from which it can go on.
+
+## Two jobs that TCP leaves open
+
+1. **Send your own form.** *Fails:* the other machine reads it in its own way.
+2. **Let the receiver know all forms.** *Fails:* with 10 kinds of machines everyone needs 10 translations.
+3. **One form for the way.** Each machine needs only two translations: into it and out of it. That is **presentation**.
+4. **Start again after a break.** *Fails:* a long transfer over a bad line may never end.
+5. **Agree on checkpoints.** After a break you lose only what came after the last one. That is the **session**.
+
+TCP/IP has no layers for this. The jobs did not vanish: programs and libraries do them.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Presentation is the common language of a meeting: everybody translates only into it. Session is the chairperson who says whose turn it is, and where the meeting stopped yesterday.
+:::
+
+:::world{#world}
+- **Strange letters:** If a page shows `â‚¹` where a ₹ should be, the bytes are right. They were written as UTF-8 and read in an older alphabet.
+- **A download that goes on:** After a break the browser asks only for the missing bytes. That is a checkpoint in use.
+- **Staying logged in:** A cookie keeps your session with a website over many connections.
+- **Programs in C:** `htons` and `htonl` turn numbers into the order of the network before they are sent.
+:::
 
 ## Session: who talks, and from where to go on
+
+**Picture it:** a file of 100 pages goes over a line that breaks now and then. Where does the second try begin? That depends only on what both sides had agreed on **before** the break.
 
 The session layer keeps one **talk** alive, even when the connection below it breaks. It sets **checkpoints**: both sides
 agree what has safely arrived.
@@ -31,6 +76,8 @@ agree what has safely arrived.
 
 **Rule:** a break after b pages with a checkpoint every k pages costs **b mod k** pages again. Without checkpoints it costs
 all b.
+
+In words: b mod k is what came after the last checkpoint. Close checkpoints lose little, but each of them costs a message. Far ones cost little and lose much.
 
 ::::example{#ex-resume level="easy" title="A long night" depth="quick"}
 200 pages, a checkpoint every 10. The line breaks after page 187. How many pages are sent in all?
@@ -104,6 +151,8 @@ k = 10: 100 + 5 + 9 = 114 s.
 :::
 
 ## Presentation: the same meaning
+
+**Picture it:** you write 258 into memory. Some machines store the big part first: 1, 2. Others store the small part first: 2, 1. Each reads its own numbers correctly. Now one sends its bytes to the other.
 
 All bits can arrive correctly and still mean something else. The presentation layer agrees on **one form for the wire**.
 
@@ -189,6 +238,8 @@ A Hindi character takes 3 bytes, an English letter 1.
 
 ## Presentation: smaller and secret
 
+**Picture it:** two more things can be done to the form of data. Make it shorter, so that it travels faster. Make it unreadable for everybody else. If you want both, does the order matter?
+
 :::machine{#fig-pack spec="cn-11-present-pack" depth="quick"}
 :::
 
@@ -197,6 +248,8 @@ A Hindi character takes 3 bytes, an English letter 1.
 
 **Rule:** **compress first, then encrypt.** Compressing lives from patterns, and a good cipher leaves none. Compressing at speed C to
 the share r of the size saves time on a link of rate R when $C > \frac{R}{1-r}$.
+
+The condition in words: packing must be quick enough. If the line is slow, almost any packing pays. If the line is very fast, the packing itself becomes the slowest step.
 
 ::::example{#ex-pack level="easy" title="Pack a file by hand" depth="quick"}
 Write BBBBBBBBAAAA with run lengths. What share of the size is left?
@@ -270,6 +323,8 @@ R = 100: 0.8 + 0.32 = 1.12 s against 0.8 s.
 :::
 
 ## Where are these jobs today?
+
+**Picture it:** the exam names a job and asks for its layer. In the OSI model there are seven layers for the answer, in the Internet only four or five. The same job has two right answers, depending on the model.
 
 :::machine{#fig-homes spec="cn-11-present-homes" depth="quick"}
 :::

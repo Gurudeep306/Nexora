@@ -16,12 +16,58 @@ sources:
 updated: "2026-12-24"
 ---
 
-Everything on a cable can be copied. A **key** makes the copy useless. This lesson shows who needs which key, and works out the
-two famous methods with numbers small enough for paper.
+You sit in a café and pay for a book over its Wi-Fi. Your card number travels through the air, through the café's router and through a dozen machines of strangers. Any of them could copy it. Why is that not a disaster?
 
-*Scope: GATE support.*
+*Scope: GATE support.* Until now every protocol cared for loss, order and speed. This chapter is about people who read, change or fake what is on the way.
+
+:::why{#why}
+- **The problem:** Everything on a cable or in the air can be copied, and nobody notices a copy.
+- **The obvious way:** Agree on a secret key, lock the message with it, and let the other side open it.
+- **Where it hurts:** The other side needs the key first. You have never met the shop. If you send the key over the same line, it is copied too.
+- **The idea:** Use two keys that belong together. The one that locks may be known to everybody. The one that opens never leaves its owner.
+:::
+
+:::terms{#terms}
+- **Encrypt, decrypt:** To lock a message so that it looks like noise, and to open it again.
+- **Key:** A number that steers the locking. The method may be public, the key is what counts.
+- **Secret key (symmetric):** The same key locks and opens.
+- **Public and private key:** A pair. What one of them locks, only the other one opens.
+- **mod n:** The rest after dividing by n. 17 mod 5 is 2. All sums of this lesson are done with rests.
+- **Prime:** A number with no divisor except 1 and itself, such as 7 or 11.
+:::
+
+## A padlock in the post
+
+Asha wants to send Ben a secret, and everything goes through the hands of Eve.
+
+:::machine{#fig-padlock spec="cn-12-story-padlock" depth="quick"}
+:::
+
+- A lock alone did not help. The question was always: **how does the key get there?**
+- With the open padlock no key travels at all. Eve may have as many padlocks as she likes.
+
+## From one key to a pair
+
+1. **A secret method.** *Fails:* sooner or later somebody finds out how it works, and then everything is open.
+2. **A public method with a secret key.** Now only the key must be kept. *Fails:* it has to reach the other side first.
+3. **A key for every pair of people.** *Fails:* with 1,000 people that is almost half a million keys.
+4. **A pair of keys for each person.** The public one goes to everybody. That solves both troubles. *Price:* the sums are slow.
+5. **Take both.** Use the slow pair once, to agree on a secret key. Then use the fast secret key for the data.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+The public key is an open padlock, and you hand out copies to everyone. The private key is the only key that opens it. Whoever clicks the lock shut cannot open it again, not even the sender.
+:::
+
+:::world{#world}
+- **HTTPS:** The browser and the shop use public keys for the first steps, and then a fast secret key for the page itself.
+- **Wi-Fi at home:** The password is a shared secret. That is why every guest needs to be told.
+- **SSH:** `ssh-keygen` makes two files. The one that ends in `.pub` may go to any server. The other one stays with you.
+- **Chat apps:** With end-to-end encryption, the server in the middle carries boxes that it cannot open.
+:::
 
 ## Whose key, and how many?
+
+**Picture it:** four keys are on the table: Asha's public and private key, and Ben's. She wants to write a secret to Ben. Which of the four does she take? Ask who shall be able to open it, and start from there.
 
 With **secret key** (symmetric) cryptography one key locks and opens. With **public key** cryptography everybody owns a
 pair: what one key locks, only the other opens.
@@ -34,6 +80,8 @@ pair: what one key locks, only the other opens.
 
 **Rule:** for a secret, lock with the **receiver's public** key. For n people: **n(n − 1)/2** secret keys, or **2n** keys in
 pairs.
+
+Ben is the only one who has Ben's private key, so what is locked with his public key is for him alone. And n(n − 1)/2 counts handshakes: each of n people shakes hands with the n − 1 others, and every handshake was counted twice.
 
 ::::example{#ex-keys level="easy" title="Ten friends" depth="quick"}
 Ten people want to talk, each two of them in private. How many keys with each method?
@@ -111,6 +159,8 @@ if it only locks a new 256-bit secret key?
 
 ## RSA by hand
 
+**Picture it:** the padlock needs a sum that is easy to do and hard to undo. Here is one: 61 × 53 takes a moment. But which two primes give 3233? With primes of hundreds of digits no known computer finds them in useful time.
+
 RSA gets a pair of keys from two primes. Multiplying them is easy; finding them again from a long product is not.
 
 :::machine{#fig-rsa spec="cn-12-rsa" depth="quick"}
@@ -120,6 +170,8 @@ RSA gets a pair of keys from two primes. Multiplying them is easy; finding them 
 :::
 
 **Rule:** n = pq, φ = (p − 1)(q − 1), **e·d ≡ 1 (mod φ)**. Lock: c = mᵉ mod n. Open: m = cᵈ mod n.
+
+In words: raise the message to the power e, and it is locked. Raise it to the power d, and it is back. Whoever knows only n and e would need φ to find d, and for φ the two primes.
 
 ::::example{#ex-rsa level="easy" title="From 3 and 11 to the keys" depth="quick"}
 p = 3, q = 11, e = 3. Find d, and lock m = 4.
@@ -223,12 +275,16 @@ p + q = n − φ + 1. Then find two primes with this sum and the last digit of n
 
 ## Diffie-Hellman by hand
 
+**Picture it:** two people stand in a crowded room and may only shout. At the end both know a number that nobody else in the room knows. That sounds impossible. The trick: each one mixes in something that is never said.
+
 Two strangers need the same secret key, but every word they say is heard. Each one keeps a number and sends only a power of g.
 
 :::machine{#fig-dh spec="cn-12-dh" depth="quick"}
 :::
 
 **Rule:** A = gᵃ mod p and B = gᵇ mod p travel. Both get **K = gᵃᵇ mod p**.
+
+In words: you raise what you **heard** to the power that you **kept**. Both end with the same exponent, a times b. The crowd has A and B, but cannot get back to a or b.
 
 ::::example{#ex-dh level="easy" title="Modulus 23, base 5" depth="quick"}
 Asha takes a = 6, Ben b = 9. Find the key.

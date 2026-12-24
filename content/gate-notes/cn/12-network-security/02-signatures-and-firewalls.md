@@ -16,12 +16,57 @@ sources:
 updated: "2026-12-24"
 ---
 
-A locked message can still come from the wrong person, or be changed on the way. This lesson adds the proof, asks what a firewall can
-see, and puts all parts together in HTTPS.
+Your bank gets a message: “Pay 5,000 to Eve. Yours, Asha.” It was perfectly encrypted with the bank's public key. Should the bank pay?
 
-*Scope: GATE support.*
+*Scope: GATE support.* The [last lesson](lesson:secret-and-public-keys) kept a message secret. But anyone can use a public key, so secrecy says nothing about the sender.
+
+:::why{#why}
+- **The problem:** A locked message can come from the wrong person, or be changed on the way. The receiver sees only that it could be opened.
+- **The obvious way:** Lock the whole message with the sender's own private key. Whoever can open it with the public key knows who it was.
+- **Where it hurts:** These sums are slow, and a film of 1 GB would take very long. And who says that this public key really is Asha's?
+- **The idea:** First squeeze the message into a short fingerprint, and lock only that. And let somebody whom all trust confirm whose key it is.
+:::
+
+:::terms{#terms}
+- **Hash function:** A public recipe that makes a short number of fixed length from a message of any length.
+- **Digest:** That number, the fingerprint of the message.
+- **Collision:** Two different messages with the same digest.
+- **Signature:** The digest, locked with the private key of the sender.
+- **Certificate:** A signed note that says: this public key belongs to this name.
+- **Firewall:** A machine or program that lets some packets pass and stops others.
+:::
+
+## A seal under an order
+
+:::machine{#fig-order spec="cn-12-story-seal" depth="quick"}
+:::
+
+- The box kept the order secret. It did not say **who** had closed it.
+- A seal helps only if it belongs to **this** text. Otherwise it can be moved to another one.
+
+## Four questions, four tools
+
+1. **Can others read it?** Lock it with the receiver's public key. *Still open:* who sent it?
+2. **Who sent it?** Use something that only the sender has: the private key. *Still open:* it is slow for long messages.
+3. **Was it changed?** Lock only the digest. If one letter changes, the digest no longer fits. *Still open:* whose key is this?
+4. **Whose key is it?** A certificate, signed by somebody whom your browser trusts already.
+
+One question remains, and it is another kind: should this packet come in **at all**? Keys do not answer that. A guard at the door does, the firewall.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Encryption is an envelope, a signature is a seal. The envelope hides the text, the seal shows who wrote it and that nothing was changed. You can use one without the other.
+:::
+
+:::world{#world}
+- **The address bar:** Click on the sign beside a web address and open the certificate. You see the name, who signed it, and until when it is valid.
+- **Updates:** Your phone checks the signature of a new version before it installs it.
+- **Downloads:** Some pages print a SHA-256 digest beside a file. `sha256sum` on Linux works it out again, and you compare.
+- **College or office:** A page that opens at home but not there is often stopped by a firewall.
+:::
 
 ## Hashes
+
+**Picture it:** you download a file of 4 GB and want to know if it is exactly the one on the server. Comparing all bytes would mean to download it again. Comparing 32 bytes is enough, if they depend on every single bit of the file.
 
 A **hash function** makes a short **digest** of fixed length from a message of any length. It needs no key.
 
@@ -32,6 +77,8 @@ A **hash function** makes a short **digest** of fixed length from a message of a
 :::
 
 **Rule:** collisions always exist. With N possible digests, about **1.18 √N** messages give one with chance ½.
+
+In words: there are more messages than digests, so some must share one. How soon you meet one by chance grows only with the **root** of N. For a digest of 256 bits even that is far out of reach.
 
 ::::example{#ex-hash level="easy" title="When is a clash certain?" depth="quick"}
 A digest has 3 bits. How many messages are needed to be sure that two share a digest?
@@ -108,6 +155,8 @@ How many messages give a clash with chance ½?
 
 ## Sign and check
 
+**Picture it:** now put the two together. Asha has a digest and a private key, the bank has Asha's public key. Before you play, say which key is used at which end. Then compare with the secret of the last lesson.
+
 A **signature** is the digest, locked with the sender's private key.
 
 :::machine{#fig-sign spec="cn-12-sign" depth="quick"}
@@ -117,6 +166,8 @@ A **signature** is the digest, locked with the sender's private key.
 :::
 
 **Rule:** send **{m, K⁻(H(m))}** with the **sender's private** key. Check with the **sender's public** key.
+
+The bank works out H(m) itself, opens the signature, and compares. Equal means two things at once: it was Asha, and nothing was changed. It does not mean that m was secret.
 
 ::::example{#ex-sign level="easy" title="Check it by hand" depth="quick"}
 Asha's public key is (3, 33). Ben gets a message with digest 27 and the signature 3. Is it hers?
@@ -196,6 +247,8 @@ Asha needs only 2 to the n/2.
 :::
 
 ## What can the box in the middle see?
+
+**Picture it:** a guard at the gate reads what stands on the outside of a parcel. A stricter one opens it. If the parcel is locked, both see only the outside. How far can a machine look into a packet?
 
 A device reads the headers up to its own layer. A **firewall** decides by them which packets may pass.
 
@@ -281,6 +334,8 @@ None can be opened.
 :::
 
 ## TLS, IPsec and the VPN
+
+**Picture it:** you have all the parts now: a public key to begin, a secret key for the data, a digest, a signature, a certificate. Where in the row of layers do you put them, and how many round trips does it cost?
 
 **TLS** stands between TCP and HTTP and uses every part of this chapter. **IPsec** locks one layer lower. A **VPN** is a tunnel: a
 locked packet inside a new one.
