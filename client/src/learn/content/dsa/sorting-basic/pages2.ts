@@ -6,7 +6,7 @@ export const stability: Page = {
   id: 'stability',
   title: 'Stability and sorting by two keys',
   summary: 'A stable sort keeps equal items in the order they came in. That lets you sort by several keys: the least important first, the most important last.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -25,6 +25,17 @@ export const stability: Page = {
         { term: 'Key', md: 'The field you sort by, here the marks.' },
         { term: 'Tie', md: 'Two items with equal keys.' },
         { term: 'Stable', md: 'Ties keep their original order. This says nothing about speed.' },
+      ],
+    },
+    { t: 'viz', algo: 'sb-mails', caption: 'Both programs sort by sender. Read the times of Ravi\'s mails in each result.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Is "sorted by marks" one result?', md: 'No. With ties there are several correct results.' },
+        { ask: 'Which of them would I like?', md: 'The one that disturbs least: ties stay as they were.' },
+        { ask: 'Which moves destroy the order of ties?', md: '**Long swaps**. They carry a value over an equal one without comparing the two.' },
+        { ask: 'What do I gain?', md: 'The older order survives inside each group. So two simple sorts give a sort by two keys.' },
+        { ask: 'So what is the property called?', md: 'A sort that keeps the order of equal items is **stable**.' },
       ],
     },
     {
@@ -61,6 +72,16 @@ Writing \`>=\` instead of \`>\` in insertion or bubble sort breaks stability, be
       t: 'idea',
       md: 'To sort by key A, ties broken by key B: **sort by B first, then stable-sort by A**. Or sort once with a comparator on the pair (A, B).',
       points: ['stable: equal items keep their order', 'bubble, insertion, merge: stable', 'selection, heap, quick: not stable'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: by city, then by name, with two sorts',
+      items: [
+        { title: 'Rows', md: 'Pune Ravi, Goa Tara, Pune Asha, Goa Bala.' },
+        { title: 'First sort by the **less** important key, the name', md: 'Pune Asha, Goa Bala, Pune Ravi, Goa Tara.' },
+        { title: 'Then stable by city', md: 'Goa Bala, Goa Tara, Pune Asha, Pune Ravi.' },
+        { title: 'The other way round?', md: 'City first, then name, gives Asha, Bala, Ravi, Tara with mixed cities. The **last** sort always wins.' },
+      ],
     },
     {
       t: 'viz',
@@ -103,6 +124,29 @@ int cmp(const void *p, const void *q) {
         { place: 'Radix sort', md: 'The next chapter sorts numbers digit by digit, and it works only because each pass is stable.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which result is stable?',
+          ask: 'Input 3a 1 3b 2. Which is stable: 1 2 3a 3b or 1 2 3b 3a?',
+          work: ['In the input 3a came before 3b.', 'A stable sort keeps this order.'],
+          answer: '1 2 3a 3b',
+        },
+        {
+          title: 'Three keys',
+          ask: 'You want: by year, then month, then day. In which order do you run three stable sorts?',
+          work: ['The last sort wins, so it must be the most important key.', 'So the least important key goes first.'],
+          answer: 'Day, then month, then year',
+        },
+        {
+          title: 'Make any sort stable',
+          ask: 'Your sort is not stable. What can you add to the items?',
+          work: ['Give each item its position in the input.', 'Compare by key, and on a tie by position.', 'Now no two items are equal.'],
+          answer: 'Its original position as a second key',
+        },
+      ],
+    },
     { t: 'check', ids: ['sb-q-stable-def', 'sb-q-stable-which', 'sb-q-stable-why', 'sb-q-two-keys-order', 'sb-q-stable-result', 'sb-q-stable-lang'] },
   ],
 }
@@ -111,7 +155,7 @@ export const comparators: Page = {
   id: 'comparators',
   title: 'Custom comparators',
   summary: 'A sort only asks “should x come before y?”. A comparator answers it, so one sort can order by length, by several fields, or by a rule like the largest-number join.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -130,6 +174,17 @@ export const comparators: Page = {
         { term: 'Comparator', md: 'A small function that gets two items and says which one goes first.' },
         { term: 'Dictionary order', md: 'Compare the first letters. If they are equal, compare the second, and so on. A word that ends earlier comes first.' },
         { term: 'Tie-break', md: 'The second rule, used only when the first one says "equal".' },
+      ],
+    },
+    { t: 'viz', algo: 'sb-shop', caption: 'Four products and three orders. Only the coloured column changes.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does a sort need to know about the items?', md: 'Only the answer to one question: does x come before y?' },
+        { ask: 'Where does that question stand in the code?', md: 'In a single line, the comparison. All the rest just moves things.' },
+        { ask: 'Can I pass a question to a function?', md: 'Yes, as a small function of two items.' },
+        { ask: 'What must its answers be like?', md: 'Without contradiction. If "before" goes round in a circle, no order fits.' },
+        { ask: 'So what is the method?', md: 'Keep the sort, hand in the question. That small function is a **comparator**.' },
       ],
     },
     {
@@ -159,6 +214,16 @@ export const comparators: Page = {
       t: 'idea',
       md: 'A comparator must be **consistent**: if x is before y and y is before z, then x is before z, and it must never say both x before y and y before x.',
       points: ['C++: return true if x goes first', 'Java/JS/C: negative, zero, positive', 'Python: a key, tuples for several fields'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: make the largest number from 9, 34, 3',
+      items: [
+        { title: 'Is it "larger number first"?', md: 'That gives 34 9 3, so 3493. But 9343 is larger.' },
+        { title: 'Compare two by trying both ways', md: '34 and 3: **343** or 334? The first is larger, so 34 comes before 3.' },
+        { title: '9 and 34', md: '**934** or 349? So 9 comes first.' },
+        { title: 'Result', md: '9 34 3, so **9343**. The question was not about the values but about what they make together.' },
+      ],
     },
     {
       t: 'code',
@@ -207,6 +272,29 @@ So do not compare sizes. Ask the real question of two numbers: **which way round
         { place: 'Search results', md: 'Sorted by a score made of several signals, with the date as the tie-break.' },
         { place: 'Airport boards', md: 'By departure time, then by flight number.' },
         { place: 'Games', md: 'Leaderboards sort by score, highest first, and then by who reached it earlier.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'By distance',
+          ask: 'Sort 1, 9, 4, 7 by the distance to 5. Ties: smaller value first.',
+          work: ['Distances: 4, 4, 1, 2.', '4 (1), then 7 (2), then the tie 1 and 9.'],
+          answer: '4 7 1 9',
+        },
+        {
+          title: 'Descending and ascending',
+          ask: 'Marks from high to low, names from A to Z: Ravi 70, Asha 90, Bala 70.',
+          work: ['Higher mark first: Asha.', 'Ravi and Bala tie at 70. B comes before R.'],
+          answer: 'Asha, Bala, Ravi',
+        },
+        {
+          title: 'A broken question',
+          ask: 'Why is "x comes before y if x ≤ y" wrong for a sort in C++?',
+          work: ['Take x = y = 5.', 'It says 5 before 5, in both directions.', 'That is a contradiction, and the sort may crash.'],
+          answer: 'Use <, not ≤',
+        },
       ],
     },
     { t: 'check', ids: ['sb-q-cmp-sign', 'sb-q-cmp-len', 'sb-q-cmp-overflow', 'sb-q-cmp-desc', 'sb-q-cmp-largest2', 'sb-q-cmp-zero', 'sb-q-cmp-consistent'] },
