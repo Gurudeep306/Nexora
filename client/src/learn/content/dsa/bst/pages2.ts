@@ -484,7 +484,7 @@ export const redBlack: Page = {
     {
       t: 'why',
       problem: 'A library’s ordered map is used for everything: many searches, but also many inserts and deletes.',
-      first: 'Use an AVL tree. It is the lowest of the two.',
+      first: 'Use an AVL tree. It keeps the tree as low as it can.',
       hurts: 'Its rule is strict. A single delete can cause a rotation on every level up to the root, O(log n) of them.',
       idea: 'Allow a little more leaning in return for less repair. Colour the nodes, and use the colours to **promise** that no path is more than twice as long as another.',
     },
