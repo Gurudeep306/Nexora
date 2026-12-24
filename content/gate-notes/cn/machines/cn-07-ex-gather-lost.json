@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "packets/gather",
+  "title": "Three pieces, one lost",
+  "data": {
+    "total": 2420,
+    "mtu": 820
+  }
+}

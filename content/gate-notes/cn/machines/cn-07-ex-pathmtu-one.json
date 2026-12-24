@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/pathmtu",
+  "title": "Only the first is narrow",
+  "data": {
+    "mtus": [
+      "1280 1500"
+    ]
+  }
+}

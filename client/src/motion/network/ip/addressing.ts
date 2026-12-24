@@ -326,6 +326,8 @@ const LETTERS = 'ABCDEFGHIJKL'
 function pieceBars(ps: Piece[], tone: (i: number) => Tone | undefined): Bar[] {
   return ps.map((p, i) => ({ id: `p${p.start}`, from: p.start, to: p.start + p.data, label: n(p.data), tag: LETTERS[i], tone: tone(i) }))
 }
+/** The first byte of the pieces, of every second or third one when they are many. */
+const startTicks = (ps: Piece[]) => ps.filter((_, i) => i % Math.ceil(ps.length / 4) === 0).map((p) => ({ at: p.start, label: n(p.start) }))
 const sheetOf = (ps: Piece[], from: number): Sheet => ({
   head: ['Piece', 'Total length', 'MF', 'Offset'],
   rows: ps.map((p, i) => ({ cells: [LETTERS[i], n(pieceTotal(p)), p.more ? '1' : '0', n(pieceOffset(p))], now: i >= from })),
@@ -338,8 +340,7 @@ export function cutLesson(total: number, mtus: number[], header = 20): NetLesson
   const whole: Piece = { start: 0, data, more: false, header }
   const names = ['Datagram', ...mtus.map((m, i) => `${mtus.length > 1 ? `Link ${i + 1}, ` : ''}MTU ${n(m)}`)]
   const done: Piece[][] = [[whole]]
-  const quarter = Math.ceil(data / 4 / 8) * 8
-  const ticks = [0, 1, 2, 3].map((i) => i * quarter).filter((x) => x < data).map((x) => ({ at: x, label: n(x) }))
+  const ticks = startTicks(fragment(whole, mtus[0]))
   const pic = (sheetFrom: number, now: Piece[] = [], from = 0): Shown => {
     const rows = [...done, ...(now.length ? [now] : [])]
     return { kind: 'bars', max: data, ticks, rows: names.map((name, r) => ({ name, bars: rows[r] ? pieceBars(rows[r], (i) => (r === 0 ? 'seen' : r === rows.length - 1 && now.length && i >= from ? 'now' : undefined)) : [] })), sheet: rows.length > 1 ? sheetOf(rows.at(-1)!, sheetFrom) : { head: sheetOf([], 0).head, rows: [] } }
@@ -391,8 +392,7 @@ export function joinPiecesLesson(total: number, mtu: number, lost: boolean, head
   const rest = ps.slice(0, -1)
   const order = [ps.at(-1)!, ...rest.filter((_, i) => i % 2 === 1), ...rest.filter((_, i) => i % 2 === 0)]
   const come = lost ? order.filter((p) => p !== ps[1]) : order
-  const quarter = Math.ceil(data / 4 / 8) * 8
-  const ticks = [0, 1, 2, 3].map((i) => i * quarter).map((x) => ({ at: x, label: n(x) }))
+  const ticks = startTicks(ps)
   const pic = (here: Piece[], tone: (p: Piece) => Tone | undefined, gone = false): Shown => ({
     kind: 'bars', max: data, ticks,
     rows: [{ name: 'Sent', bars: pieceBars(ps, () => 'seen') }, { name: 'At the target', bars: [

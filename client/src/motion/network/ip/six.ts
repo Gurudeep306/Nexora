@@ -1,5 +1,5 @@
 /* The IPv6 pictures: a short address, the two headers, a tunnel, and one packet for many. Rules: ../rules/ipv6.ts. */
-import { net, type BitsPanel, type HeaderPanel, type MapPacket, type NetLesson, type Panel, type TablePanel, type Tone } from '../picture.ts'
+import { net, type BitsPanel, type MapPacket, type NetLesson, type Panel, type TablePanel, type Tone } from '../picture.ts'
 import { copies, fullIp6, HEADER4, HEADER6, longestRun, multicastMac, parseIp6, shortIp6, tunnelMtu } from '../rules/ipv6.ts'
 import { MACHINES, world, type Name } from '../world.ts'
 
@@ -7,8 +7,8 @@ const table = (id: string, cols: string[], rows: { cells: string[]; tone?: Tone 
 
 export function shortLesson(text: string): NetLesson {
   const g = parseIp6(text), run = longestRun(g), full = fullIp6(g).split(':')
-  const row = (cells: string[], tone: (i: number) => Tone | undefined = () => undefined, label?: string): BitsPanel => ({ id: 'groups', kind: 'bits', group: 4, rows: [{ id: 'g', cells: cells.map((v, i) => ({ v, tone: tone(i) })) }], ranges: label && run ? [{ id: 'run', row: 'g', from: run[0], to: run[1] - 1, label }] : [] })
-  const say = (s: string): Panel => table('text', ['Written'], [{ cells: [s] }])
+  const row = (cells: string[], tone: (i: number) => Tone | undefined = () => undefined, label?: string): BitsPanel => ({ id: 'groups', kind: 'bits', wrap: 4, rows: [{ id: 'g', cells: cells.map((v, i) => ({ v, tone: tone(i) })) }], ranges: label && run ? [{ id: 'run', row: 'g', from: run[0], to: run[1] - 1, label }] : [] })
+  const say = (s: string): Panel => table('text', ['Written'], s.length < 25 ? [{ cells: [s] }] : [{ cells: [s.split(':').slice(0, 4).join(':') + ':'] }, { cells: [s.split(':').slice(4).join(':')] }])
   const lean = g.map((x) => x.toString(16)), lost = full.join('').length - lean.join('').length
   const l = net('An IPv6 address made short')
   l.step('128 bits in eight groups', 'Each group has 16 bits, so four hexadecimal digits. That is 39 characters with the colons.', [row(full), say(fullIp6(g))])
@@ -20,38 +20,42 @@ export function shortLesson(text: string): NetLesson {
   return l.done()
 }
 
-/** What becomes of the fields of the IPv4 header. */
+/** What becomes of the fields of the IPv4 header: one row for each field, old on the left and new on the right. */
 export function headersLesson(): NetLesson {
-  const four = (tones: Record<string, Tone>): HeaderPanel => ({ id: 'v4', kind: 'header', title: 'IPv4', layer: 'network', fields: HEADER4.map((f) => ({ ...f, tone: tones[f.id] })) })
-  const six = (shown: string[], hot: string[] = []): HeaderPanel => ({ id: 'v6', kind: 'header', title: 'IPv6', layer: 'network', beside: true, fields: HEADER6.map((f) => ({ ...f, value: shown.includes(f.id) ? { version: '6', class: '', flow: '', length: 'bytes', next: '6 = TCP', hops: '64' }[f.id] : undefined, tone: hot.includes(f.id) ? 'now' : shown.includes(f.id) ? undefined : 'gone' })) })
-  const gone: Record<string, Tone> = {}
-  const l = net('What changed in the header?')
-  const shown: string[] = []
-  const step = (title: string, why: string, old: string[], out: string[], fresh: string[]) => {
-    const tones = { ...gone, ...Object.fromEntries(old.map((k) => [k, 'now' as const])) }
-    shown.push(...fresh)
-    l.step(title, why, [four(tones), six([...shown], fresh)])
-    out.forEach((k) => (gone[k] = 'gone'))
-    old.filter((k) => !out.includes(k)).forEach((k) => (gone[k] = 'done'))
+  const name4 = (id: string) => HEADER4.find((f) => f.id === id)!, name6 = (id: string) => HEADER6.find((f) => f.id === id)!
+  const pairs: [old: string, fresh: string | null][] = [['version', 'version'], ['hlen', null], ['tos', 'class'], ['total', 'length'], ['id', null], ['flags', null], ['offset', null], ['ttl', 'hops'], ['protocol', 'next'], ['sum', null], ['source', 'source'], ['target', 'target']]
+  const seen = new Set<string>()
+  const sheet = (hot: string[]): TablePanel => {
+    const rows = pairs.map(([a, b]) => {
+      const known = seen.has(a), f = name4(a), g = b ? name6(b) : null
+      return { cells: [`${f.name}, ${f.bits}`, known ? (g ? `${g.name}, ${g.bits}` : '(gone)') : ''], tone: hot.includes(a) ? 'now' as const : known && !g ? 'gone' as const : undefined }
+    })
+    const flow = name6('flow')
+    return table('fields', ['IPv4, bits', 'IPv6, bits'], [...rows, { cells: [seen.has('flow') ? '(new)' : '', seen.has('flow') ? `${flow.name}, ${flow.bits}` : ''], tone: hot.includes('flow') ? 'now' : undefined }])
   }
-  l.step('Twelve fields, twenty bytes', 'Which of them does a router really need for every packet? IPv6 keeps those.', [four({}), six([])])
-  step('The addresses grow', 'From 32 to 128 bits. This is the reason for IPv6: 2^32 addresses are not enough.', ['source', 'target'], [], ['source', 'target'])
-  step('HLEN goes', 'The header always has 40 bytes. Options stand behind it, in headers of their own.', ['hlen'], ['hlen'], ['version'])
-  step('The three fragment fields go', 'Routers never cut an IPv6 packet. The sender finds the size that fits and cuts, if it must, with an extra header.', ['id', 'flags', 'offset'], ['id', 'flags', 'offset'], [])
-  step('The checksum goes', 'Links and TCP or UDP check already. And no router must mend it at every hop any more.', ['sum'], ['sum'], [])
-  step('Three get a new name', 'TTL is the hop limit, protocol is the next header, and the length counts only what follows the 40 bytes.', ['ttl', 'protocol', 'total'], [], ['hops', 'next', 'length'])
-  step('One is new', 'The flow label marks packets that belong together, so that a router can treat them alike. Service is the traffic class.', ['tos'], [], ['flow', 'class'])
-  const bits = (h: { bits: number }[]) => h.reduce((s, f) => s + f.bits, 0) / 8
-  l.step(`${HEADER4.length} fields become ${HEADER6.length}`, `The header is twice as long, ${bits(HEADER6)} bytes and not ${bits(HEADER4)}. But a router has less to do.`, [four(gone), six([...shown])], { result: `${bits(HEADER6)} bytes, always` })
+  const l = net('What changed in the header?')
+  const step = (title: string, why: string, ids: string[]) => {
+    ids.forEach((k) => seen.add(k))
+    l.step(title, why, [sheet(ids)])
+  }
+  l.step('Twelve fields, twenty bytes', 'Which of them does a router really need for every packet? IPv6 keeps those.', [sheet([])])
+  step('The addresses grow', 'From 32 to 128 bits. This is the reason for IPv6: 2^32 addresses are not enough.', ['source', 'target'])
+  step('HLEN goes', 'The header always has 40 bytes. Options stand behind it, in headers of their own.', ['hlen'])
+  step('The three fragment fields go', 'Routers never cut an IPv6 packet. The sender finds the size that fits and cuts, if it must, with an extra header.', ['id', 'flags', 'offset'])
+  step('The checksum goes', 'Links and TCP or UDP check already. And no router must mend it at every hop any more.', ['sum'])
+  step('Three get a new name', 'TTL is the hop limit, protocol is the next header, and the length counts only what follows the 40 bytes.', ['ttl', 'protocol', 'total'])
+  step('One is new', 'The flow label marks packets that belong together, so that a router can treat them alike. Service is now the traffic class, and version says 6.', ['flow', 'tos', 'version'])
+  const bytes = (h: { bits: number }[]) => h.reduce((s, f) => s + f.bits, 0) / 8
+  l.step(`${HEADER4.length} fields become ${HEADER6.length}`, `The header is twice as long, ${bytes(HEADER6)} bytes and not ${bytes(HEADER4)}. But a router has less to do.`, [sheet([])], { result: `${bytes(HEADER6)} bytes, always` })
   return l.done()
 }
 
 export function tunnelLesson(mtu: number): NetLesson {
   const only: Name[] = ['home', 'r1', 'r2', 'server']
-  const wrap = [{ layer: 'network' as const, name: 'IPv4' }, { layer: 'network' as const, name: 'IPv6' }]
+  const wrap = [{ layer: 'link' as const, name: 'IPv4' }, { layer: 'network' as const, name: 'IPv6' }]
   const map = (p: MapPacket, tones: Partial<Record<Name, Tone>> = {}) => world({ only, packets: [p], tones, notes: { home: 'v4+v6', r1: 'v4', r2: 'v4+v6', server: 'v6' } })
   const [a, b] = [MACHINES.home.ports.wan.ip, MACHINES.r2.ports.r1.ip]
-  const sheet = (inTunnel: boolean, hot = false) => table('outer', ['Header', 'Source to target'], [{ cells: ['IPv4', inTunnel ? `${a} to ${b}` : ''], tone: hot ? 'now' : undefined }, { cells: ['IPv6', '2001:db8:1::10 to 2001:db8:2::80'.replace(' to ', ' → ').replace('2001:db8:1::10', '…1::10').replace('2001:db8:2::80', '…2::80')] }])
+  const sheet = (inTunnel: boolean, hot = false) => table('outer', ['Header', 'From', 'To'], [{ cells: ['IPv4', inTunnel ? a : '', inTunnel ? b : ''], tone: hot ? 'now' : undefined }, { cells: ['IPv6', 'a home host', 'the web server'] }])
   const l = net('IPv6 across an IPv4 network')
   l.step('R1 speaks only IPv4', 'The home router and R2 know both versions. Between them lies a network that would throw an IPv6 packet away.', [map({ id: 'p', at: 'home', segs: wrap.slice(1), tone: 'now' }), sheet(false)])
   l.step('Put it into an IPv4 packet', `The home router writes an IPv4 header in front, from itself to R2, with protocol 41: inside is IPv6.`, [map({ id: 'p', at: 'home', segs: wrap, tone: 'now' }), sheet(true, true)])

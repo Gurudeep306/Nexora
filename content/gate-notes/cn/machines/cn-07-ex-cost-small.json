@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/cost",
+  "title": "40 bytes at a time",
+  "data": {
+    "app": 40,
+    "mtu": 120,
+    "kbps": 100
+  }
+}

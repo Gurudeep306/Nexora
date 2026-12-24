@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/cost",
+  "title": "No cut, two headers",
+  "data": {
+    "app": 960,
+    "mtu": 1500,
+    "kbps": 1000
+  }
+}

@@ -33,7 +33,7 @@ export function arpLesson(target: 'printer' | 'server', known: boolean): NetLess
   } else {
     l.step('No entry in the table', 'The Ethernet card needs a MAC address, and an IP address does not contain it. So the packet waits.', [map([wait], { laptop: 'now' }), cache(false), frame()])
     l.step(`Request: who has ${hop.ask}?`, 'The laptop does not know where to send the question. So it goes to all: the broadcast address, twelve hexadecimal f.', [map([wait, ...everyone('laptop', 'ARP?', 'laptop')]), cache(false), frame(ask.to, ask.from, 'ARP request', 'now')])
-    l.step('All read it, one answers', `Everybody on this link compares ${hop.ask} with the own address. ${owner.name === 'Printer' ? 'The printer' : 'The home router'} also writes down the laptop’s pair, because it will need it.`, [map([wait], { [at]: 'now' }), cache(false), frame(ask.to, ask.from, 'ARP request')])
+    l.step('All read it, one answers', `Everybody on this link compares ${hop.ask} with its own address. ${owner.name === 'Printer' ? 'The printer' : 'The home router'} also writes down the laptop’s pair, because it will need it.`, [map([wait], { [at]: 'now' }), cache(false), frame(ask.to, ask.from, 'ARP request')])
     l.step('The reply goes to one', 'The request had the laptop’s MAC address in it. So the reply needs no broadcast.', [map([wait, { id: 'r', at: 'laptop', via: [at, 'switch'], name: 'ARP!', tone: 'now' }]), cache(false), frame(reply.to, reply.from, 'ARP reply', 'now')])
     l.step('The table keeps the pair', 'For some minutes no further question is needed. Then the entry is deleted, because a card may be changed.', [map([wait], { laptop: 'now' }), cache(true, 'now'), frame()])
   }
@@ -115,7 +115,7 @@ export function tracerouteLesson(carries: 'udp' | 'ping'): NetLesson {
   l.step('Which routers are on the way?', 'No router keeps a list, and the packet has none. But a router that throws a packet away says so, and signs with its address.', [world({ only: FAR, tones: { laptop: 'now' } }), list(0)])
   run.forEach((r, i) => {
     const end = i === run.length - 1
-    l.step(`TTL ${r.ttl}: as far as ${r.by.name}`, end ? (carries === 'udp' ? 'It arrives. The port is one that no program uses, so the server itself answers: port unreachable, type 3.' : 'It arrives. The server answers the ping: echo reply, type 0.') : `${r.by.name} counts from 1 to 0, drops the packet and sends ICMP type 11, time exceeded, back to the laptop.`, [world({ only: FAR, packets: [{ id: `p${i}`, at: PATH[i], via: ['laptop', 'switch', ...PATH.slice(0, i)], name: `TTL ${r.ttl}`, tone: end ? 'done' : 'bad' }] }), list(i + 1)])
+    l.step(`TTL ${r.ttl}: as far as ${r.by.name === 'R1' || r.by.name === 'R2' ? r.by.name : `the ${r.by.name.toLowerCase()}`}`, end ? (carries === 'udp' ? 'It arrives. The port is one that no program uses, so the server itself answers: port unreachable, type 3.' : 'It arrives. The server answers the ping: echo reply, type 0.') : `${r.by.name} counts from 1 to 0, drops the packet and sends ICMP type 11, time exceeded, back to the laptop.`, [world({ only: FAR, packets: [{ id: `p${i}`, at: PATH[i], via: ['laptop', 'switch', ...PATH.slice(0, i)], name: `TTL ${r.ttl}`, tone: end ? 'done' : 'bad' }] }), list(i + 1)])
   })
   l.step('Another answer says: stop', `Type 11 came from routers. ${carries === 'udp' ? 'Type 3' : 'Type 0'} comes from the target, so the list is complete. The next packets might take another way: it is one possible route.`, [world({ only: FAR, tones: Object.fromEntries(PATH.map((x) => [x, 'done'])) }), list(run.length)], { result: `${run.length} hops` })
   return l.done()
@@ -138,7 +138,7 @@ export function troubleLesson(what: Trouble | 'tcp'): NetLesson {
   const l = net('Who reports what?')
   l.step('The packet leaves', 'IP itself never tells the sender what went wrong. ICMP does, and it travels in IP packets too.', [world({ only: FAR, packets: [{ id: 'p', at: 'home', via: ['laptop', 'switch'], name: 'IP', tone: 'now' }] }), sheet(false)])
   l.step(t.title, t.why, [world({ only: FAR, packets: [{ id: 'p', at: t.at, via: PATH.slice(0, i), name: 'IP', tone: 'bad' }] }), sheet(false)])
-  l.step(message ? `${message.name}` : 'RST comes back', message ? 'The message carries the header of the lost packet and its first 8 bytes. There are the ports, so the sender finds the program.' : 'The program that wanted to connect gets “connection refused” at once.', [world({ only: FAR, packets: [{ id: 'm', at: 'laptop', via: [t.at, ...back], name: message ? 'ICMP' : 'RST', tone: 'now' }] }), sheet(true)], { result: message ? `type ${message.type}, code ${message.code}, from ${MACHINES[t.at].name}` : 'a TCP segment with RST' })
+  l.step(message ? `${message.name}` : 'RST comes back', message ? 'The message carries the header of the lost packet and its first 8 bytes. There are the ports, so the sender finds the program.' : 'The program that wanted to connect gets “connection refused” at once.', [world({ only: FAR, packets: [{ id: 'm', at: 'laptop', via: [t.at, ...back], name: message ? 'ICMP' : 'RST', tone: 'now' }] }), sheet(true)], { result: message ? `type ${message.type}, code ${message.code}, from ${t.at === 'server' ? 'the web server' : MACHINES[t.at].name}` : 'a TCP segment with RST' })
   return l.done()
 }
 

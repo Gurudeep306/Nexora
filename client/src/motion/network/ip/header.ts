@@ -43,7 +43,7 @@ export function fieldsLesson(total: number, protocol: number): NetLesson {
   let seen: string[] = []
   const l = net('Each field has a reader')
   const way: Name[] = ['laptop', 'home', 'r1', 'r2', 'server']
-  const map = (readers: Name[]) => world({ only: ['laptop', 'switch', 'home', 'r1', 'r2', 'server'], tones: Object.fromEntries(readers.map((r) => [r, readers.length === 1 ? 'now' : 'seen'])) })
+  const map = (readers: Name[]) => world({ only: ['home', 'r1', 'server', 'r2'], tones: Object.fromEntries(readers.map((r) => [r, readers.length === 1 ? 'now' : 'seen'])) })
   const add = (title: string, why: string, ids: string[], readers: Name[], result?: string) => {
     seen = [...seen, ...ids]
     l.step(title, why, [map(readers), headerPanel(h, now(ids[0]), seen)], result ? { result } : {})
@@ -65,7 +65,7 @@ export function optionsLesson(routers: number): NetLesson {
   const slots = Math.floor((15 * 4 - 20 - 3) / 4)
   const taken = Math.min(routers, slots)
   const words = 5 + Math.ceil((3 + slots * 4) / 4)
-  const row = (used: number): Panel => ({ id: 'words', kind: 'bits', wrap: 5, rows: [{ id: 'w', name: 'Words of 4 bytes', cells: Array.from({ length: 15 }, (_, i) => ({ v: i < 5 ? 'fixed' : i === 5 ? '3 B' : i - 6 < used ? `R${i - 5}` : '·', tone: i < 5 ? 'done' as const : i - 5 === used && used > 0 ? 'now' as const : undefined })) }] })
+  const row = (used: number): Panel => ({ id: 'words', kind: 'bits', wrap: 5, rows: [{ id: 'w', name: 'Words of 4 bytes', cells: Array.from({ length: 15 }, (_, i) => ({ v: i < 5 ? '4 B' : i === 5 ? '3 B' : i - 6 < used ? `R${i - 5}` : '·', tone: i < 5 ? 'done' as const : i - 5 === used && used > 0 ? 'now' as const : undefined })) }] })
   const f = (lines: [string, string][]): Panel => ({ id: 'sum', kind: 'formula', lines: lines.map(([id, tex]) => ({ id, tex })) })
   l.step('HLEN has 4 bits', 'So it says 15 at most: 15 words of 4 bytes.', [row(0), f([['h', String.raw`15 \times 4 = \now{60}\ \text{bytes}`]])])
   l.step('20 are always used', 'What is left is the room for options.', [row(0), f([['h', String.raw`60 - \now{20} = 40\ \text{bytes}`]])])
@@ -132,8 +132,8 @@ export function changeLesson(box: Box): NetLesson {
   const mtu = 576
   const before = packetOf(LAPTOP, SERVER)
   const at: Name = box === 'switch' ? 'switch' : box === 'nat' || box === 'router' ? 'home' : 'r1'
-  const only: Name[] = ['laptop', 'switch', 'home', 'r1', 'r2', 'server']
-  const map = (tone: Tone = 'now') => world({ only, packets: [{ id: 'p', at, via: at === 'switch' ? undefined : ['switch'], name: 'IP', tone }] })
+  const only: Name[] = ['switch', 'home', 'r1']
+  const map = (tone: Tone = 'now') => world({ only, packets: [{ id: 'p', at, via: at === 'switch' ? undefined : at === 'r1' ? ['home'] : ['switch'], name: 'IP', tone }] })
   const sum = (h: Ipv4Header) => hex(headerWords(h)[5])
   const name = { switch: 'The switch', router: 'A router', narrow: 'A router with a narrow link', nat: 'A router with NAT' }[box]
   l.step(`${name} gets the packet`, box === 'nat' ? 'The laptop has a private address. No answer could find its way back to it.' : box === 'narrow' ? `The next link takes only ${mtu} bytes. The packet has ${n(before.total)}.` : 'Watch which fields change. All others go on as they came.', [map(), headerPanel(before)])

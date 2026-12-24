@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "packets/hops",
+  "title": "Two pairs of addresses",
+  "data": {}
+}
