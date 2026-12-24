@@ -10,6 +10,7 @@ const bitsOf = (x: number, w: number) => Array.from({ length: w }, (_, i) => (x 
 
 export const bitRaid: Algorithm = {
   id: 'bit-raid',
+  story: true,
   title: 'A disk dies, and XOR brings its data back',
   blurb: 'A spare disk stores the XOR of the others. When one disk is lost, XOR of all that is left is exactly what it held.',
   legend: { write: 'just worked out', removed: 'lost', window: 'back again' },
@@ -101,6 +102,7 @@ int rebuild(int A, int B, int C) {     // @start
 
 export const bitRgb: Algorithm = {
   id: 'bit-rgb',
+  story: true,
   title: 'Take the green out of a colour',
   blurb: 'Red, green and blue share one number. Slide green to the right end, then cut off everything above it.',
   legend: { window: 'the green part' },

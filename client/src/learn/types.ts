@@ -24,6 +24,10 @@ export type Block =
   /** Where the idea is met in the real world, one line per place. */
   | { t: 'world'; items: { place: string; md: string }[] }
   /** Folded under a "Go deeper" row: proofs, derivations, edge cases and variants. */
+  /** How a person gets from the problem to the method: each question to ask yourself, and what it shows (docs/teaching/FLOW.md §3). */
+  | { t: 'think'; title?: string; items: { ask: string; md: string }[] }
+  /** More worked examples: the question shows, the working opens on a tap (docs/teaching/FLOW.md §3). */
+  | { t: 'examples'; title?: string; items: { title: string; ask: string; work: string[]; answer: string }[] }
   | { t: 'deeper'; title: string; blocks: Block[] }
   | { t: 'code'; title?: string; code: Partial<Record<Lang, string>>; note?: string }
   | { t: 'callout'; kind: CalloutKind; title?: string; md: string }
@@ -82,8 +86,11 @@ export interface TopicMeta {
   pages: number
   /** 2: rebuilt in the short, animation-first lesson format (docs/dsa/LESSON-FORMAT.md), with its text budget checked. */
   format?: 2
-  /** The chapter follows the teaching flow (docs/teaching/FLOW.md): every lesson opens with why, words and steps, and check-learn checks it. */
-  flow?: true
+  /**
+   * The chapter follows the teaching flow (docs/teaching/FLOW.md): every lesson opens with why, words and steps, and check-learn checks it.
+   * 'full' also asks for a story animation and more worked examples in every lesson.
+   */
+  flow?: true | 'full'
 }
 
 export interface SyllabusEntry {
