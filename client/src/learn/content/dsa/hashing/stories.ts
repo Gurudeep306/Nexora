@@ -1,5 +1,5 @@
 import type { Algorithm } from '../../../engine/types'
-import { scene } from '../scene'
+import { neg, scene } from '../scene'
 
 /* Hashing: one everyday scene for each lesson, shown before its algorithm. */
 
@@ -263,13 +263,13 @@ what is left is not settled              // @done`,
       if (O.has(-x)) {
         O.mark(-x, 'compare')
         const j = O.get(-x) as number
-        t.step('need', `Row ${i}: ${x}. Its partner must be ${-x}. It is on the list, from row ${j}.`, { x, partner: -x })
+        t.step('need', `Row ${i}: ${neg(x)}. Its partner must be ${neg(-x)}. It is on the list, from row ${j}.`, { x, partner: -x })
         A.clear().role(i, 'found').role(j, 'found')
         O.delete(-x)
-        t.step('match', `${-x} and ${x} cancel. Cross them off. No other row was looked at.`, { x, partner: -x })
+        t.step('match', `${neg(-x)} and ${neg(x)} cancel. Cross them off. No other row was looked at.`, { x, partner: -x })
       } else {
         O.set(x, i).mark(x, 'compare')
-        t.step('open', `Row ${i}: ${x}. Its partner would be ${-x}, and that is not on the list. Note ${x} and read on.`, { x, partner: -x })
+        t.step('open', `Row ${i}: ${neg(x)}. Its partner would be ${neg(-x)}, and that is not on the list. Note ${neg(x)} and read on.`, { x, partner: -x })
       }
     })
     A.clear()

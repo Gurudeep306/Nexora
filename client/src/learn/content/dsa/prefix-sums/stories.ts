@@ -1,5 +1,5 @@
 import type { Algorithm } from '../../../engine/types'
-import { scene } from '../scene'
+import { neg, scene } from '../scene'
 
 /* Prefix sums: one everyday scene for each lesson, shown before its algorithm. */
 
@@ -97,7 +97,7 @@ for each piece of the path
         const from = at.indexOf(need)
         for (let j = from; j <= i; j++) A.role(j, 'found')
         t.step('hit', `Height ${h}. Was I at ${h} − 7 = ${need} before? Yes, ${n === 1 ? 'once' : `${n} times`}. Each time gives a stretch ending here that climbs 7.${n > 1 ? ' The longest one is marked.' : ''}`, { height: h, need, found: total })
-      } else t.step('ask', `Height ${h}. A climb of 7 must have begun at ${h} − 7 = ${need}. I was never there.`, { height: h, need, found: total })
+      } else t.step('ask', `Height ${h}. A climb of 7 must have begun at ${h} − 7 = ${neg(need)}. I was never there.`, { height: h, need, found: total })
       S.clear()
       S.add(h).mark(h, 'compare')
       t.step('note', `Note height ${h} for later: seen ${S.get(h)} time${(S.get(h) as number) > 1 ? 's' : ''}.`, { height: h, found: total })
@@ -181,7 +181,7 @@ walk along the line once
       G.keep('done')
       G.set(1, i, on)
       G.role(0, i, 'compare').role(1, i, 'done')
-      t.step('walk', i < 4 ? `At ${st[i]} the change is ${d[i]}, so ${on} people are on board from ${st[i]} to ${st[i + 1]}.` : `At ${st[i]} the last ${-d[i]} get out. The train is empty, as it must be: a good check.`, { board: on })
+      t.step('walk', i < 4 ? `At ${st[i]} the change is ${neg(d[i])}, so ${on} people are on board from ${st[i]} to ${st[i + 1]}.` : `At ${st[i]} the last ${-d[i]} get out. The train is empty, as it must be: a good check.`, { board: on })
     }
   },
 )
