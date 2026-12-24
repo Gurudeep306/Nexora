@@ -143,22 +143,22 @@
     {
      "id": "x",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "m",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "y",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -198,8 +198,6 @@
     {
      "id": "x",
      "set": {
-      "tone": "accent",
-      "fill": "accent",
       "label": "Paid 10"
      }
     },
@@ -208,13 +206,6 @@
      "set": {
       "tone": "ink",
       "fill": "none"
-     }
-    },
-    {
-     "id": "y",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
      }
     },
     {

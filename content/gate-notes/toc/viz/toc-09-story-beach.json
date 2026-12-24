@@ -160,25 +160,18 @@
    "caption": "Piece 3: there it is. You stop, and you are quite sure. A yes needs only a finite time.",
    "patches": [
     {
-     "id": "y",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "k",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "Key: yes"
      }
     },
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -295,51 +288,51 @@
     {
      "id": "y",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "k",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "Key: yes or no"
      }
     },
     {
      "id": "c0",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c3",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c4",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "end"
      }
     },

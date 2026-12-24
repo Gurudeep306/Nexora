@@ -135,8 +135,6 @@
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": "2"
      }
     },
@@ -166,6 +164,13 @@
      }
     },
     {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
      "id": "say",
      "set": {
       "text": "Move left"
@@ -186,9 +191,14 @@
     {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": "3"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -205,23 +215,14 @@
     {
      "id": "h",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": "You: done"
-     }
-    },
-    {
-     "id": "p",
-     "set": {
-      "tone": "success",
-      "fill": "success"
      }
     },
     {
      "id": "c0",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "1"
      }
     },

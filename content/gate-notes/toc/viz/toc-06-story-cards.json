@@ -125,20 +125,6 @@
      }
     },
     {
-     "id": "c0",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c1",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "c2",
      "set": {
       "tone": "ink",
@@ -216,29 +202,22 @@
     {
      "id": "r",
      "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c0",
-     "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {

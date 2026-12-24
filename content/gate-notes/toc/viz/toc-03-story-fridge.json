@@ -147,16 +147,14 @@
     {
      "id": "l",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "Moore"
      }
     },
     {
      "id": "k",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": "Mealy"
      }
     },

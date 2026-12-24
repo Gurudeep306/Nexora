@@ -153,34 +153,6 @@
    "caption": "A uses the pile alone, for the a’s and b’s. B is not needed. So “one of the two” works with one pile.",
    "patches": [
     {
-     "id": "a",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "t",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c0",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c1",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "say",
      "set": {
       "text": "Union: fine"
@@ -191,34 +163,6 @@
   {
    "caption": "Now both must say yes. A stores the a’s and takes one off for each b.",
    "patches": [
-    {
-     "id": "a",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
-     "id": "t",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
-     "id": "c0",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
-     "id": "c1",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
     {
      "id": "say",
      "set": {
@@ -318,22 +262,22 @@
     {
      "id": "a",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "t",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "b",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "B: order only"
      }
     },

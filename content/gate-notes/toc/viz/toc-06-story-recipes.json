@@ -88,15 +88,15 @@
     {
      "id": "s",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -113,8 +113,8 @@
     {
      "id": "d",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -135,20 +135,6 @@
   {
    "caption": "Second question: does anybody ask for it, starting from dinner? Dinner asks for soup. Nobody asks for cake.",
    "patches": [
-    {
-     "id": "d",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
-     "id": "s",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
     {
      "id": "x",
      "set": {
@@ -175,20 +161,6 @@
   {
    "caption": "Two recipes are left, and you can cook exactly the same dinners as before. Finish first, reach second.",
    "patches": [
-    {
-     "id": "d",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "s",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
     {
      "id": "c",
      "set": {

@@ -28,7 +28,7 @@
    "id": "p",
    "type": "icon",
    "icon": "door",
-   "label": "Who may enter?",
+   "label": "Door",
    "cx": 320,
    "cy": 56,
    "r": 27,
@@ -87,22 +87,22 @@
     {
      "id": "a",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "p",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "b",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -158,9 +158,9 @@
     {
      "id": "a",
      "set": {
-      "tone": "success",
-      "fill": "success",
-      "label": "A: everybody"
+      "tone": "accent",
+      "fill": "accent",
+      "label": "A: all"
      }
     },
     {
@@ -198,13 +198,6 @@
      "set": {
       "tone": "ink",
       "fill": "none"
-     }
-    },
-    {
-     "id": "p",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
      }
     },
     {

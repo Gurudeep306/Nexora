@@ -194,29 +194,15 @@
     {
      "id": "h",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "g",
      "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "y",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c",
-     "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {

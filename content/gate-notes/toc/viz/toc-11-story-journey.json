@@ -5,7 +5,7 @@
  "height": 224,
  "narrow": {
   "width": 340,
-  "height": 250,
+  "height": 206,
   "below": 560
  },
  "intro": "One question runs through all eleven chapters: how much must a machine remember to answer? The cells show the memory it has.",
@@ -41,7 +41,7 @@
   {
    "id": "c0",
    "type": "box",
-   "x": 157,
+   "x": 240,
    "y": 132,
    "w": 77,
    "h": 38,
@@ -55,7 +55,7 @@
   {
    "id": "c1",
    "type": "box",
-   "x": 240,
+   "x": 323,
    "y": 132,
    "w": 77,
    "h": 38,
@@ -64,34 +64,6 @@
    "narrow": {
     "x": 173,
     "y": 116
-   }
-  },
-  {
-   "id": "c2",
-   "type": "box",
-   "x": 323,
-   "y": 132,
-   "w": 77,
-   "h": 38,
-   "label": "",
-   "size": 15,
-   "narrow": {
-    "x": 90,
-    "y": 160
-   }
-  },
-  {
-   "id": "c3",
-   "type": "box",
-   "x": 406,
-   "y": 132,
-   "w": 77,
-   "h": 38,
-   "label": "",
-   "size": 15,
-   "narrow": {
-    "x": 173,
-    "y": 160
    }
   },
   {
@@ -105,7 +77,7 @@
    "y": 206,
    "narrow": {
     "x": 170,
-    "y": 232
+    "y": 188
    }
   }
  ],

@@ -262,13 +262,6 @@
    "caption": "The fourth coin takes the last stone. The pile is empty: exactly two coins for each cup.",
    "patches": [
     {
-     "id": "m",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "c0",
      "set": {
       "tone": "ink",
@@ -296,8 +289,8 @@
     {
      "id": "c",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {

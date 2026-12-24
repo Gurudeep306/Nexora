@@ -12,11 +12,11 @@ from _scenes import scene, step  # noqa: E402
 
 scene("toc-05-story-guests", "The result looks simple. Were the parts?",
       "Two people write guest lists for one party. Everybody on at least one list may come in. You see only the result.",
-      actors=[("a", "list", "List A"), ("p", "door", "Who may enter?"), ("b", "list", "List B")],
+      actors=[("a", "list", "List A"), ("p", "door", "Door"), ("b", "list", "List B")],
       steps=[
           step("First party. List A: all students. List B: all teachers. Both rules are simple, so the rule at the door is simple too: students or teachers.", "Simple + simple = simple", t="A or B", mark={"a": "success", "b": "success", "p": "success"}),
           step("Second party. At the door the rule is as simple as can be: everybody may enter. So were both lists simple as well?", "Everybody may enter", t="The result is simple", mark={"p": "success"}, names={"a": "List A: ?", "b": "List B: ?"}),
-          step("List A says “everybody”. That alone explains the result.", "A alone gives everything", mark={"a": "success", "p": "success"}, names={"a": "A: everybody"}),
+          step("List A says “everybody”. That alone explains the result.", "A alone gives everything", mark={"a": "success", "p": "success"}, names={"a": "A: all"}),
           step("List B may now be anything at all, for example a rule that no small machine can check. Nobody at the door notices it.", "B can be as wild as it likes", mark={"a": "success", "p": "success", "b": "danger"}, names={"b": "B: a wild rule"}),
           step("From the parts to the result you may conclude. From the result back to the parts you may not. Keep “everybody” ready as the first example.", "Forwards yes, backwards no", t="", mark={"p": "accent"}),
       ])

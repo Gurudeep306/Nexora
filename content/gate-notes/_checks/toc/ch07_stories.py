@@ -86,6 +86,6 @@ scene("toc-07-story-middle", "Where is the middle?",
           step("You have heard a, a. Perhaps that is all. Then the middle was after the first a, and you should have compared already.", "Middle after 1?", mark={"y": "warning"}, at={0: "accent", 1: "warning"}),
           step("Perhaps two more a’s follow. Then the middle is here, and you should still be storing. At this moment nobody can tell the two cases apart.", "Or after 2?", mark={"y": "danger"}, put={2: "a", 3: "a"}, at={0: "accent", 1: "accent", 2: "warning", 3: "warning"}),
           step("A machine that may guess tries both, each with its own stack. A machine with one stack and no guess is lost.", "One stack, two plans", mark={"y": "danger"}, at={i: "danger" for i in range(4)}),
-          step("Now the reader puts a c in the middle. Store before it, compare after it. No guess is needed any more.", "c is the signal", mark={"r": "success", "y": "success"}, put={2: "c", 3: "a", 4: "a"}, at={0: "accent", 1: "accent", 2: "success", 3: "accent", 4: "accent"}),
+          step("Now the reader puts a c in the middle. Store before it, compare after it. No guess is needed any more.", "c is the signal", mark={"r": "success", "y": "success"}, put={2: "c", 3: "a", 4: "a"}, at={0: "success", 1: "success", 2: "accent", 3: "success", 4: "success"}),
       ])
 print("chapter 7: the stories and their numbers hold")

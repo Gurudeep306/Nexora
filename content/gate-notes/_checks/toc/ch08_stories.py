@@ -33,12 +33,12 @@ grow = lambda i: "a" * (1 + i) + "b" * (1 + i)
 assert [grow(0), grow(1), grow(2)] == ["ab", "aabb", "aaabbb"]
 scene("toc-08-story-dolls", "More dolls than patterns",
       "The workshop has three patterns: flower, star and leaf. Five dolls stand inside each other. The row shows them from the outside to the inside.",
-      actors=[("w", "factory", "3 patterns"), ("s", "box", "5 dolls")], cells=["leaf", "star", "flower", "star", "flower"],
+      actors=[("w", "factory", "3 patterns"), ("s", "box", "5 dolls")], cells=["leaf", "star", "flower", "star", "flower", "", ""],
       steps=[
           step("Three patterns, five dolls. So some pattern must come twice, whatever the workshop did.", "5 is more than 3", mark={"w": "warning", "s": "accent"}, at={i: "accent" for i in range(5)}),
           step("Here it is the star: a star doll stands inside a star doll.", "Star inside star", mark={"s": "accent"}, at={1: "warning", 3: "warning"}),
           step("Between them lies one round: star, flower. Each doll of it has an upper half and a lower half, and both belong together.", "One round", mark={"s": "accent"}, at={1: "accent", 2: "accent"}),
-          step("Put this round in once more. The set gets longer, and it still follows the rules of the workshop. You could do it a hundred times.", "Repeat the round", mark={"s": "success"}, names={"s": "7 dolls"}, at={1: "success", 2: "success"}),
+          step("Put this round in once more. The set gets longer, and it still follows the rules of the workshop. You could do it a hundred times.", "Repeat the round", mark={"s": "success"}, names={"s": "7 dolls"}, put={5: "star", 6: "flower"}, at={i: "success" for i in range(1, 5)}),
           step("In a grammar a doll is a variable. Its upper half writes something on the left, its lower half something on the right. So two pieces are repeated, always together.", "Left and right grow together", mark={"w": "success", "s": "success"}, at={1: "success", 2: "success"}),
           step("Two sides can keep pace: a, b. A third count has no side of its own. That is what breaks aⁿbⁿcⁿ.", "There is no third side", mark={"s": "danger"}),
       ])

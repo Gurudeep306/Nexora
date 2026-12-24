@@ -166,8 +166,8 @@
     {
      "id": "d",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {

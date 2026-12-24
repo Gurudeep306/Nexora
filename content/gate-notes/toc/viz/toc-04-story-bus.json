@@ -199,53 +199,11 @@
    "caption": "Now the Market closes. All these ways must stay possible. So one direct line gets a sign that says: road a, then b any number of times, then c.",
    "patches": [
     {
-     "id": "h",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "m",
      "set": {
       "tone": "muted",
       "fill": "none",
       "label": "Closed"
-     }
-    },
-    {
-     "id": "s",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c0",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c1",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c2",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c3",
-     "set": {
-      "tone": "success",
-      "fill": "success"
      }
     },
     {

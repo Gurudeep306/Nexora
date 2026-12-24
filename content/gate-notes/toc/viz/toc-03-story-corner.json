@@ -192,24 +192,10 @@
    "caption": "At corner 2 Ben turned left, and at the next one he can turn right. He sees the station.",
    "patches": [
     {
-     "id": "b",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "s",
      "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c1",
-     "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -253,13 +239,6 @@
      "set": {
       "tone": "ink",
       "fill": "none"
-     }
-    },
-    {
-     "id": "s",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
      }
     },
     {

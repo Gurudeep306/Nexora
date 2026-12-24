@@ -183,8 +183,6 @@
     {
      "id": "c0",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": ""
      }
     },
@@ -224,17 +222,10 @@
    "caption": "Room 1 is free. The new guest goes in. So one more always fits, and in the same way a thousand.",
    "patches": [
     {
-     "id": "h",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "g",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -269,24 +260,24 @@
     {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "P2"
      }
     },
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "P3"
      }
     },
     {
      "id": "c3",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "P4"
      }
     },

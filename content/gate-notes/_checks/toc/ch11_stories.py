@@ -10,7 +10,7 @@ from _scenes import scene, step  # noqa: E402
 
 scene("toc-11-story-journey", "The whole subject in one minute",
       "One question runs through all eleven chapters: how much must a machine remember to answer? The cells show the memory it has.",
-      actors=[("m", "cpu", "The machine"), ("q", "list", "It can check")], cells=["states", "", "", ""],
+      actors=[("m", "cpu", "The machine"), ("q", "list", "It can check")], cells=["states", ""],
       steps=[
           step("Chapters 1 to 4: a machine with a few states. It reads once and keeps one of finitely many facts. Regular expressions describe the same languages.", "Finite automata", mark={"m": "accent", "q": "success"}, names={"m": "Finite automaton", "q": "ends with 01"}, at={0: "accent"}),
           step("Chapter 5: where it ends. It cannot count without a limit, so equal numbers of a’s and b’s are too much.", "No endless counting", mark={"m": "danger", "q": "danger"}, names={"q": "aⁿbⁿ"}, at={0: "danger"}),

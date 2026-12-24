@@ -81,6 +81,8 @@ def scene(name, title, intro, actors=(), cells=(), steps=(), links=()):
     for s in steps:
         assert len(s["caption"]) <= 400, f"{name}: a caption of {len(s['caption'])}"
         assert len(s["say"]) <= 40 and len(s["t"] or "") <= 44, f"{name}: a line too long for a phone: {s['say']} / {s['t']}"
+        # The site draws success quietly ("settled"). Where nothing else is current, it is the point of the step: draw it as current.
+        s = {**s, **{k: {i: "accent" if tone == "success" and "accent" not in s[k].values() else tone for i, tone in s[k].items()} for k in ("mark", "at")}}
         want = {id: (s["mark"].get(id, "ink"), id in s["hide"]) for id in look}
         for i, tone in s["at"].items():
             want[f"c{i % len(cells)}"] = (tone, want[f"c{i % len(cells)}"][1])
@@ -88,6 +90,9 @@ def scene(name, title, intro, actors=(), cells=(), steps=(), links=()):
         words = {**s["names"], **{f"c{i}": x for i, x in s["put"].items()}, "say": s["say"]}
         if s["t"] is not None and "line" in kinds:
             words["line"] = s["t"]
+        said = [s["names"].get(id, text[id]) for id, *_ in actors]
+        for one, two in zip(said, said[1:]) if len(actors) == 3 else ():
+            assert len(one) + len(two) <= 22, f"{name}: labels touch on a phone: {one} / {two}"
         patches = []
         for id in kinds:
             d = {}

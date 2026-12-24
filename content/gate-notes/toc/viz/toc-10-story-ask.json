@@ -14,7 +14,7 @@
    "id": "a",
    "type": "icon",
    "icon": "door",
-   "label": "Finite automaton",
+   "label": "Automaton",
    "cx": 120,
    "cy": 56,
    "r": 27,
@@ -42,7 +42,7 @@
    "id": "t",
    "type": "icon",
    "icon": "terminal",
-   "label": "Turing machine",
+   "label": "Turing",
    "cx": 520,
    "cy": 56,
    "r": 27,
@@ -74,8 +74,8 @@
     {
      "id": "a",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -92,8 +92,8 @@
     {
      "id": "g",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {

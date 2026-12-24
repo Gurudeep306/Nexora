@@ -102,36 +102,36 @@
     {
      "id": "t",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "q",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c0",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -146,38 +146,10 @@
    "caption": "Why does it work? 10 leaves the rest 1 when you divide it by 3, and so do 100 and 1000. So each digit counts just once.",
    "patches": [
     {
-     "id": "t",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
      "id": "q",
      "set": {
       "tone": "ink",
       "fill": "none"
-     }
-    },
-    {
-     "id": "c0",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
-     "id": "c1",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
-     "id": "c2",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
      }
     },
     {

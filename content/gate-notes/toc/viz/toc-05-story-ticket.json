@@ -201,37 +201,28 @@
     {
      "id": "c",
      "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "b",
-     "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "t",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c0",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": "a"
      }
     },
     {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "b"
      }
     },

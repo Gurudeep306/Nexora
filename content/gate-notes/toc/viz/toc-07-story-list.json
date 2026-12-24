@@ -140,16 +140,9 @@
     {
      "id": "i",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "Input: b"
-     }
-    },
-    {
-     "id": "l",
-     "set": {
-      "tone": "success",
-      "fill": "success"
      }
     },
     {
@@ -189,13 +182,6 @@
      }
     },
     {
-     "id": "l",
-     "set": {
-      "tone": "accent",
-      "fill": "accent"
-     }
-    },
-    {
      "id": "c0",
      "set": {
       "label": "b"
@@ -221,16 +207,9 @@
     {
      "id": "i",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "Input: over"
-     }
-    },
-    {
-     "id": "l",
-     "set": {
-      "tone": "success",
-      "fill": "success"
      }
     },
     {

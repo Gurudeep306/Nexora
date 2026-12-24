@@ -136,8 +136,8 @@
     {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -154,16 +154,16 @@
     {
      "id": "u",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "Top: abb"
      }
     },
     {
      "id": "l",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "Below: abb"
      }
     },

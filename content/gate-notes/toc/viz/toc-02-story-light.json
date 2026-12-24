@@ -263,8 +263,8 @@
     {
      "id": "l",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {

@@ -140,30 +140,7 @@
     {
      "id": "q",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": "Cat: 4 kg"
-     }
-    },
-    {
-     "id": "s",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c0",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c1",
-     "set": {
-      "tone": "success",
-      "fill": "success"
      }
     },
     {

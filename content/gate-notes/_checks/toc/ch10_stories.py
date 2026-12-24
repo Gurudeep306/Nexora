@@ -64,7 +64,7 @@ scene("toc-10-story-device", "What it is, and what it does",
 
 scene("toc-10-story-ask", "One question, three to ask about",
       "The question is always the same: will you ever say yes to something?",
-      actors=[("a", "door", "Finite automaton"), ("g", "notebook", "Grammar"), ("t", "terminal", "Turing machine")], cells=[],
+      actors=[("a", "door", "Automaton"), ("g", "notebook", "Grammar"), ("t", "terminal", "Turing")], cells=[],
       steps=[
           step("The automaton is a small map. Is there a way from the start to an accepting state? Look at each state once, and you know.", "Search the map", mark={"a": "success"}),
           step("The grammar makes endless strings, but it has few variables. Mark those that can end in letters. If S gets a mark, there is a string.", "Mark the variables", mark={"a": "success", "g": "success"}),

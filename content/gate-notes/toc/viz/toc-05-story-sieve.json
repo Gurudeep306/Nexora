@@ -243,8 +243,8 @@
     {
      "id": "c0",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -257,8 +257,8 @@
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
@@ -293,13 +293,6 @@
   {
    "caption": "You know that one: it is not regular. If the heap were regular, a regular sieve could not leave something non-regular. So the heap is not regular either.",
    "patches": [
-    {
-     "id": "s",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
     {
      "id": "c0",
      "set": {

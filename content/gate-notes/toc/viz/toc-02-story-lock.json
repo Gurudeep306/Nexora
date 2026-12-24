@@ -292,37 +292,14 @@
     {
      "id": "b",
      "set": {
-      "tone": "success",
-      "fill": "success",
       "label": "Open"
-     }
-    },
-    {
-     "id": "c3",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c4",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c5",
-     "set": {
-      "tone": "success",
-      "fill": "success"
      }
     },
     {
      "id": "c6",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "accent",
+      "fill": "accent",
       "label": "2"
      }
     },

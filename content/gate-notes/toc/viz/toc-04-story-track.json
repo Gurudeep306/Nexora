@@ -145,20 +145,6 @@
      }
     },
     {
-     "id": "c1",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c2",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "line",
      "set": {
       "text": "reads ab"
@@ -238,38 +224,17 @@
    "caption": "The result is one piece with one way in and one way out. So it can be plugged into the next, bigger track. No cleverness was needed.",
    "patches": [
     {
-     "id": "tr",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c0",
-     "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
      "id": "c1",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success"
-     }
-    },
-    {
-     "id": "c3",
-     "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "accent",
+      "fill": "accent"
      }
     },
     {
