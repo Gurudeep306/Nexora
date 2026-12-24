@@ -15,6 +15,7 @@ const slips: PackSlips = {
   'short-name': {
     'every-word': swap(s['short-name'], ["(starts && name[i] >= 'A' && name[i] <= 'Z')", '(starts)']),
     spaced: swap(s['short-name'], ['printf("%c",', 'printf("%c ",']),
+    'all-capitals': swap(s['short-name'], ['        bool starts = i == 0 || name[i - 1] == \' \';\n        if (starts && name[i]', '        bool starts = true;\n        if (starts && name[i]']),
   },
   'empty-shop': {
     'one-before': swap(s['empty-shop'], ['        if (visits[i].out > latest) {\n            latest = visits[i].out;\n        }', '        latest = visits[i].out;']),

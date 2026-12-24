@@ -15,6 +15,7 @@ const slips: PackSlips = {
   newer: {
     'as-text': swap(s.newer, ['    x = [int(part) for part in a.split(".")]\n    y = [int(part) for part in b.split(".")]\n    for i in range(3):\n        if x[i] != y[i]:\n            return x[i] - y[i]\n    return 0', '    return (a > b) - (a < b)']),
     'last-part': swap(s.newer, ['def compare(a, b):', 'def compare(a, b):\n    last = 0'], ['            return x[i] - y[i]\n    return 0', '            last = x[i] - y[i]\n    return last']),
+    'no-dots': swap(s.newer, ['    x = [int(part) for part in a.split(".")]\n    y = [int(part) for part in b.split(".")]\n    for i in range(3):\n        if x[i] != y[i]:\n            return x[i] - y[i]\n    return 0', '    return int(a.replace(".", "")) - int(b.replace(".", ""))']),
   },
   'load-order': {
     'itself-first': swap(s['load-order'], ['        return', '        return\n    print(name)\n    loaded.add(name)'], ['        load(other)\n    print(name)\n    loaded.add(name)', '        load(other)']),

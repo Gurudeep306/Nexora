@@ -15,6 +15,7 @@ const slips: PackSlips = {
   newer: {
     'as-text': swap(s.newer, ['    let (x, y) = (parts(a), parts(b));\n    for i in 0..3 {\n        if x[i] != y[i] {\n            return x[i] - y[i];\n        }\n    }\n    0', '    if a == b { 0 } else if a > b { 1 } else { -1 }']),
     'last-part': swap(s.newer, ['fn compare(a: &str, b: &str) -> i32 {', 'fn compare(a: &str, b: &str) -> i32 {\n    let mut last = 0;'], ['return', 'last ='], ['    0', '    last']),
+    'no-dots': swap(s.newer, ['// This part cuts a version into its three numbers.\nfn parts(version: &str) -> Vec<i32> {\n    version.split(\'.\').map(|part| part.parse().unwrap()).collect()\n}', 'fn plain(version: &str) -> i32 {\n    version.replace(\'.\', "").parse().unwrap()\n}'], ['    let (x, y) = (parts(a), parts(b));\n    for i in 0..3 {\n        if x[i] != y[i] {\n            return x[i] - y[i];\n        }\n    }\n    0\n', '    plain(a) - plain(b)\n']),
   },
   'load-order': {
     'itself-first': swap(s['load-order'], ['    }\n    if let Some(others) = needs.get(name) {\n        for other in others {\n            load(other, needs, loaded);\n        }\n    }\n    println!("{name}");\n    loaded.insert(name.to_string());', '    }\n    println!("{name}");\n    loaded.insert(name.to_string());\n    if let Some(others) = needs.get(name) {\n        for other in others {\n            load(other, needs, loaded);\n        }\n    }']),

@@ -64,6 +64,7 @@ const set: PracticeSet = {
         { input: '23:59 24:00\n', output: '1439\nno time\n' },
         { input: '7:5x x:30\n', output: 'no time\nno time\n' },
         { input: '-1:30 12:-1 12:05\n', output: 'no time\nno time\n725\n' },
+        { input: '7: :30 7:45:10\n', output: 'no time\nno time\nno time\n' },
       ],
       hints: [
         'Find the colon. What if there is none?',
@@ -71,8 +72,8 @@ const set: PracticeSet = {
         'A number alone is not enough. Check both limits before you work out the answer.',
       ],
       slips: [
-        { id: 'no-limits', out: ['465\n1510\n', '480\n479\n', 'no time\n0\n', '1439\n1440\n', 'no time\nno time\n', '-30\n719\n725\n'], say: 'Numbers with a colon are not enough. A day has no hour 25.' },
-        { id: 'one-too-many', out: ['465\nno time\n', '480\n479\n', 'no time\n0\n', '1439\n1440\n', 'no time\nno time\n', 'no time\nno time\n725\n'], say: 'There is no minute 60 and no hour 24. After 59 comes 0 again.' },
+        { id: 'no-limits', out: ['465\n1510\n', '480\n479\n', 'no time\n0\n', '1439\n1440\n', 'no time\nno time\n', '-30\n719\n725\n', 'no time\nno time\nno time\n'], say: 'Numbers with a colon are not enough. A day has no hour 25.' },
+        { id: 'one-too-many', out: ['465\nno time\n', '480\n479\n', 'no time\n0\n', '1439\n1440\n', 'no time\nno time\n', 'no time\nno time\n725\n', 'no time\nno time\nno time\n'], say: 'There is no minute 60 and no hour 24. After 59 comes 0 again.' },
       ],
     },
     {

@@ -15,6 +15,7 @@ const slips: PackSlips = {
   unpaid: {
     'turned-round': swap(s.unpaid, ['(!paid.contains(name))', '(paid.contains(name))']),
     'same-line': swap(s.unpaid, ['import java.util.HashSet;', 'import java.util.HashSet;\nimport java.util.List;'], ['        Set<String> paid = new HashSet<>(Files.readAllLines(Path.of("paid.txt")));\n        int missing = 0;\n        for (String name : Files.readAllLines(Path.of("class.txt"))) {\n            if (!paid.contains(name)) {', '        List<String> paid = Files.readAllLines(Path.of("paid.txt"));\n        int missing = 0;\n        int place = 0;\n        for (String name : Files.readAllLines(Path.of("class.txt"))) {\n            boolean same = place < paid.size() && paid.get(place).equals(name);\n            place++;\n            if (!same) {']),
+    'part-of-name': swap(s.unpaid, ['import java.util.HashSet;\n', ''], ['import java.util.Set;\n', ''], ['Set<String> paid = new HashSet<>(Files.readAllLines(Path.of("paid.txt")));', 'String paid = Files.readString(Path.of("paid.txt"));']),
   },
   chat: {
     'last-lost': swap(s.chat, ['            if (colon != -1) {', '            if (colon != -1) {\n                if (count > most) {\n                    most = count;\n                    best = name;\n                }'], ['            count++;\n            if (count > most) {\n                most = count;\n                best = name;\n            }', '            count++;']),

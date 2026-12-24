@@ -15,6 +15,7 @@ const slips: PackSlips = {
   unpaid: {
     'turned-round': swap(s.unpaid, ['(!found)', '(found)']),
     'same-line': swap(s.unpaid, ['missing = 0;', 'missing = 0, place = 0;'], ['        bool found = false;\n        for (int i = 0; i < n; i++) {\n            if (strcmp(paid[i], name) == 0) found = true;\n        }', '        bool found = place < n && strcmp(paid[place], name) == 0;\n        place++;']),
+    'part-of-name': swap(s.unpaid, ['strcmp(paid[i], name) == 0', 'strstr(paid[i], name) != NULL']),
   },
   chat: {
     'last-lost': swap(s.chat, ['        if (colon != NULL) {', '        if (colon != NULL) {\n            if (count > most) {\n                most = count;\n                strcpy(best, name);\n            }'], ['        count++;\n        if (count > most) {\n            most = count;\n            strcpy(best, name);\n        }', '        count++;']),

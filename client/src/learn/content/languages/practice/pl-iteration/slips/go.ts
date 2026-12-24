@@ -15,6 +15,7 @@ const slips: PackSlips = {
   'short-name': {
     'every-word': swap(s['short-name'], ["\t\tif word[0] >= 'A' && word[0] <= 'Z' {\n\t\t\tresult += word[:1]\n\t\t}", '\t\tresult += word[:1]']),
     spaced: swap(s['short-name'], ['word[:1]', 'word[:1] + " "']),
+    'all-capitals': swap(s['short-name'], ['	for _, word := range strings.Fields(name) {\n		if word[0] >= \'A\' && word[0] <= \'Z\' {\n			result += word[:1]\n		}', '	for _, letter := range strings.ReplaceAll(name, " ", "") {\n		if letter >= \'A\' && letter <= \'Z\' {\n			result += string(letter)\n		}']),
   },
   'empty-shop': {
     'one-before': swap(s['empty-shop'], ['max(latest, v.out)', 'v.out']),

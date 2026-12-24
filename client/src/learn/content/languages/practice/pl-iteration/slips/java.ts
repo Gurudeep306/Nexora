@@ -15,6 +15,7 @@ const slips: PackSlips = {
   'short-name': {
     'every-word': swap(s['short-name'], ["            if (first >= 'A' && first <= 'Z') {\n                result.append(first);\n            }", '            result.append(first);']),
     spaced: swap(s['short-name'], ['result.append(first);', "result.append(first).append(' ');"]),
+    'all-capitals': swap(s['short-name'], ['for (String word : name.split(" ")) {\n            char first = word.charAt(0);', 'for (char first : name.toCharArray()) {']),
   },
   'empty-shop': {
     'one-before': swap(s['empty-shop'], ['Math.max(latest, visit.out());', 'visit.out();']),

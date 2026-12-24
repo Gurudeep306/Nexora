@@ -17,6 +17,7 @@ const slips: PackSlips = {
     ten: swap(s.counter, ['let i = digits.length - 1;\nwhile (i >= 0 && digits[i] === 9) {\n  digits[i] = 0;\n  i--;\n}\nif (i >= 0) {\n  digits[i]++;\n} else {\n  digits.unshift(1);\n}', 'digits[digits.length - 1]++;']),
     'one-carry': swap(s.counter, ['while (i >= 0 && digits[i]', 'if (digits[i]']),
     'lost-front': swap(s.counter, ['  digits[i]++;\n} else {\n  digits.unshift(1);', '  digits[i]++;']),
+    'one-number': swap(s.counter, ['let i = digits.length - 1;\nwhile (i >= 0 && digits[i] === 9) {\n  digits[i] = 0;\n  i--;\n}\nif (i >= 0) {\n  digits[i]++;\n} else {\n  digits.unshift(1);\n}', 'const n = Number(digits.join("")) + 1;'], ['digits.join(" ")', 'String(n).split("").join(" ")']),
   },
   'fair-cut': {
     middle: swap(s['fair-cut'], ['let total = 0;\nfor (const piece of pieces) {\n  total += piece;\n}\nlet left = 0;\nlet cut = 0;\nfor (let i = 0; i < pieces.length && cut === 0; i++) {\n  left += pieces[i];\n  if (left === total - left) {\n    cut = i + 1;\n  }\n}', 'const cut = Math.floor(pieces.length / 2);']),

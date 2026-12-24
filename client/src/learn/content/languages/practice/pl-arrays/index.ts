@@ -66,6 +66,7 @@ const set: PracticeSet = {
         { input: '0\n', output: '1\n' },
         { input: '9\n', output: '1 0\n' },
         { input: '9 0 9\n', output: '9 1 0\n' },
+        { input: '0 0 9\n', output: '0 1 0\n' },
       ],
       hints: [
         'Which digit changes first? Start there, and walk towards the front.',
@@ -73,9 +74,10 @@ const set: PracticeSet = {
         'If the walk goes past the first digit, all of them were 9. Then a 1 is missing at the front.',
       ],
       slips: [
-        { id: 'ten', out: ['1 2 4\n', '1 2 10\n', '1 9 10\n', '9 10\n', '1\n', '10\n', '9 0 10\n'], say: 'One place of the counter can show 0 to 9. What does it show after 9?' },
-        { id: 'one-carry', out: ['1 2 4\n', '1 3 0\n', '1 10 0\n', '10 0\n', '1\n', '1 0\n', '9 1 0\n'], say: 'The 9 became 0, and the next digit went up. But what if that one was a 9 as well?' },
-        { id: 'lost-front', out: ['1 2 4\n', '1 3 0\n', '2 0 0\n', '0 0\n', '1\n', '0\n', '9 1 0\n'], say: 'From 99 the counter fell back to 00. The new digit at the front is missing.' },
+        { id: 'ten', out: ['1 2 4\n', '1 2 10\n', '1 9 10\n', '9 10\n', '1\n', '10\n', '9 0 10\n', '0 0 10\n'], say: 'One place of the counter can show 0 to 9. What does it show after 9?' },
+        { id: 'one-carry', out: ['1 2 4\n', '1 3 0\n', '1 10 0\n', '10 0\n', '1\n', '1 0\n', '9 1 0\n', '0 1 0\n'], say: 'The 9 became 0, and the next digit went up. But what if that one was a 9 as well?' },
+        { id: 'lost-front', out: ['1 2 4\n', '1 3 0\n', '2 0 0\n', '0 0\n', '1\n', '0\n', '9 1 0\n', '0 1 0\n'], say: 'From 99 the counter fell back to 00. The new digit at the front is missing.' },
+        { id: 'one-number', out: ['1 2 4\n', '1 3 0\n', '2 0 0\n', '1 0 0\n', '1\n', '1 0\n', '9 1 0\n', '1 0\n'], say: 'You made one number of it. Then the zeros at the front are gone, but the counter still shows them.' },
       ],
     },
     {

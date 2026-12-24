@@ -15,6 +15,7 @@ const slips: PackSlips = {
   unpaid: {
     'turned-round': swap(s.unpaid, ['(!paid.has(name))', '(paid.has(name))']),
     'same-line': swap(s.unpaid, ['const paid = new Set(fs.readFileSync("paid.txt", "utf8").split("\\n"));\nlet missing = 0;\nfor (const name of fs.readFileSync("class.txt", "utf8").trimEnd().split("\\n")) {\n  if (!paid.has(name)) {', 'const paid = fs.readFileSync("paid.txt", "utf8").split("\\n");\nlet missing = 0;\nlet place = 0;\nfor (const name of fs.readFileSync("class.txt", "utf8").trimEnd().split("\\n")) {\n  const same = paid[place] === name;\n  place++;\n  if (!same) {']),
+    'part-of-name': swap(s.unpaid, ['new Set(fs.readFileSync("paid.txt", "utf8").split("\\n"))', 'fs.readFileSync("paid.txt", "utf8")'], ['paid.has(name)', 'paid.includes(name)']),
   },
   chat: {
     'last-lost': swap(s.chat, ['  if (line.includes(": ")) {', '  if (line.includes(": ")) {\n    if (count > most) {\n      most = count;\n      best = name;\n    }'], ['  count++;\n  if (count > most) {\n    most = count;\n    best = name;\n  }', '  count++;']),

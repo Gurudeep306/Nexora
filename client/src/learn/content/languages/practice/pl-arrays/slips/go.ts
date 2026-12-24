@@ -17,6 +17,7 @@ const slips: PackSlips = {
     ten: swap(s.counter, ['import (\n\t"fmt"\n\t"slices"\n)', 'import "fmt"'], ['\ti := len(digits) - 1\n\tfor i >= 0 && digits[i] == 9 {\n\t\tdigits[i] = 0\n\t\ti--\n\t}\n\tif i >= 0 {\n\t\tdigits[i]++\n\t} else {\n\t\tdigits = slices.Insert(digits, 0, 1)\n\t}', '\tdigits[len(digits)-1]++']),
     'one-carry': swap(s.counter, ['for i >= 0 &&', 'if']),
     'lost-front': swap(s.counter, ['import (\n\t"fmt"\n\t"slices"\n)', 'import "fmt"'], ['\t\tdigits[i]++\n\t} else {\n\t\tdigits = slices.Insert(digits, 0, 1)', '\t\tdigits[i]++']),
+    'one-number': swap(s.counter, ['	i := len(digits) - 1\n	for i >= 0 && digits[i] == 9 {\n		digits[i] = 0\n		i--\n	}\n	if i >= 0 {\n		digits[i]++\n	} else {\n		digits = slices.Insert(digits, 0, 1)\n	}', '	n := 0\n	for _, digit := range digits {\n		n = n*10 + digit\n	}\n	digits = nil\n	for n++; n > 0; n /= 10 {\n		digits = slices.Insert(digits, 0, n%10)\n	}']),
   },
   'fair-cut': {
     middle: swap(s['fair-cut'], ['\ttotal := 0\n\tfor _, piece := range pieces {\n\t\ttotal += piece\n\t}\n\tleft, cut := 0, 0\n\tfor i, piece := range pieces {\n\t\tleft += piece\n\t\tif left == total-left {\n\t\t\tcut = i + 1\n\t\t\tbreak\n\t\t}\n\t}', '\tcut := len(pieces) / 2']),

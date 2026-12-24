@@ -15,6 +15,7 @@ const slips: PackSlips = {
   'short-name': {
     'every-word': swap(s['short-name'], ['name.split() if word[0].isupper()]', 'name.split()]']),
     spaced: swap(s['short-name'], ['print("".join(letters))', 'print(" ".join(letters))']),
+    'all-capitals': swap(s['short-name'], ['[word[0] for word in name.split() if word[0].isupper()]', '[letter for letter in name if letter.isupper()]']),
   },
   'empty-shop': {
     'one-before': swap(s['empty-shop'], ['max(latest, end)', 'end']),

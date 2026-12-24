@@ -15,6 +15,7 @@ const slips: PackSlips = {
   newer: {
     'as-text': swap(s.newer, ['        String[] x = a.split("\\\\.");\n        String[] y = b.split("\\\\.");\n        for (int i = 0; i < 3; i++) {\n            int difference = Integer.parseInt(x[i]) - Integer.parseInt(y[i]);\n            if (difference != 0) {\n                return difference;\n            }\n        }\n        return 0;', '        return a.compareTo(b);']),
     'last-part': swap(s.newer, ['    static int compare(String a, String b) {', '    static int compare(String a, String b) {\n        int last = 0;'], ['         return', '         last ='], ['return 0;', 'return last;']),
+    'no-dots': swap(s.newer, ['        String[] x = a.split("\\\\.");\n        String[] y = b.split("\\\\.");\n        for (int i = 0; i < 3; i++) {\n            int difference = Integer.parseInt(x[i]) - Integer.parseInt(y[i]);\n            if (difference != 0) {\n                return difference;\n            }\n        }\n        return 0;', '        return Integer.parseInt(a.replace(".", "")) - Integer.parseInt(b.replace(".", ""));']),
   },
   'load-order': {
     'itself-first': swap(s['load-order'], ['        }\n        for (String other : needs.getOrDefault(name, List.of())) {\n            load(other);\n        }\n        System.out.println(name);\n        loaded.add(name);', '        }\n        System.out.println(name);\n        loaded.add(name);\n        for (String other : needs.getOrDefault(name, List.of())) {\n            load(other);\n        }']),

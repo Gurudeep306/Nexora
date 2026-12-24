@@ -63,6 +63,7 @@ const set: PracticeSet = {
         { input: '3.0.1 2.9.9\n', output: '3.0.1\n' },
         { input: '1.0.2 1.0.10\n', output: '1.0.10\n' },
         { input: '10.0.0 9.9.9\n', output: '10.0.0\n' },
+        { input: '1.2.10 1.3.0\n', output: '1.3.0\n' },
       ],
       hints: [
         'Cut both versions at the dots, and turn the parts into numbers.',
@@ -70,8 +71,9 @@ const set: PracticeSet = {
         'As soon as two parts differ, you are done. The parts after them don’t matter any more.',
       ],
       slips: [
-        { id: 'as-text', out: ['1.9.3\n', 'same\n', '1.3.0\n', '3.0.1\n', '1.0.2\n', '9.9.9\n'], say: 'You compared letters, not numbers. As a text, 9 comes after 10, because 9 is larger than 1.' },
-        { id: 'last-part', out: ['1.9.3\n', 'same\n', '1.2.9\n', '2.9.9\n', '1.0.10\n', '9.9.9\n'], say: 'A later number has decided. The first two that differ settle it, and the rest doesn’t matter.' },
+        { id: 'as-text', out: ['1.9.3\n', 'same\n', '1.3.0\n', '3.0.1\n', '1.0.2\n', '9.9.9\n', '1.3.0\n'], say: 'You compared letters, not numbers. As a text, 9 comes after 10, because 9 is larger than 1.' },
+        { id: 'last-part', out: ['1.9.3\n', 'same\n', '1.2.9\n', '2.9.9\n', '1.0.10\n', '9.9.9\n', '1.2.10\n'], say: 'A later number has decided. The first two that differ settle it, and the rest doesn’t matter.' },
+        { id: 'no-dots', out: ['1.10.0\n', 'same\n', '1.3.0\n', '3.0.1\n', '1.0.10\n', '10.0.0\n', '1.2.10\n'], say: 'Without its dots, 1.2.10 becomes 1210 and 1.3.0 only 130. The dots keep three separate numbers apart.' },
       ],
     },
     {

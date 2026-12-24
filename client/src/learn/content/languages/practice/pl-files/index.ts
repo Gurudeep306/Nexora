@@ -59,6 +59,7 @@ const set: PracticeSet = {
         { input: 'goa pune\n\n', output: 'goa\npune\n' },
         { input: 'ravi asha om\nasha zoya\n', output: 'ravi\nom\n' },
         { input: 'om meena\nmeena meena\n', output: 'om\n' },
+        { input: 'om asha\nomkar asha\n', output: 'om\n' },
       ],
       hints: [
         'Read `paid.txt` first, and keep the names. You only need to ask later: is this one in there?',
@@ -66,8 +67,9 @@ const set: PracticeSet = {
         'How do you know at the end that nobody was missing? Count, or remember it.',
       ],
       slips: [
-        { id: 'turned-round', out: ['asha\nmeena\n', 'asha\nravi\n', 'all paid\n', 'asha\n', 'meena\n'], say: 'These are the ones who **have** paid.' },
-        { id: 'same-line', out: ['asha\nravi\nmeena\nzoya\n', 'asha\nravi\n', 'goa\npune\n', 'ravi\nasha\nom\n', 'om\n'], say: 'You compare line 1 with line 1 and line 2 with line 2. The names in the two files don’t stand in the same order.' },
+        { id: 'turned-round', out: ['asha\nmeena\n', 'asha\nravi\n', 'all paid\n', 'asha\n', 'meena\n', 'asha\n'], say: 'These are the ones who **have** paid.' },
+        { id: 'same-line', out: ['asha\nravi\nmeena\nzoya\n', 'asha\nravi\n', 'goa\npune\n', 'ravi\nasha\nom\n', 'om\n', 'om\n'], say: 'You compare line 1 with line 1 and line 2 with line 2. The names in the two files don’t stand in the same order.' },
+        { id: 'part-of-name', out: ['ravi\nzoya\n', 'all paid\n', 'goa\npune\n', 'ravi\nom\n', 'om\n', 'all paid\n'], say: 'Omkar has paid, and Om was let off. You looked for the letters anywhere in the file. Compare whole names.' },
       ],
     },
     {

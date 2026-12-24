@@ -17,6 +17,7 @@ const slips: PackSlips = {
     ten: swap(s.counter, ['i = len(digits) - 1\nwhile i >= 0 and digits[i] == 9:\n    digits[i] = 0\n    i -= 1\nif i >= 0:\n    digits[i] += 1\nelse:\n    digits.insert(0, 1)', 'digits[-1] += 1']),
     'one-carry': swap(s.counter, ['while i >= 0 and', 'if']),
     'lost-front': swap(s.counter, ['    digits[i] += 1\nelse:\n    digits.insert(0, 1)', '    digits[i] += 1']),
+    'one-number': swap(s.counter, ['i = len(digits) - 1\nwhile i >= 0 and digits[i] == 9:\n    digits[i] = 0\n    i -= 1\nif i >= 0:\n    digits[i] += 1\nelse:\n    digits.insert(0, 1)', 'n = 0\nfor digit in digits:\n    n = n * 10 + digit\ndigits = [int(digit) for digit in str(n + 1)]']),
   },
   'fair-cut': {
     middle: swap(s['fair-cut'], ['total = sum(pieces)\nleft = 0\ncut = 0\nfor i in range(len(pieces)):\n    left += pieces[i]\n    if left == total - left:\n        cut = i + 1\n        break', 'cut = len(pieces) // 2']),

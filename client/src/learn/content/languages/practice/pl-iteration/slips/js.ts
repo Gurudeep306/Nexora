@@ -15,6 +15,7 @@ const slips: PackSlips = {
   'short-name': {
     'every-word': swap(s['short-name'], ['  .map((word) => word[0])\n  .filter((letter) => letter >= "A" && letter <= "Z");', '  .map((word) => word[0]);']),
     spaced: swap(s['short-name'], ['console.log(letters.join(""));', 'console.log(letters.join(" "));']),
+    'all-capitals': swap(s['short-name'], ['  .split(" ")\n  .map((word) => word[0])', '  .split("")']),
   },
   'empty-shop': {
     'one-before': swap(s['empty-shop'], ['Math.max(latest, end);', 'end;']),

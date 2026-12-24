@@ -15,6 +15,7 @@ const slips: PackSlips = {
   newer: {
     'as-text': swap(s.newer, ['\t"fmt"\n\t"strconv"', '\t"fmt"'], ['\tx := strings.Split(a, ".")\n\ty := strings.Split(b, ".")\n\tfor i := range 3 {\n\t\tp, _ := strconv.Atoi(x[i])\n\t\tq, _ := strconv.Atoi(y[i])\n\t\tif p != q {\n\t\t\treturn p - q\n\t\t}\n\t}\n\treturn 0', '\treturn strings.Compare(a, b)']),
     'last-part': swap(s.newer, ['func compare(a, b string) int {', 'func compare(a, b string) int {\n\tlast := 0'], ['\t\treturn', '\t\tlast ='], ['return 0', 'return last']),
+    'no-dots': swap(s.newer, ['	x := strings.Split(a, ".")\n	y := strings.Split(b, ".")\n	for i := range 3 {\n		p, _ := strconv.Atoi(x[i])\n		q, _ := strconv.Atoi(y[i])\n		if p != q {\n			return p - q\n		}\n	}\n	return 0\n', '	p, _ := strconv.Atoi(strings.ReplaceAll(a, ".", ""))\n	q, _ := strconv.Atoi(strings.ReplaceAll(b, ".", ""))\n	return p - q\n']),
   },
   'load-order': {
     'itself-first': swap(s['load-order'], ['\t}\n\tfor _, other := range needs[name] {\n\t\tload(other)\n\t}\n\tfmt.Println(name)\n\tloaded[name] = true', '\t}\n\tfmt.Println(name)\n\tloaded[name] = true\n\tfor _, other := range needs[name] {\n\t\tload(other)\n\t}']),

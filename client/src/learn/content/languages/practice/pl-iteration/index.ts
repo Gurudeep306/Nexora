@@ -62,6 +62,7 @@ const set: PracticeSet = {
         { input: 'Reserve Bank of India\n', output: 'RBI\n' },
         { input: 'Nexora\n', output: 'N\n' },
         { input: 'the State Bank of Mysore\n', output: 'SBM\n' },
+        { input: 'McLeod Road School\n', output: 'MRS\n' },
       ],
       hints: [
         'Three small steps: split the line into words, keep some of them, take one letter of each.',
@@ -69,8 +70,9 @@ const set: PracticeSet = {
         'Capitals lie between `A` and `Z`. At the end, join the letters without a space.',
       ],
       slips: [
-        { id: 'every-word', out: ['BoCfCiI\n', 'ISRO\n', 'RBoI\n', 'N\n', 'tSBoM\n'], say: 'Small words like `of` and `for` are in it too. Keep only words with a capital at the start.' },
-        { id: 'spaced', out: ['B C C I\n', 'I S R O\n', 'R B I\n', 'N\n', 'S B M\n'], say: 'The right letters, but with gaps. A short form is written as one word.' },
+        { id: 'every-word', out: ['BoCfCiI\n', 'ISRO\n', 'RBoI\n', 'N\n', 'tSBoM\n', 'MRS\n'], say: 'Small words like `of` and `for` are in it too. Keep only words with a capital at the start.' },
+        { id: 'spaced', out: ['B C C I\n', 'I S R O\n', 'R B I\n', 'N\n', 'S B M\n', 'M R S\n'], say: 'The right letters, but with gaps. A short form is written as one word.' },
+        { id: 'all-capitals', out: ['BCCI\n', 'ISRO\n', 'RBI\n', 'N\n', 'SBM\n', 'MLRS\n'], say: 'You took every capital letter. In McLeod the L is a capital too, but it does not begin the word.' },
       ],
     },
     {

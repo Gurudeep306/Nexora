@@ -15,6 +15,7 @@ const slips: PackSlips = {
   unpaid: {
     'turned-round': swap(s.unpaid, ['!paid[name]', 'paid[name]']),
     'same-line': swap(s.unpaid, ['\tpaid := map[string]bool{}\n\tfor _, name := range readLines("paid.txt") {\n\t\tpaid[name] = true\n\t}', '\tpaid := readLines("paid.txt")'], ['\tfor _, name := range readLines("class.txt") {\n\t\tif !paid[name] {', '\tfor i, name := range readLines("class.txt") {\n\t\tif i >= len(paid) || paid[i] != name {']),
+    'part-of-name': swap(s.unpaid, ['	paid := map[string]bool{}\n	for _, name := range readLines("paid.txt") {\n		paid[name] = true\n	}', '	paid := strings.Join(readLines("paid.txt"), "\\n")'], ['!paid[name]', '!strings.Contains(paid, name)']),
   },
   chat: {
     'last-lost': swap(s.chat, ['\t\tif found {', '\t\tif found {\n\t\t\tif count > most {\n\t\t\t\tmost = count\n\t\t\t\tbest = name\n\t\t\t}'], ['\t\tcount++\n\t\tif count > most {\n\t\t\tmost = count\n\t\t\tbest = name\n\t\t}', '\t\tcount++']),

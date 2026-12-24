@@ -15,6 +15,7 @@ const slips: PackSlips = {
   'short-name': {
     'every-word': swap(s['short-name'], ['        .filter_map(|word| word.chars().next())\n        .filter(|letter| letter.is_uppercase())', '        .filter_map(|word| word.chars().next())']),
     spaced: swap(s['short-name'], ['String', 'Vec<String>'], ['        .collect();\n    println!("{short}");', '        .map(|letter| letter.to_string())\n        .collect();\n        println!("{}", short.join(" "));']),
+    'all-capitals': swap(s['short-name'], ['        .split(\' \')\n        .filter_map(|word| word.chars().next())', '        .chars()']),
   },
   'empty-shop': {
     'one-before': swap(s['empty-shop'], ['latest.max(end);', 'end;']),

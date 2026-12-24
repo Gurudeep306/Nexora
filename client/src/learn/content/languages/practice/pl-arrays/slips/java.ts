@@ -17,6 +17,7 @@ const slips: PackSlips = {
     ten: swap(s.counter, ['        while (i >= 0 && digits.get(i) == 9) {\n            digits.set(i, 0);\n            i--;\n        }\n        if (i >= 0) {\n            digits.set(i, digits.get(i) + 1);\n        } else {\n            digits.add(0, 1);\n        }', '        digits.set(i, digits.get(i) + 1);']),
     'one-carry': swap(s.counter, ['while (i >= 0 && digits.get(i)', 'if (digits.get(i)']),
     'lost-front': swap(s.counter, ['            digits.set(i, digits.get(i) + 1);\n        } else {\n            digits.add(0, 1);', '            digits.set(i, digits.get(i) + 1);']),
+    'one-number': swap(s.counter, ['        int i = digits.size() - 1;\n        while (i >= 0 && digits.get(i) == 9) {\n            digits.set(i, 0);\n            i--;\n        }\n        if (i >= 0) {\n            digits.set(i, digits.get(i) + 1);\n        } else {\n            digits.add(0, 1);\n        }', '        int n = 0;\n        for (int digit : digits) n = n * 10 + digit;\n        digits.clear();\n        for (char ch : String.valueOf(n + 1).toCharArray()) digits.add(ch - \'0\');']),
   },
   'fair-cut': {
     middle: swap(s['fair-cut'], ['        int total = 0;\n        for (int piece : pieces) {\n            total += piece;\n        }\n        int left = 0;\n        int cut = 0;\n        for (int i = 0; i < pieces.size() && cut == 0; i++) {\n            left += pieces.get(i);\n            if (left == total - left) {\n                cut = i + 1;\n            }\n        }', '        int cut = pieces.size() / 2;']),

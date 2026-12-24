@@ -15,6 +15,7 @@ const slips: PackSlips = {
   unpaid: {
     'turned-round': swap(s.unpaid, ['not in', 'in']),
     'same-line': swap(s.unpaid, ['{line.strip() for line in f}', '[line.strip() for line in f]'], ['missing = 0', 'missing = 0\nplace = 0'], ['        if name not in paid:', '        same = place < len(paid) and paid[place] == name\n        place += 1\n        if not same:']),
+    'part-of-name': swap(s.unpaid, ['{line.strip() for line in f}', 'f.read()']),
   },
   chat: {
     'last-lost': swap(s.chat, ['        if ": " in line:', '        if ": " in line:\n            if count > most:\n                most = count\n                best = name'], ['        count += 1\n        if count > most:\n            most = count\n            best = name', '        count += 1']),

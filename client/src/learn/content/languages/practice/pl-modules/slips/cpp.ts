@@ -15,6 +15,7 @@ const slips: PackSlips = {
   newer: {
     'as-text': swap(s.newer, ['    std::vector<int> x = parts(a), y = parts(b);\n    for (int i = 0; i < 3; i++) {\n        if (x[i] != y[i]) {\n            return x[i] - y[i];\n        }\n    }\n    return 0;', '    return a.compare(b);']),
     'last-part': swap(s.newer, ['int compare(const std::string &a, const std::string &b) {', 'int compare(const std::string &a, const std::string &b) {\n    int last = 0;'], ['     return', '     last ='], ['return 0;', 'return last;']),
+    'no-dots': swap(s.newer, ['    std::vector<int> x = parts(a), y = parts(b);\n    for (int i = 0; i < 3; i++) {\n        if (x[i] != y[i]) {\n            return x[i] - y[i];\n        }\n    }\n    return 0;', '    int n = 0, m = 0;\n    for (char ch : a) if (ch != \'.\') n = n * 10 + (ch - \'0\');\n    for (char ch : b) if (ch != \'.\') m = m * 10 + (ch - \'0\');\n    return n - m;']),
   },
   'load-order': {
     'itself-first': swap(s['load-order'], ['    }\n    for (const std::string &other : needs[name]) {\n        load(other);\n    }\n    std::cout << name << "\\n";\n    loaded.insert(name);', '    }\n    std::cout << name << "\\n";\n    loaded.insert(name);\n    for (const std::string &other : needs[name]) {\n        load(other);\n    }']),
