@@ -1,0 +1,391 @@
+{
+ "version": 1,
+ "title": "A box in a box in a box",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "Every box has a bottom, written [, and a lid, written ]. S stands for the place where something can still be put in. The only rule: S may become [ S ].",
+ "elements": [
+  {
+   "id": "b",
+   "type": "icon",
+   "icon": "box",
+   "label": "Box",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "g",
+   "type": "icon",
+   "icon": "heart",
+   "label": "Gift",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 176,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 26,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 218,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 68,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 260,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 302,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "S",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 344,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "c5",
+   "type": "box",
+   "x": 386,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 236,
+    "y": 116
+   }
+  },
+  {
+   "id": "c6",
+   "type": "box",
+   "x": 428,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 278,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Use the rule once. A bottom and a lid appear together, and between them is room again.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "["
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "]"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "S → [ S ]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Use it on the S inside. The second box is inside the first, with its own bottom and its own lid.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "["
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "]"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "[ [ S ] ]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Once more. There is no limit to this, and nobody has to count. A lid never comes without its bottom.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "["
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "]"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "[ [ [ S ] ] ]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Put the gift in and stop: S disappears. Read the row: three bottoms, three lids, and the first bottom belongs to the last lid.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "label": ""
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Finished: [ [ [ ] ] ]"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A finite automaton reads from left to right and would have to remember the number. The grammar builds from outside to inside, and the pairs come by themselves.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Pairs are written together"
+     }
+    }
+   ]
+  }
+ ]
+}

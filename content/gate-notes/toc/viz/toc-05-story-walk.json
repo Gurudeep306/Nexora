@@ -1,0 +1,435 @@
+{
+ "version": 1,
+ "title": "Four places, five stops",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 342,
+  "below": 560
+ },
+ "intro": "A town has four places. You walk four steps, so with the starting point you stand at five places. Some place must come twice.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "building",
+   "label": "Home",
+   "cx": 95,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "p",
+   "type": "icon",
+   "icon": "map",
+   "label": "Park",
+   "cx": 245,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "s",
+   "type": "icon",
+   "icon": "shop",
+   "label": "Shop",
+   "cx": 395,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "c",
+   "type": "icon",
+   "icon": "book",
+   "label": "School",
+   "cx": 545,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 138,
+   "y": 132,
+   "w": 68,
+   "h": 38,
+   "label": "Home",
+   "size": 15,
+   "narrow": {
+    "x": 62,
+    "y": 208
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 212,
+   "y": 132,
+   "w": 68,
+   "h": 38,
+   "label": "Park",
+   "size": 15,
+   "narrow": {
+    "x": 136,
+    "y": 208
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 286,
+   "y": 132,
+   "w": 68,
+   "h": 38,
+   "label": "Shop",
+   "size": 15,
+   "narrow": {
+    "x": 210,
+    "y": 208
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 360,
+   "y": 132,
+   "w": 68,
+   "h": 38,
+   "label": "Park",
+   "size": 15,
+   "narrow": {
+    "x": 99,
+    "y": 252
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 434,
+   "y": 132,
+   "w": 68,
+   "h": 38,
+   "label": "School",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 252
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 324
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Here is one such walk: Home, Park, Shop, Park, School. Five stops and only four names.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Five stops, four places"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The Park comes twice. Between the two visits you walked a circle: Park, Shop, Park.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A circle"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Leave the circle out: Home, Park, School. That is still a proper walk to School.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Without the circle: fine"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Or walk it twice, or ten times. Nobody at School can tell. This is also true for a machine: at the end it knows only where it stands.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Ten circles: fine too"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So a machine with four states cannot tell a long string from the same string with a piece repeated. If the language can, the machine is wrong for it.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Repeat it, and nobody notices"
+     }
+    }
+   ]
+  }
+ ]
+}

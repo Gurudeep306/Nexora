@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "title": "Tidy up the recipe book",
+ "width": 640,
+ "height": 180,
+ "narrow": {
+  "width": 340,
+  "height": 254,
+  "below": 560
+ },
+ "intro": "Dinner is soup, or soup with sauce. Soup is water and salt. The sauce is “the sauce and salt”. The cake is flour and salt.",
+ "elements": [
+  {
+   "id": "d",
+   "type": "icon",
+   "icon": "food",
+   "label": "Dinner",
+   "cx": 95,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "s",
+   "type": "icon",
+   "icon": "kitchen",
+   "label": "Soup",
+   "cx": 245,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "x",
+   "type": "icon",
+   "icon": "notebook",
+   "label": "Sauce",
+   "cx": 395,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "c",
+   "type": "icon",
+   "icon": "coffee",
+   "label": "Cake",
+   "cx": 545,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 162,
+   "narrow": {
+    "x": 170,
+    "y": 236
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First question: can you ever finish it? Soup and cake need only things from the shelf. Yes.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Can it finish?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Dinner can be finished too, as it may be soup alone. The sauce needs the sauce, which needs the sauce. It never ends, so it goes, and so does “soup with sauce”.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "x",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The sauce never ends"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second question: does anybody ask for it, starting from dinner? Dinner asks for soup. Nobody asks for cake.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "x",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": true
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Does dinner lead to it?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two recipes are left, and you can cook exactly the same dinners as before. Finish first, reach second.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": true
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same dinners, shorter book"
+     }
+    }
+   ]
+  }
+ ]
+}

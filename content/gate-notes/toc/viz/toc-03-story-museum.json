@@ -67,7 +67,7 @@
    }
   },
   {
-   "id": "t",
+   "id": "line",
    "type": "text",
    "text": "",
    "size": 15,
@@ -113,7 +113,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "0 tickets"
      }
@@ -151,7 +151,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "1 ticket"
      }
@@ -175,7 +175,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "1 ticket, then open doors"
      }

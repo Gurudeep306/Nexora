@@ -1,0 +1,306 @@
+{
+ "version": 1,
+ "title": "What is still missing?",
+ "width": 640,
+ "height": 256,
+ "narrow": {
+  "width": 340,
+  "height": 236,
+  "below": 560
+ },
+ "intro": "The machine needs one coin and one press of the button, in any order. You arrive, and somebody has started already. Four ways it could stand:",
+ "elements": [
+  {
+   "id": "c",
+   "type": "icon",
+   "icon": "bank",
+   "label": "Coin: a",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "b",
+   "type": "icon",
+   "icon": "hand",
+   "label": "Button: b",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "t",
+   "type": "icon",
+   "icon": "ticket",
+   "label": "Ticket",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "line",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 202,
+   "narrow": {
+    "x": 170,
+    "y": 184
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 238,
+   "narrow": {
+    "x": 170,
+    "y": 218
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Nothing has happened. Missing: a coin and a press, in either order.",
+   "patches": [
+    {
+     "id": "line",
+     "set": {
+      "text": "Before: nothing"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Missing: ab or ba"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Somebody put in a coin. Only the button is missing.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "a"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "Before: a"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Missing: b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Or somebody pressed the button first. Now only the coin is missing. That is another situation, and it needs a memory of its own.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "Before: b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Missing: a"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Coin and button, or button and coin. The two stories are different, but nothing is missing in both. The machine can forget the order.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "a"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "b"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "Before: ab, or ba"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Missing: nothing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And two coins: this can never become right. That is a fifth situation. Five different answers to one question, so five states and not one fewer.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "a"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "Before: aa"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Never right: the dead state"
+     }
+    }
+   ]
+  }
+ ]
+}

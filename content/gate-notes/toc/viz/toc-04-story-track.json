@@ -81,7 +81,7 @@
    }
   },
   {
-   "id": "t",
+   "id": "line",
    "type": "text",
    "text": "",
    "size": 15,
@@ -159,7 +159,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "reads ab"
      }
@@ -176,7 +176,7 @@
    "caption": "Lay a track from the end back to the start. The train may go round once more.",
    "patches": [
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "reads ab, abab, ababab"
      }
@@ -221,7 +221,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "reads ε too"
      }
@@ -273,7 +273,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "ε, ab, abab, …"
      }

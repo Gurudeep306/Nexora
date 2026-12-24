@@ -9,7 +9,7 @@ places on both canvases are worked out here, so a scene is only its words:
           steps=[step("What happens and why.", "The bold line", mark={"form": "accent"}, at={2: "danger"})])
 
 Every step says the whole state: what is not marked is plain. Labels (`names`), cell
-texts (`put`) and the line `t` stay until they are changed. Links are drawn between
+texts (`put`) and the line of numbers `t` stay until they are changed. Links are drawn between
 actors when all of them fit in one row on a phone (three or fewer).
 """
 import json
@@ -71,7 +71,7 @@ def scene(name, title, intro, actors=(), cells=(), steps=(), links=()):
         for i, x in enumerate(cells):
             els.append({"id": f"c{i}", "type": "box", "x": w[i][0], "y": w[i][1], "w": cw, "h": 38, "label": x, "size": 15, "narrow": {"x": n[i][0], "y": n[i][1]}})
     if any(s["t"] for s in steps):
-        els.append({"id": "t", "type": "text", "text": "", "size": 15, "anchor": "middle", "x": WIDE // 2, "y": y + 26, "narrow": {"x": NARROW // 2, "y": ny + 24}})
+        els.append({"id": "line", "type": "text", "text": "", "size": 15, "anchor": "middle", "x": WIDE // 2, "y": y + 26, "narrow": {"x": NARROW // 2, "y": ny + 24}})
         y, ny = y + 32, ny + 30
     els.append({"id": "say", "type": "text", "text": "", "size": 15, "weight": "bold", "anchor": "middle", "x": WIDE // 2, "y": y + 30, "narrow": {"x": NARROW // 2, "y": ny + 28}})
     kinds = {e["id"]: e["type"] for e in els}
@@ -86,8 +86,8 @@ def scene(name, title, intro, actors=(), cells=(), steps=(), links=()):
             want[f"c{i % len(cells)}"] = (tone, want[f"c{i % len(cells)}"][1])
         assert set(s["mark"]) | set(s["names"]) | s["hide"] <= set(kinds), f"{name}: no such actor in {s['caption'][:30]}"
         words = {**s["names"], **{f"c{i}": x for i, x in s["put"].items()}, "say": s["say"]}
-        if s["t"] is not None and "t" in kinds:
-            words["t"] = s["t"]
+        if s["t"] is not None and "line" in kinds:
+            words["line"] = s["t"]
         patches = []
         for id in kinds:
             d = {}

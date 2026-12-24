@@ -102,7 +102,7 @@
    }
   },
   {
-   "id": "t",
+   "id": "line",
    "type": "text",
    "text": "",
    "size": 15,
@@ -134,7 +134,7 @@
    "caption": "Before anyone presses, the light is off. Zero presses.",
    "patches": [
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "0 presses: even"
      }
@@ -173,7 +173,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "1 press: odd"
      }
@@ -205,7 +205,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "2 presses: even"
      }
@@ -237,7 +237,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "3 presses: odd"
      }
@@ -275,7 +275,7 @@
      }
     },
     {
-     "id": "t",
+     "id": "line",
      "set": {
       "text": "1,001 presses: odd"
      }

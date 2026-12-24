@@ -1,0 +1,354 @@
+{
+ "version": 1,
+ "title": "A sieve for strings",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 250,
+  "below": 560
+ },
+ "intro": "The language: as many a’s as b’s, in any order. It is a wild heap. Here are six of its strings.",
+ "elements": [
+  {
+   "id": "s",
+   "type": "icon",
+   "icon": "search",
+   "label": "Sieve: a*b*",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 155,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "ab",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 211,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "ba",
+   "size": 15,
+   "narrow": {
+    "x": 145,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 267,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "aabb",
+   "size": 15,
+   "narrow": {
+    "x": 201,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "abab",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 160
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 379,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "bbaa",
+   "size": 15,
+   "narrow": {
+    "x": 145,
+    "y": 160
+   }
+  },
+  {
+   "id": "c5",
+   "type": "box",
+   "x": 435,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "baab",
+   "size": 15,
+   "narrow": {
+    "x": 201,
+    "y": 160
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 232
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "In every string the numbers are equal, but the letters stand anywhere. A proof about all these shapes at once would be long.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Many shapes at once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Take a sieve that lets through only strings with all a’s in front. This sieve is regular, a small machine can check it.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Keep only a…ab…b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Four strings are held back. What stays has one simple shape: ab, aabb, aaabbb and so on.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "What stays: aⁿbⁿ"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You know that one: it is not regular. If the heap were regular, a regular sieve could not leave something non-regular. So the heap is not regular either.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "So the heap is not regular"
+     }
+    }
+   ]
+  }
+ ]
+}

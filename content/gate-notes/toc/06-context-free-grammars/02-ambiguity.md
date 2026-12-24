@@ -17,11 +17,35 @@ sources:
 updated: "2026-12-22"
 ---
 
-A string can be right and still have two meanings. A compiler must know which one you meant, and so
-must you in the exam. By the end of this lesson you can count parse trees without drawing them all,
-and settle every “is it ambiguous?” question.
+What is $8 - 4 - 2$? You say 2. Somebody else first takes 2 from 4 and gets $8 - 2 = 6$. Both read the same signs. They grouped them in another way. A computer that charges your account must not leave this open.
+
+:::why{#why-ambiguity}
+- **The problem:** a program does not only have to be correct. It has to **mean** one thing. The meaning comes from how the parts are grouped.
+- **The obvious way:** write a short grammar that makes all correct formulas, such as `E → E-E |⁠ number`.
+- **Where it hurts:** it makes the right strings, but some of them in two ways. Two groupings, two results, and the grammar does not say which one counts.
+- **The idea:** draw how a string was built, as a **tree**. If a string has two trees, the grammar is to blame. Often you can write another grammar for the same strings that allows only one tree.
+:::
+
+:::viz{#story-minus-viz spec="toc-06-story-minus" mode="animate"}
+:::
+
+:::terms{#terms-ambiguity}
+- **Parse tree:** a drawing of a derivation. On top stands S. Under each variable stand the symbols that replaced it.
+- **Leaf:** the lowest signs. Read from left to right, they are the string.
+- **Precedence:** which operator is done first. In $2 + 3 \cdot 4$ it is the multiplication.
+- **Associativity:** how equal operators are grouped. Minus groups from the left: $(8-4)-2$.
+- **Ambiguous:** with two meanings.
+:::
+
+:::world{#world-ambiguity}
+- **Compilers:** they turn a program into such a tree and calculate from the bottom up. Another tree gives another program.
+- **“if a then if b then x else y”:** to which `if` does the `else` belong? Languages such as C and Java settle it with an extra rule: to the nearest one.
+- **Everyday language:** “old men and women” may mean old men and old women, or old men and all women.
+:::
 
 ## Two derivations are not yet two trees
+
+**Picture it:** you dress a child with a jumper and socks. Jumper first or socks first, at the end the child wears the same. The order of the work is not the result. A tree shows only the result.
 
 A **parse tree** records which rule replaced which variable. It does not record the order.
 
@@ -108,6 +132,8 @@ Only **(2)**. Two rightmost derivations would prove it too.
 
 ## How many parse trees?
 
+**Picture it:** a chocolate bar in a row of pieces. Where do you break first? Then you break both parts again, each in its own ways. The last operator to be calculated is the first break.
+
 **Spot it:** a grammar such as `E → E+E |⁠ id`, one long string, “how many parse trees?”
 
 Ask which operator stands at the **top** of the tree. It cuts the string in two. Multiply the
@@ -115,6 +141,12 @@ trees of the two sides, and add over all possible tops.
 
 :::machine{#fig-count spec="toc-06-count-trees" depth="quick"}
 :::
+
+**By hand for three operators,** as in `i+i+i+i`:
+
+- Top is the first `+`: the left side has 0 operators, 1 tree. The right side has 2, and so 2 trees. $1 \cdot 2 = 2$.
+- Top is the second: 1 on each side. $1 \cdot 1 = 1$.
+- Top is the third: as in the first case, $2 \cdot 1 = 2$. Together 5.
 
 **Rule:** with $n$ operators and no brackets the counts are $1, 2, 5, 14, 42$ for
 $n = 1, 2, 3, 4, 5$. These are the Catalan numbers.
@@ -240,6 +272,8 @@ $2 \cdot 2 = 4$ trees.
 
 ## The smallest string with two trees
 
+**Picture it:** two roads leave a village and meet again. To show that there are two ways, you walk to the first place where they meet. You need not go on to the city.
+
 **Spot it:** “find the shortest string with two parse trees”.
 
 Look for one piece that two different choices can make. Then finish everything around it as cheaply
@@ -344,6 +378,8 @@ Take the first string in both lists: `aabb`.
 :::
 
 ## Is it ambiguous, and what does that say?
+
+**Picture it:** a town may have a bad map. That says nothing bad about the town. The grammar is the map, the language is the town.
 
 **Spot it:** several statements together: ambiguous, regular, accepted by a DPDA.
 
@@ -467,10 +503,14 @@ Ambiguous **and** regular. It is an NFA with two accepting paths. The grammar of
 
 ## Which operator is done first?
 
+**Picture it:** an office with floors. A letter for the ground floor passes the upper floors first. What is written on the lowest floor is glued together first, because the tree is calculated from below.
+
 **Spot it:** “precedence”, “left associative”, or “make the grammar unambiguous”.
 
 `E → E+E |⁠ E*E |⁠ id` leaves two choices open. Give each operator **its own variable**, and let each
 rule repeat on **one side** only. Then one tree is left.
+
+**On values, `2+3*4`:** with `E → E+T |⁠ T` and `T → T*F |⁠ F`, the `*` can only stand under a T. So `3*4` is a piece of its own under the plus. The result is $2 + 12 = 14$, and the grouping $(2+3) \cdot 4 = 20$ has no tree.
 
 :::machine{#fig-operators spec="toc-06-operators" depth="quick"}
 :::
@@ -609,6 +649,8 @@ Then $6 - 1 = 5$, and last $9 - 5 = 4$.
 :::
 
 ## When no grammar can help
+
+**Picture it:** two clubs, and one person who is a member of both. Whoever sorts people by club finds this person twice. For most pairs of clubs you can make three lists instead. For a few languages nobody can.
 
 **Spot it:** “is the **language** inherently ambiguous?”
 
