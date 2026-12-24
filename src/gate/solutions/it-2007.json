@@ -4416,7 +4416,8 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "Test the options, not the whole table. An entry is 0 to itself: C is out. It is never above the direct link: B says 21 for A, the link costs 8. It is never below the cheapest link plus the smallest report: D says 8 for B, but $6+8=14$. A is left.\n\n- **Works when:** the options differ in entries that such a bound can refuse.\n- **Fails when:** the next hops are asked too, or an option differs by 1 or 2. Then do the sums."
     },
     "it-2007-cs-61": {
       "approach": "Decode waveform (a) from its mid-bit transitions (high-to-low = 1, low-to-high = 0, as in Tanenbaum). Then check how (b) behaves at the bit boundaries: in differential Manchester a 0 has a transition at the start of the bit and a 1 has none.",
@@ -4702,7 +4703,8 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "Subtract $5$ from every number first: $1, 4, -2, 2, -3, \\dots$ Now add along the row and write $0$ whenever the sum would go below it. The results add to $89$, and $89/20 = 4.45$: (B).\n\n- **Works when:** what cannot be sent waits, and nothing is thrown away.\n- **Fails when:** you add all the differences at once. An idle moment is lost, so the sum must be stopped at $0$ each time."
     },
     "it-2007-cs-63": {
       "approach": "A message from i to j travels depth(i) hops up to the root and depth(j) hops down. With all pairs equally likely, the mean is twice the mean depth of a node.",
@@ -5064,7 +5066,8 @@
       "pitfalls": [
         "Calling POP3 or SMTP stateless — both run a command/state sequence."
       ],
-      "verification": "Recounted all 20 pairs; no option other than D reaches 3."
+      "verification": "Recounted all 20 pairs; no option other than D reaches 3.",
+      "shortcut": "Test the two surest clauses: stateless (ii) is HTTP, two ports (v) is FTP. Only D has both.\n\n- **Works when:** you count matches and do not expect all of them to fit.\n- **Fails when:** two options share the sure ones. Then compare the rest."
     },
     "it-2007-cs-70": {
       "approach": "Concatenate the 32 bits, cut them into 6-bit groups (padding the last with zeros) and map each group through the Base64 alphabet.",
@@ -5114,7 +5117,8 @@
         "Encoding bytes as 8-bit ASCII instead of regrouping into 6-bit chunks.",
         "Mapping 26–51 to A–Z (they are lowercase)."
       ],
-      "verification": "4 bytes = 32 bits → 6 characters (the last with 4 zero bits) + \"==\" padding: length 8 as expected."
+      "verification": "4 bytes = 32 bits → 6 characters (the last with 4 zero bits) + \"==\" padding: length 8 as expected.",
+      "shortcut": "Write the 32 bits in one line and cut after every 6: 101000 110011 011111 101001 101010 11. Values 40, 51, 31, 41, 42. Capitals are 0 to 25, small letters 26 to 51: o, z, f, p, q. Only B is in a row there.\n\n- **Works when:** you know where the small letters begin: 26 is a.\n- **Fails when:** the options reach the last, short piece. Then fill it with zeros first."
     },
     "it-2007-cs-71": {
       "approach": "R = strings containing aa or bb. A correct NFA can loop anywhere before the pair, must reach the final state only by reading two equal symbols, and then loop on anything.",

@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "title": "One page crosses the network",
+  "acts": [
+    "cn-01-jobs",
+    "cn-01-wrap",
+    "cn-01-delay",
+    "cn-01-three",
+    "cn-01-ways",
+    "cn-01-shared"
+  ]
+}

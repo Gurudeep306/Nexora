@@ -1,0 +1,23 @@
+{
+  "kind": "network",
+  "view": "layers/stairs",
+  "title": "The slow link first",
+  "data": {
+    "n": 3,
+    "bits": 1000,
+    "links": [
+      {
+        "mbps": 0.1,
+        "ms": 0
+      },
+      {
+        "mbps": 1,
+        "ms": 0
+      },
+      {
+        "mbps": 1,
+        "ms": 0
+      }
+    ]
+  }
+}

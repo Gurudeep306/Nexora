@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/bands",
+  "title": "Everybody has two frames",
+  "data": {"frames": [2, 2, 2, 2], "tt": 1}
+}

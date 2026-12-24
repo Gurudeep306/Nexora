@@ -1,5 +1,5 @@
 /* A table; long cells wrap, and rows keep their place through the run. */
-import { textWidth, wrapLines } from '../../layout.ts'
+import { textWidth } from '../../layout.ts'
 import type { TablePanel } from '../picture.ts'
 import { line, type Item, type Layout } from './item.ts'
 
@@ -23,7 +23,13 @@ export const layout: Layout<TablePanel> = (steps, width) => {
   } else ws = want.map((w) => w + Math.min(28, -over / n))
   const left = Math.max(0, (width - sum(ws)) / 2)
   const xs = ws.map((_, c) => left + sum(ws.slice(0, c)))
-  const cells = (t: string, c: number) => (textW(t) <= ws[c] - PAD * 2 + 0.5 ? [t] : wrapLines(t, 12.5, ws[c] - PAD * 2, false))
+  /** Breaks between words only; every column is at least as wide as its longest word. */
+  const cells = (t: string, c: number) => t.split(' ').reduce<string[]>((ls, w) => {
+    const more = `${ls.at(-1)} ${w}`
+    if (ls.length && textW(more) <= ws[c] - PAD * 2 + 0.5) ls[ls.length - 1] = more
+    else ls.push(w)
+    return ls
+  }, [])
   const deep = (r: string[]) => Math.max(1, ...r.map((t, c) => cells(t, c).length)) * LINE + 9
 
   const headH = Math.max(...steps.map((s) => deep(s.cols)))

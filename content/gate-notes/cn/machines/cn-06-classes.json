@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "addressing/class",
+  "title": "The first bits decide the class",
+  "hint": "The marker shows where the address lies among all addresses.",
+  "data": {
+    "tries": [
+      "198.51.100.80",
+      "10.0.0.5",
+      "172.16.4.1",
+      "224.0.0.5",
+      "245.1.2.3"
+    ]
+  }
+}

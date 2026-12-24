@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/cut",
+  "title": "The second link is wider",
+  "data": {
+    "sizes": [
+      "1420 420 820"
+    ]
+  }
+}

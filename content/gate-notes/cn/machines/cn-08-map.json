@@ -1,0 +1,28 @@
+{
+ "kind": "network",
+ "view": "routing/map",
+ "title": "Everyone draws the same map",
+ "hint": "A tick: this router has the packet of that one.",
+ "data": {
+  "nets": [
+   {
+    "name": "Five routers",
+    "lines": [
+     "A B 2",
+     "A C 5",
+     "B C 1",
+     "C D 3",
+     "D E 1"
+    ]
+   },
+   {
+    "name": "Three routers",
+    "lines": [
+     "A B 2",
+     "A C 5",
+     "B C 1"
+    ]
+   }
+  ]
+ }
+}

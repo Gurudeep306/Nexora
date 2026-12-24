@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "addressing/need",
+  "title": "The block that fits",
+  "hint": "Compare how much of each block is in use.",
+  "data": {
+    "tries": [
+      "2000",
+      "500",
+      "30",
+      "254",
+      "255"
+    ]
+  }
+}

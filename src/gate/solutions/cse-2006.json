@@ -3227,7 +3227,7 @@
           "reason": "C1 does consider C2 local, since bit 7 of the third octet is 0 in both 2 and 75."
         }
       ],
-      "shortcut": "Under /17 only the top bit of octet 3 matters (both 0 → same). Under /18 the top two bits matter: 75 starts 01, 2 starts 00 → different.",
+      "shortcut": "Only 2 and 75 differ. C1 has the step 128: 0 and 0, near. C2 has the step 64: 0 and 1, far. So option (C).\n\n- **Works when:** each host is judged with **its own** mask for both addresses.\n- **Fails when:** you put each mask on its own address and compare. That gives .0.0 and .64.0 and would say that both see two networks.",
       "pitfalls": [
         "Using one common mask for both hosts — each host applies its own configured mask."
       ],

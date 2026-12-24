@@ -1479,7 +1479,7 @@
           "reason": "Distance-vector routing uses Bellman–Ford, not Dijkstra."
         }
       ],
-      "shortcut": "DV = Bellman–Ford (RIP); LS = Dijkstra (OSPF).",
+      "shortcut": "Two sure pairs. A distance vector is the neighbours' word, the equation of Bellman-Ford. Link state gives the whole map, and Dijkstra needs one. Answer A.\n\n- **Works when:** the list has these two families.\n- **Fails when:** path vector (BGP) is on the list. It picks by policy, not by either algorithm.",
       "pitfalls": [
         "Swapping the two: Dijkstra needs the whole graph, which only link-state routers have."
       ],

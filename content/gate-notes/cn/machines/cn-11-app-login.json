@@ -1,0 +1,92 @@
+{
+ "kind": "network",
+ "view": "apps/talk",
+ "title": "The same password, twice on the wire",
+ "hint": "Switch between the two and read the password.",
+ "data": {
+  "talks": [
+   {
+    "name": "Telnet",
+    "actors": [
+     [
+      "laptop",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
+    ],
+    "begin": [
+     "Port 23",
+     "Somebody between the two machines can read every packet."
+    ],
+    "lines": [
+     {
+      "from": "server",
+      "to": "laptop",
+      "says": "login:",
+      "title": "The server asks",
+      "why": "Telnet sends the screen of a far machine as plain text."
+     },
+     {
+      "from": "laptop",
+      "to": "server",
+      "says": "asha",
+      "title": "The name",
+      "why": "Every key goes over the network as it is typed."
+     },
+     {
+      "from": "laptop",
+      "to": "server",
+      "says": "rose7",
+      "title": "The password",
+      "why": "Readable for everybody on the way.",
+      "result": "the password is known"
+     }
+    ]
+   },
+   {
+    "name": "SSH",
+    "actors": [
+     [
+      "laptop",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
+    ],
+    "begin": [
+     "Port 22",
+     "The same listener reads along."
+    ],
+    "lines": [
+     {
+      "from": "laptop",
+      "to": "server",
+      "says": "key parts",
+      "title": "First agree on a key",
+      "why": "Both sides exchange numbers and work out one secret key from them. The listener cannot."
+     },
+     {
+      "from": "server",
+      "to": "laptop",
+      "says": "signature",
+      "title": "Is it the right server?",
+      "why": "The server signs with its private key. The laptop knows the public one."
+     },
+     {
+      "from": "laptop",
+      "to": "server",
+      "says": "9f 02 c1 …",
+      "title": "Name and password",
+      "why": "Everything after this is encrypted, every key typed as well.",
+      "result": "the listener learns nothing"
+     }
+    ]
+   }
+  ]
+ }
+}

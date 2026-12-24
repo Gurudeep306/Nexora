@@ -1206,7 +1206,8 @@
       "pitfalls": [
         "A proxy can also cache, but DNS cannot act as a firewall, so the only consistent assignment is I-a, IV-b."
       ],
-      "verification": "Eliminated A, B by II/III; D by the impossible DNS–firewall pairing."
+      "verification": "Eliminated A, B by II/III; D by the impossible DNS–firewall pairing.",
+      "shortcut": "Start with II: KaZaA and DC++ share files between users, so c. Then III: SLIP is the older brother of PPP, d. C and D are left. DNS stores answers, so IV is b: C.\n\n- **Works when:** the sure pairs are taken first.\n- **Fails when:** you begin with the proxy. It fits both caching and firewall."
     },
     "it-2008-it-21": {
       "approach": "Concept tested: **moving ∃ out of a hypothesis flips it**: (∃x α(x)) → β ≡ ∀x(α(x) → β) when β has no free x.",
@@ -4563,7 +4564,8 @@
       "pitfalls": [
         "Thinking LS has a central route server — it is fully distributed; each node computes its own tree."
       ],
-      "verification": "S2 and S3 are clearly false, which rules out A, B and C regardless of S4."
+      "verification": "S2 and S3 are clearly false, which rules out A, B and C regardless of S4.",
+      "shortcut": "S2 is false: every router runs Dijkstra itself. S2 stands in A, B and C. Answer D, without looking at the rest.\n\n- **Works when:** one false statement stands in all options but one.\n- **Fails when:** an option holds the true statements only in part, or several options may be right. Then judge all four."
     },
     "it-2008-it-68": {
       "approach": "Recall which TCP/UDP mechanisms address the receiver (flow control) versus the network (congestion control).",
@@ -5654,6 +5656,7 @@
           "reason": "No fourth block appears among the given addresses."
         }
       ],
+      "shortcut": "Round each address down to a multiple of 32: 97 and 110 → 96, 80 and 67 → 64, 135 and 155 → 128. Three different networks: option (C).\n\n- **Works when:** all machines use the same mask.\n- **Fails when:** you count the cables of a drawing you made yourself. The given addresses only prove three; more could exist.",
       "verification": "Each router has its two interfaces in different subnets, as a router must."
     },
     "it-2008-it-85": {
@@ -5701,6 +5704,7 @@
           "reason": ".155 is R2's interface on the .128 subnet."
         }
       ],
+      "shortcut": "The gateway must be in X's own block, 96 to 127. Of the four addresses only 110 is: option (B).\n\n- **Works when:** each option is a router port with a full address.\n- **Fails when:** you take the port that leads towards Y. X cannot reach 135 directly, because it is on another subnet.",
       "verification": "110 = 0110 1110; AND 1110 0000 → 0110 0000 = 96, same as X."
     }
   }

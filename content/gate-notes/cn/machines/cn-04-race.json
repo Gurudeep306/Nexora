@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/dice",
+  "title": "Who wins the backoff race?",
+  "data": {"a": 1, "b": 2}
+}

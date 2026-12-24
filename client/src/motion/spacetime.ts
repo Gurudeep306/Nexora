@@ -287,6 +287,16 @@ export function spaceLayout(s: Structure, metrics: SpaceMetrics | undefined, wid
         cost += Math.abs(k - 0.5) * 4
         if (!best || cost < best.cost - 1e-6) best = { t, cost }
       }
+    // In a steep band there is more room for a flat name than for a turned one.
+    if (Math.abs(turn) > 20) {
+      const t: SpaceText = { text: g.label, x: (ax + bx) / 2, y: (ay + by) / 2 + thick / 2, turn: 0, size: TEXT }
+      const box = textBox(t, measure)
+      let cost = 9 + (polyArea(box) - polyArea(meet(box, bands[i].pts))) * 3 + [...clashes.map((c) => c.pts), ...placed].reduce((n, p) => n + polyArea(meet(box, p)), 0) * 3
+      bands.forEach((o, j) => {
+        if (j !== i) cost += polyArea(meet(box, o.pts))
+      })
+      if (cost < best!.cost - 1e-6) best = { t, cost }
+    }
     // A band with no clear inside (a collision covers it) is named beside its sender, where there is room outside the cable.
     const side = outer(all, g.from)
     const free = side < 0 ? (L.w || L.st ? 0 : x0 - times) : side > 0 ? (R.w || R.st ? 0 : right) : 0

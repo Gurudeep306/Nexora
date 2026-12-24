@@ -305,7 +305,36 @@ export interface PlotPanel extends Base {
   marks?: { id: string; axis: 'x' | 'y'; at: number; label: string; tone?: Tone }[]
 }
 
-export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | StatesPanel | TablePanel | FormulaPanel | PlotPanel
+/** One stretch of time on a row. */
+export interface LaneBar {
+  id: string
+  row: string
+  from: number
+  to: number
+  /** Written inside when it fits, else `short`, else nothing. */
+  name?: string
+  short?: string
+  tone?: Tone
+  /** Hatched: a collision. */
+  hatch?: boolean
+}
+/** Rows of bars over one clock that runs to the right: slots, frames, counters, who holds what. */
+export interface LanesPanel extends Base {
+  kind: 'lanes'
+  rows: { id: string; name: string; tone?: Tone }[]
+  bars: LaneBar[]
+  /** The time from the left end to the right one; the same on every step of a run. */
+  span: number
+  unit?: string
+  /** Times written under the rows; about five round ones when left out. */
+  ticks?: number[]
+  /** A bracket with a name over one row. */
+  braces?: { id: string; row: string; from: number; to: number; label: string; tone?: Tone }[]
+  /** The present moment: what lies to the right of it has not happened and is not drawn. */
+  now?: number
+}
+
+export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */

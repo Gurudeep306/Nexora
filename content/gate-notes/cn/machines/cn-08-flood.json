@@ -1,0 +1,32 @@
+{
+ "kind": "network",
+ "view": "routing/flood",
+ "title": "One packet, many copies",
+ "hint": "Lighter copies are the ones that nobody needed.",
+ "data": {
+  "nets": [
+   {
+    "name": "Five routers",
+    "lines": [
+     "A B",
+     "A C",
+     "B C",
+     "B D",
+     "C D",
+     "D E"
+    ]
+   },
+   {
+    "name": "A ring",
+    "lines": [
+     "A B",
+     "B C",
+     "C D",
+     "D E",
+     "A E"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

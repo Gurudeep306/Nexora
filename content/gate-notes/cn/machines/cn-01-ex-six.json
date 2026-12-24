@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "layers/fields",
+  "title": "What grew in IPv6",
+  "data": {
+    "show": [
+      "ipv4",
+      "proto",
+      "ipv6",
+      "next"
+    ]
+  }
+}

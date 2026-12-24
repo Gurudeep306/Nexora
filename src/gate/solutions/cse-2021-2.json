@@ -3674,7 +3674,8 @@
       "pitfalls": [
         "Choosing the neighbour with the smallest advertised distance (Z for P) without adding the link cost."
       ],
-      "verification": "Each minimum is unique (8 for P, 7 for Q), so there is no tie in choosing the next hop."
+      "verification": "Each minimum is unique (8 for P, 7 for Q), so there is no tie in choosing the next hop.",
+      "shortcut": "One sum per neighbour, smallest wins. P: $3+7=10$, $2+6=8$, $5+5=10$, so 8 through Y. Q: $3+4=7$, $2+6=8$, $5+8=13$, so 7 through X. B and C.\n\n- **Works when:** the vectors and the costs of the links belong to the same moment.\n- **Fails when:** you compare the reports alone. Z reports the smallest distance to P, 5, but through Z it is 10."
     },
     "cse-2021-2-cs-46": {
       "approach": "Find the cycles first: they rule out a topological order and determine the back edges. The graph splits into strongly connected components; three of them are simple 4-cycles, and a DFS produces exactly one back edge per simple cycle.",

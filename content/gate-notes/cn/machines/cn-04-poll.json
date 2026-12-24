@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/poll",
+  "title": "Polling",
+  "data": {"stations": 3, "ask": 10, "tt": 90}
+}

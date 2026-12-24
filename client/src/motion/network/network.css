@@ -120,6 +120,18 @@
 .nt text.nt-ruler-edge-name { font: 600 11.5px var(--fig-mono); }
 .nt text.nt-ruler-edge-name[data-tone='now'] { fill: var(--fig-accent); }
 
+/* bars on a line of numbers (panels/line.ts) */
+.nt-bar { fill: var(--fig-faint); }
+.nt-bar[data-tone='now'] { fill: var(--fig-accent); }
+.nt-bar[data-tone='done'] { fill: var(--fig-line); }
+.nt-bar[data-tone='bad'] { fill: var(--err); }
+.nt-bar[data-tone='seen'] { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
+.nt-bar[data-tone='gone'] { fill: none; stroke: var(--fig-quiet); stroke-dasharray: 3 3; }
+.nt text.nt-bar-t { font-weight: 600; }
+.nt text.nt-bar-t:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.nt-pointer { fill: none; stroke: var(--fig-accent); stroke-width: 2px; stroke-linecap: round; }
+.nt text.nt-pointer-t { font: 600 11.5px var(--fig-mono); fill: var(--fig-accent); }
+
 /* a state diagram (panels/states.ts) */
 .nt-state-box { fill: var(--fig-paper); stroke: var(--fig-quiet); stroke-width: 1.25px; }
 .nt-state-box[data-tone='seen'] { fill: var(--fig-wash); stroke: var(--fig-line); }
@@ -134,18 +146,6 @@
 .nt-state-mark { fill: var(--fig-line); stroke: var(--fig-paper); stroke-width: 1.5px; }
 .nt-state-mark[data-tone='now'] { fill: var(--fig-accent); }
 .nt text.nt-state-mark-t { font-size: 11px; font-weight: 700; fill: var(--fig-on-ink); }
-
-/* bars on a line of numbers (panels/line.ts) */
-.nt-bar { fill: var(--fig-faint); }
-.nt-bar[data-tone='now'] { fill: var(--fig-accent); }
-.nt-bar[data-tone='done'] { fill: var(--fig-line); }
-.nt-bar[data-tone='bad'] { fill: var(--err); }
-.nt-bar[data-tone='seen'] { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
-.nt-bar[data-tone='gone'] { fill: none; stroke: var(--fig-quiet); stroke-dasharray: 3 3; }
-.nt text.nt-bar-t { font-weight: 600; }
-.nt text.nt-bar-t:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { fill: var(--fig-on-ink); }
-.nt-pointer { fill: none; stroke: var(--fig-accent); stroke-width: 2px; stroke-linecap: round; }
-.nt text.nt-pointer-t { font: 600 11.5px var(--fig-mono); fill: var(--fig-accent); }
 
 /* a table */
 .nt text.nt-th { fill: var(--fig-index); }
@@ -210,11 +210,12 @@
 .nt text.nt-now-time { font-weight: 600; }
 
 /* a collision */
-.nt-hatch { fill: url(#nt-hatch); stroke: var(--err); stroke-width: 1.25px; }
+.nt-hatch { fill: var(--nt-hatch); stroke: var(--err); stroke-width: 1.25px; }
 .nt-hatch-line { stroke: var(--err); stroke-width: 1.5px; }
 
 /* formulas */
-.nt-tex { position: absolute; left: 0; top: 0; display: grid; place-items: center; font-size: 17px; color: var(--fig-ink); pointer-events: none; }
+/* place-content, not place-items: a line wider than its box hangs out evenly on both sides, so that it can be scaled about its middle */
+.nt-tex { position: absolute; left: 0; top: 0; display: grid; place-content: center; font-size: 17px; color: var(--fig-ink); pointer-events: none; }
 .nt-tex > div { max-width: none; white-space: nowrap; }
 :root[data-ui='ink'] .nt-tex .katex-display { margin: 0; overflow: visible; padding: 0; }
 .nt-tex .nt-now { color: var(--fig-accent); }

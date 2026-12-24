@@ -1,0 +1,23 @@
+{
+ "kind": "network",
+ "view": "routing/race",
+ "title": "The same break, two methods",
+ "hint": "A dark ring: this router has the news (link state).",
+ "data": {
+  "nets": [
+   {
+    "name": "Triangle with a tail",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "A C 1",
+     "C D 1"
+    ]
+   }
+  ],
+  "lost": [
+   "C",
+   "D"
+  ]
+ }
+}

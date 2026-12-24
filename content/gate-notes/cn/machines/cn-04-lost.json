@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/lost",
+  "title": "The lost token",
+  "data": {"stations": 10, "hold": 2, "tp": 1}
+}
