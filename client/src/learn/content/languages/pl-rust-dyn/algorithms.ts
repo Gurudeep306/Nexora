@@ -29,7 +29,7 @@ export const table: Algorithm = {
       F.put('data', 'value', 'a').put('table', 'table', 'a')
       for (const k of ['dog', 'cat'] as const) if (s.includes(k)) F.put(k, `${KIND[k].name}, ${KIND[k].age} years`, 'heap').put(`${k}T`, `speak: ${KIND[k].name}'s`, 'tab')
       F.clear()
-      t.step('start', 'Each type that is used as dyn Speak gets a small table. It says where its methods are.')
+      t.step('start', 'Each type that can speak has a small table. It says where its methods are.')
       let last: string | null = null
       s.forEach((k, i) => {
         const d = KIND[k]
@@ -37,7 +37,7 @@ export const table: Algorithm = {
         last = k
         F.clear().link('data', k).link('table', `${k}T`).role(k, 'active')
         t.step('item', i ? `The next a. It has two parts again, and both lead to the ${d.name} now.` : 'a has two parts: one leads to the value, one to the table of its type.')
-        if (i === 1) t.ask({ q: 'The same line, a.speak(). Which speak runs now?', answer: `The one of ${d.name}`, wrong: [`The one of ${k === 'dog' ? 'Cat' : 'Dog'}`, 'Both of them'], why: 'The table is looked at anew, each time.' })
+        if (i === 1) t.ask({ q: 'The same line, a.speak(). Which speak runs now?', answer: `${d.name}'s`, wrong: [`${k === 'dog' ? 'Cat' : 'Dog'}'s`, 'Both'], why: 'The table is looked at anew, each time.' })
         F.clear().role(`${k}T`, 'active')
         t.print(d.says)
         t.step('call', `The table leads to the speak of ${d.name}. It says ${d.says}.`)
