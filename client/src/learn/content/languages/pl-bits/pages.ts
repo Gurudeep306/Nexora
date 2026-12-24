@@ -259,7 +259,7 @@ const shifts: Page = {
         ['Say how many places the row moves.', 'That is the number on the right.'],
         ['Left: double that many times.', 'Zeros come in at the right end.'],
         ['Right: halve that many times and drop fractions.', 'Bits that fall off the end are gone.'],
-        ['Put brackets around it in a longer sum.', '`+` goes before `<<`.'],
+        ['Put brackets around it in a longer sum.', { any: '`+` goes before `<<`, and few readers expect it.', go: 'In Go `<<` goes before `+`. In most other languages it is the other way round.' }],
       ],
     },
     {
@@ -294,7 +294,7 @@ const shifts: Page = {
       t: 'recap',
       mistakes: [
         ['Shifting back to repair a number.', '5 becomes 2, then 4.', 'What fell off is gone. Keep the original.'],
-        ['Writing `1 << 3 + 1` for nine.', '16', '`(1 << 3) + 1`'],
+        [{ any: 'Writing `1 << 3 + 1` for nine.', go: 'Taking `1 << 3 + 1` into another language.' }, { any: '16, because 3 + 1 is worked out first.', go: '9 in Go, but 16 in C, Java and Python.' }, '`(1 << 3) + 1`'],
       ],
       points: [
         'One place left: times 2.',

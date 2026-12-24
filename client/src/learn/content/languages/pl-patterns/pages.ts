@@ -10,15 +10,72 @@ const rowsColumns: Page = {
   title: 'Rows and columns',
   summary: 'A loop inside a loop: rows, then columns.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Something that repeats inside something that repeats',
+      scene: 'Lay a floor: 3 rows of 4 tiles. You lay four side by side, move down, and lay four more. How would you tell somebody else to do it?',
+      before: 'You could print each row by hand: four stars, four stars, four stars.',
+      trouble: 'It fits this floor only. For 10 rows of 25 you would type everything again.',
+      idea: 'Let one loop do the **rows**. Inside it, a second loop does the **columns** of that one row.',
+      like: [
+        ['steps', 'Move down one row', 'the **outer** loop, `r`'],
+        ['square', 'Lay the next tile', 'the **inner** loop, `c`'],
+        ['grid', 'The finished floor', 'rows times columns'],
+      ],
+      terms: [
+        ['Row', 'What stands side by side.'],
+        ['Column', 'What stands one under the other.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-rect', caption: 'Watch the two counters. Try 1 row, then 1 column.' },
     { t: 'syntax', id: 'put', title: 'Print and stay on the line' },
+    {
+      t: 'recipe',
+      title: 'How to build it',
+      steps: [
+        ['Write the loop for the rows.', 'The screen is written from top to bottom, one row after another.'],
+        ['Inside it, write the loop for the columns.', 'It runs from its start again in every row.'],
+        ['In the inner loop, print one cell, without a line end.', 'The next cell belongs beside it.'],
+        ['After the inner loop, end the line.', 'Now the row is full, and not before.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Two rows of three',
+      goal: 'The same two loops with smaller numbers.',
+      algo: 'pl-pat-rect',
+      input: { rows: '2', cols: '3' },
+    },
     {
       t: 'lab',
       id: 'rect',
       title: 'Which number is which?',
       ask: { q: 'What does it print?', options: ['`**`, then `**`, then `**`, then `**`', '`****`, then `****`', '`********`'], answer: 1, miss: ['Rows and columns are swapped: the outer loop makes 2 rows.', '', 'The line ends after every row.'], why: 'The outer loop makes 2 rows. For each one the inner loop prints 4 stars, and then the line ends.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Tables and calendars', 'Weeks go down, days go across.'],
+        ['Pictures', 'A picture is rows of dots, and a program visits them in the same way.'],
+      ],
+      avoid: [
+        'You need one line only, or the cells don’t depend on rows. One loop is enough.',
+      ],
+    },
     { t: 'breakit', id: 'newline', title: 'Two rows of three', say: 'It should print a small rectangle.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using the same counter for both loops.', { any: 'Inside, you can’t reach the number of the row any more.', java: 'The compiler refuses the second one.' }, 'Two loops, two names: `r` and `c`.'],
+        ['Mixing up rows and columns.', '3 by 4 comes out as 4 by 3.', 'Outer loop: how many lines. Inner loop: how long each is.'],
+      ],
+      points: [
+        'The outer loop counts rows, the inner one columns.',
+        'The inner loop starts again for every row.',
+        'End the line after the inner loop.',
+        'Cells: rows times columns.',
+      ],
+    },
     {
       t: 'make',
       id: 'rect',
@@ -62,15 +119,67 @@ const triangles: Page = {
   title: 'Triangles',
   summary: 'The row decides how long it gets.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When every row is different',
+      scene: 'Chairs for a photo: one in the first row, two in the second, three in the third. How many does row 20 need? You know at once.',
+      before: 'You could write a loop for each row, each with its own number.',
+      trouble: 'Twenty rows, twenty loops. And you know the rule, but the program doesn’t say it.',
+      idea: 'Let the row number decide **how far** the inner loop goes. Row `r` gets `r` stars.',
+      like: [
+        ['number', '“I am row 3”', 'the counter `r`'],
+        ['people', 'So three chairs here', 'the inner loop runs to `r`'],
+        ['cone', 'The whole photo', 'a **triangle**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-triangle', caption: 'See how long each row gets. Try n at 1 and 5.' },
     { t: 'syntax', id: 'upto', title: 'As far as the row number' },
+    {
+      t: 'recipe',
+      title: 'How to find the rule of a shape',
+      steps: [
+        ['Number the rows from 1.', 'The rule is a sentence about this number.'],
+        ['Count the stars in the first three rows.', 'Three numbers show a pattern: 1, 2, 3 or 3, 2, 1.'],
+        ['Write the count with `r` and `n`.', '1, 2, 3 is `r`. 3, 2, 1 is `n - r + 1`.'],
+        ['Test the rule on the first and the last row.', 'If both are right, the middle nearly always is.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'A triangle with three rows',
+      goal: 'Watch how far the inner loop goes.',
+      algo: 'pl-pat-triangle',
+      input: { n: '3' },
+    },
     {
       t: 'lab',
       id: 'down',
       title: 'What if c starts at r?',
       ask: { q: 'What does it print?', options: ['`***`, then `**`, then `*`', '`*`, then `**`, then `***`', '`***`, then `***`, then `***`'], answer: 0, miss: ['', 'That needs a row that grows. Here c starts later each time.', 'c starts at r, not at 1, so the rows differ.'], why: 'The inner loop starts at r and ends at 3. Every row starts one later, so it has one star less.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Everybody plays everybody', 'Team 2 plays 1, team 3 plays 1 and 2: each match once, and that is a triangle.'],
+        ['Comparing all pairs', 'Each item is compared only with the ones before it.'],
+      ],
+      avoid: [
+        'All rows are equally long. Then the inner loop needs its own fixed number.',
+      ],
+    },
     { t: 'breakit', id: 'zero', title: 'One, two, three', say: 'It should print rows of 1, 2 and 3 stars.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Letting the inner loop run to `n`.', 'A square comes out.', 'The limit is `r`, the number of the row.'],
+        ['Trying `n - r` for a triangle that gets smaller.', 'The last row is empty, and each row has one star too few.', 'Count: row 1 has n stars, so it is `n - r + 1`.'],
+      ],
+      points: [
+        'The row number sets the limit of the inner loop.',
+        'Growing: `r`. Shrinking: `n - r + 1`.',
+        'Check the first row and the last.',
+      ],
+    },
     { t: 'arrange', id: 'triangle', title: 'Build the triangle', goal: 'Print a triangle with 1 star in the first row and n in the last.', stdin: '3\n' },
     {
       t: 'make',
@@ -117,15 +226,68 @@ const spaces: Page = {
   title: 'Spaces and pyramids',
   summary: 'Spaces first, and a shape stands anywhere.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How to begin in the middle',
+      scene: 'You want to write a title in the middle of a page, on a typewriter. It always begins at the left. So you press the space key first.',
+      before: 'You could type each row of the pyramid by hand, with the spaces you see.',
+      trouble: 'It is right for 3 rows. For 7 rows every line needs another number of spaces, and you count them all again.',
+      idea: 'A row has **two parts**: first the spaces that push, then the stars. Each part has its own loop and its own rule.',
+      like: [
+        ['keyboard', 'Pressing the space key', 'the first inner loop: `n - r` **spaces**'],
+        ['star', 'Then the visible part', 'the second inner loop: the **stars**'],
+        ['undo', 'Back to the left edge', 'the **end of the line**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-pyramid', caption: 'The dots are spaces. Try n at 4.' },
     { t: 'syntax', id: 'spaces', title: 'The loop for the spaces' },
+    {
+      t: 'recipe',
+      title: 'How to place a shape',
+      steps: [
+        ['Write one row as “so many spaces, so many stars”.', 'Every row is then two numbers.'],
+        ['Make a small table: row, spaces, stars.', 'The two rules show in its columns.'],
+        ['Write a loop for the spaces, then one for the stars.', 'They come in this order on the screen.'],
+        ['End the line. Print nothing after the stars.', 'You can’t see spaces there, but a judge can.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The smallest pyramid',
+      goal: 'Two rows: one space and one star, then three stars.',
+      algo: 'pl-pat-pyramid',
+      input: { n: '2' },
+    },
     {
       t: 'lab',
       id: 'lean',
       title: 'Which way does it lean?',
       ask: { q: 'What shape does it print?', options: ['A triangle leaning on the left edge', 'A pyramid with its top in the middle', 'A triangle leaning on the right edge', 'A square'], answer: 2, miss: ['The spaces come first and push the stars away from that edge.', 'A pyramid needs 1, 3, 5 stars. Here it is 1, 2, 3.', '', 'The rows have 1, 2 and 3 stars.'], why: 'Each row has n - r spaces and then r stars. Together they are always 3 wide, so every row ends in the same place.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Headings in the middle', 'Half of the free room goes in front, as spaces.'],
+        ['Outlines', 'Each level moves in by a few more spaces, like the lines inside an if.'],
+      ],
+      avoid: [
+        'Your language can repeat a text or fill it with spaces. For real work that is shorter; the table below shows it.',
+      ],
+    },
     { t: 'breakit', id: 'slope', title: 'Against the right wall', say: 'The right edge should be straight.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting the last row, which has no spaces.', 'The whole shape stands one place too far to the right.', 'Row n has `n - n`, so 0 spaces.'],
+        ['Adding one star per row to a pyramid.', 'It leans to one side.', 'It grows on both sides: 1, 3, 5, which is `2 * r - 1`.'],
+      ],
+      points: [
+        'First the spaces, then the stars.',
+        'Spaces: `n - r`. Stars: `2 * r - 1`.',
+        'The spaces shrink while the stars grow.',
+        'Nothing after the last star.',
+      ],
+    },
     {
       t: 'make',
       id: 'pyramid',
@@ -168,15 +330,69 @@ const numbers: Page = {
   title: 'Numbers in columns',
   summary: 'Print the counters, and line them up.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A table that writes itself',
+      scene: 'A child wants the times tables on the wall, 1 to 10. That is a hundred sums, and every one is row times column.',
+      before: 'You could work out all hundred and type them in.',
+      trouble: 'One slip among a hundred numbers, and a child learns it wrong. And 7 and 56 don’t line up.',
+      idea: 'Print the **counters** instead of stars. Row and column already know every number in the table.',
+      like: [
+        ['book', 'The row of the 7', '`r`'],
+        ['pin', 'The column of the 8', '`c`'],
+        ['calculator', 'Where they meet: 56', '`r * c`, in a fixed **width**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-numbers', caption: 'The counters write the table. Try n at 5.' },
     { t: 'syntax', id: 'width', title: 'A number in 4 places' },
+    {
+      t: 'recipe',
+      title: 'How to fill a table',
+      steps: [
+        ['Write the two loops as before.', 'The table is a rectangle, like the floor of tiles.'],
+        ['Ask what the cell at row r, column c should show.', 'The answer is a small sum with `r`, `c` or both.'],
+        ['Print it with a fixed width.', '9 and 10 differ in length. The width keeps the columns straight.'],
+        ['End the line after the inner loop.', 'The next row starts at the left again.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The table up to 3',
+      goal: 'Nine cells, each one row times column.',
+      algo: 'pl-pat-numbers',
+      input: { n: '3' },
+    },
     {
       t: 'lab',
       id: 'digits',
       title: 'Row or column?',
       ask: { q: 'What does it print?', options: ['`1`, then `22`, then `333`', '`1`, then `12`, then `123`', '`1`, then `23`, then `456`'], answer: 1, miss: ['That is r printed again and again. Here it prints c.', '', 'c starts at 1 again on every row.'], why: 'It prints c, the column, and c starts again at 1 on every row. Printing r would give 1, 22, 333.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Price lists', '1 to 10 copies across, paper sizes down: each cell is a small sum.'],
+        ['Timetables and seat plans', 'Row and number together name one place.'],
+      ],
+      avoid: [
+        'The numbers follow no rule, such as marks or prices from a shop. Then they come from a list or a file.',
+      ],
+    },
     { t: 'breakit', id: 'columns', title: 'Three times, four times', say: 'Two rows of a times table that should line up.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Printing `r` where you mean `c`.', 'The row 222 and not 123.', '`r` stays the same along a row, `c` changes.'],
+        ['Choosing the width by the first row.', 'It fits 1 to 9. With 100 the columns stick together.', 'Take the longest number, plus one place.'],
+      ],
+      points: [
+        '`r` stays the same in a row, `c` moves on.',
+        'Each cell is a sum of `r` and `c`.',
+        'A fixed width keeps the columns straight.',
+        'The longest number decides the width.',
+      ],
+    },
+    { t: 'arrange', id: 'floyd', title: 'Counting on', goal: 'Print 1, then 2 3, then 4 5 6: a new row goes on counting where the last one stopped.', stdin: '3\n' },
     {
       t: 'make',
       id: 'table',
@@ -196,7 +412,6 @@ const numbers: Page = {
       ],
     },
     { t: 'bridge', id: 'width', rows: [{ id: 'four', name: 'At least 4 places' }] },
-    { t: 'arrange', id: 'floyd', title: 'Counting on', goal: 'Print 1, then 2 3, then 4 5 6: a new row goes on counting where the last one stopped.', stdin: '3\n' },
     { t: 'check', ids: ['pt-num-cell', 'pt-num-width', 'pt-num-which'] },
     {
       t: 'deeper',
@@ -220,15 +435,68 @@ const frames: Page = {
   title: 'Frames and hollow shapes',
   summary: 'Visit every cell; an if picks what it gets.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Stars on the edge, nothing inside',
+      scene: 'A picture frame is wood around the edge and empty in the middle. Walk over every square: is it on the edge? Wood. If not: nothing.',
+      before: 'You could print the first row, the middle rows and the last row in three different ways.',
+      trouble: 'Three pieces of code for one shape. And a cross or a diagonal would need new ones again.',
+      idea: 'Visit **every** cell with the same two loops. An `if` decides what it gets.',
+      like: [
+        ['grid', 'Every square of the picture', 'the two **loops**'],
+        ['question', '“On the edge?”', 'the **condition**'],
+        ['box', 'Wood or empty', 'a star or a **space**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-frame', caption: 'Each cell gets one question. Try n at 5, then 2.' },
     { t: 'syntax', id: 'edges', title: 'Is this cell on an edge?' },
+    {
+      t: 'recipe',
+      title: 'How to draw any shape',
+      steps: [
+        ['Walk over the whole square.', 'Every cell gets its turn, also those that stay empty.'],
+        ['Say in words which cells get a star.', '“In the first row, or the last, or the first column, or the last.”'],
+        ['Turn each part into a question about r and c.', '`r == 1` is the first row, `c == n` the last column.'],
+        ['Print a space for a no.', 'Without it the stars behind move to the left.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The smallest frame with a hole',
+      goal: '3 by 3: only the middle stays empty.',
+      algo: 'pl-pat-frame',
+      input: { n: '3' },
+    },
     {
       t: 'lab',
       id: 'count',
       title: 'Count before you run',
       ask: { q: 'How many stars does it print?', options: ['16', '8', '12', '4'], answer: 2, miss: ['That is the full square. The four cells inside are spaces.', 'That is the top and bottom rows alone. The sides have stars too.', '', 'Those are the empty cells inside.'], why: 'Two full rows of 4 and two rows with 2 stars each: 8 + 4 = 12.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Game boards', 'Walls around the field: the same question for each cell.'],
+        ['Chess boards', 'Dark or light? Add row and column, and look whether the sum is even.'],
+      ],
+      avoid: [
+        'A very large square with only a thin outline. You would visit millions of cells for a few stars.',
+      ],
+    },
     { t: 'breakit', id: 'corners', title: 'A whole frame', say: 'It should be 4 by 4, with a hole in the middle.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting the space on a no.', 'The right edge slides to the left.', 'Every cell prints exactly one character.'],
+        ['Asking about `c` twice and never about `r`.', 'Two posts, and no top or bottom.', 'Four edges, four questions.'],
+      ],
+      points: [
+        'Two loops visit every cell.',
+        'One question decides what it gets.',
+        'Each cell prints one character, a space too.',
+        'Another question gives another shape.',
+      ],
+    },
     {
       t: 'make',
       id: 'frame',

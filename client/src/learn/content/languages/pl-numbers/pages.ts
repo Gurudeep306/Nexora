@@ -58,8 +58,8 @@ const integers: Page = {
       lab: 'limit',
       rows: [
         { do: { any: 'n holds the largest number of its type.', js: 'n holds the largest number JavaScript counts exactly.', python: 'n holds the largest 32-bit number.' } },
-        { do: { any: 'Add 1. There is no room for a larger number, so the count starts again at the other end.', c: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', cpp: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', js: 'Add 1. This number is still right; the next one would not be.', python: 'Add 1. Python takes more room, and the answer is right.' } },
-        { do: { any: 'Print it. No error, no warning.', python: 'Print it.' }, out: { any: '-2147483648', c: '0', cpp: '0', js: '9007199254740992', python: '2147483648' } },
+        { do: { any: 'Add 1. There is no room for a larger number, so the count starts again at the other end.', rust: 'Add 1 with `wrapping_add`: the count starts again at the other end. A plain `+` would stop a test run here.', c: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', cpp: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', js: 'Add 1. This number is still right; the next one would not be.', python: 'Add 1. Python takes more room, and the answer is right.' } },
+        { do: { any: 'Print it. No error, no warning.', python: 'Print it.', rust: 'Print it.' }, out: { any: '-2147483648', c: '0', cpp: '0', js: '9007199254740992', python: '2147483648' } },
       ],
     },
     {
@@ -76,13 +76,13 @@ const integers: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Trusting a program because small tests were right.', { any: 'A large input gives a negative or tiny answer.', python: 'Nothing in Python. The same sum in C or Java goes wrong.', js: 'The last digits of a large number are wrong.' }, 'Test with the largest input too.'],
+        ['Trusting a program because small tests were right.', { any: 'A large input gives a negative or tiny answer.', rust: 'A large input stops the program, or gives a wrong answer in a release build.', python: 'Nothing in Python. The same sum in C or Java goes wrong.', js: 'The last digits of a large number are wrong.' }, 'Test with the largest input too.'],
         ['Making the result large, but not the sum.', { any: 'The answer is wrong although its type has room.', python: 'Not a problem here, but it is in Java, C and Go.', js: 'Not a problem here, but it is in Java, C and Go.' }, { any: 'Make one of the numbers large before you multiply.', python: 'Remember it when you change language.', js: 'Remember it when you change language.' }],
       ],
       points: [
         'Fixed room means a largest value.',
         '32 bits: about 2 billion. 64 bits: about 9 quintillion.',
-        { any: 'Going over it gives a wrong number, often without a word.', python: 'Python’s whole numbers grow; other languages’ don’t.', js: 'Above 2 to the power 53, use BigInt.' },
+        { any: 'Going over it gives a wrong number, often without a word.', rust: 'Going over it stops a test run. In a release build it gives a wrong number.', python: 'Python’s whole numbers grow; other languages’ don’t.', js: 'Above 2 to the power 53, use BigInt.' },
         'Check the largest value, not the usual one.',
       ],
     },
@@ -390,7 +390,7 @@ const operators: Page = {
     {
       t: 'start',
       title: 'One line, two readings',
-      scene: '“Two books at 40 and one delivery at 25.” Is that 105 or 130? Read from left to right, or books first? People ask. A computer needs a rule.',
+      scene: 'Delivery costs 25, and you buy two books at 40. So 25 + 40 × 2: is that 105 or 130? A person asks. A computer needs a rule.',
       before: 'You could work out one piece on each line and never mix two signs.',
       trouble: 'That is safe, but long. And other people’s programs do mix them, so you must know who goes first.',
       idea: 'Every sign has a **rank**. `*` and `/` go before `+` and `-`. Brackets go before everything.',

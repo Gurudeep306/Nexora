@@ -48,7 +48,7 @@ const chars: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'From A to C',
       goal: 'Start at A and go two letters on.',
       lab: 'two-on',
       rows: [
@@ -164,7 +164,7 @@ const unicode: Page = {
     { t: 'lab', id: 'namaste', title: 'How long is नमस्ते?', ask: { q: 'What is printed?', options: ['6', '4', '18', '1'], answer: 0, miss: ['', 'On screen you see fewer shapes. Some are made of two characters.', 'That is how many bytes it takes.', 'It is one word, but the question is its length.'], why: 'It has 6 characters.' } },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'Six signs, how many bytes?',
       goal: 'Count नमस्ते the way your language does.',
       lab: 'namaste',
       rows: [
@@ -275,7 +275,7 @@ const literals: Page = {
     { t: 'lab', id: 'count-escape', title: 'How long?', ask: { q: 'What is printed?', options: ['4', '3', '2', '5'], answer: 1, miss: ['The backslash and the t together are one character.', '', 'The tab in the middle counts too.', 'The quotes don\'t belong to the text.'], why: 'a, one tab, b. The backslash and the t are kept as a single character.' } },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'Four typed, three kept',
       goal: 'Count what is kept, not what was typed.',
       lab: 'count-escape',
       rows: [
@@ -384,7 +384,7 @@ const joining: Page = {
     { t: 'lab', id: 'one-two', title: 'One and two', ask: { q: 'Look at the quotes. What is printed?', options: ['3', 'An error', '1 2', '12'], answer: 3, miss: ['They would have to be numbers first.', 'Two texts can always be put together.', 'Nothing puts a space between them.', ''], why: 'The quotes make them texts, so they are put side by side. Nothing is added up.' } },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'Why it is 12 and not 3',
       goal: 'Both values are in quotes. Watch what that does.',
       lab: 'one-two',
       rows: [
@@ -496,7 +496,7 @@ const changing: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'Z against a',
       goal: 'Which comes first, `Zebra` or `apple`?',
       lab: 'zebra',
       rows: [
