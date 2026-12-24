@@ -1,0 +1,11 @@
+{
+ "kind": "network",
+ "title": "The whole network in one run",
+ "acts": [
+  "cn-13-act-layers",
+  "cn-13-act-packets",
+  "cn-13-act-bits",
+  "cn-13-act-errors",
+  "cn-13-act-collision"
+ ]
+}
