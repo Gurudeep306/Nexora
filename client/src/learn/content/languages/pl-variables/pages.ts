@@ -10,8 +10,36 @@ const idea: Page = {
   title: 'A name for a value',
   summary: 'Give a value a name, read it, change it. A copy does not follow.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why values need names',
+      scene: 'You have 7 apples and buy 5 more. To answer “how many now?”, someone must remember the 7. A program forgets every value it doesn’t keep.',
+      before: 'Without names, you would write the number itself everywhere: 7 here, 7 there, and 12 where you worked it out by hand.',
+      trouble: 'When the number changes, you must find every copy. And a value typed in by a user can’t be written down beforehand.',
+      idea: 'Give the value a **name**. Use the name wherever you need the value, and change it in one place.',
+      like: [
+        ['tag', 'The label “apples”', 'the **name**'],
+        ['number', 'The 7 behind the label', 'the **value**'],
+        ['pencil', 'Writing 12 in its place', 'storing a **new value**'],
+      ],
+      terms: [
+        ['Variable', 'A name together with the value it has now.'],
+        ['Value', 'One piece of data, such as 7 or a word.'],
+        ['Assign', 'Store a value under a name. The sign for it is `=`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-copy', caption: 'A variable is a name for a value. The value can change while the program runs.' },
     { t: 'syntax', id: 'make', title: 'Make a variable' },
+    {
+      t: 'recipe',
+      title: 'How to use a variable, and why',
+      steps: [
+        ['Choose a name that says what it holds.', '`apples` explains itself. `x` does not.'],
+        ['Store the first value.', 'There is nothing to read before you have stored something.'],
+        ['Read it by writing its name, without quotes.', 'In quotes the name would be only letters.'],
+        ['Change it by storing again.', 'The old value is gone, so keep a copy if you still need it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'copy',
@@ -23,7 +51,42 @@ const idea: Page = {
         why: '`b = a` copies what a holds at that moment. When a changes later, b does not hear about it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Does the copy follow?',
+      goal: 'Two names, and one of them changes.',
+      lab: 'copy',
+      rows: [
+        { do: 'Store 5 under the name a.', now: { a: '5' } },
+        { do: 'Give b the value a has at this moment.', now: { a: '5', b: '5' } },
+        { do: 'Store 9 under a. Nobody tells b.', now: { a: '9', b: '5' } },
+        { do: 'Print both.', now: { a: '9', b: '5' }, out: '9 5' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Everything that is remembered', 'The score of a game, your name after you sign in, the total of a bill.'],
+        ['Answers from a user', 'You don’t know the value while writing, so you write its name.'],
+      ],
+      avoid: [
+        'The value is used once and explains itself. `print(3 + 4)` needs no name.',
+      ],
+    },
     { t: 'breakit', id: 'quoted', title: 'How old is Asha?', say: 'It should print 19.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting a copy to follow the original.', 'The copy still shows the old value.', 'Copy again after the change.'],
+        ['Reading a variable before anything is stored in it.', { any: 'The compiler refuses.', python: 'NameError', js: 'An error, or `undefined`.', c: 'A number from nowhere, and no error.', cpp: 'A number from nowhere, and no error.', go: '0, the value Go gives it.' }, 'Store a first value when you make it.'],
+      ],
+      points: [
+        'A variable is a name with a value.',
+        '`=` stores: from the right side to the left.',
+        'Storing again replaces the old value.',
+        '`b = a` copies the value of this moment.',
+      ],
+    },
     {
       t: 'make',
       id: 'apples',
@@ -63,9 +126,33 @@ const declare: Page = {
   title: 'Changing a variable',
   summary: 'The right side first, then store. And how to swap two values.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Changing without losing',
+      scene: 'Two glasses: tea in one, juice in the other. They should change places. Pour the tea into the juice glass first, and both are spoiled.',
+      before: 'You could pour straight across: `a = b`, then `b = a`.',
+      trouble: 'After the first line the old a is gone. Both names now hold the same value.',
+      idea: 'Storing a value **replaces** what was there. So work out the right side first, and keep a copy of anything you still need.',
+      like: [
+        ['cup', 'A glass', 'a **variable**'],
+        ['water', 'Pouring something in', '`=`, storing'],
+        ['plus', 'A third, empty glass', 'the helper `temp`'],
+      ],
+      but: 'Pouring empties the first glass. Storing only copies: the first variable keeps its value.',
+    },
     { t: 'viz', algo: 'pl-var-swap', caption: 'Storing a value replaces the old one. To swap two, keep one safe first.' },
     { t: 'md', md: '`*` means times. The right side is always worked out first. Only then is the result stored on the left.' },
     { t: 'syntax', id: 'update', title: 'A name on both sides' },
+    {
+      t: 'recipe',
+      title: 'How a line with = works',
+      steps: [
+        ['Read the right side with the values of now.', '`x + 4` needs the old x.'],
+        ['Work it out.', 'There is one result, however long the right side is.'],
+        ['Store the result on the left.', 'Only now does the old value disappear.'],
+        ['Go to the next line with the new value.', 'Each line sees what the line above left behind.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'trace',
@@ -77,7 +164,42 @@ const declare: Page = {
         why: '3 + 4 is 7, stored in x. Then 7 * 2 is 14. Each line starts from what the line above left behind.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Follow x',
+      goal: 'Three lines change the same variable. Say the right side first each time.',
+      lab: 'trace',
+      rows: [
+        { do: 'x starts at 3.', now: { x: '3' } },
+        { do: 'The right side is 3 + 4. Store 7.', now: { x: '7' } },
+        { do: 'The right side is 7 × 2. Store 14.', now: { x: '14' } },
+        { do: 'Print the last value.', now: { x: '14' }, out: '14' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting and adding up', '`count = count + 1` stands in almost every program.'],
+        ['Sorting', 'Many ways to sort a list do it by swapping two items again and again.'],
+      ],
+      avoid: [
+        'Old and new value are both needed later. Give the new one its own name: `new_price`, not `price` again.',
+      ],
+    },
     { t: 'breakit', id: 'lost', title: 'Trading places', say: 'It should print 9 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading `=` as “is equal to”.', '`x = x + 4` looks impossible.', 'Read it as “becomes”: x becomes x plus 4.'],
+        ['Swapping with two lines.', 'Both variables hold the same value.', 'Save one value first: three lines and a helper.'],
+      ],
+      points: [
+        'Right side first, then store.',
+        'The same name may stand on both sides.',
+        'Storing replaces; the old value is gone.',
+        'A swap needs a third place.',
+      ],
+    },
     { t: 'arrange', id: 'swap', title: 'Build the swap', goal: 'Swap a and b so that it prints 9 5.' },
     {
       t: 'make',
@@ -119,8 +241,32 @@ const types: Page = {
   title: 'Every value has a type',
   summary: 'Numbers, text, and true or false.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What kind of value is it?',
+      scene: 'A shop lists the price 99.5, the number of pieces 3, the name “Pen”, and whether it is in stock: yes. You can add prices. You can’t add names.',
+      before: 'You could keep everything as text, just as it stands on the price tag.',
+      trouble: 'Then you can’t multiply 99.5 by 3, and 10 is sorted before 9.',
+      idea: 'Every value has a **type**. It says what the value is, how it is kept, and what you can do with it.',
+      like: [
+        ['coins', 'A price', 'a **decimal** number'],
+        ['number', 'A number of pieces', 'a **whole** number'],
+        ['letters', 'A name', '**text**, called a string'],
+        ['switch', 'In stock: yes or no', 'a **boolean**: true or false'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-types', caption: 'A type says what kind of value it is, and so what you can do with it.' },
     { t: 'syntax', id: 'typed', title: 'A decimal number' },
+    {
+      t: 'recipe',
+      title: 'How to choose a type',
+      steps: [
+        ['Will you calculate with it? If not, use text.', 'A phone number is never added up, and its first 0 must stay.'],
+        ['Do you count whole things? Use a whole number.', 'It is exact.'],
+        ['Can there be a fraction? Use a decimal type.', 'A whole number has no room for the half.'],
+        ['Only yes or no? Use a boolean.', 'Nothing else can get in by mistake.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'number-or-text',
@@ -132,7 +278,41 @@ const types: Page = {
         why: 'Without quotes it is a sum, so it is worked out. With quotes it is text, printed as it stands.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same signs, two types',
+      goal: '`1 + 1`, once as a sum and once as text.',
+      lab: 'number-or-text',
+      rows: [
+        { do: 'No quotes: two whole numbers and a plus. Work it out.', out: '2' },
+        { do: 'Quotes: five characters of text. Print them as they are.', out: '1 + 1' },
+        { do: 'Same signs on the page. The type decided what happened.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Forms and databases', 'Every column has a type, so nobody can enter “abc” as an age.'],
+        ['Finding mistakes early', { any: 'The compiler refuses a sum of a text and a number before the program runs.', python: 'Editors read type hints and warn you while you type.', js: 'Editors read type hints and warn you while you type.' }],
+      ],
+      avoid: [
+        'Numbers that are names: a phone number, a PIN code, a roll number. Keep them as text.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-type', title: 'Value and type', say: 'What does your language make of this?' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Keeping a phone number as a number.', 'The 0 in front is gone.', 'Keep it as text.'],
+        ['Putting a price in a whole-number type.', { any: 'The paise disappear, or the compiler refuses.', python: 'No problem here: these languages switch to decimals by themselves.', js: 'No problem here: these languages switch to decimals by themselves.' }, 'Use a decimal type, or count in paise.'],
+      ],
+      points: [
+        'Whole number, decimal, text, true or false.',
+        'The type decides what `+` does.',
+        'Quotes make text, even around digits.',
+        'Calculate with it? Number. Otherwise text.',
+      ],
+    },
     {
       t: 'make',
       id: 'half-rupee',
@@ -185,8 +365,34 @@ const constants: Page = {
   title: 'Values that never change',
   summary: 'Name a fixed fact once, and use the name everywhere.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One fact, one place',
+      scene: 'A bus has 40 seats. The number stands in the timetable, the ticket machine and the price list. The new bus has 50. Did you change all three?',
+      before: 'You could write 40 wherever you need the number of seats.',
+      trouble: 'One of the three places is forgotten. And another 40 may be a price, not the seats.',
+      idea: 'Name the fact **once** and lock it. Everything else uses the name.',
+      like: [
+        ['note', 'One notice at the depot', 'the **constant**'],
+        ['eye', 'Everyone looks there', 'using its **name**'],
+        ['lock', 'Behind glass, nobody writes on it', { any: 'the language **refuses** a change', python: 'CAPITALS, a promise to leave it alone' }],
+      ],
+      terms: [
+        ['Constant', 'A name whose value stays the same for the whole run.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-locked', caption: 'A constant keeps its first value. Most languages guard it for you.' },
     { t: 'syntax', id: 'constant', title: 'Make a constant' },
+    {
+      t: 'recipe',
+      title: 'When you meet a bare number',
+      steps: [
+        ['Ask what the number means.', '`40` could be seats, minutes or a price.'],
+        ['Give it a name near the top.', 'Readers find all the fixed facts in one place.'],
+        ['Use the name everywhere.', 'A change is then one line.'],
+        ['Lock it, the way your language does.', { any: 'A change by mistake is then found at once.', python: 'Capitals tell every reader to keep their hands off.' }],
+      ],
+    },
     {
       t: 'lab',
       id: 'one-place',
@@ -198,8 +404,42 @@ const constants: Page = {
         why: 'The number is written once. Both sums use its name, so both follow.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One price, two sums',
+      goal: 'The ticket costs 50. Two people pay, then five.',
+      lab: 'one-place',
+      rows: [
+        { do: 'The price is stored once.', now: { PRICE: '50' } },
+        { do: '50 × 2.', now: { PRICE: '50' }, out: '100' },
+        { do: '50 × 5, from the same name.', now: { PRICE: '50' }, out: '250' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Limits and rates', 'A tax rate, the number of tries, the size of a page.'],
+        ['Facts of nature', 'π is ready to use in the maths part of every language here.'],
+      ],
+      avoid: [
+        'The value changes while the program runs: a score, a total, a counter. That is an ordinary variable.',
+      ],
+    },
     { t: 'md', md: 'Make it 60 yourself, and run it again.' },
     { t: 'breakit', id: 'change', title: 'Seats on the bus', say: 'It should print 72.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Naming the number instead of its meaning: `FORTY = 40`.', 'One day it says `FORTY = 50`.', 'Name the meaning: `SEATS`.'],
+        ['Using the name in one sum and the bare number in another.', 'After a change, one answer is still the old one.', 'Use the name everywhere.'],
+      ],
+      points: [
+        'A fixed fact is written once.',
+        'The name says what the number means.',
+        'One line to change, and everything follows.',
+        { any: 'The language guards it for you.', python: 'Capitals are a promise, not a lock.' },
+      ],
+    },
     { t: 'arrange', id: 'buses', title: 'One more bus', goal: 'Three buses, 40 seats in each. One more bus comes. Print all the seats: 160.' },
     {
       t: 'make',
@@ -240,8 +480,31 @@ const names: Page = {
   title: 'Good names',
   summary: 'What the computer allows, and what people can read.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Names are for people',
+      scene: 'Three boxes in a cupboard are marked A, B and C. A year later, where are the winter clothes? The boxes were never the problem.',
+      before: 'You could call everything a, b and c. It is quick to type.',
+      trouble: 'A month later you read the whole program again, only to find out what b is.',
+      idea: 'The computer accepts almost any name. The **reader** needs one that says what is inside.',
+      like: [
+        ['tag', '“Winter clothes”', '`best_score`'],
+        ['question', '“C”', '`x`'],
+        ['cross', 'A label the shelf does not allow', 'a name with a **space** or a digit in front'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-names', caption: 'The computer has three rules for names. The rest is for people.' },
     { t: 'syntax', id: 'name', title: 'A name that explains itself' },
+    {
+      t: 'recipe',
+      title: 'How to find a good name',
+      steps: [
+        ['Say in words what the value is.', '“The best score so far” is already the name.'],
+        ['Keep the two or three words that matter.', 'Long names are slow to read, short ones say nothing.'],
+        ['Join them the way your language does.', 'Other people’s code then looks like yours.'],
+        ['Check the three rules: letters, digits and `_`; no digit in front; not a word of the language.', 'Otherwise the program doesn’t even start.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'capitals',
@@ -253,7 +516,42 @@ const names: Page = {
         why: 'Capitals count, so `score` and `SCORE` are two different names. The first print uses `score`.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two names, not one',
+      goal: 'Capitals make a different name.',
+      lab: 'capitals',
+      rows: [
+        { do: 'Store 100 under the name in capitals.', now: { SCORE: '100' } },
+        { do: 'Store 64 under the small one. The first is not touched.', now: { SCORE: '100', score: '64' } },
+        { do: 'Print the small one.', now: { SCORE: '100', score: '64' }, out: '64' },
+        { do: 'Print the capital one.', now: { SCORE: '100', score: '64' }, out: '100' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Code that lives for years', 'It is read far more often than it is written.'],
+        ['Working with others', 'A shared style means nobody has to guess.'],
+      ],
+      avoid: [
+        'A counter in a loop of three lines. `i` is short, and everyone knows it.',
+      ],
+    },
     { t: 'breakit', id: 'kept', title: 'There and back', say: 'A return ticket costs 90. For two people it should print 180.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Two names that differ only in capitals.', 'You change one and print the other.', 'Give them different words.'],
+        ['A name that no longer fits: `total` holds an average.', 'Readers trust the name and get it wrong.', 'Rename it when its meaning changes.'],
+      ],
+      points: [
+        'Letters, digits and `_`, with no digit in front.',
+        'Capitals count.',
+        'The name says what the value means.',
+        'Follow the style of your language.',
+      ],
+    },
     {
       t: 'make',
       id: 'room',

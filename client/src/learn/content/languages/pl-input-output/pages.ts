@@ -11,8 +11,34 @@ const streams: Page = {
   title: 'In, and out again',
   summary: 'A program that asks, and answers with what it was given.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One program for everybody',
+      scene: 'A ticket machine asks: where to? You press Pune and get a ticket to Pune. The next traveller presses Goa. Nobody rebuilt the machine in between.',
+      before: 'You could write the name Asha into the program and print a greeting.',
+      trouble: 'Then it greets only Asha. For Ravi you change the program and run it again.',
+      idea: 'Let the program **read** the value while it runs. The same program then works for everybody.',
+      like: [
+        ['keyboard', 'Pressing “Pune”', 'the **input**'],
+        ['clock', 'The machine waits for you', 'a **read** waits for Enter'],
+        ['ticket', 'The printed ticket', 'the **output**'],
+      ],
+      terms: [
+        ['Input', 'What a program is given while it runs.'],
+        ['Output', 'What it gives back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-streams', caption: 'Type another name and run it again.' },
     { t: 'syntax', id: 'read-line', title: 'Read one line' },
+    {
+      t: 'recipe',
+      title: 'Read, work, answer',
+      steps: [
+        ['Read the input into a variable.', 'Without a name, what was typed is lost.'],
+        ['Work with the name.', 'You don’t know the value while you write the program.'],
+        ['Print the answer and nothing else.', 'Another program may read it, and it takes every word as part of the answer.'],
+      ],
+    },
     { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: '`if (…) return 1;` stops the program when there is nothing to read. You meet `if` soon.' }] },
     {
       t: 'lab',
@@ -21,7 +47,41 @@ const streams: Page = {
       stdin: 'Asha\n',
       ask: { q: 'The input is Asha. What is printed?', options: ['Hello, name!', 'Hello, Asha!', 'Asha', 'Hello, !'], answer: 1, miss: ['name is not in the text. Its value is.', '', 'The rest of the sentence is printed too.', 'The value goes in where the name stands.'], why: 'The variable name holds what was typed, and its value goes into the sentence.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Somebody types Asha and presses Enter.',
+      lab: 'greet',
+      rows: [
+        { do: 'The program starts, reaches the read, and waits.' },
+        { do: '`Asha` comes in and gets a name.', now: { name: 'Asha' } },
+        { do: 'The value goes into the gap in the sentence.', now: { name: 'Asha' }, out: 'Hello, Asha!' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Tools that work together', 'On Linux, `ls | sort` hands the output of `ls` to `sort` as its input.'],
+        ['Programming contests', 'A judge gives your program many inputs and compares every output.'],
+      ],
+      avoid: [
+        'Values that stay the same, such as the 7 days of a week. Give them a name in the program.',
+      ],
+    },
     { t: 'breakit', id: 'judge', title: 'Hello, judge', say: 'A judge gives the input "Asha" and expects "Hello, Asha!" and nothing else.', stdin: 'Asha\n' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking the program hangs.', 'Nothing moves on the screen.', 'It waits for you. Type the value and press Enter.'],
+        ['Trying only one input.', 'It works for Asha and fails for the next one.', 'Try a short value, a long one and an odd one.'],
+      ],
+      points: [
+        'Input goes in while the program runs.',
+        'A read waits until something comes.',
+        'Output is the answer, and only the answer.',
+        'One program, many inputs.',
+      ],
+    },
     {
       t: 'make',
       id: 'welcome',
@@ -66,8 +126,31 @@ const lines: Page = {
   title: 'Line by line',
   summary: 'Every read takes the next line. Watch out for what stays at its end.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One line, then the next',
+      scene: 'A paper form has two lines: the first name on top, the surname below. The clerk copies the top line, then the one under it.',
+      before: 'You could take in everything that was typed as one long text.',
+      trouble: 'Then both names stick together, with an Enter between them, and you have to cut them apart yourself.',
+      idea: 'Read **one line at a time**. Each read takes the next one. Then see whether the line end came along.',
+      like: [
+        ['note', 'The top line of the form', 'the **first read**'],
+        ['page', 'The line below it', 'the **second read**'],
+        ['keyboard', 'Enter, pressed after each line', 'the **line end**, `\\n`'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-lines', caption: 'Enter is a character too. Some languages hand it to you, others drop it.' },
     { t: 'syntax', id: 'trim', title: 'Clean ends' },
+    {
+      t: 'recipe',
+      title: 'How to read line by line',
+      steps: [
+        [{ any: 'Read one line into one variable.', js: 'Cut the input at the line ends, and take the first line.' }, { any: 'The next read goes on where this one stopped.', js: 'You get a list of lines, and the first has number 0.' }],
+        [{ any: 'Know what happens to the line end.', c: 'Cut off the line end.', rust: 'Cut off the line end.' }, { any: 'Your read has already taken it away.', js: 'The cut has already taken it away.', c: 'This read leaves it on the text, and it would start a new line in your output.', rust: 'This read leaves it on the text, and it would start a new line in your output.' }],
+        ['Name the variable after what the line holds.', '`city` tells you which line it was. `s2` does not.'],
+        ['Read in the order of the input.', 'The first line comes first, whatever you need it for.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'swap',
@@ -75,7 +158,41 @@ const lines: Page = {
       stdin: 'Pune\nGoa\n',
       ask: { q: 'The input is Pune, then Goa. What is printed?', options: ['Pune Goa', 'Pune, then Goa on a new line', 'Goa Pune', 'Goa Goa'], answer: 2, miss: ['That is the order of the input. Look at the order in the print.', 'Both go into one line, and b comes first.', '', 'a still holds Pune.'], why: 'The first line goes into a and the second into b. The program prints b first.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Two cities come in. The second is printed first.',
+      lab: 'swap',
+      rows: [
+        { do: 'The first line goes into a.', now: { a: 'Pune' } },
+        { do: 'The next line goes into b.', now: { a: 'Pune', b: 'Goa' } },
+        { do: 'Print b, a space, then a.', now: { a: 'Pune', b: 'Goa' }, out: 'Goa Pune' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Names and addresses', 'They have spaces in them, so you want the whole line.'],
+        ['Sorting a list', 'The tool `sort` treats each line of a file as one item.'],
+      ],
+      avoid: [
+        'Several numbers on one line. Cut that line at the spaces, as the next page shows.',
+      ],
+    },
     { t: 'breakit', id: 'greeting', title: 'A longer name', say: 'The input is "Asha Rao". It should print "Hello, Asha Rao!".', stdin: 'Asha Rao\n' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Comparing a line that still has its line end.', 'The right answer is refused: `yes\\n` is not `yes`.', 'Cut off the ends first, then compare.'],
+        ['Reading in the order you print.', 'The surname stands where the first name should be.', 'Read in the order of the input, print in any order.'],
+      ],
+      points: [
+        'Every read takes the next line.',
+        'Enter is a character: `\\n`.',
+        'Take the line end off before you print or compare.',
+        'Read in the order of the input.',
+      ],
+    },
     {
       t: 'make',
       id: 'surname',
@@ -123,9 +240,32 @@ const numbers: Page = {
   title: 'Reading numbers',
   summary: 'What is typed is text, not a number.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Digits are not yet a number',
+      scene: 'Two parcels weigh 12 and 30 kilos. You read the weights out over the phone, and your friend writes them down. Can the paper add them?',
+      before: 'You could use what was typed just as it is.',
+      trouble: { any: '12 and 30 are only characters then. Put together they read `1230`.', c: '12 and 30 are only characters then. Adding them adds their codes.', cpp: '12 and 30 are only characters then. Adding them adds their codes.', rust: '12 and 30 are only characters then, and the compiler won’t add those.' },
+      idea: 'What is typed is **text**. Cut it at the spaces, and turn each piece into a number before you calculate.',
+      like: [
+        ['phone', '“One, two. Three, zero.”', 'the **text** `12 30`'],
+        ['scissors', 'The pause between them', 'the **space**, where you cut'],
+        ['scale', 'Two weights you can add', 'the **numbers** 12 and 30'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-numbers', caption: 'Spaces and line ends stand between the numbers. They are not part of them.' },
     { t: 'syntax', id: 'read-int', title: 'Read one number' },
     { t: 'syntax', id: 'read-two', title: 'Two numbers on one line' },
+    {
+      t: 'recipe',
+      title: 'How to read numbers',
+      steps: [
+        ['Look at the input first. How many numbers, and on which lines?', 'Your reads have to match it.'],
+        ['Cut it at the spaces.', { any: 'A piece with a space in it is no number.', c: '`scanf` does this for you.', cpp: '`std::cin >>` does this for you.', java: '`nextInt` does this for you.', go: '`fmt.Scan` does this for you.' }],
+        ['Turn each piece into a number.', { any: 'Only then does + add.', c: '`%d` does it.', cpp: 'The type of the variable says how: `int` or `double`.', java: '`nextInt` gives an `int`, not a text.', go: 'The type of the variable says how: `int` or `float64`.' }],
+        ['Choose whole or decimal.', '“72.5” is not a whole number.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'add',
@@ -133,7 +273,42 @@ const numbers: Page = {
       stdin: '12 30\n',
       ask: { q: 'The input is 12 30. What is printed?', options: ['1230', '12 30', '12', '42'], answer: 3, miss: ['That joins two texts. These are numbers.', 'That is the input. The program prints a sum.', 'The second number is read as well.', ''], why: 'Both were turned into numbers, so + adds them.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'The input is one line: `12 30`.',
+      lab: 'add',
+      rows: [
+        { do: 'The line comes in as text, five characters long.' },
+        { do: 'The first piece becomes a number.', now: { a: '12' } },
+        { do: 'So does the second.', now: { a: '12', b: '30' } },
+        { do: 'Now + adds.', now: { a: '12', b: '30' }, out: '42' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Forms and calculators', 'Every amount is typed as characters first.'],
+        ['Tables of measurements', 'One line for each day, one number for each hour: read, cut, convert.'],
+      ],
+      avoid: [
+        'Phone numbers and PIN codes. You never add them, and as a number 0471 loses its 0.',
+      ],
+    },
     { t: 'breakit', id: 'text-sum', title: 'Four plus five', say: 'The input is "4 5". It should print 9.', stdin: '4 5\n' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting “12 kg” to be a number.', { any: 'An error, or no number at all.', c: 'You get 12, and “kg” waits for the next read.', cpp: 'You get 12, and “kg” waits for the next read.' }, 'Cut off everything that isn’t part of the number.'],
+        ['Reading 72.5 as a whole number.', { any: 'An error, or 72 with the rest left over.', js: 'Nothing in JavaScript: `Number` reads both kinds.' }, { any: 'Use the decimal type.', js: 'In other languages, use the decimal type.' }],
+      ],
+      points: [
+        'What is typed is text.',
+        'Cut at the spaces, then convert.',
+        'Whole or decimal: decide before you read.',
+        'A “number” you never calculate with stays a text.',
+      ],
+    },
     { t: 'arrange', id: 'double', title: 'Twice as much', goal: 'Read a number, double it, print it. For 21 it prints 42.', stdin: '21\n' },
     {
       t: 'make',
@@ -180,15 +355,72 @@ const printing: Page = {
   title: 'Printing exactly',
   summary: 'Tidy columns, and spaces only where they belong.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Digits under digits',
+      scene: 'A bill lists 7, 42 and 365 under each other, all starting at the left. The 7 stands above the 3. Who can add that up?',
+      before: 'You could type spaces in front of each number until it looks right.',
+      trouble: 'It looks right for 7 and 42. Then 1200 comes, and the column is crooked again.',
+      idea: 'Give every value the **same width**. The computer fills up with spaces, and the last digits stand under each other.',
+      like: [
+        ['grid', 'Squared paper, a square for each digit', 'the **width**'],
+        ['square', 'Empty squares in front', '**spaces** that fill up'],
+        ['receipt', 'The neat column on the bill', 'the printed **lines**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-width', caption: 'Tables, bills and scoreboards line up because every value gets the same width.' },
     { t: 'syntax', id: 'width', title: 'Give it a width' },
+    {
+      t: 'recipe',
+      title: 'How to print a neat column',
+      steps: [
+        ['Find the longest value that can come.', 'It decides the width.'],
+        ['Print every value with this width.', 'One rule for all lines, so nothing has to be counted by hand.'],
+        ['Numbers to the right, names to the left.', 'Numbers are compared by their last digit, names by their first letter.'],
+        ['Look at the spaces, too.', 'You can’t see one at the end of a line, but another program can.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'brackets',
       title: '42 in four places',
       ask: { q: 'What is printed between the brackets?', options: ['[  42]', '[42  ]', '[0042]', '[42]'], answer: 0, miss: ['', 'A number goes to the right end, so the spaces come first.', 'The empty places are filled with spaces, not with zeros.', 'The width is 4, and 42 takes only 2 of them.'], why: 'Numbers are pushed to the right end. Two spaces fill the other two places.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Print 42 in a field of four places.',
+      lab: 'brackets',
+      rows: [
+        { do: '42 has two digits. The field has four places.' },
+        { do: 'Two are left over, so two spaces go in front.' },
+        { do: 'The brackets show where the field begins and ends.', out: '[  42]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists of files', '`ls -l` puts the sizes of all files in one column.'],
+        ['Money', 'A width and two decimals: 7.50 stands right under 120.00.'],
+      ],
+      avoid: [
+        'Output for another program. It wants the values with a space or a comma between them, not a picture.',
+      ],
+    },
     { t: 'breakit', id: 'one-space', title: 'Three and four', say: 'It should print "3 4".' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Choosing a field that is too narrow.', 'The number is printed in full, and pushes the rest to the right.', 'Take the width of the longest value.'],
+        ['Lining up with tabs.', 'One long name jumps a stop further, and the column breaks.', 'Use a width.'],
+      ],
+      points: [
+        'The same width for every line.',
+        'Spaces fill up the places in front.',
+        'Numbers right, names left.',
+        'A value that is too long is never cut.',
+      ],
+    },
     {
       t: 'make',
       id: 'column',
@@ -236,8 +468,36 @@ const fast: Page = {
   title: 'When there is a lot of it',
   summary: 'Why printing can be the slowest part of a program, and the fast way.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One brick at a time?',
+      scene: 'A hundred bricks lie across the road. Carry one at a time, and you walk a hundred times. With a cart you go twice.',
+      before: 'You could print every line on its own, as on the pages before.',
+      trouble: 'With a million lines the time goes into the trips, not into your work.',
+      idea: 'Collect the text in a **buffer** and hand it over in large pieces. Take the input in large pieces too.',
+      like: [
+        ['truck', 'The cart', 'the **buffer**'],
+        ['route', 'One trip across the road', 'one call to the **operating system**'],
+        ['opened', 'Emptying the cart at the end', 'the **flush**'],
+      ],
+      terms: [
+        ['Buffer', 'A piece of memory where text waits until there is more of it.'],
+        ['Flush', 'Handing over what is still waiting.'],
+        ['Operating system', 'The program that runs all the others, such as Linux or Windows.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-buffer', caption: 'The trip is what costs time, not the text. So send one full box.' },
     { t: 'syntax', id: 'fast', title: 'The fast way' },
+    {
+      t: 'recipe',
+      title: 'How to handle a lot of data',
+      steps: [
+        ['Read in large pieces.', 'A few trips instead of one for every number.'],
+        ['Work as always.', 'Only the way in and the way out change.'],
+        ['Collect the output.', 'Text in memory costs almost nothing.'],
+        [{ any: 'Let it go at the end.', java: 'Flush at the end.', go: 'Flush at the end.' }, { any: 'When the program ends normally, what is still waiting is handed over by itself.', java: 'What still waits in the buffer is lost when the program ends.', go: 'What still waits in the buffer is lost when the program ends.' }],
+      ],
+    },
     {
       t: 'lab',
       id: 'template',
@@ -245,7 +505,41 @@ const fast: Page = {
       stdin: '5 7\n',
       ask: { q: 'The input is 5 7. What is printed?', options: ['12', '35', '57', 'Nothing'], answer: 1, miss: ['That is 5 + 7. Look at the sign in the middle.', '', 'Both are numbers here, so they are not joined.', 'What was collected is sent at the end.'], why: 'Only the way in and out is new. In the middle it still multiplies: 5 * 7.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'The input is `5 7`. Only the way in and out is new.',
+      lab: 'template',
+      rows: [
+        { do: 'The input is taken in as one piece, and cut at the space.', now: { a: '5', b: '7' } },
+        { do: 'Work as always: 5 × 7 is 35.', now: { a: '5', b: '7' } },
+        { do: 'The answer goes into the buffer, and the buffer goes out.', now: { a: '5', b: '7' }, out: '35' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Printing into a file', 'C’s `printf` collects by itself when the output goes into a file and not to a screen.'],
+        ['Contests with long inputs', 'Hundreds of thousands of numbers, and only a second or two.'],
+      ],
+      avoid: [
+        'A program that talks with a person. The question must appear at once, not at the end.',
+      ],
+    },
     { t: 'breakit', id: 'flush', title: 'Five times seven', say: 'The input is "5 7", and it should print 35.', stdin: '5 7\n' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making a short program fast.', 'Ten lines take no time either way.', 'Keep the simple way until there is a lot to print.'],
+        ['Flushing after every line.', 'As slow as before: one trip for each line.', 'Flush once, at the end.'],
+      ],
+      points: [
+        'The trip costs time, not the text.',
+        'Collect, then hand over once.',
+        'Read in large pieces too.',
+        'For a few lines the simple way is best.',
+      ],
+    },
     { t: 'arrange', id: 'multiply', title: 'Read, work out, hand over', goal: 'Read two numbers and print them multiplied. For 6 and 7 it prints 42.', stdin: '6 7\n' },
     {
       t: 'make',
