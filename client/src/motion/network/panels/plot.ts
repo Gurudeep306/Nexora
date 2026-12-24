@@ -3,7 +3,7 @@ import { textWidth } from '../../layout.ts'
 import type { Axis, PlotPanel } from '../picture.ts'
 import { line, type Item, type Layout, type Pt } from './item.ts'
 
-const small = (t: string) => textWidth(t, 11.5, false, 500)
+const small = (t: string) => textWidth(t, 11.5, false, 600) * 1.04
 const say = (v: number) => (Math.abs(v) >= 10000 ? v.toLocaleString('en-IN') : String(Math.round(v * 1000) / 1000))
 
 /** About five round numbers over the axis. */
