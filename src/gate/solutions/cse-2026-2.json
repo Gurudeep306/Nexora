@@ -4000,7 +4000,7 @@
         "number": 4094,
         "matchesKey": true
       },
-      "shortcut": "Third octet $240 = 256 - 16$, so the block spans $16$ values of the third octet: $16 \\times 256 = 4096$ addresses, minus 2 → $4094$.",
+      "shortcut": "256 − 240 = 16, so a network takes 16 values of the third octet. $16 \\times 256 - 2 = 4094$.\n\n- **Works when:** the mask octet that is neither 255 nor 0 is the third.\n- **Fails when:** it is the last octet. Then there is no factor 256: under 255.255.255.240 it is 16 − 2 = 14.",
       "pitfalls": [
         "Answering 4096 by forgetting the network and broadcast addresses.",
         "Counting host bits as 4 (from 240 alone) and forgetting the fully-zero last octet."

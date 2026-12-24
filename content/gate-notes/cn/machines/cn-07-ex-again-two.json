@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/cut",
+  "title": "Two narrow links",
+  "data": {
+    "sizes": [
+      "1420 820 420"
+    ]
+  }
+}

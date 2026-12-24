@@ -4700,7 +4700,7 @@
           "reason": "1024 counts the network and broadcast addresses as hosts, which is never allowed."
         }
       ],
-      "shortcut": "Hosts $=2^{16-s}-2$, subnets $=2^s-2$ (classical) with $s=6$.",
+      "shortcut": "Look at the hosts first. 16 − 6 = 10 host bits give $2^{10} - 2 = 1022$, and only option (C) has it. No need to decide between 62 and 64 subnets.\n\n- **Works when:** only one option has the right number of hosts.\n- **Fails when:** two options agree in the hosts. Then you must know the rule: 62 is the old one, 64 is used today.",
       "pitfalls": [
         "Forgetting that the 6 subnet bits come out of the 16 host bits, not added to them.",
         "Counting network/broadcast addresses as usable hosts."

@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "addressing/mask",
+  "title": "From a mask to a network",
+  "hint": "The edge need not stand at a dot.",
+  "data": {
+    "tries": [
+      "198.51.100.80",
+      "172.16.77.9",
+      "10.4.130.200"
+    ],
+    "length": 20
+  }
+}

@@ -39,7 +39,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 3 | Flow control on a link | `03-flow-control` | Topic 2 | 4 | 14 | 25 | 8 |
 | 4 | Medium access | `04-medium-access` | Topic 3 | 7 | 25 | 24 | 6 |
 | 5 | Ethernet and switches | `05-ethernet-and-switches` | Topic 3 | 3 | 13 | 8 | 1 |
-| 6 | IP addressing | `06-ip-addressing` | Topic 4 | 4 | 13 | 29 | 10 |
+| 6 | IP addressing | `06-ip-addressing` | Topic 4 | 5 | 17 | 29 | 10 |
 | 7 | Inside an IP packet | `07-ip-packets` | Topic 4 | 7 | 19 | 34 | 18 |
 | 8 | Routing | `08-routing` | Topic 5 | 5 | 13 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
@@ -49,7 +49,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
 | 15 | The physical layer | `15-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
-| | **Total** | | | **69** | **211** | **262** | **88** |
+| | **Total** | | | **70** | **215** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -474,6 +474,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 
 | Category | The animation | PYQs |
 |---|---|---|
+| How an address is made | 32 bits are cut into four octets; the places with a 1 are added; and back again | — |
 | Classes and how many networks | The first bits decide the class; the free bits left over are counted | `cse-2012-cs-23` |
 | Special addresses | An address falls through the tests: this host, loopback, private, network, broadcast | — |
 | Unique numbers from addresses | A 50-bit number is built from an address and a counter that runs over | `cse-2014-3-cs-27` |
@@ -523,6 +524,23 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 |---|---|---|
 | Which interface? | The address is laid over each row; matching bits light, and the longest survives | `cse-2004-cs-55` `it-2006-cs-63` `cse-2014-3-cs-26` `cse-2015-2-cs-41` **`cse-2023-cs-55`** **`cse-2025-1-cs-30`** |
 | How many addresses go this way? | Prefixes as nested blocks; what is cut out of the larger one is counted | **`cse-2024-1-cs-48`** |
+
+### cn-06-05-address-assignment · How an address is given out
+
+- Scope: GATE 2027
+- Goal: Size a block for a need, follow it from the registry to a subnet, and set up one device by hand or by DHCP.
+- Needs first: cidr
+- `pyq_topics`: cn/ip
+- Traps: Router ports need addresses too; the gateway must lie in the host's own network.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| How large must the block be? | The need goes against class C, class B and the power of two that fits; the unused part is counted | — |
+| Who fixes which bits? | IANA, registry, provider, organisation and host fix the 32 bits from the front to the back | — |
+| How one device gets its address | Four values by hand or by DHCP on the home network; one wrong value and what stops working | — |
+
+The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that can send.
 
 ## Chapter 7: Inside an IP packet
 

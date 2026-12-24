@@ -3764,6 +3764,7 @@
           "reason": "Eth3 is a host route for 192.12.17.5 only."
         }
       ],
+      "shortcut": "16 is below 128, so the /25 holds it: Eth1. 192.12.17.10 is not the single host 17.5, and nothing else matches: default, Eth2. Option (A).\n\n- **Works when:** a row with 255.255.255.255 is read as one host.\n- **Fails when:** you read 192.12.17.5 as a network. Then .10 would seem to match and give Eth3.",
       "pitfalls": [
         "Treating the /32 host route as covering the whole 192.12.17.x network."
       ],

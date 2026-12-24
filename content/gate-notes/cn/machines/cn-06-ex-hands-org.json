@@ -1,0 +1,32 @@
+{
+  "kind": "network",
+  "view": "addressing/hands",
+  "title": "An office with two floors",
+  "data": {
+    "ways": [
+      {
+        "name": "Office",
+        "hands": [
+          {
+            "by": "Provider",
+            "to": "The office",
+            "block": "198.51.100.0/24",
+            "why": "The office pays for a block of 256."
+          },
+          {
+            "by": "Office",
+            "to": "Second floor",
+            "block": "198.51.100.128/25",
+            "why": "One borrowed bit gives two floors."
+          },
+          {
+            "by": "By hand",
+            "to": "The printer",
+            "block": "198.51.100.200/32",
+            "why": "Everybody must find the printer again."
+          }
+        ]
+      }
+    ]
+  }
+}

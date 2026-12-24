@@ -1350,6 +1350,7 @@
           "reason": "Overcounts; there are only six distinct links inside."
         }
       ],
+      "shortcut": "Count each segment with its switch or bus once, then every cable between two routers or from a router to a single machine, but only on the inside of the firewall. That gives 6: option (C).\n\n- **Works when:** the drawing shows every cable.\n- **Fails when:** the cable to the Internet is counted too. It is not **inside** the network and would give one too many.",
       "pitfalls": [
         "Counting the To-Internet link, which is outside the enterprise network."
       ],
@@ -3486,6 +3487,7 @@
           "reason": "Correct: 12.20.168.0/22 covers 168–171 (the 168.0/23 and 170.0/23 subnets)."
         }
       ],
+      "shortcut": "Count in steps of 2 in the third octet: 164 (which covers 166 as well), 168, 170. So 164 to 167 and 168 to 171: 164/22 and 168/22, options (B) and (D).\n\n- **Works when:** the blocks have no holes between them.\n- **Fails when:** you look for one prefix. 164 to 171 has the size of a /21, but 164 is no multiple of 8, so (C) does not exist.",
       "pitfalls": [
         "Choosing one big prefix without checking alignment of the network address."
       ],

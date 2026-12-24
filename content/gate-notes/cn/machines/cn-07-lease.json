@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "packets/lease",
+  "title": "An address is only lent",
+  "hint": "Let the server stay silent.",
+  "data": {
+    "hours": 24
+  }
+}

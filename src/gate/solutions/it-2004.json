@@ -1421,6 +1421,7 @@
           "reason": "126 = $2^7-2$ would need mask 255.255.255.128."
         }
       ],
+      "shortcut": "256 − 192 = 64 addresses in each subnet, and two of them are not for hosts: 62, option (C).\n\n- **Works when:** the mask ends in the last octet.\n- **Fails when:** it ends in the third. 255.255.192.0 has $64 \\times 256 - 2 = 16382$ hosts.",
       "pitfalls": [
         "Forgetting to subtract the network and broadcast addresses (64 is not an option, but it is a common slip)."
       ],

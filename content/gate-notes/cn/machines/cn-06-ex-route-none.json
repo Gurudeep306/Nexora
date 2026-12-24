@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "addressing/route",
+  "title": "No default route",
+  "data": {
+    "addresses": [
+      "198.51.101.5"
+    ],
+    "table": [
+      "198.51.100.0/24 R1",
+      "198.51.96.0/22 R2"
+    ]
+  }
+}

@@ -2148,6 +2148,7 @@
           "reason": "$2^{24}$ ignores the 3 fixed class bits."
         }
       ],
+      "shortcut": "Class C is 1/8 of all addresses, $2^{29}$, and each network has $2^8$ of them. $2^{29} / 2^8 = 2^{21}$: option (C).\n\n- **Works when:** the class and its host bits are known.\n- **Fails when:** the question asks for networks that can be **used** in class A: 126, not 128.",
       "pitfalls": [
         "Forgetting to subtract the fixed leading class bits."
       ],
@@ -2952,6 +2953,7 @@
           "reason": "/24 is only 1/16 of the chunk, and 132.0/21 is misaligned."
         }
       ],
+      "shortcut": "Half of a /20 is a /21, a quarter is a /22. That leaves (A) and (B). In (B) both blocks start at 128.0, so they overlap. Option (A).\n\n- **Works when:** the shares are halves and quarters.\n- **Fails when:** you stop at the lengths. (B) has the right ones and gives the same addresses out twice.",
       "pitfalls": [
         "Ignoring alignment: a /21 must begin at a third-octet multiple of 8."
       ],
