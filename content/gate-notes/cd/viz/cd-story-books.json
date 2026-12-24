@@ -1,0 +1,248 @@
+{
+ "version": 1,
+ "title": "Bookmarks on a pile",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "You read a novel. On page 80 there is a word you do not know.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "Reader",
+   "cx": 75,
+   "cy": 80,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "n",
+   "label": "Novel, stopped at page 80",
+   "size": 15,
+   "x": 170,
+   "y": 205,
+   "w": 380,
+   "h": 52,
+   "narrow": {
+    "x": 30,
+    "y": 260,
+    "w": 280,
+    "h": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "d",
+   "label": "Dictionary, stopped at “ketch”",
+   "size": 15,
+   "hidden": true,
+   "x": 170,
+   "y": 141,
+   "w": 380,
+   "h": 52,
+   "narrow": {
+    "x": 30,
+    "y": 198,
+    "w": 280,
+    "h": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "a",
+   "label": "Atlas of ships",
+   "size": 15,
+   "hidden": true,
+   "x": 170,
+   "y": 77,
+   "w": 380,
+   "h": 52,
+   "narrow": {
+    "x": 30,
+    "y": 136,
+    "w": 280,
+    "h": 50
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 300,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 360
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You put a bookmark on page 80 and leave the novel open. It is not finished, it waits.",
+   "patches": [
+    {
+     "id": "n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The novel waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The dictionary goes on top. The word is explained by another word you do not know. Bookmark again.",
+   "patches": [
+    {
+     "id": "n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Now two are waiting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The atlas goes on top. You read in the topmost book only.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only the top one is read"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The atlas has the answer. You close it and take it away. Below lies the dictionary, open at the right place.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Last opened, first closed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the dictionary goes, and you read on at page 80 as if nothing had happened.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Back at the same line"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A call works like this. Each book is one activation record: the bookmark is the return address, your notes are the local variables.",
+   "patches": [
+    {
+     "id": "n",
+     "set": {
+      "label": "main, goes on at line 80",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "label": "record of the next call",
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One record for each open call"
+     }
+    }
+   ]
+  }
+ ]
+}

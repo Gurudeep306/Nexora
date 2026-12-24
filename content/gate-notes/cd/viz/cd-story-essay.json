@@ -1,0 +1,298 @@
+{
+ "version": 1,
+ "title": "Three ways to give away an essay",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Your essay has one mistake. A friend offers to correct it. What does your own essay look like afterwards?",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "You",
+   "cx": 170,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "fr",
+   "icon": "user",
+   "label": "Friend",
+   "cx": 470,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "e",
+   "icon": "file",
+   "label": "your essay",
+   "cx": 170,
+   "cy": 150,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c",
+   "icon": "copy",
+   "label": "the copy",
+   "hidden": true,
+   "cx": 470,
+   "cy": 150,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "r": 24
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ln",
+   "hidden": true,
+   "from": "fr",
+   "to": "e"
+  },
+  {
+   "type": "arrow",
+   "id": "bk",
+   "hidden": true,
+   "from": "c",
+   "to": "e"
+  },
+  {
+   "type": "box",
+   "id": "st",
+   "label": "your essay: 1 mistake",
+   "size": 15,
+   "x": 120,
+   "y": 220,
+   "w": 400,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 240,
+    "w": 312,
+    "h": 48
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First way: you hand over a photocopy. The friend corrects the copy. Yours still has the mistake.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "fr",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "By value: a copy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second way: you share the document itself. The friend writes into yours, and you see each change at once.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ln",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "label": "corrected, already during the work",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "By reference: the original"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Third way: a copy again. As long as the friend works, your essay stays as it was.",
+   "patches": [
+    {
+     "id": "ln",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "label": "your essay: still 1 mistake",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Value-result: first a copy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the evening the finished copy replaces yours. The end is the same as in the second way, only later.",
+   "patches": [
+    {
+     "id": "bk",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "label": "corrected, at the end",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Value-result: then back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So always ask two things: is there a copy, and does it come back? The answers tell you what happens to the caller's variable.",
+   "patches": [
+    {
+     "id": "bk",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "label": "a copy? does it come back?",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two questions decide"
+     }
+    }
+   ]
+  }
+ ]
+}
