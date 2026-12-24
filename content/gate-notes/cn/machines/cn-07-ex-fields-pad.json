@@ -3,6 +3,6 @@
   "view": "packets/fields",
   "title": "A packet shorter than its frame",
   "data": {
-    "total": 46
+    "total": 30
   }
 }

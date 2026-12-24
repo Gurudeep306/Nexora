@@ -3943,6 +3943,7 @@
         "number": 144,
         "matchesKey": true
       },
+      "shortcut": "Room 580, in blocks of 8: 72. The third piece starts after two of them: $2 \\times 72 = 144$. The 40 bytes of TCP header are data for IP and change nothing.\n\n- **Works when:** you count in blocks of 8 from the start.\n- **Fails when:** you take $580/8 = 72.5$ and compute $2 \\times 72.5 = 145$. Round down **before** you multiply.",
       "pitfalls": [
         "Subtracting the 40-byte TCP header from each fragment — only the first fragment contains it, as ordinary data.",
         "Using 580 (not a multiple of 8)."

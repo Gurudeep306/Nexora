@@ -2440,6 +2440,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "“May be different” asks for everything that can happen on the way. TTL always, checksum with it, offset if a router cuts: option (D).\n\n- **Works when:** the question says **may**.\n- **Fails when:** it says **always**. Then the offset drops out and only TTL and checksum are left, option (B).",
       "pitfalls": [
         "Assuming no fragmentation because \"no error occurred\"; fragmentation is not an error."
       ],
@@ -2562,6 +2563,7 @@
           "reason": "The offset must be in 8-byte units (370), and the length must include the 20-byte header (1444)."
         }
       ],
+      "shortcut": "The third offset is $2 \\times 185 = 370$, so only (A) and (C) are left. $4384 - 2960 = 1424 < 1480$: it is the last piece, so MF is 0: option (A).\n\n- **Works when:** the MTU is 1,500: offsets are multiples of 185.\n- **Fails when:** the header has options. With 40 bytes of header the step is $1456/8 = 182$.",
       "verification": "1480 + 1480 + 1424 = 4384 data bytes. ✓"
     },
     "cse-2014-3-cs-29": {

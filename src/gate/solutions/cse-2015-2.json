@@ -4340,6 +4340,7 @@
           "reason": "8880 is the byte offset; the field stores it divided by 8."
         }
       ],
+      "shortcut": "Add the UDP header: 8,888 bytes. Offsets for MTU 1,500 go 185, 370, 555, 740, 925, 1110. $6 \\times 1480 = 8880 < 8888$, so a 7th piece begins at 1110: option (C).\n\n- **Works when:** the MTU is 1,500 and the header has 20 bytes.\n- **Fails when:** you forget the 8 bytes of UDP. Then 8,880 fills exactly 6 pieces, and you choose (A).",
       "pitfalls": [
         "Leaving the UDP header out of the IP payload.",
         "Writing the offset in bytes instead of 8-byte units."

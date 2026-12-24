@@ -1539,6 +1539,7 @@
           "reason": "Traceroute discovers the actual path empirically; it does not compute a shortest path."
         }
       ],
+      "shortcut": "Remember the trick with TTL: 1, 2, 3, … Each packet dies one router further, and that router reports to A. “Ascending order” in (C) describes exactly this.\n\n- **Works when:** one option says that each router on the way answers A in order.\n- **Fails when:** the option speaks of a list **inside** the packet. That is the Record Route option of IP, not traceroute, option (B).",
       "pitfalls": [
         "Reading “starting with the first router” in A as the TTL technique — A still says routers are *queried about the next router*."
       ],

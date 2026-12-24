@@ -5296,6 +5296,7 @@
           "reason": "Ports belong to the transport-layer header."
         }
       ],
+      "shortcut": "Ports tell programs apart, and programs belong to TCP and UDP. The IP header knows only hosts: option (D).\n\n- **Works when:** the question asks which field is **not** in the IP header.\n- **Fails when:** the option is “protocol”. That one is in the IP header: it names TCP or UDP, not the program.",
       "verification": "The IPv4 header layout (RFC 791) has no port field."
     },
     "it-2004-it-87": {
@@ -5347,6 +5348,7 @@
           "reason": "160 bytes = 8 packets, more than either count."
         }
       ],
+      "shortcut": "Data alone counts here. 2,100 = 1,200 + 900. With 400: 3 + 3 = 6 pieces, $6 \\times 20 = 120$ bytes: option (C).\n\n- **Works when:** “payload excluding overhead” is given, as here.\n- **Fails when:** the sizes are MTUs with the header inside. Then it is 7 pieces and 140 bytes, which is not among the options.",
       "pitfalls": [
         "Each fragment carries its own 20-byte IP header."
       ],
