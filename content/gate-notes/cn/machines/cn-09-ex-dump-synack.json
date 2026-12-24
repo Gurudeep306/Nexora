@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "tcp/dump",
+  "title": "The answer",
+  "data": {
+    "dumps": [
+      {
+        "name": "SYN+ACK",
+        "hex": "01 BB D4 31 00 00 75 30 00 00 27 11 60 12 80 00 3C 01 00 00 02 04 05 B4"
+      }
+    ]
+  }
+}

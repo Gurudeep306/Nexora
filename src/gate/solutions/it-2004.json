@@ -1274,7 +1274,8 @@
           "reason": "True: lost segments are retransmitted."
         }
       ],
-      "verification": "Under heavy congestion TCP throughput can approach zero, so no minimum rate is guaranteed."
+      "verification": "Under heavy congestion TCP throughput can approach zero, so no minimum rate is guaranteed.",
+      "shortcut": "Look for a promise about **speed**. TCP slows down as much as the network wants, so it can guarantee no rate. Order, retransmission and a smaller window are its daily work.\n\n- **Works when:** exactly one statement is false.\n- **Fails when:** the statement speaks of a minimum window in segments: one segment is always allowed."
     },
     "it-2004-it-24": {
       "approach": "Check each statement against what HTTP actually does: it is an application-layer request/response protocol over TCP; page structure is the job of HTML.",
@@ -1528,7 +1529,8 @@
       "pitfalls": [
         "Thinking segments get consecutive numbers as in stop-and-wait or sliding-window frame numbering."
       ],
-      "verification": "ACK numbers are \"next expected byte\", consistent with byte numbering."
+      "verification": "ACK numbers are \"next expected byte\", consistent with byte numbering.",
+      "shortcut": "Think of two segments in a row: SEQ grows by the number of bytes, not by 1. So the numbers belong to bytes.\n\n- **Works when:** the question is about TCP.\n- **Fails when:** it is about a link protocol such as HDLC: there each frame gets the next number."
     },
     "it-2004-it-29": {
       "approach": "JSP provides implicit objects (request, response, session, out, application, config, pageContext, page, exception) that can be used in scriptlets and expressions without declaration.",

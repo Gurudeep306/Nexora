@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "tcp/count",
+  "title": "Every byte has a number",
+  "hint": "The numbers under the bar are byte numbers.",
+  "data": {
+    "first": 1001,
+    "sizes": [
+      400,
+      250,
+      350
+    ]
+  }
+}

@@ -2058,7 +2058,8 @@
       "pitfalls": [
         "Swapping listen and accept — accept only works on a listening socket."
       ],
-      "verification": "Matches the standard man-page order socket/bind/listen/accept/recv."
+      "verification": "Matches the standard man-page order socket/bind/listen/accept/recv.",
+      "shortcut": "accept needs the queue of listen, and listen needs the port of bind. So bind, listen, accept. Only one option has that order.\n\n- **Works when:** the server uses TCP.\n- **Fails when:** it uses UDP: then listen and accept do not exist, only bind and recvfrom."
     },
     "cse-2015-2-cs-21": {
       "approach": "Use two facts: decidable languages are closed under complement, and NP ⊆ EXP ⊆ decidable.",

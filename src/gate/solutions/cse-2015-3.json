@@ -2307,7 +2307,8 @@
       "pitfalls": [
         "Calling TCP message-oriented (that describes UDP datagrams / SCTP)."
       ],
-      "verification": "SACK-permitted is TCP option kind 4 and SACK is kind 5."
+      "verification": "SACK-permitted is TCP option kind 4 and SACK is kind 5.",
+      "shortcut": "Three key words: full duplex is true, SACK exists as an option, and TCP is a **byte** stream, not a message stream. Only I.\n\n- **Works when:** the statements are about TCP.\n- **Fails when:** they are about SCTP or UDP: those do keep message borders."
     },
     "cse-2015-3-cs-23": {
       "approach": "Rewrite set difference as intersection with complement: $X \\setminus Y = X \\cap Y'$ and $Y' \\setminus X' = Y' \\cap X$ — identical. Refute the rest with counterexamples.",

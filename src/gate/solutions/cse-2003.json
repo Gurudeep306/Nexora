@@ -1786,7 +1786,8 @@
           "reason": "Correct: every transport protocol provides end-to-end (process-level) delivery."
         }
       ],
-      "verification": "UDP is a valid transport protocol and has only (D)."
+      "verification": "UDP is a valid transport protocol and has only (D).",
+      "shortcut": "Test each option with UDP: it is a transport protocol and does the least. No recovery, no order, no search for duplicates. Only end to end connectivity is left.\n\n- **Works when:** the question asks what every transport protocol must do.\n- **Fails when:** it asks about TCP: then all four are done."
     },
     "cse-2003-cs-29": {
       "approach": "Irrecoverability comes from a dirty read: if T2 reads T1's uncommitted write and commits before T1 aborts, T2 cannot be rolled back.",

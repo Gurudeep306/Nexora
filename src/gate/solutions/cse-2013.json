@@ -1291,7 +1291,8 @@
       "pitfalls": [
         "DNS zone transfers use TCP, but ordinary DNS lookups use UDP."
       ],
-      "verification": "Well-known ports: FTP 20/21 TCP, SMTP 25 TCP, DNS 53 UDP."
+      "verification": "Well-known ports: FTP 20/21 TCP, SMTP 25 TCP, DNS 53 UDP.",
+      "shortcut": "Begin with the sure ones: files and email need every byte, so TCP in places 2 and 4. Only one option has that.\n\n- **Works when:** two of the applications cannot lose a byte.\n- **Fails when:** a question means stored video over HTTP: that uses TCP as well."
     },
     "cse-2013-cs-13": {
       "approach": "Sign with the sender's private key, encrypt with the receiver's public key; the receiver undoes the outer layer first with its private key, then verifies with the sender's public key.",

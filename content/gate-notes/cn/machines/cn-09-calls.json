@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/calls",
+  "title": "What each call makes the kernel do",
+  "hint": "Then let the server program forget a call."
+}

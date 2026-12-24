@@ -1902,7 +1902,8 @@
           "reason": "`accept` requires the socket to already be passive."
         }
       ],
-      "verification": "POSIX `listen(2)` man page: marks the socket as a passive socket."
+      "verification": "POSIX `listen(2)` man page: marks the socket as a passive socket.",
+      "shortcut": "Passive means waiting to be called. The word for that is listen. connect is the active one, accept takes a client out of the queue.\n\n- **Works when:** the question asks for the change from active to passive.\n- **Fails when:** it asks which call returns a new socket: then accept."
     },
     "cse-2014-2-cs-25": {
       "approach": "TTL is decremented only at the network layer. Bridges/switches inside a LAN and the LAN rings do not touch it; each IP router on the path does. The official key also counts the decrement when the IP layer at R processes the datagram.",
