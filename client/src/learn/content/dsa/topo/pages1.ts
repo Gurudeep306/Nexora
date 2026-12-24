@@ -13,6 +13,27 @@ export const dags: Page = {
       t: 'md',
       md: 'Getting dressed: socks before shoes, shirt before tie, trousers before belt. Some pairs have a rule, some don\'t. **Can you line everything up so no rule is broken?** That line is a topological order.',
     },
+    {
+      t: 'md',
+      md: `## Order is hidden in the rules
+
+Nobody hands you the full order of getting dressed. You only know small facts: *this before that*. Cooking, building a house and installing software are the same.
+
+- Each fact is about **two** things only.
+- Many pairs have no rule at all. Shirt or socks first? It does not matter.
+- We want **one line** that respects every fact at once.
+
+Draw each task as a dot and each "before" as an arrow. The puzzle is now a graph.`,
+    },
+    {
+      t: 'md',
+      md: `## Two things to notice before any algorithm
+
+- **Several answers can be right.** Socks, shirt, shoes and shirt, socks, shoes are both fine. So a program is judged by whether any rule is broken, not by one fixed answer.
+- **Sometimes no answer exists.** If you need experience to get a job, and a job to get experience, you can never begin. A loop of "before" rules has no first task.
+
+Let us first learn to **check** a line somebody proposes. Finding one comes next.`,
+    },
     { t: 'viz', algo: 'topo-order-check', caption: 'Line the tasks up and every arrow must point to the right. One arrow pointing left is enough to reject the order.' },
     {
       t: 'idea',
@@ -67,11 +88,41 @@ export const kahn: Page = {
       t: 'md',
       md: 'Which course can you take on day one? One that needs nothing. Pass it, and some other courses now need one thing fewer. **Keep taking whatever is free.**',
     },
+    {
+      t: 'md',
+      md: `## The first attempt
+
+Look through the whole task list for one whose needs are all met. Do it. Then look through the whole list again, and again.
+
+It gives a right answer, but it is wasteful. With n tasks you scan the list n times, and on every scan you re-check needs you have already checked. For 10⁵ tasks that is about 10¹⁰ checks.`,
+    },
+    { t: 'viz', algo: 'topo-rescan', caption: 'The scan reads the list from the top every time. Watch the counter: most looks find a task that is still blocked.' },
+    {
+      t: 'md',
+      md: `## Let the finished task tell the others
+
+When a task becomes free, *something just happened*: the last thing it was waiting for got finished. So there is no need to search. **The finished task knows exactly who was waiting for it**, because its arrows point to them.
+
+- Each task keeps one number: how many things it still waits for.
+- Finishing a task lowers that number for each task it points to.
+- A number that reaches 0 says "I am free now".`,
+    },
     { t: 'viz', algo: 'topo-kahn', caption: 'The grid counts the arrows still coming into each task. When a count hits 0, the task joins the queue.', ask: [{ at: 'push', nth: 2, q: 'topo-q-kahn-ask' }] },
     {
       t: 'idea',
       md: '**Kahn\'s algorithm**: count every node\'s incoming arrows. Queue the nodes with count 0. Pop one, write it down, and lower the count of everything it points to; any count that reaches 0 joins the queue.',
       points: ['Each node is queued once and each arrow lowers one count once: O(V + E)', 'Written fewer than n nodes? The rest sit on a cycle or behind one', 'No recursion, so no stack overflow on long chains'],
+    },
+    {
+      t: 'steps',
+      title: 'The same idea as steps',
+      items: [
+        { title: 'Count', md: 'Read every arrow u → v once and add 1 to v\'s waiting count.' },
+        { title: 'Collect the free ones', md: 'Every task with count 0 goes into the queue. In a DAG there is always at least one.' },
+        { title: 'Take one and write it down', md: 'Everything it needed is already written, so it is safe here.' },
+        { title: 'Tell the others', md: 'Lower the count of each task it points to. A count that reaches 0 joins the queue.' },
+        { title: 'Compare at the end', md: 'If fewer than n tasks were written, the rest are stuck behind a loop.' },
+      ],
     },
     { t: 'code', title: "Kahn's algorithm", code: codeOf(topoKahn) },
     {
@@ -120,6 +171,22 @@ export const dfsOrder: Page = {
       t: 'md',
       md: 'To get dressed, start with your shoes and ask what must come first: socks. What comes before socks? Nothing. **Finish the deepest things first, then work your way back up.** That is DFS.',
     },
+    {
+      t: 'md',
+      md: `## The same goal, from the other end
+
+Kahn asks "who can go **first**?" and works forward. DFS asks "who can go **last**?" and works backward.
+
+A task that nothing else depends on can safely be put at the very end. Put it there and forget it. Now some other task has nothing left after it, so it takes the second-last place. **The line fills up from right to left.**`,
+    },
+    {
+      t: 'md',
+      md: `## Why "finish time" is the right moment
+
+DFS leaves a node only when it has explored everything that node leads to. At that moment, every task that must come *after* it is already placed.
+
+So "DFS leaves u" means exactly "u can now be put in front of everything placed so far". We need no counts and no queue: the order in which calls return *is* the answer, read backwards.`,
+    },
     { t: 'viz', algo: 'topo-dfs', caption: 'A node joins the finish list only when everything it points to is already there.', ask: [{ at: 'finish', nth: 3, q: 'topo-q-dfs-ask' }] },
     {
       t: 'idea',
@@ -137,6 +204,15 @@ export const dfsOrder: Page = {
 | Smallest order | swap queue for min-heap | not easily |
 | Rounds / layers | natural | needs extra work |
 | Recursion | none | deep on long chains |`,
+    },
+    {
+      t: 'md',
+      md: `## Which one to reach for
+
+- Asked "can all of this be done?" or "how many rounds?": **Kahn**. The counts answer it directly.
+- Already writing a DFS for something else, such as finding a loop or a DP with memory: take the **finish order**, it costs one extra line.
+
+A build tool works this way: to build a file, it first builds what the file needs, and then the file itself.`,
     },
     {
       t: 'callout',

@@ -14,6 +14,18 @@ export const mstProperties: Page = {
       md: 'The MST is more than a cheap network. It answers questions about **every pair** of towns, and about what changes when a road is added or removed.',
     },
     {
+      t: 'md',
+      md: `## Why ask more of the tree?
+
+You built the cheapest network. The next morning the questions begin:
+
+- What is the largest single road I must cross between A and B?
+- Someone offers a new road for 40. Is it worth taking?
+- If the plan is rejected, what is the next cheapest one?
+
+Building the whole network again for each question would be slow. But the tree already holds the answers, because each road in it was chosen for a reason: **it was the cheapest way to join two sides.**`,
+    },
+    {
       t: 'idea',
       md: '**Cycle rule**: the most expensive edge of any cycle (if it is the only one that expensive) is in no MST. So adding a road u–v to the tree closes one loop, and its dearest edge must go.',
       points: ['Tree path u…v: the smallest possible largest edge from u to v', 'Adding road u–v: swap it with the largest edge on the path if cheaper', 'All costs different: exactly one MST'],
@@ -68,6 +80,17 @@ export const connectivity: Page = {
     {
       t: 'md',
       md: 'Union-find only joins. Many problems look like they need more: roads closing, rules like "these two differ", weights between items. A small change of view brings each one back to plain joins.',
+    },
+    {
+      t: 'md',
+      md: `## Work with what the tool can do
+
+Union-find can do one thing very fast: join. It cannot un-join, because it forgets which road joined whom. Rather than giving up the tool, **change the story so that only joining is left**:
+
+- Roads close one by one? Watch the film backwards, and they *open* one by one.
+- Each question allows only roads below its own limit? Ask the small limits first, and roads only get added.
+
+This works when all the questions are known in advance.`,
     },
     {
       t: 'idea',

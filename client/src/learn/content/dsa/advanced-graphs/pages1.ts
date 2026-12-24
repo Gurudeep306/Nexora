@@ -13,6 +13,32 @@ export const scc: Page = {
       t: 'md',
       md: 'One-way streets: from A you can drive to B, but can you get back? Nodes that can all reach each other form a **strongly connected component** (SCC). Every directed graph splits into these groups, and finding them takes one or two DFS passes.',
     },
+    {
+      t: 'md',
+      md: `## With arrows, "connected" splits in two
+
+On two-way roads, if I can reach you, you can reach me. With one-way streets that is no longer true. You can go downhill to the market and find no street back.
+
+So we need a stronger word. Two places belong together only when **each can reach the other**. On the web, that is a set of pages where you can click from any page to any other and return.`,
+    },
+    {
+      t: 'md',
+      md: `## The simple test, and its cost
+
+From each node, run a search and note whom it reaches. u and v are in one group when each appears in the other's list. That is n searches: about 10¹⁰ steps for 10⁵ nodes. Too slow, but it shows what we want.
+
+What spoils a single search? It **leaks**. Starting inside one group, it also flows along arrows into other groups. If we could start in a group that nothing leaks out of, one search would give exactly that group.`,
+    },
+    {
+      t: 'md',
+      md: `## Choosing where to start
+
+Squeeze each group into one dot. The dots form a graph with no loops, so some dot has **no arrow entering it**.
+
+Now walk the arrows backwards from a node in that dot. Nothing enters it, so walking backwards cannot leave it. The search stays inside and finds just that group.
+
+How do we find a node in that dot? In a DFS, the node that **finishes last** always lies there. That gives a plan of two passes.`,
+    },
     { t: 'viz', algo: 'ag-kosaraju', caption: 'Pass 1 writes the finish order. Pass 2 walks arrows backwards, starting from the last to finish. Each backward walk is exactly one group.', ask: [{ at: 'flip', nth: 1, q: 'ag-q-kos-ask' }] },
     {
       t: 'idea',
@@ -63,6 +89,14 @@ export const sccUses: Page = {
       t: 'md',
       md: 'Some cities are joined by one-way flights. How many new flights make every city reachable from every other? Shrink each group of mutually reachable cities to one dot first; the answer is then a simple count.',
     },
+    {
+      t: 'md',
+      md: `## Zoom out until the loops vanish
+
+Inside one group you can go anywhere, so for questions about reaching, its members are all alike. Treat the group as **one** place.
+
+Look at the map from far above: each group is a dot, and only the arrows between groups remain. There can be no loop among these dots, because a loop would have made them one group. **A messy graph has become a tidy one**, and everything you know about DAGs works again.`,
+    },
     { t: 'viz', algo: 'ag-condense', caption: 'Arrows inside a group fade away. Only arrows between groups are counted, in and out, for each group.', ask: [{ at: 'count', nth: 3, q: 'ag-q-cond-ask' }] },
     {
       t: 'idea',
@@ -74,6 +108,10 @@ export const sccUses: Page = {
       md: `## 2-SAT
 
 Each clause "a or b" becomes two arrows: not a → b, and not b → a. If x and not x land in the same group, each forces the other and no answer exists. Otherwise one always does: set x true when x's group comes later in arrow order.`,
+    },
+    {
+      t: 'md',
+      md: `Think of planning a dinner. "Asha or Ravi must come" says two things: if Asha is not coming, Ravi must; if Ravi is not coming, Asha must. **Every rule with two choices is a pair of "if this, then that" arrows.** Follow the arrows, and a plan is impossible only when *x comes* forces *x stays home* and the other way round too.`,
     },
     { t: 'viz', algo: 'ag-two-sat', caption: 'Every clause adds two arrows. After the groups are found, each letter is checked once.', ask: [{ at: 'scc', nth: 1, q: 'ag-q-sat-ask' }] },
     { t: 'code', title: '2-SAT on top of SCCs', code: codeOf(agTwoSat) },
@@ -114,6 +152,26 @@ export const bridgesPage: Page = {
       t: 'md',
       md: 'A storm closes one road. Can you still drive between any two towns? Roads whose loss splits the map are **bridges**; towns whose loss splits it are **articulation points** (cut points). One DFS finds both.',
     },
+    {
+      t: 'md',
+      md: `## Test it by hand
+
+Close one road, search from any town, and see whether everyone is still reached. Reopen it and try the next road. It is correct and easy, and with m roads it needs m searches.
+
+It also shows what we are really asking about each road: **is there another way round?** If the two ends of a road are still joined without it, the road lies on a loop and is safe to lose. If not, it is a bridge.`,
+    },
+    { t: 'viz', algo: 'ag-close-each', caption: 'Each road is closed in turn. The roads that sit on a loop always leave a way round.' },
+    {
+      t: 'md',
+      md: `## Let one walk answer for every road
+
+Walk the map once with DFS and stamp each town with its arrival number. Standing in a town deep in the walk, ask: *without using the road I came by, how early a town can this part reach?*
+
+- It can reach a town stamped **before or at** the road's upper end: there is a way round.
+- It cannot: that road is the only link.
+
+This "earliest reachable stamp" is called **low**. One number per town replaces m searches.`,
+    },
     { t: 'viz', algo: 'ag-bridges', caption: 'Each town shows tin/low. Dashed roads are not walked yet; a back edge is a detour. A tree road u–v with low[v] > tin[u] is a bridge.', ask: [{ at: 'child', nth: 1, q: 'ag-q-br-ask' }] },
     {
       t: 'idea',
@@ -129,6 +187,14 @@ The test becomes low[v] ≥ tin[u]: v's subtree can climb back at best to u itse
     },
     { t: 'viz', algo: 'ag-articulation', caption: 'The same DFS. A warm mark means a town whose removal strands a part of the map.', ask: [{ at: 'child', nth: 6, q: 'ag-q-ap-ask' }] },
     { t: 'code', title: 'Find every cut point', code: codeOf(agArticulation) },
+    {
+      t: 'md',
+      md: `## Who needs this
+
+- Telecom engineers look for the one cable whose cut splits the network, and then lay a second one.
+- City planners look for the flyover that must not close.
+- In a social network, a cut point is the single person who links two circles.`,
+    },
     {
       t: 'callout',
       kind: 'interview',
@@ -165,6 +231,14 @@ export const euler: Page = {
       t: 'md',
       md: 'Can a postman walk every street exactly once? Euler asked this about the seven bridges of Königsberg in 1736. The answer depends only on **degrees**, the number of roads at each town.',
     },
+    {
+      t: 'md',
+      md: `## Try it with a pencil
+
+Draw a square with both diagonals without lifting the pencil or repeating a line. You will fail, however long you try. Now draw a square with one diagonal: it works, if you start at the right corner.
+
+Euler's insight was to stop trying routes and look at the **corners**. Each time the pencil passes through a corner it uses two lines: one to come in, one to go out. So lines at a corner must pair up. A corner with an odd number has one line left over, and that can only be a start or an end.`,
+    },
     { t: 'viz', algo: 'ag-euler-degrees', caption: 'Each town shows its degree. Even towns are quiet; odd towns are marked, because the walk must start or end there.', ask: [{ at: 'degree', nth: 5, q: 'ag-q-deg-ask' }] },
     {
       t: 'idea',
@@ -176,6 +250,12 @@ export const euler: Page = {
       md: `## Building the walk
 
 Walk along unused roads until you are stuck. The town where you are stuck is the end of the remaining walk, so write it down and step back. Back at a town with unused roads, walk again: that detour slots in right there.`,
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Not the travelling salesman',
+      md: `Euler paths use every **road** once: garbage trucks, snow ploughs, a printer head drawing lines. Visiting every **town** once sounds similar but is one of the hardest known problems. Read which one is being asked.`,
     },
     { t: 'viz', algo: 'ag-hierholzer', caption: 'The stack is the walk so far. A town with no unused arrow is popped onto the path. The path is written backwards.', ask: [{ at: 'stuck', nth: 1, q: 'ag-q-hier-ask' }] },
     { t: 'code', title: 'Hierholzer\'s algorithm', code: codeOf(agHierholzer) },

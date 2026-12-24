@@ -14,6 +14,23 @@ export const cycles: Page = {
       t: 'md',
       md: `Course A needs B, B needs C, and C needs A. Nobody can ever start. Spotting such a loop before it bites is one of the most asked graph questions.`,
     },
+    {
+      t: 'md',
+      md: `## What a loop means in real life
+
+- In **dependencies**, a loop is a disaster. A waits for B, B waits for A, and nothing ever starts. Programs that lock each other out this way are *deadlocked*.
+- In **roads and cables**, a loop is a gift. If one road closes, there is another way round.
+
+Either way you need to know: is there a way to leave a node and come back **without using the same road twice**?`,
+    },
+    {
+      t: 'md',
+      md: `## How a walker notices a loop
+
+You explore a cave, chalking each room as you enter. You walk into a new-looking tunnel and find a room **with chalk on it**. You did not come from there just now. So there are two different ways to reach that room, and two ways make a loop.
+
+One false alarm to avoid: the room you *just left* also has chalk. Going straight back through the same door is not a loop. So remember which room you came from, and ignore it.`,
+    },
     { t: 'viz', algo: 'gb-cycle-undirected', caption: 'DFS remembers its parent. A visited neighbour that is not the parent means a second route: a cycle.', ask: [{ at: 'visit', nth: 5, q: 'gb-q-cyc-und-ask' }] },
     {
       t: 'idea',
@@ -71,6 +88,26 @@ export const bipartite: Page = {
       t: 'md',
       md: `A class must split into two teams, and some pairs refuse to be on the same team. Is there a split that keeps every such pair apart?`,
     },
+    {
+      t: 'md',
+      md: `## The slow way
+
+With 30 children and two teams there are 2³⁰ splits, about a billion. Trying them all is hopeless.
+
+But the first choice settles nearly everything. Put Asha in Red. Everyone who refuses to be with Asha **must** go to Blue. Everyone who refuses to be with *them* must go to Red. **After one free choice, nothing is a choice any more.** You only follow the consequences and see whether they clash.`,
+    },
+    {
+      t: 'md',
+      md: `## Following the consequences
+
+"Consequences spread to neighbours" is a search. BFS or DFS both work:
+
+- Colour the first node red.
+- Each time you cross an edge, switch colour.
+- If you meet a node that already has a colour, check it. Different from yours is fine. The same as yours is a **clash**.
+
+A clash is final. Every colour was forced, so no other split could have worked.`,
+    },
     { t: 'viz', algo: 'gb-bipartite', caption: 'Every neighbour gets the other colour. A clash is one edge with the same colour on both ends.', ask: [{ at: 'pop', nth: 3, q: 'gb-q-bip-ask' }] },
     {
       t: 'idea',
@@ -82,6 +119,14 @@ export const bipartite: Page = {
       algo: 'gb-bipartite',
       initial: { edges: 'A-B B-C C-D D-E E-A' },
       caption: 'A cycle of five: going round, the colours alternate and come back wrong. Odd cycles always clash.',
+    },
+    {
+      t: 'md',
+      md: `## Where two sides appear
+
+- **Matching:** drivers and riders, students and projects. Every edge joins one kind to the other.
+- **Scheduling:** exams that share a student need different slots. With two slots, this is the whole question.
+- **Chessboards:** a step sideways always changes the square's colour, so every grid is bipartite. Many tiling puzzles fall to this one fact.`,
     },
     { t: 'code', title: 'Two-colouring with BFS', code: codeOf(gbBipartite) },
     { t: 'check', title: 'Check yourself', ids: ['gb-q-odd-cycle', 'gb-q-bip-which', 'gb-q-bip-sides', 'gb-q-bip-components', 'gb-q-bip-fill'] },
@@ -114,6 +159,24 @@ export const gridsAsGraphs: Page = {
       t: 'md',
       md: `A satellite photo as 1s (land) and 0s (water). How many islands? You never build a graph: **each cell is a node, and its neighbours are the cells beside it.**`,
     },
+    {
+      t: 'md',
+      md: `## Where is the graph?
+
+Nobody gave you nodes or edges, only a table of characters. Look at one cell. Which cells can you step to from it? The ones above, below, left and right.
+
+That *is* a neighbour list. It is so regular that there is no point storing it: from (r, c) the neighbours are (r−1, c), (r+1, c), (r, c−1) and (r, c+1). **When neighbours can be worked out, the graph is already there.**`,
+    },
+    {
+      t: 'md',
+      md: `## Counting islands is an old friend
+
+An island is land joined to land. As you saw two lessons ago, that is a **connected component**. So count it the same way:
+
+- Read the grid like a page, left to right and top to bottom.
+- When you meet land that nobody has claimed, you have found a new island. Add one.
+- Claim all of it now, by searching from that cell, so that it is not counted again.`,
+    },
     { t: 'viz', algo: 'gb-islands', caption: 'Each unclaimed land cell starts a flood fill that paints its whole island.', ask: [{ at: 'start', nth: 2, q: 'gb-q-isl-ask' }] },
     {
       t: 'idea',
@@ -136,6 +199,16 @@ In a maze each move costs one step, so BFS gives the fewest moves and writes the
 "Which O cells are surrounded?" is slow cell by cell. Instead, flood from the **border**: everything reached is safe, the rest is enclosed.`,
     },
     { t: 'viz', algo: 'gb-border-fill', caption: 'Floods start only on the edge of the board. Whatever stays dark is captured.', ask: [{ at: 'safe', nth: 4, q: 'gb-q-border-ask' }] },
+    {
+      t: 'md',
+      md: `## Real grids
+
+- The **paint bucket** in a drawing app: start at the clicked pixel and spread to neighbours of the same colour.
+- **Minesweeper**: opening an empty square opens the whole empty region around it.
+- A **robot vacuum** or a game character finding its way around furniture: BFS on floor tiles.
+
+Before coding, settle three things: which cells may I enter, which moves are allowed, and what does "already visited" look like in this grid?`,
+    },
     { t: 'check', title: 'Check yourself', ids: ['gb-q-grid-edges', 'gb-q-grid-recursion', 'gb-q-dirs', 'gb-q-diagonal'] },
     {
       t: 'deeper',
@@ -171,6 +244,22 @@ export const multiSourceBfs: Page = {
       t: 'md',
       md: `A city has three hospitals. For every house, how far is the **nearest** one? Running BFS from each hospital works, but repeats the whole map three times.`,
     },
+    {
+      t: 'md',
+      md: `## The obvious way
+
+For each house, search outward until a hospital appears. Or for each hospital, search the whole town. With 1,000 hospitals, that is 1,000 trips over the same streets. Most of that work measures distances to hospitals which are not even the nearest.`,
+    },
+    {
+      t: 'md',
+      md: `## Turn the question round
+
+Do not ask each house to look for a hospital. Let **every hospital send out an ambulance at the same moment**, all driving one street per minute.
+
+Which one reaches a house first? The nearest. When a second one arrives later, it is late, so ignore it.
+
+That is ordinary BFS with one change: at minute 0 the queue holds all the hospitals instead of one start.`,
+    },
     { t: 'viz', algo: 'gb-multi-source', caption: 'Both sources start in the queue at 0. The waves grow together, and each cell is claimed by the nearer one.', ask: [{ at: 'push', nth: 3, q: 'gb-q-ms-ask' }] },
     {
       t: 'idea',
@@ -186,6 +275,19 @@ When the answer is "how many minutes", process the queue **one level at a time**
     },
     { t: 'viz', algo: 'gb-rotting', caption: 'Each minute is one BFS level: every orange that rotted last minute spreads at once.', ask: [{ at: 'minute', nth: 2, q: 'gb-q-rot-ask' }] },
     { t: 'code', title: 'Rotting oranges, level by level', code: codeOf(gbRotting) },
+    {
+      t: 'md',
+      md: `## Recognise it
+
+Look for something that **spreads from several places at once**, or for the words "nearest of":
+
+- fire starting in three rooms of a building
+- distance from every shop to the closest warehouse
+- an infection that begins with several patients
+- walls closing in on a player from every side
+
+All starts go in first. Nothing else in BFS changes.`,
+    },
     { t: 'check', title: 'Check yourself', ids: ['gb-q-ms-why', 'gb-q-super-source', 'gb-q-rot-minus1', 'gb-q-level-size', 'gb-q-ms-1d'] },
     {
       t: 'deeper',

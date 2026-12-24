@@ -14,6 +14,25 @@ export const disjointSets: Page = {
       md: 'Friendships arrive one by one, and after each one someone asks: are Asha and Ravi connected yet? A BFS per question is far too slow. **Union-find** answers in almost O(1), however many questions come.',
     },
     {
+      t: 'md',
+      md: `## First try: a label on every person
+
+Give each person a group number. "Same group?" is then one comparison, which is perfect.
+
+But when two groups merge, everyone in one of them needs a new number. If 50,000 people join another 50,000, one friendship costs 50,000 changes. Do that again and again, and the program crawls.`,
+    },
+    { t: 'viz', algo: 'dsu-labels', caption: 'Asking is instant, but look at how many labels one merge has to rewrite.' },
+    {
+      t: 'md',
+      md: `## Second try: ask your leader
+
+Think of two companies merging. Nobody visits every worker with a new badge. **One boss starts reporting to the other boss**, and that is all.
+
+- Everyone knows only the person directly above them.
+- "Which company are you in?" is answered by going up until you reach someone with nobody above.
+- To merge, change a single line: the top boss of one side reports to the top boss of the other.`,
+    },
+    {
       t: 'idea',
       md: 'Store every group as a **tree**. Each person points to a parent; the root is the group\'s name. Two people are in one group exactly when they have the same root.',
       points: ['find(x): follow parents up to the root', 'union(a, b): hang one root under the other', 'Only roots matter; the shape of a tree is free'],
@@ -27,6 +46,16 @@ Union-find can join groups, never split them. That is exactly what "edges arrive
     },
     { t: 'viz', algo: 'dsu-redundant', caption: 'Solid edges joined two groups; faded ones are not added yet. The first edge whose ends share a root is the extra one.', ask: [{ at: 'join', nth: 4, q: 'mst-q-red-ask' }] },
     { t: 'code', title: 'Find the edge that closes a loop', code: codeOf(dsuRedundant) },
+    {
+      t: 'md',
+      md: `## Where groups keep merging
+
+- Friend suggestions, as new friendships arrive all day.
+- Photo tools joining touching pixels into objects.
+- Networks: is the new cable useful, or were these two offices linked already?
+
+If links are only ever **added**, think of union-find. If you also need the actual route between two people, you still need BFS: union-find knows *whether*, never *how*.`,
+    },
     {
       t: 'callout',
       kind: 'interview',
@@ -60,6 +89,23 @@ export const fastDsu: Page = {
     {
       t: 'md',
       md: 'A chain of n nodes makes each find cost n. Two small changes fix it, and each is one line of code.',
+    },
+    {
+      t: 'md',
+      md: `## Where the time goes
+
+A find walks up from a person to the top. So its cost is simply **how deep that person sits**. Union itself is one change. To make everything fast, there is only one thing to fight: tall trees.
+
+They grow tall when a big group is hung under a small one, again and again. The big group's members all sink one level deeper each time.`,
+    },
+    {
+      t: 'md',
+      md: `## Two very human fixes
+
+- **Remember the answer.** You climbed ten managers to learn who the top boss is. Next time, go to the boss directly. Tell everyone you met on the way to do the same.
+- **Let the smaller side move.** When a shop of 5 joins a company of 5,000, the 5 get a new boss above them, not the 5,000.
+
+The first fix repairs tall trees when somebody walks them. The second stops them from growing at all.`,
     },
     {
       t: 'idea',
@@ -108,6 +154,23 @@ export const kruskal: Page = {
     {
       t: 'md',
       md: 'Lay fibre between n offices so every office is connected, for the least money. The answer is a tree, since a loop always has a road you could drop. It is called a **minimum spanning tree** (MST).',
+    },
+    {
+      t: 'md',
+      md: `## Why the answer has no loops
+
+Start with every possible road built, and try to save money. If some roads form a loop, you can remove any one of them and still go round the other way. So remove the **dearest** road of that loop. Nobody is cut off, and you pay less.
+
+Keep doing this. When no loop is left, removing any road would cut someone off. What remains joins n towns with exactly n − 1 roads: a tree.`,
+    },
+    { t: 'viz', algo: 'mst-drop-loops', caption: 'Begin with every road and drop the dearest road that is not needed. Everyone stays connected to the end.' },
+    {
+      t: 'md',
+      md: `## The same thing from the other side
+
+Checking for loops after each removal is slow. Turn it around: begin with **no** roads and add the cheap ones.
+
+Is the cheapest road of all worth building? Yes: if a plan leaves it out, add it, and drop another road from the loop it makes. The plan never gets worse. So go up the price list and skip only the roads that would join two towns **already joined**. That question is exactly what union-find answers.`,
     },
     {
       t: 'idea',
@@ -162,6 +225,26 @@ export const prim: Page = {
     {
       t: 'md',
       md: 'Kruskal grows many small trees that merge. **Prim** grows a single tree from a start town, like Dijkstra, always reaching out along the cheapest road that leaves it.',
+    },
+    {
+      t: 'md',
+      md: `## A network that spreads from one office
+
+Kruskal looks at the whole country at once. A real company usually grows from its first office. At any moment some offices are connected and the others are not.
+
+Every plan must sooner or later cross from the connected side to the other side, somewhere. **So cross at the cheapest place.** The new office brings its own roads as fresh options, and you ask the same question again.`,
+    },
+    {
+      t: 'md',
+      md: `## It looks like Dijkstra, but it asks something else
+
+| | Dijkstra | Prim |
+|---|---|---|
+| Question | how far is each town **from the start**? | how cheaply can each town **join the network**? |
+| Number kept | the total length from the start | only the last road's cost |
+| Result | shortest routes | the cheapest network |
+
+One word differs in the code, and the two answers can be very different trees.`,
     },
     {
       t: 'idea',

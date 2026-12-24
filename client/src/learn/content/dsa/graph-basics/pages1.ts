@@ -13,6 +13,39 @@ export const whatIsAGraph: Page = {
       t: 'md',
       md: `Draw your city's metro map: stations are dots, tracks are lines. Draw your friends: people are dots, friendships are lines. Draw prerequisites: courses are dots, "take this first" is an arrow. **All three are the same thing: a graph.**`,
     },
+    {
+      t: 'md',
+      md: `## What an array cannot tell you
+
+An array knows who comes **next**. A tree knows who is **above** and **below**. Real life is messier:
+
+- Your friend knows your cousin, who knows your teacher, who knows your friend.
+- From Hyderabad you can go to Pune, Delhi or Chennai, and from each of those to many more.
+
+There is no first, no last and no boss. What matters is only **which pairs are linked**. A graph is the structure that stores exactly that and nothing extra.`,
+    },
+    {
+      t: 'md',
+      md: `## Turning a story into a graph
+
+Ask two questions, in this order.
+
+| Story | What are the dots? | What joins two dots? |
+|---|---|---|
+| Instagram | accounts | "follows", one way |
+| Google Maps | junctions | roads, with a length |
+| Web pages | pages | links, one way |
+| WhatsApp contacts | people | both saved each other |
+| A maze | open squares | squares side by side |
+
+Once the story is dots and lines, the story no longer matters. **The same code finds a route in a city, a maze and a friend circle.**`,
+    },
+    {
+      t: 'md',
+      md: `## The first thing to measure
+
+Before searching a graph, we want a feel for it. Who is well connected? Who is alone? The simplest answer is to count the lines at each dot. That count is the **degree**: a person's number of friends, or a station's number of tracks.`,
+    },
     { t: 'viz', algo: 'gb-degree', caption: 'Watch each edge add 1 to both of its ends. The total always lands on twice the number of edges.', ask: [{ at: 'edge', nth: 3, q: 'gb-q-deg-ask' }] },
     {
       t: 'idea',
@@ -26,6 +59,16 @@ export const whatIsAGraph: Page = {
 With arrows, a node has two counts: arrows **in** and arrows **out**. A node with nothing coming in is a **source**; nothing going out, a **sink**. "Who does everyone trust?" is just "in-degree n − 1, out-degree 0".`,
     },
     { t: 'viz', algo: 'gb-in-out', caption: 'Each arrow adds one to the out-count of its tail and one to the in-count of its head.', ask: [{ at: 'arrow', nth: 5, q: 'gb-q-judge-ask' }] },
+    {
+      t: 'md',
+      md: `## Three switches describe any graph
+
+- **Direction.** Friendship goes both ways. "Follows" goes one way: you follow a star, the star does not follow you.
+- **Weight.** "Is there a road?" needs no number. "How long is it?" puts a number on each line.
+- **Loops.** A family tree never returns to where it began. A city map does, all the time.
+
+Read every graph problem with these three in hand. They decide which algorithm is allowed, and the rest of this level is built on them.`,
+    },
     { t: 'code', title: 'Counting degrees from a list of edges', code: codeOf(gbDegree) },
     {
       t: 'callout',
@@ -76,6 +119,22 @@ export const storingGraphs: Page = {
       t: 'md',
       md: `A problem gives you lines like \`1 2\`, \`2 5\`, \`1 3\`. Before any search can run, the program must answer one question fast: **"from this node, where can I go?"**`,
     },
+    {
+      t: 'md',
+      md: `## The computer cannot see your drawing
+
+You look at a map and see the neighbours at once. A program sees only a list of pairs, in the order they were typed.
+
+Suppose it wants the neighbours of 2. With the plain list it must read **every pair** and keep those containing 2. One lookup costs E looks. A search asks this for every node, so the cost is about V × E. With 10⁵ nodes and 10⁵ edges that is 10¹⁰ looks, far too slow.`,
+    },
+    {
+      t: 'md',
+      md: `## Do what your phone does
+
+Your phone does not search every friendship in the world to show your contacts. **Each person keeps their own contact list.**
+
+Do the same for nodes. Give each one a list, and read the edges once, writing each friend into the right list. After that, "who are the neighbours of 2?" means opening one list. We pay once while reading the input, and every later question is direct.`,
+    },
     { t: 'viz', algo: 'gb-adj-list', caption: 'One list per node. An undirected edge is written into both lists.', ask: [{ at: 'edge', nth: 2, q: 'gb-q-list-ask' }] },
     {
       t: 'idea',
@@ -83,6 +142,16 @@ export const storingGraphs: Page = {
       points: ['Undirected edge: add it to both lists', 'Directed edge: only to the tail\'s list', 'Use a matrix only when V is small (a few thousand at most)'],
     },
     { t: 'code', title: 'Building adjacency lists', code: codeOf(gbAdjList) },
+    {
+      t: 'md',
+      md: `## What the code is doing
+
+- Make V empty contact lists.
+- For an edge \`u v\`, write v in u's list. If the road is two-way, write u in v's list as well.
+- That is all. The order inside a list is just the order in which the edges came.
+
+A list of lists looks plain, but it is the starting line of almost every graph program you will write.`,
+    },
     {
       t: 'md',
       md: `## The other way: a table
@@ -97,6 +166,14 @@ An **adjacency matrix** is a V × V table with a 1 where an edge exists. "Is u j
 | Memory | O(V + E) | O(V²) |
 | Neighbours of u | O(deg u) | O(V) |
 | Is u–v an edge? | O(deg u) | O(1) |`,
+    },
+    {
+      t: 'md',
+      md: `## Choosing in real life
+
+A social network has a billion people with a few hundred friends each. A table would need a billion × a billion cells, nearly all 0. **Lists win when each node has few links**, which is most real networks.
+
+A table wins when there are few nodes and you keep asking about pairs: flight fares between 200 airports, or who has played whom in a league.`,
     },
     {
       t: 'callout',
@@ -136,11 +213,47 @@ export const bfs: Page = {
       t: 'md',
       md: `Drop a stone in still water. The ripple reaches everything 1 metre away, then 2, then 3. Nothing at 3 metres gets wet before everything at 2. **BFS explores a graph the same way.**`,
     },
+    {
+      t: 'md',
+      md: `## The question BFS answers
+
+You want to meet someone you don't know. You ask your friends. If none of them knows the person, they ask *their* friends, and so on. **How few introductions do you need?**
+
+The same question appears as fewest metro stops, fewest moves in a puzzle, or fewest hops for a message between two computers. In all of them each step costs the same, and we want the fewest steps.`,
+    },
+    {
+      t: 'md',
+      md: `## The first idea, and why it fails
+
+Try every route and keep the shortest. In a graph with loops the number of routes explodes: 20 junctions with two choices each already give about a million.
+
+But notice how people really spread a message. On day 1 it reaches your friends. On day 2, *their* friends. **Nobody needs to hear it twice**, because the first time they heard it was already the earliest possible.`,
+    },
+    { t: 'viz', algo: 'gb-rumour', caption: 'News starts with Asha. Watch the days: everyone told today was told by someone who heard it yesterday, and repeated news is ignored.' },
+    {
+      t: 'md',
+      md: `## Two rules turn this into an algorithm
+
+- **Finish today before tomorrow.** People who heard first must also speak first. A line where the first to arrive is the first to be served is a **queue**.
+- **Never tell anyone twice.** Mark a node the moment it is found. Without the mark, two friends would keep telling each other for ever.
+
+That is all of BFS. Now watch the same thing on a plain graph.`,
+    },
     { t: 'viz', algo: 'gb-bfs', caption: 'Badges show each node\'s distance from A. The queue keeps the waves in order.', ask: [{ at: 'pop', nth: 4, q: 'gb-q-bfs-ask' }] },
     {
       t: 'idea',
       md: 'BFS takes nodes from a **queue** in the order they were found, so it reaches every node by the **fewest edges** possible.',
       points: ['Set the distance and mark the node when you push it', 'Each node is pushed once; each list is scanned once: O(V + E)', 'Only for unweighted graphs (or all weights equal)'],
+    },
+    {
+      t: 'steps',
+      title: 'The same idea as steps',
+      items: [
+        { title: 'Start', md: 'Give the start distance 0, mark it, and put it in the queue.' },
+        { title: 'Take the front', md: 'Remove the node that has waited longest. Nothing still in the queue is closer than it.' },
+        { title: 'Look at its neighbours', md: 'Each unmarked one gets distance + 1, a mark, and a place at the back.' },
+        { title: 'Repeat', md: 'When the queue is empty, everything reachable has its fewest-edge distance. Nodes with no distance cannot be reached.' },
+      ],
     },
     { t: 'code', title: 'BFS distances from one start', code: codeOf(gbBfs) },
     {
@@ -150,6 +263,16 @@ export const bfs: Page = {
 Let every node remember **who found it** (its parent). Walking parents back from the target, then reversing, gives a shortest path.`,
     },
     { t: 'viz', algo: 'gb-bfs-path', caption: 'Badges say who discovered each node. The walk back from G traces the route.', ask: [{ at: 'walk', nth: 1, q: 'gb-q-path-ask' }] },
+    {
+      t: 'md',
+      md: `## Where you will meet BFS
+
+- "People you may know": accounts two steps away from you.
+- Fewest moves to solve a small sliding puzzle: positions are nodes, moves are edges.
+- A web crawler visiting pages close to the home page first.
+
+**Do not use it** when steps cost different amounts. Three short roads can beat one long highway, and BFS counts only roads. That problem has its own chapter.`,
+    },
     {
       t: 'callout',
       kind: 'pitfall',
@@ -196,11 +319,48 @@ export const dfs: Page = {
       t: 'md',
       md: `Lost in a maze with a ball of thread: walk until you hit a dead end, follow the thread back to the last junction with an untried path, take it. **That is depth-first search.**`,
     },
+    {
+      t: 'md',
+      md: `## Two ways to explore a new building
+
+BFS is like sending a helper through every door at once. Alone, you cannot do that. You pick one corridor and walk to its end. Only then do you come back and try the next door.
+
+One walker needs to remember just two things: **the way back**, and **which rooms are done**. That is the whole of depth-first search.`,
+    },
+    {
+      t: 'md',
+      md: `## Why go deep at all?
+
+Some questions are not about "nearest". They are about **following a chain to its end**:
+
+- Does this chain of prerequisites come back to where it began?
+- What sits inside this folder, and inside its folders?
+- If I fill this Sudoku cell, does everything after it work out?
+
+For these you must finish one line of thought before starting another. Spreading out in rings would mix a hundred half-finished chains.`,
+    },
+    {
+      t: 'md',
+      md: `## The way back is free
+
+When you enter a room from another room, the last one you left is the first one you return to. Last in, first out: that is a **stack**.
+
+A function call already works this way. When \`dfs(A)\` calls \`dfs(B)\`, A waits, frozen, until B is done. So recursion keeps the thread for you. **Entering a node is a call, and backing up is a return.**`,
+    },
     { t: 'viz', algo: 'gb-dfs', caption: 'The call stack is the thread. Badges show when each node was entered and left.', ask: [{ at: 'leave', nth: 1, q: 'gb-q-dfs-ask' }] },
     {
       t: 'idea',
       md: 'DFS goes **as deep as possible** before backing up. The call stack (or your own stack) remembers the way back.',
       points: ['Visit u, then for each unvisited neighbour, DFS into it', 'O(V + E), like BFS, but no shortest distances', 'Its stack holds the current path, which is what cycle checks need'],
+    },
+    {
+      t: 'steps',
+      title: 'What each call does',
+      items: [
+        { title: 'Enter', md: 'Mark the node, so that a loop cannot bring you in again. Note the time you came in.' },
+        { title: 'Try each neighbour', md: 'If it is unmarked, go in now, before looking at the others.' },
+        { title: 'Leave', md: 'No neighbour is left. Note the time and return to whoever called.' },
+      ],
     },
     { t: 'code', title: 'Recursive DFS with entry and exit times', code: codeOf(gbDfs) },
     {
@@ -211,6 +371,19 @@ Replace BFS's queue with a stack and pop the newest node first. Pushing neighbou
     },
     { t: 'viz', algo: 'gb-dfs-iter', caption: 'The top of the stack is always the road to try next.', ask: [{ at: 'push', nth: 2, q: 'gb-q-dfs-iter-ask' }] },
     { t: 'code', title: 'DFS with an explicit stack', code: codeOf(gbDfsIter) },
+    {
+      t: 'md',
+      md: `## BFS or DFS?
+
+| You need | Use | Because |
+|---|---|---|
+| fewest steps, nearest | BFS | it goes in rings |
+| is there any path at all | either | both reach everything |
+| loops, orderings, dependencies | DFS | the stack *is* the current path |
+| try a choice, then undo it | DFS | backing up is built in |
+| a very long, thin graph | BFS or own stack | recursion may overflow |`,
+    },
+    { t: 'viz', algo: 'gb-ring-vs-dive', caption: 'One graph, two searches. BFS numbers the nodes ring by ring; DFS runs down one branch first.' },
     {
       t: 'callout',
       kind: 'pitfall',
@@ -256,6 +429,26 @@ export const connectedComponents: Page = {
       t: 'md',
       md: `Some islands have bridges between them, some do not. How many separate groups can a traveller never cross between? **Each group is a connected component.**`,
     },
+    {
+      t: 'md',
+      md: `## One search is not always enough
+
+So far a search began somewhere and reached everything. Real networks come in pieces. Two villages with no road between them. Two friend circles with nobody in common.
+
+Start a search in one piece and it stops at that piece's edge. **That is not a failure. It is information:** everything it touched belongs together, and everything it missed is somewhere else.`,
+    },
+    {
+      t: 'md',
+      md: `## Counting groups by hand
+
+Imagine a school hall full of children, each holding hands with their friends. To count the groups:
+
+- Go to any child without a sticker. Give a red sticker to everyone linked to that child, hand to hand.
+- Find the next child with no sticker. That is a **new** group: use blue.
+- When everyone has a sticker, the number of colours is the number of groups.
+
+The colour is the group's name. Two children are in the same group exactly when their colours match.`,
+    },
     { t: 'viz', algo: 'gb-components', caption: 'Each unlabelled node starts a new search, and its search paints one whole component.', ask: [{ at: 'start', nth: 3, q: 'gb-q-comp-ask' }] },
     {
       t: 'idea',
@@ -263,6 +456,16 @@ export const connectedComponents: Page = {
       points: ['The number of searches started is the number of components', 'Still O(V + E) in total: each node is searched once', 'After labelling, "are u and v connected?" is one comparison'],
     },
     { t: 'code', title: 'Labelling components with BFS', code: codeOf(gbComponents) },
+    {
+      t: 'md',
+      md: `## Where this is useful
+
+- **Image tools:** touching pixels of one colour form an object. The "magic wand" selects one component.
+- **Network checks:** after a cable is cut, which machines can still talk to each other?
+- **Duplicate accounts:** two accounts that share a phone number are linked, so each group is probably one person.
+
+The pattern is always the same: decide what links two things, then ask for the groups.`,
+    },
     {
       t: 'callout',
       kind: 'tip',

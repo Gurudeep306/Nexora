@@ -13,11 +13,37 @@ export const matching: Page = {
       t: 'md',
       md: 'Four friends, four tasks, and each friend can do only some of them. How many tasks can be covered, one per person? Greedy can paint you into a corner; **asking someone to move over** gets you out.',
     },
+    {
+      t: 'md',
+      md: `## First come, first served goes wrong
+
+Ravi can cook or clean. Meena can only cook. Ravi chooses first and takes cooking. Now Meena has nothing, and cleaning is left undone.
+
+A perfect plan existed. It was spoiled by one early choice. We could try every assignment, but with 20 people that is an astronomical number.`,
+    },
+    {
+      t: 'md',
+      md: `## Ask politely
+
+Meena goes to Ravi: *"Could you do something else?"* Ravi moves to cleaning, Meena takes cooking, and now both have work. Nobody lost a job, and there is **one more pair** than before.
+
+If Ravi's other job were taken as well, Ravi would ask its holder in the same way. The request travels along a chain until somebody finds a free job. If every chain ends in "no", then no plan can do better.`,
+    },
     { t: 'viz', algo: 'ag-kuhn', caption: 'Solid pairs are matched; faded ones are not used. A busy job is still possible if its holder can move, asked the same way.', ask: [{ at: 'busy', nth: 1, q: 'ag-q-kuhn-ask' }] },
     {
       t: 'idea',
       md: 'An **augmenting path** starts at a free person, alternates unused and used pairs, and ends at a free job. Flipping it adds one pair. **No augmenting path means the matching is maximum.**',
       points: ['Kuhn: one DFS per person, O(n · m)', 'A job seen once per try is never tried again in that try', 'Hopcroft–Karp: many paths per round, O(m √n)'],
+    },
+    {
+      t: 'steps',
+      title: 'What one round does',
+      items: [
+        { title: 'Pick a person with no job', md: 'Look at the jobs they can do, one by one.' },
+        { title: 'The job is free', md: 'Take it. The round has succeeded.' },
+        { title: 'The job is taken', md: 'Ask its holder to move, by running these same steps for the holder.' },
+        { title: 'Avoid going in circles', md: 'Mark each job once it has been asked about in this round, and do not ask again.' },
+      ],
     },
     { t: 'code', title: 'Kuhn\'s algorithm', code: codeOf(agKuhn) },
     {
@@ -63,6 +89,26 @@ export const maxFlow: Page = {
     {
       t: 'md',
       md: 'Water leaves tank S and must reach tank T through pipes, each carrying at most its capacity per second. How much arrives per second at most? Pushing along routes greedily can get stuck too early, unless a push may be **undone**.',
+    },
+    {
+      t: 'md',
+      md: `## What flows in real life
+
+Water in pipes, cars on roads, data through cables, goods through warehouses. Three facts are common to all of them:
+
+- Every link has a **limit**.
+- At a junction, what comes in must go out. Nothing is stored there.
+- We care about the total that gets from the source to the end.
+
+One thin pipe can hold up the whole city, and adding capacity elsewhere does not help. Finding that limit is what this lesson is about.`,
+    },
+    {
+      t: 'md',
+      md: `## Greedy, and the regret
+
+Find a route with room, and send as much as fits. Repeat until no route has room. It sounds right, but an early route may use a middle pipe that two better routes needed.
+
+So allow regret. If 5 units go from A to B, then "sending 5 from B to A" just means **cancelling them** and letting that water take another way. Add this backward option to every used pipe. Now no early choice can trap us.`,
     },
     { t: 'viz', algo: 'ag-augment', caption: 'Each pipe shows flow/capacity. The second route goes back against the first one\'s flow on A→B, which re-routes it.', ask: [{ at: 'search', nth: 2, q: 'ag-q-aug-ask' }] },
     {
@@ -115,6 +161,14 @@ export const minCut: Page = {
     {
       t: 'md',
       md: 'Which pipes should a saboteur cut so nothing reaches T, cutting as little capacity as possible? Surprisingly, it is the same number as the maximum flow, and the last search of the flow algorithm tells you which pipes.',
+    },
+    {
+      t: 'md',
+      md: `## Look for the bottleneck
+
+Draw a line across the map with S on one side and T on the other. Every drop must cross the line somewhere. So the total flow can never be more than **the capacity of the pipes crossing that line**.
+
+This holds for *every* line you can draw. The tightest line gives the strictest limit. The surprise is that this limit can always be reached: the best flow exactly fills the tightest line.`,
     },
     { t: 'viz', algo: 'ag-min-cut', caption: 'Bright nodes are what S still reaches through pipes with room. The pipes leaving that side are full, and they are the cut.', ask: [{ at: 'reach', nth: 4, q: 'ag-q-cut-ask' }] },
     {

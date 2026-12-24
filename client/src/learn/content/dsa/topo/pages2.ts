@@ -13,6 +13,25 @@ export const schedule: Page = {
       t: 'md',
       md: 'A university finds that Algorithms needs Data Structures, which needs Discrete Maths, which needs Algorithms. Saying "impossible" is not enough: **show them the loop** so they can fix it.',
     },
+    {
+      t: 'md',
+      md: `## From yes or no to a useful answer
+
+So far we could say "this plan is possible" or "it is not". People need more than that:
+
+- **It is impossible. Which rules are fighting?** Somebody has to remove one of them.
+- **It is possible. How long will it take?** Some tasks can run side by side, others cannot.
+
+Both answers are already inside the searches you know. We only have to write down a little more while they run.`,
+    },
+    {
+      t: 'md',
+      md: `## Catching the loop in the act
+
+Imagine following prerequisites with a finger: Algorithms needs Data Structures, needs Discrete Maths, needs … Algorithms. You are back at a course **your finger is still tracing**. The loop is precisely the part of the trail from that course to here.
+
+A course you finished checking *earlier* is different. It led nowhere bad, so meeting it again is fine. That is why DFS needs three colours and not two.`,
+    },
     { t: 'viz', algo: 'topo-cycle-report', caption: 'Grey nodes are on the current path. An arrow into a grey node closes a cycle, and the stack spells it out.', ask: [{ at: 'enter', nth: 6, q: 'topo-q-cycle-report-ask' }] },
     {
       t: 'idea',
@@ -66,6 +85,22 @@ export const longestPath: Page = {
       t: 'md',
       md: 'Finding the **longest** path is one of the hardest problems on a general graph: loops let you wander forever. On a DAG it takes one pass. **The topological order hands you each node after everything that leads into it.**',
     },
+    {
+      t: 'md',
+      md: `## What "longest" means in real work
+
+You have 100 tasks and unlimited helpers. How many days? Adding all the durations is wrong, since helpers work side by side. What cannot be squeezed is a **chain**: A before B before C must run one after another. The longest chain decides the finish day.
+
+So "longest path" is not a strange question. It is how project deadlines are worked out.`,
+    },
+    {
+      t: 'md',
+      md: `## Building the answer from the left
+
+Ask one node: *what is the longest chain that ends at me?* It has to arrive through one of the arrows into me. So it is the best chain ending at one of those earlier nodes, plus one more step.
+
+That is easy, **if those earlier nodes already know their answers**. A topological order guarantees precisely this: everything that points into you has been handled before you. One walk from left to right is enough.`,
+    },
     { t: 'viz', algo: 'topo-longest', caption: 'Each node offers "my length + 1" along its arrows. In topological order every offer has arrived before a node is used.', ask: [{ at: 'visit', nth: 4, q: 'topo-q-long-ask' }] },
     {
       t: 'idea',
@@ -87,6 +122,12 @@ Every route to v ends with one arrow u → v. So the number of routes to v is th
 Dijkstra breaks on negative weights. In a DAG, relax each arrow once in topological order: when a node's turn comes, every route into it has been tried. O(V + E), faster than Dijkstra.`,
     },
     { t: 'viz', algo: 'topo-dag-shortest', caption: 'B→A costs −3, which undercuts the direct S→A. The order makes sure A waits for B.' },
+    {
+      t: 'callout',
+      kind: 'insight',
+      title: 'One order, many questions',
+      md: `All three animations walk the nodes in the same order. Only the way of combining changes: **max** for longest, **sum** for counting, **min** for cheapest. Learn the walk once, then ask what each node should collect from the arrows that enter it.`,
+    },
     { t: 'check', title: 'Check yourself', ids: ['topo-q-long-why-dag', 'topo-q-long-value', 'topo-q-paths-count', 'topo-q-neg-dijkstra', 'topo-q-dp-direction', 'topo-q-game', 'topo-q-dp-match'] },
     {
       t: 'deeper',

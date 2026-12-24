@@ -14,6 +14,27 @@ export const bfsDistances: Page = {
       md: 'Fewest flights, fewest moves in a maze, fewest clicks between two pages. When **every step costs the same**, you already know the fastest way to answer: BFS. This chapter is about what to do when steps cost different amounts.',
     },
     {
+      t: 'md',
+      md: `## Short in which sense?
+
+Going from home to college, "shortest" may mean different things:
+
+- the fewest bus changes
+- the fewest kilometres
+- the least money, or the least time
+
+Each one puts a number on every road and asks for the route with the smallest **total**. When you only count roads, every number is 1. That is the friendly case, and you have solved it already.`,
+    },
+    {
+      t: 'md',
+      md: `## Where counting roads goes wrong
+
+A direct highway of 100 km, or three village roads of 10 km each. BFS sees 1 road against 3 roads and picks the highway: 100 km instead of 30.
+
+BFS is not broken. It answered a different question, "fewest roads". **The rest of this chapter is about keeping the simple ring idea alive when roads have lengths.**`,
+    },
+    { t: 'viz', algo: 'sp-fewest-vs-cheapest', caption: 'One map, two questions. The route with the fewest roads and the route with the smallest total are different routes.' },
+    {
       t: 'idea',
       md: 'BFS takes nodes in layers: everything 1 step away, then everything 2 steps away. So the first time BFS reaches a node is along a path with the **fewest edges**.',
       points: ['Edge count = length only when every edge costs 1', 'O(V + E), the fastest shortest path there is', 'Different weights break it: one long road can lose to three short ones'],
@@ -66,11 +87,45 @@ export const dijkstra: Page = {
       t: 'md',
       md: 'Maps apps, network routers and game AIs all ask the same question: **what is the cheapest way from here to everywhere**, when roads have different lengths? In 1956 Edsger Dijkstra answered it in twenty minutes at a café.',
     },
+    {
+      t: 'md',
+      md: `## Pour water on the map
+
+Open a tap at your home and let water run along every road at 1 km per minute. A town 7 km away gets wet at minute 7, even if a road there with fewer turns is 12 km long.
+
+- The water always finds the shortest way. It simply arrives.
+- Towns get wet **in order of distance**, nearest first.
+- Once a town is wet, water coming later by another road changes nothing.`,
+    },
+    { t: 'viz', algo: 'sp-water', caption: 'Follow the clock. Each arrival is a promise: no later water can reach this town earlier.' },
+    {
+      t: 'md',
+      md: `## From water to a program
+
+A computer need not simulate each minute. It can jump from one arrival to the next, if it always knows **which town gets wet next**.
+
+- When a town gets wet at time d, each road of length w leaving it promises an arrival at d + w.
+- Keep all the promises. The smallest one happens next.
+- "Give me the smallest, again and again" is what a **min-heap** is made for.
+
+That is Dijkstra's algorithm: the water, without the waiting.`,
+    },
     { t: 'viz', algo: 'sp-dijkstra', caption: 'Green nodes are final. The heap row shows waiting entries, cheapest on the left; an entry whose node is already final is stale and skipped.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-dij-ask' }] },
     {
       t: 'idea',
       md: 'Keep a best-known distance for every node. Repeatedly take the **closest unfinished** node: its distance is final, because any other route to it would have to leave the finished nodes further away. Then relax its edges.',
       points: ['Needs every weight ≥ 0', 'A min-heap of (distance, node) finds the closest one', 'Pop an entry, skip it if its node is already final', 'O((V + E) log V)'],
+    },
+    {
+      t: 'steps',
+      title: 'The same idea as steps',
+      items: [
+        { title: 'Start', md: 'Distance 0 for the start, ∞ for everyone else. Put (0, start) in the heap.' },
+        { title: 'Take the smallest promise', md: 'If that town is already final, the promise is old. Throw it away.' },
+        { title: 'Make it final', md: 'Nothing still waiting is smaller, and roads only add, so no better route can appear.' },
+        { title: 'Relax its roads', md: 'For each road of length w, if d + w beats the neighbour\'s best, write it down and push it.' },
+        { title: 'Repeat', md: 'When the heap is empty, every reachable town is final.' },
+      ],
     },
     { t: 'code', title: 'Dijkstra with a heap', code: codeOf(spDijkstra) },
     {
@@ -94,6 +149,12 @@ When a route **ties** a node's best distance, don't throw it away: add its count
 Nearest hospital, nearest exit, nearest shop: push **every** source into the heap at distance 0 and run Dijkstra once. It is as if one invisible node joined all the sources with roads of length 0.`,
     },
     { t: 'viz', algo: 'sp-multi-source', caption: 'Each town also remembers which hospital its distance came from.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-multi-ask' }] },
+    {
+      t: 'callout',
+      kind: 'warn',
+      title: 'When not to use it',
+      md: `Every weight must be 0 or more. The water picture shows why: a road of length −5 would make water arrive **before it left**. For such graphs use Bellman-Ford, two lessons ahead. And if all weights are equal, plain BFS does the job with no heap.`,
+    },
     { t: 'check', title: 'Check yourself', ids: ['sp-q-dij-final', 'sp-q-dij-stale', 'sp-q-dij-order', 'sp-q-dij-complexity', 'sp-q-dij-reverse', 'sp-q-dij-dense'] },
     {
       t: 'deeper',
@@ -125,6 +186,17 @@ export const zeroOneBfs: Page = {
     {
       t: 'md',
       md: 'Some roads are free and others cost one coin. Turning a one-way arrow round costs 1; following it costs 0. Dijkstra works, but **with only two weights you can drop the heap**.',
+    },
+    {
+      t: 'md',
+      md: `## Do we need the whole heap?
+
+The heap exists to answer "which waiting node is the closest?" among many different distances. Now suppose every road costs 0 or 1, and you are standing at distance 4. What can you add to the waiting line?
+
+- by a free road: a node at distance 4
+- by a paid road: a node at distance 5
+
+Only two values are ever waiting: 4s and 5s. **Keeping two values in order needs no heap.** Let the 4s stand in front and the 5s stand behind.`,
     },
     { t: 'viz', algo: 'sp-01-bfs', caption: 'The deque only ever holds two distances: d at the front, d + 1 at the back. So the front is always the cheapest node.', ask: [{ at: 'pop', nth: 2, q: 'sp-q-01-ask' }] },
     {
@@ -172,13 +244,39 @@ export const bellmanFord: Page = {
       t: 'md',
       md: 'Currency trades, money that flows both ways, a game where some tunnels give you points. **Weights can be negative.** Dijkstra quietly gives wrong answers there. Watch it happen.',
     },
+    {
+      t: 'md',
+      md: `## What does a negative road mean?
+
+Not a road shorter than nothing, but a step that **gives something back**:
+
+- a cab driver spends fuel on most trips, but earns money on some
+- a game level costs energy, but one tunnel has a health pack
+- changing rupees to dollars to euros and back may gain or lose a little each time
+
+The total along a route is still what we want to minimise. It can now go **down** as you walk further.`,
+    },
     { t: 'viz', algo: 'sp-dijkstra-neg', caption: 'A negative arrow can make an already finished node cheaper, and Dijkstra never looks back.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-neg-ask' }] },
+    {
+      t: 'md',
+      md: `## Stop being clever
+
+Dijkstra was fast because it dared to say "this node is finished". With negative roads nobody can say that early. So do the humble thing: **never declare anything finished.** Offer every road its chance, then do it all again.
+
+How often? Think of news travelling along the best route. In one round it moves forward at least one road. The best route to any node has at most n − 1 roads. After n − 1 rounds, the news has reached the end.`,
+    },
     {
       t: 'idea',
       md: '**Bellman-Ford** just relaxes every edge, again and again. After round k, every shortest path that uses at most k edges is correct. A shortest path never repeats a node, so it has at most n − 1 edges: **n − 1 rounds** are enough.',
       points: ['O(V · E)', 'Negative weights are fine', 'Stop early if a round changes nothing', 'If round n still improves something, a negative cycle is reachable'],
     },
     { t: 'viz', algo: 'sp-bellman-ford', caption: 'Every round goes through the arrows in the same listed order. A bad order just needs more rounds.', ask: [{ at: 'round', nth: 2, q: 'sp-q-bf-ask' }] },
+    {
+      t: 'callout',
+      kind: 'insight',
+      title: 'A loop that pays you for ever',
+      md: `If going round a loop has a total below 0, each lap makes you richer, and "cheapest" has no answer. Bellman-Ford notices it: distances that should have settled **still improve in round n**. In currency trading such a loop is called arbitrage, and traders search for it exactly this way.`,
+    },
     { t: 'code', title: 'Bellman-Ford with the negative-cycle check', code: codeOf(spBellmanFord) },
     {
       t: 'md',
