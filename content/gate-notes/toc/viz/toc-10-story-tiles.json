@@ -1,0 +1,220 @@
+{
+ "version": 1,
+ "title": "Make both lines read the same",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "Tile 1 has ab on top and a below. Tile 2 has b on top and bb below. You may use each as often as you like.",
+ "elements": [
+  {
+   "id": "u",
+   "type": "icon",
+   "icon": "card",
+   "label": "Top:",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "l",
+   "type": "icon",
+   "icon": "card",
+   "label": "Below:",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 222,
+   "y": 132,
+   "w": 95,
+   "h": 38,
+   "label": "1: ab / a",
+   "size": 15,
+   "narrow": {
+    "x": 72,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 95,
+   "h": 38,
+   "label": "2: b / bb",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Lay tile 1. The top says ab, the lower line only a. The top is ahead by b.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Top: ab"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Below: a"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Top is ahead by b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next tile must bring a b below. Tile 1 has a below, so it does not fit. Tile 2 begins with b. It fits.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Below needs b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lay tile 2. The top gets b, the lower line gets bb. Both say abb.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "Top: abb"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "Below: abb"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A match: 1, 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Here it took two tiles. With other sets one line stays ahead, longer and longer, and you never know whether the next tile will bring them together.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Top: …"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Below: …"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "When do you stop?"
+     }
+    }
+   ]
+  }
+ ]
+}

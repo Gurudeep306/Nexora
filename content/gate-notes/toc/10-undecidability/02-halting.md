@@ -17,10 +17,36 @@ sources:
 updated: "2026-12-22"
 ---
 
-Some programs stop and some run for ever. No program can tell the two apart in every case, and you
-can prove it in six lines. Every other undecidable problem in GATE is this one in different clothes.
+A window does not answer. The little wheel turns. Is the program still working, or is it caught in a loop for ever? Do you wait, or do you close it? It would be nice to have a button that tells you. That button cannot be built, for no computer and in no language.
+
+:::why{#why-halting}
+- **The problem:** you would like to know **before** you run a program whether it will ever finish.
+- **The obvious way:** a tool that reads the program and thinks about it.
+- **Where it hurts:** for many programs that works. But perhaps there is always one for which the tool is wrong, and how could you prove such a thing?
+- **The idea:** suppose there were a perfect tool. Then write a program that **asks it about itself** and does the opposite. Now whatever the tool says is wrong. So the perfect tool does not exist.
+:::
+
+:::viz{#story-oracle-viz spec="toc-10-story-oracle" mode="animate"}
+:::
+
+:::terms{#terms-halting}
+- **To halt:** to come to an end at some time.
+- **To loop:** never to come to an end.
+- **$\langle M, w\rangle$:** a machine and its input, written as one string. A program is also only text.
+- **Universal machine:** one that reads such a text and does what is written there. Your computer is one.
+- **Contradiction:** something that would have to be true and false at once. So the assumption was wrong.
+- **RE:** if the answer is yes, you will find out.
+:::
+
+:::world{#world-halting}
+- **“Program is not responding”:** the system does not know that it is caught in a loop. It only notices that nothing has come for some seconds, and asks you.
+- **Online judges** give each solution a time limit, because they cannot know in advance whether it ends.
+- **Editors** do warn about some endless loops. They know many patterns, but never all.
+:::
 
 ## One question, two sides
+
+**Think of a kettle behind a door.** You hear a click, and it has finished. As long as you hear nothing, you do not know whether it is still heating or was never going to stop.
 
 Given a machine $M$ and an input $w$: does $M$ halt on $w$? The **universal machine** reads the pair
 $\langle M, w\rangle$ and runs $M$ on $w$ step by step, the way your computer runs any program.
@@ -33,6 +59,8 @@ Halting is **RE**: run $M$ and wait. It is not recursive. Only the no side is ou
 :::
 
 ## The proof by contradiction
+
+**Picture it:** a fortune teller says what you will do next, and you have decided to do the opposite of whatever is said. The fortune teller cannot be right about you, however good.
 
 **Spot it:** “suppose a function HALTS exists”, a function applied to itself, “show a contradiction”.
 
@@ -135,6 +163,8 @@ Its function FUNNY does not loop. It returns the opposite **value** instead. The
 
 ## “Loops for ever” is not even RE
 
+**Picture it:** two friends listen at two doors. Behind one of them a bell will ring for certain. So nobody waits in vain. If only one door has a bell, silence tells you nothing.
+
 **Spot it:** the opposite question: “does $M$ loop on $w$?”, “never halts”, “is it partially decidable?”
 
 If a problem and its complement are both RE, run the two recognisers **in turns**. One of them must
@@ -232,6 +262,8 @@ If $M$ is still running after 262440 steps, some configuration came twice.
 :::
 
 ## Which language features make halting hard?
+
+**Picture it:** a street without a way back always ends somewhere. Only when a road leads you to a place where you have been can you drive in circles.
 
 **Spot it:** a list of constructs, and “which must be left out so that termination can be decided?”
 

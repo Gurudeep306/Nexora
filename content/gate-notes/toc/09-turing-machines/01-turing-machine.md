@@ -17,11 +17,40 @@ sources:
 updated: "2026-12-22"
 ---
 
-A DFA reads each symbol once and forgets it. Give it a pencil, an eraser and permission to walk back,
-and it can do anything a computer can do. By the end of this lesson you can trace any table of moves,
-say whether it halts, and design the classic machines yourself.
+You add 47 and 85 on paper. You look at two digits, write one down, remember a carry, and move one place to the left. At every moment you look at a small spot and keep very little in your head. In 1936 Alan Turing asked: is this **all** that calculating is?
+
+:::why{#why-turing-machine}
+- **The problem:** what does it mean that something can be computed at all? Without an exact answer, nobody can prove that something **cannot** be computed.
+- **The obvious way:** take a real computer. But there are thousands of kinds, and each year they change.
+- **Where it hurts:** a finite automaton is too weak, it forgets. A stack machine is too weak too, it loses what it takes off.
+- **The idea:** a person with a pencil, an eraser and enough paper. Look at one square, write, go one step left or right, and remember only which step you are in. That is all, and it is enough for everything a computer can do.
+:::
+
+:::viz{#story-sum-viz spec="toc-09-story-sum" mode="animate"}
+:::
+
+:::terms{#terms-turing-machine}
+- **Tape:** the paper, one row of cells without end.
+- **Cell:** one square with one symbol.
+- **Blank ⊔:** the sign for an empty cell.
+- **Head:** the place you look at. It reads and writes there.
+- **State:** what you are doing just now, such as “carry a 1”.
+- **$\delta$:** the table of moves. For each state and symbol it says what to do.
+- **To halt:** to stop, because the table has nothing more to do.
+- **Configuration:** a photograph of everything: state, tape and place of the head.
+:::
+
+:::world{#world-turing-machine}
+- **Every program you use** can be carried out by such a machine. It would be very slow, but the result would be the same.
+- **Your computer is less:** its memory ends somewhere, the tape does not.
+- **The frozen window:** a program that does not answer may be working or may be caught in a loop. That question begins here, and Chapter 10 answers it.
+:::
+
+**Where we are:** a DFA had only states. A PDA had a pile as well. Now the memory may be read **anywhere**. After this no stronger machine follows, only the question what even this one cannot do.
 
 ## One head on an endless tape
+
+**Try it on `1011`, which is eleven.** Add one: start at the right, turn 1 into 0 and go left, again 1 into 0, then 0 into 1, and stop. The tape says `1100`, twelve.
 
 The input sits on a tape with blanks (⊔) on both sides. In one move the head **reads a cell, writes
 in it, moves one step** and changes state.
@@ -45,6 +74,8 @@ table tells it to.
 :::
 
 ## Trace a table: does it halt?
+
+**Picture it:** you play a board game alone, and the rules hang on the wall. State and symbol tell you which line to read. Do exactly what it says, even if it looks foolish.
 
 **Spot it:** a table of moves, and “on which strings does M halt?”
 
@@ -167,6 +198,8 @@ On the strings with an odd number of 1s: $4 + 4 = $ **8**.
 
 ## Accepts, decides, halts: what each word means
 
+**Picture it:** you ask three shops whether they have a part. All three say yes if they have it. If not, the first says no, the second sends you away without a word, and the third keeps you waiting for ever.
+
 **Spot it:** the words *accepts*, *recognises*, *decides* or *halts* in the options.
 
 A run can end in three ways: yes, no, or never. All three machines below accept exactly the same
@@ -256,6 +289,8 @@ Yes. Any limit that you can **compute** is enough.
 :::
 
 ## The classic machines
+
+**Picture it:** you compare two long lists by hand. You cross out a name here, look for it over there, cross it out too, and come back. The crosses do the remembering for you.
 
 **Spot it:** “what does this machine compute?”, or “design a TM for …”.
 
@@ -367,6 +402,8 @@ One more crossing.
 
 ## What does this machine compute?
 
+**Picture it:** a machine from the attic without a manual. Do not take it apart at once. Put in something small and look at what comes out.
+
 **Spot it:** a table, and “what is on the tape when M halts?”
 
 Do not guess from the table. **Run two short inputs, then say in words what each state is for.**
@@ -462,6 +499,8 @@ $\max(m - n, 0)$. An option that says $m - n$ or $|m - n|$ fails on `1#111`.
 :::
 
 ## Now build one
+
+**Picture it:** you write a note for somebody who takes over from you in the middle. Each state is one line of it: “I am looking for the end”, “I am carrying a 1”.
 
 **Spot it:** “how many different Turing machines have …?”, or an empty table to fill.
 

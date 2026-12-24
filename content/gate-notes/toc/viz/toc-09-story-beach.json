@@ -1,0 +1,355 @@
+{
+ "version": 1,
+ "title": "Looking for a key on an endless beach",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "You walk along and look at one piece of beach after the other. Is the key here somewhere?",
+ "elements": [
+  {
+   "id": "y",
+   "type": "icon",
+   "icon": "user",
+   "label": "You",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "k",
+   "type": "icon",
+   "icon": "key",
+   "label": "Key: ?",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 206,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 56,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 252,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "2",
+   "size": 15,
+   "narrow": {
+    "x": 102,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 300,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "3",
+   "size": 15,
+   "narrow": {
+    "x": 150,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 346,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "4",
+   "size": 15,
+   "narrow": {
+    "x": 196,
+    "y": 116
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 394,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "…",
+   "size": 15,
+   "narrow": {
+    "x": 244,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Piece 1, nothing. Piece 2, nothing. So far you know nothing at all.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Not yet"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Piece 3: there it is. You stop, and you are quite sure. A yes needs only a finite time.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "Key: yes"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Found: yes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now suppose the key was never here. You search piece 3, piece 4, and on and on.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Key: ?"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Still nothing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When may you say no? After no piece, because the next one could have it. This is a recognisable question: only the yes comes.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No is never certain"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the beach has an end, you look at all of it. Then you have a yes or a no in every case. That is decidable.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "Key: yes or no"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "end"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "With an end: decidable"
+     }
+    }
+   ]
+  }
+ ]
+}

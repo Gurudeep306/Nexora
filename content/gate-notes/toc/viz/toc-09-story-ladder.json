@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "title": "How much must you remember?",
+ "width": 640,
+ "height": 180,
+ "narrow": {
+  "width": 340,
+  "height": 162,
+  "below": 560
+ },
+ "intro": "Five jobs, each a little harder than the one before. Look at the memory each one needs.",
+ "elements": [
+  {
+   "id": "j",
+   "type": "icon",
+   "icon": "list",
+   "label": "The job",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "m",
+   "type": "icon",
+   "icon": "memory",
+   "label": "The memory",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 162,
+   "narrow": {
+    "x": 170,
+    "y": 144
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Is the number of coins even? You keep one word in mind: even or odd. A finite automaton does it.",
+   "patches": [
+    {
+     "id": "j",
+     "set": {
+      "label": "Even number?"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "One word"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Regular: a few states"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Are the brackets closed rightly? You need a pile, because the one opened last is closed first.",
+   "patches": [
+    {
+     "id": "j",
+     "set": {
+      "label": "Brackets right?"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "A pile"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Context-free: a pile"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Is the second half a copy of the first? You go back and forth and mark letters. The paper of the input is enough.",
+   "patches": [
+    {
+     "id": "j",
+     "set": {
+      "label": "Is it a copy?"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "label": "Same paper"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Context-sensitive: the input’s paper"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Some jobs need far more paper than the question takes, but they always come to an end.",
+   "patches": [
+    {
+     "id": "j",
+     "set": {
+      "label": "Harder, but it ends"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Much paper"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Recursive: always an answer"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Does this program ever stop? Run it and wait. A yes comes if it is true. A no may never come.",
+   "patches": [
+    {
+     "id": "j",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Does it stop?"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "No limit"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "RE: only the yes"
+     }
+    }
+   ]
+  }
+ ]
+}

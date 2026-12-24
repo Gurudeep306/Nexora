@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "title": "One question, three to ask about",
+ "width": 640,
+ "height": 180,
+ "narrow": {
+  "width": 340,
+  "height": 162,
+  "below": 560
+ },
+ "intro": "The question is always the same: will you ever say yes to something?",
+ "elements": [
+  {
+   "id": "a",
+   "type": "icon",
+   "icon": "door",
+   "label": "Finite automaton",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "g",
+   "type": "icon",
+   "icon": "notebook",
+   "label": "Grammar",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "t",
+   "type": "icon",
+   "icon": "terminal",
+   "label": "Turing machine",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 162,
+   "narrow": {
+    "x": 170,
+    "y": 144
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The automaton is a small map. Is there a way from the start to an accepting state? Look at each state once, and you know.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Search the map"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The grammar makes endless strings, but it has few variables. Mark those that can end in letters. If S gets a mark, there is a string.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Mark the variables"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The Turing machine: run it on all words in turns. If it says yes once, you know. If it stays silent, you never know.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only wait"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same question: decidable, decidable, undecidable. So name the machine first, then the question.",
+   "patches": [
+    {
+     "id": "say",
+     "set": {
+      "text": "First the machine"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ask another one: do you say yes to everything? For the grammar the answer now changes, too. That is what the table is for.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "“Yes to everything?”"
+     }
+    }
+   ]
+  }
+ ]
+}

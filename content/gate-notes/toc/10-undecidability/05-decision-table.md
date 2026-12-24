@@ -18,10 +18,38 @@ sources:
 updated: "2026-12-22"
 ---
 
-Thirteen past questions ask the same thing: which of these problems is decidable? You need one table
-of seven rows. Do not learn it as a table. Learn the reason in each row, and it writes itself.
+You can ask a pocket calculator, a colleague and a stranger the same question: “will you ever say something wrong?” With the calculator you can find out. With the stranger you cannot. The question is the same. What counts is **whom** you ask about.
+
+:::why{#why-decision-table}
+- **The problem:** the same questions, such as “is it empty?”, are asked about finite automata, grammars and Turing machines, and the answers differ.
+- **The obvious way:** learn the table by heart.
+- **Where it hurts:** under pressure you mix up two cells, and each cell can cost marks.
+- **The idea:** for each cell, ask **how** you would find the answer. If there is a way that surely ends, it is decidable. Usually you turn the question into “is this language empty?”.
+:::
+
+:::viz{#story-ask-viz spec="toc-10-story-ask" mode="animate"}
+:::
+
+:::terms{#terms-decision-table}
+- **Membership:** is this one string in the language?
+- **Emptiness:** is there no string at all in it?
+- **Finiteness:** does it have only finitely many strings?
+- **Equality:** do two machines have the same language?
+- **Subset:** is each string of the first also in the second?
+- **CFG:** a context-free grammar.
+- **LBA:** a machine that only has the cells of its input.
+- **Decider:** a machine that always stops.
+:::
+
+:::world{#world-decision-table}
+- **Search patterns:** a tool can check whether two regular expressions mean the same. That is the DFA column.
+- **Grammars of programming languages:** no tool can say for **every** grammar whether it is ambiguous. So tools ask for a narrower kind, such as LR, which is never ambiguous.
+- **Programs:** no tool compares two arbitrary programs. That is the last column.
+:::
 
 ## Three columns, two extremes
+
+**Why emptiness is easy for a grammar.** Mark each variable that can end in letters. Then mark those that lead to marked ones, until nothing changes. If S is marked, there is a string. There are only finitely many variables, so this ends.
 
 For a **DFA** everything on the list is decidable: you can always build the product or the complement
 and look at the graph. For a **Turing machine** everything on it is undecidable.
@@ -29,6 +57,8 @@ and look at the graph. For a **Turing machine** everything on it is undecidable.
 So only the middle column needs thought. A **CFG** gives three yes answers, and the rest are no.
 
 ## Membership, emptiness, finiteness, equality and the rest
+
+**Picture it:** three maps. The first shows a small town, and you can walk every street. The third shows a town that grows while you walk. The second lies between them, and some questions can be answered from its plan.
 
 **Spot it:** a list of problems on DFAs, CFGs and Turing machines, and “which are undecidable?”
 
@@ -163,6 +193,8 @@ Only **(b)**. Put the question into the words of the table before you answer.
 :::
 
 ## A regex beside the grammar, and the machines in between
+
+**Picture it:** a tool that solves exactly one task: “is this box empty?” Try to change your question so that it becomes this one. If you can do it, you are done.
 
 **Spot it:** one CFG with a regular expression, a linear bounded automaton, a **deterministic** PDA, “a machine that always halts”.
 
