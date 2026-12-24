@@ -46,10 +46,10 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
 | 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 17 | 5 |
 | 12 | Network security | `12-network-security` | Topic 7 | 2 | 7 | 17 | 5 |
-| 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
+| 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 4 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
 | 15 | The physical layer | `15-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
-| | **Total** | | | **72** | **225** | **262** | **88** |
+| | **Total** | | | **72** | **227** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -1052,6 +1052,11 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 - Goal: Follow one click through every machine and every protocol of the course.
 - Needs first: one-click
 - PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| What changes at each hop? | One packet, every field before and after each hop | |
+| Which one is missing? | Take a protocol away and see which test fails first | |
 
 ## Chapter 14: Revision
 

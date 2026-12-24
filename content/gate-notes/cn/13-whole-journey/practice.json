@@ -171,5 +171,216 @@
    "ex-trips-again"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Host A sends a packet to host B through router R1 and then router R2. There is no NAT. Which addresses are on the last frame, the one that reaches B?",
+  "options": [
+   {
+    "l": "A",
+    "t": "MAC A to B, IP A to B"
+   },
+   {
+    "l": "B",
+    "t": "MAC R2 to B, IP R2 to B"
+   },
+   {
+    "l": "C",
+    "t": "MAC R2 to B, IP A to B"
+   },
+   {
+    "l": "D",
+    "t": "MAC A to B, IP R2 to B"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The last link joins R2 and B, so the MAC addresses are theirs.",
+   "The IP addresses name the ends of the trip: A and B."
+  ],
+  "concept": "MAC addresses belong to a link, IP addresses to the trip.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A's MAC address is never seen beyond the first link."
+   },
+   {
+    "answer": "B",
+    "why": "R2 does not put its own IP address into the packet."
+   }
+  ],
+  "blocks": [
+   "fig-hops",
+   "trick-ends"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-02-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A TCP segment from a laptop at home leaves through a router that does NAT. Which of these fields are different in the frame that the router sends to the provider?",
+  "options": [
+   {
+    "l": "A",
+    "t": "TTL"
+   },
+   {
+    "l": "B",
+    "t": "Source port"
+   },
+   {
+    "l": "C",
+    "t": "TCP sequence number"
+   },
+   {
+    "l": "D",
+    "t": "IP header checksum"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Every router takes 1 from the TTL: A.",
+   "NAT writes its own source address and port, so the IP header checksum changes too: B and D.",
+   "The sequence number counts bytes between laptop and server. Nobody on the way touches it."
+  ],
+  "concept": "NAT changes one address, one port and the checksums, never the numbers of the bytes.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The number counts the bytes of the laptop's stream. A router does not read it."
+   }
+  ],
+  "blocks": [
+   "fig-hops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A packet passes, in this order: host P, a switch, router R1, router R2, a switch, router R3, router R4, host Q. The sender sets the TTL to 64. Let m be the number of different MAC addresses that appear in the frames that carry the packet, and t the TTL when Q gets it. What is m + t?",
+  "answer": 70,
+  "solution": [
+   "Without the switches: P, R1, R2, R3, R4, Q. That is 5 links with 2 cards each: m = 10.",
+   "Four routers: t = 64 − 4 = 60.",
+   "10 + 60 = **70**."
+  ],
+  "concept": "Switches have no address on the frame and do not touch the TTL.",
+  "common_wrong": [
+   {
+    "answer": 72,
+    "why": "The two switches were counted as ends of links, and the TTL was lowered by 6: 14 + 58."
+   },
+   {
+    "answer": 66,
+    "why": "Each router has two cards here, one for each link."
+   }
+  ],
+  "blocks": [
+   "ex-hops-count",
+   "trick-ends"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match the protocol with what it gives. Protocols: (P) ARP, (Q) DNS, (R) DHCP, (S) ICMP. Uses: (1) a report that a packet could not be delivered, (2) the hardware address of a neighbour, (3) the IP address that belongs to a name, (4) an IP address for a new host.",
+  "options": [
+   {
+    "l": "A",
+    "t": "P-3, Q-2, R-4, S-1"
+   },
+   {
+    "l": "B",
+    "t": "P-2, Q-3, R-4, S-1"
+   },
+   {
+    "l": "C",
+    "t": "P-2, Q-4, R-3, S-1"
+   },
+   {
+    "l": "D",
+    "t": "P-4, Q-3, R-2, S-1"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "ARP asks for the MAC address of a neighbour: P-2.",
+   "DNS turns a name into an address: Q-3.",
+   "DHCP lends an address: R-4. ICMP reports: S-1."
+  ],
+  "concept": "Ask of each protocol: what does it have, and what does it give?",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This gives ARP the job of DNS. ARP never sees a name."
+   },
+   {
+    "answer": "C",
+    "why": "DHCP lends an address of one's own; it does not look one up for a name."
+   }
+  ],
+  "blocks": [
+   "fig-missing"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A host has an IP address. It can ping its gateway and the far server 198.51.100.80, but its browser cannot open http://www.example.com, whose address is 198.51.100.80. No firewall is in use. Which single faults can explain this?",
+  "options": [
+   {
+    "l": "A",
+    "t": "ARP does not work"
+   },
+   {
+    "l": "B",
+    "t": "The DNS server does not answer"
+   },
+   {
+    "l": "C",
+    "t": "A router has no route to the server's network"
+   },
+   {
+    "l": "D",
+    "t": "No web server program runs on the server"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Both pings work, so DHCP, ARP, NAT and the routes are fine: not A and not C.",
+   "The page needs two things more: the name must be found, and a program must wait at port 80. Either one can be missing."
+  ],
+  "concept": "The fault is in what the failing test needs and the good one does not.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Without ARP the ping to the gateway would fail."
+   },
+   {
+    "answer": "C",
+    "why": "The ping to the server used the same route."
+   }
+  ],
+  "blocks": [
+   "fig-missing",
+   "trick-first"
+  ],
+  "source": "nexora"
  }
 ]

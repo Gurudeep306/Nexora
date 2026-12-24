@@ -23,6 +23,17 @@ fig("ex-order-other", "order", "The image is somewhere else", states=["empty"], 
 fig("ex-trips-ms", "budget", "In milliseconds", dns=[5, 30, 40], rtt=60, tls=0, kbytes=50, mbps=10)
 fig("ex-trips-best", "apps/time", "Six objects, address unknown", objects=6, connections=3, dns=2, fixed=["objects", "connections", "dns"])
 
+# The whole network in one run
+fig("hops", "hops", "The request, hop by hop", packet="get")
+fig("missing", "missing", "Which one is missing?", "Break another part.")
+fig("ex-hops-back", "hops", "The answer, on its way home", packet="synAck")
+fig("ex-hops-dns", "hops", "The question for the name", packet="query")
+for name in ("hops", "ex-hops-back", "ex-hops-dns"):
+    FIGS[f"cn-13-{name}"]["wide"] = True
+fig("ex-missing-dns", "missing", "Numbers work, names do not", fixed="DNS")
+fig("ex-missing-nat", "missing", "Silence behind the gateway", fixed="NAT")
+fig("ex-missing-program", "missing", "The machine is there, the page is not", fixed="Program")
+
 # The finale: acts of at most 14 steps, one after the other. Each is also a figure of its own.
 ACTS = []
 
@@ -49,6 +60,13 @@ act("map", "Draw the whole map")
 act("prefix", "Which way?")
 act("pieces", "A link too narrow")
 act("reports", "Errors come back")
+act("connect", "Connect, ask, answer")
+act("windows", "Do not wait")
+act("full", "The road is full")
+act("locked", "Lock the letter")
+act("others", "Mail and files")
+act("first", "Everything at once: 1")
+act("second", "Everything at once: 2")
 FIGS["cn-13-whole"] = {"kind": "network", "title": "The whole network in one run", "acts": ACTS}
 
 

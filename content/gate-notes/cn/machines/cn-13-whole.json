@@ -17,6 +17,13 @@
   "cn-13-act-map",
   "cn-13-act-prefix",
   "cn-13-act-pieces",
-  "cn-13-act-reports"
+  "cn-13-act-reports",
+  "cn-13-act-connect",
+  "cn-13-act-windows",
+  "cn-13-act-full",
+  "cn-13-act-locked",
+  "cn-13-act-others",
+  "cn-13-act-first",
+  "cn-13-act-second"
  ]
 }

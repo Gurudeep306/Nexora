@@ -1,0 +1,8 @@
+{
+ "kind": "network",
+ "view": "journey/missing",
+ "title": "Numbers work, names do not",
+ "data": {
+  "fixed": "DNS"
+ }
+}

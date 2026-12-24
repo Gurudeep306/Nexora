@@ -1,6 +1,7 @@
 """Chapter 13, one click: the order of the packets and every time, worked out by trying all orders and by running the clock."""
 from itertools import permutations
 
+import _ch13_whole as whole
 from _libapp import Practice, fetch
 from _tricks import finish, proves
 
@@ -89,5 +90,8 @@ p.is_("01-q02", {"A": after("DNS2"), "B": after("DNS"), "C": after("SYN2"), "D":
 p.is_("01-q03", close(7, 4, 3))
 p.is_("01-q04", clock([4, 26, 50], 80, 100, 8, 1))
 p.is_("01-q05", (90 + 2 * 50) - 50)
+p.done()
+p = Practice("13-whole-journey", "02")
+whole.practice(p)
 p.done()
 finish("13-whole-journey")
