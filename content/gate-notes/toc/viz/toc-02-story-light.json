@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "title": "A light that cannot count",
+ "width": 640,
+ "height": 256,
+ "narrow": {
+  "width": 340,
+  "height": 236,
+  "below": 560
+ },
+ "intro": "One button, one light. Each press changes it. The row below shows the presses, and the light has no idea how long that row is.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "hand",
+   "label": "Button",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "l",
+   "type": "icon",
+   "icon": "power",
+   "label": "Light: off",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "link0",
+   "type": "arrow",
+   "from": "h",
+   "to": "l",
+   "tone": "ink"
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 193,
+   "y": 132,
+   "w": 59,
+   "h": 38,
+   "label": "press",
+   "size": 15,
+   "narrow": {
+    "x": 43,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 258,
+   "y": 132,
+   "w": 59,
+   "h": 38,
+   "label": "press",
+   "size": 15,
+   "narrow": {
+    "x": 108,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 59,
+   "h": 38,
+   "label": "press",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 388,
+   "y": 132,
+   "w": 59,
+   "h": 38,
+   "label": "press",
+   "size": 15,
+   "narrow": {
+    "x": 238,
+    "y": 116
+   }
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 202,
+   "narrow": {
+    "x": 170,
+    "y": 184
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 238,
+   "narrow": {
+    "x": 170,
+    "y": 218
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Before anyone presses, the light is off. Zero presses.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "text": "0 presses: even"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Off"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The first press turns it on.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Light: on"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 press: odd"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "On"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second press turns it off. It is now exactly as it was in the morning. Two presses or none, the light cannot tell.",
+   "patches": [
+    {
+     "id": "l",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Light: off"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "2 presses: even"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Off again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Third press: on. The light never stored a number. It holds one fact, even or odd, and that fact is enough for the next press.",
+   "patches": [
+    {
+     "id": "l",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Light: on"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "3 presses: odd"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One fact, not a number"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So after 1,001 presses? 1,001 is odd, and the light is on. A machine with two states has answered a question about any number of presses.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1,001 presses: odd"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two states answer for any length"
+     }
+    }
+   ]
+  }
+ ]
+}

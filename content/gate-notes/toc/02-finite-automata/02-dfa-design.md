@@ -17,10 +17,42 @@ sources:
 updated: "2026-12-22"
 ---
 
-GATE keeps asking one question: *how many states does the smallest DFA have?* The language changes,
-but there are only a few families. Recognise the family and the machine almost draws itself.
+A door opens when the last four keys pressed were 1212. Someone types 1, 2, 1, then 1 by mistake, and goes on with 2, 1, 2. Should the
+door open? It should. Many first designs of this lock stay shut. Where did they forget too much?
+
+:::why{#why-dfa-design}
+- **The problem:** you have a rule in words, and you need a machine for it. The fewer states, the cheaper the lock.
+- **The obvious way:** draw circles, try a few strings, add an arrow where it fails.
+- **Where it hurts:** you never know when you are finished. A forgotten case shows up only after the lock is in the door, and you cannot say if a smaller machine exists.
+- **The idea:** ask one question before drawing anything: **what is the least I must remember?** Every answer becomes one state, and the arrows follow from it.
+:::
+
+:::viz{#story-lock-viz spec="toc-02-story-lock" mode="animate"}
+:::
+
+:::terms{#terms-dfa-design}
+- **Minimal DFA:** the one with the fewest states for its language. A dead state counts too.
+- **Dead state:** nothing that follows can lead to a yes any more.
+- **Live state:** a yes is still possible.
+- **Prefix, suffix:** a piece at the start of a string, a piece at its end.
+- **Remainder:** what is left after dividing. 17 divided by 5 leaves 2.
+:::
+
+:::world{#world-dfa-design}
+- **Find in a text:** the search for a fixed word can run as an “ends with” machine that reads each letter once and never goes back.
+- **Password rules:** “at least one digit and one capital letter” is two small memories running side by side.
+- **Error checks:** many check digits are a remainder that is updated with every new digit.
+:::
 
 ## One question designs every DFA
+
+**Try the question on three rules** before you look at the table:
+
+- “Ends with 0”: only the last symbol matters. Two memories, two states.
+- “Even length”: only even or odd. Two states again, for another reason.
+- “As many 0s as 1s”: the difference can be 1, 2, 3 and so on without end. There is **no** finite list, so no DFA exists. Chapter 5 is about such rules.
+
+All questions of this kind in GATE come from a few families. Read the middle column first:
 
 Ask: **what is the least I must remember about the string so far?** Each different answer is one state.
 
@@ -43,6 +75,9 @@ In every figure below, *Build it* gives the reason for each arrow, and you can c
 the number and watch a new machine being designed.
 
 ## Starts with a given string
+
+**Picture it:** a guard at a gate with a password. He listens to your first words only. Right: walk in and say what you like. Wrong: nothing you
+add will help.
 
 **Spot it:** the string is fixed at the front: $w\Sigma^*$.
 
@@ -129,10 +164,14 @@ Three states after the front, two before it (ε and `a`), and one dead.
 
 ## Ends with a given string
 
+**Picture it:** the door lock above. It does not know which key will be your last, so after **every** key it must be ready to open.
+
 **Spot it:** $\Sigma^* w$, or “the last two symbols are…”.
 
 The machine cannot know which symbol is the last. So it must always be ready: keep the longest end
 of the string that is also a start of $w$.
+
+For the code 1212, after `121` and a wrong 1: is everything lost? No. The new 1 can itself be the first key of the code. Keep it.
 
 :::machine{#fig-ends spec="toc-02-ends-with" depth="quick"}
 :::
@@ -243,6 +282,9 @@ Count the 0s at the end: 0, 1, 2, and “3 or more”.
 
 ## The first and the last symbol together
 
+**Picture it:** a round trip. “Did you come back to the town where you started?” To answer at the end, you must have kept the first town in
+mind all the way.
+
 **Spot it:** “starts and ends with the same symbol”, “starts with a and ends with b”.
 
 The first symbol is needed at the very end, so it must never be forgotten. Split into one branch per
@@ -338,6 +380,8 @@ Both branches end in the same accepting loop.
 :::
 
 ## Contains a substring
+
+**Picture it:** a smoke alarm. It waits for one pattern. Once it has seen it, the alarm stays on, whatever comes after.
 
 **Spot it:** $\Sigma^* w \Sigma^*$, “has … as a substring”.
 
@@ -444,6 +488,8 @@ $3 + 2 + 1 = 6$ states, not 9.
 :::
 
 ## Never contains a substring
+
+**Picture it:** a game with one forbidden move. All is well until somebody makes it. Then the game is over for good.
 
 **Spot it:** “does not contain”, “no three consecutive”, “at most two in a row”.
 
@@ -553,6 +599,8 @@ States: free, just read 1, one 0 since, and dead.
 
 ## The k-th symbol from the start
 
+**Picture it:** “the third house on this street must be red”. You count houses, look at one, and after that the colours do not matter.
+
 **Spot it:** $\{w_1\, a\, w_2 : \lvert w_1\rvert = 2, \ldots\}$, “the third symbol is a”.
 
 Count to the spot, decide once, then count what must still follow.
@@ -650,6 +698,8 @@ The four accepting states stay apart. One b is fatal for 2 but not for 1, `bb` i
 :::
 
 ## Conditions on length
+
+**Picture it:** a clock counts hours and forgets the days. That is why twelve marks are enough for ever. A remainder is such a clock.
 
 **Spot it:** “length exactly $n$”, $(0+1)(0+1)\ldots$, “length divisible by $n$”.
 
@@ -764,6 +814,9 @@ The row is no, yes, no, yes. It already repeats after **two**.
 
 ## Two counts at once
 
+**Picture it:** the hour hand and the minute hand. Each turns in its own circle, and the time is the **pair**. With $m$ positions here and $n$ there,
+there are $m \cdot n$ pairs.
+
 **Spot it:** “number of a's divisible by $m$ **and** number of b's divisible by $n$”.
 
 :::machine{#fig-grid spec="toc-02-two-counts" depth="quick"}
@@ -877,6 +930,8 @@ a moves one step, b moves two.
 
 ## Counts with a limit
 
+**Picture it:** a lift for at most four people. It must tell 0, 1, 2, 3 and 4 apart. Five and fifty are the same to it: too many.
+
 **Spot it:** “exactly one a and at least two b's”, “at most…”, “no more than…”.
 
 A limit does not wrap round. Each count walks along a path, and passing an upper limit is final.
@@ -985,10 +1040,16 @@ $3 \cdot 3 = 9$ states. With “and” it would be $2 \cdot 2 + 1 = 5$.
 
 ## A binary number modulo n
 
+**Picture it:** somebody reads a long binary number to you, bit by bit, and wants to know if it is divisible by 3. You cannot keep the number.
+You can keep its remainder.
+
 **Spot it:** “interpreted as a binary number”, “decimal value of $s$”.
 
 A new bit on the right doubles the number and adds the bit. So the remainder $r$ becomes
 $(2r + b) \bmod n$.
+
+**By hand for `110` and $n = 3$:** start with 0. Bit 1: $2 \cdot 0 + 1 = 1$. Bit 1: $2 \cdot 1 + 1 = 3$, remainder 0. Bit 0: $0$. Remainder 0, and
+`110` is six.
 
 :::machine{#fig-divisible spec="toc-02-divisible" depth="quick"}
 :::
@@ -1094,6 +1155,8 @@ $2r$ is 0 mod 3 exactly when $r$ is. So the same strings are accepted: **3 state
 
 ## One-letter alphabets
 
+**Picture it:** you have only 3-rupee and 5-rupee stamps. Which amounts can you put on a letter? 4 and 7 are impossible, and from 8 on everything works.
+
 **Spot it:** $(111 + 11111)^*$, $\{a^{nk}\}$. A string is just a length.
 
 Count in a line and mark the lengths you can make. Once the pattern repeats, bend the line back.
@@ -1185,6 +1248,8 @@ $3 + 2 = 5$ states. The last arrow goes back to 3.
 :::
 
 ## A running value
+
+**Picture it:** a bank balance. After a hundred payments you do not need the hundred numbers, only the balance now.
 
 **Spot it:** the question defines a product, a sum or a composition of the symbols.
 
@@ -1282,6 +1347,9 @@ s moves it between 1 and 2, t between 2 and 3.
 :::
 
 ## How to be sure it is the smallest
+
+You have a machine with five states. Could somebody clever do it with four? If two states can be told apart by **some** ending, they hold
+different memories, and nobody can merge them.
 
 For any two states, find one ending that is accepted from one and rejected from the other. If every
 pair has such an ending, no state can be removed.
