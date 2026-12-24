@@ -437,8 +437,8 @@ int main(void) {
       before: '#include <stdbool.h>\n#include <stdio.h>\n\ntypedef struct Node { int value; struct Node *left, *right; } Node;\n\nbool has(const Node *t, int x) {',
       lines: ['    while (t != NULL) {', '        if (x == t->value) return true;', '        if (x {{<|>}} t->value) t = t->left;', '        else t = {{t->right|t->left}};', '    }', '    return false;'],
       after:
-        '}\n\nint main(void) {\n    Node a = {3, NULL, NULL}, b = {8, NULL, NULL}, root = {5, &a, &b};\n    printf("%s\\n", has(&root, 3) ? "yes" : "no");\n    printf("%s\\n", has(&root, 2) ? "yes" : "no");\n    return 0;\n}',
-      out: 'yes\nno\n',
+        '}\n\nint main(void) {\nNode low = {1, NULL, NULL}, a = {3, &low, NULL}, b = {8, NULL, NULL}, root = {5, &a, &b};\n    int xs[] = {8, 1, 9};\n    for (int i = 0; i < 3; i++) printf("%s\\n", has(&root, xs[i]) ? "yes" : "no");\n    return 0;\n}',
+      out: 'yes\nyes\nno\n',
     },
   },
   makes: {

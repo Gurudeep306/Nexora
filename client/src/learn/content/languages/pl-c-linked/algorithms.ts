@@ -97,12 +97,13 @@ export const remove: Algorithm = {
     const a = nums(inp.a, [4, 7, 2], 4)
     const x = num(inp.x, 7, -99, 99)
     return trace((t) => {
-      const L = t.list('l', a)
+      const L = t.list('l', a, { showHead: false })
       const id = L.ids()
+      L.ptr('head', id[0])
       t.step('start', `Find ${x}, and remember the node before.`)
       let asked = false
       for (let i = 0; i < id.length; i++) {
-        L.clear().ptr('prev', i ? id[i - 1] : null).ptr('p', id[i]).role(id[i], 'compare')
+        L.clear().ptr('head', i ? undefined : id[0]).ptr('prev', i ? id[i - 1] : undefined).ptr('p', id[i]).role(id[i], 'compare')
         const hit = a[i] === x
         t.step('look', hit ? `${a[i]} is the one.` : `${a[i]} is not ${x}. Go on.`)
         if (!hit) continue
@@ -111,14 +112,14 @@ export const remove: Algorithm = {
         asked = true
         L.clear().role(id[i], 'removed')
         if (i) L.link(id[i - 1], nx).linkRole(id[i - 1], 'write')
-        else L.setHead(nx)
+        else L.setHead(nx).ptr('head', nx)
         t.step('skip', i ? `${a[i - 1]} now points to ${nx ? a[i + 1] : 'nothing, NULL'}. ${x} is out of the list, but still in memory.` : `head moves on. ${x} is out of the list, but still in memory.`)
-        L.clear().ptr('p', undefined).ptr('prev', undefined).remove(id[i])
+        L.clear().ptr('p', undefined).ptr('prev', undefined).remove(id[i]).ptr('head', L.head)
         t.step('free', 'free gives its memory back.')
         t.step('after', 'No other node was touched.')
         return
       }
-      L.clear().ptr('p', null)
+      L.clear().ptr('p', null).ptr('prev', undefined).ptr('head', id[0])
       t.ask({ q: 'p is NULL. What was found?', answer: 'nothing', wrong: ['the last node'], why: 'The whole list was looked at.' })
       t.step('after', `${x} is not in the list. Nothing changes.`)
     }, { snug: true })

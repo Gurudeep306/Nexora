@@ -187,7 +187,7 @@ const tree: Page = {
       },
     },
     { t: 'breakit', id: 'grow', title: 'It does not grow', say: 'It should print 3 5 8.' },
-    { t: 'arrange', id: 'has', title: 'Is it in there?', goal: 'Write the search: go left or right until it is found or there is no way on. It prints yes, then no.' },
+    { t: 'arrange', id: 'has', title: 'Is it in there?', goal: 'Write the search: go left or right until it is found or there is no way on. It prints yes, yes, no.' },
     {
       t: 'make',
       id: 'height',
