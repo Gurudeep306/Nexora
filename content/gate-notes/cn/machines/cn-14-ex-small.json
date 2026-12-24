@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "revision/block",
+  "title": "A block of sixteen",
+  "data": {
+    "tries": [
+      "192.168.1.77/28"
+    ]
+  }
+}

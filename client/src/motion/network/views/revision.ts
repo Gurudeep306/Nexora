@@ -2,7 +2,7 @@
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type Panel, type PlotPanel, type TablePanel, type Tone } from '../picture.ts'
 import { minFrame, pureAloha, slottedAloha } from '../rules/access.ts'
-import { broadcastOf, ipBits, maskOf, networkOf, parseIp, showIp, usableHosts } from '../rules/ip.ts'
+import { blockSize, broadcastOf, ipBits, maskOf, networkOf, parseIp, showIp, usableHosts } from '../rules/ip.ts'
 import { bitsFor, efficiency, windowFor } from '../rules/window.ts'
 
 const short = (x: number, digits = 3) => String(Number(x.toPrecision(digits)))
@@ -67,6 +67,27 @@ const DOUBTS: Record<string, Doubt> = {
     tests: [
       { name: 'One packet, one link', why: 'It is sent once, and that is all: one Tt.', seen: '1 Tt', gives: [`${1 + 1 - 1} Tt`, `${1 + 1} Tt`] },
       { name: 'Two packets, two links', why: 'The first crosses link 1, then link 2. The second follows one step behind. Together three steps.', seen: '3 Tt', gives: [`${2 + 2 - 1} Tt`, `${2 + 2} Tt`] },
+    ],
+  },
+  ack: {
+    name: 'An ACK with a size', ask: 'Trick: η = k / (k + 2) for a = 1 / k', tex: [String.raw`\frac{T_t}{T_t + 2T_p + T_{ack}}`, String.raw`\frac{k}{k+2}`],
+    tests: [
+      { name: 'The ACK takes no time', why: 'Tt = 8, Tp = 1, so k = 8. The cycle is 8 + 1 + 1 = 10. The trick is right.', seen: '8/10', gives: [`8/${8 + 2}`, `8/${8 + 2}`] },
+      { name: 'Now the ACK takes 1', why: 'One word of the question changed. The cycle is 8 + 1 + 1 + 1 = 11, and the trick still says 10.', seen: '8/11', gives: [`8/${8 + 2 + 1}`, `8/${8 + 2}`] },
+    ],
+  },
+  hole: {
+    name: 'A block with a hole', ask: 'Trick: a route owns 2^(32−p) addresses', tex: [String.raw`2^{32-p} - \text{blocks inside}`, String.raw`2^{32-p}`],
+    tests: [
+      { name: 'One route alone', why: 'Only 10.0.0.0/24 is in the table. All 256 addresses go its way.', seen: '256', gives: [String(blockSize({ first: 0, length: 24 })), String(blockSize({ first: 0, length: 24 }))] },
+      { name: 'A longer prefix inside', why: '10.0.0.64/26 joins the table with another next hop. Its 64 addresses now leave there: the longest prefix wins.', seen: '192', gives: [String(blockSize({ first: 0, length: 24 }) - blockSize({ first: 0, length: 26 })), String(blockSize({ first: 0, length: 24 }))] },
+    ],
+  },
+  switch: {
+    name: 'Switch or router', ask: 'Trick: frames = machines between + 1', tex: [String.raw`\text{routers} + 1`, String.raw`\text{machines} + 1`],
+    tests: [
+      { name: 'Three routers in a row', why: 'Each opens the frame and builds a new one: four frames. Both counts agree.', seen: '4', gives: ['4', '4'] },
+      { name: 'One of them is a switch', why: 'Two routers and a switch. The switch passes the frame on as it is, so there are only three.', seen: '3', gives: ['3', '4'] },
     ],
   },
 }
