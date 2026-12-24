@@ -171,6 +171,51 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       return <Opening kind="terms" rows={b.items.map((x) => ({ label: x.term, md: x.md }))} />
     case 'world':
       return <Opening kind="world" rows={b.items.map((x) => ({ label: x.place, md: x.md }))} />
+    case 'think':
+      return (
+        <section className="lbi-think" aria-label={b.title ?? 'How to think of it yourself'}>
+          <span className="nx-aside-label">{b.title ?? 'How to think of it yourself'}</span>
+          <ol>
+            {b.items.map((x, i) => (
+              <li key={i}>
+                <p className="lbi-think-ask">
+                  <Inline text={x.ask} />
+                </p>
+                <Markdown md={x.md} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    case 'examples':
+      return (
+        <section className="op-card" aria-label={b.title ?? 'More examples'}>
+          <span className="nx-aside-label">{b.title ?? 'More examples: try, then open'}</span>
+          {b.items.map((x, i) => (
+            <details key={i} className="lbi-example">
+              <summary>
+                <span className="lbi-example-ask">
+                  <b>{x.title}</b>
+                  <span>
+                    <Inline text={x.ask} />
+                  </span>
+                </span>
+                <ChevronRight className="nr-deeper-chev" aria-hidden="true" />
+              </summary>
+              <ol className="nx-steps">
+                {x.work.map((w, k) => (
+                  <li key={k}>
+                    <Markdown md={w} />
+                  </li>
+                ))}
+              </ol>
+              <p className="lbi-example-answer">
+                <b>Answer:</b> <Inline text={x.answer} />
+              </p>
+            </details>
+          ))}
+        </section>
+      )
     case 'deeper':
       return (
         <details className="nr-deeper">

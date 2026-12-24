@@ -330,6 +330,8 @@ export interface Algorithm {
   run: (inp: Inputs) => Frame[]
   /** What each colour means in this animation, where the generic word would mislead. */
   legend?: Partial<Record<Role, string>>
+  /** A picture of the everyday problem behind the lesson (docs/teaching/FLOW.md §5). Its code may be plain steps only. */
+  story?: true
   /** Random input generator (for the shuffle button). */
   random?: () => Record<string, string>
 }
