@@ -110,13 +110,15 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
     else nodes.current.delete(id)
   }
   const k = lay && width ? Math.min(1, width / lay.w) : 1
+  // A picture with a handle to pull is a group: inside an image nothing could be reached.
+  const handles = useMemo(() => lay?.steps.some((its) => its.some((it) => it.k === 'point' && it.drag)), [lay])
   const tex = items.filter((it): it is Tex => it.k === 'tex')
   return (
     <div className="nt" ref={box}>
       {lay && (
         <div className="nt-in" style={{ height: lay.h * k }}>
           <div style={{ width: lay.w, height: lay.h, transform: k < 1 ? `scale(${k})` : undefined, transformOrigin: '0 0' }}>
-            <svg className="nt-svg" width={lay.w} height={lay.h} viewBox={`0 0 ${lay.w} ${lay.h}`} role="img" aria-label={stage.label} style={{ '--nt-hatch': `url(#nt-hatch-${mine})` } as CSSProperties}>
+            <svg className="nt-svg" width={lay.w} height={lay.h} viewBox={`0 0 ${lay.w} ${lay.h}`} role={handles ? 'group' : 'img'} aria-label={stage.label} style={{ '--nt-hatch': `url(#nt-hatch-${mine})` } as CSSProperties}>
               <defs>
                 <pattern id={`nt-hatch-${mine}`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <path className="nt-hatch-line" d="M0 0V6" />

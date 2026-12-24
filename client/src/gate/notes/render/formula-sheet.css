@@ -15,7 +15,7 @@
 :root[data-ui='ink'] .rf-prose .fs :is(.fs-when, .fs-wrong) { margin: 0; font: 400 14px/21px var(--font-ui); color: var(--text-2); }
 .fs-wrong b { font-weight: 600; color: var(--err); }
 .fs-tex { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 8px 0; color: var(--text); }
-:root[data-ui='ink'] .rf-prose .fs .fs-tex .katex-display { margin: 0; text-align: start; }
+:root[data-ui='ink'] .rf-prose .fs .fs-tex .katex-display { margin: 0; overflow: visible; text-align: start; }
 :root[data-ui='ink'] .rf-prose .fs .fs-tex .katex-display > .katex { text-align: start; }
 .fs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 4px; }
 .fs-marks { display: flex; gap: 8px; margin-inline-start: auto; }

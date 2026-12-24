@@ -4,7 +4,7 @@
   the lesson that makes it; its worked example is one click away. "Test me" covers
   the formulas and remembers, on this device, which ones were not known yet.
 */
-import { Suspense, useState } from 'react'
+import { Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FigureByKind } from '@/motion/FigureByKind'
 import { NOTES_ROUTES } from '../api'
@@ -63,6 +63,18 @@ function Entry({ f, subject, covered, mark, onMark }: { f: FormulaEntry; subject
   const [open, setOpen] = useState(false)
   const [seen, setSeen] = useState(false)
   const hidden = covered && !seen
+  const tex = useRef<HTMLDivElement>(null)
+  const [wide, setWide] = useState(false)
+  // Only a formula too long for its place is a stop for the keyboard.
+  useLayoutEffect(() => {
+    const el = tex.current
+    if (!el) return
+    const measure = () => setWide(el.scrollWidth > el.clientWidth + 1)
+    const look = new ResizeObserver(measure)
+    look.observe(el)
+    void document.fonts.ready.then(measure)
+    return () => look.disconnect()
+  }, [hidden])
   return (
     <article className="fs-item">
       <div className="fs-words">
@@ -71,7 +83,7 @@ function Entry({ f, subject, covered, mark, onMark }: { f: FormulaEntry; subject
           <Said text={f.when} />
         </p>
       </div>
-      <div className="fs-tex">
+      <div className="fs-tex" ref={tex} {...(wide ? { tabIndex: 0, role: 'group', 'aria-label': `${f.name}, scrolls sideways` } : {})}>
         {hidden ? (
           <button type="button" className="fs-btn" onClick={() => setSeen(true)}>
             Show the formula
