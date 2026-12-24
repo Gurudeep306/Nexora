@@ -5138,6 +5138,7 @@
           "reason": "One /25 and two /26 blocks, all aligned and disjoint — feasible."
         }
       ],
+      "shortcut": "A /25 can start only at 0 or 128. (A) and (B) have a /25 at 64, and (C) has a /26 at 224, which is no multiple of 64. Only (D) is left.\n\n- **Works when:** the options are full plans.\n- **Fails when:** all starts are good. Then blocks can still overlap: 0/25 and 64/26 both look right alone.",
       "pitfalls": [
         "Ignoring alignment: a /26 must start at .0, .64, .128 or .192."
       ],

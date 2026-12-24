@@ -1,7 +1,7 @@
 /* The figures of chapter 6, IP addressing (docs/ui/network-figures.md). The pictures are made in ../ip/. */
 import { view, type Task, type Views } from '../../compiler/view.ts'
 import { alignLesson, joinLesson, maskLesson, rangeLesson, readNeeds, readRoutes, routeLesson, sameLesson, shareLesson } from '../ip/addressing.ts'
-import { deviceLesson, handsLesson, needLesson, patternsLesson, toBitsLesson, writeLesson, type Hand, type Setup } from '../ip/making.ts'
+import { deviceLesson, handsLesson, hopsLesson, needLesson, patternsLesson, toBitsLesson, writeLesson, type Hand, type Setup } from '../ip/making.ts'
 import { classLesson, drawingLesson, frontLesson, masksLesson, specialLesson, splitLesson, uniqueLesson, type Drawing } from '../ip/spaces.ts'
 import { broadcastOf, lookUp, networkOf, parseIp, showIp, usableHosts } from '../rules/ip.ts'
 
@@ -162,6 +162,10 @@ export const views: Views = {
   join: view<{ tries: { name: string; lines: string[] }[] }>({
     controls: (d) => [{ kind: 'lines', key: 'blocks', label: 'Blocks, one on each line', tries: d.tries, max: 170 }],
     make: (_, i) => joinLesson(lines(i.blocks)),
+  }),
+  hops: view<Record<string, never>>({
+    controls: () => [{ kind: 'choice', key: 'to', label: 'Packet for', options: [['server', 'the web server'], ['resolver', 'the DNS server']] }],
+    make: (_, i) => hopsLesson(i.to === 'resolver' ? 'resolver' : 'server'),
   }),
   route: view<{ addresses: string[]; table: string[] }>({
     controls: (d) => [{ kind: 'text', key: 'address', label: 'Packet for', tries: d.addresses, max: 15 }, { kind: 'lines', key: 'table', label: 'Forwarding table', tries: [{ name: 'Our table', lines: d.table }], max: 220 }],

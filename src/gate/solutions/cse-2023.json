@@ -10159,7 +10159,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Check the most specific entry first: .64/27 covers .64–.95, and 118 is outside; next is 200.150.68.0/24, which contains .118 → interface 3.",
+      "shortcut": "Longest first. /27 from 64 holds 64 to 95, and 118 is not there. The /24 of 200.150.68 holds it: interface **3**.\n\n- **Works when:** the longest rows are tested first.\n- **Fails when:** the address is .68.90. Then the /27 holds it and the answer is 4.",
       "pitfalls": [
         "Choosing interface 4 because 200.150.68.64 \"looks closest\" — a /27 covers only 32 addresses (.64–.95).",
         "Taking the first matching row (interface 1) instead of the longest prefix."

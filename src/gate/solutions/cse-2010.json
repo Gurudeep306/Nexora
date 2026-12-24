@@ -3877,6 +3877,7 @@
           "reason": "Top three bits 011 vs 010 — 10.105.1.96 vs 10.105.1.64, so this mask must not be used."
         }
       ],
+      "shortcut": "Divide 113 and 91 by the steps 256, 128, 64 and 32: 0 and 0, 0 and 0, 1 and 1, then 3 and 2. Only the last pair differs, so 255.255.255.224 must not be used: option (D).\n\n- **Works when:** the addresses differ only in the last octet.\n- **Fails when:** they differ in an earlier octet. Then every mask that ends in the last octet separates them.",
       "pitfalls": [
         "The question asks which mask should **not** be used."
       ],

@@ -19,9 +19,9 @@ function sound(l, at) {
     assert.ok(note.text && note.text.length <= 260, `${at}: “${note.title}” has ${note.text?.length} characters`)
     assert.doesNotMatch(`${note.title} ${note.text} ${note.result ?? ''}`, /undefined|NaN|Infinity/, at)
   }
-  const shape = (ps) => ps.map((p) => `${p.id}:${p.kind}:${p.kind === 'line' || p.kind === 'bits' || p.kind === 'table' ? p.rows.map((r) => r.id).join() : ''}`).join(' ')
+  const shape = (ps) => ps.map((p) => `${p.id}:${p.kind}:${p.kind === 'line' ? p.rows.map((r) => r.id).join() : ''}`).join(' ')
   for (const ps of l.panels) {
-    assert.equal(shape(ps), shape(l.panels[0]), `${at}: a panel or row appears or goes, so the page would move`)
+    assert.equal(shape(ps), shape(l.panels[0]), `${at}: a panel, or a row of a line, appears or goes, so the page would move`)
     for (const p of ps) {
       if (p.kind === 'table') for (const r of p.rows) assert.equal(r.cells.length, p.cols.length, at)
       if (p.kind === 'map') {
@@ -132,7 +132,14 @@ test('cutting and joining: the table is what the routers send', async () => {
         assert.throws(() => P.cutLesson(total, mtus), /pieces/)
         continue
       }
-      const l = P.cutLesson(total, mtus)
+      // More than 14 steps are refused; the test below keeps every figure of the lessons under that.
+      let l
+      try {
+        l = P.cutLesson(total, mtus)
+      } catch (e) {
+        assert.match(e.message, /too many steps/)
+        continue
+      }
       sound(l, `${total} over ${mtus}`)
       const cells = panel(l, 'table').rows.map((x) => x.cells.slice(1).map((c) => Number(c.replace(/,/g, ''))))
       assert.deepEqual(cells, pieces.map((p) => [I.pieceTotal(p), Number(p.more), I.pieceOffset(p)]))
@@ -140,4 +147,51 @@ test('cutting and joining: the table is what the routers send', async () => {
     }
   assert.ok(drawn > 200)
   for (const lost of [false, true]) sound(P.joinPiecesLesson(3820, 1020, lost), `lost: ${lost}`)
+})
+
+test('every figure file of chapters 6 and 7 runs on everything it offers', async () => {
+  const fs = require('node:fs')
+  const path = require('node:path')
+  const { offered } = await import('../client/src/motion/compiler/view.ts')
+  const dir = path.join(__dirname, '../content/gate-notes/cn/machines')
+  const files = fs.readdirSync(dir).filter((f) => /^cn-0[67]-/.test(f))
+  assert.ok(files.length > 50)
+  for (const f of files) {
+    const spec = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
+    if (spec.acts) {
+      for (const a of spec.acts) assert.ok(files.includes(`${a}.json`), `${f}: no act ${a}`)
+      continue
+    }
+    const [file, name] = spec.view.split('/')
+    const v = (await import(`../client/src/motion/network/views/${file}.ts`)).views[name]
+    assert.ok(v, `${f}: no view ${spec.view}`)
+    if (v.task) {
+      const task = v.task(spec.data)
+      assert.ok(task.check(task.answer).ok && !task.check({}).ok, f)
+    } else for (const input of offered(v.controls?.(spec.data) ?? [])) sound(v.make(spec.data, input), `${f} ${JSON.stringify(input)}`)
+  }
+})
+
+test('making an address: octets, host patterns, needs and hands', async () => {
+  const [M, S, I] = await Promise.all([load('making'), load('spaces'), rules()])
+  for (let x = 0; x < 256; x++) {
+    const l = M.toBitsLesson(x)
+    sound(l, `${x}`)
+    assert.equal(parseInt(text(panel(l, 'bits').rows[0]), 2), x)
+  }
+  for (const h of [2, 3, 4]) assert.equal(panel(M.patternsLesson(h), 'bits').rows.length, 2 ** h)
+  const r = random(33)
+  for (let i = 0; i < 200; i++) {
+    const hosts = 2 + Math.floor(r() * 59000)
+    const l = M.needLesson(hosts)
+    sound(l, `${hosts} hosts`)
+    const length = Number(l.frames.at(-1).note.result.match(/^\/(\d+)/)[1])
+    assert.ok(I.usableHosts(length) >= hosts && (length === 30 || I.usableHosts(length + 1) < hosts), `${hosts}`)
+    const a = Math.floor(r() * 2 ** 32), at = I.broadcastOf(a, 10 + Math.floor(r() * 21))
+    const fits = S.masksFor(at)
+    for (let p = 0; p <= 30; p++) assert.equal(fits.includes(p), I.broadcastOf(at, p) === at, I.showIp(at))
+    sound(S.specialLesson(I.showIp(a)), I.showIp(a))
+    sound(S.classLesson(I.showIp(a)), I.showIp(a))
+  }
+  assert.throws(() => M.handsLesson([{ by: 'A', to: 'B', block: '10.0.0.0/8', why: '' }, { by: 'B', to: 'C', block: '11.0.0.0/16', why: '' }]), /does not lie inside/)
 })

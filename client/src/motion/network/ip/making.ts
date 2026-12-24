@@ -176,3 +176,34 @@ export function deviceLesson(setup: Setup): NetLesson {
   }
   return l.done()
 }
+
+/* ── Hop by hop: every router looks up again ── */
+
+interface Way { to: string; next: string; machine: Name }
+const lan = (m: Name, port: string) => { const p = (MACHINES[m].ports as Record<string, { ip: string; bits: number }>)[port]; return `${showIp(networkOf(parseIp(p.ip), p.bits))}/${p.bits}` }
+const TABLES: [Name, Way[]][] = [
+  ['home', [{ to: lan('home', 'lan'), next: 'direct', machine: 'switch' }, { to: 'default', next: MACHINES.r1.ports.home.ip, machine: 'r1' }]],
+  ['r1', [{ to: lan('r1', 'home'), next: 'direct', machine: 'home' }, { to: lan('r1', 'resolver'), next: 'direct', machine: 'resolver' }, { to: lan('r2', 'lan'), next: MACHINES.r2.ports.r1.ip, machine: 'r2' }]],
+  ['r2', [{ to: lan('r2', 'lan'), next: 'direct', machine: 'server' }, { to: 'default', next: MACHINES.r1.ports.r2.ip, machine: 'r1' }]],
+]
+
+export function hopsLesson(target: 'server' | 'resolver'): NetLesson {
+  const goal = MACHINES[target].ports.lan.ip, only: Name[] = ['laptop', 'switch', 'home', 'r1', 'resolver', 'r2', 'server']
+  const rows = Math.max(...TABLES.map(([, t]) => t.length))
+  const show = (at: Name, via: Name[] | undefined, t: Way[], hot = -1, tone: Tone = 'now'): Panel[] => [
+    world({ only, packets: [{ id: 'p', at, via, name: 'IP', tone }] }),
+    table('table', ['Network', 'Next hop'], Array.from({ length: rows }, (_, i) => ({ cells: t[i] ? [t[i].to, t[i].next] : ['', ''], tone: i === hot ? 'now' : undefined }))),
+  ]
+  const l = net('Hop by hop')
+  l.step('The laptop knows one way out', `${goal} is not near, so the packet goes to the gateway. The laptop knows nothing about the way behind it.`, show('home', ['switch'], []))
+  for (const [m, t] of TABLES) {
+    const a = parseIp(goal)
+    const hit = t.findIndex((w) => w.to !== 'default' && holds(parseBlock(w.to), a))
+    const i = hit >= 0 ? hit : t.findIndex((w) => w.to === 'default')
+    const w = t[i], name = MACHINES[m].name
+    l.step(`${name}: ${w.to === 'default' ? 'by default' : w.to}`, w.next === 'direct' ? `The target is on a network of ${name} itself. So it delivers the packet to the host.` : hit >= 0 ? `This row holds ${goal}. The next hop is ${w.next}, a router on a link of ${name}.` : `No network row holds ${goal}. The next hop is ${w.next}.`, show(m, undefined, t, i))
+    if (w.next === 'direct') break
+  }
+  l.step('It has arrived', 'Every router made one small decision with its own table. The answer may even take another way back.', show(target, undefined, []), { result: `${goal} reached` })
+  return l.done()
+}
