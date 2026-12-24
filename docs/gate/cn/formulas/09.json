@@ -88,5 +88,35 @@
     "lesson": "ports-and-udp",
     "derive": "fig-sum",
     "example": "ex-sum"
+  },
+  {
+    "id": "rttvar",
+    "name": "Deviation of the round trip time",
+    "tex": "\\text{RTTVAR} = \\tfrac34\\,\\text{RTTVAR} + \\tfrac14\\,|\\text{SRTT} - R|",
+    "when": "from the second sample on; the first gives R/2",
+    "wrong": "with the new SRTT: the deviation is computed first",
+    "lesson": "tcp-loss-and-timer",
+    "derive": "fig-timer",
+    "example": "ex-timer"
+  },
+  {
+    "id": "srtt",
+    "name": "Smoothed round trip time",
+    "tex": "\\text{SRTT} = \\tfrac78\\,\\text{SRTT} + \\tfrac18\\,R",
+    "when": "from the second sample on; the first gives R",
+    "wrong": "weights swapped: 7/8 stays on the old value",
+    "lesson": "tcp-loss-and-timer",
+    "derive": "fig-timer",
+    "example": "ex-timer"
+  },
+  {
+    "id": "rto",
+    "name": "Retransmission timeout",
+    "tex": "\\text{RTO} = \\text{SRTT} + 4 \\cdot \\text{RTTVAR}",
+    "when": "no repeat was needed; each timeout doubles it",
+    "wrong": "2 × RTT: only the oldest rule, use it when a question gives it",
+    "lesson": "tcp-loss-and-timer",
+    "derive": "fig-timer",
+    "example": "ex-timer"
   }
 ]

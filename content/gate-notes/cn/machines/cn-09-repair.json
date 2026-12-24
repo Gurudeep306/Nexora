@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/repair",
+  "title": "Timer or three duplicates?",
+  "hint": "Choose what gets lost.",
+  "data": {
+    "lost": "s2"
+  }
+}

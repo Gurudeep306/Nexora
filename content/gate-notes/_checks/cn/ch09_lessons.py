@@ -3,6 +3,7 @@ import _ch09_connection  # noqa: F401
 import _ch09_ports  # noqa: F401
 import _ch09_sockets  # noqa: F401
 import _ch09_segment  # noqa: F401
+import _ch09_loss  # noqa: F401
 from _practice import all_answered
 from _tricks import finish
 

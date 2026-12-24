@@ -1499,7 +1499,8 @@
       "pitfalls": [
         "Thinking TCP numbers segments. It numbers bytes."
       ],
-      "verification": "Matches the official GATE key B."
+      "verification": "Matches the official GATE key B.",
+      "shortcut": "Attack “always” and “never” first. A segment of 1000 bytes breaks I; a program that stops reading breaks III. RTO = SRTT + 4 · RTTVAR is never below SRTT, so II stands. IV is the rule of the window. False: I and III.\n\n- **Works when:** one case is enough to break a statement.\n- **Fails when:** the statement says “can” or “may”. Then one case makes it true."
     },
     "cse-2015-1-cs-20": {
       "approach": "Concept tested: **the counting sequence of a Johnson counter**. The complement of the last stage enters the first, so from 0000 the register fills with 1s from the left and then with 0s; read each state with the first stage as the MSB.",

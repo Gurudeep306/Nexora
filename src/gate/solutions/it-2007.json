@@ -958,7 +958,8 @@
           "reason": "(ii) is true."
         }
       ],
-      "verification": "RFC 6298 defines adaptive RTO from SRTT and RTTVAR."
+      "verification": "RFC 6298 defines adaptive RTO from SRTT and RTTVAR.",
+      "shortcut": "Two statements fix the timeout to one number: (i) to the first sample, (iii) to a delay that TCP does not know. TCP measures all the time and computes the timeout again after each sample. Only (ii) is true.\n\n- **Works when:** the question is about TCP.\n- **Fails when:** it is about a protocol with a fixed timer, such as Stop-and-Wait in a numerical question."
     },
     "it-2007-cs-14": {
       "approach": "TCP sequence numbers count bytes, and the ACK number is the next in-order byte the receiver expects.",

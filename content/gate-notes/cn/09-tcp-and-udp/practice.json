@@ -888,5 +888,215 @@
       "ex-crash"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-05-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A sender transmits 12 segments of 1000 bytes in one window, starting with sequence number 1. Only the 5th segment is lost, and nothing new is sent. Every segment that arrives is acknowledged at once. How many **duplicate** ACKs does the sender receive before it gets the ACK for the repeated segment?",
+    "answer": 7,
+    "solution": [
+      "Segments 1 to 4 bring ACK 1001, 2001, 3001 and 4001. The last of them is the first ACK with number 4001, not a duplicate.",
+      "Segments 6 to 12 arrive behind the hole. Each repeats ACK 4001: 7 duplicates.",
+      "The segment is sent again at the third one, but the other four are already on their way."
+    ],
+    "concept": "Duplicates = segments that arrive behind the hole.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "This counts the first ACK 4001 too. It is new, not a duplicate."
+      },
+      {
+        "answer": 3,
+        "why": "Three are enough to start the repair, but all seven arrive."
+      }
+    ],
+    "blocks": [
+      "fig-repair",
+      "trick-behind"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-05-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A TCP sender may have only 3 segments in flight. It sends segments 1, 2 and 3, and segment 1 is lost. How is it repaired?",
+    "options": [
+      {
+        "l": "A",
+        "t": "By fast retransmit after two duplicate ACKs"
+      },
+      {
+        "l": "B",
+        "t": "By fast retransmit after three duplicate ACKs"
+      },
+      {
+        "l": "C",
+        "t": "By the retransmission timer"
+      },
+      {
+        "l": "D",
+        "t": "By a request (NAK) from the receiver"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Segments 2 and 3 arrive behind the hole and bring two duplicates.",
+      "Two are not enough, and the full window lets nothing more leave.",
+      "So the sender waits for its timer."
+    ],
+    "concept": "Fast retransmit needs three segments behind the hole.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A third duplicate would need a fourth segment, which the window does not allow."
+      },
+      {
+        "answer": "D",
+        "why": "TCP has no NAK. A repeated ACK is the only hint."
+      }
+    ],
+    "blocks": [
+      "fig-repair",
+      "trick-behind"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-05-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about a TCP connection are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "An ACK number n means that every byte before n has arrived."
+      },
+      {
+        "l": "B",
+        "t": "Two segments sent one after the other have sequence numbers that differ by the MSS."
+      },
+      {
+        "l": "C",
+        "t": "A segment that arrives behind a hole can be kept by the receiver."
+      },
+      {
+        "l": "D",
+        "t": "The retransmission timeout is the round trip time of the handshake."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "(A) is the meaning of a cumulative ACK.",
+      "(B) fails for a segment that is not full: the difference is its real data.",
+      "(C) says \"can be kept\": usual receivers do so, and nothing forbids it.",
+      "(D) fails with the second sample: the timeout is computed again and again."
+    ],
+    "concept": "Look for one case against each \"always\".",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "True only while all segments are full."
+      },
+      {
+        "answer": "D",
+        "why": "The handshake gives the first sample only."
+      }
+    ],
+    "blocks": [
+      "fig-claims",
+      "trick-always"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP sender has SRTT = 80 ms and RTTVAR = 10 ms. A new sample of 96 ms arrives. With weights 1/8 for SRTT and 1/4 for RTTVAR, and RTO = SRTT + 4 × RTTVAR, what is the new RTO in ms?",
+    "answer": 128,
+    "solution": [
+      "The deviation from the old average is |80 − 96| = 16.",
+      "RTTVAR = 7.5 + 4 = 11.5 ms.",
+      "SRTT = 80 + 16/8 = 82 ms.",
+      "RTO = 82 + 46 = 128 ms."
+    ],
+    "concept": "Deviation first, with the old average.",
+    "common_wrong": [
+      {
+        "answer": 126,
+        "why": "This uses the new SRTT for the deviation: |82 − 96| = 14 gives 11 and 82 + 44."
+      },
+      {
+        "answer": 120,
+        "why": "This is the timeout before the sample."
+      }
+    ],
+    "blocks": [
+      "fig-timer",
+      "ex-timer",
+      "trick-move"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-05-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The retransmission timeout is 400 ms. A segment is sent at time 0, and every copy of it is lost. The timeout doubles each time the timer runs out. At which time, in ms, does the **third** repeat leave?",
+    "answer": 2800,
+    "solution": [
+      "The first repeat leaves after 400 ms.",
+      "The next timer runs for 800 ms: the second repeat leaves at 1200 ms.",
+      "The next one runs for 1600 ms: 1200 + 1600 = 2800 ms."
+    ],
+    "concept": "Each wait is twice the one before.",
+    "common_wrong": [
+      {
+        "answer": 1200,
+        "why": "This is the time of the second repeat, or of three equal waits."
+      },
+      {
+        "answer": 1600,
+        "why": "This is the length of the third wait only."
+      }
+    ],
+    "blocks": [
+      "fig-karn"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-05-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP sender gets ACK 3000 with SACK blocks 7000–8000 and 4000–6000. How many bytes below 8000 are missing at the receiver?",
+    "answer": 2000,
+    "solution": [
+      "Sort the borders: 3000 | 4000, 6000 | 7000, 8000.",
+      "The holes are 3000 to 3999 and 6000 to 6999.",
+      "1000 + 1000 = 2000 bytes."
+    ],
+    "concept": "Holes are the gaps between the sorted blocks.",
+    "common_wrong": [
+      {
+        "answer": 5000,
+        "why": "This is everything from the ACK to 8000. 3000 of these bytes are here."
+      },
+      {
+        "answer": 1000,
+        "why": "Only the first hole. There is another one between the blocks."
+      }
+    ],
+    "blocks": [
+      "fig-sack",
+      "ex-sack",
+      "trick-gaps"
+    ],
+    "source": "nexora"
   }
 ]
