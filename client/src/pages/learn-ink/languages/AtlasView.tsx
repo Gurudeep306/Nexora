@@ -96,6 +96,8 @@ export function AtlasView({ id, label, data, lang }: { id: string; label: string
     .map((s) => ({ ...s, stops: s.stops.filter((x) => data.stops[x.id]) }))
     .filter((s) => s.stops.length > 0)
 
+  const varies = Object.values(data.stops).some((e) => 'code' in e && `${e.out ?? ''}${e.err ?? ''}`.includes('…'))
+
   // The page arrives after the address, so a link to one stop scrolls here.
   useEffect(() => {
     if (window.location.hash) document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView()
@@ -105,7 +107,7 @@ export function AtlasView({ id, label, data, lang }: { id: string; label: string
     <IndexTemplate variant="narrow" header={<PageHeader title={label} fact={data.line} />}>
       <div className="lh lh-atlas">
         <div className="lh-atlas-top">
-          <p className="lh-atlas-ran">Every program here was run with {data.version}, and prints exactly what you see.</p>
+          <p className="lh-atlas-ran">Every program here was run with {data.version}, and prints exactly what you see.{varies && ' “…” stands for a part that changes with every run.'}</p>
           <nav aria-label="Jump to a stage">
             <ul className="lh-atlas-jump">
               {stages.map((s) => (
