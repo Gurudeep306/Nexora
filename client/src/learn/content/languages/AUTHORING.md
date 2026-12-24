@@ -23,6 +23,28 @@ Folders are found by name: no list to edit. The stop's title and place are in `p
 
 Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writes).
 
+**The ten steps** (PLAN §5). They are written in `pages.ts`, once for every language:
+
+```ts
+{ t: 'start', title, scene, before?, trouble?, idea, like: [[icon, everyday thing, its place in the program], …], but?, terms?: [[term, meaning], …] }
+{ t: 'recipe', title, steps: [[do this, because], …] }
+{ t: 'worked', title, goal, lab: 'digits', rows: [{ do, now?: { n: '472' }, out? }, …] }   // under that lab
+{ t: 'worked', title, goal, algo: 'pl-loop-for', input: { n: '2' } }                       // its rows are worked out
+{ t: 'use', title?, good: [[where, what it does there], …], avoid: […] }
+{ t: 'recap', mistakes: [[what you did, what you see, what to do instead], …], points: […] }
+```
+
+- **Order**: start, viz, syntax, recipe, lab, worked, use, breakit, recap, arrange, make, bridge, check, deeper. With `algo`, worked may stand before the lab.
+- **The scene is a problem, with no word of programming in it**, and a program of the page solves it. Each pair in `like`
+  really matches a part of the code; `but` says where the comparison stops being true. Icons: `ui/pl/icons.ts`; each shows its thing.
+- **`before` and `trouble`** on the stop's first page: what you would do without the idea, and what that costs. History needs a
+  source; otherwise say "without it". Never invent it.
+- **Different in one language?** Any sentence can be `{ any: '…', c: '…' }`. Read each point once as a C, a Go and a Rust reader.
+  A name in `now` must be a variable of the program in all languages.
+- **`recap`**: `mistakes` are other ones than the page's `breakit`; `points` add nothing new.
+- **A term** is explained in `terms` before anything uses it, unless `words.ts` or an earlier page has it.
+- A page of a project keeps its judged steps; the ten steps stand around them, and need no second animation.
+
 In the order they stand on a page:
 
 | Beat | In `pages.ts` | In `in/<language>.ts` |
@@ -187,7 +209,8 @@ languages where it does the same; leave it out when all agree). Same look and me
 
 ## Limits (the checker enforces them)
 
-At most 150 words of visible prose a page and 45 words between two things to look at or do. The first block is a
+The ten steps: 80 to 380 words a page (120 on the first), 24 a point, 30 for the scene. Outside them, at most 150 words of
+visible prose a page and 45 words between two things to look at or do. The first block after `start` is a
 `viz`, every page has a `lab` and a `make`, every stop has two `arrange`, the bridge comes after the make and the check
 after the bridge, and everything exists in every language the topic covers. Record every output and every error from a real run.
 

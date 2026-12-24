@@ -2,7 +2,9 @@
 /**
  * Opens every page of a topic as a reader meets it, at 1280×800 and 390×844,
  * in every language, and checks what the second lesson format asks for:
- * the animation, its sentence and its buttons are on the first screen, no
+ * the picture the page opens on is on the first screen, and the animation,
+ * its sentence and its buttons fit one screen (the first, on a page without
+ * that opening), no
  * line of its code is cut off, the page never scrolls sideways, and the text
  * inside every picture of the page is large enough to read (11 px at least,
  * 12 px for a value or code in a box). At the last step the buttons still take
@@ -104,8 +106,31 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         console.log(`  ✗ ${topic}/${p} [${lang}] ${width}×${height}: no animation opened. The page says: ${(await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 160)}`)
         continue
       }
+      await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(700)
       const said = await page.evaluate(() => {
+        const out = []
+        // A page opens on its everyday picture, all of it on the first screen; then the animation has a screen of its own.
+        const like = document.querySelector('.pls-like')
+        if (like) {
+          const under = Math.round(like.getBoundingClientRect().bottom - (window.innerHeight - (window.innerWidth < 640 ? 56 : 0)))
+          if (under > 0) out.push(`the opening picture ends ${under} px below the first screen`)
+        }
+        return out
+      })
+      // Parts above the animation may still be arriving: bring it to the top until it stays there.
+      await page.evaluate(async () => {
+        if (!document.querySelector('.pls-like')) return
+        const figure = document.querySelector('.viz-player').closest('figure')
+        for (let n = 0, was = NaN, still = 0; n < 40 && still < 5; n++) {
+          figure.scrollIntoView({ block: 'start', behavior: 'instant' })
+          const at = figure.getBoundingClientRect().top + window.scrollY
+          still = at === was ? still + 1 : 0
+          was = at
+          await new Promise((r) => setTimeout(r, 100))
+        }
+      })
+      said.push(...(await page.evaluate(() => {
         const out = []
         // The whole row of buttons counts: one that wraps to a second line is off the screen first.
         const end = Math.round(Math.max(...[...document.querySelector('.viz-player .viz-controls').querySelectorAll('button, input')].map((e) => e.getBoundingClientRect().bottom)))
@@ -118,7 +143,7 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         const side = document.documentElement.scrollWidth - window.innerWidth
         if (side > 1) out.push(`the page scrolls sideways by ${side} px`)
         return out
-      })
+      })))
       said.push(...(await page.evaluate(smallText)))
       if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
       // The page must not jump while the animation plays: at the last step the buttons take as much room as at the first.
