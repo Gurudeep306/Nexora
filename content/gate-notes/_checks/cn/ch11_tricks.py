@@ -252,6 +252,17 @@ def who_has_the_mail_pushes():
     assert [M.talk.count(c) for c in ("MAIL", "RCPT", "DATA")] == [1, 3, 1] and M.pop(3, M.run) == 3 and M.pop(3, M.run + ["QUIT"]) == 1
 
 
+@proves("it-2007-cs-70")
+def six_bits_at_a_time():
+    """The four bytes, cut by hand, give the letters a real encoder gives; only fpq is a part of them."""
+    import base64
+    bits = "10100011001101111110100110101011"
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    mine = "".join(letters[int(bits[i:i + 6].ljust(6, "0"), 2)] for i in range(0, 32, 6))
+    assert mine + "==" == base64.b64encode(int(bits, 2).to_bytes(4, "big")).decode()
+    assert [x for x in ("zdp", "fpq", "qwA", "oze") if x in mine] == ["fpq"] and letters.index("a") == 26
+
+
 @proves("trick-third", "ex-size-exact", "ex-size-pad", "ex-size-time")
 def round_up_and_add_a_third():
     """The next multiple of 3, and a third more; with line breaks after 76 letters it is more than that."""

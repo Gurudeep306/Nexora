@@ -44,11 +44,11 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 8 | Routing | `08-routing` | Topic 5 | 5 | 13 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
-| 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 16 | 5 |
-| 12 | Network security | `12-network-security` | Topic 7 | 2 | 8 | 18 | 5 |
+| 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 17 | 5 |
+| 12 | Network security | `12-network-security` | Topic 7 | 2 | 7 | 17 | 5 |
 | 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total** | | | **64** | **201** | **262** | **88** |
+| | **Total** | | | **64** | **200** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -923,12 +923,12 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 - Needs first: application-protocols
 - `pyq_topics`: cn/application
 - Traps: SMTP pushes, POP3 and IMAP pull; web mail uses HTTP at both ends.
-- PYQs: 2
+- PYQs: 3
 
 | Category | The animation | PYQs |
 |---|---|---|
 | Which protocol on this leg? | A mail travels from writer to reader; each leg lights with its protocol | `cse-2011-cs-4` **`cse-2019-cs-16`** |
-| How long is an attachment? | Three bytes are cut into four pieces of 6 bits, and each gets its letter | — |
+| How long is an attachment? | Three bytes are cut into four pieces of 6 bits, and each gets its letter | `it-2007-cs-70` |
 | Two connections of FTP | Commands stay on one connection, each file opens another | — |
 
 ### cn-11-05-session-and-presentation · The session and presentation layers
@@ -971,14 +971,13 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 - Needs first: secret-and-public-keys
 - `pyq_topics`: cn/security
 - Traps: A hash can have collisions; an outsider sees addresses even when the content is encrypted.
-- PYQs: 11
+- PYQs: 10
 
 | Category | The animation | PYQs |
 |---|---|---|
 | Hashes | Long messages fall into few boxes; two of them share one | `it-2006-cs-20` `it-2007-cs-15` `cse-2014-1-cs-24` |
 | Sign and check | The digest is locked with the sender's private key; anyone opens it with the public one | `cse-2013-cs-13` **`cse-2016-1-cs-52`** **`cse-2016-2-cs-23`** **`cse-2017-1-cs-15`** |
 | What can the box in the middle see? | The same packet at a switch, a router, a layer-4 firewall and a proxy, each with its headers lit | `it-2007-cs-18` `cse-2011-cs-2` `cse-2014-2-cs-27` |
-| Base64 | Bytes are cut again into groups of six | `it-2007-cs-70` |
 | TLS, IPsec and the VPN | Where the lock sits: inside the segment, or around the whole packet; the parts of the course come together in one handshake | — |
 
 ## Chapter 13: The whole journey

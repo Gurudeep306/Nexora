@@ -5,7 +5,7 @@ chapter: application-layer
 title: Email and FTP
 order: 4
 prerequisites: [application-protocols]
-pyq_topics: [cn/application]
+pyq_topics: [cn/application, cn/security]
 est_minutes: 30
 difficulty: core
 status: draft
@@ -202,6 +202,8 @@ Ignore headers and line breaks.
 :::
 ::::
 
+:::pyq{id="it-2007-cs-70" view="row" title="Four bytes in Base64" tests="fig-code" depth="quick"}
+:::
 :::practice{id="nx-cn-11-04-q03" view="row" title="Letters of an odd length" depth="quick"}
 :::
 

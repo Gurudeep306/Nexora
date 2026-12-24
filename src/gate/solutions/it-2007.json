@@ -5115,7 +5115,8 @@
         "Encoding bytes as 8-bit ASCII instead of regrouping into 6-bit chunks.",
         "Mapping 26–51 to A–Z (they are lowercase)."
       ],
-      "verification": "4 bytes = 32 bits → 6 characters (the last with 4 zero bits) + \"==\" padding: length 8 as expected."
+      "verification": "4 bytes = 32 bits → 6 characters (the last with 4 zero bits) + \"==\" padding: length 8 as expected.",
+      "shortcut": "Write the 32 bits in one line and cut after every 6: 101000 110011 011111 101001 101010 11. Values 40, 51, 31, 41, 42. Capitals are 0 to 25, small letters 26 to 51: o, z, f, p, q. Only B is in a row there.\n\n- **Works when:** you know where the small letters begin: 26 is a.\n- **Fails when:** the options reach the last, short piece. Then fill it with zeros first."
     },
     "it-2007-cs-71": {
       "approach": "R = strings containing aa or bb. A correct NFA can loop anywhere before the pair, must reach the final state only by reading two equal symbols, and then loop on anything.",
