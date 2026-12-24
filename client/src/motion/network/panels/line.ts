@@ -1,7 +1,8 @@
 /*
   Bars on one line of numbers, to scale: blocks of addresses, pieces of a
   datagram, a lease in hours. A bar with no room for its words shows its tag,
-  or has them under it.
+  or has them under it;
+  an empty tag leaves it bare.
 */
 import { textWidth } from '../../layout.ts'
 import type { Bar, LinePanel } from '../picture.ts'
@@ -31,6 +32,7 @@ export const layout: Layout<LinePanel> = (steps, width) => {
       const mid = (X(b.from, max) + X(b.to, max)) / 2
       if (t) return { t, x: mid, under: false }
       const short = b.tag ?? b.label
+      if (!short) return undefined
       const half = words(short) / 2
       const x = Math.max(half, Math.min(width - half, mid))
       if (x - half < last + 6) {

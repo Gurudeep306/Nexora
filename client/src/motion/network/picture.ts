@@ -214,7 +214,7 @@ export interface Bar {
   from: number
   to: number
   label: string
-  /** Stands in where the label has no room. */
+  /** Stands in where the label has no room; '' for nothing at all. */
   tag?: string
   /** seen: an outline only (the whole, for comparison). gone: dashed (unused, a hole). */
   tone?: Tone
