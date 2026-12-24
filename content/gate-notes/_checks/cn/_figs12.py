@@ -6,6 +6,7 @@ import json
 import os
 import sys
 
+from _story import P, S, tell
 from cnlib import ROOT
 
 FIGS = {}
@@ -50,6 +51,23 @@ fig("tls", "tls", "What happens before the lock closes", "Compare with TLS 1.2."
 fig("where", "where", "Where does the lock sit?", "Dashed: locked. Nobody on the way can read it.")
 fig("ex-tls-tunnel", "tunnel", "Room for a tunnel", "Change the MTU.", mtu=1500, esp=36)
 fig("ex-tls-chain", "chain", "A chain of signatures", "Put Eve's own authority at the top.")
+
+# Scenes from everyday life: the problem of each lesson before it has a name
+FIGS["cn-12-story-padlock"] = tell("Sending a secret through strange hands", "What may Eve see, and what must never travel?",
+    [("you", "person", "Asha", (0, 0)), ("post", "post", "Eve's post", (1, 0)), ("ben", "person", "Ben", (2, 0))], [("you", "post"), ("post", "ben")], [
+    S("A postcard", "Everyone who carries it can read it. And you will not notice that somebody did.", {"post": "reads it"}, [P("m", "post", "PIN 4711", "bad")], result="no secret at all"),
+    S("A box with a lock", "Asha locks the box. Now Eve sees only a box. Good. But how does Ben open it?", {"post": "sees a box", "ben": "no key"}, [P("m", ("post", "ben", .5), "box", "now")]),
+    S("Send the key as well?", "It goes through the same hands. Eve makes a copy and opens every box from now on.", {"post": "has a copy"}, [P("k", ("you", "post", .5), "key", "bad")], result="the key has the same problem"),
+    S("Turn it round: Ben sends an open padlock", "Ben keeps the only key at home. The padlock itself is no secret. Eve may copy it as often as she likes.", {"post": "a padlock, so what", "ben": "keeps the key"}, [P("l", ("post", "ben", .5), "padlock", "done")]),
+    S("Asha clicks it shut", "For closing nobody needs a key. From this moment not even Asha could open the box again.", {"you": "locked", "post": "sees a box"}, [P("m", ("you", "post", .5), "box", "now")]),
+    S("Only Ben can open it", "The secret arrived, and nothing secret but the box itself was ever on the way.", {"ben": "PIN 4711"}, [P("m", ("post", "ben", .6), "box", "done")], result="closing is public, opening is private")])
+FIGS["cn-12-story-seal"] = tell("Who wrote this order?", "What does the bank have to check?",
+    [("you", "person", "Asha", (0, 0)), ("eve", "person", "Eve", (0, 1)), ("bank", "shop", "Bank", (2, 0))], [("you", "bank"), ("eve", "bank")], [
+    S("Asha sends an order in a locked box", "“Pay 500 to Ben.” The box has the padlock of the bank. Nobody else can read it.", {"you": "500 to Ben"}, [P("m", ("you", "bank", .5), "box", "now")]),
+    S("But everybody has that padlock", "It is public. Eve closes a box too: “Pay 500 to Eve. Yours, Asha.” The bank opens it without any trouble.", {"eve": "500 to Eve", "bank": "from Asha?"}, [P("f", ("eve", "bank", .5), "box", "bad")], result="secret, but from whom?"),
+    S("Asha needs something only she can do", "A seal that only she can press, and everybody can compare. Then the order must be hers.", {"you": "own seal", "eve": "has no seal", "bank": "knows the seal"}, tones={"you": "done"}),
+    S("Eve cuts the seal off another letter", "She glues it under her own order. The seal is real, the text is not.", {"eve": "old seal, new text"}, [P("f", ("eve", "bank", .5), "seal", "bad")], result="the seal must belong to the text"),
+    S("So the seal is made from the text", "Squeeze the order into a short number and press the seal on that. Change one letter, and the number does not fit any more.", {"you": "seal of the text", "eve": "does not fit", "bank": "compares"}, [P("m", ("you", "bank", .5), "seal", "done")], result="who wrote it, and that nothing changed")])
 
 
 def text(v):
