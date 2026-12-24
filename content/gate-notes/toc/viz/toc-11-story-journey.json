@@ -1,0 +1,345 @@
+{
+ "version": 1,
+ "title": "The whole subject in one minute",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 250,
+  "below": 560
+ },
+ "intro": "One question runs through all eleven chapters: how much must a machine remember to answer? The cells show the memory it has.",
+ "elements": [
+  {
+   "id": "m",
+   "type": "icon",
+   "icon": "cpu",
+   "label": "The machine",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "q",
+   "type": "icon",
+   "icon": "list",
+   "label": "It can check",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 157,
+   "y": 132,
+   "w": 77,
+   "h": 38,
+   "label": "states",
+   "size": 15,
+   "narrow": {
+    "x": 90,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 240,
+   "y": 132,
+   "w": 77,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 77,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 90,
+    "y": 160
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 406,
+   "y": 132,
+   "w": 77,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 160
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 232
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Chapters 1 to 4: a machine with a few states. It reads once and keeps one of finitely many facts. Regular expressions describe the same languages.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Finite automaton"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "ends with 01"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Finite automata"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chapter 5: where it ends. It cannot count without a limit, so equal numbers of a’s and b’s are too much.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "aⁿbⁿ"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No endless counting"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chapters 6 and 7: give it a pile. Now it can close what it opened. Grammars describe the same languages.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Pushdown automaton"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "aⁿbⁿ, brackets"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "a stack"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Add a stack"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chapter 8: where that ends. What the pile has given out is gone, so three equal counts are too much.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "aⁿbⁿcⁿ"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One stack is used up"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chapter 9: a tape that may be read and written anywhere. Now everything a computer can do is possible.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Turing machine"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "every algorithm"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "a tape"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A tape instead"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chapter 10: even here there is an end. No machine can say for every program whether it will stop.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Will it stop?"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "And still a limit"
+     }
+    }
+   ]
+  }
+ ]
+}
