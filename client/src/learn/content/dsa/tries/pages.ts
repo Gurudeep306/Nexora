@@ -15,6 +15,38 @@ export const prefixTree: Page = {
       md: `Type "ca" into a search box and suggestions appear before you finish. A hash set cannot do that: it only answers "is this exact word here?". A **trie** stores words by their letters, so it also knows every word that *starts* with what you typed.`,
     },
     {
+      t: 'why',
+      problem: 'Your phone has 2,000 contacts. You type "r", then "ra", then "rav", and the list must shrink after every letter.',
+      first: 'After each letter, go through all 2,000 names and keep those that begin with what you typed.',
+      hurts: 'A dictionary of 500,000 words makes that half a million checks per key press. And "ra" checks everything again that "r" had already ruled out.',
+      idea: 'Names that begin alike should **share their beginning**. Then each letter you type is one step down, and everything elsewhere is ruled out at once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Prefix', md: 'The beginning of a word: "ra" is a prefix of "ravi".' },
+        { term: 'Trie', md: 'A tree of letters. It is usually said like "try".' },
+        { term: 'Edge', md: 'A step from one node to the next. Here every edge carries one letter.' },
+        { term: 'End mark ★', md: 'A sign on the node where a whole word ends.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'trie-story-contacts',
+      caption: 'Typing a name on a phone. On the left all names are checked again after every letter; in the tree each letter is one step.',
+    },
+    {
+      t: 'steps',
+      title: 'Build one from car, cat and do',
+      items: [
+        { title: 'car', md: 'Three new nodes: c, a, r. Mark the last one with ★.' },
+        { title: 'cat', md: 'c and a exist already. Follow them, add only t, and mark it.' },
+        { title: 'do', md: 'No word began with d yet. Two new nodes: d and o. Mark o.' },
+        { title: 'Count', md: '8 letters were stored in 6 nodes. The more the words share, the more you save.' },
+        { title: 'Read "ca"', md: 'Go to c, then a. Below stand r and t: car and cat. No other word was looked at.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'trie-insert',
       caption: 'Each word is a path from the root. A word reuses every edge that already exists and makes nodes only where it differs.',
@@ -35,6 +67,20 @@ export const prefixTree: Page = {
       algo: 'trie-count',
       caption: 'The small number on a node is how many inserted words pass through it.',
       ask: [{ at: 'insert', nth: 3, q: 'trie-q-count-car' }],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Search boxes and keyboards', md: 'Suggestions while you type are a prefix question.' },
+        { place: 'Routers', md: 'The internet sends each packet by the longest matching beginning of its address. Trie-like structures answer that.' },
+        { place: 'Spell checkers', md: 'A word that leaves the tree is not in the dictionary.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Trie or hash set?',
+      md: 'Only "is this exact word here?": a hash set is simpler and smaller. As soon as the question has "starts with", "begins like" or "all words from here": a trie.',
     },
     { t: 'check', ids: ['trie-q-count-use', 'trie-q-count-root'] },
     {
@@ -65,6 +111,33 @@ export const insertSearch: Page = {
     {
       t: 'md',
       md: `Searching is the same walk as inserting, except a missing edge means "not here" instead of "make one". Where the walk ends tells you which of three answers is true.`,
+    },
+    {
+      t: 'why',
+      problem: 'A dictionary app gets three kinds of questions: is "car" a word? Does any word start with "ca"? And please remove "cart".',
+      first: 'Keep a hash set for the words, and a second one for all their prefixes.',
+      hurts: 'Every word of 10 letters then puts 10 pieces of text into the second set. And when a word is removed, who still needs its prefixes?',
+      idea: 'In the tree of letters all three are **the same walk**. The only difference is what you look at when it ends.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Walk', md: 'Start at the root and follow one letter after another.' },
+        { term: 'Fall off', md: 'The next letter has no edge, so nothing in the tree begins like this.' },
+        { term: 'Prune', md: 'Cut off nodes that no word needs any more.' },
+        { term: 'L', md: 'The number of letters in the word.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The tree holds car, cart and dog',
+      items: [
+        { title: 'Search "car"', md: 'c, a, r: the walk ends on a ★. It is a word.' },
+        { title: 'Search "ca"', md: 'The walk works, but there is no ★. It is only a beginning.' },
+        { title: 'Search "cow"', md: 'c works, but there is no edge o. Not in the tree.' },
+        { title: 'Delete "cart"', md: 'Remove the ★ from t. Nothing hangs below t, so cut it. The r has its own ★, so stop there.' },
+        { title: 'Delete "car" first instead?', md: 'Then only its ★ goes. The node r must stay, because cart runs through it.' },
+      ],
     },
     {
       t: 'viz',
@@ -197,6 +270,13 @@ int startsWith(Node *root, const char *p) { return walk(root, p) != NULL; }`,
       caption: 'Unmark, then prune upwards until a node is a word end or has another child.',
       ask: [{ at: 'unmark', nth: 1, q: 'trie-q-delete-cut' }],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Word games', md: '"Is it a word, or could it become one?" decides whether to go on searching.' },
+        { place: 'Command lines', md: 'Pressing Tab completes a name if only one branch is left.' },
+      ],
+    },
     { t: 'check', ids: ['trie-q-delete-stop', 'trie-q-array-map', 'trie-q-fill-insert'] },
     {
       t: 'deeper',
@@ -224,6 +304,33 @@ export const autocomplete: Page = {
     {
       t: 'md',
       md: `Every word that starts with "ca" lives below the "ca" node, and nowhere else. So autocomplete is a walk down to the prefix, then a walk around the small subtree under it.`,
+    },
+    {
+      t: 'why',
+      problem: 'You type "tr" into a travel site and want the first 3 matching towns, in alphabetical order.',
+      first: 'Collect every town that begins with "tr", sort them, and show 3.',
+      hurts: 'For a short beginning like "t" there may be thousands. All are collected and sorted, and three are used.',
+      idea: 'All matches live **under one node**. Go there, then walk its branches from a to z. The towns come out sorted by themselves, so stop after 3.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Autocomplete', md: 'Finishing what somebody has begun to type.' },
+        { term: 'Alphabetical order', md: 'a before b, and a shorter word before its longer forms: "car" before "cart".' },
+        { term: 'Common prefix', md: 'A beginning that all given words share.' },
+        { term: 'Root word', md: 'A short word that others are built from: "help" in "helpful".' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Words car, cart, cat, dog. Type "ca", show 2',
+      items: [
+        { title: 'Walk to the prefix', md: 'c, then a. "dog" is out of play from the first step.' },
+        { title: 'Look below, a to z', md: 'r comes before t. Go to r.' },
+        { title: 'r has a ★', md: 'The first suggestion: car.' },
+        { title: 'Below r stands t', md: 'It has a ★. The second suggestion: cart.' },
+        { title: 'Stop', md: 'Two found. "cat" was never visited.' },
+      ],
     },
     {
       t: 'viz',
@@ -254,6 +361,14 @@ export const autocomplete: Page = {
       caption: 'Each word walks the trie of roots and stops at the first ★, or keeps itself if it falls off.',
       ask: [{ at: 'walk', nth: 1, q: 'trie-q-replace-cattle' }],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Search boxes', md: 'They rank by popularity too: each node can keep its few best words ready.' },
+        { place: 'Code editors', md: 'The list of names after you type a few letters is a prefix search.' },
+        { place: 'Phone keyboards', md: 'They suggest whole words from a few letters.' },
+      ],
+    },
     { t: 'check', ids: ['trie-q-replace-shortest'] },
     {
       t: 'deeper',
@@ -281,6 +396,33 @@ export const wordSearch: Page = {
     {
       t: 'md',
       md: `A trie's best trick is saying **no early**. The moment a path has no edge, no word can continue it, so a search can give up after one letter instead of after a whole word.`,
+    },
+    {
+      t: 'why',
+      problem: 'In a newspaper grid of letters, 1,000 words are hidden. A word may run in any direction from cell to neighbouring cell.',
+      first: 'Take the words one by one, and look through the whole grid for each.',
+      hurts: 'That is 1,000 searches. For "care", "card" and "cart" the same c-a-r is found three times over.',
+      idea: 'Search for **all words at once**. Walk through the grid and the tree of letters together, and turn back as soon as the tree has no such letter.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Dead end', md: 'A path that no word continues.' },
+        { term: 'Backtracking', md: 'Go one step back and try the next direction.' },
+        { term: 'Wildcard', md: 'A sign such as `.` that may stand for any letter.' },
+        { term: 'Word break', md: 'Cutting a text without spaces into known words.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Words car, cat and dog; the grid row is x c a t',
+      items: [
+        { title: 'Start at x', md: 'No word begins with x. One look, and finished.' },
+        { title: 'Start at c', md: 'The tree has c. Go on in both.' },
+        { title: 'Step to a', md: 'The tree has a below c. Go on.' },
+        { title: 'Step to t', md: 'The tree has t, with a ★. Found: cat.' },
+        { title: 'What was saved', md: '"car" and "cat" were searched in one walk, and "dog" cost nothing, because no path here begins with d.' },
+      ],
     },
     {
       t: 'viz',
@@ -311,6 +453,14 @@ export const wordSearch: Page = {
       caption: 'The path in the grid and the path in the trie move together. A path the trie cannot follow is never extended.',
       ask: [{ at: 'extend', nth: 3, q: 'trie-q-grid-next' }],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Word games', md: 'Programs that find every word on a letter board work this way.' },
+        { place: 'Text filters', md: 'Looking for thousands of forbidden words in one pass uses a trie with extra links (Aho–Corasick).' },
+        { place: 'Languages without spaces', md: 'Cutting Chinese or Thai text into words can start from a dictionary walk like the word break here.' },
+      ],
+    },
     { t: 'check', ids: ['trie-q-grid-why', 'trie-q-grid-unmark'] },
     {
       t: 'deeper',
@@ -340,6 +490,33 @@ export const xorTrie: Page = {
       md: `Which two numbers XOR to the largest value? Trying all pairs costs O(n²). Treat each number as a word over the alphabet {0, 1}, highest bit first, and a trie answers each query in a handful of steps.`,
     },
     {
+      t: 'why',
+      problem: 'XOR compares two numbers bit by bit and writes 1 where they **differ**. In 100,000 numbers, which two differ in the most valuable way?',
+      first: 'Try every pair.',
+      hurts: 'That is about 5 billion pairs.',
+      idea: 'Write the numbers in binary: they are **words made of 0 and 1**. For each number, walk down the tree of all numbers and take the opposite bit wherever you can.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Bit', md: 'One binary digit, 0 or 1.' },
+        { term: 'XOR', md: '1 if the two bits differ, 0 if they are equal. 5 XOR 3 = 101 XOR 011 = 110 = 6.' },
+        { term: 'High bit', md: 'The bit on the left, worth the most.' },
+        { term: 'Binary trie', md: 'A trie whose edges carry only 0 or 1.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Partner for 5 (101) among 2 (010), 3 (011) and 6 (110)',
+      items: [
+        { title: 'First bit of 5 is 1', md: 'We want a 0. The numbers 010 and 011 have it. Go there; this earns 4.' },
+        { title: 'Second bit is 0', md: 'We want a 1. Both have it. This earns 2.' },
+        { title: 'Third bit is 1', md: 'We want a 0. 010 has it. This earns 1.' },
+        { title: 'Result', md: 'The partner is 2, and 5 XOR 2 = 4 + 2 + 1 = 7. No pair was tried.' },
+        { title: 'If the wanted bit is missing', md: 'Take the other one. That bit of the result is 0, and you go on.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'xor-trie-build',
       caption: 'Every number is a root-to-leaf path of exactly 5 edges. Numbers that share high bits share a path.',
@@ -356,6 +533,13 @@ export const xorTrie: Page = {
       t: 'idea',
       md: '**Why greedy is safe.** Bit b is worth $2^b$, more than all lower bits together ($2^b - 1$). So a 1 in the highest possible bit beats anything the lower bits could add, and each level can be decided alone.',
       points: ['insert all, then query each', 'O(n · B) for B bits', 'prefix XORs → best subarray'],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Contests', md: '"Maximum XOR" of a pair or of a subarray is a classic of programming contests.' },
+        { place: 'Networks', md: 'Some file-sharing networks measure the distance between two computers by XOR, and find near ones bit by bit.' },
+      ],
     },
     { t: 'check', ids: ['trie-q-xor-greedy', 'trie-q-xor-calc', 'trie-q-xor-subarray'] },
     {

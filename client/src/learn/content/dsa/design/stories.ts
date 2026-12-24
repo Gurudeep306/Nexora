@@ -9,7 +9,7 @@ export const desStoryShelf: Algorithm = {
   blurb: 'A book on the shelf takes 1 minute, one from the library takes 10. The shelf is kept in order of last use.',
   legend: { found: 'on the shelf (1 min)', new: 'fetched (10 min)', removed: 'goes back' },
   inputs: [
-    { name: 'asks', label: 'Books you need, in order', type: 'string', default: 'maths maths physics maths novel atlas maths physics', hint: 'at most 12 names' },
+    { name: 'asks', label: 'Books you need, in order', type: 'string', default: 'art art bio art law map art bio', hint: 'short names, at most 12' },
     { name: 'cap', label: 'Books that fit', type: 'number', default: '3', min: 1, max: 5 },
   ],
   code: {
@@ -71,7 +71,7 @@ def serve(asks, cap):
     const a = String(asks).split(/[\s,]+/).filter(Boolean)
     const c = Number(cap)
     if (!a.length || a.length > 12) throw new Error('Give 1 to 12 book names.')
-    if (a.some((x) => x.length > 8)) throw new Error('Keep every name to 8 letters or fewer.')
+    if (a.some((x) => x.length > 4)) throw new Error('Keep every name to 4 letters or fewer.')
     if (!Number.isInteger(c) || c < 1 || c > 5) throw new Error('The shelf holds 1 to 5 books.')
     return trace((t) => {
       const need = t.array('need', a, { label: 'you need' })
@@ -88,18 +88,18 @@ def serve(asks, cap):
           const cell = S.cells.splice(at, 1)[0]
           S.cells.push(cell)
           S.role(last, 'found')
-          t.step('hit', at === last ? `${b} is on the shelf: 1 minute. It was already the book used last.` : `${b} is on the shelf: 1 minute. It moves to the right end, because it is now the book used last.`, { minutes })
+          t.step('hit', at === last ? `The ${b} book is on the shelf: 1 minute. It was already the book used last.` : `The ${b} book is on the shelf: 1 minute. It moves to the right end, because it is now the book used last.`, { minutes })
           return
         }
         if (S.length === c) {
           S.role(0, 'removed')
-          t.step('evict', `${b} is not here and the shelf is full. ${S.get(0)} has been untouched for longest, so it goes back.`, { minutes })
+          t.step('evict', `The ${b} book is not here and the shelf is full. The ${S.get(0)} book has been untouched for longest, so it goes back.`, { minutes })
           S.clear().remove(0)
         }
         minutes += 10
         S.push(b)
         S.role(S.length - 1, 'new')
-        t.step('fetch', `${b} comes from the library: 10 minutes. It joins the right end of the shelf.`, { minutes })
+        t.step('fetch', `The ${b} book comes from the library: 10 minutes. It joins the right end of the shelf.`, { minutes })
       })
       need.clear()
       S.clear()

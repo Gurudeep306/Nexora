@@ -4,6 +4,7 @@ import { algorithms2 } from './algorithms2'
 import { pages } from './pages'
 import { codeQuestions } from './problems'
 import { questions } from './questions'
+import { stories } from './stories'
 
 export default assembleTopic({
   id: 'segment-trees',
@@ -12,5 +13,5 @@ export default assembleTopic({
   pages,
   questions,
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2],
+  algorithms: [...stories, ...algorithms1, ...algorithms2],
 })

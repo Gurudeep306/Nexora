@@ -15,6 +15,45 @@ export const heapRule: Page = {
       md: `An emergency room does not treat patients in arrival order: the most urgent goes first, whoever came in. A **heap** is the structure that always knows who is most urgent, and finds the next one in O(log n).`,
     },
     {
+      t: 'why',
+      problem: 'Patients arrive all night, each with an urgency number: 1 is the most urgent. Again and again the doctor asks one question only: who is next?',
+      first: 'Write everyone on a list. When the doctor is free, read the whole list for the smallest number.',
+      hurts: 'With 1,000 waiting, that is 1,000 looks per patient. A list kept sorted answers at once, but each new patient must be squeezed in: up to 1,000 moves.',
+      idea: 'The doctor never asks who is 57th. So do not sort everybody. Keep only enough order that **the most urgent is always on top**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Priority queue', md: 'A waiting line where the most important leaves first, not the earliest.' },
+        { term: 'Heap', md: 'The usual way to build one: a tree that is only partly sorted.' },
+        { term: 'Min-heap, max-heap', md: 'The smallest value on top, or the largest.' },
+        { term: 'Complete tree', md: 'Every row is full, and the last one fills from the left, with no gaps.' },
+        { term: 'Index', md: 'The position in the array: 0, 1, 2 …' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'heap-story-er',
+      caption: 'An emergency room at work. Watch how few people are compared when someone arrives or is called.',
+    },
+    {
+      t: 'md',
+      md: `## A tree that lives in an array
+
+Because the tree has no gaps, its rows can be written one after another into an array. Then no links are needed: a small calculation tells you who stands above or below whom.`,
+    },
+    {
+      t: 'steps',
+      title: 'Read the array 1 3 2 7 4 as a tree',
+      items: [
+        { title: 'Row by row', md: '1 is on top. 3 and 2 are below it. 7 and 4 are below the 3.' },
+        { title: 'Children of index 1', md: '2 · 1 + 1 = 3 and 2 · 1 + 2 = 4. Those cells hold 7 and 4.' },
+        { title: 'Parent of index 4', md: '(4 − 1) / 2, rounded down, is 1. That cell holds 3.' },
+        { title: 'Is it a heap?', md: '1 ≤ 3, 1 ≤ 2, 3 ≤ 7 and 3 ≤ 4. Yes.' },
+        { title: 'Is it sorted?', md: 'No: 3 comes before 2. That is allowed, and it is what makes a heap cheap.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'heap-index',
       caption: 'The array, read left to right, fills the tree row by row. Index arithmetic replaces pointers.',
@@ -35,6 +74,18 @@ export const heapRule: Page = {
       algo: 'heap-check',
       caption: 'Only the first ⌊n/2⌋ entries have children, so only they need checking.',
       ask: [{ at: 'pair', nth: 3, q: 'heap-q-check-bad' }],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Operating systems', md: 'The next timer to ring is the smallest time, so timers are often kept in a heap.' },
+        { place: 'Route planners', md: 'Dijkstra’s algorithm always continues from the nearest place that is not finished.' },
+        { place: 'Hospitals and help desks', md: 'Urgent cases go first, whoever came earlier.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `**The road through this chapter.** First how a heap repairs itself with few steps. Then how to build one quickly, and sort with it. After that the patterns that interviews love: the best k, merging many lists, the running median, and scheduling.`,
     },
     { t: 'check', ids: ['heap-q-which-heap', 'heap-q-max-where'] },
     {
@@ -65,6 +116,40 @@ export const sift: Page = {
     {
       t: 'md',
       md: `Every change to a heap breaks the order promise in exactly one place. Repairing it means walking that one value up or down a single path, never touching the rest of the tree.`,
+    },
+    {
+      t: 'why',
+      problem: 'A new patient comes in, or the top one is called. After each, the heap must be right again.',
+      first: 'Sort the whole array after every change.',
+      hurts: 'With 1,000 patients that is about 10,000 comparisons, although only **one** value stands in the wrong place.',
+      idea: 'Move only that one. Let it climb while it is more urgent than its parent, or sink while a child is more urgent. One path, about 10 steps.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Sift up', md: 'A value climbs: it changes places with its parent.' },
+        { term: 'Sift down', md: 'A value sinks: it changes places with its smaller child.' },
+        { term: 'Push', md: 'Add a value.' },
+        { term: 'Pop', md: 'Take the top value out.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Push 1 into the heap 2 3 5 7 4',
+      items: [
+        { title: 'Next free place', md: 'Index 5, so that the tree keeps its shape. The parent is index 2, which holds 5.' },
+        { title: '1 < 5', md: 'Change places. 1 is now at index 2, and its parent is index 0, which holds 2.' },
+        { title: '1 < 2', md: 'Change places. 1 is on top. Finished after two steps: 1 3 2 7 4 5.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Now pop it again',
+      items: [
+        { title: 'Take the 1', md: 'The top is empty. The last value, 5, fills it, and the shape is right again: 5 3 2 7 4.' },
+        { title: '5 is too large for the top', md: 'Its children are 3 and 2. The **smaller** one, 2, moves up.' },
+        { title: '5 has arrived', md: 'It has no children there. The heap is 2 3 5 7 4.' },
+      ],
     },
     {
       t: 'viz',
@@ -225,6 +310,13 @@ int pop(void) {                       /* assumes n > 0 */
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Every priority queue in a library', md: '`push` and `pop` in C++, Java and Python run these two walks.' },
+        { place: 'Changing a priority', md: 'If a waiting task becomes more urgent, it sifts up from where it is.' },
+      ],
+    },
     { t: 'check', ids: ['heap-q-pop-child', 'heap-q-pop-order', 'heap-q-max-flip'] },
     {
       t: 'deeper',
@@ -256,6 +348,32 @@ export const buildHeap: Page = {
       md: `You have all n values at once. Pushing them one by one costs O(n log n). There is a faster way, and it is what \`heapq.heapify\` and C++'s \`make_heap\` do.`,
     },
     {
+      t: 'why',
+      problem: 'At the start of a shift, 1,000 patients are already in the room. The heap must be made from all of them at once.',
+      first: 'Push them one after another.',
+      hurts: 'Each one may climb to the top: up to 9 levels for 1,000 patients. And half of all patients are in the lowest rows, where the climb is longest.',
+      idea: 'Work the other way. Leave everyone where they are and let the **parents sink**, starting from the bottom. The many low nodes then have almost no way to go.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Heapify', md: 'Turn any array into a heap.' },
+        { term: 'In place', md: 'Inside the same array.' },
+        { term: 'Last parent', md: 'Index ⌊n/2⌋ − 1. Everything after it is a leaf.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Heapify 5 3 8 1 2',
+      items: [
+        { title: 'Leaves', md: '8, 1 and 2 have no children, so each is a tiny heap already.' },
+        { title: 'Last parent: index 1', md: 'It holds 3, with children 1 and 2. The smaller is 1, so they change: 5 1 8 3 2.' },
+        { title: 'Index 0', md: 'It holds 5, with children 1 and 8. Change with 1: 1 5 8 3 2.' },
+        { title: '5 sinks on', md: 'Its children are now 3 and 2. Change with 2: 1 2 8 3 5.' },
+        { title: 'Finished', md: 'Three swaps in all. Every parent is at most as large as its children.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'heap-build',
       caption: 'Leaves are already heaps. Each parent, processed from the bottom up, joins two heaps with one sift-down.',
@@ -271,6 +389,13 @@ export const buildHeap: Page = {
       t: 'viz',
       algo: 'heap-build-push',
       caption: 'Pushing decreasing values one by one: every value climbs to the root.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: '`heapify` and `make_heap`', md: 'Python and C++ offer this directly. Use it when you have all values at the start.' },
+        { place: 'Heapsort', md: 'Its first half is exactly this step.' },
+      ],
     },
     { t: 'check', ids: ['heap-q-build-why-down', 'heap-q-build-result'] },
     {
@@ -303,6 +428,31 @@ export const heapsort: Page = {
       md: `A heap hands out values in order, one pop at a time. Do that inside the same array, putting each popped maximum at the end, and you have a sort that needs no extra memory and has no bad inputs.`,
     },
     {
+      t: 'why',
+      problem: 'A small device must sort its readings. It has no spare memory, and it must never be slow, whatever the data.',
+      first: 'Use merge sort or quicksort.',
+      hurts: 'Merge sort needs a second array. Quicksort is quick on most data, but can fall to n² steps on unlucky data.',
+      idea: 'Selection sort takes the largest again and again, but it searches n values each time. Let a **heap** hand out the largest in log n steps.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Max-heap', md: 'A heap with the largest value on top.' },
+        { term: 'Sorted part', md: 'The end of the array, where values have reached their final place.' },
+        { term: 'Stable', md: 'Equal values keep their order. Heapsort does not promise this.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Sort 4 1 3',
+      items: [
+        { title: 'Make a max-heap', md: '4 is already on top of 1 and 3.' },
+        { title: 'Move the largest to the end', md: 'Swap 4 with the last value, 3: 3 1 | 4. The 4 is finished.' },
+        { title: 'Repair', md: 'The heap is now only 3 1, and 3 is on top. Fine.' },
+        { title: 'Again', md: 'Swap 3 with 1: 1 | 3 4. One value is left, so it is sorted: 1 3 4.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'heap-sort',
       caption: 'The sorted part grows from the right; the heap shrinks on the left.',
@@ -312,6 +462,13 @@ export const heapsort: Page = {
       t: 'idea',
       md: '**Max-heap for ascending order.** The largest value belongs at the end, and a max-heap gives it first. Each round places one value for good.',
       points: ['O(n log n) worst case', 'O(1) extra memory', 'not stable'],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Safety net', md: 'C++’s `std::sort` usually starts as quicksort and switches to heapsort when the splits go badly.' },
+        { place: 'Partial results', md: 'Stop after k rounds, and you have the k largest without sorting the rest.' },
+      ],
     },
     { t: 'check', ids: ['heap-q-sort-heap-kind', 'heap-q-sort-compare', 'heap-q-sort-stable'] },
     {
@@ -340,6 +497,32 @@ export const priorityQueues: Page = {
     {
       t: 'md',
       md: `In interviews and contests you rarely write a heap: you call the library. The traps are in the defaults. C++ gives you a max-heap, Java and Python a min-heap.`,
+    },
+    {
+      t: 'why',
+      problem: 'You know how a heap works. In a contest you have 20 minutes, and the heap is only one part of the solution.',
+      first: 'Write the heap yourself each time.',
+      hurts: 'That is about 30 lines, with index errors waiting in them, before the real problem has begun.',
+      idea: 'Use the one in your language. What you must know by heart is **which end comes out first**, and what it cannot do.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Default order', md: 'What the library puts on top if you say nothing. It differs between languages.' },
+        { term: 'Comparator', md: 'A small function that says which of two items goes first.' },
+        { term: 'Pair', md: 'A value with extra data, such as (distance, city). It is ordered by its first part.' },
+        { term: 'Stale entry', md: 'An old entry that no longer counts.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'How to turn the order round',
+      items: [
+        { title: 'C++', md: 'The default gives the **largest**. For the smallest, add `greater<int>`.' },
+        { title: 'Java', md: 'The default gives the smallest. For the largest, pass `Collections.reverseOrder()`.' },
+        { title: 'Python', md: '`heapq` gives the smallest. For the largest, push −x and turn the sign again after popping.' },
+        { title: 'Test it', md: 'Push 1 and 2, then pop. One look tells you which one you have.' },
+      ],
     },
     {
       t: 'viz',
@@ -417,6 +600,19 @@ int less(struct E x, struct E y) { return x.key < y.key || (x.key == y.key && x.
       t: 'idea',
       md: '**Lazy deletion.** Mark an entry dead (or check its index) and skip it when it reaches the top. Each entry is still pushed and popped once.',
       points: ['C++ set / Java TreeSet if you need real deletes', 'decrease-key: push again, skip outdated copies', 'Dijkstra uses exactly this'],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Event simulations', md: 'The next event is always the one with the smallest time.' },
+        { place: 'Print and job servers', md: 'Jobs with a higher priority leave first.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'What a heap cannot do',
+      md: 'It cannot find or delete a value in the middle quickly, and it cannot give you the values in order without popping. If you need that, use an ordered set.',
     },
     { t: 'check', ids: ['heap-q-pq-delete', 'heap-q-pq-search'] },
   ],

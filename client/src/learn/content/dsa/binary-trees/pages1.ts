@@ -51,6 +51,46 @@ export const nodesAndShapes: Page = {
       md: `A family tree, the folders on your laptop, a knockout cricket tournament: each starts at **one** top item and **branches** downwards. A binary tree is the simplest kind: every item has at most two children, a left one and a right one.`,
     },
     {
+      t: 'why',
+      problem: 'Your laptop holds 50,000 files. You want `Photos / Goa / beach.jpg`.',
+      first: 'Keep all files in one long list, and read it from the top until the name turns up.',
+      hurts: 'Up to 50,000 names for one file. A sorted list is quick to search, but it shows nothing about what belongs **inside** what.',
+      idea: 'Group things inside things. Open Photos, then Goa, then the file: three choices, and everything else was never looked at. That shape is a **tree**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Node', md: 'One item of the tree, with links to the items below it.' },
+        { term: 'Root', md: 'The top node, where every walk starts.' },
+        { term: 'Child and parent', md: 'The node just below, and the node just above.' },
+        { term: 'Leaf', md: 'A node with nothing below it.' },
+        { term: 'Subtree', md: 'A node together with everything below it. It is a tree itself.' },
+        { term: 'Binary', md: 'Every node has at most two children, called left and right.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-story-folders',
+      caption: 'A list and a tree looking for the same file. The list reads name after name; the tree throws away a whole branch at each folder.',
+    },
+    {
+      t: 'md',
+      md: `## Why only two children?
+
+A folder may hold any number of things. Here we allow **at most two**, because most useful trees ask a yes-or-no question at each node: smaller or larger, won or lost, left half or right half. And two links per node are easy to store.`,
+    },
+    {
+      t: 'steps',
+      title: 'Read this tree: 8 on top, 3 and 10 below it, 1 and 6 below the 3',
+      items: [
+        { title: 'Find the root', md: '8. Nothing is above it.' },
+        { title: 'Find the children', md: '8 has 3 on the left and 10 on the right. 3 has 1 and 6.' },
+        { title: 'Find the leaves', md: '1, 6 and 10 have nothing below them.' },
+        { title: 'Count depth', md: '8 is at depth 0, 3 and 10 at depth 1, 1 and 6 at depth 2.' },
+        { title: 'Count height', md: 'The longest way down is 8, 3, 1. That is 3 nodes, so the height is 3.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bt-anatomy',
       caption: 'Each node gets its depth: how many steps below the root it sits. Green nodes have no children: they are leaves.',
@@ -86,6 +126,18 @@ export const nodesAndShapes: Page = {
       kind: 'note',
       title: 'How our judge gives you a tree',
       md: 'The practice problems list the nodes as a table: line i holds `value left right`, where left and right are node numbers (0 means none) and node 1 is the root. It is easy to read in every language.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Web pages', md: 'A page is a tree of parts: a section holds a list, the list holds items. The browser draws it from that tree.' },
+        { place: 'Knockout cups', md: '8 teams, 4 winners, 2 finalists, 1 champion. Each match has two teams below it: a binary tree.' },
+        { place: 'Decisions', md: '"Is it raining? If yes, …, if no, …" is a tree of questions.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `**The road through this chapter.** First two ways to visit every node: deep first, and row by row. Then one habit that solves most tree questions: ask both children, and combine their answers. Heights, longest paths, views, path sums and shared ancestors all come from it.`,
     },
     { t: 'check', ids: ['bt-q-edges', 'bt-q-shape-names', 'bt-q-depth-height', 'bt-q-perfect-count'] },
     {
@@ -131,6 +183,36 @@ export const dfsTraversals: Page = {
     {
       t: 'md',
       md: `Trace a tree's outline with a pencil, starting at the root. You pass every node **three times**: before its left child, between its children, and after its right child. Pick one of those moments to print, and you get one of the three orders.`,
+    },
+    {
+      t: 'why',
+      problem: 'You must print every file on the disk, folder by folder. An array would be simple: go from index 0 to n − 1.',
+      first: 'Start at the root and follow a link down until you reach a leaf.',
+      hurts: 'Now you are stuck at the bottom. The links lead only **downwards**, and all the other branches are still waiting above you.',
+      idea: 'Finish one branch completely, then come back to the last place where a branch was left over. Recursion **remembers the way back** for you.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Traversal', md: 'A walk that visits every node exactly once.' },
+        { term: 'DFS', md: 'Depth-first search: go down as far as possible, then come back.' },
+        { term: 'Visit', md: 'Do your work at a node, for example print it.' },
+        { term: 'Preorder', md: 'Visit the node before its children.' },
+        { term: 'Inorder', md: 'Visit it between left and right.' },
+        { term: 'Postorder', md: 'Visit it after both children.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Walk the tree: 2 on top, 1 on its left, 3 on its right',
+      items: [
+        { title: 'Arrive at 2', md: 'This is moment one. **Preorder** prints 2 now.' },
+        { title: 'Go left to 1', md: 'It has no children, so all three moments of 1 pass at once. Every order prints 1 here.' },
+        { title: 'Come back to 2', md: 'Moment two: the left side is done. **Inorder** prints 2 now.' },
+        { title: 'Go right to 3', md: 'Every order prints 3.' },
+        { title: 'Come back to 2 again', md: 'Moment three: both sides are done. **Postorder** prints 2 now.' },
+        { title: 'The results', md: 'Preorder 2 1 3. Inorder 1 2 3. Postorder 1 3 2. The walk was the same each time.' },
+      ],
     },
     {
       t: 'viz',
@@ -260,6 +342,20 @@ export const dfsTraversals: Page = {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Deleting a folder', md: 'What is inside must go first, then the folder itself: postorder.' },
+        { place: 'A table of contents', md: 'Chapter title first, then its sections: preorder.' },
+        { place: 'Sorted output', md: 'A search tree read in inorder gives its keys in order. That is the next chapter.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Which order do I need?',
+      md: 'Ask when the node can do its work. Before its children know anything: preorder. Only after they have answered: postorder. In sorted order, in a search tree: inorder.',
+    },
     { t: 'check', ids: ['bt-q-iter-fill'] },
     {
       t: 'deeper',
@@ -289,6 +385,37 @@ export const treeRecursion: Page = {
     {
       t: 'md',
       md: `How many people are in your family tree below you? Ask each of your two children "how many below you?", add their answers, and add 1 for yourself. You never count anyone else directly. That is the whole trick of tree recursion.`,
+    },
+    {
+      t: 'why',
+      problem: 'How much space does the folder "Photos" use? It holds folders, which hold folders, and nobody knows how deep it goes.',
+      first: 'Write one loop for the folders, a loop inside it for their folders, and so on.',
+      hurts: 'How many loops? Three levels need three, ten levels need ten. The code would have to know the depth beforehand.',
+      idea: 'Every folder asks the **same question** of the folders inside it, and adds up the answers. One small rule works at any depth.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Recursion', md: 'A function that calls itself on a smaller part.' },
+        { term: 'Base case', md: 'The smallest input, answered at once. For trees: no node at all.' },
+        { term: 'Combine', md: 'Make this node’s answer from the answers of its children.' },
+        { term: 'Trust', md: 'Assume the call on a child is right, and do not follow it in your head.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-story-size',
+      caption: 'Each folder waits until the folders inside it have answered, then adds them up and answers its own parent.',
+    },
+    {
+      t: 'steps',
+      title: 'The recipe, on "how many nodes are there?"',
+      items: [
+        { title: 'The empty tree', md: 'No node: the answer is 0.' },
+        { title: 'Trust the children', md: 'Suppose the left call says 3 and the right call says 2.' },
+        { title: 'Combine', md: '3 + 2 + 1 for myself = 6. Return 6 to my parent.' },
+        { title: 'Check a leaf', md: 'Both sides are empty: 0 + 0 + 1 = 1. Correct, so the rule holds from the bottom up.' },
+      ],
     },
     {
       t: 'idea',
@@ -400,6 +527,20 @@ int mirror(struct Node* a, struct Node* b) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Disk usage', md: 'Tools that show the size of every folder work just like this.' },
+        { place: 'Company structure', md: '"How many people work under you?" Each manager asks their own team leads.' },
+        { place: 'Web layout', md: 'The height of a box on a page often depends on the boxes inside it.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Do not follow every call',
+      md: 'It is tempting to trace the whole recursion in your head. Do not. Check the empty tree, check the combine step, and trust the rest.',
+    },
     { t: 'check', ids: ['bt-q-count-fill', 'bt-q-same-null', 'bt-q-recipe-match', 'bt-q-subtree-cost'] },
     {
       t: 'deeper',
@@ -430,6 +571,33 @@ export const levelOrder: Page = {
     {
       t: 'md',
       md: `DFS dives deep before it looks sideways. Sometimes you want the opposite: everything at distance 1 from the root, then everything at distance 2, and so on, like ripples spreading from a stone dropped in water. That is **breadth-first search**, and it needs a queue.`,
+    },
+    {
+      t: 'why',
+      problem: 'A fire alarm must be passed on in a company: first the head, then everyone directly below, then everyone below them.',
+      first: 'Use the depth-first walk you know.',
+      hurts: 'It runs to the bottom of the first branch before it meets the second person on level 1. The rows come out mixed up.',
+      idea: 'Whoever is seen first gets **their children** called first. "First come, first served" is a queue.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Level', md: 'All nodes at the same depth: a row of the tree.' },
+        { term: 'BFS', md: 'Breadth-first search: finish one level before the next.' },
+        { term: 'Queue', md: 'A line: join at the back, leave at the front.' },
+        { term: 'Width', md: 'The number of nodes on a level.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Row by row through 8, then 3 and 10, then 1, 6 and 14',
+      items: [
+        { title: 'Start', md: 'The queue holds 8. Its size is 1, so row 0 has one node.' },
+        { title: 'Take 8', md: 'Its children 3 and 10 join at the back. Row 0 is finished: [8].' },
+        { title: 'Look at the size: 2', md: 'Exactly row 1 is waiting. Take 3, and 1 and 6 join. Take 10, and 14 joins. Row 1: [3, 10].' },
+        { title: 'Look at the size: 3', md: 'Take 1, 6 and 14. No children join. Row 2: [1, 6, 14].' },
+        { title: 'The queue is empty', md: 'Done. Reading the size **before** each row told us where the row ends.' },
+      ],
     },
     {
       t: 'viz',
@@ -540,6 +708,20 @@ void levels(struct Node* root, struct Node** q) {
       algo: 'bt-width',
       caption: 'Positions #i count the empty slots too. Each level is re-numbered from 0 so the numbers never overflow.',
       ask: [{ at: 'width', nth: 3, q: 'bt-q-width-level' }],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Nearest first', md: 'The first leaf that BFS meets is one of the closest to the root, so shortest-distance questions like BFS.' },
+        { place: 'Family charts', md: 'Drawing one generation per row is a level-order walk.' },
+        { place: 'Networks', md: 'The Graphs chapter uses the same walk to find the fewest steps between two places.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'DFS or BFS?',
+      md: 'A question about paths, heights or whole subtrees: DFS. A question about rows, or "the nearest": BFS.',
     },
     { t: 'check', ids: ['bt-q-zigzag-row', 'bt-q-width-overflow'] },
     {

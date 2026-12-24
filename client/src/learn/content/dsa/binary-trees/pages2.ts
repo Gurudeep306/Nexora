@@ -15,6 +15,32 @@ export const heightDepth: Page = {
       md: `How tall is a tree? The root cannot tell by looking at itself. It has to ask: "left child, how tall are you? right child?" and then add one. Answers flow **upwards**, from the leaves to the root.`,
     },
     {
+      t: 'why',
+      problem: 'In a knockout cup, how many matches does the champion play? That is the number of rounds: how tall the tree of matches is.',
+      first: 'For every leaf, walk down from the root and count the steps. Keep the longest count.',
+      hurts: 'The upper part of the tree is walked again for every leaf. In a big full tree that is n / 2 leaves times log n steps.',
+      idea: 'A node is **one taller than its taller child**. Ask both children once, take the larger answer and add 1.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Depth', md: 'How far a node is below the root. The parent knows it first.' },
+        { term: 'Height', md: 'How far down it goes below a node. The children know it first. We count nodes.' },
+        { term: 'Balanced', md: 'At every node the two sides differ in height by at most 1.' },
+        { term: 'Bottom-up', md: 'The children answer first, then the node.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Height of 8, with 3 and 10 below, and 1 and 6 below the 3',
+      items: [
+        { title: 'Leaves', md: '1, 6 and 10 have two empty sides: 1 + max(0, 0) = 1.' },
+        { title: 'Node 3', md: 'Its children say 1 and 1. So 1 + 1 = 2.' },
+        { title: 'Node 8', md: 'Its children say 2 and 1. The taller is 2, so 2 + 1 = 3.' },
+        { title: 'Is it balanced?', md: 'At 3 the sides are 1 and 1. At 8 they are 2 and 1, a difference of 1. Yes.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bt-height',
       caption: 'Each node writes its height h only after both children have answered. Leaves answer 1, empty spots answer 0.',
@@ -111,6 +137,19 @@ const isBalanced = (root) => check(root) >= 0;`,
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Search speed', md: 'Looking something up in a search tree costs one step per level, so its height is its speed.' },
+        { place: 'Libraries', md: 'Ordered maps keep their trees low on purpose. The next chapter shows how.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Down or up?',
+      md: 'Information that comes from the root (depth, path so far) is a **parameter**. Information that comes from below (height, size, sum) is a **return value**.',
+    },
     { t: 'check', ids: ['bt-q-balanced-naive', 'bt-q-balanced-shape'] },
     {
       t: 'deeper',
@@ -140,6 +179,32 @@ export const diameter: Page = {
     {
       t: 'md',
       md: `Two friends live at two nodes of a tree of roads. What is the longest trip between any two nodes? Notice: every path climbs up to one **highest node** and comes back down. Try every node as that bend point.`,
+    },
+    {
+      t: 'why',
+      problem: 'Villages are joined by roads in the shape of a tree. Which two villages are farthest apart?',
+      first: 'Measure the distance for every pair, and keep the largest.',
+      hurts: 'With 10,000 villages there are about 50 million pairs, and each distance is a walk of its own.',
+      idea: 'Every path has one **highest point**. At that point it uses the deepest way down on the left and the deepest on the right. So look at each node once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Path', md: 'A way from one node to another that uses no edge twice.' },
+        { term: 'Diameter', md: 'The longest path in the tree, here counted in edges.' },
+        { term: 'Arm', md: 'The longest way down on one side of a node.' },
+        { term: 'Bend point', md: 'The highest node of a path, where it turns from up to down.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'One node with a left arm of 3 and a right arm of 2',
+      items: [
+        { title: 'As a bend point', md: 'A path can come up 3 edges, pass me and go down 2. Length 5. Compare with the best so far.' },
+        { title: 'As part of a longer path', md: 'My parent asks how far down it can go through me. A path cannot split, so I offer only the longer arm.' },
+        { title: 'So two different numbers', md: '**Record** left + right. **Return** the longer arm plus the edge up to my parent.' },
+        { title: 'The common mistake', md: 'Returning left + right. That would be a path with a fork in it.' },
+      ],
     },
     {
       t: 'viz',
@@ -269,6 +334,19 @@ long long gain(struct Node* node) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Networks', md: 'The diameter says how many hops a message needs in the worst case.' },
+        { place: 'Biology', md: 'In a tree of species, the longest path joins the two most distant relatives.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'A pattern to keep',
+      md: '"Best path anywhere" in a tree nearly always means: return one thing, record another. Say both in words before you code.',
+    },
     { t: 'check', ids: ['bt-q-maxpath-allneg', 'bt-q-maxpath-fill'] },
     {
       t: 'deeper',
@@ -298,6 +376,33 @@ export const views: Page = {
     {
       t: 'md',
       md: `Draw the tree on glass. Stand on its right: on each level you see only the rightmost node; the others hide behind it. Stand above it: in each column you see only the highest node. Each "view" is a question about which node is first in its row or column.`,
+    },
+    {
+      t: 'why',
+      problem: 'A family photo is taken from the right side. In each row, the person standing farthest right hides all the others.',
+      first: 'Draw the whole tree on squared paper and look at it from that side.',
+      hurts: 'A program has no paper. It knows left and right links, but not which **row** and **column** a node stands in.',
+      idea: 'Work out the row and column while walking. Then each view is only the first or the last node of a row or a column.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Row', md: 'The depth of the node.' },
+        { term: 'Column', md: 'How far left or right: the root is 0, a left step is −1, a right step is +1.' },
+        { term: 'Left and right view', md: 'The first, and the last, node of each row.' },
+        { term: 'Top and bottom view', md: 'The highest, and the lowest, node of each column.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Give addresses: 8 on top, 3 and 10 below, 1 and 6 below the 3',
+      items: [
+        { title: '8', md: 'Row 0, column 0.' },
+        { title: '3 and 10', md: 'Row 1. Columns −1 and +1.' },
+        { title: '1 and 6', md: 'Row 2. Columns −2 and 0.' },
+        { title: 'Right view', md: 'The last of each row: 8, 10, 6. The 6 is on the left side, but nothing in its row is farther right.' },
+        { title: 'Top view', md: 'The highest in each column from −2 to +1: 1, 3, 8, 10. The 6 is hidden under the 8.' },
+      ],
     },
     {
       t: 'viz',
@@ -389,6 +494,19 @@ export const views: Page = {
       caption: 'Each node carries its column c. The table fills the top row once per column and keeps overwriting the bottom row.',
       ask: [{ at: 'top', nth: 4, q: 'bt-q-top-view-col' }],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Drawing charts', md: 'A program that draws a family chart must give every person a row and a column first.' },
+        { place: 'Interviews', md: 'The question tests whether you can turn "what do I see?" into "first or last of a group".' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Translate the picture',
+      md: 'Do not try to see the tree. Ask which group a node belongs to (its row or its column) and which one of the group wins (first or last).',
+    },
     { t: 'check', ids: ['bt-q-bottom-view', 'bt-q-top-bfs-why', 'bt-q-columns-count'] },
     {
       t: 'deeper',
@@ -418,6 +536,32 @@ export const pathSums: Page = {
     {
       t: 'md',
       md: `A trekking map shows the height gained on each stretch of trail. Which routes from the base to a summit gain exactly 22 metres? Walk down from the root, subtracting as you go; at a leaf, check whether nothing is left.`,
+    },
+    {
+      t: 'why',
+      problem: 'A trekking map shows the climb of each stretch. You want every route to a summit with a total climb of exactly 22.',
+      first: 'For each summit, start again at the bottom and add up its route.',
+      hurts: 'Routes share their beginning. With 1,000 summits, the first stretches are added a thousand times.',
+      idea: 'Walk down **once** and carry what is still needed. At a fork, both branches start from the same number.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Root-to-leaf path', md: 'From the top all the way to a node without children.' },
+        { term: 'Remaining', md: 'What is still needed after the nodes walked so far.' },
+        { term: 'Backtrack', md: 'On the way back up, undo what you added on the way down.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Target 12 in the tree 5, with children 4 and 7, and 3 below the 4',
+      items: [
+        { title: 'At 5', md: 'Remaining: 12 − 5 = 7. Path: 5.' },
+        { title: 'Left to 4', md: 'Remaining: 3. Path: 5 4.' },
+        { title: 'Down to 3', md: 'Remaining: 0, and 3 is a leaf. Report 5 4 3.' },
+        { title: 'Back up', md: 'Take 3 off the path, then 4. The path is 5 again, as if we had never gone left.' },
+        { title: 'Right to 7', md: 'Remaining: 7 − 7 = 0, and 7 is a leaf. Report 5 7.' },
+      ],
     },
     {
       t: 'viz',
@@ -497,6 +641,19 @@ void walk(struct Node* node, long long rest) {
       caption: 'The map lists running sums on the current root path. Each sum leaves the map when the walk goes back up past its node.',
       ask: [{ at: 'look', nth: 4, q: 'bt-q-prefix-need' }],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Budgets', md: '"Which chains of choices cost exactly this much?" is a path sum in a tree of choices.' },
+        { place: 'Games', md: 'A program that looks at moves goes down one line of play, takes the moves back, and tries the next.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Read the wording',
+      md: '"Root to leaf" means check only at leaves. "Any downward path" needs the running-sum trick further down.',
+    },
     { t: 'check', ids: ['bt-q-prefix-undo', 'bt-q-prefix-seed'] },
     {
       t: 'deeper',
@@ -524,6 +681,34 @@ export const lca: Page = {
     {
       t: 'md',
       md: `Two cousins want to find their closest shared grandparent. Each walks up their family line; the first person on both lines is the answer. In a tree with only child links we cannot walk up, so we let the answers come up instead.`,
+    },
+    {
+      t: 'why',
+      problem: 'Two employees have a disagreement. Who is the lowest manager responsible for **both** of them?',
+      first: 'Write down the full chain of bosses for each, from the top. Compare the two chains and take the last name they share.',
+      hurts: 'That works in O(n), but it takes two searches and two stored lists.',
+      idea: 'Let the answers come **up**. Each manager asks both sides: "is one of them with you?" The first to hear yes from both sides is the answer.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Ancestor', md: 'A node on the way up to the root. Here a node also counts as its own ancestor.' },
+        { term: 'Common ancestor', md: 'An ancestor of both nodes.' },
+        { term: 'Lowest', md: 'The deepest one, closest to the two nodes.' },
+        { term: 'LCA', md: 'Lowest common ancestor.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Tree 3; children 5 and 1; 6 and 2 below the 5. Find the LCA of 6 and 2',
+      items: [
+        { title: 'At 6', md: 'That is one of the two. Report "6" upwards.' },
+        { title: 'At 2', md: 'That is the other. Report "2" upwards.' },
+        { title: 'At 5', md: 'Left says 6, right says 2. Both sides answered, so 5 is the LCA.' },
+        { title: 'At 1', md: 'Neither is here. Report nothing.' },
+        { title: 'At 3', md: 'Left reports 5, right reports nothing. Just pass 5 up.' },
+        { title: 'And for 5 and 2?', md: '5 reports itself at once. Nothing else is found elsewhere, so the answer is 5: it is above the 2.' },
+      ],
     },
     {
       t: 'viz',
@@ -574,6 +759,20 @@ export const lca: Page = {
     return L ? L : R;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Version control', md: 'To merge two branches, Git looks for their common starting point.' },
+        { place: 'Web pages', md: 'For a selection from one word to another, the browser finds the smallest part of the page that contains both.' },
+        { place: 'Distances', md: 'The way between two nodes always passes through their LCA.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'One call, four possible answers',
+      md: 'Nothing, p, q, or the finished LCA. The parent does not need to know which: two answers means "me", one answer means "pass it on".',
     },
     { t: 'check', ids: ['bt-q-lca-ancestor', 'bt-q-lca-value', 'bt-q-lca-dist', 'bt-q-lca-missing'] },
     {

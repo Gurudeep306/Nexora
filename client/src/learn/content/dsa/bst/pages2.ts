@@ -15,6 +15,34 @@ export const kthRange: Page = {
       md: `A leaderboard sorted by score answers "who is 4th?" and "how many scored between 60 and 80?" without scanning everyone. A BST is a leaderboard you can also insert into.`,
     },
     {
+      t: 'why',
+      problem: 'A game keeps its scores in a search tree. Who is 4th from below? How many scored between 60 and 80?',
+      first: 'Copy all keys into an array, sort it, and read off the answer.',
+      hurts: 'For one question about 100,000 players you touch every one of them, and the tree was already in order.',
+      idea: 'Inorder reads the keys from small to large. **Stop after k** of them. And for a range, skip each side that cannot contain an answer.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'k-th smallest', md: 'The key at position k when all are sorted, counted from 1.' },
+        { term: 'Range query', md: 'A question about all keys from lo to hi.' },
+        { term: 'Prune', md: 'Skip a whole subtree because it cannot matter.' },
+        { term: 'Rank', md: 'How many keys are smaller, or at most as large.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Tree 8; 3 and 10; 1 and 6 below the 3. The 3rd smallest, then all in [5, 9]',
+      items: [
+        { title: 'Walk left first', md: '8, 3, 1. Then 1 is the 1st key.' },
+        { title: 'Come back', md: '3 is the 2nd.' },
+        { title: 'Go right', md: '6 is the 3rd. Stop. 8 and 10 were never counted.' },
+        { title: 'Now the range, at 8', md: '8 is inside: count it. Both sides may hold more.' },
+        { title: 'At 3', md: 'Too small, so its left side is too small as well. Skip the 1. Look right: 6 is inside.' },
+        { title: 'At 10', md: 'Too large, so skip its right side. The answer is 6 and 8.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bst-kth',
       caption: 'The stack holds the path still to come back to. The k-th pop is the k-th smallest key.',
@@ -99,6 +127,14 @@ export const kthRange: Page = {
       algo: 'bst-lca',
       caption: 'O(h) and iterative. The general binary-tree LCA had to look everywhere.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Leaderboards', md: '"You are number 312" is a rank question.' },
+        { place: 'Shops', md: '"Show products from 500 to 1,000 rupees" is a range query.' },
+        { place: 'Databases', md: 'A condition such as BETWEEN walks only part of the index.' },
+      ],
+    },
     { t: 'check', ids: ['bst-q-lca-split'] },
     {
       t: 'deeper',
@@ -126,6 +162,31 @@ export const buildBst: Page = {
     {
       t: 'md',
       md: `Insert 1, 2, 3, …, 10 one by one and you get a chain: search is back to a slow linear scan. If you already have all the keys, you can do far better by choosing the roots yourself.`,
+    },
+    {
+      t: 'why',
+      problem: 'You load 1,000,000 sorted keys from a file and want to search them quickly in a tree.',
+      first: 'Insert them one after another, in the order of the file.',
+      hurts: 'Each key is larger than all before, so it goes to the far right. You get a chain of a million, and one search costs up to a million steps.',
+      idea: 'You see all keys at once, so **choose the root**. Take the middle one: half goes left, half goes right. Height 20 instead of 1,000,000.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Chain', md: 'A tree in which every node has one child. It is a list in disguise.' },
+        { term: 'Minimum height', md: 'The lowest possible: about log₂ n levels for n keys.' },
+        { term: 'Divide and conquer', md: 'Solve both halves the same way, then join them.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Build from 1 3 6 8 10 14 20',
+      items: [
+        { title: 'The middle is 8', md: 'It is the root. Left: 1 3 6. Right: 10 14 20.' },
+        { title: 'Left half, middle 3', md: '3 goes left of 8, with 1 and 6 below it.' },
+        { title: 'Right half, middle 14', md: '14 goes right of 8, with 10 and 20 below it.' },
+        { title: 'Result', md: '7 keys in 3 levels. Every search needs at most 3 looks; the chain would need 7.' },
+      ],
     },
     {
       t: 'viz',
@@ -194,6 +255,13 @@ export const buildBst: Page = {
       algo: 'bst-from-preorder',
       caption: 'A key that does not fit the current window waits: it belongs to a spot higher up.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Loading an index', md: 'Databases sort the data first and build the index in one go. That is much quicker than single inserts.' },
+        { place: 'Repairing a tree', md: 'Read it in inorder into an array, then build it again from the middle.' },
+      ],
+    },
     { t: 'check', ids: ['bst-q-preorder-root'] },
     {
       t: 'deeper',
@@ -221,6 +289,33 @@ export const avl: Page = {
     {
       t: 'md',
       md: `A mobile hanging from the ceiling tilts when one side gets heavy. Slide the hook along the bar and it balances again, and nothing falls off. A **rotation** is that slide.`,
+    },
+    {
+      t: 'why',
+      problem: 'Orders arrive with growing numbers: 1001, 1002, 1003 … Each is inserted into a search tree.',
+      first: 'Rebuild the tree from the middle, as in the last lesson, whenever it gets tall.',
+      hurts: 'A rebuild touches every node. Doing that for each new order costs O(n) each time.',
+      idea: 'Repair it **at once and only where it leans**. A small turn of two nodes lowers the heavy side by one level. That turn is a rotation.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Balance factor', md: 'Height of the left side minus height of the right side.' },
+        { term: 'Rotation', md: 'Two nodes change places as parent and child. The sorted order stays.' },
+        { term: 'AVL tree', md: 'A search tree where every balance factor is −1, 0 or 1. Named after Adelson-Velsky and Landis, 1962.' },
+        { term: 'Zigzag', md: 'The heavy path goes left, then right, or the other way round.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Insert 10, 20, 30',
+      items: [
+        { title: '10, then 20', md: '20 hangs to the right of 10. The right side is 1 taller, which is allowed.' },
+        { title: '30', md: 'It hangs to the right of 20. At 10 the right side has height 2, the left 0. Too much.' },
+        { title: 'Rotate left at 10', md: '20 comes up, 10 goes down to its left, 30 stays on its right.' },
+        { title: 'Check the order', md: 'Before: 10, 20, 30. After: 10, 20, 30. Only the shape changed.' },
+        { title: 'And 10, 30, 20?', md: 'That is a zigzag. Turn 30 and 20 first, which makes a straight line. Then rotate as before.' },
+      ],
     },
     {
       t: 'viz',
@@ -345,6 +440,19 @@ struct Node* insert(struct Node* node, int key) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Lookups that never slow down', md: 'AVL trees are a good choice when data is searched much more often than it is changed.' },
+        { place: 'Exams and interviews', md: 'Rotations are a standard topic in GATE.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Why it stays quick',
+      md: 'Only nodes on the path of the insert can change their height. So you check one path, O(log n) nodes, and repair at the lowest one that broke the rule.',
+    },
     { t: 'check', ids: ['bst-q-avl-case', 'bst-q-rotate-inorder', 'bst-q-avl-height', 'bst-q-avl-rotations'] },
     {
       t: 'deeper',
@@ -374,6 +482,42 @@ export const redBlack: Page = {
       md: `AVL trees balance tightly and rotate often. Libraries prefer a looser promise that needs fewer rotations: no path may be more than twice as long as another. Two colours are enough to keep it.`,
     },
     {
+      t: 'why',
+      problem: 'A library’s ordered map is used for everything: many searches, but also many inserts and deletes.',
+      first: 'Use an AVL tree. It is the lowest of the two.',
+      hurts: 'Its rule is strict. A single delete can cause a rotation on every level up to the root, O(log n) of them.',
+      idea: 'Allow a little more leaning in return for less repair. Colour the nodes, and use the colours to **promise** that no path is more than twice as long as another.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Red and black', md: 'One extra bit per node. The colours have no meaning for the keys.' },
+        { term: 'Black height', md: 'The number of black nodes on the way down. It is the same on every path.' },
+        { term: 'Recolour', md: 'Change colours without moving any node.' },
+        { term: 'Uncle', md: 'The brother or sister of a node’s parent.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Why two colours keep the tree low',
+      items: [
+        { title: 'Every path has the same number of black nodes', md: 'Say 3.' },
+        { title: 'The shortest possible path', md: 'Only black nodes: 3.' },
+        { title: 'The longest possible path', md: 'A red one may follow each black one, but never two reds in a row: black, red, black, red, black, red. That is 6.' },
+        { title: 'So', md: 'No path is more than twice as long as another. The height stays O(log n).' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'What an insert does',
+      items: [
+        { title: 'Colour the new key red', md: 'A black one would change the black count of its path at once.' },
+        { title: 'Parent black?', md: 'Nothing is broken. Finished.' },
+        { title: 'Parent red, uncle red', md: 'Turn both black and the grandparent red. The problem, if any, moves two levels up.' },
+        { title: 'Parent red, uncle black', md: 'One or two rotations and a recolour. Finished for good.' },
+      ],
+    },
+    {
       t: 'idea',
       md: '**Two rules.** A red node never has a red child. Every path from a node down to an empty spot passes the same number of black nodes. The root is black.',
       points: ['Shortest path: all black; longest: alternating red and black', 'So longest ≤ 2 × shortest', 'Insert fixes: recolour (moves up), or at most two rotations'],
@@ -383,6 +527,13 @@ export const redBlack: Page = {
       algo: 'bst-rb',
       caption: 'R and B under each key show its colour. New keys arrive red; watch which case each one triggers.',
       ask: [{ at: 'insert', nth: 4, q: 'bst-q-rb-case' }],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Standard libraries', md: 'Java’s `TreeMap` is a red-black tree, and so are the usual versions of C++’s `map` and `set`.' },
+        { place: 'Linux', md: 'The kernel has its own red-black tree and uses it in several places.' },
+      ],
     },
     { t: 'check', ids: ['bst-q-rb-why-red', 'bst-q-rb-height', 'bst-q-rb-rotations', 'bst-q-rb-valid'] },
     {
@@ -456,6 +607,32 @@ export const orderedSets: Page = {
       md: `A hash set answers "is 42 here?" in O(1). It cannot answer "what is the closest value to 42?" An ordered set answers both in O(log n), and that question appears in calendars, stock tickers and sliding windows.`,
     },
     {
+      t: 'why',
+      problem: 'A clinic takes bookings. Before it accepts 10:00 to 10:30, it must know the appointment just before and the one just after.',
+      first: 'Use a hash set of start times. Asking "is there one at 10:00?" takes O(1).',
+      hurts: 'The set cannot say what lies **near** 10:00. It would have to go through all bookings. A sorted array can, but each new booking shifts the others.',
+      idea: 'Use a balanced search tree from the library. It keeps the order **and** takes new keys, both in O(log n).',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Ordered set', md: 'A set that also knows the order of its keys.' },
+        { term: 'Ordered map', md: 'The same, with a value stored for each key.' },
+        { term: 'lower_bound(x)', md: 'The first key that is at least x.' },
+        { term: 'Multiset', md: 'A set that may hold equal keys.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Bookings 9:00–9:30 and 11:00–12:00. May 10:00–11:15 come in?',
+      items: [
+        { title: 'Ask for the one before', md: 'The latest start before 10:00 is 9:00. It ends at 9:30, so there is no clash.' },
+        { title: 'Ask for the one after', md: 'The first start from 10:00 on is 11:00.' },
+        { title: 'Compare', md: '11:15 is later than 11:00. They overlap. Refuse.' },
+        { title: 'Work done', md: 'Two O(log n) questions, however many bookings there are. The others cannot clash, because they lie farther away.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bst-near-dup',
       caption: 'The set holds only the last k values. One ceiling query per new value finds any close neighbour.',
@@ -516,6 +693,14 @@ int book(int s, int e) {
     return 1;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Calendars', md: 'Find the neighbour before and after, and compare only with those two.' },
+        { place: 'Stock exchanges', md: 'Open orders are kept sorted by price, so the best one is always at the end.' },
+        { place: 'Nearest place', md: '"The closest petrol pump along this road" is one floor and one ceiling.' },
+      ],
     },
     { t: 'check', ids: ['bst-q-os-which', 'bst-q-os-hash', 'bst-q-calendar', 'bst-q-os-multiset'] },
     {
