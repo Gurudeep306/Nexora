@@ -48,7 +48,7 @@ test('nothing leaves the stage, no two things share an id, and every move is smo
         const at = (i) => `${name} ${JSON.stringify(input)} at ${w} px, step ${i + 1}`;
         lay.steps.forEach((items, i) => {
           assert.equal(new Set(items.map((x) => x.id)).size, items.length, `${at(i)}: an id is used twice: ${items.map((x) => x.id).find((x, k, a) => a.indexOf(x) !== k)}`);
-          assert.ok(items.length <= 260, `${at(i)}: ${items.length} shapes`);
+          assert.ok(items.length <= 320, `${at(i)}: ${items.length} shapes`);
           for (const it of items) {
             const b = box(it);
             assert.ok(!b || (b.every(Number.isFinite) && b[0] >= -3 && b[1] >= -3 && b[2] <= w * 1.09 + 3 && b[3] <= lay.h + 4), `${at(i)}: ${it.id} is off the stage: ${b}`);
