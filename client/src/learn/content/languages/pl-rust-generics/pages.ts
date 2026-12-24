@@ -7,8 +7,36 @@ const one: Page = {
   title: 'One function for many types',
   summary: 'T stands for a type that is filled in later.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One recipe, any fruit',
+      scene: 'A recipe for jam says “1 kilo of fruit”. You make it with mango today and plums tomorrow. Nobody prints one recipe for each fruit.',
+      before: '`largest_i32`, `largest_f64`, `largest_char`: the same lines three times. Or one list for everything, as in early Java.',
+      trouble: 'Three copies drift apart. In early Java you had to say what came out of the list, and a mistake showed only while running.',
+      idea: 'Leave the type **open**: `T`. The compiler fills it in at each call, and checks it before the program runs.',
+      like: [
+        ['form', '“1 kilo of ____”', '`<T>`'],
+        ['pencil', 'Mango today', 'T is `i32`'],
+        ['copy', 'One finished recipe for each fruit', 'one machine function per type'],
+      ],
+      terms: [
+        ['Generic', 'Written for a type that is only filled in later.'],
+        ['Type parameter', 'The name for the open type, usually `T`.'],
+        ['Monomorphization', 'The long word for it: the compiler makes one version for each type that is used.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-one' },
     { t: 'syntax', id: 'fn', title: 'A function with a T' },
+    {
+      t: 'recipe',
+      title: 'How to make a function generic',
+      steps: [
+        ['Write it for one type first, and test it.', 'Then only the type is left to change.'],
+        ['Put `<T>` after the name.', 'This declares T; otherwise the compiler looks for a type of that name.'],
+        ['Replace the type with T where it’s the same one.', 'Not every number is a T: a count stays `usize`.'],
+        ['Add what the body needs, such as `T: PartialOrd`.', 'The next page is about this.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'size',
@@ -21,7 +49,37 @@ const one: Page = {
         why: 'There are two copies of size, one with T = u8 and one with T = i64.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other calls, step by step',
+      goal: 'Called with char, f64 and char. How many versions are made?',
+      algo: 'pl-rust-gen-one',
+      input: { s: 'char f64 char' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists and maps', '`Vec<T>` is one text of code for all types.'],
+        ['Helpers', 'The largest, the first, without doubles: the same steps for everything.'],
+        ['Option and Result', '`Option<T>` holds any type.'],
+      ],
+      avoid: [
+        'It’s used with one type only. The T makes it harder to read, and brings nothing.',
+      ],
+    },
     { t: 'breakit', id: 'bound', title: 'The larger of two', say: 'It should print 8.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out `<T>`: `fn first(v: &[T])`.', '`cannot find type \'T\' in this scope`', 'Declare it: `fn first<T>(v: &[T])`.'],
+        ['Calling with two types where there’s one T: `larger(3, 2.5)`.', '`mismatched types`', 'One T is one type. Write `larger(3.0, 2.5)`.'],
+      ],
+      points: [
+        'T is filled in at the call, while compiling.',
+        'One version for each type, so it’s as fast as written by hand.',
+        'Within one call, T is one type.',
+      ],
+    },
     { t: 'arrange', id: 'largest', title: 'The largest of anything', goal: 'It works for numbers and for letters, and prints 9 z.' },
     {
       t: 'make',
@@ -66,8 +124,35 @@ const bounds: Page = {
   title: 'What T must be able to do',
   summary: 'A bound names the traits that a type has to have.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Driver wanted, licence required',
+      scene: 'An advert says: driver wanted, licence required. So nobody finds out on the first morning that the new driver can’t drive.',
+      before: 'Templates in C++ long took any type and looked only inside whether it worked.',
+      trouble: 'The message then came from deep in the library, about a line you never wrote.',
+      idea: 'A **bound** puts the requirement in the signature: `T: PartialOrd`. It is checked at the call, and inside you may rely on it.',
+      like: [
+        ['page', 'The advert', 'the signature'],
+        ['id', '“Licence required”', 'the bound `T: PartialOrd`'],
+        ['cross', 'Without one, no interview', 'refused at the call'],
+      ],
+      terms: [
+        ['Bound', 'A trait that T must have, written after a colon.'],
+        ['`where`', 'A place after the signature for long bounds.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-bounds' },
     { t: 'syntax', id: 'ways', title: 'Three ways to write it' },
+    {
+      t: 'recipe',
+      title: 'How to find the right bounds',
+      steps: [
+        ['Write the function without any.', 'The compiler names the first thing that is missing.'],
+        ['Do you compare? `PartialOrd`, or `PartialEq` for `==`.', 'Without it, `<` means nothing for T.'],
+        ['Do you take values out of a list? `Copy`, or `Clone`.', 'Otherwise you would move them out.'],
+        ['Ask for no more than you use.', 'Each bound shuts out types that would have worked.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'own',
@@ -80,7 +165,37 @@ const bounds: Page = {
         why: 'The bound asks for PartialOrd. How a type compares is up to the type.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three other types',
+      goal: 'f64, Pen and i32 knock at the door. Who gets in?',
+      algo: 'pl-rust-gen-bounds',
+      input: { s: 'f64 Pen i32' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sorting', '`sort` asks for `Ord`. Decimals don’t have it, because of NaN.'],
+        ['Printing', '`T: Display` for everything that can stand in `{}`.'],
+        ['Threads', '`spawn` asks for `Send`: may this go to another thread?'],
+      ],
+      avoid: [
+        'Don’t collect bounds “for later”. Add each one when the body needs it.',
+      ],
+    },
     { t: 'breakit', id: 'out', title: 'The largest number', say: 'It should print 8.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing the bound and forgetting it for the type itself.', '`can\'t compare \'Pen\' with \'Pen\'`, at the call', 'Add `#[derive(PartialOrd, PartialEq)]` to Pen.'],
+        ['Asking for `Copy` when a reference would do.', '`String` is refused, for no good reason.', 'Give back `&T`. Then nobody has to copy.'],
+      ],
+      points: [
+        'The bound stands in the signature, for everyone to see.',
+        'Inside you may use exactly what it promises.',
+        'As few bounds as possible.',
+      ],
+    },
     {
       t: 'make',
       id: 'ends',
@@ -122,8 +237,35 @@ const struct: Page = {
   title: 'A struct for any type',
   summary: 'Stack<T> holds numbers here and letters there.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Same box, other label',
+      scene: 'A factory makes one kind of box. One gets the label “screws”, another “nails”. In each lies only what the label says.',
+      before: '`IntStack`, `CharStack`, `TextStack`: three types with the same code.',
+      trouble: 'A mistake in one is in all three, and you repair it three times.',
+      idea: 'The **struct** gets a T as well. `Stack<i32>` and `Stack<char>` are two types made from one text.',
+      like: [
+        ['box', 'The kind of box', '`struct Stack<T>`'],
+        ['tag', 'The label', '`Stack<char>`'],
+        ['cross', 'A nail in the box for screws', '`mismatched types`'],
+      ],
+      terms: [
+        ['Stack', 'A pile: what was put on last is taken off first.'],
+        ['`impl<T>`', 'A block of methods that holds for every T.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-struct' },
     { t: 'syntax', id: 'stack', title: 'T in the struct, and in the impl' },
+    {
+      t: 'recipe',
+      title: 'How to write a generic type',
+      steps: [
+        ['Write `struct Stack<T>`, and use T in the fields.', 'The type of the content is still open.'],
+        ['Open `impl<T> Stack<T>`.', 'The first T declares the name, the second one uses it.'],
+        ['Write the methods with T: `push(&mut self, x: T)`.', 'So only the right type gets in.'],
+        ['Need a bound? Put it at the block that needs it.', 'The other methods then work for every T.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'swap',
@@ -136,7 +278,37 @@ const struct: Page = {
         why: 'The type changes along: from Pair<i32, &str> to Pair<&str, i32>.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other values, step by step',
+      goal: 'x and 5 and y and 2: which one goes on which stack?',
+      algo: 'pl-rust-gen-struct',
+      input: { s: 'x 5 y 2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Containers', '`Vec<T>`, `Option<T>`, `HashMap<K, V>`.'],
+        ['Undo', 'A history of any kind of value.'],
+        ['Two open types', '`Pair<A, B>` holds a number and a text.'],
+      ],
+      avoid: [
+        'Only one type ever goes in. Then write that type.',
+      ],
+    },
     { t: 'breakit', id: 'mixed', title: 'Two on the stack', say: 'It should print 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `impl Stack<T>` without `<T>` after impl.', '`cannot find type \'T\' in this scope`', '`impl<T> Stack<T>`.'],
+        ['Making an empty stack and never using it.', '`type annotations needed for \'Stack<_>\'`', 'Nothing says what T is: `Stack::<i32>::new()`.'],
+      ],
+      points: [
+        'One text, many types.',
+        'The first push can already fix T.',
+        'One stack holds one type. For mixtures, see trait objects.',
+      ],
+    },
     { t: 'arrange', id: 'pop', title: 'push and pop', goal: 'It works for any T, and prints Some("b") Some(1).' },
     {
       t: 'make',
@@ -179,8 +351,35 @@ const number: Page = {
   title: 'A number in the type',
   summary: 'const N makes the size part of the type.',
   blocks: [
+    {
+      t: 'start',
+      title: 'An egg box for six',
+      scene: 'A box for six eggs isn’t one for ten. The number is part of the box. Nobody would put ten eggs into it and see what happens.',
+      before: 'The size is a normal value, checked while the program runs. Or you write a type for each size.',
+      trouble: 'Rust’s own library did it by hand: until 2020, arrays with more than 32 items couldn’t even be compared or printed.',
+      idea: 'A **number** can be a parameter of a type too: `const N: usize`. Then `Last<3>` and `Last<5>` are different types.',
+      like: [
+        ['grid', 'Six places, fixed', '`[i32; N]`'],
+        ['tag', '“For 6” on the lid', '`Last::<6>`'],
+        ['again', 'Full? The oldest gives way', '`(at + 1) % N`'],
+      ],
+      terms: [
+        ['Const generic', 'A type parameter that is a number instead of a type.'],
+        ['Array', '`[T; N]`: exactly N items, side by side, without the heap.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-number' },
     { t: 'syntax', id: 'const', title: 'const N: usize' },
+    {
+      t: 'recipe',
+      title: 'How to use it',
+      steps: [
+        ['Ask whether the number is known while you write.', 'Only then can it be part of the type.'],
+        ['Write `<const N: usize>`.', '`const` says: a number, not a type.'],
+        ['Use N like a constant: `[0; N]`, `% N`.', 'It costs no field and no memory.'],
+        ['Choose it at the call: `Last::<3>::new()`.', 'Often the compiler sees it from the array itself.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'len',
@@ -193,7 +392,37 @@ const number: Page = {
         why: 'The length is part of the type of an array, so N is known before the program runs.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another size, step by step',
+      goal: 'Keep the last 2 of four numbers. Which cell is written over?',
+      algo: 'pl-rust-gen-number',
+      input: { a: '7 2 5 9', n: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The last few values', 'An average over the last 10 readings, without any growing list.'],
+        ['Tables of a fixed size', 'A 3 by 3 board can’t be mixed up with an 8 by 8 one.'],
+        ['Arrays of any length', 'One function `sum<const N: usize>` for all of them.'],
+      ],
+      avoid: [
+        'The size comes from the input. That’s what `Vec` is for.',
+      ],
+    },
     { t: 'breakit', id: 'four', title: 'The sum of four', say: 'It should print 10.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using a variable: `let n = 3; Last::<n>`.', '`attempt to use a non-constant value in a constant`', 'Write `const N: usize = 3;`.'],
+        ['Taking it where a slice would do.', 'One version for each length.', '`fn sum(a: &[i32])` takes all lengths with one function.'],
+      ],
+      points: [
+        'N is known while compiling.',
+        'Another N is another type.',
+        'A fixed size needs no heap.',
+      ],
+    },
     {
       t: 'make',
       id: 'last',

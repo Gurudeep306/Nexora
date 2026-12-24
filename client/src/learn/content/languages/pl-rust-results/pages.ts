@@ -247,7 +247,7 @@ const question: Page = {
       scene: 'At the airport there are three checks. Fail the first, and you go straight back. The second never sees you.',
       before: 'C functions often return a number: 0 for good, something else for an error. You have to look at it yourself.',
       trouble: 'Nothing happens when you don’t look. The program works on with a value that means nothing.',
-      idea: 'A `Result` is **`Ok`** with a value or **`Err`** with a reason. A `?` opens the Ok, or leaves the function at once with the Err.',
+      idea: 'A `Result` is **`Ok`** with a value or **`Err`** with a reason. A `?` opens the Ok, or leaves at once with the Err.',
       like: [
         ['tick', 'Passed, go on', '`Ok(12)`'],
         ['cross', 'Back, with a reason', '`Err(…)`'],

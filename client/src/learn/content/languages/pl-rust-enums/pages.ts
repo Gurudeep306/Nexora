@@ -184,7 +184,7 @@ const cases: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Leaving out the comma after a short arm.', '`expected one of …, found` …', 'End each arm with a comma. After `{ … }` it isn’t needed.'],
+        ['Leaving out the comma after a short arm.', 'The compiler asks for a comma after the arm.', 'End each arm with a comma. After `{ … }` it isn’t needed.'],
         ['Arms with different types: one gives text, another a number.', '`\'match\' arms have incompatible types`', 'All arms give the same type.'],
       ],
       points: [

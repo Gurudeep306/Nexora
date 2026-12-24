@@ -7,8 +7,36 @@ const spawn: Page = {
   title: 'Two at the same time',
   summary: 'spawn starts a thread, move gives it values, join waits.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two cooks, one dinner',
+      scene: 'You cook the sauce while a friend cuts the vegetables. You give your friend the vegetables, and before serving you wait until they’re done.',
+      before: 'One thing after the other. A long calculation keeps everything else waiting.',
+      trouble: 'In C++ a second thread may go on using a variable whose function has already ended.',
+      idea: '`spawn` starts a **thread** with its own work. `move` gives it what it needs, and `join` **waits** for its result.',
+      like: [
+        ['person', 'The friend', 'a **thread**'],
+        ['parcel', 'Here, take the vegetables', '`move`'],
+        ['clock', 'Wait before serving', '`join()`'],
+      ],
+      terms: [
+        ['Thread', 'A line of work in the program. Several of them run at the same time.'],
+        ['Core', 'A part of the processor that can do one line of work at a time.'],
+        ['Handle', 'What `spawn` gives you, so that you can wait for the thread.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-spawn' },
     { t: 'syntax', id: 'spawn', title: 'Start, and wait' },
+    {
+      t: 'recipe',
+      title: 'How to give work away',
+      steps: [
+        ['Find a piece of work that can stand alone.', 'Two threads that wait for each other all the time gain nothing.'],
+        ['Start it: `thread::spawn(move || { … })`.', 'With `move`, the values belong to the thread, so they can’t end too soon.'],
+        ['Go on with something else.', 'This is where you win time.'],
+        ['Call `join()` before you need the result.', 'It waits, and hands you what the closure gave back.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'scope',
@@ -21,7 +49,38 @@ const spawn: Page = {
         why: 'scope ends only when all its threads have. So v is sure to live long enough.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another list, step by step',
+      goal: 'The list 2, 9, 4 is added up by the other thread. Who owns it when?',
+      algo: 'pl-rust-thr-spawn',
+      input: { a: '2 9 4' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Large calculations', 'Cut the work into as many parts as there are cores.'],
+        ['Not blocking', 'The window still reacts while something is being loaded.'],
+        ['Several inputs', 'One thread listens, another works.'],
+      ],
+      avoid: [
+        'Tiny jobs. Starting a thread costs more than adding ten numbers.',
+        'Thousands of open connections that mostly wait. Async is made for that.',
+      ],
+    },
     { t: 'breakit', id: 'borrow', title: 'Greetings from a thread', say: 'It should print hello Om.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting `join`.', 'The program ends, and the thread’s output is missing.', 'When `main` ends, all threads end. Keep the handle and call `join`.'],
+        ['Reading the order of the prints as fixed.', 'Another order today than yesterday.', 'Only `join` and locks fix an order.'],
+      ],
+      points: [
+        'spawn starts, move gives, join waits.',
+        'When main ends, everything ends.',
+        '`thread::scope` lets threads borrow, since it waits for them.',
+      ],
+    },
     {
       t: 'make',
       id: 'halves',
@@ -63,8 +122,37 @@ const mutex: Page = {
   title: 'Share it: Arc and Mutex',
   summary: 'The value lies inside the lock, so nobody can go round it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One key for one room',
+      scene: 'Two people write at the same moment on the same line of a list. Afterwards nobody can read it. One key for the room would have been enough.',
+      before: 'The lock lies next to the data. Everyone has to remember to take it first.',
+      trouble: 'Someone forgets. In 2003 two processes wrote at once in a control room. The alarm failed silently, before a huge blackout.',
+      idea: 'In Rust the value lies **inside** the lock. Only whoever has the key gets to it. The way past the lock doesn’t exist.',
+      like: [
+        ['lock', 'The room with one key', '`Mutex<T>`'],
+        ['key', 'You hold the key', 'the guard from `lock()`'],
+        ['people', 'Everyone knows the room', '`Arc`, shared by the threads'],
+      ],
+      terms: [
+        ['Mutex', 'Short for mutual exclusion: only one at a time.'],
+        ['Guard', 'What `lock()` gives you: the way to the value. When it ends, the lock opens.'],
+        ['Arc', 'Like Rc, but with a count that is safe between threads.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-mutex' },
     { t: 'syntax', id: 'both', title: 'Arc around, Mutex inside' },
+    {
+      t: 'recipe',
+      title: 'How to share a changing value',
+      steps: [
+        ['Put it in: `Arc::new(Mutex::new(0))`.', 'Mutex for one at a time, Arc for several owners.'],
+        ['Give each thread a clone of the Arc.', 'All of them lead to the same lock.'],
+        ['`let mut g = n.lock().unwrap();`', 'Here a thread waits until it’s its turn.'],
+        ['Change it: `*g += 1;`.', 'You have the value for yourself now.'],
+        ['Let the guard end soon, at a `}`.', 'The others are waiting.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'thousand',
@@ -77,7 +165,38 @@ const mutex: Page = {
         why: 'No step gets lost, because reading, adding and writing happen under one lock.',
       },
     },
+    {
+      t: 'worked',
+      title: 'B comes first, step by step',
+      goal: 'This time B gets the lock first. Is the result another one?',
+      algo: 'pl-rust-thr-mutex',
+      input: { s: 'B' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Shared counters and lists', 'Visits to a page, jobs that are done.'],
+        ['One connection for many', 'Only one may speak at a time.'],
+        ['`RwLock`', 'Many readers or one writer, when reading is much more frequent.'],
+      ],
+      avoid: [
+        'Only a number is counted. `AtomicI32` does that without a lock.',
+        'You could send the values instead. The next page shows how.',
+      ],
+    },
     { t: 'breakit', id: 'loop', title: 'Three threads, one counter', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Locking twice in the same thread.', 'The program stands still forever, or stops.', 'Let the first guard end: a block of its own, or `drop(g)`.'],
+        ['Thread 1 takes lock A then B, thread 2 takes B then A.', 'Both wait for each other: a deadlock.', 'Take locks in the same order everywhere.'],
+      ],
+      points: [
+        'The value lies inside the lock.',
+        'The guard’s end opens it, by itself.',
+        'Hold it only as long as you need.',
+      ],
+    },
     { t: 'arrange', id: 'count', title: 'Five threads count', goal: 'Each thread gets its own Arc and adds 1. It prints 5.' },
     {
       t: 'make',
@@ -122,8 +241,35 @@ const channel: Page = {
   title: 'Send it: channels',
   summary: 'Values move from thread to thread, one owner at a time.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The conveyor belt',
+      scene: 'In a kitchen, plates go on a belt. One person puts them on, another takes them off at the far end. Nobody reaches for the same plate.',
+      before: 'Both write into one shared list, with a flag that says: something new is there.',
+      trouble: 'Who clears the flag? And who may still change a plate that’s already on its way?',
+      idea: 'A **channel** passes values from thread to thread. After `send` the value is no longer yours, so it has **one owner** at any time.',
+      like: [
+        ['hand', 'Put it on the belt', '`tx.send(x)`'],
+        ['route', 'The belt', 'the channel'],
+        ['inbox', 'Take it off at the end', '`for x in rx`'],
+      ],
+      terms: [
+        ['Channel', 'A line between threads: put in here, take out there, in the same order.'],
+        ['Sender, receiver', 'The two ends, often called `tx` and `rx`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-channel' },
     { t: 'syntax', id: 'channel', title: 'Two ends' },
+    {
+      t: 'recipe',
+      title: 'How to build a channel',
+      steps: [
+        ['`let (tx, rx) = mpsc::channel();`', 'You get both ends at once.'],
+        ['Give the sender to the thread, with `move`.', 'There it ends when the work is done.'],
+        ['Several senders? `tx.clone()` for each.', 'Many may send, one receives.'],
+        ['Receive with `for x in rx`.', 'It waits for the next, and ends when no sender is left.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'many',
@@ -136,7 +282,37 @@ const channel: Page = {
         why: 'The order may differ each time, but the sum does not.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three other numbers, step by step',
+      goal: '8, 3 and 5 go over the belt. When does main know that nothing more comes?',
+      algo: 'pl-rust-thr-channel',
+      input: { a: '8 3 5' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Jobs and results', 'Workers send what they’ve finished, and one thread collects it.'],
+        ['A log', 'Many threads send lines, one writes them into the file.'],
+        ['Slowing down', '`sync_channel(10)` lets the sender wait when ten things are lying there.'],
+      ],
+      avoid: [
+        'All threads need the same value, again and again. Then share it.',
+      ],
+    },
     { t: 'breakit', id: 'after', title: 'Send, then print', say: 'It should print sent: tea.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Keeping the first `tx` when you gave out clones.', 'The loop never ends.', 'The channel stays open as long as one sender is left: `drop(tx)`.'],
+        ['Expecting an order between two senders.', 'The values come mixed.', 'Only what one sender sends stays in order. Send a number along.'],
+      ],
+      points: [
+        'send moves the value.',
+        'The loop over rx ends with the last sender.',
+        'Many senders, one receiver.',
+      ],
+    },
     { t: 'arrange', id: 'three', title: 'Receive in a loop', goal: 'The thread sends 1, 2 and 3. main prints them: 1 2 3.' },
     {
       t: 'make',
@@ -182,8 +358,36 @@ const safe: Page = {
   title: 'Why the compiler can check it',
   summary: 'Send and Sync say which types are fit for threads.',
   blocks: [
+    {
+      t: 'start',
+      title: 'May this go on the plane?',
+      scene: 'At the airport, a sign on a parcel says whether it may fly. Nobody opens each one and thinks about it. The sign decides.',
+      before: 'In the manual it says “not safe for threads”. Or it doesn’t say anything.',
+      trouble: 'You read it too late, and the mistake shows up once in a thousand runs.',
+      idea: 'Two marks on each **type**: `Send`, it may go to another thread; `Sync`, several may look at it at once. The compiler **checks them**.',
+      like: [
+        ['tag', '“May fly”', '`Send`'],
+        ['people', '“Several may look at once”', '`Sync`'],
+        ['shield', 'The check at the gate', 'the bound `F: Send` at `spawn`'],
+      ],
+      terms: [
+        ['Send', 'The mark: a value of this type may move to another thread.'],
+        ['Sync', 'The mark: references to it may be used by several threads at once.'],
+        ['Atomic', 'In one step that nobody can interrupt.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-safe' },
     { t: 'syntax', id: 'traits', title: 'Two traits without methods' },
+    {
+      t: 'recipe',
+      title: 'How to read such an error',
+      steps: [
+        ['Find the type it names.', 'Often it lies deep in a struct, and the message shows the way there.'],
+        ['`Rc`? Take `Arc`.', 'Its count is atomic.'],
+        ['`RefCell`? Take `Mutex`.', 'It lets the others wait, instead of counting without protection.'],
+        ['Don’t write the marks yourself.', 'The compiler works them out from the fields.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'atomic',
@@ -196,7 +400,37 @@ const safe: Page = {
         why: 'The processor has an instruction for it. For one number, this is the fastest safe way.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other types, step by step',
+      goal: 'Arc, Rc and Mutex at the gate: who may pass?',
+      algo: 'pl-rust-thr-safe',
+      input: { s: 'Arc Rc Mutex' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Making old code parallel', 'Firefox computes the styles of a page on several cores, in Rust. Two attempts in C++ had failed.'],
+        ['Libraries', 'You needn’t ask whether a type is made for threads. Try it, and the compiler answers.'],
+        ['Your own structs', 'If all fields are fit, the struct is too.'],
+      ],
+      avoid: [
+        'Don’t write `unsafe impl Send` to quiet the message. That’s a promise you’d have to prove.',
+      ],
+    },
     { t: 'breakit', id: 'rc', title: 'Print it elsewhere', say: 'It should print Goa.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking that it prevents every mistake with threads.', 'A deadlock, or a sum in the wrong order.', 'It prevents data races. The order of the work is yours to think about.'],
+        ['Taking `Arc<RefCell<T>>`.', '`cannot be shared between threads safely`', 'Arc protects only its own count. Take `Arc<Mutex<T>>`.'],
+      ],
+      points: [
+        'Send: may go. Sync: may be looked at together.',
+        'Both are worked out by the compiler.',
+        'No data race gets through, but a deadlock can.',
+      ],
+    },
     {
       t: 'make',
       id: 'transfer',

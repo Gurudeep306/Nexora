@@ -7,8 +7,36 @@ const box: Page = {
   title: 'Box: one step away',
   summary: 'A Box is a pointer that owns a value on the heap.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The key, not the locker',
+      scene: 'You don’t carry your suitcase through the whole station. It stands in a locker, and in your pocket is only a small key.',
+      before: 'In C you get a place on the heap with `malloc`, keep the pointer, and must remember `free`.',
+      trouble: 'And without a pointer, some things can’t be written at all: a list that contains a list would be endlessly large.',
+      idea: 'A `Box` is a **small owner of something on the heap**. It has a fixed size, and when it ends, its content is freed.',
+      like: [
+        ['key', 'The key in your pocket', '`Box<T>`, one pointer'],
+        ['box', 'The suitcase in the locker', 'the value on the heap'],
+        ['door', 'Give back the key, and the locker is empty', 'the end of the owner'],
+      ],
+      terms: [
+        ['Box', 'A pointer that owns its value.'],
+        ['Pointer', 'A value that says where another value lies.'],
+        ['Recursive type', 'A type that contains itself, such as a list made of an item and a list.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-box' },
     { t: 'syntax', id: 'box', title: 'Into the box, and out of it' },
+    {
+      t: 'recipe',
+      title: 'When and how to use a Box',
+      steps: [
+        ['Does a type contain itself? Put a Box there.', 'One pointer has a fixed size, whatever comes behind it.'],
+        ['Do you need `dyn`? Box it.', 'The size of the value isn’t known, that of the Box is.'],
+        ['Make it with `Box::new(x)`.', 'x moves to the heap, and the Box owns it.'],
+        ['Use it like the value.', '`b.len()` follows the pointer by itself.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'size',
@@ -21,7 +49,38 @@ const box: Page = {
         why: 'A Box is one pointer: 8 bytes. So moving it is quick, however much is in it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another list, step by step',
+      goal: 'Build a list from 6, 2 and 9, then add it up from the front.',
+      algo: 'pl-rust-ptr-box',
+      input: { a: '6 2 9' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Trees and expressions', 'A node with a left and a right part, each a node again.'],
+        ['Mixed lists', '`Vec<Box<dyn Price>>`, from the last chapter.'],
+        ['Moving large things', 'Only the pointer is copied, not the 400 bytes behind it.'],
+      ],
+      avoid: [
+        'A number or a small struct. The way over the heap only costs time.',
+        'A long list of your own made of boxes. A `Vec` is nearly always faster.',
+      ],
+    },
     { t: 'breakit', id: 'endless', title: 'A list of two', say: 'It should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting that a clone of the Box points to the same value.', 'You change one, and the other stays as it was.', '`clone` copies the content too. For sharing there’s `Rc`.'],
+        ['Comparing with a plain value: `b == 5`.', '`mismatched types`: expected a `Box`, found an integer', 'Go to the value first: `*b == 5`.'],
+      ],
+      points: [
+        'One owner, one pointer, one value on the heap.',
+        'It makes sizes fixed where they’d be endless or unknown.',
+        'It frees itself, like every owner.',
+      ],
+    },
     { t: 'arrange', id: 'build', title: 'Build the list', goal: 'The loop puts 3, then 2, then 1 in front. It prints 6.' },
     {
       t: 'make',
@@ -69,8 +128,35 @@ const rc: Page = {
   title: 'Rc: several owners',
   summary: 'It counts its owners, and the last one frees the value.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The last one out hands in the key',
+      scene: 'Three people share a flat. One moves out, and the flat stays. Only when the last one leaves is the key handed in.',
+      before: 'With one owner you must decide who it is. With pointers in C, you hope that nobody frees too early.',
+      trouble: 'Sometimes nobody can know who will need it longest.',
+      idea: '`Rc` **counts the owners**. Each clone adds one, each end takes one away. At 0 the value is freed.',
+      like: [
+        ['people', 'Everyone who lives there', 'the `Rc`s to one value'],
+        ['number', 'How many are there?', '`Rc::strong_count`'],
+        ['key', 'The last one hands in the key', 'at 0 it’s freed'],
+      ],
+      terms: [
+        ['Rc', 'Short for reference counted: a pointer that counts how many of its kind there are.'],
+        ['Shared ownership', 'Several owners of one value. It lives as long as the last of them.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-rc' },
     { t: 'syntax', id: 'rc', title: 'Share, count, let go' },
+    {
+      t: 'recipe',
+      title: 'How to share a value',
+      steps: [
+        ['Put the value in: `Rc::new(value)`.', 'The count stands next to it on the heap, at 1.'],
+        ['For each further owner: `Rc::clone(&a)`.', 'Only the count goes up. The value isn’t copied.'],
+        ['Use it like the value itself.', '`a.len()` works through the pointer.'],
+        ['Let them end when they like.', 'The order doesn’t matter, only the last one counts.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'count',
@@ -83,7 +169,38 @@ const rc: Page = {
         why: 'At the closing brace b is dropped, and the count goes down by one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another text, step by step',
+      goal: 'song is shared. How high does the count get, and who frees it?',
+      algo: 'pl-rust-ptr-rc',
+      input: { w: 'song' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Several parts, one big thing', 'Many rows of a table use one font.'],
+        ['Networks', 'A node to which several others lead.'],
+        ['Large texts in many places', '`Rc<str>` instead of a copy for each.'],
+      ],
+      avoid: [
+        'One owner is enough, and the others only look. Lend with `&`; that needs no count.',
+        'Several threads. `Rc` isn’t made for that; take `Arc`.',
+      ],
+    },
     { t: 'breakit', id: 'home', title: 'Two boats, one harbour', say: 'It should print Goa Goa.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing the value through an Rc: `a.push(1)`.', '`cannot borrow data in an \'Rc\' as mutable`', 'An `Rc` is for looking. The next page adds the writing.'],
+        ['Writing `a.clone()` and fearing a copy of the big value.', 'You look for another way.', 'It copies only the pointer. `Rc::clone(&a)` says so more clearly.'],
+      ],
+      points: [
+        'Each clone counts one up, each end one down.',
+        'The value is there once.',
+        'For looking, in one thread.',
+      ],
+    },
     {
       t: 'make',
       id: 'share',
@@ -126,8 +243,36 @@ const refcell: Page = {
   title: 'RefCell: change what is shared',
   summary: 'The borrowing rule, checked while the program runs.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Is someone writing in there?',
+      scene: 'Two people share an account book. Anyone who wants to write knocks first: is someone reading? Then please wait until the book is closed.',
+      before: 'The compiler checks “many readers or one writer” from the text of the program.',
+      trouble: 'It must be sure. With shared values it often can’t be, and refuses programs that would go well.',
+      idea: 'A `RefCell` checks **the same rule while the program runs**. It keeps a note of who is reading or writing.',
+      like: [
+        ['book', 'The account book', 'the value in the `RefCell`'],
+        ['eye', '“May I read?”', '`borrow()`'],
+        ['pencil', '“May I write?”', '`borrow_mut()`'],
+      ],
+      but: 'Nobody waits here. If the answer is no, the program stops.',
+      terms: [
+        ['RefCell', 'A case around a value that counts its loans while running.'],
+        ['Interior mutability', 'Changing something inside, though from outside you only have a `&`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-refcell' },
     { t: 'syntax', id: 'both', title: 'Rc around, RefCell inside' },
+    {
+      t: 'recipe',
+      title: 'How to use it safely',
+      steps: [
+        ['Is the value shared and must change? `Rc<RefCell<T>>`.', 'Rc for the several owners, RefCell for the writing.'],
+        ['To write: `*x.borrow_mut() += 1;` in one line.', 'The loan is over at the end of the line.'],
+        ['To read: take the number out, `let n = *x.borrow();`.', 'A copied number isn’t a loan.'],
+        ['Never keep a loan while calling other code.', 'It could knock on the same door.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'through',
@@ -140,7 +285,38 @@ const refcell: Page = {
         why: 'This is called interior mutability: changed from inside, though the pointer is shared.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other amounts, step by step',
+      goal: '30 in the account, and 15 more. When does it go wrong?',
+      algo: 'pl-rust-ptr-refcell',
+      input: { x: '30', n: '15' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Two that see the same', 'One pays in, and the other sees it at once.'],
+        ['Counting inside', 'A method with `&self` that counts how often it was asked.'],
+        ['Tests', 'A stand-in that writes down which calls it got.'],
+      ],
+      avoid: [
+        'A plain `&mut` works. The compiler then finds the mistake, not your customer.',
+        'Several threads. The matching type there is `Mutex`.',
+      ],
+    },
     { t: 'breakit', id: 'twice', title: 'Read and add', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Two loans in one line: `x.borrow_mut().push(x.borrow().len())`.', 'The program stops: `already mutably borrowed`', 'Take the length first, in a line of its own.'],
+        ['Taking `RefCell` because the compiler complains.', 'The same mistake now comes while running.', 'First ask whether the loans can come one after the other.'],
+      ],
+      points: [
+        'The same rule, checked later.',
+        'A broken rule stops the program.',
+        'Keep loans short: one line.',
+      ],
+    },
     { t: 'arrange', id: 'scope', title: 'Leave before the next one comes', goal: 'A block ends the writing before the length is read. It prints 3.' },
     {
       t: 'make',
@@ -187,8 +363,36 @@ const weak: Page = {
   title: 'Weak: know, but not own',
   summary: 'A pointer that does not count breaks the circle.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Knowing the address isn’t living there',
+      scene: 'Two friends each say: I’ll leave when you have left. So both stay forever. If one only knows the other’s address, nobody has to wait.',
+      before: 'A folder has an `Rc` to its file, and the file has an `Rc` back to the folder.',
+      trouble: 'Both counts stay at 1, even when nobody else needs them. The memory is never given back.',
+      idea: 'The way back is a **`Weak`**: it knows where the value is, but **doesn’t count** as an owner.',
+      like: [
+        ['house', 'Living there', '`Rc`, counts'],
+        ['place', 'Knowing the address', '`Weak`, doesn’t count'],
+        ['bell', 'Ring: is anyone still in?', '`upgrade()`'],
+      ],
+      terms: [
+        ['Weak', 'A pointer that owns nothing. Its value can be gone.'],
+        ['Cycle', 'Owners that hold each other in a ring, so no count gets to 0.'],
+        ['Upgrade', 'To make an Rc of a Weak for a moment, if the value is still there.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-weak' },
     { t: 'syntax', id: 'weak', title: 'downgrade and upgrade' },
+    {
+      t: 'recipe',
+      title: 'How to avoid the ring',
+      steps: [
+        ['Draw who owns whom.', 'An arrow means: keeps it alive.'],
+        ['Is there a ring? Then find the arrow that only needs to know.', 'Often it’s the one from the child to its parent.'],
+        ['Make this one a `Weak`, with `Rc::downgrade(&d)`.', 'It doesn’t count, so the ring is open.'],
+        ['Before use: `upgrade()`, and handle None.', 'The value may have gone in the meantime.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'counts',
@@ -201,7 +405,37 @@ const weak: Page = {
         why: 'Only the strong count decides when the value is freed.',
       },
     },
+    {
+      t: 'worked',
+      title: 'With Weak this time',
+      goal: 'The same folder and file, but the way back is Weak. What is left at the end?',
+      algo: 'pl-rust-ptr-weak',
+      input: { k: 'Weak' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Trees with a way back', 'Parents own their children, and children only know their parents.'],
+        ['A store of ready results', 'It knows them as long as someone else uses them.'],
+      ],
+      avoid: [
+        'Nobody else owns the value. Then it’s gone at once, and `upgrade` says None.',
+        'Large networks. Put all nodes in a `Vec` and point with their numbers.',
+      ],
+    },
     { t: 'breakit', id: 'gone', title: 'Where was it?', say: 'It should print: the folder is gone.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting the compiler to find the ring.', 'No error and no warning, only memory that grows.', 'Rust calls such a leak safe. You have to see the ring yourself.'],
+        ['Keeping the result of `upgrade()` in a field.', 'That’s an owner again, and so is the ring.', 'Use it for a moment, and let it end.'],
+      ],
+      points: [
+        'Rc keeps alive, Weak only knows.',
+        '`upgrade` answers with an Option.',
+        'Down with Rc, back up with Weak.',
+      ],
+    },
     {
       t: 'make',
       id: 'path',
