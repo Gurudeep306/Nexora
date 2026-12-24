@@ -18,14 +18,34 @@ sources:
 updated: "2026-10-17"
 ---
 
-The gates of the last lesson obey rules, and those rules let you rewrite one circuit as another,
-usually smaller, circuit that computes the same thing. This lesson turns the rules into an
-algebra.
+An online shop writes: "Free delivery for members, or for non-members who spend over ₹500." The
+programmer builds exactly that, with three checks. A colleague reads it and says, "Members, or anyone
+over ₹500. It is the same thing." Is it? And how could you be sure without trying every customer?
 
-You will see the handful of postulates everything rests on, prove the famous laws from them
-(absorption, De Morgan, consensus), learn the duality principle that gives you every law twice
-for the price of once, split any function in two with Shannon's expansion, and solve systems of
-Boolean equations. Twelve GATE questions test exactly these skills.
+:::why{#why-laws title="Why Boolean laws exist" depth="quick"}
+- **The problem:** The same decision can be said in many ways. The long delivery rule needs three gates, and the short one needs one.
+- **The obvious way:** Fill a truth table for both rules and compare the answers row by row.
+- **Where it hurts:** Two facts give 4 rows, but 10 facts give 1,024. The table also only **checks** a shorter rule. It never tells you how to **find** one.
+- **The idea:** Collect a few small truths about AND, OR and NOT that always hold. Then rewrite a long rule step by step, the way you simplify an expression in school algebra.
+:::
+
+:::viz{#world-delivery spec="world-two-delivery-rules" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-laws depth="quick"}
+- **Boolean variable:** a letter that stands for a yes-or-no fact, so it is 1 or 0.
+- **Literal:** a variable or its opposite, such as $x$ or $x'$. Fewer literals usually means fewer wires.
+- **Complement ($x'$):** the opposite of $x$. Read it as "not $x$".
+- **Identity:** two expressions that agree in every situation, such as the two delivery rules.
+- **Postulate:** a starting rule that we accept. Every other law is proved from the postulates.
+- **Dual:** the mirror image of a law, with AND and OR swapped and 0 and 1 swapped.
+:::
+
+By the end of this lesson you can:
+
+- simplify with absorption, De Morgan and consensus, and prove each one;
+- get every law twice for the price of one, by duality;
+- split a function in two with Shannon's expansion, and solve systems of Boolean equations.
 
 ## Where this fits
 
@@ -66,6 +86,13 @@ false for numbers.
 And some school habits are simply illegal: there is no subtraction and no division, so you can
 never "cancel" a term from both sides. Learning Boolean algebra is mostly learning which school
 reflexes to keep and which to switch off.
+:::
+
+:::world{#world-laws depth="quick"}
+- **Conditions in programs:** `!(age < 18 || !member)` is hard to read. De Morgan turns it into `age >= 18 && member`, with the same answer for every person.
+- **Compilers:** they apply these laws for you. A step such as `x & x` is replaced by `x`, so the processor never runs it.
+- **Chip design tools:** they rewrite a design again and again with such laws, looking for one that is smaller or faster.
+- **When shorter is not better:** sometimes a term that changes no answer is kept on purpose, because it hides a short wrong pulse. You will meet it in Lesson 6 and in Chapter 3.
 :::
 
 ## The postulates and the duality principle
@@ -268,6 +295,11 @@ truth table is a valid proof.
 
 ## Simplifying expressions
 
+**Picture it:** a rule that grew over the years, such as "members, or non-members over ₹500, or members
+with a coupon". Every clause was added for a reason, but some no longer say anything new. You read it
+from the outside in: first undo the "not (…)" parts, then strike out every clause that another clause
+already covers.
+
 :::definition{#simplify-method term="Method: simplifying a Boolean expression" depth="quick"}
 1. **Remove bars** over sums and products with De Morgan (below), so that only single literals are
    primed.
@@ -368,7 +400,6 @@ Simplify $AB + AB' + A'B$.
 $AB + AB' = A$, then $A + A'B = A + B$ (redundant literal). Answer $A + B$.
 :::
 ::::
-
 
 ::::example{#ex-simp-chain level="medium" title="Absorb, then apply the redundant-literal rule" depth="standard"}
 Simplify $A' + AB + A'B'$.
@@ -538,7 +569,6 @@ Dual $x'y'$, complement $xy$; three different functions ($f$ is NAND, its dual N
 $(x + y)' = x'y'$ and $(xy)' = x' + y'$. To complement any expression, swap every operator and
 complement every literal; the complement is the dual with complemented literals.
 :::
-
 
 ::::example{#ex-dm-nested level="medium" title="Complement of a sum containing a product" depth="standard"}
 Find $(xy + z)'$.
@@ -719,7 +749,6 @@ The consensus of $xy$ and $x'z$ is $yz$, and $xy + x'z + yz = xy + x'z$ (dual:
 $(x + y)(x' + z)(y + z) = (x + y)(x' + z)$). It can be dropped, or added to make factoring possible.
 :::
 
-
 ::::example{#ex-cons-4var level="gate" title="Consensus with a fourth variable attached" depth="standard"}
 Is $BCD$ redundant in $AB + A'C + BCD$?
 
@@ -880,7 +909,6 @@ $f = x' f|_{x=0} + x f|_{x=1}$, and dually $f = (x + f|_{x=0})(x' + f|_{x=1})$. 
 $x$ cannot be dropped.
 :::
 
-
 ::::example{#ex-sh-cofactor level="medium" title="Cofactors of XOR" depth="standard"}
 Expand $f = A'B + AB'$ (the XOR) on the variable $A$ using Shannon's expansion.
 
@@ -1005,7 +1033,6 @@ Note the difference: the dual of the right side $x + y$ is $xy$, while its compl
 $x(x' + y) = xy$ (the dual redundant-literal rule), true by the duality principle.
 :::
 ::::
-
 
 ::::example{#ex-pd-xnor level="gate" title="Prove an identity by expanding the product" depth="standard"}
 Decide whether $(x + y)(x' + y') = xy' + x'y$.
@@ -1171,7 +1198,6 @@ by row instead.
 A sum is 0 iff every term is 0; a product is 1 iff every factor is 1. $f = g \iff fg' + f'g = 0$. You
 can never cancel a term from both sides.
 :::
-
 
 ::::example{#ex-eq-or level="easy" title="OR is 1 but AND is 0" depth="standard"}
 Solve the system $A + B = 1$, $AB = 0$.

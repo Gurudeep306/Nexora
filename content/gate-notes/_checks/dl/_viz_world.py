@@ -10,6 +10,7 @@ for the wide canvas and for a phone, with identical captions. Every number shown
 import importlib
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -32,8 +33,13 @@ def bbox(e):
 base.bbox = bbox
 
 
+ICONS_TS = pathlib.Path(__file__).resolve().parents[4] / "client/src/viz/icons.ts"
+ICONS = set(re.findall(r"\b(\w+): [A-Z]", ICONS_TS.read_text().split("VIZ_ICON:")[1]))
+
+
 class S(Drawing):
     def icon(self, id, cx, cy, r, icon, label=None, size=None, **kw):
+        assert icon in ICONS, f"{id}: no icon called {icon!r}"
         if label is not None:
             kw["label"] = label
             kw["size"] = size or self.v(14, 13)

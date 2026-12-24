@@ -18,15 +18,36 @@ sources:
 updated: "2026-10-17"
 ---
 
-A chip factory would love to make only one kind of gate. This lesson shows that it can: NAND
-alone, or NOR alone, builds every Boolean function.
+A two-door alarm has stopped working. It needs an OR gate: ring if the front door **or** the back door
+is open. The repair drawer holds only NAND gates. Do you go to the shop, or can the wrong part do the
+job?
 
-You will learn the standard constructions and the minimum gate counts GATE asks about (XOR needs
-exactly four NANDs), convert AND–OR circuits into NAND–NAND circuits by moving bubbles, and then
-answer the deeper question behind a whole family of GATE questions: given a set of gates, or a
-strange new gate, **can it build everything?**
+A chip factory asks the same question at a much larger scale. If one kind of gate can do the work of
+all the others, only that one has to be designed, tested and made well.
 
-Post's five classes turn that question into a checklist.
+:::why{#why-universal title="Why universal gates matter" depth="quick"}
+- **The problem:** A circuit asks for AND, OR and NOT gates, but only one kind of part is at hand.
+- **The obvious way:** Keep a stock of every kind of gate, and use each where the drawing says so.
+- **Where it hurts:** Every kind must be bought, stored and tested. A common AND or OR chip holds four gates, and a NOT chip six. A drawing that needs one of each leaves 11 of the 14 gates unused.
+- **The idea:** Tie a NAND's two inputs together and it becomes a NOT. From NOT and NAND you can make AND and OR. And with those three you can make everything.
+:::
+
+:::viz{#world-drawer spec="world-one-chip-in-the-drawer" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-universal depth="quick"}
+- **NAND:** AND followed by NOT. It is 0 only when all its inputs are 1.
+- **NOR:** OR followed by NOT. It is 1 only when all its inputs are 0.
+- **Tied inputs:** the same wire goes to both inputs of a gate.
+- **Functionally complete:** a set of gates that can build **every** Boolean function.
+- **Universal gate:** a single kind of gate that is complete on its own.
+:::
+
+By the end of this lesson you can:
+
+- build NOT, AND, OR and XOR from NANDs alone or NORs alone, with the fewest gates;
+- turn an AND–OR circuit into a NAND–NAND circuit by moving bubbles;
+- take any strange set of gates and decide, with a checklist, **whether it can build everything**.
 
 ## Where this fits
 
@@ -63,7 +84,18 @@ NOT and AND (or NOT and OR) from it. If you can, it is complete. If you can't, t
 reason, and Post's theorem lists the only five possible reasons.
 :::
 
+:::world{#world-universal depth="quick"}
+- **The Moon landings:** the Apollo Guidance Computer that flew there was built from one kind of logic part, a 3-input NOR gate.
+- **Why NAND and not AND:** in the CMOS chips used today, a 2-input NAND takes 4 transistors. An AND is a NAND plus a NOT, so it takes 6.
+- **NAND flash:** the memory in pen drives and SSDs is named after this gate, because its cells are chained one after another like the switches inside a NAND.
+- **When one kind is not best:** real chips use a library of many gate types. An XOR from NANDs needs four gates, so a special XOR cell is often smaller or faster.
+:::
+
 ## Functional completeness
+
+**Picture it:** a box of building bricks. With some boxes you can build any shape you like. With others,
+something is always out of reach, however many bricks you use. Before you rely on one kind of gate,
+you want to know which sort of box you have.
 
 :::definition{#complete-def term="Functionally complete (universal) set" depth="quick"}
 A set of gates (or Boolean operations) is **functionally complete** when every Boolean function,
@@ -110,6 +142,10 @@ output), so it can never compute $x'$.
 :::
 
 ## NAND and NOR are universal
+
+The alarm repair already showed two of these builds: a NOT from one NAND, and an OR from three. Here
+is the full set. Follow each line by putting in 0s and 1s once; after that you can use the counts as
+facts.
 
 :::definition{#nand-universal term="NAND builds NOT, AND and OR" depth="quick"}
 With 2-input NAND gates:
@@ -285,6 +321,10 @@ Three 2-input NANDs, and an exhaustive search confirms that two cannot do it.
 
 ## Two-level NAND–NAND and NOR–NOR circuits
 
+**Picture it:** a drawing full of ANDs feeding one OR, and a drawer full of NANDs. You could rebuild
+every gate one by one and use many more parts. There is a better way: swap **every** gate for a NAND
+and change nothing else. The extra NOTs come in pairs on the same wire, and they cancel.
+
 :::definition{#nand-nand term="SOP → NAND–NAND" depth="quick"}
 A sum of products is an AND–OR circuit. Replacing **every** gate with a NAND gives the same function:
 $$
@@ -410,6 +450,10 @@ inverter wherever a wire has an unpaired bubble.
 
 ## Minimum gate counts
 
+**Picture it:** you pay for each gate, and you want the cheapest circuit that still does the job.
+Finding a cheap one takes a good starting form. Being sure that nothing cheaper exists takes an
+argument. GATE's word "minimum" asks for both.
+
 :::definition{#min-count-method term="Method: minimum number of NAND (or NOR) gates" depth="quick"}
 1. **Choose the best form**: an SOP for NAND, a POS for NOR (convert with the distributive law if
    needed), as simple as possible, sharing gates where a sub-expression is used twice (as in the
@@ -501,6 +545,10 @@ NOR 2, NAND 3. A function that looks like an AND can still be cheaper in NOR: ch
 ::::
 
 ## Deciding whether a set of gates is complete
+
+You now know two sets that can build everything. GATE will hand you a set you have never seen, or an
+invented gate, and ask the same question. You do not test every function. You only try to build NOT and
+AND, because those two already build the rest.
 
 :::definition{#completeness-test term="Method: is a set of gates complete?" depth="quick"}
 1. Try to build **NOT**: tie inputs together, or feed a constant (if constants are allowed).

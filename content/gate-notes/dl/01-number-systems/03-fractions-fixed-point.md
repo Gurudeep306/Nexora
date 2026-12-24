@@ -22,7 +22,7 @@ A shopkeeper weighs 0.3 kg of sweets. Every weight in the shop is half of the on
 ½ kg, ¼ kg, ⅛ kg, and so on. Which weights must go on the pan? And will the pan ever balance
 exactly?
 
-:::why{#why-fractions title="Why binary fractions need care"}
+:::why{#why-fractions title="Why binary fractions need care" depth="quick"}
 - **The problem:** Prices, weights and temperatures have digits after the point, and a chip has only bits to hold them.
 - **The obvious way:** Give the places after the point the values ½, ¼, ⅛, … and pick the ones that add up to the number.
 - **Where it hurts:** For 0.3 they never add up. ¼ + 1/32 + 1/64 gives 0.296875, and more pieces come closer without ever arriving. A register holds only a few bits, so something must be cut off.
@@ -32,7 +32,7 @@ exactly?
 :::viz{#world-weights spec="world-halving-weights" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-fractions}
+:::terms{#terms-fractions depth="quick"}
 - **Terminating:** the digits after the point stop, like 0.25.
 - **Recurring:** the digits repeat for ever, like 0.333…
 - **Truncation:** cutting the extra digits off. **Rounding** goes to the nearest value that fits.
@@ -652,7 +652,7 @@ Q4.4 cover $-8$ to $7.9375$ in steps of $0.0625$. Sign-magnitude fixed point ins
 $\pm(2^{i-1} - 2^{-f})$.
 :::
 
-:::world{#world-where-fixed title="Where fixed point is used"}
+:::world{#world-where-fixed title="Where fixed point is used" depth="quick"}
 - **Money in software:** amounts are often kept as a whole number of paise. ₹94.72 is stored as 9472, so 0.72 is never cut.
 - **Audio samples:** a CD stores each sample as a 16-bit signed number. Read as a fraction it runs from $-1$ to just under $+1$ in steps of $2^{-15}$.
 - **Small microcontrollers:** many have no floating-point unit. Sensor values and control loops then run on fixed-point integers.

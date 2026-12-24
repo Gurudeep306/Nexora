@@ -18,13 +18,35 @@ sources:
 updated: "2026-10-17"
 ---
 
-A truth table lists, row by row, where a function is 1. This lesson turns that list into an
-expression: every function is an OR of "row detectors" called minterms (and, dually, an AND of
-maxterms), and that expression is unique.
+A bank gives you a rule: "The vault opens when at least two of the three officers turn their keys."
+There is no formula in that sentence.
 
-Once functions are lists of rows, AND, OR, XOR and NOT become set operations, counting functions
-becomes counting subsets, and two classic GATE topics fall out: how many functions of $n$
-variables exist, and how many of them are **self-dual**.
+You can say for any situation whether the vault should open, but you still have to build the circuit. How do you get from **a list of situations** to **gates**, every
+time, without a clever idea?
+
+:::why{#why-canonical title="Why canonical forms exist" depth="quick"}
+- **The problem:** Rules arrive as words or as a table: "open on rows 011, 101, 110 and 111". A circuit needs an expression.
+- **The obvious way:** Stare at the table and guess an expression, then test it.
+- **Where it hurts:** Three keys are easy to guess. Six inputs give 64 rows, and two people will write two different expressions with no quick way to see that they agree.
+- **The idea:** Build one small detector for each row that must give 1. It fires on that row and on no other. Join the detectors with an OR. This always works, and everybody gets the same answer.
+:::
+
+:::viz{#world-vault spec="world-vault-with-three-keys" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-canonical depth="quick"}
+- **Row number:** the inputs read as a binary number. A, B, C = 1, 0, 1 is row 5.
+- **Minterm ($m_5$):** the detector that is 1 on row 5 and 0 everywhere else.
+- **Maxterm ($M_5$):** the opposite detector. It is 0 on row 5 and 1 everywhere else.
+- **Canonical form:** the standard full spelling of a function. Each function has exactly one of each kind.
+- **Self-dual:** a function that gives the opposite answer when every input is flipped. The vault rule is one.
+:::
+
+By the end of this lesson you can:
+
+- write any function as $\Sigma m(\dots)$ or $\Pi M(\dots)$ and move between the two;
+- treat a function as a set of rows, so that AND, OR and XOR become set operations;
+- count functions of $n$ variables, and tell how many of them are self-dual.
 
 ## Where this fits
 
@@ -61,7 +83,17 @@ This works for **every** function: one detector per 1-row, all ORed together. A 
 at all, which is why it is the starting point of every systematic method.
 :::
 
+:::world{#world-canonical depth="quick"}
+- **FPGA chips:** they store the output column itself. A block with 4 inputs keeps 16 bits, one for each row, and the inputs pick which bit to read. Load other bits and it is another function.
+- **Read-only memory:** a ROM is a truth table in hardware. The address is the row, and the stored word is the output.
+- **Comparing two designs:** two circuits do the same job exactly when their lists of 1-rows are equal. The form they were drawn in does not matter.
+- **When not to use it:** every extra input doubles the rows. With 32 inputs the list has over four billion rows, so large functions are kept as formulas or circuits.
+:::
+
 ## Terms, SOP and POS
+
+The vault's detectors were ANDs, and an OR joined them. That shape, "an OR of ANDs", is so common that
+it has a name, and so does its mirror image. First the names of the pieces, from the smallest up.
 
 :::definition{#terms-def term="Literals, product terms and sum terms" depth="quick"}
 - A **literal** is a variable or its complement: $A$, $A'$.
@@ -78,6 +110,10 @@ canonical forms below.
 :::
 
 ## Minterms and maxterms
+
+**Picture it:** a guard who knows one face. The guard says "yes" to one person and "no" to everybody
+else. A minterm is that guard for one row of the table. Its mirror image, the maxterm, says "no" to one
+row and "yes" to all the others.
 
 :::definition{#minterm-def term="Minterm" depth="quick"}
 For $n$ variables, a **minterm** is a product term containing every variable exactly once (plain or
@@ -102,6 +138,9 @@ $M_i = (m_i)'$. By De Morgan, $(AB'C)' = A' + B + C'$: the maxterm with the same
 :::
 
 ## The canonical forms
+
+Put a guard at the door for every row on the guest list. If any guard says yes, the door opens. So
+the guards together let in exactly the list, whatever the list is. That is the whole theorem.
 
 :::theorem{#canonical-sop name="Canonical sum of products" depth="standard"}
 Every Boolean function equals the OR of the minterms of the rows where it is 1:
@@ -146,6 +185,9 @@ POS. This is why GATE options are best compared by their minterm lists.
 
 ## Converting between Σ and Π
 
+You can describe a class by listing who is present or by listing who is absent. Either list gives you
+the other. A function works the same way: its 1-rows and its 0-rows together make up all the rows.
+
 :::definition{#sigma-pi term="Σ and Π lists are complementary" depth="quick"}
 For $n$ variables, write $R = \{0, 1, \dots, 2^n - 1\}$ for all rows. If $f = \Sigma m(S)$ then
 $$
@@ -162,6 +204,10 @@ Examiners pair a correct $\Sigma$ list with the same numbers under $\Pi$ to catc
 :::
 
 ## Expanding a term into minterms
+
+**Picture it:** a rule says "A is turned and B is not", and says nothing about C. Then it holds
+whether C is 0 or 1, so it covers two rows, not one. Each input that a term leaves out doubles the
+number of rows it covers.
 
 :::definition{#expand-terms term="Method: expanding a sum of products into minterms" depth="quick"}
 A product term that lacks some variables covers every row consistent with the literals it has.

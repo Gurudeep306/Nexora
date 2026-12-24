@@ -22,7 +22,7 @@ In a mall lift the ground floor is 0, and the car parks below it are −1 and �
 draw a minus sign. The chip behind it cannot: it has wires that are on or off, and nothing else.
 How do you store a number **below zero** when you have no minus sign?
 
-:::why{#why-signed title="Why signed codes exist"}
+:::why{#why-signed title="Why signed codes exist" depth="quick"}
 - **The problem:** Temperatures, bank balances and lift floors go below zero, and a register holds only 0s and 1s.
 - **The obvious way:** Keep one bit as the sign, 0 for plus and 1 for minus, and write the size in the rest. This is **sign-magnitude**.
 - **Where it hurts:** There are now two zeros, $+0$ and $-0$. And the adder breaks: 5 is 0101 and $-2$ is 1010, and adding them as they stand gives 1111, which reads $-7$ instead of 3.
@@ -32,7 +32,7 @@ How do you store a number **below zero** when you have no minus sign?
 :::viz{#world-meter spec="world-meter-below-zero" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-signed}
+:::terms{#terms-signed depth="quick"}
 - **Unsigned:** every bit counts size, so there are no negative numbers.
 - **Signed:** the patterns are shared between negative and non-negative numbers.
 - **Width ($n$):** how many bits the register has. It never grows by itself.
@@ -93,7 +93,7 @@ That one fact is why every modern processor uses it.
 :::viz{#wheel spec="twos-complement-wheel" mode="animate" depth="quick"}
 :::
 
-:::world{#world-where-signed title="Where you meet signed codes"}
+:::world{#world-where-signed title="Where you meet signed codes" depth="quick"}
 - **Integers in C and Java:** a Java `int` is 32 bits in 2's complement, so it runs from $-2147483648$ to $2147483647$. One more than the largest wraps round to the smallest.
 - **Sound:** a microphone's signal swings above and below zero. A 16-bit sample holds $-32768$ to $32767$.
 - **Temperature sensors:** many send readings in 2's complement, so 1111 1011 in 8 bits means $-5$ °C.

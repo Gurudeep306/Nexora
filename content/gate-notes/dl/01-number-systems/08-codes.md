@@ -21,7 +21,7 @@ updated: "2026-10-17"
 The byte 0100 0001 sits in memory. To a calculator it is 65. To a text message it is the letter
 **A**. To a digital clock it is 41. To a shaft sensor it is position 126. Which one is it really?
 
-:::why{#why-codes title="Why there is more than one code"}
+:::why{#why-codes title="Why there is more than one code" depth="quick"}
 - **The problem:** Bits must stand for many things: digits on a display, letters, the angle of a wheel, a message sent over a noisy line.
 - **The obvious way:** Use plain binary for all of them. It is the best spelling for arithmetic.
 - **Where it hurts:** To show 59 on a display, 0111011 must be divided by ten. A wheel moving from 3 to 4 flips three bits, and a sensor that reads mid-way may report 7. One bit flipped by noise gives another legal number, and nobody notices.
@@ -31,7 +31,7 @@ The byte 0100 0001 sits in memory. To a calculator it is 65. To a text message i
 :::viz{#world-byte spec="world-one-byte-four-codes" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-codes}
+:::terms{#terms-codes depth="quick"}
 - **Code:** a dictionary that says which bit string stands for which symbol.
 - **Codeword:** one bit string that the dictionary uses. The other strings are **invalid**.
 - **BCD:** binary-coded decimal. Each decimal digit gets its own four bits.
@@ -119,7 +119,7 @@ is in. In BCD, convert each nibble separately; nibbles above $1001$ mean the pat
 at all.
 :::
 
-:::world{#world-where-codes title="Where each code is used"}
+:::world{#world-where-codes title="Where each code is used" depth="quick"}
 - **Clock and meter chips:** many real-time clock chips keep seconds, minutes and hours in BCD, so 59 is stored as 0101 1001 and goes to the display digit by digit.
 - **Shaft encoders:** discs that report the angle of a motor or robot arm carry a Gray-code pattern.
 - **Text:** ASCII gives each letter 7 bits, and 'A' is 65. Unicode keeps the same first 128 characters.

@@ -22,7 +22,7 @@ The Sun is 149,600,000,000 metres away. A human hair is about 0.00007 metres thi
 calculator shows both, on the same small display with room for ten digits. Where do all the zeros
 go?
 
-:::why{#why-floating title="Why floating point exists"}
+:::why{#why-floating title="Why floating point exists" depth="quick"}
 - **The problem:** Science, maps and games need very large and very small numbers in the same program, and each number gets only 32 bits.
 - **The obvious way:** Use fixed point with enough places on both sides of the point.
 - **Where it hurts:** The two lengths above need 12 places before the point and 5 after it. Nearly all of them hold zeros. In binary, the electron's mass and the Sun's mass together would need more than 200 bits per number.
@@ -32,7 +32,7 @@ go?
 :::viz{#world-far-near spec="world-sun-and-hair" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-floating}
+:::terms{#terms-floating depth="quick"}
 - **Significant digits:** the digits that carry information. 149,600,000,000 has four: 1496.
 - **Significand (or mantissa):** the part of a stored number that holds those digits.
 - **Exponent:** the count that says how far, and to which side, the point moves.
@@ -259,7 +259,7 @@ the same count of values in every binade.
 
 ## Normalisation: one spelling for each number
 
-:::world{#world-where-float title="Where floating point is used"}
+:::world{#world-where-float title="Where floating point is used" depth="quick"}
 - **Phone maps:** latitude and longitude are fractions of a degree, and distances run from metres to thousands of kilometres.
 - **3D games:** the position of every corner of every object is usually three 32-bit floats, recalculated for each frame.
 - **Machine learning:** models hold their weights as floats, often in 16 bits, because range matters more there than many digits.

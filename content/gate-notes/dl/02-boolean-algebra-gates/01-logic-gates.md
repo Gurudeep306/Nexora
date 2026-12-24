@@ -18,16 +18,42 @@ sources:
 updated: "2026-10-17"
 ---
 
-Every digital circuit, from a calculator to a processor, is built from a handful of tiny
-decisions: "are both of these 1?", "is at least one of them 1?", "are they different?". A **logic
-gate** is a circuit that makes one such decision, and a **truth table** is the complete record of
-what it decides.
+You start a car without the seat belt, and a chime rings. You fasten the belt, and it stops. An empty
+seat with an open belt stays silent. No person is watching and no program is needed. Something in the
+car takes three yes-or-no facts and turns them into one decision. What is that something made of?
 
-In this lesson you meet the seven standard gates, learn to read their symbols (including the
-small circles called bubbles), see why the same chip can be an AND gate or an OR gate depending
-on how you read its voltages, and learn to read a small circuit gate by gate.
+Chapter 1 could only **store** facts as bits. This chapter makes bits **decide**. It takes six steps:
 
-Everything in the rest of the chapter, and most of Digital Logic, is written in this vocabulary.
+1. **Gates** (this lesson): the smallest parts that take a decision.
+2. **Laws:** how to say the same decision with fewer parts.
+3. **XOR:** the gate that asks "are these two different?", and what it can undo.
+4. **Canonical forms:** how to turn any list of situations into a circuit.
+5. **Universal gates:** why one kind of gate is enough for a whole computer.
+6. **Reading circuits:** how to tell what a drawn circuit does, and how fast it answers.
+
+:::why{#why-gates title="Why logic gates exist" depth="quick"}
+- **The problem:** The chime must ring only if the engine is on, someone is in the seat, and the belt is open. It must answer at once, every time.
+- **The obvious way:** Write down all 8 situations and let someone look up the right answer.
+- **Where it hurts:** Nobody can sit in every car with a list. And 20 yes-or-no facts already make more than a million situations.
+- **The idea:** Every such decision is built from three small ones: "are **all** of these true?", "is **any** of these true?" and "is this **not** true?". Make one tiny circuit for each, and wire them together.
+:::
+
+:::viz{#world-chime spec="world-seat-belt-chime" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-gates depth="quick"}
+- **1 and 0:** yes and no, true and false. On a wire they are a high and a low voltage.
+- **Input and output:** the facts that go in, and the answer that comes out.
+- **Logic gate:** a tiny circuit that takes one small decision about its inputs.
+- **Truth table:** the complete list of situations, with the output for each one.
+- **Bubble:** the small circle on a gate symbol. It turns a 1 into a 0 and a 0 into a 1.
+:::
+
+By the end of this lesson you can:
+
+- write the truth table of all seven standard gates, and say what each one is for;
+- read gate symbols, bubbles included, and trace a small circuit gate by gate;
+- explain how one chip can be an AND gate for one engineer and an OR gate for another.
 
 ## Where this fits
 
@@ -93,6 +119,13 @@ Why insist on one row order? Because GATE questions name functions by their row 
 make sense when everyone lists the rows the same way, with the first-named variable as the most
 significant bit.
 
+:::world{#world-gates depth="quick"}
+- **Microwave oven:** it heats only while the timer is running AND the door is closed. The door works real switches in the power path, so opening it stops the heating at once.
+- **Is this number odd?** Programs write `x & 1`. The processor sends the bits through a row of AND gates, and only the last bit survives.
+- **A chip you can buy:** the 7408 holds four 2-input AND gates in one 14-pin package. Students still build the chime with such parts.
+- **What gates cannot do:** they do not remember. When the inputs change, the old answer is gone. Memory needs a loop, which comes in Chapter 6.
+:::
+
 :::note{#recap-idea title="Recap" depth="quick"}
 Series switches compute AND, parallel switches compute OR, a normally-closed switch computes NOT. A
 truth table lists all $2^n$ input rows in binary order (first variable = most significant bit) with
@@ -100,6 +133,10 @@ the output of each row.
 :::
 
 ## The three basic gates
+
+The lamp gave you three decisions: **all**, **any** and **not**. They were already in the car: "not
+fastened" is a NOT, and "engine on and person there and not fastened" is an AND. Now each gets its
+name, its symbol and its table.
 
 :::definition{#not-gate term="NOT gate (inverter)" depth="quick"}
 One input, one output: the output is the opposite of the input.

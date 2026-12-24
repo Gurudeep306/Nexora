@@ -22,7 +22,7 @@ A counter at a stadium gate adds 1 for every person who walks in. It keeps the t
 float. When the total reaches 16,777,216 it stops growing. People keep walking in, the program
 keeps adding 1, and the number never changes again. Who is eating the people?
 
-:::why{#why-fp-arith title="Why float arithmetic has its own rules"}
+:::why{#why-fp-arith title="Why float arithmetic has its own rules" depth="quick"}
 - **The problem:** Programs add, multiply and divide floats all day, and each result must go back into 24 significant bits.
 - **The obvious way:** Expect it to behave like school arithmetic.
 - **Where it hurts:** The exact answer usually lies **between** two values that can be stored. $16777216 + 1$ needs 25 bits, so it falls back to 16777216. The same person is lost again and again, and no error is shown.
@@ -32,7 +32,7 @@ keeps adding 1, and the number never changes again. Who is eating the people?
 :::viz{#world-stadium spec="world-counter-that-stops" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-fp-arith}
+:::terms{#terms-fp-arith depth="quick"}
 - **Rounding:** replacing an exact result by a nearby value that can be stored.
 - **ulp:** the gap between neighbouring stored values, at the size you are working with.
 - **Alignment:** shifting one number so that both have the same exponent before they are added.
@@ -252,7 +252,7 @@ G = 1 alone → tie to even. Relative error ≤ $2^{-p}$ for round to nearest.
 
 ## Addition and subtraction
 
-:::world{#world-where-fp title="Where these effects show up"}
+:::world{#world-where-fp title="Where these effects show up" depth="quick"}
 - **Billing:** adding 0.1 ten times in doubles gives 0.9999999999999999. That is why software for money counts whole paise.
 - **Comparing floats:** a test such as `if (total == 1.0)` can fail after correct arithmetic. Programs test whether the difference is very small.
 - **Long sums:** the average of crores of values can drift. Adding the small values first, or using a double for the total, keeps them from being absorbed.

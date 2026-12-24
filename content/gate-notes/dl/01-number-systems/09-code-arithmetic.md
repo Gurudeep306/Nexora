@@ -22,7 +22,7 @@ A digital clock shows 59 seconds. It adds 1. Added as plain binary, the last dig
 which is ten, and no digit is ten. The next number on the screen must be 60. What has to happen
 inside the clock?
 
-:::why{#why-code-arith title="Why each code has its own way of adding"}
+:::why{#why-code-arith title="Why each code has its own way of adding" depth="quick"}
 - **The problem:** A machine has one cheap adder, and it adds plain binary. Your numbers are in hex, in signed patterns, or in decimal digits.
 - **The obvious way:** Put the bits into the adder anyway and read off the answer.
 - **Where it hurts:** 0101 1001 + 1 gives 0101 1010, which is "5 and ten", not 60. And in 8-bit signed numbers, 100 + 100 comes out as −56.
@@ -32,7 +32,7 @@ inside the clock?
 :::viz{#world-clock spec="world-clock-at-59" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-code-arith}
+:::terms{#terms-code-arith depth="quick"}
 - **Carry:** what passes to the next column when a column is full. **Borrow** is the same in reverse.
 - **Partial product:** one shifted copy of a number, added up when multiplying.
 - **End-around carry:** a carry that leaves at the top and is added back at the bottom.
@@ -100,7 +100,7 @@ unsigned difference is negative.
 :::viz{#carry-viz spec="column-add-carry" mode="animate" depth="standard"}
 :::
 
-:::world{#world-where-arith title="Where these rules are at work"}
+:::world{#world-where-arith title="Where these rules are at work" depth="quick"}
 - **Bank and billing software:** decimal types store digits, not binary fractions, so ₹0.10 stays exactly ₹0.10.
 - **Processor flags:** after an addition, processors such as Intel's and ARM's set a carry flag for unsigned numbers and an overflow flag for signed ones. The program picks which to look at.
 - **Internet checksums:** the header checksum of an IPv4 packet is a 1's-complement sum, with the end-around carry of this lesson.

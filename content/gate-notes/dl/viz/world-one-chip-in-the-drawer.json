@@ -1,0 +1,870 @@
+{
+ "version": 1,
+ "title": "An OR gate made of NANDs",
+ "width": 640,
+ "height": 288,
+ "narrow": {
+  "width": 360,
+  "height": 280
+ },
+ "intro": "A two-door alarm needs repair. The NAND gates below are the only parts left in the drawer.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The repair needs an OR gate. The drawer has only NAND gates.",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Needed: OR. In the drawer: NANDs",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "ia",
+   "type": "icon",
+   "cx": 56,
+   "cy": 104,
+   "r": 24,
+   "icon": "door",
+   "tone": "muted",
+   "label": "front",
+   "size": 14,
+   "narrow": {
+    "cx": 32,
+    "cy": 96,
+    "r": 20,
+    "size": 13
+   }
+  },
+  {
+   "id": "ib",
+   "type": "icon",
+   "cx": 56,
+   "cy": 204,
+   "r": 24,
+   "icon": "door",
+   "tone": "muted",
+   "label": "back",
+   "size": 14,
+   "narrow": {
+    "cx": 32,
+    "cy": 196,
+    "r": 20,
+    "size": 13
+   }
+  },
+  {
+   "id": "n1",
+   "type": "gate",
+   "x": 170,
+   "y": 81.0,
+   "w": 64,
+   "h": 46,
+   "kind": "nand",
+   "narrow": {
+    "x": 96,
+    "y": 75.0,
+    "w": 54,
+    "h": 42
+   }
+  },
+  {
+   "id": "n2",
+   "type": "gate",
+   "x": 170,
+   "y": 181.0,
+   "w": 64,
+   "h": 46,
+   "kind": "nand",
+   "narrow": {
+    "x": 96,
+    "y": 175.0,
+    "w": 54,
+    "h": 42
+   }
+  },
+  {
+   "id": "n3",
+   "type": "gate",
+   "x": 340,
+   "y": 131.0,
+   "w": 64,
+   "h": 46,
+   "kind": "nand",
+   "narrow": {
+    "x": 208,
+    "y": 125.0,
+    "w": 54,
+    "h": 42
+   }
+  },
+  {
+   "id": "s0",
+   "type": "line",
+   "points": [
+    [
+     84,
+     104
+    ],
+    [
+     152,
+     104
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      56,
+      96
+     ],
+     [
+      78,
+      96
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t0",
+   "type": "line",
+   "points": [
+    [
+     152,
+     104
+    ],
+    [
+     152,
+     96.33
+    ],
+    [
+     170.0,
+     96.33
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      78,
+      96
+     ],
+     [
+      78,
+      89.0
+     ],
+     [
+      96.0,
+      89.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "u0",
+   "type": "line",
+   "points": [
+    [
+     152,
+     104
+    ],
+    [
+     152,
+     111.67
+    ],
+    [
+     170.0,
+     111.67
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      78,
+      96
+     ],
+     [
+      78,
+      103.0
+     ],
+     [
+      96.0,
+      103.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "type": "line",
+   "points": [
+    [
+     84,
+     204
+    ],
+    [
+     152,
+     204
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      56,
+      196
+     ],
+     [
+      78,
+      196
+     ]
+    ]
+   }
+  },
+  {
+   "id": "t1",
+   "type": "line",
+   "points": [
+    [
+     152,
+     204
+    ],
+    [
+     152,
+     196.33
+    ],
+    [
+     170.0,
+     196.33
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      78,
+      196
+     ],
+     [
+      78,
+      189.0
+     ],
+     [
+      96.0,
+      189.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "u1",
+   "type": "line",
+   "points": [
+    [
+     152,
+     204
+    ],
+    [
+     152,
+     211.67
+    ],
+    [
+     170.0,
+     211.67
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      78,
+      196
+     ],
+     [
+      78,
+      203.0
+     ],
+     [
+      96.0,
+      203.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m1",
+   "type": "line",
+   "points": [
+    [
+     234.0,
+     104.0
+    ],
+    [
+     287.0,
+     104.0
+    ],
+    [
+     287.0,
+     146.33
+    ],
+    [
+     340.0,
+     146.33
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      150.0,
+      96.0
+     ],
+     [
+      179.0,
+      96.0
+     ],
+     [
+      179.0,
+      139.0
+     ],
+     [
+      208.0,
+      139.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "m2",
+   "type": "line",
+   "points": [
+    [
+     234.0,
+     204.0
+    ],
+    [
+     287.0,
+     204.0
+    ],
+    [
+     287.0,
+     161.67
+    ],
+    [
+     340.0,
+     161.67
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      150.0,
+      196.0
+     ],
+     [
+      179.0,
+      196.0
+     ],
+     [
+      179.0,
+      153.0
+     ],
+     [
+      208.0,
+      153.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bell",
+   "type": "icon",
+   "cx": 540,
+   "cy": 154.0,
+   "r": 28,
+   "icon": "bell",
+   "tone": "muted",
+   "label": "quiet",
+   "size": 14,
+   "narrow": {
+    "cx": 324,
+    "cy": 146.0,
+    "r": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "o",
+   "type": "line",
+   "points": [
+    [
+     404.0,
+     154.0
+    ],
+    [
+     506,
+     154.0
+    ]
+   ],
+   "hidden": true,
+   "narrow": {
+    "points": [
+     [
+      262.0,
+      146.0
+     ],
+     [
+      298,
+      146.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "va",
+   "type": "text",
+   "x": 110,
+   "y": 88,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 66,
+    "y": 80
+   }
+  },
+  {
+   "id": "vb",
+   "type": "text",
+   "x": 110,
+   "y": 188,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 66,
+    "y": 180
+   }
+  },
+  {
+   "id": "ma",
+   "type": "text",
+   "x": 286,
+   "y": 90,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 178,
+    "y": 82
+   }
+  },
+  {
+   "id": "mb",
+   "type": "text",
+   "x": 286,
+   "y": 220,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "mono": true,
+   "weight": "bold",
+   "narrow": {
+    "x": 178,
+    "y": 212
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 268,
+   "text": "A NAND gives 0 only when both inputs are 1",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 262,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The alarm must ring if the front door or the back door is open. That is an OR, and the drawer has none.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Feed one wire to both inputs of a NAND. Now it only sees 0,0 or 1,1, so it turns 0 into 1 and 1 into 0: a NOT.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "u0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "accent",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Two NANDs work as two NOT gates"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Join the two results with a third NAND. Its output is 0 only when both sides say “closed”.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Three NANDs, no other part"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Test it. Both doors closed, 0 and 0: the last gate sees 1 and 1, and gives 0. Quiet.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "0"
+     }
+    },
+    {
+     "id": "vb",
+     "set": {
+      "text": "0"
+     }
+    },
+    {
+     "id": "ma",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "u0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "muted",
+      "label": "quiet"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0 OR 0 = 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Open the front door. Its NAND gives 0, and a 0 at the last gate forces 1. The alarm rings, as an OR would.",
+   "patches": [
+    {
+     "id": "va",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "vb",
+     "set": {
+      "text": "0"
+     }
+    },
+    {
+     "id": "ma",
+     "set": {
+      "text": "0"
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "text": "1"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "u0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "danger",
+      "label": "ringing"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 OR 0 = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One kind of gate did the work of another. This lesson shows that NAND alone can build every circuit there is.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "x + y = (x′ · y′)′, all in NANDs",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

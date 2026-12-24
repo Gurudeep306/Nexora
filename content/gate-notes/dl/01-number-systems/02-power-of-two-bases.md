@@ -22,7 +22,7 @@ A web designer picks an orange and types `#FF9933`. A programmer whose code cras
 address such as `0x7FFE12A0`. Why do people who work with computers keep writing letters inside
 numbers, when the machine itself knows only 0 and 1?
 
-:::why{#why-hex title="Why octal and hexadecimal exist"}
+:::why{#why-hex title="Why octal and hexadecimal exist" depth="quick"}
 - **The problem:** One colour on a screen is 24 bits: 111111111001100100110011. People must type it, compare it and say it aloud without a mistake.
 - **The obvious way:** Write it in decimal, which everyone reads. That orange is 16,750,899.
 - **Where it hurts:** Converting needs a chain of divisions. Worse, 16,750,899 hides everything: you cannot see from it how much red, green or blue there is, or whether one bit changed.
@@ -32,7 +32,7 @@ numbers, when the machine itself knows only 0 and 1?
 :::viz{#world-hex spec="world-saffron-in-hex" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-hex}
+:::terms{#terms-hex depth="quick"}
 - **Binary:** base 2, the digits 0 and 1. It is what the wires hold.
 - **Octal:** base 8, the digits 0 to 7. One digit stands for three bits.
 - **Hexadecimal (hex):** base 16, the digits 0 to 9 and then A to F for ten to fifteen. One digit stands for four bits.
@@ -159,7 +159,7 @@ Threes from the right: $110\;101$ → $(65)_8$. Fours from the right: $11\;0101$
 :::
 ::::
 
-:::world{#world-where-hex title="Where you meet hex and octal"}
+:::world{#world-where-hex title="Where you meet hex and octal" depth="quick"}
 - **Colours in web pages:** `#FF9933` is two hex digits each for red, green and blue: 255, 153 and 51.
 - **Network card (MAC) addresses:** 48 bits written as 12 hex digits, usually in pairs, such as `3C:5A:B4:07:1E:9F`.
 - **File permissions in Linux:** `chmod 754` is octal. Each digit is three bits, read, write and run: 7 = 111 for the owner, 5 = 101 for the group, 4 = 100 for the rest.

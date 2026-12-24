@@ -22,7 +22,7 @@ A shop sells 30 notebooks at ₹25 each. You could add 25 again and again. A sho
 faster: "32 notebooks would be ₹800, take back 2, so ₹750." How can a machine learn that trick,
 without anyone telling it which numbers are near 32?
 
-:::why{#why-booth title="Why Booth's algorithm exists"}
+:::why{#why-booth title="Why Booth's algorithm exists" depth="quick"}
 - **The problem:** Multiplying means adding shifted copies, and each addition takes time. Many multipliers contain long runs of 1s.
 - **The obvious way:** One addition for every 1 in the multiplier. 30 is 11110, so four additions.
 - **Where it hurts:** 0111 1110 needs six additions, and a multiplier full of 1s needs one for every bit. A negative multiplier also needs a special last step.
@@ -32,7 +32,7 @@ without anyone telling it which numbers are near 32?
 :::viz{#world-shop spec="world-thirty-boxes" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-booth}
+:::terms{#terms-booth depth="quick"}
 - **Multiplicand ($M$):** the number that is copied. **Multiplier ($Q$):** the number whose bits say which copies to take.
 - **Partial product:** one shifted copy of $M$, or nothing.
 - **Run:** neighbouring bits that are all the same, such as the four 1s in 011110.
@@ -248,7 +248,7 @@ when $M$ may be $-2^{n-1}$, whose negation does not fit in $n$ bits.)
 :::viz{#booth-viz spec="booth-scan" mode="animate" depth="standard"}
 :::
 
-:::world{#world-where-booth title="Where this is used"}
+:::world{#world-where-booth title="Where this is used" depth="quick"}
 - **Processor multipliers:** hardware multipliers commonly recode the multiplier in bit pairs, because half the partial products means less to add.
 - **Compilers:** for `x * 31` a compiler may write a shift and a subtraction, `(x << 5) - x`. That is Booth's trick on 11111.
 - **Mental arithmetic:** ₹99 × 7 is ₹700 − ₹7.

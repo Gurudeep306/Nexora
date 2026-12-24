@@ -18,14 +18,33 @@ sources:
 updated: "2026-10-17"
 ---
 
-GATE draws a circuit and asks what it does. Sometimes the gates are ordinary, sometimes they are
-whole functions given as minterm lists, sometimes they are switches on a staircase, and sometimes
-the question is not *what* the output is but *when*: how long it takes to settle, or whether it
-flickers on the way.
+A farm's water pump is run by a small board: three wires go in, a few gates sit in the middle, and one
+wire goes out. The manual is lost. Before anyone repairs it, you must answer two questions from the
+drawing alone. **When does this pump run?** And **how long after a change does it react?**
 
-This lesson gives one method for every kind of circuit question, the set algebra for "function
-block" circuits, and the timing ideas (propagation delay, glitches, edge detectors) that the last
-few GATE papers have tested.
+:::why{#why-analysis title="Why circuits have to be read" depth="quick"}
+- **The problem:** You have a drawing with 3 inputs and 3 gates, and no words that say what it does.
+- **The obvious way:** Try all 8 input combinations and follow each one through every gate.
+- **Where it hurts:** With 6 inputs that is 64 trips through the circuit. At the end you have a table of 0s and 1s, but still no sentence such as "runs when the tank is low".
+- **The idea:** Walk through once, from left to right, and write a **name** on every gate's output. Each name uses only names you already have, so the last one is the answer.
+:::
+
+:::viz{#world-pump spec="world-pump-board-without-manual" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-analysis depth="quick"}
+- **Combinational circuit:** its output depends only on the inputs now. It has no loops and no memory.
+- **Function block:** a box whose insides are hidden. You know only the rows where it gives 1.
+- **Propagation delay:** the time a gate takes to pass on a change, a few nanoseconds or less.
+- **Critical path:** the slowest route from an input to the output. It decides how fast the circuit is.
+- **Glitch:** a short wrong pulse, seen while the new values are still on their way.
+:::
+
+By the end of this lesson you can:
+
+- read any gate circuit, whether it is built from gates, hidden blocks or switches;
+- find an unknown block from the output that it must produce;
+- draw how the output changes **in time**, and point to the moment it flickers.
 
 ## Where this fits
 
@@ -61,7 +80,17 @@ The tools for both are already in your hands: De Morgan cancels the negations, a
 handles the lists.
 :::
 
+:::world{#world-analysis depth="quick"}
+- **Clock speed:** a processor's clock cannot tick faster than its slowest path settles. Designers measure that path and shorten it to raise the speed.
+- **Finding a faulty board:** a technician puts a probe on one gate output after another, and compares it with the name on the drawing. The first wrong one marks the fault.
+- **Glitches cost power:** each needless flip charges and discharges a wire. So tools look for paths of very different lengths.
+- **When a glitch does no harm:** if the result is read only after everything has settled, a flicker is never seen. That is what a clock is for, in Chapter 6.
+:::
+
 ## Reading a gate circuit
+
+The pump board needed three names, and the third was the answer. That is the method for every circuit
+of gates. Only two things get harder in the exam: more bubbles, and more chances to simplify on the way.
 
 :::definition{#analysis-method term="Method: analysing a combinational circuit" depth="quick"}
 1. **Label** every gate output ($G_1, G_2, \dots$), from the inputs towards the output.

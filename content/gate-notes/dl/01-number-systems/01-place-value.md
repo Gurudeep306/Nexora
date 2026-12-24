@@ -34,7 +34,7 @@ each chapter uses only what the one before it made:
 
 Everything starts with writing a number down, so this lesson starts there too.
 
-:::why{#why-place-value title="Why place value exists"}
+:::why{#why-place-value title="Why place value exists" depth="quick"}
 - **The problem:** 46 sticks lie on a table. You must write down how many there are, and later the same for a crowd of 40,000.
 - **The obvious way:** Draw one mark for each stick, as people did on bones and walls.
 - **Where it hurts:** 46 marks are slow to read and easy to miscount. The crowd would need 40,000 marks, and adding two such rows means counting everything again.
@@ -44,7 +44,7 @@ Everything starts with writing a number down, so this lesson starts there too.
 :::viz{#world-sticks spec="world-sticks-in-bundles" mode="animate" depth="standard"}
 :::
 
-:::terms{#terms-place-value}
+:::terms{#terms-place-value depth="quick"}
 - **Digit:** one symbol that says how many. 0 to 9 are digits, and larger bases use letters after 9.
 - **Numeral:** the written form of a number, such as 46. The number is the amount; the numeral is its spelling.
 - **Base (or radix):** the bundle size. Ten in everyday writing, two inside a chip.
@@ -153,7 +153,7 @@ $(1G)_{16}$ uses G = 16, which needs base 17 or more.
 :::
 ::::
 
-:::world{#world-place-value title="Different bases around you"}
+:::world{#world-place-value title="Different bases around you" depth="quick"}
 - **A clock:** 60 seconds are packed into a minute and 60 minutes into an hour. 1:02:05 is a numeral in base 60: $1 \cdot 3600 + 2 \cdot 60 + 5 = 3725$ seconds.
 - **An odometer:** each wheel turns over after 9 and pushes the next one, which is counting in base ten done by gears.
 - **A chip:** a wire that is on or off holds one bit, so the bundle size inside a computer is two.
