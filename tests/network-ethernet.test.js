@@ -143,3 +143,37 @@ test('a router writes both MAC addresses again, a switch none, and the IP addres
   assert.deepEqual(hops.map((h) => [h.from, h.to, h.ttl]), [['A', 'R1', 64], ['A', 'R1', 64], ['R2', 'B', 63]]);
   assert.ok(hops.every((h) => h.ipFrom === 'a' && h.ipTo === 'b'));
 });
+
+test('VLANs: each one behaves like a network of its own on the same switches', async () => {
+  const E = await load();
+  const r = dice(9);
+  const X = list(80, () => {
+    const switches = list(r.int(1, 4), (i) => `S${i + 1}`);
+    const hosts = Object.fromEntries(list(r.int(3, 8), (i) => [`H${i + 1}`, { on: switches[r.int(0, switches.length - 1)], vlan: 10 * r.int(1, 3) }]));
+    const H = Object.keys(hosts);
+    return { switches, hosts, frames: list(8, () => [H[r.int(0, H.length - 1)], r.int(0, 3) ? H[r.int(0, H.length - 1)] : E.ALL]).filter(([a, b]) => a !== b) };
+  });
+  // One set of old bridges for each VLAN: a LAN for each host, and one between neighbours.
+  const want = python(`${PY}
+def answer(x):
+    of = {h: v["vlan"] for h, v in x["hosts"].items()}
+    out = [None] * len(x["frames"])
+    for vlan in set(of.values()):
+        mine = [h for h in of if of[h] == vlan]
+        bridges = {}
+        for i, s in enumerate(x["switches"]):
+            lans = [h for h in mine if x["hosts"][h]["on"] == s] + ([f"T{i}"] if i else []) + ([f"T{i + 1}"] if i + 1 < len(x["switches"]) else [])
+            bridges[i + 1] = dict(enumerate(lans, 1))
+        frames = [(k, a, b) for k, (a, b) in enumerate(x["frames"]) if of[a] == vlan]
+        # A host of another VLAN is a stranger here: the frame is flooded.
+        _, crossed = Network(bridges, {h: h for h in mine}).learn([(a, b if of.get(b) == vlan else "everyone") for _, a, b in frames], {(b, p) for b in bridges for p in bridges[b]})
+        for (k, a, _), lans in zip(frames, crossed):
+            out[k] = sorted(l for l in lans if l in mine and l != a)
+    return out
+print(json.dumps([answer(x) for x in X]))`, X);
+  X.forEach((x, i) => {
+    const tables = {};
+    const got = x.frames.map(([a, b]) => E.vlanSend(x, tables, a, b).flatMap((s) => s.hosts).sort());
+    assert.deepEqual(got, want[i], JSON.stringify(x));
+  });
+});

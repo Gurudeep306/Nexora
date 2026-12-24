@@ -5,6 +5,7 @@ import { airViews } from '../access/air.ts'
 import { alohaViews } from '../access/aloha.ts'
 import { cableViews } from '../access/cable.ts'
 import { shareViews } from '../access/share.ts'
+import { storyViews } from '../access/story.ts'
 import { turnViews } from '../access/turns.ts'
 
-export const views: Views = { ...shareViews, ...alohaViews, ...cableViews, ...againViews, ...airViews, ...turnViews }
+export const views: Views = { ...shareViews, ...alohaViews, ...cableViews, ...againViews, ...airViews, ...turnViews, ...storyViews }

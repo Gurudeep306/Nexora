@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/padding",
+  "title": "From data to the wire",
+  "data": {"data": 28}
+}

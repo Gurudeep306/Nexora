@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/rate",
+  "title": "Frames in a second",
+  "data": {"data": 46, "mbps": 100}
+}

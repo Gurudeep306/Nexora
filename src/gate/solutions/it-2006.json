@@ -4264,6 +4264,7 @@
       "verification": "Direct count: first two bits ∈ {01,10,11} (3 ways), last two ∈ {01,10,11} (3 ways), middle bit 2 ways → 3·2·3 = 18 ✓."
     },
     "it-2006-cs-66": {
+      "shortcut": "84 bytes are 672 bits, so one frame needs 6.72 µs on one cable. Two cables deliver, so share: $\\frac{6.72}{2} = 3.36$ µs.\n\n- **Works when:** every interface receives at full speed, and one processor handles all.\n- **Fails when:** the 84 bytes do not yet contain preamble and gap. Then add 20 bytes first.",
       "approach": "For wire-speed forwarding the router must finish one packet before the next one arrives. Minimum-size frames arrive on both interfaces simultaneously, so the per-packet budget is half the time of one frame on one link.",
       "concepts": [
         "Wire-speed forwarding",
