@@ -27,6 +27,18 @@ export const record: Page = {
         ['Field', 'One of those values. It has a name of its own.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rec-story-poster', caption: 'Four numbers, first loose and then on cards.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'Four numbers. But they are not four things: they are **two** posters.'],
+        ['How would the program know which number belongs to which poster?', 'With loose variables it can’t. Only I know, and only as long as I remember.'],
+        ['What if I use a list, `[90, 60]`?', 'Then they stay together. But is the first one the width or the height? Nothing says so.'],
+        ['So what would be best?', 'Keep them together **and** give each part a name: a card with “width” and “height” printed on it.'],
+        ['And for ten posters?', 'I draw the empty card once and fill it in ten times.'],
+        ['What do I call this?', { any: 'The filled card is a **record**, here a struct. Each named line on it is a **field**.', java: 'The filled card is a **record**. Each named line on it is a **field**.', python: 'The filled card is a **record**, an object of a class. Each named line on it is a **field**.', js: 'The filled card is a **record**, an object. Each named line on it is a **field**.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-rec-snap', caption: 'A record has **fields**. Each field has a name, and the dot reaches it.' },
     { t: 'syntax', id: 'record', title: 'Describe it, then make one' },
     {
@@ -56,6 +68,30 @@ export const record: Page = {
         { do: { any: 'Add 5 to the mark of Asha. The word before the dot says in which record.', java: 'A Java record never changes. So `asha` gets a new one: the same name, 5 marks more.' }, now: { 'asha.mark': '87', 'ravi.mark': '74' } },
         { do: 'Print both fields of Asha.', out: 'Asha 87' },
         { do: 'Print both fields of Ravi. Nobody touched them.', out: 'Ravi 74' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A bus ticket',
+          ask: 'What goes on a ticket from Pune to Mumbai? Which fields, and what type is each?',
+          work: ['Who reads it? The driver: from where, to where, which day, which seat.', '`from` and `to` are texts, and `seat` is a number.', '`price` is a number too.', 'The colour of the paper matters to nobody, so it is no field.'],
+          answer: 'Five fields: `from`, `to`, `day`, `seat`, `price`. A field is what someone will ask for.',
+        },
+        {
+          title: 'A record inside a record',
+          ask: 'A customer has a name and an address: street, city, PIN code. One record or two?',
+          work: ['Street, city and PIN code belong together: an address.', 'A shop has an address too, and so does a parcel.', 'So make a record `Address`. A customer has a `name` and an `address`.'],
+          answer: 'Two. You read `customer.address.city` from left to right.',
+        },
+        {
+          title: 'The lowest mark',
+          ask: 'In the animation the mark starts at 82, and 5 is added. What if it starts at 0?',
+          algo: 'pl-rec-snap',
+          input: { mark: '0' },
+          answer: 'The mark becomes 5. 0 is a mark like any other, and the name is not touched.',
+        },
       ],
     },
     {
@@ -165,6 +201,18 @@ export const copies: Page = {
         ['Share', 'Two names lead to one record.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rec-story-whatif', caption: 'A try-out in the register, and a try-out on a slip.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to change?', 'Nothing that is real. I want to see what would be, and then forget it.'],
+        ['So how many students are there?', 'For a moment, two: the real Ravi, and a Ravi I may play with.'],
+        ['Does `t = s` give me a second one?', { any: 'Here it does. Every field is copied into a record of its own.', java: 'No. A variable holds the arrow to the record, and only the arrow is copied.', python: 'No. A variable holds the arrow to the record, and only the arrow is copied.', js: 'No. A variable holds the arrow to the record, and only the arrow is copied.', rust: 'No. It moves the one record to `t`, and `s` has nothing left.' }],
+        ['How can I find out if I forget?', 'Change one and look at the other. If both changed, there is only one.'],
+        ['When do I want just one?', 'When the change is real: a corrected mark must show wherever Ravi’s record is used.'],
+        ['What are the two called?', 'A second record is a **copy**. A second way to the same one is **sharing**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rec-copy', caption: 'In C, C++ and Go the fields are copied. In Java, Python and JavaScript only the arrow is.' },
     { t: 'syntax', id: 'copies', title: 'A second student on purpose' },
     {
@@ -189,6 +237,30 @@ export const copies: Page = {
       goal: 'This time `t.mark` becomes 60. What does `s` say in the end?',
       algo: 'pl-rec-copy',
       input: { mark: '60' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A game with a second player',
+          ask: 'Player 2 should start like player 1: 3 lives, 0 points. Then player 1 loses a life.',
+          work: ['May player 2 lose that life too? No.', 'So player 2 needs a record of their own.', 'Copy player 1 **before** the game starts, while it still says 3 lives.'],
+          answer: 'Copy. If they shared one record, both would die together.',
+        },
+        {
+          title: 'A new phone number',
+          ask: 'Asha is in the list “family” and in the list “work”. She gets a new number.',
+          work: ['Should both lists show it? Yes, it is the same Asha.', 'So both lists must lead to one record.', 'With two copies, one of them would keep the old number.'],
+          answer: 'Share. One person, one record.',
+        },
+        {
+          title: 'Another what-if',
+          ask: 'The animation tried 95. Try a lower mark, 40. What does the first record say?',
+          algo: 'pl-rec-copy',
+          input: { mark: '40' },
+          answer: { any: 'No. The copy may hold anything, and the first record keeps its own mark.', rust: 'There is no first one any more: the record moved to `t`. A `clone` would have kept both.', java: 'Where it is shared, yes: the 40 shows under both names. Only a new record leaves the first one alone.', python: 'Where it is shared, yes: the 40 shows under both names. Only a new record leaves the first one alone.', js: 'Where it is shared, yes: the 40 shows under both names. Only a new record leaves the first one alone.' },
+        },
+      ],
     },
     {
       t: 'lab',
@@ -286,6 +358,18 @@ export const lists: Page = {
         ['Best so far', 'A variable that holds the best record you have seen up to now.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rec-story-best', caption: 'Watch the names when only the marks are sorted.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I compare, and what do I want to know?', 'I compare marks. But I want a **name**.'],
+        ['Can I find the highest mark and look for its name afterwards?', 'Only if I still know its place, and only if both lists are in the same order.'],
+        ['Why make it so fragile?', 'The name and the mark are two sides of one student. They should never have been apart.'],
+        ['What does the list hold, then?', 'Whole students. An item is a record, with a name and a mark.'],
+        ['How do I find the best of them?', 'As with plain numbers: keep the best so far, and look at each of the others once.'],
+        ['What do I keep, the mark or the student?', 'The whole **record**. The comparison reads its mark, and at the end its name is there.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rec-scan', caption: 'One row, one record. The loop looks at a field but remembers the whole record.' },
     { t: 'syntax', id: 'lists', title: 'A list of students' },
     {
@@ -304,6 +388,30 @@ export const lists: Page = {
       goal: 'The marks are 88, 61, 88 and 70. Who is the best in the end, and why?',
       algo: 'pl-rec-scan',
       input: { marks: '88 61 88 70' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The cheapest flight',
+          ask: 'Flights at 4200, 3900 and 5100 rupees leave at 9:00, 5:30 and 14:00. When does the cheapest one leave?',
+          work: ['Keep the first: 4200, at 9:00.', '3900 is less: keep that whole flight, with its 5:30.', '5100 is not less, so nothing changes.', 'Read the time of the flight you kept.'],
+          answer: '5:30. You compared prices, and the answer is a time.',
+        },
+        {
+          title: 'Only those who passed',
+          ask: 'Asha 74, Ravi 35, Meena 82. Print the names of all with 40 or more.',
+          work: ['Asha: 74 is enough, print her record’s name.', 'Ravi: 35 is not enough. Go on.', 'Meena: 82 is enough, print.'],
+          answer: 'Asha and Meena. The test reads one field, and the line you print reads another.',
+        },
+        {
+          title: 'The best comes first',
+          ask: 'Marks 95, 60 and 70. How often does the best so far change?',
+          algo: 'pl-rec-scan',
+          input: { marks: '95 60 70' },
+          answer: 'Never. The first record was the best already, and the others are still looked at.',
+        },
+      ],
     },
     {
       t: 'lab',
@@ -407,6 +515,18 @@ export const enums: Page = {
         ['Case', 'What to do for one of the choices.'],
       ],
     },
+    { t: 'viz', algo: 'pl-enum-story-lamps', caption: 'Three notes by hand, then three buttons.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many values can a light have?', 'Three. I can write them all down now, and tomorrow there won’t be a fourth.'],
+        ['How many values can a text have?', 'Any number. `"green"`, `"Green"` and `"gren"` are all fine as texts.'],
+        ['So who would notice a wrong one?', 'Nobody. The text goes through the program until something odd comes out at the end.'],
+        ['Could I use the numbers 0, 1 and 2?', 'That works, but what was 2 again? In a month I won’t know, and 7 would be a number too.'],
+        ['What do I really want?', 'A type that has these three values and no others, each with a name I can read.'],
+        ['What do I call this?', { any: 'An **enum**, from “enumerate”: to list one by one.', go: 'An **enum**, from “enumerate”: to list one by one. Go does it with numbered constants.', js: 'An **enum**, from “enumerate”: to list one by one. JavaScript does it with a frozen object.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-enum-light', caption: 'An **enum** lists every value there is. The arrows say which one follows.' },
     { t: 'syntax', id: 'enums', title: 'Naming the choices' },
     {
@@ -424,6 +544,30 @@ export const enums: Page = {
       goal: 'Start at red and change five times. Which colour is it?',
       algo: 'pl-enum-light',
       input: { n: '5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'An order in a shop',
+          ask: 'An order is new, paid, sent or delivered. When may the customer still cancel it?',
+          work: ['Four choices, and no others: a fixed set.', 'New and paid: yes, nothing has left the shop.', 'Sent and delivered: no.', 'One case for each, so none is forgotten.'],
+          answer: 'New and paid. And when “returned” is added one day, every place with cases must be looked at.',
+        },
+        {
+          title: 'A city',
+          ask: 'A form asks for the city. Should the city be an enum?',
+          work: ['Can you write down every choice? India alone has thousands of towns.', 'New ones get added while the program runs.', 'So the set is not fixed.'],
+          answer: 'No. A text, checked against a list in a file, fits better.',
+        },
+        {
+          title: 'One whole round',
+          ask: 'The animation started at red and changed four times. Where is the light after three changes?',
+          algo: 'pl-enum-light',
+          input: { n: '3' },
+          answer: 'At red again. There are three choices, so three changes are one whole round.',
+        },
+      ],
     },
     {
       t: 'lab',

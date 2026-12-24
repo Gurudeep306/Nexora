@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Stack and heap: the same stack slots used again by the next call, a block
@@ -278,4 +279,4 @@ export const memDepth: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [memStack, memHeap, memCopy, memFree, memDepth]
+export const algorithms: Algorithm[] = [...stories, memStack, memHeap, memCopy, memFree, memDepth]

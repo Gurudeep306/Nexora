@@ -11,6 +11,20 @@ export const stack: Page = {
   summary: 'Why a local variable ends with its call.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['list', 'What you can do already', 'Give values a name, put them in lists, and cut the work into functions.'],
+        ['question', 'What is missing', 'Where do all these values **live** while the program runs? And how long?'],
+        ['alarm', 'Why it matters', 'A list changes behind your back. A program grows for a week, then stops. Both start here.'],
+        ['form', 'Making your own types', 'A student is a name **and** a mark. You will put them in one record.'],
+      ],
+      stops: [
+        ['Stack and heap', 'You can say where a value is, who else can change it, and when it goes.'],
+        ['Records and enums', 'You can build a type for the thing your program is about.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why every call gets its own room',
       scene: 'A shopkeeper adds up one bill after another on a small slate. Every bill must start at 0 again.',
@@ -28,6 +42,18 @@ export const stack: Page = {
         ['Local variable', 'A variable made inside a function. It belongs to one call.'],
         ['Frame', 'The room of one call: a slot for each of its local variables.'],
         ['Stack', 'The memory for frames, the newest on top.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-mem-story-slate', caption: 'The shopkeeper’s slate. Follow what stands on it when the second customer comes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does one bill need while it is added up?', 'A place for its sum, starting at 0. Nobody else may write there.'],
+        ['Could all bills share one place at the same time?', 'No. If a bill is interrupted by another one, their numbers would mix.'],
+        ['How long does a bill need its place?', 'Only until the sum is told. After that the place is of no use to anyone.'],
+        ['Then who can have the place next?', 'The next bill. It writes its own numbers over the old ones, so little room serves thousands of bills.'],
+        ['And if one job starts another before it is finished?', 'The first keeps its place and waits. The new one gets the place above it. When it ends, the first goes on.'],
+        ['Which place is free again first?', 'Always the newest. So they lie like plates in a pile: a **stack**, with one **frame** for each call.'],
       ],
     },
     { t: 'viz', algo: 'pl-mem-stack', caption: 'A call takes the next free slots. When it returns, the next call uses them again.' },
@@ -61,6 +87,30 @@ export const stack: Page = {
         { do: 'This time `r` gets 6 / 2.', now: { n: '6', r: '3' }, out: 'half out' },
         { do: 'Only `quarter` is left. Its own `n` was never touched, and its `r` gets the 3.', now: { n: '12', r: '3' }, out: 'quarter out' },
         { do: '`quarter` hands back 3, and its frame goes too. The program prints it.', out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A phone call in the middle of cooking',
+          ask: 'You cook. The phone rings. While you talk, someone is at the door. What ends first?',
+          work: ['Cooking starts: the pile holds cooking.', 'The phone goes on top. Cooking waits, with the pan as it is.', 'The door goes on top. Now two things wait.', 'The door is done, then the call. Cooking goes on where it was.'],
+          answer: 'The door, which came last. Started last, finished first.',
+        },
+        {
+          title: 'How many frames at most?',
+          ask: '`main` calls `a`. `a` calls `b`, waits for it, then calls `c`. How many frames lie there at the most?',
+          work: ['`main`, then `a` on top: 2 frames.', '`a` calls `b`: 3 frames.', '`b` returns, so its frame goes: 2 again.', '`a` calls `c`, which gets the place `b` had: 3.'],
+          answer: '3, not 4. `b` and `c` were never there together.',
+        },
+        {
+          title: 'The animation with a 7',
+          ask: 'The animation started with 3. Start it with 7: which numbers change, and which places?',
+          algo: 'pl-mem-stack',
+          input: { a: '7' },
+          answer: 'Only the numbers. The frames come and go in the same places as before.',
+        },
       ],
     },
     {
@@ -158,6 +208,18 @@ export const heap: Page = {
         ['Arrow', { any: 'Our picture for “the block is there”. Its real name is a **reference**.', c: 'Our picture for “the block is there”. Its real name is a **pointer**.', cpp: 'Our picture for “the block is there”. Its real name is a **pointer**.', go: 'Our picture for “the block is there”. Its real name is a **pointer**.', rust: 'Our picture for “the block is there”. Its real name is a **pointer**.' }],
       ],
     },
+    { t: 'viz', algo: 'pl-mem-story-card', caption: 'The same countdown, written in two places. Only one of them stays.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want from the helper?', 'A countdown that I can read **after** the helper has gone.'],
+        ['Where does a call keep what it makes?', 'In its frame. But the frame ends with the call, like the notebook that goes home.'],
+        ['Could I just keep the frame a little longer?', 'No. The next call takes its place and writes over it.'],
+        ['So where must the list be instead?', 'In a part of memory that no call takes away when it ends.'],
+        ['How do I find it there?', 'The call hands back one small thing: where the list is. That fits in any variable.'],
+        ['What do I call this?', 'The place is the **heap**, one piece of it is a **block**, and “where it is” is the **arrow**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-heap', caption: 'A list made in a function can outlive it, because it is not in the frame.' },
     { t: 'syntax', id: 'heap', title: 'Asking for a block' },
     {
@@ -188,6 +250,30 @@ export const heap: Page = {
         { do: '`s[0]` becomes 100. That is a place in the first block.', now: { s: '100 1 4 9', t: '0 1 4' } },
         { do: 'Print the block of `s`.', now: { s: '100 1 4 9', t: '0 1 4' }, out: '100 1 4 9' },
         { do: 'Print the block of `t`. Nobody touched it.', now: { s: '100 1 4 9', t: '0 1 4' }, out: '0 1 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which part of memory?',
+          ask: 'A function counts the vowels in a word and hands back the number. Does it need the heap?',
+          work: ['The counter is one number.', 'It is needed only while the word is read.', 'At the end the number itself is handed back, not a place.'],
+          answer: 'No. A local counter is enough, and it is quicker.',
+        },
+        {
+          title: 'Search results',
+          ask: 'A function looks for “tea” in 1000 messages and hands back all that match. Stack or heap?',
+          work: ['How many match? Nobody knows before it has looked.', 'The list must still be there when the function has returned.', 'Each search needs a list of its own, or two searches would mix.'],
+          answer: 'The heap. Each search makes a new block and hands back the arrow.',
+        },
+        {
+          title: 'A list of one',
+          ask: 'The animation made 3 numbers. Ask for 1. Does the block still outlive the call?',
+          algo: 'pl-mem-heap',
+          input: { n: '1' },
+          answer: 'Yes. What counts is where the list lies, not how long it is.',
+        },
       ],
     },
     {
@@ -286,6 +372,18 @@ export const objects: Page = {
         ['Copy', 'Make a second block with the same values.'],
       ],
     },
+    { t: 'viz', algo: 'pl-mem-story-sheet', caption: 'Ten marks more for everyone, done twice. Watch the old marks.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', 'One list of marks. I want the new marks, and the old ones too.'],
+        ['What is in the variable, really?', { any: 'Only the arrow to the list. The numbers are in the block.', cpp: 'The vector: it leads to a block and owns it.' }],
+        ['So what can `b = a` do?', { any: 'It could copy the arrow, or the whole block. Here it copies the arrow: one list, two names.', cpp: 'It could copy the arrow, or the whole block. C++ copies the block: two lists.', rust: 'It could copy the arrow, or the whole block. Rust hands the arrow over: one list, and only `b` has it.' }],
+        ['Why would a language choose that?', { any: 'Copying a million numbers takes time, and most of the time one list is enough.', cpp: 'Then a change to one never surprises the other. When that is too slow, you ask for `&`.', rust: 'No number is copied, and there is still only one that may change the list.' }],
+        ['Which one do I need here?', 'The old marks must survive, so I need two lists. The copy comes before the first change.'],
+        ['What do I call the two ways?', 'One list with two names is **shared**. A second list with the same values is a **copy**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-copy', caption: 'The same line, b = a, shares in some languages, copies in C++ and moves in Rust.' },
     { t: 'syntax', id: 'objects', title: 'The same list, and a new one' },
     {
@@ -317,6 +415,30 @@ export const objects: Page = {
         { do: { any: 'Print `a`: the 9 is there, though no line says `a[0]`.', rust: 'Print `b`: the 9 is there.' }, out: '9 2 3' },
         { do: { any: 'Print `b`: the same list, so the same line.', rust: 'Print `a`: the same list, so the same line.' }, out: '9 2 3' },
         { do: 'Print `c`: it has its own 7, and it never saw the 9.', out: '1 7 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A shared shopping list',
+          ask: 'Two phones show one family’s list. Dad adds milk. Should Mum see it?',
+          work: ['Should a change show for both? Yes.', 'So it must be one list, and both phones lead to it.', 'With a copy on each phone, Mum would come home without milk.'],
+          answer: 'Share it.',
+        },
+        {
+          title: 'The highest score on top',
+          ask: 'You want to show the scores sorted, but the game still needs them in the order they were made.',
+          work: ['Sorting moves the items of the list.', 'Should the game see that? No.', 'So copy the list, and sort the copy.'],
+          answer: 'Copy first, then sort the copy.',
+        },
+        {
+          title: 'The value that is there already',
+          ask: 'In the animation, a place of the list is changed. Write a 5 this time. Does it show under one name or two?',
+          algo: 'pl-mem-copy',
+          input: { x: '5' },
+          answer: { any: 'It ends as before: the number doesn’t matter. One list changes under both names, a copy doesn’t.', cpp: 'It ends as before: `b` is a list of its own, so only `b` changes.', rust: 'It ends as before: the number doesn’t matter. There is one list, and its owner changes it.' },
+        },
       ],
     },
     {
@@ -419,6 +541,18 @@ export const cleanup: Page = {
         [{ any: 'Collector', python: 'Reference count', c: 'Double free', cpp: 'Owner', rust: 'Owner' }, { any: 'The part of the language that frees blocks no arrow leads to.', python: 'How many arrows lead to a block. At 0, Python frees it.', c: 'Giving the same block back twice. It is an error.', cpp: 'The variable that has to free the block. There is one for each block.', rust: 'The variable that has to free the block. There is one for each block.' }],
       ],
     },
+    { t: 'viz', algo: 'pl-mem-story-desk', caption: 'A small desk, and reports that keep coming.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What happens if nothing is ever cleared?', 'Each report is small. But there is one more every day, and the desk doesn’t grow.'],
+        ['Which report may go?', 'One that nobody will ask for again. Clear a needed one, and someone looks at an empty place.'],
+        ['How can a program know that nobody will ask?', 'You can only read a block through an arrow. No arrow leads to it any more: nobody can ask.'],
+        ['Who looks after that?', { any: 'The language does. It finds such blocks and frees them by itself.', c: 'In C, you. The language keeps no list of who still needs a block.', cpp: 'One variable, the owner. When it ends, its block is freed.', rust: 'One variable, the owner. When it ends, its block is freed.' }],
+        ['Then what is left for me to do?', { any: 'Not to hold on to things. A list that only ever grows keeps every block alive.', c: 'Know the last use, and call `free` right after it. Once.', cpp: 'Choose the owner well, and don’t let a long-living list grow for ever.', rust: 'Choose the owner well, and don’t let a long-living list grow for ever.' }],
+        ['What do I call it when this goes wrong?', 'A block that is never given back is a **leak**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-free', caption: 'Someone has to give each block back. Who that is depends on the language.' },
     { t: 'syntax', id: 'cleanup', title: 'The line that lets go' },
     {
@@ -450,6 +584,35 @@ export const cleanup: Page = {
         { do: { any: 'Round 3: odd again. This block may go too.', c: 'Round 3: odd again. This block goes back too.' }, now: { kept: 'block 2' } },
         { do: 'Round 4: even. `kept` holds two blocks now.', now: { kept: 'block 2, block 4' } },
         { do: { any: 'Print how many are held.', c: 'Print how many are held. After that, each of them gets its own `free`.' }, now: { kept: 'block 2, block 4' }, out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A chat that runs for a month',
+          ask: 'A program keeps every message in one list, 1000 a day, each about 500 bytes. How much after 30 days?',
+          work: ['One day: 1000 times 500 bytes is about half a megabyte.', '30 days: about 15 megabytes.', 'Nobody scrolls back that far on the screen.', 'So keep the newest 200 in memory, and the rest in a file.'],
+          answer: 'About 15 MB, and growing. With the limit it stays at 0.1 MB for ever.',
+        },
+        {
+          title: 'Two names, one let go',
+          ask: '`a` and `b` lead to one block. `a` now leads to something else. May the block go?',
+          work: ['Count the arrows to the block: 2.', '`a` lets go: 1 is left.', '`b` can still read it.'],
+          answer: 'No. The last arrow decides, not the first.',
+        },
+        {
+          title: 'Three rounds',
+          ask: 'The animation went round twice. With three rounds, how many blocks are there at the same time?',
+          algo: 'pl-mem-free',
+          input: { rounds: '3' },
+          answer: {
+              any: 'One. Each block goes back before the next is made, so more rounds need no more room.',
+              java: 'Three, for a while: one from each round. Then the collector comes and frees them all.',
+              js: 'Three, for a while: one from each round. Then the collector comes and frees them all.',
+              go: 'Three, for a while: one from each round. Then the collector comes and frees them all.',
+            },
+        },
       ],
     },
     {
@@ -552,6 +715,18 @@ export const depth: Page = {
         ['Stack overflow', 'The stack is full, and one more call finds no room.'],
       ],
     },
+    { t: 'viz', algo: 'pl-mem-story-row', caption: 'Count how many children wait at the longest moment.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How can the last child know the sum?', 'It knows its own number. The rest is the sum of a shorter row, and the child before can tell it.'],
+        ['What does the child do while it asks?', 'It waits, and must remember its own number. So it needs its place all that time.'],
+        ['How many wait at the longest moment?', 'All but the first. The place needed grows with the row.'],
+        ['Is there room for any number?', { any: 'No. The stack has a fixed size, often a few megabytes.', python: 'No. The stack has a fixed size, and Python stops even earlier, at 1000 calls.', go: 'No. Go’s stack grows, but only to a limit: 1 GB on 64-bit computers.' }],
+        ['Can it be done without anybody waiting?', 'Yes. One child walks along the row and adds as it goes. One sum, one place: that is a loop.'],
+        ['What do I call the number that wait?', 'The **depth**. More than the stack can hold is a **stack overflow**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-depth', caption: 'Every call that waits keeps its frame. Too many waiting calls, and the stack is full.' },
     { t: 'syntax', id: 'depth', title: 'The line that keeps a frame waiting' },
     {
@@ -570,6 +745,30 @@ export const depth: Page = {
       goal: 'The same small stack with n = 1. Count the frames at the deepest point.',
       algo: 'pl-mem-depth',
       input: { n: '1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A family tree',
+          ask: 'A function calls itself for each parent. 20 generations back there are a million people. How deep does it get?',
+          work: ['It goes to one parent and waits there, then to the next.', 'A branch that is finished has given its frames back.', 'So only one line of people waits at a time: one for each generation.'],
+          answer: 'About 20, not a million. Count who waits, not who is called.',
+        },
+        {
+          title: 'Folders in folders',
+          ask: 'You list all files with a function that calls itself for each folder. Is that safe for a big disk?',
+          work: ['Each folder inside another adds one waiting call.', 'People rarely nest folders more than 20 or 30 deep.', 'The depth depends on the nesting, not on how many files there are.'],
+          answer: 'Yes, normally. A list of a million items, one call each, would not be.',
+        },
+        {
+          title: 'One call deeper',
+          ask: 'The animation used n = 2. What does n = 3 do on the same small stack?',
+          algo: 'pl-mem-depth',
+          input: { n: '3' },
+          answer: { any: 'One more frame has to fit. Watch which call finds no room.', go: 'One more frame has to fit. Watch the stack move to a larger place.' },
+        },
+      ],
     },
     {
       t: 'lab',
