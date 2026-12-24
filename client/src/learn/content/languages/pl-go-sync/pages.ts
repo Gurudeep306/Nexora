@@ -10,13 +10,35 @@ const selectPage: Page = {
   title: 'Whichever comes first',
   summary: 'You called two taxis. Take the first that comes.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-sy-select', caption: 'Let both need the same time. Who wins?' },
     {
-      t: 'md',
-      md: `- **The problem:** \`<-red\` waits for red only, while blue stands at the door.
-- **The idea:** name all channels, and go on with the first that is ready. Each is a *case*, as in switch.`,
+      t: 'start',
+      title: 'Why you can’t wait at one door only',
+      scene: 'You have called two taxis, a red one and a blue one. You stand where you can see both, and take the first that comes.',
+      before: 'Without select, you wait at one channel: `<-red`.',
+      trouble: 'Blue stands at the door, and you don’t see it. And if red never comes, you wait for ever.',
+      idea: 'Name **all** the channels you are waiting for. Go on with **the first one that is ready**.',
+      like: [
+        ['car', 'A taxi', 'a **channel**'],
+        ['eye', 'Watching both', '**select**'],
+        ['timer', '“Ten minutes, then I walk”', '`time.After(…)`'],
+      ],
+      terms: [
+        ['select', 'Looks like a switch, but each case is a channel.'],
+        ['default', 'The case for “nothing is ready now”. With it, select never waits.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-sy-select', caption: 'Let both need the same time. Who wins?' },
     { t: 'syntax', id: 'select', title: 'Several channels at once' },
+    {
+      t: 'recipe',
+      title: 'How to wait for several',
+      steps: [
+        ['Write `select {` and a case for each channel.', 'It waits for all of them at once.'],
+        ['Add a time limit: `case <-time.After(…)`.', 'Otherwise you may wait for ever.'],
+        ['Want to look only, and not wait? Add default.', 'It runs when nothing is ready.'],
+        ['For more than one value, put a for around it.', 'One select takes one value.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'default',
@@ -29,7 +51,40 @@ const selectPage: Page = {
         why: 'Before the 5 comes, and after it was taken.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Look three times, step by step',
+      goal: 'See when default runs.',
+      lab: 'default',
+      rows: [
+        { do: 'ch is empty. No case is ready, so default runs.', now: { ch: 'empty' }, out: 'nothing yet' },
+        { do: 'Now a 5 goes in.', now: { ch: '5' } },
+        { do: 'Look again: the case is ready. It takes the 5 out.', now: { ch: 'empty' }, out: 'got 5' },
+        { do: 'Look once more. It is empty again.', now: { ch: 'empty' }, out: 'nothing yet' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Time limits', 'The answer, or “too late”.'],
+        ['Stop signals', 'Go on with the work, or end when somebody says so.'],
+      ],
+      avoid: ['One channel alone. `<-ch` says the same in fewer words.'],
+    },
     { t: 'breakit', id: 'break', title: 'Leave the loop', say: 'stop is closed at the start. It should print only end.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['A for loop with a default that does nothing.', 'One processor runs at 100 percent.', 'Leave default out, and wait.'],
+        ['Thinking the top case comes first.', 'If several are ready, chance decides.', 'Ask for the important one first, in its own select.'],
+      ],
+      points: [
+        'Several channels, one wait.',
+        'The first one ready wins.',
+        'default means: don’t wait.',
+        'One select takes one value.',
+      ],
+    },
     { t: 'arrange', id: 'until', title: 'Take what comes in 100 ms', goal: 'Print every value from ch. End when `timeout` fires.' },
     {
       t: 'make',
@@ -46,12 +101,6 @@ const selectPage: Page = {
         { id: 'only-left', out: ['left\n', 'too late\n', 'too late\n'], say: 'You ask only the left server. Give the right one a case too.' },
       ],
       hints: ['One select with three cases.', '`case a := <-server("left", left):`', 'The limit: `case <-time.After(ticks(limit)):`'],
-    },
-    {
-      t: 'md',
-      md: `- **Use it** for time limits, stop signals, and several sources.
-- **Not needed** for one channel alone.
-- **Remember:** one select takes one value. If several are ready, chance decides.`,
     },
     { t: 'check', ids: ['sy-se-both', 'sy-se-default', 'sy-se-empty'] },
     {
@@ -78,14 +127,36 @@ const contextPage: Page = {
   title: 'Stop in time',
   summary: 'The guest has left. Tell the kitchen.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-sy-context', caption: 'Give the cook more time than needed. What changes?' },
     {
-      t: 'md',
-      md: `- **The problem:** a visitor closes the page, and the server works on for nobody.
-- **Before:** each program had its own stop channel.
-- **The idea:** one value, *ctx*, goes along and says when to stop.`,
+      t: 'start',
+      title: 'Why work must be able to stop',
+      scene: 'A guest has ordered and then leaves. In the kitchen, three people go on cooking for nobody. Someone should tell them.',
+      before: 'Without it, each program had its own stop channel, and handed it on in its own way.',
+      trouble: 'A package you use doesn’t know your channel. So it works on, although nobody is waiting.',
+      idea: 'One value goes **along with the order**, through all hands. Everyone can see on it: **still wanted, or not?**',
+      like: [
+        ['ticket', 'The slip of the order', 'the **context**, ctx'],
+        ['timer', 'The time on it', '`WithTimeout`'],
+        ['cross', '“Guest has left”', '`cancel()`'],
+      ],
+      but: 'Nobody takes the pan out of your hand. The slip only tells you.',
+      terms: [
+        ['Context', 'Goes along with a piece of work and says when it should stop.'],
+        ['Cancel', 'To say that the result is no longer needed.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-sy-context', caption: 'Give the cook more time than needed. What changes?' },
     { t: 'syntax', id: 'context', title: 'A limit, and how to see it' },
+    {
+      t: 'recipe',
+      title: 'How to work with ctx',
+      steps: [
+        ['Make one: `context.WithTimeout(parent, 2*time.Second)`.', 'It ends when the time is up, or when parent ends.'],
+        ['Write `defer cancel()` on the next line.', 'It gives the timer back if you are done earlier.'],
+        ['Hand ctx on as the first argument.', 'Each function can pass it further.'],
+        ['In the work: `select` with `<-ctx.Done()`.', 'ctx only asks. The work itself must look.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'child',
@@ -98,7 +169,40 @@ const contextPage: Page = {
         why: 'The signal goes down to all children. It never goes up.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Parent and child, step by step',
+      goal: 'See what the child notices.',
+      lab: 'child',
+      rows: [
+        { do: 'Make a parent, and from it a child with one hour.', now: { parent: 'runs', child: 'runs' } },
+        { do: 'Ask the child: nothing is wrong.', now: { parent: 'runs', child: 'runs' }, out: '<nil>' },
+        { do: 'Cancel the parent. This also ends all that were made from it.', now: { parent: 'ended', child: 'ended' } },
+        { do: 'Ask again. The hour is not over, but the child has ended.', now: { parent: 'ended', child: 'ended' }, out: 'context canceled' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Web servers', 'The visitor leaves, and the search in the database stops.'],
+        ['Everything over a network', 'A time limit for the whole way, not for each step.'],
+      ],
+      avoid: ['Passing ordinary values, such as a name or a price. Those are arguments.'],
+    },
     { t: 'breakit', id: 'deaf', title: 'Stop after 100 ms', say: 'Each step takes 40 ms. It should print step 0, step 1, stopped.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Sleeping with time.Sleep inside the work.', 'It can’t hear the stop.', 'A select with `time.After` and `ctx.Done()`.'],
+        ['Making a new Background inside.', 'The stop of the caller never arrives.', 'Use the ctx you were given.'],
+      ],
+      points: [
+        'ctx goes along, as the first argument.',
+        'It ends by time, by cancel, or with its parent.',
+        'The work must look at Done.',
+        'Always call cancel, best with defer.',
+      ],
+    },
     {
       t: 'make',
       id: 'kitchen',
@@ -114,12 +218,6 @@ const contextPage: Page = {
         { id: 'one-less', out: ['3\n4\nstopped, 0 left\n', '2\n2\n2\nall done\n', 'stopped, 1 left\n'], say: 'The dish you were cooking is not finished either. Count it too.' },
       ],
       hints: ['`ctx, cancel := context.WithTimeout(context.Background(), ticks(limit))`', 'For each dish, a select: `time.After(ticks(d))` or `ctx.Done()`.', 'Dish i is not finished: `len(dishes) - i` are left.'],
-    },
-    {
-      t: 'md',
-      md: `- **Used in** web servers, database calls and everything that asks over a network.
-- **Not for** passing ordinary values. Those are arguments.
-- **Remember:** ctx only asks. The work must look.`,
     },
     { t: 'check', ids: ['sy-cx-force', 'sy-cx-cancel', 'sy-cx-place'] },
     {
@@ -146,14 +244,35 @@ const mutexPage: Page = {
   title: 'One at a time',
   summary: 'One key, so only one is with the money.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-sy-mutex', caption: 'Try 50. May both pay now?' },
     {
-      t: 'md',
-      md: `- **The problem:** two look at the same 100 rupees, and both spend them.
-- **The idea:** a room with one key. Change things while you hold it.
-- **The word:** *mutex* is short for mutual exclusion: one inside, others outside.`,
+      t: 'start',
+      title: 'Why only one may be inside',
+      scene: 'Two cards, one account with 100 rupees. Both look at the same moment: 100, enough. Both take out 80.',
+      before: 'Without a lock, looking and taking are two steps, and another can come between.',
+      trouble: 'More was paid out than was there. It happens seldom, and only with many visitors.',
+      idea: 'Put **one key** at the door. Whoever has it looks and takes in peace. All others wait outside.',
+      like: [
+        ['key', 'The only key', 'the **mutex**'],
+        ['door', 'Going in', '`mu.Lock()`'],
+        ['undo', 'Coming out, with the key back', '`mu.Unlock()`'],
+      ],
+      terms: [
+        ['Mutex', 'Short for mutual exclusion: one is inside, the others are kept out.'],
+        ['Deadlock', 'All wait for each other, and nobody can go on.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-sy-mutex', caption: 'Try 50. May both pay now?' },
     { t: 'syntax', id: 'mutex', title: 'Lock and Unlock' },
+    {
+      t: 'recipe',
+      title: 'How to protect something',
+      steps: [
+        ['Put the mutex beside the data, in one struct.', 'Everybody sees what it protects.'],
+        ['First line of the method: `mu.Lock()`.', 'Look only when nobody else can change it.'],
+        ['Second line: `defer mu.Unlock()`.', 'The key comes back on every way out.'],
+        ['Do the same when you only read.', 'Otherwise you may read in the middle of a change.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'held',
@@ -166,7 +285,40 @@ const mutexPage: Page = {
         why: 'They go one after another. So hold a lock only as long as you need it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three at one door, step by step',
+      goal: 'See why it takes 120 ms.',
+      lab: 'held',
+      rows: [
+        { do: 'Three goroutines want the lock. One gets it.', now: { inside: '1', waiting: '2' } },
+        { do: 'After 40 ms, it gives the lock back. The next one goes in.', now: { inside: '1', waiting: '1' } },
+        { do: 'After 80 ms, the last one.', now: { inside: '1', waiting: '0' } },
+        { do: 'After 120 ms, all are done: one after the other.', now: { inside: '0', waiting: '0' }, out: '120ms' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Shared maps', 'A map that several goroutines write into needs a lock.'],
+        ['Several values that belong together', 'Balance and history change in one go.'],
+      ],
+      avoid: ['A value simply moves on to somebody else. A channel says that better.'],
+    },
     { t: 'breakit', id: 'key-kept', title: 'Three in stock', say: 'Take 5, then take 1. It should print false, then true.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling Lock again while you hold it.', 'It waits for itself, for ever.', 'A small inner function that takes no lock.'],
+        ['Slow work while you hold the lock.', 'Everyone else waits.', 'Work first, then lock, and store the result.'],
+      ],
+      points: [
+        'One lock, one inside.',
+        'Look and change under the same lock.',
+        'Readers lock as well.',
+        'Unlock with defer, right after Lock.',
+      ],
+    },
     { t: 'arrange', id: 'add', title: 'A counter for everybody', goal: 'Five goroutines call `add`. `one()` takes a while. Print 5.' },
     {
       t: 'make',
@@ -183,12 +335,6 @@ const mutexPage: Page = {
         { id: 'counted', out: ['asha 2\nravi 1\n', 'meera 1\n', 'asha 1\ndev 3\n'], say: 'You count the lines. Add up the amounts.' },
       ],
       hints: ['One `sync.Mutex` beside the map, and one `sync.WaitGroup`.', 'Call `check` before you lock, so that the checks run side by side.', 'Only this line needs the lock: `sums[name] += n`.'],
-    },
-    {
-      t: 'md',
-      md: `- **Use it** when many share one map or counter.
-- **Better a channel** when a value moves on to someone else.
-- **Remember:** everyone must lock, readers too. Put \`defer mu.Unlock()\` right after Lock.`,
     },
     { t: 'check', ids: ['sy-mu-what', 'sy-mu-twice', 'sy-mu-copy'] },
     {
@@ -215,13 +361,34 @@ const oncePage: Page = {
   title: 'Just once',
   summary: 'Heat the oven for the first cook, and never again.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-sy-once', caption: 'Take 4 cooks. How many wait, and how many heat?' },
     {
-      t: 'md',
-      md: `- **The problem:** a price list loads slowly. At the start, it may be a waste; each time, it is slow.
-- **The idea:** the first who asks loads it. All others get the same one.`,
+      t: 'start',
+      title: 'Why the first one does it for all',
+      scene: 'Three cooks come in the morning. The oven must be hot, but only one should switch it on. The others wait until it is ready.',
+      before: 'Without this idea, you load a slow list at the start of the program, or each time.',
+      trouble: 'At the start it may be for nothing. Each time, everybody waits again.',
+      idea: '**The first who asks** does the work. All others wait for it, and use **the same result**.',
+      like: [
+        ['people', 'The first cook', 'the first **caller**'],
+        ['thermometer', 'The hot oven', 'the **result**'],
+        ['tick', '“It is on already”', '**sync.Once**'],
+      ],
+      terms: [
+        ['sync.Once', 'Remembers whether its work was done, and does it only one time.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-sy-once', caption: 'Take 4 cooks. How many wait, and how many heat?' },
     { t: 'syntax', id: 'once', title: 'Once, with and without a result' },
+    {
+      t: 'recipe',
+      title: 'How to load something once',
+      steps: [
+        ['Write a function that does the slow work: `read`.', 'It knows nothing of once.'],
+        ['Wrap it, outside of all functions: `var prices = sync.OnceValue(read)`.', 'It must live as long as the result is needed.'],
+        ['Call `prices()` wherever you need it.', 'The first call works, the others get the same.'],
+        ['Nothing to return? `once.Do(load)`.', 'The same idea without a result.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-functions',
@@ -234,7 +401,39 @@ const oncePage: Page = {
         why: 'This once is used up after the first Do.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two functions, one once, step by step',
+      goal: 'See which of them runs.',
+      lab: 'two-functions',
+      rows: [
+        { do: 'once has done nothing yet.', now: { done: 'no' } },
+        { do: 'Do gets the function for tea. It is the first call, so it runs.', now: { done: 'yes' }, out: 'tea' },
+        { do: 'Do gets another function. But once only knows that its one time is over.', now: { done: 'yes' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings and tables', 'Loaded only when somebody asks.'],
+        ['One connection for all', 'The first request opens it.'],
+      ],
+      avoid: ['Something that can fail and should be tried again. once does not try twice.'],
+    },
     { t: 'breakit', id: 'new-once', title: 'Load the menu', say: 'menu is called twice. It should print loading once.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making the once inside the function.', 'Each call has a new one, and the work runs each time.', 'Put it outside.'],
+        ['Calling once.Do again inside its own work.', 'It waits for itself: a deadlock.', 'Keep the work simple.'],
+      ],
+      points: [
+        'The first caller works, the rest wait.',
+        'All get the same result.',
+        'once lives outside the function.',
+        'It counts itself, not the functions.',
+      ],
+    },
     {
       t: 'make',
       id: 'memo',
@@ -250,12 +449,6 @@ const oncePage: Page = {
         { id: 'one-for-all', out: ['[9 9 9]\ncalls 1\n', '[4]\ncalls 1\n', '[25 25 25]\ncalls 1\n'], say: 'All numbers share one result. Each different number needs its own OnceValue.' },
       ],
       hints: ['A map from the number to its function: `map[int]func() int`.', 'Before the goroutines start: `square[x] = sync.OnceValue(func() int { return slow(x) })`, if x is new.', 'In the goroutine: `out[i] = square[x]()`.'],
-    },
-    {
-      t: 'md',
-      md: `- **Use it** for settings, connections and tables that only some runs need.
-- **Not for** what can fail and should be tried again.
-- **Remember:** once must live outside the function.`,
     },
     { t: 'check', ids: ['sy-on-wait', 'sy-on-panic', 'sy-on-why'] },
     {

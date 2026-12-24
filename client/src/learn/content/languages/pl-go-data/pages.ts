@@ -7,8 +7,35 @@ const readerPage: Page = {
   title: 'Read a stream',
   summary: 'Data comes in pieces, not all at once.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why data comes in pieces',
+      scene: 'You look for one name in a very thick visitors’ book. You turn page after page and note where it stands. Nobody learns the whole book first.',
+      before: 'Without this idea, you load the whole file into memory and only then begin.',
+      trouble: 'A file of 50 GB does not fit. And someone who is still typing has no end yet.',
+      idea: 'Take **one piece**, work on it, forget it, take the next. The memory stays small, however long the data is.',
+      like: [
+        ['book', 'The thick book', 'a **reader**'],
+        ['page', 'One page at a time', '`in.Scan()`'],
+        ['pencil', 'What you note down', 'your **variables**'],
+      ],
+      terms: [
+        ['Reader', 'Anything you can read bytes from, piece by piece: a file, the keyboard, a network.'],
+        ['Scanner', 'A helper that cuts what it reads into lines.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-reader', caption: 'Then type gopher, which has six letters.' },
     { t: 'syntax', id: 'scanner', title: 'Line by line, or all of it' },
+    {
+      t: 'recipe',
+      title: 'How to read line by line',
+      steps: [
+        ['Make a scanner: `bufio.NewScanner(os.Stdin)`.', 'It reads in large pieces, and gives you single lines.'],
+        ['Loop with `for in.Scan() {`.', 'Scan reads the next line, and says false at the end.'],
+        ['Take the line with `in.Text()`.', 'Its line break is gone already.'],
+        ['After the loop, look at `in.Err()`.', 'false can mean the end, or trouble. This tells you which.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'empty-line',
@@ -21,7 +48,40 @@ const readerPage: Page = {
         why: 'Three lines: a, an empty one, and b.',
       },
     },
+    {
+      t: 'worked',
+      title: 'An empty line in the middle, step by step',
+      goal: 'See that an empty line does not stop the loop.',
+      lab: 'empty-line',
+      rows: [
+        { do: 'The first Scan finds a and says true.', now: { line: '"a"' }, out: '"a"' },
+        { do: 'The next line is empty. It is still a line, so Scan says true.', now: { line: '""' }, out: '""' },
+        { do: 'The last line has no line break behind it. It counts as well.', now: { line: '"b"' }, out: '"b"' },
+        { do: 'Now nothing is left. Scan says false, and the loop ends.', now: { line: '"b"' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Searching in log files', 'Only one line is in memory at a time.'],
+        ['Answers from the network', 'You can begin before everything has arrived.'],
+      ],
+      avoid: ['A small file that you need as a whole. `os.ReadFile` is one line.'],
+    },
     { t: 'breakit', id: 'whole-buffer', title: 'Copy in pieces', say: 'It should print good tea.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using the whole slice after Read.', 'Old bytes from the piece before.', 'Use only `buf[:n]`.'],
+        ['A line longer than 64 KB.', 'The loop ends early, without a message.', 'Look at `in.Err()`, or give it more room with `in.Buffer`.'],
+      ],
+      points: [
+        'Data comes in pieces. Read says how many bytes it brought.',
+        'Scan: next line, or false. Text: the line.',
+        'An empty line is a line.',
+        'At the end, ask for the error.',
+      ],
+    },
     {
       t: 'make',
       id: 'find-lines',
@@ -63,8 +123,35 @@ const writerPage: Page = {
   title: 'Write, and flush',
   summary: 'A buffer makes writing fast. You must empty it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why writing waits',
+      scene: 'A postman does not drive off for each letter. He fills his bag first. A letter that is still in the bag has not arrived.',
+      before: 'Without a buffer, every small print goes out on its own.',
+      trouble: 'Each time, your program must ask the operating system. A million small lines then take many times as long.',
+      idea: 'Collect in a **buffer**, and send it when it is full. At the end, send what is left: **Flush**.',
+      like: [
+        ['mail', 'One letter', '`Fprintln(w, …)`'],
+        ['bag', 'The bag', 'the **buffer**'],
+        ['truck', 'Driving off', '`w.Flush()`'],
+      ],
+      terms: [
+        ['Buffer', 'Memory that keeps data for a short time, until enough has come together.'],
+        ['Flush', 'To empty the buffer and really write what is in it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-writer', caption: 'Type three words of one letter. When does the screen change?' },
     { t: 'syntax', id: 'fprint', title: 'Print to anything' },
+    {
+      t: 'recipe',
+      title: 'How to write a lot',
+      steps: [
+        ['Make the writer: `w := bufio.NewWriter(os.Stdout)`.', 'It stands between you and the slow way out.'],
+        ['Write `defer w.Flush()` on the next line.', 'It runs at the end, on every way out of the function.'],
+        ['Print with `fmt.Fprintln(w, …)`.', 'F means: into this writer, not straight to the screen.'],
+        ['Messages go to `os.Stderr`.', 'They must be seen at once, and must not mix with the result.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'builder',
@@ -77,7 +164,40 @@ const writerPage: Page = {
         why: 'Fprintf writes to the place you name. Here that is a text in memory.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A text built in memory, step by step',
+      goal: 'Print into a Builder first.',
+      lab: 'builder',
+      rows: [
+        { do: 'b is empty.', now: { b: '' } },
+        { do: 'Round 1 writes 1 and a semicolon into b. The screen stays empty.', now: { b: '1;' } },
+        { do: 'Rounds 2 and 3 go on at the end.', now: { b: '1;2;3;' } },
+        { do: 'Only now a line is printed, with all of it.', now: { b: '1;2;3;' }, out: 'in the builder: 1;2;3;' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Large outputs', 'A program that prints a million lines uses a buffered writer.'],
+        ['Building a long text', 'A `strings.Builder` grows, while += copies everything each time.'],
+      ],
+      avoid: ['You print a few lines, or someone waits for each one. Println is simpler, and shows them at once.'],
+    },
     { t: 'breakit', id: 'quiet', title: 'Three lines', say: 'It should print 1, 2 and 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting Flush.', 'The last lines are missing, or all of them.', '`defer w.Flush()`'],
+        ['Ending with `os.Exit`.', 'Deferred calls don’t run, so the buffer is lost.', 'Flush before it, or return from main.'],
+      ],
+      points: [
+        'Write into a buffer, send it in large pieces.',
+        'Nothing is safe before Flush.',
+        'Fprint and its family write to any writer.',
+        'A Builder is a writer that keeps the text.',
+      ],
+    },
     { t: 'arrange', id: 'report', title: 'Build a report', goal: 'Collect `tea:4 egg:7 ` in a builder. Then print it with its length.' },
     {
       t: 'make',
@@ -119,8 +239,35 @@ const timePage: Page = {
   title: 'Dates and durations',
   summary: 'A pattern in Go is an example date.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a date needs an example',
+      scene: 'On a ticket stands 03/04. Is that the 3rd of April or the 4th of March? You need one date you know, written in the same way.',
+      before: 'Without it, you cut the text into pieces and count the days of each month yourself.',
+      trouble: 'Months have 28 to 31 days, and clocks change in summer in some countries. Your own sums go wrong there.',
+      idea: 'Show Go how **one known moment** would look: 2 January 2006, 15:04:05. It reads and writes all others in the same way.',
+      like: [
+        ['calendar', 'One day in the calendar', 'a **time.Time**'],
+        ['timer', 'How long something takes', 'a **time.Duration**'],
+        ['stamp', 'The example on the form', 'the **layout**'],
+      ],
+      terms: [
+        ['Layout', 'The pattern for a date, written as the example moment.'],
+        ['Duration', 'A length of time. Inside, it is a number of nanoseconds.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-layout', caption: 'Now try DD.MM, as other languages have it.' },
     { t: 'syntax', id: 'time', title: 'Moments, and the time between' },
+    {
+      t: 'recipe',
+      title: 'How to count the days between two dates',
+      steps: [
+        ['Choose the layout: `"2006-01-02"`.', '01 is the month and 02 the day, so there is no doubt.'],
+        ['Read both with `time.Parse(layout, s)`.', 'It also refuses days that do not exist.'],
+        ['Subtract: `d := b.Sub(a)`.', 'Two moments give a duration.'],
+        ['Divide: `d.Hours() / 24`.', 'Parse uses UTC here, where every day has 24 hours.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'ninety',
@@ -133,7 +280,40 @@ const timePage: Page = {
         why: 'A Duration is a number of nanoseconds that prints itself in hours, minutes and seconds.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Ninety minutes, step by step',
+      goal: 'See one duration in three forms.',
+      lab: 'ninety',
+      rows: [
+        { do: '90 times a minute gives a duration.', now: { d: '90 min' } },
+        { do: 'Println writes it with hours, minutes and seconds.', now: { d: '90 min' }, out: '1h30m0s' },
+        { do: 'Hours gives a decimal number.', now: { d: '90 min' }, out: '1.5' },
+        { do: 'Inside is only a number: the nanoseconds.', now: { d: '90 min' }, out: '5400000000000' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Deadlines and tickets', 'Read a date, add a duration, compare with now.'],
+        ['Measuring a program', '`time.Since(start)` says how long it took.'],
+      ],
+      avoid: ['Birthdays and other days without a clock time. Watch out for time zones there: keep them as a date.'],
+    },
     { t: 'breakit', id: 'two', title: 'Two seconds', say: 'It should print 2s.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing the layout as `YYYY-MM-DD`.', 'Those very letters come out.', '`2006-01-02`'],
+        ['Mixing up 01 and 02.', 'Day and month change places.', '01 is January, the month.'],
+      ],
+      points: [
+        'The example moment: 01/02 03:04:05 PM, year 2006.',
+        'Moment minus moment is a duration.',
+        'Moment plus duration is a moment.',
+        'Always write the unit: `2 * time.Second`.',
+      ],
+    },
     { t: 'arrange', id: 'lesson', title: 'When is it over?', goal: 'Three lessons of 45 minutes begin at 09:30. Print the end: 11:45.' },
     {
       t: 'make',
@@ -176,8 +356,35 @@ const marshalPage: Page = {
   title: 'Write JSON',
   summary: 'Capital letters go out. Tags give the names.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why programs need a common form',
+      scene: 'You send a parcel to another country. The office there can’t read your notes. Both sides know one form, so you fill in that.',
+      before: 'Without a common form, each program writes its records in its own way.',
+      trouble: 'Then everyone who reads them must know your rules, and one comma inside a name breaks them.',
+      idea: '**JSON** is a form that almost every language can read. json.Marshal fills it in from your record.',
+      like: [
+        ['box', 'What you send', 'a **record** in Go'],
+        ['form', 'The form everyone knows', '**JSON**'],
+        ['tag', 'The name of a line on it', 'the **tag**'],
+      ],
+      terms: [
+        ['JSON', 'A way to write data as text: `{"name":"asha"}`.'],
+        ['Tag', 'A note behind a field, for packages such as json.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-marshal', caption: 'Change the age from 0 to 11.' },
     { t: 'syntax', id: 'tags', title: 'A record with tags' },
+    {
+      t: 'recipe',
+      title: 'How to send a record',
+      steps: [
+        ['Begin the fields with a capital letter.', 'Only those can be seen by other packages, json too.'],
+        ['Add the name for outside: a tag such as `json:"name"`.', 'Most JSON uses small letters.'],
+        ['Call `data, err := json.Marshal(v)`.', 'It walks through all fields, and through slices and maps.'],
+        ['Print it with `string(data)`.', 'Marshal returns bytes.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'map-order',
@@ -190,7 +397,39 @@ const marshalPage: Page = {
         why: 'Marshal sorts the keys, so the same map always gives the same text.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A map as JSON, step by step',
+      goal: 'See the order of the keys.',
+      lab: 'map-order',
+      rows: [
+        { do: 'Three prices, put in as tea, egg, milk.', now: { price: 'tea, egg, milk' } },
+        { do: 'Marshal sorts the keys of a map, so the output is always the same.', now: { price: 'tea, egg, milk' } },
+        { do: 'Print the bytes as a text.', now: { price: 'tea, egg, milk' }, out: '{"egg":7,"milk":3,"tea":4}' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Web services', 'Most answers of servers are JSON.'],
+        ['Settings and saved games', 'People can read the file, too.'],
+      ],
+      avoid: ['Millions of numbers. JSON writes every digit as a letter, so other forms are smaller and faster.'],
+    },
     { t: 'breakit', id: 'nothing-out', title: 'Send the city', say: 'It should print {"name":"Pune"}.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['A field with a small letter.', 'It is missing in the JSON, without an error.', 'A capital letter, and a tag.'],
+        ['Sending a nil slice.', '`null` instead of `[]`.', 'Start with `[]item{}`.'],
+      ],
+      points: [
+        'Capital letter: goes out. Small letter: stays.',
+        'The tag gives the name outside.',
+        '`omitempty` leaves out 0, "" and empty lists.',
+        'Marshal returns bytes and an error.',
+      ],
+    },
     {
       t: 'make',
       id: 'scores',
@@ -232,8 +471,31 @@ const unmarshalPage: Page = {
   title: 'Read JSON',
   summary: 'What fits goes in. The rest stays as it was.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why reading may leave gaps',
+      scene: 'An order arrives from another shop. Some lines on the form are empty. You keep what you had planned for those: one piece.',
+      before: 'Without a package, you search the text for quotes and colons yourself.',
+      trouble: 'A space more, or another order of the lines, and your program finds nothing.',
+      idea: 'Give json an empty record. It fills in **what fits by name** and leaves the rest as it was.',
+      like: [
+        ['form', 'The form that came', 'the **JSON**'],
+        ['person', 'Who fills in your list', '`json.Unmarshal`'],
+        ['house', 'Where your list lies', 'the **address** `&p`'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-unmarshal', caption: 'Put the 12 in quotes. What do you get now?' },
     { t: 'syntax', id: 'unmarshal', title: 'Into a record' },
+    {
+      t: 'recipe',
+      title: 'How to read a record',
+      steps: [
+        ['Make the record, with default values if you like.', 'What is not in the JSON keeps them.'],
+        ['Call `err := json.Unmarshal(data, &p)`.', 'It needs the address, or it could only fill a copy.'],
+        ['Look at err first.', 'A text instead of a number gives an error, and p may be half filled.'],
+        ['Then use p.', 'Names it does not know are skipped quietly.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'keeps',
@@ -246,7 +508,40 @@ const unmarshalPage: Page = {
         why: 'Only fields that stand in the JSON are touched. This is handy for default values.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A missing field, step by step',
+      goal: 'See what happens to the 5.',
+      lab: 'keeps',
+      rows: [
+        { do: 'p begins with 5 points.', now: { Name: '', Points: '5' } },
+        { do: 'The JSON has a name. It goes into the field with this tag.', now: { Name: 'asha', Points: '5' } },
+        { do: 'There are no points in the JSON, so the 5 stays.', now: { Name: 'asha', Points: '5' } },
+        { do: 'Print both, and err: nothing went wrong.', now: { Name: 'asha', Points: '5' }, out: 'asha 5 <nil>' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Orders, messages, settings', 'Default values first, then what the file says.'],
+        ['Answers with more than you need', 'Write only the fields you want. The others are skipped.'],
+      ],
+      avoid: ['You don’t know the form at all. Then read it into an `any`, as a later chapter shows.'],
+    },
     { t: 'breakit', id: 'copy', title: 'Read a player', say: 'It should print asha.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Handing over p without &.', 'An error, and p stays empty.', '`json.Unmarshal(data, &p)`'],
+        ['Using the same record for the next line.', 'Old values show up again.', 'Make a new one in each round.'],
+      ],
+      points: [
+        'Fields are found by name.',
+        'What is missing keeps its old value.',
+        'Hand over the address.',
+        'Look at err before you use the record.',
+      ],
+    },
     { t: 'arrange', id: 'double', title: 'Read, change, write', goal: 'Read a player, double the points, and print it as JSON again.' },
     {
       t: 'make',
