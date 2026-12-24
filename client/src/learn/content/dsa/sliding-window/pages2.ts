@@ -6,7 +6,7 @@ export const matchWindow: Page = {
   id: 'match-window',
   title: 'Matching windows: anagrams and the minimum window',
   summary: 'Compare the window’s letter counts with a target’s counts. Keep a number of letters still missing, so each step checks the match in O(1).',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -26,6 +26,17 @@ export const matchWindow: Page = {
         { term: 'have', md: 'How many of each letter the window has now.' },
         { term: 'Cover', md: 'The window covers the target if it has at least as many of every letter.' },
         { term: 'Permutation', md: 'The same letters in any order.' },
+      ],
+    },
+    { t: 'viz', algo: 'sw-aisle', caption: 'Three things on the list, eight shelves. First walk until all are there, then see what can be left out.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When do two pieces have the same letters?', md: 'When the **counts** are the same. The order plays no part.' },
+        { ask: 'Must I compare all 26 counts each time?', md: 'Only two counts change when the window moves by one. The others stay right or wrong as they were.' },
+        { ask: 'Can I keep "how many are right" as one number?', md: 'Yes. Update it when a count becomes right or stops being right.' },
+        { ask: 'What if the length is not fixed?', md: 'Then grow until all is inside, and shrink while it stays inside.' },
+        { ask: 'So what is the method?', md: 'Counts plus one number for "how much matches". This finds **anagrams** and the **minimum window**.' },
       ],
     },
     {
@@ -59,6 +70,16 @@ A letter entering or leaving changes one count, so it can change ok by at most o
       t: 'idea',
       md: 'Keep a **single number** that says how close the window is to a match, and update it with each count change.',
       points: ['need: built once', 'have: one change in, one out', 'match test in O(1)'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: the shortest piece of "xaybba" that has a, b and b',
+      items: [
+        { title: 'Need', md: 'a 1, b 2.' },
+        { title: 'Walk', md: 'x a y b b: now one a and two b are inside. Length 5.' },
+        { title: 'Leave out', md: 'x is not needed: length **4**, "aybb". Without the a it is broken, so stop.' },
+        { title: 'Walk on', md: 'Take in a: "ybba" has all. y is not needed: "bba", length **3**. That is the answer.' },
+      ],
     },
     {
       t: 'md',
@@ -165,6 +186,29 @@ This is the variable window again. Grow until nothing is missing. Then let go of
         { place: 'Reading logs', md: 'The shortest time span in which all of several warnings occurred.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Is an anagram inside?',
+          ask: 'Does "eidbaooo" contain "ab" or "ba"?',
+          work: ['Slide a window of 2: ei, id, db, ba.', 'In "ba" the counts are a 1, b 1, as needed.'],
+          answer: 'Yes, at position 3',
+        },
+        {
+          title: 'Shortest with all',
+          ask: 'Shortest piece of "adobec" that contains a, b and c?',
+          work: ['Walk to the end: a at 0, b at 3, c at 5.', 'The first letter a is needed, so nothing can be left out.'],
+          answer: 'The whole "adobec", length 6',
+        },
+        {
+          title: 'Not enough letters',
+          ask: 'Shortest piece of "abc" that contains two a\'s?',
+          work: ['Need a 2. The whole text has a 1.', 'The window never holds everything.'],
+          answer: 'There is none',
+        },
+      ],
+    },
     { t: 'check', ids: ['sw-q-ana-size', 'sw-q-ana-cost', 'sw-q-mw-trace', 'sw-q-mw-neg', 'sw-q-mw-copies', 'sw-q-mw-order'] },
     {
       t: 'deeper',
@@ -187,7 +231,7 @@ export const countingWindows: Page = {
   id: 'counting-windows',
   title: 'Counting windows: at most k, then exactly k',
   summary: 'To count every valid subarray, add r − l + 1 for each right end. Exactly k is at most k minus at most k − 1.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -206,6 +250,17 @@ export const countingWindows: Page = {
         { term: 'Ending at r', md: 'All windows whose last cell is r. They differ only in where they start.' },
         { term: 'At most k', md: 'k or fewer.' },
         { term: 'Exactly k', md: 'Those with at most k, without those with at most k − 1.' },
+      ],
+    },
+    { t: 'viz', algo: 'sw-stairs', caption: 'All stretches of five days in one table. In each column, the good cells stand together.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Can I count without listing?', md: 'Only if many stretches can be counted in one step. I need groups.' },
+        { ask: 'How do I group them so that none is counted twice?', md: 'By their **last day**. Each stretch has exactly one.' },
+        { ask: 'What do I know inside one group?', md: 'If the longest good one has 4 days, the shorter ones cost less and are good as well.' },
+        { ask: 'And "exactly k"?', md: 'There the shorter ones are not all good. But "at most k" without "at most k − 1" is what is left.' },
+        { ask: 'So what is the method?', md: 'At each right end add the window\'s length. This is **counting with at most k**.' },
       ],
     },
     {
@@ -237,6 +292,16 @@ exactly(k) = atMost(k) − atMost(k − 1).`,
       t: 'idea',
       md: 'Each right end adds **r − l + 1** valid windows, and **exactly k = at most k − at most k − 1**.',
       points: ['count, never list', 'two passes for "exactly"', 'O(n) each'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: exactly two different letters in a b a c',
+      items: [
+        { title: 'At most 2 kinds', md: 'Ending at each letter: 1, 2, 3, then "ac" only: 2. Together **8**.' },
+        { title: 'At most 1 kind', md: 'Each letter stands alone, because neighbours differ: 1, 1, 1, 1. Together **4**.' },
+        { title: 'Exactly 2', md: '8 − 4 = **4**.' },
+        { title: 'Check', md: 'ab, ba, aba and ac. Four.' },
+      ],
     },
     {
       t: 'md',
@@ -340,6 +405,23 @@ long long at_most(const int *a, int n, int k, int *cnt) {
         { place: 'Interviews', md: '"Count the subarrays that …" is one of the most common forms of this chapter.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Small products',
+          ask: 'How many runs in 2 5 3 have a product below 20?',
+          work: ['Ending at 2: 1 run.', 'Ending at 5: 5 and 2 × 5 = 10: 2 runs.', 'Ending at 3: 2 × 5 × 3 = 30 is too much; 5 × 3 = 15 and 3: 2 runs.'],
+          answer: '5 runs',
+        },
+        {
+          title: 'Exactly one odd number',
+          ask: 'How many runs in 2 1 2 3 have exactly one odd number?',
+          work: ['At most one odd: ending at each value 1, 2, 3, 2. Together 8.', 'No odd at all: 1, 0, 1, 0. Together 2.', '8 − 2 = 6.'],
+          answer: '6 runs',
+        },
+      ],
+    },
     { t: 'check', ids: ['sw-q-count-why', 'sw-q-count-total', 'sw-q-exact-why', 'sw-q-exact-calc', 'sw-q-count-k0', 'sw-q-count-fill'] },
     {
       t: 'deeper',
@@ -362,7 +444,7 @@ export const windowMaximum: Page = {
   id: 'window-maximum',
   title: 'Window maximum: the monotonic deque',
   summary: 'A maximum cannot be updated by removing one value, so keep a deque of candidates whose values decrease. The front is always the window’s maximum.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -381,6 +463,17 @@ export const windowMaximum: Page = {
         { term: 'Candidate', md: 'A value that could still be the maximum of some later window.' },
         { term: 'Deque', md: 'A queue open at both ends. You can add or remove at the front and at the back. Say "deck".' },
         { term: 'Monotonic', md: 'Always going one way. Here the values only get smaller from front to back.' },
+      ],
+    },
+    { t: 'viz', algo: 'sw-squad', caption: 'One bowler joins each year and stays three years. Only those who may still become the best stay on the list.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does repairing fail here?', md: 'When the largest leaves, I need the second largest, and I did not keep it.' },
+        { ask: 'Must I keep everything then?', md: 'No. Who can never become the largest? A value with a **larger and younger** one behind it.' },
+        { ask: 'What do the others look like?', md: 'Oldest first, each smaller than the one before. So the largest is always in front.' },
+        { ask: 'Where do changes happen?', md: 'At the back, when a new one drives out smaller ones, and at the front, when the oldest is too old. A deque can do both.' },
+        { ask: 'So what is the method?', md: 'Keep only the candidates. This is the **monotonic deque**.' },
       ],
     },
     {
@@ -418,6 +511,16 @@ The deque stores indices, not values, so step 3 can tell when the front has expi
       t: 'idea',
       md: 'A value with a **bigger value after it** can never be a window maximum again, so throw it away.',
       points: ['deque values decrease front to back', 'front = maximum', 'each index pushed once, popped once'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: the smallest of each 2 in 4 2 3 1',
+      items: [
+        { title: 'Turn the rule round', md: 'Now a **larger** value that came earlier is useless.' },
+        { title: '4, then 2', md: '2 is smaller and younger, so drop 4. List: 2. Smallest: **2**.' },
+        { title: '3', md: '3 is larger, but younger. Keep it. List: 2, 3. Smallest: **2**.' },
+        { title: '1', md: 'The 2 is too old. 3 is larger than 1, so drop it. List: 1. Smallest: **1**. The result is 2 2 1.' },
+      ],
     },
     {
       t: 'code',
@@ -493,6 +596,29 @@ The deque stores indices, not values, so step 3 can tell when the front has expi
         { place: 'Network monitors', md: 'The peak load of the last five minutes, refreshed with every new reading.' },
         { place: 'Share charts', md: 'The highest and lowest price of the last 14 days are used in several trading indicators.' },
         { place: 'Image filters', md: 'The brightest pixel around each point (dilation) is a window maximum along rows, then columns.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Follow the deque',
+          ask: 'Largest of each 2 in 1 3 2 5?',
+          work: ['1, then 3 drives out 1: largest 3.', '2 goes behind 3: largest 3.', '5 drives out 2, and 3 is too old: largest 5.'],
+          answer: '3 3 5',
+        },
+        {
+          title: 'How much work in all?',
+          ask: '1,000 values and k = 100. How many times can a value be put in or taken out?',
+          work: ['Each value goes in once.', 'Each comes out at most once, at the front or at the back.', 'So at most 2 × 1,000.'],
+          answer: 'At most 2,000 moves, whatever k is',
+        },
+        {
+          title: 'Falling values',
+          ask: 'What does the deque hold for 9 7 5 3 with k = 3 at the end?',
+          work: ['No value ever drives out another one, because each is smaller.', '9 is too old when 3 comes.'],
+          answer: '7, 5, 3, and the largest is 7',
+        },
       ],
     },
     { t: 'check', ids: ['sw-q-dq-why-pop', 'sw-q-dq-order', 'sw-q-dq-cost', 'sw-q-dq-trace', 'sw-q-dq-min', 'sw-q-dq-heap'] },
