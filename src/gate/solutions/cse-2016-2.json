@@ -1742,7 +1742,8 @@
       "pitfalls": [
         "ARP for the gateway also happens, but it is not among the listed packets."
       ],
-      "verification": "Each step depends on the previous one’s result (IP address, then connection)."
+      "verification": "Each step depends on the previous one’s result (IP address, then connection).",
+      "shortcut": "What does GET need? A connection. What does SYN need? An address. So DNS, SYN, GET: C.\n\n- **Works when:** you ask what each packet must know.\n- **Fails when:** ARP or DHCP packets are listed too. After a restart they come before DNS."
     },
     "cse-2016-2-cs-26": {
       "approach": "Reflexivity is immediate ($a\\le a$); for transitivity find a chain where the \"or\" is satisfied by different coordinates in each link.",
