@@ -367,11 +367,11 @@ print(next(it))
   },
   questions: {
     'it-pro-used': { code: 'it = iter([1, 2, 3])\nprint(sum(it), sum(it))', explain: 'The first sum uses the iterator up. The second finds it at the end, and adds nothing.' },
-    'it-com-read': { code: 'print([x * 10 for x in range(5) if x % 2 == 1])', explain: 'range(5) is 0 to 4. 1 and 3 are odd, and ten times that is [10, 30].' },
-    'it-pip-first': { code: 'line = (x * x for x in [1, 2, 3, 4] if x % 2 == 1)\nprint(next(line))', explain: 'A generator is lazy. With [ ] in place of ( ), it would do all four first.' },
-    'it-pip-asks': { code: 'line = (print(x) for x in [1, 2, 3])', explain: 'A generator runs only when someone asks for its values. `list(line)` would print 1, 2 and 3.' },
+    'it-com-read': { code: 'xs = [x * 10\n      for x in range(5)\n      if x % 2 == 1]\nprint(xs)', explain: 'range(5) is 0 to 4. 1 and 3 are odd, and ten times that is [10, 30].' },
+    'it-pip-first': { code: 'line = (x * x\n        for x in [1, 2, 3, 4]\n        if x % 2 == 1)\nprint(next(line))', explain: 'A generator is lazy. With [ ] in place of ( ), it would do all four first.' },
+    'it-pip-asks': { code: 'line = (print(x)\n        for x in [1, 2, 3])', explain: 'A generator runs only when someone asks for its values. `list(line)` would print 1, 2 and 3.' },
     'it-gen-call': { code: 'def g():\n    print("hi")\n    yield 1\n\nx = g()', explain: 'Calling a generator function runs none of its body. `next(x)` would print hi.' },
-    'it-gen-take': { code: 'from itertools import count, islice\n\nprint(*islice(count(1), 3))' },
+    'it-gen-take': { code: 'from itertools import *\n\nprint(*islice(count(1), 3))' },
   },
 }
 export default pack
