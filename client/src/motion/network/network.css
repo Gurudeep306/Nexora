@@ -132,6 +132,21 @@
 .nt-pointer { fill: none; stroke: var(--fig-accent); stroke-width: 2px; stroke-linecap: round; }
 .nt text.nt-pointer-t { font: 600 11.5px var(--fig-mono); fill: var(--fig-accent); }
 
+/* a state diagram (panels/states.ts) */
+.nt-state-box { fill: var(--fig-paper); stroke: var(--fig-quiet); stroke-width: 1.25px; }
+.nt-state-box[data-tone='seen'] { fill: var(--fig-wash); stroke: var(--fig-line); }
+.nt-state-box[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 16%, var(--fig-paper)); stroke: var(--fig-accent); stroke-width: 2px; }
+.nt text.nt-state-name { font-weight: 600; }
+.nt-state-way { fill: none; stroke: var(--fig-quiet); stroke-width: 1.25px; }
+.nt-state-head { fill: var(--fig-quiet); }
+.nt-state-way[data-tone='seen'] { stroke: var(--fig-line); stroke-width: 2px; }
+.nt-state-head[data-tone='seen'] { fill: var(--fig-line); }
+.nt-state-way[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.nt-state-head[data-tone='now'] { fill: var(--fig-accent); }
+.nt-state-mark { fill: var(--fig-line); stroke: var(--fig-paper); stroke-width: 1.5px; }
+.nt-state-mark[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.nt-state-mark-t { font-size: 11px; font-weight: 700; fill: var(--fig-on-ink); }
+
 /* a table */
 .nt text.nt-th { fill: var(--fig-index); }
 .nt text.nt-td-t { font-size: 12.5px; }

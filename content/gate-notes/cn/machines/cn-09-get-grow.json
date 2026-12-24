@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-grow",
+  "title": "Slow start",
+  "hint": "Count the segments in each group: 1, 2, 4, 8."
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-again",
+  "title": "Three duplicates",
+  "hint": "The fourth ACK with the same number is the third duplicate."
+}
