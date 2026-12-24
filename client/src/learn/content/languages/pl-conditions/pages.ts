@@ -10,15 +10,80 @@ const booleans: Page = {
   title: 'True and false',
   summary: 'A question whose answer is a value.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a program keeps a yes or a no',
+      scene: 'A student has 72 marks. The report card, the message to the parents and the prize list all need to know: did they pass?',
+      before: 'You could ask “at least 40?” again in all three places.',
+      trouble: 'One day the pass mark becomes 45. You change two places, forget the third, and the message contradicts the report card.',
+      idea: 'Ask the question **once** and keep the answer under a name. The answer is a value like any other: true or false.',
+      like: [
+        ['question', '“At least 40?”', 'the **condition** `marks >= 40`'],
+        ['tick', 'A tick in the box “passed”', 'the value **true**'],
+        ['box', 'The empty box', 'the value **false**'],
+      ],
+      but: 'A tick can be rubbed out when the marks change. The stored answer stays as it was, until you ask again.',
+      terms: [
+        ['Condition', 'A question whose answer is only true or false.'],
+        ['Boolean', 'The type of such an answer. It has two values.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-question', caption: 'Ask a question, keep the answer. Try 39 and 40.' },
     { t: 'syntax', id: 'store', title: 'Keep an answer' },
+    {
+      t: 'recipe',
+      title: 'How to keep an answer',
+      steps: [
+        ['Say it as a yes-or-no question.', '“How good?” has many answers. “At least 40?” has two.'],
+        ['Write the question with a comparison.', 'The computer works it out to true or false.'],
+        ['Store it under a name that sounds like the answer.', '`passed` reads well later: if passed.'],
+        ['Ask again when the value behind it changes.', 'What you stored is the answer of that moment.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'store',
       title: 'Two questions about 72',
       ask: { q: 'What does it print?', options: ['`false`, then `true`', '`true`, then `false`', '`1`, then `0`', '`72`, then `72`'], answer: 1, miss: ['It is the other way round: 72 >= 40 is a yes.', '', 'That is how C prints them. Here they come out as words.', 'A comparison gives an answer, not the number.'], why: '72 is at least 40 but not above 90.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Two questions about the same 72 marks.',
+      lab: 'store',
+      rows: [
+        { do: '72 marks are stored.', now: { marks: '72' } },
+        { do: 'Is 72 at least 40? Yes. `passed` keeps that answer.', now: { marks: '72' } },
+        { do: 'Is 72 above 90? No. `topper` keeps that one.', now: { marks: '72' } },
+        { do: 'Print `passed`.', now: { marks: '72' }, out: { any: 'true', python: 'True', c: '1' } },
+        { do: 'Print `topper`.', now: { marks: '72' }, out: { any: 'false', python: 'False', c: '0' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings', 'Dark mode, sound, notifications: each switch on a phone is a yes or a no that is kept.'],
+        ['Checks that several places need', 'Signed in? Paid? Ask once, and use the name everywhere.'],
+      ],
+      avoid: [
+        'There are more than two answers: won, lost or drawn. Two yes-or-no values for that can contradict each other.',
+      ],
+    },
     { t: 'breakit', id: 'spelling', title: 'Did they pass?', say: 'It should print that the answer is yes.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Storing the answer too early.', 'The marks go up to 45, and `passed` still says no.', 'Ask after the last change.'],
+        ['Naming it so that no means yes: `not_failed`.', 'Every reader has to turn it round twice.', 'Name the good case: `passed`.'],
+      ],
+      points: [
+        'A question gives a value: true or false.',
+        'The value can be stored, printed and used later.',
+        'It keeps the answer, not the question.',
+        { any: 'The two values are `true` and `false`.', python: 'The two values are `True` and `False`, with capitals.', c: 'Printed with `%d`, true is 1 and false is 0.' },
+      ],
+    },
+    { t: 'arrange', id: 'bonus', title: 'Five bonus marks', goal: 'Add 5 to the marks. Then print `yes` for 40 or more, otherwise `no`.', stdin: '35\n' },
     {
       t: 'make',
       id: 'pass',
@@ -38,7 +103,6 @@ const booleans: Page = {
       ],
     },
     { t: 'bridge', id: 'store', rows: [{ id: 'name', name: 'Making the name' }, { id: 'prints', name: 'How true prints' }] },
-    { t: 'arrange', id: 'bonus', title: 'Five bonus marks', goal: 'Add 5 to the marks. Then print `yes` for 40 or more, otherwise `no`.', stdin: '35\n' },
     { t: 'check', ids: ['pc-bool-store', 'pc-bool-count', 'pc-bool-later'] },
     {
       t: 'deeper',
@@ -62,16 +126,69 @@ const comparison: Page = {
   title: 'Comparing values',
   summary: 'Six ways to compare, and the edges of a range.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Where exactly is the edge?',
+      scene: 'A youth ticket is for ages 13 to 19. Someone turned 13 today, someone else is 19 and a half. Who gets it?',
+      before: 'You could write “older than 13 and younger than 19”, as people say it.',
+      trouble: 'Then the 13-year-old and the 19-year-old pay the full price. The sentence sounds right, and both edges are wrong.',
+      idea: 'A comparison says **exactly** whether the edge belongs to it: `>` leaves it out, `>=` takes it in.',
+      like: [
+        ['ruler', 'Ages in a row', 'the **numbers** you compare'],
+        ['gauge', 'From 13, and up to 19', '**two** questions, one for each end'],
+        ['pin', 'Exactly 13 today', 'the **edge**: in or out?'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-range', caption: 'A range has two ends, so it takes two questions. Try 2, 3 and 8.' },
     { t: 'syntax', id: 'six', title: 'Six questions about two values' },
     { t: 'syntax', id: 'range', title: 'From 3 to 7' },
+    {
+      t: 'recipe',
+      title: 'How to write a range',
+      steps: [
+        ['Name the lowest value that still counts.', 'That gives the first question: `x >= 13`.'],
+        ['Name the highest value that still counts.', 'That gives the second question: `x <= 19`.'],
+        ['Join them with “and”.', 'A value has to pass both.'],
+        ['Try the edges and their neighbours: 12, 13, 19 and 20.', 'Mistakes sit at the edges, hardly ever in the middle.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'Is 8 from 3 to 7?',
+      algo: 'pl-cond-range',
+      input: { x: '8' },
+    },
     {
       t: 'lab',
       id: 'edges',
       title: 'Standing on the edge',
       ask: { q: 'x is 10. What do the three lines print?', options: ['`true`, then `true`, then `false`', '`false`, then `true`, then `true`', '`false`, then `true`, then `false`', '`false`, then `false`, then `true`'], answer: 2, miss: ['10 is not below 10. It stands right on the edge.', '`!=` asks whether they differ, and 10 is 10.', '', '`<=` includes the edge itself.'], why: '10 is not below 10, but it is "below or equal". And it is not different from 10.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Limits', 'A bag up to 15 kilos, an age from 18, a password of at least 8 characters.'],
+        ['Clean input', 'A month has to be from 1 to 12 before you work with it.'],
+      ],
+      avoid: [
+        'Results with decimals, tested with “equal”. They may be a tiny bit off, so ask whether they are close.',
+      ],
+    },
     { t: 'breakit', id: 'assign', title: 'Is x equal to 5?', say: 'x is 3, so the answer should be no.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `=>` for “at least”.', { any: 'An error.', js: 'JavaScript takes it for the start of a function.' }, 'The equals sign comes last, as you say it: greater or equal.'],
+        ['Taking “not above 10” for “below 10”.', '10 itself gets the wrong answer.', 'The opposite of `> 10` is `<= 10`.'],
+      ],
+      points: [
+        '`<` and `>` leave the edge out, `<=` and `>=` take it in.',
+        { any: '`==` asks, `=` stores.', js: '`===` asks, `=` stores.' },
+        'A range needs two questions.',
+        'Test the edges.',
+      ],
+    },
     { t: 'arrange', id: 'range', title: 'All teenagers?', goal: 'The input is the youngest and the oldest age in a group. Print `yes` when everyone is 13 to 19, both included.', stdin: '13 19\n' },
     {
       t: 'make',
@@ -115,15 +232,68 @@ const logic: Page = {
   title: 'And, or, not',
   summary: 'Small questions joined into bigger ones.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One answer from several questions',
+      scene: 'Is 2100 a leap year? It divides by 4, so yes. But it is a century, so no. Unless it divides by 400. Three questions, one answer.',
+      before: 'You could remember a list of leap years.',
+      trouble: 'The list ends somewhere, and 1900 is easily put in by mistake. The rule is short, if you can join its parts.',
+      idea: 'Join small yes-or-no questions with **and**, **or** and **not**. The result is again a single yes or no.',
+      like: [
+        ['key', 'Two locks on one door', '**and**: both must be open'],
+        ['door', 'Two doors into one hall', '**or**: one is enough'],
+        ['switch', '“Unless it is a century”', '**not**: the answer turned round'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-leap', caption: 'Every fourth year is a leap year, but a century only every 400 years. Try 2000 and 2024.' },
     { t: 'syntax', id: 'logic', title: 'Free at the weekend, unless there is an exam' },
+    {
+      t: 'recipe',
+      title: 'How to join questions',
+      steps: [
+        ['Write each small question on its own.', 'Small questions are easy to check.'],
+        ['Must all of them be true? Use “and”.', 'One no makes the whole answer no.'],
+        ['Is one enough? Use “or”.', 'One yes makes the whole answer yes. Two yeses are fine as well.'],
+        ['Put brackets around what belongs together.', '“not” goes first, then “and”, then “or”. Few readers know that by heart.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The same rule, another year',
+      goal: 'Is 2024 a leap year?',
+      algo: 'pl-cond-leap',
+      input: { y: '2024' },
+    },
     {
       t: 'lab',
       id: 'not',
       title: 'What does not hold on to?',
       ask: { q: 'It is neither raining nor cold. What does it print?', options: ['`false`, then `true`', '`true`, then `true`', '`false`, then `false`', '`true`, then `false`'], answer: 0, miss: ['', 'Without brackets, `!` flips rain only. Then && still needs cold.', '`!` flips the whole answer in the second line, from false to true.', 'The two lines are the wrong way round.'], why: '! grabs only what touches it. Without brackets it flips rain alone; with them, the whole answer.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Searching', '“Under 500 and in stock, or on order”: a shop’s filter joins questions like these.'],
+        ['Calendars', 'The leap-year rule stands in every calendar program.'],
+      ],
+      avoid: [
+        'Five or more questions in one line. Give the parts names of their own, and join the names.',
+      ],
+    },
     { t: 'breakit', id: 'either', title: 'Saturday or Sunday', say: 'Day 6 is Saturday and 7 is Sunday. Today is day 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Mixing “and” with “or” and leaving out the brackets.', 'A free day turns up in the middle of the exams.', '`(sat or sun) and not exam`: the brackets say what you mean.'],
+        ['Turning round only half of it.', '“not (a and b)” is not the same as “not a and not b”.', 'When you turn it round, “and” becomes “or”.'],
+      ],
+      points: [
+        'and: all of them. or: at least one. not: turned round.',
+        'not goes before and, and before or.',
+        'Every part is a full question.',
+        'Brackets show what belongs together.',
+      ],
+    },
     {
       t: 'make',
       id: 'leap',
@@ -169,15 +339,71 @@ const shortCircuit: Page = {
   title: 'Short-circuiting',
   summary: 'The right side sometimes never runs.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The question that must not be asked',
+      scene: 'Ten sweets for the children at the party: does each get at least two? First look whether any children came. With nobody there, sharing makes no sense.',
+      before: 'You could work out the share first and look at the number of children afterwards.',
+      trouble: { any: 'With 0 children the program divides by 0, and stops in the middle.', js: 'With 0 children JavaScript says Infinity, and “at least two” is suddenly true.', c: 'With 0 children the program divides by 0. In C and C++ anything may happen then, usually a crash.', cpp: 'With 0 children the program divides by 0. In C and C++ anything may happen then, usually a crash.' },
+      idea: 'Ask the **safe** question first. When its answer settles everything, the computer doesn’t ask the second one at all.',
+      like: [
+        ['shield', '“Did anybody come?”', 'the **guard**, on the left'],
+        ['calculator', 'Sharing the sweets', 'the right side: `10 / x`'],
+        ['skip', 'Nobody came: no sharing', 'the right side is **never run**'],
+      ],
+      terms: [
+        ['Guard', 'A question that makes the next one safe.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-short', caption: 'With x at 0, the right side goes dark. Try 5 to wake it up.' },
     { t: 'syntax', id: 'guard', title: 'A guard and what it guards' },
+    {
+      t: 'recipe',
+      title: 'How to write a guard',
+      steps: [
+        ['Ask what could go wrong on the right.', 'Dividing by 0, or reading something that isn’t there.'],
+        ['Write the question that rules it out.', '`x != 0` is true only when dividing is safe.'],
+        ['Put it on the left, joined with “and”.', 'The left side always runs first. A no there ends it.'],
+        ['Try the bad value.', 'A guard on the wrong side looks right until 0 comes.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The same condition with 5',
+      goal: 'Now the guard says yes.',
+      algo: 'pl-cond-short',
+      input: { x: '5' },
+    },
     {
       t: 'lab',
       id: 'guard',
       title: 'Is it safe?',
       ask: { q: 'What happens when it runs?', options: ['`true`, then `still running`', '`false`, then `still running`', 'it crashes: division by zero'], answer: 1, miss: ['x is 0, so the first question already says no.', '', 'It would, with the sides swapped. The guard goes first.'], why: 'x != 0 is false, so && already knows the answer. The division never runs.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Averages', 'A class without tests has no average. Look at the count, then divide.'],
+        ['Commands on Linux', '`make && ./game` starts the game only when building it worked.'],
+      ],
+      avoid: [
+        'The right side does work that must always happen, such as counting a visitor. Do that on a line of its own.',
+      ],
+    },
     { t: 'breakit', id: 'order', title: 'Is 10 / x at least 2?', stdin: '0\n' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting that both sides always run.', 'Something you do on the right happens only sometimes.', 'On the right, only ask. Don’t change anything there.'],
+        ['Guarding with “or” instead of “and”.', 'With 0, “or” goes on to the division.', 'Use “and”: go on only when it is safe.'],
+      ],
+      points: [
+        'The left side runs first, always.',
+        'and: a no on the left ends it.',
+        'or: a yes on the left ends it.',
+        'The guard stands on the left.',
+      ],
+    },
     {
       t: 'make',
       id: 'average',
@@ -219,15 +445,72 @@ const truthiness: Page = {
   title: 'What counts as true',
   summary: 'Numbers, text and lists as conditions.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When a value itself is the question',
+      scene: 'The name field of a form comes back empty. “Is there a name?” is a yes-or-no question, yet all you have is the text.',
+      before: 'You could put the value itself where a question belongs, and hope.',
+      trouble: { any: 'Python lets you. But the word “no” is a text with letters in it, so it counts as yes.', js: 'JavaScript lets you. But the word “no” counts as yes, and so does an empty list.', c: 'C lets you with a number. With a text it always says yes, even when nothing is in it.', cpp: 'C++ lets you with a number, not with a `std::string`. Each type has a rule of its own.', java: 'Your language refuses: a number or a text is no answer to a yes-or-no question.', go: 'Your language refuses: a number or a text is no answer to a yes-or-no question.', rust: 'Your language refuses: a number or a text is no answer to a yes-or-no question.' },
+      idea: { any: '**Empty or zero** counts as false, nearly all the rest as true. Know the rule, and write the full question when in doubt.', java: 'Write the **full question**: is the number different from 0, is the text empty?', go: 'Write the **full question**: is the number different from 0, is the text empty?', rust: 'Write the **full question**: is the number different from 0, is the text empty?', c: '**Zero** counts as false, every other number as true. For a text, write the full question.', cpp: '**Zero** counts as false, every other number as true. For a text, write the full question.' },
+      like: [
+        ['box', 'An empty box', { any: 'counts as **false**', java: 'ask: **is it empty?**', go: 'ask: **is it empty?**', rust: 'ask: **is it empty?**', c: 'ask: **is the text empty?**', cpp: 'ask: **is the text empty?**' }],
+        ['gift', 'A box with something in it', { any: 'counts as **true**', java: 'the answer is no: something is there', go: 'the answer is no: something is there', rust: 'the answer is no: something is there', c: 'the answer is no: something is there', cpp: 'the answer is no: something is there' }],
+        ['coins', 'No money at all', { any: '**0** counts as false', java: 'ask: `count != 0`', go: 'ask: `count != 0`', rust: 'ask: `count != 0`' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-truthy', caption: 'Guess each one before you press next.' },
     { t: 'syntax', id: 'empty', title: 'Did they type anything?' },
+    {
+      t: 'recipe',
+      title: 'How to ask a value for a yes or a no',
+      steps: [
+        ['Say what you want to know about it.', '“Is it empty?” and “is it the word yes?” are two questions.'],
+        ['Write that question in full.', '`count != 0` says what you mean, to people and to the computer.'],
+        ['Think of values below zero.', '−1 is not zero either. For “some left”, ask `> 0`.'],
+        ['Compare words with words.', 'A text that says `no` is still a text, and it isn’t empty.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'truthy',
       title: 'True or false?',
       ask: { q: 'What does it print?', options: ['`false`, then `false`', '`true`, then `true`', '`true`, then `false`', 'it does not compile'], answer: 2, miss: ['`-1` is not 0, and != 0 asks just that.', 'The name has no characters in it, so it is empty.', '', 'Both lines ask a question, and a question is what it wants.'], why: 'Each line asks a real question: -1 is not 0, and the name is empty.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: { any: 'Which of these counts as true?', java: 'Two values, two full questions.', go: 'Two values, two full questions.', rust: 'Two values, two full questions.', c: 'Two numbers, stored as a yes or a no.', cpp: 'Two numbers, stored as a yes or a no.' },
+      lab: 'truthy',
+      rows: [
+        { do: { python: 'The number 0 counts as false.', js: 'The number 0 counts as false.', java: 'The count is −1. Is it different from 0? Yes.', go: 'The count is −1. Is it different from 0? Yes.', rust: 'The count is −1. Is it different from 0? Yes.', c: '0 turns into false.', cpp: '0 turns into false.' }, out: { python: 'False', js: 'false', java: 'true', go: 'true', rust: 'true', c: '0', cpp: 'false' } },
+        { do: { python: 'The text “0” has one character in it, so it isn’t empty: true.', js: 'The text “0” has one character in it, so it isn’t empty: true.', java: 'The name is empty. Is there anything in it? No.', go: 'The name is empty. Is there anything in it? No.', rust: 'The name is empty. Is there anything in it? No.', c: '−1 is not 0, so it turns into true.', cpp: '−1 is not 0, so it turns into true.' }, out: { python: 'True', js: 'true', java: 'false', go: 'false', rust: 'false', c: '1', cpp: 'true' } },
+        { do: { python: 'The list has nothing in it: false.', js: 'The list is empty. In JavaScript every list counts as true.', java: 'So only a full question tells a yes from a no.', go: 'So only a full question tells a yes from a no.', rust: 'So only a full question tells a yes from a no.', c: 'So only 0 means no. Every other number means yes.', cpp: 'So only 0 means no. Every other number means yes.' }, out: { python: 'False', js: 'true' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Fields of a form', 'Is something typed in at all? Look before you use it.'],
+        ['Lists of results', 'Nothing found? Then show “no results” and not an empty page.'],
+      ],
+      avoid: [
+        '0 is a proper answer, such as 0 degrees or 0 marks. Ask whether there is a value, not whether it is zero.',
+      ],
+    },
     { t: 'breakit', id: 'truthy', title: 'Yes or no?' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking the word “no” for a no.', { any: 'The program goes on as if it said yes.', java: 'The compiler refuses, or you test only whether it is empty.', go: 'The compiler refuses, or you test only whether it is empty.', rust: 'The compiler refuses, or you test only whether it is empty.' }, 'Compare it with the text you expect.'],
+        ['Asking “not zero” where you mean “above zero”.', '−3 tickets left counts as “some left”.', 'Write `> 0`.'],
+      ],
+      points: [
+        { any: 'Empty and zero count as false.', js: '0 and empty text count as false. An empty list counts as true.', java: 'Only true and false are conditions here.', go: 'Only true and false are conditions here.', rust: 'Only true and false are conditions here.', c: '0 is false, every other number is true.', cpp: '0 is false, every other number is true.' },
+        'The word “no” is not a no.',
+        'Below zero is not zero.',
+        'The full question is always the clearest.',
+      ],
+    },
     {
       t: 'make',
       id: 'left',

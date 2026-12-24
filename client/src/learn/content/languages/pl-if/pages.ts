@@ -10,15 +10,72 @@ const ifElse: Page = {
   title: 'if and else',
   summary: 'Ask a question, run one block or the other.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When not every line should run',
+      scene: 'A bus ticket costs 20. Children under 5 ride free. The machine has to charge one passenger and wave the next one through.',
+      before: 'So far every line of a program runs, from top to bottom.',
+      trouble: 'Then the machine does both for everybody: it charges 20, and it says “free”.',
+      idea: 'Put a **question** in front of a group of lines. They run only when the answer is yes. Other lines wait for the no.',
+      like: [
+        ['question', '“Under 5?”', 'the **condition**'],
+        ['branch', 'Two ways, and you take one', 'the `if` block and the `else` block'],
+        ['route', 'After that, everyone gets on', 'the lines **after** the if'],
+      ],
+      terms: [
+        ['Block', 'Lines that belong together. They all run, or none of them does.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-gate', caption: 'One road runs, the other is skipped. Try 39.' },
     { t: 'syntax', id: 'if', title: 'An if and its else' },
+    {
+      t: 'recipe',
+      title: 'How to write an if',
+      steps: [
+        ['Write the question.', 'Its answer decides which block runs.'],
+        ['Under it, the lines for a yes.', { any: 'The brackets `{ }` show which lines belong to it.', python: 'Moving them to the right shows which lines belong to it.' }],
+        ['Is there something to do on a no? Add `else`.', 'You may leave it out. Then nothing happens on a no.'],
+        ['What everybody needs goes after both.', 'Written once, it can’t differ between the two ways.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'One mark less',
+      goal: 'The same question, asked about 39.',
+      algo: 'pl-if-gate',
+      input: { marks: '39' },
+    },
     {
       t: 'lab',
       id: 'branch',
       title: 'Which lines run?',
       ask: { q: 'marks is 35. What does it print?', options: ['`fail`, then `needs 5 more`', '`pass`, then `done`', '`fail`, then `needs 5 more`, then `done`', '`pass`, then `fail`, then `done`'], answer: 2, miss: ['`done` stands after the if statement, so it runs too.', '35 is below 40, so the answer is no.', '', 'Only one of the two blocks can run.'], why: '35 is not at least 40, so only the else block runs, both lines of it. "done" stands after the if and always runs.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Prices and discounts', 'From 500 up the delivery is free: one question, two sums.'],
+        ['Checking before doing', 'Is there enough money? Pay out. Otherwise say so.'],
+      ],
+      avoid: [
+        'Both blocks differ in one value only. Work out the value first, then use it once.',
+      ],
+    },
     { t: 'breakit', id: 'block', title: 'No second try', say: 'marks is 72. Nobody has to try again.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing the same line in both blocks.', 'Later you change one of them and forget the other.', 'Put it after the if.'],
+        ['Asking the opposite question in a second `if`.', 'When the value changes in between, both blocks run, or none.', 'Use `else`: exactly one runs.'],
+      ],
+      points: [
+        'A yes runs the first block, a no the else block.',
+        'Never both, never neither.',
+        '`else` can be left out.',
+        'Lines after the if always run.',
+      ],
+    },
+    { t: 'arrange', id: 'price', title: 'Small children travel free', goal: 'The price is 20, and 0 for anyone under 5. Print it.', stdin: '5\n' },
     {
       t: 'make',
       id: 'result',
@@ -38,7 +95,6 @@ const ifElse: Page = {
       ],
     },
     { t: 'bridge', id: 'if', rows: [{ id: 'question', name: 'The question' }, { id: 'block', name: 'The block' }, { id: 'what', name: 'A number as the question' }] },
-    { t: 'arrange', id: 'price', title: 'Small children travel free', goal: 'The price is 20, and 0 for anyone under 5. Print it.', stdin: '5\n' },
     { t: 'check', ids: ['pi-if-run', 'pi-if-both', 'pi-if-twice'] },
     {
       t: 'deeper',
@@ -62,15 +118,68 @@ const chains: Page = {
   title: 'Chains of conditions',
   summary: 'Ask from the top, stop at the first yes.',
   blocks: [
+    {
+      t: 'start',
+      title: 'More than two ways',
+      scene: 'A bus has four fares: under 5 free, under 18 half, under 60 full, and then half again. One passenger pays one fare.',
+      before: 'You could write four questions, one under the other, each with its own `if`.',
+      trouble: 'A child of 3 is under 5, under 18 and under 60 as well. The machine would ask for three fares.',
+      idea: 'Hang the questions together. Ask from the top, and stop at the **first yes**. The rest is skipped.',
+      like: [
+        ['steps', 'Going down step by step', 'the **chain** of questions'],
+        ['tick', 'The first one that fits', 'its block runs, and only that one'],
+        ['bin', 'Nothing fitted', 'the last `else`'],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-ladder', caption: 'The first yes wins. Try 95, 40 and 12.' },
     { t: 'syntax', id: 'chain', title: 'One more question' },
+    {
+      t: 'recipe',
+      title: 'How to order the questions',
+      steps: [
+        ['List all the cases, from one end to the other.', 'In order, a gap or a double shows at once.'],
+        ['Put the narrowest question first.', 'An easy question at the top catches everyone, and the ones below are never reached.'],
+        ['Use what you know already.', 'After a no to “under 5”, the next question need not say “5 or more”.'],
+        ['End with `else`.', 'It catches whatever you didn’t think of.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The same chain with 40',
+      goal: 'Go down until the first yes.',
+      algo: 'pl-if-ladder',
+      input: { marks: '40' },
+    },
     {
       t: 'lab',
       id: 'order',
       title: 'The easiest question first',
       ask: { q: 'marks is 82. What does it print?', options: ['`B`', '`D`', '`D`, then `C`, then `B`', '`F`'], answer: 1, miss: ['82 is above 75, but that question is never reached.', '', 'One yes ends the chain. The rest is skipped.', '`F` needs a no from every question.'], why: 'The first yes wins, and 82 is at least 40. The questions below are never asked: start with the hardest one.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Grades, fares, taxes', 'Each value falls into exactly one step of a scale.'],
+        ['Messages by the hour', 'Good morning, good afternoon, good evening.'],
+      ],
+      avoid: [
+        'You compare one value with single fixed values, such as 1, 2 and 3. The next page has a clearer form.',
+      ],
+    },
     { t: 'breakit', id: 'separate', title: 'One mark, one grade', say: 'marks is 82, so it should print B and nothing else.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Two steps that leave a hole: above 60, and below 60.', 'Exactly 60 gets no answer, or the wrong one.', 'Use one number as the edge, and put it in one of the two.'],
+        ['Leaving out the last `else`.', 'An odd value does nothing, without a word.', 'End with an else, even if it only says “not possible”.'],
+      ],
+      points: [
+        'Asked from the top, the first yes wins.',
+        'One block runs, at most.',
+        'The order of the questions matters.',
+        'The last else takes the rest.',
+      ],
+    },
     { t: 'arrange', id: 'grades', title: 'Grades in order', goal: 'Print `B` from 75 up, `D` from 40 up, and `F` below that.', stdin: '40\n' },
     {
       t: 'make',
@@ -114,15 +223,68 @@ const switchMatch: Page = {
   title: 'switch and match',
   summary: 'One value, many cases: run the one that fits.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One value, a list of cases',
+      scene: 'Someone types a day as a number, 1 to 7. For 6 and 7 the sign says weekend, for the others weekday. And if they type 9?',
+      before: 'You could write a chain: is it 1, is it 2, is it 3, and so on.',
+      trouble: 'The same name stands in every question, and one typing mistake among seven lines is hard to see.',
+      idea: 'Name the value **once**. Under it, list the cases, and what to do in each.',
+      like: [
+        ['inbox', 'Shelves with numbers on them', 'the **cases**'],
+        ['letters', 'A letter goes on the shelf with its number', 'the **value** you look at'],
+        ['archive', '“All others”', { any: '`default`', python: '`_`, the last case', rust: '`_`, the last case' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-jump', caption: 'Watch how it finds its case. Try 1, 2 and 5.' },
     { t: 'syntax', id: 'case', title: 'One case' },
+    {
+      t: 'recipe',
+      title: 'How to write one',
+      steps: [
+        ['Write the value you want to look at.', 'It is worked out once, at the top.'],
+        ['Write a case for each value that matters.', 'Values with the same work share one case.'],
+        [{ any: 'End each case.', java: 'Use the arrow `->`.', python: 'Move its lines to the right.', go: 'Write its lines under it.', rust: 'Write the work after `=>`.' }, { c: 'Without `break` the program runs on into the next case.', cpp: 'Without `break` the program runs on into the next case.', js: 'Without `break` the program runs on into the next case.', java: 'With it a case never runs on into the next one.', python: 'A case never runs on into the next one.', go: 'A case never runs on into the next one.', rust: 'A case never runs on into the next one.' }],
+        ['Add a case for all the rest.', { any: 'Someone will type a 9.', rust: 'Someone will type a 9, and the compiler won’t let you forget it.' }],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The same cases with 5',
+      goal: 'None of the first cases fits.',
+      algo: 'pl-if-jump',
+      input: { place: '5' },
+    },
     {
       t: 'lab',
       id: 'days',
       title: 'Two days, one block',
       ask: { q: 'day is 6. What does it print?', options: ['`weekend`', '`weekday`', '`weekend`, then `weekday`', 'nothing at all'], answer: 0, miss: ['', '6 is on the list, so the case for the rest is not used.', 'Only one block runs.', '6 is on the list, so its block runs.'], why: '6 and 7 share one block, and only that block runs.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Menus', 'The user types 1, 2 or 3, and each number starts something else.'],
+        ['Commands', 'In a game, `n` goes north and `s` goes south.'],
+      ],
+      avoid: [
+        'Ranges such as 60 to 74. A chain with `<` or `>=` says that more simply.',
+      ],
+    },
     { t: 'breakit', id: 'stop', title: 'One place, one line' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the case for the rest.', { any: 'For 9 nothing is printed, and nobody knows why.', rust: 'The compiler refuses, and names what is missing.' }, 'Say something for values you don’t expect.'],
+        ['Repeating the same lines for 6 and for 7.', 'Later only one of them is changed.', 'Give both values to one case.'],
+      ],
+      points: [
+        'One value, compared with fixed cases.',
+        'Several values can share a case.',
+        { any: '`break` ends a case.', java: 'The arrow ends a case by itself.', python: 'A case ends by itself.', go: 'A case ends by itself.', rust: 'A case ends by itself.' },
+        'The last case takes the rest.',
+      ],
+    },
     {
       t: 'make',
       id: 'days',
@@ -167,15 +329,68 @@ const ternary: Page = {
   title: 'Choosing a value',
   summary: 'Two values, one question, one line.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A choice in one line',
+      scene: '“1 items in your cart.” The number is right, and the shop still looks careless. One item, two items: one small word depends on the number.',
+      before: 'You could write a whole if, with a block for each word.',
+      trouble: 'Four or five lines for one letter. And the name `word` stands there twice.',
+      idea: { any: 'Ask the question **inside** the line. A yes gives one value, a no gives the other.', go: 'Go has no short form. Start with the usual value, and change it in an **if** when needed.' },
+      like: [
+        ['question', '“Exactly one?”', 'the **question**'],
+        ['split', '“item” or “items”', 'the **two values**'],
+        ['tag', 'The word on the label', { any: 'the **result**, one of the two', go: 'the variable `word`' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-choose', caption: 'Watch the line shrink to one value. Try a at 20.' },
     { t: 'syntax', id: 'choose', title: 'Item or items?' },
+    {
+      t: 'recipe',
+      title: 'How to choose between two values',
+      steps: [
+        ['Write the question.', 'It decides between two values, not between two pieces of work.'],
+        [{ any: 'Write the value for a yes, then the value for a no.', python: 'Write the value for a yes before the question, and the value for a no after `else`.', go: 'Store the usual value first.' }, { any: 'Both are needed: there must be a value in any case.', go: 'Then there is a value in any case.' }],
+        [{ any: 'Store or print the result.', go: 'Change it in an `if` for the other case.' }, { any: 'The whole thing is one value, so it stands wherever a value may stand.', go: 'One `if` without an `else` is enough.' }],
+        ['Read the line aloud.', 'If you have to breathe in between, write a normal if.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Now a is the bigger one',
+      goal: 'The same line with 20 and 12.',
+      algo: 'pl-if-choose',
+      input: { a: '20' },
+    },
     {
       t: 'lab',
       id: 'plural',
       title: 'None of them',
       ask: { q: 'count is 0. What does it print?', options: ['`0 item`', '`1 item`', '`0 items`', '`items`'], answer: 2, miss: ['`item` is for exactly 1. 0 is not 1.', 'Nothing changes count.', '', 'The number is printed as well.'], why: 'The question is "is it exactly 1?". 0 is not, so the second value is chosen.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['One word in a message', 'item or items, open or closed, am or pm.'],
+        ['The bigger or the smaller of two', 'One question, one value.'],
+      ],
+      avoid: [
+        'The two sides do something, such as printing or saving. That is work, and it belongs into a normal if.',
+      ],
+    },
     { t: 'breakit', id: 'half', title: 'A single item' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Putting one choice inside another.', { any: 'It runs, but nobody can read it without a pencil.', go: 'Two ifs change the same name, and the later one wins.' }, 'Write a chain with if and else.'],
+        ['Choosing between true and false.', '“If the age is 18 or more, then true, otherwise false” says it twice.', 'The question already is the value: `age >= 18`.'],
+      ],
+      points: [
+        { any: 'A question, a value for yes, a value for no.', go: 'The usual value first, then an if that changes it.' },
+        'The result is one value.',
+        'For values, not for work.',
+        'One choice in a line, not two.',
+      ],
+    },
     {
       t: 'make',
       id: 'bigger',
@@ -220,15 +435,68 @@ const clearBranches: Page = {
   title: 'Ifs inside ifs',
   summary: 'A question behind a question.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A question behind a question',
+      scene: 'At the cinema door: Do you have a ticket? If not, go to the desk. If you do: are you 18? Nobody asks your age before the ticket.',
+      before: 'You could ask both at once: ticket and 18?',
+      trouble: 'On a no you don’t know which one it was. A child with a ticket is told to buy one.',
+      idea: 'Put the second question **inside** the first. It is asked only where it matters, and every way out gets its own message.',
+      like: [
+        ['ticket', '“Your ticket, please”', 'the **outer** question'],
+        ['id', '“Are you 18?”', 'the **inner** question'],
+        ['door', 'Three ways it can end', 'three **messages**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-nested', caption: 'Three endings, one path. Try ticket 0, then age 18.' },
     { t: 'syntax', id: 'both', title: 'Two ifs in one' },
+    {
+      t: 'recipe',
+      title: 'How to keep nested questions clear',
+      steps: [
+        ['Write down every way it can end.', 'Each needs a line of its own: here there are three.'],
+        ['Ask first what must hold before anything else.', 'Without a ticket the age doesn’t matter.'],
+        ['Put the next question inside.', 'It can lean on the answer you already have.'],
+        ['Three deep? Turn it round, and deal with the no first.', 'The special cases are then done, and the rest stays flat.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'A ticket, and old enough',
+      goal: 'Now both answers are yes.',
+      algo: 'pl-if-nested',
+      input: { ticket: '1', age: '20' },
+    },
     {
       t: 'lab',
       id: 'nested',
       title: 'At the door',
       ask: { q: 'There is a ticket, and age is 12. What does it print?', options: ['`come in`', '`too young`', '`buy a ticket`', '`too young`, then `buy a ticket`'], answer: 1, miss: ['The ticket is fine, but 12 is below 18.', '', 'That belongs to the outer question, and its answer was yes.', 'The two elses belong to different questions. Only one is reached.'], why: 'There is a ticket, so the outer else is out. Inside, 12 is not at least 18.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Signing in', 'Is there such a user? Only then compare the password.'],
+        ['Taking out money', 'Is the PIN right? Only then look at the balance.'],
+      ],
+      avoid: [
+        'Every no gets the same answer. Join the questions with “and”: one if is enough.',
+      ],
+    },
     { t: 'breakit', id: 'dangling', title: 'Turned away', say: 'Someone with a ticket is told to buy one.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Putting an if inside an if with nothing else in it.', 'Two levels that say only one thing.', 'Join them with “and”.'],
+        ['Testing each way out except one.', 'The one you left out goes wrong at the first customer.', 'Try one input for each message.'],
+      ],
+      points: [
+        'The inner question is asked only after a yes outside.',
+        'Each else belongs to one if.',
+        'Same answer for every no? Join with “and”.',
+        'One test for each way out.',
+      ],
+    },
     {
       t: 'make',
       id: 'door',
