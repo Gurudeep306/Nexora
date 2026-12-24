@@ -13,6 +13,22 @@ export const solvingRoutine: Page = {
       md: `An interviewer reads you a problem and waits. Many people freeze, or start typing at once. Strong candidates do the same six things every time, in the same order. Here they are, on one problem: **find two numbers that add up to a target.**`,
     },
     {
+      t: 'why',
+      problem: 'You have 45 minutes, a problem you have never seen, and someone watching. You must get from a story to working code.',
+      first: 'Start typing as soon as an idea appears.',
+      hurts: 'The idea may answer the wrong question. After 20 minutes you find that values can repeat, or that the plan is too slow, and you start again with half the time gone.',
+      idea: 'Use a fixed order in which **mistakes show up while they are cheap**. A wrong understanding costs one minute if you find it in a question, and twenty if you find it in code.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Brute force', md: 'The obvious answer that tries everything. It is slow, but surely right.' },
+        { term: 'Constraints', md: 'The limits of the input: how many values, and how large they are.' },
+        { term: 'Edge case', md: 'An unusual but allowed input: empty, one value, all the same.' },
+        { term: 'One pass', md: 'Walking over the data once.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'The routine',
       items: [
@@ -43,6 +59,17 @@ export const solvingRoutine: Page = {
       t: 'viz',
       algo: 'int-stock-one-pass',
       caption: 'Best day to buy and sell: the brute force tries every pair of days; keeping the cheapest day so far makes it one pass.',
+    },
+    {
+      t: 'steps',
+      title: 'The routine on real values: 9 4 12 6 1 15 8, target 14',
+      items: [
+        { title: 'Understand', md: '"I return the places of two different entries that add up to 14. Is there always an answer?"' },
+        { title: 'Example', md: '6 + 8 = 14. A tricky one: with target 8, may I use the 4 twice? No, it is there once.' },
+        { title: 'Brute force', md: 'Try all pairs. Here it takes 18 checks, and for n values about n²/2.' },
+        { title: 'Improve', md: 'At 8, the inner loop asks "was there a 6 before me?". A map answers that in one look.' },
+        { title: 'Code and test', md: 'Seven looks in place of 18 checks. Then run the example through the code by hand.' },
+      ],
     },
     {
       t: 'code',
@@ -103,6 +130,14 @@ int two_sum(const long long *a, int n, long long target, int *oi, int *oj) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'On the job', md: 'A bug report is handled in the same order: what is wrong, one small case that shows it, then the fix.' },
+        { place: 'Exams', md: 'Reading the question twice and trying a small case saves more marks than fast writing.' },
+        { place: 'Contests', md: 'Strong contestants read the limits before they think of a method.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'interview',
       title: 'Questions worth asking first',
@@ -137,6 +172,22 @@ export const patternRecognition: Page = {
       md: `Most interview problems are one of about a dozen ideas, wearing a story. The story is about trains, marks or temperatures; the clues are what is sorted, what must be contiguous, and what is connected.`,
     },
     {
+      t: 'why',
+      problem: 'There are thousands of practice problems, and the one you get will probably be new to you.',
+      first: 'Solve as many as you can, and hope to meet one that you know.',
+      hurts: 'A new story hides an old idea. Someone who remembers "the banana problem" does not see it again when it is about ships and days.',
+      idea: 'Sort problems by **what they allow you to do**, not by their story. A few yes/no questions about the input lead to about a dozen ideas.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Pattern', md: 'A way of solving that fits a whole family of problems.' },
+        { term: 'Clue', md: 'A word or a limit in the problem that points to a pattern.' },
+        { term: 'Contiguous', md: 'Next to each other, without gaps: a stretch of the array.' },
+        { term: 'Monotone', md: 'It changes only one way. Once "yes", it stays "yes".' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'int-pattern-tree',
       caption: 'Each problem walks down the tree. Change the list of problems to try others.',
@@ -166,6 +217,17 @@ export const patternRecognition: Page = {
       t: 'viz',
       algo: 'int-binary-answer',
       caption: 'A disguised sorted input: "the slowest speed that still finishes". If a speed works, every faster one works, so binary search the speed.',
+    },
+    {
+      t: 'steps',
+      title: 'By hand: piles of 3, 6, 7, 11 bananas, 8 hours, slowest speed?',
+      items: [
+        { title: 'Find the clue', md: '"The slowest speed that still works." If speed 5 works, 6 works too. That is monotone.' },
+        { title: 'Name the pattern', md: 'A yes/no answer that flips once: binary search, here on the speed from 1 to 11.' },
+        { title: 'Try 6', md: 'The piles take 1 + 1 + 2 + 2 = 6 hours. It works, so look at 6 and below.' },
+        { title: 'Try 3', md: '1 + 2 + 3 + 4 = 10 hours. Too slow, so look above 3.' },
+        { title: 'Try 5, then 4', md: 'Both take 8 hours and work. The answer is 4, after four tries.' },
+      ],
     },
     {
       t: 'code',
@@ -216,6 +278,14 @@ long long first_true(long long lo, long long hi, int (*ok)(long long)) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Doctors', md: 'They do not remember each patient. They ask questions that narrow the causes, one after another.' },
+        { place: 'Everyday programming', md: '"Have I seen this before?" is a map, whether it is about orders, users or web pages.' },
+        { place: 'When the clue misleads', md: 'A pattern is a first guess. Check what it needs before you trust it.' },
+      ],
+    },
     { t: 'check', ids: ['int-q-clue-match', 'int-q-pattern-negatives', 'int-q-pattern-k-closest', 'int-q-monotone-answer'] },
     {
       t: 'deeper',
@@ -245,6 +315,22 @@ export const talking: Page = {
       md: `Interviewers grade what they hear as well as what compiles. Ten silent minutes look exactly like being stuck. Below, each frame is a sentence you could say aloud while solving.`,
     },
     {
+      t: 'why',
+      problem: 'The interviewer cannot see into your head. They must decide whether you think clearly, from what you say and write.',
+      first: 'Think quietly, and explain at the end.',
+      hurts: 'If the end does not come in time, there is nothing to judge. And if you took a wrong turn in minute 5, nobody could tell you before minute 30.',
+      idea: 'Say each **decision and its reason** when you make it. Then the interviewer can follow you, and a small hint at the right moment can save the round.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Narrate', md: 'To say aloud what you do and why, while you do it.' },
+        { term: 'Invariant', md: 'A sentence that stays true the whole time, such as "no letter repeats inside my window".' },
+        { term: 'Hint', md: 'A small push from the interviewer. It is an offer of help, not a mark against you.' },
+        { term: 'Trade-off', md: 'Something you win and something you pay for it, such as time against memory.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'int-narrated-window',
       caption: 'Longest stretch without a repeated letter. Read each note as something said out loud.',
@@ -265,6 +351,17 @@ export const talking: Page = {
 - "I'll keep this true: …"
 - "Let me trace my example through the code."
 - "Edge cases: empty, one element, all the same."`,
+    },
+    {
+      t: 'steps',
+      title: 'What you would say, on "abcbdeafbc"',
+      items: [
+        { title: 'At the start', md: '"I keep a window without repeats. The right end walks on, and the left end only moves forward."' },
+        { title: 'After a, b, c', md: '"The window is abc, so the best is 3."' },
+        { title: 'At the second b', md: '"b was last at place 1, inside my window. So the left end jumps to place 2."' },
+        { title: 'A few letters on', md: '"The window is now cbdeaf. That is 6, the best so far."' },
+        { title: 'At the end', md: '"The answer is 6. Each letter enters and leaves once, so the time is O(n)."' },
+      ],
     },
     {
       t: 'code',
@@ -324,6 +421,14 @@ export const talking: Page = {
     return best;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Pair programming', md: 'Two people at one screen work this way: one types and says what, the other listens and checks.' },
+        { place: 'Code reviews', md: '"Why did you do it like this?" is the most common question. The habit gives you the answer.' },
+        { place: 'Pilots', md: 'They call out important settings aloud, so that the other pilot can catch a mistake.' },
+      ],
     },
     {
       t: 'callout',

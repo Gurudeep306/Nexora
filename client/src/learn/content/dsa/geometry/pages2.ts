@@ -11,6 +11,22 @@ export const polygons: Page = {
       md: 'A farmer’s plot is fenced by straight posts, and the land record lists the corners. What is its area? And is the well at (3, 3) inside the plot? Both answers come from cross products of the corners.',
     },
     {
+      t: 'why',
+      problem: 'The plot has five corners and slanted sides. The land office needs its area from the corner list, and the farmer asks whether the well is on their land.',
+      first: 'Cut the plot into triangles and rectangles by hand, and add up the pieces.',
+      hurts: 'Every plot needs a new cutting plan, and dents make it harder. An office with thousands of plots needs one rule for all.',
+      idea: 'Walk round the fence. **Each side gives one signed triangle with the origin**, and whatever lies outside cancels out. For the well, look in one direction and count the fences you see.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Polygon', md: 'A closed shape with straight sides, given by its corners in order.' },
+        { term: 'Simple polygon', md: 'Its sides do not cross each other. Dents are allowed.' },
+        { term: 'Signed area', md: 'Positive when the corners go counter-clockwise, negative when they go clockwise.' },
+        { term: 'Ray', md: 'A line that starts at a point and goes one way for ever.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'geo-shoelace',
       caption: 'One term per edge: x_i·y_(i+1) − x_(i+1)·y_i. Half the total is the signed area.',
@@ -34,6 +50,17 @@ export const polygons: Page = {
       t: 'idea',
       md: '**Area = |Σ cross(P_i, P_(i+1))| / 2**, and **odd crossings mean inside**. Both run in O(n) and stay in whole numbers.',
       points: ['Sign of the sum: + counter-clockwise, − clockwise', 'Count an edge when exactly one end is above Q', 'Check “on an edge” first if the boundary matters'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: corners (1, 0), (6, 1), (5, 5), (2, 4), (0, 2)',
+      items: [
+        { title: 'First side', md: '1·1 − 6·0 = 1. The sum is 1.' },
+        { title: 'Second and third', md: '6·5 − 5·1 = 25 and 5·4 − 2·5 = 10. The sum is 36.' },
+        { title: 'Fourth and fifth', md: '2·2 − 0·4 = 4, and back to the start 0·0 − 1·2 = −2. The sum is 38.' },
+        { title: 'Halve it', md: '38 / 2 = 19 square units. The sum is positive, so the corners go counter-clockwise.' },
+        { title: 'Is (3, 3) inside?', md: 'Look to the right. Only the side from (6, 1) to (5, 5) is in the way. One crossing is odd, so yes.' },
+      ],
     },
     {
       t: 'code',
@@ -156,6 +183,14 @@ int locate(const Pt *p, int n, Pt q) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Land records', md: 'Surveyors measure the corners and get the area by this very sum.' },
+        { place: 'Delivery zones', md: '"Do we deliver to this address?" is a point-in-polygon test on the zone drawn on the map.' },
+        { place: 'Clicking on a map', md: 'The program must find the state or district under your finger.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Rays through corners',
@@ -198,6 +233,22 @@ export const hull: Page = {
       md: 'Phone towers stand at known spots. What is the smallest convex fence that encloses all of them? Which two towers are farthest apart? Both questions start with the convex hull: the points a rubber band would touch.',
     },
     {
+      t: 'why',
+      problem: 'Eight towers stand in a field. We want the shortest fence that goes round all of them.',
+      first: 'Take every pair of towers. The straight line between them is part of the fence if all the other towers are on one side.',
+      hurts: 'There are about n²/2 pairs, and each looks at n towers. For 1,000 towers that is about 500 million checks.',
+      idea: 'Go through the towers from left to right, and **always turn the same way**. If the newest tower makes the fence bend inwards, the one before it was not on the fence. Drop it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Convex hull', md: 'The smallest shape without dents that holds all the points.' },
+        { term: 'Lower and upper hull', md: 'The part of the fence below, and the part above, from the leftmost to the rightmost point.' },
+        { term: 'Chain', md: 'The points kept so far, as a stack: the newest is on top.' },
+        { term: 'Pop', md: 'Take the newest point off the stack.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'geo-monotone',
       caption: 'Sorted left to right, the chain keeps only left turns. A right turn pops the last point.',
@@ -221,6 +272,17 @@ export const hull: Page = {
       t: 'idea',
       md: '**A hull only turns one way**: keep a stack and pop while the newest three points do not turn left. Sorting dominates: O(n log n).',
       points: ['Pop on cross ≤ 0 to drop collinear points', 'Lower hull left to right, upper hull right to left', 'Jarvis: O(n·h), good when h is tiny'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the lower fence of the eight points',
+      items: [
+        { title: 'Sort from left to right', md: 'A(0, 1), G(1, 4), B(2, 0), H(3, 2), C(3, 3), F(4, 5), D(5, 1), E(6, 4).' },
+        { title: 'A, G, then B', md: 'The path A → G → B turns right. So G is not on the lower fence, and we pop it.' },
+        { title: 'H, C and F come', md: 'Popping whenever the path turns right, we now hold A, B, H, F.' },
+        { title: 'D comes', md: 'H → F → D turns right, so F goes. B → H → D turns right, so H goes too. We hold A, B, D.' },
+        { title: 'E comes', md: 'The path turns left. The lower fence is A, B, D, E. Walk back in the same way for the upper one.' },
+      ],
     },
     {
       t: 'code',
@@ -339,6 +401,14 @@ int convex_hull(Pt *p, int n, Pt *h) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Collision tests', md: 'Games wrap an odd shape in its hull, because shapes without dents are quick to test against each other.' },
+        { place: 'Animal ranges', md: 'Biologists draw the hull around all sightings to estimate where a group lives.' },
+        { place: 'When it misleads', md: 'One far-away wrong point stretches the whole hull. Check for such points first.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Keep or drop collinear points?',
@@ -381,6 +451,22 @@ export const pairs: Page = {
       md: 'Air traffic control tracks 10⁵ planes. Which two are dangerously close? Comparing every pair is 5·10⁹ checks. Which two are farthest apart, to size the radar? Both can be found in O(n log n).',
     },
     {
+      t: 'why',
+      problem: 'The radar shows 10⁵ planes. Controllers must know the two that are closest, again and again.',
+      first: 'Measure the distance of every pair.',
+      hurts: 'That is about 5·10⁹ distances for one picture of the sky. At 10⁸ a second it takes 50 seconds, and by then the planes have moved.',
+      idea: 'Split the sky down the middle and solve each half. Then only **pairs across the middle** are left, and they must be very near the line. Hardly any plane has to be looked at again.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Divide and conquer', md: 'Split the problem, solve the parts, and join the answers.' },
+        { term: 'Strip', md: 'The band on both sides of the middle line, as wide as the best distance so far.' },
+        { term: 'Squared distance', md: 'dx² + dy². It gives the same order as the distance, without a square root.' },
+        { term: 'Calipers', md: 'Two parallel jaws, like the tool that measures a pipe, turned once around the hull.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'geo-closest',
       caption: 'Solve each half, then check only the strip near the split line, in order of y.',
@@ -404,6 +490,17 @@ export const pairs: Page = {
       t: 'idea',
       md: '**Closest: the strip holds few candidates. Farthest: two hull corners, found by a pointer that never goes back.**',
       points: ['Closest pair: T(n) = 2T(n/2) + O(n) with a merge by y', 'Each strip point checks at most 7 neighbours', 'Rotating calipers: O(h) after the hull'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: eight planes',
+      items: [
+        { title: 'Split at x = 4', md: 'On the left (0, 2), (1, 7), (2, 4), (3, 0). On the right (4, 5), (5, 3), (6, 7), (7, 1).' },
+        { title: 'Best on the left', md: '(0, 2) and (2, 4): 4 + 4 = 8, squared.' },
+        { title: 'Best on the right', md: '(4, 5) and (5, 3): 1 + 4 = 5. This is the best so far, about 2.24 apart.' },
+        { title: 'Now across the middle', md: 'Only planes nearer than 2.24 to the line x = 4 matter. That leaves out (0, 2), (1, 7) and (7, 1).' },
+        { title: 'Check that strip', md: 'Going up by height, no pair in it is closer. The answer is √5.' },
+      ],
     },
     {
       t: 'code',
@@ -657,6 +754,14 @@ long long farthest_pair(const Pt *h, int k) {
     return res;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Avoiding collisions', md: 'Ships, planes and drones need warnings about the nearest pair.' },
+        { place: 'Finding doubles', md: 'Two shops at almost the same place on a map are often one shop, entered twice.' },
+        { place: 'Farthest pair', md: 'It gives the width of a set of points: how large a cover or a plate must be.' },
+      ],
     },
     {
       t: 'callout',

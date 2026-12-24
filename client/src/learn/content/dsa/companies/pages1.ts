@@ -13,6 +13,22 @@ export const serviceTests: Page = {
       md: `Large service companies hire freshers in big batches through one online test. Its coding questions are short and repeat the same few families: **print a pattern, take a number apart, count things in an array or a string.** Learn the families and most questions become familiar.`,
     },
     {
+      t: 'why',
+      problem: 'Thousands of students sit the same test. You have about an hour for a few short problems, and a computer marks them.',
+      first: 'Learn the answers to old questions by heart.',
+      hurts: 'The next test asks for a different shape or a different rule, and a remembered program no longer fits. One changed line, and the output is wrong.',
+      idea: 'The questions belong to a **few small families**. Learn how to work out a pattern from its rows, and how to take a number apart. Then a new shape is only a new formula.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Test case', md: 'One input with its right output. Your program is run on many of them.' },
+        { term: 'Pattern question', md: '"Print this shape made of stars or numbers."' },
+        { term: 'mod (%)', md: 'What is left after dividing: 1234 % 10 is 4.' },
+        { term: 'Armstrong number', md: 'The sum of its digits, each raised to the number of digits, gives the number itself. 153 is one.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'What the test usually looks like',
       items: [
@@ -42,6 +58,17 @@ export const serviceTests: Page = {
       algo: 'co-digits',
       caption: 'Take the last digit, push it onto rev, drop it from m. When m reaches 0, rev holds the digits reversed.',
       ask: [{ at: 'take', nth: 2, q: 'co-q-digit-second' }],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: is 153 an Armstrong number?',
+      items: [
+        { title: 'Count the digits', md: 'Three, so each digit is raised to the power 3.' },
+        { title: 'Take the last digit', md: '153 % 10 = 3, and 3³ = 27. Then 153 / 10 leaves 15.' },
+        { title: 'Take the next', md: '15 % 10 = 5, and 5³ = 125. The sum is 152, and 1 is left.' },
+        { title: 'Take the last one', md: '1³ = 1. The sum is 153, and nothing is left.' },
+        { title: 'Compare with the original', md: '153 = 153, so yes. Keep a copy of n, because the loop has used it up.' },
+      ],
     },
     {
       t: 'code',
@@ -93,6 +120,14 @@ export const serviceTests: Page = {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Check digits', md: 'The last digit of a card number is worked out from the others by taking them apart, to catch typing mistakes.' },
+        { place: 'Printed reports', md: 'Lining up a table is the pattern question again: how many spaces, then how many characters.' },
+        { place: 'Number systems', md: 'The same loop with 2 in place of 10 gives the binary digits.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'tip',
       title: 'Partial marks are real marks',
@@ -125,6 +160,22 @@ export const serviceArraysStrings: Page = {
       md: `The second family of test questions works on an array or a string: count, find, reverse, rotate, remove duplicates. Nearly all of them fall to one tool: **a counting table filled in one pass**, then read in a second.`,
     },
     {
+      t: 'why',
+      problem: 'Given a text of 10⁵ letters, find the first letter that appears only once.',
+      first: 'For each letter, look through the whole text for another one like it.',
+      hurts: 'That is up to 10⁵ × 10⁵ = 10¹⁰ looks. The small tests pass, and the large ones run out of time.',
+      idea: 'The text is read again and again for the same thing. Read it once and **keep a tally**, as when counting votes. After that, every question about a letter is one look.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Frequency table', md: 'For each value, how often it appears.' },
+        { term: 'Pass', md: 'One walk over the data from start to end.' },
+        { term: 'In place', md: 'Changing the array itself, without a second one.' },
+        { term: 'Anagram', md: 'The same letters in another order: *listen* and *silent*.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'co-first-unique',
       caption: 'Pass 1 fills the counts. Pass 2 walks the string in order and stops at the first count of 1.',
@@ -138,6 +189,17 @@ export const serviceArraysStrings: Page = {
     {
       t: 'md',
       md: `**Second largest** needs no sorting: keep \`first\` and \`second\` while walking once. A larger value pushes \`first\` down into \`second\`; a value strictly between them replaces \`second\`; equal values are skipped so the answer is distinct.`,
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the second largest of 4, 9, 9, 2, 7',
+      items: [
+        { title: 'Start', md: 'Nothing is known yet: first and second are both empty.' },
+        { title: '4, then 9', md: '4 becomes first. 9 is larger, so 4 moves down to second, and 9 is first.' },
+        { title: '9 again', md: 'It is equal to first. Skip it, or second would wrongly become 9.' },
+        { title: '2', md: 'It is smaller than second. Nothing changes.' },
+        { title: '7', md: 'It lies between 4 and 9, so second becomes 7. The answer is 7, after one pass.' },
+      ],
     },
     {
       t: 'code',
@@ -192,6 +254,14 @@ export const serviceArraysStrings: Page = {
       t: 'md',
       md: `**Rotate by k** in place with three reversals: reverse the whole array, then the first k, then the rest. Take \`k % n\` first, so a rotation by n + 2 is a rotation by 2.`,
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Counting votes', md: 'One tally per candidate, one pass over the ballots.' },
+        { place: 'Finding doubles in a list', md: 'A shop that checks its customer list for repeated numbers uses the same table.' },
+        { place: 'Word counts', md: 'The most used words of a text come from a map from word to count.' },
+      ],
+    },
     { t: 'check', ids: ['co-q-count-table', 'co-q-second-equal', 'co-q-rotate-mod', 'co-q-anagram-count'] },
     {
       t: 'deeper',
@@ -217,6 +287,22 @@ export const productOa: Page = {
       md: `Product companies often start with an online assessment: two to four problems, about 60 to 120 minutes, hidden tests with large inputs. A correct but slow solution passes the small tests and times out on the rest, so **reading the constraints first** matters more here than anywhere.`,
     },
     {
+      t: 'why',
+      problem: 'You get three problems and 90 minutes, and nobody to ask. The hidden tests go up to 10⁵ values.',
+      first: 'Write the first correct idea for each problem, and submit it.',
+      hurts: 'Trying every stretch of 10⁵ values means 5·10⁹ of them. Such a program passes the small tests, and then times out on all the others.',
+      idea: 'Read the **limits first**. They tell you which speed is needed. Then look for the thing you compute again and again, and remember it in a map.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Online assessment (OA)', md: 'A timed coding test in the browser, before any interview.' },
+        { term: 'Time limit exceeded', md: 'The program was stopped because it took too long, even if its answer was right.' },
+        { term: 'Prefix sum', md: 'The total from the start up to here.' },
+        { term: 'Remainder', md: 'What is left after dividing by k. Two totals with the same remainder differ by a multiple of k.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'co-mod-prefix',
       caption: 'A classic assessment problem: count the stretches whose sum is divisible by k. Equal remainders of prefix sums mark each one.',
@@ -230,6 +316,17 @@ export const productOa: Page = {
     {
       t: 'md',
       md: `**Read the limits, then pick.** With n up to 10⁵ or more, only O(n) or O(n log n) fit in a second or two. Values up to 10⁹ summed over 10⁵ items pass $2^{31}$: use 64-bit. Many lines of input need fast reading.`,
+    },
+    {
+      t: 'steps',
+      title: 'By hand: 4 5 0 −2 −3 1, stretches whose sum is divisible by 5',
+      items: [
+        { title: 'Running totals', md: '0 at the start, then 4, 9, 9, 7, 4, 5.' },
+        { title: 'Remainders by 5', md: '0, then 4, 4, 4, 2, 4, 0.' },
+        { title: 'What a match means', md: 'Totals 4 and 9 both leave 4, so the stretch between them has the sum 5.' },
+        { title: 'Count the pairs', md: 'The remainder 4 appears four times, which gives 6 pairs. The remainder 0 appears twice, which gives 1.' },
+        { title: 'Answer', md: '7 stretches, after one walk. Trying all of them would check 21.' },
+      ],
     },
     {
       t: 'code',
@@ -276,6 +373,14 @@ for (let i = 0; i < n; i++) a.push(Number(data[p++]));   // BigInt above 2^53
     return 0;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Bank statements', md: '"Between which two days did the balance change by exactly this amount?" compares running totals.' },
+        { place: 'Large files', md: 'In a program that reads millions of lines, slow reading can cost more than the method itself.' },
+        { place: 'Real services', md: 'Requests have time limits too. An answer that comes too late is no answer.' },
+      ],
     },
     {
       t: 'callout',

@@ -11,6 +11,22 @@ export const vectors: Page = {
       md: 'A delivery robot at O faces towards D. Which parcels are in front of it, and in what order will its scanner sweep past them? Angles and square roots bring rounding errors. Whole-number products answer both questions exactly.',
     },
     {
+      t: 'why',
+      problem: 'The robot sees only what is ahead of it. For six parcels at known spots it must decide: ahead or behind? And which one does the turning scanner meet first?',
+      first: 'Work out the angle of each parcel with a calculator function, and compare the angles.',
+      hurts: 'Angle functions give rounded decimals. Two parcels in exactly the same direction can come out a tiny bit different, and the order is then a matter of luck.',
+      idea: 'We never needed the angle, only **which side** something is on. Two multiplications and an addition give a number whose sign says it, exactly.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Point', md: 'A place, written as two numbers (x, y).' },
+        { term: 'Vector', md: 'A step from one point to another: how far right, and how far up.' },
+        { term: 'Dot product', md: 'Multiply the x parts, multiply the y parts, and add. It says how much two steps agree.' },
+        { term: 'Cross product', md: 'x of the first times y of the second, minus the other way round. It says to which side the second step turns.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'geo-dot',
       caption: 'u = D − O is the facing direction. The sign of u·(P − O) puts P ahead, beside or behind.',
@@ -37,6 +53,17 @@ Squared length a·a avoids the square root. To sort by angle, split the plane in
       t: 'idea',
       md: '**Signs, not angles**: the dot product’s sign tells ahead from behind, the cross product’s sign tells counter-clockwise from clockwise, and both are exact with whole numbers.',
       points: ['dot > 0: angle under 90°; = 0: at a right angle', 'cross > 0: b is counter-clockwise from a', 'Compare squared lengths, never square roots'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: is the parcel at (5, 0) ahead?',
+      items: [
+        { title: 'The direction the robot faces', md: 'From O (3, 3) to D (6, 4): 3 right and 1 up, so u = (3, 1).' },
+        { title: 'The step to the parcel', md: 'From O to (5, 0): 2 right and 3 down, so v = (2, −3).' },
+        { title: 'Multiply and add', md: '3·2 + 1·(−3) = 3. It is positive, so the parcel is ahead.' },
+        { title: 'Try the parcel at (1, 6)', md: 'v = (−2, 3), and 3·(−2) + 1·3 = −3. It is negative, so that one is behind.' },
+        { title: 'Which does the scanner meet first?', md: 'From the centre (0, 0), take (3, 1) and (1, 2). The cross product 3·2 − 1·1 = 5 is positive, so (1, 2) comes after (3, 1), turning counter-clockwise.' },
+      ],
     },
     {
       t: 'code',
@@ -133,6 +160,14 @@ void angle_sort(Pt *v, int n) { qsort(v, n, sizeof(Pt), by_angle); }`,
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Games', md: 'A guard "sees" you if the dot product of its view and the step to you is large enough.' },
+        { place: 'Lighting in 3D pictures', md: 'How bright a surface is follows from the dot product of its direction and the direction of the light.' },
+        { place: 'Search by meaning', md: 'Texts are turned into long vectors, and the dot product says how alike two of them are.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Cross products need 64 bits',
@@ -177,6 +212,22 @@ export const orientation: Page = {
       md: 'A car follows GPS points. At each point, did the road bend left or right? A fence is built through corner posts: is the field convex, or is there a dent? One sign answers both.',
     },
     {
+      t: 'why',
+      problem: 'A GPS log holds a car\'s positions, one after another. We want to say "turn left" or "turn right" at each of them.',
+      first: 'Compare the slopes of the road before and after the point.',
+      hurts: 'Slope is rise divided by run. A road going straight north has a run of 0, and dividing by 0 fails. A road going back west has the same slope as one going east.',
+      idea: 'Forget slopes. Take the two steps as vectors and ask for the **sign of their cross product**. There is no division, so no direction is special.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Orientation', md: 'Whether A → B → C turns left, turns right or goes straight on.' },
+        { term: 'Counter-clockwise', md: 'Against the hands of a clock. Turning left all the time takes you round this way.' },
+        { term: 'Collinear', md: 'All on one straight line.' },
+        { term: 'Convex', md: 'A shape without dents. Going round it, you always turn the same way.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'geo-orient',
       caption: 'At each corner: positive cross is a left turn, negative a right turn, zero straight on.',
@@ -204,6 +255,17 @@ cross(B − A, C − B) gives the same number, since the extra term cross(B − 
       t: 'idea',
       md: '**orient(A, B, C) = (B − A) × (C − A)**: its sign tells left, right or straight, with exact whole-number arithmetic.',
       points: ['Left of the line A → B: positive', 'Convex polygon: all turns the same sign', '|orient| = twice the triangle’s area'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the road (0, 0) → (3, 1) → (4, 4) → (6, 5)',
+      items: [
+        { title: 'The first two steps', md: 'From A to B is (3, 1). From B to C is (1, 3).' },
+        { title: 'Cross them', md: '3·3 − 1·1 = 8. It is positive, so the road bends left at B.' },
+        { title: 'The next two steps', md: 'From B to C is (1, 3). From C to D is (2, 1).' },
+        { title: 'Cross them', md: '1·1 − 3·2 = −5. It is negative, so the road bends right at C.' },
+        { title: 'Is it convex?', md: 'One left turn and one right turn. A closed shape with both of them has a dent.' },
+      ],
     },
     {
       t: 'code',
@@ -293,6 +355,14 @@ int is_convex(const Pt *p, int n) {            /* corners in order */
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: '3D graphics', md: 'The sign of a triangle\'s turn on the screen says whether we see its front or its back. Backs need not be drawn.' },
+        { place: 'Maps', md: 'Whether a house is to the left or to the right of a street is one orientation test.' },
+        { place: 'Robots and drones', md: '"Is the target left or right of my path?" decides which way to steer.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Left depends on the direction',
@@ -327,6 +397,22 @@ export const segments: Page = {
       md: 'A city plans a new road as a straight segment. Does it cross an existing road, so a junction is needed, or do the two just touch at an end? Floating-point slopes fail on vertical roads. Orientation tests never do.',
     },
     {
+      t: 'why',
+      problem: 'The planned road runs from (0, 1) to (6, 4). An old one runs from (1, 5) to (5, 0). Do they cross?',
+      first: 'Write both roads as y = mx + c, solve for the meeting point, and check that it lies on both.',
+      hurts: 'A north–south road has no m. Parallel roads divide by zero. And rounding can put a meeting point just beside a road\'s end, so "touches" becomes "misses".',
+      idea: 'Two roads cross when **each one separates the ends of the other**. "Which side?" is the orientation test of the last lesson, in whole numbers.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Segment', md: 'A straight piece with two ends. A line goes on for ever, a segment does not.' },
+        { term: 'Proper crossing', md: 'The two cross at a point inside both, not at an end.' },
+        { term: 'Bounding box', md: 'The smallest upright rectangle around a segment.' },
+        { term: 'Parameter t', md: 'How far along AB you are: 0 at A, 1 at B, ½ in the middle.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'geo-seg',
       caption: 'Place C and D against line AB, then A and B against line CD. Opposite sides twice means a crossing.',
@@ -354,6 +440,17 @@ To find **where** lines AB and CD meet, walk X = A + t·(B − A) and solve cros
       t: 'idea',
       md: '**Four orientations decide a crossing**: each segment must have the other’s ends on opposite sides. Touching and overlapping cases come from zeros plus a bounding-box check.',
       points: ['Proper crossing: d1·d2 < 0 and d3·d4 < 0', 'A zero d: check the box', 'Meeting point: t = cross(C − A, D − C) / cross(B − A, D − C)'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: A(0, 1), B(6, 4) and C(1, 5), D(5, 0)',
+      items: [
+        { title: 'Where is C, seen from AB?', md: 'The cross product is 6·4 − 3·1 = 21, so C is on the left.' },
+        { title: 'Where is D?', md: '6·(−1) − 3·5 = −21, so D is on the right. The road AB separates C and D.' },
+        { title: 'Now from CD', md: 'A gives −21 and B gives 21. The road CD separates A and B too.' },
+        { title: 'Decide', md: 'Both are separated, so there is a proper crossing.' },
+        { title: 'Where is it?', md: 't = (−21) / (−42) = ½. Halfway from A to B is (3, 2.5).' },
+      ],
     },
     {
       t: 'code',
@@ -473,6 +570,14 @@ int line_meet(Pt a, Pt b, Pt c, Pt d, double *x, double *y) {
     return 1;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Circuit boards', md: 'Two copper tracks on one layer must not cross, so design programs test them against each other.' },
+        { place: 'Games', md: '"Can this player see that one?" asks whether the line between them crosses a wall.' },
+        { place: 'Maps', md: 'Laying one map over another needs all the points where their borders cross.' },
+      ],
     },
     {
       t: 'callout',

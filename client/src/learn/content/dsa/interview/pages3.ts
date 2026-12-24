@@ -13,6 +13,22 @@ export const timedMocks: Page = {
       md: `A coding round gives you 45 to 60 minutes for one or two problems. Practise against a clock, or the clock will surprise you on the day.`,
     },
     {
+      t: 'why',
+      problem: 'You can solve medium problems at home. In the round you have 45 minutes, and someone is watching.',
+      first: 'Solve more problems, without a clock, until you feel ready.',
+      hurts: 'At home nobody sees that you spent 40 minutes on an idea that did not work. In the round, that is the whole interview.',
+      idea: 'Rehearse the real thing. Give **each part its own minutes**, so that you notice early when you are behind, while something can still be done.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Mock', md: 'A rehearsal under the same rules as the real round.' },
+        { term: 'Time budget', md: 'How many minutes each part may take.' },
+        { term: 'Editorial', md: 'The written solution. In a mock it stays closed until the end.' },
+        { term: 'Monotonic stack', md: 'A stack whose values only fall, or only rise, from bottom to top.' },
+      ],
+    },
+    {
       t: 'md',
       md: `| Minutes | Do this |
 |---|---|
@@ -36,6 +52,17 @@ export const timedMocks: Page = {
     {
       t: 'md',
       md: `**Running a mock here.** Pick two problems from the timed set at the end of this page, one medium and one hard. Set a 45-minute timer, close the editorial, and talk aloud as if someone were listening. Afterwards, write one line: what slowed you down? That line is what you practise next.`,
+    },
+    {
+      t: 'steps',
+      title: 'A mock in small: temperatures 30 32 35 31 29 33 37 34',
+      items: [
+        { title: 'Minutes 0 to 5', md: '"For each day, how many days until a warmer one. What if none comes? Then 0."' },
+        { title: 'Minutes 5 to 10', md: '"The brute force looks ahead from each day. In the worst case that is O(n²)."' },
+        { title: 'Minutes 10 to 20', md: '"The days still waiting get colder and colder. A warm day answers the latest ones first, so I use a stack."' },
+        { title: 'Minutes 20 to 35', md: 'Write it. On day 5, with 33°, the days with 29° and 31° get their answers: 1 and 2.' },
+        { title: 'Minutes 35 to 45', md: 'Trace day 6. Its 37° answers 33° (1 day) and 35° (4 days). Then try a single day.' },
+      ],
     },
     {
       t: 'code',
@@ -96,6 +123,14 @@ export const timedMocks: Page = {
     free(st);
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Pilots', md: 'They practise emergencies in a simulator, so that the first real one is not the first one.' },
+        { place: 'Exams', md: 'People who have sat full papers against the clock know which question to leave.' },
+        { place: 'Speakers', md: 'A talk that was never timed nearly always runs over.' },
+      ],
     },
     { t: 'check', ids: ['int-q-time-split', 'int-q-stuck-minutes', 'int-q-mock-review', 'int-q-stack-cost'] },
     {

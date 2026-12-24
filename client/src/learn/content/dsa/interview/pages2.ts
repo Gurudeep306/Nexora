@@ -13,6 +13,22 @@ export const testing: Page = {
       md: `Your code passes the example. The hidden tests are less kind: an array of one element, all negative values, the largest number allowed. Most wrong answers in interviews fail on one of a handful of edges.`,
     },
     {
+      t: 'why',
+      problem: 'Your program for the largest sum of a stretch gives the right answer on the example. Is it right?',
+      first: 'Run the example, see that it matches, and submit.',
+      hurts: 'An example shows the normal case. In the animation, five tests pass, and the sixth, with the single value −4, gets the wrong answer 0.',
+      idea: 'Go looking for failure. Try the **edges** first, where most mistakes live. Then let a slow but sure program check the fast one on many tiny inputs.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Hidden tests', md: 'Inputs you do not see. They decide whether your answer counts.' },
+        { term: 'Off by one', md: 'Going one step too far, or stopping one step too early.' },
+        { term: 'Overflow', md: 'A number too large for its type. It wraps around and becomes nonsense.' },
+        { term: 'Stress test', md: 'Comparing a fast program with a slow, sure one on random inputs.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'int-stress-test',
       caption: 'A slow, surely-right brute force checks a fast solution on tiny random tests until they disagree.',
@@ -33,6 +49,17 @@ export const testing: Page = {
 | largest values | 32-bit overflow in sums and products |
 | first or last index | off-by-one in loops and binary search |
 | no answer exists | forgetting to print −1 |`,
+    },
+    {
+      t: 'steps',
+      title: 'By hand: finding the bug with one small input',
+      items: [
+        { title: 'The program', md: 'It keeps "best = 0" at the start, and raises it when a stretch has a larger sum.' },
+        { title: 'A normal input', md: '4, −3, 1. The best stretch is the 4 alone. The program says 4, which is right.' },
+        { title: 'An edge', md: 'One value, and it is negative: −4. The only stretch has the sum −4.' },
+        { title: 'Run it by hand', md: '−4 is not larger than 0, so best stays 0. No stretch has that sum, so it is wrong.' },
+        { title: 'Mend it', md: 'Start best at the first value. Now −4 gives −4, and the other input still gives 4.' },
+      ],
     },
     {
       t: 'code',
@@ -99,6 +126,14 @@ puts("all agree");`,
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Software teams', md: 'Every fixed bug gets a small test, so that it cannot come back unseen.' },
+        { place: 'Fuzzing', md: 'Programs that read files are fed random broken files by the million, to find what makes them crash.' },
+        { place: 'What tests cannot do', md: 'They can show that a bug is there. They cannot prove that there is none.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'tip',
       title: 'Test by hand in the interview',
@@ -138,6 +173,22 @@ export const complexityTalk: Page = {
       md: `"What is the time complexity?" comes up in nearly every round. Better still, read the answer you need from the constraints before writing a line. n tells you how fast your solution must be.`,
     },
     {
+      t: 'why',
+      problem: 'The problem says n can be 200,000, with a limit of one second. Is your idea fast enough?',
+      first: 'Write it, submit it, and see.',
+      hurts: 'You find out after 20 minutes of coding. Two nested loops over 200,000 values are 4·10¹⁰ steps, which is minutes and not one second.',
+      idea: 'Count **before** you write. A computer does about 10⁸ simple steps in a second, so n alone tells you which ideas are allowed.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'O(n)', md: 'The work grows in step with n: twice the data, twice the work.' },
+        { term: 'O(n log n)', md: 'Hardly more than n. For 200,000 values, log n is about 18. Sorting costs this much.' },
+        { term: 'O(n²)', md: 'Twice the data, four times the work. Typical of trying all pairs.' },
+        { term: 'Extra space', md: 'The memory you use on top of the input.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'int-budget',
       caption: 'Each class against about 10⁸ simple steps per second. Change n and watch the verdicts move.',
@@ -164,6 +215,17 @@ export const complexityTalk: Page = {
       md: `**How to say it.** Name the variable, the time, the space, and why: "O(n) time, because each index enters and leaves the window once; O(k) space for the map, k = distinct letters." If you sort first, the log factor comes from the sort: "O(n log n) for sorting, then O(n)."`,
     },
     {
+      t: 'steps',
+      title: 'By hand: n = 200,000 and one second',
+      items: [
+        { title: 'All pairs', md: '200,000² = 4·10¹⁰ steps. That is 400 times too many, so drop the idea at once.' },
+        { title: 'Sort first', md: '200,000 × 18 = 3.6 million steps. That fits easily.' },
+        { title: 'So aim for that', md: 'Ask what sorting, a heap or a binary search would give you here.' },
+        { title: 'Now say it', md: '"Sorting takes O(n log n), and then one pass takes O(n). Together it is O(n log n)."' },
+        { title: 'Add the memory', md: '"And O(n) extra space for the sorted copy."' },
+      ],
+    },
+    {
       t: 'code',
       title: 'Trading memory for time: prefix sums answer any range in O(1)',
       code: {
@@ -186,6 +248,14 @@ for (int i = 0; i < n; i++) P[i + 1] = P[i] + a[i];   /* O(n) once */
 /* sum of a[l..r] in O(1): */
 long long range_sum = P[r + 1] - P[l];`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Growing products', md: 'Code that is fine for 1,000 users can stop working at 100,000. This count tells you before it happens.' },
+        { place: 'Cloud bills', md: 'More steps mean more machines. A better method can be cheaper than a bigger server.' },
+        { place: 'When not to care', md: 'With 50 values, any of them is instant. Take the simplest.' },
+      ],
     },
     { t: 'check', ids: ['int-q-constraint-20', 'int-q-say-window', 'int-q-sort-log', 'int-q-space-recursion'] },
     {
@@ -218,6 +288,22 @@ export const mixedSets: Page = {
       md: `Inside a chapter you know the pattern before you read the problem. In an interview you don't. The problems on this page are mixed on purpose, so the first job is always the same: name the pattern, then check its assumption.`,
     },
     {
+      t: 'why',
+      problem: 'You have finished the chapter on sliding windows and solved all its problems. In the interview a stretch of an array comes up. Do you use a window?',
+      first: 'Use the pattern that the problem looks like.',
+      hurts: 'With 3, 4, −7, 3, 1, 3, 1, −4 and the sum 7, the window finds 2 stretches. There are 3. It looked right, and it was wrong.',
+      idea: 'Each pattern has a **condition**. Practise with problems from all chapters mixed, so that naming the pattern and checking its condition become one habit.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Assumption', md: 'What must be true for a method to work.' },
+        { term: 'Prefix sum', md: 'The total of everything from the start up to here.' },
+        { term: 'Interleaving', md: 'Practising different topics mixed together, not one after the other.' },
+        { term: 'Multi-source BFS', md: 'A search that starts from several places at the same time.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'int-window-vs-prefix',
       caption: 'Subarrays that sum to k. The window looks right, but negative values break it. Prefix sums do not care.',
@@ -242,6 +328,17 @@ export const mixedSets: Page = {
 3. Only then write code. If the assumption fails, go back to the clue table.
 
 Mixing topics like this (interleaving) feels harder than practising one topic, and it is why it works: you practise choosing.`,
+    },
+    {
+      t: 'steps',
+      title: 'By hand: 3 4 −7 3 1 3 1 −4, stretches with sum 7',
+      items: [
+        { title: 'Name the pattern', md: '"A stretch with a given sum." That could be a window.' },
+        { title: 'Check its condition', md: 'A window needs the sum to grow as it gets longer. The −7 breaks that.' },
+        { title: 'Change the plan', md: 'Use running totals: 0, 3, 7, 0, 3, 4, 7, 8, 4.' },
+        { title: 'What to look for', md: 'A stretch has the sum 7 when two totals differ by 7. At each total P, count the earlier totals equal to P − 7.' },
+        { title: 'Count', md: 'The first 7 finds one 0. The second 7 finds two 0s. That makes 3.' },
+      ],
     },
     {
       t: 'code',
@@ -299,6 +396,14 @@ long long count_sum_k(const long long *a, int n, long long k) {
     return count;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Sports training', md: 'Players practise mixed shots, because a match does not say which one comes next.' },
+        { place: 'At work', md: 'A task never arrives with the name of its chapter on it.' },
+        { place: 'Real exams', md: 'The questions are mixed. Practise the choosing too, not only the solving.' },
+      ],
     },
     { t: 'check', ids: ['int-q-mixed-name', 'int-q-greedy-coins', 'int-q-multi-source', 'int-q-window-assumption'] },
     {
