@@ -174,7 +174,7 @@ export const state: Algorithm = {
       })
       G.clear()
       N.clear()
-      t.step('after', 'It can not be paid and off at once. With three bools it could.')
+      t.step('after', 'It cannot be paid and off at once. With three bools it could.')
     }, { snug: true })
   },
 }

@@ -121,7 +121,8 @@ fn main() {
     let a = String::from("rain");
     let before = a.as_ptr();
     let b = a;
-    println!("{}", before == b.as_ptr());
+    let after = b.as_ptr();
+    println!("{}", before == after);
 }
 `,
       out: 'true\n',
@@ -156,8 +157,12 @@ fn main() {
     take: {
       code: prog`
 fn main() {
-    let mut v = vec![String::from("tea"), String::from("milk")];
-    let first = std::mem::take(&mut v[0]);
+    let mut v = vec![
+        String::from("tea"),
+        String::from("milk"),
+    ];
+    let spot = &mut v[0];
+    let first = std::mem::take(spot);
     println!("{first}");
     println!("{v:?}");
 }

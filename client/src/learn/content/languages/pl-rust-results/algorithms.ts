@@ -49,7 +49,7 @@ export const option: Algorithm = {
       if (v === null) R.role(0, 'removed')
       t.step('unwrap', v === null ? 'It panics. So use unwrap only where None cannot happen.' : `This time it went well. For another name it would have panicked.`)
       R.clear()
-      t.step('after', 'You can not add 1 to an Option by mistake. First you have to open it.')
+      t.step('after', 'You cannot add 1 to an Option by mistake. First you have to open it.')
     }, { snug: true })
   },
 }
@@ -122,7 +122,7 @@ export const question: Algorithm = {
           t.ask({ q: `parse gives an Err for "${w}". What does the ? do?`, answer: 'It ends sum with that Err', wrong: ['It passes the word over', 'It stops the program'], why: '? opens an Ok. An Err goes straight back to the caller.' })
           for (let j = i + 1; j < list.length; j++) W.role(j, 'dim')
           S.gives('Err(…)')
-          t.step('add', `"${w}" can not be read, so sum ends here. The words after it are never read.`)
+          t.step('add', `"${w}" cannot be read, so sum ends here. The words after it are never read.`)
           break
         }
         n += Number(w)

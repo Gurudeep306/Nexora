@@ -219,7 +219,7 @@ const drop: Page = {
 
 After your \`drop\` has run, the fields are dropped too, in the order in which they are written. You only add what they do not do themselves, and mostly that is nothing.
 
-A type with Drop can not be Copy: two copies would close the same door twice.
+A type with Drop cannot be Copy: two copies would close the same door twice.
 
 Not guaranteed: \`std::mem::forget\`, \`process::exit\`, and values that own each other in a circle.
 

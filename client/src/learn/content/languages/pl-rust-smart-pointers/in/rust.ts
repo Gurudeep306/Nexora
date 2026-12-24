@@ -120,9 +120,11 @@ fn main() {
     let a = Rc::new(5);
     {
         let b = Rc::clone(&a);
-        println!("{} {b}", Rc::strong_count(&a));
+        let n = Rc::strong_count(&a);
+        println!("{n} {b}");
     }
-    println!("{} {a}", Rc::strong_count(&a));
+    let n = Rc::strong_count(&a);
+    println!("{n} {a}");
 }
 `,
       out: '2 5\n1 5\n',
@@ -133,7 +135,8 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 fn main() {
-    let a = Rc::new(RefCell::new(vec![1]));
+    let list = RefCell::new(vec![1]);
+    let a = Rc::new(list);
     let b = Rc::clone(&a);
     b.borrow_mut().push(2);
     println!("{}", a.borrow().len());
@@ -149,7 +152,9 @@ fn main() {
     let a = Rc::new(5);
     let b = Rc::clone(&a);
     let w = Rc::downgrade(&a);
-    println!("{} {}", Rc::strong_count(&a), Rc::weak_count(&a));
+    let strong = Rc::strong_count(&a);
+    let weak = Rc::weak_count(&a);
+    println!("{strong} {weak}");
     println!("{b} {:?}", w.upgrade());
 }
 `,

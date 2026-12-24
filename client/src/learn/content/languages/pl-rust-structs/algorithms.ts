@@ -70,7 +70,7 @@ export const selves: Algorithm = {
       S.clear().pop().push('add', { k: m }).ref('self', 'o').put('o', 'teas', n + m)
       t.step('add', '&mut self: add changes the order, so o has to be mut.')
       S.clear().pop()
-      t.ask({ q: 'send takes self, without a &. What about o after o.send()?', answer: 'It can not be used again', wrong: ['It is empty', 'It is as before'], why: 'The order itself goes into the method, and ends there.' })
+      t.ask({ q: 'send takes self, without a &. What about o after o.send()?', answer: 'It cannot be used again', wrong: ['It is empty', 'It is as before'], why: 'The order itself goes into the method, and ends there.' })
       S.set('o', '–').role('o', 'dim').push('send').ref('self', 'o').role('self', 'active')
       t.step('send', 'self: the order moves into send. main does not have it any more.')
       S.clear().pop().drop('o').role('o', 'dim')

@@ -118,7 +118,10 @@ enum Msg {
 fn main() {
     let m = Msg::Text("hi".to_string());
     match &m {
-        Msg::Text(t) => println!("{} letters", t.len()),
+        Msg::Text(t) => {
+            let n = t.len();
+            println!("{n} letters");
+        }
         Msg::Quit => println!("bye"),
     }
     println!("{:?} {:?}", m, Msg::Quit);
@@ -134,7 +137,12 @@ enum Coin {
 }
 
 fn main() {
-    let coins = [Coin::Gold(5), Coin::Tin, Coin::Gold(2), Coin::Tin];
+    let coins = [
+        Coin::Gold(5),
+        Coin::Tin,
+        Coin::Gold(2),
+        Coin::Tin,
+    ];
     let mut sum = 0;
     for c in &coins {
         if let Coin::Gold(n) = c {
@@ -150,7 +158,9 @@ fn main() {
       code: prog`
 fn show(v: &[i32]) {
     match v {
-        [first, .., last] => println!("{first} {last}"),
+        [first, .., last] => {
+            println!("{first} {last}");
+        }
         _ => println!("short"),
     }
 }
@@ -175,7 +185,9 @@ fn main() {
     let mut through = 0;
     for event in "cppc".chars() {
         gate = match (gate, event) {
-            (Gate::Locked, 'c') => Gate::Open,
+            (Gate::Locked, 'c') => {
+                Gate::Open
+            }
             (Gate::Open, 'p') => {
                 through += 1;
                 Gate::Locked
@@ -328,7 +340,7 @@ fn main() {
       kind: 'compile',
       shows: 'error[E0507]: cannot move out of `self.state` as enum variant `Draft` which is behind a mutable reference\n  --> main.rs:12:28\n   |\n12 |         self.state = match self.state {\n   |                            ^^^^^^^^^^\n13 |             State::Draft(t) => State::Done(t),\n   |                          - data moved here\n14 |             done => done,\n   |             ---- ...and here\n   |\n   = note: move occurs because these variables have types that don\'t implement the `Copy` trait\nhelp: consider borrowing here\n   |\n12 |         self.state = match &self.state {\n   |                            +',
       match: 'which is behind a mutable reference',
-      why: 'The text can not be taken out and leave a hole in p. mem::replace puts something in its place first.',
+      why: 'The text cannot be taken out and leave a hole in p. mem::replace puts something in its place first.',
       fix: prog`
 use std::mem;
 

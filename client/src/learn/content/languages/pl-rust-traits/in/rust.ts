@@ -124,7 +124,8 @@ impl Double for i32 {
 }
 
 fn main() {
-    println!("{}", 5.double().double());
+    let n = 5.double().double();
+    println!("{n}");
 }
 `,
       out: '20\n',
@@ -154,7 +155,9 @@ impl Num for B {
 }
 
 fn main() {
-    println!("{} {}", A.twice(), B.twice());
+    let a = A.twice();
+    let b = B.twice();
+    println!("{a} {b}");
 }
 `,
       out: '2 10\n',
@@ -174,7 +177,9 @@ fn main() {
         Person { age: 9, name: "Zoya" },
     ];
     all.sort();
-    println!("{} {}", all[0].name, all[0].age);
+    let first = &all[0];
+    print!("{} ", first.name);
+    println!("{}", first.age);
 }
 `,
       out: 'Zoya 9\n',

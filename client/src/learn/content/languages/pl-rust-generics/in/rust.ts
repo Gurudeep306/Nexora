@@ -113,19 +113,26 @@ fn size<T>(_: T) -> usize {
 }
 
 fn main() {
-    println!("{} {}", size(1u8), size(1i64));
+    let a = size(1u8);
+    let b = size(1i64);
+    println!("{a} {b}");
 }
 `,
       out: '1 8\n',
     },
     own: {
       code: prog`
-fn larger<T: PartialOrd>(a: T, b: T) -> T {
+fn larger<T>(a: T, b: T) -> T
+where
+    T: PartialOrd,
+{
     if a > b { a } else { b }
 }
 
 fn main() {
-    println!("{} {}", larger(10, 9), larger("10", "9"));
+    let a = larger(10, 9);
+    let b = larger("10", "9");
+    println!("{a} {b}");
 }
 `,
       out: '10 9\n',
@@ -149,12 +156,16 @@ fn main() {
     },
     len: {
       code: prog`
-fn len<T, const N: usize>(_: &[T; N]) -> usize {
+fn len<T, const N: usize>(
+    _: &[T; N],
+) -> usize {
     N
 }
 
 fn main() {
-    println!("{} {}", len(&[1, 2, 3]), len(&['a'; 5]));
+    let a = len(&[1, 2, 3]);
+    let b = len(&['a'; 5]);
+    println!("{a} {b}");
 }
 `,
       out: '3 5\n',

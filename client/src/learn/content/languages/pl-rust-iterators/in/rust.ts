@@ -100,7 +100,8 @@ fn main() {
     let mut it = v.iter();
     it.next();
     let second = it.next();
-    println!("{second:?} {}", it.count());
+    let left = it.count();
+    println!("{second:?} {left}");
 }
 `,
       out: 'Some(2) 1\n',
@@ -122,7 +123,10 @@ fn main() {
     marks: {
       code: prog`
 fn main() {
-    let mut words = vec!["hi".to_string(), "om".to_string()];
+    let mut words = vec![
+        "hi".to_string(),
+        "om".to_string(),
+    ];
     for w in &mut words {
         w.push('!');
     }
@@ -136,7 +140,8 @@ fn main() {
 fn main() {
     let names = ["asha", "om", "tara"];
     let marks = [82, 91];
-    for (name, mark) in names.iter().zip(&marks) {
+    let both = names.iter().zip(&marks);
+    for (name, mark) in both {
         println!("{name} {mark}");
     }
 }

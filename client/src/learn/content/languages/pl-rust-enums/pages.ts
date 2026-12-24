@@ -105,7 +105,7 @@ const cases: Page = {
           t: 'md',
           md: `Programs live long, and enums grow. When you add a variant, every match without a \`_\` stops compiling. That is a to-do list, made by the compiler.
 
-So write out the cases of **your own** enums, and use \`_\` for numbers and texts, where you can not list them all.
+So write out the cases of **your own** enums, and use \`_\` for numbers and texts, where you cannot list them all.
 
 Library authors can mark an enum with \`#[non_exhaustive]\`: then others must have a \`_\` arm, and a new variant does not break their programs.
 
@@ -206,7 +206,7 @@ const state: Page = {
       ],
       hints: ['Match on both: `match (self, event)`.', '`(State::New, "pay") => Some(State::Paid),`', 'Two states in one arm: `(State::New | State::Paid, "cancel")`.'],
       slips: [
-        { id: 'late', out: ['Off\n', 'no\nPaid\n', 'no\nOff\n'], say: 'What was sent can not be called off any more. Look at the state too.' },
+        { id: 'late', out: ['Off\n', 'no\nPaid\n', 'no\nOff\n'], say: 'What was sent cannot be called off any more. Look at the state too.' },
         { id: 'unpaid', out: ['no\nSent\n', 'no\nSent\n', 'no\nOff\n'], say: 'You sent an order that nobody has paid for.' },
       ],
     },

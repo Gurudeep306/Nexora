@@ -122,7 +122,7 @@ export const ways: Algorithm = {
       V.clear()
       t.ask({ q: 'for n in v, without a &: what is left of v after the loop?', answer: 'Nothing, it is gone', wrong: ['All of it', 'An empty list'], why: 'v was given to the loop, and the loop hands out its numbers.' })
       a.forEach((_, i) => V.role(i, 'dim'))
-      t.step('take', `v itself goes into the loop. Each number is yours, and v can not be used again.`)
+      t.step('take', `v itself goes into the loop. Each number is yours, and v cannot be used again.`)
       t.step('after', 'So: & to read, &mut to change, and neither if you want to keep the parts.')
     }, { snug: true })
   },

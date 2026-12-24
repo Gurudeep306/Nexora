@@ -98,8 +98,10 @@ trait Speak {
 }
 
 fn main() {
-    println!("{}", size_of::<&i32>());
-    println!("{}", size_of::<&dyn Speak>());
+    let thin = size_of::<&i32>();
+    println!("{thin}");
+    let fat = size_of::<&dyn Speak>();
+    println!("{fat}");
 }
 `,
       out: '8\n16\n',
@@ -126,7 +128,8 @@ impl Speak for Cat {
 }
 
 fn main() {
-    let mut pet: Box<dyn Speak> = Box::new(Dog);
+    let mut pet: Box<dyn Speak>;
+    pet = Box::new(Dog);
     println!("{}", pet.speak());
     pet = Box::new(Cat);
     println!("{}", pet.speak());
@@ -158,7 +161,9 @@ impl Speak for Cat {
 }
 
 fn one<T: Speak>(x: &T) {
-    println!("{}, T has {} bytes", x.speak(), size_of::<T>());
+    let n = size_of::<T>();
+    print!("{}, ", x.speak());
+    println!("T has {n} bytes");
 }
 
 fn many(x: &dyn Speak) {
@@ -176,7 +181,8 @@ fn main() {
     },
     captured: {
       code: prog`
-fn times(n: i32) -> Box<dyn Fn(i32) -> i32> {
+fn times(n: i32)
+    -> Box<dyn Fn(i32) -> i32> {
     Box::new(move |x| x * n)
 }
 
@@ -396,7 +402,7 @@ fn main() {
       kind: 'compile',
       shows: 'error[E0038]: the trait `Speak` is not dyn compatible\n  --> main.rs:15:20\n   |\n15 |     let a: Box<dyn Speak> = Box::new(Dog);\n   |                    ^^^^^ `Speak` is not dyn compatible\n   |\nnote: for a trait to be dyn compatible it needs to allow building a vtable\n      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>\n  --> main.rs:1:14\n   |\n 1 | trait Speak: Clone {\n   |       -----  ^^^^^ ...because it requires `Self: Sized`\n   |       |\n   |       this trait is not dyn compatible...\n   = help: only type `Dog` implements `Speak`; consider using it directly instead.',
       match: 'is not dyn compatible',
-      why: 'clone gives back a Self. But behind dyn, nobody knows how large that is. So a dyn trait can not ask for Clone.',
+      why: 'clone gives back a Self. But behind dyn, nobody knows how large that is. So a dyn trait cannot ask for Clone.',
       fix: prog`
 trait Speak {
     fn speak(&self) -> String;

@@ -28,7 +28,7 @@ export const questions: Question[] = [
     code: 'let user = User { name[[0]]"Om".to_string(), [[1]]old };',
     lang: 'rust',
     blanks: [[': ', ':'], ['..']],
-    explain: 'Fields that are not Copy move over from old. After that, old can not be used as a whole.',
+    explain: 'Fields that are not Copy move over from old. After that, old cannot be used as a whole.',
   },
   {
     id: 'sct-se-which', topic: T, page: 'selves', kind: 'mcq', difficulty: 'easy',

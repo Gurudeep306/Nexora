@@ -95,7 +95,7 @@ export const questions: Question[] = [
   {
     id: 'thr-sa-race', topic: T, page: 'safe', kind: 'mcq', difficulty: 'medium',
     title: 'What is ruled out?',
-    prompt: 'What can not happen in Rust without unsafe?',
+    prompt: 'What cannot happen in Rust without unsafe?',
     options: ['A deadlock', 'Two threads writing to the same number without a lock', 'Output in a different order each time'],
     miss: ['It can. Take locks in a fixed order.', '', 'It can. The system decides who runs when.'],
     answer: 1,

@@ -115,7 +115,8 @@ fn main() {
 use std::collections::HashMap;
 
 fn main() {
-    let mut m = HashMap::from([("a", 5)]);
+    let mut m = HashMap::new();
+    m.insert("a", 5);
     m.entry("a").or_insert(0);
     *m.entry("b").or_insert(0) += 1;
     println!("{} {}", m["a"], m["b"]);
@@ -128,10 +129,14 @@ fn main() {
 use std::collections::HashMap;
 
 fn main() {
-    let mut m: HashMap<char, Vec<&str>> = HashMap::new();
-    m.entry('t').or_default().push("tea");
-    m.entry('t').or_default().push("tulsi");
-    println!("{} {:?}", m.len(), m[&'t']);
+    let mut m = HashMap::new();
+    let list: &mut Vec<&str> =
+        m.entry('t').or_default();
+    list.push("tea");
+    let list = m.entry('t').or_default();
+    list.push("tulsi");
+    let n = m.len();
+    println!("{n} {:?}", m[&'t']);
 }
 `,
       out: '1 ["tea", "tulsi"]\n',

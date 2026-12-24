@@ -207,7 +207,7 @@ const apart: Page = {
       hints: ["`line.split_once(':')` gives Some((before, after)), or None without a colon.", '`after.trim().parse::<i32>()` gives Ok or Err.', '`_ => bad += 1` as the last arm catches all that is left.'],
       slips: [
         { id: 'space', out: ['0 3\n', '5 1\n', '0 2\n'], say: 'A price with a space before it is no number yet. Cut the spaces off first.' },
-        { id: 'half', out: ['35 0\n', '11 0\n', '3 1\n'], say: 'A line with a colon but no number can not be read either. Count it too.' },
+        { id: 'half', out: ['35 0\n', '11 0\n', '3 1\n'], say: 'A line with a colon but no number cannot be read either. Count it too.' },
       ],
     },
     { t: 'check', ids: ['str-ap-type', 'str-ap-once', 'str-ap-ok'] },

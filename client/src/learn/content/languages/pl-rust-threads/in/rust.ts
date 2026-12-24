@@ -116,9 +116,14 @@ use std::thread;
 fn main() {
     let v = [1, 2, 3, 4];
     let sum = thread::scope(|s| {
-        let a = s.spawn(|| v[..2].iter().sum::<i32>());
-        let b = s.spawn(|| v[2..].iter().sum::<i32>());
-        a.join().unwrap() + b.join().unwrap()
+        let a = s.spawn(|| {
+            v[..2].iter().sum::<i32>()
+        });
+        let b = s.spawn(|| {
+            v[2..].iter().sum::<i32>()
+        });
+        a.join().unwrap()
+            + b.join().unwrap()
     });
     println!("{sum}");
 }
@@ -158,7 +163,9 @@ fn main() {
     let (tx, rx) = mpsc::channel();
     for i in 1..=3 {
         let tx = tx.clone();
-        thread::spawn(move || tx.send(i).unwrap());
+        thread::spawn(move || {
+            tx.send(i).unwrap();
+        });
     }
     drop(tx);
     let mut sum = 0;
@@ -172,7 +179,8 @@ fn main() {
     },
     atomic: {
       code: prog`
-use std::sync::atomic::{AtomicI32, Ordering};
+use std::sync::atomic::AtomicI32;
+use std::sync::atomic::Ordering::*;
 use std::thread;
 
 fn main() {
@@ -181,12 +189,12 @@ fn main() {
         for _ in 0..4 {
             s.spawn(|| {
                 for _ in 0..1000 {
-                    n.fetch_add(1, Ordering::Relaxed);
+                    n.fetch_add(1, Relaxed);
                 }
             });
         }
     });
-    println!("{}", n.load(Ordering::Relaxed));
+    println!("{}", n.load(Relaxed));
 }
 `,
       out: '4000\n',

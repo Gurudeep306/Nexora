@@ -121,7 +121,10 @@ fn main() {
     },
     'only-a': {
       code: prog`
-fn first<'a>(a: &'a str, b: &str) -> &'a str {
+fn first<'a>(
+    a: &'a str,
+    b: &str,
+) -> &'a str {
     println!("not {b}");
     a
 }
@@ -147,7 +150,9 @@ fn clean(text: &str) -> &str {
 fn main() {
     let t = String::from("  hi ");
     let c = clean(&t);
-    println!("{} {}", c.len(), t.len());
+    let short = c.len();
+    let long = t.len();
+    println!("{short} {long}");
 }
 `,
       out: '2 5\n',
@@ -161,7 +166,8 @@ struct Card<'a> {
 fn main() {
     let text = String::from("Asha 82");
     {
-        let card = Card { name: &text[..4] };
+        let name = &text[..4];
+        let card = Card { name };
         println!("{}", card.name);
     }
     println!("{text}");

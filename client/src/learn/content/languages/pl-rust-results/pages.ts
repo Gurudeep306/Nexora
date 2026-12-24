@@ -136,7 +136,7 @@ const question: Page = {
       ask: {
         q: 'half gives None for an odd number. What does quarter(6) print and hand back?',
         options: ['half 3, then None', 'Only None', 'half 3, then Some(1)'],
-        miss: ['', '6 can be halved, so the first ? lets it go on.', '3 can not be halved without a rest.'],
+        miss: ['', '6 can be halved, so the first ? lets it go on.', '3 cannot be halved without a rest.'],
         answer: 0,
         why: 'The first half is Some(3), so ? opens it. The second half is None, and that is the answer.',
       },

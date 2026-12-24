@@ -111,7 +111,9 @@ fn main() {
       code: prog`
 fn main() {
     let price = "₹50";
-    println!("{} {}", price.len(), price.chars().count());
+    let bytes = price.len();
+    let chars = price.chars().count();
+    println!("{bytes} {chars}");
 }
 `,
       out: '5 3\n',
@@ -135,7 +137,8 @@ fn main() {
 fn main() {
     let s = "a  b";
     let one = s.split(' ').count();
-    let two = s.split_whitespace().count();
+    let two =
+        s.split_whitespace().count();
     println!("{one} {two}");
 }
 `,

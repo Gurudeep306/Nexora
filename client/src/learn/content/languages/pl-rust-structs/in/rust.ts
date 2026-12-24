@@ -119,7 +119,9 @@ impl Rect {
 fn main() {
     let r = Rect { w: 2, h: 3 };
     let big = Rect { w: 10, ..r };
-    println!("{} {}", big.area(), r.area());
+    let new = big.area();
+    let old = r.area();
+    println!("{new} {old}");
 }
 `,
       out: '30 6\n',
@@ -138,19 +140,28 @@ impl Pen {
             width: 1,
         }
     }
-    fn color(mut self, color: &'static str) -> Self {
+    fn color(
+        mut self,
+        color: &'static str,
+    ) -> Self {
         self.color = color;
         self
     }
-    fn width(mut self, width: i32) -> Self {
+    fn width(
+        mut self,
+        width: i32,
+    ) -> Self {
         self.width = width;
         self
     }
 }
 
 fn main() {
-    let pen = Pen::new().color("red").width(3);
-    println!("{} {}", pen.color, pen.width);
+    let pen = Pen::new()
+        .color("red")
+        .width(3);
+    let Pen { color, width } = pen;
+    println!("{color} {width}");
 }
 `,
       out: 'red 3\n',
@@ -163,7 +174,8 @@ struct Score {
 
 impl Score {
     fn add(&mut self, k: i32) {
-        self.value = (self.value + k).clamp(0, 100);
+        let new = self.value + k;
+        self.value = new.clamp(0, 100);
     }
 }
 

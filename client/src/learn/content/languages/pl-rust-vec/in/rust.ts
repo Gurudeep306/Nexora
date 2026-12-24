@@ -99,7 +99,9 @@ match v.binary_search(&{=x}) { // @search
 fn main() {
     let mut v = vec![4, 5, 6];
     v.clear();
-    println!("{} {}", v.len(), v.capacity());
+    let len = v.len();
+    let room = v.capacity();
+    println!("{len} {room}");
 }
 `,
       out: '0 3\n',
@@ -119,7 +121,8 @@ fn main() {
     'last-in': {
       code: prog`
 fn main() {
-    let mut v = vec![10, 20, 30, 40, 50];
+    let mut v =
+        vec![10, 20, 30, 40, 50];
     let gone = v.swap_remove(1);
     println!("{v:?}");
     println!("{gone}");
@@ -130,7 +133,8 @@ fn main() {
     stable: {
       code: prog`
 fn main() {
-    let mut words = vec!["kiwi", "nut", "fig", "om"];
+    let mut words =
+        vec!["kiwi", "nut", "fig", "om"];
     words.sort_by_key(|w| w.len());
     println!("{words:?}");
 }

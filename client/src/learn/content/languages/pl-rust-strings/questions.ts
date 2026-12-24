@@ -42,7 +42,7 @@ export const questions: Question[] = [
     id: 'str-ut-why', topic: T, page: 'utf8', kind: 'mcq', difficulty: 'medium',
     title: 'Why no s[3]?',
     prompt: 'Why does Rust not let you write `s[3]` for the fourth letter?',
-    options: ['Texts can not be changed', 'It would have to go through the text from the start', 'Letters are private'],
+    options: ['Texts cannot be changed', 'It would have to go through the text from the start', 'Letters are private'],
     miss: ['Reading would be fine then. That is not the reason.', '', 'You can read them all, with chars().'],
     answer: 1,
     explain: 'Letters have different widths, so nobody knows where the fourth begins without counting. `chars().nth(3)` says that openly.',

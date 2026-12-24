@@ -101,7 +101,9 @@ fn age(s: &str)
 fn main() {
     let a = Some(3);
     let b: Option<i32> = None;
-    println!("{}", a.unwrap_or(5) + b.unwrap_or(10));
+    let x = a.unwrap_or(5);
+    let y = b.unwrap_or(10);
+    println!("{}", x + y);
 }
 `,
       out: '13\n',
