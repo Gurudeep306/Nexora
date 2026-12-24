@@ -25,6 +25,7 @@
  *   node scripts/languages/verify.mjs                 # every written topic
  *   node scripts/languages/verify.mjs pl-variables    # one topic
  *   node scripts/languages/verify.mjs checkpoint/values   # one stage's checkpoint (checkpoint-format.mjs)
+ *   node scripts/languages/verify.mjs practice/pl-loops   # one stop's practice set (practice-format.mjs); it also runs with its topic
  *   node scripts/languages/verify.mjs --since=<ref>   # topics changed since a commit (all, when the format changed)
  *   node scripts/languages/verify.mjs --shard=1/4     # every 4th of what would be checked, starting at the 1st (CI runs the shards side by side)
  *   node scripts/languages/verify.mjs --shape         # shape only, no compilers
@@ -238,7 +239,7 @@ const vitePath = path.join(client, 'node_modules', 'vite', 'dist', 'node', 'inde
 const { createServer } = await import(pathToFileURL(vitePath).href)
 const server = await createServer({ root: client, configFile: path.join(client, 'vite.config.ts'), server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error', cacheDir: path.join(tmp, 'vite'), optimizeDeps: { noDiscovery: true, include: [] } })
 
-const totals = { checkpoints: 0, topics: 0, pages: 0, labs: 0, runs: 0, questions: 0 }
+const totals = { checkpoints: 0, sets: 0, topics: 0, pages: 0, labs: 0, runs: 0, questions: 0 }
 const checks = []
 try {
   const { PL_CURRICULUM } = await server.ssrLoadModule('/src/learn/content/languages/curriculum.ts')
@@ -252,6 +253,12 @@ try {
     shape: await server.ssrLoadModule('/src/learn/content/languages/checkpoints/shape.ts'),
   }
   const stages = point.checkpointStages()
+  const { checkPractice } = await import('./practice-format.mjs')
+  const practice = {
+    ...(await server.ssrLoadModule('/src/learn/content/languages/practice/load.ts')),
+    ...(await server.ssrLoadModule('/src/learn/content/languages/practice/shape.ts')),
+  }
+  const sets = practice.practiceTopics()
 
   // The curriculum itself: unique ids, the pl- prefix, known languages.
   const ids = new Set()
@@ -265,7 +272,7 @@ try {
       if (u.lang && !t.langs?.includes(u.lang)) err(t.id, `a chapter of the ${u.lang} track that does not list ${u.lang} in its langs`)
     }
   }
-  for (const o of only) if (!ids.has(o) && !stages.includes(o.replace(/^checkpoint\//, ''))) err(o, 'not in the curriculum')
+  for (const o of only) if (!ids.has(o) && !stages.includes(o.replace(/^checkpoint\//, '')) && !sets.includes(o.replace(/^practice\//, ''))) err(o, 'not in the curriculum')
 
   if (since) {
     const diff = spawnSync('git', ['diff', '--name-only', `${since}...HEAD`], { cwd: repo, encoding: 'utf8' })
@@ -276,9 +283,10 @@ try {
     if (!shared) {
       for (const f of files) {
         const [id, stage] = f.startsWith(course) ? f.slice(course.length).split('/') : []
-        const name = ids.has(id) ? id : id === 'checkpoints' && stages.includes(stage) ? `checkpoint/${stage}` : undefined
+        const name = ids.has(id) ? id : id === 'checkpoints' && stages.includes(stage) ? `checkpoint/${stage}` : id === 'practice' && sets.includes(stage) ? `practice/${stage}` : undefined
         if (name && !only.includes(name)) only.push(name)
-        // Their shared shape changed: every checkpoint.
+        // Their shared shape changed: every checkpoint, or every set.
+        if (id === 'practice' && /^(shape|load)\.ts$/.test(stage)) only.push(...sets.map((s) => `practice/${s}`).filter((s) => !only.includes(s)))
         if (id === 'checkpoints' && /^(shape|load)\.ts$/.test(stage)) only.push(...stages.map((s) => `checkpoint/${s}`).filter((s) => !only.includes(s)))
       }
       if (!only.length) {
@@ -445,12 +453,39 @@ try {
     totals.checkpoints++
     console.log(`· ${C}: ${c.steps.length} steps, ${c.questions.length} questions in two forms, ${c.tasks.length} programs`)
   }
+  // The path in one line: a mix may only bring back what came before.
+  const walk = PL_CURRICULUM.filter((u) => !u.lang).flatMap((u) => u.topics.map((t) => t.id))
+  for (const id of sets) {
+    const S = `practice/${id}`
+    if (only.length && !only.includes(S) && !only.includes(id)) continue
+    if (!walk.includes(id)) {
+      err(S, 'no stop of the path has this name')
+      continue
+    }
+    const topic = await reg.findPlTopic(id)?.load?.()
+    const makes = topic ? topic.pages.flatMap((p) => [...blocksOf(p.blocks)]).filter((b) => b.t === 'make') : []
+    const taken = { ids: new Set([...makes, ...(topic?.questions ?? [])].map((x) => x.id)), titles: new Set(makes.map((m) => m.title.toLowerCase())) }
+    const set = await practice.loadPractice(id)
+    const packs = {}
+    const solutions = {}
+    const slips = {}
+    for (const l of practice.practiceLangs(id)) {
+      packs[l] = await practice.loadPracticePack(id, l)
+      solutions[l] = await practice.loadPracticeSolutions(id, l).catch(() => ({}))
+      const file = `/src/learn/content/languages/practice/${id}/slips/${l}.ts`
+      if (fs.existsSync(path.join(client, file))) slips[l] = (await server.ssrLoadModule(file)).default
+    }
+    const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
+    checkPractice({ S, topic: id, before: walk.slice(0, walk.indexOf(id) + 1), taken, set, packs, solutions, slips, langs: ALL, KINDS: practice.KINDS, err, runs, checks, runProgram, faultOf, FOREVER })
+    totals.sets++
+    console.log(`· ${S}: ${set.problems.map((p) => p.id).join(', ')}`)
+  }
   await Promise.all(checks)
 } finally {
   await server.close()
   fs.rmSync(tmp, { recursive: true, force: true })
 }
 
-console.log(`\n${totals.topics} topics, ${totals.checkpoints} checkpoints, ${totals.pages} pages, ${totals.labs} labs${shapeOnly ? '' : `, ${totals.runs} runs`}, ${totals.questions} questions`)
+console.log(`\n${totals.topics} topics, ${totals.checkpoints} checkpoints, ${totals.sets} practice sets, ${totals.pages} pages, ${totals.labs} labs${shapeOnly ? '' : `, ${totals.runs} runs`}, ${totals.questions} questions`)
 console.log(errors ? `✗ ${errors} problem${errors === 1 ? '' : 's'}${warnings ? `, ${warnings} warning${warnings === 1 ? '' : 's'}` : ''}` : `✓ all good${warnings ? ` (${warnings} warning${warnings === 1 ? '' : 's'})` : ''}`)
 process.exit(errors ? 1 : 0)

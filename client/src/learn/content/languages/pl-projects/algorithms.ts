@@ -20,7 +20,7 @@ export const ledger: Algorithm = {
   id: 'pl-proj-ledger',
   title: 'Keep the list, work out the rest',
   blurb: 'Amounts go into a list. 0 takes the newest one back.',
-  legend: { active: 'being read', found: 'just kept', removed: 'refused' },
+  legend: { active: 'being read', pick: 'just kept', removed: 'refused' },
   inputs: [{ name: 'amounts', label: 'Amounts (0 takes one back)', type: 'array', default: '120, 40, 0, -5, 60', maxLen: 6, min: -99, max: 999 }],
   random: () => ({ amounts: [rint(5, 90), rint(5, 90), rint(0, 1) ? 0 : rint(5, 90), rint(0, 1) ? -rint(1, 9) : rint(5, 90), 0, rint(5, 90)].join(', ') }),
   code: {},
@@ -40,11 +40,12 @@ export const ledger: Algorithm = {
           t.step('undo', back === undefined ? '0, but nothing is left to take back.' : `0 takes back the newest: ${back} is gone.`)
         } else if (n < 1) {
           I.role(i, 'removed')
+          t.print('refused')
           t.step('refuse', `${n} is no expense. It is refused, and the list stays as it is.`)
         } else {
           kept.push(n)
           K.push(n)
-          K.role(K.length - 1, 'found')
+          K.role(K.length - 1, 'pick')
           t.step('keep', `${n} goes to the end of the list.`)
         }
       })
@@ -52,7 +53,7 @@ export const ledger: Algorithm = {
       K.clear()
       const positive = amounts.filter((n) => n > 0)
       t.ask({ q: 'What is the total now?', answer: String(sum(kept)), wrong: [String(sum(positive)), String(sum(amounts)), String(kept.length)], why: 'Only what is still in the list counts.' })
-      t.print(`total ${sum(kept)}`)
+      t.print(String(sum(kept)))
       t.step('total', 'The total is worked out from the list, once, at the end.')
     })
   },
@@ -66,7 +67,7 @@ export const report: Algorithm = {
   id: 'pl-proj-report',
   title: 'Add up, then put in order',
   blurb: 'Six expenses become three sums, the largest first.',
-  legend: { active: 'being added', found: 'in its place' },
+  legend: { active: 'being added', pick: 'the largest' },
   inputs: [{ name: 'amounts', label: 'Six amounts', type: 'array', default: '40, 120, 20, 30, 60, 30', maxLen: 6, min: 1, max: 999 }],
   random: () => ({ amounts: Array.from({ length: 6 }, () => rint(1, 9) * 10).join(', ') }),
   code: {},
@@ -98,12 +99,11 @@ export const report: Algorithm = {
       ranked.forEach((name, i) => {
         S.set(i, 0, name)
         S.set(i, 1, sums.get(name)!)
-        S.role(i, 0, 'found')
-        S.role(i, 1, 'found')
       })
+      S.role(0, 1, 'pick')
       t.step('sort', 'The largest sum moves to the top.')
       S.clear()
-      t.print(ranked.map((name) => `${name} ${sums.get(name)}`).join(', '))
+      ranked.forEach((name) => t.print(`${name} ${sums.get(name)}`))
       t.step('print', 'Now a loop prints one line for each row.')
     })
   },
@@ -115,7 +115,7 @@ export const clean: Algorithm = {
   id: 'pl-proj-clean',
   title: 'The, the and the! are one word',
   blurb: 'Each piece of text is made small and loses its marks before it is counted.',
-  legend: { active: 'being cleaned', found: 'new word' },
+  legend: { active: 'being cleaned', compare: 'known already', pick: 'new word' },
   inputs: [{ name: 'text', label: 'Text (up to 6 words)', type: 'string', default: 'The sea, the SEA!' }],
   random: () => ({ text: ['Big sea. The big SEA!', 'One, two, one', 'So so - SO!', 'To be, or not to'][rint(0, 3)] }),
   code: {},
@@ -134,20 +134,20 @@ export const clean: Algorithm = {
         if (i === pieces.length - 1)
           t.ask({ q: `Is "${p}" a new word?`, answer: word !== '' && !seen.includes(word) ? 'Yes' : 'No', wrong: [word !== '' && !seen.includes(word) ? 'No' : 'Yes'] })
         P.set(i, word)
-        if (word === '') t.step('empty', `"${p}" has no letters, so nothing is left. It is no word.`)
+        if (word === '') t.step('empty', `"${p}" has no letter from a to z, so nothing is left to count.`)
         else if (seen.includes(word)) {
-          W.role(seen.indexOf(word), 'active')
+          W.role(seen.indexOf(word), 'compare')
           t.step('old', `"${p}" becomes ${word}. That one is known.`)
         } else {
           seen.push(word)
           W.push(word)
-          W.role(W.length - 1, 'found')
+          W.role(W.length - 1, 'pick')
           t.step('new', `"${p}" becomes ${word}. A new word.`)
         }
       })
       P.clear()
       W.clear()
-      t.print(`different ${seen.length}`)
+      t.print(String(seen.length))
       t.step('print', `${pieces.length} pieces of text, ${seen.length} different ${seen.length === 1 ? 'word' : 'words'}.`)
     })
   },
@@ -159,7 +159,7 @@ export const index: Algorithm = {
   id: 'pl-proj-index',
   title: 'Every word remembers its lines',
   blurb: 'One walk through the text fills the counts and the line numbers together.',
-  legend: { active: 'being read', found: 'changed now' },
+  legend: { active: 'being read', compare: 'changed now' },
   inputs: [],
   code: {},
   run: () => {
@@ -186,16 +186,16 @@ export const index: Algorithm = {
           I.set(at, 0, w)
           I.set(at, 1, count.get(w)!)
           I.set(at, 2, known.join(' '))
-          I.role(at, 1, 'found')
-          if (add) I.role(at, 2, 'found')
+          I.role(at, 1, 'compare')
+          if (add) I.role(at, 2, 'compare')
           t.step(add ? 'line' : 'count', add ? `${w}: count ${count.get(w)}, and line ${r + 1} joins its list.` : `${w}: count ${count.get(w)}. Line ${r + 1} is in the list already.`)
         }),
       )
       L.clear()
       I.clear()
       t.step('done', 'One walk, two answers: how often, and where.')
-      t.print('sea 3: 1 3')
-      t.step('print', 'The three words used most are looked up here.')
+      t.print('sea 1 3')
+      t.step('print', 'The word used most is looked up, and its lines are printed.')
     })
   },
 }
@@ -263,7 +263,7 @@ export const lamp: Algorithm = {
   id: 'pl-proj-lamp',
   title: 'The key, the door and the lamp',
   blurb: 'Fetch the key, open the door, and be out before the oil is used up.',
-  legend: { active: 'you', removed: 'closed', found: 'just happened' },
+  legend: { active: 'you', removed: 'closed' },
   inputs: [{ name: 'oil', label: 'Oil (steps of light)', type: 'number', default: '6', min: 1, max: 9 }],
   random: () => ({ oil: String(rint(3, 9)) }),
   code: {},
@@ -272,7 +272,7 @@ export const lamp: Algorithm = {
     return trace((t) => {
       const row = ['k', '.', 'D', '.', 'X']
       const M = t.grid('map', [[...row]])
-      const O = t.array('oil', Array.from({ length: oil }, () => 'o'), { label: 'oil left', inline: true })
+      const O = t.array('oil', Array.from({ length: oil }, (_, i) => i + 1), { label: 'oil left, in steps', inline: true })
       let at = 1
       let key = false
       let steps = 0
@@ -294,7 +294,6 @@ export const lamp: Algorithm = {
         M.set(0, at, '@')
         M.role(0, at, 'active')
         if (here === 'X') {
-          t.print(`out, steps ${steps}`)
           t.step('out', `You are out, after ${steps} steps.`, say())
           return
         }
@@ -302,7 +301,6 @@ export const lamp: Algorithm = {
         if (here === 'k') key = true
         const what = here === 'k' ? 'One step west: the key is yours.' : here === 'D' ? 'With the key, the door is open.' : 'One step east.'
         if (steps === oil) {
-          t.print(`dark, steps ${steps}`)
           t.step('dark', `${what} That was the last oil. Dark!`, say())
           return
         }

@@ -19,7 +19,24 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.rs                        @start
+// main.rs, all in one file    @start
+fn tax(amount: i32) -> i32 {
+  amount * 5 / 100
+}
+fn total(price: i32,
+         n: i32) -> i32 {
+  let amount = price * n;
+  amount + tax(amount)
+}
+fn show(amount: i32) {
+  println!("to pay: {amount}");
+}
+fn main() {
+  let amount = total({=price}, 3);
+  show(amount);
+}
+@@ total
+// main.rs
 mod prices;                    // @join
 mod report;
 let amount =                   // @call
@@ -46,7 +63,7 @@ pub fn show(amount: i32) {     // @show
     'pl-mod-door': {
       code: prog`
 // prices.rs                           @start
-fn tax(amount: i32) -> i32 {        // @inner,free
+fn tax(amount: i32) -> i32 {        // @inner
   amount * 5 / 100
 }
 pub fn total(amount: i32) -> i32 {
@@ -57,6 +74,18 @@ pub fn total(amount: i32) -> i32 {
 mod prices;                         // @open
 let pay = prices::total({=price});  // @back
 let t = prices::tax({=price});      // @closed
+@@ free
+// prices.rs
+fn vat(amount: i32) -> i32 {  // @free
+  amount * 5 / 100
+}
+pub fn total(amount: i32) -> i32 {
+  amount + vat(amount)
+}
+
+// main.rs
+mod prices;
+let pay = prices::total({=price});
 `,
       words: { main: 'main.rs', prices: 'prices.rs', start: 'main', tax: 'tax', newTax: 'vat' },
     },
@@ -75,23 +104,40 @@ cargo build                    // @again
     'pl-mod-circle': {
       code: prog`
 // main.rs
-println!("{}", cart::pay());   // @start
+println!("{}", cart::pay());  // @start
 
 // cart.rs
-use crate::offers;             // @there
-pub fn price() -> i32 { 200 }  // @look
+use crate::offers;            // @there
+pub fn price() -> i32 { 200 }
 pub fn pay() -> i32 {
   price() - offers::offer()
 }
-
+@@ back
 // offers.rs
 use crate::cart;               // @back,stuck
 pub fn offer() -> i32 {
   cart::price() / 10
 }
 
+// cart.rs
+pub fn price() -> i32 { 200 }  // @look
+@@ move
 // prices.rs
 pub fn price() -> i32 { 200 }  // @move,done
+
+// cart.rs
+use crate::offers;
+use crate::prices;
+pub fn pay() -> i32 {
+  prices::price()
+    - offers::offer()
+}
+
+// offers.rs
+use crate::prices;
+pub fn offer() -> i32 {
+  prices::price() / 10
+}
 `,
       words: { main: 'main.rs', cart: 'cart.rs', offers: 'offers.rs', prices: 'prices.rs', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
