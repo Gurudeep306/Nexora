@@ -1431,6 +1431,7 @@
       "verification": "/26 block = 64 addresses, e.g. x.x.x.0–x.x.x.63; hosts .1–.62 → 62."
     },
     "it-2004-it-27": {
+      "shortcut": "The address is given to the card in the factory, not by a network. So it is unique everywhere: take the largest network, the Internet.\n\n- **Works when:** the question asks for the hardware (Ethernet, MAC) address.\n- **Fails when:** it asks where the address is **used**. A frame, and the MAC address in it, never leaves its own LAN.",
       "approach": "An Ethernet (MAC) address is burned in by the manufacturer from an IEEE-assigned OUI block, so it is globally unique.",
       "concepts": [
         "MAC address",
