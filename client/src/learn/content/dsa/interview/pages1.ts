@@ -28,6 +28,17 @@ export const solvingRoutine: Page = {
         { term: 'One pass', md: 'Walking over the data once.' },
       ],
     },
+    { t: 'viz', algo: 'int-rush-vs-plan', caption: 'The same mistake in both rows. Look at the minute in which it is found.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can go wrong first?', md: 'I solve another problem than the one that was asked. So say it back in my own words, and ask about what is unclear.' },
+        { ask: 'How do I notice that I understood it?', md: 'I work out one small example **by hand**. If the answer is not the expected one, it has cost me two minutes.' },
+        { ask: 'What do I say when I have no good idea?', md: 'The slow way. It is always there, it is correct, and it shows what is asked. Now I have something to improve.' },
+        { ask: 'What do I improve?', md: 'Look at the innermost loop. Which question does it ask again and again? Can something remember the answer?' },
+        { ask: 'So what is the routine?', md: 'Restate, example, slow way, improve, code, test. Each step is there to find a mistake **before the next step makes it dear**.' },
+      ],
+    },
     {
       t: 'steps',
       title: 'The routine',
@@ -138,6 +149,32 @@ int two_sum(const long long *a, int n, long long target, int *oi, int *oj) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'The questions to ask',
+          ask: '"Given a list of meetings, find the free time." Before you think of any solution: what do you ask?',
+          work: [
+            'Are the meetings sorted? May they overlap?',
+            'Does time before the first meeting count?',
+            'Two that touch, 9–10 and 10–11: is there free time in between?',
+            'What do I return when there is none?',
+          ],
+          answer: 'at least these four, and each one can change the program',
+        },
+        {
+          title: 'From the slow way to a better one',
+          ask: 'Is there a value that appears twice in a list of 100,000? The slow way compares all pairs. What does the inner loop ask, and what remembers the answer?',
+          work: [
+            'The inner loop asks: "have I seen this value before?"',
+            'A set answers that in one step.',
+            'Walk once: is it in the set? If not, put it in.',
+          ],
+          answer: 'a set; about 100,000 steps in place of 5 billion',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'interview',
       title: 'Questions worth asking first',
@@ -185,6 +222,17 @@ export const patternRecognition: Page = {
         { term: 'Clue', md: 'A word or a limit in the problem that points to a pattern.' },
         { term: 'Contiguous', md: 'Next to each other, without gaps: a stretch of the array.' },
         { term: 'Monotone', md: 'It changes only one way. Once "yes", it stays "yes".' },
+      ],
+    },
+    { t: 'viz', algo: 'int-same-problem', caption: 'Three stories fall together when you cover the names. The fourth one looks the same, but it is not.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is the same in problems I have solved?', md: 'Not the stories. Knights, words and stations have nothing in common. The **questions** about them do.' },
+        { ask: 'Which questions tell the most?', md: 'What are the things? What is one step, and what does it cost? What is wanted: the fewest, all of them, how many, yes or no?' },
+        { ask: 'What else is written there?', md: 'Small words: *sorted*, *in a row*, *connected*, *at most k*. Each one allows a method that would be wrong without it.' },
+        { ask: 'And the size of n?', md: 'It says how fast I have to be. That rules out half of the ideas before I begin.' },
+        { ask: 'So what do I do?', md: 'Cover the story, write down things, step, wanted and n. Then look at the table of clues, and **check** the condition of the method.' },
       ],
     },
     {
@@ -286,6 +334,31 @@ long long first_true(long long lo, long long hi, int (*ok)(long long)) {
         { place: 'When the clue misleads', md: 'A pattern is a first guess. Check what it needs before you trust it.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which pattern?',
+          ask: '"Ships must carry 500 parcels within 7 days, in the given order. How small can the ship be?"',
+          work: [
+            'The question: the smallest size that works.',
+            'If a ship of size x is large enough, then every larger one is too.',
+            'Yes and no do not alternate: no, no, no, yes, yes.',
+          ],
+          answer: 'binary search on the answer',
+        },
+        {
+          title: 'One word is different',
+          ask: '"The longest stretch with a sum of at most 100." Once all numbers are positive, and once some are negative. Is it the same pattern?',
+          work: [
+            'Positive: a longer stretch has a larger sum. So a window can grow and shrink.',
+            'Negative: a longer stretch may have a smaller sum. The window no longer knows when to shrink.',
+            'Then running totals are needed.',
+          ],
+          answer: 'no; a window for the first, prefix sums for the second',
+        },
+      ],
+    },
     { t: 'check', ids: ['int-q-clue-match', 'int-q-pattern-negatives', 'int-q-pattern-k-closest', 'int-q-monotone-answer'] },
     {
       t: 'deeper',
@@ -328,6 +401,17 @@ export const talking: Page = {
         { term: 'Invariant', md: 'A sentence that stays true the whole time, such as "no letter repeats inside my window".' },
         { term: 'Hint', md: 'A small push from the interviewer. It is an offer of help, not a mark against you.' },
         { term: 'Trade-off', md: 'Something you win and something you pay for it, such as time against memory.' },
+      ],
+    },
+    { t: 'viz', algo: 'int-hint-line', caption: 'One sentence at the right moment, and the interviewer can help.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the interviewer want to know?', md: 'Not only whether it works. How do you think, and what is it like to work with you?' },
+        { ask: 'What can they see while I am silent?', md: 'Nothing. Somebody who is thinking well looks exactly like somebody who is stuck.' },
+        { ask: 'Should I say everything, then?', md: 'No. "Now I write a for loop" helps nobody. Say what I **decide**, and why: that is where mistakes sit.' },
+        { ask: 'And when I am stuck?', md: 'Say that, too. "The slow way reads the list again for each value. I am looking for something that remembers." Now a hint can come.' },
+        { ask: 'So what is the habit?', md: 'One sentence before each step: what I do, why, and what stays true. Then do it.' },
       ],
     },
     {
@@ -428,6 +512,31 @@ export const talking: Page = {
         { place: 'Pair programming', md: 'Two people at one screen work this way: one types and says what, the other listens and checks.' },
         { place: 'Code reviews', md: '"Why did you do it like this?" is the most common question. The habit gives you the answer.' },
         { place: 'Pilots', md: 'They call out important settings aloud, so that the other pilot can catch a mistake.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Make it better',
+          ask: 'You say: "I\'ll use a map here." What is missing?',
+          work: [
+            'What does it hold? "From each value to its place."',
+            'Why? "So I can see in one step whether the partner came before."',
+            'What does it cost? "One walk, and memory for n entries."',
+          ],
+          answer: 'what it holds, why, and what it costs',
+        },
+        {
+          title: 'A hint has come',
+          ask: 'The interviewer says: "What if the list were sorted?" What do you say?',
+          work: [
+            'It is not a quiz question. It is a sign for the direction.',
+            'Think aloud: "Then equal values stand together, and I could move two pointers."',
+            'Then check: "Sorting costs n log n. Is that all right here?"',
+          ],
+          answer: 'say what it would make possible, and what it costs',
+        },
       ],
     },
     {

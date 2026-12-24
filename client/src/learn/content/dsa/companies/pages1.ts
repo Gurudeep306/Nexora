@@ -28,6 +28,17 @@ export const serviceTests: Page = {
         { term: 'Armstrong number', md: 'The sum of its digits, each raised to the number of digits, gives the number itself. 153 is one.' },
       ],
     },
+    { t: 'viz', algo: 'co-check-digit', caption: 'One loop takes the number apart. Change a digit, and see whether the check notices.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Hundreds of old questions. What do they share?', md: 'Most are either a shape made of stars and numbers, or a number that has to be taken apart.' },
+        { ask: 'How do I get a shape into a program?', md: 'Do not look at the shape. Look at **one row** and count: how many spaces, how many stars? Do the same for the next row.' },
+        { ask: 'And then?', md: 'Compare the counts with the number of the row. 3, 2, 1, 0 spaces in rows 1 to 4: that is 4 minus the row.' },
+        { ask: 'How do I take a number apart?', md: 'The last digit is what is left after dividing by 10. Dividing by 10 drops it. Repeat until nothing is left.' },
+        { ask: 'So what is the method?', md: 'Small table first, then the formula, then one loop for each column. A new question is only a **new formula**.' },
+      ],
+    },
     {
       t: 'steps',
       title: 'What the test usually looks like',
@@ -128,6 +139,31 @@ export const serviceTests: Page = {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'A shape from a table',
+          ask: 'Row 1: 1 star, row 2: 3 stars, row 3: 5 stars, with 4 rows in the middle of the screen. How many spaces and stars does row r have?',
+          work: [
+            'Stars: 1, 3, 5, so two more each time: 2r − 1.',
+            'Row 4 has 7 stars and no space. Row 1 has 3 spaces.',
+            'Spaces: 3, 2, 1, 0.',
+          ],
+          answer: '4 − r spaces and 2r − 1 stars',
+        },
+        {
+          title: 'Is it the same backwards?',
+          ask: 'Turn 1221 round with % and /, and compare.',
+          work: [
+            'r = 0. Digit 1: r = 1. Digit 2: r = 12.',
+            'Digit 2: r = 122. Digit 1: r = 1221.',
+            'Each step is r = r × 10 + digit.',
+          ],
+          answer: 'yes, 1221 is a palindrome',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'tip',
       title: 'Partial marks are real marks',
@@ -173,6 +209,17 @@ export const serviceArraysStrings: Page = {
         { term: 'Pass', md: 'One walk over the data from start to end.' },
         { term: 'In place', md: 'Changing the array itself, without a second one.' },
         { term: 'Anagram', md: 'The same letters in another order: *listen* and *silent*.' },
+      ],
+    },
+    { t: 'viz', algo: 'co-votes', caption: 'The papers are read once. After that, the board answers every question.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the simple way read again and again?', md: 'The whole text, once for each letter. The text does not change, so it says the same thing every time.' },
+        { ask: 'What do I want to know about each letter?', md: 'One number: how often it comes. So write that number down once.' },
+        { ask: 'Where do I write it, so that I find it at once?', md: 'On a board with one place for each letter. For the letters a to z, 26 places are enough.' },
+        { ask: 'Can I decide while I am counting?', md: 'Often not. The first letter looks lonely until its partner comes, and that may be at the very end.' },
+        { ask: 'So what is the method?', md: 'One walk to **count**, then a second one to decide. Two walks are still far less than one for each letter.' },
       ],
     },
     {
@@ -262,6 +309,31 @@ export const serviceArraysStrings: Page = {
         { place: 'Word counts', md: 'The most used words of a text come from a map from word to count.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The same letters?',
+          ask: 'Can "listen" be turned into "silent"? How do you check that without trying out orders?',
+          work: [
+            'Count the letters of the first word: one each of l, i, s, t, e, n.',
+            'Take one away for each letter of the second word.',
+            'Every count must end at 0.',
+          ],
+          answer: 'yes, all counts are 0',
+        },
+        {
+          title: 'Which number is missing?',
+          ask: 'The numbers 1 to 6 should be there, but only 3, 1, 6, 2, 5 came. Which is missing, without sorting?',
+          work: [
+            '1 + 2 + 3 + 4 + 5 + 6 = 21.',
+            '3 + 1 + 6 + 2 + 5 = 17.',
+            '21 − 17.',
+          ],
+          answer: '4',
+        },
+      ],
+    },
     { t: 'check', ids: ['co-q-count-table', 'co-q-second-equal', 'co-q-rotate-mod', 'co-q-anagram-count'] },
     {
       t: 'deeper',
@@ -300,6 +372,17 @@ export const productOa: Page = {
         { term: 'Time limit exceeded', md: 'The program was stopped because it took too long, even if its answer was right.' },
         { term: 'Prefix sum', md: 'The total from the start up to here.' },
         { term: 'Remainder', md: 'What is left after dividing by k. Two totals with the same remainder differ by a multiple of k.' },
+      ],
+    },
+    { t: 'viz', algo: 'co-bank', caption: 'Do not look for stretches. Look for the same number twice.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the simple way do?', md: 'It takes each start, and adds up to each end. For 10⁵ values these are billions of stretches.' },
+        { ask: 'What is worked out again and again?', md: 'Sums that begin at the same place. A **running total** has them all: one stretch is one total minus another.' },
+        { ask: 'When is a stretch 0?', md: 'When both totals are equal. So the question about stretches has become a question about equal numbers.' },
+        { ask: 'How do I find equal numbers quickly?', md: 'A map: how often did this total come before? Each earlier one gives a stretch that ends here.' },
+        { ask: 'So what is the method?', md: 'One walk with a running total and a map. For "can be divided by k", keep only the **remainder** of the total.' },
       ],
     },
     {
@@ -380,6 +463,31 @@ for (let i = 0; i < n; i++) a.push(Number(data[p++]));   // BigInt above 2^53
         { place: 'Bank statements', md: '"Between which two days did the balance change by exactly this amount?" compares running totals.' },
         { place: 'Large files', md: 'In a program that reads millions of lines, slow reading can cost more than the method itself.' },
         { place: 'Real services', md: 'Requests have time limits too. An answer that comes too late is no answer.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'As many wins as losses',
+          ask: 'W L L W W L. How many stretches have as many wins as losses?',
+          work: [
+            'Count a win as +1, and a loss as −1. Now a sum of 0 is wanted.',
+            'Totals: 0, 1, 0, −1, 0, 1, 0.',
+            '0 comes 4 times: 6 pairs. 1 comes twice: 1 pair.',
+          ],
+          answer: '7 stretches',
+        },
+        {
+          title: 'Will it fit?',
+          ask: '100,000 values of up to 1,000,000,000 are added up. Which kind of number do you need?',
+          work: [
+            '10⁵ × 10⁹ = 10¹⁴.',
+            'A 32-bit number ends at about 2.1 × 10⁹.',
+            'A 64-bit number goes up to about 9.2 × 10¹⁸.',
+          ],
+          answer: '64 bits',
+        },
       ],
     },
     {

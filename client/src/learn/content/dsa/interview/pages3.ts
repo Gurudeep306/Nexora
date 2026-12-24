@@ -28,6 +28,17 @@ export const timedMocks: Page = {
         { term: 'Monotonic stack', md: 'A stack whose values only fall, or only rise, from bottom to top.' },
       ],
     },
+    { t: 'viz', algo: 'int-clock', caption: 'Two parts are late. When is it still possible to do something about it?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I run out of time, although I can solve the problem?', md: 'Because I look for the best way for too long. While I search, the clock does not feel real.' },
+        { ask: 'When would I like to know that I am behind?', md: 'As early as possible. So I need marks on the way: what should be ready at minute 5, 10 and 20?' },
+        { ask: 'What do I do when I am behind?', md: 'Choose something smaller. A slow program that works is worth more than half a fast one.' },
+        { ask: 'What must never be cut?', md: 'The last minutes for a test. Many programs fail because of one small thing that one run would have shown.' },
+        { ask: 'So how do I practise?', md: 'With a real clock, and the same parts every time. Afterwards write down **which part** took too long, and practise that one.' },
+      ],
+    },
     {
       t: 'md',
       md: `| Minutes | Do this |
@@ -130,6 +141,31 @@ export const timedMocks: Page = {
         { place: 'Pilots', md: 'They practise emergencies in a simulator, so that the first real one is not the first one.' },
         { place: 'Exams', md: 'People who have sat full papers against the clock know which question to leave.' },
         { place: 'Speakers', md: 'A talk that was never timed nearly always runs over.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two problems in 45 minutes',
+          ask: 'One is medium and one is hard. It is minute 25, and the medium one is almost ready. What do you do?',
+          work: [
+            'Finish it and test it: about 5 minutes, so minute 30.',
+            '15 minutes are left for the hard one.',
+            'That is enough to say the slow way, its cost, and to write it.',
+          ],
+          answer: 'finish and test the first one, then the slow way for the second',
+        },
+        {
+          title: 'Read your own notes',
+          ask: 'Four mocks. "Improve" took 18, 21, 9 and 19 minutes, with 10 planned. All other parts were in time. What do you practise next?',
+          work: [
+            'Coding and testing are fine.',
+            'The time goes into finding the idea.',
+            'So practise only that: 10 minutes for each problem, name the method, do not write code.',
+          ],
+          answer: 'finding the pattern, without coding',
+        },
       ],
     },
     { t: 'check', ids: ['int-q-time-split', 'int-q-stuck-minutes', 'int-q-mock-review', 'int-q-stack-cost'] },
