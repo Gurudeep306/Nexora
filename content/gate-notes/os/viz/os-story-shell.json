@@ -1,0 +1,333 @@
+{
+ "version": 1,
+ "title": "What happens when you type ls",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A terminal waits for a command. The program behind it is called the shell. Its process number here is 100.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "term",
+   "label": "$ _",
+   "size": 17,
+   "mono": true,
+   "x": 30,
+   "y": 20,
+   "w": 580,
+   "h": 56,
+   "narrow": {
+    "x": 15,
+    "y": 15,
+    "w": 310
+   }
+  },
+  {
+   "type": "icon",
+   "id": "sh",
+   "icon": "terminal",
+   "label": "Shell, pid 100",
+   "cx": 150,
+   "cy": 140,
+   "r": 28,
+   "narrow": {
+    "cx": 85,
+    "cy": 130
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ch",
+   "icon": "terminal",
+   "label": "Shell, pid 101",
+   "hidden": true,
+   "cx": 490,
+   "cy": 140,
+   "r": 28,
+   "narrow": {
+    "cx": 255,
+    "cy": 130
+   }
+  },
+  {
+   "type": "box",
+   "id": "mp",
+   "label": "memory: shell",
+   "size": 14,
+   "x": 60,
+   "y": 205,
+   "w": 180,
+   "h": 50,
+   "narrow": {
+    "x": 15,
+    "y": 215,
+    "w": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "mc",
+   "label": "memory: shell",
+   "size": 14,
+   "hidden": true,
+   "x": 400,
+   "y": 205,
+   "w": 180,
+   "h": 50,
+   "narrow": {
+    "x": 185,
+    "y": 215,
+    "w": 140
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "fk",
+   "hidden": true,
+   "from": "sh",
+   "to": "ch"
+  },
+  {
+   "type": "text",
+   "id": "st",
+   "text": "",
+   "size": 15,
+   "mono": true,
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 320
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 335,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 415
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You type ls and press Enter. The shell must start another program, but it must also survive to show the next prompt.",
+   "patches": [
+    {
+     "id": "term",
+     "set": {
+      "label": "$ ls"
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Start ls, but stay alive"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "fork: the shell copies itself. Process 101 is the child, with a copy of the same memory. Both continue at the same line.",
+   "patches": [
+    {
+     "id": "fk",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "mc",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "fork()"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two equal processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "How do they know who is who? fork gives each a different answer: the parent gets 101, the child gets 0.",
+   "patches": [
+    {
+     "id": "st",
+     "set": {
+      "text": "parent: 101, child: 0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The return value tells them"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "exec: the child throws away its copy of the shell and loads the program ls. It is still process 101, with a new program inside.",
+   "patches": [
+    {
+     "id": "fk",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "mc",
+     "set": {
+      "label": "memory: ls",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "label": "ls, pid 101"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "exec(ls)"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same process, new program"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "wait: the shell stops here until its child has finished. It uses no CPU while it waits.",
+   "patches": [
+    {
+     "id": "sh",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "wait()"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The parent waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ls prints the file names and calls exit with status 0: all went well. Its memory is freed, only the small note with the status is left.",
+   "patches": [
+    {
+     "id": "term",
+     "set": {
+      "label": "notes.txt  photo.png"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "mc",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "exit(0)"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The child leaves a note"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The shell picks up the note, and the last trace of process 101 is removed. Then it shows the prompt again.",
+   "patches": [
+    {
+     "id": "term",
+     "set": {
+      "label": "$ _"
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ch",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "status 0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Ready for the next command"
+     }
+    }
+   ]
+  }
+ ]
+}

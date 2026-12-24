@@ -1,0 +1,382 @@
+{
+ "version": 1,
+ "title": "Two processes, one wall",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "Two processes want to work together. Each has its own memory, and a wall between them that neither can cross.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "user",
+   "label": "Process A",
+   "cx": 90,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 60,
+    "cy": 55
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "user",
+   "label": "Process B",
+   "cx": 550,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 280,
+    "cy": 55
+   }
+  },
+  {
+   "type": "box",
+   "id": "ma",
+   "label": "x = 5",
+   "size": 15,
+   "mono": true,
+   "x": 25,
+   "y": 130,
+   "w": 130,
+   "h": 50,
+   "narrow": {
+    "x": 10,
+    "y": 120,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "mb",
+   "label": "x = ?",
+   "size": 15,
+   "mono": true,
+   "x": 485,
+   "y": 130,
+   "w": 130,
+   "h": 50,
+   "narrow": {
+    "x": 230,
+    "y": 120,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "wall",
+   "label": "",
+   "size": 13,
+   "tone": "muted",
+   "x": 312,
+   "y": 25,
+   "w": 16,
+   "h": 160,
+   "narrow": {
+    "x": 164,
+    "w": 12,
+    "h": 150
+   }
+  },
+  {
+   "type": "box",
+   "id": "shm",
+   "label": "",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 220,
+   "y": 125,
+   "w": 200,
+   "h": 60,
+   "narrow": {
+    "x": 75,
+    "y": 205,
+    "w": 190,
+    "h": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "ker",
+   "label": "Kernel",
+   "size": 16,
+   "x": 90,
+   "y": 245,
+   "w": 460,
+   "h": 56,
+   "narrow": {
+    "x": 15,
+    "y": 300,
+    "w": 310
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "wa",
+   "hidden": true,
+   "from": "ma",
+   "to": "shm"
+  },
+  {
+   "type": "arrow",
+   "id": "wb",
+   "hidden": true,
+   "from": "shm",
+   "to": "mb"
+  },
+  {
+   "type": "arrow",
+   "id": "sa",
+   "label": "send",
+   "hidden": true,
+   "from": "ma",
+   "to": "ker"
+  },
+  {
+   "type": "arrow",
+   "id": "sb",
+   "label": "receive",
+   "hidden": true,
+   "from": "ker",
+   "to": "mb"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 350,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 430
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Process A has worked out x = 5, and process B needs it. But B cannot look into A's memory. The wall is there to protect both.",
+   "patches": [
+    {
+     "id": "ma",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "B cannot see A's x"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First way: both ask the kernel for one piece of memory that is visible on both sides, like a whiteboard set into the wall.",
+   "patches": [
+    {
+     "id": "ker",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "shm",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "wall",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Shared memory: a whiteboard"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A writes 5 on it, and B reads it. The kernel is not needed any more, and nothing is copied through it. This is the fastest way.",
+   "patches": [
+    {
+     "id": "ker",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "shm",
+     "set": {
+      "label": "x = 5",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "label": "x = 5",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write here, read there"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price: if both write at the same moment, the result can be wrong. The two processes must agree on rules themselves.",
+   "patches": [
+    {
+     "id": "shm",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Fast, but you need rules"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second way: leave the wall closed. A gives the message to the kernel with send. The kernel keeps a copy.",
+   "patches": [
+    {
+     "id": "shm",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "wall",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "label": "x = ?",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "sa",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ker",
+     "set": {
+      "label": "Kernel holds: 5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Message passing: a waiter"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When B calls receive, the kernel hands it the copy. Two copies make it slower, but A and B never touch the same memory.",
+   "patches": [
+    {
+     "id": "sa",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "sb",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ker",
+     "set": {
+      "label": "Kernel",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "mb",
+     "set": {
+      "label": "x = 5",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Slower, but orderly"
+     }
+    }
+   ]
+  }
+ ]
+}

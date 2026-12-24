@@ -22,36 +22,79 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a busy restaurant kitchen. The kitchen itself — the stoves, the pantry, the refrigerator, the order tickets — is one thing, built once. The cooks are many: each cook works through the orders, but every cook reaches into the **same** pantry and reads the **same** tickets. Each cook, though, keeps a private cutting board with their own half-chopped ingredients, and each cook is standing at their own step of their own recipe. If one cook's phone rings and they step out, the others keep cooking — the kitchen does not stop.
+You type in a document. While you type, a red line appears under a misspelt word, the file saves itself, and a picture is still loading. All of this happens in *one* program, on *one* document.
 
-A **process** is the kitchen; a **thread** is a cook. This lesson builds the whole idea: what a thread is, what the threads of one process share and what each keeps private, why operating systems added them (the costs they avoid), the difference between user-level and kernel-level threads, the three multithreading models, and the POSIX `pthread` calls you can run today. GATE has asked about this split — especially *what threads share* — in almost every recent paper, so we end with all nine thread PYQs of this chapter walked through.
+If the program could do only one thing at a time, your typing would stop during every save. If it were split into separate processes, each would have its own copy of the document. This lesson is about the third way: several workers inside one process.
+
+:::why{#why-thread}
+- **The problem:** one program has several things to do at once, and all of them need the same data.
+- **The obvious way:** make one process for each job with `fork()`.
+- **Where it hurts:** every process has its own memory. The spell checker would check an old copy of your text. Each process also costs a new address space, and switching between them is slow.
+- **The idea:** keep one process and one memory, but let several **threads** run through its code at the same time. Each needs only its own place in the code and its own small notepad.
+:::
+
+:::viz{#story-kitchen-viz spec="os-story-kitchen" mode="animate"}
+:::
+
+:::terms{#terms-thread}
+- **Address space:** all the memory a process may use: code, global variables, heap, stacks.
+- **Stack:** the notepad for function calls, with local variables and return addresses.
+- **Heap:** the memory a program asks for while running, with `malloc` or `new`.
+- **Core:** one of the CPU's workers. A chip with 8 cores can run 8 threads at the same instant.
+- **To block:** to stop and wait for something, such as a disk.
+- **Library:** ready-made code that runs as part of your program, in user mode.
+:::
+
+:::world{#world-thread}
+- **A web server:** many keep a group of threads and give each incoming request to a free one.
+- **A phone app:** one thread draws the screen, others fetch from the network. If the drawing thread is made to wait, the app "freezes".
+- **Chrome mixes both:** separate processes for separate sites, so that one crash or attack stays contained, and several threads inside each.
+- **When not to:** if the parts must be protected from each other, use processes. Threads have no walls between them.
+:::
+
+## One kitchen, several cooks
+
+A **process** is a kitchen. A **thread** is a cook. Walk through an evening:
+
+1. **One cook, one kitchen.** The soup must simmer for ten minutes. The cook stands and waits, and nobody makes the salad.
+2. **Build a second kitchen?** Then the salad gets made. But you pay for a second stove and pantry, and the two cooks cannot use the same pot.
+3. **Hire a second cook for the same kitchen.** Now one watches the soup while the other makes the salad. Both use the same pantry and read the same order tickets.
+4. **What does each cook need alone?** A place in the recipe, two hands, and a cutting board. Nothing else.
+5. **What can go wrong?** Both take the last egg at the same moment. In two kitchens that could not happen.
+
+Points 3 and 4 are the definition of a thread. Point 5 is why the synchronisation chapter exists.
 
 ## Where this fits
 
-This lesson assumes only what every earlier lesson of this chapter established: a process is a program in execution with its own address space. Threads refine that picture — they are units of execution *inside* one address space. The next lesson, inter-process communication, is about processes that do **not** share memory; threads are the opposite case, and the synchronisation chapter after that deals with the dangers of sharing. If you have not read the process lessons yet, read them first — everything here sits on top of "one address space per process".
-
-:::table{#radar title="GATE radar: threads" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 9 (2004, 2007, 2011, 2014, 2017 ×2, 2023, 2024, IT 2004) |
-| Marks | 9 one-mark questions: 7 MCQ, 2 MSQ |
-| Pattern 1 | What threads share vs keep private: 2017-1, 2017-2, IT 2004, 2024 |
-| Pattern 2 | User-level vs kernel-level threads: true/false statements: 2004, 2007, 2014 |
-| Pattern 3 | What the OS keeps per thread: 2011 |
-| Pattern 4 | What a same-process thread context switch saves: 2023 |
-| What examiners test | Shared = address space (code, globals, heap, files); private = stack, registers, PC. ULT: fast switch, blocking call blocks all, no multiprocessor parallelism, invisible to kernel. KLT: per-thread blocking, parallel, slower switch. Thread switch does NOT save the page-table base register |
-:::
+- **You can already:** say what a process owns, and how `fork` makes a second one with its own copy of memory.
+- **What is still missing:** how several activities can work on the *same* memory.
+- **What comes next:** Lesson 7 goes the other way and lets separate processes talk. The synchronisation chapter then deals with the danger you just saw: two workers grabbing one thing.
 
 ## Why processes alone are not enough
 
 :::intuition{#why-threads title="The web server with a thousand tabs" depth="standard"}
-Imagine a web server that must serve 1000 clients at once. With processes only, every client needs its own `fork()`: a new address space, a copied page table, a new PCB in the kernel. Now imagine the same server with threads: one process, and inside it 1000 lightweight workers, each with a small stack, all sharing the server's code, its open sockets and its cache of web pages. If one worker waits for the disk, the other 999 keep serving. That is the entire motivation for threads in one picture.
+A web server must serve 1000 people at once. Compare the two ways:
+
+- **With processes:** 1000 times `fork()`. That is 1000 address spaces, 1000 page tables and 1000 PCBs.
+- **With threads:** one process and 1000 light workers in it. Each has a small stack. All share the server's code, its open connections and its cache of pages.
+
+If one worker waits for the disk, the other 999 go on serving. (Real servers often use fewer threads than this and give each new job to a free one.)
 :::
 
-A process has two separable jobs: it owns **resources** (an address space, open files, a PID) and it is a unit of **execution** (it has a program counter, registers, a stack — it runs). For most of the history of operating systems those two jobs were glued together: one process = one execution. Threads unglued them: the process stays the resource-owning container, and one or more threads are the things that actually execute.
+Look at what we really did. A process was always two things glued together:
+
+- it **owns** things: an address space, open files, a PID;
+- it **runs**: it has a program counter, registers and a stack.
+
+Threads take the two apart. The process stays the owner, and one or more threads do the running.
 
 :::definition{#thread-def term="Thread" depth="standard"}
-A **thread** is a basic unit of CPU execution inside a process. It has its own **program counter**, **register set**, **stack** and **thread id**, but it shares with the other threads of its process the **code segment**, the **data segment (global variables)**, the **heap**, the **open files** and, in general, the whole **address space**. A traditional process has exactly one thread and is called a **single-threaded process**; a process with several threads is **multithreaded**.
+A **thread** is a basic unit of CPU execution inside a process.
+
+- **Its own:** program counter, register set, stack and thread id.
+- **Shared** with the other threads of its process: code segment, data segment (global variables), heap, open files, and in general the whole **address space**.
+
+A traditional process has exactly one thread and is called **single-threaded**. With several threads it is **multithreaded**.
 :::
 
 :::viz{#one-process-viz spec="os-threads-one-process" mode="animate" depth="standard"}
@@ -62,7 +105,12 @@ The books describe the same split in one line: a process is a grouping of resour
 **Why it matters in GATE:** the shared/private split is the single most-asked thread fact (2017 ×2, IT 2004, 2024). **Common mistake:** saying threads share "everything" — they do not; the stack, registers and PC are per thread, and that is exactly what the 2017 questions test.
 
 :::trick{#trick-shared title="Shortcut: shared = address space, private = CPU state" depth="standard"}
-For any "do threads share X?" question, ask one thing: *does X live in the address space or in the CPU?* Address space (code, globals, heap, open files, page table) → **shared**. CPU state (PC, registers, stack pointer, stack, thread-local data) → **private**. *Worked use:* GATE 2017-2 lists program counter, stack, address space, registers — only "address space" lives in the address space, so the answer is III only (B). IT 2004 asks the complement — the stack is CPU-side, so "stack" is NOT shared (A).
+For any "do threads share X?" question, ask: *does X belong to the kitchen or to one cook?*
+
+- **The kitchen** (code, globals, heap, open files, page table) → **shared**.
+- **One cook** (PC, registers, stack pointer, stack, thread-local data) → **private**.
+
+*Worked use:* GATE 2017-2 lists program counter, stack, address space, registers. Only the address space belongs to the kitchen, so the answer is III only (B). IT 2004 asks the opposite: the stack is one cook's own, so it is NOT shared (A).
 :::
 
 ::::example{#ex-server-cost level="easy" title="A thousand clients: fork vs thread" depth="standard"}
@@ -136,11 +184,16 @@ A thread is the execution unit inside a process's resource container. Creating a
 ## What threads share and what each keeps private
 
 :::intuition{#shared-private title="One pantry, many cutting boards" depth="standard"}
-Back to the kitchen: the pantry, the stoves and the order tickets are shared by all cooks — one pantry. But each cook's cutting board with their chopped onions is theirs alone; another cook never reaches onto it. In the same way, all threads of a process read and write the **same** memory (globals, heap), while each thread's **stack** holds its own local variables and return addresses.
+Sort the things in the kitchen by asking what would go wrong if two cooks had to share them:
+
+- **One pantry is fine.** Both may take flour from it. So all threads read and write the **same** globals and heap.
+- **One cutting board is not.** Your onions would land in my dessert. So each thread has its own **stack**, with its own local variables and return addresses.
+- **One place in the recipe is not.** You are at step 3, I am at step 7. So each thread has its own **program counter**.
 :::
 
 :::definition{#shared-private-def term="Shared vs private resources of a process" depth="standard"}
-The threads of one process **share**: the code (text) segment, the data segment (global variables), the heap, the open files and other OS resources (the file-descriptor table, signal handlers, the PID), and the address space itself — one page table. Each thread **keeps private**: its own stack, its register set (including the program counter and stack pointer), its thread id, its thread-local storage and (in POSIX) its own signal mask.
+- **Shared by all threads of a process:** the code (text) segment, the data segment (globals), the heap, the open files, the signal handlers, the PID, and the address space itself, with one page table.
+- **Private to each thread:** its own stack, its registers (with the program counter and stack pointer), its thread id, its thread-local storage and, in POSIX, its own signal mask.
 :::
 
 :::viz{#two-stacks-viz spec="os-threads-two-stacks" mode="animate" depth="standard"}
@@ -265,7 +318,12 @@ Shared: everything in the address space (code, globals, heap, files). Private: s
 ## The benefits of threads
 
 :::intuition{#benefits title="Four things a second cook buys you" depth="standard"}
-One cook in the kitchen is slow to respond when a big order arrives, cannot use the second stove, and re-buys the whole kitchen for every new cook. Four cooks sharing one kitchen: orders get answered immediately (responsiveness), the pantry is used once (resource sharing), hiring a cook is cheap (economy), and with four stoves the kitchen really does four times the work (scalability).
+What does the second cook give you? Four different things, and exam questions name all four:
+
+- **Responsiveness:** a new order is answered at once, even while the soup simmers.
+- **Resource sharing:** one pantry serves everyone.
+- **Economy:** hiring a cook is far cheaper than building a kitchen.
+- **Scalability:** with four stoves, four cooks really cook four dishes at the same time.
 :::
 
 The textbooks list exactly four benefits of multithreading, and GATE statements are built from them:
@@ -359,7 +417,11 @@ Because threads share memory, there are no walls between them: any thread can ov
 :::
 
 :::definition{#thread-costs term="Costs of threads" depth="standard"}
-Threads are not free: (1) **no protection between threads** — one thread's bug can corrupt another's data, since there is no memory protection between them; (2) **synchronization is the programmer's job** — shared data needs locks, and the next chapters are entirely about that; (3) a blocking system call's effect depends on the thread model (user-level: the whole process can block); (4) debugging is harder — the interleaving of threads is not deterministic; (5) one thread's `exit` or fatal error can take down the whole process.
+1. **No protection between threads.** One thread's bug can corrupt another's data.
+2. **Synchronization is your job.** Shared data needs locks. A whole chapter is about that.
+3. **Blocking depends on the thread model.** With user-level threads, one blocking call can stop the whole process.
+4. **Debugging is harder.** The order in which threads take turns differs from run to run.
+5. **They fall together.** If one thread calls `exit` or has a fatal error, the whole process ends.
 :::
 
 :::viz{#race-viz spec="os-threads-counter-race" mode="animate" depth="standard"}
@@ -442,13 +504,20 @@ Threads cost you protection and determinism; in exchange you get cheap communica
 ## User-level vs kernel-level threads
 
 :::intuition{#ult-klt title="Who keeps the rota?" depth="standard"}
-A club of 30 members can keep its own rota in a notebook (the club's secretary schedules who speaks at meetings — the clubhouse management knows nothing about it). Or the clubhouse manager can keep the rota and schedule everyone personally. The first is fast and private but the manager cannot help if the secretary is stuck; the second is slower to change but each member can be handled individually.
+Somebody must decide which thread runs next. Who? Think of a club of 30 members that uses a rented hall:
+
+- **The club keeps its own list.** Changing it is quick, and the hall's manager knows nothing about it. But if the manager says "the club must wait", all 30 wait, because the manager sees only *one* club. (**User-level threads**)
+- **The manager keeps a list of all 30.** Every change needs a walk to the office. But if one member must wait, the other 29 go on. (**Kernel-level threads**)
 :::
 
 The single most important design choice in threading is **who manages the threads**: a library in user space, or the kernel.
 
 :::definition{#ult-def term="User-level threads (ULT)" depth="standard"}
-**User-level threads** are managed entirely by a **thread library in user space**. The kernel knows nothing about them: to the kernel the process looks like one ordinary single-threaded process. Creation, switching, scheduling and synchronization of user threads are all done by library code running in user mode — no system call, no mode switch. The classic model is **many-to-one**: many user threads multiplexed onto one kernel thread.
+**User-level threads** are managed entirely by a **thread library in user space**.
+
+- The kernel knows nothing about them. To it, the process looks like one ordinary single-threaded process.
+- Creating, switching, scheduling and synchronising are done by library code in user mode: no system call, no mode switch.
+- The classic model is **many-to-one**: many user threads on one kernel thread.
 :::
 
 :::definition{#klt-def term="Kernel-level threads (KLT)" depth="standard"}
@@ -591,7 +660,11 @@ ULT: library-managed, invisible to the kernel, fast switches, but a blocking cal
 ## The three multithreading models
 
 :::intuition{#models-intro title="Mapping cooks to stoves" depth="standard"}
-You have some cooks (user threads) and some stoves with a manager's key (kernel threads). You can give all cooks one stove key to share (many-to-one), give every cook their own stove key (one-to-one), or give a few stove keys to a pool of cooks (many-to-many). The mapping decides who blocks whom and how many stoves you can really use.
+Real systems connect the two kinds. Your program has user threads (cooks). The kernel can run only its own kernel threads (stoves). How do you share the stoves out?
+
+- **All cooks use one stove.** One slow pot holds up everybody. (**Many-to-one**)
+- **Each cook has a stove.** Nobody holds up anybody, but every cook costs a stove. (**One-to-one**)
+- **A few stoves for all the cooks.** Whoever is ready takes a free one. (**Many-to-many**)
 :::
 
 :::viz{#many-to-one-viz spec="os-threads-many-to-one" mode="animate" depth="standard"}
@@ -612,7 +685,12 @@ Each user-level thread maps to **one** kernel thread. It gives more concurrency:
 :::
 
 :::definition{#many-to-many term="Many-to-many model" depth="standard"}
-**Many** user-level threads are multiplexed onto a **smaller or equal** number of kernel threads (sometimes called light-weight processes, LWPs). The number of kernel threads can be tuned to the application (e.g. one per CPU). A blocking call blocks only the LWP it runs on, and the library can re-map its user threads onto the remaining LWPs; parallelism is real but bounded by the number of kernel threads. A **two-level model** variant binds some user threads permanently to LWPs and multiplexes only the rest.
+**Many** user-level threads run on a **smaller or equal** number of kernel threads (also called light-weight processes, LWPs).
+
+- The number of kernel threads can be chosen to fit, for example one per CPU.
+- A blocking call blocks only the LWP it runs on. The library can move its other user threads to the remaining LWPs.
+- Parallelism is real, but limited by the number of kernel threads.
+- A **two-level model** also ties some user threads permanently to their own LWP.
 :::
 
 :::table{#models-table title="The three models compared" depth="standard"}
@@ -698,11 +776,23 @@ Many-to-one: cheap, blocks all, no parallelism. One-to-one: kernel-managed, per-
 ## POSIX threads in practice: pthread_create and pthread_join
 
 :::intuition{#pthreads title="Hiring and waiting for a cook" depth="standard"}
-`pthread_create` is the hiring: you hand the new thread its starting routine and one argument, and it starts running concurrently with you. `pthread_join` is the waiting: you block until that specific thread has finished, optionally collecting its return value. Without a join, `main` may exit and kill the whole process while its threads are still working.
+Enough pictures; here is how you do it in C.
+
+- **`pthread_create` hires a cook.** You hand over the first function to run and one argument. The new thread starts, and you go on too.
+- **`pthread_join` waits for that cook** to finish, and can collect the result.
+
+Do not forget the second one. If `main` returns first, the whole process ends, and the kitchen closes with the cooks still working.
 :::
 
 :::definition{#pthreads-def term="The pthread API" depth="standard"}
-The POSIX thread library (`#include <pthread.h>`, link with `-pthread`) provides: `pthread_create(&tid, attr, start_routine, arg)` — creates a thread running `start_routine(arg)`, returns 0 on success; `pthread_join(tid, &retval)` — blocks the caller until thread `tid` terminates and optionally receives its return value; `pthread_exit(retval)` — terminates the calling thread; `pthread_self()` — the caller's thread id. A thread also ends by returning from its start routine.
+The POSIX thread library (`#include <pthread.h>`, link with `-pthread`) gives you:
+
+- `pthread_create(&tid, attr, start_routine, arg)`: creates a thread that runs `start_routine(arg)`; returns 0 on success.
+- `pthread_join(tid, &retval)`: blocks the caller until thread `tid` ends, and can receive its return value.
+- `pthread_exit(retval)`: ends the calling thread.
+- `pthread_self()`: the caller's own thread id.
+
+A thread also ends when its start routine returns.
 :::
 
 Here is a complete, small program. Both threads update the same global `shared`; each has its own local `id` on its own stack:
@@ -866,7 +956,12 @@ main prints 42.
 
 ### Beyond the core API: pools, cancellation, TLS, scheduler activations
 
-Real programs rarely create one thread per task by hand. A **thread pool** creates a fixed set of workers once and hands them tasks from a queue — this avoids the per-task create cost and bounds the number of threads (the one-to-one model does not scale to thousands of kernel threads). **Cancellation** lets one thread ask another to terminate (`pthread_cancel`); the target can defer it until a cancellation point, which matters for cleaning up locks and memory. **Thread-local storage** (`__thread`, `pthread_key_create`) gives each thread its own copy of a variable — POSIX `errno` is per-thread for exactly this reason. And **scheduler activations** (historically Solaris) let the kernel tell the user-space library about events (a thread blocked, an extra CPU available) so the many-to-many mapping can be adjusted without a system call per event.
+Four ideas you will meet in real programs:
+
+- **Thread pool:** create a fixed set of workers once, and hand them tasks from a queue. This saves the cost of creating a thread for each task, and limits how many there are.
+- **Cancellation:** one thread asks another to stop (`pthread_cancel`). The target can put it off until a safe point, so that it can release its locks and memory first.
+- **Thread-local storage** (`__thread`, `pthread_key_create`): each thread gets its own copy of a variable. POSIX `errno` is per thread for exactly this reason.
+- **Scheduler activations** (historical): the kernel tells the user-space library when a thread has blocked or a CPU has become free, so that a many-to-many library can react.
 
 :::note{#recap-pthreads title="Recap" depth="quick"}
 `pthread_create(&t, NULL, fn, &arg)` starts fn concurrently; `pthread_join(t, NULL)` waits for it; return or `pthread_exit` ends it; the argument is a pointer and must outlive the thread. Joins make output deterministic.
@@ -875,11 +970,21 @@ Real programs rarely create one thread per task by hand. A **thread pool** creat
 ## What a thread context switch saves
 
 :::intuition{#ctx-switch title="Changing cooks, same kitchen" depth="standard"}
-When the kitchen switches from cook T1 to cook T2, you write down where T1's recipe was (program counter), where their cutting board pile is (stack pointer) and what's in their hands (registers). You do **not** re-label the pantry — the kitchen, the pantry and the tickets are the same for both cooks. Switching kitchens (processes) would require re-labelling everything.
+Why is switching threads cheaper than switching processes? Count what must be written down when cook T1 steps aside for T2:
+
+- T1's place in the recipe (program counter), T1's cutting board (stack pointer), and what T1 has in hand (registers).
+- **Not** the pantry, the stoves or the order tickets. They are the same for T2.
+
+If T2 worked in *another kitchen*, you would have to change the pantry and tickets as well. That is a process switch.
 :::
 
 :::definition{#ctx-switch-def term="Thread context switch" depth="standard"}
-Switching the CPU from thread T1 to thread T2 **of the same process** saves and restores only the **CPU state**: the program counter, the stack pointer, the general-purpose registers and the flags. The **address-space state** — page-table base register, open files, the page table itself — is identical for both threads and is **not** touched. A switch between processes additionally saves the address-space state (page-table base register, kernel stack), which is why it is slower and flushes the TLB.
+Switching the CPU from thread T1 to thread T2 **of the same process**:
+
+- **saves and restores the CPU state:** program counter, stack pointer, general-purpose registers, flags;
+- **leaves the address-space state alone:** the page-table base register, the page table and the open files are the same for both.
+
+A switch between *processes* also changes the page-table base register, and the TLB must be flushed or tagged. That is why it is slower.
 :::
 
 :::viz{#pyq-2023-viz spec="os-threads-pyq-2023" mode="animate" depth="standard"}
@@ -974,7 +1079,19 @@ Same-process thread switch: save PC, SP, registers, flags; never the page-table 
 
 ## GATE questions on this lesson
 
-Each question below is preceded by one line on what it tests and which section/scene to revise; all nine thread PYQs of this chapter are embedded above, at the point where the reader can solve them. The two statement walkthroughs (2004, 2007, 2024) and the shared/private walkthrough (2017) have their own animated scenes; the context-switch walkthrough (2023) is the scene in the previous section.
+:::table{#radar title="GATE radar: threads" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 9 (2004, 2007, 2011, 2014, 2017 ×2, 2023, 2024, IT 2004) |
+| Marks | 9 one-mark questions: 7 MCQ, 2 MSQ |
+| Pattern 1 | What threads share vs keep private: 2017-1, 2017-2, IT 2004, 2024 |
+| Pattern 2 | User-level vs kernel-level threads: true/false statements: 2004, 2007, 2014 |
+| Pattern 3 | What the OS keeps per thread: 2011 |
+| Pattern 4 | What a same-process thread context switch saves: 2023 |
+| What examiners test | Shared = address space (code, globals, heap, files); private = stack, registers, PC. ULT: fast switch, blocking call blocks all, no multiprocessor parallelism, invisible to kernel. KLT: per-thread blocking, parallel, slower switch. Thread switch does NOT save the page-table base register |
+:::
+
+Each question says what it tests and which section to revise. Several have their own animated walkthrough: the statement questions (2004, 2007, 2024) and the shared/private question (2017). For the 2023 context-switch question, use the scene in the section above.
 
 
 ## Practice

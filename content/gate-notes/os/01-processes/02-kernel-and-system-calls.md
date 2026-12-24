@@ -21,51 +21,68 @@ sources:
 updated: "2026-12-03"
 ---
 
-Every time you click a button or press a key, your program asks the operating system for something: open a
-file, draw a window, read the keyboard. The program cannot touch the disk or the screen hardware directly —
-only a small, trusted piece of software called the **kernel** may do that, and it does it only after the
-processor itself has switched into a protected **kernel mode**. This lesson is about that switch: the two CPU
-modes, the mode bit, privileged instructions, traps and interrupts, the system call as a controlled trap from
-user mode into the kernel and back, the C library wrapper that hides the trap from you, and the different ways
-the kernel itself can be structured. GATE loves this lesson: it asks which instructions are privileged, which
-events force a switch to kernel mode, how a system call is invoked, what it costs, and which hardware a
-multi-user OS cannot work without.
+You install a free torch app. It has a bug. Can that bug wipe your photos, read your bank app's memory, or freeze the whole phone? On a well-built system it cannot, even though the torch app and the bank app run on the very same processor.
+
+Something in the machine must be able to say "no" to the torch app. This lesson shows what that something is, and how an honest app still gets its work done.
+
+:::why{#why-kernel}
+- **The problem:** every program runs on the same CPU as the operating system. The CPU just carries out the next instruction. It does not know who wrote it.
+- **The obvious way:** ask programs to behave. Publish the rule "do not touch the disk directly" and trust everyone.
+- **Where it hurts:** one buggy or bad program is enough. A single wrong disk write, or one instruction that stops the CPU, ruins the work of every other program.
+- **The idea:** let the *hardware* know two kinds of moments. In one, everything is allowed. In the other, the dangerous instructions are refused. Only the operating system gets the first kind.
+:::
+
+:::viz{#story-torch-viz spec="os-story-torch" mode="animate"}
+:::
+
+:::terms{#terms-kernel}
+- **Instruction:** one small order to the CPU, such as "add these two numbers" or "send this byte to the disk".
+- **Kernel:** the core part of the operating system, always in memory. It alone may give the dangerous orders.
+- **Mode:** which of the two kinds of moments the CPU is in: **user mode** (restricted) or **kernel mode** (everything allowed).
+- **Program counter (PC):** the CPU's note of which instruction comes next.
+- **PSW:** the processor status word, a register that holds the CPU's current condition, including its mode.
+:::
+
+:::world{#world-kernel}
+- **A crash that stays small:** when an app crashes, the kernel ends that one app and the rest of the machine goes on.
+- **App permissions:** the camera app must ask the kernel for the camera. That is the moment when a phone can check your permission.
+- **`strace` on Linux:** shows every request a program makes to the kernel. Even a tiny `ls` makes dozens.
+:::
+
+## A counter with a glass window
+
+Keep one picture for the whole lesson: a bank.
+
+1. The money is in a vault. Customers cannot walk in. There is **glass** in front of the counter.
+2. A customer who wants money fills in a **slip** and passes it under the glass.
+3. The clerk **checks** the slip: is this your account, is there enough money?
+4. The clerk goes to the vault, does the work, and passes back the money and a receipt.
+
+Now put the computer into it. The customer is your program. The glass is the CPU's mode. The slip is a **system call**. The clerk is the kernel. The next sections build each of these, in this order: the clerk, the glass, the bell on the counter, the slip.
 
 ## Where this fits
 
-This is the second lesson of Chapter 1. It assumes nothing from the other lessons; it gives the vocabulary
-(kernel, mode, trap, system call) that the later lessons about processes, threads and IPC build on. Chapter 2
-on CPU scheduling will use the timer interrupt and the context switch from here.
-
-:::table{#radar title="GATE radar: kernel, modes and system calls" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 11 (1997, 1999 ×3, 2001 ×3, 2005 IT, 2011, 2021, 2023) |
-| Marks | 9 one-mark, 2 two-mark (1999-a-35, 2001-a-45); 5 MCQ, 1 matching, 4 MSQ, 1 mark-based MCQ set |
-| Pattern 1 | Which events/hardware force or allow kernel mode: dual-mode requirement (1999), mode-drop direction (2001), user->kernel guarantees (2023), handler mode (IT 2005) |
-| Pattern 2 | System calls: invoked by a software interrupt/trap (1999); software interrupt's purpose (2001); which libc calls always trap (2021) |
-| Pattern 3 | Interrupts: what the OS may do on an interrupt (1997); what does NOT interrupt a running process (2001) |
-| Pattern 4 | Cost accounting: mode switch t1 vs context switch t2 (2011) |
-| Pattern 5 | Abstractions: thread/address space/file/signal vs CPU/memory/disk/interrupt (1999 matching) |
-| What examiners test | Privileged = machine-wide state change; traps only raise privilege; a syscall = 2 mode flips; signal handlers run in user mode; malloc/printf are not always system calls; scheduler process is not an interrupt |
-:::
+- **You can already:** say what an operating system is for, from [Lesson 1](lesson:os-types).
+- **What is still missing:** how it *stays* in charge, when every program runs on the same CPU as itself.
+- **What comes next:** the later lessons on processes and threads use the words kernel, mode, trap and system call all the time. CPU scheduling uses the timer interrupt and the context switch from here.
 
 ## What the kernel is
 
 :::intuition{#kernel-analogy title="The school principal's office" depth="standard"}
-Think of a school where students (your programs) may use the classrooms, the library and the sports field,
-but may not touch the exam papers, the mark register or the electrical mains. Those live in the principal's
-office. A student who needs something from the office does not go in — they send a written request (a
-chit) through the class monitor, the office does the work, and the answer comes back. The office staff is
-the **kernel**: the only code allowed to touch the hardware and the shared resources. Everything else —
-every app, every game, every browser tab — is an ordinary user program that must go through the kernel.
+Think of a school. Students may use the classrooms, the library and the sports field.
+
+- They may **not** touch the exam papers, the mark register or the electrical mains. Those are in the office.
+- A student who needs something from the office does not go in. They send a written request, and the answer comes back.
+
+The office staff is the **kernel**: the only code allowed to touch the hardware and the shared things. Every app, game and browser tab is a student.
 :::
 
 :::definition{#kernel-def term="Kernel and user mode programs" depth="standard"}
-The **kernel** is the part of the operating system that runs in **kernel mode** (also called privileged,
-supervisor or system mode): it may execute every instruction the CPU has and may access all of memory and
-every device. **User programs** run in **user mode**: they may use only non-privileged instructions and only
-their own memory. The kernel is always resident in memory; user programs are loaded, run and removed.
+The **kernel** is the part of the operating system that runs in **kernel mode** (also called privileged, supervisor or system mode). It may use every instruction the CPU has, all of memory and every device.
+
+**User programs** run in **user mode**. They may use only non-privileged instructions and their own memory.
+
+The kernel stays in memory all the time. User programs are loaded, run and removed.
 :::
 
 The kernel provides services: creating processes, scheduling them on the CPU, managing memory, driving
@@ -78,34 +95,40 @@ is a process that "owns" the CPU — it is not; it is code that the CPU runs whe
 
 ## Dual mode and the mode bit
 
-Imagine the CPU has a single switch on its front panel labelled MODE. In one position the CPU obeys every
-instruction; in the other it refuses a whole class of instructions. That switch is the **mode bit** (one
-bit in the processor status word, PSW).
+The rule "only the kernel may do this" is worth nothing unless something enforces it. Software cannot, because a bad program would simply skip the check. So the check is built into the CPU.
+
+Imagine one switch on the CPU, labelled MODE:
+
+- in one position the CPU obeys every instruction;
+- in the other it refuses a whole class of instructions.
+
+That switch is the **mode bit**, one bit in the processor status word (PSW).
 
 :::viz{#viz-modes spec="os-kernel-and-system-calls-modes" mode="animate" depth="standard"}
 :::
 
 :::definition{#dual-mode term="Dual mode and the mode bit" depth="standard"}
-The hardware provides **at least two execution modes** distinguished by a **mode bit** in the PSW. This
-course (and Silberschatz) uses the convention **bit = 0: kernel mode, bit = 1: user mode**. When the bit
-is 1, the CPU executes only **non-privileged** instructions; a privileged instruction in user mode does not
-execute — the hardware raises a **trap** (transfers control to the kernel) instead. When the bit is 0, all
-instructions execute.
+The hardware provides **at least two execution modes**, told apart by a **mode bit** in the PSW. This course (and Silberschatz) uses **bit = 0: kernel mode, bit = 1: user mode**.
+
+- Bit 1: only **non-privileged** instructions run. A privileged one is not executed; the hardware raises a **trap** instead, which hands control to the kernel.
+- Bit 0: all instructions run.
 :::
 
 :::definition{#mode-bit term="The mode bit can only be raised by the hardware" depth="standard"}
-No user-mode instruction can set the mode bit to 0 (enter kernel mode). The only ways into kernel mode are
-hardware events: **interrupts**, **exceptions (traps)** and **system-call trap instructions**. Leaving kernel
-mode needs no event: the kernel clears the bit on its return path (for example with the privileged
-return-from-trap instruction, which restores the saved PSW whose mode bit is 1). This asymmetry — entering
-kernel mode requires a trap, leaving it does not — is exactly GATE 2001's mode-switch question.
+If a program could flip the switch itself, the glass would be useless. So no user-mode instruction can simply set the mode bit to 0.
+
+- **Going in** needs a hardware event: an **interrupt**, an **exception (trap)** or a **system-call trap instruction**. Each one also jumps to the kernel's own code.
+- **Coming out** needs no event. The kernel sets the bit back to 1 on its return path, for example with the return-from-trap instruction, which restores the saved PSW.
+
+This difference between going in and coming out is exactly GATE 2001's mode-switch question.
 :::
 
-**Why it matters in GATE:** GATE 1999 asks what hardware a multi-user, multi-processing OS cannot be built
-without (answer: address translation and dual mode — not DMA, not demand paging), and GATE 2001 asks how the
-CPU drops from privileged to non-privileged mode (answer: no interrupt needed, a non-privileged instruction
-on the kernel's return path does it). *Common mistake:* believing a software interrupt is needed to RETURN
-to user mode — interrupts only ever raise privilege.
+**Why it matters in GATE:**
+
+- GATE 1999 asks what hardware a multi-user, multi-processing OS cannot do without: address translation and dual mode, not DMA and not demand paging.
+- GATE 2001 asks how the CPU drops from privileged to non-privileged mode: no interrupt is needed.
+
+*Common mistake:* believing a software interrupt is needed to RETURN to user mode. Interrupts only ever raise privilege.
 
 ### Privileged instructions
 
@@ -130,11 +153,12 @@ instruction is privileged if it changes **machine-wide** state rather than just 
 :::
 
 :::trick{#trick-priv title="Shortcut: is this instruction privileged?" depth="standard"}
-Ask one question: *if a buggy user program executed this, could it damage other programs or the machine?*
-If yes (I/O, halt, interrupts, timer, clearing memory, changing the mode), it is privileged and traps in
-user mode. If it only touches the program's own registers and memory, it is not. *Worked use:* GATE-style
-"which of these is privileged: read clock, add, I/O out, jump" — only the I/O out; the clock read is
-read-only and arithmetic and jumps touch only the program itself.
+Ask one question: *if a buggy user program ran this, could it damage other programs or the machine?*
+
+- **Yes** (I/O, halt, interrupts, timer, clearing memory, changing the mode): privileged. In user mode it traps.
+- **No** (it touches only the program's own registers and memory): not privileged.
+
+*Worked use:* "which of these is privileged: read clock, add, I/O out, jump": only the I/O out.
 :::
 
 **Why it matters in GATE:** "a user program executes a privileged instruction" always means *trap to the
@@ -196,24 +220,31 @@ address translation + dual mode; DMA and demand paging are not required.)
 
 ## Traps and interrupts: the three ways into the kernel
 
-Think of a doorbell, a fire alarm and a scheduled appointment. The doorbell (a visitor) and the fire alarm
-(a fault in the building) are events the building cannot ignore — the hardware forces the CPU to react
-immediately. The appointment (you deliberately walking to the principal's office) is something you choose to
-do. The CPU has exactly these three kinds of events, and all three transfer control to the kernel:
+The app cannot open the glass from its side. So when does the kernel ever get to run? Only when something *makes* the CPU go there. There are three such things. Think of a shop:
+
+- **The doorbell rings.** A visitor came. It has nothing to do with what you were doing. (A device or the timer: an *interrupt*.)
+- **You cut your finger.** Your own work went wrong, right now. (A fault: an *exception*.)
+- **You go and ask the manager.** You chose to. (A *system call*.)
+
+All three hand control to the kernel, by the same road:
 
 :::viz{#viz-isr spec="os-kernel-and-system-calls-isr" mode="animate" depth="standard"}
 :::
 
 :::definition{#event-kinds term="Interrupts, exceptions (traps) and system calls" depth="standard"}
-An **interrupt** is an asynchronous hardware event: a device (disk, keyboard, network) or the timer signals
-on an IRQ line. An **exception** (also called a trap in the general sense) is synchronous: the CPU itself
-raises it while executing an instruction — a page fault, a divide by zero, or an invalid/privileged
-instruction. A **system call** is a deliberate software interrupt: user code executes a trap instruction
-(e.g. `syscall` on x86-64, `int 0x80` or `svc` elsewhere) to ask the kernel for a service. All three: the
-hardware saves the interrupted PC and PSW on the kernel stack, sets the mode bit to 0, and jumps through the
-**interrupt vector table** to the handler. The handler runs in kernel mode and ends with a privileged
-return-from-interrupt (IRET), which restores PC, PSW and the mode bit — the interrupted program resumes
-exactly where it stopped.
+The three kinds of events:
+
+- An **interrupt** is an asynchronous hardware event: a device (disk, keyboard, network) or the timer signals on an IRQ line.
+- An **exception** (also called a trap in the general sense) is synchronous: the CPU raises it while executing an instruction. Examples: a page fault, a divide by zero, a privileged instruction in user mode.
+- A **system call** is a deliberate software interrupt: user code executes a trap instruction (`syscall` on x86-64, `int 0x80` or `svc` elsewhere).
+
+What the hardware does is the same for all three:
+
+1. save the interrupted PC and PSW on the kernel stack;
+2. set the mode bit to 0;
+3. jump through the **interrupt vector table** to the handler.
+
+The handler runs in kernel mode and ends with a privileged return-from-interrupt (IRET). That restores PC, PSW and mode bit, so the program goes on exactly where it stopped.
 :::
 
 :::table{#vector-table title="A small interrupt vector table (our model)" depth="quick"}
@@ -227,16 +258,14 @@ exactly where it stopped.
 | 128 | system call (trap instruction) | software interrupt |
 :::
 
-**Why it matters in GATE:** GATE 2001 asks which of these does NOT interrupt a running process — a device, the
-timer and power failure all do (hardware IRQ lines); the **scheduler process** does not, because it is just
-kernel code that runs after some interrupt, not an interrupt source. *Common mistake:* calling the scheduler
-an interrupt; it is a consequence of one.
+**Why it matters in GATE:** GATE 2001 asks which of these does NOT interrupt a running process. A device, the timer and a power failure all do; they are hardware lines. The **scheduler process** does not. It is kernel code that runs after some interrupt.
+
+*Common mistake:* calling the scheduler an interrupt; it is a consequence of one.
 
 :::trick{#trick-mode-count title="Shortcut: count mode flips per event" depth="standard"}
-Every entry into the kernel flips the mode bit once, and every return flips it back: a system call, a page
-fault, a device interrupt — each costs exactly **2 mode flips** (user->kernel, kernel->user). A timer
-interrupt that also reschedules adds **1 context switch** on top. *Worked use:* a program makes 3 system
-calls and hits 1 page fault: mode flips = 4 events x 2 = 8; context switches = 0 unless a handler blocks.
+Every entry into the kernel flips the mode bit once, and every return flips it back. So a system call, a page fault or a device interrupt each costs exactly **2 mode flips**. A timer interrupt that also changes the process adds **1 context switch**.
+
+*Worked use:* 3 system calls and 1 page fault: 4 events × 2 = 8 mode flips, and 0 context switches unless a handler blocks.
 :::
 
 ::::example{#ex-events level="medium" title="Classify the events and count the flips" depth="standard"}
@@ -293,30 +322,35 @@ resumes with its PC/PSW restored.
 
 ## System calls: the controlled trap into the kernel
 
-Picture a bank counter with a glass window. You (the user program) cannot walk behind the counter — the
-glass and the mode bit are the same idea. You hand over a filled deposit slip (the **system call** with its
-arguments); the teller (the kernel) does the privileged work behind the counter, stamps your slip and hands
-back a receipt (the **return value**). You never touched the vault.
+Back to the bank. You know the clerk (the kernel) and the glass (the mode bit). Now the slip.
+
+1. You fill in the slip: which service, and the details. (**The system call number and its arguments.**)
+2. You ring and pass it under the glass. (**The trap instruction.**)
+3. The clerk checks it and does the work behind the counter. (**The handler, in kernel mode.**)
+4. You get a receipt. (**The return value.**)
+
+You never touched the vault, and you still got your money.
 
 :::viz{#viz-trap spec="os-kernel-and-system-calls-trap" mode="animate" depth="standard"}
 :::
 
 :::definition{#syscall-def term="System call" depth="standard"}
-A **system call** is the interface through which a user program requests a kernel service. The program calls
-a C library wrapper function (e.g. `read`, `open`, `fork`); the wrapper copies the arguments and a **system
-call number** into CPU registers, executes a **trap instruction** (a software interrupt), and the hardware
-switches to kernel mode and jumps through the vector table to the kernel's dispatch code. The kernel looks
-up the number, runs the handler in kernel mode with full privileges, puts the result in a register, and
-returns with a privileged return-from-trap — restoring the user mode bit and the saved PC/PSW, so the
-program continues after the call. One system call flips the mode bit exactly **twice** (in and out).
+A **system call** is the interface through which a user program asks for a kernel service. Step by step:
+
+1. The program calls a C library wrapper function, such as `read`, `open` or `fork`.
+2. The wrapper puts the arguments and a **system call number** into CPU registers.
+3. It executes a **trap instruction** (a software interrupt). The hardware switches to kernel mode and jumps to the kernel's dispatch code.
+4. The kernel looks up the number, checks the arguments, and runs the handler with full privileges.
+5. It puts the result in a register and returns with a privileged return-from-trap, which restores user mode and the saved PC.
+
+One system call flips the mode bit exactly **twice**: in and out.
 :::
 
 :::note{#syscall-gate-note title="Why it matters in GATE" depth="quick"}
-GATE 1999 asks how system calls are usually invoked — by a **software interrupt** (the trap instruction), not
-by polling, an indirect jump or a privileged instruction executed by the user program. GATE 2001 adds: the
-processor needs the software interrupt *to obtain system services which need execution of privileged
-instructions* — user code cannot run them itself. **Common mistake:** saying a system call is "a function
-call into the kernel" — the mode change is the point; a normal function call never leaves user mode.
+- GATE 1999 asks how system calls are usually invoked: by a **software interrupt**, not by polling, an indirect jump or a privileged instruction.
+- GATE 2001 adds the reason: the processor needs it *to obtain system services which need execution of privileged instructions*.
+
+**Common mistake:** saying a system call is "a function call into the kernel". The mode change is the point. A normal function call never leaves user mode.
 :::
 
 ### The C library wrapper
@@ -329,11 +363,13 @@ user-mode code.
 :::
 
 :::definition{#libc-def term="The C library wrapper" depth="standard"}
-Functions like `printf`, `malloc` and `strlen` are **library** functions: most of their work happens in user
-mode, and they invoke a system call only when they must cross into the kernel. `printf` formats into a
-user-mode buffer and calls `write` only when the buffer flushes; `malloc` calls `brk`/`mmap` only when the
-heap must grow; `strlen` never traps at all. By contrast `exit`, `sleep`, `getpid`, `open`, `read`, `write`
-and `close` cannot be done in user mode, so their wrappers **always** execute a system call.
+Functions like `printf`, `malloc` and `strlen` are **library** functions. They run in user mode and cross into the kernel only when they must:
+
+- `printf` fills a buffer in user mode and calls `write` only when the buffer is emptied.
+- `malloc` calls `brk`/`mmap` only when the heap must grow.
+- `strlen` never traps at all.
+
+But `exit`, `sleep`, `getpid`, `open`, `read`, `write` and `close` cannot be done in user mode. Their wrappers **always** execute a system call.
 :::
 
 **Why it matters in GATE:** GATE 2021 asks which standard C library functions *always* invoke a system call in
@@ -341,10 +377,13 @@ a single-threaded UNIX/Linux process — `exit` and `sleep` yes; `malloc` and `s
 treating every libc call as a system call; the wrapper hides the trap, and many calls never make it.
 
 :::trick{#trick-always-syscall title="Shortcut: does this libc call always trap?" depth="standard"}
-Ask: *can this be done entirely in user mode?* Process control (`exit`), waiting (`sleep`), identity
-(`getpid`), file/device I/O (`open`, `read`, `write`, `close`) — no, so they always trap. Pure computation
-(`strlen`, `sqrt`, `abs`) — yes, never. Cached work (`malloc` with a warm heap, `printf` with buffer room) —
-only sometimes. *Worked use:* GATE 2021's `exit, malloc, sleep, strlen` -> answer `exit` and `sleep`.
+Ask: *can this be done entirely in user mode?*
+
+- **No, so always a trap:** ending (`exit`), waiting (`sleep`), identity (`getpid`), files and devices (`open`, `read`, `write`, `close`).
+- **Yes, so never:** pure computing (`strlen`, `sqrt`, `abs`).
+- **Only sometimes:** `malloc` with free heap left, `printf` with room in the buffer.
+
+*Worked use:* GATE 2021's `exit, malloc, sleep, strlen` → `exit` and `sleep`.
 :::
 
 ### System calls in C: small complete programs
@@ -392,11 +431,15 @@ Output: `wrapper=<pid> raw=<pid> same=1` (both numbers equal — the wrapper is 
 kernel service).
 
 ::::example{#ex-syscall-steps level="medium" title="Order the steps of one system call" depth="standard"}
-A user program calls `n = read(0, buf, 10)`. Put these in the order they happen: (a) kernel runs the
-`sys_read` handler in kernel mode; (b) user code continues after the call with `n` set; (c) the wrapper
-executes the trap instruction; (d) hardware saves PC/PSW, sets the mode bit to 0 and jumps via vector 128;
-(e) the wrapper copies arguments and the syscall number into registers; (f) the kernel dispatches on the
-syscall number; (g) return-from-trap restores PC/PSW and the mode bit.
+A user program calls `n = read(0, buf, 10)`. Put these in the order they happen:
+
+- (a) the kernel runs the `sys_read` handler in kernel mode;
+- (b) user code continues after the call with `n` set;
+- (c) the wrapper executes the trap instruction;
+- (d) hardware saves PC/PSW, sets the mode bit to 0 and jumps via vector 128;
+- (e) the wrapper copies arguments and the syscall number into registers;
+- (f) the kernel dispatches on the syscall number;
+- (g) return-from-trap restores PC/PSW and the mode bit.
 
 :::step{why="The wrapper first prepares the call, then the trap instruction fires."}
 (e) then (c).
@@ -431,19 +474,21 @@ scheduler picks another process while waiting.)
 
 ### Mode switch vs context switch: what a switch costs
 
-Think of moving from your classroom to the lab (you stay you — quick) versus moving house to a new city
-(everything about your life is packed, transported and unpacked — slow). A **mode switch** is the first; a
-**context switch** is the second.
+A trip into the kernel is not free. But there are two very different trips, and they are easy to confuse.
+
+- **Walking from your classroom to the office and back.** You are still you, your bag stays on your chair. Quick. This is a **mode switch**.
+- **Moving house to another city.** Everything you own is packed, carried and unpacked. Slow. This is a **context switch**.
 
 :::viz{#viz-t1t2 spec="os-kernel-and-system-calls-t1t2" mode="animate" depth="standard"}
 :::
 
 :::theorem{#t1t2-thm name="A mode switch is always cheaper than a context switch" depth="standard"}
-Let $t_1$ be the time to switch between user and kernel mode and $t_2$ the time to switch between two
-processes. Then $t_1 < t_2$: a mode switch saves only the PC, the PSW and the mode bit and jumps through the
-vector table, while a context switch must additionally save the whole PCB (all registers, memory-map state,
-accounting), run the scheduler, and load the new process's PCB. Every context switch contains two mode
-switches; the converse is false.
+Let $t_1$ be the time to switch between user and kernel mode and $t_2$ the time to switch between two processes. Then $t_1 < t_2$.
+
+- A mode switch saves only the PC, the PSW and the mode bit, and jumps through the vector table.
+- A context switch must *also* save the whole PCB (all registers, memory-map state, accounting), run the scheduler and load the next PCB.
+
+Every context switch contains two mode switches; the converse is false.
 :::
 
 **Why it matters in GATE:** this is exactly GATE 2011 (answer: $t_1 < t_2$). *Common mistake:* thinking a
@@ -504,11 +549,12 @@ PC at `handler` and returns to **user mode**. The handler executes there — it 
 instructions — and when it returns, `main` resumes.
 
 :::definition{#signal-def term="Signal delivery" depth="standard"}
-A signal is generated by an event (keyboard interrupt, fault, timer, `kill`/`raise` from another process).
-The kernel's ISR runs in kernel mode, marks the signal pending on the target process, and on the return to
-user mode arranges for the process's **signal handler** to run — in **user mode**, on the user stack. If no
-handler is installed, the default action runs (terminate, stop, ignore...). The interrupted user code
-resumes after the handler returns.
+A signal is generated by an event: a keyboard interrupt, a fault, a timer, or `kill`/`raise` from another process.
+
+1. The kernel's code runs in kernel mode and marks the signal pending on the target process.
+2. On the way back to user mode it arranges for the process's **signal handler** to run, in **user mode**, on the user stack.
+3. If no handler is installed, the default action runs (terminate, stop, ignore).
+4. The interrupted code goes on after the handler returns.
 :::
 
 **Why it matters in GATE:** IT 2005 asks in which mode a Ctrl-C handler executes — **user mode**, not kernel or
@@ -534,10 +580,11 @@ User mode (IT 2005's answer D).
 :::
 
 :::definition{#mode-guarantee term="Events that guarantee user -> kernel" depth="standard"}
-A **system call** (trap instruction) and a **page fault** (raised by the MMU) always switch the CPU to kernel
-mode — by hardware design. An ordinary **function call** never does (it stays inside user-mode code), and a
-**malloc call** does not guarantee it (usually pure user-mode heap bookkeeping; it traps only when the heap
-must grow). Hardware interrupts (timer, devices, power failure) also always enter the kernel.
+Which events *always* switch the CPU to kernel mode?
+
+- **Always:** a **system call** (trap instruction), a **page fault** (raised by the MMU) and every hardware interrupt.
+- **Never:** an ordinary **function call**. It stays inside user-mode code.
+- **Not guaranteed:** a **malloc call**. It is mostly bookkeeping in user mode and traps only when the heap must grow.
 :::
 
 **Why it matters in GATE:** GATE 2023's MSQ — the guaranteeing options are page fault and system call.
@@ -559,9 +606,12 @@ distinction between C/D and B.
 
 ## OS structures: how the kernel itself is organised
 
-A big hospital can be one building where every department is a corridor away (fast, but one fire is fatal),
-or a campus where departments are separate buildings reached by shuttle buses (slower, but a fire in one
-building harms nobody else). Operating systems are organised the same way.
+Now look inside the kernel. It is a large program: file systems, drivers, memory, scheduling. How should its parts be arranged? Think of a hospital.
+
+- **One building.** Every department is a corridor away. Fast, but one fire closes everything.
+- **A campus.** Separate buildings joined by a shuttle bus. Slower, but a fire stays in one building.
+
+Operating systems face the same choice between speed and safety.
 
 :::viz{#viz-mono spec="os-kernel-and-system-calls-mono" mode="animate" depth="standard"}
 :::
@@ -580,10 +630,12 @@ building harms nobody else). Operating systems are organised the same way.
 :::
 
 :::trick{#trick-structure title="Shortcut: match the structure to the description" depth="standard"}
-Read the question for two clues: (1) *what stays in the kernel?* — only IPC/scheduling/low-VM/ISRs means
-microkernel; (2) *how do parts communicate?* — direct calls means monolithic/layered/modules, messages means
-microkernel, both means hybrid. *Worked use:* "file system runs as a user-space server reached by messages"
--> microkernel (or the server part of a hybrid); "drivers load at runtime but run in kernel mode" -> modules.
+Read the question for two clues.
+
+1. *What stays in the kernel?* Only IPC, scheduling, low-level memory and interrupt code → microkernel.
+2. *How do the parts talk?* Direct calls → monolithic, layered or modules. Messages → microkernel. Both → hybrid.
+
+*Worked use:* "the file system runs as a user-space server reached by messages" → microkernel. "Drivers load at runtime but run in kernel mode" → modules.
 :::
 
 **Why it matters in GATE:** structure questions are really "where does this service run and how is it
@@ -591,10 +643,13 @@ reached". *Common mistake:* saying the file system *must* be in the kernel — t
 for a pure microkernel; always read the structure named in the question.
 
 ::::example{#ex-structures level="medium" title="Name the structure" depth="standard"}
-For each, name the structure: (a) all OS services in one kernel address space, system calls are direct
-calls; (b) services in strict layers, each layer calls only the one below; (c) only IPC/scheduling/VM in the
-kernel, the file system is a user-space server reached by messages; (d) a monolithic core that loads driver
-modules at runtime; (e) monolithic core for performance plus a few user-space servers.
+For each, name the structure:
+
+- (a) all OS services in one kernel address space, system calls are direct calls;
+- (b) services in strict layers, each layer calls only the one below;
+- (c) only IPC, scheduling and VM in the kernel; the file system is a user-space server reached by messages;
+- (d) a monolithic core that loads driver modules at runtime;
+- (e) a monolithic core for performance plus a few user-space servers.
 
 :::step{why="(a) direct calls inside one kernel = monolithic; (b) strict layers = layered."}
 (a) monolithic, (b) layered.
@@ -669,6 +724,19 @@ plus loadable modules).
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: kernel, modes and system calls" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 11 (1997, 1999 ×3, 2001 ×3, 2005 IT, 2011, 2021, 2023) |
+| Marks | 9 one-mark, 2 two-mark (1999-a-35, 2001-a-45); 5 MCQ, 1 matching, 4 MSQ, 1 mark-based MCQ set |
+| Pattern 1 | Which events/hardware force or allow kernel mode: dual-mode requirement (1999), mode-drop direction (2001), user->kernel guarantees (2023), handler mode (IT 2005) |
+| Pattern 2 | System calls: invoked by a software interrupt/trap (1999); software interrupt's purpose (2001); which libc calls always trap (2021) |
+| Pattern 3 | Interrupts: what the OS may do on an interrupt (1997); what does NOT interrupt a running process (2001) |
+| Pattern 4 | Cost accounting: mode switch t1 vs context switch t2 (2011) |
+| Pattern 5 | Abstractions: thread/address space/file/signal vs CPU/memory/disk/interrupt (1999 matching) |
+| What examiners test | Privileged = machine-wide state change; traps only raise privilege; a syscall = 2 mode flips; signal handlers run in user mode; malloc/printf are not always system calls; scheduler process is not an interrupt |
+:::
 
 Each question below says what it tests and which part of the lesson to revise; most have their own animated
 walkthrough — watch it before you try the question.

@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "title": "One kitchen, two cooks",
+ "width": 640,
+ "height": 390,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "A kitchen is a process: a stove, a pantry and the order tickets. One cook works in it. The cook is a thread.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "k",
+   "label": "",
+   "size": 13,
+   "x": 30,
+   "y": 20,
+   "w": 580,
+   "h": 290,
+   "narrow": {
+    "x": 12,
+    "y": 15,
+    "w": 316,
+    "h": 355
+   }
+  },
+  {
+   "type": "icon",
+   "id": "pan",
+   "icon": "fridge",
+   "label": "Pantry",
+   "cx": 150,
+   "cy": 65,
+   "r": 26,
+   "narrow": {
+    "cx": 65,
+    "cy": 60
+   }
+  },
+  {
+   "type": "icon",
+   "id": "st",
+   "icon": "food",
+   "label": "Soup pot",
+   "cx": 320,
+   "cy": 65,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 60
+   }
+  },
+  {
+   "type": "icon",
+   "id": "tk",
+   "icon": "file",
+   "label": "Orders",
+   "cx": 490,
+   "cy": 65,
+   "r": 26,
+   "narrow": {
+    "cx": 275,
+    "cy": 60
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c1",
+   "icon": "user",
+   "label": "Cook 1",
+   "cx": 190,
+   "cy": 190,
+   "r": 26,
+   "narrow": {
+    "cx": 90
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c2",
+   "icon": "user",
+   "label": "Cook 2",
+   "hidden": true,
+   "cx": 450,
+   "cy": 190,
+   "r": 26,
+   "narrow": {
+    "cx": 250
+   }
+  },
+  {
+   "type": "box",
+   "id": "b1",
+   "label": "simmer the soup",
+   "size": 14,
+   "x": 90,
+   "y": 250,
+   "w": 200,
+   "h": 42,
+   "narrow": {
+    "x": 22,
+    "y": 270,
+    "w": 140,
+    "h": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "b2",
+   "label": "make the salad",
+   "size": 14,
+   "hidden": true,
+   "x": 350,
+   "y": 250,
+   "w": 200,
+   "h": 42,
+   "narrow": {
+    "x": 178,
+    "y": 270,
+    "w": 140,
+    "h": 50
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a1",
+   "hidden": true,
+   "from": "c1",
+   "to": "pan"
+  },
+  {
+   "type": "arrow",
+   "id": "a2",
+   "hidden": true,
+   "from": "c2",
+   "to": "pan"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 360,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 430
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The soup must simmer for ten minutes, and the cook stands and waits. An order for a salad comes in, and nobody takes it.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "tk",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One worker: everything waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "We could build a second kitchen for the salad. That is a second process: safe, but expensive, and it cannot use this pantry.",
+   "patches": [
+    {
+     "id": "say",
+     "set": {
+      "text": "A second kitchen costs a lot"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Instead, a second cook comes into the same kitchen. That is a second thread. The salad starts while the soup still simmers.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "tk",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A second thread"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both use the same pantry and the same order tickets. In a program: the same code, global variables, heap and open files.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Shared: the kitchen"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But each has a cutting board and a place in the recipe of their own. In a program: a stack, registers and a program counter for each thread.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "tk",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Private: board and place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One danger comes with it. One egg is left in the pantry, and both reach for it at the same moment. Shared things need rules.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Who gets the last egg?"
+     }
+    }
+   ]
+  }
+ ]
+}

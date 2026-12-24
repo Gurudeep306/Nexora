@@ -1,0 +1,343 @@
+{
+ "version": 1,
+ "title": "One recipe, two cookings",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 480,
+  "below": 560
+ },
+ "intro": "A recipe book lies on the shelf. Nothing is cooking yet.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "book",
+   "icon": "book",
+   "label": "Recipe: soup",
+   "cx": 320,
+   "cy": 50,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 45
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cooka",
+   "icon": "user",
+   "label": "Asha",
+   "hidden": true,
+   "cx": 150,
+   "cy": 130,
+   "r": 26,
+   "narrow": {
+    "cx": 85,
+    "cy": 150
+   }
+  },
+  {
+   "type": "icon",
+   "id": "pota",
+   "icon": "food",
+   "label": "Bowl",
+   "hidden": true,
+   "cx": 90,
+   "cy": 225,
+   "r": 26,
+   "narrow": {
+    "cx": 85,
+    "cy": 245,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "carda",
+   "label": "",
+   "size": 14,
+   "hidden": true,
+   "x": 140,
+   "y": 198,
+   "w": 140,
+   "h": 50,
+   "narrow": {
+    "x": 15,
+    "y": 310
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cookb",
+   "icon": "user",
+   "label": "Ravi",
+   "hidden": true,
+   "cx": 490,
+   "cy": 130,
+   "r": 26,
+   "narrow": {
+    "cx": 255,
+    "cy": 150
+   }
+  },
+  {
+   "type": "icon",
+   "id": "potb",
+   "icon": "food",
+   "label": "Bowl",
+   "hidden": true,
+   "cx": 430,
+   "cy": 225,
+   "r": 26,
+   "narrow": {
+    "cx": 255,
+    "cy": 245,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "cardb",
+   "label": "",
+   "size": 14,
+   "hidden": true,
+   "x": 480,
+   "y": 198,
+   "w": 140,
+   "h": 50,
+   "narrow": {
+    "x": 185,
+    "y": 310
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ph",
+   "icon": "phone",
+   "label": "Ring!",
+   "hidden": true,
+   "cx": 320,
+   "cy": 215,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 390,
+    "r": 22
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 350,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 465
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The recipe is only text. It can lie here for years and no soup comes out. In a computer this is the program: a file on the disk.",
+   "patches": [
+    {
+     "id": "book",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Program: text on a shelf"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asha starts to cook. She takes a bowl of her own, and keeps a finger on step 1. Now something is happening: this is a process.",
+   "patches": [
+    {
+     "id": "book",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cooka",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "pota",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "carda",
+     "set": {
+      "hidden": false,
+      "label": "now at step 1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Process: a cooking in progress"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "She works on. The recipe is the same as before. What changes is her bowl and her place in the recipe.",
+   "patches": [
+    {
+     "id": "carda",
+     "set": {
+      "label": "now at step 4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "pota",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The recipe does not change"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi wants soup too. He uses the same book, but his own bowl and his own place. One program, two processes.",
+   "patches": [
+    {
+     "id": "cookb",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "potb",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "cardb",
+     "set": {
+      "hidden": false,
+      "label": "now at step 1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One program, two processes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The phone rings for Asha. Before she leaves, she writes on a card exactly where she stopped.",
+   "patches": [
+    {
+     "id": "ph",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "cooka",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "carda",
+     "set": {
+      "label": "stopped: step 4",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write down where you stopped"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi goes on, and nothing of Asha's gets mixed into his bowl. Her bowl and her card just wait.",
+   "patches": [
+    {
+     "id": "ph",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cardb",
+     "set": {
+      "label": "now at step 3"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The other one goes on"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asha comes back, reads her card, and continues at step 4 as if nothing had happened. The OS pauses and resumes a process in the same way.",
+   "patches": [
+    {
+     "id": "cooka",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "carda",
+     "set": {
+      "label": "now at step 4",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Read the card, go on"
+     }
+    }
+   ]
+  }
+ ]
+}

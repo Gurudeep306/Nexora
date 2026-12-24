@@ -1,0 +1,387 @@
+{
+ "version": 1,
+ "title": "A faulty torch app meets the kernel",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "Two apps run on one CPU: a torch with a bug, and your bank app. Between them and the hardware stands the kernel.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "torch",
+   "icon": "phone",
+   "label": "Torch app",
+   "cx": 110,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 75,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "bank",
+   "icon": "bank",
+   "label": "Bank app",
+   "cx": 530,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 265,
+    "cy": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "cpu",
+   "label": "CPU: user mode",
+   "size": 14,
+   "x": 240,
+   "y": 34,
+   "w": 160,
+   "h": 54,
+   "narrow": {
+    "x": 110,
+    "y": 135,
+    "w": 120,
+    "h": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "os",
+   "label": "Kernel",
+   "size": 16,
+   "x": 90,
+   "y": 185,
+   "w": 460,
+   "h": 56,
+   "narrow": {
+    "x": 20,
+    "y": 235,
+    "w": 300
+   }
+  },
+  {
+   "type": "icon",
+   "id": "disk",
+   "icon": "disk",
+   "label": "Photos",
+   "cx": 190,
+   "cy": 305,
+   "r": 26,
+   "narrow": {
+    "cx": 75,
+    "cy": 355
+   }
+  },
+  {
+   "type": "icon",
+   "id": "lamp",
+   "icon": "power",
+   "label": "Lamp",
+   "cx": 320,
+   "cy": 305,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 355
+   }
+  },
+  {
+   "type": "icon",
+   "id": "mem",
+   "icon": "memory",
+   "label": "Memory",
+   "cx": 450,
+   "cy": 305,
+   "r": 26,
+   "narrow": {
+    "cx": 265,
+    "cy": 355
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "bad",
+   "hidden": true,
+   "tone": "danger",
+   "from": "torch",
+   "to": "cpu"
+  },
+  {
+   "type": "arrow",
+   "id": "trap",
+   "hidden": true,
+   "tone": "danger",
+   "from": "cpu",
+   "to": "os"
+  },
+  {
+   "type": "arrow",
+   "id": "ask",
+   "hidden": true,
+   "from": "torch",
+   "to": "os"
+  },
+  {
+   "type": "arrow",
+   "id": "do",
+   "hidden": true,
+   "from": "os",
+   "to": "lamp"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 365,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 435
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The torch app runs in user mode. It may calculate and use its own memory, but not touch the disk, the lamp or the bank app's memory.",
+   "patches": [
+    {
+     "id": "torch",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "User mode: restricted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Its bug makes it try a forbidden instruction: write straight to the disk where your photos are.",
+   "patches": [
+    {
+     "id": "bad",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "torch",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A forbidden order"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU looks at its mode. In user mode it refuses the instruction, and wakes the kernel instead. The disk never hears of it.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "trap",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The hardware says no"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the CPU is in kernel mode and runs the kernel's own code. The kernel ends the faulty app. The bank app and your photos are untouched.",
+   "patches": [
+    {
+     "id": "bad",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "trap",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: kernel mode",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "os",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "torch",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bank",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only the faulty app ends"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "An honest torch app does it differently. It asks: please switch on the lamp. This request is a system call.",
+   "patches": [
+    {
+     "id": "torch",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ask",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "bank",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "disk",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Please switch on the lamp"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The kernel checks whether this app may use the lamp, and then does it for the app.",
+   "patches": [
+    {
+     "id": "do",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Checked, then done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU goes back to user mode, and the torch app continues. The app got its light and never touched the hardware.",
+   "patches": [
+    {
+     "id": "ask",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "do",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "os",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "label": "CPU: user mode",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Back to user mode"
+     }
+    }
+   ]
+  }
+ ]
+}
