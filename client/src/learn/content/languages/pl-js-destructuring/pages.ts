@@ -7,8 +7,35 @@ const arrays: Page = {
   title: 'Apart, by place',
   summary: 'Square brackets on the left of the = hand out the items.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Hand them out by place',
+      scene: 'The runners of a race come in one after the other. Gold for the first, a certificate for everybody after the third. You hand it all out in one go.',
+      before: 'Without destructuring, each name needs a line of its own: `const a = xs[0]`, `const b = xs[1]`.',
+      trouble: 'Many lines say almost the same, and one wrong number between the brackets is easy to miss.',
+      idea: 'Write the names on the left in the **same shape** as the array on the right. Each name gets the item at **its place**.',
+      like: [
+        ['trophy', 'Gold for the first', '`[a, …]`'],
+        ['skip', 'A place you pass over', 'an empty place: `[a, , c]`'],
+        ['people', 'A certificate for all others', '`...others`'],
+      ],
+      terms: [
+        ['Destructuring', 'Taking a value apart into several variables in one line.'],
+        ['Rest', 'Three dots on the left: an array with all that is left.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-array', caption: 'Try it with a single number.' },
     { t: 'syntax', id: 'places', title: 'Skip, default, rest' },
+    {
+      t: 'recipe',
+      title: 'How to take an array apart',
+      steps: [
+        ['Write square brackets on the left of the `=`.', 'They say: hand out by place.'],
+        ['Put a name at each place you need, and leave the others empty.', 'The commas count the places.'],
+        ['Add a default where an item may be missing: `c = 0`.', 'Without one, the name gets `undefined`.'],
+        ['End with `...others` if you want the rest.', 'It must be the last one, because it takes everything that is left.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'swap',
@@ -21,7 +48,43 @@ const arrays: Page = {
         why: 'First [b, a] is made from the old values: [8, 3]. Then a gets 8 and b gets 3.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two values change places',
+      goal: 'Follow the swap. Why is no third variable needed?',
+      lab: 'swap',
+      rows: [
+        { do: 'Two variables.', now: { a: '3', b: '8' } },
+        { do: 'The right side goes first. It makes a new array of the old values: `[8, 3]`.', now: { a: '3', b: '8' } },
+        { do: 'The left side hands it out: `a` gets the first item, `b` the second.', now: { a: '8', b: '3' } },
+        { do: 'Print both.', now: { a: '8', b: '3' }, out: '8 3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['React’s `useState`', 'It gives back a pair: the value, and the function that changes it. `const [count, setCount] = useState(0)`.'],
+        ['Pairs in a loop', '`for (const [i, x] of xs.entries())` gives place and item.'],
+      ],
+      avoid: [
+        'You need the fifth item. `xs[4]` is clearer than counting commas.',
+        'The parts have names. Take an object apart instead.',
+      ],
+    },
     { t: 'breakit', id: 'no-semicolon', title: 'Swap in a program without semicolons', say: 'It should print 2 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting a comma: `[a, c]` for `[a, , c]`.', '`c` is the second item, not the third.', 'Leave an empty place for each item you skip.'],
+        ['Writing `const [a] = undefined`.', 'A TypeError: undefined is not iterable.', 'Give a reserve: `const [a] = xs ?? []`.'],
+      ],
+      points: [
+        'Square brackets hand out by place.',
+        'An empty place skips an item. `= 0` helps when one is missing.',
+        '`...others` comes last and is always an array.',
+        '`[a, b] = [b, a]` swaps two values.',
+      ],
+    },
     {
       t: 'make',
       id: 'route',
@@ -65,8 +128,35 @@ const objects: Page = {
   title: 'Apart, by name',
   summary: 'Curly brackets pick fields, whatever their order.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Take only what you need',
+      scene: 'Your bag is full, and at the door you need two things: the key and the ticket. You ask for them by name. Where they lie does not matter.',
+      before: 'Without it, you write `user.name`, `user.age` and `user.address.zip` again and again.',
+      trouble: 'The lines get long, and the reader does not see at a glance which fields are used.',
+      idea: 'Name the fields you want in **curly brackets**. Each one becomes a variable. The **name** decides, not the order.',
+      like: [
+        ['backpack', 'The bag', 'the object on the right'],
+        ['key', '“The key, please”', '`{ name }`'],
+        ['tag', 'You call it something else', '`{ age: years }`'],
+      ],
+      terms: [
+        ['Field', 'One named part of an object, such as `age`.'],
+        ['Pattern', 'The left side: it has the same shape as the object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-object', caption: 'Then type null for the city. The default stays out.' },
     { t: 'syntax', id: 'names', title: 'Field, new name, default' },
+    {
+      t: 'recipe',
+      title: 'How to take an object apart',
+      steps: [
+        ['Write curly brackets with the names of the fields.', 'The names must match. The order is free.'],
+        ['Want another name? Write `age: years`.', 'Left of the colon is the field, right of it your variable.'],
+        ['Give a default to what may be missing: `city = "Pune"`.', 'It is used only for `undefined`, not for `null`.'],
+        ['Go one level down with `address: { zip }`.', 'This makes `zip`, but no variable `address`.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'without',
@@ -79,7 +169,42 @@ const objects: Page = {
         why: 'rest gathers all fields that have not been named. This is the usual way to leave one out.',
       },
     },
+    {
+      t: 'worked',
+      title: 'All fields but one',
+      goal: 'The pin must not be shown. Take it out, and keep the rest.',
+      lab: 'without',
+      rows: [
+        { do: 'The object has three fields.', now: { user: 'name, pin, age' } },
+        { do: '`{ pin }` takes the pin out into a variable.', now: { user: 'name, pin, age', pin: '42' } },
+        { do: '`...rest` makes a new object of all fields not named. The user is as before.', now: { user: 'name, pin, age', pin: '42', rest: 'name, age' } },
+        { do: 'Print the rest.', now: { pin: '42', rest: 'name, age' }, out: "{ name: 'Om', age: 30 }" },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['React components', 'They get one object with everything in it, and take it apart at once: `function Avatar({ person, size })`.'],
+        ['Answers from a server', 'Pick the two fields you need out of twenty.'],
+      ],
+      avoid: [
+        'The pattern goes three levels deep. Two short lines are easier to read.',
+      ],
+    },
     { t: 'breakit', id: 'renamed', title: 'The price of tea', say: 'It should print 20.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking something out of `null` or `undefined`.', 'A TypeError: cannot destructure.', 'Give the whole a reserve: `const { name } = user ?? {}`.'],
+        ['Starting a line with `{ a } = o`, without `const`.', 'A SyntaxError: the bracket opens a block.', 'Put round brackets around it: `({ a } = o);`'],
+      ],
+      points: [
+        'Curly brackets pick by name.',
+        '`age: years` reads the field age into the variable years.',
+        'A default is taken for `undefined` only.',
+        '`...rest` is a new object with all the other fields.',
+      ],
+    },
     { t: 'arrange', id: 'deep', title: 'Two levels down', goal: 'Take the name and the city out of the user, and print Asha Pune.' },
     {
       t: 'make',
@@ -123,8 +248,35 @@ const spread: Page = {
   title: 'Together with three dots',
   summary: 'Copy, add and replace, without touching the original.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The house rules, then your own',
+      scene: 'A hostel gives every guest the same sheet of rules. You copy the sheet and write your own changes at the bottom. What stands lower counts.',
+      before: 'Without the dots, you make an empty object and copy field after field in a loop.',
+      trouble: 'It is long, one field is soon forgotten, and changing the original instead is tempting.',
+      idea: 'Three dots **pour everything out** into a new object or array. What comes **later wins**.',
+      like: [
+        ['page', 'The sheet for everybody', '`...defaults`'],
+        ['pencil', 'Your changes below it', '`...mine`'],
+        ['copy', 'A sheet of your own', 'the new object'],
+      ],
+      terms: [
+        ['Spread', 'Three dots on the right side: all items or fields, one after the other.'],
+        ['Shallow copy', 'A copy of the first level only. What lies deeper is shared.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-spread', caption: 'Then let base come last. My size is gone.' },
     { t: 'syntax', id: 'dots', title: 'A new one from old ones' },
+    {
+      t: 'recipe',
+      title: 'How to change a copy',
+      steps: [
+        ['Open a new `{ }` or `[ ]`.', 'This is the new object. The old one is not touched.'],
+        ['Pour the old one in first: `...user`.', 'All its fields are there now.'],
+        ['Then write what is different: `age: 31`.', 'The later one wins, so this replaces the old age.'],
+        ['For a field one level down, do the same there.', 'The dots copy one level. Deeper objects are shared by both.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'one-level',
@@ -137,7 +289,45 @@ const spread: Page = {
         why: 'The dots copy one level. name is separate, but both objects point to the same tags.',
       },
     },
+    {
+      t: 'worked',
+      title: 'What is copied, and what is shared?',
+      goal: 'Change the name and the tags of the copy, then look at the original.',
+      lab: 'one-level',
+      rows: [
+        { do: 'One object, with a list inside.', now: { 'a.name': 'tea', 'a.tags': "['hot']" } },
+        { do: 'The dots copy both fields. The field `tags` is only an arrow to the list.', now: { 'a.name': 'tea', 'a.tags': "['hot']", 'b.name': 'tea', 'b.tags': 'the same list' } },
+        { do: 'The copy gets a new name. That is a field of its own.', now: { 'a.name': 'tea', 'a.tags': "['hot']", 'b.name': 'cake', 'b.tags': 'the same list' } },
+        { do: 'Push into the list. There is one list, so both see it.', now: { 'a.name': 'tea', 'a.tags': "['hot', 'sweet']", 'b.name': 'cake', 'b.tags': 'the same list' } },
+        { do: 'Print the name of `a`.', out: 'tea' },
+        { do: 'Print how many tags `a` has.', out: '2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['React', 'The state of a page is replaced, never changed: `{ ...person, name: "Om" }`.'],
+        ['Settings', 'Defaults first, then what this user has chosen.'],
+      ],
+      avoid: [
+        'The data is several levels deep and all of it must be separate. Use `structuredClone`.',
+        'Adding one item in a long loop. Each copy walks through everything: `push` does not.',
+      ],
+    },
     { t: 'breakit', id: 'order', title: 'One year older', say: 'It should print { name: \'Om\', age: 31 }.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Pouring an array into an object: `{ ...xs }`.', 'An object with the fields 0, 1, 2.', 'Use square brackets for arrays: `[...xs]`.'],
+        ['Writing `[xs, 4]` without the dots.', 'An array with an array inside.', 'Write `[...xs, 4]`.'],
+      ],
+      points: [
+        '`[...a, ...b]` joins, `{ ...a }` copies.',
+        'The later field wins, so write changes last.',
+        'The copy is one level deep.',
+        'The original stays as it was.',
+      ],
+    },
     {
       t: 'make',
       id: 'cart',
@@ -181,8 +371,35 @@ const functions: Page = {
   title: 'In the brackets of a function',
   summary: 'Any number of arguments, or named ones with defaults.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Say only what is special',
+      scene: 'You order tea. Small and hot is usual, so you say nothing about it. You speak up only when you want it cold.',
+      before: 'Without it, a function takes all its settings in a fixed order: `tea("chai", "small", false, true)`.',
+      trouble: 'Nobody can read what the `false` means, and to change the last one you must write all before it.',
+      idea: 'Give the settings **by name**, in one object. Each has a **default**, so the caller says only what is different.',
+      like: [
+        ['cup', 'Chai, please', 'the first argument'],
+        ['form', '“But cold”', '`{ hot: false }`'],
+        ['checked', 'Small, as usual', 'the default `size = "small"`'],
+      ],
+      terms: [
+        ['Argument', 'A value you give to a function when you call it.'],
+        ['Default', 'The value taken when the caller gives none.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-rest', caption: 'One array goes out, and another one arrives.' },
     { t: 'syntax', id: 'options', title: 'Arguments with names' },
+    {
+      t: 'recipe',
+      title: 'How to write a function with options',
+      steps: [
+        ['Put what is always needed first, as normal parameters.', '`tea("chai")` should read by itself.'],
+        ['Take the rest apart in curly brackets.', 'The caller writes the names, in any order.'],
+        ['Give each option a default.', 'What the caller leaves out has a sensible value.'],
+        ['Write `= {}` after the pattern.', 'When no object comes at all, there is still something to take apart.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'defaults',
@@ -195,7 +412,41 @@ const functions: Page = {
         why: 'Both have a default, so an empty object is enough. The second call names only what is different.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three orders',
+      goal: 'Which defaults are used in each call?',
+      lab: 'defaults',
+      rows: [
+        { do: 'Tea with an empty object. Neither field is there, so both defaults are used.', now: { what: 'tea', size: 'small', hot: 'true' }, out: 'tea small true' },
+        { do: 'Milk with `hot: false`. Only the size comes from the default.', now: { what: 'milk', size: 'small', hot: 'false' }, out: 'milk small false' },
+        { do: 'Soup without any object. `= {}` steps in, and then both defaults.', now: { what: 'soup', size: 'small', hot: 'true' }, out: 'soup small true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['`fetch`', '`fetch(url, { method: "POST" })`: the address first, then an object with only what you need.'],
+        ['Any number of values', '`Math.max(...xs)` gives an array to a function that wants single numbers.'],
+      ],
+      avoid: [
+        'There are one or two clear arguments, such as `add(a, b)`. An object only makes that longer.',
+      ],
+    },
     { t: 'breakit', id: 'largest', title: 'The largest number', say: 'It should print 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Giving `null` instead of nothing.', 'A TypeError: the default `= {}` helps only for `undefined`.', 'Leave the argument out, or pass `{}`.'],
+        ['Mistyping an option: `{ hott: false }`.', 'No error. The default is used.', 'Look at the spelling first when an option seems to do nothing.'],
+      ],
+      points: [
+        '`...names` in a function gathers all arguments into an array.',
+        '`f(...xs)` spreads an array into single arguments.',
+        'Options go into one object, each with a default.',
+        '`= {}` at the end makes the object itself optional.',
+      ],
+    },
     { t: 'arrange', id: 'tagged', title: 'First one, then the others', goal: 'Print the title, then how many tags came with it: Holi 3.' },
     {
       t: 'make',

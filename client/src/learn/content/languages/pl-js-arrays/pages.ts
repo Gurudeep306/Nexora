@@ -7,8 +7,35 @@ const change: Page = {
   title: 'Does it change the array?',
   summary: 'Some methods give a new array. Others change the one you have.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A copy, or the one you have',
+      scene: 'A family keeps one shopping list on the fridge. You tear off two lines to shop for them. Now those two are missing for everybody else.',
+      before: 'Without knowing which methods change the array, you call one and hope.',
+      trouble: 'Another part of the program reads the same array, and suddenly its items are gone or in another order.',
+      idea: 'Before you call a method, ask one thing: does it **change this array**, or **give me a new one**?',
+      like: [
+        ['scissors', 'Tear two lines off the list', '`splice` changes the array'],
+        ['copy', 'Copy two lines onto a new sheet', '`slice` gives a new array'],
+        ['people', 'Others read the same list', 'two names for one array'],
+      ],
+      terms: [
+        ['Array', 'JavaScript’s list: items in a row, counted from 0.'],
+        ['Method', 'A function that belongs to a value. You call it with a dot: `xs.push(4)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-arr-cut', caption: 'Now type splice, and look at xs.' },
     { t: 'syntax', id: 'pairs', title: 'Two families' },
+    {
+      t: 'recipe',
+      title: 'How to choose the method',
+      steps: [
+        ['Ask who else uses this array.', 'If somebody does, a change surprises them.'],
+        ['If it is only yours, take a method that changes it.', '`push`, `splice` and `sort` make no copy, so there is less work.'],
+        ['If others see it, take one that copies.', '`slice`, `toSpliced` and `with` leave the old array as it was.'],
+        ['Keep what the method gives back.', 'A copy that nobody keeps is lost, and the old array looks unchanged.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'same',
@@ -21,7 +48,42 @@ const change: Page = {
         why: 'reverse turns a itself round and hands back a, not a copy. So a and b are one array.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One array with two names',
+      goal: 'Follow the program above: how many arrays are there?',
+      lab: 'same',
+      rows: [
+        { do: 'Make one array. `a` points to it.', now: { a: '[1, 2, 3]' } },
+        { do: '`reverse` turns this array round and hands the same one back. So `b` points to it, too.', now: { a: '[3, 2, 1]', b: '[3, 2, 1]' } },
+        { do: 'Push 9 through `b`. There is only one array, so `a` sees the 9 as well.', now: { a: '[3, 2, 1, 9]', b: '[3, 2, 1, 9]' } },
+        { do: 'Print `a`.', now: { a: '[3, 2, 1, 9]', b: '[3, 2, 1, 9]' }, out: '[ 3, 2, 1, 9 ]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['A list on a web page', 'React asks for a new array when a list changes. It treats the old one as read-only.'],
+        ['Undo', 'Keep the old array, and going back means showing it again.'],
+      ],
+      avoid: [
+        'You fill a long array of your own in a loop. A copy in every pass copies all items again and again: use `push`.',
+      ],
+    },
     { t: 'breakit', id: 'shelves', title: 'Tea on the first shelf', say: "It should print [ [ 'tea' ], [], [] ]." },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking `slice` for `splice`.', 'Nothing is removed from the array.', 'One letter more changes everything: `splice` cuts, `slice` copies.'],
+        ['Writing `xs = xs.push(4)`.', '`xs` is a number now.', '`push` gives the new length. Write only `xs.push(4)`.'],
+      ],
+      points: [
+        '`push`, `splice`, `sort` and `reverse` change the array.',
+        '`slice`, `toSpliced`, `toSorted`, `with` and `[...xs]` give a new one.',
+        '`const b = a` makes no copy.',
+        'A copy goes one level deep.',
+      ],
+    },
     {
       t: 'make',
       id: 'without',
@@ -66,8 +128,34 @@ const sort: Page = {
   title: 'sort needs a rule',
   summary: 'Without one, 10 comes before 9.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Order needs a rule',
+      scene: 'House numbers 9, 10 and 1 are filed in a drawer the way words are: letter by letter. Now 10 stands before 9, and the postman walks back and forth.',
+      before: 'Without a rule, `sort` turns every item into a text and compares the texts.',
+      trouble: '“10” begins with a 1, so it comes before “9”. No error tells you.',
+      idea: 'Give `sort` a small function that compares **two items** and says which one goes first.',
+      like: [
+        ['house', 'Two house numbers held side by side', '`a` and `b`'],
+        ['scale', 'Which one is smaller?', '`a - b`'],
+        ['ordered', 'The finished row', 'the sorted array'],
+      ],
+      terms: [
+        ['Comparing function', 'Gets two items. Below 0: the first goes first. Above 0: the second. 0: equal.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-arr-sort', caption: 'Compare as number, and the same three end differently.' },
     { t: 'syntax', id: 'rules', title: 'The rule is a function' },
+    {
+      t: 'recipe',
+      title: 'How to write the rule',
+      steps: [
+        ['Decide what the order depends on.', 'A number, a word or a mark each need their own comparison.'],
+        ['For numbers, give back `a - b`.', 'It is below 0 exactly when `a` is the smaller one.'],
+        ['For words, give back `a.localeCompare(b)`.', 'It answers with the same three signs, and follows the alphabet.'],
+        ['Join a second rule with `||`.', 'It is asked only when the first says 0, which means equal.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-rules',
@@ -80,7 +168,43 @@ const sort: Page = {
         why: 'If the marks are equal, the first part is 0, and 0 || … goes on to the names.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two rules at work',
+      goal: 'Sort by mark, the highest first. Equal marks go by name.',
+      lab: 'two-rules',
+      rows: [
+        { do: 'Zoya and Ravi: 75 - 90 is below 0, so Zoya goes before Ravi.' },
+        { do: 'Ravi and Asha: 90 - 75 is above 0, so Asha goes before Ravi.' },
+        { do: 'Zoya and Asha: 90 - 90 is 0. The second rule is asked, and “Asha” comes before “Zoya”.' },
+        { do: 'Print the names in the new order.', out: 'Asha\nZoya\nRavi' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Tables you can sort', 'A click on a heading sorts the same rows by another rule.'],
+        ['Rankings', 'The highest score first; equal scores by name.'],
+      ],
+      avoid: [
+        'You want only the largest number. One walk through the array is enough; `sort` compares far more.',
+        'The old order still matters. Use `toSorted`, which leaves it alone.',
+      ],
+    },
     { t: 'breakit', id: 'truth', title: 'Three numbers', say: 'It should print [ 1, 2, 3 ].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `sort()` on numbers without a rule.', '1, 10, 9.', 'Always give numbers `(a, b) => a - b`.'],
+        ['Writing `b - a` by accident.', 'Everything stands the wrong way round.', '`a - b` is upwards, `b - a` is downwards.'],
+      ],
+      points: [
+        'Without a rule, items are compared as texts.',
+        'The rule gives a number: below 0, 0 or above 0.',
+        '`||` adds a second rule for equal items.',
+        '`sort` changes the array; `toSorted` gives a new one.',
+      ],
+    },
     { t: 'arrange', id: 'by-length', title: 'Short words first', goal: 'Sort by length, and words of the same length by alphabet. It prints an to sun kite.' },
     {
       t: 'make',
@@ -125,8 +249,35 @@ const ask: Page = {
   title: 'Ask the items',
   summary: 'some, every, find: a question to each item, and no more than needed.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One question to every item',
+      scene: 'Forty guests are coming to dinner. Is anybody allergic to nuts? You go down the list and stop at the first yes. The cook knows enough.',
+      before: 'Without these methods you write a loop, a variable for the answer and a `break`, every time.',
+      trouble: 'Forget the `break` and it goes on too long. Set the variable in the wrong place and the answer is wrong.',
+      idea: 'Say only the **question**. The method walks through the items and **stops as soon as the answer is sure**.',
+      like: [
+        ['question', 'Is anybody allergic?', '`some`'],
+        ['checklist', 'Has everybody paid?', '`every`'],
+        ['search', 'Who is the first without a seat?', '`find`'],
+      ],
+      terms: [
+        ['Test function', 'A small function that gets one item and answers true or false.'],
+        ['undefined', 'JavaScript’s word for “there is no value here”.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-arr-ask', caption: 'Try every, then find. When does each one stop?' },
     { t: 'syntax', id: 'search', title: 'What do you want to know?' },
+    {
+      t: 'recipe',
+      title: 'How to pick the right one',
+      steps: [
+        ['Say what you want back.', 'Yes or no, the item, its place, or all that fit: each has its own method.'],
+        ['For yes or no, take `some` or `every`.', '`some` stops at the first yes, `every` at the first no.'],
+        ['For the item, take `find`; for its place, `findIndex`.', 'Both stop at the first one that fits.'],
+        ['Think of “nobody”.', '`find` then gives `undefined` and `findIndex` gives -1. Your next line must be ready for it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'empty',
@@ -139,7 +290,43 @@ const ask: Page = {
         why: 'every looks for a no, some for a yes. In an empty array neither is found.',
       },
     },
+    {
+      t: 'worked',
+      title: 'An array with nobody in it',
+      goal: 'Ask both questions of an empty array.',
+      lab: 'empty',
+      rows: [
+        { do: 'The array has no items, so no question will be asked.', now: { xs: '[]' } },
+        { do: '`every` looks for a no. There is none, so its answer is true.', now: { xs: '[]' } },
+        { do: '`some` looks for a yes. There is none, so its answer is false.', now: { xs: '[]' } },
+        { do: 'Print both.', now: { xs: '[]' }, out: 'true false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Checking a form', '`every` asks if all fields are filled; `find` gives the first empty one.'],
+        ['Looking up a record', '`find` gives the student with this number.'],
+      ],
+      avoid: [
+        'You need all that fit, not the first: that is `filter`.',
+        'You look up by key thousands of times. A `Map` finds it without walking.',
+      ],
+    },
     { t: 'breakit', id: 'each', title: 'The first one above 4', say: 'It should print 7.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using the result of `find` at once.', 'A TypeError, when nobody fits.', 'Check for `undefined` first, or write `?.`'],
+        ['Writing `if (xs.findIndex(f))`.', 'Place 0 counts as no, and -1 as yes.', 'Compare: `!== -1`. Or ask with `some`.'],
+      ],
+      points: [
+        '`some`: at least one. `every`: no exception.',
+        '`find`: the item or `undefined`. `findIndex`: the place or -1.',
+        'All four stop as soon as they can.',
+        'For an empty array, `every` is true and `some` is false.',
+      ],
+    },
     {
       t: 'make',
       id: 'rising',
@@ -184,8 +371,34 @@ const reduce: Page = {
   title: 'Many become one',
   summary: 'reduce builds any single result: a sum, an object, a map.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Many in, one out',
+      scene: 'A shopkeeper adds up a long bill. One number is kept in mind; each line changes it. After the last line, that number is the answer.',
+      before: 'Without `reduce` you declare a variable, walk through the array and change the variable in each pass.',
+      trouble: 'For a sum that is fine. In the middle of a chain such as `filter` and `map`, a loop breaks the chain.',
+      idea: 'Say how **one more item** changes the result so far, and what you **start** with. `reduce` does the walking.',
+      like: [
+        ['bulb', 'The number kept in mind', '`sum`'],
+        ['receipt', 'The next line of the bill', '`x`'],
+        ['flag', 'Nothing added up yet', 'the start value `0`'],
+      ],
+      terms: [
+        ['Start value', 'What the result is before the first item: 0 for a sum, `{}` for counting.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-arr-reduce', caption: 'sum is an object here. Each turn gets it and hands it on.' },
     { t: 'syntax', id: 'groups', title: 'Bring together, or flatten' },
+    {
+      t: 'recipe',
+      title: 'How to build a reduce',
+      steps: [
+        ['Decide what the result is: a number, an object, a Map?', 'It is the same kind of thing at every turn.'],
+        ['Write the start value, right for an empty array.', 'With no items, `reduce` gives back exactly this value.'],
+        ['Write the function: result so far and one item go in.', 'It works for the first item and for the last.'],
+        ['Give the new result back.', 'The next turn gets what you return. Without a return it gets `undefined`.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'flat',
@@ -198,7 +411,43 @@ const reduce: Page = {
         why: 'map gives two arrays of words. flatMap puts their words into one array.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Pieces of pieces',
+      goal: 'Cut two lines into words, once with `map` and once with `flatMap`.',
+      lab: 'flat',
+      rows: [
+        { do: 'Two lines, and `cut` makes an array of words from one line.' },
+        { do: '`map` keeps one result for each line: two arrays in an array.', now: { a: "[['a', 'b'], ['tea']]" } },
+        { do: '`flatMap` opens each result and puts the words in one row.', now: { b: "['a', 'b', 'tea']" } },
+        { do: '`a` has two items.', out: '2' },
+        { do: '`b` has three.', out: '3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Totals', 'The sum of a cart, or the longest name of a list.'],
+        ['Groups', '`Object.groupBy` sorts orders by town in one line.'],
+      ],
+      avoid: [
+        'The function in `reduce` needs several lines and an `if`. A plain `for…of` loop is easier to read.',
+      ],
+    },
     { t: 'breakit', id: 'no-start', title: 'The whole bill', say: 'It should print 70.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting `return` when the function has braces.', 'The result is `undefined` or `NaN`.', 'Write `return`, or leave the braces out.'],
+        ['Calling `reduce` on an empty array without a start value.', 'TypeError: Reduce of empty array with no initial value.', 'Always give a start value.'],
+      ],
+      points: [
+        '`reduce` carries one result from item to item.',
+        'The start value is the answer for an empty array.',
+        '`Object.groupBy` makes groups, `flat` takes out one level.',
+        '`flatMap` is `map`, then `flat`.',
+      ],
+    },
     { t: 'arrange', id: 'longest', title: 'The longest word', goal: 'Go through the words once and keep the longest so far. It prints mango.' },
     {
       t: 'make',

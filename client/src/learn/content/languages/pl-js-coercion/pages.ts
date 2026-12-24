@@ -7,8 +7,35 @@ const plus: Page = {
   title: 'Add or glue?',
   summary: 'One text is enough, and + no longer adds.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Four, or twenty-two?',
+      scene: 'Two signs each show a 2. Are they numbers to add up, or signs to hang side by side? One person says 4, the other says 22.',
+      before: 'Without converting, you take what a form or a file gives you, and calculate with it.',
+      trouble: 'What people type arrives as **text**. `"5" + 2` is `"52"`, and no error warns you.',
+      idea: '`+` has two jobs: it **adds numbers** and **glues texts**. One text is enough, and it glues. So make numbers **first**.',
+      like: [
+        ['calculator', 'Add them up', '`5 + 2` is 7'],
+        ['link', 'Hang them side by side', '`"5" + 2` is `"52"`'],
+        ['door', 'Check at the entrance', '`Number(text)`'],
+      ],
+      terms: [
+        ['Coercion', 'JavaScript turns a value into another kind by itself.'],
+        ['NaN', '“Not a number”: the result when a calculation makes no sense.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-plus', caption: 'Then put the text first.' },
     { t: 'syntax', id: 'convert', title: 'Convert it yourself' },
+    {
+      t: 'recipe',
+      title: 'How to take in a number',
+      steps: [
+        ['Convert it where it comes in: `const n = Number(text)`.', 'Then all the rest of the program has real numbers.'],
+        ['Treat an empty text on its own.', '`Number("")` is 0, and that is rarely what was meant.'],
+        ['Check with `Number.isNaN(n)`.', 'NaN equals nothing, not even itself, so `===` can’t find it.'],
+        ['Calculate, and glue only when you print.', 'By then it does not matter any more.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'divide',
@@ -21,7 +48,41 @@ const plus: Page = {
         why: '- * and / know only numbers, so they convert. + knows texts as well, and texts win.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same texts, two signs',
+      goal: 'Six and two, both as texts.',
+      lab: 'divide',
+      rows: [
+        { do: '`"6" / "2"`: division knows only numbers. Both are converted, and 6 / 2 is 3.' },
+        { do: '`"6" + "2"`: plus knows texts, too. Both are texts, so they are glued: 62.' },
+        { do: 'Print both.', out: '3 62' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Input fields on a page', '`input.value` is always a text, also when the field is for numbers.'],
+        ['Settings of a server', 'In Node, `process.env.PORT` is a text.'],
+      ],
+      avoid: [
+        'The digits are no amount, such as a phone number or a PIN. Leave it as text: `Number("007")` is 7.',
+      ],
+    },
     { t: 'breakit', id: 'sum', title: 'Three and four', say: 'It should print 7.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking `n === NaN`.', 'Always false.', '`Number.isNaN(n)`.'],
+        ['Using `parseInt` to check input.', '`parseInt("4x", 10)` is 4, as if all were fine.', '`Number("4x")` is NaN: it looks at the whole text.'],
+      ],
+      points: [
+        'One text next to `+`, and it glues.',
+        '`-`, `*` and `/` convert to numbers.',
+        'Convert once, where the value comes in.',
+        '`Number.isNaN` finds what is no number.',
+      ],
+    },
     {
       t: 'make',
       id: 'double',
@@ -65,8 +126,35 @@ const loose: Page = {
   title: 'Two signs or three?',
   summary: '== converts first and compares then. === only compares.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Compared after an exchange',
+      scene: 'Somebody says: my 90 are the same as your 90. But one means rupees and the other yen. To compare, you must first agree on one.',
+      before: '`==` exchanges by itself. Some of these conversions were added early, because testers asked for them.',
+      trouble: 'Its rules are long and surprising: `"" == 0` is true, `null == 0` is false. They led to many bugs.',
+      idea: '**`===` exchanges nothing**: another kind means not equal. If you want to convert, do it **yourself**, where everybody sees it.',
+      like: [
+        ['scale', 'Same currency, same amount', '`a === b`'],
+        ['swap', 'Exchanged without telling you', '`a == b`'],
+        ['pencil', 'Exchange it yourself, then compare', '`Number(a) === b`'],
+      ],
+      terms: [
+        ['Type', 'The kind of a value: text, number, boolean, object and so on.'],
+        ['Strict', '`===` compares kind and value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-loose', caption: 'Then compare null with 0, and "" with 0.' },
     { t: 'syntax', id: 'equal', title: 'Ways to ask' },
+    {
+      t: 'recipe',
+      title: 'How to compare',
+      steps: [
+        ['Write `===`, always.', 'One rule, and nothing to remember.'],
+        ['If the kinds differ, convert one of them before.', 'The reader sees what is compared.'],
+        ['To ask “null or undefined?”, `x == null` is fine.', 'This is the one short form that many teams allow.'],
+        ['Found an old `==`? Look at both kinds before you change it.', 'Somebody may rely on the conversion.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'chain',
@@ -79,7 +167,42 @@ const loose: Page = {
         why: 'Both equal 0, but not each other. With == you cannot conclude anything from one step to the next.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three comparisons in a circle',
+      goal: 'If a equals b, and b equals c, does a equal c?',
+      lab: 'chain',
+      rows: [
+        { do: '`"" == 0`: text and number. The empty text becomes 0, and 0 equals 0: true.' },
+        { do: '`"0" == 0`: the text becomes the number 0: true.' },
+        { do: '`"" == "0"`: both are texts, nothing is converted. They differ: false.' },
+        { do: 'Print all three.', out: 'true true false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every comparison you write', 'Checkers such as ESLint have a rule, `eqeqeq`, that asks for `===`.'],
+        ['Reading old code', 'There you will meet `==`, and must know what it does.'],
+      ],
+      avoid: [
+        'Two objects with the same contents. `===` and `==` both say false: compare their fields.',
+      ],
+    },
     { t: 'breakit', id: 'three', title: 'Is it three?', say: 'It should print yes.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing one sign: `if (x = 3)`.', 'x is 3 now, and the answer is always yes.', 'Three signs to compare.'],
+        ['Expecting `null == 0` to be true, because `null >= 0` is.', 'It is false: with `==`, null equals only null and undefined.', 'Ask for null first.'],
+      ],
+      points: [
+        '`===`: same kind and same value.',
+        '`==` converts first, by long rules.',
+        '`x == null` asks for null or undefined.',
+        'Convert yourself, then compare.',
+      ],
+    },
     {
       t: 'make',
       id: 'own',
@@ -130,8 +253,35 @@ const truthy: Page = {
   title: 'Nothing, or a zero?',
   summary: 'Six values count as false. A reserve value should not replace a real 0.',
   blocks: [
+    {
+      t: 'start',
+      title: '“No sugar” is an answer',
+      scene: 'The waiter asks: “How much sugar?” You say: “Zero.” That is an answer. Bringing two spoons, “because nothing was said”, would be wrong.',
+      before: 'Earlier, a reserve value was usually written with `||`: `size || 50`.',
+      trouble: '`||` cannot tell zero from nothing. Somebody chooses 0, and gets 50.',
+      idea: 'Ask the right question. **`??`** steps in only when **nothing is there**. `||` steps in for everything that **counts as false**.',
+      like: [
+        ['cup', '“Zero, please”', '`0`: a real value'],
+        ['question', 'No answer at all', '`null` or `undefined`'],
+        ['person', 'The waiter decides only then', '`sugar ?? 2`'],
+      ],
+      terms: [
+        ['Falsy', 'Counts as false in a condition: false, 0, `""`, null, undefined, NaN.'],
+        ['Truthy', 'Everything else, also `"0"`, `[]` and `{}`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-or', caption: 'Then try "0", and null.' },
     { t: 'syntax', id: 'false-ones', title: 'What counts as false' },
+    {
+      t: 'recipe',
+      title: 'Which reserve?',
+      steps: [
+        ['Ask: are 0, an empty text or false real answers here?', 'For amounts, texts and switches, they usually are.'],
+        ['If yes, take `??`.', 'It looks only for null and undefined.'],
+        ['If an empty text should count as missing, take `||`.', 'A name of no letters, for example.'],
+        ['To fill in only what is missing: `x ??= 5`.', 'What is there stays.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'boolean',
@@ -144,7 +294,42 @@ const truthy: Page = {
         why: '"0" is a text with one character. [] is an object. Only the empty text counts as false.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three values, one question',
+      goal: 'Does it count as true or as false?',
+      lab: 'boolean',
+      rows: [
+        { do: '`"0"` is a text with one character. Only the empty text is falsy: true.' },
+        { do: '`[]` is an object, even with nothing in it: true.' },
+        { do: '`""` is the empty text: false.' },
+        { do: 'Print all three.', out: 'true true false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings', '`volume ?? 50` lets somebody choose 0.'],
+        ['Short questions', '`if (name)` asks whether a name was typed in.'],
+      ],
+      avoid: [
+        'You ask if a list is empty. `if (xs)` is always yes: write `xs.length === 0`.',
+      ],
+    },
     { t: 'breakit', id: 'volume', title: 'The sound is off', say: 'It should print 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Mixing `??` and `||` without brackets.', 'A SyntaxError.', 'Say what you mean: `(a || b) ?? c`.'],
+        ['Using `??` after a calculation: `Number(x) ?? 0`.', 'NaN stays: it is not null.', 'Check with `Number.isNaN`.'],
+      ],
+      points: [
+        'Six values count as false, all others as true.',
+        '`a || b`: b for all six.',
+        '`a ?? b`: b only for null and undefined.',
+        '`"0"`, `[]` and `{}` count as true.',
+      ],
+    },
     { t: 'arrange', id: 'clean', title: 'Throw out the empty ones', goal: 'Keep only the words: [ \'tea\', \'milk\' ].' },
     {
       t: 'make',
@@ -190,8 +375,35 @@ const objects: Page = {
   title: 'When an object must be a number',
   summary: 'valueOf and toString decide what an object turns into.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How much is a parcel?',
+      scene: 'A clerk asks a parcel: “How much?” The parcel cannot answer, unless a label says 200 grams. Then you can compare and add up parcels.',
+      before: 'Without `valueOf`, you write `a.n - b.n` and must know the field inside.',
+      trouble: 'Glue such an object to a text, and all you see is `[object Object]`.',
+      idea: 'An object can answer **as a number** (`valueOf`) and **as a text** (`toString`). JavaScript asks the one it needs.',
+      like: [
+        ['scale', '“How much?”', '`valueOf()`'],
+        ['tag', '“What is written on it?”', '`toString()`'],
+        ['parcel', 'No label at all', '`[object Object]`'],
+      ],
+      terms: [
+        ['valueOf', 'A method that gives the object as a number.'],
+        ['toString', 'A method that gives the object as a text.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-object', caption: 'Then try String(price). Another method is asked.' },
     { t: 'syntax', id: 'speak', title: 'How an object answers' },
+    {
+      t: 'recipe',
+      title: 'What is asked, and when',
+      steps: [
+        ['Look at the sign: does it want a number or a text?', '`-`, `*` and `<` ask `valueOf` first. `String()` and template texts ask `toString`.'],
+        ['Write only what makes sense.', 'A price has a number. A person has none.'],
+        ['Give both back in the right kind.', 'A `valueOf` that gives a text makes `<` compare by letters.'],
+        ['For looking inside while you search a mistake, use `JSON.stringify`.', 'It shows the fields, without any method.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'lists',
@@ -204,7 +416,42 @@ const objects: Page = {
         why: 'The lists become the texts "1,2" and "3". These are glued.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two lists and a plus',
+      goal: 'Lists have no number. What does `+` do?',
+      lab: 'lists',
+      rows: [
+        { do: '`+` asks `[1, 2]` for a number. `valueOf` gives the list itself, so that does not help.' },
+        { do: 'So it asks `toString`: the text `1,2`.', now: { left: '"1,2"' } },
+        { do: 'The same for `[3]`.', now: { left: '"1,2"', right: '"3"' } },
+        { do: 'Two texts are glued. No comma comes between them.', now: { left: '"1,2"', right: '"3"' }, out: '1,23' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Dates', '`b - a` works, because a Date answers with its milliseconds.'],
+        ['Times and prices of your own', '`late > early` reads like a sentence.'],
+      ],
+      avoid: [
+        'Hardly ever for your own classes. A method with a name, such as `minutes()`, tells the reader more.',
+      ],
+    },
     { t: 'breakit', id: 'cart', title: 'What is in the cart?', say: 'It should print Cart: {"tea":2}.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Joining two lists with `+`.', 'A text such as `1,23`.', '`[...a, ...b]`.'],
+        ['Comparing two dates with `===`.', 'False, also for the same day.', 'Compare the numbers: `a.getTime() === b.getTime()`.'],
+      ],
+      points: [
+        '`valueOf` answers for calculating and `<`.',
+        '`toString` answers for texts.',
+        'A plain object says `[object Object]`.',
+        '`===` never asks: it compares who they are.',
+      ],
+    },
     { t: 'arrange', id: 'money', title: 'Who has more?', goal: 'Compare 3.05 with 2.90, in the smallest unit. It prints true 15.' },
     {
       t: 'make',

@@ -143,7 +143,8 @@ console.log(
     flat: {
       code: prog`
 const lines = ["a b", "tea"];
-const cut = (x) => x.split(" ");
+const cut =
+  (x) => x.split(" ");
 const a = lines.map(cut);
 const b = lines.flatMap(cut);
 console.log(a.length);
@@ -155,11 +156,12 @@ console.log(b.length);
   breaks: {
     shelves: {
       code: prog`
-const shelves = Array(3).fill([]);
+const shelves =
+  Array(3).fill([]);
 shelves[0].push("tea");
 console.log(shelves);
 `,
-      line: 1,
+      line: 2,
       kind: 'wrong',
       shows: "[ [ 'tea' ], [ 'tea' ], [ 'tea' ] ]\n",
       why: 'fill puts the same array into all three places. Array.from calls the function once for each place, so each shelf is an array of its own.',
