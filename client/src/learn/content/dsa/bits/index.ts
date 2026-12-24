@@ -7,6 +7,7 @@ import { codeQuestions } from './problems'
 import { questions1 } from './questions1'
 import { questions2 } from './questions2'
 import { questions3 } from './questions3'
+import { stories } from './stories'
 
 export default assembleTopic({
   id: 'bits',
@@ -15,5 +16,5 @@ export default assembleTopic({
   pages: [binary, operators, shifts, masks, xorTricks, countingBits, subsets, tricks, cheatsheet, chapterTest],
   questions: [...questions1, ...questions2, ...questions3],
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2],
+  algorithms: [...algorithms1, ...algorithms2, ...stories],
 })
