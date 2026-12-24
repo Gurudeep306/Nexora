@@ -23,6 +23,34 @@ fig("ex-order-other", "order", "The image is somewhere else", states=["empty"], 
 fig("ex-trips-ms", "budget", "In milliseconds", dns=[5, 30, 40], rtt=60, tls=0, kbytes=50, mbps=10)
 fig("ex-trips-best", "apps/time", "Six objects, address unknown", objects=6, connections=3, dns=2, fixed=["objects", "connections", "dns"])
 
+# The finale: acts of at most 14 steps, one after the other. Each is also a figure of its own.
+ACTS = []
+
+
+def act(view, title):
+    ACTS.append(f"cn-13-act-{view}")
+    fig(f"act-{view}", view, title)
+    FIGS[ACTS[-1]]["wide"] = True
+
+
+act("layers", "Five layers, one message")
+act("packets", "Why packets?")
+act("bits", "Bits on the wire")
+act("delays", "How long is it on the way?")
+act("frames", "Where does a frame begin?")
+act("errors", "A bit flips")
+act("collision", "Two talk at once")
+act("dhcp", "An address of its own")
+act("near", "Near or far?")
+act("names", "From name to address")
+act("nat", "Through the home router")
+act("rumours", "Ask your neighbours")
+act("map", "Draw the whole map")
+act("prefix", "Which way?")
+act("pieces", "A link too narrow")
+act("reports", "Errors come back")
+FIGS["cn-13-whole"] = {"kind": "network", "title": "The whole network in one run", "acts": ACTS}
+
 
 def text(v):
     return json.dumps(v, ensure_ascii=False, indent=1) + "\n"
