@@ -68,7 +68,7 @@ You drive in fog. If you touch the kerb, you slow down to half and drive on. If 
 for the road ahead, only these two signs.
 :::
 
-They are not equally good, so TCP answers them differently.
+The two signs are not equally bad, so TCP answers them differently.
 
 :::world{#world}
 - **A large download:** Its speed wobbles up and down around one value. That is the climbing and halving.

@@ -114,8 +114,8 @@ test('states, checksum, tiny segments, wrap time and buckets agree with the proo
 
 test('every transport figure tells its steps within the limits, and its rulers fit the stage', async () => {
   const fs = require('node:fs');
-  const [tcp, congestion, V, R, P] = await Promise.all(['network/views/tcp.ts', 'network/views/congestion.ts', 'compiler/view.ts', 'network/panels/ruler.ts', 'network/picture.ts'].map((f) => import(`../client/src/motion/${f}`)));
-  const views = { tcp: tcp.views, congestion: congestion.views };
+  const [tcp, congestion, story, V, R, P] = await Promise.all(['network/views/tcp.ts', 'network/views/congestion.ts', 'network/views/story.ts', 'compiler/view.ts', 'network/panels/ruler.ts', 'network/picture.ts'].map((f) => import(`../client/src/motion/${f}`)));
+  const views = { tcp: tcp.views, congestion: congestion.views, story: story.views };
   const dir = path.join(ROOT, 'content/gate-notes/cn/machines');
   const files = fs.readdirSync(dir).filter((f) => /^cn-(09|10)-/.test(f));
   const used = new Set();
