@@ -10,15 +10,81 @@ export const record: Page = {
   title: 'One name, many values',
   summary: 'A record keeps related values together.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why values travel together',
+      scene: 'Which of two carpets covers more floor? You wrote down four numbers: two widths and two heights. Mix up two of them, and the answer is wrong.',
+      before: 'With loose variables you need four names: `w1`, `h1`, `w2` and `h2`.',
+      trouble: 'Nothing says which ones belong together, and ten carpets need twenty names.',
+      idea: 'Put the values of one thing into **one record**, each under its own name.',
+      like: [
+        ['tag', 'The label on one carpet', 'one **record**'],
+        ['ruler', 'The line “width” on it', 'a **field**'],
+        ['form', 'The blank label in the shop', { any: 'the **type**: which fields there are', js: 'your own rule: every carpet gets the same fields' }],
+      ],
+      terms: [
+        ['Record', { any: 'Several values under one name. Its real name here is a **struct**.', java: 'Several values under one name. Java has the word `record` for it.', python: 'Several values under one name. In Python it is an object of a **class**.', js: 'Several values under one name. JavaScript calls it an **object**.' }],
+        ['Field', 'One of those values. It has a name of its own.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rec-snap', caption: 'A record has **fields**. Each field has a name, and the dot reaches it.' },
     { t: 'syntax', id: 'record', title: 'Describe it, then make one' },
+    {
+      t: 'recipe',
+      title: 'How to build a record, and why',
+      steps: [
+        ['Say what the thing is: a student, a box.', 'One record stands for one thing.'],
+        ['List its fields, each with a name that says what it holds.', 'Later you read `box.width`, not “the second of four numbers”.'],
+        ['Give every field a value when you make one.', 'Then nobody ever meets a half-filled record.'],
+        ['Pass the whole record on, not its parts.', 'The values can’t get separated on the way.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'record',
       title: 'Two students',
       ask: { q: 'Asha gets 5 more marks. What does the second line print?', options: ['Ravi 79', 'Asha 87', 'Ravi 74', 'Asha 82'], answer: 2, miss: ['Only the mark of Asha was changed.', 'That is the first line.', '', 'That is Asha before the change, and Asha is on line one.'], why: 'Each record has a mark of its own. Changing the one of Asha leaves the one of Ravi alone.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Two records with the same fields. Follow whose mark changes.',
+      lab: 'record',
+      rows: [
+        { do: 'Make a record for Asha: a name and a mark.', now: { 'asha.mark': '82' } },
+        { do: 'Make one for Ravi. The fields are the same, the values are its own.', now: { 'asha.mark': '82', 'ravi.mark': '74' } },
+        { do: { any: 'Add 5 to the mark of Asha. The word before the dot says in which record.', java: 'A Java record never changes. So `asha` gets a new one: the same name, 5 marks more.' }, now: { 'asha.mark': '87', 'ravi.mark': '74' } },
+        { do: 'Print both fields of Asha.', out: 'Asha 87' },
+        { do: 'Print both fields of Ravi. Nobody touched them.', out: 'Ravi 74' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Anything with several facts', 'A song has a title, a singer and a length.'],
+        ['Numbers that need each other', 'A place on a map is a latitude and a longitude. One alone says nothing.'],
+        ['A result made of parts', 'A function finds the smallest and the largest number, and hands back one record.'],
+      ],
+      avoid: ['Many values of the same kind, such as 30 marks: use a list.', 'Names you only learn while running, such as the words of a text: use a map.'],
+    },
     { t: 'breakit', id: 'record', title: 'The mark of Asha', say: 'Asha has 82 marks, and the program prints them.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [
+          { any: 'Giving the values in the wrong order when you make one.', js: 'Leaving out a field when you make one.', rust: 'Leaving out a field when you make one.' },
+          { any: 'Width and height are swapped, and no error says so.', js: 'Much later it is `undefined`, far from the mistake.', rust: 'The compiler refuses and names the missing field.' },
+          { any: 'Compare with the order in the description.', c: 'Name them: `{.width = 4, .height = 3}`.', go: 'Name them: `Box{width: 4, height: 3}`.', python: 'Name them: `Box(width=4, height=3)`.', js: 'Make all of them in one function, which asks for every field.', rust: 'Give every field a value.' },
+        ],
+        ['Using one record for all students, one after another.', 'Only the last student is left.', 'Make a new record for each one.'],
+      ],
+      points: [
+        'A record keeps the values of one thing together.',
+        'Each field has a name, and the dot reaches it.',
+        'Two records can have the same fields, each with its own values.',
+        'You pass on one name instead of many.',
+      ],
+    },
     { t: 'arrange', id: 'box', title: 'Build a box', goal: 'Make a box of 4 by 3, make it one wider and print 5 x 3.' },
     {
       t: 'make',
@@ -48,6 +114,7 @@ export const record: Page = {
         { id: 'change', name: 'Changing a field' },
       ],
     },
+    { t: 'check', ids: ['rec-why', 'rec-field', 'rec-count', 'rec-out'] },
     {
       t: 'deeper',
       title: 'What your language calls it',
@@ -61,7 +128,6 @@ export const record: Page = {
         { t: 'md', md: '**Sources.** Kernighan & Ritchie, *The C Programming Language*, ch. 6; Bloch, *Effective Java*, items 16 and 17; Python\'s dataclasses docs; Klabnik & Nichols, *The Rust Programming Language*, ch. 5; Donovan & Kernighan, *The Go Programming Language*, §4.4.' },
       ],
     },
-    { t: 'check', ids: ['rec-why', 'rec-field', 'rec-count', 'rec-out'] },
   ],
 }
 
@@ -70,15 +136,89 @@ export const copies: Page = {
   title: 'Copied or shared?',
   summary: 'What happens to a record when you give it a second name.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One student or two?',
+      scene: 'What would Ravi have with 5 marks more? The teacher only wants to try it. The real result must stay as it is.',
+      before: { any: 'Without thinking, you write `t = s` and add 5 to `t.mark`.', go: 'Without thinking, you write `t := s` and add 5 to `t.mark`.' },
+      trouble: {
+        any: 'Here that works. In Java, Python and JavaScript the same lines change the real result.',
+        java: 'The real result has changed too, because there is only one student.',
+        python: 'The real result has changed too, because there is only one student.',
+        js: 'The real result has changed too, because there is only one student.',
+        rust: 'After that line, `s` can’t be read any more.',
+      },
+      idea: {
+        any: 'Here the line copies every field. `t` is a **second record**, and you may change it freely.',
+        java: '`t = s` is only a **second name**. To try something, make a new record first.',
+        python: '`t = s` is only a **second name**. To try something, make a new record first.',
+        js: '`t = s` is only a **second name**. To try something, make a new record first.',
+        rust: '`t = s` **moves** the record. Do you want both? Then ask for a `clone`.',
+      },
+      like: [
+        ['card', 'The real report card', 'the **record** in `s`'],
+        ['copy', 'A photocopy to write on', 'a **copy**: a record of its own'],
+        ['hand', 'Two people holding one card', 'two names that **share** it'],
+      ],
+      terms: [
+        ['Copy', 'A second record with the same values.'],
+        ['Share', 'Two names lead to one record.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rec-copy', caption: 'In C, C++ and Go the fields are copied. In Java, Python and JavaScript only the arrow is.' },
     { t: 'syntax', id: 'copies', title: 'A second student on purpose' },
+    {
+      t: 'recipe',
+      title: 'How to decide, and why',
+      steps: [
+        ['Ask: is this one thing or two?', 'A new mark for the same student is one. Trying something out needs two.'],
+        [
+          { any: 'Two: `t = s` is enough.', go: 'Two: `t := s` is enough.', java: 'Two: make a new one and fill in its fields.', python: 'Two: use `replace(s, …)`.', js: 'Two: write `{ ...s }`.', rust: 'Two: write `s.clone()`.' },
+          'Then a change to the new one can’t surprise anybody who uses the old one.',
+        ],
+        [
+          { any: 'One: use the same record under both names.', c: 'One: use its address, `p = &s`.', cpp: 'One: write `Student& r = s;`.', go: 'One: use its address, `p := &s`.', rust: 'One: borrow it with `&mut s`.' },
+          'Then a change through one name shows under the other.',
+        ],
+        ['Check the first record after changing the second.', 'It shows at once which of the two you have.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The same lines, a lower mark',
+      goal: 'This time `t.mark` becomes 60. What does `s` say in the end?',
+      algo: 'pl-rec-copy',
+      input: { mark: '60' },
+    },
     {
       t: 'lab',
       id: 'copies',
       title: 'A better mark for t',
       ask: { q: 's has 82. Then t = s, and t.mark becomes 95. What does the first line, s.mark, print?', options: ['82', '95', '0', '177'], answer: 1, miss: ['That would need a second record.', '', 'Nobody wrote a 0.', 'Nothing is added. 95 replaces the old mark.'], why: 't and s are two names for one record, so there is only one mark.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Copy: “what if”', 'A price with a discount, a mark with a bonus: the real values stay.'],
+        ['Copy: giving it to others', 'If they get a record of their own, they can’t change yours.'],
+        ['Share: one thing, many places', 'A bank account has one balance. Every part of the program must see the same one.'],
+      ],
+      avoid: ['Copying a record when the real one should change. The copy gets the new value, and it is thrown away.'],
+    },
     { t: 'breakit', id: 'copies', title: 'A change to one student', say: 'The change should reach one student, and no other.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `raised(s)` on a line of its own.', 'Nothing seems to happen: the new student is lost.', 'Keep what comes back in a variable.'],
+        ['Changing the record first and copying it afterwards.', 'Both have the new mark, and the old one is gone.', 'Copy first, then change.'],
+      ],
+      points: [
+        { any: '`t = s` copies every field.', go: '`t := s` copies every field.', java: '`t = s` copies only the arrow.', python: '`t = s` copies only the arrow.', js: '`t = s` copies only the arrow.', rust: '`t = s` moves the record, `clone` copies it.' },
+        'Two records: a change to one leaves the other alone.',
+        'One record with two names: a change shows under both.',
+        'The same line does different things in different languages.',
+      ],
+    },
     {
       t: 'make',
       id: 'raised',
@@ -108,6 +248,7 @@ export const copies: Page = {
         { id: 'equal', name: 'Are the fields equal?' },
       ],
     },
+    { t: 'check', ids: ['rec-cp-out', 'rec-cp-who', 'rec-cp-fn', 'rec-cp-safe'] },
     {
       t: 'deeper',
       title: 'Records that hold lists',
@@ -120,7 +261,6 @@ export const copies: Page = {
         { t: 'md', md: 'Records that never change cannot surprise anyone: hand out new ones instead of editing old ones, and it no longer matters who shares them.\n\n**Sources.** Bloch, *Effective Java*, item 17; Ramalho, *Fluent Python*, ch. 5 and 6; Stroustrup, *A Tour of C++*, ch. 2.' },
       ],
     },
-    { t: 'check', ids: ['rec-cp-out', 'rec-cp-who', 'rec-cp-fn', 'rec-cp-safe'] },
   ],
 }
 
@@ -129,15 +269,71 @@ export const lists: Page = {
   title: 'Lists of records',
   summary: 'Many things, each with the same fields.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the name must stay with the mark',
+      scene: 'Who is the best of the class? You compare the marks, but the answer is a name.',
+      before: 'With two lists, one of names and one of marks, place 2 has to mean the same student in both.',
+      trouble: 'Sort one of them, and every mark belongs to somebody else.',
+      idea: 'Keep **one list of records**. Each item is a whole student, so name and mark always move together.',
+      like: [
+        ['table', 'The class list on the wall', 'the **list**'],
+        ['person', 'One line of it', 'one **record**'],
+        ['number', 'The column “mark”', 'a **field** that every record has'],
+      ],
+      terms: [
+        ['Item', 'One thing in a list. Here it is a whole record.'],
+        ['Best so far', 'A variable that holds the best record you have seen up to now.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rec-scan', caption: 'One row, one record. The loop looks at a field but remembers the whole record.' },
     { t: 'syntax', id: 'lists', title: 'A list of students' },
+    {
+      t: 'recipe',
+      title: 'How to find one record, and why',
+      steps: [
+        ['Take the first record as the best so far.', 'It is a real one. A made-up start could win by mistake.'],
+        ['Go through the others, one whole record at a time.', 'The name comes along by itself.'],
+        ['Compare the field, but keep the record.', 'You need the mark to decide, and the name to answer.'],
+        ['Decide what happens when two are equal.', '“More than” keeps the first one. “At least” takes the last.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Two students share the best mark',
+      goal: 'The marks are 88, 61, 88 and 70. Who is the best in the end, and why?',
+      algo: 'pl-rec-scan',
+      input: { marks: '88 61 88 70' },
+    },
     {
       t: 'lab',
       id: 'lists',
       title: 'Only the good ones',
       ask: { q: 'The marks are 82, 74 and 91. Everyone with at least 80 is printed. What is the second line?', options: ['Ravi', 'Asha', '91', 'Meena'], answer: 3, miss: ['74 is less than 80.', 'Asha is the first line.', 'The name is printed, not the mark.', ''], why: 'Asha has 82, Ravi is left out with 74, and Meena has 91. The name is printed, not the mark.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['A table from a file', 'Each line becomes one record, and the list holds them all.'],
+        ['A shopping basket', 'Every item has a name, a price and how many you want.'],
+        ['Search results', 'Every hit has a title, an address and a date.'],
+      ],
+      avoid: ['You always look up by name, such as a phone number. A map finds it without a walk through the list.'],
+    },
     { t: 'breakit', id: 'lists', title: 'Five marks for everyone', say: 'Asha has 82 and Ravi 74. It should print 87 and 79.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Keeping only the best mark.', 'You know that it is 91, but not whose.', 'Keep the whole record.'],
+        ['Starting with a best mark of 0.', 'It works for marks. For temperatures below 0, nobody ever wins.', 'Start with the first record of the list.'],
+      ],
+      points: [
+        'One item of the list is one whole record.',
+        'The loop compares a field and keeps the record.',
+        'Name and mark can’t fall out of step.',
+        'With “more than”, the first of two equal ones wins.',
+      ],
+    },
     { t: 'arrange', id: 'good', title: 'Who has 80 or more?', goal: 'Print the names of everyone with at least 80. Here that is Asha and Meena.' },
     {
       t: 'make',
@@ -168,6 +364,7 @@ export const lists: Page = {
         { id: 'each', name: 'Going through it' },
       ],
     },
+    { t: 'check', ids: ['rec-ls-get', 'rec-ls-two', 'rec-ls-count', 'rec-ls-best'] },
     {
       t: 'deeper',
       title: 'One list of records, or many lists?',
@@ -178,7 +375,6 @@ export const lists: Page = {
         { t: 'md', md: '**Sources.** Fowler, *Refactoring*, "Data Clumps"; Bryant & O\'Hallaron, *Computer Systems*, ch. 6 on locality; Hunt & Thomas, *The Pragmatic Programmer*, on keeping one source of truth.' },
       ],
     },
-    { t: 'check', ids: ['rec-ls-get', 'rec-ls-two', 'rec-ls-count', 'rec-ls-best'] },
   ],
 }
 
@@ -187,15 +383,81 @@ export const enums: Page = {
   title: 'A fixed set of choices',
   summary: 'Name every value there can be.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When there are only a few choices',
+      scene: 'A traffic light is red, green or yellow, and nothing else. Each colour lasts its own time. How long do three lights take together?',
+      before: 'With plain text, you write the colour as `"green"` wherever you need it.',
+      trouble: 'One day someone types `"gren"`, and the program goes on as if that were a colour.',
+      idea: 'Write down **every choice there is**, once, each with a name. From then on, use only those names.',
+      like: [
+        ['list', 'The three lamps', 'the **choices**'],
+        ['bulb', 'The lamp that is on', 'the **value** the variable has now'],
+        ['ordered', 'Green comes after red', 'a **function** with a case for each choice'],
+      ],
+      but: {
+        any: 'A broken lamp shows nothing. In the program, the light always has one of the three values.',
+        c: 'A real light has no fourth lamp. C lets you store a 7 all the same.',
+        go: 'A real light has no fourth lamp. Go lets you store a 7 all the same.',
+        java: 'A broken lamp shows nothing. In Java a light without a value is `null`.',
+        js: 'A real light has no fourth lamp. JavaScript lets you store anything all the same.',
+      },
+      terms: [
+        ['Enum', { any: 'A type with a fixed set of named values.', go: 'A fixed set of named values. Go has no word for it and numbers the names instead.', js: 'A fixed set of named values. JavaScript has no word for it, so we freeze an object.' }],
+        ['Case', 'What to do for one of the choices.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-enum-light', caption: 'An **enum** lists every value there is. The arrows say which one follows.' },
     { t: 'syntax', id: 'enums', title: 'Naming the choices' },
+    {
+      t: 'recipe',
+      title: 'How to use a fixed set, and why',
+      steps: [
+        ['Write down all the choices.', 'If you can’t, it is not a fixed set.'],
+        ['Give the variable one of the names.', { any: 'A misspelt name is an error. A misspelt text is not.', js: 'A misspelt name gives `undefined`, which is easier to find than a wrong text.' }],
+        ['Write a case for every choice.', { any: 'The program goes wrong exactly where one is missing.', java: 'The compiler counts with you, and names the one you forgot.', rust: 'The compiler counts with you, and names the one you forgot.' }],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Five changes',
+      goal: 'Start at red and change five times. Which colour is it?',
+      algo: 'pl-enum-light',
+      input: { n: '5' },
+    },
     {
       t: 'lab',
       id: 'enums',
       title: 'Four changes',
       ask: { q: 'red goes to green, green to yellow, yellow to red. The light starts at red and changes four times. What is printed?', options: ['red', 'yellow', 'green', 'nothing'], answer: 2, miss: ['That is after three changes.', 'That is after two changes.', '', 'The light always has a value.'], why: 'green, yellow, red, green. After three changes it is back at red, so the fourth is green.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Where an order is', 'Placed, paid, sent or delivered: always exactly one of them.'],
+        ['Days of the week', 'There are seven, and there will be no eighth.'],
+        ['A game', 'Playing, paused or over: each one needs its own screen.'],
+      ],
+      avoid: ['New choices appear while the program runs, such as cities or customers: use text.', 'There are only yes and no: a true-or-false value is enough.'],
+    },
     { t: 'breakit', id: 'enums', title: 'What does the light say?', say: 'The light changes, and the program says what to do.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Adding a choice, and forgetting a place that uses the enum.', { any: 'The new one is treated like the last case.', java: 'A `switch` that hands back a value no longer compiles. An `if` says nothing.', rust: 'A `match` no longer compiles. An `if` says nothing.' }, 'Search for the name of the enum and look at every place.'],
+        [
+          { any: 'Counting on the number behind a name, such as 2 for yellow.', python: 'Comparing the light with the text `"red"`.', js: 'Writing `"green"` in one place and `Light.GREEN` in another.' },
+          { any: 'Add a choice in the middle, and the numbers mean something else.', python: 'It is never true, and there is no error.', js: 'It works until one of them is misspelt.' },
+          { any: 'Use the names only.', python: 'Compare with `Light.RED`.', js: 'Use the names only.' },
+        ],
+      ],
+      points: [
+        'An enum names every value there can be.',
+        'The variable always holds one of them.',
+        'Every choice needs a case.',
+        'If the set isn’t fixed, an enum is the wrong tool.',
+      ],
+    },
     {
       t: 'make',
       id: 'seconds',
@@ -225,6 +487,7 @@ export const enums: Page = {
         { id: 'under', name: 'What it is underneath' },
       ],
     },
+    { t: 'check', ids: ['enm-when', 'enm-steps', 'enm-typo', 'enm-cover'] },
     {
       t: 'deeper',
       title: 'Why not just use text or numbers?',
@@ -240,6 +503,5 @@ export const enums: Page = {
         { t: 'md', md: '**Sources.** Bloch, *Effective Java*, item 34; Klabnik & Nichols, *The Rust Programming Language*, ch. 6; the Go specification on iota; Python\'s enum docs; Stroustrup, *A Tour of C++*, ch. 2.' },
       ],
     },
-    { t: 'check', ids: ['enm-when', 'enm-steps', 'enm-typo', 'enm-cover'] },
   ],
 }

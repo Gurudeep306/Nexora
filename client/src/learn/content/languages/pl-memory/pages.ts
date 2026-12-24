@@ -10,8 +10,81 @@ export const stack: Page = {
   title: 'The stack',
   summary: 'Why a local variable ends with its call.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why every call gets its own room',
+      scene: 'A shopkeeper adds up one bill after another on a small slate. Every bill must start at 0 again.',
+      before: 'Without rooms of their own, all functions would write on one shared board.',
+      trouble: 'Two of them use the name `total`, and one wipes out the other’s number.',
+      idea: 'Give every call its **own small room**, from its start to its end.',
+      like: [
+        ['shop', 'One customer', 'one **call**'],
+        ['note', 'The slate for this bill', 'the **frame** of the call'],
+        ['repeat', 'The next customer, the same slate', 'the next call, **the same place**'],
+      ],
+      but: 'The shopkeeper wipes the slate. A call that ends wipes nothing: the next one writes over it.',
+      terms: [
+        ['Memory', 'Where a running program keeps its values.'],
+        ['Local variable', 'A variable made inside a function. It belongs to one call.'],
+        ['Frame', 'The room of one call: a slot for each of its local variables.'],
+        ['Stack', 'The memory for frames, the newest on top.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-stack', caption: 'A call takes the next free slots. When it returns, the next call uses them again.' },
     { t: 'syntax', id: 'stack', title: 'What lands in the frame' },
+    {
+      t: 'recipe',
+      title: 'How to follow the calls, and why',
+      steps: [
+        ['A call starts: put a new frame on top.', 'It needs its own slots, even for names used elsewhere.'],
+        ['Work only with the slots of the top frame.', 'That call is running. The ones below it wait.'],
+        ['It calls another function: leave its frame, and add one on top.', 'It isn’t finished, so its values must stay.'],
+        ['A call returns: hand its value down, and take its frame away.', 'Nobody needs its locals now. The next call may have the place.'],
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'stack',
+      title: 'In and out',
+      ask: { q: 'quarter calls half twice. What is the fourth line?', options: ['half out', 'half in', 'quarter out', 'quarter in'], answer: 1, miss: ['That came just before: it was the third line.', '', 'quarter leaves only after both calls.', 'quarter entered first. That was line one.'], why: 'The first half is finished and its frame is gone. The second half now starts, in the same place.' },
+    },
+    {
+      t: 'worked',
+      title: 'The same program, frame by frame',
+      goal: 'Follow `quarter(12)`. Watch how `n` means another number in each frame.',
+      lab: 'stack',
+      rows: [
+        { do: '`quarter` starts. Its frame has an `n` of its own.', now: { n: '12' }, out: 'quarter in' },
+        { do: 'It calls `half`. A second frame goes on top, with another `n`.', now: { n: '12' }, out: 'half in' },
+        { do: '`half` puts 12 / 2 into its slot `r`.', now: { n: '12', r: '6' }, out: 'half out' },
+        { do: 'It hands back 6, and its frame is gone. `quarter` calls `half` again, in the same place.', now: { n: '6' }, out: 'half in' },
+        { do: 'This time `r` gets 6 / 2.', now: { n: '6', r: '3' }, out: 'half out' },
+        { do: 'Only `quarter` is left. Its own `n` was never touched, and its `r` gets the 3.', now: { n: '12', r: '3' }, out: 'quarter out' },
+        { do: '`quarter` hands back 3, and its frame goes too. The program prints it.', out: '3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Values for one job', 'A sum or a counter that nobody needs after the call.'],
+        ['Reading a crash report', { any: 'It lists the calls that were waiting. That is the stack.', c: 'A debugger such as gdb lists the calls that were waiting. That is the stack.', cpp: 'A debugger such as gdb lists the calls that were waiting. That is the stack.' }],
+        ['A function that calls itself', 'Every call has its own `n`.'],
+      ],
+      avoid: ['A list that must live on after the call: the next page has another kind of memory for that.'],
+    },
+    { t: 'breakit', id: 'stack', title: 'One number from a call', say: 'A call works out one number and hands it back. The program prints it.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting a local to remember its value from the last call.', 'A counter says 1 every time.', 'Hand it in, and take the new one back.'],
+        ['Using a function’s local variable outside the function.', 'An error: the name is not known there.', 'Return the value instead.'],
+      ],
+      points: [
+        'Every call gets a frame of its own.',
+        'The last call to start is the first to finish.',
+        'A local ends with its call, and the next call uses the place.',
+      ],
+    },
     {
       t: 'make',
       id: 'digits',
@@ -40,13 +113,7 @@ export const stack: Page = {
         { id: 'read', name: 'Reading it too early' },
       ],
     },
-    {
-      t: 'lab',
-      id: 'stack',
-      title: 'In and out',
-      ask: { q: 'quarter calls half twice. What is the fourth line?', options: ['half out', 'half in', 'quarter out', 'quarter in'], answer: 1, miss: ['That came just before: it was the third line.', '', 'quarter leaves only after both calls.', 'quarter entered first. That was line one.'], why: 'The first half is finished and its frame is gone. The second half now starts, in the same place.' },
-    },
-    { t: 'breakit', id: 'stack', title: 'One number from a call', say: 'A call works out one number and hands it back. The program prints it.' },
+    { t: 'check', ids: ['mem-stk-order', 'mem-stk-local', 'mem-stk-reuse', 'mem-stk-frames'] },
     {
       t: 'deeper',
       title: 'Why the stack is so quick',
@@ -58,7 +125,6 @@ export const stack: Page = {
         { t: 'md', md: "**Sources.** Bryant & O'Hallaron, *Computer Systems: A Programmer's Perspective*, §3.7; Nystrom, *Crafting Interpreters*, ch. 24; each language's own reference on local variables." },
       ],
     },
-    { t: 'check', ids: ['mem-stk-order', 'mem-stk-local', 'mem-stk-reuse', 'mem-stk-frames'] },
   ],
 }
 
@@ -67,15 +133,85 @@ export const heap: Page = {
   title: 'The heap',
   summary: 'Memory that outlives the call.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When a value must outlive the call',
+      scene: 'A helper writes a countdown on a card: 5, 4, 3, 2, 1. Then the helper goes home. The card has to stay on the wall.',
+      before: 'With the stack alone, everything a call makes ends with the call.',
+      trouble: 'The list would be gone before you could read it.',
+      idea: 'Use a second part of memory, the **heap**. What lies there stays when the call ends, and an **arrow** says where it is.',
+      like: [
+        ['person', 'The helper who goes home', 'the **call** that ends'],
+        ['note', 'The card', 'a **block** on the heap'],
+        ['place', 'Knowing where it hangs', 'the **arrow** in your variable'],
+      ],
+      but: {
+        any: 'A card hangs until someone takes it down. Here the language does that by itself.',
+        python: 'A card hangs until someone takes it down. Python does that by itself, when no arrow is left.',
+        c: 'Someone may tidy the wall one day. In C nobody will: you take the card down yourself.',
+        cpp: 'A card hangs until someone takes it down. Here the block goes by itself when its vector ends.',
+        rust: 'A card hangs until someone takes it down. Here the block goes by itself when its owner ends.',
+      },
+      terms: [
+        ['Heap', 'The memory for values that outlive a call.'],
+        ['Block', 'One piece of the heap.'],
+        ['Arrow', { any: 'Our picture for “the block is there”. Its real name is a **reference**.', c: 'Our picture for “the block is there”. Its real name is a **pointer**.', cpp: 'Our picture for “the block is there”. Its real name is a **pointer**.', go: 'Our picture for “the block is there”. Its real name is a **pointer**.', rust: 'Our picture for “the block is there”. Its real name is a **pointer**.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-heap', caption: 'A list made in a function can outlive it, because it is not in the frame.' },
     { t: 'syntax', id: 'heap', title: 'Asking for a block' },
+    {
+      t: 'recipe',
+      title: 'How to hand back a whole list, and why',
+      steps: [
+        [{ any: 'Make a new list inside the function.', c: 'Ask `malloc` for the room, and check that you got it.' }, { any: 'Every call then has its own list.', c: 'With none left you get `NULL`, and writing there ends the program.' }],
+        ['Fill it.', { any: 'A new list has nothing useful in it yet.', c: 'The block holds old bytes until you write to it.' }],
+        ['Return it.', 'Only the arrow is handed over. The numbers stay where they are.'],
+        ['Keep the result in a variable.', { any: 'The block stays as long as something leads to it.', c: 'You need the address to use the block, and later to `free` it.', cpp: 'That variable owns the block now. When it ends, the block goes.', rust: 'That variable owns the block now. When it ends, the block goes.' }],
+      ],
+    },
     {
       t: 'lab',
       id: 'heap',
       title: 'Two calls, two blocks',
       ask: { q: 's[0] is changed to 100. What does the second line, t, print?', options: ['100 1 4', '0 1 4', '100 1 4 9', '0 1 4 9'], answer: 1, miss: ['The 100 went into the other block.', '', 'Nothing was added, and the 100 is in the other block.', 'squares(3) makes three numbers: 0, 1 and 4.'], why: 'Every call of squares makes a block of its own. Changing one cannot touch the other.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, block by block',
+      goal: 'Two calls make two lists. Follow which one the 100 goes into.',
+      lab: 'heap',
+      rows: [
+        { do: '`squares(4)` makes a block and fills it.', now: { xs: '0 1 4 9' } },
+        { do: 'It returns. Its frame is gone, the block is still there, and `s` leads to it.', now: { s: '0 1 4 9' } },
+        { do: '`squares(3)` makes a second block, in another place. `t` leads to that one.', now: { s: '0 1 4 9', t: '0 1 4' } },
+        { do: '`s[0]` becomes 100. That is a place in the first block.', now: { s: '100 1 4 9', t: '0 1 4' } },
+        { do: 'Print the block of `s`.', now: { s: '100 1 4 9', t: '0 1 4' }, out: '100 1 4 9' },
+        { do: 'Print the block of `t`. Nobody touched it.', now: { s: '100 1 4 9', t: '0 1 4' }, out: '0 1 4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['A size you learn while running', 'The messages of a chat, the lines of a file.'],
+        ['Results for others', 'A function finds all matches and hands the list back.'],
+        ['Large data', 'An open photo of 12 megapixels takes about 36 MB. The stack usually has 8 MB on Linux.'],
+      ],
+      avoid: ['One number that only this call needs. A local variable is simpler.'],
+    },
     { t: 'breakit', id: 'heap', title: 'Store a 5', say: 'It should put 5 at place 0 and print it.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using one list outside the function for the results of every call.', 'Numbers of the last call turn up in this one.', 'Make a new list inside the function.'],
+        ['Writing to place n of a list with n places.', { any: 'The program stops: the index is out of range.', c: 'Often nothing at first. Later something else is wrong, or the program crashes.', cpp: 'Often nothing at first. Later something else is wrong, or the program crashes.', js: 'No error: the list quietly gets longer.' }, 'The places go from 0 to n − 1.'],
+      ],
+      points: [
+        'The frame goes when the call ends. The block stays.',
+        'The variable leads to the block, and the numbers are in the block.',
+        'Every call that makes a list makes a new block.',
+      ],
+    },
     { t: 'arrange', id: 'doubles', title: 'Make it, fill it, hand it back', goal: 'Build a function that hands back the doubles of 1 to n. The program prints 2 4 6.' },
     {
       t: 'make',
@@ -107,6 +243,7 @@ export const heap: Page = {
       ],
     },
     { t: 'door', topic: 'pl-pointers', langs: ['c', 'cpp'], say: 'The arrow is a value of its own in C and C++: a pointer.' },
+    { t: 'check', ids: ['mem-heap-outlive', 'mem-heap-who', 'mem-heap-where', 'mem-heap-two'] },
     {
       t: 'deeper',
       title: 'What a block costs',
@@ -119,7 +256,6 @@ export const heap: Page = {
         { t: 'md', md: "**Sources.** Kernighan & Ritchie, *The C Programming Language*, §7.8.5; Bryant & O'Hallaron, *Computer Systems*, §9.9; the Go FAQ, \"How do I know whether a variable is allocated on the heap or the stack?\"" },
       ],
     },
-    { t: 'check', ids: ['mem-heap-outlive', 'mem-heap-who', 'mem-heap-where', 'mem-heap-two'] },
   ],
 }
 
@@ -128,15 +264,87 @@ export const objects: Page = {
   title: 'One list or two?',
   summary: 'What b = a really copies when a is a list.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One sheet or two?',
+      scene: 'A teacher adds 10 to every mark and still wants to see the old marks. Written on the same sheet, the old ones are gone.',
+      before: 'Without knowing which line copies, you change a list and hope.',
+      trouble: { any: 'The old marks are gone, and no error tells you.', cpp: 'The old marks are gone, or your change never arrives. No error tells you.', rust: 'The compiler refuses a line, and you don’t see why.' },
+      idea: {
+        any: '`b = a` gives the same list a **second name**. Do you want two lists? Then ask for a **copy**.',
+        cpp: '`b = a` makes a **copy**. Do you want one list with a second name? Then make b with `&`.',
+        rust: '`b = a` **moves** the list, and only b may use it then. Do you want two? Then ask for a `clone`.',
+      },
+      like: [
+        ['page', 'The sheet of marks', 'the **list** on the heap'],
+        ['tag', 'A name for that sheet', 'a **variable** that leads to it'],
+        ['copy', 'A photocopy', 'a **copy**, a list of its own'],
+      ],
+      but: { any: 'Two sheets on a desk are easy to see. In a program, two names look the same whether there is one list or two.', rust: 'Anyone may write on a sheet. In Rust a list has one owner, and others may only borrow it.' },
+      terms: [
+        ['Share', 'Two names lead to one block.'],
+        ['Copy', 'Make a second block with the same values.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-copy', caption: 'The same line, b = a, shares in some languages, copies in C++ and moves in Rust.' },
     { t: 'syntax', id: 'objects', title: 'The same list, and a new one' },
+    {
+      t: 'recipe',
+      title: 'Share or copy? How to decide, and why',
+      steps: [
+        ['Ask: should a change show under both names?', 'Yes means one list. No means two.'],
+        [{ any: 'For one list, write `b = a`.', cpp: 'For one list, make b with `&`.', go: 'For one list, write `b := a`.', rust: 'For one list, borrow it: `&a` to read, `&mut a` to change.' }, 'No number is copied, so it is quick for a list of any length.'],
+        ['For two lists, copy **before** you change anything.', 'After the change, the old values are gone.'],
+        ['Not sure? Change one and print both.', 'If the change shows twice, there is only one list.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'objects',
       title: 'Three names',
       ask: { q: 'b is a, c is a copy of a. b[0] becomes 9, c[1] becomes 7. What does the first line, a, print?', options: ['1 2 3', '9 7 3', '9 2 3', '1 7 3'], answer: 2, miss: ['b is the same list, so its change shows here.', 'The 7 went into c, which is separate.', '', 'It is the 9 that lands in a, not the 7.'], why: 'a and b are one list, so the 9 shows in both. c is a list of its own, so the 7 stays there.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Three names, two lists. Find out which name leads where.',
+      lab: 'objects',
+      rows: [
+        { do: 'Make the list and call it `a`.', now: { a: '1 2 3' } },
+        { do: '`b` leads to the list of `a`. `c` is a copy, a second list. They all look the same.', now: { a: '1 2 3', b: '1 2 3', c: '1 2 3' } },
+        { do: '`b[0]` becomes 9. `a` and `b` are one list, so it shows under both.', now: { a: '9 2 3', b: '9 2 3', c: '1 2 3' } },
+        { do: '`c[1]` becomes 7. That list has only one name.', now: { a: '9 2 3', b: '9 2 3', c: '1 7 3' } },
+        { do: { any: 'Print `a`: the 9 is there, though no line says `a[0]`.', rust: 'Print `b`: the 9 is there.' }, out: '9 2 3' },
+        { do: { any: 'Print `b`: the same list, so the same line.', rust: 'Print `a`: the same list, so the same line.' }, out: '9 2 3' },
+        { do: 'Print `c`: it has its own 7, and it never saw the 9.', out: '1 7 3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sharing: a long list for a function', { any: 'Only the arrow is handed over, so a million numbers cost no more than one.', cpp: 'With `const std::vector<int>&` nothing is copied, so a million numbers cost no more than one.', rust: 'With `&` nothing is copied, so a million numbers cost no more than one.' }],
+        ['Copying: undo', 'To go one step back, a program needs the values from before that step.'],
+        ['Copying: before and after', 'Old and new prices side by side need two lists.'],
+      ],
+      avoid: ['Don’t copy a long list in every round of a loop “to be safe”. Each copy takes time and room.'],
+    },
     { t: 'breakit', id: 'objects', title: 'A change in the right place', say: 'Every change should land, and nothing else should move.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [
+          { any: 'Thinking that a function gets a copy of your list.', cpp: 'Thinking that a function changes your vector when you pass it plainly.', rust: 'Passing your list to a function and then using it again.' },
+          { any: 'After the call, your own list has changed.', cpp: 'After the call, your own vector is as before.', rust: 'The compiler refuses: the list has moved.' },
+          { any: 'Copy it first, or let the function build a new list.', cpp: 'Write `&` behind the type when it should change yours.', rust: 'Lend it with `&` when you still need it.' },
+        ],
+        ['Making the copy after the change.', 'Both lists show the new values.', 'Copy first, then change.'],
+      ],
+      points: [
+        { any: '`b = a` copies the arrow, not the list.', cpp: '`b = a` copies the whole list. `&` shares it.', rust: '`b = a` moves the list. `&` lends it, `clone` copies it.' },
+        'One list with two names: a change shows under both.',
+        'A copy is a second block. It changes alone.',
+      ],
+    },
     { t: 'arrange', id: 'own', title: 'A copy of its own', goal: 'Copy the list, change only the copy, then print both.' },
     {
       t: 'make',
@@ -166,6 +374,7 @@ export const objects: Page = {
       ],
     },
     { t: 'door', topic: 'pl-rust-ownership', langs: ['rust'], say: 'One owner at a time is the idea Rust is built on.' },
+    { t: 'check', ids: ['mem-obj-out', 'mem-obj-which', 'mem-obj-copy', 'mem-obj-num'] },
     {
       t: 'deeper',
       title: 'Copies that go only one level down',
@@ -178,7 +387,6 @@ export const objects: Page = {
         { t: 'md', md: '**Sources.** Ramalho, *Fluent Python*, ch. 6; the Go blog, "Go Slices: usage and internals"; Klabnik & Nichols, *The Rust Programming Language*, ch. 4; Stroustrup, *A Tour of C++*, ch. 6.' },
       ],
     },
-    { t: 'check', ids: ['mem-obj-out', 'mem-obj-which', 'mem-obj-copy', 'mem-obj-num'] },
   ],
 }
 
@@ -187,8 +395,92 @@ export const cleanup: Page = {
   title: 'Giving it back',
   summary: 'By hand, by a brace, or by a collector.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why blocks must go back',
+      scene: 'A clinic keeps the newest three reports on a small desk. A fourth one comes in. If nothing goes, the desk soon disappears under paper.',
+      before: 'Without giving anything back, a program keeps every report it ever made.',
+      trouble: 'It grows until the computer has no memory left.',
+      idea: {
+        any: 'A block that nobody can reach is **taken away for you**. Your part is to let go of what you don’t need.',
+        c: 'In C you say when a block is no longer needed: one `free` for each `malloc`.',
+        cpp: 'Let a variable **own** the block. When the variable ends, the block goes with it.',
+        rust: 'Every block has one **owner**. When the owner ends, the block goes with it.',
+      },
+      like: [
+        ['page', 'A report on the desk', 'a **block** on the heap'],
+        ['hand', 'Someone still needs it', 'an **arrow** leads to it'],
+        ['bin', 'Clearing it away', '**freeing** the block'],
+      ],
+      but: 'You can see a full desk. A program says nothing until the memory runs out.',
+      terms: [
+        ['Free', 'Give a block back, so that its room can be used again.'],
+        ['Leak', 'A block that nobody needs and nobody gives back.'],
+        [{ any: 'Collector', python: 'Reference count', c: 'Double free', cpp: 'Owner', rust: 'Owner' }, { any: 'The part of the language that frees blocks no arrow leads to.', python: 'How many arrows lead to a block. At 0, Python frees it.', c: 'Giving the same block back twice. It is an error.', cpp: 'The variable that has to free the block. There is one for each block.', rust: 'The variable that has to free the block. There is one for each block.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-free', caption: 'Someone has to give each block back. Who that is depends on the language.' },
     { t: 'syntax', id: 'cleanup', title: 'The line that lets go' },
+    {
+      t: 'recipe',
+      title: 'How to let go at the right time, and why',
+      steps: [
+        ['Ask who still needs the block.', 'Too early is a mistake, and so is never.'],
+        [
+          { any: 'When nobody does, let go of every arrow.', c: 'After the last use, call `free` once.', cpp: 'Keep it in a vector or a string, not in a bare pointer.', rust: 'Let the owner end where the block is no longer needed.' },
+          { any: 'One arrow is enough to keep a block.', c: 'Never means a leak. Twice is an error that can end the program.', cpp: 'They free it once, at the closing brace. You can’t forget it.', rust: 'Rust frees it there, once. You can’t forget it.' },
+        ],
+        ['Look at the lists that live as long as the program.', 'Whatever they hold stays. Take the old items out.'],
+      ],
+    },
+    {
+      t: 'lab',
+      id: 'cleanup',
+      title: 'Which blocks are still held?',
+      ask: { q: 'Four rounds make a block each. Only even rounds are kept. How many are held at the end?', options: ['0', '1', '4', '2'], answer: 3, miss: ['kept still leads to some of them.', 'Two rounds are even: 2 and 4.', 'The blocks of the odd rounds have no arrow left.', ''], why: 'kept still leads to the blocks of rounds 2 and 4. The other two were let go in their own round.' },
+    },
+    {
+      t: 'worked',
+      title: 'The same program, round by round',
+      goal: 'Four blocks are made. Follow which of them something still leads to.',
+      lab: 'cleanup',
+      rows: [
+        { do: { any: 'Round 1 makes a block. 1 is odd, so `kept` doesn’t get it, and it may go.', c: 'Round 1 makes a block. 1 is odd, so `free` gives it back at once.' }, now: { kept: 'nothing' } },
+        { do: 'Round 2 makes a block. 2 is even, so `kept` holds it.', now: { kept: 'block 2' } },
+        { do: { any: 'Round 3: odd again. This block may go too.', c: 'Round 3: odd again. This block goes back too.' }, now: { kept: 'block 2' } },
+        { do: 'Round 4: even. `kept` holds two blocks now.', now: { kept: 'block 2, block 4' } },
+        { do: { any: 'Print how many are held.', c: 'Print how many are held. After that, each of them gets its own `free`.' }, now: { kept: 'block 2, block 4' }, out: '2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Programs that never stop', 'A web server that keeps a little from every request fills its memory in the end.'],
+        ['Only the newest', 'Linux keeps its own messages in a place of fixed size. New ones write over the oldest.'],
+        ['Large blocks', 'A closed photo should let go of its megabytes.'],
+      ],
+      avoid: [
+        { any: 'Don’t wait for the collector to close a file. Close files yourself, at a line you can point to.', python: 'Don’t rely on this to close a file. Use `with`, so that you can point to the line.', c: 'Don’t use a block after its `free`. Even reading it is an error.', cpp: 'Don’t write `new` and `delete` yourself where a vector or a string does the job.', rust: 'You rarely need to call `drop` yourself. The closing brace does it.' },
+      ],
+    },
+    { t: 'breakit', id: 'cleanup', title: 'Blocks in and out', say: 'Each block should go back once, as soon as nobody needs it.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [
+          { any: 'Emptying one variable, and thinking the block is gone.', c: 'Pointing a variable somewhere else before calling `free`.', cpp: 'Keeping a reference to an item while the vector grows.', rust: 'Thinking that Rust can’t leak: a list that only grows still fills the memory.' },
+          { any: 'The memory stays in use: another arrow still leads there.', c: 'The old block has no address any more, so nobody can free it.', cpp: 'The numbers may have moved to a larger block. The reference leads to the old one.', rust: 'No error, only more and more memory in use.' },
+          { any: 'Look for the other arrow: a list, a map, another variable.', c: 'Free the old block first, then use the variable again.', cpp: 'Take the reference again after adding, or use the position.', rust: 'Take old items out of lists that live long.' },
+        ],
+        ['Testing only a short run.', 'All is well today, and next week the program is out of memory.', 'Print how many items you hold.'],
+      ],
+      points: [
+        'A block goes back once, and only when nobody needs it.',
+        { any: 'Here the language frees it, once no arrow is left.', c: 'In C you do it, with `free`.', cpp: 'In C++ the owner does it, at its closing brace.', rust: 'In Rust the owner does it, at its closing brace.' },
+        { any: 'One forgotten arrow keeps a block for ever.', c: 'A block without an address can’t be freed any more.', cpp: 'What a long-lived vector holds stays with it.', rust: 'What a long-lived list holds stays with it.' },
+        'A leak gives no error message. You only see memory growing.',
+      ],
+    },
     {
       t: 'make',
       id: 'remember',
@@ -217,13 +509,7 @@ export const cleanup: Page = {
         { id: 'early', name: 'Letting go early' },
       ],
     },
-    {
-      t: 'lab',
-      id: 'cleanup',
-      title: 'Which blocks are still held?',
-      ask: { q: 'Four rounds make a block each. Only even rounds are kept. How many are held at the end?', options: ['0', '1', '4', '2'], answer: 3, miss: ['kept still leads to some of them.', 'Two rounds are even: 2 and 4.', 'The blocks of the odd rounds have no arrow left.', ''], why: 'kept still leads to the blocks of rounds 2 and 4. The other two were let go in their own round.' },
-    },
-    { t: 'breakit', id: 'cleanup', title: 'Blocks in and out', say: 'Each block should go back once, as soon as nobody needs it.' },
+    { t: 'check', ids: ['mem-cln-match', 'mem-cln-leak', 'mem-cln-gc', 'mem-cln-after'] },
     {
       t: 'deeper',
       title: 'How a collector knows',
@@ -236,7 +522,6 @@ export const cleanup: Page = {
         { t: 'md', md: "**Sources.** Jones, Hosking & Moss, *The Garbage Collection Handbook*, ch. 2 and 5; Stroustrup, *A Tour of C++*, ch. 6; Python's docs for the gc module; the Go garbage collector guide." },
       ],
     },
-    { t: 'check', ids: ['mem-cln-match', 'mem-cln-leak', 'mem-cln-gc', 'mem-cln-after'] },
   ],
 }
 
@@ -245,15 +530,76 @@ export const depth: Page = {
   title: 'When the stack is full',
   summary: 'What happens one call too many.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why waiting has a limit',
+      scene: 'Children in a row hold the numbers 1, 2, 3 and so on. To add them, the last asks the one before, who asks again. Everybody waits.',
+      before: 'Without a limit in mind, you let every child ask the next one.',
+      trouble: 'With ten children that is fine. With a million, there is no room to stand.',
+      idea: 'A waiting call keeps its frame, and the stack has an end. Keep the waiting **short**, or use a **loop**.',
+      like: [
+        ['person', 'A child who waits', 'a **frame** on the stack'],
+        ['question', 'Asking the next child', 'the function **calling itself**'],
+        ['flag', 'The child who asks nobody', 'the **stop**: no further call'],
+      ],
+      but: {
+        any: 'Without room, one more child waits outside. A program can’t do that: the call fails.',
+        go: 'A room stays as it is. Go moves the stack to a larger one, up to a limit.',
+      },
+      terms: [
+        ['Recursion', 'A function that calls itself, each time with something smaller.'],
+        ['Depth', 'How many calls are waiting at the same time.'],
+        ['Stack overflow', 'The stack is full, and one more call finds no room.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mem-depth', caption: 'Every call that waits keeps its frame. Too many waiting calls, and the stack is full.' },
     { t: 'syntax', id: 'depth', title: 'The line that keeps a frame waiting' },
+    {
+      t: 'recipe',
+      title: 'How to tell if a depth is safe, and why',
+      steps: [
+        ['Find the case that makes no further call.', 'Without it the calls never stop.'],
+        ['Check that every start gets there.', 'A step of 2 can jump over a stop at 0.'],
+        ['Count how many calls wait at the deepest point.', 'Each holds a frame. Calls that have returned cost nothing.'],
+        ['Compare that with the room. Does it grow with the input? Write a loop.', { any: 'Thousands of frames usually fit. A million often doesn’t.', python: 'Python stops at 1000 calls, unless you change the limit.', go: 'A loop needs only one frame.' }],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'A run that fits',
+      goal: 'The same small stack with n = 1. Count the frames at the deepest point.',
+      algo: 'pl-mem-depth',
+      input: { n: '1' },
+    },
     {
       t: 'lab',
       id: 'depth',
       title: 'Half each time',
       ask: { q: 'steps calls itself with half of n until n is 1. How many calls for 1,000,000?', options: ['1000000', '20', '1000', '500000'], answer: 1, miss: ['That would be one step at a time. Here n halves.', '', 'That is far more than halving needs.', 'That is n after the first halving.'], why: 'Halving gets to 1 in no time: 20 frames at most. Depth that halves is safe; depth that grows with n is not.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Folders inside folders', 'The depth is how far they are nested.'],
+        ['Halving', 'Finding a word among a million sorted ones takes about 20 halvings.'],
+        ['Brackets inside brackets', 'Each open bracket waits for its partner, and so does a call.'],
+      ],
+      avoid: ['Walking a long list with one call per item. The depth is the length of the list: use a loop.'],
+    },
     { t: 'breakit', id: 'depth', title: 'Down by twos', say: 'It should take 2 off each time and then stop.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Trying it with small numbers only.', { any: 'It works for 10, and stops for a million.', c: 'It works for 10, and may crash for a million.', cpp: 'It works for 10, and may crash for a million.', rust: 'It works for 10, and may crash for a million.', go: 'For a million it takes far more memory than a loop.' }, 'Try the largest input the task allows.'],
+        ['Making the stack larger instead of changing the method.', 'It fails again, only later.', 'Halve the work in each call, or use a loop.'],
+      ],
+      points: [
+        'Every waiting call keeps its frame.',
+        'What counts is how many wait at the same time.',
+        'Depth that halves is safe. Depth that grows with the input is not.',
+        'A loop needs one frame for any number of rounds.',
+      ],
+    },
     {
       t: 'make',
       id: 'total',
@@ -283,6 +629,7 @@ export const depth: Page = {
         { id: 'catch', name: 'Can the program carry on?' },
       ],
     },
+    { t: 'check', ids: ['mem-dep-why', 'mem-dep-catch', 'mem-dep-half', 'mem-dep-frames'] },
     {
       t: 'deeper',
       title: 'How much room is there?',
@@ -297,6 +644,5 @@ export const depth: Page = {
         { t: 'md', md: "**Sources.** Bryant & O'Hallaron, *Computer Systems*, §3.7 and §9.9; Python's docs for sys.setrecursionlimit; the Go docs for debug.SetMaxStack; the Rust docs for std::thread." },
       ],
     },
-    { t: 'check', ids: ['mem-dep-why', 'mem-dep-catch', 'mem-dep-half', 'mem-dep-frames'] },
   ],
 }

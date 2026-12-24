@@ -32,7 +32,7 @@ export const memStack: Algorithm = {
       /** What the two slots after main's own are called now. */
       const names = (n: string, own: string) => (M.opts.colLabels = ['a', 'x', 'y', n, own])
       M.role(0, 0, 'active')
-      t.step('start', `${base} has three slots. The rest of the stack is free.`)
+      t.step('start', `${base === 'main' ? 'main' : 'The program'} has three slots. The rest of the stack is free.`)
       const call = (name: string, local: string, value: number, how: string, into: number, first: boolean) => {
         M.clear()
         names('n', local)
@@ -93,7 +93,7 @@ export const memHeap: Algorithm = {
       t.step('ret', 'The frame is gone. The block is still there.')
       S.clear().put('block', n - 1, (n - 1) * (n - 1), 'active')
       t.print(String((n - 1) * (n - 1)))
-      t.step('use', `${base} follows its own arrow and reads the last number.`)
+      t.step('use', `${base === 'main' ? 'main' : 'The program'} follows its own arrow and reads the last number.`)
       S.clear().drop('block').set('s', lang === 'c' ? 'old address' : 'nothing')
       if (lang === 'cpp' || lang === 'rust') S.forget('s')
       t.step(
