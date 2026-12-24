@@ -13,7 +13,7 @@ const later: Page = {
       scene: 'A small kitchen has one cook. Orders hang on a rail. The cook finishes the dish in hand, then takes the next order. Nobody makes the cook drop a pan.',
       before: 'Without a queue, a program that has to wait stands still until the time is up.',
       trouble: 'While it waits, it can do nothing else: no click, no drawing, no second visitor.',
-      idea: 'Say **what** to do and **when**, then go on. JavaScript puts it into a **queue** and takes it out when the program **has nothing in hand**.',
+      idea: 'Say **what** to do and **when**, then go on. The job waits in a **queue** until the program **has nothing in hand**.',
       like: [
         ['person', 'The one cook', 'the **thread**'],
         ['ordered', 'The orders on the rail', 'the **queue**'],

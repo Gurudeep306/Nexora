@@ -381,7 +381,7 @@ const objects: Page = {
       scene: 'A clerk asks a parcel: “How much?” The parcel cannot answer, unless a label says 200 grams. Then you can compare and add up parcels.',
       before: 'Without `valueOf`, you write `a.n - b.n` and must know the field inside.',
       trouble: 'Glue such an object to a text, and all you see is `[object Object]`.',
-      idea: 'An object can say **what it is as a number** (`valueOf`) and **what it is as a text** (`toString`). JavaScript asks for one of them.',
+      idea: 'An object can answer **as a number** (`valueOf`) and **as a text** (`toString`). JavaScript asks the one it needs.',
       like: [
         ['scale', '“How much?”', '`valueOf()`'],
         ['tag', '“What is written on it?”', '`toString()`'],

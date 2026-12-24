@@ -7,8 +7,36 @@ const live: Page = {
   title: 'Names with a view',
   summary: 'An import is not a copy. And there are two ways to hand something out.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A window into the next room',
+      scene: 'Next door hangs a score board. You can copy the number onto a slip. Or you look through a window: then you always see what stands there now.',
+      before: 'Before modules, all scripts of a page shared one space for names, and had to stand in the right order.',
+      trouble: 'Any script could change a name of another one, and nobody could tell who needed what.',
+      idea: 'Each file is a room. It **exports** what others may see. An **import** is a window: it shows the **value of now**.',
+      like: [
+        ['house', 'A room of its own', 'a **module**'],
+        ['eye', 'The window', '`import { n }`'],
+        ['note', 'A copy on a slip', '`const copy = n`'],
+      ],
+      terms: [
+        ['Module', 'A file with its own names. Others see only what it exports.'],
+        ['Named export', 'Handed out under its own name. There can be many.'],
+        ['Default export', 'The one main thing of a file.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-live', caption: 'Any numbers: n and the copy part ways.' },
     { t: 'syntax', id: 'forms', title: 'All the forms' },
+    {
+      t: 'recipe',
+      title: 'How to share between files',
+      steps: [
+        ['Write `export` before what others may use.', 'All the rest stays inside, and you can change it freely.'],
+        ['Import it by name: `import { total } from "./shop.mjs"`.', 'A name that does not exist is refused before the program starts.'],
+        ['Is there one main thing? Make it the default.', 'Whoever imports it chooses the name.'],
+        ['Need another name here? `total as sum`.', 'Two files may use the same name.'],
+      ],
+    },
     { t: 'project', id: 'default', title: 'One main thing, and extras', say: 'Which name could main choose freely?' },
     {
       t: 'lab',
@@ -22,7 +50,42 @@ const live: Page = {
         why: 'It looks like an import, but here n is a new variable with the old value.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Taken out is not imported',
+      goal: 'It looks almost the same. What is the difference?',
+      lab: 'taken-out',
+      rows: [
+        { do: 'The object has n, and it is 0.', now: { 'count.n': '0' } },
+        { do: '`const { n } = count` makes a new variable with the value of now.', now: { 'count.n': '0', n: '0' } },
+        { do: '`add` raises the field in the object. The variable knows nothing of it.', now: { 'count.n': '1', n: '0' } },
+        { do: 'Print both. An import would have shown 1.', now: { 'count.n': '1', n: '0' }, out: '0 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every project of more than one file', 'Prices in one file, the page in another.'],
+        ['Hiding details', 'A helper without `export` can be changed without asking anybody.'],
+      ],
+      avoid: [
+        'A program of thirty lines. One file is easier to read.',
+      ],
+    },
     { t: 'breakit', id: 'exact', title: 'Just the name of the file', say: 'It should print tea.txt.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Assigning to an import: `n = 5`.', 'TypeError: Assignment to constant variable.', 'Only the file that owns it may change it. Export a function for that.'],
+        ['Writing the default in braces: `import { Shop }`.', 'A SyntaxError: there is no such export.', '`import Shop from …`, without braces.'],
+      ],
+      points: [
+        'What is not exported stays in the file.',
+        'Named: in braces, the name must match.',
+        'Default: without braces, any name.',
+        'An import shows the value of now and cannot be written.',
+      ],
+    },
     {
       t: 'make',
       id: 'read-imports',
@@ -65,8 +128,35 @@ const walk: Page = {
   title: 'How files find each other',
   summary: 'With ./ it is a path. With node: it is built in. Anything else is a package.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Home first, then grandma’s',
+      scene: 'You look for the big pot. First in your kitchen. Not there? Then one floor up, at your parents’. Then on the top floor, at grandma’s.',
+      before: 'Without packages, you copy other people’s files into your project by hand.',
+      trouble: 'Nobody knows which version it is, and repaired mistakes never reach you.',
+      idea: 'The **beginning of the address** says where to look: `./` for **your files**, `node:` for **built in**, a plain name for a **package**.',
+      like: [
+        ['house', 'In your own kitchen', '`./prices.mjs`'],
+        ['wrench', 'It came with the flat', '`node:fs`'],
+        ['steps', 'Floor by floor upwards', 'a package, searched in each `node_modules`'],
+      ],
+      terms: [
+        ['Package', 'A folder with somebody’s code and a `package.json`.'],
+        ['node_modules', 'The folder where installed packages lie.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-walk', caption: 'Now install it nowhere.' },
     { t: 'syntax', id: 'kinds', title: 'What stands after from' },
+    {
+      t: 'recipe',
+      title: 'How an address is read',
+      steps: [
+        ['Does it begin with `./` or `../`? It is a file.', 'It is searched from the file in which the import stands.'],
+        ['Does it begin with `node:`? It is built into Node.', 'Nothing has to be installed.'],
+        ['Otherwise it is a package.', 'Node looks in `node_modules` here, then one folder up, and so on.'],
+        ['In the package, `package.json` names the file to start with.', 'The field `exports` also says what others may load.'],
+      ],
+    },
     { t: 'project', id: 'package', title: 'A package from the inside', say: 'Which file does main get? Read package.json.' },
     {
       t: 'lab',
@@ -80,7 +170,42 @@ const walk: Page = {
         why: 'A path in an import works the same way. It starts in the folder of the file it stands in.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two dots in a path',
+      goal: 'Where does ../data lead?',
+      lab: 'join',
+      rows: [
+        { do: 'Begin in the folder `/shop/src`.', now: { full: '/shop/src' } },
+        { do: '`..` goes one folder up.', now: { full: '/shop' } },
+        { do: 'Then into data, to the file.', now: { full: '/shop/data/a.json' } },
+        { do: 'Print the path.', now: { full: '/shop/data/a.json' }, out: '/shop/data/a.json' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Using other people’s work', '`npm install` puts a package into `node_modules`.'],
+        ['Built-in tools', 'Files, paths and servers come with Node.'],
+      ],
+      avoid: [
+        'Three lines would do it. Each package is code of strangers that you have to keep up to date.',
+      ],
+    },
     { t: 'breakit', id: 'own-folder', title: 'Where is path?', say: 'It should print a.txt.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the ending: `import "./prices"`.', 'Node’s import does not find the file.', 'Write it: `./prices.mjs`.'],
+        ['Thinking the path starts where you started the program.', 'It works in one folder and not in another.', 'It starts at the file with the import in it.'],
+      ],
+      points: [
+        '`./` and `../`: files of yours.',
+        '`node:`: built in.',
+        'A plain name: a package, searched upwards.',
+        '`exports` decides what a package shows.',
+      ],
+    },
     { t: 'arrange', id: 'upwards', title: 'From folder to folder', goal: 'Print /shop/src, then /shop, and stop there.' },
     {
       t: 'make',
@@ -127,8 +252,36 @@ const which: Page = {
   title: 'Two systems, one language',
   summary: 'Older code says require, newer code says import. You will meet both.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two kinds of plug',
+      scene: 'You bring a lamp from abroad. The current is the same, but the plug is different. With an adapter it works. You must only know which plug you hold.',
+      before: 'JavaScript had no modules at first. Node came with its own: `require`.',
+      trouble: 'In 2015 the language got `import`. Since then there are two, and mixing them up gives puzzling errors.',
+      idea: 'Look at the file: **`.cjs` means `require`, `.mjs` means `import`**. For `.js`, `package.json` decides.',
+      like: [
+        ['plug', 'The older plug', '`require` and `module.exports`'],
+        ['plug', 'The newer plug', '`import` and `export`'],
+        ['tag', 'The label tells you which one', '`.cjs`, `.mjs` or `"type"`'],
+      ],
+      terms: [
+        ['CommonJS', 'The older system: `require` and `module.exports`.'],
+        ['ES modules', 'The one of the language: `import` and `export`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-which', caption: 'Then cart.mjs with "commonjs". Who wins?' },
     { t: 'syntax', id: 'require', title: 'The older system' },
+    {
+      t: 'recipe',
+      title: 'Which one do I have?',
+      steps: [
+        ['Look at the ending. `.mjs`: import. `.cjs`: require.', 'The ending always wins.'],
+        ['With `.js`, look for `"type"` in the nearest `package.json`.', '`"module"` stands for import, `"commonjs"` for require.'],
+        ['Use only the words of that system in the file.', '`require` does not exist in an ES module.'],
+        ['New project? Take `import`.', 'It works in browsers, too, and finds wrong names before the start.'],
+        ['Need an old file? Just import it.', 'What it put into `module.exports` is the default.'],
+      ],
+    },
     { t: 'project', id: 'mixed', title: 'New imports old', say: 'What does the default import get?' },
     {
       t: 'lab',
@@ -142,7 +295,41 @@ const which: Page = {
         why: 'The first require runs the file and keeps the result. The second one gets the same object.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Loaded twice, or once?',
+      goal: 'Two times require, the same name.',
+      lab: 'same-one',
+      rows: [
+        { do: 'The first `require` loads the module and keeps its exports.', now: { kept: 'node:path', a: 'object 1' } },
+        { do: 'The second one finds it there and hands out the same object.', now: { kept: 'node:path', a: 'object 1', b: 'object 1' } },
+        { do: 'Compare the two.', now: { a: 'object 1', b: 'object 1' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Older projects', 'Many Node programs and their settings files are written with `require`.'],
+        ['Packages for both', 'A package can offer a file for each system.'],
+      ],
+      avoid: [
+        'Mixing both in one new project without need. Choose one.',
+      ],
+    },
     { t: 'breakit', id: 'exports', title: 'Nothing arrives', say: 'It should print { price: 20 }.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `require` in a `.mjs` file.', 'ReferenceError: require is not defined.', 'Write `import`.'],
+        ['Writing `import` at the top of a `.cjs` file.', 'A SyntaxError: it is only allowed in modules.', 'Rename the file to `.mjs`, or use `require`.'],
+      ],
+      points: [
+        '`require` gives what is in `module.exports`.',
+        '`import` belongs to the language, and to browsers.',
+        'The ending decides, then `"type"`.',
+        'Each file runs once, in both systems.',
+      ],
+    },
     {
       t: 'make',
       id: 'own-require',
@@ -191,8 +378,34 @@ const order: Page = {
   title: 'Who runs first, and who later',
   summary: 'Files run from the bottom up. With import() you load one only when you need it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The roof waits for the walls',
+      scene: 'A house grows from the ground: first the floor, then the walls, then the roof. The garden house can wait until somebody wants it.',
+      before: 'Without an order, a file might use something that does not exist yet.',
+      trouble: 'And if everything is loaded at the start, the visitor waits for parts that may never be used.',
+      idea: 'A file runs **after all the files it imports**. What is needed only sometimes, you fetch later with **`import()`**.',
+      like: [
+        ['layers', 'Floor, walls, roof', 'the imported files run first'],
+        ['flag', 'The roof comes last', 'your main file'],
+        ['clock', 'The garden house, on demand', '`await import("./chart.mjs")`'],
+      ],
+      terms: [
+        ['Dynamic import', '`import()` with brackets: it loads while the program runs, and gives a promise.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-order', caption: 'Then let a need b. Two things change.' },
     { t: 'syntax', id: 'dynamic', title: 'Load it when you need it' },
+    {
+      t: 'recipe',
+      title: 'Who runs when?',
+      steps: [
+        ['Start at the main file and look at its imports.', 'They must be ready before it runs.'],
+        ['Do the same for each of them, from top to bottom.', 'A file that needs nothing runs first.'],
+        ['Skip a file that has run already.', 'Each one runs once, however many need it.'],
+        ['Big and rarely used? Load it with `await import(…)`.', 'The start is quicker. The part comes when it is asked for.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'then-loaded',
@@ -205,7 +418,41 @@ const order: Page = {
         why: 'import() starts loading and goes on at once, like every promise.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Loading while the program goes on',
+      goal: 'Which line comes first?',
+      lab: 'then-loaded',
+      rows: [
+        { do: '`import()` starts loading and gives a promise.', now: { promise: 'pending' } },
+        { do: 'The program does not wait.', now: { promise: 'pending' }, out: 'go on' },
+        { do: 'The module is there, and the promise calls its function.', now: { promise: 'fulfilled' }, out: 'ready' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Big parts of a page', 'A chart or an editor is loaded at the click that opens it.'],
+        ['Only if needed', 'A language file for the language of this visitor.'],
+      ],
+      avoid: [
+        'Small files that are always needed. A normal import at the top is simpler.',
+      ],
+    },
     { t: 'breakit', id: 'not-yet', title: 'A function that is none', say: 'It should print a/b.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Two files that import each other and use each other at once.', 'A ReferenceError: the other one is not finished.', 'Put what both need into a third file.'],
+        ['Importing a file in two places and expecting it to run twice.', 'It runs once.', 'Export a function and call it twice.'],
+      ],
+      points: [
+        'First the files you import, then yours.',
+        'Each file runs once.',
+        '`import()` gives a promise for the exports.',
+        'The default export is found under `default`.',
+      ],
+    },
     { t: 'arrange', id: 'lazy', title: 'Only when it is needed', goal: 'Print loading, start, tea.txt.' },
     {
       t: 'make',
