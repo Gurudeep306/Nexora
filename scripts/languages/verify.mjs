@@ -16,6 +16,9 @@
  *     animation of each page (worked out for random inputs too), a lab and a
  *     make on each page, two arranges in the stop, the wrong line of every
  *     mistake, two slips for every make, and the bridge after the make;
+ *   • the ten steps around the beats (ten-steps.mjs): why the idea exists,
+ *     the rule with its reasons, a worked example that says what really
+ *     happens, where it is used, mistakes and recap; owed until the launch;
  *   • every program, really built and run (gcc C17, g++ C++20, Java 21,
  *     Python 3, Node, Go, Rust): labs print what the page says; mistakes fail
  *     the way the page says and their fixes work; an arrange works in the
@@ -246,6 +249,8 @@ try {
   const reg = await server.ssrLoadModule('/src/learn/content/languages/registry.ts')
   const engine = await server.ssrLoadModule('/src/learn/engine/registry.ts')
   const format = await server.ssrLoadModule('/src/learn/content/languages/pack.ts')
+  const ten = await server.ssrLoadModule('/src/learn/ten.ts')
+  const { LIKE_ICONS: icons } = await server.ssrLoadModule('/src/learn/ui/pl/icons.ts')
   const { checkStop } = await import('./lesson-format.mjs')
   const { checkCheckpoint } = await import('./checkpoint-format.mjs')
   const point = {
@@ -423,7 +428,7 @@ try {
           if (fs.existsSync(path.join(client, file))) slips[l] = (await server.ssrLoadModule(file)).default
         }
         const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
-        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER })
+        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, ten, icons, faultOf, defaultsOf, FOREVER })
       }
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }
