@@ -1,16 +1,119 @@
 import type { Page } from '../../../types'
 
-/* Sliding window, lessons 1–3: fixed windows, variable windows, windows with a hash map. */
+/* Sliding window: fixed windows, variable windows, windows with a hash map. */
+
+export const whatIsASlidingWindow: Page = {
+  id: 'what-is-a-sliding-window',
+  title: 'What a sliding window is, and why it exists',
+  summary: 'Look at a stretch of neighbours, then move the stretch by one. Nearly everything inside stays the same, so nearly all the work can be kept.',
+  minutes: 10,
+  blocks: [
+    {
+      t: 'md',
+      md: `You sit in a train and look out of the window. Every second a little of the view **comes in** on one side and a little **goes out** on the other. Almost everything you see was already there a second ago.`,
+    },
+    {
+      t: 'why',
+      problem: 'A weather office has the rain of every day for 10 years. It wants the wettest **30 days in a row**.',
+      first: 'Take each block of 30 days and add up its 30 numbers.',
+      hurts: 'Ten years hold about 3,600 blocks, so about 1,08,000 additions. But from one block to the next, **29 of the 30 days are the same**, and they are added again and again.',
+      idea: 'Keep the total. When the block moves by one day, **add the day that comes in and take away the day that goes out**. Two steps, however long the block is.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Window', md: 'A stretch of neighbouring cells that you are looking at now.' },
+        { term: 'Left and right end', md: 'The first and last cell of the window, usually called l and r.' },
+        { term: 'Slide', md: 'Move both ends one step to the right.' },
+        { term: 'Fixed or variable', md: 'A fixed window always has the same length. A variable one grows and shrinks to keep a rule.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Rain 5 1 6 2 4, blocks of three days',
+      items: [
+        { title: 'Days 0 to 2', md: '5 + 1 + 6 = **12**. The first block has to be added in full.' },
+        { title: 'Days 1 to 3', md: 'Day 3 comes in and day 0 goes out: 12 + 2 − 5 = **9**.' },
+        { title: 'Days 2 to 4', md: 'Day 4 comes in and day 1 goes out: 9 + 4 − 1 = **12**.' },
+        { title: 'Check', md: '6 + 2 + 4 = 12. Right, and we never added the middle days again.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'sw-overlap',
+      caption: 'One row per block. Look down a column: the same day sits in several rows.',
+      ask: [{ at: 'leave', nth: 2, q: 'sw-q-overlap-total' }],
+    },
+    {
+      t: 'md',
+      md: `## What a window needs
+
+- **Neighbours.** The question must be about cells side by side: days in a row, letters in a row. For "any three days", a window is no use.
+- **A summary you can repair.** After one cell comes in and one goes out, the total must be easy to correct. Sums and counts are. A maximum is harder, and has its own lesson.`,
+    },
+    {
+      t: 'idea',
+      md: '**Neighbouring windows share almost everything, so keep the answer and repair it.** Do not work it out again.',
+      points: ['Add what comes in', 'Take away what goes out', 'Every cell comes in once and goes out once'],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Internet calls', md: 'The quality shown on screen is measured over the last few seconds, not since the call began.' },
+        { place: 'Limiting requests', md: '"At most 100 requests in any 60 seconds" is a window over the times of the requests.' },
+        { place: 'Share prices', md: 'A 50-day moving average adds today\'s price and drops the one from 50 days ago.' },
+        { place: 'Health bands', md: 'Heart rate is smoothed over a short window, so one bad reading does not matter much.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## The road through this chapter
+
+1. Windows of a **fixed** length.
+2. Windows that **grow and shrink**: longest and shortest stretch.
+3. Windows that remember **which** values they hold.
+4. **Counting** windows, and the hard one: the **maximum** in a window.`,
+    },
+    { t: 'check', ids: ['sw-q-overlap-share', 'sw-q-overlap-fit', 'sw-q-overlap-moves', 'sw-q-overlap-order'] },
+  ],
+}
 
 export const fixedWindow: Page = {
   id: 'fixed-window',
   title: 'Fixed window',
   summary: 'A window of k cells slides one step at a time. Each step adds the cell entering and removes the cell leaving, so every window costs O(1).',
-  minutes: 9,
+  minutes: 12,
   blocks: [
     {
       t: 'md',
       md: `A shop wants its best week from a year of daily sales. Adding every 7-day stretch from scratch repeats six of the seven numbers each time. Instead, keep one running total and **slide** it: add the new day, drop the oldest. That moving frame is a **sliding window**.`,
+    },
+    {
+      t: 'why',
+      problem: 'A shop has 365 daily sales and wants its best **7 days in a row**.',
+      first: 'For each of the 359 starting days, add seven numbers.',
+      hurts: 'That is 359 × 7 = 2,513 additions. With n values and blocks of k it is about **n × k**. For 1,00,000 values and k = 50,000 that is 2.5 billion.',
+      idea: 'Two neighbouring weeks share six days. So the new total is the **old total + the new day − the oldest day**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'k', md: 'The length of the window, given in the question.' },
+        { term: 'Entering cell', md: 'a[r], the new cell on the right.' },
+        { term: 'Leaving cell', md: 'a[r − k], the cell that has just dropped out on the left.' },
+        { term: 'Best so far', md: 'The largest total seen up to now. It is compared after every slide.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Best 2 days in a row in 3 8 1 9 4',
+      items: [
+        { title: 'Build the first window', md: '3 + 8 = **11**. Best so far: 11.' },
+        { title: 'Slide', md: '11 + 1 − 3 = **9**. Best stays 11.' },
+        { title: 'Slide', md: '9 + 9 − 8 = **10**. Best stays 11.' },
+        { title: 'Slide', md: '10 + 4 − 1 = **13**. New best: the days with 9 and 4.' },
+        { title: 'Which cell leaves?', md: 'When cell 4 enters and k = 2, cell 4 − 2 = 2 leaves. That is a[r − k].' },
+      ],
     },
     {
       t: 'viz',
@@ -107,6 +210,14 @@ There are n − k + 1 windows and each slide is O(1), so the whole scan is O(n) 
       algo: 'sw-circular',
       caption: 'On a ring, index r is really r mod n. The window wraps past the end like any other.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Moving average', md: 'Charts of prices or cases per day are smoothed with a fixed window of 7 days.' },
+        { place: 'Audio meters', md: 'The loudness bar shows the energy of the last fraction of a second.' },
+        { place: 'Finding a pattern in text', md: 'Rabin–Karp slides a window over the text and repairs its hash the same way.' },
+      ],
+    },
     { t: 'check', ids: ['sw-q-fixed-count', 'sw-q-fixed-cost', 'sw-q-fixed-update', 'sw-q-fixed-neg', 'sw-q-vowel-trace', 'sw-q-ring'] },
     {
       t: 'deeper',
@@ -129,11 +240,41 @@ export const variableWindow: Page = {
   id: 'variable-window',
   title: 'Variable window: grow and shrink',
   summary: 'The right end always grows; the left end moves only when the window breaks the rule. Each index enters and leaves once: O(n).',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `Reach ₹700 of spending in as few consecutive days of a price list as possible. Take days one by one until you reach ₹700, then drop days from the front while you still can. The window has no fixed size: it **grows** on the right and **shrinks** on the left.`,
+    },
+    {
+      t: 'why',
+      problem: 'You have a list of what you spent each day. What is the **shortest** run of days in which you spent at least ₹700?',
+      first: 'Start at every day, and add the following days until you reach 700.',
+      hurts: 'For each start you add nearly the same days as for the start before. With 1,00,000 days that can reach **5 billion** additions.',
+      idea: 'Do not start again. When a run is long enough, **drop days from its front** and see if it still is. What remains is the beginning of the next run.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Valid window', md: 'One that keeps the rule, such as "sum at least 700" or "at most two zeros".' },
+        { term: 'Grow', md: 'Move the right end one step and take in a cell.' },
+        { term: 'Shrink', md: 'Move the left end one step and let a cell go.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Shortest run with sum at least 8 in 3 1 4 2 5 1',
+      items: [
+        { title: 'Grow', md: '3, then 3 1, then 3 1 4 (sum 8). Enough. Length **3**.' },
+        { title: 'Shrink', md: 'Drop the 3. The sum is 5, no longer enough.' },
+        { title: 'Grow', md: 'Add 2 (sum 7), then add 5 (sum 12). Enough: 1 4 2 5, length 4.' },
+        { title: 'Shrink', md: 'Drop 1 (sum 11), length 3. Drop 4 (sum 7), too little.' },
+        { title: 'Grow', md: 'Add 1. The sum is 8: 2 5 1, length 3. The shortest is **3**.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `It moves like a caterpillar: the head goes forward, then the tail catches up. **Neither ever goes back**, and that is why it is quick.`,
     },
     {
       t: 'viz',
@@ -155,6 +296,14 @@ Neither pointer ever moves back, so there are at most 2n moves in total.`,
       t: 'idea',
       md: 'A window works when the rule is **monotone**: if a window is valid, every smaller window inside it is valid too.',
       points: ['r always moves right', 'l moves right only to repair', 'O(n): each index in once, out once'],
+    },
+    {
+      t: 'md',
+      md: `## The longest run, instead of the shortest
+
+A game streak may contain at most two losses. What is the longest streak?
+
+The roles are now reversed. The window is **valid by default** and breaks when a third loss comes in. So keep growing, and when it breaks, drop cells from the front until one loss has gone.`,
     },
     {
       t: 'viz',
@@ -218,6 +367,14 @@ Neither pointer ever moves back, so there are at most 2n moves in total.`,
       title: 'Negative numbers break the shrink rule',
       md: 'With a negative value, dropping a cell can make the sum bigger, so "the sum is too big, shrink" stops being safe. For sums with negatives, use prefix sums with a hash map instead.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Sending data', md: 'TCP keeps a window of packets on their way. It grows while all goes well and shrinks after a loss.' },
+        { place: 'Fraud checks', md: '"More than ₹1 lakh within any short period" is a window over the payment times.' },
+        { place: 'Streaks', md: 'The longest run of study days, with at most two missed days allowed.' },
+      ],
+    },
     { t: 'check', ids: ['sw-q-var-moves', 'sw-q-var-longest-where', 'sw-q-var-shortest-where', 'sw-q-var-neg', 'sw-q-flips-trace', 'sw-q-var-fill'] },
     {
       t: 'deeper',
@@ -240,11 +397,36 @@ export const windowMap: Page = {
   id: 'window-map',
   title: 'Window with a hash map',
   summary: 'When the rule is about which values are inside the window, keep a count per value. The map’s size tells you how many distinct values the window holds.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `Find the longest stretch of a playlist where no song repeats. A sum cannot tell you that; you need to know **which** songs are in the window. A hash map from song to count, updated as songs enter and leave, answers it in O(1) per step.`,
+    },
+    {
+      t: 'why',
+      problem: 'A radio station must find the longest stretch of its playlist in which **no song is repeated**.',
+      first: 'For every starting song, go forward until some song comes a second time.',
+      hurts: 'Every start needs its own check for repeats, and neighbouring starts repeat nearly all of it. For 1,00,000 songs that is billions of steps.',
+      idea: 'Slide one window, and keep a **small notebook of what is inside**: each song and how many times. When a song comes in, the notebook says at once whether it is a repeat.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Count map', md: 'The notebook: value → how often it is in the window now.' },
+        { term: 'Distinct', md: 'Different from each other. 4 4 7 holds two distinct values.' },
+        { term: 'Substring', md: 'A stretch of neighbouring letters of a word.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Longest stretch without repeats in p w w k e',
+      items: [
+        { title: 'Take in p, then w', md: 'The notebook says p 1, w 1. Length **2**.' },
+        { title: 'Take in w', md: 'The notebook says w **2**. The rule is broken.' },
+        { title: 'Shrink', md: 'Drop p: w is still 2. Drop the first w: w is 1. Now the window is just "w".' },
+        { title: 'Take in k, then e', md: 'All counts are 1. The window is w k e, length **3**. That is the answer.' },
+      ],
     },
     {
       t: 'viz',
@@ -327,6 +509,14 @@ Deleting keys at zero keeps size(map) equal to the number of distinct values in 
       },
     },
     {
+      t: 'md',
+      md: `## Repairing a window instead of forbidding it
+
+You may change at most k letters. What is the longest stretch that can be made of **one** letter?
+
+In any window, keep the letter that is most common and change all the others. So the number of changes is **length − largest count**. If that is at most k, the window can be repaired.`,
+    },
+    {
       t: 'viz',
       algo: 'sw-replace',
       caption: 'Keep the most common letter and replace the rest: the window is valid while length − maxCount ≤ k.',
@@ -336,6 +526,14 @@ Deleting keys at zero keeps size(map) equal to the number of distinct values in 
       kind: 'pitfall',
       title: 'Forgetting to delete zero counts',
       md: 'If a count drops to 0 but the key stays, size(map) still counts a value that left the window. The "at most k distinct" check then shrinks far too much.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Unique visitors', md: 'How many different people came in the last hour? A count per person, repaired as visits come and go.' },
+        { place: 'Compressing files', md: 'ZIP looks for repeated text inside a window of the last 32 KB.' },
+        { place: 'Playlists', md: 'A shuffle without close repeats keeps a window of the last songs played and avoids them.' },
+      ],
     },
     { t: 'check', ids: ['sw-q-map-size', 'sw-q-map-delete', 'sw-q-norep-trace', 'sw-q-kd-trace', 'sw-q-replace-rule', 'sw-q-map-array'] },
     {

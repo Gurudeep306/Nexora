@@ -1,16 +1,43 @@
 import type { Page } from '../../../types'
 
-/* Sliding window, lessons 4–6 (matching windows, counting windows, window maximum), the cheatsheet and the chapter test. */
+/* Sliding window (matching windows, counting windows, window maximum), the cheatsheet and the chapter test. */
 
 export const matchWindow: Page = {
   id: 'match-window',
   title: 'Matching windows: anagrams and the minimum window',
   summary: 'Compare the window’s letter counts with a target’s counts. Keep a number of letters still missing, so each step checks the match in O(1).',
-  minutes: 11,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `A search box must find every place where the letters of "listen" appear in some order. An anagram has exactly the same letter counts, so slide a window of 6 letters and compare its counts with the word's. The trick is to compare without rescanning the alphabet every step.`,
+    },
+    {
+      t: 'why',
+      problem: 'In a long text, find every place where the six letters of "listen" stand together **in any order**.',
+      first: 'At each position take the six letters, sort them, and compare with the sorted word.',
+      hurts: 'A text of 10 lakh letters means 10 lakh little sorts, though each window differs from the last by **one letter in and one out**.',
+      idea: 'Order does not matter, so only the **counts** do. Keep the counts of the window, and one number that says how many letters are already right.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'need', md: 'How many of each letter the target has. It is worked out once.' },
+        { term: 'have', md: 'How many of each letter the window has now.' },
+        { term: 'Cover', md: 'The window covers the target if it has at least as many of every letter.' },
+        { term: 'Permutation', md: 'The same letters in any order.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Where does "ab" appear in any order in c a b b a?',
+      items: [
+        { title: 'need', md: 'a 1, b 1. The window is two letters long.' },
+        { title: 'ca', md: 'a is right, b is missing.' },
+        { title: 'ab', md: 'c went out and b came in. Both are right. **Match.**' },
+        { title: 'bb', md: 'a went out and b came in. Now b is 2 and a is 0. No match.' },
+        { title: 'ba', md: 'b went out and a came in. Both are right again. **Match.**' },
+      ],
     },
     {
       t: 'viz',
@@ -32,6 +59,14 @@ A letter entering or leaving changes one count, so it can change ok by at most o
       t: 'idea',
       md: 'Keep a **single number** that says how close the window is to a match, and update it with each count change.',
       points: ['need: built once', 'have: one change in, one out', 'match test in O(1)'],
+    },
+    {
+      t: 'md',
+      md: `## When the window may be longer
+
+Now the letters of the target may stand anywhere in the window, with other letters between them. Which window is the **shortest**?
+
+This is the variable window again. Grow until nothing is missing. Then let go of letters on the left as long as nothing becomes missing, and note the length each time.`,
     },
     {
       t: 'viz',
@@ -122,6 +157,14 @@ A letter entering or leaving changes one count, so it can change ok by at most o
       title: 'Counting missing letters, not missing kinds',
       md: 'For t = "AAB" the window needs two As. If missing only counts kinds of letters, a window with one A looks complete. Count every copy, or compare each kind’s count with its need.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Search results', md: 'The short preview under a result is a small window of the page that holds all your words.' },
+        { place: 'Biology', md: 'Finding places in DNA where a set of markers lie close together.' },
+        { place: 'Reading logs', md: 'The shortest time span in which all of several warnings occurred.' },
+      ],
+    },
     { t: 'check', ids: ['sw-q-ana-size', 'sw-q-ana-cost', 'sw-q-mw-trace', 'sw-q-mw-neg', 'sw-q-mw-copies', 'sw-q-mw-order'] },
     {
       t: 'deeper',
@@ -144,11 +187,37 @@ export const countingWindows: Page = {
   id: 'counting-windows',
   title: 'Counting windows: at most k, then exactly k',
   summary: 'To count every valid subarray, add r − l + 1 for each right end. Exactly k is at most k minus at most k − 1.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `Sometimes the question is not the best window but **how many** windows work. Listing all n(n + 1) / 2 subarrays is far too slow for n = 10⁵. The window can count them anyway, a whole batch of subarrays per step.`,
+    },
+    {
+      t: 'why',
+      problem: 'A shop asks: in **how many** stretches of days did we sell at most 5 items in all?',
+      first: 'List every stretch and test it.',
+      hurts: '100 days have 5,050 stretches, and 1,00,000 days have about 5 billion. Only to write them down takes too long.',
+      idea: '**Count them in batches.** Fix the last day. If the longest good stretch ending there has 4 days, then the ones with 3, 2 and 1 days are good too. That is 4 at once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Ending at r', md: 'All windows whose last cell is r. They differ only in where they start.' },
+        { term: 'At most k', md: 'k or fewer.' },
+        { term: 'Exactly k', md: 'Those with at most k, without those with at most k − 1.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Stretches with sum at most 4 in 2 1 3 1',
+      items: [
+        { title: 'Ending at 2', md: 'The longest good one is 2. That is **1**.' },
+        { title: 'Ending at 1', md: '2 1 has sum 3. Good, and so is 1 alone. That is **2**.' },
+        { title: 'Ending at 3', md: '2 1 3 has sum 6, too much. 1 3 has sum 4. So 1 3 and 3: **2**.' },
+        { title: 'Ending at the last 1', md: '1 3 1 is 5, too much. 3 1 is 4. So **2**.' },
+        { title: 'Total', md: '1 + 2 + 2 + 2 = **7**, without listing any stretch twice.' },
+      ],
     },
     {
       t: 'viz',
@@ -168,6 +237,14 @@ exactly(k) = atMost(k) − atMost(k − 1).`,
       t: 'idea',
       md: 'Each right end adds **r − l + 1** valid windows, and **exactly k = at most k − at most k − 1**.',
       points: ['count, never list', 'two passes for "exactly"', 'O(n) each'],
+    },
+    {
+      t: 'md',
+      md: `## From "at most" to "exactly"
+
+How many people in a hall are **exactly** 20 years old? Count those who are at most 20, and take away those who are at most 19. What remains is exactly 20.
+
+Windows work the same way. "At most k" is easy to count, so do it twice and subtract.`,
     },
     {
       t: 'viz',
@@ -255,6 +332,14 @@ long long at_most(const int *a, int n, int k, int *cnt) {
       title: 'Counts overflow 32 bits',
       md: 'n = 10⁵ allows about 5·10⁹ subarrays, more than a 32-bit int holds. Keep the count in a 64-bit integer in C++, Java and C.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Quality control', md: 'The number of production runs with at most two faulty pieces.' },
+        { place: 'Language study', md: 'How many passages use exactly three different words from a list?' },
+        { place: 'Interviews', md: '"Count the subarrays that …" is one of the most common forms of this chapter.' },
+      ],
+    },
     { t: 'check', ids: ['sw-q-count-why', 'sw-q-count-total', 'sw-q-exact-why', 'sw-q-exact-calc', 'sw-q-count-k0', 'sw-q-count-fill'] },
     {
       t: 'deeper',
@@ -277,11 +362,40 @@ export const windowMaximum: Page = {
   id: 'window-maximum',
   title: 'Window maximum: the monotonic deque',
   summary: 'A maximum cannot be updated by removing one value, so keep a deque of candidates whose values decrease. The front is always the window’s maximum.',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `A sum can drop the value that leaves. A **maximum** cannot: if the biggest value leaves, which one takes over? Rescanning the window costs O(k) per step. A deque of the values that could still become the maximum does it in O(1) on average.`,
+    },
+    {
+      t: 'why',
+      problem: 'A dashboard shows, for every minute, the **highest** temperature of the last 60 minutes.',
+      first: 'Look through the 60 values again each minute.',
+      hurts: 'That is n × k steps. And repairing seems impossible: when the highest value leaves, a stored maximum does not tell you who comes **second**.',
+      idea: 'Keep only those who can **still become the highest**. A colder value that came earlier will leave sooner and never win, so forget it at once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Candidate', md: 'A value that could still be the maximum of some later window.' },
+        { term: 'Deque', md: 'A queue open at both ends. You can add or remove at the front and at the back. Say "deck".' },
+        { term: 'Monotonic', md: 'Always going one way. Here the values only get smaller from front to back.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Highest of each 3 in 5 2 4 1 3',
+      items: [
+        { title: '5 comes, then 2', md: 'Candidates: 5, 2. The 2 is smaller but **younger**, so it may win later.' },
+        { title: '4 comes', md: '4 is larger than 2 and younger. The 2 can never win again, so drop it. Candidates: 5, 4. Highest: **5**.' },
+        { title: '1 comes', md: 'Add it: 5, 4, 1. But the 5 is now too old and leaves at the front. Highest: **4**.' },
+        { title: '3 comes', md: 'It beats 1, so drop the 1. Candidates: 4, 3. Highest: **4**.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `Think of a team that always sends its best player. A new player who is better **and** will stay longer makes all weaker, older ones useless for good.`,
     },
     {
       t: 'viz',
@@ -372,6 +486,14 @@ The deque stores indices, not values, so step 3 can tell when the front has expi
       kind: 'pitfall',
       title: 'Storing values instead of indices',
       md: 'With values alone you cannot tell whether the front has left the window, and equal values become ambiguous. Store indices and read a[i] when you need the value.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Network monitors', md: 'The peak load of the last five minutes, refreshed with every new reading.' },
+        { place: 'Share charts', md: 'The highest and lowest price of the last 14 days are used in several trading indicators.' },
+        { place: 'Image filters', md: 'The brightest pixel around each point (dilation) is a window maximum along rows, then columns.' },
+      ],
     },
     { t: 'check', ids: ['sw-q-dq-why-pop', 'sw-q-dq-order', 'sw-q-dq-cost', 'sw-q-dq-trace', 'sw-q-dq-min', 'sw-q-dq-heap'] },
     {
