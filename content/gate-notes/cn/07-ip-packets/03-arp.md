@@ -6,7 +6,7 @@ title: ARP and the addresses at each hop
 order: 3
 prerequisites: [ip-header]
 pyq_topics: [cn/support, cn/datalink, cn/ip]
-est_minutes: 30
+est_minutes: 40
 difficulty: core
 status: published
 needs_review: false
@@ -17,18 +17,70 @@ sources:
 updated: "2026-12-24"
 ---
 
-IP says which machine is next. The network card needs a MAC address. **ARP** asks the link: who has this IP address? After this lesson
-you can name both pairs of addresses in every frame of a path.
+You print a page. Your laptop knows the IP address of the printer, 192.168.1.12. But the network card and the switch between them do not understand IP addresses. They want a
+[MAC address](lesson:ethernet-frame). Where does the laptop get it?
+
+:::why{#why}
+- **The problem:** IP says **which** machine comes next. The frame needs the number of its network card. Nothing in 192.168.1.12 tells you that.
+- **The obvious way:** Type a list into every machine: this IP address, that MAC address.
+- **Where it hurts:** 200 machines with 199 rows each are 39,800 rows. One new network card, and 199 lists are wrong.
+- **The idea:** Ask the link when you need it: “Who has 192.168.1.12?” The owner answers. Remember the answer for some minutes.
+:::
+
+:::terms{#terms}
+- **MAC address:** The number of a network card, 48 bits. It counts only on its own link.
+- **Link:** Here, all machines that hear a broadcast: one subnet.
+- **Frame:** What travels on the link: MAC addresses in front, the IP packet inside.
+- **ARP (Address Resolution Protocol):** The question “who has this IP address?” and its answer.
+- **ARP table:** Answers that a machine still remembers.
+- **Gateway:** The router port on your own link, the door to all other networks.
+:::
 
 Scope: **GATE support** (needed for IP and Ethernet questions). Asked in 2019, 2021, 2024 and 2025.
 
+## A paper for number 23
+
+:::machine{#fig-hall spec="cn-07-story-hall" depth="quick"}
+:::
+
+- The IP address is the roll number: given out by somebody, and useful to find the right room.
+- The MAC address is the face: it belongs to the card.
+- ARP connects the two, but only inside one room.
+
+## Build it yourself
+
+1. **Calculate the MAC address from the IP address.** *Fails:* the card got its number in the factory, the IP address came later.
+2. **Ask everybody before each packet.** *Fails:* a film of a million packets disturbs the whole link a million times, and each packet waits for an answer.
+3. **Ask once and keep the answer for ever.** *Fails:* the printer gets a new card, and your frames go to a card that no longer exists.
+4. **Ask once and keep it for some minutes.** This is the ARP table.
+5. **And a server in another country?** Your question cannot leave the room: routers do not pass broadcasts on. But you do not need its card at all. You need the card of the **next** machine, the
+   gateway.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+The IP address is the final station on your ticket. The MAC address is the number of the train you take now. At every change the train is another one, and the ticket stays the same.
+:::
+
+:::world{#world}
+- **`arp -a`:** Shows the ARP table of your laptop. The gateway is nearly always in it. Ping your phone, look again, and one more row may be there.
+- **An address used twice:** Before a machine uses a new address, it asks with ARP whether somebody has it already.
+- **A weak point:** Anybody on the link can answer, and nobody checks. In an open Wi-Fi an attacker can claim to be the gateway. This is called ARP spoofing.
+:::
+
 ## Who has this address?
+
+**Picture it:** your laptop has a packet ready. Before it can leave, three small questions are answered, in this order:
+
+- Is the target near? Lay the [mask](lesson:subnetting) over both addresses. This tells **whose** card is needed: the target's or the gateway's.
+- Is that IP address in my ARP table? Then I am done.
+- If not: ask everybody on the link, and keep the packet until the answer comes.
 
 :::machine{#fig-arp spec="cn-07-arp" depth="quick"}
 :::
 
 **Rule:** the **request** goes to everybody (MAC `ff:ff:ff:ff:ff:ff`), the **reply** to the asker alone. The question is always for a machine
 on the **own** link: the target if it is near, the gateway if it is far.
+
+In words: the asker does not know whom to ask, so it asks all. The owner knows the asker, because the question carried both of its addresses. So one frame is enough for the answer.
 
 ::::example{#ex-arp level="medium" title="Which address does it ask for?" depth="quick"}
 A host 10.1.1.20/24 with the gateway 10.1.1.1 sends to 10.1.2.20. Its ARP table is empty. For which IP address does it send a request?
@@ -121,6 +173,15 @@ One on each further link.
 :::
 
 ## Which addresses at this hop?
+
+**Picture it:** follow a parcel from Chennai to Delhi. On the parcel stand the sender and the receiver, from start to end.
+
+On the freight paper of each truck stand two depots: from here, to there. At each depot
+the truck is unloaded, and a new paper is written.
+
+- The parcel is the IP packet. Its two addresses stay.
+- The freight paper is the frame. Its two MAC addresses hold for one link.
+- A switch is only a crossing on the road. Nobody unloads there.
 
 :::machine{#fig-hops spec="cn-07-hops" depth="quick"}
 :::

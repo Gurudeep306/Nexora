@@ -6,7 +6,7 @@ title: DHCP
 order: 4
 prerequisites: [arp]
 pyq_topics: [cn/support]
-est_minutes: 25
+est_minutes: 38
 difficulty: core
 status: published
 needs_review: false
@@ -17,20 +17,78 @@ sources:
 updated: "2026-12-24"
 ---
 
-A laptop opens in a new place and has an address seconds later. After this lesson you can name the four messages, their addresses and ports,
-and say what happens to an address when its time runs out.
+Your phone enters a café. It must ask for an address. But to ask, it has to send a packet, and a packet needs an address. How do you speak before you have a name, to someone you do
+not know?
+
+You know [who hands out addresses](lesson:address-assignment). This lesson shows the last step: the conversation between one device and one server.
+
+:::why{#why}
+- **The problem:** A device needs four values before it can do anything: address, mask, gateway, DNS server.
+- **The obvious way:** A person types them in.
+- **Where it hurts:** 300 phones a day are 1,200 values, and one wrong digit is enough. Nobody tells the person when a phone leaves, so after one day the 254 addresses of a /24 are gone.
+- **The idea:** Let the device call out into the network: “Is there somebody who gives addresses?” A server answers, and **lends** one for a limited time.
+:::
+
+:::terms{#terms}
+- **DHCP (Dynamic Host Configuration Protocol):** The rules of this conversation.
+- **Client:** The device that needs an address.
+- **Server:** The program that lends them. At home it runs in the router.
+- **Lease:** The loan of an address, with an end.
+- **Broadcast:** To everybody on the link. The only way to talk to somebody unknown.
+- **Port:** A number that says which program a UDP message is for.
+:::
 
 Scope: **GATE support** (application and network layer). Asked in 2026.
 
+## A guest in a dark hall
+
+:::machine{#fig-rooms spec="cn-07-story-rooms" depth="quick"}
+:::
+
+- Without knowing a name you can still call out loud.
+- Two offers are possible, so the choice must be heard by **both**.
+- The room is lent, never given away.
+
+## Why four messages?
+
+Try to do it with fewer. Each time something breaks.
+
+1. **One message:** the client takes a number and announces it. *Fails:* it may belong to somebody already.
+2. **Two messages:** the client asks, the server gives an address. *Fails:* with two servers both give one, and one address is wasted.
+3. **Three messages:** the client also says which offer it takes. *Fails:* it may not be heard, or the offer may be too old. The client would use an address that the server gives to
+   another one.
+4. **Four messages:** the server confirms. Only after this may the client use the address.
+
+They are **D**iscover, **O**ffer, **R**equest, **A**ck. The first letters make DORA.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A library lends books. It does not ask whether you will come back: it writes a date into the book. Without a new stamp the book is free again after that date, even if you never say
+goodbye.
+:::
+
+:::world{#world}
+- **`ipconfig /release` and `/renew`:** On Windows you give your address back and play the whole conversation again.
+- **`ipconfig /all`:** Shows the DHCP server, and when the lease began and when it ends.
+- **169.254.x.x:** You called out and nobody answered. The device chose this address itself.
+- **Fixed for one device:** In the home router you can bind an address to the MAC address of your printer. It still uses DHCP, but always gets the same one.
+:::
+
 ## How a host gets its address
 
-The difficulty: every packet needs a source and a target address, and the laptop knows neither.
+**Picture it:** now the real packets. Before each step stop and ask two questions: what does the laptop know at this moment, and what must it therefore write into the packet?
+
+- Its own IP address? Not yet: 0.0.0.0.
+- The address of the server? Unknown: 255.255.255.255, everybody on this link.
+- Its MAC address? Yes, from the factory. By this the server tells the clients apart.
 
 :::machine{#fig-dhcp spec="cn-07-dhcp" depth="quick"}
 :::
 
 **Rule:** Discover, Offer, Request, Ack. The client writes source **0.0.0.0** and target **255.255.255.255**, and uses UDP: client port **68**, server
 port **67**. The Ack also brings mask, gateway and DNS server.
+
+Why fixed ports on **both** sides? The server must be found, so its port is fixed. The client has no address yet, and its answer may come as a broadcast to all. The fixed port 68 makes only DHCP
+clients read it.
 
 ::::example{#ex-dhcp level="medium" title="Fill in the first packet" depth="quick"}
 Which addresses and ports stand in a Discover message, from the frame to UDP?
@@ -120,7 +178,11 @@ The flag asks for broadcast.
 
 ## How long is the address mine?
 
-An address is lent. If a laptop leaves without a word, its address must come back.
+**Picture it:** a café has 200 addresses and 600 guests a day. Nobody says goodbye. They put the phone away and walk out. How does the café get its addresses back?
+
+- **For ever?** After 200 guests the café is full.
+- **For five minutes?** Then every phone asks again all day long.
+- **For some hours, and it can be made longer:** who is still there asks for more time. Who is gone asks nothing, and the address comes free by itself.
 
 :::machine{#fig-lease spec="cn-07-lease" depth="quick"}
 :::
@@ -128,6 +190,8 @@ An address is lent. If a laptop leaves without a word, its address must come bac
 :::theorem{#rule-lease name="Two alarms before the end"}
 For a lease of $L$: at $T_1 = \frac{1}{2} L$ ask the own server, at $T_2 = \frac{7}{8} L$ ask any server, at $L$ stop using the address.
 :::
+
+In words: begin early, at half the time, and quietly with the server you know. Only when it stays silent and time runs short, call out to all.
 
 ::::example{#ex-lease level="medium" title="A lease of 24 hours" depth="quick"}
 A client gets a lease of 24 hours at 08:00. When does it first ask for more time? When does it broadcast? When must it stop?
