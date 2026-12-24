@@ -60,8 +60,8 @@
         "title": "The laptop sends as it is",
         "why": "The packet says: from 192.168.1.10. On the way there nobody looks at this line, so the packet reaches the server.",
         "notes": {
-          "a": ".1.10 inside",
-          "b": ".1.11 inside"
+          "a": ".1.10",
+          "b": ".1.11"
         },
         "tones": {
           "a": "now"
@@ -169,7 +169,7 @@
           {
             "id": "q",
             "at": "h",
-            "name": "for whom?",
+            "name": "whose?",
             "tone": "bad"
           }
         ],

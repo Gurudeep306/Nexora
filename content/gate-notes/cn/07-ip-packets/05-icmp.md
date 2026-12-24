@@ -63,7 +63,7 @@ A letter comes back with a stamp: “moved”, “no such house number”, “no
 :::world{#world}
 - **`ping`:** Sends an echo request once a second and measures the time until the reply. Some servers are told not to answer, so silence does not prove that they are off.
 - **`tracert` (Windows), `traceroute` (Linux):** Lists the routers on the way. Try it with a site in India and one far away, and compare the times.
-- **Three stars `* * *`:** This router sent no note. If later lines appear, it still passes packets on.
+- **Three stars in the list:** This router sent no note. If later lines appear, it still passes packets on.
 - **Your browser:** “Connection refused” means that the server was reached, but the port is closed.
 :::
 
