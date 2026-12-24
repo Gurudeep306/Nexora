@@ -1029,7 +1029,8 @@
       "pitfalls": [
         "Confusing OSPF with BGP, which is the routing protocol that runs over TCP (port 179)."
       ],
-      "verification": "Known ports and protocol numbers: RIP UDP 520, OSPF IP protocol 89, BGP TCP 179."
+      "verification": "Known ports and protocol numbers: RIP UDP 520, OSPF IP protocol 89, BGP TCP 179.",
+      "shortcut": "III is false: OSPF sits directly on IP. B and D are out. A and C differ only in II, and RIP does use UDP, port 520. Answer C.\n\n- **Works when:** you know one carrier for sure and the options split on it.\n- **Fails when:** BGP is asked. It does run over TCP."
     },
     "cse-2017-2-cs-10": {
       "approach": "Use the derivative condition to get R and the integral condition to get S.",

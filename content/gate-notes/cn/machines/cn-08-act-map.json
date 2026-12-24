@@ -1,0 +1,12 @@
+{
+ "kind": "network",
+ "view": "routing/map",
+ "title": "Draw the map",
+ "hint": "A tick: this router has the packet of that one.",
+ "wide": true,
+ "data": {
+  "world": true,
+  "ask": "Can every router see the whole map?",
+  "can": "You can now say what link state sends, and to whom."
+ }
+}

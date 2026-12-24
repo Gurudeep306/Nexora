@@ -4563,7 +4563,8 @@
       "pitfalls": [
         "Thinking LS has a central route server — it is fully distributed; each node computes its own tree."
       ],
-      "verification": "S2 and S3 are clearly false, which rules out A, B and C regardless of S4."
+      "verification": "S2 and S3 are clearly false, which rules out A, B and C regardless of S4.",
+      "shortcut": "S2 is false: every router runs Dijkstra itself. S2 stands in A, B and C. Answer D, without looking at the rest.\n\n- **Works when:** one false statement stands in all options but one.\n- **Fails when:** an option holds the true statements only in part, or several options may be right. Then judge all four."
     },
     "it-2008-it-68": {
       "approach": "Recall which TCP/UDP mechanisms address the receiver (flow control) versus the network (congestion control).",

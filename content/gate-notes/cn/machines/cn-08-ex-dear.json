@@ -1,0 +1,22 @@
+{
+ "kind": "network",
+ "view": "routing/loss",
+ "title": "A dear link in the loop",
+ "data": {
+  "nets": [
+   {
+    "name": "Line",
+    "lines": [
+     "A B 4",
+     "B C 1"
+    ]
+   }
+  ],
+  "to": "C",
+  "lost": [
+   "B",
+   "C"
+  ],
+  "rule": "none"
+ }
+}

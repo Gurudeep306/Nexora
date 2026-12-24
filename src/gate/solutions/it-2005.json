@@ -1684,7 +1684,8 @@
           "reason": "TCP congestion control (slow start, AIMD) is unrelated."
         }
       ],
-      "verification": "Standard textbook association (Tanenbaum, Kurose)."
+      "verification": "Standard textbook association (Tanenbaum, Kurose).",
+      "shortcut": "Counting needs hearsay: a number built on a neighbour's number, which was built on yours. Only distance vector works like that. Link state routers work from the links themselves.\n\n- **Works when:** the options name whole families of routing.\n- **Fails when:** BGP is an option. It listens to neighbours too, but each route carries its whole path, so a router sees itself in it."
     },
     "it-2005-cs-30": {
       "approach": "Both GET and POST can carry form fields to the server; the question explicitly removes security from consideration, so neither method is ruled out.",
@@ -6003,7 +6004,8 @@
           }
         ],
         "caption": "Router graph (unit costs)"
-      }
+      },
+      "shortcut": "All links cost 1, so a cost is a number of links. Count on the picture. A to D is 2 by B, not 3. C to F is 2 by E, not 3. D to A is 2, not 3. Only the table of B has no such slip: C.\n\n- **Works when:** every link has the same cost.\n- **Fails when:** costs differ. In R1–R3–R2 with $3+2$ against a direct 6, more links are cheaper."
     },
     "it-2005-cs-85-2": {
       "approach": "When A fails, B and C still hear stale routes to A from each other and from D, E, F, so distance-vector suffers count-to-infinity: costs grow by about 1 per update interval and never reach ∞ in 100 intervals.",
@@ -6160,7 +6162,8 @@
           ]
         ],
         "reveal": 0
-      }
+      },
+      "shortcut": "With unit links and the destination gone, each round writes 1 + the smallest number among the neighbours. The smallest old cost is 1, so after $k$ rounds F says $k+1$. After 100 rounds: 101, finite.\n\n- **Works when:** no value stands for infinity, as here, where none is named.\n- **Fails when:** 16 means infinite, as in RIP. Then F says $\\infty$ long before round 100."
     }
   }
 }

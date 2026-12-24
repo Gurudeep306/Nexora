@@ -1846,7 +1846,8 @@
           "reason": "OSPF is not distance vector (\"Shortest Path First\" = Dijkstra on link states)."
         }
       ],
-      "verification": "Standard textbook classification (Kurose–Ross, Forouzan)."
+      "verification": "Standard textbook classification (Kurose–Ross, Forouzan).",
+      "shortcut": "“Shortest path first” needs a map, so OSPF is link state. RIP counts hops from its neighbours' word: distance vector. Answer A.\n\n- **Works when:** the choice is between RIP and OSPF.\n- **Fails when:** BGP is asked. It is neither: it passes on whole paths."
     },
     "cse-2014-2-cs-24": {
       "approach": "Recall the server-side socket sequence `socket → bind → listen → accept`. `listen()` marks the socket as passive (ready to accept connections).",

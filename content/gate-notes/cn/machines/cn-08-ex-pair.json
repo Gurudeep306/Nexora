@@ -1,0 +1,19 @@
+{
+ "kind": "network",
+ "view": "routing/idle",
+ "title": "All pairs, not one pair",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "S A 1",
+     "A T 1",
+     "S B 1",
+     "B T 2",
+     "A B 5"
+    ]
+   }
+  ]
+ }
+}

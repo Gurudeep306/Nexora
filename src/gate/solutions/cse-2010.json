@@ -4621,7 +4621,8 @@
             "w": 4
           }
         ]
-      }
+      },
+      "shortcut": "Test each link against its own two ends. R1–R2 costs 6, around by R3 it is $3+2=5$: never used. R4–R6 costs 8, around by R5 it is $1+4=5$: never used. Every other link beats its way around. Answer 2.\n\n- **Works when:** data may flow between any two routers and no cost is negative.\n- **Fails when:** only the traffic of some routers counts. From R1 to R6 alone only 3 links are needed, so 5 of the 8 would carry nothing."
     },
     "cse-2010-cs-55": {
       "approach": "Set R1–R2 and R4–R6 to 2 and repeat the bypass test: a link is unused iff a strictly shorter path joins its endpoints.",
@@ -4761,7 +4762,8 @@
             "w": 4
           }
         ]
-      }
+      },
+      "shortcut": "The two costs only fell, so a link can drop out now only if its cheaper way around runs through a changed link. Look at the loops with R1–R2 or R4–R6. In R4–R5–R6 the link R5–R6 costs 4, around it is $1+2=3$: out. The other links still win. Answer 1.\n\n- **Works when:** costs only fall, by however much.\n- **Fails when:** a cost rises. Then the raised link itself can drop out, and unused links can come back."
     }
   }
 }

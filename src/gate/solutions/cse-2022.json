@@ -3564,7 +3564,8 @@
       "pitfalls": [
         "Ignoring the race and answering 1 (always loops) or 0."
       ],
-      "verification": "Two independent senders with identical average rates: the first to send is each with probability 1/2."
+      "verification": "Two independent senders with identical average rates: the first to send is each with probability 1/2.",
+      "shortcut": "The loop appears exactly when P's old vector leaves before Q's news. Two senders with the same average rate: each is first with probability $1/2$. Answer 0.5.\n\n- **Works when:** both send at random times with equal rates.\n- **Fails when:** the rates differ. If P sends twice as often, it is first with probability $2/3$."
     },
     "cse-2022-cs-48": {
       "approach": "Edges go only from a larger to a smaller-or-equal vertex, so every tree edge points downward and cycles are impossible. A spanning tree rooted at 5 is fixed by choosing one parent (a larger vertex) for each of 1–4.",

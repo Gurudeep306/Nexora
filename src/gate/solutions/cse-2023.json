@@ -3484,7 +3484,7 @@
           "reason": "Correct statement (so not selected): OSPF supports a two-level hierarchy of areas around backbone area 0."
         }
       ],
-      "shortcut": "OSPF = link-state = Dijkstra = IGP with areas. RIP = distance vector = Bellman–Ford. BGP = inter-domain.",
+      "shortcut": "Read the name. **S**hortest **P**ath **F**irst is Dijkstra's algorithm: B is true, A is false. OSPF works inside one autonomous system: C is false. It has areas, so D is true. Incorrect: A and C.\n\n- **Works when:** the statements ask for method, area of use and structure.\n- **Fails when:** the carrier is asked. The name does not tell you that OSPF sits directly on IP.",
       "pitfalls": [
         "Answering with the CORRECT statements — the question asks for the INCORRECT ones.",
         "Thinking hierarchical routing belongs only to BGP; OSPF areas are the textbook example."

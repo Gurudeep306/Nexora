@@ -1,0 +1,16 @@
+{
+ "kind": "network",
+ "view": "routing/inside",
+ "title": "Open the message",
+ "hint": "Choose a protocol and open its message from outside.",
+ "data": {
+  "nets": [
+   {
+    "name": "One",
+    "lines": [
+     "A B"
+    ]
+   }
+  ]
+ }
+}
