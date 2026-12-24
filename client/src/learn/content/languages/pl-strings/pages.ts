@@ -28,6 +28,18 @@ const search: Page = {
         ['question', '“It isn’t there”', { any: '`-1`', c: '`NULL`', cpp: '`std::string::npos`', rust: '`None`' }],
       ],
     },
+    { t: 'viz', algo: 'pl-str-story-finger', caption: 'Then look for “dog”. When does the finger give up?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Where could the word begin?', 'At any letter. So I try them all, from the left.'],
+        ['What do I ask at each letter?', 'Does the whole word stand here? One letter that fits isn’t enough.'],
+        ['When may I stop early?', 'At the first place where it fits. I asked for the first one, and nothing before it did.'],
+        ['When must I give up?', 'When fewer letters are left than the word has. It can’t begin there any more.'],
+        ['What do I say if I found nothing?', 'Not 0: that would mean “at the very beginning”. It must be an answer that no place can have.'],
+        ['Do I have to write all that?', { any: 'No. Every language has it ready, under a name like **find** or **index of**. I only have to understand its answer.', c: 'No. C has it ready as **`strstr`**. I only have to understand its answer.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-find', caption: 'Then look for something that isn’t there.' },
     { t: 'syntax', id: 'search', title: 'Asking where, asking whether' },
     {
@@ -57,6 +69,30 @@ const search: Page = {
         answer: 1, miss: ['That is the c. “at” starts right after it.', '', 'Count from 0, not from 1.', 'That is the second “at”, in sat.'],
         why: 'Count from 0, and count the space: t 0, h 1, e 2, space 3, c 4, a 5.',
       },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Everything after the colon',
+          ask: 'A line says `Name: Asha`. At which place is the colon, and where does the name begin?',
+          work: ['N, a, m, e have the numbers 0 to 3. The colon is at 4.', 'After it comes a space, at 5.', 'The name begins at 6.'],
+          answer: 'The colon is at 4, the name begins two further: at 6.',
+        },
+        {
+          title: 'The second one',
+          ask: 'Where is the **second** “an” in “banana”?',
+          work: ['The first one is at 1.', 'Search again, but only from 2 on.', '“na” at 2 doesn’t fit. “an” at 3 does.'],
+          answer: 'At 3. Searching again from 1 would find the first one once more.',
+        },
+        {
+          title: 'It isn’t there',
+          ask: 'You look for “dog” in “cat”. What comes back?',
+          algo: 'pl-str-find',
+          input: { text: 'cat', pat: 'dog' },
+          answer: { any: '−1, the answer that can’t be a place.', c: '`NULL`: no place at all.', cpp: '`npos`, the answer that can’t be a place.', rust: '`None`: no place at all.' },
+        },
+      ],
     },
     {
       t: 'use',
@@ -195,6 +231,18 @@ const slice: Page = {
       but: 'Scissors destroy the sheet. Here the whole date is still there afterwards.',
       terms: [['Slice', 'A piece of a text or a list, from one position to another.']],
     },
+    { t: 'viz', algo: 'pl-str-story-date', caption: 'Then cut out the year, and then the day.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know about this text?', 'Its shape. Four digits, a dash, two digits, a dash, two digits. The month is always at the same place.'],
+        ['How do I describe a piece in the middle?', 'By its two edges. Everything between them is mine.'],
+        ['Where exactly is an edge?', 'Between two letters, not on one. So I name the letter that comes right after the cut.'],
+        ['Then what is the second number?', 'The first letter I **don’t** want: the dash at 7. That feels odd at first.'],
+        ['Is there something good about it?', 'Yes: 7 − 5 is the length. And the next piece can begin exactly where this one ended.'],
+        ['What is such a piece called?', { any: 'From a start up to an end, which is left out: a **slice**.', c: 'From a start up to an end, which is left out: a **slice**. In C, you copy it: from a start, so many letters.', cpp: 'From a start up to an end, which is left out: a **slice**. C++ asks for the start and the length: `substr`.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-slice', caption: 'Try 0 and 6. Then put the start after the end.' },
     { t: 'syntax', id: 'slice', title: 'From here to there' },
     {
@@ -231,6 +279,30 @@ const slice: Page = {
         { do: 'The year is the first four: from 0, stop before 4.', out: 'year 2026' },
         { do: 'Skip the dash at 4. The month is from 5, stop before 7.', out: 'month 12' },
         { do: 'Skip the dash at 7. The day is from 8 to the very end.', out: 'day 11' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A car’s number plate',
+          ask: 'In `TS09AB1234`, the first two letters are the state. Where do you cut for the state, and where for the last four digits?',
+          work: ['Ten characters, at 0 to 9.', 'The state: from 0, stop before 2.', 'The last four: 10 − 4 = 6, so from 6 to the end.'],
+          answer: '0 to 2 gives TS, and 6 to 10 gives 1234.',
+        },
+        {
+          title: 'Hiding a card number',
+          ask: 'Only the last four digits of `5500123498765432` may be shown. How do you build `****5432`?',
+          work: ['16 digits, so the last four begin at 16 − 4 = 12.', 'Cut from 12 to the end: 5432.', 'Put four stars in front.'],
+          answer: '`****` and the piece from 12 on.',
+        },
+        {
+          title: 'Two cuts at the same place',
+          ask: 'Start is 3 and end is 3. What do you get?',
+          algo: 'pl-str-slice',
+          input: { a: '3', b: '3' },
+          answer: 'An empty text: 3 − 3 is 0 letters. That isn’t an error.',
+        },
       ],
     },
     {
@@ -394,6 +466,18 @@ const split: Page = {
         ['Field', 'One value of a line. It can be empty.'],
       ],
     },
+    { t: 'viz', algo: 'pl-str-story-form', caption: 'Then leave the empty place out. What does the form say now?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I know where one value ends?', 'At the comma. That is its only job: it is not part of any value.'],
+        ['Can I use fixed places, as for a date?', 'No. Names are short or long, so the commas stand somewhere else in every line.'],
+        ['So what do I do at a comma?', 'I put away what I have collected, and begin a new piece.'],
+        ['And at the end of the line?', 'There is no comma, but a piece is waiting. It must be put away too. That is easy to forget.'],
+        ['What if two commas stand side by side?', 'Then the piece between them is empty. It still counts, because its place says what is missing.'],
+        ['What is all of this called?', { any: 'Cutting a text at every separator: **splitting**. The way back is **joining**.', c: 'Cutting a text at every separator: **splitting**. The way back is **joining**. In C, you write both as loops.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-split', caption: 'Two commas side by side: is there anything between them?' },
     { t: 'syntax', id: 'split', title: 'Apart and together' },
     {
@@ -423,6 +507,30 @@ const split: Page = {
         answer: 1, miss: ['The empty one counts too.', '', 'Three commas cut the text into four pieces, not five.'],
         why: 'Three commas, four fields. The third is empty, and Pune keeps its place as the fourth.',
       },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What time is it?',
+          ask: 'A clock says `14:05:30`. How many seconds after midnight is that?',
+          work: ['Split at the colons: 14, 05 and 30. They are still texts.', 'Turn each one into a number: 14, 5, 30.', '14 × 3600 + 5 × 60 + 30.'],
+          answer: '50,730 seconds.',
+        },
+        {
+          title: 'Where is that file?',
+          ask: 'A path is `home/asha/photos/cat.jpg`. What is the name of the file, and in which folder is it?',
+          work: ['Split at each `/`: home, asha, photos, cat.jpg.', 'The last piece is the file.', 'The one before it is the folder.'],
+          answer: 'cat.jpg, in photos.',
+        },
+        {
+          title: 'No separator at all',
+          ask: 'You split “Goa” at the commas. How many fields?',
+          algo: 'pl-str-split',
+          input: { s: 'Goa' },
+          answer: 'One: the whole text. No comma means nothing to cut.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -564,6 +672,19 @@ const build: Page = {
         ],
       }],
     },
+    { t: 'only', langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'], blocks: [{ t: 'viz', algo: 'pl-str-story-letter', caption: 'Look at “again”. How fast does it grow?' }] },
+    { t: 'only', langs: ['c'], blocks: [{ t: 'viz', algo: 'pl-str-story-road', caption: 'Look at “again”. How fast does it grow?' }] },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'One long text, out of many small pieces that come one after the other.'],
+        [{ any: 'What happens to the old text when I add a piece?', c: 'How does `strcat` know where to add?' }, { any: 'It can’t grow, because its place is full. So a new one is made, and everything old is copied into it.', c: 'It doesn’t. A text in C has no length written down, so it walks from the first letter to the `\\0`.' }],
+        ['Is that bad?', 'Once, no. But it happens for every piece, and the text gets longer each time: 1, 2, 3, 4 letters, and so on.'],
+        ['How much is that all together?', 'For 1000 letters, 0 + 1 + 2 + … + 999. That is almost half a million, for a text of 1000.'],
+        ['Which part of the work is useless?', { any: 'Copying what was right already. If there were room behind it, the new piece could simply go there.', c: 'Looking for the end. I was there a moment ago.' }],
+        ['So what do I use?', { any: 'Something with room to grow, just like a list: a **builder**.', python: 'Something with room to grow: a **list of pieces**. At the end, one `join` copies each letter once.', js: 'Something with room to grow: an **array of pieces**. At the end, one `join` copies each letter once.', cpp: 'Something with room to grow. In C++, `std::string` is that already, as long as I **add in place** with `+=`.', rust: 'Something with room to grow. In Rust, `String` is that already, as long as I **add in place** with `push_str`.', c: 'One variable that remembers the place: the **length so far**. Each piece is written there.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-build', caption: 'Look at the triangle. Those are the letters handled again.' },
     { t: 'syntax', id: 'build', title: 'Room to grow' },
     {
@@ -598,6 +719,30 @@ const build: Page = {
         answer: 2, miss: ['That counts only the new letters.', 'Each step copies up to 999 letters, not about 10.', '', 'That would be 1000 letters in every step. The early steps copy few.'],
         why: '0 + 1 + 2 + … + 999 is 499,500. Double the length, and it is four times as much.',
       },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A line of stars',
+          ask: 'A program draws a bar for 6 votes: `******`. What does it do in each pass?',
+          work: ['Before the loop: something empty that can grow.', 'Six passes, and each adds one star at the end.', 'After the loop, print the text once.'],
+          answer: 'One star is added. No old star is touched again.',
+        },
+        {
+          title: 'Leaving letters out',
+          ask: 'Take the vowels out of “banana”. What do you build, step by step?',
+          work: ['Texts are not cut in place. Build a new one beside it.', 'b: keep it. a: leave it out. n: keep it.', 'a: out. n: keep it. a: out.'],
+          answer: '“bnn”. Three pieces were added, six letters were looked at.',
+        },
+        {
+          title: 'A very short word',
+          ask: 'Build “hi” both ways. How much is saved?',
+          algo: 'pl-str-build',
+          input: { word: 'hi' },
+          answer: 'One letter. For short texts it doesn’t matter: write what is easiest to read.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -740,6 +885,18 @@ const parse: Page = {
         ['Parse', 'Read a text and make a value out of it, such as a number.'],
       ],
     },
+    { t: 'viz', algo: 'pl-str-story-price', caption: 'At every step, is the number right so far? Then try 1300.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What did the program really get?', 'Characters. The sign “7” is a drawing of a digit, not an amount.'],
+        ['What is the 4 in 407 worth?', 'Four hundred. But when I hear “four”, I can’t know that yet.'],
+        ['So how can I begin?', 'I take it as 4. If another digit comes, the 4 was worth ten times as much, so I multiply.'],
+        ['What is the step, then?', 'What I have, times ten, plus the new digit. The same for every digit, so it fits into a loop.'],
+        ['And if an x comes?', 'Then no amount is meant. Stop and say so. Making up a number would be worse than none.'],
+        ['Does this have a name?', { any: 'Reading a text and making a value out of it is called **parsing**. Your language has it ready, with a clear answer for “12x”.', c: 'Reading a text and making a value out of it is called **parsing**. `strtol` has it ready, and shows you where it stopped.', cpp: 'Reading a text and making a value out of it is called **parsing**. `std::stoi` has it ready, and can tell how much it used.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-parse', caption: 'Then type 12x.' },
     { t: 'syntax', id: 'parse', title: 'Clean, then turn into a number' },
     {
@@ -775,6 +932,30 @@ const parse: Page = {
         answer: 2, miss: ['The spaces at the ends come off first, so they never become dashes.', 'Small letters are one of the steps.', '', 'The space in the middle becomes a dash. It does not vanish.'],
         why: 'Trimming goes first, so only the space in the middle is left to become a dash.',
       },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How old in five years?',
+          ask: 'Someone types 19. The program should print 24, but it prints 195. What happened?',
+          work: ['What was typed is a text: “19”.', 'Text plus text puts them side by side: “19” and “5” make “195”.', 'Parse first: 19 as a number. Then 19 + 5.'],
+          answer: 'It joined two texts. As numbers, it is 24.',
+        },
+        {
+          title: 'A minus sign',
+          ask: 'How would you read “-42”, digit by digit?',
+          work: ['The first character is no digit. Remember “minus”, and go on.', '4, then 4 × 10 + 2 = 42.', 'At the end, turn it round: −42.'],
+          answer: '−42. The sign is allowed only at the front.',
+        },
+        {
+          title: 'Zeros in front',
+          ask: 'What number comes out of “007”?',
+          algo: 'pl-str-parse',
+          input: { s: '007' },
+          answer: '7. The zeros are lost, so never do this with a phone number.',
+        },
+      ],
     },
     {
       t: 'use',

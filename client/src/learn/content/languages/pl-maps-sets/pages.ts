@@ -33,6 +33,18 @@ const maps: Page = {
         ['Collision', 'Two keys with the same place. The map then compares them.'],
       ],
     },
+    { t: 'viz', algo: 'pl-map-story-office', caption: 'Then ask for bob. How do you know there is no letter?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know when I start looking?', 'A name. Not a number, so I can’t skip straight to a place as in a list.'],
+        ['What makes the search slow?', 'I compare with names that can’t be right. If I knew the place, one look would do.'],
+        ['Could the name itself tell me the place?', 'Yes, with a fixed rule, such as the first letter. The same rule when putting in and when looking.'],
+        ['And if two names lead to the same place?', 'Then both lie there, and I compare the few in that place. Everything else stays shut.'],
+        ['What makes a rule good?', 'It spreads the names evenly. With the first letter alone, a would be crowded and x empty. So real rules mix all the letters.'],
+        ['What do I call the whole thing?', { any: 'Names lead to values through such a rule: a **map**. The rule is its **hash**.', c: 'Names lead to values through such a rule: a **map**. The rule is its **hash**. C has none ready, so you search.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-put', caption: 'Two names have four letters. Watch them meet.' },
     { t: 'syntax', id: 'maps', title: 'A key and its value' },
     {
@@ -72,11 +84,34 @@ const maps: Page = {
       ],
     },
     {
+      t: 'tries',
+      items: [
+        {
+          title: 'The price at the till',
+          ask: 'Code 4011 is bananas for 40, code 4065 peppers for 90. A customer has 4065, 4011 and 4011. What is the bill?',
+          work: ['The code is the key, the price is the value.', '4065 leads to 90, 4011 to 40, and 4011 to 40 again.', '90 + 40 + 40.'],
+          answer: '170. A key can be looked up as often as you like.',
+        },
+        {
+          title: 'Turning it round',
+          ask: 'A map leads from country to capital. You need the country for Paris. What do you do?',
+          work: ['Paris is a value, and the map only leads from keys.', 'Once: walk through all the pairs, and compare the values.', 'Often: build a second map, from capital to country.'],
+          answer: 'A second map. It works because no two countries share a capital.',
+        },
+        {
+          title: 'The same key three times',
+          ask: 'You put something in for tom three times. How many keys are there?',
+          algo: 'pl-map-put',
+          input: { ws: 'tom tom tom' },
+          answer: 'One, with the last value.',
+        },
+      ],
+    },
+    {
       t: 'use',
       good: [
         ['Names of computers', 'The file `/etc/hosts` holds pairs: an address and the names that belong to it. You ask by name.'],
         ['Price lists', 'The code on the packet is the key, the price is the value.'],
-        ['Settings', '“language” leads to “English”, and “sound” to “off”.'],
       ],
       avoid: ['Your keys are 0, 1, 2 and so on. That is a list, and it is smaller and faster.', 'You need the pairs in order. The page “Keys in order” has the answer.'],
     },
@@ -89,7 +124,7 @@ const maps: Page = {
       ],
       points: [
         'A map holds pairs, and each key only once.',
-        { any: 'It goes straight to the place, however many pairs there are.', c: 'A hash map goes straight to the place. A row of pairs is searched, which is fine for a few.' },
+        { any: 'It goes straight to the place, however many pairs there are.', c: 'A hash map goes straight to the place. A row of pairs is searched.' },
         'Putting in an old key replaces its value.',
         'Always think of the key that isn’t there.',
       ],
@@ -180,6 +215,18 @@ const sets: Page = {
       ],
       terms: [['Set', 'A collection in which nothing is twice. It is a map with keys only.']],
     },
+    { t: 'viz', algo: 'pl-set-story-guests', caption: 'Then let everyone come from house 4.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have to decide for each number?', 'Is it new, or was it here before? If it is new, there is one house more.'],
+        ['How would I find out?', 'By looking back through all the earlier ones. That gets longer with every visitor.'],
+        ['What do I look for, really?', 'Not who came when, and not how often. Only whether this one was there at all.'],
+        ['Then what is enough to remember?', 'For each house, a yes or a no. One place for each, so that I go straight to it.'],
+        ['Where have I seen “go straight to it”?', { any: 'In the map: the key leads to its place. Here the key alone is enough, without any value.', c: 'In the array: the number leads to its place. Here a yes or a no is enough in each.' }],
+        ['What is it called?', 'Things that are each there once, and one quick question, “is it in there?”: a **set**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-set-add', caption: 'What happens to the second 3?' },
     { t: 'syntax', id: 'sets', title: 'Keys without values' },
     {
@@ -204,6 +251,30 @@ const sets: Page = {
       id: 'different',
       title: 'How many are different?',
       ask: { q: 'The numbers are 3, 1, 3, 2, 1. How many go into the set and stay?', options: ['5', '4', '3', '2'], answer: 2, miss: ['That counts every number, repeats too.', 'Two of the five are repeats, not one.', '', 'That is how many repeats there are.'], why: '1, 2 and 3. The second 3 and the second 1 change nothing.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What is still missing?',
+          ask: 'You need rice, milk, eggs. In your bag are milk and bread. What do you still have to buy?',
+          work: ['Put the bag into a set: milk, bread.', 'Rice: in there? No, so buy it. Milk: yes.', 'Eggs: no, so buy them.'],
+          answer: 'Rice and eggs. The bread doesn’t matter.',
+        },
+        {
+          title: 'Friends of both',
+          ask: 'You know asha, ravi, tom. Your brother knows tom, meena, asha. Whom do you both know?',
+          work: ['Put your friends into a set.', 'Go through your brother’s: tom is in it, meena is not, asha is.', 'Each question took one step.'],
+          answer: 'tom and asha.',
+        },
+        {
+          title: 'Always the same one',
+          ask: 'The numbers are 4, 4, 4. How large is the set?',
+          algo: 'pl-set-add',
+          input: { xs: '4, 4, 4' },
+          answer: '1. Adding what is there already changes nothing.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -298,6 +369,18 @@ const counting: Page = {
         ['plus', 'A sign you see for the first time', { any: 'start it at 0, then add 1', c: 'its counter is 0 already' }],
       ],
     },
+    { t: 'viz', algo: 'pl-map-story-signs', caption: 'The sheet begins empty. Then try a message of your own.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I count one single sign?', 'A variable that starts at 0, and one more each time it comes. I know that from loops.'],
+        ['And all the signs at once?', 'I need such a counter for every sign. But I don’t know yet which signs will come.'],
+        ['Could I walk through the message once for each sign?', 'Yes, but that is the same walk over and over again. One walk sees everything already.'],
+        ['Then what do I need at each sign?', 'The counter that belongs to exactly this sign, and at once. Something must lead from the sign to its counter.'],
+        ['What leads from a thing to its value?', { any: 'A map: the sign is the key, its counter is the value.', c: 'For letters, a position does: a is 0, b is 1. So an array of counters is enough.' }],
+        ['And the very first time?', { any: 'There is no counter yet, so I take 0 and add 1. This is a **counting map**, or a frequency table.', c: 'All counters start at 0, so nothing special happens. This is a **frequency table**.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-count', caption: 'Three a’s, but only one place for a.' },
     { t: 'syntax', id: 'count', title: 'One more, or the first one' },
     {
@@ -325,6 +408,30 @@ const counting: Page = {
       id: 'letters',
       title: 'Letters of a word',
       ask: { q: 'The word is mississippi. How often does s come?', options: ['2', '3', '4', '5'], answer: 2, miss: ['Two come in “miss”, but “issi” brings more.', 'There are two pairs of s.', '', 'Count again: mi-ss-i-ss-ippi.'], why: 'Two in “miss” and two in “issi”. The map counts 4 for s, 4 for i, 2 for p and 1 for m.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which size should the shop order?',
+          ask: 'Shoes sold today: 8, 7, 8, 9, 8, 7. Which size comes most often?',
+          work: ['8 is new: 1. 7 is new: 1. 8 again: 2.', '9 is new: 1. 8 again: 3. 7 again: 2.', 'Now look through the counts: 3, 2 and 1.'],
+          answer: 'Size 8, three times. The counts add up to 6, the number of shoes.',
+        },
+        {
+          title: 'The same letters?',
+          ask: 'Do “listen” and “silent” have the same letters? You may only count.',
+          work: ['Count listen: l, i, s, t, e, n, once each.', 'Walk through silent, and take one off each time.', 'Every counter ends at 0.'],
+          answer: 'Yes. If one count were not 0, it would be no.',
+        },
+        {
+          title: 'All different',
+          ask: 'Count the letters of “abc”. What do the counts look like?',
+          algo: 'pl-map-count',
+          input: { word: 'abc' },
+          answer: 'Three keys, and each has a 1. No letter comes most often.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -424,6 +531,18 @@ const orderedPage: Page = {
         ['number', 'The mark beside your name', { any: 'the **value**: look it up by the key', java: 'the **value** that comes with the key', cpp: 'the **value** that comes with the key', rust: 'the **value** that comes with the key', c: 'the **value** in the same pair' }],
       ],
     },
+    { t: 'viz', algo: 'pl-map-story-door', caption: 'Then type names in your own order. What comes out?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who needs the order here?', 'The people at the door. They look for a name, and in order they find it quickly.'],
+        ['Does the map help with that?', { any: 'No. It puts each key where the hash says, and that has nothing to do with a to z.', python: 'No. It keeps the order in which the names came, and that has nothing to do with a to z.', js: 'No. It keeps the order in which the names came, and that has nothing to do with a to z.', c: 'No. The pairs lie as they came, and that has nothing to do with a to z.' }],
+        ['What exactly must be in order?', 'Only the keys. Each value belongs to its key and simply comes along.'],
+        ['When does the order cost least?', 'Once, at the end, if I print it once. If I need it all the time, it is better never to lose it.'],
+        ['So what are my two ways?', 'Sort the keys when I need them. Or use a map that puts every new key into its right place.'],
+        ['Which one does my language offer?', { any: 'Go has no sorted map, so I collect the **keys and sort them**.', python: 'Python has no sorted map of its own, so I write `sorted(marks)`: the **sorted keys**.', js: 'JavaScript has no sorted map, so I take the **keys and sort them**.', c: 'C has neither, so I **sort the pairs** themselves with `qsort`.', java: 'Both. For an order that is always there, Java has the **sorted map** `TreeMap`.', cpp: 'Both. For an order that is always there, C++ has the **sorted map** `std::map`.', rust: 'Both. For an order that is always there, Rust has the **sorted map** `BTreeMap`.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-tree', caption: 'In at random, out in order. Now look at another language.' },
     { t: 'syntax', id: 'ordered', title: 'Out in order' },
     {
@@ -459,6 +578,30 @@ const orderedPage: Page = {
         { do: 'First comes asha, although ravi was put in first.', out: 'asha 5' },
         { do: 'Then meena. Her 1 is the smallest mark, but only the names count here.', out: 'meena 1' },
         { do: 'ravi is last.', out: 'ravi 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The next train',
+          ask: 'Trains leave at 9:10, 9:55, 8:30 and 10:20. It is 9:40. Which is the next one?',
+          work: ['The times are the keys. Sort them: 8:30, 9:10, 9:55, 10:20.', 'Go along to the first one that isn’t before 9:40.', '8:30 and 9:10 are gone.'],
+          answer: '9:55. In order, everything after it is later still, so you can stop.',
+        },
+        {
+          title: 'Ten before two?',
+          ask: 'The keys are the texts “2”, “10” and “1”. In which order are they sorted?',
+          work: ['Texts are compared letter by letter, like words.', '“1” comes before “10”, because it is shorter.', '“10” comes before “2”, because 1 comes before 2.'],
+          answer: '1, 10, 2. For 1, 2, 10 the keys must be numbers.',
+        },
+        {
+          title: 'Three letters',
+          ask: 'b, c and a go in. What is printed first?',
+          algo: 'pl-map-tree',
+          input: { ws: 'b c a' },
+          answer: 'a, although it came last.',
+        },
       ],
     },
     {
@@ -553,6 +696,18 @@ const keys: Page = {
         ['lock', 'A label that nobody changes', { any: 'a key **must not change** in the map', c: 'the numbers stay while you search' }],
       ],
     },
+    { t: 'viz', algo: 'pl-map-story-board', caption: 'One label fits two places. Which one fits only one?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should the key tell me?', 'Exactly one place on the board. Two different places must never have the same key.'],
+        ['Is the row alone enough?', 'No, each row has three places. The column alone isn’t enough either.'],
+        ['Can I make one number out of both?', 'Adding loses something: 0 + 1 and 1 + 0 are both 1. From the 1, nobody can get back to the place.'],
+        ['How do I notice that a key is bad?', 'I ask: can I tell from the key alone which thing was meant? If not, too little is in it.'],
+        ['So what is the smallest key that works?', 'The row and the column, side by side, in this order.'],
+        ['When are two such keys the same?', { any: 'When both parts are **equal**. That is what the map asks in the end, after the hash has found the place.', c: 'When both parts are **equal**. In C, I write that question myself.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-get', caption: 'Then look up john. He isn’t there.' },
     { t: 'syntax', id: 'keys', title: 'Two numbers, one key' },
     {
@@ -579,6 +734,30 @@ const keys: Page = {
       id: 'board',
       title: 'A board with few pieces',
       ask: { q: 'There is an X at row 0, column 1. The program asks for row 1, column 0. What does it say?', options: ['X', 'empty', 'an error'], answer: 1, miss: ['The X is at (0, 1). Row 1, column 0 is another place.', '', 'The program asks first whether the key is there.'], why: '(0, 1) and (1, 0) are two different keys. In a pair, the order counts.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two Ashas',
+          ask: 'A school keeps marks by first name. Two pupils are called Asha. What goes wrong, and what is a better key?',
+          work: ['The second Asha is put under the same key.', 'So the first one’s marks are replaced, without a word.', 'A key must belong to one pupil only.'],
+          answer: 'The roll number. Name and class together may still not be enough.',
+        },
+        {
+          title: 'A meeting room',
+          ask: 'Bookings are stored in a map. Room 2 at 10 o’clock and room 2 at 11 are different. What is the key?',
+          work: ['The room alone: the second booking replaces the first.', 'The hour alone: two rooms could not be used at once.', 'Both together tell any two bookings apart.'],
+          answer: 'The pair (room, hour). On another day, the date belongs in it too.',
+        },
+        {
+          title: 'Only one key in the map',
+          ask: 'The map holds only tom, and you look up tom. How many keys are compared?',
+          algo: 'pl-map-get',
+          input: { ws: 'tom', q: 'tom' },
+          answer: 'One. The hash finds the place, and “equal” still makes sure.',
+        },
+      ],
     },
     {
       t: 'use',

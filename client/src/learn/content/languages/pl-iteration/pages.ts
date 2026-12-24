@@ -25,6 +25,18 @@ const protocol: Page = {
       but: 'People leave the waiting room. The items stay in the list: only the place moves on.',
       terms: [['Iterator', { any: 'A thing that remembers where you are, and hands out the next item.', c: 'A thing that remembers where you are. In C, a pointer does this.' }]],
     },
+    { t: 'viz', algo: 'pl-it-story-doctor', caption: 'Count the calls. Then try an empty waiting room.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the doctor need to know?', 'Only who is next. Not how many there are, and not where they sit.'],
+        ['What can the answer be?', 'Somebody, or nobody. Every “next, please” ends in one of these two.'],
+        ['Why isn’t one question enough at the start?', 'Because the room may be empty. So the first call is already a real question.'],
+        ['Who remembers how far we are?', 'Something must. If I count positions myself, I need a collection that has positions. A set or a file has none.'],
+        ['Could the collection help me?', { any: 'Yes: it can give me a small helper that stands at one place, hands out the item there and moves on.', c: 'In C, a pointer does this job: it stands at one item, and one step takes it to the next.' }],
+        ['What is this helper called?', { any: 'An **iterator**. And a `for` loop over a list is nothing else than asking it until it says “nothing left”.', c: 'In other languages, an **iterator**. In C, it is a pointer, and an `end` that says when to stop.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-next', caption: 'Three items. Count the questions.' },
     { t: 'syntax', id: 'next', title: 'The loop, by hand' },
     {
@@ -54,6 +66,30 @@ const protocol: Page = {
         { do: 'Third question: 30.', now: { asked: '3' }, out: '30' },
         { do: 'Fourth question: nothing is left. The loop ends without printing an item.', now: { asked: '4' } },
         { do: 'One question more than there are items. Only the last one could tell that it was over.', out: 'asked 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A pack of cards',
+          ask: 'You turn over cards until the pack is empty. There are 52. How often do you reach for the pack?',
+          work: ['52 times you get a card.', 'After the last one, you don’t know yet that it was the last.', 'You reach once more, and nothing is there.'],
+          answer: '53 times: one more than there are cards.',
+        },
+        {
+          title: 'Two at a time',
+          ask: 'The items are a, 1, b, 2: always a name and its number. How do you read them with one iterator?',
+          work: ['In each pass, ask twice: once for the name, once for the number.', 'First pass: a and 1. Second pass: b and 2.', 'The fifth question says that nothing is left.'],
+          answer: 'Two questions in each pass, on purpose. This works because the items come in pairs.',
+        },
+        {
+          title: 'One item',
+          ask: 'The list is just 7. How many questions?',
+          algo: 'pl-it-next',
+          input: { xs: '7' },
+          answer: 'Two: one that brings the 7, and one that says it is over.',
+        },
       ],
     },
     {
@@ -148,6 +184,18 @@ const combine: Page = {
         ['Stable sort', 'Equal ones stay in the order they had before.'],
       ],
     },
+    { t: 'viz', algo: 'pl-it-story-staple', caption: 'What does it say about ravi now? Then staple first.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I know which mark belongs to ravi?', 'It stands at the same place on the other sheet. Only the place ties them together.'],
+        ['What does sorting do to places?', 'It changes them. So sorting one sheet cuts every tie.'],
+        ['Could I sort both sheets?', 'Each one by itself, yes: but the names from a to z, and the marks by size. They still don’t fit together.'],
+        ['What has to be true before I move anything?', 'Name and mark must be one thing, so that nobody can move one without the other.'],
+        ['And where do 1, 2 and 3 come from?', 'From the places after the sorting. The first place is 0, so I add 1.'],
+        ['What are these two moves called?', { any: 'Tying two lists together item by item is **zipping**. Going through with the place beside each item is **enumerating**.', python: 'Tying two lists together item by item is **zipping**: `zip`. Going through with the place beside each item is `enumerate`.', rust: 'Tying two lists together item by item is **zipping**: `zip`. Going through with the place beside each item is `enumerate`.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-zip', caption: 'Three names, four marks. What happens to the 60?' },
     { t: 'syntax', id: 'pairs', title: 'The position, and the partner' },
     {
@@ -177,6 +225,30 @@ const combine: Page = {
         { do: 'The first pair is at position 0. For people, that is place 1.', out: '1. asha 91' },
         { do: 'Position 1 is place 2.', out: '2. meena 85' },
         { do: 'Position 2 is place 3.', out: '3. ravi 78' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What did the meter use?',
+          ask: 'A meter showed 100, 130 and 180 at the end of three months. How much was used in between?',
+          work: ['Pair each reading with the next: (100, 130) and (130, 180).', 'Take the difference in each pair.', '30 and 50.'],
+          answer: '30 and 50. Three readings make two pairs.',
+        },
+        {
+          title: 'Two with the same mark',
+          ask: 'tom has 5, ann 9, bob 5, in this order. Sort by mark, best first. Who comes second?',
+          work: ['ann is first with 9.', 'tom and bob both have 5. The mark doesn’t decide.', 'A **stable** sort leaves them as they were: tom before bob.'],
+          answer: 'tom. An unstable sort might put bob there.',
+        },
+        {
+          title: 'One mark is missing',
+          ask: 'Two names, but only one mark. How many pairs are there?',
+          algo: 'pl-it-zip',
+          input: { a: 'asha ravi', b: '91' },
+          answer: 'One. ravi is left out, and no error tells you.',
+        },
       ],
     },
     {
@@ -260,6 +332,18 @@ const comprehensions: Page = {
         ['Reduce', 'Makes one value from many, such as a sum.'],
       ],
     },
+    { t: 'viz', algo: 'pl-it-story-sale', caption: 'Who does what? Then try prices that are all below 100.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do with one price?', 'I look whether it takes part, I work out the new price, and I add it up. Three different things.'],
+        ['Which of them can say “no”?', 'Only the first. It leaves a price out, but it never changes one.'],
+        ['Which of them changes something?', 'Only the second. It makes one new price from each old one, and never leaves one out.'],
+        ['And the third?', 'It sees all the new prices, and keeps just one number.'],
+        ['Does the order matter?', 'Yes. With 10 taken off first, 105 would be 95 and fall out of the sale. The question was about the old price.'],
+        ['What are the three called?', 'Letting through is **filter**, changing each one is **map**, bringing them all together is **reduce**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-ride', caption: 'Follow the 4. Then follow the 5.' },
     { t: 'syntax', id: 'chain', title: 'Three stations in a line' },
     {
@@ -289,6 +373,30 @@ const comprehensions: Page = {
         { do: 'Map: 3 × 3.', out: '9' },
         { do: 'Map: 5 × 5.', out: '25' },
         { do: 'Reduce: 0 + 1 + 9 + 25.', out: 'total 35' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Letters for the badge',
+          ask: 'The names are asha, om and ravi. You want the first letters of the names with more than 2 letters. Which station does what?',
+          work: ['Filter: more than 2 letters. om falls out.', 'Map: take the first letter. a and r.', 'Reduce: put them side by side.'],
+          answer: '“ar”. Reduce isn’t only for sums.',
+        },
+        {
+          title: 'How many passed?',
+          ask: 'The marks are 55, 28, 71, 40. How many are 40 or more, and what is their average?',
+          work: ['Filter: 55, 71 and 40 stay.', 'Reduce to how many: 3. Reduce to a sum: 166.', '166 divided by 3.'],
+          answer: '3 passed, with an average of about 55.3. There is no map in it.',
+        },
+        {
+          title: 'Nothing comes through',
+          ask: 'The numbers are 2 and 4, and only odd ones may pass. What is the total?',
+          algo: 'pl-it-ride',
+          input: { xs: '2 4' },
+          answer: '0: the start of the sum. So an empty list is no special case.',
+        },
       ],
     },
     {
@@ -387,6 +495,18 @@ const pipelines: Page = {
         ['Eager', 'Works everything out at once, wanted or not.'],
       ],
     },
+    { t: 'viz', algo: 'pl-it-story-mirror', caption: 'How far did you look? Then start above 250.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many numbers will I have to try?', 'I can’t know. If I knew, I would have the answer already.'],
+        ['Can I write all the candidates down first?', 'There is no end to them. And if I stop somewhere, the answer may come after that.'],
+        ['What do I need at one moment?', 'One number. I try it completely, before I even think of the next.'],
+        ['So who decides when it is over?', 'The one who wants the answer. The numbers themselves never end.'],
+        ['Is it the same work, only in another order?', 'No, it is less. What comes after the answer is never made and never tested.'],
+        ['What is this way of working called?', { any: 'Doing nothing until someone asks: **lazy**. Doing everything at once is **eager**.', c: 'Doing nothing until someone asks: **lazy**. In C, a loop with `break` works this way.', go: 'Doing nothing until someone asks: **lazy**. In Go, a loop with `break` works this way.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-lazy', caption: 'Now type eager and run it again. Compare the work.' },
     { t: 'syntax', id: 'lazy', title: 'An endless line' },
     {
@@ -411,6 +531,30 @@ const pipelines: Page = {
       id: 'first-over',
       title: 'The first odd square above 50',
       ask: { q: 'The numbers 1, 2, 3, … never end. How many of them does the program look at?', options: ['All of them: it never ends', '50', '9', '5'], answer: 2, miss: ['The source never ends, but the asking does.', '50 is the limit for the square, not a count.', '', '5 × 5 is 25, still below 50.'], why: '9 × 9 = 81 is the first odd square above 50. Nobody asks for the 10.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The first free table',
+          ask: 'Of 40 tables, you want a free one for six. Tables 1 to 4 don’t fit, table 5 does. How many do you see?',
+          work: ['Take table 1 completely: large enough? free?', 'It fails, so take the next one.', 'Table 5 passes both tests: sit down.'],
+          answer: '5, not 40. Checking all the sizes first would have been 40 looks already.',
+        },
+        {
+          title: 'The first three',
+          ask: 'From 1 on without end: keep what 4 divides, and take three. How many numbers are looked at?',
+          work: ['4 is the first, 8 the second, 12 the third.', 'After the third, nobody asks any more.', 'So the numbers 1 to 12 were looked at.'],
+          answer: '12, and the results are 4, 8 and 12.',
+        },
+        {
+          title: 'Nothing is found',
+          ask: 'Seven numbers, and you want the first odd square above 60. How many are looked at now?',
+          algo: 'pl-it-lazy',
+          input: { mode: 'lazy', limit: '60' },
+          answer: 'All seven, and there is no answer. With an endless source, a search like this would never stop.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -511,6 +655,18 @@ const generators: Page = {
       ],
       terms: [[{ any: 'State', python: 'Generator', js: 'Generator' }, { any: 'What a thing must remember between two questions.', python: 'What a function with `yield` gives you: it hands out one value per question.', js: 'What a function with `yield` gives you: it hands out one value per question.' }]],
     },
+    { t: 'viz', algo: 'pl-it-story-friend', caption: 'What happens between two nods? Then never nod at all.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Can I hand out the whole row at once?', 'No, it has no end. I can only ever give the next number.'],
+        ['What do I need for the next number?', 'The last two. All the earlier ones may be forgotten.'],
+        ['An ordinary function forgets its variables when it returns. Is that a problem?', 'Yes. At the next question it would begin again at 0 and 1.'],
+        ['So where can the two numbers live?', { any: 'Somewhere that outlasts the call, and that belongs to this one row only.', python: 'In the function itself, if it doesn’t end but only **pauses** after each number.', js: 'In the function itself, if it doesn’t end but only **pauses** after each number.', go: 'In the function itself, if it keeps running and calls the loop’s body for each number.' }],
+        ['Who says when it is over?', 'The one who asks. When no question comes, nothing is worked out.'],
+        ['What is such a thing called?', { any: 'Something that hands out one value per question and keeps its place: an **iterator you wrote yourself**. Other languages have **generators** for it.', python: 'A function that hands out a value with `yield` and waits there: a **generator**.', js: 'A function that hands out a value with `yield` and waits there: a **generator**.', go: 'A function that hands its values to `yield`, one by one: an **iterator function**. Other languages have **generators** for it.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-gen', caption: 'Each number is the sum of the two before. When is it worked out?' },
     { t: 'syntax', id: 'gen', title: 'One value at a time' },
     {
@@ -535,6 +691,30 @@ const generators: Page = {
       id: 'fib',
       title: 'A loop without an end',
       ask: { q: 'The sequence inside never ends. What does the program do?', options: ['It runs for ever', 'It takes what it needs and ends', 'It stops with an error'], answer: 1, miss: ['It would, if someone asked for ever. The program stops asking.', '', 'Stopping early is normal. Nothing has gone wrong.'], why: 'A value is worked out only when someone asks. After the last question, nothing runs any more.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Days of the week, for ever',
+          ask: 'Hand out Mon, Tue, … Sun, and then Mon again, without end. What must be remembered?',
+          work: ['One number: which day comes next, 0 to 6.', 'Hand out that day, then add 1.', 'At 7, go back to 0: the remainder of a division by 7.'],
+          answer: 'One number. The row is endless, what is remembered isn’t.',
+        },
+        {
+          title: 'Two at the counter',
+          ask: 'Two counters each hand out tickets 1, 2, 3. You take two on the left, one on the right. Which numbers are they?',
+          work: ['Left: 1, then 2.', 'Right has its own place, so it begins with 1.', 'What the left one did changes nothing there.'],
+          answer: '1, 2 and 1. Each start makes a row of its own.',
+        },
+        {
+          title: 'Asked only once',
+          ask: 'You take one single number. How many are worked out?',
+          algo: 'pl-it-gen',
+          input: { k: '1' },
+          answer: 'One, and it is 0. The rest of the endless row was never started.',
+        },
+      ],
     },
     {
       t: 'use',

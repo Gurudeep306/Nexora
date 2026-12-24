@@ -28,6 +28,18 @@ const cells: Page = {
         ['Column', 'A line from top to bottom.'],
       ],
     },
+    { t: 'viz', algo: 'pl-grid-story-wall', caption: 'Then try 2 times 5. What happens when you turn it round?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I say where the 6 stands?', '“Row of 3, and along to 2.” One number is not enough: every row has a second place.'],
+        ['Do both numbers do the same thing?', 'No. The first one picks a whole row. The second picks a place inside that row.'],
+        ['And what is a row, by itself?', 'Four values side by side. I know that already: it is a list.'],
+        ['So what is the whole table?', 'Three rows, one under the other. A list again, but each of its items is itself a list.'],
+        ['How do I visit every place once?', 'For each row, go through all its places. That is a loop in a loop.'],
+        ['What do I call it?', 'A list whose items are rows: a **grid**, or a two-dimensional array. I read it with two numbers, the row first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-grid-cell', caption: 'The row first, then the column.' },
     { t: 'syntax', id: 'cells', title: 'A row of rows' },
     {
@@ -64,6 +76,30 @@ const cells: Page = {
         { do: 'In row 1, everything is multiplied by 2.', now: { 'g[1]': '2 4 6 8' }, out: { any: '2 4 6 8', go: '[2 4 6 8]', rust: '[2, 4, 6, 8]' } },
         { do: 'In row 2, by 3.', now: { 'g[2]': '3 6 9 12' }, out: { any: '3 6 9 12', go: '[3 6 9 12]', rust: '[3, 6, 9, 12]' } },
         { do: 'First pick row 2: 3, 6, 9, 12. Then place 1 in it: the 6.', now: { 'g[2][1]': '6' }, out: 'g[2][1] is 6' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A seat in the cinema',
+          ask: 'You sit in the third row, fifth seat. Your friend sits right behind you. Which place is that, counted from 0?',
+          work: ['Third row, fifth seat: skip 2 rows and 4 seats, so row 2, seat 4.', 'Behind you is one row further. The seat number stays.', 'So row 3, seat 4.'],
+          answer: '`g[3][4]`. Down changes the first number, sideways the second.',
+        },
+        {
+          title: 'The four neighbours',
+          ask: 'You stand on row 1, column 2 of a board. Which are the places above, below, left and right?',
+          work: ['Above and below: the row changes by one. (0, 2) and (2, 2).', 'Left and right: the column changes by one. (1, 1) and (1, 3).', 'At the edge, one of them may not exist: check it first.'],
+          answer: '(0, 2), (2, 2), (1, 1) and (1, 3).',
+        },
+        {
+          title: 'The last corner',
+          ask: 'A grid has 3 rows of 4. Which two numbers lead to its very last item?',
+          algo: 'pl-grid-cell',
+          input: { r: '2', c: '3' },
+          answer: '2 and 3: each is one less than how many there are.',
+        },
       ],
     },
     {
@@ -169,6 +205,18 @@ const memory: Page = {
       ],
       terms: [['Width', 'How long one row is: the number of columns.']],
     },
+    { t: 'viz', algo: 'pl-grid-story-stamps', caption: 'Watch how many you skip. Then take the first stamp of row 1.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Memory has no rows. How do I put a table in it?', 'It is one long line of places. So the rows must go in one behind the other.'],
+        ['Is it still clear where a row begins?', 'Yes, if all the rows are equally long. After 4 places the second one begins, after 8 the third.'],
+        ['I want row 2, column 1. What lies before it?', 'Two whole rows, and one item of its own row.'],
+        ['Can I count that without walking?', 'Two rows of 4 are 8 places. One more makes 9. A multiplication and an addition, however large the table is.'],
+        ['And from 9 back to row and column?', 'How many full fours fit into 9? Two, and 1 is left over. So row 2, column 1.'],
+        ['What is this way of storing called?', 'Row after row in one line, found with row × width + column: **row-major order**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-grid-line', caption: 'Rows and columns are your idea. Memory only knows positions.' },
     { t: 'syntax', id: 'flat', title: 'One sum: row and column to position' },
     {
@@ -202,6 +250,30 @@ const memory: Page = {
         { do: 'Skip two rows of 4, which is 8 places. Then 1 more: 2 × 4 + 1.', now: { p: '9' } },
         { do: 'Print the position.', out: 'position 9' },
         { do: 'Read the list at 9. The first number is at 0, so this is the tenth.', out: 'item 10' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A calendar page',
+          ask: 'A page shows weeks of 7 days, counted from 0. Which place in the line is week 3, day 2?',
+          work: ['The width is 7.', 'Three full weeks come before it: 3 × 7 = 21.', 'Then 2 more: 23.'],
+          answer: '23.',
+        },
+        {
+          title: 'Back to the board',
+          ask: 'A chess program calls the squares 0 to 63, eight in a row. Where is square 27?',
+          work: ['27 divided by 8 is 3, because 3 × 8 = 24.', '3 is left over.', 'So row 3, column 3.'],
+          answer: 'Row 3, column 3, counted from 0.',
+        },
+        {
+          title: 'The first of a row',
+          ask: 'Two rows of three. Where is the first item of the second row?',
+          algo: 'pl-grid-line',
+          input: { r: '1', c: '0' },
+          answer: { any: 'At position 3: a whole row comes before it, and nothing of its own row.', python: 'In a line: position 3. Python’s list of rows works differently: first to the row, then to place 0 in it.', java: 'In a line: position 3. Java’s array of rows works differently: first to the row, then to place 0 in it.', js: 'In a line: position 3. JavaScript’s array of rows works differently: first to the row, then to place 0 in it.' },
+        },
       ],
     },
     {
@@ -294,6 +366,18 @@ const walks: Page = {
         ['Diagonal', 'The places from corner to corner, where row and column are equal.'],
       ],
     },
+    { t: 'viz', algo: 'pl-grid-story-shelves', caption: 'Count how often you run. Then finish a shelf first.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Does it matter in which order I count?', 'Not for the total. Every book is counted once, whichever way I go.'],
+        ['Then what is different?', 'The way between two books. The next one is right beside me, or it is on the other shelf.'],
+        ['What is “right beside” in memory?', 'The next item of the same row. The one below it is a whole row away.'],
+        ['Why does the computer care?', 'It fetches a whole piece of memory at a time. The neighbours are then already here, and the others must be fetched again.'],
+        ['So which loop goes outside?', 'The one that should change rarely. Rows outside: I change the row only when it is finished.'],
+        ['And if I need a total for each column?', 'Then the question decides. Going row by row is **row-major** walking, going down the columns is **column-major**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-grid-walk', caption: 'Watch “row changes” in the second walk.' },
     { t: 'syntax', id: 'walk', title: 'Two loops, one inside the other' },
     {
@@ -325,6 +409,29 @@ const walks: Page = {
       },
     },
     {
+      t: 'tries',
+      items: [
+        {
+          title: 'Rain',
+          ask: 'Rows are days, columns are towns: 1 2 3 and 4 5 6. How much rain fell in each town?',
+          work: ['One answer for each **town**, so the columns belong outside.', 'Column 0: 1 + 4 = 5.', 'Column 1: 2 + 5 = 7.', 'Column 2: 3 + 6 = 9.'],
+          answer: '5, 7 and 9. The total starts at 0 again for each town.',
+        },
+        {
+          title: 'The other diagonal',
+          ask: 'In a 3 by 3 board, one diagonal is (0,0), (1,1), (2,2). Which places are on the other one?',
+          work: ['It begins at the top right: row 0, column 2.', 'One row down, one column left: (1, 1), then (2, 0).', 'Row and column always add up to 2.'],
+          answer: '(0,2), (1,1), (2,0). The column is n − 1 − row.',
+        },
+        {
+          title: 'Only one row',
+          ask: 'A grid has 1 row and 5 columns. How often do the two walks change rows?',
+          work: ['Rows outside: one row, so never.', 'Columns outside: after each item the next column begins, but still in the same row.', 'There is no other row to go to.'],
+          answer: 'Never, both ways. The order only matters when there are several rows and columns.',
+        },
+      ],
+    },
+    {
       t: 'use',
       good: [
         ['Working on a picture', 'Every dot is visited. Go’s own example for pictures says to loop over the rows outside, for this very reason.'],
@@ -342,7 +449,7 @@ const walks: Page = {
       ],
       points: [
         'The inner loop finishes before the outer one takes a step.',
-        'Rows outside: neighbours in memory, and few row changes.',
+        'Rows outside: few row changes.',
         'One answer for each column: columns outside.',
         'The diagonal needs only one loop: `g[i][i]`.',
       ],
