@@ -1,6 +1,6 @@
 # Part 11: the Java track in the ten-step flow
 
-The owner's request of 2026-12-24: every topic starts from a real problem, says why the idea exists, builds it up, shows a
+**Written into all 61 pages on 2026-12-24.** The owner's request of 2026-12-24: every topic starts from a real problem, says why the idea exists, builds it up, shows a
 worked example, says where it is used and where not, and ends with the mistakes and a recap. Then come the questions.
 This page says what each of the 61 pages is missing and what goes in. The lesson format's new blocks are `start`,
 `recipe`, `worked`, `use` and `recap`; the text is written into them once they are in the launch branch.

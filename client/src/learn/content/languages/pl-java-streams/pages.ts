@@ -76,7 +76,7 @@ const collect: Page = {
       t: 'recap',
       mistakes: [
         ['You expect an empty group for a length nobody has.', 'The key is missing, and `get` gives null.', 'Ask with `getOrDefault`.'],
-        ['You add to the list from `toList()`.', 'An UnsupportedOperationException.', '`collect(Collectors.toCollection(ArrayList::new))`.'],
+        ['You add to the list from `toList()`.', 'An UnsupportedOperationException.', 'Copy it: `new ArrayList<>(xs)`.'],
       ],
       points: [
         'Label in, map out.',
