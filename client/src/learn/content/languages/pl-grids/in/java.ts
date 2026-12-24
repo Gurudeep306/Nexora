@@ -256,5 +256,8 @@ System.out.println(sum);              // @after
     reshape: { idiom: 'A `StringJoiner(" ")` collects a row and leaves no space at its end.', starter: main('        Scanner in = new Scanner(System.in);\n        int width = in.nextInt();\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here: xs.get(i) reads one number\n', 'java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner') },
     peak: { idiom: 'In a method of its own, hand both numbers back as a small `record`.', starter: main(`${read}\n        // your code here\n`, 'java.util.Scanner') },
   },
+  questions: {
+    'gr-mem-lies': { code: 'int[][] g = new int[2][3];', explain: '`new int[2][3]` makes g and two rows, three objects in all. g holds an arrow to each row.' },
+  },
 }
 export default pack

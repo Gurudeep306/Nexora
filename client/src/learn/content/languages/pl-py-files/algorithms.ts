@@ -15,11 +15,11 @@ export const parts: Algorithm = {
   title: 'A path is more than a text',
   blurb: 'A Path knows its parts: the folder, the name, the ending.',
   legend: { window: 'asked for', active: 'joined on' },
-  inputs: [{ name: 'p', label: 'Path', type: 'string', default: 'data/2026/marks.csv', hint: 'two or three parts' }],
-  random: () => ({ p: ['data/2026/marks.csv', 'photos/goa.jpg', 'src/shop/main.py'][rint(0, 2)] }),
+  inputs: [{ name: 'p', label: 'Path', type: 'string', default: 'data/2026/may.csv', hint: 'two or three parts' }],
+  random: () => ({ p: ['data/2026/may.csv', 'photos/goa.jpg', 'src/shop/main.py'][rint(0, 2)] }),
   code: {},
   run: (inp) => {
-    const p = typed(inp.p, /^([\w-]{1,12}\/){1,2}[\w-]{1,8}\.\w{1,4}$/, 'Type one or two folders and a file, like data/2026/marks.csv.').split('/')
+    const p = typed(inp.p, /^([\w-]{1,12}\/){1,2}[\w-]{1,8}\.\w{1,4}$/, 'Type one or two folders and a file, like data/2026/may.csv.').split('/')
     const file = p[p.length - 1]
     const dot = file.lastIndexOf('.')
     const n = p.length
@@ -98,7 +98,7 @@ export const json: Algorithm = {
   id: 'pl-py-fil-json',
   title: 'There and back again',
   blurb: 'JSON has fewer kinds of values than Python. Some come back changed.',
-  legend: { active: 'turned now', compare: 'came from here', found: 'came back changed' },
+  legend: { active: 'turned now', compare: 'came from here', pick: 'came back changed' },
   inputs: [
     { name: 'w', label: 'Name', type: 'string', default: 'Asha', hint: 'up to 6 letters' },
     { name: 'a', label: 'Marks out of 10', type: 'array', default: '8 9', maxLen: 2 },
@@ -125,7 +125,7 @@ export const json: Algorithm = {
       t.ask({ q: 'loads reads it back. What is marks now?', answer: 'A list', wrong: ['A tuple', 'A text'], why: 'The JSON says [ ], and nobody wrote down that it was a tuple once.' })
       G.clear()
       rows.forEach((r, i) => G.set(i, 2, r.back))
-      G.role(3, 2, 'found')
+      G.role(3, 2, 'pick')
       t.step('load', 'Three came back as they were. The tuple came back as a list.')
     })
   },

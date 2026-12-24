@@ -267,5 +267,8 @@ fmt.Println(sum)                  // @after
     reshape: { idiom: '`slices.Chunk(xs, width)` hands out the rows one by one.', starter: main('\tvar width int\n\tfmt.Scan(&width)\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n') },
     peak: { idiom: '`for r, row := range g` gives the number and the row together.', starter: main(`${read}\n\t// your code here\n`) },
   },
+  questions: {
+    'gr-mem-lies': { code: 'var g [2][3]int', answer: 0, miss: ['', 'The rows follow each other without a gap.', 'Row 0 comes first, then row 1. The columns are cut up.'], explain: 'Six numbers side by side, row after row. With `[][]int`, each row lies on its own.' },
+  },
 }
 export default pack

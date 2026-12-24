@@ -1466,7 +1466,7 @@ const filemap: Builder = (s, f, m, width) => {
   // A few parts beside a lesson's code (`dense`) stand closer than a whole project's files.
   const [pad, gapX, gapY, head, bandGap] = s.dense ? [6, 14, 20, 25, 16] : [12, 40, 30, 50, 30]
   // Wrapped as on a phone everywhere: a wide row would be scaled down beside the code, and its text with it.
-  const room = s.dense ? Math.min(width, 300) : width
+  const room = s.dense ? Math.min(width, 284) : width
   const out: Placed[] = []
   const trays: Tray[] = []
   const marks: Mark[] = []
@@ -1875,6 +1875,9 @@ const listing: Builder = (s, f, m) => {
 
 const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop, frames, flow, listing }
 
+/** The room a structure's name takes over it: a small picture with a long name must fit its row too. */
+const titleWidth = (s: Structure) => (s.title && !s.inline ? textWidth(s.title, 12, false, 600) : 0)
+
 /** Where each structure sits for a whole run (foresighted layout): its corner and the height of its row. */
 export type Slots = Map<string, { x: number; y: number; rowH: number }>
 
@@ -1887,6 +1890,7 @@ export type Slots = Map<string, { x: number; y: number; rowH: number }>
 export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
   const order: string[] = []
   const size = new Map<string, { w: number; h: number }>()
+  const name = new Map<string, number>()
   const present: Set<string>[] = []
   for (const f of frames) {
     let prev = -1
@@ -1897,6 +1901,7 @@ export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
       here.add(s.id)
       const head = headRoom(s, m)
       const had = size.get(s.id)
+      name.set(s.id, Math.max(name.get(s.id) ?? 0, titleWidth(s)))
       size.set(s.id, { w: Math.max(had?.w ?? 0, built.w), h: Math.max(had?.h ?? 0, built.h + head) })
       let at = order.indexOf(s.id)
       if (at < 0) {
@@ -1934,7 +1939,7 @@ export function planSlots(frames: Frame[], m: Metrics, width: number): Slots {
   for (const ids of groups) {
     const w = Math.max(...ids.map((id) => size.get(id)!.w))
     const h = Math.max(...ids.map((id) => size.get(id)!.h))
-    if (x > 0 && x + w > width) {
+    if (x > 0 && x + Math.max(w, ...ids.map((id) => name.get(id)!)) > width) {
       close()
       x = 0
       y += rowH + (m.snug ? SNUG_Y : GAP_Y)
@@ -2004,7 +2009,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
       x = slot.x
       y = slot.y
       rowH = slot.rowH
-    } else if (x > 0 && x + built.w > width) {
+    } else if (x > 0 && x + Math.max(built.w, titleWidth(s)) > width) {
       settle()
       x = 0
       y += rowH + gapY

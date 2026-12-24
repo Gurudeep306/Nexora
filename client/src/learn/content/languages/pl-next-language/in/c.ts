@@ -26,7 +26,10 @@ char *names[] =
 int stock[] = {3, 5};   // @start
 int at = find(names, 2, // @look
   "{=key}");            // @look
-printf("%d\n", at);     // @answer,group
+if (at < 2)             // @answer,group
+  printf("%d\n", stock[at]);
+else
+  printf("place %d\n", at);
 `,
   },
   syntax: {

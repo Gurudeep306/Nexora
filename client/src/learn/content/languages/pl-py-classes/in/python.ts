@@ -66,7 +66,7 @@ print(c._Card__pin)  # @still
       ['self', 'the new object; Python fills it in'],
       ', name):\n        ',
       ['self.name = name', 'keeps the name in this object'],
-      '\n\n    def bark(self):\n        print(self.name, "says woof")\n\na = ',
+      '\n\n    def bark(self):\n        print(self.name)\n\na = ',
       ['Dog("Moti")', 'makes an object; no word "new"'],
       '\n',
       ['a.bark()', 'the same as Dog.bark(a)'],
@@ -145,7 +145,8 @@ class Pizza:
     def price(size):
         return size * 3
 
-print(Pizza.kind(), Pizza.price(3))
+print(Pizza.kind(),
+      Pizza.price(3))
 `,
       out: 'Pizza 9\n',
     },
@@ -228,14 +229,15 @@ class Rect:
 
     def from_text(cls, text):
         w, h = text.split("x")
-        return cls(int(w), int(h))
+        return cls(int(w),
+                   int(h))
 
 r = Rect.from_text("3x4")
 print(r.area)
 `,
       line: 5,
       kind: 'compile',
-      shows: "Traceback (most recent call last):\n  File \"main.py\", line 9, in <module>\n    r = Rect.from_text(\"3x4\")\nTypeError: Rect.from_text() missing 1 required positional argument: 'text'",
+      shows: "Traceback (most recent call last):\n  File \"main.py\", line 10, in <module>\n    r = Rect.from_text(\"3x4\")\nTypeError: Rect.from_text() missing 1 required positional argument: 'text'",
       match: "missing 1 required positional argument: 'text'",
       why: '"3x4" went into cls, and text got nothing. Only with @classmethod above it does Python fill in the class.',
       fix: prog`
@@ -246,7 +248,8 @@ class Rect:
     @classmethod
     def from_text(cls, text):
         w, h = text.split("x")
-        return cls(int(w), int(h))
+        return cls(int(w),
+                   int(h))
 
 r = Rect.from_text("3x4")
 print(r.area)
@@ -288,7 +291,7 @@ print(asha.age)
     from: {
       before: 'class Price:\n    def __init__(self, amount):\n        self.amount = amount\n',
       lines: ['    @{{classmethod|staticmethod}}', '    def from_text(cls, text):', '        amount = int(text.split()[1])', '        return {{cls|self}}(amount)'],
-      after: '\nprint(Price.from_text("Rs 250").amount)',
+      after: '\np = Price.from_text("Rs 250")\nprint(p.amount)',
       out: '250\n',
     },
   },

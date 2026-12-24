@@ -350,5 +350,10 @@ public class Main {
     undo: { idiom: 'For a pure stack, Java programmers take an `ArrayDeque` with `push` and `pop`.', starter: 'import java.util.ArrayList;\nimport java.util.List;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        List<Integer> xs = new ArrayList<>();\n        while (in.hasNextInt()) xs.add(in.nextInt());\n\n        // your code here\n    }\n}\n' },
     room: { idiom: 'ArrayList grows by half, not by double. Never rely on the exact number.', starter: 'import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int n = new Scanner(System.in).nextInt();\n\n        // your code here\n    }\n}\n' },
   },
+  questions: {
+    'ar-fix-second': { code: 'int[] a = {3, 1, 4};\nint[] b = a;\nb[0] = 99;\nSystem.out.println(a[0]);', explain: '`b = a` made a second name, not a second row. For a copy, write `a.clone()`.' },
+    'ar-bnd-three': { explain: 'Java throws an ArrayIndexOutOfBoundsException. The positions are 0, 1 and 2.' },
+    'ar-lst-add': { options: ['xs.add(40)', 'xs.push(40)', 'xs.add(0, 40)'], answer: 0, miss: ['', 'An ArrayList has no push.', 'That puts it in front, and every other item moves.'], explain: '`add` with one value puts it at the end. With two, the first is the position.' },
+  },
 }
 export default pack

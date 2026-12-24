@@ -130,7 +130,8 @@ class Person:
 
 class Teacher(Person):
     def greet(self):
-        return super().greet() + ", class!"
+        hi = super().greet()
+        return hi + ", class!"
 
 print(Teacher().greet())
 `,
@@ -155,7 +156,8 @@ print(Duck().sound())
     },
     'bool-int': {
       code: prog`
-print(isinstance(True, int), True + 1)
+print(isinstance(True, int),
+      True + 1)
 `,
       out: 'True 2\n',
     },
@@ -196,15 +198,16 @@ class Person:
         self.name = name
 
 class Student(Person):
-    def __init__(self, name, grade):
+    def __init__(
+            self, name, grade):
         self.grade = grade
 
 s = Student("Om", 9)
 print(s.name, s.grade)
 `,
-      line: [7, 6],
+      line: [8, 6],
       kind: 'compile',
-      shows: "Traceback (most recent call last):\n  File \"main.py\", line 10, in <module>\n    print(s.name, s.grade)\n          ^^^^^^\nAttributeError: 'Student' object has no attribute 'name'",
+      shows: "Traceback (most recent call last):\n  File \"main.py\", line 11, in <module>\n    print(s.name, s.grade)\n          ^^^^^^\nAttributeError: 'Student' object has no attribute 'name'",
       match: "AttributeError: 'Student' object has no attribute 'name'",
       why: 'The __init__ of Student replaces the one of Person, which never runs. Call it with super().',
       fix: prog`
@@ -213,7 +216,8 @@ class Person:
         self.name = name
 
 class Student(Person):
-    def __init__(self, name, grade):
+    def __init__(
+            self, name, grade):
         super().__init__(name)
         self.grade = grade
 
@@ -230,14 +234,15 @@ class Plain:
 
 class Loud:
     def text(self):
-        return super().text().upper()
+        t = super().text()
+        return t.upper()
 
 class Note(Plain, Loud):
     pass
 
 print(Note().text())
 `,
-      line: 9,
+      line: 10,
       kind: 'wrong',
       shows: 'a nice list\n',
       why: 'Plain stands first and answers at once. Loud never gets its turn. The part that changes something goes to the left.',
@@ -248,7 +253,8 @@ class Plain:
 
 class Loud:
     def text(self):
-        return super().text().upper()
+        t = super().text()
+        return t.upper()
 
 class Note(Loud, Plain):
     pass
@@ -264,9 +270,11 @@ class Puppy(Dog): pass
 class Cat: pass
 
 pets = [Dog(), Puppy(), Cat()]
-print(sum(type(p) is Dog for p in pets))
+dogs = [p for p in pets
+        if type(p) is Dog]
+print(len(dogs))
 `,
-      line: 6,
+      line: 7,
       kind: 'wrong',
       shows: '1\n',
       why: 'type(p) is Dog is true only for exactly Dog. isinstance counts the children, too.',
@@ -276,7 +284,9 @@ class Puppy(Dog): pass
 class Cat: pass
 
 pets = [Dog(), Puppy(), Cat()]
-print(sum(isinstance(p, Dog) for p in pets))
+dogs = [p for p in pets
+        if isinstance(p, Dog)]
+print(len(dogs))
 `,
       out: '2\n',
     },

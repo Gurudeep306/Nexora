@@ -59,7 +59,7 @@ export const hash: Algorithm = {
   id: 'pl-py-dun-hash',
   title: 'Two methods that belong together',
   blurb: 'A set uses __hash__ to choose the drawer, and __eq__ to compare inside it.',
-  legend: { window: 'the drawer', compare: 'compared', active: 'put in', found: 'found' },
+  legend: { window: 'the drawer', compare: 'compared', active: 'put in', pick: 'found' },
   inputs: [
     { name: 'a', label: 'In the set', type: 'array', default: '12 7 9', maxLen: 3 },
     { name: 'x', label: 'Looked for', type: 'number', default: '9', min: 0, max: 99 },
@@ -94,7 +94,7 @@ export const hash: Algorithm = {
       for (let c = 0; c < len[d] && !hit; c++) {
         const v = a.filter((y) => y % M === d)[c]
         hit = v === x
-        G.clear().role(d, c, hit ? 'found' : 'compare')
+        G.clear().role(d, c, hit ? 'pick' : 'compare')
         t.step('eq', `P(${v}) == P(${x})? __eq__ says ${hit ? 'True. Found.' : 'False.'}`)
       }
       t.print(hit ? 'True' : 'False')
