@@ -150,7 +150,7 @@ test('every transport figure tells its steps within the limits, and its rulers f
         assert.deepEqual(panels.map((p) => `${p.kind} ${p.id}`).filter((k) => !kinds.includes(k)).filter(() => panels.length < kinds.length), [], `${at}: a panel changes`);
         for (const p of panels) {
           assert.ok(!/undefined|NaN|Infinity/.test(JSON.stringify(p) + title + why), `${at}: ${p.id} shows a missing value`);
-          const parts = p.nodes ?? p.rows ?? p.sends ?? p.fields ?? p.cells ?? p.lines;
+          const parts = p.nodes ?? p.rows ?? p.sends ?? p.fields ?? p.cells ?? p.boxes ?? p.lines;
           assert.equal(new Set(parts.map((x) => x.id)).size, parts.length, `${at}: ${p.id} has an id twice`);
           if (p.kind === 'ruler') assert.deepEqual(R.rulerProblems(p), [], at);
           if (p.kind === 'time') assert.ok(p.now >= 0 && p.now <= p.span && p.sends.every((s) => s.at >= 0), `${at}: time`);
