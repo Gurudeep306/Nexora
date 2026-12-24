@@ -371,7 +371,7 @@ def check_layout(name, spec):
             texts = [(e, shrink(bbox(e), 0.5)) for e in vis if e["type"] == "text" and e["text"]]
             lines = [e for e in vis if e["type"] == "line"]
             gates = [(e, (e["x"] + 0.15 * e["w"], e["y"] + 1, e["x"] + e["w"] - 1, e["y"] + e["h"] - 1)) for e in vis if e["type"] == "gate"]
-            solids = [(e, bbox(e)) for e in vis if e["type"] in ("table", "grid", "circle")]
+            solids = [(e, bbox(e)) for e in vis if e["type"] in ("table", "grid", "circle", "icon")]
             boxes = [(e, bbox(e)) for e in vis if e["type"] == "box"]
             for k, (a, ra) in enumerate(texts):
                 for b, rb in texts[k + 1:]:

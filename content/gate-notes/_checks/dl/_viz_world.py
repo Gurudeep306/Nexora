@@ -14,7 +14,30 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from _viz_ch1_fp import VIZ_DIR, tidy  # noqa: E402
-from _viz_ch5 import S, check_layout, merge  # noqa: E402,F401
+import _viz_ch5 as base  # noqa: E402
+from _viz_ch5 import S as Drawing, check_layout, merge  # noqa: E402
+
+_bbox = base.bbox
+
+
+def bbox(e):
+    """The Chapter 5 layout check, taught the `icon` element (the tile and the name under it)."""
+    if e["type"] != "icon":
+        return _bbox(e)
+    tail = e.get("size", 13) * 1.5 if e.get("label") else 0
+    half = max(e["r"], len(e.get("label", "")) * e.get("size", 13) * 0.28)
+    return (e["cx"] - half, e["cy"] - e["r"], e["cx"] + half, e["cy"] + e["r"] + tail)
+
+
+base.bbox = bbox
+
+
+class S(Drawing):
+    def icon(self, id, cx, cy, r, icon, label=None, size=None, **kw):
+        if label is not None:
+            kw["label"] = label
+            kw["size"] = size or self.v(14, 13)
+        return self.add(id=id, type="icon", cx=cx, cy=cy, r=r, icon=icon, **kw)
 
 SPECS = {}
 
