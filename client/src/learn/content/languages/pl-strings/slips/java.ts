@@ -16,6 +16,8 @@ const slips: PackSlips = {
     'other-side': right['after-at'].replace('substring(at + 1)', 'substring(0, at)'),
     'whole-line': right['after-at'].replace('at == -1', 'false'),
     'at-zero': swap(right['after-at'], ['at == -1', 'at <= 0']),
+    'last-at': swap(right['after-at'], ['indexOf', 'lastIndexOf']),
+    between: swap(right['after-at'], ['s.substring(at + 1)', 's.split("@")[1]']),
   },
   'sum-fields': {
     'stops-at-gap': right['sum-fields'].replace('                total += Integer.parseInt(field);\n            }', '                total += Integer.parseInt(field);\n            } else {\n                break;\n            }'),
@@ -32,6 +34,7 @@ const slips: PackSlips = {
     'no-minus': right.double.replace('try {\n', 'try {\n            if (s.startsWith("-")) throw new NumberFormatException();\n'),
     'as-it-was': swap(right.double, ['Integer.parseInt(s) * 2', 'Integer.parseInt(s)']),
     'only-digits': swap(right.double, ['Integer.parseInt(s)', 'Integer.parseInt(s.replaceAll("[^0-9]", ""))']),
+    'drops-half': swap(right.double, ['Integer.parseInt(s)', '(int) Double.parseDouble(s)']),
   },
 }
 export default slips

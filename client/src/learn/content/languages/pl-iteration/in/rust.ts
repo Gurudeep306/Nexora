@@ -372,10 +372,10 @@ for x in fib.take(k) {
   questions: {
     'it-pro-used': { code: 'let xs = [1, 2, 3];\nlet mut it = xs.iter();\nlet a: i32 = it.by_ref().sum();\nlet b: i32 = it.sum();\nprintln!("{a} {b}");', explain: 'The first sum uses the iterator up. The second finds it at the end, and adds nothing.' },
     'it-pro-over': { options: ['next() gives None', 'next() panics', 'next() gives 0'], answer: 0, miss: ['', 'You may ask at the end. The answer is just “nothing”.', 'A 0 could be a real item of the list.'], explain: '`Some(x)` is an item, None is the end. The two can’t be mixed up.' },
-    'it-com-read': { code: 'for x in (0..5).filter(|x| x % 2 == 1).map(|x| x * 10) {\n    print!("{x} ");\n}', explain: '0..5 is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
-    'it-pip-first': { code: 'for x in [1, 2, 3, 4].iter().filter(|x| *x % 2 == 1).map(|x| x * x) {\n    println!("{x}");\n}', explain: 'An iterator is lazy: it takes one number all the way before it takes the next.' },
-    'it-pip-asks': { code: 'let _line = [1, 2, 3].iter().map(|x| {\n    println!("{x}");\n    x\n});', explain: 'An iterator runs only when someone asks for its values. A for loop over it would print 1, 2 and 3.' },
-    'it-gen-call': { code: 'let _x = std::iter::from_fn(|| {\n    println!("hi");\n    Some(1)\n});', explain: 'from_fn only gets it ready. The first `next()` would print hi.' },
+    'it-com-read': { code: 'let xs = (0..5)\n    .filter(|x| x % 2 == 1)\n    .map(|x| x * 10);\nfor x in xs {\n    print!("{x} ");\n}', explain: '0..5 is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
+    'it-pip-first': { code: 'let xs = (1..5)\n    .filter(|x| x % 2 == 1)\n    .map(|x| x * x);\nfor x in xs {\n    println!("{x}");\n}', explain: 'An iterator is lazy: it takes one number all the way before it takes the next.' },
+    'it-pip-asks': { code: 'let _line = (1..4).map(|x| {\n    println!("{x}");\n    x\n});', explain: 'An iterator runs only when someone asks for its values. A for loop over it would print 1, 2 and 3.' },
+    'it-gen-call': { code: 'use std::iter::from_fn;\n\nlet _x = from_fn(|| {\n    println!("hi");\n    Some(1)\n});', explain: 'from_fn only gets it ready. The first `next()` would print hi.' },
     'it-gen-take': { code: 'for x in (1..).take(3) {\n    print!("{x} ");\n}' },
   },
 }

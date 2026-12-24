@@ -31,6 +31,7 @@ const slips: PackSlips = {
     'counts-moves': right.walk.replace('seen.size', 'moves.length + 1'),
     'moves-only': swap(right.walk, ['seen.size', 'moves.length']),
     'sum-as-key': swap(right.walk, ['new Set(["0,0"])', 'new Set([0])'], ['seen.add(`${x},${y}`)', 'seen.add(x + y)']),
+    glued: swap(right.walk, ['"0,0"', '"00"'], ['`${x},${y}`', '`${x}${y}`']),
   },
 }
 export default slips
