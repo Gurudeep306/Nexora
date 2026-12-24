@@ -1,6 +1,6 @@
 /*
-  Rows of equal cells under each other: bits, frame numbers, slots. With `group`,
-  a row too long for the stage goes on in the next line, whole groups at a time,
+  Rows of equal cells under each other: bits, frame numbers, slots. With `group`
+  or `wrap`, a row too long for the stage goes on in the next line, whole groups at a time,
   and every row does so together, so what stood under each other still does.
 */
 import { textWidth } from '../../layout.ts'
@@ -24,7 +24,7 @@ export const layout: Layout<BitsPanel> = (steps, width) => {
       rows.set(r.id, m)
       cols = Math.max(cols, (r.shift ?? 0) + r.cells.length)
       for (const c of r.cells) chars = Math.max(chars, c.v.length)
-      names = Math.max(names, r.name ? small(r.name) + 12 : 0)
+      names = Math.max(names, r.name ? textWidth(r.name, 12, false) * 1.04 + 14 : 0)
     }
   }
   const group = steps.find((s) => s.group)?.group
@@ -34,8 +34,10 @@ export const layout: Layout<BitsPanel> = (steps, width) => {
   const span = (n: number, c: number) => n * c + (group ? Math.floor((n - 1) / group) * gapAfter : 0)
   const beside = names > 0 && span(cols, min + 4) + names <= width
   const room = width - (beside ? names : 0)
+  const wrap = steps.find((s) => s.wrap)?.wrap
   let per = cols
-  if (group && span(cols, min) > room) while (per > group && span(per, min) > room) per = Math.ceil(per / group) * group - group
+  if (wrap && cols > wrap && span(cols, min) > room && span(wrap, min) <= room) per = wrap
+  else if (group && span(cols, min) > room) while (per > group && span(per, min) > room) per = Math.ceil(per / group) * group - group
   const lines = Math.ceil(cols / per)
   const cell = Math.max(min, Math.min(32, (room - (span(per, 1) - per)) / per))
   const left = (beside ? names : 0) + Math.max(0, (room - span(per, cell)) / 2 - (beside ? names / 2 : 0))
