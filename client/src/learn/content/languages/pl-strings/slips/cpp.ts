@@ -16,6 +16,7 @@ const slips: PackSlips = {
     'other-side': right['after-at'].replace('substr(at + 1)', 'substr(0, at)'),
     'whole-line': right['after-at'].replace('at == std::string::npos', 'false'),
     'at-zero': swap(right['after-at'], ['at == std::string::npos', 'at == std::string::npos || at == 0']),
+    'last-at': swap(right['after-at'], ['s.find(', 's.rfind(']),
   },
   'sum-fields': {
     'stops-at-gap': right['sum-fields'].replace('            total += std::stoi(field);\n        }', '            total += std::stoi(field);\n        } else {\n            break;\n        }'),
@@ -33,6 +34,7 @@ const slips: PackSlips = {
     'no-minus': right.double.replace('used > 0', 'used > 0 && s[0] != \'-\''),
     'as-it-was': swap(right.double, ['n * 2', 'n']),
     'only-digits': swap(right.double, ['    std::size_t used = 0;\n', '    std::string digits;\n    for (char c : s) {\n        if (c >= \'0\' && c <= \'9\') digits += c;\n    }\n    std::size_t used = 0;\n'], ['std::stoi(s, &used)', 'std::stoi(digits, &used)'], ['used == s.size()', 'used == digits.size()']),
+    'drops-half': swap(right.double, ['std::stoi(s, &used)', 'static_cast<int>(std::stod(s, &used))']),
   },
 }
 export default slips

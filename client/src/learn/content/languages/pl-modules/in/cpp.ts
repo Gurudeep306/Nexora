@@ -34,7 +34,24 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.cpp                         @start
+// main.cpp, all in one file   @start
+int tax(int amount) {
+  return amount * 5 / 100;
+}
+int total(int price, int n) {
+  int amount = price * n;
+  return amount + tax(amount);
+}
+void show(int amount) {
+  std::cout << "to pay: "
+            << amount << "\n";
+}
+int main() {
+  int amount = total({=price}, 3);
+  show(amount);
+}
+@@ total
+// main.cpp
 #include "prices.hpp"            // @join
 #include "report.hpp"
 int main() {
@@ -64,7 +81,7 @@ void report::show(int amount) {  // @show
     'pl-mod-door': {
       code: prog`
 // prices.cpp                             @start
-static int tax(int amount) {           // @inner,free
+static int tax(int amount) {           // @inner
   return amount * 5 / 100;
 }
 int prices::total(int amount) {
@@ -75,6 +92,18 @@ int prices::total(int amount) {
 #include "prices.hpp"                  // @open
 int pay = prices::total({=price});  // @back
 int t = tax({=price});            // @closed
+@@ free
+// prices.cpp
+static int vat(int amount) {  // @free
+  return amount * 5 / 100;
+}
+int prices::total(int amount) {
+  return amount + vat(amount);
+}
+
+// main.cpp
+#include "prices.hpp"
+int pay = prices::total({=price});
 `,
       words: { main: 'main.cpp', prices: 'prices.cpp', start: 'main', tax: 'tax', newTax: 'vat' },
     },
@@ -94,25 +123,41 @@ g++ main.o prices.o -o shop  // @done
     'pl-mod-circle': {
       code: prog`
 // main.cpp
-#include "cart.hpp"          // @start
+#include "cart.hpp"    // @start
 
 // cart.cpp
-#include "offers.hpp"        // @there
+#include "offers.hpp"  // @there
+int price() { return 200; }
+int pay() {
+  return price() - offer();
+}
+@@ back
+// offers.cpp
+#include "cart.hpp"                // @back,stuck
+int offer() {
+  return price() / 10;
+}
+
+// cart.cpp
 int price() { return 200; }  // @look
+@@ move
+// prices.cpp
+int price() { return 200; }  // @move,done
+
+// cart.cpp
+#include "offers.hpp"
+#include "prices.hpp"
 int pay() {
   return price() - offer();
 }
 
 // offers.cpp
-#include "cart.hpp"          // @back,stuck
+#include "prices.hpp"
 int offer() {
   return price() / 10;
 }
-
-// prices.cpp
-int price() { return 200; }  // @move,done
 `,
-      words: { main: 'main.cpp', cart: 'cart.cpp', offers: 'offers.cpp', prices: 'prices.cpp', stuck: 'It builds, but neither file can be used or tested without the other.' },
+      words: { main: 'main.cpp', cart: 'cart.cpp', offers: 'offers.cpp', prices: 'prices.cpp', takes: 'includes', cartHead: 'cart.hpp', offersHead: 'offers.hpp', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {

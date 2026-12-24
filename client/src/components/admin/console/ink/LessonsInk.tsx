@@ -26,7 +26,9 @@ import type { Topic } from '@/learn/types'
 import type { LangPack } from '@/learn/content/languages/pack'
 import { PL_LANGS, plInfo, type PlLang } from '@/learn/content/languages/langs'
 import { findPlTopic, loadPack } from '@/learn/content/languages/registry'
-import { KIND_WORD, SORTS, pageKeyOf, percent, pickWords, placeOf, sortFrom, sorted, stoppedShare, titleOf, triesEach, wrongShare, type PageDetail, type PageHealth } from './lessons'
+import { hasPractice } from '@/learn/content/languages/practice/has'
+import { loadPractice } from '@/learn/content/languages/practice/load'
+import { KIND_WORD, SORTS, pageHref, pageKeyOf, percent, pickWords, placeOf, sortFrom, sorted, stoppedShare, titleOf, triesEach, withPractice, wrongShare, type PageDetail, type PageHealth } from './lessons'
 import './lessons-ink.css'
 
 const DAYS = [
@@ -46,6 +48,7 @@ function useTopics(ids: string[]): Record<string, Topic> {
     for (const id of new Set(wanted.split(' ').filter(Boolean)))
       findPlTopic(id)
         ?.load?.()
+        .then(async (t) => withPractice(t, hasPractice(id) ? await loadPractice(id) : null))
         .then((t) => live && setTopics((all) => (all[id] ? all : { ...all, [id]: t })))
         .catch(() => {}) // the id stands in for the title
     return () => {
@@ -196,7 +199,7 @@ function PageSheet({ p, topic, title, days, onClose }: { p: PageHealth | null; t
               </SheetDescription>
             </SheetHeader>
             <SheetBody className="lhi-sheet">
-              <Link className="lhi-go" to={`/learn/languages/${p.topic}/${p.page}`}>
+              <Link className="lhi-go" to={pageHref(topic, p)}>
                 Open the page <Icon icon={ArrowRight} size={16} />
               </Link>
               {error ? (

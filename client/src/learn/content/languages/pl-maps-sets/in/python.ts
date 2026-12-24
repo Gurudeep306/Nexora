@@ -32,7 +32,7 @@ for name in names:     # @after
 `,
     'pl-map-get': prog`
 # hash(key) → bucket    @start,hash
-# then == inside it     @equal
+# then == inside it     @equal,found
 if key in m:
     print("yes")
 else:

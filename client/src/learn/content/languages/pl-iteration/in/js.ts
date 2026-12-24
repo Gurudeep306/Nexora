@@ -361,9 +361,9 @@ console.log("done");
     'it-pro-over': { options: ['next() gives null', 'next() gives done: true', 'next() throws an error'], answer: 1, miss: ['next always gives a box with value and done.', '', 'You may go on asking. The answer stays the same.'], explain: 'The box says two things: the value, and whether it is over.' },
     'it-com-read': { code: 'const xs = [0, 1, 2, 3, 4]\n  .filter((x) => x % 2 === 1)\n  .map((x) => x * 10);\nconsole.log(xs.join(" "));' },
     'it-pip-first': { code: 'const line = [1, 2, 3, 4]\n  .filter((x) => x % 2 === 1)\n  .map((x) => x * x);\nconsole.log(line[0]);', answer: 1, miss: ['An array does not wait. filter goes over all of it first.', '', 'filter had to look at 2 and 4 too, to throw them out.'], explain: 'On an array, each station does the whole list first. On `[1, 2, 3, 4].values()` the same words are lazy.' },
-    'it-pip-asks': { code: 'const line = [1, 2, 3].map((x) => {\n  console.log(x);\n  return x;\n});', answer: 0, miss: ['', 'map on an array never stops half way.', 'That would be true of a lazy line. map on an array runs at once.'], explain: 'Array methods are eager. With `[1, 2, 3].values().map(…)` nothing would be printed.' },
+    'it-pip-asks': { code: 'const xs = [1, 2, 3];\nconst line = xs.map((x) => {\n  console.log(x);\n  return x;\n});', answer: 0, miss: ['', 'map on an array never stops half way.', 'That would be true of a lazy line. map on an array runs at once.'], explain: 'Array methods are eager. With `[1, 2, 3].values().map(…)` nothing would be printed.' },
     'it-gen-call': { code: 'function* g() {\n  console.log("hi");\n  yield 1;\n}\n\nconst x = g();', explain: 'Calling a generator function runs none of its body. `x.next()` would print hi.' },
-    'it-gen-take': { code: 'function* count() {\n  let n = 1;\n  while (true) yield n++;\n}\nconsole.log([...count().take(3)].join(" "));' },
+    'it-gen-take': { code: 'function* count() {\n  let n = 1;\n  while (true) yield n++;\n}\nconst xs = [...count().take(3)];\nconsole.log(xs.join(" "));' },
   },
 }
 export default pack
