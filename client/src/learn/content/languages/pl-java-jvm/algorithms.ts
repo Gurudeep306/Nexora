@@ -99,11 +99,11 @@ export const hot: Algorithm = {
 type Node = { id: string; label: string; x: number; y: number }
 const NODES: Node[] = [
   { id: 'v', label: 'main', x: 0, y: 0 },
-  { id: 'A', label: 'A', x: 26, y: 0 },
-  { id: 'B', label: 'B', x: 52, y: 0 },
-  { id: 'C', label: 'C', x: 52, y: 30 },
-  { id: 'D', label: 'D', x: 26, y: 37 },
-  { id: 'E', label: 'E', x: 0, y: 30 },
+  { id: 'A', label: 'A', x: 24.5, y: 0 },
+  { id: 'B', label: 'B', x: 49, y: 0 },
+  { id: 'C', label: 'C', x: 49, y: 28 },
+  { id: 'D', label: 'D', x: 24.5, y: 34 },
+  { id: 'E', label: 'E', x: 0, y: 28 },
 ]
 
 export const marks: Algorithm = {
