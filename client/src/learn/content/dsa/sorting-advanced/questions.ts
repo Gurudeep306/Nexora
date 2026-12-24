@@ -23,6 +23,13 @@ const TL = 'sorting-tool'
 const CT = 'chapter-test'
 
 export const questions: Question[] = [
+  /* ── Why faster sorts exist ── */
+  num('sa-q-split-32', 'why-faster-sorts', 'easy', 'Two piles of 32', 'Comparing all pairs of a pile of 32 costs 32 × 31 ÷ 2 = 496. What do **two** such piles cost together?', 992, '2 × 496 = 992. One pile of 64 costs 64 × 63 ÷ 2 = 2,016, so two half-size piles cost a little less than half as much together.'),
+  mcq('sa-q-split-quarter', 'why-faster-sorts', 'easy', 'Half the input', 'A sort takes n² steps. It needs 8 seconds for a list. How long does it need for **one half** of the list?', ['About 2 seconds', 'About 4 seconds', 'About 8 seconds', 'About 1 second'], 0, '(n/2)² = n²/4, so a quarter of the time: 2 seconds. "4 seconds" would be right if the work grew in step with n. Both halves together take 4 seconds, and that is the saving.'),
+  num('sa-q-split-levels', 'why-faster-sorts', 'easy', 'How many halvings?', 'How many times can you halve a pile of **1,024** sheets until each pile holds one sheet?', 10, '2¹⁰ = 1,024, so log₂ 1,024 = 10 halvings. That is why the logarithm appears in the cost of the fast sorts.'),
+  match('sa-q-split-where', 'why-faster-sorts', 'medium', 'Where is the work done?', 'Match each sort to the place where it does its work.', ['Merge sort', 'Quick sort', 'Counting sort'], ['While joining sorted pieces', 'While splitting into small and large', 'While counting values, without comparing'], 'Merge sort splits blindly and works on the way back. Quick sort arranges the values before it splits, so nothing has to be joined. Counting sort looks at the values themselves.'),
+  mcq('sa-q-split-small', 'why-faster-sorts', 'medium', 'Ten values', 'Why do fast library sorts still use insertion sort on pieces of about ten values?', ['On so few values n² is small, and the simple loop has no overhead', 'Because insertion sort is O(n log n) there', 'Because fast sorts give wrong results on short lists', 'To save memory only'], 0, 'For 10 values n²/4 is about 25 moves. Splitting, calling functions and copying to a buffer cost more than that. The square only hurts when n is large.'),
+
   /* ── Merge sort ── */
   num('sa-q-merge-next', MS, 'easy', 'The next value placed', 'L = 2 5 7 9 and R = 1 3 6 10 12. The merge has placed 1 2 3. Which value is placed next?', 5, 'The fronts are now L’s 5 and R’s 6. 5 ≤ 6, so 5 is the smallest value left and goes next.'),
   arr('sa-q-ms-right', MS, 'easy', 'The right half, sorted', 'Merge sort on 38 27 43 3 9 82 10 5 has just sorted the left half to 3 27 38 43. What will the right half a[4..7] be once it is sorted?', [5, 9, 10, 82], 'The right half holds 9 82 10 5. Sorted on its own, it is 5 9 10 82, ready for the final merge with 3 27 38 43.'),

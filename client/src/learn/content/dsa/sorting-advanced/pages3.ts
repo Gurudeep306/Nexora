@@ -1,16 +1,42 @@
 import type { Page } from '../../../types'
 
-/* Merge, quick and counting sort, lesson 9 (sorting as a tool), the cheatsheet and the chapter test. */
+/* Merge, quick and counting sort (sorting as a tool), the cheatsheet and the chapter test. */
 
 export const sortingTool: Page = {
   id: 'sorting-tool',
   title: 'Sorting as a tool',
   summary: 'Most interview problems use sorting as a first step: compress big values to ranks, pair values from both ends, sort by a custom key, or sort indices instead of values.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `In interviews you rarely write a sort; you **use** one. The skill is seeing that a problem becomes easy once its data is in order. This lesson collects the patterns that come up again and again.`,
+    },
+    {
+      t: 'why',
+      problem: 'Problems hardly ever say "sort this". They say: pair the students fairly, or find the closest two, or answer for values up to a billion.',
+      first: 'Try all combinations directly.',
+      hurts: 'That is n² or much worse. And the solution hides **which** pairs matter.',
+      idea: 'Ask what would become easy if the data were in order. Often only neighbours, or the two ends, matter then. One sort for n log n, and one simple walk.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Rank', md: 'The place of a value among all the different values, counted from 0.' },
+        { term: 'Coordinate compression', md: 'Replacing each value by its rank.' },
+        { term: 'Greedy', md: 'Taking the choice that looks best now and never going back. It needs a reason why that is safe.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Share four tasks between two people: 7 2 9 4',
+      items: [
+        { title: 'Goal', md: 'Each person gets two tasks, and the longer total should be as short as possible.' },
+        { title: 'Sort', md: '2 4 7 9.' },
+        { title: 'Give the longest the shortest partner', md: '9 + 2 = **11**.' },
+        { title: 'The other two', md: '7 + 4 = **11**. The longer total is 11.' },
+        { title: 'Another way?', md: 'If 9 went with 4, that person alone would have 13. Any other partner for 9 is worse.' },
+      ],
     },
     {
       t: 'md',
@@ -96,6 +122,14 @@ void compress(const long long *a, int n, int *r) {
       kind: 'interview',
       title: 'Exchange argument',
       md: 'To prove a sort-then-greedy answer, take any best answer that is not in sorted order and swap two items into order. Show the answer gets no worse. Repeating the swaps reaches the sorted answer, so it is also best.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Tournaments', md: 'Seeding pairs the strongest player with the weakest in the first round.' },
+        { place: 'Maps with huge coordinates', md: 'Only the order of the points matters, so ranks take the place of the numbers.' },
+        { place: 'Scheduling', md: 'Sort by finishing time, by deadline or by length, then decide in one walk.' },
+      ],
     },
     { t: 'check', ids: ['sa-q-tool-rank', 'sa-q-tool-indices', 'sa-q-tool-largest', 'sa-q-tool-pair', 'sa-q-tool-exchange'] },
   ],
