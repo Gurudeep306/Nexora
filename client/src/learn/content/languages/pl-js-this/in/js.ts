@@ -133,9 +133,11 @@ console.log(o.get());
     },
     borrow: {
       code: prog`
-const map = Array.prototype.map;
+const map =
+  Array.prototype.map;
 const twice = (c) => c + c;
-const r = map.call("ab", twice);
+const r =
+  map.call("ab", twice);
 console.log(r);
 `,
       out: "[ 'aa', 'bb' ]\n",

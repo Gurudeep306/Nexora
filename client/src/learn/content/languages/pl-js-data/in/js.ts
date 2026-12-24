@@ -105,7 +105,8 @@ for (const m of
     'in-a-list': {
       code: prog`
 const xs = [undefined, 1, NaN];
-const text = JSON.stringify(xs);
+const text =
+  JSON.stringify(xs);
 console.log(text);
 `,
       out: '[null,1,null]\n',

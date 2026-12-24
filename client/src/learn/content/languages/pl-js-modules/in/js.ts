@@ -124,7 +124,8 @@ console.log(n, count.n);
     },
     join: {
       code: prog`
-const path = require("node:path");
+const path =
+  require("node:path");
 const full = path.posix.join(
   "/shop/src",
   "../data/a.json",
