@@ -17,12 +17,61 @@ sources:
 updated: "2026-12-24"
 ---
 
-TCP and UDP bring bytes from one program to another. What these bytes **mean** is fixed by an application protocol. This lesson
-tells the protocols apart by their words, their ports and their memory.
+Your mail app and your browser both talk to a server through TCP. Give the mail server a request of the browser, and it answers with an error, although every byte arrived. Why?
 
-*Scope: GATE support.*
+*Scope: GATE support.* This lesson opens the chapter on the top layer, the one you see. First which protocols there are, then names, web pages, mail and files one by one.
+
+:::why{#why}
+- **The problem:** TCP and UDP bring bytes from one program to another. But bytes alone mean nothing. Is `2` a page number, a price or a mail?
+- **The obvious way:** Every programmer invents a format for the own program.
+- **Where it hurts:** Then a browser of one company could read only pages from servers of the same company. With 10 kinds of browsers and 10 kinds of servers, 100 pairs would have to be made to fit.
+- **The idea:** One public list of words for each job. Whoever keeps to it can talk to everybody else who does.
+:::
+
+:::terms{#terms}
+- **Application protocol:** The agreement which messages exist, in which order they come, and what each part means.
+- **Client and server:** The client begins and asks. The server waits and answers.
+- **Command:** The first word of a request, such as `GET`. It says what is wanted.
+- **Port:** The number of the door behind which the program waits. You know it from [Ports and UDP](lesson:ports-and-udp).
+- **State:** What a server remembers from one message to the next, such as “this person has logged in”.
+:::
+
+## Every counter has its own words
+
+At a railway station you change your language at every counter, without noticing it.
+
+:::machine{#fig-counters spec="cn-11-story-counters" depth="quick"}
+:::
+
+- Hearing every word and **understanding** it are two different things. TCP does the first.
+- A person can ask back. A program can only do what was written down before.
+
+## What a protocol has to settle
+
+Invent one for fetching a file, and watch what is missing each time.
+
+1. **“Send me the file.”** *Fails:* which one? So a request needs a **command and a name**.
+2. **The file comes.** *Fails:* what if there is none? So an answer begins with a **result**, such as 200 or 404.
+3. **Bytes arrive.** *Fails:* where do they end, and is it a picture or a text? So the answer carries **length and kind**.
+4. **Not everyone may have it.** So some protocols begin with a **login**, and the server must remember it.
+5. **Where is the server program?** So each protocol has a **known port**.
+
+Different jobs need different answers to these five points. That is why there is not one protocol but many.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+TCP is the telephone line, the application protocol is the language spoken on it. A perfect line does not help if one side speaks Tamil and the other one Danish.
+:::
+
+:::world{#world}
+- **Web pages:** HTTP, in the browser and in most phone apps too.
+- **Names:** DNS, before almost every connection. You never see it.
+- **Mail:** SMTP brings it to the server. IMAP or POP3 fetches it to your device.
+- **Try it:** The command `ssh` followed by a name opens a session on another computer. The word before `://` in the address bar names the protocol.
+:::
 
 ## Which protocol says this?
+
+**Picture it:** you look over someone's shoulder at one line of traffic: `RETR 2`. Nobody tells you which program it was. But the word itself betrays it, just as the word “platform” betrays a railway station.
 
 :::machine{#fig-words spec="cn-11-app-words" depth="quick"}
 :::
@@ -115,6 +164,8 @@ Not SMTP, not FTP.
 :::
 
 ## Transport, port, memory, connections
+
+**Picture it:** now you know the words. An exam question also asks what lies *under* a protocol. Think of the job each time: may a byte be missing? Must the server remember who you are?
 
 Four questions tell the protocols apart. Ask one of them at a time.
 
@@ -212,6 +263,8 @@ Zone transfers use TCP.
 
 ## One server, or peers?
 
+**Picture it:** a new version of a game has 10 GB, and 1,000 people want it tonight. One server must send all of it 1,000 times. But after an hour many of them already have some pieces. Could they help?
+
 In **client-server**, one side always waits and the other asks. In **peer-to-peer** (P2P) every machine does both: who has a piece passes it on.
 
 :::machine{#fig-share spec="cn-11-app-share" depth="quick"}
@@ -220,6 +273,8 @@ In **client-server**, one side always waits and the other asks. In **peer-to-pee
 **Rule:** a file of F bits for N receivers. The server sends at $u_s$, each receiver takes in d and sends u.
 
 $$T_{server} = \max\left(\frac{NF}{u_s}, \frac{F}{d}\right) \qquad T_{peers} = \max\left(\frac{F}{u_s}, \frac{F}{d}, \frac{NF}{u_s + Nu}\right)$$
+
+In words: the slowest step decides. One server must push out N copies alone. With peers each new receiver also brings its own u, so for many people the time grows only slowly.
 
 ::::example{#ex-share level="easy" title="Ten receivers" depth="quick"}
 F = 600 Mbit, $u_s$ = 30, u = 3, d = 60 Mbps, N = 10. Find both times.
@@ -300,6 +355,8 @@ F = 600 Mbit, $u_s$ = 100, u = 10, d = 12 Mbps, N = 20, with peers. Find the tim
 :::
 
 ## Login, counters and clocks
+
+**Picture it:** a router stands in a cupboard in another city. You want to change a setting, see how busy it is, and have the right time in its log. Nobody wants to travel for that.
 
 Three helpers of every network: **SSH** (TCP 22) works on a far machine, **SNMP** (UDP 161) reads the counters of routers, **NTP** (UDP 123)
 sets clocks. **Telnet** (TCP 23) is the old login without encryption.
