@@ -89,9 +89,9 @@ one more item doubles the number of bags       // @done`,
       const n = W.length
       const total = 2 ** n
       const g = t.grid('bags', Array.from({ length: total }, () => Array.from({ length: n + 2 }, () => '')), {
-        label: `every bag (it holds ${C} kg)`,
+        label: `every bag (it holds ${C} kg; the items are worth ${V.join(', ')})`,
         rowLabels: Array.from({ length: total }, (_, i) => `bag ${i + 1}`),
-        colLabels: [...W.map((x, i) => `${x} kg, worth ${V[i]}`), 'weight', 'value'],
+        colLabels: [...W.map((x) => `${x} kg`), 'weight', 'value'],
       })
       let best = 0
       let bestRow = 0

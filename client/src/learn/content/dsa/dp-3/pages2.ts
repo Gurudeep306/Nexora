@@ -508,6 +508,10 @@ export const convexHullTrick: Page = {
     },
     { t: 'viz', algo: 'dp3-taxi', caption: 'Look at the cheapest cell in each column as the trip gets longer.' },
     {
+      t: 'md',
+      md: 'The winner changes at exact distances, and you can work them out with one small equation each.',
+    },
+    {
       t: 'steps',
       title: 'Where does one plan overtake the next?',
       items: [

@@ -30,6 +30,10 @@ export const huffman: Page = {
     },
     { t: 'viz', algo: 'gr-bit-bill', caption: 'Watch the two bills grow side by side. Which letters pay for the saving?' },
     {
+      t: 'md',
+      md: 'Short codes save space, but they cannot be chosen freely. Here is what goes wrong with careless ones.',
+    },
+    {
       t: 'steps',
       title: 'Why the codes must be chosen with care',
       items: [
@@ -369,6 +373,10 @@ export const greedyFails: Page = {
       ],
     },
     { t: 'viz', algo: 'gr-near-road', caption: 'At each place the driver sees only the next road. Compare the two totals at the end.' },
+    {
+      t: 'md',
+      md: 'The driver never saw the long road coming. The same thing happens when you pack a bag.',
+    },
     {
       t: 'steps',
       title: 'Break a rule by hand: a bag that holds 4 kg',

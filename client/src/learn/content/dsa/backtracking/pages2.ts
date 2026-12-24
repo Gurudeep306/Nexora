@@ -29,6 +29,10 @@ export const nQueens: Page = {
     },
     { t: 'viz', algo: 'bk-queen-reach', caption: 'One queen on a 4 × 4 board. Watch how few squares she leaves for the others.' },
     {
+      t: 'md',
+      md: 'One queen already takes more than half of a small board. Now place them one by one, and get stuck on purpose.',
+    },
+    {
       t: 'steps',
       title: 'Get stuck once, by hand (4 × 4 board)',
       items: [

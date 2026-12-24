@@ -351,6 +351,10 @@ export const digitDp: Page = {
     },
     { t: 'viz', algo: 'dp3-digit-boxes', caption: 'Counting 0 to 352 in three blocks. Watch when the later boxes become free.' },
     {
+      t: 'md',
+      md: 'A rule about the digits fits into the same boxes. Now the digits must add up to 5.',
+    },
+    {
       t: 'steps',
       title: 'Two-digit practice: numbers up to 42 with digit sum 5',
       items: [

@@ -199,6 +199,10 @@ export const editDistance: Page = {
     },
     { t: 'viz', algo: 'dp2-two-edits', caption: 'The same change made in two ways. The first never lets letters slide.' },
     {
+      t: 'md',
+      md: 'Trying whole plans is guesswork. Looking only at the **last letters** is a method. Here it is on two short words.',
+    },
+    {
       t: 'steps',
       title: 'Turn CAT into CUP, by hand',
       items: [
@@ -550,13 +554,17 @@ export const intervalDp: Page = {
     },
     { t: 'viz', algo: 'dp2-brackets', caption: 'Three matrices, the same result, two orders. Compare the totals.' },
     {
+      t: 'md',
+      md: 'Moving the brackets changed the work ten times over. Sand piles behave in the same way, and their numbers are small enough to do by hand.',
+    },
+    {
       t: 'steps',
       title: 'Merge the piles 1, 2 and 6',
       items: [
         { title: 'The last merge', md: 'It always moves everything: 1 + 2 + 6 = 9.' },
         { title: 'If the split is after the first pile', md: '2 and 6 were merged before, for 8. Total 8 + 9 = 17.' },
         { title: 'If the split is after the second pile', md: '1 and 2 were merged before, for 3. Total 3 + 9 = 12.' },
-        { title: 'Choose', md: '12. For more piles, each part is a smaller range that we have already solved.' },
+        { title: 'Choose', md: 'The cheaper way costs 12. For more piles, each part is a smaller range that we have already solved.' },
       ],
     },
     {

@@ -182,6 +182,10 @@ export const knapsack01: Page = {
     },
     { t: 'viz', algo: 'dp1-knap-all', caption: 'The obvious way on three items. Watch how fast the list of bags grows.' },
     {
+      t: 'md',
+      md: 'Many of those bags leave the same space free. That is the repeated work a table can save. Here is one cell of it, worked by hand.',
+    },
+    {
       t: 'steps',
       title: 'One cell of the table, by hand (a 4 kg bag)',
       items: [
@@ -189,7 +193,7 @@ export const knapsack01: Page = {
         { title: 'The question', md: 'What is the best use of 4 kg?' },
         { title: 'Skip the lamp', md: 'Only the pen set is left: worth 1.' },
         { title: 'Take the lamp', md: 'It uses 3 kg and leaves 1 kg. The best for 1 kg without the lamp is 1. Total 4 + 1 = 5.' },
-        { title: 'Keep the better one', md: '5. The table asks this for every item and every capacity.' },
+        { title: 'Keep the better one', md: 'That is 5. The table asks this for every item and every capacity.' },
       ],
     },
     {

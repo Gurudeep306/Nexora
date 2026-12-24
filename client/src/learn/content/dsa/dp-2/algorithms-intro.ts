@@ -61,10 +61,10 @@ export const dp2Brackets: Algorithm = {
   blurb: 'Three matrices, one answer, very different amounts of work.',
   legend: { active: 'this multiplication', done: 'finished' },
   inputs: [
-    { name: 'p', label: 'A is p × q: p', type: 'number', default: '10', min: 1, max: 200 },
-    { name: 'q', label: 'B is q × r: q', type: 'number', default: '100', min: 1, max: 200 },
-    { name: 'r', label: 'C is r × s: r', type: 'number', default: '5', min: 1, max: 200 },
-    { name: 's', label: 's', type: 'number', default: '50', min: 1, max: 200 },
+    { name: 'p', label: 'A rows', type: 'number', default: '10', min: 1, max: 200 },
+    { name: 'q', label: 'B rows', type: 'number', default: '100', min: 1, max: 200 },
+    { name: 'r', label: 'C rows', type: 'number', default: '5', min: 1, max: 200 },
+    { name: 's', label: 'C columns', type: 'number', default: '50', min: 1, max: 200 },
   ],
   code: {
     pseudo: `

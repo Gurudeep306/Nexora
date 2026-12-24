@@ -185,6 +185,10 @@ export const stockStateMachine: Page = {
     },
     { t: 'viz', algo: 'dp2-day-states', caption: 'One trader\'s week. Follow the lit circle: every night ends in one of three places.' },
     {
+      t: 'md',
+      md: 'Each situation now needs just one number: the most money you can have while you are in it.',
+    },
+    {
       t: 'steps',
       title: 'Two nights by hand: prices 2 then 5',
       items: [
