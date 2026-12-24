@@ -17,19 +17,68 @@ sources:
 updated: "2026-12-24"
 ---
 
-A program does not send segments. It calls the system, and the kernel sends them. By the end you can put the calls in order, say which one
-puts what on the wire, and which one waits.
+You write your first server. It starts, you open the browser, and the browser says “connection refused”. The code looks right. Which small step is missing?
 
 **In the GATE 2027 syllabus.** The questions are short: one call, one effect.
 
+:::why{#why}
+- **The problem:** You know ports and segments now. But a program cannot touch the network card. It must ask the operating system.
+- **The obvious way:** One single call: “send these bytes to that machine”.
+- **Where it hurts:** The other machine must be ready *before* the bytes come, and it does not know who will come. A server with 1,000 visitors also has to keep their data apart.
+- **The idea:** Split the work into small calls. One side prepares and waits, the other side calls. Each call does exactly one thing.
+:::
+
+:::terms{#terms}
+- **Kernel:** The heart of the operating system. It owns the network card and does the work of TCP.
+- **System call:** A request of a program to the kernel, such as `connect`.
+- **Socket:** The end of a connection, as the program sees it. It is used like an open file.
+- **Server and client:** The server waits to be called. The client calls.
+- **Active, passive:** An active socket calls others. A passive one only waits for calls.
+- **To block:** The call does not return until something has happened. The program stands still in the meantime.
+:::
+
+## Before anyone can call you
+
+A server is like a clinic with a telephone. Its number must exist before the first patient dials.
+
+:::machine{#fig-clinic spec="cn-09-story-clinic" depth="quick"}
+:::
+
+- The clinic did three things **before** the call: get a phone, get a number, switch it to waiting.
+- You did one thing: dial.
+- The receptionist came last. You were connected before they knew of you.
+
+## Give each step its name
+
+Build the server from nothing, and see what goes wrong if you stop early.
+
+1. **Get a phone:** `socket`. *Stop here:* it has no number, so nobody can find it.
+2. **Get a known number:** `bind`, for example to port 80. *Stop here:* callers are refused, because the phone does not take calls.
+3. **Switch to waiting:** `listen`. *Stop here:* callers get through, but nobody ever talks to them.
+4. **Take the next caller:** `accept`. It gives you a **new** socket for this one caller. The old one keeps waiting.
+
+The client needs only `socket` and `connect`. After that both sides `send` and `recv`, and `close` hangs up.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+One socket at the front desk, and one more for every guest. The front desk never talks to anyone. It only passes guests on. Your message always goes through the socket that belongs to that guest.
+:::
+
+:::world{#world}
+- **Try it:** `python3 -m http.server 8000` starts a small web server. Open `localhost:8000` in the browser and stop the program again: now the connection is refused.
+- **“Address already in use”:** This message comes from `bind`. Another socket still holds the port.
+- **Every language:** Python, Java, C and Go wrap the same calls, sometimes two in one.
+:::
+
 ## The order of the calls
+
+**Picture it:** you get four calls in a mixed order and must sort them. Do not learn the list by heart. Ask of each call what it **needs**: which thing must exist already before this one makes sense?
 
 :::machine{#fig-calls spec="cn-09-calls" depth="quick"}
 :::
 
 **Rule:** server: socket, **bind, listen, accept**, recv and send, close. Client: socket, **connect**, send and recv, close.
 
-Each call needs what the one before it made: a port before you listen there, a queue before you take from it, a connection before you read.
+Each call needs what the one before it made: a port before you listen there, a queue before you take from it, a connection before you read. The client needs no bind. Nobody has to find it, so the kernel gives it any free port.
 
 ::::example{#ex-order level="medium" title="Find the missing call" depth="quick"}
 A server program calls socket, bind, accept, recv. The third call returns with an error. Which call is missing, and where?
@@ -113,6 +162,8 @@ listen and accept return an error on a UDP socket.
 :::
 
 ## Which call does what?
+
+**Picture it:** a program runs step by step, and next to it you watch the cable. At which line does the first packet appear? Most people guess `socket` or `listen`.
 
 Most calls only change a note in the kernel. Look at the wire in the figure: it stays empty until connect.
 
@@ -216,6 +267,8 @@ hold?
 
 ## connect before accept
 
+**Picture it:** the server program has called `listen` and is now busy with something else for ten seconds. In this time a client calls `connect`. Does the client have to wait?
+
 Who shakes hands, the program or its kernel? The kernel. So the program may be late.
 
 :::machine{#fig-queue spec="cn-09-queue" depth="quick"}
@@ -305,6 +358,8 @@ recv returns 300 bytes, and the next recv returns 0: the end.
 :::
 
 ## Connected UDP
+
+**Picture it:** a program talks to one DNS server all day. With each `sendto` it names the same address again, and it would also take a datagram from any stranger. Can it fix the other side once?
 
 UDP has no connection. connect on a UDP socket only writes down one other side.
 
