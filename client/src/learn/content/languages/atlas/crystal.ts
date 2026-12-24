@@ -4,9 +4,15 @@ const crystal: AtlasLanguage = {
   ready: true,
   version: 'Crystal 1.11',
   line: 'Looks like Ruby, but is compiled, checks types first and runs fast.',
+  about: {
+    why: 'Its makers at Manas loved Ruby but had to move slow parts to other languages. In 2011 they began a compiled one like Ruby.',
+    use: 'Web servers and tools, such as parts of the search engine Kagi and the message broker LavinMQ.',
+    not: 'Phone apps, and work that needs many ready libraries: Ruby and Python have far more.',
+  },
   docs: [
     { label: 'Crystal reference', href: 'https://crystal-lang.org/reference/1.11/' },
     { label: `Crystal's standard library`, href: 'https://crystal-lang.org/api/1.11.2/' },
+    { label: 'Where Crystal came from', href: 'https://manas.tech/blog/2016/04/01/the-story-behind-crystal/' },
   ],
   stops: {
     'pl-arrays': {

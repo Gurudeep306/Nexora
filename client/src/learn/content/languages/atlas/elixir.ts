@@ -4,9 +4,15 @@ const elixir: AtlasLanguage = {
   ready: true,
   version: 'Elixir 1.18',
   line: `Functions and patterns on Erlang's machine, built for many small processes at once.`,
+  about: {
+    why: `José Valim began it in 2011. He wanted the strengths of Erlang's machine, with tools that make writing for it easier.`,
+    use: 'Servers with very many people at once, such as the chat service Discord, and websites built with Phoenix.',
+    not: 'Heavy calculation, which its machine does slowly, and small tools, which need that machine installed too.',
+  },
   docs: [
     { label: 'Elixir documentation', href: 'https://hexdocs.pm/elixir/1.18/introduction.html' },
     { label: 'The standard library', href: 'https://hexdocs.pm/elixir/1.18/Kernel.html' },
+    { label: 'What Elixir was made for', href: 'https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/' },
   ],
   stops: {
     'pl-arrays': {

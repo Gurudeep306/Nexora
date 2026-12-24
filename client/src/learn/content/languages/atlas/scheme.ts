@@ -4,9 +4,15 @@ const scheme: AtlasLanguage = {
   ready: true,
   version: 'Guile 3.0',
   line: 'A small, clean Lisp: a few rules that fit together. These programs use Guile.',
+  about: {
+    why: 'In 1975 two researchers at MIT built a tiny Lisp to try out ideas about how programs work. A few rules turned out to be enough.',
+    use: 'Teaching, and scripts inside other programs: Guile drives the package manager Guix and the music writer LilyPond.',
+    not: `Large programs that need many ready libraries. Each Scheme has its own, and they often don't fit another one.`,
+  },
   docs: [
     { label: 'Guile reference manual', href: 'https://www.gnu.org/software/guile/manual/html_node/index.html' },
     { label: 'The R7RS standard', href: 'https://small.r7rs.org/' },
+    { label: 'Where Guile came from', href: 'https://www.gnu.org/software/guile/manual/html_node/History.html' },
   ],
   stops: {
     'pl-arrays': {

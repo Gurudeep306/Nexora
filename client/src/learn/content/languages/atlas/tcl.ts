@@ -4,9 +4,15 @@ const tcl: AtlasLanguage = {
   ready: true,
   version: 'Tcl 8.6',
   line: 'Every line is a command and its words, and every value can be read as text.',
+  about: {
+    why: `John Ousterhout's chip design tools each had their own weak command language. In 1988 he began one that every tool could use.`,
+    use: 'Chip design programs such as Vivado, windows made with Tk, and many of the tests of SQLite.',
+    not: 'Heavy calculation and very large programs: it is slower than most, and many mistakes show only when the line runs.',
+  },
   docs: [
     { label: 'Tcl 8.6 commands', href: 'https://www.tcl-lang.org/man/tcl8.6/TclCmd/contents.htm' },
     { label: 'Tcl tutorial', href: 'https://www.tcl-lang.org/man/tcl8.5/tutorial/tcltutorial.html' },
+    { label: 'Where Tcl came from', href: 'https://web.stanford.edu/~ouster/cgi-bin/tclHistory.php' },
   ],
   stops: {
     'pl-arrays': {

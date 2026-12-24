@@ -4,9 +4,15 @@ const pascal: AtlasLanguage = {
   ready: true,
   version: 'Free Pascal 3.2',
   line: 'Made for teaching: words instead of signs, and every type written down.',
+  about: {
+    why: 'Niklaus Wirth made it around 1970 to teach clear programming. ALGOL, its model, was hard to compile and little used.',
+    use: 'School courses, and desktop programs built with Delphi or Lazarus.',
+    not: 'Websites, data science and new team projects: fewer people know it, and fewer libraries are written for it.',
+  },
   docs: [
     { label: 'Free Pascal language reference', href: 'https://www.freepascal.org/docs-html/current/ref/ref.html' },
     { label: 'Its standard library', href: 'https://www.freepascal.org/docs-html/current/rtl/index.html' },
+    { label: 'Where Pascal came from', href: 'https://wiki.lazarus.freepascal.org/Pascal_History' },
   ],
   stops: {
     'pl-arrays': {

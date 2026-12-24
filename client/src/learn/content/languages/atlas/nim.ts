@@ -4,10 +4,16 @@ const nim: AtlasLanguage = {
   ready: true,
   version: 'Nim 2.2',
   line: 'Reads like Python, compiles to C, and runs about as fast.',
+  about: {
+    why: 'Andreas Rumpf wanted a small language that compiles to C, with macros: code that writes code. The first version came in 2008.',
+    use: 'Command-line tools, games, and Nimbus, a program that helps run the Ethereum network.',
+    not: 'Teams that need many ready libraries and people who know the language: Python, Go and Rust have far more of both.',
+  },
   docs: [
     { label: 'Nim manual', href: 'https://nim-lang.org/docs/manual.html' },
     { label: `Nim's standard library`, href: 'https://nim-lang.org/docs/lib.html' },
     { label: 'Nim style guide', href: 'https://nim-lang.org/docs/nep1.html' },
+    { label: 'Where Nim came from', href: 'https://nim-lang.org/araq/v1.html' },
   ],
   stops: {
     'pl-arrays': {

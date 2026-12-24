@@ -4,10 +4,16 @@ const haskell: AtlasLanguage = {
   ready: true,
   version: 'GHC 9.10',
   line: 'Pure functions, values that never change, and nothing worked out before it is needed.',
+  about: {
+    why: 'By 1987 there were over a dozen languages built on pure functions alone. A committee was formed to make a common one.',
+    use: 'Compilers, finance and rule systems: the document converter Pandoc, and the spam rules at Facebook.',
+    not: 'Small scripts, and work that is mostly changing things in place. It also takes longer to learn than most languages.',
+  },
   docs: [
     { label: 'Haskell documentation', href: 'https://www.haskell.org/documentation/' },
     { label: 'The base library', href: 'https://hackage.haskell.org/package/base' },
     { label: `GHC user's guide`, href: 'https://downloads.haskell.org/ghc/latest/docs/users_guide/' },
+    { label: 'Where Haskell came from', href: 'https://www.haskell.org/onlinereport/preface-jfp.html' },
   ],
   stops: {
     'pl-arrays': {

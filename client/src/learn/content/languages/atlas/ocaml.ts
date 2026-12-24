@@ -4,10 +4,16 @@ const ocaml: AtlasLanguage = {
   ready: true,
   version: 'OCaml 5.3',
   line: 'Functions first, types worked out for you, and a fast compiler.',
+  about: {
+    why: 'A French research team worked on programs that prove theorems and needed a good language for it. Caml came in 1987, OCaml in 1996.',
+    use: 'Trading systems at Jane Street, the proof assistant Rocq, and tools that check other programs.',
+    not: 'Phone apps, and websites that need many ready-made parts: JavaScript and Python have far more libraries.',
+  },
   docs: [
     { label: 'The OCaml manual', href: 'https://ocaml.org/manual/5.3/index.html' },
     { label: `OCaml's standard library`, href: 'https://ocaml.org/manual/5.3/stdlib.html' },
     { label: 'OCaml programming guidelines', href: 'https://ocaml.org/docs/guidelines' },
+    { label: 'Where OCaml came from', href: 'https://ocaml.org/history' },
   ],
   stops: {
     'pl-arrays': {

@@ -4,10 +4,16 @@ const commonlisp: AtlasLanguage = {
   ready: true,
   version: 'SBCL 2.6',
   line: 'The large, practical Lisp: old, fast, and able to change its own language.',
+  about: {
+    why: 'By 1981 Lisp had split into many versions. Their makers met and agreed on a common one, which became a standard in 1994.',
+    use: 'Programs that keep growing for decades, such as the algebra system Maxima.',
+    not: 'Phone apps and small websites. Fewer people use it today, so there are fewer up-to-date libraries.',
+  },
   docs: [
     { label: 'Common Lisp HyperSpec', href: 'https://www.lispworks.com/documentation/HyperSpec/Front/index.htm' },
     { label: 'SBCL manual', href: 'https://www.sbcl.org/manual/' },
     { label: 'Common Lisp style guide', href: 'https://google.github.io/styleguide/lispguide.xml' },
+    { label: 'Where Common Lisp came from', href: 'https://www.lispworks.com/documentation/HyperSpec/Body/01_ab.htm' },
   ],
   stops: {
     'pl-arrays': {

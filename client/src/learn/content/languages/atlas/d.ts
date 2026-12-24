@@ -4,10 +4,16 @@ const d: AtlasLanguage = {
   ready: true,
   version: 'D 2.111',
   line: 'As fast and close to the machine as C++, with much less to write.',
+  about: {
+    why: 'Walter Bright had written C++ compilers for years and wanted a better C++. The first D came out in 2001.',
+    use: 'Fast systems: the storage of Weka, sound plugins, and passenger information for railways.',
+    not: 'A first language, as its makers say themselves, and work that a garbage collector may never pause.',
+  },
   docs: [
     { label: 'The D language', href: 'https://dlang.org/spec/spec.html' },
     { label: 'The Phobos library', href: 'https://dlang.org/phobos/index.html' },
     { label: 'The D style', href: 'https://dlang.org/dstyle.html' },
+    { label: 'Where D came from', href: 'https://dlang.org/foundation/about.html' },
   ],
   stops: {
     'pl-arrays': {
@@ -36,7 +42,7 @@ void main()
 3`,
     },
     'pl-grids': {
-      note: '`int[3][2]` reads from the right in use: 2 rows of 3, in one block. It starts filled with 0.',
+      note: '`int[3][2]` is 2 rows of 3 in one block, used as `grid[row][col]`. It starts filled with 0.',
       code: `import std.stdio;
 
 void main()
@@ -244,8 +250,7 @@ void main()
 main.d(11):        cannot pass argument \`"20"\` of type \`string\` to parameter \`int b\`
 main.d(3):        \`main.total(int a, int b)\` declared here
 int total(int a, int b)
-    ^
-`,
+    ^`,
     },
     'pl-errors': {
       note: '`scope(exit)` runs at the end of the block, whatever happens. It often replaces `finally`.',
@@ -274,7 +279,8 @@ Problem: abc is not a number`,
     },
     'pl-files': {
       note: 'A `File` closes by itself at the end of its block, also after an error.',
-      code: `import std.file, std.stdio, std.string;
+      code: `import std.file : exists, remove;
+import std.stdio, std.string;
 
 void main()
 {
@@ -290,6 +296,9 @@ void main()
     remove("notes.txt");
     writeln(exists("notes.txt"));
 }`,
+      out: `FIRST LINE
+SECOND LINE
+false`,
     },
     'pl-functions': {
       note: '`4.area(3)` is the same call as `area(4, 3)`: the first argument may stand in front.',
@@ -438,7 +447,7 @@ true false
 6`,
     },
     'pl-structs': {
-      note: 'A `struct` is copied, a `class` is shared. Both print and compare without extra code for a struct.',
+      note: 'A `struct` is copied, a `class` is shared. A struct prints and compares without extra code.',
       code: `import std.stdio;
 
 enum Level { beginner, expert }
@@ -486,9 +495,7 @@ string hello(string name)
     },
     'pl-testing': {
       note: 'Tests are part of the language: `unittest` blocks beside the code, run with `-unittest`.',
-      code: `import std.stdio;
-
-bool isLeap(int year)
+      code: `bool isLeap(int year)
 {
     return year % 4 == 0 && year % 100 != 0 || year % 400 == 0;
 }
@@ -496,19 +503,17 @@ bool isLeap(int year)
 unittest
 {
     assert(isLeap(2028));
-    writeln("every fourth year: ok");
+    assert(!isLeap(2027));
 }
 
 unittest
 {
     assert(!isLeap(1900));
     assert(isLeap(2000));
-    writeln("centuries: ok");
 }
 
 void main() {}`,
-      out: `every fourth year: ok
-centuries: ok`,
+      out: '1 modules passed unittests',
     },
     'pl-projects': {
       note: 'An expense list: `byLine` reads, a built-in map adds up, `sort` puts the largest first.',
@@ -601,7 +606,8 @@ void main()
 
     int big = int.max;
     writeln(big + 1);
-    writefln("%.17g", 0.1 + 0.2);
+    double a = 0.1, b = 0.2;
+    writefln("%.17g", a + b);
 }`,
       out: `3
 3.5
@@ -609,7 +615,7 @@ void main()
 1024
 1267650600228229401496703205376
 -2147483648
-0.29999999999999999`,
+0.30000000000000004`,
     },
     'pl-bits': {
       note: 'The signs of C. `0b110` is binary, and `%b` prints binary.',
@@ -652,7 +658,8 @@ D`,
     },
     'pl-input-output': {
       note: '`readln` gives a line with its line end; `strip` cuts it off. `to!int` makes a number of text.',
-      code: `import std.algorithm, std.array, std.conv, std.stdio, std.string;
+      code: `import std.algorithm, std.array, std.conv;
+import std.stdio, std.string;
 
 void main()
 {

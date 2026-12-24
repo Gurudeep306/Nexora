@@ -4,10 +4,16 @@ const clojure: AtlasLanguage = {
   ready: true,
   version: 'Clojure 1.12',
   line: `A Lisp on Java's machine: data that never changes, and brackets everywhere.`,
+  about: {
+    why: 'Rich Hickey wanted a Lisp for functional programming, on a platform people already used, and made for many threads. He found none.',
+    use: `Business systems on Java's machine, such as those of the Brazilian bank Nubank.`,
+    not: 'Tiny command-line tools, because it starts slowly, and teams that want types checked before the program runs.',
+  },
   docs: [
     { label: 'Clojure reference', href: 'https://clojure.org/reference/reader' },
     { label: 'Clojure API', href: 'https://clojure.github.io/clojure/' },
     { label: 'Clojure style guide', href: 'https://guide.clojure.style/' },
+    { label: 'Where Clojure came from', href: 'https://clojure.org/about/rationale' },
   ],
   stops: {
     'pl-arrays': {
