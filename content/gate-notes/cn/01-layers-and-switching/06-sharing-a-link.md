@@ -14,17 +14,60 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch01_lessons.py, ch01_tricks.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cn/datalink); every key derived again in _checks/cn/ch01_pyqs.py."
   - "Facts checked against Kurose and Ross, Computer Networking, sections 1.3 and 1.4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-One link, many users. This lesson counts how many of them fit, follows the queue when they all talk at once, and shows why
-the Internet shares its links and does not reserve them.
+At nine in the evening the film stops and loads. At four in the morning the same line is fast. Nobody has touched a cable. What is different?
+
+You know [why the Internet reserves nothing](lesson:switching). Now count: how many people fit on one link, how long the queue gets when they all talk at once, and how big the risk is.
 
 Scope: **GATE 2027** (performance metrics of switching).
 
+:::why{#why}
+- **The problem:** A house with 100 flats has one line of 1 Gbps to the Internet. Everybody wants to use it.
+- **The obvious way:** Divide it. Each flat gets its own 10 Mbps, for ever.
+- **Where it hurts:** At four in the morning you are the only one awake, and you still get 10 Mbps. The other 990 are kept free for people who sleep.
+- **The idea:** Nobody owns a part. Whoever has a packet sends it with the full rate, and when several come at once, they wait in a queue.
+:::
+
+:::terms{#terms}
+- **Multiplexing:** Many senders use one link.
+- **FDM:** Each sender gets its own band of frequencies, like radio stations.
+- **TDM:** Each sender gets its own time slot, again and again.
+- **Statistical multiplexing:** The link goes to whoever has a packet now.
+- **Peak rate:** What a source sends while it is on.
+- **Average rate:** What it sends over a long time, with its pauses.
+- **Buffer:** The memory where packets wait. **Backlog** is how much waits there.
+:::
+
+## Three flats, one line
+
+:::machine{#fig-flats spec="cn-01-story-flats" depth="quick"}
+:::
+
+- Fixed parts are safe and wasteful: a part stays empty while its owner is silent.
+- Shared, the line is never idle while somebody wants it.
+
+## Share it yourself
+
+1. **Give everybody a fixed part.** *Fails:* most parts are empty most of the time.
+2. **Let everybody send whenever they like.** *Fails:* two packets come at the same moment, and the link carries one. The other would be lost.
+3. **Add a buffer**, so that the second one can wait. *Fails:* if more comes than can leave, and this goes on, every buffer gets full.
+4. **Count before you build:** how many sources fit, how long the queue gets, and how often it goes wrong. These are the three parts of this lesson.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A bank with five counters serves hundreds of customers, because they do not all come at the same minute. One counter for each customer would be absurd. A row of chairs takes care of the busy moments.
+:::
+
+:::world{#world}
+- **Your provider:** It sells more Mbps in a street than its line there can carry at once. This works as long as not everybody loads something at the same time.
+- **Radio and television:** Every station has its own frequency, all day long. That is FDM.
+- **A home router:** It has a buffer too. A large upload fills it, and then even a tiny packet of a game waits behind it.
+:::
+
 ## What other people cost you
 
-Once more our three packets, and this time two strangers reach R1 first.
+Once more our three packets from the lesson on delay, and this time two strangers reach R1 first. Nothing about your own packets has changed, and they still come later:
 
 :::machine{#fig-shared spec="cn-01-shared" depth="quick"}
 :::
@@ -39,10 +82,18 @@ The whole chapter, from the first header to this queue, is one journey. Play it 
 
 ## Peak or average: how many users?
 
+**Picture it:** you plan a canteen. If all come at the same time and nobody can wait, you need a chair for each. If they can wait at the door, far fewer chairs are
+enough.
+
+- Without a waiting room you must plan for the **worst moment**: the peak.
+- With a large one the worst moment is spread over the quiet time. Then only the **average** counts.
+
 :::machine{#fig-peak spec="cn-01-peak" depth="quick"}
 :::
 
 **Rule:** no buffer: link / **peak** rate. Large buffer: link / **average** rate, with average = peak × on / (on + off).
+
+The buffer does not make the link faster. It carries the hills into the valleys. So a source that is on for a quarter of the time costs only a quarter of its peak.
 
 ::::example{#ex-peak level="medium" title="On for a quarter of the time" depth="quick"}
 Link 60 Mbps. A source sends 6 Mbps for 1 s and is silent for 3 s. All are on at the same moments. How many fit?
@@ -127,12 +178,18 @@ In 2 ms the link sends 200,000 bits.
 
 ## How long does the queue get?
 
-Go tick by tick. What waits now is what waited before, plus what came, minus what the link can send.
+**Picture it:** a ticket window serves three people a minute. In one minute four come, in the next six, then one. How long is the row? The average does not tell you. You have to go
+minute by minute.
+
+- What waits now is what waited before, plus what came, minus what the window can serve.
+- An empty minute helps nobody later. You cannot serve people who have not come yet:
 
 :::machine{#fig-queue spec="cn-01-queue" depth="quick"}
 :::
 
 **Rule:** $q \leftarrow \max(0,\; q + \text{in} - \text{out})$. Average backlog = sum of all q / number of ticks.
+
+The max with 0 is the whole trick of the formula: a queue can be empty, and never less than empty.
 
 ::::example{#ex-queue level="medium" title="Five ticks" depth="quick"}
 Arrivals 4, 6, 1, 0, 3, and 3 leave in each tick. What is the average backlog?
@@ -223,12 +280,18 @@ No further loss.
 
 ## Reserve or share?
 
-Reserved places must be enough for all. Shared places must be enough for those who talk **now**.
+**Picture it:** an office has ten people and five phone lines. Each person is on the phone for a tenth of the day. Does somebody ever find all five taken? It can happen, but six of
+them would have to talk at the same moment.
+
+- Reserved places must be enough for **all**.
+- Shared places must be enough for those who talk **now**. So the question becomes one of probability:
 
 :::machine{#fig-places spec="cn-01-places" depth="quick"}
 :::
 
 **Rule:** P(more than k of n talk) = $\sum_{i > k} \binom{n}{i} p^i (1 - p)^{n - i}$, when users are independent.
+
+Read one term: choose which $i$ users talk, let those talk, and let all others be silent. Then add the terms for every number that is too many.
 
 ::::example{#ex-places level="medium" title="Three users, room for two" depth="quick"}
 A link serves 2 users at a time. 3 users each talk half of the time, independently. How often is it too small?
