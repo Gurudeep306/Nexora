@@ -14,11 +14,48 @@ sources:
   - "Nexora's own text, examples and figures. Every output is worked out twice: by the figure engine and by _checks/cd/_lib07.py."
   - "PYQs: src/gate/questions.json (cd/sdt); every key derived again in _checks/cd/ch07_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, chapter 5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Now the rules do not compute, they **print**. So the order matters: who prints first? The question looks new in every
-paper, yet there are only two cases. The action stands at the end of its rule, or somewhere inside it.
+Three people sit round a table and each may say one word. The words are fixed. Still the sentence depends on **who speaks when**.
+
+In the last lesson the rules calculated, and the order hardly mattered: 14 is 14. Now the rules **print**. What is printed first stays first, and nobody can take it back. So we need to know exactly when each rule gets its turn.
+
+:::why{#why-translation-order}
+- **The problem:** a compiler writes its output as a row: code, or an expression in another notation. The order of the row is part of the meaning.
+- **The obvious way:** first build the whole tree, store everything, and sort the output at the end.
+- **Where it hurts:** for a big program that is a lot to store, and the right order was known all along, while the parser was reading.
+- **The idea:** put the print order **at a place inside the rule**. It runs when the parser comes past that place, neither earlier nor later.
+:::
+
+:::viz{#story-tour-viz spec="cd-story-tour" mode="animate"}
+:::
+
+:::terms{#terms-translation-order}
+- **Action:** a piece of code in braces, such as `{ print '+' }`.
+- **Side effect:** something an action does to the world outside, such as printing. It cannot be undone or reordered.
+- **Infix:** the operator between its operands, `a + b`.
+- **Prefix and postfix:** the operator before, `+ a b`, or after, `a b +`.
+- **Postorder:** first all children, then the node itself.
+:::
+
+## Move one brace and watch the output
+
+Take one rule for a sum of two names: `E → id + id`. Each name prints itself when it is read. The action `{ print '+' }` may stand in three places. The input is `a + b`.
+
+1. **At the front:** `E → { print '+' } id + id`. The plus is printed before anything is read. Then a, then b. Output: `+ a b`.
+2. **After the first name:** `E → id { print '+' } + id`. First a, then the plus, then b. Output: `a + b`.
+3. **At the end:** `E → id + id { print '+' }`. Both names first. Output: `a b +`.
+
+The rule is the same, the input is the same, the action is the same. Only the **place** differs, and with it the whole output.
+
+Think of a guide who walks through the rule from its first symbol to its last. When the guide passes a brace, it runs. Inside a larger tree the walk goes down into each child and comes back. Nothing more happens in this lesson.
+
+:::world{#world-translation-order}
+- **Java bytecode:** is a postfix form. For `a + b` the compiler writes: load a, load b, add.
+- **Lisp and Scheme:** write sums in prefix form, `(+ a b)`.
+- **Web pages:** a browser starts to show a page while the rest is still arriving. What was read first can be drawn first.
+:::
 
 ## A tree that prints
 
@@ -36,6 +73,8 @@ called an **attribute grammar**.
 The parse tree is walked once, from the first token to the last. Nothing else decides the output.
 
 ## The action at the end of the rule
+
+**Picture it:** in a company every report goes to the boss, and the boss signs last. A department signs only when all its teams have signed. Follow the signatures in time, and you see the order of the reductions.
 
 **Spot it:** every brace is at the end, and “a bottom-up parser prints” or “a shift-reduce parser carries out the actions”.
 
@@ -172,6 +211,8 @@ Then `c`, then the product: `c *`
 :::
 
 ## The action inside the rule
+
+**Picture it:** a string with beads. Some beads are words of the program, others are print orders. Slide your finger along the string: whenever it touches an order, that order is carried out. An action inside the rule is just one more bead.
 
 **Spot it:** a brace with grammar symbols **after** it, as in `R → + T { print '+' } R`.
 
