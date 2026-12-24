@@ -1,7 +1,7 @@
 {
   "kind": "network",
   "view": "addressing/split",
-  "title": "Every borrowed bit doubles the subnets",
+  "title": "Each bit doubles the subnets",
   "hint": "The line below shows the subnets side by side.",
   "data": {
     "whole": "198.51.100.0/24",

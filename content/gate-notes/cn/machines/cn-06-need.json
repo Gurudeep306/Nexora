@@ -1,7 +1,7 @@
 {
   "kind": "network",
   "view": "addressing/need",
-  "title": "The border goes where the need puts it",
+  "title": "The block that fits",
   "hint": "Compare how much of each block is in use.",
   "data": {
     "tries": [

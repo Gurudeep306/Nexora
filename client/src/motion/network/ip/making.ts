@@ -37,6 +37,9 @@ export function writeLesson(text: string, which: number): NetLesson {
   return l.done()
 }
 
+/** A sum broken after four terms, so that it fits on a phone. */
+const inLines = (terms: string[], front: string) => (terms.length <= 4 ? [front + (terms.join(' + ') || '0')] : [front + terms.slice(0, 4).join(' + '), String.raw`\quad + ` + terms.slice(4).join(' + ')])
+
 /** A number from 0 to 255 becomes 8 bits: take the largest place that still fits. */
 export function toBitsLesson(x: number): NetLesson {
   if (!Number.isInteger(x) || x < 0 || x > 255) throw new Error('Choose a number from 0 to 255.')
@@ -50,7 +53,7 @@ export function toBitsLesson(x: number): NetLesson {
     if (fits) left -= p
     l.step(fits ? `${p} fits: write 1` : `${p} is too large: write 0`, fits ? `${before} − ${p} = ${left} is left.` : `Only ${before} is left.`, [row(i + 1, i), formula(fits ? String.raw`\text{left} = ${before} - \now{${p}} = ${left}` : String.raw`\text{left} = ${before} < \now{${p}}`)])
   })
-  l.step('Nothing is left', 'So the places with a 1 make exactly the number.', [row(8, -1), formula(String.raw`${x} = ${PLACES.filter((_, i) => bits[i] === '1').join(' + ') || '0'}`)], { result: `${x} = ${bits}` })
+  l.step('Nothing is left', 'So the places with a 1 make exactly the number.', [row(8, -1), formula(...inLines(PLACES.filter((_, i) => bits[i] === '1').map(String), `${x} = `))], { result: `${x} = ${bits}` })
   return l.done()
 }
 
@@ -61,7 +64,7 @@ export function patternsLesson(h: number): NetLesson {
   if (h < 2 || h > 4) throw new Error('Choose 2 to 4 host bits, so that every pattern can be written down.')
   const all = (k: number) => Array.from({ length: 2 ** k }, (_, i) => i.toString(2).padStart(k, '0'))
   const block = (k: number, tone: (p: string) => Tone | undefined = () => undefined): BitsPanel => ({ id: 'patterns', kind: 'bits', rows: all(k).map((p, i) => ({ id: `${i}`, name: String(i), cells: [...p].map((v) => ({ v, tone: tone(p) })) })) })
-  const l = net('Why 2^h − 2?')
+  const l = net('Why 2ʰ − 2?')
   l.step('One host bit', 'It is 0 or 1. So it can name two addresses.', [block(1), formula(String.raw`\text{addresses} = \now{2}`)])
   for (let k = 2; k <= h; k++)
     l.step(`Bit ${k} doubles the list`, `Write every pattern twice, once with 0 in front and once with 1. ${2 ** (k - 1)} patterns become ${2 ** k}.`, [block(k, (p) => (p[0] === '1' ? 'now' : undefined)), formula(String.raw`\text{addresses} = ${Array(k - 1).fill('2').join(String.raw` \times `)} \times \now{2} = 2^{${k}} = ${2 ** k}`)])
@@ -119,12 +122,12 @@ export function handsLesson(hands: Hand[]): NetLesson {
     rows: [{ id: 'a', name: upto ? showIp(blocks[upto - 1].first) : 'An address', cells: [...bits].map((v, i): Cell => ({ v: upto && i < blocks[upto - 1].length ? v : '·', tone: !result && upto && i >= (blocks[upto - 2]?.length ?? 0) && i < blocks[upto - 1].length ? 'now' : undefined })) }],
     ranges: hands.slice(0, upto).map((h, i) => ({ id: `h${i}`, row: 'a', from: blocks[i - 1]?.length ?? 0, to: blocks[i].length - 1, label: h.by })),
   })
-  const list = (upto: number): Panel => table('hands', ['Who gets it', 'Block', 'Addresses'], hands.slice(0, upto).map((h, i) => ({ cells: [h.to, blocks[i].length === 32 ? showIp(blocks[i].first) : h.block, n(blockSize(blocks[i]))], tone: i === upto - 1 ? 'now' : undefined })))
+  const list = (upto: number): Panel => table('hands', ['Who gets it', 'Block'], hands.slice(0, upto).map((h, i) => ({ cells: [h.to, blocks[i].length === 32 ? showIp(blocks[i].first) : h.block], tone: i === upto - 1 ? 'now' : undefined })))
   const l = net('Who fixes which bits?')
   l.step('32 open bits', 'No two hosts on the Internet may have the same address. So one hand gives them out, from the front to the back.', [fixed(0), list(0)])
   hands.forEach((h, i) => {
     const more = blocks[i].length - (blocks[i - 1]?.length ?? 0)
-    l.step(`${h.by} gives ${blocks[i].length === 32 ? 'one address' : `a /${blocks[i].length}`}`, `${h.why} ${more}${i ? ' more' : ''} ${more === 1 ? 'bit is' : 'bits are'} fixed.`, [fixed(i + 1), list(i + 1)])
+    l.step(`${h.by} gives ${blocks[i].length === 32 ? 'one address' : `a /${blocks[i].length}`}`, `${h.why} ${more}${i ? ' more' : ''} ${more === 1 ? 'bit is' : 'bits are'} fixed${blocks[i].length === 32 ? '' : `, ${n(blockSize(blocks[i]))} addresses are inside`}.`, [fixed(i + 1), list(i + 1)])
   })
   l.step('Read it from the front', 'Each hand only changed bits behind its border. So nobody can give out an address of somebody else, and far routers need only the short front.', [fixed(hands.length, true), list(hands.length)], { result: showIp(end) })
   return l.done()
@@ -133,6 +136,8 @@ export function handsLesson(hands: Hand[]): NetLesson {
 /* ── The settings of one device ── */
 
 export type Setup = 'dhcp' | 'hand' | 'mask' | 'gateway' | 'twice'
+/** The last octet, where the network is the same for all. */
+const tail = (a: string) => a.slice(a.lastIndexOf('.'))
 const HOME: Name[] = ['laptop', 'phone', 'printer', 'switch', 'home']
 
 export function deviceLesson(setup: Setup): NetLesson {
@@ -154,7 +159,7 @@ export function deviceLesson(setup: Setup): NetLesson {
   const l = net('An address by hand')
   if (setup === 'hand') {
     l.step('Four values are needed', 'A server or a printer should keep one address, so somebody types it in.', [map({ tones: { laptop: 'now' } }), settings([])])
-    l.step('The address', `It must lie in this network, 192.168.1.0/${bits}, and nobody else may have it. The first and the last one are not allowed.`, [map({ notes: { laptop: ip, phone: MACHINES.phone.ports.lan.ip, printer: MACHINES.printer.ports.lan.ip } }), settings(right.slice(0, 1), 0)])
+    l.step('The address', `It must lie in this network, 192.168.1.0/${bits}, and nobody else may have it. The first and the last one are not allowed.`, [map({ notes: { laptop: tail(ip), phone: tail(MACHINES.phone.ports.lan.ip), printer: tail(MACHINES.printer.ports.lan.ip) } }), settings(right.slice(0, 1), 0)])
     l.step('The mask', 'With it the laptop finds out who is near. It must be the same for all on this link.', [map({ tones: { laptop: 'now', phone: 'seen', printer: 'seen' } }), settings(right.slice(0, 2), 1)])
     l.step('The gateway', 'The router port on this link. Everything that is not near goes there.', [map({ tones: { home: 'now' }, notes: { home: router } }), settings(right.slice(0, 3), 2)])
     l.step('The DNS server', 'Names must become addresses. This server may be far away: the gateway leads to it.', [map(), settings(right, 3)], { result: 'ready to send' })

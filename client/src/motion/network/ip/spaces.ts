@@ -86,7 +86,7 @@ export function uniqueLesson(total: number, perSecond: number): NetLesson {
   const count = Math.ceil(Math.log2(perSecond)), clock = total - 32 - count
   if (clock < 1) throw new Error(`An address takes 32 bits and ${n(perSecond)} numbers a second take ${count}. Choose at least ${33 + count} bits.`)
   const row = (upto: number): BitsPanel => ({
-    id: 'id', kind: 'bits', wrap: 16, rows: [{ id: 'id', name: `${total} bits`, cells: Array.from({ length: total }, (_, i) => ({ v: upto === 0 ? '·' : i < 32 ? 'a' : i < 32 + clock ? (upto > 2 ? 's' : '·') : upto > 1 ? 'c' : '·', tone: (upto === 1 && i < 32) || (upto === 2 && i >= 32 + clock) || (upto === 3 && i >= 32 && i < 32 + clock) ? 'now' as const : undefined })) }],
+    id: 'id', kind: 'bits', group: 8, wrap: 16, rows: [{ id: 'id', name: `${total} bits`, cells: Array.from({ length: total }, (_, i) => ({ v: upto === 0 ? '·' : i < 32 ? 'a' : i < 32 + clock ? (upto > 2 ? 's' : '·') : upto > 1 ? 'c' : '·', tone: (upto === 1 && i < 32) || (upto === 2 && i >= 32 + clock) || (upto === 3 && i >= 32 && i < 32 + clock) ? 'now' as const : undefined })) }],
   })
   const f = (lines: [string, string][]): Panel => ({ id: 'sum', kind: 'formula', lines: lines.map(([id, tex]) => ({ id, tex })) })
   const l = net('A number nobody else makes')
@@ -133,7 +133,7 @@ export function masksLesson(text: string): NetLesson {
   if (!all.length) throw new Error('A broadcast address ends with at least two 1 bits.')
   const row = (from: number, edge?: number): BitsPanel => ({ id: 'bits', kind: 'bits', group: 8, wrap: 16, rows: [bitRow('b', showIp(b), ipBits(b), (i) => (i >= from ? 'now' : undefined))], ranges: edge === undefined ? [] : [{ id: 'net', row: 'b', from: 0, to: edge - 1, label: 'network' }, { id: 'host', row: 'b', from: edge, to: 31, label: 'host' }] })
   const shown = all.slice(0, 4)
-  const rows = (upto: number) => table('masks', ['Prefix', 'Mask', 'Network'], shown.slice(0, upto).map((x, i) => ({ cells: [`/${x}`, showIp(maskOf(x)), showIp(networkOf(b, x))], tone: i === upto - 1 ? 'now' : undefined })))
+  const rows = (upto: number) => table('masks', ['Prefix', 'Mask'], shown.slice(0, upto).map((x, i) => ({ cells: [`/${x}`, showIp(maskOf(x))], tone: i === upto - 1 ? 'now' : undefined })))
   const l = net('Which masks are possible?')
   l.step('A broadcast address has host bits 1', 'All of them. So the host part must lie inside the ones at the end.', [row(32), rows(0)])
   l.step(`${ones} ones at the end`, `So the host part has at most ${ones} bits, and the prefix is /${all[0]} or longer.`, [row(32 - ones), rows(0)])

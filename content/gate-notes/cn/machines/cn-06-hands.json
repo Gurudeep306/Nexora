@@ -1,7 +1,7 @@
 {
   "kind": "network",
   "view": "addressing/hands",
-  "title": "From the registry to one router",
+  "title": "From registry to host",
   "hint": "Every hand fixes more bits and can change none of those before.",
   "data": {
     "ways": [
