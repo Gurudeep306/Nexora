@@ -18,14 +18,62 @@ sources:
 updated: "2026-12-23"
 ---
 
-A wire knows no 0 and no 1. It has a level, and the level can change. This lesson turns bits into levels and back,
-and counts how many bits of a line really carry data. It is GATE support: older papers ask it directly, and every later
-lesson stands on it.
+You press A on a keyboard, and at the other end of a cable an A appears. But copper cannot carry a letter. It has only a voltage, high or low. How does
+the A get across, and how does the other side know where one bit ends and the next begins?
+
+:::why{#why}
+- **The problem:** An A is the eight bits `01000001`. The cable knows no bits. All it has is a level that can change.
+- **The obvious way:** High for a 1, low for a 0, each for the same short time.
+- **Where it hurts:** Each side has its own clock. If they differ by 1%, then after 50 bits the receiver is half a bit off and reads the neighbour. And a long row of 0s looks like a dead cable.
+- **The idea:** Let the level change often. Each change is an **edge** that shows the receiver where a bit begins, and it sets its clock right.
+:::
+
+:::terms{#terms}
+- **Level:** The voltage on the cable, high or low.
+- **Edge:** The moment when the level changes.
+- **Bit rate $R$:** Bits per second. One bit takes $1/R$ seconds.
+- **Baud:** Signals per second. One signal is not always one bit, as you will see.
+- **Asynchronous:** Each character is sent by itself, whenever it is ready, without a common clock.
+- **Parity bit:** One extra bit that makes the number of 1s even (or odd), so that a single wrong bit shows.
+:::
+
+## A letter crosses a cable
+
+:::machine{#fig-letter spec="cn-02-story-letter" depth="quick"}
+:::
+
+- The level carries the bits. The **changes** of the level carry the time.
+- A row of equal bits has no changes. There the receiver has only its own clock, and that clock is never exact.
+
+## From a voltage to a line that keeps time
+
+1. **High is 1, low is 0.** *Fails:* the cable rests between two characters. Is that a row of 1s, or nothing at all?
+2. **Rest at high, and begin each character with a low bit.** This **start bit** is an edge that says “now”. *Fails:* if the character ends low, the next start bit makes no edge.
+3. **End each character with a high bit.** With this **stop bit** the next edge is certain. It works for slow lines. *Fails:* two of ten bits carry no data, too much for fast ones.
+4. **Build the edges into the bits themselves.** That is a **line code**, such as Manchester. It needs no start and no stop bits.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Two people clap the same beat in two rooms. After a minute they are apart, however good they are. If one taps on the wall now and then, the other finds the beat again. An edge
+is the tap on the wall.
+:::
+
+:::world{#world}
+- **Small boards such as Arduino:** They talk to your computer over a serial line. Choose the wrong baud rate in the program, and you see nonsense letters.
+- **USB:** Its older speeds use NRZ-I, one of the codes below: the level changes for a 0 and stays for a 1.
+- **Ethernet at 10 Mbps:** It used Manchester. Faster Ethernet has codes that waste less.
+- **TV remotes:** Many send their flashes of infrared light in Manchester code.
+:::
+
+This lesson also opens the chapter. First bits get onto the wire. Then we find where [a frame](lesson:framing) begins and ends, how the receiver
+[notices damage](lesson:hamming-distance), how it can [repair](lesson:hamming-code) a bit, and which checks [real links](lesson:crc) and [the Internet](lesson:checksum) use.
 
 ## Characters per second on a serial line
 
-An asynchronous line sends each character by itself. Around the data go a **start bit** (0), maybe a **parity bit**, and
-one or two **stop bits** (1).
+**Picture it:** a cash machine prints your receipt over a serial line. The line is sold as 9600 bits per second. Will it print $9600/8 = 1200$ letters in a second? It will not, because each letter travels in a wrapping.
+
+- An asynchronous line sends each character by itself.
+- Around the data go a **start bit** (0), maybe a **parity bit**, and one or two **stop bits** (1).
+- They take time on the line like any other bit.
 
 :::machine{#fig-serial spec="cn-02-serial" depth="quick"}
 :::
@@ -37,6 +85,8 @@ $$\text{characters per second} = \frac{R}{\text{start} + \text{data} + \text{par
 
 Dividing by the data bits alone, $R/8$, is the usual wrong answer.
 :::
+
+In words: how many whole wrappings fit into a second. The receipt printer with start, 8 data bits and stop gets $9600/10 = 960$ letters, not 1200.
 
 ::::example{#ex-characters level="medium" title="Twelve bits for eight" depth="quick"}
 8 data bits, odd parity, two stop bits, 3600 baud. How many characters per second, and what share of the line is data?
@@ -174,8 +224,11 @@ $300 \times 0.96 = 288$
 
 ## What are start and stop bits for?
 
-Sender and receiver have two separate clocks, and no wire between them carries the time. The start bit is a fall from the
-resting level 1 to 0. The receiver sets its clock at this edge, for **every character** anew.
+**Picture it:** you pay for ten bits and get eight. What do the other two buy?
+
+- Sender and receiver have two separate clocks, and no wire between them carries the time.
+- The start bit is a fall from the resting level 1 to 0. The receiver sets its clock at this edge, for **every character** anew.
+- So the clock's error can only grow over one character, not over the whole text.
 
 :::machine{#fig-clock spec="cn-02-clock" depth="quick"}
 :::
@@ -302,8 +355,13 @@ $17 - 2 = 15$
 
 ## Read a line code
 
-A **line code** says how bits become levels. A good one gives the receiver enough edges to keep its clock, and an average
-of zero, because a steady level cannot pass a transformer. First, three codes with one level per bit:
+**Picture it:** a fast cable. Two extra bits for every letter would waste a fifth of it. So the edges must come out of the bits themselves.
+
+- A **line code** says how bits become levels.
+- A good one gives the receiver enough edges to keep its clock.
+- It also keeps the average at zero, because a steady level cannot pass a transformer, and network cables have one at each end.
+
+First, three codes with one level per bit:
 
 :::machine{#fig-flat spec="cn-02-flat" depth="quick"}
 :::
@@ -318,6 +376,8 @@ Baud = signals per second. An edge in the middle of every bit needs two signals 
 
 $$\text{baud} = 2 \times \text{bit rate} \quad \text{(Manchester, differential Manchester, RZ)}$$
 :::
+
+In words: Manchester buys a sure edge in every bit with twice as many signals. The cable must be able to change that fast.
 
 ::::example{#ex-read level="medium" title="Read four cells" depth="quick"}
 Four bit cells are low-high, high-low, high-low, low-high. Which bits are they in Ethernet's Manchester code?
