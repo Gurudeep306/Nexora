@@ -1277,7 +1277,7 @@
           "reason": "Swaps R and S: Next Header is 8 bits and the sequence number is 32 bits, not the reverse."
         }
       ],
-      "shortcut": "Q-I (MAC = 48) appears in B, C and D, so look at the port: only C and D give 16 bits, and the 8-bit Next Header then picks C.",
+      "shortcut": "A MAC address has 48 bits in three options, so it helps little. The port has **16** bits: only (C) and (D) are left. Next Header is one byte, so (C).\n\n- **Works when:** you test the field on which the options differ most.\n- **Fails when:** the field is an address. IPv6 made the address four times as long, but Next Header stayed 8 bits.",
       "pitfalls": [
         "Mixing up the 8-bit Next Header with the 20-bit IPv6 Flow Label or the 16-bit Payload Length."
       ],

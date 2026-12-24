@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "packets/loop",
+  "title": "A packet in a circle",
+  "hint": "Take the counter away and play it again.",
+  "data": {
+    "ttl": 6
+  }
+}

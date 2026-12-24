@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/worth",
+ "title": "When does packing save time?",
+ "hint": "Change the packing speed and the size that is left.",
+ "data": {
+  "pack": 100,
+  "left": 40
+ }
+}

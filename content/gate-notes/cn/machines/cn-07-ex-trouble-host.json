@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/trouble",
+  "title": "The host is off",
+  "data": {
+    "cases": [
+      "host silent"
+    ]
+  }
+}

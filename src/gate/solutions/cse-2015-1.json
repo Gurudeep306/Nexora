@@ -1400,7 +1400,8 @@
       "pitfalls": [
         "Remembering only FTP and missing that HTTP also allows parallel connections."
       ],
-      "verification": "Kurose and Ross describe FTP as sending control information \"out-of-band\" on a separate connection, and note that browsers open 5 to 10 parallel TCP connections for HTTP."
+      "verification": "Kurose and Ross describe FTP as sending control information \"out-of-band\" on a separate connection, and note that browsers open 5 to 10 parallel TCP connections for HTTP.",
+      "shortcut": "FTP always has two, for commands and data. HTTP opens several to load faster. Telnet and SMTP are one talk on one connection. Only A is without them.\n\n- **Works when:** you strike options with Telnet or SMTP.\n- **Fails when:** HTTP/2 is meant. It sends all over one connection."
     },
     "cse-2015-1-cs-18": {
       "approach": "With $U$ having a unit diagonal (Crout form), multiply a general lower $L$ by a unit upper $U$ and match entries in order.",

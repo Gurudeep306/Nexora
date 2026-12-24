@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-port",
+  "title": "Which program gets it?",
+  "hint": "The address finds the machine. The port finds the program."
+}

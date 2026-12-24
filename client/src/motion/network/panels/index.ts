@@ -13,13 +13,14 @@ import { layout as numbers } from './line.ts'
 import { layout as map, problems as mapProblems } from './map.ts'
 import { layout as plot } from './plot.ts'
 import { layout as ruler, rulerProblems } from './ruler.ts'
+import { layout as states, stateProblems } from './states.ts'
 import { layout as table } from './table.ts'
 import { layout as time } from './time.ts'
 import { layout as unit } from './unit.ts'
 
-const KINDS = { map, time, lanes, ruler, line: numbers, header, bits, unit, table, formula, plot } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
+const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot, states, lanes } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
 /** What is wrong with one step of a panel, by kind. */
-const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems }
+const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems, states: stateProblems }
 
 const TITLE = 24
 const BELOW = 26

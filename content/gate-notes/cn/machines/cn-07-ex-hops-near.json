@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/hops",
+  "title": "Only a switch between",
+  "data": {
+    "trips": [
+      "near"
+    ]
+  }
+}

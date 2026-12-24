@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/sink",
+  "title": "100 bytes over UDP",
+  "data": {
+    "bytes": 100,
+    "transport": "UDP",
+    "only": "down"
+  }
+}

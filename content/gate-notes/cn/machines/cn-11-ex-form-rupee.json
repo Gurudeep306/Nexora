@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/utf8",
+ "title": "The rupee sign",
+ "data": {
+  "tries": [
+   "₹"
+  ]
+ }
+}

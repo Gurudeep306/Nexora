@@ -36,14 +36,16 @@ export function texSize(tex: string): { w: number; h: number } {
         const k = name === 'dfrac' ? 1 : 0.95
         w += Math.max(a.w, b.w) * k + 0.3
         h = Math.max(h, (a.h + b.h) * k * 0.92)
-      } else if (/^(text|mathrm|mathbf|operatorname|textbf)$/.test(name)) w += group().length * 0.5
+      } else if (/^(text|mathrm|mathbf|mathtt|operatorname|textbf)$/.test(name)) w += group().length * 0.5
       else if (name === 'now') {
         const a = texSize(group())
         w += a.w
         h = Math.max(h, a.h)
+      } else if (name === 'bmod' || name === 'pmod') {
+        w += name === 'bmod' ? 2.5 : 3.6 + texSize(group()).w
       } else if (name === 'sqrt') w += texSize(group()).w + 0.9
       else if (/^(left|right|big|Big|bigl|bigr|displaystyle|,|;|!|quad)$/.test(name)) w += name === 'quad' ? 1 : name === ';' || name === ',' ? 0.2 : 0
-      else if (/^(times|cdot|approx|le|ge|leq|geq|ne|to|Rightarrow|div|pm)$/.test(name)) w += 1.25
+      else if (/^(times|cdot|approx|le|ge|leq|geq|ne|to|equiv|Rightarrow|div|pm)$/.test(name)) w += 1.25
       else w += name.length > 3 && /^(min|max|log)/.test(name) ? 1.8 : name === 'min' || name === 'max' || name === 'log' ? 1.8 : 0.62
     } else if (c === '_' || c === '^') {
       i++
@@ -62,7 +64,7 @@ export const layout: Layout<FormulaPanel> = (steps, width) => {
   const hs = ids.map((id) => Math.max(...steps.flatMap((s) => s.lines.filter((l) => l.id === id).map((l) => size(l.tex).h))) * EM + 10)
   const most = Math.max(...steps.map((s) => s.lines.reduce((a, l) => a + hs[ids.indexOf(l.id)], 0)))
   return {
-    need: Math.max(...steps.flatMap((s) => s.lines.map((l) => size(l.tex).w))) * EM * 0.92,
+    need: Math.max(...steps.flatMap((s) => s.lines.map((l) => size(l.tex).w))) * EM * 0.9,
     h: most,
     steps: steps.map((s) => {
       let y = 0

@@ -263,6 +263,17 @@ export interface RulerPanel extends Base {
   edges?: { id: string; name: string; at: number; side?: 'start' | 'end'; tone?: Tone }[]
 }
 
+/** A state diagram with a marker for each machine in it. */
+export interface StatesPanel extends Base {
+  kind: 'states'
+  /** The id is the name; `short` is used where the names do not fit beside each other. */
+  boxes: { id: string; short?: string; at: [col: number, row: number]; tone?: Tone }[]
+  /** `bend`: round the boxes in between. */
+  arrows: { a: string; b: string; bend?: boolean; tone?: Tone }[]
+  /** `name` is one letter; two markers in one state stand side by side. */
+  markers: { id: string; name: string; at: string; side?: 'left' | 'right'; tone?: Tone }[]
+}
+
 /* ------------------------------------------------------ formula and curve */
 
 /** KaTeX lines. `\now{…}` lights the term this step is about. A line that changes keeps its id. */
@@ -323,7 +334,7 @@ export interface LanesPanel extends Base {
   now?: number
 }
 
-export type Panel = LanesPanel | MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel
+export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */

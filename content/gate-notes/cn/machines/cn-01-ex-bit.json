@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/wire",
+  "title": "Bits of 20 metres",
+  "data": {
+    "bytes": 1500,
+    "mbps": 10,
+    "km": 1000
+  }
+}

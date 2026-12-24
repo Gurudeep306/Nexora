@@ -1,0 +1,30 @@
+{
+ "kind": "network",
+ "view": "routing/rounds",
+ "title": "Everybody sends to its neighbours",
+ "hint": "Watch ∞ turn into numbers, one link further in each round.",
+ "data": {
+  "nets": [
+   {
+    "name": "Four routers",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "C D 1",
+     "A D 9"
+    ]
+   },
+   {
+    "name": "Five routers",
+    "lines": [
+     "A B 2",
+     "A C 5",
+     "B C 1",
+     "B D 7",
+     "C D 3",
+     "D E 1"
+    ]
+   }
+  ]
+ }
+}

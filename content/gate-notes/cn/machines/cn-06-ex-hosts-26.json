@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/mask",
+  "title": "Six host bits",
+  "data": {
+    "tries": [
+      "198.51.100.130"
+    ],
+    "length": 26
+  }
+}

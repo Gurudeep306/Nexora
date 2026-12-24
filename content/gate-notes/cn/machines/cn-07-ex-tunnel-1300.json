@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/tunnel",
+  "title": "The narrowest IPv4 path",
+  "data": {
+    "mtu": 1300
+  }
+}

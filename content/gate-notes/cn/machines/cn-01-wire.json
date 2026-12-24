@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "layers/wire",
+  "title": "The wire fills with bits",
+  "hint": "The curve goes flat when the first bit lands.",
+  "data": {
+    "bytes": 1500,
+    "mbps": 10,
+    "km": 2000,
+    "free": [
+      "mbps",
+      "km"
+    ]
+  },
+  "wide": true
+}

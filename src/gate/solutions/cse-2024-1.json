@@ -4060,7 +4060,7 @@
           "reason": "$16.000 = 2Nt$: Q storing the whole file before forwarding (or no overlap of the two links) — contradicts \"Q can simultaneously receive and transmit\"."
         }
       ],
-      "shortcut": "$(N + \\text{hops} - 1) \\times \\frac{L}{R} = (1000 + 2 - 1) \\times 8\\ \\text{ms} = 8.008$ s.",
+      "shortcut": "P needs $8$ s to push the whole file out. The last chunk then crosses one more link: $8 + 0.008 = 8.008$ s, (B).\n\n- **Works when:** chunks are sent without gaps over links of one rate. Each further link adds one chunk time.\n- **Fails when:** the file travels as one chunk. Then Q must wait for all of it, and the answer is $16$ s.",
       "pitfalls": [
         "Forgetting the last chunk's extra hop (8.000).",
         "Ignoring that Q receives and transmits at the same time, doubling the time (16.000).",
@@ -7393,7 +7393,7 @@
         "number": 40,
         "matchesKey": true
       },
-      "shortcut": "R2 gets exactly the hosts in $128$–$191$ (inside .128/25 but outside .192/26): .132 and .191 → $40$ packets.",
+      "shortcut": "Cut the last octet at 64, 128 and 192. R2 owns only 128 to 191, because from 192 on R4 is longer. 132 and 191 are there: $2 \\times 20 = 40$.\n\n- **Works when:** all rows share the first three octets.\n- **Fails when:** you count every host in the /25. 205 is in it too, but goes to R4.",
       "pitfalls": [
         "Sending .205 to R2 because it is in .128/25 — the /26 entry .192 is longer and wins (R4).",
         "Sending .191 to R4 — .192/26 starts at 192, so 191 is outside it.",

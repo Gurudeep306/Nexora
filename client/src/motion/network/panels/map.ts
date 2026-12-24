@@ -3,7 +3,7 @@
   on the links. A map too wide for the stage turns: columns become rows.
 */
 import { textWidth } from '../../layout.ts'
-import type { MapLink, MapNode, MapPacket, MapPanel } from '../picture.ts'
+import type { Layer, MapLink, MapNode, MapPacket, MapPanel } from '../picture.ts'
 import { line, type Item, type Layout, type Pt } from './item.ts'
 
 export const ART = { w: 52, h: 40 }
@@ -36,7 +36,9 @@ function plan(steps: MapPanel[], width: number, turned: boolean) {
   const more = cols > 1 ? Math.max(0, Math.min(turned ? 70 : 90, (width - need) / (cols - 1))) : 0
   const used = need + more * (cols - 1)
   const text = NAME + (all.some((n) => n.note) ? NOTE : 0)
-  const between = turned ? (label ? 40 : 32) + ports * 0.6 : 34
+  // Packets waiting at one machine stand on each other.
+  const pile = Math.max(1, ...steps.map((s) => Math.max(0, ...s.nodes.map((n) => (s.packets ?? []).filter((p) => p.at === n.id).length)))) - 1
+  const between = (turned ? (label ? 40 : 32) + ports * 0.6 : 34) + (rows > 1 ? pile * (PKT + 3) : 0)
   const pitch = ART.h + text + between
   const left = Math.max(0, (width - used) / 2)
   const xs = wide.map((w, c) => left + wide.slice(0, c).reduce((a, b) => a + b, 0) + c * (gap + more) + w / 2)
@@ -44,7 +46,7 @@ function plan(steps: MapPanel[], width: number, turned: boolean) {
     const [a, b] = [Math.floor(v), Math.ceil(v)]
     return xs[a] + (xs[Math.min(b, xs.length - 1)] - xs[a]) * (v - a)
   }
-  const top = PKT + 6
+  const top = PKT + 6 + pile * (PKT + 3)
   const spots = new Map<string, Spot>([...nodes].map(([id, n]) => [id, { x: mid(n.at[0]), y: top + ART.h / 2 + n.at[1] * pitch, w: Math.max(nameW(n.name), n.note ? noteW(n.note) : 0), h: NAME + (n.note ? NOTE : 0), name: n.name, part: n.part }]))
   return { spots, need, h: top + rows * pitch - between + 4 }
 }
@@ -63,6 +65,9 @@ export const layout: Layout<MapPanel> = (steps, width) => {
   const flat = plan(steps, width, false)
   const turned = flat.need > width && steps[0].turn !== false
   const { spots, need, h } = turned ? plan(steps, width, true) : flat
+  /** Links on which a packet stops somewhere in the run, with its width: their labels stand clear of it. */
+  const busy = new Map<string, number>()
+  for (const p of steps.flatMap((s) => s.packets ?? [])) if (typeof p.at !== 'string') for (const k of [`${p.at[0]}.${p.at[1]}`, `${p.at[1]}.${p.at[0]}`]) busy.set(k, Math.max(busy.get(k) ?? 0, pieces(p).reduce((a, g) => a + g.w, 0)))
   /** The camera: how a point of the whole map stands in this step's view. */
   const camera = (focus?: string[]) => {
     const seen = (focus ?? []).map((f) => spots.get(f)).filter((s) => s !== undefined)
@@ -96,7 +101,7 @@ export const layout: Layout<MapPanel> = (steps, width) => {
         const [p, q] = [moved(a), moved(b)]
         return [edge(p, [q.x, q.y]), edge(q, [p.x, p.y])]
       }
-      for (const l of s.links) out.push(...linkItems(l, ends(l.a, l.b), here))
+      for (const l of s.links) out.push(...linkItems(l, ends(l.a, l.b), here, busy.get(`${l.a}.${l.b}`) ?? 0, width))
       for (const n of s.nodes) {
         if (!here.has(n.id)) continue
         const p = moved(n.id)
@@ -115,7 +120,7 @@ export const layout: Layout<MapPanel> = (steps, width) => {
   }
 }
 
-function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>): Item[] {
+function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number, width: number): Item[] {
   if (!here.has(l.a) && !here.has(l.b)) return []
   // Only one end in view: the wire runs a little way towards the other.
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
@@ -131,7 +136,9 @@ function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>): Item[] {
   } else out.push({ k: 'path', id, cls: l.state === 'wireless' ? 'nt-wire nt-air' : l.state === 'blocked' ? 'nt-wire nt-shut' : 'nt-wire', tone: l.tone, d: line(p, q) })
   if (l.state === 'blocked') out.push({ k: 'path', id: `${id}.bar`, cls: 'nt-cross', tone: 'bad', d: line([m[0] - uy * 8, m[1] + ux * 8], [m[0] + uy * 8, m[1] - ux * 8]) })
   const upright = Math.abs(uy) > Math.abs(ux)
-  if (l.label && here.has(l.a) && here.has(l.b)) out.push({ k: 'text', id: `${id}.label`, cls: 'nt-label', tone: l.tone, t: l.label, ...(upright ? { x: m[0] + 9, y: m[1] } : { x: m[0], y: m[1] + 11, anchor: 'middle' as const }) })
+  const aside = Math.max(9, busy ? busy / 2 + 6 : 0)
+  const fits = m[0] + aside + labelW(l.label ?? '') <= width
+  if (l.label && here.has(l.a) && here.has(l.b)) out.push({ k: 'text', id: `${id}.label`, cls: 'nt-label', tone: l.tone, t: l.label, ...(upright ? { x: m[0] + (fits ? aside : 9), y: m[1] } : { x: m[0], y: m[1] + (busy ? PKT / 2 + 9 : 11), anchor: 'middle' as const }) })
   l.ports?.forEach((port, i) => {
     if (port === undefined || !here.has(i ? l.b : l.a)) return
     const c: Pt = i ? [q[0] - ux * 9, q[1] - uy * 9] : [p[0] + ux * 9, p[1] + uy * 9]
@@ -141,9 +148,13 @@ function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>): Item[] {
   return out
 }
 
+/** The parts of a packet as they are drawn. Of a layer that is there twice (IP inside IP) the inner one keeps the plain id. */
+const pieces = (p: MapPacket): { id: string; layer?: Layer; name: string; w: number }[] =>
+  (p.segs?.map((g, i, all) => ({ id: all.slice(i + 1).some((o) => o.layer === g.layer) ? `${g.layer}${i}` : g.layer, layer: g.layer, name: g.name })) ?? [{ id: 'body', name: p.name ?? '' }]).map((g) => ({ ...g, w: Math.max(18, textWidth(g.name, 11, false) + 10) }))
+
 export function packetItems(p: MapPacket, taken: { x: number; y: number; w: number }[], moved: (id: string) => { x: number; y: number }, ends: (a: string, b: string) => [Pt, Pt], width: number): Item[] {
-  const segs = p.segs?.map((g) => ({ id: g.layer, layer: g.layer, name: g.name })) ?? [{ id: 'body', layer: undefined, name: p.name ?? '' }]
-  const ws = segs.map((g) => Math.max(18, textWidth(g.name, 11, false) + 10))
+  const segs = pieces(p)
+  const ws = segs.map((g) => g.w)
   const w = ws.reduce((a, b) => a + b, 0)
   const onto = (at: MapPacket['at']): Pt => {
     if (typeof at === 'string') {
@@ -156,7 +167,10 @@ export function packetItems(p: MapPacket, taken: { x: number; y: number; w: numb
   const [fx, fy] = onto(p.at)
   const x = Math.max(w / 2, Math.min(width - w / 2, fx))
   let y = fy
-  while (taken.some((t) => Math.abs(t.x - x) < (t.w + w) / 2 + 3 && Math.abs(t.y - y) < PKT + 1)) y += PKT + 3
+  const hit = () => taken.some((t) => Math.abs(t.x - x) < (t.w + w) / 2 + 3 && Math.abs(t.y - y) < PKT + 1)
+  // At a machine they pile up; where there is no room above, and on a link, the next one stands lower.
+  if (typeof p.at === 'string') while (hit() && y > PKT * 1.5) y -= PKT + 3
+  while (hit()) y += PKT + 3
   taken.push({ x, y, w })
   // Along the wires: out of the picture of each machine on the way, and through it.
   const path = p.via ?? []

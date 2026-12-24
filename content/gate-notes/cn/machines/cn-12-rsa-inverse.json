@@ -1,0 +1,22 @@
+{
+ "kind": "network",
+ "view": "security/inverse",
+ "title": "From e to d",
+ "hint": "Try the other pairs.",
+ "data": {
+  "tries": [
+   [
+    7,
+    40
+   ],
+   [
+    5,
+    72
+   ],
+   [
+    35,
+    192
+   ]
+  ]
+ }
+}
