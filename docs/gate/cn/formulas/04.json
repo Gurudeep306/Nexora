@@ -138,5 +138,45 @@
     "lesson": "csma-cd",
     "derive": "fig-station",
     "example": "ex-station"
+  },
+  {
+    "id": "backoff-window",
+    "name": "Slots to choose from after k collisions",
+    "tex": "2^{\\min(k,\\,10)}\\ \\text{slots, from } 0",
+    "when": "k counts the collisions of this frame; after 16 the frame is given up",
+    "wrong": "counting the collisions of the host and not of the frame",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-race",
+    "example": "ex-race-wait"
+  },
+  {
+    "id": "backoff-race",
+    "name": "Who wins the backoff race",
+    "tex": "P(\\text{A first}) = 1 - \\frac{m+1}{2n},\\quad P(\\text{tie}) = \\frac{1}{n}",
+    "when": "A picks from m slots, B from n, and m is not above n",
+    "wrong": "forgetting that equal picks are a new collision",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-race",
+    "example": "ex-race"
+  },
+  {
+    "id": "capture",
+    "name": "The last winner wins again",
+    "tex": "1 - \\frac{3}{2^{k+1}}",
+    "when": "B's frame has had k collisions, A's new frame one",
+    "wrong": "letting the winner's count go on",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-capture",
+    "example": "ex-capture"
+  },
+  {
+    "id": "csma-cd-efficiency",
+    "name": "Efficiency of CSMA/CD",
+    "tex": "\\eta = \\frac{1}{1 + 6.44\\,a}",
+    "when": "many hosts at their best p, one slot is 2 T_p, and the last bit's trip is counted",
+    "wrong": "5.44, 3.44 and 5 cut the cycle in another way: use the one in the question",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-cost",
+    "example": "ex-cost"
   }
 ]

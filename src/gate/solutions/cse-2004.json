@@ -3658,6 +3658,7 @@
       "verification": "The subquery has its own FROM with no WHERE and no reference to the outer row."
     },
     "cse-2004-cs-54": {
+      "shortcut": "A has a new frame: 1 collision, 2 slots. B still has the old one: 2 collisions, 4 slots. A is first with $1 - \\frac{2 + 1}{2 \\cdot 4} = \\frac{5}{8}$.\n\n- **Works when:** A picks from the smaller window.\n- **Fails when:** the first race was a tie. Then both frames have 2 collisions, and both windows have 4 slots.",
       "approach": "In binary exponential backoff, after its k-th collision a station picks uniformly from $\\{0,\\dots,2^k-1\\}$. A succeeded, so its counter resets (1st collision: {0,1}); B is on its 2nd collision ({0,1,2,3}). A wins if its slot is strictly smaller.",
       "concepts": [
         "CSMA/CD",

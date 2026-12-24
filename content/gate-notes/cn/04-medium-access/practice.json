@@ -771,5 +771,172 @@
    "trap-jam"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On an Ethernet, A's frame has had 2 collisions and B's frame has had 3. Both now pick a backoff slot. What is the probability that A sends first, without a new collision? (Answer to four decimals.)",
+  "answer": [
+   0.687,
+   0.688
+  ],
+  "solution": [
+   "A picks from 4 slots, B from 8: 32 pairs.",
+   "A picks 0, 1, 2, 3: B may be later in 7, 6, 5, 4 slots. That makes 22 pairs.",
+   "$22 / 32 = 0.6875$."
+  ],
+  "concept": "Count the pairs in which A's slot is smaller.",
+  "common_wrong": [
+   {
+    "answer": 0.8125,
+    "why": "This lets A pick from 2 slots, but its frame has had 2 collisions."
+   },
+   {
+    "answer": 0.84375,
+    "why": "This is $1 - 5/32$. The rule divides by $2n = 16$."
+   }
+  ],
+  "blocks": [
+   "fig-race",
+   "trick-race"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about binary exponential backoff on 10 Mbps Ethernet (slot of 51.2 µs) are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "After 12 collisions a host picks from 1024 slots"
+   },
+   {
+    "l": "B",
+    "t": "After a collision a host always waits at least one slot"
+   },
+   {
+    "l": "C",
+    "t": "After the 2nd collision a host waits at most 153.6 µs"
+   },
+   {
+    "l": "D",
+    "t": "If two frames have had 3 collisions each, their next picks are equal with probability 1/4"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the exponent stops at 10, so 12 collisions still give 1024 slots.",
+   "B: slot 0 is allowed, so a host may try again at once.",
+   "C: after 2 collisions the largest pick is 3, and $3 \\cdot 51.2 = 153.6$ µs.",
+   "D: two hosts with 3 collisions each tie with $1/8$, not $1/4$."
+  ],
+  "concept": "The window is $0$ to $2^k - 1$ with $k$ at most 10.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "With equal windows of $n$ slots the chance of a tie is $1/n$, and here $n = 8$."
+   }
+  ],
+  "blocks": [
+   "fig-race",
+   "ex-race-wait"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A and B are the only hosts on an Ethernet, and both always have frames to send. A has won the first three backoff races, with no ties. What is the probability that B wins the fourth race at its first try? (Answer to four decimals.)",
+  "answer": [
+   0.031,
+   0.032
+  ],
+  "solution": [
+   "A has a new frame with 1 collision: 2 slots. B's frame has 4 collisions: 16 slots.",
+   "B is first only when B picks 0 and A picks 1: one pair of $2 \\cdot 16 = 32$.",
+   "$1 / 32 = 0.03125$."
+  ],
+  "concept": "Capture: the loser's window doubles with every lost race.",
+  "common_wrong": [
+   {
+    "answer": 0.0625,
+    "why": "This is the chance of a tie, 1/16."
+   },
+   {
+    "answer": 0.25,
+    "why": "This would be right if B's count started again as well."
+   }
+  ],
+  "blocks": [
+   "fig-capture",
+   "trick-new-frame"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A CSMA/CD network has 1 km of cable, a signal speed of $2 \\times 10^8$ m/s, a rate of 10 Mbps and frames of 1000 bits. With $\\eta = 1 / (1 + 6.44 a)$, what is its efficiency in percent? (Answer to one decimal.)",
+  "answer": [
+   75.5,
+   75.8
+  ],
+  "solution": [
+   "$T_p = 5$ µs and $T_t = 100$ µs, so $a = 0.05$.",
+   "$1 / (1 + 0.322) = 0.756$."
+  ],
+  "concept": "Everything goes through $a = T_p / T_t$.",
+  "common_wrong": [
+   {
+    "answer": 60.8,
+    "why": "This uses the round trip in $a$. The formula has counted it already."
+   },
+   {
+    "answer": 95.2,
+    "why": "This is $1 / (1 + a)$: it forgets the contention."
+   }
+  ],
+  "blocks": [
+   "fig-cost",
+   "ex-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 100 Mbps CSMA/CD network has 500 m of cable, and signals travel at $2 \\times 10^8$ m/s. Use $\\eta = 1 / (1 + 6.44 a)$. How many bits must a frame have at least for an efficiency of 80%?",
+  "answer": 6440,
+  "solution": [
+   "$1 / \\eta = 1.25$, so $6.44 a = 0.25$.",
+   "$T_p = 2.5$ µs, so $T_t = 6.44 \\cdot 2.5 / 0.25 = 64.4$ µs.",
+   "$64.4 \\cdot 100 = 6440$ bits."
+  ],
+  "concept": "Solve for $a$ first, then for the frame time, then for the bits.",
+  "common_wrong": [
+   {
+    "answer": 500,
+    "why": "This is the smallest frame for noticing collisions. Its efficiency is only 24%."
+   },
+   {
+    "answer": 805,
+    "why": "This is the size in bytes. The question asks for bits."
+   }
+  ],
+  "blocks": [
+   "fig-cost",
+   "trick-only-a",
+   "ex-cost-least"
+  ],
+  "source": "nexora"
  }
 ]
