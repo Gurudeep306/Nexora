@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/walk",
+ "title": "Four pairs in all",
+ "data": {
+  "names": [
+   "www.example.com"
+  ]
+ }
+}

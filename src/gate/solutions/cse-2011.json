@@ -759,7 +759,8 @@
       "pitfalls": [
         "Using SMTP for retrieval — SMTP only pushes mail toward a server."
       ],
-      "verification": "Each option has exactly one protocol per activity; only (C) has a push protocol for m1 and a pull protocol for m2."
+      "verification": "Each option has exactly one protocol per activity; only (C) has a push protocol for m1 and a pull protocol for m2.",
+      "shortcut": "Take the surest one first: a browser speaks HTTP, so m3 leaves B and C. Downloading mail is POP, not FTP: C.\n\n- **Works when:** one activity fixes its protocol alone.\n- **Fails when:** it says only “read mail”. Without the word browser it may be POP3 or IMAP."
     },
     "cse-2011-cs-5": {
       "approach": "Write the total cost (development + 5 years of maintenance) of each language as a function of the L1 line count $x$, remembering that L2 needs $2x$ lines, and equate.",

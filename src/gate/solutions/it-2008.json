@@ -1206,7 +1206,8 @@
       "pitfalls": [
         "A proxy can also cache, but DNS cannot act as a firewall, so the only consistent assignment is I-a, IV-b."
       ],
-      "verification": "Eliminated A, B by II/III; D by the impossible DNS–firewall pairing."
+      "verification": "Eliminated A, B by II/III; D by the impossible DNS–firewall pairing.",
+      "shortcut": "Start with II: KaZaA and DC++ share files between users, so c. Then III: SLIP is the older brother of PPP, d. C and D are left. DNS stores answers, so IV is b: C.\n\n- **Works when:** the sure pairs are taken first.\n- **Fails when:** you begin with the proxy. It fits both caching and firewall."
     },
     "it-2008-it-21": {
       "approach": "Concept tested: **moving ∃ out of a hypothesis flips it**: (∃x α(x)) → β ≡ ∀x(α(x) → β) when β has no free x.",

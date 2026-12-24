@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/mail",
+ "title": "Browser at both ends",
+ "data": {
+  "writers": [
+   "web"
+  ],
+  "readers": [
+   "web"
+  ]
+ }
+}

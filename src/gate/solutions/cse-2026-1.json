@@ -2176,7 +2176,7 @@
           "reason": "Persistence is per server, so several pages on the same server can be fetched over one connection."
         }
       ],
-      "shortcut": "1.1 = persistent + pipelined, both bounded by \"same server\". Anything crossing servers on one connection is false.",
+      "shortcut": "Test the servers first: a TCP connection has two fixed ends, so B is false. The others stay with one server: A and D are the open connection, C is pipelining.\n\n- **Works when:** the version is 1.1, where both are allowed.\n- **Fails when:** the version is 1.0. There the connection closes after one file, unless keep-alive is agreed on.",
       "pitfalls": [
         "Reading (B) as true because HTTP 1.1 is \"persistent\" — persistence never spans servers.",
         "Confusing pipelining (C) with HTTP/2 multiplexing; pipelining is already in HTTP 1.1."

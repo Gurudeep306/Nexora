@@ -1,0 +1,78 @@
+{
+ "kind": "network",
+ "view": "apps/read",
+ "title": "Four answers",
+ "data": {
+  "talks": [
+   {
+    "name": "200",
+    "from": "The server",
+    "lines": [
+     [
+      "HTTP/1.1 200 OK",
+      "Success",
+      "The first digit is 2: it worked. The file follows."
+     ],
+     [
+      "",
+      "An empty line",
+      "The header ends."
+     ]
+    ]
+   },
+   {
+    "name": "301",
+    "from": "The server",
+    "lines": [
+     [
+      "HTTP/1.1 301 Moved",
+      "Look elsewhere",
+      "The first digit is 3: the browser has something more to do."
+     ],
+     [
+      "Location: /new.html",
+      "The new place",
+      "The browser sends a second GET, for this address. That costs one more RTT."
+     ],
+     [
+      "",
+      "An empty line",
+      "The header ends."
+     ]
+    ]
+   },
+   {
+    "name": "304",
+    "from": "The server",
+    "lines": [
+     [
+      "HTTP/1.1 304 Not Modified",
+      "Your copy is right",
+      "The answer to a conditional GET. No file follows."
+     ],
+     [
+      "",
+      "An empty line",
+      "The header ends."
+     ]
+    ]
+   },
+   {
+    "name": "404",
+    "from": "The server",
+    "lines": [
+     [
+      "HTTP/1.1 404 Not Found",
+      "No such file",
+      "The first digit is 4: the request was wrong. A 5 would mean that the server failed."
+     ],
+     [
+      "",
+      "An empty line",
+      "The header ends."
+     ]
+    ]
+   }
+  ]
+ }
+}

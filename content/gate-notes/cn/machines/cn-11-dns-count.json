@@ -1,0 +1,18 @@
+{
+ "kind": "network",
+ "view": "apps/walk",
+ "title": "One pair for each zone",
+ "hint": "Type a name. Every part before the host is taken as a zone of its own.",
+ "data": {
+  "names": [
+   "www.example.com",
+   "www.cse.example.edu"
+  ],
+  "known": [
+   0,
+   1,
+   2,
+   3
+  ]
+ }
+}

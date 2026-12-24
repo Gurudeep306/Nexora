@@ -1,0 +1,26 @@
+{
+ "kind": "network",
+ "view": "security/rsa",
+ "title": "RSA from two primes to the message",
+ "hint": "Change the message, or take other primes.",
+ "data": {
+  "sets": [
+   {
+    "p": 3,
+    "q": 11,
+    "e": 3
+   },
+   {
+    "p": 5,
+    "q": 11,
+    "e": 7
+   },
+   {
+    "p": 7,
+    "q": 13,
+    "e": 5
+   }
+  ],
+  "m": 4
+ }
+}

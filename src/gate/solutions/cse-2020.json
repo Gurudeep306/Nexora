@@ -2281,7 +2281,8 @@
       "pitfalls": [
         "Answering 1 (that is persistent HTTP) or counting the text separately from the HTML file."
       ],
-      "verification": "Persistent mode would need 1; non-persistent needs one per object = 6."
+      "verification": "Persistent mode would need 1; non-persistent needs one per object = 6.",
+      "shortcut": "Count files: one HTML file, which holds the text, and five images. Six files, one connection each: 6.\n\n- **Works when:** the mode is non-persistent and the cache is empty.\n- **Fails when:** the mode is persistent. Then count servers: 1 here."
     },
     "cse-2020-cs-26": {
       "approach": "Use Rice's theorem for non-trivial properties of L(M); a question about a bounded number of steps is decidable by direct simulation.",

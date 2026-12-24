@@ -44,12 +44,12 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 8 | Routing | `08-routing` | Topic 5 | 7 | 17 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
-| 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 14 | 16 | 5 |
-| 12 | Network security | `12-network-security` | Topic 7 | 2 | 8 | 18 | 5 |
+| 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 17 | 5 |
+| 12 | Network security | `12-network-security` | Topic 7 | 2 | 7 | 17 | 5 |
 | 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
 | 15 | The physical layer | `15-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
-| | **Total** | | | **72** | **219** | **262** | **88** |
+| | **Total** | | | **72** | **224** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -927,9 +927,10 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which protocol says this? | Real conversations roll by; the reader names the protocol from its words | `it-2005-cs-25` `it-2006-cs-18` `it-2008-it-20` `cse-2010-cs-16` |
-| State, ports and connections | Each protocol is asked the same four questions; the table fills | `cse-2007-cs-20` `it-2007-cs-69` `cse-2015-1-cs-17` **`cse-2016-1-cs-25`** |
-| Remote login, management and time | SSH and Telnet type the same password, one of them readable on the wire; SNMP asks a router for its counters | — |
+| Which protocol says this? | Lines from the wire; the reader names the protocol from its words | `it-2005-cs-25` `it-2006-cs-18` |
+| Transport, port, memory, connections | Each protocol is asked the same four questions; the table fills | `cse-2007-cs-20` `it-2007-cs-69` `cse-2015-1-cs-17` **`cse-2016-1-cs-25`** |
+| One server, or peers? | A file for N receivers: who has how much to send, and who decides the time | `it-2008-it-20` `cse-2010-cs-16` |
+| Login, counters and clocks | SSH and Telnet type the same password, one of them readable on the wire; SNMP asks a router for its counters | — |
 
 ### cn-11-02-dns · DNS
 
@@ -942,7 +943,10 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| How many queries? | The resolver walks from the root down the name; caches cut the walk; the reader types a name | **`cse-2022-cs-25`** |
+| Who asks whom? | The resolver runs to every server, or every server passes the question on; one switch | — |
+| How many queries? | The resolver walks from the root down the name; the reader types a name | **`cse-2022-cs-25`** |
+| What does the cache save? | A cache with TTLs running down; each new name starts at its longest known ending | — |
+| Which record answers? | A zone file; name and type must fit, an alias sends the search on | — |
 | From address to name | The address is turned round and walked down under in-addr.arpa | `it-2005-cs-77` |
 
 ### cn-11-03-http · HTTP
@@ -956,9 +960,10 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| How many connections and round trips? | A page with objects, over one connection each, over several at once, over one kept open, and piped | `cse-2014-2-cs-28` **`cse-2020-cs-25`** |
-| True or false about HTTP | Request and answer opened line by line | `it-2004-it-24` **`cse-2026-1-cs-9`** |
-| Cookies, caches and proxies | A server without memory gets it back through a cookie; a second visit asks 'changed since?' and saves the page | — |
+| How many requests, how many connections? | The page and its objects as files; each gets a request, and an open connection to its server or a new one | `cse-2014-2-cs-28` **`cse-2020-cs-25`** |
+| How many round trips? | One lane for each connection, one block for each RTT: a connection each, several at once, one kept open, and piped | — |
+| True or false about HTTP | Request and answer opened line by line; a cookie gives a server without memory its memory back | `it-2004-it-24` **`cse-2026-1-cs-9`** |
+| What does a cache save? | A cache or proxy between browser and server: hit, miss, and the question “changed since then?” | — |
 
 ### cn-11-04-email-and-ftp · Email and FTP
 
@@ -967,11 +972,12 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 - Needs first: application-protocols
 - `pyq_topics`: cn/application
 - Traps: SMTP pushes, POP3 and IMAP pull; web mail uses HTTP at both ends.
-- PYQs: 2
+- PYQs: 3
 
 | Category | The animation | PYQs |
 |---|---|---|
 | Which protocol on this leg? | A mail travels from writer to reader; each leg lights with its protocol | `cse-2011-cs-4` **`cse-2019-cs-16`** |
+| How long is an attachment? | Three bytes are cut into four pieces of 6 bits, and each gets its letter | `it-2007-cs-70` |
 | Two connections of FTP | Commands stay on one connection, each file opens another | — |
 
 ### cn-11-05-session-and-presentation · The session and presentation layers
@@ -1014,14 +1020,13 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 - Needs first: secret-and-public-keys
 - `pyq_topics`: cn/security
 - Traps: A hash can have collisions; an outsider sees addresses even when the content is encrypted.
-- PYQs: 11
+- PYQs: 10
 
 | Category | The animation | PYQs |
 |---|---|---|
 | Hashes | Long messages fall into few boxes; two of them share one | `it-2006-cs-20` `it-2007-cs-15` `cse-2014-1-cs-24` |
 | Sign and check | The digest is locked with the sender's private key; anyone opens it with the public one | `cse-2013-cs-13` **`cse-2016-1-cs-52`** **`cse-2016-2-cs-23`** **`cse-2017-1-cs-15`** |
 | What can the box in the middle see? | The same packet at a switch, a router, a layer-4 firewall and a proxy, each with its headers lit | `it-2007-cs-18` `cse-2011-cs-2` `cse-2014-2-cs-27` |
-| Base64 | Bytes are cut again into groups of six | `it-2007-cs-70` |
 | TLS, IPsec and the VPN | Where the lock sits: inside the segment, or around the whole packet; the parts of the course come together in one handshake | — |
 
 ## Chapter 13: The whole journey

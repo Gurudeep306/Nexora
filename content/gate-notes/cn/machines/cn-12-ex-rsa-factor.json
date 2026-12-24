@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "security/factor",
+ "title": "The primes come out of φ",
+ "data": {
+  "tries": [
+   [
+    143,
+    120
+   ],
+   [
+    3007,
+    2880
+   ]
+  ]
+ }
+}

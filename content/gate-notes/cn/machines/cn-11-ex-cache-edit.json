@@ -1,0 +1,28 @@
+{
+ "kind": "network",
+ "view": "apps/cache",
+ "title": "Edited in between",
+ "data": {
+  "wants": [
+   {
+    "at": 0,
+    "file": "news"
+   },
+   {
+    "at": 12,
+    "file": "news"
+   },
+   {
+    "at": 30,
+    "file": "news"
+   }
+  ],
+  "edits": [
+   {
+    "at": 5,
+    "file": "news"
+   }
+  ],
+  "fresh": 20
+ }
+}

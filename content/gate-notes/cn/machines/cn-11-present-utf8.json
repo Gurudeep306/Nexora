@@ -1,0 +1,14 @@
+{
+ "kind": "network",
+ "view": "apps/utf8",
+ "title": "One character, one to four bytes",
+ "hint": "Type any character, in any script.",
+ "data": {
+  "tries": [
+   "अ",
+   "A",
+   "é",
+   "😀"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "apps/walk",
+ "title": "Four parts, three zones",
+ "data": {
+  "names": [
+   "mail.cs.example.edu"
+  ],
+  "zones": {
+   "mail.cs.example.edu": [
+    ".",
+    "edu",
+    "example.edu"
+   ]
+  }
+ }
+}

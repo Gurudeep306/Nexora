@@ -1,0 +1,15 @@
+{
+ "kind": "network",
+ "view": "security/dh",
+ "title": "Modulus 11, base 2",
+ "data": {
+  "groups": [
+   [
+    11,
+    2
+   ]
+  ],
+  "a": 4,
+  "b": 7
+ }
+}
