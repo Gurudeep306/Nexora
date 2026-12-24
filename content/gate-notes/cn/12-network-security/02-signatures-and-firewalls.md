@@ -16,7 +16,7 @@ sources:
 updated: "2026-12-24"
 ---
 
-Your bank gets a message: “Pay 5,000 to Eve. Yours, Asha.” It was perfectly encrypted with the bank's public key. Should the bank pay?
+Your bank gets a message: “Pay 500 to Eve. Yours, Asha.” It was perfectly encrypted with the bank's public key. Should the bank pay?
 
 *Scope: GATE support.* The [last lesson](lesson:secret-and-public-keys) kept a message secret. But anyone can use a public key, so secrecy says nothing about the sender.
 

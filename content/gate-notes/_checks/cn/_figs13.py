@@ -82,9 +82,9 @@ FIGS["cn-13-story-hostel"] = tell("First evening in a new hostel", "What must yo
 FIGS["cn-13-story-parcel"] = tell("One parcel, three trucks", "What stays on the parcel, and what is new for each truck?",
     [("you", "person", "Asha", (0, 0)), ("a", "post", "Depot 1", (1, 0)), ("b", "post", "Depot 2", (2, 0)), ("ben", "house", "Ben", (3, 0))], [("you", "a"), ("a", "b"), ("b", "ben")], [
     S("The label says Ben", "Asha writes sender and receiver on the parcel. She does not know the way, only the nearest depot.", {"you": "to Ben"}, result="the label is for the whole trip"),
-    S("First truck", "The driver has a sheet of his own: from Asha to depot 1. He does not care for Ben at all.", {"you": "sheet 1"}, [P("p", ("you", "a", .5), "parcel", "now")]),
-    S("Depot 1 reads the label", "It throws the old sheet away, looks for the next depot, and writes a new sheet: depot 1 to depot 2.", {"a": "sheet 2"}, [P("p", ("a", "b", .5), "parcel", "now")]),
-    S("The last truck", "Again a new sheet. The label is still the one that Asha wrote.", {"b": "sheet 3"}, [P("p", ("b", "ben", .5), "parcel", "now")]),
+    S("First truck", "The driver has a sheet of his own: from Asha to depot 1. He does not care for Ben at all.", {"you": "sheet 1"}, [P("p", ("you", "a", .5), "box", "now")]),
+    S("Depot 1 reads the label", "It throws the old sheet away, looks for the next depot, and writes a new sheet: depot 1 to depot 2.", {"a": "sheet 2"}, [P("p", ("a", "b", .5), "box", "now")]),
+    S("The last truck", "Again a new sheet. The label is still the one that Asha wrote.", {"b": "sheet 3"}, [P("p", ("b", "ben", .5), "box", "now")]),
     S("Ben opens it", "Three sheets came and went. One label and the things inside stayed the same all the way.", {"ben": "from Asha"}, result="a sheet for each leg, a label for the trip")])
 
 
