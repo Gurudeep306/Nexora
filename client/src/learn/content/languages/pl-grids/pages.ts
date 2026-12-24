@@ -91,7 +91,7 @@ const cells: Page = {
             python: 'A TypeError: a list wants one number, not a pair.',
             js: 'You get the whole row c. The comma throws r away.',
             c: 'You get the whole row c. The comma throws r away.',
-            cpp: 'Before C++23 you get the whole row c: the comma throws r away. Since then, the compiler refuses.',
+            cpp: 'You get the whole row c: the comma throws r away. Some newer compilers refuse.',
           },
           'Two pairs of brackets: `g[r][c]`.',
         ],

@@ -18,7 +18,7 @@ const maps: Page = {
       trouble: 'In a list of a million names, that can be a million looks. And you do it again for every question.',
       idea: {
         any: 'A **map** works out from the key itself where its value lives. Then it goes straight there.',
-        c: 'A **map** works out from the key where its value lives. C has none, so you keep pairs and search, or build one.',
+        c: 'A **map** works out from the key where its value lives. C has none: you keep pairs and search.',
       },
       like: [
         ['person', 'The name on the letter', 'the **key** `"asha"`'],
