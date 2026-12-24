@@ -7,8 +7,35 @@ const lazy: Page = {
   title: 'Values on demand',
   summary: 'Nothing is made until someone asks.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why make everything if you need three?',
+      scene: 'A machine prints queue tickets: 1, 2, 3 and so on. Nobody prints a million tickets in the morning. It prints one when someone presses the button.',
+      before: 'Without such tools, you build the whole list first and then take what you need.',
+      trouble: 'That costs memory and time for values nobody asks for. And a list without an end can’t be built at all.',
+      idea: 'These tools hold **no list**. They know how to make the next value, and they make it when someone asks.',
+      like: [
+        ['ticket', 'The ticket machine', '`count(1)`'],
+        ['hand', 'Pressing the button', 'asking for the **next** value'],
+        ['scissors', 'Only three tickets, please', '`islice(…, 3)`'],
+      ],
+      terms: [
+        ['Iterator', 'Something that hands out one value at a time and remembers where it is.'],
+        ['Lazy', 'Working out a value only when it is asked for.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-lazy', caption: 'Without islice, list would never come back.' },
     { t: 'syntax', id: 'lazy', title: 'Four small machines' },
+    {
+      t: 'recipe',
+      title: 'How to use endless values safely, and why',
+      steps: [
+        ['Choose the source: `count`, `cycle` or `chain`.', 'None of them makes anything yet.'],
+        ['Decide what ends it: `islice`, a `break`, or `zip` with something short.', '`count` and `cycle` never end by themselves.'],
+        ['Turn it into a list only at the end, if you need one.', 'A list asks for every value at once.'],
+        ['Use the values once, or keep them in a list.', 'An iterator doesn’t go back.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'goes-on',
@@ -21,7 +48,38 @@ const lazy: Page = {
         why: 'count remembers where it is. The second islice goes on from there.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another counter, step by step',
+      goal: 'Start at 1, go up by 7, and take four values.',
+      algo: 'pl-py-itt-lazy',
+      input: { a: '1', s: '7', n: '4' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Giving out numbers', 'Python names new threads Thread-1, Thread-2 and so on, with a `count`.'],
+        ['Files too large for memory', 'Lines go through one at a time.'],
+        ['Taking turns', '`cycle` starts again after the last one.'],
+      ],
+      avoid: [
+        'You need the length, an index or a second walk. Make a list.',
+        'The list is small. Then being lazy saves nothing.',
+      ],
+    },
     { t: 'breakit', id: 'cut', title: 'The first three', say: 'It should print 10 11 12.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `list(count(1))`.', 'The program hangs and uses more and more memory.', 'Cut it with `islice` first.'],
+        ['Writing `count(1)[:3]`.', '`TypeError`: it can’t be sliced.', '`islice(count(1), 3)` does that job.'],
+      ],
+      points: [
+        'Nothing is made until someone asks.',
+        '`count` and `cycle` need something that stops them.',
+        '`chain` walks through several, one after the other, without copying.',
+      ],
+    },
     {
       t: 'make',
       id: 'turns',
@@ -63,8 +121,36 @@ const combos: Page = {
   title: 'All pairs, all orders',
   summary: 'No more loops inside loops.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How many matches must be played?',
+      scene: 'Four teams, and each plays each other once. You write the matches on paper. Did you forget one? Did you write one twice?',
+      before: 'You write one loop inside another over the same list.',
+      trouble: 'Every match comes twice, and each team also plays itself. You need extra tests to throw these out.',
+      idea: 'These tools give **every** choice exactly once, in a fixed order. You only decide which kind of choice you mean.',
+      like: [
+        ['people', 'The teams', 'the **items**'],
+        ['link', 'One match', 'a **pair**'],
+        ['checklist', 'The complete plan, no match twice', 'what `combinations` gives'],
+      ],
+      terms: [
+        ['Combination', 'A choice where the order doesn’t count: A with B is the same as B with A.'],
+        ['Permutation', 'A choice where the order counts: gold and silver are different.'],
+        ['Product', 'One from the first list with one from the second, in every way.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-pairs', caption: 'Watch the partners: always to the right.' },
     { t: 'syntax', id: 'three', title: 'Which one?' },
+    {
+      t: 'recipe',
+      title: 'How to choose, and why',
+      steps: [
+        ['Do you pick from one list or from several?', 'From several, one each: `product`.'],
+        ['From one list: does the order count?', 'Yes: `permutations`. No: `combinations`.'],
+        ['May the same item come twice?', 'Then use `product` with `repeat`, as for dice.'],
+        ['Work out how many there will be before you loop.', 'The numbers grow very fast.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'how-many',
@@ -77,7 +163,38 @@ const combos: Page = {
         why: 'AB AC BC are 3. Both orders make 6. With AA, BB and CC there are 9.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three players, step by step',
+      goal: 'All matches between X, Y and Z.',
+      algo: 'pl-py-itt-pairs',
+      input: { w: 'XYZ' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Testing every setting', 'Each browser with each language: `product` gives all the cases.'],
+        ['Comparing each item with each other', 'Which two files are the same, which two points are nearest?'],
+        ['Finding a pair with a property', 'Two prices that use up a voucher.'],
+      ],
+      avoid: [
+        'There are many items. All orders of 15 items are more than a million million.',
+        'You need just one random choice. `random.sample` picks it at once.',
+      ],
+    },
     { t: 'breakit', id: 'dice', title: 'Two dice', say: 'Three throws add up to 4: 1+3, 2+2 and 3+1. It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using two loops over the same list.', 'Each pair comes twice, and each item meets itself.', '`combinations(items, 2)`'],
+        ['Expecting equal values to be dropped.', '`combinations([3, 3], 2)` still has one pair.', 'They work by place. Use a `set` first if you want different values.'],
+      ],
+      points: [
+        'Order doesn’t count: `combinations`. Order counts: `permutations`.',
+        'One from each list: `product`.',
+        'They come one by one, so they need little memory, but maybe much time.',
+      ],
+    },
     { t: 'arrange', id: 'menu', title: 'Every menu', goal: 'Each drink with each snack. It prints tea-bun, tea-roll, milk-bun, milk-roll.' },
     {
       t: 'make',
@@ -120,8 +237,36 @@ const groups: Page = {
   title: 'groupby: equal neighbours',
   summary: 'A new group wherever it changes.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Folding what is the same and side by side',
+      scene: 'Beads on a string: two red, two blue, one red. You say “2 red, 2 blue, 1 red”, and anyone can thread the same string.',
+      before: 'You go through the items and remember the last one and a count.',
+      trouble: 'After the loop, the last group is still in your hand. Forget to print it, and it is missing.',
+      idea: '`groupby` starts a new group whenever the item **changes**. It only looks at neighbours.',
+      like: [
+        ['dot', 'A bead', 'an **item**'],
+        ['tag', 'Its colour', 'the **key**'],
+        ['boxes', 'Beads of one colour in a row', 'one **group**'],
+      ],
+      but: 'You might gather all red beads in one box. groupby never does; the red one at the end is a group of its own.',
+      terms: [
+        ['Run', 'Several equal items next to each other.'],
+        ['Key', 'What is compared to decide whether two items belong together.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-runs', caption: 'The a comes back at the end. What does that mean for the groups?' },
     { t: 'syntax', id: 'groupby', title: 'A key and its items' },
+    {
+      t: 'recipe',
+      title: 'How to group, and why',
+      steps: [
+        ['Say what makes two items alike, and write it as `key=`.', 'Without a key, the items themselves are compared.'],
+        ['One group per key wanted? Sort by the same key first.', 'Sorting brings equal ones next to each other.'],
+        ['Loop over pairs of key and group.', 'groupby gives both.'],
+        ['Use the group at once, or turn it into a list.', 'It is empty as soon as the loop goes on.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'by-length',
@@ -134,7 +279,38 @@ const groups: Page = {
         why: 'Lengths 2 2, then 5, then 3: three groups.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A word with a double letter',
+      goal: 'Which runs are there in hello?',
+      algo: 'pl-py-itt-runs',
+      input: { w: 'hello' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The `uniq` command', 'It removes a repeated line only if the two lines stand next to each other.'],
+        ['Making data smaller', '“200 white dots” is shorter than 200 times “white”.'],
+        ['The longest streak', 'Wins in a row, rainy days in a row.'],
+      ],
+      avoid: [
+        'You want all items with the same key, in any order. A `defaultdict(list)` needs no sorting.',
+        'You only need totals. A `Counter` is enough.',
+      ],
+    },
     { t: 'breakit', id: 'unsorted', title: 'Cities by state', say: 'It should print MH 2, then KA 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking a group for its length with `len(group)`.', '`TypeError`: a group has no length.', '`len(list(group))`'],
+        ['Keeping the groups in a list and reading them later.', 'They are empty.', 'Store `list(group)`.'],
+      ],
+      points: [
+        'A new group begins where the key changes.',
+        'Sort by the same key first to get one group per key.',
+        'A group can be read once, and only now.',
+      ],
+    },
     { t: 'arrange', id: 'streak', title: 'The longest streak', goal: 'W is a win, L a loss. Print the most wins in a row: 3.' },
     {
       t: 'make',
@@ -175,8 +351,36 @@ const cache: Page = {
   title: 'functools: remember it',
   summary: 'One line, and nothing is worked out twice.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why work it out twice?',
+      scene: 'Someone asks you 47 times 23. You work it out and write the answer on a note. When they ask again, you read the note.',
+      before: 'The function works everything out again at each call.',
+      trouble: 'A function that calls itself twice asks the same small questions again and again. fib(40) takes hundreds of millions of calls.',
+      idea: '`@cache` keeps such notes for a function. Asked again with the same values, it doesn’t run: it hands back the answer.',
+      like: [
+        ['question', 'The question', 'the **arguments**'],
+        ['calculator', 'Working it out', 'the function **runs**'],
+        ['note', 'The note with the answer', 'the **cache**'],
+      ],
+      terms: [
+        ['Cache', 'A store of answers that were already worked out.'],
+        ['Decorator', 'A line with `@` above a function that changes how it behaves. A later chapter explains it.'],
+        ['Recursion', 'A function that calls itself with a smaller problem.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-cache', caption: 'fib(0) is 0, fib(1) is 1. Every other one is the sum of the two before it.' },
     { t: 'syntax', id: 'tools', title: 'Three from functools' },
+    {
+      t: 'recipe',
+      title: 'When and how to use it, and why',
+      steps: [
+        ['Check that the answer depends only on the arguments.', 'A stored answer must still be true later.'],
+        ['Check that the arguments never change: numbers, texts, tuples.', 'They become the key of a dict.'],
+        ['Write `@cache` on the line above `def`.', 'The function itself stays as it is.'],
+        ['For very many different questions, use `lru_cache(maxsize=…)`.', 'A cache without a limit only grows.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'once',
@@ -189,7 +393,37 @@ const cache: Page = {
         why: 'It runs once for each different number.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One number further, step by step',
+      goal: 'Work out fib(4) with a cache. Which calls find a note?',
+      algo: 'pl-py-itt-cache',
+      input: { n: '4' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Inside Python itself', '`fnmatch`, which compares file names with patterns such as `*.txt`, keeps its prepared patterns with `lru_cache`.'],
+        ['Recursion that meets the same case again', 'Climbing stairs, splitting money, counting ways.'],
+      ],
+      avoid: [
+        'The function prints, saves, or reads the clock. The second call would do nothing.',
+        'It is quick already. Looking up the note costs time too.',
+      ],
+    },
     { t: 'breakit', id: 'lists', title: 'The sum of a list', say: 'It should print 6.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Caching a function that takes a list.', '`TypeError: unhashable type: \'list\'`', 'Give it a tuple.'],
+        ['Changing a list that a cached function returned.', 'The next caller gets the changed list.', 'Return a tuple, or copy before you change it.'],
+      ],
+      points: [
+        'Same arguments, same answer, no second run.',
+        'Arguments must be hashable: numbers, texts, tuples.',
+        '`cache` keeps everything, `lru_cache` only the most recent.',
+      ],
+    },
     {
       t: 'make',
       id: 'stairs',
