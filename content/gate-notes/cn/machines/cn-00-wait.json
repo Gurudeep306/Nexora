@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "example/wait",
+  "title": "Send one, wait",
+  "wide": true
+}

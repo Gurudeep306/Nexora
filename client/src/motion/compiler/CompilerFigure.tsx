@@ -4,9 +4,11 @@
   and controls below, or a task with its answer. Only the chapter's own views
   are loaded.
 */
-import { lazy, Suspense, use, useId, useMemo, useState } from 'react'
-import { Figure, type FigureProps } from '../Figure.tsx'
+import { lazy, Suspense, use, useId, useMemo, useState, type ReactNode } from 'react'
+import { Figure, type FigureProps, type FigureStage } from '../Figure.tsx'
 import type { Lesson } from '../model.ts'
+import { isNet } from '../network/picture.ts'
+import { SetInput, type InputHandle } from './setInput.ts'
 import { isRecords } from './records/picture.ts'
 import { firstInput, type CompilerSpec, type Control, type Input, type Task, type View, type Views } from './view.ts'
 import '../automata/automata.css'
@@ -21,31 +23,36 @@ function load(file: string) {
 
 // Only the figures of chapters 9 and 10 draw activation records.
 const RecordStage = lazy(() => import('./records/RecordStage.tsx').then((m) => ({ default: m.RecordStage })))
+// Computer Networks draws panels (docs/ui/network-figures.md).
+const NetStage = lazy(() => import('../network/NetStage.tsx').then((m) => ({ default: m.NetStage })))
 
-/** The library's figure; a lesson that carries record pictures is drawn by its own stage. */
+/** The library's figure; a lesson that carries record pictures or network panels is drawn by its own stage. */
 function Played(props: Omit<FigureProps, 'draw'>) {
   const { lesson } = props
-  const draw: FigureProps['draw'] = (s) =>
-    isRecords(lesson) && (
-      <Suspense fallback={<div className="am-stage" style={{ minHeight: 160 }} />}>
-        <RecordStage pictures={lesson.pictures} stage={s} />
-      </Suspense>
-    )
-  return <Figure {...props} draw={isRecords(lesson) ? draw : undefined} />
+  const own = (s: FigureStage): ReactNode => (isNet(lesson) ? <NetStage panels={lesson.panels} stage={s} /> : isRecords(lesson) ? <RecordStage pictures={lesson.pictures} stage={s} /> : null)
+  const draw: FigureProps['draw'] = (s) => <Suspense fallback={<div className="am-stage" style={{ minHeight: 160 }} />}>{own(s)}</Suspense>
+  return <Figure {...props} draw={isNet(lesson) || isRecords(lesson) ? draw : undefined} />
 }
 
 export function CompilerFigure({ spec }: { spec: CompilerSpec }) {
   const [file, name] = spec.view.split('/')
   const view = use(load(file)).views[name]
-  return <div className="am cp nm">{view.task ? <Asked task={view.task(spec.data ?? {})} title={spec.title} hint={spec.hint} /> : <Shown spec={spec} view={view} />}</div>
+  return <ViewFigure spec={spec} view={view} />
 }
 
-function Shown({ spec, view }: { spec: CompilerSpec; view: View }) {
+type Shell = Pick<CompilerSpec, 'title' | 'hint' | 'rest' | 'data'>
+
+/** One view with its controls and player, or its task. `play`: start at once; `onEnd`: its last step has been read. */
+export function ViewFigure({ spec, view, play, onEnd }: { spec: Shell; view: View; play?: boolean; onEnd?: () => void }) {
+  return <div className="am cp nm">{view.task ? <Asked task={view.task(spec.data ?? {})} title={spec.title} hint={spec.hint} /> : <Shown spec={spec} view={view} play={play} onEnd={onEnd} />}</div>
+}
+
+function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; play?: boolean; onEnd?: () => void }) {
   const data = useMemo(() => spec.data ?? {}, [spec])
   const controls = useMemo(() => view.controls?.(data) ?? [], [view, data])
   const [input, setInput] = useState<Input>(() => firstInput(controls))
   // The reader asked for this run: it plays at once, even where figures do not start by themselves (../inView.ts).
-  const [asked, setAsked] = useState(false)
+  const [asked, setAsked] = useState(play)
   const lesson = useMemo(() => view.make!(data, input), [view, data, input])
   /** The reader's own value; the sentence that says what is wrong with it, or ''. */
   const set = (key: string, value: string): string => {
@@ -59,6 +66,16 @@ function Shown({ spec, view }: { spec: CompilerSpec; view: View }) {
     setInput(next)
     return ''
   }
+  // The same controls, moved from inside the drawing.
+  const number = (key: string, next: (now: number, by: number) => number) => {
+    const c = controls.find((x) => x.kind === 'number' && x.key === key)
+    if (c?.kind !== 'number') return
+    const by = c.step ?? 1
+    const v = Math.max(c.min, Math.min(c.max, c.min + Math.round((next(Number(input[key]), by) - c.min) / by) * by))
+    const text = String(Math.round(v * 1e6) / 1e6)
+    if (text !== input[key]) set(key, text)
+  }
+  const handle: InputHandle = { to: (key, v) => number(key, () => v), by: (key, n) => number(key, (now, by) => now + n * by) }
   const small = controls.filter((c) => c.kind === 'choice' || c.kind === 'number')
   return (
     <>
@@ -70,7 +87,9 @@ function Shown({ spec, view }: { spec: CompilerSpec; view: View }) {
           ))}
         </div>
       )}
-      <Played lesson={lesson} caption={spec.hint ?? ''} width="wide" start={spec.rest === 'last' ? lesson.frames.length - 1 : 0} autoplay={asked} />
+      <SetInput value={handle}>
+        <Played lesson={lesson} caption={spec.hint ?? ''} width="wide" start={spec.rest === 'last' ? lesson.frames.length - 1 : 0} autoplay={asked} onEnd={onEnd} />
+      </SetInput>
     </>
   )
 }
@@ -160,15 +179,17 @@ function Small({ c, value, onSet }: { c: Of<'choice'> | Of<'number'>; value: str
       </span>
     )
   const n = Number(value)
+  const by = c.step ?? 1
+  const to = (v: number) => onSet(String(Math.round(Math.max(c.min, Math.min(c.max, v)) * 1e6) / 1e6))
   return (
     <span className="am-field" role="group" aria-label={c.label}>
       <span>{c.label}</span>
       <span className="am-step">
-        <button type="button" aria-label={`${c.label}: less`} disabled={n <= c.min} onClick={() => onSet(String(n - 1))}>
+        <button type="button" aria-label={`${c.label}: less`} disabled={n <= c.min} onClick={() => to(n - by)}>
           −
         </button>
-        <output aria-live="polite">{n}</output>
-        <button type="button" aria-label={`${c.label}: more`} disabled={n >= c.max} onClick={() => onSet(String(n + 1))}>
+        <output aria-live="polite">{n >= 10000 ? n.toLocaleString('en-IN') : n}</output>
+        <button type="button" aria-label={`${c.label}: more`} disabled={n >= c.max} onClick={() => to(n + by)}>
           +
         </button>
       </span>
