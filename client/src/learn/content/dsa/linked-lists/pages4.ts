@@ -31,6 +31,21 @@ export const extraPointers: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'll-scene-friends',
+      caption: 'The upper row is the class, the lower row its doubles. No arrow may cross at the end.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does copying in one walk fail?', md: 'A friend may stand further on. Their double does not exist yet when I need it.' },
+        { ask: 'What if I separate the two jobs?', md: 'First make all doubles, then set the friends. In the second walk everybody exists.' },
+        { ask: 'Now what is missing?', md: 'A way from a real student to their double. I could keep a register: original → double.' },
+        { ask: 'Can the list itself be the register?', md: 'Yes. Put each double directly behind its original. Then "the double of X" is simply X.next.' },
+        { ask: 'So what is the method?', md: '**Two walks**: create, then connect, with a hash map or with the doubles woven into the list, and pull the lists apart at the end.' },
+      ],
+    },
+    {
       t: 'md',
       md: `## Two ways to know "who is the double of X?"
 
@@ -344,6 +359,23 @@ struct Node* addTwoNumbers(struct Node* a, struct Node* b) {
         { op: 'copyRandomList (map)', time: 'O(n)', space: 'O(n)', note: 'never touches the input — parallel-safe' },
         { op: 'flatten', time: 'O(n)', space: 'O(depth)', note: 'explicit stack = recursion without recursion' },
         { op: 'addTwoNumbers', time: 'O(max(na, nb))', space: 'O(1) aux', note: 'output list excluded; never forms the number' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A friend of oneself',
+          ask: 'One node A, and A.random = A. What must the copy look like?',
+          work: ['Weave: A → A′.', 'A′.random = A.random.next = A.next = A′.', 'Pull apart.'],
+          answer: 'A′.random = A′, not A',
+        },
+        {
+          title: 'Add two numbers',
+          ask: 'Digits are stored from the back: 5 → 6 is 65 and 7 → 8 is 87. Add them.',
+          work: ['5 + 7 = 12: write 2, carry 1.', '6 + 8 + 1 = 15: write 5, carry 1.', 'Both lists are over, the carry is left: write 1.'],
+          answer: '2 → 5 → 1, which is 152',
+        },
       ],
     },
     {

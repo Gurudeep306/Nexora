@@ -5,6 +5,7 @@ import type { Algorithm } from '../../../engine/types'
 
 export const heapStoryEr: Algorithm = {
   id: 'heap-story-er',
+  story: true,
   title: 'An emergency room: who is next?',
   blurb: 'Each number is how urgent a patient is; 1 is the most urgent. "call" means the doctor takes the next one.',
   legend: { new: 'just arrived', active: 'moving, or called in', compare: 'compared with' },

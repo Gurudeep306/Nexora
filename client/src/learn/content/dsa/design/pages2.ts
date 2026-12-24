@@ -32,6 +32,21 @@ export const hashMap: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'des-scene-coats',
+      caption: 'Choose the ticket that comes back. Only one hook is ever searched.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When is finding free?', md: 'In an array, if I know the index. So the question is: can the name tell me its index?' },
+        { ask: 'Can I turn a name into a number?', md: 'Yes, calculate one from its letters. The same name always gives the same number.' },
+        { ask: 'The number is huge. Now what?', md: 'Take the remainder: number mod 10 gives a hook from 0 to 9.' },
+        { ask: 'Two names, one hook?', md: 'It will happen, there are more names than hooks. So let a hook hold several, and compare the names there.' },
+        { ask: 'When does it get slow?', md: 'When hooks are crowded. So keep items ÷ hooks small and take more hooks in time. That is a **hash map**.' },
+      ],
+    },
+    {
       t: 'md',
       md: `## A cloakroom with 10 hooks
 
@@ -170,6 +185,29 @@ int get(int k) {
       caption: 'After every call the array has no holes and the map agrees with it. The order changes, but a set has no order.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Eight buckets',
+          ask: 'Keys 9, 17, 4, 12 with h(k) = k mod 8. Which share a bucket?',
+          work: ['9 mod 8 = 1, 17 mod 8 = 1.', '4 mod 8 = 4, 12 mod 8 = 4.'],
+          answer: '9 with 17, and 4 with 12',
+        },
+        {
+          title: 'The next free place',
+          ask: 'A table of 5 cells, h(k) = k mod 5. Insert 6, 11, 7 with linear probing.',
+          work: ['6 goes to cell 1.', '11: cell 1 is taken, so cell 2.', '7: cell 2 is taken, so cell 3.'],
+          answer: 'cells 1, 2, 3',
+        },
+        {
+          title: 'Delete from the middle',
+          ask: 'Array A B C D and a map key → index. Remove B without moving C.',
+          work: ['Put the last one, D, into the place of B.', 'Correct the map: D → 1.', 'Remove the last cell.'],
+          answer: 'A D C, in O(1)',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Language dictionaries', md: 'Python’s `dict`, Java’s `HashMap` and C++’s `unordered_map` are hash tables.' },
@@ -239,6 +277,21 @@ export const rateLimiters: Page = {
         { term: 'Sliding window', md: 'The last w seconds, counted back from now.' },
         { term: 'Expired', md: 'Older than the window.' },
         { term: 'Token bucket', md: 'A bucket that slowly fills with permits. Each request takes one.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'des-scene-door',
+      caption: 'Six tries in five seconds pass the first rule. The second one stops the fourth.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where does the simple rule leak?', md: 'At the full minute, where everything is forgotten at once. Two halves on both sides add up.' },
+        { ask: 'What do I really want to know?', md: '"How many in the last 60 seconds?", counted back from this moment, not from the clock.' },
+        { ask: 'What must I remember for that?', md: 'The times of the allowed tries. Older than 60 seconds: no longer needed.' },
+        { ask: 'In which order do they expire?', md: 'As they came. So a queue: remove old ones at the front, add the new one at the back.' },
+        { ask: 'So what is the method?', md: 'A **sliding window** over a queue. If times take too much memory, keep one number that fills with time: the **token bucket**.' },
       ],
     },
     {
@@ -359,6 +412,29 @@ int allow(Log *d, long long t, int k, long long w) {
       caption: 'Several sets before one snap keep only the last. A cell never set reads as its start value.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two in 10 seconds',
+          ask: 'Limit 2 in 10 seconds. Requests at 1, 5, 9, 12. Which pass?',
+          work: ['1 and 5 pass.', '9: both are younger than 10 seconds. Refused.', '12: the 1 is 11 seconds old and leaves. Passes.'],
+          answer: '1, 5 and 12',
+        },
+        {
+          title: 'A bucket of 5',
+          ask: '5 tokens at most, 1 comes back per second. 5 requests at once, then 3 seconds of rest. How many can pass now?',
+          work: ['The bucket is empty.', '3 seconds bring 3 tokens.'],
+          answer: '3',
+        },
+        {
+          title: 'What was the price at 7?',
+          ask: 'set(1, 20), set(5, 25), set(9, 30). get(7)?',
+          work: ['Look for the last time not after 7.', 'Times 1, 5, 9: it is 5.'],
+          answer: '25',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Web APIs', md: 'Many services answer "429 Too Many Requests" when you call too often.' },
@@ -427,6 +503,21 @@ export const feedsLeaderboards: Page = {
         { term: 'Heap', md: 'A box that hands you its smallest item quickly. The Heaps chapter opens it.' },
         { term: 'Feed', md: 'Posts of many people in one list, newest first.' },
         { term: 'Stale entry', md: 'An old value still inside the heap although it has changed since.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'des-scene-podium',
+      caption: 'Each new score asks one question: am I better than the weakest here?',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is shown?', md: 'Ten names. The order of the other ten million interests nobody.' },
+        { ask: 'What can a new score change?', md: 'It can only push out one of the ten. If it does not beat the weakest, nothing changes.' },
+        { ask: 'Then what must be quick?', md: 'Finding the weakest of the ten, and replacing it. A min-heap of size ten has it on top.' },
+        { ask: 'And a feed from 300 people?', md: 'Each one’s posts are already in order. So the newest of all is the newest of somebody. Compare 300 fronts, not all posts.' },
+        { ask: 'So what is the method?', md: 'Keep only what can still be shown: a **heap of size k** for "the best k", and a **heap of fronts** for merging sorted lists.' },
       ],
     },
     {
@@ -543,6 +634,29 @@ long long top_k(long long *score, int n, int k) {
       t: 'viz',
       algo: 'des-autocomplete',
       caption: 'Once a prefix matches nothing, every longer prefix matches nothing too.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The best 2',
+          ask: 'Scores 3 8 5 1 9 arrive. Which two are on the podium after each?',
+          work: ['3; 3 8.', '5 beats 3: 5 8. 1 changes nothing.', '9 beats 5: 8 9.'],
+          answer: '8 and 9',
+        },
+        {
+          title: 'The newest 3 posts',
+          ask: 'Asha posted at 9 and 4, Ravi at 7 and 6. Which come first?',
+          work: ['Fronts 9 and 7: take 9, Asha offers 4.', '7, Ravi offers 6. Take 6.'],
+          answer: '9, 7, 6',
+        },
+        {
+          title: 'A corrected price',
+          ask: 'A heap holds 90 (time 1) and 70 (time 2). Time 1 is corrected to 60. What is the maximum?',
+          work: ['Add 60 (time 1), leave the 90 inside.', 'The top says 90, but time 1 is now 60: throw it away.', 'Next: 70 (time 2) is still true.'],
+          answer: '70',
+        },
+      ],
     },
     {
       t: 'world',

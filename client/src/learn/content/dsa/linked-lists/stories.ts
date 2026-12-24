@@ -8,6 +8,7 @@ const SONGS = ['Dawn', 'Rain', 'River', 'Lamp', 'Home']
 
 export const llStoryPlaylist: Algorithm = {
   id: 'll-story-playlist',
+  story: true,
   title: 'Play next: a new song joins without moving any other',
   blurb: 'A music queue as a linked list. Each song knows only the song after it.',
   legend: { active: 'playing now', new: 'the added song', compare: 'the song it must point to', done: 'back in one chain' },

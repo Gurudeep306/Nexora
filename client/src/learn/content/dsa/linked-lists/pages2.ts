@@ -30,6 +30,21 @@ export const reversal: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'll-scene-payments',
+      caption: 'First the careless way, then the careful one. Watch who is held on to.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is different in the finished list?', md: 'Write both down: 1 → 2 → 3 and 3 → 2 → 1. The boxes are the same. Only each arrow points the other way.' },
+        { ask: 'Can I turn one arrow by itself?', md: 'Yes: node 2 must point to 1. So when I stand on 2, I need to know who came before.' },
+        { ask: 'What do I destroy when I turn it?', md: 'The way to 3. So before turning, I must hold on to 3.' },
+        { ask: 'What do I have to remember, then?', md: 'Three things: the one before, the one I stand on, and the one after. Nothing else about the list matters.' },
+        { ask: 'What is true after each step?', md: 'Everything behind me is already reversed, everything ahead is untouched. When nothing is ahead, I am finished: **reversal with three pointers**.' },
+      ],
+    },
+    {
       t: 'md',
       md: `## The one danger
 
@@ -230,6 +245,23 @@ So hold on to three nodes: the one behind you (\`prev\`), the one you stand on (
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two nodes',
+          ask: 'Reverse 8 → 5. Give prev, cur and nxt after each step.',
+          work: ['On 8: nxt = 5, 8 points to null, prev = 8, cur = 5.', 'On 5: nxt = null, 5 points to 8, prev = 5, cur = null.'],
+          answer: 'head = 5: 5 → 8',
+        },
+        {
+          title: 'Only the middle',
+          ask: 'Reverse positions 2 to 4 of 1 → 2 → 3 → 4 → 5.',
+          work: ['Stand on 1, the node before.', 'Reverse 2 → 3 → 4 into 4 → 3 → 2.', 'Join: 1 points to 4, and 2 points to 5.'],
+          answer: '1 → 4 → 3 → 2 → 5',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Reading digits', md: 'A number stored front digit first must be turned round before adding, because adding starts at the last digit.' },
@@ -363,6 +395,21 @@ export const fastSlow: Page = {
         { term: 'One pass', md: 'Reading the list from front to back only once.' },
         { term: 'slow and fast', md: 'Two pointers that start together. slow moves 1 node per round, fast moves 2.' },
         { term: 'Fixed gap', md: 'Two pointers with the same speed, one of them a set number of nodes ahead.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-marathon',
+      caption: 'Compare the steps: counting walks the road one and a half times, two walkers walk it once.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I need to count at all?', md: '"Middle" means half of the length, and the length is unknown until the end.' },
+        { ask: 'Can I be halfway without knowing the length?', md: 'If someone always walks twice as far as I do, I am always at half of that distance.' },
+        { ask: 'When do I learn that I should stop?', md: 'When the other one reaches the end. At that moment half of the distance is the middle.' },
+        { ask: 'Does the same idea give other places?', md: 'Yes. If the other one is always exactly 3 ahead, I am 3 before the end when it falls off.' },
+        { ask: 'So what is the method?', md: 'Two pointers with a fixed **ratio** find the middle, two with a fixed **gap** find the n-th from the end: **fast and slow pointers**.' },
       ],
     },
     {
@@ -506,6 +553,23 @@ struct Node* nth_from_end(struct Node* head, int n) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'An even number',
+          ask: 'Find the middle of 1 → 2 → 3 → 4 with fast going 2 steps.',
+          work: ['Start: both on 1.', 'Round 1: slow 2, fast 3.', 'Round 2: slow 3, fast steps off the end.'],
+          answer: 'slow = 3, the second of the two middles',
+        },
+        {
+          title: 'The 2nd wagon from the end',
+          ask: 'Wagons A B C D E. Find the 2nd from the end in one walk.',
+          work: ['Move front 2 steps ahead: it stands on C, back on A.', 'Move both until front falls off: D/B, E/C, off/D.'],
+          answer: 'D',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Splitting work', md: 'Merge sort on a list uses this to cut the list in two halves.' },
@@ -606,6 +670,21 @@ export const cycleDetection: Page = {
         { term: 'Stem', md: 'The nodes before the loop starts.' },
         { term: 'Entrance', md: 'The first node of the loop, where the stem joins it.' },
         { term: 'Tortoise and hare', md: 'The slow and the fast pointer of this method, which is named after Robert Floyd.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-track',
+      caption: 'Follow the gap. It shrinks by exactly one each second.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How would I notice a circle while walking in fog?', md: 'I would come to a place I have seen before. But that means remembering every place.' },
+        { ask: 'Can someone else notice it for me?', md: 'On a straight road a faster friend runs away for ever. On a round track the friend comes up from behind.' },
+        { ask: 'Could the friend jump over me?', md: 'If the friend is exactly 1 step per round faster, the gap falls 3, 2, 1, 0. It cannot skip 0.' },
+        { ask: 'And if there is no circle?', md: 'Then the fast one reaches the end first. So there are only two endings: the end, or a meeting.' },
+        { ask: 'So what is the method?', md: 'Slow goes 1, fast goes 2. If they ever stand on the same node, there is a loop. That is **Floyd’s cycle detection**, with two pointers as its only memory.' },
       ],
     },
     {
@@ -732,6 +811,23 @@ export const cycleDetection: Page = {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'A small loop',
+          ask: '1 → 2 → 3 → 4, and 4 points back to 2. Where do they meet?',
+          work: ['Start: both on 1.', 'Round 1: slow 2, fast 3.', 'Round 2: slow 3, fast 2 (3 → 4 → 2).', 'Round 3: slow 4, fast 4 (2 → 3 → 4).'],
+          answer: 'on node 4, so there is a loop',
+        },
+        {
+          title: 'Where does the loop begin?',
+          ask: 'In the same list they met on 4. Put one pointer on the head, and move both one step at a time.',
+          work: ['Pointers on 1 and 4.', 'One step: 2 and 2.'],
+          answer: 'the loop begins at 2',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Buggy data', md: 'One wrong pointer write makes a loop, and every later walk hangs. A check like this finds it.' },
@@ -848,6 +944,21 @@ export const palindromeHalves: Page = {
         { term: 'Palindrome', md: 'A sequence that is the same forwards and backwards.' },
         { term: 'Middle', md: 'Where the second half begins. An odd length has one centre element with no partner.' },
         { term: 'Restore', md: 'Undo your change to the input before you return.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-word',
+      caption: 'In the row both fingers move. In the list the right one is stuck until the arrows are turned.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which pairs must agree?', md: 'First with last, second with second-last. So I need to read one half forwards and the other backwards.' },
+        { ask: 'What stops me in a list?', md: 'Reading backwards. Forwards is free.' },
+        { ask: 'Do I know a way to turn a list round?', md: 'Yes, reversal from two lessons ago. And only the second half needs it.' },
+        { ask: 'Where does the second half begin?', md: 'At the middle, and fast and slow pointers find that.' },
+        { ask: 'So what is the method?', md: 'Find the middle, reverse the second half, compare, and put it back. No new trick, only **known tools joined together**.' },
       ],
     },
     {
@@ -986,6 +1097,23 @@ ListNode* reverse(ListNode* head) {     // page 5's template
         { op: 'palindrome (reverse-half)', time: 'O(n)', space: 'O(1)', note: '3 phases, each ≤ n/2 steps' },
         { op: 'palindrome (array copy)', time: 'O(n)', space: 'O(n)', note: 'the fallback to name first' },
         { op: 'restore', time: 'O(n)', space: 'O(1)', note: 'a second reversal of the half' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'An even length',
+          ask: 'Is 4 → 7 → 7 → 4 a palindrome?',
+          work: ['The second half is 7 → 4.', 'Turned round: 4 → 7.', 'Compare: 4 with 4, 7 with 7.'],
+          answer: 'yes',
+        },
+        {
+          title: 'Nearly',
+          ask: 'Is 1 → 2 → 3 → 1 a palindrome?',
+          work: ['The second half is 3 → 1, turned round 1 → 3.', '1 with 1 agrees.', '2 with 3 differs.'],
+          answer: 'no, found at the second pair',
+        },
       ],
     },
     {

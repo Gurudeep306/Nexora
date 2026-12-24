@@ -31,6 +31,21 @@ export const thinkingInApis: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'des-scene-balance',
+      caption: 'The same two questions, once from the book and once from the balance. Compare what is read.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What will people ask me?', md: 'List the calls first. For a bank: put in, take out, send. And "how much is there?" hides in all of them.' },
+        { ask: 'What does each call need to know?', md: 'Only the balance of the accounts it names. Not the history.' },
+        { ask: 'What if that is always ready?', md: 'Then every question is one look. In return, each payment must update it. That is one more write.' },
+        { ask: 'When must a call refuse?', md: 'An unknown account, too little money. Check everything before writing, so nothing stays half done.' },
+        { ask: 'So what is the method?', md: 'Calls first, then **the smallest state that answers them**, then the structure whose fast moves fit. The code comes last.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Design a small bank, the way you would say it aloud',
       items: [
@@ -128,6 +143,29 @@ int withdraw(Bank *b, int a, long long x) {
       caption: 'The pointer moves at most n times in total, so n arrivals cost O(n) together, even if one arrival releases many values.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'A parking lot',
+          ask: 'Calls: park(size), leave(size). There are 3 kinds of places. What must be stored?',
+          work: ['park asks: is one of this size free?', 'leave gives one back.', 'Which place it is, nobody asks.'],
+          answer: 'three counters',
+        },
+        {
+          title: 'Average so far',
+          ask: 'Calls: add(x) and average(). A million values come in. What do you store?',
+          work: ['The average is sum / count.', 'Neither needs the single values.'],
+          answer: 'two numbers: the sum and the count',
+        },
+        {
+          title: 'Back in the browser',
+          ask: 'Pages A B C, you stand on C. back(2), then visit D. What can forward() reach?',
+          work: ['back(2) puts you on A.', 'Visiting D cuts everything after A: A D.'],
+          answer: 'nothing',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Your browser', md: 'Visit, back and forward are three calls on one piece of state: the history.' },
@@ -211,6 +249,16 @@ export const lruCache: Page = {
       t: 'viz',
       algo: 'des-story-shelf',
       caption: 'The same requests, with a shelf of 3 in front of a slow store. Watch how many slow trips the shelf saves, and which item it gives up.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What must be fast?', md: 'Two things: find a book by name, and know which one was used longest ago.' },
+        { ask: 'Which structure finds by name?', md: 'A hash map, in one step. But it knows no order.' },
+        { ask: 'Which structure keeps an order?', md: 'A list, oldest in front. Using a book moves it to the back, and it may come from the middle.' },
+        { ask: 'Who can leave the middle without moving others?', md: 'A node of a doubly linked list. But I must hold it, and searching for it would cost O(n).' },
+        { ask: 'Can each fix the weakness of the other?', md: 'Yes: the map does not store the book but **the node** in the list. **Hash map + doubly linked list**: an **LRU cache**.' },
+      ],
     },
     {
       t: 'steps',
@@ -335,6 +383,29 @@ void put(int x, int v) {
       caption: 'A number joins at count 1 and leaves at count 2, and never comes back. A third copy changes nothing.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Capacity 2',
+          ask: 'put 1, put 2, get 1, put 3. Who had to leave?',
+          work: ['Order after two puts: 1 2.', 'get 1 moves it to the back: 2 1.', 'put 3: full, the front leaves.'],
+          answer: '2',
+        },
+        {
+          title: 'Writing counts as use',
+          ask: 'Capacity 2: put 1, put 2, put 1 again, put 3. Who leaves?',
+          work: ['The second put 1 uses key 1: order 2 1.', 'The front leaves.'],
+          answer: '2',
+        },
+        {
+          title: 'How many hits?',
+          ask: 'Capacity 2, pages A B A C B. How many are found in the cache?',
+          work: ['A, B: both missing. A: found. Order B A.', 'C: missing, B leaves. Order A C.', 'B: missing.'],
+          answer: '1',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Processors', md: 'They keep recently used memory close by, and many use an approximation of LRU.' },
@@ -405,6 +476,21 @@ export const lfuCache: Page = {
         { term: 'Bucket', md: 'All keys with the same frequency, oldest use first.' },
         { term: 'minf', md: 'The lowest shelf that has something on it.' },
         { term: 'Tie', md: 'Two keys with the same count. The one used longer ago goes.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'des-scene-tea',
+      caption: 'The first shelf looks only at the last hour. The second one counts.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I need when the shelf is full?', md: 'The thing with the smallest count, and among equals the one unused longest.' },
+        { ask: 'Why not simply sort by count?', md: 'Every use changes a count, so the order would be repaired all day.' },
+        { ask: 'How much does one use change?', md: 'Exactly 1. So a thing never jumps, it only moves to the next higher shelf.' },
+        { ask: 'What do I need on each shelf?', md: 'The oldest first, and removal from the middle. That is the list from the LRU cache, one per count.' },
+        { ask: 'How do I know the lowest shelf?', md: 'A new thing has count 1. And when the lowest shelf runs empty by a use, its thing went one higher. So one number is enough: an **LFU cache** in O(1).' },
       ],
     },
     {
@@ -546,6 +632,23 @@ void put(int x, int v) {
       caption: 'Max is the last bucket and min the first. A new bucket is made beside the old one, and an empty bucket is unlinked.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Capacity 2',
+          ask: 'put A, get A, put B, put C. Who leaves?',
+          work: ['A has count 2, B has count 1.', 'The lowest shelf is 1, and only B is on it.'],
+          answer: 'B',
+        },
+        {
+          title: 'A tie',
+          ask: 'Capacity 2: put A, put B, get A, get B, put C. Who leaves?',
+          work: ['Both have count 2.', 'A was used before B.'],
+          answer: 'A',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Redis', md: 'This popular in-memory store lets you choose between approximate LRU and approximate LFU eviction.' },
@@ -615,6 +718,21 @@ export const iterators: Page = {
         { term: 'next and hasNext', md: 'Give me the next value. Is there one?' },
         { term: 'Lazy', md: 'Doing work only when its result is asked for.' },
         { term: 'Peek', md: 'Look at the next value without using it up.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'des-scene-log',
+      caption: 'The photocopy reads everything first. The bookmark reads only what is asked for.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Do I need all lines to give one?', md: 'No. To give line 3, I need line 3 and the knowledge that I stood behind line 2.' },
+        { ask: 'So what do I store between two calls?', md: 'Only the place where I stopped. Everything else is still in the source.' },
+        { ask: 'What if there are lists inside lists?', md: 'When I go into an inner list, I must come back later. So I need one bookmark per level.' },
+        { ask: 'Which bookmark is needed first?', md: 'The newest one: the innermost list ends first. So the bookmarks form a stack.' },
+        { ask: 'So what is the method?', md: 'Ask "**if I am paused here, what do I need to continue?**" and store exactly that. That is an **iterator**.' },
       ],
     },
     {
@@ -748,6 +866,29 @@ int has_next(void) { return sp > 0; }`,
       t: 'viz',
       algo: 'des-rle',
       caption: 'next n eats whole runs while n is bigger, then takes the rest from one run. The pointer only moves forward.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Look without taking',
+          ask: 'An iterator over 4, 9 with peek(). What do next, peek, peek, next give?',
+          work: ['next gives 4.', 'peek fetches 9 and keeps it; again 9.', 'next hands out the kept 9.'],
+          answer: '4, 9, 9, 9',
+        },
+        {
+          title: 'Packed data',
+          ask: '[3 × a, 1 × b] and next(2), then next(2). What comes out?',
+          work: ['next(2): two a are used, 1 is left. Gives a.', 'next(2): the last a and the b. Gives b.'],
+          answer: 'a, then b',
+        },
+        {
+          title: 'Taking turns',
+          ask: 'Lists 1 2 and 5 6 7, in turns. In which order?',
+          work: ['1, 5, 2, 6.', 'The first list is empty, so it does not come back.', '7.'],
+          answer: '1 5 2 6 7',
+        },
+      ],
     },
     {
       t: 'world',

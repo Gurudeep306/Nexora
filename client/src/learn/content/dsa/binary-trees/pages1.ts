@@ -74,6 +74,16 @@ export const nodesAndShapes: Page = {
       caption: 'A list and a tree looking for the same file. The list reads name after name; the tree throws away a whole branch at each folder.',
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What did the list make me do?', md: 'Look at names that have nothing to do with my file. It gave no hint where to go.' },
+        { ask: 'What hint would help?', md: 'One that rules out many at once. "It is in Photos" removes everything that is not in Photos.' },
+        { ask: 'What if every group is divided again?', md: 'Then each choice rules out most of what is left. A few choices are enough for many files.' },
+        { ask: 'What do I have to store for that?', md: 'For each place, only what lies directly below it. The rest follows by itself.' },
+        { ask: 'So what is the structure?', md: 'One item on top, each pointing to those below, never back up: a **tree**. With at most two below, a **binary tree**.' },
+      ],
+    },
+    {
       t: 'md',
       md: `## Why only two children?
 
@@ -126,6 +136,29 @@ A folder may hold any number of things. Here we allow **at most two**, because m
       kind: 'note',
       title: 'How our judge gives you a tree',
       md: 'The practice problems list the nodes as a table: line i holds `value left right`, where left and right are node numbers (0 means none) and node 1 is the root. It is easy to read in every language.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A cup with 8 teams',
+          ask: 'Each match has one winner. How many rounds, and how many matches?',
+          work: ['8 → 4 → 2 → 1: three rounds.', '4 + 2 + 1 matches.'],
+          answer: '3 rounds, 7 matches',
+        },
+        {
+          title: 'How low can it be?',
+          ask: 'You have 7 nodes. What are the smallest and the largest possible height, counted in nodes?',
+          work: ['Full rows: 1 + 2 + 4 = 7, three rows.', 'One below the other: seven rows.'],
+          answer: '3 and 7',
+        },
+        {
+          title: 'Read the line',
+          ask: 'Level order: 5 2 9 null 4. Where is the 4?',
+          work: ['5 is the root, 2 left, 9 right.', 'Next are the children of 2: left null, right 4.'],
+          answer: 'on the right of 2',
+        },
+      ],
     },
     {
       t: 'world',
@@ -200,6 +233,21 @@ export const dfsTraversals: Page = {
         { term: 'Preorder', md: 'Visit the node before its children.' },
         { term: 'Inorder', md: 'Visit it between left and right.' },
         { term: 'Postorder', md: 'Visit it after both children.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-scene-park',
+      caption: 'Follow the notes: each open turning is written down, and the newest is used first.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is hard, compared with an array?', md: 'There is no "next". At a node there are two ways on, and I can only take one.' },
+        { ask: 'What happens to the other way?', md: 'I must come back for it. So I have to remember that place.' },
+        { ask: 'When I am stuck, which place do I go back to?', md: 'The nearest open turning, which is the newest one I wrote down. That is a stack.' },
+        { ask: 'Must I manage the stack myself?', md: 'No. A function that calls itself does it: each unfinished call waits for its inner call.' },
+        { ask: 'So what is the method?', md: 'Visit me, my left side, my right side, each by the same rule: **depth-first search**. Where "me" stands gives pre-, in- or postorder.' },
       ],
     },
     {
@@ -343,6 +391,29 @@ export const dfsTraversals: Page = {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three orders',
+          ask: 'A on top, B left, C right, and D left of C. Give all three.',
+          work: ['Preorder, me first: A B C D.', 'Inorder, me in the middle: B A D C.', 'Postorder, me last: B D C A.'],
+          answer: 'A B C D; B A D C; B D C A',
+        },
+        {
+          title: 'Which order deletes safely?',
+          ask: 'To delete a folder, everything inside must go first. Which order?',
+          work: ['A folder comes after its contents.'],
+          answer: 'postorder',
+        },
+        {
+          title: 'Print a table of contents',
+          ask: 'Chapter, then its sections, then the next chapter. Which order?',
+          work: ['The parent comes before its children.'],
+          answer: 'preorder',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Deleting a folder', md: 'What is inside must go first, then the folder itself: postorder.' },
@@ -406,6 +477,16 @@ export const treeRecursion: Page = {
       t: 'viz',
       algo: 'bt-story-size',
       caption: 'Each folder waits until the folders inside it have answered, then adds them up and answers its own parent.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Can I answer for the whole tree at once?', md: 'No, it may be any size. But I see one node and its two sides.' },
+        { ask: 'What would I like to know from each side?', md: 'The same answer, for that smaller tree. Say: "how many nodes are in you?"' },
+        { ask: 'If both sides had told me, could I finish?', md: 'Yes: left + right + 1. That is the only real thinking in the whole program.' },
+        { ask: 'Who gives the first answer?', md: 'The empty tree, without asking anybody: 0. Every chain of questions ends there.' },
+        { ask: 'So what is the method?', md: 'Base case, trust both calls, combine. Do **not** follow the calls in your head: **structural recursion**.' },
+      ],
     },
     {
       t: 'steps',
@@ -528,6 +609,29 @@ int mirror(struct Node* a, struct Node* b) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Sum of all values',
+          ask: 'Write the rule, and use it on 4 with children 1 and 6.',
+          work: ['Empty: 0. Otherwise: left + right + my value.', '1 gives 1, 6 gives 6.', '1 + 6 + 4.'],
+          answer: '11',
+        },
+        {
+          title: 'Count the leaves',
+          ask: 'What are the base cases and the rule?',
+          work: ['Empty: 0.', 'No children: 1.', 'Otherwise: left + right, and I do not count myself.'],
+          answer: 'for 4 with children 1 and 6: 2',
+        },
+        {
+          title: 'Is x in the tree?',
+          ask: 'What do you combine, and how?',
+          work: ['Empty: no.', 'I am x: yes.', 'Otherwise: left says yes OR right says yes.'],
+          answer: 'with "or"',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Disk usage', md: 'Tools that show the size of every folder work just like this.' },
@@ -586,6 +690,21 @@ export const levelOrder: Page = {
         { term: 'BFS', md: 'Breadth-first search: finish one level before the next.' },
         { term: 'Queue', md: 'A line: join at the back, leave at the front.' },
         { term: 'Width', md: 'The number of nodes on a level.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-scene-alarm',
+      caption: 'People who are told join the line at the back. So the rows never mix.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'In which order do I want the nodes?', md: 'All in row 1 before anyone in row 2. So nearer ones first.' },
+        { ask: 'When do I learn about row 2?', md: 'While I visit row 1: each one shows me its children. They must wait until row 1 is finished.' },
+        { ask: 'Which of the waiting ones is next?', md: 'The one that was found first. First come, first served: a queue.' },
+        { ask: 'How do I see where a row ends?', md: 'At the start of a row, the queue holds exactly that row. So note its size and take that many.' },
+        { ask: 'So what is the method?', md: 'Take from the front, add the children at the back, row by row: **breadth-first search**.' },
       ],
     },
     {
@@ -708,6 +827,29 @@ void levels(struct Node* root, struct Node** q) {
       algo: 'bt-width',
       caption: 'Positions #i count the empty slots too. Each level is re-numbered from 0 so the numbers never overflow.',
       ask: [{ at: 'width', nth: 3, q: 'bt-q-width-level' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Follow the queue',
+          ask: '1 on top, 2 and 3 below, 4 left of 3. Show the queue after each step.',
+          work: ['[1]; take 1: [2 3].', 'Take 2: [3]. Take 3: [4].', 'Take 4: empty.'],
+          answer: 'order 1 2 3 4',
+        },
+        {
+          title: 'The nearest leaf',
+          ask: '1 with children 2 and 3, and only 2 has a child 4. Which leaf is nearest to the top?',
+          work: ['Row 0: 1 is no leaf.', 'Row 1: 2 has a child, 3 has none. Stop.'],
+          answer: '3, and row 2 was never visited',
+        },
+        {
+          title: 'Largest of each row',
+          ask: 'Rows: 5; 3 8; 1 9 2. What does the row loop give?',
+          work: ['One maximum per row.'],
+          answer: '5, 8, 9',
+        },
+      ],
     },
     {
       t: 'world',

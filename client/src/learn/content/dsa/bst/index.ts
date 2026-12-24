@@ -6,6 +6,7 @@ import { avl, buildBst, chapterTest, cheatsheet, kthRange, orderedSets, redBlack
 import { codeQuestions } from './problems'
 import { questions1 } from './questions1'
 import { questions2 } from './questions2'
+import { scenes } from './scenes'
 import { stories } from './stories'
 
 export default assembleTopic({
@@ -28,5 +29,5 @@ export default assembleTopic({
   ],
   questions: [...questions1, ...questions2],
   codeQuestions,
-  algorithms: [...stories, ...algorithms1, ...algorithms2],
+  algorithms: [...stories, ...scenes, ...algorithms1, ...algorithms2],
 })

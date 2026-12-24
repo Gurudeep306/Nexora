@@ -36,6 +36,16 @@ export const bstRule: Page = {
       caption: 'Binary search on a sorted array, with the middles drawn as a tree. Every middle becomes a node, so the tree is the search itself, made of links.',
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Why is a sorted array quick to search?', md: 'I look in the middle, and half is ruled out. Then the middle of the rest, and so on.' },
+        { ask: 'Which places can such a search visit?', md: 'First the middle, then one of two quarters, then one of four. Drawn on paper, these places form a tree.' },
+        { ask: 'So what do I really use?', md: 'Only "smaller ones here, larger ones there" at each place. Not that the cells lie side by side.' },
+        { ask: 'What if I keep the tree and drop the row?', md: 'Then a new key hangs at the end of its search, and nobody moves.' },
+        { ask: 'So what is the structure?', md: 'Each node has everything smaller on its left and everything larger on its right: a **binary search tree**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Build one by hand: insert 8, 3, 10, 6',
       items: [
@@ -127,6 +137,29 @@ void inorder(struct Node* node, int* out, int* n) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Is this one?',
+          ask: '7 with children 3 and 9, and 8 on the right of 3. Is it a search tree?',
+          work: ['8 is right of 3: fine.', 'But 8 stands on the left side of 7.'],
+          answer: 'no',
+        },
+        {
+          title: 'Another order',
+          ask: 'Insert 3, 8, 10, 6 instead of 8, 3, 10, 6. Which key is on top?',
+          work: ['The first one becomes the root.', '8 goes right, 10 right of 8, 6 left of 8.'],
+          answer: '3; the same keys, another shape',
+        },
+        {
+          title: 'Where is the smallest?',
+          ask: 'How do you find the smallest key without comparing anything?',
+          work: ['Smaller is always on the left.', 'Go left until there is no left child.'],
+          answer: 'the end of the left way',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Ordered maps', md: 'C++’s `map` and Java’s `TreeMap` are search trees that keep themselves low.' },
@@ -181,6 +214,21 @@ export const searchInsert: Page = {
         { term: 'Failed search', md: 'The walk reaches an empty place. The key is not in the tree.' },
         { term: 'O(h)', md: 'Work that grows with the height h, not with the number of keys.' },
         { term: 'Skewed', md: 'Leaning so far to one side that it is nearly a chain.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bst-scene-guess',
+      caption: 'Choose a secret number. The questions always walk down the same tree.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does one comparison tell me?', md: 'If the name is smaller than this one, it cannot be on the right side. That whole side is gone.' },
+        { ask: 'So how many ways do I follow?', md: 'One. I never come back, so I do not need recursion or a stack: a loop is enough.' },
+        { ask: 'What does an empty place mean?', md: 'If the key existed, it would be exactly here. So it does not exist.' },
+        { ask: 'Where should a new key go?', md: 'To that same place. Then the next search for it takes the same turns and finds it.' },
+        { ask: 'What does it cost?', md: 'One step per level. That is the height of the tree, and both **search and insert** depend on nothing else.' },
       ],
     },
     {
@@ -288,6 +336,23 @@ struct Node* insert(struct Node* root, int key) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Follow the turns',
+          ask: '20; 10 and 30; 25 left of 30. Search for 27.',
+          work: ['27 > 20: right. 27 < 30: left. 27 > 25: right.', 'That place is empty.'],
+          answer: 'not here; it would hang right of 25',
+        },
+        {
+          title: 'How many looks?',
+          ask: 'A full tree has 1,023 keys. How many looks at most?',
+          work: ['1 + 2 + 4 + … + 512 = 1,023.', 'That is 10 rows.'],
+          answer: '10',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Guessing games', md: '"Higher or lower" finds a number from 1 to 1,000 in at most 10 guesses.' },
@@ -341,6 +406,21 @@ export const deletePage: Page = {
         { term: 'Successor', md: 'The next larger key. Here: the smallest key in the right subtree.' },
         { term: 'Predecessor', md: 'The next smaller key: the largest in the left subtree.' },
         { term: 'Lift', md: 'Connect a node’s only child directly to its parent.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bst-scene-promote',
+      caption: 'First the wrong one moves up, then the right one. Look at 40 in the wrong case.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When is a delete easy?', md: 'When at most one thing hangs below. Then the parent can take it over directly.' },
+        { ask: 'Why is that allowed?', md: 'Everything below was already on the correct side of the parent. Moving it up changes no order.' },
+        { ask: 'Two children: what must the new one satisfy?', md: 'Larger than everything on the left, smaller than everything on the right.' },
+        { ask: 'Who does?', md: 'Only the neighbours in sorted order. The next larger one is the smallest on the right: one step right, then always left.' },
+        { ask: 'Why is **that** one easy to remove?', md: 'It has no left child, or something smaller would exist. So the hard case becomes an easy one: replace by the **successor**.' },
       ],
     },
     {
@@ -456,6 +536,29 @@ export const deletePage: Page = {
       caption: 'Whole subtrees disappear in one decision; kept nodes just trim their two sides.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which case?',
+          ask: '40; 20 and 60; 50 left of 60. Delete 60.',
+          work: ['60 has only one child, 50.', '40 takes over 50.'],
+          answer: '40 with 20 and 50',
+        },
+        {
+          title: 'The root goes',
+          ask: 'In the first tree, delete 40.',
+          work: ['Two children. Right to 60, left to 50.', '50 moves to the top, its old place is cut.'],
+          answer: '50 with 20 and 60',
+        },
+        {
+          title: 'Keep 3 to 8',
+          ask: 'Trim 5; 2 and 9; 4 right of 2; 7 left of 9 to the keys from 3 to 8.',
+          work: ['2 is too small: take its right side, 4.', '9 is too large: take its left side, 7.'],
+          answer: '5 with 4 and 7',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Every ordered map', md: 'Removing a key from a `map` or `TreeMap` starts with these three cases, then repairs the balance.' },
@@ -511,6 +614,21 @@ export const successor: Page = {
         { term: 'Floor', md: 'The largest key that is at most x.' },
         { term: 'Ceiling', md: 'The smallest key that is at least x.' },
         { term: 'Candidate', md: 'The best answer seen so far.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bst-scene-bus',
+      caption: 'Change the time, and watch which bus is remembered.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which nodes can be the answer?', md: 'Only keys larger than x. Among them, the smallest.' },
+        { ask: 'I stand on a larger key. Is it the answer?', md: 'Perhaps. Something closer can only be on its left. So remember it and go left.' },
+        { ask: 'I stand on a key that is not larger. What now?', md: 'It is no answer, and nothing on its left is. Go right.' },
+        { ask: 'Which remembered one wins?', md: 'Each new one is closer than the one before, because I went to its left. So the last one.' },
+        { ask: 'So what is the method?', md: 'Search for x and keep **the last place where you turned left**. That is the successor; the last right turn gives the predecessor.' },
       ],
     },
     {
@@ -588,6 +706,23 @@ export const successor: Page = {
       caption: 'One walk, two answers. If x itself is in the tree, both are x.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'After the largest',
+          ask: '20; 10 and 30. What comes after 30?',
+          work: ['At 20: go right, nothing remembered.', 'At 30: not larger than 30, go right. Empty.'],
+          answer: 'nothing: 30 is the largest',
+        },
+        {
+          title: 'The floor',
+          ask: 'Keys 5 10 15 20 30. What is the largest key that is at most 17?',
+          work: ['At 20: too large, go left.', 'At 10: fits, remember, go right. At 15: fits, remember.'],
+          answer: '15',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Timetables and calendars', md: '"The next event after now" is a successor search.' },
@@ -642,6 +777,21 @@ export const validate: Page = {
         { term: 'Valid', md: 'Every key obeys the rule against all nodes above it.' },
         { term: 'Bounds', md: 'The smallest and largest value allowed at a place, written (low, high).' },
         { term: 'Strictly increasing', md: 'Each value is larger than the one before; equal is not allowed.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bst-scene-lost',
+      caption: 'Every child agrees with its parent, and the search still fails.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the simple check compare?', md: 'A child with its parent only. But the promise speaks about the **whole** left side.' },
+        { ask: 'Who else has a say about a node?', md: 'Every node above it. Each turn on the way down added a condition.' },
+        { ask: 'Must I remember all of them?', md: 'No. Of all "smaller than", only the smallest counts; of all "larger than", only the largest. Two numbers.' },
+        { ask: 'How do they change on the way down?', md: 'Going left, the upper limit becomes the parent. Going right, the lower limit does.' },
+        { ask: 'So what is the method?', md: 'Hand down a **range (low, high)** and check each key against it. Or read inorder and check that it always rises.' },
       ],
     },
     {
@@ -711,6 +861,23 @@ export const validate: Page = {
       t: 'viz',
       algo: 'bst-recover',
       caption: 'First wrong key: the bigger one at the first drop. Second: the smaller one at the last drop.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Find the mistake',
+          ask: '10; 5 and 15; 6 and 20 below the 15. Which range does 6 get?',
+          work: ['Right of 10: above 10.', 'Left of 15: between 10 and 15.'],
+          answer: '(10, 15), and 6 is outside',
+        },
+        {
+          title: 'Two swapped keys',
+          ask: 'Inorder gives 1 7 3 4 5 2 8. Which two were swapped?',
+          work: ['It falls at 7, 3: remember the 7.', 'It falls again at 5, 2: remember the 2.'],
+          answer: '7 and 2',
+        },
+      ],
     },
     {
       t: 'world',

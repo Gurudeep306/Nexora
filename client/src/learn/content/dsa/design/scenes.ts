@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import { rint } from '../../../algorithms/util'
-import { count, scene, whole } from '../scene'
+import { count, scene } from '../scene'
+import { whole } from '../story'
 
 /* Design — one everyday scene per lesson: the problem, played on real values. */
 
@@ -11,7 +12,7 @@ const balance = scene({
   legend: { active: 'happens now', window: 'read again for the answer' },
   plan: `
 every payment is written into the book         // @pay
-  and one number, the balance, is kept ready   // @keep
+  and one number, the balance, is kept ready
 question, with the book only: add up all lines // @replay
 question, with the balance: read one number    // @read`,
   run: () =>
@@ -107,11 +108,11 @@ BOOKMARK: remember only the next line number   // @open
   asked for a line: read it, move the bookmark // @next
   it is the error: stop reading                // @stop`,
   run: ({ at }) => {
-    const e = whole(at, 1, 8, 'Line')
+    const e = whole(at, 1, 8, 'a line')
     return trace((t) => {
       const A = t.array('A', Array.from({ length: 8 }, (_, i) => (i + 1 === e ? 'ERR' : 'ok')), { label: 'the log' })
       A.range([{ from: 0, to: 7, role: 'window' }])
-      t.step('copy', `The photocopy reads and keeps all 8 lines first. With 50 million lines the memory is full before the search begins.`, { read: 8, kept: 8 })
+      t.step('copy', `The photocopy reads and keeps all 8 lines first. With 50 million lines the memory may be full before the search begins.`, { read: 8, kept: 8 })
       A.range([])
       A.ptr('next', 0)
       t.step('open', 'The bookmark: nothing is read yet. We only remember where the next line is.', { read: 0, kept: 1 })

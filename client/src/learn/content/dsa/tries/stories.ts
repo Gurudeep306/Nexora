@@ -7,6 +7,7 @@ const NAMES = ['ravi', 'rani', 'raj', 'ria', 'sam', 'sara']
 
 export const trieStoryContacts: Algorithm = {
   id: 'trie-story-contacts',
+  story: true,
   title: 'Typing a name: check every contact, or follow the letters?',
   blurb: 'Six contacts. After each typed letter, the first way checks all names again; the tree takes one step.',
   legend: { dim: 'ruled out', active: 'where the typed letters lead' },

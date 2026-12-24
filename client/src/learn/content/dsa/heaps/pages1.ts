@@ -37,6 +37,16 @@ export const heapRule: Page = {
       caption: 'An emergency room at work. Watch how few people are compared when someone arrives or is called.',
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What does the doctor need?', md: 'Only the most urgent one. The order among the others is never asked for.' },
+        { ask: 'What does full sorting do too much?', md: 'It decides who is 57th before whom is 58th. Nobody uses that, and every newcomer pays for it.' },
+        { ask: 'How little order is enough?', md: 'Each one only has to be at least as urgent as the two below. Then nobody can be more urgent than the top.' },
+        { ask: 'Which shape is best?', md: 'As low as possible, without gaps. Then a repair takes few steps, and the rows fit into an array.' },
+        { ask: 'So what is the structure?', md: 'A tree without gaps in which **parents come before their children**: a **heap**.' },
+      ],
+    },
+    {
       t: 'md',
       md: `## A tree that lives in an array
 
@@ -74,6 +84,29 @@ Because the tree has no gaps, its rows can be written one after another into an 
       algo: 'heap-check',
       caption: 'Only the first ⌊n/2⌋ entries have children, so only they need checking.',
       ask: [{ at: 'pair', nth: 3, q: 'heap-q-check-bad' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Is it a heap?',
+          ask: 'Is 2 4 3 9 5 1 a min-heap?',
+          work: ['Index 0: 2 ≤ 4 and 2 ≤ 3.', 'Index 2 holds 3, its child at index 5 holds 1.'],
+          answer: 'no, 1 is below 3',
+        },
+        {
+          title: 'Family of index 6',
+          ask: 'What are the parent and the children of index 6?',
+          work: ['Parent: (6 − 1) / 2, rounded down.', 'Children: 2 · 6 + 1 and 2 · 6 + 2.'],
+          answer: 'parent 2, children 13 and 14',
+        },
+        {
+          title: 'Where can the largest be?',
+          ask: 'In a min-heap, where must you look for the largest value?',
+          work: ['A node with a child is not larger than that child.', 'So only nodes without children.'],
+          answer: 'among the leaves, about half of all',
+        },
+      ],
     },
     {
       t: 'world',
@@ -131,6 +164,21 @@ export const sift: Page = {
         { term: 'Sift down', md: 'A value sinks: it changes places with its smaller child.' },
         { term: 'Push', md: 'Add a value.' },
         { term: 'Pop', md: 'Take the top value out.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'heap-scene-gap',
+      caption: 'Two ideas for the empty top chair. The first one leaves a hole.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where can a newcomer sit?', md: 'Only at the next free place, or the shape gets a gap. There, only the promise to the parent can be broken.' },
+        { ask: 'How do I repair one broken promise?', md: 'Change places with the parent. The other child is fine: it was not better than the old parent.' },
+        { ask: 'And then?', md: 'The same question one floor higher. At most as many steps as there are floors.' },
+        { ask: 'When the top leaves, who fills the place?', md: 'The last one, because removing it leaves no gap. It is probably too weak, so let it sink.' },
+        { ask: 'With which child does it change?', md: 'The better one, because that one must stand above the other. That is **sift up** and **sift down**.' },
       ],
     },
     {
@@ -311,6 +359,23 @@ int pop(void) {                       /* assumes n > 0 */
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Push 2',
+          ask: 'Heap 3 5 4. Push 2.',
+          work: ['It goes to index 3, its parent is 5: change.', 'At index 1, its parent is 3: change.'],
+          answer: '2 3 4 5',
+        },
+        {
+          title: 'Pop',
+          ask: 'Heap 1 3 2 8. Pop once.',
+          work: ['The last one, 8, goes to the top: 8 3 2.', 'The smaller child is 2: change.'],
+          answer: '2 3 8',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Every priority queue in a library', md: '`push` and `pop` in C++, Java and Python run these two walks.' },
@@ -363,6 +428,21 @@ export const buildHeap: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'heap-scene-stairs',
+      caption: 'The last row is the largest. In the first way it walks most, in the second not at all.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Who has to do the most work?', md: 'In a tree without gaps, half of all nodes are in the last row. Their cost decides.' },
+        { ask: 'What does pushing ask of them?', md: 'To climb, perhaps all the way to the top. Many nodes, long ways.' },
+        { ask: 'What if nodes sink instead?', md: 'The last row cannot sink at all. Only the few near the top have a long way.' },
+        { ask: 'In which order?', md: 'A node can sink correctly only if both sides below it are heaps already. So from the last parent back to the top.' },
+        { ask: 'So what is the method?', md: 'Let each parent sink, from the bottom up: **heapify**. The steps add up to less than n.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Heapify 5 3 8 1 2',
       items: [
@@ -389,6 +469,29 @@ export const buildHeap: Page = {
       t: 'viz',
       algo: 'heap-build-push',
       caption: 'Pushing decreasing values one by one: every value climbs to the root.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Who begins?',
+          ask: 'An array of 10 values. At which index does heapify start?',
+          work: ['The last index is 9.', 'Its parent: (9 − 1) / 2 = 4.'],
+          answer: 'at 4, then 3, 2, 1, 0',
+        },
+        {
+          title: 'Do it',
+          ask: 'Heapify 4 2 1.',
+          work: ['Only index 0 has children: 2 and 1.', 'The smaller is 1: change.'],
+          answer: '1 2 4',
+        },
+        {
+          title: 'Count the steps',
+          ask: '7 nodes: 4 leaves, 2 in the middle, 1 on top. How many steps at most?',
+          work: ['4 · 0 + 2 · 1 + 1 · 2.'],
+          answer: '4',
+        },
+      ],
     },
     {
       t: 'world',
@@ -443,6 +546,21 @@ export const heapsort: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'heap-scene-forget',
+      caption: 'The marked range is read again and again. Everything learned there is thrown away.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is good about "take the largest"?', md: 'It needs no second array: the largest goes to the end, where it stays.' },
+        { ask: 'What is slow?', md: 'Finding it. Each round compares the same values again and forgets the results.' },
+        { ask: 'Which structure remembers them?', md: 'A heap. After the largest has left, the next one is found in about log n steps.' },
+        { ask: 'Where does the heap live?', md: 'In the same array: the heap in front, the finished values behind. Each round the border moves one to the left.' },
+        { ask: 'So what is the method?', md: 'Build a max-heap, swap the top with the last, repair, repeat: **heapsort**, O(n log n) always and in place.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Sort 4 1 3',
       items: [
@@ -462,6 +580,23 @@ export const heapsort: Page = {
       t: 'idea',
       md: '**Max-heap for ascending order.** The largest value belongs at the end, and a max-heap gives it first. Each round places one value for good.',
       points: ['O(n log n) worst case', 'O(1) extra memory', 'not stable'],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'One round',
+          ask: 'Max-heap 9 5 8 1. What does the array look like after one round?',
+          work: ['Swap 9 with 1: 1 5 8 | 9.', '1 sinks: change with the larger child, 8.'],
+          answer: '8 5 1 | 9',
+        },
+        {
+          title: 'Why a max-heap?',
+          ask: 'You want to sort upwards. What goes wrong with a min-heap in the same array?',
+          work: ['The smallest must go to the front.', 'But the front is where the heap has its top.'],
+          answer: 'the finished part would be in the way; with a max-heap it grows at the end',
+        },
+      ],
     },
     {
       t: 'world',
@@ -512,6 +647,21 @@ export const priorityQueues: Page = {
         { term: 'Comparator', md: 'A small function that says which of two items goes first.' },
         { term: 'Pair', md: 'A value with extra data, such as (distance, city). It is ordered by its first part.' },
         { term: 'Stale entry', md: 'An old entry that no longer counts.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'heap-scene-flip',
+      caption: 'The same three numbers. Look at the first column.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I need from a library?', md: 'Add one, look at the first, remove the first. All three call it a priority queue.' },
+        { ask: 'What does "first" mean there?', md: 'That differs: the largest in C++, the smallest in Java and Python. So I check before I trust.' },
+        { ask: 'My items are pairs. What decides?', md: 'Usually the first part, then the second. So put the priority in front: (distance, town).' },
+        { ask: 'A priority changes. How do I find the old entry?', md: 'I cannot, a heap has no search. So add a new entry and leave the old one.' },
+        { ask: 'And when the old one comes out?', md: 'I notice that it is no longer true and skip it: **lazy deletion**. That habit solves most uses of a **priority queue**.' },
       ],
     },
     {
@@ -600,6 +750,23 @@ int less(struct E x, struct E y) { return x.key < y.key || (x.key == y.key && x.
       t: 'idea',
       md: '**Lazy deletion.** Mark an entry dead (or check its index) and skip it when it reaches the top. Each entry is still pushed and popped once.',
       points: ['C++ set / Java TreeSet if you need real deletes', 'decrease-key: push again, skip outdated copies', 'Dijkstra uses exactly this'],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three nearest',
+          ask: 'Python, heapq. You need the largest of 4, 9, 6. What do you push, and what comes out?',
+          work: ['Push −4, −9, −6.', 'The smallest is −9. Turn the sign.'],
+          answer: '9',
+        },
+        {
+          title: 'An outdated entry',
+          ask: 'Push (7, A). A improves to 3: push (3, A). What comes out, and what do you do?',
+          work: ['(3, A): use it and mark A as finished.', '(7, A): A is finished, skip it.'],
+          answer: 'A is used once, with 3',
+        },
+      ],
     },
     {
       t: 'world',

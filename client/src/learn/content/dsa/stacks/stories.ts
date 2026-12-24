@@ -5,6 +5,7 @@ import type { Algorithm } from '../../../engine/types'
 
 export const stkStoryUndo: Algorithm = {
   id: 'stk-story-undo',
+  story: true,
   title: 'How Undo works in an editor',
   blurb: 'Every typed word is remembered on a stack. Undo takes back the newest one.',
   legend: { new: 'just typed', active: 'taken back now' },

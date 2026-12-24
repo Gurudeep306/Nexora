@@ -31,6 +31,21 @@ export const kthRange: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bst-scene-rank',
+      caption: 'The small numbers are sizes. Try the 5th place: a whole side is counted without a visit.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Do I have to sort?', md: 'No. Inorder already gives the keys from small to large.' },
+        { ask: 'When may I stop?', md: 'After k keys. The rest was never asked for.' },
+        { ask: 'And for "from 60 to 80"?', md: 'If a node is below 60, its left side is too. Skip it. The same above 80 on the right.' },
+        { ask: 'What if I ask for the k-th very often?', md: 'Then let each node know the size of its subtree. One look says on which side the k-th is.' },
+        { ask: 'So what is the method?', md: 'Use the order to **skip what cannot matter**: stop early, cut sides, or count them by their size.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Tree 8; 3 and 10; 1 and 6 below the 3. The 3rd smallest, then all in [5, 9]',
       items: [
@@ -128,6 +143,29 @@ export const kthRange: Page = {
       caption: 'O(h) and iterative. The general binary-tree LCA had to look everywhere.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'The 2nd smallest',
+          ask: '9; 4 and 12; 6 right of 4. Which is it?',
+          work: ['Inorder: 4 is the 1st.', '6 is the 2nd. Stop.'],
+          answer: '6',
+        },
+        {
+          title: 'Sum from 5 to 10',
+          ask: 'In the same tree, add the keys from 5 to 10.',
+          work: ['9 counts. 4 is too small: only its right side, 6.', '12 is too large: only its left side, empty.'],
+          answer: '15',
+        },
+        {
+          title: 'Lowest shared boss',
+          ask: 'In the same tree, the LCA of 6 and 12?',
+          work: ['6 < 9 < 12: they part here.'],
+          answer: '9, after one look',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Leaderboards', md: '"You are number 312" is a rank question.' },
@@ -176,6 +214,21 @@ export const buildBst: Page = {
         { term: 'Chain', md: 'A tree in which every node has one child. It is a list in disguise.' },
         { term: 'Minimum height', md: 'The lowest possible: about log₂ n levels for n keys.' },
         { term: 'Divide and conquer', md: 'Solve both halves the same way, then join them.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bst-scene-chain',
+      caption: 'The same keys in another order. Count the looks for the 7.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What decides the shape?', md: 'The order of the inserts. The first key is the root, for ever.' },
+        { ask: 'What makes the chain so bad?', md: 'Each root has all other keys on one side. Nothing is ever cut in half.' },
+        { ask: 'Which root would be best?', md: 'One with as many keys on the left as on the right: the middle of the sorted keys.' },
+        { ask: 'And below it?', md: 'Each half is a smaller sorted array. The same question, the same answer.' },
+        { ask: 'So what is the method?', md: 'Middle first, then **both halves by the same rule**. The height is about log₂ n, and each key is used once: O(n).' },
       ],
     },
     {
@@ -256,6 +309,23 @@ export const buildBst: Page = {
       caption: 'A key that does not fit the current window waits: it belongs to a spot higher up.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Five keys',
+          ask: 'Build from 2 4 6 8 10, always taking the middle (the left one if there are two).',
+          work: ['Root 6.', 'Left 2 4: root 2, with 4 on its right.', 'Right 8 10: root 8, with 10 on its right.'],
+          answer: '3 levels',
+        },
+        {
+          title: 'From a preorder',
+          ask: 'Preorder 8 5 1 7 10. Where does 7 go?',
+          work: ['8, then 5 and 1 on the left way.', '7 is larger than 1 and 5, smaller than 8.'],
+          answer: 'right of 5',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Loading an index', md: 'Databases sort the data first and build the index in one go. That is much quicker than single inserts.' },
@@ -304,6 +374,21 @@ export const avl: Page = {
         { term: 'Rotation', md: 'Two nodes change places as parent and child. The sorted order stays.' },
         { term: 'AVL tree', md: 'A search tree where every balance factor is −1, 0 or 1. Named after Adelson-Velsky and Landis, 1962.' },
         { term: 'Zigzag', md: 'The heavy path goes left, then right, or the other way round.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bst-scene-orders',
+      caption: 'Order numbers arrive in the worst order. Watch the number of levels.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When does the tree get bad?', md: 'Not suddenly. One insert makes one place lean a little more than before.' },
+        { ask: 'When should I act?', md: 'At once, while the repair is small: as soon as the two sides of a node differ by 2.' },
+        { ask: 'What may I change without breaking the order?', md: 'For 10 with 20 on its right: 20 can be on top with 10 on its left. Both say 10 < 20.' },
+        { ask: 'And what hung between them?', md: 'Keys between 10 and 20 were on the left of 20. They move to the right of 10. Still between.' },
+        { ask: 'So what is the method?', md: 'Keep heights, and at the lowest node that leans too far do one or two **rotations**. That is an **AVL tree**.' },
       ],
     },
     {
@@ -441,6 +526,23 @@ struct Node* insert(struct Node* node, int key) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'The other side',
+          ask: 'Insert 30, 20, 10. Which rotation?',
+          work: ['At 30 the left side has height 2, the right 0.', 'Turn right: 20 comes up.'],
+          answer: '20 with 10 and 30',
+        },
+        {
+          title: 'A bend',
+          ask: 'Insert 10, 30, 20. Why is one turn not enough?',
+          work: ['20 is on the left of 30, a bend.', 'First turn right at 30: 10, 20, 30 in a line.', 'Then turn left at 10.'],
+          answer: 'two turns, then 20 with 10 and 30',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Lookups that never slow down', md: 'AVL trees are a good choice when data is searched much more often than it is changed.' },
@@ -498,6 +600,21 @@ export const redBlack: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bst-scene-colours',
+      caption: 'Every way down has two black nodes. Red ones make some ways longer, but at most twice.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Must the tree be as low as possible?', md: 'No. For a search, twice the smallest height is still fine: 40 steps instead of 20 for a million keys.' },
+        { ask: 'What do I gain by asking for less?', md: 'Small leans are allowed, so most inserts need no repair of the shape.' },
+        { ask: 'How do I check "at most twice" cheaply?', md: 'Measuring ways is slow. Mark some nodes red as "extra" and count only the black ones.' },
+        { ask: 'Which rules make that work?', md: 'The same number of black nodes on each way, and never two red ones in a row. So the extras can at most double a way.' },
+        { ask: 'So what is the structure?', md: 'One bit per node instead of heights, repaired by recolouring and at most a few turns: a **red-black tree**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Why two colours keep the tree low',
       items: [
@@ -527,6 +644,29 @@ export const redBlack: Page = {
       algo: 'bst-rb',
       caption: 'R and B under each key show its colour. New keys arrive red; watch which case each one triggers.',
       ask: [{ at: 'insert', nth: 4, q: 'bst-q-rb-case' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Allowed?',
+          ask: '10 is black, its child 20 is red, and 20 has a red child 30. What is wrong?',
+          work: ['20 and 30 are red, one after the other.'],
+          answer: 'two reds in a row: a repair is needed',
+        },
+        {
+          title: 'How high at most?',
+          ask: 'Every way has 3 black nodes, and the root is black. How many nodes can the longest way have?',
+          work: ['After each black one at most one red: 3 + 3.'],
+          answer: '6',
+        },
+        {
+          title: 'Insert 1, 2, 3',
+          ask: 'What happens at the 3?',
+          work: ['1 is black, 2 is red, 3 is red: two reds.', 'The uncle is missing, which counts as black: turn left and recolour.'],
+          answer: '2 black, with red 1 and 3',
+        },
+      ],
     },
     {
       t: 'world',
@@ -623,6 +763,21 @@ export const orderedSets: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bst-scene-clinic',
+      caption: 'Try other hours. Only the two neighbours are ever asked.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which bookings can clash with mine?', md: 'At first sight all. But they do not overlap each other, so they stand in a clear order.' },
+        { ask: 'Then who is dangerous?', md: 'Only the one just before me and the one just after. Everyone else is hidden behind these two.' },
+        { ask: 'Which questions must the structure answer?', md: '"The last start before x" and "the first start from x on". A hash set has no idea of "before".' },
+        { ask: 'And new bookings?', md: 'They must come in quickly, so a sorted array is out. A balanced search tree does both.' },
+        { ask: 'So what is the tool?', md: 'An **ordered set or map** from the library: insert, delete, floor and ceiling, each in O(log n).' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Bookings 9:00–9:30 and 11:00–12:00. May 10:00–11:15 come in?',
       items: [
@@ -693,6 +848,29 @@ int book(int s, int e) {
     return 1;
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The nearest price',
+          ask: 'Prices 100 250 400. A customer has 300. What is the best price they can pay?',
+          work: ['The largest one that is at most 300: the floor.'],
+          answer: '250',
+        },
+        {
+          title: 'A seat far from others',
+          ask: 'Seats 0 to 9, taken: 0, 3, 9. Which free seat is farthest from the others?',
+          work: ['Neighbours 0 and 3: gap 3. Neighbours 3 and 9: gap 6.', 'The middle of 3 and 9 is 6.'],
+          answer: 'seat 6',
+        },
+        {
+          title: 'Close in value',
+          ask: 'Is there a value within 2 of 15 in the set 3 9 13 20?',
+          work: ['The first from 13 on (15 − 2) is 13.', '13 is at most 17.'],
+          answer: 'yes, 13',
+        },
+      ],
     },
     {
       t: 'world',

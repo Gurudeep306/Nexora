@@ -6,6 +6,7 @@ import { list, rint } from '../../../algorithms/util'
 
 export const bstStoryShelf: Algorithm = {
   id: 'bst-story-shelf',
+  story: true,
   title: 'The middles of binary search form a tree',
   blurb: 'The prices of a shop, sorted. Every middle that binary search could ask about becomes a node.',
   legend: { active: 'the middle of this part', window: 'the part it belongs to', done: 'already a node' },

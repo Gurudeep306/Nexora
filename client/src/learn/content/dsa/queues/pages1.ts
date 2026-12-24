@@ -36,6 +36,16 @@ export const fifo: Page = {
       caption: 'One printer, five people. Jobs join at the back while the printer works from the front, so nobody is overtaken.',
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Which job do I need next?', md: 'The one that has waited longest. New ones do not matter yet.' },
+        { ask: 'Where do changes happen?', md: 'New jobs come in at one end, old ones leave at the other. The middle is never touched.' },
+        { ask: 'Why did the array way cost so much?', md: 'After taking the first, everyone moved up. But their order had not changed, only the start of the line.' },
+        { ask: 'Can the start move instead?', md: 'Yes. Remember the position of the first and of the next free place. Serving means: first + 1.' },
+        { ask: 'So what is the structure?', md: 'Two positions that only step forward, one move each: **first in, first out**, a **queue**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'enqueue 5, enqueue 8, dequeue, enqueue 3',
       items: [
@@ -142,6 +152,29 @@ int empty = head == tail;`,
       caption: 'Rotating a queue keeps the circle’s order. With a huge k, rotate (k − 1) mod size times instead.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'At the bank',
+          ask: 'Tickets 7, 8, 9 wait. Two are served, 10 and 11 arrive, one is served. Who is next?',
+          work: ['7 and 8 are served: 9.', '9, 10, 11.', '9 is served.'],
+          answer: 'number 10',
+        },
+        {
+          title: 'Calls in the last 3 seconds',
+          ask: 'Calls at 1, 2, 5, 6. How many lie in the 3 seconds up to 6 (from 3 on)?',
+          work: ['Remove from the front what is older than 3: 1 and 2.', 'Left: 5, 6.'],
+          answer: '2',
+        },
+        {
+          title: 'Pass the parcel',
+          ask: 'Anu, Ben, Cem in a circle, and every 2nd leaves. Who wins?',
+          work: ['Anu goes to the back, Ben leaves: Cem, Anu.', 'Cem goes to the back, Anu leaves.'],
+          answer: 'Cem',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Printers', md: 'Jobs wait in a print queue and come out in order.' },
@@ -212,6 +245,21 @@ export const circularBuffer: Page = {
         { term: 'Capacity k', md: 'How many items fit.' },
         { term: 'Wrap round', md: 'Going from the last cell back to cell 0.' },
         { term: 'mod', md: 'The remainder of a division: 4 mod 4 = 0 and 5 mod 4 = 1.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'que-scene-recorder',
+      caption: 'Two places are free, but the back stands at the end. Then the row becomes a ring.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Is there really no room?', md: 'There is, at the front, where pieces have already been played. The back simply cannot reach it.' },
+        { ask: 'Should I move everything forward?', md: 'That costs a move for every waiting piece, again and again. The pieces are fine where they are.' },
+        { ask: 'What if the last place had a neighbour?', md: 'Let place 0 follow place 3. Then the back walks on into the free places.' },
+        { ask: 'How does an index do that?', md: '(i + 1) mod 4. The remainder turns 4 into 0 and changes nothing else.' },
+        { ask: 'How do I tell full from empty?', md: 'In both cases front and back meet. So also keep the number of items. That is a **circular buffer**.' },
       ],
     },
     {
@@ -313,6 +361,23 @@ int pop(void) { int x = a[head]; head = (head + 1) % K; size--; return x; }`,
       caption: 'The pumps since the start form a queue. When the tank goes negative, none of them can be the start: empty it and begin after the failure.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Where does it go?',
+          ask: 'Capacity 5, head = 3, size = 4. Into which cell goes the next item?',
+          work: ['(head + size) mod 5.', '(3 + 4) mod 5 = 7 mod 5.'],
+          answer: 'cell 2',
+        },
+        {
+          title: 'Average of the last 3',
+          ask: 'Values 4, 8, 3, 7 arrive. What is the average of the last 3 after the 7?',
+          work: ['The sum of 4, 8, 3 is 15.', '7 takes the cell of the 4: 15 − 4 + 7 = 18.'],
+          answer: '18 / 3 = 6',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Sound and video', md: 'Players fill a small ring at one end and play from the other.' },
@@ -380,6 +445,21 @@ export const queueFromStacks: Page = {
         { term: 'in and out', md: 'Two stacks: new items go onto in, and items are served from out.' },
         { term: 'Pour', md: 'Move everything from in to out. This reverses the order.' },
         { term: 'Amortised', md: 'The average cost per operation over a long run, even if one of them is expensive.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'que-scene-plates',
+      caption: 'The same plates, served in two ways. Compare the moves.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does a stack do to an order?', md: 'It turns it round. 1 2 3 go in, 3 2 1 come out.' },
+        { ask: 'And two stacks?', md: 'Round twice is the old order. So pouring one into the other puts the oldest on top.' },
+        { ask: 'Must I pour back?', md: 'No. The turned pile is already in serving order, and it stays right while I take from it.' },
+        { ask: 'Where do newcomers go?', md: 'Not on the turned pile: they would be served too early. They wait on the first pile until the other one is empty.' },
+        { ask: 'What does it cost per plate?', md: 'In, across, out: three moves in its whole life. So the **queue from two stacks** takes O(1) on average.' },
       ],
     },
     {
@@ -475,6 +555,23 @@ int dequeue(void) {
       caption: 'After the stack, the reversed block sits at the back. n − k rotations move the rest behind it.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Count the pours',
+          ask: 'enqueue a, b; dequeue; enqueue c; dequeue; dequeue. How often is something poured?',
+          work: ['First dequeue: pour a, b; take a.', 'Second: take b, no pouring.', 'Third: out is empty, pour c, take c.'],
+          answer: 'twice',
+        },
+        {
+          title: 'A stack from one queue',
+          ask: 'The queue holds 1 (front). Push 2 so that 2 comes out first.',
+          work: ['Add 2 at the back: 1 2.', 'Take 1 from the front and put it at the back: 2 1.'],
+          answer: 'the front is 2',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Functional languages', md: 'Their basic list grows at one end only, and a pair of such lists is a well-known way to build a queue.' },
@@ -539,6 +636,21 @@ export const deque: Page = {
         { term: 'Deque', md: 'A double-ended queue, said "deck".' },
         { term: 'pushFront, pushBack', md: 'Add an item at the front, or at the back.' },
         { term: 'popFront, popBack', md: 'Take an item from the front, or from the back.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'que-scene-history',
+      caption: 'Pages come and go at both ends. Nobody in the middle is ever touched.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does Back need?', md: 'The newest page. A stack does that.' },
+        { ask: 'What does the limit of 50 need?', md: 'To drop the oldest page. A queue does that.' },
+        { ask: 'Must I choose one of them?', md: 'Both only touch the ends. So one row that is open at both ends can do everything.' },
+        { ask: 'How can the front step backwards?', md: 'In a ring, the cell before 0 is the last one: (head − 1 + n) mod n.' },
+        { ask: 'So what is the structure?', md: 'Four moves, add and remove at each end, all in O(1): a **deque**. It is a stack and a queue in one.' },
       ],
     },
     {
@@ -647,6 +759,29 @@ int pop_back(void)  { return a[(head + --size) % K]; }`,
       t: 'viz',
       algo: 'que-zero-one',
       caption: 'The deque only ever holds distances d and d + 1, in order. The front is always a smallest one.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Where does the front go?',
+          ask: 'A ring of 6 cells with head = 0. pushFront. Into which cell?',
+          work: ['(0 − 1 + 6) mod 6.'],
+          answer: 'cell 5',
+        },
+        {
+          title: 'Cards on two ends',
+          ask: 'Start empty: back 4, front 1, back 6, take front, take back. What is left?',
+          work: ['4, then 1 4, then 1 4 6.', 'Take 1: 4 6. Take 6: 4.'],
+          answer: '4',
+        },
+        {
+          title: 'Free and paid steps',
+          ask: 'From a cell at cost 2 you reach X for free and Y for 1. Where do they join the deque?',
+          work: ['X still costs 2, as little as anything waiting: front.', 'Y costs 3, as much as the most expensive: back.'],
+          answer: 'X at the front, Y at the back',
+        },
+      ],
     },
     {
       t: 'world',

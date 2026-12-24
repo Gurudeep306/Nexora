@@ -13,6 +13,7 @@ const FOLDERS: [string, string[]][] = [
 
 export const btStoryFolders: Algorithm = {
   id: 'bt-story-folders',
+  story: true,
   title: 'Find one file: a long list against folders',
   blurb: 'Six files, twice: once as a flat list, once grouped in folders.',
   legend: { active: 'looking here now', dim: 'ruled out' },
@@ -112,6 +113,7 @@ const SIZES: Record<string, number> = { song: 4, live: 9, home: 5, beach: 7 }
 
 export const btStorySize: Algorithm = {
   id: 'bt-story-size',
+  story: true,
   title: 'How big is the disk? Every folder asks its own children',
   blurb: 'Files know their size in MB. A folder only knows how to ask and add.',
   legend: { active: 'asking or adding now', done: 'has answered', write: 'a file: answers at once' },

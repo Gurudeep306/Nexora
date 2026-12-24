@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import { rint } from '../../../algorithms/util'
-import { count, scene, whole } from '../scene'
+import { count, scene } from '../scene'
+import { whole } from '../story'
 
 /* Queues — one everyday scene per lesson: the problem, played on real values. */
 
@@ -46,7 +47,7 @@ EAGER: turn the pile over, serve one, turn it back // @eager
 LAZY: turn it over once                        // @pour
   serve from the turned pile until it is empty // @serve`,
   run: ({ n }) => {
-    const k = whole(n, 2, 5, 'Plates')
+    const k = whole(n, 2, 5, 'a number of plates')
     return trace((t) => {
       const I = t.stack('I', 'new plates come here')
       const O = t.stack('O', 'turned over')
@@ -124,7 +125,7 @@ for each new hour
     if (v.length < 3) throw new Error('Give at least three temperatures.')
     return trace((t) => {
       const A = t.array('A', v, { label: 'temperature by hour', bars: true })
-      t.step('naive', `Looking at 3 values every hour is fine. For the last 10,000 hours it would be 10,000 looks, again and again, for values we saw an hour ago.`)
+      t.step('naive', 'Looking at 3 values each time is easy. For "the last 10,000 hours" it would be 10,000 looks every hour, nearly all at values we saw an hour ago.')
       const alive: number[] = []
       const gone = new Set<number>()
       const show = (i: number) => {
@@ -138,7 +139,7 @@ for each new hour
           const o = alive.shift()!
           gone.add(o)
           show(i)
-          t.step('old', `Hour ${o} is more than 3 hours old. It leaves, although it was the hottest.`)
+          t.step('old', `Hour ${o} is no longer among the last 3. It leaves, although it was the hottest.`)
         }
         const out: number[] = []
         while (alive.length && v[alive[alive.length - 1]] <= v[i]) out.push(alive.pop()!)
@@ -146,7 +147,7 @@ for each new hour
         alive.push(i)
         if (out.length) {
           show(i)
-          t.step('cross', `Hour ${i} has ${v[i]}°. ${out.reverse().map((o) => `Hour ${o} (${v[o]}°)`).join(' and ')} ${out.length > 1 ? 'are' : 'is'} not hotter and will leave earlier: no chance to win any more.`)
+          t.step('cross', `Hour ${i} has ${v[i]}°. So ${out.reverse().map((o) => `hour ${o} (${v[o]}°)`).join(' and ')} ${out.length > 1 ? 'are' : 'is'} not hotter and will leave earlier: no chance to win any more.`)
         }
         show(i)
         if (alive[0] !== i) A.role(alive[0], 'compare')

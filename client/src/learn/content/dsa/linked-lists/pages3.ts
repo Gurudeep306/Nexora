@@ -31,6 +31,21 @@ export const mergingSort: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'll-scene-papers',
+      caption: 'Only the two top sheets are ever compared.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which sheet can be the very first?', md: 'The smallest of all. It must be the top sheet of its own pile, because each pile is sorted.' },
+        { ask: 'And after I take it?', md: 'The question is the same again, with one sheet less. So one step, repeated, solves everything.' },
+        { ask: 'When one pile is empty?', md: 'The rest is already sorted and larger. In a list I attach it with one arrow.' },
+        { ask: 'Can this sort an unsorted list?', md: 'Merging needs sorted piles. A pile of **one** sheet is always sorted. So cut until each pile has one, then merge back.' },
+        { ask: 'So what is the method?', md: 'Merging two sorted lists costs one look per sheet. Cutting in halves and merging them is **merge sort**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Merge 1 → 4 → 9 with 2 → 3 → 10',
       items: [
@@ -216,6 +231,23 @@ export const mergingSort: Page = {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two shops, one price list',
+          ask: 'Merge 2 → 6 with 1 → 5 → 9. How many comparisons?',
+          work: ['2 or 1? 1.', '2 or 5? 2.', '6 or 5? 5.', '6 or 9? 6. The first list is empty, so attach 9.'],
+          answer: '1 2 5 6 9 with 4 comparisons',
+        },
+        {
+          title: 'Sort by merging',
+          ask: 'Sort 4 → 1 → 3 → 2.',
+          work: ['Cut: 4 1 and 3 2, then single nodes.', 'Merge 4 and 1: 1 4. Merge 3 and 2: 2 3.', 'Merge 1 4 with 2 3: 1 2 3 4.'],
+          answer: '1 → 2 → 3 → 4',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Files too big for memory', md: 'Databases sort such data in parts that fit, then merge the parts.' },
@@ -345,6 +377,21 @@ export const twoLists: Page = {
         { term: 'Shared tail', md: 'Everything after it. A node has one next arrow, so lists that join never split again.' },
         { term: 'Same node', md: 'One and the same box in memory, not just an equal value.' },
         { term: 'Duplicate', md: 'A value that appears more than once.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-roads',
+      caption: 'Both walk the same total distance, so they arrive at the junction in the same minute.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do they miss each other?', md: 'Their own roads have different lengths. From the junction on, everything is equal.' },
+        { ask: 'If I knew the difference, what would I do?', md: 'Let the one with the longer road start earlier. That works, but needs two counts first.' },
+        { ask: 'Can the lengths cancel by themselves?', md: 'One walks a + s, the other b + s. Let each walk the other’s own road as well: a + s + b and b + s + a. Equal.' },
+        { ask: 'What if they never join?', md: 'Both have walked everything after the same number of steps, and both stand at the end: null equals null. The loop stops by itself.' },
+        { ask: 'So what is the method?', md: 'At the end of one list, continue at the head of the other. The first node where both stand is the **intersection**.' },
       ],
     },
     {
@@ -551,6 +598,23 @@ struct Node* dedup_sorted(struct Node* head) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Count the steps',
+          ask: 'Own roads: 1 node and 3 nodes, then 2 shared nodes. After how many moves do both stand on the first shared node?',
+          work: ['p: 1 own + 2 shared + 3 of the other = 6 nodes passed.', 'q: 3 own + 2 shared + 1 of the other = 6 nodes passed.'],
+          answer: 'after 6 moves, together',
+        },
+        {
+          title: 'Remove doubles from a sorted list',
+          ask: '2 → 2 → 3 → 3 → 3 → 5. What does one walk do?',
+          work: ['2 equals its neighbour: skip one 2.', '3 equals its neighbour: skip twice.', '5 has no neighbour.'],
+          answer: '2 → 3 → 5',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Git history', md: 'Two branches lead back to a shared older commit. Finding where they meet is the first step of a merge.' },
@@ -658,6 +722,21 @@ export const regrouping: Page = {
         { term: 'Partition', md: 'Splitting items into groups by a rule.' },
         { term: 'Seal the tail', md: 'Set the last arrow to null.' },
         { term: 'Rotate', md: 'Move the last k items to the front, keeping their order.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-lines',
+      caption: 'One line becomes two, then one again. Count how often each student moves.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What changes, the people or their neighbours?', md: 'Only the neighbours. Every node stays the same box, so I should move arrows and never copy values.' },
+        { ask: 'What do I need for one group?', md: 'Its first node, to find it again, and its last node, to attach the next one.' },
+        { ask: 'What do I do with one node?', md: 'Ask which group it belongs to, attach it at that group’s end. One question and one arrow, then the next node.' },
+        { ask: 'What can go wrong at the end?', md: 'The last node of a group may still point into the old list. That makes a loop. So close it with null.' },
+        { ask: 'So what is the method?', md: 'Grow **separate chains with a head and a tail**, then join them. Odd-even, partition and pairs differ only in the question asked.' },
       ],
     },
     {
@@ -873,6 +952,23 @@ const partition = (head, x) => {
         { op: 'partition (stable)', time: 'O(n)', space: 'O(1)', note: 'two chains + seal + concat' },
         { op: 'rotateRight', time: 'O(n)', space: 'O(1)', note: 'count + ring + cut' },
         { op: 'reorder', time: 'O(n)', space: 'O(1)', note: 'middle + reverse + zip' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Small before large',
+          ask: 'Split 7 → 2 → 9 → 4 around 5, and keep the order.',
+          work: ['Small: 2, then 4.', 'Large: 7, then 9.', 'Close 9 with null, join 4 to 7.'],
+          answer: '2 → 4 → 7 → 9',
+        },
+        {
+          title: 'Turn a wheel',
+          ask: 'Rotate 1 → 2 → 3 → 4 → 5 to the right by 2.',
+          work: ['Join 5 to 1: a ring.', 'The new last node is number 5 − 2 = 3.', 'Cut after 3.'],
+          answer: '4 → 5 → 1 → 2 → 3',
+        },
       ],
     },
     {

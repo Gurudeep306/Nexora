@@ -30,6 +30,21 @@ export const slidingWindowMax: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'que-scene-temps',
+      caption: 'Faded bars are crossed off for good. What stays always falls from left to right.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is wasted from one window to the next?', md: 'Only one value leaves and one comes. All the others are compared again for nothing.' },
+        { ask: 'Is it enough to remember the maximum?', md: 'No. When it leaves, I need the next best, and after that the next.' },
+        { ask: 'Which values can never be the maximum again?', md: 'An older one that is not bigger than a newer one. The newer one stays longer and is at least as good.' },
+        { ask: 'What do the others look like?', md: 'Older ones are bigger, newer ones smaller. The list falls, so the maximum is always at the front.' },
+        { ask: 'So what is the method?', md: 'New value: cross off smaller ones from the back. Too old: drop from the front. That needs both ends: a **monotonic deque**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Windows of 3 on 1 3 −1 −3 5',
       items: [
@@ -129,6 +144,23 @@ export const slidingWindowMax: Page = {
       `,
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Windows of 2',
+          ask: 'Maximum of every window of 2 in 4 2 5 1.',
+          work: ['4, then 4 2: maximum 4.', '5 crosses off 2, and 4 is too old: maximum 5.', '5 1: maximum 5.'],
+          answer: '4, 5, 5',
+        },
+        {
+          title: 'Who is still in the race?',
+          ask: 'Window of 4 over 7 3 5 2. Which values are kept?',
+          work: ['7, then 7 3.', '5 crosses off 3: 7 5.', '2 joins: 7 5 2.'],
+          answer: '7 5 2',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Monitoring', md: '"Highest load in the last 5 minutes", drawn as a moving line.' },
@@ -195,6 +227,21 @@ export const monotonicQueue: Page = {
         { term: 'Prefix sum P[j]', md: 'The total of the first j values. The sum of a range is a later P minus an earlier P.' },
         { term: 'Candidate start', md: 'A place where the best subarray may still begin.' },
         { term: 'Used up', md: 'A start that already found its nearest end. Any later end would be longer.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'que-scene-till',
+      caption: 'Look at the money in the till, and watch which starting evenings are crossed off.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does the usual window fail?', md: 'It shrinks when the sum is large enough, trusting that more days mean more money. A loss breaks that.' },
+        { ask: 'How do I get rid of the single days?', md: 'Use the till: a run earned "till after − till before". Now I look for two evenings with a large enough difference.' },
+        { ask: 'Which starting evenings are useless?', md: 'An earlier one with more in the till. A later start with less gives more money in fewer days.' },
+        { ask: 'And a start that already worked?', md: 'It is used up. Any later end would only make its run longer.' },
+        { ask: 'So what is the method?', md: 'Keep the starts with a rising till. Take from the front when it works, cross off at the back when beaten: a **monotonic queue** over prefix sums.' },
       ],
     },
     {
@@ -310,6 +357,23 @@ export const monotonicQueue: Page = {
       caption: 'The deque holds DP values falling from front to back; the front is the best cell to jump from.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'With a loss',
+          ask: 'Shortest run with a sum of at least 5 in 3 −2 5.',
+          work: ['Till: 0 3 1 6.', '6 − 0 = 6: length 3. 6 − 1 = 5: length 1.'],
+          answer: '1 (the 5 alone)',
+        },
+        {
+          title: 'Spread at most 2',
+          ask: 'The longest run in 4 5 7 6 where max − min is at most 2.',
+          work: ['4 5: spread 1. 4 5 7: spread 3, too much, drop the 4.', '5 7: spread 2. 5 7 6: spread 2.'],
+          answer: '3 (5 7 6)',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Steady readings', md: 'The longest time in which a sensor changed by at most a set limit is the two-deque problem below.' },
@@ -375,6 +439,21 @@ export const queueSimulations: Page = {
         { term: 'Round-robin', md: 'Taking turns in a fixed order, again and again.' },
         { term: 'Round', md: 'One pass in which everybody still waiting gets one turn.' },
         { term: 'Simulation', md: 'A program that acts out the rules step by step.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'que-scene-apps',
+      caption: 'The chat message is finished at time 9 in the first way, at time 3 in the second.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the story say, step by step?', md: '"The first one does something, then goes to the back or leaves." I do not need an idea yet, only care.' },
+        { ask: 'What must I know about each one?', md: 'Who it is and what is still missing. So the queue holds pairs: app and units left.' },
+        { ask: 'When am I finished?', md: 'When the line is empty, or when the person I ask about has left.' },
+        { ask: 'Is playing it out fast enough?', md: 'Each turn is one step. With 5 apps and small numbers, yes. With a billion units, no.' },
+        { ask: 'So what is the method?', md: 'First **simulate with a queue**. If numbers are huge, look for what repeats in every round and **count** it instead.' },
       ],
     },
     {
@@ -498,6 +577,29 @@ while (size) {
       t: 'viz',
       algo: 'que-printer',
       caption: 'A job goes to the back if a more urgent one waits. With priorities 1 to 9, counts make the check O(1).',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Buying tickets',
+          ask: 'People want 2, 3 and 1 tickets and buy one per turn. When is the first person finished?',
+          work: ['Round 1: three turns. Left: 1, 2, 0.', 'Turn 4: the first person buys the last one.'],
+          answer: 'after 4 turns',
+        },
+        {
+          title: 'Rotten oranges',
+          ask: 'A row: rotten, fresh, fresh, rotten, fresh. After how many minutes are all rotten?',
+          work: ['Both rotten ones start at the same time.', 'Minute 1: the 2nd, 3rd and 5th.'],
+          answer: '1 minute',
+        },
+        {
+          title: 'Slices of 3',
+          ask: 'A needs 4, B needs 3. When are they finished?',
+          work: ['A runs 3 (time 3), 1 left.', 'B runs 3 and is finished at 6.', 'A runs 1.'],
+          answer: 'B at 6, A at 7',
+        },
+      ],
     },
     {
       t: 'world',

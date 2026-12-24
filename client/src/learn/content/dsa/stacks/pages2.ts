@@ -31,6 +31,21 @@ export const ngeVariants: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'stk-scene-price',
+      caption: 'Walk back until the wall. The wall is the only thing that decides the answer.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What ends the stretch of days?', md: 'The first day with a higher price. Everything between it and today counts.' },
+        { ask: 'Then do I need the days in between?', md: 'No. If I know where the wall stands, I subtract two positions.' },
+        { ask: 'Which known question asks for the wall?', md: '"The nearest greater value on my left." The same waiting stack, looking the other way.' },
+        { ask: 'How do I recognise this in a new story?', md: 'Ask: how far does this item reach before something bigger or smaller stops it? The stopping thing is the wall.' },
+        { ask: 'So what is the method?', md: 'Translate the story into **previous or next, greater or smaller**, keep positions on the stack, and get the answer from the distance.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Translate the stock span: prices 100 80 60 70 60 75 85',
       items: [
@@ -132,6 +147,29 @@ export const ngeVariants: Page = {
       caption: 'The stack holds fleet arrival times, growing from the front car back.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Span of the last day',
+          ask: 'Prices 10 4 5 90 20 30. What is the span of the 30?',
+          work: ['Look back: 20 is not higher.', '90 is higher: the wall, at position 3.', '30 stands at position 5.'],
+          answer: '5 − 3 = 2 days',
+        },
+        {
+          title: 'Who is the minimum where?',
+          ask: 'In 4 2 5, in how many subarrays is 2 the minimum?',
+          work: ['It can start at 4 or at 2: 2 ways.', 'It can end at 2 or at 5: 2 ways.'],
+          answer: '2 × 2 = 4 subarrays',
+        },
+        {
+          title: 'Cars on one lane',
+          ask: 'Car A is 10 km from the end at 5 km/h, car B behind it 12 km away at 6 km/h. One group or two?',
+          work: ['A needs 10 / 5 = 2 hours.', 'B needs 12 / 6 = 2 hours.', 'B does not need more time, so it catches A at the end.'],
+          answer: 'one group',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Stock charts', md: 'The span is a known measure of how strong today’s price is.' },
@@ -198,6 +236,21 @@ export const histogram: Page = {
         { term: 'Histogram', md: 'Bars of width 1 standing side by side.' },
         { term: 'Left and right wall', md: 'The nearest lower bar on each side. The rectangle stops there.' },
         { term: 'Area', md: 'Height times the number of bars covered.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'stk-scene-poster',
+      caption: 'Each house takes a turn as the lowest one. Lower houses on both sides stop the poster.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'There are many rectangles. Which must I try?', md: 'The best one touches the top of some house, or it could grow. So one candidate per house is enough.' },
+        { ask: 'How wide is that candidate?', md: 'It grows left and right until a lower house. So I need two walls: the nearest lower on each side.' },
+        { ask: 'Do I know a tool for the nearest lower one?', md: 'Yes, the monotonic stack. Keep houses waiting while they can still grow to the right.' },
+        { ask: 'Can one pass give both walls?', md: 'A lower house arrives: it is the right wall of the one on top. What lies below the top is its left wall.' },
+        { ask: 'So what is the method?', md: 'Pop when a lower bar arrives, and work out height × (right wall − left wall − 1): the **largest rectangle in a histogram**.' },
       ],
     },
     {
@@ -329,6 +382,29 @@ Keep bars waiting while they can still stretch right. When a lower bar arrives, 
       caption: 'Each row turns the grid into a histogram. The best over all rows is the answer.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three bars',
+          ask: 'Heights 2 4 3. What is the largest rectangle?',
+          work: ['Height 2: all three wide, 6.', 'Height 4: one wide, 4.', 'Height 3: covers 4 and 3, two wide, 6.'],
+          answer: '6',
+        },
+        {
+          title: 'Water between walls',
+          ask: 'Heights 3 0 2. How much water stays?',
+          work: ['The dip has walls 3 and 2.', 'Water reaches the lower wall: 2.', 'It is one cell wide and 2 high.'],
+          answer: '2',
+        },
+        {
+          title: 'Rows of ones',
+          ask: 'Row 1: 1 1 0. Row 2: 1 1 1. The largest rectangle of 1s?',
+          work: ['Standing on row 2 the heights are 2 2 1.', 'Height 2, two wide: 4.', 'Height 1, three wide: 3.'],
+          answer: '4',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Free space on a plan', md: 'The largest empty rectangle in a grid of used and free cells is found row by row this way.' },
@@ -393,6 +469,21 @@ export const minStack: Page = {
         { term: 'getMin', md: 'Return the smallest value in the stack without removing anything.' },
         { term: 'O(1)', md: 'A fixed amount of work, however full the stack is.' },
         { term: 'Frequency', md: 'How many copies of a value are inside at the moment.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'stk-scene-score',
+      caption: 'The single variable forgets. The note beside each score brings the old answer back.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When does one variable go wrong?', md: 'When the minimum itself is popped. The variable does not know what came before.' },
+        { ask: 'When was the old answer known?', md: 'Just before the push that changed it. At that moment it was in my hand.' },
+        { ask: 'So when should I write it down?', md: 'At every push: store the value and "the minimum with me on top".' },
+        { ask: 'Why does this never become wrong?', md: 'While a value is in the stack, everything below it stays the same. So its note stays true until it leaves.' },
+        { ask: 'So what is the method?', md: 'Store the answer **beside each element**: a **min stack**. The same works for a maximum, a sum, or any answer about "all below".' },
       ],
     },
     {
@@ -485,6 +576,23 @@ int get_min(void) { return mn[size - 1]; }`,
       caption: 'Copies on lower levels stay put, so a popped value’s frequency drops by itself.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Follow the notes',
+          ask: 'push 6, push 2, push 4, pop, pop. What is the minimum now?',
+          work: ['Notes: (6, 6), (2, 2), (4, 2).', 'Two pops remove 4 and 2.', 'The top is (6, 6).'],
+          answer: '6',
+        },
+        {
+          title: 'Equal values',
+          ask: 'A second stack holds only minimums. push 3, push 3, pop. Why must it have stored both 3s?',
+          work: ['If only one was stored, the pop removes it.', 'But one 3 is still in the main stack.'],
+          answer: 'store a value that is less than or EQUAL to the minimum',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Undo with a summary', md: 'Any total or best value stored beside each step comes back by itself on undo.' },
@@ -549,6 +657,21 @@ export const stackSimulations: Page = {
         { term: 'Simulate', md: 'Play the rules step by step, just as the story tells them.' },
         { term: 'Survive', md: 'Stay on the stack after meeting the new item.' },
         { term: 'Greedy', md: 'Take the best choice now and never go back on it.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'stk-scene-path',
+      caption: 'A folder path is a list of orders. Each ".." takes back the newest folder.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Who can the new item affect?', md: 'Only its direct neighbour on the left. The ones behind that are covered.' },
+        { ask: 'And if that neighbour disappears?', md: 'Then the next one is the neighbour, and the same question is asked again.' },
+        { ask: 'When does it stop?', md: 'When the neighbour stays, or nobody is left. Then the newcomer takes its place, or disappears itself.' },
+        { ask: 'How do I recognise such a problem?', md: 'Words like cancel, collide, undo, nest, "just before". What came last is dealt with first.' },
+        { ask: 'So what is the method?', md: 'Read from left to right, let the newcomer meet the **top of the stack** in a while loop, then push or drop it: a **stack simulation**.' },
       ],
     },
     {
@@ -682,6 +805,29 @@ export const stackSimulations: Page = {
       t: 'viz',
       algo: 'stk-exclusive',
       caption: 'Between two log lines exactly one function runs: the one on top.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Typing with a backspace',
+          ask: 'You type a b # c, where # deletes. What is left?',
+          work: ['a, then a b.', '# removes b.', 'c is added.'],
+          answer: 'ac',
+        },
+        {
+          title: 'Two asteroids',
+          ask: '5 flies right, −8 flies left behind it. What happens?',
+          work: ['They move towards each other.', '8 is larger than 5, so 5 is destroyed.', 'Nobody else is there.'],
+          answer: '−8 is left',
+        },
+        {
+          title: 'A packed text',
+          ask: 'Unpack 2[a3[b]].',
+          work: ['Outside: put aside "" with 2. Inside: a, then put it aside with 3.', 'b three times: bbb, back to a: abbb.', 'Twice.'],
+          answer: 'abbbabbb',
+        },
+      ],
     },
     {
       t: 'world',

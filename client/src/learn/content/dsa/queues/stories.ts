@@ -13,6 +13,7 @@ const JOBS = [
 
 export const queStoryPrinter: Algorithm = {
   id: 'que-story-printer',
+  story: true,
   title: 'One printer, five people',
   blurb: 'Each job has a number of pages; a page takes one minute. Whoever pressed Print first is printed first.',
   legend: { new: 'just joined the back', active: 'being printed', done: 'finished' },

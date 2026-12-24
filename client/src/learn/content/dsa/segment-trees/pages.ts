@@ -37,6 +37,16 @@ export const prefixLimits: Page = {
       caption: 'Runs per over, with totals prepared for blocks of 2, 4 and 8 overs. The range is covered by a few ready blocks instead of single overs.',
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What do two questions have in common?', md: '"Overs 5 to 12" and "overs 5 to 13" add nearly the same numbers. The work is done twice.' },
+        { ask: 'Can I store every answer?', md: 'For n overs there are about n² / 2 ranges. For 100,000 that is 5 billion. Too many.' },
+        { ask: 'Can a few stored sums give all of them?', md: 'Yes: "up to 12" minus "up to 4" is "5 to 12". So n totals are enough.' },
+        { ask: 'What did I rely on?', md: 'Two things: that sums can be subtracted, and that the numbers never change.' },
+        { ask: 'So where does this end?', md: 'With a minimum, or with changes. **Prefix sums** are the first tool, and each next lesson repairs one of the two.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Runs 6 2 9 4 7. How many in positions 1 to 3?',
       items: [
@@ -68,6 +78,29 @@ export const prefixLimits: Page = {
       algo: 'rq-prefix-update',
       caption: 'One change to a[1] makes P[2] … P[8] wrong, and each must be fixed.',
       ask: [{ at: 'fix', nth: 2, q: 'rq-q-rewrites' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Your turn',
+          ask: 'Values 4 1 7 3. Totals from 0? And the sum of positions 2 to 3?',
+          work: ['0, 4, 5, 12, 15.', '15 − 5.'],
+          answer: '10',
+        },
+        {
+          title: 'After a change',
+          ask: 'The 1 becomes 2. How many totals are wrong now?',
+          work: ['All that contain position 1: 5, 12, 15.'],
+          answer: '3',
+        },
+        {
+          title: 'Which tool?',
+          ask: 'A finished exam: 50,000 questions "average mark from roll number a to b". Is a prefix sum enough?',
+          work: ['Marks do not change.', 'An average is a sum divided by a count.'],
+          answer: 'yes',
+        },
+      ],
     },
     {
       t: 'world',
@@ -123,6 +156,21 @@ export const sparseTable: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'seg-scene-coldest',
+      caption: 'The two blocks overlap. For the coldest day that does no harm.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does the subtraction trick fail?', md: 'A minimum forgets who it came from. If the coldest day lies outside, I cannot take it out again.' },
+        { ask: 'What can I do with minimums?', md: 'Join them: the minimum of two pieces is the smaller of the two. Even if the pieces overlap.' },
+        { ask: 'Which pieces should I prepare?', md: 'Lengths 1, 2, 4, 8 …: only about 17 lengths for 100,000 days, and each is made from two of half the length.' },
+        { ask: 'Do these cover every range?', md: 'Take the largest length that fits. Two such blocks, one from each end, always meet or overlap.' },
+        { ask: 'So what is the method?', md: 'Prepare all blocks of length 2ʲ, answer with two looks: a **sparse table**. It works for min, max and gcd, not for sums.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'The minimum of positions 1 to 5 in 7 3 8 6 2 9',
       items: [
@@ -150,6 +198,29 @@ export const sparseTable: Page = {
       t: 'idea',
       md: '**Overlap is fine when an element counted twice changes nothing.** That holds for min, max and gcd, so those queries are O(1). For sums the overlap would be counted twice.',
       points: ['O(n log n) build', 'O(1) min, max, gcd', 'no updates'],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which blocks?',
+          ask: 'The range is positions 3 to 8. Which two blocks do you use?',
+          work: ['Length 6, the largest power is 4.', 'From the left: 3 to 6. From the right: 5 to 8.'],
+          answer: '3–6 and 5–8',
+        },
+        {
+          title: 'How much is stored?',
+          ask: 'n = 8. How many blocks of length 1, 2, 4 and 8 are there?',
+          work: ['8, 7, 5 and 1.'],
+          answer: '21',
+        },
+        {
+          title: 'Why not for sums?',
+          ask: 'Values 1 2 3, blocks 1 2 and 2 3. What sum do you get?',
+          work: ['3 + 5 = 8, but 1 + 2 + 3 = 6.'],
+          answer: 'the 2 was counted twice',
+        },
+      ],
     },
     {
       t: 'world',
@@ -200,6 +271,21 @@ export const fenwick: Page = {
         { term: 'Point update', md: 'Changing one value.' },
         { term: 'Lowest set bit', md: 'The rightmost 1 of a number in binary: 12 = 1100, so it is 4.' },
         { term: 'Inversion', md: 'A pair in the wrong order: the larger value stands before the smaller one.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'seg-scene-sales',
+      caption: 'One sale, three ways to store. Count the cells that must be written.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why is a change so expensive with prefix sums?', md: 'One day is contained in up to n totals. In a plain array it is contained in only one, but then a total needs n looks.' },
+        { ask: 'Can each day be in only a few sums?', md: 'Yes, if the sums have different lengths: a few long ones, many short ones.' },
+        { ask: 'How do I put "the first 13" together?', md: 'As with coins: 8 + 4 + 1. The binary form of 13 names the blocks.' },
+        { ask: 'Which cell holds which block?', md: 'Let cell i hold the block that ends at i, as long as the lowest 1 in i. Then 13, 12 and 8 are exactly the three blocks.' },
+        { ask: 'So what is the method?', md: 'Question: take the lowest bit away until 0. Change: add the lowest bit until past n. That is a **Fenwick tree**.' },
       ],
     },
     {
@@ -297,6 +383,29 @@ long long sum(int l, int r) { return prefix(r) - prefix(l - 1); }   /* 1-based *
       ask: [{ at: 'insert', nth: 3, q: 'fw-q-inv-next' }],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which cells for the first 7?',
+          ask: '7 is 111 in binary.',
+          work: ['7 → take 1 away: 6 → take 2 away: 4 → take 4 away: 0.'],
+          answer: 'cells 7, 6 and 4',
+        },
+        {
+          title: 'Which cells change?',
+          ask: 'n = 16. Value 3 changes.',
+          work: ['3 + 1 = 4, 4 + 4 = 8, 8 + 8 = 16.'],
+          answer: 'cells 3, 4, 8 and 16',
+        },
+        {
+          title: 'A range',
+          ask: 'How do you get the sum of positions 4 to 6?',
+          work: ['The first 6 minus the first 3.', 'Cells 6, 4 and cells 3, 2.'],
+          answer: 'four looks',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Live totals', md: 'Any counter table that is changed and summed all the time.' },
@@ -351,6 +460,21 @@ export const segmentTree: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'seg-scene-servers',
+      caption: 'Change one server. Only the matches on its way up are played again.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I need that Fenwick cannot give?', md: 'A maximum over a range, with changes. There is no subtraction, so I may only **join** pieces.' },
+        { ask: 'Which pieces make every range easy to join?', md: 'Halves, quarters, eighths … Any range is made of few such pieces, at most about two of each size.' },
+        { ask: 'How do I prepare them?', md: 'Like a cup: the answer of a piece is joined from its two halves. From the bottom up.' },
+        { ask: 'What does a change touch?', md: 'Only the pieces that contain the position: one per size, a single path to the top.' },
+        { ask: 'So what is the structure?', md: 'A tree in which each node holds the answer of its piece: a **segment tree**. Question and change take O(log n).' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Sums over 5 2 7 1. Ask for positions 1 to 3',
       items: [
@@ -386,6 +510,23 @@ export const segmentTree: Page = {
       algo: 'seg-update',
       caption: 'Only the leaf and its ancestors cover index i.',
       ask: [{ at: 'up', nth: 1, q: 'seg-q-update-root' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which nodes answer?',
+          ask: '8 values, question 2 to 7. Which pieces are used?',
+          work: ['0–7 is only partly inside.', 'Left half 0–3: its right quarter 2–3 is inside.', 'Right half 4–7 is completely inside.'],
+          answer: '2–3 and 4–7',
+        },
+        {
+          title: 'A maximum',
+          ask: 'Values 3 8 5 1. What does the top say, and after 8 becomes 2?',
+          work: ['max(8, 5) = 8.', 'The left pair becomes 3, the right pair is still 5.'],
+          answer: '8, then 5',
+        },
+      ],
     },
     {
       t: 'world',
@@ -562,6 +703,21 @@ export const lazy: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'seg-scene-notice',
+      caption: 'The note stays on the door until somebody asks what is behind it.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Who really needs the new values?', md: 'Only someone who asks. After the bonus, perhaps nobody asks about most people.' },
+        { ask: 'What do I know without going down?', md: 'If a piece has 4 people and all get 5, its sum grows by 20. No need to look at them.' },
+        { ask: 'But then the values below are wrong?', md: 'Yes, and that is allowed as long as I write it down: "+5 for all below".' },
+        { ask: 'When does the note matter?', md: 'When I must go below this node. Then pass it to the two children first, and only then go on.' },
+        { ask: 'So what is the method?', md: 'Correct the covered nodes, leave a note, push it down when needed: **lazy propagation**. A whole range changes in O(log n).' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Sums over 1 2 3 4. Add 5 to all, then ask for position 0 to 1',
       items: [
@@ -588,6 +744,23 @@ export const lazy: Page = {
       algo: 'seg-lazy-query',
       caption: 'The earlier add left a tag on 0–3. The query must go below it, so it pushes first.',
       ask: [{ at: 'query', nth: 1, q: 'lz-q-untouched' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two bonuses',
+          ask: 'A node with 4 people has the note +5. Now +2 for all arrives. What is the note, and how much does the sum grow?',
+          work: ['Notes add up: 5 + 2.', '4 × 2.'],
+          answer: 'note +7, the sum grows by 8',
+        },
+        {
+          title: 'Set instead of add',
+          ask: 'A note says "+3", then "all become 10" arrives. What must the note say?',
+          work: ['Setting makes everything before it meaningless.'],
+          answer: 'only "become 10"',
+        },
+      ],
     },
     {
       t: 'world',
@@ -644,6 +817,21 @@ export const segTricks: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'seg-scene-cinema',
+      caption: 'Choose which free seat you want. Three steps down find it.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why is guessing and asking wasteful?', md: 'Each guess starts at the top and walks nearly the same way as the guess before.' },
+        { ask: 'What does the top node already know?', md: 'How many free seats are in its left half. That decides at once on which side the 40th is.' },
+        { ask: 'What do I hand down when I go right?', md: 'The number minus the seats I skipped. The question stays the same, with a smaller number.' },
+        { ask: 'What else can a node store?', md: 'Anything that can be made from the two answers of its children. For the best run: total, best start, best end, best inside.' },
+        { ask: 'So what is the method?', md: '**Walk down once and decide at each node**, and choose what a node stores so that two children give the parent.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Free seats 1 0 1 1 | 0 1 1 1. Find the 5th free one',
       items: [
@@ -680,6 +868,23 @@ export const segTricks: Page = {
       algo: 'seg-merge',
       caption: 'The best subarray of a range lies in the left half, in the right half, or crosses the middle.',
       ask: [{ at: 'merge', nth: 6, q: 'tr-q-merge-root' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Go down',
+          ask: 'Leaves 2 0 3 1, sums above. What is the first position where the running total reaches 4?',
+          work: ['Left half: 2. Too little, go right with 4 − 2 = 2.', 'Its left leaf has 3, enough.'],
+          answer: 'position 2',
+        },
+        {
+          title: 'Join two halves',
+          ask: 'Left −1 3, right 2 −5. The best run across the middle?',
+          work: ['Best end on the left: 3.', 'Best start on the right: 2.'],
+          answer: '5',
+        },
+      ],
     },
     {
       t: 'world',

@@ -30,6 +30,21 @@ export const buildFromTraversals: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bt-scene-phone',
+      caption: 'The first list is the same for both trees. The second one tells them apart.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does preorder tell me for sure?', md: 'The first value is the root. After that comes the left side, then the right side, but not where one ends.' },
+        { ask: 'What is missing?', md: 'Who belongs to the left side. Inorder says it: everybody before the root.' },
+        { ask: 'Now I know both groups. What next?', md: 'Each group is again a preorder and an inorder of a smaller tree. The same question.' },
+        { ask: 'What was slow?', md: 'Searching the root in the inorder list each time. A hash map value → position answers at once.' },
+        { ask: 'So what is the method?', md: 'Take the next root from preorder, split at its place in inorder, **recurse on both parts**. O(n).' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Preorder 3 9 20 15 7, inorder 9 3 15 20 7',
       items: [
@@ -124,6 +139,29 @@ struct Node* build(int* pre, int lo, int hi) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three values',
+          ask: 'Preorder 2 1 3, inorder 1 2 3. What is the tree?',
+          work: ['The root is 2.', 'Before 2: 1. After 2: 3.'],
+          answer: '2 with children 1 and 3',
+        },
+        {
+          title: 'A chain',
+          ask: 'Preorder 1 2 3, inorder 3 2 1. What is the tree?',
+          work: ['Root 1, everything before it: all on the left.', 'Root 2, again 3 on its left.'],
+          answer: '1, left 2, left 3',
+        },
+        {
+          title: 'From the back',
+          ask: 'Postorder 9 15 7 20 3. Which value is the root, and why?',
+          work: ['Postorder writes the node after both sides.'],
+          answer: '3, the last one',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Reading code', md: 'A parser gets one flat line of text and rebuilds the tree of its meaning.' },
@@ -182,6 +220,21 @@ export const serialise: Page = {
         { term: 'Deserialise', md: 'Build the structure again from that text.' },
         { term: 'Marker', md: 'A sign such as # that says "no child here".' },
         { term: 'Token', md: 'One piece of the text: a value or a marker.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-scene-flat',
+      caption: 'Look at the # signs: each one closes a side, so reading back leaves no choice.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can a file hold?', md: 'A line of text. A tree has a shape, and links are only addresses in memory.' },
+        { ask: 'Which order is easy to read back?', md: 'Preorder: the first item is the root, so the reader can begin at once.' },
+        { ask: 'Where does the reader get stuck?', md: 'After a value: does its left side begin, or is there none? The text does not say.' },
+        { ask: 'What must I add?', md: 'A sign for "nothing here". Then each value is followed by exactly two sides.' },
+        { ask: 'So what is the method?', md: 'Write preorder **with marks for empty places**, and read it with the same recursion: **serialise and deserialise**.' },
       ],
     },
     {
@@ -286,6 +339,29 @@ struct Node* des(void) {          /* reads tokens from stdin */
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Write it',
+          ask: '4 with a left child 2, nothing else. What is the text?',
+          work: ['4, then its left side: 2 # #.', 'Then its right side: #.'],
+          answer: '4 2 # # #',
+        },
+        {
+          title: 'Read it',
+          ask: '7 # 9 # #. What is the tree?',
+          work: ['7 is the root. Its left is empty.', 'Its right is 9, with two empty sides.'],
+          answer: '7 with a right child 9',
+        },
+        {
+          title: 'How long is it?',
+          ask: 'A tree has 5 nodes. How many # signs?',
+          work: ['5 nodes have 10 sides.', '4 of them hold a child.'],
+          answer: '6, always one more than nodes',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Sending data', md: 'JSON is a tree written as text, so that another computer can rebuild it.' },
@@ -336,6 +412,21 @@ export const morris: Page = {
         { term: 'Inorder predecessor', md: 'The node printed just before this one: from the left child, go right as far as you can.' },
         { term: 'Thread', md: 'A borrowed link that leads back up.' },
         { term: 'O(1) memory', md: 'Only a few variables, however big the tree is.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-scene-thread',
+      caption: 'The thread leads back up. It is untied as soon as it was used.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is the stack for?', md: 'Only for one question: "where do I go back to when the left side is finished?"' },
+        { ask: 'Which node am I on at that moment?', md: 'On the last node of the left side: the one farthest right there.' },
+        { ask: 'What does that node have to spare?', md: 'Its right link is empty. It could hold the way back.' },
+        { ask: 'How do I notice that I am coming back?', md: 'I look for the last node of the left side again, and find a thread that points to me. Then the left side is done.' },
+        { ask: 'So what is the method?', md: 'Tie the thread, go left; when you find it again, untie it, print, go right: **Morris traversal**, with O(1) extra memory.' },
       ],
     },
     {
@@ -423,6 +514,23 @@ export const morris: Page = {
     return k;
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Who gets the thread?',
+          ask: '5 has a left child 2, and 2 has a right child 4. Which node gets the thread to 5?',
+          work: ['Go left to 2, then right as far as possible: 4.'],
+          answer: '4',
+        },
+        {
+          title: 'How often is a link walked?',
+          ask: 'Looking for the last node twice per node sounds slow. Why is it still O(n)?',
+          work: ['Each search walks along right links of one left side.', 'A link belongs to only one such search, walked twice.'],
+          answer: 'at most about 2 extra walks per link',
+        },
+      ],
     },
     {
       t: 'world',

@@ -36,6 +36,16 @@ export const prefixTree: Page = {
       caption: 'Typing a name on a phone. On the left all names are checked again after every letter; in the tree each letter is one step.',
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What do I check twice?', md: 'After "r" I know who begins with r. After "ra" I go through everybody again, also those without r.' },
+        { ask: 'What could I keep from the last letter?', md: 'The group that was left. The next letter only has to divide that group.' },
+        { ask: 'What if all groups were made before anyone types?', md: 'Then each letter just means: go to the right smaller group.' },
+        { ask: 'How do I store groups inside groups?', md: 'As a tree. One branch per letter, and words with the same beginning share the same way.' },
+        { ask: 'How do I know that a word ends?', md: '"car" ends on the way to "cart". So mark the node. That is a **trie**, a prefix tree.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Build one from car, cat and do',
       items: [
@@ -67,6 +77,29 @@ export const prefixTree: Page = {
       algo: 'trie-count',
       caption: 'The small number on a node is how many inserted words pass through it.',
       ask: [{ at: 'insert', nth: 3, q: 'trie-q-count-car' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Count the nodes',
+          ask: 'Insert to, tea, ten. How many letter nodes are there?',
+          work: ['to: t, o.', 'tea: t is there; e, a.', 'ten: t, e are there; n.'],
+          answer: '5 nodes for 8 letters',
+        },
+        {
+          title: 'How long does it take?',
+          ask: 'A trie holds a million words. How many steps does a search for "night" take?',
+          work: ['One step per letter.'],
+          answer: '5, whatever the number of words',
+        },
+        {
+          title: 'A counter on the way',
+          ask: 'Words car, cart, cat, dog. What does the counter at "ca" say?',
+          work: ['car, cart and cat went through it.'],
+          answer: '3',
+        },
+      ],
     },
     {
       t: 'world',
@@ -126,6 +159,21 @@ export const insertSearch: Page = {
         { term: 'Fall off', md: 'The next letter has no edge, so nothing in the tree begins like this.' },
         { term: 'Prune', md: 'Cut off nodes that no word needs any more.' },
         { term: 'L', md: 'The number of letters in the word.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'trie-scene-spelling',
+      caption: 'Type your own word. The line appears at the first letter that no word has.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do all three questions have in common?', md: 'They follow the letters from the top. Only the moment where the way ends is judged differently.' },
+        { ask: 'No branch for a letter: what does it mean?', md: 'For a search: not here. For an insert: make the branch and go on.' },
+        { ask: 'The letters are over: am I finished?', md: 'For "starts with": yes, I got here. For "is a word": only if there is a mark.' },
+        { ask: 'What is dangerous when deleting?', md: 'Other words may use the same nodes. So first remove only the mark.' },
+        { ask: 'And then?', md: 'Walk back up and cut nodes with no child and no mark. Stop at the first one that is needed: one walk for **insert, search and delete**.' },
       ],
     },
     {
@@ -271,6 +319,23 @@ int startsWith(Node *root, const char *p) { return walk(root, p) != NULL; }`,
       ask: [{ at: 'unmark', nth: 1, q: 'trie-q-delete-cut' }],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three answers',
+          ask: 'The trie holds only "team". search(tea), startsWith(tea), search(team)?',
+          work: ['t e a exists, without a mark.', 'The way exists.', 'm has a mark.'],
+          answer: 'no, yes, yes',
+        },
+        {
+          title: 'What may be cut?',
+          ask: 'The trie holds "in" and "inn". Delete "inn". Which nodes go?',
+          work: ['Remove the mark of the second n. It has no child: cut it.', 'The first n has a mark: stop.'],
+          answer: 'only the last n',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Word games', md: '"Is it a word, or could it become one?" decides whether to go on searching.' },
@@ -322,6 +387,21 @@ export const autocomplete: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'trie-scene-suggest',
+      caption: 'Each node carries the best word below it. Then typing only means reading.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where are all words that begin with "tr"?', md: 'Below one single node. Everything else can be forgotten after two steps.' },
+        { ask: 'In which order do I want them?', md: 'Alphabetical. If I visit the branches from a to z, they come out in that order by themselves.' },
+        { ask: 'When may I stop?', md: 'After 3. The other thousands are never touched.' },
+        { ask: 'And if people want the most popular first?', md: 'Then the order of the branches does not help. But each node can note its best words in advance.' },
+        { ask: 'So what is the method?', md: '**Walk to the prefix, then depth-first from a to z**, stopping early; or keep the best at each node.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Words car, cart, cat, dog. Type "ca", show 2',
       items: [
@@ -360,6 +440,29 @@ export const autocomplete: Page = {
       algo: 'trie-replace',
       caption: 'Each word walks the trie of roots and stops at the first ★, or keeps itself if it falls off.',
       ask: [{ at: 'walk', nth: 1, q: 'trie-q-replace-cattle' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The first two',
+          ask: 'Words tin, tip, top, ten. Type "t". The first two in alphabetical order?',
+          work: ['Below t: e comes before i and o.', 't e n: ten. Then t i n: tin.'],
+          answer: 'ten, tin',
+        },
+        {
+          title: 'The common beginning',
+          ask: 'flow, flower, flight. How do you read their longest common beginning from the trie?',
+          work: ['f has one branch, l has two: o and i.', 'Stop there.'],
+          answer: 'fl',
+        },
+        {
+          title: 'Short forms',
+          ask: 'Roots: cat, rat. Shorten "the cattle ran".',
+          work: ['cattle: c a t reaches a mark: cat.', 'ran: r a, and no branch n.'],
+          answer: 'the cat ran',
+        },
+      ],
     },
     {
       t: 'world',
@@ -414,6 +517,21 @@ export const wordSearch: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'trie-scene-hidden',
+      caption: 'Count the letters read, first word by word, then together.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is wasted, word by word?', md: '"care", "card" and "cart" walk the same three cells again.' },
+        { ask: 'Can one walk serve all words?', md: 'Yes, if at each cell I know which words are still possible.' },
+        { ask: 'Which structure knows that?', md: 'The trie. My place in it stands for all words with this beginning.' },
+        { ask: 'When do I turn round?', md: 'As soon as the trie has no branch for the next letter. Then no word at all can go this way.' },
+        { ask: 'So what is the method?', md: 'Walk through the **grid and the trie at the same time**, mark cells in use, and step back when stuck.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Words car, cat and dog; the grid row is x c a t',
       items: [
@@ -452,6 +570,23 @@ export const wordSearch: Page = {
       algo: 'trie-grid',
       caption: 'The path in the grid and the path in the trie move together. A path the trie cannot follow is never extended.',
       ask: [{ at: 'extend', nth: 3, q: 'trie-q-grid-next' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A joker',
+          ask: 'Words bad, dad, mad. Does ".ad" fit? How many branches are followed at the dot?',
+          work: ['The dot allows every branch: b, d, m.', 'Each goes on with a, d.'],
+          answer: 'yes; at most 3, and the first hit is enough',
+        },
+        {
+          title: 'Cut a text into words',
+          ask: 'Words: rain, bow, rainbow. Can "rainbow" be cut in two ways?',
+          work: ['From 0: rain ends at 4, rainbow ends at 7.', 'From 4: bow ends at 7.'],
+          answer: 'yes: rainbow, and rain + bow',
+        },
+      ],
     },
     {
       t: 'world',
@@ -506,6 +641,21 @@ export const xorTrie: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'trie-scene-lamps',
+      caption: 'Choose two numbers. The left lamp counts more than all the others together.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When is a XOR large?', md: 'When the numbers differ as far to the left as possible. A difference at 8 beats differences at 4, 2 and 1 together.' },
+        { ask: 'So how should I choose a partner?', md: 'Bit by bit from the left. First keep only those that differ there, if any exist.' },
+        { ask: 'Then the next bit?', md: 'The same among those that are left. Each bit divides the group in two.' },
+        { ask: 'Which structure has these groups ready?', md: 'A trie. The "words" are the numbers in binary, all equally long, with branches 0 and 1.' },
+        { ask: 'So what is the method?', md: 'For each number walk down and **take the opposite bit when it exists**: at most 32 steps instead of n: a **binary trie**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Partner for 5 (101) among 2 (010), 3 (011) and 6 (110)',
       items: [
@@ -533,6 +683,23 @@ export const xorTrie: Page = {
       t: 'idea',
       md: '**Why greedy is safe.** Bit b is worth $2^b$, more than all lower bits together ($2^b - 1$). So a 1 in the highest possible bit beats anything the lower bits could add, and each level can be decided alone.',
       points: ['insert all, then query each', 'O(n · B) for B bits', 'prefix XORs → best subarray'],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Find the partner',
+          ask: 'Numbers 1 (001), 4 (100), 6 (110). The best partner for 1?',
+          work: ['First bit 0: we want 1. 4 and 6 have it.', 'Second bit 0: we want 1. Only 6.', 'Third bit 1: we want 0. 6 has it.'],
+          answer: '6, and 1 XOR 6 = 7',
+        },
+        {
+          title: 'When the opposite is missing',
+          ask: 'Numbers 2 (10) and 3 (11). The best partner for 3?',
+          work: ['First bit 1: we want 0, nobody has it. Take 1, worth 0.', 'Second bit 1: we want 0: 2 has it.'],
+          answer: '2, and 3 XOR 2 = 1',
+        },
+      ],
     },
     {
       t: 'world',

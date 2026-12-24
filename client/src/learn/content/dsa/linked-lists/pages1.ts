@@ -45,6 +45,16 @@ Give each song a small note with the **address of the next one**. That note is c
       caption: '"Play next" in a music app. No song moves: the new song learns who comes after it, then the current song points to the new one.',
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What exactly costs so much?', md: 'Not storing the new song, only making room for it. In an array "comes after" means "lies in the next cell", so a change of order is a change of place.' },
+        { ask: 'Can the order be kept without the place?', md: 'Yes, if somebody writes it down. A song could carry a note: "after me comes the song at place 7302".' },
+        { ask: 'Then what does an insert have to change?', md: 'Only notes. The song before gets a new note, and the new song gets one. The others do not even notice.' },
+        { ask: 'What have I lost?', md: 'I can no longer calculate where song 8 is. I must follow 7 notes. So this helps when I change often and jump rarely.' },
+        { ask: 'So what is the structure?', md: 'Boxes anywhere in memory, each with a value and a pointer to the next. That is a **linked list**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'Play "Night" after "Dawn" in Dawn → Rain → River',
       items: [
@@ -142,6 +152,23 @@ struct Node* head = NULL;               /* empty list */`,
         { op: 'insert/delete at a held node', time: 'O(1)', space: 'O(1)', note: 'the list’s signature move' },
         { op: 'search', time: 'O(n)', space: 'O(1)', note: 'no indexing without extra structure' },
         { op: 'traverse whole list', time: 'O(n)', space: 'O(1)', note: 'with a large constant-factor penalty vs arrays' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A queue at the doctor',
+          ask: 'Array of 8 patients. A new one comes in at position 2. How many patients move? How many writes does a list need?',
+          work: ['In the array, everyone from position 2 to 7 moves one place: 8 − 2 = 6.', 'In the list: new.next and the next of the patient before.'],
+          answer: '6 moves against 2 writes',
+        },
+        {
+          title: 'Read the 100th line',
+          ask: 'A text is stored as a linked list of lines. You want line 100. How many arrows do you follow? And in an array?',
+          work: ['The head is line 1.', 'From line 1 to line 100 there are 99 arrows.', 'The array calculates the place of line 100 directly.'],
+          answer: '99 arrows against 1 step: here the array wins',
+        },
       ],
     },
     {
@@ -256,6 +283,21 @@ export const singlyLinked: Page = {
         { term: 'cur', md: 'The usual name for the pointer to the node you stand on now.' },
         { term: 'Predecessor', md: 'The node just before another one. Its arrow is the one you change.' },
         { term: 'Unlink', md: 'Let an arrow skip a node, so that the walk never reaches it again.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-stops',
+      caption: 'The same change in an array and in a chain. Compare how many slips are written.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I hold in my hand?', md: 'Only the first slip. Everything else I reach by following "next". So each task begins with a walk.' },
+        { ask: 'Where must I stop walking?', md: 'A change rewrites the arrow that leads **into** the spot. That arrow belongs to the node before. So stop one node early.' },
+        { ask: 'Which arrow do I write first?', md: 'Suppose I write Park → Gym first. The only way to Mall is gone. So the new node must hold the rest before anyone lets go.' },
+        { ask: 'What about the ends?', md: 'At the front there is no node before: the head itself changes. At the back "next" is null, and the same two writes still work.' },
+        { ask: 'So what is the method?', md: 'Walk to the node before, attach the new node to the rest, then attach it to the front. That is **insert**; delete is one write that skips a node.' },
       ],
     },
     {
@@ -388,6 +430,29 @@ ListNode pushFront(ListNode head, int x) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Insert at the front',
+          ask: 'The list is 5 → 8. Put 3 at the front. Which writes?',
+          work: ['3.next = head, so 3 points to 5.', 'head = 3.', 'Nobody was walked past.'],
+          answer: '3 → 5 → 8, always 2 writes',
+        },
+        {
+          title: 'Cancel the last stop',
+          ask: 'A → B → C → D. Delete D while you only hold the head. How far do you walk?',
+          work: ['The node before D is C.', 'Walk A, B, C: two arrows.', 'Write C.next = null.'],
+          answer: '2 steps and 1 write',
+        },
+        {
+          title: 'Wrong order',
+          ask: 'A → B. Someone writes A.next = X first, then X.next = A.next. What comes out?',
+          work: ['After the first write, A.next is X.', 'So X.next = A.next means X.next = X.', 'X points to itself and B is lost.'],
+          answer: 'an endless loop: A → X → X → …',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Hash map chains', md: 'Adding a key to a full slot is a push at the front, and removing one is an unlink.' },
@@ -496,6 +561,21 @@ export const dummyHead: Page = {
         { term: 'Special case', md: 'An input that needs its own piece of code. Fewer of them means fewer bugs.' },
         { term: 'Dummy node', md: 'An extra node placed before the head. Its value is never read. It is also called a **sentinel**.' },
         { term: 'prev', md: 'The pointer to the node before the one you are deciding about.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-train',
+      caption: 'Watch the coach you hold on to. It moves on only when the coach behind it is kept.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where does my code need an "if"?', md: 'Only when the first node goes. All others have a node before them whose arrow I can change.' },
+        { ask: 'Can I treat the exception, or remove it?', md: 'Treating it means two loops. Removing it means: give the first node something before it, too.' },
+        { ask: 'What could stand there?', md: 'Any box with a next pointer. Its value is never read. Put it in front, and "the head changes" becomes "dummy.next changes".' },
+        { ask: 'When may I step forward?', md: 'Only after keeping a node. After a delete, a new neighbour stands behind me, and it may have to go as well.' },
+        { ask: 'So what is the method?', md: 'Create a **dummy node**, walk with the node before, and return dummy.next at the end.' },
       ],
     },
     {
@@ -646,6 +726,23 @@ ListNode* sortedInsert(ListNode* head, int x) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Everyone has left',
+          ask: 'Delete every 7 from 7 → 7 → 7. What does dummy.next hold at the end?',
+          work: ['Behind D stands 7: skip it.', 'Again 7: skip it, and once more.', 'Behind D is null now.'],
+          answer: 'null, the empty list, with no extra "if"',
+        },
+        {
+          title: 'Keep prices in order',
+          ask: 'Insert 1 into 3 → 5 → 9, which must stay sorted. Where does prev stop?',
+          work: ['Start at the dummy. prev.next is 3, and 3 < 1 is false.', 'So prev does not move.', '1.next = 3, dummy.next = 1.'],
+          answer: '1 → 3 → 5 → 9; the front was no special case',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Library code', md: 'Java’s `LinkedHashMap` once used such a header node, and the Linux kernel’s lists still have a head that carries no data.' },
@@ -738,6 +835,21 @@ export const doublyCircular: Page = {
         { term: 'Doubly linked list', md: 'A list whose nodes have both `next` and `prev`.' },
         { term: 'Circular list', md: 'A list whose last node points back to the first. It has no end and no null.' },
         { term: 'Head and tail', md: 'The first and the last node.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-photos',
+      caption: 'One swipe back: a whole walk with one arrow, one hop with two.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why is a step back so expensive?', md: 'Every arrow leads forward. To find who points to me, I must ask everyone from the start.' },
+        { ask: 'What could a node remember to help?', md: 'Its own neighbour behind. One more pointer per node, and "who is before me?" is answered at once.' },
+        { ask: 'What does that change for a delete?', md: 'The node knows both neighbours, so it can join them itself. Before, I needed a walk to find the left one.' },
+        { ask: 'What does it cost?', md: 'More memory, and every change must keep both directions true. An insert writes 4 pointers instead of 2.' },
+        { ask: 'And if there is no real end?', md: 'In a circle of players the last one is followed by the first. Let its arrow say so: a **circular list**. With both neighbours known it is a **doubly linked list**.' },
       ],
     },
     {
@@ -941,6 +1053,29 @@ int josephus(int n, int k) {
         { op: 'circular: rotate right by k', time: 'O(n)', space: 'O(1)', note: 'ring + one cut (page 11)' },
         { op: 'Josephus by simulation', time: 'O(n·k)', space: 'O(n)', note: 'n unlinks, k hops each' },
         { op: 'Josephus by recurrence', time: 'O(n)', space: 'O(1)', note: 'or O(1) closed form for k = 2' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Close a browser tab',
+          ask: 'Tabs: Mail ⇄ News ⇄ Shop. You close News. Which pointers are written?',
+          work: ['News names Mail and Shop.', 'Mail.next = Shop.', 'Shop.prev = Mail.'],
+          answer: '2 writes, and no search',
+        },
+        {
+          title: 'Insert between two',
+          ask: 'Put 6 between 4 ⇄ 9. How many pointers change?',
+          work: ['6.prev = 4 and 6.next = 9.', '4.next = 6 and 9.prev = 6.'],
+          answer: '4 writes',
+        },
+        {
+          title: 'A counting-out game',
+          ask: 'Children 1 2 3 4 stand in a circle, and every 3rd leaves. Who is left?',
+          work: ['1, 2, 3: child 3 leaves.', 'Go on from 4: 4, 1, 2. Child 2 leaves.', 'Go on from 4: 4, 1, 4. Child 4 leaves.'],
+          answer: 'child 1',
+        },
       ],
     },
     {

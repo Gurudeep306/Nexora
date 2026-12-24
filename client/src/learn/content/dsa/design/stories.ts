@@ -5,6 +5,7 @@ import type { Algorithm } from '../../../engine/types'
 
 export const desStoryShelf: Algorithm = {
   id: 'des-story-shelf',
+  story: true,
   title: 'A small shelf in front of a slow library',
   blurb: 'A book on the shelf takes 1 minute, one from the library takes 10. The shelf is kept in order of last use.',
   legend: { active: 'the book you need now', removed: 'goes back' },

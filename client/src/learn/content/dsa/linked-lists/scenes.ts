@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import { rint } from '../../../algorithms/util'
-import { count, scene, whole } from '../scene'
+import { count, scene } from '../scene'
+import { whole } from '../story'
 
 /* Linked lists — one everyday scene per lesson: the problem, played on real values. */
 
@@ -109,7 +110,7 @@ TWO ARROWS: it knows both neighbours           // @both
   go to photo.prev                             // @back
   delete: join its two neighbours              // @cut`,
   run: ({ at }) => {
-    const k = whole(at, 3, 5, 'Photo')
+    const k = whole(at, 3, 5, 'a photo')
     const all = [1, 2, 3, 4, 5, 6].map((i) => `P${i}`)
     return trace((t) => {
       const L = t.list('L', all, { label: 'one arrow each' })
@@ -190,7 +191,7 @@ TWO WALKERS start together                     // @start
   slow goes 1 step, fast goes 2                // @move
   fast is at the end: slow is in the middle    // @mid`,
   run: ({ n }) => {
-    const k = whole(n, 3, 9, 'Runners')
+    const k = whole(n, 3, 9, 'a number of runners')
     return trace((t) => {
       const L = t.list('L', Array.from({ length: k }, (_, i) => `R${i + 1}`), { label: 'runners on the road' })
       const ids = L.ids()
@@ -234,7 +235,7 @@ each second: slow runs 1 post, fast runs 2     // @run
 so the gap shrinks by exactly 1
 gap 0: they stand at the same post             // @meet`,
   run: ({ gap }) => {
-    const g0 = whole(gap, 1, 7, 'Gap')
+    const g0 = whole(gap, 1, 7, 'a gap')
     return trace((t) => {
       const names = Array.from({ length: 8 }, (_, i) => String(i))
       const G = t.graph('G', names, names.map((a, i) => ({ from: a, to: String((i + 1) % 8) })), { label: 'the round track', directed: true })
@@ -485,7 +486,7 @@ no arrow leads back to the upper row           // @done`,
         { label: 'students and doubles', directed: true },
       )
       G.role('Asha′', 'active').role('Ila', 'compare')
-      t.step('early', 'Copy Asha first. Her best friend is Ila, but Ila has no double yet. Pointing to the real Ila would tie the play to the real class.')
+      t.step('early', 'Copy Asha first. The best friend is Ila, but Ila has no double yet. Pointing to the real Ila would tie the play to the real class.')
       G.addNode({ id: 'Ravi′', x: x[1], y: 74 })
       G.addNode({ id: 'Ila′', x: x[2], y: 94 })
       G.clear()

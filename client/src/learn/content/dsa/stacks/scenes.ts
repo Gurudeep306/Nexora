@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import { rint } from '../../../algorithms/util'
-import { count, scene, whole } from '../scene'
+import { count, scene } from '../scene'
+import { whole } from '../story'
 
 /* Stacks — one everyday scene per lesson: the problem, played on real values. */
 
@@ -78,7 +79,7 @@ PATIENT: read one item at a time               // @read
       const S = t.stack('S', 'signs that wait')
       A.clear().role(0, 'active')
       N.push(2)
-      t.step('read', 'Start again, with patience. 2 is read and kept.')
+      t.step('read', 'Start again, with patience. 2 is read and kept.', { total: '?' })
       A.clear().role(1, 'active')
       S.push('+')
       t.step('wait', 'A + is read. What comes after its second number? Nobody knows yet, so the + waits.')
@@ -104,7 +105,7 @@ PATIENT: read one item at a time               // @read
       N.clear()
       N.push(14)
       N.role(0, 'active')
-      t.step('add', 'Now the + that waited: 2 + 12 = 14. The sign that came last was needed first, and that is a stack.')
+      t.step('add', 'Now the + that waited: 2 + 12 = 14. The sign that came last was needed first, and that is a stack.', { total: 14 })
     }),
 })
 
@@ -174,7 +175,7 @@ no wall at all: it reaches the first day       // @open
 days = today − wall                            // @answer`,
   run: ({ day }) => {
     const a = [100, 80, 60, 70, 60, 75, 85]
-    const d = whole(day, 0, 6, 'Day')
+    const d = whole(day, 0, 6, 'a day')
     return trace((t) => {
       const A = t.array('A', a, { label: 'price of the share', bars: true })
       A.role(d, 'active')
@@ -201,8 +202,8 @@ const poster = scene({
   blurb: 'Try each house as the lowest one under the poster, and stretch as far as it goes.',
   legend: { active: 'sets the height', window: 'covered by the poster' },
   plan: `
-for each house: let it set the height          // @pick
-  stretch left and right over taller houses    // @stretch
+for each house: let it set the height
+  stretch left and right over taller houses
   area = height × width                        // @area
 the largest area wins                          // @best`,
   run: () =>

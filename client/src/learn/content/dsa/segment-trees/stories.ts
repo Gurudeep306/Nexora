@@ -6,6 +6,7 @@ import { list, rarr, rint } from '../../../algorithms/util'
 
 export const segStoryOvers: Algorithm = {
   id: 'seg-story-overs',
+  story: true,
   title: 'Runs between two overs: single overs or ready blocks',
   blurb: 'Eight overs of cricket. The tree holds the total of every block of 2, 4 and 8 overs.',
   legend: { active: 'read now', window: 'asked for, or already used', dim: 'not needed' },

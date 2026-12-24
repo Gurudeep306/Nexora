@@ -4,6 +4,7 @@ import { algorithms2 } from './algorithms2'
 import { autocomplete, chapterTest, cheatsheet, insertSearch, prefixTree, wordSearch, xorTrie } from './pages'
 import { codeQuestions } from './problems'
 import { questions } from './questions'
+import { scenes } from './scenes'
 import { stories } from './stories'
 
 export default assembleTopic({
@@ -13,5 +14,5 @@ export default assembleTopic({
   pages: [prefixTree, insertSearch, autocomplete, wordSearch, xorTrie, cheatsheet, chapterTest],
   questions,
   codeQuestions,
-  algorithms: [...stories, ...algorithms1, ...algorithms2],
+  algorithms: [...stories, ...scenes, ...algorithms1, ...algorithms2],
 })
