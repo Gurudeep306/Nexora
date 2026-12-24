@@ -54,7 +54,7 @@ int inFront(int i) {                   // @start
     trace((t) => {
       const N = Math.floor(n as number)
       if (!(N >= 2 && N <= 7)) throw new Error('Use 2 to 7 people.')
-      const names = ['Asha', 'Ravi', 'Meena', 'Kabir', 'Divya', 'Imran', 'Leela'].slice(0, N)
+      const names = ['Anu', 'Raj', 'Mia', 'Dev', 'Ali', 'Uma', 'Joy'].slice(0, N)
       names[N - 1] = 'You'
       const q = t.array('q', names, { label: 'the queue (the counter is on the left)' })
       const a = t.array('a', names.map(() => '?'), { label: 'people in front' })
@@ -90,7 +90,7 @@ export const recSecret: Algorithm = {
   title: 'A secret told to two friends',
   blurb: 'Everybody who hears the secret tells two more people. Watch how fast one level outgrows all the earlier ones.',
   legend: { new: 'just heard it', done: 'has told two people' },
-  inputs: [{ name: 'd', label: 'Rounds (1 to 4)', type: 'number', default: '4', min: 1, max: 4 }],
+  inputs: [{ name: 'd', label: 'Rounds (1 to 4)', type: 'number', default: '3', min: 1, max: 4 }],
   random: () => ({ d: String(rint(2, 4)) }),
   code: {
     pseudo: `
