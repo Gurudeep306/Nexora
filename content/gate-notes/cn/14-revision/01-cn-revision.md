@@ -65,8 +65,9 @@ If a line of a table tells you nothing, follow its link. The lesson starts from 
 
 ## What does the question show?
 
-**Picture it:** you open a paper, and the first question is seven lines long. Half of the students start to calculate. The others first ask: **which chapter is
-this?** Look at what is printed before you read what is asked. Six signs, in a fixed order. The first yes names the topic.
+**Picture it:** you open the paper, and the first question is seven lines long. Many start to calculate. A few first ask: **which chapter is this?**
+
+Look at what is printed before you read what is asked. Six signs, in a fixed order. The first yes names the topic.
 
 :::machine{#fig-signs spec="cn-14-signs" depth="quick"}
 :::
@@ -609,7 +610,95 @@ $11 \times 10 = $ **110 ms**.
 
 ## Two mixed tests
 
-Ten questions each, as in the paper: first the ones for one mark, then the ones for two. For every question that goes wrong you get the lesson to open again.
+**Picture it:** a relay race. Nobody runs the whole way. Each runner runs one part and hands on the stick. The hardest questions of the paper are such races: one part from
+TCP, one from the link, and a number is handed over.
+
+:::machine{#fig-chain spec="cn-14-chain" depth="quick"}
+:::
+
+**Rule:** cut where the unit changes. What one part gives, the next part needs.
+
+::::example{#ex-mixed level="medium" title="Three chapters in one question" depth="quick"}
+A datagram of 3,020 bytes (header 20) meets an MTU of 1,520 bytes. Each frame adds 18 bytes. The link has 1 Mbps. How long does the router send?
+
+:::step{why="IP: data in multiples of 8. 1500 is none."}
+$1496 + 1496 + 8$: 3 fragments
+:::
+
+:::step{why="Layers: each piece has a header and a frame."}
+$3000 + 3 \times 38 = 3114$ bytes
+:::
+
+:::step{why="One link: bits by rate."}
+$3114 \times 8 / 1000$
+:::
+
+:::answer
+**24.912 ms**.
+:::
+::::
+
+**Spot it:** the numbers belong to two chapters, and the answer has the unit of the last one.
+
+:::trick{#trick-cut title="Cut at the unit" depth="quick"}
+Write the units in a row, such as segments, rounds, ms. Each step from one unit to the next is a small question that you know.
+
+- **Works when:** one part has to end before the next can begin.
+- **Fails when:** both happen at the same time. Then the slower one counts, and nothing is added.
+- **Example:** a window allows 5 Mbps and the link 2 Mbps: the file goes at 2 Mbps, not at 7.
+:::
+
+::::example{#ex-page view="row" level="easy" title="A name, then a page" adds="one after the other: the times add up" depth="quick"}
+The name lookup takes 30 ms, the RTT to the server is 40 ms. When is a small page there, over a new connection?
+
+:::step{why="Lookup, then the connection, then request and page."}
+$30 + 40 + 40$
+:::
+
+:::answer
+After **110 ms**.
+:::
+
+:::machine{#fig-ex-page spec="cn-14-ex-page" depth="quick"}
+:::
+::::
+
+::::example{#ex-limit view="row" level="medium" title="Who is the brake?" adds="at the same time: the smaller rate counts" depth="quick"}
+The TCP window is 64,000 bytes, the RTT 100 ms, the link 10 Mbps. How fast does a long file go?
+
+:::step{why="One window for each round trip."}
+$512{,}000 / 0.1 = 5.12$ Mbps
+:::
+
+:::step{why="The link could do more."}
+$\min(5.12, 10)$
+:::
+
+:::answer
+**5.12 Mbps**.
+:::
+
+:::machine{#fig-ex-limit spec="cn-14-ex-limit" depth="quick"}
+:::
+::::
+
+::::example{#ex-pack view="row" level="gate" title="Frames with a CRC, one at a time" adds="the useful bits are only a part of each frame" depth="quick"}
+8,000 bits of data go in frames with 1,000 data bits, 8 bits of header and a CRC-16. Stop-and-Wait, 1 Mbps, 1 ms one way. When is the last ACK back?
+
+:::step{why="Each frame has 1000 + 8 + 16 bits."}
+$T_t = 1.024$ ms
+:::
+
+:::step{why="8 frames, and each needs a whole cycle."}
+$8 \times (1.024 + 2)$
+:::
+
+:::answer
+After **24.192 ms**.
+:::
+::::
+
+Ten questions in each test, as in the paper: first those for one mark, then those for two. For each mistake you get the lesson to open again.
 
 ::::mock{#test-1 title="Test 1" minutes="27" depth="quick"}
 :::practice{id="nx-cn-14-01-q07" view="row" title="Question 1" depth="quick"}

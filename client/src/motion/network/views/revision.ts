@@ -138,6 +138,23 @@ export const views: Views = {
     },
   }),
 
+  chain: view<{ asks: { name: string; text: string; parts: [string, string, string][] }[] }>({
+    problems: (d) => d.asks.filter((q) => q.parts.length < 2).map((q) => `“${q.name}” has only one part`),
+    controls: (d) => (d.asks.length > 1 ? [{ kind: 'choice', key: 'q', label: 'Question', options: d.asks.map((q, i) => [String(i), q.name]) }] : []),
+    make: (d, input) => {
+      const q = d.asks[Number(input.q ?? 0)]
+      const table = (upTo: number): TablePanel => ({
+        id: 'parts', kind: 'table', cols: ['Part', 'Chapter', 'Gives'],
+        rows: q.parts.map(([chapter, , gives], i) => ({ id: `p${i}`, cells: [String(i + 1), upTo < 0 ? '?' : chapter, i < upTo ? gives : ''], tone: i === upTo - 1 ? ('now' as const) : i < upTo ? ('done' as const) : undefined })),
+      })
+      const n = net(q.name)
+      n.step('One question, how many chapters?', `“${q.text}”`, [table(-1)])
+      n.step('Cut it', 'Each part belongs to one chapter. What one part gives, the next one needs.', [table(0)])
+      q.parts.forEach(([chapter, how, gives], i) => n.step(chapter, how, [table(i + 1)], i === q.parts.length - 1 ? { result: gives } : {}))
+      return n.done()
+    },
+  }),
+
   link: view<{ bits: number; mbps: number; ms: number }>({
     controls: (d) => [
       { kind: 'number', key: 'bits', label: 'Frame, bits', min: 1000, max: 20000, step: 1000, value: d.bits },
