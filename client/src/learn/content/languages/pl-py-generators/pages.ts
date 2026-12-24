@@ -7,8 +7,36 @@ const pause: Page = {
   title: 'A function that falls asleep',
   summary: 'yield hands out a value and keeps everything for later.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A function that can take a break',
+      scene: 'You read a story to a child, one page each evening. You put in a bookmark, and the next evening you go on exactly there.',
+      before: 'Without `yield`, a function has to work out all its values and give them back in one list.',
+      trouble: 'The caller waits for all of them, even if one is enough. And a series without an end is impossible.',
+      idea: '`yield` hands out one value and **falls asleep**. The next question wakes it up, and it goes on after the yield.',
+      like: [
+        ['book', 'The story', 'the **generator**'],
+        ['note', 'The bookmark', 'the place and the variables it **keeps**'],
+        ['moon', '“Tomorrow we go on”', '`yield`'],
+        ['loud', '“Next page, please”', '`next(g)`'],
+      ],
+      terms: [
+        ['Generator', 'An object that makes values one at a time. You get it by calling a function with `yield`.'],
+        ['`next(g)`', 'Wakes the generator up and gives its next value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-pause', caption: 'Watch n: it survives between the calls.' },
     { t: 'syntax', id: 'yield', title: 'yield instead of return' },
+    {
+      t: 'recipe',
+      title: 'How to write a generator, and why',
+      steps: [
+        ['Write the function as if it printed each value.', 'You see the order and the loop.'],
+        ['Put `yield` in place of the print.', 'The value now goes to the caller.'],
+        ['Call it once and keep the result: `g = down(3)`.', 'Each call makes a new one that begins at the start.'],
+        ['Use it in a `for`, or ask with `next`.', 'Nothing runs before the first question.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'when',
@@ -21,7 +49,38 @@ const pause: Page = {
         why: 'Calling makes only the generator. The first next lets it run.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A shorter count, step by step',
+      goal: 'Start at 2. When does the generator sleep, and when is it over?',
+      algo: 'pl-py-gen-pause',
+      input: { n: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Walking through folders', '`os.walk` yields one folder after the other.'],
+        ['Writing large JSON', 'Python’s `json` encoder yields the text in pieces.'],
+        ['Series without an end', 'Numbers, dates, tries. The caller decides when to stop.'],
+      ],
+      avoid: [
+        'You need the length or `x[5]`. A generator has neither.',
+        'There are only a few values, and you need them all. A list is simpler.',
+      ],
+    },
     { t: 'breakit', id: 'fresh', title: 'The next one, please', say: 'It should print 1 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling the function and expecting it to run: `down(3)`.', 'Nothing is printed, and no error.', 'Put it into a `for`, or ask with `next`.'],
+        ['Asking `next(g)` once too often.', '`StopIteration`', 'Use a `for`, which stops by itself, or `next(g, None)`.'],
+      ],
+      points: [
+        'Calling makes the generator; asking runs it.',
+        'At `yield` it sleeps, and all its variables stay.',
+        'When the function ends, the generator is used up.',
+      ],
+    },
     { t: 'arrange', id: 'evens', title: 'Even numbers without end', goal: 'Give out 0, 2, 4 and so on, for ever. Three are taken: 0 2 4.' },
     {
       t: 'make',
@@ -63,8 +122,33 @@ const once: Page = {
   title: 'Only once',
   summary: 'It saves memory, because it keeps nothing.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why keep what you use only once?',
+      scene: 'Someone reads you prices, and you add them up without writing any down. If you want the largest as well, they have to read them again.',
+      idea: 'A **generator expression** hands over the values one by one and forgets them. It saves memory, and it works only **once**.',
+      like: [
+        ['loud', 'The prices read aloud', 'the **generator**'],
+        ['calculator', 'Adding up as you listen', '`sum(…)`'],
+        ['list', 'A written list, if you need it twice', 'a **list**'],
+      ],
+      terms: [
+        ['Generator expression', 'Like a list comprehension, but with round brackets: `(x * x for x in a)`.'],
+        ['Used up', 'It has given its last value. Asking again gives nothing.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-once', caption: 'Each value exists only for a moment.' },
     { t: 'syntax', id: 'expr', title: 'Round brackets, not square ones' },
+    {
+      t: 'recipe',
+      title: 'Round or square brackets? How to decide, and why',
+      steps: [
+        ['Count how often you go through the values.', 'A generator allows one time.'],
+        ['Once: round brackets, straight into `sum`, `max` or a `for`.', 'No list is built.'],
+        ['More than once: square brackets.', 'The list stays.'],
+        ['If you get one from someone else, turn it into a list before a second use.', 'A used-up one gives no error, just nothing.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'in-eats',
@@ -77,7 +161,38 @@ const once: Page = {
         why: 'in pulls until it finds the 2. Only what comes after it is left.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other numbers, step by step',
+      goal: 'The squares of 1, 5 and 2, added up twice.',
+      algo: 'pl-py-gen-once',
+      input: { a: '1 5 2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Adding up, counting, searching', '`any` and `all` even stop at the first clear answer.'],
+        ['Joining a file line by line', '`sum(len(line) for line in f)` never holds the whole file.'],
+        ['Inside Python itself', '`zip`, `map` and `enumerate` give their values once too.'],
+      ],
+      avoid: [
+        'You want to sort, or go through it twice.',
+        'You want to print it to have a look. You see `<generator object …>`.',
+      ],
+    },
     { t: 'breakit', id: 'two-uses', title: 'Average of squares', say: 'It should print 14 and 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking `len(g)`.', '`TypeError: object of type \'generator\' has no len()`', '`sum(1 for x in g)`, but that uses it up.'],
+        ['Printing `list(g)` to check, and then using g.', 'The rest of the program gets nothing.', 'Keep the list: `xs = list(g)`.'],
+      ],
+      points: [
+        'Round brackets: one at a time, once. Square brackets: all, again and again.',
+        'Even `in` uses values up.',
+        'A used-up generator is silent.',
+      ],
+    },
     {
       t: 'make',
       id: 'ratio',
@@ -120,8 +235,34 @@ const pipe: Page = {
   title: 'Small steps in a row',
   summary: 'A file of 50 GB, and only one line of it in memory.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A line of helpers',
+      scene: 'Washing up: one washes, one dries, one puts away. No one waits until everything is washed. Each plate goes down the line on its own.',
+      idea: 'Each step is a small generator that takes from the one **before** it. A value goes through all steps before the next one comes.',
+      like: [
+        ['people', 'The helpers', 'the **steps**'],
+        ['hand', '“Give me the next one”', 'the last step **pulls**'],
+        ['recycle', 'One plate on its way', 'one value in memory'],
+      ],
+      but: 'Real helpers all work at the same time. Here only one step runs at any moment.',
+      terms: [
+        ['Pipeline', 'Several steps in a row, each working on what the one before gives.'],
+        ['Pull', 'The last step asks, and the question goes back to the beginning.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-pipe', caption: 'The end pulls. The beginning only answers.' },
     { t: 'syntax', id: 'chain', title: 'Each step takes the one before' },
+    {
+      t: 'recipe',
+      title: 'How to build one, and why',
+      steps: [
+        ['Write each step as one short line: read, clean, choose, change.', 'Each one can be read and tested alone.'],
+        ['Give each step the one before it.', 'Nothing runs yet.'],
+        ['At the end, put something that asks: `for`, `sum`, `list`.', 'It pulls the values through.'],
+        ['Keep the file open until then.', 'The reading happens at the end.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'order',
@@ -134,7 +275,38 @@ const pipe: Page = {
         why: 'Each value goes the whole way before the next one is fetched.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three are wanted',
+      goal: 'From 5, −2, 6, 8 and 9, take three. Which numbers are never looked at?',
+      algo: 'pl-py-gen-pipe',
+      input: { a: '5 -2 6 8 9', k: '3' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Log files', 'Read, take apart, keep the errors, count.'],
+        ['Files larger than memory', 'Only one line is there at a time.'],
+        ['Stopping early', 'After the third match, the rest isn’t read.'],
+      ],
+      avoid: [
+        'A step needs all values, such as sorting. There the line has to wait.',
+        'You want to see each result in between. Lists are easier to look at.',
+      ],
+    },
     { t: 'breakit', id: 'late', title: 'Times two, or times ten?', say: 'It should print [2, 4].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the last step.', 'Nothing happens. No output, no error.', 'Something has to ask, for example a `for`.'],
+        ['Closing the file before the end pulls.', '`ValueError: I/O operation on closed file.`', 'Put the last step inside the `with`.'],
+      ],
+      points: [
+        'The end pulls, the beginning answers.',
+        'One value goes the whole way, then the next.',
+        'Small steps with good names read like a recipe.',
+      ],
+    },
     { t: 'arrange', id: 'errors', title: 'Only the errors', goal: 'Take the lines apart, keep the errors, print their texts in big letters: DISK FULL.' },
     {
       t: 'make',
@@ -183,8 +355,33 @@ const from: Page = {
   title: 'yield from: hand on to another',
   summary: 'Trees and nested lists in five lines.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Let someone else answer for a while',
+      scene: 'You guide visitors through a museum. In the second room, a colleague takes over and shows everything there. Then you go on with the third room.',
+      idea: '`yield from` hands over to another generator. All its values go **straight to the caller**, and then you continue.',
+      like: [
+        ['person', 'The guide', 'your **generator**'],
+        ['people', 'The colleague for one room', 'the **inner** generator'],
+        ['hand', '“Please take over”', '`yield from`'],
+      ],
+      terms: [
+        ['Tree', 'Data where each part can have parts of its own, like folders in folders.'],
+        ['Recursion', 'A function that calls itself for a smaller part.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-from', caption: 'Left, itself, right. At every node.' },
     { t: 'syntax', id: 'from', title: 'All that the other one gives' },
+    {
+      t: 'recipe',
+      title: 'How to walk through something nested, and why',
+      steps: [
+        ['Deal with the smallest case: nothing there, or a single value.', 'This is where the recursion ends.'],
+        ['For each part, `yield from` the same function.', 'A part has the same shape as the whole.'],
+        ['Yield your own value at the right place.', 'Before, between or after: this decides the order.'],
+        ['Loop over the outer call.', 'The caller sees one flat row of values.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-parts',
@@ -197,7 +394,38 @@ const from: Page = {
         why: 'yield from "ab" gives the letters one by one. yield "cd" gives the text as a whole.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another tree, step by step',
+      goal: '4, 2, 6 and 1 are in the tree. In which order do they come out?',
+      algo: 'pl-py-gen-from',
+      input: { a: '4 2 6 1' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading code', 'Python’s `ast` module walks through a program’s tree with `yield`.'],
+        ['Folders in folders', 'Give all files, however deep they lie.'],
+        ['Joining several sources', 'First the old entries, then the new ones.'],
+      ],
+      avoid: [
+        'The nesting may be a thousand deep. Python’s call stack ends there.',
+        'Just one list after the other. `itertools.chain` does that.',
+      ],
+    },
     { t: 'breakit', id: 'no-from', title: 'Count down', say: 'It should print 3 2 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `yield walk(t.left)` without from.', 'You get `<generator object walk …>` among the values.', '`yield from walk(t.left)`'],
+        ['Using `yield from` with a single number.', '`TypeError: \'int\' object is not iterable`', 'For one value, a plain `yield`.'],
+      ],
+      points: [
+        '`yield x` gives one value, `yield from xs` gives all of xs.',
+        'Calling a generator inside another doesn’t run it. Somebody must ask.',
+        'The order of the lines is the order of the values.',
+      ],
+    },
     {
       t: 'make',
       id: 'flat',

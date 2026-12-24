@@ -7,8 +7,36 @@ const wrap: Page = {
   title: 'What the @ does',
   summary: 'The function gets a coat.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The same extra for many functions',
+      scene: 'A shop wraps every gift in the same paper. The gifts differ, the wrapping doesn’t. Nobody builds a new toy for that.',
+      before: 'Without decorators, you write the extra lines into every single function.',
+      trouble: 'Ten functions, ten copies. If the extra changes, you change ten places, and miss one.',
+      idea: 'A **decorator** takes a function and gives back a new one with the old one inside. The name then points to the new one.',
+      like: [
+        ['gift', 'The gift', 'your **function**'],
+        ['parcel', 'The gift in its paper', 'the **wrapper**'],
+        ['person', 'The one who wraps', 'the **decorator**'],
+        ['tag', 'The name tag, now on the parcel', 'the **name** `hello`'],
+      ],
+      terms: [
+        ['Decorator', 'A function that gets a function and gives one back.'],
+        ['Wrapper', 'The new function around the old one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-wrap', caption: 'Follow the arrow of the name hello.' },
     { t: 'syntax', id: 'at', title: 'The long and the short way' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why',
+      steps: [
+        ['Write a function that takes `f`.', 'f is the function to be wrapped.'],
+        ['Inside, write `wrapper`: do the extra, call `f()`.', 'It isn’t run yet, only made.'],
+        ['Return `wrapper`, without brackets.', 'You hand back the function, not its result.'],
+        ['Put `@loud` above a function.', 'It means `hello = loud(hello)`.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'when',
@@ -21,7 +49,38 @@ const wrap: Page = {
         why: 'The line with @ runs as soon as Python reads the def.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another word, step by step',
+      goal: 'hello now gives “yes”. Where does the name point, and what is printed?',
+      algo: 'pl-py-dec-wrap',
+      input: { w: 'yes' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Tests', '`@pytest.fixture` marks a function that prepares something.'],
+        ['Web pages', 'In FastAPI, `@app.get("/")` says which address a function answers.'],
+        ['Remembering results', '`@functools.cache` keeps answers.'],
+      ],
+      avoid: [
+        'Only one function needs it. Write the lines inside.',
+        'It would hide something surprising. Whoever reads the function may not see it.',
+      ],
+    },
     { t: 'breakit', id: 'called', title: 'Politely, please', say: 'It should print please sit.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Returning nothing from the decorator.', 'Later: `TypeError: \'NoneType\' object is not callable`', '`return wrapper`'],
+        ['Calling `loud(hello)` and not keeping the result.', 'hello is as it was.', '`hello = loud(hello)`, or `@loud`.'],
+      ],
+      points: [
+        '`@loud` above `hello` means `hello = loud(hello)`.',
+        'The decorator runs once, when the function is defined.',
+        'The wrapper runs at every call.',
+      ],
+    },
     { t: 'arrange', id: 'excl', title: 'With an exclamation mark', goal: 'The decorator adds a ! to what a function gives. It prints go!' },
     {
       t: 'make',
@@ -66,8 +125,33 @@ const args: Page = {
   title: 'A coat that fits everyone',
   summary: '*args, **kwargs, return and wraps.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One wrapping for every size',
+      scene: 'The gift shop doesn’t have a box for each gift. It has paper that fits a book, a ball or a bottle.',
+      idea: '`*args, **kwargs` takes **whatever** comes in and hands it on unchanged. So one wrapper fits every function.',
+      like: [
+        ['bag', 'Everything put into one bag', '`*args, **kwargs` in the **def**'],
+        ['opened', 'Taken out again, in the same order', '`*args, **kwargs` in the **call**'],
+        ['tag', 'The old label stuck on the parcel', '`@wraps(f)`'],
+      ],
+      terms: [
+        ['`*args`', 'All arguments without a name, as a tuple.'],
+        ['`**kwargs`', 'All arguments with a name, as a dict.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-args', caption: 'Packed at the door, unpacked behind it.' },
     { t: 'syntax', id: 'pattern', title: 'The pattern to copy' },
+    {
+      t: 'recipe',
+      title: 'The four things every wrapper needs, and why',
+      steps: [
+        ['`def wrapper(*args, **kwargs)`.', 'You don’t know what the function will be given.'],
+        ['Call `f(*args, **kwargs)`.', 'It gets exactly the same.'],
+        ['Return its result.', 'Otherwise every wrapped function gives `None`.'],
+        ['Put `@wraps(f)` above the wrapper.', 'It keeps the name and the description of the old one.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'name',
@@ -80,7 +164,38 @@ const args: Page = {
         why: 'Error messages and help would say wrapper everywhere. @wraps(f) copies the name and the description.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another purchase, step by step',
+      goal: 'total(15, n=4): what is packed, and what comes back?',
+      algo: 'pl-py-dec-args',
+      input: { a: '15', n: '4' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Writing down each call', 'Name and arguments, for finding a fault.'],
+        ['Measuring time', 'Look at the clock before and after.'],
+        ['Inside Python itself', '`functools.wraps` is used in `unittest.mock`, so that a patched test keeps its name.'],
+      ],
+      avoid: [
+        'The wrapper needs to know the arguments. Then name them.',
+        'Changing arguments in secret. The caller won’t understand the result.',
+      ],
+    },
     { t: 'breakit', id: 'no-return', title: 'Counted, but where is it?', say: 'It should print 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Only taking `*args`.', '`TypeError: … got an unexpected keyword argument \'n\'`', 'Take `**kwargs` as well.'],
+        ['Passing on `f(args, kwargs)` without the stars.', 'f gets one tuple and one dict.', 'With stars in the call too.'],
+      ],
+      points: [
+        'Stars in the `def` pack, stars in the call unpack.',
+        'Always return what f gives.',
+        '`@wraps(f)` keeps the name.',
+      ],
+    },
     {
       t: 'make',
       id: 'cache',
@@ -127,8 +242,33 @@ const params: Page = {
   title: 'A decorator with a setting',
   summary: '@repeat(3): first a call, then a decorator.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Wrap it three times, please',
+      scene: 'At the counter you say: “Double paper, please.” First the shop hears your wish, then it takes the gift, and later someone unwraps it.',
+      idea: '`@repeat(3)` is **two steps**: `repeat(3)` runs first and gives a decorator. This one then takes the function.',
+      like: [
+        ['loud', 'Your wish', '`repeat(3)`'],
+        ['gift', 'Handing over the gift', '`deco(f)`'],
+        ['opened', 'Later, unwrapping', '`wrapper()`'],
+      ],
+      terms: [
+        ['Setting', 'The value in the brackets after the `@`.'],
+        ['Closure', 'An inner function that remembers the variables around it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-params', caption: 'Each floor knows what the ones above it got.' },
     { t: 'syntax', id: 'three', title: 'Three functions inside each other' },
+    {
+      t: 'recipe',
+      title: 'How to build the three floors, and why',
+      steps: [
+        ['The outermost takes the setting: `def repeat(n):`.', 'It is called first, in the line with the `@`.'],
+        ['The middle takes the function: `def deco(f):`.', 'It is the real decorator.'],
+        ['The innermost takes the arguments and does the work.', 'It runs at each call, and sees n and f.'],
+        ['Each floor returns the one inside it.', 'If one return is missing, `None` comes out.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'unit',
@@ -141,7 +281,38 @@ const params: Page = {
         why: 'unit("km") gives the decorator, which remembers km.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Twice instead',
+      goal: '@repeat(2): which function runs when?',
+      algo: 'pl-py-dec-params',
+      input: { k: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Web addresses', '`@app.get("/users")` in FastAPI needs the address.'],
+        ['Trying again', '`@retry(3)` for a network that sometimes fails.'],
+        ['A cache with a limit', '`@lru_cache(maxsize=100)`'],
+      ],
+      avoid: [
+        'There is nothing to set. Two floors are enough.',
+        'It remembers much and has many settings. A class is easier to read.',
+      ],
+    },
     { t: 'breakit', id: 'no-brackets', title: 'Twice by default', say: 'It should print ding ding.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting `return deco`.', '`TypeError: \'NoneType\' object is not callable`, in the line with the `@`.', 'Each floor returns the next.'],
+        ['Changing the setting inside the wrapper: `n -= 1`.', '`UnboundLocalError` at the first call.', 'Use another name inside, or a `for` with `range(n)`.'],
+      ],
+      points: [
+        '`@repeat(3)` means `knock = repeat(3)(knock)`.',
+        'Setting, function, arguments: from outside to inside.',
+        'With a setting, the brackets are needed.',
+      ],
+    },
     { t: 'arrange', id: 'at-most', title: 'Not more than', goal: 'Whatever the function gives, at most 100 comes out. It prints 100.' },
     {
       t: 'make',
@@ -191,8 +362,33 @@ const stack: Page = {
   title: 'Two on one, and a coat with a memory',
   summary: 'The order counts, and a wrapper can count.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Which one is on the outside?',
+      scene: 'First you put on a shirt, then a coat. From outside, people see the coat. The other way round looks strange.',
+      idea: 'Decorators are put on from the **bottom up**. The lowest is next to the function, the top one is outside.',
+      like: [
+        ['person', 'You', 'the **function**'],
+        ['bag', 'The shirt, put on first', 'the **lower** decorator'],
+        ['umbrella', 'The coat, put on last', 'the **upper** decorator'],
+      ],
+      terms: [
+        ['Order of wrapping', 'From the function outwards: the lowest `@` first.'],
+        ['State', 'What a wrapper remembers from one call to the next, such as a number.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-stack', caption: 'Turn the order around, and look at the ends.' },
     { t: 'syntax', id: 'stack', title: 'Read from the bottom' },
+    {
+      t: 'recipe',
+      title: 'How to use several, and why',
+      steps: [
+        ['Read them from the bottom up.', 'That is the order in which they are put on.'],
+        ['What may refuse goes on top.', 'Then nothing below it runs for nothing.'],
+        ['What saves work, such as a cache, goes to the bottom.', 'It should store the answer of the function itself.'],
+        ['To count, keep the number on the wrapper.', 'Each function has its own wrapper, so its own number.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'shared-count',
@@ -205,7 +401,38 @@ const stack: Page = {
         why: 'The number is kept on the wrapper, and each decorated function has its own one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The other way round',
+      goal: 'star on top, bold below, and the word chai. What does the text look like?',
+      algo: 'pl-py-dec-stack',
+      input: { o: 'star', u: 'bold', w: 'chai' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Django’s views', 'One line asks for a login, another allows only certain kinds of requests.'],
+        ['Counting calls', 'How often was this used?'],
+        ['Limits', 'Not more than five tries.'],
+      ],
+      avoid: [
+        'More than three or four. Nobody can follow the order any more.',
+        'Keeping a number that must last. It is gone when the program ends.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-order', title: 'First check, then remember', say: 'It should print 4 and then no: only positive numbers are allowed.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Putting `@property` below another decorator.', 'The outer one gets a property, not a function, and fails.', '`@property` goes on top.'],
+        ['Counting with a plain variable in the wrapper: `calls += 1`.', '`UnboundLocalError`', 'Use `nonlocal calls`, or `wrapper.calls`.'],
+      ],
+      points: [
+        'The lowest is put on first and is innermost.',
+        'At a call, the top one runs first.',
+        'Each decorated function has its own wrapper with its own memory.',
+      ],
+    },
     {
       t: 'make',
       id: 'limit',

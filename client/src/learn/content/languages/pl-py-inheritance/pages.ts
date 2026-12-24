@@ -7,8 +7,37 @@ const up: Page = {
   title: 'One class made from another',
   summary: 'What the child does not have, the parent answers.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Say only what is different',
+      scene: 'You describe a square and a circle. Both have a name and an area, and both are shown in the same way. Only the way to the area differs.',
+      before: 'Without inheritance, you write two classes and copy the lines that are the same.',
+      trouble: 'When you change one copy, you forget the other. With ten shapes, there are ten places to change.',
+      idea: 'A **child** class takes everything from its **parent**. In the child you write only what is new or different.',
+      like: [
+        ['book', 'The rules for all shapes', 'the **parent**'],
+        ['note', 'One extra page for circles', 'the **child**'],
+        ['eye', 'First your own page, then the book', 'how Python **looks up** a name'],
+      ],
+      but: 'A child in real life gets something from both parents. Here, a child class takes over all of it.',
+      terms: [
+        ['Parent', 'The class that stands in the brackets. Also called base class or superclass.'],
+        ['Child', 'The class made from it. Also called subclass.'],
+        ['Override', 'To write a method again in the child, so that it hides the parent’s.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-up', caption: 'Try bark, eat and fly, too.' },
     { t: 'syntax', id: 'child', title: 'The parent in brackets' },
+    {
+      t: 'recipe',
+      title: 'How to build a family, and why',
+      steps: [
+        ['Write what is the same into the parent.', 'One place to read, one place to change.'],
+        ['Name the parent in brackets: `class Circle(Shape):`.', 'From now on, missing names are looked up there.'],
+        ['In the child, write only what differs.', 'Every line now says something new.'],
+        ['Test with “is a”: a circle **is a** shape.', 'If the sentence is wrong, so is the parent.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'which-name',
@@ -21,7 +50,38 @@ const up: Page = {
         why: 'Even inside a method of the parent, self.kind starts the search at the class of the object.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another method, step by step',
+      goal: 'Now the dog should bark. How far up must Python go?',
+      algo: 'pl-py-inh-up',
+      input: { m: 'bark' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Your own errors', '`class TooOld(Exception):` gets everything an error needs.'],
+        ['Frameworks', 'In a unittest, you write a child of `TestCase` and only add your tests.'],
+        ['Variants of one thing', 'Shapes, kinds of accounts, figures in a game.'],
+      ],
+      avoid: [
+        'You only want to use some code of another class. Keep an object of it instead.',
+        'There is only one kind. A family of one needs no parent.',
+      ],
+    },
     { t: 'breakit', id: 'lost-method', title: 'A cat', say: 'It should print Mia.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the brackets: `class Dog:`.', '`AttributeError` for everything the parent has.', '`class Dog(Animal):`'],
+        ['Overriding a method with one letter wrong.', 'The parent’s method runs, and no error.', 'Compare the names. Since Python 3.12, `@override` lets a checker do it.'],
+      ],
+      points: [
+        'Python looks in the object, in its class, then in the parents.',
+        'The first one found is used.',
+        '`self` stays the child, also inside the parent’s methods.',
+      ],
+    },
     {
       t: 'make',
       id: 'shapes',
@@ -62,8 +122,32 @@ const sup: Page = {
   title: 'super(): add to it',
   summary: 'Add to what the parent does.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Do what the parent does, and one thing more',
+      scene: 'The recipe for lemon cake says: “Make the basic cake. Then add lemon.” Nobody writes the basic cake down a second time.',
+      idea: '`super()` means “the version above me”. You call it, and then add your own part.',
+      like: [
+        ['book', '“See the basic cake, page 10”', '`super().__init__(…)`'],
+        ['plus', 'Then add lemon', 'your own lines after it'],
+        ['box', 'It is all one cake', '`self`, the same object in both methods'],
+      ],
+      terms: [
+        ['`super()`', 'Gives access to the methods of the next class up, for the same object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-super', caption: 'Two methods, one object.' },
     { t: 'syntax', id: 'super', title: 'Ask the parent' },
+    {
+      t: 'recipe',
+      title: 'How to add to a method, and why',
+      steps: [
+        ['Write the method with the same name in the child.', 'It now hides the one above.'],
+        ['Call `super().…` with what the parent needs.', 'The parent does its own work, and you copy nothing.'],
+        ['In `__init__`, do this first.', 'After it, all values of the parent are there.'],
+        ['If the parent gives something back, take it and return it.', 'Otherwise the answer is lost.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'more',
@@ -76,7 +160,38 @@ const sup: Page = {
         why: 'The child takes the answer of the parent and adds its own part.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another teacher, step by step',
+      goal: 'Who writes which value into Leo’s object?',
+      algo: 'pl-py-inh-super',
+      input: { n: 'Leo', s: 'music' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Your own `__init__` in a child', 'The most common use of all.'],
+        ['Your own error with more details', '`super().__init__(message)`, then keep the extra value.'],
+        ['Doing something before or after', 'Write a line to a log, then let the parent go on.'],
+      ],
+      avoid: [
+        'The child has nothing to add. Then don’t write the method at all.',
+        'The child does something quite different. Then replace it, without super.',
+      ],
+    },
     { t: 'breakit', id: 'no-super', title: 'A student with a name', say: 'It should print Om 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting the brackets: `super.greet()`.', '`AttributeError: type object \'super\' has no attribute \'greet\'`', '`super().greet()`'],
+        ['Passing self along: `super().__init__(self, name)`.', '`TypeError`: one argument too many.', 'super already knows the object.'],
+      ],
+      points: [
+        '`super().method()` runs the version above you.',
+        'Both work on the same `self`.',
+        'If the child has its own `__init__`, the parent’s no longer runs by itself.',
+      ],
+    },
     { t: 'arrange', id: 'savings', title: 'An account with interest', goal: 'Savings is an Account that also knows its interest. It prints 100 5.' },
     {
       t: 'make',
@@ -118,8 +233,33 @@ const mro: Page = {
   title: 'Two parents: who is first?',
   summary: 'Python puts the family in one line.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who is asked first?',
+      scene: 'A form goes through an office: first the desk for stamps, then the one for signatures, then the archive. Each desk does its part and passes it on.',
+      idea: 'With several parents, Python puts all classes in **one line**. `super()` passes the call on to the next in line.',
+      like: [
+        ['people', 'The desks in their order', 'the **MRO**'],
+        ['stamp', 'One desk with one small job', 'a **mixin**'],
+        ['route', '“Pass it on”', '`super()`'],
+      ],
+      terms: [
+        ['MRO', 'Method resolution order: the line in which Python looks through the classes.'],
+        ['Mixin', 'A small class with one ability, made to be mixed in with others.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-mro', caption: 'B does not even know C, and still hands over to it.' },
     { t: 'syntax', id: 'two', title: 'Several parents' },
+    {
+      t: 'recipe',
+      title: 'How to use several parents, and why',
+      steps: [
+        ['Put the main class last, and the small ones before it.', 'Those further left are asked first.'],
+        ['In each method, call `super()`.', 'Otherwise the line ends there.'],
+        ['Look at the line with `Title.__mro__`.', 'You see the order instead of guessing it.'],
+        ['Keep each mixin to one job.', 'Then you can combine them freely.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'left-first',
@@ -132,7 +272,37 @@ const mro: Page = {
         why: 'The parents are asked from left to right, as they stand in the brackets.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Starting from B',
+      goal: 'The object is made from B now. Who is in the line?',
+      algo: 'pl-py-inh-mro',
+      input: { c: 'B' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['A web server in the standard library', '`ThreadingHTTPServer` is `ThreadingMixIn` plus `HTTPServer`.'],
+        ['Django’s pages', '`LoginRequiredMixin` stands on the left and checks first whether you are signed in.'],
+      ],
+      avoid: [
+        'Two big classes that each want to be the main one. Keep one as a part.',
+        'You need more than a minute to work out who is asked. Then it’s too much.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-side', title: 'A list that shouts', say: 'It should print A NICE LIST.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Naming a parent before its own child: `class C(A, B)`, where B is made from A.', '`TypeError: Cannot create a consistent method resolution order`', 'Put the child class first: `class C(B, A)`.'],
+        ['Calling a parent by its name in one of the methods.', 'One class is left out or runs twice.', 'Use `super()` in all of them.'],
+      ],
+      points: [
+        'The line is fixed when the class is made, and each class stands in it once.',
+        'Children come before parents, left before right.',
+        '`super()` means the next in line, not always your own parent.',
+      ],
+    },
     {
       t: 'make',
       id: 'mixins',
@@ -173,8 +343,33 @@ const has: Page = {
   title: 'Is a, or has a?',
   summary: 'Better to keep an object than to be one.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Is it one, or does it have one?',
+      scene: 'A music player has a queue of songs. It is not a queue. Nobody should be able to push a song into the middle from behind.',
+      idea: 'Say the sentence aloud. “A dog **is an** animal”: inherit. “A car **has an** engine”: keep the engine as a value.',
+      like: [
+        ['car', 'The car', 'your **class**'],
+        ['wrench', 'The engine inside it, which you can exchange', 'an **attribute**'],
+        ['key', 'You turn the key, and the car asks the engine', 'a method that **hands on**'],
+      ],
+      terms: [
+        ['Composition', 'Building an object from other objects that it keeps.'],
+        ['`isinstance(x, C)`', 'Asks: is x made from C, or from a child of C?'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-has', caption: 'Look at the arrow from the car to the engine.' },
     { t: 'syntax', id: 'ask', title: 'Ask what something is' },
+    {
+      t: 'recipe',
+      title: 'How to decide, and why',
+      steps: [
+        ['Say both sentences: “is a” and “has a”.', 'Usually one of them sounds wrong.'],
+        ['For “has a”, make the part in `__init__`: `self._songs = deque()`.', 'Each object gets its own part.'],
+        ['Write only the methods that others need.', 'They can’t do anything that would break it.'],
+        ['Inside these, pass the work to the part.', 'It already knows how.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'bool-int',
@@ -187,7 +382,38 @@ const has: Page = {
         why: 'In Python, bool is a child of int. True behaves like 1.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another engine, step by step',
+      goal: 'A car with an engine of 120. Who answers when you ask the car?',
+      algo: 'pl-py-inh-has',
+      input: { k: '120' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Inside Python itself', 'A `queue.Queue` has a deque. It isn’t one.'],
+        ['Parts you want to exchange', 'In a test, put in a pretend engine.'],
+        ['Several abilities at once', 'A car has an engine, a radio and four wheels.'],
+      ],
+      avoid: [
+        'You would pass on nearly every method. Then it may really be a child.',
+        'The part is one plain number. Then it needs no class of its own.',
+      ],
+    },
     { t: 'breakit', id: 'type-is', title: 'Feed the dogs', say: 'It should print 2: a puppy is a dog, too.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `isinstance(x, "Dog")` with quotes.', '`TypeError: isinstance() arg 2 must be a type…`', 'Give the class itself: `isinstance(x, Dog)`.'],
+        ['Making a new part on each call instead of in `__init__`.', 'The songs from before are gone.', 'Make it once, and use `self._songs`.'],
+      ],
+      points: [
+        '“Is a” means inherit, “has a” means keep.',
+        'When in doubt, keep.',
+        '`isinstance` says True for children too; `type(x) is C` doesn’t.',
+      ],
+    },
     { t: 'arrange', id: 'stack', title: 'A stack has a list', goal: 'A stack with only push and pop. It prints 2.' },
     {
       t: 'make',

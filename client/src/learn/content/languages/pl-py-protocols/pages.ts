@@ -7,8 +7,34 @@ const duck: Page = {
   title: 'What can you do?',
   summary: 'Any object with the right methods will do.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What it can do counts, not what it is called',
+      scene: 'You need something to write with. A pencil, a pen or a piece of chalk: you don’t ask for its name. You ask whether it writes.',
+      before: 'In some languages, a function accepts only objects of one named family.',
+      trouble: 'A class that somebody else wrote isn’t in this family. It could do the job, but you may not hand it in.',
+      idea: 'Python asks for no family. It looks for the **method** when it needs it. If the method is there, it runs.',
+      like: [
+        ['pencil', 'Anything that writes', 'an object with `write`'],
+        ['question', '“Can you write?”', 'Python looks for the **method**'],
+        ['loud', '“No.”', '`AttributeError`'],
+      ],
+      terms: [
+        ['Duck typing', 'If it walks and quacks like a duck, it is good enough as a duck.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-pro-duck', caption: 'The class is never asked for.' },
     { t: 'syntax', id: 'duck', title: 'Just use it' },
+    {
+      t: 'recipe',
+      title: 'How to write for any object, and why',
+      steps: [
+        ['Write down which methods you need. Usually it is one.', 'That is all you ask of the others.'],
+        ['Call it, without asking for the class first.', 'A test would shut out things that work.'],
+        ['Give your own classes the usual names, such as `write` or `close`.', 'Then they fit into code that is already there.'],
+        ['If something doesn’t fit, let the error come.', 'It says exactly which method is missing.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'fake-file',
@@ -21,7 +47,38 @@ const duck: Page = {
         why: 'print calls file.write twice, once for hi and once for the line break. Ear has kept both.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other things in the row',
+      goal: 'Radio, Duck and Stone are asked to speak. Where does it stop?',
+      algo: 'pl-py-pro-duck',
+      input: { a: 'Radio, Duck, Stone' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Printing into anything', '`print(…, file=x)` needs only a `write`.'],
+        ['Testing', 'A small pretend object takes the place of the real file.'],
+        ['Several ways out', 'The same report as CSV, as text or on a web page.'],
+      ],
+      avoid: [
+        'Two methods have the same name but do different things. `draw` a picture isn’t `draw` a card.',
+        'In a large program, nobody knows any more what is needed. Write a Protocol.',
+      ],
+    },
     { t: 'breakit', id: 'too-strict', title: 'Only a list?', say: 'It should print 6 for the tuple.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['The method has another number of parameters.', '`TypeError: … takes 1 positional argument but 2 were given`', 'Same name isn’t enough. Same parameters too.'],
+        ['Handing over the class instead of an object: `talk(Duck)`.', '`TypeError: … missing 1 required positional argument: \'self\'`', '`talk(Duck())`'],
+      ],
+      points: [
+        'Python looks for the method, never for the family.',
+        'It looks at the moment of the call.',
+        'Ask for as little as you need.',
+      ],
+    },
     { t: 'arrange', id: 'loud', title: 'Something print can write to', goal: 'Loud stands in for a file and makes all letters big. It prints GOOD DAY.' },
     {
       t: 'make',
@@ -66,8 +123,33 @@ const abc: Page = {
   title: 'A parent that makes demands',
   summary: 'Abstract classes find the missing method at once.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A contract that is checked at once',
+      scene: 'A shop takes cash and cards. Every way to pay must also be able to refund. You don’t want to learn that from an angry customer.',
+      idea: 'An **abstract** class lists what each child must have. If something is missing, Python doesn’t even make the object.',
+      like: [
+        ['list', 'What every way to pay must do', 'the **abstract methods**'],
+        ['stamp', 'Checked before it is let in', 'the check when the object is **made**'],
+        ['gift', 'What everyone gets for free', 'the **finished** methods'],
+      ],
+      terms: [
+        ['Abstract', 'Named, but not written yet.'],
+        ['ABC', 'Abstract base class. You inherit from `ABC` to get the check.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-pro-abc', caption: 'Give the child both methods, and see what changes.' },
     { t: 'syntax', id: 'abc', title: 'ABC and abstractmethod' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why',
+      steps: [
+        ['Inherit from `ABC`.', 'Without it, nothing is checked.'],
+        ['Put `@abstractmethod` above each method the child must write.', 'This is the list of demands.'],
+        ['Write what is the same for all as a normal method.', 'It may call the abstract ones.'],
+        ['Let the children fill in the rest.', 'The first object shows whether anything is missing.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'free',
@@ -80,7 +162,38 @@ const abc: Page = {
         why: 'Sequence demands __getitem__ and __len__, and gives count, index, in and reversed for them.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Both methods are there',
+      goal: 'Now the child has pay and refund. What changes?',
+      algo: 'pl-py-pro-abc',
+      input: { m: 'pay refund' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Collections of your own', 'Inherit from `Sequence`, write two methods, and get `count`, `index` and `in`.'],
+        ['Plug-ins', 'Others write a part, and learn at once what is missing.'],
+        ['One plan, several fillings', 'The total is worked out once, the fee by each child.'],
+      ],
+      avoid: [
+        'The classes aren’t yours. You can’t add a parent to them; use a Protocol.',
+        'There is only one child. A normal class is enough.',
+      ],
+    },
     { t: 'breakit', id: 'typo', title: 'A circle with an area', say: 'It should print 12.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making an object of the abstract class itself.', '`TypeError: Can\'t instantiate abstract class …`', 'Make one of a child.'],
+        ['Forgetting `(ABC)` and only writing `@abstractmethod`.', 'No check, and the missing method gives `None`.', 'Inherit from `ABC`.'],
+      ],
+      points: [
+        'The check comes when the object is made, not when the method is called.',
+        'Abstract methods are demands, normal ones are gifts.',
+        'The parent alone can’t be made.',
+      ],
+    },
     { t: 'arrange', id: 'animal', title: 'Every pet has a sound', goal: 'Pet demands sound. Dog delivers it. It prints Woof True, and that there is no plain Pet.' },
     {
       t: 'make',
@@ -125,8 +238,33 @@ const proto: Page = {
   title: 'Protocol: ducks, checked',
   summary: 'Say what you need. Classes just fit.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The socket on the wall',
+      scene: 'Any plug that fits the socket gets power. The lamp maker never had to ask the power company. Only the shape counts.',
+      idea: 'A **Protocol** describes the shape: these methods, with these types. Classes that have them fit, without saying so.',
+      like: [
+        ['plug', 'The shape of the socket', 'the **Protocol**'],
+        ['phone', 'A device with a plug that fits', 'a class with the right **methods**'],
+        ['eye', 'Someone who checks it beforehand', 'the type **checker**'],
+      ],
+      terms: [
+        ['Protocol', 'A class that only lists methods. Nobody has to inherit from it.'],
+        ['Signature', 'Name, parameters and result of a method.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-pro-proto', caption: 'Change int to None and look at Door again.' },
     { t: 'syntax', id: 'proto', title: 'A list of what is needed' },
+    {
+      t: 'recipe',
+      title: 'How to use one, and why',
+      steps: [
+        ['Look at your function: which methods does it call?', 'Only these belong in the Protocol.'],
+        ['Write a class from `Protocol` with these methods and `...` as their body.', 'It describes, and does nothing.'],
+        ['Use it as the type of the parameter.', 'The checker now compares every object you hand in.'],
+        ['Leave the other classes alone.', 'They fit or they don’t.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'no-parent',
@@ -139,7 +277,38 @@ const proto: Page = {
         why: 'Dog has speak, so it counts as one that Speaks. An int has none.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The door gives back nothing',
+      goal: '`close` of Door now returns None. Does it fit?',
+      algo: 'pl-py-pro-proto',
+      input: { r: 'None' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Classes that aren’t yours', 'Files, sockets and your own class, all with `close`.'],
+        ['Inside Python’s own hints', '`SupportsInt` and `SupportsAbs` in `typing` are Protocols with one method.'],
+        ['Keeping parts of a large program apart', 'One side only knows the shape of the other.'],
+      ],
+      avoid: [
+        'The classes should also share finished code. Use an ABC.',
+        'A long list of methods. Hardly anything will fit.',
+      ],
+    },
     { t: 'breakit', id: 'plain-isinstance', title: 'Is it one?', say: 'It should print True.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Only the name is right, and the types differ.', 'The checker says it is incompatible. The program may still run.', 'Compare parameters and result as well.'],
+        ['Expecting an error from Python itself.', 'A wrong object fails only when the method is called.', 'Run mypy or Pyright.'],
+      ],
+      points: [
+        'Shape instead of family.',
+        'The checker compares, before the program runs.',
+        '`isinstance` works only with `@runtime_checkable`, and looks only at the names.',
+      ],
+    },
     {
       t: 'make',
       id: 'discounts',

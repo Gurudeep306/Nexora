@@ -7,8 +7,35 @@ const door: Page = {
   title: 'Whatever happens, tidy up',
   summary: 'One way in, one way out.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Closed again, whatever happens',
+      scene: 'You take money from the till, and halfway through the fire alarm rings. The drawer stays open. If only it closed by itself when you leave.',
+      before: 'Without `with`, you write the closing line at the end yourself.',
+      trouble: 'An error or an early return jumps over that line. The file stays open, or the money is already gone.',
+      idea: '`with` is a door with a **closer**. On the way in `__enter__` runs, on the way out `__exit__`, no matter why you leave.',
+      like: [
+        ['door', 'The room behind the door', 'the **block** under with'],
+        ['key', 'Going in', '`__enter__`'],
+        ['lock', 'The door falls shut behind you', '`__exit__`'],
+      ],
+      terms: [
+        ['Context manager', 'An object with `__enter__` and `__exit__`. It can stand after `with`.'],
+        ['Block', 'The indented lines under `with`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-wit-door', caption: 'Play it once with an error, once without.' },
     { t: 'syntax', id: 'two', title: 'Two methods make a door' },
+    {
+      t: 'recipe',
+      title: 'How to build one, and why',
+      steps: [
+        ['In `__enter__`, open, switch on or remember.', 'It runs before the first line of the block.'],
+        ['End it with `return self`.', 'That is what the name after `as` gets.'],
+        ['In `__exit__(self, kind, error, trace)`, put everything back.', 'It runs after the last line, after a return, and after an error.'],
+        ['Look at `kind` if success and failure differ.', 'It is `None` if all went well.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'return-too',
@@ -21,7 +48,38 @@ const door: Page = {
         why: 'return, break and errors all go through __exit__.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Without an error this time',
+      goal: 'The same door, and step_two works. Which lines run now?',
+      algo: 'pl-py-wit-door',
+      input: { e: 'no' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files', '`with open(…) as f:` closes the file.'],
+        ['Locks between threads', 'Taken on the way in, given back on the way out.'],
+        ['Changes in a database', 'In Python’s `sqlite3`, `with con:` saves if all went well, and takes everything back after an error.'],
+      ],
+      avoid: [
+        'There is nothing to close or put back.',
+        'The object should live longer than the block. After it, it is closed.',
+      ],
+    },
     { t: 'breakit', id: 'no-self', title: 'What does as get?', say: 'It should print tea.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using the file after the block.', '`ValueError: I/O operation on closed file.`', 'Do the work inside, or keep the text you have read.'],
+        ['Writing `__exit__(self)` without the other three.', '`TypeError: … takes 1 positional argument but 4 were given`', 'Python always passes kind, error and trace.'],
+      ],
+      points: [
+        'In through `__enter__`, out through `__exit__`, always.',
+        '`as` gets what `__enter__` returns.',
+        'Several doors close in reverse order.',
+      ],
+    },
     { t: 'arrange', id: 'lamp', title: 'On and off again', goal: 'The lamp is on inside the block, and off after it. It prints True False.' },
     {
       t: 'make',
@@ -72,8 +130,33 @@ const errors: Page = {
   title: 'What about the error?',
   summary: 'True stops it. Anything else lets it go on.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Report it, or keep it quiet?',
+      scene: 'A guard walks through a building. A dripping tap he deals with himself. A fire he has to report. He must never treat a fire like a dripping tap.',
+      idea: '`__exit__` is **told** which error it was. `True` means “I have dealt with it”. Anything false lets the error go on.',
+      like: [
+        ['water', 'The dripping tap', 'an error you **expect**'],
+        ['loud', 'The fire, reported further', 'an error that **goes on**'],
+        ['question', '“Is this one for me?”', 'looking at `kind`'],
+      ],
+      terms: [
+        ['kind', 'The class of the error, such as `KeyError`, or `None`.'],
+        ['To stop an error', 'The program goes on below the block, as if nothing had happened.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-wit-error', caption: 'One word decides: True or False.' },
     { t: 'syntax', id: 'exit', title: 'What __exit__ is told' },
+    {
+      t: 'recipe',
+      title: 'How to decide, and why',
+      steps: [
+        ['First tidy up, in every case.', 'An error is no reason to leave things open.'],
+        ['Ask whether `kind` is one you expect.', 'Only what you know can you deal with.'],
+        ['Return `True` for exactly these.', 'Python then goes on below the block.'],
+        ['For all others, return nothing.', '`None` counts as false, and the error goes on.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'suppress',
@@ -86,7 +169,38 @@ const errors: Page = {
         why: 'The block is left at the error. suppress stops it, and the program goes on below.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Not the one it waits for',
+      goal: 'A ValueError comes now, and the class only stops KeyError.',
+      algo: 'pl-py-wit-error',
+      input: { e: 'ValueError' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['An error that doesn’t matter', '`with suppress(FileNotFoundError):` for deleting a file that may be gone already.'],
+        ['Tests', '`with self.assertRaises(ValueError):` passes only if the error comes.'],
+        ['Undo and pass on', 'Take the change back, and let the caller know.'],
+      ],
+      avoid: [
+        'You only want to try something once. `try` and `except` show it more clearly.',
+        'Stopping errors so that it looks tidy. The fault is still there, only unseen.',
+      ],
+    },
     { t: 'breakit', id: 'eats-all', title: 'Nothing happened?', say: 'It should say that the price is no number.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Raising the error again inside `__exit__`.', 'It works, but the report gets longer and harder to read.', 'Return nothing. Then it goes on by itself.'],
+        ['Expecting the block to go on after a stopped error.', 'The rest of the block is skipped.', 'Put less into the block, or one `with` per step.'],
+      ],
+      points: [
+        '`True` stops the error, everything else lets it go.',
+        'The block is over in any case.',
+        'Stop only errors that you can name.',
+      ],
+    },
     {
       t: 'make',
       id: 'report',
@@ -127,8 +241,33 @@ const halves: Page = {
   title: 'A door from a generator',
   summary: 'One function, one yield, no class.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Before and after, in one recipe',
+      scene: 'Lay the table, eat, clear the table. The first and the last step belong together. What is eaten in between changes every day.',
+      idea: 'Write both steps in **one function** and put a `yield` between them. There the block runs.',
+      like: [
+        ['food', 'Laying the table', 'the lines **before** yield'],
+        ['clock', 'The meal, whatever it is', '`yield`: the **block** runs'],
+        ['recycle', 'Clearing away', 'the lines **after** yield'],
+      ],
+      terms: [
+        ['`@contextmanager`', 'Makes something for `with` out of a generator.'],
+        ['`finally`', 'Its lines run in every case, also after an error.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-wit-halves', caption: 'You know this sleep from generators.' },
     { t: 'syntax', id: 'cm', title: 'contextmanager' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why',
+      steps: [
+        ['Import `contextmanager` and put it above the function.', 'It adds `__enter__` and `__exit__` for you.'],
+        ['Write the opening lines.', 'They run on the way in.'],
+        ['Then `yield`, exactly once. Give a value if `as` should get one.', 'The function sleeps while the block runs.'],
+        ['Put `try:` around the yield, and the closing lines in `finally:`.', 'An error in the block comes out at the yield.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'nested',
@@ -141,7 +280,38 @@ const halves: Page = {
         why: 'They close in reverse order, as on a stack.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another tag, step by step',
+      goal: 'with tag("b"): what is written, and when does the function sleep?',
+      algo: 'pl-py-wit-halves',
+      input: { t: 'b' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['A setting for a while', '`decimal.localcontext()` changes the precision only inside the block.'],
+        ['Measuring time', 'Look at the clock, let the block run, look again.'],
+        ['Catching what is printed', '`contextlib.redirect_stdout` sends it somewhere else for a while.'],
+      ],
+      avoid: [
+        'The object has more methods, or much to remember. Write a class.',
+        'The same `with` object is used twice. The generator is used up after one time.',
+      ],
+    },
     { t: 'breakit', id: 'no-finally', title: 'Back to the old setting', say: 'It should print normal, even after the error.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting the `yield`.', '`TypeError: \'NoneType\' object is not an iterator`', 'One yield marks the place for the block.'],
+        ['Leaving out the brackets: `with door:`.', '`TypeError: \'function\' object does not support the context manager protocol`', '`with door():`'],
+      ],
+      points: [
+        'Before yield is the way in, after it the way out.',
+        '`yield x` gives x to `as`.',
+        'Without `finally`, an error skips the way out.',
+      ],
+    },
     { t: 'arrange', id: 'title', title: 'A line above and below', goal: 'Print a line before the block and after it: ---, hi, ---.' },
     {
       t: 'make',

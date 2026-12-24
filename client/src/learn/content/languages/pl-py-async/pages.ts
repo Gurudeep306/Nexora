@@ -7,8 +7,36 @@ const loop: Page = {
   title: 'await: go on while I wait',
   summary: 'One worker, many tasks, and nobody stands around.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Don’t stand next to the kettle',
+      scene: 'Tea takes three minutes, toast one. You don’t stand and watch the kettle. You switch it on, make the toast, and come back when it whistles.',
+      before: 'In a normal program, each line waits until the one before is finished.',
+      trouble: 'While it waits for a server, it does nothing at all. A hundred pages take a hundred waits, one after the other.',
+      idea: 'At `await`, a job steps aside while it waits. The **event loop** gives the turn to another job that is ready.',
+      like: [
+        ['person', 'The one cook', 'the **event loop**'],
+        ['food', 'Tea and toast', 'the **tasks**'],
+        ['timer', '“Call me when it’s ready”', '`await`'],
+      ],
+      terms: [
+        ['Coroutine', 'What you get when you call an `async def`. It hasn’t run yet.'],
+        ['Event loop', 'It knows all the jobs and lets one run at a time.'],
+        ['Task', 'A coroutine that the loop has started.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-loop', caption: 'Like in a kitchen: the kettle does not need you.' },
     { t: 'syntax', id: 'async', title: 'Two words' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why',
+      steps: [
+        ['Write `async def` for each job that waits.', 'Only in there may `await` stand.'],
+        ['Put `await` in front of everything that takes time.', 'Here the others get their turn.'],
+        ['Start several together with `asyncio.gather`.', 'One after the other would save nothing.'],
+        ['Begin with `asyncio.run(main())`, once.', 'It starts the loop and ends it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'in-turn',
@@ -21,7 +49,38 @@ const loop: Page = {
         why: 'After a1 comes an await: a steps aside, and b has its turn.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other times',
+      goal: 'Tea takes 2 now, and toast takes 4. Who is ready first?',
+      algo: 'pl-py-asy-loop',
+      input: { a: '2', b: '4' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Web servers', 'Thousands of visitors, and most of the time each request waits.'],
+        ['Chats and live scores', 'Many open connections on which seldom something happens.'],
+        ['Fetching many pages', 'All the waits run at the same time.'],
+      ],
+      avoid: [
+        'The program calculates and hardly waits. Async makes nothing faster there.',
+        'A short script with one request. The normal way is easier.',
+      ],
+    },
     { t: 'breakit', id: 'no-await', title: 'Where is the tea?', say: 'It should print tea.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `await` in a normal function.', '`SyntaxError: \'await\' outside async function`', 'Make it an `async def`.'],
+        ['Calling `asyncio.run` inside an async function.', '`RuntimeError: asyncio.run() cannot be called from a running event loop`', 'Use `await` there.'],
+      ],
+      points: [
+        'One worker, many jobs, and one runs at a time.',
+        'The turn changes only at an `await`.',
+        'Without `await`, a coroutine doesn’t run.',
+      ],
+    },
     { t: 'arrange', id: 'steps', title: 'First async program', goal: 'Get a price, wait for it, and print it with 50 more: 300.' },
     {
       t: 'make',
@@ -63,8 +122,33 @@ const gather: Page = {
   title: 'Many waits at the same time',
   summary: 'A hundred downloads in the time of the slowest.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Three washing machines',
+      scene: 'Three loads of washing, an hour each. In one machine that takes three hours. With three machines side by side, it takes one.',
+      idea: '`gather` starts all the waits **together**. The whole takes as long as the slowest one, not as long as all of them added up.',
+      like: [
+        ['repeat', 'One machine, load after load', '`await` in a row'],
+        ['grid', 'Three machines side by side', '`gather`'],
+        ['door', 'Only five may use the laundry at a time', '`Semaphore(5)`'],
+      ],
+      terms: [
+        ['Gather', 'Starts several, waits for all, and gives a list of the results.'],
+        ['Semaphore', 'A gate that lets a fixed number through at the same time.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-gather', caption: 'A cell is a second. Compare the two pictures.' },
     { t: 'syntax', id: 'gather', title: 'Start, limit, give up' },
+    {
+      t: 'recipe',
+      title: 'How to wait for many, and why',
+      steps: [
+        ['Write the job for one: `async def load(name)`.', 'It knows nothing about the others.'],
+        ['Make the calls without awaiting them: `[load(x) for x in names]`.', 'They are ready, but haven’t started.'],
+        ['`await asyncio.gather(*jobs)`.', 'It starts all and collects the results in your order.'],
+        ['Are there many? Put a `Semaphore` around the wait.', 'A server may shut out someone who asks for a thousand things at once.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'results-order',
@@ -77,7 +161,38 @@ const gather: Page = {
         why: 'The results stand in the order of the calls, whoever is ready first.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other waits',
+      goal: '2, 1 and 2 seconds. How long in a row, how long together?',
+      algo: 'pl-py-asy-gather',
+      input: { d: '2 1 2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['One page from many sources', 'Weather, news and messages are fetched at once.'],
+        ['Checking many addresses', 'Which of these links still work?'],
+        ['A time limit', '`asyncio.timeout(3)` gives up when it takes too long.'],
+      ],
+      avoid: [
+        'The second needs the result of the first. Then they must go in a row.',
+        'The jobs calculate. Then nothing overlaps.',
+      ],
+    },
     { t: 'breakit', id: 'still-slow', title: 'Two at a time?', say: 'It should print together. Both wait 0.2 s.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Handing over the list itself: `gather(jobs)`.', 'A `TypeError`', 'With a star: `gather(*jobs)`.'],
+        ['Expecting the results in the order they get ready.', 'They come in the order of the calls.', 'To take each as soon as it is there: `asyncio.as_completed`.'],
+      ],
+      points: [
+        'In a row the waits add up; together, the slowest counts.',
+        'The results keep the order of the calls.',
+        'A semaphore limits how many run at once.',
+      ],
+    },
     {
       t: 'make',
       id: 'limited',
@@ -125,8 +240,34 @@ const threads: Page = {
   title: 'Threads get in the way',
   summary: 'The computer switches whenever it likes.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two people, one notebook',
+      scene: 'Two sellers share one notebook with the number of seats left. Both read “5”. Both sell one, and both write “4”. Two are sold, and only one is missing.',
+      idea: '**Threads** run at the same time and share everything. A **lock** makes sure that only one at a time reads and writes.',
+      like: [
+        ['people', 'The two sellers', 'two **threads**'],
+        ['note', 'The shared notebook', 'the variable `n`'],
+        ['key', 'One key for the desk drawer; whoever has it may write', 'the **lock**'],
+      ],
+      terms: [
+        ['Thread', 'A second path through the same program, with the same data.'],
+        ['Race', 'The result depends on who happens to be first.'],
+        ['Lock', 'Only one thread can hold it. The others wait.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-race', caption: 'Play it with a lock as well: write yes.' },
     { t: 'syntax', id: 'threads', title: 'A pool, and a lock' },
+    {
+      t: 'recipe',
+      title: 'How to share safely, and why',
+      steps: [
+        ['Look for what several threads **change**.', 'Only reading does no harm.'],
+        ['Find the steps that belong together: look, then take.', 'Between them, nobody may come in.'],
+        ['Put them into one `with lock:`.', 'It is given back even after an error.'],
+        ['Keep that block short.', 'The others are waiting.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'map',
@@ -139,7 +280,38 @@ const threads: Page = {
         why: 'pool.map gives the results in the order of the inputs.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Now with a lock',
+      goal: 'n is 7, and both threads add 1. What waits, and what comes out?',
+      algo: 'pl-py-asy-race',
+      input: { n: '7', l: 'yes' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Libraries that can’t `await`', 'A pool of threads fetches several pages at once.'],
+        ['A window that stays alive', 'The long job runs in another thread.'],
+        ['Web servers', 'Many answer each request in a thread of its own.'],
+      ],
+      avoid: [
+        'Heavy calculating. Threads don’t make that faster in the usual Python.',
+        'Thousands of waits. asyncio needs less memory for each.',
+      ],
+    },
     { t: 'breakit', id: 'lost-steps', title: 'Two boxes sold', say: 'It should print 8.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making a new lock in each call: `with Lock():`.', 'It protects nothing.', 'All threads must use the same one.'],
+        ['Calling `Thread(target=add())` with brackets.', 'add runs at once, in the main thread.', '`target=add`, without brackets.'],
+      ],
+      points: [
+        'Reading, calculating and writing are three steps.',
+        'A lock makes them one, if everyone uses it.',
+        '“It has always worked” proves nothing about a race.',
+      ],
+    },
     { t: 'arrange', id: 'locked', title: 'Safe adding', goal: 'Four threads add 1000 each, with a lock. It prints 4000.' },
     {
       t: 'make',
@@ -181,8 +353,34 @@ const gil: Page = {
   title: 'Which one for what?',
   summary: 'Waiting or calculating: that is the question.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Waiting or working?',
+      scene: 'A second cook helps if there is much to chop. But if there is only one knife, they take turns, and nothing gets faster.',
+      idea: 'In the usual Python there is one knife, the **GIL**: only one thread calculates at a time. While **waiting**, a thread puts it down.',
+      like: [
+        ['people', 'Two cooks in one kitchen', 'two **threads**'],
+        ['scissors', 'The one knife', 'the **GIL**'],
+        ['house', 'A second kitchen with its own knife', 'a second **process**'],
+      ],
+      terms: [
+        ['GIL', 'Global interpreter lock: the key a thread needs to run Python code.'],
+        ['Process', 'A program running on its own, with its own memory and its own GIL.'],
+        ['Core', 'A part of the processor. Each can calculate by itself.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-gil', caption: 'Write waiting, and look at the seconds again.' },
     { t: 'syntax', id: 'pools', title: 'One word makes the difference' },
+    {
+      t: 'recipe',
+      title: 'How to choose, and why',
+      steps: [
+        ['Measure: does the program wait or calculate?', 'That decides everything else.'],
+        ['It waits: asyncio, or threads.', 'While waiting, nobody needs the knife.'],
+        ['It calculates: processes, one per core.', 'Each has a knife of its own.'],
+        ['Give each process a few large pieces of work.', 'Sending data to it costs time.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'waits-overlap',
@@ -195,7 +393,38 @@ const gil: Page = {
         why: 'All four wait at the same time, so it takes about 0.2 s.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two threads that wait',
+      goal: 'The work is waiting now. How many seconds do both need?',
+      algo: 'pl-py-asy-gil',
+      input: { w: 'waiting' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Many pictures to make smaller', 'Each process takes some of them.'],
+        ['Fetching and then calculating', 'First asyncio, then processes for the results.'],
+        ['Large tables of numbers', 'NumPy does its long sums outside the GIL.'],
+      ],
+      avoid: [
+        'The work takes less than a second. Starting processes would take longer.',
+        'You haven’t tried a better algorithm yet. That often gains more.',
+      ],
+    },
     { t: 'breakit', id: 'blocks-all', title: 'The clock stands still', say: 'It should print tick tick work.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Starting processes without `if __name__ == "__main__":`.', 'On Windows and Mac, a `RuntimeError`.', 'Each process reads the file again, so the start must stand below that line.'],
+        ['Giving a lambda to a pool of processes.', 'An error: it can’t be pickled.', 'Use a function written with `def` at the top of the file.'],
+      ],
+      points: [
+        'Waiting: asyncio or threads. Calculating: processes.',
+        'The GIL lets one thread at a time run Python code.',
+        'Measure first, then choose.',
+      ],
+    },
     {
       t: 'make',
       id: 'chunks',
