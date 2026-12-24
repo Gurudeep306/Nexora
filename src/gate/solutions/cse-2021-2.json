@@ -1066,7 +1066,8 @@
           "reason": "ACK number must be $X+1$, since the SYN consumes one sequence number."
         }
       ],
-      "verification": "Third segment from P would then be SEQ = $X+1$, ACK = $Y+1$, consistent with the standard handshake."
+      "verification": "Third segment from P would then be SEQ = $X+1$, ACK = $Y+1$, consistent with the standard handshake.",
+      "shortcut": "Q must say two things: my number is Y, and I want X + 1 next. Look for Y as SEQ and X + 1 as ACK. Only one option has both.\n\n- **Works when:** the question asks for the second segment.\n- **Fails when:** it asks for the third: then SEQ is X + 1, ACK is Y + 1 and SYN is 0."
     },
     "cse-2021-2-cs-8": {
       "approach": "Each call does a constant number of arithmetic operations (computing mid, adjusting bounds) and halves the range, so the work is $T(n) = T(n/2) + c$.",

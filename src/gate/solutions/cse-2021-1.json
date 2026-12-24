@@ -3454,7 +3454,8 @@
       "pitfalls": [
         "Assuming the server \"closes\" the old connection with FIN after reboot."
       ],
-      "verification": "Matches RFC 793 behaviour for half-open connections."
+      "verification": "Matches RFC 793 behaviour for half-open connections.",
+      "shortcut": "The new server has no memory of the connection. Ask only who sends: a client that sends gets RST, a client that waits hears nothing. FIN needs a connection, so it is out.\n\n- **Works when:** the machine is running again and there is no keepalive.\n- **Fails when:** the machine is still off: then no RST can come."
     },
     "cse-2021-1-cs-45": {
       "approach": "Fragment payloads must be multiples of 8 bytes and fit MTU − 20; only the first fragment carries the TCP header, and fragments are never retransmitted by routers.",

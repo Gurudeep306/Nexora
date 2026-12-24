@@ -3058,7 +3058,7 @@
           "reason": "SYN uses sequence number $N_P$, so the next expected is $N_P + 1$."
         }
       ],
-      "shortcut": "SYN and FIN each \"cost\" one sequence number; ACK = last sequence number received + 1. ISNs are random.",
+      "shortcut": "A SYN costs one number, so the answer is the number plus 1. First numbers are random, never fixed.\n\n- **Works when:** the segment has only SYN, no data.\n- **Fails when:** the options speak of the numbers a packet viewer shows: those start at 0 for display.",
       "pitfalls": [
         "Choosing (C): the acknowledgement number is the next expected sequence number, not the one just received.",
         "Choosing (B) because packet captures show relative sequence numbers starting at 0."

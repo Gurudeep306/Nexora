@@ -1,0 +1,34 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "The last ACK is lost",
+  "wide": true,
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 200,
+        "who": "client",
+        "do": "close"
+      }
+    ],
+    "together": "server",
+    "lose": [
+      6
+    ],
+    "timer": 150,
+    "show": [
+      "numbers"
+    ],
+    "from": 200
+  }
+}

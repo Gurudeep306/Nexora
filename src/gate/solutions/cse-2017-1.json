@@ -1292,7 +1292,8 @@
           "reason": "After FIN sent and ACKed, the client waits for the peer's FIN in FIN-WAIT-2."
         }
       ],
-      "verification": "RFC 793 figure 6: FIN-WAIT-1 —rcv ACK of FIN→ FIN-WAIT-2 —rcv FIN, snd ACK→ TIME-WAIT."
+      "verification": "RFC 793 figure 6: FIN-WAIT-1 —rcv ACK of FIN→ FIN-WAIT-2 —rcv FIN, snd ACK→ TIME-WAIT.",
+      "shortcut": "First FIN sent: FIN-WAIT-1. Its ACK is here: number 2. The waiting state with the number 2 is the one that waits for the other FIN.\n\n- **Works when:** the ACK came without a FIN.\n- **Fails when:** ACK and FIN come together: then the client goes straight to TIME-WAIT."
     },
     "cse-2017-1-cs-15": {
       "approach": "A birthday attack finds *some* pair of messages with the same hash; only someone who controls which message gets signed — the signer S — can exploit such a pair.",
