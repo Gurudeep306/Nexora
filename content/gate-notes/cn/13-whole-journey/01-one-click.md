@@ -16,14 +16,61 @@ sources:
 updated: "2026-12-24"
 ---
 
-You type a name, press Enter, and a page appears. Behind it stand almost all protocols of this course, always in the same order. This
-lesson asks two questions: what leaves the computer first, and how long does it all take?
+You type a name, press Enter, and in less than a second a page stands there. In that second your computer has talked to several machines that it did not know before. What did it ask them, and why in this order?
 
-*Scope: GATE 2027.*
+*Scope: GATE 2027.* You know all the protocols by now. This chapter puts them on one line.
+
+:::why{#why}
+- **The problem:** You have a name and a wish. The host needs an address, a neighbour and a connection before it can ask for anything.
+- **The obvious way:** Send the request for the page at once.
+- **Where it hurts:** What would you write as the target? The name is no address. And who would send the answer back, if you have no address yourself?
+- **The idea:** Fetch the missing facts one by one. Each packet brings what the next one needs.
+:::
+
+:::terms{#terms}
+- **DHCP:** Gives a host its address, its gateway and its DNS server.
+- **ARP:** Finds the MAC address of a neighbour whose IP address is known.
+- **DNS:** Turns a name into an IP address.
+- **SYN:** The first segment of a TCP connection.
+- **GET:** The HTTP request for one page or one object.
+- **Object:** A picture, a script or a style file that the page needs.
+- **RTT:** The time for one small packet to go there and for the answer to come back.
+:::
+
+## The first evening in a new hostel
+
+You have just arrived, you are hungry, and you know the name of a diner.
+
+:::machine{#fig-hostel spec="cn-13-story-hostel" depth="quick"}
+:::
+
+- The room is your address, the directory is DNS, the ring is SYN, and the order is GET.
+- On the second evening most steps are gone. That is what a cache does.
+
+## Ask backwards
+
+Start from the wish and ask each time: what is missing for that?
+
+1. **I want the page.** For GET, a connection must be open. So SYN comes before it.
+2. **I want a connection.** SYN needs the server's IP address. So DNS comes before it.
+3. **I want to ask DNS.** The query has to leave my network, in a frame to the gateway. So I need its MAC address, and ARP comes first.
+4. **I want to ask with ARP.** I need my own address, and I must know who the gateway is. So DHCP comes first.
+
+Now read the list from the bottom up. That is the order in which the packets leave. You did not have to learn it, you can work it out.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A row of locked doors. Behind each door lies the key to the next one. A cached fact is a door that stands open already: you walk through, but the row stays the same.
+:::
+
+:::world{#world}
+- **The network tab:** Press F12 in a browser, open “Network” and load a page. For each file you see the time for DNS, for connecting and for waiting.
+- **Load it twice:** On the second visit DNS and connecting are often missing. The files may come from the cache.
+- **Aeroplane mode:** Switch it on and off again. Your phone asks for an address by DHCP before any app works.
+:::
 
 ## In which order do they leave?
 
-No packet can leave before the host knows what goes into it.
+**Picture it:** press “Play” in your head first. The laptop has its address, but its caches are empty. Which packet can it send with what it knows? What does the answer bring? Go on like that until the page is there. Then compare.
 
 :::machine{#fig-order spec="cn-13-order" depth="quick"}
 :::
@@ -115,12 +162,16 @@ The proxy sends the DNS query.
 
 ## How many round trips to the page?
 
+**Picture it:** the server is far away, so most of the time nothing is sent. The laptop waits for an answer. So do not count bytes. Count how often it must ask and **wait** before it can go on.
+
 The time is three blocks on one line: the name, the page, its objects.
 
 :::machine{#fig-trips spec="cn-13-trips" depth="quick"}
 :::
 
 **Rule:** **T = D + 2 + objects**, in RTT. D is the number of DNS servers asked. The objects take 2⌈N/k⌉, N or 1.
+
+In words: one wait for each DNS server, one for the connection, one for the page. Then the objects: two waits for each round of k new connections, one for each object on an open connection, or one for all with pipelining.
 
 ::::example{#ex-trips level="easy" title="Three zones, five objects" depth="quick"}
 Three DNS servers are asked. One connection stays open, no pipelining.
