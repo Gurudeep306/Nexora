@@ -1,0 +1,280 @@
+{
+ "version": 1,
+ "title": "The same 32 bits on two machines",
+ "width": 640,
+ "height": 316,
+ "narrow": {
+  "width": 360,
+  "height": 340
+ },
+ "intro": "A weather station's computer, a file of 32 bits, and two computers that will read it.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "One file, opened on two computers",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "One file, two computers",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "a",
+   "type": "icon",
+   "cx": 80,
+   "cy": 110,
+   "r": 32,
+   "icon": "server",
+   "label": "sender",
+   "size": 14,
+   "narrow": {
+    "cx": 180,
+    "cy": 78,
+    "r": 26,
+    "size": 13
+   }
+  },
+  {
+   "id": "b",
+   "type": "icon",
+   "cx": 560,
+   "cy": 80,
+   "r": 28,
+   "icon": "desktop",
+   "label": "machine B",
+   "size": 14,
+   "narrow": {
+    "cx": 82,
+    "cy": 224,
+    "r": 26,
+    "size": 13
+   }
+  },
+  {
+   "id": "c",
+   "type": "icon",
+   "cx": 560,
+   "cy": 200,
+   "r": 28,
+   "icon": "server",
+   "label": "machine C",
+   "size": 14,
+   "narrow": {
+    "cx": 278,
+    "cy": 224,
+    "r": 26,
+    "size": 13
+   }
+  },
+  {
+   "id": "w",
+   "type": "box",
+   "x": 190,
+   "y": 96,
+   "w": 260,
+   "h": 32,
+   "mono": true,
+   "label": "41C80000",
+   "size": 17,
+   "narrow": {
+    "x": 40,
+    "y": 134,
+    "w": 280
+   }
+  },
+  {
+   "id": "ar",
+   "type": "arrow",
+   "from": "w",
+   "to": "b",
+   "tone": "muted"
+  },
+  {
+   "id": "as",
+   "type": "arrow",
+   "from": "w",
+   "to": "c",
+   "tone": "muted"
+  },
+  {
+   "id": "ra",
+   "type": "text",
+   "x": 80,
+   "y": 174,
+   "text": "25.0 °C",
+   "size": 16,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 262,
+    "y": 72,
+    "size": 15
+   }
+  },
+  {
+   "id": "rb",
+   "type": "text",
+   "x": 560,
+   "y": 144,
+   "text": "?",
+   "size": 16,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 82,
+    "y": 288,
+    "size": 15
+   }
+  },
+  {
+   "id": "rc",
+   "type": "text",
+   "x": 560,
+   "y": 264,
+   "text": "?",
+   "size": 16,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 278,
+    "y": 288,
+    "size": 15
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 296,
+   "text": "32 bits, written as 8 hex digits",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 322,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A weather station stores 25.0 °C as 32 bits and sends the file to two computers.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Machine B cuts the bits as 1 + 8 + 23, with powers of 2. It reads 25.0, as it was sent.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "rb",
+     "set": {
+      "text": "25.0",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sign 1 · exponent 8 · fraction 23, powers of 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Machine C is an old IBM mainframe: it cuts 1 + 7 + 24, with powers of 16. The same bits read 12.5.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "rc",
+     "set": {
+      "text": "12.5",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "sign 1 · exponent 7 · fraction 24, powers of 16"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No bit was damaged, and no error appeared. The two machines only disagreed on where the fields are.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "25.0 on one machine, 12.5 on the other"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cure is one layout that every maker follows. That agreement is IEEE-754, from 1985.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "rc",
+     "set": {
+      "text": "25.0",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One standard: the same bits mean the same number"
+     }
+    }
+   ]
+  }
+ ]
+}

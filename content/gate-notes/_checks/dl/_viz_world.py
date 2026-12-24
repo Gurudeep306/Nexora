@@ -100,6 +100,10 @@ if __name__ == "__main__":
     for name, build in world.build_all().items():
         if only and name not in only:
             continue
-        sp = build()
+        try:
+            sp = build()
+        except AssertionError as e:
+            print(f"✗ {e}")
+            continue
         (VIZ_DIR / f"{name}.json").write_text(dump(sp))
         print(f"wrote viz/{name}.json ({len(sp['steps'])} steps)")

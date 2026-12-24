@@ -18,27 +18,44 @@ sources:
 updated: "2026-10-17"
 ---
 
-Fixed point (Lesson 3) puts the binary point in one place for ever. That is fine for money and
-for counters, but it cannot hold the mass of an electron and the mass of the Sun in the same 32
-bits.
+The Sun is 149,600,000,000 metres away. A human hair is about 0.00007 metres thick. Your
+calculator shows both, on the same small display with room for ten digits. Where do all the zeros
+go?
 
-**Floating point** lets the point move: a number is stored as a sign, a handful of significant
-bits and an exponent that says where the point goes.
+:::why{#why-floating title="Why floating point exists"}
+- **The problem:** Science, maps and games need very large and very small numbers in the same program, and each number gets only 32 bits.
+- **The obvious way:** Use fixed point with enough places on both sides of the point.
+- **Where it hurts:** The two lengths above need 12 places before the point and 5 after it. Nearly all of them hold zeros. In binary, the electron's mass and the Sun's mass together would need more than 200 bits per number.
+- **The idea:** Zeros carry no information except **how many there are**. Store the few digits that matter, and store separately where the point goes. The point can then move, or *float*.
+:::
 
-In this lesson you learn why that trade is worth making, what "normalised" means, why the
-exponent is stored with a **bias**, how to encode and decode the custom formats GATE invents, and
-how to work out the largest value, the smallest value and the gap between neighbouring numbers of
-any format.
+:::viz{#world-far-near spec="world-sun-and-hair" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-floating}
+- **Significant digits:** the digits that carry information. 149,600,000,000 has four: 1496.
+- **Significand (or mantissa):** the part of a stored number that holds those digits.
+- **Exponent:** the count that says how far, and to which side, the point moves.
+- **Normalised:** written in the one agreed spelling, with the first digit not zero.
+- **Bias:** a fixed amount added to the exponent so that the stored field is never negative.
+- **Precision and range:** how finely values are told apart, and how large or small they may be.
+:::
+
+This lesson builds the general machine:
+
+- what "normalised" means and why the exponent carries a bias;
+- how to encode and decode the custom formats GATE invents;
+- the largest value, the smallest value and the gap between neighbours in any format.
 
 The next lesson applies all of it to the one format that matters most, IEEE-754.
 
 ## Where this fits
 
-You need two earlier ideas. Binary fractions and the "is it exactly representable?" question come
-from [Lesson 3](lesson:fractions-fixed-point), and the excess-K code for the exponent comes from
-the end of [Lesson 4](lesson:signed-numbers#biased). This lesson builds the general machine;
-[Lesson 6](lesson:ieee-754) fixes the field widths to IEEE-754 single and double precision and
-adds the special values; [Lesson 7](lesson:floating-point-arithmetic) adds, multiplies and rounds.
+- [Lesson 3](lesson:fractions-fixed-point) gave binary fractions and the question "is it exactly
+  representable?".
+- [Lesson 4](lesson:signed-numbers#biased) ended with the excess-K code, which the exponent uses here.
+- [Lesson 6](lesson:ieee-754) fixes the field widths to IEEE-754 and adds the special values.
+- [Lesson 7](lesson:floating-point-arithmetic) adds, multiplies and rounds.
 
 :::table{#radar title="GATE radar: floating-point formats" depth="quick"}
 | What | Detail |
@@ -55,18 +72,20 @@ adds the special values; [Lesson 7](lesson:floating-point-arithmetic) adds, mult
 ## Why floating point: range against precision
 
 :::intuition{#why-float title="A ruler against a zoom lens" depth="standard"}
-A fixed-point format is a ruler: its tick marks are equally spaced, say every $2^{-16}$, from 0 up
-to its largest value. Equal spacing sounds fair, but it is not. Near 30 000 a tick every $2^{-16}$
-is absurdly fine; near 0.0001 the same tick is a coarse 15 % of the value. And anything beyond
-the end of the ruler simply does not exist.
+A fixed-point format is a **ruler**. Its marks are equally spaced, say every $2^{-16}$, up to its
+largest value. Equal spacing sounds fair, but it is not:
 
-Scientists solved this long ago with **scientific notation**: write $6.02 \times 10^{23}$ or
-$9.11 \times 10^{-31}$, keep a fixed number of significant digits, and let the exponent carry the
+- near 30 000, a mark every $2^{-16}$ is absurdly fine;
+- near 0.0001, the same step is a coarse 15 % of the value;
+- beyond the end of the ruler, nothing exists at all.
+
+Scientists solved this long ago with **scientific notation**. Write $6.02 \times 10^{23}$ or
+$9.11 \times 10^{-31}$: a fixed number of significant digits, and an exponent that carries the
 size. The *relative* accuracy is then the same everywhere.
 
 A floating-point format is scientific notation in base 2 (occasionally base 16), squeezed into a
-fixed number of bits: the ticks are dense near zero and sparse far away, like a zoom lens that
-keeps the same number of pixels on whatever it is pointed at.
+fixed number of bits. It works like a **zoom lens**: the picture always has the same number of
+pixels, whether you point it at an ant or at a mountain.
 :::
 
 :::definition{#fp-def term="Floating-point number" depth="quick"}
@@ -239,6 +258,13 @@ the same count of values in every binade.
 :::
 
 ## Normalisation: one spelling for each number
+
+:::world{#world-where-float title="Where floating point is used"}
+- **Phone maps:** latitude and longitude are fractions of a degree, and distances run from metres to thousands of kilometres.
+- **3D games:** the position of every corner of every object is usually three 32-bit floats, recalculated for each frame.
+- **Machine learning:** models hold their weights as floats, often in 16 bits, because range matters more there than many digits.
+- **When not to use it:** exact money. 0.1 has no exact binary form, so a total can be off by a paisa. Use whole paise instead.
+:::
 
 :::intuition{#normal-intuition title="Why insist on one spelling?" depth="standard"}
 $6.02 \times 10^{23}$, $60.2 \times 10^{22}$ and $0.0602 \times 10^{25}$ are the same number. If
@@ -664,9 +690,11 @@ fields, so floats compare like integers. Always use the code the question names.
 
 ## Encoding and decoding a custom format
 
-GATE's older questions define their own word: so many bits of sign, exponent and mantissa, a code
-for each, a base, and an order. The method is always the same; only the details change, and the
-details are where the marks are.
+GATE's older questions invent their own format: so many bits of sign, exponent and mantissa, a
+code for each, a base, and an order. It is like filling a form designed by someone else. You know
+the facts; the marks are for putting each one in the right box, in the way the form asks.
+
+The method is always the same. Only the details change.
 
 :::definition{#encode-method term="Method: encode a decimal value in a given format" depth="quick"}
 1. **Sign.** $s = 0$ for positive, $1$ for negative; continue with $|x|$.
@@ -838,7 +866,7 @@ $E = -2$, so $e = -2 + 3 = 1 = 001$.
 Truncated word: $0\ 001\ 0011 = 0001\,0011_2 = 0x13$, value $1.0011_2 \times 2^{-2} = 0.296875$.
 :::
 
-:::step{why="Rounding looks at the 5th bit (0 here… the bits are 00110…, so the guard bit is 0): less than half an ulp, so round down — same field 0011. (If the 5th bit were 1, we would add 1 to the field.)"}
+:::step{why="Rounding looks at the 5th fraction bit, the first one cut off. It is 0, so less than half a step was lost and the field stays 0011. Had the cut part begun 1 1, we would add 1 to the field."}
 Rounded word: also $0x13$ here.
 :::
 
@@ -856,11 +884,14 @@ cut to width → assemble in the stated order → regroup into hex. Decode by ru
 ## Range, precision and the gap between neighbours
 
 :::intuition{#gap-intuition title="Every binade has the same number of ticks" depth="standard"}
-Fix the exponent and let the significand run over all its patterns: you get $2^f$ equally spaced
-values filling one **binade** $[2^E, 2^{E+1})$. Raise the exponent by one and the same $2^f$
-ticks are stretched over an interval twice as long. So the gap between neighbours **doubles** at
-every power of two, while the gap *relative to the value* stays about the same. The largest gap
-in the whole format sits at the top exponent, the smallest at the bottom.
+Fix the exponent and let the significand run over all its patterns. You get $2^f$ equally spaced
+values, and they fill one **binade**, the stretch $[2^E, 2^{E+1})$.
+
+Raise the exponent by one. The same $2^f$ values now cover a stretch twice as long, so:
+
+- the gap between neighbours **doubles** at every power of two;
+- the gap *compared with the value* stays about the same;
+- the largest gap of the whole format is at the top exponent, and the smallest at the bottom.
 :::
 
 :::viz{#ulp-viz spec="ulp-precision" mode="animate" depth="standard"}

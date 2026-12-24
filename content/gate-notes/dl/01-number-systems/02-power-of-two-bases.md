@@ -18,13 +18,31 @@ sources:
 updated: "2026-10-17"
 ---
 
-Binary is the language of the hardware, but long strings of bits are hard for people to read.
-Octal and hexadecimal fix that, and they fix it *for free*: because 8 and 16 are powers of 2, you
-convert by cutting the bit string into groups, with no division at all.
+A web designer picks an orange and types `#FF9933`. A programmer whose code crashed is shown an
+address such as `0x7FFE12A0`. Why do people who work with computers keep writing letters inside
+numbers, when the machine itself knows only 0 and 1?
 
-In this lesson you learn why grouping works, how to do it without the classic off-by-a-group
-slip, how to move between octal, hex and base 4 through binary, how to read a "powers of 16" sum
-straight off as hex, and how to add, subtract and multiply directly in base 8 or 16.
+:::why{#why-hex title="Why octal and hexadecimal exist"}
+- **The problem:** One colour on a screen is 24 bits: 111111111001100100110011. People must type it, compare it and say it aloud without a mistake.
+- **The obvious way:** Write it in decimal, which everyone reads. That orange is 16,750,899.
+- **Where it hurts:** Converting needs a chain of divisions. Worse, 16,750,899 hides everything: you cannot see from it how much red, green or blue there is, or whether one bit changed.
+- **The idea:** Cut the bits into groups of four and give each group one symbol. Six symbols replace 24 bits, and each symbol still shows its own four bits.
+:::
+
+:::viz{#world-hex spec="world-saffron-in-hex" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-hex}
+- **Binary:** base 2, the digits 0 and 1. It is what the wires hold.
+- **Octal:** base 8, the digits 0 to 7. One digit stands for three bits.
+- **Hexadecimal (hex):** base 16, the digits 0 to 9 and then A to F for ten to fifteen. One digit stands for four bits.
+- **Nibble:** a group of four bits, so one hex digit. Two nibbles make a **byte**, which is 8 bits.
+- **Radix point:** the dot between the whole part and the fraction, called the decimal point in base ten.
+:::
+
+In this lesson you learn why the grouping works, how to do it without the classic off-by-a-group
+slip, how to move between octal, hex and base 4, and how to add, subtract and multiply directly
+in base 8 or 16.
 
 ## Where this fits
 
@@ -32,8 +50,8 @@ straight off as hex, and how to add, subtract and multiply directly in base 8 or
 for every base, but for bases 2, 4, 8 and 16 they are the slow road.
 
 Everything in later chapters is written in these bases: memory addresses and instruction fields
-in hex, Unix permissions in octal, K-map cells and register contents in binary. The
-2's-complement patterns of [Lesson 4](lesson:signed-numbers) are also usually given in hex.
+in hex, K-map cells and register contents in binary. The 2's-complement patterns of
+[Lesson 4](lesson:signed-numbers) are also usually given in hex.
 
 :::table{#radar title="GATE radar: binary, octal and hexadecimal" depth="quick"}
 | What | Detail |
@@ -50,16 +68,19 @@ in hex, Unix permissions in octal, K-map cells and register contents in binary. 
 ## Why grouping works
 
 :::intuition{#bundles-of-bits title="Bundles that are exactly three (or four) bits" depth="standard"}
-In base 2 the place values are 1, 2, 4, 8, 16, 32, 64, … Look at them three at a time from the
-right: (1, 2, 4), then (8, 16, 32) which is 8 × (1, 2, 4), then (64, 128, 256), which is
-64 × (1, 2, 4). Each block of three places is the first block scaled by a power of 8.
+In base 2 the place values are 1, 2, 4, 8, 16, 32, 64, … Look at them three at a time, from the
+right:
 
-So a block of three bits is a number from 0 to 7 counting units of $8^0$, the next block counts
-units of $8^1$, the next units of $8^2$. That is exactly an octal digit per block.
+- (1, 2, 4) counts ones;
+- (8, 16, 32) is 8 × (1, 2, 4), so this block counts eights;
+- (64, 128, 256) is 64 × (1, 2, 4), so this block counts sixty-fours.
 
-It is like paying with ₹10 notes bundled in hundreds: a bundle is an exact multiple of a note, so
-you can count bundles without unpacking them. Blocks of four places scale by 16 the same way,
-which gives hexadecimal.
+Each block of three bits is a number from 0 to 7, and the blocks count units of $8^0$, $8^1$,
+$8^2$. That is exactly one octal digit per block.
+
+It is like ₹10 notes bundled in hundreds: a bundle is an exact multiple of a note, so you can
+count bundles without unpacking them. Blocks of **four** places scale by 16 the same way, which
+gives hexadecimal.
 :::
 
 :::theorem{#grouping name="Grouping theorem" depth="quick"}
@@ -137,6 +158,13 @@ Write $(110101)_2$ in octal and in hex.
 Threes from the right: $110\;101$ → $(65)_8$. Fours from the right: $11\;0101$ → pad to $0011\;0101$ → $(35)_{16}$. Both equal 53.
 :::
 ::::
+
+:::world{#world-where-hex title="Where you meet hex and octal"}
+- **Colours in web pages:** `#FF9933` is two hex digits each for red, green and blue: 255, 153 and 51.
+- **Network card (MAC) addresses:** 48 bits written as 12 hex digits, usually in pairs, such as `3C:5A:B4:07:1E:9F`.
+- **File permissions in Linux:** `chmod 754` is octal. Each digit is three bits, read, write and run: 7 = 111 for the owner, 5 = 101 for the group, 4 = 100 for the rest.
+- **Crash reports and debuggers:** memory addresses are printed in hex, because each digit lines up with four address wires.
+:::
 
 :::note{#recap-why title="Recap" depth="quick"}
 Because $8 = 2^3$ and $16 = 2^4$, one octal digit is exactly 3 bits and one hex digit is exactly
@@ -409,6 +437,11 @@ from the point and pad on the left. Check with values when unsure.
 
 ## Between octal, hex and base 4: always through binary
 
+Suppose a permission is written in octal and a report needs it in hex. The two systems cut the
+same bits at different places, every three and every four, so no octal digit matches a hex digit.
+
+But both agree on the bits underneath. So go down to the bits, forget the old cuts, and cut again.
+
 :::definition{#octal-hex term="Octal ↔ hex ↔ base 4" depth="quick"}
 Bases 4, 8 and 16 are all powers of 2. Octal is not a power of 4 or of 16 (nor they of 8), so
 octal ↔ hex and octal ↔ base 4 go in two hops through binary:
@@ -563,6 +596,10 @@ regroup. Hex ↔ base 4 is digit by digit, because one hex digit is two base-4 d
 
 ## Sums of powers of 16, and counting 1s
 
+Look at a decimal number written out: $4 \cdot 1000 + 0 \cdot 100 + 9 \cdot 10 + 2$. Nobody
+calculates that sum. You read the digits off: 4092. A sum of powers of 16 is the same gift in
+base 16, and GATE hides it by printing the powers as 4096, 256 and 16.
+
 :::definition{#hex-expansion term="A sum of powers of 16 is a hex numeral" depth="quick"}
 An expression $c_3 \cdot 16^3 + c_2 \cdot 16^2 + c_1 \cdot 16 + c_0$ with every coefficient
 $0 \le c_i \le 15$ is, by definition, the hex numeral $(c_3 c_2 c_1 c_0)_{16}$. You can read its
@@ -705,6 +742,11 @@ $4096 + 9 + 256 + 7$, not $9\cdot16^3 + 7\cdot16^2$.
 :::
 
 ## Arithmetic directly in base b
+
+A clock already makes you add in another base. 50 minutes plus 25 minutes is not "75 minutes" on
+the dial: 60 of them become one hour, and 15 are left, so it reads 1:15. You carried at 60.
+
+Adding in octal or hex is the same habit with a different bundle: carry at 8, or at 16.
 
 :::definition{#base-arithmetic term="Adding, subtracting and multiplying in base b" depth="quick"}
 The school algorithms work in any base; only the carry and borrow size changes from 10 to $b$.

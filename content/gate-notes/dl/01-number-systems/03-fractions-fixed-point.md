@@ -18,15 +18,35 @@ sources:
 updated: "2026-10-17"
 ---
 
-Not every number is whole. A sensor reading, a filter coefficient or a price needs digits after
-the point, and the hardware has to store them in a fixed number of bits.
+A shopkeeper weighs 0.3 kg of sweets. Every weight in the shop is half of the one before it:
+½ kg, ¼ kg, ⅛ kg, and so on. Which weights must go on the pan? And will the pan ever balance
+exactly?
 
-In this lesson you learn to convert a fraction into any base by repeated multiplication, to
-predict *before* you start whether the digits will stop or repeat for ever, to bound the error
-when you cut them off, and to read and design **fixed-point** formats: how far they reach, how
-finely they step, and exactly which values they can hold.
+:::why{#why-fractions title="Why binary fractions need care"}
+- **The problem:** Prices, weights and temperatures have digits after the point, and a chip has only bits to hold them.
+- **The obvious way:** Give the places after the point the values ½, ¼, ⅛, … and pick the ones that add up to the number.
+- **Where it hurts:** For 0.3 they never add up. ¼ + 1/32 + 1/64 gives 0.296875, and more pieces come closer without ever arriving. A register holds only a few bits, so something must be cut off.
+- **The idea:** Learn to **predict** which values fit exactly, limit the error of those that do not, and agree once where the point sits. That agreement is a **fixed-point format**.
+:::
 
-GATE asks all four of these.
+:::viz{#world-weights spec="world-halving-weights" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-fractions}
+- **Terminating:** the digits after the point stop, like 0.25.
+- **Recurring:** the digits repeat for ever, like 0.333…
+- **Truncation:** cutting the extra digits off. **Rounding** goes to the nearest value that fits.
+- **Fixed point:** a format where the point always sits at the same place in the word.
+- **Resolution:** the smallest step a format can show, such as 0.125.
+- **Range:** the smallest and the largest value it can hold.
+:::
+
+By the end you can do the four things GATE asks here:
+
+1. convert a fraction into any base;
+2. say **before you start** whether the digits stop or repeat;
+3. bound the error when they are cut off;
+4. read and design fixed-point formats.
 
 ## Where this fits
 
@@ -54,19 +74,26 @@ The question "is this value exactly representable?" comes back there in the same
 ## The idea: cutting a cake in halves
 
 :::intuition{#cake title="Halves of halves of halves" depth="standard"}
-You may cut a cake only in half, then cut pieces in half again, and so on. You can serve exactly
-a half, a quarter, three-eighths, five-sixteenths: any sum of these binary pieces.
+A cake may be cut only in half, and each piece in half again, and so on. You can serve exactly a
+half, a quarter, three-eighths, five-sixteenths: any sum of these pieces.
 
-But you can never serve *exactly* one fifth of the cake, however many times you cut: you can only
-get closer and closer (a quarter is too much, three-sixteenths too little, …).
+You can never serve *exactly* one fifth, however many times you cut. A quarter is too much and
+three-sixteenths is too little; you only get closer.
 
-That is binary fractions in a nutshell. The pieces available are $\tfrac12, \tfrac14, \tfrac18,
-\dots$, and a value is exactly representable only if it is a finite sum of them. A base-10
-"cake" can be cut into tenths, so it serves one fifth (0.2) easily, but it cannot serve one
-third. Which fractions come out exactly depends on the base.
+- The binary pieces are $\tfrac12, \tfrac14, \tfrac18, \dots$ A value is exact only if it is a
+  finite sum of them.
+- A base-10 cake is cut in tenths, so it serves one fifth (0.2) easily. It cannot serve one third.
+- So **the base decides which fractions come out exactly**. The number itself is not to blame.
 :::
 
 ## Converting a fraction into base b
+
+In the shop you found the bits by trying each weight. That works, but the weights get awkward:
+is 0.28125 + 0.015625 more than 0.3? There is a way with no weights at all.
+
+**Ask one question again and again: is there a half in it?** Double 0.3 and you get 0.6. It has
+not reached 1, so there was no half in 0.3, and the first bit is 0. Double 0.6 to get 1.2: now
+there is a 1, so the next bit is 1. Keep the 0.2 and go on.
 
 :::derivation{#repeated-multiplication of="why repeated multiplication gives the digits" depth="quick"}
 Let $x = (0.d_1 d_2 d_3 \dots)_b$, a fraction with $0 \le x < 1$. Multiply by $b$: every digit
@@ -295,6 +322,12 @@ bottom. It stops when the fraction becomes 0 and recurs when a fraction part rep
 
 ## Which fractions stop?
 
+If digits can repeat for ever, you want to know that **before** filling a page with them.
+
+A hint comes from the cake. Halving can give eighths and sixteenths, and nothing it does ever
+brings in a 5. One tenth has a 5 hidden in its denominator ($10 = 2 \cdot 5$), so halves can
+never build it. The denominator alone gives the answer.
+
 :::theorem{#terminates name="When a fraction terminates in base b" depth="quick"}
 Write a rational number in lowest terms as $p/q$. Its base-$b$ expansion **terminates** if and
 only if every prime factor of $q$ divides $b$. Otherwise it is **recurring**.
@@ -439,6 +472,12 @@ binary: the denominator must be a power of 2.
 
 ## Truncation error
 
+When the digits do not stop, the register cuts them. So 0.3 becomes 0.296875, and every later
+sum starts slightly wrong. How wrong can it be?
+
+Think of a ruler marked in centimetres. If you always read the mark on the left, you are never
+off by a full centimetre. If you read the **nearest** mark, never by more than half of one.
+
 :::derivation{#truncation of="the error from keeping k digits" depth="quick"}
 Keep the first $k$ digits of $x = (0.d_1 d_2 \dots)_b$ and drop the rest. The dropped tail is
 $(0.00\dots0\,d_{k+1} d_{k+2}\dots)_b$, which is at least 0 and **less than** $b^{-k}$. (Only a
@@ -533,8 +572,12 @@ $(0.0101)_2 = 0.3125$.
 
 ## Fixed-point numbers
 
-A computer word has a fixed number of bits. A **fixed-point** format simply agrees, once and for
-all, where the binary point sits inside the word.
+A price tag printed as ₹ _ _ _ . _ _ has five boxes and a dot that never moves. Everyone reads
+it the same way, and the largest price it can show is ₹999.99.
+
+A computer word is such a row of boxes for bits. A **fixed-point** format agrees, once and for
+all, where the binary point sits inside the word. The point is not stored anywhere; it is only
+an agreement between those who write the word and those who read it.
 
 :::definition{#fixed-point term="Unsigned fixed point (i.f format)" depth="quick"}
 An $n$-bit unsigned fixed-point number has $i$ integer bits and $f = n - i$ fraction bits:
@@ -607,6 +650,13 @@ format (often called Q$i$.$f$, with the sign inside the $i$ integer bits) covers
 $[-2^{i-1},\; 2^{i-1} - 2^{-f}]$ with the same resolution $2^{-f}$. For example, 8 bits as
 Q4.4 cover $-8$ to $7.9375$ in steps of $0.0625$. Sign-magnitude fixed point instead covers
 $\pm(2^{i-1} - 2^{-f})$.
+:::
+
+:::world{#world-where-fixed title="Where fixed point is used"}
+- **Money in software:** amounts are often kept as a whole number of paise. ₹94.72 is stored as 9472, so 0.72 is never cut.
+- **Audio samples:** a CD stores each sample as a 16-bit signed number. Read as a fraction it runs from $-1$ to just under $+1$ in steps of $2^{-15}$.
+- **Small microcontrollers:** many have no floating-point unit. Sensor values and control loops then run on fixed-point integers.
+- **When not to use it:** when values range from very small to very large. [Floating point](lesson:floating-point-basics) is for those.
 :::
 
 ### Worked examples: fixed-point range

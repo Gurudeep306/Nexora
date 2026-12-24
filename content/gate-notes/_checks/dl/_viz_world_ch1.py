@@ -24,7 +24,7 @@ def sticks_in_bundles(s):
 
     for k in range(n):
         x, y = loose(k)
-        s.box(f"st{k}", x, y, w, h, tone="muted", fill="muted")
+        s.box(f"st{k}", x, y, w, h)
     s.text("lab", s.v(320, 180), s.v(150, 146), "||||| ||||| ||||| … 46 marks, one per stick", s.v(15, 12.5), anchor="middle", tone="muted")
     s.box("num", s.v(240, 90), s.v(180, 172), s.v(160, 180), 50, "?", 26, mono=True)
     s.text("note", s.v(320, 180), s.v(254, 246), "No digits yet", s.v(15, 13), anchor="middle", tone="muted")
@@ -113,3 +113,87 @@ def halving_weights(s):
     left = target - tot
     s.step(f"Six weights give {float(tot):g} kg, short by {float(left):g}. The notes 0.{digits} are 0.3 in binary, cut after six places.", *say("pan", f"0.3 is about 0.{digits} in binary"))
     return s.done("Weighing 0.3 kg with halves of halves", (W, 250), (NW, 260), "Six weights: a half, a quarter, an eighth and so on. The green line marks the 0.3 kg to be weighed.")
+
+
+@scene
+def meter_below_zero(s):
+    W, NW = 640, 360
+    s.head("What does a 3-digit meter show below 000?", "What comes before 000?", W, NW)
+    s.icon("m", s.v(70, 180), s.v(120, 80), s.v(38, 30), "gauge", "electricity meter", tone="muted")
+    x0, y0, w = s.v(180, 84), s.v(82, 144), s.v(70, 60)
+    for i in range(3):
+        s.box(f"d{i}", x0 + i * (w + 4), y0, w, s.v(76, 64), "0", 30, mono=True)
+    s.text("eq", s.v(530, 180), s.v(104, 236), "reads 002", s.v(17, 16), anchor="middle", mono=True)
+    s.text("mean", s.v(530, 180), s.v(134, 262), "", s.v(17, 16), anchor="middle", weight="bold")
+    s.text("note", s.v(320, 180), s.v(206, 296), "Three wheels, and no minus sign anywhere", s.v(15, 13), anchor="middle", tone="muted")
+
+    def wheels(v, tone="accent", prev=None):
+        t, p = f"{v % 1000:03d}", None if prev is None else f"{prev % 1000:03d}"
+        out = []
+        for i, c in enumerate(t):
+            hot = p is None or p[i] != c
+            out.append((f"d{i}", {"label": c, "tone": tone if hot else "ink", "fill": tone if hot else "none"}))
+        return out
+
+    s.els = [e if not e["id"].startswith("d") else {**e, "label": "002"[int(e["id"][1])]} for e in s.els]
+    s.step("Turn the meter back one step at a time. From 2 it goes to 1.", *wheels(1, prev=2), *say("eq", "reads 001"), *say("mean", "1"))
+    s.step("One step more and all wheels show 0.", *wheels(0, prev=1), *say("eq", "reads 000"), *say("mean", "0"))
+    s.step("One step below zero, every wheel rolls back to 9. The meter shows 999, so here 999 means −1.", *wheels(-1, prev=0), *say("eq", "reads 999"), *say("mean", "stands for −1", "accent"), *say("note", "One step before 000 is 999"))
+    s.step("Is that only a name? Add 5 to it. 999 + 5 is 1004, but the meter has three wheels and loses the 1.", *wheels(999, "ink"), *say("eq", "999 + 5 = 1004"), *say("mean", "−1 + 5", "ink"), *say("note", "The fourth digit has no wheel, so it is dropped"))
+    s.step("It shows 004, and −1 + 5 is 4. Adding works with no minus sign and no special rule.", *wheels(999 + 5, "success"), *say("eq", "reads 004"), *say("mean", "4, correct", "success"), *say("note", "In binary, one step before 0000 is 1111"))
+    return s.done("A meter turned back past zero", (W, 230), (NW, 316), "An electricity meter with three number wheels, showing 002.")
+
+
+@scene
+def sun_and_hair(s):
+    sun, hair = "149600000000", "00007"
+    W, NW = 640, 360
+    s.head("Two lengths in metres, one display", "Two lengths, one display", W, NW)
+    c = s.v(31, 18.6)
+    x0 = s.v(50, 12)
+    ys = (s.v(98, 92), s.v(172, 158))
+    names = ("To the Sun", "A human hair")
+    rows = (sun + "00000", "0" * 12 + hair)
+    for r in range(2):
+        s.icon(f"i{r}", s.v(66, 30), ys[r] - 24, s.v(17, 15), ("sun", "ruler")[r], bare=True)
+        s.text(f"n{r}", s.v(90, 52), ys[r] - 23, names[r], s.v(15, 14), anchor="start")
+        s.text(f"v{r}", s.v(590, 346), ys[r] - 23, "", s.v(17, 15), anchor="end", mono=True)
+        for k, ch in enumerate(rows[r]):
+            x = x0 + k * c + (s.v(10, 6) if k >= 12 else 0)
+            s.box(f"c{r}-{k}", round(x, 2), ys[r], c - 2, s.v(32, 28), ch, s.v(17, 14), mono=True)
+        s.node(f"dot{r}", round(x0 + 12 * c + s.v(4, 2), 2), ys[r] + s.v(27, 24), s.v(3, 2), fill="ink")
+    s.text("note", s.v(320, 180), s.v(238, 220), "12 places before the point and 5 after it", s.v(15, 13), anchor="middle", tone="muted")
+    useful = [(0, k) for k in range(4)] + [(1, 16)]
+    zeros = [(r, k) for r in range(2) for k in range(17) if (r, k) not in useful]
+    s.step("Written with the point in one place, the two numbers need 17 boxes each: 12 before the point, 5 after.", *say("note", "17 boxes for each number"))
+    s.step(f"Look at what the boxes hold. Of 34 boxes, {len(zeros)} hold a zero that only keeps a place.", *tint("muted", *[f"c{r}-{k}" for r, k in zeros]), *paint("accent", *[f"c{r}-{k}" for r, k in useful]), *say("note", f"{len(useful)} digits matter, {len(zeros)} zeros only fill places"))
+    s.step("Keep the digits that matter, with the point after the first one. For the Sun they are 1.496.", *say("v0", "1.496"), *say("note", "But where was the point? The size is lost"))
+    s.step("Say how far the point moved: 11 places to the left. 1.496 and 11 are the whole number again.", *say("v0", "1.496 × 10¹¹"), *say("note", "Digits and an exponent"))
+    s.step("The hair is 7, with the point moved 5 places to the right, so its exponent is −5.", *say("v1", "7 × 10⁻⁵"), *say("note", "A few digits and an exponent, for any size"))
+    return s.done("Very far and very thin on one display", (W, 262), (NW, 242), "The distance to the Sun and the width of a hair, in metres, each written in a row of 17 boxes.")
+
+
+@scene
+def same_word_two_machines(s):
+    word = 0x41C80000
+    ieee = (1 + (word & 0x7FFFFF) / 2 ** 23) * 2 ** ((word >> 23 & 0xFF) - 127)
+    ibm = (word & 0xFFFFFF) / 2 ** 24 * 16 ** ((word >> 24 & 0x7F) - 64)
+    assert (ieee, ibm) == (25.0, 12.5)
+    W, NW = 640, 360
+    s.head("One file, opened on two computers", "One file, two computers", W, NW)
+    s.icon("a", s.v(80, 180), s.v(110, 78), s.v(32, 26), "server", "sender")
+    s.icon("b", s.v(560, 82), s.v(80, 224), s.v(28, 26), "desktop", "machine B")
+    s.icon("c", s.v(560, 278), s.v(200, 224), s.v(28, 26), "server", "machine C")
+    s.box("w", s.v(190, 40), s.v(96, 134), s.v(260, 280), 32, "41C80000", 17, mono=True)
+    s.add(id="ar", type="arrow", **{"from": "w"}, to="b", tone="muted")
+    s.add(id="as", type="arrow", **{"from": "w"}, to="c", tone="muted")
+    s.text("ra", s.v(80, 262), s.v(174, 72), "25.0 °C", s.v(16, 15), anchor="middle", weight="bold")
+    s.text("rb", s.v(560, 82), s.v(144, 288), "?", s.v(16, 15), anchor="middle", weight="bold")
+    s.text("rc", s.v(560, 278), s.v(264, 288), "?", s.v(16, 15), anchor="middle", weight="bold")
+    s.text("note", s.v(320, 180), s.v(296, 322), "32 bits, written as 8 hex digits", s.v(15, 13), anchor="middle", tone="muted")
+    s.step("A weather station stores 25.0 °C as 32 bits and sends the file to two computers.", *paint("accent", "a"))
+    s.step(f"Machine B cuts the bits as 1 + 8 + 23, with powers of 2. It reads {ieee}, as it was sent.", *paint("ink", "a", fill=False), *paint("success", "b"), *say("rb", f"{ieee}", "success"), *say("note", "sign 1 · exponent 8 · fraction 23, powers of 2"))
+    s.step(f"Machine C is an old IBM mainframe: it cuts 1 + 7 + 24, with powers of 16. The same bits read {ibm}.", *paint("danger", "c"), *say("rc", f"{ibm}", "danger"), *say("note", "sign 1 · exponent 7 · fraction 24, powers of 16"))
+    s.step("No bit was damaged, and no error appeared. The two machines only disagreed on where the fields are.", *say("note", "25.0 on one machine, 12.5 on the other"))
+    s.step("The cure is one layout that every maker follows. That agreement is IEEE-754, from 1985.", *paint("success", "c"), *say("rc", f"{ieee}", "success"), *say("note", "One standard: the same bits mean the same number"))
+    return s.done("The same 32 bits on two machines", (W, 316), (NW, 340), "A weather station's computer, a file of 32 bits, and two computers that will read it.")
