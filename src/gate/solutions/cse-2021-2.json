@@ -1066,7 +1066,8 @@
           "reason": "ACK number must be $X+1$, since the SYN consumes one sequence number."
         }
       ],
-      "verification": "Third segment from P would then be SEQ = $X+1$, ACK = $Y+1$, consistent with the standard handshake."
+      "verification": "Third segment from P would then be SEQ = $X+1$, ACK = $Y+1$, consistent with the standard handshake.",
+      "shortcut": "Q must say two things: my number is Y, and I want X + 1 next. Look for Y as SEQ and X + 1 as ACK. Only one option has both.\n\n- **Works when:** the question asks for the second segment.\n- **Fails when:** it asks for the third: then SEQ is X + 1, ACK is Y + 1 and SYN is 0."
     },
     "cse-2021-2-cs-8": {
       "approach": "Each call does a constant number of arithmetic operations (computing mid, adjusting bounds) and halves the range, so the work is $T(n) = T(n/2) + c$.",
@@ -2986,7 +2987,7 @@
           "reason": "111 is not the remainder."
         }
       ],
-      "shortcut": "Polynomial: $X^3 \\equiv X+1$, so $X^6 \\equiv X^2+1$, $X^7 \\equiv X^3+X \\equiv 1$; $X^7+X^6 \\equiv X^2$ → `100`.",
+      "shortcut": "With three zeros the two 1s are $x^7$ and $x^6$. For `1011` they leave `001` and `101`. XOR: `100`.\n\n- **Works when:** the message has few 1s. Each needs one ready-made remainder.\n- **Fails when:** you add them as numbers: $1 + 5 = 6$ would be `110`, option B. The remainders are joined by XOR.",
       "verification": "`11000100` ÷ `1011` leaves remainder 0 (both methods agree)."
     },
     "cse-2021-2-cs-35": {
@@ -4769,6 +4770,7 @@
       }
     },
     "cse-2021-2-cs-54": {
+      "shortcut": "A frame lasts 1 ms, and 1000 starts a second make $G = 1$. Each start survives with $e^{-2}$. So $1000 \\cdot 0.1353 = 135$.\n\n- **Works when:** the given rate counts all transmissions, as it does here.\n- **Fails when:** the channel is slotted. Then a start survives with $e^{-G}$, and 368 frames arrive.",
       "approach": "Compute the offered load G in frames per frame-time and use the pure ALOHA throughput $S = G e^{-2G}$ (success needs no other transmission in a 2-frame-time vulnerable window).",
       "concepts": [
         "Pure ALOHA",

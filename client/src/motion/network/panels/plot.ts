@@ -99,7 +99,17 @@ export const layout: Layout<PlotPanel> = (steps, width) => {
         out.push({ k: 'point', id: p.id, x, y, tone: p.tone, drag: p.drag ? { key: p.drag, x0: left, x1: left + w, min: s.x.min, max: s.x.max, value: p.x, label: s0.x.label } : undefined })
         if (p.label) {
           const half = small(p.label) / 2 + 2
-          out.push({ k: 'text', id: `${p.id}.t`, cls: 'nt-point-t', tone: p.tone, x: Math.max(left + half, Math.min(width - half, x)), y: y - 15 < top - 4 ? y + 17 : y - 15, t: p.label, anchor: 'middle' })
+          // Over the point, or where no name stands already.
+          const spots: Pt[] = [[x, y - 15], [x, y + 17], [x + half + 9, y], [x - half - 9, y], [x + half + 6, y - 15], [x - half - 6, y - 15]]
+          const free = spots.map(([a, b]): Pt => [Math.max(left + half, Math.min(width - half, a)), b]).filter(([, b]) => b >= top - 4 && b <= top + h - 6)
+          const clear = free.find(([a, b]) => !out.some((o) => {
+            if (o.k !== 'text' || !/curve-t|mark-t|point-t/.test(o.cls)) return false
+            const w = small(o.t)
+            const mid = o.anchor === 'end' ? o.x - w / 2 : o.anchor === 'middle' ? o.x : o.x + w / 2
+            return Math.abs(mid - a) < w / 2 + half + 2 && Math.abs(o.y - b) < 14
+          }))
+          const [a, b] = clear ?? free[0] ?? spots[0]
+          out.push({ k: 'text', id: `${p.id}.t`, cls: 'nt-point-t', tone: p.tone, x: a, y: b, t: p.label, anchor: 'middle' })
         }
       }
       return out

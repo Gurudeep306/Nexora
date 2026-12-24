@@ -649,7 +649,8 @@
       "pitfalls": [
         "Assuming the source port identifies a user — ephemeral ports are assigned per connection, not per user."
       ],
-      "verification": "Options A–C each map to a header field (port, protocol number, IP address); D maps to none."
+      "verification": "Options A–C each map to a header field (port, protocol number, IP address); D maps to none.",
+      "shortcut": "Name the header field for each wish. A: port 80. B: protocol number 1. C: source address. D: a user name, and no header up to TCP has one. D.\n\n- **Works when:** the device sees only headers up to layer 4.\n- **Fails when:** every user has an address of their own. Then the address stands for the user."
     },
     "cse-2011-cs-3": {
       "approach": "Use conditional probability on the reduced sample space: conditioning on \"at least one head\" removes TT and leaves three equally likely outcomes.",

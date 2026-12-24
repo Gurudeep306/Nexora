@@ -1,0 +1,14 @@
+{
+ "kind": "network",
+ "view": "apps/time",
+ "title": "Name, page, objects",
+ "hint": "Change the way HTTP is used.",
+ "data": {
+  "objects": 4,
+  "connections": 2,
+  "dns": 2,
+  "fixed": [
+   "dns"
+  ]
+ }
+}

@@ -1345,6 +1345,7 @@
       "verification": "This is the standard textbook statement (Silberschatz): the minimum number of frames is defined by the computer architecture."
     },
     "cse-2004-cs-22": {
+      "shortcut": "Count everything between two start bits: $1 + 8 + 1 + 2 = 12$. Then $9600/12 = 800$.\n\n- **Works when:** one signal carries one bit, as on this line.\n- **Fails when:** a signal carries more than one bit. With 4 levels, 9600 baud are 19200 bits per second, and the answer doubles.",
       "approach": "In asynchronous mode each character is framed with its own start, parity and stop bits; divide the bit rate by the bits per frame.",
       "concepts": [
         "Asynchronous transmission",
@@ -3820,6 +3821,7 @@
           "reason": "3 fragments × 20-byte headers + 200 bytes = 260."
         }
       ],
+      "shortcut": "Room 80. $180 + 20 = 200 = 80 + 80 + 40$: 3 pieces. Bytes at the target: $200 + 3 \\times 20 = 260$, option (D).\n\n- **Works when:** no router joins the pieces, though network C could carry the whole.\n- **Fails when:** the question asks for the bytes given to **TCP**. The IP headers are taken off then: 200.",
       "pitfalls": [
         "Assuming the router into C reassembles the fragments.",
         "Using 100 bytes of payload per fragment (forgetting the IP header)."
@@ -3876,6 +3878,7 @@
           "reason": "Ignores all header overhead."
         }
       ],
+      "shortcut": "180 of 260 bytes are wanted, and the slowest link has 512 Kbps. $512 \\times 180/260 = 354.5$: option (B).\n\n- **Works when:** the pieces cross the slowest link.\n- **Fails when:** the slow link lies **before** the cut. There the message has only 220 bytes, and it would be $512 \\times 180/220 = 418.9$ Kbps.",
       "pitfalls": [
         "Using the unfragmented 220-byte datagram for the B–C link.",
         "Taking the 1 Mbps link as the bottleneck."

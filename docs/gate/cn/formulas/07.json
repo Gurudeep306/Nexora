@@ -1,0 +1,102 @@
+[
+  {
+    "id": "header-length",
+    "name": "Header and data of an IPv4 packet",
+    "tex": "H = 4 \\times \\text{HLEN}, \\quad D = \\text{total length} - H",
+    "when": "every IPv4 packet; H is 20 to 60 bytes",
+    "wrong": "D = total length − HLEN: HLEN counts words of 4 bytes",
+    "lesson": "ip-header",
+    "derive": "fig-fields",
+    "example": "ex-fields"
+  },
+  {
+    "id": "record-route",
+    "name": "Addresses in Record Route",
+    "tex": "\\left\\lfloor \\frac{60 - 20 - 3}{4} \\right\\rfloor = 9",
+    "when": "no other option is in the header",
+    "wrong": "40 / 4 = 10: forgets the 3 bytes of the option itself",
+    "lesson": "ip-header",
+    "derive": "fig-options",
+    "example": "ex-options-full"
+  },
+  {
+    "id": "ttl-at-target",
+    "name": "TTL at the target",
+    "tex": "\\text{TTL} = \\text{TTL}_0 - r",
+    "when": "r routers are on the way; the target does not lower it",
+    "wrong": "counting switches as well",
+    "lesson": "ip-header",
+    "derive": "fig-loop",
+    "example": "ex-ttl"
+  },
+  {
+    "id": "header-checksum",
+    "name": "Header checksum",
+    "tex": "C = \\mathtt{ffff} - \\textstyle\\sum \\text{(16-bit words, carries added at the end)}",
+    "when": "the place of the checksum counts as 0; header only",
+    "wrong": "dropping the carry",
+    "lesson": "ip-header",
+    "derive": "fig-checksum",
+    "example": "ex-checksum"
+  },
+  {
+    "id": "fragment-count",
+    "name": "Number of fragments",
+    "tex": "n = 1 + \\left\\lceil \\frac{D - (M - H)}{s} \\right\\rceil, \\quad s = 8 \\left\\lfloor \\frac{M - H}{8} \\right\\rfloor",
+    "when": "D > M − H, one link; for several links count each piece again",
+    "wrong": "⌈D / s⌉: one too many when the last piece can hold the rest",
+    "lesson": "fragmentation",
+    "derive": "fig-count",
+    "example": "ex-count"
+  },
+  {
+    "id": "fragment-offset",
+    "name": "Fragment offset",
+    "tex": "\\text{offset} = \\frac{\\text{data bytes before the piece}}{8}",
+    "when": "counted from the start of the original data, also after a second cut",
+    "wrong": "the byte position itself",
+    "lesson": "fragmentation",
+    "derive": "fig-cut",
+    "example": "ex-cut"
+  },
+  {
+    "id": "fragment-bytes",
+    "name": "First and last byte of a fragment",
+    "tex": "\\text{first} = 8 \\times \\text{offset}, \\quad \\text{last} = \\text{first} + \\text{total length} - 4\\,\\text{HLEN} - 1",
+    "when": "bytes are numbered from 0",
+    "wrong": "leaving out the − 1, or taking 20 for a longer header",
+    "lesson": "fragmentation",
+    "derive": "fig-read",
+    "example": "ex-read-hlen"
+  },
+  {
+    "id": "useful-rate",
+    "name": "Useful rate behind fragmentation",
+    "tex": "\\frac{\\text{application data}}{S + nH} \\times R",
+    "when": "S is the segment with its TCP header; the pieces cross the slowest link, of rate R",
+    "wrong": "counting one IP header in place of n",
+    "lesson": "fragmentation",
+    "derive": "fig-cost",
+    "example": "ex-cost"
+  },
+  {
+    "id": "lease-timers",
+    "name": "DHCP timers",
+    "tex": "T_1 = \\frac{1}{2} L, \\quad T_2 = \\frac{7}{8} L",
+    "when": "the server sends no other values",
+    "wrong": "waiting for the end of the lease",
+    "lesson": "dhcp",
+    "derive": "fig-lease",
+    "example": "ex-lease"
+  },
+  {
+    "id": "tunnel-mtu",
+    "name": "Room in an IPv6 tunnel",
+    "tex": "\\text{IPv6 packet} \\le M_{\\text{IPv4}} - 20",
+    "when": "the outer IPv4 header has no options",
+    "wrong": "subtracting only the IPv6 header",
+    "lesson": "ipv6",
+    "derive": "fig-tunnel",
+    "example": "ex-tunnel"
+  }
+]

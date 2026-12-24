@@ -1009,6 +1009,7 @@
           "reason": "The request is broadcast, so $S_2$ is true."
         }
       ],
+      "shortcut": "Who knows whom? The asker knows nobody: broadcast, so $S_2$ is true. The answerer read the asker’s MAC address in the request: no broadcast, so $S_1$ is false. Option (C).\n\n- **Works when:** you ask who knows whose MAC address.\n- **Fails when:** a host announces its own address without being asked (gratuitous ARP). That is a broadcast although nobody asked.",
       "pitfalls": [
         "Confusing with gratuitous ARP, which is a special (broadcast) announcement, not a reply to a request."
       ],
@@ -2209,6 +2210,7 @@
       }
     },
     "cse-2021-1-cs-29": {
+      "shortcut": "Take a check in which only $x$ is unknown. Check 1 holds $0, 1, 0, 0, x, 1$, so $x = 0$. Then check 8 holds $y, x, 0, 1, 1$, so $y = 0$.\n\n- **Works when:** one check has a single unknown. $c_8$ is not in check 1.\n- **Fails when:** you begin with check 8. It holds both unknowns and only says $x = y$.",
       "approach": "Number the codeword positions 12…1 from left to right as written; each check bit c_k sits at position k and gives even parity over the positions whose binary index contains k.",
       "concepts": [
         "Hamming code",
@@ -3454,7 +3456,8 @@
       "pitfalls": [
         "Assuming the server \"closes\" the old connection with FIN after reboot."
       ],
-      "verification": "Matches RFC 793 behaviour for half-open connections."
+      "verification": "Matches RFC 793 behaviour for half-open connections.",
+      "shortcut": "The new server has no memory of the connection. Ask only who sends: a client that sends gets RST, a client that waits hears nothing. FIN needs a connection, so it is out.\n\n- **Works when:** the machine is running again and there is no keepalive.\n- **Fails when:** the machine is still off: then no RST can come."
     },
     "cse-2021-1-cs-45": {
       "approach": "Fragment payloads must be multiples of 8 bytes and fit MTU − 20; only the first fragment carries the TCP header, and fragments are never retransmitted by routers.",
@@ -3508,6 +3511,7 @@
           "reason": "The TCP header is in the first fragment (offset 0)."
         }
       ],
+      "shortcut": "$1400 = 800 + 600$, so the second datagram has 620 bytes: (A) holds. A router keeps nothing, so (B) falls and the sender must repeat: (C) holds. Ports are in the first piece, so (D) falls.\n\n- **Works when:** the ports are asked for a piece with an offset above 0.\n- **Fails when:** the segment travels by **UDP**. Then nobody sends it again, and (C) falls too.",
       "pitfalls": [
         "Forgetting the 20-byte IP header when computing the 1420-byte datagram and its 800-byte split."
       ],
