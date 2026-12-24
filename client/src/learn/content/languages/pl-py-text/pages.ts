@@ -179,7 +179,7 @@ const search: Page = {
       t: 'use',
       good: [
         ['Reading log files', 'Pick the times or the numbers out of thousands of lines.'],
-        ['Inside Python itself', 'Before Python reads your program, it looks for a line that names the encoding, with a regex.'],
+        ['Inside Python itself', 'The `tokenize` module finds the line that names a file’s encoding with a regex.'],
         ['Searching in an editor', 'Many editors have a regex switch in their search box.'],
       ],
       avoid: [
