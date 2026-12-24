@@ -474,8 +474,10 @@ You **5 Mbps**, the neighbour **45 Mbps**. This is why some download programs op
 
 ## One download from the first segment to the last
 
-You have now met every part of TCP. Here they work together in a single download: the port, the handshake, slow start, a hole and its repair, the halving, a full receiver, the timer, and the
-goodbye. Play it once without stopping. Then stop at each act and say what comes next.
+You have now met every part of TCP. Here they work together in a single download: the handshake, slow start, a hole and its repair, the halving, a full receiver, the timer, the
+goodbye.
+
+Play it once without stopping. Then stop at each act and say what comes next.
 
 :::machine{#fig-download spec="cn-10-download" depth="quick"}
 :::

@@ -232,7 +232,7 @@ export const two: View = view<{ n?: number; threshold?: number; loss?: Loss; at?
       lines: k <= at ? [{ id: 'reno', name: 'both', points: pts(reno, k) }] : same ? [{ id: 'reno', name: 'both', points: pts(reno, k) }] : [{ id: 'reno', name: 'Reno', points: pts(reno, k) }, { id: 'tahoe', name: 'Tahoe', points: pts(tahoe, k).slice(at - 1), dash: true, tone: 'now' }],
       points: k >= at ? [{ id: 'loss', x: at, y: reno[at - 1].window, tone: 'bad' }] : [],
     })
-    const table = (k: number): Panel => ({ kind: 'table', id: 't', beside: true, cols: ['Round', 'Tahoe', 'Reno'], rows: tahoe.slice(Math.max(0, Math.min(at - 1, k - 5)), k).slice(0, 7).map((r) => ({ id: `r${r.round}`, cells: [String(r.round), String(r.window), String(reno[r.round - 1].window)], tones: [undefined, ...(r.window !== reno[r.round - 1].window ? (['now', 'now'] as const) : [])] })) })
+    const table = (k: number): Panel => ({ kind: 'table', id: 't', beside: true, cols: ['Round', 'Tahoe', 'Reno'], rows: tahoe.slice(Math.max(0, Math.min(at - 1, k - 5)), k).slice(0, 9).map((r) => ({ id: `r${r.round}`, cells: [String(r.round), String(r.window), String(reno[r.round - 1].window)], tones: [undefined, ...(r.window !== reno[r.round - 1].window ? (['now', 'now'] as const) : [])] })) })
     const n = net('Tahoe and Reno')
     const w = reno[at - 1].window
     const half = reno[at].threshold
@@ -318,7 +318,7 @@ export const burst: View = view<Bucket>({
     const M = d.peak
     const u = d.unit ?? 'Mbit'
     const S = C / (M - p)
-    const line = (t: number, on = true): LinePanel => ({ kind: 'line', id: 'l', max: M * S * 1.02, ticks: [{ at: 0, label: '0' }, ...(t ? [{ at: M * t, label: `${r2(M * t)} ${u}` }] : [])], rows: [
+    const line = (t: number, on = true): LinePanel => ({ kind: 'line', id: 'l', max: M * S * 1.08, ticks: [{ at: 0, label: '0' }, ...(t ? [{ at: M * t, label: `${r2(M * t)} ${u}` }] : [])], rows: [
       { id: 'in', name: 'Tokens', bars: [{ id: 'c', from: 0, to: C, label: `bucket ${r2(C)}`, tag: 'C', tone: 'done' }, ...(t && p ? [{ id: 'r', from: C, to: C + p * t, label: `dripped in ${r2(p * t)}`, tag: '', tone: 'seen' as const }] : [])] },
       { id: 'out', name: 'Sent', bars: t && on ? [{ id: 'm', from: 0, to: M * t, label: `${r2(M * t)}`, tag: '', tone: 'now' }] : [] },
     ] })

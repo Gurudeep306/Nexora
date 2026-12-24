@@ -5,7 +5,7 @@
   "hint": "What does the tank save, and when is it of no more use?",
   "data": {
     "nodes": [
-      { "id": "works", "part": "tower", "name": "Water works", "at": [0, 0] },
+      { "id": "works", "part": "shop", "name": "Water works", "at": [0, 0] },
       { "id": "tank", "part": "house", "name": "Your roof", "at": [1, 0] },
       { "id": "you", "part": "person", "name": "Shower", "at": [2, 0] }
     ],
