@@ -1,0 +1,420 @@
+{
+ "version": 1,
+ "title": "You press Run",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "You wrote one line of code. On the other side waits a processor, and it understands only numbered orders.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "You",
+   "cx": 80,
+   "cy": 80,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 60
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cpu",
+   "icon": "cpu",
+   "label": "Processor",
+   "cx": 560,
+   "cy": 80,
+   "r": 26,
+   "narrow": {
+    "cx": 290,
+    "cy": 60
+   }
+  },
+  {
+   "type": "icon",
+   "id": "mid",
+   "icon": "gear",
+   "label": "Compiler",
+   "hidden": true,
+   "cx": 320,
+   "cy": 80,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 60
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a",
+   "hidden": true,
+   "tone": "danger",
+   "from": "me",
+   "to": "cpu"
+  },
+  {
+   "type": "arrow",
+   "id": "b",
+   "hidden": true,
+   "from": "me",
+   "to": "mid"
+  },
+  {
+   "type": "arrow",
+   "id": "c",
+   "hidden": true,
+   "from": "mid",
+   "to": "cpu"
+  },
+  {
+   "type": "box",
+   "id": "src",
+   "label": "position = initial + rate * 60",
+   "size": 15,
+   "mono": true,
+   "x": 60,
+   "y": 170,
+   "w": 520,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 150,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "o1",
+   "label": "load",
+   "size": 14,
+   "hidden": true,
+   "x": 27,
+   "y": 234,
+   "w": 136,
+   "h": 42,
+   "narrow": {
+    "x": 12,
+    "y": 219,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "o2",
+   "label": "multiply",
+   "size": 14,
+   "hidden": true,
+   "x": 177,
+   "y": 234,
+   "w": 136,
+   "h": 42,
+   "narrow": {
+    "x": 94,
+    "y": 219,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "o3",
+   "label": "add",
+   "size": 14,
+   "hidden": true,
+   "x": 327,
+   "y": 234,
+   "w": 136,
+   "h": 42,
+   "narrow": {
+    "x": 174,
+    "y": 219,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "o4",
+   "label": "store",
+   "size": 14,
+   "hidden": true,
+   "x": 477,
+   "y": 234,
+   "w": 136,
+   "h": 42,
+   "narrow": {
+    "x": 256,
+    "y": 219,
+    "w": 73
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 330
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Hand the line straight to the processor. It cannot do anything with it: these are letters, and it only follows orders in numbers.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "src",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The processor cannot read it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The first programmers wrote the orders themselves. Even this one line needs several, each with the right register and address.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "src",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "o1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "By hand: slow, easy to get wrong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a program stands in between. It reads your line and writes the orders for you.",
+   "patches": [
+    {
+     "id": "mid",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "o1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o4",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "src",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Let a program translate"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The multiplication comes first, although it stands last in your line. So the compiler has to understand the line, not only copy it word by word.",
+   "patches": [
+    {
+     "id": "o1",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Understand first, then translate"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The processor follows the four orders one after the other, and the result lands in position. You never saw them.",
+   "patches": [
+    {
+     "id": "o1",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o2",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o3",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o4",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "src",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "You wrote one line"
+     }
+    }
+   ]
+  }
+ ]
+}
