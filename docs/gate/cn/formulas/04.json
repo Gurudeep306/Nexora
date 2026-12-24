@@ -78,5 +78,25 @@
     "lesson": "aloha",
     "derive": "fig-tries",
     "example": "ex-tries"
+  },
+  {
+    "id": "csma-vulnerable",
+    "name": "Vulnerable time of CSMA",
+    "tex": "T_p = \\frac{d}{v}",
+    "when": "every host listens before it sends; d is the distance to the farthest host",
+    "wrong": "2 T_p: that is how long the sender itself may stay without news, which matters for collision detection",
+    "lesson": "csma",
+    "derive": "fig-front",
+    "example": "ex-front"
+  },
+  {
+    "id": "sense-in-time",
+    "name": "Is the other start heard in time?",
+    "tex": "\\frac{d}{v} \\le s + w",
+    "when": "Q begins to listen s after the other start, listens for w, and the first frame is still passing",
+    "wrong": "comparing with the frame length: it plays no part",
+    "lesson": "csma",
+    "derive": "fig-sense",
+    "example": "ex-sense"
   }
 ]

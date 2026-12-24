@@ -390,5 +390,183 @@
    "trick-ratio"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Hosts on a 1.8 km cable use CSMA without collision detection. Signals travel at $2 \\times 10^8$ m/s, the rate is 100 Mbps and frames have 5000 bits. For how many microseconds after a host has started can another host still start and cause a collision?",
+  "answer": 9,
+  "solution": [
+   "The danger lasts until the first bit has reached the farthest host.",
+   "$1800 / 200 = 9$ µs. The rate and the frame size are not needed."
+  ],
+  "concept": "The vulnerable time of CSMA is one propagation delay.",
+  "common_wrong": [
+   {
+    "answer": 18,
+    "why": "This is the round trip. The other host does not have to be told back that it was heard."
+   },
+   {
+    "answer": 50,
+    "why": "This is the time to send one frame, the danger zone of slotted ALOHA."
+   }
+  ],
+  "blocks": [
+   "fig-front",
+   "ex-front"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A network uses CSMA. Which changes, each made alone, make the vulnerable time a larger part of the frame time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A longer cable"
+   },
+   {
+    "l": "B",
+    "t": "A higher transmission rate"
+   },
+   {
+    "l": "C",
+    "t": "More hosts on the same cable"
+   },
+   {
+    "l": "D",
+    "t": "Shorter frames"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The part is $a = T_p / T_t = (d / v) \\cdot (R / L)$.",
+   "A: a longer cable raises $T_p$. B: a higher rate lowers $T_t$. D: shorter frames lower $T_t$.",
+   "C: more hosts bring more traffic, but the vulnerable time stays the same."
+  ],
+  "concept": "Everything is in $a$: distance and rate raise it, frame size lowers it.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "More hosts cause more collisions, but each start is unknown for as long as before."
+   }
+  ],
+  "blocks": [
+   "trick-look-at-a",
+   "ex-front-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four hosts wait behind the same frame on a channel with p-persistent CSMA and p = 0.2. What is the probability that the first slot after the frame holds a collision? (Answer to three decimals.)",
+  "answer": [
+   0.18,
+   0.182
+  ],
+  "solution": [
+   "Nobody sends: $0.8^4 = 0.4096$.",
+   "Exactly one sends: $4 \\cdot 0.2 \\cdot 0.8^3 = 0.4096$.",
+   "All the rest are collisions: $1 - 0.4096 - 0.4096 = 0.1808$."
+  ],
+  "concept": "A slot is empty, good or a collision. Two of them are easy to compute.",
+  "common_wrong": [
+   {
+    "answer": 0.59,
+    "why": "This is $1 - 0.8^4$: at least one host sends. That includes the good case."
+   },
+   {
+    "answer": 0.41,
+    "why": "This is the chance of a good slot."
+   }
+  ],
+  "blocks": [
+   "ex-persist",
+   "trick-waiting"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a radio network a node listens for 8 units of time. If it has heard nothing, it starts to transmit at once. All transmissions last 50 units, and signals travel 15 m in each unit. Node P starts to transmit at time 0. Node Q begins to listen at time 4. What is the largest distance in metres between P and Q for which there is no collision?",
+  "answer": 180,
+  "solution": [
+   "Q would start at $4 + 8 = 12$.",
+   "P's first bit reaches Q at $d / 15$, and must be there by 12.",
+   "$d \\le 15 \\cdot 12 = 180$ m."
+  ],
+  "concept": "Compare the arrival of the first bit with the moment of the other start.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "This forgets that Q begins to listen only at time 4: $15 \\cdot 8$."
+   },
+   {
+    "answer": 750,
+    "why": "This is how far a signal travels during one transmission. The frame length plays no part."
+   }
+  ],
+  "blocks": [
+   "fig-sense",
+   "ex-sense"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "P and Q are 90 m apart, and signals travel 10 m in each unit of time. A node listens for 5 units and then transmits for 20 units, unless it has heard something. P starts to transmit at time 0, and Q begins to listen at time 0. They collide. Which single change would prevent this collision?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Transmissions last 10 units, not 20"
+   },
+   {
+    "l": "B",
+    "t": "A node listens for 10 units, not 5"
+   },
+   {
+    "l": "C",
+    "t": "P transmits for 40 units"
+   },
+   {
+    "l": "D",
+    "t": "Q begins to listen at time 3"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "P's first bit reaches Q at 9, and Q starts at 5.",
+   "B: with 10 units of listening Q starts at 10, after the bit has arrived.",
+   "A: the frame length changes neither moment. C: Q still starts at 5. D: Q starts at $3 + 5 = 8$, still before 9."
+  ],
+  "concept": "Only the arrival at Q and the start of Q matter: 9 against 5.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Three units later is not enough: Q would start at 8, and the bit arrives at 9."
+   },
+   {
+    "answer": "A",
+    "why": "Shorter frames end sooner, but the two starts stay the same."
+   }
+  ],
+  "blocks": [
+   "trick-last-moment",
+   "ex-sense-late"
+  ],
+  "source": "nexora"
  }
 ]
