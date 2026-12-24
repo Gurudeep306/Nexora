@@ -288,6 +288,11 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       return <CompareTable title={b.title} rows={b.rows} />
     case 'only':
       return <OnlyFor langs={b.langs} blocks={b.blocks} bank={bank} />
+    case 'start':
+    case 'recipe':
+    case 'worked':
+    case 'use':
+    case 'recap':
     case 'syntax':
     case 'bridge':
     case 'breakit':

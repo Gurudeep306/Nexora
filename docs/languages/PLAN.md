@@ -128,6 +128,22 @@ Each chapter is a lesson in the same format, in one language. `pl-pointers` and
 A stop has 3 to 6 pages. **One page teaches one idea** in seven beats, in this order. A page may leave
 out a beat it has no use for, never Watch, Syntax or Predict.
 
+**The ten steps (owner, 2026-12-24).** A first-time reader must know why an idea exists before meeting its syntax, so five
+blocks now stand around the beats. The order of a page:
+
+| Step the owner asked for | Block |
+|---|---|
+| 1 real problem, 2 what people did before and what went wrong, 3 intuition, 4 every term | `start`: the opening picture sets each everyday thing beside its place in the program |
+| 5 build it up, from the simplest case | `viz`, then `syntax` |
+| 6 the rule, and why each step is there | `recipe` |
+| 7 a worked example | `lab` (predict and run), then `worked`: that run, or the animation's with another input, step by step |
+| 8 where it is used, and when not | `use` |
+| 9 common mistakes and a recap | `breakit`, then `recap` |
+| 10 the questions | `arrange`, `make`, `bridge`, `check` |
+
+What people did *before* is owed on a stop's first page; later pages of the stop open with their own problem.
+Every use and every bit of history has a source in the part's status file; what has none is left out. The beats:
+
 | Beat | What the student sees | Block |
 |---|---|---|
 | **Watch** | the animation, on the first screen, with one sentence. Its code pane is in the student's language, the running line lit. It **stops once and asks** what happens next, then shows it | `viz` with `asks` |
@@ -157,9 +173,11 @@ Every difference carries one of five labels, in words and with an icon, never co
 ### Limits the checker enforces
 
 - Minutes are worked out from the blocks, never typed by hand.
-- At most **150 words** of always-visible prose per page and **45 words** between two things to look at
+- The ten steps: 80 to 380 words a page (120 at least on a stop's first page), at most 24 words a point and 30 for the opening
+  scene. The steps of a worked example don't count towards the total, and what they print is compared with the real run.
+- Outside them, at most **150 words** of always-visible prose per page and **45 words** between two things to look at
   or do. Captions, notes and callouts count; code and folds don't.
-- The first block is a `viz` with an `ask`. Each page has a `lab` and a `make`; each stop has at least two `arrange`.
+- The first block after `start` is a `viz` with an `ask`. Each page has a `lab` and a `make`; each stop has at least two `arrange`.
 - Each `make` has at least two `slips`: a wrong program kept for the checker, the outputs it gives, and the reply. The
   checker runs it and fails if a slip passes the tests or prints something else.
 - Each mistake to find names its wrong line in every language.
@@ -209,7 +227,7 @@ Every difference carries one of five labels, in words and with an icon, never co
   frame, a reference the same arrow. A student at stop 21 recognises everything from stop 2.
 - Where languages behave differently, the *animation* differs, not only its code: `b = a` for a list
   shows a copy in C++, a second arrow in Python, a move in Rust.
-- On arrival, the picture, the sentence of the current step and the play and step buttons are all on screen, at
+- On arrival, the opening picture is on screen. Scrolled to, the animation's picture, the sentence of the current step and the play and step buttons share one screen, at
   1280 × 800 and at 390 × 844. No empty band between them, no code cut off at the side.
 - Readable at 360 px, in light and dark, and still under reduced motion (steps, no movement).
 - Added to the motion tests: geometry, mid-frames, stability, labels.
@@ -275,13 +293,16 @@ enforced by the checker.
 **It is a pleasure to use**
 
 9. The limits of §5 ⚙. Each sentence that the picture already says is gone.
-10. The first screen shows picture, sentence and buttons (§6), in dark, light and at 390 px.
+10. The first screen shows the opening picture, and the animation fits one screen (§6), in dark, light and at 390 px.
 11. No accessibility violations; everything works with the keyboard alone and under reduced motion.
 12. Looked at in two languages, one of them C, Go or Rust; every animation watched to the end with its default
     input and one odd input (empty, one, limit). Pictures in the pull request.
 
 **And the machine agrees**: `node scripts/languages/verify.mjs <topics>`, `npm test`, the typecheck, lint, the build
 and `npm run ink:budget` pass.
+
+And the owner's closing question: **from the page alone, would a first-time reader know what this is, why it exists, how
+it works and when to use it?** One missing means no.
 
 "The best course in the world" can't be proved by us. Real students decide it. No student has used these
 lessons yet, so §10 also builds the way to see where they get stuck, and fixes follow from that.

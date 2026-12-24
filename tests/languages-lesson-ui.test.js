@@ -100,3 +100,31 @@ test('a known mistake is told from what the program did: printed, never ended, o
   assert.equal(told('python', wa('1'), re('ZeroDivisionError')), undefined, 'another error is not this mistake')
   assert.equal(told('go', wa('1'), re('stack overflow')), undefined, 'no word for this language, so nothing is said')
 })
+
+test('the ten steps: a sentence for its language, and a worked example whose rows are the run itself', async () => {
+  const { rowsOfRun, rowsWritten, saidIn, sentencesOf } = await import('../client/src/learn/ten.ts')
+  const say = { any: 'the loop fetches', c: 'count the positions' }
+  assert.equal(saidIn(say, 'c'), 'count the positions')
+  assert.equal(saidIn(say, 'go'), 'the loop fetches')
+  assert.equal(saidIn({ c: 'only C' }, 'go'), '', 'a language nobody wrote for has nothing, so the checker can say so')
+
+  const algo = {
+    inputs: [{ name: 'n', label: 'n', type: 'number', default: '3', min: 0, max: 5 }],
+    run: ({ n }, _lang, words) => [
+      { step: 'a', note: `n is ${n}`, structures: [{ kind: 'vars', id: 'v', vars: { n }, changed: ['n'] }] },
+      { step: 'b', note: words.end, structures: [{ kind: 'vars', id: 'v', vars: { n }, changed: [] }, { kind: 'output', id: 'o', lines: ['x', 'y'] }] },
+      { step: 'c', note: 'done', structures: [{ kind: 'output', id: 'o', lines: ['x', 'y'] }] },
+    ],
+  }
+  const rows = rowsOfRun(algo, { words: { end: 'up to {=n}' } }, 'go', { n: '2' }, (s, v) => s.replace('{=n}', v.n))
+  assert.deepEqual(rows, [
+    { text: 'n is 2', now: [{ name: 'n', value: '2', fresh: true }] },
+    { text: 'up to 2', now: [{ name: 'n', value: '2', fresh: false }], out: 'x\ny' },
+    { text: 'done', now: [] },
+  ])
+  assert.throws(() => rowsOfRun(algo, { words: {} }, 'go', { n: '9' }, (s) => s), /at most 5/)
+
+  const written = rowsWritten([{ do: 'one', now: { n: '1', k: '0' } }, { do: say, now: { n: '2', k: '0' }, out: 'end' }], 'c')
+  assert.deepEqual(written[1], { text: 'count the positions', now: [{ name: 'n', value: '2', fresh: true }, { name: 'k', value: '0', fresh: false }], out: 'end' })
+  assert.equal(sentencesOf({ t: 'recap', mistakes: [['a', 'b', 'c']], points: ['d'] }).length, 4)
+})
