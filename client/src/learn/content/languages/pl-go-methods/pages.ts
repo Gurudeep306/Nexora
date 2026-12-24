@@ -305,7 +305,7 @@ const typesPage: Page = {
       t: 'recap',
       mistakes: [
         ['Printing the value with `%v` inside its own String.', 'It calls itself until the program stops.', 'Convert first: `int(c)`.'],
-        ['Hoping that a new type keeps the old methods.', 'They are gone.', 'Write them again, or embed the type.'],
+        ['Hoping that a new type keeps the old methods.', 'They are gone.', 'Write the ones you need again.'],
       ],
       points: [
         'type makes a new type, not a second name.',

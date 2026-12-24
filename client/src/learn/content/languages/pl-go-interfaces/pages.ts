@@ -297,7 +297,7 @@ const errorsPage: Page = {
         ['Shops and forms', '“Only 3 left” can offer the customer 3.'],
         ['Files', '`errors.Is(err, os.ErrNotExist)` tells a missing file from other trouble.'],
       ],
-      avoid: ['Mistakes in the program itself, such as a wrong place in a slice. Those are for panic.'],
+      avoid: ['Mistakes in the program itself, such as a wrong place in a slice. There, Go stops the program by itself.'],
     },
     { t: 'breakit', id: 'wrapped', title: 'Is the box empty?', say: 'It should print: buy more.' },
     {

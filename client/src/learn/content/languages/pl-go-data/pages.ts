@@ -147,7 +147,7 @@ const writerPage: Page = {
       title: 'How to write a lot',
       steps: [
         ['Make the writer: `w := bufio.NewWriter(os.Stdout)`.', 'It stands between you and the slow way out.'],
-        ['Write `defer w.Flush()` on the next line.', 'It runs at the end, on every way out of the function.'],
+        ['Write `defer w.Flush()` on the next line.', 'defer runs it at the end, on every way out. A later chapter shows more.'],
         ['Print with `fmt.Fprintln(w, …)`.', 'F means: into this writer, not straight to the screen.'],
         ['Messages go to `os.Stderr`.', 'They must be seen at once, and must not mix with the result.'],
       ],
