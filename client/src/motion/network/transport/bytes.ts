@@ -115,18 +115,20 @@ export const count: View = view<{ first: number; sizes: number[] }>({
 export interface HoleData {
   first: number
   sizes: number[]
-  /** Which one is lost, from 1. */
-  lost: number
+  /** Which one is lost, from 1; or several, which come again in this order. */
+  lost: number | number[]
   /** The receiver names the blocks it holds behind the hole. */
   sack?: boolean
   fixed?: boolean
 }
 /** The receiver's side: what is here, what it answers, and the jump when the hole is closed. */
 export const hole: View = view<HoleData>({
-  problems: (d) => (d.lost >= 1 && d.lost <= d.sizes?.length ? [] : ['lost: a segment that exists']),
-  controls: (d) => (d.fixed ? [] : [{ kind: 'choice', key: 'lost', label: 'Lost is segment', options: d.sizes.map((_, i): [string, string] => [String(i + 1), String(i + 1)]), value: String(d.lost) }]),
+  problems: (d) => ([d.lost].flat().length && [d.lost].flat().every((k) => k >= 1 && k <= d.sizes?.length) ? [] : ['lost: a segment that exists']),
+  controls: (d) => (d.fixed || Array.isArray(d.lost) ? [] : [{ kind: 'choice', key: 'lost', label: 'Lost is segment', options: d.sizes.map((_, i): [string, string] => [String(i + 1), String(i + 1)]), value: String(d.lost) }]),
   make: (d, input) => {
-    const lost = Number(input.lost ?? d.lost) - 1
+    const lost = (input.lost ? [Number(input.lost)] : [d.lost].flat()).map((k) => k - 1)
+    const names = lost.map((k) => k + 1).join(' and ')
+    const back = new Set<number>()
     let at = 0
     const segs = d.sizes.map((n) => ({ n, a: at, z: (at += n) }))
     const total = at
@@ -147,11 +149,11 @@ export const hole: View = view<HoleData>({
       return out
     }
     const N = (x: number) => String(d.first + x)
-    const panels = (hot: number, back = false): Panel[] => [
+    const panels = (hot: number): Panel[] => [
       {
         kind: 'line', id: 'line', max: total, ticks: [{ at: 0, label: N(0) }, ...segs.map((s) => ({ at: s.z, label: N(s.z) }))],
         rows: [
-          { id: 'sent', name: 'Sent', bars: segs.map((s, k) => ({ id: `s${k}`, from: s.a, to: s.z, label: String(k + 1), tone: k === lost && !back ? 'gone' : undefined })) },
+          { id: 'sent', name: 'Sent', bars: segs.map((s, k) => ({ id: `s${k}`, from: s.a, to: s.z, label: String(k + 1), tone: lost.includes(k) && !back.has(k) ? 'gone' : undefined })) },
           { id: 'here', name: 'Received', bars: segs.flatMap((s, k): Bar[] => (here.has(k) ? [{ id: `h${k}`, from: s.a, to: s.z, label: String(k + 1), tone: k === hot ? 'now' : 'done' }] : [])) },
         ],
         pointer: { at: edge(), label: `ACK ${N(edge())}` },
@@ -159,20 +161,22 @@ export const hole: View = view<HoleData>({
       { kind: 'table', id: 't', beside: true, cols: ['Arrives', 'Answer', ...(d.sack ? ['SACK'] : [])], rows: segs.map((_, i) => ({ id: `a${i}`, cells: answers[i] ? [String(answers[i].id), ...answers[i].text.split('|')] : ['', '', ...(d.sack ? [''] : [])], tone: i === answers.length - 1 ? ('now' as const) : undefined })) },
     ]
     const n = net('After a hole')
-    n.step(`Segment ${lost + 1} is lost`, `The sender has sent ${segs.length} segments. The receiver has nothing yet and wants byte ${N(0)}.`, panels(-1))
-    const arrive = (k: number, back = false) => {
+    n.step(lost.length > 1 ? `Segments ${names} are lost` : `Segment ${names} is lost`, `The sender has sent ${segs.length} segments. The receiver has nothing yet and wants byte ${N(0)}.`, panels(-1))
+    const arrive = (k: number, again = false) => {
       const before = edge()
+      if (again) back.add(k)
       here.add(k)
       const e = edge()
       const b = blocks()
       answers.push({ id: k + 1, text: `ACK ${N(e)}${d.sack ? `|${b.map(([a, z]) => `${N(a)}–${N(z)}`).join(', ') || '–'}` : ''}`, dup: e === before })
       const s = segs[k]
-      if (back) return n.step(`The hole is closed: ACK ${N(e)}`, k === segs.length - 1 ? `Segment ${k + 1} came again. It was the last one, so nothing stood behind it. No duplicate ACK ever told the sender: only its timer did.` : `Segment ${k + 1} came again. Everything behind it was kept, so the ACK jumps over all of it, not over ${s.n} bytes only.`, panels(k, true), { result: `ACK ${N(e)}` })
+      if (again && e < total) return n.step(`One hole is closed: ACK ${N(e)}`, `Segment ${k + 1} came again. The ACK jumps over what was kept, and stops at the next hole.`, panels(k))
+      if (again) return n.step(`${lost.length > 1 ? 'The last' : 'The'} hole is closed: ACK ${N(e)}`, k === segs.length - 1 ? `Segment ${k + 1} came again. It was the last one, so nothing stood behind it. No duplicate ACK ever told the sender: only its timer did.` : `Segment ${k + 1} came again. Everything behind it was kept, so the ACK jumps over all of it, not over ${s.n} bytes only.`, panels(k), { result: `ACK ${N(e)}` })
       if (e === before) return n.step(`Segment ${k + 1} arrives: still ACK ${N(e)}`, d.sack ? `The ACK stays at the hole. The SACK option adds what is here behind it: ${b.map(([a, z]) => `${N(a)} to ${N(z - 1)}`).join(' and ')}. The end that it writes is again the next number, ${N(b.at(-1)![1])}.` : `Bytes ${N(s.a)} to ${N(s.z - 1)} are kept, but they cannot be confirmed. ACK ${N(e)} would claim more if it moved: it means that nothing is missing before it.`, panels(k))
       n.step(`Segment ${k + 1} arrives: ACK ${N(e)}`, `No gap before it. The next byte wanted is ${N(e)}.`, panels(k))
     }
-    segs.forEach((_, k) => k !== lost && arrive(k))
-    arrive(lost, true)
+    segs.forEach((_, k) => !lost.includes(k) && arrive(k))
+    lost.forEach((k) => arrive(k, true))
     return n.done()
   },
 })

@@ -304,6 +304,9 @@ Six segments of 100 bytes start at 0. Numbers 2 and 5 are lost, and come again i
 :::answer
 **100, 100, 100, 100, 400, 600**.
 :::
+
+:::machine{#mv-hole-two spec="cn-09-ex-hole-two" depth="quick"}
+:::
 ::::
 
 :::pyq{id="it-2007-cs-14" view="row" title="Data and ACK after a loss" tests="trick-hole" depth="quick"}

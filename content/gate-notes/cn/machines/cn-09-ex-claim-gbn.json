@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/claims",
+  "title": "Go-Back-N or not?",
+  "data": {
+    "only": [
+      "gbn"
+    ]
+  }
+}
