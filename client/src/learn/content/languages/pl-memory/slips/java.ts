@@ -29,6 +29,7 @@ const slips: PackSlips = {
     'stops-early': swap(right.total, ['i <= n', 'i < n']),
     'only-last': swap(right.total, ['sum += i', 'sum = i']),
     narrow: swap(right.total, ['static long total', 'static int total'], ['long sum', 'int sum']),
+    waits: swap(right.total, ['        long sum = 0;\n        for (int i = 1; i <= n; i++) sum += i;\n        return sum;', '        if (n == 0) return 0;\n        return n + total(n - 1);']),
   },
 }
 export default slips

@@ -270,6 +270,7 @@ export const depth: Page = {
         { id: 'stops-early', out: ['45\n', '0\n', '0\n', '499999500000\n'], say: 'The answer is too small by exactly n. Does the loop reach n itself?' },
         { id: 'only-last', out: ['10\n', '1\n', '0\n', '1000000\n'], say: 'This is just n. Does each number get added, or does it replace the sum?' },
         { id: 'narrow', out: ['55\n', '1\n', '0\n', '1784293664\n'], say: 'Right for small n, wrong for a million. How large a number fits in an int?', langs: ['java'] },
+        { id: 'waits', out: ['55\n', '1\n', '0\n', { stops: { python: 'RecursionError', js: 'call stack', java: 'StackOverflowError' } }], say: 'It stops at a million: every call waits for the next one, and the stack is full. How many frames does a loop need?', langs: ['python', 'js', 'java'] },
       ],
     },
     {

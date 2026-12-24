@@ -10,9 +10,11 @@ const slips: PackSlips = {
   again: {
     stuck: swap(s.again, ['numbers[used]', 'numbers[1]']),
     silent: swap(s.again, ['    console.log(`${guess}: correct`);\n', '']),
+    'goes-on': swap(s.again, ['while (!found)', 'while (used < numbers.length - 1)']),
   },
   seven: {
     six: swap(s.seven, ['used < 7', 'used < 6']),
+    eight: swap(s.seven, ['used < 7', 'used < 8']),
     late: swap(s.seven, ['if (found)', 'if (used < 7)']),
     'one-tries': swap(s.seven, ['${used === 1 ? "try" : "tries"}', 'tries']),
   },
