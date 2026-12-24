@@ -6,11 +6,43 @@ export const chooseExplore: Page = {
   id: 'choose-explore-unchoose',
   title: 'Choose, explore, un-choose',
   summary: 'The one template behind every backtracking search, and the tree it walks.',
-  minutes: 12,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
-      md: 'A lock has 3 switches, each up or down. You want to list every setting. How do you make sure you list each one exactly once, and never miss one?',
+      md: 'You are inside a maze with no map. You can see only the squares next to you. How do you make sure that you find the way out, and never walk the same dead end twice?',
+    },
+    {
+      t: 'why',
+      title: 'Why this chapter exists',
+      problem: 'Some problems have no clever formula. You need every arrangement, or one that obeys all the rules: a filled sudoku, a clash-free timetable, a way out of a maze.',
+      first: 'Build every complete answer first. Then test each one and throw away the bad ones.',
+      hurts: 'Most complete answers were already wrong after the first few choices. You still pay to finish every one of them.',
+      idea: 'Build the answer **one choice at a time**. The moment it goes wrong, undo the last choice and try the next one. That is backtracking.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Recursion', md: 'A function that calls itself on a smaller part of the job, and stops at a simple case.' },
+        { term: 'Choice', md: 'One decision, such as which way to turn or whether a switch is up.' },
+        { term: 'Dead end', md: 'A point where no choice left can lead to an answer.' },
+        { term: 'Search tree', md: 'A drawing of all the choices: each level is one decision, each branch one option.' },
+      ],
+    },
+    { t: 'viz', algo: 'bk-maze', caption: 'Watch the trail grow, and shrink again at each dead end. Nothing is walked twice.' },
+    {
+      t: 'md',
+      md: '**From the maze to a program.** A lock has 3 switches, each up or down, and you want every setting. Each switch is a fork with two ways. Set one, go on to the next, and come back to flip it. The chapter uses this one move for subsets, orders, teams, queens, sudoku and word puzzles, and ends with cutting the search short.',
+    },
+    {
+      t: 'steps',
+      title: 'Two switches, by hand',
+      items: [
+        { title: 'Set switch 1 to 0', md: 'Then set switch 2 to 0. A full setting: 00. Write it down.' },
+        { title: 'Undo only the last choice', md: 'Switch 2 goes from 0 to 1. Write down 01.' },
+        { title: 'Switch 2 has no options left', md: 'Go back one more level and change switch 1 to 1.' },
+        { title: 'Carry on below it', md: 'Switch 2 is fresh again: 10, then 11. All four settings, each exactly once.' },
+      ],
     },
     {
       t: 'viz',
@@ -93,6 +125,14 @@ export const chooseExplore: Page = {
       kind: 'pitfall',
       md: 'Forgetting the **un-choose** step is the classic bug: the path keeps old choices and later answers come out wrong. If you record an answer, record a **copy**, because the path keeps changing.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Puzzles', md: 'Sudoku, crosswords and mazes are solved by trying, getting stuck and stepping back.' },
+        { place: 'Timetables', md: 'Place one class, then the next. If a teacher clashes, move the last class placed.' },
+        { place: 'Text search with patterns', md: 'Many regular-expression engines try one way to match, then back up and try another.' },
+      ],
+    },
     { t: 'check', ids: ['bk-q-template-order', 'bk-q-tree-size', 'bk-q-copy-bug', 'bk-q-backtrack-vs-brute'] },
     {
       t: 'deeper',
@@ -122,11 +162,36 @@ export const subsets: Page = {
   id: 'subsets',
   title: 'Subsets',
   summary: 'Two ways to list all 2ⁿ subsets, and how to skip repeats when values repeat.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'A pizza shop has 3 toppings. A customer may pick any set of them, even none. How many different pizzas are there, and how would a program list them all?',
+    },
+    {
+      t: 'why',
+      problem: 'You have some items, and any selection of them is allowed: some, all or none. You want to go through every selection and miss nothing.',
+      first: 'Write selections down as they come to mind: plain, onion, corn, onion and corn…',
+      hurts: 'Without a system you repeat some and forget others. With 10 toppings there are 1,024 pizzas, and nobody can see which one is missing.',
+      idea: 'Stop thinking about whole selections. Go through the **items**, one by one, and ask each the same question: in or out?',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Set', md: 'A collection of different things, where the order does not matter.' },
+        { term: 'Subset', md: 'Any selection from a set. The empty selection and the full set both count.' },
+        { term: '{}', md: 'The empty subset: nothing chosen.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Order the pizza yourself',
+      items: [
+        { title: 'Onion: yes or no?', md: 'Two ways to begin.' },
+        { title: 'Corn: yes or no?', md: 'Each of the two beginnings splits again. Four so far.' },
+        { title: 'Olives: yes or no?', md: 'Each splits once more: 2 × 2 × 2 = 8 pizzas.' },
+        { title: 'Why none is missed or repeated', md: 'Three answers describe one pizza. Change any single answer and it is a different pizza.' },
+      ],
     },
     {
       t: 'viz',
@@ -207,6 +272,14 @@ export const subsets: Page = {
       kind: 'tip',
       md: 'The skip rule is `i > start and a[i] == a[i − 1]`. It is `i > start`, not `i > 0`: deeper calls may still take the second 2 **after** the first, which is how {2, 2} is made.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Feature switches', md: 'Testing an app with every mix of its on/off settings means going through all subsets.' },
+        { place: 'Packing', md: 'Which items go in the bag? Every possible bag is a subset of the items.' },
+        { place: 'Teams of any size', md: 'Every group that can be formed from a class, large or small.' },
+      ],
+    },
     { t: 'check', ids: ['bk-q-subsets-count', 'bk-q-subsets-dup-rule', 'bk-q-bitmask', 'bk-q-subsets-fill', 'bk-q-subsets-size'] },
     {
       t: 'deeper',
@@ -236,11 +309,37 @@ export const permutations: Page = {
   id: 'permutations',
   title: 'Permutations',
   summary: 'Every order of n items: with a used[] array, by swapping in place, and without repeats.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'Three friends line up for a photo. Who stands first, second, third? Every different order is a different photo. How many photos, and how do we list them all?',
+    },
+    {
+      t: 'why',
+      problem: 'The same things in a different order can be a different answer: a photo line, a delivery round, the letters of a password. You need every order.',
+      first: 'Start with one order and keep swapping things around until nothing new appears.',
+      hurts: 'You cannot tell when you are finished, and the number is shocking. 10 people can stand in 36,28,800 orders.',
+      idea: 'Fill the **places** from the left. For each place, try everyone who is still free. When you come back, set that person free again.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Permutation', md: 'One particular order of all the items.' },
+        { term: 'n!, "n factorial"', md: 'n × (n − 1) × … × 1. For 4 it is 4 × 3 × 2 × 1 = 24.' },
+        { term: 'used[]', md: 'A list of yes/no flags that says which items are already placed.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Asha, Ravi and Meena line up',
+      items: [
+        { title: 'First place', md: 'Any of the 3 can stand here. Say Asha.' },
+        { title: 'Second place', md: 'Asha is taken, so 2 are free. Say Ravi.' },
+        { title: 'Third place', md: 'Only Meena is left. First photo: Asha, Ravi, Meena.' },
+        { title: 'Step back', md: 'Meena steps out, then Ravi. Now Meena takes second place and Ravi third. Asha never moved.' },
+        { title: 'Count', md: '3 × 2 × 1 = 6 photos.' },
+      ],
     },
     {
       t: 'viz',
@@ -324,6 +423,14 @@ export const permutations: Page = {
       caption: 'A faded node is a copy placed before its twin: it would repeat orders already made.',
       ask: [{ at: 'skip', nth: 1, q: 'bk-q-perm-dup' }],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Delivery rounds', md: 'The best round for a few stops can be found by trying every order of the stops.' },
+        { place: 'Machine jobs', md: 'When changing from one job to another takes time, the order of the jobs changes the total.' },
+        { place: 'Word games', md: 'Every arrangement of your letters, checked against a dictionary.' },
+      ],
+    },
     { t: 'check', ids: ['bk-q-perm-count', 'bk-q-perm-dup-rule', 'bk-q-perm-swap-back', 'bk-q-perm-multiset'] },
     {
       t: 'deeper',
@@ -354,11 +461,37 @@ export const combinations: Page = {
   id: 'combinations',
   title: 'Combinations and target sums',
   summary: 'Choose k of n, and pick numbers that add up to a target, with or without reuse.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'A team of 3 must be picked from 5 players. The order does not matter: Asha, Ravi, Meena is the same team as Meena, Asha, Ravi. How do we list each team exactly once?',
+    },
+    {
+      t: 'why',
+      problem: 'Now the order must **not** matter. A team is the same team, whoever is named first. You want each team once.',
+      first: 'List every order, as in the last lesson, and strike out the repeats at the end.',
+      hurts: 'Every team of 3 turns up 6 times. For 11 players out of 15, you would write each team nearly 4 crore times to keep one.',
+      idea: 'Agree on one official way to write each team: **in increasing order**. If you only ever pick a later player than the last one, a repeat can never be written.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Combination', md: 'A selection of a fixed size, where the order does not matter.' },
+        { term: 'Start index', md: 'The first item the next pick is allowed to use. Everything before it is closed.' },
+        { term: 'Target', md: 'The exact total the chosen numbers must add up to.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Pick 2 of 4 players, by hand',
+      items: [
+        { title: 'Begin with 1', md: 'The partner must be later: 1 2, 1 3, 1 4.' },
+        { title: 'Begin with 2', md: 'Only later players: 2 3, 2 4. The pair 2 1 is never written, because 1 2 already stands for it.' },
+        { title: 'Begin with 3', md: '3 4.' },
+        { title: 'Begin with 4', md: 'Nobody is later, so there is no team here. We could have stopped one step earlier.' },
+        { title: 'Count', md: '6 teams, and no repeats to strike out.' },
+      ],
     },
     {
       t: 'viz',
@@ -431,6 +564,14 @@ export const combinations: Page = {
       t: 'callout',
       kind: 'pitfall',
       md: 'Looping from 0 instead of `start` lists 2 + 2 + 3 and 3 + 2 + 2 as different answers. The start index is what turns orders into sets.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Team selection', md: 'Every possible team of 11 from a squad, each listed once.' },
+        { place: 'Paying an exact amount', md: 'Which notes and coins add up to exactly this bill?' },
+        { place: 'Test design', md: 'Checking every pair of settings, when testing all settings together would take too long.' },
+      ],
     },
     { t: 'check', ids: ['bk-q-comb-bound', 'bk-q-reuse-index', 'bk-q-comb-sum-count', 'bk-q-break-vs-continue'] },
     {

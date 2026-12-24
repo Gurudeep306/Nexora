@@ -38,7 +38,8 @@ the same shops in another order           // @again,same`,
         S += 2 ** x
         g.clear()
         for (let i = 0; i < N; i++) if (S & (1 << i)) g.role(0, N - 1 - i, 'done')
-        g.set(0, N - 1 - x, 1).role(0, N - 1 - x, 'active')
+        g.set(0, N - 1 - x, 1)
+        g.role(0, N - 1 - x, 'active')
       }
       const bits = () => S.toString(2).padStart(N, '0')
       t.step('start', 'Five switches, all off. Shop 0 is on the right, as the ones digit is in a number.', { number: S })
@@ -112,7 +113,8 @@ the limit itself is one more number            // @done`,
           { count },
         )
         for (let j = i + 1; j < L; j++) B.set(j, '')
-        B.set(i, d[i]).clear().range([])
+        B.set(i, d[i])
+        B.clear().range([])
         for (let j = 0; j <= i; j++) B.role(j, 'done')
         if (free) t.step('copy', `Now put the limit's own ${d[i]} in this box. We are still level with the limit, so the next box is limited too.`, { count })
       }

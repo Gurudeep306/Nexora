@@ -6,11 +6,43 @@ export const recursionToDp: Page = {
   id: 'recursion-to-dp',
   title: 'From recursion to DP',
   summary: 'Plain recursion repeats the same work exponentially often. Remember each answer once and it becomes linear.',
-  minutes: 12,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
-      md: 'fib(n) = fib(n − 1) + fib(n − 2) is two lines of code. Computing fib(40) with it makes over 300 million calls. Why so many, when there are only 41 different answers?',
+      md: 'Each Fibonacci number is the sum of the two before it: 1, 1, 2, 3, 5, 8, … A two-line function that says exactly this makes over 300 million calls to find the 40th. Why so many, when there are only about 40 different numbers to find?',
+    },
+    {
+      t: 'why',
+      title: 'Why this chapter exists',
+      problem: 'Many questions break into smaller copies of themselves: the best route through the best shorter route, the 40th number through the 39th and 38th.',
+      first: 'Write a function that calls itself on the smaller copies, and let the computer run.',
+      hurts: 'The **same small question** is asked again and again, and is worked out from zero each time. The work roughly doubles with every one or two steps.',
+      idea: 'Write each answer down the first time. When the question comes back, read the answer. This habit is called dynamic programming.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Recursion', md: 'A function that calls itself on a smaller input, and stops at a base case.' },
+        { term: 'Subproblem', md: 'A smaller copy of the same question.' },
+        { term: 'Memo', md: 'A notebook for answers already worked out. Storing them this way is called memoisation.' },
+        { term: 'Base case', md: 'The smallest input, whose answer is known without any work.' },
+      ],
+    },
+    { t: 'viz', algo: 'dp1-passbook', caption: 'A shopkeeper wants the total sales every evening. Watch how much is read again without a notebook.' },
+    {
+      t: 'md',
+      md: '**The road through this chapter.** First how to name the small questions and join their answers, and the two ways to fill the notebook. Then the classic shapes: one line, a grid, a bag with a limit, coins, and the longest rising run. Later chapters use the same four steps on harder shapes.',
+    },
+    {
+      t: 'steps',
+      title: 'Find fib(4) by hand',
+      items: [
+        { title: 'Ask for fib(4)', md: 'It needs fib(3) and fib(2).' },
+        { title: 'Work out fib(3)', md: 'It needs fib(2) and fib(1). fib(2) = 1 + 0 = 1 and fib(1) = 1, so fib(3) = 2.' },
+        { title: 'Now fib(2) is needed again', md: 'We worked it out a moment ago. Without a note we would do it all again.' },
+        { title: 'Read the note', md: 'fib(2) = 1, so fib(4) = 2 + 1 = 3.' },
+      ],
     },
     {
       t: 'viz',
@@ -76,6 +108,14 @@ long long fib(int k) {
       kind: 'pitfall',
       md: 'Memoisation only helps when calls **repeat**. Merge sort also recurses, but its halves never overlap, so a memo would store answers that are never asked for again. That is divide and conquer, not DP.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Spell checkers', md: 'Comparing your word with a dictionary word fills a small table of answers. You meet it in DP II.' },
+        { place: 'Route planning', md: 'The shortest way through a city is built from shortest ways to earlier junctions.' },
+        { place: 'Biology', md: 'DNA strings are lined up and compared with DP tables.' },
+      ],
+    },
     { t: 'check', ids: ['dp1-q-overlap', 'dp1-q-fib-growth', 'dp1-q-memo-cost', 'dp1-q-not-dp', 'dp1-q-memo-fill'] },
     {
       t: 'deeper',
@@ -105,11 +145,37 @@ export const statesTransitions: Page = {
   id: 'states-transitions',
   title: 'States and transitions',
   summary: 'Name what one cell means, say how it comes from earlier cells, then fill them in order.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
       md: 'You climb a staircase of n steps, 1 or 2 steps at a time. In how many different ways can you reach the top? Try n = 4 by hand before you scroll.',
+    },
+    {
+      t: 'why',
+      problem: 'You know that answers should be remembered. But which answers? A staircase, a game and a bag of items don\'t come with a label saying "this is the small question".',
+      first: 'List every route up the stairs and count them.',
+      hurts: '30 steps have over 13 lakh routes. Listing them is slow, and the list does not help you with 31 steps.',
+      idea: 'Stand at the **end** and look back one move. Every route arrived from one of a few places. If those places know their count, you only have to add.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'State', md: 'One small question, described by a few numbers. Here: "how many ways to reach step i?"' },
+        { term: 'Transition', md: 'The rule that builds one state\'s answer from smaller states.' },
+        { term: 'Fill order', md: 'The order of working, chosen so that everything a state needs is ready.' },
+        { term: 'dp[i], ways[i], best[i]', md: 'The box in the table that holds the answer of state i.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The first few stairs, by hand',
+      items: [
+        { title: '1 step', md: 'Only one way: 1.' },
+        { title: '2 steps', md: 'Two ways: 1 + 1, or one move of 2.' },
+        { title: '3 steps: look back one move', md: 'You came from step 2 with a move of 1, or from step 1 with a move of 2. Nothing else is possible.' },
+        { title: 'Add the two groups', md: 'Step 2 has 2 ways and step 1 has 1 way, so step 3 has 3. No route was listed.' },
+      ],
     },
     {
       t: 'viz',
@@ -180,6 +246,14 @@ for (int i = 2; i <= n; i++) {
       kind: 'pitfall',
       md: 'Write the meaning of the state in one sentence before coding. Most wrong DPs come from a state that means two things, like "cost to reach i" in one line and "cost including step i" in another.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Counting tilings', md: 'How many ways can a 2-wide path be paved with 2 × 1 tiles? The last tile stands or lies: the staircase again.' },
+        { place: 'Text messages', md: 'How many ways can a run of digits be split into codes? Look at the last code.' },
+        { place: 'Cheapest climb', md: 'Any journey made of short stages, each with its own price, is the cost version.' },
+      ],
+    },
     { t: 'check', ids: ['dp1-q-state-def', 'dp1-q-stairs3', 'dp1-q-sum-or-min', 'dp1-q-dp-parts', 'dp1-q-mincost-route'] },
     {
       t: 'deeper',
@@ -209,11 +283,37 @@ export const memoVsTable: Page = {
   id: 'memo-vs-table',
   title: 'Memo or table',
   summary: 'Top-down recursion with a memo and a bottom-up loop compute the same cells; choose by order, stack depth and memory.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
       md: 'There are two ways to fill a DP. Start at the question and recurse, remembering answers (**top-down**). Or start at the base cases and loop upward (**bottom-up**). Here are both on one problem: climb n steps taking 1, 2 or 3 at a time.',
+    },
+    {
+      t: 'why',
+      problem: 'The rule is ready: each state is built from smaller ones. Now a program has to visit the states in **some** order. There are two natural ones.',
+      first: 'Use the recursion you already have, and add a notebook.',
+      hurts: 'For 100,000 stairs, that is 100,000 calls waiting on top of each other. Many languages give up long before that.',
+      idea: 'The notebook is what matters, not the calls. You can also fill it with a **plain loop**, smallest question first. Then nothing has to wait.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Top-down', md: 'Start from the big question, ask the smaller ones, and remember their answers.' },
+        { term: 'Bottom-up', md: 'Start from the smallest questions and loop upward to the big one.' },
+        { term: 'Call stack', md: 'The pile of function calls that are waiting for an answer. It has limited room.' },
+        { term: 'Rolling', md: 'Keeping only the last few answers, and letting the older ones go.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The same homework, two ways',
+      items: [
+        { title: 'Top-down', md: 'You open exercise 5. It uses the result of 4, and 4 uses 3. You go down to 1, then come back up, noting each result.' },
+        { title: 'Bottom-up', md: 'You do 1, 2, 3, 4 and 5 in order. When you reach 5, everything it needs is on the page.' },
+        { title: 'Compare the pages', md: 'The same five results are written on both. Only the order of working was different.' },
+        { title: 'When top-down does less', md: 'If exercise 5 needs only 3 and 1, top-down never opens 2 and 4. Bottom-up does them all.' },
+      ],
     },
     {
       t: 'viz',
@@ -278,6 +378,14 @@ return c;                                   /* ways[n] */`,
       kind: 'tip',
       md: 'In Python, recursion stops near depth 1000. For n = 10⁵ use bottom-up, or raise the limit and run in a thread with a bigger stack. In C++ and Java, deep recursion can also crash: prefer loops for long chains.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Build tools', md: 'A tool like `make` starts from the file you asked for and builds only what it depends on: top-down.' },
+        { place: 'Running totals', md: 'A column of a spreadsheet, each cell using the one above it, is bottom-up.' },
+        { place: 'Small devices', md: 'Rolling variables let a table of a million cells fit in a few bytes.' },
+      ],
+    },
     { t: 'check', ids: ['dp1-q-order-rule', 'dp1-q-topdown-lazy', 'dp1-q-rolling-when', 'dp1-q-memo-vs-table-match', 'dp1-q-stack-depth'] },
     {
       t: 'deeper',
@@ -307,11 +415,37 @@ export const oneDDp: Page = {
   id: 'one-d-dp',
   title: '1D DP',
   summary: 'House robber, decode ways and frog jumps: one index, a few earlier states, one line of recurrence.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
-      md: 'A row of houses holds money. You may rob any houses, but never two next to each other. Which houses give the most? Taking the richest houses greedily fails: try 2 7 9 3 1.',
+      md: 'A shop sells one advertising slot per day, and each day has its own offer. The rule: no two days in a row. The puzzle is famous as the **house robber**: a row of houses holds money, and you may never rob two neighbours. Which ones give the most?',
+    },
+    {
+      t: 'why',
+      problem: 'Items stand in a line. At each one you make a small decision, and that decision limits the **next** one.',
+      first: 'Take the richest house first, then the next richest that is allowed.',
+      hurts: 'With 4 7 5, taking 7 blocks both 4 and 5, which are worth more together. Trying every plan instead means 2 choices per house: 40 houses give over a lakh crore plans.',
+      idea: 'Walk along the line and keep only the best total so far. At each house just two things can happen: **skip it or take it**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Take or skip', md: 'The two options at an item. Taking it closes its neighbour.' },
+        { term: '1D DP', md: 'A DP whose state is a single position in a line.' },
+        { term: 'Look back', md: 'How many earlier states the rule reads: one, two, or the last k.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Three houses with 5, 1 and 4',
+      items: [
+        { title: 'House 1', md: 'The best is 5.' },
+        { title: 'House 2', md: 'Skip it and keep 5, or take it for 1 alone. Keep 5.' },
+        { title: 'House 3, if we skip it', md: 'The best stays 5.' },
+        { title: 'House 3, if we take it', md: 'House 2 must be left. Add 4 to the best up to house 1: 5 + 4 = 9.' },
+        { title: 'Choose', md: '9 is better. We never listed all the plans.' },
+      ],
     },
     {
       t: 'viz',
@@ -379,6 +513,14 @@ return prev;`,
       t: 'callout',
       kind: 'pitfall',
       md: 'In decode ways, "0" alone is not a letter and "06" is not 6. Check that a one-digit piece is not 0 and a two-digit piece is from 10 to 26.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Bookings with a gap', md: 'A room that needs a cleaning day after each booking is the robber problem.' },
+        { place: 'Codes without spaces', md: 'Reading a run of digits as letters, one piece at a time.' },
+        { place: 'Stepping stones', md: 'Any path along a line where each hop has a cost and a longest length.' },
+      ],
     },
     { t: 'check', ids: ['dp1-q-robber-greedy', 'dp1-q-robber-circle', 'dp1-q-decode-zero', 'dp1-q-frog-cost', 'dp1-q-1d-match'] },
     {

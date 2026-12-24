@@ -30,7 +30,8 @@ compare the number of edits             // @done`,
       t.step('start', 'We want lawn. First way: fix each letter where it stands.', { edits })
       ;[...'lawn'].forEach((ch, i) => {
         const old = A.get(i)
-        A.clear().set(i, ch).role(i, 'swap')
+        A.clear().set(i, ch)
+        A.role(i, 'swap')
         edits++
         t.step('replace', `Replace ${old} by ${ch}. That is ${edits} edit${edits > 1 ? 's' : ''}.`, { edits })
       })
@@ -86,13 +87,19 @@ compare the work                             // @done`,
       const l2 = P * R * S
       const r1 = Q * R * S
       const r2 = P * Q * S
-      g.set(0, 0, l1).role(0, 0, 'active')
+      g.set(0, 0, l1)
+      g.role(0, 0, 'active')
       t.step('left1', `A·B first: ${P} · ${Q} · ${R} = ${l1}. The result is a ${P}×${R} matrix.`)
-      g.clear().role(0, 0, 'done').set(0, 1, l2).set(0, 2, l1 + l2).role(0, 1, 'active')
+      g.clear().role(0, 0, 'done').set(0, 1, l2)
+      g.set(0, 2, l1 + l2)
+      g.role(0, 1, 'active')
       t.step('left2', `Then that times C: ${P} · ${R} · ${S} = ${l2}. Total ${l1 + l2}.`)
-      g.clear().set(1, 0, r1).role(1, 0, 'active')
+      g.clear().set(1, 0, r1)
+      g.role(1, 0, 'active')
       t.step('right1', `Now B·C first: ${Q} · ${R} · ${S} = ${r1}. The result is a ${Q}×${S} matrix.`)
-      g.clear().role(1, 0, 'done').set(1, 1, r2).set(1, 2, r1 + r2).role(1, 1, 'active')
+      g.clear().role(1, 0, 'done').set(1, 1, r2)
+      g.set(1, 2, r1 + r2)
+      g.role(1, 1, 'active')
       t.step('right2', `Then A times that: ${P} · ${Q} · ${S} = ${r2}. Total ${r1 + r2}.`)
       g.clear().role(0, 2, 'compare').role(1, 2, 'compare')
       const L = l1 + l2

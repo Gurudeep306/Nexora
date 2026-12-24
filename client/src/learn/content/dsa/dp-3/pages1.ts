@@ -6,11 +6,43 @@ export const bitmaskDp: Page = {
   id: 'bitmask-dp',
   title: 'Bitmask DP',
   summary: 'When n is about 20, a set of chosen items fits in one integer. The state is "which items are used", and the order inside the set stops mattering.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
       md: 'A delivery van starts at the depot, visits 4 shops and comes back. Trying every order means 3! = 6 tours for 4 cities, but 19! ≈ 10¹⁷ for 20. Yet two tours that have visited the same set and stand at the same shop can finish in exactly the same ways.',
+    },
+    {
+      t: 'why',
+      title: 'Why this chapter exists',
+      problem: 'So far a state was one or two positions. Now the van must know **which shops** it has already visited, and a set of shops is not a position.',
+      first: 'Try every order of the shops and measure each round trip.',
+      hurts: '10 shops have over 36 lakh orders. 19 shops have about 10¹⁷, which would take a fast computer years.',
+      idea: 'Two vans that visited the same shops and stand at the same shop have the same road ahead. Keep only the **shorter** one for "this set, ending here".',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Set', md: 'Which items are used so far, without any order.' },
+        { term: 'Bit', md: 'A 0 or 1. Here: is this item used?' },
+        { term: 'Mask', md: 'A set written as one whole number, one bit per item.' },
+        { term: 'Tour', md: 'A round trip that visits every place once and comes home.' },
+      ],
+    },
+    { t: 'viz', algo: 'dp3-switches', caption: 'Each shop is a switch. Visit the shops in two orders and compare the numbers.' },
+    {
+      t: 'md',
+      md: '**The road through this chapter.** The first lessons are new kinds of **state**: sets, digits of a number, and nodes of a tree or graph. The last three keep an ordinary state and make the **transition** faster. The four steps from DP I never change.',
+    },
+    {
+      t: 'steps',
+      title: 'Two vans meet (distances in km)',
+      items: [
+        { title: 'Van A', md: 'Depot, shop 1, shop 2, shop 3. It has driven 40 km.' },
+        { title: 'Van B', md: 'Depot, shop 2, shop 1, shop 3. It has driven 55 km.' },
+        { title: 'Compare what is left', md: 'Both have visited {1, 2, 3}, both stand at shop 3, and both must do the same remaining shops.' },
+        { title: 'Drop one', md: 'Whatever B does next, A can do too, and stays 15 km ahead. B can never be part of the best tour.' },
+      ],
     },
     {
       t: 'viz',
@@ -122,6 +154,14 @@ int tsp(int n, int d[16][16]) {
       kind: 'pitfall',
       md: 'Write `(S >> j) & 1`, not `S >> j & 1 == 1`: in C, C++ and Java, `==` binds tighter than `&`. And 2ⁿ · n · n is 4 · 10⁸ at n = 20, so keep the inner loop tight.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Delivery rounds', md: 'The exact best round for a small number of stops.' },
+        { place: 'Giving out jobs', md: 'One person per job, when each pair has its own cost.' },
+        { place: 'Building a team', md: 'The fewest people who together have every skill on a list.' },
+      ],
+    },
     { t: 'check', ids: ['dp3-q-bm-ops', 'dp3-q-bm-size', 'dp3-q-bm-order', 'dp3-q-bm-limit', 'dp3-q-bm-fill'] },
     {
       t: 'deeper',
@@ -148,11 +188,37 @@ export const subsetDp: Page = {
   id: 'subset-dp',
   title: 'Subsets of subsets',
   summary: 'Walk every subset of a mask with one line, and add f over all subsets of every set in n · 2ⁿ steps instead of 3ⁿ.',
-  minutes: 12,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
-      md: 'Some bitmask DPs split a set into two parts: best[S] = min over parts T of S of best[T] + best[S − T]. That needs every subset of every set. How do you list the subsets of 1011 without testing all 16 numbers?',
+      md: 'Four friends are numbered 0 to 3, and friends 0, 1 and 3 want to go in two cars. You need every way to split them. As a mask the group is 1011. How do you list just its subgroups, without testing all 16 numbers?',
+    },
+    {
+      t: 'why',
+      problem: 'The last lesson added one item at a time. Some problems must split a set into two **whole groups** at once: best[S] = min over parts T of best[T] + best[S − T].',
+      first: 'For each set S, go through all 2ⁿ masks and keep the ones that fit inside S.',
+      hurts: 'For 15 people, that is 32,768 × 32,768: over 100 crore tests, and nearly all of them fail.',
+      idea: 'Step from one subgroup **straight to the next**, and touch only masks that fit. And if you only need a total over all subgroups, share the additions between sets.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Submask', md: 'A mask that uses only bits which are 1 in the bigger mask.' },
+        { term: 'Superset', md: 'The other direction: a set that contains this one.' },
+        { term: 'AND, written &', md: 'Keeps a bit only where both numbers have a 1.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The subgroups of 101 (friends 2 and 0), by hand',
+      items: [
+        { title: 'Start with the whole group', md: '101.' },
+        { title: 'Subtract 1 and keep the allowed bits', md: '101 − 1 = 100. It fits: 100.' },
+        { title: 'Again', md: '100 − 1 = 011. Only bit 0 is allowed, so it becomes 001.' },
+        { title: 'Again', md: '001 − 1 = 000: the empty group. Stop.' },
+        { title: 'Count', md: '101, 100, 001, 000. Four subgroups in four steps, with no failed test.' },
+      ],
     },
     {
       t: 'viz',
@@ -227,6 +293,14 @@ void sos(long long *F, int n) {
       kind: 'pitfall',
       md: 'The bit loop must be the **outer** loop. With the mask outside, a value can be added twice along two orders of bits, and the sums come out too large.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Splitting into teams', md: 'Dividing people into groups when each possible group has its own score.' },
+        { place: 'Batches', md: 'Packing tasks into runs, when each run can hold only certain tasks together.' },
+        { place: 'Counting matches', md: 'How many records have only features from a given list? One sum over subsets answers it for every list.' },
+      ],
+    },
     { t: 'check', ids: ['dp3-q-sub-count', 'dp3-q-sub-3n', 'dp3-q-sos-loop', 'dp3-q-sos-super', 'dp3-q-sub-fill'] },
     {
       t: 'deeper',
@@ -253,11 +327,38 @@ export const digitDp: Page = {
   id: 'digit-dp',
   title: 'Digit DP',
   summary: 'Count numbers up to N with a digit property. Walk N digit by digit; the moment you go below it, the rest is free and is looked up.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
       md: 'How many numbers from 0 to 10¹⁸ have digit sum 50? Checking each one is impossible. But a number is just a string of digits, and the digits after the first difference from N can be anything.',
+    },
+    {
+      t: 'why',
+      problem: 'You must count the numbers up to a limit that follow a rule about their **digits**, and the limit may have 18 digits.',
+      first: 'Loop from 0 to the limit and test each number.',
+      hurts: 'At a hundred crore numbers a second, 10¹⁸ numbers would take over 30 years.',
+      idea: 'Build the numbers digit by digit. The moment a digit is smaller than the limit\'s digit, everything after it is **free**, and a free tail can be counted without listing it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Limit N', md: 'The largest number we may count.' },
+        { term: 'Tight', md: 'So far every digit equals the limit\'s digit, so the next one may not pass it.' },
+        { term: 'Free', md: 'The number is already below the limit, so the remaining digits can be anything.' },
+        { term: 'Leading zeros', md: 'Zeros in front, so that all numbers have the same length: 7 becomes 007.' },
+      ],
+    },
+    { t: 'viz', algo: 'dp3-digit-boxes', caption: 'Counting 0 to 352 in three blocks. Watch when the later boxes become free.' },
+    {
+      t: 'steps',
+      title: 'Two-digit practice: numbers up to 42 with digit sum 5',
+      items: [
+        { title: 'First digit 0, 1, 2 or 3', md: 'All are below 4, so the second digit is free. It must be 5, 4, 3 or 2.' },
+        { title: 'Count them', md: '05, 14, 23, 32: one each, so 4 numbers.' },
+        { title: 'First digit 4', md: 'Still tight: the second digit may be at most 2. We need 1, which is allowed: 41.' },
+        { title: 'Total', md: '5 numbers. We looked at first digits, not at 43 numbers.' },
+      ],
     },
     {
       t: 'viz',
@@ -369,6 +470,14 @@ long long count_up_to(long long N, int S) {
       kind: 'pitfall',
       md: 'Memoise only the **not tight** states, or key the memo by tight too: a tight state allows fewer digits, so sharing its answer with a free one is wrong. And when leading zeros matter (no equal neighbours, "contains a 0"), add a "started" flag.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Number plates and PINs', md: 'How many codes in a range avoid a certain pattern?' },
+        { place: 'Meter readings', md: 'How many readings up to a value contain a given digit?' },
+        { place: 'Contest problems', md: '"How many numbers from A to B…" with a huge B is nearly always this idea.' },
+      ],
+    },
     { t: 'check', ids: ['dp3-q-digit-tight', 'dp3-q-digit-range', 'dp3-q-digit-state', 'dp3-q-digit-zeros', 'dp3-q-digit-cost'] },
     {
       t: 'deeper',
@@ -395,11 +504,37 @@ export const treeDp: Page = {
   id: 'tree-dp',
   title: 'DP on trees',
   summary: 'Solve every subtree from its children\'s answers. One pass, children first, and each node returns a small tuple of answers.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'A company party: each employee has a fun score, but nobody comes if their direct boss comes. Which guests give the most fun? The org chart is a tree, and every subtree is a smaller copy of the same question.',
+    },
+    {
+      t: 'why',
+      problem: 'Data often has a boss-and-team shape: companies, folders, family trees. A decision about one person affects the people directly above and below.',
+      first: 'Try every guest list, and drop those where a boss and a direct report both come.',
+      hurts: '50 employees give over 10¹⁵ guest lists. The director cannot judge them, and neither can a computer.',
+      idea: 'Ask each **manager** for the best result of their own team. They ask the people below them the same question, down to those who have no team.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Tree', md: 'Items joined so that each has one parent, except the root at the top.' },
+        { term: 'Subtree', md: 'One node together with everything below it.' },
+        { term: 'Leaf', md: 'A node with nobody below it.' },
+        { term: 'Post-order', md: 'Finishing all the children before their parent.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'A manager (fun 5) with two reports (fun 4 and 3)',
+      items: [
+        { title: 'Each report answers first', md: '"4 if I come, 0 if I don\'t." "3 if I come, 0 if I don\'t."' },
+        { title: 'The manager comes', md: 'Both reports stay away: 5 + 0 + 0 = 5.' },
+        { title: 'The manager stays away', md: 'Each report gives their better number: 4 + 3 = 7.' },
+        { title: 'Pass both numbers up', md: 'The boss above needs 5 and 7, because the boss\'s own choice decides which one may be used.' },
+      ],
     },
     {
       t: 'viz',
@@ -527,6 +662,14 @@ long long max_independent(int n, const int *val, const int *start, const int *to
       kind: 'pitfall',
       md: 'A path-shaped tree of 2 · 10⁵ nodes makes recursion 2 · 10⁵ calls deep, which overflows the stack in Java, Python and often C++. Visit nodes in DFS order with your own stack, then process that order backwards, as the code does.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Folder sizes', md: 'A folder\'s size is its own files plus the sizes its subfolders report.' },
+        { place: 'Company budgets', md: 'Each department adds up its teams before reporting upwards.' },
+        { place: 'Network cables', md: 'The longest path in a tree-shaped network shows the worst delay between two machines.' },
+      ],
+    },
     { t: 'check', ids: ['dp3-q-tree-why2', 'dp3-q-tree-order', 'dp3-q-tree-value', 'dp3-q-tree-diam-rule', 'dp3-q-tree-fill'] },
     {
       t: 'deeper',
@@ -553,11 +696,37 @@ export const rerooting: Page = {
   id: 'rerooting',
   title: 'Rerooting',
   summary: 'The answer for every node as the root, in O(n): one pass down for the root, one pass across to move the root edge by edge.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'Where should a town put its hospital so that the total distance to all houses is smallest? You need the sum of distances from every node, not just one. Running a search from each node is O(n²): 10¹⁰ steps for 10⁵ houses.',
+    },
+    {
+      t: 'why',
+      problem: 'A tree DP gives the answer for **one** chosen root. But the town has 10⁵ houses, and you want the best place among all of them.',
+      first: 'Take each house in turn as the root and run the whole tree DP again.',
+      hurts: '10⁵ runs over 10⁵ houses are 10¹⁰ steps. Yet two neighbouring houses have almost the same answer.',
+      idea: 'Work out one house fully. Then walk to the house **next door** and correct only what changed by crossing that one street.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Root', md: 'The node we treat as the top. Any node of a tree can play this part.' },
+        { term: 'size[c]', md: 'How many nodes are in the subtree of c, with c itself.' },
+        { term: 'Down answer', md: 'What a node knows from its own subtree.' },
+        { term: 'Up answer', md: 'What the rest of the tree, outside that subtree, tells it.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Four houses in a line: A, B, C, D',
+      items: [
+        { title: 'Stand at A', md: 'The distances are 1, 2 and 3. Total 6.' },
+        { title: 'Walk to B', md: 'B, C and D are each 1 closer: −3.' },
+        { title: 'Look behind you', md: 'Only A is now 1 farther: +1.' },
+        { title: 'The new total', md: '6 − 3 + 1 = 4. Check from B: 1 + 1 + 2 = 4. No new search was needed.' },
+      ],
     },
     {
       t: 'viz',
@@ -686,6 +855,14 @@ void sum_of_distances(int n, const int *order, const int *par,
       t: 'callout',
       kind: 'pitfall',
       md: 'Sums of distances reach about n²/2 = 5 · 10⁹ for n = 10⁵, past a 32-bit int. Use 64-bit integers for every sum.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Choosing a site', md: 'A hospital, warehouse or server placed so that total travel is smallest.' },
+        { place: 'Meeting points', md: 'The house from which even the farthest friend has the shortest trip.' },
+        { place: 'Any "for every node" question', md: 'If one root is easy on a tree, all roots are usually possible in the same time.' },
+      ],
     },
     { t: 'check', ids: ['dp3-q-rr-why', 'dp3-q-rr-formula', 'dp3-q-rr-top2', 'dp3-q-rr-passes', 'dp3-q-rr-fill'] },
     {

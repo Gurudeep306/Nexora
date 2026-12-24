@@ -49,7 +49,8 @@ compare the additions                // @done`,
         const before = sum
         sum += x
         S.clear().role(i, 'active')
-        T.clear().set(i, sum).role(i, 'new')
+        T.clear().set(i, sum)
+        T.role(i, 'new')
         t.step('write', i ? `Day ${i + 1}: yesterday's ${before} plus today's ${x} is ${sum}. Two numbers read, however long the month is.` : `Day 1: write down ${sum}.`, { 'numbers read': fast })
       })
       S.clear()
@@ -107,7 +108,9 @@ one more item doubles the number of bags       // @done`,
             worth += V[i]
           }
         }
-        g.set(m, n, kg).set(m, n + 1, worth).clear()
+        g.set(m, n, kg)
+        g.set(m, n + 1, worth)
+        g.clear()
         for (const r of heavy) for (let c = 0; c < n + 2; c++) g.role(r, c, 'dim')
         if (kg > C) {
           heavy.push(m)

@@ -6,11 +6,38 @@ export const huffman: Page = {
   id: 'huffman',
   title: 'Huffman coding and greedy with a heap',
   summary: 'Join the two lightest, again and again: the best prefix code, cheapest rope joins, and more.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'A file has 100 letters: 45 A, 13 B, 12 C, 16 D, 9 E and 5 F. With 3 bits per letter it needs 300 bits. Can frequent letters get shorter codes, and rare ones longer, so the total drops?',
+    },
+    {
+      t: 'why',
+      problem: 'A computer stores letters as 0s and 1s. With six letters, every letter gets a 3-bit code, because 2 bits make only four different patterns.',
+      first: 'Give every letter a code of the same length. It is simple, and easy to read back.',
+      hurts: 'A appears 45 times and F only 5 times, yet both cost 3 bits every time. The most common letter wastes the most space.',
+      idea: 'Let common letters have **short** codes and rare letters **long** ones. To decide who goes deep, keep joining the two rarest.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Bit', md: 'One 0 or 1, the smallest piece of stored data.' },
+        { term: 'Frequency', md: 'How many times a letter appears.' },
+        { term: 'Prefix code', md: 'A set of codes in which no code is the beginning of another.' },
+        { term: 'Min-heap', md: 'A structure that hands you the smallest item quickly, in O(log n) steps.' },
+      ],
+    },
+    { t: 'viz', algo: 'gr-bit-bill', caption: 'Watch the two bills grow side by side. Which letters pay for the saving?' },
+    {
+      t: 'steps',
+      title: 'Why the codes must be chosen with care',
+      items: [
+        { title: 'Try short codes for everyone', md: 'Say A = 0, B = 1 and C = 01.' },
+        { title: 'Read back 01', md: 'Is it C, or A followed by B? Nobody can tell. The file is ruined.' },
+        { title: 'Find the reason', md: 'The code of A is the beginning of the code of C.' },
+        { title: 'Put letters only at the ends of a tree', md: 'Go left for 0, right for 1, and stop at a letter. No letter sits on the way to another, so every file reads back in one way.' },
+      ],
     },
     {
       t: 'viz',
@@ -134,6 +161,14 @@ long long join_cost(const long long *w, int n) {
       kind: 'tip',
       md: 'A heap turns many greedy ideas into code: "always take the cheapest / richest / earliest-ending thing available **now**". Course deadlines, project capital and refuelling stops all work this way (see the practice problems).',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'ZIP and PNG files', md: 'Both use the DEFLATE method, which ends with Huffman codes.' },
+        { place: 'JPEG photos', md: 'The usual kind of JPEG stores its numbers with Huffman codes.' },
+        { place: 'Joining files or ropes', md: 'When a join costs the total size, joining the two smallest first is the cheapest plan.' },
+      ],
+    },
     { t: 'check', ids: ['gr-q-huffman-total', 'gr-q-prefix-code', 'gr-q-huffman-heap', 'gr-q-rope-order', 'gr-q-huffman-depth'] },
     {
       t: 'deeper',
@@ -163,11 +198,36 @@ export const greedySweeps: Page = {
   id: 'greedy-sweeps',
   title: 'Greedy scans: candy, cuts and digits',
   summary: 'One pass per rule, cutting as early as allowed, and keeping the smallest digits in front.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
       md: 'Children stand in a line with ratings. Each gets at least one sweet, and a child rated higher than a neighbour must get more than that neighbour. What is the fewest sweets in total?',
+    },
+    {
+      t: 'why',
+      problem: 'A line of items has rules between **neighbours**. Each child\'s sweets depend on the left child and the right child, and theirs depend on their own neighbours.',
+      first: 'Give everyone one sweet. Then look for a broken rule, add a sweet, and look again until nothing is broken.',
+      hurts: 'Fixing one child can break the next, so you go up and down the line many times. A long line can need about n passes over n children.',
+      idea: 'Take **one rule at a time**, in the direction where the neighbour is already settled. One pass left to right, one pass right to left, and it is finished.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Scan, or sweep', md: 'Walking once along the line and doing a little work at each item.' },
+        { term: 'Pass', md: 'One complete scan from one end to the other.' },
+        { term: 'Stack', md: 'A pile where you add and remove only at the top. It is used here to take back the latest digit.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Four children rated 2, 4, 3, 1',
+      items: [
+        { title: 'Everyone gets one', md: '1 1 1 1.' },
+        { title: 'Left to right', md: 'A child rated higher than the left neighbour gets one more than that neighbour. Only the second child does: 1 2 1 1.' },
+        { title: 'Right to left', md: 'The third child beats the fourth, so gets 2. The second beats the third, so needs at least 3: 1 3 2 1.' },
+        { title: 'Check both rules', md: 'Every higher child has more than a lower neighbour. Total 7, after just two passes.' },
+      ],
     },
     {
       t: 'viz',
@@ -245,6 +305,14 @@ export const greedySweeps: Page = {
       md: '**Smallest number after removing k digits.** The leftmost digit matters most. Whenever a digit is bigger than the one after it, removing it makes the number smaller. A stack does this in one pass.',
     },
     { t: 'viz', algo: 'gr-remove-digits', caption: 'The stack keeps the digits we hold. A smaller new digit pushes bigger ones out while removals remain.' },
+    {
+      t: 'world',
+      items: [
+        { place: 'Rain water between buildings', md: 'The water above each spot depends on the tallest wall on each side: one pass from each side.' },
+        { place: 'Cutting a log into sessions', md: 'Keep stretching the current piece while something ties it to what follows, then cut.' },
+        { place: 'Rounding down a number', md: 'Keeping the smallest digits in front is what makes the whole number small.' },
+      ],
+    },
     { t: 'check', ids: ['gr-q-candy-one-pass', 'gr-q-partition-out', 'gr-q-remove-digits', 'gr-q-scan-why-max', 'gr-q-remove-tail'] },
     {
       t: 'deeper',
@@ -279,11 +347,37 @@ export const greedyFails: Page = {
   id: 'greedy-fails',
   title: 'When greedy fails',
   summary: 'Coins 1, 3, 4 and whole-item knapsacks: how to catch a wrong greedy before it costs you.',
-  minutes: 12,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
       md: 'A country has coins of 1, 3 and 4. You must pay 6. The greedy rule, "largest coin that fits", takes 4, then 1, then 1. Is three coins the best?',
+    },
+    {
+      t: 'why',
+      problem: 'Greedy is fast and feels right, so it is tempting to use it everywhere. Some problems punish that, and the program gives **no error**, just a worse answer.',
+      first: 'Test the rule on one example. It works, so trust it.',
+      hurts: 'With coins 1, 3 and 4, greedy is perfect for 1, 2, 3, 4 and 5. It fails at 6. One lucky example proves nothing.',
+      idea: 'Try to **break** your own rule before you trust it. Ask of each choice: can taking this now spoil something better later?',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Counterexample', md: 'One input where the rule gives a worse answer than the best. One is enough to kill the rule.' },
+        { term: 'Brute force', md: 'Trying every possibility. Slow, but always right, so it is good for checking.' },
+        { term: 'Dynamic programming', md: 'Solving every smaller case once and building on the answers. The next chapters teach it.' },
+      ],
+    },
+    { t: 'viz', algo: 'gr-near-road', caption: 'At each place the driver sees only the next road. Compare the two totals at the end.' },
+    {
+      t: 'steps',
+      title: 'Break a rule by hand: a bag that holds 4 kg',
+      items: [
+        { title: 'The items', md: 'A lamp of 3 kg worth ₹90, and two books of 2 kg worth ₹50 each.' },
+        { title: 'The greedy rule', md: 'Best value per kilo first. The lamp gives ₹30 per kilo, a book ₹25.' },
+        { title: 'Greedy packs', md: 'The lamp goes in. 1 kg is left, and no book fits. Worth ₹90.' },
+        { title: 'The better bag', md: 'Two books fill all 4 kg. Worth ₹100. The best-looking item left a hole that nothing could fill.' },
+      ],
     },
     {
       t: 'viz',
@@ -365,6 +459,14 @@ for (int test = 0; test < 10000; test++) {
       t: 'callout',
       kind: 'interview',
       md: 'If you propose a greedy rule, the interviewer will often reply with a counterexample. Test your rule on 2 or 3 tiny cases **before** you say it out loud.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Loading a truck', md: 'Whole boxes leave gaps, so the best box for its weight may not belong in the best load.' },
+        { place: 'Choosing a route', md: 'The shortest next road can lead to a long way round. Route finders compare whole trips.' },
+        { place: 'Foreign or invented coins', md: 'Real coin systems are usually built so that greedy works. A puzzle\'s coins may not be.' },
+      ],
     },
     { t: 'check', ids: ['gr-q-which-greedy', 'gr-q-fractional-vs-01', 'gr-q-coin-system', 'gr-q-counterexample', 'gr-q-fail-signal'] },
     {

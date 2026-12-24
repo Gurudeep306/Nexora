@@ -127,7 +127,8 @@ the next queen must use what is left // @left`,
           for (let c = 0; c < N; c++)
             if ((r !== R || c !== C) && hit(r, c) && !gone.has(`${r},${c}`)) {
               gone.add(`${r},${c}`)
-              g.set(r, c, '×').role(r, c, 'dim')
+              g.set(r, c, '×')
+              g.role(r, c, 'dim')
               k++
             }
         return k

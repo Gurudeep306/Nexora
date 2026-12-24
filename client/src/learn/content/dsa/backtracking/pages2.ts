@@ -6,11 +6,37 @@ export const nQueens: Page = {
   id: 'n-queens',
   title: 'N-queens',
   summary: 'Place n queens so none attacks another: one per row, and O(1) attack checks.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'Put 4 queens on a 4 × 4 chessboard so that no two share a row, a column or a diagonal. Trying every way to place 4 queens on 16 squares means 1,820 boards. Can we look at far fewer?',
+    },
+    {
+      t: 'why',
+      problem: 'Each piece you place takes squares away from all the others. You need a full set of pieces in which nobody disturbs anybody.',
+      first: 'Try every way to choose 4 squares out of 16, and check each board for clashes.',
+      hurts: '1,820 boards for size 4. For the normal 8 × 8 board it is over 440 crore, and almost every one is wrong after two queens.',
+      idea: 'Place **one queen at a time, one per row**, and refuse an attacked square at once. When a row has no safe square, move the queen before it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Diagonal', md: 'A slanting line of squares. Each square lies on one "/" and one "\\" diagonal.' },
+        { term: 'Attack', md: 'A queen attacks every square on her row, her column and her two diagonals.' },
+        { term: 'Safe square', md: 'A square that no queen placed so far attacks.' },
+      ],
+    },
+    { t: 'viz', algo: 'bk-queen-reach', caption: 'One queen on a 4 × 4 board. Watch how few squares she leaves for the others.' },
+    {
+      t: 'steps',
+      title: 'Get stuck once, by hand (4 × 4 board)',
+      items: [
+        { title: 'Row 0', md: 'Put a queen in the corner, column 0.' },
+        { title: 'Row 1', md: 'Column 0 is attacked, and column 1 lies on her diagonal. Try column 2.' },
+        { title: 'Row 2', md: 'Column 0 is taken from above. Columns 1, 2 and 3 are attacked by the second queen. No safe square.' },
+        { title: 'What this tells us', md: 'No queen in rows 2 and 3 can repair this, so we need not try any. Go back to row 1 and use column 3.' },
+      ],
     },
     {
       t: 'viz',
@@ -106,6 +132,14 @@ int place(int r) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Exam timetables', md: 'Two exams with a common student cannot share a slot. Each exam placed forbids slots for others.' },
+        { place: 'Radio channels', md: 'Towers close to each other must not use the same channel.' },
+        { place: 'Seating plans', md: 'Placing students so that nobody sits near someone with the same question paper.' },
+      ],
+    },
     { t: 'check', ids: ['bk-q-queens-diag-rule', 'bk-q-queens-count4', 'bk-q-queens-flags', 'bk-q-queens-fill'] },
     {
       t: 'deeper',
@@ -135,11 +169,37 @@ export const sudoku: Page = {
   id: 'sudoku',
   title: 'Sudoku and constraint search',
   summary: 'Fill a grid one cell at a time, refuse digits that break a rule, and back up from dead ends.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
       md: 'Each row, column and box of a sudoku must hold every digit once. A newspaper puzzle has about 50 empty cells. Trying all 9⁵⁰ fillings is hopeless. How does a program solve it in a blink?',
+    },
+    {
+      t: 'why',
+      problem: 'A grid of blanks must be filled, each blank has a few possible values, and every value you write forbids others.',
+      first: 'Fill all the blanks somehow, check the whole grid, and try again if it is wrong.',
+      hurts: '50 blanks with 9 digits each give a number with 48 digits. Even at a hundred crore grids a second, the universe is not old enough.',
+      idea: 'Check **before** writing, not after filling. A digit that breaks a rule now can never become right later.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Constraint', md: 'A rule the answer must obey, such as "no digit twice in a row of the grid".' },
+        { term: 'Candidate', md: 'A value that breaks no rule for this cell right now.' },
+        { term: 'Constraint search', md: 'Filling variables one by one, using only candidates, and undoing when one has none left.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'One cell of a 4 × 4 sudoku, by hand',
+      items: [
+        { title: 'Look along the row', md: 'It already holds 2. Cross out 2.' },
+        { title: 'Look down the column', md: 'It holds 4. Cross out 4.' },
+        { title: 'Look in the 2 × 2 box', md: 'It holds 2 and 1. Cross out 1.' },
+        { title: 'What is left', md: 'Only 3. Write it in: this is not a guess, it is forced.' },
+        { title: 'When two digits are left', md: 'Write one in pencil and carry on. If some later cell has nothing left, rub out back to here and use the other.' },
+      ],
     },
     {
       t: 'viz',
@@ -234,6 +294,14 @@ int solve(int pos) {
       kind: 'pitfall',
       md: 'Fill the three flag tables from the **given** digits before searching. Forgetting one table, or the box index `r / 3 * 3 + c / 3`, gives a "solution" that breaks the rules.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Timetables', md: 'Each class is a blank, each free slot a candidate, and every clash rule a constraint.' },
+        { place: 'Colouring a map', md: 'Neighbouring states must get different colours: the same search with colours in place of digits.' },
+        { place: 'Shift planning', md: 'Who works when, with rules about rest, skills and leave.' },
+      ],
+    },
     { t: 'check', ids: ['bk-q-sudoku-box', 'bk-q-sudoku-mrv', 'bk-q-sudoku-return', 'bk-q-sudoku-candidates'] },
     {
       t: 'deeper',
@@ -263,11 +331,36 @@ export const gridsAndStrings: Page = {
   id: 'word-search',
   title: 'Word search and string building',
   summary: 'Walk a grid without reusing cells, and build strings where counters decide each choice.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
       md: 'A word puzzle hides SEE in a grid of letters. You may move up, down, left or right, and may not use a square twice. From each S, which way should you walk?',
+    },
+    {
+      t: 'why',
+      problem: 'A path has to spell something, and it may not step on its own trail. From each square you see only the four squares around it.',
+      first: 'List every path of the right length in the grid, and read each one to see if it spells the word.',
+      hurts: 'From one square there are about 3 new ways at each step. A word of 10 letters gives nearly 20,000 paths from **each** starting square.',
+      idea: 'Read while you walk. If the next letter is wrong, stop there. Mark the squares on your trail, and un-mark them when you step back.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Neighbour', md: 'A square that touches this one: up, down, left or right.' },
+        { term: 'Mark and un-mark', md: 'Writing "in use" on a square while it is on the path, and wiping it off when you leave.' },
+        { term: 'DFS, depth-first search', md: 'Going as deep as possible along one way before trying another.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Find CAT with your finger. Row 0 is C A S, row 1 is A T O',
+      items: [
+        { title: 'Start on C at the top left', md: 'The next letter must be A. There is one to the right and one below.' },
+        { title: 'Go right to A', md: 'Now T is needed. The neighbours are S, T below, and C, which is under your trail.' },
+        { title: 'Go down to T', md: 'The word is complete.' },
+        { title: 'If T had not been there', md: 'Slide back to C, un-mark that A, and try the A below. Its right neighbour is the same T.' },
+      ],
     },
     {
       t: 'viz',
@@ -346,6 +439,14 @@ export const gridsAndStrings: Page = {
       caption: 'Faded nodes are refused by a counter. Every leaf is balanced.',
       ask: [{ at: 'leaf', nth: 1, q: 'bk-q-parens-count' }],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Word games', md: 'Finding which dictionary words can be traced on a board of letters.' },
+        { place: 'Circuit boards', md: 'A wire must reach its pin without crossing itself.' },
+        { place: 'Code editors', md: 'Building only balanced brackets is the same idea: refuse a step the moment it cannot be right.' },
+      ],
+    },
     { t: 'check', ids: ['bk-q-word-unmark', 'bk-q-word-cost', 'bk-q-parens-rule', 'bk-q-letter-combos'] },
     {
       t: 'deeper',
@@ -376,11 +477,37 @@ export const pruning: Page = {
   id: 'pruning',
   title: 'Pruning: cut the tree early',
   summary: 'Check partial answers, order choices well and break symmetry, so most of the tree is never built.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
       md: 'Split the string "abba" into pieces that each read the same backwards. You could try all 2³ ways to cut it, then test each. Or you could refuse a piece the moment it is not a palindrome. Which builds less?',
+    },
+    {
+      t: 'why',
+      problem: 'Your search is correct, but it never finishes. With 3 options at each of 15 steps there are over 1.4 crore endings.',
+      first: 'Write faster code, or run it on a faster machine.',
+      hurts: 'Code that is ten times faster buys you about two more steps. The tree triples every time, so speed alone always loses.',
+      idea: 'Make the **tree** smaller. Refuse a branch as soon as it cannot lead to an answer, and do it as near the top as you can.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Prune', md: 'To cut a branch of the search tree, so that nothing below it is ever built.' },
+        { term: 'Partial answer', md: 'The choices made so far, before the answer is complete.' },
+        { term: 'Symmetry', md: 'Two branches that would give the same answers with the names swapped.' },
+        { term: 'Palindrome', md: 'A word that reads the same in both directions, such as "level".' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'How much one cut saves (3 options, 15 steps)',
+      items: [
+        { title: 'Cut after 1 choice', md: 'A third of the whole tree is gone: about 48 lakh endings.' },
+        { title: 'Cut after 5 choices', md: 'About 59,000 endings are gone.' },
+        { title: 'Cut after 14 choices', md: 'Only 3 endings are gone.' },
+        { title: 'The lesson', md: 'The earlier you can say no, the more you save. So test as early as possible, and put the choices most likely to fail first.' },
+      ],
     },
     {
       t: 'viz',
@@ -464,6 +591,14 @@ export const pruning: Page = {
     }
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Chess programs', md: 'They skip whole lines of play that a sensible opponent would never allow. The method is called alpha-beta pruning.' },
+        { place: 'Packing and loading', md: 'Trying big boxes first shows quickly that a plan cannot work.' },
+        { place: 'Puzzle solvers', md: 'Filling the most limited cell first is what makes hard sudokus quick.' },
+      ],
     },
     { t: 'check', ids: ['bk-q-prune-kinds', 'bk-q-largest-first', 'bk-q-pal-prune', 'bk-q-when-dp'] },
     {

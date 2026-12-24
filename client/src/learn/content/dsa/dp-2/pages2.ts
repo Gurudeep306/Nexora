@@ -6,11 +6,37 @@ export const partitionDp: Page = {
   id: 'partition-dp',
   title: 'Partition DP',
   summary: 'Cut a sequence into pieces. The state is a prefix, and the choice is where the last piece begins.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'A search box gets "catsandog" with no spaces. Can it be split into dictionary words (cat, cats, and, sand, dog, og)? Trying every split point is 2⁸ ways. One question per prefix is enough.',
+    },
+    {
+      t: 'why',
+      problem: 'A sequence must be **cut into pieces**: letters into words, a paragraph into lines, boards among painters. Each piece must obey a rule or has a cost.',
+      first: 'Go from the left and cut as soon as a piece looks right.',
+      hurts: 'A cut that looks right may ruin the rest, and you find out much later. Trying every set of cuts doubles with each letter.',
+      idea: 'Every way of cutting has a **last piece**. Choose where it starts, and everything before it is a shorter sequence, already solved.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Partition', md: 'A way to cut a sequence into pieces that follow each other and use everything.' },
+        { term: 'Prefix of length j', md: 'The first j items. The state is "how good can the first j be?"' },
+        { term: 'Prefix sums', md: 'Running totals, which give the sum of any block with one subtraction.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Read "iamin" with the words i, am, in, a',
+      items: [
+        { title: 'Nothing at all', md: 'The empty beginning is always fine: T.' },
+        { title: '"i"', md: 'It is a word, and nothing is before it: T.' },
+        { title: '"ia"', md: 'The last word can be a, and "i" was fine: T.' },
+        { title: '"iam"', md: 'The last word can be am, and "i" was fine: T.' },
+        { title: '"iami" and "iamin"', md: 'Both work: i after "iam", and in after "iam". So the whole text can be read.' },
+      ],
     },
     {
       t: 'viz',
@@ -101,6 +127,14 @@ int word_break(const char *s, int maxLen) {
       kind: 'pitfall',
       md: 'Greedy "take the longest word that fits" fails. With the words a, aa and aab, on "aaab" it takes "aa", then "a", and is stuck on "b", while a | aab works.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Hashtags', md: 'Finding the words inside #incredibleindia.' },
+        { place: 'Line breaking', md: 'TeX chooses the line breaks of a whole paragraph together, so that the spacing looks even.' },
+        { place: 'Sharing work in order', md: 'Giving chapters to readers, or scenes to editors, so that nobody gets far too much.' },
+      ],
+    },
     { t: 'check', ids: ['dp2-q-part-state', 'dp2-q-wb-count', 'dp2-q-part-greedy', 'dp2-q-painters-rule', 'dp2-q-part-fill'] },
     {
       t: 'deeper',
@@ -127,11 +161,39 @@ export const stockStateMachine: Page = {
   id: 'stock-state-machine',
   title: 'State machines: buying and selling',
   summary: 'When the past matters only through a small fact (holding a share or not, trades left), make that fact part of the state.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
       md: 'Prices for six days: 7 1 5 3 6 4. Buy once, sell once later. Most people try every pair of days, O(n²). One pass is enough if you remember the right thing. What is the best profit?',
+    },
+    {
+      t: 'why',
+      problem: 'Decisions come day after day, and what you may do today depends on what you did **before**: you can only sell what you hold, or must wait after a sale.',
+      first: 'Write down every possible story of buying, selling and waiting, and compare the profits.',
+      hurts: 'Three options a day for 30 days is over 10¹⁴ stories.',
+      idea: 'Two people who both hold a share tonight face the same future, whatever their past. So keep **one number per situation**: the best profit of anyone who is in it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'State machine', md: 'A few situations, and the moves allowed between them.' },
+        { term: 'Hold, sold, rest', md: 'You own a share; you sold one today; you own nothing and may buy.' },
+        { term: 'Cooldown', md: 'A day you must wait after selling, before you buy again.' },
+        { term: 'Trade', md: 'One buy and its later sale.' },
+      ],
+    },
+    { t: 'viz', algo: 'dp2-day-states', caption: 'One trader\'s week. Follow the lit circle: every night ends in one of three places.' },
+    {
+      t: 'steps',
+      title: 'Two nights by hand: prices 2 then 5',
+      items: [
+        { title: 'Night 1, holding', md: 'We bought at 2: money −2.' },
+        { title: 'Night 1, not holding', md: 'We did nothing: money 0.' },
+        { title: 'Night 2, just sold', md: 'We held last night and sell at 5: −2 + 5 = 3.' },
+        { title: 'Night 2, holding', md: 'Keep the old share (−2) or buy today (0 − 5 = −5). Keep −2, the better one.' },
+        { title: 'The rule', md: 'Each number tonight comes from last night\'s numbers, along an allowed move.' },
+      ],
     },
     {
       t: 'viz',
@@ -228,6 +290,14 @@ export const stockStateMachine: Page = {
       kind: 'pitfall',
       md: 'Update all states from **yesterday\'s** values. Writing hold first and then using the new hold for sold lets you buy and sell on the same day.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Traffic lights and lifts', md: 'Machines that are always in one situation and move by fixed rules.' },
+        { place: 'Network connections', md: 'A TCP connection moves through named states such as "listen" and "established".' },
+        { place: 'Work and rest', md: 'Planning shifts where a day off must follow a night shift.' },
+      ],
+    },
     { t: 'check', ids: ['dp2-q-sm-states', 'dp2-q-sm-simul', 'dp2-q-sm-unlimited', 'dp2-q-sm-fee', 'dp2-q-sm-k-cost'] },
     {
       t: 'deeper',
@@ -254,11 +324,38 @@ export const gameDp: Page = {
   id: 'game-dp',
   title: 'Game DP',
   summary: 'Two players, best play. A position is winning if some move leads to a losing one. Grundy numbers add games together.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
       md: 'Nine stones. Each turn, take 1, 3 or 4. Whoever cannot move loses. Do you want to go first? Both players play perfectly, so "hope" is no strategy. We need the truth about every pile size.',
+    },
+    {
+      t: 'why',
+      problem: 'Two people take turns, and the other one is trying to beat you. You want to know, before the first move, whether you can **force** a win.',
+      first: 'Follow every possible game to its end and see who wins.',
+      hurts: 'The same position is reached by many different games, so it is judged again and again. With 3 moves per turn, 20 turns give over 300 crore games.',
+      idea: 'Judge **positions**, not games. Start from the smallest one, where the result is plain, and let each bigger one look at the positions it can move to.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Position', md: 'Everything that matters about the game now. Here: how many stones are left.' },
+        { term: 'Winning (W)', md: 'The player to move can force a win.' },
+        { term: 'Losing (L)', md: 'Whatever the player to move does, the opponent can win.' },
+        { term: 'Perfect play', md: 'Both players always make a best move. Nobody hopes for a mistake.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The smallest piles, by hand (take 1, 3 or 4)',
+      items: [
+        { title: '0 stones', md: 'You cannot move, so you lose: L.' },
+        { title: '1 stone', md: 'Take it. The opponent faces 0, which is L. So 1 is W.' },
+        { title: '2 stones', md: 'You may only take 1, which leaves 1. That is W for the opponent. So 2 is L.' },
+        { title: '3 stones', md: 'Take all 3 and leave 0. So 3 is W.' },
+        { title: 'The pattern', md: 'Look for a move that hands over an L. If there is one, you win.' },
+      ],
     },
     {
       t: 'viz',
@@ -363,6 +460,14 @@ long long first_ahead(const long long *a, int n) {
       t: 'callout',
       kind: 'pitfall',
       md: 'Grabbing the bigger end is not optimal: on 8 15 3 7, taking 8 (bigger than 7) lets the opponent take 15. And a position with no moves is **losing**, not neutral.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Chess endings', md: 'Tables that play the last few pieces perfectly are built backwards from checkmate.' },
+        { place: 'Simple board games', md: 'Noughts and crosses can be judged completely this way: perfect play is a draw.' },
+        { place: 'Bidding and bargaining', md: 'Working backwards from the last round shows what to offer in the first.' },
+      ],
     },
     { t: 'check', ids: ['dp2-q-game-rule', 'dp2-q-game-mex', 'dp2-q-game-xor', 'dp2-q-game-diff', 'dp2-q-game-order'] },
     {

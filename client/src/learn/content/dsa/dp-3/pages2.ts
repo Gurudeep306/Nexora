@@ -6,11 +6,37 @@ export const dagDp: Page = {
   id: 'dag-dp',
   title: 'DP on DAGs',
   summary: 'Every DP is a walk over a directed acyclic graph of states. On a real DAG, topological order is the fill order.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
-      md: 'A course plan: each subject takes some weeks, and some subjects need others first. What is the longest chain of prerequisites? In a graph with cycles, longest path is NP-hard. With no cycles, it is one pass.',
+      md: 'A course plan: each subject takes some weeks, and some subjects need others first. Which chain of subjects, each one needing the one before, takes the longest? That chain decides how soon you can finish.',
+    },
+    {
+      t: 'why',
+      problem: 'Tasks depend on each other. You cannot start one before the ones it needs are done, and you want the longest chain, or the number of ways through.',
+      first: 'Follow every chain from start to end and measure it.',
+      hurts: 'Chains branch and meet again, so their number can double at each stage. The shared parts are measured over and over.',
+      idea: 'Settle a task only when **everything before it** is settled. Then one number per task is enough, and each arrow is used once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Directed graph', md: 'Dots (nodes) joined by arrows (edges). An arrow from A to B says A comes before B.' },
+        { term: 'Cycle', md: 'A path of arrows that leads back to where it started.' },
+        { term: 'DAG', md: 'A directed graph with no cycle: a directed **acyclic** graph.' },
+        { term: 'Topological order', md: 'A line-up of the nodes in which every arrow points forward.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Three tasks: A 2 weeks, B 3 weeks, C 4 weeks. C needs A and B',
+      items: [
+        { title: 'A and B need nothing', md: 'They finish after 2 and 3 weeks.' },
+        { title: 'C must wait for both', md: 'It can start only after the later one: week 3.' },
+        { title: 'C finishes', md: '3 + 4 = 7 weeks. The longest chain is B, then C.' },
+        { title: 'Why no cycle is allowed', md: 'If B also needed C, nobody could ever start. And with cycles, no fast method for longest simple paths is known.' },
+      ],
     },
     {
       t: 'viz',
@@ -117,6 +143,14 @@ long long longest_path(int n, const int *start, const int *to, const int *w,
       kind: 'pitfall',
       md: 'Counting paths overflows fast: a ladder of 64 diamonds has 2⁶⁴ paths. Problems ask for the count modulo 10⁹ + 7; reduce after every addition.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Project plans', md: 'The longest chain is called the critical path. A delay on it delays the whole project.' },
+        { place: 'Building software', md: 'Files are compiled in an order in which every needed part is ready.' },
+        { place: 'Spreadsheets', md: 'Each cell is worked out after the cells it uses. A circle gives an error.' },
+      ],
+    },
     { t: 'check', ids: ['dp3-q-dag-why', 'dp3-q-dag-cycle', 'dp3-q-dag-memo', 'dp3-q-dag-states', 'dp3-q-dag-order'] },
     {
       t: 'deeper',
@@ -143,11 +177,37 @@ export const monotonicQueueDp: Page = {
   id: 'monotonic-queue-dp',
   title: 'Monotonic queue optimisation',
   summary: 'When dp[i] takes the best of the last k values, a deque of falling values gives it in O(1), so O(n · k) becomes O(n).',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
       md: 'A board of squares with points, some negative. You start on the first, end on the last, and may jump 1 to k squares at a time. The best score on square i is its points plus the best score among the k squares before it.',
+    },
+    {
+      t: 'why',
+      problem: 'Each new answer needs the **largest of the last k answers**. The DP is right, but finding that largest value takes most of the time.',
+      first: 'For each square, look back over the last k scores and take the largest.',
+      hurts: 'With 10⁵ squares and k = 1,000, that is 10⁸ looks. Moving one square on changes only two scores in the window, and we still read all of them again.',
+      idea: 'Forget scores that can **never win again**. A newer score that is at least as high also stays longer, so the older one is useless.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Window', md: 'The last k squares. It slides one step right each time.' },
+        { term: 'Deque', md: 'A queue that lets you remove from both ends.' },
+        { term: 'Monotonic', md: 'Always going one way. Here the kept scores only fall from front to back.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Keep only possible winners: scores 5, 2, 4 with a window of 3',
+      items: [
+        { title: '5 arrives', md: 'Keep it.' },
+        { title: '2 arrives', md: 'It is lower, but 5 will leave first. 2 may win later, so keep both: 5 2.' },
+        { title: '4 arrives', md: '2 is older and lower, so it can never win again. Drop it: 5 4.' },
+        { title: 'Read the best', md: 'It is always at the front: 5.' },
+        { title: 'When 5 becomes too old', md: 'It leaves at the front, and 4 is ready without any search.' },
+      ],
     },
     {
       t: 'viz',
@@ -235,6 +295,14 @@ def best_score(a, k):
       kind: 'pitfall',
       md: 'Store **indices** in the deque, not values: you need the index to know when a square has left the window. And read the front only after removing the old squares.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Prices', md: 'The highest price of the last 30 days, updated every day.' },
+        { place: 'Sensors', md: 'The peak temperature of the last hour, with a new reading every second.' },
+        { place: 'Speeding up a DP', md: 'Any rule that says "the best of the last k states".' },
+      ],
+    },
     { t: 'check', ids: ['dp3-q-mq-why', 'dp3-q-mq-order', 'dp3-q-mq-cost', 'dp3-q-mq-when', 'dp3-q-mq-fill'] },
     {
       t: 'deeper',
@@ -260,11 +328,38 @@ export const divideConquerDp: Page = {
   id: 'divide-conquer-dp',
   title: 'Divide and conquer optimisation',
   summary: 'When the best split point only moves right as i grows, compute the middle i first and let its split bound both halves: O(n²) per row becomes O(n log n).',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'Split an array into g groups, in order, to make the sum of (group total)² as small as possible. The plain DP tries every start j of the last group for every i: O(g · n²). For n = 10⁴ and g = 100 that is 10¹⁰.',
+    },
+    {
+      t: 'why',
+      problem: 'You split a list, in order, into g groups that should be as even as possible. For every prefix, the DP looks for the best place to **start the last group**.',
+      first: 'For each prefix, try every starting place.',
+      hurts: '10⁴ prefixes, 10⁴ starts and 100 groups make 10¹⁰ steps. Most of those starts are nowhere near the best one.',
+      idea: 'As the prefix grows, the best start **never moves left**. So the best start of the middle prefix fences in the search for all the others.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Prefix i', md: 'The first i numbers.' },
+        { term: 'opt(i)', md: 'The start of the last group that gives the best answer for prefix i.' },
+        { term: 'Monotone', md: 'Moving in one direction only, or staying where it is.' },
+        { term: 'Squared total', md: 'The cost of a group. It punishes big groups: 10² = 100, but 5² + 5² = 50.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Watch the start move: split 3 3 3 3 … into two groups',
+      items: [
+        { title: 'Prefix of 2 numbers', md: 'Best is 3 and 3. The last group starts at number 2.' },
+        { title: 'Prefix of 4 numbers', md: 'Best is 6 and 6. The last group starts at number 3.' },
+        { title: 'Prefix of 6 numbers', md: 'Best is 9 and 9. The last group starts at number 4.' },
+        { title: 'Why it never goes back', md: 'A longer list makes the last group heavier. To even things out, its start can only move right or stay.' },
+        { title: 'How that helps', md: 'Know the best start for prefix 4, and prefix 2 never looks beyond it, while prefix 6 never looks before it.' },
+      ],
     },
     {
       t: 'viz',
@@ -356,6 +451,14 @@ void solve(int lo, int hi, int optLo, int optHi) {
       kind: 'pitfall',
       md: 'Check that opt really is monotone before using this. A quick test: run the plain O(n²) DP on random small inputs and assert opt(i) ≤ opt(i + 1). If it fails, the fast version silently returns wrong answers.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Printing', md: 'Splitting a long document across printers, in page order, so that they finish at about the same time.' },
+        { place: 'Grouping sorted data', md: 'Choosing class ranges, such as low, middle and high income, with the least spread in each.' },
+        { place: 'Storage', md: 'Cutting an ordered list of records into blocks of nearly equal load.' },
+      ],
+    },
     { t: 'check', ids: ['dp3-q-dc-cond', 'dp3-q-dc-cost', 'dp3-q-dc-ranges', 'dp3-q-dc-apply', 'dp3-q-dc-fill'] },
     {
       t: 'deeper',
@@ -382,11 +485,41 @@ export const convexHullTrick: Page = {
   id: 'convex-hull-trick',
   title: 'Convex hull trick',
   summary: 'When dp[i] = min over j of (a value from j) × (a value from i) + more, each j is a line and each i a point. Keep only the lower envelope.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
-      md: 'A frog hops along stones of increasing height. Jumping from stone j to stone i costs (h_i − h_j)² + C. The plain DP looks at every earlier stone: O(n²), too slow for 2 · 10⁵ stones. Expand the square and look at what depends on j.',
+      md: 'Three taxi plans: ₹10 plus ₹9 per km, ₹30 plus ₹5 per km, ₹60 plus ₹2 per km. For a given trip, which is cheapest? And if 2 lakh trips come in, must you compare all the plans for each of them?',
+    },
+    {
+      t: 'why',
+      problem: 'Each new answer picks the cheapest of many earlier options, and every option behaves like a taxi plan: a fixed charge plus a rate times a number.',
+      first: 'For each new answer, work out the cost of every earlier option.',
+      hurts: '2 lakh answers with up to 2 lakh options each make about 2 × 10¹⁰ steps.',
+      idea: 'As trips get longer, the winner only moves to **smaller rates**. So keep the plans in order, walk forward, and throw out plans that never win.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Line y = m·x + b', md: 'm is the rate (the slope) and b is the fixed charge (the intercept).' },
+        { term: 'Lower envelope', md: 'The lowest line at each x, joined together. Only plans on it ever win.' },
+        { term: 'Query', md: 'One question: which line is lowest at this x?' },
+      ],
+    },
+    { t: 'viz', algo: 'dp3-taxi', caption: 'Look at the cheapest cell in each column as the trip gets longer.' },
+    {
+      t: 'steps',
+      title: 'Where does one plan overtake the next?',
+      items: [
+        { title: 'A and B', md: '10 + 9x equals 30 + 5x at x = 5. Beyond 5 km, B is cheaper.' },
+        { title: 'B and C', md: '30 + 5x equals 60 + 2x at x = 10. Beyond 10 km, C is cheaper.' },
+        { title: 'Add a plan D: ₹50 plus ₹4 per km', md: 'At 10 km it costs 90, but B and C cost 80. It is dearer everywhere else too.' },
+        { title: 'Throw D away', md: 'It never wins, so no trip needs to look at it again.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: '**Now a DP.** A frog hops along stones of increasing height. Jumping from stone j to stone i costs (h_i − h_j)² + C, and the plain DP looks at every earlier stone. Expand the square, and each earlier stone turns into a taxi plan.',
     },
     {
       t: 'md',
@@ -511,6 +644,14 @@ long frog(long[] h, long C) {
       t: 'callout',
       kind: 'pitfall',
       md: 'The "useless line" test multiplies two differences of intercepts and slopes, which can pass 10¹⁸. Use 128-bit integers (`__int128` in C and C++), BigInt or BigInteger, or compare with care. A wrong pop here gives wrong answers on only a few large tests.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Phone and electricity plans', md: 'Finding the cheapest plan for each amount of use.' },
+        { place: 'Making things in batches', md: 'Each batch has a set-up cost, and the DP that plans the batches has this shape.' },
+        { place: 'Graphics and geometry', md: 'The outer edge of a set of lines or points is a basic building block.' },
+      ],
     },
     { t: 'check', ids: ['dp3-q-cht-line', 'dp3-q-cht-useless', 'dp3-q-cht-sorted', 'dp3-q-cht-cost', 'dp3-q-cht-fill'] },
     {

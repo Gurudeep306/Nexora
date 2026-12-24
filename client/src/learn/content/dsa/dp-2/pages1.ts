@@ -6,11 +6,46 @@ export const lcs: Page = {
   id: 'lcs',
   title: 'Longest common subsequence',
   summary: 'Two strings, one table: each cell compares one prefix of each string, and a match moves diagonally.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
-      md: 'A diff tool compares two files and keeps the longest run of lines they share, in order, with gaps allowed. Take ABCBD and BDCB. What is the longest sequence of letters that both contain in the same order?',
+      md: 'You and a friend both edited the same notes. Before joining the two versions, you need to know which lines you still have **in common, in the same order**. How would a program find them?',
+    },
+    {
+      t: 'why',
+      title: 'Why this chapter exists',
+      problem: 'DP I had one line of items. Now there are **two** sequences to compare, such as two files or two words, and one may have extra pieces anywhere.',
+      first: 'Compare them position by position: first with first, second with second.',
+      hurts: 'One extra line at the top shifts everything, and nothing matches any more. Trying every selection of lines instead means 2ⁿ of them: over 10¹⁵ for 50 lines.',
+      idea: 'Look only at the **last** item of each. Either they pair up, or at least one of them is not needed. Both cases leave a smaller question.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Subsequence', md: 'What is left after crossing out some letters. The order stays, and gaps are fine.' },
+        { term: 'Common subsequence', md: 'One that can be made from both words. The longest one is the LCS.' },
+        { term: 'Prefix', md: 'The first few letters of a word. The state here is one prefix of each word.' },
+        { term: 'Substring', md: 'Letters that stand side by side, with no gaps.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: '**The road through this chapter.** Two sequences first: what they share, and how to turn one into the other. Then a single sequence looked at as ranges: palindromes, and merging neighbours. Then cutting into pieces, days with rules, and games between two players.',
+    },
+    {
+      t: 'steps',
+      title: 'CAT and CART, by hand',
+      items: [
+        { title: 'Compare the last letters', md: 'T and T are equal. Pair them. What do CA and CAR share?' },
+        { title: 'A against R', md: 'They differ, so one of them is not needed. Drop the R. What do CA and CA share?' },
+        { title: 'A and A, then C and C', md: 'Equal each time, so pair both.' },
+        { title: 'Read the pairs', md: 'C, A, T: length 3. Each step looked only at two last letters.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: 'Now two longer words, **ABCBD** and **BDCB**. Many pairs of letters are possible, so the program keeps the answer for every pair of prefixes in a table.',
     },
     {
       t: 'viz',
@@ -102,6 +137,14 @@ int lcs(const char *a, const char *b) {
       kind: 'pitfall',
       md: 'On a match, **don\'t** also take max with above and left "to be safe": it is never larger, and it hides the rule. On a mismatch, never add 1.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'git diff', md: 'It shows the lines two versions share and marks the rest as added or removed.' },
+        { place: 'DNA comparison', md: 'Finding what two genes have in common, when letters may be missing in either.' },
+        { place: 'Comparing answers', md: 'Spotting copied text in which a few words were added or removed.' },
+      ],
+    },
     { t: 'check', ids: ['dp2-q-lcs-rule', 'dp2-q-lcs-value', 'dp2-q-lcs-sub-vs-str', 'dp2-q-lcs-memory', 'dp2-q-lcs-fill'] },
     {
       t: 'deeper',
@@ -132,11 +175,39 @@ export const editDistance: Page = {
   id: 'edit-distance',
   title: 'Edit distance',
   summary: 'Turn one string into another with the fewest inserts, deletes and replaces. Each cell tries the three edits on the last letters.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: 'You type "horse" but meant "ros". A spell checker ranks suggestions by how many single-letter edits (insert, delete, replace) turn one word into the other. What is the fewest for horse → ros?',
+    },
+    {
+      t: 'why',
+      problem: 'You typed "horse" and meant "ros", or searched for a name with a typo. The computer needs a **number** for how far apart two words are.',
+      first: 'Compare letter by letter and count the places that differ.',
+      hurts: 'Take flaw and lawn: every place differs, so they look completely unlike. Yet you only need to delete f and add n.',
+      idea: 'Allow three small edits and find the **fewest** that do the job. To find it, settle the last letters, and shorter words remain.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Insert', md: 'Add one letter: cat becomes cart.' },
+        { term: 'Delete', md: 'Remove one letter: cart becomes cat.' },
+        { term: 'Replace', md: 'Change one letter: cat becomes cut.' },
+        { term: 'Edit distance', md: 'The fewest such edits that turn one word into the other. Equal words have distance 0.' },
+      ],
+    },
+    { t: 'viz', algo: 'dp2-two-edits', caption: 'The same change made in two ways. The first never lets letters slide.' },
+    {
+      t: 'steps',
+      title: 'Turn CAT into CUP, by hand',
+      items: [
+        { title: 'Compare the last letters', md: 'T and P differ, so one edit is needed here: replace, delete or insert.' },
+        { title: 'Try replace', md: 'T becomes P. Now CA must become CU.' },
+        { title: 'Again', md: 'A and U differ. Replace once more. Now C must become C.' },
+        { title: 'C and C are equal', md: 'Keep it for free. Total 2 edits.' },
+        { title: 'Could another way be cheaper?', md: 'The table tries all three edits at every step, so we don\'t have to hope.' },
+      ],
     },
     {
       t: 'viz',
@@ -247,6 +318,14 @@ int edit_distance(const char *a, const char *b) {
       kind: 'pitfall',
       md: 'Don\'t forget the borders. D[i][0] = i and D[0][j] = j, not 0: turning a word into the empty string costs one delete per letter.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Spell checkers', md: 'They offer dictionary words that are a small number of edits away.' },
+        { place: 'Search boxes', md: 'Finding "Bengaluru" when someone types "Bengluru".' },
+        { place: 'Biology', md: 'Counting how many changes separate two DNA strings.' },
+      ],
+    },
     { t: 'check', ids: ['dp2-q-edit-ops', 'dp2-q-edit-value', 'dp2-q-edit-border', 'dp2-q-edit-lcs', 'dp2-q-wild-star'] },
     {
       t: 'deeper',
@@ -273,11 +352,37 @@ export const palindromes: Page = {
   id: 'palindromes',
   title: 'Palindromes',
   summary: 'A piece is a palindrome when its ends match and its inside is one. Fill short pieces first, then cut a string into the fewest palindromes.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
       md: '"abaab" has 15 pieces (substrings). Checking each one letter by letter costs O(n³). Yet "baab" is a palindrome exactly when b = b and "aa" is one, which we already know. How many of the 15 are palindromes?',
+    },
+    {
+      t: 'why',
+      problem: 'A palindrome reads the same from both sides, like level. You have a long text and need to know **every** piece of it that is one.',
+      first: 'Take each piece and compare its letters from the outside to the middle.',
+      hurts: '1,000 letters have about 5 lakh pieces, and each check can take hundreds of comparisons. Most of them were already made for a smaller piece inside.',
+      idea: 'A long piece is its two **end letters around a shorter piece**. If the shorter one is already judged, one comparison is enough.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Palindrome', md: 'A word that is the same read forwards and backwards. A single letter counts.' },
+        { term: 'Piece s[i..j]', md: 'The letters from position i to position j, both included.' },
+        { term: 'Inside', md: 'The piece without its first and last letter: s[i + 1..j − 1].' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Is RACECAR a palindrome? Build it from the middle',
+      items: [
+        { title: 'E', md: 'One letter: yes.' },
+        { title: 'CEC', md: 'The ends C and C match and the inside E is one: yes.' },
+        { title: 'ACECA', md: 'The ends match and the inside CEC is one: yes.' },
+        { title: 'RACECAR', md: 'The ends match and the inside is one: yes.' },
+        { title: 'What we saved', md: 'Each step compared two letters. The inside was never read again.' },
+      ],
     },
     {
       t: 'viz',
@@ -386,6 +491,14 @@ int min_cuts(const char *s) {
       kind: 'pitfall',
       md: 'Filling P row by row from the top reads P[i + 1][j − 1] before it is written. Fill by **length**, or loop j outward and i up to j as in the code, so the inside is always done.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Long texts', md: 'Finding symmetric patterns without re-reading the same letters.' },
+        { place: 'Word puzzles', md: 'Splitting a word into the fewest pieces that read the same both ways.' },
+        { place: 'Biology', md: 'An RNA strand folds so that its two ends pair around an inside part. Predicting the fold uses the same kind of range table.' },
+      ],
+    },
     { t: 'check', ids: ['dp2-q-pal-rule', 'dp2-q-pal-order', 'dp2-q-lps-lcs', 'dp2-q-pal-value', 'dp2-q-pal-insert'] },
     {
       t: 'deeper',
@@ -413,11 +526,42 @@ export const intervalDp: Page = {
   id: 'interval-dp',
   title: 'Interval DP',
   summary: 'The state is a range i..j. Choose where it splits, or which item goes last, and combine the two smaller ranges.',
-  minutes: 16,
+  minutes: 20,
   blocks: [
     {
       t: 'md',
-      md: 'Multiplying a 40×20 by a 20×30 matrix costs 40·20·30 scalar multiplications. A chain of four matrices can be bracketed five ways, and the costs differ by more than double. Which bracketing is cheapest?',
+      md: 'Four sand piles stand in a row. You may only merge two neighbours, and each merge costs the weight you move. The final pile is always the same. Is the total cost always the same too?',
+    },
+    {
+      t: 'why',
+      problem: 'Neighbours must be joined until one thing is left: piles, matrices, strings. The result is fixed, but the **order of joining** changes the cost.',
+      first: 'Join the cheapest pair first, or simply go from left to right.',
+      hurts: 'A cheap first join can force an expensive last one. And 20 matrices can be joined in over 175 crore ways.',
+      idea: 'Think about the **last** join. It puts together a left part and a right part, and each of those is the same question on a shorter range.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Range i..j', md: 'The items from i to j, side by side. It is also called an interval.' },
+        { term: 'Split point k', md: 'Where the last join falls: i..k on the left, k + 1..j on the right.' },
+        { term: 'Matrix of size a × b', md: 'A table with a rows and b columns. Multiplying a × b by b × c takes a · b · c multiplications.' },
+        { term: 'Bracketing', md: 'Brackets that say which joins happen first.' },
+      ],
+    },
+    { t: 'viz', algo: 'dp2-brackets', caption: 'Three matrices, the same result, two orders. Compare the totals.' },
+    {
+      t: 'steps',
+      title: 'Merge the piles 1, 2 and 6',
+      items: [
+        { title: 'The last merge', md: 'It always moves everything: 1 + 2 + 6 = 9.' },
+        { title: 'If the split is after the first pile', md: '2 and 6 were merged before, for 8. Total 8 + 9 = 17.' },
+        { title: 'If the split is after the second pile', md: '1 and 2 were merged before, for 3. Total 3 + 9 = 12.' },
+        { title: 'Choose', md: '12. For more piles, each part is a smaller range that we have already solved.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: '**Now four matrices.** M1 to M4 can be bracketed in five ways, and the costs differ by more than double.',
     },
     {
       t: 'viz',
@@ -522,6 +666,14 @@ long long chain(const long long *d, int n) {
       t: 'callout',
       kind: 'pitfall',
       md: 'Looping i from 0 and j upward reads C[k + 1][j] before it is filled. The outer loop must be the **length** of the range (or i downward, j upward).',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Databases', md: 'A query that joins many tables can run in many orders. Classic query planners use DP to choose a cheap one.' },
+        { place: 'Matrix work', md: 'Graphics and science programs save time by choosing the order of multiplication.' },
+        { place: 'Reading grammar', md: 'A classic way to parse a sentence asks how each range splits into two smaller ones.' },
+      ],
     },
     { t: 'check', ids: ['dp2-q-int-order', 'dp2-q-int-cost', 'dp2-q-int-last', 'dp2-q-int-value', 'dp2-q-int-fill'] },
     {

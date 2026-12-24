@@ -47,7 +47,9 @@ compare the two bills                            // @start,done`,
         mixed += b
         g.clear()
         for (let j = 0; j < i; j++) for (const c of [2, 4]) g.role(j, c, 'done')
-        g.set(i, 2, a).set(i, 4, b).role(i, 4, 'active')
+        g.set(i, 2, a)
+        g.set(i, 4, b)
+        g.role(i, 4, 'active')
         const how = b < a ? `saves ${a - b}` : b > a ? `costs ${b - a} more` : 'costs the same'
         t.step('pay', `${l.ch} appears ${l.times} times: ${l.times} × 3 = ${a} bits, or ${l.times} × ${l.code.length} = ${b} with its own code. It ${how}.`, { equal, mixed })
       })
