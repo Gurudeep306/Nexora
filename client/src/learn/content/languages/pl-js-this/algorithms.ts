@@ -135,9 +135,9 @@ export const tied: Algorithm = {
     return trace(
       (t) => {
         const S = t.calls('s')
-        S.push('main').object('a', '', { 'a.name': '"Ila"' }).object('b', '', { 'b.name': '"Om"' }).far('a')
+        S.push('main').object('a', 'a', { name: '"Ila"' }).object('b', 'b', { name: '"Om"' })
         t.step('start', 'A function and two objects.')
-        S.object('g', '', { this: '', run: 'who' }).aim('g', 'this', 'a').ref('g', 'g')
+        S.object('g', 'a function', { this: 'a', runs: 'who' }).put('g', 'this', 'a', 'active').ref('g', 'g')
         t.step('bind', 'bind calls nothing. It gives a new function, with a tied to it.')
         S.clear()
         t.ask({ q: `${c}: whose name?`, answer: name, wrong: [k ? 'Om' : 'Ila'], why: ['The first argument of call is this.', 'g has a tied to it.', 'What bind has tied, call cannot change.'][k] })
