@@ -44,13 +44,15 @@ const pack: LangPack = {
   lang: 'c',
   animations: {
     'pl-c-obj-self': prog`
-typedef struct { int money; } Account;
+struct Account { int money; };
 
-void add(Account *acc, int x) { // @call
+void add(struct Account *acc,
+         int x) {          // @call
     acc->money += x;       // @add
 }
 
-Account asha = {100}, ravi = {100}; // @start
+struct Account asha = {100},
+               ravi = {100}; // @start
 add(&asha, {=a});
 add(&ravi, {=b});
 printf("%d %d\n", asha.money,
@@ -72,25 +74,24 @@ struct Stack {             // @inside
 // main knows only stack.h  @after
 `,
     'pl-c-obj-life': prog`
-Person *person_create(const char *s) { // @start
-    Person *p = malloc(sizeof *p); // @one
-    p->name = malloc(strlen(s) + 1);
+Person *create(char *s) {  // @start
+    Person *p =
+      malloc(sizeof *p);   // @one
+    p->name =
+      malloc(strlen(s) + 1);
     strcpy(p->name, s);    // @two
     return p;              // @use
 }
-void person_destroy(Person *p) {
+void destroy(Person *p) {
     free(p->name);         // @letters
     free(p);               // @struct
 }
-// p = person_create("{=name}") @after
+// p = create("{=name}")   @after
 `,
     'pl-c-obj-table': prog`
-typedef struct Animal {
-    void (*speak)(struct Animal *);
-} Animal;                  // @start
-
+// a->speak: an address     @start
 for (int i = 0; i < n; i++) {
-    Animal *a = all[i];    // @next
+    struct Animal *a = all[i]; // @next
     a->speak(a);           // @speak
 }
 // {=s}: one loop          @after
