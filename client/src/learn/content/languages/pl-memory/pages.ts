@@ -24,7 +24,7 @@ export const stack: Page = {
       ],
       but: 'The shopkeeper wipes the slate. A call that ends wipes nothing: the next one writes over it.',
       terms: [
-        ['Memory', 'Where a running program keeps its values.'],
+        ['Memory', 'Where a running program keeps its values: one long row of numbered places, like the lockers at a station.'],
         ['Local variable', 'A variable made inside a function. It belongs to one call.'],
         ['Frame', 'The room of one call: a slot for each of its local variables.'],
         ['Stack', 'The memory for frames, the newest on top.'],
@@ -67,8 +67,8 @@ export const stack: Page = {
       t: 'use',
       good: [
         ['Values for one job', 'A sum or a counter that nobody needs after the call.'],
-        ['Reading a crash report', { any: 'It lists the calls that were waiting. That is the stack.', c: 'A debugger such as gdb lists the calls that were waiting. That is the stack.', cpp: 'A debugger such as gdb lists the calls that were waiting. That is the stack.' }],
-        ['A function that calls itself', 'Every call has its own `n`.'],
+        ['Reading a crash report', { any: 'It lists the calls that were waiting. Python heads that list with “Traceback”. It is the stack.', c: 'A debugger such as gdb lists the calls that were waiting. That is the stack.', cpp: 'A debugger such as gdb lists the calls that were waiting. That is the stack.' }],
+        ['Stopping a web page', 'Chrome’s developer tools freeze a page and show its waiting calls. The pane is called “Call Stack”.'],
       ],
       avoid: ['A list that must live on after the call: the next page has another kind of memory for that.'],
     },
@@ -323,8 +323,8 @@ export const objects: Page = {
       t: 'use',
       good: [
         ['Sharing: a long list for a function', { any: 'Only the arrow is handed over, so a million numbers cost no more than one.', cpp: 'With `const std::vector<int>&` nothing is copied, so a million numbers cost no more than one.', rust: 'With `&` nothing is copied, so a million numbers cost no more than one.' }],
-        ['Copying: undo', 'To go one step back, a program needs the values from before that step.'],
-        ['Copying: before and after', 'Old and new prices side by side need two lists.'],
+        ['Sharing: tables of numbers', 'In NumPy, a slice of a table is only a view. Change the slice, and the table changes too.'],
+        ['Copying: undo', 'The game in React’s tutorial copies its board before every move. So it can jump back to any earlier one.'],
       ],
       avoid: ['Don’t copy a long list in every round of a loop “to be safe”. Each copy takes time and room.'],
     },
@@ -457,7 +457,7 @@ export const cleanup: Page = {
       good: [
         ['Programs that never stop', 'A web server that keeps a little from every request fills its memory in the end.'],
         ['Only the newest', 'Linux keeps its own messages in a place of fixed size. New ones write over the oldest.'],
-        ['Large blocks', 'A closed photo should let go of its megabytes.'],
+        ['Browsers', 'In a count of Chromium’s serious security bugs, 70% were mistakes with memory. Half of those used a block after it was freed.'],
       ],
       avoid: [
         { any: 'Don’t wait for the collector to close a file. Close files yourself, at a line you can point to.', python: 'Don’t rely on this to close a file. Use `with`, so that you can point to the line.', c: 'Don’t use a block after its `free`. Even reading it is an error.', cpp: 'Don’t write `new` and `delete` yourself where a vector or a string does the job.', rust: 'You rarely need to call `drop` yourself. The closing brace does it.' },
@@ -582,7 +582,7 @@ export const depth: Page = {
       good: [
         ['Folders inside folders', 'The depth is how far they are nested.'],
         ['Halving', 'Finding a word among a million sorted ones takes about 20 halvings.'],
-        ['Brackets inside brackets', 'Each open bracket waits for its partner, and so does a call.'],
+        ['Data inside data', '`serde_json`, a JSON reader for Rust, stops at 128 levels, so that no input can fill the stack.'],
       ],
       avoid: ['Walking a long list with one call per item. The depth is the length of the list: use a loop.'],
     },

@@ -65,9 +65,9 @@ export const message: Page = {
     {
       t: 'use',
       good: [
-        ['A program stops', 'Read the message before you touch the code.'],
+        ['A misspelt name', 'Python often knows what you meant. Its message then ends with “Did you mean …?”'],
         [{ any: 'The compiler finds ten errors', python: 'A long list of calls', js: 'A long list of calls' }, { any: 'Start with the first. The others may only follow from it.', python: 'Look for the newest call that is a line of your own.', js: 'Look for the newest call that is a line of your own.' }],
-        ['Someone says “it doesn’t work”', 'Ask for the exact message. It saves both of you an hour.'],
+        ['Errors with a number', 'Rust’s compiler gives most errors a code. `rustc --explain` and that code print a page with examples.'],
       ],
       avoid: ['There is no message, only a wrong answer. The next pages are for that.'],
     },
@@ -179,7 +179,7 @@ export const repeat: Page = {
       t: 'use',
       good: [
         ['A file with a thousand lines fails', 'Halve it ten times, and one line is left.'],
-        ['Asking for help', 'Two numbers and the answer you want: people can see it at once.'],
+        ['Reporting a mistake to others', 'The makers of GCC, a C compiler, ask for a small case, and explain how to cut a large one down.'],
         ['After the repair', 'The small case stays as a test.'],
       ],
       avoid: ['The message already names the line and the reason. Then go straight there.'],
@@ -294,8 +294,8 @@ export const look: Page = {
       t: 'use',
       good: [
         ['A wrong answer without a message', 'Only a comparison shows where it goes wrong.'],
-        ['Many rounds', 'Print one line for each, and the wrong one stands out.'],
-        ['One strange moment', 'Freeze there, and look at all variables at once.'],
+        ['Many rounds: print', 'Inside Linux, printing with `printk` is the most basic way to follow what the system does.'],
+        ['One strange moment: freeze', 'Chrome’s developer tools stop a page at a line you choose, and show its variables.'],
       ],
       avoid: ['A million rounds would print a million lines. Make the case small first.'],
     },
@@ -402,7 +402,7 @@ export const halve: Page = {
       t: 'use',
       good: [
         ['A long chain of steps', 'Read, clean, sort, count, print: look after “sort” first.'],
-        ['It worked last month', '`git bisect` halves the changes since then in the same way.'],
+        ['It worked last month', '`git bisect` halves the changes since then. Linux’s own guide uses it to find the change that broke something.'],
         ['A web page looks wrong', 'Take half of it out. Still wrong? Then it is in the rest.'],
       ],
       avoid: ['With two or three steps, looking at each one is just as quick.'],
@@ -518,7 +518,7 @@ export const tests: Page = {
       good: [
         ['After every repair', 'The case that failed joins the table and stays there.'],
         ['Before you tidy up code', 'The tests pass before and after, so what they check still works.'],
-        ['Working with others', 'Your tests tell them what has to stay true.'],
+        ['Changing a language', 'Before a risky change, Rust’s makers build and test the published Rust programs, to see how many would break.'],
       ],
       avoid: ['A try-out that you throw away today. Looking at the output is enough.'],
     },

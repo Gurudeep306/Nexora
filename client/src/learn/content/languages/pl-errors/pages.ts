@@ -91,7 +91,7 @@ export const attempt: Page = {
       good: [
         ['What people type', 'Someone writes “two” where you wanted 2. It will happen.'],
         ['Files and the network', 'The file is gone, or the other computer doesn’t answer.'],
-        ['A long list of work', 'One bad line in a thousand should not stop the other 999.'],
+        ['Web pages with mistakes', 'A tag is missing, and the page still shows. The HTML standard says how to go on after each kind of mistake.'],
       ],
       avoid: ['A mistake in your own code, such as a wrong index. Repair it, don’t handle it.'],
     },
@@ -234,8 +234,8 @@ export const way: Page = {
     {
       t: 'use',
       good: [
-        ['Saving a document', 'The disk is full. Only the window with the button can tell the user.'],
-        ['A shop page', 'One item is missing. The page decides: show the others, or say sorry.'],
+        ['Email', 'A mail server that can’t deliver your letter sends a notice back to you. Only you know the right address.'],
+        ['Building programs', 'A tool that fails reports a number other than 0. `make` sees it and gives up on that step.'],
         ['Code for others', 'A library reports the failure and leaves the decision to you.'],
       ],
       avoid: ['The function can repair it, for example by trying once more. Then nobody above has to know.'],
@@ -357,7 +357,7 @@ export const refuse: Page = {
     {
       t: 'use',
       good: [
-        ['Forms', 'An age of −3 is refused before anything is saved.'],
+        ['Databases', 'Tell PostgreSQL that a price must be above 0, and it refuses to store any other.'],
         ['A transfer between accounts', 'Everything is checked before the first rupee moves.'],
         ['The top of a function', 'Say there what you accept, and the rest of it stays simple.'],
       ],
@@ -472,9 +472,9 @@ export const quiet: Page = {
     {
       t: 'use',
       good: [
-        ['Reports', '“85, one mark missing” is honest. A lower number without a word is not.'],
+        ['Averages in a database', 'SQL’s `avg` leaves missing values out. With no value at all it says `NULL`, not 0.'],
         ['A search without a hit', 'Nothing found is a normal answer, not an error.'],
-        ['A thermometer that fails', 'A gap in the chart is better than a 0 that looks like frost.'],
+        ['Spreadsheets', 'Excel has a mark for a missing value, `#N/A`. A sum that uses it shows `#N/A` too, so nobody overlooks it.'],
       ],
       avoid: ['When there is a natural start value, use it: an empty basket really costs 0.'],
     },

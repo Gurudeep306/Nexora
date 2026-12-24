@@ -13,14 +13,14 @@ export const record: Page = {
     {
       t: 'start',
       title: 'Why values travel together',
-      scene: 'Which of two carpets covers more floor? You wrote down four numbers: two widths and two heights. Mix up two of them, and the answer is wrong.',
+      scene: 'Which of two posters covers more wall? You wrote down four numbers: two widths and two heights. Mix up two of them, and the answer is wrong.',
       before: 'With loose variables you need four names: `w1`, `h1`, `w2` and `h2`.',
-      trouble: 'Nothing says which ones belong together, and ten carpets need twenty names.',
+      trouble: 'Nothing says which ones belong together, and ten posters need twenty names.',
       idea: 'Put the values of one thing into **one record**, each under its own name.',
       like: [
-        ['tag', 'The label on one carpet', 'one **record**'],
+        ['tag', 'The label on one poster', 'one **record**'],
         ['ruler', 'The line “width” on it', 'a **field**'],
-        ['form', 'The blank label in the shop', { any: 'the **type**: which fields there are', js: 'your own rule: every carpet gets the same fields' }],
+        ['form', 'The blank label in the shop', { any: 'the **type**: which fields there are', js: 'your own rule: every poster gets the same fields' }],
       ],
       terms: [
         ['Record', { any: 'Several values under one name. Its real name here is a **struct**.', java: 'Several values under one name. Java has the word `record` for it.', python: 'Several values under one name. In Python it is an object of a **class**.', js: 'Several values under one name. JavaScript calls it an **object**.' }],
@@ -61,9 +61,9 @@ export const record: Page = {
     {
       t: 'use',
       good: [
-        ['Anything with several facts', 'A song has a title, a singer and a length.'],
+        ['Every file on Linux', 'The system keeps a record for each one: its size, its owner, when it was last changed.'],
         ['Numbers that need each other', 'A place on a map is a latitude and a longitude. One alone says nothing.'],
-        ['A result made of parts', 'A function finds the smallest and the largest number, and hands back one record.'],
+        ['Saved versions in Git', 'Each one is a record: who made it, when, a message, and which version came before.'],
       ],
       avoid: ['Many values of the same kind, such as 30 marks: use a list.', 'Names you only learn while running, such as the words of a text: use a map.'],
     },
@@ -200,8 +200,8 @@ export const copies: Page = {
       t: 'use',
       good: [
         ['Copy: “what if”', 'A price with a discount, a mark with a bonus: the real values stay.'],
-        ['Copy: giving it to others', 'If they get a record of their own, they can’t change yours.'],
-        ['Share: one thing, many places', 'A bank account has one balance. Every part of the program must see the same one.'],
+        ['Copy: web pages', 'React asks you to hand it a new record and to leave the old one as it was.'],
+        ['Share: two names for one file', 'On Linux, `ln` gives a file a second name. A change through one name shows under the other.'],
       ],
       avoid: ['Copying a record when the real one should change. The copy gets the new value, and it is thrown away.'],
     },
@@ -314,9 +314,9 @@ export const lists: Page = {
     {
       t: 'use',
       good: [
-        ['A table from a file', 'Each line becomes one record, and the list holds them all.'],
+        ['Databases', 'A table in PostgreSQL is made of rows, and every row has the same named columns.'],
         ['A shopping basket', 'Every item has a name, a price and how many you want.'],
-        ['Search results', 'Every hit has a title, an address and a date.'],
+        ['The history of a project', '`git log` walks through a list of saved versions and prints the fields of each.'],
       ],
       avoid: ['You always look up by name, such as a phone number. A map finds it without a walk through the list.'],
     },
@@ -435,7 +435,7 @@ export const enums: Page = {
       t: 'use',
       good: [
         ['Where an order is', 'Placed, paid, sent or delivered: always exactly one of them.'],
-        ['Days of the week', 'There are seven, and there will be no eighth.'],
+        ['Databases', 'PostgreSQL has enums too. It refuses a value that is not on the list, with an error.'],
         ['A game', 'Playing, paused or over: each one needs its own screen.'],
       ],
       avoid: ['New choices appear while the program runs, such as cities or customers: use text.', 'There are only yes and no: a true-or-false value is enough.'],

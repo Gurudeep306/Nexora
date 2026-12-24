@@ -63,8 +63,8 @@ export const write: Page = {
     {
       t: 'use',
       good: [
-        ['Settings', 'A program still knows your language when you start it again.'],
-        ['A diary of a program', 'A server adds a line for every visit, always at the end. This is called a log.'],
+        ['Settings', 'Git keeps your name and email in a small text file, `.gitconfig`, and reads it on every run.'],
+        ['A diary of a program', 'The web server NGINX notes every visit in a file, `access.log`. Such a diary is called a log.'],
         ['Data for other programs', 'A table saved as text can be opened in a spreadsheet.'],
       ],
       avoid: ['Values that only this run needs. A variable is quicker.', 'Many people change the data at the same time. A database is made for that.'],
@@ -187,7 +187,7 @@ export const lines: Page = {
     {
       t: 'use',
       good: [
-        ['Logs', 'Find every line with “error”, however long the file is.'],
+        ['Searching logs', '`grep` prints each line of a file that holds a word, such as “error”.'],
         ['Tables as text', 'One record on each line, with commas between the fields. This is called CSV.'],
         ['Lists from others', 'Names or prices, one on each line, typed in any editor.'],
       ],
@@ -462,9 +462,9 @@ export const missing: Page = {
     {
       t: 'use',
       good: [
-        ['Settings on the first start', 'No file yet: take the usual values, and write them down.'],
+        ['Settings', 'Bash reads your settings from `.bashrc`, if that file exists. If not, it starts all the same.'],
         ['A name the user typed', 'Say which file is missing, and ask again.'],
-        ['Downloads you keep', 'Not here yet? Fetch it once, and save it.'],
+        ['Downloads you keep', 'Python’s `pip` looks in its own folder first, and downloads only what isn’t there yet.'],
       ],
       avoid: ['The program can’t work without the file. Then make nothing up: say what is missing, and stop.'],
     },

@@ -144,9 +144,9 @@ const edges: Page = {
       trouble: 'You could try a hundred more and still miss the one number that is wrong.',
       idea: 'Mistakes sit where the answer **changes**. So test each limit itself, and its neighbour on both sides.',
       like: [
-        ['ruler', 'The mark at 120 cm by the ride', 'a **limit** in an `if`'],
-        ['people', 'Someone just below, on, and just above it', 'the **three tests** for that limit'],
-        ['box', 'An empty box', 'the **empty** list, or 0'],
+        ['ticket', '“Free up to 12” at the counter', 'a **limit** in an `if`'],
+        ['people', 'Children of 11, 12 and 13', 'the **three tests** for that limit'],
+        ['person', 'A baby of 0 years', 'the **smallest** input: 0, or an empty list'],
       ],
       terms: [
         ['Limit', 'The number where the answer starts to follow another rule.'],
@@ -259,7 +259,7 @@ const first: Page = {
     {
       t: 'start',
       title: 'When is it finished?',
-      scene: 'A chat app says “1 pens left”. The programmer had tried 3 and 5, and both looked fine. When would they have noticed?',
+      scene: 'A shop page says “1 pens left”. The programmer had tried 3 and 5, and both looked fine. When would they have noticed?',
       before: 'First you write all the code. Then, if there is time, you test it.',
       trouble: 'You test what you have built, not what was wanted. And with everything finished, nobody likes to look for mistakes.',
       idea: 'Turn it round. **First write down what should come out**, see it fail, and only then write the code.',
