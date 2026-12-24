@@ -9,6 +9,7 @@ const TEXTS = ['phhw ph khuh', 'zkhuh lv shwh', 'qhyhu qhhghg']
 /** The most common letter gives a Caesar cipher away. */
 export const strBreakCipher: Algorithm = {
   id: 'str-break-cipher',
+  story: true,
   title: 'Reading a secret message by counting',
   blurb: 'Every letter was moved by the same secret amount. In English e is the most common letter, so the most common secret letter is probably e.',
   legend: { best: 'most common', write: 'just written' },

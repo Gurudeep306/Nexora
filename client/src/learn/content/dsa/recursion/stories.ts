@@ -8,6 +8,7 @@ import { rint } from '../../../algorithms/util'
 
 export const recQueue: Algorithm = {
   id: 'rec-queue',
+  story: true,
   title: 'How many people stand in front of me?',
   blurb: 'Nobody can see the whole queue. Each person asks the one in front the same question, and adds 1 to the answer.',
   legend: { active: 'asking or answering', done: 'knows the answer', dim: 'waiting for an answer' },
@@ -87,6 +88,7 @@ int inFront(int i) {                   // @start
 
 export const recSecret: Algorithm = {
   id: 'rec-secret',
+  story: true,
   title: 'A secret told to two friends',
   blurb: 'Everybody who hears the secret tells two more people. Watch how fast one level outgrows all the earlier ones.',
   legend: { new: 'just heard it', done: 'has told two people' },

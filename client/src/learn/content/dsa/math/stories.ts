@@ -8,6 +8,7 @@ import { rint } from '../../../algorithms/util'
 
 export const mathGcdTiles: Algorithm = {
   id: 'math-gcd-tiles',
+  story: true,
   title: 'The largest square tile for a floor',
   blurb: 'Lay the largest squares that fit. What is left is a smaller floor with the same answer.',
   legend: { active: 'the corner of the new square', window: 'the new square', done: 'covered' },
@@ -118,6 +119,7 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 export const mathModWeek: Algorithm = {
   id: 'math-mod-week',
+  story: true,
   title: 'Which day is it after k days?',
   blurb: 'The week goes round in a circle of 7. Whole weeks bring you back to the same day, so only the remainder counts.',
   legend: { active: 'the day you are on' },
@@ -190,6 +192,7 @@ int dayAfter(int day, int k) {         // @start
 
 export const mathProbDeals: Algorithm = {
   id: 'math-prob-deals',
+  story: true,
   title: 'Handing back answer books at random',
   blurb: 'Each round is one random hand-out. Single rounds jump about, while the average settles near 1.',
   legend: { window: 'got their own book' },
