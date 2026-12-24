@@ -15,6 +15,44 @@ export const lifo: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'An editor must take back your last 100 changes, one for each press of Undo, and always the newest one first.',
+      first: 'Keep all changes in a list and search it for the newest one by its time.',
+      hurts: 'With 10,000 changes, each Undo looks at 10,000 entries. Yet the answer is always the same one: the entry you added last.',
+      idea: 'If the newest is always wanted first, put it where you can reach it at once, and **never touch the ones below**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Stack', md: 'A collection where you add and remove at one end only.' },
+        { term: 'Top', md: 'That end. It is the only item you can see.' },
+        { term: 'Push and pop', md: 'Put an item on the top. Take the top item off.' },
+        { term: 'LIFO', md: 'Last in, first out: the rule of a stack.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'stk-story-undo',
+      caption: 'An editor with an undo stack. Each edit is pushed. Undo pops the newest edit and takes back exactly that one.',
+    },
+    {
+      t: 'md',
+      md: `## Your programs already use one
+
+When \`main\` calls \`bill\`, and \`bill\` calls \`tax\`, then \`tax\` must finish before \`bill\` can go on, and \`bill\` before \`main\`. The computer keeps these waiting functions on the **call stack**. That is also why endless recursion ends in a "stack overflow": the pile grew too tall.`,
+    },
+    {
+      t: 'steps',
+      title: 'push 4, push 9, top, pop, push 2',
+      items: [
+        { title: 'push 4', md: 'The stack is 4. The top is 4.' },
+        { title: 'push 9', md: 'The stack is 4 9. The 4 is now covered.' },
+        { title: 'top', md: 'Look: 9. Nothing changes.' },
+        { title: 'pop', md: '9 leaves, and 4 is the top again. An empty stack has nothing to give, so always check first.' },
+        { title: 'push 2', md: 'The stack is 4 2.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'stk-ops',
       ask: [{ at: 'push', nth: 4, q: 'stk-q-ask-pops' }],
@@ -85,6 +123,24 @@ int empty = size == 0;`,
       caption: 'Pop as soon as the top is wanted; push otherwise. Getting stuck means the order is impossible.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Undo', md: 'Each change is pushed; Undo pops one.' },
+        { place: 'The browser’s Back button', md: 'Opening a page puts the old one on top of the history.' },
+        { place: 'Function calls', md: 'Every running program has a call stack, and debuggers show it to you.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'How to spot a stack problem',
+      md: 'Ask: "What do I need to look at next, the oldest thing or the newest?" If it is always the **newest unfinished** thing, use a stack.',
+    },
+    {
+      t: 'md',
+      md: `**The road through this chapter.** Brackets and expressions show the plain stack at work. Then comes a sharper idea, the **monotonic stack**, which finds the nearest bigger or smaller value and solves histograms, rain water and many more.`,
+    },
+    {
       t: 'check',
       ids: ['stk-q-lifo-cost', 'stk-q-lifo-trace', 'stk-q-two-full', 'stk-q-validate', 'stk-q-undo'],
     },
@@ -122,6 +178,32 @@ export const brackets: Page = {
       md: `
         Is **{[()]}** fine? Yes. Is **([)]** fine? Each kind is counted correctly, yet it is broken: ) arrives while [ is still open inside. What we need to remember is the order things were opened in.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'You type `a[(i + 1]) = 5` and the editor marks a bracket in red. How did it know which one is wrong?',
+      first: 'Count. The number of openers and closers should agree for each kind.',
+      hurts: 'Here one [ and one ], one ( and one ): all counts agree. But ] closes while ( is still open inside. Counting forgets the **order**.',
+      idea: 'Remember the open brackets in the order they came. The one opened **last** must close first, so keep them on a stack.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Opener and closer', md: '( [ { open something; ) ] } close it.' },
+        { term: 'Nested', md: 'One pair completely inside another.' },
+        { term: 'Balanced', md: 'Every opener has its closer, in the right order.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Read { [ ( ) ] } one character at a time',
+      items: [
+        { title: '{ [ (', md: 'Three openers. Pile them up: the ( is on top.' },
+        { title: ') arrives', md: 'It must close the newest open bracket. The top is (, a match. Remove it.' },
+        { title: '] arrives', md: 'Now the top is [. Match, remove.' },
+        { title: '} arrives', md: 'The top is {. Match, remove. Nothing is left open: the string is fine.' },
+        { title: 'And with ( [ )', md: 'When ) arrives the top is [, not (. Broken, and we can stop at once.' },
+      ],
     },
     {
       t: 'viz',
@@ -210,6 +292,20 @@ function balanced(s) {
       caption: 'The bottom cell is the wall. An unmatched ) replaces it. Every match measures i − top.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Compilers and editors', md: 'They check the nesting of brackets before they can understand the code.' },
+        { place: 'HTML and XML', md: 'Tags open and close like brackets. A checker keeps the open ones on a stack.' },
+        { place: 'JSON', md: 'A reader uses the same idea to know which object or list it is inside.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'The same idea elsewhere',
+      md: 'HTML tags, folders inside folders, if-blocks inside loops, nested function calls. Whenever things **nest**, the last one opened is the first one closed.',
+    },
+    {
       t: 'check',
       ids: ['stk-q-counts-enough', 'stk-q-min-add', 'stk-q-score', 'stk-q-remove-invalid'],
     },
@@ -249,6 +345,43 @@ export const expressions: Page = {
       md: `
         How does a calculator know that 2 + 3 × 4 is 14, not 20? People use precedence and brackets. Machines first rewrite the expression so the order is obvious: **3 4 + 2 ×** needs no brackets at all.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'You type 2 + 3 × 4 into a calculator. It must say 14, but it reads your keys from left to right.',
+      first: 'Work as you read: 2 + 3 is 5, times 4 is 20.',
+      hurts: 'Wrong. The 3 belonged to the ×. When the + arrives, the machine cannot know that yet, and brackets make it harder still.',
+      idea: 'Hold an operator back until nothing stronger follows. Or first rewrite the line so that operators stand **in the order they run**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Operand', md: 'A number an operator works on.' },
+        { term: 'Precedence', md: 'Which operator goes first: × before +.' },
+        { term: 'Infix', md: 'The usual way, operator between: 3 + 4.' },
+        { term: 'Postfix', md: 'Operator after its numbers: 3 4 +. It never needs brackets.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## A notation without brackets
+
+Write the operator **after** its two numbers. 3 + 4 becomes 3 4 +. This is called **postfix**; the way we normally write is **infix**.
+
+- 2 + 3 × 4 becomes 2 3 4 × +
+- (2 + 3) × 4 becomes 2 3 + 4 ×
+
+The brackets are gone, yet the two cannot be confused.`,
+    },
+    {
+      t: 'steps',
+      title: 'Evaluate 2 3 4 × + with a pile of numbers',
+      items: [
+        { title: '2, 3, 4', md: 'Three numbers. Put each on the pile. Top is 4.' },
+        { title: '×', md: 'Take the two newest, 3 and 4. Put back 12. The pile is 2, 12.' },
+        { title: '+', md: 'Take 2 and 12. Put back 14.' },
+        { title: 'Finished', md: 'One number is left: 14.' },
+      ],
     },
     {
       t: 'viz',
@@ -351,6 +484,19 @@ export const expressions: Page = {
       caption: 'Two stacks. Every "reduce" pops two numbers and one operator and pushes the result.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Calculators and spreadsheets', md: 'A typed formula is turned into an order of operations before it is worked out.' },
+        { place: 'Java and Python', md: 'Both compile code for a machine that keeps its values on a stack, much like postfix.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Where it is used',
+      md: 'Calculators, spreadsheet formulas, and compilers. Many virtual machines, Java’s among them, run instructions that work on a stack of values in just this way.',
+    },
+    {
       t: 'check',
       ids: ['stk-q-postfix-of', 'stk-q-eval-postfix', 'stk-q-shunting-order', 'stk-q-calc-trunc'],
     },
@@ -390,6 +536,42 @@ export const monotonicStack: Page = {
       md: `
         People stand in a row. For each one, who is the first taller person to their right? Checking everyone to the right is O(n²). But a short person behind a taller one can never be anyone’s answer again, so we can forget them.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'You have a year of daily temperatures. For every day you want to know: when is the next warmer day?',
+      first: 'From each day, walk forward until a warmer one turns up.',
+      hurts: 'In a long cold spell everyone walks far. For n falling values that is about n² / 2 looks: 5 billion for 100,000 values.',
+      idea: 'Let days **wait** instead of search. When a warm day arrives, it answers every colder day that is still waiting.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Next greater element', md: 'The nearest bigger value to the right.' },
+        { term: 'Monotonic', md: 'Going one way only: always falling, or always rising.' },
+        { term: 'Monotonic stack', md: 'A stack whose values are kept in such an order by popping those that break it.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Turn the question round
+
+Do not let each person search. Let people **wait**, and let the newcomer do the answering.
+
+Heights 5, 3, 1 are waiting. Now a 4 arrives. It is the answer for 1 and for 3, so both can leave. It is not the answer for 5, so 5 keeps waiting. Then 4 waits too.
+
+Notice who was answered first: the ones who came **last**. That is why the waiting line is a stack.`,
+    },
+    {
+      t: 'steps',
+      title: 'Next greater for 5 3 1 4 6',
+      items: [
+        { title: '5, 3, 1 arrive', md: 'Each is smaller than the one before, so nobody gets an answer. Waiting: 5 3 1.' },
+        { title: '4 arrives', md: 'It answers 1 and 3. Waiting: 5 4.' },
+        { title: '6 arrives', md: 'It answers 4 and 5. Waiting: 6.' },
+        { title: 'The end', md: '6 never gets an answer: −1.' },
+        { title: 'Count the work', md: 'Five pushes and four pops in all. Nobody is looked at again after leaving.' },
+      ],
     },
     {
       t: 'viz',
@@ -479,6 +661,19 @@ export const monotonicStack: Page = {
       t: 'viz',
       algo: 'stk-visible',
       caption: 'Each pop is one person seen. The first taller person adds one more.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Weather and prices', md: '"How long until a warmer day?" and "how long until a higher price?" are this question.' },
+        { place: 'Views in a city', md: 'A building sees up to the first taller one, and everything lower behind that is hidden.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Signal words',
+      md: '"Next greater", "previous smaller", "how many days until", "nearest taller". If the brute force is "for each i, walk until something bigger or smaller", think of a monotonic stack.',
     },
     {
       t: 'check',

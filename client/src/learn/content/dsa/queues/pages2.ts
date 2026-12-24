@@ -15,6 +15,35 @@ export const slidingWindowMax: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'A weather site shows the highest temperature of the last 24 hours, and updates it every hour for years of data.',
+      first: 'For every hour, look at the last 24 values and take the largest.',
+      hurts: 'With n values and a window of k that is n · k looks. For a million values and k = 10,000 it is 10 billion.',
+      idea: 'If a newer value is at least as big, the older one **can never win again**: it is not bigger, and it leaves first. Cross it off.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Window', md: 'k neighbouring values that move one step at a time.' },
+        { term: 'Slide out', md: 'Become older than the window allows.' },
+        { term: 'Candidate', md: 'A value that may still become the maximum.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Windows of 3 on 1 3 −1 −3 5',
+      items: [
+        { title: '1, then 3', md: '3 is newer and bigger. Cross off 1. List: 3.' },
+        { title: '−1', md: 'Smaller, but it may win later, when 3 has left. List: 3 −1. First window: maximum 3.' },
+        { title: '−3', md: 'List: 3 −1 −3. Maximum 3.' },
+        { title: '5', md: 'Bigger than everyone, and newer. Cross all off (3 has slid out anyway). List: 5. Maximum 5.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `**Why not keep only the maximum?** Because one day it slides out, and then you need the runner-up, and later the one after that. So keep a short list of future champions, best and oldest first.`,
+    },
+    {
       t: 'viz',
       algo: 'que-window-max',
       ask: [{ at: 'max', nth: 2, q: 'que-q-ask-beat' }],
@@ -100,6 +129,19 @@ export const slidingWindowMax: Page = {
       `,
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Monitoring', md: '"Highest load in the last 5 minutes", drawn as a moving line.' },
+        { place: 'Finance', md: 'The highest price of the last 20 days is a common line on price charts.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'The rule in one picture',
+      md: 'It is like picking a team captain for each season. A younger player who is better than you, and will stay longer, ends your chances. The list is always sorted from best and oldest to weakest and youngest.',
+    },
+    {
       t: 'check',
       ids: ['que-q-ask-beat', 'que-q-wmax-trace', 'que-q-wmax-indices', 'que-q-wmax-cost', 'que-q-wmin-rule', 'que-q-first-neg', 'que-q-deque-size'],
     },
@@ -141,12 +183,37 @@ export const monotonicQueue: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'A shop writes down its profit each day; some days are losses. What is the shortest run of days that earned at least k?',
+      first: 'Try every start day, and add up days until the sum reaches k.',
+      hurts: 'That is O(n²). And the usual sliding window fails, because a loss makes the sum **fall** when the window grows.',
+      idea: 'Use prefix sums and keep only start days that can still win. The two rules from the last lesson remove the rest: too old, or beaten by a newer one.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Prefix sum P[j]', md: 'The total of the first j values. The sum of a range is a later P minus an earlier P.' },
+        { term: 'Candidate start', md: 'A place where the best subarray may still begin.' },
+        { term: 'Used up', md: 'A start that already found its nearest end. Any later end would be longer.' },
+      ],
+    },
+    {
       t: 'md',
       md: `
         ## Shortest subarray with sum ≥ k
 
         With negative numbers, the plain two-pointer window fails: growing a window can lower its sum. Use prefix sums. A subarray (s, j] has sum P[j] − P[s]; for each end j, find the latest start s with P[s] ≤ P[j] − k.
       `,
+    },
+    {
+      t: 'steps',
+      title: 'Shortest sum ≥ 3 in 2 −1 2',
+      items: [
+        { title: 'Prefix sums', md: 'P = 0, 2, 1, 3. A subarray’s sum is a later P minus an earlier P.' },
+        { title: 'P = 2', md: '2 − 0 = 2, not enough. Candidate starts: 0 and 2.' },
+        { title: 'P = 1', md: 'A start at 1 needs less than the start at 2, and it is later, so shorter. Cross off 2. Starts: 0 and 1.' },
+        { title: 'P = 3', md: '3 − 0 = 3, enough. The length is 3. That start is used up, because any later end would only be longer.' },
+      ],
     },
     {
       t: 'viz',
@@ -243,6 +310,19 @@ export const monotonicQueue: Page = {
       caption: 'The deque holds DP values falling from front to back; the front is the best cell to jump from.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Steady readings', md: 'The longest time in which a sensor changed by at most a set limit is the two-deque problem below.' },
+        { place: 'Faster dynamic programming', md: 'When each step takes the best of the last k results, this queue removes the factor k.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'How to recognise it',
+      md: 'Ask two questions. Do candidates expire in the order they came? Can a newer candidate make an older one useless? Two times yes means a monotonic queue, and usually O(n) instead of O(n log n) or O(nk).',
+    },
+    {
       t: 'check',
       ids: ['que-q-ask-shortest', 'que-q-negatives', 'que-q-short-why-back', 'que-q-limit-trace', 'que-q-count-windows', 'que-q-jump', 'que-q-constrained'],
     },
@@ -280,6 +360,37 @@ export const queueSimulations: Page = {
       md: `
         Many problems describe a line of people or jobs: "the front one does something, then goes to the back". **Simulate it with a queue exactly as written**. Then ask whether counting can replace the simulation.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'One processor core, many apps. If it finished each task completely, one long task would freeze your phone.',
+      first: 'Finish the short tasks first and leave the long ones for later.',
+      hurts: 'You often do not know how long a task will take. And if short ones keep arriving, a long one may never run.',
+      idea: 'Give everyone a small slice, then send them **to the back of the line**. The story is already a queue, so play it as told.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Time slice q', md: 'The longest time one task may run in one turn.' },
+        { term: 'Round-robin', md: 'Taking turns in a fixed order, again and again.' },
+        { term: 'Round', md: 'One pass in which everybody still waiting gets one turn.' },
+        { term: 'Simulation', md: 'A program that acts out the rules step by step.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Round-robin with slices of 2: A needs 3, B needs 2, C needs 4',
+      items: [
+        { title: 'A runs 2', md: '1 left. A goes to the back. Clock: 2.' },
+        { title: 'B runs 2', md: 'Finished at 4. It does not go back.' },
+        { title: 'C runs 2', md: '2 left, to the back. Clock: 6.' },
+        { title: 'A runs 1', md: 'Finished at 7. A turn may be shorter than the slice.' },
+        { title: 'C runs 2', md: 'Finished at 9.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `**First exact, then fast.** Write the story as queue moves. That gives a correct answer. Only then ask whether the numbers can be huge. For a billion tickets, one step per ticket is too slow, and you should count whole rounds.`,
     },
     {
       t: 'viz',
@@ -387,6 +498,20 @@ while (size) {
       t: 'viz',
       algo: 'que-printer',
       caption: 'A job goes to the back if a more urgent one waits. With priorities 1 to 9, counts make the check O(1).',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Operating systems', md: 'Round-robin is a classic way to share a processor among tasks.' },
+        { place: 'Games', md: 'Turn order in a board game is a queue: play, then go to the back.' },
+        { place: 'Spreading', md: 'Fire, rot or rumours that move one step per minute from many places at once.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'A clean way to start',
+      md: 'Decide what one queue entry is (a person, a process, a cell with its time) and what one turn does. If you can say both in one sentence, the code writes itself.',
     },
     {
       t: 'check',

@@ -15,6 +15,50 @@ export const whyLinkedLists: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'A music app keeps your queue of songs. You keep tapping "Play next", and every tap puts a song into the middle of the queue.',
+      first: 'Keep the songs in an array. It sits in memory as one unbroken row of cells, so the computer can calculate where song 8 is and jump to it.',
+      hurts: 'An unbroken row has no gap. To put one song at position 5 of 10 million, about 10 million songs must each move one cell. And when the row is full, all of it must move to a longer free row.',
+      idea: 'Stop insisting that neighbours sit side by side. Let each song live anywhere and carry a note that says where the next one is.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Memory address', md: 'The number of one place in memory, like a house number in a street.' },
+        { term: 'Node', md: 'One small box that holds a value and the address of the next box.' },
+        { term: 'Pointer', md: 'The address kept inside a node. We draw it as an arrow.' },
+        { term: 'Head', md: 'The address of the first node. It is the only way into the list.' },
+        { term: 'null', md: 'The address of nothing. The last node holds it, to say "the list ends here".' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## The way out: stop insisting on neighbours
+
+Let every song live in any free house. Now nobody has to move, but there is a new problem: how do you find the next song?
+
+Give each song a small note with the **address of the next one**. That note is called a **pointer** (or link). Follow the notes and you hear the playlist in order, although the songs are scattered all over the street.`,
+    },
+    {
+      t: 'viz',
+      algo: 'll-story-playlist',
+      caption: '"Play next" in a music app. No song moves: the new song learns who comes after it, then the current song points to the new one.',
+    },
+    {
+      t: 'steps',
+      title: 'Play "Night" after "Dawn" in Dawn → Rain → River',
+      items: [
+        { title: 'The new song gets a free place', md: 'Any free place in memory will do. Night points nowhere yet.' },
+        { title: 'Night learns who follows it', md: 'Night points to Rain.' },
+        { title: 'Dawn learns its new neighbour', md: 'Dawn points to Night. The list reads Dawn → Night → Rain → River.' },
+        { title: 'Count the work', md: 'Two arrows were written, whether the list holds 3 songs or 10 million.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `**What you give up.** The songs no longer stand in a row, so nobody can calculate where song 8 lives. You start at the first one and follow the arrows. The next figure shows this trade on the same values: the array jumps, the list walks.`,
+    },
+    {
       t: 'viz',
       algo: 'll-memory',
       ask: [{ at: 'start', q: 'll-q-ask-hops' }],
@@ -101,6 +145,24 @@ struct Node* head = NULL;               /* empty list */`,
       ],
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Hash maps', md: 'Many of them keep the keys that land in one slot in a short linked list. Java’s `HashMap` does.' },
+        { place: 'Free memory', md: 'Many memory allocators keep the free blocks in lists, and unhook one when a program asks for space.' },
+        { place: 'Undo history', md: 'Each change points to the one before it, so an editor can walk back.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Where lists are at work',
+      md: 'Music queues, the undo history of an editor, the chains inside a hash map, and the free memory blocks kept by many `malloc` implementations. In each one, items join and leave all the time and nobody asks for "item number 500".',
+    },
+    {
+      t: 'md',
+      md: `**The road through this chapter.** First the basic moves: walk, insert, delete, and the dummy node that removes special cases. Then the three big tools: reversing, two speeds, and merging. After that, almost every list question is a mix of these.`,
+    },
+    {
       t: 'check',
       ids: ['ll-q-mem-why', 'll-q-mem-cost', 'll-q-mem-cache', 'll-q-mem-valid', 'll-q-mem-match', 'll-q-mem-splice', 'll-q-mem-node-bytes'],
     },
@@ -181,10 +243,55 @@ export const singlyLinked: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'A delivery driver has a chain of 40 stops. Each address slip names only the next stop. During the day stops are added and cancelled.',
+      first: 'Rewrite the whole route for every change, as you would shift the cells of an array.',
+      hurts: 'One new stop after stop 3 means 37 slips rewritten, although only one connection really changed.',
+      idea: 'Change only the slips at the spot. A new stop costs two writes and a cancelled stop costs one. The skill is writing them in the right order.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Traverse', md: 'Visit the nodes one by one, from the head to the end.' },
+        { term: 'cur', md: 'The usual name for the pointer to the node you stand on now.' },
+        { term: 'Predecessor', md: 'The node just before another one. Its arrow is the one you change.' },
+        { term: 'Unlink', md: 'Let an arrow skip a node, so that the walk never reaches it again.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Picture a treasure hunt
+
+Each clue tells you only where the **next** clue is. That gives you two rules for everything in this chapter:
+
+- To reach clue 5, you must read clues 1 to 4 first. That is **walking**.
+- To add or drop a clue, you change what one clue says. The other clues are never touched. That is **rewiring**.`,
+    },
+    {
+      t: 'steps',
+      title: 'Insert 9 after 4 in the list 2 → 4 → 7',
+      items: [
+        { title: 'Make the new node', md: 'It holds 9 and points nowhere yet. The list is still 2 → 4 → 7.' },
+        { title: 'Let 9 point to 7', md: 'Now two arrows lead to 7: one from 4, one from 9. Nothing is lost.' },
+        { title: 'Let 4 point to 9', md: 'The list reads 2 → 4 → 9 → 7. Two writes, and nobody moved.' },
+        { title: 'Now try the other order', md: 'Write 4 → 9 first and the only arrow to 7 is gone. Nobody knows where 7 lives any more, so the rest of the list is lost.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `**Deleting is the same idea backwards.** To remove 4 from 2 → 4 → 7, let 2 point straight to 7. The walk now skips 4. So a delete needs the node **before** the one you remove, because that is the arrow you change.`,
+    },
+    {
       t: 'viz',
       algo: 'll-insert-delete',
       ask: [{ at: 'save', q: 'll-q-ask-splice-next' }],
       caption: 'Push front, push back, insert after, delete after. The list stays whole at every frame because new.next is written first.',
+    },
+    {
+      t: 'md',
+      md: `## Two small uses of the same moves
+
+A walk can carry a result along with it, and a node can be removed even when you do not hold the one before it.`,
     },
     {
       t: 'viz',
@@ -281,6 +388,19 @@ ListNode pushFront(ListNode head, int x) {
       ],
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Hash map chains', md: 'Adding a key to a full slot is a push at the front, and removing one is an unlink.' },
+        { place: 'Task lists in an operating system', md: 'Kernels keep running and waiting tasks in linked lists, because tasks join and leave all the time.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Draw it first',
+      md: 'Before you write a pointer line, draw the boxes and arrows on paper and number the writes. Almost every list bug is visible in that drawing.',
+    },
+    {
       t: 'check',
       ids: ['ll-q-singly-order', 'll-q-singly-pushback', 'll-q-singly-byvalue', 'll-q-singly-fill', 'll-q-singly-ops', 'll-q-singly-order-steps', 'll-q-singly-build-quad', 'll-q-singly-tail-o1'],
     },
@@ -362,6 +482,40 @@ export const dummyHead: Page = {
       md: `
         Delete every 2 from 2 → 4 → 2 → 7. The first node is a 2, so the head itself must change, and most bugs live in that special case. One extra node makes it disappear.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A class list is kept as a linked list. You must remove every student who has left, and the very first one may be among them.',
+      first: 'Handle the first node separately: move `head` forward while it must go, then walk through the rest with a normal delete.',
+      hurts: 'That is two loops for one job, plus an empty-list case when everybody has left. Three places to make a mistake, and tests aim at all three.',
+      idea: 'A delete changes the arrow of the node **before**. So give the first node something before it, and the exception disappears.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Special case', md: 'An input that needs its own piece of code. Fewer of them means fewer bugs.' },
+        { term: 'Dummy node', md: 'An extra node placed before the head. Its value is never read. It is also called a **sentinel**.' },
+        { term: 'prev', md: 'The pointer to the node before the one you are deciding about.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## The trick: remove the exception
+
+Think of a train. Every coach is held by the coach in front of it, and the first coach is held by the engine. The engine carries no passengers, but because it is there, **no coach is special**.
+
+The dummy node is that engine. Its value is never read. It only gives the first real node something in front of it.`,
+    },
+    {
+      t: 'steps',
+      title: 'Delete every 2 from 2 → 4 → 2 → 7',
+      items: [
+        { title: 'Add the dummy', md: 'D → 2 → 4 → 2 → 7, with prev standing on D.' },
+        { title: 'prev.next is 2: skip it', md: 'D → 4 → 2 → 7. prev stays on D, because the new neighbour has not been checked yet.' },
+        { title: 'prev.next is 4: keep it', md: 'Step prev forward onto 4.' },
+        { title: 'prev.next is 2: skip it', md: '4 → 7. Then 7 is kept, and the walk ends.' },
+        { title: 'Return D.next', md: 'That is 4, the new head. The old head was deleted and no special code was needed.' },
+      ],
     },
     {
       t: 'viz',
@@ -492,6 +646,19 @@ ListNode* sortedInsert(ListNode* head, int x) {
       ],
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Library code', md: 'Java’s `LinkedHashMap` once used such a header node, and the Linux kernel’s lists still have a head that carries no data.' },
+        { place: 'LRU cache', md: 'The Design chapter puts a dummy at both ends, so adding and removing never meet a null.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'When to add one',
+      md: 'Whenever the first node might be removed, replaced or not known yet: deleting by value, merging two lists, building a result list, reversing a part that may start at the head.',
+    },
+    {
       t: 'check',
       ids: ['ll-q-dummy-why', 'll-q-dummy-return', 'll-q-dummy-consecutive', 'll-q-dummy-fill', 'll-q-dummy-multi', 'll-q-dummy-sorted-numeric', 'll-q-dummy-leak'],
     },
@@ -556,6 +723,32 @@ export const doublyCircular: Page = {
       md: `
         In a singly list a node cannot see the node behind it, so deleting it means walking from the head. Give every node a second pointer, **prev**, and that walk is gone. Join the tail back to the head and the list becomes a ring.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'You swipe through 500 photos. You go forward to photo 200, then want to see 199 again. Then you delete the one on the screen.',
+      first: 'Use a singly linked list. To find the photo before this one, start at photo 1 and walk.',
+      hurts: 'One swipe back costs 198 steps. Deleting costs the same walk, because you must change the arrow of the photo before it.',
+      idea: 'Let every photo know both neighbours. Stepping back is one hop, and a delete finds both of its neighbours at once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'prev', md: 'A second arrow in each node, to the node before it.' },
+        { term: 'Doubly linked list', md: 'A list whose nodes have both `next` and `prev`.' },
+        { term: 'Circular list', md: 'A list whose last node points back to the first. It has no end and no null.' },
+        { term: 'Head and tail', md: 'The first and the last node.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Delete 7 from 4 ⇄ 7 ⇄ 9, holding only 7',
+      items: [
+        { title: 'Ask 7 for its neighbours', md: 'prev is 4 and next is 9. No search was needed.' },
+        { title: 'Forward arrow', md: 'Let 4.next point to 9.' },
+        { title: 'Backward arrow', md: 'Let 9.prev point to 4. Now 4 ⇄ 9.' },
+        { title: 'What it cost', md: 'Two writes. The price was paid earlier: one more pointer in every node, and four writes for an insert.' },
+      ],
     },
     {
       t: 'md',
@@ -664,6 +857,16 @@ struct DNode* erase(struct DNode* head, struct DNode* d) {
       `,
     },
     {
+      t: 'steps',
+      title: 'Five people, every 2nd one leaves',
+      items: [
+        { title: 'The circle is 1 2 3 4 5', md: 'Start counting at 1. The 2nd person is 2, so 2 leaves.' },
+        { title: 'Count again from 3', md: '3 is one, 4 is two. 4 leaves. Left: 1 3 5.' },
+        { title: 'Count again from 5', md: '5 is one, 1 is two. 1 leaves. Left: 3 5.' },
+        { title: 'Count again from 3', md: '3 is one, 5 is two. 5 leaves, and 3 is the last one standing.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'll-circular-build',
       caption: 'Build a ring one node at a time, then walk it. The walk stops when it comes back to the head.',
@@ -739,6 +942,20 @@ int josephus(int n, int k) {
         { op: 'Josephus by simulation', time: 'O(n·k)', space: 'O(n)', note: 'n unlinks, k hops each' },
         { op: 'Josephus by recurrence', time: 'O(n)', space: 'O(1)', note: 'or O(1) closed form for k = 2' },
       ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Browser tabs and photo viewers', md: 'Moving one step either way needs both neighbours.' },
+        { place: 'LRU cache', md: 'A used item is unhooked from the middle and moved to the end, in O(1).' },
+        { place: 'Turn-based games', md: 'After the last player comes the first again: a circular list.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Which one do I need?',
+      md: 'Only walking forward: singly. Must delete a node you already hold, or walk both ways: doubly. Turns that repeat for ever: circular.',
     },
     {
       t: 'check',

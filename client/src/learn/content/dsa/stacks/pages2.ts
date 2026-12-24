@@ -15,6 +15,32 @@ export const ngeVariants: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'For each of 100,000 trading days, an app shows for how many days in a row, up to that day, the price was not higher.',
+      first: 'From each day, count backwards until a higher price appears.',
+      hurts: 'While prices keep rising, every day counts back to the first: about 5 billion steps. And the words "next greater" appear nowhere.',
+      idea: 'Find the hidden sentence: **how far does this item reach until something bigger, or smaller, stops it?** Then use the stack you know.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Span', md: 'The number of days in a row, ending today, that were not higher.' },
+        { term: 'Wall', md: 'The nearest item that stops the reach. For the span it is the previous higher day.' },
+        { term: 'Contribution', md: 'How much one element adds to the total over all subarrays.' },
+        { term: 'Subarray', md: 'A part of the array without gaps.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Translate the stock span: prices 100 80 60 70 60 75 85',
+      items: [
+        { title: 'Take the day at 75', md: 'Look back: 60, 70, 60 are all at most 75. Then 80 is higher.' },
+        { title: 'Name the wall', md: '80 is the **previous greater** value. The span stops there.' },
+        { title: 'Read off the answer', md: 'From just after 80 up to today: 60, 70, 60, 75. The span is 4.' },
+        { title: 'Use positions', md: 'Day 5 minus day 1 is 4. So store indices on the stack, not only prices.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'stk-span',
       ask: [{ at: 'push', nth: 5, q: 'stk-q-ask-span' }],
@@ -84,6 +110,10 @@ export const ngeVariants: Page = {
       `,
     },
     {
+      t: 'md',
+      md: `**Check it on 3 1 2 4.** The 1 is the minimum of every subarray that contains it. Such a subarray can start at 2 places (3 or 1) and end at 3 places (1, 2 or 4), so there are 2 × 3 = 6 of them, adding 6. The others add 3, 4 and 4. Total: 17.`,
+    },
+    {
       t: 'viz',
       algo: 'stk-sum-min',
       caption: 'Each value’s window is where it stays the minimum. It adds value × (choices of start) × (choices of end).',
@@ -100,6 +130,19 @@ export const ngeVariants: Page = {
       t: 'viz',
       algo: 'stk-fleet',
       caption: 'The stack holds fleet arrival times, growing from the front car back.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Stock charts', md: 'The span is a known measure of how strong today’s price is.' },
+        { place: 'Traffic', md: 'Fast cars bunch up behind a slow one where nobody can overtake: the car fleets below.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'A checklist for translating',
+      md: 'Ask four things. Looking left or right? Stopped by something bigger or smaller? Does an equal value stop it? Do I want the value, the distance, or the number of choices?',
     },
     {
       t: 'check',
@@ -141,6 +184,37 @@ export const histogram: Page = {
       md: `
         Bars of heights 2 1 5 6 2 3 stand side by side. What is the biggest rectangle you can draw inside them? Every candidate has the height of some bar, stretched left and right until a **lower** bar stops it.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A wall of houses with heights 2 1 5 6 2 3 gets one rectangular poster. It may not stick out above any house it covers. How big can it be?',
+      first: 'Take each bar’s height in turn. Stretch left and right while the bars are at least that tall, and keep the best area.',
+      hurts: 'It is correct, because the best rectangle always touches the top of some bar. But with n bars of similar height it costs n² steps.',
+      idea: 'Each bar only needs its **nearest lower bar** on each side. One pass with a stack finds both.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Histogram', md: 'Bars of width 1 standing side by side.' },
+        { term: 'Left and right wall', md: 'The nearest lower bar on each side. The rectangle stops there.' },
+        { term: 'Area', md: 'Height times the number of bars covered.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'What stops each bar in 2 1 5 6 2 3?',
+      items: [
+        { title: 'The 5', md: 'Left: stopped by 1. Right: it covers 5 and 6, stopped by 2. Width 2, area 10.' },
+        { title: 'The 6', md: 'Stopped by 5 on the left and 2 on the right. Width 1, area 6.' },
+        { title: 'The 1', md: 'Nothing is lower. Width 6, area 6.' },
+        { title: 'So the question is', md: 'For each bar: where is the **nearest lower bar** on each side? You already know the tool for that.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## One stack finds both walls
+
+Keep bars waiting while they can still stretch right. When a lower bar arrives, every taller waiting bar has just found its **right wall**. And the bar lying under it on the stack is lower than it, so that is its **left wall**. Both walls are known at the same moment.`,
     },
     {
       t: 'viz',
@@ -255,6 +329,19 @@ export const histogram: Page = {
       caption: 'Each row turns the grid into a histogram. The best over all rows is the answer.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Free space on a plan', md: 'The largest empty rectangle in a grid of used and free cells is found row by row this way.' },
+        { place: 'Rain water', md: 'The same walls, turned round, tell how much water stays between buildings.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Where the shape appears',
+      md: 'The largest empty block in a floor plan, the biggest free rectangle in a grid of seats, the largest square of 1s. If you can count upwards from each row, you have a histogram.',
+    },
+    {
       t: 'check',
       ids: ['stk-q-hist-walls', 'stk-q-hist-sentinel', 'stk-q-rain', 'stk-q-maxrect', 'stk-q-rain-ways'],
     },
@@ -292,6 +379,39 @@ export const minStack: Page = {
       md: `
         Build a stack that can also tell you its smallest value instantly. A single "min" variable breaks the moment you pop the minimum: what was the minimum before it? The stack must remember.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A game keeps the scores of your moves. You can undo moves, and the screen always shows the lowest score that is still there.',
+      first: 'Keep one variable `min` and update it at every push.',
+      hurts: 'Push 5, 3, 8, then pop twice. The 3 is gone, but the variable has forgotten that 5 was the minimum before. You must search again, O(n).',
+      idea: 'Note the minimum **beside every value**, at the moment it is pushed. Popping then brings the old answer back.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'getMin', md: 'Return the smallest value in the stack without removing anything.' },
+        { term: 'O(1)', md: 'A fixed amount of work, however full the stack is.' },
+        { term: 'Frequency', md: 'How many copies of a value are inside at the moment.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Write it down at the time
+
+A shopkeeper who notes only today’s balance cannot tell you last week’s. One who writes the balance **beside every entry** can: just turn back the page.
+
+Do the same. Beside each value, write the minimum of the stack **at that moment**.`,
+    },
+    {
+      t: 'steps',
+      title: 'Push 5, 3, 8, then pop twice',
+      items: [
+        { title: 'Push 5', md: 'Store (5, min 5).' },
+        { title: 'Push 3', md: 'min(3, 5) = 3. Store (3, min 3).' },
+        { title: 'Push 8', md: 'min(8, 3) = 3. Store (8, min 3).' },
+        { title: 'Pop, pop', md: '8 and 3 leave, and take their notes with them. The top is (5, min 5). The old minimum is back, with no search.' },
+      ],
     },
     {
       t: 'viz',
@@ -365,6 +485,19 @@ int get_min(void) { return mn[size - 1]; }`,
       caption: 'Copies on lower levels stay put, so a popped value’s frequency drops by itself.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Undo with a summary', md: 'Any total or best value stored beside each step comes back by itself on undo.' },
+        { place: 'Queues with a maximum', md: 'Two such stacks make a queue that knows its maximum, which is another way to solve sliding windows.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Why this works for a stack',
+      md: 'A cell never leaves before the ones above it. So what was true below it when it was pushed stays true as long as it is there. You can store a maximum, a sum or a count the same way.',
+    },
+    {
       t: 'check',
       ids: ['stk-q-min-single', 'stk-q-min-fill', 'stk-q-freq', 'stk-q-maxstack', 'stk-q-minstack-cost'],
     },
@@ -402,6 +535,32 @@ export const stackSimulations: Page = {
       md: `
         Delete 3 digits from 1432219 to leave the smallest number. Deleting the three biggest digits (4, 3, 9) leaves 1221, but 1219 is smaller. The **leftmost** digits matter most, so a small digit should push out the bigger digits before it.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A long number must lose 3 digits and become as small as possible. For 1432219 the best answer is 1219.',
+      first: 'Try every way to delete 3 digits, and keep the smallest result.',
+      hurts: 'Seven digits give 35 ways. With 100 digits and 50 deletions there are about 10²⁹ ways.',
+      idea: 'A new digit has a quarrel only with the digit **just before it**. If it is smaller, it pushes that one out, then meets the next. That is a stack.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Simulate', md: 'Play the rules step by step, just as the story tells them.' },
+        { term: 'Survive', md: 'Stay on the stack after meeting the new item.' },
+        { term: 'Greedy', md: 'Take the best choice now and never go back on it.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Follow it on 1432219, three deletions',
+      items: [
+        { title: '1, then 4', md: 'Keep both. 4 is bigger than 1, so there is no reason to delete the 1.' },
+        { title: '3 arrives', md: 'A smaller digit in 4’s place is worth more than anything later. Delete 4. Left: 1 3.' },
+        { title: '2 arrives', md: 'It beats 3. Delete 3. Left: 1 2.' },
+        { title: '2, then 1', md: 'The second 2 stays: 1 2 2. The 1 beats it, so delete one 2. That was the third deletion.' },
+        { title: 'The rest is copied', md: '1 2 1 and then 9: 1219.' },
+      ],
     },
     {
       t: 'viz',
@@ -523,6 +682,19 @@ export const stackSimulations: Page = {
       t: 'viz',
       algo: 'stk-exclusive',
       caption: 'Between two log lines exactly one function runs: the one on top.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Games', md: 'Matching tiles that vanish and let the ones around them meet work like the "remove k equal letters" problem.' },
+        { place: 'Measuring programs', md: 'A profiler gives running time to the function on top of the call stack: the exclusive time problem below.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'How to simulate without mistakes',
+      md: 'Write one sentence before coding: "When x arrives, while [condition on the top], pop and [effect]; then push x if [it survived]." Every problem here is that sentence with different words in the brackets.',
     },
     {
       t: 'check',

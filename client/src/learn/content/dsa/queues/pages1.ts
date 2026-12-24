@@ -15,6 +15,37 @@ export const fifo: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'One office printer, and everybody presses Print around nine o’clock. Jobs arrive faster than paper comes out, so some must wait. Who goes next?',
+      first: 'Keep the jobs in an array. Print the first one, then move all the others one place forward.',
+      hurts: 'With 100,000 waiting items, every single one served causes about 100,000 moves.',
+      idea: 'A real counter does not move the people. It moves the **"now serving" number**. Keep an index for the front and step it forward.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Queue', md: 'A line: join at the back, leave from the front.' },
+        { term: 'FIFO', md: 'First in, first out. Nobody is overtaken.' },
+        { term: 'Enqueue and dequeue', md: 'Join at the back. Leave from the front.' },
+        { term: 'head and tail', md: 'The index of the front item, and of the next free cell at the back.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'que-story-printer',
+      caption: 'One printer, five people. Jobs join at the back while the printer works from the front, so nobody is overtaken.',
+    },
+    {
+      t: 'steps',
+      title: 'enqueue 5, enqueue 8, dequeue, enqueue 3',
+      items: [
+        { title: 'Start', md: 'head = 0, tail = 0. The two are equal, so the queue is empty.' },
+        { title: '5 and 8 join', md: 'They go into cells 0 and 1. tail = 2.' },
+        { title: 'dequeue', md: 'Read cell 0: that is 5. head = 1. The 8 did not move.' },
+        { title: '3 joins', md: 'It goes into cell 2, and tail = 3. Waiting: tail − head = 2 items, 8 and 3.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'que-ops',
       ask: [{ at: 'enq', nth: 4, q: 'que-q-ask-five' }],
@@ -111,6 +142,24 @@ int empty = head == tail;`,
       caption: 'Rotating a queue keeps the circle’s order. With a huge k, rotate (k − 1) mod size times instead.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Printers', md: 'Jobs wait in a print queue and come out in order.' },
+        { place: 'Networks', md: 'A router keeps packets in a queue while the line is busy.' },
+        { place: 'Breadth-first search', md: 'A queue makes a search spread evenly, step by step. The Graphs chapter is built on it.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'How to spot a queue problem',
+      md: '"In the order they arrive", "take turns", "the last 3 seconds", "one step at a time from here". In each, the **oldest** waiting item is dealt with next.',
+    },
+    {
+      t: 'md',
+      md: `**The road through this chapter.** First a queue that never wastes space, and one that is open at both ends. Then the star of the chapter, the **monotonic queue**, which finds the best value in every sliding window. Last, whole stories played out with queues.`,
+    },
+    {
       t: 'check',
       ids: ['que-q-ask-five', 'que-q-fifo-trace', 'que-q-shift', 'que-q-size', 'que-q-recent', 'que-q-unique', 'que-q-binary', 'que-q-potato'],
     },
@@ -148,6 +197,40 @@ export const circularBuffer: Page = {
       md: `
         The two-index queue keeps moving right and leaves dead cells behind. A buffer that runs for days cannot do that. Bend the array into a ring: **after the last cell comes cell 0**. Four cells then hold a queue of up to four values forever.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A sound recorder has room for 4 pieces of sound. Pieces arrive and are played all day long.',
+      first: 'Use the two-index queue from the last lesson: the back writes at `tail`, the front reads at `head`.',
+      hurts: 'Add A B C D, then play A and B. Two cells are free, but the back is at the end, so E does not fit. Half empty, yet "full".',
+      idea: 'After 12 a clock goes back to 1. Let the index do the same: **after the last cell comes cell 0**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Circular buffer', md: 'A fixed array used as a ring. It is also called a ring buffer.' },
+        { term: 'Capacity k', md: 'How many items fit.' },
+        { term: 'Wrap round', md: 'Going from the last cell back to cell 0.' },
+        { term: 'mod', md: 'The remainder of a division: 4 mod 4 = 0 and 5 mod 4 = 1.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## The clock idea
+
+After 12 a clock does not go to 13. It goes back to 1. Let the index do the same: after cell 3 comes cell 0. That is what **mod** does: (3 + 1) mod 4 = 0.
+
+So E goes into cell 0, the place A left. The array never moved; only our idea of "next cell" changed.`,
+    },
+    {
+      t: 'steps',
+      title: 'Capacity 4: add A B C D, serve two, add E',
+      items: [
+        { title: 'Four added', md: 'head = 0, size = 4. The ring is full.' },
+        { title: 'Serve A and B', md: 'head = 2, size = 2.' },
+        { title: 'Where does E go?', md: '(head + size) mod 4 = (2 + 2) mod 4 = 0. Cell 0 is free.' },
+        { title: 'Reading order', md: 'Start at head: cells 2, 3, 0, which is C D E. Still first in, first out.' },
+      ],
     },
     {
       t: 'viz',
@@ -230,6 +313,20 @@ int pop(void) { int x = a[head]; head = (head + 1) % K; size--; return x; }`,
       caption: 'The pumps since the start form a queue. When the tank goes negative, none of them can be the start: empty it and begin after the failure.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Sound and video', md: 'Players fill a small ring at one end and play from the other.' },
+        { place: 'Keyboards and network cards', md: 'What arrives while the processor is busy waits in a ring.' },
+        { place: 'Dashcams', md: 'When the card is full, the newest minutes overwrite the oldest.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Where rings run',
+      md: 'The sound going to your headphones, keys you type while the computer is busy, packets waiting in a network card, the last few minutes in a dashcam. Fixed memory, endless data.',
+    },
+    {
       t: 'check',
       ids: ['que-q-ask-wrap', 'que-q-full-empty', 'que-q-mod-neg', 'que-q-ring-trace', 'que-q-moving', 'que-q-tour', 'que-q-tour-total'],
     },
@@ -269,6 +366,38 @@ export const queueFromStacks: Page = {
       md: `
         A classic interview question: you have only stacks. Build a queue. A stack reverses order; reverse twice and the order is back. So values go into an **in** stack, and when needed they are poured into an **out** stack, where the oldest lands on top.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'You have only stacks, which hand out the newest item. You need the oldest one first.',
+      first: 'For every dequeue, move all items to a second stack, take the bottom one, and move everything back.',
+      hurts: 'With n items waiting, each dequeue costs about 2n moves. A thousand dequeues on a thousand items: roughly a million.',
+      idea: 'Turning a pile over once already puts the oldest on top. So **do not turn it back**. Keep serving from the turned pile until it is empty.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'in and out', md: 'Two stacks: new items go onto in, and items are served from out.' },
+        { term: 'Pour', md: 'Move everything from in to out. This reverses the order.' },
+        { term: 'Amortised', md: 'The average cost per operation over a long run, even if one of them is expensive.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'enqueue 1 2 3, dequeue, enqueue 4, dequeue',
+      items: [
+        { title: '1 2 3 go in', md: 'in = 1 2 3, out is empty.' },
+        { title: 'Dequeue', md: 'out is empty, so pour: out has 1 on top. Take 1.' },
+        { title: 'Enqueue 4', md: 'It goes onto in. out still holds 2 and 3.' },
+        { title: 'Dequeue', md: 'out is not empty, so just take its top: 2. No pouring.' },
+        { title: 'Why 4 must wait', md: 'If you poured 4 now it would land on top of 3 and be served too early. So pour only when out is empty.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Is pouring slow?
+
+One dequeue may move many plates. But follow a single plate: it is pushed onto in, moved once, and taken once. **Three small jobs in its whole life**, whatever the order of calls. An occasional big pour is already paid for by the many cheap calls around it. That is what amortised means.`,
     },
     {
       t: 'viz',
@@ -346,6 +475,19 @@ int dequeue(void) {
       caption: 'After the stack, the reversed block sits at the back. n − k rotations move the rest behind it.',
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Functional languages', md: 'Their basic list grows at one end only, and a pair of such lists is a well-known way to build a queue.' },
+        { place: 'Interviews', md: 'It tests whether you can explain an amortised cost in plain words.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Is it only a puzzle?',
+      md: 'No. It is how queues are built in languages where lists only grow at one end, and the idea (collect cheaply now, reorganise rarely) returns in many real systems.',
+    },
+    {
       t: 'check',
       ids: ['que-q-ask-pours', 'que-q-amortised', 'que-q-pour-early', 'que-q-worst-single', 'que-q-rotate-count', 'que-q-reverse-k', 'que-q-interleave'],
     },
@@ -383,6 +525,39 @@ export const deque: Page = {
       md: `
         A queue adds at the back and removes at the front. A **deque** (double-ended queue, said "deck") does both at both ends. On a circular array the front can step back as easily as the back steps forward.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'Your browser remembers the last 50 pages. New pages come in on top, Back takes the top one, and page 51 pushes out the very oldest.',
+      first: 'Use a stack. New page and Back are both easy.',
+      hurts: 'The oldest page lies at the bottom. To drop it, all 50 must move, on every new page from then on.',
+      idea: 'Open the other end as well. Items may enter and leave **at both ends**, and never in the middle.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Deque', md: 'A double-ended queue, said "deck".' },
+        { term: 'pushFront, pushBack', md: 'Add an item at the front, or at the back.' },
+        { term: 'popFront, popBack', md: 'Take an item from the front, or from the back.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## How can the front step backwards?
+
+In the ring from the last lesson, the back moves forward: 2, 3, 0, 1. The front can move the other way: from 0 it goes to 3. To avoid a negative index, add k first: (0 − 1 + 4) mod 4 = 3.
+
+So a deque needs no new memory layout. It is the same ring, used in both directions.`,
+    },
+    {
+      t: 'steps',
+      title: 'pushBack 5, pushBack 8, pushFront 2, popBack on a ring of 4',
+      items: [
+        { title: '5 and 8 at the back', md: 'Cells 0 and 1. head = 0, size = 2.' },
+        { title: '2 at the front', md: 'head steps back: (0 − 1 + 4) mod 4 = 3. Cell 3 holds 2. From the front the order is 2 5 8.' },
+        { title: 'popBack', md: 'The back is (3 + 3 − 1) mod 4 = 1, which holds 8. It leaves: 2 5.' },
+        { title: 'What moved?', md: 'Nothing. Only head and size changed.' },
+      ],
     },
     {
       t: 'viz',
@@ -431,6 +606,17 @@ int pop_back(void)  { return a[(head + --size) % K]; }`,
       `,
     },
     {
+      t: 'steps',
+      title: 'Try it: 3 1 4 1 5, smallest result',
+      items: [
+        { title: '3', md: 'The deque is 3.' },
+        { title: '1', md: '1 is smaller than the front, so put it in front: 1 3.' },
+        { title: '4', md: 'Bigger than the front. To the back: 1 3 4.' },
+        { title: '1', md: 'Not smaller than the front 1. To the back: 1 3 4 1.' },
+        { title: '5', md: 'To the back: 1 3 4 1 5.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'que-deque-min',
       ask: [{ at: 'front', nth: 2, q: 'que-q-ask-dequemin' }],
@@ -461,6 +647,19 @@ int pop_back(void)  { return a[(head + --size) % K]; }`,
       t: 'viz',
       algo: 'que-zero-one',
       caption: 'The deque only ever holds distances d and d + 1, in order. The front is always a smallest one.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Limited histories', md: 'New entries at one end, the oldest dropped at the other.' },
+        { place: 'Work stealing', md: 'In many thread pools a worker takes tasks from one end of its own deque, and idle workers steal from the other end.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Good to know',
+      md: 'You can use a deque as your everyday stack and your everyday queue. In Java that is even the advice: `ArrayDeque` for both.',
     },
     {
       t: 'check',
