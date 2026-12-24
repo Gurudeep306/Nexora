@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "framing/unpack",
+  "title": "Whole or damaged?",
+  "hint": "Try no damage, then an error that the check cannot see.",
+  "data": {
+    "letters": [
+      "?",
+      "o",
+      "A"
+    ],
+    "damage": "one"
+  }
+}

@@ -412,7 +412,7 @@ export const views: Views = {
   }),
   scene: view<RunScene>({
     problems: (d) => (d.frames > 10 ? ['at most 10 frames'] : []),
-    controls: (d) => [...(d.frameLoss ? [loss('frames', 'Lose these frame sendings', d.frameLoss)] : []), ...(d.answerLoss ? [loss('answers', 'Lose these ACKs', d.answerLoss)] : [])],
+    controls: (d) => [...(d.frameLoss ? [loss('frames', 'Lost sendings', d.frameLoss)] : []), ...(d.answerLoss ? [loss('answers', 'Lost ACKs', d.answerLoss)] : [])],
     make: (d, i) => runScene(d, counts(i.frames), counts(i.answers)),
   }),
   numbers: view<{ bits: number; sender: number; receiver: number }>({
@@ -436,7 +436,7 @@ export const views: Views = {
     make: (_, i) => piggyScene(Number(i.ready), Number(i.patience)),
   }),
   three: view<{ frames: number; window: number; lost: string[] }>({
-    controls: (d) => [loss('lost', 'Lose these sendings', d.lost)],
+    controls: (d) => [loss('lost', 'Lost sendings', d.lost)],
     make: (d, i) => threeScene(d.frames, d.window, counts(i.lost)),
   }),
 }

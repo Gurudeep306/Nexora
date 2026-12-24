@@ -355,6 +355,14 @@ A long run with window 7. One frame is lost once. How many more sendings than fr
 :::practice{id="nx-cn-03-04-q06" view="row" title="Three efficiencies" depth="quick"}
 :::
 
+## The whole story in one animation
+
+One letter on its way over one link: packed, protected, damaged, sent again. Then the link is filled, and one frame of many is lost. Play it
+once, then open any act.
+
+:::machine{#fig-scene spec="cn-03-scene" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
 - Early frames are stored. Only the lost frame goes again.
 - $W_S + W_R \le 2^k$. Equal windows: $W \le 2^{k-1}$.

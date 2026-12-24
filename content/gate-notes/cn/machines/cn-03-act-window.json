@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "window/fill",
+  "title": "Send on without an answer",
+  "hint": "Find the smallest window that never stops.",
+  "data": {
+    "window": 5
+  }
+}

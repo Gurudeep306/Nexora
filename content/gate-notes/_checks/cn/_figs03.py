@@ -72,5 +72,21 @@ add("three", "window/three", "The same losses under three protocols", "Lose noth
 add("ex-buffer", "window/scene", "The buffer fills behind the gap", protocol="sr", window=4, bits=3, frames=5, frameLoss=["1"])
 add("ex-no-loss", "window/three", "Nothing lost: a window is all that counts", frames=6, window=4, lost=[""])
 
+# ── The big scene: one letter crosses one link ──────────────────────────────
+ACTS = [
+    ("pack", "framing/pack", "A letter becomes a frame", "Type a letter of your own. Does it need an extra 0?", dict(letters=["?", "o", "A"])),
+    ("unpack", "framing/unpack", "Whole or damaged?", "Try no damage, then an error that the check cannot see.", dict(letters=["?", "o", "A"], damage="one")),
+    ("again", "window/scene", "No ACK: send it again", "Lose a frame or an ACK of your choice.", dict(protocol="gbn", window=1, bits=1, frames=3, frameLoss=["1", "2", ""], answerLoss=["", "1", "2"])),
+    ("wait", "window/one", "What the waiting costs", "Make the frame longer and the wait smaller.", dict()),
+    ("window", "window/fill", "Send on without an answer", "Find the smallest window that never stops.", dict(window=5)),
+    ("back", "window/scene", "Go-Back-N loses one", "Lose another sending and count.", dict(protocol="gbn", window=5, bits=3, frames=7, frameLoss=["3", "1", "5"])),
+    ("keep", "window/scene", "Selective Repeat loses one", "Lose the same sending as before.", dict(protocol="sr", window=5, bits=4, frames=7, frameLoss=["3", "1", "5"])),
+    ("numbers", "window/numbers", "One round of numbers", "Set both windows to 2, then R2's window to 1.", dict(bits=2, sender=3, receiver=3)),
+    ("compare", "window/three", "Three ways, one loss", "Lose the 5th sending, or none.", dict(frames=7, window=5, lost=["3", "5", ""])),
+]
+for name, view, title, hint, data in ACTS:
+    add(f"act-{name}", view, title, hint, **data)
+FIGS.chain("scene", "One letter crosses one link", [f"act-{name}" for name, *_ in ACTS], "From eight bits to a link that is never idle. Open any act.")
+
 if __name__ == "__main__":
     FIGS.write()
