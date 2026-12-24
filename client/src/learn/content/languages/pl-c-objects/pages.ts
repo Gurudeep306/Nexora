@@ -7,8 +7,35 @@ const methods: Page = {
   title: 'A struct and its functions',
   summary: 'The first parameter says who is meant.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One form, many accounts',
+      scene: 'In a bank, the clerk pays in 50 rupees. The rule is the same for everybody. Only one thing has to be said each time: into **whose** account?',
+      before: 'Without this, the money stands in global variables, and any line of the program may change it.',
+      trouble: 'A second account needs a second set of variables, and every function once more.',
+      idea: 'Put the data into a struct. Write the functions once, and hand over **the address of the one that is meant**.',
+      like: [
+        ['form', 'What belongs to an account', 'the fields of the **struct**'],
+        ['stamp', 'Paying in, the same for all', 'the **function**'],
+        ['id', '“Asha’s account, please”', '`&asha`'],
+      ],
+      terms: [
+        ['Object', 'Data, and the functions that work on it.'],
+        ['Global', 'A variable outside all functions, seen by all of them.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-self' },
     { t: 'syntax', id: 'methods', title: 'Names that belong together' },
+    {
+      t: 'recipe',
+      title: 'How to build one, and why',
+      steps: [
+        ['Collect the data in one struct.', 'Then there can be as many as you like.'],
+        ['Give every function its address as the first parameter.', 'So it knows which one is meant.'],
+        ['Begin the names alike: `account_add`.', 'C has one room for all names. The beginning keeps them apart.'],
+        ['Write `const` where a function only looks.', 'The first line then tells who changes something.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two',
@@ -21,7 +48,38 @@ const methods: Page = {
         why: 'hit changes only the counter whose address it gets.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other amounts, step by step',
+      goal: 'Pay 10 into one account and 5 into the other.',
+      algo: 'pl-c-obj-self',
+      input: { a: '10', b: '5' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The library', '`fprintf(f, …)`, `fclose(f)`: f says which file.'],
+        ['SQLite', 'All its functions begin with `sqlite3_`, and most take the database first.'],
+        ['Two of a kind', 'Two players, two windows, two connections.'],
+      ],
+      avoid: [
+        'A function that needs no data of its own, such as `max(a, b)`: leave it alone.',
+      ],
+    },
     { t: 'breakit', id: 'shared', title: 'Two of them, but …', say: 'a gets 1 and b gets 5, so it should print 1 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Keeping part of the data in a global or static variable.', 'All of them share it.', 'Everything that belongs to one goes into the struct.'],
+        ['Changing fields from everywhere.', 'The money is below 0, and nobody knows who did it.', 'Change them only in the functions.'],
+      ],
+      points: [
+        'Struct plus functions, address first.',
+        'One function serves them all.',
+        'C++ hands over the address without showing it: `this`.',
+        'A common beginning keeps names apart.',
+      ],
+    },
     {
       t: 'make',
       id: 'account',
@@ -61,9 +119,36 @@ const hide: Page = {
   title: 'Keep the inside inside',
   summary: 'The header shows the name, not the fields.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Buttons outside, gears inside',
+      scene: 'A ticket machine has two buttons and a slot. Inside are motors and gears. They may be replaced one night, and nobody notices in the morning.',
+      before: 'You could write the whole struct into the header.',
+      trouble: 'Then main writes `s->n = 0`, somewhere. Now you can’t change the fields without breaking main.',
+      idea: 'Show only the **name** of the struct and the functions. Keep the fields in one file.',
+      like: [
+        ['hand', 'The buttons', 'the functions in `stack.h`'],
+        ['settings', 'The gears', 'the fields, in `stack.c`'],
+        ['lock', 'The locked door', 'a type without its fields'],
+      ],
+      terms: [
+        ['Header', 'A `.h` file: what others may know.'],
+        ['Opaque type', 'A struct whose fields the others can’t see.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-hide', caption: 'Now let main write s->n = 0.' },
     { t: 'syntax', id: 'hide', title: 'Half of it in the header' },
     { t: 'project', id: 'stack', title: 'A stack in its own file', say: 'Look for the word struct in each file.' },
+    {
+      t: 'recipe',
+      title: 'How to hide the fields, and why',
+      steps: [
+        ['In the header, write only `typedef struct Stack Stack;`.', 'The name is enough for a pointer.'],
+        ['Declare the functions below it.', 'They are the only way in.'],
+        ['Write the struct itself in the `.c` file.', 'Now a line such as `s->n = 0` compiles only there.'],
+        ['Offer a function that makes one.', 'Others don’t know the size, so they can’t.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'pointer',
@@ -76,7 +161,39 @@ const hide: Page = {
         why: 'An address has 8 bytes, whatever is behind it. So a pointer is all that main needs.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A line that is refused',
+      goal: 'main tries `s->n = 0`. How far does the compiler get?',
+      algo: 'pl-c-obj-hide',
+      input: { w: 's->n = 0' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['SQLite', 'You get a `sqlite3 *`. What is inside is not in the header.'],
+        ['Files', 'You use a `FILE *` and never touch its fields.'],
+        ['Work in a team', 'One changes the inside, the others need not know.'],
+      ],
+      avoid: [
+        'Small open things like a Point: everybody may see x and y.',
+        'Every one needs a malloc, since only the `.c` file knows the size.',
+      ],
+    },
     { t: 'breakit', id: 'peek', title: 'Just a quick look', say: 'There is one number on the stack, so it should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Putting the struct into the header “for now”.', 'Soon others use the fields, and you can’t change them any more.', 'Only the name, from the first day.'],
+        ['Declaring `Stack s;` in main.', 'The compiler refuses: it doesn’t know the size.', '`Stack *s = stack_create();`'],
+      ],
+      points: [
+        'Header: name and functions. Source: fields.',
+        'An address needs no size of what it leads to.',
+        '`static` hides the helpers as well.',
+        'What is hidden can be changed.',
+      ],
+    },
     {
       t: 'make',
       id: 'stack',
@@ -118,8 +235,34 @@ const life: Page = {
   title: 'Make it, take it down',
   summary: 'For every create, a destroy.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Set up the stall, take it down',
+      scene: 'In the morning: first the table, then the cloth, then the goods. In the evening the other way round: goods, cloth, table.',
+      before: 'main could call both mallocs itself, and later both frees.',
+      trouble: 'Every place that makes a person has to know what is inside. One forgets the name, and it leaks.',
+      idea: 'One function makes the object with all it needs. One takes it down, **in the opposite order**.',
+      like: [
+        ['shop', 'Setting up', '`person_create`'],
+        ['undo', 'Packing away, last things first', '`person_destroy`'],
+        ['checklist', 'Nothing is left behind', 'as many `free` as `malloc`'],
+      ],
+      terms: [
+        ['Owner', 'The one who has to give the memory back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-life' },
     { t: 'syntax', id: 'life', title: 'A pair of functions' },
+    {
+      t: 'recipe',
+      title: 'How to write the pair, and why',
+      steps: [
+        ['create asks for the struct, then for what is in it.', 'The inner address needs a place to stand.'],
+        ['Check each answer. If one fails, give back the rest.', 'Half an object helps nobody.'],
+        ['destroy frees the inside first.', 'After `free(p)`, `p->name` may not be read.'],
+        ['Then it frees the struct.', 'Now both are gone, and nobody had to know there were two.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'blocks',
@@ -132,7 +275,38 @@ const life: Page = {
         why: 'Two blocks out, two blocks back. That is what you want to see.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another person, step by step',
+      goal: 'Make `ravi` and take him down. Count the blocks.',
+      algo: 'pl-c-obj-life',
+      input: { name: 'ravi' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files', '`fopen` and `fclose` are such a pair.'],
+        ['Databases', 'SQLite has `sqlite3_open` and `sqlite3_close`.'],
+        ['Windows, sounds, connections', 'Everything that was opened wants to be closed.'],
+      ],
+      avoid: [
+        'A struct without memory of its own needs no pair. `Point p = {3, 4};` is enough.',
+      ],
+    },
     { t: 'breakit', id: 'gone', title: 'Made, and handed over', say: 'It should print asha is 20.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling only `free(p)`.', 'The name leaks.', 'The destroy function that belongs to it.'],
+        ['Keeping the caller’s text by address.', 'All people get the last name that was read.', 'Copy the text into a block of your own.'],
+      ],
+      points: [
+        'For every create, a destroy.',
+        'Inside first, then the struct.',
+        'Let destroy accept NULL.',
+        'Say in the header who owns what.',
+      ],
+    },
     { t: 'arrange', id: 'destroy', title: 'In the right order', goal: 'Write the function that takes a Person down. It says letters, then struct.' },
     {
       t: 'make',
@@ -175,8 +349,35 @@ const table: Page = {
   title: 'A function in the struct',
   summary: 'Each kind brings its own way to do it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The same button, another device',
+      scene: 'Press “on” at the lamp, the fan or the radio. Each does its own thing. Your finger does not need to know which one it is.',
+      before: 'You could ask in each function: is it a dog, a cat, a cow?',
+      trouble: 'A new animal means finding and changing all those places.',
+      idea: 'Keep **the function in the struct**. The call looks the same for all, and each brings its own way.',
+      like: [
+        ['switch', 'The button “on”', 'the field `speak`'],
+        ['plug', 'What the device does with it', '`bark` or `meow`'],
+        ['hand', 'Your finger', '`a->speak(a)`'],
+      ],
+      terms: [
+        ['Dispatch', 'Finding out only at the call which function runs.'],
+        ['Table of functions', 'Several such addresses in one struct.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-table' },
     { t: 'syntax', id: 'table', title: 'A field you can call' },
+    {
+      t: 'recipe',
+      title: 'How to build it, and why',
+      steps: [
+        ['Decide what all of them can do.', 'That becomes the shape of the function.'],
+        ['Put a pointer of that shape into the struct.', 'Each one can hold another function.'],
+        ['Set it when you make the object.', 'If nobody sets it, it is NULL, and the call crashes.'],
+        ['Call it, and hand over the object: `a->speak(a)`.', 'The function must know whose name to print.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'swap',
@@ -189,7 +390,39 @@ const table: Page = {
         why: 'The function is only an address in a field, and the field now holds another one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another pair, step by step',
+      goal: 'First a cow, then a dog. The loop stays the same.',
+      algo: 'pl-c-obj-table',
+      input: { s: 'cow dog' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files in Linux', 'Each file system fills in a table with its own `read` and `write`.'],
+        ['Plug-ins', 'A program calls functions that were written after it.'],
+        ['Drivers', 'One “print”, many printers.'],
+      ],
+      avoid: [
+        'A few fixed kinds: an enum and a `switch` are easier to read.',
+        'Called millions of times in a tight loop: such a call can’t be built in by the compiler.',
+      ],
+    },
     { t: 'breakit', id: 'empty', title: 'One animal says nothing', say: 'A fish has no function, so for it, it should print (quiet).' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the object in the call.', 'The compiler refuses: an argument is missing.', '`a->speak(a)`: C hands over nothing by itself.'],
+        ['A long `if (dog) … else if (cat) …` in many places.', 'A new animal means changes everywhere.', 'A new function, set in one place.'],
+      ],
+      points: [
+        'A field can hold a function.',
+        'Same call, own behaviour.',
+        'Many functions: one table for each kind.',
+        'C++ builds this for `virtual`.',
+      ],
+    },
     { t: 'arrange', id: 'loop', title: 'Let them all speak', goal: 'Go through the animals, whatever they are. It prints bhow, meow, bhow.' },
     {
       t: 'make',

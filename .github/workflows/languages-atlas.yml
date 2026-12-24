@@ -1,0 +1,50 @@
+# The syntax atlas (docs/languages/PARTS.md, parts 20 and 21): every program on
+# every page is run twice by its real compiler or interpreter, at the versions
+# pinned in scripts/languages/atlas/langs/. A pull request runs the languages it
+# changes; once a week all of them run. It is a workflow of its own, so the
+# site's deploy never waits for it.
+name: Languages atlas
+
+on:
+  pull_request:
+    paths:
+      - "client/src/learn/content/languages/atlas/**"
+      - "scripts/languages/atlas/**"
+      - ".github/workflows/languages-atlas.yml"
+  schedule:
+    - cron: "11 22 * * 6" # Saturday 22:11 UTC (Sunday 03:41 in India)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: languages-atlas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  programs:
+    name: Atlas programs (${{ matrix.system }})
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each system runs the languages that belong to it: Objective-C needs a Mac.
+        system: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the check compares with the base
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/nexora-atlas
+          key: atlas-${{ matrix.system }}-${{ hashFiles('scripts/languages/atlas/langs/*.mjs', 'scripts/languages/atlas/tools.mjs') }}
+          restore-keys: atlas-${{ matrix.system }}-
+      - name: Every program prints what its page says
+        env:
+          SINCE: ${{ github.event.pull_request.base.sha }}
+        run: node --no-warnings scripts/languages/atlas/verify.mjs ${SINCE:+--since=$SINCE}

@@ -7,8 +7,35 @@ const show: Page = {
   title: 'An object that shows itself',
   summary: 'Text that you can read.',
   blocks: [
-    { t: 'viz', algo: 'pl-py-dun-show', caption: 'Try it with __str__ as well: write yes.' },
+    {
+      t: 'start',
+      title: 'What does your object look like in print?',
+      scene: 'You print a list of songs and want to see `3:05` for each length. Instead there are strange signs with angle brackets and a long number.',
+      before: 'Without a special method, Python prints only the class and where the object lies in memory.',
+      trouble: '`<Money object at 0x7f…>` doesn’t tell you how much money it is. In an error message, that is no help.',
+      idea: 'Python **asks** the object for a text. If your class has `__str__` or `__repr__`, your answer is printed.',
+      like: [
+        ['person', 'Your name, as friends say it', '`__str__`'],
+        ['id', 'Your name as it stands on your ID card', '`__repr__`'],
+        ['question', '“Who are you?”', 'what `print` asks'],
+      ],
+      terms: [
+        ['Dunder', 'Short for double underscore: names such as `__str__`, with two on each side.'],
+        ['Special method', 'A method that Python calls by itself, at a certain moment.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-py-dun-show', caption: 'Now write __str__ in the second box.' },
     { t: 'syntax', id: 'both', title: 'One for people, one for programmers' },
+    {
+      t: 'recipe',
+      title: 'How to make an object readable, and why',
+      steps: [
+        ['Write `__repr__` first.', 'It helps everywhere, and `print` uses it too if there is no `__str__`.'],
+        ['Let it look like the code that makes the object: `Money(50)`.', 'A programmer sees at once what it is.'],
+        ['Add `__str__` if people should read it: `Rs 50`.', 'It is meant for users, not for searching faults.'],
+        ['Return the text. Don’t print it.', 'Python does the printing.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'texts',
@@ -21,7 +48,38 @@ const show: Page = {
         why: 'print uses str for the text itself. The list uses repr for what is inside.',
       },
     },
+    {
+      t: 'worked',
+      title: 'With the second method',
+      goal: 'The money is 20, and the class now has `__str__`. Who asks for what?',
+      algo: 'pl-py-dun-show',
+      input: { r: '20', s: '__str__' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Numbers and dates', '`str(date(2026, 12, 23))` is the date alone, `repr` says `datetime.date(2026, 12, 23)`.'],
+        ['Error messages and logs', 'They show the repr of what went wrong.'],
+        ['Lists of your objects', 'A list always shows the repr of its items.'],
+      ],
+      avoid: [
+        'A text that takes long to work out. Printing should be quick.',
+        'Secrets such as a PIN. The repr ends up in log files.',
+      ],
+    },
     { t: 'breakit', id: 'returns', title: 'A bus', say: 'It should print Bus 42.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Giving back a number: `return self.r`.', '`TypeError: __str__ returned non-string`', 'Make a text of it: `return f"{self.r}"`.'],
+        ['Writing `_str_` with one underscore.', 'Nothing changes, and no error.', 'Two in front and two behind.'],
+      ],
+      points: [
+        '`print(x)` asks `__str__`, and `__repr__` if there is none.',
+        'Lists, dicts and error messages use `__repr__`.',
+        'Both must return a text.',
+      ],
+    },
     { t: 'arrange', id: 'point', title: 'A point you can read', goal: 'It prints a list with one point: [Point(2, 3)].' },
     {
       t: 'make',
@@ -63,8 +121,35 @@ const equal: Page = {
   title: 'When are two equal?',
   summary: '__eq__, and why __hash__ comes with it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Are these two the same?',
+      scene: 'Two people hold a ticket for row 3, seat 12. Two pieces of paper, but the same seat. That is what counts at the door.',
+      before: 'You compare the parts yourself: `a.row == b.row and a.nr == b.nr`.',
+      trouble: 'You write that at every place. And a set still keeps both, because it doesn’t know your rule.',
+      idea: 'With `__eq__` you say **what counts** when two objects are compared. With `__hash__` you say in which drawer of a set they belong.',
+      like: [
+        ['ticket', 'Same row, same number: equal', '`__eq__`'],
+        ['archive', 'The drawer you look in first', '`__hash__`'],
+        ['eye', 'Comparing only what lies in this drawer', '`==` after the hash'],
+      ],
+      terms: [
+        ['Hash', 'A whole number worked out from a value. Sets and dicts use it to find things fast.'],
+        ['Drawer', 'One of the places in a set or dict. The hash says which.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dun-hash', caption: 'First the drawer, then the comparison.' },
     { t: 'syntax', id: 'pair', title: 'Always the two together' },
+    {
+      t: 'recipe',
+      title: 'How to write the pair, and why',
+      steps: [
+        ['Decide which values count: row and number.', 'Everything else is ignored when comparing.'],
+        ['Compare exactly these in `__eq__`.', 'Without it, two objects are never equal.'],
+        ['Build the hash from the same values: `hash((self.row, self.nr))`.', 'Equal objects must land in the same drawer.'],
+        ['Don’t change these values later.', 'The object would lie in the wrong drawer.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'no-eq',
@@ -77,7 +162,38 @@ const equal: Page = {
         why: 'Without __eq__, an object is equal only to itself.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Looking for another number',
+      goal: '12, 7 and 9 lie in their drawers. Is 7 there?',
+      algo: 'pl-py-dun-hash',
+      input: { a: '12 7 9', x: '7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Things with a value', 'Seats, coins, points, colours, dates.'],
+        ['Removing doubles', 'A set keeps one of several equal objects.'],
+        ['Keys of a dict', '`(row, nr)` or your own Seat, both work.'],
+      ],
+      avoid: [
+        'Two things may look alike and still be two, such as two dogs of the same name.',
+        'You only store data. A frozen dataclass writes both methods for you.',
+      ],
+    },
     { t: 'breakit', id: 'no-hash', title: 'Seats in a set', say: 'It should print 1: both are the same seat.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Comparing with `is` instead of `==`.', 'False, though the values are the same.', '`is` asks for the same object, `==` for equal ones.'],
+        ['Changing a value of an object that lies in a set.', '`x in s` says False, although you see it in there.', 'Take it out, change it, put it back.'],
+      ],
+      points: [
+        'Without `__eq__`, an object equals only itself.',
+        'Equal objects need equal hashes.',
+        'Hash first, then compare.',
+      ],
+    },
     {
       t: 'make',
       id: 'words',
@@ -125,8 +241,35 @@ const maths: Page = {
   title: 'Your own + and <',
   summary: 'Operators are only methods.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What does + mean here?',
+      scene: 'A half and a third of a cake: how much is that together? On paper you just write a plus sign. In your program you want to do that too.',
+      before: 'You write methods with names: `a.add(b).add(c)`, `a.is_less(b)`.',
+      trouble: 'That is hard to read, and `sum` and `sorted` can’t use them.',
+      idea: 'Every operator is a **method** with a fixed name. If your class has `__add__`, then `a + b` works.',
+      like: [
+        ['plus', 'The sign on paper', '`+` in your code'],
+        ['calculator', 'The rule for adding fractions', '`__add__`'],
+        ['scale', 'Which one is smaller?', '`__lt__`'],
+      ],
+      terms: [
+        ['Operator', 'A sign such as `+`, `*`, `<` or `==`.'],
+        ['`other`', 'The usual name for what stands on the right of the sign.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dun-plus', caption: 'Left first, then right.' },
     { t: 'syntax', id: 'ops', title: 'One sign, one method' },
+    {
+      t: 'recipe',
+      title: 'How to give a class an operator, and why',
+      steps: [
+        ['Look up the name: `+` is `__add__`, `<` is `__lt__`, `*` is `__mul__`.', 'Python looks for exactly this name.'],
+        ['Take two parameters: `self` and `other`.', 'self stands left of the sign, other right.'],
+        ['Return a new object.', '`a + b` must not change a or b.'],
+        ['For a kind you don’t know, return `NotImplemented`.', 'Python then asks the other side.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sorted',
@@ -139,7 +282,38 @@ const maths: Page = {
         why: 'sorted asks __lt__ again and again. That one method is enough.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other numbers, step by step',
+      goal: 'Money 12 plus the plain number 8. Who is asked first?',
+      algo: 'pl-py-dun-plus',
+      input: { m: '12', n: '8' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Exact numbers', '`Decimal` and `Fraction` have these methods, so you can calculate with them as usual.'],
+        ['Paths', '`Path("a") / "b"` works because Path has `__truediv__`.'],
+        ['Sorting your own objects', '`sorted` needs only `__lt__`.'],
+      ],
+      avoid: [
+        'Nobody could guess what the sign means. A method with a name is clearer.',
+        'The operation changes the object. For `+`, nobody expects that.',
+      ],
+    },
     { t: 'breakit', id: 'in-place', title: 'Two prices', say: 'It should print 30 and then 10.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['`sum(prices)` with your own class.', '`TypeError: unsupported operand type(s) for +: \'int\' and …`', 'sum begins with 0. Give it a start: `sum(prices, Money(0))`.'],
+        ['Asking for `a > b` and `a <= b` with only `__lt__`.', '`>` works, `<=` gives a `TypeError`.', '`functools.total_ordering` adds the missing ones.'],
+      ],
+      points: [
+        '`a + b` means `a.__add__(b)`.',
+        'If the left side doesn’t know, the right side gets `__radd__`.',
+        'Give back something new and leave both as they are.',
+      ],
+    },
     { t: 'arrange', id: 'vector', title: 'Two steps, one after the other', goal: 'Add two steps, (1, 2) and (3, 4). It prints 4 6.' },
     {
       t: 'make',
@@ -186,8 +360,36 @@ const collection: Page = {
   title: 'Behave like a list',
   summary: 'Four small methods, and for just works.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why does for work with your class?',
+      scene: 'You look after a bus with passengers. People ask: how many are there? Who sits in seat 2? Can you read out all the names?',
+      before: 'Others reach into your object: `len(bus.names)`, `for n in bus.names`.',
+      trouble: 'They depend on what is inside. If you store it in another way one day, all their code breaks.',
+      idea: '`len`, `[ ]`, `in` and `for` are **questions**. If your class answers them, it can be used like a list.',
+      like: [
+        ['number', 'How many?', '`__len__`'],
+        ['hand', 'The one in seat 2', '`__getitem__`'],
+        ['loud', 'Read out all the names', '`__iter__`'],
+        ['question', 'Is Asha on board?', '`__contains__`'],
+      ],
+      terms: [
+        ['Iterator', 'What `for` gets from you. It hands out one item after the other.'],
+        ['Hand on', 'To pass the question to the list you keep inside.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dun-iter', caption: 'Python asks. Your class answers.' },
     { t: 'syntax', id: 'box', title: 'Hand the question on' },
+    {
+      t: 'recipe',
+      title: 'How to build it, and why',
+      steps: [
+        ['Keep a normal list or dict inside: `self._items`.', 'It already knows all the answers.'],
+        ['`__len__` returns `len(self._items)`.', 'Now `len(x)` works, and `if x:` too.'],
+        ['`__getitem__` returns `self._items[i]`.', 'Now `x[0]` and slices work.'],
+        ['`__iter__` returns `iter(self._items)`.', 'A new iterator each time, so you can loop twice.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'empty',
@@ -200,7 +402,38 @@ const collection: Page = {
         why: 'With no __bool__, Python asks __len__, and 0 counts as false.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two songs, step by step',
+      goal: 'What does Python ask when a loop goes through Dhun and Taal?',
+      algo: 'pl-py-dun-iter',
+      input: { a: 'Dhun Taal' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Inside Python itself', '`Counter`, `deque` and `Path.parents` can all be asked with `len` and `[ ]`.'],
+        ['Tables and boards', '`board[2, 1]` reads more easily than `board.get_cell(2, 1)`.'],
+        ['A list with rules', 'Few methods outside, a normal list inside.'],
+      ],
+      avoid: [
+        'A plain list would do. Then don’t wrap it.',
+        'It isn’t clear what `len` would count.',
+      ],
+    },
     { t: 'breakit', id: 'one-shot', title: 'Twice through the team', say: 'It should print the two names on both lines.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Letting `__iter__` return the list itself.', '`TypeError: iter() returned non-iterator of type \'list\'`', '`return iter(self._items)`'],
+        ['Calling `x.__len__()` yourself.', 'It works, but is hard to read.', 'Write `len(x)`. Python makes the call.'],
+      ],
+      points: [
+        '`len(x)`, `x[i]`, `for` and `in` are calls of your methods.',
+        'The easiest way is to hand the question on to a list inside.',
+        'Something of length 0 counts as false.',
+      ],
+    },
     {
       t: 'make',
       id: 'matrix',
