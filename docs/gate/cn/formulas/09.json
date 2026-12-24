@@ -58,5 +58,35 @@
     "lesson": "tcp-segment",
     "derive": "fig-dump",
     "example": "ex-dump"
+  },
+  {
+    "id": "udp-length",
+    "name": "UDP length field",
+    "tex": "\\text{Length} = 8 + \\text{data}",
+    "when": "always; the header has a fixed size",
+    "wrong": "data: the field counts the 8 bytes of the header too",
+    "lesson": "ports-and-udp",
+    "derive": "fig-udp",
+    "example": "ex-length"
+  },
+  {
+    "id": "udp-largest",
+    "name": "Largest UDP payload over IPv4",
+    "tex": "\\text{data}_{\\max} = 65535 - 20 - 8",
+    "when": "IPv4 header without options",
+    "wrong": "65535: forgets that both headers must fit into the IP packet",
+    "lesson": "ports-and-udp",
+    "derive": "fig-udp",
+    "example": "ex-udp-max"
+  },
+  {
+    "id": "internet-checksum",
+    "name": "Internet checksum",
+    "tex": "\\text{sum} + \\text{checksum} = \\text{FFFF}",
+    "when": "one's complement sum of 16-bit words, carries brought round",
+    "wrong": "the sum itself: its bits must be flipped",
+    "lesson": "ports-and-udp",
+    "derive": "fig-sum",
+    "example": "ex-sum"
   }
 ]

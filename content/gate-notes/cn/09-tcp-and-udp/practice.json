@@ -1,5 +1,393 @@
 [
   {
+    "id": "nx-cn-09-01-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these does **every** transport protocol of the Internet do, UDP included?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Bring data to the right program on a machine"
+      },
+      {
+        "l": "B",
+        "t": "Send lost data again"
+      },
+      {
+        "l": "C",
+        "t": "Use port numbers of 16 bits"
+      },
+      {
+        "l": "D",
+        "t": "Slow down when a router is full"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Test each statement with UDP, which does the least.",
+      "UDP has two ports of 16 bits and finds the program by them: (A), (C).",
+      "It never sends again and never slows down: (B) and (D) are extras of TCP."
+    ],
+    "concept": "The one common job: program to program, by port.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is TCP. A program that uses UDP must do it itself."
+      }
+    ],
+    "blocks": [
+      "fig-ports",
+      "trick-must"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A server runs one UDP service at port 5353 with one socket, and one TCP service at port 80. Three machines send UDP datagrams from two ports each to port 5353. The same three machines have four open TCP connections each to port 80. How many sockets does the server have in all, the listening one included?",
+    "answer": 14,
+    "solution": [
+      "UDP: all six senders reach the same socket: 1.",
+      "TCP: 3 × 4 = 12 connections, each with its own socket.",
+      "One more TCP socket listens: 1 + 12 + 1 = 14."
+    ],
+    "concept": "UDP: one socket for a port. TCP: one for each connection, and one that listens.",
+    "common_wrong": [
+      {
+        "answer": "19",
+        "why": "It gives each UDP sender a socket of its own."
+      },
+      {
+        "answer": "13",
+        "why": "It forgets the listening socket."
+      }
+    ],
+    "blocks": [
+      "fig-sockets",
+      "ex-count-sockets"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-01-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The 16-bit one's complement checksum of the words `8000`, `8001` and `7FFE` (hexadecimal) is",
+    "options": [
+      {
+        "l": "A",
+        "t": "`8000`"
+      },
+      {
+        "l": "B",
+        "t": "`7FFF`"
+      },
+      {
+        "l": "C",
+        "t": "`FFFF`"
+      },
+      {
+        "l": "D",
+        "t": "`8001`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "8000 + 8001 = 1 0001. The carry comes round: 0002.",
+      "0002 + 7FFE = 8000. No carry.",
+      "FFFF − 8000 = 7FFF. So the sum is 8000 and the checksum 7FFF."
+    ],
+    "concept": "Add, bring the carry round, flip.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the sum. The bits must still be flipped."
+      }
+    ],
+    "blocks": [
+      "fig-sum",
+      "ex-sum"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-01-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The length field of a UDP datagram holds 1208. It travels in an IPv4 packet without options, which is not fragmented. How many bytes does the program get, plus how many bytes has the IPv4 packet? Give the sum of the two numbers.",
+    "answer": 2428,
+    "solution": [
+      "Data: 1208 − 8 = 1200 bytes.",
+      "Packet: 1208 + 20 = 1228 bytes.",
+      "1200 + 1228 = 2428."
+    ],
+    "concept": "The UDP length counts header and data, not IP.",
+    "common_wrong": [
+      {
+        "answer": "2436",
+        "why": "It takes 1208 for the data. The 8 bytes of the header are counted in the field."
+      }
+    ],
+    "blocks": [
+      "fig-udp",
+      "ex-length"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-01-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "For which of these is UDP the natural choice?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A sensor that sends the present temperature ten times a second"
+      },
+      {
+        "l": "B",
+        "t": "A bank statement of 3 MB"
+      },
+      {
+        "l": "C",
+        "t": "One video stream to 500 receivers by IP multicast"
+      },
+      {
+        "l": "D",
+        "t": "A question of 40 bytes with an answer of 100 bytes, asked once"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A lost temperature is replaced by the next one 0.1 s later: (A).",
+      "Every byte of a bank statement must be right: TCP, not (B).",
+      "A TCP connection has two ends only, so multicast needs UDP: (C).",
+      "For one short question a handshake would double the time: (D)."
+    ],
+    "concept": "Late is useless, many receivers, or one short question: UDP.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A missing byte in a statement cannot be accepted."
+      }
+    ],
+    "blocks": [
+      "fig-choose",
+      "trick-late"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A TCP server program is written with these calls in some order: P: accept, Q: socket, R: listen, S: recv, T: bind. Which order is right?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Q, T, R, P, S"
+      },
+      {
+        "l": "B",
+        "t": "Q, R, T, P, S"
+      },
+      {
+        "l": "C",
+        "t": "T, Q, R, P, S"
+      },
+      {
+        "l": "D",
+        "t": "Q, T, P, R, S"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "There must be a socket before anything else: Q.",
+      "A port (T) before listening there (R).",
+      "A queue (R) before taking a client from it (P), and a connection before reading (S)."
+    ],
+    "concept": "Each call needs what the one before it made.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "listen without a port makes the kernel choose one. bind afterwards fails, because the socket has a port already."
+      }
+    ],
+    "blocks": [
+      "fig-calls",
+      "trick-needs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-02-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A client and a server use blocking TCP sockets. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "listen makes the kernel send a segment to the client."
+      },
+      {
+        "l": "B",
+        "t": "connect makes the kernel send a SYN."
+      },
+      {
+        "l": "C",
+        "t": "accept makes the kernel send a SYN+ACK."
+      },
+      {
+        "l": "D",
+        "t": "bind changes only the kernel of the machine that calls it."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "listen and accept put nothing on the wire: (A) and (C) are false.",
+      "The SYN+ACK is sent by the server's kernel when the SYN arrives, with or without accept.",
+      "connect sends the SYN: (B). bind only writes the port down: (D)."
+    ],
+    "concept": "Only connect starts a handshake; the kernel finishes it.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "accept takes a connection that is already finished."
+      }
+    ],
+    "blocks": [
+      "fig-get-open",
+      "trick-one-job"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A server has called socket, bind and listen with a queue of 5 places, and then sleeps for 10 s before its first accept. In this time one client connects, sends 200 bytes and waits for an answer. RTT is 100 ms. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "connect returns after about 100 ms."
+      },
+      {
+        "l": "B",
+        "t": "The client's 200 bytes are acknowledged before accept is called."
+      },
+      {
+        "l": "C",
+        "t": "connect returns only after about 10 s."
+      },
+      {
+        "l": "D",
+        "t": "The client gets RST."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "The kernel finishes the handshake alone: connect returns after one RTT.",
+      "It also stores and acknowledges the data in the receive buffer of the new connection.",
+      "So (C) is false. RST would come only without listen: (D) is false."
+    ],
+    "concept": "The kernel shakes hands and stores data; the program only collects.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The client waits 10 s for the **answer**, but not in connect."
+      }
+    ],
+    "blocks": [
+      "fig-queue",
+      "trick-kernel"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-02-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A process has a UDP socket on which connect(B) was called. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It can use send without an address."
+      },
+      {
+        "l": "B",
+        "t": "B was informed by a packet when connect was called."
+      },
+      {
+        "l": "C",
+        "t": "A datagram from C is handed to the process by recv."
+      },
+      {
+        "l": "D",
+        "t": "The process may call connect(C) on the same socket."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "The kernel has written B down, so send needs no address: (A).",
+      "connect on UDP sends nothing: (B) is false.",
+      "Only datagrams from B are handed over: (C) is false.",
+      "A second connect overwrites the first: (D)."
+    ],
+    "concept": "One line in a notebook: one other side, changed at will.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is TCP. UDP has no handshake."
+      }
+    ],
+    "blocks": [
+      "fig-peer",
+      "trick-note"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-02-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A program calls connect on a new TCP socket and on a new UDP socket, for a server that runs and accepts. How many packets does the client's machine send in all, until both calls have returned and the handshake is finished?",
+    "answer": 2,
+    "solution": [
+      "UDP: connect sends nothing.",
+      "TCP: the client sends SYN and, after the SYN+ACK, an ACK.",
+      "2 packets."
+    ],
+    "concept": "connect on UDP is a note in the kernel.",
+    "common_wrong": [
+      {
+        "answer": "3",
+        "why": "It counts the SYN+ACK, which the server sends."
+      }
+    ],
+    "blocks": [
+      "fig-peer",
+      "fig-get-open"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-cn-09-03-q01",
     "type": "MSQ",
     "marks": 1,

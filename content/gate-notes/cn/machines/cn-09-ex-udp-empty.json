@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/udp",
+  "title": "A datagram without data",
+  "data": {
+    "data": 0
+  }
+}

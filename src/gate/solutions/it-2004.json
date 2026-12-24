@@ -1274,7 +1274,8 @@
           "reason": "True: lost segments are retransmitted."
         }
       ],
-      "verification": "Under heavy congestion TCP throughput can approach zero, so no minimum rate is guaranteed."
+      "verification": "Under heavy congestion TCP throughput can approach zero, so no minimum rate is guaranteed.",
+      "shortcut": "Look for a promise about **speed**. TCP slows down as much as the network wants, so it can guarantee no rate. Order, retransmission and a smaller window are its daily work.\n\n- **Works when:** exactly one statement is false.\n- **Fails when:** the statement speaks of a minimum window in segments: one segment is always allowed."
     },
     "it-2004-it-24": {
       "approach": "Check each statement against what HTTP actually does: it is an application-layer request/response protocol over TCP; page structure is the job of HTML.",
