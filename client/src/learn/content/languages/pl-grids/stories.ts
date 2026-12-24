@@ -59,13 +59,13 @@ const stamps = story({
     const place = whole(v.place, 1, 4, 'a stamp') - 1
     const sheet = [0, 1, 2].map((r) => upTo(4).map((c) => r * 4 + c))
     const G = t.grid('sheet', sheet, { label: 'the sheet', dense: true })
-    const S = t.array('strip', [], { label: 'the strip', dense: true })
+    const S = t.array('strip', upTo(12).map(() => ''), { label: 'the strip', dense: true })
     t.step('start', `Your stamp is number ${place + 1} in row ${row + 1}: the one with ${sheet[row][place]} on it.`)
     sheet.forEach((stampsHere, r) => {
       G.clear()
       stampsHere.forEach((x, c) => {
         G.role(r, c, 'window')
-        S.push(x)
+        S.set(r * 4 + c, x)
       })
       t.step('cut', r ? `Row ${r + 1} follows right behind.` : 'Row 1 goes down first.')
     })
