@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "physical/fdm",
+  "title": "Every voice gets a band",
+  "hint": "Lengths are to scale. Change the number of voices.",
+  "data": {
+    "channels": 3,
+    "width": 4,
+    "guard": 1,
+    "unit": "kHz",
+    "free": true
+  },
+  "wide": true
+}
