@@ -130,7 +130,7 @@ function PlBlock({ b, bank }: { b: ComponentProps<typeof PlBlockView>['b']; bank
       fallback={
         <>
           {'title' in b && b.title && <h2 className="sr-only">{b.title}</h2>}
-          <div className="lbi-wait" aria-busy="true" />
+          <div className="lbi-wait" data-beat={b.t === 'start' ? 'start' : undefined} aria-busy="true" />
         </>
       }
     >

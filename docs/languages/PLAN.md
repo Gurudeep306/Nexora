@@ -141,7 +141,8 @@ blocks now stand around the beats. The order of a page:
 | 9 common mistakes and a recap | `breakit`, then `recap` |
 | 10 the questions | `arrange`, `make`, `bridge`, `check` |
 
-What people did *before* is owed on a stop's first page; later pages of the stop open with their own problem.
+Every page says what one would do without its idea (*before*) and what goes wrong then: "why does it exist" is asked of each page.
+On a page it reads in this order: problem, before, trouble, idea, the picture, the terms.
 Every use and every bit of history has a source in the part's status file; what has none is left out. The beats:
 
 | Beat | What the student sees | Block |
@@ -173,7 +174,7 @@ Every difference carries one of five labels, in words and with an icon, never co
 ### Limits the checker enforces
 
 - Minutes are worked out from the blocks, never typed by hand.
-- The ten steps: 80 to 380 words a page (120 at least on a stop's first page), at most 24 words a point and 30 for the opening
+- The ten steps: 80 to 420 words a page (120 at least on a stop's first page), at most 24 words a point and 30 for the opening
   scene. The steps of a worked example don't count towards the total, and what they print is compared with the real run.
 - Outside them, at most **150 words** of always-visible prose per page and **45 words** between two things to look at
   or do. Captions, notes and callouts count; code and folds don't.
