@@ -771,6 +771,7 @@
       "verification": "Listing by number of 1s: 4 ones → 1; 3 → 2; 2 → 3; 1 → 4; 0 → 5; total 1+2+3+4+5 = 15."
     },
     "cse-2015-3-cs-6": {
+      "shortcut": "1250 bytes are 10000 bits, which last 100 µs at 100 Mbps. In that time the signal goes 1 km there and 1 km back: 2 km in 100 µs is 20000 km/s.\n\n- **Works when:** the frame is exactly at the limit, as “minimum” says.\n- **Fails when:** repeaters take part of the time. Then subtract their delay first.",
       "approach": "In CSMA/CD the minimum frame must last at least one round-trip time: L/B = 2d/v. Solve for v.",
       "concepts": [
         "CSMA/CD",

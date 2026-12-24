@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/relay",
+  "title": "Four repeaters",
+  "data": {"pieces": [2.5, 2.5, 2.5, 2.5, 2.5], "each": 3, "rate": 10, "fixed": true}
+}

@@ -98,5 +98,105 @@
     "lesson": "csma",
     "derive": "fig-sense",
     "example": "ex-sense"
+  },
+  {
+    "id": "min-frame",
+    "name": "Smallest frame with CSMA/CD",
+    "tex": "L \\ge 2\\,T_p\\,R = \\frac{2\\,d\\,R}{v}",
+    "when": "collisions must be noticed while the sender is still sending; T_p is one way between the farthest hosts",
+    "wrong": "doubling a delay that is already a round trip",
+    "lesson": "csma-cd",
+    "derive": "fig-least",
+    "example": "ex-least"
+  },
+  {
+    "id": "min-frame-solved",
+    "name": "The other unknowns of the frame rule",
+    "tex": "d \\le \\frac{L\\,v}{2R},\\quad R \\le \\frac{L\\,v}{2d},\\quad v \\ge \\frac{2Rd}{L}",
+    "when": "the smallest frame is given and there are no repeaters",
+    "wrong": "taking the largest frame: the smallest one ends first",
+    "lesson": "csma-cd",
+    "derive": "fig-unknown",
+    "example": "ex-unknown"
+  },
+  {
+    "id": "tp-repeaters",
+    "name": "One way through repeaters",
+    "tex": "T_p = \\frac{d}{v} + k\\,r",
+    "when": "k repeaters stand between the two farthest hosts, and each adds r",
+    "wrong": "adding the repeaters only once to the round trip",
+    "lesson": "csma-cd",
+    "derive": "fig-relay",
+    "example": "ex-relay"
+  },
+  {
+    "id": "notice",
+    "name": "When a host notices",
+    "tex": "t_A = s_B + T_p",
+    "when": "B starts at s_B, before A's signal is there, and A is still sending at that moment",
+    "wrong": "the place where the signals meet: nobody listens there",
+    "lesson": "csma-cd",
+    "derive": "fig-station",
+    "example": "ex-station"
+  },
+  {
+    "id": "backoff-window",
+    "name": "Slots to choose from after k collisions",
+    "tex": "2^{\\min(k,\\,10)}\\ \\text{slots, from } 0",
+    "when": "k counts the collisions of this frame; after 16 the frame is given up",
+    "wrong": "counting the collisions of the host and not of the frame",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-race",
+    "example": "ex-race-wait"
+  },
+  {
+    "id": "backoff-race",
+    "name": "Who wins the backoff race",
+    "tex": "P(\\text{A first}) = 1 - \\frac{m+1}{2n},\\quad P(\\text{tie}) = \\frac{1}{n}",
+    "when": "A picks from m slots, B from n, and m is not above n",
+    "wrong": "forgetting that equal picks are a new collision",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-race",
+    "example": "ex-race"
+  },
+  {
+    "id": "capture",
+    "name": "The last winner wins again",
+    "tex": "1 - \\frac{3}{2^{k+1}}",
+    "when": "B's frame has had k collisions, A's new frame one",
+    "wrong": "letting the winner's count go on",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-capture",
+    "example": "ex-capture"
+  },
+  {
+    "id": "csma-cd-efficiency",
+    "name": "Efficiency of CSMA/CD",
+    "tex": "\\eta = \\frac{1}{1 + 6.44\\,a}",
+    "when": "many hosts at their best p, one slot is 2 T_p, and the last bit's trip is counted",
+    "wrong": "5.44, 3.44 and 5 cut the cycle in another way: use the one in the question",
+    "lesson": "backoff-and-efficiency",
+    "derive": "fig-cost",
+    "example": "ex-cost"
+  },
+  {
+    "id": "wifi-cycle",
+    "name": "One 802.11 cycle",
+    "tex": "\\text{DIFS} + k \\cdot \\text{slot} + T_t + \\text{SIFS} + T_{\\text{ACK}}",
+    "when": "the air stays silent while the counter k runs down, and the frame arrives",
+    "wrong": "a DIFS before the ACK: the shorter SIFS stands there",
+    "lesson": "wireless-csma-ca",
+    "derive": "fig-wifi",
+    "example": "ex-wifi"
+  },
+  {
+    "id": "nav",
+    "name": "Time announced in the RTS",
+    "tex": "3\\,\\text{SIFS} + T_{\\text{CTS}} + T_t + T_{\\text{ACK}}",
+    "when": "counted from the end of the RTS; the CTS announces 2 SIFS + frame + ACK",
+    "wrong": "adding the DIFS: it comes after the reservation",
+    "lesson": "wireless-csma-ca",
+    "derive": "fig-reserve",
+    "example": "ex-reserve"
   }
 ]
