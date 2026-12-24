@@ -1347,7 +1347,8 @@
       "pitfalls": [
         "Treating any hash-substitution as a birthday attack — the birthday bound applies only when the attacker generates both colliding messages."
       ],
-      "verification": "Matches the official GATE 2017 key (B)."
+      "verification": "Matches the official GATE 2017 key (B).",
+      "shortcut": "A birthday attack needs two texts with the same digest, both prepared before signing. Only S decides what S signs, so only (I): B.\n\n- **Works when:** the attacker must choose both texts.\n- **Fails when:** somebody else hands S the text to sign. Then this person can prepare the pair."
     },
     "cse-2017-1-cs-16": {
       "approach": "Compute a minimal (irreducible) cover: split right sides, remove extraneous left-side attributes, then drop redundant FDs.",

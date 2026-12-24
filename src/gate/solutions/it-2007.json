@@ -1053,7 +1053,8 @@
           "reason": "(i) is false — hashes have collisions."
         }
       ],
-      "verification": "Collision resistance is only computational; collisions exist mathematically."
+      "verification": "Collision resistance is only computational; collisions exist mathematically.",
+      "shortcut": "(i) Any length in, fixed length out: two inputs must share an output, so it is not injective: false. (ii) A block must come back when it is decrypted, so two blocks never share an output: a permutation, true. C.\n\n- **Works when:** you ask “can it be undone?”. What can be undone is one-to-one.\n- **Fails when:** a cipher adds random bits; then its output is longer than its input."
     },
     "it-2007-cs-16": {
       "approach": "The order of 3 mod 17 divides 16, so only test p = 1, 2, 4, 8.",
@@ -1193,7 +1194,8 @@
           "reason": "Two stacks = Turing machine power — far more than needed."
         }
       ],
-      "verification": "Real stateful firewalls use a finite connection-tracking table with a TCP state machine."
+      "verification": "Real stateful firewalls use a finite connection-tracking table with a TCP state machine.",
+      "shortcut": "Ask what must be remembered. For each connection only its state: not open, opening, open. The table is limited. Finite memory: a finite automaton, B. A combinational circuit remembers nothing.\n\n- **Works when:** the number of connections has a limit.\n- **Fails when:** something must be counted without limit. Then a stack or more is needed."
     },
     "it-2007-cs-19": {
       "approach": "Evaluate each statement: geometry for (i), client-side image map behaviour for (ii), URL resolution for (iii), link following for (iv).",

@@ -2024,7 +2024,8 @@
           "reason": "DES is a block cipher."
         }
       ],
-      "verification": "Digest lengths: SHA-1 = 160 bits, MD5 = 128 bits."
+      "verification": "Digest lengths: SHA-1 = 160 bits, MD5 = 128 bits.",
+      "shortcut": "Which of them needs a key? RSA and DES do, so they encrypt. SHA-1 and MD5 need none: digests. C.\n\n- **Works when:** you know who has a key.\n- **Fails when:** a digest is keyed on purpose (HMAC). It is still built from a hash."
     },
     "cse-2014-1-cs-25": {
       "approach": "Follow the dependencies: an IP address is needed for a TCP connection, a TCP connection is needed for the HTTP request, and the response comes last.",

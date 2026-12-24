@@ -1619,7 +1619,8 @@
           "reason": "Anarkali’s private key is secret — only she has it, and it is used to sign."
         }
       ],
-      "verification": "Signature verification must be possible for anyone, so it can only need a public key — the sender’s."
+      "verification": "Signature verification must be possible for anyone, so it can only need a public key — the sender’s.",
+      "shortcut": "Who must be able to check? Everybody. So it needs a public key, and only the signer's fits: Anarkali's public key, A.\n\n- **Works when:** the message is only signed.\n- **Fails when:** it is also encrypted. Then Salim's private key comes first."
     },
     "cse-2016-2-cs-24": {
       "approach": "Check each statement against CSMA/CD as used in classic Ethernet.",

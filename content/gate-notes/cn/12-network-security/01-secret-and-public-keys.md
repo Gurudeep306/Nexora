@@ -314,4 +314,4 @@ Asha: 4⁶ ≡ 2. Ben: 4⁹ ≡ 13.
 - Diffie-Hellman: K = gᵃᵇ mod p; only gᵃ and gᵇ travel. It does not prove who sent them.
 :::
 
-Next: [Hashes, signatures and firewalls](/courses/cn/signatures-and-firewalls).
+Next: hashes and signatures, which prove who sent a message.

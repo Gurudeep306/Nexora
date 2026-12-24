@@ -31,7 +31,7 @@ fig("ex-dh-middle", "middle", "Eve talks to both", groups=[[23, 5]], a=6, b=9, e
 fig("ex-dh-power", "power", "5 to the 13, modulo 23", base=5, exp=13, mod=23)
 
 # Digests, signatures, firewalls, TLS
-WISH = [{"name": "Six wishes", "texts": ["Hi", "Pay 10", "See you", "Exam at 9", "OK", "Pay 100", "Good night", "A", "B"]}, {"name": "Same letters", "texts": ["cab", "Pay 12", "Pay 21"]}]
+WISH = [{"name": "Short notes", "texts": ["Hi", "Pay 10", "See you", "Exam at 9", "OK", "Pay 100", "Good night", "A", "B"]}, {"name": "Same letters", "texts": ["cab", "Pay 12", "Pay 21"]}]
 fig("digest", "digest", "Messages fall into few values", "Take the other list.", lists=WISH, values=8)
 fig("birthday", "birthday", "How many messages until two clash?", "Change the number of values.", sizes=[365, 256, 4096])
 fig("ex-hash-swap", "digest", "The same letters in another order", lists=WISH[1:], values=8)
@@ -47,7 +47,7 @@ PACKETS = [{"name": "Eve's visit", "way": "in", "proto": "TCP", "src": "Eve", "p
 fig("ex-look-rules", "rules", "Five rules, read from the top", "Send the other packets.", rules=RULES, packets=PACKETS)
 fig("ex-look-sniff", "sniff", "Listening at one router", "Move Eve to another router.")
 fig("tls", "tls", "What happens before the lock closes", "Compare with TLS 1.2.")
-fig("where", "where", "Where does the lock sit?")
+fig("where", "where", "Where does the lock sit?", "Dashed: locked. Nobody on the way can read it.")
 fig("ex-tls-tunnel", "tunnel", "Room for a tunnel", "Change the MTU.", mtu=1500, esp=36)
 fig("ex-tls-chain", "chain", "A chain of signatures", "Put Eve's own authority at the top.")
 

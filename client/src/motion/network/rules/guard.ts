@@ -27,7 +27,7 @@ export function half(N: number) {
 
 export interface Signer { n: number; e: number; d: number }
 export const ASHA: Signer = { n: 33, e: 3, d: 7 }
-export const EVE: Signer = { n: 55, e: 3, d: 27 }
+export const EVE: Signer = { n: 85, e: 3, d: 43 }
 export const DIGESTS = 32
 export const sign = (text: string, who: Signer) => power(digest(text, DIGESTS), who.d, who.n).value
 /** What the public key makes of a signature, and whether it fits the message. */

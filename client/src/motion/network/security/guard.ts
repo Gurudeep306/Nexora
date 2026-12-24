@@ -40,7 +40,7 @@ function digestSteps(texts: string[], values: number): Lesson {
     at.set(d, other ?? t)
     n.step(`“${t}” gives ${d}`, other ? `The sum of the codes is ${total(t)}. But “${other}” is there already: a collision.` : `The sum of the codes is ${total(t)}, and ${total(t)} mod ${values} = ${d}. The digest has the same size whatever the length.`, show(d, !!other))
     if (other) {
-      n.step('It had to happen', `At the latest message ${values + 1} finds no free value. So no hash function is one-to-one. A good one only makes it hopeless to find two such messages.`, show(), { result: `“${other}” and “${t}” share ${d}` })
+      n.step('It had to happen', `Message ${values + 1} at the latest finds no free value. So no hash function is one-to-one. A good one only makes it hopeless to find two such messages.`, show(), { result: `“${other}” and “${t}” share ${d}` })
       break
     }
   }
@@ -215,7 +215,7 @@ function tlsSteps(version: '1.2' | '1.3'): Lesson {
     title: 'The handshake of HTTPS', turn: false,
     nodes: [{ id: c, part: 'laptop', name: 'Browser', at: [0, 0] }, { id: s, part: 'server', name: 'Server', at: [1, 0] }], links: [{ a: c, b: s }],
     cols: ['From', 'What', 'On the wire'], begin: ['Everything of this chapter', 'Diffie-Hellman gives the key, a signature proves the server, a hash guards every piece, and a secret key does the long work.'],
-    messages: [...open, ...(version === '1.3' ? hello13 : hello12), ...page],
+    messages: [...open, ...(version === '1.3' ? hello13 : hello12), ...page.slice(0, 1), { ...page[1], result: `${httpsTrips(version)} RTT to the first byte` }],
   })
 }
 
@@ -228,7 +228,7 @@ const LOCKS: [Lock, string, string, string][] = [
 function whereSteps(): Lesson {
   const n = net('Where does the lock sit?')
   const show = (k: number, all = false): Panel[] => [
-    { id: 'u', kind: 'unit', rows: LOCKS.slice(0, k + 1).map(([lock, name], i) => ({ id: lock, name: name.split(',')[0].split(':')[0], segs: onWire(lock).map((h) => ({ id: h.name, name: h.name, layer: h.layer, tone: h.locked ? (i === k && !all ? ('now' as const) : ('done' as const)) : undefined })) })) },
+    { id: 'u', kind: 'unit', rows: LOCKS.slice(0, k + 1).map(([lock, name]) => ({ id: lock, name: name.split(',')[0].split(':')[0], segs: onWire(lock).map((h) => ({ id: h.name, name: h.name, layer: h.layer, tone: h.locked ? ('gone' as const) : undefined })) })) },
     table(['Lock', 'Eve still reads'], LOCKS.slice(0, k + 1).map(([, name, , reads], i) => ({ cells: [name, reads], tone: i === k && !all ? 'now' : undefined }))),
   ]
   LOCKS.forEach(([, name, why], k) => n.step(name, why, show(k)))
