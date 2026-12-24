@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/scale",
+  "title": "Shift the window field",
+  "hint": "Change speed and RTT.",
+  "data": {
+    "rate": 1000000000,
+    "rtt": 40
+  }
+}

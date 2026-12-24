@@ -4995,7 +4995,8 @@
       "pitfalls": [
         "Taking the receiver window alone; the sender is limited by min(cwnd, rwnd)."
       ],
-      "verification": "The variable names match Peterson–Davie, whose EffectiveWindow formula gives 2048."
+      "verification": "The variable names match Peterson–Davie, whose EffectiveWindow formula gives 2048.",
+      "shortcut": "Smaller window minus bytes in flight: min(4096, 6144) − (10240 − 8192) = 4096 − 2048 = 2048 bytes.\n\n- **Works when:** “current window” means what may still leave now, as here.\n- **Fails when:** the question asks for the most that may be unacknowledged. Then it is min(cwnd, rwnd) = 4096."
     },
     "it-2005-cs-74": {
       "approach": "Total probability: condition on which link is taken; the packet survives a link only if all L bits are error-free.",

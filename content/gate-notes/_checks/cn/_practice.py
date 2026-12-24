@@ -22,6 +22,13 @@ def answer(qid, value):
     _checked.add(qid)
 
 
+def near(qid, value):
+    """A key with a range [low, high], for answers that are rounded."""
+    low, high = BANK[qid]["answer"]
+    assert low <= value <= high, f"{qid}: the key is {low} to {high}, worked out {value}"
+    _checked.add(qid)
+
+
 def all_answered(prefix):
     left = sorted(i for i in BANK if i.startswith(prefix) and i not in _checked)
     assert not left, f"no check for {left}"

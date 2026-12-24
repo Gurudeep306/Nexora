@@ -4324,7 +4324,8 @@
       "pitfalls": [
         "The 32-bit clock wraps only every $2^{32}$ ms $\\approx 49.7$ days, far longer than 64 s, so the clock itself is not the constraint."
       ],
-      "verification": "$1/64 = 0.015625$; $|0.015625-0.015| = 0.0006$ vs $|0.015625-0.064| = 0.048$."
+      "verification": "$1/64 = 0.015625$; $|0.015625-0.015| = 0.0006$ vs $|0.015625-0.064| = 0.048$.",
+      "shortcut": "One new number per lifetime: 1/64 = 0.0156 per second, closest to 0.015. The clock rate of 1000 per second is not needed.\n\n- **Works when:** the minimum rate is asked.\n- **Fails when:** the maximum rate is asked. Then the clock is the limit: 1000 per second."
     },
     "cse-2009-cs-48": {
       "shortcut": "Put 1 for $x$. An odd number of errors gives $E(1) = 1$. A generator with $G(1) = 0$ can never divide that, and $G(1) = 0$ means that $1 + x$ is a factor.\n\n- **Works when:** the question is about an odd number of errors.\n- **Fails when:** it asks for two errors. Then option B is the condition: $G$ must not divide $1 + x^k$.",

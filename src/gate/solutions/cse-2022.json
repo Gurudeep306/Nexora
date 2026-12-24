@@ -3670,7 +3670,8 @@
       "pitfalls": [
         "Counting bits ($6 \\times 10^{10}$ → 36 bits) instead of bytes."
       ],
-      "verification": "$\\log_2(7.5 \\times 10^9) \\approx 32.8$, rounded up to 33."
+      "verification": "$\\log_2(7.5 \\times 10^9) \\approx 32.8$, rounded up to 33.",
+      "shortcut": "1 Gbps for 60 s is 7.5 × 10⁹ bytes. 10⁹ needs 30 bits, 7.5 lies below 8 = 2³, so 30 + 3 = 33.\n\n- **Works when:** the count is not just above a power of two.\n- **Fails when:** it is just above one, such as 8.2 × 10⁹. 2³³ is 8.59 × 10⁹, so 33 bits still do. Compute those exactly."
     },
     "cse-2022-cs-51": {
       "approach": "Same clock and instruction count, so speedup = CPI(X1) / CPI(X2); only mispredicted branches stall on X2.",

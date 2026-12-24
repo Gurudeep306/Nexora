@@ -7214,7 +7214,7 @@
           "reason": "$2^{36}$ bytes take about 5498 s to wrap; longer fields are always safe."
         }
       ],
-      "shortcut": "$\\log_2(1.5 \\times 10^9) = \\log_2 1.5 + 9\\log_2 10 \\approx 0.585 + 29.9 = 30.48$, so at least 31 bits; every option from 32 bits up works.",
+      "shortcut": "100 Mbps for 120 s is 1.5 × 10⁹ bytes: 30 bits for the billion and 1 more, so 31. Every option from 32 up works: B, C, D. The RTT is not needed.\n\n- **Works when:** you look for all lengths that are safe.\n- **Fails when:** the question asks for the smallest length. Then it is 31, not 32.",
       "pitfalls": [
         "Counting bits instead of bytes ($10^8 \\times 120 = 1.2 \\times 10^{10}$ would demand 34 bits and wrongly reject 32).",
         "Using the RTT in place of the MSL: wrap-around safety is about how long old segments survive, not the RTT.",

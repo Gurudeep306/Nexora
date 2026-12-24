@@ -1098,5 +1098,350 @@
       "trick-gaps"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-06-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "At a TCP sender LastByteAcked = 12000, LastByteSent = 18000, cwnd = 10000 bytes and rwnd = 8000 bytes. Now an ACK arrives for everything up to byte 15000, with an advertised window of 6000 bytes. cwnd does not change. How many bytes may the sender transmit now?",
+    "answer": 3000,
+    "solution": [
+      "After the ACK 18000 − 15000 = 3000 bytes are in flight.",
+      "The smaller window is 6000.",
+      "6000 − 3000 = 3000 bytes."
+    ],
+    "concept": "Use the new ACK together with its new window.",
+    "common_wrong": [
+      {
+        "answer": 2000,
+        "why": "This is the value before the ACK: 8000 − 6000."
+      },
+      {
+        "answer": 6000,
+        "why": "The 3000 bytes in flight use up a part of the window."
+      }
+    ],
+    "blocks": [
+      "fig-usable",
+      "ex-usable",
+      "trick-flight"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Data arrives at a TCP receiver at 20 Mbps. The program reads 12 Mbps. The receive buffer has 100000 bytes and is empty at the start. After how many milliseconds is the advertised window 0? (Ignore the time that ACKs need.)",
+    "answer": 100,
+    "solution": [
+      "The buffer fills with 20 − 12 = 8 Mbps.",
+      "100000 bytes are 800000 bits.",
+      "800000 / 8000000 = 0.1 s = 100 ms."
+    ],
+    "concept": "The tank fills with the difference of the speeds.",
+    "common_wrong": [
+      {
+        "answer": 40,
+        "why": "This uses 20 Mbps only, as if the program did not read."
+      },
+      {
+        "answer": 12.5,
+        "why": "This forgets the factor 8 between bytes and bits."
+      }
+    ],
+    "blocks": [
+      "fig-reader",
+      "ex-reader-speed",
+      "trick-tank"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-06-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP connection runs over a 100 Mbps link with an RTT of 50 ms. The window is 50000 bytes all the time, and nothing is lost. What is the throughput in Mbps?",
+    "answer": 8,
+    "solution": [
+      "One window has 400000 bits.",
+      "In each RTT of 0.05 s one window gets through: 8 000 000 bits per second.",
+      "This is less than 100 Mbps, so it is the limit: 8 Mbps."
+    ],
+    "concept": "Throughput = min(R, W / RTT).",
+    "common_wrong": [
+      {
+        "answer": 100,
+        "why": "The link could do it, but the sender waits for ACKs most of the time."
+      },
+      {
+        "answer": 1,
+        "why": "Bytes per second taken for bits per second."
+      }
+    ],
+    "blocks": [
+      "fig-pipe",
+      "trick-half-second"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A path has 400 Mbps and an RTT of 80 ms. What is the smallest shift count of the window scale option with which one connection can fill it?",
+    "answer": 6,
+    "solution": [
+      "The path holds 400 × 10⁶ × 0.08 / 8 = 4 000 000 bytes.",
+      "65535 × 2⁵ = 2 097 120 is too small.",
+      "65535 × 2⁶ = 4 194 240 is enough."
+    ],
+    "concept": "Double 65535 until it covers R × RTT.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "65535 × 32 is only about half of what is needed."
+      },
+      {
+        "answer": 9,
+        "why": "This compares with 32 000 000 bits instead of 4 000 000 bytes."
+      }
+    ],
+    "blocks": [
+      "fig-scale",
+      "ex-scale"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-06-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A receiver has a full buffer. Its program reads one byte at a time. Which rule keeps it from announcing a window of 1 byte?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Nagle’s rule"
+      },
+      {
+        "l": "B",
+        "t": "Clark’s rule"
+      },
+      {
+        "l": "C",
+        "t": "Karn’s rule"
+      },
+      {
+        "l": "D",
+        "t": "Delayed acknowledgment"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Clark’s rule belongs to the receiver: window 0 until a full segment or half of the buffer is free.",
+      "Nagle’s rule belongs to the sender, Karn’s rule to the timer."
+    ],
+    "concept": "Clark: the receiver waits for room.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Nagle’s rule stops small segments at a sender whose program writes slowly."
+      },
+      {
+        "answer": "D",
+        "why": "It holds back an ACK for a short time, but does not change the window in it."
+      }
+    ],
+    "blocks": [
+      "fig-silly",
+      "trick-who-waits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-06-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A program writes 1 byte every 10 ms, 30 times, the first at time 0. The RTT is 95 ms, the MSS is 1000 bytes, and Nagle’s rule is on. Each segment is acknowledged at once. How many segments leave?",
+    "answer": 5,
+    "solution": [
+      "The first byte leaves at 0 ms.",
+      "ACKs come at 95, 190, 285 and 380 ms. Each lets out all that has been written since.",
+      "The bytes written until 90, 180 and 280 ms leave at 95, 190 and 285 ms. The last byte is written at 290 ms and leaves at 380 ms.",
+      "1 + 4 = 5 segments."
+    ],
+    "concept": "One segment per round trip while writes are small.",
+    "common_wrong": [
+      {
+        "answer": 30,
+        "why": "This is the number without the rule."
+      },
+      {
+        "answer": 4,
+        "why": "The byte written at 290 ms is forgotten: it needs a segment of its own."
+      }
+    ],
+    "blocks": [
+      "fig-tiny",
+      "ex-tiny"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-07-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP sender transmits at 500 Mbps without a break. After how many seconds is a sequence number used again? (Round to one decimal place.)",
+    "answer": [
+      68.6,
+      68.8
+    ],
+    "solution": [
+      "There are 2³² numbers, one for each byte.",
+      "2³² × 8 / (500 × 10⁶) = 68.72 s.",
+      "Shortcut: 34.36 / 0.5 = 68.7."
+    ],
+    "concept": "34.4 s divided by the speed in Gbps.",
+    "common_wrong": [
+      {
+        "answer": 8.6,
+        "why": "The factor 8 between bytes and bits is missing."
+      }
+    ],
+    "blocks": [
+      "fig-lap",
+      "ex-lap",
+      "trick-34"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-07-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A byte-numbering protocol with 24-bit sequence numbers runs over a 32 Mbps link. How many seconds does one lap of the numbers take? (Round to two decimal places.)",
+    "answer": [
+      4.18,
+      4.2
+    ],
+    "solution": [
+      "2²⁴ = 16 777 216 bytes.",
+      "× 8 = 134 217 728 bits.",
+      "/ 32 000 000 = 4.19 s."
+    ],
+    "concept": "T = 8 · 2ⁿ / R for any n.",
+    "common_wrong": [
+      {
+        "answer": 0.52,
+        "why": "Bytes were not turned into bits."
+      }
+    ],
+    "blocks": [
+      "fig-lap",
+      "ex-lap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-07-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A new transport protocol numbers every byte. It must work at 2.5 Gbps with a maximum segment lifetime of 40 s. How many bits must the sequence number have at least?",
+    "answer": 34,
+    "solution": [
+      "Bytes in one lifetime: 2.5 × 10⁹ × 40 / 8 = 12.5 × 10⁹.",
+      "2³³ = 8.59 × 10⁹ is too small.",
+      "2³⁴ = 17.18 × 10⁹ is enough."
+    ],
+    "concept": "2ⁿ ≥ R · T / 8.",
+    "common_wrong": [
+      {
+        "answer": 37,
+        "why": "Bits were numbered instead of bytes."
+      },
+      {
+        "answer": 33,
+        "why": "Rounded down: 33 bits do not cover all bytes."
+      }
+    ],
+    "blocks": [
+      "fig-bits",
+      "ex-bits",
+      "trick-billion"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-07-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "TCP runs at 1 Gbps. A segment can live for 60 s, and the RTT is 20 ms. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "One lap of the sequence numbers takes less than a segment lifetime."
+      },
+      {
+        "l": "B",
+        "t": "A field with 33 bits would be long enough."
+      },
+      {
+        "l": "C",
+        "t": "A smaller RTT makes the lap longer."
+      },
+      {
+        "l": "D",
+        "t": "Timestamps let the receiver recognise an old copy whose number is in use again."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "One lap takes 34.4 s, which is less than 60 s: (A).",
+      "33 bits last 68.7 s: (B).",
+      "The lap depends on the speed only: (C) is false.",
+      "An old copy carries an older time: (D)."
+    ],
+    "concept": "The lifetime counts, not the RTT.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The RTT does not appear in 8 · 2ⁿ / R."
+      }
+    ],
+    "blocks": [
+      "fig-lap",
+      "fig-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-07-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Initial sequence numbers come from a 32-bit counter that grows by 1 every 4 microseconds. After how many hours does the counter begin again? (Round to two decimal places.)",
+    "answer": [
+      4.76,
+      4.78
+    ],
+    "solution": [
+      "2³² × 4 µs = 17179.87 s.",
+      "/ 3600 = 4.77 hours."
+    ],
+    "concept": "A clock has a lap like any other number.",
+    "common_wrong": [
+      {
+        "answer": 1.19,
+        "why": "This is a counter with 1 µs per step."
+      }
+    ],
+    "blocks": [
+      "fig-first",
+      "ex-first-lap"
+    ],
+    "source": "nexora"
   }
 ]
