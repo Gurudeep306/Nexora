@@ -35,7 +35,7 @@ words = len(re.sub(r"[-`>*#|:$\\{}\[\]()\"']", " ", LESSON_TEXT).split())
 assert words >= 6000, f"lesson body too short: {words} words"
 examples = re.findall(r"::::example\{#", LESSON_TEXT)
 assert len(examples) >= 15, f"only {len(examples)} worked examples"
-viz_specs = re.findall(r':::viz\{[^}]*spec="([^"]+)"', LESSON_TEXT)
+viz_specs = re.findall(r':::viz\{[^}]*spec="((?!os-story-)[^"]+)"', LESSON_TEXT)
 assert len(set(viz_specs)) >= 12, f"only {len(set(viz_specs))} distinct scenes"
 assert all(s.startswith("os-demand-paging-") and len(s) <= 40 for s in viz_specs)
 pyq_ids = re.findall(r':::pyq\{id="([^"]+)"', LESSON_TEXT)

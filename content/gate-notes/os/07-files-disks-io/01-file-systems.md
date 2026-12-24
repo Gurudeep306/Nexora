@@ -21,48 +21,60 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a records office in a college: every student has a folder, and on the folder is a slip of paper
-with the student's name, roll number, the date it was opened, who is allowed to read it, and which
-shelf and slot hold the actual papers. The papers inside the folder are the file's **contents**; the
-slip of paper is everything the **file system** knows about the file. When you ask the office for
-"roll number 42's folder", the clerk does not search by the papers inside — she finds the slip, and
-the slip tells her where the papers are. This lesson is about that slip and about the clerk's
-ledgers: what a file is, what operations exist on it, how `open()` works and what it returns, how
-files are read (sequentially, directly, by index), how directories are organised, what links and
-mounting are, and who is allowed to do what.
+You save a text under the name `notes.txt` and switch off the computer. A week later you type the name, and the text is back. It seems so natural that nobody thinks about it.
 
-The file system is the part of the OS that turns the raw disk — a long row of numbered blocks — into
-the abstraction everyone uses: named files in named directories. GATE tests this interface from both
-sides: the concepts (what is a hard link, why does the root directory live at a fixed place) and the
-mechanics (how many disk reads a direct access needs, how many entries fit in a directory block, how
-many scans an operation needs).
+But look at what the disk really is: millions of numbered blocks, all alike. It does not know what a file is, what a name is, or who you are.
+
+Somebody must remember that `notes.txt` is *yours*, that it is 5000 bytes long, and that its parts lie in blocks 7, 91 and 40. This somebody is the **file system**.
+
+:::why{#why-file-systems}
+- **The problem:** we want to keep data for years and find it again **by name**.
+- **The obvious way:** remember the block numbers yourself. In the early days programmers did.
+- **Where it hurts:** nobody can remember thousands of numbers, and one mistake destroys somebody else's data.
+- **The idea:** for each file, keep one small **record** that knows everything about it. And keep lists, the **directories**, that lead from a name to the record. The user sees only names.
+:::
+
+:::viz{#story-folder-viz spec="os-story-folder" mode="animate"}
+:::
+
+:::terms{#terms-file-systems}
+- **File:** a row of bytes with a name, kept on the disk.
+- **Attributes:** what is known *about* the file: size, owner, times, rights, place.
+- **Inode** (or FCB, file control block): the record that holds the attributes. Each has a number.
+- **Directory:** a list of names, each with the number of an inode.
+- **File descriptor:** the small number you get from `open()`.
+- **Link:** one more name for something that exists.
+- **To mount:** to hang a second disk into the tree of directories.
+:::
+
+:::world{#world-file-systems}
+- **Two names, one file:** in a Linux terminal, `ls -li` shows the inode number at the beginning of each line.
+- **A desktop shortcut** is close to a symbolic link. Delete the original, and the shortcut leads nowhere.
+- **A USB stick** appears as one more folder. It was mounted.
+- **Moving a huge film** to another folder on the same disk takes no time. Only a line in a directory changes, not the film.
+:::
+
+**The path:**
+
+1. What a file is, and what you can do with it.
+2. What really happens at `open()`, and why you get a number back.
+3. Reading in order, jumping, and using an index.
+4. Directories: from one long list to a tree, and to a tree with shared branches.
+5. Links, mounting, and who may do what.
+
+
 
 ## Where this fits
 
-This is the first lesson of the files, disks and I/O chapter. It assumes nothing from the chapter; it
-only assumes that you know a disk is read in **blocks** (from the memory-hierarchy lesson of the
-computer-organisation subject) and that a **system call** crosses from user mode to kernel mode (the
-processes lesson). The next lesson of this chapter (file allocation: contiguous, linked, indexed,
-inodes) takes the "blocks on disk" field of the file's record and shows the three ways to fill it; the
-disk-scheduling lesson after that shows how the disk arm visits those blocks.
-
-:::table{#radar title="GATE radar: the file-system interface and directories" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 6 (1993, 1996, 1997, 2005 IT, 2008 IT, 2021) |
-| Marks | 4 one-mark (1993 is 2-mark MSQ, 1997, IT-2005, IT-2008, 2021 are 1-mark) and 1 five-mark descriptive (1996) |
-| Pattern 1 | Directory structures and their limits: one-level directory capacity, FAT chain length (1996); which operations scan a linear-list directory fully (2021) |
-| Pattern 2 | Links: what a symbolic-link chain destroys (IT-2005); hard link + delete + append (IT-2008) |
-| Pattern 3 | Interface concepts: where the root directory lives (1993); what I/O redirection does (1997) |
-| What examiners test | Attribute vs content; open-file tables and shared vs own offsets; sequential vs direct vs indexed cost; directory structures and path resolution; hard vs soft links, link counts, dangling links; mounting; permission bits; the FCB/inode |
-:::
+- **You need:** only that a disk is read in **blocks**, and that a **system call** goes from user mode into the kernel (Chapter 1).
+- **What you get here:** the view from *above*, with names, directories and rights.
+- **What comes next:** the view from *below*. Where on the disk do the blocks of a file go? Then: in which order does the disk arm fetch them?
 
 ## What a file is: attributes and operations
 
-Think of a library book: the book itself is the content, but the catalogue card carries the title,
-the accession number, the author, the shelf, the issue dates and who may borrow it. You never find a
-book by reading all the books — you find the card, and the card points to the shelf. A **file** is
-the book; its **attributes** are the card.
+Think of a book in a library. There are the pages, and there is the card in the catalogue: title, author, shelf, who may borrow it. If you look for a book, you do not open all the books. You look for the card, and the card tells you the shelf.
+
+A **file** is the same: its **contents**, and its **attributes** on a small record.
 
 :::definition{#file-attrs term="File and file attributes" depth="standard"}
 A **file** is, from the user's view, an unstructured sequence of bytes (or records) with a name. The
@@ -86,10 +98,9 @@ All of these live in the file's **file control block (FCB)** — on disk in Unix
 :::
 
 :::note{#attrs-gate title="Why this matters in GATE" depth="quick"}
-GATE 1996's directory/FAT question starts exactly here: the directory is a table of fixed-size
-entries, and the number of entries is a capacity computation. **Common mistake:** thinking the file's
-name is what identifies it system-wide — it is the identifier (inode number); the same name can exist
-in many directories, and after a hard link even two names in one directory can share one inode.
+GATE 1996 begins here: a directory is a table with entries of a fixed size, so you can calculate how many fit.
+
+**Common mistake:** thinking that the *name* identifies a file. Inside the system it is the **inode number**. The same name can exist in many directories, and one inode can have several names.
 :::
 
 ### Operations on files
@@ -126,29 +137,26 @@ the whole system uses to refer to the file internally.
 ::::
 
 :::note{#redirection-note title="I/O redirection: files as standard input/output" depth="standard"}
-Because a file is just a sequence of bytes with a position pointer, a program's "standard input" does
-not have to be the keyboard: the shell can make an existing file serve as the program's input, and
-another file collect its output. That is **I/O redirection** — `prog < in.txt` reads from `in.txt`,
-`prog > out.txt` writes to `out.txt`, `prog1 | prog2` connects the output of one program to the input
-of the next (a pipe, which is an unnamed file). Redirection does not change the name of any file and
-does not copy anything — it just points the process's input/output at a different open file. This is
-GATE 1997's question, embedded in full later in this lesson.
+For a program, "the keyboard" and "a file" look the same: a row of bytes that it can read. So the shell can exchange one for the other, and the program does not notice. This is **I/O redirection**:
+
+- `prog < in.txt` reads from the file and not from the keyboard;
+- `prog > out.txt` writes into the file and not onto the screen;
+- `prog1 | prog2` makes the output of one the input of the other, through a pipe.
+
+No file is renamed and nothing is copied. Only "where my input comes from" points to another open file. GATE 1997 asks this; the question comes later in this lesson.
 :::
 
 :::trick{#trick-attr-id title="Name vs identifier, in one line" depth="quick"}
-The **name** is unique only inside one directory; the **identifier (inode number)** is unique across
-the whole file system. If a question asks "how does the system find the file", the answer is the
-identifier, not the name. Worked use: after `ln a b`, both names have the same identifier — that is
-why deleting one name does not delete the data (links section).
+The **name** is unique only inside one directory. The **identifier (inode number)** is unique in the whole file system. So "how does the system find the file?" is answered by the identifier.
+
+*Worked use:* after `ln a b`, both names have the same identifier. That is why the data is still there when you delete one of them (see the section on links).
 :::
 
 ## open() and the open-file tables
 
-Picture the records office again: to take a folder out of the shelf you do not just walk in — you
-show your card at the counter, the clerk writes your name on the folder's **checkout card**, and
-hands you a small receipt with a number. While you hold the folder, the checkout card has your name
-and the current page you are on. When you are done, you return it and the clerk erases your name.
-`open()` is that counter.
+Why must a file be opened at all? Imagine that each `read` had to give the whole path. For every few bytes, the system would have to go through all the directories and check your rights again.
+
+So this is done **once**. `open()` finds the inode, checks the rights, notes the place where you are reading, and gives you a small number, like the ticket at a cloakroom. From then on you show only the ticket. That number is the **file descriptor**.
 
 :::definition{#open-tables term="open(), the fd, and the two open-file tables" depth="standard"}
 `open(name, flags)` translates the path name to the file's FCB, brings a copy of the FCB into memory,
@@ -210,10 +218,12 @@ fd 4 read 'hello', now at offset 5 (independent of fd 3)
 Both checks compile and run this program; the printed output is asserted byte for byte.
 
 :::trap{#trap-open-offset title="Two opens are independent; fork is not" depth="standard"}
-The classic wrong answer: "reading from one fd moves the other too, because both point to the same
-file". False — they point to the same FCB but to different open-file entries with different offsets.
-Only after `fork()` (or `dup()`) do two fds share one entry and one offset. If a question says
-"parent and child share the file position", it is talking about fork, not about two opens.
+The classic wrong answer: "reading through one fd moves the other too, since both belong to the same file".
+
+- **Two calls of `open()`:** two entries, two separate positions. The inode is the same.
+- **After `fork()` or `dup()`:** both fds share **one** entry, and so one position.
+
+"Parent and child share the file position" is about `fork`, not about two opens.
 :::
 
 ::::example{#ex-open-1 level="medium" title="Two opens, two offsets" depth="standard"}
@@ -262,10 +272,11 @@ offsets.
 
 ## Access methods: sequential, direct, indexed
 
-Think of a cassette tape versus a CD. On a tape you must play everything before the song you want —
-that is **sequential access**. On a CD you can jump straight to track 7 — that is **direct access**,
-because you know the track number. If the CD has no track numbers but comes with a printed index
-"song → track", you look at the index first and then jump — that is **indexed access**.
+How do you get to your favourite place?
+
+- In a **film on an old tape**, you wind through everything before it: **sequential access**.
+- In a **book with page numbers**, you open page 214 at once: **direct access**.
+- In a **thick manual**, you look up the word in the index, find "page 214", and then go there: **indexed access**.
 
 :::definition{#access-methods term="Access methods" depth="standard"}
 - **Sequential access**: records are read in order, one after another. `read` returns the next record
@@ -375,11 +386,12 @@ A **master file directory (MFD)** holds one entry per user; each user has a **us
 :::
 
 :::definition{#dir-tree term="Tree-structured directory" depth="standard"}
-The generalisation used everywhere today: a single **root directory** (`/`), and every directory may
-contain files and further directories. Every file (except the root) has exactly one parent, so each
-file has exactly one absolute path. A **path name** lists the components from the root (absolute,
-`/home/user/notes.txt`) or from the current directory (relative, `notes.txt`, with `..` going up).
-Resolving a path = one directory search per component.
+Today's systems use a tree. At the top is one **root directory**, `/`. Each directory may hold files and more directories. Each file has exactly one parent, and so exactly one absolute path.
+
+- **Absolute path:** from the root, `/home/user/notes.txt`.
+- **Relative path:** from where you are, `notes.txt`. With `..` you go one level up.
+
+To follow a path, one directory is searched for each part of it.
 :::
 
 :::viz{#tree-viz spec="os-file-system-interface-tree" mode="animate" depth="standard"}
@@ -418,18 +430,16 @@ the MFD first.
 ::::
 
 :::trick{#trick-scan title="Linear-list directories: who scans everything?" depth="standard"}
-In a directory stored as a linear list, **create and rename necessarily scan the whole list** (the new
-name could collide with any entry), while **delete and open stop at the entry they are looking for**.
-So they do not NECESSARILY scan everything. Worked use — GATE 2021: of create/delete/rename/open, the
-ones that necessarily require a full scan are create and rename (options A and C).
+In a directory that is one long list:
+
+- **Create and rename must look at everything.** The new name could be anywhere in the list, and it must not exist twice.
+- **Delete and open stop at the entry they find.** They *may* have to go to the end, but not necessarily.
+
+*Worked use:* GATE 2021 asks which of create, delete, rename and open *necessarily* need a full scan: create and rename (options A and C).
 :::
 
 :::definition{#dir-linear-scan term="Linear-list directory and scan necessity" depth="standard"}
-A directory implemented as a linear list of nodes (each node: file name + metadata, including the
-block pointers) supports the operations above, but create and rename must check every node for name
-uniqueness, so they require a full scan by necessity; delete and open scan only until the target node
-is found. (A hashed or indexed directory structure removes even that — but the exam's linear list is
-what GATE 2021 tests.)
+A **linear-list directory** is a plain list of entries, each with a file name and its data. To be sure that a new name is not in use, **create** and **rename** must check every entry. **Delete** and **open** search only until they find theirs. With a hash table even that long search would disappear, but GATE 2021 asks about the list.
 :::
 
 ::::example{#ex-dir-scan level="gate" title="Which operations necessarily scan everything?" depth="standard"}
@@ -455,11 +465,9 @@ Create and rename necessarily scan everything; delete and open do not. Same patt
 
 ### Acyclic-graph and general-graph directories
 
-So far every file had exactly one path — the structure was a tree. Now let two different directories
-contain an entry pointing at the SAME subdirectory: `shared`. The structure is no longer a tree but
-an **acyclic graph (DAG)**: still no cycles, but a file can be reached by several paths
-(`/alice/shared` and `/bob/shared` are the same directory). That is how directories are shared
-without copying.
+In a tree, everything has one place. But Alice and Bob work on the same project. Should the folder be in Alice's directory or in Bob's? Copying it would give two versions.
+
+So let **both** directories have an entry for the *same* folder. `/alice/shared` and `/bob/shared` lead to one place. The tree has become an **acyclic graph**: more than one way to a thing, but no way that leads in a circle.
 
 :::definition{#dir-graph term="Acyclic-graph and general-graph directories" depth="standard"}
 - **Acyclic-graph directory**: sharing is allowed — several directory entries may point to the same
@@ -499,25 +507,25 @@ create.
 
 ## Links: hard links and symbolic (soft) links
 
-Picture two sticky notes on the same folder: both say "see this folder". Removing one note does not
-destroy the folder. A **hard link** is exactly that: a second directory entry pointing at the same
-inode. Now picture a note that says "see the folder labelled X on the other shelf": a **symbolic
-link** stores a path, not the folder itself — follow the note, then find the folder by name.
+There are two ways to give a file a second name.
+
+- **Hard link:** a second line in a directory with the *same inode number*. Both names are equally good. There is no "original".
+- **Symbolic link:** a small note that says "look under this path". It knows only the path, not the file. If the file is moved, the note is wrong.
 
 :::definition{#links-hard term="Hard link" depth="standard"}
-`ln old new` (hard link) adds a directory entry `new` pointing to the SAME inode as `old` and
-increments the inode's **link count**. No data is copied. `rm` (unlink) removes one entry and
-decrements the count; the inode and its blocks are freed only when the count reaches 0. Hard links
-cannot cross file systems (an inode number means nothing on another disk) and normally cannot link
-directories (only the root of a mounted tree is special — see mounting).
+`ln old new` adds a directory entry `new` with the **same inode** as `old`. The **link count** in the inode goes up by one. No data is copied.
+
+- `rm` removes one entry, and the count goes down by one. Only when it is 0, and nobody has the file open, are the inode and its blocks freed.
+- Hard links cannot lead to another file system, because an inode number means nothing there.
+- For directories they are normally not allowed.
 :::
 
 :::definition{#links-soft term="Symbolic (soft) link" depth="standard"}
-`ln -s target name` creates a NEW small file of type symlink whose content is the path string
-`target`, plus a directory entry `name` pointing to it. Opening `name` makes the system follow the
-path — hop by hop, with a limit to catch loops. A symlink can point across file systems and to a
-name that does not (yet) exist; if the target name later disappears, the symlink **dangles** —
-following it fails with "no such file".
+`ln -s target name` makes a **new small file** whose content is the text `target`. When you open `name`, the system reads this path and follows it. There is a limit on the number of steps, in case links lead in a circle.
+
+- It can lead to another file system.
+- It can name something that does not exist.
+- If the target disappears, the link **dangles**: "no such file".
 :::
 
 :::viz{#links-viz spec="os-file-system-interface-links" mode="animate" depth="standard"}
@@ -625,18 +633,12 @@ while another name still points to the inode.
 
 ## Mounting file systems
 
-A laptop has an internal disk, and you plug in a USB stick: both are disks with their own file
-systems, yet after plugging in, the stick's files appear under `/mnt/usb` as if they were part of the
-same tree. **Mounting** is the operation that attaches one file system at a **mount point** (a
-directory) of another.
+A USB stick has its own file system, with its own root and its own inodes. How do its files get into *your* tree? You choose an empty directory, for example `/mnt/usb`, and say: "from here on, the stick". This is **mounting**. For you it is just one more folder.
 
 :::definition{#mounting term="Mounting" depth="standard"}
-`mount(device, mount_point, type, ...)` records in the kernel's **mount table** that the subtree
-rooted at `mount_point` is served by the file system on `device`. Path resolution crosses mount
-points transparently: the longest matching mount point wins. `umount` removes the entry. The root
-file system itself is mounted at boot from a FIXED location on the system disk — the kernel needs a
-starting point before any mount table exists, which is why a disk's root directory must sit at a
-fixed place on the disk (GATE 1993).
+`mount(device, mount_point, type, ...)` writes into the kernel's **mount table**: "everything below `mount_point` is on `device`". When a path reaches this point, the search goes on in the other file system. `umount` removes the entry.
+
+And the very first file system? When the computer starts, there is no table yet. So the **root directory** must be found at a **fixed place** on the disk (GATE 1993).
 :::
 
 :::viz{#mount-viz spec="os-file-system-interface-mount" mode="animate" depth="standard"}
@@ -665,15 +667,16 @@ could find it at boot.
 
 ## Sharing, protection and the permission bits
 
-Back at the records office: the slip on each folder also says who may read it. Unix encodes this as
-nine bits — read, write, execute — for each of three classes: **owner**, **group**, **others**. The
-three bits of a class form one octal digit, so the mode `644` means `rw-r--r--`.
+A computer can have many users, so each file must say who may do what. Unix does this with nine bits: read, write and execute, for the **owner**, the **group** and the **others**. The three bits of each make one digit from 0 to 7. So `644` means `rw-r--r--`: I may read and write, everybody else may only read.
 
 :::definition{#sharing-protection term="Protection bits and access checks" depth="standard"}
-The file's FCB stores the permission bits, the owner and the group. On each access the kernel picks
-exactly ONE class — owner if the caller owns the file, else group if the caller's group matches, else
-others — and checks only that class's bit. `chmod` changes the bits (owner or root only). Creating or
-deleting a file inside a directory is governed by the write bit of the DIRECTORY, not of the file.
+At an access the kernel chooses exactly **one** class and looks only at its bits:
+
+1. Is the caller the owner? Then the owner's bits count.
+2. If not, is the caller in the group? Then the group's bits.
+3. If not, the bits for others.
+
+`chmod` changes the bits, and only the owner or root may do that. To **create or delete** a file, you need the write right for the *directory*, not for the file.
 :::
 
 :::derivation{#perm-bits of="sharing-protection" depth="standard"}
@@ -727,11 +730,9 @@ all three rows, or forgetting that the file's own bits do not control deletion f
 
 ## The file control block (FCB) and the in-memory picture
 
-The last piece ties it together. On disk, each file's attributes live in its **inode** (Unix's name for
-the FCB). When a file is opened, the kernel copies the inode into memory, links it into the
-system-wide open-file table, and from then on works only with the inode number — never with the name
-again. The directory file itself is just a list of (name, inode number) pairs; listing a directory
-is reading that list.
+Now all the pieces fit together. A **directory** is a list of pairs (name, inode number). The **inode** on the disk knows everything else about the file.
+
+At `open()` the kernel follows the name to the inode *once*, copies the inode into memory and enters it in its table of open files. After that the name is not needed any more.
 
 :::definition{#fcb term="The file control block" depth="standard"}
 The **FCB** holds: the file permissions, the dates (created / accessed / modified), the owner, group
@@ -813,6 +814,17 @@ stores the file's data — it stores only (name, inode); the inode stores the bl
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: the file-system interface and directories" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 6 (1993, 1996, 1997, 2005 IT, 2008 IT, 2021) |
+| Marks | 4 one-mark (1993 is 2-mark MSQ, 1997, IT-2005, IT-2008, 2021 are 1-mark) and 1 five-mark descriptive (1996) |
+| Pattern 1 | Directory structures and their limits: one-level directory capacity, FAT chain length (1996); which operations scan a linear-list directory fully (2021) |
+| Pattern 2 | Links: what a symbolic-link chain destroys (IT-2005); hard link + delete + append (IT-2008) |
+| Pattern 3 | Interface concepts: where the root directory lives (1993); what I/O redirection does (1997) |
+| What examiners test | Attribute vs content; open-file tables and shared vs own offsets; sequential vs direct vs indexed cost; directory structures and path resolution; hard vs soft links, link counts, dangling links; mounting; permission bits; the FCB/inode |
+:::
 
 Each question below says what it tests and which part of the lesson to revise. Every numeric or trace
 question also has its own animated walkthrough — watch it before you try the question.

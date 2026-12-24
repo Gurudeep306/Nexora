@@ -20,64 +20,68 @@ sources:
 updated: "2026-12-03"
 ---
 
-Memory is the one resource every process shares and fights over. In the earlier lessons of this
-chapter we saw the first two answers the operating system gives: hand out **contiguous** blocks
-(variable partitions with first-fit/best-fit, which suffers external fragmentation) and **segments**
-(named, variable-size pieces). Both share one weakness: a piece of memory must sit in **one
-unbroken block** of physical memory. Paging removes that requirement entirely, and it is the scheme
-every real computer uses today.
+Four friends get on the bus. There are four free seats, but no two of them are next to each other. Earlier they would have stayed outside. Today they say: "Why do we have to sit together at all? Let each of us take any free seat. We only need a **list** of who sits where."
 
-This lesson builds paging from the ground up. Think of it as learning the wiring of a postal system:
-every letter (a memory access) carries an address in the sender's own numbering (the **virtual
-address**), and a sorting office (the **MMU**) rewrites it into the real street address (the
-**physical address**) using a lookup table (the **page table**) before the letter reaches the
-right house (the frame in memory). We define **pages** and **frames**, learn to split a virtual
-address into a **page number** and an **offset**, meet everything a **page-table entry** can hold,
-and walk the hardware translation step by step. Along the way we compute **page-table sizes** (a
-favourite GATE topic), look at **shared pages** and **internal fragmentation**, and name the
-hardware — the **MMU** and the **PTBR** — that makes it all happen in nanoseconds.
+It is a small thought, and it changed everything. With it, *any* free place is useful to *anybody*. Your laptop and your phone work this way.
+
+:::why{#why-paging}
+- **The problem:** a block needs a gap that is big enough, and between blocks of different sizes there will always be gaps.
+- **The obvious way:** choose the gaps cleverly, or push everything together. The gaps come back.
+- **The idea:** cut the program and the memory into small pieces of **one equal size**. Then every piece fits into every free place, and no gap can be too small.
+- **The price:** we need a list for each process, and we must look into it at **every** access. The rest of the chapter is about making this list fast and small.
+:::
+
+:::viz{#story-friends-viz spec="os-story-friends" mode="animate"}
+:::
+
+:::terms{#terms-paging}
+- **Page:** a piece of the program's own (virtual) memory, usually 4 KB.
+- **Frame:** a place of the same size in real memory.
+- **Page table:** the list of a process: which page is in which frame.
+- **Offset:** the position inside the page. It is the same inside the frame.
+- **MMU:** the hardware that looks up the list at each access.
+- **PTE:** page-table entry, one line of the list.
+- **PTBR:** the register that says where the list of the running process begins.
+:::
+
+:::world{#world-paging}
+- **Your computer now:** on Linux the command `getconf PAGESIZE` shows the page size, very often 4096.
+- **One library, many programs:** a page can be in the lists of many processes, so it is in memory only once.
+- **Safety:** a process can only reach what is in its own list. The memory of your bank app is not in the list of a game.
+- **A crash with "invalid address":** the program asked for a page that is not in its list.
+:::
+
+**The path:**
+
+1. Two kinds of addresses, and why pieces of equal size help.
+2. Splitting an address into **page number** and **offset**. It is only a cut between two bits.
+3. The **page table**, and what one line of it contains.
+4. One access, followed step by step through the MMU.
+5. How big is the table? Who can share a page? What is still wasted?
+
+
 
 ## Where this fits
 
-This lesson assumes only that you know what a process and physical memory are; it needs nothing
-from the other lessons of this chapter, so it has no prerequisites. The previous lessons showed
-**contiguous allocation** (external fragmentation, compaction) and **segmentation** (segments,
-linking and loading); paging is the third answer and the one real systems use. Later lessons build
-on it: the **TLB** caches translations to cut the extra memory access, **multi-level page tables**
-shrink the page table itself, and Chapter 6 adds **demand paging** (pages brought in only when
-faulted) and **page replacement** on top of the page table defined here.
-
-:::table{#radar title="GATE radar: paging and address translation" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 15 (1995, 1997, 1999 x2, 2001, 2003, 2004, 2009, 2015 x2, 2016, 2021, 2024 x2, 2025) |
-| Marks | 7 one-mark (1995, 1997, 2003, 2009, 2021, 2024-2, 2025), 8 two-mark (1999 x2, 2001, 2004, 2015 x2, 2016, 2024-1) |
-| Pattern 1 | Split an address / translate VA to PA with a given page->frame map: 2024 |
-| Pattern 2 | Page-table size from VA bits, page size, PTE size: 2001, 2003, 2015-1, 2016, 2025 |
-| Pattern 3 | PTE bit budget: frame number vs valid/dirty/protection/spare bits: 1999, 2004, 2015-2 |
-| Pattern 4 | True/false or MSQ on what paging does (fragmentation, overhead, MMU duties): 1995, 1997, 2009, 2021, 2024-2 |
-| What examiners test | offset bits = log2(page size); entries = 2^(VA bits - offset bits); table = entries x PTE size; PA = frame x page size + offset; the page number is the index, the frame number is stored |
-| Animated walkthroughs | os-mem-split, os-mem-translate, os-mem-mmu-flow, os-mem-traps, os-mem-pte, os-mem-pt-size, os-mem-frames-frag, os-mem-shared, os-mem-ptbr, os-mem-paging-emat, plus one os-mem-pyq-* scene per numeric PYQ |
-:::
+- **You can already:** see why blocks of different sizes leave gaps ([contiguous allocation](lesson:contiguous-allocation)), and why cutting a program into segments helps only in part ([segmentation](lesson:segmentation)). If you start here, that is fine too. You only need to know what a process is.
+- **What is still missing:** a scheme without any gaps between blocks.
+- **What comes next:** the list costs an extra memory access each time. The **TLB** hides this. The list is also large. **Multilevel tables** make it smaller. And Chapter 6 lets pages stay on the disk until they are needed.
 
 ## Logical and physical address spaces
 
 :::intuition{#two-numberings title="Two numbering systems for the same street" depth="standard"}
-Imagine a big apartment complex where every flat has TWO numbers: the number the residents use
-among themselves (flat 5B in "Block C"), and the number the postal department uses on the actual
-street. A letter from a resident carries the resident numbering; the post office rewrites it into
-the street number before delivery. Processes live in the first world: their instructions speak
-**logical (virtual) addresses**. The memory hardware lives in the second: it only understands
-**physical addresses**. The MMU is the post office that rewrites one into the other.
+On the bus there are now two kinds of numbers. The friends call themselves 0, 1, 2, 3. The seats have numbers too, printed on them by the bus company. "Friend 2 is on seat 9" connects the two.
+
+- The process counts its own memory from 0: these are **logical (virtual) addresses**.
+- The memory chip has its own numbers: **physical addresses**.
+- The list connects them, and the **MMU** reads the list.
 :::
 
 :::definition{#logical-address term="Logical (virtual) address and physical address" depth="standard"}
-The address a process's instructions use is the **logical address** (also called **virtual
-address**); GATE often says "logical address space of $2^{32}$ bytes". The address the memory
-hardware actually sees after translation is the **physical address**. The CPU and the compiler only
-ever produce logical addresses; the MMU converts each one to a physical address on the fly. The
-**logical address space** can be much larger than the **physical** one — that gap is exactly what
-virtual memory (Chapter 6) exploits: pages that are not in memory simply have valid = 0.
+- **Logical address**, also called **virtual address**: the address that the instructions of a process use. GATE often writes "logical address space of $2^{32}$ bytes".
+- **Physical address:** the address that the memory hardware sees after the translation.
+
+The CPU and the compiler only ever produce logical addresses. The logical address space can be much **larger** than the physical one. Chapter 6 makes use of that: a page that is not in memory simply has valid = 0.
 :::
 
 **Why it matters in GATE:** nearly every paging numeric starts by asking which space sizes what. The
@@ -111,20 +115,20 @@ space sizes the page table, the physical space sizes the frame number inside eac
 ## Why we need paging: no block big enough
 
 :::intuition{#parking-intuition title="A parking lot with fixed-size slots" depth="standard"}
-Imagine a parking lot where every car must park in one piece, but cars have different lengths, and
-the lot is divided into irregular stretches by the cars already parked. A small car may find no
-single gap long enough, even though the total empty space is plenty: that leftover space is
-**external fragmentation**, and the only fixes are moving all cars (**compaction**) or refusing
-them. Now paint the lot with fixed-size slots, each fitting one motorcycle or one car with room to
-spare. Any free slot works for any car; the space wasted inside the last slot of a car is small and
-predictable. Paging paints physical memory with fixed-size slots called **frames**.
+Look at a street where cars park wherever they like. There is a metre free here and two metres there. Together it would be enough for a truck, but no single gap is.
+
+Now paint **boxes of equal size** on the street, and let each car take a box. Any free box is good for any car. Something is still wasted, inside the box of a small car, but it is little, and never more than one box.
+
+Paging paints such boxes on physical memory. They are called **frames**.
 :::
 
-In the contiguous-allocation lesson, a process of size $B$ needed one free hole of at least $B$
-bytes. If memory is chopped into used blocks and holes, the total free memory can be large while
-every single hole is too small — external fragmentation. Segmentation has the same problem per
-segment, plus the segment must also be contiguous. Paging's insight is to make the unit of
-allocation **fixed and small**, so that any free unit can serve any request.
+Compare the three plans:
+
+- **One block for the process:** needs one hole of the full size.
+- **One block per segment:** needs a hole for each segment, of many different sizes.
+- **Many small pieces of one size:** needs *any* free frames, wherever they are.
+
+Only the third has no external fragmentation at all.
 
 **Why it matters in GATE:** "paging removes external fragmentation" is one of the most-tested true/
 false statements in the paper (it appears in 2021 and 2024). Internal fragmentation is the price —
@@ -153,12 +157,11 @@ Contiguous: refused despite 25 KB free. Paging: placed in 3 frames, wasting 0 by
 ::::
 
 :::definition{#pages-frames term="Pages and frames" depth="standard"}
-Physical memory is divided into fixed-size blocks called **frames** (also **page frames**).
-Virtual (logical) memory is divided into blocks of the **same size** called **pages**. The
-**page size** is a power of two, typically between 512 B and 8 KB (4 KB and 8 KB are the common
-defaults; huge pages of 2 MB or 1 GB exist too). If the virtual address space has $2^L$ bytes and
-the page size is $2^p$ bytes, there are $2^{L-p}$ pages and, with $2^P$ bytes of physical memory,
-$2^{P-p}$ frames.
+- **Frames** (or page frames): physical memory, cut into blocks of one fixed size.
+- **Pages:** the virtual memory of a process, cut into blocks of the **same** size.
+- **Page size:** a power of two, today mostly 4 KB. There are also huge pages of 2 MB or 1 GB.
+
+With $2^L$ bytes of virtual address space and pages of $2^p$ bytes there are $2^{L-p}$ pages. With $2^P$ bytes of physical memory there are $2^{P-p}$ frames.
 :::
 
 **Why it matters in GATE:** the counts $2^{L-p}$ and $2^{P-p}$ are the raw material of every
@@ -168,10 +171,9 @@ page-table-size question — learn to write them down immediately from the given
 belong to the virtual world, frames to the physical world.
 
 :::trick{#page-size-power2 title="Why the page size is a power of two" depth="standard"}
-Making the page size a power of two turns address arithmetic into **bit slicing**: the low $p$ bits
-of any address are always the offset, the remaining high bits are always the page or frame number.
-No division, no multiplication in the hardware — just wiring. That is why every real system uses
-power-of-two page sizes, and why GATE always gives page sizes like 1 KB, 2 KB, 4 KB, 8 KB.
+With a page size of $2^p$, no calculation is needed at all. The low $p$ bits of an address **are** the offset, and the bits above **are** the page number. The hardware just takes the wires apart. No division, no multiplication.
+
+That is why real systems and GATE questions use sizes like 1 KB, 2 KB, 4 KB and 8 KB.
 
 Worked use: a question gives "page size 8 KB". Write $8\,\text{KB} = 2^{13}$ immediately, so the
 offset is 13 bits — before doing anything else. Every later number (entries, frame bits, table
@@ -203,10 +205,9 @@ address are the offset; the rest are the page number (virtual) or frame number (
 ## Splitting the address: page number and offset
 
 :::intuition{#book-pages title="Page numbers in a book" depth="standard"}
-A book's text is cut into fixed-size pages. To find a quote you do not search the whole book: the
-page number tells you which page, and the line offset tells you where on the page. An address is
-the same idea: the page number selects the table entry, the offset selects the byte inside the
-frame. Nobody stores the page number inside the page — it is implicit in the position.
+Suppose a book has 100 words on every page. Where is word number 734, if we count from 0? On page 7, at position 34. You did not search. You just *cut the number* in two: 7 | 34.
+
+An address is cut in the same way, only in binary. The front part says **which page**, the back part says **where in the page**.
 :::
 
 :::definition{#split-address term="Splitting a virtual address" depth="standard"}
@@ -219,11 +220,12 @@ page number. The number of pages (and hence page-table entries) is $2^{L-p}$.
 :::
 
 :::derivation{#split-derivation of="split-address" depth="standard"}
-Any integer VA can be written uniquely as $\text{VA} = q \cdot 2^p + r$ with $0 \le r < 2^p$ (division
-by $2^p$). The remainder $r$ is exactly the position of the byte inside its page — the offset — and
-the quotient $q$ counts how many whole pages come before it — the page number. In binary, dividing
-by $2^p$ is shifting right by $p$ bits, and the remainder is the low $p$ bits, which is why the
-hardware needs no divider at all.
+Divide VA by the page size $2^p$. There is exactly one way to write $\text{VA} = q \cdot 2^p + r$ with $0 \le r < 2^p$.
+
+- The quotient $q$ counts the whole pages before our byte. That is the **page number**.
+- The remainder $r$ is the position inside the page. That is the **offset**.
+
+In binary, dividing by $2^p$ means moving $p$ places to the right, and the remainder is the $p$ bits that fall off. So no divider is needed.
 :::
 
 **Why it matters in GATE:** the split is the first move of almost every paging numeric. Get the
@@ -308,10 +310,9 @@ during translation.
 ## The page table
 
 :::intuition{#phonebook-intuition title="A phone book per process" depth="standard"}
-A page table is like a phone book: to reach "page 5", you do not search the whole book — you go
-straight to entry 5. The entry tells you the frame (the "phone number") where that page lives.
-Because the page number is the index, the table has exactly one entry per page, and the entry does
-**not** need to store the page number again.
+Here is the list of our four friends: "seat 4, seat 1, seat 9, seat 6". Do you notice that no names are written on it? Line 0 is for friend 0, line 1 for friend 1. The **position** in the list tells who it is.
+
+A page table is just like that. To find page 5, go straight to line 5. There is nothing to search, and the page number does not have to be stored.
 :::
 
 :::definition{#page-table term="Page table" depth="standard"}
@@ -406,21 +407,23 @@ The offset bits belong to the address too; they are just copied, not stored in t
 ## Address translation in hardware: the MMU walk
 
 :::intuition{#sorting-office title="The sorting office at the post office" depth="standard"}
-Every letter carries the sender's local number. At the sorting office a clerk splits that number
-into "district" and "house within district", looks the district up in a directory, and rewrites the
-address as "real street number + same house number". The house-within-district part is copied
-unchanged — only the district is replaced. The MMU is that clerk, working in nanoseconds on every
-single memory access.
+Now put it together and do what the MMU does for one access. "I want byte 34 of page 7."
+
+1. Go to line 7 of the list. It says: frame 2.
+2. Go to frame 2, and there to byte 34.
+
+Only the front part of the address was exchanged. The back part stayed as it was. And this happens at *every* access: every instruction, every variable.
 :::
 
 :::definition{#mmu term="The MMU and the PTBR" depth="standard"}
-The **memory management unit (MMU)** is the hardware that translates every virtual address a process
-issues into a physical address. Per access it: (1) splits the VA into page number and offset;
-(2) reads the PTE at $\text{PTBR} + \text{page number} \times \text{PTE size}$; (3) checks the valid
-bit and the permission bits; (4) forms $\text{PA} = \text{frame number} \times \text{page size} +\
-\text{offset}$ and accesses memory. On an invalid entry or a permission violation it **traps** to
-the OS instead of accessing memory. The **PTBR** is the register holding the current page table's
-base; a context switch reloads it, which is how each process gets its own address space.
+The **memory management unit (MMU)** is the hardware that translates every virtual address. For each access it
+
+1. splits the VA into page number and offset;
+2. reads the PTE at $\text{PTBR} + \text{page number} \times \text{PTE size}$;
+3. checks the valid bit and the permission bits, and **traps** to the OS if something is wrong;
+4. forms $\text{PA} = \text{frame number} \times \text{page size} + \text{offset}$ and goes to memory.
+
+The **PTBR** holds the address of the current page table. A context switch loads a new value, so each process has its own address space.
 :::
 
 **Why it matters in GATE:** 2024-2's MSQ asks exactly which of these duties belong to the MMU.
@@ -439,11 +442,7 @@ The offset $d$ is copied unchanged; only the page number is replaced by the fram
 :::
 
 :::proof{#translation-proof of="translation" depth="standard"}
-Virtual address space and physical memory are both cut into equal blocks of $s$ bytes. Byte $d$ of
-page $p$ is the $(p \cdot s + d)$-th byte of the virtual space by the division identity
-$\text{VA} = p s + d$. Page $p$ is stored in frame $f$, meaning its first byte sits at physical
-address $f s$; the block is contiguous, so its $d$-th byte sits at $f s + d$. Hence
-$\text{PA} = f s + d$.
+Both spaces are cut into blocks of $s$ bytes. Byte $d$ of page $p$ is byte number $p \cdot s + d$ of the virtual space, so $\text{VA} = p s + d$. Page $p$ lies in frame $f$, whose first byte has the physical address $f s$. Inside the frame the bytes are in the same order without gaps, so byte $d$ is at $f s + d$. Hence $\text{PA} = f s + d$. ∎
 :::
 
 :::viz{#translate-viz spec="os-mem-translate" mode="animate" depth="standard"}
@@ -555,11 +554,13 @@ current process's table.
 ## Page-table size: the arithmetic GATE loves
 
 :::intuition{#warehouse-ledger title="One ledger line per shelf" depth="standard"}
-A warehouse with fixed-size shelves keeps a ledger with one line per shelf: which shelf holds
-which pallet. The number of lines is the number of shelves — not the number of pallets stored, and
-not the size of the warehouse's street address. Likewise a page table has one entry per virtual
-page: the entry count is $2^{\text{VA bits} - p}$, full stop. The PTE size is a separate given (or
-derived from the physical address width), and the table size is just entries times entry size.
+How long is the list? One line for **every page the process could have**, even if most are never used, because the position in the list is the page number. So the length depends on the *virtual* address space.
+
+- Number of lines: $2^{\text{VA bits} - p}$.
+- Size of a line: given, or worked out from the number of frames.
+- Size of the table: one times the other.
+
+How much memory is in the computer does not change the number of lines.
 :::
 
 :::derivation{#pt-size of="page-table" depth="standard"}
@@ -681,18 +682,15 @@ process and lives in memory.
 ## Sharing pages between processes
 
 :::intuition{#library-intuition title="One book, many readers" depth="standard"}
-A library keeps one copy of a popular book; every reader gets a catalogue card pointing at it.
-Processes are the readers, pages are the book's chapters, and the page table is the catalogue. If
-ten processes run the same editor, one copy of the editor's code pages serves all ten.
+Ten people have the same editor open. Must its code be in memory ten times? No. Every process has its own list, and nothing forbids that ten lists name the **same frame**. One copy serves all ten, and none of them notices the others.
 :::
 
 :::definition{#shared-pages term="Shared (reentrant) pages" depth="standard"}
-**Shared pages** are pages mapped into the page tables of several processes, all pointing to the
-**same frame**. The classic case is **reentrant (pure) code**: the text of a program or a shared
-library, which is read-only, so one physical copy can serve every process running it. Sharing is
-safe only for pages no process may write (or execute-only pages); writable pages are shared through
-**copy-on-write**, where a write makes a private copy first. Sharing saves $(n-1) \times$ page size
-of memory when $n$ processes share one page.
+**Shared pages** appear in the page tables of several processes, and all these entries point to the **same frame**.
+
+- The usual case is **reentrant (pure) code**: code that does not change itself, such as a program's text or a library.
+- It is safe as long as nobody writes. Pages that may be written are shared with **copy-on-write**: the first write makes a private copy.
+- With $n$ processes sharing one page, $(n-1) \times$ page size is saved.
 :::
 
 **Why it matters in GATE:** sharing questions are usually conceptual: one frame, many page tables,
@@ -732,10 +730,7 @@ for read-only/reentrant code; writable sharing needs copy-on-write.
 ## Internal fragmentation in paging
 
 :::intuition{#cereal-box title="The last cereal box is half empty" depth="standard"}
-You need 10 liters of rice and the shop sells it in fixed 4-liter boxes. You buy 3 boxes and the
-last one is only half full — but nobody else can buy that half box, because boxes are not split.
-That wasted half box is **internal fragmentation**: waste inside an allocated unit. Paging's frames
-are the boxes; a process's last frame is usually partly empty.
+Is nothing wasted any more? A little. You need 10 kg of rice, and it comes in bags of 4 kg. You take three bags, and the last one is only half used. A process needs whole frames, and its **last** page is usually not full. This is **internal** fragmentation: inside the frame, not between frames.
 :::
 
 :::definition{#internal-frag term="Internal fragmentation in paging" depth="standard"}
@@ -761,10 +756,7 @@ the expected waste is $s/2$.
 :::
 
 :::proof{#avg-frag-proof of="avg-frag" depth="standard"}
-The waste is $((-B) \bmod s) = (s - (B \bmod s)) \bmod s$, i.e. the distance from $B$ up to the next
-multiple of $s$ (0 if $B$ is a multiple). As $B$ ranges over any full block of $s$ consecutive sizes,
-the waste takes each value $0, 1, \dots, s-1$ exactly once, averaging $(s-1)/2 \approx s/2$ over a
-large range. (Exactly: with $S$ a multiple of $s$, the average is $(s-1)/2$, quoted as "half a page".)
+The waste is the distance from $B$ up to the next multiple of $s$, and it is 0 if $B$ is itself a multiple. In a formula: $(s - (B \bmod s)) \bmod s$. When $B$ runs through $s$ sizes in a row, the waste takes each of the values $0, 1, \dots, s-1$ exactly once. The average is therefore $(s-1)/2 \approx s/2$, quoted as "half a page". ∎
 :::
 
 :::viz{#frag-viz spec="os-mem-frames-frag" mode="animate" depth="standard"}
@@ -828,10 +820,9 @@ half a page. Frames of a process need not be contiguous — the page table ties 
 ## The hardware: PTBR, per-process tables, and the cost of a translation
 
 :::intuition{#reception-desk title="The reception desk switches directories" depth="standard"}
-A big office building has a reception desk with a directory of the company currently visiting. Two
-companies can both have a "Room 0" — the desk simply uses whichever directory is on the counter. The
-**PTBR** is that counter: it holds the base address of the page table of whoever is running right
-now. A context switch swaps the directory; nothing else moves.
+Two groups of friends are on the bus, and both have a "friend 2". No problem, as long as you look at the right list. When it is the other group's turn, you put their list on top.
+
+This is all a context switch does here: the **PTBR** gets the address of the other process's page table. No page is moved.
 :::
 
 :::viz{#ptbr-viz spec="os-mem-ptbr" mode="animate" depth="standard"}
@@ -889,6 +880,19 @@ every context switch. Without a TLB every access costs two memory reads.
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: paging and address translation" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 15 (1995, 1997, 1999 x2, 2001, 2003, 2004, 2009, 2015 x2, 2016, 2021, 2024 x2, 2025) |
+| Marks | 7 one-mark (1995, 1997, 2003, 2009, 2021, 2024-2, 2025), 8 two-mark (1999 x2, 2001, 2004, 2015 x2, 2016, 2024-1) |
+| Pattern 1 | Split an address / translate VA to PA with a given page->frame map: 2024 |
+| Pattern 2 | Page-table size from VA bits, page size, PTE size: 2001, 2003, 2015-1, 2016, 2025 |
+| Pattern 3 | PTE bit budget: frame number vs valid/dirty/protection/spare bits: 1999, 2004, 2015-2 |
+| Pattern 4 | True/false or MSQ on what paging does (fragmentation, overhead, MMU duties): 1995, 1997, 2009, 2021, 2024-2 |
+| What examiners test | offset bits = log2(page size); entries = 2^(VA bits - offset bits); table = entries x PTE size; PA = frame x page size + offset; the page number is the index, the frame number is stored |
+| Animated walkthroughs | os-mem-split, os-mem-translate, os-mem-mmu-flow, os-mem-traps, os-mem-pte, os-mem-pt-size, os-mem-frames-frag, os-mem-shared, os-mem-ptbr, os-mem-paging-emat, plus one os-mem-pyq-* scene per numeric PYQ |
+:::
 
 Each question below says what it tests and where to revise; every numeric PYQ also has its own
 animated walkthrough.

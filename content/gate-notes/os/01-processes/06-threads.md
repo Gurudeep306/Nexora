@@ -117,7 +117,7 @@ For any "do threads share X?" question, ask: *does X belong to the kitchen or to
 A web server must handle 1000 clients concurrently. Typical costs on a modern system: `fork()` ≈ 1000 µs (new address space, copied page table), `pthread_create` ≈ 50 µs (a stack and a small control block inside the same address space). How much time does setup alone take with 1000 processes, and with 1000 threads?
 
 :::step{why="Setup cost is just count × per-unit cost."}
-Processes: $1000 \\times 1000\\ \\mu s = 1{,}000{,}000\\ \\mu s = 1.0$ s. Threads: $1000 \\times 50\\ \\mu s = 50{,}000\\ \\mu s = 0.05$ s.
+Processes: $1000 \times 1000\ \mu s = 1{,}000{,}000\ \mu s = 1.0$ s. Threads: $1000 \times 50\ \mu s = 50{,}000\ \mu s = 0.05$ s.
 :::
 
 :::step{why="The ratio is the point: creating a thread is 20× cheaper in this model, and no page table is copied."}
@@ -133,11 +133,11 @@ $1000/50 = 20$.
 A process has a 4 MB address space, 4 KB pages, 8-byte page-table entries. How many page-table bytes does each `fork()` copy, and how much for 1000 forks? What do 1000 threads copy?
 
 :::step{why="Page-table size = address space / page size × entry size."}
-$4\\,\\text{MB} / 4\\,\\text{KB} = 1024$ entries; $1024 \\times 8\\ \\text{B} = 8192$ B per fork.
+$4\,\text{MB} / 4\,\text{KB} = 1024$ entries; $1024 \times 8\ \text{B} = 8192$ B per fork.
 :::
 
 :::step{why="fork duplicates the page table; a thread shares the one true table."}
-1000 forks copy $1000 \\times 8192\\ \\text{B} = 8{,}192{,}000\\ \\text{B} \\approx 8$ MB. 1000 threads copy 0 B.
+1000 forks copy $1000 \times 8192\ \text{B} = 8{,}192{,}000\ \text{B} \approx 8$ MB. 1000 threads copy 0 B.
 :::
 
 :::answer
@@ -149,11 +149,11 @@ $4\\,\\text{MB} / 4\\,\\text{KB} = 1024$ entries; $1024 \\times 8\\ \\text{B} = 
 A process has a 16 MB address space with 4 KB pages and 8-byte page-table entries. How many page-table bytes does each `fork()` copy, and what do 100 forks copy in total? What do 100 threads copy?
 
 :::step{why="Entries = address space ÷ page size; bytes = entries × entry size."}
-$16\\,\\text{MB} / 4\\,\\text{KB} = 4096$ entries; $4096 \\times 8\\ \\text{B} = 32768$ B per fork.
+$16\,\text{MB} / 4\,\text{KB} = 4096$ entries; $4096 \times 8\ \text{B} = 32768$ B per fork.
 :::
 
 :::step{why="100 forks each duplicate the table; threads share the single table, so they copy nothing."}
-100 forks: $100 \\times 32768 = 3{,}276{,}800\\ \\text{B} \\approx 3.2$ MB. 100 threads: 0 B.
+100 forks: $100 \times 32768 = 3{,}276{,}800\ \text{B} \approx 3.2$ MB. 100 threads: 0 B.
 :::
 
 :::answer
@@ -165,7 +165,7 @@ $16\\,\\text{MB} / 4\\,\\text{KB} = 4096$ entries; $4096 \\times 8\\ \\text{B} =
 A server performs 2000 context switches per second. Using process switch = 10 µs and same-process thread switch = 2 µs, what is the total switching time per second with each kind of worker?
 
 :::step{why="Total = count × per-switch cost."}
-Processes: $2000 \\times 10\\ \\mu s = 20000\\ \\mu s = 20$ ms per second. Threads: $2000 \\times 2\\ \\mu s = 4000\\ \\mu s = 4$ ms.
+Processes: $2000 \times 10\ \mu s = 20000\ \mu s = 20$ ms per second. Threads: $2000 \times 2\ \mu s = 4000\ \mu s = 4$ ms.
 :::
 
 :::step{why="The difference is pure address-space work: a thread switch keeps the same page table and TLB."}
@@ -299,11 +299,11 @@ For threads of one process, say shared or private: (a) a buffer returned by `mal
 Each thread is created with a 1 MB stack. A process runs 50 threads. How much stack memory do they use in total, and how large is the page table they all share (4 MB address space, 4 KB pages, 8-byte entries)?
 
 :::step{why="Stacks are per thread: total stack memory = count × per-thread stack."}
-$50 \\times 1\\ \\text{MB} = 50$ MB of stacks.
+$50 \times 1\ \text{MB} = 50$ MB of stacks.
 :::
 
 :::step{why="The page table is per process: one table, shared by all 50 threads."}
-$4\\ \\text{MB} / 4\\ \\text{KB} = 1024$ entries; $1024 \\times 8\\ \\text{B} = 8192$ B — a single 8 KB page table for all 50 threads.
+$4\ \text{MB} / 4\ \text{KB} = 1024$ entries; $1024 \times 8\ \text{B} = 8192$ B — a single 8 KB page table for all 50 threads.
 :::
 
 :::answer
@@ -344,11 +344,11 @@ When a GATE-style question gives costs (or you use typical ones), never compute 
 A server handles requests by creating one worker per request and later switching between 5000 pairs of workers. Using fork = 1000 µs, pthread_create = 50 µs, process switch = 10 µs, thread switch = 2 µs: compare the total setup cost and the total switch cost.
 
 :::step{why="Setup: 1000 creates at each cost."}
-Processes: $1000 \\times 1000\\ \\mu s = 1.0$ s. Threads: $1000 \\times 50\\ \\mu s = 0.05$ s.
+Processes: $1000 \times 1000\ \mu s = 1.0$ s. Threads: $1000 \times 50\ \mu s = 0.05$ s.
 :::
 
 :::step{why="Switching: 5000 switches at each cost."}
-Processes: $5000 \\times 10\\ \\mu s = 50{,}000\\ \\mu s = 0.05$ s. Threads: $5000 \\times 2\\ \\mu s = 10{,}000\\ \\mu s = 0.01$ s.
+Processes: $5000 \times 10\ \mu s = 50{,}000\ \mu s = 0.05$ s. Threads: $5000 \times 2\ \mu s = 10{,}000\ \mu s = 0.01$ s.
 :::
 
 :::answer
@@ -378,7 +378,7 @@ Single-threaded: 40 s — the other 3 CPUs are useless to it.
 A web server handles 10000 requests a day, creating one worker per request. With `fork()` at 1000 µs per worker the creation cost alone is one value; with `pthread_create` at 50 µs it is another. What are the two totals, and what is saved?
 
 :::step{why="Total = requests × per-create cost."}
-Processes: $10000 \\times 1000\\ \\mu s = 10^{7}\\ \\mu s = 10$ s. Threads: $10000 \\times 50\\ \\mu s = 5 \\times 10^{5}\\ \\mu s = 0.5$ s.
+Processes: $10000 \times 1000\ \mu s = 10^{7}\ \mu s = 10$ s. Threads: $10000 \times 50\ \mu s = 5 \times 10^{5}\ \mu s = 0.5$ s.
 :::
 
 :::step{why="The saving is the difference of the two totals — the 20× create ratio applied to the whole day."}
@@ -641,7 +641,7 @@ One KLT switch = 4 ULT switches.
 A program creates 200 threads. In one-to-one each creation is a kernel operation at 50 µs; in many-to-one each is a library operation at 1 µs. Compare the creation totals — then name the price many-to-one pays.
 
 :::step{why="Total = count × per-create cost."}
-One-to-one: $200 \\times 50\\ \\mu s = 10000\\ \\mu s = 10$ ms. Many-to-one: $200 \\times 1\\ \\mu s = 200\\ \\mu s = 0.2$ ms.
+One-to-one: $200 \times 50\ \mu s = 10000\ \mu s = 10$ ms. Many-to-one: $200 \times 1\ \mu s = 200\ \mu s = 0.2$ ms.
 :::
 
 :::step{why="Many-to-one is 50× cheaper to create here, but its single kernel thread means any blocking system call stops all 200 threads."}
@@ -741,7 +741,7 @@ Whatever the model, the number of CPUs a process can use at once equals the numb
 A process has 10 user threads multiplexed onto 3 LWPs, on an 8-CPU machine. At most how many CPUs can it use at the same instant?
 
 :::step{why="Parallelism is bounded by the kernel-level entities: min(#LWPs, #CPUs)."}
-$\\min(3, 8) = 3$ CPUs.
+$\min(3, 8) = 3$ CPUs.
 :::
 
 :::step{why="The 10 user threads are library-scheduled onto the 3 LWPs; the kernel places only those 3."}
@@ -1055,7 +1055,7 @@ Per switch: 8 µs saved.
 :::
 
 :::step{why="Total = 5000 × 8 µs = 40000 µs = 40 ms."}
-5000 switches: $5000 \\times 8\\ \\mu s = 40000\\ \\mu s = 40$ ms.
+5000 switches: $5000 \times 8\ \mu s = 40000\ \mu s = 40$ ms.
 :::
 
 :::answer
