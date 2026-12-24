@@ -1545,6 +1545,7 @@
       "verification": "Checked against RFC 1393 / standard traceroute description (TTL expiry → ICMP Time Exceeded from each hop)."
     },
     "it-2005-cs-27": {
+      "shortcut": "The frame must last a round trip. To a satellite and back that is a very long time, so frames would have to be huge.\n\n- **Works when:** the propagation delay is far above the frame time.\n- **Fails when:** the cable is short. Then CSMA/CD fits well.",
       "approach": "Test each statement against facts about CSMA/CD: it relies on detecting a collision while still transmitting, which needs propagation delay small relative to frame time.",
       "concepts": [
         "CSMA/CD",
@@ -4838,6 +4839,7 @@
       "verification": "Recomputed all four closures; only {B,D}⁺ misses an attribute on the right side."
     },
     "it-2005-cs-71": {
+      "shortcut": "Mbps · metres / 100: $\\frac{1000 \\cdot 1000}{100} = 10000$ bits. Read the unit: option B has the same number in bytes.\n\n- **Works when:** the signal speed is $2 \\times 10^8$ m/s and there are no repeaters.\n- **Fails when:** repeaters are on the way. Then add their delay to $T_p$ first.",
       "approach": "For CSMA/CD a sender must still be transmitting when a collision from the far end returns, so frame transmission time ≥ round-trip propagation time.",
       "concepts": [
         "CSMA/CD",

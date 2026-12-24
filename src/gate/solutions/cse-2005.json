@@ -5029,6 +5029,7 @@
       "shortcut": "Best data size $= \\sqrt{\\dfrac{MH}{h - 1}} = \\sqrt{\\dfrac{24 \\times 3}{2}} = 6$ bytes. Add the header: $9$, (D).\n\n- **Works when:** the root divides the message, and $h$ counts links: two nodes between make $3$.\n- **Fails when:** the root does not divide the message. Then try the divisors on both sides of it. Option (B) is the trap: $6$ is the data, not the packet."
     },
     "cse-2005-cs-74": {
+      "shortcut": "The round trip is given, so do not double it: $46.4 \\cdot 10 = 464$ bits. The question also states the jam: $464 + 48 = 512$ bits.\n\n- **Works when:** the question gives the length of the jam.\n- **Fails when:** no jam length is given. Then the answer is $2 T_p R$ alone, here 464.",
       "approach": "For CSMA/CD the sender must still be transmitting when a collision indication returns: frame time ≥ RTT, plus the jamming signal that is sent on collision.",
       "concepts": [
         "CSMA/CD",

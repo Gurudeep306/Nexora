@@ -5852,6 +5852,7 @@
       "verification": "Recomputed 129 & 31 = 129 − 128 = 1 and 161 & 31 = 161 − 160 = 1."
     },
     "cse-2003-cs-83": {
+      "shortcut": "Mbps · metres / 100: $\\frac{10 \\cdot 2000}{100} = 200$ bits, which are 25 bytes. No option says 25, so the answer is “none”. 200 bytes is the trap: right number, wrong unit.\n\n- **Works when:** the signal speed is $2 \\times 10^8$ m/s and there are no repeaters.\n- **Fails when:** the question asks for real Ethernet, where no frame is below 64 bytes.",
       "approach": "In CSMA/CD the frame must still be transmitting when a collision from the far end returns: transmission time ≥ round-trip propagation time.",
       "concepts": [
         "CSMA/CD",

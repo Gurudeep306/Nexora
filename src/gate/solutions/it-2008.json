@@ -4277,6 +4277,7 @@
       "verification": "Check: $T_t + 2T_p = 0.00096 + 0.48672 = 0.48768$ s; $127\\times0.00096 = 0.12192$; ratio $= 0.25$. ✓"
     },
     "it-2008-it-65": {
+      "shortcut": "Mbps · metres / 100: $\\frac{1000 \\cdot 200}{100} = 2000$ bits. The options are in bytes: 250.\n\n- **Works when:** the signal speed is $2 \\times 10^8$ m/s and there are no repeaters.\n- **Fails when:** another speed is given, or repeaters add their delay.",
       "approach": "CSMA/CD needs the frame transmission time to be at least the round-trip propagation time so a collision is detected while still sending: $L \\ge 2\\,T_p\\,B$.",
       "concepts": [
         "CSMA/CD",

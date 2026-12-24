@@ -6335,6 +6335,7 @@
       }
     },
     "cse-2024-2-cs-45": {
+      "shortcut": "With $v = 2 \\times 10^8$ m/s the smallest frame in bits is Mbps · metres / 100. Here $\\frac{100 \\cdot 500}{100} = 500$ bits.\n\n- **Works when:** the signal speed is $2 \\times 10^8$ m/s and there are no repeaters.\n- **Fails when:** another speed is given. Then use $\\frac{2 d R}{v}$.",
       "approach": "For CSMA/CD the sender must still be transmitting when news of a collision at the far end returns, so $T_{\\text{frame}}\\ge 2\\,T_{\\text{prop}}$; multiply that time by the bit rate.",
       "concepts": [
         "CSMA/CD",
@@ -6373,7 +6374,6 @@
         "number": 500,
         "matchesKey": true
       },
-      "shortcut": "$L_{\\min}=\\frac{2dB}{v}=\\frac{2\\times500\\times10^8}{2\\times10^8}=500$ bits.",
       "pitfalls": [
         "Using one-way delay only ($T_p$) gives 250 bits — the collision signal must also travel back.",
         "Misreading the flattened exponents (e.g. $10^8$ as 108) gives nonsense values."

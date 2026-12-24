@@ -2750,6 +2750,7 @@
       "verification": "Each query has the same join condition, the same two filters and projects only sname."
     },
     "cse-2013-cs-36": {
+      "shortcut": "The frame lasts $\\frac{10000}{500} = 20$ µs, so one way may take 10 µs. At 200 m in each µs that is 2000 m = 2 km.\n\n- **Works when:** collisions must be noticed, as on an Ethernet LAN with a shared cable.\n- **Fails when:** the links are full duplex. Then there are no collisions, and no such limit.",
       "approach": "For CSMA/CD the frame transmission time must be at least twice the propagation delay; solve for the cable length.",
       "concepts": [
         "CSMA/CD",

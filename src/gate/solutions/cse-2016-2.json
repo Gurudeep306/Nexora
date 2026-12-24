@@ -1622,6 +1622,7 @@
       "verification": "Signature verification must be possible for anyone, so it can only need a public key — the sender’s."
     },
     "cse-2016-2-cs-24": {
+      "shortcut": "Three options turn one step of CSMA/CD round. A station **does** listen while it sends, **does** stop at a collision, and the jam only spreads the news. Backoff is left: more choices after each collision, so fewer equal picks.\n\n- **Works when:** you know the four steps of a station.\n- **Fails when:** the question is about Wi-Fi, which does not listen while it sends.",
       "approach": "Check each statement against CSMA/CD as used in classic Ethernet.",
       "concepts": [
         "CSMA/CD",
@@ -3484,6 +3485,7 @@
       "verification": "The cross join with the one-row total_avg keeps the row count equal to the number of qualifying districts."
     },
     "cse-2016-2-cs-53": {
+      "shortcut": "“From one node to another” is one way, so the round trip is 80 µs. $80 \\cdot 20 = 1600$ bits, which are 200 bytes.\n\n- **Works when:** the delay given is one way.\n- **Fails when:** the text says round trip. Then 40 µs would not be doubled.",
       "approach": "For CSMA/CD the transmission time of the smallest frame must be at least the round-trip propagation time: L_min = 2 · T_p · B.",
       "concepts": [
         "CSMA/CD",
