@@ -1,4 +1,5 @@
 {
+  "flow": true,
   "title": "Memory management",
   "summary": "Contiguous allocation and fragmentation, segmentation, linking and loading, paging, the TLB and effective access time, and multilevel and inverted page tables."
 }

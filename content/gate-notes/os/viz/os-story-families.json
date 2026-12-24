@@ -1,0 +1,799 @@
+{
+ "version": 1,
+ "title": "One group, three families",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "12 seats, some of them taken. A group of seven gets on. There is no gap of seven.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 40,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 35
+   }
+  },
+  {
+   "type": "box",
+   "id": "s0",
+   "label": "",
+   "size": 14,
+   "x": 32,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "text": "0",
+   "size": 12,
+   "tone": "muted",
+   "x": 55,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 26,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s1",
+   "label": "",
+   "size": 14,
+   "x": 80,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 40,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "text": "1",
+   "size": 12,
+   "tone": "muted",
+   "x": 103,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 52,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s2",
+   "label": "",
+   "size": 14,
+   "x": 128,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 66,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "text": "2",
+   "size": 12,
+   "tone": "muted",
+   "x": 151,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 78,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s3",
+   "label": "",
+   "size": 14,
+   "x": 176,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 92,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "text": "3",
+   "size": 12,
+   "tone": "muted",
+   "x": 199,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 104,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s4",
+   "label": "",
+   "size": 14,
+   "x": 224,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 118,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n4",
+   "text": "4",
+   "size": 12,
+   "tone": "muted",
+   "x": 247,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 130,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s5",
+   "label": "",
+   "size": 14,
+   "x": 272,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 144,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n5",
+   "text": "5",
+   "size": 12,
+   "tone": "muted",
+   "x": 295,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 156,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s6",
+   "label": "",
+   "size": 14,
+   "x": 320,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 170,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n6",
+   "text": "6",
+   "size": 12,
+   "tone": "muted",
+   "x": 343,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 182,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s7",
+   "label": "",
+   "size": 14,
+   "x": 368,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 196,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n7",
+   "text": "7",
+   "size": 12,
+   "tone": "muted",
+   "x": 391,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 208,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s8",
+   "label": "",
+   "size": 14,
+   "x": 416,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 222,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n8",
+   "text": "8",
+   "size": 12,
+   "tone": "muted",
+   "x": 439,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 234,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s9",
+   "label": "",
+   "size": 14,
+   "x": 464,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 248,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n9",
+   "text": "9",
+   "size": 12,
+   "tone": "muted",
+   "x": 487,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 260,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s10",
+   "label": "",
+   "size": 14,
+   "x": 512,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 274,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n10",
+   "text": "10",
+   "size": 12,
+   "tone": "muted",
+   "x": 535,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 286,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s11",
+   "label": "",
+   "size": 14,
+   "x": 560,
+   "y": 65,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 300,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n11",
+   "text": "11",
+   "size": 12,
+   "tone": "muted",
+   "x": 583,
+   "y": 129,
+   "anchor": "middle",
+   "narrow": {
+    "x": 312,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "p",
+   "label": "",
+   "size": 13,
+   "hidden": true,
+   "x": 52,
+   "y": 170,
+   "w": 168,
+   "h": 62,
+   "narrow": {
+    "x": 45,
+    "y": 150,
+    "w": 250,
+    "h": 54
+   }
+  },
+  {
+   "type": "box",
+   "id": "g",
+   "label": "",
+   "size": 13,
+   "hidden": true,
+   "x": 236,
+   "y": 170,
+   "w": 168,
+   "h": 62,
+   "narrow": {
+    "x": 45,
+    "y": 212,
+    "w": 250,
+    "h": 54
+   }
+  },
+  {
+   "type": "box",
+   "id": "c",
+   "label": "",
+   "size": 13,
+   "hidden": true,
+   "x": 420,
+   "y": 170,
+   "w": 168,
+   "h": 62,
+   "narrow": {
+    "x": 45,
+    "y": 274,
+    "w": 250,
+    "h": 54
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The free gaps have three, two and two seats. Together that is seven. But the group cannot sit in one piece.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Gaps: 3 + 2 + 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No room in one piece"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Look at the group more closely. It is made of three families. Only each family wants to stay together.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Parents: 3",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Grandparents: 2",
+      "hidden": false
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Children: 2",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The group has parts"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So each family gets its own gap. Suddenly there is room for all.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "P"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "P"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "P"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "G"
+     }
+    },
+    {
+     "id": "s8",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "G"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "C"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Each part gets its own place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "We need to remember two things for each family: where it begins, and how many there are. That is a small table with three lines.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "P: from 2, length 3",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "G: from 7, length 2",
+      "hidden": false
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "C: from 10, length 2",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Base and limit for each part"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Where is child number 1? We count from 0. The length is 2, so 1 is allowed. Begin at 10 and go 1 further: seat 11.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "P"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "P"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "P"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "G"
+     }
+    },
+    {
+     "id": "s8",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "G"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Child 1: 10 + 1 = 11"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Check, then add"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And child number 2? The length is 2, so there are only 0 and 1. The answer is not \"seat 12\". The answer is: stop.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Child 2: not below 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A segmentation fault"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One problem is left. If the free seats were all single ones, not even a small family could sit. That is what the next lesson solves.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Smaller gaps, but still gaps"
+     }
+    }
+   ]
+  }
+ ]
+}

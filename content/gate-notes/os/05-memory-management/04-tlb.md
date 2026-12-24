@@ -20,48 +20,52 @@ sources:
 updated: "2026-12-03"
 ---
 
-Every program you run speaks in **virtual addresses**. Before the CPU can touch memory, each one of
-them must be translated into a **physical address** — and with paging, that translation means reading a
-page-table entry out of main memory, which costs a full memory access before the real access can even
-start. Do that naively and every single load and store becomes two memory accesses. The **translation
-look-aside buffer (TLB)** is the small, fast, special-purpose cache the hardware keeps to skip that
-extra access most of the time, and the **effective memory access time (EMAT)** is the single number
-GATE uses to ask whether it worked. This lesson builds both from the ground up: what the TLB is, how
-it is searched, what happens on a hit and on a miss, what a context switch does to it, and every EMAT
-formula the exam uses — with and without page faults, with multilevel page tables, and with caches in
-the picture.
+The guide of our bus group has a good list of who sits where. There is only one drawback: the list hangs in the office at the station. Whenever the guide wants to speak to somebody, there are two walks: one to the list, one to the seat. Every time.
+
+After a day of this, the guide has a simple idea: write the last few names on a **note** and keep it in a pocket. That note is the **TLB**, and without it paging would be too slow to use.
+
+:::why{#why-tlb}
+- **The problem:** the page table is in memory. So each access needs *two* memory accesses: one for the list, one for the data.
+- **The obvious way:** keep the whole page table inside the CPU. It is far too large for that.
+- **What helps us:** programs do not jump around wildly. They use the same few pages again and again.
+- **The idea:** keep only the last few translations in a tiny, very fast memory. Almost always the one you need is there.
+:::
+
+:::viz{#story-note-viz spec="os-story-note" mode="animate"}
+:::
+
+:::terms{#terms-tlb}
+- **TLB** (translation look-aside buffer): the small, fast memory for recent translations.
+- **VPN:** virtual page number, the front part of the address.
+- **Hit / miss:** the translation is in the TLB / it is not.
+- **Hit ratio:** the share of accesses that are hits.
+- **Page-table walk:** reading the page table in memory after a miss.
+- **EMAT:** effective memory access time, the average time per access.
+- **ASID:** a small number that says which process an entry belongs to.
+:::
+
+:::world{#world-tlb}
+- **Every modern CPU** has TLBs, usually with some dozens of entries at the first level and one or two thousand at the second.
+- **Huge pages:** large databases use pages of 2 MB, so that the few TLB entries cover much more memory.
+- **Fast and slow loops:** walking through a big table row by row can be many times faster than column by column. The TLB is one of the reasons.
+- **Your contacts:** the numbers you call often are under "favourites". The others are in the long list.
+:::
+
+**The path.** What the TLB is and how it is searched. What one entry contains. What happens when another process takes over. Then the average time (**EMAT**), which GATE asks for again and again: with misses, with page faults, with several levels, and with a cache.
 
 ## Where this fits
 
-This lesson assumes you know that a virtual address splits into a **page number** and an **offset**
-(the paging lesson of this chapter) and that the page table lives in memory. It feeds directly into
-the multilevel and inverted page-table lesson, where TLB misses get even more expensive, and into the
-virtual-memory chapter, where **page faults** add a third, much bigger term to the access time. The
-same weighted-average pattern you will learn here (hit ratio times the fast path plus miss ratio times
-the slow path) appears again and again: caches, page replacement, disk scheduling.
-
-:::table{#radar title="GATE radar: the TLB and effective access time" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 16 (1999, 2000, 2003, 2004, 2006, 2011, 2014, 2015, 2018, 2019, 2020, 2022, IT-2007, IT-2008, 2026 ×2) |
-| Marks | 5 one-mark (1999, 2011, 2015-2, 2018, IT-2008) and 11 two-mark |
-| Pattern 1 | EMAT from a TLB hit ratio: TLB time + memory time, hit vs miss paths: 2014, IT-2008 |
-| Pattern 2 | EMAT with page faults (hit ratio or fault rate near 1): 2000, 2011, 2018, IT-2007 |
-| Pattern 3 | Dirty pages on the fault path: 2020, IT-2007 |
-| Pattern 4 | TLB tag bits from page size, entries and associativity: 1999, 2006, 2015-2 |
-| Pattern 5 | TLB reach and TLB storage size (with ASIDs): 2019, 2026-2 |
-| Pattern 6 | TLB + cache + multilevel tables combined; what can never happen: 2003, 2004, 2022, 2026-1 |
-| What examiners test | The two EMAT branch costs; that a page fault replaces (or adds to) the access; unit discipline (ns vs ms); tag = VPN bits − index bits; reach = entries × page size; physically addressed caches need the TLB first |
-:::
+- **You can already:** split a virtual address into page number and offset, and look up a page table ([paging](lesson:paging)).
+- **What is still missing:** speed. The lookup itself costs a memory access.
+- **What you will need again:** the weighted average "often fast, seldom slow". It comes back with caches, page faults and disks.
+- **What comes next:** page tables with several levels, where a miss costs even more.
 
 ## Why translation is slow: the page table lives in memory
 
 :::intuition{#why-translation-slow title="One lookup per access, paid in full" depth="standard"}
-Imagine a library where every book is shelved by a catalogue number, but the catalogue itself is kept in
-the basement. To fetch one book you must first walk to the basement, read the shelf number, walk to the
-shelf and pick the book. Paging works exactly like that: the "catalogue" is the page table, it lives in
-main memory, and every virtual address forces a trip to it. The TLB is a small desk drawer next to you
-holding the few catalogue cards you use constantly.
+Count the walks of the guide. To speak to friend 2: go to the office, read "seat 9", walk to seat 9. **Two** walks to do *one* thing.
+
+For the computer it is the same. The program wants one number from memory. First the MMU must read the page table, which is also in memory. So a memory that needs 100 ns for each access feels like one that needs 200 ns. The whole machine becomes half as fast.
 :::
 
 With paging, the MMU splits every virtual address into a **virtual page number (VPN)** and an
@@ -72,10 +76,12 @@ offset to form the physical address. Watch the split happen on real addresses:
 :::
 
 :::definition{#page-table-in-memory term="Page-table walk" depth="standard"}
-A **page-table walk** is the sequence of memory accesses the MMU performs to translate one virtual
-address when no cached translation is available: with a single-level table, one access reads the
-page-table entry (PTE); with a $k$-level table, $k$ accesses read one entry per level. The walk is
-followed by one more access to fetch (or store) the actual word.
+A **page-table walk** is the reading of the page table that the MMU does when no cached translation is at hand.
+
+- With one level: one memory access, for the page-table entry (PTE).
+- With $k$ levels: $k$ accesses, one per level.
+
+After the walk comes one more access, for the word itself.
 :::
 
 So without any caching, **one logical memory access costs `levels + 1` physical memory accesses**:
@@ -132,11 +138,13 @@ Level-1 index 0x001, level-2 index 0x003, offset 0xABC. Check: $1 \cdot 2^{22} +
 ::::
 
 :::trick{#trick-split title="Shortcut: split the address from the page size up" depth="standard"}
-Never memorise bit positions — derive them in three moves: (1) offset bits = $\log_2(\text{page
-size})$; (2) VPN bits = address bits − offset bits; (3) for a $k$-level table, split the VPN bits into
-$k$ equal fields, most significant first. *Worked use:* GATE 2003's address is 32 bits with 4 KB pages:
-$\log_2 4096 = 12$ offset bits, $32-12 = 20$ VPN bits, split $10|10|12$ — exactly the split the
-question gives, now derived, not remembered.
+Do not learn bit positions by heart. Work them out:
+
+1. offset bits = $\log_2(\text{page size})$;
+2. VPN bits = address bits − offset bits;
+3. with $k$ levels, split the VPN bits into the given parts, the most significant first.
+
+*Worked use:* GATE 2003 has 32-bit addresses and 4 KB pages. $\log_2 4096 = 12$ offset bits, $32-12 = 20$ VPN bits, split $10|10|12$.
 :::
 
 :::note{#recap-slow title="Recap" depth="quick"}
@@ -148,20 +156,18 @@ biggest speedup available in paging.
 ## The TLB: a cache of translations
 
 :::intuition{#tlb-analogy title="The shopkeeper's counter tray" depth="standard"}
-A busy shopkeeper does not walk to the back ledger for every price. She keeps the twenty most-asked
-prices on a tray by the counter and reads them at a glance; only the rare item sends her to the ledger.
-The TLB is that counter tray: a few hundred recent VPN→frame translations the MMU can read in one
-parallel glance, instead of walking to the page table in memory every time.
+What is on the note in the pocket? Not the whole list. Only a few lines, such as "friend 2: seat 9". Notice one difference from the big list: here the name **must** be written down, because the lines are in no special order.
+
+And it takes just one look. The hardware does it even better: it compares *all* lines at the same moment.
 :::
 
 :::definition{#tlb term="Translation look-aside buffer (TLB)" depth="standard"}
-The **TLB** is a small hardware cache, part of the MMU, that stores recently used
-**(VPN → frame number)** translations. On every memory reference the MMU first searches the TLB:
-on a **hit** the frame number is available immediately and only the data access happens; on a **miss**
-the page table is walked in memory and the new translation is inserted into the TLB for next time.
-Because the TLB is implemented as **associative memory** (content-addressable), the search compares the
-incoming VPN against all valid entries **in parallel, in one cycle** — the lookup time does not grow
-with the number of entries.
+The **TLB** is a small hardware cache in the MMU. It holds recently used translations **(VPN → frame number)**. Each access looks here first.
+
+- **Hit:** the frame number is there at once. Only the data access is left.
+- **Miss:** the page table in memory is read, and the new translation is put into the TLB for next time.
+
+The TLB is **associative memory**: it is searched by content. The VPN is compared with many entries **in parallel**, so more entries do not mean a longer search.
 :::
 
 :::definition{#associative-search term="Associative (content-addressable) search" depth="standard"}
@@ -172,11 +178,9 @@ lookup, by contrast, reads one location addressed by an index.
 :::
 
 :::definition{#tlb-hit-miss term="TLB hit and TLB miss" depth="standard"}
-A **TLB hit** is a reference whose VPN is found among the valid TLB entries; the translation costs one
-TLB cycle and no page-table access. A **TLB miss** is a reference whose VPN is absent; the MMU walks the
-page table in memory (one access per level) to get the frame, then performs the data access, and
-normally loads the translation into the TLB. The **hit ratio** $h$ is the fraction of references that
-hit.
+- **TLB hit:** the VPN is found among the valid entries. The translation costs only the TLB time, and the page table is not needed.
+- **TLB miss:** the VPN is not there. The MMU reads the page table, one access per level, then the data, and normally puts the translation into the TLB.
+- **Hit ratio** $h$: the fraction of references that hit.
 :::
 
 Watch a run of references that all hit — one memory access each, page table untouched:
@@ -267,13 +271,12 @@ TLB is filled. EMAT is the hit-ratio-weighted average of the two paths.
 
 ### Who handles a miss: hardware or software
 
-A TLB miss can be handled two ways. In a **hardware-managed TLB** (the common design on modern x86 and
-ARM), the MMU itself walks the page table in memory, fills the TLB entry and retries the instruction —
-all invisible to the OS, costing exactly the walk time. In a **software-managed TLB** (used on some
-RISC designs, e.g. older MIPS), a miss raises a TLB-miss exception and the OS's handler walks the table
-in software; this is more flexible (the OS can use any page-table structure, even inverted ones) but
-slower per miss because of the exception overhead. GATE questions only ever cost you the walk itself,
-not the exception mechanism, unless they say so explicitly.
+Who reads the page table after a miss? There are two designs:
+
+- **Hardware-managed** (x86, ARM): the MMU does the walk by itself, fills the entry and repeats the access. The OS notices nothing.
+- **Software-managed** (for example MIPS): the miss raises an exception, and a routine of the OS does it. This is more flexible, since the OS can organise its tables as it likes, but each miss is slower.
+
+GATE counts only the walk, unless the question says something else.
 
 :::theorem{#tlb-miss-cost name="A TLB miss costs one memory access per page-table level plus the data access" depth="standard"}
 In a system with a $k$-level page table stored in memory, a TLB miss on a single reference costs
@@ -320,26 +323,33 @@ flushed.
 ## Inside a TLB entry: valid, dirty, tag, ASID
 
 :::intuition{#entry-analogy title="The cloakroom stub" depth="standard"}
-At a cloakroom you get a stub with a number. The stub is only useful if it is punched (valid), and the
-number on it must match the tag the attendant compares — the rest of the coat's description just tells
-you which rail it hangs on. A TLB entry is the same: a valid bit, a tag to compare, and the frame the
-page hangs on.
+What must be written in one line of the note, so that it can be trusted?
+
+- **Whom** is it about? The page number, to compare with.
+- **Where** is it? The frame number, the answer.
+- **Is it still true?** A bit that says valid or not.
+
+Everything else in a TLB entry is extra.
 :::
 
 :::definition{#tlb-entry term="TLB entry fields" depth="standard"}
-Each TLB entry stores at least: the **VPN** (or its **tag** part), the **frame number**, a **valid
-bit** (is this entry usable?), and usually a **dirty bit** (has the page been modified through this
-translation — matters for write-back). Many processors also store an **ASID** (see below). The tag is
-the part of the VPN that must be compared; the rest of the VPN bits select the set in a set-associative
-TLB.
+Each TLB entry holds
+
+- the **VPN**, or the part of it that must be compared, the **tag**;
+- the **frame number**;
+- a **valid bit**: may this entry be used?
+- usually a **dirty bit**: has the page been written to?
+- on many processors an **ASID** (see below).
 :::
 
 :::definition{#tlb-organization term="TLB organisation and tag bits" depth="standard"}
-A TLB with $E$ entries and associativity $w$ (ways) has $E/w$ **sets**; the low
-$\log_2(E/w)$ bits of the VPN choose the set (the **index**), the remaining VPN bits are the **tag**
-stored in each entry. Minimum tag bits $= (\text{VA bits} - \text{offset bits}) - \log_2(E/w)$. A
-fully associative TLB is the special case $w = E$: no index bits, the whole VPN is the tag, and any
-entry can hold any page.
+A TLB with $E$ entries and $w$ ways has $E/w$ **sets**.
+
+- The low $\log_2(E/w)$ bits of the VPN choose the set. This is the **index**.
+- The other VPN bits are the **tag**, which is stored in the entry.
+- So tag bits $= (\text{VA bits} - \text{offset bits}) - \log_2(E/w)$.
+
+**Fully associative** means $w = E$: one set, no index bits, and the whole VPN is the tag.
 :::
 
 See one lookup happen — the incoming VPN splits into set index and tag, and all ways of the set are
@@ -349,11 +359,13 @@ compared in parallel:
 :::
 
 :::derivation{#tlb-tag-bits of="tlb-organization" depth="standard"}
-Page size $2^p$ bytes → offset is $p$ bits → VPN has $V - p$ bits in a $V$-bit virtual address. With
-$E$ entries in $w$ ways there are $E/w$ sets, needing $\log_2(E/w)$ index bits. The tag must
-distinguish between all VPNs that share a set, so it needs the remaining $\text{tag} = V - p -
-\log_2(E/w)$ bits. Sanity check: a fully associative TLB ($w = E$) has $\log_2 1 = 0$ index bits, so
-tag = the whole VPN — as it must be, since every VPN can land in every entry.
+Count the bits of a $V$-bit virtual address from the right:
+
+- pages of $2^p$ bytes: $p$ bits for the offset, so the VPN has $V - p$ bits;
+- $E$ entries in $w$ ways: $E/w$ sets, so $\log_2(E/w)$ bits for the index;
+- all the rest must be stored to tell the pages of one set apart: $\text{tag} = V - p - \log_2(E/w)$.
+
+Check: with $w = E$ there are $\log_2 1 = 0$ index bits, and the tag is the whole VPN. It must be, since every page can be in every entry.
 :::
 
 **Why it matters in GATE:** tag-bit questions (1999, 2006, 2015) are pure arithmetic once you know the
@@ -434,9 +446,9 @@ has index $\log_2 E$.
 ## ASIDs and the context switch
 
 :::intuition{#asid-analogy title="Two shops with the same shelf number" depth="standard"}
-Two shops on the same street both have a "shelf 5". If you only shout "shelf 5" at the counter, you
-might get the other shop's goods. Writing the shop name on your order slip fixes it: now "shelf 5,
-shop B" is unambiguous. The ASID is the shop name stamped on each TLB entry.
+Now the guide of *another* group takes over and finds the note in the pocket: "friend 2: seat 9". But that is friend 2 of the first group! Using it would lead to the wrong person.
+
+Two cures: throw the note away at each change, or write on every line which group it belongs to. In a TLB this group number is the **ASID**.
 :::
 
 Two processes can use the **same VPN for different frames** — process 1's page 5 might be frame 105
@@ -444,11 +456,10 @@ while process 2's page 5 is frame 205. If the TLB held only VPN→frame pairs, a
 hand process 2 process 1's translations — wrong data, or worse, a protection hole. Two solutions exist.
 
 :::definition{#asid term="ASID (address-space identifier)" depth="standard"}
-An **ASID** is a small process identifier stored in each TLB entry. A lookup matches only when the
-entry's ASID equals the currently running process's ASID, so translations of different processes can
-coexist in the TLB and **no flush is needed on a context switch**. Without ASIDs, the OS must
-**flush** the TLB (set all valid bits to 0) on every context switch, and the new process starts with a
-0 % hit ratio until its working set is re-cached.
+An **ASID** is a small process number stored in each TLB entry. A lookup matches only if the ASID is that of the running process.
+
+- **With ASIDs:** translations of several processes can be in the TLB together. **No flush** is needed at a context switch.
+- **Without them:** the OS must **flush** the TLB, that is, set all valid bits to 0. The next process starts with an empty TLB, and with many misses.
 :::
 
 Watch both designs side by side — ASID-tagged entries coexisting, versus the flush:
@@ -457,17 +468,14 @@ Watch both designs side by side — ASID-tagged entries coexisting, versus the f
 :::
 
 :::definition{#tlb-context-switch term="TLB on a context switch" depth="standard"}
-The TLB is a **cache**: its contents need not be saved on a context switch — the OS may simply flush
-it. With ASIDs it need not even be flushed. What a context switch must save is the CPU state
-(registers, program counter, stack pointer) in the PCB. So the statement "the TLB must be saved on a
-context switch" is **false**; "need not necessarily be saved" is the correct phrasing (GATE 2000 asked
-exactly this about the TLB among registers and PC).
+Must the TLB be **saved** at a context switch? No. It is only a copy of lines that are in the page table anyway. Throw it away, and it fills up again. With ASIDs you do not even have to do that.
+
+What must be saved are the registers, the program counter and the stack pointer. They exist only once. GATE 2000 asked exactly this: the TLB "need not necessarily be saved".
 :::
 
-**Why it matters in GATE:** "the TLB must be saved on a context switch" is a classic false statement in
-MSQs (2000, and our practice set); the correct claim is "need not necessarily be saved". *Common
-mistake:* thinking a flush is the same as a save — a flush throws the cache away; a save would copy it
-into the PCB, which nobody does.
+**Why it matters in GATE:** "the TLB must be saved on a context switch" is a false statement that comes back in many forms.
+
+*Common mistake:* mixing up *flush* and *save*. A flush throws the contents away. A save would copy them into the PCB, and nobody does that.
 
 ::::example{#ex-asid-flush level="easy" title="To flush or not to flush" depth="quick"}
 Process A's VPN 5 → frame 100 is in the TLB. A context switch to process B happens, where VPN 5 →
@@ -498,10 +506,9 @@ switch — at worst it is flushed.
 ## Effective memory access time: the formulas
 
 :::intuition{#emat-analogy title="Two lanes at the counter" depth="standard"}
-At a post office counter, 90 % of people only need a stamp (fast lane) and 10 % need a parcel form that
-takes ten times longer (slow lane). The average waiting time is not the fast time — it is 0.9 × fast +
-0.1 × slow. EMAT is exactly that average: every memory reference joins the TLB lane or the page-table
-lane, and the hit ratio decides how crowded each lane is.
+How long does the guide need *on average*? Say nine times out of ten the name is on the note: 100 seconds to walk to the seat. One time out of ten the office comes first: 200 seconds.
+
+Average: 0.9 × 100 + 0.1 × 200 = **110** seconds. Not 100, and also not 150, because the slow way is rare. That is the whole of EMAT. All formulas below are this sentence with more cases.
 :::
 
 :::definition{#emat term="Effective memory access time (EMAT)" depth="standard"}
@@ -531,21 +538,20 @@ See both branches and the weighted average built up step by step:
 :::
 
 :::trap{#trap-hit-ratio title="Hit ratio vs fault rate: do not confuse them" depth="standard"}
-The **TLB hit ratio** is about translations (is the VPN→frame pair cached?). The **page fault rate**
-is about whether the page is in memory at all. A TLB hit implies the page is in memory (the TLB only
-holds valid translations); a TLB miss may or may not fault. GATE 2000's "99.99 % hit ratio" is a page
-fault rate in disguise: EMAT $= 0.9999 \times 1\,\mu s + 0.0001 \times 10\,ms = 1.9999\,\mu s$, not
-$1\,\mu s$. The rare path's huge cost is multiplied by a tiny probability — but "tiny times huge" is
-frequently not tiny at all.
+Two different questions with similar numbers:
+
+- **TLB hit ratio:** is the *translation* at hand?
+- **Page-fault rate:** is the *page* in memory at all?
+
+A TLB hit means the page is in memory. After a TLB miss it may be or not.
+
+GATE 2000's "99.99 % hit ratio" is really about page faults: $0.9999 \times 1\,\mu s + 0.0001 \times 10\,ms = 1.9999\,\mu s$, not $1\,\mu s$. The chance is tiny, the cost is huge, and together they double the time.
 :::
 
 ### EMAT with page faults
 
 :::intuition{#fault-analogy title="The missing book" depth="standard"}
-Back at the library: most books are on the shelf, but one in a million is at another branch. Fetching it
-costs a courier run of days. Your average wait is still dominated by the shelf — unless the courier run
-is long enough that even one-in-a-million adds up. Always multiply before you decide a rare event is
-negligible.
+Now something rarer and worse: the person is not on the bus at all and must be fetched from home. That takes a whole day. Once in a million times, does it matter? You cannot say from the feeling. **Multiply first**: how seldom × how expensive. Then compare it with the normal time.
 :::
 
 :::derivation{#emat-page-fault of="emat" depth="standard"}
@@ -555,11 +561,9 @@ fault service time $t_f$ (which includes bringing the page in and re-doing the a
 
 $$\text{EMAT} = (1-p)\, t_m + p\, t_f.$$
 
-If the fault service time is given *in addition to* the access (some questions say "service takes
-$t_f$ and the access is then repeated"), the formula becomes $(1-p) t_m + p (t_f + t_m)$; read the
-question's wording. With a TLB in the picture, the fault can only be discovered on the path that
-consults the page table — the TLB-miss path — because a hit already proves the page is present:
-$\text{EMAT} = \text{EMAT}_{tlb} + (1-h)\, p\, t_f$.
+**Read the wording.** If the fault service time comes *on top of* the access ("after the service the access is repeated"), the formula is $(1-p) t_m + p (t_f + t_m)$.
+
+**With a TLB**, a fault can only show up after a TLB miss, because a hit already proves that the page is there. If $p$ is the fault rate among the misses: $\text{EMAT} = \text{EMAT}_{tlb} + (1-h)\, p\, t_f$.
 :::
 
 :::viz{#emat-fault-viz spec="os-mem-emat-fault" mode="animate" depth="standard"}
@@ -654,10 +658,9 @@ decimal misprint of 0.0194; the derived root is ≈ 0.019, and 0.194 is the clos
 ### Dirty pages on the fault path
 
 :::derivation{#emat-dirty of="emat-page-fault" depth="standard"}
-When a faulting page must be evicted and it is **dirty** (written to), the OS first writes it back to
-disk ($t_w$) and then reads the needed page ($t_r$): the fault costs $t_r + t_w$. If a fraction $q$ of
-faults involve a dirty victim, the average fault cost is $t_r + q\, t_w$. Combined with a TLB of hit
-ratio $h$ (faults are only discovered on the miss path):
+Sometimes the page that has to leave was changed. Such a **dirty** page must first be written to the disk ($t_w$), and only then can the new one be read ($t_r$). So this fault costs $t_r + t_w$.
+
+If a fraction $q$ of the faults has a dirty victim, the average fault costs $t_r + q\, t_w$. Together with a TLB of hit ratio $h$, where faults show up only after a miss:
 
 $$\text{EMAT} = \underbrace{h(t_{tlb}+t_m) + (1-h)(t_{tlb}+2t_m)}_{\text{no fault}} + (1-h)\, p\, (t_r + q\, t_w).$$
 :::
@@ -692,9 +695,7 @@ of all references (10 % of the 5 % misses) — again, rare × huge.
 ### Multilevel tables, caches and per-instruction time
 
 :::intuition{#multilevel-analogy title="The index at the front of a big book" depth="standard"}
-A big encyclopedia does not list every entry in one flat index. Chapter 4's index points to the section
-index, which points to the page — two lookups instead of one. Multilevel page tables do the same with
-memory: each level is one more memory read on a miss, which is exactly why the TLB exists.
+In the next lesson the list itself is split into levels: a list of lists. Then a miss needs more than one walk: first to the main list, then to the part list, and then to the seat. Each level adds one memory access. A hit costs the same as before, so the TLB becomes even more important.
 :::
 
 :::derivation{#emat-multilevel of="emat" depth="standard"}
@@ -767,17 +768,15 @@ per access. *Worked use (GATE 2004):* $100 + 2 \times 165 + 10^{-4} \times 8\,$m
 ### TLB reach and TLB size
 
 :::intuition{#reach-analogy title="How many trays fit on the counter" depth="standard"}
-The shopkeeper's counter tray holds 128 cards. Each card covers one whole shelf of books (one page).
-So the tray can vouch for 128 shelves at once — that total is the TLB reach. If a customer asks about
-a 129th shelf, someone has to walk to the ledger.
+The note has room for 128 lines, and each line stands for one page. So the note "knows" 128 pages. As long as the program stays within them, all is fast. If it uses 129 pages in turn, there are misses again and again. The amount of memory that the TLB can cover is its **reach**.
 :::
 
 :::definition{#tlb-reach term="TLB reach" depth="standard"}
-The **TLB reach** is the total amount of memory whose translations the TLB can hold at once:
-$\text{reach} = (\text{number of entries}) \times (\text{page size})$. If a process touches more distinct
-pages than the reach covers, every new page evicts a cached one and the hit ratio collapses. Entries may
-also be measured in **words** when the memory is word-addressable: divide the byte reach by the word
-size.
+The **TLB reach** is the amount of memory whose translations fit into the TLB at once:
+
+$\text{reach} = (\text{number of entries}) \times (\text{page size})$.
+
+If a process uses many more pages than that, new entries push out old ones that are still needed, and the hit ratio drops. If memory is counted in **words**, divide by the word size.
 :::
 
 **Why it matters in GATE:** reach questions (2019, 2026) are one multiplication — but check whether the
@@ -851,22 +850,19 @@ $256 \times 6 = 1536$ bytes.
 ## Caches vs the TLB: order matters
 
 :::intuition{#cache-analogy title="Translation before the till" depth="standard"}
-In a duty-free shop you first show your passport (translation to a physical identity), and only then
-can the till look up your purchase (the cache). The passport check must come first — and if the
-passport office says you are not allowed in at all (page-table miss), there is no way your purchase
-is already at the till.
+There are now two fast memories: the TLB remembers **where** a page is, the cache remembers the **data** itself. In which order are they asked? If the cache is sorted by *physical* addresses, you need the physical address first, and that comes from the translation. So: first the TLB, then the cache.
 :::
 
 :::definition{#cache-vs-tlb term="Physically vs virtually addressed caches" depth="standard"}
-The TLB sits in the MMU, before the cache. A **physically addressed cache** (the common design) can
-only be searched with a physical address, so the order is forced: **TLB first, then cache** — a TLB hit
-yields the frame, the physical address is formed, and the cache is searched. A **virtually addressed
-cache** can be searched with the virtual address in parallel with the TLB, but must still check the TLB
-result for protection/permissions. Consequences: (1) a TLB hit + cache miss is normal (the word is in
-memory, not in the cache); (2) a TLB miss + cache hit is impossible in a physically addressed cache
-with the usual "invalidate cache blocks on page eviction" rule, because a page-table miss means the
-page is not in memory, and its cache blocks were invalidated when it left; (3) the TLB performs its
-associative search on the VPN of every incoming virtual address, hit or not.
+- **Physically addressed cache:** it can only be searched with a physical address. So the order is **translation first, then cache**.
+- **Virtually addressed cache:** it can be searched with the virtual address at the same time as the TLB. The rights must still be checked.
+
+What can happen together, if the cache is physically addressed and a page's cache blocks are thrown out when the page leaves memory?
+
+- **TLB hit, cache miss:** normal. The word is in memory but not in the cache.
+- **TLB miss, page-table hit, cache hit:** also possible. Only the *translation* was missing.
+- **Page-table miss, cache hit:** impossible. The page is not in memory, and its cache blocks left with it.
+- **TLB hit, page-table miss:** impossible. The TLB holds only translations of pages that are in memory.
 :::
 
 Walk the paths and see which combinations are impossible:
@@ -880,9 +876,12 @@ data.
 
 ::::example{#ex-cache-combos level="medium" title="Which TLB/page-table/cache sequences can never happen?" depth="standard"}
 A system has a cache and an MMU with a TLB; the cache is physically addressed; when a page is evicted
-from memory its cache blocks are marked invalid. For one memory reference, which sequences can NEVER
-happen: (A) TLB miss, page-table hit, cache hit; (B) TLB hit, page-table miss, cache hit; (C) TLB
-miss, page-table miss, cache hit; (D) TLB miss, page-table miss, cache miss?
+from memory its cache blocks are marked invalid. For one memory reference, which sequences can NEVER happen?
+
+- (A) TLB miss, page-table hit, cache hit
+- (B) TLB hit, page-table miss, cache hit
+- (C) TLB miss, page-table miss, cache hit
+- (D) TLB miss, page-table miss, cache miss
 
 :::step{why="Page-table miss = the page is not in memory. Then its cache blocks were invalidated on eviction, so a cache hit is impossible. That rules out B and C."}
 B and C are impossible.
@@ -899,20 +898,33 @@ cache + invalidation on eviction), and page-table miss means not in memory.
 ::::
 
 :::trap{#trap-cache-order title="TLB before cache" depth="quick"}
-With a physically addressed cache the TLB is always consulted first; a statement like "on a TLB hit
-the cache is bypassed" is wrong — the cache is still searched for the data. And "TLB hit but page
-table miss" is a contradiction: the TLB only caches translations that were valid when loaded, and a
-page-table miss means the page is not in memory.
+- "On a TLB hit the cache is bypassed" is wrong. The TLB gives only the address. The data is still looked for in the cache.
+- "TLB hit, but page-table miss" cannot be. When a page leaves memory, its TLB entry is made invalid too.
 :::
 
 :::note{#recap-emat title="Recap" depth="quick"}
-EMAT = Σ pᵢ tᵢ over the paths. No TLB: (k+1)·t_m. With TLB: h(t_tlb+t_m) + (1−h)(t_tlb+(k+1)t_m).
-Faults: add (or replace with) p·t_f, usually only on the TLB-miss path; dirty victims add a write-back.
-Per instruction: t_cpu + a·EMAT + p_instr·t_f. TLB reach = entries × page size; tag = VPN bits − index
-bits. Physically addressed caches sit after the TLB.
+- EMAT = Σ pᵢ tᵢ over all ways an access can go.
+- Without a TLB: (k+1)·t_m. With one: h(t_tlb+t_m) + (1−h)(t_tlb+(k+1)t_m).
+- Page faults: add p·t_f (or put it in the place of the access), usually only after a TLB miss. A dirty victim adds a write.
+- Per instruction: t_cpu + a·EMAT + p_instr·t_f.
+- TLB reach = entries × page size. Tag = VPN bits − index bits.
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: the TLB and effective access time" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 16 (1999, 2000, 2003, 2004, 2006, 2011, 2014, 2015, 2018, 2019, 2020, 2022, IT-2007, IT-2008, 2026 ×2) |
+| Marks | 5 one-mark (1999, 2011, 2015-2, 2018, IT-2008) and 11 two-mark |
+| Pattern 1 | EMAT from a TLB hit ratio: TLB time + memory time, hit vs miss paths: 2014, IT-2008 |
+| Pattern 2 | EMAT with page faults (hit ratio or fault rate near 1): 2000, 2011, 2018, IT-2007 |
+| Pattern 3 | Dirty pages on the fault path: 2020, IT-2007 |
+| Pattern 4 | TLB tag bits from page size, entries and associativity: 1999, 2006, 2015-2 |
+| Pattern 5 | TLB reach and TLB storage size (with ASIDs): 2019, 2026-2 |
+| Pattern 6 | TLB + cache + multilevel tables combined; what can never happen: 2003, 2004, 2022, 2026-1 |
+| What examiners test | The two EMAT branch costs; that a page fault replaces (or adds to) the access; unit discipline (ns vs ms); tag = VPN bits − index bits; reach = entries × page size; physically addressed caches need the TLB first |
+:::
 
 Each question below is preceded by one line on what it tests and which scene walks it through; the
 animated walkthrough solves it step by step before the verified solution.
