@@ -150,7 +150,7 @@ console.log(result);
       line: 5,
       kind: 'wrong',
       shows: 'undefined\n',
-      why: 'The last line runs long before the timer. Whatever needs the result belongs into the function that gets it.',
+      why: 'The last line runs long before the timer. Whatever needs the result belongs in the function that gets it.',
       fix: prog`
 let result;
 setTimeout(() => {

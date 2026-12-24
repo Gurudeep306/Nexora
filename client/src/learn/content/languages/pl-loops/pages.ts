@@ -29,6 +29,18 @@ const whileLoop: Page = {
         ['Update', 'The line that changes what the next test sees.'],
       ],
     },
+    { t: 'viz', algo: 'pl-loop-story-rupee', caption: 'The problem itself, day by day. Try a goal of 1.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', '1 rupee, and 1000 is the goal. The question is how many days lie between them.'],
+        ['Can I write one line for each day?', 'Only if I knew how many days there are. That number is exactly what I am looking for.'],
+        ['What is the same on every day?', 'The money doubles, and one more day has passed. The same work each time, so I write it once.'],
+        ['When must it stop?', 'When there is enough. So before each day I ask: is it still less than 1000?'],
+        ['Will the answer ever change?', 'Yes, because the doubling moves the money towards 1000. Without that line the answer would stay yes for good.'],
+        ['What do I call this?', { any: 'Ask, work, change, and ask again: a **loop**. This one is steered by its question alone, a `while` loop.', go: 'Ask, work, change, and ask again: a **loop**. Go writes every loop with `for`; other languages call this one a `while` loop.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-ring', caption: 'Test, body, update, and back to the test.' },
     { t: 'syntax', id: 'while', title: 'The parts of a while loop' },
     {
@@ -65,6 +77,30 @@ const whileLoop: Page = {
         { do: '47 is above 0. Count one, drop the 7.', now: { n: '4', digits: '3' } },
         { do: '4 is above 0 too. Count one, and nothing is left of n.', now: { n: '0', digits: '4' } },
         { do: '0 is not above 0. Leave the loop and print the count.', now: { n: '0', digits: '4' }, out: 'digits: 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A phone battery',
+          ask: 'It is at 64% and loses 9% every hour. After how many hours is it below 20%?',
+          work: ['Start: 64%, and 0 hours.', 'Go round while it is **20 or more**. That is the question.', 'Each pass takes 9 away and adds an hour: 55, 46, 37, 28, 19.', '19 is not 20 or more, so the loop ends.'],
+          answer: '5 hours.',
+        },
+        {
+          title: 'Square tiles for a floor',
+          ask: 'A floor is 12 by 18 feet. What is the largest square tile that covers it with no cutting?',
+          work: ['Keep two numbers, 12 and 18. Go round while they differ.', 'Each pass takes the smaller from the larger. 18 − 12 leaves 12 and 6.', '12 − 6 leaves 6 and 6.', 'They are equal, so the loop ends. Nobody knew beforehand that two passes would do.'],
+          answer: '6 feet. This is Euclid’s method, more than 2000 years old.',
+        },
+        {
+          title: 'A start that is over already',
+          ask: 'The animation counted down from 3. What does it print when n starts at 0?',
+          algo: 'pl-loop-ring',
+          input: { n: '0' },
+          answer: 'Only `go!`. The first test says no, so the body never runs.',
+        },
       ],
     },
     {
@@ -166,6 +202,17 @@ const forLoop: Page = {
         ['Range', 'All the numbers from a start up to an end. The end is often left out.'],
       ],
     },
+    { t: 'viz', algo: 'pl-loop-story-card', caption: 'Nothing here has to be found out: every line is known beforehand.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know before I begin?', 'The first line is 1, the last is 5, and every line adds one. So I also know there are five lines.'],
+        ['What changes from line to line?', 'Only the number of plates. The price follows from it.'],
+        ['So what must I remember?', 'One number: the line I am on. That is the counter.'],
+        ['What could I forget?', 'With `while`: to start the counter, to test it, or to move it on. Three places, three ways to go wrong.'],
+        ['Can the three stand together?', { any: 'Yes, on one line: start, test, step. That is a **counting `for` loop**.', python: 'Yes: `range` holds the start, the end and the step, and a **`for` loop** takes one number after another from it.', rust: 'Yes: a range such as `1..=5` holds the start and the end, and a **`for` loop** takes one number after another from it.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-for', caption: 'Always one question more than passes. Try 0.' },
     { t: 'syntax', id: 'for', title: 'The parts of a for loop' },
     {
@@ -195,6 +242,30 @@ const forLoop: Page = {
         answer: 0,
         why: 'It starts at 0 and stops before 10. The end is not included.', miss: ['', '10 is the end, and the end is left out.', 'The start is 0, and 0 is printed.', 'That goes up by one; this loop goes up by two.'],
       },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Saving for a week',
+          ask: 'You save 1 rupee on day 1, 2 on day 2, and so on. How much is it after day 7?',
+          work: ['Seven days, known beforehand: count from 1 to 7.', 'The counter is also the amount of that day, so each pass adds it.', 'After days 1 to 4 you have 1, 3, 6, 10.', 'After days 5 to 7 you have 15, 21, 28.'],
+          answer: '28 rupees.',
+        },
+        {
+          title: 'Counting down in twos',
+          ask: 'A display shows 10, 8, 6 and so on, down to 0. How many numbers does it show?',
+          work: ['The start is 10, and the step is −2.', '0 must still be shown, so the test is “0 or more”.', 'The passes: 10, 8, 6, 4, 2, 0.'],
+          answer: 'Six. From 10 to 0 there are five steps, and the start counts too.',
+        },
+        {
+          title: 'A card with no lines',
+          ask: 'n is 0 in the loop of the animation. How many passes, and how many questions?',
+          algo: 'pl-loop-for',
+          input: { n: '0' },
+          answer: 'No pass, and one question. The loop is right for 0 without an extra `if`.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -308,6 +379,18 @@ const forEach: Page = {
         ['Position', 'The place of an item. The first position is 0.'],
       ],
     },
+    { t: 'viz', algo: 'pl-loop-story-pile', caption: 'The teacher never says “sheet number 2”.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I ask of each sheet?', 'One thing: are these marks 40 or more?'],
+        ['Does it matter which place the sheet has?', 'No. Third or fourth, the question is the same. I need the marks, not a number for the place.'],
+        ['So what should I hold on each pass?', 'The sheet itself. One name, and a new sheet in it every time.'],
+        ['What has to outlive the sheet?', 'The count. It begins at 0 before the first sheet, and stays when a sheet is put away.'],
+        ['When am I done?', { any: 'When no sheet is left. The pile knows that, so I don’t have to count.', c: 'When as many sheets were seen as there are. C does not know that number, so I keep it.' }],
+        ['Who fetches the next one, then?', { any: 'The loop can. A loop that hands you each item in turn is called a **for-each loop**.', c: 'You do: a `for` loop counts the positions, and its first line takes the item. Other languages have a **for-each loop** for this.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-each', caption: 'Each pass hands you the next item.' },
     { t: 'syntax', id: 'list', title: 'A list, in one breath' },
     { t: 'syntax', id: 'each', title: 'The parts of the loop' },
@@ -347,6 +430,30 @@ const forEach: Page = {
         { do: '90 is: count it.', now: { passed: '2' } },
         { do: '58 is: count it.', now: { passed: '3' } },
         { do: 'Every item has been seen. Leave the loop and print.', now: { passed: '3' }, out: 'passed 3 of 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The bill',
+          ask: 'The prices are 40, 25 and 60. What does the customer pay?',
+          work: ['Before the loop the total is 0.', 'First item 40: the total is 40.', 'Then 25: the total is 65.', 'Then 60: the total is 125. No item is left.'],
+          answer: '125. The total was made before the loop, so it lasted from item to item.',
+        },
+        {
+          title: 'The longest name',
+          ask: 'A badge must fit every name: Asha, Ravindra, Om. How many letters wide is it?',
+          work: ['Before the loop, the longest length is 0.', 'Asha has 4 letters: more than 0, so keep 4.', 'Ravindra has 8: keep 8.', 'Om has 2: less than 8, so nothing changes.'],
+          answer: '8 letters. The same loop, with a different thing kept.',
+        },
+        {
+          title: 'One item only',
+          ask: 'The list is just 45. How many passes, and what total?',
+          algo: 'pl-loop-each',
+          input: { a: '45' },
+          answer: 'One pass, and 45. Nothing special to write for a short list.',
+        },
       ],
     },
     {
@@ -425,6 +532,17 @@ const breakContinue: Page = {
         ['box', 'Drawers never opened', 'items the loop never sees'],
       ],
     },
+    { t: 'viz', algo: 'pl-loop-story-drawers', caption: 'Two kinds of “enough”: with this drawer, and with all of them.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What can I find in a drawer?', 'Nothing, something else, or the key. Three cases, and each needs a different next move.'],
+        ['It is empty. Is anything left to do here?', 'No. But the next drawer still matters, so only **this pass** is over.'],
+        ['It holds the key. Can the other drawers change the answer?', 'No. So the **whole loop** is over, not just this pass.'],
+        ['What if every drawer was opened?', 'Then the loop ended by itself, and there may be no key. After the loop I must know which of the two happened.'],
+        ['How do I say the two moves?', 'On to the next pass is `continue`. Out of the loop is `break`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-jump', caption: 'A 0 is skipped. A negative number ends the loop.' },
     { t: 'syntax', id: 'jumps', title: 'Two small words' },
     {
@@ -456,6 +574,30 @@ const breakContinue: Page = {
       },
     },
     { t: 'viz', algo: 'pl-loop-grid', caption: 'A loop inside a loop. break ends only the inner one.' },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The first free seat',
+          ask: 'A bus row is taken, taken, free, taken, free. Which seat do you get, counting from 0?',
+          work: ['Seat 0 is taken: go on.', 'Seat 1 is taken: go on.', 'Seat 2 is free. Keep the 2 and `break`.', 'Seats 3 and 4 are never looked at, though 4 is free too.'],
+          answer: 'Seat 2.',
+        },
+        {
+          title: 'Reading a cash book',
+          ask: 'The lines are 120, −20, 80, 0, 50. Leave out the minus lines; a 0 ends the book. What is the sum?',
+          work: ['120 counts: the sum is 120.', '−20 is left out: `continue`. The sum stays.', '80 counts: the sum is 200.', '0 ends the book: `break`. The 50 is never read.'],
+          answer: '200.',
+        },
+        {
+          title: 'Nothing to skip, nothing to stop',
+          ask: 'The animation gets 3 and 5. What ends the loop now?',
+          algo: 'pl-loop-jump',
+          input: { a: '3 5' },
+          answer: 'The end of the list. The total is 8, and neither word ran.',
+        },
+      ],
+    },
     {
       t: 'use',
       good: [
@@ -551,6 +693,18 @@ const invariants: Page = {
       ],
       terms: [['So far', 'Among the items the loop has already seen.']],
     },
+    { t: 'viz', algo: 'pl-loop-story-queue', caption: 'Read “the tallest so far” at every step. Is it ever wrong?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How much do I have to remember?', 'One person. I can’t hold the whole queue in my head, and I don’t need to.'],
+        ['Which person, so that the end comes out right?', 'The tallest of those I have passed. If that is always so, it is also so at the end.'],
+        ['Is it true at the start?', 'I have passed one person, and I remember that one. Nobody seen so far is taller.'],
+        ['What does one step do to it?', 'Someone taller takes the place. Someone not taller changes nothing. Either way it is true again.'],
+        ['What does it say when the queue ends?', '“So far” now covers everyone. I never compared all with all, and still I know.'],
+        ['What is such a sentence called?', 'True before the loop, and kept true by every pass: a **loop invariant**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-max', caption: 'After every pass: **best is the largest so far**. At the end, "so far" is everything.' },
     { t: 'syntax', id: 'largest', title: 'Where the sentence becomes true' },
     {
@@ -580,6 +734,30 @@ const invariants: Page = {
         answer: 0,
         why: 'With `>` a tie changes nothing, so the first 9 stays. With `>=` a tie moves on to the later 9.', miss: ['', 'It is the other way round: `>` is the one that ignores a tie.', '`>=` also moves when the two are equal.'],
       },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Counting the till',
+          ask: 'The notes are 50, 20 and 100. Which sentence is true after every note?',
+          work: ['The sentence: **total is the sum of the notes counted so far**.', 'No note yet: the sum of nothing is 0, so total starts at 0. True.', 'After 50 it is 50, after 20 it is 70. Still true.', 'After 100 it is 170, and no note is left.'],
+          answer: '“total is the sum so far”. At the end that is the whole till, 170.',
+        },
+        {
+          title: 'Is the shelf in order?',
+          ask: 'The numbers on the books are 3, 5, 5, 9. Are they in order, small to large?',
+          work: ['The sentence: **everything so far is in order**.', 'One book is always in order. True at the start.', 'Each pass compares a book with the one before it: 5 after 3, 5 after 5, 9 after 5.', 'None is smaller than the one before, so the sentence held to the end.'],
+          answer: 'Yes. Had one been smaller, `break`: the answer is no, whatever comes later.',
+        },
+        {
+          title: 'The largest comes first',
+          ask: 'The list is 9, 4, 2. How often does best change?',
+          algo: 'pl-loop-max',
+          input: { a: '9 4 2' },
+          answer: 'Never. The sentence was true from the first item, and every pass left it alone.',
+        },
+      ],
     },
     {
       t: 'use',

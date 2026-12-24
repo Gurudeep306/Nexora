@@ -6,7 +6,7 @@ never edit the same file.
 ## Order
 
 **Everything goes live together** (owner, 2026-12-22). Every part bases its pull requests on the launch branch
-`claude/project-thread-lh0kda`, and the Loops thread (part 1) merges them there. Nothing goes to `main` before the launch.
+`claude/project-thread-u9ldip`, and the Loops thread (part 1) merges them there. Nothing goes to `main` before the launch.
 
 | Can start | Parts |
 |---|---|
@@ -192,4 +192,4 @@ is there, with numbers counted, not guessed. Then the launch.
 
 > Build **part N** of the programming languages course in Gurudeep306/Nexora. Read `AGENTS.md`,
 > `docs/languages/PLAN.md`, then part N in `docs/languages/PARTS.md`, and follow them. Edit only the files your
-> part owns. One topic per pull request, based on the launch branch `claude/project-thread-lh0kda`. Keep `docs/languages/status/<N>.md` true.
+> part owns. One topic per pull request, based on the launch branch `claude/project-thread-u9ldip`. Keep `docs/languages/status/<N>.md` true.

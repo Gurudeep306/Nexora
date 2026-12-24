@@ -33,7 +33,7 @@ export const questions: Question[] = [
   {
     id: 'cbu-he-what', topic: T, page: 'headers', kind: 'multi', difficulty: 'medium',
     title: 'What goes into a header?',
-    prompt: 'What belongs into prices.h? Select all.',
+    prompt: 'What belongs in prices.h? Select all.',
     options: ['`int total(int price, int n);`', '`struct Price { int rupees; };`', '`int sold = 0;`', 'The whole body of total'],
     answers: [0, 1],
     explain: 'A header says what exists, and how it looks. With `int sold = 0;` or a body in it, each file that includes it would make its own, and the linker would refuse.',

@@ -6,6 +6,7 @@ const orderPage: Page = {
   id: 'order',
   title: 'Later, but surely',
   summary: 'defer runs a call when the function ends.',
+  plainWords: ['key'],
   blocks: [
     {
       t: 'start',

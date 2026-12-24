@@ -225,7 +225,7 @@ const write: Page = {
     { t: 'check', ids: ['jspr-wr-hide', 'jspr-wr-count', 'jspr-wr-which'] },
     {
       t: 'deeper',
-      title: 'What belongs into a prototype?',
+      title: 'What belongs in a prototype?',
       blocks: [
         {
           t: 'md',

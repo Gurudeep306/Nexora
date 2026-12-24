@@ -250,6 +250,7 @@ const mutex: Page = {
   id: 'mutex',
   title: 'mutex: one at a time',
   summary: 'Whoever has the lock may work.',
+  plainWords: ['key'],
   blocks: [
     {
       t: 'start',

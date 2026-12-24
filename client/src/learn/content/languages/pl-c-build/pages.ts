@@ -219,7 +219,7 @@ const headers: Page = {
     { t: 'check', ids: ['cbu-he-what', 'cbu-he-guard', 'cbu-he-quotes'] },
     {
       t: 'deeper',
-      title: 'What belongs into a header',
+      title: 'What belongs in a header',
       blocks: [
         {
           t: 'md',

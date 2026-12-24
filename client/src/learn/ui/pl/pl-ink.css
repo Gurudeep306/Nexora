@@ -198,7 +198,7 @@
 :root[data-ui='ink'] .plb-deeper-t:hover { box-shadow: var(--ui-solid-hover); }
 :root[data-ui='ink'] .plb-deeper-t:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .plb-deeper-i { flex: none; color: var(--text-2); transition: transform var(--d-hover) var(--ease-hover); }
-:root[data-ui='ink'] .plb-deeper-t[data-panel-open] .plb-deeper-i { transform: rotate(90deg); }
+:root[data-ui='ink'] :is(.plb-deeper-t, .pls-try-t)[data-panel-open] .plb-deeper-i { transform: rotate(90deg); }
 :root[data-ui='ink'] .plb-deeper-b { padding: var(--s4) var(--s4) 0; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-door { color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 
@@ -243,11 +243,35 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-terms { display: grid; gap: var(--s2) var(--s5); margin-block-start: var(--s4); padding-block-start: var(--s3); border-block-start: 1px solid var(--hair); }
 @container (min-width: 620px) {
   :root[data-ui='ink'] .pls-start { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; column-gap: var(--s6); }
-  :root[data-ui='ink'] .pls-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-ui='ink'] :is(.pls-terms, .pls-opening) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-:root[data-ui='ink'] :is(.pls-steps, .pls-rows) { counter-reset: none; }
-:root[data-ui='ink'] :is(.pls-steps, .pls-rows) > li { position: relative; }
-:root[data-ui='ink'] :is(.rf-prose, body) .plb :is(.pls-steps, .pls-rows) > li { padding-block: var(--s2); padding-inline-start: calc(24px + var(--s3)); }
+/* What a stage or a track is for, then its stops in order. */
+:root[data-ui='ink'] .pls-opening { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s6); }
+:root[data-ui='ink'] .pls-opening > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-content: start; column-gap: var(--s3); }
+:root[data-ui='ink'] .pls-opening svg { grid-row: 1 / 3; margin-block-start: .15em; color: var(--area-text); }
+:root[data-ui='ink'] .pls-opening :is(dt, dd) { grid-column: 2; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-opening dt { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-opening dd { color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+/* The path from the problem to the code: one line down the side, a dot per question, the last one filled. */
+:root[data-ui='ink'] .pls-reason > li { position: relative; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-reason > li { padding: 0 0 var(--s4) var(--s5); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-reason > li:last-child { padding-block-end: 0; }
+:root[data-ui='ink'] .pls-reason > li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .45em; box-sizing: border-box; inline-size: 11px; block-size: 11px; border: 2px solid var(--area-solid); border-radius: 50%; }
+:root[data-ui='ink'] .pls-reason > li:last-child::before { background-color: var(--area-solid); }
+:root[data-ui='ink'] .pls-reason > li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 5px; inset-block: calc(.45em + 13px) -.3em; inline-size: 1px; background-color: var(--hair); }
+/* More examples: the question always shows, its working opens under it. */
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-tries { padding: var(--s1) var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
+:root[data-ui='ink'] .pls-try + .pls-try { border-block-start: 1px solid var(--hair); }
+:root[data-ui='ink'] .pls-try-t { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); inline-size: 100%; min-block-size: 44px; padding-block: var(--s3); border: 0; background-color: transparent; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); text-align: start; cursor: pointer; }
+:root[data-ui='ink'] .pls-try-t:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .pls-try-t b { display: block; font-weight: var(--w-label); }
+:root[data-ui='ink'] .pls-try-q { color: var(--text-2); }
+:root[data-ui='ink'] .pls-try-t > svg { flex: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-try-b .pls-rows { padding: 0; background-color: transparent; box-shadow: none; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-try-a { padding-block: var(--s2) var(--s4); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.pls-steps, .pls-rows, .pls-stops) { counter-reset: none; }
+:root[data-ui='ink'] :is(.pls-steps, .pls-rows, .pls-stops) > li { position: relative; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb :is(.pls-steps, .pls-rows, .pls-stops) > li { padding-block: var(--s2); padding-inline-start: calc(24px + var(--s3)); }
 :root[data-ui='ink'] .pls-n { position: absolute; inset-inline-start: 0; inset-block-start: var(--s2); display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-act { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-because { max-inline-size: 68ch; color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }

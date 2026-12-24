@@ -131,6 +131,14 @@ test('the ten steps: a sentence for its language, and a worked example whose row
   const { wordPlan } = await import('../client/src/learn/wordPlan.ts')
   const plan = wordPlan([start], [{ term: 'key', forms: ['the key'], en: '', hi: '' }])
   assert.deepEqual([...plan].filter(([, spots]) => spots.length).map(([s]) => s), ['A map finds the key.'])
+  // Nor do the words of the scene's own neighbours, a term's own name, a place where the idea is used, or a page that says so.
+  const used = (blocks, plain) => [...wordPlan(blocks, [{ term: 'key', forms: ['the key'], en: '', hi: '' }], plain)].filter(([, spots]) => spots.length).map(([s]) => s)
+  assert.deepEqual(used([{ ...start, before: 'Try the key everywhere.', trouble: 'Lose the key.', idea: 'x', terms: [['The key', 'What you look up.']] }]), [])
+  assert.deepEqual(used([{ t: 'use', good: [['Under the key', 'It holds the key.']], avoid: [] }]), ['It holds the key.'])
+  assert.deepEqual(used([start], ['key']), [])
+  // The path to the idea is prose of the course; examples open later, so nothing in them is marked.
+  assert.deepEqual(used([{ t: 'reason', steps: [['Where is it?', 'Under the key.']] }]), ['Under the key.'])
+  assert.deepEqual(used([{ t: 'tries', items: [{ title: 'a', ask: 'Where is the key?', work: ['b', 'c'], answer: 'd' }] }]), [])
   assert.equal(sentencesOf({ t: 'recap', mistakes: [['a', 'b', 'c']], points: ['d'] }).length, 4)
 })
 

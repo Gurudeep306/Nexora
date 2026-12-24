@@ -11,6 +11,22 @@ const booleans: Page = {
   summary: 'A question whose answer is a value.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['list', 'What you can do already', 'Write lines that run from top to bottom, each one once.'],
+        ['question', 'What is missing', 'A lift goes up **or** down. It stops at **every** floor that was pressed. No straight list of lines can say that.'],
+        ['fork', 'Choosing', 'Run some lines only when an answer is yes.'],
+        ['repeat', 'Repeating', 'Run the same lines again, for as long as an answer is yes.'],
+      ],
+      stops: [
+        ['Booleans and conditions', 'You can ask a question that has a yes or a no.'],
+        ['if, else and switch', 'You can do one thing or another, depending on the answer.'],
+        ['Loops', 'You can do the same work again, and know when it ends.'],
+        ['Nested loops and patterns', 'You can put one loop in another, for rows and columns.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why a program keeps a yes or a no',
       scene: 'A student has 72 marks. The report card, the message to the parents and the prize list all need to know: did they pass?',
@@ -129,7 +145,7 @@ const comparison: Page = {
     {
       t: 'start',
       title: 'Where exactly is the edge?',
-      scene: 'A youth ticket is for ages 13 to 19. Someone turned 13 today, someone else is 19 and a half. Who gets it?',
+      scene: 'A youth ticket is for ages 13 to 19. Someone turned 13 today, someone else turns 20 tomorrow. Who gets it?',
       before: 'You could write “older than 13 and younger than 19”, as people say it.',
       trouble: 'Then the 13-year-old and the 19-year-old pay the full price. The sentence sounds right, and both edges are wrong.',
       idea: 'A comparison says **exactly** whether the edge belongs to it: `>` leaves it out, `>=` takes it in.',
@@ -451,9 +467,9 @@ const truthiness: Page = {
       scene: 'The name field of a form comes back empty. “Is there a name?” is a yes-or-no question, yet all you have is the text.',
       before: 'You could put the value itself where a question belongs, and hope.',
       trouble: { any: 'Python lets you. But the word “no” is a text with letters in it, so it counts as yes.', js: 'JavaScript lets you. But the word “no” counts as yes, and so does an empty list.', c: 'C lets you with a number. With a text it always says yes, even when nothing is in it.', cpp: 'C++ lets you with a number, not with a `std::string`. Each type has a rule of its own.', java: 'Your language refuses: a number or a text is no answer to a yes-or-no question.', go: 'Your language refuses: a number or a text is no answer to a yes-or-no question.', rust: 'Your language refuses: a number or a text is no answer to a yes-or-no question.' },
-      idea: { any: '**Empty or zero** counts as false, nearly all the rest as true. Know the rule, and write the full question when in doubt.', java: 'Write the **full question**: is the number different from 0, is the text empty?', go: 'Write the **full question**: is the number different from 0, is the text empty?', rust: 'Write the **full question**: is the number different from 0, is the text empty?', c: '**Zero** counts as false, every other number as true. For a text, write the full question.', cpp: '**Zero** counts as false, every other number as true. For a text, write the full question.' },
+      idea: { any: '**Empty or zero** counts as false, nearly all the rest as true. Know the rule, and write the full question when in doubt.', js: '**0 and empty text** count as false. An empty list does not. Know the rule, and write the full question when in doubt.', java: 'Write the **full question**: is the number different from 0, is the text empty?', go: 'Write the **full question**: is the number different from 0, is the text empty?', rust: 'Write the **full question**: is the number different from 0, is the text empty?', c: '**Zero** counts as false, every other number as true. For a text, write the full question.', cpp: '**Zero** counts as false, every other number as true. For a text, write the full question.' },
       like: [
-        ['box', 'An empty box', { any: 'counts as **false**', java: 'ask: **is it empty?**', go: 'ask: **is it empty?**', rust: 'ask: **is it empty?**', c: 'ask: **is the text empty?**', cpp: 'ask: **is the text empty?**' }],
+        ['box', 'An empty box', { any: 'counts as **false**', js: 'empty text counts as **false**, an empty list as **true**', java: 'ask: **is it empty?**', go: 'ask: **is it empty?**', rust: 'ask: **is it empty?**', c: 'ask: **is the text empty?**', cpp: 'ask: **is the text empty?**' }],
         ['gift', 'A box with something in it', { any: 'counts as **true**', java: 'the answer is no: something is there', go: 'the answer is no: something is there', rust: 'the answer is no: something is there', c: 'the answer is no: something is there', cpp: 'the answer is no: something is there' }],
         ['coins', 'No money at all', { any: '**0** counts as false', java: 'ask: `count != 0`', go: 'ask: `count != 0`', rust: 'ask: `count != 0`' }],
       ],

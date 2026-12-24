@@ -20,13 +20,16 @@ import { StepsBlock } from './StepsBlock'
 import { Beat, FromPack, useAnswered, useTopicPack } from './packs'
 import './pl-ink.css'
 
-type PlBlock = Extract<Block, { t: 'syntax' | 'bridge' | 'breakit' | 'project' | 'arrange' | 'make' | 'review' | 'move' | 'deeper' | 'door' | 'start' | 'recipe' | 'worked' | 'use' | 'recap' } | { t: 'lab'; id: string }>
+type PlBlock = Extract<Block, { t: 'syntax' | 'bridge' | 'breakit' | 'project' | 'arrange' | 'make' | 'review' | 'move' | 'deeper' | 'door' | 'opening' | 'start' | 'reason' | 'tries' | 'recipe' | 'worked' | 'use' | 'recap' } | { t: 'lab'; id: string }>
 
 /** The languages course's lesson blocks (docs/languages/PLAN.md §5). `render` draws the blocks inside a fold. */
 export default function PlBlockView({ b, render }: { b: PlBlock; render: (b: Block, i: number) => ReactNode }) {
   const answered = useAnswered()
   switch (b.t) {
+    case 'opening':
     case 'start':
+    case 'reason':
+    case 'tries':
     case 'recipe':
     case 'worked':
     case 'use':

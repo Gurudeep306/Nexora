@@ -29,8 +29,9 @@ function sentences(blocks: Block[]): string[] {
   })
 }
 
-/** The first place a page uses each word of the course, by the sentence it is in. */
-export function wordPlan(blocks: Block[], words: CourseWord[]): Map<string, WordSpot[]> {
+/** The first place a page uses each word of the course, by the sentence it is in. `plain`: words that mean something else on this page. */
+export function wordPlan(blocks: Block[], all: CourseWord[], plain: string[] = []): Map<string, WordSpot[]> {
+  const words = all.filter((w) => !plain.includes(w.term))
   const left = words.map((word) => ({ word, re: new RegExp(`(?<![\\p{L}\\p{N}_-])(?:${[...word.forms].sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\p{L}\\p{N}_-])`, 'iu') }))
   const plan = new Map<string, WordSpot[]>()
   const read = (text: string) => {
