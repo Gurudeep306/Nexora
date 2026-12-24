@@ -17,35 +17,60 @@ sources:
 updated: "2026-12-24"
 ---
 
-A frame has an address on it. But who looks at that address? On the first Ethernet cables, everybody. Today a box in the middle does, and it finds out by itself where each
-machine is. By the end you can say who sees a given frame, and which box stands where.
+In a lab with 60 PCs you copy a large file to your neighbour. The other 58 notice nothing, and can copy files at the same time. On the first Ethernet this was impossible. What has changed is a small box in the
+corner that nobody ever had to explain the lab to. How does it know where you sit?
 
 **GATE support:** collision domains, learning tables and bridges were asked in 2004, 2005 and 2019.
 
-## Why one cable was not enough
+:::why{#why}
+- **The problem:** An office has grown from 5 to 60 machines, and all share one 10 Mbps cable.
+- **The obvious way:** Make the cable longer and plug everybody in.
+- **Where it hurts:** Only one of the 60 can send at a time, so each gets about 0.17 Mbps on average. Everybody can read everything. One bad plug stops all.
+- **The idea:** Put a box in the middle. It reads the address on each frame, and sends it only into the cable that leads to the receiver.
+:::
 
-The first Ethernet was one long cable through the whole office. It worked, and then the office grew.
+:::terms{#terms}
+- **Port:** A socket of the box, with one cable in it.
+- **Hub:** A box that repeats every signal on all other cables, without understanding it. With two cables it is a **repeater**.
+- **Switch:** A box that reads the MAC address and picks a port. An older name, for few ports, is **bridge**.
+- **Router:** A box that reads the IP address and joins different networks.
+- **Broadcast:** A frame for everybody in the LAN.
+- **Flood:** Send a frame out through all ports except the one it came in by.
+:::
 
-- **Everybody waits.** Only one machine can send at a time, even if fifty want to.
-- **Everybody hears everything**, also the frames that are for somebody else.
-- **One bad plug** stops the whole network.
+## The clerk in the post room
 
-What would help? Somebody in the middle who reads the address and passes each frame to the right door only, like the clerk of a post room.
+A new clerk stands in a post room with four doors, and has no list of names. How can letters reach the right door?
 
 :::machine{#fig-post spec="cn-05-real-post" depth="quick"}
 :::
 
-Three boxes can stand in the middle. They differ in **how much they understand**:
+## Build the box yourself
 
-- A **hub** understands nothing. It repeats every signal on all other cables. (With only two cables it is a **repeater**.)
-- A **switch** reads the MAC address and picks a cable. (An older name, for few ports, is **bridge**.)
-- A **router** reads the IP address and joins different networks.
+1. **A box that joins all cables.** This is a **hub**. If one plug is bad, only this machine is off. *Fails:* it is still one shared cable, only folded up. One sends, all others wait.
+2. **A box that takes the whole frame in first**, and then sends it on. Now two cables never carry the same signal, so two machines can send at the same time. *Fails:* every frame still goes to everybody.
+3. **A box with a list:** this address is behind that port. *Fails:* somebody must type the list, and change it whenever a laptop moves.
+4. **A box that writes the list itself.** Every frame says who sent it, and the box sees through which port it came. This is a **switch**.
+
+One thing is left. If everybody in a town hung on such switches, each switch would need a list of the whole town, and each call to all would reach the whole town. For this there is the **router**: it joins
+networks, not machines.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A **hub** is a loudspeaker. A **switch** is a clerk who knows every person in the house. A **router** is the post office: it does not know you, only your town.
+:::
+
+:::world{#world}
+- **The box at home:** Your Wi-Fi router is three things in one case: a router to the internet, a switch with a few sockets, and an access point.
+- **Ask your laptop:** `arp -a` lists MAC addresses of machines in your LAN. The router is almost always among them.
+- **College and offices:** Every floor has switches in a cabinet. VLANs keep labs, staff and guests apart on the same boxes.
+- **Hubs:** You will hardly find one today. They live on in exam questions, because they behave like the old shared cable.
+:::
 
 ## Collision domains and broadcast domains
 
-You are asked to make a slow network faster. First find out who is in whose way. There are two circles around every machine:
+**Picture it:** you are asked to make a slow network faster. First you must know who is in whose way. Around every machine there are two circles:
 
-- **Collision domain:** all whose signals can destroy mine. Think of people in one room, talking.
+- **Collision domain:** all whose signals can destroy mine. Think of people who talk in one room.
 - **Broadcast domain:** all who hear me when I call “everybody!”. Think of the loudspeaker of a building: it reaches many rooms.
 
 Swap the box in the middle, and see how the circles change.
@@ -55,7 +80,7 @@ Swap the box in the middle, and see how the circles change.
 
 **Rule:** a hub ends nothing. A switch ends **collision** domains at each port. A router ends **both**.
 
-**Spot it:** “collision domain”, “broadcast domain”, “which device reduces”.
+A small collision domain is good: fewer machines disturb each other. A small broadcast domain is good too: fewer are interrupted by calls that are not for them.
 
 ::::example{#ex-domains level="medium" title="A switch with a hub on it" depth="quick"}
 Three PCs hang on a switch. On its fourth port hangs a hub with three more PCs. Count both kinds of domains.
@@ -72,6 +97,8 @@ Four ports in use: **4** collision domains. The hub and its PCs share one.
 **4 and 1.**
 :::
 ::::
+
+**Spot it:** “collision domain”, “broadcast domain”, “which device reduces”.
 
 :::trick{#trick-erase title="Erase the boxes, count the pieces" depth="quick"}
 Erase all switches, bridges and routers, but leave the cables. The pieces that are left are the collision domains. For broadcast domains, erase the routers only.
@@ -134,8 +161,12 @@ $\frac{10}{20}$, then $\frac{10}{10}$
 
 ## A switch learns
 
-A switch must know which machine is behind which port. Who tells it? Nobody has time to type a list. The trick of the clerk helps: **every frame says who sent it**. Whoever sends from a door
-lives behind that door.
+**Picture it:** you have unpacked a switch and plugged in four cables. Its table is empty, and the first frame comes in. It does not know where the receiver is. What can it do that is never wrong?
+
+- **Send it to everybody.** That is wasteful, but the receiver surely gets it.
+- **And remember the sender.** The frame came in by this port, so its sender lives behind this port.
+
+After a few frames it knows them all.
 
 :::machine{#fig-learn spec="cn-05-learn" depth="quick"}
 :::
@@ -150,7 +181,7 @@ For every frame, the switch does two things, in this order:
 
 **Rule:** learn from the source, decide by the destination.
 
-**Spot it:** “transparent bridge”, “forwarding table”, “table is initially empty”.
+The source is a fact: the frame has just come from there. The destination is only a wish.
 
 ::::example{#ex-learn level="medium" title="Three frames, empty table" depth="quick"}
 A, B and C hang on ports 1, 2 and 3. The table is empty. The frames are A to B, B to A, C to B. Who gets each one?
@@ -167,6 +198,8 @@ B to A: only **A**. C to B: only **B**.
 C has seen **one** frame that was not for it.
 :::
 ::::
+
+**Spot it:** “transparent bridge”, “forwarding table”, “table is initially empty”.
 
 :::trick{#trick-who-spoke title="Who has spoken already?" depth="quick"}
 The switch knows exactly the machines whose frames have come past. Keep a list of the senders. A frame is flooded if its destination is not on it.
@@ -234,9 +267,9 @@ A frame **to** C does not tell where C is. The entry for C appears only when C i
 
 ## Counting switches
 
-You have more machines than one switch has ports. So you buy a second one and join them with a cable. But this cable needs a port **at each end**. How many machines still fit?
+**Picture it:** 15 machines, but the shop sells only switches with 8 ports. Two of them have 16 ports, so that should do. You join them with a cable, and now two machines are left without a port: the cable took one **at each end**.
 
-Think of paper strips glued together: every joint costs a bit of both strips.
+Think of paper strips glued together. Every joint costs a bit of both strips.
 
 :::machine{#fig-counting spec="cn-05-counting" depth="quick"}
 :::
@@ -246,7 +279,7 @@ Think of paper strips glued together: every joint costs a bit of both strips.
 
 **Rule:** $\text{free ports} = np - 2(n - 1)$.
 
-**Spot it:** “minimum number of switches”, “8-port switches”, “no separate uplink ports”.
+Read it as: all ports, less two for each joint. For the joints, 1 cable is enough for 2 switches, 2 for 3, and so on: always one fewer than switches.
 
 ::::example{#ex-count level="medium" title="Thirty machines" depth="quick"}
 How many 8-port switches do 30 machines need?
@@ -259,6 +292,8 @@ $8, 14, 20, 26, 32$
 **5**, with 2 ports to spare.
 :::
 ::::
+
+**Spot it:** “minimum number of switches”, “8-port switches”, “no separate uplink ports”.
 
 :::trick{#trick-first-switch title="The first gives p, every other p − 2" depth="quick"}
 Take $p$ machines away for the first switch. Divide the rest by $p - 2$ and round up. Add 1.
@@ -319,10 +354,12 @@ $16n - 2n = 14n \ge 57$
 
 ## Bridge or router?
 
-Both boxes take a frame in and send it out somewhere else. So why do we need two kinds? A switch must know **every single machine**. That works for a building, not for the whole world.
+**Picture it:** both boxes take a frame in and send it out somewhere else. So why are there two kinds?
 
-- A **switch** is like the clerk of one house: knows each person by name.
-- A **router** is like the national post: does not know you, only your town. The IP address says the town.
+- A switch must know **every single machine**. That works for a building, not for the world.
+- A router knows only **networks**, like the post that sorts letters by town. For this it needs an address that says where a machine is: the IP address.
+
+Follow one packet through both boxes, and look at what changes.
 
 :::machine{#fig-crossing spec="cn-05-crossing" depth="quick"}
 :::
@@ -336,7 +373,7 @@ Both boxes take a frame in and send it out somewhere else. So why do we need two
 
 **Rule:** a switch changes nothing in a frame. A router writes a new frame.
 
-**Spot it:** “transparent bridge and router”, “which is NOT true”.
+So machines never notice a switch on the way. But they must know their router: they send it every frame that leaves the LAN.
 
 ::::example{#ex-cross level="medium" title="Which addresses does B see?" depth="quick"}
 A sends a packet to B, through a switch, then a router. Which source addresses are in the frame that reaches B?
@@ -349,6 +386,8 @@ Source MAC: the router's, on B's side.
 MAC of the **router**, IP of **A**. The switch does not appear anywhere.
 :::
 ::::
+
+**Spot it:** “transparent bridge and router”, “which is NOT true”.
 
 :::trick{#trick-end-hop title="IP: both ends. MAC: this hop" depth="quick"}
 IP addresses name the two ends of the whole way. MAC addresses name the two ends of the hop from one router to the next.
@@ -411,7 +450,7 @@ $40 \cdot 200 = 8000$
 
 ## VLANs: one switch, several networks
 
-In a college, students and the exam office are on the same switches. Broadcasts of one should not reach the other. Must you buy a second set of switches and cables?
+**Picture it:** in a college, students and the exam office are plugged into the same switches. Broadcasts of the students should not reach the exam office. Must you buy a second set of switches and cables?
 
 No. **Colour the ports.** Ports of the same colour can talk to each other, as if they had a switch of their own. Each colour is a **virtual LAN**, or VLAN, and has a number.
 
@@ -424,7 +463,7 @@ No. **Colour the ports.** Ports of the same colour can talk to each other, as if
 
 **Rule:** a frame never leaves its VLAN. So each VLAN is **one broadcast domain**, and only a router joins two of them.
 
-**Spot it:** “VLAN”, “802.1Q”, “trunk”, “tagged frame”.
+The boxes are shared, the networks are not. If somebody moves to another room, you change a number in the switch, and no cable.
 
 ::::example{#ex-vlan level="medium" title="Domains of a coloured switch" depth="quick"}
 A switch has 24 ports, each with one PC. 10 ports are in VLAN 10, 8 in VLAN 20, 6 in VLAN 30. How many broadcast domains are there, and who hears a broadcast in VLAN 20?
@@ -437,6 +476,8 @@ A switch has 24 ports, each with one PC. 10 ports are in VLAN 10, 8 in VLAN 20, 
 **3 broadcast domains.** The **7** other PCs of VLAN 20 hear it.
 :::
 ::::
+
+**Spot it:** “VLAN”, “802.1Q”, “trunk”, “tagged frame”.
 
 :::trick{#trick-redraw title="Draw one switch for each colour" depth="quick"}
 Draw the network once for each VLAN, with only its own ports. Then answer as for ordinary switches.

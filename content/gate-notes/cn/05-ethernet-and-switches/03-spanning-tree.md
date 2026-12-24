@@ -17,29 +17,64 @@ sources:
 updated: "2026-12-24"
 ---
 
-Two cables between two switches sound safer than one. In fact, the second cable can stop the whole network within a second. By the end you can say why, and find by hand which ports the
-switches close to prevent it.
+One cable joins the two floors of a building. One evening the cleaner pulls it out, and the upper floor is cut off. So the next day you lay a second cable, just in case. Within a second, the whole network stands still.
+What has gone wrong?
 
 **GATE support:** bridges and their spanning tree were asked in 2005 and 2006.
 
-## Why a second cable at all?
+:::why{#why}
+- **The problem:** If a single cable breaks, half of the building is offline until somebody finds it.
+- **The obvious way:** Lay a second cable between the same switches.
+- **Where it hurts:** A switch sends a broadcast to all other ports. Now the frame comes back by the other cable, is sent out again, and comes back again. It never stops, and there is no room for anything else.
+- **The idea:** Leave the second cable in place, but let the switches close it themselves. They open it only when the first one breaks.
+:::
 
-One cable joins the two floors of a building. One evening the cleaner pulls it out, and the upper floor is cut off. So the next day you lay a second cable, just in case.
+:::terms{#terms}
+- **Loop:** A way through the network that comes back to where it began.
+- **Tree:** A network without loops, in which everybody can still reach everybody.
+- **Spanning tree:** A tree that is made from the existing cables and reaches all switches.
+- **Root:** The one switch from which the tree is counted.
+- **Blocked port:** It carries no data, but still listens to the messages of the switches.
+- **Bridge:** Another word for switch. The older questions use it.
+:::
 
-But now there is a **circle** in the network. What a circle does, you know from forwarded messages:
+## Please forward to all
+
+What a loop does, you may know from messages on your phone:
 
 :::machine{#fig-forward spec="cn-05-real-forward" depth="quick"}
 :::
 
-The friends found the way out themselves: **keep the spare line, but do not use it**. Switches do the same. They only have to answer three questions, without a person in charge:
+The friends found the way out themselves: **keep the spare line, but do not use it**.
 
-- Which cables are spare?
-- How do all switches agree on that?
-- When is a spare cable taken into use?
+## How can switches agree?
+
+They have no boss, and none of them knows the whole network. Each one can only talk to its neighbours.
+
+1. **Everyone closes one port.** *Fails:* perhaps all close the wrong one, and the network falls apart.
+2. **A person decides which cable is spare.** *Fails:* when a cable breaks at night, nobody is there to open the spare one.
+3. **One switch is the centre.** The others look for their shortest way to it and close the rest. Now nobody is cut off, and no loop is left. *Open question:* who is the centre?
+4. **The smallest number wins.** Every switch has a number of its own. At first each one claims to be the centre. Whoever hears a smaller number gives up, and passes the smaller number on.
+
+The result is the **spanning tree**. Every switch needs only what its neighbours say.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A group is lost in a forest. They agree on one meeting point, everybody takes the shortest path to it, and all other paths are closed. Nobody is cut off, and nobody can walk in a circle.
+:::
+
+:::world{#world}
+- **A light that stays orange:** Plug a cable into an office switch. On many models the light is orange for half a minute. The port is listening first, to find out whether it would close a loop.
+- **The classic accident:** Somebody plugs both ends of one cable into the wall. Without a spanning tree this can bring down a whole floor.
+- **Other ways:** Large data centres do not like closed cables, because they are paid for and unused. There, routers with several equal ways are used instead.
+:::
 
 ## Why a loop is a disaster
 
-A switch sends a broadcast to all other ports. It cannot see that it has sent the same frame a moment ago. Follow **one** broadcast in a triangle of switches.
+**Picture it:** one PC asks “who is the printer?”, a broadcast. Every switch does its duty, and sends it to all other ports.
+
+None of them can see that it has sent the very same frame a moment ago, because nothing on the frame says so.
+
+Follow this **one** frame in a triangle of switches.
 
 :::machine{#fig-loop spec="cn-05-loop" depth="quick"}
 :::
@@ -50,7 +85,7 @@ A switch sends a broadcast to all other ports. It cannot see that it has sent th
 
 **Rule:** switches need a network **without circles**: a **tree**. $n$ switches keep $n - 1$ cables.
 
-**Spot it:** “more than one path between two LANs”, “why is the spanning tree used”.
+One cable for each switch except the root: its way up. One cable more, and there is a loop. One fewer, and somebody is cut off.
 
 ::::example{#ex-loop level="medium" title="Two switches, two cables" depth="quick"}
 S1 and S2 are joined by two cables. A on S1 sends one broadcast. How many copies are circling?
@@ -67,6 +102,8 @@ Each copy goes back through the **other** cable.
 **Two**, one in each direction, for ever.
 :::
 ::::
+
+**Spot it:** “more than one path between two LANs”, “why is the spanning tree used”.
 
 :::trick{#trick-too-many title="Cables minus switches, plus one" depth="quick"}
 A tree of $n$ switches has $n - 1$ cables. All others must be closed: $\text{cables} - (n - 1)$.
@@ -125,13 +162,9 @@ $3 \cdot 2^9 =$ **1536** at the tenth. That is why it is called a storm.
 
 ## Build the tree by hand
 
-How can switches agree when nobody is in charge? As a group that is lost in a forest would:
+**Picture it:** you have the plan of a network in front of you and must say which ports are closed. The switches find it out by messages: “I think the root is 1, and I am 2 steps away.” After a few rounds nothing changes any more.
 
-- They choose **one meeting point**. The easiest rule: the smallest number wins.
-- Each finds its **shortest way** there.
-- Ways that nobody needs are closed.
-
-Each switch tells its neighbours: “I think the root is 1, and I am 2 steps away.” After a few rounds, all agree.
+You see the whole plan, so you can be faster. You only ask, for each switch: where is my shortest way to the root? And for each cable: who looks after it?
 
 :::machine{#fig-build spec="cn-05-build" depth="quick"}
 :::
@@ -145,7 +178,7 @@ Each switch tells its neighbours: “I think the root is 1, and I am 2 steps awa
 
 If two are equally near, the **smaller bridge number** wins.
 
-**Spot it:** “root bridge”, “root port”, “the bridge with the least serial number”.
+Question 3 makes sure that no cable is forgotten: exactly one bridge carries frames to it. So no frame arrives twice.
 
 ::::example{#ex-build level="medium" title="A triangle" depth="quick"}
 S1, S2 and S3 are joined in a triangle. Which port is blocked?
@@ -162,6 +195,8 @@ S2 serves the cable S2–S3.
 The port of **S3 towards S2**.
 :::
 ::::
+
+**Spot it:** “root bridge”, “root port”, “the bridge with the least serial number”.
 
 :::trick{#trick-distances title="Write the distances first" depth="quick"}
 Write 0 at the root, 1 at its neighbours, 2 at theirs. Each cable belongs to its end with the smaller pair (distance, number). The other end is a root port, or it is blocked.
@@ -233,16 +268,16 @@ Try the question above first. Then watch the whole run: each LAN has two PCs, an
 
 ## Tables after the tree
 
-The tree is ready. Now the switches learn as before. But a machine that is **near** can now be reached only by a detour. Through which port, then?
+**Picture it:** the tree is ready, and the switches learn as before. But a machine that is **near** may now be reached only by a detour. Through which port, then?
 
-Think of a river with one bridge left open. To visit the house on the other bank, you first walk away from it.
+Think of a river where only one bridge is open. To visit the house on the other bank, you first walk away from it.
 
 :::machine{#fig-behind spec="cn-05-behind" depth="quick"}
 :::
 
 **Rule:** rub out all blocked ports. Between any two machines there is now exactly **one** way. Follow it.
 
-**Spot it:** “forwarding table on B3”, “after a broadcast ping”.
+One way, not the best way. That is why a table can never be wrong for long, and why nothing goes round.
 
 ::::example{#ex-behind level="gate" title="The table of S4" depth="quick"}
 S1 to S4 form the square of the last animations: S1–S2, S1–S3, S2–S4, S3–S4. PCs A, B, C, D hang on S1 to S4. S4 reaches S2 through port 1, S3 through port 2, and D through port 3. What is in its table?
@@ -255,6 +290,8 @@ Only ports 1 and 3 are left.
 A, B **and C** behind port **1**, D behind port 3. C is on the next switch, but its frames go round by S1.
 :::
 ::::
+
+**Spot it:** “forwarding table on B3”, “after a broadcast ping”.
 
 :::trick{#trick-cut-here title="Cut here: who falls off?" depth="quick"}
 Cut the tree at one port. All machines that lose the switch are the entries for this port. Do it for every open port.
@@ -313,16 +350,16 @@ S3, S2, S1, S5, S4
 
 ## A link breaks
 
-Now the spare cable earns its price. The cleaner pulls out a cable again. How does a closed port know that it is needed?
+**Picture it:** the cleaner pulls out a cable again. Now the spare one earns its price. But how does a closed port know that it is needed?
 
-A **blocked port still listens**. The root sends a sign of life every 2 seconds, and it is passed down the tree. When it stops, the port knows that the old way is gone.
+A **blocked port still listens**. The root sends a sign of life every 2 seconds, and it is passed on down the tree. When it stops, the port knows that the old way is gone.
 
 :::machine{#fig-breaks spec="cn-05-breaks" depth="quick"}
 :::
 
 **Rule:** build the tree again without the broken cable. Same root, same four questions.
 
-**Spot it:** “link failure”, “blocked port becomes active”, “fault tolerance”.
+The switches do not repair the old tree. They just ask the four questions again, with one cable fewer.
 
 ::::example{#ex-break level="medium" title="The cable S1–S2 breaks" depth="quick"}
 In the square, S4's port towards S3 was blocked. What are the distances to the root now?
@@ -335,6 +372,8 @@ S3: 1, S4: 2, S2: 3
 S4 **opens** its port towards S3. S2 now goes the long way round, by S4 and S3.
 :::
 ::::
+
+**Spot it:** “link failure”, “blocked port becomes active”, “fault tolerance”.
 
 :::trick{#trick-was-it-used title="Was the cable in the tree?" depth="quick"}
 If the broken cable was closed anyway, nothing changes. If it was in the tree, the tree falls into two parts, and a closed cable between the parts opens.
