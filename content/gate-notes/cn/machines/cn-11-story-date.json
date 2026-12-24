@@ -1,0 +1,130 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "“See you on 03/04”",
+ "hint": "All signs arrived. What went wrong?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You, in India",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "friend",
+    "part": "person",
+    "name": "Friend, in the USA",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "friend"
+   }
+  ],
+  "steps": [
+   {
+    "title": "You write a date",
+    "why": "“See you on 03/04.” Every sign arrives without a mistake.",
+    "notes": {
+     "you": "3 April"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "friend",
+       0.5
+      ],
+      "name": "03/04",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Your friend stands there in March",
+    "why": "In the USA the month comes first. The same signs, another meaning.",
+    "result": "right bits, wrong meaning",
+    "notes": {
+     "friend": "4 March"
+    },
+    "packets": []
+   },
+   {
+    "title": "Agree on one form for the way",
+    "why": "Year, month, day: 2027-04-03. At home each one may write as they like. Only the form on the way is fixed.",
+    "notes": {
+     "friend": "3 April"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "friend",
+       0.5
+      ],
+      "name": "2027-04-03",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "Now you read a long list to each other",
+    "why": "50 lines by phone. After line 40 the call breaks. Start again at line 1?",
+    "result": "40 lines for nothing",
+    "notes": {
+     "you": "read 40 lines",
+     "friend": "sure of ?"
+    },
+    "packets": [
+     {
+      "id": "b",
+      "at": [
+       "you",
+       "friend",
+       0.5
+      ],
+      "name": "line 40",
+      "tone": "bad"
+     }
+    ],
+    "links": {
+     "you>friend": {
+      "state": "cut"
+     }
+    }
+   },
+   {
+    "title": "Better: “all well up to line 30”",
+    "why": "You had agreed on this from time to time. After the break you go on with line 31.",
+    "result": "one form, and fixed points on the way",
+    "notes": {
+     "you": "go on at 31",
+     "friend": "sure of 30"
+    },
+    "packets": [
+     {
+      "id": "b",
+      "at": [
+       "you",
+       "friend",
+       0.5
+      ],
+      "name": "line 31",
+      "tone": "done"
+     }
+    ]
+   }
+  ]
+ }
+}

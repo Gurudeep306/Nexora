@@ -1,4 +1,4 @@
-/* Every formula of a subject on one page (FormulaSheet.tsx): rows on the page, no box around each. */
+/* Every formula or trick of a subject on one page (Sheet.tsx): rows on the page, no box around each. */
 :root[data-ui='ink'] .fs { container-type: inline-size; margin-block: var(--s5); font-family: var(--font-ui); color: var(--text-2); }
 .fs-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .fs-search { flex: 1 1 220px; }
@@ -21,6 +21,15 @@
 .fs-marks { display: flex; gap: 8px; margin-inline-start: auto; }
 .fs-figure { padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
 :root[data-ui='ink'] .rf-prose .fs .fs-none { margin: 24px 0; font: 400 15px/22px var(--font-ui); }
+/* a trick: one line that opens in place */
+.fs-row { border-top: 1px solid var(--hair); }
+.fs-open { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.fs-open > :first-child { flex: 1; min-width: 0; }
+.fs-open svg { flex: none; color: var(--text-3); transition: transform 160ms; }
+.fs-open[aria-expanded='true'] svg { transform: rotate(180deg); }
+.fs-mark { font-weight: 400; font-size: 13px; color: var(--text-3); }
+.fs-trick { padding: 0 0 16px; }
+@media (prefers-reduced-motion: reduce) { .fs-open svg { transition: none; } }
 @container (min-width: 560px) {
   .fs-item { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
   .fs-tex { align-self: center; padding: 0; }

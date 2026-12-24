@@ -16,14 +16,46 @@ sources:
 updated: "2026-12-24"
 ---
 
-One laptop is switched on and opens one page. Everything in this course happens somewhere on that way. Here is all of it, in one
-animation.
+A letter of this page left a server, was cut into bits, crossed several routers, and was put together again on your screen. Could you say, for every machine on the way, what it looked at and what it changed?
 
-*Scope: GATE 2027.*
+*Scope: GATE 2027.* After this lesson you can. It adds nothing new. It shows everything you know at work, on one network.
+
+:::why{#why}
+- **The problem:** You have learned some twenty protocols one by one. A real packet meets them all together, within milliseconds.
+- **The obvious way:** Learn a list: this protocol does this, that one does that.
+- **Where it hurts:** A question asks what stands in **this** frame on **that** cable, or why a page does not open. The list has no answer to that.
+- **The idea:** Follow one click from end to end. At every machine ask two things: what does it read, and what does it change?
+:::
+
+:::terms{#terms}
+- **Hop:** The way from one machine with an IP address to the next one, over a single link.
+- **End to end:** From the first host to the last one, over all links.
+- **Gateway:** The router through which a host leaves its own network.
+- **NAT router:** A router that also replaces private addresses by its public one.
+- **TTL:** A number in the IP header that each router makes smaller by 1.
+:::
+
+## One parcel, three trucks
+
+:::machine{#fig-parcel spec="cn-13-story-parcel" depth="quick"}
+:::
+
+- The sheet is the frame with its MAC addresses. It is written anew for each leg.
+- The label is the IP header. The things inside are the TCP segment and its data.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+The packet is a traveller, the frames are the trains. At each station it leaves one train and boards the next. Its ticket still says where it started and where it wants to go.
+:::
+
+:::world{#world}
+- **Your own route:** `traceroute` on Linux or `tracert` on Windows shows the routers between you and a server. Some of them do not answer.
+- **Your neighbours:** `ip neigh` or `arp -a` lists the MAC addresses your computer knows. You find the gateway there, but no server from far away.
+- **Two addresses:** Compare the address in your phone's Wi-Fi settings with the one a “what is my IP” page shows. NAT makes the difference.
+:::
 
 ## The whole course in one animation
 
-Twenty-three acts, one network, always the same machines and numbers. Play it through, stop at any step, or jump to an act you are not sure of.
+One laptop is switched on and opens one page. Twenty-three acts, one network, always the same machines and numbers. Play it through, stop at any step, or jump to an act you are not sure of.
 
 :::machine{#fig-whole spec="cn-13-whole" depth="quick"}
 :::
@@ -39,11 +71,15 @@ neighbours already. The shared cable of act 7 is the old Ethernet that GATE asks
 
 ## What changes at each hop?
 
+**Picture it:** stand beside a router. A frame comes in on the left, another goes out on the right. The packet in it still wants the same server. What must be new on the right side, and what would be wrong to touch?
+
 :::machine{#fig-hops spec="cn-13-hops" depth="quick"}
 :::
 
 **Rule:** **MAC addresses belong to a link, IP addresses to the trip.** A router makes a new frame and takes 1 from the TTL. Only NAT touches
 IP addresses and ports.
+
+The checksums follow from that. If a router changes a field, every checksum over that field must be worked out again. That is why NAT touches even the TCP checksum: it covers the ports and the IP addresses.
 
 | Field | At a router | At a NAT router |
 |---|---|---|
@@ -139,6 +175,8 @@ A packet goes: host, switch, router, router, switch, router, host. How many diff
 
 ## What does each protocol give?
 
+**Picture it:** think of a relay race. Each runner takes the baton a short way and hands it on. DHCP hands an address of the DNS server to DNS, DNS hands an IP address to TCP. Read the table like that.
+
 Each one starts from something it has and brings something the next one needs.
 
 | Protocol | It has | It gives |
@@ -154,6 +192,8 @@ Each one starts from something it has and brings something the next one needs.
 | TCP | two ports, numbers, a window | all bytes, once, in order |
 
 ## Which one is missing?
+
+**Picture it:** “The internet does not work.” Every part could be to blame. A good helper does not guess. They try something small and near first, such as the own gateway, and then go one step further each time.
 
 The quickest way to see what a protocol gives is to take it away.
 

@@ -17,12 +17,63 @@ sources:
 updated: "2026-12-24"
 ---
 
-TCP promises a program one thing: the bytes that go in come out in the same order, all of them. It keeps the promise with numbers.
-By the end you can give every sequence and ACK number, say how much data fits into a segment, and read a header from its hex digits.
+You download a photo of 3 MB. It crosses the Internet in about 2,000 pieces. Some take another way, some come twice, one is lost. Still not one dot of the photo is wrong. How are the pieces put together again?
 
 **In the GATE 2027 syllabus.** The numbers of this lesson are used in all the others of the chapter.
 
+:::why{#why}
+- **The problem:** A program wants to write 3 MB and read the same 3 MB at the other end. The network carries only small packets, and promises nothing about order or loss.
+- **The obvious way:** Cut the data into packets and count them: 1, 2, 3.
+- **Where it hurts:** When a packet is repeated, TCP may cut it differently: smaller, or together with new data. Then packet number 7 is no longer the same packet.
+- **The idea:** Number the **bytes**. However they are packed, byte 5000 is always byte 5000.
+:::
+
+:::terms{#terms}
+- **Byte stream:** What the program sees: one long row of bytes without any borders, as in a file.
+- **Segment:** A piece of the stream with a TCP header in front.
+- **Sequence number (SEQ):** The number of the first byte in this segment.
+- **ACK number:** The number of the next byte the receiver wants.
+- **MTU:** The largest packet a link takes. Ethernet: 1500 bytes.
+- **MSS:** The largest amount of data in one segment.
+:::
+
+## A book sent in envelopes
+
+You want to send a friend 300 pages, and no envelope holds more than 100.
+
+:::machine{#fig-pages spec="cn-09-story-pages" depth="quick"}
+:::
+
+- Without numbers neither the order nor a gap can be seen.
+- Numbers on the **envelopes** break as soon as you pack differently.
+- Numbers on the **pages** always fit.
+
+## What a header must contain
+
+Now write on the envelope what the other side needs, and ask what would go wrong without it:
+
+1. **Two ports.** Without them: the right machine, but the wrong program.
+2. **SEQ.** Without it: no order and no gap to see.
+3. **ACK number.** Without it the sender never learns what has arrived.
+4. **Window.** Without it a fast sender floods a slow receiver.
+5. **Flags** such as SYN and FIN. Without them nobody knows where the conversation begins and ends.
+6. **Checksum.** Without it damaged bytes look like good ones.
+
+Every field is there because something fails without it. Together they are 20 bytes.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A long tape measure with one byte at each mark. A segment is a snippet that says where on the tape it begins. The ACK is a finger on the tape: “complete up to here, go on from this mark”.
+:::
+
+:::world{#world}
+- **See it yourself:** The free program Wireshark shows every segment of your computer with `Seq`, `Ack` and `Len`. By default it begins to count at 0, to make reading easier.
+- **1460:** This length appears again and again there. It is 1500 − 20 − 20, a full segment on Ethernet with no options.
+- **Resuming a download:** A browser can go on from the middle for the same reason: bytes have fixed places.
+:::
+
 ## What can the application hand over?
+
+**Picture it:** your program writes 10 bytes, then 5,000, then 1. How many segments is that? You cannot say, and that is the point.
 
 A program writes into a stream, as into a file. TCP decides where to cut it.
 
@@ -122,6 +173,8 @@ data, for full segments and for segments with 1 byte of data?
 
 ## Numbers count bytes
 
+**Picture it:** you see two segments of one download, one after the other, and want to know how much data the first one carried. The header has no field for this. But it has something as good.
+
 Every **byte** has a number, not every segment. The header names only the number of its first byte.
 
 :::machine{#fig-count spec="cn-09-count" depth="quick"}
@@ -130,6 +183,8 @@ Every **byte** has a number, not every segment. The header names only the number
 **Rule:** $\text{ACK} = \text{SEQ} + \text{data}$, the next byte wanted.
 
 **Rule:** $\text{data} = \text{SEQ}_{\text{next}} - \text{SEQ}$, for two segments sent one after the other.
+
+Both rules say the same: where one piece ends, the next begins. If 500 bytes begin at 1000, their last is 1499, and 1500 is next.
 
 ::::example{#ex-count level="medium" title="Both directions of the rule" depth="quick"}
 A segment has SEQ 2400 and carries 600 bytes. The one after it has SEQ 3000, the one after that SEQ 3250. Find the ACK for the first one, and the
@@ -214,6 +269,8 @@ B: **4000, 920**. A: **920, 4050**. The ACK of one side is the SEQ of the other.
 :::
 
 ## What does the ACK say after a hole?
+
+**Picture it:** five pieces were sent and the second is lost. The other four are fine. What shall the receiver answer to the third: “got the third”? Then the sender would need a list of all that is still open.
 
 ACK n is a promise: **everything** before n is here. So it cannot move past a hole, even when later bytes have arrived.
 
@@ -316,12 +373,16 @@ Six segments of 100 bytes start at 0. Numbers 2 and 5 are lost, and come again i
 
 ## Reading a header
 
+**Picture it:** a program shows you a captured packet as a row of hex digits. Somewhere in it is the port, somewhere the ACK number. No labels, no commas. How does the machine find its way?
+
 The header has 20 bytes and up to 40 bytes of options. Each field has a fixed place, so you count bytes.
 
 :::machine{#fig-dump spec="cn-09-dump" depth="quick"}
 :::
 
 **Rule:** $\text{header} = 4 \times \text{HLEN}$ bytes. HLEN has 4 bits, so the header has 20 to 60 bytes.
+
+Read HLEN as “how many rows of 4 bytes”. The smallest is 5 rows, the largest 15. Data begins right after them.
 
 ::::example{#ex-dump level="medium" title="Where does the data begin?" depth="quick"}
 Bytes 12 and 13 of a TCP header are `80 10`. How long is the header, how many bytes are options, and which flags are set?

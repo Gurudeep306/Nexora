@@ -49,3 +49,10 @@ left = backlog([4, 6, 1, 0, 3], 3)
 assert left == [1, 4, 2, 0, 0] and F(sum(left), 5) == F(14, 10)
 assert F(1, 2) ** 3 == F(125, 1000)
 print("worked examples of chapter 1 hold")
+
+# The scenes that open the lessons.
+assert [n * (n - 1) // 2 for n in (2, 3, 4, 1000)] == [1, 3, 6, 499_500]
+assert walk(["host", "router", "router", "host"]) == (4, 6)
+assert 6 * 10 == 60 and F(30, 60) * 60 == 30 and 6 * 1 == 6
+assert simulate([4], [1] * 3, [0] * 3)[-1] == 12 and simulate([1] * 4, [1] * 3, [0] * 3)[-1] == 6
+assert simulate([80 * M], [10 * M] * 3, [0] * 3)[-1] == 24 and simulate([8000] * 10_000, [10 * M] * 3, [0] * 3)[-1] == F(80_016, 10_000)

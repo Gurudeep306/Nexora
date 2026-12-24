@@ -14,32 +14,87 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch01_lessons.py, ch01_tricks.py and ch01_practice.py, with a simulator of the links in _lib_delay.py."
   - "PYQs: src/gate/questions.json (cn/datalink); every key derived again in _checks/cn/ch01_pyqs.py."
   - "Facts checked against Kurose and Ross, Computer Networking, section 1.4, and Peterson and Davie, Computer Networks: A Systems Approach, section 1.5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A packet can be late for four reasons, and each has its own cause and its own cure. This lesson builds the two formulas on
-which half of all network numericals stand, and shows the two delays that depend on other people.
+On a call with somebody in America you both start to talk at the same moment, again and again. You buy a line that is ten times as fast. It still happens. Why?
+
+A packet can be late for four reasons, and each has its own cause and its own cure. Half of all numericals in networks stand on the two formulas of this lesson.
 
 Scope: **GATE 2027** (performance metrics of switching).
 
+:::why{#why}
+- **The problem:** A word, a film and a click in a game all have to arrive in time. Somebody must be able to say when, before the line is built.
+- **The obvious way:** Call it all “speed”, and buy more of it.
+- **Where it hurts:** A server is 13,000 km away. A signal in glass needs 65 ms for that, one way, at 10 Mbps and at 10 Gbps alike. The money is gone and the delay is still there.
+- **The idea:** Cut the delay into parts, and ask of each part what makes it long.
+:::
+
+:::terms{#terms}
+- **Rate $R$:** How many bits a sender puts on the link in one second. Also called bandwidth.
+- **Signal speed $v$:** How far a bit moves in one second: about 200,000 km in cable and glass.
+- **Transmission delay $T_t$:** The time to put the whole packet on the link.
+- **Propagation delay $T_p$:** The time one bit is on the way.
+- **Queuing delay:** The time a packet waits behind others.
+- **Processing delay:** The time a router needs to read the header and choose the way.
+- **ms, µs, ns:** A thousandth, a millionth and a billionth of a second.
+:::
+
+## A faster gate, the same road
+
+Two of the four parts are mixed up all the time. Six cars show the difference.
+
+:::machine{#fig-toll spec="cn-01-story-toll" depth="quick"}
+:::
+
+- The cars are the **bits** of one packet, and the gate is the **sender**. A faster line is a faster gate.
+- The road is the **cable**. Its length and the speed on it do not care about the gate.
+- A long file is a long row of cars: then the gate rules. A click is one car: then the road rules.
+
+## Build the total time
+
+Each guess fails in one case, and the case shows what is missing.
+
+1. **“Data arrives at once.”** *Fails:* a film of 1 GB does not.
+2. **Size divided by rate.** *Fails:* a tiny question to America still takes over 100 ms there and back.
+3. **Add distance divided by signal speed.** *Fails:* at night this is right, and in the evening the same packet comes later.
+4. **Add the wait behind other packets.** *Fails:* nearly nothing now. A small rest stays even on an empty line.
+5. **Add the time the router needs to think.** Now the sum is right.
+
+:::world{#world}
+- **`ping`:** It shows the time there **and** back for a tiny packet. Try a server in your city and one on another continent: the difference is the road.
+- **A speed test:** It shows the rate $R$. Buying more changes this number and hardly changes `ping`.
+- **A reporter over satellite:** The pause before each answer is the way up to 36,000 km and down again. No faster camera removes it.
+- **The evening:** When `ping` is 20 ms at noon and 200 ms at nine, the rest is waiting in queues.
+:::
+
 ## Four reasons to be late
 
-Think of cars at a toll gate. One car passes at a time: **transmission**. The road behind the gate has a length:
-**propagation**. Cars in front of you: **queuing**. The clerk reads your ticket: **processing**.
+Now with their names. One car passes the gate at a time: **transmission**. The road behind it has a length: **propagation**. Cars stand in front of you: **queuing**. The clerk
+reads your ticket: **processing**.
 
 :::machine{#fig-one spec="cn-01-delay" depth="quick"}
 :::
 
+:::intuition{#picture title="Keep this picture" depth="quick"}
 A faster gate does not shorten the road. That one sentence answers many questions.
+:::
 
 ## Transmission or propagation?
+
+**Picture it:** a tap stands at the start of a long, empty pipe, and your glass at its end. The length of the pipe decides when the **first** drop comes. How wide the
+tap is open decides how fast the glass then fills.
+
+- Putting the bits on the link takes longer for a large packet and a slow line.
+- Crossing the link takes longer for a long cable. One bit needs as long as a million.
 
 :::machine{#fig-link spec="cn-01-link" depth="quick"}
 :::
 
 **Rule:** $T_t = L / R$ (bits over bits per second) and $T_p = d / v$ (metres over metres per second).
 
-Size and rate make $T_t$. Distance and material make $T_p$. Neither changes the other.
+In words: how often does one second of sending fit into the packet, and how often does one second of travelling fit into the way? Size and rate make $T_t$. Distance and material
+make $T_p$. Neither changes the other.
 
 ::::example{#ex-link level="easy" title="Both delays of one packet" depth="quick"}
 1500 bytes, 10 Mbps, 2000 km, signal speed $2 \times 10^8$ m/s.
@@ -138,12 +193,17 @@ At the moment the last bit leaves the sender, where is the first bit: (i) if $T_
 
 ## When has the whole packet arrived?
 
-A packet has arrived when its **last** bit has. That bit first waits for all the others to leave, then it travels.
+**Picture it:** a train is so long that its engine reaches the next station while the last coach still stands in this one. Has the train arrived? Not before the last coach is in.
+
+- A packet is such a train of bits. It has arrived when its **last** bit has.
+- That bit first waits for all the others to leave, then it travels:
 
 :::machine{#fig-space spec="cn-01-space" depth="quick"}
 :::
 
 **Rule:** $T = T_t + T_p$ for one packet on one link.
+
+The two are added, because the last bit does one after the other. On a long wire $T_p$ is nearly everything, on a slow line $T_t$ is.
 
 ::::example{#ex-arrive level="medium" title="Packet and answer" depth="quick"}
 A sends 1000 bytes at 1 Mbps over 1000 km. B answers at once with 100 bytes. When does A have the answer?
@@ -226,14 +286,18 @@ $8 \times 9 \times 10^{12}$ / 36,000.
 
 ## How many bits are on the wire?
 
-A long wire holds many bits at once, like a pipe holds water.
+**Picture it:** you turn off the tap of a garden hose, and water still comes out at the other end. It was in the hose already. Bits that have left the sender
+and have not arrived yet are **inside** the wire too.
+
+- A longer hose holds more, because a bit stays in it for longer.
+- A faster sender packs the bits closer together, so more of them fit.
 
 :::machine{#fig-wire spec="cn-01-wire" depth="quick"}
 :::
 
 **Rule:** a full wire holds $R \times T_p$ bits, and one bit is $v / R$ metres long.
 
-This number decides how much a sender must send before the first answer can come. Flow control begins with it.
+Read it as “rate times time in the wire”. It decides how much a sender must send before the first answer can come. [Flow control](lesson:stop-and-wait) begins with it.
 
 ::::example{#ex-wire level="easy" title="A full wire" depth="quick"}
 How many bits fit on 1000 km at 1 Gbps, speed $2 \times 10^8$ m/s?
@@ -309,12 +373,18 @@ $T_p$ = 1.5 ms, so the wire holds 1500 bits.
 
 ## Which delay grows with the traffic?
 
-Transmission, propagation and processing are the same for you at night and at noon. **Queuing** is not.
+**Picture it:** a shop has one till. When a customer comes every two minutes and needs one, nobody waits. When they come nearly as fast as the till can work, the row gets long.
+When they come faster, it grows until the shop closes.
+
+- Transmission, propagation and processing are the same for you at night and at noon.
+- **Queuing** is not. It depends on how close the traffic comes to what the link can take:
 
 :::machine{#fig-load spec="cn-01-load" depth="quick"}
 :::
 
 **Rule:** the load is $I = L a / R$ for a packets each second. At $I > 1$ the queue grows without end.
+
+Above the line stand the bits that come in a second, below it the bits that can leave. At 0.5 the link rests half of the time. Close to 1 it has hardly a pause to catch up.
 
 ::::example{#ex-load level="medium" title="Too much for the link?" depth="quick"}
 900 packets of 1000 bytes reach a link of 8 Mbps every second. What is the load?

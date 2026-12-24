@@ -1,0 +1,168 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "When do you call the restaurant again?",
+  "hint": "Which sign comes earlier than the clock?",
+  "data": {
+    "nodes": [
+      {
+        "id": "shop",
+        "part": "shop",
+        "name": "Restaurant",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "n",
+        "part": "person",
+        "name": "Neighbour",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "shop",
+        "b": "you"
+      },
+      {
+        "a": "shop",
+        "b": "n"
+      }
+    ],
+    "steps": [
+      {
+        "title": "You order dinner by phone",
+        "why": "It usually takes about 30 minutes. Nobody will call you if the order gets lost.",
+        "notes": {
+          "you": "0 min"
+        },
+        "packets": [
+          {
+            "id": "o",
+            "at": [
+              "shop",
+              "you",
+              0.5
+            ],
+            "name": "order",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Impatient: you call again after 5 minutes",
+        "why": "The first dinner was on its way. Now a second one comes, and you pay for both.",
+        "result": "too early: twice",
+        "notes": {
+          "you": "5 min"
+        },
+        "packets": [
+          {
+            "id": "d",
+            "at": [
+              "shop",
+              "you",
+              0.7
+            ],
+            "name": "dinner"
+          },
+          {
+            "id": "e",
+            "at": [
+              "shop",
+              "you",
+              0.25
+            ],
+            "name": "dinner",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Patient: you wait three hours",
+        "why": "This time the order really was lost. You find out at midnight.",
+        "result": "too late: hungry",
+        "notes": {
+          "you": "180 min"
+        },
+        "packets": [
+          {
+            "id": "o",
+            "at": [
+              "shop",
+              "you",
+              0.5
+            ],
+            "name": "order",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Clever: use what you know",
+        "why": "The last orders took 28, 31, 30 and 34 minutes. So 40 is a good moment: a little more than usual, and more still if the times jump about.",
+        "notes": {
+          "you": "call at 40 min"
+        },
+        "packets": [],
+        "tones": {
+          "you": "done"
+        }
+      },
+      {
+        "title": "A sign that comes even earlier",
+        "why": "Your neighbour ordered after you, and is already eating. So the kitchen works and the road is open. Only yours is missing.",
+        "notes": {
+          "n": "already eating",
+          "you": "20 min"
+        },
+        "packets": [
+          {
+            "id": "d",
+            "at": [
+              "shop",
+              "n",
+              0.6
+            ],
+            "name": "dinner",
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "title": "So you call at once",
+        "why": "You do not wait for the 40 minutes. If others behind you are served, your order is lost.",
+        "result": "a clock, and a quicker sign",
+        "notes": {
+          "you": "call now"
+        },
+        "packets": [
+          {
+            "id": "o",
+            "at": [
+              "shop",
+              "you",
+              0.5
+            ],
+            "name": "order",
+            "tone": "now"
+          }
+        ]
+      }
+    ]
+  }
+}

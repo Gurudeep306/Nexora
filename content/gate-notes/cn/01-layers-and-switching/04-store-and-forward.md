@@ -14,30 +14,86 @@ sources:
   - "Nexora's own text, examples and figures. Every formula agrees with a simulator of store-and-forward routers on 1,500 random networks (_checks/cn/layers_switching_plan.py); the numbers are worked out by ch01_lessons.py, ch01_tricks.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cn/layering, cn/datalink); every key derived again in _checks/cn/ch01_pyqs.py."
   - "Facts checked against Kurose and Ross, Computer Networking, sections 1.3 and 1.4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A file is cut into packets, and the packets cross one router after another. You will be able to give the time for any file
-over any chain of links in one line, and to say where each term comes from.
+No large file ever crosses the Internet in one piece. A film leaves its server as hundreds of thousands of small packets, and each has to be labelled and counted. Why take
+that trouble?
+
+You can give the [delay](lesson:delay) of one packet on one link. Now there are many packets and many links. At the end you give the time for any file over any
+chain of links in one line, and say where each term comes from.
 
 Scope: **GATE 2027** (packet switching, performance metrics).
 
+:::why{#why}
+- **The problem:** An album of 10 MB must cross three links of 10 Mbps, with a router between each two.
+- **The obvious way:** Send it as one piece. Each router takes it, checks it, and passes it on.
+- **Where it hurts:** One link needs 8 seconds for it. So three links need 24, and at any moment two of them stand idle. One wrong bit, and all of it goes again.
+- **The idea:** Cut it into 10,000 packets. While the first is on the third link, others are on the second and the first. Now it takes about 8 seconds in all.
+:::
+
+:::terms{#terms}
+- **Store and forward:** A router takes in the whole packet before it sends the first bit on.
+- **Hop:** One link on the way. With $h$ links there are $h - 1$ routers.
+- **Pipeline:** Several stations work at once, each on another piece.
+- **Bottleneck:** The slowest link of a way.
+- **Header $H$:** The bytes each packet carries in addition to its data.
+- **$N$:** The number of packets.
+:::
+
+## One piece or four?
+
+The same file, the same three links, twice:
+
+:::machine{#fig-pieces spec="cn-01-story-pieces" depth="quick"}
+:::
+
+- In one piece only **one** link works at a time.
+- In small pieces **all** links work at the same time, each on another piece. No link became faster.
+
+## Cut it yourself
+
+How far should you cut? Each choice has a weak side.
+
+1. **Do not cut.** *Fails:* the whole file waits at every router.
+2. **Cut in two.** Better: while the second half enters, the first moves on. *Fails:* half a file still waits at every router.
+3. **Cut very small**, one byte each. *Fails:* every piece needs its own label of 40 bytes or more. Now the links carry labels.
+4. **Something in between.** There is a best size, and this lesson finds it.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Three people wash, dry and put away the plates. Nobody waits until all plates are washed. After the first plate has gone through all hands, each moment one more is done.
+:::
+
+:::world{#world}
+- **Your own packets:** Most of the full packets of a download are about 1500 bytes long. Ethernet carries no more in one frame.
+- **`tracert example.com`:** It lists the routers of a way. Each of them stores and forwards.
+- **Wi-Fi at home:** The line brings 300 Mbps and the Wi-Fi in the far room 40. Your download gets 40: the slowest link rules.
+- **Not everywhere:** Some fast switches begin to send before the frame is complete (cut-through). A question means store and forward unless it says so.
+:::
+
 ## A router needs the whole packet first
 
-A router checks a packet before it passes it on, so it must have the last bit before it sends the first one:
-**store and forward**. Watch three packets do this in the course's network.
+Why does a router not pass on each bit as it comes? It checks a packet first, and damage shows only when the last bit is there. So it must have the last bit
+before it sends the first one: **store and forward**.
+
+Watch three packets do this in the course's network.
 
 :::machine{#fig-three spec="cn-01-three" depth="quick"}
 :::
 
 ## N packets, equal links
 
-The first packet pays a transmission on **every** link. The others are close behind it: while P1 is on link 2, P2 is on link 1.
+**Picture it:** think of the plates again. The first plate needs all three people, one after the other. After that a plate is finished each time the washer has washed one more.
+
+- The first packet pays a transmission on **every** link.
+- The others are close behind it: while P1 is on link 2, P2 is on link 1. So each of them adds only one more.
 
 :::machine{#fig-stairs spec="cn-01-stairs" depth="quick"}
 :::
 
 **Rule:** $T = (N + h - 1)\,T_t + h\,T_p + (h - 1)\,T_{proc}$ with h links and N equal packets.
+
+In words: h transmissions for the first packet, and one more for each of the N − 1 behind it. With N = 1 it is one packet that pays every link. With one link it is simply N transmissions.
 
 ::::example{#ex-stairs level="medium" title="Four packets, two routers" depth="quick"}
 4 packets of 1000 bits, 3 links of 1 Mbps, 2 ms of wire on each.
@@ -131,12 +187,17 @@ All bits once: 2.5 s. The **largest** packet once more on each further link: 2 �
 
 ## One packet, ten or twenty?
 
-Cutting lets the links work at the same time. But every piece brings its own header.
+**Picture it:** you move house with a small van. One huge load blocks the stairs for an hour. A hundred tiny loads mean a hundred trips up and down. So you try a few sizes and compare.
+
+- Cutting lets the links work at the same time, so it saves time.
+- But every piece brings its own header, so it also costs time:
 
 :::machine{#fig-race spec="cn-01-race" depth="quick"}
 :::
 
 **Rule:** compare $(N + h - 1) \times (\text{data in a packet} + H)$. The rate cancels.
+
+The first factor grows when you cut more, the second one shrinks. That is why neither end wins.
 
 ::::example{#ex-race level="medium" title="One or four?" depth="quick"}
 800 bytes over 3 links, 50 bytes of header: one packet, or four?
@@ -213,12 +274,18 @@ A file of 900 bytes crosses 3 links with 100 bytes of header per packet. Which t
 
 ## The best packet size
 
-Small packets waste headers, large ones wait too long at each router. Somewhere between, the sum is lowest.
+**Picture it:** you do not want to try 1, 2, 3, … pieces for every file. Two costs pull in opposite directions, and where they balance you have the answer at once.
+
+- Small packets waste headers: M / x packets, each with H bytes.
+- Large packets wait long: each of the h − 1 routers holds one full packet.
+- Somewhere between, the sum is lowest:
 
 :::machine{#fig-best spec="cn-01-best" depth="quick"}
 :::
 
 **Rule:** $x = \sqrt{\dfrac{M H}{h - 1}}$ bytes of **data** in each packet. The packet itself has $x + H$.
+
+A longer header asks for larger packets, because each label must pay off. More routers ask for smaller ones, because each of them waits for a full packet.
 
 ::::example{#ex-best level="medium" title="Three links" depth="quick"}
 M = 200 bytes, H = 4 bytes, 3 links. What is the best packet size?
@@ -303,12 +370,18 @@ x = 5: 15 × 7 = 105. x = 6: 13 × 8 = 104. x = 10: 9 × 12 = 108.
 
 ## Links of different speed
 
-Behind the slowest link packets come out one slow transmission apart. No fast link after it can close the gaps.
+**Picture it:** a wide road narrows to one lane at a bridge, and is wide again behind it. The cars leave the bridge one by one, with gaps between them. The wide road behind it
+is nearly empty.
+
+- Behind the slowest link packets come out one slow transmission apart.
+- No fast link after it can close the gaps:
 
 :::machine{#fig-slow spec="cn-01-slow" depth="quick"}
 :::
 
 **Rule:** $T = \sum \dfrac{L}{R_i} + \sum T_p + (N - 1)\dfrac{L}{R_{min}}$. For a large file, T ≈ file / $R_{min}$.
+
+In words: the first packet pays every link and every wire, and each later one pays the slowest link once. With many packets the last part is nearly everything.
 
 ::::example{#ex-slow level="medium" title="The slow one in the middle" depth="quick"}
 3 packets of 1000 bits over 1 Mbps, 100 kbps and 1 Mbps.

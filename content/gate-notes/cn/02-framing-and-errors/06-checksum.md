@@ -18,13 +18,60 @@ sources:
 updated: "2026-12-23"
 ---
 
-A CRC suits hardware, which sees the bits pass one after another. IP, UDP and TCP are worked out by software, and a processor would rather add
-whole words. The Internet checksum is a sum of 16-bit words with one odd rule for the carry. GATE 2027 names error detection, and the
-IP header carries this sum.
+Every link on the way tests its frames with a [CRC](lesson:crc). Yet a packet can still be damaged: inside a router, between two links, where no CRC watches. The two ends want a test of
+their own, and they have only a program to do it.
+
+:::why{#why}
+- **The problem:** A router takes a packet out of one frame, keeps it in its memory, and puts it into a new frame with a new CRC. A bit that flips in the memory gets a perfect CRC.
+- **The obvious way:** Let the two ends compute one more CRC, in software.
+- **Where it hurts:** A program without special help goes through it bit by bit. A packet of 1500 bytes has 12,000 bits, and in the 1980s that took far too long.
+- **The idea:** A processor adds two whole words in one step. So add the packet up, 750 words of 16 bits, and send the sum along.
+:::
+
+:::terms{#terms}
+- **Word:** A group of $n$ bits that the processor handles in one step. For the Internet it is 16 bits.
+- **Carry:** The 1 that falls out at the front when a sum needs one bit more than there is room for.
+- **Complement:** Turn every bit round, 0 to 1 and 1 to 0.
+- **Checksum:** The complement of the sum. It travels in the header.
+- **Hexadecimal:** Four bits written as one digit, 0 to 9 and A to F. A word of 16 bits has four digits.
+:::
+
+## A bill with its total
+
+:::machine{#fig-bill spec="cn-02-story-bill" depth="quick"}
+:::
+
+- One wrong price always shows.
+- Prices in another order, or two mistakes that cancel, do not show.
+- In return the test costs almost nothing.
+
+## From a total to the Internet checksum
+
+1. **Add all words and send the sum.** *Fails:* the sum of many words needs more than 16 bits, and the field has only 16.
+2. **Throw the carry away.** *Fails:* the front bit of the words is watched badly now. If it flips in two words, the change falls out at the front unseen.
+3. **Add the carry again at the end.** Nothing is thrown away any more, and every place in the word is watched equally well.
+4. **Send the sum with all bits turned round.** Now the receiver adds everything, the checksum too, and good data gives only 1s. It needs no search for the field and no comparison.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A clock face. If you go past 12, you begin again at 1 and lose nothing. The carry that goes round to the end does the same with a 16-bit word.
+:::
+
+:::world{#world}
+- **`ping`:** Every message it sends carries this checksum.
+- **Wireshark:** This packet viewer shows the checksum of each IP, TCP and UDP header.
+- **Your network card:** Today it often does the adding itself. So on the sending computer a viewer may show a checksum that is not filled in yet.
+- **IPv6 has none:** Its designers left the test to the links below and to TCP and UDP above.
+:::
+
+GATE 2027 names error detection. The IP header carries this sum, so you will meet it again there.
 
 ## Add words, wrap the carry
 
-Cut the data into words of $n$ bits and add them. A carry that falls out at the front is added again at the end. Then turn every bit round:
+**Picture it:** you are the program that gets a packet and must fill in its checksum. You see a row of words.
+
+- Cut the data into words of $n$ bits and add them.
+- A carry that falls out at the front is added again at the end.
+- Then turn every bit round. That is the checksum:
 
 :::machine{#fig-sum spec="cn-02-sum" depth="quick"}
 :::
@@ -34,6 +81,8 @@ $$C = (2^n - 1) - S \qquad S = \text{sum of the words, each carry added at the e
 
 The receiver adds all words **and** $C$. It must get only 1s. Expecting 0 without turning the bits round is the usual mistake.
 :::
+
+In words: the checksum is what is missing to a word of only 1s. Add it, and nothing is missing any more. With 16 bits that word is `FFFF`.
 
 ::::example{#ex-three-words level="medium" title="Three words of 16 bits" depth="quick"}
 Find the checksum of `8A3C 9512 4001`.
@@ -179,6 +228,11 @@ Both checksums are `B5C4`.
 :::
 
 ## Checksum or CRC: who uses what?
+
+**Picture it:** two inspectors. One stands at every road and looks closely at each truck, with a machine. The other sits at the destination and counts the boxes. Neither makes the other needless:
+
+- The CRC works on one link, in hardware, and catches bursts.
+- The checksum works from one end to the other, in software, and catches what happened in between.
 
 The same damage, tested twice:
 

@@ -17,12 +17,60 @@ sources:
 updated: "2026-12-24"
 ---
 
-IP brings a packet to a machine. A machine runs many programs. By the end you can say which program gets a segment, read the 8 bytes of
-UDP, compute its checksum, and choose between TCP and UDP.
+Music plays, a chat is open, and the browser loads a page. All three get their data through one cable to one address. Why does the song never end up in the chat?
 
-**GATE support.** The 2027 syllabus names TCP and sockets; both stand on the ports of this lesson.
+**GATE support.** The 2027 syllabus names TCP and sockets; both stand on the ports of this lesson. It opens the chapter on the layer *between* the network and the programs. First the doors, then the calls a
+program makes, then TCP piece by piece.
+
+:::why{#why}
+- **The problem:** [IP](lesson:ip-header) brings packets from machine to machine. But a machine runs dozens of programs, and each wants only its own data.
+- **The obvious way:** Give every packet to every program, and let each pick out what is meant for it.
+- **Where it hurts:** 50 programs would look at 1,000 packets a second, and each could read the data of all the others.
+- **The idea:** Write a second, small number into each packet: the door behind which the right program waits.
+:::
+
+:::terms{#terms}
+- **Transport layer:** The part of the system that brings data from program to program. TCP and UDP are its two protocols.
+- **Port:** A number from 0 to 65535 that stands for one door of a machine.
+- **Socket:** The door itself, seen by the program: it reads and writes there.
+- **Segment, datagram:** What TCP and what UDP hand to IP: a header and data.
+- **Checksum:** A small sum over the data. If it does not fit at the other end, something was damaged.
+:::
+
+## A letter without a room number
+
+The same trouble exists on paper. Three hundred students share one address.
+
+:::machine{#fig-hostel spec="cn-09-story-hostel" depth="quick"}
+:::
+
+- The address and the room are two questions, and **two different people** answer them: the post and the gate.
+- So the post needs no list of rooms. In a network, the routers need to know nothing about your programs.
+
+## From “just deliver it” to two protocols
+
+1. **Add only the port.** Data goes to the right program and that is all. *Fails:* damaged data is handed over as if it were good.
+2. **Add a checksum.** Damaged data is thrown away. That is **UDP**, 8 bytes and finished. *Fails:* what is thrown away or lost stays lost, and the order may change.
+3. **Add numbers, answers and a timer.** Everything arrives, in order. That is **TCP**. *Price:* a greeting before the first byte, and waiting whenever a piece is missing.
+
+Neither is “the better one”. A film needs every byte. A call needs the next word now, not the lost one later.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+UDP is a postcard: written, thrown in, forgotten. TCP is a phone call: first someone picks up, then you talk in order, and you ask again when a word is lost. Both need the room number.
+:::
+
+:::world{#world}
+- **Your own doors:** `netstat -an` lists the open sockets of your computer, on Windows, macOS and most Linux systems. The number behind the last colon or dot is the port.
+- **Web pages:** The server waits at port 443 for HTTPS. Your browser takes any free high port for itself.
+- **DNS:** A name is usually looked up with one UDP datagram there and one back, at port 53.
+- **Calls and games:** They mostly use UDP. A word that comes two seconds late is worth nothing.
+:::
 
 ## What does the transport layer add?
+
+**Picture it:** you are asked what *every* transport protocol must do. Think of the way from the inside. IP has already found the machine. What is the least that is still missing before a program can use the data?
+
+Watch what a port number adds:
 
 :::machine{#fig-ports spec="cn-09-get-port" depth="quick"}
 :::
@@ -116,12 +164,16 @@ Only the client's port can differ: 16384.
 
 ## Which socket gets it?
 
+**Picture it:** a web server has one door, 443, and a thousand visitors at the same time. If the door number were all, their data would be mixed. A DNS server also has one door, but there each question stands alone.
+
 A socket is the place where a program and the network meet. The two protocols look for it in different ways.
 
 :::machine{#fig-sockets spec="cn-09-sockets" depth="quick"}
 :::
 
 **Rule:** UDP looks at **two** values: destination address and port. TCP looks at **four**: source address and port, destination address and port.
+
+So all UDP senders land in one box, and the program reads from whom each datagram came. With TCP every visitor has a box of its own, although all of them use the same server port.
 
 ::::example{#ex-demux level="medium" title="Same port, two clients" depth="quick"}
 A and B both send from port 5000 to a server at port 80. How many sockets receive them with UDP, and how many with TCP?
@@ -208,12 +260,16 @@ The clients' ports are not the server's ports.
 
 ## Header and checksum
 
+**Picture it:** what is the smallest header that does this job? Ask which field you could leave out. Without the ports nobody knows the door. Without the length nobody knows the end. Without the checksum nobody notices damage. So four fields are left, 2 bytes each.
+
 :::machine{#fig-udp spec="cn-09-udp" depth="quick"}
 :::
 
 **Rule:** $\text{Length} = 8 + \text{data}$, so the smallest value is 8.
 
 **Rule:** $\text{data}_{\max} = 65535 - 20 - 8 = 65507$ bytes over IPv4.
+
+The length counts the header too. An empty datagram has length 8, not 0. At the other end 16 bits stop at 65535, and the IP header needs its 20 bytes as well.
 
 TCP and UDP use the same checksum. A sum is easy to compute and to check, and it finds every single wrong bit.
 
@@ -343,6 +399,10 @@ Only **(ii)**.
 :::
 
 ## TCP or UDP?
+
+**Picture it:** you write a program and must choose. A bank transfer with a missing digit is a disaster. A video call that stops for half a second to repeat a lost picture is annoying.
+
+The data decides, not the taste.
 
 Ask what the program cannot live without. Then only one protocol is left.
 

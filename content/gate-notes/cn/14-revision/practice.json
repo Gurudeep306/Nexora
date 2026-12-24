@@ -1,5 +1,988 @@
 [
  {
+  "id": "nx-cn-14-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The host 172.16.5.9/22 sends a datagram of 2,000 bytes over a 10 Mbps link with an MTU of 700 bytes. Which values do you need for the **number of fragments**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "/22"
+   },
+   {
+    "l": "B",
+    "t": "2,000 bytes"
+   },
+   {
+    "l": "C",
+    "t": "10 Mbps"
+   },
+   {
+    "l": "D",
+    "t": "700 bytes"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Fragments depend on two sizes: what must be carried, and what fits into one frame.",
+   "The prefix is for questions about the network, the rate for questions about time."
+  ],
+  "concept": "Cross out what the last sentence does not ask for.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "The rate tells how long the fragments take, not how many there are."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The prefix says where the packet goes. It has no part in its size."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "trick-last"
+  ],
+  "revise": "fragmentation",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Frames have 4,000 bits, the link carries 2 Mbps, and one way takes 8 ms. ACKs take no time. Selective Repeat shall keep the link busy all the time. How many **bits** does the sequence number need at least?",
+  "answer": 5,
+  "solution": [
+   "$T_t = 4000 / 2000 = 2$ ms, $a = 4$.",
+   "The cycle holds $1 + 8 = 9$ frames, so the window is 9.",
+   "Selective Repeat needs numbers for two windows: 18. $2^4 = 16$ is too small, $2^5 = 32$ is enough."
+  ],
+  "concept": "Cycle, window, numbers, bits: in this order.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is right for Go-Back-N with its 10 numbers. Selective Repeat needs $2W = 18$."
+   },
+   {
+    "answer": 3,
+    "why": "$1 + a = 5$ forgets the way back."
+   }
+  ],
+  "blocks": [
+   "fig-link",
+   "trick-cycle"
+  ],
+  "revise": "selective-repeat",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A shared cable becomes twice as long. Frame size and rate stay. Which efficiency does **not** change?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Stop-and-Wait"
+   },
+   {
+    "l": "B",
+    "t": "CSMA/CD"
+   },
+   {
+    "l": "C",
+    "t": "Slotted ALOHA, with the slot fitted to the frame"
+   },
+   {
+    "l": "D",
+    "t": "Polling"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A longer cable makes $T_p$ and $a$ larger.",
+   "Stop-and-Wait waits $2T_p$ for each ACK. In CSMA/CD the news of a collision needs longer. Polling pays the way for every station.",
+   "Slotted ALOHA at its best gives $1/e$. No $a$ stands in it."
+  ],
+  "concept": "Ask what each method waits for.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Listening helps on a short cable. On a longer one the news comes later."
+   },
+   {
+    "answer": "A",
+    "why": "The ACK still has to come back."
+   }
+  ],
+  "blocks": [
+   "fig-compare",
+   "ex-tenth"
+  ],
+  "revise": "aloha",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The last host in the network of 10.20.77.4/19 has the address 10.20.$x$.254. What is $x$?",
+  "answer": 95,
+  "solution": [
+   "19 = 16 + 3: the mask ends in the third octet, with the value 224. The step is 32.",
+   "$77 \\div 32 = 2$, so the network begins at 64.",
+   "The next one begins at 96. The block ends at 95.255, and the last host is 95.254."
+  ],
+  "concept": "One before the next multiple of the step.",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "There the block begins."
+   },
+   {
+    "answer": 96,
+    "why": "There the next block begins."
+   },
+   {
+    "answer": 77,
+    "why": "77.254 lies in the block, but the block goes on."
+   }
+  ],
+  "blocks": [
+   "fig-block",
+   "trick-divide"
+  ],
+  "revise": "subnetting",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A packet passes 3 switches and 4 routers. One of the four routers also runs a NAT. How many different **source MAC addresses** does the packet show on its way?",
+  "answer": 5,
+  "solution": [
+   "The host sends the first frame with its own MAC address.",
+   "Each of the 4 routers builds a new frame, with the address of its own port as the source.",
+   "A switch changes nothing, and the NAT is one of the four."
+  ],
+  "concept": "One frame for the host, one for each router.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "The switches pass frames on. They never write their own address into them."
+   },
+   {
+    "answer": 4,
+    "why": "The first frame comes from the host."
+   }
+  ],
+  "blocks": [
+   "fig-hops",
+   "trick-routers"
+  ],
+  "revise": "arp",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "TCP Reno: the timer runs out when cwnd is 24 MSS. No further losses. After how many RTT, counted from the restart at 1 MSS, is cwnd **24 MSS again**?",
+  "answer": 16,
+  "solution": [
+   "The timeout sets ssthresh to 12 and cwnd to 1.",
+   "1, 2, 4, 8, and then 12, because slow start stops at ssthresh: 4 RTT.",
+   "From 12 to 24 it is one MSS for each RTT: 12 RTT."
+  ],
+  "concept": "Double up to ssthresh, then count one by one.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is the way after three duplicates, which begins at 12. After a timeout it begins at 1."
+   },
+   {
+    "answer": 5,
+    "why": "Slow start does not go on to 24. It ends at half the old window."
+   }
+  ],
+  "blocks": [
+   "fig-two",
+   "trick-jumps"
+  ],
+  "revise": "congestion-control",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "From which field does a switch **learn** where a machine is?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Source MAC address"
+   },
+   {
+    "l": "B",
+    "t": "Target MAC address"
+   },
+   {
+    "l": "C",
+    "t": "Source IP address"
+   },
+   {
+    "l": "D",
+    "t": "TTL"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The frame came in at a port, and the machine that sent it is named in the source address.",
+   "So the source address and the port go into the table. The target address is only looked up."
+  ],
+  "concept": "Learn from the source, look up the target.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "With the target address the switch asks its table. It does not yet know where that machine is."
+   },
+   {
+    "answer": "C",
+    "why": "A switch does not open the IP packet."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "hubs-and-switches",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A code has the words 00000, 01011, 10101 and 11110. How many bit errors in one word does it **always detect**?",
+  "answer": 2,
+  "solution": [
+   "Compare the words in pairs: the distances are 3, 3, 4, 4, 3 and 3.",
+   "The smallest is 3. Two errors never turn one word into another, three can."
+  ],
+  "concept": "Detect up to $d - 1$ errors.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Three errors can lead exactly to another word."
+   },
+   {
+    "answer": 1,
+    "why": "One error can be **corrected**: $(3-1)/2$."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "hamming-distance",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q09",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A router without NAT passes a packet on. Which fields are **different** afterwards?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Source MAC address"
+   },
+   {
+    "l": "B",
+    "t": "TTL"
+   },
+   {
+    "l": "C",
+    "t": "Source IP address"
+   },
+   {
+    "l": "D",
+    "t": "Checksum in the IPv4 header"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The router builds a new frame: its own port is the new source MAC address.",
+   "It takes 1 from the TTL. The header has changed, so its checksum changes too.",
+   "The source IP address stays: the target must know whom to answer."
+  ],
+  "concept": "New frame, TTL − 1, new header checksum.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B"
+    ],
+    "why": "The checksum covers the TTL. If one changes, so does the other."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Only a NAT writes a new source IP address."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "ip-header",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q10",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A TCP segment has the sequence number 4001 and carries 600 bytes. Everything before it has arrived too. Which **ACK number** comes back?",
+  "answer": 4601,
+  "solution": [
+   "The segment holds the bytes 4001 to 4600.",
+   "The ACK names the next byte that is expected."
+  ],
+  "concept": "ACK = number of the next byte.",
+  "common_wrong": [
+   {
+    "answer": 4600,
+    "why": "This byte has already arrived. The ACK names the one after it."
+   },
+   {
+    "answer": 4002,
+    "why": "TCP counts bytes, not segments."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "tcp-segment",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q11",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which protocol normally sends a short question in **one UDP datagram**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "DNS"
+   },
+   {
+    "l": "B",
+    "t": "HTTP/1.1"
+   },
+   {
+    "l": "C",
+    "t": "SMTP"
+   },
+   {
+    "l": "D",
+    "t": "FTP"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "A DNS question and its answer are short. A connection would cost more than the question itself.",
+   "The other three open a TCP connection first."
+  ],
+  "concept": "A short question with a short answer goes over UDP.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "HTTP/1.1 needs all bytes in order, so it uses TCP."
+   },
+   {
+    "answer": "C",
+    "why": "A mail must arrive complete. SMTP uses TCP."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "dns",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q12",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The data 110101 is sent with a CRC. The generator is $x^3 + x + 1$. Which bits are **added** at the end?",
+  "options": [
+   {
+    "l": "A",
+    "t": "101"
+   },
+   {
+    "l": "B",
+    "t": "111"
+   },
+   {
+    "l": "C",
+    "t": "011"
+   },
+   {
+    "l": "D",
+    "t": "110"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The generator is 1011. Its degree is 3, so append three zeros: 110101000.",
+   "Divide with XOR. The remainder is 111.",
+   "Check: 110101111 divided by 1011 leaves 000."
+  ],
+  "concept": "Append as many zeros as the degree.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Four zeros were appended: that is the length of the generator, not its degree."
+   },
+   {
+    "answer": "C",
+    "why": "The division stopped one step too early."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "crc",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q13",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cable with CSMA/CD is 200 m long. The rate is 1 Gbps, and signals travel at $2 \\times 10^8$ m/s. How many **bytes** must a frame have at least?",
+  "answer": 250,
+  "solution": [
+   "One way: $200 / (2 \\times 10^8) = 1$ µs.",
+   "There and back: 2 µs. In this time $2 \\times 10^{-6} \\times 10^9 = 2000$ bits leave the sender.",
+   "2000 bits are 250 bytes."
+  ],
+  "concept": "The sender must still be sending when the news comes back.",
+  "common_wrong": [
+   {
+    "answer": 125,
+    "why": "This counts one way. The news must also come back."
+   },
+   {
+    "answer": 2000,
+    "why": "These are bits."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "csma-cd",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An IPv4 datagram of 4,000 bytes with a header of 20 bytes meets an MTU of 1,500 bytes. What stands in the **offset** field of the third fragment?",
+  "answer": 370,
+  "solution": [
+   "1500 − 20 = 1480 bytes of data fit into one fragment, and 1480 is a multiple of 8.",
+   "Two fragments are in front: 2960 bytes.",
+   "The field counts in steps of 8 bytes: $2960 / 8 = 370$."
+  ],
+  "concept": "Bytes in front, divided by 8.",
+  "common_wrong": [
+   {
+    "answer": 2960,
+    "why": "These are bytes. The field counts in eights."
+   },
+   {
+    "answer": 375,
+    "why": "This took 1500 bytes of data for each fragment and forgot the header."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "fragmentation",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q15",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A router has the routes 10.0.0.0/8 → P, 10.32.0.0/11 → Q, 10.48.0.0/12 → R and 0.0.0.0/0 → S. Where does a packet for **10.50.1.1** go?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P"
+   },
+   {
+    "l": "B",
+    "t": "Q"
+   },
+   {
+    "l": "C",
+    "t": "R"
+   },
+   {
+    "l": "D",
+    "t": "S"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "/8 fits.",
+   "/11 covers 32 to 63 in the second octet: 50 fits.",
+   "/12 covers 48 to 63: 50 fits too, and 12 is the longest."
+  ],
+  "concept": "All that fit, then the longest.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It fits, but a longer prefix fits as well."
+   },
+   {
+    "answer": "D",
+    "why": "The default route is only for packets that fit nowhere else."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "forwarding",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q16",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A page consists of one HTML file and 5 pictures. The browser uses **non-persistent** HTTP, one connection after the other. The RTT is 40 ms. Name lookup and sending times are left out. After how many ms is everything there?",
+  "answer": 480,
+  "solution": [
+   "Each file needs its own connection: one RTT to open it, one for request and answer.",
+   "6 files × 2 RTT = 12 RTT.",
+   "$12 \\times 40 = 480$ ms."
+  ],
+  "concept": "Count round trips first, then multiply.",
+  "common_wrong": [
+   {
+    "answer": 400,
+    "why": "The HTML file needs its two RTT as well."
+   },
+   {
+    "answer": 280,
+    "why": "That is one persistent connection: 1 + 6 RTT."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "http",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q17",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In classic Ethernet a frame has had its **third** collision. From how many values does the station now pick its waiting time?",
+  "answer": 8,
+  "solution": [
+   "After $n$ collisions the station picks from 0 to $2^n - 1$.",
+   "$n = 3$: 0 to 7. These are 8 values."
+  ],
+  "concept": "Each collision doubles the choice.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "7 is the largest value. The 0 counts too."
+   },
+   {
+    "answer": 6,
+    "why": "The choice doubles each time: 2, 4, 8."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "backoff-and-efficiency",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q18",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "How does a TCP Reno sender find out that **the path** is too full?",
+  "options": [
+   {
+    "l": "A",
+    "t": "From the window field of the receiver"
+   },
+   {
+    "l": "B",
+    "t": "From losses that it notices itself"
+   },
+   {
+    "l": "C",
+    "t": "From a message of the full router"
+   },
+   {
+    "l": "D",
+    "t": "From the TTL of the ACKs"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Routers drop packets when their queues are full, and they say nothing.",
+   "The sender sees three duplicate ACKs, or its timer runs out, and takes that as the sign."
+  ],
+  "concept": "The receiver speaks for itself, not for the path.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The window field says how much room the **receiver** has."
+   },
+   {
+    "answer": "C",
+    "why": "IP routers do not have to report a full queue. Reno works without such a message."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "congestion-control",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q19",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which pairs of routes can be joined into **exactly one** larger block?",
+  "options": [
+   {
+    "l": "A",
+    "t": "192.168.4.0/24 and 192.168.5.0/24"
+   },
+   {
+    "l": "B",
+    "t": "192.168.5.0/24 and 192.168.6.0/24"
+   },
+   {
+    "l": "C",
+    "t": "192.168.6.0/24 and 192.168.7.0/24"
+   },
+   {
+    "l": "D",
+    "t": "192.168.4.0/24 and 192.168.5.0/25"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The blocks must have one size and touch, and the first must begin at a multiple of the double size.",
+   "A: 4 is a multiple of 2. It becomes 192.168.4.0/23.",
+   "B: 5 is odd. A /23 cannot begin there.",
+   "C: 6 is a multiple of 2: 192.168.6.0/23.",
+   "D: the sizes are 256 and 128. Together they are no power of two."
+  ],
+  "concept": "One size, neighbours, right start.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "5 and 6 touch, but a /23 begins only at an even number."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "The hole at 5.128 would be claimed as well."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "cidr",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q20",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A line has a bandwidth of 4 kHz. The signal is 15 times as strong as the noise (S/N = 15, not in dB). How many **kbps** are possible at most?",
+  "answer": 16,
+  "solution": [
+   "Noise is given: Shannon, $C = B \\log_2(1 + S/N)$.",
+   "$\\log_2 16 = 4$, and $4 \\times 4 = 16$ kbps."
+  ],
+  "concept": "Noise in the question means Shannon.",
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "$4 \\times 15$ leaves out the logarithm."
+   },
+   {
+    "answer": 32,
+    "why": "The factor 2 belongs to Nyquist."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "channel-capacity",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q21",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Asha sends Ben a contract. Ben must be able to **prove** to a third person that it comes from Asha. With which key does Asha work on the hash?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Asha’s private key"
+   },
+   {
+    "l": "B",
+    "t": "Asha’s public key"
+   },
+   {
+    "l": "C",
+    "t": "Ben’s public key"
+   },
+   {
+    "l": "D",
+    "t": "A key that both share"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Only one key is known to Asha alone: Asha’s private key.",
+   "Everybody can check the result with Asha’s public key."
+  ],
+  "concept": "A proof needs a key that only one person has.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Then only Ben can read it. But anybody could have made it."
+   },
+   {
+    "answer": "D",
+    "why": "Ben knows the shared key too, so Ben could have written the contract."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "signatures-and-firewalls",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q22",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Go-Back-N, window 4, frames 1 to 8. The **third** frame that is sent gets lost, nothing else. The timer runs out only after the sender has sent everything that its window allows. How many frames are sent in total?",
+  "answer": 12,
+  "solution": [
+   "1, 2 and 3 are sent, and 3 is lost. 4, 5 and 6 follow, because the ACKs of 1 and 2 move the window to 3–6.",
+   "The timer of 3 runs out: 3, 4, 5, 6 go again. Then 7 and 8.",
+   "$6 + 4 + 2 = 12$."
+  ],
+  "concept": "The whole window is sent again, from the lost frame on.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "That is Selective Repeat: only frame 3 again."
+   },
+   {
+    "answer": 11,
+    "why": "The window had already moved on: frame 6 was on its way as well."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "go-back-n",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q23",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Distance vector: X reaches its neighbour A at cost 2 and its neighbour B at cost 5. For the target D, A now reports 9 and B reports 4. Which **cost to D** does X write down?",
+  "answer": 9,
+  "solution": [
+   "Over A: $2 + 9 = 11$.",
+   "Over B: $5 + 4 = 9$.",
+   "The smaller sum wins."
+  ],
+  "concept": "Cost to the neighbour plus its report. Then the minimum.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "This is what B needs. X must first get to B."
+   },
+   {
+    "answer": 11,
+    "why": "The link to A is cheaper, but the whole way is not."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "distance-vector",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q24",
+  "type": "NAT",
+  "marks": 2,
+  "text": "TCP Reno starts with cwnd = 1 MSS and ssthresh = 8 MSS. Three duplicate ACKs arrive in the round with cwnd = 12 MSS. How large is cwnd **4 rounds after this one**, in MSS?",
+  "answer": 9,
+  "solution": [
+   "ssthresh becomes 6, and the next round goes on with cwnd = 6.",
+   "Rounds after the loss: 6, 7, 8, 9."
+  ],
+  "concept": "Reno: go on at half, then plus one.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "6 is the first round after the loss, not the fourth. (Tahoe would also have 6 here: 1, 2, 4, 6.)"
+   },
+   {
+    "answer": 10,
+    "why": "The first round after the loss has 6 itself."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "fast-recovery",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q25",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A token bucket holds 2 Mbit and fills at 2 Mbps. The machine can send at 10 Mbps. The bucket is full. For how many **ms** can it send at the full rate?",
+  "answer": 250,
+  "solution": [
+   "In $t$ seconds $10t$ Mbit leave, and $2 + 2t$ Mbit are allowed.",
+   "$10t = 2 + 2t$, so $t = 2 / 8 = 0.25$ s."
+  ],
+  "concept": "New tokens arrive during the burst.",
+  "common_wrong": [
+   {
+    "answer": 200,
+    "why": "This forgets the tokens that arrive while it sends."
+   },
+   {
+    "answer": 1000,
+    "why": "This divides by the filling rate. The bucket empties at the difference of the rates."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "traffic-shaping",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-01-q26",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A /22 is divided for three offices with 500, 200 and 100 hosts. Each office gets the smallest block that is large enough. How many **addresses** of the /22 stay free?",
+  "answer": 128,
+  "solution": [
+   "Network and broadcast address count too: 502, 202 and 102 addresses are needed.",
+   "The blocks have 512, 256 and 128 addresses: 896.",
+   "$1024 - 896 = 128$."
+  ],
+  "concept": "Round each office up to a power of two.",
+  "common_wrong": [
+   {
+    "answer": 224,
+    "why": "$1024 - 800$ gives away exact numbers. A block is always a power of two."
+   },
+   {
+    "answer": 218,
+    "why": "This adds 2 for each office, but does not round up."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "first-link",
+   "first-net"
+  ],
+  "revise": "subnetting",
+  "source": "nexora"
+ },
+ {
   "id": "nx-cn-14-02-q01",
   "type": "MSQ",
   "marks": 1,
@@ -346,6 +1329,339 @@
    "trick-differ"
   ],
   "revise": "sequence-wraparound",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Stop-and-Wait: a frame takes 4 ms, one way 2 ms, and the **ACK takes 2 ms** to send. How many percent of the time does the sender send data?",
+  "answer": 40,
+  "solution": [
+   "The cycle is $4 + 2 + 2 + 2 = 10$ ms.",
+   "$4 / 10 = 40\\%$."
+  ],
+  "concept": "$1/(1 + 2a)$ holds only for an ACK that takes no time.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "$1/(1 + 2a)$ with $a = 0.5$: the ACK is missing."
+   },
+   {
+    "answer": 66.7,
+    "why": "Only one way was counted, and no ACK."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "stop-and-wait",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A router has two routes: 10.1.0.0/24 → P and 10.1.0.128/26 → Q. For how many addresses do packets go to **P**?",
+  "answer": 192,
+  "solution": [
+   "The /24 has 256 addresses.",
+   "The /26 lies inside it and is longer: its 64 addresses go to Q."
+  ],
+  "concept": "A longer prefix cuts a hole.",
+  "common_wrong": [
+   {
+    "answer": 256,
+    "why": "The size of the /24. The longer route takes 64 away."
+   },
+   {
+    "answer": 128,
+    "why": "The /26 has 64 addresses, not 128."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "forwarding",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Between two hosts stand 3 switches and 2 routers. How many **different frames** carry one packet over the way?",
+  "answer": 3,
+  "solution": [
+   "Only a router ends a frame and builds a new one.",
+   "$2 + 1 = 3$."
+  ],
+  "concept": "Count routers, not machines.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This counts the links. A switch passes the same frame on."
+   },
+   {
+    "answer": 4,
+    "why": "This took the switches for the machines that build frames."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "arp",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "On one cable: A is 10.0.0.100/25, B is 10.0.0.130/24. Both have a router. Who sends **directly** to the other?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both"
+   },
+   {
+    "l": "B",
+    "t": "Only A"
+   },
+   {
+    "l": "C",
+    "t": "Only B"
+   },
+   {
+    "l": "D",
+    "t": "Neither"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A: /25 covers 0 to 127. 130 is outside, so A sends to its router.",
+   "B: /24 covers 0 to 255. 100 is inside, so B sends directly."
+  ],
+  "concept": "Each host asks only its own mask.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That holds if both have the same mask."
+   },
+   {
+    "answer": "B",
+    "why": "This took the masks the wrong way round."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "subnetting",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A fragment has the offset 185, carries 1,480 bytes, and MF is 1. It meets a link with an MTU of 620 bytes. (Header: 20 bytes.) What is the **offset of the third piece**?",
+  "answer": 335,
+  "solution": [
+   "600 bytes of data fit, a multiple of 8.",
+   "The third piece has 1200 bytes in front of it, within this fragment: $1200 / 8 = 150$.",
+   "The offset counts from the start of the first datagram: $185 + 150 = 335$."
+  ],
+  "concept": "Offsets go on. They never begin again.",
+  "common_wrong": [
+   {
+    "answer": 150,
+    "why": "This starts at 0, as for a datagram that was never cut."
+   },
+   {
+    "answer": 1385,
+    "why": "The 1200 must be divided by 8 as well."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "fragmentation",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "cwnd is 16 MSS and the window of the receiver is 10 MSS. 6 MSS are on the way without an ACK. How many **more** MSS may the sender send now?",
+  "answer": 4,
+  "solution": [
+   "The smaller window counts: 10.",
+   "6 of them are already used."
+  ],
+  "concept": "Smaller window, minus what is on the way.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This is the whole window. A part of it is used."
+   },
+   {
+    "answer": 1,
+    "why": "The +1 for each RTT is about how cwnd grows."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "tcp-flow-control",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A client sends SYN with the number 700. After the handshake it sends its first 100 bytes. Which **ACK number** answers them?",
+  "answer": 801,
+  "solution": [
+   "The SYN uses up one number: 700.",
+   "The bytes have the numbers 701 to 800.",
+   "The next one expected is 801."
+  ],
+  "concept": "SYN and FIN count as one byte each.",
+  "common_wrong": [
+   {
+    "answer": 800,
+    "why": "The SYN was not counted."
+   },
+   {
+    "answer": 701,
+    "why": "This ACK answers the SYN."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "tcp-connection",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "One cycle is 6 frames long. The window is 10 frames. How many **percent** of the time does the sender send?",
+  "answer": 100,
+  "solution": [
+   "$10/6$ is more than 1.",
+   "A link cannot be busier than always. The sender never has to stop."
+  ],
+  "concept": "$\\min(1, W/c)$",
+  "common_wrong": [
+   {
+    "answer": 166.7,
+    "why": "The share $W/c$ holds only up to 1."
+   },
+   {
+    "answer": 60,
+    "why": "This turned the fraction around."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "sliding-window",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q09",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Frames have 10 bits, with the CRC. The generator is $x^3 + x + 1$. Which errors are **always** found?",
+  "options": [
+   {
+    "l": "A",
+    "t": "One wrong bit"
+   },
+   {
+    "l": "B",
+    "t": "Two wrong bits"
+   },
+   {
+    "l": "C",
+    "t": "Three wrong bits"
+   },
+   {
+    "l": "D",
+    "t": "A burst of 3 bits"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: the generator has more than one term, so it never divides a single $x^i$.",
+   "B: $x^7 + 1$ is a multiple of the generator. Two errors 7 places apart are not seen.",
+   "C: this needs the factor $x + 1$. The generator itself has three terms: three errors can look like it.",
+   "D: a burst of up to 3 bits is shorter than the generator."
+  ],
+  "concept": "Each promise of a generator has its own condition.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "Two errors are always found only while the frame is not longer than 7 bits."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "“Odd numbers of errors” needs the factor $x + 1$."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "crc",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-03-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A page has one HTML file and 7 pictures. HTTP is non-persistent, but the browser opens up to **3 connections at the same time**. The RTT is 25 ms. Sending times and name lookup are left out. After how many ms is everything there?",
+  "answer": 200,
+  "solution": [
+   "The HTML file comes first, alone: 2 RTT.",
+   "The pictures come in groups of 3, 3 and 1: three times 2 RTT.",
+   "$8 \\times 25 = 200$ ms."
+  ],
+  "concept": "Parallel files count as groups.",
+  "common_wrong": [
+   {
+    "answer": 400,
+    "why": "$8 \\times 2$ RTT is one after the other."
+   },
+   {
+    "answer": 150,
+    "why": "The browser learns about the pictures only from the HTML file. That comes first."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "revise": "http",
   "source": "nexora"
  }
 ]
