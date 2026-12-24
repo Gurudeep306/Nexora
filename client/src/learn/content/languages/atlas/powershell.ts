@@ -233,7 +233,7 @@ $low, $high = Get-MinMax 4, 9, 2
 2 to 9`,
     },
     'pl-scope': {
-      note: 'A function reads outside variables, but `=` inside makes a new one. A block is no scope.',
+      note: 'A function reads outside variables, but `=` inside makes a new one. A loop has no scope of its own.',
       code: `$total = 10
 function Set-Total {
     $total = $total + 5
@@ -266,7 +266,7 @@ Add-Copy $array
     'pl-recursion': {
       note: 'Too large for a whole number turns into a decimal. `[bigint]` keeps every digit.',
       code: `function Get-Factorial($n) {
-    if ($n -le 1) { return $n }
+    if ($n -le 1) { return 1 }
     $n * (Get-Factorial ($n - 1))
 }
 
@@ -362,7 +362,7 @@ foreach ($year in $cases.Keys) {
     },
     'pl-projects': {
       note: 'An expense list: `Group-Object` collects, `Measure-Object` adds up, no loop to write.',
-      code: `$rows = [Console]::In.ReadToEnd().Trim() -split "\`n" |
+      code: `$rows = [Console]::In.ReadToEnd().Trim() -split "\\r?\\n" |
     ForEach-Object {
         $item, $price = $_ -split " "
         [pscustomobject]@{ Item = $item; Price = [int]$price }

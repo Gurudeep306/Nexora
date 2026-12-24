@@ -175,7 +175,7 @@ end`,
 1 2 3 `,
     },
     'pl-debugging': {
-      note: 'File, line, then what was wrong. `nil` value nearly always means a misspelled name.',
+      note: 'File, line, then what was wrong. `nil` value: nothing has that name. It is misspelled, or the data is missing.',
       code: `local student = { name = "Asha", marks = { 70, 80 } }
 
 local function first_mark(s)
@@ -328,7 +328,7 @@ asha.level = "expert"
 print(asha.name, asha.level)
 print(asha.levle)
 
-local Color <const> = { RED = 1, GREEN = 2 }
+local Color = { RED = 1, GREEN = 2 }
 print(Color.GREEN)`,
       out: `Asha	expert
 nil
@@ -375,8 +375,8 @@ for line in io.lines() do
     totals[item] = 0
     items[#items + 1] = item
   end
-  totals[item] = totals[item] + math.tointeger(price)
-  sum = sum + math.tointeger(price)
+  totals[item] = totals[item] + tonumber(price)
+  sum = sum + tonumber(price)
 end
 
 table.sort(items, function(a, b)

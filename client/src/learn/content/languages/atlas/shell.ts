@@ -245,7 +245,7 @@ result: 3
 4 is even`,
     },
     'pl-scope': {
-      note: 'Everything is global, also inside a function, unless you write `local`.',
+      note: 'Everything is global, also inside a function, unless you write `local`. Lines in `( )` work on a copy.',
       code: `total=10
 change() {
   local total=99
@@ -301,7 +301,7 @@ factorial 20`,
 2432902008176640000`,
     },
     'pl-closures': { none: `A function can't be a value or remember variables. Pass its name as text and call it: \`"$1" "$file"\`.` },
-    'pl-memory': { none: 'Every value is text and gets copied, so there is nothing to share and nothing to free.' },
+    'pl-memory': { none: 'Every value is text and gets copied; there are no objects to free. `local -n` only gives a variable a second name.' },
     'pl-structs': {
       note: 'There are no records. A map with field names comes closest.',
       code: `declare -A asha=([name]="Asha" [level]="beginner")
@@ -427,7 +427,7 @@ echo $((1 << 4))`,
 16`,
     },
     'pl-text': {
-      note: '`${#word}` counts characters in the language of the system; `wc -c` counts bytes.',
+      note: '`${#word}` counts characters if the system is set to UTF-8, as most are. `wc -c` counts bytes.',
       code: `word="नदी"
 echo "\${#word}"
 printf '%s' "$word" | wc -c

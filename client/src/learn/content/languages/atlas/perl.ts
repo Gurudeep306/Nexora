@@ -297,7 +297,7 @@ sub factorial ($n) {
 
 say factorial(5);
 say factorial(25);
-{ use bigint; say factorial(25 + 0); }`,
+{ use bigint; say factorial(25); }`,
       out: `120
 1.5511210043331e+25
 15511210043330985984000000`,
@@ -492,7 +492,7 @@ say 1 << 4;`,
       note: 'Without `use utf8`, text in the program counts as bytes, not characters.',
       code: `use v5.36;
 use utf8;
-binmode STDOUT, ":utf8";
+binmode STDOUT, ":encoding(UTF-8)";
 
 my $word = "नदी";
 say length $word;

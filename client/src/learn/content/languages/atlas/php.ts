@@ -107,7 +107,9 @@ $age = 16;
 var_dump($age >= 13 && $age <= 19);
 var_dump("5" == 5);
 var_dump("5" === 5);
-if (!"0") echo "\\"0\\" is false\\n";
+if (!"0") {
+    echo "\\"0\\" is false\\n";
+}
 
 $name = null;
 echo $name ?? "nobody", "\\n";`,
@@ -147,13 +149,19 @@ for ($i = 1; $i <= 3; $i++) {
 }
 
 foreach ([5, 4, 3, 2, 1] as $n) {
-    if ($n === 4) continue;
-    if ($n === 2) break;
+    if ($n === 4) {
+        continue;
+    }
+    if ($n === 2) {
+        break;
+    }
     echo "n = $n\\n";
 }
 
 $n = 20;
-while ($n > 3) $n = intdiv($n, 2);
+while ($n > 3) {
+    $n = intdiv($n, 2);
+}
 echo "$n\\n";`,
       out: `1
 2
@@ -201,12 +209,14 @@ Stack trace:
   thrown in main.php on line 2`,
     },
     'pl-errors': {
-      note: '`throw`, `try`, `catch`, `finally`. A mistake in the code is an `Error`, not an `Exception`.',
+      note: `\`throw\`, \`try\`, \`catch\`, \`finally\`. PHP's own \`Error\`s, such as a wrong type, are not \`Exception\`s.`,
       code: `<?php
 function readAge(string $text): int
 {
     if (!is_numeric($text)) {
-        throw new ValueError("not a number: $text");
+        throw new InvalidArgumentException(
+            "not a number: $text"
+        );
     }
     return (int) $text;
 }
@@ -214,7 +224,7 @@ function readAge(string $text): int
 foreach (["20", "abc"] as $text) {
     try {
         echo readAge($text), "\\n";
-    } catch (ValueError $e) {
+    } catch (InvalidArgumentException $e) {
         echo "Problem: ", $e->getMessage(), "\\n";
     } finally {
         echo "checked $text\\n";
@@ -399,7 +409,7 @@ function hello(string $name): string
       out: 'Hello, Asha!',
     },
     'pl-testing': {
-      note: 'PHPUnit is the usual tool, installed apart. `assert` works everywhere, but is switched off on live servers.',
+      note: 'PHPUnit is the usual tool, installed apart. `assert` is switched off on live servers, so compare and throw.',
       code: `<?php
 function isLeap(int $year): bool
 {
@@ -409,7 +419,9 @@ function isLeap(int $year): bool
 
 $tests = [[2028, true], [1900, false], [2000, true]];
 foreach ($tests as [$year, $expected]) {
-    assert(isLeap($year) === $expected, "wrong for $year");
+    if (isLeap($year) !== $expected) {
+        throw new Exception("wrong for $year");
+    }
 }
 echo count($tests), " tests passed\\n";`,
       out: '3 tests passed',

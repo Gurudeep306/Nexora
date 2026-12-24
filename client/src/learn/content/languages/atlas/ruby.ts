@@ -65,9 +65,7 @@ RED,GREEN,BLUE,WHITE`,
     },
     'pl-maps-sets': {
       note: 'A map is a `Hash`, and it keeps the order you added things in.',
-      code: `require "set"
-
-counts = Hash.new(0)
+      code: `counts = Hash.new(0)
 %w[tea milk tea].each { |w| counts[w] += 1 }
 p counts
 puts counts["sugar"]

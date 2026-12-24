@@ -88,17 +88,19 @@ milk  tea
 [1] 1 2 3`,
     },
     'pl-iteration': {
-      note: '`|>` hands a value to the next function. `sapply` is map.',
+      note: 'Most work takes the whole row at once. `sapply` is map, for items that are rows themselves. `|>` hands a value on.',
       code: `nums <- 1:4
-even <- Filter(\\(n) n %% 2 == 0, nums)
-print(sum(even^2))
-print(sapply(nums, \\(n) n * n))
-print(Reduce(\`*\`, nums))
+print(nums^2)
+print(sum(nums[nums %% 2 == 0]^2))
+
+marks <- list(Asha = c(70, 80), Ravi = 65)
+print(sapply(marks, mean))
 
 c(16, 9, 4) |> sqrt() |> rev() |> print()`,
-      out: `[1] 20
-[1]  1  4  9 16
-[1] 24
+      out: `[1]  1  4  9 16
+[1] 20
+Asha Ravi 
+  75   65 
 [1] 2 3 4`,
     },
     'pl-conditions': {
@@ -161,24 +163,24 @@ n = 3
 [1] 10 20 30`,
     },
     'pl-patterns': {
-      note: '`strrep` repeats text; `seq_len(row)` counts from 1 to `row`.',
+      note: '`strrep` repeats text, `paste` joins the row; `seq_len(row)` counts from 1 to `row`.',
       code: `for (row in 1:4) {
-  cat(strrep("*", row), "\\n")
+  writeLines(strrep("*", row))
 }
 
 for (row in 1:3) {
-  cat(seq_len(row), "\\n")
+  writeLines(paste(seq_len(row), collapse = " "))
 }`,
-      out: `* 
-** 
-*** 
-**** 
-1 
-1 2 
-1 2 3 `,
+      out: `*
+**
+***
+****
+1
+1 2
+1 2 3`,
     },
     'pl-debugging': {
-      note: 'It names the call that failed, but no line. Run `traceback()` next to see who called it.',
+      note: 'It names the call that failed, but no line. In the console, `traceback()` then shows who called it.',
       code: `total <- function(prices) {
   sum(prices)
 }
