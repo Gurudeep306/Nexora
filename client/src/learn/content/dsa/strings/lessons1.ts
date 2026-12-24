@@ -12,7 +12,25 @@ export const characters: Page = {
   blocks: [
     {
       t: 'md',
-      md: 'A computer stores only numbers. So when you type `Cab`, what is actually in memory? Three numbers. Learn which numbers, and many string tricks become simple arithmetic.',
+      md: 'You type your name, and the phone shows it, sorts it and sends it to a friend with a different phone. Yet inside both phones there are only **numbers**. How can a number be the letter C?',
+    },
+    {
+      t: 'why',
+      title: 'Why text works this way',
+      problem: 'A computer stores numbers and nothing else. People want to store names, messages and addresses.',
+      first: 'Let every maker choose their own number for each letter.',
+      hurts: 'Then your "Hello" arrives as "#q&&" on a phone from another maker. Early computers really had this trouble.',
+      idea: 'Everybody agrees on **one table**: this number means this letter. And if the letters stand in order in the table, simple arithmetic can work with them.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Character', md: 'One letter, digit, space or sign.' },
+        { term: 'Code', md: 'The number that stands for a character. Capital A is 65.' },
+        { term: 'String', md: 'Characters in a row: an array of codes.' },
+        { term: 'ASCII', md: 'The old agreed table with 128 codes for English letters, digits and signs.' },
+        { term: 'Unicode', md: 'The large table of today, with the letters of nearly all languages, from அ and अ to emoji.' },
+      ],
     },
     {
       t: 'viz',
@@ -28,6 +46,16 @@ export const characters: Page = {
       t: 'idea',
       md: "**Characters are numbers: subtract `'a'` to get an index, `'0'` to get a digit.**",
       points: ["Capital and small letters are 32 apart", 'Wrap around the alphabet with `% 26`', 'Outside ASCII, one character can take several bytes'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the word Cab',
+      items: [
+        { title: 'Look up the codes', md: '`C` is 67, `a` is 97, `b` is 98. That is what lies in memory.' },
+        { title: 'Which letter of the alphabet is b?', md: `98 − 97 = 1, counted from 0. That is \`c − 'a'\`.` },
+        { title: 'Make C small', md: 'Small letters stand 32 after the capitals: 67 + 32 = 99, which is `c`.' },
+        { title: 'Read the digit 7', md: `\`'7'\` has code 55 and \`'0'\` has 48. So 55 − 48 = 7, the real value.` },
+      ],
     },
     {
       t: 'code',
@@ -65,6 +93,14 @@ char up = c - 'a' + 'A';      /* 'K' */
 char back = 'a' + 3;          /* 'd' */`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Messages between phones', md: 'Both sides use Unicode, so Hindi, Tamil and English all arrive as they were sent.' },
+        { place: 'Checking a form', md: '"Only digits allowed" is the test: is the code between 48 and 57?' },
+        { place: 'Simple secret writing', md: 'Shifting every letter by three is adding 3 to its place in the alphabet.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['str-q-ch-index', 'str-q-ch-digit', 'str-q-ch-case', 'str-q-ch-caesar', 'str-q-ch-column'] },
     {
       t: 'deeper',
@@ -99,6 +135,21 @@ export const builders: Page = {
       md: 'You write a loop that adds one letter at a time to a string. It works on 10 letters. On 100,000 letters it takes minutes. Nothing in the code looks slow. What happened?',
     },
     {
+      t: 'why',
+      problem: 'You are writing a report with a lakh of characters, one piece at a time.',
+      first: 'Start with an empty string and add each piece: `s = s + piece`.',
+      hurts: 'In many languages a string can never be changed. Each `+` writes a whole new string and copies all the old letters. A lakh of single letters means about 500 crore copies.',
+      idea: 'Collect the pieces in something that **can** grow, and make the string once at the end.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Immutable', md: 'Cannot be changed after it is made. A new version is a new object.' },
+        { term: 'Builder', md: 'A growing array of characters that you append to.' },
+        { term: 'Join', md: 'Glue a list of pieces into one string, in a single pass.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'str-builder',
       caption: 'Top: a new string for every +. Bottom: a builder that appends in place.',
@@ -112,6 +163,16 @@ export const builders: Page = {
       t: 'idea',
       md: '**Never grow a string with + in a loop: append to a builder, or collect pieces and join once.**',
       points: ['Immutable: every "change" makes a new string', 'A builder appends in amortised O(1)', 'To edit in place, copy into a character array first'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: build "code" one letter at a time',
+      items: [
+        { title: 'With +', md: '"c": 1 letter written. "co": 2 written. "cod": 3. "code": 4. In all 1 + 2 + 3 + 4 = 10 for a word of 4.' },
+        { title: 'With a builder', md: 'c, o, d, e are each written once, then one join copies the 4 letters. 8 in all, or less.' },
+        { title: 'Now 1,000 letters', md: '`+` writes 5,00,500 letters. The builder needs a few thousand.' },
+        { title: 'See the family', md: '1 + 2 + … + n is about n²/2, so `+` in a loop is O(n²). The builder is O(n).' },
+      ],
     },
     {
       t: 'code',
@@ -148,6 +209,14 @@ out[n] = '\\0';`,
         { op: 'Collect pieces, then join', time: 'O(n)', space: 'O(n)' },
       ],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Making a web page', md: 'A server puts thousands of small pieces of HTML together, then sends them once.' },
+        { place: 'Writing a letter', md: 'You would not copy the whole letter again for each new word.' },
+        { place: 'When + is fine', md: 'For joining two or three strings, `+` is clear and quick. The trouble is only the loop.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['str-q-bd-immutable', 'str-q-bd-cost', 'str-q-bd-python', 'str-q-bd-urlify', 'str-q-bd-doubling'] },
     {
       t: 'deeper',
@@ -181,6 +250,22 @@ export const palindromes: Page = {
       md: '`racecar`, `madam`, `noon`: words that read the same both ways. Checking one is easy by eye. How does a program do it without making a reversed copy?',
     },
     {
+      t: 'why',
+      problem: 'A program must say if a very long word reads the same from both sides.',
+      first: 'Make a reversed copy and compare the two.',
+      hurts: 'It works, but needs a second string as long as the first. And it reverses everything, even when the first and last letters already differ.',
+      idea: 'A palindrome is made of **mirror pairs**. Compare the outer pair, step inwards, and stop at the first pair that differs. No copy is needed.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Palindrome', md: 'A word that is the same forwards and backwards.' },
+        { term: 'Mirror pair', md: 'Two places equally far from the two ends.' },
+        { term: 'Pointer', md: 'Here just an index that moves. We use one from the left and one from the right.' },
+        { term: 'Centre', md: 'The middle: one letter in `madam`, the gap between two letters in `noon`.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'str-palindrome',
       caption: 'Compare mirror pairs from the outside in. The first mismatch ends it.',
@@ -194,6 +279,16 @@ export const palindromes: Page = {
       t: 'idea',
       md: '**Palindromes are about mirror pairs: two pointers check them, and growing from a centre finds them.**',
       points: ['Check: O(n) time, O(1) space', 'Longest: try all 2n − 1 centres, O(n²)', 'Centres include the gaps, for even lengths'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: madam, then market',
+      items: [
+        { title: 'm a d a **m**', md: 'First and last are both m. Step inwards.' },
+        { title: 'a and a', md: 'Equal. Step inwards again.' },
+        { title: 'Only d is left', md: 'The pointers have met, so `madam` is a palindrome after 2 comparisons.' },
+        { title: 'Now market', md: 'm and t differ. Stop: one comparison settles it.' },
+      ],
     },
     {
       t: 'viz',
@@ -285,6 +380,14 @@ void longest(const char *s, int *bl, int *blen) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'DNA', md: 'Some places where enzymes cut DNA read the same on both strands in opposite directions, a close cousin of this idea.' },
+        { place: 'Interviews', md: 'It is a first test of whether you can move two pointers without going past the middle.' },
+        { place: 'Numbers', md: '1221 can be checked the same way, digit by digit.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['str-q-pal-count', 'str-q-pal-centres', 'str-q-pal-longest', 'str-q-pal-changes', 'str-q-pal-onedel'] },
     {
       t: 'deeper',
@@ -319,6 +422,22 @@ export const frequency: Page = {
       md: '`listen` and `silent` use the same letters. So do `dusty` and `study`. Sorting both words would tell you, but there is a faster way that needs only 26 small boxes.',
     },
     {
+      t: 'why',
+      problem: 'You have magazine letters cut out and want to build the word `silent` from the letters of `listen`. Is each letter there, often enough?',
+      first: 'For each letter of one word, hunt for it in the other and cross it out.',
+      hurts: 'Each hunt walks the whole word. Two texts of a lakh of letters mean up to 1,000 crore looks.',
+      idea: 'The **order** of the letters plays no part. Only the amounts do. So count each letter once, and compare the counts.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Frequency', md: 'How many times something appears.' },
+        { term: 'Anagram', md: 'A word made of exactly the same letters as another.' },
+        { term: 'Counter', md: 'One box per letter. For small English letters, 26 boxes are enough.' },
+        { term: `cnt[c − 'a']`, md: 'The box of letter c: a goes to box 0, b to box 1, z to box 25.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'str-freq',
       caption: 'Each letter adds 1 to its own counter, cnt[c − \'a\'].',
@@ -332,6 +451,16 @@ export const frequency: Page = {
       t: 'idea',
       md: '**When order does not matter, count: 26 counters replace sorting and searching.**',
       points: ["`cnt[c − 'a']` is a hash map with no hashing", 'Need a position? Count first, then scan again', 'Other alphabets: an array of 128, or a hash map'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: are "tea" and "eat" anagrams?',
+      items: [
+        { title: 'Start', md: 'All 26 boxes hold 0.' },
+        { title: 'Add tea', md: 'Boxes t, e and a go up to 1.' },
+        { title: 'Take away eat', md: 'e goes to 0, a to 0, t to 0.' },
+        { title: 'Look at the boxes', md: 'All are 0, so they are anagrams. With "tee" the box a would stay 1 and e would be −1.' },
+      ],
     },
     {
       t: 'viz',
@@ -376,6 +505,14 @@ export const frequency: Page = {
     return 1;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Word games', md: 'Can this word be made from my tiles? Compare two rows of counts.' },
+        { place: 'Breaking simple ciphers', md: 'In English text e is usually the most common letter. Counts give the secret away.' },
+        { place: 'Compression', md: 'Common letters get short codes, and rare ones long codes. It starts with counting them.' },
+      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['str-q-fr-anagram', 'str-q-fr-first-unique', 'str-q-fr-deletions', 'str-q-fr-space', 'str-q-fr-ransom'] },
     {
