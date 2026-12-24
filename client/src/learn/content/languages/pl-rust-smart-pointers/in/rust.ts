@@ -22,7 +22,8 @@ match self {
 // list ends, all is freed @after
 `,
     'pl-rust-ptr-rc': prog`
-let a = Rc::new({=w:str}); // @make
+let a = Rc::new(           // @make
+  String::from("{=w}"));   // @make
 let b = Rc::clone(&a);     // @clone
 
 show(Rc::clone(&a));       // @call

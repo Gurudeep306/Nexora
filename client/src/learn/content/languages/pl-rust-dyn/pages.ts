@@ -129,7 +129,7 @@ const list: Page = {
       idea: 'Put each thing into a **Box**. All boxes are the same size, and on each stands only: has a price.',
       like: [
         ['cart', 'The basket', '`Vec<Box<dyn Price>>`'],
-        ['parcel', 'Every thing in an equal box', '`Box::new(tea)`'],
+        ['parcel', 'Every thing in an equal box', '`Box::new`'],
         ['tag', '“Has a price”', '`dyn Price`'],
       ],
       terms: [

@@ -246,7 +246,7 @@ const change: Page = {
       idea: 'A `Vec` moves them for you. So ask what it costs: the **end** is free, the middle moves everything after it.',
       like: [
         ['steps', 'Everyone behind takes a step', '`remove(i)`'],
-        ['swap', 'The last one fills the gap', '`swap_remove(i)`'],
+        ['swap', 'The last one fills the gap', '`swap_remove`'],
         ['people', 'Joining at the back', '`push`'],
       ],
       terms: [
@@ -359,7 +359,7 @@ const sort: Page = {
       idea: 'Sort **once**. Then each look halves what is left, and 20 looks are enough for a million.',
       like: [
         ['ordered', 'The phone book from A to Z', '`v.sort()`'],
-        ['book', 'Open it in the middle', 'one step of `binary_search`'],
+        ['book', 'Open it in the middle', 'one step of the search'],
         ['place', '“It would stand here”', '`Err(i)`'],
       ],
       terms: [

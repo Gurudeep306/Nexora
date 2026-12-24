@@ -130,7 +130,7 @@ const chain: Page = {
       like: [
         ['person', 'A runner with the stick', '`Some(x)`'],
         ['skip', 'The others don’t start', '`None` skips the steps'],
-        ['flag', 'What the board shows then', '`.unwrap_or(0)`'],
+        ['flag', 'What the board shows then', '`unwrap_or`'],
       ],
       terms: [
         ['`map`', 'Changes the value inside. None stays None.'],

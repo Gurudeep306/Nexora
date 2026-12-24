@@ -132,7 +132,7 @@ const write: Page = {
       ],
       but: 'The tag changes nothing about how long the books stay. It only says what belongs together.',
       terms: [
-        ['Lifetime parameter', 'A name for a time, such as `\'a`, said “tick a”. It stands in `<…>` after the function’s name.'],
+        ['Lifetime parameter', 'A name for a time, such as `\'a`, said “tick a”. It stands in `<…>`, right after the name.'],
       ],
     },
     { t: 'viz', algo: 'pl-rust-lif-shorter' },

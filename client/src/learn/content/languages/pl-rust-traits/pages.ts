@@ -243,7 +243,7 @@ const derive: Page = {
       idea: 'Going field by field is so regular that the compiler can **write it for you**: `#[derive(…)]`.',
       like: [
         ['list', 'The fields, in order', 'the fields of the struct'],
-        ['stamp', '“Do the usual thing”', '`#[derive(PartialEq)]`'],
+        ['stamp', '“Do the usual thing”', '`derive`'],
         ['scale', 'The first difference decides', '`a < b`'],
       ],
       terms: [

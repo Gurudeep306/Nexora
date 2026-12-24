@@ -128,7 +128,7 @@ const mutex: Page = {
       scene: 'Two people write at the same moment on the same line of a list. Afterwards nobody can read it. One key for the room would have been enough.',
       before: 'The lock lies next to the data. Everyone has to remember to take it first.',
       trouble: 'Someone forgets. In 2003 two processes wrote at once in a control room. The alarm failed silently, before a huge blackout.',
-      idea: 'In Rust the value lies **inside** the lock. Only whoever has the key gets to it. The way past the lock doesn’t exist.',
+      idea: 'In Rust the value lies **inside** the lock. Only whoever holds the lock gets to it. The way past the lock doesn’t exist.',
       like: [
         ['lock', 'The room with one key', '`Mutex<T>`'],
         ['key', 'You hold the key', 'the guard from `lock()`'],

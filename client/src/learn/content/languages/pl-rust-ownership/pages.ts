@@ -146,7 +146,7 @@ const move: Page = {
       ],
       terms: [
         ['Move', 'The ownership goes to another variable. The value itself stays where it is.'],
-        ['Moved value', 'What the compiler calls a variable whose value was given away.'],
+        ['Moved value', 'A variable whose value was given away.'],
       ],
     },
     { t: 'viz', algo: 'pl-rust-own-move' },

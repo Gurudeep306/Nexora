@@ -131,7 +131,7 @@ const entry: Page = {
       idea: '`entry` finds the **line on the sheet** once. `or_insert(0)` fills it if it’s new, and hands you the number to change.',
       like: [
         ['list', 'Find the line of this drink', '`entry(w)`'],
-        ['pencil', 'New? Write a zero', '`.or_insert(0)`'],
+        ['pencil', 'New? Write a zero', '`or_insert`'],
         ['plus', 'Add a stroke', '`*… += 1`'],
       ],
       terms: [

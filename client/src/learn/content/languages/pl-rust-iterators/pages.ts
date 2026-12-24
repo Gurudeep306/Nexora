@@ -134,8 +134,8 @@ const lazy: Page = {
       trouble: 'A million squares are worked out for two results, and two lists are thrown away.',
       idea: 'A chain of steps is only a **plan**. Nothing runs until the end asks for a result, and then item by item.',
       like: [
-        ['form', 'The order slip', '`.map(…).filter(…)`'],
-        ['bell', '“Two plates, please”', '`.take(2).collect()`'],
+        ['form', 'The order slip', '`map`, `filter`'],
+        ['bell', '“Two plates, please”', '`take(2)`, `collect`'],
         ['food', 'One plate at a time', 'one item goes through all steps'],
       ],
       terms: [

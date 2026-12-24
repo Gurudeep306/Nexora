@@ -137,7 +137,7 @@ const rc: Page = {
       idea: '`Rc` **counts the owners**. Each clone adds one, each end takes one away. At 0 the value is freed.',
       like: [
         ['people', 'Everyone who lives there', 'the `Rc`s to one value'],
-        ['number', 'How many are there?', '`Rc::strong_count`'],
+        ['number', 'How many are there?', 'the count'],
         ['key', 'The last one hands in the key', 'at 0 it’s freed'],
       ],
       terms: [

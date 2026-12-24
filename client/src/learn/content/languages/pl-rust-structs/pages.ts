@@ -60,7 +60,7 @@ const method: Page = {
       t: 'use',
       good: [
         ['Everything with a dot', '`v.len()` and `s.trim()` are methods too.'],
-        ['Things from your subject', 'An order, an account, a point on a map.'],
+        ['Things from your subject', 'An order, an account, a place in a town.'],
         ['Making a new one', '`Rect::square(3)`: a function without self, called with `::`.'],
       ],
       avoid: [

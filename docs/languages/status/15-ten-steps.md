@@ -107,7 +107,7 @@ script and the text in its short form are in the project's files, `languages-cou
 - **one**: [h]; [The Book, generics](https://doc.rust-lang.org/book/ch10-01-syntax.html)
 - **bounds**: [Trait bounds](https://doc.rust-lang.org/book/ch10-02-traits.html#trait-bound-syntax), [slice::sort](https://doc.rust-lang.org/std/primitive.slice.html#method.sort), [thread::spawn](https://doc.rust-lang.org/std/thread/fn.spawn.html); C++ before concepts: [constraints and concepts](https://en.cppreference.com/w/cpp/language/constraints)
 - **struct**: [The Book, generics in structs](https://doc.rust-lang.org/book/ch10-01-syntax.html)
-- **number**: [Rust 1.47, traits on larger arrays](https://blog.rust-lang.org/2020/10/08/Rust-1.47/), [i], [Const generics](https://doc.rust-lang.org/reference/items/generics.html#const-generics)
+- **number**: [Rust 1.47, traits on larger arrays](https://github.com/rust-lang/rust/blob/master/RELEASES.md), [i], [Const generics](https://doc.rust-lang.org/reference/items/generics.html#const-generics)
 
 ### `pl-rust-dyn`
 
