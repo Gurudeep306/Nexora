@@ -7,8 +7,36 @@ const promotePage: Page = {
   title: 'A type inside a type',
   summary: 'What the inner one has, the outer one can use.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why types share parts',
+      scene: 'A library lends books and songs. Both have a title and a shelf mark. A book has pages as well, a song has a length.',
+      before: 'Without this idea, you write the title into both types, and each method for it twice.',
+      trouble: 'A change to the title means two changes. The third type makes it three.',
+      idea: 'Put the common part into a type of its own, and place it **inside** the others. Its names can be used directly.',
+      like: [
+        ['note', 'The label with the title', 'type **item**'],
+        ['book', 'A book with that label', 'a type that **embeds** item'],
+        ['eye', 'Reading the title of the book', '`b.title`'],
+      ],
+      but: 'The label itself does not know on which thing it sticks.',
+      terms: [
+        ['Embed', 'To write a type into a struct without a name for the field.'],
+        ['Promoted', 'A name from inside that can be used from outside.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-promote', caption: 'Look for legs, then for tricks.' },
     { t: 'syntax', id: 'embed', title: 'A field without a name' },
+    {
+      t: 'recipe',
+      title: 'How to share a part',
+      steps: [
+        ['Write the common part: `type item struct { title string }`.', 'One place for the title and its methods.'],
+        ['In the other type, write only its name: `item`.', 'A field with no name of its own: this is embedding.'],
+        ['Fill it when you make one: `book{item: item{t}, pages: n}`.', 'The part is there as a whole.'],
+        ['Use `b.title`.', 'Go looks into the parts when it finds nothing outside.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-ways',
@@ -21,7 +49,39 @@ const promotePage: Page = {
         why: 'd.name is only a shorter way to write d.animal.name. It is one and the same box.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two ways to one name, step by step',
+      goal: 'See that there is only one name in the dog.',
+      lab: 'two-ways',
+      rows: [
+        { do: 'The dog has an animal inside, with the name rex.', now: { 'd.animal.name': 'rex' } },
+        { do: 'd.name is short for d.animal.name. So this changes it.', now: { 'd.animal.name': 'max' } },
+        { do: 'Both ways show the same.', now: { 'd.animal.name': 'max' }, out: 'max max' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Common fields', 'A number, a date and an author for all kinds of records.'],
+        ['A lock beside its data', 'A struct can embed `sync.Mutex` and then has Lock and Unlock.'],
+      ],
+      avoid: ['You don’t want outsiders to use the inner methods. Then give the field a name.'],
+    },
     { t: 'breakit', id: 'literal', title: 'Make a dog', say: 'It should print rex 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `book{title: "Dune"}`.', 'Go before 1.27 refuses it: title belongs to item.', '`book{item: item{title: "Dune"}}`'],
+        ['Giving the field a name: `i item`.', 'b.title is not found.', 'Leave the name out, or write `b.i.title`.'],
+      ],
+      points: [
+        'Embedding is a field without a name.',
+        'Its fields and methods can be used directly.',
+        'The long way, `b.item.title`, still works.',
+        'The part is made together with the whole.',
+      ],
+    },
     {
       t: 'make',
       id: 'media',
@@ -65,8 +125,35 @@ const depthPage: Page = {
   title: 'The same name twice',
   summary: 'The outer one wins. Two equals are an error.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the nearest name wins',
+      scene: 'A family has two Ravis. In the living room you call “Ravi!”, and the one in the room answers. For the one upstairs, you say so.',
+      before: 'Without a rule, nobody would know which of two equal names is meant.',
+      trouble: 'You could never add a name to a type without looking through all its parts.',
+      idea: 'Go looks **outside first**, then one level deeper. The first level that has the name wins.',
+      like: [
+        ['house', 'The room you are in', 'the **outer** type'],
+        ['steps', 'One floor further', 'the **embedded** type'],
+        ['loud', '“Ravi from upstairs!”', '`d.animal.name`'],
+      ],
+      terms: [
+        ['Depth', 'How many levels inside a name lies. The outer type has depth 0.'],
+        ['Hide', 'An outer name stands before an inner one with the same name.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-depth', caption: 'Look for size, and then for note.' },
     { t: 'syntax', id: 'override', title: 'Your own method over theirs' },
+    {
+      t: 'recipe',
+      title: 'How to replace one method',
+      steps: [
+        ['Embed the type: all its methods are there.', 'You only write what is different.'],
+        ['Write a method with the same name on the outer type.', 'It is nearer, so it hides the inner one.'],
+        ['Call the inner one by its full name: `l.counter.up()`.', 'Without the name, it would call itself.'],
+        ['Two parts with the same name? Say which.', 'At the same depth, Go does not guess.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'hidden',
@@ -79,7 +166,39 @@ const depthPage: Page = {
         why: 'Go finds a name in the dog itself and stops looking.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two names in one dog, step by step',
+      goal: 'See which one is printed.',
+      lab: 'hidden',
+      rows: [
+        { do: 'The dog has a name, and the animal inside has another.', now: { 'd.name': 'rex', 'd.animal.name': 'mammal' } },
+        { do: 'd.name finds one at once, so Go looks no further.', now: { 'd.name': 'rex', 'd.animal.name': 'mammal' }, out: 'rex' },
+        { do: 'The full way leads to the inner one.', now: { 'd.name': 'rex', 'd.animal.name': 'mammal' }, out: 'mammal' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['One thing different', 'A counter that stops at a limit, and does the rest as before.'],
+        ['Adding to a method', 'First your own line, then the inner method.'],
+      ],
+      avoid: ['The new method does something quite different. Give it another name, or readers will be misled.'],
+    },
     { t: 'breakit', id: 'ambiguous', title: 'The number of the button', say: 'It should print the 2 of the box.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `l.up()` inside the new up.', 'It calls itself until the stack is full.', '`l.counter.up()`'],
+        ['Thinking that the inner one is gone.', 'Code that has the inner part still calls the old method.', 'Use an interface where it must be the new one.'],
+      ],
+      points: [
+        'Outside first, then level by level.',
+        'The outer name hides the inner one.',
+        'Two at the same depth: say which one.',
+        'The hidden one can still be reached.',
+      ],
+    },
     {
       t: 'make',
       id: 'limited',
@@ -121,8 +240,34 @@ const parentPage: Page = {
   title: 'It is not a parent',
   summary: 'A dog has an animal. It is not one.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why Go has no family tree',
+      scene: 'A taxi has a driver. You can ask the taxi for the driver’s name. But nobody would say that a taxi is a person.',
+      before: 'In languages with classes, a dog can stand wherever an animal is asked for.',
+      trouble: 'If you expect that here, Go refuses the call. Or the inner method speaks, and knows nothing of the dog.',
+      idea: 'Embedding means **has**. For “can be used as”, there are **interfaces**.',
+      like: [
+        ['car', 'A taxi', 'type **dog**'],
+        ['person', 'The driver in it', 'the embedded **animal**'],
+        ['plug', 'What it can do', 'an **interface**'],
+      ],
+      terms: [
+        ['Inheritance', 'A type that takes over everything from a parent and counts as one of its kind. Go has none.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-parent', caption: 'Whatever the dog says, look at the last line.' },
     { t: 'syntax', id: 'pass', title: 'Pass an interface instead' },
+    {
+      t: 'recipe',
+      title: 'How to let everyone speak',
+      steps: [
+        ['Put the common data into animal and embed it.', 'That saves writing the name again.'],
+        ['List what each can do: `type speaker interface { … }`.', 'This is what your function needs.'],
+        ['Give dog and cat their own sound.', 'It hides the one of animal.'],
+        ['Write a function that takes a speaker.', 'The type inside decides, so the dog says wuff.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'print-dog',
@@ -135,7 +280,39 @@ const parentPage: Page = {
         why: 'Inside the dog there is a complete animal, as a field.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Print a dog, step by step',
+      goal: 'See that the animal is a part of it.',
+      lab: 'print-dog',
+      rows: [
+        { do: 'The dog has an animal and a number of tricks.', now: { d: '{{rex} 3}' } },
+        { do: 'Println shows the inner braces: a record in a record.', now: { d: '{{rex} 3}' }, out: '{{rex} 3}' },
+        { do: '%+v also shows the names. The field is called animal.', now: { d: '{{rex} 3}' }, out: '{animal:{name:rex} tricks:3}' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Common data, different behaviour', 'Embedding for the first, an interface for the second.'],
+        ['Standard answers', 'A fish without a sound of its own uses the one of animal.'],
+      ],
+      avoid: ['You want to pass the animal alone. Then hand over `d.animal`, and say it.'],
+    },
     { t: 'breakit', id: 'feed', title: 'Feed the dog', say: 'It should print: rex eats.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Handing a dog to a function that wants an animal.', 'Go refuses the type.', '`feed(d.animal)`, or an interface.'],
+        ['Hoping that a method of animal calls the dog’s sound.', 'It calls the one of animal.', 'A function that takes a speaker.'],
+      ],
+      points: [
+        'Embedding: has a. Interface: can do.',
+        'The inner part does not know the outer one.',
+        'A dog is never an animal for Go.',
+        'To let the outer type decide, pass an interface.',
+      ],
+    },
     { t: 'arrange', id: 'introduce', title: 'Let the dog speak', goal: 'Write intro so that a dog says wuff. Give the dog its own sound.' },
     {
       t: 'make',
@@ -176,8 +353,34 @@ const wrapPage: Page = {
   title: 'Wrap it',
   summary: 'Hold an interface, add one thing, pass the rest on.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why layers are useful',
+      scene: 'A present is wrapped in paper, and then a ribbon goes around it. Each layer adds one thing. Inside, the present is still the same.',
+      before: 'Without layers, you write a type for each mix: loud, loud and twice, loud and in quotes.',
+      trouble: 'Three extras already make eight mixes. A fourth one makes sixteen.',
+      idea: 'Each layer **holds something** that can speak, and **can speak itself**. So layers fit around each other in any order.',
+      like: [
+        ['gift', 'The thing in the middle', '`word`'],
+        ['layers', 'One layer', 'a type with a **speaker** inside'],
+        ['opened', 'Asking through all layers', '`s.speak()`'],
+      ],
+      terms: [
+        ['Wrapper', 'A value around another one, with the same methods and something added.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-wrap', caption: 'Count the calls on the way in. Then watch the way out.' },
     { t: 'syntax', id: 'wrap', title: 'An interface as a part' },
+    {
+      t: 'recipe',
+      title: 'How to write a layer',
+      steps: [
+        ['Embed the interface: `type loud struct{ speaker }`.', 'Any speaker fits, another layer too.'],
+        ['Write the method you want to change.', 'All others go through to the one inside.'],
+        ['In it, ask the inner one first.', '`l.speaker.speak()` gives you the text to change.'],
+        ['Put it around: `s = loud{s}`.', 'The result is a speaker again, ready for the next layer.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'count-bytes',
@@ -190,7 +393,40 @@ const wrapPage: Page = {
         why: 'Two letters and the line break. The text still came out on the screen.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Count what goes through, step by step',
+      goal: 'Follow the bytes of hi.',
+      lab: 'count-bytes',
+      rows: [
+        { do: 'c holds the screen as its inner writer, and counts from 0.', now: { 'c.n': '0' } },
+        { do: 'Fprintln calls c.Write with hi and a line break: 3 bytes.', now: { 'c.n': '3' } },
+        { do: 'Then c passes them on to the inner writer, the screen.', now: { 'c.n': '3' }, out: 'hi' },
+        { do: 'Print the count.', now: { 'c.n': '3' }, out: '3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading and writing', 'gzip around a file, a buffer around that: each one is a reader or a writer.'],
+        ['Web servers', 'One layer writes a log, the next checks who you are.'],
+      ],
+      avoid: ['There is only one extra, and it is always needed. Then put it into the type itself.'],
+    },
     { t: 'breakit', id: 'empty-wrapper', title: 'Speak up', say: 'It should print WUFF.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting to pass the call on.', 'The inner one never hears of it.', 'Call the method of the inner one.'],
+        ['Leaving the inner one empty.', 'A panic at the first call.', '`loud{dog{"wuff"}}`'],
+      ],
+      points: [
+        'A layer holds an interface and fits it.',
+        'Change one method, the rest passes through.',
+        'The outer layer is asked first, and answers last.',
+        'The order of the layers matters.',
+      ],
+    },
     { t: 'arrange', id: 'marked', title: 'Put it in brackets', goal: 'Write a wrapper that puts what comes from inside into < >.' },
     {
       t: 'make',

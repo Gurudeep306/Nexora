@@ -7,8 +7,35 @@ const methodPage: Page = {
   title: 'A function on a type',
   summary: 'The value before the dot is the first argument.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why functions belong to a type',
+      scene: 'You have two picture frames and ask: does this one fit into that one? You ask the frame, not a stranger who first needs all the sizes.',
+      before: 'Without methods, you write a function and hand it width and height, each time.',
+      trouble: 'Soon there is rectArea, circleArea and roomArea. And someone hands over the height first.',
+      idea: 'Tie the function **to the type**. The value stands in front of the dot, and brings its own data.',
+      like: [
+        ['square', 'One frame, with its size', 'a **value** of type rect'],
+        ['question', 'What you ask it', 'the **method** area'],
+        ['dot', '“You, please!”', 'the dot in `box.area()`'],
+      ],
+      terms: [
+        ['Method', 'A function that belongs to a type.'],
+        ['Receiver', 'The value before the dot. Inside the method, it has a name.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-method', caption: 'Change the box. Which name does area use for it?' },
     { t: 'syntax', id: 'method', title: 'The receiver' },
+    {
+      t: 'recipe',
+      title: 'How to write a method',
+      steps: [
+        ['Write the receiver between func and the name: `func (r rect)`.', 'It says to which type the method belongs.'],
+        ['Choose a short name, such as r.', 'Inside, r is the value that was asked.'],
+        ['Then the name, the parameters and the result.', 'From here on, it is like any function.'],
+        ['Call it with a dot: `box.area()`.', 'Go puts box into r.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'chain',
@@ -21,7 +48,40 @@ const methodPage: Page = {
         why: 'First comes a rect of 6 by 8. Its area is 48.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two methods in a row, step by step',
+      goal: 'Follow the chain from left to right.',
+      lab: 'chain',
+      rows: [
+        { do: 'box is 3 wide and 4 high.', now: { box: '{3 4}' } },
+        { do: 'box.double() makes a new, larger rect. It has no name.', now: { box: '{3 4}', 'new one': '{6 8}' } },
+        { do: 'area is asked of the new one: 6 times 8.', now: { box: '{3 4}', 'new one': '{6 8}' }, out: '48' },
+        { do: 'box itself has not changed.', now: { box: '{3 4}' }, out: '{3 4}' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Types with their own work', 'A time can format itself: `t.Format(…)`.'],
+        ['Fitting an interface', 'Later, methods decide where a type can be used.'],
+      ],
+      avoid: ['The work belongs to no value in particular, such as `max(a, b)`. A plain function is clearer.'],
+    },
     { t: 'breakit', id: 'no-dot', title: 'The area of a box', say: 'It should print 12.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing a method for int.', 'Go refuses: the type is not yours.', 'Make your own type first, as `type day int`.'],
+        ['Writing the call without a value: `area()`.', '“undefined: area”', '`box.area()`'],
+      ],
+      points: [
+        'A method is a function with a receiver.',
+        'The value before the dot goes into the receiver.',
+        'Two types may each have an area.',
+        'Chains run from left to right.',
+      ],
+    },
     {
       t: 'make',
       id: 'fits',
@@ -64,8 +124,34 @@ const receiverPage: Page = {
   title: 'Value or pointer?',
   summary: 'A method that changes something needs a pointer.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why some methods need the address',
+      scene: 'A pile of plates. To put one on top, the cook must be at the real pile. With a photo of it, nothing in the kitchen changes.',
+      before: 'Without this idea, you write all methods in the same way and wonder why some do nothing.',
+      trouble: 'push seems to work. After the call, the pile is as high as before.',
+      idea: 'Reading works with a **copy**. For a change, the method gets the **address**: a star in the receiver.',
+      like: [
+        ['eye', 'Looking at a photo', 'receiver `(s stack)`'],
+        ['place', 'Going to the pile itself', 'receiver `(s *stack)`'],
+        ['plus', 'Putting a plate on it', '`s.items = append(…)`'],
+      ],
+      terms: [
+        ['Pointer', 'A value that holds an address: where something else lies.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-receiver', caption: 'Watch c.n in main. When does it change?' },
     { t: 'syntax', id: 'receivers', title: 'One star' },
+    {
+      t: 'recipe',
+      title: 'How to choose the receiver',
+      steps: [
+        ['Does the method change the value? Take a pointer.', 'Otherwise it changes only a copy.'],
+        ['Is the value large? Take a pointer, too.', 'No copy has to be made.'],
+        ['Has one method a pointer? Then give it to all.', 'The type is easier to use, and no one has to guess.'],
+        ['Call them all with a dot.', 'Go takes the address or follows it for you.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'mixed',
@@ -78,7 +164,41 @@ const receiverPage: Page = {
         why: 'Only the two calls of up reach the real counter.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three calls, step by step',
+      goal: 'See which of them count.',
+      lab: 'mixed',
+      rows: [
+        { do: 'c starts at 0.', now: { 'c.n': '0' } },
+        { do: 'up gets the address, and adds one to c itself.', now: { 'c.n': '1' } },
+        { do: 'peek gets a copy. The copy becomes 2 and is thrown away.', now: { 'c.n': '1' } },
+        { do: 'up again, on c itself.', now: { 'c.n': '2' } },
+        { do: 'Print it.', now: { 'c.n': '2' }, out: '2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Stacks, counters, accounts', 'All that keeps something and changes it.'],
+        ['Small fixed values', 'A date or a colour is copied, and nobody can change yours.'],
+      ],
+      avoid: ['Don’t use a pointer only to make it fast. For small values a copy is just as quick.'],
+    },
     { t: 'breakit', id: 'lost', title: 'Pay in', say: 'It should print 50.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing a field in a value receiver.', 'After the call, nothing has changed.', 'Write `(c *counter)`.'],
+        ['Calling a method on a nil pointer.', 'A panic, as soon as it reads a field.', 'Make the value first: `&counter{}`.'],
+      ],
+      points: [
+        'Value receiver: a copy, for reading.',
+        'Pointer receiver: the thing itself, for changes.',
+        'The call looks the same for both.',
+        'One kind for the whole type.',
+      ],
+    },
     { t: 'arrange', id: 'light', title: 'A light switch', goal: 'Write a method that turns the light on or off and counts. It should print `true 1`.' },
     {
       t: 'make',
@@ -121,8 +241,34 @@ const typesPage: Page = {
   title: 'A type of your own',
   summary: 'Even a number can have methods.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a number needs a name',
+      scene: '“We leave at 545.” Is that minutes, or a price? The station clock shows 09:05, and everyone understands it.',
+      before: 'Without your own type, minutes, prices and weekdays are all int.',
+      trouble: 'You can add a price to a time, and Go says nothing. The answer has no meaning.',
+      idea: 'Give the number a **type of its own**. It gets its own methods, and can’t be mixed up with others.',
+      like: [
+        ['number', 'A bare number', '**int**'],
+        ['clock', 'A time of day', '`type clock int`'],
+        ['tag', 'How it is shown', 'the method **String**'],
+      ],
+      terms: [
+        ['Underlying type', 'What a type is inside. For `type clock int`, that is int.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-types', caption: 'Start with Su. What comes next?' },
     { t: 'syntax', id: 'types', title: 'New types from old ones' },
+    {
+      t: 'recipe',
+      title: 'How to make such a type',
+      steps: [
+        ['Write `type clock int`.', 'It is a new type, with an int inside.'],
+        ['Turn a number into it: `clock(545)`.', 'You say yourself what the number means.'],
+        ['Write `func (c clock) String() string`.', 'Println uses it by itself.'],
+        ['Calculate as with an int.', '+, % and < still work between two clocks.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'units',
@@ -135,7 +281,39 @@ const typesPage: Page = {
         why: 'Two types, so Go refuses. You convert one yourself, and then the unit is right.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Metres and feet, step by step',
+      goal: 'See how two units are added safely.',
+      lab: 'units',
+      rows: [
+        { do: 'a is 2 metres, b is 10 feet. They are two different types.', now: { a: '2', b: '10' } },
+        { do: 'a + b would not compile. So b is asked for its metres: 10 × 0.3048.', now: { a: '2', b: '10', 'b in metres': '3.048' } },
+        { do: 'Now both are metres, and can be added.', now: { a: '2', b: '10', 'b in metres': '3.048' }, out: '5.048' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Units', '`time.Duration` is an int64 that prints itself as 1h30m0s.'],
+        ['A few fixed states', 'Weekdays, or open, paid, sent: a small number with a name.'],
+      ],
+      avoid: ['The value is only counted or added, as in a loop. A plain int is enough.'],
+    },
     { t: 'breakit', id: 'endless', title: 'Print a price', say: 'It should print 4.50 Rs.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Printing the value with `%v` inside its own String.', 'It calls itself until the program stops.', 'Convert first: `int(c)`.'],
+        ['Hoping that a new type keeps the old methods.', 'They are gone.', 'Write the ones you need again.'],
+      ],
+      points: [
+        'type makes a new type, not a second name.',
+        'Converting is written like a call: `clock(5)`.',
+        'Go never mixes two types by itself.',
+        'String() decides how it is printed.',
+      ],
+    },
     { t: 'arrange', id: 'sum', title: 'A slice with a method', goal: 'Give the type `marks`, a slice of ints, a method for its average. Print 8.' },
     {
       t: 'make',
@@ -178,8 +356,34 @@ const makePage: Page = {
   title: 'Make one that works',
   summary: 'Go has no constructors. It has functions.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why some values must be made ready',
+      scene: 'You buy a bag with a weight limit. Before the first thing goes in, someone must set the limit and check that the bag is empty.',
+      before: 'Without such a place, everyone who needs a bag fills in its fields alone.',
+      trouble: 'One of them forgets the map or the limit. The program stops much later, somewhere else.',
+      idea: 'Write **one function** that makes the value and leaves nothing out. By custom, its name begins with new.',
+      like: [
+        ['bag', 'The bag, ready to use', 'the **value** you get'],
+        ['factory', 'The place where it is made', '`newBag(limit)`'],
+        ['scale', 'The limit set there', 'a **field**'],
+      ],
+      terms: [
+        ['Constructor', 'In many languages, a special function that makes a value. Go uses an ordinary one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-make', caption: 'Now write &shop{} instead. Where does it stop?' },
     { t: 'syntax', id: 'new', title: 'A function that returns a ready value' },
+    {
+      t: 'recipe',
+      title: 'How to write newBag',
+      steps: [
+        ['Name it after the type: newBag, or NewBag for other packages.', 'Readers look for this name.'],
+        ['Take what must be known: `newBag(limit int)`.', 'Nobody can forget it.'],
+        ['Make the maps, and return `&bag{…}`.', 'The caller gets the thing itself, ready to use.'],
+        ['Best of all: make a type that works when empty.', 'Then nobody needs newBag at all.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'zero',
@@ -192,7 +396,39 @@ const makePage: Page = {
         why: 'Good Go types work from their zero value. Then nobody needs a constructor.',
       },
     },
+    {
+      t: 'worked',
+      title: 'An empty Builder, step by step',
+      goal: 'See a type that needs no new.',
+      lab: 'zero',
+      rows: [
+        { do: 'b is made with var alone. All its fields are zero.', now: { b: 'empty' } },
+        { do: 'WriteString works at once: an empty Builder is a good Builder.', now: { b: 'go' } },
+        { do: 'Print its length and its text.', now: { b: 'go' }, out: '2 go' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Types with a map or a rule inside', 'A shop, a store with a limit, a connection.'],
+        ['Zero values that work', '`strings.Builder`, `bytes.Buffer` and `sync.Mutex` need no new.'],
+      ],
+      avoid: ['A plain record, such as a point. `point{3, 4}` says it all.'],
+    },
     { t: 'breakit', id: 'nil-map', title: 'One vote', say: 'It should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `shop{}` for a type with a map.', 'A panic at the first write into the map.', 'Use its new function.'],
+        ['Returning a half-filled value for bad input.', 'The mistake shows up later.', 'Return an error as well.'],
+      ],
+      points: [
+        'new functions are ordinary functions.',
+        'They set all that the type needs.',
+        'The best types work when they are empty.',
+        'A nil map can be read, but not written.',
+      ],
+    },
     {
       t: 'make',
       id: 'limits',

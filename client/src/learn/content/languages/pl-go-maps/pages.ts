@@ -7,8 +7,36 @@ const okPage: Page = {
   title: 'There, or not there?',
   summary: 'A lookup gives the value, and tells whether there was one.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a lookup has two answers',
+      scene: 'At a shop you ask for the price of water. “Nothing” can mean that it is free, or that it is not sold here.',
+      before: 'Without a second answer, you look at the value alone and take 0 for “not there”.',
+      trouble: 'Then free water counts as not sold. A real 0 and a missing one look the same.',
+      idea: 'Ask for two things at once: **the value**, and **whether the key was there**.',
+      like: [
+        ['list', 'The price list', 'the **map**'],
+        ['tag', 'The name of the thing', 'the **key**'],
+        ['rupee', 'Its price', 'the **value**'],
+        ['question', 'Is it on the list at all?', '`ok`'],
+      ],
+      terms: [
+        ['Map', 'A table that finds a value by its key, such as a price by a name.'],
+        ['Zero value', 'What a type has when nobody has set it: 0, an empty text, false.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-ok', caption: 'Look up cake. It gives 0 as well. What is different?' },
     { t: 'syntax', id: 'ok', title: 'One lookup, two results' },
+    {
+      t: 'recipe',
+      title: 'How to ask safely',
+      steps: [
+        ['Write two names: `p, ok := price[k]`.', 'Go fills the second one with true or false.'],
+        ['Ask `ok`, not the value.', 'Only ok can tell a real 0 from a missing key.'],
+        ['Put both into the if: `if p, ok := price[k]; ok {`.', 'The names live only where you need them.'],
+        ['Handle the other case, too.', 'A missing key is not an error in Go, so nobody else will tell you.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'nil-map',
@@ -21,7 +49,39 @@ const okPage: Page = {
         why: 'A nil map can be read like an empty one: the zero, false, and len 0.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A map that was never made, step by step',
+      goal: 'Read from a map that is nil.',
+      lab: 'nil-map',
+      rows: [
+        { do: 'm has a type, but no table: it is nil.', now: { m: 'nil' } },
+        { do: 'Look up "x". It is not there, so v gets the zero value.', now: { v: '0', ok: 'false' } },
+        { do: 'Print both, and the number of keys. Reading a nil map is allowed.', now: { v: '0', ok: 'false' }, out: '0 false 0' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings', 'Not set, and set to 0, are different things.'],
+        ['Seen before?', 'A map from a name to bool answers with false for everyone new.'],
+      ],
+      avoid: ['With two or three fixed names, a switch or a record with fields is clearer.'],
+    },
     { t: 'breakit', id: 'free', title: 'Is water sold?', say: 'Water is on the list, and it is free. It should print `water costs 0`.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `if price[k] != 0`.', 'Free things vanish.', 'Ask with `ok`.'],
+        ['Expecting an error for a wrong name.', 'The program goes on with 0.', 'Look at `ok` right after the lookup.'],
+      ],
+      points: [
+        'A missing key gives the zero value.',
+        '`v, ok := m[k]` also says whether it was there.',
+        'delete is fine for a missing key.',
+        'Reading a nil map is fine as well.',
+      ],
+    },
     {
       t: 'make',
       id: 'prices',
@@ -61,8 +121,34 @@ const zeroPage: Page = {
   title: 'Start from nothing',
   summary: 'The zero of a missing key does useful work.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the zero is useful',
+      scene: 'You sort words into boxes by their length. When a word of a new length comes, there is no box for it yet.',
+      before: 'Without this idea, you ask each time: is there a box? If not, make one, then put the word in.',
+      trouble: 'These four lines stand everywhere. Forget them once, and the first word of each group is lost.',
+      idea: 'A missing box counts as an **empty** one. So put the word in, and store the box again.',
+      like: [
+        ['boxes', 'The boxes on the shelf', 'the **map**'],
+        ['number', 'The number on a box', 'the **key**, a length'],
+        ['box', 'What is in it', 'the **value**, a slice'],
+      ],
+      terms: [
+        ['nil slice', 'A slice without an array. Its len is 0, and append works on it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-group', caption: 'Type words of the same length, then words that all differ.' },
     { t: 'syntax', id: 'group', title: 'The line that groups' },
+    {
+      t: 'recipe',
+      title: 'How to build groups',
+      steps: [
+        ['Make the map with `map[int][]string{}` or make.', 'Writing needs a real table.'],
+        ['Work out the key: `n := len(w)`.', 'It says which box.'],
+        ['Write `groups[n] = append(groups[n], w)`.', 'A missing key gives an empty slice, and append works on that.'],
+        ['Count in the same way: `count[w]++`.', 'It reads 0 and stores 1.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'reading',
@@ -75,7 +161,40 @@ const zeroPage: Page = {
         why: 'Writing makes a key, reading never does.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Reading makes nothing, step by step',
+      goal: 'See which keys are in the map at the end.',
+      lab: 'reading',
+      rows: [
+        { do: 'Make an empty map.', now: { keys: '0' } },
+        { do: 'm["a"] += 2 reads 0 for the missing key, adds 2, and stores it.', now: { keys: '1' } },
+        { do: 'Print m["b"]. It is not there, so you get 0.', now: { keys: '1' }, out: '0' },
+        { do: 'Print the number of keys. Looking for "b" did not put it in.', now: { keys: '1' }, out: '1 key' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting votes or words', '`count[w]++` needs no line for the first time.'],
+        ['Groups by day, by city, by length', 'One line with append, and the groups make themselves.'],
+      ],
+      avoid: ['Zero has its own meaning, as with prices or marks. Then ask with ok.'],
+    },
     { t: 'breakit', id: 'nil-write', title: 'The first visitor', say: 'It should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Appending without storing: `append(groups[n], w)`.', 'Go refuses the line.', '`groups[n] = append(groups[n], w)`'],
+        ['Thinking that a lookup creates the key.', 'You look for keys that never were there.', 'Only an assignment puts a key in.'],
+      ],
+      points: [
+        'A missing number counts as 0, a missing slice as empty.',
+        'So `++` and append need no first time.',
+        'Store the longer slice again.',
+        'The map itself must be made before you write.',
+      ],
+    },
     { t: 'arrange', id: 'by-letter', title: 'By first letter', goal: 'Group tea, egg and tin by their first letter. It prints `map[e:[egg] t:[tea tin]]`.' },
     {
       t: 'make',
@@ -116,8 +235,34 @@ const orderPage: Page = {
   title: 'No order at all',
   summary: 'range over a map starts where it likes.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a map has no order',
+      scene: 'A teacher keeps points on cards in a box. Whoever pulls them out gets them in any order. For the list on the wall they must be sorted.',
+      before: 'Without knowing this, you print the map as it comes and hope for the order in which you put things in.',
+      trouble: 'Today it looks right, and tomorrow it does not. A test passes once and fails the next time.',
+      idea: 'Let the map be good at finding. For the output, take out the **keys, sort them**, and walk along those.',
+      like: [
+        ['inbox', 'Cards in a box', 'the **map**'],
+        ['shuffle', 'Pulled out in any order', '`range` over it'],
+        ['ordered', 'The list on the wall', 'the **sorted keys**'],
+      ],
+      terms: [
+        ['range', 'Walks through all entries, one after another.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-order', caption: 'Change what chance says. Which part of the output changes?' },
     { t: 'syntax', id: 'sorted', title: 'From a map to a sorted walk' },
+    {
+      t: 'recipe',
+      title: 'How to print a map in order',
+      steps: [
+        ['Collect the keys: `maps.Keys(m)`.', 'They are what we want to sort by.'],
+        ['Sort them: `slices.Sorted(maps.Keys(m))`.', 'It gives a slice, and a slice has an order.'],
+        ['Walk through that slice.', 'Now every run is the same.'],
+        ['Look up each value: `m[k]`.', 'A lookup is quick, so the second step costs little.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'println',
@@ -130,7 +275,39 @@ const orderPage: Page = {
         why: 'fmt sorts the keys, so that tests and logs stay the same. range does not.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Println sorts, step by step',
+      goal: 'See the order in which the keys come out.',
+      lab: 'println',
+      rows: [
+        { do: 'Make an empty map.', now: { keys: 'none' } },
+        { do: 'Put in c, then a, then b.', now: { keys: 'c, a, b' } },
+        { do: 'Println sorts the keys for you before it prints. range does not do that.', now: { keys: 'c, a, b' }, out: 'map[a:1 b:2 c:3]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reports and bills', 'Sort the keys, and two runs can be compared line by line.'],
+        ['Adding up all values', 'Here the order does not matter, so range alone is right.'],
+      ],
+      avoid: ['You need the order in which things came. Then keep a slice of the keys beside the map.'],
+    },
     { t: 'breakit', id: 'empty-names', title: 'Two names, sorted', say: 'It should print ["asha" "ravi"].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Trusting the order that you saw once.', 'Another one in the next run.', 'Sort the keys.'],
+        ['Sorting inside the walk over the map.', 'The lines still come in any order.', 'First sort, then walk.'],
+      ],
+      points: [
+        'range over a map starts anywhere, on purpose.',
+        'Collect the keys, sort them, then print.',
+        '`slices.Sorted(maps.Keys(m))` does both.',
+        'Println sorts maps, but only for printing.',
+      ],
+    },
     { t: 'arrange', id: 'sorted-walk', title: 'Always the same', goal: 'Print `ink 3`, then `pen 5`, in every run.' },
     {
       t: 'make',
@@ -173,8 +350,34 @@ const valuesPage: Page = {
   title: 'What comes out is a copy',
   summary: 'The map is shared. Its values are not.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a change gets lost',
+      scene: 'A shop keeps a card for each customer. You get a photocopy, put a stamp on it, and take it home. The card in the shop is still the same.',
+      before: 'Without this idea, you take a record out of the map, change it, and think that you are done.',
+      trouble: 'The change was made on a copy. The map keeps the old record, and there is no error.',
+      idea: 'Three steps: **take out, change, put back**.',
+      like: [
+        ['copy', 'The photocopy', 'the record you read: `c := cards[k]`'],
+        ['stamp', 'A new stamp', '`c.stamps++`'],
+        ['archive', 'Back into the drawer', '`cards[k] = c`'],
+      ],
+      terms: [
+        ['Record', 'Several values under one name, each in its own field. In Go: a struct.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-copy', caption: 'Watch the map while c changes.' },
     { t: 'syntax', id: 'back', title: 'Change a record in a map' },
+    {
+      t: 'recipe',
+      title: 'How to change a record in a map',
+      steps: [
+        ['Read it: `c := cards[k]`.', 'You get a copy, or an empty record for a new key.'],
+        ['Change the copy.', 'It has a name now, so its fields can be set.'],
+        ['Put it back: `cards[k] = c`.', 'Only this line changes the map.'],
+        ['Do it often? Keep pointers in the map.', 'Then all who look go to the same record.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'second-name',
@@ -187,7 +390,40 @@ const valuesPage: Page = {
         why: 'a and b are two names for one map. `maps.Clone(a)` would make a second one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One map, two names, step by step',
+      goal: 'See that a map itself is not copied.',
+      lab: 'second-name',
+      rows: [
+        { do: 'Make a map with the key x.', now: { 'len(a)': '1' } },
+        { do: 'b := a copies no entries. Both names stand for one map.', now: { 'len(a)': '1', 'len(b)': '1' } },
+        { do: 'Put y in through b.', now: { 'len(a)': '2', 'len(b)': '2' } },
+        { do: 'Print the length through a. It sees the new key.', now: { 'len(a)': '2', 'len(b)': '2' }, out: '2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['A balance for each name', 'Read the record, add the amount, put it back.'],
+        ['Small settings', 'A copy that nobody else can change is often what you want.'],
+      ],
+      avoid: ['Large records that change all the time. A map of pointers saves the way there and back.'],
+    },
     { t: 'breakit', id: 'in-place', title: 'One more stamp', say: 'asha has 3 stamps and gets another. It should print 4.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing the copy and forgetting to put it back.', 'The map shows the old value.', '`cards[k] = c`'],
+        ['Thinking that `b := a` copies the map.', 'A change in b shows in a.', '`maps.Clone(a)`'],
+      ],
+      points: [
+        'A lookup gives a copy of the value.',
+        'Take out, change, put back.',
+        'The map itself is shared by all its names.',
+        '`maps.Clone` makes a second one.',
+      ],
+    },
     {
       t: 'make',
       id: 'accounts',

@@ -7,8 +7,35 @@ const handoverPage: Page = {
   title: 'From hand to hand',
   summary: 'A channel passes a value and makes both wait.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why goroutines need to meet',
+      scene: 'One washes the plates, the other dries them. They pass each plate from hand to hand. Whoever is early holds out a hand and waits.',
+      before: 'Without this, both use one variable: one writes the value, the other looks whether it is there.',
+      trouble: 'How often should it look? And if it looks while the other is still writing, it reads nonsense.',
+      idea: 'Hand the value over **directly**. Both must be there. So they also know of each other: now it is done.',
+      like: [
+        ['hand', 'From hand to hand', 'a **channel**'],
+        ['parcel', 'Holding out a plate', '`ch <- 7`'],
+        ['eye', 'Taking it', '`<-ch`'],
+      ],
+      terms: [
+        ['Channel', 'A pipe between goroutines, for values of one type.'],
+        ['Unbuffered', 'Without places: a value goes over only when both are there.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-handover', caption: 'Who waits the first time, and who the second?' },
     { t: 'syntax', id: 'channel', title: 'Make, send, receive' },
+    {
+      t: 'recipe',
+      title: 'How to hand something over',
+      steps: [
+        ['Make the channel: `ch := make(chan int)`.', 'It must be made. A nil channel waits for ever.'],
+        ['Start the sender as a goroutine.', 'One goroutine cannot give and take at the same time.'],
+        ['Send in it: `ch <- 7`.', 'It waits here until someone takes it.'],
+        ['Receive: `x := <-ch`.', 'It waits here until something comes.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'done',
@@ -21,7 +48,40 @@ const handoverPage: Page = {
         why: 'The channel puts the two in order. No WaitGroup is needed.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Wait until it is done, step by step',
+      goal: 'See who waits for whom.',
+      lab: 'done',
+      rows: [
+        { do: 'main makes the channel and starts the goroutine.', now: { main: 'runs' } },
+        { do: 'main wants to receive. There is nothing yet, so it waits.', now: { main: 'waits' } },
+        { do: 'The goroutine prints its line.', now: { main: 'waits' }, out: 'working' },
+        { do: 'It sends true. main takes it, and both can go on.', now: { main: 'runs' }, out: 'over' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Getting a result back', 'A goroutine sends its sum when it is ready.'],
+        ['Saying “I am done”', 'The value does not matter, only the moment.'],
+      ],
+      avoid: ['Only a number is counted. An atomic number is simpler.'],
+    },
     { t: 'breakit', id: 'alone', title: 'Send a seven', say: 'It should print 7.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Sending and receiving in the same goroutine.', '“all goroutines are asleep - deadlock!”', 'One of the two goes into a goroutine.'],
+        ['Nobody ever receives.', 'The sender waits for ever and keeps its memory.', 'Give the channel a place, or make sure that somebody takes it.'],
+      ],
+      points: [
+        'Send and receive wait for each other.',
+        'The arrow shows which way the value goes.',
+        'A channel has one type.',
+        'After the handover, both know that it happened.',
+      ],
+    },
     {
       t: 'make',
       id: 'even-odd',
@@ -63,8 +123,34 @@ const bufferPage: Page = {
   title: 'A channel with places',
   summary: 'The sender waits only when all places are full.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a shelf helps',
+      scene: 'The cook puts plates on a shelf, and the waiter takes them from there. If the waiter is away, the cook goes on, until the shelf is full.',
+      before: 'Without a shelf, both must be there for each plate.',
+      trouble: 'If one is sometimes quick and sometimes slow, the other stands still again and again.',
+      idea: 'Give the channel some **places**. Small delays no longer matter.',
+      like: [
+        ['archive', 'The shelf', 'a **buffered** channel'],
+        ['ruler', 'How many plates fit', '`cap(ch)`'],
+        ['number', 'How many are on it now', '`len(ch)`'],
+      ],
+      terms: [
+        ['Buffered', 'With places. Sending waits only when all are full.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-buffer', caption: 'Try 1 place and 3 places. When does the sender stop?' },
     { t: 'syntax', id: 'buffered', title: 'How many places?' },
+    {
+      t: 'recipe',
+      title: 'How to use one',
+      steps: [
+        ['Give the number of places: `make(chan int, 3)`.', 'It never grows.'],
+        ['Send. While there is a place, nobody waits.', 'The value lies there until somebody takes it.'],
+        ['Receive. The oldest one comes first.', 'A channel keeps the order.'],
+        ['Choose a number with a reason.', 'For example: one place for each result that will come.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'len-cap',
@@ -77,7 +163,40 @@ const bufferPage: Page = {
         why: 'Two went in and one came out. The number of places stays 3.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three places, step by step',
+      goal: 'Count what is inside.',
+      lab: 'len-cap',
+      rows: [
+        { do: 'Make a channel with 3 places.', now: { len: '0', cap: '3' } },
+        { do: 'Send 1 and 2. Both find a place, so main need not wait.', now: { len: '2', cap: '3' } },
+        { do: 'Take one out: the 1, which came first.', now: { len: '1', cap: '3' } },
+        { do: 'Print both numbers.', now: { len: '1', cap: '3' }, out: '1 3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Work that comes in bursts', 'Many orders at noon, and few after it.'],
+        ['A limit', 'With 5 places, only 5 can be at work: put one in at the start, take it out at the end.'],
+      ],
+      avoid: ['To get rid of a deadlock. A larger number only hides it until the day it is full.'],
+    },
     { t: 'breakit', id: 'one-place', title: 'Two letters', say: 'It should print a b.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Hoping that the receiver has it already.', 'It only lies on the shelf.', 'Use no places if you must know.'],
+        ['Asking `len(ch)` before you receive.', 'A moment later, it may be wrong.', 'Just receive, or use select.'],
+      ],
+      points: [
+        'With places: send now, take later.',
+        'Full: the sender waits. Empty: the receiver waits.',
+        'First in, first out.',
+        'The number of places never changes.',
+      ],
+    },
     { t: 'arrange', id: 'collect', title: 'Collect three results', goal: 'Three goroutines each send one number. Add them up and print 60.' },
     {
       t: 'make',
@@ -120,8 +239,34 @@ const closePage: Page = {
   title: 'The end of a channel',
   summary: 'The sender closes. Then range knows when to stop.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How to say “that was all”',
+      scene: 'Boxes come down a belt. The last one has gone, but the packer doesn’t know, and stands there. Someone has to call: “That was all!”',
+      before: 'Without an end, you send a special number, such as 0 or -1.',
+      trouble: 'One day, a real 0 comes. The receiver stops, and the rest is lost.',
+      idea: 'The sender **closes** the channel. What is on the belt still arrives, and then the receiver knows.',
+      like: [
+        ['person', 'Who puts the boxes on', 'the **sender**'],
+        ['loud', '“That was all!”', '`close(ch)`'],
+        ['tick', 'Is this a real box?', '**ok**'],
+      ],
+      terms: [
+        ['close', 'Says that no more values will come. It throws nothing away.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-close', caption: 'Look at the two zeros. How do they differ?' },
     { t: 'syntax', id: 'close', title: 'close, ok and range' },
+    {
+      t: 'recipe',
+      title: 'How to end cleanly',
+      steps: [
+        ['The sender calls `close(ch)` after its last value.', 'Only it knows that nothing more will come.'],
+        ['The receiver writes `for v := range ch`.', 'It takes all values, and ends by itself.'],
+        ['For one single value: `v, ok := <-ch`.', 'ok is false when it is closed and empty.'],
+        ['Write the direction into the header: `<-chan int`.', 'Go then makes sure that a receiver never closes.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'after-close',
@@ -134,7 +279,39 @@ const closePage: Page = {
         why: 'You get the zero value of the type, and false.',
       },
     },
+    {
+      t: 'worked',
+      title: 'After the end, step by step',
+      goal: 'Take two values from a channel that had one.',
+      lab: 'after-close',
+      rows: [
+        { do: 'Put tea in, and close. The tea stays inside.', now: { inside: 'tea' } },
+        { do: 'Receive: tea comes out, and ok is true.', now: { inside: 'empty' }, out: '"tea" true' },
+        { do: 'Receive again. Nothing is there, and nothing will come: the zero value, and ok is false.', now: { inside: 'empty' }, out: '"" false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lines of stations', 'Each station ends when the one before it closes.'],
+        ['Telling everyone', 'All who wait at a channel wake up when it is closed.'],
+      ],
+      avoid: ['Nobody waits for the end. A channel need not be closed; the collector clears it away.'],
+    },
     { t: 'breakit', id: 'no-end', title: 'Two numbers, then the end', say: 'It should print 1, 2 and end.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['The receiver closes the channel.', 'The sender panics: “send on closed channel”.', 'Only the sender closes.'],
+        ['Closing twice.', 'A panic as well.', 'One place closes, once.'],
+      ],
+      points: [
+        'The sender closes, never the receiver.',
+        'What is inside still comes out.',
+        'range ends when it is closed and empty.',
+        'ok tells a real 0 from the end.',
+      ],
+    },
     { t: 'arrange', id: 'count', title: 'A source of numbers', goal: 'Write `count`: it returns a channel that gives 1 to n and then ends. Print 1 2 3.' },
     {
       t: 'make',
@@ -177,8 +354,34 @@ const workersPage: Page = {
   title: 'A few workers, many jobs',
   summary: 'One channel hands out the work.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why not one goroutine for each job?',
+      scene: 'A thousand letters are to be stamped, and there are three stamps. Three people sit down at one pile. Whoever is ready takes the next letter.',
+      before: 'Without this idea, you start one goroutine for each of a thousand jobs.',
+      trouble: 'All thousand open a file or ask the same server at once. The files run out, or the server refuses.',
+      idea: 'A **few workers**, **one pile**. Who is free takes the next job. So a slow job holds up only one.',
+      like: [
+        ['people', 'Three people', 'three **goroutines**'],
+        ['pages', 'The pile', 'the channel **jobs**'],
+        ['boxes', 'The finished letters', 'the channel **results**'],
+      ],
+      terms: [
+        ['Worker pool', 'A fixed number of goroutines that share the jobs of one channel.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-workers', caption: 'Make the first job 9 seconds long. Who does the rest?' },
     { t: 'syntax', id: 'pool', title: 'Jobs in, results out' },
+    {
+      t: 'recipe',
+      title: 'How to build it',
+      steps: [
+        ['Make two channels: jobs and results.', 'One brings the work, the other takes it away.'],
+        ['Start the workers. Each one: `for j := range jobs`.', 'It takes jobs until the channel is closed and empty.'],
+        ['Send all jobs, then `close(jobs)`.', 'Now the workers know when to go home.'],
+        ['One extra goroutine waits for all, then closes results.', 'Only then is it sure that nobody will send.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'as-finished',
@@ -191,7 +394,41 @@ const workersPage: Page = {
         why: 'One worker is busy for 90 ms. The other has finished both short jobs by then.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three jobs, two workers, step by step',
+      goal: 'See why 90 comes last.',
+      lab: 'as-finished',
+      rows: [
+        { do: 'Three jobs lie in the channel.', now: { jobs: '90 30 30' } },
+        { do: 'Worker A takes the 90, worker B the first 30.', now: { jobs: '30', A: '90', B: '30' } },
+        { do: 'After 30 ms, B is done, and takes the last job.', now: { jobs: 'empty', A: '90', B: '30' } },
+        { do: 'After 60 ms, B is done again.', now: { jobs: 'empty', A: '90' } },
+        { do: 'After 90 ms, A is done. main has all three.', now: { jobs: 'empty' }, out: '30 30 90' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Downloads and pictures', 'Never more than, say, 8 at a time.'],
+        ['Work for the processor', 'As many workers as there are processors.'],
+      ],
+      avoid: ['Ten small jobs. One goroutine for each is simpler, and does no harm.'],
+    },
     { t: 'breakit', id: 'two-closers', title: 'Close the results', say: 'Two workers send 1 and 2. It should print both.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Never closing jobs.', 'The workers wait for ever.', '`close(jobs)` after the last job.'],
+        ['Expecting the order of the input.', 'They come as they are finished.', 'Send the place along with the result.'],
+      ],
+      points: [
+        'The number of workers is your limit.',
+        'Whoever is free takes the next job.',
+        'Close jobs when all are sent.',
+        'Close results when all workers are done.',
+      ],
+    },
     {
       t: 'make',
       id: 'pool',

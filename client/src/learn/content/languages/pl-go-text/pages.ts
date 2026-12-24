@@ -7,8 +7,36 @@ const runesPage: Page = {
   title: 'Bytes and runes',
   summary: 'len counts bytes. range gives letters.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a letter is not a byte',
+      scene: 'A printer hides a name on a parcel and shows only the last two letters. With José, it cuts the last letter in half.',
+      before: 'Without this idea, you count the bytes of a text and take them for letters.',
+      trouble: 'That works for tea and fails for é, अ or an emoji. Half a letter comes out as �.',
+      idea: 'A text is stored as **bytes**. To work with letters, let Go put the bytes together into **runes** first.',
+      like: [
+        ['letters', 'A letter on paper', 'a **rune**'],
+        ['boxes', 'The boxes it needs in memory', 'one to four **bytes**'],
+        ['scissors', 'Cutting between letters', 'cutting a `[]rune`'],
+      ],
+      terms: [
+        ['Byte', 'A number from 0 to 255, the smallest piece of memory.'],
+        ['Rune', 'The number of one character, such as 233 for é.'],
+        ['UTF-8', 'The rule that says how a character becomes one to four bytes.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-runes', caption: 'Try tea, then नम. How far apart are the places?' },
     { t: 'syntax', id: 'runes', title: 'By byte, or by letter' },
+    {
+      t: 'recipe',
+      title: 'How to work with letters',
+      steps: [
+        ['Ask what you need: bytes or letters.', 'For a file size it is bytes, for a name it is letters.'],
+        ['Walk with `for i, c := range s`.', 'range reads whole letters, and i is the byte where each begins.'],
+        ['For places, make `r := []rune(s)`.', 'Now r[0] is the first letter and len(r) counts letters.'],
+        ['Turn it back with `string(r)`.', 'The rest of the program works with texts.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'one-byte',
@@ -21,7 +49,39 @@ const runesPage: Page = {
         why: 'A byte prints as a number. string(s[0]) or %c makes the letter.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One byte, two looks, step by step',
+      goal: 'See why s[0] prints a number.',
+      lab: 'one-byte',
+      rows: [
+        { do: 's is the text Go: two bytes.', now: { s: 'Go' } },
+        { do: 's[0] is the first byte. Println shows a byte as a number.', now: { s: 'Go' }, out: '71' },
+        { do: 'string(…) asks for the character with this number.', now: { s: 'Go' }, out: 'G' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Names in every script', 'Limits, stars and first letters are counted in runes.'],
+        ['Files and networks', 'There the bytes count: `len(s)` is what is stored or sent.'],
+      ],
+      avoid: ['Searching for a word or a comma. `strings` does that on the text itself, and safely.'],
+    },
     { t: 'breakit', id: 'first-letter', title: 'The first letter', say: 'The word is élan. It should print "é".' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `len(s)` for the number of letters.', 'café has 5.', '`utf8.RuneCountInString(s)`'],
+        ['Taking the i of range for the number of the letter.', 'Numbers are left out after an é.', 'Count for yourself, or use a `[]rune`.'],
+      ],
+      points: [
+        'len counts bytes.',
+        'range gives whole letters.',
+        '`[]rune(s)` lets you count and cut letters.',
+        'Single quotes mean one rune, double quotes a text.',
+      ],
+    },
     {
       t: 'make',
       id: 'mask',
@@ -63,8 +123,34 @@ const cutPage: Page = {
   title: 'Find it, cut it, trim it',
   summary: 'The strings package does the searching for you.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why nobody searches by hand',
+      scene: 'On a label stands “colour = red”. You want what is left and what is right of the sign, without the spaces.',
+      before: 'Without the package, you walk letter by letter, note the place of the sign, and cut twice.',
+      trouble: 'One place wrong, and a letter is missing. If there is no sign at all, the program stops.',
+      idea: 'Say **what** you are looking for, and let the package find it. It also tells you if it was not there.',
+      like: [
+        ['search', 'Looking for the sign', 'the separator, `"="`'],
+        ['scissors', 'One cut there', '`strings.Cut`'],
+        ['bin', 'Brushing off the spaces', '`strings.TrimSpace`'],
+      ],
+      terms: [
+        ['Separator', 'The piece of text between two parts, such as a comma.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-cut', caption: 'Try a text without =, and one that begins with it.' },
     { t: 'syntax', id: 'strings', title: 'Four you will use every day' },
+    {
+      t: 'recipe',
+      title: 'How to take a line apart',
+      steps: [
+        ['Two parts? `k, v, ok := strings.Cut(line, "=")`.', 'It cuts at the first sign only, so a second one stays in v.'],
+        ['Look at ok.', 'Without a sign, the whole line is in k, and that is not a setting.'],
+        ['Many parts? `strings.Split`, or `Fields` for words.', 'Fields takes any number of spaces as one gap.'],
+        ['Clean the ends with `strings.TrimSpace`.', 'People type spaces that nobody sees.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'empty-split',
@@ -77,7 +163,39 @@ const cutPage: Page = {
         why: 'Split gives one empty text. Fields skips all spaces and gives nothing.',
       },
     },
+    {
+      t: 'worked',
+      title: 'An empty text, step by step',
+      goal: 'See why Split and Fields do not agree.',
+      lab: 'empty-split',
+      rows: [
+        { do: 'Split cuts at every comma. There is none, so the whole text is one piece.', now: { 'len(a)': '1' } },
+        { do: 'Fields collects words. There is none, so it has nothing.', now: { 'len(a)': '1', 'len(b)': '0' } },
+        { do: 'Print both numbers.', now: { 'len(a)': '1', 'len(b)': '0' }, out: '1 0' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings files', 'A name, a sign and a value on each line.'],
+        ['Lines of a log', 'The first word is the date, the second the time.'],
+      ],
+      avoid: ['CSV with quotes, JSON or HTML. A comma may stand inside quotes there, so use a package that knows the rules.'],
+    },
     { t: 'breakit', id: 'logo', title: 'Without the ending', say: 'The file is logo.go. It should print logo.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `Split(s, " ")` for words.', 'Empty words, where two spaces stood.', '`strings.Fields(s)`'],
+        ['Not looking at ok after Cut.', 'The whole line becomes a key.', '`if !ok { continue }`'],
+      ],
+      points: [
+        'Cut: two parts, at the first separator.',
+        'Split: all parts. Fields: words.',
+        'TrimSpace for the ends, TrimSuffix for one ending.',
+        'They return a new text. The old one never changes.',
+      ],
+    },
     { t: 'arrange', id: 'setting', title: 'One setting', goal: 'Take the line “ port = 80 ” apart. Print `"port" "80"`.' },
     {
       t: 'make',
@@ -124,8 +242,35 @@ const convertPage: Page = {
   title: 'Text and numbers',
   summary: 'strconv says when a text is no number.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a text is not a number',
+      scene: 'A form has a box for your age. Someone writes 12, someone else twelve, and a third one leaves it empty.',
+      before: 'Without a check, you take whatever stands there for a number and calculate with it.',
+      trouble: 'The wrong ones become 0, and nobody notices. A child of 0 years gets a letter from the school.',
+      idea: 'Turning a text into a number **can fail**. So it gives back two things: the number, and an error.',
+      like: [
+        ['keyboard', 'What was typed', 'a **string**'],
+        ['calculator', 'What you can calculate with', 'an **int**'],
+        ['cone', '“That is no number”', '**err**'],
+      ],
+      terms: [
+        ['Base', 'How many digits a way of writing numbers has: 10 for us, 2 for binary, 16 for hexadecimal.'],
+        ['Bit', 'One place in a binary number, 0 or 1.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-parse', caption: 'Then try 127, 128 and 1x.' },
     { t: 'syntax', id: 'strconv', title: 'There and back' },
+    {
+      t: 'recipe',
+      title: 'How to read a number safely',
+      steps: [
+        ['Trim the text first.', 'A space at the end already makes it no number.'],
+        ['Call `n, err := strconv.Atoi(s)`.', 'It tries, and says how it went.'],
+        ['Ask `if err != nil` before you use n.', 'After an error, n is no answer.'],
+        ['Need another base or size? `ParseInt(s, base, bits)`.', 'It also refuses numbers that are too large.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sixty-five',
@@ -138,7 +283,39 @@ const convertPage: Page = {
         why: 'Letter number 65 is A. Only Itoa writes a number as digits.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The number 65, step by step',
+      goal: 'See two ways from 65 to a text.',
+      lab: 'sixty-five',
+      rows: [
+        { do: 'rune(65) is the character with the number 65. As a text, that is A.', now: { a: 'A' } },
+        { do: 'Itoa writes the number down with its digits.', now: { a: 'A', b: '65' } },
+        { do: 'Print both.', now: { a: 'A', b: '65' }, out: 'A 65' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Everything that people type', 'Ages, prices, amounts. Look at err each time.'],
+        ['Colours and addresses in memory', 'They are written in base 16, as ff for 255.'],
+      ],
+      avoid: ['You only want to print a number. Println and Printf turn it into text themselves.'],
+    },
     { t: 'breakit', id: 'space', title: 'One more than 12', say: 'It should print 13.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `string(65)` for "65".', 'You get the letter A.', '`strconv.Itoa(65)`'],
+        ['Throwing err away with `_`.', 'A wrong text counts as 0.', 'Keep err and ask.'],
+      ],
+      points: [
+        'Atoi: text to int. Itoa: int to text.',
+        'Look at err before you use the number.',
+        'ParseInt also takes the base and the size.',
+        '`string(n)` gives a character, not digits.',
+      ],
+    },
     {
       t: 'make',
       id: 'bases',
@@ -178,8 +355,34 @@ const verbsPage: Page = {
   title: 'Printing with a format',
   summary: 'A verb decides what a value looks like.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a print line needs a pattern',
+      scene: 'A bill has names on the left and prices on the right. If each line is as long as it likes, nobody can add up the column.',
+      before: 'Without a pattern, you count the letters of each name and add spaces by hand.',
+      trouble: 'One longer name, and all columns are crooked. And 4.5 stands below 12.25.',
+      idea: 'Write **one pattern** for the line, with gaps. Each gap says how its value should look.',
+      like: [
+        ['form', 'A form with gaps', 'the **format**'],
+        ['ruler', 'How wide a gap is', '`8` in `%-8s`'],
+        ['pencil', 'What goes in', 'the **values** behind it'],
+      ],
+      terms: [
+        ['Verb', 'The letter after %: it says how the value is shown.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-verbs', caption: 'Type a name that is longer than 6 letters.' },
     { t: 'syntax', id: 'verbs', title: 'The verbs worth knowing' },
+    {
+      t: 'recipe',
+      title: 'How to build a format',
+      steps: [
+        ['Write the line as it should look, and `\\n` at its end.', 'Printf adds no new line by itself.'],
+        ['Put a verb where a value goes: s text, d whole number, f decimal.', 'The verb must fit the type.'],
+        ['Give a width: `%8s`, or `%-8s` for the left.', 'Short values are filled up with spaces.'],
+        ['For prices, set the digits: `%7.2f`.', 'Then all points stand below each other.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'percent-v',
@@ -192,7 +395,40 @@ const verbsPage: Page = {
         why: 'The plus adds the names of the fields. That is the one to use while you look for a mistake.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three looks at one record, step by step',
+      goal: 'Print the same value with three verbs.',
+      lab: 'percent-v',
+      rows: [
+        { do: 'Make a record with a name and an age.', now: { s: '{asha 11}' } },
+        { do: '%v shows the values alone.', now: { s: '{asha 11}' }, out: '{asha 11}' },
+        { do: '%+v adds the names of the fields.', now: { s: '{asha 11}' }, out: '{name:asha age:11}' },
+        { do: '%T shows the type instead of the value.', now: { s: '{asha 11}' }, out: 'main.student' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Bills and tables', 'Widths keep the columns straight.'],
+        ['Looking for a mistake', '`%+v` shows a whole record, `%q` shows spaces that nobody sees.'],
+      ],
+      avoid: ['Data that another program will read. Use JSON or CSV, not a pattern of your own.'],
+    },
     { t: 'breakit', id: 'wrong-verb', title: 'Seven items', say: 'It should print 7 items.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting `\\n`.', 'All output stands on one line.', 'Printf needs it, Println does not.'],
+        ['Fewer values than verbs.', '`%!d(MISSING)` in the output.', 'One value for each verb. `go vet` finds it.'],
+      ],
+      points: [
+        '% and a letter: here goes the next value.',
+        '`%v` fits every type.',
+        'Width before the point, digits behind it.',
+        'A minus sign puts it on the left.',
+      ],
+    },
     { t: 'arrange', id: 'clock', title: 'A clock', goal: 'Show 3725 seconds as hours, minutes and seconds: 01:02:05.' },
     {
       t: 'make',

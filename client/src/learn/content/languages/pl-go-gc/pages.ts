@@ -10,14 +10,36 @@ const escapePage: Page = {
   title: 'Stack or heap?',
   summary: 'A desk that is cleared at once, or a shelf that somebody must tidy.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-gc-escape', caption: 'Let build return s instead. What stays empty?' },
     {
-      t: 'md',
-      md: `- **The question:** where does a value lie, and who clears it away?
-- **Stack:** cleared by itself when the function ends.
-- **Heap:** for what lives longer. Tidying it takes time.`,
+      t: 'start',
+      title: 'Who clears up after you?',
+      scene: 'Your desk at work is cleared every evening in one go. What you still need tomorrow goes to the store. But somebody must tidy the store.',
+      before: 'Without knowing this, all values look alike, and a slow program gives no hint why.',
+      trouble: 'A function that runs a million times puts a million things in the store. The tidying then takes more time than the work.',
+      idea: 'What is needed **only during the function** stays on the **desk**. What **lives longer** goes to the **store**.',
+      like: [
+        ['house', 'The desk', 'the **stack**'],
+        ['boxes', 'The store', 'the **heap**'],
+        ['steps', 'Carrying it over', 'the value **escapes**'],
+      ],
+      terms: [
+        ['Stack', 'Memory for the running functions. It is cleared by itself when a function ends.'],
+        ['Heap', 'Memory for what lives longer. The garbage collector tidies it.'],
+        ['Escape', 'A value escapes if it may still be needed after its function has ended.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-gc-escape', caption: 'Let build return s instead. What stays empty?' },
     { t: 'syntax', id: 'escape', title: 'Ask the compiler' },
+    {
+      t: 'recipe',
+      title: 'How to find out where a value goes',
+      steps: [
+        ['Follow its address. Does it leave the function?', 'If yes, the value must live on, so it goes to the heap.'],
+        ['Ask the compiler: `go build -gcflags=-m`.', 'It writes a line for each value that escapes.'],
+        ['Is that line in code that runs very often?', 'Only there is it worth a change.'],
+        ['Return a small value itself, not its address.', 'A copy on the stack costs almost nothing.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'allocs',
@@ -30,7 +52,40 @@ const escapePage: Page = {
         why: 'What counts is whether the address gets out.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two functions, step by step',
+      goal: 'Count the trips to the heap.',
+      lab: 'allocs',
+      rows: [
+        { do: 'inside makes x and uses &x. The address does not leave the function.', now: { 'x lies': 'on the stack' } },
+        { do: 'So 100 calls make no trip to the heap.', now: { 'x lies': 'on the stack' }, out: '0' },
+        { do: 'kept puts &x into a global variable. x must live on.', now: { 'x lies': 'on the heap' } },
+        { do: 'So each call makes one trip.', now: { 'x lies': 'on the heap' }, out: '1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Code that runs millions of times', 'One trip less in the inner loop can be worth it.'],
+        ['Reading what a tool tells you', '“escapes to heap” is no error, only a hint.'],
+      ],
+      avoid: ['Everywhere else. Both ways are correct, so write what is easy to read.'],
+    },
     { t: 'breakit', id: 'sum', title: 'A sum without the heap', say: 'Adding up needs no heap. It should print 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['“A pointer is always faster than a copy.”', 'It may send the value to the heap.', 'Copy small values, and measure.'],
+        ['“Returning &x is dangerous, as in C.”', 'In Go it is safe: x simply goes to the heap.', 'Use it when you need it.'],
+      ],
+      points: [
+        'Stack: cleared by itself. Heap: needs tidying.',
+        'The compiler decides, and it is always safe.',
+        'An address that leaves takes its value along.',
+        'Measure before you change anything.',
+      ],
+    },
     {
       t: 'make',
       id: 'largest',
@@ -46,12 +101,6 @@ const escapePage: Page = {
         { id: 'no-look', out: ['9\n', { stops: 'index out of range' }, '-2\n'], say: 'An empty list has no first number. Look at the length before.' },
       ],
       hints: ['`if len(xs) == 0 { return 0, false }`', 'Start with `best := xs[0]`.', '`if v, ok := largest(xs); ok { … }`'],
-    },
-    {
-      t: 'md',
-      md: `- **Use this** in code that runs millions of times.
-- **Ignore it** elsewhere. Both ways are correct.
-- **Remember:** you do not choose. The compiler decides, and it is always safe.`,
     },
     { t: 'check', ids: ['gc-es-safe', 'gc-es-new', 'gc-es-tool'] },
     {
@@ -78,13 +127,35 @@ const markPage: Page = {
   title: 'What is garbage?',
   summary: 'Whatever the program can no longer reach.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-gc-mark', caption: 'Let main point to D. Who goes now?' },
     {
-      t: 'md',
-      md: `- **Before:** in C, you free every value by hand. Once too early, and the program breaks; never, and memory runs out.
-- **The idea:** follow all pointers from the program. The rest is garbage.`,
+      t: 'start',
+      title: 'How do you know what is rubbish?',
+      scene: 'A cellar is full. You take a list of all who live in the house, and ask each one what is theirs. What belongs to nobody can go.',
+      before: 'In C, you give back every value by hand.',
+      trouble: 'Once too early, and another part of the program breaks. Never, and the memory fills up.',
+      idea: 'Start at what the program **holds**, and follow **every pointer**. What you never reach, nobody can use.',
+      like: [
+        ['people', 'Who lives in the house', 'the **roots**'],
+        ['link', '“This is mine”', 'a **pointer**'],
+        ['cross', 'Belongs to nobody', '**garbage**'],
+      ],
+      terms: [
+        ['Garbage', 'Values that the program can no longer reach.'],
+        ['Root', 'Where the search begins: global variables, and variables of running functions.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-gc-mark', caption: 'Let main point to D. Who goes now?' },
     { t: 'syntax', id: 'measure', title: 'Look at the heap' },
+    {
+      t: 'recipe',
+      title: 'How the collector works',
+      steps: [
+        ['It marks everything the roots point to.', 'The program can reach this directly.'],
+        ['From there, it follows each pointer and marks further.', 'Reachable in two steps is reachable, too.'],
+        ['It stops when nothing new turns up.', 'A mark also stops it from going round in circles.'],
+        ['What has no mark is garbage.', 'Its memory is free for new values.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'ring',
@@ -97,7 +168,40 @@ const markPage: Page = {
         why: 'Nobody comes to them from outside. So both are garbage.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A ring of two, step by step',
+      goal: 'See that a ring does not save itself.',
+      lab: 'ring',
+      rows: [
+        { do: 'a and b point to each other. first points to a.', now: { first: 'a' } },
+        { do: 'From first to a, from a to b: both are reached. 8 MB each.', now: { first: 'a' }, out: '16' },
+        { do: 'first lets go.', now: { first: 'nil' } },
+        { do: 'No way leads to the ring any more. That they hold each other does not help.', now: { first: 'nil' }, out: '0' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['In Go, Java, C# and JavaScript', 'You make values, and never free them.'],
+        ['Finding out why something stays', 'Ask: from which root does a way lead to it?'],
+      ],
+      avoid: ['Files and connections. The collector knows only memory. Close those yourself.'],
+    },
     { t: 'breakit', id: 'still-seen', title: 'Free the box', say: 'After the end, no box should be in use. It should print 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Setting a variable to nil, while a list still holds the value.', 'The memory stays in use.', 'Take it out of the list as well.'],
+        ['Calling `runtime.GC()` to be fast.', 'The program only gets slower.', 'Let Go choose the moment.'],
+      ],
+      points: [
+        'Reachable: stays. Not reachable: garbage.',
+        'The search starts at the roots.',
+        'Rings are no problem.',
+        'One forgotten pointer keeps all that is behind it.',
+      ],
+    },
     { t: 'arrange', id: 'mark', title: 'Write the marker', goal: '`mark` marks x and everything that can be reached from it. Print 3.' },
     {
       t: 'make',
@@ -114,12 +218,6 @@ const markPage: Page = {
         { id: 'counting', out: ['c\n', 'nothing\n', 'nothing\n'], say: 'You look for things without an arrow to them. Follow the arrows from main instead.' },
       ],
       hints: ['`links[a] = append(links[a], b)`, and remember every name.', 'A function `mark(x)`: marked already? Then return. Otherwise mark it, and call mark for all in links[x].', 'Call `mark("main")`. Then print the names without a mark.'],
-    },
-    {
-      t: 'md',
-      md: `- **Used in** Go, Java, C# and JavaScript.
-- **Not for** files and connections. Close those yourself.
-- **Remember:** one forgotten pointer keeps everything behind it.`,
     },
     { t: 'check', ids: ['gc-ma-what', 'gc-ma-ring', 'gc-ma-file'] },
     {
@@ -146,14 +244,35 @@ const pacePage: Page = {
   title: 'When does it run?',
   summary: 'Clean too often, and you waste time. Too rarely, and you need more room.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-gc-pace', caption: 'Set GOGC to 200. What do you win, and what do you pay?' },
     {
-      t: 'md',
-      md: `- **The problem:** marking takes time, even if there is little garbage.
-- **The idea:** wait until it is worth it, as with dishes.
-- **GOGC:** how much the heap may grow, in percent.`,
+      t: 'start',
+      title: 'How often should you tidy?',
+      scene: 'You could wash up after each cup, or only when no cup is left. The first takes all day, the second needs many cups.',
+      before: 'Without a rule, the collector would run too often or too late.',
+      trouble: 'Marking takes time, even if there is hardly any garbage. But if you wait, the memory grows.',
+      idea: 'Wait until the heap **has grown by a share** of what was in use last time. Normal is 100 percent: twice as much.',
+      like: [
+        ['boxes', 'The cups in use', 'the **live** heap'],
+        ['ruler', 'How many more you allow', '**GOGC**'],
+        ['cone', 'No more room in the kitchen', '**GOMEMLIMIT**'],
+      ],
+      terms: [
+        ['Live', 'What was still reachable after the last cleaning.'],
+        ['GOGC', 'How much the heap may grow until the next cleaning, in percent.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-gc-pace', caption: 'Set GOGC to 200. What do you win, and what do you pay?' },
     { t: 'syntax', id: 'pace', title: 'Two settings' },
+    {
+      t: 'recipe',
+      title: 'What to do when the collector takes too much time',
+      steps: [
+        ['Measure first.', 'Often the time is lost somewhere else.'],
+        ['Make less garbage: `make([]int, 0, n)`.', 'Asking for the room once saves many trips.'],
+        ['Use a slice again: `xs[:0]`.', 'The array stays, only the length begins at 0.'],
+        ['Only then change GOGC.', 'A larger number: less work, but more memory.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'room',
@@ -166,7 +285,39 @@ const pacePage: Page = {
         why: 'The best help for the collector is less garbage.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Room for 1000, step by step',
+      goal: 'Compare the trips to the heap.',
+      lab: 'room',
+      rows: [
+        { do: 'With make and 1000 places: one trip, then all 1000 fit.', now: { 'with room': '1' } },
+        { do: 'Without room, append must move again and again to a larger array.', now: { 'with room': '1', without: 'more than 5' } },
+        { do: 'Print the first number, and whether the second is above 5.', now: { 'with room': '1', without: 'more than 5' }, out: '1 true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['A server in a container', 'GOMEMLIMIT a little below the limit of the container.'],
+        ['A short program', 'With GOGC=off it never cleans, if the memory is enough.'],
+      ],
+      avoid: ['Small programs. The normal setting is good, and you will notice nothing.'],
+    },
     { t: 'breakit', id: 'pieces', title: 'A text of 100 pieces', say: 'At most 10 trips to the heap would do. It should print true.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Building a text with += in a loop.', 'Each round makes a new text, and garbage.', '`strings.Builder`'],
+        ['Taking GOMEMLIMIT for a wall.', 'The program can still use more.', 'Leave some room, and make less garbage.'],
+      ],
+      points: [
+        'Less garbage helps more than any setting.',
+        'GOGC=100: clean when the heap has doubled.',
+        'Larger GOGC: less work, more memory.',
+        'Know the size? Ask for the room at once.',
+      ],
+    },
     {
       t: 'make',
       id: 'in-place',
@@ -182,12 +333,6 @@ const pacePage: Page = {
         { id: 'behind', out: ['[3 -1 4 3 4] false\n', '[-1 -2] true\n', '[1 2 3 -4 5 1 2 3 5] false\n'], say: 'You append behind the old numbers. Begin with length 0.' },
       ],
       hints: ['`kept := xs[:0]` has length 0 and the array of xs.', 'append writes to the front of the same array. It never overtakes the reading.', '`fmt.Println(kept, cap(kept) == cap(xs))`'],
-    },
-    {
-      t: 'md',
-      md: `- **Change GOGC** only after you have measured.
-- **Set GOMEMLIMIT** where memory is limited, as in a container.
-- **Remember:** less garbage helps more than any setting.`,
     },
     { t: 'check', ids: ['gc-pa-goal', 'gc-pa-less', 'gc-pa-limit'] },
     {
@@ -214,13 +359,34 @@ const leakPage: Page = {
   title: 'Memory that never comes back',
   summary: 'The collector cannot take what you still hold.',
   blocks: [
-    { t: 'viz', algo: 'pl-go-gc-leak', caption: 'Type clone. What is different at the end?' },
     {
-      t: 'md',
-      md: `- **The problem:** a server runs for weeks and needs a little more every day. One night it stops.
-- **The cause:** something still points to what nobody uses. That is a *leak*.`,
+      t: 'start',
+      title: 'Why a program can still grow and grow',
+      scene: 'You keep one photo from each old magazine. But you never cut it out, so you keep all the magazines. Every year there is less room.',
+      before: 'Many think: Go has a collector, so memory can’t run out.',
+      trouble: 'A server needs a little more each day. After three weeks it stops in the middle of the night.',
+      idea: 'The collector takes only what **nobody holds**. So look for what you **still hold without need**.',
+      like: [
+        ['book', 'The whole magazine', 'the large **array**'],
+        ['star', 'The one photo', 'a small **slice** of it'],
+        ['pencil', 'Cutting it out', '`slices.Clone`'],
+      ],
+      terms: [
+        ['Leak', 'Memory that is no longer needed, but still held by something.'],
+      ],
     },
+    { t: 'viz', algo: 'pl-go-gc-leak', caption: 'Type clone. What is different at the end?' },
     { t: 'syntax', id: 'let-go', title: 'Let go' },
+    {
+      t: 'recipe',
+      title: 'How to let go',
+      steps: [
+        ['Need only a small part? `slices.Clone(big[:2])`.', 'The small copy has its own array, and big can go.'],
+        ['Took something out of a queue? `queue[0] = nil` first.', 'The array still has that place, even if the slice does not see it.'],
+        ['A map that only grows? Delete old keys.', 'A map never forgets by itself.'],
+        ['Give each goroutine a way to end.', 'One that waits for ever holds all that it uses.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-bytes',
@@ -233,7 +399,40 @@ const leakPage: Page = {
         why: 'With slices.Clone, only the two bytes would stay.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two bytes of a large file, step by step',
+      goal: 'See how much two bytes can hold.',
+      lab: 'two-bytes',
+      rows: [
+        { do: 'file is a slice of 8 MB.', now: { 'in use': '8 MB' } },
+        { do: 'title sees only the first two bytes, but in the same array.', now: { 'in use': '8 MB' } },
+        { do: 'file lets go. title still points into the array.', now: { 'in use': '8 MB' } },
+        { do: 'An array is freed as a whole or not at all.', now: { 'in use': '8 MB' }, out: '2 8' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Servers that run for weeks', 'A little each day becomes a lot.'],
+        ['Stores of results', 'Set a limit, and throw out the oldest.'],
+      ],
+      avoid: ['Programs that run for a second. At the end, the system takes back everything.'],
+    },
     { t: 'breakit', id: 'queue', title: 'A line of large boxes', say: 'Three boxes of 8 MB, and two are taken out. It should print 8.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['`queue = queue[1:]` and nothing else.', 'The array still holds the first one.', 'Set the place to nil before.'],
+        ['A goroutine that waits at a channel nobody uses.', 'It stays until the program ends.', 'A context, or close the channel.'],
+      ],
+      points: [
+        'The collector frees only what nobody holds.',
+        'A small slice keeps its whole array.',
+        'Maps and queues must let go by themselves.',
+        'Memory rises each day? Ask who still holds it, with pprof.',
+      ],
+    },
     { t: 'arrange', id: 'take', title: 'Take one out, and let go', goal: 'Take the first box out of `queue`. The array must not hold it any longer. Print true, then 2 true 16.' },
     {
       t: 'make',
@@ -250,11 +449,6 @@ const leakPage: Page = {
         { id: 'by-use', out: ['miss\nmiss\nhit\nmiss\nhit\nmiss\n', 'miss\nhit\nmiss\nmiss\n', 'miss\nmiss\nmiss\nhit\n'], say: 'A hit must not move the word to the back. The time of coming in counts.' },
       ],
       hints: ['A map for the question, and a slice `order` for who came first.', 'Before you put one in: `if len(order) == k { … }`.', 'Throw out: `delete(store, order[0])`, then `order = order[1:]`.'],
-    },
-    {
-      t: 'md',
-      md: `- **Look at** maps that only grow, goroutines that wait for ever, and small slices of large arrays.
-- **Remember:** if memory rises day by day, ask who still holds it. The tool *pprof* shows you.`,
     },
     { t: 'check', ids: ['gc-le-which', 'gc-le-goroutine', 'gc-le-map'] },
     {

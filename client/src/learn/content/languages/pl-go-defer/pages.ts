@@ -7,8 +7,34 @@ const orderPage: Page = {
   title: 'Later, but surely',
   summary: 'defer runs a call when the function ends.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why cleaning up should not wait for your memory',
+      scene: 'You open the fridge, take the milk, and the phone rings. The door stays open. A door that shuts by itself would not forget.',
+      before: 'Without defer, you write the closing line before each way out of the function.',
+      trouble: 'A function with four returns needs it four times. The fifth is added later, without it, and the file stays open.',
+      idea: 'Say it **right after opening**: do this when the function ends. Go keeps the promise on every way out.',
+      like: [
+        ['door', 'Opening the door', '`os.Open`'],
+        ['timer', '“Shut it when I leave”', '`defer f.Close()`'],
+        ['tick', 'The door shuts by itself', 'the function **ends**'],
+      ],
+      terms: [
+        ['defer', 'Puts off a call until the function ends.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-order', caption: 'Which word is printed last?' },
     { t: 'syntax', id: 'defer', title: 'Open, and defer the closing' },
+    {
+      t: 'recipe',
+      title: 'How to use defer',
+      steps: [
+        ['Open or take something, and look at the error.', 'If it did not open, there is nothing to close.'],
+        ['On the next line, write `defer f.Close()`.', 'Opening and closing stand together, so you see that both are there.'],
+        ['Go on, and return wherever you like.', 'The call runs at each return, and after a panic too.'],
+        ['Several defers? The last one runs first.', 'What was opened last often needs what was opened before.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'abc',
@@ -21,7 +47,40 @@ const orderPage: Page = {
         why: 'b waits until the function ends. So c comes first.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three letters, step by step',
+      goal: 'See when the b comes.',
+      lab: 'abc',
+      rows: [
+        { do: 'Print a.', now: { screen: 'a' } },
+        { do: 'defer puts the b on a pile. Nothing is printed yet.', now: { screen: 'a', pile: 'b' } },
+        { do: 'Print c.', now: { screen: 'ac', pile: 'b' } },
+        { do: 'main ends, and the pile is worked off: b.', now: { screen: 'acb' }, out: 'acb' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files and connections', 'The closing stands beside the opening.'],
+        ['Locks', '`defer mu.Unlock()` gives the key back on every way out.'],
+      ],
+      avoid: ['Inside a long loop. All the calls wait until the function ends. Put one round into a function of its own.'],
+    },
     { t: 'breakit', id: 'doors', title: 'One door after the other', say: 'Each door should be closed before the next one opens.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['defer before the error is checked.', 'Close is called on a file that never opened.', 'Check err first, then defer.'],
+        ['Leaving out the brackets: `defer f.Close`.', 'Go refuses: defer needs a call.', '`defer f.Close()`'],
+      ],
+      points: [
+        'defer runs a call when the function ends.',
+        'It runs at every return.',
+        'Last in, first out.',
+        'It waits for the function, not for the block.',
+      ],
+    },
     {
       t: 'make',
       id: 'tags',
@@ -73,8 +132,34 @@ const argsPage: Page = {
   title: 'What does it remember?',
   summary: 'Arguments are read at the defer, not at the end.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why it matters when a value is read',
+      scene: 'You leave a note for the evening: “You owe me 3.” During the day, two more are added. The note still says 3.',
+      before: 'Without knowing this, you defer a line that should report the result.',
+      trouble: 'It reports the number from the beginning, which is 0. And the line looks quite right.',
+      idea: 'A deferred call **writes its note at once**. For the value at the end, defer a function that **looks at the end**.',
+      like: [
+        ['note', 'The note with a number on it', '`defer fmt.Println(n)`'],
+        ['eye', '“Look in the evening”', '`defer func() { … }()`'],
+        ['clock', 'The evening', 'the function ends'],
+      ],
+      terms: [
+        ['Closure', 'A function that uses variables from around it. It sees them as they are when it runs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-args', caption: 'Look at the pile when x changes.' },
     { t: 'syntax', id: 'closure', title: 'Two ways to defer' },
+    {
+      t: 'recipe',
+      title: 'How to choose',
+      steps: [
+        ['Is the value right already? `defer fmt.Println(n)`.', 'The arguments are read now and kept.'],
+        ['Does it change later? `defer func() { … }()`.', 'n is read only when the function runs.'],
+        ['Don’t forget the last brackets: `}()`.', 'They make a call of it.'],
+        ['To see a result, give it a name in the header.', 'The function at the end can read it, and change it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'three-funcs',
@@ -87,7 +172,40 @@ const argsPage: Page = {
         why: 'Each function has the i of its own round, and the pile is worked off from the top.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three functions on the pile, step by step',
+      goal: 'See which i each one prints.',
+      lab: 'three-funcs',
+      rows: [
+        { do: 'Round 0: put a function on the pile. It uses this i.', now: { pile: '0' } },
+        { do: 'Rounds 1 and 2 add theirs. Since Go 1.22, each round has its own i.', now: { pile: '0 1 2' } },
+        { do: 'main ends. The top one runs first, and prints 2.', now: { pile: '0 1', screen: '2' } },
+        { do: 'Then the others follow.', now: { screen: '210' }, out: '210' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Measuring time', '`defer report(time.Now())` reads the start at once. This is just what you want.'],
+        ['A report at the end', 'How many were read, on whichever way out.'],
+      ],
+      avoid: ['The function has one way out. Then an ordinary last line does the same, and is clearer.'],
+    },
     { t: 'breakit', id: 'count', title: 'How many?', say: 'It should print: found 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['`defer fmt.Println(n)` for the final n.', 'The old value.', '`defer func() { fmt.Println(n) }()`'],
+        ['`defer log(work())`.', 'work runs at once; only log waits.', 'Put both into a function.'],
+      ],
+      points: [
+        'Arguments: read at the defer.',
+        'A function without arguments: reads at the end.',
+        'The final `()` makes the call.',
+        'Each round of a loop has its own i.',
+      ],
+    },
     { t: 'arrange', id: 'trace', title: 'In and out', goal: 'Print `in work`, `working` and `out work`, with one line in work().' },
     {
       t: 'make',
@@ -137,8 +255,35 @@ const panicPage: Page = {
   title: 'When it goes really wrong',
   summary: 'A panic goes down, floor by floor.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why some mistakes must stop everything',
+      scene: 'The cook runs out of eggs: a waiter tells the guest. But if the kitchen is on fire, everyone goes out, and turns off the gas on the way.',
+      before: 'Without this difference, a program goes on after a mistake that should never happen.',
+      trouble: 'It works with wrong numbers and saves them. Nobody notices until much later.',
+      idea: 'What **can happen** is an **error**. What **must never happen** is a **panic**: it leaves floor by floor, and each floor cleans up.',
+      like: [
+        ['message', '“We have no eggs”', 'return an **error**'],
+        ['alarm', 'The fire alarm', '**panic**'],
+        ['steps', 'Out, floor by floor', 'function after function, with its **defers**'],
+      ],
+      terms: [
+        ['Panic', 'Stops the function and then its caller, up to main. Then the program ends.'],
+        ['Stack trace', 'The list of functions that were running, with file and line.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-panic', caption: 'Compare place 5 with place 1. Which lines run in both?' },
     { t: 'syntax', id: 'panic', title: 'Error or panic?' },
+    {
+      t: 'recipe',
+      title: 'How to choose',
+      steps: [
+        ['Can it happen in normal life? Return an error.', 'A missing file is no fault of the program.'],
+        ['Is it a mistake in the program? panic.', 'Going on would make it worse.'],
+        ['Before `xs[i]` or `a / b`: check, if the value comes from outside.', 'Go panics there by itself.'],
+        ['A panic came? Read the first lines.', 'They give the reason, and the line where it happened.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'exit',
@@ -151,7 +296,39 @@ const panicPage: Page = {
         why: 'A panic runs the deferred calls. os.Exit does not.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A program that leaves at once, step by step',
+      goal: 'See what os.Exit does with the pile.',
+      lab: 'exit',
+      rows: [
+        { do: 'defer puts bye on the pile.', now: { pile: 'bye' } },
+        { do: 'Print hi.', now: { pile: 'bye' }, out: 'hi' },
+        { do: 'os.Exit ends the program on the spot. The pile is not worked off, so bye never comes.', now: { pile: 'thrown away' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Mistakes in the program', 'An impossible case in a switch.'],
+        ['At the start of a program', '`regexp.MustCompile` panics if the pattern is wrong. You see it at once.'],
+      ],
+      avoid: ['A wrong input, a missing file, a slow network. Those are errors, and the caller decides.'],
+    },
     { t: 'breakit', id: 'average', title: 'The average of nothing', say: 'It should print: no numbers.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking for the first item of an empty slice.', '“index out of range [0] with length 0”', 'Ask for `len(xs)` first.'],
+        ['Ending with os.Exit in the middle.', 'No defer runs: files are not finished.', 'Return an error up to main.'],
+      ],
+      points: [
+        'error: can happen. panic: must not happen.',
+        'A panic runs the defers on its way.',
+        'os.Exit runs none.',
+        'Read the top of the message: reason and line.',
+      ],
+    },
     {
       t: 'make',
       id: 'at',
@@ -193,8 +370,34 @@ const recoverPage: Page = {
   title: 'Catch a panic',
   summary: 'Only a deferred function can do it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why one failure should not end everything',
+      scene: 'A post office sorts parcels. One bursts open. It is put aside with a note, and the next one follows. The office does not close.',
+      before: 'Without a way to catch it, one bad request ends the whole server.',
+      trouble: 'Everyone else loses their connection, because of one mistake in one place.',
+      idea: 'Put a **net** under the work: a deferred function that asks for a panic and turns it into an ordinary error.',
+      like: [
+        ['parcel', 'One parcel', 'one **job**'],
+        ['grid', 'The net under it', 'a deferred function with **recover()**'],
+        ['note', 'The note on it', 'an **error**'],
+      ],
+      terms: [
+        ['recover', 'Stops a panic and returns what was given to it. Without a panic, it returns nil.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-recover', caption: 'Share between 3 people. What does recover say?' },
     { t: 'syntax', id: 'recover', title: 'The usual shape' },
+    {
+      t: 'recipe',
+      title: 'How to catch a panic',
+      steps: [
+        ['Give the error a name in the header: `(err error)`.', 'The deferred function must be able to set it.'],
+        ['Write `defer func() { … }()` at the top.', 'Only deferred calls still run during a panic.'],
+        ['Ask in it: `if r := recover(); r != nil`.', 'It stops the panic, and gives you the reason.'],
+        ['Set err.', 'Now the caller sees an error, as usual.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'no-panic',
@@ -207,7 +410,39 @@ const recoverPage: Page = {
         why: 'nil means that there is no panic. That is why the code asks for r != nil.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Nothing went wrong, step by step',
+      goal: 'See what recover says without a panic.',
+      lab: 'no-panic',
+      rows: [
+        { do: 'The function goes on the pile.', now: { pile: '1' } },
+        { do: 'Print the line. No panic comes.', now: { pile: '1' }, out: 'all is well' },
+        { do: 'main ends. recover finds no panic, and returns nil.', now: { pile: '0' }, out: '<nil>' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Web servers', '`net/http` catches a panic in a request, and goes on with the others.'],
+        ['Code of others', 'A plugin or a test may fail without ending the program.'],
+      ],
+      avoid: ['Ordinary failures. Return an error for those. Catching a panic does not repair wrong data.'],
+    },
     { t: 'breakit', id: 'unnamed', title: 'Tell the caller', say: 'It should print: caught oops.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling recover without defer.', 'It returns nil, and the panic goes on.', 'Put it into a deferred function.'],
+        ['Catching it, and saying nothing.', 'The mistake is there, and nobody knows.', 'Set err, or write it down.'],
+      ],
+      points: [
+        'recover works only in a deferred function.',
+        'It turns a panic into a value.',
+        'With a named result, the caller gets an error.',
+        'A net is for one goroutine only.',
+      ],
+    },
     { t: 'arrange', id: 'safe', title: 'A safe call', goal: 'Write `safe`: it runs any function and turns a panic into an error.' },
     {
       t: 'make',

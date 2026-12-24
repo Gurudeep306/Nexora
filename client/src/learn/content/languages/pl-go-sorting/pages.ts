@@ -7,8 +7,34 @@ const sortPage: Page = {
   title: 'Sort a slice',
   summary: 'slices.Sort changes the slice you give it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why sorting changes the slice',
+      scene: 'Exam papers lie on a table in any order. You sort them where they lie, best on top. You don’t photocopy all of them first.',
+      before: 'Without this idea, you look for the largest, write it down, cross it out, and begin again.',
+      trouble: 'That takes a walk through the whole pile for each paper. And you expect a new list that never comes.',
+      idea: '`slices.Sort` moves the items **where they are**. Afterwards the same slice is in order.',
+      like: [
+        ['pages', 'The pile of papers', 'the **slice**'],
+        ['swap', 'Moving papers around', '`slices.Sort(xs)`'],
+        ['copy', 'A copy, if you need the old order', '`slices.Clone(xs)`'],
+      ],
+      terms: [
+        ['In place', 'The items move in their own array. No second one is made.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-sort', caption: 'Give it numbers that are sorted already. How many move?' },
     { t: 'syntax', id: 'sort', title: 'Sort, and look at the ends' },
+    {
+      t: 'recipe',
+      title: 'How to get them from the top, each once',
+      steps: [
+        ['Still need the old order? Clone first.', 'Afterwards it is gone.'],
+        ['Sort: `slices.Sort(xs)`.', 'Equal values now stand side by side.'],
+        ['Remove repeats: `xs = slices.Compact(xs)`.', 'It only looks at neighbours, so it must come after sorting.'],
+        ['Turn it around: `slices.Reverse(xs)`.', 'Sort always goes from small to large.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'texts',
@@ -21,7 +47,40 @@ const sortPage: Page = {
         why: 'Letter by letter: Z comes before every small letter, and 1 before 9.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Texts, step by step',
+      goal: 'See why file10 comes before file9.',
+      lab: 'texts',
+      rows: [
+        { do: 'Three texts, in any order.', now: { ws: '[file10 file9 Zoo]' } },
+        { do: 'Capitals have smaller numbers than small letters, so Zoo goes first.', now: { ws: '[Zoo file10 file9]' } },
+        { do: 'file1 and file9 differ at the fifth letter. 1 is smaller than 9, whatever follows.', now: { ws: '[Zoo file10 file9]' } },
+        { do: 'Print the slice. It is sorted itself.', now: { ws: '[Zoo file10 file9]' }, out: '[Zoo file10 file9]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists for people', 'Names, dates and prices are easier to read in order.'],
+        ['Before a search or Compact', 'Both need equal or near values side by side.'],
+      ],
+      avoid: ['You only want the smallest or largest. `slices.Min` and `slices.Max` need one walk, and no sorting.'],
+    },
     { t: 'breakit', id: 'no-result', title: 'Sort and keep', say: 'It should print the numbers from small to large.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling Compact before Sort.', 'Some repeats are still there.', 'First sort, then Compact.'],
+        ['Sorting a slice that others look at.', 'Their order changes too.', 'Sort a Clone.'],
+      ],
+      points: [
+        'Sort works in place and returns nothing.',
+        'Small to large; Reverse turns it around.',
+        'Texts are compared letter by letter, capitals first.',
+        'Compact removes equal neighbours, and returns the slice.',
+      ],
+    },
     {
       t: 'make',
       id: 'down',
@@ -61,8 +120,34 @@ const comparePage: Page = {
   title: 'Your own order',
   summary: 'You say which of two items comes first.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why Go asks you',
+      scene: 'A librarian sorts names. Should “de Souza” stand under d, whether it is written large or small? Only people can decide that.',
+      before: 'Without your own rule, capitals come first, and Zoe stands before asha.',
+      trouble: 'For records, such as a player with points, Go can’t even know what “smaller” means.',
+      idea: 'You write a small function that is asked about **two items**: which one comes first?',
+      like: [
+        ['scale', 'A pair of scales', 'your **function**'],
+        ['people', 'The two on it', '`a` and `b`'],
+        ['minus', 'Left one first', 'a number **below 0**'],
+      ],
+      terms: [
+        ['Comparison', 'A function that says of two items which comes first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-compare', caption: 'Try three words of the same length. What does it return?' },
     { t: 'syntax', id: 'func', title: 'The comparing function' },
+    {
+      t: 'recipe',
+      title: 'How to write the function',
+      steps: [
+        ['Head: `func(a, b string) int`.', 'Sort hands it two items, again and again.'],
+        ['Work out what you compare, such as len(a).', 'The items themselves stay as they are.'],
+        ['Return `cmp.Compare(x, y)`.', 'It gives −1, 0 or 1, and never goes wrong with large numbers.'],
+        ['Large to small? Put b first.', 'That turns every answer around.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'swap-ab',
@@ -75,7 +160,39 @@ const comparePage: Page = {
         why: 'With b first, a larger a gives a result below zero. So the largest comes first.',
       },
     },
+    {
+      t: 'worked',
+      title: 'From large to small, step by step',
+      goal: 'See what changing a and b does.',
+      lab: 'swap-ab',
+      rows: [
+        { do: 'Three numbers.', now: { xs: '[4 1 8]' } },
+        { do: 'Is a before b for 8 and 4? Compare(4, 8) is −1, so 8 goes first.', now: { xs: '[8 4 1]' } },
+        { do: 'Print them: the largest is in front.', now: { xs: '[8 4 1]' }, out: '[8 4 1]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Names without capitals', 'Compare `strings.ToLower(a)` with that of b, and print the names as they were typed.'],
+        ['Records', 'Players by points, files by size, trains by time.'],
+      ],
+      avoid: ['Plain numbers or texts from small to large. `slices.Sort` is shorter.'],
+    },
     { t: 'breakit', id: 'yes-no', title: 'Shortest first', say: 'It should print the shortest word first.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Returning `a - b`.', 'Wrong for very large numbers, which run over.', '`cmp.Compare(a, b)`'],
+        ['Changing something in the comparison.', 'A strange order: it is called many times, in any order.', 'Only compare.'],
+      ],
+      points: [
+        'Below 0: a first. Above 0: b first. 0: equal.',
+        'cmp.Compare gives exactly that.',
+        'Swap a and b for large to small.',
+        'The items are not changed, only moved.',
+      ],
+    },
     { t: 'arrange', id: 'longest', title: 'Longest word first', goal: 'Sort the words so that the **longest** comes first.' },
     {
       t: 'make',
@@ -116,8 +233,35 @@ const tiesPage: Page = {
   title: 'When two are equal',
   summary: 'A second question breaks the tie.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why one question is not enough',
+      scene: 'Two runners have the same time. Who stands higher on the list? The organisers have a second rule: then the name decides.',
+      before: 'Without a second rule, players with equal points stand in any order.',
+      trouble: 'The list looks different from one run to the next, and people ask why they went down.',
+      idea: 'Ask **questions in a row**. The next one counts only if the one before says “equal”.',
+      like: [
+        ['trophy', 'First: the points', 'the first `cmp.Compare`'],
+        ['letters', 'Then: the name', 'the second one'],
+        ['ordered', 'The first real answer counts', '`cmp.Or`'],
+      ],
+      terms: [
+        ['Tie', 'Two items that are equal for the first question.'],
+        ['Stable', 'Equal items keep the order they had before.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-ties', caption: 'Give all three the same points. Who decides now?' },
     { t: 'syntax', id: 'or', title: 'Two keys' },
+    {
+      t: 'recipe',
+      title: 'How to break a tie',
+      steps: [
+        ['Write the most important comparison first.', 'It decides whenever it can.'],
+        ['Write the next one for equal items.', 'Names differ, so an order is always found.'],
+        ['Put both into `cmp.Or(…)`.', 'It gives back the first answer that is not 0.'],
+        ['Turn around only what goes from large to small.', 'Points: b before a. Names: a before b.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'stable',
@@ -130,7 +274,40 @@ const tiesPage: Page = {
         why: 'A stable sort leaves equal items in the order they had. So the alphabet still holds inside each length.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A stable sort, step by step',
+      goal: 'Sort by name first, then by length.',
+      lab: 'stable',
+      rows: [
+        { do: 'Four words.', now: { ws: '[fig egg date kiwi]' } },
+        { do: 'Sort them by the alphabet.', now: { ws: '[date egg fig kiwi]' } },
+        { do: 'Now by length. Equal lengths keep their order: egg before fig, date before kiwi.', now: { ws: '[egg fig date kiwi]' } },
+        { do: 'Print them.', now: { ws: '[egg fig date kiwi]' }, out: '[egg fig date kiwi]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Score tables', 'Points, then goals, then the name.'],
+        ['Counting words', 'The most common first, and the alphabet for the same count.'],
+      ],
+      avoid: ['The items can never be equal, as with ticket numbers. Then one comparison is enough.'],
+    },
     { t: 'breakit', id: 'wrong-key', title: 'Winners first', say: 'Most points first. Only a tie is for the alphabet.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Putting the name first.', 'The points no longer matter.', 'The most important question comes first.'],
+        ['Hoping that SortFunc keeps the old order.', 'Equal items change places.', '`slices.SortStableFunc`, or a second question.'],
+      ],
+      points: [
+        'The second question counts only for a tie.',
+        'cmp.Or takes the first answer that is not 0.',
+        'SortFunc is not stable; SortStableFunc is.',
+        'With a last question that never ties, every run is the same.',
+      ],
+    },
     { t: 'arrange', id: 'oldest', title: 'Oldest first', goal: 'Oldest first. For the same age, by name.' },
     {
       t: 'make',
@@ -171,8 +348,34 @@ const searchPage: Page = {
   title: 'Search in a sorted slice',
   summary: 'Each look drops half of what is left.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why order makes finding fast',
+      scene: 'You look for Rao in a printed phone book. You open it in the middle, see M, and forget the whole front half.',
+      before: 'Without order, you read name after name from page one.',
+      trouble: 'With a million names, that is up to a million looks, for each question.',
+      idea: 'In a sorted row, one look in the **middle** rules out half of it. A million items need only 20 looks.',
+      like: [
+        ['book', 'The phone book', 'a **sorted slice**'],
+        ['eye', 'One look in the middle', 'one **comparison**'],
+        ['scissors', 'The half you forget', 'what is **ruled out**'],
+      ],
+      terms: [
+        ['Binary search', 'Look in the middle, drop one half, and repeat.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-search', caption: 'Look for 1, then for 99. Where would they go?' },
     { t: 'syntax', id: 'search', title: 'Two results' },
+    {
+      t: 'recipe',
+      title: 'How to search',
+      steps: [
+        ['Make sure that the slice is sorted.', 'Otherwise the wrong half is dropped.'],
+        ['Call `i, found := slices.BinarySearch(xs, x)`.', 'You get a place, and whether x is there.'],
+        ['Found? Then xs[i] is x, the first one if there are several.', 'So you can also count equal ones.'],
+        ['Not found? Then i is where it would go.', '`slices.Insert(xs, i, x)` keeps the order.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'first-equal',
@@ -185,7 +388,40 @@ const searchPage: Page = {
         why: 'It returns the first place where 5 could stand.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three equal ones, step by step',
+      goal: 'See which 5 is found.',
+      lab: 'first-equal',
+      rows: [
+        { do: 'A sorted slice with three fives.', now: { xs: '[2 5 5 5 9]' } },
+        { do: 'The middle is a 5. But an earlier one may stand on the left, so it goes on there.', now: { xs: '[2 5 5 5 9]' } },
+        { do: 'At place 0 stands a 2, which is too small. So the first 5 is at place 1.', now: { i: '1', found: 'true' } },
+        { do: 'Print both answers.', now: { i: '1', found: 'true' }, out: '1 true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['How many lie between?', 'Two searches, one for each end, and the difference of the places.'],
+        ['Large tables that rarely change', 'Sort once, then ask thousands of times.'],
+      ],
+      avoid: ['A few items, or data that changes all the time. `slices.Contains` or a map is simpler.'],
+    },
     { t: 'breakit', id: 'unsorted', title: 'It is there!', say: '9 is in the slice. It should print true.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Searching in an unsorted slice.', 'It says false, though the item is there.', 'Sort first, or use Contains.'],
+        ['Using i without looking at found.', 'You take a neighbour for the right one.', 'Ask `if found` first.'],
+      ],
+      points: [
+        'The slice must be sorted.',
+        'Each look drops half: 20 looks for a million.',
+        'You get the first equal one, or the place where it would go.',
+        'Insert at that place keeps the order.',
+      ],
+    },
     { t: 'arrange', id: 'insert', title: 'Keep it sorted', goal: 'Put 7 and 5 into their places, but only if they are not there yet.' },
     {
       t: 'make',

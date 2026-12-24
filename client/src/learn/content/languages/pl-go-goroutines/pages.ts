@@ -7,8 +7,36 @@ const startPage: Page = {
   title: 'Start one, and wait for it',
   summary: 'go starts a function and does not wait.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why wait for one thing at a time?',
+      scene: 'You put rice on, and while it cooks, you cut the vegetables. Before you serve, you look whether everything is ready.',
+      before: 'Without this idea, a program asks one server, waits, then asks the next.',
+      trouble: 'Three answers of one second each take three seconds. Most of that time, it does nothing.',
+      idea: 'Start several works, let them run **side by side**, and **wait at the end** until all are done.',
+      like: [
+        ['people', 'Someone who does one work', 'a **goroutine**'],
+        ['rocket', '“Please begin!”', 'the word **go**'],
+        ['number', 'How many are still at work', 'a **WaitGroup**'],
+      ],
+      but: 'Goroutines are far cheaper than people. You can start thousands.',
+      terms: [
+        ['Goroutine', 'A function that runs on its own, beside the others.'],
+        ['WaitGroup', 'A counter. Wait stops until it is 0.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-start', caption: 'What is wg when the last worker has started?' },
     { t: 'syntax', id: 'go', title: 'go and a WaitGroup' },
+    {
+      t: 'recipe',
+      title: 'How to start work and wait for it',
+      steps: [
+        ['Make a counter: `var wg sync.WaitGroup`.', 'main must know how many are still at work.'],
+        ['Before each start, `wg.Add(1)`.', 'Inside the goroutine it could be too late: main may already be at Wait.'],
+        ['Start with `go func() { … }()`, and `defer wg.Done()` as its first line.', 'It counts down on every way out.'],
+        ['At the end, `wg.Wait()`.', 'When main ends, all the others end too.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'who-first',
@@ -21,7 +49,41 @@ const startPage: Page = {
         why: 'main goes on at once and prints B. A comes 30 milliseconds later.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Who is first? Step by step',
+      goal: 'Follow the counter and the two letters.',
+      lab: 'who-first',
+      rows: [
+        { do: 'main adds one and starts the goroutine.', now: { counter: '1' } },
+        { do: 'The goroutine sleeps for 30 ms. main goes on at once.', now: { counter: '1' }, out: 'B' },
+        { do: 'main comes to Wait. The counter is 1, so it waits.', now: { counter: '1' } },
+        { do: 'The goroutine wakes up, prints and counts down.', now: { counter: '0' }, out: 'A' },
+        { do: 'Now Wait lets main go on, and the program ends.', now: { counter: '0' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Asking several servers', 'The waiting times overlap instead of adding up.'],
+        ['Web servers', 'Each request gets its own goroutine.'],
+      ],
+      avoid: ['Very small work, such as adding two numbers. Starting a goroutine takes longer than the work.'],
+    },
     { t: 'breakit', id: 'gone', title: 'Two greetings', say: 'It should print hello and then bye.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['wg.Add inside the goroutine.', 'main may see 0 and end too early.', 'Add before the go line.'],
+        ['Counting on an order.', 'It is different in the next run.', 'Only Wait, or a channel, gives you an order.'],
+      ],
+      points: [
+        'go starts and does not wait.',
+        'When main ends, all end.',
+        'Add before, Done inside, Wait at the end.',
+        'The order is not fixed.',
+      ],
+    },
     { t: 'arrange', id: 'wait', title: 'Start three and wait', goal: 'Start three workers and wait for all. The last line printed is `all done`.' },
     {
       t: 'make',
@@ -64,8 +126,35 @@ const schedulerPage: Page = {
   title: 'Who runs when?',
   summary: 'A few processors share many goroutines.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who does all this work?',
+      scene: 'A bank has four counters and fifty visitors. Whoever must fill in a form steps aside, and the next one comes to the counter.',
+      before: 'Without this idea, each work gets its own thread from the operating system.',
+      trouble: 'A thread is large, and switching between them is slow. Ten thousand of them bring a computer to its limits.',
+      idea: 'Go has a **few places to work** and shares them out. Whoever waits makes room.',
+      like: [
+        ['bank', 'A counter in the bank', 'a **processor**'],
+        ['people', 'The visitors in line', '**goroutines** that are ready'],
+        ['form', 'Filling in a form', 'waiting: Sleep, network, channel'],
+      ],
+      terms: [
+        ['Scheduler', 'The part of Go that decides which goroutine runs where.'],
+        ['Thread', 'A line of work that the operating system runs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-scheduler', caption: 'Follow G1. When does it run again?' },
     { t: 'syntax', id: 'runtime', title: 'Ask the runtime' },
+    {
+      t: 'recipe',
+      title: 'What the scheduler does',
+      steps: [
+        ['It gives each processor one goroutine.', 'A processor can do only one thing at a time.'],
+        ['Does it wait for something? The next one gets the place.', 'Waiting costs no processor.'],
+        ['Does one run for too long? It is interrupted.', 'Everyone gets a turn.'],
+        ['Is the waiting over? It goes back into the line.', 'It goes on where it stopped, perhaps on another processor.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'ten-thousand',
@@ -78,7 +167,40 @@ const schedulerPage: Page = {
         why: 'A sleeping goroutine uses no processor. All of them wake up at nearly the same time.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Ten thousand sleepers, step by step',
+      goal: 'See why it does not take 500 seconds.',
+      lab: 'ten-thousand',
+      rows: [
+        { do: 'Start 10000 goroutines. Each one sleeps for 50 ms.', now: { asleep: '10000' } },
+        { do: 'A sleeper needs no processor. So all of them sleep at the same time.', now: { asleep: '10000' } },
+        { do: 'After about 50 ms, they wake up and count down.', now: { asleep: '0' } },
+        { do: 'All together it took far less than a second.', now: { asleep: '0' }, out: 'less than a second: true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Work that waits', 'Files, networks, databases: thousands at once are fine.'],
+        ['Work that calculates', 'As many goroutines as processors are enough.'],
+      ],
+      avoid: ['You want pure sums to go faster than your processors allow. More goroutines don’t help there.'],
+    },
     { t: 'breakit', id: 'bad-guest', title: 'One bad guest', say: 'One job fails. It should print: job failed, and then: main goes on.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['A recover in main for all goroutines.', 'A panic in one of them ends the whole program.', 'Put a recover into the goroutine itself.'],
+        ['Sleeping to get an order.', 'On a busy computer, it goes wrong.', 'Wait with a WaitGroup or a channel.'],
+      ],
+      points: [
+        'Many goroutines share a few processors.',
+        'Who waits, makes room.',
+        'Sleep stops only this one goroutine.',
+        'You don’t know who runs next.',
+      ],
+    },
     {
       t: 'make',
       id: 'schedule',
@@ -122,8 +244,35 @@ const racePage: Page = {
   title: 'Two at the same number',
   summary: 'n++ is three steps. Another can come in between.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why two at once can lose something',
+      scene: 'Two people count visitors on one board. Both read 7. Both think: 8. Both write 8. Two came in, but the board has gone up by one.',
+      before: 'Without protection, several goroutines do `n++` on the same number.',
+      trouble: 'In a test it is right. In the shop, with many visitors, it is sometimes too small, and nobody can say why.',
+      idea: 'Reading, adding and writing must be **one step** that nobody can come between.',
+      like: [
+        ['number', 'The board', 'a **shared** variable'],
+        ['eye', 'Reading, then thinking', 'the first two steps of `n++`'],
+        ['lock', 'Nobody comes between', '**atomic**'],
+      ],
+      terms: [
+        ['Race', 'Two goroutines use the same variable at the same time, and at least one of them writes.'],
+        ['Atomic', 'In one step. Others see it before or after, never halfway.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-race', caption: 'Find an order that gives 2.' },
     { t: 'syntax', id: 'atomic', title: 'A number that is safe to share' },
+    {
+      t: 'recipe',
+      title: 'How to find and stop a race',
+      steps: [
+        ['Ask of each variable: who else writes it?', 'If only one goroutine uses it, all is well.'],
+        ['One shared number? `atomic.Int64`, and `n.Add(1)`.', 'Read, add and write in one step.'],
+        ['Read it with `n.Load()`.', 'Reading in between must be safe as well.'],
+        ['Test with `go run -race .`.', 'It reports the races that happen in this run.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'lost',
@@ -136,7 +285,41 @@ const racePage: Page = {
         why: 'Both read 0, and both write 1. The sleep only makes sure that it always happens.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A visitor gets lost, step by step',
+      goal: 'See why 1 comes out, and not 2.',
+      lab: 'lost',
+      rows: [
+        { do: 'n is 0. Two goroutines start.', now: { n: '0' } },
+        { do: 'Both read n, and both get 0.', now: { n: '0', 'x of A': '0', 'x of B': '0' } },
+        { do: 'Both sleep. Neither knows of the other.', now: { n: '0', 'x of A': '0', 'x of B': '0' } },
+        { do: 'One writes 0 + 1.', now: { n: '1', 'x of B': '0' } },
+        { do: 'The other also writes 0 + 1. Nothing changes.', now: { n: '1' }, out: '1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting requests', 'A shared atomic number.'],
+        ['Finding old mistakes', 'Let your tests run with `-race`.'],
+      ],
+      avoid: ['Several values that must fit together, such as stock and price. One atomic number is not enough; use a lock.'],
+    },
     { t: 'breakit', id: 'three', title: 'Three visitors', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['“It is only n++, that is one step.”', 'Numbers are missing, now and then.', '`n.Add(1)`'],
+        ['“My test was right 100 times.”', 'A race needs the right moment.', 'Run it with `-race`.'],
+      ],
+      points: [
+        'n++ is three steps.',
+        'Shared, and one writes: that needs protection.',
+        'atomic makes one step of it.',
+        '-race sees only what happens in this run.',
+      ],
+    },
     {
       t: 'make',
       id: 'count-words',
@@ -178,8 +361,31 @@ const ownPage: Page = {
   title: 'A place for everyone',
   summary: 'What is not shared needs no protection.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why each one needs a place',
+      scene: 'Four children paint one picture each. If all paint on one sheet, they fight over it. With a sheet for each, nobody waits.',
+      before: 'Without places, all append their results to one slice.',
+      trouble: 'The order is by chance. And two who append at the same moment overwrite each other.',
+      idea: 'Prepare **as many places as there are works**. Each goroutine writes only into its own.',
+      like: [
+        ['people', 'One child', 'a **goroutine**'],
+        ['page', 'A sheet for each', '`out[i]`'],
+        ['eye', 'Looking at them at the end', 'main, after **Wait**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-own', caption: 'Change the seconds. Does the last line change?' },
     { t: 'syntax', id: 'own', title: 'One place per goroutine' },
+    {
+      t: 'recipe',
+      title: 'How to give everyone a place',
+      steps: [
+        ['Make the places first: `out := make([]int, len(xs))`.', 'Afterwards the slice no longer grows or moves.'],
+        ['Start one goroutine for each i.', 'i says which place is its own.'],
+        ['In it: `out[i] = f(x)`.', 'Nobody else writes there, so no lock is needed.'],
+        ['Wait for all, then read.', 'Before that, some places may still be empty.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'together',
@@ -192,7 +398,40 @@ const ownPage: Page = {
         why: 'They sleep at the same time. The slowest one decides.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three waits at once, step by step',
+      goal: 'See how long 30, 60 and 90 ms take together.',
+      lab: 'together',
+      rows: [
+        { do: 'Start three goroutines.', now: { 'at work': '3' } },
+        { do: 'After 30 ms, the first is done.', now: { 'at work': '2' } },
+        { do: 'After 60 ms, the second.', now: { 'at work': '1' } },
+        { do: 'After 90 ms, the third. The longest one decides, and not the sum of 180.', now: { 'at work': '0' }, out: 'true true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Loading ten pictures', 'Each goes into its own place, and the order is right by itself.'],
+        ['Adding up a long list', 'One piece for each goroutine, and the parts are added at the end.'],
+      ],
+      avoid: ['The number of results is not known before. Then send them through a channel.'],
+    },
     { t: 'breakit', id: 'append', title: 'Squares in order', say: 'It should print [1 4 9].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Appending from several goroutines.', 'Results are lost or in the wrong order.', 'A place for each: `out[i] = …`'],
+        ['Reading out before Wait.', 'Zeros in some places.', '`wg.Wait()` first.'],
+      ],
+      points: [
+        'What is not shared needs no lock.',
+        'Make all places before you start.',
+        'Read only after Wait.',
+        'The longest work decides how long it takes.',
+      ],
+    },
     { t: 'arrange', id: 'lengths', title: 'Lengths, all at once', goal: 'Compute the length of each word in its own goroutine, all at the same time. Print `[3 4 2] true`.' },
     {
       t: 'make',
