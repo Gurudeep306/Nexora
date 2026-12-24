@@ -36,7 +36,23 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.c                              @start
+// main.c, all in one file     @start
+int tax(int amount) {
+  return amount * 5 / 100;
+}
+int total(int price, int n) {
+  int amount = price * n;
+  return amount + tax(amount);
+}
+void show(int amount) {
+  printf("to pay: %d\n", amount);
+}
+int main(void) {
+  int amount = total({=price}, 3);
+  show(amount);
+}
+@@ total
+// main.c
 #include "prices.h"                 // @join
 #include "report.h"
 int main(void) {
@@ -63,7 +79,7 @@ void show(int amount) {             // @show
     'pl-mod-door': {
       code: prog`
 // prices.c                       @start
-static int tax(int amount) {   // @inner,free
+static int tax(int amount) {   // @inner
   return amount * 5 / 100;
 }
 int total(int amount) {
@@ -74,6 +90,18 @@ int total(int amount) {
 int total(int amount);         // @open
 printf("%d\n", total({=price})); // @back
 int tax(int amount);           // @closed
+@@ free
+// prices.c
+static int vat(int amount) {  // @free
+  return amount * 5 / 100;
+}
+int total(int amount) {
+  return amount + vat(amount);
+}
+
+// main.c
+int total(int amount);
+printf("%d\n", total({=price}));
 `,
       words: { main: 'main.c', prices: 'prices.c', start: 'main', tax: 'tax', newTax: 'vat' },
     },
@@ -93,25 +121,41 @@ gcc main.o prices.o -o shop        // @done
     'pl-mod-circle': {
       code: prog`
 // main.c
-#include "cart.h"                // @start
+#include "cart.h"    // @start
 
 // cart.c
-#include "offers.h"              // @there
-int price(void) { return 200; }  // @look
+#include "offers.h"  // @there
+int price(void) { return 200; }
 int pay(void) {
   return price() - offer();
 }
-
+@@ back
 // offers.c
 #include "cart.h"                // @back,stuck
 int offer(void) {
   return price() / 10;
 }
 
+// cart.c
+int price(void) { return 200; }  // @look
+@@ move
 // prices.c
 int price(void) { return 200; }  // @move,done
+
+// cart.c
+#include "offers.h"
+#include "prices.h"
+int pay(void) {
+  return price() - offer();
+}
+
+// offers.c
+#include "prices.h"
+int offer(void) {
+  return price() / 10;
+}
 `,
-      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', stuck: 'It builds, but neither file can be used or tested without the other.' },
+      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', takes: 'includes', cartHead: 'cart.h', offersHead: 'offers.h', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {

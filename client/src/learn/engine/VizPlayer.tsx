@@ -5,7 +5,7 @@ import { parsed } from './code'
 import { CodeLines, FramePlayer } from './FramePlayer'
 import { LANGS, type Algorithm, type Frame, type Inputs, type Lang } from './types'
 import type { PlLang } from '../content/languages/langs'
-import { fillInputs } from '../content/languages/pack'
+import { codeAt, codeVersions, fillInputs } from '../content/languages/pack'
 import { whatIfInputs } from '@/voice/scene/resolve'
 import type { WhatIf } from '@/voice/scene/parse'
 import { MirrorRun } from '@/voice/mirror/MirrorRun'
@@ -47,10 +47,10 @@ function parseInputs(algo: Algorithm, raw: Record<string, string>): { inputs?: I
   return { inputs: out }
 }
 
-export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '' }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string }) {
+export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '', room }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string; room?: number }) {
   const { lines, steps } = parsed(src)
   // Named after its animation: a lesson with several players must not have several regions all called "Code".
-  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} off={new Set(steps.get(`!${step}`) ?? [])} lang={lang} layoutKey={algo.id} label={`Code: ${algo.title}`} />
+  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} off={new Set(steps.get(`!${step}`) ?? [])} lang={lang} layoutKey={algo.id} label={`Code: ${algo.title}`} room={room} />
 }
 
 /**
@@ -122,6 +122,9 @@ export function VizPlayer({
     }
   }
   const codeLang = algo.code[lang] ? lang : 'pseudo'
+  // Code that changes with the picture keeps the room of its longest version, so nothing under it moves.
+  const versions = own ? codeVersions(own.code) : []
+  const room = versions.length > 1 ? Math.max(...versions.map((v) => parsed(v.code).lines.length)) : undefined
 
   const header = (
     <form
@@ -197,7 +200,7 @@ export function VizPlayer({
       header={own ? undefined : header}
       compact={!!own}
       codeTabs={codeTabs}
-      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(own.code, filled)} />}
+      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(codeAt(own.code, frame ? frames.slice(0, frames.indexOf(frame) + 1).map((f) => f.step) : []), filled)} room={room} />}
       legend={algo.legend}
       resetKey={applied}
       syncTo={syncTo}

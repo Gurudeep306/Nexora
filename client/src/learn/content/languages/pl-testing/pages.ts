@@ -39,6 +39,8 @@ const guard: Page = {
       ],
       hints: ['Count the pairs that differ, starting from 0.', 'You can only say `safe` after the last pair.', 'After the loop: if the count is 0 print safe, else print the count and the word changed.'],
       slips: [
+        { id: 'overlap', out: ['2 changed\n', '1 changed\n', '6 changed\n', 'safe\n'], say: 'Too many. After the pair of numbers 1 and 2 comes the pair 3 and 4, not 2 and 3.' },
+        { id: 'agree', out: ['2 changed\n', '2 changed\n', '1 changed\n', '1 changed\n'], say: 'That is how many pairs agree. Which ones should be counted?' },
         { id: 'zero', out: ['1 changed\n', '0 changed\n', '3 changed\n', '0 changed\n'], say: 'The count is right. When it is 0, the program should print another word.' },
         { id: 'first', out: ['1 changed\n', 'safe\n', '1 changed\n', 'safe\n'], say: 'It finds a pair that differs and then stops looking. Later pairs count too.' },
       ],
@@ -90,7 +92,7 @@ const edges: Page = {
       },
     },
     { t: 'arrange', id: 'around', title: 'Both sides of every limit', goal: 'Print the numbers to test: for each limit, the one before it, the limit, and the one after.' },
-    { t: 'breakit', id: 'empty', title: 'The class average', say: 'It has been right for every class so far. Today’s class is new.' },
+    { t: 'breakit', id: 'empty', title: 'The class average', say: 'It has been right for every class so far. Today’s class has no marks yet, and it should say so.' },
     { t: 'syntax', id: 'sweep', title: 'When you can try them all' },
     {
       t: 'make',
@@ -102,11 +104,15 @@ const edges: Page = {
         { input: '1000\n', output: '1000\n' },
         { input: '999\n', output: 'same\n' },
         { input: '5000\n', output: '1000\n' },
+        { input: '10000\n', output: '1000\n' },
       ],
       hints: ['Try every number from 0 up to and including `top`.', 'At the first difference, print the number and stop.', '`same` may be printed only after the last number was tried.'],
       slips: [
-        { id: 'short', out: ['same\n', 'same\n', 'same\n', '1000\n'], say: 'With top 1000 it says same. Is `top` itself ever tried?' },
-        { id: 'top', out: ['same\n', '1000\n', 'same\n', 'same\n'], say: 'It looks only at `top`. The difference may sit at any smaller number.' },
+        { id: 'short', out: ['same\n', 'same\n', 'same\n', '1000\n', '1000\n'], say: 'With top 1000 it says same. Is `top` itself ever tried?' },
+        { id: 'top', out: ['same\n', '1000\n', 'same\n', 'same\n', '10000\n'], say: 'It looks only at `top`. The difference may sit at any smaller number.' },
+        { id: 'newest', out: ['same\n', '1000\n', 'same\n', '1000\n', '10000\n'], say: 'Up to 10000 they differ twice, and this is the second place. What should happen at the first?' },
+        { id: 'every', out: ['same\n', '1000\n', 'same\n', '1000\n', '1000\n10000\n'], say: 'It prints every difference. Only the first was asked for.' },
+        { id: 'soon', out: ['same\n', 'same\n', 'same\n', 'same\n', 'same\n'], say: 'It says same after looking at 0 alone. When can you be sure that they never differ?' },
       ],
     },
     {
@@ -168,6 +174,9 @@ const first: Page = {
       ],
       hints: ['Make one test line pass, then the next. Begin with 0 and 5.', 'From 60 on, divide by 60 and keep the whole part.', 'The s is missing in one case only: when the number shown is exactly 1.'],
       slips: [
+        { id: 'nothing', out: ['0 minutes ago\n1 minute ago\n5 minutes ago\n', '59 minutes ago\n1 hour ago\n1 hour ago\n', '1 hour ago\n2 hours ago\n5 hours ago\n'], say: 'Only 0 is wrong. A chat app says it in words, without a number.' },
+        { id: 'point', langs: ['python'], out: ['just now\n1 minute ago\n5 minutes ago\n', '59 minutes ago\n1.0 hour ago\n1.0166666666666666 hours ago\n', '1.9833333333333334 hours ago\n2.0 hours ago\n5.0 hours ago\n'], say: 'The hours have a point in them. Only the whole part should be shown.' },
+        { id: 'parts', langs: ['js'], out: ['just now\n1 minute ago\n5 minutes ago\n', '59 minutes ago\n1 hour ago\n1.0166666666666666 hours ago\n', '1.9833333333333334 hours ago\n2 hours ago\n5 hours ago\n'], say: '61 minutes became 1.01… hours. Only the whole part should be shown.' },
         { id: 'plural', out: ['just now\n1 minutes ago\n5 minutes ago\n', '59 minutes ago\n1 hours ago\n1 hours ago\n', '1 hours ago\n2 hours ago\n5 hours ago\n'], say: 'Read it aloud: "1 minutes ago". One number needs another ending.' },
         { id: 'late', out: ['just now\n1 minute ago\n5 minutes ago\n', '59 minutes ago\n60 minutes ago\n1 hour ago\n', '1 hour ago\n2 hours ago\n5 hours ago\n'], say: '59 and 61 are right, and 60 is not. On which side of your limit does 60 belong?' },
       ],
@@ -294,6 +303,7 @@ const tools: Page = {
       ],
       hints: ['Read three words at a time.', 'Keep two counts: all tests, and the ones that passed.', 'A failing test raises only the first count. The last line comes after the loop.'],
       slips: [
+        { id: 'always', out: ['ok small\n1 of 1 passed\nFAIL edge: 70, not 40\n1 of 2 passed\nok large\n2 of 3 passed\n', 'ok one\n1 of 1 passed\n', 'FAIL a: 0, not 1\n0 of 1 passed\nFAIL b: 1, not 0\n0 of 2 passed\n'], say: 'The count comes after every test. It should come once, when all tests are done.' },
         { id: 'stops', out: ['ok small\nFAIL edge: 70, not 40\n1 of 2 passed\n', 'ok one\n1 of 1 passed\n', 'FAIL a: 0, not 1\n0 of 1 passed\n'], say: 'It gives up at the first failure. The tests after it have something to say as well.' },
         { id: 'turned', out: ['ok small\nFAIL edge: 40, not 70\nok large\n2 of 3 passed\n', 'ok one\n1 of 1 passed\n', 'FAIL a: 1, not 0\nFAIL b: 0, not 1\n0 of 2 passed\n'], say: 'The two numbers changed places. First comes what the program gave, then what it should give.' },
       ],

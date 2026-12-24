@@ -27,7 +27,7 @@ In the order they stand on a page:
 
 | Beat | In `pages.ts` | In `in/<language>.ts` |
 |---|---|---|
-| Watch | `{ t: 'viz', algo, caption? }`; the animation asks once (below) | `animations[algo]`: code tagged `@step`, or `{ code, words }` when the drawing shows code itself (`run(inputs, lang, words)`) |
+| Watch | `{ t: 'viz', algo, caption? }`; the animation asks once (below) | `animations[algo]`: code tagged `@step`, or `{ code, words }` when the drawing shows code itself (`run(inputs, lang, words)`). When the code changes with the picture, a line `@@ <step>` starts the version shown from that step on (`pl-modules/layout`) |
 | Syntax | `{ t: 'syntax', id }` | `syntax[id]`: text, or `[text, job]` with a job of at most 12 words |
 | Predict | `{ t: 'lab', id, title, ask }` | `labs[id]`: `code`, `out`; `ask` where this language's answer differs |
 | Break | `{ t: 'breakit', id, title, say }` | `breaks[id]`: the mistake, its wrong `line`, the real message, why, the fix |

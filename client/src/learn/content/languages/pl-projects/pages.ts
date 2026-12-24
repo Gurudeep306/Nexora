@@ -28,6 +28,7 @@ const ledger: Page = {
       slips: [
         { id: 'count', out: ['total 3\n', 'total 1\n', 'total 4\n'], say: 'That is how many lines there were. What should each line add?' },
         { id: 'last', out: ['total 60\n', 'total 10\n', 'total 4\n'], say: 'Only the last amount is there. Does each amount replace the one before?' },
+        { id: 'each', out: ['total 120\ntotal 160\ntotal 220\n', 'total 10\n', 'total 1\ntotal 3\ntotal 6\ntotal 10\n'], say: 'The last line is right. A total is printed after every expense, and it is wanted once.' },
       ],
     },
     {
@@ -45,6 +46,9 @@ const ledger: Page = {
       slips: [
         { id: 'counted', out: ['refused -40\ntotal 90\n', 'refused 0\ntotal 1\n', 'total 5\n'], say: 'It says refused, and the total still changed. What happens to the amount after the message?' },
         { id: 'zero', out: ['refused -40\ntotal 130\n', 'total 1\n', 'total 5\n'], say: 'Nothing was said about an amount of 0. Is 0 below 1?' },
+        { id: 'bare', out: ['refused\ntotal 130\n', 'refused\ntotal 1\n', 'total 5\n'], say: 'It says refused, but not what. Print the amount after it.' },
+        { id: 'silent', out: ['total 130\n', 'total 1\n', 'total 5\n'], say: 'The bad amount is left out, and nobody is told. Print a line about it.' },
+        { id: 'ends', out: ['refused -40\ntotal 120\n', 'refused 0\ntotal 0\n', 'total 5\n'], say: 'The reading stopped at the refused line. What comes after it still counts.' },
       ],
     },
     { t: 'arrange', id: 'kinds', title: 'Three kinds of numbers', goal: '0 takes back the newest number, one below 0 is refused, all others are kept. Then print the sum.' },
@@ -55,14 +59,15 @@ const ledger: Page = {
       title: 'Step 3 of 6: undo',
       task: 'The line `undo` takes back the newest expense that was kept. With nothing to take back, it does nothing.',
       tests: [
-        { input: 'add food 120\nadd bus 40\nundo\n', output: 'total 120\n' },
+        { input: 'add food 120\nadd bus 40\nadd tea 5\nundo\nundo\n', output: 'total 120\n' },
         { input: 'undo\nadd tea 10\nundo\nundo\nadd tea 5\n', output: 'total 5\n' },
         { input: 'add a 10\nadd b -5\nundo\n', output: 'refused -5\ntotal 0\n' },
       ],
       hints: ['`undo` stands alone: read the first word before you read the rest.', 'The newest expense is the last one in your list.', 'Ask first whether the list has anything in it.'],
       slips: [
-        { id: 'oldest', out: ['total 40\n', 'total 5\n', 'refused -5\ntotal 0\n'], say: 'The first expense is gone, and the newest is still there. At which end do new ones arrive?' },
-        { id: 'all', out: ['total 0\n', 'total 5\n', 'refused -5\ntotal 0\n'], say: 'One `undo` took everything back. It should take one expense.' },
+        { id: 'oldest', out: ['total 5\n', 'total 5\n', 'refused -5\ntotal 0\n'], say: 'The first expense is gone, and the newest is still there. At which end do new ones arrive?' },
+        { id: 'all', out: ['total 0\n', 'total 5\n', 'refused -5\ntotal 0\n'], say: 'One `undo` took everything back. Each should take one expense.' },
+        { id: 'nothing', langs: ['python', 'java', 'go'], out: ['total 120\n', { stops: { python: 'IndexError', java: 'IndexOutOfBounds', go: 'out of range' } }, 'refused -5\ntotal 0\n'], say: 'It stops when nothing is left to take back. Look into the list before you take from it.' },
       ],
     },
     {
@@ -126,6 +131,7 @@ const report: Page = {
       slips: [
         { id: 'rows', out: ['food 120\nbus 40\nfood 60\ntotal 220\n', 'bus 5\ntotal 5\n', 'a 1\nb 2\na 3\nc 4\ntotal 10\n'], say: 'food is there twice. That is your list, not yet the sums.' },
         { id: 'newest', out: ['food 60\nbus 40\ntotal 220\n', 'bus 5\ntotal 5\n', 'a 3\nb 2\nc 4\ntotal 10\n'], say: 'food shows its newest amount only. Is it added, or put in place of the old sum?' },
+        { id: 'alphabet', out: ['bus 40\nfood 180\ntotal 220\n', 'bus 5\ntotal 5\n', 'a 4\nb 2\nc 4\ntotal 10\n'], say: 'The sums are right, in the order of the alphabet. food came first, so it is printed first.' },
       ],
     },
     {
@@ -135,14 +141,16 @@ const report: Page = {
       title: 'Step 5 of 6: the largest first',
       task: 'Print the category with the largest sum first. Where two are equal, the one that came first stays first.',
       tests: [
-        { input: 'add bus 40\nadd food 120\nadd bus 20\n', output: 'food 120\nbus 60\ntotal 180\n' },
-        { input: 'add a 1\nadd b 5\nadd c 5\nadd d 9\n', output: 'd 9\nb 5\nc 5\na 1\ntotal 20\n' },
+        { input: 'add food 10\nadd tea 70\nadd bus 60\nadd bus 60\n', output: 'bus 120\ntea 70\nfood 10\ntotal 200\n' },
+        { input: 'add a 1\nadd c 5\nadd b 5\nadd d 9\n', output: 'd 9\nc 5\nb 5\na 1\ntotal 20\n' },
         { input: 'add tea 3\n', output: 'tea 3\ntotal 3\n' },
       ],
       hints: ['Make the sums first, then put them in order, then print.', 'Compare by the sum, not by the name.', 'Equal sums must not change places.'],
       slips: [
-        { id: 'small', out: ['bus 60\nfood 120\ntotal 180\n', 'a 1\nb 5\nc 5\nd 9\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'In order, but the smallest is on top. Which way round do you compare?' },
-        { id: 'equal', out: ['food 120\nbus 60\ntotal 180\n', 'd 9\nc 5\nb 5\na 1\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'b and c are equal, and they changed places. b came first.' },
+        { id: 'small', out: ['food 10\ntea 70\nbus 120\ntotal 200\n', 'a 1\nc 5\nb 5\nd 9\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'In order, but the smallest is on top. Which way round do you compare?' },
+        { id: 'equal', out: ['bus 120\ntea 70\nfood 10\ntotal 200\n', 'd 9\nb 5\nc 5\na 1\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'c and b are equal, and they changed places. c came first.' },
+        { id: 'name', out: ['bus 120\nfood 10\ntea 70\ntotal 200\n', 'a 1\nb 5\nc 5\nd 9\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'That is the order of the alphabet. Which of the two do you compare, the name or the sum?' },
+        { id: 'single', out: ['tea 70\nbus 120\nfood 10\ntotal 200\n', 'd 9\nc 5\nb 5\na 1\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'tea has the largest single expense, but bus has the largest sum. Which one is compared?' },
       ],
     },
     {
@@ -165,14 +173,17 @@ const report: Page = {
       title: 'Step 6 of 6: limits',
       task: '`limit food 100` sets a limit, and a later one replaces it. A category over its limit gets `over by` and how much.',
       tests: [
-        { input: 'limit food 100\nadd food 120\nadd bus 40\n', output: 'food 120 over by 20\nbus 40\ntotal 160\n' },
-        { input: 'add tea 50\nlimit tea 50\n', output: 'tea 50\ntotal 50\n' },
+        { input: 'limit food 100\nlimit bus 50\nadd food 80\nadd food 40\nadd bus 40\nadd tea 5\n', output: 'food 120 over by 20\nbus 40\ntea 5\ntotal 165\n' },
+        { input: 'add tea 50\nlimit tea 50\nlimit pen 5\n', output: 'tea 50\ntotal 50\n' },
         { input: 'limit a 10\nadd a 30\nadd b 9\nlimit a 25\n', output: 'a 30 over by 5\nb 9\ntotal 39\n' },
       ],
       hints: ['Keep the limits apart from the expenses, one number per category.', 'A category without a limit is never over.', 'Look at the limits in the report, when all lines are read.'],
       slips: [
-        { id: 'at', out: ['food 120 over by 20\nbus 40\ntotal 160\n', 'tea 50 over by 0\ntotal 50\n', 'a 30 over by 5\nb 9\ntotal 39\n'], say: '50 out of 50 is all used, but not over. What does your comparison say when both are equal?' },
-        { id: 'first', out: ['food 120 over by 20\nbus 40\ntotal 160\n', 'tea 50\ntotal 50\n', 'a 30 over by 20\nb 9\ntotal 39\n'], say: 'The first limit of a is used, 10. The later one, 25, should have replaced it.' },
+        { id: 'at', out: ['food 120 over by 20\nbus 40\ntea 5\ntotal 165\n', 'tea 50 over by 0\ntotal 50\n', 'a 30 over by 5\nb 9\ntotal 39\n'], say: '50 out of 50 is all used, but not over. What does your comparison say when both are equal?' },
+        { id: 'first', out: ['food 120 over by 20\nbus 40\ntea 5\ntotal 165\n', 'tea 50\ntotal 50\n', 'a 30 over by 20\nb 9\ntotal 39\n'], say: 'The first limit of a is used, 10. The later one, 25, should have replaced it.' },
+        { id: 'nolimit', out: ['food 120 over by 20\nbus 40\ntea 5 over by 5\ntotal 165\n', 'tea 50\ntotal 50\n', 'a 30 over by 5\nb 9 over by 9\ntotal 39\n'], say: 'Nobody set a limit for tea, and it is over by 5. No limit is not the same as a limit of 0.' },
+        { id: 'shared', out: ['food 120 over by 70\nbus 40\ntea 5\ntotal 165\n', 'tea 50 over by 45\ntotal 50\n', 'a 30 over by 5\nb 9\ntotal 39\n'], say: 'food is held to 50, and that is the limit of bus. How many limits does your program keep?' },
+        { id: 'newest', out: ['food 120\nbus 40\ntea 5\ntotal 165\n', 'tea 50\ntotal 50\n', 'a 30 over by 5\nb 9\ntotal 39\n'], say: 'food is 120 with a limit of 100, and nothing is said. Do you compare the sum, or only the last expense?' },
       ],
     },
     {
@@ -232,6 +243,8 @@ const words: Page = {
       slips: [
         { id: 'spaces', out: ['lines 2\nwords 8\n', 'lines 3\nwords 4\n', 'lines 1\nwords 6\n'], say: '"hi there" with extra spaces gave 6. You are counting gaps, not words.' },
         { id: 'empty', out: ['lines 2\nwords 8\n', 'lines 2\nwords 3\n', 'lines 1\nwords 2\n'], say: 'The words are right. The empty line in the middle was not counted.' },
+        { id: 'extra', out: ['lines 3\nwords 8\n', 'lines 4\nwords 3\n', 'lines 2\nwords 2\n'], say: 'One line too many. After the last line break there is nothing more, and that is no line.' },
+        { id: 'letters', out: ['lines 2\nwords 31\n', 'lines 3\nwords 12\n', 'lines 1\nwords 12\n'], say: '31 words in two short lines? You are counting the characters.' },
       ],
     },
     { t: 'syntax', id: 'clean', title: 'Only small letters' },
@@ -240,16 +253,17 @@ const words: Page = {
       id: 'clean',
       from: 'count',
       title: 'Step 2 of 6: different words',
-      task: 'Make every letter small and drop all that is no letter. What has no letters is no word. Then also print how many `different` words there are.',
+      task: 'Make every letter small and keep only a to z. A piece with none of them left is not counted. Then also print how many `different` words there are.',
       tests: [
         { input: 'The sea, the SEA!\nBig sea.\n', output: 'lines 2\nwords 6\ndifferent 3\n' },
-        { input: 'one - two\n', output: 'lines 1\nwords 2\ndifferent 2\n' },
+        { input: "Don't (sea) dont - 3 x1 Sea\n", output: 'lines 1\nwords 5\ndifferent 3\n' },
         { input: 'a a a\n', output: 'lines 1\nwords 3\ndifferent 1\n' },
       ],
       hints: ['Write a function that takes one piece of text and hands back the clean word.', 'After cleaning, throw empty ones away before you count.', 'A set, or a map with counts, holds each word once.'],
       slips: [
-        { id: 'case', out: ['lines 2\nwords 6\ndifferent 5\n', 'lines 1\nwords 2\ndifferent 2\n', 'lines 1\nwords 3\ndifferent 1\n'], say: 'The marks are gone, but The, the and SEA, sea still count as different.' },
-        { id: 'dash', out: ['lines 2\nwords 6\ndifferent 3\n', 'lines 1\nwords 3\ndifferent 3\n', 'lines 1\nwords 3\ndifferent 1\n'], say: 'The dash was counted. What is left of it when you keep only letters?' },
+        { id: 'case', out: ['lines 2\nwords 6\ndifferent 5\n', 'lines 1\nwords 5\ndifferent 5\n', 'lines 1\nwords 3\ndifferent 1\n'], say: 'The marks are gone, but The, the and SEA, sea still count as different.' },
+        { id: 'dash', out: ['lines 2\nwords 6\ndifferent 3\n', 'lines 1\nwords 7\ndifferent 4\n', 'lines 1\nwords 3\ndifferent 1\n'], say: 'The dash and the 3 were counted. What is left of them when you keep only letters?' },
+        { id: 'digits', out: ['lines 2\nwords 6\ndifferent 3\n', 'lines 1\nwords 6\ndifferent 4\n', 'lines 1\nwords 3\ndifferent 1\n'], say: '3 was counted as a word. Digits are not letters: only a to z stay.' },
       ],
     },
     {
@@ -321,13 +335,17 @@ const lines: Page = {
       title: 'Step 4 of 6: leave some out',
       task: 'The first line now lists words to leave out of the top three. It is not part of the text. The other numbers still count every word of the text.',
       tests: [
-        { input: 'the is\nthe sea is the sea\nthe end\n', output: 'lines 2\nwords 7\ndifferent 4\nsea 2\nend 1\n' },
+        { input: 'The, is\nthe sea is the sea\nthe big he\n', output: 'lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\nhe 1\n' },
         { input: '\nb a b\n', output: 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n' },
+        { input: 'a the\nthe a the sea a the\nbig sea\n', output: 'lines 2\nwords 8\ndifferent 4\nsea 2\nbig 1\n' },
       ],
       hints: ['Take the first line away before the loop starts.', 'Clean its words like all the others.', 'Leave them out when you choose the top three, not when you count.'],
       slips: [
-        { id: 'gone', out: ['lines 2\nwords 3\ndifferent 2\nsea 2\nend 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n'], say: 'The top is right, but `words` got smaller. Those words still belong to the text.' },
-        { id: 'titled', out: ['lines 3\nwords 9\ndifferent 4\nsea 2\nend 1\n', 'lines 2\nwords 3\ndifferent 2\nb 2\na 1\n'], say: 'One line too many. The first line was counted as text.' },
+        { id: 'gone', out: ['lines 2\nwords 4\ndifferent 3\nsea 2\nbig 1\nhe 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 3\ndifferent 2\nsea 2\nbig 1\n'], say: 'The top is right, but `words` got smaller. Those words still belong to the text.' },
+        { id: 'titled', out: ['lines 3\nwords 10\ndifferent 5\nsea 2\nbig 1\nhe 1\n', 'lines 2\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 3\nwords 10\ndifferent 4\nsea 2\nbig 1\n'], say: 'One line too many. The first line was counted as text.' },
+        { id: 'late', out: ['lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 8\ndifferent 4\nsea 2\n'], say: 'Only two words, and there is room for three. What comes first: choosing three, or leaving some out?' },
+        { id: 'one', out: ['lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\nhe 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 8\ndifferent 4\nthe 3\nsea 2\nbig 1\n'], say: 'In the last test, a is left out and the is still there. The first line can hold more than one word.' },
+        { id: 'part', out: ['lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 8\ndifferent 4\nsea 2\nbig 1\n'], say: 'he is missing, and nobody asked for that. It is a part of the. Compare whole words.' },
       ],
     },
     { t: 'arrange', id: 'best', title: 'The winner', goal: 'Print the word with the largest count. Of equal ones, the first in the alphabet.' },
@@ -357,6 +375,8 @@ const lines: Page = {
       slips: [
         { id: 'twice', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1 1 3\na 1: 3\nend 1: 2\n', 'lines 2\nwords 4\ndifferent 2\na 2: 1 2\nb 2: 1 1\n'], say: 'Line 1 is named two times, because the word is on it two times.' },
         { id: 'zero', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 0 2\na 1: 2\nend 1: 1\n', 'lines 2\nwords 4\ndifferent 2\na 2: 0 1\nb 2: 0\n'], say: 'Every line number is one too small. People count lines from 1.' },
+        { id: 'last', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 3\na 1: 3\nend 1: 2\n', 'lines 2\nwords 4\ndifferent 2\na 2: 2\nb 2: 1\n'], say: 'Only the newest line is there. Does the new number join the list, or replace it?' },
+        { id: 'first', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1\na 1: 3\nend 1: 2\n', 'lines 2\nwords 4\ndifferent 2\na 2: 1\nb 2: 1\n'], say: 'sea is on line 3 as well. Later lines have to be added too.' },
       ],
     },
     {
@@ -367,12 +387,14 @@ const lines: Page = {
       task: 'At the end, print a line for each word length that occurs, the shortest first: the length, and one `#` per word.',
       tests: [
         { input: 'the\nsea the sea\nthe end\na sea\n', output: 'lines 3\nwords 7\ndifferent 4\nsea 3: 1 3\na 1: 3\nend 1: 2\n1 #\n3 ######\n' },
-        { input: '\ntea for two\n', output: 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\ntea 1: 1\ntwo 1: 1\n3 ###\n' },
+        { input: '\nstrawberries for two\n', output: 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\nstrawberries 1: 1\ntwo 1: 1\n3 ##\n12 #\n' },
       ],
       hints: ['One more count, this time by length.', 'Every word counts, also the ones that come again.', 'Go through the lengths from small to large, and skip those that never came.'],
       slips: [
-        { id: 'different', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1 3\na 1: 3\nend 1: 2\n1 #\n3 ###\n', 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\ntea 1: 1\ntwo 1: 1\n3 ###\n'], say: 'Three marks for sea, the and end. But sea and the came more than once.' },
-        { id: 'gaps', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1 3\na 1: 3\nend 1: 2\n1 #\n2\n3 ######\n', 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\ntea 1: 1\ntwo 1: 1\n1\n2\n3 ###\n'], say: 'There is a line for length 2, and no word has two letters.' },
+        { id: 'different', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1 3\na 1: 3\nend 1: 2\n1 #\n3 ###\n', 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\nstrawberries 1: 1\ntwo 1: 1\n3 ##\n12 #\n'], say: 'Three marks for sea, the and end. But sea and the came more than once.' },
+        { id: 'gaps', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1 3\na 1: 3\nend 1: 2\n1 #\n2\n3 ######\n', 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\nstrawberries 1: 1\ntwo 1: 1\n1\n2\n3 ##\n4\n5\n6\n7\n8\n9\n10\n11\n12 #\n'], say: 'There is a line for length 2, and no word has two letters.' },
+        { id: 'astext', langs: ['js'], out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1 3\na 1: 3\nend 1: 2\n1 #\n3 ######\n', 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\nstrawberries 1: 1\ntwo 1: 1\n12 #\n3 ##\n'], say: '12 stands before 3. As text it does. Tell `sort` how to compare numbers.' },
+        { id: 'number', out: ['lines 3\nwords 7\ndifferent 4\nsea 3: 1 3\na 1: 3\nend 1: 2\n1 1\n3 6\n', 'lines 1\nwords 3\ndifferent 3\nfor 1: 1\nstrawberries 1: 1\ntwo 1: 1\n3 2\n12 1\n'], say: 'The numbers are right. Now draw them: 6 becomes ######.' },
       ],
     },
     {
@@ -442,12 +464,15 @@ const map: Page = {
       tests: [
         { input: '3\n#####\n#@..#\n#####\nee\n', output: 'at 2 4\n' },
         { input: '3\n#####\n#@..#\n#####\neeen\n', output: 'at 2 4\n' },
-        { input: '2\n@.\n..\nwse\n', output: 'at 2 2\n' },
+        { input: '2\n@.\n..\nnwssee\n', output: 'at 2 2\n' },
+        { input: '1\n@..\nw\n', output: 'at 1 1\n' },
       ],
       hints: ['Work out the new place first, and don’t go there yet.', 'Write a function that says whether a place can be entered: on the map, and no wall.', 'If not, stay, and go on with the next move.'],
       slips: [
-        { id: 'through', out: ['at 2 4\n', 'at 1 5\n', 'at 2 1\n'], say: 'You walked into the wall. Look at the new place before you move.' },
-        { id: 'stops', out: ['at 2 4\n', 'at 2 4\n', 'at 1 1\n'], say: 'The first bump ends the whole game. Only that one move should be lost.' },
+        { id: 'through', out: ['at 2 4\n', 'at 1 5\n', 'at 2 2\n', 'at 1 0\n'], say: 'You walked into the wall. Look at the new place before you move.' },
+        { id: 'stops', out: ['at 2 4\n', 'at 2 4\n', 'at 1 1\n', 'at 1 1\n'], say: 'The first bump ends the whole game. Only that one move should be lost.' },
+        { id: 'updown', out: ['at 2 4\n', 'at 2 4\n', 'at 1 2\n', 'at 1 1\n'], say: 'North and south are changed over. Row 1 is at the top, so north makes the row smaller.' },
+        { id: 'edges', out: ['at 2 4\n', 'at 2 4\n', 'at 2 2\n', 'at 1 0\n'], say: 'There is no column 0. A map has four edges: do you stop at the one on the west?' },
       ],
     },
     { t: 'breakit', id: 'edge', title: 'A row of two', say: 'Three steps east from the first place. It should print `at 2`.' },
@@ -458,7 +483,7 @@ const map: Page = {
       title: 'Step 3 of 6: coins',
       task: 'Stepping on `o` takes the coin, and it is gone from the map. Print `coins` and how many you have.',
       tests: [
-        { input: '1\n@oo\nee\n', output: 'at 1 3\ncoins 2\n' },
+        { input: '1\n@oo.o\nee\n', output: 'at 1 3\ncoins 2\n' },
         { input: '1\n@o.\newe\n', output: 'at 1 2\ncoins 1\n' },
         { input: '2\n#o\n.@\nnw\n', output: 'at 1 2\ncoins 1\n' },
       ],
@@ -466,6 +491,7 @@ const map: Page = {
       slips: [
         { id: 'again', out: ['at 1 3\ncoins 2\n', 'at 1 2\ncoins 2\n', 'at 1 2\ncoins 1\n'], say: 'You came back to the same place and got the coin again.' },
         { id: 'floor', out: ['at 1 3\ncoins 2\n', 'at 1 2\ncoins 3\n', 'at 1 2\ncoins 1\n'], say: 'Every step brings a coin. Was there one on that place?' },
+        { id: 'all', out: ['at 1 3\ncoins 3\n', 'at 1 2\ncoins 1\n', 'at 1 2\ncoins 1\n'], say: 'There are 3 coins on the first map, and you stepped on 2 of them.' },
       ],
     },
     {
@@ -518,14 +544,15 @@ const lampPage: Page = {
       title: 'Step 4 of 6: a door',
       task: '`D` is a door: a wall, until you have stepped on the key `k`. One key opens every door.',
       tests: [
-        { input: '1\nD@k.\nweww\n', output: 'at 1 1\ncoins 0\n' },
-        { input: '1\n@Do\nee\n', output: 'at 1 1\ncoins 0\n' },
-        { input: '1\nk@Do\nweee\n', output: 'at 1 4\ncoins 1\n' },
+        { input: '1\nD@k#.\nweeww\n', output: 'at 1 1\ncoins 0\n' },
+        { input: '1\n@Dok\nee\n', output: 'at 1 1\ncoins 0\n' },
+        { input: '1\nk@DoD.\nweeeee\n', output: 'at 1 6\ncoins 1\n' },
       ],
       hints: ['One more thing to remember: do you have the key?', 'The function that asks whether a place can be entered has to know it too.', 'Only the door is new there. Walls stay walls.'],
       slips: [
-        { id: 'open', out: ['at 1 1\ncoins 0\n', 'at 1 3\ncoins 1\n', 'at 1 4\ncoins 1\n'], say: 'You went through the door without a key.' },
+        { id: 'open', out: ['at 1 1\ncoins 0\n', 'at 1 3\ncoins 1\n', 'at 1 6\ncoins 1\n'], say: 'You went through the door without a key.' },
         { id: 'wall', out: ['at 1 2\ncoins 0\n', 'at 1 1\ncoins 0\n', 'at 1 2\ncoins 0\n'], say: 'The door stays shut, even with the key in your hand.' },
+        { id: 'once', out: ['at 1 1\ncoins 0\n', 'at 1 1\ncoins 0\n', 'at 1 4\ncoins 1\n'], say: 'You are stuck at the second door. Is the key used up?' },
       ],
     },
     {
@@ -539,11 +566,14 @@ const lampPage: Page = {
         { input: '1\n@.X\nwwee\n2\n', output: 'at 1 3\ncoins 0\nout, steps 2\n' },
         { input: '1\n@.X\nwe\n5\n', output: 'at 1 2\ncoins 0\ninside, steps 1\n' },
         { input: '1\n.@Xo\nee\n5\n', output: 'at 1 3\ncoins 0\nout, steps 1\n' },
+        { input: '1\n@...\nee\n2\n', output: 'at 1 3\ncoins 0\ndark, steps 2\n' },
       ],
       hints: ['Start with `inside`. Two things can change it, and both end the game.', 'Count a step only when you have really moved.', 'Reaching the exit with the last drop is a win. Which question comes first?'],
       slips: [
-        { id: 'bumps', out: ['at 1 3\ncoins 0\ndark, steps 2\n', 'at 1 3\ncoins 0\nout, steps 4\n', 'at 1 2\ncoins 0\ninside, steps 2\n', 'at 1 3\ncoins 0\nout, steps 1\n'], say: 'Running into a wall was counted as a step.' },
-        { id: 'last', out: ['at 1 3\ncoins 0\ndark, steps 2\n', 'at 1 3\ncoins 0\ndark, steps 2\n', 'at 1 2\ncoins 0\ninside, steps 1\n', 'at 1 3\ncoins 0\nout, steps 1\n'], say: 'In test 2 the last drop of oil was enough to reach the exit. The program says dark.' },
+        { id: 'bumps', out: ['at 1 3\ncoins 0\ndark, steps 2\n', 'at 1 3\ncoins 0\nout, steps 4\n', 'at 1 2\ncoins 0\ninside, steps 2\n', 'at 1 3\ncoins 0\nout, steps 1\n', 'at 1 3\ncoins 0\ndark, steps 2\n'], say: 'Running into a wall was counted as a step.' },
+        { id: 'last', out: ['at 1 3\ncoins 0\ndark, steps 2\n', 'at 1 3\ncoins 0\ndark, steps 2\n', 'at 1 2\ncoins 0\ninside, steps 1\n', 'at 1 3\ncoins 0\nout, steps 1\n', 'at 1 3\ncoins 0\ndark, steps 2\n'], say: 'In test 2 the last drop of oil was enough to reach the exit. The program says dark.' },
+        { id: 'after', out: ['at 1 4\ncoins 0\nout, steps 3\n', 'at 1 3\ncoins 0\nout, steps 2\n', 'at 1 2\ncoins 0\ninside, steps 1\n', 'at 1 3\ncoins 0\nout, steps 1\n', 'at 1 3\ncoins 0\ndark, steps 2\n'], say: 'The oil was used up after 2 steps, and the walk went on in the dark.' },
+        { id: 'late', out: ['at 1 3\ncoins 0\ndark, steps 2\n', 'at 1 3\ncoins 0\nout, steps 2\n', 'at 1 2\ncoins 0\ninside, steps 1\n', 'at 1 3\ncoins 0\nout, steps 1\n', 'at 1 3\ncoins 0\ninside, steps 2\n'], say: 'In test 5 the last move uses the last oil, and nobody looks at the lamp after it.' },
       ],
     },
     {
@@ -573,6 +603,7 @@ const lampPage: Page = {
       slips: [
         { id: 'trail', out: ['at 3 2\ncoins 1\ninside, steps 5\n#####\n#@..#\n#@.X#\n', 'at 1 2\ncoins 1\ninside, steps 1\n@@.X\n', 'at 2 2\ncoins 0\nout, steps 2\n@.\n.@\n'], say: 'There are two of you. One is still where the game started.' },
         { id: 'hidden', out: ['at 3 2\ncoins 1\ninside, steps 5\n#####\n#...#\n#..X#\n', 'at 1 2\ncoins 1\ninside, steps 1\n...X\n', 'at 2 2\ncoins 0\nout, steps 2\n..\n.X\n'], say: 'The map is right, but where are you on it?' },
+        { id: 'old', out: ['at 3 2\ncoins 1\ninside, steps 5\n#####\n#@ok#\n#.DX#\n', 'at 1 2\ncoins 1\ninside, steps 1\n@o.X\n', 'at 2 2\ncoins 0\nout, steps 2\n@.\n.X\n'], say: 'That is the map from the start. Draw the one that you changed on the way.' },
       ],
     },
     {
