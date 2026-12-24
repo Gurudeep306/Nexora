@@ -7,8 +7,35 @@ const paths: Page = {
   title: 'Fields, and paths to them',
   summary: 'Reading a field that may not be there, or whose name is in a variable.',
   blocks: [
+    {
+      t: 'start',
+      title: 'An address without a floor',
+      scene: 'A courier reads an address: town, street, house, floor. Some houses have no floor. A good courier notes “no floor” and goes on. A bad one gives up.',
+      before: 'Without `?.`, you check each step yourself: `user && user.home && user.home.city`.',
+      trouble: 'It gets long, and one forgotten check stops the whole program.',
+      idea: 'Walk along the path field by field. Put **`?.`** where something may be missing: the answer is then `undefined`, not an error.',
+      like: [
+        ['route', 'Town, then street, then house', '`user.home.city`'],
+        ['question', 'Is there a floor at all?', '`?.`'],
+        ['note', 'The word to look up is on a note', '`user[key]`'],
+      ],
+      terms: [
+        ['Object', 'Fields with names, kept together: `{ name: "Om", age: 30 }`.'],
+        ['undefined', 'What you get when a field is not there.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-path', caption: 'Then type null: not even a user.' },
     { t: 'syntax', id: 'reach', title: 'Ways to reach a field' },
+    {
+      t: 'recipe',
+      title: 'How to read a field safely',
+      steps: [
+        ['If you know the name, write a dot: `user.name`.', 'It is the shortest, and the easiest to read.'],
+        ['If the name is in a variable, write square brackets: `user[key]`.', 'After a dot, `key` itself would be the name.'],
+        ['Where a step may be missing, write `?.`.', 'It stops quietly there, and does not ask nothing for a field.'],
+        ['Add a reserve at the end: `?? "Pune"`.', 'So the rest of the program always has a value.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'dot-or-bracket',
@@ -21,7 +48,42 @@ const paths: Page = {
         why: 'user.key is the field key. user[key] is the field whose name stands in the variable key.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Dot or brackets?',
+      goal: 'Both lines use the word key. Do they mean the same?',
+      lab: 'dot-or-bracket',
+      rows: [
+        { do: 'The object has two fields. One of them is really called key.', now: { user: "name: 'Om', key: 'k7'" } },
+        { do: 'The variable `key` holds the word name.', now: { user: "name: 'Om', key: 'k7'", key: 'name' } },
+        { do: '`user.key` reads the field called key.', now: { key: 'name' }, out: 'k7' },
+        { do: '`user[key]` first looks into the variable. So it reads the field name.', now: { key: 'name' }, out: 'Om' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Data from a server', 'A field may be missing for some users: `answer?.user?.city`.'],
+        ['Counting by word', '`count[word]` uses the word itself as the name of a field.'],
+      ],
+      avoid: [
+        'The field must be there. Without `?.` you see the error at once, in the right place.',
+      ],
+    },
     { t: 'breakit', id: 'count', title: 'Count the words', say: 'It should print { tea: 2, milk: 1 }.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading `user.home.city` when there is no home.', 'TypeError: Cannot read properties of undefined.', '`user.home?.city`: the sign stands behind the part that may be missing.'],
+        ['Mistyping a field: `user.nmae`.', 'No error, only `undefined`.', 'If a value is missing for no reason, check the spelling.'],
+      ],
+      points: [
+        'Dot: the name is written there. Brackets: the name is looked up.',
+        'A field that is not there gives `undefined`.',
+        '`?.` stops as soon as something is missing.',
+        '`Object.hasOwn(o, "age")` asks if a field exists.',
+      ],
+    },
     {
       t: 'make',
       id: 'get',
@@ -63,8 +125,35 @@ const copies: Page = {
   title: 'The same one, or one like it',
   summary: 'What = copies, what the dots copy, and what === asks.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A second key, or a second flat',
+      scene: 'You give a friend a key to your flat. The friend paints the wall red. In your flat, the wall is red now. There is only one flat.',
+      before: 'Without this idea, `const b = a` looks like a copy.',
+      trouble: 'You change b, and a has changed as well. The mistake shows up much later, somewhere else.',
+      idea: 'A variable holds only the **way to** an object. `=` copies the way. For a second object, you must **ask for a copy**.',
+      like: [
+        ['key', 'A second key', '`const b = a`'],
+        ['house', 'A second flat, the same inside', '`{ ...a }`'],
+        ['question', 'Is it the same flat?', '`a === b`'],
+      ],
+      terms: [
+        ['Reference', 'The way to an object. Variables hold this, not the object itself.'],
+        ['Identical', '`===` asks whether two ways lead to the same object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-copies', caption: 'Then try a, and structuredClone(a).' },
     { t: 'syntax', id: 'ways', title: 'Copy and compare' },
+    {
+      t: 'recipe',
+      title: 'How to copy, and how to compare',
+      steps: [
+        ['Ask if you need a copy at all.', 'If you only read, a second name is enough.'],
+        ['Only fields of the first level change? Take `{ ...a }`.', 'It is quick, and deeper objects are shared.'],
+        ['Something deeper changes? Take `structuredClone(a)`.', 'It copies every level.'],
+        ['To compare, compare what matters: `a.id === b.id`.', '`===` on two objects says nothing about what is in them.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'equal',
@@ -77,7 +166,43 @@ const copies: Page = {
         why: '=== asks whether both arrows lead to the same object. What is inside does not matter.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three names, how many objects?',
+      goal: 'Compare a with b, and a with c.',
+      lab: 'equal',
+      rows: [
+        { do: 'The first `{ }` makes an object.', now: { a: 'object 1' } },
+        { do: 'The second `{ }` makes another one, with the same contents.', now: { a: 'object 1', b: 'object 2' } },
+        { do: '`c = a` makes no object. It is a second way to the first.', now: { a: 'object 1', b: 'object 2', c: 'object 1' } },
+        { do: 'Compare a and b: two objects.', now: { a: 'object 1', b: 'object 2', c: 'object 1' }, out: 'false' },
+        { do: 'Compare a and c: the same one.', now: { a: 'object 1', b: 'object 2', c: 'object 1' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Undo', 'Old states stay as they were, so you can go back to them.'],
+        ['Has it changed?', 'React compares old and new with a check like `===`. A new object says: something is different.'],
+      ],
+      avoid: [
+        'The object holds functions. `structuredClone` refuses them with an error.',
+      ],
+    },
     { t: 'breakit', id: 'includes', title: 'Is it in the cart?', say: 'It should print true.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Comparing with `{}`: `if (a === {})`.', 'Never true: `{}` in the code is always a new object.', 'Ask for the fields: `Object.keys(a).length === 0`.'],
+        ['Thinking `const` protects an object.', 'Its fields can still change.', '`const` only fixes the name. `Object.freeze` locks the fields.'],
+      ],
+      points: [
+        '`b = a`: one object, two names.',
+        '`{ ...a }`: a new object, one level deep.',
+        '`structuredClone(a)`: all levels.',
+        '`===` asks: is it the very same object?',
+      ],
+    },
     {
       t: 'make',
       id: 'alike',
@@ -122,8 +247,37 @@ const methods: Page = {
   title: 'Fields that do something',
   summary: 'Methods are called. Getters are read, and run all the same.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Do not write down your age',
+      scene: 'A form asks for your birth date and your age. Next year the age is wrong, and the date is still right. So keep the date, and work out the age.',
+      before: 'Without methods, data and the functions for it stand apart, and a total is stored as one more field.',
+      trouble: 'Somebody changes the items and forgets the total. Now the object contradicts itself.',
+      idea: 'Put the function **into the object**. A **getter** works the value out each time, but reads like a field.',
+      like: [
+        ['calendar', 'The birth date, written down', 'a field'],
+        ['calculator', 'The age, worked out when asked', '`get age()`'],
+        ['hammer', 'Something the object does', 'a method: `add(x)`'],
+      ],
+      terms: [
+        ['Method', 'A function in an object, called with round brackets.'],
+        ['Getter', 'A function that runs when you read a field.'],
+        ['Setter', 'A function that runs when you write to a field.'],
+        ['this', 'In a method: the object before the dot.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-get', caption: 'Any width: fixed stays 8.' },
     { t: 'syntax', id: 'inside', title: 'Functions inside an object' },
+    {
+      t: 'recipe',
+      title: 'Field, getter or method?',
+      steps: [
+        ['Store only what cannot be worked out from the rest.', 'Then two fields can never contradict each other.'],
+        ['Use a getter for a value that can be worked out.', 'It is always up to date.'],
+        ['Use a method for something that does work or needs an argument.', 'The brackets show the reader that something happens.'],
+        ['Write `this.` before each field you use inside.', 'Without it, JavaScript looks for a variable of that name.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'write-to-get',
@@ -136,7 +290,41 @@ const methods: Page = {
         why: 'd has a get but no set. The write does nothing, and reading works it out again.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Writing to a getter',
+      goal: 'Can d be set to 100?',
+      lab: 'write-to-get',
+      rows: [
+        { do: 'The circle stores only r. There is no stored d.', now: { 'circle.r': '2' } },
+        { do: '`circle.d = 100`: d has a getter but no setter. Nothing is stored.', now: { 'circle.r': '2' } },
+        { do: 'Reading `circle.d` runs the getter: 2 times 2.', now: { 'circle.r': '2' }, out: '4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The `size` of a Map', 'It is a getter: you read it without brackets, and it is always right.'],
+        ['Checking on the way in', 'A setter can refuse a price below 0.'],
+      ],
+      avoid: [
+        'The work is slow. A plain-looking field should not take seconds: write a method.',
+      ],
+    },
     { t: 'breakit', id: 'no-call', title: 'The sum of the cart', say: 'It should print 50.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling a getter: `cart.count()`.', 'TypeError: cart.count is not a function.', 'Read it without brackets: `cart.count`.'],
+        ['Giving field and setter the same name: `set last(x) { this.last = x }`.', 'The setter calls itself until the stack is full.', 'Store it under another name.'],
+      ],
+      points: [
+        'Store what cannot be worked out; compute the rest.',
+        '`cart.add("tea")`: a method, with brackets.',
+        '`cart.count`: a getter, without brackets.',
+        'Without a `set`, writing changes nothing.',
+      ],
+    },
     { t: 'arrange', id: 'warm', title: 'Always up to date', goal: 'A room with its warmth in °C and a getter f for °F. It prints 212.' },
     {
       t: 'make',
@@ -181,8 +369,34 @@ const listed: Page = {
   title: 'All fields, one by one',
   summary: 'Object to list, list to object, and an object that is locked.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Read out the price list',
+      scene: 'Prices hang on the wall: tea 10, rice 30, milk 50. Somebody asks what costs at most 30. You go through the list, line by line.',
+      before: 'Without a list of the fields, you must know each name and write it yourself.',
+      trouble: 'A new item comes, and your program does not see it.',
+      idea: 'Turn the object into a **list of pairs**. Then all you know about arrays works. At the end, make an **object** again.',
+      like: [
+        ['list', 'Each line on the wall', '`[name, price]`'],
+        ['filter', 'Keep what costs at most 30', '`filter`'],
+        ['form', 'Write a new price list', '`Object.fromEntries`'],
+      ],
+      terms: [
+        ['Entry', 'One field as a pair: `["tea", 10]`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-order', caption: 'Then write one key twice.' },
     { t: 'syntax', id: 'lists', title: 'From object to list and back' },
+    {
+      t: 'recipe',
+      title: 'From object to object',
+      steps: [
+        ['Make a list: `Object.entries(o)`.', 'A plain object is no list, so it has no `filter` and no `map`.'],
+        ['Choose or change the pairs.', '`([name, price]) => …` takes each pair apart.'],
+        ['Build the object again: `Object.fromEntries(pairs)`.', 'Pairs are good for working, an object is good for looking up.'],
+        ['Need only names or only values? `Object.keys` or `Object.values`.', 'Less to take apart.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'frozen',
@@ -195,7 +409,43 @@ const listed: Page = {
         why: 'freeze locks the fields of one object. The field box cannot be replaced, but what it points to can change.',
       },
     },
+    {
+      t: 'worked',
+      title: 'What does freeze lock?',
+      goal: 'A frozen object holds another object.',
+      lab: 'frozen',
+      rows: [
+        { do: '`a` has a number and an arrow to box.', now: { 'a.n': '1', 'box.k': '1' } },
+        { do: '`freeze` locks the fields of a: neither n nor the arrow can be replaced.', now: { 'a.n': '1', 'box.k': '1' } },
+        { do: '`a.n = 5` does nothing. In strict mode, it would be an error.', now: { 'a.n': '1', 'box.k': '1' } },
+        { do: '`a.box.k = 5` changes box. That object is not frozen.', now: { 'a.n': '1', 'box.k': '5' } },
+        { do: 'Print both.', now: { 'a.n': '1', 'box.k': '5' }, out: '1 5' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Tables from data', 'Each entry becomes a row: name on the left, value on the right.'],
+        ['Changing all values', 'Map over the entries: every price 10 percent up.'],
+      ],
+      avoid: [
+        'Keys come and go all the time while the program runs. A `Map` is made for that and can be walked over directly.',
+      ],
+    },
     { t: 'breakit', id: 'walk', title: 'Add up the prices', say: 'It should print 50.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking `o.length` of an object.', '`undefined`.', '`Object.keys(o).length`.'],
+        ['Relying on the order when names are whole numbers.', 'They come first, from small to large.', 'If the order matters, use a Map or an array.'],
+      ],
+      points: [
+        '`keys`, `values`, `entries`: three lists from one object.',
+        '`fromEntries` goes back.',
+        'If a key comes twice, the later pair wins.',
+        '`freeze` locks one level.',
+      ],
+    },
     { t: 'arrange', id: 'raise', title: 'Every price, two more', goal: 'A new object with all prices 2 higher: { tea: 12, cake: 42 }.' },
     {
       t: 'make',

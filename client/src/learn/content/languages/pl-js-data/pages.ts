@@ -7,8 +7,37 @@ const json: Page = {
   title: 'What survives JSON',
   summary: 'Out as a text and back, and what gets lost on the way.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Send it as text',
+      scene: 'You send a cake by post. Only what fits into the box arrives. The candles that were burning do not burn at the other end.',
+      before: 'Before JSON, many programs exchanged XML, a format made for documents. JSON was first sent in 2001.',
+      trouble: 'XML was more work to read, and some pages ran the text they received as code. That was unsafe.',
+      idea: 'Turn the data into **one text**, send it, and build **new data** from the text. Only simple kinds survive.',
+      like: [
+        ['parcel', 'Pack the box', '`JSON.stringify(o)`'],
+        ['truck', 'The box on its way', 'the text'],
+        ['opened', 'Unpack at the other end', '`JSON.parse(text)`'],
+      ],
+      but: 'Unlike with a cake, you still have the original. The other side gets a copy.',
+      terms: [
+        ['JSON', 'A way to write objects, lists, texts, numbers, true, false and null as one text.'],
+        ['Parse', 'Read a text and build the value it describes.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-json', caption: 'Then try undefined, and a Set.' },
     { t: 'syntax', id: 'both-ways', title: 'Both ways' },
+    {
+      t: 'recipe',
+      title: 'How to send data and get it back',
+      steps: [
+        ['Look for things JSON does not know: dates, Map, Set, functions.', 'They change or disappear, and no error says so.'],
+        ['Turn those into something simple.', '`[...set]` is a list, and a list survives.'],
+        ['Pack with `JSON.stringify`, unpack with `JSON.parse`.', 'Between the two there is only a text.'],
+        ['Put `try` around the parsing.', 'A text from outside may be broken, and then `parse` throws an error.'],
+        ['Build the special things again: `new Date(back.day)`.', 'JSON has no dates, so a text came back.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'in-a-list',
@@ -21,7 +50,43 @@ const json: Page = {
         why: 'A field can be left out, but an item cannot: the places must stay. So null is written.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three items on their way',
+      goal: 'What does JSON write for a value it does not know?',
+      lab: 'in-a-list',
+      rows: [
+        { do: 'Take the first item, `undefined`. JSON has no such word. The place must stay, so it writes null.', now: { text: '[null' } },
+        { do: 'Take 1. A number is written as it is.', now: { text: '[null,1' } },
+        { do: 'Take NaN. JSON has no such number: null again.', now: { text: '[null,1,null]' } },
+        { do: 'Print the text.', now: { text: '[null,1,null]' }, out: '[null,1,null]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Asking a server', 'Many web services answer with JSON. `await response.json()` parses it.'],
+        ['`package.json`', 'The file that describes a Node project is JSON.'],
+        ['Keeping something in the browser', '`localStorage` stores only texts, so objects go in as JSON.'],
+      ],
+      avoid: [
+        'You only want a copy inside your program. `structuredClone` also keeps dates, Maps and Sets.',
+      ],
+    },
     { t: 'breakit', id: 'date-back', title: 'A trip comes back', say: 'It should print Goa, then 14.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing JSON by hand with single quotes or a comma at the end.', 'A SyntaxError from `JSON.parse`.', 'Double quotes only, no last comma. Better: let `stringify` write it.'],
+        ['Reading `text.name` before parsing.', '`undefined`: it is still a text.', 'Parse first.'],
+      ],
+      points: [
+        '`stringify` makes a text, `parse` makes new data.',
+        'Objects, lists, texts, numbers, true, false and null survive.',
+        'A date becomes a text. In an object, `undefined` and functions are left out.',
+        'A Map or a Set becomes `{}`.',
+      ],
+    },
     { t: 'arrange', id: 'safe', title: 'Is it JSON at all?', goal: 'A function that gives the value, or null for a broken text. It prints 2 null.' },
     {
       t: 'make',
@@ -66,8 +131,35 @@ const dates: Page = {
   title: 'Days, months and their traps',
   summary: 'A Date is one moment. Its months count from 0.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One month after 31 January',
+      scene: 'The rent was paid on 31 January. The next is due “in one month”. There is no 31 February, so which day is it?',
+      before: 'Without `Date`, you count days yourself: 28 or 30 or 31, and the leap years.',
+      trouble: 'Each rule is easy to forget. JavaScript’s `Date` was copied from the first Java, and it brought traps of its own.',
+      idea: 'A `Date` is **one moment**: a number of milliseconds since 1970. Days and months are only ways to read it.',
+      like: [
+        ['clock', 'One moment, the same for everybody', 'the number inside'],
+        ['calendar', 'How a calendar names it', '`getUTCMonth()` and others'],
+        ['pencil', 'Move it', '`setUTCDate(…)`'],
+      ],
+      terms: [
+        ['UTC', 'The world’s common time, without summer time. India is 5 hours 30 minutes ahead.'],
+        ['Millisecond', 'A thousandth of a second. One day has 86,400,000.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-month', caption: 'Then try 28 and 29.' },
     { t: 'syntax', id: 'make-read', title: 'Make one, read it' },
+    {
+      t: 'recipe',
+      title: 'How to calculate with days',
+      steps: [
+        ['Write the date as `"2026-03-14"` when you make it.', 'This form means midnight in UTC, on every computer.'],
+        ['Copy it before you change it: `new Date(day)`.', '`set…` changes the Date itself, for everyone who has it.'],
+        ['Add days with `setUTCDate(getUTCDate() + 3)`.', 'If the month is over, it goes on in the next one by itself.'],
+        ['Read and write with the UTC methods throughout.', 'If you mix them with local time, the day can be off by one.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'which-month',
@@ -80,7 +172,42 @@ const dates: Page = {
         why: 'January is 0, so 3 is April. In a text such as "2026-04-01" the months count from 1.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Which month is number 3?',
+      goal: 'Build a day from numbers and look at it as a text.',
+      lab: 'which-month',
+      rows: [
+        { do: '`Date.UTC(2026, 3, 1)`: year, month, day. Months count from 0: January 0, February 1, March 2, April 3.' },
+        { do: 'Make a Date of it, and then a text. In the text, months count from 1.', now: { text: '2026-04-01T00:00:00.000Z' } },
+        { do: 'Cut off the first ten characters and print them.', now: { text: '2026-04-01T00:00:00.000Z' }, out: '2026-04-01' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Loans and bookings', 'Due in 14 days: add to the day, and the month turns by itself.'],
+        ['How long did it take?', 'Subtract two moments and you get milliseconds.'],
+      ],
+      avoid: [
+        'Meetings in several countries. Summer time and zones need more care, and a library or the newer `Temporal`.',
+        'Measuring speed: `performance.now()` is finer.',
+      ],
+    },
     { t: 'breakit', id: 'one-date', title: 'A week of holidays', say: 'It should print 2026-03-01 2026-03-08.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking `getUTCDay()` for the day of the month.', 'A number from 0 to 6.', 'That is the weekday. The day of the month is `getUTCDate()`.'],
+        ['Printing `getUTCMonth()` as it is.', 'March appears as 2.', 'Add 1 for people.'],
+      ],
+      points: [
+        'A Date is one moment, counted in milliseconds.',
+        'Months go from 0 to 11, days from 1, weekdays from 0 for Sunday.',
+        'Too large a day rolls on into the next month.',
+        '`set…` changes the Date. Copy first.',
+      ],
+    },
     {
       t: 'make',
       id: 'due',
@@ -126,8 +253,35 @@ const patterns: Page = {
   title: 'A pattern for a text',
   summary: 'Describe what it should look like, and let JavaScript look.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Does it look right?',
+      scene: 'A form asks for a PIN with exactly four digits. People type “12a4”, “123” or “12345”. The clerk sees at a glance that they are wrong.',
+      before: 'Without patterns, you check the length and then each character in a loop.',
+      trouble: 'For four digits that is fine. For a number plate, the loop is long and full of special cases.',
+      idea: 'Draw the **shape** of the text in a few signs, and let JavaScript check whether a text fits.',
+      like: [
+        ['number', 'A digit', '`\\d`'],
+        ['repeat', 'Exactly four of them', '`{4}`'],
+        ['ruler', 'Nothing before, nothing after', '`^` and `$`'],
+      ],
+      terms: [
+        ['Regular expression', 'A pattern for texts, written between two slashes: `/^\\d{4}$/`. Short: regex.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-walk', caption: 'Then type a text with two numbers.' },
     { t: 'syntax', id: 'signs', title: 'The signs you need most' },
+    {
+      t: 'recipe',
+      title: 'How to write a pattern',
+      steps: [
+        ['Write down two good examples and two bad ones.', 'You test the pattern with them at the end.'],
+        ['Go through a good one from left to right, sign by sign.', 'Each piece gets its own part: `[A-Z]`, `\\d`, a space.'],
+        ['Say how often: `{2}`, `+`, `?`.', 'Without that, each part stands for one character.'],
+        ['Put `^` in front and `$` at the end.', 'Otherwise it is enough that a piece somewhere fits.'],
+        ['Put a backslash before signs with a meaning, such as the dot.', 'A dot alone stands for any character.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'whole',
@@ -140,7 +294,42 @@ const patterns: Page = {
         why: 'Without ^ and $, a piece is enough. 12345 contains four digits, but it is not four digits.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Part of it, or all of it?',
+      goal: 'Two patterns look at five digits.',
+      lab: 'whole',
+      rows: [
+        { do: 'The text has five digits.', now: { code: '12345' } },
+        { do: '`/\\d{4}/` looks for four digits anywhere. It finds 1234 and is content.', now: { code: '12345' }, out: 'true' },
+        { do: '`/^\\d{4}$/` wants the start, four digits, and then the end. There is a 5 instead.', now: { code: '12345' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Forms on web pages', 'The `pattern` attribute of an input field takes such a pattern.'],
+        ['Searching in an editor', 'Many editors can search by a pattern, not only by a word.'],
+      ],
+      avoid: [
+        'Reading HTML: tags lie inside each other, and a pattern loses count. Use a real parser.',
+        'Finding a fixed word: `text.includes("tea")` is clearer.',
+      ],
+    },
     { t: 'breakit', id: 'dot', title: 'Is it a price?', say: 'It should print true, then false.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking the result of `match` without a look.', 'A TypeError when nothing fits: `match` gives null.', 'Ask first, or write `?.[0]`.'],
+        ['Writing `[A-z]` for all letters.', 'Signs such as `_` and `^` fit, too.', 'Write `[A-Za-z]`.'],
+      ],
+      points: [
+        '`test` says yes or no, `match` gives the piece.',
+        '`^` and `$` tie the pattern to both ends.',
+        '`\\d` digit, `\\w` letter, digit or _, `.` any character.',
+        '`+` one or more, `?` maybe, `{4}` exactly four.',
+      ],
+    },
     {
       t: 'make',
       id: 'plates',
@@ -184,8 +373,36 @@ const groups: Page = {
   title: 'Pick out and replace',
   summary: 'Brackets keep pieces of what fits, for reading and for rewriting.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Pick the parts out',
+      scene: 'A ticket says 14-03. The machine must know which part is the day and which is the month, and print it the other way round.',
+      before: 'Without groups, you cut the text with `split` and `slice` and count positions.',
+      trouble: 'It works until a number has one digit less. Then every position after it is wrong.',
+      idea: 'Put **round brackets** around the parts you need. The pattern keeps them for you, numbered from 1.',
+      like: [
+        ['ticket', 'The whole ticket', '`m[0]`'],
+        ['scissors', 'The day, cut out', '`m[1]`'],
+        ['swap', 'Written the other way round', '`"$2.$1"`'],
+      ],
+      terms: [
+        ['Group', 'Round brackets in a pattern. What fits inside is kept.'],
+        ['Flag', 'A letter after the last slash. `g` means: all of them, not only the first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-groups', caption: 'Then leave a digit out, and count again.' },
     { t: 'syntax', id: 'pieces', title: 'All pieces, and their parts' },
+    {
+      t: 'recipe',
+      title: 'How to read and rewrite pieces',
+      steps: [
+        ['Write a pattern for one whole piece.', 'It should fit exactly what you look for.'],
+        ['Put brackets around the parts you need.', 'They are numbered by their opening bracket, from left to right.'],
+        ['Add `g` if there can be several.', 'Without it, only the first piece is found.'],
+        ['To read, walk over `text.matchAll(re)`.', 'Each round gives one piece with all its groups.'],
+        ['To rewrite, use `text.replace(re, "$2.$1")`.', '`$1` puts the first group into the new text.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'remembers',
@@ -198,7 +415,41 @@ const groups: Page = {
         why: 'With g, the pattern remembers where it stopped. The second question starts behind the a.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same question, two answers',
+      goal: 'With `g`, a pattern remembers its place. Follow it.',
+      lab: 'remembers',
+      rows: [
+        { do: 'A new pattern begins at place 0.', now: { 're.lastIndex': '0' } },
+        { do: 'Look in “cat” from place 0. The a stands at place 1. Remember 2.', now: { 're.lastIndex': '2' }, out: 'true' },
+        { do: 'Look again, now from place 2. Only the t is left. Begin from 0 next time.', now: { 're.lastIndex': '0' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading log files', 'Pick time and message out of each line.'],
+        ['Changing many places at once', 'VS Code uses `$1` in its search and replace, too.'],
+      ],
+      avoid: [
+        'The parts are divided by one fixed sign. `split(",")` is enough.',
+      ],
+    },
     { t: 'breakit', id: 'first-only', title: 'Slashes for dashes', say: 'It should print 2026/03/14.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `matchAll` with a pattern without `g`.', 'A TypeError.', 'Add the g.'],
+        ['Expecting `replace` to change the text.', 'The old text is still there.', 'Texts never change. Keep the result: `text = text.replace(…)`.'],
+      ],
+      points: [
+        'Brackets keep a part: `m[1]`, `m[2]`.',
+        '`m[0]` is the whole piece.',
+        '`g` finds all, and `matchAll` walks over them.',
+        'In the new text, `$1` stands for the first group.',
+      ],
+    },
     { t: 'arrange', id: 'turned', title: 'Turn the date around', goal: 'Turn 2026-03-14 into 14.03.2026.' },
     {
       t: 'make',
