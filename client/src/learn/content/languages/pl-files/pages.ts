@@ -29,6 +29,18 @@ export const write: Page = {
         ['Newline', 'The invisible sign that ends a line, written `\\n`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-file-story-shopping', caption: 'The same list, in the head and on paper. Then comes the night.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Where is my list while the program runs?', 'In variables, and those are in memory.'],
+        ['What happens to them when it ends?', 'They are gone. The memory goes to other programs, and switching off empties all of it.'],
+        ['What doesn’t go when I switch off?', 'The disk. It keeps what was written there, under a name.'],
+        ['So how do I get the list there?', 'As text: one thing after another, with a sign that says where each line ends.'],
+        ['Is it there as soon as I write it?', 'Not surely. Writing to a disk is slow, so the words are collected first and brought over in one go.'],
+        ['When can I be sure?', { any: 'When I have **closed** the file. Then the last words are on their way too.', js: 'When the write call has come back. `writeFileSync` has closed the file by then.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-file-write', caption: 'Opening for writing empties the file. Closing makes sure all of it arrives.' },
     { t: 'syntax', id: 'write', title: 'Putting text into a file' },
     {
@@ -58,6 +70,30 @@ export const write: Page = {
         { do: 'Open it for writing once more. What was in it is gone.', now: { 'list.txt': 'empty' } },
         { do: 'Write one line, and close it.', now: { 'list.txt': 'rice' } },
         { do: 'Read all of it, and print it.', now: { 'list.txt': 'rice' }, out: 'rice' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A diary',
+          ask: 'You write a line every evening. Open the file from empty, or at the end?',
+          work: ['Should yesterday’s line still be there? Yes.', 'Opening from empty would throw it away.', 'So open it for adding at the end.'],
+          answer: 'At the end. It is called **append**.',
+        },
+        {
+          title: 'The settings of a game',
+          ask: 'The file says sound: on. You switch the sound off. Add a line, or write it anew?',
+          work: ['Added at the end, the file would say both on and off.', 'Only the newest state matters.', 'So write the whole file from empty.'],
+          answer: 'From empty. The old state is not needed any more.',
+        },
+        {
+          title: 'One word only',
+          ask: 'Write a single word, rice. What does the file hold in the end?',
+          algo: 'pl-file-write',
+          input: { words: 'rice' },
+          answer: 'One line: rice, and its newline. The file is opened and closed once, as before.',
+        },
       ],
     },
     {
@@ -152,6 +188,18 @@ export const lines: Page = {
         ['Split', 'Cut a text into pieces, such as `tea 20` at the space.'],
       ],
     },
+    { t: 'viz', algo: 'pl-file-story-book', caption: 'One finger, two numbers in the head, and any number of pages.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know?', 'Two numbers: how many sales, and how much money.'],
+        ['Do I need the whole book in my head for that?', 'No. Once a line is added, I never look at it again.'],
+        ['So how much must be in memory?', 'One line, and my two numbers. It doesn’t matter how long the file is.'],
+        ['How do I know that it is over?', 'I ask for the next line, and there is none. So this is a loop that runs until nothing comes.'],
+        ['Can I add up what I read?', 'Not yet. A line is text: `tea 20`. I cut it at the space and turn the `20` into a number.'],
+        ['What could stand there that I don’t expect?', 'An empty line. I look for it first, because there is nothing to cut in it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-file-lines', caption: 'One line at a time, until nothing is left.' },
     { t: 'syntax', id: 'lines', title: 'A loop over the lines' },
     {
@@ -182,6 +230,30 @@ export const lines: Page = {
         { do: 'The second line has no letters, but it is a line, so it counts.', now: { count: '2' }, out: '2' },
         { do: 'The third line is milk.', now: { count: '3' }, out: '3 milk' },
         { do: 'Nothing is left, so the loop ends.', now: { count: '3' }, out: '3 lines' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The longest line',
+          ask: 'A poem has 4000 lines. How long is the longest one, and what do you have to remember?',
+          work: ['Remember one number: the longest length so far, at first 0.', 'Take a line and count its letters.', 'Longer than the number? Keep the new length.', 'Then forget the line and take the next.'],
+          answer: 'One number and one line at a time, for 4000 lines or 4 million.',
+        },
+        {
+          title: 'A class list',
+          ask: 'The first line of a file says `name mark`, then come the students. What about that line?',
+          work: ['It is a title, not a student.', '`mark` can’t be turned into a number, so it would fail.', 'Take one line before the loop, and do nothing with it.'],
+          answer: 'Read it once before the loop. Files with a title line are very common.',
+        },
+        {
+          title: 'One line',
+          ask: 'The file has a single line, 45. How often does the loop go round?',
+          algo: 'pl-file-lines',
+          input: { prices: '45' },
+          answer: 'Once. Then it asks for the next line, gets none, and ends.',
+        },
       ],
     },
     {
@@ -301,6 +373,18 @@ export const close: Page = {
         ['Open file', 'A file your program holds. The system allows only so many at once.'],
       ],
     },
+    { t: 'viz', algo: 'pl-file-story-office', caption: 'A line can’t be read. What happens to the book?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I owe when I open a file?', 'To close it. The system keeps a place for every open file, and it has only so many.'],
+        ['Why not simply close it in the last line?', 'Because I may never get to the last line. An error or a `return` leaves earlier.'],
+        ['How many ways out are there?', 'More than I think: the good end, and one for everything that can go wrong in between.'],
+        ['Should I write the close on each of them?', 'Then I will forget one, and nobody notices until the day it goes wrong.'],
+        ['When do I surely think of it?', { any: 'At the moment I open the file. So I arrange the close right there.', c: 'If there is only one way out. So I let every path end at the same `fclose`.', cpp: 'I needn’t. The variable that holds the file closes it when it ends.', rust: 'I needn’t. The variable that holds the file closes it when it ends.' }],
+        ['What does the language do for me?', { any: 'It runs that close on every way out, good or bad.', python: '`with` runs the close on every way out, good or bad.', java: '`try (…)` runs the close on every way out, good or bad.', js: '`finally` runs the close on every way out, good or bad.', go: '`defer` runs the close on every way out, good or bad.', c: 'Nothing here. The habit is yours: one way out.', cpp: 'It ends the variable on every way out, good or bad. It is called **RAII**.', rust: 'It ends the variable on every way out, good or bad. It is called **drop**.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-file-close', caption: 'However the work ends, the way out leads past the close.' },
     { t: 'syntax', id: 'close', title: 'Closing that can’t be forgotten' },
     {
@@ -332,6 +416,30 @@ export const close: Page = {
         { do: { any: 'The second line is x. That is no number, and an error is thrown.', python: 'The second line is x. That is no number, and an error is raised.', c: 'The second line is x. That is no number, so `ok` becomes false.', go: 'The second line is x. That is no number, so the function returns an error.', rust: 'The second line is x. That is no number, so the function returns an error.' } },
         { do: { any: 'The function is left. On its way out, the file is closed.', c: 'The loop ends, and the function goes on to its `fclose`.' }, out: 'closed' },
         { do: 'Only now does the caller hear of it.', out: 'bad line' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A hotel key',
+          ask: 'A hotel wants every key back. Guests leave by the front door, the garage and the garden. Where does the box go?',
+          work: ['One box at the front door misses two ways out.', 'Three boxes work, until someone opens a fourth door.', 'Better: nobody gets out without paying at the desk. Take the key there.'],
+          answer: 'Tie the return to something nobody can go around. That is what the language does.',
+        },
+        {
+          title: 'Two files',
+          ask: 'You copy a file: open the old one, open the new one, and the disk is full. What must be closed?',
+          work: ['The old one is open: it owes a close.', 'Opening the new one failed, so there is nothing to close there.', 'If each close is arranged when its file is opened, this comes out right by itself.'],
+          answer: 'Only the first one.',
+        },
+        {
+          title: 'No bad line',
+          ask: 'The lines are 80 and 90, and both are fine. Is the file closed now too?',
+          algo: 'pl-file-close',
+          input: { marks: '80 90' },
+          answer: 'Yes, in the same way. The close doesn’t ask how the work went.',
+        },
       ],
     },
     {
@@ -426,6 +534,18 @@ export const missing: Page = {
         ['Folder', 'A place for files. A plain name is looked up in the folder where the program was started.'],
       ],
     },
+    { t: 'viz', algo: 'pl-file-story-score', caption: 'Three days of playing. The first one has no note.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need when the game starts?', 'The best score so far. It is in a file.'],
+        ['Who made that file?', 'My game, the last time it ran. So on the first day, nobody has.'],
+        ['Is a missing file a mistake, then?', 'Here it isn’t. It just says: nobody has played yet.'],
+        ['What is the right value then?', '0. Every real score is higher, so the first game makes a new best.'],
+        ['Should I ask first whether the file is there?', 'I would have to open it anyway, and that can fail for other reasons too. So I open it and look at the result.'],
+        ['Does every failure mean “first day”?', '“You may not read this” doesn’t. There a file **is** there, and starting with 0 would write over the best score.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-file-missing', caption: 'On the first run there is no file yet. That is normal, so have a plan for it.' },
     { t: 'syntax', id: 'missing', title: 'Open it, or do something else' },
     {
@@ -457,6 +577,30 @@ export const missing: Page = {
         { do: 'Add 1, save it in the file, and print it.', now: { n: '1' }, out: 'visit 1' },
         { do: 'Visit two: now there is a file, and it says 1.', now: { n: '1' } },
         { do: 'Add 1, save it over the old number, and print it.', now: { n: '2' }, out: 'visit 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A program with settings',
+          ask: 'The settings file is missing. Stop, or go on?',
+          work: ['Can the program work without it? Yes, with settings that suit most people.', 'So use those.', 'Write them into a new file, so that they can be changed.'],
+          answer: 'Go on. The missing file is normal at the first start.',
+        },
+        {
+          title: 'A list of marks',
+          ask: 'The user types `mraks.txt` to be added up, and there is no such file. Go on with 0?',
+          work: ['Without this file there is nothing to add.', 'A total of 0 would look like a result.', 'The user can put it right, if you say the name you looked for.'],
+          answer: 'No. Say “No file `mraks.txt` in this folder” and ask again.',
+        },
+        {
+          title: 'A name that is there',
+          ask: 'In the animation the file was missing. Try last.txt: what is different?',
+          algo: 'pl-file-missing',
+          input: { name: 'last.txt' },
+          answer: 'The file is found, so the plan for a missing one isn’t needed. The program must be right both ways.',
+        },
       ],
     },
     {

@@ -45,6 +45,18 @@ export const attempt: Page = {
         ],
       ],
     },
+    { t: 'viz', algo: 'pl-err-story-smudge', caption: 'Four prices, one of them smudged. Two ways to deal with it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want from the list?', 'The sum of the numbers. For that, every line must become a number.'],
+        ['Can every line become a number?', 'No. I can turn `25` into one, but not `x`. And I don’t write the list, somebody else does.'],
+        ['Is that a bug in my program?', 'No. My program is right and the word is bad. That will happen, and I can plan for it now.'],
+        ['What should happen to the rest?', 'It should go on. One bad word says nothing about the next.'],
+        ['How does my program learn that a line was bad?', { any: 'The call that turns it into a number **fails**: it leaves the normal path. I wait for that beside it.', c: 'The call that turns it into a number tells me. I must ask, or I get a 0.', go: 'The call hands back two things: the number, and an error. I look at the error first.', rust: 'The call hands back a box: the number, or the error. I have to open it to get anything.' }],
+        ['What do I call this?', { any: 'The failure is an **exception**. Waiting for it with a plan is to **catch** it.', python: 'The failure is an **exception**. Waiting for it with a plan is to catch it, with `except`.', c: 'What comes back is an **error value**. Looking at it and acting on it is to **handle** it.', go: 'What comes back is an **error value**. Looking at it and acting on it is to **handle** it.', rust: 'What comes back is an **error value**. Looking at it and acting on it is to **handle** it.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-err-parse', caption: 'The word that fails ends its own turn. The loop goes on.' },
     { t: 'syntax', id: 'catch', title: 'Try it, and say what happens if not' },
     {
@@ -84,6 +96,30 @@ export const attempt: Page = {
           out: 'x is not a number',
         },
         { do: 'The loop goes on. The word is 5, and that works again.', now: { n: '5' }, out: 'read 5' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Sending 500 invitations',
+          ask: 'Address number 37 is broken. What should the program do?',
+          work: ['Which call can fail? The sending of one mail.', 'Does a broken address stop the others? No.', 'So deal with it inside the loop: note number 37, go on with 38.', 'At the end: “499 sent, 1 failed: number 37”.'],
+          answer: 'Note it and go on. Outside the loop, 463 people would get nothing.',
+        },
+        {
+          title: 'A form with an age',
+          ask: 'Someone types “twelve” into the field for the age. Skip it, use 0, or ask again?',
+          work: ['Skip it? The age is needed.', 'Use 0? Then a baby signs up.', 'The person is still sitting there and can answer.'],
+          answer: 'Ask again, and say what you expect: “Please write the age in digits, like 12.”',
+        },
+        {
+          title: 'Two bad words in a row',
+          ask: 'The words are 7, x, y and 2. What does the program do after the first bad one?',
+          algo: 'pl-err-parse',
+          input: { words: '7 x y 2' },
+          answer: 'The same as for any other word: it takes the next. Two in a row are nothing special.',
+        },
       ],
     },
     {
@@ -196,6 +232,18 @@ export const way: Page = {
         ['Caller', 'The function that made the call and waits for its answer.'],
       ],
     },
+    { t: 'viz', algo: 'pl-err-story-cafe', caption: 'Follow the news from the kitchen. Who can decide?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who finds out that something is wrong?', 'The one furthest inside: the cook, the function that looks up the price.'],
+        ['Can that one repair it?', 'No. It knows that there is no cake. It doesn’t know who ordered, or what they would like instead.'],
+        ['Could it hand back 0 and say nothing?', 'Then the bill says cake, 0 rupees. A wrong answer that looks right is the worst of all.'],
+        ['Who can decide, then?', 'Someone further out: main, which knows the guest. Between them stand calls that only pass things on.'],
+        ['What do the ones in between do?', { any: 'Nothing. The error goes past them by itself, and the rest of their lines doesn’t run.', c: 'They look, stop their own work, and pass the error on.', go: 'They look, stop their own work, and pass the error on.', rust: 'They stop their own work and pass the error on. The `?` does both.' }],
+        ['Where does it end?', { any: 'At the first call that catches it. If there is none, the program ends with a message.', c: 'At the first call that does something about it.', go: 'At the first call that does something about it.', rust: 'At the first call that does something about it.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-err-way', caption: 'Thrown, it jumps to the nearest catch. Handed back, it goes one call at a time.' },
     { t: 'syntax', id: 'way', title: 'Leaving it to the caller' },
     {
@@ -229,6 +277,30 @@ export const way: Page = {
         { do: { any: 'Cake: `price` finds nothing, and an error is thrown.', python: 'Cake: `price` finds nothing, and an error is raised.', c: 'Cake: `price` finds nothing and hands back −1.', go: 'Cake: `price` finds nothing and hands back an error.', rust: 'Cake: `price` finds nothing and hands back an `Err`.' } },
         { do: { any: '`bill` doesn’t catch it, so its call ends here. “bill ready” is never reached.', c: '`bill` looks at it and hands it on. “bill ready” is never reached.', go: '`bill` looks at it and hands it on. “bill ready” is never reached.', rust: 'The `?` in `bill` hands it on. “bill ready” is never reached.' } },
         { do: 'main gets the error, and decides.', out: 'no bill' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A ticket machine',
+          ask: '`main` calls `buy`, `buy` calls `pay`, and `pay` can’t reach the bank. Who tells the customer?',
+          work: ['`pay` knows it: no connection. It reports that.', '`buy` can’t print a ticket without the money. It passes the error on.', '`main` has the screen and the customer in front of it.'],
+          answer: '`main`: “No connection. Pay in cash?” And `buy` never printed a ticket.',
+        },
+        {
+          title: 'When the one in between can help',
+          ask: '`load` asks for a photo from the network and fails. `show`, which called it, has an older copy.',
+          work: ['Can `show` do something sensible? Yes: show the older copy.', 'So it deals with the error there.', '`main` never hears of it.'],
+          answer: 'The error stops at the first one who can help. That needn’t be `main`.',
+        },
+        {
+          title: 'Something that is there',
+          ask: 'The animation ordered cake. Order tea. Who has to decide something now?',
+          algo: 'pl-err-way',
+          input: { item: 'tea' },
+          answer: 'Nobody. The price comes back the same way, and the lines for the error never run.',
+        },
       ],
     },
     {
@@ -324,6 +396,18 @@ export const refuse: Page = {
         ['Balance', 'How much is there now.'],
       ],
     },
+    { t: 'viz', algo: 'pl-err-story-box', caption: 'First hands in the box, then eyes in the box.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must never happen?', 'Less than 0 in the box. There is no such thing.'],
+        ['When could it happen?', 'When someone takes more than there is. So I have to compare the two numbers.'],
+        ['Before or after taking it out?', 'After means putting it back, and I may forget a part. Before means there is nothing to put back.'],
+        ['Is “too much” the only bad wish?', 'No. Taking −50 would **add** 50. And taking 0 is no wish at all. I look for all of them.'],
+        ['What do I say when I refuse?', 'What was wrong, with the numbers. Then the other one can do better the next time.'],
+        ['What is this order called?', '**Check first, change last.** After a refusal, everything is exactly as it was.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-err-refuse', caption: 'The check stands before the change, so a refusal costs nothing.' },
     { t: 'syntax', id: 'refuse', title: 'Saying no, with a reason' },
     {
@@ -352,6 +436,30 @@ export const refuse: Page = {
         { do: '30 is not more than 100, so it is taken.', now: { balance: '70' }, out: '70 left' },
         { do: 'Now someone wants 90. That is more than 70, so `take` refuses, before the line that takes anything.', now: { balance: '70' }, out: "can't take 90, only 70 left" },
         { do: 'The refusal has changed nothing.', now: { balance: '70' }, out: '70 left' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two seats in the cinema',
+          ask: 'A family wants the seats 7 and 8. Seat 7 is free, 8 is taken. What does the program do?',
+          work: ['Seat 7 is free. Book it at once? Not yet.', 'Seat 8 is taken. So the wish can’t be met.', 'Nothing was booked, so nothing has to be given back.'],
+          answer: 'Refuse, and seat 7 is still free for others. Check **all**, then change.',
+        },
+        {
+          title: 'A date of birth',
+          ask: 'Someone enters 31 February. Where do you check it?',
+          work: ['The day is from 1 to 31, and the month from 1 to 12. Each alone looks fine.', 'Together they are not a date: February never has 31 days.', 'Check it before the account is made.'],
+          answer: 'Right at the start, with the reason: “February has no day 31.”',
+        },
+        {
+          title: 'Exactly everything',
+          ask: 'There are 100. Someone takes all 100, then someone wants 1. Is taking everything allowed?',
+          algo: 'pl-err-refuse',
+          input: { takes: '100 1' },
+          answer: 'Yes. 0 is a fine balance, so the test is “more than”, not “as much as”. The 1 is refused.',
+        },
       ],
     },
     {
@@ -444,6 +552,18 @@ export const quiet: Page = {
         [{ any: '`null`', python: '`None`', cpp: '`std::optional`', java: '`OptionalInt`', go: '`ok`', rust: '`Option`', c: '`false`' }, { any: 'Handed back here, it says: there is no answer.', cpp: 'Holds an answer, or nothing.', java: 'Holds an answer, or nothing.', rust: 'Holds an answer, `Some`, or nothing, `None`.', go: 'A second value that says whether there is an answer.' }],
       ],
     },
+    { t: 'viz', algo: 'pl-err-story-sheets', caption: 'One blank sheet, and two ways to treat it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does an average need?', 'Marks. And at least one of them.'],
+        ['Is a blank sheet a mark of 0?', 'No. 0 says “nothing was right”. Blank says “I don’t know”. Those are two different things.'],
+        ['What happens if I write 0 anyway?', 'The sum stays, but I divide by one more. The average falls, and nobody can see why.'],
+        ['And if every sheet is blank?', 'Then there is no average. Not 0, not 100: none.'],
+        ['How can a function hand back “none”?', { any: 'With a value that can’t be mistaken for a mark. The caller sees it and has to deal with it.', c: 'With a second answer, true or false. The caller has to look at it.', go: 'With a second answer, `ok`. The caller has to look at it.' }],
+        ['And what if I leave something out?', 'I say so. The result and the number left out belong together.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-err-hide', caption: 'A made-up 0 looks like a mark. A skipped one is reported.' },
     { t: 'syntax', id: 'quiet', title: 'When there is no answer' },
     {
@@ -462,6 +582,30 @@ export const quiet: Page = {
       goal: 'The words are 70, x, 80 and y. Compare the two averages.',
       algo: 'pl-err-hide',
       input: { words: '70 x 80 y' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A sensor that fails',
+          ask: 'A thermometer reports 21, 22, −999, 23. What is the average temperature?',
+          work: ['−999 is no temperature. It is how this sensor says “I don’t know”.', 'With it, the average would be about −233.', 'Without it: 21 + 22 + 23 = 66, divided by 3.'],
+          answer: '22, and one reading was left out.',
+        },
+        {
+          title: 'Is there a sale today?',
+          ask: 'The highest price of today is asked for, and nothing was sold. Hand back 0?',
+          work: ['0 would mean: the best sale brought 0 rupees.', 'There was no sale at all.', 'So hand back “none”, and let the page print a dash.'],
+          answer: 'No. “None” is an answer too, and the true one.',
+        },
+        {
+          title: 'A real 0',
+          ask: 'The words are 0, x and 90. Somebody really got 0. Is that one left out as well?',
+          algo: 'pl-err-hide',
+          input: { words: '0 x 90' },
+          answer: 'No. A real 0 counts, and a missing mark doesn’t. That is why the two must not look alike.',
+        },
+      ],
     },
     {
       t: 'lab',

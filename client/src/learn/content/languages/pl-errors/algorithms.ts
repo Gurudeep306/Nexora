@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Errors: one bad word among numbers, an error on its way up the calls, an
@@ -208,4 +209,4 @@ export const hide: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [parse, way, till, hide]
+export const algorithms: Algorithm[] = [...stories, parse, way, till, hide]
