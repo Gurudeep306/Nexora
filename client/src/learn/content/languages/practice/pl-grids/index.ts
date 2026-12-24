@@ -21,6 +21,10 @@ const set: PracticeSet = {
         'It is if the row is the first or the last, **or** if the column is the first or the last.',
         'The last row is `rows - 1`, the last column `cols - 1`. One `if` with four parts counts each plant once.',
       ],
+      after: {
+        idea: 'Ask each place one question, instead of walking along four walls. Then no corner can count twice.',
+        use: 'Photo filters look at the neighbours of each dot. Dots at the edge have fewer, so OpenCV adds a border first.',
+      },
       slips: [
         { id: 'corners', out: ['60\n', '15\n', '27\n', '25\n', '16\n', '16\n'], say: 'The corners were counted twice: once with their row, once with their column.' },
         { id: 'two-walls', out: ['30\n', '9\n', '15\n', '10\n', '8\n', '8\n'], say: 'You walked along two walls only. The plants in the first and last column are missing.' },
@@ -44,6 +48,10 @@ const set: PracticeSet = {
         'In a row that goes forward, column `c` adds `c + 1` to that.',
         'In a row that goes back, the last column comes first. How far is column `c` from the last one?',
       ],
+      after: {
+        idea: 'Work out what comes before the row. Then only the direction inside the row is left to decide.',
+        use: 'Many LED panels are one long strip, laid in a snake. The program has to find each light in just this way.',
+      },
       slips: [
         { id: 'straight', out: ['1 2 3 4\n5 6 7 8\n9 10 11 12\n', '1 2 3\n', '1 2\n3 4\n', '1\n2\n3\n4\n', '1 2 3\n4 5 6\n7 8 9\n10 11 12\n'], say: 'Every row starts at the left again. The postman does not walk back for that: he turns around.' },
         { id: 'turned-first', out: ['4 3 2 1\n5 6 7 8\n12 11 10 9\n', '3 2 1\n', '2 1\n3 4\n', '1\n2\n3\n4\n', '3 2 1\n4 5 6\n9 8 7\n10 11 12\n'], say: 'The wrong rows are turned around. The very first one goes from left to right.' },
@@ -69,6 +77,10 @@ const set: PracticeSet = {
         'At the edge some of them do not exist. Ask first whether the row and the column are in the room.',
         'One of the nine places is your own seat. It does not count.',
       ],
+      after: {
+        idea: 'Look at a small square of places, and leave out those that are not in the room and your own.',
+        use: "In Conway's Game of Life, the number of living cells among these eight decides which cells live on.",
+      },
       slips: [
         { id: 'yourself', out: ['5\n', '4\n', '3\n', '3\n', '3\n', '1\n', '2\n'], say: 'You counted yourself. Nine places are looked at, but only eight of them lie around you.' },
         { id: 'four', out: ['1\n', '2\n', '2\n', '2\n', '0\n', '0\n', '1\n'], say: 'You looked left, right, in front and behind. The four corners are neighbours too.' },
@@ -91,6 +103,10 @@ const set: PracticeSet = {
         'Each new row is one old column. Take them from left to right.',
         'Look at the example: the first new row is 4 1. In which direction do you walk down the old rows?',
       ],
+      after: {
+        idea: 'Ask where each new row comes from. Here a new row is an old column, read from the bottom up.',
+        use: 'A phone can store a photo unturned, with a note on how to turn it. Programs that open it do this step.',
+      },
       slips: [
         { id: 'mirrored', out: ['1 4\n2 5\n3 6\n', '1 4 7\n2 5 8\n3 6 9\n', '7\n8\n9\n', '1 2 3\n'], say: 'Rows became columns, but the photo is mirrored now. Turning puts the bottom row at the left.' },
         { id: 'left', out: ['3 6\n2 5\n1 4\n', '3 6 9\n2 5 8\n1 4 7\n', '9\n8\n7\n', '1 2 3\n'], say: 'You turned it to the left. The top row should end up on the right side.' },

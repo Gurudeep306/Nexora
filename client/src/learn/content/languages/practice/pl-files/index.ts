@@ -18,6 +18,10 @@ const set: PracticeSet = {
         'Opening for writing empties the file. What do you have to do before that?',
         'Read all old lines into a list first. Then write the new message, and after it the old lines.',
       ],
+      after: {
+        idea: "A file can't be pushed down. Read it, then write it again in the new order.",
+        use: 'Lists of what is new in a program are kept in this order: the latest version comes first.',
+      },
       slips: [
         { id: 'below', out: ['1 bus is late\n2 no class on friday\n3 rain today\n', '1 hello\n', '1 second\n2 first\n3 third\n'], say: 'The new message stands below the old ones. Adding always goes to the end of a file.' },
         { id: 'old-gone', out: ['1 rain today\n', '1 hello\n', '1 third\n'], say: 'Only the new message is left. Opening for writing has emptied the file.' },
@@ -41,6 +45,10 @@ const set: PracticeSet = {
         'Such a line **begins** with the name and `=`. A note begins with `#`, so it is out by itself.',
         'Keep the value and read on. A later line may bring a newer one.',
       ],
+      after: {
+        idea: 'One pass, one answer kept, and a later line may replace it. That is why the last one counts.',
+        use: 'The settings of Git follow the same rule: if a value is there twice, the last one counts.',
+      },
       slips: [
         { id: 'first-one', out: ['12\n', 'red\n', 'not set\n', '11\n', 'not set\n', 'off\n'], say: 'You took the first one. If a name comes twice, the last line counts.' },
         { id: 'inside', out: ['12\n', 'blue\n', '8\n', '11\n', 'not set\n', 'off\n'], say: 'You found the name in the middle of a line, in a note or in a longer name. The line has to begin with it.' },
@@ -66,6 +74,10 @@ const set: PracticeSet = {
         'Then go through `class.txt`, and ask for each name.',
         'How do you know at the end that nobody was missing? Count, or remember it.',
       ],
+      after: {
+        idea: 'Load the list you ask about into a set. Then every name of the other file needs just one question.',
+        use: 'Databases have a word for it: `EXCEPT` gives everything that is in one list and not in the other.',
+      },
       slips: [
         { id: 'turned-round', out: ['asha\nmeena\n', 'asha\nravi\n', 'all paid\n', 'asha\n', 'meena\n', 'asha\n'], say: 'These are the ones who **have** paid.' },
         { id: 'same-line', out: ['asha\nravi\nmeena\nzoya\n', 'asha\nravi\n', 'goa\npune\n', 'ravi\nasha\nom\n', 'om\n', 'om\n'], say: 'You compare line 1 with line 1 and line 2 with line 2. The names in the two files don’t stand in the same order.' },
@@ -90,6 +102,10 @@ const set: PracticeSet = {
         'A new message starts the count again. Any other line makes it longer.',
         'When can a message be the longest one so far? After every line, not only when the next message begins.',
       ],
+      after: {
+        idea: 'Not every line is a thing of its own. Decide for each line: does something new begin, or does it go on?',
+        use: 'Error reports often take many lines. Filebeat, a tool that collects them, joins lines to one message in this way.',
+      },
       slips: [
         { id: 'last-lost', out: ['Ravi 3\n', 'Ravi 1\n', 'Om 2\n', 'nobody 0\n', 'Zoya 3\n', 'Asha 2\n'], say: 'The last message was never compared. After it comes no new message, only the end of the file.' },
         { id: 'last-tie', out: ['Ravi 3\n', 'Asha 4\n', 'Zoya 2\n', 'Meena 1\n', 'Zoya 3\n', 'Ravi 3\n'], say: 'Two are equally long. The first one counts, so a new one needs more lines, not just as many.' },

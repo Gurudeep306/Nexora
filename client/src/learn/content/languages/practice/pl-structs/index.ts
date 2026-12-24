@@ -23,6 +23,10 @@ const set: PracticeSet = {
         'Turned: the parcel’s width meets the box’s height, and the other way round.',
         'One of the two ways is enough. So it is one question, or the other.',
       ],
+      after: {
+        idea: 'Give each way a name, straight and turned. Then the answer reads like a sentence.',
+        use: 'Games put many small pictures on one large sheet. The tool TexturePacker can turn them so that more will fit.',
+      },
       slips: [
         { id: 'straight-only', out: ['no\n', 'no\n', 'yes\n', 'yes\n', 'no\n', 'no\n', 'no\n', 'no\n'], say: 'A parcel of 3 by 5 goes into a box of 6 by 4 when you turn it.' },
         { id: 'area', out: ['yes\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n', 'yes\n', 'no\n'], say: 'You compared areas. A long thin stick has a small area, and still it does not go into the box.' },
@@ -48,6 +52,10 @@ const set: PracticeSet = {
         'To the left it is the same circle, the other way round.',
         'One step to the left is the same as three steps to the right. That way you never get below the first one.',
       ],
+      after: {
+        idea: 'What goes round in a circle is counted with `%`. A step back is the same as nearly a whole turn forward.',
+        use: "Java's `DayOfWeek` does this with days: one day after Sunday it is Monday again.",
+      },
       slips: [
         { id: 'no-circle', out: ['east\n', 'north\n', 'west\n', 'east\n', 'east\n', 'north\n', 'west\n'], say: 'The robot stops turning at the end of the list. After west comes north again, and left of north is west.' },
         { id: 'other-way', out: ['west\n', 'east\n', 'north\n', 'east\n', 'west\n', 'south\n', 'east\n'], say: 'Left and right are mixed up. Right of north is east.' },
@@ -70,6 +78,10 @@ const set: PracticeSet = {
         'The rule for two teams: compare the points. Only if they are equal, compare the runs.',
         'One rule with both questions, and one sort. Sorting a second time mixes up the first order.',
       ],
+      after: {
+        idea: 'A rule for two records is enough. The sort does the rest, and each record stays whole.',
+        use: 'A database sorts by two columns in the same way: the second one counts only where the first is equal.',
+      },
       slips: [
         { id: 'points-only', out: ['Delhi\nPune\nGoa\n', 'Agra\n', 'Kochi\nIndore\nPatna\nSurat\n', 'Puri\nJaipur\n'], say: 'Two teams have the same points, and they still stand as they were read. Now their runs should decide.' },
         { id: 'runs-first', out: ['Goa\nPune\nDelhi\n', 'Agra\n', 'Surat\nPatna\nKochi\nIndore\n', 'Jaipur\nPuri\n'], say: 'The team with the most runs is on top. Runs only count when the points are equal.' },
@@ -93,6 +105,10 @@ const set: PracticeSet = {
         'Among those, remember the best one so far: the one with fewer beds wins.',
         'You need to change the room in the list itself. So remember **where** it is, not only what is in it.',
       ],
+      after: {
+        idea: 'Among all that would do, take the tightest. The large ones stay free for those who need them.',
+        use: "Doug Lea's `malloc`, which hands out memory to C programs, looks for the smallest free piece that is big enough.",
+      },
       slips: [
         { id: 'first-big', out: ['101\n103\n102\nnone\n', '1\n2\nnone\n', 'none\n7\n', '11\n12\nnone\n13\n', '1\n3\nnone\n'], say: 'You took the first room that is big enough. A smaller one would do, and leave this one for a larger group.' },
         { id: 'still-free', out: ['102\n103\n102\nnone\n', '1\n1\n1\n', 'none\n7\n', '12\n12\n12\n13\n', '2\n1\n3\n'], say: 'A room was given away twice. It has to be taken in the list itself, not in a copy.' },

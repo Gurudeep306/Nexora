@@ -20,6 +20,10 @@ const set: PracticeSet = {
         'There are two limits, and each has two sides. Which four ages are that?',
         'Work out the price yourself, from the text and not from the program. Otherwise the test repeats the mistake.',
       ],
+      after: {
+        idea: 'Mistakes sit at limits. Test the last value before each limit, and the first one after it.',
+        use: 'The tool PIT tests your tests like this: it puts small mistakes into a Java program and looks whether a test fails.',
+      },
       slips: [
         { id: 'one-side', out: ['all tests pass\n', 'caught\n', 'caught\n', 'all tests pass\n', 'all tests pass\n'], say: 'You test the first age after each limit, but not the last one before it. Some wrong versions still get through.' },
         { id: 'wrong-wish', out: ['caught\n', 'all tests pass\n', 'caught\n', 'caught\n', 'caught\n'], say: 'Version 1 is right, and still it is caught. So one of your tests wants a wrong price.' },
@@ -42,6 +46,10 @@ const set: PracticeSet = {
         'The result can be below 0, when the second number is larger. That is still a distance.',
         'Turn a negative distance round, then compare it with 0.01.',
       ],
+      after: {
+        idea: 'Do not ask whether two such numbers are the same. Ask how far apart they are.',
+        use: 'NumPy has a function for it: `isclose` says whether numbers are equal within a small distance.',
+      },
       slips: [
         { id: 'exactly', out: ['FAIL\n', 'FAIL\nFAIL\n', 'ok\n', 'FAIL\nFAIL\n', 'FAIL\nFAIL\n'], say: 'You ask for exactly the same number. Numbers with a decimal point are often off by a tiny bit.' },
         { id: 'one-way', out: ['ok\n', 'ok\nFAIL\n', 'ok\n', 'ok\nok\n', 'ok\nok\n'], say: 'Too large is found, too small is not, or the other way round. A difference below 0 is far away too.' },
@@ -65,6 +73,10 @@ const set: PracticeSet = {
         'It gave a number: then `ok` only if a number was wanted, and the same one.',
         'It failed: then `ok` only if `error` was wanted.',
       ],
+      after: {
+        idea: 'An error can be the right answer. Then a test has to fail if the error does not come.',
+        use: 'In pytest, `pytest.raises` says just this: here I expect an error, and which one.',
+      },
       slips: [
         { id: 'error-is-bad', out: ['ok\nFAIL\n', 'FAIL\n', 'FAIL\nFAIL\n', 'FAIL\nok\n', 'FAIL\nok\nFAIL\n'], say: 'An error was wanted, and it came. That test has passed.' },
         { id: 'none-came', out: ['ok\nok\n', 'ok\n', 'FAIL\nFAIL\n', 'FAIL\nok\n', 'ok\nok\nok\n'], say: 'An error was wanted, and none came. Nobody noticed that `share` went on as if all was well.' },
@@ -90,6 +102,10 @@ const set: PracticeSet = {
         'Test the one in the middle. If it works, the culprit comes later. If not, it is this one or an earlier one.',
         'Keep two limits: everything before the first works, and the second is broken. Stop when they meet.',
       ],
+      after: {
+        idea: 'One test in the middle rules out half of all changes. So 1000 changes need only 10 tests.',
+        use: 'The Linux project asks its users to find a bad change like this, with `git bisect`.',
+      },
       slips: [
         { id: 'one-by-one', out: ['3\n', 'too many tests\n', '1\n', 'too many tests\n', '1\n', 'too many tests\n', '2\n'], say: 'That took more than 10 tests. Every test should halve what is left, not take away one change.' },
         { id: 'still-worked', out: ['2\n', '699\n', '0\n', '999\n', '0\n', '998\n', '1\n'], say: 'That is the last one that still worked. The one after it broke the program.' },

@@ -20,6 +20,10 @@ const set: PracticeSet = {
         'First copy everything from the first list to the front of the new one.',
         'The second list does not begin at place 0 of the new list. At which place does it?',
       ],
+      after: {
+        idea: 'New memory of the right size, then two copies. The second one starts where the first one ended.',
+        use: 'When a slice in Go is full, `append` does this: it makes a larger array and copies everything over.',
+      },
       slips: [
         { id: 'over', out: ['1 2\n7 8 9\n7 8 9 0 0\n', '5\n5\n5 0\n', '4 5 6\n1\n1 5 6 0\n', '3 4\n\n3 4\n', '\n6 7\n6 7\n'], say: 'The second list was written over the first one. In the new list its places come after all the others.' },
         { id: 'turned', out: ['1 2\n7 8 9\n7 8 9 1 2\n', '5\n5\n5 5\n', '4 5 6\n1\n1 4 5 6\n', '3 4\n\n3 4\n', '\n6 7\n6 7\n'], say: 'Both are there, but the second list stands in front.' },
@@ -42,6 +46,10 @@ const set: PracticeSet = {
         'If the list holds the boxes themselves, tomorrow’s rupee shows up in today’s line too.',
         'Make a list of its own for each day, with the three amounts in it, and keep that one.',
       ],
+      after: {
+        idea: 'What will change later has to be copied now. A second name for the same boxes keeps nothing.',
+        use: 'Git keeps the history of a project like this: every commit is a picture of all files at that moment.',
+      },
       slips: [
         { id: 'same-boxes', out: ['2 0 1\n2 0 1\n2 0 1\n', '0 1 0\n', '1 1 2\n1 1 2\n1 1 2\n1 1 2\n', '0 3 0\n0 3 0\n0 3 0\n'], say: 'Every line shows the last day. You kept the same three boxes again and again, not a copy of them.', langs: ['c', 'java', 'python', 'js', 'go'] },
         { id: 'morning', out: ['0 0 0\n1 0 0\n2 0 0\n', '0 0 0\n', '0 0 0\n0 0 1\n0 1 1\n1 1 1\n', '0 0 0\n0 1 0\n0 2 0\n'], say: 'Each photo is one day old. It was taken before the rupee went in.' },
@@ -67,6 +75,10 @@ const set: PracticeSet = {
         'After each call, ask whether the stack is higher now than ever before.',
         'If it is, keep a **copy** of the stack. The stack itself goes on changing.',
       ],
+      after: {
+        idea: 'Keep the best so far, and keep it as a copy, because the stack goes on changing.',
+        use: 'Python watches the height of its own stack, and stops a program whose calls go too deep.',
+      },
       slips: [
         { id: 'second-time', out: ['main pay tax\n', 'main\n', 'main c\n', 'main c d e\n', 'b c\n', 'main a c\n'], say: 'The stack was just as high before. A new record has to be higher, not equal.' },
         { id: 'never-returns', out: ['main pay print tax\n', 'main\n', 'main a b c\n', 'main a b c d e\n', 'a b c\n', 'main a b c\n'], say: 'All calls are in it. A function that has returned is no longer on the stack.' },
@@ -92,6 +104,10 @@ const set: PracticeSet = {
         '`a b` copies the number from b to a. No new block is made.',
         'At the end, look at the numbers the names hold. Two names can hold the same one.',
       ],
+      after: {
+        idea: 'Names and blocks are two different things. Count the blocks that some name still leads to.',
+        use: 'Go cleans its memory with this question: what no name leads to any more, not even by a detour, is free again.',
+      },
       slips: [
         { id: 'names', out: ['1\n', '1\n', '3\n', '0\n', '3\n', '2\n', '0\n'], say: 'You counted names. Two names can lead to one block, and that is still one block.' },
         { id: 'every-new', out: ['1\n', '2\n', '2\n', '1\n', '1\n', '2\n', '1\n'], say: 'You counted every block that was ever made. Some of them have no name any more.' },

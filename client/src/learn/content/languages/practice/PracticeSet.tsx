@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Icon } from '@/components/icon/Icon'
 import { Check } from '@/components/icon/lucide'
 import { ErrorRow } from '@/components/page/ErrorRow'
+import { Inline } from '../../../md'
 import { isDone, qKey, useProgress } from '../../../progress'
 import { MakeTask } from '../../../ui/pl/MakeBlock'
 import { PackProvider, useAnswered, useTopicPack } from '../../../ui/pl/packs'
@@ -96,6 +97,18 @@ function Problems({ set, pack, done }: { set: Set4; pack: PracticePack; done: bo
             </AccordionTrigger>
             <AccordionContent className="ps-body">
               <MakeTask bare b={p} m={pack.tasks[p.id]} lang={pack.lang} topic={set.topic} solutions={() => loadPracticeSolutions(set.topic, pack.lang)} />
+              {done[i] && p.after && (
+                <dl className="ps-after">
+                  <div>
+                    <dt>The idea to keep</dt>
+                    <dd><Inline text={p.after.idea} /></dd>
+                  </div>
+                  <div>
+                    <dt>Where it is used</dt>
+                    <dd><Inline text={p.after.use} /></dd>
+                  </div>
+                </dl>
+              )}
               {p.stop && isPlTopic(p.stop) && (
                 <p className="plb-quiet ps-back">
                   Not sure any more? <Link to={topicBase(p.stop)}>{stopName(p.stop)}</Link>

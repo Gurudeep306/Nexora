@@ -20,6 +20,10 @@ const set: PracticeSet = {
         'For each student there are two marks, the old one and the new one. Only a higher new one counts.',
         'For those, count 1 and add the difference. Everyone else changes neither number.',
       ],
+      after: {
+        idea: 'Two lists in the same order are one list of pairs. Take one pair at a time.',
+        use: '`SUMPRODUCT` in Excel walks along two columns side by side in this way.',
+      },
       slips: [
         { id: 'losses-too', out: ['2 2\n', '0 0\n', '1 0\n', '2 15\n', '0 -8\n'], say: 'The marks that others lost are in your sum. Only those who got better count.' },
         { id: 'same-too', out: ['3 7\n', '1 0\n', '2 20\n', '2 15\n', '0 0\n'], say: 'Someone with the same mark as last time did not get better.' },
@@ -44,6 +48,10 @@ const set: PracticeSet = {
         'After each day, look: is it enough now? Exactly the price is enough.',
         'With the first yes the answer is known. What comes later does not matter any more.',
       ],
+      after: {
+        idea: 'Keep a sum, ask after every step, and stop at the first yes.',
+        use: 'The search tool `grep -q` stops at the first match too. Reading the rest of a large file would change nothing.',
+      },
       slips: [
         { id: 'more-than', out: ['4\n', '1\n', 'not yet\n', 'not yet\n', '3\n', '3\n', '3\n'], say: 'When the box holds exactly the price, you can buy the bicycle.' },
         { id: 'last-day', out: ['4\n', '1\n', 'not yet\n', '3\n', '4\n', '4\n', '3\n'], say: 'There was enough before that day. You walked on to the end, although the answer was known.' },
@@ -69,6 +77,10 @@ const set: PracticeSet = {
         'Which words stay? Look at the first letter, and ask whether it is a capital.',
         'Capitals lie between `A` and `Z`. At the end, join the letters without a space.',
       ],
+      after: {
+        idea: 'Keep some, change each, join them. Many programs are just these three steps in a row.',
+        use: 'Apache Spark has the same two steps, filter and map, for data spread over many computers.',
+      },
       slips: [
         { id: 'every-word', out: ['BoCfCiI\n', 'ISRO\n', 'RBoI\n', 'N\n', 'tSBoM\n', 'MRS\n'], say: 'Small words like `of` and `for` are in it too. Keep only words with a capital at the start.' },
         { id: 'spaced', out: ['B C C I\n', 'I S R O\n', 'R B I\n', 'N\n', 'S B M\n', 'M R S\n'], say: 'The right letters, but with gaps. A short form is written as one word.' },
@@ -94,6 +106,10 @@ const set: PracticeSet = {
         'Then walk through them. The shop is empty if the next one comes after everybody has left.',
         'Who came last does not have to leave last. So remember the **latest** time anyone goes, not the time of the visit before.',
       ],
+      after: {
+        idea: 'Put things in order first. Then one number, the latest end so far, is all you must remember.',
+        use: 'Google Calendar can tell an app when a person is busy. The free times are the gaps, found like this.',
+      },
       slips: [
         { id: 'one-before', out: ['8\n', '100\n', '0\n', '0\n', '10\n', '32\n', '50\n'], say: 'You looked at the visit before only. Someone who came earlier may still be in the shop.' },
         { id: 'as-written', out: ['0\n', '20\n', '0\n', '0\n', '0\n', '10\n', '0\n'], say: 'The visits are not in order of time. Without sorting, the one before in the list is not the one before in time.' },

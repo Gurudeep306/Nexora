@@ -36,6 +36,15 @@ test('printing the example does not pass, once a program can read', async () => 
   for (const s of SETS) for (const p of (await load(s)).problems) if (p.tests[0].input) assert.ok(p.tests.some((t) => t.output.trim() !== p.tests[0].output.trim()), `${s}/${p.id}`)
 })
 
+test('the later stops say what to keep and where it is used, in a few words', async () => {
+  const LATER = ['arrays', 'grids', 'strings', 'maps-sets', 'iteration', 'memory', 'structs', 'debugging', 'errors', 'files', 'modules', 'testing'].map((s) => `pl-${s}`)
+  const words = (md) => md.replace(/[*#>_`|-]/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+  for (const s of SETS) for (const p of (await load(s)).problems) {
+    if (LATER.includes(s)) assert.ok(p.after, `${s}/${p.id}`)
+    for (const line of p.after ? [p.after.idea, p.after.use] : []) assert.ok(line.trim() && words(line) <= 27, `${s}/${p.id}: ${words(line)} words`)
+  }
+})
+
 test('the server takes the progress and the answers of every problem', async () => {
   const { PRACTICE_PAGE } = await shape()
   const ITEM = /^(q|code|page):[a-z0-9_./-]{1,100}$/i // src/routes/learn.js

@@ -20,6 +20,10 @@ const set: PracticeSet = {
         'Print `total` at the start of every day. On which day is it wrong for the first time?',
         'Two things have to start again after a week. The program does it for one of them.',
       ],
+      after: {
+        idea: 'Find the first moment when a value is wrong. The fault lies just before it.',
+        use: 'A debugger can wait for this moment: a watchpoint in GDB stops the program when a value changes.',
+      },
       slips: [
         { id: 'every-day', out: ['1\n2\n', '50\n', '5\n', '7\n7\n9\n', '4\n0\n'], say: 'Now it only knows the last day of each week. You empty the total every day, not once a week.' },
         { id: 'too-early', out: ['0\n4\n', '120\n', '0\n', '0\n0\n9\n', '0\n0\n'], say: 'A week says 0. The total is emptied before it has been printed.' },
@@ -43,6 +47,10 @@ const set: PracticeSet = {
         'Print the answer so far in every round. When does a `no` turn into a `yes` again?',
         'One smaller child is enough. Once the answer is no, nothing that comes later can change it.',
       ],
+      after: {
+        idea: 'A short row that fails shows the fault better than a long one. There is less to look at.',
+        use: 'People who report a bug are asked for the same thing: a small example that still shows it.',
+      },
       slips: [
         { id: 'first-two', out: ['no\n', 'yes\n', 'no\n', 'yes\n', 'yes\n', 'yes\n'], say: 'Now only the first two children count. The smaller one may come later in the row.' },
         { id: 'same-height', out: ['no\n', 'yes\n', 'no\n', 'no\n', 'yes\n', 'no\n'], say: 'Two children of the same height may stand next to each other. Nobody is smaller there.' },
@@ -66,6 +74,10 @@ const set: PracticeSet = {
         'Print `name` and `most` in each round of that loop. Which of the two never changes?',
         'There is a new winner. What does the next name have to beat now?',
       ],
+      after: {
+        idea: 'Check the halves of a program one after the other. The half that is right needs no more looking.',
+        use: 'This is known as the wolf fence: a fence across the land, listen for the howl, and search on that side only.',
+      },
       slips: [
         { id: 'last-tie', out: ['ravi 2\n', 'ravi 1\n', 'agra 2\n', 'meena 1\n', 'ravi 3\n'], say: 'Two have the same number of votes, and the later one won. A new winner needs more votes, not just as many.' },
         { id: 'first-vote', out: ['ravi 2\n', 'asha 1\n', 'goa 1\n', 'meena 1\n', 'asha 2\n'], say: 'That is the one with the first vote, not the one with the most.' },
@@ -91,6 +103,10 @@ const set: PracticeSet = {
         'Write a small table: the three numbers, the answer you want, the answer you get. Do all six.',
         'Read a wrong branch aloud: this one is at most that one, and that one is at most the third. Who stands in between?',
       ],
+      after: {
+        idea: 'List every case before you change anything. After each repair, go through the whole list again.',
+        use: 'The tests of SQLite, a small database, take every branch of its core both ways.',
+      },
       slips: [
         { id: 'one-left', out: ['2\n', '5\n', '5\n', '5\n', '5\n', '5\n', '4\n', '3\n'], say: 'One of the two is repaired. There is another order that is still wrong: try 7 2 5.' },
         { id: 'other-left', out: ['5\n', '5\n', '5\n', '5\n', '5\n', '2\n', '4\n', '3\n'], say: 'One of the two is repaired. There is another order that is still wrong: try 7 5 2.' },

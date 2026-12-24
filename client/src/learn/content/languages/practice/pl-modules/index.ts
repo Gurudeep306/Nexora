@@ -21,6 +21,10 @@ const set: PracticeSet = {
         'What has to be asked first, before the code is even looked at?',
         'A right code ends the row. What does that do to the number of wrong tries?',
       ],
+      after: {
+        idea: 'The count belongs to the module. Nobody outside can set it back, so nobody can cheat.',
+        use: 'The PIN of a SIM card is guarded in this way. After too many wrong tries the card locks.',
+      },
       slips: [
         { id: 'never-locks', out: ['wrong\nwrong\nopen\n', 'open\nopen\n', 'wrong\nwrong\nwrong\nopen\nwrong\n', 'wrong\nwrong\nopen\nwrong\nwrong\nopen\n', 'wrong\nwrong\nwrong\nopen\n', 'wrong\nopen\nwrong\nwrong\nwrong\nopen\n'], say: 'After three wrong tries it still opens. From then on it has to stay shut.' },
         { id: 'no-restart', out: ['wrong\nwrong\nopen\n', 'open\nopen\n', 'wrong\nwrong\nwrong\nlocked\nlocked\n', 'wrong\nwrong\nopen\nwrong\nlocked\nlocked\n', 'wrong\nwrong\nwrong\nlocked\n', 'wrong\nopen\nwrong\nwrong\nlocked\nlocked\n'], say: 'The tries before the right code were still counted. Only wrong ones in a row lock it.' },
@@ -45,6 +49,10 @@ const set: PracticeSet = {
         'For each name, remember the module that had it first.',
         'The same module may name something twice. It is only a clash if another module comes along.',
       ],
+      after: {
+        idea: 'The first owner of each name goes into a map. A clash is a second owner, not a second use.',
+        use: 'Java stops at such a clash: with two classes called `Rectangle`, you have to write whose you mean.',
+      },
       slips: [
         { id: 'same-module', out: ['add\n', 'add\n', 'show\n', 'open\nclose\n', 'no clash\n', 'sum\n'], say: 'One module used the name twice. That is no clash, because there is only one module.' },
         { id: 'each-time', out: ['add\n', 'no clash\n', 'show\nshow\n', 'close\nopen\n', 'no clash\n', 'sum\n'], say: 'The name comes out twice, because three modules use it. Print it once.' },
@@ -70,6 +78,10 @@ const set: PracticeSet = {
         'Compare part by part, from the left. Which one decides?',
         'As soon as two parts differ, you are done. The parts after them don’t matter any more.',
       ],
+      after: {
+        idea: 'Some numbers with dots are not one number. Compare part by part, and let the first difference decide.',
+        use: 'Most libraries number their versions so. After 1.9.0 comes 1.10.0, and it is the newer one.',
+      },
       slips: [
         { id: 'as-text', out: ['1.9.3\n', 'same\n', '1.3.0\n', '3.0.1\n', '1.0.2\n', '9.9.9\n', '1.3.0\n'], say: 'You compared letters, not numbers. As a text, 9 comes after 10, because 9 is larger than 1.' },
         { id: 'last-part', out: ['1.9.3\n', 'same\n', '1.2.9\n', '2.9.9\n', '1.0.10\n', '9.9.9\n', '1.2.10\n'], say: 'A later number has decided. The first two that differ settle it, and the rest doesn’t matter.' },
@@ -93,6 +105,10 @@ const set: PracticeSet = {
         'It calls itself for them. Only after that it prints its own name.',
         'Two modules can need the same third one. How does `load` know that it is there already?',
       ],
+      after: {
+        idea: 'To load a thing, first load what it needs, in the same way. And remember what is there already.',
+        use: 'Go starts the packages of a program in this order: first what a package imports, and each one only once.',
+      },
       slips: [
         { id: 'itself-first', out: ['main\ncart\nprices\noffers\n', 'main\n', 'main\na\nb\nc\n', 'main\nlog\ndb\n', 'app\nmenu\ntext\nfont\n'], say: 'A module is loaded before the ones it needs. They have to be there first.' },
         { id: 'twice', out: ['offers\nprices\noffers\ncart\noffers\nprices\nmain\n', 'main\n', 'c\nb\na\nmain\n', 'log\nlog\ndb\nmain\n', 'font\ntext\nmenu\nfont\ntext\napp\n'], say: 'A module was loaded twice, because two others need it.' },
