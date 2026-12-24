@@ -1,0 +1,762 @@
+{
+ "version": 1,
+ "title": "One row of characters, no words",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "This is what the file holds: 12 characters in a row. The scanner reads them for the parser.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "c0",
+   "label": "i",
+   "size": 16,
+   "mono": true,
+   "x": 56,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "y": 100,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c1",
+   "label": "f",
+   "size": 16,
+   "mono": true,
+   "x": 100,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 65,
+    "y": 100,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c2",
+   "label": "(",
+   "size": 16,
+   "mono": true,
+   "x": 144,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 118,
+    "y": 100,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c3",
+   "label": "c",
+   "size": 16,
+   "mono": true,
+   "x": 188,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 171,
+    "y": 100,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c4",
+   "label": "o",
+   "size": 16,
+   "mono": true,
+   "x": 232,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 224,
+    "y": 100,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c5",
+   "label": "u",
+   "size": 16,
+   "mono": true,
+   "x": 276,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 277,
+    "y": 100,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c6",
+   "label": "n",
+   "size": 16,
+   "mono": true,
+   "x": 320,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "y": 150,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c7",
+   "label": "t",
+   "size": 16,
+   "mono": true,
+   "x": 364,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 65,
+    "y": 150,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c8",
+   "label": "<",
+   "size": 16,
+   "mono": true,
+   "x": 408,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 118,
+    "y": 150,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c9",
+   "label": "1",
+   "size": 16,
+   "mono": true,
+   "x": 452,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 171,
+    "y": 150,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c10",
+   "label": "0",
+   "size": 16,
+   "mono": true,
+   "x": 496,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 224,
+    "y": 150,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "c11",
+   "label": ")",
+   "size": 16,
+   "mono": true,
+   "x": 540,
+   "y": 110,
+   "w": 40,
+   "h": 44,
+   "narrow": {
+    "x": 277,
+    "y": 150,
+    "w": 48
+   }
+  },
+  {
+   "type": "icon",
+   "id": "sc",
+   "icon": "search",
+   "label": "Scanner",
+   "cx": 80,
+   "cy": 50,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 45
+   }
+  },
+  {
+   "type": "icon",
+   "id": "pa",
+   "icon": "layers",
+   "label": "Parser",
+   "cx": 560,
+   "cy": 50,
+   "r": 26,
+   "narrow": {
+    "cx": 290,
+    "cy": 45
+   }
+  },
+  {
+   "type": "box",
+   "id": "k0",
+   "label": "if",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 50,
+   "y": 210,
+   "w": 82,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 250,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "k1",
+   "label": "(",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 142,
+   "y": 210,
+   "w": 82,
+   "h": 46,
+   "narrow": {
+    "x": 65,
+    "y": 250,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "k2",
+   "label": "id",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 234,
+   "y": 210,
+   "w": 82,
+   "h": 46,
+   "narrow": {
+    "x": 118,
+    "y": 250,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "k3",
+   "label": "<",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 326,
+   "y": 210,
+   "w": 82,
+   "h": 46,
+   "narrow": {
+    "x": 171,
+    "y": 250,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "k4",
+   "label": "num",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 418,
+   "y": 210,
+   "w": 82,
+   "h": 46,
+   "narrow": {
+    "x": 224,
+    "y": 250,
+    "w": 48
+   }
+  },
+  {
+   "type": "box",
+   "id": "k5",
+   "label": ")",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 510,
+   "y": 210,
+   "w": 82,
+   "h": 46,
+   "narrow": {
+    "x": 277,
+    "y": 250,
+    "w": 48
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 365
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Give the parser single letters, and it must think about i, f, blanks and comments. Its rules speak about names and numbers instead.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Letters are too small"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the scanner reads first. i and f belong together. A bracket can never be part of a word, so the word ends here.",
+   "patches": [
+    {
+     "id": "pa",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "sc",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "First word: if"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The bracket stands alone. No longer word begins with it.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Second word: ("
+     }
+    }
+   ]
+  },
+  {
+   "caption": "c, o, u, n, t: five letters, one thing. The parser gets only the kind: id, a name. The symbol table keeps which name it was.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "k2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Five letters, one name"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After < the scanner peeks at the next character. An = would make it <=. It is a 1, so the word is only <.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "k2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "k3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Peek once, then decide"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "1 and 0 make one number, and the last bracket stands alone. 12 characters have become 6 tokens.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c9",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "k4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "k5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "pa",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "12 characters, 6 tokens"
+     }
+    }
+   ]
+  }
+ ]
+}

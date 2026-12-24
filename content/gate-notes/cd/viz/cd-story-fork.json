@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "title": "Two signs that begin alike",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A driver comes to a fork. Both signs begin with the same words, and a bush hides the rest.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "car",
+   "icon": "car",
+   "label": "Driver",
+   "cx": 80,
+   "cy": 90,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 45
+   }
+  },
+  {
+   "type": "box",
+   "id": "s1",
+   "label": "to the station, then the airport",
+   "size": 14,
+   "x": 220,
+   "y": 40,
+   "w": 380,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 105,
+    "w": 312,
+    "h": 42
+   }
+  },
+  {
+   "type": "box",
+   "id": "s2",
+   "label": "to the station, then the beach",
+   "size": 14,
+   "x": 220,
+   "y": 100,
+   "w": 380,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 155,
+    "w": 312,
+    "h": 42
+   }
+  },
+  {
+   "type": "box",
+   "id": "one",
+   "label": "to the station",
+   "size": 14,
+   "hidden": true,
+   "x": 30,
+   "y": 205,
+   "w": 250,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 235,
+    "w": 312,
+    "h": 42
+   }
+  },
+  {
+   "type": "box",
+   "id": "e1",
+   "label": "then the airport",
+   "size": 13,
+   "hidden": true,
+   "x": 330,
+   "y": 180,
+   "w": 270,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 285,
+    "w": 152,
+    "h": 42
+   }
+  },
+  {
+   "type": "box",
+   "id": "e2",
+   "label": "then the beach",
+   "size": 13,
+   "hidden": true,
+   "x": 330,
+   "y": 236,
+   "w": 270,
+   "h": 44,
+   "narrow": {
+    "x": 174,
+    "y": 285,
+    "w": 152,
+    "h": 42
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 315,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The driver wants the beach and can read only the first words. Both signs fit. Which road is it?",
+   "patches": [
+    {
+     "id": "car",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both fit, no way to choose"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One way is to guess, drive on, and come back when it was wrong. With many forks, most of the day goes into coming back.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "car",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Guess and return: too slow"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Better: change the signs, not the roads. The common part is one road, and it needs one sign.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "car",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "one",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write the common part once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The choice moves to the station. There the first words differ, and one look decides.",
+   "patches": [
+    {
+     "id": "one",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "e1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Choose where the signs differ"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The driver reads “beach” and turns. All places can still be reached. A grammar is repaired in the same way: same strings, later choices.",
+   "patches": [
+    {
+     "id": "e1",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "car",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same places, no guessing"
+     }
+    }
+   ]
+  }
+ ]
+}

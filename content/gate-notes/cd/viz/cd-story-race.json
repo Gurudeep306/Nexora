@@ -1,0 +1,420 @@
+{
+ "version": 1,
+ "title": "Three rules race for one word",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "The input is iffy, then a blank. Three rules start together at the first letter. Each runs as long as the text still fits.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "c0",
+   "label": "i",
+   "size": 18,
+   "mono": true,
+   "x": 185,
+   "y": 25,
+   "w": 50,
+   "h": 48,
+   "narrow": {
+    "x": 34,
+    "y": 20
+   }
+  },
+  {
+   "type": "box",
+   "id": "c1",
+   "label": "f",
+   "size": 18,
+   "mono": true,
+   "x": 241,
+   "y": 25,
+   "w": 50,
+   "h": 48,
+   "narrow": {
+    "x": 90,
+    "y": 20
+   }
+  },
+  {
+   "type": "box",
+   "id": "c2",
+   "label": "f",
+   "size": 18,
+   "mono": true,
+   "x": 297,
+   "y": 25,
+   "w": 50,
+   "h": 48,
+   "narrow": {
+    "x": 146,
+    "y": 20
+   }
+  },
+  {
+   "type": "box",
+   "id": "c3",
+   "label": "y",
+   "size": 18,
+   "mono": true,
+   "x": 353,
+   "y": 25,
+   "w": 50,
+   "h": 48,
+   "narrow": {
+    "x": 202,
+    "y": 20
+   }
+  },
+  {
+   "type": "box",
+   "id": "c4",
+   "label": "␣",
+   "size": 18,
+   "mono": true,
+   "x": 409,
+   "y": 25,
+   "w": 50,
+   "h": 48,
+   "narrow": {
+    "x": 258,
+    "y": 20
+   }
+  },
+  {
+   "type": "box",
+   "id": "kw",
+   "label": "keyword: if",
+   "size": 14,
+   "x": 30,
+   "y": 100,
+   "w": 330,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 95,
+    "w": 316,
+    "h": 38
+   }
+  },
+  {
+   "type": "text",
+   "id": "t0",
+   "text": "",
+   "size": 14,
+   "x": 490,
+   "y": 128,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 151
+   }
+  },
+  {
+   "type": "box",
+   "id": "nm",
+   "label": "name: letter, then letters or digits",
+   "size": 14,
+   "x": 30,
+   "y": 158,
+   "w": 330,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 165,
+    "w": 316,
+    "h": 38
+   }
+  },
+  {
+   "type": "text",
+   "id": "t1",
+   "text": "",
+   "size": 14,
+   "x": 490,
+   "y": 186,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 221
+   }
+  },
+  {
+   "type": "box",
+   "id": "nu",
+   "label": "number: digits",
+   "size": 14,
+   "x": 30,
+   "y": 216,
+   "w": 330,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 235,
+    "w": 316,
+    "h": 38
+   }
+  },
+  {
+   "type": "text",
+   "id": "t2",
+   "text": "",
+   "size": 14,
+   "x": 490,
+   "y": 244,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 291
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 315,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Letter i. The number rule is out at once: i is no digit. The name rule already has a whole match.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "nu",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t2",
+     "set": {
+      "text": "out"
+     }
+    },
+    {
+     "id": "nm",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "text": "match: i"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "text": "still possible"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Read i"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Letter f. Now the keyword rule matches too, with the same two letters.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "kw",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "text": "match: if"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "text": "match: if"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Read if: two matches"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Stop here and call it a keyword? That would be too early. Nobody knows yet whether the word goes on.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Do not stop at the first match"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Another f. The keyword rule is out. The name rule goes on alone.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "kw",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "text": "out"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "text": "match: iff"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Read iff"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Letter y, still a name.",
+   "patches": [
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "text": "match: iffy"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Read iffy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The blank fits no rule. All are out, so the word ends at the last whole match.",
+   "patches": [
+    {
+     "id": "c4",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "nm",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "text": "out"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Nobody runs any more"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The token is the name iffy, 4 letters long. The blank was only looked at. The scanner starts again from there.",
+   "patches": [
+    {
+     "id": "c4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "nm",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "text": "winner: iffy"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The longest match wins"
+     }
+    }
+   ]
+  }
+ ]
+}
