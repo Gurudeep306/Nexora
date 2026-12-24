@@ -86,6 +86,7 @@ const set: PracticeSet = {
         { input: '2\n1 3\n2 3\n3 3 3\n', output: '1\n2\nnone\n' },
         { input: '1\n7 2\n3 1\n', output: 'none\n7\n' },
         { input: '3\n11 6\n12 5\n13 2\n4 4 4 1\n', output: '12\n11\nnone\n13\n' },
+        { input: '3\n1 5\n2 3\n3 8\n3 5 8\n', output: '2\n1\n3\n' },
       ],
       hints: [
         'For each group, walk through all rooms. Which ones are possible at all?',
@@ -93,9 +94,9 @@ const set: PracticeSet = {
         'You need to change the room in the list itself. So remember **where** it is, not only what is in it.',
       ],
       slips: [
-        { id: 'first-big', out: ['101\n103\n102\nnone\n', '1\n2\nnone\n', 'none\n7\n', '11\n12\nnone\n13\n'], say: 'You took the first room that is big enough. A smaller one would do, and leave this one for a larger group.' },
-        { id: 'still-free', out: ['102\n103\n102\nnone\n', '1\n1\n1\n', 'none\n7\n', '12\n12\n12\n13\n'], say: 'A room was given away twice. It has to be taken in the list itself, not in a copy.' },
-        { id: 'biggest', out: ['101\n103\n102\nnone\n', '1\n2\nnone\n', 'none\n7\n', '11\n12\nnone\n13\n'], say: 'You gave away the largest room. Now there is nothing left for the big group.' },
+        { id: 'first-big', out: ['101\n103\n102\nnone\n', '1\n2\nnone\n', 'none\n7\n', '11\n12\nnone\n13\n', '1\n3\nnone\n'], say: 'You took the first room that is big enough. A smaller one would do, and leave this one for a larger group.' },
+        { id: 'still-free', out: ['102\n103\n102\nnone\n', '1\n1\n1\n', 'none\n7\n', '12\n12\n12\n13\n', '2\n1\n3\n'], say: 'A room was given away twice. It has to be taken in the list itself, not in a copy.' },
+        { id: 'biggest', out: ['101\n103\n102\nnone\n', '1\n2\nnone\n', 'none\n7\n', '11\n12\nnone\n13\n', '3\n1\nnone\n'], say: 'You gave away the largest room. Now there is nothing left for the big group.' },
       ],
     },
   ],
