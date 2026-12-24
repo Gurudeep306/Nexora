@@ -1,16 +1,41 @@
 import type { Page } from '../../../types'
 
-/* Binary search, lessons 5–8: search on the answer, real numbers and unknown sizes, matrices, two sorted arrays. */
+/* Binary search: search on the answer, real numbers and unknown sizes, matrices, two sorted arrays. */
 
 export const answer: Page = {
   id: 'answer',
   title: 'Binary search on the answer',
   summary: 'When "can it be done with value v?" is no up to some point and yes after it (or the reverse), binary search the value itself. A greedy check turns hard optimisation problems into O(n log range).',
-  minutes: 12,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
       md: `"What is the **smallest** truck capacity that ships all packages in 3 days?" Finding the best value directly is hard. Checking one value is easy: load packages in order and count the days. That is enough for binary search.`,
+    },
+    {
+      t: 'why',
+      problem: 'Eight packages must leave in their given order, within 3 days, on one truck per day. How small may the truck be?',
+      first: 'Work out the best way to share the packages over the days.',
+      hurts: 'There are many ways to cut the row into three parts, and with 50,000 packages the number of ways is enormous.',
+      idea: 'Turn the question round. Do not ask for the best size, ask: **"is size 12 enough?"** That is easy: load and count. If 12 is enough, 13 is too. So the answers flip once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Feasible', md: 'Good enough: this size keeps the 3-day limit.' },
+        { term: 'check(v)', md: 'The function that says yes or no for one candidate v.' },
+        { term: 'Range of answers', md: 'From a size that is surely too small to one that is surely enough.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Smallest truck for 4 2 3 5 in 2 days',
+      items: [
+        { title: 'Which sizes are possible?', md: 'At least 5, the heaviest package. At most 14, all of them together.' },
+        { title: 'Try 9', md: 'Day 1: 4 + 2 + 3 = 9. Day 2: 5. **Enough.** So the answer is 9 or less.' },
+        { title: 'Try 7', md: 'Day 1: 4 + 2 = 6. Day 2: 3, and 5 does not fit. **Not enough.** So it is 8 or 9.' },
+        { title: 'Try 8', md: 'Day 1: 4 + 2 = 6. Day 2: 3 + 5 = 8. **Enough.** The answer is **8**.' },
+      ],
     },
     {
       t: 'md',
@@ -32,6 +57,14 @@ export const answer: Page = {
       t: 'idea',
       md: 'Search on the answer needs three things: a **range** that surely holds the answer, a **check(v)** that is cheap, and **monotone** answers (once yes, always yes, or the reverse).',
       points: ['minimise: first v where check is yes', 'maximise: last v where check is yes', 'cost: O(check) × log₂(range)'],
+    },
+    {
+      t: 'md',
+      md: `## The other direction: as large as possible
+
+Place 3 cows in stalls so that the **smallest** distance between two of them is as large as possible.
+
+A small distance is easy to keep, a large one is not. So the answers now run yes, yes, yes, no, no, and we look for the **last yes**.`,
     },
     {
       t: 'viz',
@@ -132,6 +165,14 @@ long long ship_within(const int *w, int n, int D) {
       title: 'How to spot it',
       md: 'Phrases like **"minimum largest"**, **"maximum smallest"**, "least time so that", "fewest per day" signal search on the answer. Koko eating bananas, splitting an array into k parts, and painting boards are all this pattern.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Server planning', md: 'The fewest servers that keep every answer below one second.' },
+        { place: 'Video streaming', md: 'The highest quality that the connection can still carry.' },
+        { place: 'Factories', md: 'The slowest belt speed that finishes the day\'s orders on time.' },
+      ],
+    },
     { t: 'check', ids: ['bs-q-ans-range', 'bs-q-ans-monotone', 'bs-q-ans-cost', 'bs-q-ans-koko', 'bs-q-ans-which', 'bs-q-ans-fill'] },
   ],
 }
@@ -140,11 +181,37 @@ export const real: Page = {
   id: 'real',
   title: 'Real numbers and unknown sizes',
   summary: 'On real numbers, stop by width or by a fixed number of halvings. When the array has no known end, double an index until it passes the target, then binary search the bracket.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `What is ∛20? Search [0, 20]: if mid³ < 20, the root is right of mid, else left. With real numbers there is no "mid + 1", so lo = mid and hi = mid, and the loop stops by **width**, not by lo > hi.`,
+    },
+    {
+      t: 'why',
+      problem: 'Your calculator shows ∛20 = 2.714…, but multiplying is all a simple processor can do.',
+      first: 'Try 2.1, 2.2, 2.3, and so on, and see whose cube comes nearest to 20.',
+      hurts: 'Each further digit needs ten times more tries. Nine digits would need **billions**.',
+      idea: '"Is mid³ less than 20?" is a question that flips once. So halve the interval. Ten halvings make it about **a thousand times** narrower, which is three more digits.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Interval', md: 'All real numbers from lo to hi. It never runs out of numbers in between.' },
+        { term: 'Bisection', md: 'Binary search on an interval.' },
+        { term: 'Precision ε', md: 'How far from the true value the answer may be.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: '√7 by halving',
+      items: [
+        { title: 'Start', md: '2² = 4 and 3² = 9, so it lies between **2 and 3**.' },
+        { title: 'Try 2.5', md: '2.5² = 6.25, too small. Now between 2.5 and 3.' },
+        { title: 'Try 2.75', md: '7.5625, too large. Now between 2.5 and 2.75.' },
+        { title: 'Try 2.625', md: '6.890625, too small. Now between **2.625 and 2.75**. The true value is 2.6457…' },
+        { title: 'When to stop?', md: 'Never exactly. Stop when the interval is narrow enough for you.' },
+      ],
     },
     {
       t: 'viz',
@@ -218,6 +285,14 @@ export const real: Page = {
       title: 'Where else doubling appears',
       md: 'Timsort merges runs with "galloping" for the same reason. And on the answer side: if you do not know an upper bound, double hi until check(hi) is yes, then search [hi / 2, hi].',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Solving equations', md: 'Engineers find where a curve crosses zero in this way when no formula exists.' },
+        { place: 'Loans', md: 'The interest rate behind a given monthly payment is found by trying and halving.' },
+        { place: 'Searching a live log', md: 'Its length is unknown, so jump 1, 2, 4, 8 … entries ahead first.' },
+      ],
+    },
     { t: 'check', ids: ['bs-q-real-steps', 'bs-q-real-eq', 'bs-q-gallop-cost', 'bs-q-gallop-bracket', 'bs-q-real-bound'] },
   ],
 }
@@ -226,11 +301,36 @@ export const matrix: Page = {
   id: 'matrix',
   title: 'Matrix search',
   summary: 'A matrix that reads sorted row after row is one sorted list. A matrix sorted along rows and columns gives up a row or a column per step from a corner. And the k-th smallest is found by searching values and counting.',
-  minutes: 11,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
       md: `Two kinds of sorted matrix come up in interviews, and they need different tricks. Ask first: does each row **continue** the previous row, or are rows and columns only sorted **separately**?`,
+    },
+    {
+      t: 'why',
+      problem: 'A price table has sizes across and qualities down. Prices rise to the right and downwards. Does any item cost exactly ₹13?',
+      first: 'Look at every cell.',
+      hurts: 'A table of 1,000 × 1,000 has 10 lakh cells, and that throws away the order in both directions.',
+      idea: 'Find a cell where the two directions **disagree**. In the top-right corner, going left makes prices smaller and going down makes them larger. So each look tells you which way to go.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Row-major', md: 'Reading a table row by row, so that it becomes one long list.' },
+        { term: 'Staircase walk', md: 'Moving only left or down, as if walking down some stairs.' },
+        { term: 'Corner', md: 'The starting cell. Only two of the four corners work.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Find 6 in the table 1 3 8 / 2 5 9 / 4 6 10',
+      items: [
+        { title: 'Start at the top right', md: '8. Too large, and everything below it is larger still. Drop the **column**, go left.' },
+        { title: '3', md: 'Too small, and everything left of it is smaller still. Drop the **row**, go down.' },
+        { title: '5', md: 'Too small. Drop the row, go down.' },
+        { title: '6', md: 'Found, after 4 looks out of 9 cells.' },
+      ],
     },
     {
       t: 'md',
@@ -256,6 +356,14 @@ export const matrix: Page = {
       t: 'idea',
       md: 'The staircase walk is not halving, but it is the best for this matrix: **O(r + c)**. For the k-th smallest, binary search the **value** and count cells ≤ v with the same walk.',
       points: ['rows continue: O(log rc)', 'rows and columns sorted: O(r + c)', 'k-th smallest: O((r + c) log range)'],
+    },
+    {
+      t: 'md',
+      md: `## Which value is the 7th smallest?
+
+The table is not one sorted list, so there is no 7th cell to read. But one question is easy: **how many cells are at most v?** The staircase counts them quickly.
+
+The count grows with v. So search for the smallest v whose count reaches 7. This is binary search on the answer again.`,
     },
     {
       t: 'viz',
@@ -321,6 +429,13 @@ export const matrix: Page = {
       title: 'Why not start at the top-left?',
       md: 'At the top-left both moves (right and down) make values bigger, so a comparison cannot rule anything out. The top-right and bottom-left corners have one move up and one move down. That is what makes the walk work.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Tariff tables', md: 'Postage by weight and distance rises along rows and along columns.' },
+        { place: 'Images and maps', md: 'A picture is stored row by row, and a pixel\'s index is row × width + column.' },
+      ],
+    },
     { t: 'check', ids: ['bs-q-mat-index', 'bs-q-mat-kind', 'bs-q-mat-corner', 'bs-q-mat-moves', 'bs-q-mat-kth'] },
   ],
 }
@@ -329,11 +444,36 @@ export const twoArrays: Page = {
   id: 'two-arrays',
   title: 'Median of two sorted arrays',
   summary: 'Binary search can search a cut instead of a value. Cut both arrays so the left parts hold half of all values and every left value is at most every right value; the median sits at the cut.',
-  minutes: 11,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
       md: `Two sorted arrays of sizes m and n. Find the median of all m + n values. Merging costs O(m + n). This lesson does it in **O(log min(m, n))**, a classic hard interview question.`,
+    },
+    {
+      t: 'why',
+      problem: 'Two sections of a class are each sorted by marks. What is the median of **both together**?',
+      first: 'Merge the two lists and read the middle.',
+      hurts: 'That touches every student. For two lists with crores of entries on two machines, it means sending one of them across the network.',
+      idea: 'The median only needs the line between the **lower half and the upper half**. If you decide how many of the lower half come from section A, then the number from B follows. So only one number has to be searched.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Median', md: 'The middle value of a sorted list. With an even count, the average of the two middle ones.' },
+        { term: 'Cut', md: 'A line through a sorted list, with the smaller part on its left.' },
+        { term: 'Left edge, right edge', md: 'The values directly beside the cut.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Median of A = 2 7 12 and B = 5 8 9 11',
+      items: [
+        { title: 'How many on the left?', md: 'Seven values, so the lower half takes **4**.' },
+        { title: 'Try 1 from A, 3 from B', md: 'Left: 2 and 5 8 9. Right: 7 12 and 11. But 9 is on the left and 7 on the right: wrong. Take **more from A**.' },
+        { title: 'Try 2 from A, 2 from B', md: 'Left: 2 7 and 5 8. Right: 12 and 9 11. Every left value is below every right one. **Correct.**' },
+        { title: 'Read it off', md: 'The largest on the left is 8. The median is **8**. Check: 2 5 7 **8** 9 11 12.' },
+      ],
     },
     {
       t: 'md',
@@ -445,6 +585,13 @@ export const twoArrays: Page = {
           t: 'md',
           md: `The same cut answers any k: set half = k instead of ⌊(m + n + 1) / 2⌋, and limit i to [max(0, k − n), min(k, m)]. The answer is max(A[i − 1], B[j − 1]). Median is the special case k = ⌈(m + n) / 2⌉.`,
         },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Data on several machines', md: 'A median over split data can be found by asking only for a few values, not for all of them.' },
+        { place: 'Merging in parallel', md: 'Sorting programs use such cuts to share one big merge fairly between processors.' },
       ],
     },
     { t: 'check', ids: ['bs-q-med-odd', 'bs-q-med-even', 'bs-q-med-short', 'bs-q-med-cond', 'bs-q-med-inf'] },
