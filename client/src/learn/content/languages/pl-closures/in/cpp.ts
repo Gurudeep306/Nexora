@@ -521,16 +521,22 @@ int main() {
   },
   questions: {
     'cl-val-out': { code: prog`
-int doubled(int n) { return n * 2; }
+int doubled(int n) {
+    return n * 2;
+}
 
-int apply(int (*f)(int), int x) {
+int apply(
+    int (*f)(int), int x
+) {
     return f(x) + 1;
 }
 
 std::cout << apply(doubled, 6);` },
     'cl-cap-out': { code: prog`
 auto make_adder(int n) {
-    return [n](int x) { return x + n; };
+    return [n](int x) {
+        return x + n;
+    };
 }
 
 auto a = make_adder(7);
@@ -542,7 +548,9 @@ std::cout << a(10) + b(10);` },
     'cl-val-type': { options: ['`int apply(int f, int x)`', '`int apply(int (*f)(int), int x)`', '`int apply(f(int), int x)`'], answer: 1, miss: ['Then f is a number, and a number cannot be called.', '', 'f needs a type for what it gives back.'], explain: 'Read it from the name outwards: f is a pointer to a function that takes an int and gives an int.' },
     'cl-lam-syntax': { options: ['`[](int k) { k * 2; }`', '`(int k) { return k * 2; }`', '`[](int k) { return k * 2; }`'], answer: 2, miss: ['It works the number out and throws it away. return is missing.', 'Without [] in front it is not a lambda.', ''], explain: '[] starts the lambda, and return hands the value back.' },
     'cl-lam-fill': { code: prog`
-count_if(xs, [](int k) { return k > 4; });` },
+count_if(xs, [](int k) {
+    return k > 4;
+});` },
     'cl-cap-nonlocal': { code: prog`
 auto make_counter() {
     return []() {
@@ -552,9 +560,15 @@ auto make_counter() {
 }` },
     'cl-cap-java': { explain: '[count = 0] put it into the lambda itself. Whoever holds the lambda holds the count.' },
     'cl-bind-py': { explain: '[k] copies the number of that round.', code: prog`
-std::vector<std::function<int()>> fs;
-for (int k = 0; k < 4; k++) fs.push_back([k]() { return k; });
-std::cout << fs[0]() << " " << fs[3]();` },
+std::vector<
+    std::function<int()>> fs;
+for (int k = 0; k < 4; k++) {
+    fs.push_back([k]() {
+        return k;
+    });
+}
+std::cout << fs[0]() << " "
+    << fs[3]();` },
     'cl-bind-cpp': { accept: ['10 20'], explain: '[n] copied the 10. [&n] uses the variable itself, and it is 20 by then.', code: prog`
 int n = 10;
 auto a = [n]() { return n; };

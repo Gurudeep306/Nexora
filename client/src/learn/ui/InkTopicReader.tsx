@@ -27,6 +27,8 @@ import { LessonBlock, ScrollyFigure } from './Blocks'
 import { courseOfTopic, isAiTopic, topicBase } from '../content/courses'
 import { isPlTopic, nextPlTopic, plTopicLangs } from '../content/languages/registry'
 import { usePlLang } from '../content/languages/langs'
+import { hasPractice } from '../content/languages/practice/has'
+import { PRACTICE_ANCHOR } from '../content/languages/practice/shape'
 import { PackProvider } from './pl/packs'
 import { PageSeen } from './pl/PageSeen'
 import { CourseWords } from './pl/Words'
@@ -36,6 +38,7 @@ import { pageMinutes } from '../minutes'
 import type { Block, Topic } from '../types'
 
 const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => ({ default: m.ExplainVideos })))
+const PracticeSet = lazy(() => import('../content/languages/practice/PracticeSet').then((m) => ({ default: m.PracticeSet })))
 const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) => ({ default: m.SectionExplain })))
 
 export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pageIndex: number }) {
@@ -85,6 +88,8 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
   const checkCount = page.blocks.reduce((n, b) => n + (b.t === 'check' ? b.ids.length : 0), 0)
   const practiceCount = page.blocks.reduce((n, b) => n + (b.t === 'practice' ? b.ids.length : 0), 0)
   const done = isDone(items[key])
+  /** Four programs to write, under the last page of a languages stop. */
+  const practice = pl && hasPractice(topic.id)
 
   const copyLink = () => {
     const url = `${location.origin}${location.pathname}${active ? `#${active}` : ''}`
@@ -105,7 +110,10 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
           progress={`${read_} of ${topic.pages.length} pages read`}
           foldKey={topic.id}
           rows={rows}
-          extra={[{ to: `${base}/practice`, title: `Question bank (${topic.questions.length})`, state: 'none' }]}
+          extra={[
+            ...(practice ? [{ to: `${base}/${topic.pages[topic.pages.length - 1].id}#${PRACTICE_ANCHOR}`, title: 'Practice set (4 programs)', state: 'none' as const }] : []),
+            { to: `${base}/practice`, title: `Question bank (${topic.questions.length})`, state: 'none' },
+          ]}
         />
       }
       railPlace={topic.pages.length > 1 ? pageIndex / (topic.pages.length - 1) : 0}
@@ -176,6 +184,11 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
       <div ref={end} className="h-px" />
 
       <div className="rf-after">
+        {practice && !next && (
+          <Suspense fallback={<div style={{ blockSize: 280 }} aria-busy="true" aria-label="Loading the practice set" />}>
+            <PracticeSet key={topic.id} topic={topic.id} />
+          </Suspense>
+        )}
         {user && (
           <Suspense fallback={null}>
             <ExplainVideos kind="learn" target={`${topic.id}/${page.id}`} about={`${topic.title} · ${page.title}`} />

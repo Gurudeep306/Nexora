@@ -340,5 +340,11 @@ println!("{n}");                   // @after
     squeeze: { idiom: '`chars.dedup()` on a `Vec<char>` does exactly this.', starter: main(`${read}\n    // your code here: for c in s.chars() goes over the letters\n    println!("{s}");\n`, IO) },
     double: { idiom: '`parse` gives a `Result`. `match` makes you handle both cases.', starter: main(`${read}\n    // your code here\n    println!("{s}");\n`, IO) },
   },
+  questions: {
+    'st-sea-none': { code: 's.find("dog")', options: ['Some(0)', 'None', '-1'], answer: 1, miss: ['0 is a real position: the text would begin with dog.', '', 'A position is never below 0 here. Rust has a value of its own for “nothing”.'], explain: 'You get an Option: `Some(position)` or `None`. So nobody can take “not there” for a position.' },
+    'st-spl-end': { code: '"a,b,".split(\',\').count()' },
+    'st-bld-place': { code: 'let mut s = String::from("jo");\ns[0] = \'J\';', miss: ['The text could change, because of `mut`. But not with a position in [ ].', 'You are told: the line is refused.', ''], explain: 'It does not compile: a letter may take 1 to 4 bytes, so there is no `s[0]`. `s.replace_range(0..1, "J")` works.' },
+    'st-prs-abc': { code: '"abc".parse::<i32>()', options: ['It stops with a panic', 'It gives an Err', 'It gives 0'], answer: 1, miss: ['That happens only if you write `unwrap()` behind it.', '', 'Then you could not tell it from the text “0”.'], explain: 'You get a Result: `Ok(number)` or `Err(reason)`. `match` opens it.' },
+  },
 }
 export default pack

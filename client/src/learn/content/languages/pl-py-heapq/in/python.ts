@@ -75,8 +75,9 @@ for mark in [{=m}]:
       ' = heapq.heappop(heap)',
     ],
     sides: [
-      ['from bisect import bisect_left, bisect_right', 'both want a sorted list'],
-      '\n\na = [10, 20, 20, 30]\n',
+      'from bisect import (\n    ',
+      ['bisect_left, bisect_right', 'both want a sorted list'],
+      ')\n\na = [10, 20, 20, 30]\n',
       ['bisect_left(a, 20)', 'in front of the equal ones: 1'],
       '\n',
       ['bisect_right(a, 20)', 'behind the equal ones: 3'],
@@ -103,7 +104,8 @@ heap = []
 for x in [5, 1, 4]:
     heapq.heappush(heap, x)
 while heap:
-    print(heapq.heappop(heap), end=" ")
+    x = heapq.heappop(heap)
+    print(x, end=" ")
 print()
 `,
       out: '1 4 5 \n',
@@ -112,19 +114,21 @@ print()
       code: prog`
 import heapq
 
-heap = []
-heapq.heappush(heap, (1, "ravi"))
-heapq.heappush(heap, (1, "asha"))
-print(heapq.heappop(heap)[1])
+h = []
+heapq.heappush(h, (1, "ravi"))
+heapq.heappush(h, (1, "asha"))
+print(heapq.heappop(h)[1])
 `,
       out: 'asha\n',
     },
     between: {
       code: prog`
-from bisect import bisect_left, bisect_right
+from bisect import (
+    bisect_left, bisect_right)
 
 a = [10, 20, 20, 20, 30]
-print(bisect_left(a, 20), bisect_right(a, 20))
+print(bisect_left(a, 20),
+      bisect_right(a, 20))
 `,
       out: '1 4\n',
     },
@@ -158,35 +162,40 @@ import heapq
 
 prices = [50, 80, 35, 20]
 heapq.heapify(prices)
-print(*[heapq.heappop(prices) for _ in range(4)])
+while prices:
+    x = heapq.heappop(prices)
+    print(x, end=" ")
 `,
-      out: '20 35 50 80\n',
+      out: '20 35 50 80 ',
     },
     dicts: {
       code: prog`
 import heapq
 
-heap = []
-jobs = [{"name": "a"}, {"name": "b"}]
+h = []
+jobs = [{"id": 1}, {"id": 2}]
 for job in jobs:
-    heapq.heappush(heap, (1, job))
-print(heapq.heappop(heap)[1]["name"])
+    heapq.heappush(h, (1, job))
+first = heapq.heappop(h)
+print(first[1]["id"])
 `,
       line: 6,
       kind: 'compile',
-      shows: 'Traceback (most recent call last):\n  File "main.py", line 6, in <module>\n    heapq.heappush(heap, (1, job))\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nTypeError: \'<\' not supported between instances of \'dict\' and \'dict\'',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 6, in <module>\n    heapq.heappush(h, (1, job))\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^\nTypeError: \'<\' not supported between instances of \'dict\' and \'dict\'',
       match: "TypeError: '<' not supported between instances of 'dict' and 'dict'",
       why: 'Both priorities are 1, so Python goes on to compare the dicts, and dicts have no order. A running number in between ends the tie.',
       fix: prog`
 import heapq
 
-heap = []
-jobs = [{"name": "a"}, {"name": "b"}]
+h = []
+jobs = [{"id": 1}, {"id": 2}]
 for i, job in enumerate(jobs):
-    heapq.heappush(heap, (1, i, job))
-print(heapq.heappop(heap)[2]["name"])
+    entry = (1, i, job)
+    heapq.heappush(h, entry)
+first = heapq.heappop(h)
+print(first[2]["id"])
 `,
-      out: 'a\n',
+      out: '1\n',
     },
     found: {
       code: prog`
@@ -195,7 +204,8 @@ from bisect import bisect_left
 a = [10, 20, 30]
 x = 25
 i = bisect_left(a, x)
-print("yes" if i < len(a) else "no")
+there = i < len(a)
+print("yes" if there else "no")
 `,
       line: 6,
       kind: 'wrong',
@@ -207,7 +217,9 @@ from bisect import bisect_left
 a = [10, 20, 30]
 x = 25
 i = bisect_left(a, x)
-print("yes" if i < len(a) and a[i] == x else "no")
+there = (i < len(a)
+         and a[i] == x)
+print("yes" if there else "no")
 `,
       out: 'no\n',
     },
@@ -218,7 +230,8 @@ from bisect import bisect_left
 limits = [40, 60, 75, 90]
 grades = "FDCBA"
 mark = 60
-print(grades[bisect_left(limits, mark)])
+i = bisect_left(limits, mark)
+print(grades[i])
 `,
       line: [6, 1],
       kind: 'wrong',
@@ -230,7 +243,8 @@ from bisect import bisect_right
 limits = [40, 60, 75, 90]
 grades = "FDCBA"
 mark = 60
-print(grades[bisect_right(limits, mark)])
+i = bisect_right(limits, mark)
+print(grades[i])
 `,
       out: 'C\n',
     },

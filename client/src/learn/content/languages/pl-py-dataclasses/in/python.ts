@@ -105,12 +105,14 @@ print(a.items, b.items)  # @after
     'no-brackets': {
       code: prog`
 class User:
-    def __init__(self, first, last):
-        self.first, self.last = first, last
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
 
     @property
     def full(self):
-        return f"{self.first} {self.last}"
+        return (self.a + " "
+                + self.b)
 
 u = User("Asha", "Rao")
 print(u.full)
@@ -130,7 +132,8 @@ class Person:
     @age.setter
     def age(self, value):
         if value < 0:
-            raise ValueError("too small")
+            raise ValueError(
+                "too small")
         self._age = value
 
 try:
@@ -149,7 +152,9 @@ class Card:
     rank: int
     suit: str
 
-print(min(Card(9, "H"), Card(2, "S")))
+a = Card(9, "H")
+b = Card(2, "S")
+print(min(a, b))
 `,
       out: "Card(rank=2, suit='S')\n",
     },
@@ -172,12 +177,12 @@ print(names[Point(1, 2)])
     stale: {
       code: prog`
 class Cart:
-    def __init__(self, prices):
-        self.prices = prices
-        self.total = sum(prices)
+    def __init__(self, costs):
+        self.costs = costs
+        self.total = sum(costs)
 
 cart = Cart([10])
-cart.prices.append(20)
+cart.costs.append(20)
 print(cart.total)
 `,
       line: 4,
@@ -186,15 +191,15 @@ print(cart.total)
       why: 'The total was worked out once, for one price. Values that follow from others belong in a property.',
       fix: prog`
 class Cart:
-    def __init__(self, prices):
-        self.prices = prices
+    def __init__(self, costs):
+        self.costs = costs
 
     @property
     def total(self):
-        return sum(self.prices)
+        return sum(self.costs)
 
 cart = Cart([10])
-cart.prices.append(20)
+cart.costs.append(20)
 print(cart.total)
 `,
       out: '30\n',
@@ -203,35 +208,35 @@ print(cart.total)
       code: prog`
 class Radio:
     @property
-    def volume(self):
-        return self._volume
+    def level(self):
+        return self._level
 
-    @volume.setter
-    def volume(self, v):
-        self.volume = min(v, 10)
+    @level.setter
+    def level(self, v):
+        self.level = min(v, 9)
 
 r = Radio()
-r.volume = 7
-print(r.volume)
+r.level = 7
+print(r.level)
 `,
       line: 8,
       kind: 'compile',
-      shows: 'Traceback (most recent call last):\n  File "main.py", line 11, in <module>\n    r.volume = 7\n    ^^^^^^^^\n  File "main.py", line 8, in volume\n    self.volume = min(v, 10)\n    ^^^^^^^^^^^\n  [Previous line repeated 995 more times]\n  …\nRecursionError: maximum recursion depth exceeded',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 11, in <module>\n    r.level = 7\n    ^^^^^^^\n  File "main.py", line 8, in level\n    self.level = min(v, 9)\n    ^^^^^^^^^^\n  [Previous line repeated 995 more times]\n  …\nRecursionError: maximum recursion depth exceeded',
       match: 'RecursionError: maximum recursion depth exceeded',
-      why: 'self.volume = … calls the setter, which calls the setter. The value itself needs another name: self._volume.',
+      why: 'self.level = … calls the setter, which calls the setter. The value itself needs another name: self._level.',
       fix: prog`
 class Radio:
     @property
-    def volume(self):
-        return self._volume
+    def level(self):
+        return self._level
 
-    @volume.setter
-    def volume(self, v):
-        self._volume = min(v, 10)
+    @level.setter
+    def level(self, v):
+        self._level = min(v, 9)
 
 r = Radio()
-r.volume = 7
-print(r.volume)
+r.level = 7
+print(r.level)
 `,
       out: '7\n',
     },
@@ -282,7 +287,8 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Team:
-    names: list = field(default_factory=list)
+    names: list = field(
+        default_factory=list)
 
 print(Team())
 `,

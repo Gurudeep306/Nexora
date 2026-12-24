@@ -77,7 +77,7 @@ print(word())         # @after
       ['@wraps(f)', 'keeps name and description'],
       '\n    def wrapper(',
       ['*args, **kwargs', 'takes whatever comes'],
-      '):\n        print("calls", f.__name__)\n        ',
+      '):\n        print(f.__name__)\n        ',
       ['return', 'hands the result on'],
       ' ',
       ['f(*args, **kwargs)', 'gives all of it to the real one'],
@@ -89,7 +89,7 @@ print(word())         # @after
       ':\n    def ',
       ['deco(f)', 'gets the function'],
       ':\n        @wraps(f)\n        def ',
-      ['wrapper(*args, **kwargs)', 'gets the arguments'],
+      ['wrapper(*args)', 'gets the arguments'],
       ':\n            ...\n        return wrapper\n    return deco\n\n',
       ['@repeat(3)', 'calls repeat, then deco'],
       '\ndef knock(): ...',
@@ -107,7 +107,8 @@ print(word())         # @after
     when: {
       code: prog`
 def note(f):
-    print("wrapping", f.__name__)
+    print("wrapping",
+          f.__name__)
     return f
 
 @note
@@ -138,7 +139,8 @@ print(add.__name__)
 def unit(name):
     def deco(f):
         def wrapper(*args):
-            return f"{f(*args)} {name}"
+            n = f(*args)
+            return f"{n} {name}"
         return wrapper
     return deco
 
@@ -249,7 +251,8 @@ print(add(2, 3))
 def repeat(times=2):
     def deco(f):
         def wrapper():
-            return " ".join([f()] * times)
+            xs = [f()] * times
+            return " ".join(xs)
         return wrapper
     return deco
 
@@ -259,16 +262,17 @@ def bell():
 
 print(bell())
 `,
-      line: 8,
+      line: 9,
       kind: 'compile',
-      shows: "Traceback (most recent call last):\n  File \"main.py\", line 12, in <module>\n    print(bell())\n          ~~~~^^\nTypeError: repeat.<locals>.deco() missing 1 required positional argument: 'f'",
+      shows: "Traceback (most recent call last):\n  File \"main.py\", line 13, in <module>\n    print(bell())\n          ~~~~^^\nTypeError: repeat.<locals>.deco() missing 1 required positional argument: 'f'",
       match: "deco() missing 1 required positional argument: 'f'",
       why: 'Without brackets, repeat gets the function as times. Even if you want the default, it must be called: @repeat().',
       fix: prog`
 def repeat(times=2):
     def deco(f):
         def wrapper():
-            return " ".join([f()] * times)
+            xs = [f()] * times
+            return " ".join(xs)
         return wrapper
     return deco
 
@@ -283,7 +287,9 @@ print(bell())
     'wrong-order': {
       code: prog`
 def positive(f):
-    return lambda n: f(n) if n > 0 else "no"
+    return lambda n: (
+        f(n) if n > 0
+        else "no")
 
 def absolute(f):
     return lambda n: f(abs(n))
@@ -295,13 +301,15 @@ def square(n):
 
 print(square(2), square(-3))
 `,
-      line: [7, 8],
+      line: [9, 10],
       kind: 'wrong',
       shows: '4 9\n',
       why: 'absolute is on the outside, so it turns −3 into 3 before the check sees it. What may refuse goes on top.',
       fix: prog`
 def positive(f):
-    return lambda n: f(n) if n > 0 else "no"
+    return lambda n: (
+        f(n) if n > 0
+        else "no")
 
 def absolute(f):
     return lambda n: f(abs(n))

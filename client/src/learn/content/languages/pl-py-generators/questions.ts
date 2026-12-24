@@ -48,7 +48,7 @@ export const questions: Question[] = [
   {
     id: 'ge-on-zip', topic: T, page: 'once', kind: 'text', difficulty: 'hard',
     title: 'The same one twice',
-    prompt: '```python\ng = iter("abcd")\nprint([x + y for x, y in zip(g, g)][1])\n```\nWhat is printed?',
+    prompt: '```python\ng = iter("abcd")\npairs = list(zip(g, g))\nx, y = pairs[1]\nprint(x + y)\n```\nWhat is printed?',
     accept: ['cd'],
     explain: 'Both sides pull from the same one. So it makes pairs: ab, cd.',
   },

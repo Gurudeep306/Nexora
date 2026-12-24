@@ -172,7 +172,7 @@ int main(void) {
     },
   },
   breaks: {
-    'first-grid': {
+    corner: {
       code: main(prog`
     int g[2][2] = {{0, 0}, {0, 0}};
     int row = 0, column = 1;
@@ -267,6 +267,9 @@ int main(void) {
     'col-sums': { idiom: 'With a big grid, walk row by row and keep one total for each column. Memory likes that.', starter: main(`${read}\n    // your code here\n`) },
     reshape: { idiom: 'Many choose the sign in one go: `printf("%d%c", x, last ? \'\\n\' : \' \')`.', starter: main('    int width;\n    if (scanf("%d", &width) != 1) return 1;\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n') },
     peak: { idiom: 'Keep the position, not the value. From the position you can always look up the value.', starter: main(`${read}\n    // your code here\n`) },
+  },
+  questions: {
+    'gr-mem-lies': { code: 'int g[2][3];', answer: 0, miss: ['', 'The rows follow each other without a gap.', 'Row 0 comes first, then row 1. The columns are cut up.'], explain: 'Six numbers side by side, row after row. A grid made of pointers, `int *g[2]`, would be apart.' },
   },
 }
 export default pack

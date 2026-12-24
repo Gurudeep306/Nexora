@@ -488,15 +488,25 @@ fn main() {
   },
   questions: {
     'cl-val-out': { code: prog`
-fn doubled(n: i32) -> i32 { n * 2 }
+fn doubled(n: i32) -> i32 {
+    n * 2
+}
 
-fn apply(f: fn(i32) -> i32, x: i32) -> i32 {
+fn apply(
+    f: fn(i32) -> i32,
+    x: i32,
+) -> i32 {
     f(x) + 1
 }
 
-println!("{}", apply(doubled, 6));` },
+println!(
+    "{}",
+    apply(doubled, 6)
+);` },
     'cl-cap-out': { code: prog`
-fn make_adder(n: i32) -> impl Fn(i32) -> i32 {
+fn make_adder(
+    n: i32,
+) -> impl Fn(i32) -> i32 {
     move |x| x + n
 }
 
@@ -511,7 +521,8 @@ println!("{}", a(10) + b(10));` },
     'cl-lam-fill': { code: prog`
 count_if(&xs, |k| k > 4);` },
     'cl-cap-nonlocal': { code: prog`
-fn make_counter() -> impl FnMut() -> i32 {
+fn make_counter()
+-> impl FnMut() -> i32 {
     || {
         let mut count = 0;
         count += 1;
@@ -524,7 +535,10 @@ let mut fs = Vec::new();
 for k in 0..4 {
     fs.push(move || k);
 }
-println!("{} {}", fs[0](), fs[3]());` },
+println!(
+    "{} {}",
+    fs[0](), fs[3]()
+);` },
     'cl-bind-cpp': { accept: ['10 20'], explain: 'Each move copied the number of its own moment: first 10, then 20.', code: prog`
 let mut n = 10;
 let a = move || n;

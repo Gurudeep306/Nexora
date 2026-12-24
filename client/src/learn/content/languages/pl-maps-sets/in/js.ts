@@ -37,8 +37,8 @@ for (const c of word) {
 // marks: name → mark      @start
 const names = [...marks.keys()];
 names.sort();              // @sort
-for (const k of names)     // @after
-  console.log(k, marks.get(k));
+for (const name of names)  // @after
+  console.log(name);
 `,
     'pl-map-get': prog`
 // the key picks a bucket  @start,hash
@@ -363,6 +363,14 @@ console.log(seen.size);
     anagram: { idiom: 'Sorting the letters of both words and comparing is shorter, and slower for long words.', starter: `const [a, b] = ${READ}.split(" ");\n\n// your code here\n` },
     'word-count': { idiom: 'A `Map` keeps the order of arrival, so the keys are sorted before printing.', starter: `const words = ${READ}.split(" ");\n\n// your code here\n` },
     walk: { idiom: 'An object is only equal to itself, so the place is written as a text.', starter: `const moves = ${READ};\n\n// your code here\n` },
+  },
+  questions: {
+    'ms-map-none': { code: 'm.get("john")', options: ['It gives undefined', 'It gives null', 'It stops with an error'], answer: 0, miss: ['', 'A Map uses the other empty value.', 'The program goes on. Counting with it later gives NaN.'], explain: '`m.get("john") ?? 0` gives you a 0 instead.' },
+    'ms-set-ask': { options: ['s.has(7)', '7 in s', 's.includes(7)'], answer: 0, miss: ['', 'That asks for a property of the object, not for a member of the set.', 'That one belongs to arrays.'], explain: '`has` takes one step, however large the set is.' },
+    'ms-cnt-walk': { prompt: 'A `Map` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', answer: 0, miss: ['', 'That is the alphabet. Nobody has sorted the keys.', 'The language promises an order here.'], explain: 'A Map keeps the order in which keys came first.' },
+    'ms-cnt-more': { options: ['count.set(w, count.get(w) + 1)', 'count.set(w, (count.get(w) ?? 0) + 1)', 'count[w]++'], answer: 1, miss: ['The first time that is undefined + 1, and that is NaN.', '', 'That hangs something on the object, outside the map.'], explain: '`?? 0` puts in a 0 when the key is not there yet.' },
+    'ms-ord-way': { options: ['m.sort()', '[...m.keys()]', '[...m.keys()].sort()'], answer: 2, miss: ['Only an array has sort. A Map has not.', 'That is the order in which the keys were added.', ''], explain: 'Take the keys out into an array, and sort that.' },
+    'ms-key-twice': { code: 'const s = new Set([[1, 2], [1, 2]]);\nconsole.log(s.size);', answer: 2, explain: 'The arrays look the same but are two objects, and a Set asks whether it is the very same one. Make a text of the pair: `1,2`.' },
   },
 }
 export default pack
