@@ -1,7 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
-import { typed, whole } from '../own'
+import { typed } from '../own'
 
 /*
  * Text: letters made of bytes, strings.Cut with its three results, a parse

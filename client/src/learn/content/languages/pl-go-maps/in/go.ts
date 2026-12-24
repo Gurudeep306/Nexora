@@ -1,4 +1,4 @@
-import { GO_TODO, goImports, goMain, goMistake, goOpen } from '../../gotrack'
+import { goMain, goMistake, goOpen } from '../../gotrack'
 import type { LangPack } from '../../pack'
 import { prog } from '../../prog'
 

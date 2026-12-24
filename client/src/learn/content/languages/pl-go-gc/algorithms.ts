@@ -17,7 +17,7 @@ export const escape: Algorithm = {
   title: 'On the desk, or on the shelf?',
   blurb: 'The stack is a desk that is cleared when a function ends. What is needed longer goes to the heap.',
   legend: { active: 'happens now' },
-  inputs: [{ name: 'back', label: 'build returns', type: 'text', default: '&s', hint: 's (a copy) or &s (its address)' }],
+  inputs: [{ name: 'back', label: 'build returns', type: 'string', default: '&s', hint: 's (a copy) or &s (its address)' }],
   random: () => ({ back: pick(['s', '&s']) }),
   code: {},
   run: (inp) => {
@@ -66,7 +66,7 @@ export const mark: Algorithm = {
   title: 'Follow the arrows',
   blurb: 'The collector starts at what the program holds and follows every pointer. What it never meets is garbage.',
   legend: { active: 'looked at now' },
-  inputs: [{ name: 'root', label: 'main points to', type: 'text', default: 'A', hint: 'A or D' }],
+  inputs: [{ name: 'root', label: 'main points to', type: 'string', default: 'A', hint: 'A or D' }],
   random: () => ({ root: pick(['A', 'D']) }),
   code: {},
   run: (inp) => {
@@ -123,8 +123,8 @@ export const pace: Algorithm = {
   blurb: 'The collector does not run all the time. It waits until the heap has grown by a certain share.',
   legend: { active: 'changed now' },
   inputs: [
-    { name: 'live', label: 'Still needed (MB)', type: 'text', default: '4', hint: '4 or 8' },
-    { name: 'gogc', label: 'GOGC', type: 'text', default: '100', hint: '50, 100 or 200' },
+    { name: 'live', label: 'Still needed (MB)', type: 'string', default: '4', hint: '4 or 8' },
+    { name: 'gogc', label: 'GOGC', type: 'string', default: '100', hint: '50, 100 or 200' },
   ],
   random: () => ({ live: pick(['4', '8']), gogc: pick(['50', '100', '200']) }),
   code: {},
@@ -161,7 +161,7 @@ export const leak: Algorithm = {
   title: 'A name that keeps the whole book',
   blurb: 'A slice points into its array. As long as the slice lives, the whole array lives.',
   legend: { active: 'happens now', compare: 'title points here' },
-  inputs: [{ name: 'how', label: 'Keep it as', type: 'text', default: 'slice', hint: 'slice or clone' }],
+  inputs: [{ name: 'how', label: 'Keep it as', type: 'string', default: 'slice', hint: 'slice or clone' }],
   random: () => ({ how: pick(['slice', 'clone']) }),
   code: {},
   run: (inp) => {
