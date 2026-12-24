@@ -5910,6 +5910,7 @@
       "verification": "Units: s × bit/s = bits; 200/8 = 25 bytes."
     },
     "cse-2003-cs-84": {
+      "shortcut": "Bytes of a window ÷ cycle: $5000 / 450\\ \\mu s = 11.11 \\times 10^6$ bytes per second. The options write bps for it.\n\n- **Works when:** the window takes less time ($250\\ \\mu s$) than the cycle ($450\\ \\mu s$).\n- **Fails when:** you take $400\\ \\mu s$ or $650\\ \\mu s$ for the cycle. It is one frame and two ways.",
       "approach": "With window W, the sender can push W packets per cycle of (one transmission time + round-trip propagation). If W·Tt is smaller than that cycle, throughput = W·L / (Tt + 2Tp).",
       "concepts": [
         "Sliding window",

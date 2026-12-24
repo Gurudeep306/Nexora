@@ -309,7 +309,7 @@ function sizeScene(target: number, R: number, tp: number): NetLesson {
   n.step('Twice as long', `The wait stays ${tidy(2 * tp)} ms, the work grows: ${share(need / 2)}. The target is ${target}%.`, [time(need / 2, 'now'), formula(['e', String.raw`\dfrac{\now{T_t}}{T_t + 2T_p} \ge ${tidy(e)}`])])
   n.step(`At ${tidy(need)} ms it is enough`, `Work out Tt from the target: Tt (1 − η) ≥ 2 Tp η.${target === 50 ? ' For one half, the work must be as long as the wait: Tt ≥ 2 Tp.' : ''}`, [time(need, 'done'), formula(['e', String.raw`T_t \ge \dfrac{\eta}{1 - \eta} \cdot 2T_p = ${tidy(need)}\ \text{ms}`])])
   const bits = need * R
-  n.step(`The frame has ${tidy(bits)} bits`, `R1 sends ${R} bits in a millisecond (${R} kbps), so ${tidy(need)} ms are ${tidy(bits)} bits, or ${tidy(bits / 8)} bytes. Read whether bits or bytes are asked.`, [time(need, 'done'), formula(['e', String.raw`L \ge T_t \cdot R = ${tidy(need)} \times ${R} = \now{${tidy(bits)}}\ \text{bits}`])], { result: `${tidy(bits)} bits` })
+  n.step(`The frame has ${tidy(bits)} bits`, `R1 sends ${R} bits in a millisecond (${R} kbps), so ${tidy(need)} ms are ${tidy(bits)} bits, or ${tidy(bits / 8)} bytes. Read whether bits or bytes are asked.`, [time(need, 'done'), formula(['e', String.raw`T_t R = ${tidy(need)} \times ${R} = \now{${tidy(bits)}}\ \text{bits}`])], { result: `${tidy(bits)} bits` })
   return n.done()
 }
 

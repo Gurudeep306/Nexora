@@ -3877,6 +3877,7 @@
       "shortcut": "Say each machine in words. M: ends in $a$. N: ends in $b$. No string does both, so the intersection is empty, and its minimal DFA has 1 state.\n\n- **Works when:** the question asks for the **intersection**.\n- **Fails when:** it asks for the union. That is every string except $\\varepsilon$, with 2 states."
     },
     "cse-2015-1-cs-53": {
+      "shortcut": "One half means: the frame fills the round trip. $64$ kbps are 8 bytes in a ms, and $8 \\times 40 = 320$ bytes.\n\n- **Works when:** the target is 50% and the ACK takes no time.\n- **Fails when:** the target is another one. For 80% the frame must be four times as long as for 50%.",
       "approach": "Stop-and-wait utilisation is $U = \\dfrac{T_t}{T_t + 2T_p}$. Set $U \\ge 0.5$, solve for $T_t$, convert to bits and bytes.",
       "concepts": [
         "Stop-and-wait ARQ",

@@ -3119,6 +3119,7 @@
       "verification": "For `pos = 3`, `reg = 0b0001`: (A) gives 0 (correct, bit 3 clear); (B) and (D) give non-zero (wrong)."
     },
     "cse-2006-cs-44": {
+      "shortcut": "Rate × round trip ÷ packet: $128$ kbps are 16 bytes in a ms, $16 \\times 80 = 1280$ bytes, $1280/32 = 40$.\n\n- **Works when:** the **round trip** is given. It is not doubled.\n- **Fails when:** the one-way propagation delay is given. Then double it and add one packet.",
       "approach": "The optimal window keeps the pipe full for one round trip: window = bandwidth × RTT / packet size.",
       "concepts": [
         "Sliding window",
@@ -3234,6 +3235,7 @@
       "verification": "C1 /17 range: 203.197.0.0–203.197.127.255 contains 75.x. C2 /18 range: 203.197.64.0–203.197.127.255 does not contain 2.x."
     },
     "cse-2006-cs-46": {
+      "shortcut": "Write rows of sendings; bold is lost. `1 2 3 4` **5** `6 7`, then `5 6` **7** `8 9`, then `7 8` **9**, then `9`: $7 + 5 + 3 + 1 = 16$.\n\n- **Works when:** losses are counted by sendings, and the window (3) is always used up before the timer runs out.\n- **Fails when:** you add one window for each loss without counting on. The repeats decide which sending is the next 5th.",
       "approach": "Simulate Go-Back-3 transmission by transmission, counting every send (including retransmissions) and dropping each 5th one. On a loss, the timed-out frame and everything after it in the window are resent.",
       "concepts": [
         "Go-Back-N",

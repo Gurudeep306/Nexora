@@ -41,6 +41,7 @@ add("ex-frame-units", "window/pipe", "The cycle is four frames long", window=4, 
 add("ex-round-up", "window/fill", "Four frames leave a small gap", window=4, bits=12000)
 add("ring", "window/ring", "The numbers go round, and one comes back", "Make the window as large as the ring. Which number is worn twice?", bits=3, sender=5, receiver=1)
 add("ex-one-bit", "window/ring", "Two numbers are enough for one frame at a time", bits=1, sender=1, receiver=1)
+add("ex-all-used", "window/ring", "Four frames, four numbers, and none is free", bits=2, sender=4, receiver=1)
 add("piggy", "window/piggy", "The ACK waits for a ride", "Let the data of R2 come later and later. When does the ACK go alone?", ready=19, patience=6)
 add("ex-goes-alone", "window/piggy", "No data in time, so the ACK goes alone", ready=40, patience=10)
 add("ex-rides-at-once", "window/piggy", "The data is waiting already", ready=5, patience=10)
@@ -56,7 +57,7 @@ add("ex-loss-cost", "window/scene", "What one loss costs in time", protocol="gbn
 add("largest", "window/numbers", "A window as large as the numbers goes wrong", "Take one frame less from the window of R1.", bits=2, sender=4, receiver=1)
 add("design", "window/design", "From the link to the number field", "Put in the numbers of a question and say each line before it comes.", protocol="gbn", tries=[link("long link", 10000, 10_000_000, 20, 100), link("half is enough", 10000, 10_000_000, 20, 50)])
 add("ex-three-safe", "window/numbers", "Three out of four numbers", bits=2, sender=3, receiver=1)
-add("ex-power", "window/design", "The window is a power of two", protocol="gbn", tries=[link("a = 31.5", 8000, 8_000_000, 31.5, 100)])
+add("ex-sixty-four", "window/design", "The window is a power of two", protocol="gbn", tries=[link("a = 31.5", 8000, 8_000_000, 31.5, 100)])
 
 # ── 4  Selective Repeat ─────────────────────────────────────────────────────
 add("sr", "window/scene", "Only the lost frame goes again", "Lose two sendings and watch what R2 keeps.", protocol="sr", window=4, bits=3, frames=7, frameLoss=["3", "2, 3", "1"])

@@ -4222,6 +4222,7 @@
       "verification": "Precedence graphs: S1, S2: T2→T3, T2→T1, T3→T1; S3: T3→T2, T2→T1, T3→T1 — different."
     },
     "it-2008-it-64": {
+      "shortcut": "One quarter: the window of 127 frames fills a quarter of the cycle. So $T_t \\approx 0.25 \\times 487\\ \\text{ms}/127 = 0.96$ ms, 960 bits, 120 bytes.\n\n- **Works when:** $T_t$ is tiny against the round trip, so the cycle is nearly $2T_p$.\n- **Fails when:** you count the height once for each direction. The signal goes up **and** down: otherwise you get 60 bytes, option B.",
       "approach": "For a window of W frames, utilization = $W\\,T_t / (T_t + 2T_p)$. The signal between the ground stations goes up to the satellite and back down, so one-way $T_p$ = 2 × altitude / speed.",
       "concepts": [
         "sliding window efficiency",

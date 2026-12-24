@@ -3576,6 +3576,7 @@
       "verification": "Matches the standard 802.11 MAC description (DCF with ACKs, optional RTS/CTS)."
     },
     "cse-2016-2-cs-55": {
+      "shortcut": "$T_t = 64$ ms and the round trip is 300 ms: $1 + 300/64 = 5.7$, so $W = 6$. Three bits count to 6, one more for Selective Repeat: 4.\n\n- **Works when:** both windows are equal, and one bit is added after $W$ was rounded up.\n- **Fails when:** the protocol is Go-Back-N. Then $6 + 1 = 7$ numbers need only 3 bits.",
       "approach": "Find the window that keeps the link busy for one full cycle (Tt + 2Tp), then for Selective Repeat the sequence space must be at least 2 × window.",
       "concepts": [
         "Selective Repeat",

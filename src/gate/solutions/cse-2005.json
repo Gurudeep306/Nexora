@@ -1439,6 +1439,7 @@
       "verification": "RFC 826: ARP converts protocol (IP) addresses into 48-bit Ethernet addresses."
     },
     "cse-2005-cs-25": {
+      "shortcut": "Test $n = 1$: two numbers, 0 and 1, allow a window of 1. That leaves $2^{n-1}$ and $2^n - 1$. For $n = 2$ the window 3 goes wrong, so it is $2^{n-1}$.\n\n- **Works when:** both windows are equal, as in selective reject.\n- **Fails when:** the question asks for Go-Back-N. There $2^n - 1$ is right.",
       "approach": "With $n$-bit sequence numbers there are $2^n$ numbers; in selective repeat the sender and receiver windows must not overlap after a wrap-around, so each window can be at most half the sequence space.",
       "concepts": [
         "Selective repeat ARQ",

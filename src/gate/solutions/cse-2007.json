@@ -4771,6 +4771,7 @@
       "verification": "Recomputed by machine: $11001001000 \\bmod_2 1001 = 011$, and $11001001011 \\bmod_2 1001 = 0$."
     },
     "cse-2007-cs-69": {
+      "shortcut": "Put in numbers: $K = R = 1$ and $Lt = 1$, so $a = 1$ and $W = 1 + 2a = 3$. Only option C has 3 inside the logarithm.\n\n- **Works when:** the options differ for the numbers you choose. Here they give 4, 2, 3 and 1.5.\n- **Fails when:** you compare the rounded values: $\\log_2 3$ and $\\log_2 4$ both round up to 2. Compare what is inside.",
       "approach": "For full utilisation the sender must keep sending until the first ACK returns: the window must cover one frame time plus the round-trip propagation. The sequence number field must be able to number that many frames.",
       "concepts": [
         "Sliding window protocol",
