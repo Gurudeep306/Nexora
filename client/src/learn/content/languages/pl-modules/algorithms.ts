@@ -182,15 +182,15 @@ export const circle: Algorithm = {
   inputs: [],
   code: {},
   run: (_inp, _lang, words = {}) => {
-    const w: Record<string, string> = { main: 'main.py', cart: 'cart.py', offers: 'offers.py', prices: 'prices.py', start: 'main', sum: 'pay', offer: 'offer', price: 'price', ...words }
+    const w: Record<string, string> = { main: 'main.py', cart: 'cart.py', offers: 'offers.py', prices: 'prices.py', start: 'main', sum: 'pay', offer: 'offer', price: 'price', takes: 'imports', ...words }
     return trace((t) => {
       const F = t.files('files', [{ id: 'main', name: w.main }, { id: 'cart', name: w.cart }, { id: 'offers', name: w.offers }, { id: 'prices', name: w.prices }])
       F.put('start', w.start, 'main').put('sum', w.sum, 'cart').put('price', w.price, 'cart').put('offer', w.offer, 'offers').link('start', 'sum')
       t.step('start', `${w.start} asks the cart what to pay.`)
       F.link('sum', 'offer', { role: 'active' })
-      t.step('there', `${w.sum} needs ${w.offer}, so ${w.cart} imports ${w.offers}.`)
+      t.step('there', `${w.sum} needs ${w.offer}, so ${w.cart} ${w.takes} ${w.offersHead ?? w.offers}.`)
       F.clear().link('offer', 'price', { role: 'active' })
-      t.step('back', `${w.offer} needs ${w.price}, so ${w.offers} imports ${w.cart}. A circle.`)
+      t.step('back', `${w.offer} needs ${w.price}, so ${w.offers} ${w.takes} ${w.cartHead ?? w.cart}. A circle.`)
       F.clear().role('sum', 'removed').role('offer', 'removed').link('sum', 'offer').link('offer', 'price')
       t.step('stuck', w.stuck ?? 'Which file is loaded first? Each one waits for the other.')
       t.ask({ q: 'Which one should move out?', answer: w.price, wrong: [w.sum, w.offer] })

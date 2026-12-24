@@ -28,11 +28,14 @@ const slips: PackSlips = {
     name: swap(right.order, ['sums.sort_by_key(|(_, sum)| Reverse(*sum))', 'sums.sort()'], ['use std::cmp::Reverse;\n', '']),
     small: swap(right.order, ['Reverse(*sum)', '*sum'], ['use std::cmp::Reverse;\n', '']),
     equal: swap(right.order, ['    sums.sort_by_key(', '    sums.reverse();\n    sums.sort_by_key(']),
+    single: swap(right.order, ['    sums.sort_by_key(|(_, sum)| Reverse(*sum));', '    sums.sort_by_key(|(name, _)| Reverse(expenses.iter().filter(|(category, _)| category == name).map(|(_, amount)| *amount).max()));']),
   },
   limits: {
     nolimit: swap(right.limits, ['unwrap_or(&sum)', 'unwrap_or(&0)']),
     at: swap(right.limits, ['unwrap_or(&sum)', 'unwrap_or(&(sum + 1))'], ['over > 0', 'over >= 0']),
     first: swap(right.limits, ['limits.insert(words[1].to_string(), amount)', 'limits.entry(words[1].to_string()).or_insert(amount)']),
+    shared: swap(right.limits, ['limits.get(&category)', 'limits.get("all")'], ['limits.insert(words[1].to_string(), amount)', 'limits.insert("all".to_string(), amount)']),
+    newest: swap(right.limits, ['        let over = sum - limits.get(&category).unwrap_or(&sum);', '        let last = expenses.iter().rev().find(|(name, _)| *name == category).unwrap().1;\n        let over = last - limits.get(&category).unwrap_or(&last);']),
   },
   count: {
     extra: swap(right.count, ['println!("lines {}", lines.len())', 'println!("lines {}", lines.len() + 1)']),
@@ -53,6 +56,8 @@ const slips: PackSlips = {
     late: swap(right.ignore, ['.filter(|word| !ignored.contains(word))', ''], ['names.truncate(TOP);\n', 'names.truncate(TOP);\n    names.retain(|word| !ignored.contains(word));\n']),
     gone: swap(right.ignore, ['            words += 1;', '            if ignored.contains(&word) {\n                continue;\n            }\n            words += 1;']),
     titled: swap(right.ignore, ['&lines.remove(0)', '&lines[0]'], ['let mut lines:', 'let lines:']),
+    one: swap(right.ignore, ['    let ignored = words_of(&lines.remove(0));', '    let mut ignored = words_of(&lines.remove(0));\n    ignored.truncate(1);']),
+    part: swap(right.ignore, ['!ignored.contains(word)', '!ignored.join(" ").contains(word.as_str())']),
   },
   where: {
     first: swap(right.where, ['on.last() != Some(&number)', 'on.is_empty()']),
@@ -73,6 +78,7 @@ const slips: PackSlips = {
     updown: swap(right.walk, ['\'n\' => (-1, 0)', '\'n\' => (1, 0)'], ['\'s\' => (1, 0)', '\'s\' => (-1, 0)']),
     through: swap(right.walk, ['        let next = cell(&grid, r + down, c + right);\n        if next == \'#\' {\n            continue;\n        }\n', '']),
     stops: swap(right.walk, ['continue;', 'break;']),
+    edges: swap(right.walk, ['    if r < 0 || r as usize == grid.len() || c < 0 || c as usize == grid[0].len() {\n        return \'#\';\n    }\n', '    if r < 0 || c < 0 {\n        return \'.\';\n    }\n    if r as usize == grid.len() || c as usize == grid[0].len() {\n        return \'#\';\n    }\n']),
   },
   coins: {
     all: swap(right.coins, ['        if next == \'o\' {\n            coins += 1;\n        }\n', ''], ['let mut coins = 0;', 'let coins = grid.iter().flatten().filter(|place| **place == \'o\').count();']),

@@ -18,6 +18,7 @@ const slips: PackSlips = {
   undo: {
     oldest: swap(right.undo, ['amounts.remove(amounts.size() - 1)', 'amounts.remove(0)']),
     all: swap(right.undo, ['if (!amounts.isEmpty()) amounts.remove(amounts.size() - 1);', 'amounts.clear();']),
+    nothing: swap(right.undo, ['if (!amounts.isEmpty()) amounts.remove', 'amounts.remove']),
   },
   groups: {
     alphabet: swap(right.groups, ['new LinkedHashMap<>()', 'new TreeMap<>()']),
@@ -28,11 +29,14 @@ const slips: PackSlips = {
     name: swap(right.order, ['b.getValue() - a.getValue()', 'a.getKey().compareTo(b.getKey())']),
     small: swap(right.order, ['b.getValue() - a.getValue()', 'a.getValue() - b.getValue()']),
     equal: swap(right.order, ['        ranked.sort(', '        Collections.reverse(ranked);\n        ranked.sort(']),
+    single: swap(right.order, ['        ranked.sort((a, b) -> b.getValue() - a.getValue());', '        Map<String, Integer> largest = new HashMap<>();\n        for (int i = 0; i < names.size(); i++) largest.merge(names.get(i), amounts.get(i), Math::max);\n        ranked.sort((a, b) -> largest.get(b.getKey()) - largest.get(a.getKey()));']),
   },
   limits: {
     nolimit: swap(right.limits, ['limits.getOrDefault(entry.getKey(), entry.getValue())', 'limits.getOrDefault(entry.getKey(), 0)']),
     at: swap(right.limits, ['limits.getOrDefault(entry.getKey(), entry.getValue())', 'limits.getOrDefault(entry.getKey(), entry.getValue() + 1)'], ['over > 0', 'over >= 0']),
     first: swap(right.limits, ['limits.put(name, amount)', 'limits.putIfAbsent(name, amount)']),
+    shared: swap(right.limits, ['limits.getOrDefault(entry.getKey(), entry.getValue())', 'limits.getOrDefault("all", entry.getValue())'], ['limits.put(name, amount)', 'limits.put("all", amount)']),
+    newest: swap(right.limits, ['            int over = entry.getValue() - limits.getOrDefault(entry.getKey(), entry.getValue());', '            int last = amounts.get(names.lastIndexOf(entry.getKey()));\n            int over = last - limits.getOrDefault(entry.getKey(), last);']),
   },
   count: {
     extra: swap(right.count, ['int lines = 0;', 'int lines = 1;']),
@@ -53,6 +57,8 @@ const slips: PackSlips = {
     late: swap(right.ignore, ['        names.removeAll(ignored);\n', ''], ['        return names.subList(0, Math.min(TOP, names.size()));', '        List<String> best = new ArrayList<>(names.subList(0, Math.min(TOP, names.size())));\n        best.removeAll(ignored);\n        return best;']),
     gone: swap(right.ignore, ['                words++;', '                if (ignored.contains(word)) continue;\n                words++;']),
     titled: swap(right.ignore, ['        while (in.hasNextLine())', '        lines++;\n        for (String word : ignored) {\n            words++;\n            counts.merge(word, 1, Integer::sum);\n        }\n        while (in.hasNextLine())']),
+    one: swap(right.ignore, ['names.removeAll(ignored)', 'names.removeAll(ignored.subList(0, Math.min(1, ignored.size())))']),
+    part: swap(right.ignore, ['names.removeAll(ignored)', 'names.removeIf(word -> String.join(" ", ignored).contains(word))']),
   },
   where: {
     first: swap(right.where, ['foundOn.computeIfAbsent(word, w -> new LinkedHashSet<>()).add(lines)', 'foundOn.putIfAbsent(word, Set.of(lines))']),
@@ -73,6 +79,7 @@ const slips: PackSlips = {
     updown: swap(right.walk, ['\'n\', new int[] {-1, 0}', '\'n\', new int[] {1, 0}'], ['\'s\', new int[] {1, 0}', '\'s\', new int[] {-1, 0}']),
     through: swap(right.walk, ['            if (!canEnter(grid, r + down, c + right)) continue;\n', '']),
     stops: swap(right.walk, [') continue;', ') break;']),
+    edges: swap(right.walk, ['        if (r < 0 || r == grid.length || c < 0 || c == grid[0].length) return false;', '        if (r == grid.length || c == grid[0].length) return false;\n        if (r < 0 || c < 0) return true;']),
   },
   coins: {
     all: swap(right.coins, ['            if (grid[r][c] == \'o\') coins++;\n', ''], ['        int coins = 0;\n', '        int coins = 0;\n        for (char[] row : grid) {\n            for (char place : row) if (place == \'o\') coins++;\n        }\n']),

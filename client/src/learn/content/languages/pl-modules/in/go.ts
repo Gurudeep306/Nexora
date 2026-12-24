@@ -117,24 +117,27 @@ go build                          // @again
     'pl-mod-circle': {
       code: prog`
 // main.go
-import "shop/cart"               // @start
+import "shop/cart"    // @start
 
 // cart/cart.go
-import "shop/offers"             // @there
-func Price() int { return 200 }  // @look
+import "shop/offers"  // @there
+func Price() int { return 200 }
 func Pay() int {
 	return Price() -
 		offers.Offer()
 }
-
+@@ back
 // offers/offers.go
 import "shop/cart"               // @back,stuck
 func Offer() int {
 	return cart.Price() / 10
 }
+
+// cart/cart.go
+func Price() int { return 200 }  // @look
 @@ move
-// main.go
-import "shop/cart"
+// prices/prices.go
+func Price() int { return 200 }  // @move,done
 
 // cart/cart.go
 import "shop/offers"
@@ -149,9 +152,6 @@ import "shop/prices"
 func Offer() int {
 	return prices.Price() / 10
 }
-
-// prices/prices.go
-func Price() int { return 200 }  // @move,done
 `,
       words: { main: 'main.go', cart: 'cart/cart.go', offers: 'offers/offers.go', prices: 'prices/prices.go', sum: 'Pay', offer: 'Offer', price: 'Price', stuck: 'Each waits for the other. Go refuses: import cycle not allowed.' },
     },

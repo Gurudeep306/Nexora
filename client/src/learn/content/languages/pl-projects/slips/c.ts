@@ -28,11 +28,14 @@ const slips: PackSlips = {
     name: swap(right.order, ['        int best = largest(sums, group_count);', '        int best = -1;\n        for (int k = 0; k < group_count; k++) {\n            if (sums[k] > 0 && (best < 0 || strcmp(groups[k], groups[best]) < 0)) best = k;\n        }'], ['int largest(const int sums[], int count) {\n    int best = 0;\n    for (int i = 1; i < count; i++) {\n        if (sums[i] > sums[best]) best = i;\n    }\n    return best;\n}\n\n', '']),
     small: swap(right.order, ['sums[i] > sums[best]', 'sums[i] < sums[best]'], ['sums[best] = 0; // printed', 'sums[best] = 1000000; // printed']),
     equal: swap(right.order, ['sums[i] > sums[best]', 'sums[i] >= sums[best]']),
+    single: swap(right.order, ['        sums[at] += amounts[i];', '        sums[at] += amounts[i];\n        if (amounts[i] > most[at]) most[at] = amounts[i];'], ['    int sums[MOST] = {0};', '    int sums[MOST] = {0};\n    int most[MOST] = {0};'], ['largest(sums, group_count)', 'largest(most, group_count)'], ['sums[best] = 0; // printed', 'most[best] = 0; // printed']),
   },
   limits: {
     nolimit: swap(right.limits, ['    int limits[MOST];', '    int limits[MOST] = {0};'], ['at < limit_count && sums[best]', 'sums[best]']),
     at: swap(right.limits, ['sums[best] > limits[at]', 'sums[best] >= limits[at]']),
     first: swap(right.limits, ['            if (at == limit_count) strcpy(limited[limit_count++], name);\n            limits[at] = amount;', '            if (at < limit_count) continue;\n            strcpy(limited[limit_count++], name);\n            limits[at] = amount;']),
+    shared: swap(right.limits, ['find(limited, limit_count, groups[best])', 'limit_count - 1']),
+    newest: swap(right.limits, ['        if (at < limit_count && sums[best] > limits[at]) {\n            printf(" over by %d", sums[best] - limits[at]);', '        int last = 0;\n        for (int k = 0; k < count; k++) {\n            if (strcmp(names[k], groups[best]) == 0) last = amounts[k];\n        }\n        if (at < limit_count && last > limits[at]) {\n            printf(" over by %d", last - limits[at]);']),
   },
   count: {
     extra: swap(right.count, ['int lines = 0;', 'int lines = 1;']),
@@ -53,6 +56,8 @@ const slips: PackSlips = {
     late: swap(right.ignore, ['    for (int i = 0; i < ignored_count; i++) {\n        int at = find(different, size, ignored[i]);\n        if (at < size) counts[at] = 0; // never one of the most used\n    }\n', ''], ['        printf("%s %d\\n", different[best], counts[best]);', '        if (find(ignored, ignored_count, different[best]) == ignored_count) printf("%s %d\\n", different[best], counts[best]);']),
     gone: swap(right.ignore, ['            words++;\n', '            if (find(ignored, ignored_count, word) < ignored_count) continue;\n            words++;\n']),
     titled: swap(right.ignore, ['fgets(line, sizeof line, stdin);\n    for', 'fgets(line, sizeof line, stdin);\n    lines++;\n    for'], ['        strcpy(ignored[ignored_count++], word);', '        strcpy(ignored[ignored_count++], word);\n        strcpy(different[size], word);\n        counts[size++] = 1;\n        words++;']),
+    one: swap(right.ignore, ['        strcpy(ignored[ignored_count++], word);', '        strcpy(ignored[ignored_count++], word);\n        break;']),
+    part: swap(right.ignore, ['        int at = find(different, size, ignored[i]);\n        if (at < size) counts[at] = 0; // never one of the most used', '        for (int at = 0; at < size; at++) {\n            if (strstr(ignored[i], different[at])) counts[at] = 0;\n        }']),
   },
   where: {
     first: swap(right.where, ['seen == 0 || found_on[at][seen - 1] != lines', 'seen == 0']),
@@ -73,6 +78,7 @@ const slips: PackSlips = {
     updown: swap(right.walk, ['{-1, 0, 1, 0}', '{1, 0, -1, 0}']),
     through: swap(right.walk, ['        if (!can_enter(grid, rows, r + down, c + right)) continue;\n', '']),
     stops: swap(right.walk, [') continue;', ') break;']),
+    edges: swap(right.walk, ['    if (r < 0 || r == rows || c < 0 || grid[r][c] == \'\\0\') return 0;', '    if (r < 0 || c < 0) return 1;\n    if (r == rows || grid[r][c] == \'\\0\') return 0;']),
   },
   coins: {
     all: swap(right.coins, ['        if (grid[r][c] == \'o\') coins++;\n', ''], ['    int coins = 0;\n', '    int coins = 0;\n    for (int i = 0; i < rows; i++) {\n        for (int k = 0; grid[i][k] != \'\\0\'; k++) coins += grid[i][k] == \'o\';\n    }\n']),

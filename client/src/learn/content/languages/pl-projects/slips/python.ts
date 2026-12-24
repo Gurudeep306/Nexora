@@ -18,6 +18,7 @@ const slips: PackSlips = {
   undo: {
     oldest: swap(right.undo, ['expenses.pop()', 'expenses.pop(0)']),
     all: swap(right.undo, ['expenses.pop()', 'expenses.clear()']),
+    nothing: swap(right.undo, ['        if expenses:\n            expenses.pop()\n', '        expenses.pop()\n']),
   },
   groups: {
     alphabet: swap(right.groups, ['for category in sums:', 'for category in sorted(sums):']),
@@ -28,11 +29,14 @@ const slips: PackSlips = {
     name: swap(right.order, ['sorted(sums, key=sums.get, reverse=True)', 'sorted(sums)']),
     small: swap(right.order, [', reverse=True', '']),
     equal: swap(right.order, ['sorted(sums, key=sums.get, reverse=True)', 'reversed(sorted(sums, key=sums.get))']),
+    single: swap(right.order, ['    for category in sorted(sums, key=sums.get, reverse=True):', '    largest = {}\n    for category, amount in expenses:\n        largest[category] = max(amount, largest.get(category, 0))\n    for category in sorted(sums, key=largest.get, reverse=True):']),
   },
   limits: {
     nolimit: swap(right.limits, ['limits.get(category, sums[category])', 'limits.get(category, 0)']),
     at: swap(right.limits, ['limits.get(category, sums[category])', 'limits.get(category, sums[category] + 1)'], ['over > 0', 'over >= 0']),
     first: swap(right.limits, ['limits[command[1]] = int(command[2])', 'limits.setdefault(command[1], int(command[2]))']),
+    shared: swap(right.limits, ['limits.get(category, sums[category])', 'limits.get("all", sums[category])'], ['limits[command[1]] = int', 'limits["all"] = int']),
+    newest: swap(right.limits, ['        over = sums[category] - limits.get(category, sums[category])', '        last = [amount for name, amount in expenses if name == category][-1]\n        over = last - limits.get(category, last)']),
   },
   count: {
     extra: swap(right.count, ['.splitlines()', '.split("\\n")']),
@@ -53,6 +57,8 @@ const slips: PackSlips = {
     late: swap(right.ignore, ['[word for word in counts if word not in ignored]', 'list(counts)'], ['return ranked[:TOP]', 'return [word for word in ranked[:TOP] if word not in ignored]']),
     gone: swap(right.ignore, ['        counts[word] = counts.get(word, 0) + 1', '        if word not in ignored:\n            counts[word] = counts.get(word, 0) + 1']),
     titled: swap(right.ignore, ['lines.pop(0)', 'lines[0]']),
+    one: swap(right.ignore, ['words_of(lines.pop(0))', 'words_of(lines.pop(0))[:1]']),
+    part: swap(right.ignore, ['words_of(lines.pop(0))', '" ".join(words_of(lines.pop(0)))']),
   },
   where: {
     first: swap(right.where, ['        if number not in found_on[word]:', '        if not found_on[word]:']),
@@ -73,6 +79,7 @@ const slips: PackSlips = {
     updown: swap(right.walk, ['"n": (-1, 0)', '"n": (1, 0)'], ['"s": (1, 0)', '"s": (-1, 0)']),
     through: swap(right.walk, ['    if not can_enter(grid, r + down, c + right):\n        continue\n', '']),
     stops: swap(right.walk, ['        continue', '        break']),
+    edges: swap(right.walk, ['r < 0 or r == len(grid) or c < 0 or c == len(grid[0])', 'r == len(grid) or c == len(grid[0])']),
   },
   coins: {
     all: swap(right.coins, ['    if grid[r][c] == "o":\n        coins += 1\n', ''], ['coins = 0\n', 'coins = sum(row.count("o") for row in grid)\n']),

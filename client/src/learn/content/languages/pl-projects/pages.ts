@@ -67,6 +67,7 @@ const ledger: Page = {
       slips: [
         { id: 'oldest', out: ['total 5\n', 'total 5\n', 'refused -5\ntotal 0\n'], say: 'The first expense is gone, and the newest is still there. At which end do new ones arrive?' },
         { id: 'all', out: ['total 0\n', 'total 5\n', 'refused -5\ntotal 0\n'], say: 'One `undo` took everything back. Each should take one expense.' },
+        { id: 'nothing', langs: ['python', 'java', 'go'], out: ['total 120\n', { stops: { python: 'IndexError', java: 'IndexOutOfBounds', go: 'out of range' } }, 'refused -5\ntotal 0\n'], say: 'It stops when nothing is left to take back. Look into the list before you take from it.' },
       ],
     },
     {
@@ -149,6 +150,7 @@ const report: Page = {
         { id: 'small', out: ['food 10\ntea 70\nbus 120\ntotal 200\n', 'a 1\nc 5\nb 5\nd 9\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'In order, but the smallest is on top. Which way round do you compare?' },
         { id: 'equal', out: ['bus 120\ntea 70\nfood 10\ntotal 200\n', 'd 9\nb 5\nc 5\na 1\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'c and b are equal, and they changed places. c came first.' },
         { id: 'name', out: ['bus 120\nfood 10\ntea 70\ntotal 200\n', 'a 1\nb 5\nc 5\nd 9\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'That is the order of the alphabet. Which of the two do you compare, the name or the sum?' },
+        { id: 'single', out: ['tea 70\nbus 120\nfood 10\ntotal 200\n', 'd 9\nc 5\nb 5\na 1\ntotal 20\n', 'tea 3\ntotal 3\n'], say: 'tea has the largest single expense, but bus has the largest sum. Which one is compared?' },
       ],
     },
     {
@@ -180,6 +182,8 @@ const report: Page = {
         { id: 'at', out: ['food 120 over by 20\nbus 40\ntea 5\ntotal 165\n', 'tea 50 over by 0\ntotal 50\n', 'a 30 over by 5\nb 9\ntotal 39\n'], say: '50 out of 50 is all used, but not over. What does your comparison say when both are equal?' },
         { id: 'first', out: ['food 120 over by 20\nbus 40\ntea 5\ntotal 165\n', 'tea 50\ntotal 50\n', 'a 30 over by 20\nb 9\ntotal 39\n'], say: 'The first limit of a is used, 10. The later one, 25, should have replaced it.' },
         { id: 'nolimit', out: ['food 120 over by 20\nbus 40\ntea 5 over by 5\ntotal 165\n', 'tea 50\ntotal 50\n', 'a 30 over by 5\nb 9 over by 9\ntotal 39\n'], say: 'Nobody set a limit for tea, and it is over by 5. No limit is not the same as a limit of 0.' },
+        { id: 'shared', out: ['food 120 over by 70\nbus 40\ntea 5\ntotal 165\n', 'tea 50 over by 45\ntotal 50\n', 'a 30 over by 5\nb 9\ntotal 39\n'], say: 'food is held to 50, and that is the limit of bus. How many limits does your program keep?' },
+        { id: 'newest', out: ['food 120\nbus 40\ntea 5\ntotal 165\n', 'tea 50\ntotal 50\n', 'a 30 over by 5\nb 9\ntotal 39\n'], say: 'food is 120 with a limit of 100, and nothing is said. Do you compare the sum, or only the last expense?' },
       ],
     },
     {
@@ -333,12 +337,15 @@ const lines: Page = {
       tests: [
         { input: 'The, is\nthe sea is the sea\nthe big he\n', output: 'lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\nhe 1\n' },
         { input: '\nb a b\n', output: 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n' },
+        { input: 'a the\nthe a the sea a the\nbig sea\n', output: 'lines 2\nwords 8\ndifferent 4\nsea 2\nbig 1\n' },
       ],
       hints: ['Take the first line away before the loop starts.', 'Clean its words like all the others.', 'Leave them out when you choose the top three, not when you count.'],
       slips: [
-        { id: 'gone', out: ['lines 2\nwords 4\ndifferent 3\nsea 2\nbig 1\nhe 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n'], say: 'The top is right, but `words` got smaller. Those words still belong to the text.' },
-        { id: 'titled', out: ['lines 3\nwords 10\ndifferent 5\nsea 2\nbig 1\nhe 1\n', 'lines 2\nwords 3\ndifferent 2\nb 2\na 1\n'], say: 'One line too many. The first line was counted as text.' },
-        { id: 'late', out: ['lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n'], say: 'Only two words, and there is room for three. What comes first: choosing three, or leaving some out?' },
+        { id: 'gone', out: ['lines 2\nwords 4\ndifferent 3\nsea 2\nbig 1\nhe 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 3\ndifferent 2\nsea 2\nbig 1\n'], say: 'The top is right, but `words` got smaller. Those words still belong to the text.' },
+        { id: 'titled', out: ['lines 3\nwords 10\ndifferent 5\nsea 2\nbig 1\nhe 1\n', 'lines 2\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 3\nwords 10\ndifferent 4\nsea 2\nbig 1\n'], say: 'One line too many. The first line was counted as text.' },
+        { id: 'late', out: ['lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 8\ndifferent 4\nsea 2\n'], say: 'Only two words, and there is room for three. What comes first: choosing three, or leaving some out?' },
+        { id: 'one', out: ['lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\nhe 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 8\ndifferent 4\nthe 3\nsea 2\nbig 1\n'], say: 'In the last test, a is left out and the is still there. The first line can hold more than one word.' },
+        { id: 'part', out: ['lines 2\nwords 8\ndifferent 5\nsea 2\nbig 1\n', 'lines 1\nwords 3\ndifferent 2\nb 2\na 1\n', 'lines 2\nwords 8\ndifferent 4\nsea 2\nbig 1\n'], say: 'he is missing, and nobody asked for that. It is a part of the. Compare whole words.' },
       ],
     },
     { t: 'arrange', id: 'best', title: 'The winner', goal: 'Print the word with the largest count. Of equal ones, the first in the alphabet.' },
@@ -458,12 +465,14 @@ const map: Page = {
         { input: '3\n#####\n#@..#\n#####\nee\n', output: 'at 2 4\n' },
         { input: '3\n#####\n#@..#\n#####\neeen\n', output: 'at 2 4\n' },
         { input: '2\n@.\n..\nnwssee\n', output: 'at 2 2\n' },
+        { input: '1\n@..\nw\n', output: 'at 1 1\n' },
       ],
       hints: ['Work out the new place first, and don’t go there yet.', 'Write a function that says whether a place can be entered: on the map, and no wall.', 'If not, stay, and go on with the next move.'],
       slips: [
-        { id: 'through', out: ['at 2 4\n', 'at 1 5\n', 'at 2 2\n'], say: 'You walked into the wall. Look at the new place before you move.' },
-        { id: 'stops', out: ['at 2 4\n', 'at 2 4\n', 'at 1 1\n'], say: 'The first bump ends the whole game. Only that one move should be lost.' },
-        { id: 'updown', out: ['at 2 4\n', 'at 2 4\n', 'at 1 2\n'], say: 'North and south are changed over. Row 1 is at the top, so north makes the row smaller.' },
+        { id: 'through', out: ['at 2 4\n', 'at 1 5\n', 'at 2 2\n', 'at 1 0\n'], say: 'You walked into the wall. Look at the new place before you move.' },
+        { id: 'stops', out: ['at 2 4\n', 'at 2 4\n', 'at 1 1\n', 'at 1 1\n'], say: 'The first bump ends the whole game. Only that one move should be lost.' },
+        { id: 'updown', out: ['at 2 4\n', 'at 2 4\n', 'at 1 2\n', 'at 1 1\n'], say: 'North and south are changed over. Row 1 is at the top, so north makes the row smaller.' },
+        { id: 'edges', out: ['at 2 4\n', 'at 2 4\n', 'at 2 2\n', 'at 1 0\n'], say: 'There is no column 0. A map has four edges: do you stop at the one on the west?' },
       ],
     },
     { t: 'breakit', id: 'edge', title: 'A row of two', say: 'Three steps east from the first place. It should print `at 2`.' },

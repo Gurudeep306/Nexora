@@ -18,6 +18,7 @@ const slips: PackSlips = {
   undo: {
     oldest: swap(right.undo, ['amounts[:len(amounts)-1]', 'amounts[1:]']),
     all: swap(right.undo, ['amounts[:len(amounts)-1]', 'nil']),
+    nothing: swap(right.undo, ['\t\t\tif len(amounts) > 0 {\n\t\t\t\tamounts = amounts[:len(amounts)-1]\n\t\t\t}\n', '\t\t\tamounts = amounts[:len(amounts)-1]\n']),
   },
   groups: {
     alphabet: swap(right.groups, ['\torder, sums := byCategory(names, amounts)\n', '\torder, sums := byCategory(names, amounts)\n\tsort.Strings(order)\n'], ['import "fmt"', 'import (\n\t"fmt"\n\t"sort"\n)']),
@@ -28,11 +29,14 @@ const slips: PackSlips = {
     name: swap(right.order, ['\tsort.SliceStable(order, func(i, j int) bool { return sums[order[i]] > sums[order[j]] })', '\tsort.Strings(order)']),
     small: swap(right.order, ['sums[order[i]] > sums[order[j]]', 'sums[order[i]] < sums[order[j]]']),
     equal: swap(right.order, ['\tsort.SliceStable(order, func(i, j int) bool { return sums[order[i]] > sums[order[j]] })', '\tslices.Reverse(order)\n\tsort.SliceStable(order, func(i, j int) bool { return sums[order[i]] > sums[order[j]] })'], ['\t"sort"', '\t"slices"\n\t"sort"']),
+    single: swap(right.order, ['\tsort.SliceStable(order, func(i, j int) bool { return sums[order[i]] > sums[order[j]] })', '\tlargest := map[string]int{}\n\tfor i, name := range names {\n\t\tlargest[name] = max(largest[name], amounts[i])\n\t}\n\tsort.SliceStable(order, func(i, j int) bool { return largest[order[i]] > largest[order[j]] })']),
   },
   limits: {
     nolimit: swap(right.limits, ['limit, set := limits[category]; set && sums', 'limit := limits[category]; sums']),
     at: swap(right.limits, ['sums[category] > limit', 'sums[category] >= limit']),
     first: swap(right.limits, ['\t\t\tlimits[name] = amount', '\t\t\tif limits[name] == 0 {\n\t\t\t\tlimits[name] = amount\n\t\t\t}']),
+    shared: swap(right.limits, ['limits[category]; set', 'limits["all"]; set'], ['limits[name] = amount', 'limits["all"] = amount']),
+    newest: swap(right.limits, ['\t\tif limit, set := limits[category]; set && sums[category] > limit {\n\t\t\tfmt.Print(" over by ", sums[category]-limit)', '\t\tlast := 0\n\t\tfor i, name := range names {\n\t\t\tif name == category {\n\t\t\t\tlast = amounts[i]\n\t\t\t}\n\t\t}\n\t\tif limit, set := limits[category]; set && last > limit {\n\t\t\tfmt.Print(" over by ", last-limit)']),
   },
   count: {
     extra: swap(right.count, ['lines := 0', 'lines := 1']),
@@ -53,6 +57,8 @@ const slips: PackSlips = {
     late: swap(right.ignore, ['\t\tif !ignored[word] {\n\t\t\tnames = append(names, word)\n\t\t}\n', '\t\tnames = append(names, word)\n'], ['\treturn names[:min(top, len(names))]\n', '\tleft := []string{}\n\tfor _, word := range names[:min(top, len(names))] {\n\t\tif !ignored[word] {\n\t\t\tleft = append(left, word)\n\t\t}\n\t}\n\treturn left\n']),
     gone: swap(right.ignore, ['\t\t\twords++', '\t\t\tif ignored[word] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\twords++']),
     titled: swap(right.ignore, ['\tfor in.Scan() {', '\tlines++\n\tfor word := range ignored {\n\t\twords++\n\t\tcounts[word]++\n\t}\n\tfor in.Scan() {']),
+    one: swap(right.ignore, ['\t\tignored[word] = true\n', '\t\tignored[word] = true\n\t\tbreak\n']),
+    part: swap(right.ignore, ['\t\tif !ignored[word] {', '\t\tpart := false\n\t\tfor long := range ignored {\n\t\t\tpart = part || strings.Contains(long, word)\n\t\t}\n\t\tif !part {']),
   },
   where: {
     first: swap(right.where, ['len(on) == 0 || on[len(on)-1] != lines', 'len(on) == 0']),
@@ -73,6 +79,7 @@ const slips: PackSlips = {
     updown: swap(right.walk, ['\'n\': {-1, 0}', '\'n\': {1, 0}'], ['\'s\': {1, 0}', '\'s\': {-1, 0}']),
     through: swap(right.walk, ['\t\tif !canEnter(grid, r+down, c+right) {\n\t\t\tcontinue\n\t\t}\n', '']),
     stops: swap(right.walk, ['continue', 'break']),
+    edges: swap(right.walk, ['\tif r < 0 || r == len(grid) || c < 0 || c == len(grid[0]) {\n\t\treturn false\n\t}\n', '\tif r == len(grid) || c == len(grid[0]) {\n\t\treturn false\n\t}\n\tif r < 0 || c < 0 {\n\t\treturn true\n\t}\n']),
   },
   coins: {
     all: swap(right.coins, ['\t\tif grid[r][c] == \'o\' {\n\t\t\tcoins++\n\t\t}\n', ''], ['\tcoins := 0\n', '\tcoins := 0\n\tfor _, row := range grid {\n\t\tcoins += strings.Count(string(row), "o")\n\t}\n']),

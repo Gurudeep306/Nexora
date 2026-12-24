@@ -28,11 +28,14 @@ const slips: PackSlips = {
     name: swap(right.order, ['return a.second > b.second;', 'return a.first < b.first;']),
     small: swap(right.order, ['a.second > b.second', 'a.second < b.second']),
     equal: swap(right.order, ['    std::stable_sort(sums', '    std::reverse(sums.begin(), sums.end());\n    std::stable_sort(sums']),
+    single: swap(right.order, ['    std::stable_sort(sums.begin(), sums.end(), [](const auto& a, const auto& b) { return a.second > b.second; });', '    const auto largest = [&](const std::string& name) {\n        int most = 0;\n        for (const auto& [category, amount] : expenses) {\n            if (category == name) most = std::max(most, amount);\n        }\n        return most;\n    };\n    std::stable_sort(sums.begin(), sums.end(), [&](const auto& a, const auto& b) { return largest(a.first) > largest(b.first); });']),
   },
   limits: {
     nolimit: swap(right.limits, ['limits.count(category) && sum', 'sum']),
     at: swap(right.limits, ['sum > limits[category]', 'sum >= limits[category]']),
     first: swap(right.limits, ['limits[name] = amount', 'limits.insert({name, amount})']),
+    shared: swap(right.limits, ['limits[name] = amount', 'limits["all"] = amount'], ['limits.count(category) && sum > limits[category]', 'limits.count("all") && sum > limits["all"]'], ['sum - limits[category]', 'sum - limits["all"]']),
+    newest: swap(right.limits, ['        if (limits.count(category) && sum > limits[category]) {\n            std::cout << " over by " << sum - limits[category];', '        int last = 0;\n        for (const auto& [name, amount] : expenses) {\n            if (name == category) last = amount;\n        }\n        if (limits.count(category) && last > limits[category]) {\n            std::cout << " over by " << last - limits[category];']),
   },
   count: {
     extra: swap(right.count, ['int lines = 0;', 'int lines = 1;']),
@@ -53,6 +56,8 @@ const slips: PackSlips = {
     late: swap(right.ignore, ['if (!ignored.count(word)) names', 'names'], ['names.resize(TOP);\n', 'names.resize(TOP);\n    std::erase_if(names, [&](const auto& word) { return ignored.count(word) > 0; });\n']),
     gone: swap(right.ignore, ['            words++;', '            if (ignored.count(word)) continue;\n            words++;']),
     titled: swap(right.ignore, ['    const std::set<std::string> ignored(first.begin(), first.end());', '    const std::set<std::string> ignored(first.begin(), first.end());\n    lines++;\n    for (const std::string& word : first) {\n        words++;\n        counts[word]++;\n    }']),
+    one: swap(right.ignore, ['ignored(first.begin(), first.end());', 'ignored(first.begin(), first.empty() ? first.end() : first.begin() + 1);']),
+    part: swap(right.ignore, ['        if (!ignored.count(word)) names.push_back(word);', '        bool part = false;\n        for (const std::string& whole : ignored) part = part || whole.find(word) != std::string::npos;\n        if (!part) names.push_back(word);']),
   },
   where: {
     first: swap(right.where, ['            found_on[word].insert(lines);', '            if (found_on[word].empty()) found_on[word].insert(lines);']),
@@ -73,6 +78,7 @@ const slips: PackSlips = {
     updown: swap(right.walk, ['{\'n\', {-1, 0}}', '{\'n\', {1, 0}}'], ['{\'s\', {1, 0}}', '{\'s\', {-1, 0}}']),
     through: swap(right.walk, ['        if (!can_enter(grid, r + down, c + right)) continue;\n', '']),
     stops: swap(right.walk, [') continue;', ') break;']),
+    edges: swap(right.walk, ['    if (r < 0 || r == rows || c < 0 || c == columns) return false;', '    if (r == rows || c == columns) return false;\n    if (r < 0 || c < 0) return true;']),
   },
   coins: {
     all: swap(right.coins, ['        if (grid[r][c] == \'o\') coins++;\n', ''], ['    int coins = 0;\n', '    int coins = 0;\n    for (const std::string& row : grid) {\n        for (char place : row) coins += place == \'o\';\n    }\n']),

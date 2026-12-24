@@ -23,7 +23,8 @@ const pack: LangPack = {
 fn tax(amount: i32) -> i32 {
   amount * 5 / 100
 }
-fn total(price: i32, n: i32) -> i32 {
+fn total(price: i32,
+         n: i32) -> i32 {
   let amount = price * n;
   amount + tax(amount)
 }
@@ -103,23 +104,26 @@ cargo build                    // @again
     'pl-mod-circle': {
       code: prog`
 // main.rs
-println!("{}", cart::pay());   // @start
+println!("{}", cart::pay());  // @start
 
 // cart.rs
-use crate::offers;             // @there
-pub fn price() -> i32 { 200 }  // @look
+use crate::offers;            // @there
+pub fn price() -> i32 { 200 }
 pub fn pay() -> i32 {
   price() - offers::offer()
 }
-
+@@ back
 // offers.rs
 use crate::cart;               // @back,stuck
 pub fn offer() -> i32 {
   cart::price() / 10
 }
+
+// cart.rs
+pub fn price() -> i32 { 200 }  // @look
 @@ move
-// main.rs
-println!("{}", cart::pay());
+// prices.rs
+pub fn price() -> i32 { 200 }  // @move,done
 
 // cart.rs
 use crate::offers;
@@ -134,9 +138,6 @@ use crate::prices;
 pub fn offer() -> i32 {
   prices::price() / 10
 }
-
-// prices.rs
-pub fn price() -> i32 { 200 }  // @move,done
 `,
       words: { main: 'main.rs', cart: 'cart.rs', offers: 'offers.rs', prices: 'prices.rs', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },

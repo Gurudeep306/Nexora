@@ -111,35 +111,37 @@ export function total(p, n) { … }   // @keep
     'pl-mod-circle': {
       code: prog`
 // main.mjs
-import { pay } from './cart.mjs'    // @start
+import { pay } from './cart.mjs'  // @start
 
 // cart.mjs
-import { offer }                    // @there
-  from './offers.mjs'               // @there
-export const price = 200            // @look
+import { offer }                  // @there
+  from './offers.mjs'             // @there
+export const price = 200
 export const pay =
   () => price - offer
-
+@@ back
 // offers.mjs
 import { price } from './cart.mjs'  // @back,stuck
 export const offer = price / 10
+
+// cart.mjs
+export const price = 200            // @look
 @@ move
-// main.mjs
-import { pay } from './cart.mjs'
+// prices.mjs
+export const price = 200  // @move,done
 
 // cart.mjs
 import { offer }
   from './offers.mjs'
-import { price } from './prices.mjs'
+import { price }
+  from './prices.mjs'
 export const pay =
   () => price - offer
 
 // offers.mjs
-import { price } from './prices.mjs'
+import { price }
+  from './prices.mjs'
 export const offer = price / 10
-
-// prices.mjs
-export const price = 200            // @move,done
 `,
       words: { main: 'main.mjs', cart: 'cart.mjs', offers: 'offers.mjs', prices: 'prices.mjs', stuck: 'offers.mjs reads price before cart.mjs has run: ReferenceError.' },
     },

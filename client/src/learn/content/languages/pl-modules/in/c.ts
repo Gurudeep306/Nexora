@@ -121,23 +121,26 @@ gcc main.o prices.o -o shop        // @done
     'pl-mod-circle': {
       code: prog`
 // main.c
-#include "cart.h"                // @start
+#include "cart.h"    // @start
 
 // cart.c
-#include "offers.h"              // @there
-int price(void) { return 200; }  // @look
+#include "offers.h"  // @there
+int price(void) { return 200; }
 int pay(void) {
   return price() - offer();
 }
-
+@@ back
 // offers.c
 #include "cart.h"                // @back,stuck
 int offer(void) {
   return price() / 10;
 }
+
+// cart.c
+int price(void) { return 200; }  // @look
 @@ move
-// main.c
-#include "cart.h"
+// prices.c
+int price(void) { return 200; }  // @move,done
 
 // cart.c
 #include "offers.h"
@@ -151,11 +154,8 @@ int pay(void) {
 int offer(void) {
   return price() / 10;
 }
-
-// prices.c
-int price(void) { return 200; }  // @move,done
 `,
-      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', stuck: 'It builds, but neither file can be used or tested without the other.' },
+      words: { main: 'main.c', cart: 'cart.c', offers: 'offers.c', prices: 'prices.c', takes: 'includes', cartHead: 'cart.h', offersHead: 'offers.h', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {

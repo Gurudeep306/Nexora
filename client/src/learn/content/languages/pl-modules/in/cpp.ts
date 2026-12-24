@@ -123,23 +123,26 @@ g++ main.o prices.o -o shop  // @done
     'pl-mod-circle': {
       code: prog`
 // main.cpp
-#include "cart.hpp"          // @start
+#include "cart.hpp"    // @start
 
 // cart.cpp
-#include "offers.hpp"        // @there
-int price() { return 200; }  // @look
+#include "offers.hpp"  // @there
+int price() { return 200; }
 int pay() {
   return price() - offer();
 }
-
+@@ back
 // offers.cpp
-#include "cart.hpp"          // @back,stuck
+#include "cart.hpp"                // @back,stuck
 int offer() {
   return price() / 10;
 }
+
+// cart.cpp
+int price() { return 200; }  // @look
 @@ move
-// main.cpp
-#include "cart.hpp"
+// prices.cpp
+int price() { return 200; }  // @move,done
 
 // cart.cpp
 #include "offers.hpp"
@@ -153,11 +156,8 @@ int pay() {
 int offer() {
   return price() / 10;
 }
-
-// prices.cpp
-int price() { return 200; }  // @move,done
 `,
-      words: { main: 'main.cpp', cart: 'cart.cpp', offers: 'offers.cpp', prices: 'prices.cpp', stuck: 'It builds, but neither file can be used or tested without the other.' },
+      words: { main: 'main.cpp', cart: 'cart.cpp', offers: 'offers.cpp', prices: 'prices.cpp', takes: 'includes', cartHead: 'cart.hpp', offersHead: 'offers.hpp', stuck: 'It builds, but neither file can be used or tested without the other.' },
     },
   },
   syntax: {

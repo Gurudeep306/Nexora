@@ -96,16 +96,19 @@ from cart import pay      # @start
 
 # cart.py
 from offers import offer  # @there
-def price(): return 200   # @look
+def price(): return 200
 def pay():
   return price() - offer()
-
+@@ back
 # offers.py
-from cart import price    # @back,stuck
+from cart import price   # @back,stuck
 def offer(): return price() // 10
+
+# cart.py
+def price(): return 200  # @look
 @@ move
-# main.py
-from cart import pay
+# prices.py
+def price(): return 200  # @move,done
 
 # cart.py
 from offers import offer
@@ -116,9 +119,6 @@ def pay():
 # offers.py
 from prices import price
 def offer(): return price() // 10
-
-# prices.py
-def price(): return 200   # @move,done
 `,
       words: { main: 'main.py', cart: 'cart.py', offers: 'offers.py', prices: 'prices.py', stuck: 'cart.py is only half loaded, so price is not there yet: ImportError.' },
     },

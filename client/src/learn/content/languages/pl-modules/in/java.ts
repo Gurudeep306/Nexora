@@ -26,7 +26,8 @@ const pack: LangPack = {
 static int tax(int amount) {
   return amount * 5 / 100;
 }
-static int total(int price, int n) {
+static int total(
+    int price, int n) {
   int amount = price * n;
   return amount + tax(amount);
 }
@@ -119,15 +120,18 @@ Cart.pay();                         // @start
 static int pay() {                  // @there
   return price() - Offers.offer();  // @there
 }
-static int price() { return 200; }  // @look
-
+static int price() { return 200; }
+@@ back
 // Offers.java
 static int offer() {                // @back,stuck
   return Cart.price() / 10;         // @back,stuck
 }
+
+// Cart.java
+static int price() { return 200; }  // @look
 @@ move
-// Main.java
-Cart.pay();
+// Prices.java
+static int price() { return 200; }  // @move,done
 
 // Cart.java
 static int pay() {
@@ -139,11 +143,8 @@ static int pay() {
 static int offer() {
   return Prices.price() / 10;
 }
-
-// Prices.java
-static int price() { return 200; }  // @move,done
 `,
-      words: { main: 'Main.java', cart: 'Cart.java', offers: 'Offers.java', prices: 'Prices.java', stuck: 'It builds, but neither class can be used or tested without the other.' },
+      words: { main: 'Main.java', cart: 'Cart.java', offers: 'Offers.java', prices: 'Prices.java', takes: 'uses', stuck: 'It builds, but neither class can be used or tested without the other.' },
     },
   },
   syntax: {
