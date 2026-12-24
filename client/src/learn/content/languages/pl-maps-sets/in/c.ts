@@ -61,7 +61,7 @@ for (int i = 0; i < n; i++) // @after
     'pl-map-get': prog`
 struct node *p =
     bucket[hash(key)];    // @start,hash
-while (p && strcmp(p->key, key)) {
+while (p && strcmp(p->key, key)) { // @found
     p = p->next;          // @equal
 }
 printf(p != NULL ? "yes\n"
