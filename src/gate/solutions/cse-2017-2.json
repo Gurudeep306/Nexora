@@ -2726,7 +2726,8 @@
         "Forgetting to convert bytes to bits.",
         "Using km instead of m."
       ],
-      "verification": "$400{,}000 \\text{ bits} \\div 1 \\text{ Mbps} = 0.4$ s; $10^4 \\text{ km} \\div 2 \\times 10^5 \\text{ km/s} = 0.05$ s."
+      "verification": "$400{,}000 \\text{ bits} \\div 1 \\text{ Mbps} = 0.4$ s; $10^4 \\text{ km} \\div 2 \\times 10^5 \\text{ km/s} = 0.05$ s.",
+      "shortcut": "$50{,}000$ bytes are $400{,}000$ bits. At $10^6$ bits a second that is $0.4$ s, so $p = 400$. Only (D) has it, and $q$ need not be computed.\n\n- **Works when:** one of the two delays already separates the options.\n- **Fails when:** two options share that value. Then use $10{,}000$ km at $2 \\times 10^8$ m/s $= 50$ ms."
     },
     "cse-2017-2-cs-36": {
       "approach": "In a BST's preorder the first key is the root, the keys smaller than it form the left subtree's preorder and the larger ones the right subtree's. Rebuild recursively, then read off postorder (left, right, root).",

@@ -4060,7 +4060,7 @@
           "reason": "$16.000 = 2Nt$: Q storing the whole file before forwarding (or no overlap of the two links) — contradicts \"Q can simultaneously receive and transmit\"."
         }
       ],
-      "shortcut": "$(N + \\text{hops} - 1) \\times \\frac{L}{R} = (1000 + 2 - 1) \\times 8\\ \\text{ms} = 8.008$ s.",
+      "shortcut": "P needs $8$ s to push the whole file out. The last chunk then crosses one more link: $8 + 0.008 = 8.008$ s, (B).\n\n- **Works when:** chunks are sent without gaps over links of one rate. Each further link adds one chunk time.\n- **Fails when:** the file travels as one chunk. Then Q must wait for all of it, and the answer is $16$ s.",
       "pitfalls": [
         "Forgetting the last chunk's extra hop (8.000).",
         "Ignoring that Q receives and transmits at the same time, doubling the time (16.000).",

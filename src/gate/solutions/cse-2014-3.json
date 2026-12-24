@@ -2273,7 +2273,8 @@
           "reason": "A correct pair: MAC controls access to a shared channel."
         }
       ],
-      "verification": "Forouzan lists synchronisation of bits under the physical layer."
+      "verification": "Forouzan lists synchronisation of bits under the physical layer.",
+      "shortcut": "Look for the word **bit**. Whatever concerns single bits, their timing or their shape, is the physical layer's work. Bit synchronization next to the data link layer is the wrong pair: (B).\n\n- **Works when:** the pair speaks of bits. Frame, packet and process point to data link, network and transport.\n- **Fails when:** it says **frame** synchronization. Finding where a frame starts is data link work."
     },
     "cse-2014-3-cs-24": {
       "approach": "Undo the stuffing: delete the 0 that follows every run of five consecutive 1s in the output.",

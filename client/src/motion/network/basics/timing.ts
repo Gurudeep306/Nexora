@@ -142,7 +142,7 @@ export const timing: Views = {
       const plot = (to: number, at?: number): PlotPanel => ({
         kind: 'plot', id: 'wait', title: 'Average wait, in packet times', x: { label: 'load, %', min: 0, max: 100, ticks: [0, 50, 100] }, y: { label: 'Tt', min: 0, max: 20 },
         lines: [{ id: 'w', points: curve(to) }],
-        points: at === undefined ? [] : [{ id: 'p', x: Math.round(at * 100), y: +wait(at).toFixed(3), label: `${num(wait(at), 1)} Tt`, tone: 'now', drag: 'load' }],
+        points: at === undefined ? [] : [{ id: to > 0.9 && at === load ? 'you' : 'p', x: Math.round(at * 100), y: +wait(at).toFixed(3), label: `${num(wait(at), 1)} Tt`, tone: 'now', drag: 'load' }],
         marks: [{ id: 'full', axis: 'x', at: 100, label: 'full' }],
       })
       const n = net('Load and waiting')
@@ -221,11 +221,11 @@ export const timing: Views = {
       const table = (upTo: number) => ({ kind: 'table' as const, id: 't', cols: ['Pieces', 'Packet', 'Time'], rows: runs.map((r, i) => ({ id: `k${r.k}`, cells: [String(r.k), `${num(r.size)} B`, i <= upTo ? time(r.end) : '?'], tone: i === upTo ? ('now' as const) : i < upTo ? ('seen' as const) : undefined })) })
       const cutTime = (k: number, size: number) => formula([['f', T`(N + h - 1)\left(\tfrac{M}{N} + H\right)`], ['v', T`= ${k + d.hops - 1} \times ${num(size)} = \now{${num((k + d.hops - 1) * size)}}\ \text{B}`]])
       runs.forEach((r, i) =>
-        n.step(r.k === 1 ? 'One big packet' : `${r.k} packets`, r.k === 1 ? `It is sent ${d.hops} times, one link after another. While a link carries it, the other ${many(d.hops - 1, 'link')} stand idle.` : `${r.k} packets, and one more packet time for each link after the first. ${r.end < runs[Math.max(0, i - 1)].end ? 'The links now work at the same time.' : `The pipeline is even fuller, but ${r.k} headers cross every link.`}`, [spaceTime(stops, links, r.p, r.hops, { id: 'time', span, tone: () => (r.k > 4 ? 'seen' : undefined) }), table(i), cutTime(r.k, r.size)]),
+        n.step(r.k === 1 ? 'One big packet' : `${r.k} packets`, r.k === 1 ? d.hops === 1 ? 'One link, one transmission, one header.' : `It is sent ${d.hops} times, one link after another. While a link carries it, the other ${d.hops === 2 ? 'link stands' : `${d.hops - 1} links stand`} idle.` : d.hops === 1 ? `The same data and ${r.k} headers. No second link could work at the same time, so cutting gains nothing.` : `${r.k} packets, and one more packet time for each link after the first. ${r.end < runs[Math.max(0, i - 1)].end ? 'The links now work at the same time.' : `The pipeline is even fuller, but ${r.k} headers cross every link.`}`, [spaceTime(stops, links, r.p, r.hops, { id: 'time', span, tone: () => (r.k > 4 ? 'seen' : undefined) }), table(i), cutTime(r.k, r.size)]),
       )
       const best = runs.reduce((a, b) => (b.end < a.end ? b : a))
       const last = runs[runs.length - 1]
-      n.step('Two forces', best === last ? `Of these, ${best.k} pieces win. With still more, headers would take over.` : 'Cutting fills the pipeline and costs headers. So neither the largest nor the smallest packet wins.', [spaceTime(stops, links, best.p, best.hops, { id: 'time', span, tone: () => 'done' }), { ...table(runs.length - 1), rows: table(runs.length - 1).rows.map((x) => ({ ...x, tone: x.id === `k${best.k}` ? ('done' as const) : undefined })) }, cutTime(best.k, best.size)], { result: `${best.k} pieces, ${time(best.end)}` })
+      n.step(d.hops === 1 ? 'Only one force' : 'Two forces', d.hops === 1 ? 'Cutting costs headers. It pays back only when there is a pipeline to fill, and one link is no pipeline.' : best === last ? `Of these, ${best.k} pieces win. With still more, headers would take over.` : 'Cutting fills the pipeline and costs headers. So neither the largest nor the smallest packet wins.', [spaceTime(stops, links, best.p, best.hops, { id: 'time', span, tone: () => 'done' }), { ...table(runs.length - 1), rows: table(runs.length - 1).rows.map((x) => ({ ...x, tone: x.id === `k${best.k}` ? ('done' as const) : undefined })) }, cutTime(best.k, best.size)], { result: `${many(best.k, 'piece')}, ${time(best.end)}` })
       return n.done()
     },
   }),
@@ -247,10 +247,10 @@ export const timing: Views = {
       })
       const f = T`T R = \left(\frac{M}{x} + h - 1\right)(x + H)`
       const n = net('The best size')
-      n.step('Small packets: many headers', `${d.m} bytes in pieces of x bytes make M / x packets, each with ${d.head} bytes of header. The smaller x, the more headers.`, [plot(0), formula([['f', f], ['e', T`= M + (h-1)H + \now{\frac{MH}{x}} + \dots`]])])
-      n.step('Large packets: a poor pipeline', `On each of the h − 1 = ${d.hops - 1} further links the stream is delayed by one whole packet. The larger x, the longer.`, [plot(1), formula([['f', f], ['e', T`= M + (h-1)H + \frac{MH}{x} + \now{(h-1)x}`]])])
+      n.step('Small packets: many headers', `${d.m} bytes in pieces of x bytes make M / x packets, each with ${d.head} bytes of header. The smaller x, the more headers.`, [plot(0), formula([['f', f], ['e', T`= M + (h-1)H`], ['g', T`{} + \now{\frac{MH}{x}} + \dots`]])])
+      n.step('Large packets: a poor pipeline', `On each of the h − 1 = ${d.hops - 1} further links the stream is delayed by one whole packet. The larger x, the longer.`, [plot(1), formula([['f', f], ['e', T`= M + (h-1)H`], ['g', T`{} + \frac{MH}{x} + \now{(h-1)x}`]])])
       n.step('The sum has a lowest point', 'One term falls and one rises. Their product is the same for every x, and two numbers with a fixed product have the smallest sum when they are equal.', [plot(2), formula([['e', T`\frac{MH}{x} = (h-1)x`]])])
-      n.step('Solve for x', `The best is ${num(star, 2)} bytes of data. If it does not divide the message, try the divisors on both sides.`, [plot(3), formula([['e', T`\now{x = \sqrt{\frac{MH}{h-1}}} = \sqrt{\frac{${d.m} \times ${d.head}}{${d.hops - 1}}} = ${num(star, 2)}`]])])
+      n.step('Solve for x', `The best is ${num(star, 2)} bytes of data. If it does not divide the message, try the divisors on both sides.`, [plot(3), formula([['e', T`\now{x = \sqrt{\frac{MH}{h-1}}}`], ['g', T`= \sqrt{\frac{${d.m} \times ${d.head}}{${d.hops - 1}}} = ${num(star, 2)}`]])])
       n.step(`With ${x} bytes of data`, `(${d.m / x} + ${d.hops - 1}) packets of ${x + d.head} bytes: ${num(cost(d.m, d.head, d.hops, x))} byte times. ${Math.abs(x - star) < 1e-9 ? 'No other size is faster.' : `Compare it with the sizes nearer to ${num(star, 1)}.`}`, [plot(4), formula([['e', T`x = ${num(star, 2)}`], ['s', T`x + H = ${x} + ${d.head} = \now{${x + d.head}}`]])], { result: `packet of ${x + d.head} bytes` })
       return n.done()
     },

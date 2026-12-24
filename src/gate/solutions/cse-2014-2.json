@@ -2215,7 +2215,7 @@
           "reason": "Correct: $T_1=T_3=3300\\,\\mu s$, $T_2=2400\\,\\mu s$."
         }
       ],
-      "shortcut": "$T=(n+2)(1000/n+100)\\,\\mu s$: $n=1\\to3300$, $n=10\\to2400$, $n=20\\to3300$.",
+      "shortcut": "Compare $(n + 2)(1000/n + 100)$: $3 \\times 1100$, $12 \\times 200$, $22 \\times 150$. That is $3300$, $2400$, $3300$, so $T_1 = T_3 > T_2$: (D).\n\n- **Works when:** all links have the same rate and only transmission counts. The common factor may be dropped.\n- **Fails when:** you guess that smaller packets are always faster. Headers grow with $n$ and bring the time up again.",
       "pitfalls": [
         "Forgetting the 100-byte header on each packet (then more packets would always be faster).",
         "Using $n\\times 3$ transmissions instead of pipelining."

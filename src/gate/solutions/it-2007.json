@@ -4702,7 +4702,8 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "Subtract $5$ from every number first: $1, 4, -2, 2, -3, \\dots$ Now add along the row and write $0$ whenever the sum would go below it. The results add to $89$, and $89/20 = 4.45$: (B).\n\n- **Works when:** what cannot be sent waits, and nothing is thrown away.\n- **Fails when:** you add all the differences at once. An idle moment is lost, so the sum must be stopped at $0$ each time."
     },
     "it-2007-cs-63": {
       "approach": "A message from i to j travels depth(i) hops up to the root and depth(j) hops down. With all pairs equally likely, the mean is twice the mean depth of a node.",
