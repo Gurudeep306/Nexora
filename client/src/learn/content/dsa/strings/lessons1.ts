@@ -32,6 +32,16 @@ export const characters: Page = {
         { term: 'Unicode', md: 'The large table of today, with the letters of nearly all languages, from அ and अ to emoji.' },
       ],
     },
+    { t: 'viz', algo: 'str-two-phones', caption: 'Set the second number to 1: every number arrives, and the message is still wrong.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'The memory holds numbers only. How can it hold a C?', md: 'It can’t. But it can hold 67, if everybody agrees that 67 means C.' },
+        { ask: 'In which order should the letters get their numbers?', md: 'In alphabetical order, one after the other. Then "is it a small letter?" becomes a question about a range: 97 to 122.' },
+        { ask: 'What can I do with letters now that I could not before?', md: `**Calculate.** c − 'a' tells how far c is from a. So b gives 1, and z gives 25.` },
+        { ask: 'What is that number good for?', md: 'It runs from 0 to 25, so it can be an **index** into an array with 26 boxes. This one trick returns in nearly every string problem.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'str-codes',
@@ -94,6 +104,29 @@ char back = 'a' + 3;          /* 'd' */`,
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three on',
+          ask: 'Move the letter y three places on, round the end of the alphabet.',
+          work: ['y − a = 24.', '24 + 3 = 27, and 27 mod 26 = 1.', 'Place 1 is b.'],
+          answer: 'b',
+        },
+        {
+          title: 'Digits',
+          ask: 'The characters `4` and `2` stand next to each other. How do you get the number 42?',
+          work: ['`4` − `0` = 52 − 48 = 4, and `2` − `0` = 2.', '4 · 10 + 2.'],
+          answer: '42; adding the codes would give 102',
+        },
+        {
+          title: 'Which kind?',
+          ask: 'A character has code 75. Is it a digit, a capital or a small letter?',
+          work: ['Digits are 48 to 57, capitals 65 to 90.', '75 − 65 = 10, counted from A = 0.'],
+          answer: 'the capital K',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Messages between phones', md: 'Both sides use Unicode, so Hindi, Tamil and English all arrive as they were sent.' },
@@ -147,6 +180,16 @@ export const builders: Page = {
         { term: 'Immutable', md: 'Cannot be changed after it is made. A new version is a new object.' },
         { term: 'Builder', md: 'A growing array of characters that you append to.' },
         { term: 'Join', md: 'Glue a list of pieces into one string, in a single pass.' },
+      ],
+    },
+    { t: 'viz', algo: 'str-copy-notebook', caption: 'Compare the two columns, line by line.' },
+    {
+      t: 'think',
+      items: [
+        { ask: '`s = s + c` is one short line. What does it do?', md: 'A string can’t be changed, so a new one is made. All old letters are copied, and then c is added.' },
+        { ask: 'How much is that for the whole loop?', md: '1 + 2 + 3 + … + n letters. That is about n²/2. A short line can hide a loop.' },
+        { ask: 'What do I really want?', md: 'To write each letter once. So I need something that may grow: a list of characters.' },
+        { ask: 'And at the end?', md: 'The caller wants a string. So turn the list into one, **once**. Collect, then join: that is a **builder**.' },
       ],
     },
     {
@@ -210,6 +253,29 @@ out[n] = '\\0';`,
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Count the copies',
+          ask: 'You build a string of 5 letters with +. How many letters are written?',
+          work: ['1 + 2 + 3 + 4 + 5.'],
+          answer: '15, and not 5',
+        },
+        {
+          title: 'Numbers with commas',
+          ask: 'Make "3,7,1" from 3, 7, 1. Where do the commas go?',
+          work: ['A comma after each number would give "3,7,1,".', 'Put it before each number but the first, or use join.'],
+          answer: 'join with "," puts it only between',
+        },
+        {
+          title: 'Change one letter',
+          ask: 'In a language where strings can’t change, turn "cat" into "cut".',
+          work: ['Make a list: c, a, t.', 'Change place 1 to u, then join.'],
+          answer: '"cut", as a new string',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Making a web page', md: 'A server puts thousands of small pieces of HTML together, then sends them once.' },
@@ -263,6 +329,16 @@ export const palindromes: Page = {
         { term: 'Mirror pair', md: 'Two places equally far from the two ends.' },
         { term: 'Pointer', md: 'Here just an index that moves. We use one from the left and one from the right.' },
         { term: 'Centre', md: 'The middle: one letter in `madam`, the gap between two letters in `noon`.' },
+      ],
+    },
+    { t: 'viz', algo: 'str-mirror', caption: 'Try "planet": how early do they stop?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does "the same from both sides" mean for one letter?', md: 'The first letter must equal the last, the second the last but one. Each letter has **one partner**.' },
+        { ask: 'Where is the partner of place i?', md: 'At n − 1 − i. So I need no reversed copy, I can look there directly.' },
+        { ask: 'When can I stop?', md: 'At the first pair that differs, the answer is no. When the two sides meet, each pair has been checked: yes.' },
+        { ask: 'What if spaces and marks should not count?', md: 'Then let each side walk past them before it compares. Two **pointers** that move on their own make that easy.' },
       ],
     },
     {
@@ -381,6 +457,29 @@ void longest(const char *s, int *bl, int *blen) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'How many looks?',
+          ask: 'A palindrome has 11 letters. How many comparisons does it take?',
+          work: ['5 pairs, and one letter in the middle.', 'The middle needs no partner.'],
+          answer: '5',
+        },
+        {
+          title: 'One change',
+          ask: 'Can "abcda" become a palindrome by changing one letter?',
+          work: ['a and a agree. b and d differ.', 'c is in the middle. So only one pair is wrong.'],
+          answer: 'yes: change b to d, or d to b',
+        },
+        {
+          title: 'With spaces',
+          ask: 'Is "never odd or even" a palindrome, without the spaces?',
+          work: ['neveroddoreven.', 'n-n, e-e, v-v, e-e, r-r, o-o, d-d.'],
+          answer: 'yes',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'DNA', md: 'Some places where enzymes cut DNA read the same on both strands in opposite directions, a close cousin of this idea.' },
@@ -435,6 +534,15 @@ export const frequency: Page = {
         { term: 'Anagram', md: 'A word made of exactly the same letters as another.' },
         { term: 'Counter', md: 'One box per letter. For small English letters, 26 boxes are enough.' },
         { term: `cnt[c − 'a']`, md: 'The box of letter c: a goes to box 0, b to box 1, z to box 25.' },
+      ],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Are "tea" and "eat" the same letters? What do I do in my head?', md: 'I look for t in the other word, then e, then a. For long words that is a search for each letter.' },
+        { ask: 'Does the order matter for my question?', md: 'No. So I may throw the order away, and keep only what matters: **how many of each**.' },
+        { ask: 'Where do I write that down?', md: `26 letters, so 26 boxes. The letter itself tells me which box: c − 'a'.` },
+        { ask: 'Do I need two rows of boxes?', md: 'One is enough: up for the first word, down for the second. If everything is 0 at the end, the words balance. That is a **frequency count**.' },
       ],
     },
     {
@@ -505,6 +613,29 @@ export const frequency: Page = {
     return 1;
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A ransom note',
+          ask: 'Can you cut "hello" from the letters of "yellow hat"?',
+          work: ['Needed: h1, e1, l2, o1.', 'There: h1, e1, l2, o1 and some more.'],
+          answer: 'yes',
+        },
+        {
+          title: 'Make a palindrome',
+          ask: 'Can the letters of "aabbc" be put in an order that reads the same from both sides?',
+          work: ['Counts: a2, b2, c1.', 'Only one letter may have an odd count: it goes in the middle.'],
+          answer: 'yes: abcba',
+        },
+        {
+          title: 'The first single letter',
+          ask: 'Which is the first letter of "swiss" that comes only once?',
+          work: ['Counts: s3, w1, i1.', 'Walk again from the left: s has 3, w has 1.'],
+          answer: 'w',
+        },
+      ],
     },
     { t: 'viz', algo: 'str-break-cipher', caption: 'In real use: counting letters breaks a simple secret code.' },
     {
