@@ -87,7 +87,7 @@ export function FormulaSheet({ node }: { node: DirectiveNode }) {
       </div>
       <p className="fs-count" aria-live="polite">
         <span>{count(shown) === total ? `${total} formulas` : `${count(shown)} of ${total} formulas`}</span>
-        {(known > 0 || again > 0) && <span>{known} known</span>}
+        {known > 0 && <span>{known} known</span>}
         {(again > 0 || onlyAgain) && (
           <button type="button" className="fs-link" aria-pressed={onlyAgain} onClick={() => setOnlyAgain((v) => !v)}>
             {onlyAgain ? 'Show all again' : `Only the ${again} to repeat`}
