@@ -11,8 +11,38 @@ const guard: Page = {
   title: 'Tests that stand guard',
   summary: 'Write it once, and it checks every version.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who checks it tomorrow?',
+      scene: 'You mend the back light of your bicycle, and now the front light is off. You find out on the road, in the dark.',
+      before: 'After each change, you start the program, type a few numbers and look at the answers.',
+      trouble: 'On the tenth change you check only what you just touched. What broke elsewhere stays unseen, until somebody else finds it.',
+      idea: 'Write down once **what must come out**, and let the program compare. Then every check is run again after every change.',
+      like: [
+        ['checklist', 'A list by the front door: keys, phone, water', 'the **tests**'],
+        ['tick', 'A tick on the list', 'the test says **ok**'],
+        ['bell', 'Something is missing', 'the test says **FAIL**, and what it asked'],
+      ],
+      but: 'A checklist only reminds you. A test does the looking itself.',
+      terms: [
+        ['Test', 'A line of code that asks a function something, and compares its answer with the right one.'],
+        ['Passes, fails', 'It passes when both are equal, and fails when they are not.'],
+        ['Rewrite', 'Writing code anew, while its answers should stay the same.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-guard', caption: 'Now type 499 for the middle test, and run it again.' },
     { t: 'syntax', id: 'check', title: 'One check' },
+    {
+      t: 'recipe',
+      title: 'How to write a test, and why',
+      steps: [
+        ['Pick one question for the function.', 'If a test asks one thing, a failure points at one thing.'],
+        ['Work out the right answer yourself.', 'Copy it from the program, and you copy its mistakes.'],
+        ['Let the code compare the two.', 'It does not get tired, and it does not overlook anything.'],
+        ['Say which test failed.', 'You want to know where to look.'],
+        ['Keep the test, and run all of them after each change.', 'What worked yesterday is checked again today.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'rewrite',
@@ -25,7 +55,35 @@ const guard: Page = {
         miss: ['100 is far below 500, so it still costs 40.', '', '3000 is above both limits.', 'One of the tests sits exactly on a limit.'],
       },
     },
+    {
+      t: 'worked',
+      title: 'Three tests, step by step',
+      goal: 'The program above has just been rewritten. Up to 500 g should cost 40, up to 2000 g 70, and more costs 100.',
+      lab: 'rewrite',
+      rows: [
+        { do: 'Test 100. It is below 500, so the answer is 40. Wanted: 40.', out: 'ok 100' },
+        { do: 'Test 500. It is not below 500, so the next line answers: 70. Wanted: 40.', out: 'FAIL 500' },
+        { do: 'Test 3000. It is above both limits, so the answer is 100. Wanted: 100.', out: 'ok 3000' },
+        { do: 'One failed, so look at the limit of 500: `<` should be `<=`.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Programs that many rely on', 'SQLite, a small database, has about 590 times as much test code as program code.'],
+        ['Work in a team', 'Each change is sent to a computer that runs all tests before the change gets in.'],
+      ],
+      avoid: ['A program you run once and throw away. Look at its answer, and you are done.'],
+    },
     { t: 'breakit', id: 'fail', title: 'A test speaks up', say: 'Up to 2000 g should cost 70.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing the test until it passes.', 'All is green, and the answer is still wrong.', 'Ask first which of the two is right: test or program.'],
+        ['Deleting the test once it passes.', 'The same mistake comes back, and nobody notices.', 'Keep it. It costs nothing to run.'],
+      ],
+      points: ['A test is a question with its right answer.', 'The right answer comes from you, not from the program.', 'Run all tests after every change.', 'A test that fails has found something. That is its job.'],
+    },
     {
       t: 'make',
       id: 'changed',
@@ -78,7 +136,42 @@ const edges: Page = {
   title: 'Where mistakes hide',
   summary: 'Three good numbers beat a thousand others.',
   blocks: [
+    {
+      t: 'start',
+      title: 'You can’t try every number',
+      scene: 'Entry is free up to 12 years. At the counter stands a girl who is exactly 12. The machine wants money. Who is right?',
+      before: 'You try a few numbers that come to mind: 5, 8, 30. All of them are right.',
+      trouble: 'You could try a hundred more and still miss the one number that is wrong.',
+      idea: 'Mistakes sit where the answer **changes**. So test each limit itself, and its neighbour on both sides.',
+      like: [
+        ['ruler', 'The mark at 120 cm by the ride', 'a **limit** in an `if`'],
+        ['people', 'Someone just below, on, and just above it', 'the **three tests** for that limit'],
+        ['box', 'An empty box', 'the **empty** list, or 0'],
+      ],
+      terms: [
+        ['Limit', 'The number where the answer starts to follow another rule.'],
+        ['Edge', 'A limit, or the smallest thing there is: 0, an empty list, a single item.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-edges', caption: 'Two versions, thousands of weights, and one place to look.' },
+    {
+      t: 'recipe',
+      title: 'How to pick tests, and why',
+      steps: [
+        ['Find each place where the answer changes.', 'There stands a comparison, and `<` is quickly written for `<=`.'],
+        ['Test the limit itself.', 'It is the one number that `<` and `<=` treat differently.'],
+        ['Test one below and one above.', 'They catch a limit that is off by one.'],
+        ['Test the smallest input: 0, or an empty list.', 'Dividing by a count of 0 goes wrong only there.'],
+        ['Then one number from the middle.', 'All others in between follow the same rule.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another limit, step by step',
+      goal: 'The limit is now 2000 g. Which weight tells the two versions apart?',
+      algo: 'pl-test-edges',
+      input: { limit: '2000' },
+    },
     {
       t: 'lab',
       id: 'five',
@@ -91,8 +184,24 @@ const edges: Page = {
         miss: ['', 'One would fail if somebody had tested 500.', 'There is one mistake, and it touches one weight.', 'Only one weight gets a wrong price. The others are right.'],
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Limits of a database', 'SQLite’s tests go right up to each limit, such as the most columns a table may have.'],
+        ['The calendar', 'Excel thinks that 1900 was a leap year. Every fourth year is one, but 1900 is an exception.'],
+      ],
+      avoid: ['There are only a few inputs, such as seven days or two answers. Then test every one.'],
+    },
     { t: 'arrange', id: 'around', title: 'Both sides of every limit', goal: 'Print the numbers to test: for each limit, the one before it, the limit, and the one after.' },
     { t: 'breakit', id: 'empty', title: 'The class average', say: 'It has been right for every class so far. Today’s class has no marks yet, and it should say so.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing five numbers from the middle.', 'Five tests pass, and they all ask the same thing.', 'Take one from the middle, and the others from the edges.'],
+        ['Testing only the limit.', 'A limit that is one too high can still get by.', 'Test both neighbours too.'],
+      ],
+      points: ['Every limit gets three tests: below, on it, above.', 'Then the empty case and the single item.', 'More tests help only if they ask something new.'],
+    },
     { t: 'syntax', id: 'sweep', title: 'When you can try them all' },
     {
       t: 'make',
@@ -147,8 +256,36 @@ const first: Page = {
   title: 'The test comes first',
   summary: 'See it fail, make it pass, tidy up.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When is it finished?',
+      scene: 'A chat app says “1 pens left”. The programmer had tried 3 and 5, and both looked fine. When would they have noticed?',
+      before: 'First you write all the code. Then, if there is time, you test it.',
+      trouble: 'You test what you have built, not what was wanted. And with everything finished, nobody likes to look for mistakes.',
+      idea: 'Turn it round. **First write down what should come out**, see it fail, and only then write the code.',
+      like: [
+        ['question', 'A question on the exam paper', 'the **test**, written first'],
+        ['pencil', 'Your answer', 'the **code** that makes it pass'],
+        ['sparkles', 'Writing it out neatly', '**tidying**, while the tests watch'],
+      ],
+      terms: [
+        ['Red, green', 'Red: a test fails. Green: all of them pass.'],
+        ['Special case', 'An input that needs a rule of its own, such as 1.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-ring', caption: 'Small rounds. After each one you have a program that works.' },
     { t: 'syntax', id: 'texts', title: 'Is this the text I wanted?' },
+    {
+      t: 'recipe',
+      title: 'One round, and why each step',
+      steps: [
+        ['Write one small test.', 'It says what you want before you think about how.'],
+        ['Run it, and see it fail.', 'A test that can’t fail checks nothing.'],
+        ['Write just enough code to pass.', 'What no test asks for may never be needed.'],
+        ['Run all tests.', 'The new code may have broken an old answer.'],
+        ['Tidy up, and run them again.', 'Now you can change the code without fear.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'zero',
@@ -161,7 +298,35 @@ const first: Page = {
         miss: ['', 'That is good English, but the code adds an s only above 1.', 'The function always hands something back.'],
       },
     },
+    {
+      t: 'worked',
+      title: 'Three questions, step by step',
+      goal: 'The program above adds an s when the number is above 1. Is every line good English?',
+      lab: 'zero',
+      rows: [
+        { do: '3 is above 1: add the s. Good.', out: '3 pens' },
+        { do: '1 is not above 1: no s. Good.', out: '1 pen' },
+        { do: '0 is not above 1 either: no s. But we say “0 pens”.', out: '0 pen' },
+        { do: 'So the next test is found: 0 should give “0 pens”. It fails, and the next round begins.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Repairing a mistake', 'At SQLite, a bug counts as fixed only when a new test shows it.'],
+        ['Rules you know beforehand', 'Prices, dates and endings: the right answers are clear before any code is written.'],
+      ],
+      avoid: ['You are still trying out an idea and don’t know what should come out. Play first, test later.'],
+    },
     { t: 'breakit', id: 'self', title: 'This test says ok', say: '`plural(1, "pen")` gives "1 pens". The test should have said FAIL.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Never seeing the test fail.', 'It stays green, whatever the code does.', 'Run it once before the code is there.'],
+        ['Writing ten tests at once.', 'Ten are red, and you don’t know where to begin.', 'One test, one step.'],
+      ],
+      points: ['Red, green, tidy, and again.', 'The test comes from what you want, not from the code.', 'Small rounds: a program that works is never far away.'],
+    },
     {
       t: 'make',
       id: 'ago',
@@ -213,8 +378,35 @@ const fresh: Page = {
   title: 'Every test starts fresh',
   summary: 'No test may need what another left behind.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What the last one left behind',
+      scene: 'You weigh flour, but the last cook left sugar in the bowl. The scale is right, and your number is wrong.',
+      before: 'All tests use the same cart, because it is there already.',
+      trouble: 'The second test finds the things of the first. It fails, though its own code is right, and in another order it passes.',
+      idea: 'Let **each test make its own things** and use nothing from before. Then the order doesn’t matter.',
+      like: [
+        ['cup', 'A clean bowl for each cook', 'a **new cart** in each test'],
+        ['scale', 'Setting the scale to 0', 'the **get ready** part'],
+        ['receipt', 'Reading the number', 'the **check** at the end'],
+      ],
+      terms: [
+        ['Shared', 'Made once and used by several tests.'],
+        ['Get ready', 'The first part of a test: it makes everything the test needs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-fresh', caption: 'Let test 2 go first. Which one fails now?' },
     { t: 'syntax', id: 'setup', title: 'A new cart for each test' },
+    {
+      t: 'recipe',
+      title: 'A test in three parts, and why',
+      steps: [
+        ['Get ready: make a new cart in the test.', 'Nothing in it can come from somewhere else.'],
+        ['Do it: call the one thing you test.', 'If it fails, you know who did it.'],
+        ['Check it: compare with the right answer.', 'That is what the test is for.'],
+        ['Leave nothing behind.', 'A file or an entry left over is a trap for the next test.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'again',
@@ -226,6 +418,35 @@ const fresh: Page = {
         why: 'The cart is made once and never emptied, so the second run adds to the first.',
         miss: ['That was the first run. What was in the cart afterwards?', 'Nothing emptied the cart, and 60 more were put in.', ''],
       },
+    },
+    {
+      t: 'worked',
+      title: 'The same test twice, step by step',
+      goal: 'The program above has one cart for all. The test puts in 40 and 20, and runs two times.',
+      lab: 'again',
+      rows: [
+        { do: 'The cart is made, once. It is empty.' },
+        { do: 'First run: 40 and 20 go in. The cart holds 40, 20.', out: 'total 60' },
+        { do: 'The run is over, but nobody empties the cart.' },
+        { do: 'Second run: 40 and 20 go in again. The cart holds 40, 20, 40, 20.', out: 'total 120' },
+        { do: 'Same test, same code, other answer. The cart should be made inside the test.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Test tools', 'JUnit, a tool for Java, makes a new object of your test class for each test.'],
+        ['Finding tests that lean on each other', 'Go can run the tests in a mixed order: `go test -shuffle=on`.'],
+      ],
+      avoid: ['Things that nobody changes, such as a fixed list of prices. All tests may read the same one.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making the cart once, above all tests.', 'Each test passes alone, but together they fail.', 'Make it inside each test.'],
+        ['Letting test 2 use what test 1 has saved.', 'When test 1 fails, test 2 fails as well, for no reason of its own.', 'Test 2 makes what it needs.'],
+      ],
+      points: ['Get ready, do it, check it.', 'A test must pass alone, first, last and twice.', 'If the order matters, something is shared.'],
     },
     { t: 'arrange', id: 'aaa', title: 'Get ready, do it, check it', goal: 'One test in its usual three parts: make a cart, add 40 and 20, compare the total with 60.' },
     {
@@ -276,9 +497,36 @@ const tools: Page = {
   title: 'The real tools',
   summary: 'One command finds and runs every test.',
   blocks: [
-    { t: 'viz', algo: 'pl-test-tool' },
+    {
+      t: 'start',
+      title: 'Two hundred tests, one command',
+      scene: 'Your program has 200 checks in 12 files. Do you call each of them by hand, and count what failed?',
+      before: 'You write a list of calls in main, and add a line for each new test.',
+      trouble: 'One forgotten line, and a test never runs. Nobody notices, because a test that doesn’t run doesn’t fail.',
+      idea: 'Let a **tool** find the tests by itself, run each one, count, and say what went wrong.',
+      like: [
+        ['clipboard', 'The teacher with the class list', 'the **test tool**'],
+        ['tag', 'The name on each paper', 'the mark by which it **finds** a test'],
+        ['stamp', 'Passed or failed, on each paper', 'the **report**'],
+      ],
+      terms: [
+        ['Report', 'What the tool prints at the end: which tests failed, and how many passed.'],
+        ['Exit code', 'A number a program hands back when it ends. 0 means that all went well.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-test-tool', caption: 'One of the three fails. What happens to the test after it?' },
     { t: 'syntax', id: 'tool', title: 'A test the tool can find' },
     { t: 'project', id: 'tool', title: 'One command', say: 'The limit in `cost` is wrong again. Read what the tool says about it.' },
+    {
+      t: 'recipe',
+      title: 'What the tool does, and why',
+      steps: [
+        ['Find all tests.', 'You can’t forget to call one.'],
+        ['Run them one by one.', 'So each failure has a name.'],
+        ['Say what came back and what was wanted.', 'Often that alone shows the mistake.'],
+        ['Count, and hand back an exit code.', 'Then another program can see at once whether all is well.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'runner',
@@ -290,6 +538,35 @@ const tools: Page = {
         why: 'The one for 2000 fails: the program says below 2000, not up to 2000.',
         miss: ['100 and 3000 both get the right price.', '', 'One price at the limit of 2000 is wrong.'],
       },
+    },
+    {
+      t: 'worked',
+      title: 'The small tool, step by step',
+      goal: 'The program above runs three tests from a table: 100 g for 40, 2000 g for 70, and 3000 g for 100.',
+      lab: 'runner',
+      rows: [
+        { do: 'Before the first test, nothing has passed.', now: { passed: '0' } },
+        { do: '100 g gives 40. That is right: count it.', now: { passed: '1' } },
+        { do: '2000 g is not below 2000, so it gives 100, not 70.', now: { passed: '1' }, out: 'FAIL 2000' },
+        { do: '3000 g gives 100. That is right: count it.', now: { passed: '2' } },
+        { do: 'All tests have run. Print the count.', now: { passed: '2' }, out: '2 of 3 passed' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Checking each change', 'On GitHub, a computer runs the tests. Exit code 0 is a success, any other number a failure.'],
+        ['The languages themselves', 'Python is tested with its own test tools. The tests are in its source, in `Lib/test`.'],
+      ],
+      avoid: ['A program of 20 lines that you try once. The tool then takes longer to set up than the check.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Giving a test a name the tool doesn’t look for.', 'All is green, but the number of tests is too small.', 'Look at the count, not only at the colour.'],
+        ['Reading only that something failed.', 'You guess and change things at random.', 'Read the line with what came back and what was wanted.'],
+      ],
+      points: ['The tool finds, runs, compares and counts.', 'One command, so you really do it.', 'Exit code 0 means that all tests passed.'],
     },
     {
       t: 'make',
