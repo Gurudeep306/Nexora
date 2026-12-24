@@ -496,5 +496,354 @@
    "ex-limit-ring"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-04-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Router R has links to X (cost 1), Y (cost 3) and Z (cost 6). X reports T 8 and U 9, Y reports T 5 and U 6, Z reports T 1 and U 5. Which statements about R's new table are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The cost to T is 7"
+   },
+   {
+    "l": "B",
+    "t": "The next hop to T is X"
+   },
+   {
+    "l": "C",
+    "t": "The cost to U is 9"
+   },
+   {
+    "l": "D",
+    "t": "The next hop to U is Z"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "T: 1 + 8 = 9, 3 + 5 = 8, 6 + 1 = 7. The smallest is 7, through Z.",
+   "U: 1 + 9 = 10, 3 + 6 = 9, 6 + 5 = 11. The smallest is 9, through Y."
+  ],
+  "concept": "Add the link to each report, then take the smallest.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "X is the nearest neighbour, but its way to T costs 9."
+   },
+   {
+    "answer": "D",
+    "why": "Z reports the smallest number for U, but the link to Z costs 6."
+   }
+  ],
+  "blocks": [
+   "fig-update"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Router R has links to X (cost 9) and to Y (cost 2). Y reports that it reaches X at cost 4. What cost does R store for the destination X?",
+  "answer": 6,
+  "solution": [
+   "X is a destination like any other: min(9 + 0, 2 + 4).",
+   "The way over Y costs 6, less than the direct link."
+  ],
+  "concept": "The link to a neighbour need not be the best way to it.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The direct link is only one of the two offers."
+   }
+  ],
+  "blocks": [
+   "ex-update"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 1, B–C 2, C–D 1, D–E 2, E–F 1, A–F 20. At the start each router knows only its own links. In each round all routers exchange vectors and update. After how many rounds have all tables reached their final costs?",
+  "answer": 4,
+  "solution": [
+   "The best path from A to F is the long way round: cost 7 with 5 links.",
+   "It needs 5 − 1 = 4 rounds. All other best paths have fewer links."
+  ],
+  "concept": "Costs choose the path, its number of links gives the time.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This counts the round in which nothing changes, or forgets that own links are known at the start."
+   }
+  ],
+  "blocks": [
+   "trick-links-minus-one",
+   "ex-late"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 1, A–D 8, B–C 1, B–D 5, C–D 1. At the start each router knows only its own links. What cost to D does A hold after the **first** round?",
+  "answer": 6,
+  "solution": [
+   "In round 1, A uses B's vector from before the round, which says D 5.",
+   "min(8, 1 + 5) = 6. The final cost 3 comes in round 2."
+  ],
+  "concept": "In a round everybody uses the vectors from before it.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This uses the value that B writes in the same round."
+   },
+   {
+    "answer": 8,
+    "why": "B's direct link to D already gives a better offer."
+   }
+  ],
+  "blocks": [
+   "ex-same-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Five routers in a line: V–W 6, W–X 1, X–Y 1, Y–Z 1. The tables are stable. Then V–W falls to 1, and V and W change their entries at once. After how many rounds does Z hold its final cost to V?",
+  "answer": 3,
+  "solution": [
+   "W knows at once, X after round 1, Y after round 2, Z after round 3."
+  ],
+  "concept": "Good news runs one link in each round.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "W does not need a round: it is an end of the link."
+   }
+  ],
+  "blocks": [
+   "fig-change"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A – B – C is a line with unit costs. The link B–C breaks. B at once takes the best offer it remembers, A's old cost 2. Then both exchange vectors in rounds, with no split horizon and no value for infinity. What is the smaller of the two costs to C after 9 rounds?",
+  "answer": 11,
+  "solution": [
+   "Right after the break: A 2, B 3. The smaller one is 2.",
+   "It grows by 1 in each round: 2 + 9 = 11."
+  ],
+  "concept": "With unit links the smallest cost grows by 1 per round.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "This adds 2 per round. Each router adds 2, but only every second round."
+   }
+  ],
+  "blocks": [
+   "trick-smallest-plus",
+   "fig-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-05-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "RIP takes 16 as infinity. What is the price of such a small number?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Counting to infinity takes longer"
+   },
+   {
+    "l": "B",
+    "t": "No destination more than 15 hops away can be reached"
+   },
+   {
+    "l": "C",
+    "t": "Split horizon can no longer be used"
+   },
+   {
+    "l": "D",
+    "t": "Only 16 routers can be neighbours of one router"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A count that starts after a break ends as soon as it reaches 16, so a small infinity is good for that.",
+   "But a true cost of 16 cannot be told from infinity: no path may have more than 15 hops."
+  ],
+  "concept": "A small infinity ends the count early and limits the size of the network.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is the other way round: a larger infinity makes the count longer."
+   }
+  ],
+  "blocks": [
+   "ex-sixteen"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P – Q – R is a line. P sends its vector at random times, on average every 20 seconds, Q on average every 60 seconds, both independent. The link Q–R fails and Q writes ∞. What is the probability that a loop forms between P and Q? (Give two decimals.)",
+  "answer": 0.75,
+  "solution": [
+   "P sends 3 times a minute, Q once.",
+   "The next message is from P with probability 3/4, and then Q believes the old number."
+  ],
+  "concept": "The probability is the share of the rate of the router with the old number.",
+  "common_wrong": [
+   {
+    "answer": 0.25,
+    "why": "This is the probability that Q is first, so that no loop forms."
+   }
+  ],
+  "blocks": [
+   "trick-first-wins"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-05-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "P – Q – R is a line with unit costs and no split horizon. At time 0 the link Q–R fails and Q writes ∞ for R. P sends its next vector at 12 s, Q at 7 s, and later each every 30 s. What do P and Q hold for R at 20 s?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P: ∞, Q: ∞"
+   },
+   {
+    "l": "B",
+    "t": "P: 2, Q: ∞"
+   },
+   {
+    "l": "C",
+    "t": "P: 4, Q: 3"
+   },
+   {
+    "l": "D",
+    "t": "P: 2, Q: 3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "At 7 s P hears ∞ from its only next hop and writes ∞.",
+   "At 12 s P itself says ∞. Nothing false is left."
+  ],
+  "concept": "If the news is first, there is no loop.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "This needs P's old vector before 7 s."
+   }
+  ],
+  "blocks": [
+   "ex-q-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-05-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Router R reaches T through X, and U and V through Y. X and Y are its only neighbours. Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With split horizon, the vector sent to Y contains T"
+   },
+   {
+    "l": "B",
+    "t": "With split horizon, the vector sent to X contains U and V"
+   },
+   {
+    "l": "C",
+    "t": "With split horizon, the vector sent to Y contains U"
+   },
+   {
+    "l": "D",
+    "t": "With poison reverse, the vector sent to Y contains U at cost ∞"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "With split horizon, the vector to a neighbour leaves out the routes that go through it.",
+   "To Y goes T, to X go U and V. Poison reverse sends the left-out ones too, at ∞."
+  ],
+  "concept": "The rule is applied for each neighbour alone.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "U is reached through Y, so Y must not hear it."
+   }
+  ],
+  "blocks": [
+   "ex-who-hears"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-05-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All links cost 1, and the routers use split horizon. In which network can the count to infinity still happen after the link to D breaks?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A–B, B–C, C–D"
+   },
+   {
+    "l": "B",
+    "t": "C–A, C–B, C–D"
+   },
+   {
+    "l": "C",
+    "t": "A–B, B–C, A–C, C–D"
+   },
+   {
+    "l": "D",
+    "t": "A–C, C–D"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A line and a star have no circle, so only loops of two routers could form, and split horizon stops these.",
+   "In C, A and B both reach D through C and may tell each other so. After the break they believe each other."
+  ],
+  "concept": "Split horizon does not stop loops of three routers.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Here every false offer would have to come back over the link it was heard on."
+   }
+  ],
+  "blocks": [
+   "trick-loop-of-two",
+   "ex-poison-triangle"
+  ],
+  "source": "nexora"
  }
 ]

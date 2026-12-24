@@ -94,6 +94,25 @@ def walk(table, start, to, links):
     return path
 
 
+def broken(g, a, b, to, rounds, cost=None, rule="none", limit=INF):
+    """The costs and next hops to one destination after the link a-b breaks (or gets a new cost): its two ends at once
+    take the best offer they remember, then everybody exchanges vectors in rounds. rule: none or split."""
+    d, h = g.dist(), g.but(a, b, cost)
+    old = {r: (d[r, to], None if r == to else min(g.hop(r, to))) for r in g.nodes}
+
+    def new(r, v):
+        said = lambda x: INF if rule == "split" and v[x][1] == r else v[x][0]
+        c, n = (0, None) if r == to else min(((h.c(r, x) + said(x), x) for x in h.adj(r)), default=(INF, None))
+        return (INF, None) if c >= limit else (c, n)
+
+    v = {r: new(r, old) if r in (a, b) else old[r] for r in g.nodes}
+    out = [v]
+    for _ in range(rounds):
+        v = {r: new(r, v) for r in g.nodes}
+        out.append(v)
+    return out
+
+
 def practice(qid):
     """One of our own questions, by the end of its id ("04-q02")."""
     return next(q for q in json.loads((ROOT / "content/gate-notes/cn/08-routing/practice.json").read_text()) if q["id"] == "nx-cn-08-" + qid)

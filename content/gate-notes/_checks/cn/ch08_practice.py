@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib_routing import INF, ROOT, Net, practice, walk
+from _lib_routing import INF, ROOT, Net, broken, practice, walk
 
 got = {}
 
@@ -42,9 +42,42 @@ got["03-q04"] = sum(Net("A B, A C, A D, A E, B C, B D, B E, C D, C E, D E").floo
 d = Net("A B, B C, C D, A E, D E, D F").dist()
 got["03-q05"] = max(d["A", x] for x in "BCDEF")
 
+# Lesson 4
+link, t, u = dict(X=1, Y=3, Z=6), dict(X=8, Y=5, Z=1), dict(X=9, Y=6, Z=5)
+(ct, nt), (cu, nu) = (min((link[n] + v[n], n) for n in link) for v in (t, u))
+got["04-q01"] = yes(A=ct == 7, B=nt == "X", C=cu == 9, D=nu == "Z")
+got["04-q02"] = min(9 + 0, 2 + 4)
+g = Net("A B 1, B C 2, C D 1, D E 2, E F 1, A F 20")
+v, k = g.first(), 0
+while (w := g.round(v)) != v:
+    v, k = w, k + 1
+got["04-q03"] = k
+g = Net("A B 1, A D 8, B C 1, B D 5, C D 1")
+got["04-q04"] = g.round(g.first())["A"]["D"]
+o = broken(Net("V W 6, W X 1, X Y 1, Y Z 1"), "V", "W", "V", 8, 1)
+got["04-q05"] = next(k for k, v in enumerate(o) if v["Z"][0] == o[-1]["Z"][0])
+
+# Lesson 5
+v = broken(Net("A B, B C"), "B", "C", "C", 9)[-1]
+got["05-q01"] = min(v["A"][0], v["B"][0])
+got["05-q02"] = "B"  # RFC 2453: the longest path is 15 hops
+got["05-q03"] = (1 / 20) / (1 / 20 + 1 / 60)
+p, q = 2, INF
+for who in "QP":  # 7 s, 12 s
+    p, q = (1 + q, q) if who == "Q" else (p, 1 + p)
+got["05-q04"] = {(INF, INF): "A", (2, INF): "B", (4, 3): "C", (2, 3): "D"}[p, q]
+by = dict(T="X", U="Y", V="Y")
+to = lambda n: {d for d in by if by[d] != n}
+got["05-q05"] = yes(A="T" in to("Y"), B={"U", "V"} <= to("X"), C="U" in to("Y"), D="U" not in to("Y"))
+bad = [k for k, n in dict(A="A B, B C, C D", B="C A, C B, C D", C="A B, B C, A C, C D", D="A C, C D").items()
+       if any(c < INF for x, (c, _) in broken(Net(n), "C", "D", "D", 9, rule="split")[-1].items() if x != "D")]
+assert len(bad) == 1
+got["05-q06"] = bad[0]
+
 
 for q, a in got.items():
-    assert practice(q)["answer"] == a, f"{q}: the file says {practice(q)['answer']}, worked out {a}"
+    want = practice(q)["answer"]
+    assert (abs(want - a) < 1e-9 if isinstance(a, float) else want == a), f"{q}: the file says {practice(q)['answer']}, worked out {a}"
 ids = {q["id"][-6:] for q in json.loads((ROOT / "content/gate-notes/cn/08-routing/practice.json").read_text())}
 assert ids == set(got), f"no proof or no question: {sorted(ids ^ set(got))}"
 print(f"{len(got)} practice answers agree")

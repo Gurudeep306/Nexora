@@ -1,0 +1,18 @@
+{
+ "kind": "network",
+ "view": "routing/equation",
+ "title": "Where the equation comes from",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "X V 2",
+     "X W 1",
+     "V Y 3",
+     "W Y 7"
+    ]
+   }
+  ]
+ }
+}

@@ -4,7 +4,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib_routing import INF, Net, key, walk
+from _lib_routing import INF, Net, broken, key, walk
 from _tricks import finish, proves
 
 r = random.Random(8)
@@ -253,6 +253,123 @@ def hop_limit():
     ring = Net("A B, B C, C D, D E, E F, A F").dist()
     assert max(ring["A", x] for x in "BCDEF") == 3
     assert Net("A B, A C, B C, C D").flood("A", False, 3) == [2, 3, 3]
+
+
+# ------------------------------------------------------------- lesson 4: distance vector
+def update(cost, said):
+    """All sums for one destination, by neighbour."""
+    return {n: cost[n] + said[n] for n in cost}
+
+
+def rounds(g, v=None):
+    """Vectors of round 0, 1, 2, ... until nothing changes."""
+    out = [v or g.first()]
+    while (w := g.round(out[-1])) != out[-1]:
+        out.append(w)
+    return out
+
+
+@proves("trick-bound-entry", "ex-larger", "ex-three", "ex-backwards")
+def one_update():
+    """The sums of the examples; the bounds hold for invented updates and do not decide everything."""
+    assert update(dict(X=4, Y=1), dict(X=2, Y=7)) == dict(X=6, Y=8) and update(dict(X=4, Y=1), dict(X=6, Y=3)) == dict(X=10, Y=4)
+    assert update(dict(X=4, Y=1), dict(X=3, Y=9)) == dict(X=7, Y=10)
+    links = dict(X=2, Y=4, Z=1)
+    assert update(links, dict(X=9, Y=5, Z=8)) == dict(X=11, Y=9, Z=9) and update(links, dict(X=3, Y=8, Z=5)) == dict(X=5, Y=12, Z=6)
+    assert next(z for z in range(20) if 3 + z > 8) == 6
+    for _ in range(300):
+        c, s = ({n: r.randint(1, 9) for n in "XYZ"} for _ in range(2))
+        assert min(update(c, s).values()) >= min(c.values()) + min(s.values())
+
+
+@proves("trick-links-minus-one", "ex-line", "ex-late", "ex-same-round")
+def when_it_ends():
+    """Rounds = links of the slowest best path (fewest links at a tie) - 1; one more when tables start empty."""
+    def links(g, a, b):
+        d, at, k = g.dist(), {a}, 0
+        while b not in at:
+            at, k = {y for x in at for y in g.hop(x, b)}, k + 1
+        return k
+    for _ in range(200):
+        g = invent(r.randint(3, 6))
+        slow = max(links(g, a, b) for a in g.nodes for b in g.nodes if a != b)
+        assert len(rounds(g)) - 1 == slow - 1 <= len(g.nodes) - 2
+        empty = {a: {b: 0 if a == b else INF for b in g.nodes} for a in g.nodes}
+        assert len(rounds(g, empty)) - 1 == slow
+    four = rounds(Net("A B 1, B C 1, C D 1, A D 9"))
+    assert [v["A"]["D"] for v in four[:3]] == [9, 9, 3]
+    assert len(rounds(Net("A B, B C, C D, D E"))) - 1 == 3 == len(rounds(Net("A B 1, B C 1, C D 1, D E 1, A E 9"))) - 1
+    assert [v["A"]["D"] for v in rounds(Net("A B 1, B C 2, B D 9, C D 1"))][1:3] == [10, 4]
+
+
+@proves("trick-two-entries", "ex-no-news", "ex-detour", "ex-only-entry")
+def good_news():
+    """The falls of the examples, round by round."""
+    costs = lambda o, x: [v[x][0] for v in o]
+    o = broken(Net("P Q 5, Q R 1, R S 1"), "P", "Q", "P", 3, 2)
+    assert costs(o, "Q")[0] == 2 and costs(o, "R") == [6, 3, 3, 3] and costs(o, "S") == [7, 7, 4, 4]
+    g = Net("A B 6, A C 1, C B 2")
+    assert g.dist() == g.but("A", "B", 4).dist()
+    o = broken(Net("X Y 9, Y Z 1, X Z 5"), "X", "Y", "X", 1, 2)
+    assert o[0]["Z"] == (5, "X") and o[1]["Z"] == (3, "Y")
+    g = Net("A B 2, B C 5, C D 1, A D 9")
+    v = {a: {b: g.dist()[a, b] for b in g.nodes} for a in g.nodes}
+    v["B"]["C"] = v["C"]["B"] = 1
+    h = g.but("B", "C", 1)
+    assert [h.round(v)["D"]["A"], h.round(h.round(v))["D"]["A"]] == [8, 4]
+
+
+# ------------------------------------------------------------- lesson 5: counting to infinity
+LINE = Net("A B, B C")
+TAIL = Net("A B, B C, A C, C D")
+
+
+@proves("trick-smallest-plus", "ex-sixteen", "ex-dear", "ex-rise")
+def the_count():
+    """Smallest cost + 1 per round with unit links; the examples; other links add their cost."""
+    two = lambda v: (v["A"][0], v["B"][0])
+    assert [two(v) for v in broken(LINE, "B", "C", "C", 4)] == [(2, 3), (4, 3), (4, 5), (6, 5), (6, 7)]
+    for n in range(3, 7):
+        line = Net(", ".join(f"{x} {y}" for x, y in zip("ABCDEF"[:n], "BCDEF")))
+        a, b = line.nodes[-2:]
+        low = [min(c for x, (c, _) in v.items() if x != b) for v in broken(line, a, b, b, 30)]
+        assert low == [2 + k for k in range(31)]
+    ends = broken(LINE, "B", "C", "C", 20, limit=16)
+    assert next(k for k, v in enumerate(ends) if two(v) == (INF, INF)) == 14
+    assert [two(v) for v in broken(Net("A B 4, B C 1"), "B", "C", "C", 2)] == [(5, 9), (13, 9), (13, 17)]
+    o = broken(Net("X Y 4, Y Z 1, X Z 50"), "X", "Y", "X", 60, 60)
+    assert o[0]["Y"] == (6, "Z") and o[-1]["Y"] == (51, "Z") and o[-1]["Z"] == (50, "X")
+
+
+@proves("trick-first-wins", "ex-q-first", "ex-p-first", "ex-triggered")
+def first_message():
+    """The order of the two messages, played out; shares of rates and of a period."""
+    def play(times):
+        p, q = (2, "Q"), (INF, None)
+        for _, who in sorted(times):
+            if who == "P":
+                q = (1 + p[0], "P") if p[0] < INF else (INF, None)
+            else:
+                p = (1 + q[0], "Q") if q[0] < INF else (INF, None)
+        return p, q
+    assert play([(5, "Q"), (10, "P")]) == ((INF, None), (INF, None)) and play([(3, "P"), (5, "Q")]) == ((4, "Q"), (3, "P"))
+    assert abs(sum(r.expovariate(3) < r.expovariate(1) for _ in range(60000)) / 60000 - 0.75) < 0.01
+    assert abs(sum(r.uniform(0, 30) < 2 for _ in range(60000)) / 60000 - 1 / 15) < 0.01
+
+
+@proves("trick-loop-of-two", "ex-split-line", "ex-poison-triangle", "ex-who-hears")
+def horizons():
+    """Trees are cured by split horizon, the triangle is not."""
+    for _ in range(100):
+        g = invent(5, 0, 1)
+        leaf = next(x for x in g.nodes if len(g.adj(x)) == 1)
+        o = broken(g, leaf, g.adj(leaf)[0], leaf, 6, rule="split")
+        assert all(c == INF for x, (c, _) in o[-1].items() if x != leaf) and all(v[x][0] in (INF, g.dist()[x, leaf]) for v in o for x in g.nodes)
+    assert broken(LINE, "B", "C", "C", 1, rule="split")[1]["A"][0] == INF
+    o = broken(TAIL, "C", "D", "D", 5, rule="split")
+    assert o[1]["A"] == (3, "B") and o[1]["B"] == (3, "A") and o[2]["C"][0] == 4 and o[5]["C"][0] == 7
+    by = dict(D="C", F="C", G="E")
+    assert {to: "".join(x for x in by if by[x] != to) for to in "ACE"} == dict(A="DFG", C="G", E="DF")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,302 @@
+---
+id: count-to-infinity
+subject: cn
+chapter: routing
+title: Counting to infinity
+order: 5
+prerequisites: [distance-vector]
+pyq_topics: [cn/routing]
+est_minutes: 45
+difficulty: core
+status: draft
+needs_review: false
+sources:
+  - "Nexora's own text, examples and figures. Every count and answer is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
+  - "RFC 2453, sections 3.4 to 3.4.4: infinity is 16, split horizon, poisoned reverse, triggered updates, and the loop of three routers that remains."
+updated: "2026-12-23"
+---
+
+A link breaks, and a router asks its neighbours for another way. One of them says “I know one, cost 2”. It does not say that
+this way leads **through the router that asks**. You will follow the count that starts here, and see which repair stops it.
+
+Scope: **GATE 2027**, a part of distance vector routing.
+
+## Bad news travels slowly
+
+**Spot it:** a link or router goes down in a distance vector network, and “what will the cost be after … rounds”.
+
+:::machine{#fig-count spec="cn-08-count" depth="quick"}
+:::
+
+A and B now point at each other. Each adds its link to the other's number, for ever. This is **counting to infinity**. RIP ends
+it by calling **16** infinite.
+
+**Rule:** with links of cost 1 and the destination cut off, the smallest cost left grows by 1 in each round.
+
+Everybody writes 1 + the smallest number among its neighbours. So the smallest number itself can only become 1 larger.
+
+::::example{#ex-count level="medium" title="Four rounds of rumours" depth="quick"}
+A – B – C, all links cost 1. B–C breaks. B takes at once the best offer it remembers: A's old “C at 2”. What do A and B say after 4 rounds?
+
+:::step{why="At the break B believes A: 1 + 2."}
+A 2, B 3.
+:::
+
+:::step{why="Each round, both use the other's last number."}
+A 4, B 3. Then A 4, B 5. Then A 6, B 5.
+:::
+
+:::answer
+After round 4: **A 6, B 7**. The truth is ∞.
+:::
+::::
+
+Two conventions exist. In one, as here, the router at the break asks its remembered vectors at once. In the other it
+first writes ∞ and waits for the next round. The question says which; read that sentence twice.
+
+:::trick{#trick-smallest-plus title="Smallest number plus rounds" depth="quick"}
+Take the smallest cost right after the break. After $k$ rounds the smallest is that number + $k$, and the direct neighbours of its owner have one more.
+
+- **Works when:** all links left cost 1 and no infinity is reached.
+- **Fails when:** the links cost more. Then each step adds the cost of a link in the loop.
+- **Example:** smallest cost 2 at the break: after 4 rounds it is 6.
+:::
+
+::::example{#ex-sixteen view="row" level="easy" title="When does RIP give up?" adds="infinity 16 ends the count" depth="quick"}
+The same line, and 16 means infinite. After how many rounds do both A and B have ∞?
+
+:::step{why="The smallest cost is 2 at the break and grows by 1."}
+It is $2 + k$ after round $k$.
+:::
+
+:::answer
+$2 + k = 16$: after **14 rounds**. With an update every 30 seconds that is 7 minutes.
+:::
+::::
+
+::::example{#ex-dear view="row" level="medium" title="A loop with a dear link" adds="the count climbs by the link cost" depth="quick"}
+A–B costs 4, B–C 1. B–C breaks, B takes A's old number at once. What do A and B say after 2 rounds?
+
+:::step{why="Before the break A had 5. B adds 4."}
+At the break: A 5, B 9.
+:::
+
+:::step{why="Round 1: A hears 9. Round 2: B hears 13."}
+A 13, B 9. Then A 13, B 17.
+:::
+
+:::answer
+**A 13, B 17.** Infinity comes sooner, with fewer rounds.
+:::
+
+:::machine{#fig-ex-dear spec="cn-08-ex-dear" depth="quick"}
+:::
+::::
+
+::::example{#ex-rise view="row" level="gate" title="The link still works, at 60" adds="a count can end at a true cost" depth="quick"}
+X–Y 4, Y–Z 1, X–Z 50. X–Y rises to 60. Y takes the best offer it has at once. What does Y write, and where does the count end?
+
+:::step{why="Z had said “X at 5”, over Y itself."}
+Y writes $1 + 5 = 6$, a false number.
+:::
+
+:::step{why="Y and Z climb until Z's own link is better."}
+Z ends at 50, on its direct link.
+:::
+
+:::answer
+First **6**, at the end $1 + 50 =$ **51** through Z.
+:::
+
+:::machine{#fig-ex-rise spec="cn-08-ex-rise" depth="quick"}
+:::
+::::
+
+In the 2005 question no value for infinity is given, so the count has no end. With RIP's 16 the answer would be ∞.
+
+:::pyq{id="cse-2011-cs-53" view="row" title="N1 is cut off: what does N3 say?" tests="one round with an old rumour" depth="quick"}
+:::
+:::pyq{id="it-2005-cs-85-2" view="row" title="A is down for 100 rounds" tests="the count as a formula" depth="quick"}
+:::
+:::pyq{id="it-2005-cs-29" view="row" title="Whose problem is it?" tests="the family that counts" depth="quick"}
+:::
+:::practice{id="nx-cn-08-05-q01" view="row" title="The smallest cost after 9 rounds" depth="quick"}
+:::
+:::practice{id="nx-cn-08-05-q02" view="row" title="Why is infinity so small?" depth="quick"}
+:::
+
+## Who speaks first?
+
+**Spot it:** a failure, two routers, and “the probability that a loop forms” or “which update is sent first”.
+
+After the break two messages are waiting: the old number of the neighbour, and the news. The first to arrive decides.
+
+:::machine{#fig-first spec="cn-08-first" depth="quick"}
+:::
+
+**Rule:** the loop forms exactly when the **stale vector** arrives before the **news**. With independent random senders of equal rate, that has probability $1/2$.
+
+::::example{#ex-first level="easy" title="Two rates" depth="quick"}
+P and Q send at random times, P on average 3 times a minute, Q once. Q's link to R fails. How likely is a loop?
+
+:::step{why="Of all messages, three in four come from P."}
+The next message is from P with probability $3/(3+1)$.
+:::
+
+:::answer
+**0.75**. If P is first, Q believes the old number.
+:::
+::::
+
+:::trick{#trick-first-wins title="Share of the rates" depth="quick"}
+The probability of a loop is the share of the sender with the old number: its rate divided by the sum of both rates.
+
+- **Works when:** both send at random times, independent of each other and of the failure.
+- **Fails when:** the router at the break sends **at once** (a triggered update). Then the news is nearly always first.
+- **Example:** rates 1 and 1 give $1/2$; rates 3 and 1 give $3/4$.
+:::
+
+::::example{#ex-q-first view="row" level="easy" title="Fixed clocks, news first" adds="with known times there is no chance in it" depth="quick"}
+P – Q – R. Q–R fails at time 0. Q sends next at 5 s, P at 10 s. Is there a loop?
+
+:::step{why="At 5 s P hears ∞ and has no other way."}
+P writes ∞ too.
+:::
+
+:::answer
+**No loop.** At 10 s P has nothing false left to say.
+:::
+
+:::machine{#fig-ex-q-first spec="cn-08-ex-q-first" depth="quick"}
+:::
+::::
+
+::::example{#ex-p-first view="row" level="medium" title="Fixed clocks, rumour first" adds="one old message is enough" depth="quick"}
+The same, but P sends at 3 s and Q at 5 s. What do the tables say about R at 6 s?
+
+:::step{why="At 3 s Q has ∞ and hears “R at 2”."}
+Q writes 3, by P.
+:::
+
+:::step{why="At 5 s P hears “R at 3” from its own next hop."}
+P writes 4, by Q.
+:::
+
+:::answer
+**P 4 by Q, Q 3 by P**: a loop.
+:::
+
+:::machine{#fig-ex-p-first spec="cn-08-ex-p-first" depth="quick"}
+:::
+::::
+
+::::example{#ex-triggered view="row" level="gate" title="The news leaves after 2 seconds" adds="a quick update makes the loop rare, not impossible" depth="quick"}
+P sends every 30 s. The failure comes at a random moment of this period. Q sends its news 2 s after the failure. How likely is a loop?
+
+:::step{why="P must send within the 2 s before the news."}
+$2/30$.
+:::
+
+:::answer
+$1/15 \approx$ **0.07**.
+:::
+::::
+
+:::pyq{id="cse-2022-cs-47" view="row" title="The probability of a loop" tests="two equal random senders" depth="quick"}
+:::
+:::practice{id="nx-cn-08-05-q03" view="row" title="Every 20 s against every 60 s" depth="quick"}
+:::
+:::practice{id="nx-cn-08-05-q04" view="row" title="Two clocks and a failure" depth="quick"}
+:::
+
+## What does split horizon cure?
+
+**Spot it:** “split horizon”, “poison(ed) reverse”, or a claim that distance vector is free of loops.
+
+A told B a way that leads through B. That word is of no use to B, and after a break it is harmful.
+
+- **Split horizon:** do not tell a neighbour the routes you use **through it**.
+- **Poison reverse:** tell it these routes with cost **∞**.
+
+:::machine{#fig-horizon spec="cn-08-horizon" depth="quick"}
+:::
+
+**Rule:** both stop every loop of **two** routers. A loop of three or more can still form and count.
+
+::::example{#ex-horizon level="easy" title="What A tells B" depth="quick"}
+A – B – C, all links cost 1. What does A tell B about C under each rule?
+
+:::step{why="A's way to C leads through B."}
+Plain: “C at 2”. Split horizon: nothing. Poison reverse: “C at ∞”.
+:::
+
+:::answer
+In both cures, B has nothing to believe when B–C breaks.
+:::
+::::
+
+:::trick{#trick-loop-of-two title="Look for a circle" depth="quick"}
+Are the routers that lost the way on a circle of three or more? Then the count can still happen. No circle: split horizon cures it.
+
+- **Works when:** you judge what is **possible** after a failure.
+- **Fails when:** the question gives the order of messages. A triangle does not always count; follow the messages.
+- **Example:** a line is safe, a triangle with a tail is not.
+:::
+
+::::example{#ex-split-line view="row" level="easy" title="A line is cured" adds="the bad news needs one round per link" depth="quick"}
+A – B – C with split horizon. B–C breaks. After how many rounds does everybody know?
+
+:::step{why="B heard nothing about C from A."}
+B writes ∞ at once.
+:::
+
+:::answer
+**1 round**, in place of a count.
+:::
+
+:::machine{#fig-ex-split-line spec="cn-08-ex-split-line" depth="quick"}
+:::
+::::
+
+::::example{#ex-poison-triangle view="row" level="medium" title="A triangle still counts" adds="A and B believe each other, not C" depth="quick"}
+A, B, C in a triangle, D behind C, unit costs, poison reverse. C–D breaks. What do A and B write in round 1?
+
+:::step{why="C now says ∞. But A and B told each other “D at 2”, which was allowed: both go through C."}
+A: $1 + 2$ by B. B: $1 + 2$ by A.
+:::
+
+:::answer
+Both write **3**, and in round 2 C believes one of them: 4.
+:::
+
+:::machine{#fig-ex-poison-triangle spec="cn-08-ex-poison-triangle" depth="quick"}
+:::
+::::
+
+::::example{#ex-who-hears view="row" level="gate" title="Who hears what?" adds="the rule works for each neighbour and each destination alone" depth="quick"}
+B has neighbours A, C and E. It reaches D and F through C, and G through E. Which destinations does it tell to A, to C and to E under split horizon?
+
+:::step{why="Leave out what goes through the listener."}
+Nothing goes through A.
+:::
+
+:::answer
+To A: **D, F, G**. To C: **G**. To E: **D, F**. Poison reverse adds D and F at ∞ for C, and G at ∞ for E.
+:::
+::::
+
+:::practice{id="nx-cn-08-05-q05" view="row" title="The vectors of R" depth="quick"}
+:::
+:::practice{id="nx-cn-08-05-q06" view="row" title="Where can it still count?" depth="quick"}
+:::
+
+:::summary{#summary title="On one screen" depth="quick"}
+- Good news is taken at once; bad news must beat old numbers.
+- Unit links, destination gone: smallest cost + 1 in each round.
+- The loop needs the old number to arrive before the news.
+- Random senders: rate of the old number / sum of rates.
+- Split horizon and poison reverse stop loops of two, not of three.
+- RIP ends the count at 16.
+:::
+
+Next: [link state routing](lesson:link-state), where nobody has to believe a rumour.
