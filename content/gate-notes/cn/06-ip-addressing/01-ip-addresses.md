@@ -6,7 +6,7 @@ title: Addresses, classes and special ranges
 order: 1
 prerequisites: []
 pyq_topics: [cn/ip]
-est_minutes: 50
+est_minutes: 45
 difficulty: basic
 status: published
 needs_review: false
@@ -14,22 +14,96 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch06_lessons.py and ch06_practice.py."
   - "PYQs: src/gate/questions.json (cn/ip); every key derived again in _checks/cn/ip_pyqs.py."
   - "Facts checked against RFC 791 (addresses), RFC 1122 (special addresses), RFC 1918 (private blocks), and Kurose and Ross, Computer Networking, chapter 4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-An IPv4 address is one number of 32 bits, and its front says **where** the host is. You will build one from its bits, read
-its network and its class, and know whether it may appear on the Internet at all.
+You open a page that lies on a server in another country. Its packets come to **your** laptop, among billions of devices, within a blink. The machines on the way
+have never heard of you. How does each of them know where to send the next packet?
 
-Scope: **GATE 2027** (IP addressing). Classes are older than the CIDR of today, but questions still use their names.
+Inside one building you can answer this already: a [switch](lesson:switching) learns every MAC address by heart. This chapter leaves the building.
+
+:::why{#why}
+- **The problem:** A packet must find one device among billions, through dozens of networks that belong to different owners.
+- **The obvious way:** Use the MAC address. Every network card has one from the factory, and no two should be the same.
+- **Where it hurts:** A MAC address says who built the card, not where it is. Every router would need a row for every device: 10 billion rows of 10 bytes are 100 GB. And each phone
+  that moves would change them all.
+- **The idea:** Give each device a second address that says **where** it is. The front names the network, the end names the device in it. Then a router needs to know only networks.
+:::
+
+:::terms{#terms}
+- **Host:** Any device that sends and receives packets for itself: a laptop, a phone, a server, a printer.
+- **Network:** Here, all machines that reach each other without a router in between.
+- **Router:** A machine with a port in several networks. It passes packets from one to the next.
+- **IP address:** The number of 32 bits that says where a host is. (Version 4. Version 6 has 128 bits.)
+- **Octet:** 8 of these bits. An address has four.
+- **/24:** Read “slash 24”: the first 24 bits name the network, the other 8 the host.
+:::
+
+Scope: **GATE 2027** (IP addressing). Classes are older than the addressing of today, but questions still use their names.
+
+## A letter with only a name
+
+The post solved this problem long ago. First watch it fail.
+
+:::machine{#fig-letter spec="cn-06-story-letter" depth="quick"}
+:::
+
+- A **name** tells who you are. It does not help anybody on the way.
+- A **place**, written from the large to the small, lets every office do one small step.
+- No office knows the whole country. Each knows only what its own step needs.
+
+On the Internet the sorting offices are the routers, the PIN code is the network part, and the house number is the host part.
+
+## Build the address yourself
+
+You are to number all machines of the world. Each idea fails, and the failure gives the next one.
+
+1. **Count the machines:** 1, 2, 3, … *Fails:* neighbours in number are not neighbours in place. Every router needs a row for each machine.
+2. **Two numbers: network, then machine.** One row for each network is enough. *Open:* how many bits for each part?
+3. **8 bits for the network, 24 for the machine.** The very first plan of the Internet. *Fails:* only 256 networks, each with room for 16 million machines.
+4. **Three sizes: large, middle, small.** The first bits say which size it is. These are the **classes** below. *Fails:* a college with 2000 machines finds no size that fits.
+5. **Let the border stand anywhere,** and write down where. That is the **mask**, and it is what we use today.
+
+:::machine{#fig-rows spec="cn-06-story-rows" depth="quick"}
+:::
+
+Steps 1 and 2 are in the figure. Step 4 is in this lesson, step 5 in the next ones:
+
+- [Subnetting](lesson:subnetting): a network cuts itself into smaller ones.
+- [CIDR](lesson:cidr): blocks of any size, cut and joined.
+- [Forwarding](lesson:forwarding): how a router finds the right row.
+- [Address assignment](lesson:address-assignment): who gives out the numbers, down to your laptop.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A MAC address is like a fingerprint: it tells one device from another, but not where it is. An IP address is like a postal address: it says how to reach you, and it changes when
+you move.
+:::
+
+:::world{#world}
+- **Your laptop:** `ipconfig` (Windows) or `ip addr` (Linux) shows its IPv4 address. At home it often begins with 192.168.
+- **Your phone:** Look at the details of the Wi-Fi at home and then at college. The phone is the same, the IP address is another one.
+- **`ping 127.0.0.1`:** You talk to your own machine. It answers without any cable or Wi-Fi.
+- **The home router:** Its settings page has an address in place of a name, often 192.168.0.1 or 192.168.1.1.
+:::
 
 ## How an address is made
 
-An address is **one number of 32 bits**. The four numbers with dots are only our way to write it.
+**Picture it:** a packet carries its address as 32 zeros and ones. Machines like that. But read `11000000101010000000000100001010` to a friend over the phone, and one digit
+will be wrong. We need a form for people that turns back into the same bits.
+
+- Cut the 32 bits into four groups of 8.
+- Write each group as an ordinary number.
+- Put dots between them. The dots exist only on paper and screen, never in the packet.
 
 :::machine{#fig-write spec="cn-06-write" depth="quick"}
 :::
 
 **Rule:** an octet is the sum of the places with a 1: 128, 64, 32, 16, 8, 4, 2, 1. The largest is 255.
+
+Why these places? In 192 the 9 counts hundreds, because each place is worth ten times the next. With two digits, 0 and 1, each place is worth **twice** the next. All eight
+together give $255 = 2^8 - 1$. That is why 256 never stands in an address.
+
+And how many addresses are there? Each of the 32 bits doubles the number: $2^{32}$ = 4,294,967,296. That is less than one for each person on earth.
 
 ::::example{#ex-write level="easy" title="From bits to dots" depth="quick"}
 Write `11000110 00110011 01100100 01010000` in dotted decimal.
@@ -113,17 +187,29 @@ C0 = 12 · 16 = 192. A8 = 10 · 16 + 8 = 168.
 
 ## One number, two parts
 
-The front of the address names the **network**, the rest names the **host** in it.
+You can write the address now. But which bits are the network, and which are the host? Do it once by hand with your laptop at home, 192.168.1.10/24:
+
+1. /24 says: 24 bits for the network. These are the first three numbers.
+2. The network part is 192.168.1. Phone and printer at home share it.
+3. The rest is 10. In this network it belongs to the laptop alone.
 
 :::machine{#fig-address spec="cn-06-address" depth="quick"}
 :::
 
-Why two parts? A router then needs one row for a whole network, not one for each host. The rest of this chapter is about the
-border between the two.
+Move the border in the figure. Each step to the right doubles the number of networks and halves the hosts in each. The whole chapter is about this border.
 
 ## Which class, and how many networks?
 
-At first the border was fixed, and the address itself said where: by its **first bits**.
+**Picture it:** the phone numbers of India. Delhi has the short code 11 and then 8 digits, because many people live there. A small town has a code of 4 digits and then only 6. Few
+large places, many small ones, always 10 digits.
+
+The Internet of 1981 did the same with 32 bits:
+
+- a few huge networks: 8 bits for the network, 24 for hosts (class A),
+- more middle ones: 16 and 16 (class B),
+- very many small ones: 24 and 8 (class C).
+
+One question is left. A packet carries only the address, no border. So the address must say its class itself, and it does so with its **first bits**.
 
 :::machine{#fig-classes spec="cn-06-classes" depth="quick"}
 :::
@@ -139,6 +225,8 @@ At first the border was fixed, and the address itself said where: by its **first
 :::theorem{#rule-classes name="Networks in a class"}
 Networks = $2^{\text{network bits} - \text{fixed first bits}}$. In class A take 2 away for use: networks 0 and 127 are kept back.
 :::
+
+In words: a bit that is always the same cannot count anything. Class C has 24 network bits, but 3 of them are always `110`. Only 21 can change, so there are $2^{21}$ networks.
 
 ::::example{#ex-class-a level="easy" title="Class A, networks and hosts" depth="quick"}
 How many class A networks can be used, and how many hosts fit in one?
@@ -221,7 +309,18 @@ B: $2^{14} \times 2^{16} = 2^{30}$. C: $2^{21} \times 2^{8} = 2^{29}$.
 
 ## Is this address special?
 
-A few values do not belong to one host. Hold an address against them in this order.
+**Picture it:** some wishes need an address that belongs to **no single host**. Each of them got values of its own:
+
+- **0.0.0.0:** “I have just been switched on and have no address yet.”
+- **255.255.255.255:** “I want to reach everybody on this link.”
+- **127.0.0.1:** “I want to talk to a program on my own machine.”
+- **169.254.x.x:** “I asked for an address, and nobody answered.”
+- **10, 172.16 to 172.31, 192.168:** “I need addresses at home without asking anybody.” These are the **private** blocks.
+- **224 to 239:** “One packet for a whole group of hosts.” This is multicast.
+
+The private ones are used again in millions of homes. So no router on the Internet knows a way to them.
+
+To sort an address, hold it against them in this order:
 
 :::machine{#fig-special spec="cn-06-special" depth="quick"}
 :::
@@ -312,8 +411,14 @@ The broadcast and the multicast address are only destinations.
 
 ## A number nobody else makes
 
-Give every question its own bits: **which host** (the address, 32 bits), **which one in this second** (a counter), **which
-second** (what is left).
+**Picture it:** two cameras name their photos 1, 2, 3, … Put both on one computer, and photo 1 of the second overwrites photo 1 of the first. A good name must be different for
+every camera, for every moment, and for two photos in one second.
+
+The IP address is already different for every host. So start with it and build on:
+
+- **Which host?** Its address, 32 bits.
+- **Which one in this second?** A counter, as many bits as the rate needs.
+- **Which second?** A clock, with all bits that are left.
 
 :::machine{#fig-unique spec="cn-06-unique" depth="quick"}
 :::
@@ -321,6 +426,9 @@ second** (what is left).
 :::theorem{#rule-unique name="Wrap-around time"}
 $T = 2^{\,\text{bits} - 32 - \lceil \log_2 r \rceil}$ seconds, for $r$ numbers a second and a clock that counts seconds.
 :::
+
+In words: the clock gets what address and counter leave over. A clock of $c$ bits can count $2^c$ seconds, then it stands at 0 again. One bit more doubles the time. A rate
+twice as high halves it.
 
 ::::example{#ex-unique level="medium" title="56 bits, 300 a second" depth="quick"}
 Hosts make up to 300 numbers a second, 56 bits long, from the address, a clock and a counter. When do they repeat?
