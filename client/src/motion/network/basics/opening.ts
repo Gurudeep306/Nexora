@@ -26,7 +26,7 @@ export const opening: Views = {
       const map = (k: number, box = false, packets?: MapPacket[]): Panel => {
         const here = HOUSES.slice(0, k)
         const links: MapLink[] = box ? here.map((h) => ({ a: h.id, b: 'box' })) : here.flatMap((a, i) => here.slice(i + 1).map((b) => ({ a: a.id, b: b.id, tone: b === here[k - 1] ? ('now' as const) : undefined })))
-        return { kind: 'map', id: 'map', turn: false, nodes: box ? [...here, { ...BOX, tone: 'now' }] : here, links, packets }
+        return { kind: 'map', id: 'map', turn: false, nodes: box ? [...here, { ...BOX, tone: packets ? undefined : 'now' }] : here, links, packets }
       }
       n.step('Two houses, one cable', 'Asha and Ravi want to share photos. They pull a cable between their houses, and it works.', [map(2), table([2], false, 2)])
       n.step('Meena joins', 'She wants to reach both of them. That takes two new cables.', [map(3), table([2, 3], false, 3)])

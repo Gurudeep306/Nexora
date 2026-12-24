@@ -100,11 +100,12 @@ const DIR = path.join(root, 'content/gate-notes/cn/machines');
 const figures = () => fs.readdirSync(DIR).filter((f) => f.startsWith('cn-01-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'))]);
 
 test('every figure of chapter 1 runs on everything it offers, with reasons, few steps and one thing at a time', async () => {
-  const { views } = await load('views/layers.ts');
+  const views = { layers: (await load('views/layers.ts')).views, story: (await load('views/story.ts')).views };
   const { firstInput, offered } = await import(pathToFileURL(path.join(root, 'client/src/motion/compiler/view.ts')).href);
   let runs = 0;
   for (const [f, s] of figures().filter(([, x]) => !x.acts)) {
-    const v = views[s.view.split('/')[1]];
+    const [file, name] = s.view.split('/');
+    const v = views[file]?.[name];
     assert.ok(v, `${f}: no view ${s.view}`);
     const d = s.data ?? {};
     assert.deepEqual(v.problems?.(d) ?? [], [], f);
