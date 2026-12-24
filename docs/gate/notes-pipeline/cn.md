@@ -92,7 +92,8 @@ folder `client/src/motion/network/<name>/` beside them; your tests `tests/networ
 | Shared file | Rule |
 |---|---|
 | `client/src/motion/network/`: `picture.ts`, `spec.ts`, `NetworkFigure.tsx`, `NetStage.tsx`, `network.css`, `world.ts`, `panels/` | Owned by the base. A small fix or a new panel kind: a commit of its own, reported, so the others get it |
-| `network/panels/time.ts` | Built by topic 3, then frozen like the rest |
+| `network/panels/time.ts`, `ruler.ts` | Built by topics 3 and 6, then frozen like the rest |
+| `docs/gate/cn/formulas/NN.json` | **Yours, for your chapters**: every formula with its derivation and worked example (`cn/BENCHMARK.md` §1) |
 | `_checks/cn/cnlib.py`, `_tricks.py`, both `BENCHMARK.md` | Owned by the base |
 | `src/gate/solutions/<paper>.json` | Edit only your own question ids; never reformat the file |
 | `docs/gate/cn/OUTLINE.md` | Edit only your own chapters and their rows in the table |

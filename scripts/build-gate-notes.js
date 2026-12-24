@@ -722,11 +722,12 @@ function compilePractice(file, raw, list, ctx) {
 /* ── The build ───────────────────────────────────────────────────────── */
 
 async function loadTools() {
-  let parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames;
+  let parse, parseYaml, validateVizSpec, figureProblems, withScenes, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames;
   try {
     ({ parseMarkdown: parse, parseYaml } = await import(pathToFileURL(path.join(CLIENT, "scripts", "notes-parse.mjs")).href));
     ({ validateVizSpec } = await import(pathToFileURL(path.join(CLIENT, "src", "viz", "schema.ts")).href));
     ({ figureProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "figures.ts")).href));
+    ({ withScenes } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "network", "spec.ts")).href));
     ({ stringsSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "strings", "spec.ts")).href));
     ({ patternSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regular", "spec.ts")).href));
     ({ regexSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regex", "spec.ts")).href));
@@ -739,7 +740,7 @@ async function loadTools() {
   } catch {
     katex = null;
   }
-  return { parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames };
+  return { parse, parseYaml, validateVizSpec, figureProblems, withScenes, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames };
 }
 
 function loadBank(file) {
@@ -1166,6 +1167,14 @@ function loadSubject(dir, id, ctx) {
     const problems = ctx.figureProblems(j.value);
     for (const p of problems) report.error(file, 1, `machine: ${p}`);
     if (!problems.length) subject.machines.set(mm[1], j.value);
+  }
+  // A big scene of the Computer Networks course carries its acts, which are figures of this folder.
+  for (const [name, spec] of subject.machines) {
+    if (spec.kind !== "network" || !spec.acts) continue;
+    const { spec: full, problems } = ctx.withScenes(spec, (n) => subject.machines.get(n));
+    for (const p of problems) report.error(path.join(dir, "machines", `${name}.json`), 1, `machine: ${p}`);
+    subject.machines.set(name, full);
+    for (const act of spec.acts) subject.machinesUsed.add(act);
   }
 
   // Strings and languages.

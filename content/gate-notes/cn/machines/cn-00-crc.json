@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "example/crc",
+  "title": "CRC by division",
+  "wide": true,
+  "data": {
+    "message": "1101011",
+    "by": "1011"
+  }
+}

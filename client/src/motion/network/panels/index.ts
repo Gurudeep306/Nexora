@@ -1,0 +1,104 @@
+/*
+  All kinds of panels, and how the panels of a run stand together: one below the
+  other, `beside` to the right of the one before where both have room.
+  To add a kind: its type in ../picture.ts, a file here, one line in KINDS.
+*/
+import type { Panel, PanelKind } from '../picture.ts'
+import { layout as bits } from './bits.ts'
+import { layout as formula } from './formula.ts'
+import { layout as header } from './header.ts'
+import type { Item, Layout, Placed, Pt } from './item.ts'
+import { layout as map, problems as mapProblems } from './map.ts'
+import { layout as plot } from './plot.ts'
+import { layout as ruler, rulerProblems } from './ruler.ts'
+import { layout as table } from './table.ts'
+import { layout as time } from './time.ts'
+import { layout as unit } from './unit.ts'
+
+const KINDS = { map, time, ruler, header, bits, unit, table, formula, plot } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
+/** What is wrong with one step of a panel, by kind. */
+const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems }
+
+const TITLE = 24
+const BELOW = 26
+const BETWEEN = 28
+
+export interface NetLayout {
+  w: number
+  h: number
+  /** How much wider than the stage a panel would have to be: 1 when all fit. */
+  over: number
+  steps: Item[][]
+  cut: string[]
+}
+
+const shift = (it: Item, id: string, dx: number, dy: number): Item => {
+  const full = (n: string) => (n.startsWith(`${id}.`) ? n : `${id}.${n}`)
+  const name = full(it.id)
+  // `from` may name a thing of its own panel, or "panel.thing".
+  const base = { ...it, id: name, from: it.from && (it.from.startsWith('p.') ? `${id}.${it.from}` : it.from), route: it.route?.map(([x, y]): Pt => [x + dx, y + dy]), clip: it.clip && full(it.clip) }
+  if (base.k === 'path') return { ...base, d: moveD(base.d, dx, dy) }
+  if (base.k === 'point') return { ...base, x: base.x + dx, y: base.y + dy, drag: base.drag && { ...base.drag, x0: base.drag.x0 + dx, x1: base.drag.x1 + dx } }
+  return { ...base, x: base.x + dx, y: base.y + dy }
+}
+const moveD = (d: string, dx: number, dy: number) => {
+  let i = 0
+  return d.replace(/-?\d+(\.\d+)?/g, (n) => String(Math.round((Number(n) + (i++ % 2 ? dy : dx)) * 10) / 10))
+}
+
+export function layoutNet(steps: Panel[][], width: number): NetLayout {
+  const order: string[] = []
+  for (const s of steps) for (const p of s) if (!order.includes(p.id)) order.push(p.id)
+  const runs = order.map((id) => {
+    const at = steps.map((s) => s.findIndex((p) => p.id === id))
+    const shown = steps.flatMap((s, i) => (at[i] < 0 ? [] : [s[at[i]]]))
+    const kind = shown[0].kind
+    if (shown.some((p) => p.kind !== kind)) throw new Error(`the panel “${id}” changes its kind`)
+    const lay = KINDS[kind]
+    if (!lay) throw new Error(`there is no drawing for a “${kind}” panel yet`)
+    return { id, shown, title: shown.find((p) => p.title)?.title, beside: !!shown[0].beside, on: at.map((a) => (a < 0 ? -1 : 0)), lay }
+  })
+
+  const out: Item[][] = steps.map(() => [])
+  const cut = new Set<string>()
+  let y = 0
+  let over = 1
+  type Run = (typeof runs)[number]
+  const put = (r: Run, p: Placed, x: number, w: number) => {
+    const top = y + (r.title ? TITLE : 0)
+    let n = 0
+    steps.forEach((_, i) => {
+      if (r.on[i] < 0) return
+      const title = r.shown[n].title
+      if (title) out[i].push({ k: 'text', id: `${r.id}.title`, cls: 'nt-title', x, y: y + 7, t: title })
+      for (const it of p.steps[n]) out[i].push(shift(it, r.id, x, top))
+      n++
+    })
+    over = Math.max(over, p.need / w)
+    p.cut?.forEach((c) => cut.add(c))
+    return (r.title ? TITLE : 0) + p.h
+  }
+  for (let i = 0; i < runs.length; i++) {
+    const [a, b] = [runs[i], runs[i + 1]]
+    const room = width - BETWEEN
+    const split = b?.beside && width >= 600 ? [0.5, 0.58, 0.42, 0.66, 0.34].map((k) => [room * k, room * (1 - k)]).map(([l, r]) => ({ l, r, pa: a.lay(a.shown, l), pb: b.lay(b.shown, r) })).find((c) => c.pa.need <= c.l && c.pb.need <= c.r && !c.pa.cut?.length && !c.pb.cut?.length) : undefined
+    if (split) {
+      const h = Math.max(put(a, split.pa, 0, split.l), put(b, split.pb, split.l + BETWEEN, split.r))
+      y += h + BELOW
+      i++
+    } else y += put(a, a.lay(a.shown, width), 0, width) + BELOW
+  }
+  return { w: width, h: Math.max(1, Math.round(y - BELOW)), over, steps: out, cut: [...cut] }
+}
+
+/** What is wrong with the panels of a run, before they are placed. */
+export function panelProblems(steps: Panel[][]): string[] {
+  const out: string[] = []
+  steps.forEach((s, i) => {
+    if (!s.length) out.push(`step ${i + 1} shows nothing`)
+    if (s.length > 3) out.push(`step ${i + 1} has ${s.length} panels; at most 3`)
+    if (new Set(s.map((p) => p.id)).size < s.length) out.push(`step ${i + 1} has two panels with one id`)
+    for (const p of s) out.push(...(CHECKS[p.kind]?.(p as never) ?? []).map((x) => `step ${i + 1}: ${x}`))
+  })
+  return out
+}
