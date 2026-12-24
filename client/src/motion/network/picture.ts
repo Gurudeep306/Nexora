@@ -196,6 +196,30 @@ export interface BitsPanel extends Base {
   heads?: string[]
   /** Leave a gap after every n cells (octets, nibbles). */
   group?: number
+  /** Where the stage is too narrow for a row, break every row after n cells: 16 for an address on a phone. */
+  wrap?: number
+}
+
+/** Bars on one line of numbers, to scale: blocks on the line of addresses, pieces on the bytes of a datagram, a lease in hours. */
+export interface LinePanel extends Base {
+  kind: 'line'
+  /** The line goes from 0 to here; the same on every step of a run. */
+  max: number
+  ticks?: { at: number; label: string }[]
+  /** Every row is there from the first step, empty until its bars come. */
+  rows: { id: string; name: string; bars: Bar[] }[]
+  /** A line across all rows: one address, one moment. */
+  pointer?: { at: number; label: string }
+}
+export interface Bar {
+  id: string
+  from: number
+  to: number
+  label: string
+  /** Stands in where the label has no room; '' for nothing at all. */
+  tag?: string
+  /** seen: an outline only (the whole, for comparison). gone: dashed (unused, a hole). */
+  tone?: Tone
 }
 
 /** Units as bars cut into their headers and data, one row for each layer or fragment. */
@@ -281,7 +305,7 @@ export interface PlotPanel extends Base {
   marks?: { id: string; axis: 'x' | 'y'; at: number; label: string; tone?: Tone }[]
 }
 
-export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | UnitPanel | RulerPanel | StatesPanel | TablePanel | FormulaPanel | PlotPanel
+export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | StatesPanel | TablePanel | FormulaPanel | PlotPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */
