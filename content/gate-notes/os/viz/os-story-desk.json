@@ -1,0 +1,476 @@
+{
+ "version": 1,
+ "title": "A small desk and a long shelf",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "The desk has room for three books. All the books stand on a shelf in the next room. In the morning the desk is empty.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "dl",
+   "text": "The desk (memory)",
+   "size": 13,
+   "tone": "muted",
+   "x": 190,
+   "y": 32,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 25
+   }
+  },
+  {
+   "type": "box",
+   "id": "d0",
+   "label": "",
+   "size": 14,
+   "x": 50,
+   "y": 45,
+   "w": 90,
+   "h": 60,
+   "narrow": {
+    "x": 29,
+    "y": 38,
+    "h": 54
+   }
+  },
+  {
+   "type": "box",
+   "id": "d1",
+   "label": "",
+   "size": 14,
+   "x": 146,
+   "y": 45,
+   "w": 90,
+   "h": 60,
+   "narrow": {
+    "x": 125,
+    "y": 38,
+    "h": 54
+   }
+  },
+  {
+   "type": "box",
+   "id": "d2",
+   "label": "",
+   "size": 14,
+   "x": 242,
+   "y": 45,
+   "w": 90,
+   "h": 60,
+   "narrow": {
+    "x": 221,
+    "y": 38,
+    "h": 54
+   }
+  },
+  {
+   "type": "icon",
+   "id": "u",
+   "icon": "user",
+   "label": "You",
+   "cx": 500,
+   "cy": 72,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 330
+   }
+  },
+  {
+   "type": "text",
+   "id": "sl",
+   "text": "The shelf in the next room (disk)",
+   "size": 13,
+   "tone": "muted",
+   "x": 320,
+   "y": 165,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 128
+   }
+  },
+  {
+   "type": "box",
+   "id": "s0",
+   "label": "Maths",
+   "size": 13,
+   "x": 32,
+   "y": 180,
+   "w": 91,
+   "h": 50,
+   "narrow": {
+    "x": 29,
+    "y": 140,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "s1",
+   "label": "Physics",
+   "size": 13,
+   "x": 129,
+   "y": 180,
+   "w": 91,
+   "h": 50,
+   "narrow": {
+    "x": 125,
+    "y": 140,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "s2",
+   "label": "Atlas",
+   "size": 13,
+   "x": 226,
+   "y": 180,
+   "w": 91,
+   "h": 50,
+   "narrow": {
+    "x": 221,
+    "y": 140,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "s3",
+   "label": "Poems",
+   "size": 13,
+   "x": 323,
+   "y": 180,
+   "w": 91,
+   "h": 50,
+   "narrow": {
+    "x": 29,
+    "y": 198,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "s4",
+   "label": "History",
+   "size": 13,
+   "x": 420,
+   "y": 180,
+   "w": 91,
+   "h": 50,
+   "narrow": {
+    "x": 125,
+    "y": 198,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "s5",
+   "label": "Art",
+   "size": 13,
+   "x": 517,
+   "y": 180,
+   "w": 91,
+   "h": 50,
+   "narrow": {
+    "x": 221,
+    "y": 198,
+    "w": 90
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 275,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 340,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 415
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You need the maths book. It is not on the desk. In a computer this is a page fault.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Looking for: Maths"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Not here: a page fault"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You walk to the shelf, bring it back and open it. The walk takes a while. Nothing was brought that you did not ask for.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Maths"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "One walk"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Demand paging"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For the next half hour you work with the maths book. You look into it a hundred times, and no walk is needed.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "100 looks, 0 walks"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "All hits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Physics and the atlas are fetched in the same way, each when it is needed for the first time. Now the desk is full.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Physics"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Atlas"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "3 walks so far"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The desk is full"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now you need the poems. One book has to leave. You wrote notes into the physics book, so it must be carried back to the shelf first.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Physics"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Notes in it: a dirty page"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write back, then fetch"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The poems take its place, and you go on reading exactly where you stopped.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Poems"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The same line is read again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three places were enough for six books. It works as long as you do not have to walk too often.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "u",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Small desk, many books"
+     }
+    }
+   ]
+  }
+ ]
+}

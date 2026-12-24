@@ -1,0 +1,507 @@
+{
+ "version": 1,
+ "title": "Four polite cars",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A small crossing without traffic lights. Four cars arrive at the same moment, one from each side.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "sq",
+   "label": "",
+   "size": 13,
+   "x": 230,
+   "y": 100,
+   "w": 180,
+   "h": 180,
+   "narrow": {
+    "x": 80
+   }
+  },
+  {
+   "type": "icon",
+   "id": "s-w",
+   "icon": "car",
+   "label": "A",
+   "cx": 365,
+   "cy": 355,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "s-n",
+   "icon": "car",
+   "label": "A",
+   "cx": 209.15,
+   "cy": 355,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "e-w",
+   "icon": "car",
+   "label": "B",
+   "cx": 485,
+   "cy": 145,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "e-n",
+   "icon": "car",
+   "label": "B",
+   "cx": 313.55,
+   "cy": 145,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "n-w",
+   "icon": "car",
+   "label": "C",
+   "cx": 275,
+   "cy": 25,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "n-n",
+   "icon": "car",
+   "label": "C",
+   "cx": 130.85,
+   "cy": 25,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "w-w",
+   "icon": "car",
+   "label": "D",
+   "cx": 155,
+   "cy": 235,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "w-n",
+   "icon": "car",
+   "label": "D",
+   "cx": 26.45,
+   "cy": 235,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 388,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 425
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each driver goes forward a little and now stands on one quarter of the crossing.",
+   "patches": [
+    {
+     "id": "s-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 365,
+      "cy": 235
+     }
+    },
+    {
+     "id": "s-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 209.15,
+      "cy": 235
+     }
+    },
+    {
+     "id": "e-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 365,
+      "cy": 145
+     }
+    },
+    {
+     "id": "e-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 209.15,
+      "cy": 145
+     }
+    },
+    {
+     "id": "n-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 275,
+      "cy": 145
+     }
+    },
+    {
+     "id": "n-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 130.85,
+      "cy": 145
+     }
+    },
+    {
+     "id": "w-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 275,
+      "cy": 235
+     }
+    },
+    {
+     "id": "w-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 130.85,
+      "cy": 235
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Each car holds one quarter"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "To go on, A needs the quarter in front. B is standing there. So A waits.",
+   "patches": [
+    {
+     "id": "s-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "e-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "e-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "w-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "w-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A waits for B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B needs the quarter in front of it, where C stands. C needs the one where D stands. Both wait.",
+   "patches": [
+    {
+     "id": "e-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "e-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "n-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "n-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "w-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "w-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "B waits for C, C waits for D"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And D needs the quarter where A stands. The circle is closed. Everybody waits for somebody who is waiting too.",
+   "patches": [
+    {
+     "id": "w-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "w-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "s-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "s-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "e-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "e-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "n-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "n-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "D waits for A: a deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "How can it be solved? One thing must change. Say that C reverses and gives back its quarter.",
+   "patches": [
+    {
+     "id": "n-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 275,
+      "cy": 25
+     }
+    },
+    {
+     "id": "n-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 130.85,
+      "cy": 25
+     }
+    },
+    {
+     "id": "s-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "e-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "e-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "w-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "w-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Somebody gives something back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now B can drive on and is gone. Then A can go, then D, and at last C.",
+   "patches": [
+    {
+     "id": "e-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 155,
+      "cy": 145
+     }
+    },
+    {
+     "id": "e-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 26.45,
+      "cy": 145
+     }
+    },
+    {
+     "id": "s-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The circle is broken, all can go"
+     }
+    }
+   ]
+  }
+ ]
+}

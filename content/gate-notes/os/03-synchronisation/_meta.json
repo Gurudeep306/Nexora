@@ -1,4 +1,5 @@
 {
+  "flow": true,
   "title": "Synchronisation",
   "summary": "Race conditions and the critical-section problem, Peterson's solution, hardware instructions and locks, semaphores, the classic problems and monitors, and precedence graphs with fork/join and parbegin/parend."
 }

@@ -4,6 +4,59 @@
   "lang": "en",
   "parts": [
     {
+      "at": "story-teacher-viz",
+      "step": 1,
+      "spot": [
+        "a-w",
+        "t",
+        "clk"
+      ],
+      "say": "Before any definition, look at a teacher with three students at the door. Asha needs five minutes, Ravi one, Meena three, but nobody knows that in advance. Asha is first in line, so she gets two minutes, and a timer runs."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 2,
+      "spot": [
+        "a-w",
+        "r-w"
+      ],
+      "say": "The timer rings. Asha is not finished, so she goes to the back of the line. Notice that nothing of her work is lost: she simply goes on later. Now it is Ravi's turn."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 3,
+      "spot": [
+        "r-w"
+      ],
+      "say": "Ravi needs only one minute. He is done and leaves. Does the teacher wait until his two minutes are over? No. The next student comes in at once."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 4,
+      "spot": [
+        "m-w",
+        "a-w"
+      ],
+      "say": "Meena gets her two minutes, and the timer rings. She has one minute left, so she goes to the back, behind Asha."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 5,
+      "spot": [
+        "a-w",
+        "m-w"
+      ],
+      "say": "It goes on in the same way: Asha, then Meena for her last minute, then Asha for her last minute. Then all three are done."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 6,
+      "spot": [
+        "say"
+      ],
+      "say": "So what did we gain? Nobody waited more than three minutes for a first answer, and nobody could hold the room. And the teacher never had to know who needs how long. Put processes in place of the students and the CPU in place of the teacher, and you have round robin."
+    },
+    {
       "at": "where-this-fits",
       "say": "Welcome to round robin, the scheduling policy behind every time-sharing system. This lesson builds on Lesson 1: the ready queue, the dispatcher, preemption by a timer interrupt, Gantt charts and the cost of a context switch. If any of those feel rusty, pause and revisit. We will also compare round robin with FCFS, SJF and SRTF from Lesson 2. Nine GATE questions map to this lesson, so there is a lot to cover. Let's go."
     },

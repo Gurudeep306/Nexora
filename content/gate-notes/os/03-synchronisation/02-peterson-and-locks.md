@@ -23,48 +23,61 @@ sources:
 updated: "2026-12-03"
 ---
 
-Two clerks share one stamp. If both check "is the stamp free?" at the same moment, both see it free,
-both grab it, and two letters get stamped at once. The fix is always some version of one rule: **only one
-process may be inside the critical section at a time** — and making that rule actually hold on a real
-machine, where statements interleave in any order, is the whole of this lesson.
+You go into a café with one washroom. How do you make sure that nobody walks in on you? You turn the lock. You do not think about it, because the lock does two things in one movement: it shows "occupied", and it does so only if the door was free.
 
-This lesson builds every lock you will meet in GATE, in the order the exam expects you to reason about
-them. First the **software solutions**: strict alternation, flags, and Peterson's algorithm — proved
-step by step, not just stated. Then the **hardware instructions** that make locks trivial on real
-machines: test-and-set, compare-and-swap, swap/exchange and fetch-and-add, each with its spinlock and
-its exact failure mode when atomicity is missing. Then **spinlocks and busy waiting**, the cost of
-spinning, **mutex locks** that sleep instead, **bounded-waiting** hardware locks (the ticket lock),
-and **priority inversion**. Every claim is machine-checked: `oslib_c3_02.py` enumerates *all*
-interleavings of each algorithm and verifies mutual exclusion, deadlock-freedom, progress and bounded
-waiting exhaustively, and the animations below are generated from those verified runs.
+A program has no such door. It has variables, which it can read or write, one after the other, with a gap in between. The last lesson showed what can happen in that gap. Now we build a lock that works anyway.
+
+:::why{#why-locks}
+- **The problem:** only one process may be in the critical section, and all we have are ordinary reads and writes.
+- **The obvious way:** a variable `busy`. If it is false, set it to true and go in.
+- **Where it hurts:** both read "false" before either writes "true". Both go in. The lock needs a lock.
+- **The idea:** there are two ways out. Either combine flags so cleverly that the gap does no harm (**Peterson**), or let the hardware read and write in **one** step (**test-and-set**).
+:::
+
+:::viz{#story-washroom-viz spec="os-story-washroom" mode="animate"}
+:::
+
+:::terms{#terms-locks}
+- **Lock:** something only one process can hold. Take it before the critical section, give it back after.
+- **Flag:** a variable that says "I want to go in".
+- **Turn:** a variable that says who goes first if both want in.
+- **Spinning (busy waiting):** asking again and again whether the lock is free, and using the CPU for it.
+- **Mutex:** a lock on which you sleep while you wait.
+- **Deadlock:** everybody waits for somebody else, and nobody ever goes on.
+:::
+
+:::world{#world-locks}
+- **Your programs:** `pthread_mutex_t` in C, `synchronized` in Java and `threading.Lock` in Python are all built on hardware instructions like these.
+- **Inside Linux:** spinlocks protect things that are held only for a tiny moment.
+- **The number slip at a counter:** the ticket lock below is the same idea.
+- **Peterson today:** it teaches the reasoning, but modern CPUs may reorder reads and writes, so real programs do not use it as it stands.
+:::
+
+**The path.** Each lock repairs the fault of the one before:
+
+1. **With ordinary variables:** taking turns, then flags, then both together. That is Peterson's algorithm, and we prove it.
+2. **With one hardware instruction:** test-and-set, compare-and-swap, swap, fetch-and-add.
+3. **How to wait:** spin at the door, or sleep until called (mutex).
+4. **What can still go wrong:** unfairness and priority inversion.
+
+The check script `oslib_c3_02.py` runs through *all* interleavings of each algorithm, and the animations come from those runs.
 
 ## Where this fits
 
-The previous lesson of this chapter (race conditions and the critical-section problem) defined the
-problem and its three requirements; we restate them below so this lesson stands alone. The next lesson
-(semaphores) replaces all of this machinery with two operations, `wait` and `signal`. Later lessons
-use these locks inside producer–consumer, readers–writers and monitors.
-
-:::table{#radar title="GATE radar: Peterson, hardware instructions and locks" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 20 (1991 ×3, 1999, 2001 ×3, 2002 ×3, 2006, 2007, 2009, 2010, 2012, 2015, 2016 ×2, 2021 ×1, IT 2007) |
-| Marks | 15 two-mark, 4 one-mark, 1 five-mark descriptive (1991); 1 MSQ |
-| Pattern 1 | Analyse given lock code: does it give mutual exclusion / progress / bounded waiting? (1991 b11, 2001 b67, 2007, 2010, 2015, 2016-2, IT 2007) |
-| Pattern 2 | Peterson's algorithm: the guard predicate (2001), proofs of its properties (1991 b11) |
-| Pattern 3 | Test-and-set / fetch-and-set: write the entry/exit code, state its properties (1999, 2002 ×3, 2006, 2009) |
-| Pattern 4 | Fetch-and-add busy-wait lock: does it work? (2012) |
-| Pattern 5 | Mutex locks and threads sharing them (2021); the false statement "CS needs an atomic instruction" (1991) |
-| What examiners test | Which of ME / progress / bounded waiting each construct satisfies; why TAS must be atomic; that the TAS lock is not FIFO and can starve; the 2012 fetch-and-add bug; priority inversion |
-:::
+- **You can already:** find a race, and name the three requirements for a good door, from the last lesson. We repeat them in a moment.
+- **What is still missing:** a door that meets all three.
+- **What comes next:** semaphores put all this machinery behind two simple operations, `wait` and `signal`. The classic problems then use them.
 
 ## The three requirements, restated
 
 :::intuition{#cs-intuition title="The stamp, the library, the one-pen rule" depth="standard"}
-A library with one pen: students must not both sign the register at once (mutual exclusion), if the pen
-is free and someone wants it, they must get it soon without waiting for someone who does not want it
-(progress), and nobody may be overtaken forever by a queue of newcomers (bounded waiting). Those are
-the three requirements every correct solution must satisfy.
+One pen lies next to the register in a library. What would a good rule be?
+
+- Two students must not write at once (**mutual exclusion**).
+- If the pen is free and somebody wants it, they get it, without waiting for someone who does not want it (**progress**).
+- Nobody is overtaken by newcomers for ever (**bounded waiting**).
+
+Test every lock in this lesson against these three.
 :::
 
 :::definition{#cs-requirements term="Requirements for a critical-section solution" depth="standard"}
@@ -163,9 +176,7 @@ No — bounded waiting only demands some finite bound; starvation (no bound at a
 ## Software solution 1: strict alternation
 
 :::intuition{#alt-intuition title="Taking numbered tickets at a single window" depth="standard"}
-One window, two clerks who must alternate: clerk 0 serves, then clerk 1, then clerk 0 again. A shared
-variable `turn` holds whose turn it is. Simple — and it works, until one clerk does not want to be
-served at all.
+The first try: take turns. A shared variable `turn` says whose turn it is. Clerk 0 serves, then clerk 1, then clerk 0 again. It works, until clerk 1 goes to lunch while it is their turn. Then clerk 0 stands before a free window and may not use it.
 :::
 
 :::definition{#lock1-alt term="Lock 1: strict alternation" depth="standard"}
@@ -276,9 +287,9 @@ asks exactly this (key: violates progress).
 ## Software solution 2: flags only
 
 :::intuition{#lock2-intuition title="Both clerks shout 'mine!' at the same time" depth="standard"}
-Instead of a turn, each clerk raises a flag saying "I want in" and waits until the other's flag is down.
-Polite — but if both raise their flags before either looks, both see the other's flag and both wait
-forever.
+The second try: say what you want. Each clerk raises a flag, "I want in", and waits until the other's flag is down. Now nobody has to wait for a clerk who is at lunch.
+
+But suppose both raise their flags at the same moment. Each sees the other's flag and waits politely. Both wait for ever, like two people at a door who keep saying "after you".
 :::
 
 :::definition{#lock2-flags term="Lock 2: the flag array" depth="standard"}
@@ -394,10 +405,12 @@ before its own check; the both-up state produces mutual *waiting*, not mutual en
 ## Software solution 3: Peterson's algorithm
 
 :::intuition{#peterson-intuition title="Raising a flag AND handing over the turn" depth="standard"}
-Lock 1 failed because a non-competing partner could block you; lock 2 failed because both could wait
-forever. Peterson's idea: do both. Raise your flag *and* politely set `turn` to the other process —
-**in that order**. Then wait only while the other wants in *and* it is the other's turn. The last
-writer of `turn` loses, so someone always goes.
+Look at the two failures side by side:
+
+- Taking turns fails when only **one** wants in.
+- Flags fail when **both** want in.
+
+Each is good exactly where the other is bad. So Peterson uses both, in this order: raise your flag, *then* give the turn to the other: "after you". Wait only while the other wants in **and** it is the other's turn. If both say "after you", the one who said it last waits.
 :::
 
 :::definition{#peterson-code term="Peterson's solution (two processes)" depth="standard"}
@@ -464,12 +477,12 @@ no reachable state has a competitor stuck.
 :::
 
 :::trick{#peterson-trick title="How to check a Peterson variant in 10 seconds" depth="standard"}
-Ask two questions. (1) *Order:* is `flag[i] = true` written before `turn = j`? If not, both processes
-can end with `turn` equal to the other, both guards go false, and **mutual exclusion breaks** (the
-interleaving shown in the "turn written before flag" animation above). (2) *Guard:* does the loop test
-`flag[j] && turn == j` (the *other's* flag and the *other's* turn)? Any guard using `flag[i]` or
-`turn == i` either ignores the rival or waits for yourself. GATE 2001's predicate question is solved
-exactly this way: only option B, `flag[j] = true and turn = j`, passes both tests.
+Ask two questions:
+
+1. **Order:** is `flag[i] = true` written before `turn = j`? If not, both guards can become false, and **mutual exclusion breaks**. (See the animation "turn written before flag" above.)
+2. **Guard:** does the loop test `flag[j] && turn == j`, the *other's* flag and the *other's* turn? A guard with `flag[i]` or `turn == i` ignores the rival, or waits for yourself.
+
+*Worked use:* GATE 2001's predicate question. Only option B, `flag[j] = true and turn = j`, passes both tests.
 :::
 
 :::viz{#noturn-viz spec="os-peterson-and-locks-noturn" mode="animate" depth="standard"}
@@ -550,10 +563,14 @@ bounded waiting with bound 1 (verified exhaustively in `oslib_c3_02.py`).
 
 ### Dekker's algorithm, briefly
 
-Peterson's solution is the compact form of Dekker's 1965 algorithm, the first correct software
-solution: raise your flag; while the other's flag is up, if it is the other's turn, lower your flag,
-wait for the turn, raise it again; then enter; on exit, hand over the turn and lower the flag. It
-achieves all three requirements for two processes but is longer. The animation sketches one run.
+Dekker's algorithm (reported by Dijkstra in 1965) was the first correct software solution. Peterson's is a much shorter one with the same strengths. Dekker goes like this:
+
+1. Raise your flag.
+2. While the other's flag is up: if it is the other's turn, lower your flag, wait for your turn, and raise it again.
+3. Enter.
+4. On leaving, hand over the turn and lower your flag.
+
+It meets all three requirements for two processes. The animation sketches one run.
 
 :::viz{#dekker-viz spec="os-peterson-and-locks-dekker" mode="animate" depth="standard"}
 :::
@@ -578,12 +595,13 @@ That is why Dekker (and Peterson, its compressed form) cannot deadlock when both
 
 ### The bakery algorithm: n processes in software
 
-For n processes, Lamport's **bakery algorithm** hands out ticket numbers: each process sets
-`choosing[i]`, takes `ticket[i] = max(all tickets) + 1`, clears `choosing[i]`, and waits while any
-other process has a smaller ticket (ties broken by index). The smallest ticket enters first, which
-gives mutual exclusion *and* a FIFO-ish bounded waiting. One caveat GATE tests (2016-1): if two
-processes read the max before either writes its ticket, they hold **equal** tickets and can wait on
-each other forever — the code guarantees ME, not deadlock-freedom.
+What about more than two? Lamport's **bakery algorithm** gives out numbers, like a busy shop:
+
+1. Set `choosing[i]`, take `ticket[i] = max(all tickets) + 1`, clear `choosing[i]`.
+2. Wait while any other process has a smaller ticket. **Equal tickets are decided by the index.**
+3. The smallest ticket enters first. This gives mutual exclusion and bounded waiting.
+
+Two processes can really get **equal** tickets, if both read the maximum before either writes. GATE 2016 (Set 1) tests a version that waits while `t[j] <= t[i]`, **without** the index rule. There, two equal tickets wait for each other for ever: mutual exclusion holds, but deadlock is possible.
 
 :::viz{#bakery-viz spec="os-peterson-and-locks-bakery" mode="animate" depth="standard"}
 :::
@@ -628,10 +646,9 @@ ticket lock below). GATE tests exactly this boundary (2016-1).
 ## Hardware support: atomic instructions
 
 :::intuition{#hw-intuition title="A single machine instruction that cannot be interrupted" depth="standard"}
-All software locks above are built from ordinary reads and writes, and every one of them depends on the
-*order* of those reads and writes surviving. A machine instruction that does "read old value, write
-new value" as **one indivisible step** removes the race in a single line of code — no other process
-can slip between the read and the write, because the hardware does them together.
+All the trouble came from one gap: between reading the old value and writing the new one. The café door has no such gap. What if the CPU had an instruction like that door?
+
+It does. "Read the old value and write a new one" can be **one indivisible step**. Nobody can slip in between, because there is no between. A lock then takes a single line.
 :::
 
 :::definition{#tas-instr term="Test-and-set (TAS / TSL)" depth="standard"}
@@ -662,12 +679,9 @@ starvation-free** and does **not** guarantee FIFO order — a spinner can lose t
 :::
 
 :::proof{#tas-spinlock-p of="tas-spinlock" depth="standard"}
-ME: a process enters only when its TAS returned 0, i.e. it was the unique caller that observed
-`lock == 0` and set it to 1 atomically; any later caller sees 1. Deadlock-free: whoever holds the lock
-always reaches `leave_CS` (the CS cannot loop forever by assumption), setting `lock = 0`, which lets
-some spinner's next TAS return 0. Starvation: nothing in the code favours a particular spinner — if
-P0 releases and P1's TAS happens to run before P2's, P1 wins; P2 can lose repeatedly. Not FIFO for the
-same reason.
+- **Mutual exclusion:** a process enters only when its TAS returned 0. It was then the only caller that found `lock == 0` and set it to 1 in the same step. Every later caller sees 1.
+- **No deadlock:** whoever holds the lock reaches `leave_CS` at some time and sets `lock = 0`. Then some spinner's next TAS returns 0.
+- **Starvation is possible:** nothing in the code prefers anybody. If P1's TAS always happens to run before P2's, P2 loses again and again. For the same reason it is not first come, first served.
 :::
 
 This is exactly GATE 2002-b-66(ii) ("deadlock-free: yes; starvation-free: no") and GATE 2009
@@ -704,11 +718,11 @@ can happen only once.
 :::
 
 :::trap{#trap-tas-nonatomic title="TAS without atomicity is check-then-set" depth="standard"}
-If TAS is compiled to separate steps A1 (read), A2 (write), A3 (return), then two processes can both
-execute A1 while `x = 0` and both receive 0 — both enter the CS. The interleaving is animated above
-and is GATE 2002-b-66(iii)'s example: `P1: A1, P2: A1, P1: A2/A3, P2: A2/A3` → both return 0. The word
-**atomic** in the definition is doing all the work; on a single-core machine the hardware achieves it
-by locking the memory bus for the duration of the instruction.
+Split TAS into three steps: A1 (read), A2 (write), A3 (return). Then two processes can both do A1 while `x = 0`. Both receive 0, and both enter.
+
+- The animation above shows it. GATE 2002-b-66(iii) uses the same order: `P1: A1, P2: A1, P1: A2/A3, P2: A2/A3`.
+- So the word **atomic** does all the work in the definition.
+- On a machine with several CPUs, the hardware must also keep the other CPUs away from that memory location during the step.
 :::
 
 ::::example{#ex-tas-race level="gate" title="The non-atomic TAS interleaving" depth="standard"}
@@ -738,9 +752,9 @@ bool CAS(int *p, int expected, int new) {  // atomic
     return false;
 }
 ```
-The lock: `while (!CAS(&lock, 0, 1)) { }` — exit is `lock = 0`. Same guarantees as TAS (ME, no
-deadlock, no starvation-freedom), and CAS is the primitive behind **lock-free** data structures,
-because a failed CAS tells the caller the current value, enabling retry loops without any lock.
+The lock is `while (!CAS(&lock, 0, 1)) { }`, and the exit is `lock = 0`. It has the same strengths and the same weakness as TAS: mutual exclusion, no deadlock, but no promise against starvation.
+
+CAS can do more. A failed CAS tells you that somebody else was faster, so you can look again and retry. **Lock-free** data structures are built on this.
 :::
 
 :::viz{#cas-viz spec="os-peterson-and-locks-cas" mode="animate" depth="standard"}
@@ -846,8 +860,7 @@ key = 1 → P1 does not enter; it retries with `key = 1; SWAP(...)` until the ho
 ### Fetch-and-add and the ticket lock (bounded waiting in hardware)
 
 :::intuition{#ticket-intuition title="The bakery ticket dispenser, in hardware" depth="standard"}
-A single atomic counter that hands out consecutive numbers is a queue in one instruction. Whoever gets
-the smallest number is served first — fairness becomes automatic.
+TAS and CAS leave it to luck who is next. Shops solved that long ago with a roll of numbered slips: take a number, wait until it is called. One atomic counter that hands out numbers is a fair queue.
 :::
 
 :::definition{#faa-ticket term="Fetch-and-add and the ticket lock" depth="standard"}
@@ -899,12 +912,12 @@ That is why the ticket lock has bounded waiting and the TAS lock does not.
 
 ### Fetch-and-set implementing semaphores
 
-GATE 2006 builds `P`/`V` on a binary semaphore with fetch-and-set: `P(S)` spins with
-`fetch-and-set(&S->value, y)` until `y == 0`, and `V(S)` is just `S->value = 0`. The tested fact
-(key A): **this implementation may not work if context switching is disabled inside P** — with
-switching disabled, a process spinning in `P` never yields the CPU, so the process holding the
-semaphore never runs `V`, and the system deadlocks. Hardware instructions do not remove the need for
-concurrency; they only make single steps indivisible.
+GATE 2006 builds `P` and `V` with fetch-and-set. `P(S)` spins with `fetch-and-set(&S->value, y)` until `y == 0`, and `V(S)` is just `S->value = 0`.
+
+- The tested fact (key A): **this may not work if context switching is disabled inside P**.
+- Why? The process spinning in `P` never gives up the CPU. So the process that holds the semaphore never gets to run `V`. Everything stands still.
+
+An atomic instruction makes one step indivisible. It does not mean that nobody else needs to run.
 
 ::::example{#ex-faa-1 level="gate" title="Why disabling context switching breaks P" depth="standard"}
 A binary semaphore is implemented with fetch-and-set: `P(S)` does `y = FAS(&S->value, 1); while (y != 0)
@@ -928,17 +941,19 @@ switching is disabled inside `P` — exactly GATE 2006's statement (key A).
 ## Spinlocks, busy waiting, and the mutex lock
 
 :::intuition{#busy-intuition title="Spinning at the window vs. sitting down" depth="standard"}
-A spinlock is like standing at a service window repeatedly asking "are you done?" — you get served the
-instant the clerk frees up, but you burn the whole queue's time doing it. A mutex lock is like taking
-a seat: you sleep until your number is called.
+The lock works. But how should you *wait*? Two ways:
+
+- **Stand at the window** and ask "are you done?" every second. You are served the instant it is free, but you can do nothing else meanwhile. (**Spinlock**)
+- **Take a seat** and rest until your number is called. Sitting down and getting up takes a little time. (**Mutex**)
+
+If the wait is a few seconds, stand. If it is half an hour, sit.
 :::
 
 :::definition{#spinlock-busy term="Spinlock and busy waiting" depth="standard"}
-A **spinlock** is a lock whose acquisition loop *actively* tests the lock variable (TAS/CAS/swap loops
-above). **Busy waiting** is the CPU time burned by that loop: while a process spins, it uses a full CPU
-(or a full time slice) and does no useful work. Spinlocks are correct but wasteful when the wait is long;
-they are a good choice when waits are *very short* (shorter than a context switch), e.g. inside the
-kernel, or on a multi-core machine where the spinner does not take the CPU away from the lock holder.
+- A **spinlock** is a lock whose loop *keeps testing* the lock variable, like the TAS, CAS and swap loops above.
+- **Busy waiting** is the CPU time that loop burns without doing useful work.
+- **Good** when the wait is very short (shorter than two context switches) and the holder runs on *another* core. The kernel uses it in such places.
+- **Bad** for long waits, and on a single CPU, where the spinner keeps the holder from running.
 :::
 
 :::viz{#busy-viz spec="os-peterson-and-locks-busy" mode="animate" depth="standard"}
@@ -1026,11 +1041,12 @@ with the same TAS spinlock (using GCC's `__sync_lock_test_and_set`) and with a C
 :::
 
 :::note{#mutex-gate title="Why this matters in GATE" depth="quick"}
-GATE 2021-2 asks about two processes each running two threads that take a shared mutex `L1`: the
-processes have separate address spaces, so each prints its own `x = 2`, while `y` is local to each
-`foo()` call and protected by the lock, so every thread prints `y = 1` — key A and D. **Common
-mistake:** thinking the global `x` is shared between the two processes — processes do not share memory
-unless it is explicitly shared.
+GATE 2021-2: two processes each run two threads that take a mutex `L1`.
+
+- The processes have separate address spaces. So each has its own `x`, and prints `x = 2`.
+- `y` is local to each call of `foo()`. So every thread prints `y = 1`. The key is A and D.
+
+**Common mistake:** thinking that the global `x` is shared between the two processes. Threads of one process share it. Processes do not, unless they ask for shared memory.
 :::
 
 ::::example{#ex-mutex-count level="easy" title="The lost update" depth="quick"}
@@ -1073,16 +1089,17 @@ busy waiting, but no fairness guarantee.
 ## Priority inversion
 
 :::intuition{#prio-intuition title="The VIP waiting behind a tourist" depth="standard"}
-A low-priority process holds a lock; a high-priority process arrives, blocks on the lock; a
-medium-priority process (needing no lock) then runs ahead of the high one. The high-priority process is
-effectively demoted to the low priority of the lock holder.
+You met this in the chapter on scheduling, with the intern, the boss and the manager. A low-priority process holds a lock. A high-priority one needs it and waits. A medium one, which needs no lock, runs ahead of both. The most important process is now as slow as the least important one.
 :::
 
 :::definition{#prio-def term="Priority inversion" depth="standard"}
-On one core with a priority scheduler: L (low) holds a lock; H (high) preempts L but blocks on the
-lock; M (medium) becomes the highest *ready* process and runs. H is delayed not by L's work but by M's
-entire run. **Priority inheritance** fixes it: while L holds the lock, L temporarily inherits H's high
-priority, so M cannot preempt it and H is delayed only by L's critical section.
+On one core with a priority scheduler:
+
+1. L (low) holds a lock.
+2. H (high) preempts L, but blocks on the lock.
+3. M (medium) is now the highest *ready* process, and it runs. H waits not for L's short work, but for all of M's.
+
+**Priority inheritance** cures it. While L holds the lock, it runs with H's priority. M cannot preempt it, and H waits only for L's critical section.
 :::
 
 :::viz{#prio-viz spec="os-peterson-and-locks-prio" mode="animate" depth="standard"}
@@ -1168,11 +1185,11 @@ tail of L's critical section (6–7).
 ## Analysing given lock code (the GATE pattern)
 
 :::intuition{#code-intuition title="Reading someone else's lock like a detective" depth="standard"}
-GATE hands you a construct and asks which requirements it satisfies. The method is always the same:
-find the interleaving that breaks the property you are testing. For mutual exclusion, look for a moment
-where two processes both pass their entry checks before either sets its "busy" mark — a
-**check-then-set** race. For progress, ask what happens when only one process competes. For bounded
-waiting, ask whether a newcomer can overtake.
+GATE hands you a lock you have never seen and asks what it satisfies. Read it like a detective, looking for the one run that breaks it:
+
+- **Mutual exclusion:** is there a moment when both have passed the check before either has set its mark? (**check, then set**)
+- **Progress:** what happens if only *one* process wants in? And if both arrive at once?
+- **Bounded waiting:** can a newcomer overtake one who waits, again and again?
 :::
 
 :::definition{#lock-code-analysis term="The three-question method for lock code" depth="standard"}
@@ -1229,12 +1246,11 @@ Both facts (ME violated, deadlock possible) come from the same check-then-set ga
 :::
 
 :::answer
-No — the interleaving above has both using R1 and R2 simultaneously. The full enumeration (all
-C(14,7) = 3432 interleavings, in `oslib_c3_02.py`) finds ME violations and also deadlock
-(e.g. S1, Q1, S2, Q2 leaves both spinning). Note: the bank's stored answer for part (a) says
-"guaranteed" — that is wrong; see `_errata/os.md`. After exchanging Q1↔Q3 and Q2↔Q4 (part c), both
-processes take the resources in the same order R1→R2, so ME is still not guaranteed (same race) but
-deadlock becomes impossible.
+**No.** The interleaving above has both using R1 and R2 at the same time.
+
+- All C(14,7) = 3432 interleavings were tried (`oslib_c3_02.py`). Some violate mutual exclusion, and some deadlock: S1, Q1, S2, Q2 leaves both spinning.
+- The question bank's stored answer for part (a) says "guaranteed". That is wrong; see `_errata/os.md`.
+- After exchanging Q1↔Q3 and Q2↔Q4 (part c), both take the resources in the same order R1→R2. Mutual exclusion is still not guaranteed (the same race), but deadlock becomes impossible.
 :::
 ::::
 
@@ -1242,10 +1258,13 @@ deadlock becomes impossible.
 :::
 
 ::::example{#ex-1991 level="gate" title="The three-process scheme of GATE 1991" depth="standard"}
-Three processes use a Dekker-like scheme with `flag[3]` and `turn`: each sets `flag[i] := true`;
-while some other flag is up, if `turn` names a process whose flag is up, it lowers its own flag, waits
-for `turn == i`, raises it again; then the CS; on exit, if it holds `turn`, it passes `turn` on and
-lowers its flag. (a) Does it ensure mutual exclusion? (b) Can a process starve?
+Three processes use a Dekker-like scheme with `flag[3]` and `turn`:
+
+- Each sets `flag[i] := true`.
+- While some other flag is up: if `turn` names a process whose flag is up, it lowers its own flag, waits for `turn == i`, and raises it again.
+- Then comes the CS. On exit, if it holds `turn`, it passes `turn` on, and lowers its flag.
+
+(a) Does it ensure mutual exclusion? (b) Can a process starve?
 
 :::step{why="Exhaustive enumeration over all reachable states (oslib_c3_02.py): no reachable state has two processes in the CS."}
 Mutual exclusion holds — the scheme is a correct generalization of Dekker to three processes.
@@ -1316,6 +1335,19 @@ gives FIFO bounded waiting.
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: Peterson, hardware instructions and locks" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 20 (1991 ×3, 1999, 2001 ×3, 2002 ×3, 2006, 2007, 2009, 2010, 2012, 2015, 2016 ×2, 2021 ×1, IT 2007) |
+| Marks | 15 two-mark, 4 one-mark, 1 five-mark descriptive (1991); 1 MSQ |
+| Pattern 1 | Analyse given lock code: does it give mutual exclusion / progress / bounded waiting? (1991 b11, 2001 b67, 2007, 2010, 2015, 2016-2, IT 2007) |
+| Pattern 2 | Peterson's algorithm: the guard predicate (2001), proofs of its properties (1991 b11) |
+| Pattern 3 | Test-and-set / fetch-and-set: write the entry/exit code, state its properties (1999, 2002 ×3, 2006, 2009) |
+| Pattern 4 | Fetch-and-add busy-wait lock: does it work? (2012) |
+| Pattern 5 | Mutex locks and threads sharing them (2021); the false statement "CS needs an atomic instruction" (1991) |
+| What examiners test | Which of ME / progress / bounded waiting each construct satisfies; why TAS must be atomic; that the TAS lock is not FIFO and can starve; the 2012 fetch-and-add bug; priority inversion |
+:::
 
 Each question below says what it tests and which section to revise. Trace questions also have their own
 animated walkthrough — watch it before you try the question.

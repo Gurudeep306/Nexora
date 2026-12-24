@@ -20,65 +20,71 @@ sources:
 updated: "2026-12-02"
 ---
 
-A computer usually has far more programs that want to run than processors to run them. Think of a
-single-ticket counter at a busy railway station: a hundred people want a ticket, one clerk can serve
-one person at a time, and the clerk's real skill is choosing whom to serve next so that the queue moves
-*well*. Your phone has a few cores and a few hundred processes; a server has a few dozen cores and
-thousands of threads. Most of those processes are not computing most of the time: they are waiting for a
-key press, a disk block or a network packet. The operating system's job is to make sure that, whenever a
-processor is free, it is given to some process that can actually use it, and to make that choice **well**.
-The part of the kernel that makes this choice is the **CPU scheduler**, and this chapter is about how it
-decides.
+You start a big video export on your laptop. It will take an hour. In the meantime you want to write a message. Will the laptop show each letter as you type it, or will it make you wait an hour?
 
-This first lesson builds the vocabulary that every later lesson uses. We see *why* scheduling is needed
-(processes alternate between computing and waiting), *who* makes the decision (the scheduler) and *who*
-carries it out (the dispatcher), *when* a decision can happen (and what "preemptive" really means), and
-*how* we judge a schedule (utilisation, throughput, turnaround, waiting and response time). We learn to
-draw a **Gantt chart**, the timeline that every GATE scheduling question is solved with, and we study the
-simplest policy of all, **first-come, first-served (FCFS)**, including its famous weakness, the convoy
-effect.
+Chapter 1 gave us processes, a ready queue, and a CPU that can switch between them. It left one question open: when several processes are ready, **which one goes next?** The part of the kernel that answers is the **CPU scheduler**, and this chapter is about how it decides.
+
+:::why{#why-scheduling}
+- **The problem:** many processes are ready and one CPU is free. Somebody must be chosen, many times each second.
+- **The obvious way:** serve them in the order they came, and let each finish. It is fair and simple.
+- **Where it hurts:** the video export came first. Every letter you type now waits behind an hour of work.
+- **The idea:** treat the choice as a *rule* that can be changed. Draw what the rule does on a timeline, measure how long everyone waits, and compare rules by their numbers.
+:::
+
+:::viz{#story-counter-viz spec="os-story-counter" mode="animate"}
+:::
+
+:::terms{#terms-scheduling}
+- **Ready queue:** the processes that could run right now and only lack the CPU.
+- **Burst:** one stretch of computing without a pause (a CPU burst), or one stretch of waiting for a device (an I/O burst).
+- **Arrival time:** the moment a process joins the ready queue.
+- **Completion time:** the moment it has finished its work.
+- **To preempt:** to take the CPU away from a process that would like to go on.
+- **Policy:** the rule for choosing. The code that carries it out is the **mechanism**.
+:::
+
+:::world{#world-scheduling}
+- **Typing during a heavy job:** your keys appear at once, because the system lets short, interactive work go ahead of the long job.
+- **Linux, Windows and macOS:** all of them preempt. A timer returns the CPU to the kernel many times a second.
+- **Kitchens, clinics, print shops:** they meet the same choice. "First come, first served" is not always the best answer there either.
+:::
+
+**The plan for this lesson.** Six small questions, one after another:
+
+1. *Why* is there a choice at all? Programs compute a little, then wait.
+2. *Who* chooses, and who carries it out? The scheduler and the dispatcher.
+3. *When* can a choice be made? This gives "preemptive" its meaning.
+4. *How* do we judge a choice? With five numbers.
+5. *How* do we draw it? With a **Gantt chart**, the tool for every GATE question here.
+6. What does the simplest rule do? **First come, first served**, and its weakness, the convoy effect.
 
 ## Where this fits
 
-This lesson needs only the idea of a **process** (a running program with its own state) and of a
-**context switch** (saving one process's registers and loading another's). Both are introduced again here
-in the detail scheduling needs. The next lessons use everything here: **SJF and SRTF** (Lesson 2) fix the
-convoy effect by running short jobs first, **round robin** (Lesson 3) gives every process a turn with a
-time quantum, and **priority scheduling** (Lesson 4) generalises both. The same Gantt-chart method also
-solves disk-scheduling and page-replacement questions in later chapters.
-
-:::table{#radar title="GATE radar: scheduling basics" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 4 (1995, 2003, 2021, 2026) — each has its own animated walkthrough in the last section |
-| Marks | 1 one-mark MCQ (1995), 1 one-mark MSQ (2021), 1 two-mark MCQ (2003), 1 two-mark NAT (2026) |
-| Pattern 1 | True/false statements about criteria and preemption: 2021 |
-| Pattern 2 | Which policy suits a kind of system (time-sharing, batch): 1995 |
-| Pattern 3 | CPU utilisation of processes that alternate CPU and I/O bursts: 2003 |
-| Pattern 4 | FCFS Gantt chart with many arrivals, average waiting time: 2026 |
-| What examiners test | Turnaround = waiting + burst (+ I/O); preemption needs a timer; FCFS is non-preemptive; reading arrival times carefully; that a schedule can lower utilisation even with zero switching cost |
-:::
+- **You can already:** describe a process, its states and a context switch, from Chapter 1. The parts we need are repeated here.
+- **What is still missing:** the rule that picks a process from the ready queue.
+- **What comes next:** [shortest job first](lesson:sjf-srtf) cures the convoy effect, [round robin](lesson:round-robin) gives everybody a turn, and [priority scheduling](lesson:priority-scheduling) puts the important first.
+- **Used again later:** the same way of drawing a timeline helps with disks and page replacement.
 
 ## Why a scheduler is needed
 
 :::intuition{#burst-intuition title="Programs compute in bursts and wait in between" depth="standard"}
-Watch any ordinary program and you see a rhythm. It computes for a short while, then asks for something
-slow: it reads a file, sends a packet, waits for the user. While that request is in progress, the program
-cannot do anything useful, so it does not need the CPU. Then the data arrives and it computes again. If
-the computer ran only this one program, the processor would sit idle during every wait — like the station
-clerk standing idle because the only customer in line has stepped out to make a phone call. The fix is
-to keep **several** programs in memory and, whenever the running one starts waiting, hand the CPU to
-another one that is ready. That is **multiprogramming**, and choosing which ready program gets the CPU
-next is **CPU scheduling**.
+Watch any ordinary program and you see a rhythm:
+
+1. It computes for a short while.
+2. It asks for something slow: a file, a network packet, a key from the user.
+3. It can do nothing useful until the answer comes. It does not need the CPU now.
+4. The answer comes, and it computes again.
+
+With only this one program, the CPU would sit idle in every step 3, like a clerk whose only customer has stepped out to make a phone call. So we keep **several** programs in memory (**multiprogramming**) and give the CPU to another one. *Which* one is **CPU scheduling**.
 :::
 
 The textbooks describe a process's life as an alternation of two kinds of interval.
 
 :::definition{#cpu-io-burst term="CPU burst and I/O burst" depth="standard"}
-A **CPU burst** is a stretch of time in which a process executes instructions on the CPU without stopping
-to wait. An **I/O burst** is a stretch in which it waits for an input/output operation (disk, network,
-terminal, a child process) to finish. Every process starts with a CPU burst and ends with a CPU burst (the
-final one ends with a request to exit); in between, CPU and I/O bursts alternate.
+- A **CPU burst** is a stretch of time in which a process executes instructions without stopping to wait.
+- An **I/O burst** is a stretch in which it waits for an operation to finish: disk, network, terminal, a child process.
+
+Every process starts with a CPU burst and ends with one (the last ends with a request to exit). In between, the two kinds alternate.
 :::
 
 **Why it matters in GATE:** almost every numeric scheduling question starts from a burst pattern like the
@@ -93,12 +99,12 @@ The animation follows one process, A, whose bursts are CPU 3 ms, I/O 4 ms, CPU 2
 On its own, A keeps the CPU busy for 6 ms out of 15 ms, that is **40 %**. The other 60 % is waste unless
 some other process can use those gaps.
 
-Measured burst lengths have a very characteristic shape (Silberschatz, Section 5.1.1, and Tanenbaum,
-Section 2.4.1, both describe it): **most CPU bursts are short** and a few are long. A program that spends
-most of its time waiting for I/O and has short CPU bursts is called **I/O-bound** (an editor, a web server,
-a shell); one that has long CPU bursts and little I/O is **CPU-bound** (a compiler, a video encoder, a
-scientific simulation). A good scheduler wants a mix: while the CPU-bound job computes, the I/O-bound jobs'
-requests are in progress on the devices, and both kinds of hardware stay busy.
+If you measure real programs, you find that **most CPU bursts are short** and a few are long (Silberschatz, Section 5.1.1; Tanenbaum, Section 2.4.1). This gives programs two characters:
+
+- **I/O-bound:** short CPU bursts, a lot of waiting. An editor, a web server, a shell.
+- **CPU-bound:** long CPU bursts, little I/O. A compiler, a video encoder, a simulation.
+
+A good scheduler wants a mix. While the CPU-bound job computes, the devices work on the requests of the others, and both kinds of hardware stay busy.
 
 :::definition{#io-cpu-bound term="I/O-bound and CPU-bound" depth="quick"}
 A process is **I/O-bound** if it spends more time doing I/O than computing (many short CPU bursts). It is
@@ -114,31 +120,27 @@ the devices busy.
 
 ## Who decides: the scheduler and the dispatcher
 
-When the CPU becomes free, two different things have to happen, and the textbooks give them two names.
-Picture a relay race: one runner decides *who runs the next leg* (the team captain), and a second person
-physically hands over the baton and starts the stopwatch. You would not say the captain does the handover.
+When the CPU becomes free, two different things must happen: somebody *chooses*, and somebody *does the hand-over*. Think of a relay team. The captain decides who runs next. The baton itself is passed by somebody else. The books give the two jobs two names.
 
 :::definition{#scheduler term="CPU scheduler (short-term scheduler)" depth="standard"}
-The **CPU scheduler** is the part of the kernel that chooses, from the processes in the **ready queue**
-(processes that are loaded in memory and able to run), the one that runs next. The rule it uses is the
-**scheduling algorithm** or **policy**: FCFS, SJF, round robin, priority and so on. It runs very often
-(many times a second), so it must be fast. It is also called the **short-term scheduler**, to distinguish
-it from the long-term scheduler of batch systems, which decides which jobs are admitted into memory at all,
-and the medium-term scheduler, which swaps processes out of memory and back.
+The **CPU scheduler** chooses, from the processes in the **ready queue** (in memory and able to run), the one that runs next.
+
+- Its rule is the **scheduling algorithm** or **policy**: FCFS, SJF, round robin, priority and so on.
+- It runs many times a second, so it must be fast.
+- It is also called the **short-term scheduler**. The *long-term* scheduler decides which jobs get into memory at all, and the *medium-term* scheduler swaps processes out and back in.
 :::
 
-The ready queue is called a queue, but it does not have to be first-in, first-out: it can be a priority
-queue, a tree or an unordered list. Its **order** is exactly what the policy decides. What it holds are
-**process control blocks (PCBs)**, the kernel's record of each process (its state, saved registers,
-program counter, memory information, open files, accounting data).
+A small warning about the name: the ready *queue* need not be first-in, first-out. It can be a priority queue, a tree or a plain list. The **order** is exactly what the policy decides. What stands in it are the **process control blocks (PCBs)**, the kernel's record of each process.
 
 :::definition{#dispatcher term="Dispatcher and dispatch latency" depth="standard"}
-The **dispatcher** is the kernel code that gives the CPU to the process the scheduler chose. It
-(1) saves the state of the process that was running into its PCB, (2) loads the saved state of the chosen
-process from its PCB (this pair of actions is the **context switch**), (3) switches the CPU to user mode,
-and (4) jumps to the instruction where the chosen process last stopped. The time from stopping one process
-to starting the next is the **dispatch latency**. During it, no process makes progress, so it is pure
-overhead.
+The **dispatcher** is the kernel code that gives the CPU to the chosen process. It
+
+1. saves the state of the process that was running into its PCB;
+2. loads the saved state of the chosen process from its PCB (steps 1 and 2 are the **context switch**);
+3. switches the CPU to user mode;
+4. jumps to the instruction where the chosen process last stopped.
+
+The time from stopping one process to starting the next is the **dispatch latency**. No process gets anything done in it, so it is pure overhead.
 :::
 
 **Why it matters in GATE:** questions sometimes ask which component performs the context switch. The answer
@@ -150,10 +152,10 @@ the dispatcher's code.
 :::viz{#dispatcher-viz spec="os-scheduler-dispatcher" mode="animate" depth="standard"}
 :::
 
-Two things to notice. First, the **policy** lives in one line (`scheduler()`); everything else is
-**mechanism**, the same for every policy. Separating policy from mechanism is a theme across the whole
-operating system. Second, every switch costs time. We measure that cost later in this lesson; it is why
-round robin with a tiny time quantum is a bad idea (Lesson 3).
+Two things to notice:
+
+- The **policy** lives in one line, `scheduler()`. Everything else is **mechanism**, the same for every policy. So you can change the rule without touching the rest.
+- Every switch costs time. We measure that cost later in this lesson. It is why round robin with a tiny turn is a bad idea (Lesson 3).
 
 :::trap{#trap-scheduler-dispatcher title="The scheduler chooses; the dispatcher switches" depth="quick"}
 Questions sometimes ask which component performs the context switch. It is the dispatcher, not the
@@ -164,10 +166,7 @@ deciding (although in practice both are counted as overhead).
 
 ## When decisions happen: preemptive and non-preemptive scheduling
 
-A process moves through a small set of states, like a train moving along a fixed timetable of stations: it
-is **new** while being created, **ready** while waiting for the CPU, **running** while on the CPU,
-**waiting** (also called **blocked**) while waiting for an event such as I/O, and **terminated** when it has
-finished. Only some transitions give the scheduler a reason to act.
+A choice cannot be made at just any time. The kernel must be running, and there must be a reason. Remember the five states: **new**, **ready**, **running**, **waiting** (blocked) and **terminated**. Four of the moves between them give the scheduler a reason to act.
 
 :::viz{#when-to-schedule-viz spec="os-when-to-schedule" mode="animate" depth="standard"}
 :::
@@ -186,31 +185,29 @@ process could simply continue, so a decision is optional.
 :::
 
 :::definition{#preemptive term="Non-preemptive and preemptive scheduling" depth="standard"}
-A scheduler is **non-preemptive** (also called **cooperative**) if it makes decisions only at points 1
-and 4: once a process has the CPU, it keeps it until it blocks or terminates. A scheduler is
-**preemptive** if it may also decide at points 2 and 3, taking the CPU away from a process that could
-still run. FCFS and SJF are non-preemptive; round robin, SRTF and preemptive priority are preemptive.
+- **Non-preemptive** (or **cooperative**): decisions only at points 1 and 4. Once a process has the CPU, it keeps it until it blocks or ends. FCFS and SJF are of this kind.
+- **Preemptive:** decisions at points 2 and 3 as well. The CPU can be taken from a process that could go on. Round robin, SRTF and preemptive priority are of this kind.
 :::
 
-Preemption is not free. To take the CPU away from a process that is happily running, the kernel must get
-control back, and a running user program never calls the kernel on purpose. The kernel regains control
-through a **hardware timer** that raises an interrupt after a set time. So **implementing preemptive
-scheduling needs hardware support**: without a timer interrupt, a process in an infinite loop would keep
-the CPU forever. Early personal-computer systems (Windows 3.x, classic Mac OS) were cooperative for exactly
-this reason, and one misbehaving program could freeze the machine.
+**Preemption needs help from the hardware.** Think it through:
 
-Preemption also creates problems that non-preemptive scheduling never has. A process can be stopped in the
-middle of updating shared data; another process may then read the half-updated data. That is a **race
-condition**, and the whole of Chapter 3 (synchronisation) exists to deal with it. The kernel itself must
-be careful too: if it is preempted while updating its own queues, those queues can be corrupted, which is
-why older kernels disabled preemption inside system calls.
+1. To take the CPU away, the kernel must be running.
+2. But a user program *is* running, and it will not call the kernel just to be stopped.
+3. So something outside must interrupt it: a **hardware timer** that raises an interrupt after a set time.
+
+Without the timer, a process in an endless loop would keep the CPU for ever. Windows 3.x and the classic Mac OS were cooperative, and one badly behaved program could freeze the whole machine.
+
+**Preemption brings a new danger.** A process can be stopped in the middle of changing shared data, and another one then reads it half changed. That is a **race condition**, and all of Chapter 3 is about it.
+
+The kernel must protect its own lists in the same way. That is why older kernels switched preemption off inside system calls.
 
 :::trap{#trap-preemptive-hardware title="Preemptive scheduling needs a timer" depth="standard"}
-A GATE statement such as "implementing preemptive scheduling needs hardware support" is **true**: the
-support is the timer interrupt (and the interrupt mechanism that lets the kernel save the running
-process's state). Do not confuse it with "needs a multiprocessor" (false) or "needs knowledge of burst
-times" (false: round robin is preemptive and needs no burst times). The common mistake is answering this
-from intuition instead of from the mechanism: the kernel cannot preempt what it never gets control of.
+"Implementing preemptive scheduling needs hardware support" is **true**. The support is the timer interrupt, and the interrupt mechanism that saves the state of the running process. Do not mix it up with two false statements:
+
+- "It needs several processors." False.
+- "It needs to know the burst times." False: round robin is preemptive and needs none.
+
+If you are unsure, ask how the kernel gets control back. It cannot preempt when it never runs.
 :::
 
 :::note{#recap-preempt title="Recap" depth="quick"}
@@ -221,12 +218,12 @@ Preemption needs a timer interrupt and brings race conditions.
 
 ## Measuring a schedule: the criteria
 
-Before comparing algorithms we need to say what "better" means. Imagine a tiffin-delivery service: the
-owner cares about how many lunch boxes go out per hour (**throughput**) and how busy the kitchen is
-(**utilisation**); each customer cares about how long their box takes in total (**turnaround**), how long
-they waited without any food arriving (**waiting**) and how quickly the first chapati reached them
-(**response**). The standard criteria are five numbers. Two describe the **system** and three describe
-each **process**.
+What does a "better" schedule mean? It depends on who is asking. Take a tiffin delivery service:
+
+- The **owner** asks: how many boxes leave per hour (**throughput**)? How busy is the kitchen (**utilisation**)?
+- A **customer** asks: how long from order to finished meal (**turnaround**)? How much of that was just waiting (**waiting**)? How soon came the first chapati (**response**)?
+
+So two of the five numbers describe the **system**, and three describe each **process**.
 
 :::definition{#cpu-utilisation term="CPU utilisation" depth="standard"}
 **CPU utilisation** is the fraction of time the CPU does useful work:
@@ -256,10 +253,11 @@ whether turnaround includes waiting time — it does.
 :::
 
 :::definition{#waiting-time term="Waiting time" depth="standard"}
-The **waiting time** is the total time the process spends in the **ready queue**, ready to run but not
-running. Time spent doing I/O is **not** waiting time in this sense: no CPU scheduler could have run the
-process then. The scheduling algorithm affects only this part of the turnaround time, so it is the purest
-measure of a policy. We want it **low**.
+The **waiting time** is the total time the process spends in the **ready queue**: able to run, but not running.
+
+- Time spent doing I/O is **not** waiting time in this sense. No scheduler could have run the process then.
+- It is the only part of the turnaround time that the scheduler can change. So it is the purest measure of a policy.
+- We want it **low**.
 :::
 
 :::definition{#response-time term="Response time" depth="standard"}
@@ -267,10 +265,9 @@ The **response time** is the time from arrival until the process **first** gets 
 
 $$\text{RT} = F - A.$$
 
-It matters for interactive programs, where the user notices how quickly the program starts reacting, not
-how long it takes to finish. We want it **low**. (Some books measure response until the first output is
-produced; GATE questions use "first time on the CPU".) **Common mistake:** for a preemptive policy, RT is
-not the total waiting time — the process may wait again after its first run.
+It matters for interactive programs. There you notice how quickly something *starts*, more than when it ends. We want it **low**. (Some books measure until the first output. GATE questions use "first time on the CPU".)
+
+**Common mistake:** with a preemptive policy, the response time is not the total waiting time. The process may wait again after its first turn.
 :::
 
 The three per-process times are linked by a simple identity. It is the most useful equation in this
@@ -437,16 +434,12 @@ time while batch problems usually ask for average waiting time.
 
 ## Gantt charts
 
-Every numeric scheduling question is solved by drawing the schedule as a timeline, a **Gantt chart**: think
-of it as the day's train timetable at a station — a horizontal line of time, divided into consecutive
-slots, each labelled with the train (process) occupying it, and the time written at every boundary. Drawing
-one correctly is a skill worth practising until it is automatic.
+Numbers need a picture. Every numeric scheduling question is solved by drawing who had the CPU when. Think of the plan for one meeting room: a line of time, cut into pieces, with a name on each piece and the clock time at every cut. For the CPU this is a **Gantt chart**.
 
 :::definition{#gantt-chart term="Gantt chart" depth="standard"}
-A **Gantt chart** of a schedule is a time axis divided into consecutive intervals, each labelled with the
-process that runs on the CPU in it (or "idle", or "cs" for a context switch). The time at every boundary is
-written under the axis. From the chart you read each process's first start $F$ and completion $C$, and
-everything else follows from the definitions above.
+A **Gantt chart** is a time axis cut into consecutive intervals. Each carries the name of the process that has the CPU in it, or "idle", or "cs" for a context switch. The time is written at every boundary.
+
+From the chart you read each process's first start $F$ and completion $C$. Everything else follows from the definitions above.
 :::
 
 :::trick{#gantt-procedure title="How to draw any Gantt chart" depth="standard"}
@@ -471,8 +464,7 @@ the animation in the worked example below shows exactly this trap.
 
 ## First-come, first-served (FCFS)
 
-FCFS is the single-line shop queue: whoever arrived first is served first, and each customer is served to
-the end of their errand. Nobody is overtaken.
+Now the first rule, and the one you would invent yourself. Think of a single queue in a shop. Whoever came first is served first, to the end of their errand. Nobody is overtaken, and nobody needs to know how long anybody will take.
 
 :::definition{#fcfs term="First-come, first-served (FCFS)" depth="standard"}
 **FCFS** (also called FIFO) gives the CPU to processes in the order they arrived in the ready queue. The
@@ -593,11 +585,9 @@ $(0 + 3 + 3 + 6 + 6 + 9)/6 = 27/6 = 4.5$ s.
 :::
 
 :::answer
-4.5 s. The waiting grows by 3 s every 6 s, because each 6-second period brings 9 s of work: the queue
-keeps getting longer. If the period were 8 s instead (arrivals at 0, 8, 16 and 1, 9, 17), each period
-would bring 9 s of work into 8 s and the waits would be 0, 3, 1, 4, 2, 5 (average 2.5 s), still
-creeping upward. Questions of this kind are long only because there are many jobs; the method is just
-the table.
+**4.5 s.** The waiting grows by 3 s every 6 s, because each 6-second period brings 9 s of work. The queue keeps getting longer.
+
+With a period of 8 s instead (arrivals at 0, 8, 16 and 1, 9, 17), 9 s of work come into 8 s. The waits are 0, 3, 1, 4, 2, 5 (average 2.5 s), still creeping upward. Such questions are long only because there are many jobs.
 :::
 ::::
 
@@ -647,23 +637,23 @@ exam.
 :::
 
 :::definition{#convoy-effect term="Convoy effect" depth="standard"}
-The **convoy effect** is what happens under FCFS when one long CPU burst gets the CPU ahead of many short
-ones: the short processes pile up behind it, like cars behind a slow truck on a single-lane road. Average
-waiting time becomes large, and if the short processes are I/O-bound, the I/O devices also sit idle while
-they wait, so **both** CPU and device utilisation suffer.
+The **convoy effect** happens under FCFS when one long CPU burst gets the CPU ahead of many short ones. The short processes pile up behind it, like cars behind a slow truck on a single-lane road.
+
+- The average waiting time becomes large.
+- If the short processes are I/O-bound, the devices also sit idle while they wait. So **both** CPU and device utilisation suffer.
 :::
 
 **Why it matters in GATE:** "convoy effect" is the expected one-line answer whenever a question asks what
 goes wrong with FCFS when a long job arrives first. The common mistake is to say only "waiting time
 increases" and miss the second half — the I/O devices idling too.
 
-The second half of the definition is the more damaging. Picture one CPU-bound process and several
-I/O-bound ones. The CPU-bound process holds the CPU for its long burst; the I/O-bound ones finish their I/O
-quickly and queue up behind it, so the devices go idle. Then the CPU-bound process does a little I/O; the
-I/O-bound ones each run their short bursts very quickly and go back to I/O, and now the CPU is idle. The
-system alternates between "CPU busy, devices idle" and "devices busy, CPU idle", which is the opposite of
-the overlap multiprogramming is meant to give. Any preemptive policy that interrupts the long burst
-removes the convoy.
+The second point is the more harmful one. Take one CPU-bound process and several I/O-bound ones, and follow the machine:
+
+1. The long process holds the CPU. The others have finished their I/O and stand behind it. **CPU busy, devices idle.**
+2. At last the long process does a little I/O. The others run their tiny bursts and go back to I/O. **Devices busy, CPU idle.**
+3. The long process returns, and it starts again.
+
+This is the opposite of the overlap we wanted. Any policy that interrupts the long burst breaks up the convoy.
 
 :::theorem{#fcfs-order name="Short-first minimises FCFS waiting when all arrive together" depth="standard"}
 If $n$ jobs are all in the queue at time 0 with bursts $b_1, \dots, b_n$ and they run in the order
@@ -690,11 +680,9 @@ ones (the convoy effect) makes it large and also idles the devices.
 
 ## Overlapping CPU and I/O
 
-When processes do I/O, a schedule has to track two things at once: who is on the CPU, and who is busy
-with a device. Picture two cooks in one kitchen: while one waits for the oven, the other chops. GATE
-questions say whether I/O can proceed **in parallel** (each process has its own device, or the device
-serves all at once) or not; unless stated otherwise, assume I/O operations proceed in parallel with the
-CPU and with each other.
+Until now everybody only computed. When processes also do I/O, you must follow two things at once: who is on the CPU, and who is at a device. Think of two cooks: while one waits for the oven, the other chops.
+
+GATE says whether I/O can go on **in parallel**, that is, whether each process has its own device. If nothing is said, assume that I/O overlaps with the CPU and with other I/O.
 
 :::viz{#io-overlap-viz spec="os-io-overlap" mode="animate" depth="standard"}
 :::
@@ -748,10 +736,10 @@ utilisation drops. This is the reasoning behind GATE 2003.
 
 ## The cost of switching
 
-So far switching was free. In reality each context switch takes time: think of a toll booth on a highway —
-every car that changes lanes pays a few seconds. The dispatcher saves and loads registers, the kernel
-updates its data structures, and the caches and the TLB lose the old process's entries, which slows the
-new process for a while afterwards. GATE models the direct part as a fixed time $s$ per switch.
+So far a switch cost nothing. In reality it takes time, like the minute between two patients when the doctor changes gloves and files.
+
+- **Direct cost:** the dispatcher saves and loads registers, and the kernel updates its lists. GATE models this as a fixed time $s$ per switch.
+- **Indirect cost:** the caches and the TLB are full of the old process's data, so the new one runs slowly for a while.
 
 :::viz{#cs-overhead-viz spec="os-cs-overhead" mode="animate" depth="standard"}
 :::
@@ -867,11 +855,25 @@ FCFS has no control over this: the order is whatever order the processes happene
 | Suits | Batch systems with similar job lengths; as the tie-breaker inside other policies |
 :::
 
-FCFS is rarely used alone in general-purpose systems, but it is everywhere as a building block: round robin
-is FCFS with a time limit, priority schedulers use FCFS among equal priorities, and the lowest queue of a
-multilevel feedback queue is often FCFS.
+FCFS is rarely used alone in general-purpose systems, but it is a building block of the others:
+
+- round robin is FCFS with a time limit;
+- priority schedulers often use FCFS among equals;
+- the lowest queue of a multilevel feedback queue is often FCFS.
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: scheduling basics" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 4 (1995, 2003, 2021, 2026) — each has its own animated walkthrough in the last section |
+| Marks | 1 one-mark MCQ (1995), 1 one-mark MSQ (2021), 1 two-mark MCQ (2003), 1 two-mark NAT (2026) |
+| Pattern 1 | True/false statements about criteria and preemption: 2021 |
+| Pattern 2 | Which policy suits a kind of system (time-sharing, batch): 1995 |
+| Pattern 3 | CPU utilisation of processes that alternate CPU and I/O bursts: 2003 |
+| Pattern 4 | FCFS Gantt chart with many arrivals, average waiting time: 2026 |
+| What examiners test | Turnaround = waiting + burst (+ I/O); preemption needs a timer; FCFS is non-preemptive; reading arrival times carefully; that a schedule can lower utilisation even with zero switching cost |
+:::
 
 Each question below has its own animated walkthrough; watch the scene, then read the question. If you get
 one wrong, the line under it names the section and scene to revise.
