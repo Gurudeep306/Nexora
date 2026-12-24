@@ -126,5 +126,10 @@ test('the ten steps: a sentence for its language, and a worked example whose row
 
   const written = rowsWritten([{ do: 'one', now: { n: '1', k: '0' } }, { do: say, now: { n: '2', k: '0' }, out: 'end' }], 'c')
   assert.deepEqual(written[1], { text: 'count the positions', now: [{ name: 'n', value: '2', fresh: true }, { name: 'k', value: '0', fresh: false }], out: 'end' })
+  // "The key" of a drawer is not the key of a map: everyday sentences carry no course words.
+  const start = { t: 'start', title: 't', scene: 'Where is the key?', before: 'b', trouble: 'c', idea: 'A map finds the key.', like: [['key', 'The key', 'the place']] }
+  const { wordPlan } = await import('../client/src/learn/wordPlan.ts')
+  const plan = wordPlan([start], [{ term: 'key', forms: ['the key'], en: '', hi: '' }])
+  assert.deepEqual([...plan].filter(([, spots]) => spots.length).map(([s]) => s), ['A map finds the key.'])
   assert.equal(sentencesOf({ t: 'recap', mistakes: [['a', 'b', 'c']], points: ['d'] }).length, 4)
 })
