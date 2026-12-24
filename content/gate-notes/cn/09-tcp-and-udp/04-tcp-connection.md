@@ -17,12 +17,62 @@ sources:
 updated: "2026-12-24"
 ---
 
-Two machines that share nothing but a bad network must agree that they are connected, and later that they are finished. By the
-end you can write the flags and numbers of every segment, and name the state of both sides at any moment.
+You open a web page, and your laptop sends three tiny segments back and forth before it asks for the page. That costs a whole round trip. Why not just ask at once?
 
 **In the GATE 2027 syllabus.** Almost every year has a question on it.
 
+:::why{#why}
+- **The problem:** Both sides will count bytes. Each picks its own first number at random, and the other one must know it before the first byte makes sense.
+- **The obvious way:** Send the number together with the data and hope.
+- **Where it hurts:** The network loses segments and delivers old ones late. A server would accept a request from ten minutes ago as a new one, and keep memory for a client that is long gone.
+- **The idea:** Say your number, hear it confirmed, and do the same in the other direction. Only then begin. At the end say goodbye in both directions too.
+:::
+
+:::terms{#terms}
+- **Flag:** One bit in the header that says what this segment is for.
+- **SYN:** “Let us begin. My first number is …”
+- **ACK:** “I have everything before this number.”
+- **FIN:** “I send nothing more.” Hearing still goes on.
+- **RST:** “I know nothing about this connection. Stop.”
+- **State:** What one side remembers about the connection at this moment, such as ESTABLISHED.
+- **MSL:** The longest time an old segment is expected to survive in the network.
+:::
+
+## Two friends on a crackling line
+
+Both must be sure, and neither can see the other. Follow after each sentence who knows what.
+
+:::machine{#fig-agree spec="cn-09-story-agree" depth="quick"}
+:::
+
+- To be sure, each side needs an **answer** to its own sentence.
+- That makes four messages: two numbers and two answers.
+- The answer and the number of your friend fit into one sentence. So **three** are enough.
+
+## What must be remembered, and what can go wrong
+
+A connection is not a cable. It exists only as a note in the memory of both sides. From this all the rest of the lesson follows:
+
+1. **A message is lost.** Then one note is newer than the other. *Repair:* whoever waits for an answer repeats the question.
+2. **An old message comes late.** It would open a connection nobody wants. *Repair:* the third segment. Without it nothing opens.
+3. **One side is finished, the other is not.** *Repair:* each direction is closed by itself, with its own FIN.
+4. **The last goodbye is lost.** *Repair:* the one who said it stays near the phone for a while. That is TIME-WAIT.
+5. **One side crashes.** Its note is gone. *Repair:* it answers “I do not know you”, the RST.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+“Can you hear me?” “Yes, can you hear me?” “Yes.” After these three both know that the line works in both directions. With two, the second speaker would still be guessing.
+:::
+
+:::world{#world}
+- **Every HTTPS page:** With HTTP/1.1 and HTTP/2 the three segments come before everything else. On a way with 200 ms RTT that is 200 ms in which nothing seems to happen.
+- **Your own states:** `netstat -an` shows ESTABLISHED, TIME_WAIT and CLOSE_WAIT beside each connection. Close a page and look again.
+- **SYN flood:** An attacker sends many SYNs and never the third segment. The server fills up with half-open notes.
+- **Reusing connections:** Browsers keep a connection open for the next picture, to save the greeting.
+:::
+
 ## The three segments
+
+**Picture it:** now the same three sentences, written as TCP writes them. Exam questions give you some of the numbers and ask for the missing ones, so follow where each one comes from.
 
 Each side picks a first number at random and must know that the other side has it. That needs a number and an ACK in each
 direction. The server puts its ACK and its own number into one segment, so three are enough.
@@ -31,6 +81,8 @@ direction. The server puts its ACK and its own number into one segment, so three
 :::
 
 **Rule:** a SYN with number $x$ is answered with $\text{ack} = x + 1$. A SYN uses up one number, a bare ACK none.
+
+“Uses up one number” means: it is counted as if it were one byte. That way it can be confirmed like data. An ACK is never confirmed, so it needs no number.
 
 Why not only two segments? Because the network can deliver a request that is long dead.
 
@@ -156,6 +208,8 @@ The request leaves after one RTT: 80 ms.
 
 ## One of the three is lost
 
+**Picture it:** the greeting has three segments, and each of them can vanish. Three different things then happen. Before you press play, ask for each side: is it waiting for something?
+
 Nobody is told about a loss. Whoever waits for an answer sends the same segment again when its timer runs out.
 The third segment is special: nothing answers it.
 
@@ -260,6 +314,8 @@ is settled by the next data segment or by a timer.
 :::
 
 ## Which state is it in?
+
+**Picture it:** you have sent everything, but the other side is still sending you a large file. You want to say goodbye without cutting it off. On the phone you would say: “That was all from me, go on.”
 
 Each direction ends by itself. FIN means: I send nothing more, but I still listen. So closing takes two FINs and two ACKs, and
 either side may begin.
@@ -390,12 +446,16 @@ Two FINs and two ACKs. Then both are in TIME-WAIT.
 
 ## How long does TIME-WAIT last?
 
+**Picture it:** you say the last “bye” and hang up at once. If your friend did not hear it, they ask again, and nobody is there any more. How long would you stay on the line to be safe?
+
 The last ACK can be lost, and nobody confirms an ACK. So the side that sent it must stay long enough to answer once more.
 
 :::machine{#fig-two-msl spec="cn-09-two-msl" depth="quick"}
 :::
 
 **Rule:** $T_{\text{wait}} = 2 \times \text{MSL}$, counted from the last ACK this side sent.
+
+Why twice? Your ACK may live one MSL on its way there. If it is lost, the repeated FIN may take one MSL back. After that nothing old is left in the network either.
 
 ::::example{#ex-two-msl level="medium" title="From the ACK to the end" depth="quick"}
 MSL is 60 s. A client sends its FIN at 0 s; ACK and FIN of the server arrive together at 0.1 s. When is the client CLOSED?
@@ -483,6 +543,8 @@ A port is blocked for 2 × 30 = 60 s after each use.
 :::
 
 ## Crash, reset, half-open
+
+**Picture it:** the power goes out at the server and comes back. It has forgotten all its connections. Your laptop has not noticed anything and still believes that it is connected.
 
 A connection is two memories. If one side loses its memory, no message says so. The other side finds out only when it sends.
 

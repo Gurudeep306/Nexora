@@ -156,7 +156,8 @@
         "title": "Better: number the pages",
         "why": "Write on each envelope the number of its first page. 101 and 151 fit in without any trouble.",
         "notes": {
-          "you": "first page"
+          "you": "first page",
+          "friend": "pages 1 to 100"
         },
         "packets": [
           {

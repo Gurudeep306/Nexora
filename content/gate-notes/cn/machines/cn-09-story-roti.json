@@ -1,0 +1,175 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "The cook, the plate and you",
+  "hint": "Who knows how much room is on the plate?",
+  "data": {
+    "nodes": [
+      {
+        "id": "cook",
+        "part": "shop",
+        "name": "Kitchen",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "cook",
+        "b": "you"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The cook is fast, you eat slowly",
+        "why": "Your plate holds 4 rotis. The kitchen can send ten a minute, and the cook cannot see your plate.",
+        "notes": {
+          "you": "plate 0 of 4"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "cook",
+              "you",
+              0.7
+            ],
+            "name": "roti",
+            "tone": "now"
+          },
+          {
+            "id": "b",
+            "at": [
+              "cook",
+              "you",
+              0.3
+            ],
+            "name": "roti",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "First idea: just send",
+        "why": "After a minute the plate is full. The next roti falls to the floor, although it was perfectly good.",
+        "result": "good food is lost",
+        "notes": {
+          "you": "plate 4 of 4"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "cook",
+              "you",
+              0.8
+            ],
+            "name": "roti",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Second idea: you say how much room is left",
+        "why": "“Room for 2.” The cook sends two and no more. Every time you take some, you say the new number.",
+        "notes": {
+          "you": "plate 2 of 4",
+          "cook": "may send 2"
+        },
+        "packets": [
+          {
+            "id": "r",
+            "at": [
+              "cook",
+              "you",
+              0.5
+            ],
+            "name": "room 2",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "“Room for 0”",
+        "why": "You are talking on the phone. The cook stops, and nothing is wasted.",
+        "notes": {
+          "you": "plate 4 of 4",
+          "cook": "waits"
+        },
+        "packets": [
+          {
+            "id": "r",
+            "at": [
+              "cook",
+              "you",
+              0.5
+            ],
+            "name": "room 0"
+          }
+        ]
+      },
+      {
+        "title": "Then “room for 3” is not heard",
+        "why": "You wait for food. The cook waits for your word. Both would wait for ever, and both are polite.",
+        "result": "standing still",
+        "notes": {
+          "you": "plate 1 of 4",
+          "cook": "still waits"
+        },
+        "packets": [
+          {
+            "id": "r",
+            "at": [
+              "cook",
+              "you",
+              0.5
+            ],
+            "name": "room 3",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "The cook asks from time to time",
+        "why": "“Any room yet?” One small question ends the silence. “Yes, 3.”",
+        "result": "say the room, ask when silent",
+        "notes": {
+          "cook": "may send 3"
+        },
+        "packets": [
+          {
+            "id": "q",
+            "at": [
+              "cook",
+              "you",
+              0.35
+            ],
+            "name": "room?",
+            "tone": "now"
+          },
+          {
+            "id": "r",
+            "at": [
+              "cook",
+              "you",
+              0.72
+            ],
+            "name": "room 3",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}
