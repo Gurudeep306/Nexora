@@ -1,6 +1,6 @@
 /* Distance vector figures: one update, rounds, a change, a break, who speaks first, and what is inside a message. */
-import { net as run, type NetLesson, type TablePanel, type UnitPanel } from '../picture.ts'
-import { dvChange, dvRun, dvSend, dvStart, follow, INF, neighbours, readNet, show, without, withCost, type Dv, type Horizon, type Net } from '../rules/routing.ts'
+import { net as run, type FormulaPanel, type NetLesson, type TablePanel, type UnitPanel } from '../picture.ts'
+import { distances, dvChange, dvRun, dvSend, dvStart, follow, INF, neighbours, readNet, show, without, withCost, type Dv, type Horizon, type Net } from '../rules/routing.ts'
 import { list, some, Stage, type NetData } from './stage.ts'
 
 export interface UpdateData extends NetData {
@@ -17,7 +17,7 @@ export function updateSteps(d: UpdateData): NetLesson {
   const s = new Stage(`One update at ${d.router}`, star, { [d.router]: [mid, 0], ...Object.fromEntries(via.map((v, i) => [v, [i, 1] as [number, number]])) })
   const dests = Object.keys(d.said[via[0]])
   s.tabulate('v', 'What the neighbours report', ['To', ...via, 'Best'], dests.map((x) => [x, x, ...via.map((v) => String(d.said[v][x])), '']))
-  s.node(d.router, 'now').packets = via.map((v) => ({ id: `v-${v}`, at: d.router, via: [v], name: v }))
+  s.node(d.router, 'now').packets = via.map((v) => ({ id: `v-${v}`, at: [v, d.router, 0.7] as [string, string, number], via: [v], name: v }))
   s.step('The vectors arrive', `Each column is one neighbour's own distances. The links cost ${list(via.map((v) => `${v} ${d.links[v]}`))}.`)
   via.forEach((v, c) => {
     s.calm().link(d.router, v, 'now')
@@ -43,16 +43,23 @@ export function updateSteps(d: UpdateData): NetLesson {
   return s.done(d)
 }
 
-/** Where the Bellman-Ford equation comes from. */
-export function equationSteps(d: NetData): NetLesson {
-  const net = readNet(['X V 2', 'X W 1', 'V Y 3', 'W Y 7'])
-  const s = new Stage('The cheapest way starts with one link', net, { X: [0, 0.5], V: [1, 0], W: [1, 1], Y: [2, 0.5] })
+/** Where the Bellman-Ford equation comes from. `cv`, `cw`: the costs of X's own two links. */
+export function equationSteps(cv: number, cw: number, d: NetData): NetLesson {
+  const net = readNet([`X V ${cv}`, `X W ${cw}`, 'V Y 3', 'W Y 5'])
+  const said = { V: distances(net, 'V').Y, W: distances(net, 'W').Y }
+  const [v, w] = [cv + said.V, cw + said.W]
+  const best = Math.min(v, w)
+  const low = Math.min(said.V, said.W)
+  const s = new Stage('The cheapest way starts with one link', net, { X: [0, 0.5], V: [1, 0], W: [1, 1], Y: [2, 0.5] }, { close: true })
   s.node('X', 'now').step('How does X reach Y?', 'X does not see the whole map. It knows its own links and what each neighbour says.')
-  s.calm().link('X', 'V', 'now').tex(String.raw`\now{c(X, V)}`).step('Every way begins with one link', 'Say the first stop is V. That link costs 2.')
-  s.calm().link('X', 'V', 'seen').link('V', 'Y', 'now').tex(String.raw`c(X, V) + \now{D_V(Y)}`).step('V knows the rest', 'From V on, nobody can do better than the cheapest way of V. V has told X its cost: 3.')
-  s.calm().link('X', 'W', 'now').link('W', 'Y', 'seen').tex(String.raw`c(X, V) + D_V(Y) = 2 + 3 = 5`, String.raw`\now{c(X, W) + D_W(Y)} = 1 + 7 = 8`).step('The same through W', 'The nearer neighbour is not the better one here: the link is cheaper, the rest is dearer.')
-  s.calm().link('X', 'V', 'done').link('V', 'Y', 'done').tex(String.raw`D_X(Y) = \now{\min_{v}} \{\, c(X, v) + D_v(Y) \,\}`, String.raw`= \min\{5, 8\} = 5`).step('Take the smallest', 'The first link must go to some neighbour, so one of the sums is the cheapest way. This is the Bellman-Ford equation.', '5')
-  s.tex(String.raw`D_X(Y) = \min_{v} \{\, c(X, v) + D_v(Y) \,\} = 5`, String.raw`\text{not } \now{\min_v D_v(Y)} = 3`).step('The slip to avoid', 'Taking the smallest report forgets the link to the neighbour. It gives 3, and no way that cheap exists.')
+  s.calm().link('X', 'V', 'now').tex(String.raw`\now{c(X, V)}`).outOf('l.X.V.label').step('Every way begins with one link', `Say the first stop is V. That link costs ${cv}.`)
+  s.calm().link('X', 'V', 'seen').link('V', 'Y', 'now').tex(String.raw`c(X, V) + \now{D_V(Y)}`).step('V knows the rest', `From V on, nobody can do better than the cheapest way of V. V has told X its cost: ${said.V}.`)
+  s.calm().link('X', 'W', 'now').link('W', 'Y', 'seen').tex(String.raw`c(X, V) + D_V(Y) = ${cv} + ${said.V} = ${v}`, String.raw`\now{c(X, W) + D_W(Y)} = ${cw} + ${said.W} = ${w}`).outOf('l.X.W.label').step('The same through W', cw < cv && w > v ? 'The nearer neighbour is not the better one here: the link is cheaper, the rest is dearer.' : 'Any other first stop gives one more sum of the same kind: my link, plus what that neighbour says.')
+  s.calm()
+  const ways = [...(v === best ? ['V'] : []), ...(w === best ? ['W'] : [])]
+  for (const x of ways) s.link('X', x, 'done').link(x, 'Y', 'done')
+  s.tex(String.raw`D_X(Y) = \now{\min_{v}} \{\, c(X, v) + D_v(Y) \,\}`, String.raw`= \min\{${v}, ${w}\} = ${best}`).step('Take the smallest', 'The first link must go to some neighbour, so one of the sums is the cheapest way. This is the Bellman-Ford equation.', String(best))
+  s.tex(String.raw`\min_{v} \{\, c(X, v) + D_v(Y) \,\} = ${best}`, String.raw`\text{not } \now{\min_v D_v(Y)} = ${low}`).step('The slip to avoid', `Taking the smallest report forgets the link to the neighbour. It gives ${low}, and no way that cheap exists.`)
   return s.done(d)
 }
 
@@ -68,7 +75,7 @@ export function roundSteps(net: Net, d: NetData): NetLesson {
   s.tabulate('dv', 'Cost from row to column', ['', ...n], rows.map((r) => [r, r, ...row(t[0], r)]))
   s.step('Round 0: only your own links', 'Every router writes 0 for itself and the link cost for each neighbour. Everything else is ∞.')
   t.slice(1).forEach((x, k) => {
-    s.calm().packets = net.links.flatMap(([a, b]) => [[a, b], [b, a]]).filter(([a]) => rows.includes(a)).filter(([, b]) => rows.includes(b)).map(([a, b]) => ({ id: `${a}>${b}`, at: [a, b, 0.4] as [string, string, number] }))
+    s.calm().packets = net.links.flatMap(([a, b]) => [[a, b], [b, a]]).filter(([a]) => rows.includes(a)).filter(([, b]) => rows.includes(b)).map(([a, b]) => ({ id: `${a}>${b}`, at: [a, b, 0.75] as [string, string, number] }))
     s.step(`Round ${k + 1}: send`, 'Every router sends its row to its direct neighbours, and to nobody else.')
     s.calm()
     const changed = rows.flatMap((r) => n.filter((_, j) => s.write(r, j + 1, row(x, r)[j])).map((y) => [r, y]))
@@ -199,8 +206,62 @@ export function levelSteps(areas: number, each: number, d: NetData): NetLesson {
     s.step(`Area ${a} becomes one row`, `All ${each} networks of area ${a} lie in the same direction. R needs one row for them; the routers of area ${a} know the rest.`)
   }
   const total = each + areas - 1
-  s.calm().tex(String.raw`\text{rows} = \now{m} + (a - 1)`).step('Own area in full, the others in one row each', `With a areas of m networks: ${each} rows for area 1, and one for each of the ${areas - 1} others.`)
+  s.calm().tex(String.raw`\text{rows} = \now{m} + (a - 1)`).step('Own area in full, the others in one row each', `With a areas of m networks: ${each} rows for area 1, and ${areas === 2 ? 'one for the other area' : `one for each of the ${areas - 1} others`}.`)
   s.tex(String.raw`\text{rows} = m + (a - 1)`, String.raw`= ${each} + ${areas - 1} = \now{${total}}`).step(`${total} rows in place of ${n}`, 'The price: R no longer sees the ways inside another area, so its path there may be a little longer than the best one.', String(total))
+  return s.done(d)
+}
+
+/** Why the smallest table has as many areas as networks in each: all ways to cut n networks into equal areas. */
+export function bestSteps(n: number, d: NetData): NetLesson {
+  const l = run(`${n} networks in equal areas`)
+  const cuts = Array.from({ length: n }, (_, i) => i + 1).filter((a) => n % a === 0)
+  const rows = (a: number) => n / a + a - 1
+  const least = Math.min(...cuts.map(rows))
+  const good = cuts.filter((a) => rows(a) === least)
+  const root = Math.sqrt(n)
+  const table = (upTo: (a: number) => boolean, now: (a: number) => boolean): TablePanel => ({
+    id: 'cuts', kind: 'table', cols: ['Areas', 'In each', 'Rows'],
+    rows: cuts.map((a) => ({ id: String(a), cells: [String(a), String(n / a), upTo(a) ? String(rows(a)) : ''], tone: now(a) ? 'now' : undefined })),
+  })
+  const sum = (...tex: string[]): FormulaPanel => ({ id: 'sum', kind: 'formula', lines: tex.map((t, i) => ({ id: `l${i}`, tex: t })) })
+  const no = () => false
+  const f = String.raw`\text{rows} = m + a - 1`
+  l.step('Which cut is the best?', `${n} networks can be cut into equal areas in ${cuts.length} ways. Areas times networks in each is always ${n}.`, [table(no, no), sum(String.raw`a \cdot m = \now{${n}}`)])
+  l.step('One large area', `One area of ${n}: nothing is saved, R keeps all ${rows(1)} rows.`, [table((a) => a === 1, (a) => a === 1), sum(f, String.raw`= \now{${n}} + 1 - 1 = ${rows(1)}`)])
+  l.step(`${n} tiny areas`, `One network in each area: now R keeps a row for every other area, again ${rows(n)}.`, [table((a) => a === 1 || a === n, (a) => a === n), sum(f, String.raw`= 1 + \now{${n}} - 1 = ${rows(n)}`)])
+  l.step('The middle is smaller', `Write the other ways too. ${good.map((a) => `${a} areas of ${n / a}`).join(' and ')} give only ${least} rows.`, [table(() => true, (a) => a === good[0]), sum(f, String.raw`= ${n / good[0]} + ${good[0]} - 1 = \now{${least}}`)])
+  l.step('Why the middle?', 'A square is never negative. So with a fixed product, the sum of two numbers is smallest when they are equal.', [table(() => true, no), sum(String.raw`(\sqrt{m} - \sqrt{a})^2 \ge 0`, String.raw`m + a \ge 2\sqrt{m a} = \now{2\sqrt{n}}`)])
+  l.step('The rule', Number.isInteger(root) ? `The root of ${n} is ${root}: ${root} areas of ${root}.` : `The root of ${n} is about ${root.toFixed(1)}, so the best cut lies beside it: ${good.join(' or ')} areas.`, [table(() => true, (a) => a === good[0]), sum(String.raw`a = m = \now{\sqrt{n}}`, String.raw`\text{rows} \ge 2\sqrt{n} - 1`)], { result: String(least) })
+  const out = l.done()
+  if (d.can) out.frames.at(-1)!.note.text += ` ${d.can}`
+  return out
+}
+
+/** Routers on one LAN: every pair, or only pairs with the designated router and its backup. */
+export function lanSteps(n: number, d: NetData): NetLesson {
+  const names = Array.from({ length: n }, (_, i) => `R${i + 1}`)
+  const [dr, backup] = names
+  const pairs = names.flatMap((a, i) => names.slice(i + 1).map((b): [string, string, number] => [a, b, 1]))
+  // On a circle, so that every pair is a line of its own.
+  const at = Object.fromEntries(names.map((r, i) => { const t = (2 * Math.PI * i) / n - Math.PI / 2; return [r, [1 + Math.cos(t), 1 + Math.sin(t)] as [number, number]] }))
+  const s = new Stage(`${n} routers on one LAN`, { nodes: names, links: pairs }, at, { plain: true })
+  const mark = (ok: (a: string, b: string) => boolean, tone: 'now' | 'done') => pairs.filter(([a, b]) => ok(a, b)).forEach(([a, b]) => s.link(a, b, tone))
+  const all = (n * (n - 1)) / 2
+  s.step('Everybody could talk to everybody', 'All routers hang on one LAN. Two routers that keep their databases in step are called adjacent.')
+  mark(() => true, 'done')
+  s.tex(String.raw`\text{pairs} = \frac{n(n - 1)}{\now{2}} = ${all}`).step('Every pair', `Each of the ${n} routers has ${n - 1} others. That counts each pair twice, so halve it.`)
+  const first = (a: string, b: string) => a === dr || b === dr
+  s.calm().only([])
+  mark(first, 'now')
+  s.node(dr, 'done').tex(String.raw`\text{pairs} = \now{(n - 1)}`).step(`${dr} is the designated router`, `All others keep in step with ${dr} only: ${n - 1} pairs. What one router tells ${dr}, ${dr} tells the rest.`)
+  const second = (a: string, b: string) => !first(a, b) && (a === backup || b === backup)
+  s.calm().only([])
+  mark(first, 'done')
+  mark(second, 'now')
+  s.node(backup, 'done').tex(String.raw`\text{pairs} = (n - 1) + \now{(n - 2)}`).step(`${backup} is the backup`, `If ${dr} fails, ${backup} must know everything already. So it needs ${n - 2} more pairs; its pair with ${dr} is there.`)
+  s.calm().only([])
+  mark((a, b) => first(a, b) || second(a, b), 'done')
+  s.tex(String.raw`\text{pairs} = (n - 1) + (n - 2)`, String.raw`= 2n - 3 = 2 \cdot ${n} - 3 = \now{${2 * n - 3}}`).step(`${2 * n - 3} pairs in place of ${all}`, `Not 2(n − 1) = ${2 * n - 2}: that counts the pair ${dr}–${backup} twice.`, String(2 * n - 3))
   return s.done(d)
 }
 

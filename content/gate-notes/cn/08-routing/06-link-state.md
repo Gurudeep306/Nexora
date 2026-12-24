@@ -88,7 +88,7 @@ $4 \cdot 7$.
 :::
 
 :::answer
-**28 copies.** After two hops all four maps are complete.
+**28 copies.** Check: four routers must each hear 3 packets, so fewer than 12 is impossible.
 :::
 
 :::machine{#fig-ex-square spec="cn-08-ex-square" depth="quick"}

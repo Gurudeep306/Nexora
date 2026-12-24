@@ -2,7 +2,7 @@
 import { view, type Views } from '../../compiler/view.ts'
 import { copiesSteps, dijkstraSteps, floodSteps, forwardSteps, idleSteps, mapSteps, pathSteps, raceSteps, traceSteps } from '../routing/paths.ts'
 import { netControls, netOf, type NetData } from '../routing/stage.ts'
-import { changeSteps, equationSteps, firstSteps, INSIDE, insideSteps, levelSteps, lossSteps, roundSteps, updateSteps, type UpdateData } from '../routing/vectors.ts'
+import { bestSteps, changeSteps, equationSteps, firstSteps, INSIDE, insideSteps, lanSteps, levelSteps, lossSteps, roundSteps, updateSteps, type UpdateData } from '../routing/vectors.ts'
 import type { Horizon } from '../rules/routing.ts'
 
 type Broken = NetData & { lost: [string, string]; /** Fix the rule in place of the three buttons. */ rule?: Horizon }
@@ -21,7 +21,12 @@ export const views: Views = {
   race: view<Broken>({ make: (d) => raceSteps(netOf(d, undefined).net, d.lost, d) }),
   paths: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return pathSteps(net, from, d) } }),
   update: view<UpdateData>({ make: (d) => updateSteps(d) }),
-  equation: view<NetData>({ make: (d) => equationSteps(d) }),
+  equation: view<NetData>({
+    controls: () => [{ kind: 'number', key: 'v', label: 'Link X–V', min: 1, max: 9, value: 2 }, { kind: 'number', key: 'w', label: 'Link X–W', min: 1, max: 9, value: 1 }],
+    make: (d, i) => equationSteps(Number(i.v), Number(i.w), d),
+  }),
+  lan: view<NetData & { routers: number }>({ controls: (d) => [{ kind: 'number', key: 'n', label: 'Routers', min: 3, max: 6, value: d.routers }], make: (d, i) => lanSteps(Number(i.n), d) }),
+  best: view<NetData & { sizes: number[] }>({ controls: (d) => [{ kind: 'choice', key: 'n', label: 'Networks', options: d.sizes.map((n) => [String(n), `${n} networks`]) }], make: (d, i) => bestSteps(Number(i.n), d) }),
   rounds: view<NetData>({ controls: netControls, make: (d, i) => roundSteps(netOf(d, i.net, 5).net, d) }),
   loss: view<Broken>({
     controls: (d) => [...netControls(d), ...(d.rule ? [] : [{ kind: 'choice' as const, key: 'rule', label: 'What a router tells its next hop', options: [['none', 'Everything'], ['split', 'Split horizon'], ['poison', 'Poison reverse']] as [string, string][] }])],

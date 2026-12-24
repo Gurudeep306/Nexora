@@ -55,7 +55,7 @@ $14 - 4$.
 :::
 
 :::answer
-**10 copies**, for 4 routers that needed the packet.
+**10 copies**. Check: a tree needs 4 links and 4 copies; 3 links more add $3 \cdot 2 = 6$.
 :::
 ::::
 
@@ -134,8 +134,10 @@ Nobody remembers anything, so a router sends on **every** copy it gets, also the
 :::machine{#fig-flood-limit spec="cn-08-flood-limit" depth="quick"}
 :::
 
-**Rule:** a copy that reaches a router with $g$ links becomes $g - 1$ copies in the next hop. The hop limit must be at least
-the number of links to the farthest router.
+**Rule:** if every router has $g$ links, hop $k$ sends $g(g-1)^{k-1}$ copies. The hop limit must be at least the number of
+links to the farthest router.
+
+The source uses all $g$ links. Each copy becomes $g - 1$: every link but the one it came by.
 
 ::::example{#ex-hops level="medium" title="Three links everywhere" depth="quick"}
 Every router has exactly 3 links. A packet starts with hop limit 3. How many copies are sent?
@@ -149,7 +151,7 @@ Hop 2: 6. Hop 3: 12.
 :::
 
 :::answer
-$3 + 6 + 12 =$ **21**, however few routers there are.
+$3 + 6 + 12 =$ **21**, however few routers there are. Check with the rule: hop 3 sends $3 \cdot 2^2 = 12$.
 :::
 ::::
 

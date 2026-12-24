@@ -6,6 +6,17 @@
  "data": {
   "nets": [
    {
+    "name": "Three links each",
+    "lines": [
+     "A B",
+     "A C",
+     "A D",
+     "B C",
+     "B D",
+     "C D"
+    ]
+   },
+   {
     "name": "Five routers",
     "lines": [
      "A B",
@@ -14,16 +25,6 @@
      "B D",
      "C D",
      "D E"
-    ]
-   },
-   {
-    "name": "A ring",
-    "lines": [
-     "A B",
-     "B C",
-     "C D",
-     "D E",
-     "A E"
     ]
    }
   ],

@@ -250,6 +250,7 @@ def one_flood():
 @proves("trick-multiply", "ex-limit-ring", "ex-limit-waste", "ex-flood-tail")
 def hop_limit():
     """Copies per hop without memory, and the reach of a limit."""
+    assert K4.flood("A", False, 5) == [3 * 2 ** (k - 1) for k in range(1, 6)]
     assert K4.flood("A", False, 3) == [3, 6, 12] and sum(K4.flood("A")) == 9
     ring = Net("A B, B C, C D, D E, E F, A F").dist()
     assert max(ring["A", x] for x in "BCDEF") == 3
@@ -458,7 +459,7 @@ def levels():
         div = [a for a in range(1, n + 1) if n % a == 0]
         best = min(n // a + a - 1 for a in div)
         near = max(a for a in div if a * a <= n), min(a for a in div if a * a >= n)
-        assert best == min(n // a + a - 1 for a in near)
+        assert best == min(n // a + a - 1 for a in near) and best >= 2 * n ** 0.5 - 1 - 1e-9
 
 
 if __name__ == "__main__":

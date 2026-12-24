@@ -114,7 +114,10 @@ $9 + 8 = 17$.
 :::
 
 :::answer
-$45 - 17 =$ **28**.
+$45 - 17 =$ **28**. Check: with 3 routers both counts give 3, and nothing is saved.
+:::
+
+:::machine{#fig-lan spec="cn-08-lan" depth="quick"}
 :::
 ::::
 
@@ -224,7 +227,7 @@ One flat map of the Internet would be too large to store, to flood and to comput
 :::machine{#fig-levels spec="cn-08-levels" depth="quick"}
 :::
 
-**Rule:** $a$ areas with $m$ networks each need $m + (a - 1)$ rows in place of $a \cdot m$.
+**Rule:** with $a$ areas of $m$ networks each, $\text{rows} = m + (a - 1)$ in place of $a \cdot m$.
 
 The same idea works twice: OSPF splits an AS into areas around a **backbone area**, and BGP sees a whole AS as one name.
 
@@ -240,7 +243,7 @@ $4 + 2$.
 :::
 
 :::answer
-**6** in place of 12. The price: a path into another area may be longer than the best one.
+**6** in place of 12. Check: one area of 12 would give $12 + 0$. The price: a path into another area may be longer than the best one.
 :::
 ::::
 
@@ -295,10 +298,10 @@ $4 + 4 + 4 =$ **12**.
 :::
 
 :::answer
-**3 or 4 areas**, 6 rows.
+**3 or 4 areas**, 6 rows. Check: $2\sqrt{12} - 1 \approx 5.9$, and 6 is the first whole number above it.
 :::
 
-:::machine{#fig-ex-best-areas spec="cn-08-ex-best-areas" depth="quick"}
+:::machine{#fig-best-areas spec="cn-08-best-areas" depth="quick"}
 :::
 ::::
 

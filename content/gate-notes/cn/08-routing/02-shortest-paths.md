@@ -60,7 +60,7 @@ C: $3+1=4$, better than 7. C is final at 4.
 :::
 
 :::answer
-B 1, A 3, C 4. The path to C is S – B – A – C, so **all three entries of S name B**.
+B 1, A 3, C 4. The path to C is S – B – A – C, so **all three entries of S name B**. Check: $1 + 2 + 1 = 4$.
 :::
 ::::
 

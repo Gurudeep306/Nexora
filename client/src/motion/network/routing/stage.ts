@@ -30,17 +30,46 @@ export const some = (n: number, one: string, more = `${one}s`) => `${n} ${n === 
 
 const key = (a: string, b: string) => (a < b ? `${a}>${b}` : `${b}>${a}`)
 
-/** Two columns, as a phone needs; places given for every router win. */
-function places(net: Net, at: NetData['at'] = {}): Record<string, [number, number]> {
-  const given = net.nodes.every((n) => at[n])
-  return Object.fromEntries(net.nodes.map((n, i) => [n, given ? at[n] : [i % 2, Math.floor(i / 2)]]))
+/** Every order of the first n things of a list. */
+function* orders<T>(xs: T[], n: number, head: T[] = []): Generator<T[]> {
+  if (head.length === n) yield head
+  else for (const x of xs) if (!head.includes(x)) yield* orders(xs, n, [...head, x])
 }
+type At = [number, number]
+/** Two columns, as a phone needs, in the order that crosses the fewest links and runs none behind a router; places given for every router win. */
+export function places(net: Net, at: NetData['at'] = {}): Record<string, At> {
+  if (net.nodes.every((n) => at[n])) return at
+  const slots = Array.from({ length: 2 * Math.ceil(net.nodes.length / 2) }, (_, i): At => [i % 2, Math.floor(i / 2)])
+  const put = (order: At[]) => Object.fromEntries(net.nodes.map((n, i) => [n, order[i]]))
+  if (net.nodes.length > 6) return put(slots)
+  const side = (p: At, q: At, r: At) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]))
+  const cost = (order: At[]) => {
+    const to = put(order)
+    const lines = net.links.map(([a, b]) => [to[a], to[b]])
+    let sum = order.reduce((c, s, i) => c + (s === slots[i] ? 0 : 1), 0)
+    lines.forEach(([p, q], i) => {
+      for (const r of order) if (r !== p && r !== q && side(p, q, r) === 0 && r[1] > Math.min(p[1], q[1]) && r[1] < Math.max(p[1], q[1])) sum += 200
+      for (const [r, s] of lines.slice(i + 1)) if (![r, s].includes(p) && ![r, s].includes(q) && side(p, q, r) !== side(p, q, s) && side(r, s, p) !== side(r, s, q)) sum += 40
+    })
+    return sum
+  }
+  let best = slots.slice(0, net.nodes.length)
+  let least = cost(best)
+  for (const o of least < 40 ? [] : orders(slots, net.nodes.length)) {
+    const c = cost(o)
+    if (c < least) [best, least] = [o, c]
+  }
+  return put(best)
+}
+
+/** How much longer a link is on which packets meet. */
+const AIR = 1.35
 
 export class Stage {
   private readonly n
   private readonly net: Net
   private readonly at: Record<string, [number, number]>
-  private readonly o: { plain?: boolean; part?: 'router' | 'cloud'; clouds?: boolean }
+  private readonly o: { plain?: boolean; part?: 'router' | 'cloud'; clouds?: boolean; close?: boolean }
   nodes: Record<string, Tone | undefined> = {}
   links: Record<string, Tone | undefined> = {}
   notes: Record<string, string | undefined> = {}
@@ -51,7 +80,7 @@ export class Stage {
   formula?: FormulaPanel
 
   /** `plain` leaves the costs out, where they play no part. */
-  constructor(title: string, net: Net, at?: NetData['at'], o: { plain?: boolean; part?: 'router' | 'cloud'; /** Every node but the first is a cloud. */ clouds?: boolean } = {}) {
+  constructor(title: string, net: Net, at?: NetData['at'], o: { plain?: boolean; part?: 'router' | 'cloud'; /** Every node but the first is a cloud. */ clouds?: boolean; /** Short links: no packet moves on them. */ close?: boolean } = {}) {
     this.n = run(title)
     this.net = net
     this.at = places(net, at)
@@ -98,6 +127,11 @@ export class Stage {
     this.formula = { id: 'sum', kind: 'formula', lines: lines.map((tex, i) => ({ id: `l${i}`, tex })) }
     return this
   }
+  /** The last line of the formula comes out of this part of the map: "l.X.V.label", "n.A.note". */
+  outOf(part: string) {
+    this.formula!.lines.at(-1)!.from = `net.${part}`
+    return this
+  }
 
   private map(): MapPanel {
     const link = (a: string, b: string, c: number) => ({
@@ -109,11 +143,12 @@ export class Stage {
       const id = (n: string) => MACHINE[n]
       const by = <T>(r: Record<string, T>) => Object.fromEntries(Object.entries(r).map(([n, v]) => [id(n), v]))
       const packets = this.packets.map((p) => ({ ...p, at: typeof p.at === 'string' ? id(p.at) : ([id(p.at[0]), id(p.at[1]), p.at[2]] as [string, string, number]), via: p.via?.map(id) }))
-      return world({ only: this.net.nodes.map(id), packets, tones: by(this.nodes) as never, notes: by(this.notes) as never, links: Object.fromEntries(this.net.links.map(([a, b, c]) => [`${id(a)}>${id(b)}`, link(a, b, c)])) })
+      const map = world({ only: this.net.nodes.map(id), packets, tones: by(this.nodes) as never, notes: by(this.notes) as never, links: Object.fromEntries(this.net.links.map(([a, b, c]) => [`${id(a)}>${id(b)}`, link(a, b, c)])) })
+      return { ...map, nodes: map.nodes.map((n) => ({ ...n, at: [n.at[0] * AIR, n.at[1]] })) }
     }
     return {
       id: 'net', kind: 'map', packets: this.packets,
-      nodes: this.net.nodes.map((n, i) => ({ id: n, part: this.o.part ?? (this.o.clouds && i ? 'cloud' : 'router'), name: n, at: this.at[n], tone: this.nodes[n], note: this.notes[n] })),
+      nodes: this.net.nodes.map((n, i) => ({ id: n, part: this.o.part ?? (this.o.clouds && i ? 'cloud' : 'router'), name: n, at: [this.at[n][0], this.at[n][1] * (this.o.close ? 1 : AIR)], tone: this.nodes[n], note: this.notes[n] })),
       links: this.net.links.map(([a, b, c]) => ({ a, b, ...link(a, b, c) })),
     }
   }

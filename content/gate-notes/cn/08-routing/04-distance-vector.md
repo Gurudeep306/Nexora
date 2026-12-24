@@ -54,7 +54,7 @@ X and Y are destinations too: with no better report, X 4 by X and Y 1 by Y.
 :::
 
 :::answer
-T 6 by X, U 4 by Y, X 4 by X, Y 1 by Y, and 0 to itself.
+T 6 by X, U 4 by Y, X 4 by X, Y 1 by Y, and 0 to itself. Check: no entry is above its direct link.
 :::
 ::::
 
@@ -155,7 +155,7 @@ $1 + 2 = 3$.
 :::
 
 :::answer
-9, 9, **3**. The path has 3 links, so it needs 2 rounds.
+9, 9, **3**. Check: the path has 3 links, so $3 - 1 = 2$ rounds, and $N - 2 = 2$ as well.
 :::
 ::::
 

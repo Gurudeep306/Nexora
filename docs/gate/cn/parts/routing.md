@@ -48,6 +48,10 @@ The finale can take any act alone.
 8. **Why a designated router.** n routers on one LAN would keep n(n − 1)/2 adjacencies. With a designated router and a
    backup it is (n − 1) + (n − 2) = 2n − 3.
 
+9. **Smallest table.** With a·m = n fixed, (√m − √a)² ≥ 0 gives m + a ≥ 2√n, equal at a = m = √n (`best` view).
+
+The ledger with the figure and the worked example of each formula is `docs/gate/cn/formulas/08.json`.
+
 ## Traps
 
 - One update uses only link costs and the vectors just received. The router's **old** table plays no part.

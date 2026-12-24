@@ -31,7 +31,7 @@ Scope: **GATE 2027**, a part of distance vector routing.
 A and B now point at each other. Each adds its link to the other's number, for ever. This is **counting to infinity**. RIP ends
 it by calling **16** infinite.
 
-**Rule:** with links of cost 1 and the destination cut off, the smallest cost left grows by 1 in each round.
+**Rule:** with links of cost 1 and the destination cut off, the smallest cost left grows by 1 in each round: $\text{after round } k = \text{at the break} + k$.
 
 Everybody writes 1 + the smallest number among its neighbours. So the smallest number itself can only become 1 larger.
 
@@ -47,12 +47,12 @@ A 4, B 3. Then A 4, B 5. Then A 6, B 5.
 :::
 
 :::answer
-After round 4: **A 6, B 7**. The truth is ∞.
+After round 4: **A 6, B 7**. Check: the smallest is $2 + 4 = 6$. The truth is ∞.
 :::
 ::::
 
 Two conventions exist. In one, as here, the router at the break asks its remembered vectors at once. In the other it
-first writes ∞ and waits for the next round. The question says which; read that sentence twice.
+first writes ∞ and waits for the next round. The question says which.
 
 :::trick{#trick-smallest-plus title="Smallest number plus rounds" depth="quick"}
 Take the smallest cost right after the break. After $k$ rounds the smallest is that number + $k$, and the direct neighbours of its owner have one more.
@@ -134,7 +134,7 @@ After the break two messages are waiting: the old number of the neighbour, and t
 :::machine{#fig-first spec="cn-08-first" depth="quick"}
 :::
 
-**Rule:** the loop forms exactly when the **stale vector** arrives before the **news**. With independent random senders of equal rate, that has probability $1/2$.
+**Rule:** the loop forms exactly when the **stale vector** arrives before the **news**. With independent random senders, that has probability $\frac{r_P}{r_P + r_Q}$, and $1/2$ for equal rates.
 
 ::::example{#ex-first level="easy" title="Two rates" depth="quick"}
 P and Q send at random times, P on average 3 times a minute, Q once. Q's link to R fails. How likely is a loop?
@@ -144,7 +144,7 @@ The next message is from P with probability $3/(3+1)$.
 :::
 
 :::answer
-**0.75**. If P is first, Q believes the old number.
+**0.75**. Check: a silent P (rate 0) gives 0, a silent Q gives 1.
 :::
 ::::
 

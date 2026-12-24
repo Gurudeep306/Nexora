@@ -76,7 +76,7 @@ export function traceSteps(net: Net, next: Record<string, string>, from: string,
 }
 
 export function idleSteps(net: Net, d: NetData): NetLesson {
-  const s = new Stage('Which links carry nothing?', net, d.at)
+  const s = new Stage('Which links carry nothing?', net, d.at, { close: true })
   const idle = unusedLinks(net)
   s.step('Ask one link at a time', 'A link is useless when its own two ends have a cheaper way around it.')
   for (const l of net.links) {
@@ -107,12 +107,17 @@ export function floodSteps(net: Net, from: string, once: boolean, ttl: number, d
     s.calm()
     for (const n of have) s.node(n, 'done')
     const next: typeof held = {}
-    const fresh = h.sent.filter((c) => c.fresh).map((c) => c.to)
-    s.packets = h.sent.map((c, i) => {
+    const fresh = [...new Set(h.sent.filter((c) => c.fresh).map((c) => c.to))]
+    // Copies rest on their link, just before the router: that shows where each came from. Several on one link are one picture.
+    const onLink = new Map<string, typeof h.sent>()
+    for (const c of h.sent) onLink.set(`${c.from}|${c.to}`, [...(onLink.get(`${c.from}|${c.to}`) ?? []), c])
+    s.packets = [...onLink.values()].map((cs, i) => {
+      const [c] = cs
       const id = `h${k + 1}-${i}`
-      if (c.fresh || !once) next[`${c.to}|${c.from}`] ??= id
+      const good = cs.some((x) => x.fresh)
+      if (good || !once) next[`${c.to}|${c.from}`] = id
       s.link(c.from, c.to, 'seen')
-      return { id, at: c.to, via: [c.from], from: held[`${c.from}|${c.came ?? ''}`], tone: c.fresh ? undefined : ('bad' as const) }
+      return { id, at: [c.from, c.to, 0.75] as [string, string, number], via: [c.from], from: held[`${c.from}|${c.came ?? ''}`], name: cs.length > 1 ? `${cs.length}×` : undefined, tone: good ? undefined : ('bad' as const) }
     })
     held = next
     fresh.forEach((n) => have.add(n))
@@ -134,7 +139,7 @@ export function copiesSteps(net: Net, from: string, d: NetData): NetLesson {
   const total = flood(net, from, { once: true }).at(-1)!.total
   s.step('Who sends how often?', `Every router forwards the packet once. Count the copies where they leave.`)
   for (const n of net.nodes) s.notes[n] = String(degree(n))
-  s.tex(String.raw`\text{copies} = \now{2E}`).step('One copy on every link end', `Suppose each router sends on all its links. A link has two ends, so it is counted twice: ${net.nodes.map(degree).join(' + ')} = 2 · ${E}.`)
+  s.tex(String.raw`\text{copies} = \now{2E}`).outOf(`n.${from}.note`).step('One copy on every link end', `Suppose each router sends on all its links. A link has two ends, so it is counted twice: ${net.nodes.map(degree).join(' + ')} = 2 · ${E}.`)
   for (const n of net.nodes) if (n !== from) s.notes[n] = String(degree(n) - 1)
   s.node(from, 'now').tex(String.raw`\text{copies} = 2E - \now{(N - 1)}`).step('But not back where it came from', `All routers except ${from} spare one link: the one the packet came by. That is one copy less for each of the ${N - 1} others.`)
   s.calm().tex(String.raw`\text{copies} = 2E - N + 1`, String.raw`= 2 \cdot ${E} - ${N} + 1 = \now{${total}}`).step('Put in the numbers', `The routers now send ${net.nodes.map((n) => s.notes[n]).join(' + ')} = ${total}. The shape of the network plays no part, only E and N.`, String(total))
@@ -158,10 +163,16 @@ export function mapSteps(net: Net, d: NetData): NetLesson {
     s.calm()
     let count = 0
     for (const r of n) n.forEach((of, j) => { if (knows(r, of, k) && s.write(r, j + 1, '✓')) count++ })
-    s.node(first, 'now').packets = floods[first][k - 1]?.sent.map((c, i) => ({ id: `f${k}-${i}`, at: c.to, via: [c.from], name: first, tone: c.fresh ? undefined : ('bad' as const) })) ?? []
+    s.node(first, 'now').packets = floods[first][k - 1]?.sent.map((c, i) => ({ id: `f${k}-${i}`, at: [c.from, c.to, 0.75] as [string, string, number], via: [c.from], name: first, tone: c.fresh ? undefined : ('bad' as const) })) ?? []
     s.step(`Flood, hop ${k}`, `${some(count, 'packet reaches', 'packets reach')} a router that did not have ${count === 1 ? 'it' : 'them'}. The map shows the packet of ${first}. Nobody adds or guesses anything on the way.`)
   }
   s.calm().step('The same map everywhere', 'All rows are full. Now each router runs Dijkstra on this map, with itself as the start.')
+  if (!d.world) {
+    const [E, N] = [net.links.length, n.length]
+    for (const x of n) s.notes[x] = String(neighbours(net, x).length)
+    s.tex(String.raw`\text{entries} = \now{2E} = ${2 * E}`).outOf(`n.${first}.note`).step('How large is this database?', `One packet from each router, with one entry for each of its links: ${n.map((x) => s.notes[x]).join(' + ')}. Both ends of a link name it.`)
+    s.tex(String.raw`\text{one flood} = ${2 * E - N + 1}`, String.raw`\text{all} = \now{N}(2E - N + 1)`, String.raw`= ${N} \cdot ${2 * E - N + 1} = ${N * (2 * E - N + 1)}`).step('What did the floods cost?', `Each of the ${N} routers floods one packet, and one flood costs 2E − N + 1 copies. Counting a single flood forgets the other ${N - 1}.`, String(N * (2 * E - N + 1)))
+  }
   return s.done(d)
 }
 

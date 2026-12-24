@@ -2,7 +2,7 @@
  "kind": "network",
  "view": "routing/race",
  "title": "The same break, two methods",
- "hint": "Shaded routers have the news under link state.",
+ "hint": "A dark ring: this router has the news (link state).",
  "data": {
   "nets": [
    {
