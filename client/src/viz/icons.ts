@@ -13,7 +13,7 @@ import {
   SquareTerminal, Stamp, Store, Ticket, Timer, TrainFront, Trash2, Truck, Upload, Usb,
   User, Users, Utensils, Volume2, Warehouse, Wifi,
   type LucideIcon,
-} from 'lucide-react'
+} from '@/components/icon/lucide'
 import type { VizIconName } from './schema'
 
 export const VIZ_ICON: Record<VizIconName, LucideIcon> = {

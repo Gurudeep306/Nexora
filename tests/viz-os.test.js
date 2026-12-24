@@ -6,6 +6,7 @@
 */
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
@@ -80,4 +81,19 @@ test('the cursor and the code line tween; the queue takes the new items', () => 
   const c = mid.elements.find((e) => e.id === 'c');
   assert.ok(c.current > 0 && c.current < 2, `highlight glides (${c.current})`);
   assert.deepEqual(frames[1].elements.find((e) => e.id === 'q').items, ['P3', 'P4']);
+});
+
+test('the icon element: every picture has a drawing and validates, an unknown one is refused', async () => {
+  const icons = fs.readFileSync(path.join(ROOT, 'client', 'src', 'viz', 'icons.ts'), 'utf8');
+  const withIcon = (icon) => {
+    const s = scene();
+    s.elements.push({ id: 'pic', type: 'icon', cx: 60, cy: 360, r: 24, icon, label: 'Printer' });
+    return S.validateVizSpec(s);
+  };
+  assert.ok(S.VIZ_ICONS.length > 0);
+  for (const name of S.VIZ_ICONS) {
+    assert.deepEqual(withIcon(name), [], name);
+    assert.match(icons, new RegExp(`(^|[\\s{,'"])${name}['"]?\\s*[:,]`, 'm'), `icons.ts has no drawing for "${name}"`);
+  }
+  assert.ok(withIcon('dinosaur').length > 0);
 });
