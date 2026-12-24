@@ -17,7 +17,7 @@ console.log(a[i]);           // @ask,read,stop
     'pl-arr-insert': prog`
 // xs: the list in the picture   @start
 xs.splice(at, 0, 15);        // @shift,put
-console.log(xs);             // @after
+console.log(xs.join(" "));   // @after
 `,
     'pl-arr-grow': prog`
 const xs = [];               // @start
@@ -284,6 +284,11 @@ console.log("copied", copied);
     lookup: { idiom: '`xs[i] ?? "none"` is short: `??` steps in when the answer is undefined.', starter: 'const [i, ...xs] = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
     undo: { idiom: '`pop()` on an empty list does nothing, so many leave the test out.', starter: 'const xs = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here\n' },
     room: { idiom: 'The engine does this for you. A program can’t even see the capacity.', starter: 'const n = Number(require("fs").readFileSync(0, "utf8"));\n\n// your code here\n' },
+  },
+  questions: {
+    'ar-fix-second': { code: 'const a = [3, 1, 4];\nconst b = a;\nb[0] = 99;\nconsole.log(a[0]);', explain: '`b = a` made a second name, not a second row. For a copy, write `[...a]`.' },
+    'ar-bnd-three': { answer: 2, miss: ['The last item is at position 2.', 'No error comes. The mistake shows up later, if at all.', '', 'The read is checked. You always get the same answer.'], explain: 'JavaScript says nothing and hands you undefined. Later it often turns into NaN.' },
+    'ar-lst-add': { options: ['xs.append(40)', 'xs = xs.push(40)', 'xs.push(40)'], answer: 2, miss: ['An array has no append.', 'push hands back the new length, so xs would become a number.', ''], explain: '`push` changes the array itself.' },
   },
 }
 export default pack
