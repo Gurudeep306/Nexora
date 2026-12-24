@@ -78,5 +78,35 @@
     "lesson": "fast-recovery",
     "derive": "fig-fair",
     "example": "ex-fair"
+  },
+  {
+    "id": "burst-time",
+    "name": "Longest burst of a token bucket",
+    "tex": "S = \\dfrac{C}{M - \\rho}",
+    "when": "full bucket, peak M above the fill rate",
+    "wrong": "C/M: tokens drip in during the burst",
+    "lesson": "traffic-shaping",
+    "derive": "fig-burst",
+    "example": "ex-burst"
+  },
+  {
+    "id": "bucket-time",
+    "name": "Time for all the data",
+    "tex": "T = \\dfrac{D - C}{\\rho}",
+    "when": "full bucket, D larger than the burst",
+    "wrong": "using it for data that fits into the burst: then D/M",
+    "lesson": "traffic-shaping",
+    "derive": "fig-output",
+    "example": "ex-output"
+  },
+  {
+    "id": "bucket-most",
+    "name": "Most in any interval",
+    "tex": "\\text{most in time } t = \\min(M t,\\; C + \\rho t)",
+    "when": "bucket full when the interval begins",
+    "wrong": "the average ρt alone",
+    "lesson": "traffic-shaping",
+    "derive": "fig-most",
+    "example": "ex-most-one"
   }
 ]

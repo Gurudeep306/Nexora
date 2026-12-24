@@ -3586,7 +3586,8 @@
       "pitfalls": [
         "Using C/M = 1/20 = 0.05 s for the burst, forgetting that tokens keep arriving during it."
       ],
-      "verification": "Tokens available in 1.1 s = 1 MB (initial) + 10 × 1.1 = 12 MB, exactly the data sent."
+      "verification": "Tokens available in 1.1 s = 1 MB (initial) + 10 × 1.1 = 12 MB, exactly the data sent.",
+      "shortcut": "The full bucket pays for 1 MB, the tokens for the other 11 MB: 11/10 = 1.1 s.\n\n- **Works when:** the data outlasts the burst: here the burst is 1/(20 − 10) = 0.1 s = 2 MB, less than 12 MB.\n- **Fails when:** the data fits into the burst. Then divide it by the peak rate."
     },
     "cse-2016-1-cs-55": {
       "shortcut": "Bytes of one frame ÷ one cycle. Four parts of 0.1 s each (frame, way, ACK, way): $1000/0.4 = 2500$ bytes per second.\n\n- **Works when:** one frame is out at a time and nothing is lost.\n- **Fails when:** you use the sender's 80 kbps for the ACK too. It goes at the receiver's 8 kbps, so it takes 0.1 s, not 0.01 s.",

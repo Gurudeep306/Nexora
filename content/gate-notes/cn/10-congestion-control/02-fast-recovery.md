@@ -472,6 +472,14 @@ You **5 Mbps**, the neighbour **45 Mbps**. This is why some download programs op
 :::practice{id="nx-cn-10-02-q07" view="row" title="Until the gap is small" depth="quick"}
 :::
 
+## One download from the first segment to the last
+
+You have now met every part of TCP. Here they work together in a single download: the port, the handshake, slow start, a hole and its repair, the halving, a full receiver, the timer, and the
+goodbye. Play it once without stopping. Then stop at each act and say what comes next.
+
+:::machine{#fig-download spec="cn-10-download" depth="quick"}
+:::
+
 :::note{#today title="What your computer does today" depth="quick"}
 The question papers use Tahoe and Reno. Two newer ideas are worth knowing by name:
 

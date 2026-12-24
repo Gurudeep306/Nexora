@@ -4,8 +4,8 @@
   "title": "How long can the peak last?",
   "hint": "Change the bucket and the token rate.",
   "data": {
-    "capacity": 16,
+    "capacity": 12,
     "fill": 2,
-    "peak": 10
+    "peak": 8
   }
 }

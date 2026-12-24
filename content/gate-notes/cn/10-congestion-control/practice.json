@@ -451,5 +451,192 @@
       "trick-gap"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A token bucket holds 2 MB (1 MB = 10⁶ bytes) and is full. Tokens arrive at 8 Mbps, and the line carries 40 Mbps. For how many seconds can data leave at the full rate of the line?",
+    "answer": 0.5,
+    "solution": [
+      "2 MB = 16 Mbit.",
+      "The level falls by 40 − 8 = 32 Mbit per second.",
+      "16 / 32 = 0.5 s."
+    ],
+    "concept": "Same units, then divide by the difference.",
+    "common_wrong": [
+      {
+        "answer": 0.4,
+        "why": "This is C/M and forgets the tokens that drip in."
+      },
+      {
+        "answer": 0.0625,
+        "why": "This divides megabytes by megabits."
+      }
+    ],
+    "blocks": [
+      "fig-burst",
+      "ex-burst-units",
+      "trick-minus"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-03-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A line has 50 Mbps. A customer with an agreed rate of 10 Mbps shall be able to send at the full rate of the line for 0.2 s after a long silence. How large must the token bucket be, in MB (1 MB = 10⁶ bytes)?",
+    "answer": 1,
+    "solution": [
+      "C = S · (M − ρ) = 0.2 × (50 − 10) = 8 Mbit.",
+      "8 Mbit = 1 MB."
+    ],
+    "concept": "Solve the burst rule for C.",
+    "common_wrong": [
+      {
+        "answer": 1.25,
+        "why": "This is S · M: some of the tokens drip in during the burst and need no place."
+      },
+      {
+        "answer": 8,
+        "why": "This is in Mbit."
+      }
+    ],
+    "blocks": [
+      "fig-burst",
+      "ex-burst-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A full token bucket holds 5 MB. Tokens arrive at 2 MB per second, the output rate is at most 22 MB per second. What is the shortest time in seconds to send 20 MB?",
+    "answer": 7.5,
+    "solution": [
+      "Burst: 5/(22 − 2) = 0.25 s, that is 5.5 MB, less than 20.",
+      "So T = (20 − 5)/2 = 7.5 s.",
+      "Check: 0.25 + (20 − 5.5)/2 = 0.25 + 7.25."
+    ],
+    "concept": "The bucket pays for C, the drip for the rest.",
+    "common_wrong": [
+      {
+        "answer": 7.25,
+        "why": "This leaves out the burst itself."
+      },
+      {
+        "answer": 10,
+        "why": "This is D/ρ and forgets the full bucket."
+      }
+    ],
+    "blocks": [
+      "fig-output",
+      "ex-output",
+      "trick-pays"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A token bucket has a capacity of 250 KB (1 KB = 1000 bytes) and a fill rate of 2 Mbps. The line has 10 Mbps. How many megabits can leave within 1 second at most?",
+    "answer": 4,
+    "solution": [
+      "250 KB = 2 Mbit.",
+      "The line allows 10 × 1 = 10 Mbit, the tokens 2 + 2 × 1 = 4 Mbit.",
+      "The smaller one counts: 4 Mbit."
+    ],
+    "concept": "min(Mt, C + ρt).",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "This looks at the line only."
+      },
+      {
+        "answer": 2,
+        "why": "This is the average rate; a full bucket adds its contents."
+      }
+    ],
+    "blocks": [
+      "fig-most",
+      "ex-most-one"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-03-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about leaky and token buckets are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The output of a leaky bucket never exceeds its rate."
+      },
+      {
+        "l": "B",
+        "t": "A token bucket lets a burst through after a silence."
+      },
+      {
+        "l": "C",
+        "t": "When a token bucket is full, arriving data is thrown away."
+      },
+      {
+        "l": "D",
+        "t": "A leaky bucket saves the unused rate for later."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "(A) and (B) are what the two are made for.",
+      "(C): when the token bucket is full, new tokens are thrown away, not data.",
+      "(D) is what the token bucket does."
+    ],
+    "concept": "Ask what is inside the bucket.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Tokens overflow, not data."
+      },
+      {
+        "answer": "D",
+        "why": "That is the token bucket."
+      }
+    ],
+    "blocks": [
+      "fig-compare",
+      "ex-compare",
+      "trick-inside"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-03-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A token bucket holds 10 tokens and is full. One token pays for one packet, and 2 tokens arrive per second. At time 0 there are 14 packets waiting. The line is so fast that sending takes no time. After how many seconds has the last packet left?",
+    "answer": 2,
+    "solution": [
+      "10 packets leave at once with the saved tokens.",
+      "4 packets are left and need 4 new tokens: 4/2 = 2 s."
+    ],
+    "concept": "(D − C)/ρ with packets instead of bytes.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "This is 14/2 and forgets the full bucket."
+      }
+    ],
+    "blocks": [
+      "fig-output",
+      "ex-output",
+      "trick-pays"
+    ],
+    "source": "nexora"
   }
 ]
