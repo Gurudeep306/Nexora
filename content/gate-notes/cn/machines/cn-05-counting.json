@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/counting",
+  "title": "Joining switches",
+  "data": {"machines": 20, "ports": 8}
+}

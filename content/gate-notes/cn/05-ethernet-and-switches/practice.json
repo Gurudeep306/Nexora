@@ -1,0 +1,159 @@
+[
+ {
+  "id": "nx-cn-05-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An Ethernet frame carries a UDP message. The IP header has 20 bytes and the UDP header has 8 bytes. What is the largest number of bytes that the application can send in one frame?",
+  "answer": 1472,
+  "solution": [
+   "The data field holds at most 1500 bytes.",
+   "For Ethernet, the IP and UDP headers are data too: $20 + 8 = 28$.",
+   "$1500 - 28 = 1472$."
+  ],
+  "concept": "Headers of the layers above live inside the data field.",
+  "common_wrong": [
+   {
+    "answer": 1500,
+    "why": "This forgets the IP and UDP headers."
+   },
+   {
+    "answer": 1490,
+    "why": "This starts from the whole frame of 1518 bytes and takes away only the 28."
+   }
+  ],
+  "blocks": [
+   "fig-fields",
+   "ex-fields-file"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An application sends 10 bytes over UDP (8 bytes of header) and IP (20 bytes of header) on Ethernet. How many bytes of padding does the frame contain?",
+  "answer": 8,
+  "solution": [
+   "The data field gets $10 + 8 + 20 = 38$ bytes.",
+   "It must have at least 46.",
+   "$46 - 38 = 8$."
+  ],
+  "concept": "Compare the whole IP packet with 46, not the message alone.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "This compares only the 10 bytes with 46."
+   },
+   {
+    "answer": 26,
+    "why": "This compares 38 with the frame size of 64, but header and CRC count there."
+   }
+  ],
+  "blocks": [
+   "fig-padding",
+   "trick-46"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which of these can be the source address of an Ethernet frame?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`33:33:00:00:00:01`"
+   },
+   {
+    "l": "B",
+    "t": "`ff:ff:ff:ff:ff:ff`"
+   },
+   {
+    "l": "C",
+    "t": "`01:80:c2:00:00:00`"
+   },
+   {
+    "l": "D",
+    "t": "`5e:10:3c:00:12:7b`"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A sender is always one card, so the lowest bit of the first byte is 0.",
+   "The second hex digits are 3, f, 1 and e. Only e is even.",
+   "D is a single address. Its next bit is 1, so it was set locally, and that is allowed."
+  ],
+  "concept": "Groups and broadcast can only be destinations.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "33 ends in the bits 11: a group."
+   },
+   {
+    "answer": "C",
+    "why": "01 ends in 1: a group, although most of the other bits are 0."
+   }
+  ],
+  "blocks": [
+   "fig-address",
+   "trick-second-digit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Frames with 462 bytes of data follow each other at wire speed on a 100 Mbps Ethernet. The preamble has 8 bytes and the gap lasts 12 byte times. How many frames arrive in one second?",
+  "answer": 25000,
+  "solution": [
+   "On the wire: $462 + 18 + 8 + 12 = 500$ bytes $= 4000$ bits.",
+   "$4000 / 100 = 40$ µs for each frame.",
+   "$10^6 / 40 = 25000$."
+  ],
+  "concept": "Count everything that takes time: preamble, header, data, CRC and gap.",
+  "common_wrong": [
+   {
+    "answer": 26041,
+    "why": "This leaves out the preamble and the gap: 480 bytes."
+   }
+  ],
+  "blocks": [
+   "fig-rate",
+   "trick-18-38"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A sensor sends messages of 20 bytes directly in Ethernet frames, one after the other at wire speed, on a 10 Mbps cable. With 8 bytes of preamble and a gap of 12 byte times, at what rate in Mbps do the bytes of the sensor arrive? (Answer to two decimals.)",
+  "answer": [
+   2.37,
+   2.39
+  ],
+  "solution": [
+   "20 bytes are fewer than 46, so the frame has 64 bytes and takes the time of 84.",
+   "Only 20 of the 84 are useful.",
+   "$10 \\cdot 20 / 84 = 2.38$ Mbps."
+  ],
+  "concept": "Padding takes time, but it is not data.",
+  "common_wrong": [
+   {
+    "answer": 3.45,
+    "why": "This forgets the padding: $20 / 58$."
+   },
+   {
+    "answer": 3.13,
+    "why": "This forgets preamble and gap: $20 / 64$."
+   }
+  ],
+  "blocks": [
+   "ex-padding-key",
+   "fig-rate"
+  ],
+  "source": "nexora"
+ }
+]
