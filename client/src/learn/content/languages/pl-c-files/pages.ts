@@ -1,0 +1,286 @@
+import type { Page } from '@/learn/types'
+
+/* Files with stdio: the buffer, long lines, the end, bytes and places, errors. The C is in in/c.ts. */
+
+const buffer: Page = {
+  id: 'buffer',
+  title: 'First the buffer, then the file',
+  summary: 'What you print waits in memory.',
+  blocks: [
+    { t: 'viz', algo: 'pl-c-fil-buf' },
+    { t: 'syntax', id: 'buffer', title: 'Three ways to empty it' },
+    {
+      t: 'lab',
+      id: 'too-soon',
+      title: 'Look into the file too soon',
+      ask: {
+        q: 'The file is read twice: before fflush, and after. What is printed?',
+        options: ['tea, then tea', 'nothing yet, then tea', 'tea, then nothing yet'],
+        miss: ['At the first look, tea is still in the buffer.', '', 'fflush does not take away. It sends.'],
+        answer: 1,
+        why: 'fprintf only fills the buffer. fflush sends it to the file.',
+      },
+    },
+    { t: 'breakit', id: 'log', title: 'A diary of three days', say: 'It should print day 1, day 2 and day 3.' },
+    {
+      t: 'make',
+      id: 'save',
+      title: 'Save the list',
+      task: 'Write `save`: it puts every word on a line of its own in the file `name`. main reads the file back and counts the lines.',
+      tests: [
+        { input: 'tea milk\n', output: 'tea\nmilk\n2 lines\n' },
+        { input: 'rice\n', output: 'rice\n1 lines\n' },
+        { input: 'a b c d\n', output: 'a\nb\nc\nd\n4 lines\n' },
+      ],
+      hints: ['Open the file once, before the loop, with `"w"`.', '`fprintf(f, "%s\\n", words[i]);`', 'When is the last word really in the file? After `fclose(f)`.'],
+      slips: [
+        { id: 'not-closed', out: ['0 lines\n', '0 lines\n', '0 lines\n'], say: 'main finds an empty file. Your words are still waiting in the buffer.' },
+        { id: 'opened-again', out: ['milk\n1 lines\n', 'rice\n1 lines\n', 'd\n1 lines\n'], say: 'Only the last word is left. "w" empties the file each time it is opened.' },
+      ],
+    },
+    { t: 'check', ids: ['cfi-bu-when', 'cfi-bu-crash', 'cfi-bu-err'] },
+    {
+      t: 'deeper',
+      title: 'Why there is a buffer at all',
+      blocks: [
+        {
+          t: 'md',
+          md: `Going to the disk is slow, thousands of times slower than writing into memory. So stdio collects some thousand characters and sends them in one trip.
+
+The screen is different: \`stdout\` is usually sent at every newline. When its output goes into a file or to another program, it waits like any file. That is why the last \`printf\` before a crash can be missing: end it with \`\\n\` and call \`fflush(stdout)\`, or print to \`stderr\`, which does not wait.
+
+Read more: Kernighan and Ritchie, *The C Programming Language*, 7.5 and 8.5, where a small stdio is built. King, *C Programming: A Modern Approach*, chapter 22. [setvbuf](https://en.cppreference.com/w/c/io/setvbuf) on cppreference.`,
+        },
+      ],
+    },
+  ],
+}
+
+const lines: Page = {
+  id: 'lines',
+  title: 'A line that is too long',
+  summary: 'fgets takes what fits, and comes back.',
+  blocks: [
+    { t: 'viz', algo: 'pl-c-fil-fgets', caption: '↵ is the newline. Try 6 places.' },
+    { t: 'syntax', id: 'lines', title: 'A whole line, or a piece?' },
+    {
+      t: 'lab',
+      id: 'pieces',
+      title: 'One line, short array',
+      stdin: 'masala chai\n',
+      ask: {
+        q: 'The input is masala chai, and s has 6 places. How often does fgets run well?',
+        options: ['once', 'twice', 'three times'],
+        miss: ['The line is longer than the array.', '5 and 5 make 10. There are 12 characters, with the newline.', ''],
+        answer: 2,
+        why: 'Five characters fit each time: masal, then a cha, then i and the newline.',
+      },
+    },
+    { t: 'breakit', id: 'greet', title: 'Do I know you?', say: 'The input is asha, so it should print hello.', stdin: 'asha\n' },
+    {
+      t: 'make',
+      id: 'count-lines',
+      title: 'Count the lines',
+      task: 'Count the lines of the input. s has only 8 places, and that must be enough. The last line may have no newline.',
+      tests: [
+        { input: 'tea\nmilk\n', output: '2\n' },
+        { input: 'this is a rather long line\nok\n', output: '2\n' },
+        { input: 'one\ntwo', output: '2\n' },
+        { input: '\n', output: '1\n' },
+      ],
+      hints: ['A piece ends a line if it holds a newline: `strchr(s, \'\\n\') != NULL`.', 'Count those pieces.', 'Remember whether the last piece ended its line. If not, there is one line more.'],
+      slips: [
+        { id: 'pieces', out: ['2\n', '5\n', '2\n', '1\n'], say: 'The long line was counted once for each piece. Which piece is the end of a line?' },
+        { id: 'newlines', out: ['2\n', '2\n', '1\n', '1\n'], say: 'Right as long as every line ends in a newline. The line two has none.' },
+      ],
+    },
+    { t: 'check', ids: ['cfi-li-room', 'cfi-li-newline', 'cfi-li-gets'] },
+    {
+      t: 'deeper',
+      title: 'fgets, scanf, getline',
+      blocks: [
+        {
+          t: 'md',
+          md: `\`scanf("%s", s)\` reads one word and has no limit. Give it one, \`%7s\` for an array of 8, or do not use it for text.
+
+Many C programs read a line with \`fgets\` and then take it apart with \`sscanf\`. A bad line is then simply skipped, and the next read starts at a new line.
+
+POSIX has \`getline\`, which gets as much memory as the line needs. You free it at the end.
+
+Read more: King, chapter 22. Seacord, *Effective C*, chapter 8. SEI CERT C, [FIO37-C](https://wiki.sei.cmu.edu/confluence/display/c/FIO37-C.+Do+not+assume+that+fgets%28%29+or+fgetws%28%29+returns+a+nonempty+string+when+successful). [fgets](https://en.cppreference.com/w/c/io/fgets) on cppreference.`,
+        },
+      ],
+    },
+  ],
+}
+
+const eof: Page = {
+  id: 'eof',
+  title: 'When is it over?',
+  summary: 'Ask the read. feof answers too late.',
+  blocks: [
+    { t: 'viz', algo: 'pl-c-fil-eof', caption: 'This program has a famous mistake. Watch the last number.' },
+    { t: 'syntax', id: 'eof', title: 'Every read tells you how it went' },
+    {
+      t: 'lab',
+      id: 'apples',
+      title: 'Two numbers, please',
+      ask: {
+        q: 'sscanf reads from a text, here 12 apples, and wants two numbers. What is printed?',
+        options: ['1 12', '2 12', '-1 0'],
+        miss: ['', 'apples is no number, so only one was read.', 'EOF, −1, is for a text that ends before anything was found.'],
+        answer: 0,
+        why: 'It hands back how many values it filled in. One is not two, so check it.',
+      },
+    },
+    { t: 'breakit', id: 'twice', title: 'Who is coming?', say: 'It should print asha, then ravi.' },
+    { t: 'arrange', id: 'no-spaces', title: 'Letter by letter', goal: 'Copy the input without its spaces. It prints teaandmilk.', stdin: 'tea and milk\n' },
+    {
+      t: 'make',
+      id: 'until-bad',
+      title: 'Until it is no number',
+      task: 'Add up the numbers of the input. Stop at its end, or at the first thing that is no number. Print how many there were, and the sum.',
+      tests: [
+        { input: '70 85\n', output: '2 155\n' },
+        { input: '5\n', output: '1 5\n' },
+        { input: '1 2 3 x 9\n', output: '3 6\n' },
+      ],
+      hints: ['`scanf("%d", &x)` hands back 1 when it got a number.', 'Put it into the condition: `while (scanf("%d", &x) == 1)`.', 'Count and add only inside that loop.'],
+      slips: [
+        { id: 'feof', out: ['3 240\n', '2 10\n', null], say: 'The last number is counted twice. When you asked feof, nobody had read past the end yet.' },
+        { id: 'not-eof', out: ['2 155\n', '1 5\n', null], say: 'At x your loop never stops. scanf gives 0 there, and 0 is not EOF.' },
+      ],
+    },
+    { t: 'check', ids: ['cfi-eo-when', 'cfi-eo-int', 'cfi-eo-which'] },
+    {
+      t: 'deeper',
+      title: 'What feof is for',
+      blocks: [
+        {
+          t: 'md',
+          md: `A read can stop for two reasons: the file is over, or something broke, such as a USB stick pulled out. **After** a read has failed, \`feof(f)\` and \`ferror(f)\` tell you which it was.
+
+\`fgetc\` hands back an \`int\`, not a \`char\`. It must be able to say 0 to 255, and EOF as well, and that is one value more than a char can hold.
+
+Read more: Kernighan and Ritchie, 1.5 and 7.5. King, chapter 22. SEI CERT C, [FIO34-C](https://wiki.sei.cmu.edu/confluence/display/c/FIO34-C.+Distinguish+between+characters+read+from+a+file+and+EOF+or+WEOF). [feof](https://en.cppreference.com/w/c/io/feof) on cppreference.`,
+        },
+      ],
+    },
+  ],
+}
+
+const seek: Page = {
+  id: 'seek',
+  title: 'Bytes, and jumping',
+  summary: 'Same size each: any record is one jump away.',
+  blocks: [
+    { t: 'viz', algo: 'pl-c-fil-seek', caption: 'Above each box: the byte where it starts, in the file n.bin.' },
+    { t: 'syntax', id: 'seek', title: 'Write, jump, read' },
+    {
+      t: 'lab',
+      id: 'sizes',
+      title: 'A billion, twice',
+      ask: {
+        q: 'The number 1000000000 is written with fprintf, then with fwrite. How many bytes is each?',
+        options: ['10, then 10', '4, then 4', '10, then 4'],
+        miss: ['fwrite copies the int as it is in memory.', 'fprintf writes digits, one byte each.', ''],
+        answer: 2,
+        why: 'As text it has ten digits. As an int it has four bytes, like every other int.',
+      },
+    },
+    { t: 'breakit', id: 'back', title: 'Write it, read it', say: 'It should print 42.' },
+    { t: 'arrange', id: 'change', title: 'Change one number', goal: 'The file holds 10, 20 and 30. Change the 20 to 99, and leave the others.' },
+    {
+      t: 'make',
+      id: 'at',
+      title: 'Get number k',
+      task: 'The file holds ints, counted from 0. Write `at`: it hands back number k without reading the others, or −1 if there is none.',
+      tests: [
+        { input: '3 10 20 30\n2\n', output: '30\n' },
+        { input: '3 10 20 30\n0\n', output: '10\n' },
+        { input: '2 5 6\n7\n', output: '-1\n' },
+      ],
+      hints: ['Number k starts at byte `k * sizeof(int)`.', '`fseek(f, k * (long)sizeof(int), SEEK_SET)`', '`fread` hands back how many it got. If that is not 1, return −1.'],
+      slips: [
+        { id: 'bytes', out: ['1310720\n', '10\n', '-1\n'], say: 'You jumped k bytes, into the middle of a number. How many bytes is one int?' },
+        { id: 'from-here', out: ['-1\n', '-1\n', '-1\n'], say: 'You jumped from where the file stands, and that is its end. Count from the start.' },
+        { id: 'no-check', out: ['30\n', '10\n', '0\n'], say: 'There is no number 7, and your function does not say so. What does fread hand back?' },
+      ],
+    },
+    { t: 'check', ids: ['cfi-se-byte', 'cfi-se-mode', 'cfi-se-text'] },
+    {
+      t: 'deeper',
+      title: 'When bytes, when text',
+      blocks: [
+        {
+          t: 'md',
+          md: `Binary files are small and fast, and every record is one jump away. But no editor can show them, and they belong to one kind of machine: another may store an int the other way round, or give a struct different gaps.
+
+So: text for what people or other programs read, binary for large data of your own, with the layout written down. Never \`fwrite\` a struct that holds a pointer. You would save an address, and it means nothing tomorrow.
+
+Between reading and writing on the same file there must be an \`fseek\`, \`rewind\` or \`fflush\`.
+
+Read more: King, chapter 22. Seacord, *Effective C*, chapter 8. [fseek](https://en.cppreference.com/w/c/io/fseek) on cppreference.`,
+        },
+      ],
+    },
+  ],
+}
+
+const errors: Page = {
+  id: 'errors',
+  title: 'What went wrong?',
+  summary: 'errno holds the reason. Say it.',
+  blocks: [
+    { t: 'viz', algo: 'pl-c-fil-err', caption: 'Try marks.txt, and secret.txt.' },
+    { t: 'syntax', id: 'errors', title: 'NULL says that, errno says why' },
+    {
+      t: 'lab',
+      id: 'reason',
+      title: 'In plain words',
+      ask: {
+        q: 'The file is not there. What does strerror(errno) give?',
+        options: ['2', 'No such file or directory', 'NULL'],
+        miss: ['errno is the number. strerror turns it into words.', '', 'NULL came from fopen.'],
+        answer: 1,
+        why: 'The system has a sentence for every number. perror prints the same one.',
+      },
+    },
+    { t: 'breakit', id: 'first-day', title: 'The very first day', say: 'There is no list yet, so it should print no list yet.' },
+    {
+      t: 'make',
+      id: 'load',
+      title: 'A message that helps',
+      task: 'Write `load`: print the number in the file `name`. If it cannot be opened, print the name, a colon and the reason. If no number is in it, print the name and `no number`.',
+      tests: [
+        { input: 'marks.txt\n', output: '70\n' },
+        { input: 'mark.txt\n', output: 'mark.txt: No such file or directory\n' },
+        { input: 'empty.txt\n', output: 'empty.txt: no number\n' },
+      ],
+      hints: ['After fopen: `if (f == NULL)`, print `strerror(errno)` and return.', 'Ask fscanf too: did it hand back 1?', '`printf("%s: %s\\n", name, strerror(errno));`'],
+      slips: [
+        { id: 'no-name', out: ['70\n', 'No such file or directory\n', 'no number\n'], say: 'The reason is right. But a user with ten files will ask: which one?' },
+        { id: 'zero', out: ['70\n', 'mark.txt: No such file or directory\n', '0\n'], say: 'empty.txt gives 0, as if someone had 0 marks. Did fscanf really read a number?' },
+      ],
+    },
+    { t: 'check', ids: ['cfi-er-when', 'cfi-er-perror', 'cfi-er-close'] },
+    {
+      t: 'deeper',
+      title: 'Even fclose can fail',
+      blocks: [
+        {
+          t: 'md',
+          md: `If the disk is full, \`fprintf\` may still look fine, because it only filled the buffer. The error comes when the buffer is sent. So a program that must not lose data checks \`fclose(f) != 0\` as well.
+
+errno is only worth reading **right after** a call has failed. No library function ever sets it back to 0, and a later call, even a good one, may change it.
+
+Messages go to \`stderr\`: \`fprintf(stderr, …)\`. Then they still reach the screen when the output of the program goes into a file.
+
+Read more: Kernighan and Ritchie, 7.6. King, chapter 24. SEI CERT C, [ERR30-C](https://wiki.sei.cmu.edu/confluence/display/c/ERR30-C.+Take+care+when+reading+errno). [errno](https://en.cppreference.com/w/c/error/errno) on cppreference.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const pages: Page[] = [buffer, lines, eof, seek, errors]
