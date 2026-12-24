@@ -3,10 +3,11 @@ import { view, type Control, type Task, type Views } from '../../compiler/view.t
 import { cutLesson, joinPiecesLesson } from '../ip/addressing.ts'
 import { changeLesson, checksumLesson, fieldsLesson, loopLesson, optionsLesson, promiseLesson, type Box } from '../ip/header.ts'
 import { costLesson, countLesson, readLesson } from '../ip/pieces.ts'
-import { groupLesson, headersLesson, shortLesson, tunnelLesson } from '../ip/six.ts'
-import { arpLesson, dhcpLesson, hopAddressLesson, leaseLesson, natLesson, pathMtuLesson, tracerouteLesson, troubleLesson } from '../ip/support.ts'
+import { groupLesson, headersLesson, overheadLesson, shortLesson, tunnelLesson } from '../ip/six.ts'
+import { arpLesson, dhcpLesson, hopAddressLesson, leaseLesson, natLesson, pathMtuLesson, tracerouteLesson, troubleLesson, type Trip } from '../ip/support.ts'
 import { fragment, pieceOffset, pieceTotal } from '../rules/ip.ts'
 import type { Trouble } from '../rules/support.ts'
+import type { Name } from '../world.ts'
 
 const number = (key: string, label: string, min: number, max: number, value: number): Control => ({ kind: 'number', key, label, min, max, value })
 const text = (key: string, label: string, tries: string[], max: number): Control => ({ kind: 'text', key, label, tries, max })
@@ -78,13 +79,13 @@ export const views: Views = {
   }),
   near: view({ make: () => arpLesson('printer', false) }),
   known: view({ make: () => arpLesson('server', true) }),
-  hops: view({ make: () => hopAddressLesson() }),
+  hops: view<{ trips?: Trip[] }>({ controls: (d) => ((d.trips?.length ?? 0) > 1 ? [choice('trip', 'The way', d.trips!.map((t) => [t, { ask: 'web server to DNS', back: 'and back', near: 'laptop to printer' }[t]]))] : []), make: (d, i) => hopAddressLesson((i.trip as Trip) ?? d.trips?.[0]) }),
   dhcp: view<{ two?: boolean; flag?: boolean }>({
     controls: (d) => (d.two || d.flag ? [] : [choice('servers', 'On this link', [['one', 'one DHCP server'], ['two', 'two DHCP servers']])]),
     make: (d, i) => dhcpLesson(!!d.two || i.servers === 'two', !!d.flag),
   }),
   lease: view<{ hours: number }>({ controls: (d) => [choice('when', 'The answer comes', [['half', 'at once'], ['late', 'only from another server'], ['never', 'never']]), number('hours', 'Lease, hours', 1, 72, d.hours)], make: (_, i) => leaseLesson(Number(i.hours), i.when as 'half' | 'late' | 'never') }),
-  trace: view({ controls: () => [choice('carries', 'It sends', [['udp', 'UDP to a closed port'], ['ping', 'ICMP echo']])], make: (_, i) => tracerouteLesson(i.carries === 'ping' ? 'ping' : 'udp') }),
+  trace: view<{ silent?: Name; target?: 'server' | 'resolver' }>({ controls: (d) => d.silent || d.target ? [] : [choice('carries', 'It sends', [['udp', 'UDP to a closed port'], ['ping', 'ICMP echo']])], make: (d, i) => tracerouteLesson(i.carries === 'ping' ? 'ping' : 'udp', d.silent, d.target) }),
   trouble: view<{ cases: (Trouble | 'tcp')[] }>({ controls: (d) => (d.cases.length > 1 ? [choice('what', 'What goes wrong', d.cases.map((c) => [c, TROUBLES[c]]))] : []), make: (d, i) => troubleLesson((i.what as Trouble | 'tcp') ?? d.cases[0]) }),
   pathmtu: view<{ mtus: string[] }>({
     controls: (d) => [text('mtus', 'MTU of the last two links', d.mtus, 12)],
@@ -94,9 +95,10 @@ export const views: Views = {
       return pathMtuLesson(m[0], m[1])
     },
   }),
-  nat: view<{ stranger?: boolean }>({ make: (d) => natLesson(!!d.stranger) }),
+  nat: view<{ stranger?: boolean; phonePort?: number }>({ make: (d) => natLesson(!!d.stranger, d.phonePort) }),
   six: view<{ tries: string[] }>({ controls: (d) => [text('address', 'IPv6 address', d.tries, 39)], make: (_, i) => shortLesson(i.address) }),
   headers: view({ make: () => headersLesson() }),
   tunnel: view<{ mtu: number }>({ make: (d) => tunnelLesson(d.mtu) }),
-  group: view<{ groups: string[] }>({ controls: (d) => [text('group', 'Group', d.groups, 15)], make: (_, i) => groupLesson(i.group) }),
+  overhead: view<{ data: number }>({ make: (d) => overheadLesson(d.data) }),
+  group: view<{ groups: string[]; listeners?: ('laptop' | 'phone' | 'resolver')[] }>({ controls: (d) => [text('group', 'Group', d.groups, 15)], make: (d, i) => groupLesson(i.group, d.listeners) }),
 }

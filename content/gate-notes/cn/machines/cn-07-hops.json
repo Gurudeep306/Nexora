@@ -2,5 +2,12 @@
   "kind": "network",
   "view": "packets/hops",
   "title": "Two pairs of addresses",
-  "data": {}
+  "hint": "Follow the MAC addresses, then the IP addresses.",
+  "data": {
+    "trips": [
+      "ask",
+      "back",
+      "near"
+    ]
+  }
 }

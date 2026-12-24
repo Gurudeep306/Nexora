@@ -43,17 +43,24 @@ export function arpLesson(target: 'printer' | 'server', known: boolean): NetLess
 
 /* ── The addresses at each hop ── */
 
-export function hopAddressLesson(): NetLesson {
-  const only: Name[] = ['server', 'r2', 'r1', 'resolver']
-  const [from, to] = [station('server'), station('resolver')]
-  const hops: [Name, Name, string, string][] = [['server', 'r2', port('server', 'lan').mac, port('r2', 'lan').mac], ['r2', 'r1', port('r2', 'r1').mac, port('r1', 'r2').mac], ['r1', 'resolver', port('r1', 'resolver').mac, port('resolver', 'lan').mac]]
+/** ask: web server to DNS server. back: the answer. near: laptop to printer, with only a switch between them. */
+export type Trip = 'ask' | 'back' | 'near'
+export function hopAddressLesson(trip: Trip = 'ask'): NetLesson {
+  const near = trip === 'near'
+  const only: Name[] = near ? ['laptop', 'switch', 'printer', 'home'] : ['server', 'r2', 'r1', 'resolver']
+  const way: [Name, Name, string, string][] = near ? [['laptop', 'printer', port('laptop', 'lan').mac, port('printer', 'lan').mac]] : [['server', 'r2', port('server', 'lan').mac, port('r2', 'lan').mac], ['r2', 'r1', port('r2', 'r1').mac, port('r1', 'r2').mac], ['r1', 'resolver', port('r1', 'resolver').mac, port('resolver', 'lan').mac]]
+  const hops = trip === 'back' ? way.map(([a, b, x, y]): [Name, Name, string, string] => [b, a, y, x]).reverse() : way
+  const [first, last] = [hops[0][0], hops.at(-1)![1]]
+  const [from, to] = [station(first), station(last)]
+  const the = (m: Name) => (m === 'r1' || m === 'r2' ? MACHINES[m].name : `the ${MACHINES[m].name.replace('Web', 'web').replace(/^(Laptop|Printer)$/, (s) => s.toLowerCase())}`)
   const sheet = (macFrom: string, macTo: string, hot: boolean) => table('addresses', ['Address', 'On this link'], [{ cells: ['IP, source', from.ip] }, { cells: ['IP, target', to.ip] }, { cells: ['MAC, source', macFrom], tones: hot ? [undefined, 'now'] : undefined }, { cells: ['MAC, target', macTo], tones: hot ? [undefined, 'now'] : undefined }])
   const l = net('Two pairs of addresses')
-  l.step('The web server asks the DNS server', 'IP addresses say where the packet comes from and where it ends. MAC addresses say who gives this frame to whom.', [world({ only, packets: [{ id: 'p', at: 'server', name: 'IP', tone: 'now' }] }), sheet('', '', false)])
+  l.step(`From ${the(first)} to ${the(last)}`, 'IP addresses say where the packet comes from and where it ends. MAC addresses say who gives this frame to whom.', [world({ only, packets: [{ id: 'p', at: first, name: 'IP', tone: 'now' }] }), sheet('', '', false)])
   hops.forEach(([a, b, x, y], i) => {
-    l.step(`Link ${i + 1}: ${MACHINES[a].name} to ${MACHINES[b].name}`, i === 0 ? 'The target is far, so the frame is for the gateway R2. Only the MAC address of R2 is on it.' : `${MACHINES[a].name} takes the frame off, looks up the next hop and builds a new frame. Both MAC addresses are new, both IP addresses are as before.`, [world({ only, packets: [{ id: 'p', at: b, via: [a], name: 'IP', tone: 'now' }] }), sheet(x, y, true)])
+    l.step(near ? 'One link, one frame' : `Link ${i + 1}: ${MACHINES[a].name} to ${MACHINES[b].name}`, near ? 'The printer is near, so the frame is for the printer itself. The switch passes it on and changes nothing.' : i === 0 ? `The target is far, so the frame is for the gateway ${MACHINES[b].name}. Only the MAC address of ${MACHINES[b].name} is on it.` : `${MACHINES[a].name} takes the frame off, looks up the next hop and builds a new frame. Both MAC addresses are new, both IP addresses are as before.`, [world({ only, packets: [{ id: 'p', at: b, via: near ? [a, 'switch'] : [a], name: 'IP', tone: 'now' }] }), sheet(x, y, true)])
   })
-  l.step('What stayed, what changed', 'Three links, three pairs of MAC addresses, one pair of IP addresses. A switch on the way would change neither.', [world({ only, packets: [{ id: 'p', at: 'resolver', name: 'IP', tone: 'done' }] }), sheet(hops[2][2], hops[2][3], false)], { result: 'IP: end to end · MAC: link by link' })
+  if (near) return l.done()
+  l.step('What stayed, what changed', 'Three links, three pairs of MAC addresses, one pair of IP addresses. A switch on the way would change neither.', [world({ only, packets: [{ id: 'p', at: last, name: 'IP', tone: 'done' }] }), sheet(hops.at(-1)![2], hops.at(-1)![3], false)], { result: 'IP: end to end · MAC: link by link' })
   return l.done()
 }
 
@@ -108,14 +115,18 @@ const hopsOf = (mtus: Partial<Record<Name, number>> = {}): Hop[] => [
 ]
 const FAR: Name[] = ['laptop', 'switch', ...PATH]
 
-export function tracerouteLesson(carries: 'udp' | 'ping'): NetLesson {
-  const run = traceroute(hopsOf(), carries)
-  const list = (upto: number) => table('answers', ['TTL', 'Answer from', 'Type'], run.slice(0, upto).map((r, i) => ({ cells: [`${r.ttl}`, r.by.ip, `${r.sent.type}`], tone: i === upto - 1 ? 'now' : undefined })))
+/** silent: a router that sends no ICMP messages; the tool prints a star for it. */
+export function tracerouteLesson(carries: 'udp' | 'ping', silent?: Name, target: 'server' | 'resolver' = 'server'): NetLesson {
+  const PATH: Name[] = target === 'server' ? ['home', 'r1', 'r2', 'server'] : ['home', 'r1', 'resolver']
+  const FAR: Name[] = ['laptop', 'switch', ...PATH]
+  const run = traceroute(target === 'server' ? hopsOf() : [...hopsOf().slice(0, 2), { name: 'DNS resolver', ip: port('resolver', 'lan').ip }], carries)
+  const quiet = (i: number) => PATH[i] === silent
+  const list = (upto: number) => table('answers', ['TTL', 'Answer from', 'Type'], run.slice(0, upto).map((r, i) => ({ cells: quiet(i) ? [`${r.ttl}`, '*', ''] : [`${r.ttl}`, r.by.ip, `${r.sent.type}`], tone: i === upto - 1 ? 'now' : undefined })))
   const l = net('Traceroute makes packets die')
   l.step('Which routers are on the way?', 'No router keeps a list, and the packet has none. But a router that throws a packet away says so, and signs with its address.', [world({ only: FAR, tones: { laptop: 'now' } }), list(0)])
   run.forEach((r, i) => {
     const end = i === run.length - 1
-    l.step(`TTL ${r.ttl}: as far as ${r.by.name === 'R1' || r.by.name === 'R2' ? r.by.name : `the ${r.by.name.toLowerCase()}`}`, end ? (carries === 'udp' ? 'It arrives. The port is one that no program uses, so the server itself answers: port unreachable, type 3.' : 'It arrives. The server answers the ping: echo reply, type 0.') : `${r.by.name} counts from 1 to 0, drops the packet and sends ICMP type 11, time exceeded, back to the laptop.`, [world({ only: FAR, packets: [{ id: `p${i}`, at: PATH[i], via: ['laptop', 'switch', ...PATH.slice(0, i)], name: `TTL ${r.ttl}`, tone: end ? 'done' : 'bad' }] }), list(i + 1)])
+    l.step(`TTL ${r.ttl}: as far as ${r.by.name === 'R1' || r.by.name === 'R2' ? r.by.name : `the ${r.by.name.toLowerCase()}`}`, end ? (carries === 'udp' ? 'It arrives. The port is one that no program uses, so the target itself answers: port unreachable, type 3.' : 'It arrives. The target answers the ping: echo reply, type 0.') : quiet(i) ? `${r.by.name} drops the packet but is told to send no ICMP. The laptop waits a few seconds, prints a star and goes on.` : `${r.by.name} counts from 1 to 0, drops the packet and sends ICMP type 11, time exceeded, back to the laptop.`, [world({ only: FAR, packets: [{ id: `p${i}`, at: PATH[i], via: ['laptop', 'switch', ...PATH.slice(0, i)], name: `TTL ${r.ttl}`, tone: end ? 'done' : 'bad' }] }), list(i + 1)])
   })
   l.step('Another answer says: stop', `Type 11 came from routers. ${carries === 'udp' ? 'Type 3' : 'Type 0'} comes from the target, so the list is complete. The next packets might take another way: it is one possible route.`, [world({ only: FAR, tones: Object.fromEntries(PATH.map((x) => [x, 'done'])) }), list(run.length)], { result: `${run.length} hops` })
   return l.done()
@@ -157,7 +168,7 @@ export function pathMtuLesson(r2: number, server: number): NetLesson {
 
 /* ── NAT ── */
 
-export function natLesson(stranger: boolean): NetLesson {
+export function natLesson(stranger: boolean, phonePort = 50000): NetLesson {
   const outside = port('home', 'wan').ip, server = port('server', 'lan').ip
   const only: Name[] = ['laptop', 'phone', 'switch', 'home', 'r1', 'r2', 'server']
   const flow = (m: Name) => ({ source: port(m, 'lan').ip, sourcePort: 50000, target: server, targetPort: 80 })
@@ -165,7 +176,7 @@ export function natLesson(stranger: boolean): NetLesson {
   const list = (hot = -1) => table('nat', ['Inside', 'Outside port'], [0, 1].map((i) => ({ cells: rows[i] ? [`${rows[i].inside}:${rows[i].insidePort}`, `${rows[i].outsidePort}`] : ['', ''], tone: i === hot ? 'now' as const : undefined })))
   const packet = (f: { source: string; sourcePort: number; target: string; targetPort: number }, hot?: 'source' | 'target') => table('packet', ['Packet', ''], [{ cells: ['From', `${f.source}:${f.sourcePort}`], tone: hot === 'source' ? 'now' : undefined }, { cells: ['To', `${f.target}:${f.targetPort}`], tone: hot === 'target' ? 'now' : undefined }])
   const map = (id: string, at: Name, via: Name[], tone: Tone = 'now') => world({ only, packets: [{ id, at, via, name: id, tone }] })
-  const a = flow('laptop'), b = flow('phone')
+  const a = flow('laptop'), b = { ...flow('phone'), sourcePort: phonePort }
   const l = net('One address for the whole home')
   if (stranger) {
     rows = natOut([], a, outside, 40001).rows
@@ -179,10 +190,10 @@ export function natLesson(stranger: boolean): NetLesson {
   const x = natOut(rows, a, outside, 40001)
   rows = x.rows
   l.step('A new source, and a row in the table', `The router writes its own address ${outside} and a free port in front. The row remembers for whom.`, [map('A', 'home', []), packet(x.flow, 'source'), list(0)])
-  l.step('The phone sends too, from the same port', 'Same server, same source port 50000. Only the inside address is different.', [map('B', 'home', ['phone', 'switch']), packet(b), list()])
+  l.step(phonePort === a.sourcePort ? 'The phone sends too, from the same port' : `The phone sends too, from port ${phonePort}`, phonePort === a.sourcePort ? 'Same server, same source port 50000. Only the inside address is different.' : 'Same server, another source port. These two could be told apart already.', [map('B', 'home', ['phone', 'switch']), packet(b), list()])
   const y = natOut(rows, b, outside, 40001)
   rows = y.rows
-  l.step('Another port keeps them apart', 'Outside, both come from one address. Without a new port the two could not be told apart.', [map('B', 'home', []), packet(y.flow, 'source'), list(1)])
+  l.step(phonePort === a.sourcePort ? 'Another port keeps them apart' : 'It gets a new port anyway', phonePort === a.sourcePort ? 'Outside, both come from one address. Without a new port the two could not be told apart.' : 'The router takes a free port for each row all the same: the next machine might choose 50000 too.', [map('B', 'home', []), packet(y.flow, 'source'), list(1)])
   const answer = { source: server, sourcePort: 80, target: y.flow.source, targetPort: y.flow.sourcePort }
   l.step('An answer comes back', `The server answers what it saw: ${answer.target}, port ${answer.targetPort}. It knows nothing of the phone.`, [map('B', 'home', ['server', 'r2', 'r1']), packet(answer), list()])
   const back = natIn(rows, answer)!

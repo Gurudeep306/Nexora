@@ -50,6 +50,21 @@ export function headersLesson(): NetLesson {
   return l.done()
 }
 
+/** The same data behind both headers: what each one costs. */
+export function overheadLesson(data: number): NetLesson {
+  if (!Number.isInteger(data) || data < 1 || data > 1440) throw new Error('Choose 1 to 1,440 bytes of data.')
+  const row = (v: 4 | 6, hot: boolean) => ({ id: `v${v}`, name: `IPv${v}`, segs: [{ id: `ip${v}`, layer: 'network' as const, name: 'IP', note: `${v === 4 ? 20 : 40} B`, size: v === 4 ? 20 : 40, tone: hot ? 'now' as const : undefined }, { id: `tcp${v}`, layer: 'transport' as const, name: 'TCP', note: '20 B', size: 20 }, { id: `data${v}`, layer: 'app' as const, name: 'Data', note: `${data} B`, size: data }] })
+  const units = (upto: number, hot = 0): Panel => ({ id: 'units', kind: 'unit', rows: ([4, 6] as const).slice(0, upto).map((v, i) => row(v, hot === i + 1)) })
+  const share = (v: 4 | 6) => ((100 * data) / (data + (v === 4 ? 40 : 60))).toFixed(1)
+  const f = (lines: [string, string][]): Panel => ({ id: 'sum', kind: 'formula', lines: lines.map(([id, tex]) => ({ id, tex })) })
+  const one: [string, string] = ['a', String.raw`\tfrac{${data}}{${data} + 40} = ${share(4)}\%`]
+  const l = net('What does the longer header cost?')
+  l.step(`${data} bytes behind IPv4`, 'The header of IPv4 has 20 bytes, that of TCP 20 more.', [units(1, 1), f([one])])
+  l.step('The same data behind IPv6', 'Now the IP header has 40 bytes. Nothing else is different.', [units(2, 2), f([one, ['b', String.raw`\tfrac{${data}}{${data} + \now{60}} = ${share(6)}\%`]])], { result: `${share(4)} % and ${share(6)} % are data` })
+  l.step('20 bytes more in every packet', data < 200 ? 'For short packets this counts. For a full packet of 1,500 bytes it is little more than 1 %.' : 'In a long packet this is hardly felt. That is one reason to send full packets.', [units(2), f([['d', String.raw`40 - 20 = 20\ \text{bytes}`]])])
+  return l.done()
+}
+
 export function tunnelLesson(mtu: number): NetLesson {
   const only: Name[] = ['home', 'r1', 'r2', 'server']
   const wrap = [{ layer: 'link' as const, name: 'IPv4' }, { layer: 'network' as const, name: 'IPv6' }]
@@ -66,20 +81,23 @@ export function tunnelLesson(mtu: number): NetLesson {
   return l.done()
 }
 
-export function groupLesson(group: string): NetLesson {
+type Listener = 'laptop' | 'phone' | 'resolver'
+export function groupLesson(group: string, listeners: Listener[] = ['laptop', 'phone', 'resolver']): NetLesson {
   const only: Name[] = ['server', 'r2', 'r1', 'home', 'switch', 'laptop', 'phone', 'printer', 'resolver']
-  const listeners: Name[] = ['laptop', 'phone', 'resolver']
-  const ways = [['server', 'r2', 'r1', 'home', 'switch', 'laptop'], ['server', 'r2', 'r1', 'home', 'switch', 'phone'], ['server', 'r2', 'r1', 'resolver']]
+  const home = listeners.filter((x) => x !== 'resolver'), dns = listeners.includes('resolver')
+  if (home.length < 1) throw new Error('At least one listener in the home network.')
+  const ways = listeners.map((x) => (x === 'resolver' ? ['server', 'r2', 'r1', 'resolver'] : ['server', 'r2', 'r1', 'home', 'switch', x]))
+  const words = ['', 'One host wants', 'Two hosts want', 'Three hosts want'][listeners.length]
   const count = copies(ways)
   const tones = Object.fromEntries(listeners.map((x) => [x, 'seen' as const]))
   const map = (packets: MapPacket[], t: Partial<Record<Name, Tone>> = tones) => world({ only, packets, tones: t })
   const sheet = (a: string, b: string, hot = -1) => table('count', ['Frames on all links', ''], [{ cells: ['One packet for each', a], tone: hot === 0 ? 'now' : undefined }, { cells: ['One for the group', b], tone: hot === 1 ? 'now' : undefined }])
   const l = net('One packet for many')
-  l.step('Three hosts want the same stream', 'The web server could send three packets. Then the same data crosses the link to R2 three times.', [map([1, 2, 3].map((i) => ({ id: `u${i}`, at: 'r2', via: ['server'], name: `${i}`, tone: 'seen' as const }))), sheet(`${count.unicast}`, '', 0)])
-  l.step(`They join the group ${group}`, 'Each says so to its router with IGMP: a membership report. The sender need not know who listens.', [map([{ id: 'j1', at: 'home', via: ['laptop', 'switch'], name: 'IGMP', tone: 'now' }, { id: 'j2', at: 'r1', via: ['resolver'], name: 'IGMP', tone: 'seen' }]), sheet(`${count.unicast}`, '')])
+  l.step(`${words} the same stream`, `The web server could send one packet for each. Then the same data crosses the link to R2 ${['', 'once', 'twice', 'three times'][listeners.length]}.`, [map(listeners.map((_, k) => k + 1).map((i) => ({ id: `u${i}`, at: 'r2', via: ['server'], name: `${i}`, tone: 'seen' as const }))), sheet(`${count.unicast}`, '', 0)])
+  l.step(`They join the group ${group}`, 'Each says so to its router with IGMP: a membership report. The sender need not know who listens.', [map([{ id: 'j1', at: 'home', via: [home[0], 'switch'], name: 'IGMP', tone: 'now' }, ...(dns ? [{ id: 'j2', at: 'r1', via: ['resolver'], name: 'IGMP', tone: 'seen' as const }] : [])]), sheet(`${count.unicast}`, '')])
   l.step('One packet leaves', `Its target is the group. No host has ${group} as its own address, so it can never be a source.`, [map([{ id: 'g', at: 'r1', via: ['server', 'r2'], name: 'G', tone: 'now' }]), sheet(`${count.unicast}`, '')])
-  l.step('Copied where the ways part', 'R1 has listeners behind two links, so it makes two copies. No earlier, and nowhere else.', [map([{ id: 'g1', at: 'home', via: ['r1'], from: 'g', name: 'G', tone: 'now' }, { id: 'g2', at: 'resolver', via: ['r1'], from: 'g', name: 'G', tone: 'done' }]), sheet(`${count.unicast}`, '')])
-  l.step('The switch copies for the last link', `On Ethernet the group has the address ${multicastMac(group)}. The printer did not join, so its card ignores the frame.`, [map([{ id: 'h1', at: 'laptop', via: ['switch'], from: 'g1', name: 'G', tone: 'done' }, { id: 'h2', at: 'phone', via: ['switch'], from: 'g1', name: 'G', tone: 'done' }]), sheet(`${count.unicast}`, `${count.multicast}`, 1)], { result: `${count.multicast} frames, not ${count.unicast}` })
-  l.step('Still listening?', 'From time to time the router asks its link. When nobody answers, it stops the stream there. Silence is enough to leave.', [map([{ id: 'q1', at: 'laptop', via: ['home', 'switch'], name: 'IGMP?', tone: 'seen' }, { id: 'q2', at: 'phone', via: ['home', 'switch'], name: 'IGMP?', tone: 'seen' }]), sheet(`${count.unicast}`, `${count.multicast}`)])
+  l.step(dns ? 'Copied where the ways part' : 'No copy at R1', dns ? 'R1 has listeners behind two links, so it makes two copies. No earlier, and nowhere else.' : 'All listeners are behind one link of R1. So one packet goes on, and the DNS server gets none.', [map([{ id: 'g1', at: 'home', via: ['r1'], from: 'g', name: 'G', tone: 'now' }, ...(dns ? [{ id: 'g2', at: 'resolver', via: ['r1'], from: 'g', name: 'G', tone: 'done' as const }] : [])]), sheet(`${count.unicast}`, '')])
+  l.step('The switch copies for the last link', `On Ethernet the group has the address ${multicastMac(group)}. The printer did not join, so its card ignores the frame.`, [map(home.map((x) => ({ id: `h-${x}`, at: x, via: ['switch'], from: 'g1', name: 'G', tone: 'done' as const }))), sheet(`${count.unicast}`, `${count.multicast}`, 1)], { result: `${count.multicast} frames, not ${count.unicast}` })
+  l.step('Still listening?', 'From time to time the router asks its link. When nobody answers, it stops the stream there. Silence is enough to leave.', [map(home.map((x) => ({ id: `q-${x}`, at: x, via: ['home', 'switch'], name: 'IGMP?', tone: 'seen' as const }))), sheet(`${count.unicast}`, `${count.multicast}`)])
   return l.done()
 }
