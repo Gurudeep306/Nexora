@@ -544,7 +544,7 @@
     "marks": 2,
     "text": "A satellite link runs at 2 Mbps. The way from ground to ground over the satellite takes 250 ms. Go-Back-N uses a window of 63 frames of 4000 bits. ACKs take no time and nothing is lost. What is the throughput in kbps, rounded to a whole number?",
     "answer": [
-      502,
+      501.9,
       502.1
     ],
     "solution": [
@@ -830,7 +830,7 @@
     "id": "nx-cn-03-04-q06",
     "type": "MCQ",
     "marks": 2,
-    "text": "A link loses 5% of its frames and has $a = 9.5$. ACKs take no time, and the timer runs $2T_p$. Which list has the efficiencies of Stop-and-Wait, of Go-Back-N and of Selective Repeat, both with a window that fills the link?",
+    "text": "A link loses 5% of its frames and has $a = 9.5$. ACKs take no time, and the timer runs $2T_p$. Go-Back-N has a window that fills the link. Selective Repeat has one so large that its sender never stops. Which list has the efficiencies of Stop-and-Wait, Go-Back-N and Selective Repeat?",
     "options": [
       {
         "l": "A",

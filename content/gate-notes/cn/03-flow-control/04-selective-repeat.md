@@ -259,12 +259,12 @@ The same sending is lost in all three:
 :::note{#rule-three title="Rule: efficiency when a share p of the frames is lost" depth="quick"}
 $$\dfrac{1-p}{1+2a} \qquad\qquad \dfrac{1-p}{1+2ap} \qquad\qquad 1-p$$
 
-Stop-and-Wait, Go-Back-N, Selective Repeat. The last two have a window that fills the link, and the timer is $2T_p$. In Selective Repeat a loss
-costs only one frame time.
+Stop-and-Wait, Go-Back-N, Selective Repeat, with a timer of $2T_p$. Go-Back-N needs $W \ge 1 + 2a$. The $1 - p$ holds for a window so large that
+the sender never has to stop for a missing ACK. Then a loss costs one frame time.
 :::
 
 ::::example{#ex-three-shares level="medium" title="One in ten, three times" depth="quick"}
-$a = 4.5$, $p = 0.1$, windows that fill the link. The three efficiencies?
+$a = 4.5$, $p = 0.1$, and windows as large as the rule asks. The three efficiencies?
 
 
 :::step{why="Above always $0.9$. Below for Stop-and-Wait."}
