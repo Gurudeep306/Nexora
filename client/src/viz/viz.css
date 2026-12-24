@@ -431,3 +431,9 @@
 .nxv.nxv.nxv.nxv--full .nxv-figcaption {
   display: none;
 }
+
+/* In a notes scene green is a value (logic 1, accepted, a hit), not "finished and out of the way", so shapes and wires keep it. */
+:root[data-ui='ink'] .nxv-svg .nm-block[data-tone='done'] .nm-face,
+:root[data-ui='ink'] .nxv-svg .nm-set[data-tone='done'],
+:root[data-ui='ink'] .nxv-svg .nm-wire[data-tone='done'] { stroke: var(--color-state-success); stroke-width: var(--fig-stroke-strong); }
+:root[data-ui='ink'] .nxv-svg .nm-head[data-tone='done'] { fill: var(--color-state-success); }
