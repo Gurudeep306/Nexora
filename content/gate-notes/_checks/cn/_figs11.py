@@ -45,7 +45,7 @@ fig("http-count", "count", "One request for each file", "Switch the connections 
     pages=[page("One server", o("a.png"), o("b.png"), o("c.js")), page("Two servers", o("a.png"), o("ad.js", "S2"), o("b.png"))])
 fig("ex-count-text", "count", "A text and three pictures", page="S1", pages=[page("Page", o("1.png"), o("2.png"), o("3.png"))])
 fig("ex-count-servers", "count", "Two pictures and an advertisement", page="S1", pages=[page("Page", o("a.png"), o("ad.js", "S2"), o("b.png"))])
-fig("http-time", "time", "The time of a page, block by block", "Empty block: a connection is opened. P: the page. A number: an object.", objects=4, connections=2, fixed=["dns"])
+fig("http-time", "time", "The time of a page, block by block", "Dot: a connection is opened. P: the page. A number: an object.", objects=4, connections=2, fixed=["dns"])
 fig("ex-count-parallel", "time", "Six objects, three at a time", objects=6, connections=3, modes=["close"], fixed=["objects", "connections", "dns"])
 fig("ex-time-batch", "time", "Five objects, two at a time", objects=5, connections=2, modes=["close"], fixed=["objects", "connections", "dns"])
 fig("ex-time-both", "time", "Three open connections", objects=5, connections=3, modes=["open"], fixed=["objects", "connections", "dns"])
