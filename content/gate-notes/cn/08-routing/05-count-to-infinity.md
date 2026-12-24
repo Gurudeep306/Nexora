@@ -114,11 +114,11 @@ First **6**, at the end $1 + 50 =$ **51** through Z.
 
 In the 2005 question no value for infinity is given, so the count has no end. With RIP's 16 the answer would be ∞.
 
-:::pyq{id="cse-2011-cs-53" view="row" title="N1 is cut off: what does N3 say?" tests="one round with an old rumour" depth="quick"}
+:::pyq{id="cse-2011-cs-53" view="row" title="N1 is cut off: what does N3 say?" tests="fig-count,ex-count" depth="quick"}
 :::
-:::pyq{id="it-2005-cs-85-2" view="row" title="A is down for 100 rounds" tests="the count as a formula" depth="quick"}
+:::pyq{id="it-2005-cs-85-2" view="row" title="A is down for 100 rounds" tests="trick-smallest-plus,ex-sixteen" depth="quick"}
 :::
-:::pyq{id="it-2005-cs-29" view="row" title="Whose problem is it?" tests="the family that counts" depth="quick"}
+:::pyq{id="it-2005-cs-29" view="row" title="Whose problem is it?" tests="fig-count" depth="quick"}
 :::
 :::practice{id="nx-cn-08-05-q01" view="row" title="The smallest cost after 9 rounds" depth="quick"}
 :::
@@ -202,7 +202,7 @@ $1/15 \approx$ **0.07**.
 :::
 ::::
 
-:::pyq{id="cse-2022-cs-47" view="row" title="The probability of a loop" tests="two equal random senders" depth="quick"}
+:::pyq{id="cse-2022-cs-47" view="row" title="The probability of a loop" tests="fig-first,trick-first-wins" depth="quick"}
 :::
 :::practice{id="nx-cn-08-05-q03" view="row" title="Every 20 s against every 60 s" depth="quick"}
 :::

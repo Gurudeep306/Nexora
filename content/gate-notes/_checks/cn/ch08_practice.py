@@ -74,6 +74,24 @@ bad = [k for k, n in dict(A="A B, B C, C D", B="C A, C B, C D", C="A B, B C, A C
 assert len(bad) == 1
 got["05-q06"] = bad[0]
 
+# Lesson 6
+got["06-q01"] = Net("P Q 4, P R 1, Q R 2, Q S 5, R S 8").dist()["P", "S"]
+flood = lambda n, e: 2 * e - n + 1
+g = Net("A B, B C, C D, D E, E F, F A, A C, B D")
+assert all(sum(g.flood(x)) == flood(6, 8) for x in g.nodes)
+got["06-q02"] = 2 * flood(50, 119)
+got["06-q03"] = yes(A=True, B=True, C=False, D=False)  # RFC 2328: own links, sequence number
+got["06-q04"] = yes(A=True, B=False, C=False, D=True)
+got["06-q05"] = 6 * flood(6, 8) - 4 * 2 * 8
+
+# Lesson 7: RFC 2453, 2328, 4271
+got["07-q01"] = yes(A=False, B=True, C=True, D=False)
+got["07-q02"] = 10 + 180
+may = {a for a in (2, 3, 5, 6) if a not in (4, 2, 6, 1)}
+got["07-q03"] = {frozenset({3}): "A", frozenset({2, 6}): "B", frozenset({3, 5}): "C", frozenset({2, 3, 5, 6}): "D"}[frozenset(may)]
+got["07-q04"] = yes(A=True, B=False, C=True, D=False)
+got["07-q05"] = min(64 // a + a - 1 for a in range(1, 65) if 64 % a == 0)
+
 
 for q, a in got.items():
     want = practice(q)["answer"]

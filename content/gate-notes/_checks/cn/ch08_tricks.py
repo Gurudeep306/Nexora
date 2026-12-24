@@ -2,6 +2,7 @@
 import os
 import random
 import sys
+from itertools import product
 
 sys.path.insert(0, os.path.dirname(__file__))
 from _lib_routing import INF, Net, broken, key, walk
@@ -370,6 +371,94 @@ def horizons():
     assert o[1]["A"] == (3, "B") and o[1]["B"] == (3, "A") and o[2]["C"][0] == 4 and o[5]["C"][0] == 7
     by = dict(D="C", F="C", G="E")
     assert {to: "".join(x for x in by if by[x] != to) for to in "ACE"} == dict(A="DFG", C="G", E="DF")
+
+
+# ------------------------------------------------------------- lesson 6: link state
+@proves("trick-link-twice", "ex-database", "ex-square")
+def packets():
+    """Entries are 2E; all floods cost N(2E - N + 1); the square is done after two hops."""
+    for _ in range(100):
+        g = invent(r.randint(3, 7))
+        n, e = len(g.nodes), len(g.cost)
+        assert sum(len(g.adj(x)) for x in g.nodes) == 2 * e and sum(sum(g.flood(x)) for x in g.nodes) == n * (2 * e - n + 1)
+    g = Net("A B 1, B C 2, C D 1, A D 4, A C 2")
+    hops = Net("A B, B C, C D, A D, A C").dist()
+    assert sum(sum(g.flood(x)) for x in "ABCD") == 28 and max(hops[a, b] for a in "ABCD" for b in "ABCD") == 2
+    three = Net("A B 2, A C 5, B C 1")
+    assert three.hop("A", "C") == {"B"} and three.dist()["A", "C"] == 3
+
+
+@proves("ex-old-map")
+def two_maps():
+    """A with the old map and B with the new one point at each other; with one map they do not."""
+    old = Net("A B 1, B C 1, A C 5")
+    new = old.but("B", "C")
+    assert old.hop("A", "C") == {"B"} and new.hop("B", "C") == {"A"} and new.hop("A", "C") == {"C"}
+
+
+@proves("trick-what-to-whom", "ex-who-says", "ex-race-detour", "ex-count-both")
+def both_methods():
+    """What each family sends, the hops of the news, and the messages of both."""
+    sends = dict(DV=("everybody", "neighbours"), LS=("neighbours", "everybody"))
+    assert sends["DV"] == sends["LS"][::-1]
+    line = Net("A B, B C, C D, D E").dist()
+    assert max(min(line["A", y], line["E", y]) for y in "ABCDE") == 2
+    o = [broken(Net("A B, B C, C D, D E, A E"), "A", "E", to, 4) for to in "ABCDE"]
+    assert max(next(k for k, v in enumerate(x) if v == x[-1]) for x in o) == 2
+    g = Net("A B 1, B C 1, C D 1, D E 1, A C 5, B D 5")
+    assert (len(g.nodes), len(g.cost), len(rounds(g)) - 1) == (5, 6, 3)
+    assert 3 * sum(len(g.adj(x)) for x in g.nodes) == 36 and sum(sum(g.flood(x)) for x in g.nodes) == 40
+
+
+# ------------------------------------------------------------- lesson 7: protocols
+@proves("trick-carriers", "ex-rip-hops", "ex-hops-cost", "ex-designated")
+def protocols():
+    """Carriers and limits from the RFCs; hops against costs; pairs on a LAN."""
+    assert [p for p, f in FACTS.items() if f["carrier"][:3] in ("UDP", "TCP")] == ["RIP", "BGP"]
+    assert 15 + 1 >= 16
+    slow, hops = Net("A D 10, A B 1, B C 1, C D 1"), Net("A D, A B, B C, C D")
+    assert hops.hop("A", "D") == {"D"} and slow.hop("A", "D") == {"B"} and slow.dist()["A", "D"] == 3
+    for n in range(3, 20):
+        dr = {link(a, b) for a in range(n) for b in range(n) if a != b and (a < 2 or b < 2)}
+        assert len(dr) == 2 * n - 3
+    assert 10 * 9 // 2 - 17 == 28
+
+
+@proves("trick-own-name", "ex-own-name", "ex-as-ring", "ex-policy")
+def as_paths():
+    """Paths grow by the own name; whoever is in one refuses it; the ring takes the shorter list, a policy need not."""
+    def spread(g, origin):
+        path = {origin: [origin]}
+        for _ in g.nodes:
+            offers = {x: [[n] + path[n][1:] if n == origin else path[n] for n in g.adj(x) if n in path and x not in path[n]] for x in g.nodes if x != origin}
+            path = {origin: [origin]} | {x: [x] + min(o, key=lambda p: (len(p), p)) for x, o in offers.items() if o}
+        return path
+    ring = spread(Net("A B, B C, C D, D E, A E"), "A")
+    assert ring["D"] == list("DEA") and spread(Net("A B, B C, C D"), "A")["D"] == list("DCBA")
+    tri = spread(Net("P Q, Q R, P R"), "P")
+    assert "Q" not in tri["R"] and "P" in tri["Q"] and tri["Q"] == ["Q", "P"]
+    offers = {(1, (7, 9)), (2, (3, 4, 9))}  # (local preference, path)
+    best = max(offers, key=lambda o: (o[0], -len(o[1])))[1]
+    assert (5, *best) == (5, 3, 4, 9) and 4 in best
+
+
+@proves("trick-equal-parts", "ex-two-areas", "ex-three-levels", "ex-best-areas")
+def levels():
+    """Rows by listing them; the minimum lies at the root, or at the divisors beside it."""
+    def rows(*sizes):
+        """What a router of group (0, 0, ...) keeps: every network, cut where it leaves the own group."""
+        out = set()
+        for net in product(*(range(k) for k in sizes)):
+            k = next((i for i, x in enumerate(net) if x), len(net) - 1)
+            out.add(net[: k + 1])
+        return len(out)
+    assert rows(3, 4) == 6 and rows(2, 5) == 6 and rows(5, 5, 4) == 12 and rows(10, 10) == 19
+    assert {a: rows(a, 12 // a) for a in (2, 3, 4, 6)} == {2: 7, 3: 6, 4: 6, 6: 7}
+    for n in range(4, 200):
+        div = [a for a in range(1, n + 1) if n % a == 0]
+        best = min(n // a + a - 1 for a in div)
+        near = max(a for a in div if a * a <= n), min(a for a in div if a * a >= n)
+        assert best == min(n // a + a - 1 for a in near)
 
 
 if __name__ == "__main__":

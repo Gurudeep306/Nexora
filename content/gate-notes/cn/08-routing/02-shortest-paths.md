@@ -38,7 +38,7 @@ Keep one row for each router: the cheapest cost known so far, and the router bef
 Why may the cheapest open router be closed? Any other way to it must leave the closed part through some open router, and
 that one already costs at least as much. The rest of the way cannot make it cheaper.
 
-:::proof{#proof-dijkstra title="The same reason, written out" depth="deep"}
+:::proof{#proof-dijkstra of="the cheapest open router is final" depth="deep"}
 Let $u$ be the open router with the smallest $D(u)$, and take any path from the start to $u$. Let $w$ be its first open
 router. The part up to $w$ runs through final routers only, so it costs at least $D(w)$. The rest costs at least 0, because
 no link has a negative cost. So the path costs at least $D(w) \ge D(u)$. With a negative link the second step fails.
@@ -217,9 +217,9 @@ S–A 1, A–T 1, S–B 1, B–T 2, A–B 5. How many links carry nothing (i) if
 :::
 ::::
 
-:::pyq{id="cse-2010-cs-54" view="row" title="How many links never carry data?" tests="one test for each link" depth="quick"}
+:::pyq{id="cse-2010-cs-54" view="row" title="How many links never carry data?" tests="fig-idle,trick-own-ends" depth="quick"}
 :::
-:::pyq{id="cse-2010-cs-55" view="row" title="Two costs fall: how many now?" tests="what a change of cost can do" depth="quick"}
+:::pyq{id="cse-2010-cs-55" view="row" title="Two costs fall: how many now?" tests="trick-own-ends,ex-when-unused" depth="quick"}
 :::
 :::practice{id="nx-cn-08-02-q04" view="row" title="Count the empty links" depth="quick"}
 :::

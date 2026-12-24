@@ -1,0 +1,20 @@
+{
+ "kind": "network",
+ "view": "routing/paths",
+ "title": "Two directions round a ring",
+ "data": {
+  "nets": [
+   {
+    "name": "Five",
+    "lines": [
+     "A B",
+     "B C",
+     "C D",
+     "D E",
+     "A E"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

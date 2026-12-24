@@ -170,7 +170,7 @@ export function raceSteps(net: Net, lost: [string, string], d: NetData): NetLess
   const n = net.nodes.length
   const s = new Stage(`${lost.join('–')} breaks: who knows?`, net, d.at)
   s.tabulate('race', 'Routers with the final table', ['After', 'Distance vector', 'Link state'], [])
-  s.step('The same break, two methods', 'Distance vector: neighbours exchange vectors. Link state: both ends of the broken link flood a new packet. Count the routers that are already right.')
+  s.step('The same break, two methods', 'Distance vector: neighbours exchange vectors. Link state: both ends of the broken link flood a new packet. One of these packets is enough to know that the link is gone. Count the routers that are already right.')
   s.break(...lost)
   const shown = run.length > 7 ? [0, 1, 2, 3, run.length - 1] : run.map((_, i) => i)
   const finished = run.findIndex((x) => x.ls.length === n)
@@ -180,7 +180,7 @@ export function raceSteps(net: Net, lost: [string, string], d: NetData): NetLess
     for (const r of ls) s.node(r, 'done')
     s.table!.rows.push({ id: `h${k}`, cells: [k ? some(k, 'hop') : 'the break', `${dv.length} of ${n}`, `${ls.length} of ${n}`], tone: 'now' })
     const skip = i > 0 && k > shown[i - 1] + 1 ? 'Meanwhile distance vector went on counting. ' : ''
-    const state = ls.length < n ? `Link state: ${ls.length ? `${list(ls)} ${ls.length === 1 ? 'has' : 'have'}` : 'nobody has'} both new packets.` : k === finished ? 'Link state is finished: everyone has both packets and runs Dijkstra once.' : 'Link state finished long ago.'
+    const state = ls.length < n ? `Link state: ${list(ls)} ${ls.length === 1 ? 'knows' : 'know'} about the break.` : k === finished ? 'Link state is finished: everyone knows and runs Dijkstra once.' : 'Link state finished long ago.'
     s.step(k ? `After ${some(k, 'hop')}` : 'At the break', `${skip}${state} Distance vector: ${dv.length === n ? 'everyone is right now.' : `${n - dv.length} still wrong.`}`)
   })
   return s.done(d)

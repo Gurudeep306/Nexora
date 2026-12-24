@@ -116,9 +116,9 @@ $3 + D_Z(T) > 8$, so $D_Z(T) > 5$.
 :::
 ::::
 
-:::pyq{id="cse-2021-2-cs-45" view="row" title="R hears X, Y and Z" tests="one sum per neighbour, then the smallest" depth="quick"}
+:::pyq{id="cse-2021-2-cs-45" view="row" title="R hears X, Y and Z" tests="fig-update,ex-three" depth="quick"}
 :::
-:::pyq{id="it-2007-cs-60" view="row" title="The new table of F" tests="four vectors, seven destinations" depth="quick"}
+:::pyq{id="it-2007-cs-60" view="row" title="The new table of F" tests="fig-update,trick-bound-entry" depth="quick"}
 :::
 :::practice{id="nx-cn-08-04-q01" view="row" title="Costs and next hops of R" depth="quick"}
 :::
@@ -213,7 +213,7 @@ $1 + 9 = 10$.
 :::
 ::::
 
-:::pyq{id="it-2005-cs-85-1" view="row" title="Which table is right?" tests="final tables with unit costs" depth="quick"}
+:::pyq{id="it-2005-cs-85-1" view="row" title="Which table is right?" tests="fig-rounds,ex-line" depth="quick"}
 :::
 :::practice{id="nx-cn-08-04-q03" view="row" title="Rounds until nothing changes" depth="quick"}
 :::
@@ -305,7 +305,7 @@ Round 2: $1 + 3 = 4$.
 :::
 ::::
 
-:::pyq{id="cse-2011-cs-52" view="row" title="The vector of N3 after the change" tests="one round with old vectors" depth="quick"}
+:::pyq{id="cse-2011-cs-52" view="row" title="The vector of N3 after the change" tests="trick-two-entries,ex-only-entry" depth="quick"}
 :::
 :::practice{id="nx-cn-08-04-q05" view="row" title="When does the last router know?" depth="quick"}
 :::

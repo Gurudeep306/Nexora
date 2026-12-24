@@ -845,5 +845,349 @@
    "ex-poison-triangle"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-06-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The link state packets of a network are: P: Q 4, R 1. Q: P 4, R 2, S 5. R: P 1, Q 2, S 8. S: Q 5, R 8. What is the cost of the shortest path from P to S?",
+  "answer": 8,
+  "solution": [
+   "The links are P–Q 4, P–R 1, Q–R 2, Q–S 5, R–S 8.",
+   "From P: R 1, Q 1 + 2 = 3, S min(1 + 8, 3 + 5) = 8."
+  ],
+  "concept": "Draw the map from the packets, then run Dijkstra.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "P – R – S has fewer links but costs one more; so does P – Q – S."
+   }
+  ],
+  "blocks": [
+   "ex-packets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A link state network has 50 routers and 120 links. One link fails, and the network stays connected. Each of its two ends floods one new packet. In a flood each router sends the first copy on all working links but the one it came by. How many copies are sent in all?",
+  "answer": 378,
+  "solution": [
+   "119 links still work. One flood costs 2 · 119 − 50 + 1 = 189 copies.",
+   "Two floods: 378."
+  ],
+  "concept": "One flood costs 2E − N + 1 copies, with the links that still work.",
+  "common_wrong": [
+   {
+    "answer": 382,
+    "why": "This uses 120 links, also the broken one."
+   },
+   {
+    "answer": 189,
+    "why": "Only one of the two floods."
+   }
+  ],
+  "blocks": [
+   "fig-map"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-06-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "What does router R write into its link state packet?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The cost of its link to each neighbour"
+   },
+   {
+    "l": "B",
+    "t": "A sequence number"
+   },
+   {
+    "l": "C",
+    "t": "Its cost to every other router"
+   },
+   {
+    "l": "D",
+    "t": "Its next hop to every other router"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The packet holds what R sees itself: its neighbours and the cost of each link.",
+   "The sequence number tells new packets from old ones. Costs to far routers and next hops are results; each router computes them alone."
+  ],
+  "concept": "A link state packet holds facts about own links, no conclusions.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is a distance vector."
+   }
+  ],
+  "blocks": [
+   "trick-what-to-whom"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-06-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In link state routing, every router computes shortest paths on the whole map"
+   },
+   {
+    "l": "B",
+    "t": "In distance vector routing, a router sends its vector to all routers of the network"
+   },
+   {
+    "l": "C",
+    "t": "In link state routing, each router adds its own cost to a packet before it floods it on"
+   },
+   {
+    "l": "D",
+    "t": "In distance vector routing, a router does not know which links the network has"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "In link state, every router has the map and runs Dijkstra on it. In distance vector, a router hears only costs.",
+   "A distance vector goes to direct neighbours, not to all routers. A link state packet is passed on unchanged."
+  ],
+  "concept": "What is sent, to whom, and who computes.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Only link state packets go to all routers."
+   },
+   {
+    "answer": "C",
+    "why": "A change on the way would give different maps."
+   }
+  ],
+  "blocks": [
+   "ex-compare"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A network has 6 routers and 8 links. With distance vector, all tables are final after 4 rounds; in each round every router sends one vector to each neighbour. With link state, every router floods one packet, and each router forwards a packet once on all links but the one it came by. How many more messages does link state send than these 4 rounds?",
+  "answer": 2,
+  "solution": [
+   "Distance vector: 4 · 2 · 8 = 64.",
+   "Link state: 6 · (2 · 8 − 6 + 1) = 66."
+  ],
+  "concept": "A round costs 2E messages, a flood 2E − N + 1.",
+  "common_wrong": [
+   {
+    "answer": 34,
+    "why": "This counts only one vector per link and round."
+   }
+  ],
+  "blocks": [
+   "ex-count-both"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-07-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "OSPF messages are carried in UDP"
+   },
+   {
+    "l": "B",
+    "t": "BGP messages are carried in TCP"
+   },
+   {
+    "l": "C",
+    "t": "RIP measures a path by its number of hops"
+   },
+   {
+    "l": "D",
+    "t": "BGP floods link states between autonomous systems"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "RIP is distance vector over UDP, and its cost is the number of hops.",
+   "OSPF is link state and sits directly on IP. BGP runs over TCP, between autonomous systems."
+  ],
+  "concept": "RIP on UDP, BGP on TCP, OSPF on IP itself.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "OSPF has its own protocol number, 89, in the IP header."
+   },
+   {
+    "answer": "D",
+    "why": "BGP passes on paths of autonomous systems, not a map of links."
+   }
+  ],
+  "blocks": [
+   "fig-inside",
+   "trick-carriers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-07-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A RIP router hears a route from its only neighbour at t = 10 s. Then the neighbour dies without a word. The router uses the standard timeout of 180 s. At which time t (in seconds) does it mark the route as unreachable?",
+  "answer": 190,
+  "solution": [
+   "Each update starts the 180 s timer again. The last one came at 10 s.",
+   "10 + 180 = 190. Six updates in a row were missed."
+  ],
+  "concept": "A RIP route expires 180 s after the last update.",
+  "common_wrong": [
+   {
+    "answer": 180,
+    "why": "The timer starts at the last update, not at 0."
+   },
+   {
+    "answer": 40,
+    "why": "One missed update after 30 s is not enough."
+   }
+  ],
+  "blocks": [
+   "ex-rip-hops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-07-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An AS path “4 2 6 1” for a block of addresses is offered in turn to the autonomous systems 2, 3, 5 and 6. Which of them may use it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "only 3"
+   },
+   {
+    "l": "B",
+    "t": "only 2 and 6"
+   },
+   {
+    "l": "C",
+    "t": "only 3 and 5"
+   },
+   {
+    "l": "D",
+    "t": "all four"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "2 and 6 are in the list and refuse it.",
+   "3 and 5 are not, so they may use it if their policy allows."
+  ],
+  "concept": "An AS refuses a path that holds its own number.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "2 and 6 would send the packets in a circle."
+   }
+  ],
+  "blocks": [
+   "trick-own-name"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-07-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about BGP are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is used between autonomous systems"
+   },
+   {
+    "l": "B",
+    "t": "It always chooses the path with the fewest autonomous systems"
+   },
+   {
+    "l": "C",
+    "t": "An update carries the list of autonomous systems on the way"
+   },
+   {
+    "l": "D",
+    "t": "It sends its whole table every 30 seconds"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "BGP connects autonomous systems, and each update holds the path of systems on the way.",
+   "Local preference is compared before the length of the path. After the first exchange only changes are sent, because TCP delivers everything."
+  ],
+  "concept": "BGP: path vector, policy first, changes only.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A policy can prefer the longer path."
+   },
+   {
+    "answer": "D",
+    "why": "That is RIP."
+   }
+  ],
+  "blocks": [
+   "ex-policy",
+   "fig-paths"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-08-07-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A network has 64 networks in areas of equal size. A router keeps one row for each network of its own area and one row for each other area. What is the smallest possible number of rows?",
+  "answer": 15,
+  "solution": [
+   "With a areas: 64/a + a − 1 rows.",
+   "The two parts are equal at a = 8: 8 + 8 − 1 = 15. The neighbours a = 4 and a = 16 both give 19."
+  ],
+  "concept": "The table is smallest when area size and number of areas are equal.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "The own area needs no row of its own."
+   }
+  ],
+  "blocks": [
+   "trick-equal-parts"
+  ],
+  "source": "nexora"
  }
 ]

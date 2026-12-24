@@ -1,0 +1,25 @@
+{
+ "kind": "network",
+ "view": "routing/levels",
+ "title": "Twelve networks, four ways",
+ "data": {
+  "sizes": [
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    6,
+    2
+   ]
+  ]
+ }
+}

@@ -254,7 +254,8 @@ export function flood(net: Net, from: string, o: { once: boolean; ttl?: number }
 /**
  * After a change, how many routers forward as they will in the end, hop by hop:
  * distance vector (rounds of vectors) beside link state (both ends flood their
- * new packet; a router is right as soon as it has both).
+ * new packet; a link counts only while both ends name it, so one of the two is
+ * enough for a router to be right).
  */
 export function race(net: Net, now: Net, limit = 16): { dv: string[]; ls: string[] }[] {
   const run = dvRun(dvChange(dvRun(dvStart(net, { limit })).at(-1)!, now), 60)
@@ -265,7 +266,7 @@ export function race(net: Net, now: Net, limit = 16): { dv: string[]; ls: string
   const has = (f: Hop[], r: string, from: string, k: number) => r === from || (k > 0 && !!f.length && f[Math.min(k, f.length) - 1].have.includes(r))
   return run.map((s, k) => ({
     dv: net.nodes.filter((r) => goal(s.table[r]) === goal(last.table[r])),
-    ls: net.nodes.filter((r) => ends.every((e, i) => has(floods[i], r, e, k) || distances(now, e)[r] === INF)),
+    ls: net.nodes.filter((r) => ends.some((e, i) => has(floods[i], r, e, k))),
   }))
 }
 
@@ -285,7 +286,10 @@ export function pathVector(net: Net, origin: string): Told[] {
     const refused: Told['refused'] = []
     const next = { ...paths }
     for (const n of net.nodes) {
-      if (n === origin) continue
+      if (n === origin) {
+        for (const [v] of neighbours(net, n)) if (paths[v]) refused.push({ from: v, to: n, path: paths[v]! })
+        continue
+      }
       let best: string[] | null = null
       for (const [v] of neighbours(net, n)) {
         const p = paths[v]
