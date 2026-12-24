@@ -19,26 +19,34 @@ sources:
 updated: "2026-10-22"
 ---
 
-*Optional: beyond the core GATE syllabus.* Every gate in Chapters 2 to 6 was a perfect symbol: a 1 went
-in, a clean 1 came out, instantly and for free. Real gates are built from transistors, and the way they
-are built decides how fast they are, how much power they burn, how much noise they tolerate and how many
-other gates they can drive. The current GATE CSE syllabus no longer covers this, but the papers of 1991,
-1994 and 1998 did, with four questions in our bank. This lesson treats the MOS transistor as a switch
-controlled by a voltage, uses that one idea to read pass-transistor networks (the 1991 question) and to
-design CMOS gates, then turns to the electrical numbers that describe a **logic family**: voltage levels
-and noise margins (the 1998 question), fan-out, power and speed, and the comparison of TTL, ECL, CMOS,
-nMOS and GaAs (the 1994 and 1991 questions).
+*Optional: beyond the core GATE syllabus.* Every gate in Chapters 2 to 6 was a perfect symbol: a
+1 went in, a clean 1 came out, instantly and for free.
+
+Real gates are built from transistors, and the way they are built decides how fast they are, how
+much power they burn, how much noise they tolerate and how many other gates they can drive.
+
+The current GATE CSE syllabus no longer covers this, but the papers of 1991, 1994 and 1998 did,
+with four questions in our bank.
+
+This lesson treats the MOS transistor as a switch controlled by a voltage, uses that one idea to
+read pass-transistor networks (the 1991 question) and to design CMOS gates, then turns to the
+electrical numbers that describe a **logic family**: voltage levels and noise margins (the 1998
+question), fan-out, power and speed, and the comparison of TTL, ECL, CMOS, nMOS and GaAs (the
+1994 and 1991 questions).
 
 ## Where this fits
 
 [Chapter 2, Lesson 1](lesson:logic-gates) defined the gates by their truth tables and showed the
-"switches and a lamp" picture: switches in series behave as AND, in parallel as OR. Here those switches
-become transistors. The latch of [Chapter 6, Lesson 1](lesson:latches) reappeared as the SRAM cell in
-[Lesson 1](lesson:memory-devices) of this chapter, whose high-impedance memory outputs are exactly the
-floating node we meet in pass-transistor networks. [Lesson 2](lesson:data-converters) of this chapter
-deals with the other border between digital and analog, the converters. Device physics (how a transistor
-actually conducts) belongs to an electronics course; we use only what a switch model and a few data-sheet
-numbers can say.
+"switches and a lamp" picture: switches in series behave as AND, in parallel as OR. Here those
+switches become transistors.
+
+The latch of [Chapter 6, Lesson 1](lesson:latches) reappeared as the SRAM cell in
+[Lesson 1](lesson:memory-devices) of this chapter, whose high-impedance memory outputs are
+exactly the floating node we meet in pass-transistor networks.
+
+[Lesson 2](lesson:data-converters) of this chapter deals with the other border between digital
+and analog, the converters. Device physics (how a transistor actually conducts) belongs to an
+electronics course; we use only what a switch model and a few data-sheet numbers can say.
 
 :::table{#radar title="GATE radar: logic families and switch-level circuits" depth="quick"}
 | What | Detail |
@@ -54,16 +62,19 @@ numbers can say.
 ## The MOS transistor as a switch
 
 :::intuition{#switch-intuition title="A tap that a voltage opens" depth="standard"}
-Think of a transistor as a water tap whose handle is turned by a voltage. The two ends of the pipe are the
-transistor's **source** and **drain**; the handle is its **gate**. An **NMOS** transistor opens when its
-gate is high (logic 1) and closes when it is low. A **PMOS** transistor is the opposite: it opens when its
-gate is low. The tap does not care which way the water flows, so a transistor can pass a signal in either
-direction between its two ends.
+Think of a transistor as a water tap whose handle is turned by a voltage. The two ends of the
+pipe are the transistor's **source** and **drain**; the handle is its **gate**. An **NMOS**
+transistor opens when its gate is high (logic 1) and closes when it is low.
 
-There is one catch, and it matters. An NMOS tap is excellent at draining a pipe to the floor (passing a
-0) but cannot fill it all the way to the top (it passes only a weakened 1). A PMOS tap is the reverse:
-it fills to the top perfectly and cannot drain completely. So we say **NMOS passes a strong 0, PMOS passes
-a strong 1**, and every circuit in this lesson is designed around that asymmetry.
+A **PMOS** transistor is the opposite: it opens when its gate is low. The tap does not care which
+way the water flows, so a transistor can pass a signal in either direction between its two ends.
+
+There is one catch, and it matters. An NMOS tap is excellent at draining a pipe to the floor
+(passing a 0) but cannot fill it all the way to the top (it passes only a weakened 1).
+
+A PMOS tap is the reverse: it fills to the top perfectly and cannot drain completely. So we say
+**NMOS passes a strong 0, PMOS passes a strong 1**, and every circuit in this lesson is designed
+around that asymmetry.
 :::
 
 :::definition{#mos-switch term="Switch model of NMOS and PMOS" depth="standard"}
@@ -75,11 +86,13 @@ and disconnects them when it is **off**; its gate draws no current.
 | NMOS | 1 ($V_{DD}$) | strong (down to 0 V) | degraded (only up to $V_{DD} - V_{tn}$) |
 | PMOS (drawn with a bubble on the gate) | 0 (0 V) | degraded (only down to $\lvert V_{tp} \rvert$) | strong (up to $V_{DD}$) |
 
-Here $V_{tn}$ and $\lvert V_{tp} \rvert$ are the **threshold voltages**. With $V_{DD} = 5$ V and thresholds of
-0.7 V (illustrative values, ignoring the body effect), an NMOS passes a 1 as 4.3 V and a PMOS passes a 0 as
-0.7 V. A node can be in one of four states: **driven 0**, **driven 1** (strong or degraded), **floating**
-(Z: no conducting path to any driven node, so it keeps whatever charge it had, which is not a reliable
-logic value) or **in contention** (X: paths to both a 0 and a 1).
+Here $V_{tn}$ and $\lvert V_{tp} \rvert$ are the **threshold voltages**.
+
+With $V_{DD} = 5$ V and thresholds of 0.7 V (illustrative values, ignoring the body effect), an
+NMOS passes a 1 as 4.3 V and a PMOS passes a 0 as 0.7 V. A node can be in one of four states:
+**driven 0**, **driven 1** (strong or degraded), **floating** (Z: no conducting path to any
+driven node, so it keeps whatever charge it had, which is not a reliable logic value) or **in
+contention** (X: paths to both a 0 and a 1).
 :::
 
 :::theorem{#threshold-theorem name="NMOS passes a strong 0 but a degraded 1" depth="standard"}
@@ -103,19 +116,24 @@ than $\lvert V_{tp} \rvert$ **below** its higher terminal), so it passes a full 
 :::
 
 :::intuition{#network-intuition title="Paths of taps" depth="standard"}
-Put taps in a row and water flows only if **every** tap is open: series is AND. Put taps side by side and
-water flows if **any** of them is open: parallel is OR. A network of transistors between an input and an
-output is just a plumbing plan, and the question "does the input reach the output?" becomes a Boolean
-expression in the gate signals. The one new possibility, compared with gates, is that **no** path may be
-open at all. Then the output is connected to nothing and simply floats.
+Put taps in a row and water flows only if **every** tap is open: series is AND. Put taps side by
+side and water flows if **any** of them is open: parallel is OR.
+
+A network of transistors between an input and an output is just a plumbing plan, and the question
+"does the input reach the output?" becomes a Boolean expression in the gate signals.
+
+The one new possibility, compared with gates, is that **no** path may be open at all. Then the
+output is connected to nothing and simply floats.
 :::
 
 :::definition{#pass-transistor term="Pass-transistor networks" depth="standard"}
-A **pass-transistor network** connects signal inputs (not just the supply rails) to an output through
-transistors whose gates are control signals. Each transistor has a **conduction condition**: its gate
-variable $g$ for an NMOS, $\overline{g}$ for a PMOS. A path conducts when every transistor on it is on, and
-the output is the value of whichever input reaches it. If several paths conduct they must carry the same
-value, or the node is in contention; if none conducts, the output **floats** (Z).
+A **pass-transistor network** connects signal inputs (not just the supply rails) to an output
+through transistors whose gates are control signals. Each transistor has a **conduction
+condition**: its gate variable $g$ for an NMOS, $\overline{g}$ for a PMOS.
+
+A path conducts when every transistor on it is on, and the output is the value of whichever input
+reaches it. If several paths conduct they must carry the same value, or the node is in
+contention; if none conducts, the output **floats** (Z).
 
 The 1991 network is of this kind: input $x$ reaches the output $f$ through a PMOS gated by $a$ and then an
 NMOS gated by $b$; input $y$ reaches $f$ through an NMOS gated by $a$ and then a PMOS gated by $b$.
@@ -139,27 +157,33 @@ so a path exists iff at least one of them connects: $G_1 = 1$ or $G_2 = 1$.
 :::
 
 :::trap{#trap-float title="Writing 0 where the output floats" depth="standard"}
-For the 1991 network the answer $f = \overline{a}bx + a\overline{b}y$ is right, but it hides something: when
-$a = b$, **neither** path conducts and $f$ is connected to nothing. A Boolean expression silently says
-$f = 0$ for those rows; the circuit actually leaves $f$ floating at whatever charge it last held. The
-expected slip is to "simplify" this as a multiplexer that always produces an output. In a real design a
-floating node is a bug (or, in a dynamic latch, a deliberate memory that leaks away); a complete answer
-names it.
+For the 1991 network the answer $f = \overline{a}bx + a\overline{b}y$ is right, but it hides
+something: when $a = b$, **neither** path conducts and $f$ is connected to nothing. A Boolean
+expression silently says $f = 0$ for those rows; the circuit actually leaves $f$ floating at
+whatever charge it last held.
+
+The expected slip is to "simplify" this as a multiplexer that always produces an output. In a
+real design a floating node is a bug (or, in a dynamic latch, a deliberate memory that leaks
+away); a complete answer names it.
 :::
 
 :::intuition{#tg-intuition title="Two taps side by side, one for each direction" depth="standard"}
-If NMOS is good at passing 0 and PMOS is good at passing 1, put one of each side by side and open them
-together. Whatever value comes along, one of the two passes it perfectly. That pair is a
-**transmission gate**, the cleanest switch you can build in CMOS. The price is a second control wire,
-because the PMOS needs the complement of the NMOS's gate signal.
+If NMOS is good at passing 0 and PMOS is good at passing 1, put one of each side by side and open
+them together.
+
+Whatever value comes along, one of the two passes it perfectly. That pair is a **transmission
+gate**, the cleanest switch you can build in CMOS. The price is a second control wire, because
+the PMOS needs the complement of the NMOS's gate signal.
 :::
 
 :::definition{#transmission-gate term="Transmission gate" depth="standard"}
-A **transmission gate** (TG) is an NMOS and a PMOS in parallel between the same two nodes, with the NMOS
-gated by a control $c$ and the PMOS by $\overline{c}$. For $c = 1$ both are on and the TG passes **both** 0 and 1
-at full strength; for $c = 0$ both are off and the TG is open. Two TGs make a 2:1 multiplexer: one passes
-$I_0$ when $s = 0$, the other passes $I_1$ when $s = 1$, so $Y = \overline{s} I_0 + s I_1$ with full levels and
-no floating case, using 4 transistors (plus an inverter for $\overline{s}$).
+A **transmission gate** (TG) is an NMOS and a PMOS in parallel between the same two nodes, with
+the NMOS gated by a control $c$ and the PMOS by $\overline{c}$. For $c = 1$ both are on and the
+TG passes **both** 0 and 1 at full strength; for $c = 0$ both are off and the TG is open.
+
+Two TGs make a 2:1 multiplexer: one passes $I_0$ when $s = 0$, the other passes $I_1$ when
+$s = 1$, so $Y = \overline{s} I_0 + s I_1$ with full levels and no floating case, using 4
+transistors (plus an inverter for $\overline{s}$).
 :::
 
 :::viz{#pass-viz spec="pass-transistor-paths" mode="animate" depth="standard"}
@@ -341,13 +365,18 @@ gate passes both values cleanly. The 1991 network: $f = \overline{a}bx + a\overl
 ## Building gates in CMOS
 
 :::intuition{#cmos-intuition title="One door to the ceiling, one to the floor" depth="standard"}
-The output of a gate is a room with two doors: one to the ceiling ($V_{DD}$, logic 1) and one to the floor
-(ground, logic 0). A good gate opens **exactly one** of the two doors for every input. If neither opens,
-the output floats; if both open, current pours straight from $V_{DD}$ to ground and the output is a fight.
-CMOS ("complementary MOS") builds the floor door from NMOS transistors, which are good at passing 0,
-and the ceiling door from PMOS transistors, good at passing 1, wired so that one door is the exact
-complement of the other. Then for every input precisely one door is open, the output is always driven
-at full strength, and, once the inputs stop changing, no current flows at all.
+The output of a gate is a room with two doors: one to the ceiling ($V_{DD}$, logic 1) and one to
+the floor (ground, logic 0).
+
+A good gate opens **exactly one** of the two doors for every input. If neither opens, the output
+floats; if both open, current pours straight from $V_{DD}$ to ground and the output is a fight.
+
+CMOS ("complementary MOS") builds the floor door from NMOS transistors, which are good at passing
+0, and the ceiling door from PMOS transistors, good at passing 1, wired so that one door is the
+exact complement of the other.
+
+Then for every input precisely one door is open, the output is always driven at full strength,
+and, once the inputs stop changing, no current flows at all.
 :::
 
 :::definition{#cmos-gates term="Static CMOS gates" depth="standard"}
@@ -405,12 +434,14 @@ be one stage.
 :::
 
 :::intuition{#nand-nor-intuition title="Slow walkers should not walk in single file" depth="standard"}
-Electrons, which carry current in NMOS, move about two to three times more easily than holes, which carry
-it in PMOS. So a PMOS of the same size is the slower, weaker switch. A NAND puts its transistors **in
-series on the NMOS side** (fast walkers in single file) and in parallel on the PMOS side. A NOR does the
-opposite: its slow PMOS walk in single file. To make a NOR as fast as a NAND you must make its series PMOS
-much wider, so the NOR ends up larger, slower, or both. That is why NAND, not NOR, is the gate CMOS
-designers reach for first.
+Electrons, which carry current in NMOS, move about two to three times more easily than holes,
+which carry it in PMOS. So a PMOS of the same size is the slower, weaker switch.
+
+A NAND puts its transistors **in series on the NMOS side** (fast walkers in single file) and in
+parallel on the PMOS side. A NOR does the opposite: its slow PMOS walk in single file.
+
+To make a NOR as fast as a NAND you must make its series PMOS much wider, so the NOR ends up
+larger, slower, or both. That is why NAND, not NOR, is the gate CMOS designers reach for first.
 :::
 
 :::definition{#nand-vs-nor term="Why NAND is preferred over NOR in CMOS" depth="standard"}
@@ -428,10 +459,12 @@ story: NAND2 pulls down through $2R$ and up through $2R$; NOR2 pulls down throug
 :::
 
 :::derivation{#sizing-derivation of="the transistor area of NAND and NOR" depth="standard"}
-Matching a unit inverter means the worst-case path in each network must have the resistance of one unit
-device of its type. Resistance is proportional to length over width, so $n$ series devices of width $w$
-behave like one device of width $w / n$; to look like width 1 (NMOS) or 2 (PMOS) they need width $n$ or
-$2n$ each. Parallel devices are each sized as if alone (the worst case is one of them on). Summing:
+Matching a unit inverter means the worst-case path in each network must have the resistance of
+one unit device of its type.
+
+Resistance is proportional to length over width, so $n$ series devices of width $w$ behave like
+one device of width $w / n$; to look like width 1 (NMOS) or 2 (PMOS) they need width $n$ or $2n$
+each. Parallel devices are each sized as if alone (the worst case is one of them on). Summing:
 $$
 A_{\text{NAND}}(n) = n^2 + 2n, \qquad A_{\text{NOR}}(n) = n + 2n^2 .
 $$
@@ -440,11 +473,12 @@ $n = 3$: NAND 15, NOR 21. The gap $A_{\text{NOR}} - A_{\text{NAND}} = n^2 - n$ g
 :::
 
 :::note{#erratum-nand-nor title="A misprint to avoid (NAND versus NOR)" depth="standard"}
-Some printed notes claim that NOR gates are faster and more energy-efficient than NAND gates. In CMOS the
-opposite holds: NOR puts its series stack on the slow PMOS side, so for equal size it is slower, and for
-equal speed it is larger (more capacitance, so more switching energy). The same notes conclude, correctly,
-that NAND is the preferred universal gate; the claim about speed is the slip. (Any remark on capacity
-concerns NAND flash, a different matter.)
+Some printed notes claim that NOR gates are faster and more energy-efficient than NAND gates. In
+CMOS the opposite holds: NOR puts its series stack on the slow PMOS side, so for equal size it is
+slower, and for equal speed it is larger (more capacitance, so more switching energy).
+
+The same notes conclude, correctly, that NAND is the preferred universal gate; the claim about
+speed is the slip. (Any remark on capacity concerns NAND flash, a different matter.)
 :::
 
 :::viz{#size-viz spec="nand-nor-sizing" mode="animate" depth="standard"}
@@ -639,10 +673,13 @@ beats NOR because its series stack is on the faster NMOS side: area $n^2 + 2n$ a
 ## Voltage levels, noise margins, fan-out and power
 
 :::intuition{#levels-intuition title="A border with a no-man's land" depth="standard"}
-A wire carries a voltage, not a bit. Somewhere the receiver must decide "this is a 0" or "this is a 1",
-and noise will always shake the voltage a little on its way. So every family draws two borders, not one.
-A sender promises to put out voltages **well inside** its territory: above $V_{OH}$ for a 1, below $V_{OL}$ for
-a 0. A receiver promises to accept anything **near** the territory: above $V_{IH}$ as a 1, below $V_{IL}$ as a
+A wire carries a voltage, not a bit. Somewhere the receiver must decide "this is a 0" or "this is
+a 1", and noise will always shake the voltage a little on its way. So every family draws two
+borders, not one.
+
+A sender promises to put out voltages **well inside** its territory: above $V_{OH}$ for a 1,
+below $V_{OL}$ for a 0. A receiver promises to accept anything **near** the territory: above
+$V_{IH}$ as a 1, below $V_{IL}$ as a
 0. Between $V_{IL}$ and $V_{IH}$ lies a no-man's land the receiver does not promise anything about. The gap
 between what the sender promises and what the receiver needs is the room noise has to play in without
 causing an error: the **noise margin**.
@@ -670,41 +707,50 @@ most 0.4 V for a 0.
 :::
 
 :::derivation{#nm-derivation of="the noise margins" depth="standard"}
-A 1 leaves the sender at no less than $V_{OH}$ and is read correctly as long as it arrives at no less than
-$V_{IH}$. Noise that pulls it down by $\Delta$ is harmless while $V_{OH} - \Delta \ge V_{IH}$, i.e.
-$\Delta \le V_{OH} - V_{IH} = NM_H$. A 0 leaves at no more than $V_{OL}$ and must arrive at no more than $V_{IL}$:
-noise pushing it up by $\Delta$ is harmless while $\Delta \le V_{IL} - V_{OL} = NM_L$.
-**Sanity check:** TTL: $2.4 - 2.0 = 0.4$ V and $0.8 - 0.4 = 0.4$ V; the 5 V CMOS values give $4.9 - 3.5 = 1.4$ V and
-$1.5 - 0.1 = 1.4$ V, much more room, which is one reason CMOS is quieter. A negative margin means the
-families cannot be connected directly.
+A 1 leaves the sender at no less than $V_{OH}$ and is read correctly as long as it arrives at no
+less than $V_{IH}$. Noise that pulls it down by $\Delta$ is harmless while
+$V_{OH} - \Delta \ge V_{IH}$, i.e. $\Delta \le V_{OH} - V_{IH} = NM_H$.
+
+A 0 leaves at no more than $V_{OL}$ and must arrive at no more than $V_{IL}$: noise pushing it up
+by $\Delta$ is harmless while $\Delta \le V_{IL} - V_{OL} = NM_L$.
+
+**Sanity check:** TTL: $2.4 - 2.0 = 0.4$ V and $0.8 - 0.4 = 0.4$ V; the 5 V CMOS values give
+$4.9 - 3.5 = 1.4$ V and $1.5 - 0.1 = 1.4$ V, much more room, which is one reason CMOS is quieter.
+A negative margin means the families cannot be connected directly.
 :::
 
 :::trap{#trap-ttl-threshold title="The TTL logic-1 'threshold' (GATE 1998)" depth="standard"}
-GATE 1998 asked for "the threshold level for logic 1 in the TTL family", with the options: any voltage
-above 2.5 V; between 0.8 V and 5.0 V; below 5.0 V; below $V_{CC}$ but above 2.8 V. The real figure, $V_{IH} = 2.0$ V,
-is in none of them, so the question must be read as "which option describes voltages that a TTL gate
-treats as logic 1?". Check every voltage in each range against the levels above:
+GATE 1998 asked for "the threshold level for logic 1 in the TTL family", with the options: any
+voltage above 2.5 V; between 0.8 V and 5.0 V; below 5.0 V; below $V_{CC}$ but above 2.8 V. The
+real figure, $V_{IH} = 2.0$ V, is in none of them, so the question must be read as "which option
+describes voltages that a TTL gate treats as logic 1?".
+
+Check every voltage in each range against the levels above:
 
 - "above 2.5 V" has no upper end: it includes voltages above $V_{CC}$, which are outside the operating range;
 - "between 0.8 V and 5.0 V" includes 0.8–2.0 V, the undefined region (and 0.8 V itself is a valid 0);
 - "below 5.0 V" includes 0 V, a logic 0;
 - "below $V_{CC}$ but above 2.8 V" lies entirely inside 2.0 V to $V_{CC}$: every voltage in it is a valid logic 1.
 
-So the accepted key is D, chosen because it is the only option whose every voltage is a valid logic 1
-*and* stays within the supply. A comes closest (every voltage from 2.5 V up to $V_{CC}$ is also a valid 1) and
-fails only because it has no upper end. Treat D as the best-supported reading of a loosely worded question,
-not as an official TTL figure: 2.8 V is in no data sheet, and the key could not be checked against an
-official answer. Keep the numbers: input 1 from **2.0 V**, input 0 up to **0.8 V**, outputs 2.4 V and 0.4 V.
+So the accepted key is D, chosen because it is the only option whose every voltage is a valid
+logic 1 *and* stays within the supply. A comes closest (every voltage from 2.5 V up to $V_{CC}$
+is also a valid 1) and fails only because it has no upper end.
+
+Treat D as the best-supported reading of a loosely worded question, not as an official TTL
+figure: 2.8 V is in no data sheet, and the key could not be checked against an official answer.
+Keep the numbers: input 1 from **2.0 V**, input 0 up to **0.8 V**, outputs 2.4 V and 0.4 V.
 :::
 
 :::viz{#ttl-viz spec="ttl-levels-map" mode="animate" depth="standard"}
 :::
 
 :::intuition{#fanout-intuition title="How many listeners one speaker can serve" depth="standard"}
-Every input attached to an output draws (or pushes) a little current. An output can supply only so much
-before its voltage sags out of its promised territory: a 1 drops below $V_{OH}$, or a 0 rises above $V_{OL}$.
-So the number of inputs one output may drive is set by dividing what the output can deliver by what each
-input takes, separately in the two states, and keeping the worse of the two.
+Every input attached to an output draws (or pushes) a little current. An output can supply only
+so much before its voltage sags out of its promised territory: a 1 drops below $V_{OH}$, or a 0
+rises above $V_{OL}$.
+
+So the number of inputs one output may drive is set by dividing what the output can deliver by
+what each input takes, separately in the two states, and keeping the worse of the two.
 :::
 
 :::definition{#fan-out term="Fan-out and fan-in" depth="standard"}
@@ -713,10 +759,12 @@ its output levels within $V_{OH}$ and $V_{OL}$:
 $$
 \text{fan-out} = \min\left( \left\lfloor \frac{I_{OL}}{I_{IL}} \right\rfloor, \left\lfloor \frac{I_{OH}}{I_{IH}} \right\rfloor \right),
 $$
-where $I_{OL}$ ($I_{OH}$) is the current the output can sink (source) in the low (high) state and $I_{IL}$ ($I_{IH}$)
-the current one input draws in that state. For standard TTL, $I_{OL} = 16$ mA, $I_{IL} = 1.6$ mA, $I_{OH} = 0.4$ mA,
-$I_{IH} = 40\ \mu$A, so the fan-out is $\min(10, 10) = 10$. CMOS inputs draw almost no steady current, so CMOS
-fan-out is limited instead by the capacitance each input adds, which slows the edges.
+where $I_{OL}$ ($I_{OH}$) is the current the output can sink (source) in the low (high) state and
+$I_{IL}$ ($I_{IH}$) the current one input draws in that state.
+
+For standard TTL, $I_{OL} = 16$ mA, $I_{IL} = 1.6$ mA, $I_{OH} = 0.4$ mA, $I_{IH} = 40\ \mu$A, so
+the fan-out is $\min(10, 10) = 10$. CMOS inputs draw almost no steady current, so CMOS fan-out is
+limited instead by the capacitance each input adds, which slows the edges.
 
 **Fan-in** is the number of inputs a gate has (a NAND3 has fan-in 3). Large fan-in in CMOS means a long
 series stack, so it is slow; designers keep fan-in at about 4 and build wider functions as trees.
@@ -729,20 +777,25 @@ the number of inputs of a gate**. Use that meaning unless a question defines the
 :::
 
 :::note{#unused-inputs title="Unused inputs" depth="deep"}
-A TTL input left open behaves as a 1 (no current can flow out of it), and an ECL input left open behaves
-as a 0 (it has a pull-down resistor). Relying on this is poor practice in TTL, because an open input picks
-up noise. A CMOS input must **never** be left open: it floats into the no-man's land, both transistors
-of the input stage turn partly on, and the gate draws current or oscillates. The rule for every family:
-tie an unused AND or NAND input to 1 (or to a used input, since $A \cdot A = A$) and an unused OR or NOR
-input to 0 (or to a used input).
+A TTL input left open behaves as a 1 (no current can flow out of it), and an ECL input left open
+behaves as a 0 (it has a pull-down resistor). Relying on this is poor practice in TTL, because an
+open input picks up noise.
+
+A CMOS input must **never** be left open: it floats into the no-man's land, both transistors of
+the input stage turn partly on, and the gate draws current or oscillates.
+
+The rule for every family: tie an unused AND or NAND input to 1 (or to a used input, since
+$A \cdot A = A$) and an unused OR or NOR input to 0 (or to a used input).
 :::
 
 :::intuition{#power-intuition title="Filling and emptying a bucket at every edge" depth="standard"}
-A CMOS gate at rest draws no current, so where does a chip's power go? Every wire a gate drives is a small
-capacitor. Each time the output rises, the PMOS fills that capacitor from the supply; each time it falls,
-the NMOS empties it into ground. The water that went in is poured away. So the power is not about *being*
-at 1 or 0 but about **changing**: it grows with how much capacitance switches, how often, and (squared)
-how high the supply is. That is why lowering the supply voltage is the most effective way to save power.
+A CMOS gate at rest draws no current, so where does a chip's power go? Every wire a gate drives
+is a small capacitor. Each time the output rises, the PMOS fills that capacitor from the supply;
+each time it falls, the NMOS empties it into ground.
+
+The water that went in is poured away. So the power is not about *being* at 1 or 0 but about
+**changing**: it grows with how much capacitance switches, how often, and (squared) how high the
+supply is. That is why lowering the supply voltage is the most effective way to save power.
 :::
 
 :::definition{#power-speed term="Static and dynamic power, speed and the power-delay product" depth="standard"}
@@ -759,13 +812,17 @@ how high the supply is. That is why lowering the supply voltage is the most effe
 :::
 
 :::derivation{#power-derivation of="P = C·V²·f" depth="standard"}
-When the output rises from 0 to $V_{DD}$, the supply delivers charge $Q = C V_{DD}$ at voltage $V_{DD}$: energy
-$Q V_{DD} = C V_{DD}^2$. The capacitor ends up storing $\tfrac12 C V_{DD}^2$, so the other $\tfrac12 C V_{DD}^2$ is
-dissipated as heat in the PMOS. When the output falls, the stored $\tfrac12 C V_{DD}^2$ is dissipated in the NMOS.
-So one full cycle takes $C V_{DD}^2$ from the supply and turns all of it into heat, independent of the transistor
-resistances. With $\alpha f$ such cycles per second, $P_{dyn} = \alpha\, C V_{DD}^2 f$.
-**Sanity check:** $C = 10$ pF, $V_{DD} = 5$ V, $f = 10$ MHz, $\alpha = 1$: $10^{-11} \times 25 \times 10^{7} = 2.5$ mW. Halving
-$V_{DD}$ divides it by 4.
+When the output rises from 0 to $V_{DD}$, the supply delivers charge $Q = C V_{DD}$ at voltage
+$V_{DD}$: energy $Q V_{DD} = C V_{DD}^2$. The capacitor ends up storing $\tfrac12 C V_{DD}^2$, so
+the other $\tfrac12 C V_{DD}^2$ is dissipated as heat in the PMOS.
+
+When the output falls, the stored $\tfrac12 C V_{DD}^2$ is dissipated in the NMOS. So one full
+cycle takes $C V_{DD}^2$ from the supply and turns all of it into heat, independent of the
+transistor resistances. With $\alpha f$ such cycles per second,
+$P_{dyn} = \alpha\, C V_{DD}^2 f$.
+
+**Sanity check:** $C = 10$ pF, $V_{DD} = 5$ V, $f = 10$ MHz, $\alpha = 1$:
+$10^{-11} \times 25 \times 10^{7} = 2.5$ mW. Halving $V_{DD}$ divides it by 4.
 :::
 
 ### Worked examples: levels, fan-out and power
@@ -948,13 +1005,16 @@ $P_{dyn} = \alpha C V^2 f$; CMOS has no static power.
 ## Logic families compared
 
 :::intuition{#families-intuition title="Cars built for different races" depth="standard"}
-A logic family is a whole way of building gates, the way a car maker has a whole way of building cars.
-Some families are race cars: ECL never lets its transistors saturate, so it switches fastest among silicon
-families, and it burns fuel (power) even standing still. Some are cheap family cars: TTL is robust, easy and
-inexpensive, of moderate speed. CMOS is the electric city car: it uses almost nothing at rest and lets you
-pack millions onto one chip, which is why it took over. GaAs is a specialist vehicle built from a different
-material: very fast and radiation-hard, but hard and expensive to make. Every comparison question is a
-question about these trade-offs.
+A logic family is a whole way of building gates, the way a car maker has a whole way of building
+cars. Some families are race cars: ECL never lets its transistors saturate, so it switches
+fastest among silicon families, and it burns fuel (power) even standing still.
+
+Some are cheap family cars: TTL is robust, easy and inexpensive, of moderate speed. CMOS is the
+electric city car: it uses almost nothing at rest and lets you pack millions onto one chip, which
+is why it took over.
+
+GaAs is a specialist vehicle built from a different material: very fast and radiation-hard, but
+hard and expensive to make. Every comparison question is a question about these trade-offs.
 :::
 
 :::viz{#fam-viz spec="families-pdp" mode="animate" depth="standard"}
@@ -978,26 +1038,35 @@ same device.
 $2\ \text{mW} \times 9.5\ \text{ns} = 19$ pJ; ECL $25\ \text{mW} \times 1\ \text{ns} = 25$ pJ. These are order-of-magnitude
 data-sheet values, enough for comparisons, not for design.
 
-Older comparisons, including GATE 1994, describe CMOS as "low power; modest speed and packing density":
-in the SSI/MSI era of the 4000 series that was true, and low power was CMOS's signature. Read such
-questions with that era in mind: bipolar or unipolar first, then ECL is the fastest bipolar family, GaAs
-the very-fast unipolar one, TTL the cheap bipolar one and CMOS the low-power unipolar one.
+Older comparisons, including GATE 1994, describe CMOS as "low power; modest speed and packing
+density": in the SSI/MSI era of the 4000 series that was true, and low power was CMOS's
+signature.
+
+Read such questions with that era in mind: bipolar or unipolar first, then ECL is the fastest
+bipolar family, GaAs the very-fast unipolar one, TTL the cheap bipolar one and CMOS the low-power
+unipolar one.
 :::
 
 :::definition{#cmos-vs-nmos term="CMOS versus nMOS" depth="standard"}
-An **nMOS** gate uses an NMOS pull-down network and a single always-on load transistor (a depletion-mode
-device) as the pull-up. An $n$-input nMOS NAND therefore has $n + 1$ transistors against $2n$ in CMOS, needs
-fewer fabrication steps (no wells for the PMOS devices), and packs more gates per area. Its weakness is
-power: whenever the output is low, the load and the pull-down both conduct, and current flows from $V_{DD}$
-to ground continuously.
+An **nMOS** gate uses an NMOS pull-down network and a single always-on load transistor (a
+depletion-mode device) as the pull-up.
 
-So, compared with nMOS, CMOS has **lower power dissipation** (near zero static power) as its decisive
-advantage. It is **not** smaller (twice the transistors per input, plus wells), it needs **more** masks
-(well and extra implant steps), and it is **not** clearly faster: each CMOS input drives two transistor gates
-(twice the input capacitance), its cells are larger so wires are longer, and its
-PMOS devices must be made wider to keep up with the NMOS. nMOS, for its part, has a slow, weak pull-up (the
-load must be weak so that $V_{OL}$ stays low), so neither family wins on speed outright. Speed is not
-counted as an advantage of CMOS over nMOS.
+An $n$-input nMOS NAND therefore has $n + 1$ transistors against $2n$ in CMOS, needs fewer
+fabrication steps (no wells for the PMOS devices), and packs more gates per area. Its weakness is
+power: whenever the output is low, the load and the pull-down both conduct, and current flows
+from $V_{DD}$ to ground continuously.
+
+So, compared with nMOS, CMOS has **lower power dissipation** (near zero static power) as its
+decisive advantage.
+
+It is **not** smaller (twice the transistors per input, plus wells), it needs **more** masks
+(well and extra implant steps), and it is **not** clearly faster: each CMOS input drives two
+transistor gates (twice the input capacitance), its cells are larger so wires are longer, and its
+PMOS devices must be made wider to keep up with the NMOS. nMOS, for its part, has a slow, weak
+pull-up (the load must be weak so that $V_{OL}$ stays low), so neither family wins on speed
+outright.
+
+Speed is not counted as an advantage of CMOS over nMOS.
 :::
 
 :::theorem{#nmos-static-theorem name="An nMOS gate draws static current exactly when its output is low" depth="standard"}
@@ -1020,10 +1089,12 @@ creates a rail-to-rail path. The check simulates the nMOS NAND2 and confirms the
 :::
 
 :::trap{#trap-cmos-speed title="Ticking 'faster' and 'smaller' for CMOS" depth="standard"}
-In GATE 1991 the expected wrong answers were B (greater speed) and C (smaller chip size), because "CMOS is
-the modern technology" sounds as if it must be better at everything. It is better at **power**. Per gate it
-is larger than nMOS ($2n$ transistors against $n + 1$, and PMOS devices need their own wells), it needs more
-masks, and its speed was not superior. Only A is correct.
+In GATE 1991 the expected wrong answers were B (greater speed) and C (smaller chip size), because
+"CMOS is the modern technology" sounds as if it must be better at everything. It is better at
+**power**.
+
+Per gate it is larger than nMOS ($2n$ transistors against $n + 1$, and PMOS devices need their
+own wells), it needs more masks, and its speed was not superior. Only A is correct.
 :::
 
 ::::example{#ex-fam-match level="gate" title="Match four families to their signatures" depth="standard"}

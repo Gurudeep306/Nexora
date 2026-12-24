@@ -19,19 +19,21 @@ updated: "2026-10-17"
 ---
 
 Binary is the language of the hardware, but long strings of bits are hard for people to read.
-Octal and hexadecimal fix that, and they fix it *for free*: because 8 and 16 are powers of 2,
-you convert by cutting the bit string into groups, with no division at all. In this lesson you
-learn why grouping works, how to do it without the classic off-by-a-group slip, how to move
-between octal, hex and base 4 through binary, how to read a "powers of 16" sum straight off as
-hex, and how to add, subtract and multiply directly in base 8 or 16.
+Octal and hexadecimal fix that, and they fix it *for free*: because 8 and 16 are powers of 2, you
+convert by cutting the bit string into groups, with no division at all.
+
+In this lesson you learn why grouping works, how to do it without the classic off-by-a-group
+slip, how to move between octal, hex and base 4 through binary, how to read a "powers of 16" sum
+straight off as hex, and how to add, subtract and multiply directly in base 8 or 16.
 
 ## Where this fits
 
-[Lesson 1](lesson:place-value) gave the general tools: expand to read, divide to write. They
-work for every base, but for bases 2, 4, 8 and 16 they are the slow road. Everything in later
-chapters is written in these bases: memory addresses and instruction fields in hex, Unix
-permissions in octal, K-map cells and register contents in binary. The 2's-complement patterns
-of [Lesson 4](lesson:signed-numbers) are also usually given in hex.
+[Lesson 1](lesson:place-value) gave the general tools: expand to read, divide to write. They work
+for every base, but for bases 2, 4, 8 and 16 they are the slow road.
+
+Everything in later chapters is written in these bases: memory addresses and instruction fields
+in hex, Unix permissions in octal, K-map cells and register contents in binary. The
+2's-complement patterns of [Lesson 4](lesson:signed-numbers) are also usually given in hex.
 
 :::table{#radar title="GATE radar: binary, octal and hexadecimal" depth="quick"}
 | What | Detail |
@@ -53,18 +55,20 @@ right: (1, 2, 4), then (8, 16, 32) which is 8 × (1, 2, 4), then (64, 128, 256),
 64 × (1, 2, 4). Each block of three places is the first block scaled by a power of 8.
 
 So a block of three bits is a number from 0 to 7 counting units of $8^0$, the next block counts
-units of $8^1$, the next units of $8^2$. That is exactly an octal digit per block. It is like
-paying with ₹10 notes bundled in hundreds: a bundle is an exact multiple of a note, so you can
-count bundles without unpacking them. Blocks of four places scale by 16 the same way, which
-gives hexadecimal.
+units of $8^1$, the next units of $8^2$. That is exactly an octal digit per block.
+
+It is like paying with ₹10 notes bundled in hundreds: a bundle is an exact multiple of a note, so
+you can count bundles without unpacking them. Blocks of four places scale by 16 the same way,
+which gives hexadecimal.
 :::
 
 :::theorem{#grouping name="Grouping theorem" depth="quick"}
 Let $k \ge 1$. To convert between base 2 and base $2^k$, split the bits into groups of $k$
-**starting at the radix point and moving outward** (leftward for the integer part, rightward
-for the fraction), pad the outermost groups with zeros to a full $k$ bits, and replace each
-group by the base-$2^k$ digit with the same value. Read backwards, each base-$2^k$ digit becomes
-exactly $k$ bits.
+**starting at the radix point and moving outward** (leftward for the integer part, rightward for
+the fraction), pad the outermost groups with zeros to a full $k$ bits, and replace each group by
+the base-$2^k$ digit with the same value.
+
+Read backwards, each base-$2^k$ digit becomes exactly $k$ bits.
 
 - $k = 2$: base 4 (2 bits per digit)
 - $k = 3$: octal (3 bits per digit)
@@ -103,13 +107,15 @@ $(0.11)_2 = 0.75$ but $(0.011)_2 = 0.375$.
 **Sanity check.** $(0.11)_2 = 0.75 = 6/8 = (0.6)_8$, which is what grouping $.110$ gives.
 :::
 
-Two consequences are worth saying out loud, because they are what make the method fast.
-First, **each group is converted on its own**: no carry ever passes from one group to the next,
-so you can work on the groups in any order and never hold a running total. Second, the method
-runs **both ways**. Going from hex to binary you simply write each digit as its four bits and
-place the strings side by side; going from binary to hex you cut and read. Compare that with
-Lesson 1, where writing a number in a new base needed a chain of divisions, each depending on
-the one before.
+Two consequences are worth saying out loud, because they are what make the method fast. First,
+**each group is converted on its own**: no carry ever passes from one group to the next, so you
+can work on the groups in any order and never hold a running total.
+
+Second, the method runs **both ways**. Going from hex to binary you simply write each digit as
+its four bits and place the strings side by side; going from binary to hex you cut and read.
+
+Compare that with Lesson 1, where writing a number in a new base needed a chain of divisions,
+each depending on the one before.
 
 Notice also what the theorem does **not** say. It does not let you group decimal digits, and it
 does not connect bases 8 and 16 directly, because neither is a power of the other. Whenever the
@@ -256,11 +262,14 @@ $(56)_{16}$. Grouping from the left gives $(A6)_{16}$, a classic distractor.
 ::::
 
 :::trap{#trap-left-group title="Grouping an integer from the left" depth="quick"}
-Groups start at the radix point. For a whole number that is the **right** end. Cutting from the
-left shifts every group and gives a wrong numeral that often appears as an option: for
-$(657)_8 = (110\,101\,111)_2$ the correct hex is $1AF$, but cutting fours from the left gives
-$1101\;0111\;1 \to D, 7$ and a stray bit; padded on the right it reads $1000 = 8$, giving $D78$, and
-padded on the left $0001 = 1$, giving $D71$. Both are options in GATE 2005, and both are wrong.
+Groups start at the radix point. For a whole number that is the **right** end.
+
+Cutting from the left shifts every group and gives a wrong numeral that often appears as an
+option: for $(657)_8 = (110\,101\,111)_2$ the correct hex is $1AF$, but cutting fours from the
+left gives $1101\;0111\;1 \to D, 7$ and a stray bit; padded on the right it reads $1000 = 8$,
+giving $D78$, and padded on the left $0001 = 1$, giving $D71$.
+
+Both are options in GATE 2005, and both are wrong.
 :::
 
 ### Worked examples: grouping fractions
@@ -563,10 +572,12 @@ If a coefficient is 16 or more, first carry: $16 \cdot 16^i = 1 \cdot 16^{i+1}$.
 
 Why is this legitimate? Multiplying by $16^i$ shifts a value left by $4i$ bits, exactly as
 multiplying by $10^i$ shifts a decimal number left by $i$ places. So $c_3 \cdot 16^3$ is the four
-bits of $c_3$ followed by twelve zeros, $c_2 \cdot 16^2$ is the four bits of $c_2$ followed by eight
-zeros, and so on. When every coefficient fits in four bits, these blocks occupy **separate**
-4-bit slots and never overlap, so adding them is just placing them side by side. The moment a
-coefficient needs a fifth bit, its block spills into the next slot and you must carry first.
+bits of $c_3$ followed by twelve zeros, $c_2 \cdot 16^2$ is the four bits of $c_2$ followed by
+eight zeros, and so on.
+
+When every coefficient fits in four bits, these blocks occupy **separate** 4-bit slots and never
+overlap, so adding them is just placing them side by side. The moment a coefficient needs a fifth
+bit, its block spills into the next slot and you must carry first.
 
 :::definition{#popcount term="Counting 1s (popcount) one hex digit at a time" depth="quick"}
 Because each hex digit is its own 4-bit group, the number of 1s in the binary form is the sum
@@ -709,10 +720,11 @@ The school algorithms work in any base; only the carry and borrow size changes f
 
 The reason is the same bundling idea as in Lesson 1. In base 8 a column holds a count of one
 bundle size; once the count reaches 8, eight bundles are repacked into one bundle of the next
-size, so one is carried and 8 is taken away from this column. Borrowing is the same move in
-reverse: unpacking one bundle of the next size gives **8** (not 10) of this size. Students who
-have only ever added in decimal carry at 10 out of habit; the column animation below makes the
-carry at 8 visible.
+size, so one is carried and 8 is taken away from this column.
+
+Borrowing is the same move in reverse: unpacking one bundle of the next size gives **8** (not 10)
+of this size. Students who have only ever added in decimal carry at 10 out of habit; the column
+animation below makes the carry at 8 visible.
 
 Multiplication works the same way, but a column can produce a carry larger than 1: $6 \times 7 =
 42$ in an octal column is $5 \cdot 8 + 2$, so you write 2 and carry **5**. To split a column total
@@ -1139,8 +1151,10 @@ The IT 2005 question on multiplying octal numbers, $(33.4)_8 \times (23.4)_8$, i
 :::
 
 :::note{#further-depth title="Further depth: other power bases" depth="deep"}
-Grouping works for any pair of bases where one is a power of the other: base 3 ↔ base 9 (pairs
-of ternary digits) or base 3 ↔ base 27 (triples). It fails between bases like 4 and 8 that are
-both powers of 2 but not of each other, which is why we always meet in binary. Base 32
-(5-bit groups) and base 64 (6-bit groups) are used to write binary data as text.
+Grouping works for any pair of bases where one is a power of the other: base 3 ↔ base 9 (pairs of
+ternary digits) or base 3 ↔ base 27 (triples).
+
+It fails between bases like 4 and 8 that are both powers of 2 but not of each other, which is why
+we always meet in binary. Base 32 (5-bit groups) and base 64 (6-bit groups) are used to write
+binary data as text.
 :::

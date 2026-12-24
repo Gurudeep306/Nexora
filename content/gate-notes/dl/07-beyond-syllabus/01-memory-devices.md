@@ -18,27 +18,36 @@ sources:
 updated: "2026-10-22"
 ---
 
-*Optional: beyond the core GATE syllabus.* The current GATE CSE syllabus lists no memory chips under
-Digital Logic, and no Digital Logic question in our bank asks about them. We still teach this lesson for
-one practical reason: **every memory question in Computer Organisation uses exactly this arithmetic**.
-How many address lines does a chip need? How many chips make a bigger memory, and how are they wired? Which
-chip answers address `9A3C`? Why does main memory need refreshing while a cache does not? These are
-questions about how a memory is *organised*, and the answers are short once you see a memory as a grid of
-cells, a decoder that picks one row, and a few rules for stacking chips. This lesson builds those rules
-from scratch, proves the two counting facts you will use most, and works fourteen examples, four of them
-edge cases that cost marks in COA papers.
+*Optional: beyond the core GATE syllabus.* The current GATE CSE syllabus lists no memory chips
+under Digital Logic, and no Digital Logic question in our bank asks about them.
+
+We still teach this lesson for one practical reason: **every memory question in Computer
+Organisation uses exactly this arithmetic**. How many address lines does a chip need? How many
+chips make a bigger memory, and how are they wired? Which chip answers address `9A3C`?
+
+Why does main memory need refreshing while a cache does not? These are questions about how a
+memory is *organised*, and the answers are short once you see a memory as a grid of cells, a
+decoder that picks one row, and a few rules for stacking chips.
+
+This lesson builds those rules from scratch, proves the two counting facts you will use most, and
+works fourteen examples, four of them edge cases that cost marks in COA papers.
 
 ## Where this fits
 
-[Chapter 5, Lesson 5](lesson:rom-pla-pal) treated a ROM as a truth table wired in silicon: an address
-decoder feeding an OR array. It also showed how to build a bigger ROM from small chips. Here we widen the
-view to every kind of semiconductor memory, writable ones included, look inside the chip (cell array,
-row and column decoders), and make the expansion recipe precise for both directions (wider words, more
-words). The decoders themselves come from [Chapter 5, Lesson 3](lesson:decoders-encoders), whose section
-on address decoding for memory introduced the chip-select decoder; the static RAM cell is the latch of
-[Chapter 6, Lesson 1](lesson:latches). The tri-state ("floating") outputs that let many chips share one
-data bus reappear at transistor level in [Lesson 3](lesson:logic-families). Memory hierarchies, caches
-and interleaving belong to the Computer Organisation subject; we stop at the chip and the board.
+[Chapter 5, Lesson 5](lesson:rom-pla-pal) treated a ROM as a truth table wired in silicon: an
+address decoder feeding an OR array. It also showed how to build a bigger ROM from small chips.
+
+Here we widen the view to every kind of semiconductor memory, writable ones included, look inside
+the chip (cell array, row and column decoders), and make the expansion recipe precise for both
+directions (wider words, more words).
+
+The decoders themselves come from [Chapter 5, Lesson 3](lesson:decoders-encoders), whose section
+on address decoding for memory introduced the chip-select decoder; the static RAM cell is the
+latch of [Chapter 6, Lesson 1](lesson:latches).
+
+The tri-state ("floating") outputs that let many chips share one data bus reappear at transistor
+level in [Lesson 3](lesson:logic-families). Memory hierarchies, caches and interleaving belong to
+the Computer Organisation subject; we stop at the chip and the board.
 
 :::table{#radar title="GATE radar: semiconductor memory organisation" depth="quick"}
 | What | Detail |
@@ -58,26 +67,31 @@ Picture a library with a long row of shelves. Every shelf has a number painted o
 holds the same number of book slots. To fetch something you never search: you say a shelf number, a
 librarian walks straight to that shelf, and hands you **everything on it**, all slots at once.
 
-A memory chip is that library. A **shelf** is a **word**, its **number** is the **address**, and the
-**slots** on a shelf are the **bits** of the word. You never ask for "bit 37 of the whole memory"; you ask
-for "word 5" and get all of its bits together. Two questions about any memory therefore have two
-separate answers: *how many shelves* (that decides how long the shelf numbers must be, the address
-lines) and *how wide is each shelf* (that decides how many bits come out at once, the data lines).
-Mixing those two numbers up is the most common memory mistake there is.
+A memory chip is that library. A **shelf** is a **word**, its **number** is the **address**, and
+the **slots** on a shelf are the **bits** of the word. You never ask for "bit 37 of the whole
+memory"; you ask for "word 5" and get all of its bits together.
+
+Two questions about any memory therefore have two separate answers: *how many shelves* (that
+decides how long the shelf numbers must be, the address lines) and *how wide is each shelf* (that
+decides how many bits come out at once, the data lines). Mixing those two numbers up is the most
+common memory mistake there is.
 :::
 
 :::definition{#memory-types term="Words, addresses, capacity, and the kinds of memory" depth="standard"}
-A memory stores $W$ **words** of $B$ bits each; we write its organisation as $W \times B$ ("$W$ by $B$")
-and its **capacity** as $W \cdot B$ bits. Each word has an **address** from $0$ to $W - 1$, carried on
-$k$ **address lines**, and a word enters or leaves on $B$ **data lines**. Sizes use binary prefixes:
-$1\text{K} = 2^{10} = 1024$, $1\text{M} = 2^{20}$, $1\text{G} = 2^{30}$. A $4\text{K} \times 8$ chip holds
-$4096$ words of 8 bits, so $32\,768$ bits $= 32$ Kbit $= 4$ KB.
+A memory stores $W$ **words** of $B$ bits each; we write its organisation as $W \times B$ ("$W$
+by $B$") and its **capacity** as $W \cdot B$ bits.
 
-Besides address and data lines a chip has control inputs: **chip select** $\overline{CS}$ (or enable),
-which must be active for the chip to respond at all, **write enable** $\overline{WE}$ (or a single
-$R/\overline{W}$ line) and often **output enable** $\overline{OE}$. A deselected chip puts its data outputs
-in the **high-impedance** state: it neither drives 0 nor 1, so many chips can share one data bus and
-only the selected one speaks.
+Each word has an **address** from $0$ to $W - 1$, carried on $k$ **address lines**, and a word
+enters or leaves on $B$ **data lines**. Sizes use binary prefixes: $1\text{K} = 2^{10} = 1024$,
+$1\text{M} = 2^{20}$, $1\text{G} = 2^{30}$. A $4\text{K} \times 8$ chip holds $4096$ words of 8
+bits, so $32\,768$ bits $= 32$ Kbit $= 4$ KB.
+
+Besides address and data lines a chip has control inputs: **chip select** $\overline{CS}$ (or
+enable), which must be active for the chip to respond at all, **write enable** $\overline{WE}$
+(or a single $R/\overline{W}$ line) and often **output enable** $\overline{OE}$.
+
+A deselected chip puts its data outputs in the **high-impedance** state: it neither drives 0 nor
+1, so many chips can share one data bus and only the selected one speaks.
 
 **Random access** means that the time to reach a word does not depend on its address (unlike a tape or
 a shift register). The memories are grouped by what happens to the data:
@@ -98,11 +112,13 @@ randomly accessible.
 :::
 
 :::intuition{#lines-intuition title="Counting shelves needs a number long enough" depth="standard"}
-How many digits must the shelf numbers have? With 2-digit decimal numbers you can label 100 shelves;
-with 3 digits, 1000. A memory labels its words in binary, so $k$ address lines can name $2^k$ words.
-To label $W$ words you need the smallest $k$ with $2^k \ge W$. Notice what does **not** appear in that
-sentence: the width of the shelf. A shelf holding 1 book and a shelf holding 64 books need the same
-shelf number.
+How many digits must the shelf numbers have? With 2-digit decimal numbers you can label 100
+shelves; with 3 digits, 1000. A memory labels its words in binary, so $k$ address lines can name
+$2^k$ words.
+
+To label $W$ words you need the smallest $k$ with $2^k \ge W$. Notice what does **not** appear in
+that sentence: the width of the shelf. A shelf holding 1 book and a shelf holding 64 books need
+the same shelf number.
 :::
 
 :::theorem{#address-lines-theorem name="Address lines depend only on the number of words" depth="standard"}
@@ -132,13 +148,16 @@ gives the same kind of error: 4 KB of 32-bit words is 1024 words, so 10 address 
 
 :::intuition{#array-intuition title="A tall thin list folded into a square" depth="standard"}
 If you built a $1\text{M} \times 1$ memory literally as a list, its address decoder would need a
-million output wires, one per word, each running the full width of the chip. Nobody builds that. Instead
-the million cells are folded into a square, 1024 rows by 1024 columns. Half of the address bits pick a
-**row** (a 10-to-1024 decoder drives the **word lines**), and the other half pick a **column** inside
-that row (a 10-to-1024 column decoder, or a multiplexer, selects one **bit line**). A cell is reached
-where its row and its column meet. Two decoders of 1024 outputs replace one of a million: the same
-trick a city uses when it names a house by street and number instead of giving every house its own
-unique road.
+million output wires, one per word, each running the full width of the chip. Nobody builds that.
+Instead the million cells are folded into a square, 1024 rows by 1024 columns.
+
+Half of the address bits pick a **row** (a 10-to-1024 decoder drives the **word lines**), and the
+other half pick a **column** inside that row (a 10-to-1024 column decoder, or a multiplexer,
+selects one **bit line**).
+
+A cell is reached where its row and its column meet. Two decoders of 1024 outputs replace one of
+a million: the same trick a city uses when it names a house by street and number instead of
+giving every house its own unique road.
 :::
 
 :::definition{#chip-organisation term="Chip organisation and 2-D (coincident) decoding" depth="standard"}
@@ -152,10 +171,13 @@ $\overline{CS}$, $\overline{WE}$ and $\overline{OE}$.
   An $r : 2^r$ row decoder selects a row of $2^c$ cells (or of $2^c$ groups of $B$ bits); the column
   decoder picks one cell (or one group) from it. The decoders together have $2^r + 2^c$ outputs.
 
-Reading a word: the row decoder raises one word line, every cell in that row puts its bit on its bit
-line, the sense amplifiers detect the bits, and the column selection passes the wanted one(s) to the data
-pins. Writing drives the selected bit lines instead. This is the 4 × 4 RAM picture of most textbooks
-grown to realistic size: a decoder, a grid of one-bit cells, and read/write circuitry along the bottom.
+Reading a word: the row decoder raises one word line, every cell in that row puts its bit on its
+bit line, the sense amplifiers detect the bits, and the column selection passes the wanted one(s)
+to the data pins.
+
+Writing drives the selected bit lines instead. This is the 4 × 4 RAM picture of most textbooks
+grown to realistic size: a decoder, a grid of one-bit cells, and read/write circuitry along the
+bottom.
 :::
 
 :::theorem{#two-d-theorem name="The balanced split minimises the decoder lines" depth="standard"}
@@ -182,25 +204,32 @@ in the coincident-decoding aside of [Chapter 5, Lesson 3](lesson:decoders-encode
 
 :::intuition{#cell-intuition title="A bit kept by a tug of war, or by a leaking bucket" depth="standard"}
 There are two ways to keep one bit in a cell. The first is the latch of
-[Chapter 6](lesson:latches): two inverters in a loop, each holding the other in place. As long as the
-power is on, the loop actively defends its value; nothing needs to be done to keep it. The second is
-much smaller: a tiny capacitor, charged for 1 and empty for 0, behind a single transistor that acts as a
-door. A capacitor is a leaking bucket: its charge drains away in milliseconds. So someone must
-periodically read every bucket and top it up again. The first cell is **static** RAM, the second is
-**dynamic** RAM, and that topping up is called **refresh**.
+[Chapter 6](lesson:latches): two inverters in a loop, each holding the other in place.
+
+As long as the power is on, the loop actively defends its value; nothing needs to be done to keep
+it. The second is much smaller: a tiny capacitor, charged for 1 and empty for 0, behind a single
+transistor that acts as a door.
+
+A capacitor is a leaking bucket: its charge drains away in milliseconds. So someone must
+periodically read every bucket and top it up again. The first cell is **static** RAM, the second
+is **dynamic** RAM, and that topping up is called **refresh**.
 :::
 
 :::definition{#sram-dram term="SRAM and DRAM cells" depth="standard"}
 - **SRAM cell:** two cross-coupled CMOS inverters (a bistable latch, 4 transistors) plus 2 access
   transistors that connect it to a complementary pair of bit lines when its word line is high:
-  **6 transistors** per bit. The loop keeps its value as long as power is applied; reading does not
-  disturb it; **no refresh** is needed. Fast, but large per bit: used for caches and register files.
+  **6 transistors** per bit.
+
+  The loop keeps its value as long as power is applied; reading does not disturb it; **no
+  refresh** is needed. Fast, but large per bit: used for caches and register files.
 - **DRAM cell:** **one transistor and one capacitor** per bit. Writing charges or empties the
-  capacitor through the access transistor; reading connects the capacitor to a precharged bit line and a
-  sense amplifier detects the small voltage change. The read **destroys** the stored charge, so the sense
-  amplifier writes the value back. Leakage drains the capacitor within milliseconds, so every row must be
-  read and rewritten (**refreshed**) periodically, typically every row once in 64 ms. Small and cheap per
-  bit: used for main memory.
+  capacitor through the access transistor; reading connects the capacitor to a precharged bit
+  line and a sense amplifier detects the small voltage change.
+
+  The read **destroys** the stored charge, so the sense amplifier writes the value back. Leakage
+  drains the capacitor within milliseconds, so every row must be read and rewritten
+  (**refreshed**) periodically, typically every row once in 64 ms. Small and cheap per bit: used
+  for main memory.
 
 Both are volatile. A refresh controller refreshes a whole row at a time (all its columns at once), so the
 work is counted in rows: with $R$ rows and a refresh period $T$, one row must be refreshed every
@@ -230,23 +259,29 @@ refresh command and refreshes its own row $r$ at the same moment, so the busy ti
 $$
 1 - \frac{R\,t_{RC}}{T}.
 $$
-Why parallel: the chips of a row of the chip grid are separate pieces of silicon, each with its own
-sense amplifiers, so nothing forces them to take turns; the controller simply drives all their row
-addresses together. Computer Organisation questions (for example cse-2010-cs-7 and cse-2018-cs-23)
-build a large unit from many chips precisely to test this point: the naive product "chips × rows ×
-$t_{RC}$" is their favourite distractor.
+Why parallel: the chips of a row of the chip grid are separate pieces of silicon, each with its
+own sense amplifiers, so nothing forces them to take turns; the controller simply drives all
+their row addresses together.
+
+Computer Organisation questions (for example cse-2010-cs-7 and cse-2018-cs-23) build a large unit
+from many chips precisely to test this point: the naive product "chips × rows × $t_{RC}$" is
+their favourite distractor.
 :::
 
 :::note{#erratum-sram title="A loose claim to avoid (what SRAM needs)" depth="standard"}
-Some printed notes describe SRAM as having "high power consumption" because its "transistors do not
-require power to prevent leakage". The reason given is muddled. SRAM **must stay powered** to keep its
-data (it is volatile, like DRAM); what it does not need is **refresh**, because the latch restores its
-own value continuously. The power comparison depends on what is measured: a CMOS SRAM cell that merely
-holds its value draws almost no current (a small battery can keep an SRAM alive), but per bit stored,
-and at full speed, SRAM is usually the more power-hungry of the two, and comparison tables in textbooks
-and exams list "SRAM: higher power, DRAM: lower power". Give that table answer when asked, with the
-correct reason. The correct one-line comparison: SRAM is faster, needs no refresh, and is larger and
-costlier per bit; DRAM is denser and cheaper, needs refresh, and has a destructive read.
+Some printed notes describe SRAM as having "high power consumption" because its "transistors do
+not require power to prevent leakage". The reason given is muddled. SRAM **must stay powered** to
+keep its data (it is volatile, like DRAM); what it does not need is **refresh**, because the
+latch restores its own value continuously.
+
+The power comparison depends on what is measured: a CMOS SRAM cell that merely holds its value
+draws almost no current (a small battery can keep an SRAM alive), but per bit stored, and at full
+speed, SRAM is usually the more power-hungry of the two, and comparison tables in textbooks and
+exams list "SRAM: higher power, DRAM: lower power".
+
+Give that table answer when asked, with the correct reason. The correct one-line comparison: SRAM
+is faster, needs no refresh, and is larger and costlier per bit; DRAM is denser and cheaper,
+needs refresh, and has a destructive read.
 :::
 
 ### Worked examples: chips, arrays and cells
@@ -372,18 +407,25 @@ every $T / R$, and all chips of a memory refresh in parallel. Both are volatile.
 ## Building bigger memories from chips
 
 :::intuition{#expansion-intuition title="A meeting with one microphone, and a minute-taker who only listens when named" depth="standard"}
-[Chapter 5, Lesson 5](lesson:rom-pla-pal) already built big ROMs from small ones: chips stand **side by
-side** for wider words and **take turns** for more words, with a decoder on the high address bits picking
-the row. Everything there carries over to RAM; what is new is that a RAM is also **written**, and its data
+[Chapter 5, Lesson 5](lesson:rom-pla-pal) already built big ROMs from small ones: chips stand
+**side by side** for wider words and **take turns** for more words, with a decoder on the high
+address bits picking the row.
+
+Everything there carries over to RAM; what is new is that a RAM is also **written**, and its data
 pins are both inputs and outputs on one shared bus.
 
-Think of a meeting with one microphone. Many people sit at the table (the chips), but only the one who
-has been handed the microphone may speak (only the selected chip drives the data bus); everyone else is
-silent, not shouting "nothing" (their outputs are **high-impedance**, neither 0 nor 1). When the chair
-says "write this down" (the **write enable**), the instruction is heard by the whole room, yet only the
-people whose name was called (the selected row's chip select) pick up their pens. And while the chair is
-dictating, nobody else may talk at the same time: during a write the chips' **output enables** must be
-off, or a chip and the processor would drive the same wire to opposite values.
+Think of a meeting with one microphone. Many people sit at the table (the chips), but only the
+one who has been handed the microphone may speak (only the selected chip drives the data bus);
+everyone else is silent, not shouting "nothing" (their outputs are **high-impedance**, neither 0
+nor 1).
+
+When the chair says "write this down" (the **write enable**), the instruction is heard by the
+whole room, yet only the people whose name was called (the selected row's chip select) pick up
+their pens.
+
+And while the chair is dictating, nobody else may talk at the same time: during a write the
+chips' **output enables** must be off, or a chip and the processor would drive the same wire to
+opposite values.
 :::
 
 :::note{#ram-control title="What changes for RAM: chip select, write enable, output enable" depth="standard"}
@@ -399,12 +441,13 @@ In a chip grid built from RAM chips:
   high-impedance. In a write, the processor drives it, $\overline{OE}$ is inactive on every chip, and
   only the selected row latches the value when $\overline{WE}$ goes active.
 
-**Why the decoder must raise exactly one output:** if two rows were selected together, both would drive
-the bus in a read (**bus contention**: one chip pulling a wire to 0 while another pulls it to 1, which
-gives a garbage value and wastes current) and both would store the value in a write. With no row
-selected the bus floats and a read returns garbage. That is why a chip-select decoder has one output
-active for every address it decodes, and why the unused outputs of a partly used decoder are dangerous
-addresses, not harmless ones.
+**Why the decoder must raise exactly one output:** if two rows were selected together, both would
+drive the bus in a read (**bus contention**: one chip pulling a wire to 0 while another pulls it
+to 1, which gives a garbage value and wastes current) and both would store the value in a write.
+
+With no row selected the bus floats and a read returns garbage. That is why a chip-select decoder
+has one output active for every address it decodes, and why the unused outputs of a partly used
+decoder are dangerous addresses, not harmless ones.
 :::
 
 :::definition{#word-expansion term="Word-size (width) expansion" depth="standard"}
@@ -444,11 +487,12 @@ $\frac{65\,536 \cdot 16}{16\,384 \cdot 8} = 8$ and the formula gives $4 \times 2
 :::
 
 :::theorem{#expansion-theorem name="The chip grid is a W × B memory" depth="standard"}
-In the grid above, with the low $\log_2 w$ address bits to every chip and a decoder on the high bits
-enabling one row, every system address $a < W$ selects **exactly one** row, and inside it the same word
-$a \bmod w$ of every chip; the columns together store all $B$ bits. So the grid behaves exactly like one
-$W \times B$ memory: a write to address $a$ followed by a read of $a$ returns the written word, and writes
-to other addresses never disturb it.
+In the grid above, with the low $\log_2 w$ address bits to every chip and a decoder on the high
+bits enabling one row, every system address $a < W$ selects **exactly one** row, and inside it
+the same word $a \bmod w$ of every chip; the columns together store all $B$ bits.
+
+So the grid behaves exactly like one $W \times B$ memory: a write to address $a$ followed by a
+read of $a$ returns the written word, and writes to other addresses never disturb it.
 :::
 
 :::proof{#proof-expansion of="the expansion theorem" depth="standard"}
@@ -469,13 +513,15 @@ every address and reads them all back.
 :::
 
 :::trap{#trap-decoder-width title="A decoder for width expansion" depth="standard"}
-For $1\text{K} \times 8$ from two $1\text{K} \times 4$ chips the expected wrong answer is "a 1 : 2 decoder picks the
-chip". Both chips must answer **every** access, one with the high nibble and one with the low nibble, so
-there is nothing to choose and no decoder. A decoder appears only when **words** are added. A second
-slip is to drive the decoder with the **low** address bits: consecutive addresses would then hop from
-chip to chip. That is a legitimate design (low-order interleaving, a COA topic), but it is not the
-standard "each chip holds a block of consecutive addresses" layout that questions mean unless they
-say otherwise.
+For $1\text{K} \times 8$ from two $1\text{K} \times 4$ chips the expected wrong answer is "a 1 :
+2 decoder picks the chip". Both chips must answer **every** access, one with the high nibble and
+one with the low nibble, so there is nothing to choose and no decoder. A decoder appears only
+when **words** are added.
+
+A second slip is to drive the decoder with the **low** address bits: consecutive addresses would
+then hop from chip to chip. That is a legitimate design (low-order interleaving, a COA topic),
+but it is not the standard "each chip holds a block of consecutive addresses" layout that
+questions mean unless they say otherwise.
 :::
 
 ### Worked examples: expansion
@@ -617,11 +663,13 @@ leaves decoder outputs unused.
 ## Address maps: which chip answers which address
 
 :::intuition{#map-intuition title="Reading the row number off the top digits" depth="standard"}
-Once the high address bits pick the row, every row owns one **block** of consecutive addresses, and the
-blocks sit end to end. In hexadecimal this is easy to see, because a chip of $16\text{K} = 2^{14}$ words
-spans exactly `4000` hex addresses: row 0 owns `0000–3FFF`, row 1 owns `4000–7FFF`, and so on. To find
-which chip holds an address you do not need to divide anything: look at the top bits, and they **are**
-the row number; the remaining bits are the offset inside the chip.
+Once the high address bits pick the row, every row owns one **block** of consecutive addresses,
+and the blocks sit end to end. In hexadecimal this is easy to see, because a chip of
+$16\text{K} = 2^{14}$ words spans exactly `4000` hex addresses: row 0 owns `0000–3FFF`, row 1
+owns `4000–7FFF`, and so on.
+
+To find which chip holds an address you do not need to divide anything: look at the top bits, and
+they **are** the row number; the remaining bits are the offset inside the chip.
 :::
 
 :::definition{#address-map term="Address map" depth="standard"}
@@ -630,19 +678,23 @@ addresses it answers. With rows of $w = 2^m$ words starting at address 0, row $q
 $$
 q \cdot w \quad \text{to} \quad (q + 1)\,w - 1,
 $$
-and a system address $a$ lives in row $q = \lfloor a / w \rfloor$ (the bits above bit $m - 1$) at offset
-$s = a \bmod w$ (the low $m$ bits). With **full decoding** every address bit takes part, so each word has
-exactly one address. With **incomplete** (partial) decoding some high bits are ignored by the chip
-select: then every ignored bit doubles the number of addresses at which the same chip appears. These
-extra copies are called **aliases** (or images, or fold-back addresses).
+and a system address $a$ lives in row $q = \lfloor a / w \rfloor$ (the bits above bit $m - 1$) at
+offset $s = a \bmod w$ (the low $m$ bits). With **full decoding** every address bit takes part,
+so each word has exactly one address.
+
+With **incomplete** (partial) decoding some high bits are ignored by the chip select: then every
+ignored bit doubles the number of addresses at which the same chip appears. These extra copies
+are called **aliases** (or images, or fold-back addresses).
 :::
 
 :::intuition{#alias-intuition title="A receptionist who ignores part of the number" depth="standard"}
-Suppose shelf numbers have four digits: the first says which bookcase, the last two which shelf in it,
-and the second digit should say which wing of the library. A lazy receptionist reads only the first
-digit and skips the second. Requests for 8023, 8123, 8223, …, 8923 all go to bookcase 8, and bookcase 8
-only ever looks at the last two digits, "23". One shelf now answers to ten different numbers, and a book
-put there under 8123 can be fetched again under 8923.
+Suppose shelf numbers have four digits: the first says which bookcase, the last two which shelf
+in it, and the second digit should say which wing of the library. A lazy receptionist reads only
+the first digit and skips the second.
+
+Requests for 8023, 8123, 8223, …, 8923 all go to bookcase 8, and bookcase 8 only ever looks at
+the last two digits, "23". One shelf now answers to ten different numbers, and a book put there
+under 8123 can be fetched again under 8923.
 
 Every digit the receptionist ignores multiplies the numbers that reach one shelf by the number of values
 that digit can take; in binary, by 2. That is all partial decoding is: the chip-select logic does not
@@ -666,15 +718,19 @@ $2^{\,n-m-d}$ addresses. With full decoding, $d = n - m$, and the count is $2^0 
 :::
 
 :::trap{#trap-alias title="Assuming one copy under partial decoding" depth="standard"}
-A $4\text{K}$ chip on a 16-bit bus whose chip select is just $A_{15}$ looks as if it lives at `8000–8FFF`.
-It also answers at `9000`, `A000`, …, `F000`: bits $A_{14}A_{13}A_{12}$ are ignored, so there are $2^3 = 8$
-copies. The expected wrong answer to "how many addresses access the first word?" is 1; the right one is 8.
-Partial decoding is cheaper (fewer gates) and harmless only if the software never uses the aliases.
+A $4\text{K}$ chip on a 16-bit bus whose chip select is just $A_{15}$ looks as if it lives at
+`8000–8FFF`. It also answers at `9000`, `A000`, …, `F000`: bits $A_{14}A_{13}A_{12}$ are ignored,
+so there are $2^3 = 8$ copies.
 
-Computer Organisation also asks the reverse question (cse-2019-cs-2, for example): given the gates that
-drive a chip select, what range of addresses enables the chip? Read off the high bits the gates force
-to 0 or 1, let every bit the gates do not see run through all its values, and let the chip's own address
-bits run from all 0s to all 1s.
+The expected wrong answer to "how many addresses access the first word?" is 1; the right one is
+8. Partial decoding is cheaper (fewer gates) and harmless only if the software never uses the
+aliases.
+
+Computer Organisation also asks the reverse question (cse-2019-cs-2, for example): given the
+gates that drive a chip select, what range of addresses enables the chip?
+
+Read off the high bits the gates force to 0 or 1, let every bit the gates do not see run through
+all its values, and let the chip's own address bits run from all 0s to all 1s.
 :::
 
 ### Worked examples: address maps

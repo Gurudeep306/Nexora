@@ -18,27 +18,34 @@ sources:
 updated: "2026-10-19"
 ---
 
-A **multiplexer** (MUX) is a switch controlled by numbers: several data wires come in, one wire goes
-out, and a small binary number on the **select lines** decides which input is connected to the
-output. That is all it does, and yet it is the most examined block in GATE's combinational
-questions. The reason is that a switch which picks "input number $s$" is secretly a lookup table: put
-the right constants or variables on its data lines and it computes any Boolean function you like. This
-lesson builds the MUX from its equation, learns to read any MUX circuit (single, enabled, cascaded),
-then turns the idea around and uses a MUX to **implement** functions with the implementation table,
-builds big MUXes out of small ones, shows that a 2:1 MUX on its own is a complete set of gates, and
-ends with the places where real hardware uses MUXes.
+A **multiplexer** (MUX) is a switch controlled by numbers: several data wires come in, one wire
+goes out, and a small binary number on the **select lines** decides which input is connected to
+the output. That is all it does, and yet it is the most examined block in GATE's combinational
+questions.
+
+The reason is that a switch which picks "input number $s$" is secretly a lookup table: put the
+right constants or variables on its data lines and it computes any Boolean function you like.
+
+This lesson builds the MUX from its equation, learns to read any MUX circuit (single, enabled,
+cascaded), then turns the idea around and uses a MUX to **implement** functions with the
+implementation table, builds big MUXes out of small ones, shows that a 2:1 MUX on its own is a
+complete set of gates, and ends with the places where real hardware uses MUXes.
 
 ## Where this fits
 
 [Lesson 1](lesson:combinational-design) gave the design procedure: specification, truth table,
-minimal expression, circuit. A MUX short-cuts that procedure, because the truth table itself can be
-wired onto it without minimising anything. The algebra underneath is **Shannon's expansion** from
+minimal expression, circuit. A MUX short-cuts that procedure, because the truth table itself can
+be wired onto it without minimising anything.
+
+The algebra underneath is **Shannon's expansion** from
 [Chapter 2, Lesson 2](lesson:boolean-laws): a MUX is that expansion made of wires. The MUX also
-appeared in [Chapter 2, Lesson 5](lesson:universal-gates) as a functionally complete block; here we
-prove it again in the form GATE asks about and add the cascades. [Lesson 3](lesson:decoders-encoders)
-meets the MUX's mirror image, the demultiplexer. The same MUXes later select registers and ALU results in a datapath (the
-register-select questions below), and the carry-select adder of Chapter 4 (arithmetic circuits) is a
-MUX choosing between two precomputed sums.
+appeared in [Chapter 2, Lesson 5](lesson:universal-gates) as a functionally complete block; here
+we prove it again in the form GATE asks about and add the cascades.
+
+[Lesson 3](lesson:decoders-encoders) meets the MUX's mirror image, the demultiplexer. The same
+MUXes later select registers and ALU results in a datapath (the register-select questions below),
+and the carry-select adder of Chapter 4 (arithmetic circuits) is a MUX choosing between two
+precomputed sums.
 
 :::table{#radar title="GATE radar: multiplexers" depth="quick"}
 | What | Detail |
@@ -57,17 +64,19 @@ MUX choosing between two precomputed sums.
 ## What a multiplexer does
 
 :::intuition{#mux-intuition title="A railway junction" depth="standard"}
-Picture four railway tracks merging into one line that leads to a station. A signal-box lever has four
-positions, numbered 0 to 3. Whatever position the lever is in, exactly one track is connected through
-to the station and the other three are blocked. Trains (bits) waiting on the blocked tracks simply do
-not get through. The lever does not care what the trains carry; it only decides **which** track is
-connected.
+Picture four railway tracks merging into one line that leads to a station. A signal-box lever has
+four positions, numbered 0 to 3. Whatever position the lever is in, exactly one track is
+connected through to the station and the other three are blocked.
 
-Now the lever is not turned by hand but by two binary signals, read together as a 2-bit number: 00
-means track 0, 01 track 1, 10 track 2, 11 track 3. That is a **4-to-1 multiplexer**. The tracks are the
-**data inputs** $I_0, \dots, I_3$, the lever is the pair of **select lines** $S_1 S_0$, and the station is
-the output $Y$. Everything in this lesson follows from one sentence: *the output equals the data input
-whose number is written on the select lines.*
+Trains (bits) waiting on the blocked tracks simply do not get through. The lever does not care
+what the trains carry; it only decides **which** track is connected.
+
+Now the lever is not turned by hand but by two binary signals, read together as a 2-bit number:
+00 means track 0, 01 track 1, 10 track 2, 11 track 3. That is a **4-to-1 multiplexer**.
+
+The tracks are the **data inputs** $I_0, \dots, I_3$, the lever is the pair of **select lines**
+$S_1 S_0$, and the station is the output $Y$. Everything in this lesson follows from one
+sentence: *the output equals the data input whose number is written on the select lines.*
 :::
 
 :::definition{#mux-def term="Multiplexer (2ⁿ:1 MUX)" depth="standard"}
@@ -81,10 +90,12 @@ So a 4:1 MUX with $S_1 S_0 = 10$ passes $I_2$, and an 8:1 MUX with $S_2 S_1 S_0 
 in use: "$2^n$-to-1", "$2^n \times 1$", "$2^n$-line to 1-line", "data selector". A 2:1 MUX has one select
 line $S$: $Y = I_0$ when $S = 0$ and $Y = I_1$ when $S = 1$.
 
-**Reading a figure.** In a drawing, the data inputs are numbered on the MUX body (0, 1, 2, …) and the
-select lines are labelled $S_1$, $S_0$ (or $A_1$, $A_0$, or simply "s"). The labels, not the position on
-the page, decide which line is the MSB. Some figures instead write "control signal 1 selects the upper
-input"; then that sentence is the definition and you follow it.
+**Reading a figure.** In a drawing, the data inputs are numbered on the MUX body (0, 1, 2, …) and
+the select lines are labelled $S_1$, $S_0$ (or $A_1$, $A_0$, or simply "s").
+
+The labels, not the position on the page, decide which line is the MSB. Some figures instead
+write "control signal 1 selects the upper input"; then that sentence is the definition and you
+follow it.
 :::
 
 :::theorem{#mux-equation name="The MUX equation" depth="standard"}
@@ -138,11 +149,14 @@ Before trusting a printed MUX table, check one row with $S = 0$ and $I_0 \ne I_1
 :::
 
 :::intuition{#gate-level-intuition title="One gatekeeper per track" depth="standard"}
-Back at the junction, give every track its own gatekeeper. Each gatekeeper looks at the lever and opens
-the gate only when the lever points at **that** track; a closed gate passes nothing (a 0). Behind the
-gates the tracks merge into one line, and since at most one gate is open, the line carries exactly that
-track's train. A gatekeeper is an AND gate (lever position AND data bit), and the merge is an OR gate. That
-is all the hardware inside a MUX: one AND per data input, one OR, and a few inverters so that each
+Back at the junction, give every track its own gatekeeper. Each gatekeeper looks at the lever and
+opens the gate only when the lever points at **that** track; a closed gate passes nothing (a 0).
+
+Behind the gates the tracks merge into one line, and since at most one gate is open, the line
+carries exactly that track's train.
+
+A gatekeeper is an AND gate (lever position AND data bit), and the merge is an OR gate. That is
+all the hardware inside a MUX: one AND per data input, one OR, and a few inverters so that each
 gatekeeper can recognise its own lever position.
 :::
 
@@ -153,9 +167,11 @@ The equation is already a two-level circuit. A $2^n$:1 MUX built from gates has:
 - $2^n$ AND gates with $n + 1$ inputs each (one minterm of the selects and one data input);
 - one OR gate with $2^n$ inputs.
 
-A 2:1 MUX is 1 inverter, 2 two-input ANDs and 1 OR; a 4:1 MUX is 2 inverters, 4 three-input ANDs and one
-4-input OR. Built as NAND–NAND (Chapter 3, Lesson 4), the AND–OR part becomes $2^n + 1$ NAND gates, so a
-$2^n$:1 MUX costs $2^n + n + 1$ gates when NAND gates may have as many inputs as needed: 7 for a 4:1 MUX.
+A 2:1 MUX is 1 inverter, 2 two-input ANDs and 1 OR; a 4:1 MUX is 2 inverters, 4 three-input ANDs
+and one 4-input OR. Built as NAND–NAND (Chapter 3, Lesson 4), the AND–OR part becomes $2^n + 1$
+NAND gates, so a $2^n$:1 MUX costs $2^n + n + 1$ gates when NAND gates may have as many inputs as
+needed: 7 for a 4:1 MUX.
+
 With only 2-input gates the count is larger, because each wide AND and the wide OR must be split.
 :::
 
@@ -180,12 +196,16 @@ registers need $\lceil \log_2 32 \rceil = 5$ select lines, not 32 and not 16.
 :::
 
 :::intuition{#enable-intuition title="The junction's master gate" depth="standard"}
-Add one more control to the railway junction: a **master gate** between the merge point and the station.
-With the master gate open, the junction works as before. With it shut, no train reaches the station,
-whatever the lever says and whatever waits on the tracks. The station then sees "nothing arriving", and
-on a logic wire "nothing" is a 0. That master gate is the enable input. It matters in two ways: in a
-circuit where a variable drives the enable, every row that shuts the gate is a 0 of the function; and two
-junctions with master gates can share one station, because only the open one ever sends a train.
+Add one more control to the railway junction: a **master gate** between the merge point and the
+station. With the master gate open, the junction works as before.
+
+With it shut, no train reaches the station, whatever the lever says and whatever waits on the
+tracks. The station then sees "nothing arriving", and on a logic wire "nothing" is a 0. That
+master gate is the enable input.
+
+It matters in two ways: in a circuit where a variable drives the enable, every row that shuts the
+gate is a 0 of the function; and two junctions with master gates can share one station, because
+only the open one ever sends a train.
 :::
 
 :::definition{#mux-enable term="The enable input" depth="standard"}
@@ -194,10 +214,13 @@ normally; when it is **disabled its output is forced to 0**, whatever the data a
 $$
 Y = E \cdot \sum_i m_i(S)\, I_i = E\,(S_1'S_0' I_0 + S_1'S_0 I_1 + S_1 S_0' I_2 + S_1 S_0 I_3).
 $$
-In gates, $E$ is one more input on every AND gate. An **active-low** enable, drawn with a bubble and
-written $\overline{E}$ or $\overline{EN}$, enables the MUX when it is **0**: if the pin is driven by a signal
-$G$, then $Y = G' \cdot \sum_i m_i(S)\, I_i$, so the complement of the wire's value multiplies the sum. Enables let several MUXes share an output (only
-the enabled one contributes) and let two small MUXes and an OR gate act as one bigger MUX.
+In gates, $E$ is one more input on every AND gate. An **active-low** enable, drawn with a bubble
+and written $\overline{E}$ or $\overline{EN}$, enables the MUX when it is **0**: if the pin is
+driven by a signal $G$, then $Y = G' \cdot \sum_i m_i(S)\, I_i$, so the complement of the wire's
+value multiplies the sum.
+
+Enables let several MUXes share an output (only the enabled one contributes) and let two small
+MUXes and an OR gate act as one bigger MUX.
 
 **Why 0 and not "nothing".** A disabled gate-level MUX has every AND gate held at 0, so the OR gate
 outputs 0. (A MUX with a **three-state** output instead disconnects, "high impedance"; GATE's MUX
@@ -207,21 +230,30 @@ questions use the ordinary output, and a three-state output is always said expli
 :::viz{#mux-enable-expand-viz spec="mux-enable-expand" mode="animate" depth="standard"}
 :::
 
-The animation builds an 8:1 MUX from two 4:1 MUXes that share the select lines $S_1 S_0$. The upper MUX
-holds $I_0 \dots I_3$ and is enabled by $S_2'$; the lower one holds $I_4 \dots I_7$ and is enabled by $S_2$; an OR
-gate joins their outputs. For each value of $S_2$ exactly one MUX is enabled, and the disabled one outputs
-0, so the OR passes the enabled MUX's choice: $S_2$ picks the half, $S_1 S_0$ the input within it. Watch the
-disabled MUX's output sit at 0 whatever its data inputs hold; if a disabled MUX output 1 instead, the OR
-would be stuck at 1. The worked example below traces one select value through this circuit.
+The animation builds an 8:1 MUX from two 4:1 MUXes that share the select lines $S_1 S_0$. The
+upper MUX holds $I_0 \dots I_3$ and is enabled by $S_2'$; the lower one holds $I_4 \dots I_7$ and
+is enabled by $S_2$; an OR gate joins their outputs.
+
+For each value of $S_2$ exactly one MUX is enabled, and the disabled one outputs 0, so the OR
+passes the enabled MUX's choice: $S_2$ picks the half, $S_1 S_0$ the input within it.
+
+Watch the disabled MUX's output sit at 0 whatever its data inputs hold; if a disabled MUX output
+1 instead, the OR would be stuck at 1. The worked example below traces one select value through
+this circuit.
 
 :::trap{#trap-enable title="A disabled row is 0, not a don't-care" depth="standard"}
-When the enable is driven by one of the variables, half of the rows switch the MUX off. Those rows are
-**0s of the function**, not don't-cares and not "whatever the selected data input is". The wrong answers
-examiners plant come from forgetting the enable (reading only the data inputs) or from treating the
-disabled rows as free. In GATE 2002 the enable is $z'$, so every row with $z = 1$ gives 0. With $z = 0$ the
-select bit $A_0 = z$ is 0, so only $I_0$ and $I_2$ can be chosen, and $I_2 = y$ is chosen only when $y = 0$
-(the other select bit is $A_1 = y'$), which makes it 0. Only $I_0 = x$, chosen when $y = 1$, can give a 1:
-$f = xy\overline{z}$. Also check the polarity: a bubble on the enable pin flips which rows are switched off.
+When the enable is driven by one of the variables, half of the rows switch the MUX off. Those
+rows are **0s of the function**, not don't-cares and not "whatever the selected data input is".
+
+The wrong answers examiners plant come from forgetting the enable (reading only the data inputs)
+or from treating the disabled rows as free. In GATE 2002 the enable is $z'$, so every row with
+$z = 1$ gives 0.
+
+With $z = 0$ the select bit $A_0 = z$ is 0, so only $I_0$ and $I_2$ can be chosen, and $I_2 = y$
+is chosen only when $y = 0$ (the other select bit is $A_1 = y'$), which makes it 0.
+
+Only $I_0 = x$, chosen when $y = 1$, can give a 1: $f = xy\overline{z}$. Also check the polarity:
+a bubble on the enable pin flips which rows are switched off.
 :::
 
 ### Worked examples: the MUX, its selects and its enable
@@ -312,11 +344,12 @@ Select lines $= \lceil \log_2 N \rceil$. A disabled MUX outputs 0, so enable-off
 
 :::intuition{#reading-intuition title="Ask the selects first" depth="standard"}
 Faced with a MUX circuit, do not start writing the full equation. Ask the select lines a question
-instead: "which data input are you choosing right now?" For each setting of the selects the answer is
-one wire, and that wire carries something simple: a constant, a variable, a complement. The function
-is then a short list of cases: "when $A = 0, B = 0$ the output is $C$; when $A = 0, B = 1$ it is $C'$; …".
-Writing those cases back as one expression is the MUX equation; reading them off a truth table is even
-quicker.
+instead: "which data input are you choosing right now?" For each setting of the selects the
+answer is one wire, and that wire carries something simple: a constant, a variable, a complement.
+
+The function is then a short list of cases: "when $A = 0, B = 0$ the output is $C$; when
+$A = 0, B = 1$ it is $C'$; …". Writing those cases back as one expression is the MUX equation;
+reading them off a truth table is even quicker.
 :::
 
 :::definition{#mux-analysis term="Method: reading a MUX circuit" depth="standard"}
@@ -332,16 +365,20 @@ quicker.
 :::
 
 :::trick{#trick-case-split title="Case-split on the selects instead of expanding" depth="standard"}
-For a 4:1 MUX with $S_1 = A$, $S_0 = B$ and data $I_0 \dots I_3$, the function is $A'B'I_0 + A'BI_1 + AB'I_2 + ABI_3$.
-Instead of multiplying out, write a four-line table: $AB = 00 \to I_0$, $01 \to I_1$, $10 \to I_2$,
-$11 \to I_3$. Each line covers two rows of the 3-variable truth table (the two values of the remaining
-variable), so the table fills itself in: a data input $C$ gives (0, 1) on its two rows, $C'$ gives (1, 0),
-1 gives (1, 1) and 0 gives (0, 0).
+For a 4:1 MUX with $S_1 = A$, $S_0 = B$ and data $I_0 \dots I_3$, the function is
+$A'B'I_0 + A'BI_1 + AB'I_2 + ABI_3$. Instead of multiplying out, write a four-line table:
+$AB = 00 \to I_0$, $01 \to I_1$, $10 \to I_2$, $11 \to I_3$.
 
-**Why it works:** this is the MUX equation evaluated one select value at a time; exactly one term is
-alive in each case. **When it fails:** when a select line is driven by an expression rather than a
-plain variable (a cascade or an inverted select), the cases are no longer the rows of the truth table in
-order; then first tabulate the select value for every row, and only then read the chosen input.
+Each line covers two rows of the 3-variable truth table (the two values of the remaining
+variable), so the table fills itself in: a data input $C$ gives (0, 1) on its two rows, $C'$
+gives (1, 0), 1 gives (1, 1) and 0 gives (0, 0).
+
+**Why it works:** this is the MUX equation evaluated one select value at a time; exactly one term
+is alive in each case.
+
+**When it fails:** when a select line is driven by an expression rather than a plain variable (a
+cascade or an inverted select), the cases are no longer the rows of the truth table in order;
+then first tabulate the select value for every row, and only then read the chosen input.
 :::
 
 :::definition{#mux-cascade term="Cascades: a MUX output driving another MUX" depth="standard"}
@@ -364,9 +401,11 @@ variables that is 8 rows, under a minute.
 
 :::intuition{#if-else-intuition title="A fork in the road, decided by a sign" depth="standard"}
 A traveller reaches a fork with a sign: "if the bridge is open, take the left road, otherwise the
-right". The traveller does not remember earlier signs and does not wait; the moment the sign changes, the
-choice changes. A 2:1 MUX is that fork: the condition is the select line, the two roads are the two data
-inputs. So whenever a specification or a piece of code reads "if … then this, else that", with both
+right". The traveller does not remember earlier signs and does not wait; the moment the sign
+changes, the choice changes.
+
+A 2:1 MUX is that fork: the condition is the select line, the two roads are the two data inputs.
+So whenever a specification or a piece of code reads "if … then this, else that", with both
 branches producing a value from the present inputs, the hardware is a MUX.
 :::
 
@@ -376,25 +415,33 @@ $$
 y = x\,a + x'\,b \;=\; \texttt{if } (x = 1)\ y = a\ \texttt{else}\ y = b .
 $$
 So any specification of the form "if a condition holds, output this, otherwise output that" is a
-2:1 MUX, and a `switch` (case) statement on an $n$-bit value is a $2^n$:1 MUX. The condition goes on the
-select line, the two (or $2^n$) alternatives go on the data lines, and the output is the variable being
-assigned. Nothing is stored: the output changes as soon as $x$, $a$ or $b$ change, so it is
-combinational, not a flip-flop. This is also the hardware form of the C expression `x ? a : b`.
+2:1 MUX, and a `switch` (case) statement on an $n$-bit value is a $2^n$:1 MUX.
+
+The condition goes on the select line, the two (or $2^n$) alternatives go on the data lines, and
+the output is the variable being assigned.
+
+Nothing is stored: the output changes as soon as $x$, $a$ or $b$ change, so it is combinational,
+not a flip-flop. This is also the hardware form of the C expression `x ? a : b`.
 :::
 
 :::trap{#trap-input-convention title="Which input does select 1 choose?" depth="standard"}
-The usual convention is $Y = S'I_0 + SI_1$, with $I_0$ drawn on top. GATE does not always follow it, and it
-always says so when it does not: 2001 defines its MUX by the equation $ac' + bc$ (input $a$ for $c = 0$),
-IT 2005 says "control signal 1 selects the upper input", IT 2007 labels the inputs 1 and 0 on the figure.
-Read that sentence or those labels **before** anything else and write the MUX's equation in the question's
-own letters. Using the textbook convention against the figure's swaps every pair of data inputs and
-silently builds a different function, so the option you "verify" is not the circuit on the page.
+The usual convention is $Y = S'I_0 + SI_1$, with $I_0$ drawn on top. GATE does not always follow
+it, and it always says so when it does not: 2001 defines its MUX by the equation $ac' + bc$
+(input $a$ for $c = 0$), IT 2005 says "control signal 1 selects the upper input", IT 2007 labels
+the inputs 1 and 0 on the figure.
+
+Read that sentence or those labels **before** anything else and write the MUX's equation in the
+question's own letters. Using the textbook convention against the figure's swaps every pair of
+data inputs and silently builds a different function, so the option you "verify" is not the
+circuit on the page.
 :::
 
 :::trap{#trap-if-else-ff title="'If' does not mean memory" depth="quick"}
-Seeing a piece of code with `if`, students reach for a flip-flop or a latch ("it remembers which branch
-was taken"). A flip-flop is needed only when the output must keep a value after its inputs change, for
-example "if the clock rises, $y$ = $a$, otherwise $y$ keeps its old value". When **both** branches assign
+Seeing a piece of code with `if`, students reach for a flip-flop or a latch ("it remembers which
+branch was taken").
+
+A flip-flop is needed only when the output must keep a value after its inputs change, for example
+"if the clock rises, $y$ = $a$, otherwise $y$ keeps its old value". When **both** branches assign
 a value from the current inputs, the block is a MUX.
 :::
 
@@ -527,15 +574,19 @@ the whole output, and a 2:1 MUX is exactly if–then–else.
 ## Implementing functions with a MUX
 
 :::intuition{#implement-intuition title="A MUX is a lookup table with a hole in each slot" depth="standard"}
-Put the variables $A$, $B$, $C$ on the three select lines of an 8:1 MUX. Each row of the truth table now
-chooses its own data input: row 000 chooses $I_0$, row 101 chooses $I_5$. If you wire $I_5$ to 1 the
-function is 1 on row 101; wire it to 0 and it is 0. So copying the truth table's output column onto the
-data lines builds any 3-variable function with no gates at all: the MUX has become a lookup table.
+Put the variables $A$, $B$, $C$ on the three select lines of an 8:1 MUX. Each row of the truth
+table now chooses its own data input: row 000 chooses $I_0$, row 101 chooses $I_5$.
 
-Now be thriftier. Use a 4:1 MUX with only $A$, $B$ on the selects. Each data input now serves **two**
-rows, $C = 0$ and $C = 1$. On those two rows the function can be 0, 0 (wire a 0), 1, 1 (wire a 1), 0, 1
-(wire $C$) or 1, 0 (wire $C'$). Those four cases cover every possibility, so a half-size MUX still does
-every function, as long as $C'$ is available. That small observation is the whole method.
+If you wire $I_5$ to 1 the function is 1 on row 101; wire it to 0 and it is 0. So copying the
+truth table's output column onto the data lines builds any 3-variable function with no gates at
+all: the MUX has become a lookup table.
+
+Now be thriftier. Use a 4:1 MUX with only $A$, $B$ on the selects. Each data input now serves
+**two** rows, $C = 0$ and $C = 1$.
+
+On those two rows the function can be 0, 0 (wire a 0), 1, 1 (wire a 1), 0, 1 (wire $C$) or 1, 0
+(wire $C'$). Those four cases cover every possibility, so a half-size MUX still does every
+function, as long as $C'$ is available. That small observation is the whole method.
 :::
 
 :::definition{#mux-implement term="Implementing f on a MUX: the two cases" depth="standard"}
@@ -600,15 +651,19 @@ here because $x$ is the MSB of the minterm number; in general, compute each cell
 :::
 
 :::trick{#trick-residue-read title="Reading a residue at a glance" depth="standard"}
-For each data input, look at the two rows it serves (residue variable 0, then 1) and read the pair
-as a tiny truth table of $x$: **same value → that constant; follows $x$ (0, 1) → $x$; opposite of $x$
-(1, 0) → $x'$.** No table drawing is needed when the function is given as a truth table: pair up the rows
-that differ only in $x$ and read each pair.
+For each data input, look at the two rows it serves (residue variable 0, then 1) and read the
+pair as a tiny truth table of $x$: **same value → that constant; follows $x$ (0, 1) → $x$;
+opposite of $x$ (1, 0) → $x'$.**
 
-**Why it works:** the residue on $I_s$ is the cofactor $f(s, x)$, a function of the single variable $x$, and
-the four one-variable functions are exactly $0, 1, x, x'$. **When it fails:** with don't-cares a pair
-like (X, 1) can be read as 1 or as $x$; choose whichever saves an inverter. With two residue variables
-(fewer selects) the pair becomes a 4-row column and must be minimised as a 2-variable function.
+No table drawing is needed when the function is given as a truth table: pair up the rows that
+differ only in $x$ and read each pair.
+
+**Why it works:** the residue on $I_s$ is the cofactor $f(s, x)$, a function of the single
+variable $x$, and the four one-variable functions are exactly $0, 1, x, x'$.
+
+**When it fails:** with don't-cares a pair like (X, 1) can be read as 1 or as $x$; choose
+whichever saves an inverter. With two residue variables (fewer selects) the pair becomes a 4-row
+column and must be minimised as a 2-variable function.
 :::
 
 :::theorem{#shannon-mux name="Any n-variable function on a 2ⁿ⁻¹:1 MUX with one inverter" depth="standard"}
@@ -670,12 +725,16 @@ inputs, never the function, so pick the one that is cheapest:
 :::
 
 :::definition{#impl-fewer term="Fewer selects: gates on the data lines" depth="standard"}
-With $n - k$ selects, each data input carries a cofactor of $f$ in $k$ variables, built from gates.
-**Majority on a 2:1 MUX.** $f(x, y, z) = xy + yz + zx$ with select $z$: for $z = 0$, $f = xy$; for $z = 1$, $f = x + y$. So
-$I_0 = xy$ (an AND gate) and $I_1 = x + y$ (an OR gate). **A function selector** works the same way: a
-4:1 MUX whose selects are control bits $C_1 C_0$ and whose data inputs are the outputs of gates computing
-$\overline{A + B}$, $A + B$, $A \oplus B$ and $AB$ chooses which operation reaches the output (one OR gate
-feeds both $I_1$ and, through one inverter, $I_0$).
+With $n - k$ selects, each data input carries a cofactor of $f$ in $k$ variables, built from
+gates.
+
+**Majority on a 2:1 MUX.** $f(x, y, z) = xy + yz + zx$ with select $z$: for $z = 0$, $f = xy$;
+for $z = 1$, $f = x + y$. So $I_0 = xy$ (an AND gate) and $I_1 = x + y$ (an OR gate).
+
+**A function selector** works the same way: a 4:1 MUX whose selects are control bits $C_1 C_0$
+and whose data inputs are the outputs of gates computing $\overline{A + B}$, $A + B$,
+$A \oplus B$ and $AB$ chooses which operation reaches the output (one OR gate feeds both $I_1$
+and, through one inverter, $I_0$).
 
 The cost is the gates on the data lines. The benefit is a smaller MUX, which matters when the MUX is
 the expensive part (a 2:1 MUX for a 3-variable function instead of a 4:1).
@@ -685,31 +744,40 @@ the expensive part (a 2:1 MUX for a 3-variable function instead of a 4:1).
 :::
 
 :::trap{#trap-select-order title="Swapping S₁ and S₀ permutes the data inputs" depth="standard"}
-The implementation table depends on **which variable is the MSB**. For $f(A, B, C) = \Sigma m(2, 3, 5, 6)$
-with $S_1 = A$, $S_0 = B$ the data inputs are $(0, 1, C, C')$; with $S_1 = B$, $S_0 = A$ they are
-$(0, C, 1, C')$: $I_1$ and $I_2$ trade places, because the select value 01 now means $B = 0, A = 1$. Using the
-first table on the second wiring builds a different function. In GATE 2023, the two 4:1 MUXes have
-$S_1 = A$ and $S_0 = C$ (and $B$ on the final 2:1 MUX), so the data inputs follow the order $AC = 00, 01, 10,
-11$, not $AB$. Always write the select order next to the table's column headings.
+The implementation table depends on **which variable is the MSB**. For
+$f(A, B, C) = \Sigma m(2, 3, 5, 6)$ with $S_1 = A$, $S_0 = B$ the data inputs are
+$(0, 1, C, C')$; with $S_1 = B$, $S_0 = A$ they are $(0, C, 1, C')$: $I_1$ and $I_2$ trade
+places, because the select value 01 now means $B = 0, A = 1$.
+
+Using the first table on the second wiring builds a different function. In GATE 2023, the two 4:1
+MUXes have $S_1 = A$ and $S_0 = C$ (and $B$ on the final 2:1 MUX), so the data inputs follow the
+order $AC = 00, 01, 10, 11$, not $AB$. Always write the select order next to the table's column
+headings.
 :::
 
 :::trick{#trick-option-rows title="Kill each wrong wiring with one row" depth="standard"}
-When the options are four wirings of the same MUX (GATE 2021, 2023), do not build the whole table for each.
-Build it once for the selects the options use, then compare position by position, or test each option
-on a single row where it disagrees with $f$. In 2021, row 0 ($x = y = z = 0$, a 1 of $f$) reaches $I_0$ with
-$x = 0$, so any option with $I_0 = x$ is out; row 4 removes $I_0 = x'$; row 2 removes $I_2 = x'$.
+When the options are four wirings of the same MUX (GATE 2021, 2023), do not build the whole table
+for each. Build it once for the selects the options use, then compare position by position, or
+test each option on a single row where it disagrees with $f$.
 
-**Why it works:** every row reaches exactly one data input, so one row checks one data input at one value
-of the residue variable. **When it fails:** if two options differ only on a data input that the rows you
-tested never reach (for example a data line that only serves don't-care rows), both survive; then test a
-row for that input as well.
+In 2021, row 0 ($x = y = z = 0$, a 1 of $f$) reaches $I_0$ with $x = 0$, so any option with
+$I_0 = x$ is out; row 4 removes $I_0 = x'$; row 2 removes $I_2 = x'$.
+
+**Why it works:** every row reaches exactly one data input, so one row checks one data input at
+one value of the residue variable.
+
+**When it fails:** if two options differ only on a data input that the rows you tested never
+reach (for example a data line that only serves don't-care rows), both survive; then test a row
+for that input as well.
 :::
 
 :::trap{#trap-residue-complement title="A residue x′ needs an inverter" depth="quick"}
 If a column reads (1, 0) the data input must be $x'$. When the question says "without additional
-hardware" or offers only $x$ on the wires, that column cannot be made, and you must pick another residue
-variable (or another option). Writing $x$ where $x'$ is needed is the most common slip in implementation
-tables; a single row check catches it: at $x = 0$ the data line must carry 1.
+hardware" or offers only $x$ on the wires, that column cannot be made, and you must pick another
+residue variable (or another option).
+
+Writing $x$ where $x'$ is needed is the most common slip in implementation tables; a single row
+check catches it: at $x = 0$ the data line must carry 1.
 :::
 
 ### Worked examples: implementing functions
@@ -850,11 +918,13 @@ selects that the candidate actually uses.
 ::::
 
 :::aside{#impl-vem title="The implementation table is a variable-entered map" depth="deep"}
-The residues of the implementation table are exactly the entries of a **variable-entered map** with the
-select variables on the map's axes and the residue variable written inside the cells
-([Chapter 3, Lesson 3](lesson:tabular-method)). A VEM is minimised by looping the cells that hold 1, $x$
-or $x'$; a MUX simply skips the minimisation and wires each cell's entry to its data input. That is why a
-MUX is attractive when a function has no small SOP: its cost does not depend on how well the map loops.
+The residues of the implementation table are exactly the entries of a **variable-entered map**
+with the select variables on the map's axes and the residue variable written inside the cells
+([Chapter 3, Lesson 3](lesson:tabular-method)).
+
+A VEM is minimised by looping the cells that hold 1, $x$ or $x'$; a MUX simply skips the
+minimisation and wires each cell's entry to its data input. That is why a MUX is attractive when
+a function has no small SOP: its cost does not depend on how well the map loops.
 :::
 
 :::note{#recap-implement title="Recap" depth="quick"}
@@ -866,20 +936,26 @@ gates on the data lines. The select order decides the column order.
 ## MUX trees: big multiplexers from small ones
 
 :::intuition{#tree-intuition title="A knockout tournament" depth="standard"}
-Sixteen players, and the courts hold four at a time. Round one: four groups of four, one winner each.
-Round two: the four winners play once more. Five matches, two rounds, one champion. A MUX tree is the
-same tournament: first-level MUXes each pick one candidate from their group of inputs, and the next
-level picks among the winners. The least significant select bits decide the winner inside each
-group; the most significant bits decide which group's winner reaches the output.
+Sixteen players, and the courts hold four at a time. Round one: four groups of four, one winner
+each. Round two: the four winners play once more. Five matches, two rounds, one champion.
+
+A MUX tree is the same tournament: first-level MUXes each pick one candidate from their group of
+inputs, and the next level picks among the winners. The least significant select bits decide the
+winner inside each group; the most significant bits decide which group's winner reaches the
+output.
 :::
 
 :::definition{#mux-tree term="An N:1 MUX from k:1 MUXes" depth="standard"}
-Split the $N$ inputs into consecutive groups of $k$ and give each group a $k:1$ MUX (level 1). Their
-outputs form a smaller list, split again into groups of $k$ (level 2), and so on until one MUX remains.
-With $k = 2^j$, each level uses $j$ select bits: **level 1 (the data side) takes the least significant
-bits**, and the last level (the output) takes the most significant bits. For 16:1 from 4:1 MUXes:
-level 1 has four MUXes on $S_1 S_0$ handling $I_0$–$I_3$, $I_4$–$I_7$, $I_8$–$I_{11}$, $I_{12}$–$I_{15}$, and level 2 has one
-MUX on $S_3 S_2$ choosing among their outputs.
+Split the $N$ inputs into consecutive groups of $k$ and give each group a $k:1$ MUX (level 1).
+Their outputs form a smaller list, split again into groups of $k$ (level 2), and so on until one
+MUX remains.
+
+With $k = 2^j$, each level uses $j$ select bits: **level 1 (the data side) takes the least
+significant bits**, and the last level (the output) takes the most significant bits.
+
+For 16:1 from 4:1 MUXes: level 1 has four MUXes on $S_1 S_0$ handling $I_0$–$I_3$, $I_4$–$I_7$,
+$I_8$–$I_{11}$, $I_{12}$–$I_{15}$, and level 2 has one MUX on $S_3 S_2$ choosing among their
+outputs.
 
 **Why the LSBs go first.** Inputs $I_0 \dots I_3$ share their high bits ($S_3 S_2 = 00$) and differ only in the low
 bits, so the low bits must choose within a group. (You may give the first level other select bits,
@@ -907,21 +983,26 @@ from $N$ signals to 1 removes $N - 1$, so $(N - 1)/(k - 1)$ MUXes, when every MU
 $16 + 4 + 1 = 21 = 63/3$. 32:1 from 4:1 is **not** a power of 4: $8 + 2 + 1 = 11$ (the last level is a 4:1 MUX
 with only two inputs used); the closed form would give $31/3$, not a whole number.
 
-**One refinement.** If a level leaves a **single** signal over (for example 5 signals into 2:1 MUXes), that
-signal needs no MUX of its own: it is wired straight to the next level, and the ceiling would count
-one MUX too many. With 4:1 MUXes and the sizes GATE uses (16, 32, 64, 128, 10 inputs) every leftover group
-has at least two signals, so the ceilings are exact.
+**One refinement.** If a level leaves a **single** signal over (for example 5 signals into 2:1
+MUXes), that signal needs no MUX of its own: it is wired straight to the next level, and the
+ceiling would count one MUX too many.
+
+With 4:1 MUXes and the sizes GATE uses (16, 32, 64, 128, 10 inputs) every leftover group has at
+least two signals, so the ceilings are exact.
 :::
 
 :::viz{#mux-tree-viz spec="mux-tree" mode="animate" depth="standard"}
 :::
 
 :::trap{#trap-tree-count title="Round up at every level" depth="standard"}
-Writing the count as $N/k + N/k^2 + \dots$ without ceilings is the classic slip: for 32:1 from 4:1 it
-gives $8 + 2 + 0.5 = 10.5$, and people answer 10 or 10.5. A MUX that is only half used is still a whole
-MUX: the answer is 11. Round **each level** up before dividing again: for 10:1 from 4:1 the levels are
-$\lceil 10/4 \rceil = 3$ and $\lceil 3/4 \rceil = 1$, total 4, while the unrounded sum $2.5 + 0.625 = 3.125$ is not a
-count of anything. The number of levels is exactly $\lceil \log_k N \rceil$ (2 here, 3 for 32:1 from 4:1).
+Writing the count as $N/k + N/k^2 + \dots$ without ceilings is the classic slip: for 32:1 from
+4:1 it gives $8 + 2 + 0.5 = 10.5$, and people answer 10 or 10.5. A MUX that is only half used is
+still a whole MUX: the answer is 11.
+
+Round **each level** up before dividing again: for 10:1 from 4:1 the levels are
+$\lceil 10/4 \rceil = 3$ and $\lceil 3/4 \rceil = 1$, total 4, while the unrounded sum
+$2.5 + 0.625 = 3.125$ is not a count of anything. The number of levels is exactly
+$\lceil \log_k N \rceil$ (2 here, 3 for 32:1 from 4:1).
 :::
 
 ### Worked examples: trees and sizing
@@ -1009,10 +1090,13 @@ total $(N - 1)/(k - 1)$ when $N$ is a power of $k$. LSB selects at the data side
 
 :::intuition{#universal-intuition title="A switch that can be told what to switch" depth="standard"}
 A 2:1 MUX chooses between two things. If one of the "things" is a constant, the MUX turns into a
-gate: "if $B$ then $A$ else 0" is $A$ AND $B$; "if $B$ then 1 else $A$" is $A$ OR $B$; "if $x$ then 0 else 1"
-is NOT $x$. Since AND and NOT together can build anything, a box of 2:1 MUXes and the two constants can
-build anything too. [Chapter 2, Lesson 5](lesson:universal-gates) stated this as a fact about functional
-completeness; here we prove it in the form GATE asks and learn to read the multi-MUX gate puzzles.
+gate: "if $B$ then $A$ else 0" is $A$ AND $B$; "if $B$ then 1 else $A$" is $A$ OR $B$; "if $x$
+then 0 else 1" is NOT $x$.
+
+Since AND and NOT together can build anything, a box of 2:1 MUXes and the two constants can build
+anything too. [Chapter 2, Lesson 5](lesson:universal-gates) stated this as a fact about
+functional completeness; here we prove it in the form GATE asks and learn to read the multi-MUX
+gate puzzles.
 :::
 
 :::definition{#mux-universal term="Gates from 2:1 MUXes with constants" depth="standard"}
@@ -1029,13 +1113,17 @@ Write $\text{MUX}(s;\ I_0, I_1) = s'I_0 + sI_1$. With the constants 0 and 1 and 
 | NOR $\overline{A + B}$ | two MUXes: $g = \text{MUX}(A;\ 1, 0) = A'$, then $\text{MUX}(B;\ g, 0)$ | $B'A'$ |
 | XOR $A \oplus B$ | $\text{MUX}(A;\ B, B')$, or two MUXes if $B'$ must be made | $A'B + AB'$ |
 
-One 2:1 MUX, with only the uncomplemented variables and constants, can make NOT, AND, OR, implication
-and inhibition, but not NAND, NOR, XOR or XNOR: each of those needs a complement that a single MUX cannot
-both produce and use. A **half adder** therefore takes two MUXes when $B'$ is available (carry
-$\text{MUX}(A;\ 0, B)$, sum $\text{MUX}(A;\ B, B')$) and three when the inverter must itself be a MUX. A
-**half subtractor** ($A - B$: difference $A \oplus B$, borrow $A'B$) needs only two, even without complements:
-borrow $= \text{MUX}(A;\ B, 0) = A'B$, and difference $= \text{MUX}(B;\ A, A'B)$, which reuses the borrow,
-because for $B = 1$ the borrow $A'B$ equals $A'$. The borrow line is the complement the XOR needed.
+One 2:1 MUX, with only the uncomplemented variables and constants, can make NOT, AND, OR,
+implication and inhibition, but not NAND, NOR, XOR or XNOR: each of those needs a complement that
+a single MUX cannot both produce and use.
+
+A **half adder** therefore takes two MUXes when $B'$ is available (carry $\text{MUX}(A;\ 0, B)$,
+sum $\text{MUX}(A;\ B, B')$) and three when the inverter must itself be a MUX.
+
+A **half subtractor** ($A - B$: difference $A \oplus B$, borrow $A'B$) needs only two, even
+without complements: borrow $= \text{MUX}(A;\ B, 0) = A'B$, and difference
+$= \text{MUX}(B;\ A, A'B)$, which reuses the borrow, because for $B = 1$ the borrow $A'B$ equals
+$A'$. The borrow line is the complement the XOR needed.
 :::
 
 :::theorem{#mux-complete-proof name="The 2:1 MUX with constants is functionally complete" depth="standard"}
@@ -1062,12 +1150,16 @@ all-0 input. By induction over the circuit, every line of a MUX-only circuit is 
 :::
 
 :::trap{#trap-mux-nand title="A constant cascade gives NAND, not OR" depth="standard"}
-A familiar sketch: MUX 1 with data $A$ and 0 and select $B$ makes $AB$; MUX 2 has constants on its data
-inputs and MUX 1's output on its select. With the usual convention ($I_0$ chosen when the select is 0),
-MUX 2 with $I_0 = 1$, $I_1 = 0$ outputs $(AB)' $, a **NAND**, and with $I_0 = 0$, $I_1 = 1$ it just repeats $AB$.
-Neither is $A + B$, which some notes write under this picture. OR needs a variable on a data line:
-$A + B = \text{MUX}(B;\ A, 1)$, one MUX. The conclusion "MUXes are complete" survives (NAND is complete), but
-an exam question that asks for "the function of the cascade" wants NAND.
+A familiar sketch: MUX 1 with data $A$ and 0 and select $B$ makes $AB$; MUX 2 has constants on
+its data inputs and MUX 1's output on its select.
+
+With the usual convention ($I_0$ chosen when the select is 0), MUX 2 with $I_0 = 1$, $I_1 = 0$
+outputs $(AB)' $, a **NAND**, and with $I_0 = 0$, $I_1 = 1$ it just repeats $AB$. Neither is
+$A + B$, which some notes write under this picture.
+
+OR needs a variable on a data line: $A + B = \text{MUX}(B;\ A, 1)$, one MUX. The conclusion
+"MUXes are complete" survives (NAND is complete), but an exam question that asks for "the
+function of the cascade" wants NAND.
 :::
 
 ### Worked examples: the MUX as gates
@@ -1261,11 +1353,13 @@ $C_1 C_0 = 00$, $A = 1$, $B = 0$: the MUX passes $I_0 = A = 1$ ✓. $C_1 C_0 = 1
 :::
 
 :::answer
-One 4:1 MUX plus three gates (one inverter, one AND, one XOR) for four operations: $A$ costs only a wire, and
-$\overline{A}$ costs only the inverter on that wire. The insight in every function selector is to count gates per
-**distinct signal**, not per operation: an operation that is a variable costs nothing, and one that is the
-complement of another line costs a single inverter (GATE 1996 builds its selector the same way, sharing one
-OR gate between $A + B$ and its complement).
+One 4:1 MUX plus three gates (one inverter, one AND, one XOR) for four operations: $A$ costs only
+a wire, and $\overline{A}$ costs only the inverter on that wire.
+
+The insight in every function selector is to count gates per **distinct signal**, not per
+operation: an operation that is a variable costs nothing, and one that is the complement of
+another line costs a single inverter (GATE 1996 builds its selector the same way, sharing one OR
+gate between $A + B$ and its complement).
 :::
 ::::
 

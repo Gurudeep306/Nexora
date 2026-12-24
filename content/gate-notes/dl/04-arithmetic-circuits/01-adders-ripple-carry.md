@@ -18,25 +18,34 @@ sources:
 updated: "2026-12-03"
 ---
 
-Every processor spends most of its arithmetic time adding. In [Chapter 1, Lesson 9](lesson:code-arithmetic)
-you learned to add binary numbers on paper, column by column, carrying a 1 to the left when a column
-overflows. This chapter builds the **hardware** that does exactly that. We start with the smallest
-pieces, the **half adder** (one column, two bits) and the **full adder** (one column, two bits and an
-incoming carry), and we design both the way every combinational circuit is designed: from a truth
-table. Then we chain full adders into a **ripple-carry adder**, the circuit that literally does the
-paper method, and we ask the question GATE asks most often about it: **how long does it take?** The
-answer depends on how you count delays (textbooks and GATE use several conventions; we name four), so
-the second half of the lesson is about delay models, the slowest possible inputs, and pipelining.
+Every processor spends most of its arithmetic time adding. In
+[Chapter 1, Lesson 9](lesson:code-arithmetic) you learned to add binary numbers on paper, column
+by column, carrying a 1 to the left when a column overflows. This chapter builds the **hardware**
+that does exactly that.
+
+We start with the smallest pieces, the **half adder** (one column, two bits) and the **full
+adder** (one column, two bits and an incoming carry), and we design both the way every
+combinational circuit is designed: from a truth table.
+
+Then we chain full adders into a **ripple-carry adder**, the circuit that literally does the
+paper method, and we ask the question GATE asks most often about it: **how long does it take?**
+
+The answer depends on how you count delays (textbooks and GATE use several conventions; we name
+four), so the second half of the lesson is about delay models, the slowest possible inputs, and
+pipelining.
 
 ## Where this fits
 
 The number-level rules (binary addition, two's complement, overflow) are all in
-[Chapter 1, Lesson 9](lesson:code-arithmetic); here we only build circuits that obey them. The gates
-come from [Chapter 2](lesson:logic-gates), especially the XOR of
+[Chapter 1, Lesson 9](lesson:code-arithmetic); here we only build circuits that obey them. The
+gates come from [Chapter 2](lesson:logic-gates), especially the XOR of
 [Chapter 2, Lesson 3](lesson:xor-and-operators), and the minimisation from
-[Chapter 3](lesson:kmaps). The next lesson speeds the adder up with **carry look-ahead**,
-[Lesson 3](lesson:adder-subtractor-overflow) turns it into an adder–subtractor with overflow flags and a
-BCD adder, and [Lesson 4](lesson:multipliers-booth) builds multipliers out of rows of adders.
+[Chapter 3](lesson:kmaps).
+
+The next lesson speeds the adder up with **carry look-ahead**,
+[Lesson 3](lesson:adder-subtractor-overflow) turns it into an adder–subtractor with overflow
+flags and a BCD adder, and [Lesson 4](lesson:multipliers-booth) builds multipliers out of rows of
+adders.
 
 :::table{#radar title="GATE radar: adders, subtractors and ripple carry" depth="quick"}
 | What | Detail |
@@ -53,13 +62,16 @@ BCD adder, and [Lesson 4](lesson:multipliers-booth) builds multipliers out of ro
 ## The half adder
 
 :::intuition{#adder-intuition title="One column of school addition is a tiny truth table" depth="standard"}
-When you add two binary numbers by hand, you never think about the whole number at once. You look at
-**one column**: two digits, maybe a carry from the right, and you write down one digit and maybe carry
-one to the left. That column rule has only a handful of cases (0 + 0, 0 + 1, 1 + 0, 1 + 1, and the
-same with a carry in), so it fits in a truth table of four or eight rows. A truth table is exactly what
-the design procedure turns into gates. So an adder circuit is just the column rule built once in gates
-and then copied once per column. The **half adder** is the rightmost column, which never receives a
-carry; the **full adder** is every other column.
+When you add two binary numbers by hand, you never think about the whole number at once. You look
+at **one column**: two digits, maybe a carry from the right, and you write down one digit and
+maybe carry one to the left.
+
+That column rule has only a handful of cases (0 + 0, 0 + 1, 1 + 0, 1 + 1, and the same with a
+carry in), so it fits in a truth table of four or eight rows.
+
+A truth table is exactly what the design procedure turns into gates. So an adder circuit is just
+the column rule built once in gates and then copied once per column. The **half adder** is the
+rightmost column, which never receives a carry; the **full adder** is every other column.
 :::
 
 Designing a combinational circuit always follows the same moves (we use them in this whole chapter, and
@@ -86,9 +98,11 @@ column, so on its own it can only add the least significant column of a sum.
 
 :::derivation{#ha-derivation of="the half-adder equations" depth="standard"}
 **S column.** $S = 1$ on rows 01 and 10 only: $S = \bar A B + A \bar B$. These two minterms are
-diagonal on a 2-variable map, so they cannot be grouped; the expression is already minimal as an SOP,
-and it is exactly the definition of XOR, $S = A \oplus B$. **Why XOR is the right idea:** XOR is the
-parity of the number of 1s, and the sum bit of a column is precisely "is the column total odd?".
+diagonal on a 2-variable map, so they cannot be grouped; the expression is already minimal as an
+SOP, and it is exactly the definition of XOR, $S = A \oplus B$.
+
+**Why XOR is the right idea:** XOR is the parity of the number of 1s, and the sum bit of a column
+is precisely "is the column total odd?".
 
 **C column.** $C = 1$ only on row 11: $C = AB$. **Why:** the total reaches 2, the value of the next
 column, only when both bits are 1.
@@ -110,12 +124,16 @@ Half adder: $S = A \oplus B$ (parity of the column), $C = AB$ (both 1). Two gate
 ## The full adder
 
 :::intuition{#fa-intuition title="Three coins in a column" depth="standard"}
-Every column except the rightmost receives a carry, so a column really adds **three** bits: $A$, $B$ and
-the carry in $C_{in}$. Think of three coins of the same value: the total is 0, 1, 2 or 3 coins. The sum
-bit says whether one coin is left over (odd total), and the carry says whether you have at least one
-pair to pass to the next column (total 2 or 3). "At least two of three" is the **majority** function you
-met in [Chapter 3](lesson:kmaps), and "odd number of 1s" is a three-input XOR. That is the whole full
-adder.
+Every column except the rightmost receives a carry, so a column really adds **three** bits: $A$,
+$B$ and the carry in $C_{in}$. Think of three coins of the same value: the total is 0, 1, 2 or 3
+coins.
+
+The sum bit says whether one coin is left over (odd total), and the carry says whether you have
+at least one pair to pass to the next column (total 2 or 3). "At least two of three" is the
+**majority** function you met in [Chapter 3](lesson:kmaps), and "odd number of 1s" is a
+three-input XOR.
+
+That is the whole full adder.
 :::
 
 :::definition{#full-adder term="Full adder" depth="standard"}
@@ -319,10 +337,12 @@ into a full adder.
 ## Gate counts in NAND and NOR
 
 :::intuition{#count-intuition title="Why examiners ask for NAND counts" depth="standard"}
-Chips are built from one kind of gate as far as possible, and NAND is the cheapest universal gate in
-CMOS. So a classic question is "how many 2-input NAND gates does a half (or full) adder need?". The
-trick is that the XOR you need anyway already contains the NAND of $A$ and $B$ as its first gate, so the
-carry comes almost for free.
+Chips are built from one kind of gate as far as possible, and NAND is the cheapest universal gate
+in CMOS. So a classic question is "how many 2-input NAND gates does a half (or full) adder
+need?".
+
+The trick is that the XOR you need anyway already contains the NAND of $A$ and $B$ as its first
+gate, so the carry comes almost for free.
 :::
 
 :::definition{#adder-gate-counts term="Adder gate counts (2-input gates)" depth="standard"}
@@ -333,20 +353,26 @@ carry comes almost for free.
 | Full adder | 5 (2 HA + OR) | 9 | 9 |
 | n-bit ripple adder (with carry in) | 5n | 9n | 9n |
 
-**Half adder in 5 NANDs.** $n_1 = \overline{AB}$, $n_2 = \overline{A n_1}$, $n_3 = \overline{B n_1}$,
-$S = \overline{n_2 n_3} = A \oplus B$ (the 4-NAND XOR), and $C = \overline{n_1 n_1} = AB$ (the fifth NAND
-used as an inverter on $n_1$). **Why 5 is the minimum:** an exhaustive search over every network of at
-most four 2-input NANDs (uncomplemented inputs) finds none that produces both $A \oplus B$ and $AB$;
-the same search gives 5 for NOR. **Full adder in 9 NANDs:** two 4-NAND XORs whose first NANDs are
-$\overline{AB}$ and $\overline{p\,C_{in}}$, and one more NAND of those two first NANDs, which is
+**Half adder in 5 NANDs.** $n_1 = \overline{AB}$, $n_2 = \overline{A n_1}$,
+$n_3 = \overline{B n_1}$, $S = \overline{n_2 n_3} = A \oplus B$ (the 4-NAND XOR), and
+$C = \overline{n_1 n_1} = AB$ (the fifth NAND used as an inverter on $n_1$).
+
+**Why 5 is the minimum:** an exhaustive search over every network of at most four 2-input NANDs
+(uncomplemented inputs) finds none that produces both $A \oplus B$ and $AB$; the same search
+gives 5 for NOR.
+
+**Full adder in 9 NANDs:** two 4-NAND XORs whose first NANDs are $\overline{AB}$ and
+$\overline{p\,C_{in}}$, and one more NAND of those two first NANDs, which is
 $\overline{\overline{AB}\cdot\overline{pC_{in}}} = AB + pC_{in} = C_{out}$ (De Morgan).
 :::
 
 :::trap{#trap-ha-count title="A half adder is not 'one XOR + one AND = 4 + 2 NANDs'" depth="standard"}
 Converting gate by gate gives 4 NANDs for the XOR and 2 for the AND (a NAND followed by a NAND
-inverter): 6. The answer GATE expects is **5**, because the AND's first NAND, $\overline{AB}$, is the
-very first gate of the 4-NAND XOR; only the inverter is extra. Likewise the full adder is 9, not
-2 × 5 + 1 = 11, or the 15 you get by converting 2 XOR (4 NANDs each) + 2 AND (2 each) + 1 OR (3) gate by gate.
+inverter): 6. The answer GATE expects is **5**, because the AND's first NAND, $\overline{AB}$, is
+the very first gate of the 4-NAND XOR; only the inverter is extra.
+
+Likewise the full adder is 9, not 2 × 5 + 1 = 11, or the 15 you get by converting 2 XOR (4 NANDs
+each) + 2 AND (2 each) + 1 OR (3) gate by gate.
 :::
 
 :::note{#recap-counts title="Recap" depth="quick"}
@@ -437,10 +463,12 @@ XOR costs a fifth gate, which is why the NOR half adder above takes a different 
 ## Half and full subtractors
 
 :::intuition{#sub-intuition title="Borrowing is carrying in the other direction" depth="standard"}
-Subtracting by hand, a column computes $x - y$ and, if $y$ is bigger, **borrows** 1 from the next column
-(worth 2 here). The difference digit is again "odd or even" (an XOR), because $x - y$ and $x + y$ have
-the same parity. Only the second output changes meaning: instead of "the total is at least 2" it asks
-"is the subtrahend bigger than what we have?". So subtractors are adders with a different carry logic.
+Subtracting by hand, a column computes $x - y$ and, if $y$ is bigger, **borrows** 1 from the next
+column (worth 2 here). The difference digit is again "odd or even" (an XOR), because $x - y$ and
+$x + y$ have the same parity.
+
+Only the second output changes meaning: instead of "the total is at least 2" it asks "is the
+subtrahend bigger than what we have?". So subtractors are adders with a different carry logic.
 :::
 
 :::definition{#half-subtractor term="Half subtractor" depth="standard"}
@@ -486,12 +514,16 @@ $x - y - b_{in} \equiv x + y + b_{in} \pmod 2$, so $D$ is the same XOR as the ad
 :::
 
 :::trap{#trap-borrow-sign title="The borrow is not the sign of the column" depth="standard"}
-Students read $B_o = 1$ as "the answer is negative". For one column that is true, but for an $n$-bit
-ripple subtractor the final borrow out says only that $x < y$ **as unsigned numbers**; the $n$ difference
-bits are then the two's complement of $y - x$, and whether that pattern is a valid signed result is a
-separate question (signed overflow, [Chapter 1, Lesson 9](lesson:code-arithmetic#overflow-theorem)). In
-practice nobody builds ripple-borrow subtractors: [Lesson 3](lesson:adder-subtractor-overflow) subtracts
-with an adder and a row of XORs, and there the carry out is the **complement** of the borrow.
+Students read $B_o = 1$ as "the answer is negative".
+
+For one column that is true, but for an $n$-bit ripple subtractor the final borrow out says only
+that $x < y$ **as unsigned numbers**; the $n$ difference bits are then the two's complement of
+$y - x$, and whether that pattern is a valid signed result is a separate question (signed
+overflow, [Chapter 1, Lesson 9](lesson:code-arithmetic#overflow-theorem)).
+
+In practice nobody builds ripple-borrow subtractors: [Lesson 3](lesson:adder-subtractor-overflow)
+subtracts with an adder and a row of XORs, and there the carry out is the **complement** of the
+borrow.
 :::
 
 :::note{#recap-sub title="Recap" depth="quick"}
@@ -502,11 +534,13 @@ $B_{out} = \text{maj}(\bar x, y, b)$. Same structure as the adders: two half uni
 :::viz{#borrow-viz spec="ripple-borrow-wave" mode="animate" depth="standard"}
 :::
 
-The animation runs $0101 - 0111$ ($5 - 7$) through four full subtractors with every gate taking one
-unit. Watch the borrow wave: stage 1 borrows first (its $y_1 = 1 > x_1 = 0$), the borrow then travels
-through stages 2 and 3 and finally out of the word, while each difference bit settles to its final
-value. The final borrow 1 says $5 < 7$ unsigned; the difference pattern $1110$ reads $-2$ in two's
-complement.
+The animation runs $0101 - 0111$ ($5 - 7$) through four full subtractors with every gate taking
+one unit.
+
+Watch the borrow wave: stage 1 borrows first (its $y_1 = 1 > x_1 = 0$), the borrow then travels
+through stages 2 and 3 and finally out of the word, while each difference bit settles to its
+final value. The final borrow 1 says $5 < 7$ unsigned; the difference pattern $1110$ reads $-2$
+in two's complement.
 
 ### Worked examples: subtractors
 
@@ -590,11 +624,13 @@ the borrow nor $D_3$ alone is "the sign of the answer" when overflow is possible
 ## The ripple-carry adder
 
 :::intuition{#ripple-intuition title="A row of people passing a bucket" depth="standard"}
-Put $n$ full adders side by side, one per column, and wire each one's carry out to the next one's carry
-in. That is the paper method in hardware, and it has the paper method's weakness: column $i$ cannot
-finish until column $i - 1$ has told it its carry. Like a line of people passing a bucket, the last
-person waits for everyone before them. The carry "ripples" from the least significant stage to the most
-significant one, and that ripple sets the speed of the adder.
+Put $n$ full adders side by side, one per column, and wire each one's carry out to the next one's
+carry in. That is the paper method in hardware, and it has the paper method's weakness: column
+$i$ cannot finish until column $i - 1$ has told it its carry.
+
+Like a line of people passing a bucket, the last person waits for everyone before them. The carry
+"ripples" from the least significant stage to the most significant one, and that ripple sets the
+speed of the adder.
 :::
 
 :::definition{#ripple-carry term="Ripple-carry adder (RCA)" depth="standard"}
@@ -619,19 +655,24 @@ $5n$ gates.
 :::
 
 :::trick{#trick-ha-fa title="Count the inputs of each column" depth="standard"}
-"1 HA + $(n - 1)$ FA" comes from asking, column by column, how many bits arrive: two in column 0, three
-everywhere else. **Why it works:** a half adder handles exactly two input bits, a full adder three.
-**When it fails:** when there is a carry in (then column 0 also has three bits: $n$ FA), or when the
-question allows extra OR gates (then $2n - 1$ HA + $(n - 1)$ OR also works).
+"1 HA + $(n - 1)$ FA" comes from asking, column by column, how many bits arrive: two in column 0,
+three everywhere else.
+
+**Why it works:** a half adder handles exactly two input bits, a full adder three.
+
+**When it fails:** when there is a carry in (then column 0 also has three bits: $n$ FA), or when
+the question allows extra OR gates (then $2n - 1$ HA + $(n - 1)$ OR also works).
 :::
 
 :::viz{#ripple-viz spec="ripple-carry-wave" mode="animate" depth="standard"}
 :::
 
-The animation adds $0111 + 0001$ with every gate taking one unit of time. Stage 0 generates a carry
-(both bits 1); stages 1 and 2 only propagate it. Watch the sum bits: $s_1$ and $s_2$ first become 1
-(their own $a_i \oplus b_i$) and then flip back to 0 when the carry arrives. Those temporary values are
-why a ripple adder's outputs are not usable until the carry has finished travelling.
+The animation adds $0111 + 0001$ with every gate taking one unit of time. Stage 0 generates a
+carry (both bits 1); stages 1 and 2 only propagate it.
+
+Watch the sum bits: $s_1$ and $s_2$ first become 1 (their own $a_i \oplus b_i$) and then flip
+back to 0 when the carry arrives. Those temporary values are why a ripple adder's outputs are not
+usable until the carry has finished travelling.
 
 :::intuition{#signed-intuition title="One adder for unsigned and signed numbers" depth="standard"}
 The ripple adder adds bit patterns and does not know whether they are unsigned or two's complement; the same
@@ -749,11 +790,13 @@ stage 0. That is why ALU adders are always $n$ full adders.
 
 :::intuition{#delay-intuition title="Count the gates on the longest path, but agree on what a gate costs" depth="standard"}
 The delay of a combinational circuit is the time from the last input change to the last output
-settling: the longest chain of gates a signal must pass through. For a ripple adder the long chain is
-the carry: in, through stage 0, through stage 1, and so on. Everyone agrees on that. They disagree on
-**what one stage costs**: is a full adder one box with one delay, or five gates with an XOR slower than
-an AND? GATE questions fix the convention in the text, and the same circuit gives different numbers
-under different conventions. Read the convention first, then count.
+settling: the longest chain of gates a signal must pass through. For a ripple adder the long
+chain is the carry: in, through stage 0, through stage 1, and so on.
+
+Everyone agrees on that. They disagree on **what one stage costs**: is a full adder one box with
+one delay, or five gates with an XOR slower than an AND? GATE questions fix the convention in the
+text, and the same circuit gives different numbers under different conventions. Read the
+convention first, then count.
 :::
 
 :::table{#delay-models title="Delay models for an n-bit ripple-carry adder" depth="standard"}
@@ -764,27 +807,37 @@ under different conventions. Read the convention first, then count.
 | (c) Block model | each FA one box of delay $t_{FA}$ | $n\,t_{FA}$ | $n\,t_{FA}$ |
 | (d) Gate level with given gate delays | $t_{ab \to c}$ in stage 0, then $t_{c \to c}$ per stage | $t_{ab \to c} + (n-1)\,t_{c \to c}$ | $t_{ab \to c} + (n-2)\,t_{c\to c} + t_{c \to s}$ |
 
-In (d), $t_{ab \to c}$ is the slowest path from $a_0, b_0$ to $c_1$, $t_{c\to c}$ the path from a carry in to
-the carry out of one stage, and $t_{c \to s}$ from a carry in to the sum. For the HA + OR full adder:
-$t_{ab \to c} = t_{XOR} + t_{AND} + t_{OR}$, $t_{c \to c} = t_{AND} + t_{OR}$, $t_{c \to s} = t_{XOR}$.
-Model (a) is (d) with every gate 1. The last-sum formula holds for $n \ge 2$; for tiny $n$ compare it with the
-direct path $2t_{XOR}$ and take the larger. Model (b) also assumes that each stage makes $\bar c_{i+1}$ alongside
-$c_{i+1}$ (dual-rail two-level logic), since the next stage's two-level sum needs the complemented carry;
-otherwise add one inverter level per stage.
+In (d), $t_{ab \to c}$ is the slowest path from $a_0, b_0$ to $c_1$, $t_{c\to c}$ the path from a
+carry in to the carry out of one stage, and $t_{c \to s}$ from a carry in to the sum.
+
+For the HA + OR full adder: $t_{ab \to c} = t_{XOR} + t_{AND} + t_{OR}$,
+$t_{c \to c} = t_{AND} + t_{OR}$, $t_{c \to s} = t_{XOR}$. Model (a) is (d) with every gate 1.
+The last-sum formula holds for $n \ge 2$; for tiny $n$ compare it with the direct path $2t_{XOR}$
+and take the larger.
+
+Model (b) also assumes that each stage makes $\bar c_{i+1}$ alongside $c_{i+1}$ (dual-rail
+two-level logic), since the next stage's two-level sum needs the complemented carry; otherwise
+add one inverter level per stage.
 :::
 
 :::trick{#trick-first-rest title="First stage, then the carry-to-carry cost" depth="standard"}
-Total ripple delay = (time for the first carry) + $(n - 1)$ × (carry-in to carry-out of one stage), then compare
-with the last sum. **Why it works:** every $p_i$, $g_i$ is computed in parallel at the start, so after stage 0
-only the carry is waiting. **When it fails:** under the block model (a question that counts each full adder as a
-whole box), and when the sum path is slower than the carry path (a slow XOR), where the last sum decides.
+Total ripple delay = (time for the first carry) + $(n - 1)$ × (carry-in to carry-out of one
+stage), then compare with the last sum.
+
+**Why it works:** every $p_i$, $g_i$ is computed in parallel at the start, so after stage 0 only
+the carry is waiting.
+
+**When it fails:** under the block model (a question that counts each full adder as a whole box),
+and when the sum path is slower than the carry path (a slow XOR), where the last sum decides.
 :::
 
 :::theorem{#ripple-delay name="Carry timing of the HA + OR ripple adder (unit gates)" depth="standard"}
-With every gate taking one unit and full adders built from two half adders and an OR, the carry $c_i$
-of an $n$-bit ripple adder is ready by time $2i + 1$ for $i \ge 1$, the sum $s_i$ by time $2i + 2$ for
-$i \ge 1$ ($s_0$ by 2). So the last sum settles by $2n$ and the carry out by $2n + 1$, and these bounds
-are reached (the adder's worst-case delay is exactly $2n + 1$).
+With every gate taking one unit and full adders built from two half adders and an OR, the carry
+$c_i$ of an $n$-bit ripple adder is ready by time $2i + 1$ for $i \ge 1$, the sum $s_i$ by time
+$2i + 2$ for $i \ge 1$ ($s_0$ by 2).
+
+So the last sum settles by $2n$ and the carry out by $2n + 1$, and these bounds are reached (the
+adder's worst-case delay is exactly $2n + 1$).
 :::
 
 :::proof{#proof-ripple-delay of="the ripple delay" depth="standard"}
@@ -819,10 +872,12 @@ slowest output takes **4.8 µs** (sum: XOR + XOR; carry: XOR + AND + OR).
   stages finished long ago, in parallel): $c_4 = 4.8 + 3 \times 2.4 = 12$ µs, and $s_3 = c_3 + 2.4 =
   12$ µs too.
 
-The key is 19.2, so the examiner intended the block model, and the answer to give is 19.2. The trap
-is to mix models: e.g. $4 \times 2.4 = 9.6$ (the carry-in-to-carry-out cost used even for stage 0), or
-$4 \times 3.6 = 14.4$ (the XOR wrongly taken as 1.2 µs). Know both 19.2 and 12 and why they differ: the block
-model assumes each stage starts only when the previous one has completely finished, which real gates do not do.
+The key is 19.2, so the examiner intended the block model, and the answer to give is 19.2. The
+trap is to mix models: e.g. $4 \times 2.4 = 9.6$ (the carry-in-to-carry-out cost used even for
+stage 0), or $4 \times 3.6 = 14.4$ (the XOR wrongly taken as 1.2 µs).
+
+Know both 19.2 and 12 and why they differ: the block model assumes each stage starts only when
+the previous one has completely finished, which real gates do not do.
 :::
 
 :::viz{#delay-models-viz spec="delay-models" mode="animate" depth="standard"}
@@ -936,19 +991,23 @@ not wait for a whole stage to finish before the carry moves on.
 ## The slowest operands
 
 :::intuition{#worst-intuition title="A carry travels only through propagating columns" depth="standard"}
-A carry made in column $i$ moves into column $i + 1$ and keeps going only while the columns it meets
-**propagate** it, i.e. have $a_j \ne b_j$ (so $a_j + b_j = 1$, and 1 + carry makes another carry). A
-column with $a_j = b_j = 0$ **kills** it; a column with $a_j = b_j = 1$ makes its own carry anyway. So the
-longest wait happens when the lowest column generates a carry and **every** column above propagates it
-all the way out.
+A carry made in column $i$ moves into column $i + 1$ and keeps going only while the columns it
+meets **propagate** it, i.e. have $a_j \ne b_j$ (so $a_j + b_j = 1$, and 1 + carry makes another
+carry).
+
+A column with $a_j = b_j = 0$ **kills** it; a column with $a_j = b_j = 1$ makes its own carry
+anyway. So the longest wait happens when the lowest column generates a carry and **every** column
+above propagates it all the way out.
 :::
 
 :::definition{#worst-case-carry term="The longest carry chain" depth="standard"}
-In a ripple-carry adder (carry in 0), a carry generated at bit $i$ travels through bits $i+1, \dots, j$
-as long as each has $a_k \oplus b_k = 1$. The chain is longest, $n$ stages, when bit 0 generates
-($a_0 = b_0 = 1$) and bits $1 \dots n-1$ all propagate. In two's complement this is the pair
-$A = 1$, $B = -1$ (all ones): $1 + (-1) = 0$, and every sum bit above bit 0 first shows its own
-$a_i \oplus b_i = 1$ and then flips to 0 when the carry arrives.
+In a ripple-carry adder (carry in 0), a carry generated at bit $i$ travels through bits
+$i+1, \dots, j$ as long as each has $a_k \oplus b_k = 1$. The chain is longest, $n$ stages, when
+bit 0 generates ($a_0 = b_0 = 1$) and bits $1 \dots n-1$ all propagate.
+
+In two's complement this is the pair $A = 1$, $B = -1$ (all ones): $1 + (-1) = 0$, and every sum
+bit above bit 0 first shows its own $a_i \oplus b_i = 1$ and then flips to 0 when the carry
+arrives.
 
 For a fixed $A$, the slowest $B$ is found by making stage 0 generate (or, if $a_0 = 0$, the lowest
 possible stage) and making every higher stage propagate, i.e. $b_k = \bar a_k$ above it.
@@ -959,29 +1018,36 @@ $a_0 \ne b_0$ (with every other stage propagating too): the carry in must wait f
 :::
 
 :::trick{#trick-slowest-partner title="The slowest partner: complement everything above the lowest 1" depth="standard"}
-For a given $A$ (carry in 0), the slowest $B$ has a 1 at the lowest 1 of $A$ (so that column generates) and
-$b_k = \bar a_k$ above it (so every higher column propagates). **Why it works:** a generated carry travels only
-through propagating columns, and this choice makes all of them propagate. **When it fails:** with a carry in of 1
-(then $B = \bar A$, all columns propagating, is slower still), or for $A = 0$ (nothing can generate; only a carry in
-can start a chain).
+For a given $A$ (carry in 0), the slowest $B$ has a 1 at the lowest 1 of $A$ (so that column
+generates) and $b_k = \bar a_k$ above it (so every higher column propagates).
+
+**Why it works:** a generated carry travels only through propagating columns, and this choice
+makes all of them propagate.
+
+**When it fails:** with a carry in of 1 (then $B = \bar A$, all columns propagating, is slower
+still), or for $A = 0$ (nothing can generate; only a carry in can start a chain).
 :::
 
 :::viz{#worst-viz spec="worst-carry-chain" mode="animate" depth="standard"}
 :::
 
-The animation clocks the worst pair for an 8-bit adder, $A = 00000001$ and $B = 11111111$, with the
-transport-delay simulation: stage 0 generates the carry through $g_0 = a_0 b_0$ (one gate, no XOR
-wait), and every higher stage propagates it in AND + OR = 2 units, so $c_8$ settles at $t = 16 = 2n$.
+The animation clocks the worst pair for an 8-bit adder, $A = 00000001$ and $B = 11111111$, with
+the transport-delay simulation: stage 0 generates the carry through $g_0 = a_0 b_0$ (one gate, no
+XOR wait), and every higher stage propagates it in AND + OR = 2 units, so $c_8$ settles at
+$t = 16 = 2n$.
+
 The caption of the last frame also gives the absolute worst case: with $c_0 = 1$ and every stage
 propagating, the carry in itself must wait for $p_0$, and the adder needs $2n + 1 = 17$ units.
 
 :::aside{#data-dependent title="Further depth: the average carry chain is short" depth="deep"}
 The worst case grows like $n$, but for random operands the longest propagate run is only about
-$\log_2 n$ bits long (each extra bit of a run halves its probability). Our check script measures it:
-for random 32-bit operands the mean longest chain is about 4.3, close to $\log_2 32 = 5$. Some early machines
-exploited this with **asynchronous** adders that signal "done" as soon as the carries have settled, instead
-of always waiting for the worst case. Clocked designs cannot do that: the clock period must cover the
-worst case, which is why the next lesson attacks the worst case directly.
+$\log_2 n$ bits long (each extra bit of a run halves its probability). Our check script measures
+it: for random 32-bit operands the mean longest chain is about 4.3, close to $\log_2 32 = 5$.
+
+Some early machines exploited this with **asynchronous** adders that signal "done" as soon as the
+carries have settled, instead of always waiting for the worst case. Clocked designs cannot do
+that: the clock period must cover the worst case, which is why the next lesson attacks the worst
+case directly.
 :::
 
 :::note{#recap-worst title="Recap" depth="quick"}
@@ -1094,10 +1160,11 @@ $b_0 = b_1 = 0$ and generates nothing.
 ## Pipelined adders
 
 :::intuition{#pipe-intuition title="An assembly line for additions" depth="standard"}
-A ripple adder is slow because the carry crosses every stage. Suppose you have many additions to do, one
-after another. Put a **register** (a row of flip-flops) after every full adder. Each clock, every pair of
-numbers in flight moves forward one stage, and a new pair enters. Like an assembly line, one car still
-takes all the stations, but a finished car rolls out every clock.
+A ripple adder is slow because the carry crosses every stage. Suppose you have many additions to
+do, one after another. Put a **register** (a row of flip-flops) after every full adder.
+
+Each clock, every pair of numbers in flight moves forward one stage, and a new pair enters. Like
+an assembly line, one car still takes all the stations, but a finished car rolls out every clock.
 :::
 
 :::definition{#pipelined-adder term="Pipelined adder" depth="standard"}

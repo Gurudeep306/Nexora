@@ -20,22 +20,29 @@ updated: "2026-10-17"
 
 A **code** is a dictionary: it says which bit string stands for which symbol. Plain binary is one
 such dictionary, and a very good one for arithmetic, but it is not the best for everything.
-In this lesson you meet the codes digital systems actually use for decimal digits (BCD,
-excess-3, 2421), for positions and counters (Gray code), and for catching and fixing errors
-(parity and Hamming codes). You will learn how to convert into and out of each, how to tell
-whether a code is weighted or self-complementing, why a Gray code never glitches, and how three
-parity bits can locate any single flipped bit in a 7-bit word.
+
+In this lesson you meet the codes digital systems actually use for decimal digits (BCD, excess-3,
+2421), for positions and counters (Gray code), and for catching and fixing errors (parity and
+Hamming codes).
+
+You will learn how to convert into and out of each, how to tell whether a code is weighted or
+self-complementing, why a Gray code never glitches, and how three parity bits can locate any
+single flipped bit in a 7-bit word.
 
 ## Where this fits
 
 It uses only place value and grouping from Lessons [1](lesson:place-value) and
 [2](lesson:power-of-two-bases), so you can read it before or after the floating-point lessons
-(5–7). The next lesson, [Arithmetic with number codes](lesson:code-arithmetic), adds and subtracts in
-BCD and excess-3 using the codes defined here. The exclusive-OR $\oplus$ appears here only as "the bits differ"
-(its algebra is in Chapter 2). The codes come back often: Gray order labels the rows and columns
-of K-maps (Chapter 3), code converters (BCD → excess-3, binary → Gray) are classic combinational
-design problems (Chapter 5), BCD and excess-3 addition are in [Lesson 9](lesson:code-arithmetic#bcd-add)
-(the BCD adder circuit is in Chapter 4), and Gray-code counters are in Chapter 6.
+(5–7).
+
+The next lesson, [Arithmetic with number codes](lesson:code-arithmetic), adds and subtracts in
+BCD and excess-3 using the codes defined here. The exclusive-OR $\oplus$ appears here only as
+"the bits differ" (its algebra is in Chapter 2).
+
+The codes come back often: Gray order labels the rows and columns of K-maps (Chapter 3), code
+converters (BCD → excess-3, binary → Gray) are classic combinational design problems (Chapter 5),
+BCD and excess-3 addition are in [Lesson 9](lesson:code-arithmetic#bcd-add) (the BCD adder
+circuit is in Chapter 4), and Gray-code counters are in Chapter 6.
 
 :::table{#radar title="GATE radar: binary codes" depth="quick"}
 | What | Detail |
@@ -49,12 +56,14 @@ design problems (Chapter 5), BCD and excess-3 addition are in [Lesson 9](lesson:
 ## Codes for decimal digits
 
 :::intuition{#dictionary title="Choosing a dictionary for the job" depth="standard"}
-A calculator shows decimal digits, so it is convenient to store each digit in its own 4-bit
-box, even though that wastes 6 of the 16 patterns. A rotary knob must never report a wildly
-wrong position while it is between two positions, so consecutive positions should differ in a
-single bit. A memory chip wants to notice, and ideally fix, a bit flipped by noise, so it adds
-a few check bits. Each need picks a different dictionary. None of them changes the numbers; they
-change only how numbers are spelled in bits.
+A calculator shows decimal digits, so it is convenient to store each digit in its own 4-bit box,
+even though that wastes 6 of the 16 patterns. A rotary knob must never report a wildly wrong
+position while it is between two positions, so consecutive positions should differ in a single
+bit.
+
+A memory chip wants to notice, and ideally fix, a bit flipped by noise, so it adds a few check
+bits. Each need picks a different dictionary. None of them changes the numbers; they change only
+how numbers are spelled in bits.
 :::
 
 :::definition{#weighted term="Weighted and unweighted codes" depth="quick"}
@@ -342,9 +351,10 @@ sufficient).
 :::intuition{#gray-idea title="Why a knob should never change two bits at once" depth="standard"}
 Imagine a position sensor whose value goes from 3 ($011$) to 4 ($100$). In binary all three bits
 change. Real sensors do not switch at exactly the same instant, so for a moment the reading may
-be $111$ or $000$: seven or zero, nowhere near 3 or 4. If neighbouring positions differ in only
-**one** bit, the worst a mid-transition reading can do is show one of the two neighbours. That
-is the whole point of Gray code.
+be $111$ or $000$: seven or zero, nowhere near 3 or 4.
+
+If neighbouring positions differ in only **one** bit, the worst a mid-transition reading can do
+is show one of the two neighbours. That is the whole point of Gray code.
 :::
 
 :::definition{#gray term="Reflected binary (Gray) code" depth="quick"}
@@ -1055,7 +1065,9 @@ error position, $2^p \ge m + p + 1$.
 :::note{#further-depth title="Further depth: SEC-DED and Gray codes beyond binary" depth="deep"}
 Adding one overall parity bit to Hamming (7,4) gives the (8,4) extended code with $d_{\min} = 4$:
 it corrects any single error and detects any double error (SEC-DED), the scheme used in ECC
-memory. Gray codes also exist for other bases (a decimal "reflected" code changes one digit by
-one at each step), and $n$-bit Gray codes correspond to Hamiltonian cycles on the $n$-dimensional
-cube, which is exactly why adjacent K-map cells (Chapter 3) differ in one variable.
+memory.
+
+Gray codes also exist for other bases (a decimal "reflected" code changes one digit by one at
+each step), and $n$-bit Gray codes correspond to Hamiltonian cycles on the $n$-dimensional cube,
+which is exactly why adjacent K-map cells (Chapter 3) differ in one variable.
 :::

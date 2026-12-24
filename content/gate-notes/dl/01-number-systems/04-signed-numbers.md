@@ -19,13 +19,15 @@ updated: "2026-10-17"
 ---
 
 So far every number was positive. Hardware has no minus sign, only bits, so a negative number
-must be *encoded* in the same bits as everything else. In this lesson you meet the three classic
-encodings (sign-magnitude, 1's complement and 2's complement), learn why 2's complement won,
-and become fast at the things GATE asks again and again: the range of an $n$-bit format,
-encoding and decoding negative values, the invert-and-add-1 rule and its copy-to-the-first-1
-shortcut, complements in any base, the smallest width that holds a value, sign extension, and
-arithmetic shifts. It is one of the two most-tested lessons of the chapter: fifteen previous-year
-questions.
+must be *encoded* in the same bits as everything else.
+
+In this lesson you meet the three classic encodings (sign-magnitude, 1's complement and 2's
+complement), learn why 2's complement won, and become fast at the things GATE asks again and
+again: the range of an $n$-bit format, encoding and decoding negative values, the
+invert-and-add-1 rule and its copy-to-the-first-1 shortcut, complements in any base, the smallest
+width that holds a value, sign extension, and arithmetic shifts.
+
+It is one of the two most-tested lessons of the chapter: fifteen previous-year questions.
 
 ## Where this fits
 
@@ -580,7 +582,9 @@ Reason: dropping bit $b_0$ removes $b_0$ and halves the rest, and copying the si
 negative weight at $-2^{n-1}$ (as in sign extension).
 
 **Shift left by 1:** move every bit left, insert 0 at the right. As unsigned arithmetic this is
-$2x \bmod 2^n$. The signed value is exactly $2x$ **if and only if** the top two bits were equal
+$2x \bmod 2^n$.
+
+The signed value is exactly $2x$ **if and only if** the top two bits were equal
 ($b_{n-1} = b_{n-2}$); otherwise the new sign bit differs from the old one and the result has
 overflowed. Shifting left by $k$ is exact when the top $k + 1$ bits are all equal.
 
@@ -746,9 +750,12 @@ It overflows; $-2^{n-1}$ is the one value whose negation does not fit.
 :::aside{#overflow-preview title="Overflow, in one paragraph" depth="standard"}
 A 2's-complement sum overflows exactly when two operands of the **same sign** give a result of
 the other sign: on the wheel, the sum crosses the $+7/-8$ seam. Operands of opposite signs never
-overflow in addition. (For subtraction $A - B = A + (-B)$, so it is the opposite-sign pairs that
-can overflow.) A carry out of the top bit alone is **not** overflow for signed numbers.
-[Lesson 9](lesson:code-arithmetic#overflow-theorem) proves the carry rule; Chapter 4 builds the detector.
+overflow in addition.
+
+(For subtraction $A - B = A + (-B)$, so it is the opposite-sign pairs that can overflow.) A carry
+out of the top bit alone is **not** overflow for signed numbers.
+[Lesson 9](lesson:code-arithmetic#overflow-theorem) proves the carry rule; Chapter 4 builds the
+detector.
 :::
 
 ## Biased (excess-K) codes
@@ -756,10 +763,12 @@ can overflow.) A carry out of the top bit alone is **not** overflow for signed n
 :::definition{#biased term="Excess-K (biased) representation" depth="quick"}
 Store the value $v$ as the unsigned pattern of $v + K$, so that **value = pattern − K**. With $n$
 bits and $K = 2^{n-1}$ the range is $-2^{n-1}$ to $2^{n-1} - 1$, the same as 2's complement, and
-the code is just 2's complement with the top bit flipped. Its advantage is that bigger values
-have bigger unsigned patterns, so comparison is plain unsigned comparison.
-Examples: excess-8 in 4 bits, $1011 = 11 - 8 = 3$ and $0000 = -8$; IEEE-754 single precision
-stores the exponent in excess-127, so $1000\,0010 = 130 - 127 = 3$ ([Lesson 6](lesson:ieee-754)).
+the code is just 2's complement with the top bit flipped.
+
+Its advantage is that bigger values have bigger unsigned patterns, so comparison is plain
+unsigned comparison. Examples: excess-8 in 4 bits, $1011 = 11 - 8 = 3$ and $0000 = -8$; IEEE-754
+single precision stores the exponent in excess-127, so $1000\,0010 = 130 - 127 = 3$
+([Lesson 6](lesson:ieee-754)).
 :::
 
 ## All the representations side by side
@@ -1399,9 +1408,11 @@ All fifteen previous-year questions for this lesson, from the easiest to the har
 
 :::note{#further-depth title="Further depth: why 2's complement is a ring" depth="deep"}
 The $n$-bit patterns with addition and multiplication mod $2^n$ form the ring
-$\mathbb{Z}/2^n\mathbb{Z}$. Unsigned and 2's-complement are two choices of representatives for the
-same residue classes ($0 \dots 2^n - 1$ versus $-2^{n-1} \dots 2^{n-1} - 1$), so one adder and one
-(low-half) multiplier serve both. Only operations that look at the size of a result, such as
-comparison, division, right shifts and overflow detection, need to know which reading is meant;
-that is why instruction sets have separate signed and unsigned compares and shifts.
+$\mathbb{Z}/2^n\mathbb{Z}$. Unsigned and 2's-complement are two choices of representatives for
+the same residue classes ($0 \dots 2^n - 1$ versus $-2^{n-1} \dots 2^{n-1} - 1$), so one adder
+and one (low-half) multiplier serve both.
+
+Only operations that look at the size of a result, such as comparison, division, right shifts and
+overflow detection, need to know which reading is meant; that is why instruction sets have
+separate signed and unsigned compares and shifts.
 :::

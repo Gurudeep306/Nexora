@@ -18,27 +18,34 @@ sources:
 updated: "2026-10-19"
 ---
 
-A processor does not keep a separate subtractor next to its adder. It subtracts **with the adder**,
-using the rule from [Chapter 1, Lesson 9](lesson:code-arithmetic#radix-sub): $A - B = A + \bar B + 1$ in
-two's complement. All the hardware needs is a way to invert $B$ on demand and to inject the "+1",
-and both come almost free: a row of XOR gates and the adder's own carry in. This lesson builds that
-**adder–subtractor**, reads off exactly which operations its control lines can produce (GATE 2003),
-and adds the **flag logic** every ALU has: carry, overflow, negative and zero, including the overflow
-detector built from the last two carries. Then it builds the **BCD adder circuit**, a binary adder with
-a correction detector and a second adder, and finishes with adders used as **code converters**
-(GATE 1996). The number-level rules (why $\bar B + 1$ negates, why overflow is $c_n \ne c_{n-1}$, why BCD
-adds 6) are proved in Chapter 1; here we turn them into gates.
+A processor does not keep a separate subtractor next to its adder. It subtracts **with the
+adder**, using the rule from [Chapter 1, Lesson 9](lesson:code-arithmetic#radix-sub):
+$A - B = A + \bar B + 1$ in two's complement.
+
+All the hardware needs is a way to invert $B$ on demand and to inject the "+1", and both come
+almost free: a row of XOR gates and the adder's own carry in.
+
+This lesson builds that **adder–subtractor**, reads off exactly which operations its control
+lines can produce (GATE 2003), and adds the **flag logic** every ALU has: carry, overflow,
+negative and zero, including the overflow detector built from the last two carries.
+
+Then it builds the **BCD adder circuit**, a binary adder with a correction detector and a second
+adder, and finishes with adders used as **code converters** (GATE 1996). The number-level rules
+(why $\bar B + 1$ negates, why overflow is $c_n \ne c_{n-1}$, why BCD adds 6) are proved in
+Chapter 1; here we turn them into gates.
 
 ## Where this fits
 
 The adders are the ripple and look-ahead adders of [Lesson 1](lesson:adders-ripple-carry) and
-[Lesson 2](lesson:carry-look-ahead); everything here works with either. The XOR as a "programmable
-inverter" is [Chapter 2, Lesson 3](lesson:xor-and-operators). The number rules are
-[Chapter 1, Lesson 9](lesson:code-arithmetic): complements (`#radix-sub`), the overflow theorem
-(`#overflow-theorem`), carry vs overflow (`#carry-vs-overflow`) and the BCD +6 rule (`#bcd-add`,
-`#bcd-why-six`). [Lesson 4](lesson:multipliers-booth#booth-hardware) reuses the adder–subtractor inside Booth's multiplier, and
-[Chapter 5, Lesson 4](lesson:comparators-parity) compares numbers by subtracting them with exactly this
-circuit.
+[Lesson 2](lesson:carry-look-ahead); everything here works with either. The XOR as a
+"programmable inverter" is [Chapter 2, Lesson 3](lesson:xor-and-operators).
+
+The number rules are [Chapter 1, Lesson 9](lesson:code-arithmetic): complements (`#radix-sub`),
+the overflow theorem (`#overflow-theorem`), carry vs overflow (`#carry-vs-overflow`) and the BCD
++6 rule (`#bcd-add`, `#bcd-why-six`). [Lesson 4](lesson:multipliers-booth#booth-hardware) reuses
+the adder–subtractor inside Booth's multiplier, and
+[Chapter 5, Lesson 4](lesson:comparators-parity) compares numbers by subtracting them with
+exactly this circuit.
 
 :::table{#radar title="GATE radar: adder–subtractor, flags and BCD adder" depth="quick"}
 | What | Detail |
@@ -54,11 +61,14 @@ circuit.
 ## One adder that also subtracts
 
 :::intuition{#addsub-intuition title="A row of switchable inverters" depth="standard"}
-To compute $A - B$ in two's complement you add $A$, the bitwise complement of $B$, and 1. Imagine putting a
-switch on every wire of $B$: in one position the bit passes straight through, in the other it is inverted.
-An XOR gate is exactly such a switch: $b \oplus 0 = b$ and $b \oplus 1 = \bar b$. Tie all the switches to one
-control line $K$, and feed the same $K$ into the adder's carry in. With $K = 0$ you get $A + B + 0$; with
-$K = 1$ you get $A + \bar B + 1 = A - B$. One wire chooses between adding and subtracting.
+To compute $A - B$ in two's complement you add $A$, the bitwise complement of $B$, and 1. Imagine
+putting a switch on every wire of $B$: in one position the bit passes straight through, in the
+other it is inverted.
+
+An XOR gate is exactly such a switch: $b \oplus 0 = b$ and $b \oplus 1 = \bar b$. Tie all the
+switches to one control line $K$, and feed the same $K$ into the adder's carry in. With $K = 0$
+you get $A + B + 0$; with $K = 1$ you get $A + \bar B + 1 = A - B$. One wire chooses between
+adding and subtracting.
 :::
 
 :::definition{#controlled-inverter term="The XOR as a controlled inverter" depth="standard"}
@@ -173,10 +183,12 @@ $C = 1$ (no borrow), $Z = 1$, $V = 0$ for every $A$: this is how a "compare equa
 ## The control lines
 
 :::intuition{#control-intuition title="Two separate knobs" depth="standard"}
-If the XOR control $K$ and the carry in $C_0$ are wired to **separate** pins, there are four settings, not
-two. $K$ picks $B$ or $\bar B$; $C_0$ independently adds 0 or 1. Each setting is one fixed formula in $A$ and
-$B$, and the only operations available are those four formulas. Anything that needs a different second
-operand (like a constant 1 instead of $B$) is out of reach, however you turn the knobs.
+If the XOR control $K$ and the carry in $C_0$ are wired to **separate** pins, there are four
+settings, not two. $K$ picks $B$ or $\bar B$; $C_0$ independently adds 0 or 1.
+
+Each setting is one fixed formula in $A$ and $B$, and the only operations available are those
+four formulas. Anything that needs a different second operand (like a constant 1 instead of $B$)
+is out of reach, however you turn the knobs.
 :::
 
 :::definition{#control-lines term="The four control settings" depth="standard"}
@@ -195,10 +207,12 @@ gating of $B$, which a real ALU has, but GATE 2003's figure does not).
 :::
 
 :::trap{#trap-a-plus-1 title="'Set C0 = 1 and you get A + 1'" depth="standard"}
-GATE 2003 asks which of $A + B$, $A - B$, $A + 1$ the ALU performs "by suitably setting the control lines $K$
-and $C_0$ only". $K = 0$, $C_0 = 1$ gives $A + B + 1$, which equals $A + 1$ only when $B = 0$, and $B$ is an
-operand, not a control line. So the answer is "$A + B$ and $A - B$, but not $A + 1$". The examiners' wrong
-option (D) is the one that forgets $B$ is still added.
+GATE 2003 asks which of $A + B$, $A - B$, $A + 1$ the ALU performs "by suitably setting the
+control lines $K$ and $C_0$ only".
+
+$K = 0$, $C_0 = 1$ gives $A + B + 1$, which equals $A + 1$ only when $B = 0$, and $B$ is an
+operand, not a control line. So the answer is "$A + B$ and $A - B$, but not $A + 1$". The
+examiners' wrong option (D) is the one that forgets $B$ is still added.
 :::
 
 :::note{#recap-control title="Recap" depth="quick"}
@@ -279,10 +293,12 @@ operand, neither $A - 1$ nor $A + 1$ is available.
 ## Overflow and the status flags
 
 :::intuition{#flags-intuition title="One result, four questions" depth="standard"}
-After every addition or subtraction the ALU answers four yes/no questions about the result, and stores
-them as **flags** for the next instruction (a conditional branch, say). Did the unsigned result need an extra
-bit? (**C**, carry.) Is the signed result wrong because it did not fit? (**V**, overflow.) Is the result's sign
-bit 1? (**N**, negative.) Is the result zero? (**Z**.) Each is a tiny piece of logic on wires the adder
+After every addition or subtraction the ALU answers four yes/no questions about the result, and
+stores them as **flags** for the next instruction (a conditional branch, say). Did the unsigned
+result need an extra bit? (**C**, carry.)
+
+Is the signed result wrong because it did not fit? (**V**, overflow.) Is the result's sign bit 1?
+(**N**, negative.) Is the result zero? (**Z**.) Each is a tiny piece of logic on wires the adder
 already has.
 :::
 
@@ -292,10 +308,11 @@ differs from the carry out of it ([Chapter 1, Lesson 9](lesson:code-arithmetic#o
 
 $$V = c_n \oplus c_{n-1}.$$
 
-One XOR gate on two wires of the adder. For the adder–subtractor this works for both operations, because the
-adder really adds $A$ and $Y$ (= $B$ or $\bar B$) with carry in $K$. An equivalent form uses the sign bits of the
-adder's inputs $a_{n-1}$, $y_{n-1}$ and its output $s_{n-1}$: overflow iff the inputs have the same sign and the
-result does not,
+One XOR gate on two wires of the adder. For the adder–subtractor this works for both operations,
+because the adder really adds $A$ and $Y$ (= $B$ or $\bar B$) with carry in $K$.
+
+An equivalent form uses the sign bits of the adder's inputs $a_{n-1}$, $y_{n-1}$ and its output
+$s_{n-1}$: overflow iff the inputs have the same sign and the result does not,
 
 $$V = \bar a_{n-1}\bar y_{n-1}\, s_{n-1} + a_{n-1} y_{n-1}\, \bar s_{n-1}.$$
 
@@ -353,10 +370,12 @@ $s_{n-1} = x \oplus y \oplus c$ and $c_n = \text{maj}(x, y, c)$. Check the cases
 | 1 1 | 1 | $c$ | $\bar c$ | $\bar c$ |
 | 0 1 or 1 0 | $c$ | $\bar c$ | 0 | 0 |
 
-Both columns agree on every row, so the carry form and the sign form are the same function. **Why it is
-intuitive:** with different signs ($x \ne y$) the top stage merely passes its carry ($c_n = c$), so the carries
-agree and nothing overflows; with equal signs, the top stage's carry out is fixed by the signs, and a carry
-in that disagrees with it is exactly what flips the result's sign.
+Both columns agree on every row, so the carry form and the sign form are the same function.
+
+**Why it is intuitive:** with different signs ($x \ne y$) the top stage merely passes its carry
+($c_n = c$), so the carries agree and nothing overflows; with equal signs, the top stage's carry
+out is fixed by the signs, and a carry in that disagrees with it is exactly what flips the
+result's sign.
 
 **Sanity check** on two cases. $5 + 6$: $x = y = 0$, $c_3 = 1$, $s_3 = 1$: carry form $c_4 \oplus c_3 = 0 \oplus 1 = 1$; sign form
 $\bar x\bar y s_3 = 1$ ✓. $3 - 5$: $x = a_3 = 0$, $y = y_3 = \bar b_3 = 1$ (different signs): both forms give 0 ✓.
@@ -444,19 +463,24 @@ $-8 - 1 = -9$ overflows ($V = 1$) and the pattern 0111 reads $+7$.
 ## The ALU around the adder
 
 :::intuition{#alu-intuition title="An adder with neighbours: the ALU slice" depth="standard"}
-A real arithmetic logic unit (ALU) is the adder–subtractor plus a few cheap neighbours: AND, OR and XOR gates
-working on the same $A$ and $B$, and a multiplexer that chooses which result reaches the output. The flags
-are computed on the chosen result. Seeing the ALU this way explains why GATE's ALU question (2003) is
-really an adder–subtractor question: the arithmetic part is the only one whose control lines interact.
+A real arithmetic logic unit (ALU) is the adder–subtractor plus a few cheap neighbours: AND, OR
+and XOR gates working on the same $A$ and $B$, and a multiplexer that chooses which result
+reaches the output.
+
+The flags are computed on the chosen result. Seeing the ALU this way explains why GATE's ALU
+question (2003) is really an adder–subtractor question: the arithmetic part is the only one whose
+control lines interact.
 :::
 
 :::definition{#alu-slice term="A simple ALU" depth="standard"}
-For each bit $i$, compute in parallel: $A_i \wedge B_i$, $A_i \vee B_i$, $A_i \oplus B_i$, and the adder–subtractor's
-$s_i$. A 4:1 MUX per bit (selected by two function bits $F_1F_0$, [Chapter 5, Lesson 2](lesson:multiplexers))
-picks one of the four. With the subtract line $K$ this gives AND, OR, XOR, ADD and SUB from one block. Flags:
-$Z$ and $N$ come from the selected output; $C$ and $V$ are meaningful only for ADD and SUB. Two useful
-by-products of the same hardware: **compare** (SUB, keep only the flags, discard the result) and **negate**
-($0 - B$, with $A$ forced to 0).
+For each bit $i$, compute in parallel: $A_i \wedge B_i$, $A_i \vee B_i$, $A_i \oplus B_i$, and
+the adder–subtractor's $s_i$. A 4:1 MUX per bit (selected by two function bits $F_1F_0$,
+[Chapter 5, Lesson 2](lesson:multiplexers)) picks one of the four. With the subtract line $K$
+this gives AND, OR, XOR, ADD and SUB from one block.
+
+Flags: $Z$ and $N$ come from the selected output; $C$ and $V$ are meaningful only for ADD and
+SUB. Two useful by-products of the same hardware: **compare** (SUB, keep only the flags, discard
+the result) and **negate** ($0 - B$, with $A$ forced to 0).
 :::
 
 :::table{#alu-functions title="Function table of the simple ALU" depth="standard"}
@@ -512,12 +536,15 @@ only arithmetic.
 ## The BCD adder circuit
 
 :::intuition{#bcd-intuition title="Add in binary, then repair" depth="standard"}
-A BCD digit is a 4-bit binary number that is never allowed to exceed 9. Adding two digits (and a carry) with an
-ordinary binary adder gives 0 … 19 in binary. Whenever that binary sum is 10 or more, it must be turned into
-"carry 1, digit (sum − 10)". In 4-bit binary, subtracting 10 is the same as adding 6 and dropping the 16
-([Chapter 1, Lesson 9](lesson:code-arithmetic#bcd-why-six) proves why exactly 6). So the circuit is: one binary
-adder, a small detector that says "the sum is 10 or more", and a second adder that adds 0110 when the
-detector fires. The detector's output is also the decimal carry to the next digit.
+A BCD digit is a 4-bit binary number that is never allowed to exceed 9. Adding two digits (and a
+carry) with an ordinary binary adder gives 0 … 19 in binary. Whenever that binary sum is 10 or
+more, it must be turned into "carry 1, digit (sum − 10)".
+
+In 4-bit binary, subtracting 10 is the same as adding 6 and dropping the 16
+([Chapter 1, Lesson 9](lesson:code-arithmetic#bcd-why-six) proves why exactly 6). So the circuit
+is: one binary adder, a small detector that says "the sum is 10 or more", and a second adder that
+adds 0110 when the detector fires. The detector's output is also the decimal carry to the next
+digit.
 :::
 
 :::definition{#bcd-adder term="One-digit BCD adder" depth="standard"}
@@ -551,10 +578,13 @@ $Z = 1010$ (10): $Z_3Z_1 = 1$ ✓; $C_4\,Z = 1\,0010$ (18): $C_4 = 1$ ✓.
 :::
 
 :::definition{#bcd-cascade term="Multi-digit BCD adders" depth="standard"}
-For $d$ decimal digits, chain $d$ one-digit BCD adders: digit $i$'s $C_{out}$ is digit $i+1$'s carry in, exactly like a
-ripple adder of digits. The carry out of the top digit is the decimal overflow. The decimal carry of each digit
-is ready only after its adder 1 and its detector, so a long BCD adder is a ripple of "adder + detector" stages
-(look-ahead versions exist with decimal generate/propagate).
+For $d$ decimal digits, chain $d$ one-digit BCD adders: digit $i$'s $C_{out}$ is digit $i+1$'s
+carry in, exactly like a ripple adder of digits. The carry out of the top digit is the decimal
+overflow.
+
+The decimal carry of each digit is ready only after its adder 1 and its detector, so a long BCD
+adder is a ripple of "adder + detector" stages (look-ahead versions exist with decimal
+generate/propagate).
 :::
 
 :::trap{#trap-detector-carry title="A detector without C4" depth="standard"}
@@ -659,12 +689,15 @@ itself is unchanged.
 :::
 
 :::definition{#bcd-subtractor term="BCD subtraction hardware" depth="standard"}
-A one-digit **nine's complementer** maps $d \mapsto 9 - d$ (0 ↔ 9, 1 ↔ 8, …), with the codes 10–15 as don't-cares;
-its outputs are $N_0 = \bar d_0$, $N_1 = d_1$, $N_2 = d_2 \oplus d_1$, $N_3 = \overline{d_3 + d_2 + d_1}$. A decimal
-adder–subtractor puts a complementer (enabled by the subtract line) on every digit of $B$ and feeds the same line into
-the lowest digit's carry in: $A + (10^k - 1 - B) + 1 = A - B + 10^k$. A final decimal carry of 1 means the result is
-non-negative and is read directly; a carry of 0 means it is negative and in ten's-complement form (the number-level
-rule is [Chapter 1, Lesson 9](lesson:code-arithmetic#bcd-sub)).
+A one-digit **nine's complementer** maps $d \mapsto 9 - d$ (0 ↔ 9, 1 ↔ 8, …), with the codes
+10–15 as don't-cares; its outputs are $N_0 = \bar d_0$, $N_1 = d_1$, $N_2 = d_2 \oplus d_1$,
+$N_3 = \overline{d_3 + d_2 + d_1}$. A decimal adder–subtractor puts a complementer (enabled by
+the subtract line) on every digit of $B$ and feeds the same line into the lowest digit's carry
+in: $A + (10^k - 1 - B) + 1 = A - B + 10^k$.
+
+A final decimal carry of 1 means the result is non-negative and is read directly; a carry of 0
+means it is negative and in ten's-complement form (the number-level rule is
+[Chapter 1, Lesson 9](lesson:code-arithmetic#bcd-sub)).
 :::
 
 :::derivation{#nines-complementer of="the nine's-complementer equations" depth="standard"}
@@ -763,10 +796,11 @@ Carry 1, result $+00$: zero counts as non-negative, exactly like $A - A$ in bina
 ## Adders as code converters
 
 :::intuition{#conv-intuition title="Add a constant that depends on the input" depth="standard"}
-Many code conversions are "add something": excess-3 is BCD + 3; a two-digit decimal or base-12 reading of a binary
-number is "add 6 (or 4) when the number is too big for one digit". So a converter can be one adder whose second
-operand is a constant chosen by a tiny detector on the input. Recognising the constant and the detector tells
-you the conversion.
+Many code conversions are "add something": excess-3 is BCD + 3; a two-digit decimal or base-12
+reading of a binary number is "add 6 (or 4) when the number is too big for one digit".
+
+So a converter can be one adder whose second operand is a constant chosen by a tiny detector on
+the input. Recognising the constant and the detector tells you the conversion.
 :::
 
 :::definition{#adder-converter term="Adder-based converters" depth="standard"}

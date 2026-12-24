@@ -18,24 +18,31 @@ sources:
 updated: "2026-10-19"
 ---
 
-A multiplexer picks **one of many inputs** and sends it to a single output. This lesson is about the
-blocks that go the other way, and about their mirror images. A **decoder** takes an $n$-bit number and
-turns on exactly **one of $2^n$ output lines**: the one whose index is that number. A **demultiplexer**
-takes one data bit and steers it onto one of $2^n$ output lines. An **encoder** does the reverse of a
-decoder: it looks at $2^n$ lines, one of which is on, and reports the index of that line as an $n$-bit
-code. A **priority encoder** is an encoder that still behaves sensibly when several lines are on at once:
-it reports the most important one. Along the way we will see that a decoder is a complete minterm
-generator (so a decoder and one OR gate can build any function), how to build a big decoder out of small
-ones, and how decoders select one word of a memory, which is where GATE most often meets them.
+A multiplexer picks **one of many inputs** and sends it to a single output. This lesson is about
+the blocks that go the other way, and about their mirror images.
+
+A **decoder** takes an $n$-bit number and turns on exactly **one of $2^n$ output lines**: the one
+whose index is that number. A **demultiplexer** takes one data bit and steers it onto one of
+$2^n$ output lines.
+
+An **encoder** does the reverse of a decoder: it looks at $2^n$ lines, one of which is on, and
+reports the index of that line as an $n$-bit code. A **priority encoder** is an encoder that
+still behaves sensibly when several lines are on at once: it reports the most important one.
+
+Along the way we will see that a decoder is a complete minterm generator (so a decoder and one OR
+gate can build any function), how to build a big decoder out of small ones, and how decoders
+select one word of a memory, which is where GATE most often meets them.
 
 ## Where this fits
 
 [Lesson 2](lesson:multiplexers) built functions from multiplexers, and the MUX equation
-$Y = \sum_i m_i(S)\, I_i$ already contained every minterm of the select lines. A decoder is that set of
-minterms on its own, one per wire. The minterms themselves come from
-[Chapter 2, Lesson 4](lesson:canonical-forms). A decoder followed by a programmable OR array is a ROM,
-which [Lesson 5](lesson:rom-pla-pal) studies. Memory addressing (how many address bits a memory needs)
-comes back in the computer-organisation part of the syllabus; here we only need the decoder's side of it.
+$Y = \sum_i m_i(S)\, I_i$ already contained every minterm of the select lines. A decoder is that
+set of minterms on its own, one per wire. The minterms themselves come from
+[Chapter 2, Lesson 4](lesson:canonical-forms).
+
+A decoder followed by a programmable OR array is a ROM, which [Lesson 5](lesson:rom-pla-pal)
+studies. Memory addressing (how many address bits a memory needs) comes back in the
+computer-organisation part of the syllabus; here we only need the decoder's side of it.
 
 :::table{#radar title="GATE radar: decoders, demultiplexers and encoders" depth="quick"}
 | What | Detail |
@@ -60,10 +67,12 @@ else; typing 6 moves the light to lamp 6. The panel never lights two lamps at on
 (while it is switched on).
 
 A decoder is that panel in logic. Its **address inputs** carry a binary number; its outputs are
-numbered $0, 1, \dots, 2^n - 1$; the output whose number equals the address is 1 and every other output
-is 0. A master switch, the **enable**, can turn the whole panel off, and then every lamp is dark. The
-interesting part is what the lamps *are*: lamp $i$ is lit on exactly one input row, row $i$, so it is the
-minterm $m_i$. A decoder hands you every minterm of its inputs on a separate wire.
+numbered $0, 1, \dots, 2^n - 1$; the output whose number equals the address is 1 and every other
+output is 0. A master switch, the **enable**, can turn the whole panel off, and then every lamp
+is dark.
+
+The interesting part is what the lamps *are*: lamp $i$ is lit on exactly one input row, row $i$,
+so it is the minterm $m_i$. A decoder hands you every minterm of its inputs on a separate wire.
 :::
 
 :::definition{#decoder-def term="Decoder (n : 2ⁿ)" depth="standard"}
@@ -80,10 +89,12 @@ $2^n$ outputs $D_0, \dots, D_{2^n - 1}$.
 - **Active-low enable:** the enable pin has a bubble and the decoder works when $\overline{E} = 0$.
 
 A 2:4 decoder with enable is four 3-input AND gates and two inverters:
-$D_0 = E\,\overline{A_1}\,\overline{A_0}$, $D_1 = E\,\overline{A_1}A_0$, $D_2 = E\,A_1\overline{A_0}$,
-$D_3 = E\,A_1A_0$. A 3:8 decoder has eight 4-input ANDs, and so on. The decoder has **no select lines and
-no data input**: the address bits are its only information inputs. Some decoders use fewer than $2^n$
-outputs: a BCD-to-decimal decoder has 4 inputs and only 10 outputs (the codes 10–15 never occur).
+$D_0 = E\,\overline{A_1}\,\overline{A_0}$, $D_1 = E\,\overline{A_1}A_0$,
+$D_2 = E\,A_1\overline{A_0}$, $D_3 = E\,A_1A_0$. A 3:8 decoder has eight 4-input ANDs, and so on.
+
+The decoder has **no select lines and no data input**: the address bits are its only information
+inputs. Some decoders use fewer than $2^n$ outputs: a BCD-to-decimal decoder has 4 inputs and
+only 10 outputs (the codes 10–15 never occur).
 
 | $E$ | $A_1$ | $A_0$ | $D_0$ | $D_1$ | $D_2$ | $D_3$ |
 |:--|:--|:--|:--|:--|:--|:--|
@@ -119,16 +130,18 @@ $\overline{m_i} = M_i$ by De Morgan.
 :::
 
 :::intuition{#active-low-intuition title="A lamp that goes dark instead of lighting" depth="standard"}
-Turn the hotel panel inside out: every lamp is normally **on**, and typing a room number makes that one
-lamp go **dark**. The panel carries exactly the same information (one lamp differs from all the others,
-and its position is the number you typed), only the polarity is reversed. Someone who looks for "the lit
-lamp" on this panel sees seven lit lamps and is confused; someone who looks for "the odd lamp out" reads
-it at once.
+Turn the hotel panel inside out: every lamp is normally **on**, and typing a room number makes
+that one lamp go **dark**. The panel carries exactly the same information (one lamp differs from
+all the others, and its position is the number you typed), only the polarity is reversed.
 
-That is an active-low decoder. Its selected output is the one that is 0. Because every output is now the
-complement of a minterm, the gate that collects them must change too: where an active-high decoder needs
-an OR ("is any of my lamps lit?"), an active-low one needs a NAND ("is any of my lamps dark?"). The rest
-of this block makes that precise.
+Someone who looks for "the lit lamp" on this panel sees seven lit lamps and is confused; someone
+who looks for "the odd lamp out" reads it at once.
+
+That is an active-low decoder. Its selected output is the one that is 0.
+
+Because every output is now the complement of a minterm, the gate that collects them must change
+too: where an active-high decoder needs an OR ("is any of my lamps lit?"), an active-low one
+needs a NAND ("is any of my lamps dark?"). The rest of this block makes that precise.
 :::
 
 :::definition{#active-low term="Active-low decoders: the outputs are maxterms" depth="standard"}
@@ -147,19 +160,24 @@ AND gate on an active-low decoder gives the POS.
 :::
 
 :::trap{#trap-active-low title="An AND or OR on decoder outputs without saying which polarity" depth="standard"}
-Some printed questions draw an AND gate on decoder outputs and expect you to read off a product of
-maxterms, without ever saying that the outputs are active-low. Read literally, with ordinary active-high
-outputs, an AND of two or more **different** outputs is the constant 0: two different minterms are never 1
-on the same row. The same mix-up runs the other way: an OR of two or more different active-low outputs
-is the constant 1, enabled or not: while enabled at most one of them can be 0, and while disabled every
+Some printed questions draw an AND gate on decoder outputs and expect you to read off a product
+of maxterms, without ever saying that the outputs are active-low.
+
+Read literally, with ordinary active-high outputs, an AND of two or more **different** outputs is
+the constant 0: two different minterms are never 1 on the same row.
+
+The same mix-up runs the other way: an OR of two or more different active-low outputs is the
+constant 1, enabled or not: while enabled at most one of them can be 0, and while disabled every
 one of them is 1.
 
-So the first thing to settle for any decoder-plus-gate circuit is the output polarity. If the figure has
-bubbles or the text says "active-low", outputs are maxterms; otherwise they are minterms. Examiners expect
-two wrong answers here: "constant 0 / constant 1" from a student who assumed the wrong polarity, and the
-**complement** of $f$ from a student who used the right minterms with the wrong gate. In our own
-questions we always state the polarity; when you meet an unstated AND-on-decoder question, say which
-reading you used.
+So the first thing to settle for any decoder-plus-gate circuit is the output polarity. If the
+figure has bubbles or the text says "active-low", outputs are maxterms; otherwise they are
+minterms.
+
+Examiners expect two wrong answers here: "constant 0 / constant 1" from a student who assumed the
+wrong polarity, and the **complement** of $f$ from a student who used the right minterms with the
+wrong gate. In our own questions we always state the polarity; when you meet an unstated
+AND-on-decoder question, say which reading you used.
 :::
 
 :::note{#recap-decoders title="Recap" depth="quick"}
@@ -176,10 +194,12 @@ of its inputs. So the canonical SOP costs nothing more than **one OR gate** that
 wires: for $f = \Sigma m(1, 2, 4, 7)$, wire $D_1, D_2, D_4, D_7$ into an OR gate. No K-map, no
 simplification, no thought about which terms combine.
 
-The same decoder also gives the complement for free. The outputs that you did **not** wire into the OR
-are the minterms of $\overline{f}$. OR them and you get $\overline{f}$; NOR them and you get $f$ back. So
-you can always choose the shorter of the two lists. A function with 7 ones out of 8 rows needs a
-7-input OR, or a NOR of just 1 output (which is simply an inverter).
+The same decoder also gives the complement for free. The outputs that you did **not** wire into
+the OR are the minterms of $\overline{f}$.
+
+OR them and you get $\overline{f}$; NOR them and you get $f$ back. So you can always choose the
+shorter of the two lists. A function with 7 ones out of 8 rows needs a 7-input OR, or a NOR of
+just 1 output (which is simply an inverter).
 :::
 
 :::definition{#decoder-function term="Method: a function from a decoder and one gate" depth="standard"}
@@ -231,19 +251,23 @@ form gives 0 while the NOR form gives 1: the two forms agree only while the deco
 Count the 1-rows of $f$. If more than half the rows are 1s, wire the 0-rows into a NOR instead of the
 1-rows into an OR: the gate has fewer inputs and computes the same $f$.
 
-**Why it works:** the decoder outputs not used by $f$ are exactly the minterms of $\overline{f}$, and a
-NOR gate is an OR followed by an inverter. **When it fails:** only when the enable can be 0 (then the NOR
-outputs 1 on every disabled row), or when the question fixes the gate type. In reverse, the trick
-explains circuits: a NOR on four outputs of a 3:8 decoder is the function that is 1 on the **other** four
-rows.
+**Why it works:** the decoder outputs not used by $f$ are exactly the minterms of $\overline{f}$,
+and a NOR gate is an OR followed by an inverter.
+
+**When it fails:** only when the enable can be 0 (then the NOR outputs 1 on every disabled row),
+or when the question fixes the gate type. In reverse, the trick explains circuits: a NOR on four
+outputs of a 3:8 decoder is the function that is 1 on the **other** four rows.
 :::
 
 :::trap{#trap-decoder-order title="Which address input is the MSB?" depth="standard"}
-A decoder drawn with inputs labelled $z, y, x$ from top to bottom does not tell you which is the most
-significant bit unless the figure or the text says so. If $z$ is the MSB, output $D_1$ is
-$\overline{z}\,\overline{y}x$; if $x$ is the MSB, the same output is $\overline{x}\,\overline{y}z$. A
-student who reads the order backwards gets a different function. The quick fix: reversing the bit order
-renumbers each output by reversing the bits of its index ($1 = 001 \to 100 = 4$, $3 = 011 \to 110 = 6$).
+A decoder drawn with inputs labelled $z, y, x$ from top to bottom does not tell you which is the
+most significant bit unless the figure or the text says so. If $z$ is the MSB, output $D_1$ is
+$\overline{z}\,\overline{y}x$; if $x$ is the MSB, the same output is
+$\overline{x}\,\overline{y}z$.
+
+A student who reads the order backwards gets a different function. The quick fix: reversing the
+bit order renumbers each output by reversing the bits of its index ($1 = 001 \to 100 = 4$,
+$3 = 011 \to 110 = 6$).
 
 In GATE IT 2008 the decoder's inputs are $z$ (MSB), $y$, $x$ (LSB), and a NOR collects $O_7, O_5, O_2,
 O_0$. The answer happens to survive the reversal (the set $\{1, 3, 4, 6\}$ maps onto itself: $1 \leftrightarrow 4$
@@ -394,11 +418,12 @@ A hotel with 64 rooms on 8 floors does not need a panel with 64 lamps wired to a
 digit of the room number picks the floor; the floor's own small panel uses the last digit to pick the
 room. Only the panel of the chosen floor is switched on.
 
-Decoder expansion works the same way. To build a 6:64 decoder from 3:8 decoders, eight **leaf** decoders
-each decode the low 3 address bits and between them provide the 64 outputs. A ninth decoder takes the
-high 3 bits and drives the eight enables, so only one leaf is ever switched on. The enable input is what
-makes this possible: it is an extra AND input on every output, $D_i = E\,m_i$, and the top decoder's
-output $j$ is exactly "the high bits equal $j$".
+Decoder expansion works the same way. To build a 6:64 decoder from 3:8 decoders, eight **leaf**
+decoders each decode the low 3 address bits and between them provide the 64 outputs. A ninth
+decoder takes the high 3 bits and drives the eight enables, so only one leaf is ever switched on.
+
+The enable input is what makes this possible: it is an extra AND input on every output,
+$D_i = E\,m_i$, and the top decoder's output $j$ is exactly "the high bits equal $j$".
 :::
 
 :::definition{#decoder-expansion term="Decoder expansion with enables" depth="standard"}
@@ -411,11 +436,13 @@ To build an $n:2^n$ decoder from $k:2^k$ decoders that have an enable:
 3. **Partly used blocks.** If the high bits are fewer than $k$, the top block has spare address pins: tie
    them to 0 and use only its first outputs. It still counts as a whole block.
 
-**With gates allowed** you can save blocks: a 3:8 decoder from two 2:4 decoders needs only an inverter
-($A_2$ to one enable and $\overline{A_2}$ to the other), and a 4:16 from two 3:8 decoders likewise. An
-active-low enable on one block and an active-high enable on the other does the same job with no gate at
-all. GATE's "without using any other logic gates", read with identical decoders whose enables have the
-same polarity, rules all of these out and forces the tree.
+**With gates allowed** you can save blocks: a 3:8 decoder from two 2:4 decoders needs only an
+inverter ($A_2$ to one enable and $\overline{A_2}$ to the other), and a 4:16 from two 3:8
+decoders likewise.
+
+An active-low enable on one block and an active-high enable on the other does the same job with
+no gate at all. GATE's "without using any other logic gates", read with identical decoders whose
+enables have the same polarity, rules all of these out and forces the tree.
 
 **An extra variable on the enable.** Because the enable ANDs into every output, a 2:4 decoder on $A, B$
 with $E = C$ and an OR of $D_0$ and $D_3$ gives $(\overline{A}\,\overline{B} + AB)\,C = (A \odot B)\,C$: a
@@ -450,20 +477,23 @@ picture.
 Write the leaf count $2^{n-k}$, then keep dividing by $2^k$ (rounding up) and add every number you write,
 including the final 1. 8:256 from 2:4: $64 + 16 + 4 + 1 = 85$. 6:64 from 2:4: $16 + 4 + 1 = 21$.
 
-**Why it works:** every level drives the enables of the level below, one output per block. **When it
-fails:** when gates or mixed enable polarities are allowed (the count can drop), and when the question
-counts something else, such as only the leaves or the levels. The same arithmetic counts MUX trees
-([Lesson 2](lesson:multiplexers)), where it is data inputs that are collected rather than enables that
-are fanned out.
+**Why it works:** every level drives the enables of the level below, one output per block.
+
+**When it fails:** when gates or mixed enable polarities are allowed (the count can drop), and
+when the question counts something else, such as only the leaves or the levels. The same
+arithmetic counts MUX trees ([Lesson 2](lesson:multiplexers)), where it is data inputs that are
+collected rather than enables that are fanned out.
 :::
 
 :::trap{#trap-decoder-count title="Eight leaves are not enough" depth="standard"}
-For a 6:64 decoder from 3:8 decoders, $64 / 8 = 8$ is the number of **leaves**, and option "8" is the
-answer examiners expect from a hurried student. Eight decoders with their enables tied high would all
-decode the low 3 bits at once and light eight outputs together. Something must look at the high 3 bits and
-enable one leaf: without other gates, that is a ninth 3:8 decoder. Answer 9. The option "7" cannot be
-right on any reading: seven 3:8 decoders have only $7 \times 8 = 56$ outputs, fewer than the 64 needed.
-(7 is the 1:2-block count for a **3:8** decoder, $4 + 2 + 1$, which is a different question.)
+For a 6:64 decoder from 3:8 decoders, $64 / 8 = 8$ is the number of **leaves**, and option "8" is
+the answer examiners expect from a hurried student. Eight decoders with their enables tied high
+would all decode the low 3 bits at once and light eight outputs together.
+
+Something must look at the high 3 bits and enable one leaf: without other gates, that is a ninth
+3:8 decoder. Answer 9. The option "7" cannot be right on any reading: seven 3:8 decoders have
+only $7 \times 8 = 56$ outputs, fewer than the 64 needed. (7 is the 1:2-block count for a **3:8**
+decoder, $4 + 2 + 1$, which is a different question.)
 :::
 
 ### Worked examples: decoder expansion
@@ -593,11 +623,13 @@ A DEMUX is used to send serial data out to several destinations (serial to paral
 of a wire with a DEMUX at the other end lets several signals share one wire: if both are driven by the
 same select value, input $i$ arrives at output $i$.
 
-**The straight / cross switch.** With a 2:1 MUX at the sender (select $A$) and a 1:2 DEMUX at the receiver,
-the DEMUX select decides where each signal lands. Drive it with $A$ and the link is **straight**: the
-MUX's input 0 arrives at output 0 and input 1 at output 1. Drive it with $A \oplus M$ for a mode bit $M$:
-$M = 0$ gives the straight link, and $M = 1$ inverts the receiver's select, so input 0 arrives at
-output 1 and input 1 at output 0, a **cross**. One XOR gate turns a shared wire into a two-way switch.
+**The straight / cross switch.** With a 2:1 MUX at the sender (select $A$) and a 1:2 DEMUX at the
+receiver, the DEMUX select decides where each signal lands. Drive it with $A$ and the link is
+**straight**: the MUX's input 0 arrives at output 0 and input 1 at output 1.
+
+Drive it with $A \oplus M$ for a mode bit $M$: $M = 0$ gives the straight link, and $M = 1$
+inverts the receiver's select, so input 0 arrives at output 1 and input 1 at output 0, a
+**cross**. One XOR gate turns a shared wire into a two-way switch.
 :::
 
 :::theorem{#demux-decoder name="A DEMUX is a decoder with the data on the enable" depth="standard"}
@@ -625,14 +657,18 @@ one size larger can, with the data on its MSB pin; see the edge case below.) And
 
 :::trick{#trick-demux-tree title="A DEMUX tree is counted like a decoder tree" depth="standard"}
 A $1:2^n$ DEMUX built from small DEMUXes is a tree with the data entering at the root. The root's
-selects are the **high** bits, each level below takes the next bits, and the leaves take the low bits and
-give the $2^n$ outputs. Count the blocks exactly as for a decoder tree: leaves first, then divide by the
-block size until one block, $\lceil N/K \rceil + \lceil N/K^2 \rceil + \dots + 1$.
+selects are the **high** bits, each level below takes the next bits, and the leaves take the low
+bits and give the $2^n$ outputs.
 
-**Why it works:** a DEMUX is a decoder with the data on the enable, so a DEMUX tree is a decoder tree whose
-top enable carries the data. **When it fails:** when extra gates are allowed (as for decoders, an
-inverter can replace a block); and do not copy the wiring of a MUX tree, where the data enter at the
-leaves and the root gives the single output. The count is the same, the direction of flow is reversed.
+Count the blocks exactly as for a decoder tree: leaves first, then divide by the block size until
+one block, $\lceil N/K \rceil + \lceil N/K^2 \rceil + \dots + 1$.
+
+**Why it works:** a DEMUX is a decoder with the data on the enable, so a DEMUX tree is a decoder
+tree whose top enable carries the data.
+
+**When it fails:** when extra gates are allowed (as for decoders, an inverter can replace a
+block); and do not copy the wiring of a MUX tree, where the data enter at the leaves and the root
+gives the single output. The count is the same, the direction of flow is reversed.
 :::
 
 ### Worked examples: demultiplexers
@@ -744,11 +780,12 @@ a building's call buttons: whoever presses the button on floor 6 makes the lift 
 controller's bit 2 is 1 whenever the pressed floor is 4, 5, 6 or 7, so bit 2 is just an OR of those four
 buttons.
 
-Real people press several buttons at once. A plain encoder then ORs their codes and reports a floor nobody
-pressed (floors 1 and 2 together give $001 \text{ OR } 010 = 011$, floor 3). A **priority encoder** fixes
-this by ranking the inputs: it reports the highest-ranked pressed button and ignores the rest. It also
-needs a way to say "nobody pressed anything", because the code 000 would otherwise be ambiguous (it is
-also floor 0's code); that is the **valid** bit.
+Real people press several buttons at once. A plain encoder then ORs their codes and reports a
+floor nobody pressed (floors 1 and 2 together give $001 \text{ OR } 010 = 011$, floor 3).
+
+A **priority encoder** fixes this by ranking the inputs: it reports the highest-ranked pressed
+button and ignores the rest. It also needs a way to say "nobody pressed anything", because the
+code 000 would otherwise be ambiguous (it is also floor 0's code); that is the **valid** bit.
 :::
 
 :::definition{#encoder-def term="Encoder (2ⁿ : n)" depth="standard"}
@@ -777,18 +814,25 @@ Two limitations follow from the OR form:
 - **No input active** gives 00, the same as $D_0$ active.
 - **Two inputs active** gives the OR of their codes, which is usually the code of a third input.
 
-An encoder at one end of a bus and a decoder at the other end carry "which one of $2^n$ lines" over just
-$n$ wires. A decoder followed by a rewired encoder is a code converter: decode the binary number, connect
-decoder output $i$ to encoder input $g(i)$, and the encoder outputs the code $g(i)$ (for example the Gray
-code of $i$; the last worked example of this section builds it). Equivalently, any code converter is a
-decoder with one OR gate per output bit, as in the BCD-to-excess-3 example earlier.
+An encoder at one end of a bus and a decoder at the other end carry "which one of $2^n$ lines"
+over just $n$ wires.
+
+A decoder followed by a rewired encoder is a code converter: decode the binary number, connect
+decoder output $i$ to encoder input $g(i)$, and the encoder outputs the code $g(i)$ (for example
+the Gray code of $i$; the last worked example of this section builds it).
+
+Equivalently, any code converter is a decoder with one OR gate per output bit, as in the
+BCD-to-excess-3 example earlier.
 :::
 
 :::definition{#priority-encoder term="Priority encoder" depth="standard"}
-A **priority encoder** accepts any input pattern. Its code output is the index of the **highest-priority
-active input**, and a **valid** output $V$ is 1 when at least one input is active. Unless stated otherwise
-the highest index has the highest priority. Lower inputs are **don't-care** inputs once a higher one is
-active, so the truth table is written with x's in the **input** columns:
+A **priority encoder** accepts any input pattern. Its code output is the index of the
+**highest-priority active input**, and a **valid** output $V$ is 1 when at least one input is
+active.
+
+Unless stated otherwise the highest index has the highest priority. Lower inputs are
+**don't-care** inputs once a higher one is active, so the truth table is written with x's in the
+**input** columns:
 
 | $D_3$ | $D_2$ | $D_1$ | $D_0$ | $X_1$ | $X_0$ | $V$ |
 |:--|:--|:--|:--|:--|:--|:--|
@@ -833,12 +877,16 @@ $Y_0 = D_7 + \overline{D_6}D_5 + \overline{D_6}\,\overline{D_4}D_3 + \overline{D
 :::
 
 :::intuition{#priority-mux-intuition title="Let the senior inputs choose the line" depth="standard"}
-In a priority encoder the top-ranked inputs are the powerful ones: if the highest input is active, the
-answer is fixed no matter what anyone below says. So put the two senior inputs on the select lines of a
-multiplexer. Of the four select values, three have at least one senior input active, and on those three
-lines the code is already decided: the data input is a constant 0 or 1. Only the line where both senior
-inputs are 0 has to look further down the ranking, and that is the one data input that depends on the
-junior inputs. The whole priority logic collapses into "which line, and which constant on it".
+In a priority encoder the top-ranked inputs are the powerful ones: if the highest input is
+active, the answer is fixed no matter what anyone below says. So put the two senior inputs on the
+select lines of a multiplexer.
+
+Of the four select values, three have at least one senior input active, and on those three lines
+the code is already decided: the data input is a constant 0 or 1.
+
+Only the line where both senior inputs are 0 has to look further down the ranking, and that is
+the one data input that depends on the junior inputs. The whole priority logic collapses into
+"which line, and which constant on it".
 :::
 
 :::definition{#priority-mux term="A priority encoder from multiplexers" depth="standard"}
@@ -873,17 +921,21 @@ $C$. The animation below builds this circuit line by line.
 :::
 
 :::trap{#trap-encoder-vs-decoder title="Encoder or decoder? Look at where the x's are" depth="standard"}
-A truth table whose **input** columns contain x's and whose **outputs** are short binary codes is a
-priority encoder: the x's say "lower inputs do not matter once a higher one is active", and the codes are
-the winning index. A **decoder's** table has a full binary count on its few inputs and one-hot outputs
-(exactly one 1 per row); a MUX's table has select columns and an output equal to one of the data inputs;
-a DEMUX's table has a data input that is copied to one of many outputs.
+A truth table whose **input** columns contain x's and whose **outputs** are short binary codes is
+a priority encoder: the x's say "lower inputs do not matter once a higher one is active", and the
+codes are the winning index.
 
-The usual wrong answer is "decoder", chosen because the table has more inputs than outputs and the
-words "valid input" sound like an enable. Count the columns: many inputs → few outputs is the encoder
-direction, few inputs → many outputs is the decoder direction. Also check the order of the output columns:
-a table may list $X_0$ before $X_1$, and then you must read which one is the MSB from the rows (in GATE 2013
-the $D_2$ row gives $X_0 = 1, X_1 = 0$, so there $X_0$ is the high bit).
+A **decoder's** table has a full binary count on its few inputs and one-hot outputs (exactly one
+1 per row); a MUX's table has select columns and an output equal to one of the data inputs; a
+DEMUX's table has a data input that is copied to one of many outputs.
+
+The usual wrong answer is "decoder", chosen because the table has more inputs than outputs and
+the words "valid input" sound like an enable. Count the columns: many inputs → few outputs is the
+encoder direction, few inputs → many outputs is the decoder direction.
+
+Also check the order of the output columns: a table may list $X_0$ before $X_1$, and then you
+must read which one is the MSB from the rows (in GATE 2013 the $D_2$ row gives
+$X_0 = 1, X_1 = 0$, so there $X_0$ is the high bit).
 :::
 
 ### Worked examples: encoders and priority encoders
@@ -1008,10 +1060,12 @@ $101 \oplus 010 = 111$.
 :::
 
 :::answer
-Wire output $i$ to input $g(i)$ (the list above); $i = 5$ gives $111$. Any one-to-one code converter on
-$n$ bits can be built this way: each input word lights one decoder line, and the wiring only relabels it.
-The usual slip is to wire input $i$ to output $g(i)$ the other way round, which builds the inverse
-converter (Gray to binary): $5 \to 6$ instead of $5 \to 7$.
+Wire output $i$ to input $g(i)$ (the list above); $i = 5$ gives $111$. Any one-to-one code
+converter on $n$ bits can be built this way: each input word lights one decoder line, and the
+wiring only relabels it.
+
+The usual slip is to wire input $i$ to output $g(i)$ the other way round, which builds the
+inverse converter (Gray to binary): $5 \to 6$ instead of $5 \to 7$.
 :::
 ::::
 
@@ -1024,11 +1078,12 @@ $X_1 = D_2 + D_3$, $X_0 = D_3 + D_1\overline{D_2}$.
 ## Address decoding for memory
 
 :::intuition{#address-intuition title="One word line per address" depth="standard"}
-A memory is a long row of storage cells, each with an address. To read or write one of them, the memory
-must switch on exactly one cell's **word line** and leave every other cell alone. "Exactly one line on for
-each number" is the definition of a decoder. So inside every RAM there is a decoder whose inputs are the
-address bits and whose outputs are the word lines; a memory with $2^m$ addressable locations needs an
-$m:2^m$ decoder.
+A memory is a long row of storage cells, each with an address. To read or write one of them, the
+memory must switch on exactly one cell's **word line** and leave every other cell alone. "Exactly
+one line on for each number" is the definition of a decoder.
+
+So inside every RAM there is a decoder whose inputs are the address bits and whose outputs are
+the word lines; a memory with $2^m$ addressable locations needs an $m:2^m$ decoder.
 
 The same idea works one level up, between chips: when a big memory is made of several smaller chips, a
 small decoder on the **high** address bits turns on the chip-select of one chip, and the low address bits
@@ -1047,34 +1102,42 @@ For a memory with $L$ addressable locations:
    decoder; the remaining bits go to every chip. When $c$ is not a power of 2, some outputs of the
    chip-select decoder drive nothing.
 
-**A system of blocks.** When a code word holds a mode bit and two address fields (one for a memory of
-$2^a$ words and one for a register file of $2^b$ registers), each address field drives its own
-$a:2^a$ and $b:2^b$ decoder (which picks the word or register), and the mode bit drives the select of a
-2:1 multiplexer that passes one of the two words on. The decoders turn a code into a one-hot choice; the
-MUX picks between two whole words.
+**A system of blocks.**
+
+When a code word holds a mode bit and two address fields (one for a memory of $2^a$ words and one
+for a register file of $2^b$ registers), each address field drives its own $a:2^a$ and $b:2^b$
+decoder (which picks the word or register), and the mode bit drives the select of a 2:1
+multiplexer that passes one of the two words on.
+
+The decoders turn a code into a one-hot choice; the MUX picks between two whole words.
 :::
 
 :::viz{#address-decoding-viz spec="address-decoding" mode="animate" depth="standard"}
 :::
 
 :::aside{#coincident-decoding title="Two small decoders instead of one big one" depth="deep"}
-A 10:1024 decoder has 1024 output lines. Real memories arrange the cells in a $32 \times 32$ square and use
-two 5:32 decoders, one for the row and one for the column: a cell is selected where its row line and column
-line are both on. That needs only $32 + 32 = 64$ decoder outputs. The same trade-off appears when a function
-is built from a decoder on $a$ of its variables and a multiplexer on the other $b$: the two blocks need
-$2^a + 2^b$ lines, against $2^{a + b}$ lines (or links) for one big decoder, and $2^a + 2^b$ with $a + b$
-fixed is smallest when $a$ and $b$ are about equal. [Lesson 5](lesson:rom-pla-pal) folds a ROM's word lines
-in the same way. A GATE question that asks for the decoder "to uniquely address" the memory means the single
-$m : 2^m$ decoder unless it says otherwise.
+A 10:1024 decoder has 1024 output lines. Real memories arrange the cells in a $32 \times 32$
+square and use two 5:32 decoders, one for the row and one for the column: a cell is selected
+where its row line and column line are both on. That needs only $32 + 32 = 64$ decoder outputs.
+
+The same trade-off appears when a function is built from a decoder on $a$ of its variables and a
+multiplexer on the other $b$: the two blocks need $2^a + 2^b$ lines, against $2^{a + b}$ lines
+(or links) for one big decoder, and $2^a + 2^b$ with $a + b$ fixed is smallest when $a$ and $b$
+are about equal.
+
+[Lesson 5](lesson:rom-pla-pal) folds a ROM's word lines in the same way. A GATE question that
+asks for the decoder "to uniquely address" the memory means the single $m : 2^m$ decoder unless
+it says otherwise.
 :::
 
 :::trap{#trap-address-bits title="Words or bytes, and 1 K = 1024" depth="standard"}
-Three slips cost marks here. (1) **1 K is 1024**, not 1000; $\log_2 1000$ is not an integer, and no
-decoder has 1000 outputs. (2) **Bytes vs words:** 4 KB of 32-bit words is 1024 words, so 10 address lines,
-not 12. Read "byte-addressable" or "word-addressable" before counting. (3) **What is asked:** $m + n$ for
-a decoder is inputs **plus** outputs ($10 + 1024 = 1034$ for 1 KB, byte-addressable), not $m + m$ or
-$2^m$ alone. The usual wrong answers are 20 (adding $\log_2$ twice), 1024 (outputs only) and 2048
-($1024 + 1024$, the outputs counted twice).
+Three slips cost marks here. (1) **1 K is 1024**, not 1000; $\log_2 1000$ is not an integer, and
+no decoder has 1000 outputs. (2) **Bytes vs words:** 4 KB of 32-bit words is 1024 words, so 10
+address lines, not 12. Read "byte-addressable" or "word-addressable" before counting.
+
+(3) **What is asked:** $m + n$ for a decoder is inputs **plus** outputs ($10 + 1024 = 1034$ for 1
+KB, byte-addressable), not $m + m$ or $2^m$ alone. The usual wrong answers are 20 (adding
+$\log_2$ twice), 1024 (outputs only) and 2048 ($1024 + 1024$, the outputs counted twice).
 :::
 
 ### Worked examples: address decoding
@@ -1119,11 +1182,13 @@ chip has its own internal 10:1024 decoder). Address $0x9A3$ ($A_{11}A_{10} = 10$
 ::::
 
 ::::example{#ex-addr-gate level="gate" title="Name the blocks when the memory is word-addressable" depth="standard"}
-A code word holds a mode bit $M$, a field that addresses a **word-addressable** 8 KB memory $S$ of 32-bit
-words, and a field that addresses a file $R$ of 64 registers (also 32-bit). Block $P$ turns the first field
-into the word select of $S$, block $Q$ turns the second into the register select of $R$, and block $T$
-passes either the word read from $S$ or the word read from $R$ into an output register, according to $M$.
-How wide is the code word, and what are $P$, $Q$ and $T$?
+A code word holds a mode bit $M$, a field that addresses a **word-addressable** 8 KB memory $S$
+of 32-bit words, and a field that addresses a file $R$ of 64 registers (also 32-bit).
+
+Block $P$ turns the first field into the word select of $S$, block $Q$ turns the second into the
+register select of $R$, and block $T$ passes either the word read from $S$ or the word read from
+$R$ into an output register, according to $M$. How wide is the code word, and what are $P$, $Q$
+and $T$?
 
 :::step{why="Word-addressable: a location is a 4-byte word, not a byte, so divide the size by the word size before taking log₂."}
 $S$ has $8192 / 4 = 2048 = 2^{11}$ words, so its field is 11 bits (not 13).
@@ -1182,11 +1247,13 @@ high bits drive a chip-select decoder, and spare outputs drive nothing.
 ## A decoder feeding a multiplexer
 
 :::intuition{#combo-intuition title="Each data line is a tiny function" depth="standard"}
-When a decoder's outputs are wired to a multiplexer's data inputs, each data input is a known small
-function of the decoder's address: $D_j$ is the minterm $m_j$, so it is 1 on exactly one address row.
-Constants 0 and 1 may sit on other data lines. The MUX then picks one of those small functions according
-to its own select lines. Counting the input rows where the output is 1 becomes bookkeeping: for each
-select value, count the address rows where the chosen data line is 1, and add.
+When a decoder's outputs are wired to a multiplexer's data inputs, each data input is a known
+small function of the decoder's address: $D_j$ is the minterm $m_j$, so it is 1 on exactly one
+address row. Constants 0 and 1 may sit on other data lines.
+
+The MUX then picks one of those small functions according to its own select lines. Counting the
+input rows where the output is 1 becomes bookkeeping: for each select value, count the address
+rows where the chosen data line is 1, and add.
 :::
 
 :::definition{#decoder-mux-combo term="Method: a decoder's outputs on a MUX's data lines" depth="standard"}
@@ -1198,11 +1265,13 @@ other data inputs be constants. The inputs of the whole circuit are $A$ and $S$ 
 3. Add the counts over all select values: that is the number of rows with $Y = 1$.
 4. The expression is $Y = \sum_s m_s(S)\, I_s$ with each $D_j$ replaced by $m_j(A)$.
 
-**Shared variables.** The counts in step 2 assume the decoder inputs and the MUX selects are different
-variables. If one variable feeds both, a select value fixes that variable, and a decoder output $D_j$
-counts only if its row agrees with it (it may give 0 rows); a constant 1 then counts only the address rows
-that agree, too. Count jointly, row by row: for each select value, list the address rows still possible
-and check the chosen data line on each.
+**Shared variables.** The counts in step 2 assume the decoder inputs and the MUX selects are
+different variables. If one variable feeds both, a select value fixes that variable, and a
+decoder output $D_j$ counts only if its row agrees with it (it may give 0 rows); a constant 1
+then counts only the address rows that agree, too.
+
+Count jointly, row by row: for each select value, list the address rows still possible and check
+the chosen data line on each.
 
 If decoder outputs drive the **select** lines instead, remember that active-high outputs are one-hot:
 two outputs are never 1 together, so a select value that needs two of them to be 1 can never occur, and
@@ -1210,11 +1279,15 @@ the data input it would choose is never used.
 :::
 
 :::trap{#trap-shared-variable title="Counting one row per decoder output when a variable is shared" depth="standard"}
-"A decoder output on a data line is one row" is true only when the select value says nothing about the
-decoder's address. When a variable such as $A$ is both the decoder's MSB and the MUX's $S_1$, the data
-inputs $I_0, I_1$ are chosen only on rows with $A = 0$, so an output like $D_2$ or $D_3$ (which needs
-$A = 1$) on those lines contributes **nothing**. The expected wrong answer is the per-line sum
-"$1 + 1 + 1 + \dots$"; the right method fixes the shared variable first and counts the surviving rows.
+"A decoder output on a data line is one row" is true only when the select value says nothing
+about the decoder's address.
+
+When a variable such as $A$ is both the decoder's MSB and the MUX's $S_1$, the data inputs
+$I_0, I_1$ are chosen only on rows with $A = 0$, so an output like $D_2$ or $D_3$ (which needs
+$A = 1$) on those lines contributes **nothing**.
+
+The expected wrong answer is the per-line sum "$1 + 1 + 1 + \dots$"; the right method fixes the
+shared variable first and counts the surviving rows.
 :::
 
 ### Worked examples: a decoder feeding a multiplexer
@@ -1321,17 +1394,19 @@ jointly. Decoder outputs on the selects are one-hot, so some select values never
 
 ## Try it
 
-Use the decoder tab of the Combinational Workbench: set a 2:4 or 3:8 decoder's address and enable and
-watch one output light (switch the outputs to active-low and watch it go dark instead), put a data bit on
-the enable to turn it into a DEMUX, and feed several active inputs to the priority encoder to see which one
-wins and when $V$ drops.
+Use the decoder tab of the Combinational Workbench: set a 2:4 or 3:8 decoder's address and enable
+and watch one output light (switch the outputs to active-low and watch it go dark instead), put a
+data bit on the enable to turn it into a DEMUX, and feed several active inputs to the priority
+encoder to see which one wins and when $V$ drops.
 
-To realise a function on a decoder, switch to the **implement** tab and choose the decoder + OR target. Its
-**IT 2008** preset (address $z\,y\,x$, with $z$ the MSB) draws $f$ as OR($D_1, D_3, D_4, D_6$): the outputs of
-the four 1-rows. The paper wires the other four outputs into a NOR, NOR($O_7, O_5, O_2, O_0$). That is the
-same function, because exactly one decoder output is 1 on every row: the NOR of the 0-rows is 1 precisely when
-the active output is one of the 1-rows. With four outputs on each side the lists tie, and the lab shows the OR
-form.
+To realise a function on a decoder, switch to the **implement** tab and choose the decoder + OR
+target. Its **IT 2008** preset (address $z\,y\,x$, with $z$ the MSB) draws $f$ as
+OR($D_1, D_3, D_4, D_6$): the outputs of the four 1-rows.
+
+The paper wires the other four outputs into a NOR, NOR($O_7, O_5, O_2, O_0$). That is the same
+function, because exactly one decoder output is 1 on every row: the NOR of the 0-rows is 1
+precisely when the active output is one of the 1-rows. With four outputs on each side the lists
+tie, and the lab shows the OR form.
 
 :::lab{#lab-decoder lab="comb-workbench" tab="decoder" depth="standard"}
 :::

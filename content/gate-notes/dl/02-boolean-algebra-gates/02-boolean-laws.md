@@ -19,16 +19,20 @@ updated: "2026-10-17"
 ---
 
 The gates of the last lesson obey rules, and those rules let you rewrite one circuit as another,
-usually smaller, circuit that computes the same thing. This lesson turns the rules into an algebra.
+usually smaller, circuit that computes the same thing. This lesson turns the rules into an
+algebra.
+
 You will see the handful of postulates everything rests on, prove the famous laws from them
-(absorption, De Morgan, consensus), learn the duality principle that gives you every law twice for
-the price of once, split any function in two with Shannon's expansion, and solve systems of Boolean
-equations. Twelve GATE questions test exactly these skills.
+(absorption, De Morgan, consensus), learn the duality principle that gives you every law twice
+for the price of once, split any function in two with Shannon's expansion, and solve systems of
+Boolean equations. Twelve GATE questions test exactly these skills.
 
 ## Where this fits
 
 [Lesson 1](lesson:logic-gates) gave you the gates and their truth tables. Here the same objects
-become symbols you can manipulate: $+$ for OR, juxtaposition (or $\cdot$) for AND, a prime for NOT.
+become symbols you can manipulate: $+$ for OR, juxtaposition (or $\cdot$) for AND, a prime for
+NOT.
+
 Lesson 3 adds XOR's own algebra, Lesson 4 the canonical forms that make every function a list of
 rows, and Chapter 3 turns simplification into a mechanical procedure (K-maps). Everything there
 assumes the laws of this lesson.
@@ -55,21 +59,25 @@ switch in parallel are no better than one, so $x + x = x$. Likewise $1 + y = 1$:
 always closed, in parallel with anything, is always closed.
 
 Some school rules survive (order does not matter, $xy = yx$; brackets can move,
-$(x + y) + z = x + (y + z)$). Some change: AND distributes over OR as usual, $x(y + z) = xy + xz$,
-but **OR also distributes over AND**, $x + yz = (x + y)(x + z)$, which is false for numbers. And
-some school habits are simply illegal: there is no subtraction and no division, so you can never
-"cancel" a term from both sides. Learning Boolean algebra is mostly learning which school reflexes to
-keep and which to switch off.
+$(x + y) + z = x + (y + z)$). Some change: AND distributes over OR as usual,
+$x(y + z) = xy + xz$, but **OR also distributes over AND**, $x + yz = (x + y)(x + z)$, which is
+false for numbers.
+
+And some school habits are simply illegal: there is no subtraction and no division, so you can
+never "cancel" a term from both sides. Learning Boolean algebra is mostly learning which school
+reflexes to keep and which to switch off.
 :::
 
 ## The postulates and the duality principle
 
 :::intuition{#duality-intuition title="Every rule has a mirror image" depth="standard"}
-Look at the switch pictures again. "Switches in parallel with one stuck closed: the lamp is on" and
-"switches in series with one stuck open: the lamp is off" are the same fact seen in a mirror that
-swaps series with parallel and closed with open. Boolean algebra has that mirror built in: swap AND
-with OR and 0 with 1 in any true law and you get another true law. Half of every list of laws is
-therefore free, and when you forget a law you can often recover it from its twin.
+Look at the switch pictures again. "Switches in parallel with one stuck closed: the lamp is on"
+and "switches in series with one stuck open: the lamp is off" are the same fact seen in a mirror
+that swaps series with parallel and closed with open.
+
+Boolean algebra has that mirror built in: swap AND with OR and 0 with 1 in any true law and you
+get another true law. Half of every list of laws is therefore free, and when you forget a law you
+can often recover it from its twin.
 :::
 
 An algebra is a set of values with operations and a short list of axioms (postulates) from which
@@ -91,9 +99,10 @@ or four rows). That two-valued algebra is **switching algebra**, the one circuit
 
 Two remarks before using them. First, associativity, $(x + y) + z = x + (y + z)$, is *not* on the
 list: it can be proved from the six postulates (the proof is long and not examined; for the
-two-valued algebra a truth table settles it at once). Second, look at the list as pairs: every
-postulate with $+$ has a twin with $\cdot$, obtained by swapping $+$ with $\cdot$ and 0 with 1. That
-symmetry is the most useful fact in the subject.
+two-valued algebra a truth table settles it at once).
+
+Second, look at the list as pairs: every postulate with $+$ has a twin with $\cdot$, obtained by
+swapping $+$ with $\cdot$ and 0 with 1. That symmetry is the most useful fact in the subject.
 
 :::definition{#dual-def term="The dual of an expression or a statement" depth="quick"}
 The **dual** of a Boolean expression is obtained by swapping $+$ with $\cdot$ and 0 with 1
@@ -105,10 +114,12 @@ equation between the duals.
 - Dual of $x' + y'$ is $x' y'$.
 
 **Functional form.** If $E$ is any expression of $f$, its dual $E^D$ computes
-$f^D(x) = \big(f(x')\big)'$, whichever expression you started from. Proof: complement $f(x')$ with the
-general De Morgan rule (below): it swaps every operator and every constant *and* complements every
-literal. Each literal of $f(x')$ was already complemented once, so the second complement returns it to
-its original form, and what is left is exactly $E$ with the operators and constants swapped, $E^D$.
+$f^D(x) = \big(f(x')\big)'$, whichever expression you started from. Proof: complement $f(x')$
+with the general De Morgan rule (below): it swaps every operator and every constant *and*
+complements every literal.
+
+Each literal of $f(x')$ was already complemented once, so the second complement returns it to its
+original form, and what is left is exactly $E$ with the operators and constants swapped, $E^D$.
 (Lesson 1 used this for negative logic; Lesson 4 uses it for self-dual functions.)
 :::
 
@@ -127,10 +138,12 @@ chain is the dual identity. Hence one proof gives two theorems.
 :::
 
 :::trap{#trap-dual-complement title="The dual is not the complement" depth="quick"}
-The dual of $x' + y'$ is $x' y'$; its **complement** is $(x' + y')' = xy$. Taking the dual swaps the
-operators but leaves the literals alone; taking the complement swaps the operators *and* primes every
-literal (De Morgan, below). A dual is a new identity-generator; it is generally a *different
-function*. Examiners like to offer the dual as an option when they ask for the complement.
+The dual of $x' + y'$ is $x' y'$; its **complement** is $(x' + y')' = xy$. Taking the dual swaps
+the operators but leaves the literals alone; taking the complement swaps the operators *and*
+primes every literal (De Morgan, below).
+
+A dual is a new identity-generator; it is generally a *different function*. Examiners like to
+offer the dual as an option when they ask for the complement.
 :::
 
 :::note{#recap-postulates title="Recap" depth="quick"}
@@ -391,10 +404,12 @@ $A$.
 ## De Morgan's laws and complementing expressions
 
 :::intuition{#demorgan-intuition title="Not (rain or snow) means no rain and no snow" depth="standard"}
-"It is not true that it will rain or snow" means "no rain, and no snow": denying an OR denies every
-part of it. "It is not true that both the doors are locked" means "at least one door is unlocked":
-denying an AND only needs one part to fail. That is De Morgan's law in words. A NOT pushed inside a
-bracket flips every literal it meets and swaps OR with AND on the way in.
+"It is not true that it will rain or snow" means "no rain, and no snow": denying an OR denies
+every part of it. "It is not true that both the doors are locked" means "at least one door is
+unlocked": denying an AND only needs one part to fail.
+
+That is De Morgan's law in words. A NOT pushed inside a bracket flips every literal it meets and
+swaps OR with AND on the way in.
 :::
 
 :::theorem{#demorgan name="De Morgan's laws" depth="standard"}
@@ -433,10 +448,12 @@ $\big((A + B'C)(A' + D)\big)' = A'(B + C') + AD'$.
 :::viz{#complement-viz spec="complement-tree" mode="animate" depth="standard"}
 :::
 
-Why does the rule work? Apply De Morgan at the root: the complement of a product is the sum of the
-complements of its factors. Each factor is itself a sum, so its complement is a product of
-complements, and so on down to the leaves, where the complement is just a primed or unprimed
-literal. Every operator is swapped exactly once and every literal is complemented exactly once.
+Why does the rule work? Apply De Morgan at the root: the complement of a product is the sum of
+the complements of its factors.
+
+Each factor is itself a sum, so its complement is a product of complements, and so on down to the
+leaves, where the complement is just a primed or unprimed literal. Every operator is swapped
+exactly once and every literal is complemented exactly once.
 
 ### Worked examples: De Morgan and complements
 
@@ -556,11 +573,13 @@ $((A + B)' + C)' = (A + B)C'$ — NOT $ABC'$; only the outer operators flipped t
 ## The consensus theorem
 
 :::intuition{#consensus-intuition title="A rule that is already covered by two other rules" depth="standard"}
-A shop rule says: members (x) who brought a coupon (y) get a discount; non-members (x′) who spend over
-a limit (z) also get one. Someone suggests a third rule: anyone with a coupon who spends over the
-limit (yz) gets a discount. It adds nothing. Such a customer is either a member (and has a coupon, so
-rule 1 applies) or a non-member (and spent over the limit, so rule 2 applies). Whatever x is, one of
-the two old rules already covers them. That redundant third rule is the consensus term.
+A shop rule says: members (x) who brought a coupon (y) get a discount; non-members (x′) who spend
+over a limit (z) also get one. Someone suggests a third rule: anyone with a coupon who spends
+over the limit (yz) gets a discount. It adds nothing.
+
+Such a customer is either a member (and has a coupon, so rule 1 applies) or a non-member (and
+spent over the limit, so rule 2 applies). Whatever x is, one of the two old rules already covers
+them. That redundant third rule is the consensus term.
 :::
 
 :::theorem{#consensus name="Consensus theorem" depth="standard"}
@@ -719,11 +738,13 @@ Yes: $AB + A'C + BCD = AB + A'C$ (checked on all 16 rows of $A, B, C, D$).
 ## Shannon expansion
 
 :::intuition{#shannon-intuition title="Ask one question, then deal with the two cases" depth="standard"}
-A complicated rule often becomes simple once one fact is known. "Is the customer a member?" If yes,
-the rule is one thing; if no, it is another. Shannon's expansion does exactly this to a Boolean
-function: pick one variable, write down what the function becomes when that variable is 0 and when it
-is 1, and glue the two answers together with the variable as the selector. Repeating it on every
-variable gives a decision tree, which is how a multiplexer computes any function.
+A complicated rule often becomes simple once one fact is known. "Is the customer a member?" If
+yes, the rule is one thing; if no, it is another.
+
+Shannon's expansion does exactly this to a Boolean function: pick one variable, write down what
+the function becomes when that variable is 0 and when it is 1, and glue the two answers together
+with the variable as the selector. Repeating it on every variable gives a decision tree, which is
+how a multiplexer computes any function.
 :::
 
 Any function can be split on one of its variables into "what it does when the variable is 0" and
@@ -1004,10 +1025,12 @@ The identity holds (it is the XNOR written as a sum of products; a 4-row truth t
 ## Solving Boolean equations
 
 :::intuition{#equations-intuition title="Each equation crosses out some rows" depth="standard"}
-A system of Boolean equations is a sieve. Start with every possible assignment of the variables; each
-equation crosses out the rows on which its two sides differ; the rows that survive every equation are
-the solutions. Because a sum is 0 only when every term is 0, equations of the form "sum = 0" cross out
-most rows at once, so start with them.
+A system of Boolean equations is a sieve. Start with every possible assignment of the variables;
+each equation crosses out the rows on which its two sides differ; the rows that survive every
+equation are the solutions.
+
+Because a sum is 0 only when every term is 0, equations of the form "sum = 0" cross out most rows
+at once, so start with them.
 :::
 
 A Boolean equation is solved by finding the input values that make it true. GATE has asked for the
@@ -1412,9 +1435,11 @@ with one row** before trying to prove anything.
 :::
 
 :::note{#further-depth title="Further depth: Boolean algebras that are not 0 and 1" depth="deep"}
-The postulates describe more than switches. The subsets of any set, with union as $+$, intersection
-as $\cdot$ and complement as $'$, form a Boolean algebra (the empty set is 0, the whole set is 1).
-That is why Venn diagrams prove Boolean identities, and why Lesson 4 can treat functions as *sets of
-rows*: AND becomes intersection, OR union, NOT complement. Every finite Boolean algebra is of this
-kind, with $2^k$ elements for some $k$ (Stone's representation theorem).
+The postulates describe more than switches. The subsets of any set, with union as $+$,
+intersection as $\cdot$ and complement as $'$, form a Boolean algebra (the empty set is 0, the
+whole set is 1).
+
+That is why Venn diagrams prove Boolean identities, and why Lesson 4 can treat functions as *sets
+of rows*: AND becomes intersection, OR union, NOT complement. Every finite Boolean algebra is of
+this kind, with $2^k$ elements for some $k$ (Stone's representation theorem).
 :::

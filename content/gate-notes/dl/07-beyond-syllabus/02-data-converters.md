@@ -18,29 +18,38 @@ sources:
 updated: "2026-10-22"
 ---
 
-*Optional: beyond the core GATE syllabus.* Every circuit in this subject so far lives in a world of
-two voltages, "low" and "high", 0 and 1. The world outside does not: a microphone, a thermometer or a
-battery produces a voltage that can take any value in a range. Two circuits sit on the border. A
-**digital-to-analog converter** (DAC) takes an $n$-bit number and produces a voltage proportional to it;
-an **analog-to-digital converter** (ADC) does the reverse, measuring a voltage and writing it down as an
-$n$-bit number. This lesson builds both from parts you already know: resistors that turn binary weights
-into currents, comparators that answer one yes/no question each, and a register that plays a binary
-search. We prove the two facts that make the classic circuits work (the R-2R ladder halves its current at
-every node; successive approximation finds the right code in exactly $n$ steps), and we count what each
-ADC design costs in comparators and in clock cycles.
+*Optional: beyond the core GATE syllabus.* Every circuit in this subject so far lives in a world
+of two voltages, "low" and "high", 0 and 1. The world outside does not: a microphone, a
+thermometer or a battery produces a voltage that can take any value in a range.
+
+Two circuits sit on the border. A **digital-to-analog converter** (DAC) takes an $n$-bit number
+and produces a voltage proportional to it; an **analog-to-digital converter** (ADC) does the
+reverse, measuring a voltage and writing it down as an $n$-bit number.
+
+This lesson builds both from parts you already know: resistors that turn binary weights into
+currents, comparators that answer one yes/no question each, and a register that plays a binary
+search.
+
+We prove the two facts that make the classic circuits work (the R-2R ladder halves its current at
+every node; successive approximation finds the right code in exactly $n$ steps), and we count
+what each ADC design costs in comparators and in clock cycles.
 
 ## Where this fits
 
-The number a DAC reads is a binary fraction in disguise: the code $b_{n-1}\dots b_0$ is turned into the
-voltage $V_{ref} \times 0.b_{n-1}\dots b_0$, which is the fixed-point reading of
-[Chapter 1, Lesson 3](lesson:fractions-fixed-point). The flash ADC ends in a priority encoder, the
-circuit of [Chapter 5, Lesson 3](lesson:decoders-encoders), and the successive-approximation ADC is a
+The number a DAC reads is a binary fraction in disguise: the code $b_{n-1}\dots b_0$ is turned
+into the voltage $V_{ref} \times 0.b_{n-1}\dots b_0$, which is the fixed-point reading of
+[Chapter 1, Lesson 3](lesson:fractions-fixed-point).
+
+The flash ADC ends in a priority encoder, the circuit of
+[Chapter 5, Lesson 3](lesson:decoders-encoders), and the successive-approximation ADC is a
 register driven by a small sequential controller (the registers of
 [Chapter 6, Lesson 6](lesson:shift-registers) and the state machines of
-[Lesson 7](lesson:finite-state-machines)). The other two lessons of this optional
-chapter are [memory organisation](lesson:memory-devices) and [logic families](lesson:logic-families).
-Analog details (operational amplifiers, settling time, noise) belong to an electronics course; here we
-keep to what the digital side has to know: the arithmetic of the codes.
+[Lesson 7](lesson:finite-state-machines)).
+
+The other two lessons of this optional chapter are [memory organisation](lesson:memory-devices)
+and [logic families](lesson:logic-families). Analog details (operational amplifiers, settling
+time, noise) belong to an electronics course; here we keep to what the digital side has to know:
+the arithmetic of the codes.
 
 :::table{#radar title="GATE radar: DACs and ADCs" depth="quick"}
 | What | Detail |
@@ -54,19 +63,26 @@ keep to what the digital side has to know: the arithmetic of the codes.
 ## Two converters, one staircase
 
 :::intuition{#converters-intuition title="A staircase and a guessing game" depth="standard"}
-Picture a staircase with $2^n$ steps of equal height, from the floor up to just below a ceiling at
-height $V_{ref}$. A **DAC** is told a step number and stands on that step: the number 0 is the floor, the
-number 1 is one step up, and the largest number $2^n - 1$ is the top step. Its output voltage is "step
-number times step height". Nothing more mysterious happens inside a DAC than turning a number into that
-height, and the only design question is how to make the heights exact with a handful of resistors.
+Picture a staircase with $2^n$ steps of equal height, from the floor up to just below a ceiling
+at height $V_{ref}$.
 
-An **ADC** does the reverse. Someone stands somewhere on a ramp beside the staircase, at a height we do not
-know, and the ADC must report the step they are standing beside. One honest way is to walk up the stairs
-one at a time until we pass them (the counter ADC). A faster way is to play "higher or lower": ask whether
-they are above the middle step, then above the middle of the half that is left, and so on (the
-successive-approximation ADC). A third way is to post a guard on every step at once and count how many
-guards see the person above them (the flash ADC). The whole lesson is these three strategies and the
-staircase they all share.
+A **DAC** is told a step number and stands on that step: the number 0 is the floor, the number 1
+is one step up, and the largest number $2^n - 1$ is the top step. Its output voltage is "step
+number times step height".
+
+Nothing more mysterious happens inside a DAC than turning a number into that height, and the only
+design question is how to make the heights exact with a handful of resistors.
+
+An **ADC** does the reverse. Someone stands somewhere on a ramp beside the staircase, at a height
+we do not know, and the ADC must report the step they are standing beside. One honest way is to
+walk up the stairs one at a time until we pass them (the counter ADC).
+
+A faster way is to play "higher or lower": ask whether they are above the middle step, then above
+the middle of the half that is left, and so on (the successive-approximation ADC).
+
+A third way is to post a guard on every step at once and count how many guards see the person
+above them (the flash ADC). The whole lesson is these three strategies and the staircase they all
+share.
 :::
 
 :::definition{#dac-basics term="DAC: step size, full scale and resolution" depth="standard"}
@@ -102,14 +118,19 @@ finitely many 1s is always below 1.
 :::
 
 :::trap{#trap-full-scale title="Full scale is not V_ref, and resolution has two forms" depth="standard"}
-For a 4-bit DAC with $V_{ref} = 10$ V the tempting answer for "the output for 1111" is 10 V. It is
-$9.375$ V: the top step is one step short of the ceiling. The same off-by-one hides in the resolution.
-Given the **full-scale output**, the step is $V_{FS}/(2^n - 1)$ (an 8-bit DAC with $V_{FS} = 2.55$ V has
-10 mV steps); given the **reference**, it is $V_{ref}/2^n$ ($V_{ref} = 2.56$ V for the same DAC). Dividing
-2.55 V by 256 instead of 255 is the expected wrong answer. As a percentage **of full scale** the resolution
-is $100/(2^n - 1)$: $6.67\%$ for 4 bits, $0.392\%$ for 8 bits. Some books quote it relative to $V_{ref}$
-instead, $100/2^n$ ($6.25\%$, $0.391\%$); read which one the question means. The real error is to mix them,
-for example dividing $V_{FS}$ by $2^n$.
+For a 4-bit DAC with $V_{ref} = 10$ V the tempting answer for "the output for 1111" is 10 V. It
+is $9.375$ V: the top step is one step short of the ceiling. The same off-by-one hides in the
+resolution.
+
+Given the **full-scale output**, the step is $V_{FS}/(2^n - 1)$ (an 8-bit DAC with
+$V_{FS} = 2.55$ V has 10 mV steps); given the **reference**, it is $V_{ref}/2^n$
+($V_{ref} = 2.56$ V for the same DAC). Dividing 2.55 V by 256 instead of 255 is the expected
+wrong answer.
+
+As a percentage **of full scale** the resolution is $100/(2^n - 1)$: $6.67\%$ for 4 bits,
+$0.392\%$ for 8 bits. Some books quote it relative to $V_{ref}$ instead, $100/2^n$ ($6.25\%$,
+$0.391\%$); read which one the question means. The real error is to mix them, for example
+dividing $V_{FS}$ by $2^n$.
 :::
 
 ## The weighted-resistor DAC
@@ -117,18 +138,23 @@ for example dividing $V_{FS}$ by $2^n$.
 :::intuition{#weighted-intuition title="Every bit pours in its own share of current" depth="standard"}
 An inverting amplifier with a feedback resistor $R_f$ has an input node held at 0 V (a **virtual
 ground**): whatever current flows into that node is pushed through $R_f$, and the output becomes
-$-R_f$ times the total current. So to build a DAC we only need each bit to deliver a current proportional
-to its weight. Ohm's law does that for free: connect bit $i$ to the summing node through a resistor, and
-when the bit is 1 put $V_{ref}$ on the other end. A resistor half as large passes twice the current. Give
-the MSB the smallest resistor, the next bit twice that, and so on: the currents come out in the ratio
-$8 : 4 : 2 : 1$, exactly the binary weights, and the amplifier adds them.
+$-R_f$ times the total current. So to build a DAC we only need each bit to deliver a current
+proportional to its weight.
+
+Ohm's law does that for free: connect bit $i$ to the summing node through a resistor, and when
+the bit is 1 put $V_{ref}$ on the other end. A resistor half as large passes twice the current.
+
+Give the MSB the smallest resistor, the next bit twice that, and so on: the currents come out in
+the ratio $8 : 4 : 2 : 1$, exactly the binary weights, and the amplifier adds them.
 :::
 
 :::definition{#weighted-dac term="Binary-weighted resistor DAC" depth="standard"}
-For an $n$-bit weighted DAC, bit $i$ (MSB $i = n - 1$) has a resistor $R_i = 2^{n-1-i}R$: the MSB has $R$,
-the next bit $2R$, then $4R$, … and the LSB $2^{n-1}R$. A switch connects the free end of $R_i$ to
-$V_{ref}$ when $b_i = 1$ and to ground when $b_i = 0$; the other end of every resistor is the summing node
-of an inverting amplifier with feedback resistor $R_f$. Then
+For an $n$-bit weighted DAC, bit $i$ (MSB $i = n - 1$) has a resistor $R_i = 2^{n-1-i}R$: the MSB
+has $R$, the next bit $2R$, then $4R$, … and the LSB $2^{n-1}R$.
+
+A switch connects the free end of $R_i$ to $V_{ref}$ when $b_i = 1$ and to ground when $b_i = 0$;
+the other end of every resistor is the summing node of an inverting amplifier with feedback
+resistor $R_f$. Then
 $$
 I_{out} = \sum_i b_i \frac{V_{ref}}{2^{n-1-i}R}, \qquad V_o = -R_f\,I_{out} = -V_{ref}\,\frac{R_f}{R}\,\frac{2D}{2^n} .
 $$
@@ -155,34 +181,43 @@ script from each resistor's current (the summing node held at 0 V), not from the
 :::
 
 :::note{#weighted-spread title="Why the resistor spread is a problem" depth="standard"}
-The ratio of the largest to the smallest resistor is $2^{n-1}$: 8 for 4 bits, 128 for 8 bits, 32 768 for
-16 bits. With a 1 kΩ MSB resistor an 8-bit DAC needs a 128 kΩ LSB resistor. Two things go wrong as $n$ grows.
-First, every resistor must be accurate to a fraction of the **LSB** current, and the MSB carries $2^{n-1}$
-times that current: a 1% error in the MSB resistor shifts the output by more than a whole step as soon as
-$2^{n-1} \times 1\% > 1$, which already happens at 8 bits. Second, on a chip, very large and very small resistors
-with matching temperature behaviour are hard to make side by side. The R-2R ladder below solves both
-problems with only two resistor values.
+The ratio of the largest to the smallest resistor is $2^{n-1}$: 8 for 4 bits, 128 for 8 bits, 32
+768 for 16 bits. With a 1 kΩ MSB resistor an 8-bit DAC needs a 128 kΩ LSB resistor. Two things go
+wrong as $n$ grows.
+
+First, every resistor must be accurate to a fraction of the **LSB** current, and the MSB carries
+$2^{n-1}$ times that current: a 1% error in the MSB resistor shifts the output by more than a
+whole step as soon as $2^{n-1} \times 1\% > 1$, which already happens at 8 bits.
+
+Second, on a chip, very large and very small resistors with matching temperature behaviour are
+hard to make side by side. The R-2R ladder below solves both problems with only two resistor
+values.
 :::
 
 ## The R-2R ladder
 
 :::intuition{#r2r-intuition title="A fair split at every junction" depth="standard"}
-Imagine water entering a pipe that branches at a junction into two pipes of equal resistance: half the
-flow goes each way. Now let one branch drop straight to the drain, and let the other run on to the next
-junction, where it splits in half again, and again. After $n$ junctions the flows in the dropping branches
-are $\tfrac12, \tfrac14, \tfrac18, \dots$ of the original: binary weights, made by nothing but **equal
-splits**. The R-2R ladder is this plumbing with resistors. The only trick is to make the "run on" branch
-look, from each junction, exactly as resistive as the "drop" branch. With a series $R$ followed by a rest of
-the ladder that looks like $R$, the run-on branch looks like $2R$, and the drop branch is a $2R$ resistor:
-equal, so the current splits fairly.
+Imagine water entering a pipe that branches at a junction into two pipes of equal resistance:
+half the flow goes each way. Now let one branch drop straight to the drain, and let the other run
+on to the next junction, where it splits in half again, and again.
+
+After $n$ junctions the flows in the dropping branches are $\tfrac12, \tfrac14, \tfrac18, \dots$
+of the original: binary weights, made by nothing but **equal splits**. The R-2R ladder is this
+plumbing with resistors. The only trick is to make the "run on" branch look, from each junction,
+exactly as resistive as the "drop" branch.
+
+With a series $R$ followed by a rest of the ladder that looks like $R$, the run-on branch looks
+like $2R$, and the drop branch is a $2R$ resistor: equal, so the current splits fairly.
 :::
 
 :::definition{#r2r term="Current-switched R-2R ladder DAC" depth="standard"}
-Nodes $A_{n-1}, \dots, A_0$ (MSB end first) are joined in a chain by series resistors $R$. $V_{ref}$
-drives $A_{n-1}$. Every node $A_i$ has a **2R leg** to a switch for bit $b_i$: when $b_i = 1$ the leg goes to the
-summing node OUT of an inverting amplifier (a virtual ground, 0 V); when $b_i = 0$ it goes to ground. The last
-node $A_0$ also has a **2R terminator** to ground. The amplifier's feedback resistor $R_f$ turns the
-current collected at OUT into
+Nodes $A_{n-1}, \dots, A_0$ (MSB end first) are joined in a chain by series resistors $R$.
+$V_{ref}$ drives $A_{n-1}$. Every node $A_i$ has a **2R leg** to a switch for bit $b_i$: when
+$b_i = 1$ the leg goes to the summing node OUT of an inverting amplifier (a virtual ground, 0 V);
+when $b_i = 0$ it goes to ground.
+
+The last node $A_0$ also has a **2R terminator** to ground. The amplifier's feedback resistor
+$R_f$ turns the current collected at OUT into
 $$
 V_o = -R_f\,I_{out} = -V_{ref}\,\frac{R_f}{R}\sum_{i=0}^{n-1} b_i\,2^{\,i-n} = -V_{ref}\,\frac{R_f}{R}\,\frac{D}{2^n} .
 $$
@@ -246,15 +281,21 @@ next to the terminator carries $I/2^n$ and is the LSB. Check: code 001 is one st
 :::
 
 :::note{#voltage-mode title="The voltage-switched ladder" depth="deep"}
-The ladder can also be used the other way round. Put the 2R terminator at the LSB end, switch each 2R leg
-between $V_{ref}$ (bit 1) and ground (bit 0), and take the output at the MSB node (buffered, so no current is
-drawn). Superposition gives the same binary fraction: with $V_{ref} = 8$ V, code 100 gives 4 V and code 010
-gives 2 V, and in general $V_{out} = V_{ref}\,D/2^n$. Looking from any node towards the LSB end (its own leg
-included, sources shorted), the ladder's Thévenin resistance is $R$, by the same induction as in the
-theorem; so each switched leg's contribution is halved at every node on its way to the output. The difference is
-practical: in the voltage-switched form the node voltages change with the code (stray capacitances must
-charge), while in the current-switched form every node stays at a fixed voltage and only the destination
-of each current changes, which is faster. The check script solves this ladder too.
+The ladder can also be used the other way round. Put the 2R terminator at the LSB end, switch
+each 2R leg between $V_{ref}$ (bit 1) and ground (bit 0), and take the output at the MSB node
+(buffered, so no current is drawn).
+
+Superposition gives the same binary fraction: with $V_{ref} = 8$ V, code 100 gives 4 V and code
+010 gives 2 V, and in general $V_{out} = V_{ref}\,D/2^n$.
+
+Looking from any node towards the LSB end (its own leg included, sources shorted), the ladder's
+Thévenin resistance is $R$, by the same induction as in the theorem; so each switched leg's
+contribution is halved at every node on its way to the output.
+
+The difference is practical: in the voltage-switched form the node voltages change with the code
+(stray capacitances must charge), while in the current-switched form every node stays at a fixed
+voltage and only the destination of each current changes, which is faster. The check script
+solves this ladder too.
 :::
 
 :::trick{#trick-binary-fraction title="Read the output as V_ref × 0.b…b" depth="standard"}
@@ -398,19 +439,24 @@ never counted. The source current stays 2.5 mA for all eight codes.
 ::::
 
 :::note{#recap-dac title="Recap" depth="quick"}
-$V_o = V_{ref}D/2^n = V_{ref} \times 0.b_{n-1}\dots b_0$ (times the gain, with the sign of the circuit); step
-$V_{ref}/2^n$; full scale one step short of $V_{ref}$; resolution $1/(2^n - 1)$ of full scale ($1/2^n$ against $V_{ref}$). The weighted DAC needs a
-$2^{n-1}$ resistor spread; the R-2R ladder uses $R$ and $2R$ only, sees $R$ from every node, halves its current at
-each node and draws $V_{ref}/R$ for every code.
+$V_o = V_{ref}D/2^n = V_{ref} \times 0.b_{n-1}\dots b_0$ (times the gain, with the sign of the
+circuit); step $V_{ref}/2^n$; full scale one step short of $V_{ref}$; resolution $1/(2^n - 1)$ of
+full scale ($1/2^n$ against $V_{ref}$).
+
+The weighted DAC needs a $2^{n-1}$ resistor spread; the R-2R ladder uses $R$ and $2R$ only, sees
+$R$ from every node, halves its current at each node and draws $V_{ref}/R$ for every code.
 :::
 
 ## Measuring a voltage: the ADC
 
 :::intuition{#adc-intuition title="Reading a ruler" depth="standard"}
-Measuring a length with a ruler marked in millimetres, you report the last mark the object reaches: an
-object 23.7 mm long is "23 mm" if you truncate, "24 mm" if you round to the nearest mark. Either way you
-lose a little, at most one mark if you truncate and at most half a mark if you round. That loss is not a
-fault of the ruler; it is the price of writing an infinitely precise length with finitely many marks.
+Measuring a length with a ruler marked in millimetres, you report the last mark the object
+reaches: an object 23.7 mm long is "23 mm" if you truncate, "24 mm" if you round to the nearest
+mark.
+
+Either way you lose a little, at most one mark if you truncate and at most half a mark if you
+round. That loss is not a fault of the ruler; it is the price of writing an infinitely precise
+length with finitely many marks.
 
 An ADC is a ruler for voltage whose marks are the DAC's steps, $\Delta = V_{ref}/2^n$ apart. The code it
 reports is the number of the mark, and the unavoidable loss is called **quantisation error**. Which mark
@@ -425,10 +471,12 @@ $$
 D = \left\lfloor \frac{V_{in}}{\Delta} \right\rfloor \ \text{(truncating)}, \qquad
 D = \left\lfloor \frac{V_{in}}{\Delta} + \frac12 \right\rfloor \ \text{(with the half-LSB offset: rounding)},
 $$
-clipped to the range $0 \dots 2^n - 1$. The code stands for the voltage $V_q = D\,\Delta$, and the
-**quantisation error** is $e = V_{in} - V_q$. In hardware the ½-LSB offset is a DAC (or a threshold ladder)
-shifted half a step down, so every decision is made half a step early. Inputs at or above $V_{ref} - \Delta/2$
-(rounding) or $V_{ref}$ (truncating) are **over range**: the code saturates at $2^n - 1$.
+clipped to the range $0 \dots 2^n - 1$. The code stands for the voltage $V_q = D\,\Delta$, and
+the **quantisation error** is $e = V_{in} - V_q$.
+
+In hardware the ½-LSB offset is a DAC (or a threshold ladder) shifted half a step down, so every
+decision is made half a step early. Inputs at or above $V_{ref} - \Delta/2$ (rounding) or
+$V_{ref}$ (truncating) are **over range**: the code saturates at $2^n - 1$.
 :::
 
 :::theorem{#quant-error-theorem name="Quantisation error bounds" depth="standard"}
@@ -452,56 +500,75 @@ example below shows by how much.
 :::
 
 :::trap{#trap-half-lsb title="'The error is always ±½ LSB'" depth="standard"}
-The phrase "quantisation error is $\pm\frac12$ LSB" is true only for a converter with the ½-LSB offset, and only
-in range. A plain truncating converter (the SAR with no offset, the counter ADC of this lesson) has error
-from 0 up to almost **1 LSB**, always on the same side. With 8 bits, $V_{ref} = 5.12$ V and $V_{in} = 3.37$ V, the
-truncating code is 168 ($V_q = 3.36$ V, error $+10$ mV $= +0.5$ LSB), while the rounding code is 169
-($V_q = 3.38$ V, error $-10$ mV). The expected wrong answer is to quote one converter's code and the other
-converter's error bound.
+The phrase "quantisation error is $\pm\frac12$ LSB" is true only for a converter with the ½-LSB
+offset, and only in range. A plain truncating converter (the SAR with no offset, the counter ADC
+of this lesson) has error from 0 up to almost **1 LSB**, always on the same side.
+
+With 8 bits, $V_{ref} = 5.12$ V and $V_{in} = 3.37$ V, the truncating code is 168 ($V_q = 3.36$
+V, error $+10$ mV $= +0.5$ LSB), while the rounding code is 169 ($V_q = 3.38$ V, error $-10$ mV).
+The expected wrong answer is to quote one converter's code and the other converter's error bound.
 :::
 
 :::intuition{#flash-intuition title="A guard on every step" depth="standard"}
-The fastest possible ADC asks every question at once. Put a comparator at every one of the $2^n - 1$
-step heights between the floor and the top step, all fed the same input. Every comparator whose threshold
-is at or below $V_{in}$ says 1, every one above says 0, so the outputs read like a mercury thermometer: a
-column of 1s up to the input's level, 0s above. Counting the 1s gives the code, in one comparator delay plus
-an encoder delay, whatever the input. The price is the number of guards.
+The fastest possible ADC asks every question at once. Put a comparator at every one of the
+$2^n - 1$ step heights between the floor and the top step, all fed the same input.
+
+Every comparator whose threshold is at or below $V_{in}$ says 1, every one above says 0, so the
+outputs read like a mercury thermometer: a column of 1s up to the input's level, 0s above.
+
+Counting the 1s gives the code, in one comparator delay plus an encoder delay, whatever the
+input. The price is the number of guards.
 :::
 
 :::definition{#flash-adc term="Flash (parallel) ADC" depth="standard"}
 A string of $2^n$ equal resistors divides $V_{ref}$ into the thresholds $k\Delta$ for
-$k = 1, \dots, 2^n - 1$ (with the offset, the bottom resistor is $R/2$ and the top one $3R/2$, which
-shifts every threshold down by $\Delta/2$). Comparator $k$ outputs $c_k = 1$ when $V_{in} \ge k\Delta$.
-The outputs form a **thermometer code** ($c_k = 1$ implies $c_j = 1$ for every $j < k$), and a priority
-encoder with $2^n - 1$ inputs and $n$ outputs ([Chapter 5, Lesson 3](lesson:decoders-encoders))
-outputs the index of the highest comparator that is 1, which equals the number of 1s: the code $\lfloor V_{in}/\Delta \rfloor$. Cost: $2^n - 1$ comparators and $2^n$
-resistors, so every extra bit **doubles** the hardware; speed: one conversion per clock.
+$k = 1, \dots, 2^n - 1$ (with the offset, the bottom resistor is $R/2$ and the top one $3R/2$,
+which shifts every threshold down by $\Delta/2$). Comparator $k$ outputs $c_k = 1$ when
+$V_{in} \ge k\Delta$.
+
+The outputs form a **thermometer code** ($c_k = 1$ implies $c_j = 1$ for every $j < k$), and a
+priority encoder with $2^n - 1$ inputs and $n$ outputs
+([Chapter 5, Lesson 3](lesson:decoders-encoders)) outputs the index of the highest comparator
+that is 1, which equals the number of 1s: the code $\lfloor V_{in}/\Delta \rfloor$.
+
+Cost: $2^n - 1$ comparators and $2^n$ resistors, so every extra bit **doubles** the hardware;
+speed: one conversion per clock.
 :::
 
 :::intuition{#counter-intuition title="Walking up the stairs" depth="standard"}
-The cheapest ADC needs only one comparator and a DAC. Start a counter at 0, feed it to the DAC, and let
-the staircase climb one step per clock. As long as the next step is still not above the input, keep
-climbing; the first time the next step would be above the input, stop. The counter then holds the number
-of the step just below the input. It is slow for large inputs, because it can only climb one step at a
-time.
+The cheapest ADC needs only one comparator and a DAC. Start a counter at 0, feed it to the DAC,
+and let the staircase climb one step per clock.
+
+As long as the next step is still not above the input, keep climbing; the first time the next
+step would be above the input, stop.
+
+The counter then holds the number of the step just below the input. It is slow for large inputs,
+because it can only climb one step at a time.
 :::
 
 :::definition{#counter-adc term="Counter (ramp) ADC" depth="standard"}
-A counter drives a DAC, and a comparator compares $V_{in}$ with the staircase. In our model the comparator
-checks, before each clock, whether the next step $(D + 1)\Delta$ is still $\le V_{in}$; if it is, the clock advances
-the counter. So the conversion stops at $D = \lfloor V_{in}/\Delta \rfloor$ (or at $2^n - 1$), and **code $D$ costs $D$
-clocks**: the conversion time depends on the input, with a worst case of $2^n - 1$ clocks at full scale.
-A **tracking** (servo) variant counts up or down from the previous result instead of restarting from 0,
-which is fast for slowly changing inputs.
+A counter drives a DAC, and a comparator compares $V_{in}$ with the staircase. In our model the
+comparator checks, before each clock, whether the next step $(D + 1)\Delta$ is still
+$\le V_{in}$; if it is, the clock advances the counter.
+
+So the conversion stops at $D = \lfloor V_{in}/\Delta \rfloor$ (or at $2^n - 1$), and **code $D$
+costs $D$ clocks**: the conversion time depends on the input, with a worst case of $2^n - 1$
+clocks at full scale.
+
+A **tracking** (servo) variant counts up or down from the previous result instead of restarting
+from 0, which is fast for slowly changing inputs.
 :::
 
 :::trap{#trap-counter-time title="Counter ADC: 2ⁿ − 1 or 2ⁿ clocks?" depth="standard"}
-Books differ by one clock. If the staircase is allowed to overshoot and the comparator stops the count
-one step **after** passing the input, the worst case is $2^n$ clocks (and the code is one higher unless the
-logic subtracts it back). In this lesson's model the comparator looks one step ahead, so code $D$ costs
-exactly $D$ clocks and the worst case is $2^n - 1$: $1023$ clocks for 10 bits, $1023\ \mu$s at 1 MHz. Read
-the question's description of when the counter stops. Either way the counter ADC is about $2^n/n$ times
-slower than a SAR in the worst case, which is the comparison examiners care about.
+Books differ by one clock. If the staircase is allowed to overshoot and the comparator stops the
+count one step **after** passing the input, the worst case is $2^n$ clocks (and the code is one
+higher unless the logic subtracts it back).
+
+In this lesson's model the comparator looks one step ahead, so code $D$ costs exactly $D$ clocks
+and the worst case is $2^n - 1$: $1023$ clocks for 10 bits, $1023\ \mu$s at 1 MHz.
+
+Read the question's description of when the counter stops. Either way the counter ADC is about
+$2^n/n$ times slower than a SAR in the worst case, which is the comparison examiners care about.
 :::
 
 :::definition{#dual-slope term="Dual-slope ADC (in brief)" depth="deep"}
@@ -636,13 +703,17 @@ code $D$ in $D$ clocks, worst $2^n - 1$. Dual slope: $N_2 = N_1V_{in}/V_{ref}$, 
 ## Successive approximation: a binary search in hardware
 
 :::intuition{#sar-intuition title="Higher or lower?" depth="standard"}
-"I am thinking of a number from 0 to 15." The quickest way to find it is not to ask "is it 0? is it 1?"
-but "is it at least 8?" If yes, the number is in 8–15; ask "at least 12?"; if no, it is in 8–11; ask "at
-least 10?", and so on. Each answer halves the possibilities, so four questions always suffice for sixteen
-numbers. Notice that each question is really about one **bit**: "at least 8?" decides the MSB, "at least
-12?" (given the MSB is 1) decides the next bit, and so on down. The successive-approximation ADC plays exactly
-this game against the input voltage: the register proposes a code, a DAC turns it into a voltage, and one
-comparator answers "is the input at least that high?"
+"I am thinking of a number from 0 to 15." The quickest way to find it is not to ask "is it 0? is
+it 1?" but "is it at least 8?" If yes, the number is in 8–15; ask "at least 12?"; if no, it is in
+8–11; ask "at least 10?", and so on.
+
+Each answer halves the possibilities, so four questions always suffice for sixteen numbers.
+Notice that each question is really about one **bit**: "at least 8?" decides the MSB, "at least
+12?" (given the MSB is 1) decides the next bit, and so on down.
+
+The successive-approximation ADC plays exactly this game against the input voltage: the register
+proposes a code, a DAC turns it into a voltage, and one comparator answers "is the input at least
+that high?"
 :::
 
 :::definition{#sar-adc term="Successive-approximation (SAR) ADC" depth="standard"}
@@ -700,17 +771,22 @@ the bit is kept and red when it is cleared.
 :::
 
 :::trap{#trap-sar-time title="SAR time does not depend on the input" depth="standard"}
-"A larger input takes longer to convert" is true of the counter ADC and false of the SAR. A SAR always makes
-exactly $n$ decisions, one per clock, so a 12-bit SAR at 2 MHz takes $12 \times 0.5\ \mu\text{s} = 6\ \mu$s for 0 V and
-for full scale alike. The expected wrong answers are $2^{12} - 1$ clocks (the counter's worst case) and $12\ \mu$s (forgetting
-that a 2 MHz clock period is $0.5\ \mu$s).
+"A larger input takes longer to convert" is true of the counter ADC and false of the SAR. A SAR
+always makes exactly $n$ decisions, one per clock, so a 12-bit SAR at 2 MHz takes
+$12 \times 0.5\ \mu\text{s} = 6\ \mu$s for 0 V and for full scale alike.
+
+The expected wrong answers are $2^{12} - 1$ clocks (the counter's worst case) and $12\ \mu$s
+(forgetting that a 2 MHz clock period is $0.5\ \mu$s).
 :::
 
-The SAR tab of the Converter Bench runs this search for 3 to 8 bits with any $V_{ref}$ and input, with or
-without the ½-LSB offset. Step one clock at a time and predict each decision before you press: the table
-records the trial code, the DAC voltage and the comparator's answer, and the chart shows the interval
-halving. The example buttons load the worked examples of this lesson: the five SAR examples below (the
-tie included) and the over-range input of the ADC edge case with the ½-LSB offset on.
+The SAR tab of the Converter Bench runs this search for 3 to 8 bits with any $V_{ref}$ and input,
+with or without the ½-LSB offset.
+
+Step one clock at a time and predict each decision before you press: the table records the trial
+code, the DAC voltage and the comparator's answer, and the chart shows the interval halving.
+
+The example buttons load the worked examples of this lesson: the five SAR examples below (the tie
+included) and the over-range input of the ADC edge case with the ½-LSB offset on.
 
 :::lab{#lab-sar lab="converter-bench" tab="sar" depth="standard"}
 :::

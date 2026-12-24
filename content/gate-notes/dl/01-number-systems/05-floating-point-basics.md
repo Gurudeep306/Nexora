@@ -19,13 +19,18 @@ updated: "2026-10-17"
 ---
 
 Fixed point (Lesson 3) puts the binary point in one place for ever. That is fine for money and
-for counters, but it cannot hold the mass of an electron and the mass of the Sun in the same
-32 bits. **Floating point** lets the point move: a number is stored as a sign, a handful of
-significant bits and an exponent that says where the point goes. In this lesson you learn why
-that trade is worth making, what "normalised" means, why the exponent is stored with a **bias**,
-how to encode and decode the custom formats GATE invents, and how to work out the largest value,
-the smallest value and the gap between neighbouring numbers of any format. The next lesson
-applies all of it to the one format that matters most, IEEE-754.
+for counters, but it cannot hold the mass of an electron and the mass of the Sun in the same 32
+bits.
+
+**Floating point** lets the point move: a number is stored as a sign, a handful of significant
+bits and an exponent that says where the point goes.
+
+In this lesson you learn why that trade is worth making, what "normalised" means, why the
+exponent is stored with a **bias**, how to encode and decode the custom formats GATE invents, and
+how to work out the largest value, the smallest value and the gap between neighbouring numbers of
+any format.
+
+The next lesson applies all of it to the one format that matters most, IEEE-754.
 
 ## Where this fits
 
@@ -57,10 +62,11 @@ the end of the ruler simply does not exist.
 
 Scientists solved this long ago with **scientific notation**: write $6.02 \times 10^{23}$ or
 $9.11 \times 10^{-31}$, keep a fixed number of significant digits, and let the exponent carry the
-size. The *relative* accuracy is then the same everywhere. A floating-point format is scientific
-notation in base 2 (occasionally base 16), squeezed into a fixed number of bits: the ticks are
-dense near zero and sparse far away, like a zoom lens that keeps the same number of pixels on
-whatever it is pointed at.
+size. The *relative* accuracy is then the same everywhere.
+
+A floating-point format is scientific notation in base 2 (occasionally base 16), squeezed into a
+fixed number of bits: the ticks are dense near zero and sparse far away, like a zoom lens that
+keeps the same number of pixels on whatever it is pointed at.
 :::
 
 :::definition{#fp-def term="Floating-point number" depth="quick"}
@@ -235,11 +241,13 @@ the same count of values in every binade.
 ## Normalisation: one spelling for each number
 
 :::intuition{#normal-intuition title="Why insist on one spelling?" depth="standard"}
-$6.02 \times 10^{23}$, $60.2 \times 10^{22}$ and $0.0602 \times 10^{25}$ are the same number. If a
-format allowed all three, it would waste patterns on duplicates, and worse, the third spelling
+$6.02 \times 10^{23}$, $60.2 \times 10^{22}$ and $0.0602 \times 10^{25}$ are the same number. If
+a format allowed all three, it would waste patterns on duplicates, and worse, the third spelling
 keeps fewer significant digits in the same space (the leading zeros use up digit positions). So
-every format fixes **where the first non-zero digit sits**. Shifting the significand one place left
-and lowering the exponent by one keeps the value, so any number can be brought to that spelling.
+every format fixes **where the first non-zero digit sits**.
+
+Shifting the significand one place left and lowering the exponent by one keeps the value, so any
+number can be brought to that spelling.
 :::
 
 :::definition{#normalisation term="Normalised significand: the two conventions" depth="quick"}
@@ -264,9 +272,11 @@ M \times 2^{E} = (M \times 2^{k}) \times 2^{E-k}.
 $$
 
 So shifting the significand **left** by $k$ places (multiplying by $2^k$) must **lower** the
-exponent by $k$, and a right shift by $k$ raises it by $k$. Normalising is: shift until the first
-1 is where the convention wants it, and correct the exponent by the shift count. In base 16 a shift
-is by one hex digit (four bits) and changes the exponent by 1.
+exponent by $k$, and a right shift by $k$ raises it by $k$.
+
+Normalising is: shift until the first 1 is where the convention wants it, and correct the
+exponent by the shift count. In base 16 a shift is by one hex digit (four bits) and changes the
+exponent by 1.
 
 **Sanity check.** $0.0011 \times 2^{5} = 0.1875 \times 32 = 6$. Shift left by 2:
 $0.11 \times 2^{3} = 0.75 \times 8 = 6$. Shift left by 3: $1.1 \times 2^{2} = 1.5 \times 4 = 6$.
@@ -448,9 +458,11 @@ by $k$. In base 16, normalise by hex digits.
 
 :::intuition{#bias-intuition title="Exponents are signed, but we want to compare them like unsigned numbers" depth="standard"}
 The exponent must be negative for small numbers and positive for large ones, so it needs a signed
-code. 2's complement is the obvious choice, but it has a flaw here: as unsigned bit patterns,
-negative exponents look **bigger** than positive ones (in 8 bits, $-1$ is $1111\,1111$ and $+1$
-is $0000\,0001$). Hardware that compares or sorts floats by their bit patterns would then put
+code.
+
+2's complement is the obvious choice, but it has a flaw here: as unsigned bit patterns, negative
+exponents look **bigger** than positive ones (in 8 bits, $-1$ is $1111\,1111$ and $+1$ is
+$0000\,0001$). Hardware that compares or sorts floats by their bit patterns would then put
 $2^{-1}$ above $2^{+1}$.
 
 The fix is the excess-K code from [Lesson 4](lesson:signed-numbers#biased): add a constant
@@ -527,11 +539,12 @@ increasing across $-1 \to 0$.
 :::
 
 :::trap{#trap-bias title="Bias 2^(k−1) or 2^(k−1) − 1? Read the question" depth="quick"}
-Both conventions are legitimate, and older solution sets mix them up: one reference set writes the
-bias as $2^n - 1$ in one place and uses $2^{k-1}$ in its own example (see the errata). For IEEE it is
-**127** (single) and **1023** (double), never 128 or 1024. For a custom format, use exactly the code
-the question names ("excess-64", "2's complement", "bias of 31"). If a question says only "biased
-exponent" for a $k$-bit field, state your assumption.
+Both conventions are legitimate, and older solution sets mix them up: one reference set writes
+the bias as $2^n - 1$ in one place and uses $2^{k-1}$ in its own example (see the errata).
+
+For IEEE it is **127** (single) and **1023** (double), never 128 or 1024. For a custom format,
+use exactly the code the question names ("excess-64", "2's complement", "bias of 31"). If a
+question says only "biased exponent" for a $k$-bit field, state your assumption.
 :::
 
 ### Worked examples: exponent codes
@@ -844,10 +857,10 @@ cut to width → assemble in the stated order → regroup into hex. Decode by ru
 
 :::intuition{#gap-intuition title="Every binade has the same number of ticks" depth="standard"}
 Fix the exponent and let the significand run over all its patterns: you get $2^f$ equally spaced
-values filling one **binade** $[2^E, 2^{E+1})$. Raise the exponent by one and the same $2^f$ ticks
-are stretched over an interval twice as long. So the gap between neighbours **doubles** at every
-power of two, while the gap *relative to the value* stays about the same. The largest gap in the
-whole format sits at the top exponent, the smallest at the bottom.
+values filling one **binade** $[2^E, 2^{E+1})$. Raise the exponent by one and the same $2^f$
+ticks are stretched over an interval twice as long. So the gap between neighbours **doubles** at
+every power of two, while the gap *relative to the value* stays about the same. The largest gap
+in the whole format sits at the top exponent, the smallest at the bottom.
 :::
 
 :::viz{#ulp-viz spec="ulp-precision" mode="animate" depth="standard"}
@@ -913,11 +926,13 @@ So 11 bits ≈ 3.3 digits, 24 bits ≈ 7.2 digits (IEEE single) and 53 bits ≈ 
 
 :::aside{#wobble title="Why base 16 lost: wobbling precision" depth="deep"}
 A base-16 format moves the point a whole hex digit at a time, so a normalised fraction can begin
-$0.0001\ldots$ in binary (first hex digit 1) or $0.1\ldots$ (first hex digit 8 to F). Within one
-hex binade the gap is fixed, so the *relative* gap swings by a factor of 16 instead of 2; with 24
-fraction bits the guaranteed precision drops to 21 bits. Base 16 bought range cheaply (each
-exponent step is a factor of 16) but its precision wobbled, which is one reason IEEE-754 chose
-base 2 with a hidden bit.
+$0.0001\ldots$ in binary (first hex digit 1) or $0.1\ldots$ (first hex digit 8 to F).
+
+Within one hex binade the gap is fixed, so the *relative* gap swings by a factor of 16 instead of
+2; with 24 fraction bits the guaranteed precision drops to 21 bits.
+
+Base 16 bought range cheaply (each exponent step is a factor of 16) but its precision wobbled,
+which is one reason IEEE-754 chose base 2 with a hidden bit.
 :::
 
 ### Worked examples: range and gaps
@@ -1314,7 +1329,9 @@ encoding, and **decode your answer** to check it.
 :::note{#further-depth title="Further depth: where the formats came from" depth="deep"}
 Before 1985 every manufacturer had its own floating point: IBM used base 16 with an excess-64
 exponent (the GATE 2002 format is essentially IBM's single precision), DEC used a hidden bit with
-a different bias, and Cray had no gradual underflow. Programs gave different answers on different
-machines. IEEE-754 (1985, revised 2008 and 2019) fixed base 2, the hidden bit, the biases, the
-special values and the rounding rules, which is why the next lesson can be so precise.
+a different bias, and Cray had no gradual underflow.
+
+Programs gave different answers on different machines. IEEE-754 (1985, revised 2008 and 2019)
+fixed base 2, the hidden bit, the biases, the special values and the rounding rules, which is why
+the next lesson can be so precise.
 :::

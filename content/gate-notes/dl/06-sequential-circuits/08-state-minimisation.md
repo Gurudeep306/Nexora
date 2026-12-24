@@ -18,28 +18,40 @@ sources:
 updated: "2026-10-20"
 ---
 
-*State machines, lesson 2 of 2.* [Lesson 7](lesson:finite-state-machines) turned word problems into state
-tables and state tables into flip-flops and gates. It did not ask whether the table had **too many states**.
-Tables written by hand often do: two states that were invented for different reasons ("I have just seen a 0",
-"I have just been reset") may turn out to behave identically for every input that could ever follow. Such
-states are **equivalent**, and a machine that keeps both of them pays for a state it does not need: possibly an
-extra flip-flop, and certainly extra rows in every K-map. This lesson makes "behave identically" precise, proves
-the two standard procedures that find all equivalent states (**partition refinement** and the **implication
-table**), shows how to count the states a word specification needs without drawing a table at all, and ends
-with what minimisation buys in hardware and what it does not.
+*State machines, lesson 2 of 2.* [Lesson 7](lesson:finite-state-machines) turned word problems
+into state tables and state tables into flip-flops and gates. It did not ask whether the table
+had **too many states**.
+
+Tables written by hand often do: two states that were invented for different reasons ("I have
+just seen a 0", "I have just been reset") may turn out to behave identically for every input that
+could ever follow.
+
+Such states are **equivalent**, and a machine that keeps both of them pays for a state it does
+not need: possibly an extra flip-flop, and certainly extra rows in every K-map.
+
+This lesson makes "behave identically" precise, proves the two standard procedures that find all
+equivalent states (**partition refinement** and the **implication table**), shows how to count
+the states a word specification needs without drawing a table at all, and ends with what
+minimisation buys in hardware and what it does not.
 
 ## Where this fits
 
-[Lesson 7](lesson:finite-state-machines) gave us Mealy and Moore machines, their state tables and state
-diagrams, and the procedure from a table to a circuit: assign codes, write the excitation table, minimise the
-input equations. Minimising the number of states comes **before** state assignment: fewer states means fewer
-codes to assign, often fewer flip-flops (an $n$-state machine needs $\lceil \log_2 n \rceil$ of them, as in
-[Lesson 4](lesson:ripple-counters)), and more unused codes that become don't-cares in the K-maps of
-[Lesson 5](lesson:synchronous-counter-design). The same refinement algorithm minimises DFAs. The
-language-theoretic side (Myhill–Nerode, uniqueness of the minimal DFA, regular languages) belongs to the Theory of
-Computation subject and is not re-taught here. We prove the algorithm only for Mealy and Moore output machines, as
-GATE asks it on state tables. The sentence to keep: **two states are equivalent when no input sequence can ever tell
-them apart by the outputs, and a minimal machine keeps one state per class of equivalent states.**
+[Lesson 7](lesson:finite-state-machines) gave us Mealy and Moore machines, their state tables and
+state diagrams, and the procedure from a table to a circuit: assign codes, write the excitation
+table, minimise the input equations.
+
+Minimising the number of states comes **before** state assignment: fewer states means fewer codes
+to assign, often fewer flip-flops (an $n$-state machine needs $\lceil \log_2 n \rceil$ of them,
+as in [Lesson 4](lesson:ripple-counters)), and more unused codes that become don't-cares in the
+K-maps of [Lesson 5](lesson:synchronous-counter-design).
+
+The same refinement algorithm minimises DFAs. The language-theoretic side (Myhill–Nerode,
+uniqueness of the minimal DFA, regular languages) belongs to the Theory of Computation subject
+and is not re-taught here. We prove the algorithm only for Mealy and Moore output machines, as
+GATE asks it on state tables.
+
+The sentence to keep: **two states are equivalent when no input sequence can ever tell them apart
+by the outputs, and a minimal machine keeps one state per class of equivalent states.**
 
 :::table{#radar title="GATE radar: state minimisation" depth="quick"}
 | What | Detail |
@@ -55,15 +67,20 @@ them apart by the outputs, and a minimal machine keeps one state per class of eq
 ## Equivalent states and k-equivalence
 
 :::intuition{#equiv-intuition title="Two shop assistants who always give the same answers" depth="standard"}
-A shop has two assistants at the counter. You cannot see them; you can only hand in questions one after another
-and read the answers. Suppose that, whatever sequence of questions you hand in, the answers that come back are
-exactly the same whether assistant P or assistant Q is on duty. Then, as far as any customer can ever tell, P and
-Q are **interchangeable**: the shop can send one of them home and nobody will notice.
+A shop has two assistants at the counter. You cannot see them; you can only hand in questions one
+after another and read the answers.
 
-Notice what we did **not** require. P and Q may think differently, use different notebooks, and walk to
-different shelves; all that matters is that the answers agree for every possible sequence of questions. Notice
-also how strong "every" is: agreeing on the first question, or on the first ten, is not enough. A single question
-sequence, however long, that makes them answer differently means they are not interchangeable.
+Suppose that, whatever sequence of questions you hand in, the answers that come back are exactly
+the same whether assistant P or assistant Q is on duty. Then, as far as any customer can ever
+tell, P and Q are **interchangeable**: the shop can send one of them home and nobody will notice.
+
+Notice what we did **not** require. P and Q may think differently, use different notebooks, and
+walk to different shelves; all that matters is that the answers agree for every possible sequence
+of questions.
+
+Notice also how strong "every" is: agreeing on the first question, or on the first ten, is not
+enough. A single question sequence, however long, that makes them answer differently means they
+are not interchangeable.
 
 A state of a sequential machine is an assistant. The input sequence is the list of questions, and the output
 sequence is the list of answers. Two states that can never be told apart by the outputs are redundant copies of
@@ -128,10 +145,12 @@ without changing anything an observer can see**, and part 1 guarantees the class
 machine is well defined and unique. To find the classes we approach "every string" in stages.
 
 :::definition{#k-equivalence term="k-equivalence" depth="standard"}
-Call an experiment on a state a **$k$-step experiment** when it uses at most $k$ transitions before reading its
-last output. For a Mealy machine that means input strings of length at most $k + 1$ (the output on the next input
-is visible without moving); for a Moore machine, strings of length at most $k$ (the state's own output is visible
-without moving).
+Call an experiment on a state a **$k$-step experiment** when it uses at most $k$ transitions
+before reading its last output.
+
+For a Mealy machine that means input strings of length at most $k + 1$ (the output on the next
+input is visible without moving); for a Moore machine, strings of length at most $k$ (the state's
+own output is visible without moving).
 
 States $p$ and $q$ are **$k$-equivalent**, written $p \equiv_k q$, when every $k$-step experiment gives the same
 outputs from both. In particular:
@@ -171,11 +190,15 @@ $k$-equivalent next states".
 ## Partition refinement, round by round
 
 :::intuition{#refinement-intuition title="Sorting suspects by their alibis" depth="standard"}
-A detective has eight suspects and wants to know which of them are really the same person in disguise. She first
-sorts them by what they say right now: suspects whose answers differ are certainly different people, so they go
-into different groups. Then she sends each suspect one step forward ("where did you go when the bell rang?") and
-looks at **which group** each one ends up in. Two suspects in the same group who walk into different groups are
-not the same person after all, and the group is split. She repeats until a whole round splits nothing.
+A detective has eight suspects and wants to know which of them are really the same person in
+disguise.
+
+She first sorts them by what they say right now: suspects whose answers differ are certainly
+different people, so they go into different groups. Then she sends each suspect one step forward
+("where did you go when the bell rang?") and looks at **which group** each one ends up in.
+
+Two suspects in the same group who walk into different groups are not the same person after all,
+and the group is split. She repeats until a whole round splits nothing.
 
 The trick is that she never follows anybody further than one step per round. Each round uses the groups found in
 the previous round as its yardstick, so one step of look-ahead per round adds up to as many steps as needed.
@@ -242,10 +265,13 @@ rows do most of the sorting, and a single round of "which block do the next stat
 :::
 
 :::trick{#trick-output-rows title="Let the output rows do the first sort" depth="standard"}
-Before anything else, write each state's output row as a short code (00, 10, 11, …) next to the table and group
-identical codes. In most exam tables this $P_0$ already isolates several states as singletons, and a singleton can
-never split again, so the remaining work happens only inside the few big blocks. In GATE 2025 the output rows leave
-one block of four states and one of two; one round on those six states finishes the question.
+Before anything else, write each state's output row as a short code (00, 10, 11, …) next to the
+table and group identical codes. In most exam tables this $P_0$ already isolates several states
+as singletons, and a singleton can never split again, so the remaining work happens only inside
+the few big blocks.
+
+In GATE 2025 the output rows leave one block of four states and one of two; one round on those
+six states finishes the question.
 
 **Why it works:** $P_0$ is the first step of the procedure, not a shortcut, and every later split happens inside an
 existing block. **When it fails:** never as a first step, but it is only a first step. Stopping at $P_0$ and counting
@@ -257,21 +283,28 @@ For a **Moore** machine, $P_0$ groups states by the one output written next to e
 $P_0$ groups states by the **whole row of outputs**, one per input value: two states belong together only if they
 output the same thing for $x = 0$ **and** for $x = 1$.
 
-The error examiners expect is to group a Mealy table by a single output column (usually the $x = 0$ column, or
-whichever column is printed first), or to treat a Mealy table as if each state had one output. Take the two-state
-Mealy machine $A$: on 0 → $A$/0, on 1 → $B$/0; $B$: on 0 → $A$/0, on 1 → $B$/1. Grouping by the $x = 0$ output alone puts
-$A$ and $B$ in one block, their next states then fall in that same block, and the procedure "proves" a one-state
-machine, which is wrong: the input 1 gives output 0 from $A$ and 1 from $B$. With whole rows, $P_0 = \{A\}, \{B\}$ and the
-machine is already minimal with **2** states.
+The error examiners expect is to group a Mealy table by a single output column (usually the
+$x = 0$ column, or whichever column is printed first), or to treat a Mealy table as if each state
+had one output. Take the two-state Mealy machine $A$: on 0 → $A$/0, on 1 → $B$/0; $B$: on 0 →
+$A$/0, on 1 → $B$/1.
+
+Grouping by the $x = 0$ output alone puts $A$ and $B$ in one block, their next states then fall
+in that same block, and the procedure "proves" a one-state machine, which is wrong: the input 1
+gives output 0 from $A$ and 1 from $B$. With whole rows, $P_0 = \{A\}, \{B\}$ and the machine is
+already minimal with **2** states.
 :::
 
 :::trap{#trap-same-next title="Equivalent states need not have equal next states" depth="standard"}
-"Merge states whose rows are identical" is a safe move, but it is not the method. Equivalence asks for the same
-outputs and next states in the **same class**, not the same next states. In GATE 1996, $B$ goes to $A, C$ and $C$ goes
-to $A, B$: the rows differ, so a student hunting for identical rows finds none and answers **4**. Yet $B \equiv C$,
-because the only thing that separates their rows is the pair $(B, C)$ itself, and the minimal machine has **3** states.
-Repeated identical-row merging happens to finish GATE 2025 (it merges $B$ with $E$ and $D$ with $H$, after which $A$ and
-$C$ become identical), but in GATE 1996 it never starts. Only refinement, or the implication table, is complete.
+"Merge states whose rows are identical" is a safe move, but it is not the method. Equivalence
+asks for the same outputs and next states in the **same class**, not the same next states.
+
+In GATE 1996, $B$ goes to $A, C$ and $C$ goes to $A, B$: the rows differ, so a student hunting
+for identical rows finds none and answers **4**. Yet $B \equiv C$, because the only thing that
+separates their rows is the pair $(B, C)$ itself, and the minimal machine has **3** states.
+
+Repeated identical-row merging happens to finish GATE 2025 (it merges $B$ with $E$ and $D$ with
+$H$, after which $A$ and $C$ become identical), but in GATE 1996 it never starts. Only
+refinement, or the implication table, is complete.
 :::
 
 :::note{#recap-refinement title="Recap" depth="quick"}
@@ -345,11 +378,13 @@ $\{C, E, F\}$ maps into itself on both inputs and the other blocks are singleton
 :::
 
 :::answer
-**4** states: $C \equiv E \equiv F$. Merged table: $A$: $B$, $C$ / 1; $B$: $D$, $C$ / 1; $C$: $C$, $C$ / 0; $D$: $C$, $B$ / 1. The key
-observation: once the machine enters $\{C, E, F\}$ it can never leave and always outputs 0, so the three states are one
-"output 0 for ever" state. $A$ and $B$ needed two rounds to separate, so no input string of length 1 tells them
-apart, but the string 0 0 does: it gives the outputs 1, 1, 1 from $A$ (through $B$ and $D$) and 1, 1, 0 from $B$ (through $D$
-and $C$).
+**4** states: $C \equiv E \equiv F$. Merged table: $A$: $B$, $C$ / 1; $B$: $D$, $C$ / 1; $C$:
+$C$, $C$ / 0; $D$: $C$, $B$ / 1. The key observation: once the machine enters $\{C, E, F\}$ it
+can never leave and always outputs 0, so the three states are one "output 0 for ever" state.
+
+$A$ and $B$ needed two rounds to separate, so no input string of length 1 tells them apart, but
+the string 0 0 does: it gives the outputs 1, 1, 1 from $A$ (through $B$ and $D$) and 1, 1, 0 from
+$B$ (through $D$ and $C$).
 :::
 ::::
 
@@ -415,21 +450,27 @@ split a singleton.
 :::
 
 :::answer
-The machine is **already minimal** (5 states), and refinement needed the **maximum** $n - b = 3$ splitting rounds: the
-bound of the theorem is tight. The distinguishing strings grow by one symbol per round: 1 separates $S_3$ from the rest,
-11 separates $S_2$, 011 separates $S_1$ from $S_0$. A machine that is already minimal still has to be processed to the
-end; there is no shortcut that recognises minimality from $P_0$ alone (unless every block of $P_0$ is a singleton).
+The machine is **already minimal** (5 states), and refinement needed the **maximum** $n - b = 3$
+splitting rounds: the bound of the theorem is tight. The distinguishing strings grow by one
+symbol per round: 1 separates $S_3$ from the rest, 11 separates $S_2$, 011 separates $S_1$ from
+$S_0$.
+
+A machine that is already minimal still has to be processed to the end; there is no shortcut that
+recognises minimality from $P_0$ alone (unless every block of $P_0$ is a singleton).
 :::
 ::::
 
 ## The implication table
 
 :::intuition{#implication-intuition title="A league table of pairs" depth="standard"}
-Partition refinement sorts states into groups. The implication table looks at the same question pair by pair. For
-each pair of states it asks: "if these two were equivalent, what else would have to be equivalent?" The answer is a
-short list of pairs (the next states for each input). Then it works backwards from the pairs that are obviously
-different (different outputs), crossing out every pair that **depends on** a crossed pair, until nothing more can be
-crossed. Whatever survives was never shown to be different, and the theorem below says that means equivalent.
+Partition refinement sorts states into groups. The implication table looks at the same question
+pair by pair. For each pair of states it asks: "if these two were equivalent, what else would
+have to be equivalent?"
+
+The answer is a short list of pairs (the next states for each input). Then it works backwards
+from the pairs that are obviously different (different outputs), crossing out every pair that
+**depends on** a crossed pair, until nothing more can be crossed. Whatever survives was never
+shown to be different, and the theorem below says that means equivalent.
 
 It is the same reasoning as refinement, organised as a triangle of cells instead of a list of groups. It is slower
 for big tables, but it shows exactly **why** each pair is distinguishable, and it is the method most textbooks print.
@@ -451,10 +492,12 @@ to $S_n$, columns $S_1$ to $S_{n-1}$).
 :::
 
 :::theorem{#implication-agrees name="The uncrossed pairs are exactly the equivalent pairs" depth="standard"}
-Do the passes "in parallel" (pass $k$ uses the crossings made up to pass $k - 1$). Then the cell $\{p, q\}$ is crossed by
-pass $k$ exactly when $p \not\equiv_k q$. Consequently the table stops after at most $n - 1$ productive passes, the uncrossed
-cells are exactly the pairs with $p \equiv q$, and the classes they form are exactly the blocks of the final partition of
-partition refinement.
+Do the passes "in parallel" (pass $k$ uses the crossings made up to pass $k - 1$). Then the cell
+$\{p, q\}$ is crossed by pass $k$ exactly when $p \not\equiv_k q$.
+
+Consequently the table stops after at most $n - 1$ productive passes, the uncrossed cells are
+exactly the pairs with $p \equiv q$, and the classes they form are exactly the blocks of the
+final partition of partition refinement.
 :::
 
 :::proof{#proof-implication-agrees of="the implication-table theorem" depth="standard"}
@@ -474,24 +517,31 @@ i.e. the distinguishable pairs. Both methods compute $\equiv_k$ level by level, 
 of productive passes equals the number of splitting rounds of refinement, at most $n - b \le n - 1$. ∎
 :::
 
-Crossing "in place" (using a crossing the moment it is made, even within the same pass) is what most people do by
-hand. It can only cross things **earlier**, never cross anything that the parallel version leaves uncrossed, so it ends
-with the same table. The pass numbers in this lesson are the parallel ones, because they match the rounds of
+Crossing "in place" (using a crossing the moment it is made, even within the same pass) is what
+most people do by hand. It can only cross things **earlier**, never cross anything that the
+parallel version leaves uncrossed, so it ends with the same table.
+
+The pass numbers in this lesson are the parallel ones, because they match the rounds of
 refinement.
 
 :::viz{#implication-table-viz spec="implication-table" mode="animate" depth="standard"}
 :::
 
 :::trick{#trick-distinguish title="To prove two states differ, show one input string" depth="standard"}
-Every crossed cell comes with a **certificate**: follow the chain of implied pairs back to a cell crossed in pass 0 and
-read off the inputs along the way. In GATE 1996, the cell $A$–$B$ was crossed because it implies $A$–$D$ (input 0), and
-$A$–$D$ has different outputs on input 0. So the string **0 0** separates $A$ from $B$: from $A$ it gives 0 (to $D$) and
-then 1; from $B$ it gives 0 (to $A$) and then 0.
+Every crossed cell comes with a **certificate**: follow the chain of implied pairs back to a cell
+crossed in pass 0 and read off the inputs along the way.
 
-**Why it works:** each implied pair is one input step, and the pass-0 cell is an output difference, so the chain is a
-distinguishing string; its length is the pass number plus one (Mealy). **When it fails:** an uncrossed cell has no
-certificate, and you cannot prove equivalence by trying strings, because there are infinitely many; equivalence comes
-from the table stopping, not from tests.
+In GATE 1996, the cell $A$–$B$ was crossed because it implies $A$–$D$ (input 0), and $A$–$D$ has
+different outputs on input 0. So the string **0 0** separates $A$ from $B$: from $A$ it gives 0
+(to $D$) and then 1; from $B$ it gives 0 (to $A$) and then 0.
+
+**Why it works:** each implied pair is one input step, and the pass-0 cell is an output
+difference, so the chain is a distinguishing string; its length is the pass number plus one
+(Mealy).
+
+**When it fails:** an uncrossed cell has no certificate, and you cannot prove equivalence by
+trying strings, because there are infinitely many; equivalence comes from the table stopping, not
+from tests.
 :::
 
 :::note{#recap-implication title="Recap" depth="quick"}
@@ -547,11 +597,16 @@ $B$–$D$ and $C$–$D$ list $A$–$D$, now crossed: cross both. Pass 3 crosses 
 :::
 
 :::answer
-Only $B$–$C$ survives: **4** states ($B \equiv C$), so a 3-flip-flop design shrinks to 2 flip-flops. The second pass is the
-point: $D$ looks exactly like $B$ and $C$ for one step (outputs 10, next state $E$ on 1), and the shortest strings that show
-the difference have three symbols, for example 0 0 0 ($D$ stays in $D$ and outputs 1, 1, 1; $B$ goes to $A$ and then to $E$,
-whose output on 0 is 0, so it outputs 1, 1, 0). Refinement agrees: $P_0$ has $\{A, B, C, D\}$,
-$P_1 = \{A\}, \{B, C, D\}, \{E\}$, $P_2 = \{A\}, \{B, C\}, \{D\}, \{E\}$.
+Only $B$–$C$ survives: **4** states ($B \equiv C$), so a 3-flip-flop design shrinks to 2
+flip-flops.
+
+The second pass is the point: $D$ looks exactly like $B$ and $C$ for one step (outputs 10, next
+state $E$ on 1), and the shortest strings that show the difference have three symbols, for
+example 0 0 0 ($D$ stays in $D$ and outputs 1, 1, 1; $B$ goes to $A$ and then to $E$, whose
+output on 0 is 0, so it outputs 1, 1, 0).
+
+Refinement agrees: $P_0$ has $\{A, B, C, D\}$, $P_1 = \{A\}, \{B, C, D\}, \{E\}$,
+$P_2 = \{A\}, \{B, C\}, \{D\}, \{E\}$.
 :::
 ::::
 
@@ -572,10 +627,13 @@ $A$–$B$, $A$–$E$, $B$–$C$ and $C$–$E$ all list $D$–$F$: cross them. $A
 :::
 
 :::answer
-Uncrossed: $A$–$C$, $B$–$E$, $D$–$H$. Classes $\{A, C\}, \{B, E\}, \{D, H\}, \{F\}, \{G\}$: **5** states, exactly the blocks of
-partition refinement. Refinement was faster here (one round on six states against 28 cells), which is why it is the
-better exam method for large tables; the table is the better method when you must **show** why two states differ (input 0
-from $A$ and $B$ leads to $F$ and $D$, which differ on the next input 1: output 1 from $F$, 0 from $D$).
+Uncrossed: $A$–$C$, $B$–$E$, $D$–$H$. Classes $\{A, C\}, \{B, E\}, \{D, H\}, \{F\}, \{G\}$: **5**
+states, exactly the blocks of partition refinement.
+
+Refinement was faster here (one round on six states against 28 cells), which is why it is the
+better exam method for large tables; the table is the better method when you must **show** why
+two states differ (input 0 from $A$ and $B$ leads to $F$ and $D$, which differ on the next input
+1: output 1 from $F$, 0 from $D$).
 :::
 ::::
 
@@ -596,9 +654,11 @@ table has stopped.
 :::
 
 :::answer
-Both pairs survive: $A \equiv B$ and $C \equiv D$, so the machine has **3** states: $\{A, B\}, \{C, D\}, \{E\}$. A circle of
-implications is **not** a reason for doubt: each pair is equivalent **provided** the other is, and nothing outside the
-circle can separate either. This is exactly where "assume they are equal unless forced apart" pays off; trying to prove
+Both pairs survive: $A \equiv B$ and $C \equiv D$, so the machine has **3** states:
+$\{A, B\}, \{C, D\}, \{E\}$. A circle of implications is **not** a reason for doubt: each pair is
+equivalent **provided** the other is, and nothing outside the circle can separate either.
+
+This is exactly where "assume they are equal unless forced apart" pays off; trying to prove
 $A \equiv B$ by first proving $C \equiv D$ would go round for ever.
 :::
 ::::
@@ -606,30 +666,40 @@ $A \equiv B$ by first proving $C \equiv D$ would go round for ever.
 ## Unreachable states
 
 :::intuition{#unreachable-intuition title="A room with no door" depth="standard"}
-A house plan shows a room that no corridor leads to. It does not matter how the room is furnished or whether it looks
-like another room: nobody will ever stand in it. A state that the machine can never enter from its start state is such
-a room. It costs flip-flop codes and K-map rows, yet it can never affect any output.
+A house plan shows a room that no corridor leads to. It does not matter how the room is furnished
+or whether it looks like another room: nobody will ever stand in it.
+
+A state that the machine can never enter from its start state is such a room. It costs flip-flop
+codes and K-map rows, yet it can never affect any output.
 :::
 
 :::definition{#unreachable term="Unreachable states" depth="standard"}
-A state is **reachable** from the start state $s_0$ when some input string leads from $s_0$ to it (find them by a search
-from $s_0$ along the arcs, as in [Lesson 3](lesson:sequential-analysis)). An unreachable state can be **deleted** together
-with its row, before minimising, without changing the behaviour from $s_0$. Minimisation then works on the reachable part
-only. The minimal machine for a start state is: drop the unreachable states, then merge equivalent states.
+A state is **reachable** from the start state $s_0$ when some input string leads from $s_0$ to it
+(find them by a search from $s_0$ along the arcs, as in [Lesson 3](lesson:sequential-analysis)).
+
+An unreachable state can be **deleted** together with its row, before minimising, without
+changing the behaviour from $s_0$. Minimisation then works on the reachable part only. The
+minimal machine for a start state is: drop the unreachable states, then merge equivalent states.
 :::
 
-The order does not matter, as long as the drop happens. Merging first and then deleting the classes that are unreachable from the
-start gives the same machine. What goes wrong is skipping the drop altogether: an unreachable state that matches no reachable one keeps
-a block of its own and inflates the count. The
-Live Lab's Minimise button drops unreachable states first and says which ones it dropped.
+The order does not matter, as long as the drop happens. Merging first and then deleting the
+classes that are unreachable from the start gives the same machine.
+
+What goes wrong is skipping the drop altogether: an unreachable state that matches no reachable
+one keeps a block of its own and inflates the count. The Live Lab's Minimise button drops
+unreachable states first and says which ones it dropped.
 
 :::trap{#trap-unreachable title="Minimising the whole table when part of it is unreachable" depth="standard"}
-Partition refinement on the whole table treats every state as if it mattered. An unreachable state that is not equivalent
-to any reachable state ends up in a block of its own and is counted. In the example below (state $E$ is unreachable from
-$A$), refining all five states gives **5**, while the correct minimal machine started in $A$ has **4** states, and the
-difference is a whole flip-flop (3 versus 2). When a question says "starting from state A", search from $A$ first. When it
-gives no start state (as in GATE 1996 and 2025), check whether every state is reachable from the first one; in both papers
-they are, so nothing changes.
+Partition refinement on the whole table treats every state as if it mattered. An unreachable
+state that is not equivalent to any reachable state ends up in a block of its own and is counted.
+
+In the example below (state $E$ is unreachable from $A$), refining all five states gives **5**,
+while the correct minimal machine started in $A$ has **4** states, and the difference is a whole
+flip-flop (3 versus 2).
+
+When a question says "starting from state A", search from $A$ first. When it gives no start state
+(as in GATE 1996 and 2025), check whether every state is reachable from the first one; in both
+papers they are, so nothing changes.
 :::
 
 :::note{#recap-unreachable title="Recap" depth="quick"}
@@ -640,11 +710,15 @@ left in they can add blocks and flip-flops.
 ## Counting states from a word specification
 
 :::intuition{#words-intuition title="What must the machine remember?" depth="standard"}
-Some questions give no table at all: "the circuit outputs 1 once it has seen ...", "how many states does the minimum
-machine need?". Drawing a table and minimising it works, but there is a faster way to think. Ask: **at this moment, what
-facts about the past can still change a future output?** Every distinct answer that matters is a state; everything else is
-detail the machine can forget. A parity checker does not need to remember how many 1s it has seen, only whether that number
-is odd. A divisibility-by-3 checker does not need the number, only its remainder.
+Some questions give no table at all: "the circuit outputs 1 once it has seen ...", "how many
+states does the minimum machine need?". Drawing a table and minimising it works, but there is a
+faster way to think.
+
+Ask: **at this moment, what facts about the past can still change a future output?** Every
+distinct answer that matters is a state; everything else is detail the machine can forget.
+
+A parity checker does not need to remember how many 1s it has seen, only whether that number is
+odd. A divisibility-by-3 checker does not need the number, only its remainder.
 
 An upper bound comes from building any machine. A **lower bound** needs an argument that you cannot do with fewer, and the
 argument is always the same: find input histories that must lead to **different** states because some future input would
@@ -667,9 +741,12 @@ applied to the histories that lead to each state.
 :::
 
 :::theorem{#distinguishing-strings name="Pairwise distinguishable histories force distinct states" depth="standard"}
-Let $w_1, \dots, w_m$ be input strings (histories) such that for every $i \ne j$ there is a string $z$ for which the outputs
-produced while reading $z$ after $w_i$ differ from those produced while reading $z$ after $w_j$. Then every machine with this
-input–output behaviour has at least $m$ states. If moreover a machine with $m$ states realises the behaviour, it is minimal.
+Let $w_1, \dots, w_m$ be input strings (histories) such that for every $i \ne j$ there is a
+string $z$ for which the outputs produced while reading $z$ after $w_i$ differ from those
+produced while reading $z$ after $w_j$.
+
+Then every machine with this input–output behaviour has at least $m$ states. If moreover a
+machine with $m$ states realises the behaviour, it is minimal.
 :::
 
 :::proof{#proof-distinguishing-strings of="the distinguishing-strings bound" depth="standard"}
@@ -761,11 +838,14 @@ different, so every pair is separated by the input 0 or the input 1 alone (for e
 :::
 
 :::answer
-**5** states (GATE 2003, option A). A machine that also keeps $d = \pm 2$ as counting states, or that keeps counting after the
-verdict, has more states, but refinement collapses all of them into these five (a simulation that tracks $d$ up to $\pm 6$
-together with the verdict has 29 reachable states and minimises to exactly 5). The answer is also 5 if the circuit is read as
-a Moore machine whose state after $k$ inputs carries the output of tick $k$. The usual wrong answers: 6 (a separate "start"
-state, which is equivalent to $d = 0$) or 7 (keeping $d = \pm 2$ as states besides the two verdict states).
+**5** states (GATE 2003, option A). A machine that also keeps $d = \pm 2$ as counting states, or
+that keeps counting after the verdict, has more states, but refinement collapses all of them into
+these five (a simulation that tracks $d$ up to $\pm 6$ together with the verdict has 29 reachable
+states and minimises to exactly 5).
+
+The answer is also 5 if the circuit is read as a Moore machine whose state after $k$ inputs
+carries the output of tick $k$. The usual wrong answers: 6 (a separate "start" state, which is
+equivalent to $d = 0$) or 7 (keeping $d = \pm 2$ as states besides the two verdict states).
 :::
 ::::
 
@@ -798,10 +878,12 @@ equivalent state in hand-made tables; check it first.
 ## Incompletely specified machines
 
 :::intuition{#incomplete-intuition title="Blank answers on the answer sheet" depth="deep"}
-Sometimes a specification leaves an output blank: "after this input the output does not matter". Two states whose specified
-outputs never clash can then be made to behave alike by filling the blanks suitably. But the blanks of one state cannot be
-filled one way to agree with a second state and another way to agree with a third, and that breaks the clean class
-structure we have relied on so far.
+Sometimes a specification leaves an output blank: "after this input the output does not matter".
+Two states whose specified outputs never clash can then be made to behave alike by filling the
+blanks suitably.
+
+But the blanks of one state cannot be filled one way to agree with a second state and another way
+to agree with a third, and that breaks the clean class structure we have relied on so far.
 :::
 
 :::definition{#incomplete term="Compatible states" depth="deep"}
@@ -809,11 +891,15 @@ In an **incompletely specified** machine some outputs (or next states) are "–"
 when no input string produces two **specified** outputs that differ at the same position. The implication table works as
 before, with pass 0 crossing only pairs whose specified outputs clash.
 
-Compatibility is reflexive and symmetric but **not transitive**: $A$ may be compatible with $B$ and $B$ with $C$ while $A$ and $C$
-are not. So the states do not split into classes. Instead one looks for a smallest collection of **compatibility classes**
-(sets of pairwise compatible states) that covers every state and is **closed** (for every class and input, the next states
-lie inside some chosen class). The classes may overlap, and finding the smallest closed cover is a search problem, not a
-single pass. GATE questions so far use completely specified tables; this section is for completeness.
+Compatibility is reflexive and symmetric but **not transitive**: $A$ may be compatible with $B$
+and $B$ with $C$ while $A$ and $C$ are not. So the states do not split into classes.
+
+Instead one looks for a smallest collection of **compatibility classes** (sets of pairwise
+compatible states) that covers every state and is **closed** (for every class and input, the next
+states lie inside some chosen class).
+
+The classes may overlap, and finding the smallest closed cover is a search problem, not a single
+pass. GATE questions so far use completely specified tables; this section is for completeness.
 :::
 
 :::note{#recap-incomplete title="Recap" depth="quick"}
@@ -943,13 +1029,18 @@ transitive. The cover $\{A, B\}, \{B, C\}$ shows the other new feature: $B$ belo
 
 ## Try it: minimise in the simulator
 
-The fsm tab of the Counter & FSM Simulator holds an editable state table (Mealy or Moore, add or remove states, choose the start
-state) and presets that include the **GATE 1996 table** and the **GATE 2025 table**; it can also load the detector for any pattern
-as a Mealy or a Moore machine. Press **Minimise**: it lists the states unreachable from the start (and drops them), then every
-partition $P_0, P_1, \dots$ with the rule that produced it, the final number of states and the merged table, which **Use the merged
-table** loads back so you can run both machines on the same input string. Try the 2025 preset (one splitting round), a Moore
-detector for 1011 (three rounds, nothing merges), and an edited 1996 table in which $D$'s output on 0 is changed to 0: every
-output row is then 01, $P_0$ is a single block, and the whole machine collapses to one state.
+The fsm tab of the Counter & FSM Simulator holds an editable state table (Mealy or Moore, add or
+remove states, choose the start state) and presets that include the **GATE 1996 table** and the
+**GATE 2025 table**; it can also load the detector for any pattern as a Mealy or a Moore machine.
+
+Press **Minimise**: it lists the states unreachable from the start (and drops them), then every
+partition $P_0, P_1, \dots$ with the rule that produced it, the final number of states and the
+merged table, which **Use the merged table** loads back so you can run both machines on the same
+input string.
+
+Try the 2025 preset (one splitting round), a Moore detector for 1011 (three rounds, nothing
+merges), and an edited 1996 table in which $D$'s output on 0 is changed to 0: every output row is
+then 01, $P_0$ is a single block, and the whole machine collapses to one state.
 
 :::lab{#lab-minimise lab="counter-fsm" tab="fsm" depth="standard"}
 :::

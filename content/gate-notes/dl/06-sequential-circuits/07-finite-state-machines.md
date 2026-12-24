@@ -18,31 +18,47 @@ sources:
 updated: "2026-10-20"
 ---
 
-*State machines, lesson 1 of 2.* Every circuit in this chapter so far has been a state machine in disguise. A latch
-remembers one bit, a counter walks round a cycle, a shift register remembers the last few inputs. This lesson takes off
-the disguise. A **finite state machine** (FSM) is a synchronous circuit described not by its gates but by its
-behaviour: a finite set of **states** (what it must remember), an **input** that arrives once per clock, a rule that
-gives the **next state**, and a rule that gives the **output**. There are exactly two ways to attach the output: to
-the state alone (a **Moore** machine) or to the state and the present input together (a **Mealy** machine), and the
-difference decides **when** the output appears, the first thing a designer must get right. We will learn to turn a
-sentence of English into a state diagram, to build the most famous kind of FSM, the **sequence detector**, to read off
-what a given machine computes (a 2's complementer, an adder of consecutive bits, a run editor), to find the shortest
-input that drives a machine to a target, and finally to turn a state diagram into flip-flops and gates, choosing the
-state codes (binary, Gray or one-hot) along the way. Six GATE questions from 2001 to 2021 test these skills.
+*State machines, lesson 1 of 2.* Every circuit in this chapter so far has been a state machine in
+disguise. A latch remembers one bit, a counter walks round a cycle, a shift register remembers
+the last few inputs. This lesson takes off the disguise.
+
+A **finite state machine** (FSM) is a synchronous circuit described not by its gates but by its
+behaviour: a finite set of **states** (what it must remember), an **input** that arrives once per
+clock, a rule that gives the **next state**, and a rule that gives the **output**.
+
+There are exactly two ways to attach the output: to the state alone (a **Moore** machine) or to
+the state and the present input together (a **Mealy** machine), and the difference decides
+**when** the output appears, the first thing a designer must get right.
+
+We will learn to turn a sentence of English into a state diagram, to build the most famous kind
+of FSM, the **sequence detector**, to read off what a given machine computes (a 2's complementer,
+an adder of consecutive bits, a run editor), to find the shortest input that drives a machine to
+a target, and finally to turn a state diagram into flip-flops and gates, choosing the state codes
+(binary, Gray or one-hot) along the way.
+
+Six GATE questions from 2001 to 2021 test these skills.
 
 ## Where this fits
 
-[Lesson 3](lesson:sequential-analysis) went from a circuit to its state table; [Lesson 5](lesson:synchronous-counter-design)
-went back from a wanted state table to a circuit, for counters, whose only input (if any) was a mode or an enable. A
-state machine is the general case of both: the table has an input column that matters in every row, and an output that is
-**not** just the state bits. Everything you learned there still applies: the excitation tables of
-[Lesson 2](lesson:flip-flops), K-maps with don't-cares from [Chapter 3](lesson:kmaps), the rule that every flip-flop is
-updated from the old state, and the lock-out warning for unused states. The next lesson,
-[State minimisation](lesson:state-minimisation), asks how few states a machine can have. The mathematics of finite
-automata, regular languages and DFA/NFA constructions belongs to the Theory of Computation subject; here we use machines
-the way a hardware designer does: to specify, time and build circuits. The sentence to keep: **decide what the machine
-must remember, give each memory a state, give every state an arc for every input, and then decide whether the output
-belongs to the state (Moore) or to the arc (Mealy).**
+[Lesson 3](lesson:sequential-analysis) went from a circuit to its state table;
+[Lesson 5](lesson:synchronous-counter-design) went back from a wanted state table to a circuit,
+for counters, whose only input (if any) was a mode or an enable.
+
+A state machine is the general case of both: the table has an input column that matters in every
+row, and an output that is **not** just the state bits.
+
+Everything you learned there still applies: the excitation tables of
+[Lesson 2](lesson:flip-flops), K-maps with don't-cares from [Chapter 3](lesson:kmaps), the rule
+that every flip-flop is updated from the old state, and the lock-out warning for unused states.
+
+The next lesson, [State minimisation](lesson:state-minimisation), asks how few states a machine
+can have. The mathematics of finite automata, regular languages and DFA/NFA constructions belongs
+to the Theory of Computation subject; here we use machines the way a hardware designer does: to
+specify, time and build circuits.
+
+The sentence to keep: **decide what the machine must remember, give each memory a state, give
+every state an arc for every input, and then decide whether the output belongs to the state
+(Moore) or to the arc (Mealy).**
 
 :::table{#radar title="GATE radar: finite state machines" depth="quick"}
 | What | Detail |
@@ -59,32 +75,41 @@ belongs to the state (Moore) or to the arc (Mealy).**
 ## Mealy and Moore machines
 
 :::intuition{#fsm-intuition title="A vending machine that remembers how much you paid" depth="standard"}
-A vending machine sells a drink for 15 rupees and accepts 5- and 10-rupee coins. It cannot see your wallet or your history;
-all it can do is remember **how much has been paid so far**: 0, 5 or 10 (at 15 or more it vends and starts again). Those
-three amounts are its **states**. A coin is an **input**. The machine's whole behaviour is a small table: "in state 5, a
-10-rupee coin makes me vend and go back to 0". Nothing else about the past matters, because the amount paid is all the
-machine needs to decide what to do next.
+A vending machine sells a drink for 15 rupees and accepts 5- and 10-rupee coins. It cannot see
+your wallet or your history; all it can do is remember **how much has been paid so far**: 0, 5 or
+10 (at 15 or more it vends and starts again). Those three amounts are its **states**.
 
-That is the idea of a finite state machine. Its state is a **summary of the past**, just detailed enough to decide the future.
-Now ask: when does the drink fall? One design drops it the moment the last coin lands (the output depends on the state **and**
-the coin: Mealy). Another first moves to a "vend" state and drops the drink while it is in that state (the output depends on the
-state alone: Moore). Both sell drinks correctly; they differ in timing and in the number of states. That difference is the
-first thing to master.
+A coin is an **input**. The machine's whole behaviour is a small table: "in state 5, a 10-rupee
+coin makes me vend and go back to 0". Nothing else about the past matters, because the amount
+paid is all the machine needs to decide what to do next.
+
+That is the idea of a finite state machine. Its state is a **summary of the past**, just detailed
+enough to decide the future. Now ask: when does the drink fall? One design drops it the moment
+the last coin lands (the output depends on the state **and** the coin: Mealy).
+
+Another first moves to a "vend" state and drops the drink while it is in that state (the output
+depends on the state alone: Moore). Both sell drinks correctly; they differ in timing and in the
+number of states. That difference is the first thing to master.
 :::
 
 :::definition{#mealy-moore term="Mealy machine and Moore machine" depth="standard"}
-A **finite state machine** has a finite set of states $S$ with a start state $s_0$, an input alphabet $X$ (for us usually
-$\{0, 1\}$), an output alphabet $Z$, and a **next-state function** $\delta(s, x)$ that gives the state after the clock edge
-when the present state is $s$ and the present input is $x$. The output is given in one of two ways.
+A **finite state machine** has a finite set of states $S$ with a start state $s_0$, an input
+alphabet $X$ (for us usually $\{0, 1\}$), an output alphabet $Z$, and a **next-state function**
+$\delta(s, x)$ that gives the state after the clock edge when the present state is $s$ and the
+present input is $x$.
+
+The output is given in one of two ways.
 
 - **Moore machine:** the output is a function of the **present state only**, $z = \lambda(s)$. In a state diagram the output is
   written **inside** the state circle ("S3/1"), and arcs carry only the input.
 - **Mealy machine:** the output is a function of the **present state and the present input**, $z = \lambda(s, x)$. In a state
   diagram the output is written **on the arc**, as "input/output" (an arc "1/0" means: on input 1, output 0 and follow this arc).
 
-In hardware both are a register of flip-flops holding the state plus two blocks of combinational logic: the next-state logic
-(from $s$ and $x$ to the flip-flop inputs) and the output logic. In a Moore machine the output logic sees only the flip-flop
-outputs; in a Mealy machine it also sees the input wires directly. Every machine in this chapter is **synchronous**: the state
+In hardware both are a register of flip-flops holding the state plus two blocks of combinational
+logic: the next-state logic (from $s$ and $x$ to the flip-flop inputs) and the output logic.
+
+In a Moore machine the output logic sees only the flip-flop outputs; in a Mealy machine it also
+sees the input wires directly. Every machine in this chapter is **synchronous**: the state
 changes only at the active clock edge, and the input is sampled just before that edge.
 :::
 
@@ -97,10 +122,13 @@ A **state table** lists, for every present state and every input, the next state
   output. GATE 2009 used this layout with the present-state bits $A, B$ first, then the input, then the next-state bits, then the
   output.
 
-The table and the diagram carry the same information: each row of the long table is one arc. A table is **complete** when every
-state has a next state for every input; an arc that is missing must either never happen (a don't-care, as in
-[Lesson 3](lesson:sequential-analysis)) or be a mistake. **Read the column headings before the numbers**: in a long table,
-mixing up which columns are the present state and which are the next state reverses every arc.
+The table and the diagram carry the same information: each row of the long table is one arc. A
+table is **complete** when every state has a next state for every input; an arc that is missing
+must either never happen (a don't-care, as in [Lesson 3](lesson:sequential-analysis)) or be a
+mistake.
+
+**Read the column headings before the numbers**: in a long table, mixing up which columns are the
+present state and which are the next state reverses every arc.
 :::
 
 The two kinds of machine are not rivals: each can imitate the other, at a price.
@@ -109,10 +137,12 @@ The two kinds of machine are not rivals: each can imitate the other, at a price.
 1. Every Moore machine $M$ has a Mealy machine $M'$ with the **same states** whose output on input $x$ in state $s$ is
    $\lambda'(s, x) = \lambda(\delta(s, x))$: it produces, during the period of each input, the output $M$ produces in the period
    after it (one clock **earlier** than $M$).
-2. Every Mealy machine $M$ with state set $S$ and output set $Z$ has a Moore machine $M''$ with at most $|S| \cdot |Z|$ states
-   (one for each pair (state, output of the arc that entered it) that actually occurs; the start state is the pair $(s_0, z_0)$
-   for any $z_0$, so it is one of these pairs) such that, after every input string, the Moore output in the following period equals the Mealy output for the last input: $M''$ produces the
-   same output sequence **one clock later**.
+2. Every Mealy machine $M$ with state set $S$ and output set $Z$ has a Moore machine $M''$ with
+   at most $|S| \cdot |Z|$ states (one for each pair (state, output of the arc that entered it)
+   that actually occurs; the start state is the pair $(s_0, z_0)$ for any $z_0$, so it is one of
+   these pairs) such that, after every input string, the Moore output in the following period
+   equals the Mealy output for the last input: $M''$ produces the same output sequence **one
+   clock later**.
 :::
 
 :::proof{#proof-mealy-moore-equivalence of="the Mealy–Moore equivalence" depth="standard"}
@@ -136,10 +166,12 @@ version, run on all input strings up to length 8, lists the same outputs as the 
 Moore-to-Mealy direction is checked the same way on the Moore detectors.
 :::
 
-Statement (1) shows that a Mealy machine never needs **more** states than the equivalent Moore machine (keep the states, move the
-outputs onto the arcs). Statement (2) shows why it usually needs fewer: a Moore machine must spend extra states to "hold" an output that
-the Mealy machine simply writes on an arc.
-The 101 detector below has 3 Mealy states and 4 Moore states; the 2001 copy/complement machine has 4 Mealy states and 6 Moore
+Statement (1) shows that a Mealy machine never needs **more** states than the equivalent Moore
+machine (keep the states, move the outputs onto the arcs).
+
+Statement (2) shows why it usually needs fewer: a Moore machine must spend extra states to "hold"
+an output that the Mealy machine simply writes on an arc. The 101 detector below has 3 Mealy
+states and 4 Moore states; the 2001 copy/complement machine has 4 Mealy states and 6 Moore
 states.
 
 :::definition{#output-timing-fsm term="When the output appears" depth="standard"}
@@ -163,29 +195,46 @@ periods 3, 4, 6, 7 and the spike in period 8.
 :::viz{#mealy-moore-timing-viz spec="mealy-moore-timing" mode="animate" depth="standard"}
 :::
 
-Notice what happens in period 3. The third input bit completes 101, and the Mealy output goes high **as soon as that 1 is on
-the wire**, while the machine is still in S2; the edge at the end of period 3 has not happened yet. The Moore machine cannot say
-anything until that edge moves it into S3, its "seen 101" state, so its output is high during period 4. Then look at period 8:
-a short spike on $x$ while the Mealy machine sits in S2 produces a short 1 on the Mealy output. The flip-flops sample $x$ only at
-edge 8, where it is 0 again, so the **state** ignores the spike, but anything that listens to the Mealy output during the
-period hears a false "detected".
+Notice what happens in period 3. The third input bit completes 101, and the Mealy output goes
+high **as soon as that 1 is on the wire**, while the machine is still in S2; the edge at the end
+of period 3 has not happened yet.
+
+The Moore machine cannot say anything until that edge moves it into S3, its "seen 101" state, so
+its output is high during period 4. Then look at period 8: a short spike on $x$ while the Mealy
+machine sits in S2 produces a short 1 on the Mealy output.
+
+The flip-flops sample $x$ only at edge 8, where it is 0 again, so the **state** ignores the
+spike, but anything that listens to the Mealy output during the period hears a false "detected".
 
 :::trap{#trap-mealy-glitch title="A Mealy output can glitch between edges" depth="standard"}
-Because a Mealy output is computed from the live input wires, any glitch, hazard or late change on an input appears on the output
-during the period, even though the state never sees it. The expected wrong statement is "**the outputs of a synchronous machine
-change only at clock edges**": true for Moore outputs, false for Mealy outputs. Three standard remedies: read the Mealy output only
-at the next clock edge (feed it into a flip-flop, which turns it into a registered, Moore-like output one clock later); make sure
-the inputs themselves come from flip-flops on the same clock (synchronised inputs change just after the edge and are steady
-before the next one); or design the machine as Moore when glitch-free outputs matter more than one clock of latency.
+Because a Mealy output is computed from the live input wires, any glitch, hazard or late change
+on an input appears on the output during the period, even though the state never sees it.
+
+The expected wrong statement is "**the outputs of a synchronous machine change only at clock
+edges**": true for Moore outputs, false for Mealy outputs.
+
+Three standard remedies: read the Mealy output only at the next clock edge (feed it into a
+flip-flop, which turns it into a registered, Moore-like output one clock later); make sure the
+inputs themselves come from flip-flops on the same clock (synchronised inputs change just after
+the edge and are steady before the next one); or design the machine as Moore when glitch-free
+outputs matter more than one clock of latency.
 :::
 
 :::trap{#trap-moore-lag title="A Moore detector says yes one clock after the Mealy one" depth="standard"}
-Given the same input, a Moore machine's reaction to input $k$ is visible in period $k + 1$, a Mealy machine's in period $k$. So when a
-question shows a timing diagram, or asks "in which clock period does the output go high", the Moore answer is one period later than
-the Mealy answer, and the expected wrong answer is the other machine's period. In an output **string**, the convention matters too: a
-Moore machine produces one output **before** any input (its start state's output), so $n$ inputs give $n + 1$ Moore outputs but
-$n$ Mealy outputs. Writing the Moore string without its first symbol is the usual way to compare the two, and is how the check scripts
-list them. The lab shows the full $n + 1$-symbol Moore string, start output first. Either way, say which convention you use.
+Given the same input, a Moore machine's reaction to input $k$ is visible in period $k + 1$, a
+Mealy machine's in period $k$.
+
+So when a question shows a timing diagram, or asks "in which clock period does the output go
+high", the Moore answer is one period later than the Mealy answer, and the expected wrong answer
+is the other machine's period.
+
+In an output **string**, the convention matters too: a Moore machine produces one output
+**before** any input (its start state's output), so $n$ inputs give $n + 1$ Moore outputs but $n$
+Mealy outputs.
+
+Writing the Moore string without its first symbol is the usual way to compare the two, and is how
+the check scripts list them. The lab shows the full $n + 1$-symbol Moore string, start output
+first. Either way, say which convention you use.
 :::
 
 :::note{#recap-mealy-moore title="Recap" depth="quick"}
@@ -275,21 +324,29 @@ Empty input: the output is E's output, **1** (zero 1s is an even number).
 :::
 
 :::answer
-For the empty input the output is **1**; for 1101 the full output string is **10110**, five values for four inputs. A Mealy machine has no
-output at all for the empty input, because its outputs live on arcs and no arc has been taken. Questions that ask for "the output after
-the string" of a Moore machine usually mean the last value (here 0, since 1101 has three 1s); questions that compare string lengths need the
-initial value.
+For the empty input the output is **1**; for 1101 the full output string is **10110**, five
+values for four inputs. A Mealy machine has no output at all for the empty input, because its
+outputs live on arcs and no arc has been taken.
+
+Questions that ask for "the output after the string" of a Moore machine usually mean the last
+value (here 0, since 1101 has three 1s); questions that compare string lengths need the initial
+value.
 :::
 ::::
 
 ## From words to a state diagram
 
 :::intuition{#words-intuition title="What would you write on a sticky note?" depth="standard"}
-Suppose you had to do the machine's job by hand: bits arrive one at a time, you must answer at once, and you may keep only a small sticky
-note between bits. What must be on the note? For "say 1 when the last three bits were 101" the note needs the useful tail of the input: "nothing
-useful", "ends in 1" or "ends in 10". For "copy until you see 00" it needs the mode and whether the last bit was a 0. Each **different note**
-you might need is a state. Write too little on the note and some situations become impossible to tell apart; write too much and you have
-states that behave identically (the next lesson removes those).
+Suppose you had to do the machine's job by hand: bits arrive one at a time, you must answer at
+once, and you may keep only a small sticky note between bits. What must be on the note?
+
+For "say 1 when the last three bits were 101" the note needs the useful tail of the input:
+"nothing useful", "ends in 1" or "ends in 10". For "copy until you see 00" it needs the mode and
+whether the last bit was a 0.
+
+Each **different note** you might need is a state. Write too little on the note and some
+situations become impossible to tell apart; write too much and you have states that behave
+identically (the next lesson removes those).
 :::
 
 :::definition{#fsm-from-words term="Building a state diagram from a word description" depth="standard"}
@@ -316,18 +373,25 @@ The reverse task, "what does this machine compute?", is answered by **giving eac
 :::
 
 :::trick{#trick-run-small title="Run the machine on tiny inputs and match the options" depth="standard"}
-For "which statement describes this machine?" questions, feed in the shortest strings that separate the options: a single 1, then 11, 10,
-then a number whose answer you know (for arithmetic options, 0 and 1 are the most informative: 1's complement and 2's complement differ on
-0, increment and decrement differ on everything). **Why it works:** the options are claims about every input, so one string where the
-machine disagrees eliminates an option outright. **When it fails:** a string that agrees with the machine proves nothing on its own; after
+For "which statement describes this machine?" questions, feed in the shortest strings that
+separate the options: a single 1, then 11, 10, then a number whose answer you know (for
+arithmetic options, 0 and 1 are the most informative: 1's complement and 2's complement differ on
+0, increment and decrement differ on everything).
+
+**Why it works:** the options are claims about every input, so one string where the machine
+disagrees eliminates an option outright.
+
+**When it fails:** a string that agrees with the machine proves nothing on its own; after
 eliminating, confirm the survivor by giving each state a meaning and checking every arc.
 :::
 
 :::note{#note-toc title="Finite automata belong to another subject" depth="standard"}
-A finite state machine with an "accept" output is a deterministic finite automaton, and its mathematics (regular languages, NFA-to-DFA
-conversion, closure properties, the pumping lemma and the theory of minimal automata) belongs to the Theory of Computation subject. In Digital
-Logic, GATE asks about machines as **circuits**: outputs, timing, detectors, flip-flops and gates. We use only what a designer needs and do not
-re-teach that theory here.
+A finite state machine with an "accept" output is a deterministic finite automaton, and its
+mathematics (regular languages, NFA-to-DFA conversion, closure properties, the pumping lemma and
+the theory of minimal automata) belongs to the Theory of Computation subject.
+
+In Digital Logic, GATE asks about machines as **circuits**: outputs, timing, detectors,
+flip-flops and gates. We use only what a designer needs and do not re-teach that theory here.
 :::
 
 :::note{#recap-words title="Recap" depth="quick"}
@@ -358,10 +422,16 @@ outputs 0, 0, 1 (waiting does not lose the credit).
 :::
 
 :::answer
-Three states and nine arcs. **10 + 10 vends on the second coin and returns to state 0**: the machine has no output for change, so the
-extra 5 rupees are simply **ignored** (kept by the machine). Notice what that design decision costs in states: none, because "20 paid"
-behaves exactly like "15 paid" from then on. A machine that returns change would need a second output ("return 5") on the arc 10 –10→ 0,
-still with three states. A Moore version needs a fourth state, "vend", whose output is 1, so the drink falls one period later.
+Three states and nine arcs.
+
+**10 + 10 vends on the second coin and returns to state 0**: the machine has no output for
+change, so the extra 5 rupees are simply **ignored** (kept by the machine). Notice what that
+design decision costs in states: none, because "20 paid" behaves exactly like "15 paid" from then
+on.
+
+A machine that returns change would need a second output ("return 5") on the arc 10 –10→ 0, still
+with three states. A Moore version needs a fourth state, "vend", whose output is 1, so the drink
+falls one period later.
 :::
 ::::
 
@@ -383,9 +453,12 @@ R0/1, R1/0, R2/0. An input 1 moves R0 → R1 → R2 → R0; an input 0 keeps eve
 :::
 
 :::answer
-**3 states** (R0/1 as the start, R1/0, R2/0) and the full output string **10001000**: the single 1 after the input appears after the
-fourth bit, when the third 1 has arrived. Sanity check: no two states can merge, because from R1 the input 11 reaches R0 while from R2 the
-single input 1 does; the shortest way to an output 1 is 2 bits from R1 and 1 bit from R2 (the argument of the detector theorem below).
+**3 states** (R0/1 as the start, R1/0, R2/0) and the full output string **10001000**: the single
+1 after the input appears after the fourth bit, when the third 1 has arrived.
+
+Sanity check: no two states can merge, because from R1 the input 11 reaches R0 while from R2 the
+single input 1 does; the shortest way to an output 1 is 2 bits from R1 and 1 bit from R2 (the
+argument of the detector theorem below).
 :::
 ::::
 
@@ -410,9 +483,11 @@ In copy mode the output is the input; in complement mode it is the inverted inpu
 :::
 
 :::step{why="Draw all 8 arcs (4 states × 2 inputs). The key observation: the bit that completes 00 or 11 is still treated in the old mode."}
-The example shows this: the second 0 of the first 00 is copied as 0, not complemented. So A: 0/0 → B, 1/1 → A; B: 0/0 → C,
-1/1 → A; C: 0/1 → C, 1/0 → D; D: 0/1 → C, 1/0 → A. Notice that the arc that ends a mode (B –0→ C, D –1→ A) lands in the "last bit not
-…" state of the new mode: after a mode change, the memory of the last bit starts afresh.
+The example shows this: the second 0 of the first 00 is copied as 0, not complemented.
+
+So A: 0/0 → B, 1/1 → A; B: 0/0 → C, 1/1 → A; C: 0/1 → C, 1/0 → D; D: 0/1 → C, 1/0 → A. Notice
+that the arc that ends a mode (B –0→ C, D –1→ A) lands in the "last bit not …" state of the new
+mode: after a mode change, the memory of the last bit starts afresh.
 :::
 
 :::step{why="Test on the 17-bit example: the question hands you a free test case."}
@@ -421,10 +496,13 @@ From A, the input 10110001001011011 visits A A B A A B C C D C C D C D A B A A a
 :::
 
 :::answer
-A **4-state Mealy machine** (A, B, C, D as above), with 8 arcs; that is the whole of the 2001 part (a) answer. It is minimal (partition
-refinement merges nothing), and it equals a direct reading of the words on every input up to 10 bits. Part (b) builds it with flip-flops in
-[From a state machine to a circuit](#jk-implementation). The usual wrong turn is to switch mode **on** the completing bit, which complements
-the second 0 of 00 and disagrees with the example in its sixth output bit.
+A **4-state Mealy machine** (A, B, C, D as above), with 8 arcs; that is the whole of the 2001
+part (a) answer. It is minimal (partition refinement merges nothing), and it equals a direct
+reading of the words on every input up to 10 bits.
+
+Part (b) builds it with flip-flops in [From a state machine to a circuit](#jk-implementation).
+The usual wrong turn is to switch mode **on** the completing bit, which complements the second 0
+of 00 and disagrees with the example in its sixth output bit.
 :::
 ::::
 
@@ -447,20 +525,29 @@ are needed.
 :::
 
 :::answer
-**3 states** (S, F0, F1), and the start state cannot be merged. Runs: 0110100 gives **1001011**; 1101 gives **1101**. The edge-case lesson:
-when the words refer to "the first bit" (or anything before the first input), the start state means "nothing seen yet" and is usually a
-state of its own. A designer who starts in F0 to save a state answers wrongly for every input that begins with 1 (1101 would give 0010).
+**3 states** (S, F0, F1), and the start state cannot be merged. Runs: 0110100 gives **1001011**;
+1101 gives **1101**. The edge-case lesson: when the words refer to "the first bit" (or anything
+before the first input), the start state means "nothing seen yet" and is usually a state of its
+own.
+
+A designer who starts in F0 to save a state answers wrongly for every input that begins with 1
+(1101 would give 0010).
 :::
 ::::
 
 ## Sequence detectors
 
 :::intuition{#detector-intuition title="Listening for a password, one letter at a time" depth="standard"}
-You are listening for the word "101" in an endless stream of bits. Each time a bit arrives you ask: "how much of 101 have I got so far?"
-Nothing, "1", or "10". If you have "10" and a 1 arrives, you shout "yes!". If you have "10" and a 0 arrives, you have "100", and no tail of
-"100" is a start of "101", so you are back to nothing. If you have "1" and another 1 arrives, you have "11", whose tail "1" is still a
-start of 101, so you still have "1". The amount of the pattern you hold is the whole state, and when a bit breaks the pattern you fall back to
-the **longest tail that is still a beginning**, not necessarily to the very start.
+You are listening for the word "101" in an endless stream of bits. Each time a bit arrives you
+ask: "how much of 101 have I got so far?" Nothing, "1", or "10". If you have "10" and a 1
+arrives, you shout "yes!".
+
+If you have "10" and a 0 arrives, you have "100", and no tail of "100" is a start of "101", so
+you are back to nothing. If you have "1" and another 1 arrives, you have "11", whose tail "1" is
+still a start of 101, so you still have "1".
+
+The amount of the pattern you hold is the whole state, and when a bit breaks the pattern you fall
+back to the **longest tail that is still a beginning**, not necessarily to the very start.
 :::
 
 :::definition{#sequence-detector term="Sequence detector (overlapping and non-overlapping)" depth="standard"}
@@ -471,22 +558,34 @@ A **sequence detector** for a pattern $p$ of length $k$ outputs 1 exactly when t
 - **Non-overlapping** detection restarts after each detection, so bits used by one occurrence cannot start the next: in 10101 the
   pattern 101 is detected only at bit 3.
 
-The standard design has one state per **prefix** of the pattern: $S_i$ means "the longest suffix of the input that is a prefix of $p$
-has length $i$". A **Mealy** detector uses $S_0, \dots, S_{k-1}$ and puts the output 1 on the arc that completes $p$. A **Moore**
-detector adds a state $S_k$ ("just completed $p$") whose output is 1. On a mismatch, the arc goes to the state of the longest suffix of
-(matched prefix + new bit) that is a prefix of $p$. After a detection, an overlapping detector continues from the longest proper suffix of
-$p$ that is a prefix of $p$; a non-overlapping one continues from $S_0$ (Mealy) or treats the next bit as the first bit of a fresh
-search (Moore).
+The standard design has one state per **prefix** of the pattern: $S_i$ means "the longest suffix
+of the input that is a prefix of $p$ has length $i$". A **Mealy** detector uses
+$S_0, \dots, S_{k-1}$ and puts the output 1 on the arc that completes $p$.
+
+A **Moore** detector adds a state $S_k$ ("just completed $p$") whose output is 1. On a mismatch,
+the arc goes to the state of the longest suffix of (matched prefix + new bit) that is a prefix of
+$p$.
+
+After a detection, an overlapping detector continues from the longest proper suffix of $p$ that
+is a prefix of $p$; a non-overlapping one continues from $S_0$ (Mealy) or treats the next bit as
+the first bit of a fresh search (Moore).
 :::
 
 :::trick{#trick-suffix title="Failure arc = longest suffix that is also a prefix" depth="standard"}
-To find where a state goes on the "wrong" bit, write the prefix it represents, append the bit, and strike letters from the left until what
-remains is a prefix of the pattern (possibly empty). For 1011 in state $S_3$ ("101") on a 0: 1010 → 010 → **10**, a prefix, so go to
-$S_2$. On a 1 from $S_3$ the pattern completes; for overlapping detection 1011 → 011 → 11 → **1**, so the next state is $S_1$. **Why it
-works:** the state must hold the longest tail of the input that could still grow into the pattern, and any longer tail would already be a
-longer prefix. **When it fails:** never, as long as you strike from the left only; striking from the right (keeping the oldest bits)
-gives the classic wrong arc back to $S_0$. The same failure arcs are the failure function of string matching; the automaton view is in the
-Theory of Computation subject.
+To find where a state goes on the "wrong" bit, write the prefix it represents, append the bit,
+and strike letters from the left until what remains is a prefix of the pattern (possibly empty).
+
+For 1011 in state $S_3$ ("101") on a 0: 1010 → 010 → **10**, a prefix, so go to $S_2$. On a 1
+from $S_3$ the pattern completes; for overlapping detection 1011 → 011 → 11 → **1**, so the next
+state is $S_1$.
+
+**Why it works:** the state must hold the longest tail of the input that could still grow into
+the pattern, and any longer tail would already be a longer prefix.
+
+**When it fails:** never, as long as you strike from the left only; striking from the right
+(keeping the oldest bits) gives the classic wrong arc back to $S_0$. The same failure arcs are
+the failure function of string matching; the automaton view is in the Theory of Computation
+subject.
 :::
 
 :::theorem{#detector-states name="A detector for a k-bit pattern needs exactly k Mealy states and k + 1 Moore states" depth="standard"}
@@ -522,11 +621,17 @@ The animation feeds 1101011 to the overlapping 101 Mealy detector. Watch the sec
 :::
 
 :::trap{#trap-overlap title="Overlapping or not: one arc decides" depth="standard"}
-The overlapping and non-overlapping 101 Mealy detectors differ in **one** arc: the completing arc $S_2 \xrightarrow{1/1}$ goes to $S_1$ when
-overlapping (the final 1 may start the next 101) and to $S_0$ when not. On 10101 the first gives 00101, the second 00100. Examiners exploit
-this both ways: they describe an overlapping detector and offer the non-overlapping output string (missing the second detection), or the
-reverse. A second trap is the reset arc on a broken pattern: from $S_1$ on a 1 (input "11"), the 101 detector stays in $S_1$, it does not
-return to $S_0$; the student who resets on every mismatch misses detections such as the one in 1101.
+The overlapping and non-overlapping 101 Mealy detectors differ in **one** arc: the completing arc
+$S_2 \xrightarrow{1/1}$ goes to $S_1$ when overlapping (the final 1 may start the next 101) and
+to $S_0$ when not.
+
+On 10101 the first gives 00101, the second 00100. Examiners exploit this both ways: they describe
+an overlapping detector and offer the non-overlapping output string (missing the second
+detection), or the reverse.
+
+A second trap is the reset arc on a broken pattern: from $S_1$ on a 1 (input "11"), the 101
+detector stays in $S_1$, it does not return to $S_0$; the student who resets on every mismatch
+misses detections such as the one in 1101.
 :::
 
 :::note{#recap-detectors title="Recap" depth="quick"}
@@ -621,10 +726,14 @@ only border is empty, they behave identically.
 ## Serial machines
 
 :::intuition{#serial-intuition title="Doing arithmetic one column at a time" depth="standard"}
-Paper arithmetic works column by column from the right, carrying a little information to the next column: a carry digit for addition, a
-borrow for subtraction, "have I passed the first 1 yet?" for the 2's complement trick. A serial machine is that paper procedure with the
-columns arriving one per clock, least significant bit first, and the carried information kept in flip-flops. The amount of carried
-information is tiny, so the machines are tiny: two states each. That is why a few flip-flops can process numbers of any length.
+Paper arithmetic works column by column from the right, carrying a little information to the next
+column: a carry digit for addition, a borrow for subtraction, "have I passed the first 1 yet?"
+for the 2's complement trick.
+
+A serial machine is that paper procedure with the columns arriving one per clock, least
+significant bit first, and the carried information kept in flip-flops. The amount of carried
+information is tiny, so the machines are tiny: two states each. That is why a few flip-flops can
+process numbers of any length.
 :::
 
 :::definition{#serial-twos-complement term="The serial 2's complementer (GATE 2005)" depth="standard"}
@@ -661,17 +770,24 @@ The animation converts 0110100 (52) to 1001100 (76 = 128 − 52), one bit per cl
 :::
 
 :::definition{#serial-adder-fsm term="The serial adder as a two-state machine" depth="standard"}
-The [serial adder](lesson:carry-look-ahead) of Chapter 4 is a Mealy machine whose input is a **pair** of bits $(a_i, b_i)$, least significant first, and
-whose state is the carry: **c0** or **c1**. On input $(a, b)$ in state $c$ it outputs $s = a \oplus b \oplus c$ and moves to the carry state
-$ab + c(a + b)$. With D flip-flop $Q = c$: $D = ab + Qa + Qb$, $s = a \oplus b \oplus Q$: one full adder and one flip-flop. For example 0110 + 0111, fed
-as the pairs (0, 1), (1, 1), (1, 1), (0, 0), (0, 0): states c0, c0, c1, c1, c0, c0 and sum bits 1, 0, 1, 1, 0, i.e. 01101 = 13 = 6 + 7. One extra clock
-with $a = b = 0$ flushes the final carry out.
+The [serial adder](lesson:carry-look-ahead) of Chapter 4 is a Mealy machine whose input is a
+**pair** of bits $(a_i, b_i)$, least significant first, and whose state is the carry: **c0** or
+**c1**. On input $(a, b)$ in state $c$ it outputs $s = a \oplus b \oplus c$ and moves to the
+carry state $ab + c(a + b)$.
+
+With D flip-flop $Q = c$: $D = ab + Qa + Qb$, $s = a \oplus b \oplus Q$: one full adder and one
+flip-flop. For example 0110 + 0111, fed as the pairs (0, 1), (1, 1), (1, 1), (0, 0), (0, 0):
+states c0, c0, c1, c1, c0, c0 and sum bits 1, 0, 1, 1, 0, i.e. 01101 = 13 = 6 + 7. One extra
+clock with $a = b = 0$ flushes the final carry out.
 :::
 
 :::definition{#two-state-mealy term="Two-state Mealy machines that edit a stream (GATE 2021)" depth="standard"}
-Many stream-editing tasks need to remember a single bit, usually **the previous input bit**. GATE 2021 asked for a circuit that replaces the
-**first 1 of every run of consecutive 1s** by a 0 (input 00100011000011100, output 00000001000001100). A 1 must be suppressed exactly when the
-previous bit was 0 (or there was no previous bit). So the state $s$ is "the previous bit was 1", with $s = 0$ at the start:
+Many stream-editing tasks need to remember a single bit, usually **the previous input bit**. GATE
+2021 asked for a circuit that replaces the **first 1 of every run of consecutive 1s** by a 0
+(input 00100011000011100, output 00000001000001100).
+
+A 1 must be suppressed exactly when the previous bit was 0 (or there was no previous bit). So the
+state $s$ is "the previous bit was 1", with $s = 0$ at the start:
 
 - next state $t = b$ (remember the bit just read);
 - output $y = s\,b$ (pass a 1 only when the previous bit was also 1).
@@ -729,9 +845,11 @@ Input 11: the second output is 10, not 01, so (B) is false. Input 10: the second
 :::
 
 :::answer
-Option **A** (GATE 2002): the output is the 2-bit binary sum of the present bit and the previous bit (taking the bit before the first as 0); checked on
-every input up to 8 bits. Notice that B and C behave identically (same outputs, same next states), so the machine is not minimal: two states would do, a
-point [the next lesson](lesson:state-minimisation) makes precise.
+Option **A** (GATE 2002): the output is the 2-bit binary sum of the present bit and the previous
+bit (taking the bit before the first as 0); checked on every input up to 8 bits.
+
+Notice that B and C behave identically (same outputs, same next states), so the machine is not
+minimal: two states would do, a point [the next lesson](lesson:state-minimisation) makes precise.
 :::
 ::::
 
@@ -770,18 +888,24 @@ From A: A, B; from B: A, B. Reachable set {A, B}.
 :::
 
 :::answer
-**Never**: C is unreachable, so the arc that would output 1 is never taken, and a search for the shortest input producing a 1 finds none. The bug is the arc
-B–1, which should go to C (the "seen 11" state). When interpreting a machine, compute the reachable states first: arcs out of unreachable states are
-decoration, and an option that relies on them is wrong.
+**Never**: C is unreachable, so the arc that would output 1 is never taken, and a search for the
+shortest input producing a 1 finds none. The bug is the arc B–1, which should go to C (the "seen
+11" state).
+
+When interpreting a machine, compute the reachable states first: arcs out of unreachable states
+are decoration, and an option that relies on them is wrong.
 :::
 ::::
 
 ## Shortest input to a target
 
 :::intuition{#bfs-intuition title="Ripples in a pond" depth="standard"}
-Drop a stone at the start state. After one clock the ripple has reached every state one input away; after two clocks, every state two inputs away; and
-so on. The first ripple that touches the target tells you the shortest input, and the path the ripple travelled spells it out. This is **breadth-first
-search** on the state graph: you never need to guess, and you never need to try long strings before short ones.
+Drop a stone at the start state. After one clock the ripple has reached every state one input
+away; after two clocks, every state two inputs away; and so on.
+
+The first ripple that touches the target tells you the shortest input, and the path the ripple
+travelled spells it out. This is **breadth-first search** on the state graph: you never need to
+guess, and you never need to try long strings before short ones.
 :::
 
 :::definition{#shortest-input term="Shortest input string to a target" depth="standard"}
@@ -812,11 +936,14 @@ implements exactly this search and is used for every shortest input in this less
 :::
 
 :::trap{#trap-table-columns title="Reading the wrong columns of a long state table" depth="standard"}
-The 2009 table lists, in order, the present state $A, B$, the input, the next state $A, B$ and the output. Reading the last three columns as "present state,
-input, output" (or the first two as the next state) reverses arcs. Swapping the present-state and next-state columns gives a "table" with two
-arcs for some (state, input) and none for others; if your arcs are not exactly one per (state, input), you have misread the columns. Before
-searching, rewrite the table as arcs: "00 –0/1→ 00, 00 –1/0→ 01, 01 –0/0→ 10, …", count them (eight, one per row), and only then start the
-ripples.
+The 2009 table lists, in order, the present state $A, B$, the input, the next state $A, B$ and
+the output. Reading the last three columns as "present state, input, output" (or the first two as
+the next state) reverses arcs.
+
+Swapping the present-state and next-state columns gives a "table" with two arcs for some (state,
+input) and none for others; if your arcs are not exactly one per (state, input), you have misread
+the columns. Before searching, rewrite the table as arcs: "00 –0/1→ 00, 00 –1/0→ 01, 01 –0/0→ 10,
+…", count them (eight, one per row), and only then start the ripples.
 :::
 
 :::note{#recap-shortest title="Recap" depth="quick"}
@@ -896,19 +1023,28 @@ Level 0: {00}. Level 1 adds 01. Level 2 adds 10. Level 3 adds nothing new. The r
 :::
 
 :::answer
-**No input** reaches 11, of any length: the search stops after three levels, as the theorem allows. (State 11 is not useless in the table, it has arcs out, but a
-machine started in 00 never gets there.) In a multiple-choice question with only numbers as options, such a target would be a flawed question; in design work
-it flags a state that can be removed.
+**No input** reaches 11, of any length: the search stops after three levels, as the theorem
+allows. (State 11 is not useless in the table, it has arcs out, but a machine started in 00 never
+gets there.)
+
+In a multiple-choice question with only numbers as options, such a target would be a flawed
+question; in design work it flags a state that can be removed.
 :::
 ::::
 
 ## From a state machine to a circuit
 
 :::intuition{#circuit-intuition title="Giving every state a number plate" depth="standard"}
-A state diagram talks about states with names: "copy, last bit 0". Flip-flops only hold bits. To build the machine you must give every state a **code**, a
-pattern of flip-flop values, like a number plate on a car. Once every state has a plate, each arc becomes a row of a truth table ("plate 01 with input 0 goes
-to plate 10") and the rest is the counter-design procedure of [Lesson 5](lesson:synchronous-counter-design), with the input as one more variable. Which plate
-goes on which car is up to you, and a clever choice can make the logic almost disappear.
+A state diagram talks about states with names: "copy, last bit 0". Flip-flops only hold bits. To
+build the machine you must give every state a **code**, a pattern of flip-flop values, like a
+number plate on a car.
+
+Once every state has a plate, each arc becomes a row of a truth table ("plate 01 with input 0
+goes to plate 10") and the rest is the counter-design procedure of
+[Lesson 5](lesson:synchronous-counter-design), with the input as one more variable.
+
+Which plate goes on which car is up to you, and a clever choice can make the logic almost
+disappear.
 :::
 
 :::definition{#fsm-to-circuit term="Implementing a state machine" depth="standard"}
@@ -928,9 +1064,13 @@ goes on which car is up to you, and a clever choice can make the logic almost di
 | Gray-style (adjacent) | $\lceil \log_2 n \rceil$ | states joined by many arcs get codes differing in one bit | fewer, larger K-map groups; fewer bits switching | needs thought; not always possible for every arc |
 | One-hot | $n$ | state $i$ is the code with only bit $i$ equal to 1 | next-state logic read straight off the diagram; fast, easy to debug | most flip-flops; $2^n - n$ unused codes |
 
-With $\lceil \log_2 n \rceil$ bits the number of different assignments grows very fast (24 for 4 states in 2 bits), and different assignments give different
-but **equivalent** circuits: same behaviour, different gates. A good rule of thumb is to make **state bits mean something** ("mode", "last bit was 0"):
-the equations then follow the words. One-hot trades flip-flops for logic, which suits technologies with many flip-flops and little logic per flip-flop.
+With $\lceil \log_2 n \rceil$ bits the number of different assignments grows very fast (24 for 4
+states in 2 bits), and different assignments give different but **equivalent** circuits: same
+behaviour, different gates.
+
+A good rule of thumb is to make **state bits mean something** ("mode", "last bit was 0"): the
+equations then follow the words. One-hot trades flip-flops for logic, which suits technologies
+with many flip-flops and little logic per flip-flop.
 :::
 
 :::theorem{#one-hot-equations name="One-hot next-state equations can be read off the diagram" depth="standard"}
@@ -952,17 +1092,28 @@ adds a reset into the start state, the same self-start concern as [Lesson 5](les
 :::
 
 :::definition{#jk-implementation term="The 2001 machine with JK (S-K) flip-flops" depth="standard"}
-The 2001 paper asks for "S-K master-slave flip-flops". No standard flip-flop has that name; it is almost certainly J-K, and we design with
-**JK** (the master–slave construction avoids race-around, [Lesson 2](lesson:flip-flops)). If it was meant as SR, nothing changes for $Q_1$: its
-SR inputs are $S_1 = Q_0\bar x$, $R_1 = Q_0x$, never both 1, the same expressions as $J_1, K_1$. (For $Q_0$ the SR reading gives
-$S_0 = \bar Q_0(\bar Q_1\bar x + Q_1 x)$, $R_0 = Q_0$: every row with $Q_0 = 1$ clears the flag, and there $S_0$ must be 0, not a don't-care as
-$J_0$ was.) With the assignment A = 00, B = 01, C = 10, D = 11, bit $Q_1$ is the **mode**
-(0 copy, 1 complement) and bit $Q_0$ is the **flag** ("one more of the same bit ends the mode"). The encoded table and the JK excitation give
-$$J_1 = Q_0\bar x, \quad K_1 = Q_0 x, \quad J_0 = Q_1 x + \bar Q_1 \bar x, \quad K_0 = 1, \quad z = x \oplus Q_1.$$
-They read like the words: the mode flips to complement ($J_1$) when the flag is set and another 0 arrives, and back to copy ($K_1$) when the flag is set and
-another 1 arrives; the flag is set ($J_0$) by the bit that would end the mode and always cleared at the next clock ($K_0 = 1$), whether by a mode change or by the
-other bit. Another assignment gives other, equally correct equations: with A = 00, B = 01, C = 11, D = 10, the same procedure gives $J_1 = Q_0\bar x$,
-$K_1 = \bar Q_0 x$, $J_0 = \bar x$, $K_0 = x$, because $Q_0$ now simply means "the last bit was 0" ($Q_0^+ = \bar x$).
+The 2001 paper asks for "S-K master-slave flip-flops". No standard flip-flop has that name; it is
+almost certainly J-K, and we design with **JK** (the master–slave construction avoids
+race-around, [Lesson 2](lesson:flip-flops)).
+
+If it was meant as SR, nothing changes for $Q_1$: its SR inputs are $S_1 = Q_0\bar x$,
+$R_1 = Q_0x$, never both 1, the same expressions as $J_1, K_1$. (For $Q_0$ the SR reading gives
+$S_0 = \bar Q_0(\bar Q_1\bar x + Q_1 x)$, $R_0 = Q_0$: every row with $Q_0 = 1$ clears the flag,
+and there $S_0$ must be 0, not a don't-care as $J_0$ was.)
+
+With the assignment A = 00, B = 01, C = 10, D = 11, bit $Q_1$ is the **mode** (0 copy, 1
+complement) and bit $Q_0$ is the **flag** ("one more of the same bit ends the mode").
+
+The encoded table and the JK excitation give $$J_1 = Q_0\bar x, \quad K_1 = Q_0 x, \quad J_0 =
+Q_1 x + \bar Q_1 \bar x, \quad K_0 = 1, \quad z = x \oplus Q_1.$$ They read like the words: the
+mode flips to complement ($J_1$) when the flag is set and another 0 arrives, and back to copy
+($K_1$) when the flag is set and another 1 arrives; the flag is set ($J_0$) by the bit that would
+end the mode and always cleared at the next clock ($K_0 = 1$), whether by a mode change or by the
+other bit.
+
+Another assignment gives other, equally correct equations: with A = 00, B = 01, C = 11, D = 10,
+the same procedure gives $J_1 = Q_0\bar x$, $K_1 = \bar Q_0 x$, $J_0 = \bar x$, $K_0 = x$,
+because $Q_0$ now simply means "the last bit was 0" ($Q_0^+ = \bar x$).
 :::
 
 The animation runs the whole procedure for the 2001 machine with the first assignment.
@@ -1059,13 +1210,24 @@ one-hot; from 0000 every D is 0 and the machine is stuck, so the start state mus
 
 ## Try it: the state-machine tab
 
-The **State machine** tab of the Counter & FSM Simulator runs this lesson's machines. Choose **Mealy** or **Moore**, edit the state table (up to 10 states: each
-row has a next state and, for Mealy, an output for $X = 0$ and for $X = 1$), pick the start state, type an input string and press **Step** to feed one bit at a time
-(or **Run the rest**): the current state is highlighted in the table and the output string grows, with the Moore string starting with the start state's output. The
-presets load the overlapping 101 detector and the serial 2's complementer of this lesson; **Build detector** makes the detector for any pattern of up to 6 bits,
-overlapping or not, Mealy or Moore. Renaming a state never rewires an arc; removing one sends the arcs that entered it to the first
-state of the table, and the lab says so. Try 101 overlapping and not on 10101, then the same as Moore, and count the states; then enter the 2001 machine (four states)
-and feed it 10110001001011011. The **Minimise** button belongs to [the next lesson](lesson:state-minimisation).
+The **State machine** tab of the Counter & FSM Simulator runs this lesson's machines.
+
+Choose **Mealy** or **Moore**, edit the state table (up to 10 states: each row has a next state
+and, for Mealy, an output for $X = 0$ and for $X = 1$), pick the start state, type an input
+string and press **Step** to feed one bit at a time (or **Run the rest**): the current state is
+highlighted in the table and the output string grows, with the Moore string starting with the
+start state's output.
+
+The presets load the overlapping 101 detector and the serial 2's complementer of this lesson;
+**Build detector** makes the detector for any pattern of up to 6 bits, overlapping or not, Mealy
+or Moore.
+
+Renaming a state never rewires an arc; removing one sends the arcs that entered it to the first
+state of the table, and the lab says so.
+
+Try 101 overlapping and not on 10101, then the same as Moore, and count the states; then enter
+the 2001 machine (four states) and feed it 10110001001011011. The **Minimise** button belongs to
+[the next lesson](lesson:state-minimisation).
 
 :::lab{#lab-fsm lab="counter-fsm" tab="fsm" depth="standard"}
 :::

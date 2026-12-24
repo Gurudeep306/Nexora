@@ -19,20 +19,24 @@ updated: "2026-10-17"
 ---
 
 Not every number is whole. A sensor reading, a filter coefficient or a price needs digits after
-the point, and the hardware has to store them in a fixed number of bits. In this lesson you
-learn to convert a fraction into any base by repeated multiplication, to predict *before* you
-start whether the digits will stop or repeat for ever, to bound the error when you cut them
-off, and to read and design **fixed-point** formats: how far they reach, how finely they step,
-and exactly which values they can hold. GATE asks all four of these.
+the point, and the hardware has to store them in a fixed number of bits.
+
+In this lesson you learn to convert a fraction into any base by repeated multiplication, to
+predict *before* you start whether the digits will stop or repeat for ever, to bound the error
+when you cut them off, and to read and design **fixed-point** formats: how far they reach, how
+finely they step, and exactly which values they can hold.
+
+GATE asks all four of these.
 
 ## Where this fits
 
-[Lesson 1](lesson:place-value) showed that the digits after the point are worth $b^{-1}, b^{-2},
-\dots$, and [Lesson 2](lesson:power-of-two-bases) grouped fraction bits rightward from the point.
-Here we go the other way, from a decimal fraction to its digits. Fixed point is the simplest way
-real numbers live in hardware; [Lesson 5](lesson:floating-point-basics) replaces it with floating
-point, where the point moves. The question "is this value exactly representable?" comes back
-there in the same form.
+[Lesson 1](lesson:place-value) showed that the digits after the point are worth
+$b^{-1}, b^{-2}, \dots$, and [Lesson 2](lesson:power-of-two-bases) grouped fraction bits
+rightward from the point. Here we go the other way, from a decimal fraction to its digits.
+
+Fixed point is the simplest way real numbers live in hardware;
+[Lesson 5](lesson:floating-point-basics) replaces it with floating point, where the point moves.
+The question "is this value exactly representable?" comes back there in the same form.
 
 :::table{#radar title="GATE radar: fractions and fixed point" depth="quick"}
 | What | Detail |
@@ -51,9 +55,10 @@ there in the same form.
 
 :::intuition{#cake title="Halves of halves of halves" depth="standard"}
 You may cut a cake only in half, then cut pieces in half again, and so on. You can serve exactly
-a half, a quarter, three-eighths, five-sixteenths: any sum of these binary pieces. But you can
-never serve *exactly* one fifth of the cake, however many times you cut: you can only get
-closer and closer (a quarter is too much, three-sixteenths too little, …).
+a half, a quarter, three-eighths, five-sixteenths: any sum of these binary pieces.
+
+But you can never serve *exactly* one fifth of the cake, however many times you cut: you can only
+get closer and closer (a quarter is too much, three-sixteenths too little, …).
 
 That is binary fractions in a nutshell. The pieces available are $\tfrac12, \tfrac14, \tfrac18,
 \dots$, and a value is exactly representable only if it is a finite sum of them. A base-10
@@ -86,8 +91,9 @@ repeated multiplication, then join them at the point.
 :::
 
 Why multiply here when integers needed division? For an integer, the digit you can see
-immediately is the **last** one (the remainder), so you peel from the right by dividing. For a
-fraction, the digit you can expose immediately is the **first** one after the point: one
+immediately is the **last** one (the remainder), so you peel from the right by dividing.
+
+For a fraction, the digit you can expose immediately is the **first** one after the point: one
 multiplication by $b$ pushes it across the point into the integer part. Each method attacks the
 end of the numeral that is next to the point, and moves away from it.
 
@@ -559,10 +565,11 @@ The format can never reach $2^i$ itself; that needs one more integer bit.
 :::
 
 The picture to keep in mind is a ruler with $2^n$ tick marks. The number of bits fixes how many
-ticks there are; the position of the point fixes how far apart they are. Moving the point one
-place left halves the spacing (finer resolution) and halves the reach (smaller range). Nothing
-is free: with a fixed word length, **range × resolution trade off exactly**. The animation below
-moves the point through a 4-bit word.
+ticks there are; the position of the point fixes how far apart they are.
+
+Moving the point one place left halves the spacing (finer resolution) and halves the reach
+(smaller range). Nothing is free: with a fixed word length, **range × resolution trade off
+exactly**. The animation below moves the point through a 4-bit word.
 
 :::viz{#ruler spec="fixed-point-ruler" mode="animate" depth="standard"}
 :::

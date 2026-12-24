@@ -18,12 +18,15 @@ sources:
 updated: "2026-10-18"
 ---
 
-A K-map is a picture, and pictures stop working once a function has five or six variables. This
-lesson does the same minimisation with lists of bit patterns, a method precise enough for a program:
-the **Quine–McCluskey** tabulation finds every prime implicant, the **prime-implicant chart** picks the
-essential ones and simplifies the rest by **dominance**, and **Petrick's method** lists every minimal
-cover when the chart is stubborn. We then stretch the map to five and six variables and shrink it with
-**variable-entered maps**, the form GATE 1992 used.
+A K-map is a picture, and pictures stop working once a function has five or six variables.
+
+This lesson does the same minimisation with lists of bit patterns, a method precise enough for a
+program: the **Quine–McCluskey** tabulation finds every prime implicant, the **prime-implicant
+chart** picks the essential ones and simplifies the rest by **dominance**, and **Petrick's
+method** lists every minimal cover when the chart is stubborn.
+
+We then stretch the map to five and six variables and shrink it with **variable-entered maps**,
+the form GATE 1992 used.
 
 ## Where this fits
 
@@ -44,13 +47,16 @@ into gates.
 ## The idea: let a list do what the eye did
 
 :::intuition{#why-tabular title="Combining without a picture" depth="standard"}
-On a map you merged two neighbouring cells by seeing that they touch. In binary, two minterms touch
-exactly when their patterns differ in one bit: 0101 and 0111 differ only in the third bit, so they
-merge into 01-1 (the dash marks the variable that disappears). Two such dashed patterns merge again if
-their dashes line up and they differ in one more bit: 01-1 and 11-1 give -1-1. Doing this
-systematically, round after round, finds every loop you could have drawn, and a pattern that never
-merges is a loop that cannot grow: a prime implicant. No geometry is needed, so the method works for
-any number of variables.
+On a map you merged two neighbouring cells by seeing that they touch. In binary, two minterms
+touch exactly when their patterns differ in one bit: 0101 and 0111 differ only in the third bit,
+so they merge into 01-1 (the dash marks the variable that disappears).
+
+Two such dashed patterns merge again if their dashes line up and they differ in one more bit:
+01-1 and 11-1 give -1-1.
+
+Doing this systematically, round after round, finds every loop you could have drawn, and a
+pattern that never merges is a loop that cannot grow: a prime implicant. No geometry is needed,
+so the method works for any number of variables.
 :::
 
 ## The Quine–McCluskey tabulation
@@ -98,12 +104,15 @@ as sets ($\{0, 2\} + 4 = \{4, 6\}$ gives $\{0, 2, 4, 6\}$).
 :::
 
 :::definition{#qm-rounds term="Step 3: repeat until nothing combines" depth="quick"}
-The new cubes (pairs) form round 1; group them by weight (counting 1s only) and combine again to get
-quads (round 2), then octets, and so on. Stop when a round produces no new cube. Every cube that was
-never ticked, in any round, is a **prime implicant**. Notice why the ticked cubes can be forgotten: each
-lies inside a bigger implicant, and Lesson 2's prime implicant theorem says a minimal cover never needs
-such a cube. A common wrong turn is to tick a cube only when it combines "upwards" in the next group; it
-must be ticked whenever it combines with any cube.
+The new cubes (pairs) form round 1; group them by weight (counting 1s only) and combine again to
+get quads (round 2), then octets, and so on. Stop when a round produces no new cube.
+
+Every cube that was never ticked, in any round, is a **prime implicant**. Notice why the ticked
+cubes can be forgotten: each lies inside a bigger implicant, and Lesson 2's prime implicant
+theorem says a minimal cover never needs such a cube.
+
+A common wrong turn is to tick a cube only when it combines "upwards" in the next group; it must
+be ticked whenever it combines with any cube.
 :::
 
 :::theorem{#qm-correct name="The unticked cubes are exactly the prime implicants" depth="standard"}
@@ -139,10 +148,13 @@ give a don't-care a column in the chart.
 :::
 
 :::trap{#trap-qm-dashes title="Combining cubes whose dashes do not line up" depth="standard"}
-00−1 and 0−11 differ in only two characters, so they look like neighbours, but their dashes are in
-different places: their cells $\{1, 3\}$ and $\{3, 7\}$ together are $\{1, 3, 7\}$, three cells, which is not a
-cube. Students who "merge" them write 0−−1, a quad that also contains the cell 5. Only cubes with
-**identical dash positions** may combine (then the merged cube has exactly the union of their cells).
+00−1 and 0−11 differ in only two characters, so they look like neighbours, but their dashes are
+in different places: their cells $\{1, 3\}$ and $\{3, 7\}$ together are $\{1, 3, 7\}$, three
+cells, which is not a cube.
+
+Students who "merge" them write 0−−1, a quad that also contains the cell 5. Only cubes with
+**identical dash positions** may combine (then the merged cube has exactly the union of their
+cells).
 :::
 
 ### Worked examples: the tabulation
@@ -246,12 +258,15 @@ repeat. Unticked cubes are the prime implicants; don't-cares join the list but n
 ## The prime-implicant chart
 
 :::intuition{#chart-intuition title="A seating plan" depth="standard"}
-Think of every 1-cell as a guest who needs a seat, and every prime implicant as a bench that seats some
-of the guests; benches cost money (literals). The chart is the seating plan written as a table: one row
-per bench, one column per guest, a mark where a guest fits on a bench. A guest who fits on only one bench
-forces you to buy it; after that you look for the cheapest benches that seat everyone else. Notice that
-only prime implicants appear as rows: by Lesson 2's prime implicant theorem a minimal cover never needs
-anything smaller, so the ticked cubes of the table can be forgotten.
+Think of every 1-cell as a guest who needs a seat, and every prime implicant as a bench that
+seats some of the guests; benches cost money (literals).
+
+The chart is the seating plan written as a table: one row per bench, one column per guest, a mark
+where a guest fits on a bench. A guest who fits on only one bench forces you to buy it; after
+that you look for the cheapest benches that seat everyone else.
+
+Notice that only prime implicants appear as rows: by Lesson 2's prime implicant theorem a minimal
+cover never needs anything smaller, so the ticked cubes of the table can be forgotten.
 :::
 
 :::definition{#pi-chart term="The prime-implicant chart" depth="quick"}
@@ -268,10 +283,11 @@ columns: every column the essential row covers is done.
 :::
 
 :::intuition{#dominance-intuition title="A bench that does everything another does, for no more" depth="standard"}
-If bench $P$ seats every guest that bench $Q$ seats (and maybe more) and costs no more, you never need $Q$:
-swapping $Q$ for $P$ in any plan keeps everyone seated and costs no more. Dually, if every bench that seats
-guest $j$ also seats guest $i$, then guest $i$ is no problem: whoever seats $j$ seats $i$ too, so you can stop
-worrying about $i$.
+If bench $P$ seats every guest that bench $Q$ seats (and maybe more) and costs no more, you never
+need $Q$: swapping $Q$ for $P$ in any plan keeps everyone seated and costs no more.
+
+Dually, if every bench that seats guest $j$ also seats guest $i$, then guest $i$ is no problem:
+whoever seats $j$ seats $i$ too, so you can stop worrying about $i$.
 :::
 
 :::theorem{#row-dominance name="Row dominance" depth="standard"}
@@ -303,11 +319,13 @@ validity.
 :::
 
 :::trap{#trap-dominance-direction title="Which way does dominance go?" depth="standard"}
-For **rows**, delete the dominated row: the one whose marks are a subset of another no-costlier row's
-(not simply "the row with fewer marks"). For **columns**, delete the **dominating** column, the one whose
-set of rows is the larger. A student who reverses the column rule in the chart below deletes column 9 (the
-easy one to miss) instead of columns 0, 1 and 8, loses the clue that $B'C'$ is essential and ends up
-branching for nothing.
+For **rows**, delete the dominated row: the one whose marks are a subset of another no-costlier
+row's (not simply "the row with fewer marks"). For **columns**, delete the **dominating** column,
+the one whose set of rows is the larger.
+
+A student who reverses the column rule in the chart below deletes column 9 (the easy one to miss)
+instead of columns 0, 1 and 8, loses the clue that $B'C'$ is essential and ends up branching for
+nothing.
 :::
 
 :::viz{#chart-viz spec="pi-chart-dominance" mode="animate" depth="standard"}
@@ -407,10 +425,11 @@ column's rows.
 ## Petrick's method
 
 :::intuition{#petrick-intuition title="Write the seating rules as algebra" depth="standard"}
-"Guest 5 must sit on bench $b$ or bench $c$" is the Boolean sum $b + c$. Every guest gives one such sum, and
-all guests must be seated, so the whole requirement is the AND of the sums. Multiplying it out lists every
-way of meeting all requirements at once; absorption throws away plans that contain a smaller plan. What is
-left is every cover from which nothing can be removed.
+"Guest 5 must sit on bench $b$ or bench $c$" is the Boolean sum $b + c$. Every guest gives one
+such sum, and all guests must be seated, so the whole requirement is the AND of the sums.
+
+Multiplying it out lists every way of meeting all requirements at once; absorption throws away
+plans that contain a smaller plan. What is left is every cover from which nothing can be removed.
 :::
 
 :::theorem{#petrick name="Petrick's method lists every irredundant cover" depth="standard"}
@@ -436,10 +455,13 @@ them.
 :::
 
 :::definition{#count-covers term="Counting minimal covers" depth="standard"}
-After the essential rows are taken, tied choices multiply only when they are **independent**: each leftover
-column (or group of columns) has its own set of equal-cost rows, and no row serves two different groups.
-Then the number of minimal covers is the product of the number of choices per group. When a row serves
-several groups the choices interact; expand Petrick's product and count the cheapest terms.
+After the essential rows are taken, tied choices multiply only when they are **independent**:
+each leftover column (or group of columns) has its own set of equal-cost rows, and no row serves
+two different groups.
+
+Then the number of minimal covers is the product of the number of choices per group. When a row
+serves several groups the choices interact; expand Petrick's product and count the cheapest
+terms.
 
 **Sanity check:** $f = \Sigma(0, 1, 5, 10, 11, 12, 13, 15)$ has the EPIs $A'B'C'$, $AB'C$, $ABC'$; then $m_5$ needs
 $A'C'D$ or $BC'D$, and $m_{15}$ needs $ACD$ or $ABD$, with no row serving both: $2 \times 2 = 4$ minimal SOPs.
@@ -535,44 +557,55 @@ are minimal. Independent tied choices multiply; interacting ones need the expans
 ## Five- and six-variable maps
 
 :::intuition{#bigmap-intuition title="A stack of transparent maps" depth="standard"}
-A fifth variable needs a fifth direction of adjacency, and paper has only two. So draw two ordinary
-4-variable maps, one for $A = 0$ and one for $A = 1$, and imagine them printed on transparent sheets laid
-on top of each other: a cell and the cell directly beneath it differ only in $A$, so they are neighbours. A
-loop that appears in the same place on both sheets drops $A$. Six variables need four sheets, arranged so
-that sheets differing in one of the two extra variables lie next to each other.
+A fifth variable needs a fifth direction of adjacency, and paper has only two. So draw two
+ordinary 4-variable maps, one for $A = 0$ and one for $A = 1$, and imagine them printed on
+transparent sheets laid on top of each other: a cell and the cell directly beneath it differ only
+in $A$, so they are neighbours.
+
+A loop that appears in the same place on both sheets drops $A$. Six variables need four sheets,
+arranged so that sheets differing in one of the two extra variables lie next to each other.
 :::
 
 :::definition{#five-var-map term="The five-variable map" depth="standard"}
-For $f(A, B, C, D, E)$, draw two 4-variable maps over $B, C, D, E$ (rows $BC$, columns $DE$): one for $A = 0$
-(minterms 0–15) and one for $A = 1$ (minterms 16–31). Two cells are adjacent if they are adjacent inside
-one map, **or** if they sit in the **same position** of the two maps (twin cells: they differ only in $A$).
-A group may be a legal group in one map, or the same legal group in both maps (then $A$ drops out).
+For $f(A, B, C, D, E)$, draw two 4-variable maps over $B, C, D, E$ (rows $BC$, columns $DE$): one
+for $A = 0$ (minterms 0–15) and one for $A = 1$ (minterms 16–31). Two cells are adjacent if they
+are adjacent inside one map, **or** if they sit in the **same position** of the two maps (twin
+cells: they differ only in $A$).
+
+A group may be a legal group in one map, or the same legal group in both maps (then $A$ drops
+out).
 :::
 
 :::definition{#reflected-map term="The reflected (one-sheet) five-variable map" depth="standard"}
-Some books draw five variables as a single $4 \times 8$ map whose eight columns carry the 3-bit Gray code
-000, 001, 011, 010, 110, 111, 101, 100 (for $A, D, E$). Then the left half is $A = 0$, the right half $A = 1$, and
-the twin of a cell is its **mirror image** about the centre line: column 1 ↔ 8, 2 ↔ 7, 3 ↔ 6, 4 ↔ 5. In this
-layout the two centre columns (010 and 110) **are** neighbours. Same function, different drawing: always ask
-which layout the paper uses.
+Some books draw five variables as a single $4 \times 8$ map whose eight columns carry the 3-bit
+Gray code 000, 001, 011, 010, 110, 111, 101, 100 (for $A, D, E$). Then the left half is $A = 0$,
+the right half $A = 1$, and the twin of a cell is its **mirror image** about the centre line:
+column 1 ↔ 8, 2 ↔ 7, 3 ↔ 6, 4 ↔ 5.
+
+In this layout the two centre columns (010 and 110) **are** neighbours. Same function, different
+drawing: always ask which layout the paper uses.
 :::
 
 :::viz{#five-var-viz spec="five-var-map" mode="animate" depth="standard"}
 :::
 
 :::definition{#six-var-map term="The six-variable map" depth="standard"}
-For six variables use four 4-variable maps over $C, D, E, F$, one for each value of $AB$, arranged like a
-2-variable map: $A$ selects the row of maps and $B$ the column. Matching cells of two maps that differ in
-exactly one of $A$, $B$ (side by side or one above the other) are adjacent; the diagonally placed maps differ
-in both and are not. A group may span 1, 2 or all 4 maps.
+For six variables use four 4-variable maps over $C, D, E, F$, one for each value of $AB$,
+arranged like a 2-variable map: $A$ selects the row of maps and $B$ the column.
+
+Matching cells of two maps that differ in exactly one of $A$, $B$ (side by side or one above the
+other) are adjacent; the diagonally placed maps differ in both and are not. A group may span 1, 2
+or all 4 maps.
 :::
 
 :::trap{#trap-five-var-adjacent title="Side by side is not adjacent (in the two-map drawing)" depth="standard"}
-When the $A = 0$ and $A = 1$ maps are drawn as **separate** maps side by side, the last column of the first
-map touches the first column of the second on the page, but those cells differ in $A$ **and** in $D$ (for
-example $m_2 = 00010$ and $m_{16} = 10000$). They are not neighbours; students who loop $\Sigma(2, 6, 16, 20)$ as
-one quad answer $B'E'$, which also contains the 0-cells 0, 4, 18, 22. (In the reflected one-sheet layout the
-centre columns are adjacent, which is exactly why you must know the layout.)
+When the $A = 0$ and $A = 1$ maps are drawn as **separate** maps side by side, the last column of
+the first map touches the first column of the second on the page, but those cells differ in $A$
+**and** in $D$ (for example $m_2 = 00010$ and $m_{16} = 10000$).
+
+They are not neighbours; students who loop $\Sigma(2, 6, 16, 20)$ as one quad answer $B'E'$,
+which also contains the 0-cells 0, 4, 18, 22. (In the reflected one-sheet layout the centre
+columns are adjacent, which is exactly why you must know the layout.)
 :::
 
 ### Worked examples: five- and six-variable maps
@@ -693,10 +726,12 @@ before deciding what touches what.
 ## Variable-entered maps
 
 :::intuition{#vem-intuition title="Fold one variable into the cells" depth="standard"}
-A K-map of $n$ variables needs $2^n$ cells. If you keep one variable out of the axes, each cell of the
-smaller map has to say what $f$ does for **both** values of that variable: always 0, always 1, equal to
-the variable, or equal to its complement. Write that answer in the cell. The map is half the size and
-still describes $f$ completely: a **variable-entered map** (VEM).
+A K-map of $n$ variables needs $2^n$ cells. If you keep one variable out of the axes, each cell
+of the smaller map has to say what $f$ does for **both** values of that variable: always 0,
+always 1, equal to the variable, or equal to its complement.
+
+Write that answer in the cell. The map is half the size and still describes $f$ completely: a
+**variable-entered map** (VEM).
 :::
 
 :::definition{#vem-def term="Variable-entered map" depth="standard"}
@@ -744,11 +779,15 @@ doing them last avoids that.
 :::
 
 :::trick{#trick-vem-literals-first title="Entered literals first, plain 1s last" depth="standard"}
-Each entered literal gets its own pass in which the 1-cells are free helpers; a 1-cell that both passes
-used is already paid for. **Why it works:** a 1-cell is 1 for both values of $x$, so it may join the $x$-loop
-or the $x'$-loop without changing anything, and if it joins both it is covered for both values. **When it
-fails:** never merge an $x$-cell with an $x'$-cell in one loop (they are 1 for opposite values of $x$); and a
-VEM reading, like any loop-by-eye method, is not guaranteed minimal: when in doubt, unfold and check.
+Each entered literal gets its own pass in which the 1-cells are free helpers; a 1-cell that both
+passes used is already paid for.
+
+**Why it works:** a 1-cell is 1 for both values of $x$, so it may join the $x$-loop or the
+$x'$-loop without changing anything, and if it joins both it is covered for both values.
+
+**When it fails:** never merge an $x$-cell with an $x'$-cell in one loop (they are 1 for opposite
+values of $x$); and a VEM reading, like any loop-by-eye method, is not guaranteed minimal: when
+in doubt, unfold and check.
 :::
 
 :::viz{#vem-viz spec="vem-unfold" mode="animate" depth="standard"}
@@ -905,8 +944,10 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions, th
 
 :::note{#further-depth title="Further depth: why exact minimisation gets hard" depth="deep"}
 Choosing the cheapest set of rows that covers every column is the set-cover problem, which is
-NP-hard in general, and the number of prime implicants itself can grow exponentially with the number
-of variables. Quine–McCluskey with Petrick's method is exact but can blow up; practical logic
-minimisers work with heuristics (expand, reduce, irredundant passes) that usually reach a minimum or
-come very close. For GATE-sized functions the exact method in this lesson is quick by hand.
+NP-hard in general, and the number of prime implicants itself can grow exponentially with the
+number of variables.
+
+Quine–McCluskey with Petrick's method is exact but can blow up; practical logic minimisers work
+with heuristics (expand, reduce, irredundant passes) that usually reach a minimum or come very
+close. For GATE-sized functions the exact method in this lesson is quick by hand.
 :::

@@ -18,13 +18,15 @@ sources:
 updated: "2026-10-17"
 ---
 
-A floating-point result is almost never exactly representable: $1/3$, $0.1 + 0.2$, even $7 + 1.625$
-in a short format. So every floating-point operation ends with **rounding**, and that one fact
-explains every surprise in this lesson: why $10^{20} + 3 - 10^{20}$ can be 0, why the order of an
-addition matters, and why a sum can overflow to infinity. You will learn the four rounding modes and
-how hardware rounds with just three extra bits (guard, round and sticky), the step-by-step
-algorithms for adding and multiplying floats, how to multiply by a power of two straight on the hex
-pattern, and what happens at the edges: overflow, underflow and absorption.
+A floating-point result is almost never exactly representable: $1/3$, $0.1 + 0.2$, even
+$7 + 1.625$ in a short format. So every floating-point operation ends with **rounding**, and that
+one fact explains every surprise in this lesson: why $10^{20} + 3 - 10^{20}$ can be 0, why the
+order of an addition matters, and why a sum can overflow to infinity.
+
+You will learn the four rounding modes and how hardware rounds with just three extra bits (guard,
+round and sticky), the step-by-step algorithms for adding and multiplying floats, how to multiply
+by a power of two straight on the hex pattern, and what happens at the edges: overflow, underflow
+and absorption.
 
 ## Where this fits
 
@@ -50,9 +52,11 @@ Chapter 4 later builds the integer adders that do the significand arithmetic des
 :::intuition{#round-intuition title="Every answer must land on a tick" depth="standard"}
 Think of the representable numbers as tick marks on a ruler (Lesson 5). The exact result of an
 operation usually lands **between** two ticks, and the machine must pick one. A rounding mode is
-simply the rule for which tick to pick. IEEE-754 requires that every basic operation ($+, -,
-\times, \div, \sqrt{\ }$) behaves **as if** it computed the exact result and then rounded it once.
-That single promise makes floating point predictable, even though it is not exact.
+simply the rule for which tick to pick.
+
+IEEE-754 requires that every basic operation ($+, -, \times, \div, \sqrt{\ }$) behaves **as if**
+it computed the exact result and then rounded it once. That single promise makes floating point
+predictable, even though it is not exact.
 :::
 
 :::definition{#rounding-modes term="The four IEEE rounding modes" depth="quick"}
@@ -71,9 +75,11 @@ formats in GATE (1997, 2005) truncate.
 
 :::definition{#round-half-even term="Why ties go to the even neighbour" depth="standard"}
 A tie happens when the exact value is exactly halfway between two floats. Always rounding ties up
-would push long sums upward on average (every tie adds half an ulp). Choosing the neighbour with an
-even last bit rounds up about half the time and down the other half, so the errors cancel on
-average. It also makes the result deterministic: there is exactly one even neighbour.
+would push long sums upward on average (every tie adds half an ulp).
+
+Choosing the neighbour with an even last bit rounds up about half the time and down the other
+half, so the errors cancel on average. It also makes the result deterministic: there is exactly
+one even neighbour.
 :::
 
 :::definition{#grs term="Guard, round and sticky bits" depth="quick"}
@@ -99,12 +105,17 @@ lost".
 
 The discarded part, measured in ulps, is $0.GRS\ldots$. It is below one half iff $G = 0$; it is
 exactly one half iff $G = 1$ and every later bit is 0; it is above one half iff $G = 1$ and some
-later bit is 1. The sticky bit records exactly "some later bit is 1", so $G$ and $(R \lor S)$ decide
-the comparison with one half. Why keep $R$ separately at all? In a subtraction the result may need a
-**left** shift by one place to be normalised; then $G$ moves into the kept bits, $R$ becomes the new
-guard and $S$ the new sticky, and the decision is still exact. (A left shift by more than one place
-happens only when the operands were close, and then the alignment shift was at most one place, so
-no bits were lost to begin with.)
+later bit is 1.
+
+The sticky bit records exactly "some later bit is 1", so $G$ and $(R \lor S)$ decide the
+comparison with one half. Why keep $R$ separately at all?
+
+In a subtraction the result may need a **left** shift by one place to be normalised; then $G$
+moves into the kept bits, $R$ becomes the new guard and $S$ the new sticky, and the decision is
+still exact.
+
+(A left shift by more than one place happens only when the operands were close, and then the
+alignment shift was at most one place, so no bits were lost to begin with.)
 
 **Sanity check.** Keeping 4 fraction bits, $1.0110\,|\,101$ and $1.0110\,|\,1001$ both round up
 ($G = 1$, something after it is 1), while $1.0110\,|\,100$ is a tie and stays at the even $1.0110$.
@@ -246,9 +257,11 @@ To compute $x \pm y$:
 
 :::derivation{#why-align-smaller of="why the smaller operand is the one that is shifted" depth="standard"}
 Shifting a significand right by $d$ and raising its exponent by $d$ keeps its value:
-$M \times 2^{E} = (M \cdot 2^{-d}) \times 2^{E + d}$. We could equally shift the larger one **left**,
-but then its leading bits would leave the register at the top, which loses the most significant
-part. Shifting the smaller one right loses only its **least** significant bits, which are below the
+$M \times 2^{E} = (M \cdot 2^{-d}) \times 2^{E + d}$. We could equally shift the larger one
+**left**, but then its leading bits would leave the register at the top, which loses the most
+significant part.
+
+Shifting the smaller one right loses only its **least** significant bits, which are below the
 precision of the result anyway, and G, R, S remember enough of them to round correctly.
 
 **Sanity check.** $1.1 \times 2^3 + 1.01 \times 2^1$: shift $1.01$ right by 2 to get $0.0101 \times 2^3$;
@@ -390,12 +403,14 @@ round once, check the range.
 ## Absorption, cancellation and lost associativity
 
 :::definition{#absorption term="Absorption" depth="quick"}
-If $y$ has the same sign as $x$ and $|y| < \tfrac12\,\text{ulp}(x)$, then $x + y$ rounds back to $x$: $y$ is
-**absorbed**. (At exactly half an ulp, ties to even decide. For $y$ of the opposite sign use half the gap
-**below** $x$, which is only $\tfrac14\,\text{ulp}(x)$ when $x$ is a power of two: in single precision
-$1 - 0.75 \cdot 2^{-24}$ rounds to $1 - 2^{-24}$, not to 1.) In single precision $\text{ulp}(1) = 2^{-23}$, so adding anything
-below $2^{-24}$ to 1 changes nothing; next to $2 \times 10^{30}$ the ulp is about $1.5 \times 10^{23}$, so
-adding 1 changes nothing.
+If $y$ has the same sign as $x$ and $|y| < \tfrac12\,\text{ulp}(x)$, then $x + y$ rounds back to
+$x$: $y$ is **absorbed**.
+
+(At exactly half an ulp, ties to even decide. For $y$ of the opposite sign use half the gap
+**below** $x$, which is only $\tfrac14\,\text{ulp}(x)$ when $x$ is a power of two: in single
+precision $1 - 0.75 \cdot 2^{-24}$ rounds to $1 - 2^{-24}$, not to 1.) In single precision
+$\text{ulp}(1) = 2^{-23}$, so adding anything below $2^{-24}$ to 1 changes nothing; next to
+$2 \times 10^{30}$ the ulp is about $1.5 \times 10^{23}$, so adding 1 changes nothing.
 :::
 
 :::viz{#absorb-viz spec="absorption" mode="animate" depth="standard"}

@@ -18,12 +18,15 @@ sources:
 updated: "2026-10-17"
 ---
 
-A chip factory would love to make only one kind of gate. This lesson shows that it can: NAND alone,
-or NOR alone, builds every Boolean function. You will learn the standard constructions and the
-minimum gate counts GATE asks about (XOR needs exactly four NANDs), convert AND–OR circuits into
-NAND–NAND circuits by moving bubbles, and then answer the deeper question behind a whole family of
-GATE questions: given a set of gates, or a strange new gate, **can it build everything?** Post's
-five classes turn that question into a checklist.
+A chip factory would love to make only one kind of gate. This lesson shows that it can: NAND
+alone, or NOR alone, builds every Boolean function.
+
+You will learn the standard constructions and the minimum gate counts GATE asks about (XOR needs
+exactly four NANDs), convert AND–OR circuits into NAND–NAND circuits by moving bubbles, and then
+answer the deeper question behind a whole family of GATE questions: given a set of gates, or a
+strange new gate, **can it build everything?**
+
+Post's five classes turn that question into a checklist.
 
 ## Where this fits
 
@@ -51,8 +54,9 @@ shows that a multiplexer is also a universal building block.
 Lesson 4 showed that every function is an OR of minterms, and a minterm is an AND of literals. So
 three gates, AND, OR and NOT, are enough for everything. Now notice that you do not even need all
 three: De Morgan turns an OR into an AND with inverted inputs and output, so AND and NOT suffice.
-Push one step further. A NAND is an AND with a NOT built in, and a NAND with its inputs tied is a NOT.
-So a NAND can play both roles, and NAND alone is enough.
+
+Push one step further. A NAND is an AND with a NOT built in, and a NAND with its inputs tied is a
+NOT. So a NAND can play both roles, and NAND alone is enough.
 
 The same chain of reasoning answers the general question "is this set of gates enough?". Try to build
 NOT and AND (or NOT and OR) from it. If you can, it is complete. If you can't, there is always a
@@ -62,10 +66,11 @@ reason, and Post's theorem lists the only five possible reasons.
 ## Functional completeness
 
 :::definition{#complete-def term="Functionally complete (universal) set" depth="quick"}
-A set of gates (or Boolean operations) is **functionally complete** when every Boolean function, of
-any number of variables, can be computed by a circuit that uses only gates from the set, with as
-many copies of each as needed and any input wired to any number of gates. A single gate that is
-complete on its own is called **universal**.
+A set of gates (or Boolean operations) is **functionally complete** when every Boolean function,
+of any number of variables, can be computed by a circuit that uses only gates from the set, with
+as many copies of each as needed and any input wired to any number of gates.
+
+A single gate that is complete on its own is called **universal**.
 
 Whether the constants 0 and 1 may be used as inputs is part of the question. Unless it says
 otherwise, GATE allows them; a set that is complete only with constants is sometimes called
@@ -415,11 +420,14 @@ inverter wherever a wire has an unpaired bubble.
 :::
 
 :::trap{#trap-naive-count title="Counting the naive conversion as the minimum" depth="quick"}
-For $AB + C$ with 2-input NOR gates, converting gate by gate (AND = 3 NORs, OR = 2 NORs) gives 5. The
-minimum is **3**: $AB + C = (A + C)(B + C) = \text{NOR}(\text{NOR}(A, C), \text{NOR}(B, C))$, and two
-NOR gates cannot do it ($AB + C$ depends on all three variables, so with two gates the output must be
-$\text{NOR}(g, z) = (x + y)z'$ with $z$ an input; that is 0 whenever $z = 1$, but $AB + C$ is 1 at
-$C = 1$, and at $A = B = 1$ with $C = 0$, so every choice of $z$ fails). Our bank's stored key for the 2009 question said 5; it has been corrected to 3.
+For $AB + C$ with 2-input NOR gates, converting gate by gate (AND = 3 NORs, OR = 2 NORs) gives 5.
+
+The minimum is **3**: $AB + C = (A + C)(B + C) = \text{NOR}(\text{NOR}(A, C), \text{NOR}(B, C))$,
+and two NOR gates cannot do it ($AB + C$ depends on all three variables, so with two gates the
+output must be $\text{NOR}(g, z) = (x + y)z'$ with $z$ an input; that is 0 whenever $z = 1$, but
+$AB + C$ is 1 at $C = 1$, and at $A = B = 1$ with $C = 0$, so every choice of $z$ fails).
+
+Our bank's stored key for the 2009 question said 5; it has been corrected to 3.
 :::
 
 ### Worked examples: minimum counts
@@ -519,12 +527,15 @@ Examples: implication $x' + y$ (needs 0), inhibition $x'y$ (needs 1), the 2:1 MU
 ### Post's five classes
 
 :::intuition{#post-intuition title="Five traps a set of gates can be stuck in" depth="standard"}
-Some gate sets cannot build everything, and every failure has a reason you can name. Gates that output
-0 on all-zero inputs can never make anything else on all-zero inputs. Gates without any inversion can
-never make NOT. Gates that are pure XORs can only ever make XORs. Each such reason is a "trap": a family
-of functions closed under wiring, so a circuit built from members never leaves it. Post proved that
-there are exactly five such traps that matter, and that a set of gates is complete exactly when it is
-not caught in any of them.
+Some gate sets cannot build everything, and every failure has a reason you can name. Gates that
+output 0 on all-zero inputs can never make anything else on all-zero inputs. Gates without any
+inversion can never make NOT.
+
+Gates that are pure XORs can only ever make XORs. Each such reason is a "trap": a family of
+functions closed under wiring, so a circuit built from members never leaves it.
+
+Post proved that there are exactly five such traps that matter, and that a set of gates is
+complete exactly when it is not caught in any of them.
 :::
 
 :::definition{#post-classes term="Post's five closed classes" depth="quick"}
@@ -573,17 +584,21 @@ complete.
 - A: a function built only from XOR, XNOR and NOT is affine.
 - S: test one pair of complementary rows; a single failure rules out self-duality.
 
-**Why it works:** each check is the definition on the cheapest rows. **When it fails:** an expression
-that *contains* complements may still be monotone after simplification (e.g. $x + x'x$), and an affine
-function can be written with AND/OR (e.g. $xy' + x'y = x \oplus y$), so a verdict on M or A for a messy
-expression needs simplification, the truth table, or the algebraic normal form.
+**Why it works:** each check is the definition on the cheapest rows.
+
+**When it fails:** an expression that *contains* complements may still be monotone after
+simplification (e.g. $x + x'x$), and an affine function can be written with AND/OR (e.g.
+$xy' + x'y = x \oplus y$), so a verdict on M or A for a messy expression needs simplification,
+the truth table, or the algebraic normal form.
 :::
 
 :::definition{#with-constants term="With free constants, only M and A matter" depth="standard"}
-The constant 0 escapes T₁ and S, and the constant 1 escapes T₀ and S. So if both constants may be used,
-a set is complete exactly when it contains a **non-monotone** function and a **non-affine** function.
-That is the quickest test for "with 0 and 1 available" questions: {XOR} and {XOR, NOT} fail (all affine),
-{AND, OR} and {majority} fail (all monotone), while {AND, XOR} passes.
+The constant 0 escapes T₁ and S, and the constant 1 escapes T₀ and S. So if both constants may be
+used, a set is complete exactly when it contains a **non-monotone** function and a **non-affine**
+function.
+
+That is the quickest test for "with 0 and 1 available" questions: {XOR} and {XOR, NOT} fail (all
+affine), {AND, OR} and {majority} fail (all monotone), while {AND, XOR} passes.
 :::
 
 :::viz{#checklist-viz spec="completeness-checklist" mode="animate" depth="standard"}
@@ -630,10 +645,12 @@ an AND. {AND, NOT} is complete, so any function can be built from half adders an
 ### A single complete function
 
 :::intuition{#sheffer-intuition title="One key that opens every lock" depth="standard"}
-A single gate type is universal only if it escapes all five traps on its own. Two quick looks do most
-of the work: it must output 1 when all inputs are 0 (else it is stuck preserving 0) and 0 when all
-inputs are 1 (else it is stuck preserving 1). Such a gate already contains an inverter: tie its inputs
-together. The only remaining question is whether it is self-dual.
+A single gate type is universal only if it escapes all five traps on its own.
+
+Two quick looks do most of the work: it must output 1 when all inputs are 0 (else it is stuck
+preserving 0) and 0 when all inputs are 1 (else it is stuck preserving 1). Such a gate already
+contains an inverter: tie its inputs together. The only remaining question is whether it is
+self-dual.
 :::
 
 :::theorem{#single-function-test name="When one function is complete on its own" depth="standard"}
@@ -870,9 +887,11 @@ care.
 :::
 
 :::note{#further-depth title="Further depth: why NAND wins in silicon" depth="deep"}
-In CMOS a 2-input NAND puts its two series transistors in the fast NMOS pull-down network, while a NOR
-puts them in the slower PMOS pull-up. So for equal drive strength a NAND needs smaller transistors than
-a NOR, which makes it smaller and faster; that is why CMOS standard-cell libraries are built around NAND.
-(The older TTL family was also NAND-based, for a different reason: its multi-emitter input transistor
-naturally forms a NAND.)
+In CMOS a 2-input NAND puts its two series transistors in the fast NMOS pull-down network, while
+a NOR puts them in the slower PMOS pull-up.
+
+So for equal drive strength a NAND needs smaller transistors than a NOR, which makes it smaller
+and faster; that is why CMOS standard-cell libraries are built around NAND. (The older TTL family
+was also NAND-based, for a different reason: its multi-emitter input transistor naturally forms a
+NAND.)
 :::

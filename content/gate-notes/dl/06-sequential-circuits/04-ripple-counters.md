@@ -18,27 +18,34 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Counters and registers, lesson 1 of 3.* A **counter** is the simplest useful sequential circuit: a
-handful of flip-flops that step through a fixed list of states, one step per clock pulse. Counters
-measure time, divide clock frequencies, generate addresses and sequence the steps of every controller.
-This lesson starts with the vocabulary every counter question uses (modulus, up and down, synchronous
-and asynchronous), the one formula GATE asks most often (how many flip-flops a mod-N counter needs),
-and the arithmetic of counting pulses with wrap-around. Then it builds the cheapest counter of all, the
-**ripple counter**, in which each flip-flop clocks the next, and studies its three faces: as a
-**counter** (up or down, depending on one wiring choice), as a **frequency divider** (each stage halves
-the frequency), and as a **slow, glitchy** circuit (the carry ripples through the stages one delay at a
-time). It ends with the standard trick for a counter of any modulus, the **asynchronous clear**.
+*Counters and registers, lesson 1 of 3.* A **counter** is the simplest useful sequential circuit:
+a handful of flip-flops that step through a fixed list of states, one step per clock pulse.
+
+Counters measure time, divide clock frequencies, generate addresses and sequence the steps of
+every controller. This lesson starts with the vocabulary every counter question uses (modulus, up
+and down, synchronous and asynchronous), the one formula GATE asks most often (how many
+flip-flops a mod-N counter needs), and the arithmetic of counting pulses with wrap-around.
+
+Then it builds the cheapest counter of all, the **ripple counter**, in which each flip-flop
+clocks the next, and studies its three faces: as a **counter** (up or down, depending on one
+wiring choice), as a **frequency divider** (each stage halves the frequency), and as a **slow,
+glitchy** circuit (the carry ripples through the stages one delay at a time).
+
+It ends with the standard trick for a counter of any modulus, the **asynchronous clear**.
 
 ## Where this fits
 
-[Lesson 2](lesson:flip-flops) gave us the T flip-flop, whose next state is $T \oplus Q$: with $T = 1$
-it toggles at every active edge. That single fact is the whole engine of this lesson. [Lesson
-3](lesson:sequential-analysis) analysed synchronous circuits, in which every flip-flop shares one clock;
-a ripple counter breaks that rule on purpose, and we will see what it buys and what it costs. [Lesson
-5](lesson:synchronous-counter-design) then designs synchronous counters for any sequence, and
-[Lesson 6](lesson:shift-registers) builds counters from shift registers (ring and Johnson counters).
-The sentence to keep: **in a ripple counter, stage $i$ toggles when stage $i - 1$ makes the transition
-that carries (or borrows), and every stage adds one propagation delay.**
+[Lesson 2](lesson:flip-flops) gave us the T flip-flop, whose next state is $T \oplus Q$: with
+$T = 1$ it toggles at every active edge. That single fact is the whole engine of this lesson.
+
+[Lesson 3](lesson:sequential-analysis) analysed synchronous circuits, in which every flip-flop
+shares one clock; a ripple counter breaks that rule on purpose, and we will see what it buys and
+what it costs.
+
+[Lesson 5](lesson:synchronous-counter-design) then designs synchronous counters for any sequence,
+and [Lesson 6](lesson:shift-registers) builds counters from shift registers (ring and Johnson
+counters). The sentence to keep: **in a ripple counter, stage $i$ toggles when stage $i - 1$
+makes the transition that carries (or borrows), and every stage adds one propagation delay.**
 
 :::table{#radar title="GATE radar: counter basics and ripple counters" depth="quick"}
 | What | Detail |
@@ -56,17 +63,19 @@ that carries (or borrows), and every stage adds one propagation delay.**
 ## What a counter is
 
 :::intuition{#counter-intuition title="An odometer" depth="standard"}
-Look at the mileage counter of an old car. It is a row of wheels, each printed with the digits 0 to 9.
-The rightmost wheel turns once per tenth of a kilometre. Every time it rolls over from 9 to 0, it nudges
-the wheel to its left forward by one digit; when that wheel rolls over, it nudges the next one, and so
-on. Nobody drives the left wheels directly: each wheel is driven by the **roll-over** of its right-hand
-neighbour.
+Look at the mileage counter of an old car. It is a row of wheels, each printed with the digits 0
+to 9. The rightmost wheel turns once per tenth of a kilometre.
 
-A binary counter is the same machine with two-digit wheels (0 and 1). The rightmost bit flips at every
-clock pulse; whenever a bit rolls over from 1 back to 0, it pushes the next bit forward. Notice that the
-odometer already contains both ideas of this lesson: the **count** (the digits shown) and the **ripple**
-(a roll-over at 0999 → 1000 travels from the right wheel to the left one, wheel by wheel, and for a
-moment the display shows numbers that are neither 0999 nor 1000).
+Every time it rolls over from 9 to 0, it nudges the wheel to its left forward by one digit; when
+that wheel rolls over, it nudges the next one, and so on. Nobody drives the left wheels directly:
+each wheel is driven by the **roll-over** of its right-hand neighbour.
+
+A binary counter is the same machine with two-digit wheels (0 and 1). The rightmost bit flips at
+every clock pulse; whenever a bit rolls over from 1 back to 0, it pushes the next bit forward.
+
+Notice that the odometer already contains both ideas of this lesson: the **count** (the digits
+shown) and the **ripple** (a roll-over at 0999 → 1000 travels from the right wheel to the left
+one, wheel by wheel, and for a moment the display shows numbers that are neither 0999 nor 1000).
 :::
 
 :::definition{#counter-def term="Counter, modulus, up/down, synchronous/asynchronous" depth="standard"}
@@ -163,12 +172,14 @@ distance.
 :::
 
 :::derivation{#pulse-count of="the number of pulses from state a to state b" depth="standard"}
-An $n$-bit up counter adds 1 modulo $2^n$ at every pulse: after $p$ pulses from state $a$ it holds
-$(a + p) \bmod 2^n$. We want the smallest $p \ge 0$ with $(a + p) \bmod 2^n = b$, that is,
-$p \equiv b - a \pmod{2^n}$. The smallest such $p$ in $0 \dots 2^n - 1$ is
-$$p_{\text{up}} = (b - a) \bmod 2^n = \begin{cases} b - a & \text{if } b \ge a, \\ 2^n - a + b & \text{if } b < a. \end{cases}$$
-A down counter subtracts 1 at each pulse, so the same argument gives $p_{\text{down}} = (a - b) \bmod 2^n$.
-For $a \ne b$ the two distances add up to one full turn: $p_{\text{up}} + p_{\text{down}} = 2^n$.
+An $n$-bit up counter adds 1 modulo $2^n$ at every pulse: after $p$ pulses from state $a$ it
+holds $(a + p) \bmod 2^n$. We want the smallest $p \ge 0$ with $(a + p) \bmod 2^n = b$, that is,
+$p \equiv b - a \pmod{2^n}$.
+
+The smallest such $p$ in $0 \dots 2^n - 1$ is $$p_{\text{up}} = (b - a) \bmod 2^n = \begin{cases}
+b - a & \text{if } b \ge a, \\ 2^n - a + b & \text{if } b < a. \end{cases}$$ A down counter
+subtracts 1 at each pulse, so the same argument gives $p_{\text{down}} = (a - b) \bmod 2^n$. For
+$a \ne b$ the two distances add up to one full turn: $p_{\text{up}} + p_{\text{down}} = 2^n$.
 
 **Sanity check.** From the largest state to 0 an up counter needs one pulse: $(0 - (2^n - 1)) \bmod 2^n = 1$.
 From 0 to 0 it needs 0 pulses (or a full $2^n$ if the question insists on at least one pulse; read the
@@ -255,10 +266,13 @@ recognise each state?
 :::
 
 :::answer
-Binary 4, one-hot 12, Johnson 6. One-hot needs no decoder at all (each state **is** a wire), and a
-Johnson state is recognised by a 2-input gate on two adjacent bits (for the all-0 and all-1 states, the two end bits;
-[Lesson 6](lesson:shift-registers)); binary needs up to a 4-input decode for each state. GATE's "minimum number of flip-flops" means the binary
-count, 4. The trade-off (fewer flip-flops versus simpler decoding) is the reason all three codes exist.
+Binary 4, one-hot 12, Johnson 6. One-hot needs no decoder at all (each state **is** a wire), and
+a Johnson state is recognised by a 2-input gate on two adjacent bits (for the all-0 and all-1
+states, the two end bits; [Lesson 6](lesson:shift-registers)); binary needs up to a 4-input
+decode for each state.
+
+GATE's "minimum number of flip-flops" means the binary count, 4. The trade-off (fewer flip-flops
+versus simpler decoding) is the reason all three codes exist.
 :::
 ::::
 
@@ -287,11 +301,12 @@ $\lceil \log_2 N \rceil$ is right in both places.
 ## The ripple up counter
 
 :::intuition{#ripple-intuition title="A row of dominoes that each fall only on a push" depth="standard"}
-Take three T flip-flops with $T = 1$: each one simply toggles whenever its clock pin sees an active edge.
-Feed the real clock into the first one only. The first flip-flop now toggles at every clock edge, so its
-output is a square wave at half the clock rate. Now use **that output** as the clock of the second
-flip-flop: the second toggles once for every two toggles of the first. And the third is clocked by the
-second.
+Take three T flip-flops with $T = 1$: each one simply toggles whenever its clock pin sees an
+active edge. Feed the real clock into the first one only.
+
+The first flip-flop now toggles at every clock edge, so its output is a square wave at half the
+clock rate. Now use **that output** as the clock of the second flip-flop: the second toggles once
+for every two toggles of the first. And the third is clocked by the second.
 
 Which edge of the first output should push the second? Look at binary counting: $Q_1$ must change exactly
 when $Q_0$ **rolls over from 1 to 0** (01 → 10, 11 → 00), the odometer's carry. So with flip-flops that
@@ -311,21 +326,28 @@ is, whenever $Q_{i-1}$ goes from 1 to 0. Starting from 000, a 3-bit ripple up co
 000, 001, 010, 011, 100, 101, 110, 111 and back to 000: it is mod-8. No gates are needed.
 :::
 
-Why does this give binary counting? Adding 1 to a binary number flips the lowest bit, and keeps flipping
-bits to the left for as long as the bit just flipped went from 1 to 0 (that is the carry). The ripple
-counter does the same thing physically: each falling output is the carry into the next stage. The
-animation runs a 3-bit counter with one delay per stage, so you can watch the carry travel. Each clock pin
-is drawn with a small circle in front of the wedge: the **bubble** that marks a falling-edge input, the one
-inversion that the up-counter wiring needs (the trick below counts it).
+Why does this give binary counting? Adding 1 to a binary number flips the lowest bit, and keeps
+flipping bits to the left for as long as the bit just flipped went from 1 to 0 (that is the
+carry).
+
+The ripple counter does the same thing physically: each falling output is the carry into the next
+stage. The animation runs a 3-bit counter with one delay per stage, so you can watch the carry
+travel.
+
+Each clock pin is drawn with a small circle in front of the wedge: the **bubble** that marks a
+falling-edge input, the one inversion that the up-counter wiring needs (the trick below counts
+it).
 
 :::viz{#ripple-counter-wave-viz spec="ripple-counter-wave" mode="animate" depth="standard"}
 :::
 
-Notice edge 4 in the animation. The counter holds 011. The clock's falling edge toggles $Q_0$ to 0, which
-is a falling edge for stage 1, which toggles $Q_1$ to 0, which is a falling edge for stage 2, which
-toggles $Q_2$ to 1. Each step takes one propagation delay, so the outputs pass through
-**011 → 010 → 000 → 100**: two states (2 and 0) that the count never meant to show. We come back to these
-"false states" in the section on ripple delay.
+Notice edge 4 in the animation. The counter holds 011. The clock's falling edge toggles $Q_0$ to
+0, which is a falling edge for stage 1, which toggles $Q_1$ to 0, which is a falling edge for
+stage 2, which toggles $Q_2$ to 1.
+
+Each step takes one propagation delay, so the outputs pass through **011 → 010 → 000 → 100**: two
+states (2 and 0) that the count never meant to show. We come back to these "false states" in the
+section on ripple delay.
 
 The rule "falling-edge stages clocked by $Q$ count up" is one of four combinations. A flip-flop's clock pin
 can react to a rising or a falling edge, and the previous stage offers two outputs, $Q$ and $\overline{Q}$.
@@ -379,19 +401,24 @@ negative-edge flip-flop) and the source (**$\overline{Q}$** instead of $Q$). Cou
 The base case to remember is the textbook up counter: falling-edge stages, each clocked by the plain $Q$
 of the one before (one inversion, the bubble).
 
-**Why it works:** each inversion swaps "the moment $Q_{i-1}$ falls" with "the moment it rises", and two swaps
-cancel; the rule table of the theorem is exactly this parity. **When it fails:** for stages that do not simply
-toggle (a JK stage with $J$ or $K$ driven by other signals, or extra gating in the clock path); then simulate
-edge by edge. It also says nothing about which outputs you **read**: the $\overline{Q}$ outputs of an up counter
-show a down count (next section).
+**Why it works:** each inversion swaps "the moment $Q_{i-1}$ falls" with "the moment it rises",
+and two swaps cancel; the rule table of the theorem is exactly this parity.
+
+**When it fails:** for stages that do not simply toggle (a JK stage with $J$ or $K$ driven by
+other signals, or extra gating in the clock path); then simulate edge by edge. It also says
+nothing about which outputs you **read**: the $\overline{Q}$ outputs of an up counter show a down
+count (next section).
 :::
 
 :::trap{#trap-trigger-rule title="Positive-edge T flip-flops clocked by Q count down" depth="standard"}
-GATE 2010 drew two **positive-edge** T flip-flops with $T = 1$, the second clocked by $Q_0$, and asked for the
-next four values of $Q_1Q_0$ from 00. Students who learned "Q into the next clock = up counter" (true only for
-negative-edge stages) look for 01, 10, 11, 00, which is not even offered, and then guess. Simulate instead: at the
-first clock $Q_0$ rises 0 → 1, which **is** an active edge for the second flip-flop, so $Q_1$ toggles at once:
-00 → 11. Then 10, 01, 00. The answer is **11, 10, 01, 00**: a down counter (option A).
+GATE 2010 drew two **positive-edge** T flip-flops with $T = 1$, the second clocked by $Q_0$, and
+asked for the next four values of $Q_1Q_0$ from 00. Students who learned "Q into the next clock =
+up counter" (true only for negative-edge stages) look for 01, 10, 11, 00, which is not even
+offered, and then guess.
+
+Simulate instead: at the first clock $Q_0$ rises 0 → 1, which **is** an active edge for the
+second flip-flop, so $Q_1$ toggles at once: 00 → 11. Then 10, 01, 00. The answer is **11, 10, 01,
+00**: a down counter (option A).
 
 A ten-second check eliminates the rest: $Q_0$ toggles at every clock whatever the wiring, so the right column must
 read 1, 0, 1, 0. Options B (10, 11, 01, 00) and C (10, 00, 01, 11) have $Q_0 = 0$ after the first pulse, and D
@@ -406,10 +433,13 @@ up. Negative edge + Q̄ or positive edge + Q: down. Bit $i$ flips when bit $i - 
 ## Down counters and up/down counters
 
 :::intuition{#down-intuition title="Running the odometer backwards" depth="standard"}
-Roll a car backwards and the odometer wheels turn the other way: 1000 becomes 0999. Now the "carry" is a
-**borrow**: a wheel that rolls back from 0 to 9 pulls the wheel on its left back by one. In binary, a bit that
-rolls back from 0 to 1 borrows from the next bit. So a down counter is an up counter in which each stage is
-pushed by the **rising** output of its neighbour instead of the falling one.
+Roll a car backwards and the odometer wheels turn the other way: 1000 becomes 0999. Now the
+"carry" is a **borrow**: a wheel that rolls back from 0 to 9 pulls the wheel on its left back by
+one.
+
+In binary, a bit that rolls back from 0 to 1 borrows from the next bit. So a down counter is an
+up counter in which each stage is pushed by the **rising** output of its neighbour instead of the
+falling one.
 :::
 
 :::definition{#ripple-down term="Ripple down counter" depth="standard"}
@@ -424,11 +454,13 @@ $2^n - 1$, $2^n - 2$, …: a down count starting from the top.
 :::
 
 :::note{#note-down-order title="The order of a down count" depth="standard"}
-At least one set of revision notes draws a "mod-4 down counter" whose states go 0 → 1 → 2 → 3. That is an
-**up** count. A down counter goes the other way round the circle: **0 → 3 → 2 → 1 → 0**. The first step,
-from 0 to 3, is the one that looks strange and the one examiners test: from the all-0 state a down counter
-borrows through every bit and lands on all 1s. The simulation of a 2-bit ripple down counter from 00 settles
-at 11, 10, 01, 00.
+At least one set of revision notes draws a "mod-4 down counter" whose states go 0 → 1 → 2 → 3.
+That is an **up** count. A down counter goes the other way round the circle: **0 → 3 → 2 → 1 →
+0**.
+
+The first step, from 0 to 3, is the one that looks strange and the one examiners test: from the
+all-0 state a down counter borrows through every bit and lands on all 1s. The simulation of a
+2-bit ripple down counter from 00 settles at 11, 10, 01, 00.
 :::
 
 :::aside{#up-down-ripple title="One counter, both directions: the mode input" depth="deep"}
@@ -438,11 +470,13 @@ $$c_i = \overline{M}\,Q_{i-1} + M\,\overline{Q_{i-1}} = M \oplus Q_{i-1},$$
 one 2:1 multiplexer (or two ANDs and an OR, or one XOR gate) per stage. With $M = 0$ the clock pins see $Q$ (up),
 with $M = 1$ they see $\overline{Q}$ (down).
 
-There is a catch. Changing $M$ changes $M \oplus Q_{i-1}$ for **every** stage at once, and wherever that change is
-a falling edge the stage toggles although no clock pulse arrived. The count can jump when the direction is
-switched. Real designs change $M$ only while it cannot create an active edge, or use a synchronous up/down
-counter ([Lesson 5](lesson:synchronous-counter-design)), where the mode input only steers the gates and the flip-flops
-still change only at the clock edge.
+There is a catch. Changing $M$ changes $M \oplus Q_{i-1}$ for **every** stage at once, and
+wherever that change is a falling edge the stage toggles although no clock pulse arrived. The
+count can jump when the direction is switched.
+
+Real designs change $M$ only while it cannot create an active edge, or use a synchronous up/down
+counter ([Lesson 5](lesson:synchronous-counter-design)), where the mode input only steers the
+gates and the flip-flops still change only at the clock edge.
 :::
 
 :::note{#recap-ripple-down title="Recap" depth="quick"}
@@ -545,10 +579,12 @@ count from 0 is to 7, never to 1.
 ## Dividing the frequency: every stage halves the clock
 
 :::intuition{#freq-intuition title="Every second step" depth="standard"}
-March to a drum but step only on every second beat: you take half as many steps as there are beats. Let a
-friend step on every second one of **your** steps: a quarter of the beats. A T flip-flop with $T = 1$ is such a
-marcher: it changes once per active edge, and it takes two changes (up and back down) to make one full cycle of
-its output. So each stage of a ripple counter is a **divide-by-two**, and a chain of $n$ of them divides by $2^n$.
+March to a drum but step only on every second beat: you take half as many steps as there are
+beats. Let a friend step on every second one of **your** steps: a quarter of the beats.
+
+A T flip-flop with $T = 1$ is such a marcher: it changes once per active edge, and it takes two
+changes (up and back down) to make one full cycle of its output. So each stage of a ripple
+counter is a **divide-by-two**, and a chain of $n$ of them divides by $2^n$.
 :::
 
 :::derivation{#divide-by-two of="the frequency of each stage" depth="standard"}
@@ -562,25 +598,36 @@ Let the input clock have period $T$ and frequency $f = 1/T$, and let stage 0 rea
 3. By induction, stage $i$ (counting from 0) has period $2^{i+1}\,T$ and frequency
    $$f_i = \frac{f}{2^{\,i+1}}, \qquad f_{n-1} = \frac{f}{2^n}.$$
 
-**Sanity check.** A 3-bit counter: $f/2$, $f/4$, $f/8$. In the counting table of the easy example, $Q_0$ repeats every
-2 pulses, $Q_1$ every 4, $Q_2$ every 8. The same holds for a down counter (each stage still toggles once per cycle of its
-neighbour) and for a synchronous binary counter (bit $i$ of a binary count has period $2^{i+1}$ whatever the circuit).
-Delays shift every edge of a stage by the same amount, so they do not change any period.
+**Sanity check.** A 3-bit counter: $f/2$, $f/4$, $f/8$. In the counting table of the easy
+example, $Q_0$ repeats every 2 pulses, $Q_1$ every 4, $Q_2$ every 8.
+
+The same holds for a down counter (each stage still toggles once per cycle of its neighbour) and
+for a synchronous binary counter (bit $i$ of a binary count has period $2^{i+1}$ whatever the
+circuit). Delays shift every edge of a stage by the same amount, so they do not change any
+period.
 :::
 
 :::definition{#frequency-division term="Counter as a frequency divider" depth="standard"}
-A mod-$N$ counter clocked at frequency $f$ completes one cycle every $N$ pulses, so any output that repeats once per
-cycle runs at $f/N$. For an $n$-bit ripple counter, $Q_i$ runs at $f/2^{i+1}$: the **first** stage gives $f/2$, the
-**second** $f/4$, the **third** $f/8$, and the last $f/2^n$. Counters in series multiply: a mod-$M$ counter whose output
-clocks a mod-$N$ counter gives a mod-$MN$ chain and an output at $f/(MN)$.
+A mod-$N$ counter clocked at frequency $f$ completes one cycle every $N$ pulses, so any output
+that repeats once per cycle runs at $f/N$.
 
-**Duty cycle.** The duty cycle of an output is the fraction of its period during which it is 1. A binary stage is 1 for exactly
-half of its period (step 1 of the derivation above), so every output of a $2^n$ counter is a square wave at 50%. A mod-$N$ output
-still has frequency $f/N$, but it is a square wave only for $N = 2^k$: during one cycle the counter spends one clock period in each
-of its $N$ states, so an output bit is 1 for (number of states in which that bit is 1) out of $N$ periods. In the mod-6 counter of
-this lesson (a 3-bit counter cleared at 110, last section) $Q_2$ is 1 in 2 of the 6 states (4 and 5), a 33% duty cycle; in the
-decade counter (cleared at 1010) $Q_3$ is 1 only in 8 and 9, a 20% duty cycle. Both outputs still fall exactly once per cycle,
-which is all the next counter in a chain needs.
+For an $n$-bit ripple counter, $Q_i$ runs at $f/2^{i+1}$: the **first** stage gives $f/2$, the
+**second** $f/4$, the **third** $f/8$, and the last $f/2^n$. Counters in series multiply: a
+mod-$M$ counter whose output clocks a mod-$N$ counter gives a mod-$MN$ chain and an output at
+$f/(MN)$.
+
+**Duty cycle.** The duty cycle of an output is the fraction of its period during which it is 1. A
+binary stage is 1 for exactly half of its period (step 1 of the derivation above), so every
+output of a $2^n$ counter is a square wave at 50%.
+
+A mod-$N$ output still has frequency $f/N$, but it is a square wave only for $N = 2^k$: during
+one cycle the counter spends one clock period in each of its $N$ states, so an output bit is 1
+for (number of states in which that bit is 1) out of $N$ periods.
+
+In the mod-6 counter of this lesson (a 3-bit counter cleared at 110, last section) $Q_2$ is 1 in
+2 of the 6 states (4 and 5), a 33% duty cycle; in the decade counter (cleared at 1010) $Q_3$ is 1
+only in 8 and 9, a 20% duty cycle. Both outputs still fall exactly once per cycle, which is all
+the next counter in a chain needs.
 :::
 
 The animation runs a 3-bit counter for twelve clock periods (delays ignored) and then marks one full period of each output.
@@ -589,10 +636,12 @@ The animation runs a 3-bit counter for twelve clock periods (delays ignored) and
 :::
 
 :::note{#note-third-stage title="The third stage is Q2 at f/8" depth="standard"}
-A frequent labelling slip (one set of notes prints it) names the outputs of a 3-stage divider $Q_0$, $Q_1$ and then
-$Q_1$ again. With stages numbered from 0, the outputs are $Q_0 = f/2$, $Q_1 = f/4$ and $Q_2 = f/8$: stage $i$ runs at
-$f/2^{i+1}$, so the third stage, $i = 2$, divides by 8. When a question says "the third flip-flop", count the
-flip-flops from the clock input: first, second, third, and divide by $2^3$.
+A frequent labelling slip (one set of notes prints it) names the outputs of a 3-stage divider
+$Q_0$, $Q_1$ and then $Q_1$ again.
+
+With stages numbered from 0, the outputs are $Q_0 = f/2$, $Q_1 = f/4$ and $Q_2 = f/8$: stage $i$
+runs at $f/2^{i+1}$, so the third stage, $i = 2$, divides by 8. When a question says "the third
+flip-flop", count the flip-flops from the clock input: first, second, third, and divide by $2^3$.
 :::
 
 GATE 2025 turned the divider round: given the **output** period of the last stage, find the **input** frequency.
@@ -605,16 +654,20 @@ stages at 50% duty. A mod-$N$ output runs at $f/N$ but is square only for $N = 2
 ## Ripple delay: why ripple counters are slow and glitchy
 
 :::intuition{#delay-intuition title="A message passed down a line" depth="standard"}
-A message passed along a line of people takes one "turn" per person. If the message is "your neighbour has rolled
-over, roll over too", the last person hears it $n$ turns after the first. In the meantime, someone looking at the
-whole line sees a mix: some people have already changed, others not yet. That mixed picture is a **wrong number**.
+A message passed along a line of people takes one "turn" per person. If the message is "your
+neighbour has rolled over, roll over too", the last person hears it $n$ turns after the first.
+
+In the meantime, someone looking at the whole line sees a mix: some people have already changed,
+others not yet. That mixed picture is a **wrong number**.
 :::
 
 :::definition{#ripple-delay term="Ripple delay and transient states" depth="standard"}
-Let every flip-flop have clock-to-output delay $t_{pd}$. In a ripple counter, stage 0 changes $t_{pd}$ after the clock
-edge; stage 1, if it toggles, changes $t_{pd}$ after stage 0 changed, i.e. $2\,t_{pd}$ after the edge; stage $i$ changes
-$(i + 1)\,t_{pd}$ after the edge. A transition in which $m$ stages toggle therefore takes $m\,t_{pd}$, and the counter
-passes through $m - 1$ **transient** (false) states on the way.
+Let every flip-flop have clock-to-output delay $t_{pd}$. In a ripple counter, stage 0 changes
+$t_{pd}$ after the clock edge; stage 1, if it toggles, changes $t_{pd}$ after stage 0 changed,
+i.e. $2\,t_{pd}$ after the edge; stage $i$ changes $(i + 1)\,t_{pd}$ after the edge.
+
+A transition in which $m$ stages toggle therefore takes $m\,t_{pd}$, and the counter passes
+through $m - 1$ **transient** (false) states on the way.
 
 For a 3-bit up counter with $t_{pd} = 10$ ns, the edge that takes 011 to 100 gives
 $$011 \xrightarrow{10\text{ ns}} 010 \xrightarrow{20\text{ ns}} 000 \xrightarrow{30\text{ ns}} 100,$$
@@ -625,11 +678,13 @@ toggles: $n\,t_{pd}$ for an $n$-bit counter.
 The animation earlier in the lesson showed these staircases; the theorem turns them into a speed limit.
 
 :::theorem{#ripple-fmax name="The maximum clock frequency of a ripple counter" depth="standard"}
-In an $n$-bit ripple counter whose flip-flops have propagation delay $t_{pd}$, every state settles within $n\,t_{pd}$ of the
-clock edge, and some state needs exactly that long. If each new count must be settled (and, through a decoder or a strobe
-of delay $t_d$, used) before the next clock edge, the clock period must satisfy
-$$T \ge n\,t_{pd} + t_d, \qquad f_{\max} = \frac{1}{n\,t_{pd} + t_d}.$$
-With nothing after the counter ($t_d = 0$), $f_{\max} = 1 / (n\,t_{pd})$.
+In an $n$-bit ripple counter whose flip-flops have propagation delay $t_{pd}$, every state
+settles within $n\,t_{pd}$ of the clock edge, and some state needs exactly that long.
+
+If each new count must be settled (and, through a decoder or a strobe of delay $t_d$, used)
+before the next clock edge, the clock period must satisfy $$T \ge n\,t_{pd} + t_d, \qquad
+f_{\max} = \frac{1}{n\,t_{pd} + t_d}.$$ With nothing after the counter ($t_d = 0$),
+$f_{\max} = 1 / (n\,t_{pd})$.
 :::
 
 :::proof{#proof-ripple-fmax of="the settling bound" depth="standard"}
@@ -651,26 +706,39 @@ and the next edge must not come earlier: $T \ge n\,t_{pd} + t_d$. ∎
 30 ns for 3 bits, 40 ns for 4 bits and 80 ns for 8 bits: $n\,t_{pd}$ each time.
 :::
 
-The proof contains a subtle point. A ripple counter clocked **faster** than $1/(n\,t_{pd})$ does not necessarily miscount:
-each stage only needs its own input to be slow enough for one flip-flop, so the chain still divides correctly. What fails is
-**reading** the count: there is no instant in the clock period when all the bits belong to the same number. Since a counter
-is useless if its value cannot be read, GATE and textbooks quote $f_{\max} = 1/(n\,t_{pd})$, plus any decoding delay.
+The proof contains a subtle point. A ripple counter clocked **faster** than $1/(n\,t_{pd})$ does
+not necessarily miscount: each stage only needs its own input to be slow enough for one
+flip-flop, so the chain still divides correctly.
+
+What fails is **reading** the count: there is no instant in the clock period when all the bits
+belong to the same number. Since a counter is useless if its value cannot be read, GATE and
+textbooks quote $f_{\max} = 1/(n\,t_{pd})$, plus any decoding delay.
 
 :::definition{#glitch-states term="Decoding glitches" depth="standard"}
-A **decoder** on a ripple counter's outputs (a gate that recognises one state, or a full $n$-to-$2^n$ decoder) sees every
-transient state as if it were real. If the transient state is the decoded one, the decoder's output pulses for about one
-$t_{pd}$: a **glitch** (a spike). Going from 0111 to 1000 with $t_{pd} = 10$ ns, a 4-bit up counter shows 0110, 0100 and
-0000 for 10 ns each before settling, so the decoders for 6, 4 and 0 all fire briefly. Anything that reacts to those pulses
-(an edge-sensitive input, an asynchronous clear, a counter downstream) can malfunction. The cures are a **strobe** (enable the
-decoder only after $n\,t_{pd}$), or a synchronous counter, whose bits all change together one $t_{pd}$ after the edge.
+A **decoder** on a ripple counter's outputs (a gate that recognises one state, or a full
+$n$-to-$2^n$ decoder) sees every transient state as if it were real.
+
+If the transient state is the decoded one, the decoder's output pulses for about one $t_{pd}$: a
+**glitch** (a spike). Going from 0111 to 1000 with $t_{pd} = 10$ ns, a 4-bit up counter shows
+0110, 0100 and 0000 for 10 ns each before settling, so the decoders for 6, 4 and 0 all fire
+briefly.
+
+Anything that reacts to those pulses (an edge-sensitive input, an asynchronous clear, a counter
+downstream) can malfunction. The cures are a **strobe** (enable the decoder only after
+$n\,t_{pd}$), or a synchronous counter, whose bits all change together one $t_{pd}$ after the
+edge.
 :::
 
 :::trap{#trap-ripple-fmax title="One t_pd is the synchronous answer, not the ripple one" depth="standard"}
-A question gives an $n$-bit **ripple** counter with flip-flop delay $t_{pd}$ and asks for the maximum clock frequency. The
-expected wrong answer is $1 / t_{pd}$, which is the answer for a **synchronous** counter (ignoring its gates and setup time),
-where all flip-flops change together. In a ripple counter the delays **add** along the chain: $1/(n\,t_{pd})$. The second
-wrong answer forgets the decoder or strobe when the question mentions one: with 8 stages of 10 ns and a 15 ns decoder,
-$1/(80\ \text{ns}) = 12.5$ MHz is too fast; $1/(95\ \text{ns}) \approx 10.53$ MHz is the limit.
+A question gives an $n$-bit **ripple** counter with flip-flop delay $t_{pd}$ and asks for the
+maximum clock frequency. The expected wrong answer is $1 / t_{pd}$, which is the answer for a
+**synchronous** counter (ignoring its gates and setup time), where all flip-flops change
+together.
+
+In a ripple counter the delays **add** along the chain: $1/(n\,t_{pd})$. The second wrong answer
+forgets the decoder or strobe when the question mentions one: with 8 stages of 10 ns and a 15 ns
+decoder, $1/(80\ \text{ns}) = 12.5$ MHz is too fast; $1/(95\ \text{ns}) \approx 10.53$ MHz is the
+limit.
 :::
 
 :::table{#sync-vs-ripple title="Ripple versus synchronous counters" depth="standard"}
@@ -685,12 +753,16 @@ $1/(80\ \text{ns}) = 12.5$ MHz is too fast; $1/(95\ \text{ns}) \approx 10.53$ MH
 :::
 
 :::note{#note-ripple-ic title="Are ripple counters 'used in ICs because they are simple'?" depth="standard"}
-Some notes justify ripple counters by saying they are used in integrated circuits because of their simplicity. The fair
-statement is narrower. A ripple counter is cheap: no gates, and each stage drives only one clock input. That makes it a
-good **frequency divider** or a counter that is read only after it has stopped. But inside high-speed digital systems,
-counters whose values are decoded, compared or used every clock period are built **synchronously**, because a ripple
-counter's settling time grows with its length and its outputs pass through false states. Simplicity is the advantage;
-speed and glitch-free outputs are the price.
+Some notes justify ripple counters by saying they are used in integrated circuits because of
+their simplicity. The fair statement is narrower.
+
+A ripple counter is cheap: no gates, and each stage drives only one clock input. That makes it a
+good **frequency divider** or a counter that is read only after it has stopped.
+
+But inside high-speed digital systems, counters whose values are decoded, compared or used every
+clock period are built **synchronously**, because a ripple counter's settling time grows with its
+length and its outputs pass through false states. Simplicity is the advantage; speed and
+glitch-free outputs are the price.
 :::
 
 :::note{#recap-delay title="Recap" depth="quick"}
@@ -797,19 +869,26 @@ At 10 ns: $Q_0$ falls, state 0110. At 20 ns: $Q_1$ falls, 0100. At 30 ns: $Q_2$ 
 :::
 
 :::answer
-Three false states, 6, 4 and 0, each for one $t_{pd}$; the decoder outputs for 6, 4 and 0 each glitch, and the counter settles at
-1000 after 40 ns. Notice the most dangerous one: a **zero detector** fires in the middle of a count from 7 to 8. That is why
-an asynchronous clear driven by a full decode of a ripple counter must be designed with care (next section).
+Three false states, 6, 4 and 0, each for one $t_{pd}$; the decoder outputs for 6, 4 and 0 each
+glitch, and the counter settles at 1000 after 40 ns.
+
+Notice the most dangerous one: a **zero detector** fires in the middle of a count from 7 to 8.
+That is why an asynchronous clear driven by a full decode of a ripple counter must be designed
+with care (next section).
 :::
 ::::
 
 ## Mod-N counters by asynchronous clear
 
 :::intuition{#clear-intuition title="Snapping the tape measure back" depth="standard"}
-A tape measure extends as far as you pull it, but you can let it snap back to zero at any mark you like. A binary counter
-naturally runs to $2^n - 1$; to make it stop at a smaller modulus, watch for the first number you do **not** want and snap the
-whole counter back to zero the moment it appears. The flip-flops' **asynchronous clear** inputs ([Lesson 2](lesson:flip-flops))
-are exactly such a snap: they act at once, without waiting for a clock edge.
+A tape measure extends as far as you pull it, but you can let it snap back to zero at any mark
+you like.
+
+A binary counter naturally runs to $2^n - 1$; to make it stop at a smaller modulus, watch for the
+first number you do **not** want and snap the whole counter back to zero the moment it appears.
+
+The flip-flops' **asynchronous clear** inputs ([Lesson 2](lesson:flip-flops)) are exactly such a
+snap: they act at once, without waiting for a clock edge.
 :::
 
 :::definition{#mod-n-clear term="Mod-N counter by asynchronous clear" depth="standard"}
@@ -833,8 +912,10 @@ The animation builds a mod-6 counter from a 3-bit ripple counter with one AND ga
 The gate in the animation has only two inputs, although 6 is a 3-bit number. That is not an accident.
 
 :::theorem{#clear-detect name="Detect only the 1 bits of N" depth="standard"}
-For an up counter started at 0 and cleared asynchronously when it reaches $N$, the clear gate may be the AND of only those outputs
-$Q_i$ that are 1 in the binary form of $N$. This gate first fires when the counter reaches $N$: it is 0 in every settled state
+For an up counter started at 0 and cleared asynchronously when it reaches $N$, the clear gate may
+be the AND of only those outputs $Q_i$ that are 1 in the binary form of $N$.
+
+This gate first fires when the counter reaches $N$: it is 0 in every settled state
 $0, \dots, N - 1$ and in every transient state a ripple counter passes through on the way.
 :::
 
@@ -857,11 +938,16 @@ $Q_3 Q_1$; it would fire at 1011, 1110 and 1111 too, none of which is reached. T
 :::
 
 :::trick{#trick-clear-ones title="AND only the bits that are 1 in N" depth="standard"}
-To read or build a clear gate, write $N$ in binary and AND (or NAND, for active-low clears) the outputs at the positions of its 1s.
-Mod-6 = 110: $Q_2 Q_1$. Mod-10 = 1010: $Q_3 Q_1$. Mod-12 = 1100: $Q_3 Q_2$. Mod-5 = 101: $Q_2 Q_0$. Reading backwards: a gate on
-$Q_3$ and $Q_0$ clears at 1001, so the counter is mod-9. **Why it works:** the theorem above. **When it fails:** when the counter
-does not start at 0 or does not count up through every state (a down counter, a counter with a preset, or a sequence that skips
-past $N$ and reaches a larger state with the same 1 bits first); then decode the full state.
+To read or build a clear gate, write $N$ in binary and AND (or NAND, for active-low clears) the
+outputs at the positions of its 1s. Mod-6 = 110: $Q_2 Q_1$. Mod-10 = 1010: $Q_3 Q_1$. Mod-12 =
+1100: $Q_3 Q_2$. Mod-5 = 101: $Q_2 Q_0$. Reading backwards: a gate on $Q_3$ and $Q_0$ clears at
+1001, so the counter is mod-9.
+
+**Why it works:** the theorem above.
+
+**When it fails:** when the counter does not start at 0 or does not count up through every state
+(a down counter, a counter with a preset, or a sequence that skips past $N$ and reaches a larger
+state with the same 1 bits first); then decode the full state.
 :::
 
 :::trap{#trap-clear-n-minus-1 title="Asynchronous clear: detect N, not N − 1 (and the reverse for a synchronous clear)" depth="standard"}
@@ -877,11 +963,15 @@ is driven by $A_3 \cdot A_1$. Reading the clear as synchronous makes 5 part of t
 :::
 
 :::aside{#clear-pulse-width title="How long is the clear pulse?" depth="deep"}
-The clear pulse ends itself: the clear empties the counter, the detected state disappears, and the gate output falls. Its width is
-roughly one gate delay plus one flip-flop clear delay. If one flip-flop clears faster than the others, its output change can end the
-pulse before a slower flip-flop has been cleared, leaving the counter in a wrong state. Careful designs stretch the pulse (for example
-by latching it in an SR latch that the next clock edge resets) or use a synchronous clear. GATE questions assume ideal parts
-("delays negligible"), in which case the asynchronous clear simply removes state $N$.
+The clear pulse ends itself: the clear empties the counter, the detected state disappears, and
+the gate output falls. Its width is roughly one gate delay plus one flip-flop clear delay.
+
+If one flip-flop clears faster than the others, its output change can end the pulse before a
+slower flip-flop has been cleared, leaving the counter in a wrong state.
+
+Careful designs stretch the pulse (for example by latching it in an SR latch that the next clock
+edge resets) or use a synchronous clear. GATE questions assume ideal parts ("delays negligible"),
+in which case the asynchronous clear simply removes state $N$.
 :::
 
 :::note{#recap-clear title="Recap" depth="quick"}
@@ -983,10 +1073,13 @@ clears is exactly the difference between options C and D of GATE 2007.
 
 ## Try it: the counter simulator
 
-The counter tab of the Counter & FSM Simulator runs the same event model as this lesson's checks. Choose **Ripple up counter** or
-**Ripple down counter**, a width of 2 to 5 flip-flops, a delay $t_{pd}$ of 1 to 3 ns per stage and the initial state; step the clock and
-the readout lists every state the counter rippled through and when it settled. For the up counter you can also choose an
-**asynchronous clear** at any state and watch the counter become mod-N. Try a 4-bit up counter from 0111, then a clear at 1010.
+The counter tab of the Counter & FSM Simulator runs the same event model as this lesson's checks.
+Choose **Ripple up counter** or **Ripple down counter**, a width of 2 to 5 flip-flops, a delay
+$t_{pd}$ of 1 to 3 ns per stage and the initial state; step the clock and the readout lists every
+state the counter rippled through and when it settled.
+
+For the up counter you can also choose an **asynchronous clear** at any state and watch the
+counter become mod-N. Try a 4-bit up counter from 0111, then a clear at 1010.
 
 :::lab{#lab-ripple lab="counter-fsm" tab="counter" depth="standard"}
 :::

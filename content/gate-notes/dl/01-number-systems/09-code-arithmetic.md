@@ -19,11 +19,15 @@ updated: "2026-10-17"
 ---
 
 You can now write numbers in any base, as signed patterns, in floating point and in codes such as
-BCD and excess-3. This lesson does **arithmetic** on all of them, by hand, at the level of the
-numbers themselves: adding with carries, subtracting with borrows or with complements, multiplying
-and dividing, deciding when a signed result has **overflowed**, and fixing up BCD and excess-3 sums.
-These are the rules the adder circuits of Chapter 4 implement; here you learn why they are right, so
-that GATE's "which of these overflows?" and "what are the flags?" questions become one-line checks.
+BCD and excess-3.
+
+This lesson does **arithmetic** on all of them, by hand, at the level of the numbers themselves:
+adding with carries, subtracting with borrows or with complements, multiplying and dividing,
+deciding when a signed result has **overflowed**, and fixing up BCD and excess-3 sums.
+
+These are the rules the adder circuits of Chapter 4 implement; here you learn why they are right,
+so that GATE's "which of these overflows?" and "what are the flags?" questions become one-line
+checks.
 
 ## Where this fits
 
@@ -247,9 +251,11 @@ suffice. Division: compare, subtract, bring down. Fraction bits add up in a prod
 
 :::definition{#base-b-arith term="Column arithmetic in base b" depth="quick"}
 In base $b$ a column **carries** when its total reaches $b$ (write total $- b$, carry 1) and a
-**borrow** adds $b$ to the column. To multiply, multiply digit by digit in decimal, then write each
-product in base $b$ (quotient = carry, remainder = digit). When in doubt, convert both operands to
-decimal, compute, and convert back (Lesson 1); that is also the best check.
+**borrow** adds $b$ to the column.
+
+To multiply, multiply digit by digit in decimal, then write each product in base $b$ (quotient =
+carry, remainder = digit). When in doubt, convert both operands to decimal, compute, and convert
+back (Lesson 1); that is also the best check.
 :::
 
 ### Worked examples: base-b arithmetic
@@ -326,9 +332,11 @@ Carry at $b$, borrow $b$; multiply digit-wise or via decimal. Always check by co
 
 :::intuition{#comp-intuition title="Subtract by adding" depth="standard"}
 A machine that can only add can still subtract: replace $-N$ by its complement and add. On an
-$n$-digit odometer, going back $N$ steps lands on the same place as going forward $r^n - N$ steps.
-The two complements of Lesson 4 differ in one detail, what to do with the carry out of the top digit,
-and that detail is the famous **end-around carry**.
+$n$-digit odometer, going back $N$ steps lands on the same place as going forward $r^n - N$
+steps.
+
+The two complements of Lesson 4 differ in one detail, what to do with the carry out of the top
+digit, and that detail is the famous **end-around carry**.
 :::
 
 :::definition{#radix-sub term="Subtraction with the r's complement" depth="quick"}
@@ -623,11 +631,13 @@ carry out of that correction (or of the first addition) is the decimal carry int
 :::
 
 :::derivation{#bcd-why-six of="why the correction is exactly 6" depth="standard"}
-Two digits plus a carry give a binary sum $T$ between 0 and $9 + 9 + 1 = 19$. Decimal wants the digit
-$T - 10$ and a carry when $T \ge 10$. The 4-bit adder gives $T \bmod 16$ and carries only at 16. Adding
-6 gives $T + 6$, which is $\ge 16$ exactly when $T \ge 10$, and then $(T + 6) - 16 = T - 10$: the right
-digit with a carry out. For $T \le 9$ no correction is applied. So 6 = 16 − 10, the number of unused
-patterns.
+Two digits plus a carry give a binary sum $T$ between 0 and $9 + 9 + 1 = 19$. Decimal wants the
+digit $T - 10$ and a carry when $T \ge 10$. The 4-bit adder gives $T \bmod 16$ and carries only
+at 16.
+
+Adding 6 gives $T + 6$, which is $\ge 16$ exactly when $T \ge 10$, and then
+$(T + 6) - 16 = T - 10$: the right digit with a carry out. For $T \le 9$ no correction is
+applied. So 6 = 16 − 10, the number of unused patterns.
 
 **Sanity check.** $T = 15$ ($1111$): $1111 + 0110 = 1\,0101$, digit 5, carry 1. ✓
 :::

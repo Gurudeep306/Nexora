@@ -18,24 +18,31 @@ sources:
 updated: "2026-10-19"
 ---
 
-Until now we have been given functions: a minterm list, a map, an expression, a circuit to analyse.
-Real design starts one step earlier, with a sentence: "light the lamp when at least two of the three
-judges press their buttons", "convert a decimal digit to its excess-3 code", "output the digit modulo
-six". This lesson turns such sentences into circuits by one fixed procedure (name the signals, write
+Until now we have been given functions: a minterm list, a map, an expression, a circuit to
+analyse. Real design starts one step earlier, with a sentence: "light the lamp when at least two
+of the three judges press their buttons", "convert a decimal digit to its excess-3 code", "output
+the digit modulo six".
+
+This lesson turns such sentences into circuits by one fixed procedure (name the signals, write
 the truth table, mark the rows that cannot happen as don't-cares, minimise each output, draw the
-gates, check). We then count gates honestly and prove when a count is the minimum, and finish with the
-most common family of design questions in GATE: **code converters**, circuits whose input is a word in
+gates, check).
+
+We then count gates honestly and prove when a count is the minimum, and finish with the most
+common family of design questions in GATE: **code converters**, circuits whose input is a word in
 one code and whose output is the same value in another code.
 
 ## Where this fits
 
 [Chapter 3, Lesson 2](lesson:prime-implicants) gave us minimal covers with don't-cares, and
-[Chapter 1, Lesson 8](lesson:codes) defined BCD, excess-3 and the Gray code. This lesson joins the two:
-the codes supply the truth tables, the unused code words supply the don't-cares, and the maps supply
-the gates. Number-level code arithmetic (adding BCD digits, the +6 correction) stays in
-[Chapter 1, Lesson 9](lesson:code-arithmetic); adders and subtractors as hardware were built in Chapter 4. The
-rest of this chapter replaces individual gates by bigger building blocks (multiplexers, decoders,
-ROMs), but every one of them is used through the same procedure you learn here.
+[Chapter 1, Lesson 8](lesson:codes) defined BCD, excess-3 and the Gray code. This lesson joins
+the two: the codes supply the truth tables, the unused code words supply the don't-cares, and the
+maps supply the gates.
+
+Number-level code arithmetic (adding BCD digits, the +6 correction) stays in
+[Chapter 1, Lesson 9](lesson:code-arithmetic); adders and subtractors as hardware were built in
+Chapter 4. The rest of this chapter replaces individual gates by bigger building blocks
+(multiplexers, decoders, ROMs), but every one of them is used through the same procedure you
+learn here.
 
 :::table{#radar title="GATE radar: designing combinational circuits" depth="quick"}
 | What | Detail |
@@ -51,16 +58,19 @@ ROMs), but every one of them is used through the same procedure you learn here.
 ## What makes a circuit combinational
 
 :::intuition{#what-combinational title="A vending machine with no memory for coins" depth="standard"}
-Imagine a vending machine that has no coin box: it looks only at which buttons are pressed **right
-now** and drops the item that matches. Press the same buttons tomorrow and you get the same item; the
-machine has no idea what was pressed a minute ago. That is a combinational circuit. Its output is a
-fixed function of its present inputs, so a truth table describes it completely.
+Imagine a vending machine that has no coin box: it looks only at which buttons are pressed
+**right now** and drops the item that matches.
+
+Press the same buttons tomorrow and you get the same item; the machine has no idea what was
+pressed a minute ago. That is a combinational circuit. Its output is a fixed function of its
+present inputs, so a truth table describes it completely.
 
 A real vending machine is different: it remembers how much money you have inserted, and the same
-button gives "insert more coins" or a chocolate bar depending on that history. Remembering needs
-**memory**, and in gates memory always comes from a loop (an output fed back to an input). Circuits with
-loops are sequential circuits (Chapter 6). Everything in this chapter is loop-free, and that single
-fact is what lets us design with truth tables and K-maps.
+button gives "insert more coins" or a chocolate bar depending on that history.
+
+Remembering needs **memory**, and in gates memory always comes from a loop (an output fed back to
+an input). Circuits with loops are sequential circuits (Chapter 6). Everything in this chapter is
+loop-free, and that single fact is what lets us design with truth tables and K-maps.
 :::
 
 :::definition{#comb-def term="Combinational circuit" depth="standard"}
@@ -103,12 +113,16 @@ single value that depends only on the input assignment: that is exactly a Boolea
 
 :::trap{#trap-feedback title="A loop of gates is not a combinational circuit" depth="standard"}
 Draw two NOR gates, each feeding one input of the other (the other inputs are $S$ and $R$). With
-$S = R = 0$ the pair can sit in **two** stable states: one output 1 and the other 0, or the reverse. The
-inputs are the same, the outputs differ: there is no truth table, because the circuit remembers which
-input was last 1. This is the SR latch of Chapter 6. So when a question asks for "the Boolean function"
-of a circuit, first check that it has no loop; if it has one, the expected answer is "it is a latch /
-sequential", not a minterm list. The common wrong move is to write $Q = \overline{R + \overline{Q}}$ and
-"simplify" it as if $Q$ were an input.
+$S = R = 0$ the pair can sit in **two** stable states: one output 1 and the other 0, or the
+reverse.
+
+The inputs are the same, the outputs differ: there is no truth table, because the circuit
+remembers which input was last 1. This is the SR latch of Chapter 6.
+
+So when a question asks for "the Boolean function" of a circuit, first check that it has no loop;
+if it has one, the expected answer is "it is a latch / sequential", not a minterm list. The
+common wrong move is to write $Q = \overline{R + \overline{Q}}$ and "simplify" it as if $Q$ were
+an input.
 :::
 
 :::note{#recap-combinational title="Recap" depth="quick"}
@@ -120,12 +134,14 @@ this chapter.
 ## The design procedure
 
 :::intuition{#design-intuition title="From a sentence to a circuit in a fixed number of moves" depth="standard"}
-Designing a combinational circuit is like translating a paragraph: you do not translate it all at once,
-you fix the vocabulary first (what are the inputs, what are the outputs, which bit is worth what), then
-translate sentence by sentence into rows of a table, then polish (minimise), and finally read your
-translation back to make sure it says what the original said. Every GATE design question, from a
-majority voter to a BCD converter, follows the same eight moves. Skipping the first move, naming and
-ordering the bits, is the most common reason for a correct-looking but wrong answer.
+Designing a combinational circuit is like translating a paragraph: you do not translate it all at
+once, you fix the vocabulary first (what are the inputs, what are the outputs, which bit is worth
+what), then translate sentence by sentence into rows of a table, then polish (minimise), and
+finally read your translation back to make sure it says what the original said.
+
+Every GATE design question, from a majority voter to a BCD converter, follows the same eight
+moves. Skipping the first move, naming and ordering the bits, is the most common reason for a
+correct-looking but wrong answer.
 :::
 
 :::definition{#design-procedure term="The combinational design procedure" depth="standard"}
@@ -152,19 +168,25 @@ Steps 3–5 are mechanical once steps 1–2 are right; steps 6–7 are where the
 :::viz{#design-pipeline-viz spec="design-pipeline" mode="animate" depth="standard"}
 :::
 
-The animation runs the whole pipeline on the GATE 2004 specification "output 1 when the BCD digit is
-at least 5": the word specification becomes a 16-row table with rows 10–15 marked $X$, the table becomes
-a K-map, the K-map gives $A + BC + BD$, factoring gives $A + B(C + D)$, and that becomes a three-gate
-circuit. Watch especially the moment the $X$s are used: without them the same function needs three
+The animation runs the whole pipeline on the GATE 2004 specification "output 1 when the BCD digit
+is at least 5": the word specification becomes a 16-row table with rows 10–15 marked $X$, the
+table becomes a K-map, the K-map gives $A + BC + BD$, factoring gives $A + B(C + D)$, and that
+becomes a three-gate circuit.
+
+Watch especially the moment the $X$s are used: without them the same function needs three
 3-literal terms.
 
 :::trap{#trap-bit-order title="Which input is the least significant bit?" depth="standard"}
-GATE 2000 numbers the BCD input bits $I_1, I_2, I_3, I_4$ **with $I_1$ as the LSB**, and the outputs
-$R_1, R_2, \dots$ also with $R_1$ as the LSB. Most textbooks, and our K-maps, write the MSB first
-($A$ = weight 8). If you write the digits under the columns $I_1 I_2 I_3 I_4$ in that order, digit 1 (0001) gets
-$I_4 = 1$, so every input wire is mirrored: the map then gives $R_1 = I_4$, $R_2 = I_1 + \overline{I_2} I_3$ and
-$R_3 = I_2 \overline{I_3}$. Each looks just as minimal as the right answer, which is what makes the slip
-dangerous: the examiner's wrong answer is a well-minimised expression of a mis-ordered table.
+GATE 2000 numbers the BCD input bits $I_1, I_2, I_3, I_4$ **with $I_1$ as the LSB**, and the
+outputs $R_1, R_2, \dots$ also with $R_1$ as the LSB. Most textbooks, and our K-maps, write the
+MSB first ($A$ = weight 8).
+
+If you write the digits under the columns $I_1 I_2 I_3 I_4$ in that order, digit 1 (0001) gets
+$I_4 = 1$, so every input wire is mirrored: the map then gives $R_1 = I_4$,
+$R_2 = I_1 + \overline{I_2} I_3$ and $R_3 = I_2 \overline{I_3}$.
+
+Each looks just as minimal as the right answer, which is what makes the slip dangerous: the
+examiner's wrong answer is a well-minimised expression of a mis-ordered table.
 
 **The habit:** before writing the first row, write the weights above the input columns
 ($I_4 I_3 I_2 I_1$ = 8 4 2 1) and above the output columns. Then a row such as digit 6 is
@@ -179,11 +201,13 @@ gates → verify. Write the weights above the columns before the first row.
 ## Truth tables from words, and matching tables to expressions
 
 :::intuition{#words-intuition title="Every sentence is a set of rows" depth="standard"}
-A specification sentence is a filter on rows. "At least two inputs are 1" picks the rows with two or
-three 1s; "the digit is 5 or more" picks rows 5–9; "do not detect illegal input" says the rows 10–15 will
-never be applied, so we may write anything there. Once each sentence is seen as "which rows does this
-select", the truth table writes itself, and the opposite question, "which expression does this table
-represent", becomes "which expression is 1 on exactly these rows".
+A specification sentence is a filter on rows. "At least two inputs are 1" picks the rows with two
+or three 1s; "the digit is 5 or more" picks rows 5–9; "do not detect illegal input" says the rows
+10–15 will never be applied, so we may write anything there.
+
+Once each sentence is seen as "which rows does this select", the truth table writes itself, and
+the opposite question, "which expression does this table represent", becomes "which expression is
+1 on exactly these rows".
 :::
 
 :::definition{#truth-table-spec term="Writing the truth table from a specification" depth="standard"}
@@ -216,11 +240,12 @@ On a 2-input table in counting order the output column is a 4-bit pattern $f(00)
 Learn eight of them: 0011 = $X$, 0101 = $Y$, 0001 = $XY$, 0111 = $X + Y$, 0110 = $X \oplus Y$,
 1001 = $X \odot Y$, 1100 = $X'$, 1010 = $Y'$.
 
-**Why it works:** the first input changes slowest, so the column of $X$ itself is 0011 and the column of
-$Y$ is 0101; every 2-variable function is a bitwise combination of these two columns.
-**When it fails:** when the rows are not printed in counting order (see the edge-case example below),
-or when the first column printed is not the variable you think it is. Decode each row by its labels if
-there is any doubt.
+**Why it works:** the first input changes slowest, so the column of $X$ itself is 0011 and the
+column of $Y$ is 0101; every 2-variable function is a bitwise combination of these two columns.
+
+**When it fails:** when the rows are not printed in counting order (see the edge-case example
+below), or when the first column printed is not the variable you think it is. Decode each row by
+its labels if there is any doubt.
 :::
 
 ### Worked examples: truth tables and matching
@@ -326,12 +351,14 @@ every row and look for one counterexample. Decode rows by their labels, never by
 ## Detectors and voting circuits
 
 :::intuition{#detector-intuition title="A judge panel and a digit checker" depth="standard"}
-A **detector** has many inputs and one output that says "yes, the input has the property". Two kinds
-appear again and again. **Voting** circuits count: the light goes on when at least $k$ of the $n$
-judges press their button (majority is $k = 2$ of 3). **Range** detectors compare a coded number with a
-threshold: "the BCD digit is at least 5". Voting functions are symmetric (only the number of 1s
-matters), so their maps have a regular pattern; range detectors on BCD inherit six free rows, 10–15,
-which makes them dramatically cheaper.
+A **detector** has many inputs and one output that says "yes, the input has the property". Two
+kinds appear again and again. **Voting** circuits count: the light goes on when at least $k$ of
+the $n$ judges press their button (majority is $k = 2$ of 3).
+
+**Range** detectors compare a coded number with a threshold: "the BCD digit is at least 5".
+Voting functions are symmetric (only the number of 1s matters), so their maps have a regular
+pattern; range detectors on BCD inherit six free rows, 10–15, which makes them dramatically
+cheaper.
 :::
 
 :::definition{#detectors term="Majority, minority and threshold detectors" depth="standard"}
@@ -372,11 +399,15 @@ $A'BD + A'BC + AB'C'$, nine literals instead of five.
 :::
 
 :::definition{#dc-illegal term="Unused codes are don't-cares" depth="standard"}
-A 4-bit input that carries a BCD digit uses only 10 of its 16 code words; the six words 1010–1111 (rows
-10–15) can never arrive from a correct source. The phrase "**do not detect illegal input**" (GATE 2000)
-or "the input is a BCD digit" (GATE 2004) tells you exactly that: the output on those rows is never
-looked at, so they are don't-cares. The same holds for every code with fewer than $2^n$ words: excess-3
-leaves rows 0, 1, 2 and 13, 14, 15 unused; a 2-out-of-5 code leaves 22 of its 32 rows unused.
+A 4-bit input that carries a BCD digit uses only 10 of its 16 code words; the six words 1010–1111
+(rows 10–15) can never arrive from a correct source.
+
+The phrase "**do not detect illegal input**" (GATE 2000) or "the input is a BCD digit" (GATE
+2004) tells you exactly that: the output on those rows is never looked at, so they are
+don't-cares.
+
+The same holds for every code with fewer than $2^n$ words: excess-3 leaves rows 0, 1, 2 and 13,
+14, 15 unused; a 2-out-of-5 code leaves 22 of its 32 rows unused.
 
 Counting them: an input of $n$ bits carrying $W$ legal words has $2^n - W$ don't-care rows; two BCD
 digits on 8 wires have $256 - 100 = 156$.
@@ -384,11 +415,16 @@ digits on 8 wires have $256 - 100 = 156$.
 
 :::trap{#trap-dc-illegal title="Detecting illegal inputs is extra work, not the default" depth="standard"}
 If the question says "do not detect illegal input", using rows 10–15 as 0s instead of Xs is not
-wrong logically, but it gives a more expensive circuit, and the examiner's gate count is the cheap
-one. For "digit ≥ 5", treating 10–15 as 0s gives $A'BD + A'BC + AB'C'$ (9 literals), and the cheapest
-AND/OR/NOT circuit then needs 6 gates instead of the three of $A + B(C + D)$ (see the edge case below). The reverse slip is worse: if a question says
-illegal codes **must** give 0 (or must be flagged), then using them as Xs produces a circuit that
-outputs 1 on code 1100, a real error. Read which of the two the question wants.
+wrong logically, but it gives a more expensive circuit, and the examiner's gate count is the
+cheap one.
+
+For "digit ≥ 5", treating 10–15 as 0s gives $A'BD + A'BC + AB'C'$ (9 literals), and the cheapest
+AND/OR/NOT circuit then needs 6 gates instead of the three of $A + B(C + D)$ (see the edge case
+below).
+
+The reverse slip is worse: if a question says illegal codes **must** give 0 (or must be flagged),
+then using them as Xs produces a circuit that outputs 1 on code 1100, a real error. Read which of
+the two the question wants.
 :::
 
 :::note{#recap-detectors title="Recap" depth="quick"}
@@ -400,12 +436,15 @@ $A + B(C + D)$.
 ## Counting gates
 
 :::intuition{#count-intuition title="Read the shopping rules before you shop" depth="standard"}
-"Minimum number of gates" is meaningless until the rules are fixed, just as "cheapest dinner" depends
-on which restaurants you may enter. Which gate types are allowed? Can an AND gate take three inputs or
-only two? Are the complemented inputs $A'$, $B'$ available for free, or does each one cost a NOT gate?
-The same function can need 3 gates under one set of rules and 5 under another. Once the rules are
-fixed, there are two halves to every answer: a circuit that achieves the count (an upper bound), and an
-argument that nothing smaller works (a lower bound).
+"Minimum number of gates" is meaningless until the rules are fixed, just as "cheapest dinner"
+depends on which restaurants you may enter. Which gate types are allowed? Can an AND gate take
+three inputs or only two?
+
+Are the complemented inputs $A'$, $B'$ available for free, or does each one cost a NOT gate? The
+same function can need 3 gates under one set of rules and 5 under another.
+
+Once the rules are fixed, there are two halves to every answer: a circuit that achieves the count
+(an upper bound), and an argument that nothing smaller works (a lower bound).
 :::
 
 :::definition{#gate-count term="Gate-count rules" depth="standard"}
@@ -478,10 +517,12 @@ with an exhaustive search over every AND/OR/NOT circuit of up to three gates).
 
 :::trap{#trap-gate-count title="Counting terms instead of gates" depth="standard"}
 The minimal SOP $A + BC + BD$ has two AND terms and one OR: "3 gates" by luck, but a student who
-counts this way for $A'BD + A'BC + AB'C'$ says "4 gates" and forgets the NOT gates for $A'$, $B'$, $C'$,
-which under "only AND, OR and NOT" are real gates. Conversely, "2 gates" (the GATE 2004 distractor) comes
-from imagining $A + B(C + D)$ as one OR and one "AND-OR" box. Count every box in the drawn circuit,
-inverters included, and only after factoring.
+counts this way for $A'BD + A'BC + AB'C'$ says "4 gates" and forgets the NOT gates for $A'$,
+$B'$, $C'$, which under "only AND, OR and NOT" are real gates.
+
+Conversely, "2 gates" (the GATE 2004 distractor) comes from imagining $A + B(C + D)$ as one OR
+and one "AND-OR" box. Count every box in the drawn circuit, inverters included, and only after
+factoring.
 :::
 
 ### Worked examples: design procedure and detectors
@@ -654,11 +695,15 @@ list what fewer gates can compute and find a care row that each one gets wrong. 
 ## Converting between codes
 
 :::intuition{#converter-intuition title="A dictionary with one page per output bit" depth="standard"}
-A code converter is a translator between two ways of writing the same number: decimal digit 7 is 0111 in
-BCD, 1010 in excess-3, and 0100 in the Gray code. Since the input word fully determines the output word,
-a converter is just a multi-output truth table: list each legal input word, write the output word next
-to it, and then treat **each output bit as a separate function** with its own K-map. The unused input
-words are don't-cares for every output at once, which is why BCD converters come out so small.
+A code converter is a translator between two ways of writing the same number: decimal digit 7 is
+0111 in BCD, 1010 in excess-3, and 0100 in the Gray code.
+
+Since the input word fully determines the output word, a converter is just a multi-output truth
+table: list each legal input word, write the output word next to it, and then treat **each output
+bit as a separate function** with its own K-map.
+
+The unused input words are don't-cares for every output at once, which is why BCD converters come
+out so small.
 :::
 
 :::definition{#code-converters term="Designing a code converter" depth="standard"}
@@ -712,12 +757,14 @@ $R_3 = 0$, $R_2 = 1$, $R_1 = 0$: 010 = 2 ✓.
 For BCD mod $n$ with $n$ even, the output LSB is simply the input LSB ($R_1 = I_1$ above), and you can skip
 its K-map.
 
-**Why it works:** $d \bmod n = d - kn$ for some whole number $k$, and $kn$ is even when $n$ is even, so
-subtracting it does not change whether the number is odd. The parity bit of the residue equals the
-parity bit of the digit.
-**When it fails:** for odd $n$ the subtracted $kn$ can be odd and flips the parity. In BCD mod 5, digit 5
-(odd) maps to 0 (even), and the output LSB needs $AD' + A'B'D + BCD'$. Likewise for BCD mod 2ⁱ (2, 4, 8)
-all the low $i$ bits pass through, because subtracting a multiple of $2^i$ changes only the higher bits.
+**Why it works:** $d \bmod n = d - kn$ for some whole number $k$, and $kn$ is even when $n$ is
+even, so subtracting it does not change whether the number is odd. The parity bit of the residue
+equals the parity bit of the digit.
+
+**When it fails:** for odd $n$ the subtracted $kn$ can be odd and flips the parity. In BCD mod 5,
+digit 5 (odd) maps to 0 (even), and the output LSB needs $AD' + A'B'D + BCD'$. Likewise for BCD
+mod 2ⁱ (2, 4, 8) all the low $i$ bits pass through, because subtracting a multiple of $2^i$
+changes only the higher bits.
 :::
 
 :::definition{#bcd-to-xs3 term="BCD to excess-3" depth="standard"}
@@ -761,12 +808,15 @@ $E_0 = 1$: 1001 = 9 = 6 + 3 ✓. Digit 0: $E_3 = 0$, $E_2 = 0 \oplus 0 = 0$, $E_
 :::viz{#converter-kmaps-viz spec="converter-kmaps" mode="animate" depth="standard"}
 :::
 
-The animation draws the four maps side by side over the inputs $B_3 B_2 B_1 B_0$ (the same names as the
-table), with the Xs on cells 10–15, and loops one output per step from the MSB down: $E_3$'s octet $B_3$ with
-the two quads $B_2B_1$ and $B_2B_0$; $E_2$'s two quads and one pair; $E_1$'s left-column quad $B_1'B_0'$ and
-third-column quad $B_1B_0$; and $E_0$'s octet $B_0'$ (the two outer columns). The maps give the two-level
-forms; $E_2$ and $E_1$ are then factored into the XOR and XNOR forms above. Notice how every big loop reaches
-into the X cells; remove the Xs and each output costs more.
+The animation draws the four maps side by side over the inputs $B_3 B_2 B_1 B_0$ (the same names
+as the table), with the Xs on cells 10–15, and loops one output per step from the MSB down:
+$E_3$'s octet $B_3$ with the two quads $B_2B_1$ and $B_2B_0$; $E_2$'s two quads and one pair;
+$E_1$'s left-column quad $B_1'B_0'$ and third-column quad $B_1B_0$; and $E_0$'s octet $B_0'$ (the
+two outer columns).
+
+The maps give the two-level forms; $E_2$ and $E_1$ are then factored into the XOR and XNOR forms
+above. Notice how every big loop reaches into the X cells; remove the Xs and each output costs
+more.
 
 :::definition{#xs3-to-bcd term="Excess-3 to BCD (subtract 3)" depth="standard"}
 The reverse converter takes excess-3 inputs $e_8 e_4 e_2 e_1$ (named by their weights, as GATE 2001 does)
@@ -793,11 +843,12 @@ codes 0, 2, 4, 6 can take over codes 4 and 6). Any one of them is a correct answ
 :::
 
 :::intuition{#gray-intuition title="Counting with one finger at a time" depth="standard"}
-The Gray code is a way of counting in which only **one bit changes** between neighbours: 000, 001, 011,
-010, 110, … . A rotary encoder on a shaft uses it so that a reading taken exactly on the boundary between
-two positions can only be off by one step, never wildly wrong. Converting between binary and Gray turns
-out to need nothing but XOR gates, because "does this bit differ from its neighbour?" is exactly what XOR
-answers.
+The Gray code is a way of counting in which only **one bit changes** between neighbours: 000,
+001, 011, 010, 110, … . A rotary encoder on a shaft uses it so that a reading taken exactly on
+the boundary between two positions can only be off by one step, never wildly wrong.
+
+Converting between binary and Gray turns out to need nothing but XOR gates, because "does this
+bit differ from its neighbour?" is exactly what XOR answers.
 :::
 
 :::theorem{#binary-gray name="Binary ↔ reflected Gray conversion" depth="standard"}
@@ -831,31 +882,43 @@ $B_{i+1}$), and unrolling from the top bit, $B_{n-1} = G_{n-1}$, gives the runni
 :::viz{#gray-converter-viz spec="gray-converter" mode="animate" depth="standard"}
 :::
 
-The animation shows two circuits. The first converts the binary input 1011 to Gray: each Gray bit is the
-XOR of two neighbouring binary bits and needs no other Gray bit, so the three XORs work in parallel (the
-binary → Gray converter has depth one), even though the scene lights them one at a time to show each
-calculation. The second circuit converts the Gray code 1110 back: the binary bits are recovered **one after
-another** from the MSB down, each XOR waiting for the binary bit above it, so the Gray → binary converter
-is a ripple of $n - 1$ XOR gates with depth $n - 1$. It returns 1011, the original input.
+The animation shows two circuits. The first converts the binary input 1011 to Gray: each Gray bit
+is the XOR of two neighbouring binary bits and needs no other Gray bit, so the three XORs work in
+parallel (the binary → Gray converter has depth one), even though the scene lights them one at a
+time to show each calculation.
+
+The second circuit converts the Gray code 1110 back: the binary bits are recovered **one after
+another** from the MSB down, each XOR waiting for the binary bit above it, so the Gray → binary
+converter is a ripple of $n - 1$ XOR gates with depth $n - 1$. It returns 1011, the original
+input.
 
 :::trick{#trick-xor-converter title="Gray bit = 'do my neighbours differ?'" depth="standard"}
-To convert binary to Gray in your head, copy the MSB, then write a 1 wherever a bit differs from the bit
-on its left and a 0 wherever it is the same: binary 1011 → Gray 1110. To go back, copy the MSB and then
-keep a running "parity so far": each binary bit is the XOR of all Gray bits up to and including its
-position, so Gray 1110 → 1, 1⊕1 = 0, 0⊕1 = 1, 1⊕0 = 1: binary 1011.
+To convert binary to Gray in your head, copy the MSB, then write a 1 wherever a bit differs from
+the bit on its left and a 0 wherever it is the same: binary 1011 → Gray 1110.
 
-**Why it works:** this is the theorem read aloud. **When it fails:** the formula is for the reflected
-binary Gray code only. A different unit-distance code (for example one that starts at a word other than
-0…0, or the excess-3 Gray code, which begins at 0010) needs its own table and its own K-maps. Costs follow too: an $n$-bit converter in either direction uses $n - 1$ two-input XORs.
+To go back, copy the MSB and then keep a running "parity so far": each binary bit is the XOR of
+all Gray bits up to and including its position, so Gray 1110 → 1, 1⊕1 = 0, 0⊕1 = 1, 1⊕0 = 1:
+binary 1011.
+
+**Why it works:** this is the theorem read aloud.
+
+**When it fails:** the formula is for the reflected binary Gray code only. A different
+unit-distance code (for example one that starts at a word other than 0…0, or the excess-3 Gray
+code, which begins at 0010) needs its own table and its own K-maps. Costs follow too: an $n$-bit
+converter in either direction uses $n - 1$ two-input XORs.
 :::
 
 :::trap{#trap-gray-dc title="A 'binary-to-Gray' converter simplified with rows 10–15 as don't-cares is BCD-only" depth="standard"}
-Some notes design a "4-bit to Gray" converter on inputs $A B C D$ that only go up to 9, mark rows 10–15 as
-don't-cares, and get $W = A$, $X = A + B$, $Y = B \oplus C$, $Z = C \oplus D$. For digits 0–9 that is correct: $A$
-and $B$ are never both 1 there, so $A + B = A \oplus B$. But it is **not** a binary-to-Gray converter. Apply input
-1100 (twelve): the true Gray code is 1010, while $A + B$ gives $X = 1$ and the circuit outputs 1110. The
-examiner's wrong answer for "the second Gray bit of a 4-bit converter" is $A + B$; the right answer for a
-full 4-bit input is $A \oplus B$. Use don't-cares only when the specification says the inputs are BCD.
+Some notes design a "4-bit to Gray" converter on inputs $A B C D$ that only go up to 9, mark rows
+10–15 as don't-cares, and get $W = A$, $X = A + B$, $Y = B \oplus C$, $Z = C \oplus D$.
+
+For digits 0–9 that is correct: $A$ and $B$ are never both 1 there, so $A + B = A \oplus B$. But
+it is **not** a binary-to-Gray converter. Apply input 1100 (twelve): the true Gray code is 1010,
+while $A + B$ gives $X = 1$ and the circuit outputs 1110.
+
+The examiner's wrong answer for "the second Gray bit of a 4-bit converter" is $A + B$; the right
+answer for a full 4-bit input is $A \oplus B$. Use don't-cares only when the specification says
+the inputs are BCD.
 :::
 
 ### Worked examples: code converters
@@ -958,17 +1021,21 @@ versions.
 ::::
 
 :::aside{#seven-segment title="A seven-segment decoder" depth="deep"}
-A seven-segment display shows a digit by lighting segments a–g (a on top, then clockwise b, c, d, e, f,
-and g in the middle). A BCD → seven-segment decoder is a converter with 4 inputs and 7 outputs, one
-K-map per segment, again with rows 10–15 as don't-cares (10 care rows each). Segment **a** is lit for the
-digits 0, 2, 3, 5, 6, 7, 8, 9 (off only for 1 and 4). On the map, with the Xs:
+A seven-segment display shows a digit by lighting segments a–g (a on top, then clockwise b, c, d,
+e, f, and g in the middle).
+
+A BCD → seven-segment decoder is a converter with 4 inputs and 7 outputs, one K-map per segment,
+again with rows 10–15 as don't-cares (10 care rows each). Segment **a** is lit for the digits 0,
+2, 3, 5, 6, 7, 8, 9 (off only for 1 and 4). On the map, with the Xs:
 
 $$a = A + C + BD + B'D'.$$
 
-Why: the only 0s of segment a are cells 1 (0001) and 4 (0100). Every other cell is a 1 or an X, so the
-loops can be huge: the octet $A$ (cells 8–15) takes digits 8 and 9, the octet $C$ (the two right-hand
-columns, cells 2, 3, 6, 7, 10, 11, 14, 15) takes 2, 3, 6, 7, the quad $BD$ (cells 5, 7, 13, 15) takes 5, and the
-corner quad $B'D'$ (cells 0, 2, 8, 10) takes 0. None of the four loops touches cell 1 or cell 4.
+Why: the only 0s of segment a are cells 1 (0001) and 4 (0100).
+
+Every other cell is a 1 or an X, so the loops can be huge: the octet $A$ (cells 8–15) takes
+digits 8 and 9, the octet $C$ (the two right-hand columns, cells 2, 3, 6, 7, 10, 11, 14, 15)
+takes 2, 3, 6, 7, the quad $BD$ (cells 5, 7, 13, 15) takes 5, and the corner quad $B'D'$ (cells
+0, 2, 8, 10) takes 0. None of the four loops touches cell 1 or cell 4.
 
 Each segment is designed the same way, and the seven outputs share terms such as $B'D'$; a ROM (Lesson 5)
 is the brute-force alternative that stores the whole 16 × 7 table. GATE has not asked for the full

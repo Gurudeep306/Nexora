@@ -20,9 +20,11 @@ updated: "2026-10-17"
 
 A truth table lists, row by row, where a function is 1. This lesson turns that list into an
 expression: every function is an OR of "row detectors" called minterms (and, dually, an AND of
-maxterms), and that expression is unique. Once functions are lists of rows, AND, OR, XOR and NOT
-become set operations, counting functions becomes counting subsets, and two classic GATE topics
-fall out: how many functions of $n$ variables exist, and how many of them are **self-dual**.
+maxterms), and that expression is unique.
+
+Once functions are lists of rows, AND, OR, XOR and NOT become set operations, counting functions
+becomes counting subsets, and two classic GATE topics fall out: how many functions of $n$
+variables exist, and how many of them are **self-dual**.
 
 ## Where this fits
 
@@ -48,9 +50,10 @@ circuits made of function blocks; and Chapter 3 (K-maps) starts from the minterm
 
 :::intuition{#row-detectors title="Build f from row detectors" depth="standard"}
 Suppose a function of $A, B, C$ is 1 exactly on rows 011 and 110. Build a tiny circuit that is 1
-**only** on row 011: it must check "$A$ is 0, $B$ is 1, $C$ is 1", which is the product $A'BC$. Build
-another that is 1 only on row 110: $ABC'$. Now OR the two detectors: the result is 1 on row 011
-(the first detector fires), on row 110 (the second fires), and nowhere else. So
+**only** on row 011: it must check "$A$ is 0, $B$ is 1, $C$ is 1", which is the product $A'BC$.
+
+Build another that is 1 only on row 110: $ABC'$. Now OR the two detectors: the result is 1 on row
+011 (the first detector fires), on row 110 (the second fires), and nowhere else. So
 $f = A'BC + ABC'$.
 
 This works for **every** function: one detector per 1-row, all ORed together. A detector is called a
@@ -292,11 +295,13 @@ $k$-literal term covers $2^{n-k}$ minterms.
 ## Functions as sets of rows
 
 :::intuition{#sets-intuition title="A function is a set of lit squares" depth="standard"}
-Draw the $2^n$ rows as squares on a strip and light the squares where the function is 1. A function
-*is* its set of lit squares. Now two functions are two sets of lit squares, and the gates become set
-operations you can see: AND keeps the squares lit in both, OR the squares lit in either, XOR the
-squares lit in exactly one, NOT the dark squares. Questions about circuits of function blocks become
-questions about overlapping sets.
+Draw the $2^n$ rows as squares on a strip and light the squares where the function is 1. A
+function *is* its set of lit squares.
+
+Now two functions are two sets of lit squares, and the gates become set operations you can see:
+AND keeps the squares lit in both, OR the squares lit in either, XOR the squares lit in exactly
+one, NOT the dark squares. Questions about circuits of function blocks become questions about
+overlapping sets.
 :::
 
 Once a function is a list of rows, its algebra is the algebra of sets.
@@ -417,10 +422,12 @@ variables. Complementary rows sum to $2^n - 1$.
 ## Counting Boolean functions
 
 :::intuition{#count-intuition title="Fill in the output column, one free choice per row" depth="standard"}
-A truth table has a fixed left part (all input rows) and an output column you can fill in as you like.
+A truth table has a fixed left part (all input rows) and an output column you can fill in as you
+like.
+
 Every way of filling it is a different function. So counting functions is counting ways to fill a
-column of $2^n$ boxes with 0s and 1s, and each restriction ("exactly $k$ ones", "self-dual", "ignores
-$x_1$") just ties some boxes together or fixes how many are 1.
+column of $2^n$ boxes with 0s and 1s, and each restriction ("exactly $k$ ones", "self-dual",
+"ignores $x_1$") just ties some boxes together or fixes how many are 1.
 :::
 
 :::derivation{#count-functions of="the number of Boolean functions of n variables" depth="quick"}
@@ -561,10 +568,11 @@ $2^{2^{n-1}}$ ignoring a given variable; $2^{n+1}$ symmetric; $2^{2^n - 1}$ 0-pr
 
 :::intuition{#selfdual-intuition title="A function that respects the mirror" depth="standard"}
 Turn every input into its opposite. Most functions then do something unrelated. A **self-dual**
-function answers with exactly the opposite of what it said before: the majority vote of three people
-flips if every vote flips. Pair each row with its mirror row (all bits flipped); a self-dual function
-must say "yes" on exactly one row of every mirror pair. That one picture gives both the test and the
-count.
+function answers with exactly the opposite of what it said before: the majority vote of three
+people flips if every vote flips.
+
+Pair each row with its mirror row (all bits flipped); a self-dual function must say "yes" on
+exactly one row of every mirror pair. That one picture gives both the test and the count.
 :::
 
 [Lesson 2](lesson:boolean-laws) defined the dual of an *expression* (swap $+$ and $\cdot$, swap 0 and
@@ -917,9 +925,11 @@ care.
 :::
 
 :::note{#further-depth title="Further depth: Dedekind numbers" depth="deep"}
-Some families resist a closed formula. The **monotone** functions of $n$ variables (those that never
-go from 1 to 0 when an input rises; equivalently, those that can be written without any complemented
-literal) number 3, 6, 20, 168, 7581, … for $n = 1, 2, 3, 4, 5$: the Dedekind numbers, for which no
-closed formula is known. By contrast, every family in this lesson has a one-line count because each is
-"choose an output per class of rows".
+Some families resist a closed formula. The **monotone** functions of $n$ variables (those that
+never go from 1 to 0 when an input rises; equivalently, those that can be written without any
+complemented literal) number 3, 6, 20, 168, 7581, … for $n = 1, 2, 3, 4, 5$: the Dedekind
+numbers, for which no closed formula is known.
+
+By contrast, every family in this lesson has a one-line count because each is "choose an output
+per class of rows".
 :::

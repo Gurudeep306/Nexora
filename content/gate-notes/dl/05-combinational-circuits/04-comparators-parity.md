@@ -19,23 +19,30 @@ updated: "2026-10-19"
 ---
 
 Two circuits in this lesson answer two of the most common questions a computer asks about bits. A
-**magnitude comparator** answers "which of these two numbers is bigger?", and a **parity circuit**
-answers "has any bit of this word been flipped?". Both look like simple gate puzzles, and both rest on
-one clean idea each. For the comparator the idea is that numbers compare like words in a dictionary:
-the first place they differ settles everything. For parity it is that an XOR of many bits only cares
-whether the number of 1s is odd. We prove both ideas, build the circuits, count their gates, chain
-small comparators into big ones, and see exactly which errors parity can and cannot catch.
+**magnitude comparator** answers "which of these two numbers is bigger?", and a **parity
+circuit** answers "has any bit of this word been flipped?".
+
+Both look like simple gate puzzles, and both rest on one clean idea each. For the comparator the
+idea is that numbers compare like words in a dictionary: the first place they differ settles
+everything.
+
+For parity it is that an XOR of many bits only cares whether the number of 1s is odd. We prove
+both ideas, build the circuits, count their gates, chain small comparators into big ones, and see
+exactly which errors parity can and cannot catch.
 
 ## Where this fits
 
 [Lesson 1](lesson:combinational-design) gave the design procedure (specification → truth table →
-minimal expression → gates); here we run it on two classic specifications. The XOR and XNOR laws come
-from [Chapter 2, Lesson 3](lesson:xor-and-operators), which already proved that an $n$-input XOR
-computes odd parity; parity bits as a *code* were introduced in [Chapter 1, Lesson 8](lesson:codes).
-Comparing numbers by subtracting them is arithmetic, taught in [Chapter 1, Lesson 9](lesson:code-arithmetic);
-the adder–subtractor circuit was built in Chapter 4 (arithmetic circuits). This lesson only shows how the
-borrow and the zero test turn that subtractor into a comparator.
-[Lesson 2](lesson:multiplexers) supplies the multiplexer on which the Live Lab realises a comparator.
+minimal expression → gates); here we run it on two classic specifications. The XOR and XNOR laws
+come from [Chapter 2, Lesson 3](lesson:xor-and-operators), which already proved that an $n$-input
+XOR computes odd parity; parity bits as a *code* were introduced in
+[Chapter 1, Lesson 8](lesson:codes).
+
+Comparing numbers by subtracting them is arithmetic, taught in
+[Chapter 1, Lesson 9](lesson:code-arithmetic); the adder–subtractor circuit was built in Chapter
+4 (arithmetic circuits). This lesson only shows how the borrow and the zero test turn that
+subtractor into a comparator. [Lesson 2](lesson:multiplexers) supplies the multiplexer on which
+the Live Lab realises a comparator.
 
 :::table{#radar title="GATE radar: comparators and parity" depth="quick"}
 | What | Detail |
@@ -50,14 +57,20 @@ borrow and the zero test turn that subtractor into a comparator.
 ## Comparing two numbers: the first difference decides
 
 :::intuition{#compare-intuition title="Numbers compare like words in a dictionary" depth="standard"}
-To decide whether "carton" comes before "cartel" in a dictionary, you read both words from the left,
-skip the letters they share ("cart"), and stop at the first letter where they differ: "o" against "e";
-"e" comes first in the alphabet, so "cartel" comes before "carton". That one letter decides the order, and nothing after it matters ("n" against "l" is never looked at).
+To decide whether "carton" comes before "cartel" in a dictionary, you read both words from the
+left, skip the letters they share ("cart"), and stop at the first letter where they differ: "o"
+against "e"; "e" comes first in the alphabet, so "cartel" comes before "carton".
 
-Binary numbers of the same length work exactly the same way, with the most significant bit (MSB) playing
-the role of the first letter. Compare $A = 1010$ and $B = 1001$: the first two bits agree (1 and 1, then
-0 and 0); the third bit is the first difference, and there $A$ has the 1. So $A > B$, whatever the last
-bits say. Indeed the last bits point the other way ($A_0 = 0$, $B_0 = 1$), and they are simply outvoted:
+That one letter decides the order, and nothing after it matters ("n" against "l" is never looked
+at).
+
+Binary numbers of the same length work exactly the same way, with the most significant bit (MSB)
+playing the role of the first letter.
+
+Compare $A = 1010$ and $B = 1001$: the first two bits agree (1 and 1, then 0 and 0); the third
+bit is the first difference, and there $A$ has the 1. So $A > B$, whatever the last bits say.
+
+Indeed the last bits point the other way ($A_0 = 0$, $B_0 = 1$), and they are simply outvoted:
 the bit where the numbers first differ is worth more than all the bits below it put together.
 
 A comparator circuit is this reading procedure turned into gates: one small test per bit ("are these
@@ -88,10 +101,11 @@ $N = (A + B)'$; then $(A + N)' = A'B = L$, $(B + N)' = AB' = G$ and $(G + L)' = 
 :::
 
 :::intuition{#equality-intuition title="Equal means equal in every position" depth="standard"}
-Two words are the same word only if they agree letter by letter, in every position. For bits that is
-a chain of "and": bit 3 agrees **and** bit 2 agrees **and** … **and** bit 0 agrees. The per-bit
-agreement test is the XNOR from the table above, because XNOR is 1 exactly when its two inputs are
-equal. So an equality comparator is a row of XNOR gates feeding one AND gate.
+Two words are the same word only if they agree letter by letter, in every position. For bits that
+is a chain of "and": bit 3 agrees **and** bit 2 agrees **and** … **and** bit 0 agrees.
+
+The per-bit agreement test is the XNOR from the table above, because XNOR is 1 exactly when its
+two inputs are equal. So an equality comparator is a row of XNOR gates feeding one AND gate.
 :::
 
 :::definition{#equality term="Equality comparator" depth="standard"}
@@ -129,12 +143,16 @@ when their AND is 1.
 :::
 
 :::intuition{#magnitude-intuition title="A bit may speak only if every bit above it is silent" depth="standard"}
-Now the harder output, $G$. Think of the bits as a committee that votes from the most senior member
-down. The MSB votes first: if $A_{n-1} = 1$ and $B_{n-1} = 0$, then $A > B$ and the meeting is over. If
-the MSBs are equal, the MSB abstains and the next bit gets to vote, but **only** because the MSB
-abstained. Bit $i$ can declare "$A$ is bigger" only when all the bits above it are equal (every $x_j = 1$
-for $j > i$) and bit $i$ itself is $A_i = 1$, $B_i = 0$. Write one product term for each bit that could
-be the first difference, and OR them together. That sentence *is* the comparator.
+Now the harder output, $G$. Think of the bits as a committee that votes from the most senior
+member down. The MSB votes first: if $A_{n-1} = 1$ and $B_{n-1} = 0$, then $A > B$ and the
+meeting is over.
+
+If the MSBs are equal, the MSB abstains and the next bit gets to vote, but **only** because the
+MSB abstained. Bit $i$ can declare "$A$ is bigger" only when all the bits above it are equal
+(every $x_j = 1$ for $j > i$) and bit $i$ itself is $A_i = 1$, $B_i = 0$.
+
+Write one product term for each bit that could be the first difference, and OR them together.
+That sentence *is* the comparator.
 :::
 
 :::definition{#magnitude term="The n-bit magnitude comparator" depth="standard"}
@@ -146,10 +164,13 @@ L = (A < B) &= A_3'B_3 + x_3\,A_2'B_2 + x_3x_2\,A_1'B_1 + x_3x_2x_1\,A_0'B_0, \\
 E = (A = B) &= x_3x_2x_1x_0 .
 \end{aligned}
 $$
-In general, the term for bit $k$ is $\left(\prod_{j > k} x_j\right) A_k B_k'$: the equalities of all higher
-bits, then "$A$ has the 1 here". $L$ is the same with the roles of $A$ and $B$ swapped. For $n$ bits each of
-$G$ and $L$ has $n$ terms. We call these expressions the **MSB-first form** of the comparator (the word
-"cascade" is kept for chains of comparator chips, later in this lesson). The 2-bit and 3-bit cases are
+In general, the term for bit $k$ is $\left(\prod_{j > k} x_j\right) A_k B_k'$: the equalities of
+all higher bits, then "$A$ has the 1 here". $L$ is the same with the roles of $A$ and $B$
+swapped.
+
+For $n$ bits each of $G$ and $L$ has $n$ terms. We call these expressions the **MSB-first form**
+of the comparator (the word "cascade" is kept for chains of comparator chips, later in this
+lesson). The 2-bit and 3-bit cases are
 $$
 G_2 = A_1B_1' + x_1A_0B_0', \qquad G_3 = A_2B_2' + x_2A_1B_1' + x_2x_1A_0B_0' .
 $$
@@ -206,10 +227,13 @@ use $A_1B_0$ where $B_1B_0$ is meant. Both are subscript slips. The correct thir
 $$
 (A_2 \odot B_2)(A_1 \odot B_1)\,A_0B_0' ,
 $$
-the equalities of the **higher** bits 2 and 1, followed by the test at bit 0. The misprinted version can
-never be 1: $A_0 \odot B_0 = 1$ says bit 0 is equal, while $A_0B_0' = 1$ says it is not. If you copy it, your
-comparator silently misses every pair that first differs in bit 0, for example $A = 101$, $B = 100$.
-A term's equality factors always come from the bits **above** its own bit, never from the bit itself.
+the equalities of the **higher** bits 2 and 1, followed by the test at bit 0. The misprinted
+version can never be 1: $A_0 \odot B_0 = 1$ says bit 0 is equal, while $A_0B_0' = 1$ says it is
+not.
+
+If you copy it, your comparator silently misses every pair that first differs in bit 0, for
+example $A = 101$, $B = 100$. A term's equality factors always come from the bits **above** its
+own bit, never from the bit itself.
 :::
 
 :::trick{#trick-first-difference title="Scan from the MSB to the first unequal bit" depth="standard"}
@@ -218,19 +242,22 @@ the left, and stop at the first column that differs. Whichever number has the 1 
 column differs they are equal. In the expression, the term that fires is the one for that column.
 
 **Why it works:** the magnitude theorem, a bit outweighs all the bits below it combined.
-**When it fails:** if the strings have different lengths (pad the shorter one with leading 0s first),
-if the numbers are signed (the sign bit has negative weight; see the signed-comparison trap below),
-and for codes that are not plain binary (Gray code order is not numeric order: Gray $0011$ is 2, Gray
-$0010$ is 3).
+
+**When it fails:** if the strings have different lengths (pad the shorter one with leading 0s
+first), if the numbers are signed (the sign bit has negative weight; see the signed-comparison
+trap below), and for codes that are not plain binary (Gray code order is not numeric order: Gray
+$0011$ is 2, Gray $0010$ is 3).
 :::
 
 :::trap{#trap-lsb-first title="Scanning from the least significant bit" depth="standard"}
-Reading from the right feels natural to people used to adding numbers, and it gives the wrong answer.
-For $A = 1010$ and $B = 1001$ the first difference seen from the **right** is bit 0, where $B$ has the 1,
-so the LSB-first reader answers "$A < B$" (or picks the fourth term $x_3x_2x_1A_0'B_0$ of $L$). The true
-answer is $A > B$ ($10 > 9$), decided by bit 1, the first difference seen from the **left**. Likewise the
-expression $A_1B_1' + A_0B_0'$ (forgetting the $x_1$ factor) claims $01 > 10$, because it lets bit 0 vote
-even when bit 1 has already decided against $A$.
+Reading from the right feels natural to people used to adding numbers, and it gives the wrong
+answer. For $A = 1010$ and $B = 1001$ the first difference seen from the **right** is bit 0,
+where $B$ has the 1, so the LSB-first reader answers "$A < B$" (or picks the fourth term
+$x_3x_2x_1A_0'B_0$ of $L$).
+
+The true answer is $A > B$ ($10 > 9$), decided by bit 1, the first difference seen from the
+**left**. Likewise the expression $A_1B_1' + A_0B_0'$ (forgetting the $x_1$ factor) claims
+$01 > 10$, because it lets bit 0 vote even when bit 1 has already decided against $A$.
 :::
 
 ### Worked examples: comparators
@@ -333,12 +360,14 @@ $G$ and $L$ have $(4^n - 2^n)/2$ each. Equality factors come only from higher bi
 ## Cascading comparators and counting their gates
 
 :::intuition{#cascade-intuition title="Ask the senior chip first, and let it defer" depth="standard"}
-A wide comparator does not have to be designed from scratch. Split two 8-bit numbers into a high half
-and a low half. If the high halves differ, they settle the question on their own (the magnitude
-theorem applied to 4-bit "digits" of value up to 15). Only if the high halves are equal does the low
-half matter. So a chip that compares the high halves needs just one extra piece of information: the
-verdict of the chip below it, to pass on when its own halves are equal. That is exactly what the
-three **cascade inputs** of a standard 4-bit comparator chip carry.
+A wide comparator does not have to be designed from scratch. Split two 8-bit numbers into a high
+half and a low half. If the high halves differ, they settle the question on their own (the
+magnitude theorem applied to 4-bit "digits" of value up to 15).
+
+Only if the high halves are equal does the low half matter. So a chip that compares the high
+halves needs just one extra piece of information: the verdict of the chip below it, to pass on
+when its own halves are equal. That is exactly what the three **cascade inputs** of a standard
+4-bit comparator chip carry.
 :::
 
 :::definition{#cascade term="Cascade inputs and the ripple chain" depth="standard"}
@@ -348,11 +377,13 @@ $G_{in}$, $E_{in}$, $L_{in}$ that carry the result of the less significant bits.
 $$
 G = G_4 + E_4\,G_{in}, \qquad E = E_4\,E_{in}, \qquad L = L_4 + E_4\,L_{in} .
 $$
-To compare $4m$-bit numbers, chain $m$ chips: the least significant chip's outputs drive the next chip's
-cascade inputs, and so on up; the most significant chip's outputs are the answer. The least significant
-chip's cascade inputs are tied to $(G_{in}, E_{in}, L_{in}) = (0, 1, 0)$: "nothing below, so far equal".
-For $n$ bits the chain needs $\lceil n/4 \rceil$ chips (unused high inputs of the top chip are tied
-equal, for example all 0), and a verdict may ripple through $\lceil n/4 \rceil - 1$ links.
+To compare $4m$-bit numbers, chain $m$ chips: the least significant chip's outputs drive the next
+chip's cascade inputs, and so on up; the most significant chip's outputs are the answer.
+
+The least significant chip's cascade inputs are tied to $(G_{in}, E_{in}, L_{in}) = (0, 1, 0)$:
+"nothing below, so far equal". For $n$ bits the chain needs $\lceil n/4 \rceil$ chips (unused
+high inputs of the top chip are tied equal, for example all 0), and a verdict may ripple through
+$\lceil n/4 \rceil - 1$ links.
 
 The animation after the proof below chains two chips into an 8-bit comparator: when the high chip's own
 halves are equal ($E_4 = 1$), it passes the low chip's verdict straight through.
@@ -403,10 +434,12 @@ bits per block and cascade.
 :::
 
 :::intuition{#signed-intuition title="Negative numbers wear the wrong badge" depth="standard"}
-An unsigned comparator trusts the MSB to be the most valuable bit. In 2's complement the MSB is the
-**sign** bit and is worth $-2^{n-1}$: a 1 there makes the number *smaller*, not larger. So feeding signed
-numbers straight into an unsigned comparator ranks every negative number above every positive one.
-The cure is a relabelling: flip the sign bit, and the numbers line up again in the right order.
+An unsigned comparator trusts the MSB to be the most valuable bit. In 2's complement the MSB is
+the **sign** bit and is worth $-2^{n-1}$: a 1 there makes the number *smaller*, not larger.
+
+So feeding signed numbers straight into an unsigned comparator ranks every negative number above
+every positive one. The cure is a relabelling: flip the sign bit, and the numbers line up again
+in the right order.
 :::
 
 :::theorem{#signed-compare name="Signed comparison by flipping the sign bits" depth="standard"}
@@ -426,12 +459,13 @@ lands them in $0 \dots 2^n - 1$ without changing their order.
 :::
 
 :::trap{#trap-signed-compare title="Signed numbers in an unsigned comparator" depth="standard"}
-With $A = 1110$ ($-2$) and $B = 0011$ ($+3$) in 4-bit 2's complement, an unsigned comparator sees $14$
-against $3$ and raises $G$. The expected wrong answer is "$A > B$". The signed truth is $-2 < 3$. Flip both
-sign bits (or, equivalently, swap the roles of $A_3$ and $B_3$ in the first term of $G$ and in the first
-term of $L$; $x_3$ is unchanged) before comparing. When
-the two sign bits are equal, the unsigned and signed answers agree, so the trap only bites when the
-signs differ.
+With $A = 1110$ ($-2$) and $B = 0011$ ($+3$) in 4-bit 2's complement, an unsigned comparator sees
+$14$ against $3$ and raises $G$. The expected wrong answer is "$A > B$". The signed truth is
+$-2 < 3$.
+
+Flip both sign bits (or, equivalently, swap the roles of $A_3$ and $B_3$ in the first term of $G$
+and in the first term of $L$; $x_3$ is unchanged) before comparing. When the two sign bits are
+equal, the unsigned and signed answers agree, so the trap only bites when the signs differ.
 :::
 
 ### Worked examples: cascades and cost
@@ -528,10 +562,12 @@ sign bits first.
 ## Comparing by subtraction
 
 :::intuition{#subtract-intuition title="The sign of the difference" depth="standard"}
-A processor rarely has a separate comparator: it already has a subtractor. "Is $A < B$?" is the same
-question as "is $A - B$ negative?", and "is $A = B$?" is "is $A - B$ zero?". The subtractor's last borrow
-and a zero test on its result give both answers for free. The arithmetic of borrows, complements and
-overflow is in [Chapter 1, Lesson 9](lesson:code-arithmetic); here we only read off the comparison.
+A processor rarely has a separate comparator: it already has a subtractor. "Is $A < B$?" is the
+same question as "is $A - B$ negative?", and "is $A = B$?" is "is $A - B$ zero?".
+
+The subtractor's last borrow and a zero test on its result give both answers for free. The
+arithmetic of borrows, complements and overflow is in
+[Chapter 1, Lesson 9](lesson:code-arithmetic); here we only read off the comparison.
 :::
 
 :::definition{#compare-by-subtract term="Comparison flags from A − B" depth="standard"}
@@ -539,10 +575,11 @@ Compute $R = A - B$ in $n$ bits with an $n$-bit subtractor (or as $A + B' + 1$).
 
 - **Unsigned:** $L = $ the borrow out of the top column ($= $ NOT the carry out of $A + B' + 1$);
   $E = 1$ exactly when $R = 0\cdots0$ (an $n$-input NOR of the result bits); $G = (L + E)'$.
-- **Signed (2's complement):** $A < B$ exactly when $N \oplus V = 1$, where $N$ is the sign bit of $R$ and $V$
-  the overflow flag. The sign bit alone is wrong when the subtraction overflows. For a subtraction,
-  $V = 1$ exactly when $A$ and $B$ have different sign bits and the sign bit of $R$ differs from that of
-  $A$. $E$ is the same zero test as in the unsigned case.
+- **Signed (2's complement):** $A < B$ exactly when $N \oplus V = 1$, where $N$ is the sign bit
+  of $R$ and $V$ the overflow flag. The sign bit alone is wrong when the subtraction overflows.
+
+  For a subtraction, $V = 1$ exactly when $A$ and $B$ have different sign bits and the sign bit
+  of $R$ differs from that of $A$. $E$ is the same zero test as in the unsigned case.
 :::
 
 :::theorem{#borrow-theorem name="The borrow out is the unsigned less-than" depth="standard"}
@@ -683,10 +720,12 @@ Imagine a lamp that toggles every time it is shown a 1. Show it a word bit by bi
 it ends on exactly when the word had an odd number of 1s. That lamp is a chain of XOR gates, and its
 final state is the word's **parity**.
 
-Now use it to guard a message. Before sending a word, append one extra bit chosen so that the total
-number of 1s is even. The receiver runs the same lamp over everything it got. If the lamp ends off,
-the count is still even and the word is accepted; if it ends on, something flipped on the way. A single
-extra bit cannot say *which* bit flipped, but it can raise an alarm, and it costs only a few XOR gates.
+Now use it to guard a message. Before sending a word, append one extra bit chosen so that the
+total number of 1s is even. The receiver runs the same lamp over everything it got.
+
+If the lamp ends off, the count is still even and the word is accepted; if it ends on, something
+flipped on the way. A single extra bit cannot say *which* bit flipped, but it can raise an alarm,
+and it costs only a few XOR gates.
 :::
 
 :::definition{#parity-def term="Even and odd parity bits" depth="standard"}
@@ -697,11 +736,12 @@ $$
 which makes the total number of 1s in the transmitted word (data **plus** parity bit) even. The
 **odd-parity bit** is its complement, $P_{odd} = (d_1 \oplus \dots \oplus d_n)'$, making the total odd.
 
-**Why the XOR:** by the parity theorem of [Chapter 2, Lesson 3](lesson:xor-and-operators), the XOR of
-the data is 1 exactly when the data holds an odd number of 1s, and then the even-parity bit must be 1
-to make the total even. For 3 data bits the even-parity bit is $\Sigma m(1, 2, 4, 7)$: the checkerboard
-K-map, which no two cells merge, so its minimal SOP is four 3-literal terms and the XOR form is far
-cheaper.
+**Why the XOR:** by the parity theorem of [Chapter 2, Lesson 3](lesson:xor-and-operators), the
+XOR of the data is 1 exactly when the data holds an odd number of 1s, and then the even-parity
+bit must be 1 to make the total even.
+
+For 3 data bits the even-parity bit is $\Sigma m(1, 2, 4, 7)$: the checkerboard K-map, which no
+two cells merge, so its minimal SOP is four 3-literal terms and the XOR form is far cheaper.
 :::
 
 :::definition{#parity-generator term="Parity generator" depth="standard"}
@@ -742,11 +782,15 @@ all $n$ inputs, so $2^{depth} \ge n$, i.e. depth $\ge \lceil \log_2 n \rceil$.
 :::
 
 :::definition{#parity-checker term="Parity checker" depth="standard"}
-A **parity checker** XORs every received bit, the $n$ data bits **and** the parity bit: $n + 1$ inputs, so
-$n$ two-input XOR gates in depth $\lceil \log_2(n + 1) \rceil$. For an even-parity code its output is the
-**error flag** $F$ (we keep the letter $E$ for "equal"): 0 when the received word has an even number of 1s (accepted), 1 when odd (error). For an
-odd-parity code the flag is the XNOR of all received bits. Generator and checker share the same tree:
-at the sender the parity input is absent (or 0); at the receiver it is the received parity bit.
+A **parity checker** XORs every received bit, the $n$ data bits **and** the parity bit: $n + 1$
+inputs, so $n$ two-input XOR gates in depth $\lceil \log_2(n + 1) \rceil$.
+
+For an even-parity code its output is the **error flag** $F$ (we keep the letter $E$ for
+"equal"): 0 when the received word has an even number of 1s (accepted), 1 when odd (error).
+
+For an odd-parity code the flag is the XNOR of all received bits. Generator and checker share the
+same tree: at the sender the parity input is absent (or 0); at the receiver it is the received
+parity bit.
 :::
 
 :::theorem{#parity-detects name="Parity detects exactly the odd numbers of bit errors" depth="standard"}
@@ -766,10 +810,12 @@ the XNOR.)
 :::
 
 :::note{#erratum-parity title="A misprint to avoid (what parity detects)" depth="standard"}
-Some printed notes say a parity bit "detects a single-bit error". That is true but incomplete, and
-examiners use the gap: parity detects **every odd** number of errors (1, 3, 5, …), not just one, and
-**no even** number. It also cannot correct anything, because it does not say which bit flipped;
-correction needs more check bits, as in the Hamming code of [Chapter 1, Lesson 8](lesson:codes).
+Some printed notes say a parity bit "detects a single-bit error". That is true but incomplete,
+and examiners use the gap: parity detects **every odd** number of errors (1, 3, 5, …), not just
+one, and **no even** number.
+
+It also cannot correct anything, because it does not say which bit flipped; correction needs more
+check bits, as in the Hamming code of [Chapter 1, Lesson 8](lesson:codes).
 :::
 
 :::viz{#parity-viz spec="parity-tree" mode="animate" depth="standard"}
@@ -786,10 +832,12 @@ counts or delay need the tree ($n - 1$ gates, depth $\lceil \log_2 n \rceil$), n
 :::
 
 :::trap{#trap-parity-even title="Even parity counts the parity bit too" depth="standard"}
-"Even parity" describes the **whole transmitted word**, data plus parity bit, not the data. For data
-$1101\,0110$ (five 1s) the even-parity bit is **1**, making six; the expected wrong answer is 0, from
-reasoning "the data has an odd count, which is not even, so write 0". A second slip is to give the
-checker's flag the wrong meaning: for even parity, an XOR output of 0 means *no error detected*.
+"Even parity" describes the **whole transmitted word**, data plus parity bit, not the data. For
+data $1101\,0110$ (five 1s) the even-parity bit is **1**, making six; the expected wrong answer
+is 0, from reasoning "the data has an odd count, which is not even, so write 0".
+
+A second slip is to give the checker's flag the wrong meaning: for even parity, an XOR output of
+0 means *no error detected*.
 :::
 
 ### Worked examples: parity

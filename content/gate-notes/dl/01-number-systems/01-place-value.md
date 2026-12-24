@@ -19,18 +19,24 @@ updated: "2026-10-17"
 ---
 
 Every number a digital system stores is a row of digits, and every digit means *how many* of
-something. In this lesson you learn to read a numeral in **any** base, to write any number in
-any base, to move between bases, to count how many digits a number needs, and to solve the GATE
-puzzles where the base itself is the unknown. By the end, a question like "for which base $b$
-is $(312)_b \div (20)_b = (13.1)_b$?" will be a two-minute calculation, not a guess.
+something.
+
+In this lesson you learn to read a numeral in **any** base, to write any number in any base, to
+move between bases, to count how many digits a number needs, and to solve the GATE puzzles where
+the base itself is the unknown.
+
+By the end, a question like "for which base $b$ is $(312)_b \div (20)_b = (13.1)_b$?" will be a
+two-minute calculation, not a guess.
 
 ## Where this fits
 
-This is the first lesson of Digital Logic, and almost everything later leans on it. Binary,
-octal and hexadecimal (next lesson) are just bases 2, 8 and 16. Fractions and fixed point
-(Lesson 3) extend place value to the right of the point. Signed numbers (Lesson 4) reuse the
-same digits with one place given a negative weight. Later chapters read counter states, memory
-addresses and IEEE-754 fields with exactly the tools built here.
+This is the first lesson of Digital Logic, and almost everything later leans on it. Binary, octal
+and hexadecimal (next lesson) are just bases 2, 8 and 16. Fractions and fixed point (Lesson 3)
+extend place value to the right of the point.
+
+Signed numbers (Lesson 4) reuse the same digits with one place given a negative weight. Later
+chapters read counter states, memory addresses and IEEE-754 fields with exactly the tools built
+here.
 
 :::table{#radar title="GATE radar: place value and base conversion" depth="quick"}
 | What | Detail |
@@ -52,10 +58,11 @@ Think of a shop that only uses bundles of three: loose items, packets of 3, boxe
 (27), then two boxes (18), no packets, and one loose item. The record reads **1 2 0 1**.
 
 Each position holds the number of bundles of one size, and the sizes grow by the same factor
-(here 3) as you move left. A position can never hold 3 or more, because three of anything
-would be packed into one bundle of the next size. That one rule, "pack as soon as you reach
-the base", is all of positional notation. Our everyday decimal is the same shop with bundles
-of ten.
+(here 3) as you move left.
+
+A position can never hold 3 or more, because three of anything would be packed into one bundle of
+the next size. That one rule, "pack as soon as you reach the base", is all of positional
+notation. Our everyday decimal is the same shop with bundles of ten.
 :::
 
 An odometer is the same shop in motion. Watch a counter whose wheels only know the digits 0, 1
@@ -98,9 +105,10 @@ digit**. For example $(4072)_b$ forces $b \ge 8$, and $(19)_8$ is not an octal n
 
 Why insist on this? Two reasons, and both matter for GATE. First, a digit equal to $b$ or more
 would be a full bundle that should have been carried into the next place, so allowing it would
-let one number have several spellings ($(13)_2$ would equal $(101)_2$). Second, in every
-"find the base" question the digit limit is the condition that throws away fake solutions. The
-equation alone is never the whole question.
+let one number have several spellings ($(13)_2$ would equal $(101)_2$).
+
+Second, in every "find the base" question the digit limit is the condition that throws away fake
+solutions. The equation alone is never the whole question.
 
 ::::check{#check-limit title="Spot the invalid numerals" depth="standard"}
 Which of these are valid numerals? $(3021)_3$, $(777)_8$, $(1G)_{16}$, $(10)_2$.
@@ -319,11 +327,15 @@ Reading went from digits to a value. Writing goes the other way: given a value, 
 
 :::intuition{#packing title="Pack the loose items, then pack the packets" depth="standard"}
 Go back to the shop with bundles of 3 and 46 loose items on the counter. Pack them into packets
-of 3: you get 15 packets and **1** item left over. That leftover can never be packed, so it *is*
-the units digit. Now treat the 15 packets as the new pile and pack them into boxes of 3 packets:
-5 boxes, **0** packets left over, which is the next digit. Pack 5 boxes into crates: 1 crate,
-**2** boxes over. Pack the 1 crate: 0 bigger units, **1** crate over. Reading the leftovers
-from the last to the first gives $1201$, exactly the record we started the lesson with.
+of 3: you get 15 packets and **1** item left over.
+
+That leftover can never be packed, so it *is* the units digit. Now treat the 15 packets as the
+new pile and pack them into boxes of 3 packets: 5 boxes, **0** packets left over, which is the
+next digit.
+
+Pack 5 boxes into crates: 1 crate, **2** boxes over. Pack the 1 crate: 0 bigger units, **1**
+crate over. Reading the leftovers from the last to the first gives $1201$, exactly the record we
+started the lesson with.
 :::
 
 :::derivation{#repeated-division of="why repeated division gives the digits" depth="quick"}
@@ -1338,7 +1350,9 @@ The two habits that win marks: **check the digit limit** in every base question,
 :::note{#further-depth title="Further depth: other ways to write numbers" depth="deep"}
 Positional notation does not need a fixed base. In the **factorial number system** the place
 values are $1!, 2!, 3!, \dots$ and the digit in place $i$ may go up to $i$; it numbers the
-permutations of a set. In **balanced ternary** the digits are $-1, 0, 1$, so negative numbers
-need no sign. Both still obey the two rules of this lesson: a digit counts units of its place,
-and the digit range is exactly what makes each spelling unique.
+permutations of a set.
+
+In **balanced ternary** the digits are $-1, 0, 1$, so negative numbers need no sign. Both still
+obey the two rules of this lesson: a digit counts units of its place, and the digit range is
+exactly what makes each spelling unique.
 :::
