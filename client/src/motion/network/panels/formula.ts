@@ -64,7 +64,7 @@ export const layout: Layout<FormulaPanel> = (steps, width) => {
   const hs = ids.map((id) => Math.max(...steps.flatMap((s) => s.lines.filter((l) => l.id === id).map((l) => size(l.tex).h))) * EM + 10)
   const most = Math.max(...steps.map((s) => s.lines.reduce((a, l) => a + hs[ids.indexOf(l.id)], 0)))
   return {
-    need: Math.max(...steps.flatMap((s) => s.lines.map((l) => size(l.tex).w))) * EM * 0.92,
+    need: Math.max(...steps.flatMap((s) => s.lines.map((l) => size(l.tex).w))) * EM * 0.9,
     h: most,
     steps: steps.map((s) => {
       let y = 0
