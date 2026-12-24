@@ -13,79 +13,61 @@ FIGS = {}
 
 
 def fig(name, view, title, hint=None, rest=None, **data):
-    FIGS[f"cn-13-{name}"] = {"kind": "network", "view": view if "/" in view else f"journey/{view}", "title": title, **({"hint": hint} if hint else {}), **({"rest": rest} if rest else {}), "data": data}
+    FIGS[f"cn-13-{name}"] = {"kind": "network", "view": f"security/{view}", "title": title, **({"hint": hint} if hint else {}), **({"rest": rest} if rest else {}), "data": data}
 
 
-# What happens after you press Enter?
-fig("order", "order", "What leaves the laptop, one by one", "Start from another situation.", states=["empty", "restart", "name", "open"])
-fig("trips", "apps/time", "Name, page, objects", "Change the way HTTP is used.", objects=4, connections=2, dns=2, fixed=["dns"])
-fig("ex-order-restart", "order", "From the power button to the image", states=["restart"])
-fig("ex-order-other", "order", "The image is somewhere else", states=["empty"], image="other")
-fig("ex-trips-ms", "budget", "In milliseconds", dns=[5, 30, 40], rtt=60, tls=0, kbytes=50, mbps=10)
-fig("ex-trips-best", "apps/time", "Six objects, address unknown", objects=6, connections=3, dns=2, fixed=["objects", "connections", "dns"])
+# Keys
+fig("lock", "lock", "Four keys, one message", "Try all four keys. One gives a secret, one a proof.")
+fig("pairs", "pairs", "One key for each pair", "Let more people join.", n=6)
+fig("ex-keys-leave", "pairs", "Four people", n=4)
+fig("ex-keys-both", "lock", "Secret or proof?", keys=["bp", "as"])
+fig("rsa", "rsa", "RSA from two primes to the message", "Change the message, or take other primes.", sets=[{"p": 3, "q": 11, "e": 3}, {"p": 5, "q": 11, "e": 7}, {"p": 7, "q": 13, "e": 5}], m=4)
+fig("rsa-inverse", "inverse", "From e to d", "Try the other pairs.", tries=[[7, 40], [5, 72], [35, 192]])
+fig("ex-rsa-seal", "rsa", "Send 7 with n = 55", sets=[{"p": 5, "q": 11, "e": 3}], m=7)
+fig("ex-rsa-power", "power", "7 to the 11, modulo 13", base=7, exp=11, mod=13)
+fig("ex-rsa-factor", "factor", "The primes come out of φ", tries=[[143, 120], [3007, 2880]])
+fig("dh", "dh", "A key that is never sent", "Change the two secrets.", groups=[[23, 5], [11, 2], [7, 3]], a=6, b=9)
+fig("ex-dh-small", "dh", "Modulus 11, base 2", groups=[[11, 2]], a=4, b=7)
+fig("ex-dh-middle", "middle", "Eve talks to both", groups=[[23, 5]], a=6, b=9, eve=4)
+fig("ex-dh-power", "power", "5 to the 13, modulo 23", base=5, exp=13, mod=23)
 
-# The whole network in one run
-fig("hops", "hops", "The request, hop by hop", packet="get")
-fig("missing", "missing", "Which one is missing?", "Break another part.")
-fig("ex-hops-back", "hops", "The answer, on its way home", packet="synAck")
-fig("ex-hops-dns", "hops", "The question for the name", packet="query")
-for name in ("hops", "ex-hops-back", "ex-hops-dns"):
-    FIGS[f"cn-13-{name}"]["wide"] = True
-fig("ex-missing-dns", "missing", "Numbers work, names do not", fixed="DNS")
-fig("ex-missing-nat", "missing", "Silence behind the gateway", fixed="NAT")
-fig("ex-missing-program", "missing", "The machine is there, the page is not", fixed="Program")
-
-# The finale: acts of at most 14 steps, one after the other. Each is also a figure of its own.
-ACTS = []
-
-
-def act(view, title):
-    ACTS.append(f"cn-13-act-{view}")
-    fig(f"act-{view}", view, title)
-    FIGS[ACTS[-1]]["wide"] = True
-
-
-act("layers", "Five layers, one message")
-act("packets", "Why packets?")
-act("bits", "Bits on the wire")
-act("delays", "How long is it on the way?")
-act("frames", "Where does a frame begin?")
-act("errors", "A bit flips")
-act("collision", "Two talk at once")
-act("dhcp", "An address of its own")
-act("near", "Near or far?")
-act("names", "From name to address")
-act("nat", "Through the home router")
-act("rumours", "Ask your neighbours")
-act("map", "Draw the whole map")
-act("prefix", "Which way?")
-act("pieces", "A link too narrow")
-act("reports", "Errors come back")
-act("connect", "Connect, ask, answer")
-act("windows", "Do not wait")
-act("full", "The road is full")
-act("locked", "Lock the letter")
-act("others", "Mail and files")
-act("first", "Everything at once: 1")
-act("second", "Everything at once: 2")
-FIGS["cn-13-whole"] = {"kind": "network", "title": "The whole network in one run", "acts": ACTS}
+# Digests, signatures, firewalls, TLS
+WISH = [{"name": "Short notes", "texts": ["Hi", "Pay 10", "See you", "Exam at 9", "OK", "Pay 100", "Good night", "A", "B"]}, {"name": "Same letters", "texts": ["cab", "Pay 12", "Pay 21"]}]
+fig("digest", "digest", "Messages fall into few values", "Take the other list.", lists=WISH, values=8)
+fig("birthday", "birthday", "How many messages until two clash?", "Change the number of values.", sizes=[365, 256, 4096])
+fig("ex-hash-swap", "digest", "The same letters in another order", lists=WISH[1:], values=8)
+fig("ex-hash-16", "birthday", "A digest of 16 bits", sizes=[65536])
+fig("sign", "sign", "Sign and check, with real numbers", "Let Eve try three ways.")
+fig("seal", "seal", "Signed inside, locked outside")
+fig("ex-sign-change", "sign", "Pay 900 instead of 100", only="change")
+fig("ex-sign-clash", "sign", "A message with the same digest", only="clash")
+fig("look", "look", "One frame, four devices", "Switch to HTTPS.")
+fig("firewall", "firewall", "Out is free, in is not", "Take the simpler firewall and watch the last packet.")
+RULES = [{"act": "allow", "way": "in", "proto": "TCP", "port": 80}, {"act": "deny", "way": "in", "proto": "ICMP"}, {"act": "deny", "src": "Eve"}, {"act": "allow", "way": "out"}, {"act": "deny"}]
+PACKETS = [{"name": "Eve's visit", "way": "in", "proto": "TCP", "src": "Eve", "port": 80}, {"name": "A ping", "way": "in", "proto": "ICMP", "src": "Ben"}, {"name": "Asha's query", "way": "out", "proto": "UDP", "src": "Asha", "port": 53}, {"name": "A login", "way": "in", "proto": "TCP", "src": "Ben", "port": 22}]
+fig("ex-look-rules", "rules", "Five rules, read from the top", "Send the other packets.", rules=RULES, packets=PACKETS)
+fig("ex-look-sniff", "sniff", "Listening at one router", "Move Eve to another router.")
+fig("tls", "tls", "What happens before the lock closes", "Compare with TLS 1.2.")
+fig("where", "where", "Where does the lock sit?", "Dashed: locked. Nobody on the way can read it.")
+fig("ex-tls-tunnel", "tunnel", "Room for a tunnel", "Change the MTU.", mtu=1500, esp=36)
+fig("ex-tls-chain", "chain", "A chain of signatures", "Put Eve's own authority at the top.")
 
 # Scenes from everyday life: the problem of each lesson before it has a name
-FIGS["cn-13-story-hostel"] = tell("First evening in a new hostel", "What must you find out before you can order dinner?",
-    [("you", "person", "You", (0, 0)), ("desk", "house", "Desk", (1, 0)), ("shop", "shop", "Diner", (2, 0))], [("you", "desk"), ("desk", "shop")], [
-    S("You are hungry", "You just want to order dinner. But where should they bring it? You do not even have a room yet.", {"you": "no room"}, result="one wish, many open questions"),
-    S("First a room", "The desk gives you a room number, and tells you who can help with everything else.", {"you": "room 12", "desk": "gives rooms"}, [P("a", ("you", "desk", .5), "room 12", "done")]),
-    S("Then the name", "You know what the diner is called, but not its phone number. The directory at the desk has it.", {"you": "room 12", "desk": "directory"}, [P("a", ("you", "desk", .5), "2210", "done")]),
-    S("Then you ring", "Somebody has to pick up first. “Hello?” “Hello, can you hear me?” Nothing is ordered yet.", {"you": "room 12", "shop": "hello?"}, [P("r", ("desk", "shop", .5), "ring", "now")]),
-    S("Only now you order", "Four small steps for one wish. None of them could be left out, and none could come earlier.", {"you": "room 12", "shop": "cooks"}, [P("o", ("desk", "shop", .5), "order", "now")]),
-    S("The second order is quick", "Room and number are known now. You ring and order. What you know already, you do not ask again.", {"you": "knows all", "shop": "cooks"}, [P("o", ("desk", "shop", .5), "order", "done")], result="each step brings what the next one needs")])
-FIGS["cn-13-story-parcel"] = tell("One parcel, three trucks", "What stays on the parcel, and what is new for each truck?",
-    [("you", "person", "Asha", (0, 0)), ("a", "post", "Depot 1", (1, 0)), ("b", "post", "Depot 2", (2, 0)), ("ben", "house", "Ben", (3, 0))], [("you", "a"), ("a", "b"), ("b", "ben")], [
-    S("The label says Ben", "Asha writes sender and receiver on the parcel. She does not know the way, only the nearest depot.", {"you": "to Ben"}, result="the label is for the whole trip"),
-    S("First truck", "The driver has a sheet of his own: from Asha to depot 1. He does not care for Ben at all.", {"you": "sheet 1"}, [P("p", ("you", "a", .5), "box", "now")]),
-    S("Depot 1 reads the label", "It throws the old sheet away, looks for the next depot, and writes a new sheet: depot 1 to depot 2.", {"a": "sheet 2"}, [P("p", ("a", "b", .5), "box", "now")]),
-    S("The last truck", "Again a new sheet. The label is still the one that Asha wrote.", {"b": "sheet 3"}, [P("p", ("b", "ben", .5), "box", "now")]),
-    S("Ben opens it", "Three sheets came and went. One label and the things inside stayed the same all the way.", {"ben": "from Asha"}, result="a sheet for each leg, a label for the trip")])
+FIGS["cn-13-story-padlock"] = tell("Sending a secret through strange hands", "What may Eve see, and what must never travel?",
+    [("you", "person", "Asha", (0, 0)), ("post", "post", "Eve's post", (1, 0)), ("ben", "person", "Ben", (2, 0))], [("you", "post"), ("post", "ben")], [
+    S("A postcard", "Everyone who carries it can read it. And you will not notice that somebody did.", {"post": "reads it"}, [P("m", "post", "PIN 4711", "bad")], result="no secret at all"),
+    S("A box with a lock", "Asha locks the box. Now Eve sees only a box. Good. But how does Ben open it?", {"post": "sees a box", "ben": "no key"}, [P("m", ("post", "ben", .5), "box", "now")]),
+    S("Send the key as well?", "It goes through the same hands. Eve makes a copy and opens every box from now on.", {"post": "has a copy"}, [P("k", ("you", "post", .5), "key", "bad")], result="the key has the same problem"),
+    S("Turn it round: Ben sends an open padlock", "Ben keeps the only key at home. The padlock itself is no secret. Eve may copy it as often as she likes.", {"post": "a padlock, so what", "ben": "keeps the key"}, [P("l", ("post", "ben", .5), "padlock", "done")]),
+    S("Asha clicks it shut", "For closing nobody needs a key. From this moment not even Asha could open the box again.", {"you": "locked", "post": "sees a box"}, [P("m", ("you", "post", .5), "box", "now")]),
+    S("Only Ben can open it", "The secret arrived, and nothing secret but the box itself was ever on the way.", {"ben": "PIN 4711"}, [P("m", ("post", "ben", .6), "box", "done")], result="closing is public, opening is private")])
+FIGS["cn-13-story-seal"] = tell("Who wrote this order?", "What does the bank have to check?",
+    [("you", "person", "Asha", (0, 0)), ("eve", "person", "Eve", (0, 1)), ("bank", "shop", "Bank", (2, 0))], [("you", "bank"), ("eve", "bank")], [
+    S("Asha sends an order in a locked box", "“Pay 500 to Ben.” The box has the padlock of the bank. Nobody else can read it.", {"you": "500 to Ben"}, [P("m", ("you", "bank", .5), "box", "now")]),
+    S("But everybody has that padlock", "It is public. Eve closes a box too: “Pay 500 to Eve. Yours, Asha.” The bank opens it without any trouble.", {"eve": "500 to Eve", "bank": "from Asha?"}, [P("f", ("eve", "bank", .5), "box", "bad")], result="secret, but from whom?"),
+    S("Asha needs something only she can do", "A seal that only she can press, and everybody can compare. Then the order must be hers.", {"you": "own seal", "eve": "has no seal", "bank": "knows the seal"}, tones={"you": "done"}),
+    S("Eve cuts the seal off another letter", "She glues it under her own order. The seal is real, the text is not.", {"eve": "old seal, new text"}, [P("f", ("eve", "bank", .5), "seal", "bad")], result="the seal must belong to the text"),
+    S("So the seal is made from the text", "Squeeze the order into a short number and press the seal on that. Change one letter, and the number does not fit any more.", {"you": "seal of the text", "eve": "does not fit", "bank": "compares"}, [P("m", ("you", "bank", .5), "seal", "done")], result="who wrote it, and that nothing changed")])
 
 
 def text(v):

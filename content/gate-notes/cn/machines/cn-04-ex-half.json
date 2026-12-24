@@ -1,6 +1,10 @@
 {
   "kind": "network",
-  "view": "access/tries",
-  "title": "One success in two",
-  "data": {"q": 0.5}
+  "view": "window/size",
+  "title": "Work as long as the wait",
+  "data": {
+    "target": 50,
+    "rate": 8,
+    "tp": 30
+  }
 }

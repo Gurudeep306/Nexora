@@ -1,4 +1,4 @@
-/* Small words and numbers the figures of chapters 4 and 5 share. */
+/* Small words and numbers the figures of chapters 5 and 6 share. */
 
 /** 3 decimals at most, and no trailing zeros. */
 export const num = (v: number, digits = 3) => String(Number(v.toFixed(digits)))

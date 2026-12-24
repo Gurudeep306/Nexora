@@ -1,4 +1,4 @@
-/* The figures of chapter 4, Medium access (docs/ui/network-figures.md). The work is in ../access/. */
+/* The figures of chapter 5, Medium access (docs/ui/network-figures.md). The work is in ../access/. */
 import type { Views } from '../../compiler/view.ts'
 import { againViews } from '../access/again.ts'
 import { airViews } from '../access/air.ts'

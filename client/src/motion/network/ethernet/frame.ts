@@ -1,4 +1,4 @@
-/* Ethernet and switches, chapter 5: the frame. Its fields, padding, addresses and the time it takes, from ../rules/ethernet.ts. */
+/* Ethernet and switches, chapter 6: the frame. Its fields, padding, addresses and the time it takes, from ../rules/ethernet.ts. */
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type BitsPanel, type FormulaPanel, type LaneBar, type Panel, type Seg, type TablePanel, type Tone } from '../picture.ts'
 import { given, num, tex } from '../access/say.ts'

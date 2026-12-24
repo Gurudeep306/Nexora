@@ -1,4 +1,4 @@
-/* Ethernet and switches, chapter 5: loops and the spanning tree, from ../rules/ethernet.ts. */
+/* Ethernet and switches, chapter 6: loops and the spanning tree, from ../rules/ethernet.ts. */
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type MapPacket, type Panel, type TablePanel, type Tone } from '../picture.ts'
 import { and, count } from '../access/say.ts'

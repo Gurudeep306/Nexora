@@ -1,6 +1,6 @@
 /*
   Computer Networks, rules of keys: who can open what, how many keys a group needs, RSA and Diffie-Hellman with small
-  numbers. No drawing here. Compared with content/gate-notes/_checks/cn/ch12_keys.py's way of working by tests/network-security.test.js.
+  numbers. No drawing here. Compared with content/gate-notes/_checks/cn/ch13_keys.py's way of working by tests/network-security.test.js.
 */
 export type Person = 'Asha' | 'Ben'
 export interface Key { of: Person; kind: 'public' | 'private' }

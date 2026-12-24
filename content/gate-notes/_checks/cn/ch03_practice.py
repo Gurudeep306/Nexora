@@ -5,7 +5,7 @@ import os
 from _lib_link import *  # noqa: F403
 from cnlib import ROOT
 
-Q = {q["id"]: q for q in json.load(open(os.path.join(ROOT, "content/gate-notes/cn/03-flow-control/practice.json"), encoding="utf-8"))}
+Q = {q["id"]: q for q in json.load(open(os.path.join(ROOT, "content/gate-notes/cn/03-framing-and-errors/practice.json"), encoding="utf-8"))}
 DONE = set()
 
 
@@ -26,55 +26,59 @@ def right(n, good):
     return [o["l"] for o in Q[f"nx-cn-03-{n}"]["options"] if good(o["t"].replace("`", ""))]
 
 
-def bits_after(w, extra):
-    """The bits for a window and what must stay free beside it."""
-    return bits_for(w + extra)
-
-
 # 1
-key("01-q01", float(100 * 3 / cycle(3, F(1, 2), 4)))
-key("01-q02", 900 * 1000 / (8 + 2 * F(7, 10) + F(6, 10)))
-size = next(b for b in range(1, 9999) if F(b, 16) / cycle(F(b, 16), 0, 25) >= F(6, 10))
-key("01-q03", *right("01-q03", lambda t: t == f"{size // 8} bytes"))
-key("01-q04", next(d for d in range(2000, 0, -1) if F(3) / cycle(3, 0, F(d, 200)) >= F(1, 4)))
-key("01-q05", float(100 / (1 + 2 * F(6, 10) * 3 * 2 / 4)))
-use = lambda d, R, L: 1 / (1 + 2 * F(d * R, L))  # noqa: E731
-assert use(5, 1, 2) > use(5, 1, 1) < use(4, 1, 1) and use(5, 2, 1) < use(5, 1, 1)
-key("01-q06", ["A", "C"])
-key("01-q07", 150 / (F(8, 10) * F(3, 4)))
-assert bits_for(1 + 1) == 1 and confusion(1, 1, 1)
-key("01-q08", ["A", "B", "D"])
+key("01-q01", int(F(8800, 1 + 8 + 1 + 1) * 10))
+key("01-q02", F(6400, 8) * F(60, 64))
+assert F(19, 2) * F(4, 100) < F(1, 2) and F(2, 10) == F(20, 100)
+key("01-q03", ["A", "C", "D"])
+key("01-q04", *right("01-q04", lambda t: t == "".join("0" if c in (1, 2, 5) else "1" for c in range(1, 7))))
+key("01-q05", 80 * F(5, 4))
 # 2
-key("02-q01", 100 * busy(6, 2, 14))
-key("02-q02", next(w for w in range(1, 99) if w * F(5) / cycle(5, F(1, 2), 60) >= F(1, 2)))
-key("02-q03", next(w for w in range(1, 99) if busy(w, 2, 9) == 1))
-grow = {"A": F(2), "B": F(2), "C": F(2, 2), "D": F(4)}
-key("02-q04", max(grow, key=grow.get))
-key("02-q05", bits_for(200 * 10**6 * 100 // 8))
-key("02-q06", bits_for(1 + 2 * 40))
-key("02-q07", cycle(2, 2, 19) / 2)
+key("02-q01", *right("02-q01", lambda t: t == stuff("1110111101", "011110")))
+assert "011110" in "0" + "1110111101" + "0"
+key("02-q02", len(stuff("0" + "1" * 41 + "0")))
+key("02-q03", 2 + len(byte_stuff("EEFAFBE")))
+key("02-q04", ["A", "B", "D"])  # ch03_tricks.py, byte_stuffing()
+key("02-q05", "C")
 # 3
-key("03-q01", len(go_back_n(8, 3, lambda k: k % 4 == 0, 1, 3)))
-key("03-q02", len(go_back_n(60, 5, lambda k: k == 7, 1, 3)) - 60)
-key("03-q03", float(63 * 4000 / cycle(2, 0, 250)))
-key("03-q04", float(100 * F(9, 10) / (1 + 9 * F(1, 10))))
-window = cycle(1, 0, 30)
-key("03-q05", bits_after(int(window), 1))
-largest = max(w for w in range(1, 9) if not confusion(8, w, 1))
-key("03-q06", *right("03-q06", lambda t: t == f"{100 * largest / cycle(1, 0, F(19, 2))}%"))
+key("03-q01", code_distance("000000 001111 110011 111100 101010".split()))
+six = ["000000", "111111"]
+assert most(detects, six) == 5 and most(corrects, six) == 2 and 2 + 3 + 1 == 6
+key("03-q02", ["A", "C", "D"])
+key("03-q03", max(4, 2))
+key("03-q04", ["A", "B", "C"])  # ch03_tricks.py, parity_checks()
+a, b = "1100101", "1011100"
+key("03-q05", *right("03-q05", lambda t: all(int(x) == int(y) ^ int(z) for x, y, z in zip(t, a, b))))
 # 4
-key("04-q01", max(s for s in range(1, 33) if not confusion(32, s, 12)))
-new = {i % 4 for i in range(3, 6)}
-assert new == {3, 0, 1} and confusion(4, 3, 3) and not confusion(4, 2, 2)
-key("04-q02", ["A", "B", "D"])
-w = next(w for w in range(1, 99) if busy(w, 8, 40) >= F(7, 10))
-key("04-q03", bits_after(w, w))
-largest = max(w for w in range(1, 17) if not confusion(16, w, w))
-key("04-q04", 100 * largest / cycle(1, 0, F(31, 2)))
-key("04-q05", len(go_back_n(60, 5, lambda k: k == 3, 1, 3)) - 60 - 1)
-p, a = F(5, 100), F(19, 2)
-three = [f"{round(float(100 * x), 2):g}%" for x in ((1 - p) / (1 + 2 * a), round((1 - p) / (1 + 2 * a * p), 3), 1 - p)]
-key("04-q06", *right("04-q06", lambda t: t == ", ".join(three)))
+key("04-q01", next(r for r in range(1, 9) if 2**r >= 32 + r + 1))
+key("04-q02", *right("04-q02", lambda t: t == hamming_encode("1100")))
+one = hamming_encode("0" * 11)
+two = hamming_encode("".join("1" if p == 13 else "0" for p in (3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15)))
+key("04-q03", distance(one, two))
+wrong = syndrome("1110111")
+key("04-q04", *right("04-q04", lambda t: t == flips("1110111", [wrong - 1])))
+code = [hamming_encode(format(v, "04b")) for v in range(16)]
+assert detects(code, 2) and len(set(code)) == 16
+key("04-q05", ["A", "C", "D"])
+# 5
+key("05-q01", *right("05-q01", lambda t: t == "111001" + crc("111001", "1011")))
+assert [crc("1" + "0" * p, "1011") for p in (5, 4, 3, 0)] == ["010", "001", "101", "011"]
+key("05-q02", *right("05-q02", lambda t: crc_ok(t, "1101")))
+g = poly(16, 15, 2, 0)
+assert g.count("1") == 4 and len(g) == 17
+key("05-q03", ["A", "B", "C"])
+key("05-q04", 100 / 2**7)
+key("05-q05", *right("05-q05", lambda t: crc_ok(t, "1001")))
+# 6
+key("06-q01", *right("06-q01", lambda t: int(t, 16) == checksum([0xB7, 0x6A, 0x21], 8)))
+assert checksum([0b0101, 0b1110], 4) == 0b1011 and 15 - 0b1011 == 0b0100
+key("06-q02", ["A", "B", "C"])
+others = 0x1234
+while checksum([0x1C46, others]) != 0x24F9:
+    others = (others + 1) & 0xFFFF
+key("06-q03", *right("06-q03", lambda t: int(t, 16) == checksum([0x1C40, others])))
+key("06-q04", ["A", "C", "D"])
+key("06-q05", "A")
 
 assert DONE == set(Q), set(Q) - DONE
 print(len(DONE), "practice answers worked out")

@@ -1,27 +1,7 @@
 {
- "kind": "network",
- "view": "routing/trace",
- "title": "Tables that somebody typed",
- "hint": "The packet does what the tables say, not what is sensible.",
- "data": {
-  "nets": [
-   {
-    "name": "Four",
-    "lines": [
-     "A B",
-     "B C",
-     "C D",
-     "A D"
-    ]
-   }
-  ],
-  "from": "A",
-  "to": "D",
-  "next": {
-   "A": "B",
-   "B": "C",
-   "C": "D"
-  },
-  "ttl": 6
- }
+  "kind": "network",
+  "view": "packets/trace",
+  "title": "Traceroute makes packets die",
+  "hint": "Send pings: the last answer has another type.",
+  "data": {}
 }

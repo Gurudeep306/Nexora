@@ -1,31 +1,18 @@
 {
- "kind": "network",
- "view": "routing/loss",
- "title": "Two routers believe each other",
- "hint": "The marked links form the loop.",
- "data": {
-  "nets": [
-   {
-    "name": "Line of three",
-    "lines": [
-     "A B",
-     "B C"
+  "kind": "network",
+  "view": "packets/count",
+  "title": "How many fragments?",
+  "hint": "Try 2,776 bytes over an MTU of 1,400.",
+  "data": {
+    "total": [
+      "3820",
+      "2776",
+      "1500"
+    ],
+    "mtu": [
+      1400,
+      1500,
+      620
     ]
-   },
-   {
-    "name": "Line of four",
-    "lines": [
-     "A B",
-     "B D",
-     "D C"
-    ]
-   }
-  ],
-  "to": "C",
-  "lost": [
-   "B",
-   "C"
-  ],
-  "rule": "none"
- }
+  }
 }

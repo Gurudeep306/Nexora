@@ -149,12 +149,12 @@ test('cutting and joining: the table is what the routers send', async () => {
   for (const lost of [false, true]) sound(P.joinPiecesLesson(3820, 1020, lost), `lost: ${lost}`)
 })
 
-test('every figure file of chapters 6 and 7 runs on everything it offers', async () => {
+test('every figure file of chapters 7 and 8 runs on everything it offers', async () => {
   const fs = require('node:fs')
   const path = require('node:path')
   const { offered } = await import('../client/src/motion/compiler/view.ts')
   const dir = path.join(__dirname, '../content/gate-notes/cn/machines')
-  const files = fs.readdirSync(dir).filter((f) => /^cn-0[67]-/.test(f))
+  const files = fs.readdirSync(dir).filter((f) => /^cn-0[78]-/.test(f))
   assert.ok(files.length > 50)
   for (const f of files) {
     const spec = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))

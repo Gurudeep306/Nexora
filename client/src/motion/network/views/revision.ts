@@ -1,4 +1,4 @@
-/* The figures of chapter 14, Revision (docs/ui/network-figures.md). They bring rules of several chapters into one picture. */
+/* The figures of chapter 15, Revision (docs/ui/network-figures.md). They bring rules of several chapters into one picture. */
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type Panel, type PlotPanel, type TablePanel, type Tone } from '../picture.ts'
 import { minFrame, pureAloha, slottedAloha } from '../rules/access.ts'

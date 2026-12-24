@@ -129,7 +129,7 @@ its events into steps. A number that stands in a view as a literal, and is not p
 a step without a reason, too long titles or reasons, more than 14 steps, two `now` machines in one panel, a packet at a machine or link that is not there,
 an act that does not exist, a task that refuses its own answer or accepts a second one.
 
-Look at a figure while you write it: `npm run client:dev`, then `/viz-lab?machine=cn/cn-03-run`.
+Look at a figure while you write it: `npm run client:dev`, then `/viz-lab?machine=cn/cn-04-run`.
 
 ## Tests
 

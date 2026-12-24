@@ -1,4 +1,4 @@
-/* Chapter 15, lesson 4: many signals on one line, by frequency and by time. */
+/* Chapter 2, lesson 4: many signals on one line, by frequency and by time. */
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type Bar, type BitsPanel, type LaneBar, type LanesPanel, type LinePanel } from '../picture.ts'
 import { fdm, frame } from '../rules/physical.ts'

@@ -1,14 +1,102 @@
 [
-  {"id": "relax-step", "name": "One step of Dijkstra", "tex": "D(v) = \\min\\{D(v),\\ D(u) + c(u, v)\\}", "when": "u has just become final and no cost is negative", "wrong": "c(u, v) alone: forgets the way to u", "lesson": "shortest-paths", "derive": "fig-dijkstra", "example": "ex-dijkstra"},
-  {"id": "flood-copies", "name": "Copies of one flood", "tex": "2E - N + 1", "when": "each router sends the first copy once, on all links but the one it came by", "wrong": "E: one per link is right only without circles", "lesson": "flooding", "derive": "fig-copies", "example": "ex-copies"},
-  {"id": "flood-hop-limit", "name": "Copies in hop k without memory", "tex": "g(g - 1)^{k - 1}", "when": "every router has g links and nobody remembers old packets", "wrong": "g^k: also sends back on the link the copy came by", "lesson": "flooding", "derive": "fig-flood-limit", "example": "ex-hops"},
-  {"id": "bellman-ford", "name": "Bellman-Ford equation", "tex": "D_x(y) = \\min_v \\{c(x, v) + D_v(y)\\}", "when": "the vectors and link costs belong to the same moment", "wrong": "min D_v(y): forgets the link to the neighbour", "lesson": "distance-vector", "derive": "fig-equation", "example": "ex-update"},
-  {"id": "dv-rounds", "name": "Rounds until the tables are final", "tex": "\\text{links of the slowest best path} - 1 \\le N - 2", "when": "routers start with their own links and exchange in rounds", "wrong": "N - 1: counts a round for the own links, right only when tables start empty", "lesson": "distance-vector", "derive": "fig-rounds", "example": "ex-rounds"},
-  {"id": "count-per-round", "name": "The count to infinity", "tex": "\\text{smallest cost after } k \\text{ rounds} = \\text{smallest at the break} + k", "when": "all links left cost 1, the destination is cut off, and no infinity is reached", "wrong": "+ 2k: each router adds 2, but only every second round", "lesson": "count-to-infinity", "derive": "fig-count", "example": "ex-count"},
-  {"id": "loop-probability", "name": "Probability of a loop", "tex": "\\frac{r_P}{r_P + r_Q}", "when": "both send at random times, independent of each other; P holds the old number", "wrong": "r_Q / (r_P + r_Q): the case in which the news is first", "lesson": "count-to-infinity", "derive": "fig-first", "example": "ex-first"},
-  {"id": "link-state-copies", "name": "Copies of all link state floods", "tex": "N(2E - N + 1)", "when": "every router floods one packet once", "wrong": "2E - N + 1: a single flood", "lesson": "link-state", "derive": "fig-map", "example": "ex-square"},
-  {"id": "database-size", "name": "Entries in the link state database", "tex": "2E", "when": "each router lists its own links", "wrong": "E: both ends of a link name it", "lesson": "link-state", "derive": "fig-map", "example": "ex-database"},
-  {"id": "designated-router", "name": "Pairs on a LAN with a designated router", "tex": "(n - 1) + (n - 2) = 2n - 3", "when": "there is a designated router and one backup", "wrong": "2(n - 1): counts the pair of the two twice", "lesson": "routing-protocols", "derive": "fig-lan", "example": "ex-designated"},
-  {"id": "level-rows", "name": "Rows of a table with areas", "tex": "m + (a - 1)", "when": "a areas of m networks, one row for each other area", "wrong": "m + a: counts the own area twice", "lesson": "routing-protocols", "derive": "fig-levels", "example": "ex-levels"},
-  {"id": "best-areas", "name": "The best number of areas", "tex": "a = \\sqrt{n},\\quad \\text{rows} \\ge 2\\sqrt{n} - 1", "when": "n networks, two levels, equal areas; try the divisors beside the root", "wrong": "n / 2: large areas save little", "lesson": "routing-protocols", "derive": "fig-best-areas", "example": "ex-best-areas"}
+  {
+    "id": "header-length",
+    "name": "Header and data of an IPv4 packet",
+    "tex": "H = 4 \\times \\text{HLEN}, \\quad D = \\text{total length} - H",
+    "when": "every IPv4 packet; H is 20 to 60 bytes",
+    "wrong": "D = total length − HLEN: HLEN counts words of 4 bytes",
+    "lesson": "ip-header",
+    "derive": "fig-fields",
+    "example": "ex-fields"
+  },
+  {
+    "id": "record-route",
+    "name": "Addresses in Record Route",
+    "tex": "\\left\\lfloor \\frac{60 - 20 - 3}{4} \\right\\rfloor = 9",
+    "when": "no other option is in the header",
+    "wrong": "40 / 4 = 10: forgets the 3 bytes of the option itself",
+    "lesson": "ip-header",
+    "derive": "fig-options",
+    "example": "ex-options-full"
+  },
+  {
+    "id": "ttl-at-target",
+    "name": "TTL at the target",
+    "tex": "\\text{TTL} = \\text{TTL}_0 - r",
+    "when": "r routers are on the way; the target does not lower it",
+    "wrong": "counting switches as well",
+    "lesson": "ip-header",
+    "derive": "fig-loop",
+    "example": "ex-ttl"
+  },
+  {
+    "id": "header-checksum",
+    "name": "Header checksum",
+    "tex": "C = \\mathtt{ffff} - \\textstyle\\sum \\text{(16-bit words, carries added at the end)}",
+    "when": "the place of the checksum counts as 0; header only",
+    "wrong": "dropping the carry",
+    "lesson": "ip-header",
+    "derive": "fig-checksum",
+    "example": "ex-checksum"
+  },
+  {
+    "id": "fragment-count",
+    "name": "Number of fragments",
+    "tex": "n = 1 + \\left\\lceil \\frac{D - (M - H)}{s} \\right\\rceil, \\quad s = 8 \\left\\lfloor \\frac{M - H}{8} \\right\\rfloor",
+    "when": "D > M − H, one link; for several links count each piece again",
+    "wrong": "⌈D / s⌉: one too many when the last piece can hold the rest",
+    "lesson": "fragmentation",
+    "derive": "fig-count",
+    "example": "ex-count"
+  },
+  {
+    "id": "fragment-offset",
+    "name": "Fragment offset",
+    "tex": "\\text{offset} = \\frac{\\text{data bytes before the piece}}{8}",
+    "when": "counted from the start of the original data, also after a second cut",
+    "wrong": "the byte position itself",
+    "lesson": "fragmentation",
+    "derive": "fig-cut",
+    "example": "ex-cut"
+  },
+  {
+    "id": "fragment-bytes",
+    "name": "First and last byte of a fragment",
+    "tex": "\\text{first} = 8 \\times \\text{offset}, \\quad \\text{last} = \\text{first} + \\text{total length} - 4\\,\\text{HLEN} - 1",
+    "when": "bytes are numbered from 0",
+    "wrong": "leaving out the − 1, or taking 20 for a longer header",
+    "lesson": "fragmentation",
+    "derive": "fig-read",
+    "example": "ex-read-hlen"
+  },
+  {
+    "id": "useful-rate",
+    "name": "Useful rate behind fragmentation",
+    "tex": "\\frac{\\text{application data}}{S + nH} \\times R",
+    "when": "S is the segment with its TCP header; the pieces cross the slowest link, of rate R",
+    "wrong": "counting one IP header in place of n",
+    "lesson": "fragmentation",
+    "derive": "fig-cost",
+    "example": "ex-cost"
+  },
+  {
+    "id": "lease-timers",
+    "name": "DHCP timers",
+    "tex": "T_1 = \\frac{1}{2} L, \\quad T_2 = \\frac{7}{8} L",
+    "when": "the server sends no other values",
+    "wrong": "waiting for the end of the lease",
+    "lesson": "dhcp",
+    "derive": "fig-lease",
+    "example": "ex-lease"
+  },
+  {
+    "id": "tunnel-mtu",
+    "name": "Room in an IPv6 tunnel",
+    "tex": "\\text{IPv6 packet} \\le M_{\\text{IPv4}} - 20",
+    "when": "the outer IPv4 header has no options",
+    "wrong": "subtracting only the IPv6 header",
+    "lesson": "ipv6",
+    "derive": "fig-tunnel",
+    "example": "ex-tunnel"
+  }
 ]

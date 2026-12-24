@@ -1,7 +1,0 @@
-{
-  "kind": "network",
-  "view": "addressing/hops",
-  "title": "Three routers, three small decisions",
-  "hint": "The table belongs to the router that has the packet.",
-  "data": {}
-}

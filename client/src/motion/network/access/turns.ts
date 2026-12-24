@@ -1,4 +1,4 @@
-/* Medium access, chapter 4: taking turns. Polling and the token ring, from ../rules/access.ts. */
+/* Medium access, chapter 5: taking turns. Polling and the token ring, from ../rules/access.ts. */
 import { motion } from '../../record.ts'
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type LaneBar, type Panel, type TimePanel } from '../picture.ts'

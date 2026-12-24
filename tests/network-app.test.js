@@ -11,7 +11,7 @@ const root = path.join(__dirname, '..');
 const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href);
 
 const dir = path.join(root, 'content/gate-notes/cn/machines');
-const files = () => fs.readdirSync(dir).filter((f) => f.startsWith('cn-11-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
+const files = () => fs.readdirSync(dir).filter((f) => f.startsWith('cn-12-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
 
 test('every figure of the chapter fits a phone, explains each step and moves cleanly, for all it offers', async () => {
   const [{ views: apps }, { views: stories }] = await Promise.all([load('network/views/apps.ts'), load('network/views/story.ts')]);

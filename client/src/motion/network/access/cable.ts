@@ -1,5 +1,5 @@
 /*
-  Medium access, chapter 4: hosts on one cable, in space and time. Every start,
+  Medium access, chapter 5: hosts on one cable, in space and time. Every start,
   stop and collision comes from ../rules/access.ts; this file only says what
   happened and why.
 */

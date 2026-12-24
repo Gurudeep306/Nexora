@@ -1,4 +1,4 @@
-/* Chapter 15, lesson 3: bits on a carrier wave, constellations, and a voice as bits. */
+/* Chapter 2, lesson 3: bits on a carrier wave, constellations, and a voice as bits. */
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type PlotPanel } from '../picture.ts'
 import { curve, gap, keyed, nearest, quantize, sine, square, stars, type Key, type Pt, type Star } from '../rules/physical.ts'

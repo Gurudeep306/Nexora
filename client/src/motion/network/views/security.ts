@@ -1,5 +1,5 @@
 /*
-  Nexora Motion, network: the pictures of chapter 12 (security). The work is in
+  Nexora Motion, network: the pictures of chapter 13 (security). The work is in
   ../security/. How to write one: docs/ui/network-figures.md.
 */
 import type { Views } from '../../compiler/view.ts'

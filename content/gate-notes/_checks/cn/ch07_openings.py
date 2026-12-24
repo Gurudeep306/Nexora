@@ -1,21 +1,31 @@
 """Chapter 7: the numbers in the openings, the stories and the hand-made examples of the lessons, worked out again."""
+import os
+import sys
 
-# IP header: what 4 bits can count, and a turned number that adds up to all ones.
-assert 15 * 1 < 20 and 15 * 4 == 60 and 20 // 4 == 5 and 4 + 7 + 2 == 13
-assert all(x + (x ^ 0xFFFF) == 0xFFFF for x in range(0, 65536, 97))
+sys.path.insert(0, os.path.dirname(__file__))
+from _lib_ip import aggregate, dot, net  # noqa: E402
 
-# Fragmentation: 4000 bytes by hand, then a second cut at 820; ping with 1472; the room for two MTUs.
-data = 4000 - 20
-room = (1500 - 20) // 8 * 8
-starts = list(range(0, data, room))
-assert (data, room, starts, data - starts[-1]) == (3980, 1480, [0, 1480, 2960], 1020)
-assert [s // 8 for s in starts] == [0, 185, 370]
-assert (820 - 20) // 8 * 8 == 800 and 1480 + 800 == 2280 < 2960
-assert 1472 + 8 + 20 == 1500 and 1500 - 8 == 1492 and (1400 - 20) // 8 * 8 == 1376
-assert 2**16 // 2**13 == 8
+# IP addresses: a row for every device, and why there are 2^32 addresses.
+assert 10 * 10**9 * 10 == 100 * 10**9
+assert 2**32 == 4294967296 and 2**8 - 1 == sum(2**i for i in range(8)) == 255
+assert dot(int("11000000101010000000000100001010", 2)) == "192.168.1.10"
 
-# ARP, DHCP, IPv6: lists typed by hand, and how long the numbers are.
-assert 200 * 199 == 39800
-assert 300 * 4 == 1200 and 2**8 - 2 == 254 < 300
-assert len(str(2**128)) == 39 and len(str(2**32)) == 10 and 2**64 > 2**32 and 2**32 < 8 * 10**9
+# Subnetting: one question a minute from every host; sixteen addresses cut twice.
+assert 2**16 - 2 == 65534 and round(65534 / 60) == 1092
+assert [2**s * (2 ** (4 - s) - 2) for s in range(3)] == [14, 12, 8]
+assert (2**4, 2**12 - 2, 2**8, 2**8 - 2) == (16, 4094, 256, 254)
+assert net("172.16.2.7", 24) == "172.16.2.0" and net("172.16.2.7", 16) == "172.16.0.0"
+
+# CIDR: 2000 machines in three sizes.
+assert 65536 - 2002 == 63534 and round(100 * 63534 / 65536) == 97 and 8 * 254 == 2032 >= 2000
+assert 2**10 < 2002 <= 2**11 and len({format(i, "08b")[:5] for i in range(200, 208)}) == 1
+assert list(aggregate([f"198.51.{i}.0/24" for i in range(200, 208)])) == ["198.51.200.0/21"]
+assert [i for i in range(16) if i % 4 == 0] == [0, 4, 8, 12] and 4000 + 2 <= 2**12 and 2**15 == 32768
+
+# Address assignment: twenty phones pick from 254 numbers; a school with 700 devices.
+free = 1
+for i in range(20):
+    free *= 1 - i / 254
+assert round(100 * (1 - free)) == 54
+assert 2**9 < 702 <= 2**10 and 32 - 10 == 22
 print("the openings of chapter 7 are right")

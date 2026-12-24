@@ -1,4 +1,4 @@
-/* The figures of chapter 6, IP addressing (docs/ui/network-figures.md). The pictures are made in ../ip/. */
+/* The figures of chapter 7, IP addressing (docs/ui/network-figures.md). The pictures are made in ../ip/. */
 import { view, type Task, type Views } from '../../compiler/view.ts'
 import { alignLesson, joinLesson, maskLesson, rangeLesson, readNeeds, readRoutes, routeLesson, sameLesson, shareLesson } from '../ip/addressing.ts'
 import { deviceLesson, handsLesson, hopsLesson, needLesson, patternsLesson, toBitsLesson, writeLesson, type Hand, type Setup } from '../ip/making.ts'

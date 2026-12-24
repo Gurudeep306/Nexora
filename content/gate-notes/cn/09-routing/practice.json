@@ -1,0 +1,1193 @@
+[
+ {
+  "id": "nx-cn-09-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these does a router do as part of **forwarding** a packet?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Look up the destination address in its table"
+   },
+   {
+    "l": "B",
+    "t": "Send its distance vector to a neighbour"
+   },
+   {
+    "l": "C",
+    "t": "Write a new next hop after a cheaper way was found"
+   },
+   {
+    "l": "D",
+    "t": "Lower the TTL by one"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "Forwarding is work for the packet in hand: look up its destination, lower its TTL, move it to a link.",
+   "Sending vectors and running a shortest path algorithm change the table for all later packets. That is routing."
+  ],
+  "concept": "Forwarding reads the table, routing writes it.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The new entry is used by later packets; the packet in hand did not need it."
+   }
+  ],
+  "blocks": [
+   "fig-forward",
+   "trick-one-packet"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What must every router have to forward packets to a distant network?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A running routing protocol"
+   },
+   {
+    "l": "B",
+    "t": "A matching entry in its forwarding table"
+   },
+   {
+    "l": "C",
+    "t": "A map of the whole network"
+   },
+   {
+    "l": "D",
+    "t": "The list of all routers on the way"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The lookup needs an entry that matches the destination.",
+   "The entry may be typed by hand, so no protocol is needed, and it names only the next hop, so neither the map nor the whole way is needed."
+  ],
+  "concept": "A router needs a table, not a routing protocol.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Static entries are enough."
+   },
+   {
+    "answer": "C",
+    "why": "A map helps to work out a table; forwarding does not use it."
+   }
+  ],
+  "blocks": [
+   "ex-who"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "For destination Z the next hops are: P → Q, Q → R, R → Z, S → T, T → S, U → P. From which routers does a packet for Z arrive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P"
+   },
+   {
+    "l": "B",
+    "t": "U"
+   },
+   {
+    "l": "C",
+    "t": "S"
+   },
+   {
+    "l": "D",
+    "t": "T"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Follow the arrows: P → Q → R → Z arrives, and U → P joins that chain.",
+   "S and T point at each other. A packet at either of them circles until its TTL is 0."
+  ],
+  "concept": "A chain that reaches the destination delivers; a ring does not.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "S sends to T, and T sends back to S."
+   }
+  ],
+  "blocks": [
+   "fig-trace",
+   "trick-arrows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For destination D the next hops are A → B, B → C, C → A. A sends a packet that may cross exactly 8 links before it is thrown away. How many times does it arrive at B?",
+  "answer": 3,
+  "solution": [
+   "The packet visits B, C, A, B, C, A, B, C.",
+   "B stands at places 1, 4 and 7 of these eight arrivals."
+  ],
+  "concept": "A loop repeats with the length of the ring.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "8 divided by 3 is 2 full rounds, but the third round has begun and passes B first."
+   }
+  ],
+  "blocks": [
+   "ex-trace-loop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All links A–B, B–C, C–D and A–D work. For destination D the tables say A → B, B → C, C → B. Exactly one entry may be changed. Which change lets packets from A, B **and** C arrive?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A → D"
+   },
+   {
+    "l": "B",
+    "t": "B → A"
+   },
+   {
+    "l": "C",
+    "t": "C → D"
+   },
+   {
+    "l": "D",
+    "t": "None: two entries must change"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "B and C point at each other, so one of these two entries must change, and the other must then lead to D.",
+   "With C → D the chain is A → B → C → D, and all three arrive.",
+   "B → A gives A → B → A, a new ring. A → D helps only A."
+  ],
+  "concept": "To break a ring, one of its routers must point out of it, towards the destination.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Packets from B and C still circle."
+   },
+   {
+    "answer": "B",
+    "why": "Now A and B form the ring."
+   }
+  ],
+  "blocks": [
+   "trick-arrows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Links and costs: A–B 3, A–C 1, B–C 1, B–D 2, C–D 6, D–E 2, C–E 8. What is the cost of the shortest path from A to E?",
+  "answer": 6,
+  "solution": [
+   "C is final at 1, then B at 1 + 1 = 2.",
+   "D is 2 + 2 = 4 over B, better than 1 + 6 = 7 over C.",
+   "E is 4 + 2 = 6, better than 1 + 8 = 9."
+  ],
+  "concept": "The path with more links can be the cheaper one.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "A – C – E has fewer links, but C–E alone costs 8."
+   },
+   {
+    "answer": 7,
+    "why": "This starts with the direct link A–B of cost 3 instead of A – C – B."
+   }
+  ],
+  "blocks": [
+   "fig-dijkstra"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Links and costs: S–A 5, S–B 2, A–B 2, A–C 1, B–C 7, C–D 1, B–D 9. Dijkstra starts at S. In which order do the routers become final?",
+  "options": [
+   {
+    "l": "A",
+    "t": "S, A, B, C, D"
+   },
+   {
+    "l": "B",
+    "t": "S, B, A, C, D"
+   },
+   {
+    "l": "C",
+    "t": "S, B, C, A, D"
+   },
+   {
+    "l": "D",
+    "t": "S, B, A, D, C"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Final costs: B 2, A 2 + 2 = 4, C 4 + 1 = 5, D 5 + 1 = 6.",
+   "The order is the order of these costs."
+  ],
+  "concept": "Routers become final in the order of their final costs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This sorts by the direct links and first guesses, not by the final costs."
+   },
+   {
+    "answer": "C",
+    "why": "C is 9 over B, but A is cheaper than that and is closed first."
+   }
+  ],
+  "blocks": [
+   "trick-cost-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 2, A–C 3, C–D 1, B–D 4, D–E 2, B–E 5. In the forwarding table of A, how many of the four destinations B, C, D and E have the next hop C?",
+  "answer": 3,
+  "solution": [
+   "Costs from A: B 2, C 3, D 3 + 1 = 4 over C, E 4 + 2 = 6 over D.",
+   "The paths to C, D and E begin with A–C."
+  ],
+  "concept": "The table keeps the first router of each shortest path.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "E over B costs 7, over C and D only 6, so E counts too."
+   }
+  ],
+  "blocks": [
+   "ex-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 4, A–C 1, B–C 2, B–D 6, C–D 9, D–E 1, B–E 8. Every router sends to every other one over shortest paths. How many links are never used?",
+  "answer": 3,
+  "solution": [
+   "A–B: around it A – C – B costs 3 < 4. C–D: around it C – B – D costs 8 < 9. B–E: around it B – D – E costs 7 < 8.",
+   "The other four links beat every way around them."
+  ],
+  "concept": "A link is never used exactly when its own ends have a cheaper way.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "One of the three circles was not tested."
+   }
+  ],
+  "blocks": [
+   "trick-own-ends",
+   "fig-idle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Links and costs: A–B 3, A–C 7, C–D 2, B–D 5, B–C x. For which values of x is the link B–C **never** used?",
+  "options": [
+   {
+    "l": "A",
+    "t": "6"
+   },
+   {
+    "l": "B",
+    "t": "7"
+   },
+   {
+    "l": "C",
+    "t": "8"
+   },
+   {
+    "l": "D",
+    "t": "10"
+   }
+  ],
+  "answer": [
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Around B–C: over A 3 + 7 = 10, over D 5 + 2 = 7. The best is 7.",
+   "Never used means x > 7. At x = 7 both ways cost the same, and the link can be used."
+  ],
+  "concept": "Compare with the best way around, strictly.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "At a tie the link lies on a shortest path."
+   }
+  ],
+  "blocks": [
+   "ex-tie",
+   "ex-when-unused"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A network has 6 routers and 9 links. One router floods a packet with a sequence number: each router sends the first copy it gets on all links but the one it came by, and drops every later copy. How many copies are sent?",
+  "answer": 13,
+  "solution": [
+   "All link ends: 2 · 9 = 18.",
+   "Five routers spare the link the packet came by: 18 − 5 = 13."
+  ],
+  "concept": "One flood costs 2E − N + 1 copies.",
+  "common_wrong": [
+   {
+    "answer": 18,
+    "why": "This lets every router send back where the packet came from."
+   },
+   {
+    "answer": 9,
+    "why": "One per link holds only when there is no circle."
+   }
+  ],
+  "blocks": [
+   "fig-copies"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a connected network of 8 routers one flood, in which every router forwards the packet once and never back, costs 15 copies. How many links does the network have?",
+  "answer": 11,
+  "solution": [
+   "15 = 2E − 8 + 1, so 2E = 22.",
+   "Check: a tree has 7 links and 7 copies; 4 links more add 8 copies."
+  ],
+  "concept": "Use 2E − N + 1 backwards.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "This takes one copy per link."
+   }
+  ],
+  "blocks": [
+   "trick-tree-plus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these make sure that a flood ends in a network with circles?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Source and sequence number in the packet, remembered by the routers"
+   },
+   {
+    "l": "B",
+    "t": "Never sending a copy back on the link it came by"
+   },
+   {
+    "l": "C",
+    "t": "A hop limit in the packet"
+   },
+   {
+    "l": "D",
+    "t": "Costs on all links"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A router that recognises an old packet drops it, so each router sends once.",
+   "A hop limit ends every copy after so many links.",
+   "Not sending back does not help in a ring: two copies run round it for ever. Link costs play no part in flooding."
+  ],
+  "concept": "A flood needs a memory or a hop limit.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It stops a copy from bouncing on one link, not from circling."
+   }
+  ],
+  "blocks": [
+   "fig-flood"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Every router has exactly 4 links. A packet is flooded with hop limit 3, and no router remembers old packets. How many copies are sent in all?",
+  "answer": 52,
+  "solution": [
+   "Hop 1: 4 copies. Each copy becomes 3 in the next hop.",
+   "Hop 2: 12, hop 3: 36. 4 + 12 + 36 = 52."
+  ],
+  "concept": "Without memory the copies multiply by g − 1.",
+  "common_wrong": [
+   {
+    "answer": 84,
+    "why": "This multiplies by 4 each time: a router would also send back."
+   },
+   {
+    "answer": 36,
+    "why": "Only the last hop."
+   }
+  ],
+  "blocks": [
+   "trick-multiply"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Links: A–B, B–C, C–D, A–E, D–E, D–F. A floods a packet. What is the smallest hop limit with which the packet reaches every router?",
+  "answer": 3,
+  "solution": [
+   "From A: B and E 1 link, C and D 2 links, F 3 links."
+  ],
+  "concept": "The hop limit must reach the farthest router.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "This goes A – B – C – D – F; over E it is one link shorter."
+   }
+  ],
+  "blocks": [
+   "ex-limit-ring"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-04-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Router R has links to X (cost 1), Y (cost 3) and Z (cost 6). X reports T 8 and U 9, Y reports T 5 and U 6, Z reports T 1 and U 5. Which statements about R's new table are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The cost to T is 7"
+   },
+   {
+    "l": "B",
+    "t": "The next hop to T is X"
+   },
+   {
+    "l": "C",
+    "t": "The cost to U is 9"
+   },
+   {
+    "l": "D",
+    "t": "The next hop to U is Z"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "T: 1 + 8 = 9, 3 + 5 = 8, 6 + 1 = 7. The smallest is 7, through Z.",
+   "U: 1 + 9 = 10, 3 + 6 = 9, 6 + 5 = 11. The smallest is 9, through Y."
+  ],
+  "concept": "Add the link to each report, then take the smallest.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "X is the nearest neighbour, but its way to T costs 9."
+   },
+   {
+    "answer": "D",
+    "why": "Z reports the smallest number for U, but the link to Z costs 6."
+   }
+  ],
+  "blocks": [
+   "fig-update"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Router R has links to X (cost 9) and to Y (cost 2). Y reports that it reaches X at cost 4. What cost does R store for the destination X?",
+  "answer": 6,
+  "solution": [
+   "X is a destination like any other: min(9 + 0, 2 + 4).",
+   "The way over Y costs 6, less than the direct link."
+  ],
+  "concept": "The link to a neighbour need not be the best way to it.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The direct link is only one of the two offers."
+   }
+  ],
+  "blocks": [
+   "ex-update"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 1, B–C 2, C–D 1, D–E 2, E–F 1, A–F 20. At the start each router knows only its own links. In each round all routers exchange vectors and update. After how many rounds have all tables reached their final costs?",
+  "answer": 4,
+  "solution": [
+   "The best path from A to F is the long way round: cost 7 with 5 links.",
+   "It needs 5 − 1 = 4 rounds. All other best paths have fewer links."
+  ],
+  "concept": "Costs choose the path, its number of links gives the time.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This counts the round in which nothing changes, or forgets that own links are known at the start."
+   }
+  ],
+  "blocks": [
+   "trick-links-minus-one",
+   "ex-late"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Links and costs: A–B 1, A–D 8, B–C 1, B–D 5, C–D 1. At the start each router knows only its own links. What cost to D does A hold after the **first** round?",
+  "answer": 6,
+  "solution": [
+   "In round 1, A uses B's vector from before the round, which says D 5.",
+   "min(8, 1 + 5) = 6. The final cost 3 comes in round 2."
+  ],
+  "concept": "In a round everybody uses the vectors from before it.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This uses the value that B writes in the same round."
+   },
+   {
+    "answer": 8,
+    "why": "B's direct link to D already gives a better offer."
+   }
+  ],
+  "blocks": [
+   "ex-same-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Five routers in a line: V–W 6, W–X 1, X–Y 1, Y–Z 1. The tables are stable. Then V–W falls to 1, and V and W change their entries at once. After how many rounds does Z hold its final cost to V?",
+  "answer": 3,
+  "solution": [
+   "W knows at once, X after round 1, Y after round 2, Z after round 3."
+  ],
+  "concept": "Good news runs one link in each round.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "W does not need a round: it is an end of the link."
+   }
+  ],
+  "blocks": [
+   "fig-change"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A – B – C is a line with unit costs. The link B–C breaks. B at once takes the best offer it remembers, A's old cost 2. Then both exchange vectors in rounds, with no split horizon and no value for infinity. What is the smaller of the two costs to C after 9 rounds?",
+  "answer": 11,
+  "solution": [
+   "Right after the break: A 2, B 3. The smaller one is 2.",
+   "It grows by 1 in each round: 2 + 9 = 11."
+  ],
+  "concept": "With unit links the smallest cost grows by 1 per round.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "This adds 2 per round. Each router adds 2, but only every second round."
+   }
+  ],
+  "blocks": [
+   "trick-smallest-plus",
+   "fig-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-05-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "RIP takes 16 as infinity. What is the price of such a small number?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Counting to infinity takes longer"
+   },
+   {
+    "l": "B",
+    "t": "No destination more than 15 hops away can be reached"
+   },
+   {
+    "l": "C",
+    "t": "Split horizon can no longer be used"
+   },
+   {
+    "l": "D",
+    "t": "Only 16 routers can be neighbours of one router"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A count that starts after a break ends as soon as it reaches 16, so a small infinity is good for that.",
+   "But a true cost of 16 cannot be told from infinity: no path may have more than 15 hops."
+  ],
+  "concept": "A small infinity ends the count early and limits the size of the network.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is the other way round: a larger infinity makes the count longer."
+   }
+  ],
+  "blocks": [
+   "ex-sixteen"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P – Q – R is a line. P sends its vector at random times, on average every 20 seconds, Q on average every 60 seconds, both independent. The link Q–R fails and Q writes ∞. What is the probability that a loop forms between P and Q? (Give two decimals.)",
+  "answer": 0.75,
+  "solution": [
+   "P sends 3 times a minute, Q once.",
+   "The next message is from P with probability 3/4, and then Q believes the old number."
+  ],
+  "concept": "The probability is the share of the rate of the router with the old number.",
+  "common_wrong": [
+   {
+    "answer": 0.25,
+    "why": "This is the probability that Q is first, so that no loop forms."
+   }
+  ],
+  "blocks": [
+   "trick-first-wins"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-05-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "P – Q – R is a line with unit costs and no split horizon. At time 0 the link Q–R fails and Q writes ∞ for R. P sends its next vector at 12 s, Q at 7 s, and later each every 30 s. What do P and Q hold for R at 20 s?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P: ∞, Q: ∞"
+   },
+   {
+    "l": "B",
+    "t": "P: 2, Q: ∞"
+   },
+   {
+    "l": "C",
+    "t": "P: 4, Q: 3"
+   },
+   {
+    "l": "D",
+    "t": "P: 2, Q: 3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "At 7 s P hears ∞ from its only next hop and writes ∞.",
+   "At 12 s P itself says ∞. Nothing false is left."
+  ],
+  "concept": "If the news is first, there is no loop.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "This needs P's old vector before 7 s."
+   }
+  ],
+  "blocks": [
+   "ex-q-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-05-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Router R reaches T through X, and U and V through Y. X and Y are its only neighbours. Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With split horizon, the vector sent to Y contains T"
+   },
+   {
+    "l": "B",
+    "t": "With split horizon, the vector sent to X contains U and V"
+   },
+   {
+    "l": "C",
+    "t": "With split horizon, the vector sent to Y contains U"
+   },
+   {
+    "l": "D",
+    "t": "With poison reverse, the vector sent to Y contains U at cost ∞"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "With split horizon, the vector to a neighbour leaves out the routes that go through it.",
+   "To Y goes T, to X go U and V. Poison reverse sends the left-out ones too, at ∞."
+  ],
+  "concept": "The rule is applied for each neighbour alone.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "U is reached through Y, so Y must not hear it."
+   }
+  ],
+  "blocks": [
+   "ex-who-hears"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-05-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All links cost 1, and the routers use split horizon. In which network can the count to infinity still happen after the link to D breaks?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A–B, B–C, C–D"
+   },
+   {
+    "l": "B",
+    "t": "C–A, C–B, C–D"
+   },
+   {
+    "l": "C",
+    "t": "A–B, B–C, A–C, C–D"
+   },
+   {
+    "l": "D",
+    "t": "A–C, C–D"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A line and a star have no circle, so only loops of two routers could form, and split horizon stops these.",
+   "In C, A and B both reach D through C and may tell each other so. After the break they believe each other."
+  ],
+  "concept": "Split horizon does not stop loops of three routers.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Here every false offer would have to come back over the link it was heard on."
+   }
+  ],
+  "blocks": [
+   "trick-loop-of-two",
+   "ex-poison-triangle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-06-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The link state packets of a network are: P: Q 4, R 1. Q: P 4, R 2, S 5. R: P 1, Q 2, S 8. S: Q 5, R 8. What is the cost of the shortest path from P to S?",
+  "answer": 8,
+  "solution": [
+   "The links are P–Q 4, P–R 1, Q–R 2, Q–S 5, R–S 8.",
+   "From P: R 1, Q 1 + 2 = 3, S min(1 + 8, 3 + 5) = 8."
+  ],
+  "concept": "Draw the map from the packets, then run Dijkstra.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "P – R – S has fewer links but costs one more; so does P – Q – S."
+   }
+  ],
+  "blocks": [
+   "ex-packets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A link state network has 50 routers and 120 links. One link fails, and the network stays connected. Each of its two ends floods one new packet. In a flood each router sends the first copy on all working links but the one it came by. How many copies are sent in all?",
+  "answer": 378,
+  "solution": [
+   "119 links still work. One flood costs 2 · 119 − 50 + 1 = 189 copies.",
+   "Two floods: 378."
+  ],
+  "concept": "One flood costs 2E − N + 1 copies, with the links that still work.",
+  "common_wrong": [
+   {
+    "answer": 382,
+    "why": "This uses 120 links, also the broken one."
+   },
+   {
+    "answer": 189,
+    "why": "Only one of the two floods."
+   }
+  ],
+  "blocks": [
+   "fig-map"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-06-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "What does router R write into its link state packet?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The cost of its link to each neighbour"
+   },
+   {
+    "l": "B",
+    "t": "A sequence number"
+   },
+   {
+    "l": "C",
+    "t": "Its cost to every other router"
+   },
+   {
+    "l": "D",
+    "t": "Its next hop to every other router"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The packet holds what R sees itself: its neighbours and the cost of each link.",
+   "The sequence number tells new packets from old ones. Costs to far routers and next hops are results; each router computes them alone."
+  ],
+  "concept": "A link state packet holds facts about own links, no conclusions.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is a distance vector."
+   }
+  ],
+  "blocks": [
+   "trick-what-to-whom"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-06-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In link state routing, every router computes shortest paths on the whole map"
+   },
+   {
+    "l": "B",
+    "t": "In distance vector routing, a router sends its vector to all routers of the network"
+   },
+   {
+    "l": "C",
+    "t": "In link state routing, each router adds its own cost to a packet before it floods it on"
+   },
+   {
+    "l": "D",
+    "t": "In distance vector routing, a router does not know which links the network has"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "In link state, every router has the map and runs Dijkstra on it. In distance vector, a router hears only costs.",
+   "A distance vector goes to direct neighbours, not to all routers. A link state packet is passed on unchanged."
+  ],
+  "concept": "What is sent, to whom, and who computes.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Only link state packets go to all routers."
+   },
+   {
+    "answer": "C",
+    "why": "A change on the way would give different maps."
+   }
+  ],
+  "blocks": [
+   "ex-compare"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A network has 6 routers and 8 links. With distance vector, all tables are final after 4 rounds; in each round every router sends one vector to each neighbour. With link state, every router floods one packet, and each router forwards a packet once on all links but the one it came by. How many more messages does link state send than these 4 rounds?",
+  "answer": 2,
+  "solution": [
+   "Distance vector: 4 · 2 · 8 = 64.",
+   "Link state: 6 · (2 · 8 − 6 + 1) = 66."
+  ],
+  "concept": "A round costs 2E messages, a flood 2E − N + 1.",
+  "common_wrong": [
+   {
+    "answer": 34,
+    "why": "This counts only one vector per link and round."
+   }
+  ],
+  "blocks": [
+   "ex-count-both"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-07-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "OSPF messages are carried in UDP"
+   },
+   {
+    "l": "B",
+    "t": "BGP messages are carried in TCP"
+   },
+   {
+    "l": "C",
+    "t": "RIP measures a path by its number of hops"
+   },
+   {
+    "l": "D",
+    "t": "BGP floods link states between autonomous systems"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "RIP is distance vector over UDP, and its cost is the number of hops.",
+   "OSPF is link state and sits directly on IP. BGP runs over TCP, between autonomous systems."
+  ],
+  "concept": "RIP on UDP, BGP on TCP, OSPF on IP itself.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "OSPF has its own protocol number, 89, in the IP header."
+   },
+   {
+    "answer": "D",
+    "why": "BGP passes on paths of autonomous systems, not a map of links."
+   }
+  ],
+  "blocks": [
+   "fig-inside",
+   "trick-carriers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-07-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A RIP router hears a route from its only neighbour at t = 10 s. Then the neighbour dies without a word. The router uses the standard timeout of 180 s. At which time t (in seconds) does it mark the route as unreachable?",
+  "answer": 190,
+  "solution": [
+   "Each update starts the 180 s timer again. The last one came at 10 s.",
+   "10 + 180 = 190. Six updates in a row were missed."
+  ],
+  "concept": "A RIP route expires 180 s after the last update.",
+  "common_wrong": [
+   {
+    "answer": 180,
+    "why": "The timer starts at the last update, not at 0."
+   },
+   {
+    "answer": 40,
+    "why": "One missed update after 30 s is not enough."
+   }
+  ],
+  "blocks": [
+   "ex-rip-hops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-07-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An AS path “4 2 6 1” for a block of addresses is offered in turn to the autonomous systems 2, 3, 5 and 6. Which of them may use it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "only 3"
+   },
+   {
+    "l": "B",
+    "t": "only 2 and 6"
+   },
+   {
+    "l": "C",
+    "t": "only 3 and 5"
+   },
+   {
+    "l": "D",
+    "t": "all four"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "2 and 6 are in the list and refuse it.",
+   "3 and 5 are not, so they may use it if their policy allows."
+  ],
+  "concept": "An AS refuses a path that holds its own number.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "2 and 6 would send the packets in a circle."
+   }
+  ],
+  "blocks": [
+   "trick-own-name"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-07-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about BGP are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is used between autonomous systems"
+   },
+   {
+    "l": "B",
+    "t": "It always chooses the path with the fewest autonomous systems"
+   },
+   {
+    "l": "C",
+    "t": "An update carries the list of autonomous systems on the way"
+   },
+   {
+    "l": "D",
+    "t": "It sends its whole table every 30 seconds"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "BGP connects autonomous systems, and each update holds the path of systems on the way.",
+   "Local preference is compared before the length of the path. After the first exchange only changes are sent, because TCP delivers everything."
+  ],
+  "concept": "BGP: path vector, policy first, changes only.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A policy can prefer the longer path."
+   },
+   {
+    "answer": "D",
+    "why": "That is RIP."
+   }
+  ],
+  "blocks": [
+   "ex-policy",
+   "fig-paths"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-09-07-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A network has 64 networks in areas of equal size. A router keeps one row for each network of its own area and one row for each other area. What is the smallest possible number of rows?",
+  "answer": 15,
+  "solution": [
+   "With a areas: 64/a + a − 1 rows.",
+   "The two parts are equal at a = 8: 8 + 8 − 1 = 15. The neighbours a = 4 and a = 16 both give 19."
+  ],
+  "concept": "The table is smallest when area size and number of areas are equal.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "The own area needs no row of its own."
+   }
+  ],
+  "blocks": [
+   "trick-equal-parts"
+  ],
+  "source": "nexora"
+ }
+]

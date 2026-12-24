@@ -1,4 +1,4 @@
-/* Ethernet and switches, chapter 5: who sees a frame. Domains, a table that learns, counting ports, routers, VLANs, from ../rules/ethernet.ts. */
+/* Ethernet and switches, chapter 6: who sees a frame. Domains, a table that learns, counting ports, routers, VLANs, from ../rules/ethernet.ts. */
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type MapNode, type MapPacket, type MapPanel, type Panel, type TablePanel, type Tone } from '../picture.ts'
 import { and, count, given } from '../access/say.ts'

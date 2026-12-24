@@ -1,4 +1,4 @@
-/* Medium access, chapter 4: ALOHA, from one slot to the curve. The chances come from ../rules/access.ts. */
+/* Medium access, chapter 5: ALOHA, from one slot to the curve. The chances come from ../rules/access.ts. */
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type Panel, type PlotPanel, type Tone } from '../picture.ts'
 import { aloha, bestP, exactlyOne, patterns, pureAloha, slottedAloha } from '../rules/access.ts'

@@ -1,14 +1,31 @@
 {
-  "kind": "network",
-  "view": "tcp/count",
-  "title": "Every byte has a number",
-  "hint": "The numbers under the bar are byte numbers.",
-  "data": {
-    "first": 1001,
-    "sizes": [
-      400,
-      250,
-      350
+ "kind": "network",
+ "view": "routing/loss",
+ "title": "Two routers believe each other",
+ "hint": "The marked links form the loop.",
+ "data": {
+  "nets": [
+   {
+    "name": "Line of three",
+    "lines": [
+     "A B",
+     "B C"
     ]
-  }
+   },
+   {
+    "name": "Line of four",
+    "lines": [
+     "A B",
+     "B D",
+     "D C"
+    ]
+   }
+  ],
+  "to": "C",
+  "lost": [
+   "B",
+   "C"
+  ],
+  "rule": "none"
+ }
 }

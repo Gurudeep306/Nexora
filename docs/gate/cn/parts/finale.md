@@ -20,9 +20,9 @@ model does not have it yet.
 
 ## What was built (2026-12-24)
 
-Lesson `13-whole-journey/02-whole-network.md`, scene `cn-13-whole`: 23 acts, each a figure of its own
-(`cn-13-act-<name>`), drawn by `client/src/motion/network/journey/`. `RUN` in `common.ts` is the one run that all
-acts read. The figure files are written by `content/gate-notes/_checks/cn/_figs13.py`.
+Lesson `14-whole-journey/02-whole-network.md`, scene `cn-14-whole`: 23 acts, each a figure of its own
+(`cn-14-act-<name>`), drawn by `client/src/motion/network/journey/`. `RUN` in `common.ts` is the one run that all
+acts read. The figure files are written by `content/gate-notes/_checks/cn/_figs14.py`.
 
 | File | Acts |
 |---|---|

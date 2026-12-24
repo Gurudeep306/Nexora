@@ -9,7 +9,7 @@ All 54 past questions (PYQs) of this part are placed below once. Their keys are 
 `content/gate-notes/_checks/cn/link_pyqs.py`; the protocols there are run event by event, so a formula is never checked
 against itself.
 
-**Lessons, slugs and question places are those of [`OUTLINE.md`](../OUTLINE.md), chapters 2 and 3.** The table and numbers below are this
+**Lessons, slugs and question places are those of [`OUTLINE.md`](../OUTLINE.md), chapters 3 and 3.** The table and numbers below are this
 part's first plan; its derivations, traps and figures are used inside those lessons (serial lines = `bits-on-the-wire`, parity = part of
 `hamming-distance`).
 
@@ -211,8 +211,8 @@ random inputs by a test.
 
 ## Sources
 
-Facts are checked against, and never copied from: Tanenbaum and Wetherall, *Computer Networks* (chapter 3); Kurose and Ross,
-*Computer Networking* (chapters 3 and 6); Peterson and Davie, *Computer Networks: A Systems Approach*; RFC 1071 (checksum) and
+Facts are checked against, and never copied from: Tanenbaum and Wetherall, *Computer Networks* (chapter 4); Kurose and Ross,
+*Computer Networking* (chapters 4 and 7); Peterson and Davie, *Computer Networks: A Systems Approach*; RFC 1071 (checksum) and
 RFC 1662 (byte and bit stuffing in PPP). Page and section numbers are added to a lesson only after they have been looked up.
 
 ## The engines, for the scenes and for the finale

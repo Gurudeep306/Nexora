@@ -1,4 +1,4 @@
-"""Writes the figure files of chapters 2 and 3 (framing, errors, flow control) from _figs02.py and _figs03.py."""
+"""Writes the figure files of chapters 3 and 4 (framing, errors, flow control) from _figs03.py and _figs04.py."""
 import json
 import os
 

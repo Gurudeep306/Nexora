@@ -10,7 +10,7 @@ base; when they are settled, only the headings here change.
   40 past questions stands in exactly one table row here.
 - The bank files `cse-2015-2-cs-20` under application; it is a socket question and is covered here.
 - Facts: RFC 9293 (TCP), 5681 (congestion control), 6298 (timer), 7323 (window scaling), 768 (UDP); Kurose and Ross,
-  chapter 3; Peterson and Davie, chapters 5 and 6. All text, examples and numbers are our own.
+  chapter 4; Peterson and Davie, chapters 6 and 6. All text, examples and numbers are our own.
 
 ## The story
 

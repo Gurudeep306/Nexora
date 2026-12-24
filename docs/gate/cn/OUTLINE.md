@@ -15,40 +15,40 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
   later ones need it, or it is an obvious next question.
 - **Scope:** `GATE 2027` = named in the official 2027 syllabus. `GATE support` = not named there, but asked in past
   papers or needed for what is named. Both are taught in full. The lesson says its scope in one line under its promise.
-- **Chapter 15, the physical layer, becomes chapter 2 at the release** (`bits-on-the-wire` moves into it), so that a student
-  goes up through the layers. Until then nobody renumbers: links and progress use slugs, a script changes the numbers.
+- **Chapter 2 is the physical layer**, so that a student goes up through the layers. `bits-on-the-wire` opens chapter 3: it is
+  where bits become a stream that can be framed. Numbers may move, slugs may not.
 
 ## Every layer, and where it is taught
 
 | Layer | What is covered | Lessons |
 |---|---|---|
-| Physical | Signals, bandwidth, bit rate and baud, loss and noise; Nyquist and Shannon; line codes; ASK, FSK, PSK, QAM, PCM; FDM, WDM, TDM; cables, fibre, radio; repeaters and hubs | chapter 15; `bits-on-the-wire`; `sharing-a-link`; `hubs-and-switches` |
-| Data link | Framing, HDLC and PPP; parity, Hamming, CRC, checksum; the three sliding window protocols, piggybacking; ALOHA to CSMA/CA, token ring; Ethernet, switches, spanning tree, VLANs | chapters 2 to 5 |
-| Network | Addresses, subnets, CIDR, forwarding; the IPv4 header, fragmentation; ARP, DHCP, ICMP, NAT; IPv6, tunnels, multicast; flooding, distance vector, link state, RIP, OSPF, BGP | chapters 6 to 8 |
-| Transport | Ports, UDP, sockets; TCP segment, opening and closing, loss, timers, SACK, flow control, Nagle, wraparound; congestion control; shaping | chapters 9 and 10 |
+| Physical | Signals, bandwidth, bit rate and baud, loss and noise; Nyquist and Shannon; line codes; ASK, FSK, PSK, QAM, PCM; FDM, WDM, TDM; cables, fibre, radio; repeaters and hubs | chapter 2; `bits-on-the-wire`; `sharing-a-link`; `hubs-and-switches` |
+| Data link | Framing, HDLC and PPP; parity, Hamming, CRC, checksum; the three sliding window protocols, piggybacking; ALOHA to CSMA/CA, token ring; Ethernet, switches, spanning tree, VLANs | chapters 3 to 6 |
+| Network | Addresses, subnets, CIDR, forwarding; the IPv4 header, fragmentation; ARP, DHCP, ICMP, NAT; IPv6, tunnels, multicast; flooding, distance vector, link state, RIP, OSPF, BGP | chapters 7 to 9 |
+| Transport | Ports, UDP, sockets; TCP segment, opening and closing, loss, timers, SACK, flow control, Nagle, wraparound; congestion control; shaping | chapters 10 and 11 |
 | Session | Dialogue and tokens, checkpoints; where it is done today | `session-and-presentation` |
 | Presentation | Byte order and text encoding, compression, encryption; where it is done today | `session-and-presentation`; TLS in `signatures-and-firewalls` |
-| Application | DNS, HTTP with cookies, caches and proxies, email, FTP, SSH, Telnet, SNMP | chapter 11 |
-| Through all layers | Layering, encapsulation, delays, switching; security; the whole journey | chapters 1, 12, 13 |
+| Application | DNS, HTTP with cookies, caches and proxies, email, FTP, SSH, Telnet, SNMP | chapter 12 |
+| Through all layers | Layering, encapsulation, delays, switching; security; the whole journey | chapters 1, 13, 14 |
 
 ## Chapters
 | # | Chapter | Folder | Part | Lessons | Categories | PYQs | 2016 or later |
 |---|---|---|---|---|---|---|---|
 | 1 | Layers, switching and delay | `01-layers-and-switching` | Topic 1 | 6 | 21 | 19 | 6 |
-| 2 | Framing and errors | `02-framing-and-errors` | Topic 2 | 6 | 15 | 29 | 5 |
-| 3 | Flow control on a link | `03-flow-control` | Topic 2 | 4 | 14 | 25 | 8 |
-| 4 | Medium access | `04-medium-access` | Topic 3 | 7 | 25 | 24 | 6 |
-| 5 | Ethernet and switches | `05-ethernet-and-switches` | Topic 3 | 3 | 13 | 8 | 1 |
-| 6 | IP addressing | `06-ip-addressing` | Topic 4 | 5 | 17 | 29 | 10 |
-| 7 | Inside an IP packet | `07-ip-packets` | Topic 4 | 7 | 20 | 34 | 18 |
-| 8 | Routing | `08-routing` | Topic 5 | 7 | 17 | 16 | 5 |
-| 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
-| 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
-| 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 17 | 5 |
-| 12 | Network security | `12-network-security` | Topic 7 | 2 | 7 | 17 | 5 |
-| 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 4 | 4 | 3 |
-| 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
-| 15 | The physical layer | `15-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
+| 2 | The physical layer | `02-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
+| 3 | Framing and errors | `03-framing-and-errors` | Topic 2 | 6 | 15 | 29 | 5 |
+| 4 | Flow control on a link | `04-flow-control` | Topic 2 | 4 | 14 | 25 | 8 |
+| 5 | Medium access | `05-medium-access` | Topic 3 | 7 | 25 | 24 | 6 |
+| 6 | Ethernet and switches | `06-ethernet-and-switches` | Topic 3 | 3 | 13 | 8 | 1 |
+| 7 | IP addressing | `07-ip-addressing` | Topic 4 | 5 | 17 | 29 | 10 |
+| 8 | Inside an IP packet | `08-ip-packets` | Topic 4 | 7 | 20 | 34 | 18 |
+| 9 | Routing | `09-routing` | Topic 5 | 7 | 17 | 16 | 5 |
+| 10 | TCP and UDP | `10-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
+| 11 | Congestion control | `11-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
+| 12 | Application layer | `12-application-layer` | Topic 7 | 5 | 20 | 17 | 5 |
+| 13 | Network security | `13-network-security` | Topic 7 | 2 | 7 | 17 | 5 |
+| 14 | The whole journey | `14-whole-journey` | Topic 7 | 2 | 4 | 4 | 3 |
+| 15 | Revision | `15-revision` | Base | 3 | 0 | 0 | 0 |
 | | **Total** | | | **72** | **227** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
@@ -146,9 +146,91 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | How long does the queue get? | Arrivals fall into a bucket, a fixed number leaves each tick, the rest is counted | `it-2007-cs-62` |
 | Reserve or share? | Many users on a link with few places: refused when reserved, a small chance of a clash when shared | — |
 
-## Chapter 2: Framing and errors
 
-### cn-02-01-bits-on-the-wire · Bits, baud and start bits
+
+## Chapter 2: The physical layer
+
+### cn-02-01-signals-and-bandwidth · Signals, bandwidth and what a wire does to them
+
+- Scope: GATE support
+- Goal: Say what bandwidth, bit rate and baud mean, and how a signal is spoiled on its way.
+- Needs first: layer-jobs
+- `pyq_topics`: cn/datalink
+- Traps: Bandwidth in hertz is not bandwidth in bits per second; 3 dB is a factor of two, not three.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Period, frequency and phase | A turning wheel draws a sine wave; speed, size and starting point are three knobs | — |
+| A square wave is made of sine waves | Sines are added one by one until bits appear; a narrow wire takes the fast ones away and the corners go round | — |
+| Bandwidth, bit rate and baud | The same symbols with 2, 4 and 16 levels: the baud stays, the bit rate grows | — |
+| Loss, distortion and noise | The bits of one frame weaken, smear and get noisy along the wire until the receiver reads one wrongly; decibels add up where factors multiply | — |
+
+### cn-02-02-channel-capacity · How fast can a channel be? Nyquist and Shannon
+
+- Scope: GATE support
+- Goal: Compute both limits, and take the right one.
+- Needs first: signals-and-bandwidth
+- `pyq_topics`: cn/datalink
+- Traps: Turn decibels into a ratio first; the smaller of the two limits holds.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| No noise: Nyquist | Two samples for each turn are enough to rebuild the wave and one is not; from there 2B symbols a second and log2 M bits in each | — |
+| Noise: Shannon | Levels move closer until the noise band covers two of them; the number of levels that can be told apart gives the formula | — |
+| Both at once: how many levels are worth it? | Two curves over the number of levels; the reader pulls the point to where they cross | — |
+
+### cn-02-03-modulation · Bits on a carrier wave
+
+- Scope: GATE support
+- Goal: Read a constellation, and turn baud into bits per second.
+- Needs first: signals-and-bandwidth
+- `pyq_topics`: cn/datalink
+- Traps: The rate grows with the logarithm of the points, not with their number.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Amplitude, frequency or phase? | The reader's bits change one property of a wave after another: ASK, FSK, PSK | — |
+| QAM and the constellation | Phase and amplitude become a point; 4, 16 and 64 points, and noise that throws a point into its neighbour's field | — |
+| From sound to bits: PCM | A voice is sampled 8,000 times a second, rounded and written in 8 bits: 64 kbps, piece by piece | — |
+
+### cn-02-04-multiplexing · Many signals on one line
+
+- Scope: GATE support
+- Goal: Compute the rate or the bandwidth of a shared line.
+- Needs first: signals-and-bandwidth
+- `pyq_topics`: cn/datalink
+- Traps: Guard bands and framing bits belong to the answer; empty slots of synchronous TDM travel too.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| By frequency and by colour: FDM and WDM | Three voices are moved to their own bands with guards between them, cross together and are moved back | — |
+| By time: synchronous TDM | Slots turn like a revolver door; one source is silent and its slot leaves empty | — |
+| A frame with its framing bits: T1 | 24 voices of 8 bits and one bit more, 8,000 times a second: 1.544 Mbps is put together in front of the reader | — |
+
+### cn-02-05-transmission-media · Wires, light and radio
+
+- Scope: GATE support
+- Goal: Choose a medium for a distance and a rate, and name the devices that only see signals.
+- Needs first: signals-and-bandwidth
+- `pyq_topics`: cn/datalink
+- Traps: Light in glass is slower than in air; a repeater repairs bits, an amplifier also amplifies the noise.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Twisted pair, coaxial cable, fibre | The same disturbance meets a straight pair and a twisted one; light bounces inside the glass while it is flat enough | — |
+| Through the air | Radio, microwave and satellite: how far, how fast, and 250 ms up and down | — |
+| Repeater or amplifier? | A tired signal passes both; one makes new bits, one makes it all louder | — |
+
+
+
+## Chapter 3: Framing and errors
+
+### cn-03-01-bits-on-the-wire · Bits, baud and start bits
 
 - Scope: GATE support
 - Goal: Turn a baud rate into characters per second, and read a line code.
@@ -163,7 +245,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | What are start and stop bits for? | The receiver's clock drifts across a character and is set right again by the next start edge | `cse-1992-a-2-v` `cse-1995-b-65-a-i` `cse-1997-a-13` `cse-2002-a-11` |
 | Read a line code | NRZ, Manchester and differential Manchester drawn from the reader's own bits; 4B/5B words are struck out by their zeros | `it-2006-cs-65` `cse-2007-cs-19` `it-2007-cs-61` |
 
-### cn-02-02-framing · Where does a frame end?
+### cn-03-02-framing · Where does a frame end?
 
 - Scope: GATE support
 - Goal: Stuff and unstuff any bit string for any flag.
@@ -178,7 +260,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Byte stuffing and byte count | A flag inside the data gets an escape byte; a damaged count loses every frame after it | — |
 | The two classic links: HDLC and PPP | The same data in an HDLC frame and a PPP frame, field over field; HDLC's three kinds of frame take their turns on a link | — |
 
-### cn-02-03-hamming-distance · How far apart are the codewords?
+### cn-03-03-hamming-distance · How far apart are the codewords?
 
 - Scope: GATE 2027
 - Goal: From a list of codewords say how many errors are detected and corrected.
@@ -192,7 +274,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Minimum distance of a code | Codewords as points; two of them are laid over each other and the differing bits light; balls grow until they touch | `cse-1995-a-12` `it-2007-cs-43` **`cse-2017-2-cs-34`** |
 | Parity checks | Rows and columns of a block with parity; the reader flips bits and sees which rows and columns shout | `it-2004-it-84` `it-2008-it-66` |
 
-### cn-02-04-hamming-code · The Hamming code
+### cn-03-04-hamming-code · The Hamming code
 
 - Scope: GATE 2027
 - Goal: Place the check bits, compute them, find and repair the wrong bit.
@@ -207,7 +289,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Compute a check bit | Each check walks its own positions; the reader's own data | **`cse-2021-1-cs-29`** |
 | How many check bits? | 2 to the r must name every position and the case without an error | `cse-1992-a-1-ii` |
 
-### cn-02-05-crc · CRC
+### cn-03-05-crc · CRC
 
 - Scope: GATE 2027
 - Goal: Divide by any generator, and say which errors it catches.
@@ -221,7 +303,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Compute the CRC bits | Long division by XOR: the generator slides under the message, one row at a time; the reader's own message and generator | `it-2005-cs-78` `cse-2007-cs-68` **`cse-2017-1-cs-32`** **`cse-2021-2-cs-34`** **`cse-2026-2-cs-33`** |
 | Which errors does it catch? | An error pattern is divided by the generator; it slips through only when nothing is left | `cse-2009-cs-48` |
 
-### cn-02-06-checksum · The Internet checksum
+### cn-03-06-checksum · The Internet checksum
 
 - Scope: GATE 2027
 - Goal: Compute and check a 16-bit checksum by hand.
@@ -235,9 +317,11 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Add words, wrap the carry | Words are added in a column, the carry walks round, the sum is flipped | — |
 | Checksum or CRC: who uses what? | The same error passes one check and fails the other; the header of each protocol shows which it carries | `it-2006-cs-19` |
 
-## Chapter 3: Flow control on a link
 
-### cn-03-01-stop-and-wait · Stop-and-Wait
+
+## Chapter 4: Flow control on a link
+
+### cn-04-01-stop-and-wait · Stop-and-Wait
 
 - Scope: GATE 2027
 - Goal: Efficiency, throughput and frame size of Stop-and-Wait, from one picture.
@@ -253,7 +337,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | What makes it better or worse? | Rate, length and frame size turn one at a time; a = Tp / Tt moves along the curve 1 / (1 + 2a) | **`cse-2023-cs-7`** |
 | Lost frames and lost acknowledgements | A frame is lost, an acknowledgement is lost, a timer runs too fast; one bit of sequence number saves each case | `it-2006-cs-68` |
 
-### cn-03-02-sliding-window · The sliding window
+### cn-04-02-sliding-window · The sliding window
 
 - Scope: GATE 2027
 - Goal: The window that fills a link, the throughput with a smaller one, and the bits it needs.
@@ -269,7 +353,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Bits for the sequence number | Numbers wrap round a ring; too few and two frames in flight wear the same one | `cse-2007-cs-69` `cse-2009-cs-57` **`cse-2026-2-cs-55`** |
 | Data both ways: piggybacking | An acknowledgement waits a moment and rides home on a data frame; without data its timer sends it alone | — |
 
-### cn-03-03-go-back-n · Go-Back-N
+### cn-04-03-go-back-n · Go-Back-N
 
 - Scope: GATE 2027
 - Goal: Count transmissions after losses, and design the window and the number field.
@@ -284,7 +368,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Rate with Go-Back-N | The window against the pipe, with an efficiency that cannot pass 1 | `it-2004-it-83` `it-2008-it-64` |
 | Design the field | From distance and rate to a, to the window, to the bits | `cse-2015-3-cs-28` |
 
-### cn-03-04-selective-repeat · Selective Repeat
+### cn-04-04-selective-repeat · Selective Repeat
 
 - Scope: GATE 2027
 - Goal: Say why the window is half the numbers, and compare the three protocols.
@@ -299,9 +383,11 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Bits for a given use of the link | Utilisation to window to numbers, the doubling shown as its own step | `cse-2014-1-cs-28` **`cse-2016-2-cs-55`** |
 | Three protocols on the same losses | The same lost frame under Stop-and-Wait, Go-Back-N and Selective Repeat, side by side | — |
 
-## Chapter 4: Medium access
 
-### cn-04-01-sharing-a-channel · Divide the channel or compete for it
+
+## Chapter 5: Medium access
+
+### cn-05-01-sharing-a-channel · Divide the channel or compete for it
 
 - Scope: GATE 2027
 - Goal: Say what each way of sharing wastes, and compute the rate each host gets.
@@ -316,7 +402,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Frequency bands (FDM) | The same four frames sent through slots and through bands | — |
 | Codes (CDMA) | Three chip rows add up in the air; one receiver recovers its bit | — |
 
-### cn-04-02-aloha · ALOHA
+### cn-05-02-aloha · ALOHA
 
 - Scope: GATE 2027
 - Goal: The chance of success in a slot, and the throughput curves with their peaks.
@@ -333,7 +419,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Slotted ALOHA | The same traffic snapped to slots; the danger zone halves | — |
 | How many tries does it take? | A row of tries, repeated many times; the mean settles at 1/q | — |
 
-### cn-04-03-csma · Listen before you talk
+### cn-05-03-csma · Listen before you talk
 
 - Scope: GATE 2027
 - Goal: Say when listening helps, and read any protocol built on it.
@@ -348,7 +434,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | When is the channel free? | Three hosts wait behind one frame under each rule of persistence | — |
 | Read an unusual protocol | The reader moves the second host until it just escapes | **`cse-2018-cs-55`** |
 
-### cn-04-04-csma-cd · Listen while you talk
+### cn-05-04-csma-cd · Listen while you talk
 
 - Scope: GATE 2027
 - Goal: Derive the smallest frame, and turn it into length, rate or speed.
@@ -364,7 +450,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | With repeaters and a jam | The signal pauses inside each repeater, both ways | `cse-2005-cs-74` |
 | What a station does | The decisions light up as a frame runs into trouble | `it-2005-cs-27` **`cse-2016-2-cs-24`** |
 
-### cn-04-05-backoff-and-efficiency · Try again, and what it costs
+### cn-05-05-backoff-and-efficiency · Try again, and what it costs
 
 - Scope: GATE 2027
 - Goal: Work out any backoff race and the efficiency of CSMA/CD.
@@ -379,7 +465,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Capture | Rounds 1 to 5; the loser's share shrinks | — |
 | Efficiency | A cycle bar: contention, frame, last bit's trip | — |
 
-### cn-04-06-wireless-csma-ca · When you cannot hear the collision
+### cn-05-06-wireless-csma-ca · When you cannot hear the collision
 
 - Scope: GATE 2027
 - Goal: Say why Wi-Fi avoids collisions instead of detecting them, and follow its cycle.
@@ -394,7 +480,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | The 802.11 cycle | Lanes for three stations with counters that freeze | **`cse-2016-2-cs-54`** |
 | RTS and CTS | The CTS reaches the station that could not hear the RTS | — |
 
-### cn-04-07-polling-and-token-ring · Taking turns
+### cn-05-07-polling-and-token-ring · Taking turns
 
 - Scope: GATE support
 - Goal: Utilisation when stations take turns.
@@ -410,9 +496,11 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Efficiency of a token ring | One cycle unrolled into a bar under the three release rules | `it-2004-it-82` `it-2007-cs-74` `it-2007-cs-75` |
 | When is the token lost? | The monitor's clock against the slowest possible round | `cse-2014-1-cs-26` |
 
-## Chapter 5: Ethernet and switches
 
-### cn-05-01-ethernet-frame · What travels on the wire
+
+## Chapter 6: Ethernet and switches
+
+### cn-06-01-ethernet-frame · What travels on the wire
 
 - Scope: GATE 2027
 - Goal: Name every field with its size, and time frames at wire speed.
@@ -428,7 +516,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | MAC addresses | An address splits into its parts | `it-2004-it-27` |
 | How many frames a second? | A wire full of frames and gaps | `it-2006-cs-66` |
 
-### cn-05-02-hubs-and-switches · Who sees the frame?
+### cn-06-02-hubs-and-switches · Who sees the frame?
 
 - Scope: GATE support
 - Goal: Count domains, follow the learning table, and say what each box looks at.
@@ -445,7 +533,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Bridge or router? | One packet crosses both; what each changes | `cse-2004-cs-16` |
 | VLANs: one switch, several networks | Ports take a colour, a broadcast stays inside it, a tag carries the colour over the trunk | — |
 
-### cn-05-03-spanning-tree · A spare link without a loop
+### cn-06-03-spanning-tree · A spare link without a loop
 
 - Scope: GATE support
 - Goal: Find root, root ports and blocked ports of any bridged network.
@@ -461,9 +549,11 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Tables after the tree | Hosts are seen through the ports that are left; the reader's own network | `cse-2006-cs-83` |
 | A link breaks | A cable is cut; the tree grows again | — |
 
-## Chapter 6: IP addressing
 
-### cn-06-01-ip-addresses · Addresses, classes and special ranges
+
+## Chapter 7: IP addressing
+
+### cn-07-01-ip-addresses · Addresses, classes and special ranges
 
 - Scope: GATE 2027
 - Goal: Read an IPv4 address as 32 bits, and know its class and its special values.
@@ -479,7 +569,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Special addresses | An address falls through the tests: this host, loopback, private, network, broadcast | — |
 | Unique numbers from addresses | A 50-bit number is built from an address and a counter that runs over | `cse-2014-3-cs-27` |
 
-### cn-06-02-subnetting · Subnetting
+### cn-07-02-subnetting · Subnetting
 
 - Scope: GATE 2027
 - Goal: From any mask to networks, hosts, first and last address, and who shares a network.
@@ -496,7 +586,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Count the subnets of a network | Every router port and every segment is coloured by its network; gateways are the ports on ours | `it-2008-it-84` `it-2008-it-85` **`cse-2022-cs-12`** |
 | Subnets of different size | Blocks fall into the address line, largest first | `it-2005-cs-76` |
 
-### cn-06-03-cidr · CIDR and aggregation
+### cn-07-03-cidr · CIDR and aggregation
 
 - Scope: GATE 2027
 - Goal: Cut a block, join blocks, and write a range as prefixes.
@@ -511,7 +601,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Cut a block | The block as a bar cut into halves; a wrong start sticks out over a border | `cse-2012-cs-34` **`cse-2020-cs-38`** **`cse-2026-1-cs-46`** |
 | Join routes | Neighbouring blocks slide together when the bits before them agree | **`cse-2022-cs-45`** |
 
-### cn-06-04-forwarding · Longest prefix match
+### cn-07-04-forwarding · Longest prefix match
 
 - Scope: GATE 2027
 - Goal: Find the way out for any address in any table.
@@ -525,7 +615,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Which interface? | The address is laid over each row; matching bits light, and the longest survives | `cse-2004-cs-55` `it-2006-cs-63` `cse-2014-3-cs-26` `cse-2015-2-cs-41` **`cse-2023-cs-55`** **`cse-2025-1-cs-30`** |
 | How many addresses go this way? | Prefixes as nested blocks; what is cut out of the larger one is counted | **`cse-2024-1-cs-48`** |
 
-### cn-06-05-address-assignment · How an address is given out
+### cn-07-05-address-assignment · How an address is given out
 
 - Scope: GATE 2027
 - Goal: Size a block for a need, follow it from the registry to a subnet, and set up one device by hand or by DHCP.
@@ -540,11 +630,13 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Who fixes which bits? | IANA, registry, provider, organisation and host fix the 32 bits from the front to the back | — |
 | How one device gets its address | Four values by hand or by DHCP on the home network; one wrong value and what stops working | — |
 
-The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that can send.
+The big scene `cn-07-life` stands here: six acts, from 32 bits to a laptop that can send.
 
-## Chapter 7: Inside an IP packet
 
-### cn-07-01-ip-header · The IPv4 header
+
+## Chapter 8: Inside an IP packet
+
+### cn-08-01-ip-header · The IPv4 header
 
 - Scope: GATE 2027
 - Goal: Name every field, and say which ones a router changes.
@@ -560,7 +652,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | What does a router change? | The header before and after a router, laid over each other | `cse-2014-3-cs-25` `cse-2015-1-cs-22` **`cse-2020-cs-15`** **`cse-2024-2-cs-22`** |
 | What does IP promise? | Lost, doubled and reordered packets, and the layer that repairs each | `cse-2003-cs-27` |
 
-### cn-07-02-fragmentation · Fragmentation
+### cn-08-02-fragmentation · Fragmentation
 
 - Scope: GATE 2027
 - Goal: Cut any packet for any MTU, over any number of links.
@@ -577,7 +669,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | Overhead and rate | Every piece pays a header on every link it crosses | `cse-2004-cs-56` `cse-2004-cs-57` |
 | Who cuts, who joins, what if one is lost? | A piece is lost; the timer at the destination runs out and the whole packet is thrown away | **`cse-2021-1-cs-45`** **`cse-2024-2-cs-18`** |
 
-### cn-07-03-arp · ARP and the addresses at each hop
+### cn-08-03-arp · ARP and the addresses at each hop
 
 - Scope: GATE support
 - Goal: Say who asks, who answers, and which MAC and IP addresses a frame carries on every link.
@@ -591,7 +683,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | Who has this address? | The question reaches every host on the LAN, one answers, the table fills | `cse-2005-cs-24` **`cse-2016-1-cs-24`** **`cse-2019-cs-29`** **`cse-2021-1-cs-8`** **`cse-2025-2-cs-6`** |
 | Which addresses at this hop? | The packet crosses switch and routers; the IP addresses stand still while the MAC addresses change | **`cse-2024-2-cs-13`** |
 
-### cn-07-04-dhcp · DHCP
+### cn-08-04-dhcp · DHCP
 
 - Scope: GATE support
 - Goal: Name the four messages with their addresses, and say why they are broadcast.
@@ -605,7 +697,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | How a host gets its address | Discover, offer, request, acknowledge between a new laptop and two servers | **`cse-2026-2-cs-12`** |
 | How long is the address mine? | A lease as a line of time with two alarms, at one half and at seven eighths | — |
 
-### cn-07-05-icmp · ICMP, ping and traceroute
+### cn-08-05-icmp · ICMP, ping and traceroute
 
 - Scope: GATE support
 - Goal: Say which message comes back from whom.
@@ -619,7 +711,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | How traceroute finds the way | Packets with 1, 2, 3 lives; each dying one makes its router speak | `it-2005-cs-26` |
 | Which error comes back? | Five things go wrong on the path, and each has its message | `it-2006-cs-69` |
 
-### cn-07-06-nat · NAT
+### cn-08-06-nat · NAT
 
 - Scope: GATE 2027
 - Goal: Translate a packet out and its answer back in.
@@ -632,7 +724,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 |---|---|---|
 | What does the translator rewrite? | Two laptops use the same port to the same server; the table gives each its own; the answers find their way back | **`cse-2024-1-cs-21`** |
 
-### cn-07-07-ipv6 · IPv6, tunnels and one-to-many
+### cn-08-07-ipv6 · IPv6, tunnels and one-to-many
 
 - Scope: GATE support
 - Goal: Read an IPv6 address and header, and say how both versions live together.
@@ -648,11 +740,13 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | IPv6 across an IPv4 network | A packet drives into another packet at one router and out at the next | — |
 | One to many: multicast | One copy per link: the packet is copied only where the way to the listeners parts; IGMP says who listens | — |
 
-## Chapter 8: Routing
+
+
+## Chapter 9: Routing
 
 Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 
-### cn-08-01-forwarding-and-routing · Forwarding and routing
+### cn-09-01-forwarding-and-routing · Forwarding and routing
 
 - Scope: GATE 2027
 - Goal: Say who fills a table and who reads it, and follow a packet hop by hop.
@@ -666,7 +760,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Who does what: routing or forwarding? | A packet crosses the network; at each router only the table of that router is open | — |
 | Follow the packet through the tables | The packet does what typed tables say, and circles when three of them point in a ring | — |
 
-### cn-08-02-shortest-paths · Shortest paths
+### cn-09-02-shortest-paths · Shortest paths
 
 - Scope: GATE 2027
 - Goal: Run Dijkstra, turn the tree into a table, and find the links that carry nothing.
@@ -680,7 +774,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Dijkstra by hand | The settled set grows; each row of the table is one router; the reader's own network | — |
 | Which links are never used? | Each link is held against the best way around it; what loses goes dark; the costs change | `cse-2010-cs-54` `cse-2010-cs-55` |
 
-### cn-08-03-flooding · Flooding
+### cn-09-03-flooding · Flooding
 
 - Scope: GATE 2027
 - Goal: Count the copies of a flood, with a memory and with a hop limit.
@@ -694,7 +788,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | How many copies, if everyone sends once? | Copies are counted where they leave the routers: 2E − N + 1 grows out of the picture | — |
 | How far does a hop limit let it go? | Copies multiply hop by hop until the limit; the memory of old packets is switched on and off | — |
 
-### cn-08-04-distance-vector · Distance vector routing
+### cn-09-04-distance-vector · Distance vector routing
 
 - Scope: GATE 2027
 - Goal: Run any update and any round of the algorithm by hand.
@@ -709,7 +803,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Round after round | Vectors cross all links at once; after k rounds every path of k + 1 links is known | `it-2005-cs-85-1` |
 | A link gets cheaper | Good news runs through the network, one hop in each round | `cse-2011-cs-52` |
 
-### cn-08-05-count-to-infinity · Counting to infinity
+### cn-09-05-count-to-infinity · Counting to infinity
 
 - Scope: GATE 2027
 - Goal: Follow the count after a failure, and say what split horizon repairs.
@@ -724,7 +818,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Who speaks first? | The loop appears or not, depending on whose update comes first | **`cse-2022-cs-47`** |
 | What does split horizon cure? | The same break under three rules: a line is cured, a triangle still counts | — |
 
-### cn-08-06-link-state · Link state routing
+### cn-09-06-link-state · Link state routing
 
 - Scope: GATE 2027
 - Goal: Build the map from the packets, run Dijkstra, and compare with distance vector.
@@ -738,7 +832,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | From packets to forwarding table | Link state packets flood, the map fits together, the tree gives the first hops | — |
 | Link state or distance vector? | The same break in the same network under both; after each hop the routers that are right are counted | `it-2008-it-67` `cse-2014-1-cs-23` **`cse-2025-2-cs-7`** |
 
-### cn-08-07-routing-protocols · RIP, OSPF and BGP
+### cn-09-07-routing-protocols · RIP, OSPF and BGP
 
 - Scope: GATE support
 - Goal: Name the algorithm, the carrier and the area of each protocol.
@@ -753,9 +847,11 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Between networks: the path in BGP | An address block is announced from network to network; the path grows, and a loop is refused | — |
 | Why routing is split into levels | A flat table with every network shrinks as areas and autonomous systems close up into one row each | — |
 
-## Chapter 9: TCP and UDP
 
-### cn-09-01-ports-and-udp · Ports and UDP
+
+## Chapter 10: TCP and UDP
+
+### cn-10-01-ports-and-udp · Ports and UDP
 
 - Scope: GATE support
 - Goal: Say which socket receives a segment, read the UDP header, compute its checksum, choose TCP or UDP.
@@ -771,7 +867,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Header and checksum | Words are added one at a time, each carry walks round; the reader flips any bit or swaps two words | — |
 | TCP or UDP? | Each application states what it cannot live without; one protocol remains | `it-2004-it-23` `cse-2012-cs-22` `cse-2013-cs-12` `cse-2015-3-cs-22` |
 
-### cn-09-02-sockets · Sockets
+### cn-10-02-sockets · Sockets
 
 - Scope: GATE 2027
 - Goal: Order the calls, say which call sends what, and what blocks.
@@ -787,7 +883,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | `connect` before `accept` | The kernel's queue of finished connections; the handshake completes while the server program sleeps | `cse-2008-cs-59` |
 | Connected UDP | `connect` writes a peer into the socket; nothing travels; a second call overwrites it | **`cse-2017-2-cs-18`** |
 
-### cn-09-03-tcp-segment · The TCP segment
+### cn-10-03-tcp-segment · The TCP segment
 
 - Scope: GATE 2027
 - Goal: Read any header, give the next sequence and ACK number, say how much data fits.
@@ -803,7 +899,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | What does the ACK say after a hole? | The ACK stays at the left edge of the hole; the missing segment lands and it jumps over all of it | `it-2007-cs-14` |
 | Reading a header | 20 bytes in hex; one field at a time lights in the dump and in the picture | — |
 
-### cn-09-04-tcp-connection · Opening and closing a connection
+### cn-10-04-tcp-connection · Opening and closing a connection
 
 - Scope: GATE 2027
 - Goal: Write the numbers and flags of every segment of a connection, and name both states at any moment.
@@ -819,7 +915,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Which state is it in? | The state diagram beside the wire; three ways to close | **`cse-2017-1-cs-14`** **`cse-2026-1-cs-8`** |
 | Crash, reset, half-open | The server loses its memory and comes back; the waiting client hears nothing, the sending one gets RST | **`cse-2021-1-cs-44`** |
 
-### cn-09-05-tcp-loss-and-timer · Loss, ACKs and the timer
+### cn-10-05-tcp-loss-and-timer · Loss, ACKs and the timer
 
 - Scope: GATE 2027
 - Goal: Follow a loss to its repair, and compute the timeout from samples.
@@ -835,7 +931,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | How is the timeout chosen? | Samples fall as dots; the average follows, the margin breathes round it, the timeout runs on top | `it-2007-cs-13` |
 | Selective acknowledgement | One loss in a window: plain TCP repeats blindly, SACK names the blocks that arrived | — |
 
-### cn-09-06-tcp-flow-control · Flow control and window scaling
+### cn-10-06-tcp-flow-control · Flow control and window scaling
 
 - Scope: GATE 2027
 - Goal: Say how much may be sent now, and what window a fast long path needs.
@@ -851,7 +947,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | When is 64 KB too small? | The pipe drawn to scale, filled by one window; shifting the window closes the gap | `cse-2015-2-cs-34` |
 | Tiny segments: Nagle and the silly window | A slow reader opens the window byte by byte and headers outweigh data; the rules of sender and receiver make them wait | — |
 
-### cn-09-07-sequence-wraparound · Sequence numbers that come round
+### cn-10-07-sequence-wraparound · Sequence numbers that come round
 
 - Scope: GATE 2027
 - Goal: Find the wrap time, or the bits a new protocol needs.
@@ -866,9 +962,11 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | How many bits are needed? | Each extra bit doubles the ring until one lap takes longer than the lifetime | **`cse-2022-cs-50`** **`cse-2023-cs-40`** |
 | The first number | Clock against sequence number: the line climbs, each connection climbs from it | `cse-2009-cs-47` |
 
-## Chapter 10: Congestion control
 
-### cn-10-01-congestion-control · Congestion control, round by round
+
+## Chapter 11: Congestion control
+
+### cn-11-01-congestion-control · Congestion control, round by round
 
 - Scope: GATE 2027
 - Goal: Write the window for every round from any start.
@@ -884,7 +982,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | The window after n rounds | Graph and table fill together, with the reason for each number | **`cse-2020-cs-55`** **`cse-2026-2-cs-48`** |
 | When does segment k leave? | Rounds as rows of numbered segments with totals 1, 3, 7, 15 | **`cse-2026-1-cs-34`** |
 
-### cn-10-02-fast-recovery · Fast recovery, the sawtooth and fairness
+### cn-11-02-fast-recovery · Fast recovery, the sawtooth and fairness
 
 - Scope: GATE 2027
 - Goal: Handle any loss event, and turn the sawtooth into a throughput.
@@ -900,7 +998,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Average speed of a long transfer | One tooth is cut out; its top folds down and fills to 3W/4 | — |
 | Who gets how much? | The square of two flows' rates; every loss brings the point nearer the equal line | — |
 
-### cn-10-03-traffic-shaping · Leaky and token buckets
+### cn-11-03-traffic-shaping · Leaky and token buckets
 
 - Scope: GATE support
 - Goal: Burst length, time to send, largest amount in any interval.
@@ -915,9 +1013,11 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | How long for all the data? | Output against time, its area is the data | **`cse-2016-1-cs-54`** |
 | Leaky against token | The same burst into both: a flat line, or a peak and then a flat line | — |
 
-## Chapter 11: Application layer
 
-### cn-11-01-application-protocols · Who speaks which protocol?
+
+## Chapter 12: Application layer
+
+### cn-12-01-application-protocols · Who speaks which protocol?
 
 - Scope: GATE support
 - Goal: Match programs, commands, ports, connections and state.
@@ -933,7 +1033,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | One server, or peers? | A file for N receivers: who has how much to send, and who decides the time | `it-2008-it-20` `cse-2010-cs-16` |
 | Login, counters and clocks | SSH and Telnet type the same password, one of them readable on the wire; SNMP asks a router for its counters | — |
 
-### cn-11-02-dns · DNS
+### cn-12-02-dns · DNS
 
 - Scope: GATE 2027
 - Goal: Count the queries for any name, iterative or recursive, with any cache.
@@ -950,7 +1050,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Which record answers? | A zone file; name and type must fit, an alias sends the search on | — |
 | From address to name | The address is turned round and walked down under in-addr.arpa | `it-2005-cs-77` |
 
-### cn-11-03-http · HTTP
+### cn-12-03-http · HTTP
 
 - Scope: GATE 2027
 - Goal: Count connections and round trips for any page.
@@ -966,7 +1066,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | True or false about HTTP | Request and answer opened line by line; a cookie gives a server without memory its memory back | `it-2004-it-24` **`cse-2026-1-cs-9`** |
 | What does a cache save? | A cache or proxy between browser and server: hit, miss, and the question “changed since then?” | — |
 
-### cn-11-04-email-and-ftp · Email and FTP
+### cn-12-04-email-and-ftp · Email and FTP
 
 - Scope: GATE support
 - Goal: Follow a mail from writer to reader.
@@ -981,7 +1081,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | How long is an attachment? | Three bytes are cut into four pieces of 6 bits, and each gets its letter | `it-2007-cs-70` |
 | Two connections of FTP | Commands stay on one connection, each file opens another | — |
 
-### cn-11-05-session-and-presentation · The session and presentation layers
+### cn-12-05-session-and-presentation · The session and presentation layers
 
 - Scope: GATE support
 - Goal: Say what these two layers do, and where that work is done today.
@@ -997,9 +1097,11 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | Presentation: smaller and secret | A text is compressed and then encrypted; the other order saves nothing | — |
 | Where are these jobs today? | TLS, MIME, cookies, RPC and sockets slide out of the seven-layer rack to the place where they run now | — |
 
-## Chapter 12: Network security
 
-### cn-12-01-secret-and-public-keys · Secret keys, public keys, RSA
+
+## Chapter 13: Network security
+
+### cn-13-01-secret-and-public-keys · Secret keys, public keys, RSA
 
 - Scope: GATE support
 - Goal: Pick the right key, count keys, and compute small RSA and Diffie-Hellman.
@@ -1014,7 +1116,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | RSA by hand | Primes to n and φ(n) to d; a number goes through and comes back | `cse-2009-cs-46` **`cse-2017-1-cs-44`** **`cse-2019-cs-54`** |
 | Diffie-Hellman by hand | Two secrets, two public numbers, one shared key | `it-2005-cs-79` |
 
-### cn-12-02-signatures-and-firewalls · Hashes, signatures and firewalls
+### cn-13-02-signatures-and-firewalls · Hashes, signatures and firewalls
 
 - Scope: GATE support
 - Goal: Say who signs with what, who can cheat, and what a device can see.
@@ -1030,9 +1132,11 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | What can the box in the middle see? | The same packet at a switch, a router, a layer-4 firewall and a proxy, each with its headers lit | `it-2007-cs-18` `cse-2011-cs-2` `cse-2014-2-cs-27` |
 | TLS, IPsec and the VPN | Where the lock sits: inside the segment, or around the whole packet; the parts of the course come together in one handshake | — |
 
-## Chapter 13: The whole journey
 
-### cn-13-01-one-click · What happens after you press Enter?
+
+## Chapter 14: The whole journey
+
+### cn-14-01-one-click · What happens after you press Enter?
 
 - Scope: GATE 2027
 - Goal: Put every packet of a page load in order, and time it.
@@ -1046,7 +1150,7 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | In which order do they leave? | The packets of one page load come out of the laptop one by one; the reader sorts them first | `cse-2014-1-cs-25` **`cse-2016-2-cs-25`** **`cse-2024-1-cs-6`** |
 | How many round trips to the page? | DNS, connection and objects as blocks on one line of time | **`cse-2023-cs-42`** |
 
-### cn-13-02-whole-network · The whole network in one run
+### cn-14-02-whole-network · The whole network in one run
 
 - Scope: GATE 2027
 - Goal: Follow one click through every machine and every protocol of the course.
@@ -1058,103 +1162,27 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 | What changes at each hop? | One packet, every field before and after each hop | |
 | Which one is missing? | Take a protocol away and see which test fails first | |
 
-## Chapter 14: Revision
 
-### cn-14-01-cn-revision · The whole subject on one page
+
+## Chapter 15: Revision
+
+### cn-15-01-cn-revision · The whole subject on one page
 
 - Scope: GATE 2027
 - Goal: Know the first move for every kind of question.
 - Needs first: all chapters
 - PYQs: 0
 
-### cn-14-02-cn-formulas · Every formula, and where it comes from
+### cn-15-02-cn-formulas · Every formula, and where it comes from
 
 - Scope: GATE 2027
 - Goal: Rebuild any formula of the course from its picture.
 - Needs first: all chapters
 - PYQs: 0
 
-### cn-14-03-cn-tricks · Every trick in one place
+### cn-15-03-cn-tricks · Every trick in one place
 
 - Scope: GATE 2027
 - Goal: Find the fast way, and know when it fails.
 - Needs first: all chapters
 - PYQs: 0
-
-## Chapter 15: The physical layer
-
-### cn-15-01-signals-and-bandwidth · Signals, bandwidth and what a wire does to them
-
-- Scope: GATE support
-- Goal: Say what bandwidth, bit rate and baud mean, and how a signal is spoiled on its way.
-- Needs first: layer-jobs
-- `pyq_topics`: cn/datalink
-- Traps: Bandwidth in hertz is not bandwidth in bits per second; 3 dB is a factor of two, not three.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Period, frequency and phase | A turning wheel draws a sine wave; speed, size and starting point are three knobs | — |
-| A square wave is made of sine waves | Sines are added one by one until bits appear; a narrow wire takes the fast ones away and the corners go round | — |
-| Bandwidth, bit rate and baud | The same symbols with 2, 4 and 16 levels: the baud stays, the bit rate grows | — |
-| Loss, distortion and noise | The bits of one frame weaken, smear and get noisy along the wire until the receiver reads one wrongly; decibels add up where factors multiply | — |
-
-### cn-15-02-channel-capacity · How fast can a channel be? Nyquist and Shannon
-
-- Scope: GATE support
-- Goal: Compute both limits, and take the right one.
-- Needs first: signals-and-bandwidth
-- `pyq_topics`: cn/datalink
-- Traps: Turn decibels into a ratio first; the smaller of the two limits holds.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| No noise: Nyquist | Two samples for each turn are enough to rebuild the wave and one is not; from there 2B symbols a second and log2 M bits in each | — |
-| Noise: Shannon | Levels move closer until the noise band covers two of them; the number of levels that can be told apart gives the formula | — |
-| Both at once: how many levels are worth it? | Two curves over the number of levels; the reader pulls the point to where they cross | — |
-
-### cn-15-03-modulation · Bits on a carrier wave
-
-- Scope: GATE support
-- Goal: Read a constellation, and turn baud into bits per second.
-- Needs first: signals-and-bandwidth
-- `pyq_topics`: cn/datalink
-- Traps: The rate grows with the logarithm of the points, not with their number.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Amplitude, frequency or phase? | The reader's bits change one property of a wave after another: ASK, FSK, PSK | — |
-| QAM and the constellation | Phase and amplitude become a point; 4, 16 and 64 points, and noise that throws a point into its neighbour's field | — |
-| From sound to bits: PCM | A voice is sampled 8,000 times a second, rounded and written in 8 bits: 64 kbps, piece by piece | — |
-
-### cn-15-04-multiplexing · Many signals on one line
-
-- Scope: GATE support
-- Goal: Compute the rate or the bandwidth of a shared line.
-- Needs first: signals-and-bandwidth
-- `pyq_topics`: cn/datalink
-- Traps: Guard bands and framing bits belong to the answer; empty slots of synchronous TDM travel too.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| By frequency and by colour: FDM and WDM | Three voices are moved to their own bands with guards between them, cross together and are moved back | — |
-| By time: synchronous TDM | Slots turn like a revolver door; one source is silent and its slot leaves empty | — |
-| A frame with its framing bits: T1 | 24 voices of 8 bits and one bit more, 8,000 times a second: 1.544 Mbps is put together in front of the reader | — |
-
-### cn-15-05-transmission-media · Wires, light and radio
-
-- Scope: GATE support
-- Goal: Choose a medium for a distance and a rate, and name the devices that only see signals.
-- Needs first: signals-and-bandwidth
-- `pyq_topics`: cn/datalink
-- Traps: Light in glass is slower than in air; a repeater repairs bits, an amplifier also amplifies the noise.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Twisted pair, coaxial cable, fibre | The same disturbance meets a straight pair and a twisted one; light bounces inside the glass while it is flat enough | — |
-| Through the air | Radio, microwave and satellite: how far, how fast, and 250 ms up and down | — |
-| Repeater or amplifier? | A tired signal passes both; one makes new bits, one makes it all louder | — |

@@ -1,5 +1,5 @@
 /*
-  A scene from everyday life that opens a lesson of chapter 4 or 5: people, phones
+  A scene from everyday life that opens a lesson of chapter 5 or 6: people, phones
   and offices with the same problem the hosts will have. Every step is written in
   the figure file; whatever follows it in the lesson is computed.
 */

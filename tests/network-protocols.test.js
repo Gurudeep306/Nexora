@@ -1,5 +1,5 @@
 'use strict';
-// Computer Networks, application protocols: the rules file agrees with content/gate-notes/_checks/cn/ch11_protocols.py's facts.
+// Computer Networks, application protocols: the rules file agrees with content/gate-notes/_checks/cn/ch12_protocols.py's facts.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');

@@ -1,4 +1,4 @@
-// Computer Networks, one link: the scenes of chapter 3 say what the rules say, and keep the limits of a scene.
+// Computer Networks, one link: the scenes of chapter 4 say what the rules say, and keep the limits of a scene.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { views } from '../client/src/motion/network/link/scenes.ts'

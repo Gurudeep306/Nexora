@@ -2,7 +2,7 @@
 
 **[`docs/teaching/FLOW.md`](../../teaching/FLOW.md) is binding**: read it first. It says what the owner asked for on 2026-12-24, the flow of a lesson, the blocks
 `:::why`, `:::terms` and `:::world`, and the limits. This page adds what is special here. The model is
-[`stop-and-wait`](../../../content/gate-notes/cn/03-flow-control/01-stop-and-wait.md): open it beside your own lesson.
+[`stop-and-wait`](../../../content/gate-notes/cn/04-flow-control/01-stop-and-wait.md): open it beside your own lesson.
 
 **It is added to the lessons that exist. Nothing is thrown away**: ids, figures, rules, examples, tricks and questions stay.
 
@@ -38,7 +38,7 @@ the browser.
 
 ## 3. A story needs no code
 
-The view `story/tell` plays a scene from its figure file. See `machines/cn-03-story-call.json`.
+The view `story/tell` plays a scene from its figure file. See `machines/cn-04-story-call.json`.
 
 ```json
 { "kind": "network", "view": "story/tell", "title": "Reading a number over a bad phone line", "hint": "…",

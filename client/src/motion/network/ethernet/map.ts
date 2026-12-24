@@ -1,4 +1,4 @@
-/* Bridged networks on the map, for all figures of chapter 5 that send frames through switches. */
+/* Bridged networks on the map, for all figures of chapter 6 that send frames through switches. */
 import type { MapLink, MapNode, MapPacket, MapPanel, Tone } from '../picture.ts'
 import type { Bridges } from '../rules/ethernet.ts'
 

@@ -1,38 +1,47 @@
-"""Chapter 2: the figure files are what _figs02.py writes, and the numbers of the main examples and rules are right."""
-from _figs02 import FIGS
-from _lib_link import *  # noqa: F403
+"""Chapter 2: the open worked examples and the numbers in the text."""
+import os
+import sys
+from fractions import Fraction as F
+from math import log2, log10
 
-FIGS.check()
+sys.path.insert(0, os.path.dirname(__file__))
+from _lib_signals import LIGHT, bits_for, critical, crossing, fdm, frames, nyquist, ratio, shannon, sines, passed, spectrum
 
-# 1  characters: one is built; the clock; the baud
-assert F(3600, 1 + 8 + 1 + 2) == 300 and round(100 * 8 / 12, 1) == 66.7
-assert round(100 * 0.5 / 9.5, 2) == 5.26
-cells = [(0, 1), (1, 0), (1, 0), (0, 1)]
-assert "".join("1" if c == (0, 1) else "0" for c in cells) == "1001"
+M = 10**6
+near = lambda a, b, by=0.01: abs(a / b - 1) < by
 
-# 2  framing
-assert stuff("0111110111110") == "011111001111100"
-assert len("F" + "".join(byte_stuff("AFEB")) + "F") == 8
+# Lesson 1.
+assert 1 / F(2, 1000) == 500 and F(2) * F(90, 360) == F(1, 2)
+assert sines([1, 0], 1000, 7) == [500, 1500, 2500, 3500] and [f for f in sines([1, 0], 1000) if f <= 2000] == [500, 1500]
+assert [v > 0 for v in passed([1, 0], 1000, 2000)] == [True, False]
+assert 2400 * bits_for(16) == 9600
+assert near(100 * ratio(-7) * ratio(10) * ratio(-13), 10) and -7 + 10 - 13 == -10
 
-# 3  distance
-four = FIGS["balls"]["data"]["codes"][0]["words"]
-pairs = [distance(a, b) for a, b in itertools.combinations(four, 2)]
-assert sorted(pairs) == [3, 3, 3, 3, 4, 4] and pairs == [3, 3, 4, 4, 3, 3]
-assert distance("00001", "00000") == 1 and min(distance("00001", w) for w in four[1:]) == 2
+# Lesson 2.
+assert nyquist(3000, 4) == 12_000
+assert round(log2(1001), 2) == 9.97 and round(shannon(3000, ratio(30)) / 1000, 1) == 29.9
+assert round(log2(1 + 30)) == 5 and near(2 * log2(31), log2(1001), 0.01)
+c = shannon(M, ratio(27))
+assert round(ratio(27)) == 501 and round(c / M, 2) == 8.97 and int(c / (2 * M)) == 4 and nyquist(M, 16) == 8 * M
+assert round(8.97 / 2, 2) in (4.48, 4.49) and round(c / (2 * M), 2) == 4.49
 
-# 4  the Hamming code
-assert 2**4 < 16 + 4 + 1 and 2**5 >= 16 + 5 + 1 and 32 - 22 == 10
-assert hamming_encode("1011") == "0110011" and syndrome("0110111") == 5
+# Lesson 3.
+assert 1200 * bits_for(4) == 2400 and 2400 * bits_for(16) == 9600
+assert 2 * 4000 * 8 == 64_000
 
-# 5  CRC: each line of the division of 1101000 by 1011
-steps, work = [], "1101000"
-for i in range(4):
-    if work[i] == "1":
-        work = work[:i] + "".join(str(int(a) ^ int(b)) for a, b in zip(work[i:i + 4], "1011")) + work[i + 4:]
-        steps.append(work)
-assert steps == ["0110000", "0011100", "0001010", "0000001"] and crc("1101", "1011") == "001" and crc_ok("1101001", "1011")
-assert 2**15 == 32768
+# Lesson 4.
+assert fdm(5, 100, 10) == 540
+assert 10 * 100_000 == M and frames(100_000, 1) == 100_000  # a frame lasts 10 µs, a bit on the line a tenth of it
+assert (24 * 8 + 1) * 8000 == 1_544_000 and 24 * 64_000 == 1_536_000
 
-# 6  the checksum
-assert 0x8A3C + 0x9512 == 0x11F4E and 0x1F4F + 0x4001 == 0x5F50 and checksum([0x8A3C, 0x9512, 0x4001]) == 0xA0AF
-print("chapter 2: figures and main examples")
+# Lesson 5.
+assert round(1.45 / 1.5, 3) == 0.967 and round(critical(1.5, 1.45), 1) == 75.2
+assert LIGHT / 1.5 == 2 * 10**8 and F(100_000, 2 * 10**8) == F(5, 10_000)
+assert crossing(36_000) * 1000 == 120 and 4 * 120 == 480
+assert F(100, 4) == 25
+print("worked examples of chapter 2 hold")
+
+# The scenes that open the lessons: a radio wave of 3 kHz and of 100 MHz with a quarter of it as antenna, a box every 100 m for 40 km.
+assert 3 * 10**8 / 3000 == 100_000 and 100_000 / 4 == 25_000
+assert 3 * 10**8 / 10**8 == 3 and 3 / 4 == 0.75
+assert 40_000 // 100 - 1 == 399 and [m.bit_length() - 1 for m in (2, 4, 16)] == [1, 2, 4]

@@ -1,153 +1,94 @@
-"""Chapter 7: every practice answer worked out from the numbers in the words of the question, by cutting, counting and simulating."""
-import ipaddress
+"""Chapter 7: every practice answer worked out from the words of the question, mostly by looking at every address."""
 import json
+import math
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _lib_ip import Nat, along, checksum_after, net, num, ones_sum  # noqa: E402
+from _lib_ip import aggregate, block, cover, dot, forward, inside, is_block, length, net, num, overlap, smallest_block, usable  # noqa: E402
 from cnlib import ROOT  # noqa: E402
 
-FILE = os.path.join(ROOT, "content/gate-notes/cn/07-ip-packets/practice.json")
+FILE = os.path.join(ROOT, "content/gate-notes/cn/07-ip-addressing/practice.json")
 P = {q["id"][9:]: q for q in json.load(open(FILE, encoding="utf-8"))}
 left = set(P)
 
 
-def says(k, *numbers):
-    """The question really has these numbers."""
-    for x in numbers:
-        assert re.search(rf"(?<![\d.]){re.escape(str(x))}(?![\d])", P[k]["text"].replace(",", "")), f"{k}: {x} is not in the question"
-
-
 def is_(k, worked_out):
     q = P[k]
-    if isinstance(worked_out, dict):
-        assert set(worked_out) == {o["l"] for o in q["options"]}, k
-        worked_out = [letter for letter, ok in worked_out.items() if ok]
-    elif callable(worked_out):
-        worked_out = [o["l"] for o in q["options"] if worked_out(o["t"])]
-    if isinstance(worked_out, list) and q["type"] != "MSQ":
-        worked_out = ";".join(worked_out)
+    if callable(worked_out):
+        got = [o["l"] for o in q["options"] if worked_out(o["t"])]
+        worked_out = got if q["type"] == "MSQ" else ";".join(got)
     assert q["answer"] == worked_out, f"{k}: the file says {q['answer']}, worked out {worked_out}"
     for w in q["common_wrong"]:
         assert w["answer"] != worked_out and w["answer"] not in (worked_out if isinstance(worked_out, list) else []), k
     left.discard(k)
 
 
-# The header ----------------------------------------------------------------------------------------------------------
-says("01-q01", 8, 600)
-is_("01-q01", 600 - 4 * 8)
-says("01-q02", 12, 3)
-is_("01-q02", max(n for n in range(20) if 20 + 12 + 3 + 4 * n <= 15 * 4))
-says("01-q03", 128, 3, 9)
-is_("01-q03", 128 - 9)
+bits = lambda n: math.ceil(math.log2(n))
+size = lambda b: 2 ** (32 - int(b.split("/")[1]))
+first = lambda b: num(b.split("/")[0])
+span = lambda b: range(first(b), first(b) + size(b))
+table = lambda text: [tuple(c.strip() for c in row) for row in re.findall(r"^\| ([^|]+) \| (R\d) \|$", text, re.M)]
 
 
-def dies_at(ttl, ring):
-    i = 0
-    while True:
-        ttl -= 1
-        if ttl == 0:
-            return ring[i % len(ring)]
-        i += 1
+def out(rows, address):
+    """The longest row that holds the address, tried by hand."""
+    fit = [(0 if p == "default" else int(p.split("/")[1]), hop) for p, hop in rows if p == "default" or num(address) in span(p)]
+    return max(fit)[1] if fit else None
 
 
-says("01-q04", 12)
-is_("01-q04", lambda t: t == dies_at(12, ["R1", "R2", "R3", "R4", "R5"]))
-is_("01-q05", {"A": True, "B": False, "C": True, "D": True})  # NAT outwards, no cut: source, TTL, and the checksum over both
-rest = 0xFFFF - 0x322D  # the sum of all words but the checksum
-is_("01-q06", lambda t: int(t.strip("`"), 16) == 0xFFFF - ones_sum([rest - 0x0100]) == checksum_after(0x322D, 0x4001, 0x3F01))
-is_("01-q07", {"A": False, "B": True, "C": False, "D": True})
+is_("01-q01", lambda a: format(num(a), "032b").startswith("10"))
+is_("01-q02", 2.0 ** -2 + 2.0 ** -3)
+is_("01-q03", lambda a: any(num(a) in span(b) for b in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
+is_("01-q04", 2 ** (54 - 32 - bits(2000)))
+is_("01-q05", 32 + bits(5000) + bits(1000))
+is_("01-q06", lambda a: format(num(a), "032b") == re.search(r"`([01 ]+)`", P["01-q06"]["text"]).group(1).replace(" ", ""))
 
-# Fragments -----------------------------------------------------------------------------------------------------------
-says("02-q01", 5020, 1000)
-is_("02-q01", len(along(5020, [1000])))
-says("02-q02", 1220, 625)
-is_("02-q02", len(along(1220, [625])))
-says("02-q03", 3220, 920)
-end = along(3220, [920])[-1]
-is_("02-q03", lambda t: t == f"{end.total} and {end.offset}")
-says("02-q04", 6, 524, 90)
-is_("02-q04", 90 * 8 + (524 - 24) - 1)
-says("02-q05", 2420, 1500, 620)
-is_("02-q05", len(along(2420, [1500, 620])))
-says("02-q06", 300, 120)
-is_("02-q06", 1000 * 300 // sum(p.total for p in along(300 + 20 + 20, [120])))
-pieces = along(3820, [1400])
-is_("02-q07", {"A": False, "B": True, "C": True, "D": all(p.offset == 0 for p in pieces)})
-says("02-q08", 3000, 4000, 1500, 2000, 800)
-is_("02-q08", len(along(3000, [4000, 1500, 2000, 800])))
-is_("02-q09", 0)
-
-# ARP -----------------------------------------------------------------------------------------------------------------
-is_("03-q01", {"A": True, "B": False, "C": True, "D": False})
-near = net("172.16.5.9", 22) == net("172.16.8.9", 22)
-is_("03-q02", lambda t: t == ("172.16.8.9" if near else "172.16.4.1"))
-says("03-q03", 6)
-is_("03-q03", len(["X", *range(6), "Y"]) - 1)
-path = ["X", "R1", "R2", "Y"]  # without the switches
-sender, receiver = path[1], path[2]
-is_("03-q04", {"A": sender == "S2", "B": sender == "R1", "C": path[-1] == "R2", "D": receiver == "R2"})
+is_("02-q01", usable(length("255.255.252.0")))
+is_("02-q02", lambda a: num(a) == num(net("10.20.77.200", 21)) + 2 ** 11 - 1)
+is_("02-q03", lambda a: net(a, "255.255.252.0") == net("172.16.35.7", "255.255.252.0"))
+A = net("10.1.200.5", "255.255.0.0") == net("10.1.90.7", "255.255.0.0")
+B = net("10.1.200.5", "255.255.128.0") == net("10.1.90.7", "255.255.128.0")
+is_("02-q04", {(True, True): "A", (True, False): "B", (False, True): "C", (False, False): "D"}[A, B])
+is_("02-q05", lambda m: num("172.20.47.255") != num(net("172.20.47.255", m)) + 2 ** (32 - length(m)) - 1)
+is_("02-q06", 3 + 3)
+is_("02-q07", len({net(f"192.168.5.{x}", 26) for x in (5, 70, 66, 130, 199)}))
 
 
-def requests(row):
-    """Requests on a round trip when both ends of a link learn from one question."""
-    known, asked = set(), 0
-    for way in (row, row[::-1]):
-        for a, b in zip(way, way[1:]):
-            if (a, b) not in known:
-                asked += 1
-                known |= {(a, b), (b, a)}
-    return asked
+def plan(text):
+    parts = [("198.51.100" + x) for x in text.split(", ")]
+    return (all(is_block(p) for p in parts) and all(size(p) - 2 >= h for p, h in zip(parts, (90, 40, 60)))
+            and not any(overlap(a, b) for i, a in enumerate(parts) for b in parts[:i]))
 
 
-is_("03-q05", requests(["A", "R1", "R2", "R3", "B"]))
+is_("02-q08", plan)
 
-# DHCP ----------------------------------------------------------------------------------------------------------------
-is_("04-q01", lambda t: t == "0.0.0.0:68 to 255.255.255.255:67")
-is_("04-q02", {"A": True, "B": False, "C": True, "D": False})
-says("04-q03", 40)
-is_("04-q03", 40 * 7 // 8)
-is_("04-q04", {"A": False, "B": True, "C": False, "D": False})
-is_("04-q05", {"A": False, "B": False, "C": False, "D": True})
+is_("03-q01", lambda b: is_block(b) and set(span(b)) == set(range(num("10.8.16.0"), num("10.8.23.255") + 1)))
+is_("03-q02", len(cover(num("198.51.100.64"), num("198.51.101.127"))))
+is_("03-q03", lambda b: is_block(b) and size(b) >= 3002 and inside(b, "198.18.0.0/15"))
+rest = set(span("203.0.112.0/21")) - set(span("203.0.116.0/22")) - set(span("203.0.112.0/23"))
+is_("03-q04", lambda b: is_block(b) and set(span(b)) == rest)
+joined = set(aggregate(["10.6.4.0/24", "10.6.5.0/24", "10.6.6.0/23", "10.6.8.0/23"]))
+is_("03-q05", lambda b: b in joined)
+is_("03-q06", len(aggregate([f"10.4.{x}.0/24" for x in (1, 2, 3, 4)])))
 
-# ICMP ----------------------------------------------------------------------------------------------------------------
-is_("05-q01", {"A": False, "B": True, "C": False, "D": False})
-says("05-q02", 5, 3)
-is_("05-q02", sum(3 for ttl in range(1, 7) if ttl <= 5))
-is_("05-q03", {"A": False, "B": False, "C": True, "D": False})
-is_("05-q04", {"A": True, "B": False, "C": False, "D": True})
-is_("05-q05", {"A": False, "B": True, "C": True, "D": True})
-is_("05-q06", re.search(r"11, 11, 11, 11, 3", P["05-q06"]["text"]).group(0).split(", ").count("11"))
+rows = table(P["04-q01"]["text"])
+assert len(rows) == 5
+is_("04-q01", lambda hop: hop == out(rows, "10.20.57.3"))
+is_("04-q02", sum(out(rows, a) == "R5" for a in ("10.20.31.1", "10.20.40.1", "10.21.0.1", "10.20.64.1", "10.19.255.1")))
+old = [("172.16.0.0/16", "A"), ("172.16.128.0/17", "B"), ("default", "C")]
+is_("04-q03", lambda a: out(old, a) != out(old + [("172.16.160.0/19", "D")], a))
+is_("04-q04", sum(out([("192.0.0.0/20", "R1"), ("192.0.4.0/22", "R2"), ("192.0.6.0/24", "R3"), ("192.0.8.0/21", "R4")], dot(a)) == "R1" for a in span("192.0.0.0/20")))
+r5 = [("10.1.8.0/22", "R1"), ("10.1.8.0/24", "R2"), ("10.1.10.0/23", "R3"), ("10.1.11.128/25", "R4")]
+is_("04-q05", 50 * sum(out(r5, a) == "R3" for a in ("10.1.8.200", "10.1.9.1", "10.1.10.7", "10.1.11.5", "10.1.11.127", "10.1.11.130")))
 
-# NAT -----------------------------------------------------------------------------------------------------------------
-box = Nat("203.0.113.5", 5001)
-for inside in (("10.0.0.4", 3300), ("10.0.0.7", 3300), ("10.0.0.4", 3301)):
-    box.outgoing(*inside, "198.51.100.80", 80)
-before = ("198.51.100.80", 80, "203.0.113.5", 5002)
-after = box.incoming(*before)
-is_("06-q01", {"A": before[0] != after[0], "B": before[2] != after[2], "C": before[3] != after[3], "D": before != after})
-is_("06-q02", lambda t: t == f"{after[2]}:{after[3]}")
-crowd = Nat("203.0.113.5", 40001)
-is_("06-q03", len({crowd.outgoing(f"192.168.1.{h}", 50000 + c, "198.51.100.80", 80)[1] for h in range(3) for c in range(4)}))
-assert box.incoming("198.51.100.80", 80, "203.0.113.5", 6000) is None
-is_("06-q04", {"A": False, "B": False, "C": False, "D": True})
-is_("06-q05", {"A": False, "B": False, "C": True, "D": False})
-
-# IPv6 ----------------------------------------------------------------------------------------------------------------
-long = re.search(r"`([0-9a-f:]{39})`", P["07-q01"]["text"]).group(1)
-is_("07-q01", lambda t: t.strip("`") == str(ipaddress.IPv6Address(long)))
-gap = re.findall(r"`([0-9a-f:]{3,})`", P["07-q02"]["text"])[0]
-is_("07-q02", ipaddress.IPv6Address(gap).exploded.split(":").count("0000"))
-is_("07-q03", {"A": True, "B": False, "C": True, "D": False})
-says("07-q04", 1492)
-is_("07-q04", 1492 - 20 - 40 - 20)
-g = num("235.138.10.4") & 0x7FFFFF
-is_("07-q05", lambda t: t.strip("`") == "01:00:5e:" + ":".join(f"{g >> s & 255:02x}" for s in (16, 8, 0)))
-ways = [["S", "R1", "R2", h] for h in "abc"]
-links = [x for w in ways for x in zip(w, w[1:])]
-is_("07-q06", len(links) - len(set(links)))
+is_("05-q01", max(p for p in range(33) if usable(p) >= 1002))
+is_("05-q02", lambda b: is_block(b) and first(b) == num("203.0.112.0") + 5 * 128)
+sub = max(p for p in range(33) if usable(p) >= 28)
+is_("05-q03", 2 ** (23 - 18) * 2 ** (sub - 23))
+is_("05-q04", lambda a: num(a) in span("198.51.100.32/27")[1:-1] and a != "198.51.100.33")
+is_("05-q05", "C")  # near works: address and mask are fine. An address fails too: not the DNS server.
 
 assert not left, f"not worked out: {sorted(left)}"
-print(f"{len(P)} practice answers worked out")
+print(f"{len(P)} practice questions worked out")

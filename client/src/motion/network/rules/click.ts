@@ -1,6 +1,6 @@
 /*
   From the click to the page: which packets a host sends, and in which order. Each packet needs something that an earlier
-  one brings; what is known already is not asked for again. Compared with _checks/cn/ch13_click.py's way by tests/network-click.test.js.
+  one brings; what is known already is not asked for again. Compared with _checks/cn/ch14_click.py's way by tests/network-click.test.js.
 */
 export type Known = 'address' | 'gateway' | 'name' | 'connection'
 export interface Step {

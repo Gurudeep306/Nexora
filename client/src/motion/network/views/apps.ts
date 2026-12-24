@@ -1,5 +1,5 @@
 /*
-  Nexora Motion, network: the pictures of chapter 11 (applications). The work is in
+  Nexora Motion, network: the pictures of chapter 12 (applications). The work is in
   ../app/. How to write one: docs/ui/network-figures.md.
 */
 import type { Views } from '../../compiler/view.ts'

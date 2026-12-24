@@ -1,13 +1,7 @@
 {
   "kind": "network",
-  "view": "packets/hops",
-  "title": "Two pairs of addresses",
-  "hint": "Follow the MAC addresses, then the IP addresses.",
-  "data": {
-    "trips": [
-      "ask",
-      "back",
-      "near"
-    ]
-  }
+  "view": "addressing/hops",
+  "title": "Three routers, three small decisions",
+  "hint": "The table belongs to the router that has the packet.",
+  "data": {}
 }

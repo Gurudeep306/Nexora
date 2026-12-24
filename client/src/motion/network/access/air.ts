@@ -1,4 +1,4 @@
-/* Medium access, chapter 4: radio. Who hears whom, and the 802.11 cycle, from ../rules/access.ts. */
+/* Medium access, chapter 5: radio. Who hears whom, and the 802.11 cycle, from ../rules/access.ts. */
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type LaneBar, type MapPacket, type MapPanel, type Panel, type TimePanel, type Tone } from '../picture.ts'
 import { wifi, type Air, type Radio, type RadioEvent } from '../rules/access.ts'

@@ -2,7 +2,7 @@
 
 The design of the routing part. The shared course structure (folder, chapter number, benchmark) belongs to the
 course base; this page fits into it and does not replace it. Every number below is worked out by
-`content/gate-notes/_checks/cn/ch08_*.py` or `tests/network-routing.test.js`.
+`content/gate-notes/_checks/cn/ch09_*.py` or `tests/network-routing.test.js`.
 
 **Syllabus line:** "Routing protocols: shortest path, flooding, distance vector and link state routing."
 **Past questions:** 16 in the bank under `cn/routing`. RIP, OSPF and BGP are taught because questions name them.
@@ -17,12 +17,12 @@ The seven lessons and their categories are in `docs/gate/cn/OUTLINE.md`, chapter
 | Rules (no drawing) | `client/src/motion/network/rules/routing.ts` |
 | Steps of the figures | `client/src/motion/network/routing/` (`paths.ts`: the whole map; `vectors.ts`: vectors, messages, levels) |
 | Views | `client/src/motion/network/views/routing.ts` |
-| Figure files | `content/gate-notes/cn/machines/cn-08-*.json` |
-| Proofs | `content/gate-notes/_checks/cn/ch08_*.py`, `_lib_routing.py`; `tests/network-routing.test.js` compares it with the rules |
+| Figure files | `content/gate-notes/cn/machines/cn-09-*.json` |
+| Proofs | `content/gate-notes/_checks/cn/ch09_*.py`, `_lib_routing.py`; `tests/network-routing.test.js` compares it with the rules |
 
 ## The main animation
 
-`cn-08-routing` is five acts in the course's network, shown whole in lesson 1: **Fill the tables** (`act-learn`), **Deliver a
+`cn-09-routing` is five acts in the course's network, shown whole in lesson 1: **Fill the tables** (`act-learn`), **Deliver a
 packet** (`act-deliver`), **Lose a link** (`act-break`), **Draw the map** (`act-map`), **Plan on the map** (`act-plan`). Home, R1, R2, R3 and the server's network keep the
 same costs in all five, so the way found in act 1 is the one the packet takes in act 2 and Dijkstra finds again in act 5.
 The finale can take any act alone.
@@ -50,7 +50,7 @@ The finale can take any act alone.
 
 9. **Smallest table.** With a·m = n fixed, (√m − √a)² ≥ 0 gives m + a ≥ 2√n, equal at a = m = √n (`best` view).
 
-The ledger with the figure and the worked example of each formula is `docs/gate/cn/formulas/08.json`.
+The ledger with the figure and the worked example of each formula is `docs/gate/cn/formulas/09.json`.
 
 ## Traps
 
@@ -72,5 +72,5 @@ The ledger with the figure and the worked example of each formula is `docs/gate/
   ([RFC 4271](https://datatracker.ietf.org/doc/html/rfc4271)).
 - OSPF is IP protocol 89 and refreshes its link states every 30 minutes; BGP refuses a route whose AS_PATH holds the own AS
   number (RFC 2328, RFC 4271 section 9.1.2).
-- For wording and order only, never copied: Kurose and Ross, *Computer Networking*, chapter 5; Tanenbaum and Wetherall,
-  *Computer Networks*, chapter 5; Peterson and Davie, *Computer Networks: A Systems Approach*, chapters 3 and 4.
+- For wording and order only, never copied: Kurose and Ross, *Computer Networking*, chapter 6; Tanenbaum and Wetherall,
+  *Computer Networks*, chapter 6; Peterson and Davie, *Computer Networks: A Systems Approach*, chapters 4 and 4.

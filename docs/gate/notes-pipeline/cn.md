@@ -57,7 +57,7 @@ but asked before or needed for what is named). The outline fixes it for each les
 | DNS, SMTP, HTTP, FTP, email | 7 | 11 |
 | Network security (not in the syllabus; 18 PYQs up to 2019) | 7 | 12 |
 | The journey of a page; the finale | 7 | 13 |
-| Physical layer (not in the syllabus) | 1 | 15, chapter 2 at the release |
+| Physical layer (not in the syllabus) | 1 | 2 |
 | Session and presentation layers | 7 | 11 |
 | Formulas, revision, tricks | Base | 14 |
 
@@ -67,14 +67,14 @@ In our bank the subject has 262 questions, 88 of them from 2016 or later.
 
 | Topic | Branch | Folders | Lessons | PYQs | Views file(s) | Rules file(s) |
 |---|---|---|---|---|---|---|
-| **1** Layers, switching, delay, **physical layer** | `claude/project-thread-mk3ebv` | `01-layers-and-switching`, `15-physical-layer` | 11 | 19 | `layers.ts`, `physical.ts` | `rules/delay.ts`, `rules/physical.ts` |
-| **2** Framing, error and flow control | its own | `02-framing-and-errors`, `03-flow-control` | 10 | 54 | `framing.ts`, `window.ts` | `rules/errors.ts`, `rules/window.ts` |
-| **3** Medium access, Ethernet | `claude/project-thread-nbhxi4` | `04-medium-access`, `05-ethernet-and-switches` | 10 | 32 | `access.ts`, `ethernet.ts` | `rules/access.ts`, `rules/ethernet.ts` |
-| **4** IP | `claude/project-thread-8p6uox` | `06-ip-addressing`, `07-ip-packets` | 11 | 63 | `addressing.ts`, `packets.ts` | `rules/ip.ts` |
-| **5** Routing | `claude/project-thread-ejyibt` | `08-routing` | 5 (it proposes 7) | 16 | `routing.ts` | `rules/routing.ts` |
-| **6** Transport | `claude/project-thread-imuff0` | `09-tcp-and-udp`, `10-congestion-control` | 10 | 40 | `tcp.ts`, `congestion.ts` | `rules/tcp.ts` |
-| **7** Applications, security, journey | `claude/project-thread-kjwhb9` | `11-application-layer`, `12-network-security`, `13-whole-journey` | 9 | 38 | `apps.ts`, `security.ts`, `journey.ts` | `rules/apps.ts` |
-| **Base** | `claude/project-thread-f8lgt1` | `14-revision`, course home | 3 | 0 | `revision.ts` | none |
+| **1** Layers, switching, delay, **physical layer** | `claude/project-thread-mk3ebv` | `01-layers-and-switching`, `02-physical-layer` | 11 | 19 | `layers.ts`, `physical.ts` | `rules/delay.ts`, `rules/physical.ts` |
+| **2** Framing, error and flow control | its own | `03-framing-and-errors`, `04-flow-control` | 10 | 54 | `framing.ts`, `window.ts` | `rules/errors.ts`, `rules/window.ts` |
+| **3** Medium access, Ethernet | `claude/project-thread-nbhxi4` | `05-medium-access`, `06-ethernet-and-switches` | 10 | 32 | `access.ts`, `ethernet.ts` | `rules/access.ts`, `rules/ethernet.ts` |
+| **4** IP | `claude/project-thread-8p6uox` | `07-ip-addressing`, `08-ip-packets` | 11 | 63 | `addressing.ts`, `packets.ts` | `rules/ip.ts` |
+| **5** Routing | `claude/project-thread-ejyibt` | `09-routing` | 5 (it proposes 7) | 16 | `routing.ts` | `rules/routing.ts` |
+| **6** Transport | `claude/project-thread-imuff0` | `10-tcp-and-udp`, `11-congestion-control` | 10 | 40 | `tcp.ts`, `congestion.ts` | `rules/tcp.ts` |
+| **7** Applications, security, journey | `claude/project-thread-kjwhb9` | `12-application-layer`, `13-network-security`, `14-whole-journey` | 9 | 38 | `apps.ts`, `security.ts`, `journey.ts` | `rules/apps.ts` |
+| **Base** | `claude/project-thread-f8lgt1` | `15-revision`, course home | 3 | 0 | `revision.ts` | none |
 
 Doubtful questions are settled: multiplexing (`it-2006-cs-67`, `it-2007-cs-62`) is topic 1, `it-2005-cs-75` (slots on a bus) topic 3; the
 spanning tree question filed under layering is topic 3; Manchester and other line codes, and `it-2006-cs-19`, are topic 2; ARP questions are

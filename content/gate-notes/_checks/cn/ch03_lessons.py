@@ -3,32 +3,36 @@ from _figs03 import FIGS
 from _lib_link import *  # noqa: F403
 
 FIGS.check()
-near = lambda x, y, d=1: round(float(x), d) == y  # noqa: E731
 
-# 1  Stop-and-Wait
-c = cycle(8, 1, 3)
-assert c == 15 and near(100 * F(8, 15), 53.3) and round(8000 / 15) == 533
-assert F(30) / cycle(30, 0, 5) == F(3, 4) and 30 * 1000 == 3750 * 8
-assert F(1, 2) * 4 / 2 == 1 and near(100 / cycle(1, 0, 1), 33.3)
-assert 90 / F(9, 10) == 100
+# 1  characters: one is built; the clock; the baud
+assert F(3600, 1 + 8 + 1 + 2) == 300 and round(100 * 8 / 12, 1) == 66.7
+assert round(100 * 0.5 / 9.5, 2) == 5.26
+cells = [(0, 1), (1, 0), (1, 0), (0, 1)]
+assert "".join("1" if c == (0, 1) else "0" for c in cells) == "1001"
 
-# 2  the sliding window
-assert busy(4, 2, 9) == F(2, 5)
-assert cycle(4, 0, 30) / 4 == 16 and busy(16, 4, 30) == 1 > busy(15, 4, 30)
-assert bits_for(21) == 5 and cycle(2, 2, 9) / 2 == 11 and cycle(2, 0, 9) / 2 == 10
+# 2  framing
+assert stuff("0111110111110") == "011111001111100"
+assert len("F" + "".join(byte_stuff("AFEB")) + "F") == 8
 
-# 3  Go-Back-N
-sent = [f + 1 for f, _ in go_back_n(10, 4, lambda k: k == 3, 1, 3)]
-assert sent == [1, 2, 3, 4, 5, 6, 3, 4, 5, 6, 7, 8, 9, 10]
-assert near(F(7000) / cycle(10, 0, 250), 13.7)
-assert cycle(1, 0, 20) == 41 and bits_for(42) == 6
-for W, tp, share in ((7, 260, F(1, 2)), (127, 243, F(1, 4)), (3, 20, F(1, 5))):
-    tt = 2 * tp * share / (W - share)
-    assert W * tt / cycle(tt, 0, tp) == share
+# 3  distance
+four = FIGS["balls"]["data"]["codes"][0]["words"]
+pairs = [distance(a, b) for a, b in itertools.combinations(four, 2)]
+assert sorted(pairs) == [3, 3, 3, 3, 4, 4] and pairs == [3, 3, 4, 4, 3, 3]
+assert distance("00001", "00000") == 1 and min(distance("00001", w) for w in four[1:]) == 2
 
-# 4  Selective Repeat
-assert not confusion(20, 10, 10) and confusion(19, 10, 10) and bits_for(20) == 5
-assert F(6, 10) * 10 == 6 and bits_for(12) == 4
-p, a = F(1, 10), F(9, 2)
-assert (100 * (1 - p) / (1 + 2 * a), 100 * (1 - p)) == (9, 90) and near(100 * (1 - p) / (1 + 2 * a * p), 47.4)
+# 4  the Hamming code
+assert 2**4 < 16 + 4 + 1 and 2**5 >= 16 + 5 + 1 and 32 - 22 == 10
+assert hamming_encode("1011") == "0110011" and syndrome("0110111") == 5
+
+# 5  CRC: each line of the division of 1101000 by 1011
+steps, work = [], "1101000"
+for i in range(4):
+    if work[i] == "1":
+        work = work[:i] + "".join(str(int(a) ^ int(b)) for a, b in zip(work[i:i + 4], "1011")) + work[i + 4:]
+        steps.append(work)
+assert steps == ["0110000", "0011100", "0001010", "0000001"] and crc("1101", "1011") == "001" and crc_ok("1101001", "1011")
+assert 2**15 == 32768
+
+# 6  the checksum
+assert 0x8A3C + 0x9512 == 0x11F4E and 0x1F4F + 0x4001 == 0x5F50 and checksum([0x8A3C, 0x9512, 0x4001]) == 0xA0AF
 print("chapter 3: figures and main examples")

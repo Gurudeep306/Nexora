@@ -408,6 +408,6 @@ line with aligned blocks, and the 8-byte ruler for cutting.
 ## Sources, for facts only
 
 RFC 791 (IP), 826 (ARP), 792 and 1122 (ICMP), 1624 (checksum update), 2131 (DHCP), 3021 (`/31`), 3022 (NAT), 4632 (CIDR); Kurose and Ross,
-*Computer Networking*, chapter 4; Tanenbaum and Wetherall, *Computer Networks*, chapter 5; Forouzan, *Data Communications and
+*Computer Networking*, chapter 5; Tanenbaum and Wetherall, *Computer Networks*, chapter 6; Forouzan, *Data Communications and
 Networking*. Checked against the text so far: 791, 1122, 1624, 2131. The others are to be checked before a lesson that rests on them ships.
 All words, examples and drawings are our own.

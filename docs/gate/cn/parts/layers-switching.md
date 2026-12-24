@@ -291,5 +291,5 @@ What only this part needs (the filling wire, the two cost curves, the queue over
 ## Sources for facts
 
 Kurose and Ross, *Computer Networking*, chapter 1; Peterson and Davie, *Computer Networks: A Systems Approach*, chapters 1
-to 3; Tanenbaum and Wetherall, *Computer Networks*, chapters 1, 2 and 5; RFC 1122 for the Internet's layers. All wording,
+to 3; Tanenbaum and Wetherall, *Computer Networks*, chapters 1, 3 and 6; RFC 1122 for the Internet's layers. All wording,
 examples and figures are our own.

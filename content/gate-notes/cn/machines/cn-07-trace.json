@@ -1,7 +1,0 @@
-{
-  "kind": "network",
-  "view": "packets/trace",
-  "title": "Traceroute makes packets die",
-  "hint": "Send pings: the last answer has another type.",
-  "data": {}
-}

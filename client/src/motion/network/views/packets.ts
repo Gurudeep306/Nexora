@@ -1,4 +1,4 @@
-/* The figures of chapter 7, Inside an IP packet (docs/ui/network-figures.md). The pictures are made in ../ip/. */
+/* The figures of chapter 8, Inside an IP packet (docs/ui/network-figures.md). The pictures are made in ../ip/. */
 import { view, type Control, type Task, type Views } from '../../compiler/view.ts'
 import { cutLesson, joinPiecesLesson } from '../ip/addressing.ts'
 import { changeLesson, checksumLesson, fieldsLesson, loopLesson, optionsLesson, promiseLesson, type Box } from '../ip/header.ts'

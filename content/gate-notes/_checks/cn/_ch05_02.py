@@ -1,129 +1,178 @@
-"""Chapter 5, lesson 2: hubs, switches, routers, VLANs. Every network of the text and the questions is run frame by frame."""
+"""Chapter 5, lesson 2: ALOHA. Every number of the text, the tricks, the examples and the questions."""
+import math
+import random
 from fractions import Fraction as F
+from itertools import product
 
-from _lib_mac import Network, frame_bytes, switches_needed
+from _lib_mac import exactly_one, pure_aloha, run_aloha, slotted_aloha
 from _tricks import proves
 from cnlib import key
 
-
-def domains(boxes, cables):
-    """(collision, broadcast) domains. boxes: {name: 'hub' | 'switch' | 'router'}; all other names are hosts.
-    A signal walks from cable to cable through hubs, a broadcast through hubs and switches."""
-    def pieces(through):
-        left, n = set(range(len(cables))), 0
-        while left:
-            n += 1
-            todo = [left.pop()]
-            while todo:
-                for end in cables[todo.pop()]:
-                    if boxes.get(end) in through:
-                        more = {i for i in left if end in cables[i]}
-                        left -= more
-                        todo += more
-        return n
-    return pieces({"hub"}), pieces({"hub", "switch"})
+near = lambda a, b, e: abs(float(a) - float(b)) <= e
+D = lambda *xs: [F(str(x)) for x in xs]
+one = lambda n, p: n * F(p) * (1 - F(p)) ** (n - 1)
 
 
-star = lambda middle, names: [(middle, x) for x in names]
+def by_patterns(ps):
+    """Exactly one sender, counted over all patterns."""
+    total = F(0)
+    for sends in product((0, 1), repeat=len(ps)):
+        if sum(sends) == 1:
+            x = F(1)
+            for s, p in zip(sends, ps):
+                x *= p if s else 1 - p
+            total += x
+    return total
 
 
-@proves("trick-erase", "ex-domains-hub", "ex-domains-router", "ex-domains-share", "it-2005-cs-28")
-def circles():
-    """4 and 1; 1 and 1; 6 and 2; 0.5 then 1 Mbps; a bridge leaves the broadcast domain as it is."""
-    assert domains({"s": "switch", "h": "hub"}, star("s", "ABCh") + star("h", "DEF")) == (4, 1)
-    assert domains({"h": "hub"}, star("h", "ABCD")) == (1, 1)
-    assert domains({"s": "switch", "t": "switch", "r": "router"}, star("s", "ABr") + star("t", "CDr")) == (6, 2)
-    assert (F(10, 20), F(10, 10)) == (F(1, 2), 1)
-    halves = star("g", ["x", "y"]) + star("x", "ABC") + star("y", "DEF")
-    one, two = domains({"g": "hub", "x": "hub", "y": "hub"}, halves), domains({"g": "switch", "x": "hub", "y": "hub"}, halves)
-    assert one == (1, 1) and two == (2, 1)  # with a bridge: more collision domains, the same broadcast domain
-    key("it-2005-cs-28", "D")
+for ps in (D(0.1, 0.2, 0.3), D(0.5, 0.2, 0.2), D(0.3, 0.3), D(0.2, 0.2, 0.2)):
+    assert by_patterns(ps) == exactly_one(ps)
+assert by_patterns(D(0.1, 0.2, 0.3)) == F(398, 1000) and by_patterns(D(0.5, 0.2, 0.2)) == F(48, 100)  # ex-one, q01
+assert 1 - F(1, 2) * F(8, 10) ** 2 == F(68, 100)
 
 
-def star_net(names, hub=()):
-    lans = {h: h.lower() for h in names} | {h: "Hub" for h in hub}
-    ports = dict(enumerate(dict.fromkeys(lans.values()), 1))
-    return Network({1: ports}, lans)
+@proves("trick-odds", "cse-2015-1-cs-29")
+def odds():
+    """Q times the sum of the odds is the sum of the products; with a sure sender the others' silence is left."""
+    r = random.Random(2)
+    for _ in range(300):
+        ps = [F(r.randint(0, 9), 10) for _ in range(r.randint(2, 5))]
+        q = math.prod(1 - p for p in ps)
+        assert q * sum(p / (1 - p) for p in ps) == by_patterns(ps)
+        assert by_patterns([F(1), *ps]) == q
+    ps = D(0.1, 0.2, 0.3, 0.4)
+    assert math.prod(1 - p for p in ps) == F(3024, 10000) and 1 - F(3024, 10000) == F(6976, 10000)
+    key("cse-2015-1-cs-29", by_patterns(ps))
 
 
-@proves("trick-who-spoke", "ex-learn-two", "ex-learn-hub", "ex-learn-switches")
-def learning():
-    """The frames of the lesson, one after another, with the LANs that each one crossed."""
-    _, got = star_net("ABC").learn([("A", "B"), ("B", "A"), ("C", "B")])
-    assert [sorted(x) for x in got] == [["a", "b", "c"], ["a", "b"], ["b", "c"]]
-    tables, _ = star_net("ABC").learn([("A", "B"), ("B", "A")])
-    assert set(tables[1]) == {"A", "B"}
-    _, got = star_net("ABC").learn([("A", "C"), ("C", "A")])
-    assert [len(x) for x in got] == [3, 2]  # the first is flooded, the second is not
-    tables, got = star_net("A", "DE").learn([("D", "A"), ("E", "D")])
-    assert got[1] == ["Hub"] and tables[1] == {"D": 2, "E": 2}  # it never leaves the hub
-    two = Network({1: {1: "a", 2: "b", 3: "x"}, 2: {1: "x", 2: "c"}}, {"A": "a", "B": "b", "C": "c"})
-    tables, _ = two.learn([("A", "C"), ("B", "A")])
-    assert set(tables[1]) == {"A", "B"} and set(tables[2]) == {"A"}
+@proves("trick-one-host", "it-2004-it-85")
+def one_given_host():
+    """0.128 against 0.384; two hosts reach 0.16 each."""
+    assert F(2, 10) * F(8, 10) ** 2 == F(128, 1000) and one(3, "0.2") == F(384, 1000)
+    each = lambda n: F(2, 10) * F(8, 10) ** (n - 1)
+    assert max(n for n in range(1, 50) if each(n) >= F(16, 100)) == 2
+    key("it-2004-it-85", "B")
+    a, b, c = D(0.1, 0.2, 0.3)
+    assert a * (1 - b) * (1 - c) != by_patterns([a, b, c]) / 3
 
 
-def free(n, p, cables=None):
-    return n * p - 2 * (n - 1 if cables is None else cables)
+@proves("cse-2007-cs-65")
+def options_by_small_cases():
+    """n = 1 leaves (A) and (C), n = 2 leaves (A)."""
+    p = F(1, 3)
+    opts = {"A": lambda n: n * p * (1 - p) ** (n - 1), "B": lambda n: (1 - p) ** (n - 1), "C": lambda n: p * (1 - p) ** (n - 1), "D": lambda n: 1 - (1 - p) ** (n - 1)}
+    assert [k for k, f in opts.items() if f(1) == by_patterns([p])] == ["A", "C"]
+    assert [k for k, f in opts.items() if f(2) == by_patterns([p, p])] == ["A"]
+    key("cse-2007-cs-65", "A")
 
 
-@proves("trick-first-switch", "ex-count-two", "ex-count-24", "ex-count-spare", "cse-2019-cs-49")
-def counting():
-    """14 machines on two; 5 for 30, for 100 and for 57 with a spare cable; 3 for 15."""
-    for p in (4, 8, 12, 24):
-        for m in range(p + 1, 200):
-            assert switches_needed(m, p) == 1 + -((p - m) // (p - 2))
-    assert [free(n, 8) for n in range(1, 6)] == [8, 14, 20, 26, 32] and switches_needed(30, 8) == 5 and free(5, 8) - 30 == 2
-    assert switches_needed(100, 24) == 5 and free(5, 24) == 112 and round(76 / 22, 2) == 3.45
-    assert free(4, 16) == 58 and free(4, 16, 4) == 56 < 57 <= free(5, 16, 5) == 70
-    assert switches_needed(15, 8) == 3 and 2 * 8 >= 15
-    key("cse-2019-cs-49", 3)
+@proves("ex-one-two", "ex-one-given", "ex-one-idle")
+def small_groups():
+    """0.42, 0.49 and 0.09; 0.128 and 0.384; p from the silence."""
+    assert one(2, "0.3") == F(42, 100) and F(7, 10) ** 2 == F(49, 100) and F(3, 10) ** 2 == F(9, 100)
+    assert (1 - F(4, 10)) ** 2 == F(36, 100) and one(2, "0.4") == F(48, 100)
 
 
-def travel(path):
-    """path: [(name, box)]. The (source MAC, destination MAC, TTL drop) of the frame on every cable."""
-    out, src, drop = [], path[0][0], 0
-    for i, (name, box) in enumerate(path[:-1]):
-        if box == "router":
-            src, drop = name, drop + 1
-        out.append((src, next(n for n, b in path[i + 1:] if b != "switch"), drop))
-    return out
+@proves("trick-one-average")
+def top_at_one_sender():
+    """The top over a fine grid is at 1/n, and the top value falls towards 1/e."""
+    tops = []
+    for n in range(2, 60):
+        grid = [i / (20 * n) for i in range(1, 20 * n)]
+        assert near(max(grid, key=lambda p: n * p * (1 - p) ** (n - 1)), 1 / n, 1e-9)
+        tops.append((1 - 1 / n) ** (n - 1))
+    assert tops == sorted(tops, reverse=True) and tops[0] == 0.5 and tops[-1] > 1 / math.e
+    assert near(0.95**19, 0.377, 5e-4) and F(3, 4) ** 3 == F(421875, 10**6)
 
 
-@proves("trick-end-hop", "ex-cross-switch", "ex-cross-two", "ex-cross-table", "cse-2004-cs-16")
-def boxes():
-    """Nothing changes at a switch; three destination MACs with two routers; 8000 entries against 40."""
-    assert travel([("A", "host"), ("S", "switch"), ("R", "router"), ("B", "host")])[-1] == ("R", "B", 1)  # ex-cross
-    assert len(set(travel([("A", "host"), ("S", "switch"), ("B", "host")]))) == 1
-    way = travel([("A", "host"), ("R1", "router"), ("R2", "router"), ("B", "host")])
-    assert [x[1] for x in way] == ["R1", "R2", "B"] and way[-1][2] == 2
-    assert 40 * 200 == 8000
-    key("cse-2004-cs-16", "B")
+@proves("ex-best-two", "ex-best-fixed", "ex-best-eager")
+def other_p():
+    """0.5 for two; 9 and 10 hosts tie for p = 0.1; twice too eager loses 27%, half as eager 18%."""
+    assert one(2, "0.5") == F(1, 2)
+    best = max(one(n, "0.1") for n in range(1, 200))
+    assert [n for n in range(1, 200) if one(n, "0.1") == best] == [9, 10] and best == F(9, 10) ** 9 and near(best, 0.387, 5e-4)
+    top = one(100, "0.01")
+    assert near(top, 0.370, 5e-4) and near(one(100, "0.02"), 0.271, 5e-4)
+    assert near(1 - one(100, "0.02") / top, 0.27, 5e-3) and near(1 - one(100, "0.005") / top, 0.18, 5e-3)
 
 
-def hears(ports, who):
-    """ports: {host: vlan}. Drawn once for each colour, with all switches joined by trunks."""
-    return {h for h, v in ports.items() if v == ports[who] and h != who}
+assert F(8, 10) ** 4 == F(4096, 10**4) and near(0.8**5, 0.328, 5e-4)  # q02
+
+# The two curves against simulated traffic, and their tops.
+for G in (0.25, 0.5, 1.0, 2.0):
+    assert near(run_aloha(G, 60000, False), pure_aloha(G), 0.012) and near(run_aloha(G, 60000, True), slotted_aloha(G), 0.012)
+grid = [i / 1000 for i in range(1, 4000)]
+assert max(grid, key=pure_aloha) == 0.5 and near(pure_aloha(0.5), 0.184, 5e-4)
+assert max(grid, key=slotted_aloha) == 1 and near(slotted_aloha(1), 0.368, 5e-4)
+assert near(250 * math.exp(-1), 92, 0.5) and near(pure_aloha(0.5) / 0.002, 92, 0.5)  # ex-pure
 
 
-@proves("trick-redraw", "ex-vlan-hears", "ex-vlan-tag", "ex-vlan-router")
-def colours():
-    """3 domains and 7 hearers; D hears B; 1522 bytes and 4094 numbers; twice through the trunk."""
-    ports = {f"{v}-{i}": v for v, n in ((10, 10), (20, 8), (30, 6)) for i in range(n)}
-    assert len(ports) == 24 and len(set(ports.values())) == 3 and len(hears(ports, "20-0")) == 7
-    assert hears(dict(A=10, B=20, C=10, D=20), "B") == {"D"}
-    assert frame_bytes(1500)[1] + 4 == 1522 and 2**12 - 2 == 4094
-    trunk = [("switch", "router", 10), ("router", "switch", 20)]  # the only door between two colours
-    assert len(trunk) == 2
+@proves("trick-survive", "cse-2021-2-cs-54")
+def starts_times_survival():
+    """x starts a second give x e^(-2G) frames a second: the same as S / T."""
+    for x, T in ((250, 0.002), (1000, 0.001), (500, 0.0005)):
+        assert near(x * math.exp(-2 * x * T), pure_aloha(x * T) / T, 1e-6)
+    key("cse-2021-2-cs-54", round(1000 * math.exp(-2)))
+    assert round(1000 * math.exp(-1)) == 368
 
 
-# ---- practice
-c, b = domains({"r": "router", "s": "switch", "h": "hub"}, [("r", "s"), ("r", "h")] + star("s", "ABCDE") + star("h", "WXYZ"))
-assert 10 * c + b == 72  # q01
-_, got = star_net("ABCD").learn([("A", "B"), ("B", "A"), ("C", "A"), ("D", "C"), ("A", "D")])
-assert sum(len(x) - 1 for x in got) == 7  # q02: every LAN but the sender's own is one copy
-assert switches_needed(50, 12) == 5 and free(4, 12) == 42 and free(5, 12) == 52  # q03
-assert free(4, 24) == 90  # q04
-last = travel([("P", "host"), ("S", "switch"), ("R", "router"), ("T", "switch"), ("Q", "host")])[-1]
-assert last == ("R", "Q", 1)  # q05
-ports = {f"{s}{v}{i}": v for s in "ST" for v, n in ((10, 4), (20, 3), (30, 2)) for i in range(n)}
-assert len(hears(ports, "S200")) == 5 and len(ports) - 1 == 17  # q06
+def survivors(starts, slotted=False):
+    s = [math.ceil(x) if slotted else x for x in starts]
+    return [i for i, x in enumerate(s) if all(abs(x - y) >= 1 - 1e-9 for j, y in enumerate(s) if j != i)]
+
+
+@proves("ex-pure-safe", "ex-pure-double", "ex-pure-most")
+def pure_examples():
+    """Frames 3 and 4; 68 frames; 919 hosts."""
+    assert survivors([0, 0.8, 2.0, 3.2]) == [2, 3]
+    assert round(500 * math.exp(-2), 1) == 67.7
+    most = pure_aloha(0.5) / 1e-4
+    assert round(most) == 1839 and int(most / 2) == 919 and near(most / 2, 919.7, 0.05)
+
+
+assert round(500 * math.exp(-0.5)) == 303 and round(500 * math.exp(-0.25)) == 389 and round(pure_aloha(0.25) * 1000) == 152  # q03
+assert pure_aloha(1) < pure_aloha(0.5) and all(slotted_aloha(g) > pure_aloha(g) for g in grid)  # q04
+assert round(250 * math.exp(-0.5)) == 152  # ex-slotted
+
+
+@proves("trick-empty", "ex-slotted-idle")
+def empty_good_broken():
+    """At G = 1: 36.8, 36.8 and 26.4 percent; 10% empty is G = 2.30 and S = 0.23."""
+    assert near(1 - 2 / math.e, 0.264, 5e-4)
+    G = math.log(10)
+    assert near(G, 2.30, 5e-3) and near(slotted_aloha(G), 0.23, 5e-4) and slotted_aloha(G) < slotted_aloha(1)
+    assert not near((1 - 0.5) ** 2, math.exp(-1), 0.1)  # two hosts with p = 0.5: G = 1, but 25% empty
+    g = -math.log(0.6)  # q05
+    assert near(slotted_aloha(g), 0.306, 5e-4) and near(1 - 0.6 - slotted_aloha(g), 0.094, 5e-4)
+
+
+@proves("ex-slotted-saved", "ex-slotted-same")
+def ticks():
+    """Ticks save the first group and cannot save the second. What survives without slots also survives with them."""
+    assert survivors([0.8, 1.2, 3.3]) == [2] and survivors([0.8, 1.2, 3.3], True) == [0, 1, 2]
+    assert survivors([1.1, 1.9, 2.5]) == [] and survivors([1.1, 1.9, 2.5], True) == [2]
+    r = random.Random(4)
+    for _ in range(2000):
+        s = sorted(r.uniform(0, 6) for _ in range(4))
+        assert set(survivors(s)) <= set(survivors(s, True))
+
+
+@proves("trick-ratio")
+def tries_are_g_over_s():
+    """G / S is e^(2G) and e^G, and a simulated frame needs 1/q tries."""
+    for g in (0.2, 0.5, 1, 2):
+        assert near(g / pure_aloha(g), math.exp(2 * g), 1e-9) and near(g / slotted_aloha(g), math.exp(g), 1e-9)
+    r, q, total = random.Random(5), 0.4, 0
+    for _ in range(100000):
+        total += 1
+        while r.random() >= q:
+            total += 1
+    assert near(total / 100000, 1 / q, 0.02) and near(math.e, 2.72, 5e-3)
+    assert near(math.exp(0.4), 1.49, 5e-3) and near(math.exp(0.2), 1.22, 5e-3)  # q06
+
+
+@proves("ex-tries-slots", "ex-tries-within", "ex-tries-delay")
+def tries():
+    """4 slots; 0.875; 19.2 ms, or 27.2 with one wait too many."""
+    assert 1 / (F(1, 2) * F(1, 2)) == 4 and 1 - F(1, 2) ** 3 == F(875, 1000)
+    assert near(math.e * 2 + (math.e - 1) * 8, 19.2, 0.05) and near(math.e * 10, 27.2, 0.05)

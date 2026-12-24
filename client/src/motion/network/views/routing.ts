@@ -1,4 +1,4 @@
-/* The figures of chapter 8, Routing (docs/ui/network-figures.md). The work is in ../routing/, the rules in ../rules/routing.ts. */
+/* The figures of chapter 9, Routing (docs/ui/network-figures.md). The work is in ../routing/, the rules in ../rules/routing.ts. */
 import { view, type Views } from '../../compiler/view.ts'
 import { copiesSteps, dijkstraSteps, floodSteps, forwardSteps, idleSteps, mapSteps, pathSteps, raceSteps, traceSteps } from '../routing/paths.ts'
 import { netControls, netOf, type NetData } from '../routing/stage.ts'

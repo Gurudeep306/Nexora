@@ -1,4 +1,4 @@
-/* Chapter 15, lessons 1 and 2: waves, what a wire does to them, and the two limits of a channel. */
+/* Chapter 2, lessons 1 and 2: waves, what a wire does to them, and the two limits of a channel. */
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type PlotPanel, type TablePanel } from '../picture.ts'
 import { alias, curve, fromDb, levels, middle, nyquist, partial, PER_BIT, read, shannon, sine, square, toDb, wear, type Pt } from '../rules/physical.ts'

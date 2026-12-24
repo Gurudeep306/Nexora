@@ -1,4 +1,4 @@
-/* The figures of chapter 15, The physical layer (docs/ui/network-figures.md). The work is in ../basics/. */
+/* The figures of chapter 2, The physical layer (docs/ui/network-figures.md). The work is in ../basics/. */
 import type { Views } from '../../compiler/view.ts'
 import { carriers } from '../basics/carriers.ts'
 import { lines } from '../basics/lines.ts'

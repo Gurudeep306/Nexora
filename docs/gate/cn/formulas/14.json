@@ -1,0 +1,4 @@
+[
+  {"id": "page-round-trips", "name": "Time from the click to the whole page, in RTT", "tex": "T = D + 2 + X, \\quad X = 2\\left\\lceil \\tfrac{N}{k} \\right\\rceil,\\ N \\text{ or } 1", "when": "small files, one server, the same RTT to every machine; D servers are asked for the name, and X is for new connections k at a time, one open connection, or pipelining", "wrong": "D + 1 + X: the connection itself costs one more", "lesson": "one-click", "derive": "fig-trips", "example": "ex-trips"},
+  {"id": "page-milliseconds", "name": "Time from the click to a page of L bits", "tex": "T = \\sum RTT_{DNS} + (2 + h)\\,RTT + \\frac{L}{R}", "when": "one file; h = 1 for HTTPS with TLS 1.3, 0 for HTTP", "wrong": "(D + 2) RTT: the DNS servers are at other distances than the web server", "lesson": "one-click", "derive": "fig-ex-trips-ms", "example": "ex-trips-ms"}
+]

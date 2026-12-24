@@ -1,4 +1,4 @@
-/* Medium access, chapter 4: after a collision. Backoff, capture and what it all costs, from ../rules/access.ts. */
+/* Medium access, chapter 5: after a collision. Backoff, capture and what it all costs, from ../rules/access.ts. */
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type Panel, type TimePanel } from '../picture.ts'
 import { choices, efficiency, race, raceGrid } from '../rules/access.ts'

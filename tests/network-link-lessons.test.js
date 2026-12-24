@@ -1,4 +1,4 @@
-// Computer Networks, one link: every figure file of chapters 2 and 3 plays with its own data, and with every value it offers.
+// Computer Networks, one link: every figure file of chapters 3 and 4 plays with its own data, and with every value it offers.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -27,7 +27,7 @@ function play(name, spec, input, own) {
   if (own) assert.ok(l.frames.length >= 2)
 }
 
-for (const file of fs.readdirSync(DIR).filter((f) => /^cn-0[23]-/.test(f))) {
+for (const file of fs.readdirSync(DIR).filter((f) => /^cn-0[34]-/.test(f))) {
   test(file, () => {
     const spec = JSON.parse(fs.readFileSync(new URL(file, DIR), 'utf8'))
     // A big scene names the files of its acts.

@@ -1,4 +1,4 @@
-/* The figures of chapter 10, Congestion control (docs/ui/network-figures.md). */
+/* The figures of chapter 11, Congestion control (docs/ui/network-figures.md). */
 import type { Views } from '../../compiler/view.ts'
 import { burst, climb, compare, fair, grow, jam, ladder, most, narrow, output, tooth, two } from '../transport/congestion.ts'
 

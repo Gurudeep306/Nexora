@@ -1,4 +1,4 @@
-/* Chapter 15, lesson 5: wires, light and radio, and the devices that only see signals. */
+/* Chapter 2, lesson 5: wires, light and radio, and the devices that only see signals. */
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type PlotPanel, type TablePanel, type TimePanel } from '../picture.ts'
 import { critical, curve, pair, PER_BIT, refract, relay, square, wear, type Pt } from '../rules/physical.ts'

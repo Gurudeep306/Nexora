@@ -1,5 +1,5 @@
 /*
-  One link, chapter 2: characters on a serial line, the receiver's clock, line
+  One link, chapter 3: characters on a serial line, the receiver's clock, line
   codes, frames of bytes, HDLC and PPP, codewords and the balls round them, the
   number of check bits, and what a CRC or a checksum catches. Panels
   (../picture.ts) over the rules in ../rules/errors.ts.

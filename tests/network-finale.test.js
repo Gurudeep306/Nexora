@@ -24,9 +24,9 @@ const ACTS = {
 
 async function lessons() {
   const { viewOf } = await load('spec.ts');
-  return machine('cn-13-whole').acts.map((name) => {
+  return machine('cn-14-whole').acts.map((name) => {
     const f = machine(name);
-    return { name: name.replace('cn-13-act-', ''), title: f.title, lesson: viewOf(f.view).make(f.data ?? {}, {}) };
+    return { name: name.replace('cn-14-act-', ''), title: f.title, lesson: viewOf(f.view).make(f.data ?? {}, {}) };
   });
 }
 const said = (l) => l.frames.map((f) => [f.note.title, f.note.text, f.note.result].join(' ')).join(' ');

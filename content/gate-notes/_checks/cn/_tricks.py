@@ -7,7 +7,7 @@
     def smallest_window_that_fills_the_link():
         assert ...
 
-    finish("03-flow-control")   # fails while a trick, a folded example or a past question has no proof
+    finish("04-flow-control")   # fails while a trick, a folded example or a past question has no proof
 """
 import glob
 import os

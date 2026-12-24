@@ -1,4 +1,4 @@
-/* Medium access, chapter 4: the channel divided by time, by frequency and by code. The numbers come from ../rules/access.ts. */
+/* Medium access, chapter 5: the channel divided by time, by frequency and by code. The numbers come from ../rules/access.ts. */
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type Panel, type TimePanel } from '../picture.ts'
 import { cdma, decode, fdm, tdm, walsh } from '../rules/access.ts'

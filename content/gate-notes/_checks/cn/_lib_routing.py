@@ -115,4 +115,4 @@ def broken(g, a, b, to, rounds, cost=None, rule="none", limit=INF):
 
 def practice(qid):
     """One of our own questions, by the end of its id ("04-q02")."""
-    return next(q for q in json.loads((ROOT / "content/gate-notes/cn/08-routing/practice.json").read_text()) if q["id"] == "nx-cn-08-" + qid)
+    return next(q for q in json.loads((ROOT / "content/gate-notes/cn/09-routing/practice.json").read_text()) if q["id"] == "nx-cn-09-" + qid)

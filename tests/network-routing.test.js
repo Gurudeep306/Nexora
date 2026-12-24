@@ -113,7 +113,7 @@ test('every routing figure keeps the contract: steps, reasons, one thing now, pa
   const [{ views }, story, V] = await Promise.all([load('network/views/routing.ts'), load('network/views/story.ts'), load('compiler/view.ts')]);
   const all = { ...views, ...story.views };
   const dir = path.join(root, 'content/gate-notes/cn/machines');
-  const files = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.startsWith('cn-08-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
+  const files = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.startsWith('cn-09-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
   const cases = [
     ...Object.keys(views).flatMap((v) => (DRAWN[v] ?? ['four', 'five', 'course']).map((d) => [`${v} on ${d}`, v, DATA[d]])),
     ...files.filter(([, s]) => s.view).map(([f, s]) => [f, s.view.split('/')[1], s.data]),

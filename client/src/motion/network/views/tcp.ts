@@ -1,4 +1,4 @@
-/* The figures of chapter 9, TCP and UDP (docs/ui/network-figures.md). */
+/* The figures of chapter 10, TCP and UDP (docs/ui/network-figures.md). */
 import type { Views } from '../../compiler/view.ts'
 import { acts } from '../transport/download.ts'
 import { count, dump, hole, mssView, pieces } from '../transport/bytes.ts'
