@@ -22,32 +22,55 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a small restaurant kitchen with a window shelf that holds exactly four plates. The chef (the **producer**) puts a finished dish on the shelf; the waiter (the **consumer**) takes a dish off it. If the shelf is full the chef must wait; if it is empty the waiter must wait; and only one of them may touch the shelf at a time. That one shelf, with its three rules — don't overflow, don't take from empty, one pair of hands at a time — is the **bounded-buffer problem**, the mother of all synchronisation problems. This lesson solves it with semaphores, then visits its three famous siblings (readers–writers, dining philosophers, sleeping barber), and finally the construct invented to make all of them trivial: the **monitor** with **condition variables**.
+Between a restaurant kitchen and the dining room is a shelf with room for four plates. The cook puts finished dishes on it. The waiter takes them off. If the shelf is full, the cook must wait. If it is empty, the waiter must wait. And they should not both reach for the same plate.
 
-Everything here builds on the semaphore you already know: `P` (wait) decrements and blocks when the value would go negative, `V` (signal) increments and wakes the queue head when the value is ≤ 0. If a trace below ever surprises you, go back and re-run it op by op — every number in this lesson is recomputed by the check script, not typed by hand.
+It sounds like a small thing. But almost every program that passes work from one part to another has this shelf in it. Whoever can solve it, and three problems like it, can solve most of what comes up in practice.
+
+:::why{#why-classic}
+- **The problem:** one side makes things, the other uses them, and they work at different speeds.
+- **The obvious way:** look at the shelf. If it is full, sleep; if not, put the plate down.
+- **Where it hurts:** between looking and sleeping, the other side may change the shelf and call. The call is not heard, and you sleep for ever.
+- **The idea:** use one semaphore for *each reason to wait*, and one more so that only one hand is on the shelf. Later, let the language do it: a **monitor**.
+:::
+
+:::viz{#story-shelf-viz spec="os-story-shelf" mode="animate"}
+:::
+
+:::terms{#terms-classic}
+- **Producer and consumer:** the one who puts things in, and the one who takes them out.
+- **Buffer:** the shelf in between. It is **bounded** if only N things fit.
+- **`empty`, `full`, `mutex`:** the three semaphores: free places, filled places, one hand at a time.
+- **Monitor:** a piece of code with one door. The language itself lets only one process in.
+- **Condition variable:** a place inside a monitor where a process sleeps until something has changed.
+- **Lost wakeup:** a call that came just before the other fell asleep, so nobody heard it.
+:::
+
+:::world{#world-classic}
+- **Video on your phone:** the network fills a buffer, the player empties it. The turning circle means "consumer waits, buffer empty".
+- **Printing:** programs put pages into a queue, the printer takes them out.
+- **Databases:** many may read a record together, but a change needs it alone. That is readers–writers.
+- **Java:** every object can be used as a monitor, with `synchronized`, `wait()` and `notify()`.
+:::
+
+All of this needs only the two operations you know. `P` subtracts and blocks if the value goes negative. `V` adds and wakes the first in line if the value is ≤ 0. If a trace surprises you, go back and do it step by step. Every number here was computed by the check script, not typed by hand.
 
 ## Where this fits
 
-The previous lesson gave you the tool (semaphores). This lesson shows the four classic problems every textbook teaches, the exact semaphore code that solves each, and the traps GATE sets inside them (wrong P order, lost wakeups, starvation). It then introduces monitors and condition variables, which bundle the same power into a language construct, and shows the same bounded buffer as a complete pthreads C program you can compile and run. The next lesson (precedence graphs) uses semaphores to enforce statement order; Chapter 4 (deadlock) studies what happens when the solutions here are written carelessly.
-
-:::table{#radar title="GATE radar: classic problems and monitors" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 12 (1996, 1999, 2000 ×2, 2002 ×2, 2018, IT-2004, IT-2006 ×2, IT-2007, IT-2008) |
-| Marks | 10 two-mark (MCQ/DESC), 2 three/five-mark DESC (1999, 2000) |
-| Pattern 1 | Fill-in-the-blanks semaphore code for producer-consumer: 2002 ×2, 2018, IT-2004, IT-2008 |
-| Pattern 2 | Deadlock from a wrong P order in producer-consumer: IT-2006-cs-55 |
-| Pattern 3 | The lost wakeup in test-then-sleep code: 1999 |
-| Pattern 4 | Readers-writers fill-in (S1..S4) and starvation: IT-2007, 2000 ×2 |
-| Pattern 5 | Dining philosophers deadlock-free fix: 1996 |
-| Pattern 6 | Monitor wait/signal implemented with semaphores (E1/E2): IT-2006-cs-57 |
-| What examiners test | initial values empty=N/full=0/mutex=1; mutex taken INSIDE the counting semaphores; test-and-sleep must be atomic; first RW solution starves writers; one reversed philosopher breaks the cycle; x.wait sleeps on x_sem, x.signal wakes it |
-:::
+- **You can already:** use a semaphore as a lock, as a counter, and to put things in order.
+- **What is still missing:** using several of them **together** without getting stuck.
+- **What you get here:** the four classic problems with their code, the traps GATE hides in them (wrong order of P, lost wakeup, starvation), and monitors with a complete C program.
+- **What comes next:** semaphores for the order of statements, and then deadlock (Chapter 4).
 
 ## The bounded-buffer (producer–consumer) problem
 
 :::intuition{#pc-intuition title="The plate shelf" depth="standard"}
-A shelf holds N plates. The chef can put a plate only when the shelf is not full; the waiter can take one only when it is not empty. Both touch the shelf itself one at a time. Three rules, three semaphores: `empty` counts free slots, `full` counts filled slots, `mutex` allows one pair of hands on the shelf.
+Write down every reason why somebody has to wait. That is the way to find the semaphores:
+
+- The cook waits while there is **no free place** → `empty`, starts at N.
+- The waiter waits while there is **no plate** → `full`, starts at 0.
+- Both wait while **another hand is on the shelf** → `mutex`, starts at 1.
+
+Three reasons, three semaphores.
 :::
 
 :::definition{#pc-problem term="The bounded-buffer problem" depth="standard"}
@@ -78,11 +101,17 @@ The order inside the producer matters: **P(empty) before P(mutex)**, never the r
 :::
 
 :::theorem{#pc-invariants name="Why the solution is correct" depth="standard"}
-In every interleaving of the solution above: (i) `empty + full = N` at all times, so $0 \le \text{count} \le N$; (ii) at most one process is between `P(mutex)` and `V(mutex)`, so buffer access is a critical section; (iii) a producer blocks exactly when the buffer is full and a consumer blocks exactly when it is empty — neither can proceed early, so no overflow or underflow is possible.
+In every interleaving of the solution above:
+
+- (i) No more than N places are ever promised: `empty + full ≤ N`, with equality whenever nobody is in the middle of a put or a take. So $0 \le \text{count} \le N$.
+- (ii) At most one process is between `P(mutex)` and `V(mutex)`. So buffer access is a critical section.
+- (iii) A producer blocks at `P(empty)` only when no free place is left for it, and a consumer at `P(full)` only when no filled place is. So there is no overflow and no underflow.
 :::
 
 :::proof{#pc-proof of="Why the solution is correct" depth="standard"}
-`empty` starts at $N$ and is decremented only by producers that then put an item, and incremented only by consumers that just removed one; likewise `full`. So `empty` always equals the number of free slots and `full` the number of filled ones, and their sum is invariant at $N$. A producer can pass `P(empty)` only while free slots exist, hence count $< N$ before it writes, so count $\le N$ after. Symmetrically a consumer can pass `P(full)` only while filled slots exist. The `mutex` bracket makes the actual buffer write/read exclusive. The check script verifies all three properties by exploring every interleaving of a 4-slot buffer with 2 producers' worth of items — no violation is reachable.
+`empty` starts at $N$. A producer takes one from it *before* putting an item, and a consumer gives one back *after* removing one. `full` works the other way round. While somebody is between their P and their V, that one unit is in neither counter. At all other times the two add up to $N$.
+
+A producer passes `P(empty)` only if a free place exists for it. So count is below $N$ before it writes, and at most $N$ after. In the same way a consumer passes `P(full)` only if a filled place exists. The `mutex` makes the actual write or read exclusive. The check script has explored every interleaving of a 4-place buffer and found no violation.
 :::
 
 :::note{#pc-gate-note title="Why this matters in GATE" depth="quick"}
@@ -90,7 +119,11 @@ GATE's producer-consumer questions are fill-in-the-blank versions of this exact 
 :::
 
 :::trick{#trick-empty-full title="Producer P's the big one, V's the small one" depth="standard"}
-The producer does `P(empty)` then `V(full)`: it consumes a "free slot" token and produces a "filled slot" token. The consumer mirrors: `P(full)`, `V(empty)`. Initial values `empty = N`, `full = 0` make the first producer pass and the first consumer block. Worked use: IT-2004's K,L,M,N are exactly this pairing (K = P(empty), L = V(full), M = P(full), N = V(empty) — option D). If a question swaps the initial values, swap the names with them.
+- **The producer** uses up a free place and makes a filled one: `P(empty)` … `V(full)`.
+- **The consumer** does the opposite: `P(full)` … `V(empty)`.
+- **Start values:** `empty = N`, `full = 0`. So the first producer passes and the first consumer waits.
+
+*Worked use:* IT-2004's K, L, M, N are exactly this: K = P(empty), L = V(full), M = P(full), N = V(empty), option D. If a question swaps the start values, swap the names with them.
 :::
 
 ### The deadlock trap: wrong P order
@@ -229,11 +262,16 @@ The slot counts (b_empty/b_full) stay correct but the buffer's read/write pointe
 ### The lost wakeup: why test-and-sleep must be atomic
 
 :::intuition{#lost-intuition title="The sleepy messenger" depth="standard"}
-A messenger checks "is there a letter?" and, if not, decides to sleep. Between the check and the sleep, a colleague posts a letter and shouts "wake up!" — but the messenger is not asleep yet, so the shout is lost. The messenger then sleeps, and sleeps forever. The fix is a door that locks atomically with the sleep.
+Why not simply look and sleep? Follow the waiter in slow motion:
+
+1. The waiter looks: the shelf is empty. "I will take a nap."
+2. Before their eyes are closed, the cook puts down a plate and calls "Food!"
+3. The waiter is not asleep yet, so nobody is woken. The call is gone.
+4. The waiter falls asleep. The plate gets cold, and the cook thinks they have been told.
 :::
 
 :::definition{#pc-lost-wakeup term="Lost wakeup" depth="standard"}
-If a process **tests** a condition (e.g. `count == 0`) and then **sleeps** in separate, non-atomic steps, another process can change the condition and issue a wakeup *between* the test and the sleep. The wakeup finds nobody asleep and is lost; the first process then sleeps although the condition is now false. Result: both may sleep forever — a deadlock without any circular wait.
+A **lost wakeup** happens when a process *tests* a condition (such as `count == 0`) and then *sleeps*, in two separate steps. In between, another process changes the condition and sends its wakeup. Nobody is asleep, so it is lost. Then the first process sleeps, although the condition is no longer true. In the end both may sleep for ever.
 :::
 
 :::viz{#lost-viz spec="os-classic-problems-and-monitors-lost" mode="animate" depth="standard"}
@@ -245,17 +283,26 @@ Before the question: it tests exactly this race in a size-1 buffer — revise th
 :::
 
 :::trick{#trick-atomic title="Make test-and-sleep atomic" depth="standard"}
-The only safe pattern is one where the check and the sleep happen under the same lock, with the wakeup also under that lock — that is precisely what a mutex + condition variable (or a monitor) provides. Worked use: 1999's code has `if count == 1 then sleep` as two steps; putting a mutex around both the test and the sleep, and around the wakeup, makes the lost wakeup impossible.
+The check and the sleep must happen under one lock, and so must the wakeup. That is exactly what a mutex with a condition variable, or a monitor, gives you.
+
+*Worked use:* the code of 1999 has `if count == 1 then sleep` as two steps. Put the test, the sleep and the wakeup under one lock that is released *as* you fall asleep, and no wakeup can be lost.
 :::
 
 ## Readers–writers
 
 :::intuition{#rw-intuition title="The library reading room" depth="standard"}
-Many readers may read the same book at the same time — reading does not disturb reading. But a writer (someone annotating the book) must have the room to themselves: no readers while writing, no writing while reading. The question is who gets priority when both are waiting.
+The second classic. A timetable hangs on the wall. Fifty people can read it at the same time, and nobody disturbs anybody. But when it is being changed, nobody should read half of the old and half of the new one.
+
+A plain lock would work, but then only one person could *read* at a time. That is a pity. And a second question comes up: if readers and a writer are both waiting, who goes first?
 :::
 
 :::definition{#rw-problem term="The readers–writers problem" depth="standard"}
-A shared data object (file, database) is accessed by **readers** (many may be inside simultaneously) and **writers** (exclusive: no reader and no other writer concurrently). A correct solution guarantees: (i) no reader overlaps a writer; (ii) no writer overlaps a writer; readers may overlap freely. A solution may additionally be **fair** (no starvation of either party) — the two classic solutions differ exactly in this.
+A shared object (a file, a database) is used by **readers**, of whom many may be inside, and **writers**, who must be alone. A correct solution guarantees:
+
+- (i) no reader overlaps a writer;
+- (ii) no writer overlaps a writer. Readers may overlap freely.
+
+It may also be **fair**, so that neither side starves. The two classic solutions differ in just this.
 :::
 
 ### First solution: reader priority
@@ -311,7 +358,11 @@ Because a new reader is admitted whenever `wrt` is free (i.e. whenever no reader
 ### Second solution: writer priority (fair)
 
 :::definition{#rw-second term="Second readers–writers solution (writers have priority)" depth="standard"}
-Add `semaphore wtry = 1` and a counter `wwait`. Readers do `P(wtry)` before touching `readcount` and `V(wtry)` right after, so once a writer is waiting (`wwait > 0`), no NEW reader can start. The writer does `P(wtry); wwait++; P(wrt); wwait--; V(wtry); write; V(wrt)`. Now a waiting writer blocks fresh readers, so writers cannot starve; readers already inside still finish.
+Add a semaphore `wtry = 1` and a counter `wwait`.
+
+- A reader does `P(wtry)` before touching `readcount`, and `V(wtry)` right after.
+- A writer does `P(wtry); wwait++; P(wrt); wwait--; V(wtry); write; V(wrt)`. It *keeps* `wtry` while it waits for the last reader.
+- So once a writer waits, no **new** reader can start. Readers who are already inside finish. Writers can no longer be starved by a stream of readers.
 :::
 
 :::viz{#rw2-viz spec="os-classic-problems-and-monitors-rw2" mode="animate" depth="standard"}
@@ -368,7 +419,9 @@ First solution: `mutex` guards `readcount`, `wrt` is taken by the first reader (
 ## Dining philosophers
 
 :::intuition{#dp-intuition title="Five plates, five forks" depth="standard"}
-Five philosophers sit in a ring; between each pair lies one fork. To eat, a philosopher needs BOTH neighbouring forks. If everyone picks up the left fork first and then waits for the right, all five forks are held and all five wait — nobody ever eats.
+The third classic. Five people sit round a table, with one fork between every two plates. To eat, you need **both** forks beside your plate. Each takes the left one first. If all five do that at the same moment, all forks are taken, and everybody waits for the right one. Nobody ever eats.
+
+It is a picture of any program in which each process needs two things at once.
 :::
 
 :::definition{#dp-problem term="The dining-philosophers problem" depth="standard"}
@@ -446,7 +499,13 @@ GATE 1996 asks for a solution that **avoids deadlock** — option C qualifies ev
 ## The sleeping barber
 
 :::intuition{#barber-intuition title="The barber shop with three chairs" depth="standard"}
-The barber sleeps when there are no customers. A customer who arrives wakes him; if the waiting chairs are full, the customer leaves. The coordination is again three semaphores plus a counter — and it is the classic example of a problem where the "resource" (chairs) has a capacity and arrivals must be turned away instead of blocking forever.
+The fourth classic adds something new: people who **leave**.
+
+- A barber sleeps in the chair when nobody is there. The first customer wakes the barber.
+- Later customers sit on the waiting chairs.
+- If all chairs are taken, a customer goes away again.
+
+A server does the same: it works, it queues a few requests, and it turns others away when the queue is full. We need three semaphores and a counter.
 :::
 
 :::definition{#barber-problem term="The sleeping-barber problem" depth="standard"}
@@ -499,7 +558,11 @@ Unlike the test-then-sleep code of 1999, the semaphore count makes the wakeup pe
 ## Monitors and condition variables
 
 :::intuition{#mon-intuition title="The one-door office" depth="standard"}
-A monitor is like an office with one door: only one person is inside at a time, automatically. Inside, there are notice boards ("buffer full", "buffer empty") — condition variables. If the condition you need is not true, you wait AT the board, and the door opens for the next person atomically. When someone changes the state, they pin a note on the board (signal), waking one waiter.
+All these solutions are fragile. One forgotten V, or two P in the wrong order, and the program hangs. Could the *language* take care of the lock?
+
+- A **monitor** is an office with one door. Only one person is inside, automatically.
+- If what you need is not there yet, you go to a waiting corner (**condition variable**) and fall asleep. In the same moment the door opens for the next person.
+- Whoever changes something calls into the corner (**signal**) and wakes one.
 :::
 
 :::definition{#mon-def term="Monitor" depth="standard"}
@@ -586,7 +649,9 @@ Before the question: it tests E1/E2 in exactly this compilation — revise the d
 :::
 
 :::trick{#trick-monitor-impl title="x_sem is the sleeping pill" depth="standard"}
-In the semaphore implementation, a condition variable's semaphore is always slept on by waiters (E1 = P(x_sem)) and woken by signalers (E2 = V(x_sem)); `next` only hands the monitor lock over. Worked use: IT-2006-cs-57's answer is D (P(x_sem), V(x_sem)) — simulated in the check as a working 1-slot producer-consumer monitor, while the other three candidates deadlock or lose wakeups.
+A process that waits always sleeps on the condition's own semaphore, `x_sem`, and the one who signals wakes it there. `next` only hands over the monitor's lock.
+
+*Worked use:* IT-2006-cs-57 has the answer D: E1 = P(x_sem), E2 = V(x_sem). The check script runs it as a working monitor for a buffer with one place. The other three options deadlock or lose wakeups.
 :::
 
 ::::example{#ex-mon-why-while level="medium" title="Why wait must be in a while loop (Mesa)" depth="standard"}
@@ -772,6 +837,20 @@ reads=30 writes=10 data=10
 `pthread_rwlock_rdlock` admits many readers; `wrlock` is exclusive — the readers–writers problem in one library call.
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: classic problems and monitors" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 12 (1996, 1999, 2000 ×2, 2002 ×2, 2018, IT-2004, IT-2006 ×2, IT-2007, IT-2008) |
+| Marks | 10 two-mark (MCQ/DESC), 2 three/five-mark DESC (1999, 2000) |
+| Pattern 1 | Fill-in-the-blanks semaphore code for producer-consumer: 2002 ×2, 2018, IT-2004, IT-2008 |
+| Pattern 2 | Deadlock from a wrong P order in producer-consumer: IT-2006-cs-55 |
+| Pattern 3 | The lost wakeup in test-then-sleep code: 1999 |
+| Pattern 4 | Readers-writers fill-in (S1..S4) and starvation: IT-2007, 2000 ×2 |
+| Pattern 5 | Dining philosophers deadlock-free fix: 1996 |
+| Pattern 6 | Monitor wait/signal implemented with semaphores (E1/E2): IT-2006-cs-57 |
+| What examiners test | initial values empty=N/full=0/mutex=1; mutex taken INSIDE the counting semaphores; test-and-sleep must be atomic; first RW solution starves writers; one reversed philosopher breaks the cycle; x.wait sleeps on x_sem, x.signal wakes it |
+:::
 
 Each question below says what it tests and which part to revise; every one is also embedded with its solution at the point where it belongs above.
 
